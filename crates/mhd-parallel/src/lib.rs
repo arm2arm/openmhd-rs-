@@ -6,9 +6,12 @@ pub mod partition;
 
 use rayon::prelude::*;
 
+/// Largest team the positional drivers accept. Results do not depend on the team size.
+pub const MAX_CLI_THREADS: usize = 256;
+
 pub fn with_threads<T: Send>(threads: usize, work: impl FnOnce() -> T + Send) -> Result<T, String> {
-    if !(1..=24).contains(&threads) {
-        return Err("threads must be between 1 and 24".into());
+    if !(1..=MAX_CLI_THREADS).contains(&threads) {
+        return Err(format!("threads must be between 1 and {MAX_CLI_THREADS}"));
     }
     if threads == 1 && rayon::current_thread_index().is_none() {
         return Ok(work());
@@ -101,8 +104,38 @@ pub fn visit_ordered<T: Send, E>(
     Ok(())
 }
 
+/// Run `background` on another team member while this thread runs
+/// `foreground`; outside a team both run here, `background` first. The two
+/// must be independent, so the results do not depend on the team size.
+pub fn overlap<A: Send, B>(
+    background: impl FnOnce() -> A + Send,
+    foreground: impl FnOnce() -> B,
+) -> (A, B) {
+    if team_size() > 1 {
+        let mut done = None;
+        let b = rayon::in_place_scope(|scope| {
+            scope.spawn(|_| done = Some(background()));
+            foreground()
+        });
+        (done.expect("scoped work completes"), b)
+    } else {
+        let a = background();
+        (a, foreground())
+    }
+}
+
+/// Release `value` on a team member so large maps are freed off the calling
+/// thread; outside a team it is dropped here.
+pub fn discard<T: Send + 'static>(value: T) {
+    if team_size() > 1 {
+        rayon::spawn(move || drop(value));
+    } else {
+        drop(value);
+    }
+}
+
 /// Execution entry point for resource-declared jobs. The legacy CLI keeps its
-/// existing 1–24 validation. This entry point accepts an explicit nonzero team.
+/// existing 1–MAX_CLI_THREADS validation. This entry point accepts an explicit nonzero team.
 pub fn with_team<T: Send>(
     threads: std::num::NonZeroUsize,
     work: impl FnOnce() -> T + Send,

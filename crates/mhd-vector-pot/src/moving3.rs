@@ -39,6 +39,84 @@ fn sub<const N: usize>(a: [f64; N], b: [f64; N]) -> [f64; N] {
     axpy(a, -1., b)
 }
 
+/// Face rates of one stage: geometry, rows in its face order and the keyed map.
+type FaceRates<'a, const N: usize> = (
+    GeometryEpoch3,
+    &'a [[f64; N]],
+    &'a BTreeMap<FaceKey3, [f64; N]>,
+);
+/// Cell averages of one stage: geometry, rows in its cell order and the keyed map.
+type CellRows<'a, const N: usize> = (
+    GeometryEpoch3,
+    &'a [[f64; N]],
+    &'a BTreeMap<CellId, [f64; N]>,
+);
+
+/// Time-integrated face rates on the sweep's union of faces. Rates evaluated on
+/// the sweep's own endpoint geometries are read by face index, others by key.
+fn integrated_on_sweep<const N: usize>(
+    sweep: &SharedSweeps3,
+    old: FaceRates<'_, N>,
+    new: Option<FaceRates<'_, N>>,
+    dt: f64,
+) -> Vec<[f64; N]> {
+    if old.0 != sweep.start_epoch || new.is_some_and(|stage| stage.0 != sweep.end_epoch) {
+        return ledger::integrated_rows(sweep.faces().keys(), old.2, new.map(|stage| stage.2), dt);
+    }
+    let sources = sweep.endpoint_faces();
+    parallel::map(sources.len(), |j| {
+        let [start, end] = sources[j];
+        let initial = start.map_or([0.; N], |i| old.1[i]);
+        let rate = match new {
+            None => initial,
+            Some((_, rows, _)) => add(initial, end.map_or([0.; N], |i| rows[i])).map(|x| 0.5 * x),
+        };
+        rate.map(|x| dt * x)
+    })
+}
+
+/// Cell averages in the sweep's owner order. Both endpoint geometries keep
+/// that order, so rows evaluated on either are used directly.
+fn averages_on_sweep<'a, const N: usize>(
+    sweep: &SharedSweeps3,
+    stage: CellRows<'a, N>,
+) -> std::result::Result<std::borrow::Cow<'a, [[f64; N]]>, sweeps::SweepError3> {
+    if (stage.0 == sweep.start_epoch || stage.0 == sweep.end_epoch)
+        && stage.1.len() == sweep.owners().len()
+    {
+        Ok(std::borrow::Cow::Borrowed(stage.1))
+    } else {
+        sweep_rows(stage.2, sweep).map(std::borrow::Cow::Owned)
+    }
+}
+
+/// Values of a per-owner map in the sweep's owner order, if it has exactly those keys.
+fn sweep_rows<const N: usize>(
+    map: &BTreeMap<CellId, [f64; N]>,
+    sweep: &SharedSweeps3,
+) -> std::result::Result<Vec<[f64; N]>, sweeps::SweepError3> {
+    if map.len() == sweep.owners().len() && map.keys().eq(sweep.owners()) {
+        Ok(map.values().copied().collect())
+    } else {
+        Err(sweeps::SweepError3::ExchangeCatalog)
+    }
+}
+
+/// Values of a per-owner map in the geometry's cell order. Cells are stored
+/// in ascending owner order, so this is normally the map's own value order.
+fn owner_rows<'a, V>(map: &'a BTreeMap<CellId, V>, g: &ValidatedGeometry3) -> Vec<&'a V> {
+    if map.len() == g.cells().len()
+        && map
+            .keys()
+            .zip(g.cells())
+            .all(|(&id, c)| id == c.generator.id)
+    {
+        map.values().collect()
+    } else {
+        g.cells().iter().map(|c| &map[&c.generator.id]).collect()
+    }
+}
+
 #[derive(Clone, Copy, Debug)]
 pub struct Model3 {
     pub eos: IdealGas,
@@ -485,6 +563,10 @@ struct Rates {
     defect: Vec<Vec3>,
     face_flux: BTreeMap<FaceKey3, [f64; 8]>,
     averages: BTreeMap<CellId, [f64; 8]>,
+    /// Geometry of these rates, and `face_flux` and `averages` in its face and cell order.
+    epoch: GeometryEpoch3,
+    face_rows: Vec<[f64; 8]>,
+    average_rows: Vec<[f64; 8]>,
     timestep_limit: f64,
     face_reconstruction_fallbacks: usize,
     /// Entropy fluxes and shock flags; present only with the dual-energy closure.
@@ -497,6 +579,9 @@ struct DualRates {
     entropy_flux: BTreeMap<FaceKey3, [f64; 1]>,
     /// Entropy density ρA of each cell, for the geometric correction.
     entropy_averages: BTreeMap<CellId, [f64; 1]>,
+    /// `entropy_flux` and `entropy_averages` in the face and cell order of the rates.
+    entropy_rows: Vec<[f64; 1]>,
+    entropy_average_rows: Vec<[f64; 1]>,
     /// Post-shock (higher-pressure) side of a detected shock face.
     shocked: Vec<bool>,
     /// Pre-shock side of a detected shock face (reported only).
@@ -614,6 +699,32 @@ pub struct PeriodicMhd3 {
     origin: AuxiliaryOrigin3,
     gauge_offset: Vec3,
     dual: Option<DualState3>,
+    /// Swept-volume catalogs of the last stationary step; see [`StationarySweeps`].
+    stationary_sweeps: Option<StationarySweeps>,
+}
+
+/// The Euler and Heun swept-volume catalogs depend only on the epoch's geometry,
+/// its motion rates and dt. A stationary step keeps its epoch, so a following
+/// step with the same epoch and the same dt bits reuses them unchanged.
+struct StationarySweeps {
+    epoch: Arc<Epoch>,
+    /// The dt bits the catalogs were built for, or `None` when no face moves
+    /// any volume. dt enters a catalog only as `dt * (share * flux)`, so with
+    /// every flux a signed zero each raw sweep is that same signed zero at any
+    /// positive dt, and the catalogs are bitwise independent of dt.
+    dt: Option<u64>,
+    euler: Arc<SharedSweeps3>,
+    heun: Arc<SharedSweeps3>,
+}
+
+/// Whether no face of `geometry` moves any volume under `rates`.
+fn volume_still(geometry: &ValidatedGeometry3, rates: &MotionRates3) -> Result<bool> {
+    for i in 0..geometry.faces().len() {
+        if rates.face(geometry.face_ref(i)?)?.volume_flux != 0. {
+            return Ok(false);
+        }
+    }
+    Ok(true)
 }
 
 const SPLIT_TRANSLATED_METRIC: CoupledMethods3 = CoupledMethods3 {
@@ -1012,6 +1123,7 @@ impl PeriodicMhd3 {
             origin,
             gauge_offset,
             dual: None,
+            stationary_sweeps: None,
         })
     }
 
@@ -1604,18 +1716,25 @@ impl PeriodicMhd3 {
         let old = &self.staged;
         let g = self.geometry();
         let end_g = end.support.geometry();
-        let integrated = ledger::integrated_fluxes(
-            sweep.faces().keys(),
-            &old.face_flux,
-            new.map(|r| &r.face_flux),
+        let integrated = integrated_on_sweep(
+            sweep,
+            (old.epoch, &old.face_rows, &old.face_flux),
+            new.map(|r| (r.epoch, r.face_rows.as_slice(), &r.face_flux)),
             dt,
         );
-        let exchange = sweep.exchanges(&integrated, &old.averages, new.map(|r| &r.averages))?;
-        let mut trial = Vec::with_capacity(self.state.len());
-        let mut raw_a = Vec::new();
-        let mut target_field = Vec::new();
-        for (i, (s, c)) in self.state.iter().zip(end_g.cells()).enumerate() {
-            let delta = exchange.cell_increments[&c.generator.id];
+        let averages = averages_on_sweep(sweep, (old.epoch, &old.average_rows, &old.averages))?;
+        let predicted = new
+            .map(|r| averages_on_sweep(sweep, (r.epoch, &r.average_rows, &r.averages)))
+            .transpose()?;
+        // Cells and sweep owners share one order (checked when the sweep was built).
+        let sweeps::SweepExchangeRows3 {
+            faces: face_exchanges,
+            cell_increments: increments,
+        } = sweep.exchange_rows(&integrated, &averages, predicted.as_deref())?;
+        let rows = parallel::map(self.state.len(), |i| {
+            let s = &self.state[i];
+            let c = &end_g.cells()[i];
+            let delta = &increments[i];
             let (r, chi) = if let Some(next) = new {
                 (
                     add(old.raw[i], next.raw[i]).map(|x| 0.5 * x),
@@ -1625,17 +1744,30 @@ impl PeriodicMhd3 {
                 (old.raw[i], old.chi[i])
             };
             let raw = axpy(s.potential, dt, r);
-            raw_a.push(raw);
-            trial.push(CellState3 {
+            let cell = CellState3 {
                 conserved: std::array::from_fn(|k| s.conserved[k] + delta[k]),
                 potential: raw,
                 phi: s.phi + dt * chi,
-            });
-            target_field.push(std::array::from_fn(|k| {
+            };
+            let target: Vec3 = std::array::from_fn(|k| {
                 (g.cells()[i].volume * self.field()[i][k] + delta[k + 5]) / c.volume
-            }));
+            });
+            (cell, raw, target)
+        });
+        let mut trial = Vec::with_capacity(rows.len());
+        let mut raw_a = Vec::with_capacity(rows.len());
+        let mut target_field = Vec::with_capacity(rows.len());
+        for (cell, raw, target) in rows {
+            trial.push(cell);
+            raw_a.push(raw);
+            target_field.push(target);
         }
-        let braw = end.magnetic.field(&end.support, &raw_a)?;
+        // The stage report's face map is built while the raw field is evaluated.
+        let (exchanges, braw) = parallel::overlap(
+            || -> BTreeMap<_, _> { sweep.faces().keys().copied().zip(face_exchanges).collect() },
+            || end.magnetic.field(&end.support, &raw_a),
+        );
+        let braw = braw?;
         let endpoint_increment;
         let (correction, solve) = match increment {
             Some(pair) => pair,
@@ -1725,7 +1857,7 @@ impl PeriodicMhd3 {
                 .fold(f64::INFINITY, f64::min),
             magnetic_transfers: transfers,
             target_field,
-            exchanges: exchange.faces,
+            exchanges,
             dual,
         };
         Ok((trial, closed, report))
@@ -1749,27 +1881,27 @@ impl PeriodicMhd3 {
         let missing = "dual-energy rates are missing";
         let old = self.staged.dual.as_ref().ok_or(missing)?;
         let next = new.map(|r| r.dual.as_ref().ok_or(missing)).transpose()?;
-        let integrated: BTreeMap<FaceKey3, [f64; 1]> = sweep
-            .faces()
-            .keys()
-            .map(|&key| {
-                let initial = old.entropy_flux.get(&key).copied().unwrap_or([0.]);
-                let rate = match next {
-                    None => initial,
-                    Some(stage) => add(
-                        initial,
-                        stage.entropy_flux.get(&key).copied().unwrap_or([0.]),
-                    )
-                    .map(|x| 0.5 * x),
-                };
-                (key, rate.map(|x| dt * x))
-            })
-            .collect();
-        let exchange = sweep.exchanges(
-            &integrated,
-            &old.entropy_averages,
-            next.map(|r| &r.entropy_averages),
+        let epochs = (self.staged.epoch, new.map(|r| r.epoch));
+        let integrated = integrated_on_sweep(
+            sweep,
+            (epochs.0, &old.entropy_rows, &old.entropy_flux),
+            next.zip(epochs.1)
+                .map(|(r, epoch)| (epoch, r.entropy_rows.as_slice(), &r.entropy_flux)),
+            dt,
+        );
+        let averages = averages_on_sweep(
+            sweep,
+            (epochs.0, &old.entropy_average_rows, &old.entropy_averages),
         )?;
+        let predicted = next
+            .zip(epochs.1)
+            .map(|(r, epoch)| {
+                averages_on_sweep(sweep, (epoch, &r.entropy_average_rows, &r.entropy_averages))
+            })
+            .transpose()?;
+        let increments = sweep
+            .exchange_rows(&integrated, &averages, predicted.as_deref())?
+            .cell_increments;
         let gamma = self.model.eos.gamma();
         let translation = end.translation.unwrap_or([0.; 3]);
         let n = trial.len();
@@ -1785,24 +1917,30 @@ impl PeriodicMhd3 {
             injected_before: accepted.injected,
             min_entropy_branch_pressures: [f64::INFINITY; 2],
         };
-        for (i, (cell, c)) in trial
-            .iter_mut()
-            .zip(end.support.geometry().cells())
-            .enumerate()
-        {
-            let s = accepted.entropy[i] + exchange.cell_increments[&c.generator.id][0];
+        let end_g = end.support.geometry();
+        let velocity = owner_rows(&self.velocity, end_g);
+        // Each cell's switch is independent; the injected energy and the
+        // minimum pressures are then reduced in cell order.
+        let trial_cells: &[CellState3] = trial;
+        let choices = parallel::map(n, |i| {
+            let c = &end_g.cells()[i];
+            let s = accepted.entropy[i] + increments[i][0];
             let shocked = old.shocked[i] || next.is_some_and(|r| r.shocked[i]);
-            let pre_shock = old.pre_shock[i] || next.is_some_and(|r| r.pre_shock[i]);
-            let frame = add(self.velocity[&c.generator.id], translation);
-            let choice = select(
+            let frame = add(*velocity[i], translation);
+            select(
                 accepted.params,
                 gamma,
-                cell.conserved.map(|x| x / c.volume),
+                trial_cells[i].conserved.map(|x| x / c.volume),
                 field[i],
                 s / c.volume,
                 frame,
                 shocked,
-            );
+            )
+        });
+        for (i, ((cell, c), choice)) in trial.iter_mut().zip(end_g.cells()).zip(choices).enumerate()
+        {
+            let shocked = old.shocked[i] || next.is_some_and(|r| r.shocked[i]);
+            let pre_shock = old.pre_shock[i] || next.is_some_and(|r| r.pre_shock[i]);
             if let Some(pressures) = choice.entropy_branch_pressures {
                 let before = cell.conserved[4];
                 cell.conserved[4] = choice.energy * c.volume;
@@ -1836,13 +1974,22 @@ impl PeriodicMhd3 {
         mut observe: impl FnMut(StepPhase),
         capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
     ) -> Result<(StepReport3, T)> {
+        let stationary = rebuilt.is_none();
+        let reused = self.stationary_sweeps.take().filter(|cached| {
+            stationary
+                && Arc::ptr_eq(&cached.epoch, &self.epoch)
+                && cached.dt.is_none_or(|bits| bits == dt.to_bits())
+        });
         let end = rebuilt.as_deref().unwrap_or(&self.epoch);
         let g = self.geometry();
         let domain = g.domain();
         let old = &self.staged;
         let old_motion = self.epoch.magnetic.rates.cells_and_faces();
         let end_g = end.support.geometry();
-        let predictor_sweep = SharedSweeps3::euler(g, old_motion, end_g, dt)?;
+        let predictor_sweep = match &reused {
+            Some(cached) => Arc::clone(&cached.euler),
+            None => Arc::new(SharedSweeps3::euler(g, old_motion, end_g, dt)?),
+        };
         observe(StepPhase::HeunPhaseStart);
         let predictor_increment = if FINITE_ENDPOINT {
             None
@@ -1889,13 +2036,26 @@ impl PeriodicMhd3 {
         if dt > predicted.timestep_limit {
             return Err("predictor CFL exceeded".into());
         }
-        let heun_sweep = SharedSweeps3::heun(
-            g,
-            old_motion,
-            end_g,
-            arrival.magnetic.rates.cells_and_faces(),
-            dt,
-        )?;
+        let heun_sweep = match &reused {
+            Some(cached) => Arc::clone(&cached.heun),
+            None => Arc::new(SharedSweeps3::heun(
+                g,
+                old_motion,
+                end_g,
+                arrival.magnetic.rates.cells_and_faces(),
+                dt,
+            )?),
+        };
+        let sweep_dt = match &reused {
+            Some(cached) => cached.dt,
+            None if stationary
+                && volume_still(g, old_motion)?
+                && volume_still(end_g, arrival.magnetic.rates.cells_and_faces())? =>
+            {
+                None
+            }
+            None => Some(dt.to_bits()),
+        };
         observe(StepPhase::HeunPhaseStart);
         let corrector_increment = if let Some((zp, _)) = predictor_increment {
             let (mut zh, solve) = end.screen.correction(&predicted.defect, 0.5 * dt)?;
@@ -1958,10 +2118,20 @@ impl PeriodicMhd3 {
             accepted.entropy.clone_from(&stage.entropy);
             accepted.injected += stage.injected;
         }
-        self.staged = staged;
+        // The replaced rates hold large keyed maps; free them off this thread.
+        parallel::discard(std::mem::replace(&mut self.staged, staged));
+        parallel::discard(predicted);
         self.time = end_time;
         if let Some(end) = rebuilt {
             self.epoch = end;
+        }
+        if stationary {
+            self.stationary_sweeps = Some(StationarySweeps {
+                epoch: Arc::clone(&self.epoch),
+                dt: sweep_dt,
+                euler: predictor_sweep,
+                heun: heun_sweep,
+            });
         }
         self.state = state;
         self.closure = closure;
@@ -2941,6 +3111,50 @@ mod tests {
         assert!(field_error < 1e-12, "cubic endpoint residual {field_error}");
         assert!(error(&quadratic) > 1e-6);
         field_error
+    }
+
+    #[test]
+    fn still_stationary_sweeps_are_reused_across_changing_dt_with_rebuilt_bytes() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let mut sites: Vec<_> = (0..27)
+            .map(|i| Generator3 {
+                id: CellId::new(EntityId::new(1, i + 1)),
+                position: [i % 3, (i / 3) % 3, i / 9].map(|x| (x as f64 + 0.5) / 3.),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        sites[13].position = [0.5 + 1. / 128., 0.5 - 1. / 256., 0.5 + 1. / 512.];
+        let velocity = BTreeMap::from_iter(sites.iter().map(|g| (g.id, [0.; 3])));
+        let wave = ObliqueWave3::Travelling;
+        let model = wave.model().unwrap();
+        let init =
+            |geometry: &ValidatedGeometry3, owner| Ok(wave.sample(geometry, owner, 0.)?.state);
+        let new = || {
+            PeriodicMhd3::from_conserved_integrals(domain, &sites, velocity.clone(), model, init)
+                .unwrap()
+        };
+        let (mut reused, mut rebuilt) = (new(), new());
+        let mut first = None;
+        for dt in [1. / 1024., 1. / 2048., 3. / 4096., 1. / 1024.] {
+            // Without a cache every step builds both catalogs for its own dt.
+            rebuilt.stationary_sweeps = None;
+            let (cached, _) = reused.step_with_face_ledger(dt).unwrap();
+            let (baseline, _) = rebuilt.step_with_face_ledger(dt).unwrap();
+            assert_eq!(cached.predictor.exchanges, baseline.predictor.exchanges);
+            assert_eq!(cached.corrector.exchanges, baseline.corrector.exchanges);
+            assert_eq!(
+                reused.checkpoint_bytes(b"still-changing-dt").unwrap(),
+                rebuilt.checkpoint_bytes(b"still-changing-dt").unwrap()
+            );
+            let sweeps = reused.stationary_sweeps.as_ref().unwrap();
+            assert_eq!(sweeps.dt, None);
+            let euler = first.get_or_insert_with(|| Arc::clone(&sweeps.euler));
+            assert!(Arc::ptr_eq(euler, &sweeps.euler));
+        }
     }
 
     #[test]
