@@ -6,9 +6,12 @@ pub mod partition;
 
 use rayon::prelude::*;
 
+/// Largest team the positional drivers accept. Results do not depend on the team size.
+pub const MAX_CLI_THREADS: usize = 256;
+
 pub fn with_threads<T: Send>(threads: usize, work: impl FnOnce() -> T + Send) -> Result<T, String> {
-    if !(1..=24).contains(&threads) {
-        return Err("threads must be between 1 and 24".into());
+    if !(1..=MAX_CLI_THREADS).contains(&threads) {
+        return Err(format!("threads must be between 1 and {MAX_CLI_THREADS}"));
     }
     if threads == 1 && rayon::current_thread_index().is_none() {
         return Ok(work());
@@ -132,7 +135,7 @@ pub fn discard<T: Send + 'static>(value: T) {
 }
 
 /// Execution entry point for resource-declared jobs. The legacy CLI keeps its
-/// existing 1–24 validation. This entry point accepts an explicit nonzero team.
+/// existing 1–MAX_CLI_THREADS validation. This entry point accepts an explicit nonzero team.
 pub fn with_team<T: Send>(
     threads: std::num::NonZeroUsize,
     work: impl FnOnce() -> T + Send,
