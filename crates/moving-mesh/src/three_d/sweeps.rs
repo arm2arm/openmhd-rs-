@@ -45,6 +45,24 @@ impl std::fmt::Display for SweepError3 {
 }
 impl std::error::Error for SweepError3 {}
 
+/// Whether every entry is finite; the order of the test does not matter.
+fn all_finite<const N: usize>(rows: &[[f64; N]]) -> bool {
+    mhd_parallel::map_indexed(rows.len().div_ceil(FINITE_CHUNK), FINITE_GRAIN, |c| {
+        let end = rows.len().min((c + 1) * FINITE_CHUNK);
+        rows[c * FINITE_CHUNK..end]
+            .iter()
+            .flatten()
+            .all(|x| x.is_finite())
+    })
+    .into_iter()
+    .all(|finite| finite)
+}
+const FINITE_CHUNK: usize = 16384;
+const FINITE_GRAIN: std::num::NonZeroUsize = std::num::NonZeroUsize::MIN;
+
+/// Minimum rows per task for the per-face and per-owner exchange passes.
+const EXCHANGE_GRAIN: std::num::NonZeroUsize = std::num::NonZeroUsize::new(1024).unwrap();
+
 #[derive(Clone, Copy, Debug)]
 pub struct FaceSweep3 {
     /// Signed volume swept outward from the canonical left cell.
@@ -70,6 +88,11 @@ pub struct SharedSweeps3 {
     predictor: bool,
     faces: BTreeMap<FaceKey3, FaceSweep3>,
     owners: Vec<CellId>,
+    /// Owner rows of every face in key order, and each owner's incident faces
+    /// in the same order, so exchanges reproduce the canonical per-cell sums.
+    incidence: Incidence,
+    /// Index of each face, in key order, in the start and end geometries.
+    endpoint_faces: Vec<[Option<usize>; 2]>,
     pub components: Vec<ComponentSweep3>,
     pub max_raw_relative_defect: f64,
     pub max_corrected_relative_defect: f64,
@@ -78,10 +101,98 @@ pub struct SharedSweeps3 {
     pub max_relative_face_correction: f64,
 }
 
+/// [`SweepExchange3`] as rows: faces in the key order of [`SharedSweeps3::faces`],
+/// cell increments in the order of [`SharedSweeps3::owners`].
+pub struct SweepExchangeRows3<const N: usize> {
+    pub faces: Vec<[f64; N]>,
+    pub cell_increments: Vec<[f64; N]>,
+}
+
 pub struct SweepExchange3<const N: usize> {
     /// The single corrected exchange for every canonical face. Positive leaves the left owner.
     pub faces: BTreeMap<FaceKey3, [f64; N]>,
     pub cell_increments: BTreeMap<CellId, [f64; N]>,
+}
+
+/// Owner rows of one canonical face.
+#[derive(Clone, Copy, Debug)]
+enum FaceRows {
+    /// Interior face between two distinct owners: (lo, hi).
+    Pair(usize, usize),
+    /// Interior face of an owner with its own periodic image; it exchanges nothing.
+    SelfImage,
+    Boundary(usize),
+}
+
+/// Index form of the canonical face catalog. `cell_faces[offsets[i]..offsets[i + 1]]`
+/// lists owner `i`'s incident faces in ascending key order with the sign of
+/// their contribution (`true` adds, `false` subtracts the face exchange).
+#[derive(Clone, Debug, Default)]
+struct Incidence {
+    faces: Vec<FaceRows>,
+    /// Graph correction of each face, in key order.
+    corrections: Vec<f64>,
+    offsets: Vec<usize>,
+    cell_faces: Vec<(usize, bool)>,
+}
+
+impl Incidence {
+    fn new(
+        faces: &BTreeMap<FaceKey3, FaceSweep3>,
+        index: &BTreeMap<CellId, usize>,
+    ) -> Result<Self, SweepError3> {
+        let row = |id: &CellId| -> Result<usize, SweepError3> {
+            index.get(id).copied().ok_or(SweepError3::ExchangeCatalog)
+        };
+        let rows = faces
+            .keys()
+            .map(|key| {
+                Ok(match key {
+                    FaceKey3::Interior { lo, hi, .. } if lo == hi => FaceRows::SelfImage,
+                    FaceKey3::Interior { lo, hi, .. } => FaceRows::Pair(row(lo)?, row(hi)?),
+                    FaceKey3::Boundary { cell, .. } => FaceRows::Boundary(row(cell)?),
+                })
+            })
+            .collect::<Result<Vec<_>, SweepError3>>()?;
+        let n = index.len();
+        let mut counts = vec![0_usize; n + 1];
+        for face in &rows {
+            match *face {
+                FaceRows::Pair(lo, hi) => {
+                    counts[lo + 1] += 1;
+                    counts[hi + 1] += 1;
+                }
+                FaceRows::Boundary(cell) => counts[cell + 1] += 1,
+                FaceRows::SelfImage => {}
+            }
+        }
+        for i in 0..n {
+            counts[i + 1] += counts[i];
+        }
+        let offsets = counts.clone();
+        let mut next = counts;
+        let mut cell_faces = vec![(0, false); offsets[n]];
+        let mut push = |cell: usize, entry| {
+            cell_faces[next[cell]] = entry;
+            next[cell] += 1;
+        };
+        for (j, face) in rows.iter().enumerate() {
+            match *face {
+                FaceRows::Pair(lo, hi) => {
+                    push(lo, (j, false));
+                    push(hi, (j, true));
+                }
+                FaceRows::Boundary(cell) => push(cell, (j, false)),
+                FaceRows::SelfImage => {}
+            }
+        }
+        Ok(Self {
+            faces: rows,
+            corrections: faces.values().map(|s| s.correction).collect(),
+            offsets,
+            cell_faces,
+        })
+    }
 }
 
 #[derive(Clone, Copy)]
@@ -354,11 +465,13 @@ impl SharedSweeps3 {
             return Err(SweepError3::NonFinite);
         }
         let mut faces = BTreeMap::<FaceKey3, FaceSweep3>::new();
+        // The last face of each key in the start and end geometries.
+        let mut sources = BTreeMap::<FaceKey3, [Option<usize>; 2]>::new();
         let stages = [
             (start, Some(old), if new.is_some() { 0.5 } else { 1.0 }),
             (end, new, 0.5),
         ];
-        for (geometry, rates, share) in stages {
+        for (side, (geometry, rates, share)) in stages.into_iter().enumerate() {
             let endpoint = if let Some(r) = rates {
                 Some(face_rows(
                     geometry.faces().len(),
@@ -374,6 +487,7 @@ impl SharedSweeps3 {
                 None
             };
             for (i, f) in geometry.faces().iter().enumerate() {
+                sources.entry(f.key).or_insert([None; 2])[side] = Some(i);
                 let entry = faces.entry(f.key).or_insert(FaceSweep3 {
                     raw: 0.0,
                     correction: 0.0,
@@ -481,12 +595,16 @@ impl SharedSweeps3 {
             }
             max_corrected_relative_defect = max_corrected_relative_defect.max(relative);
         }
+        let incidence = Incidence::new(&faces, &index)?;
+        let endpoint_faces = sources.into_values().collect();
         Ok(Self {
             start_epoch: start.epoch(),
             end_epoch: end.epoch(),
             predictor: new.is_none(),
             faces,
             owners,
+            incidence,
+            endpoint_faces,
             components,
             max_raw_relative_defect,
             max_corrected_relative_defect,
@@ -503,62 +621,92 @@ impl SharedSweeps3 {
         old: &BTreeMap<CellId, [f64; N]>,
         predicted: Option<&BTreeMap<CellId, [f64; N]>>,
     ) -> Result<SweepExchange3<N>, SweepError3> {
-        let valid = |q: &BTreeMap<CellId, [f64; N]>| {
-            q.keys().copied().eq(self.owners.iter().copied())
-                && q.values().flatten().all(|x| x.is_finite())
-        };
+        let owned =
+            |q: &BTreeMap<CellId, [f64; N]>| q.keys().copied().eq(self.owners.iter().copied());
         if !physical.keys().eq(self.faces.keys())
+            || !owned(old)
+            || predicted.is_some_and(|q| !owned(q))
+        {
+            return Err(SweepError3::ExchangeCatalog);
+        }
+        let rows = |q: &BTreeMap<CellId, [f64; N]>| q.values().copied().collect::<Vec<_>>();
+        let physical: Vec<_> = physical.values().copied().collect();
+        let predicted = predicted.map(rows);
+        let rows = self.exchange_rows(&physical, &rows(old), predicted.as_deref())?;
+        Ok(SweepExchange3 {
+            faces: self.faces.keys().copied().zip(rows.faces).collect(),
+            cell_increments: self
+                .owners
+                .iter()
+                .copied()
+                .zip(rows.cell_increments)
+                .collect(),
+        })
+    }
+
+    /// Cell owners in the order of both endpoint geometries' cells.
+    pub fn owners(&self) -> &[CellId] {
+        &self.owners
+    }
+
+    /// For each face of [`Self::faces`] in key order, its index in the start
+    /// and in the end geometry's faces, or `None` where that endpoint lacks it.
+    pub fn endpoint_faces(&self) -> &[[Option<usize>; 2]] {
+        &self.endpoint_faces
+    }
+
+    /// [`Self::exchanges`] on rows: `physical` follows the key order of
+    /// [`Self::faces`], and `old` and `predicted` follow [`Self::owners`].
+    /// Returns the corrected face exchanges and the cell increments in those orders.
+    pub fn exchange_rows<const N: usize>(
+        &self,
+        physical: &[[f64; N]],
+        old: &[[f64; N]],
+        predicted: Option<&[[f64; N]]>,
+    ) -> Result<SweepExchangeRows3<N>, SweepError3> {
+        let valid = |q: &[[f64; N]]| q.len() == self.owners.len() && all_finite(q);
+        if physical.len() != self.faces.len()
             || !valid(old)
             || predicted.is_some() == self.predictor
             || predicted.is_some_and(|q| !valid(q))
         {
             return Err(SweepError3::ExchangeCatalog);
         }
-        let mut sums: BTreeMap<_, _> = self
-            .owners
-            .iter()
-            .map(|&id| (id, [Sum::default(); N]))
-            .collect();
-        let mut faces = BTreeMap::new();
-        for (&key, s) in &self.faces {
-            let mut ex = physical[&key];
-            match key {
-                FaceKey3::Interior { lo, hi, .. } => {
-                    if lo != hi {
-                        apply_correction(
-                            &mut ex,
-                            s.correction,
-                            &old[&lo],
-                            &old[&hi],
-                            predicted.map(|q| (&q[&lo], &q[&hi])),
-                        );
-                        for (k, x) in ex.iter().enumerate() {
-                            sums.get_mut(&lo).unwrap()[k].add(-*x);
-                            sums.get_mut(&hi).unwrap()[k].add(*x);
-                        }
-                    }
-                }
-                FaceKey3::Boundary { cell, .. } => {
-                    for (acc, x) in sums.get_mut(&cell).unwrap().iter_mut().zip(ex) {
-                        acc.add(-x);
-                    }
-                }
+        // Each face exchange is independent. Each owner then adds its incident
+        // exchanges in ascending key order, the order of the serial reference sum.
+        let incidence = &self.incidence;
+        let exchange = mhd_parallel::map_indexed(physical.len(), EXCHANGE_GRAIN, |j| {
+            let mut ex = physical[j];
+            if let FaceRows::Pair(lo, hi) = incidence.faces[j] {
+                apply_correction(
+                    &mut ex,
+                    incidence.corrections[j],
+                    &old[lo],
+                    &old[hi],
+                    predicted.map(|q| (&q[lo], &q[hi])),
+                );
             }
-            if !ex.iter().all(|x| x.is_finite()) {
-                return Err(SweepError3::NonFinite);
-            }
-            faces.insert(key, ex);
-        }
-        let cell_increments: BTreeMap<_, _> = sums
-            .into_iter()
-            .map(|(id, s)| (id, s.map(Sum::get)))
-            .collect();
-        if !cell_increments.values().flatten().all(|x| x.is_finite()) {
+            ex
+        });
+        if !all_finite(&exchange) {
             return Err(SweepError3::NonFinite);
         }
-        Ok(SweepExchange3 {
-            faces,
-            cell_increments,
+        let increments = mhd_parallel::map_indexed(self.owners.len(), EXCHANGE_GRAIN, |i| {
+            let mut sums = [Sum::default(); N];
+            let range = incidence.offsets[i]..incidence.offsets[i + 1];
+            for &(j, adds) in &incidence.cell_faces[range] {
+                for (acc, &x) in sums.iter_mut().zip(&exchange[j]) {
+                    acc.add(if adds { x } else { -x });
+                }
+            }
+            sums.map(Sum::get)
+        });
+        if !all_finite(&increments) {
+            return Err(SweepError3::NonFinite);
+        }
+        Ok(SweepExchangeRows3 {
+            faces: exchange,
+            cell_increments: increments,
         })
     }
 }

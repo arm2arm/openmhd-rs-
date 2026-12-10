@@ -1742,3 +1742,71 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > Do not touch Newton jobs 1564 and 1565, their run folder, or the freeze. They were built from 58317933, and this merge changes no code they use. Note that in the PR or the results file only if you think it needs saying.
 >
 > Reply with the new head SHA, the mergeable state and the check results.
+
+**20:23:13 · Orca (owner task relayed through the coordinator; time recorded when filed)**
+
+> Find out why the 64³ vortex solver uses only about 2 of 8 cores, then fix it
+>
+> The owner wants this done now and wants development to use as much of the available hardware as possible. Work quickly.
+>
+> Evidence so far (Newton, 10 Dec 2026, 19:45 CET)
+> - Jobs 1564 and 1565 run `m2c-c03-initial --projected-initial-v1 --dual-energy-v1 evolve periodic-orszag-tang-v1 64 8 <fixed|rigid-rest> 1.0 6144`.
+>   - Source: frozen commit 58317933 on branch `arm2arm/mhd-dual-energy`, PR #94.
+>   - Each job has 8 pinned cores (`--cpus-per-task=8`), with `RAYON_NUM_THREADS=8` and `OMP_NUM_THREADS=1`.
+> - `top -H` shows, in each job, one thread at 100% and the other 7–8 threads at 12–14%.
+> - Cumulative CPU after about 3.5 h wall time: main thread about 211 min; each worker thread about 35.7 min. So roughly 80% of wall time is serial, and each job uses about 2.2 of its 8 cores.
+> - Progress: step 831 of 6144 after 3.5 h, so about 26 h per run.
+> - The node (nnew001) has 48 cores and is 92% idle.
+> - perf, gdb and eu-stack are not installed there. The release binary is not stripped.
+>
+> Task
+> 1. Profile on this Mac. It has 18 cores (6 performance cores) and 128 GB of RAM, and `/usr/bin/sample` is available. You may `cargo install samply` in your own workspace if it helps.
+>    - Build commit 58317933 and current main.
+>    - Run the same 64³ case for a short stretch, either with a smaller end time or step count through existing arguments, or by sampling a few minutes of a normal run and then killing it. Use `RAYON_NUM_THREADS=8`.
+>    - Get per-thread call stacks, and say which functions or phases take the serial time and what share of wall time each takes.
+>    - Check whether the same hotspot exists on main without `--dual-energy-v1`, and in the fixed-mesh path versus the rigid-rest path.
+> 2. Message Opi straight away with the profile result, a few lines and non-blocking, as soon as you have it. Then continue with the fix without waiting for a reply.
+> 3. Fix it.
+>    - Parallelise or remove the serial work, so the case scales to 8 threads and beyond.
+>    - Base the branch on main if the hotspot is on main. If it exists only in the dual-energy code, branch from `arm2arm/mhd-dual-energy` and open the PR against that branch. Do not push to `arm2arm/mhd-dual-energy` itself.
+>    - Results must stay bit-for-bit what they were before the change, for every thread count where they were deterministic before. Prove it on short runs by comparing output and trace hashes at 1, 2, 4 and 8 threads, old against new.
+>    - If exact identity is impossible for some part, for example a reduction order, stop and tell Opi before changing it. Never loosen any gate or threshold.
+> 4. Measure. Record wall time per step at 1, 2, 4, 8 and, if useful, 16 threads, old against new, on the Mac.
+>    - You may also submit short scaling jobs on Newton to confirm the speedup on Linux, for example at 8, 16 and 32 cores.
+>    - Each job must run for one hour or less, as user arm2arm. Access details are in Opi's notes. [Login route and partition omitted here.]
+>    - There is no `/usr/bin/time` on the compute nodes, so use the bash `time` builtin or `date`. The sbatch build step takes about 15 minutes.
+>    - Report the job IDs.
+> 5. Open the PR with the profile, the fix, the identity evidence and the scaling table. You own the pull request you open until it is ready to merge: watch its checks and reviews, fix what fails or is asked, then report.
+>
+> Do not
+> - Touch Newton jobs 1564 and 1565, their run folder `dual-energy-20261210-58317933-r2`, the freeze files, or the PR #94 branch.
+> - Merge, or comment on, label or close GitHub issues.
+> - Start any run on Newton longer than one hour without Opi's OK.
+>
+> Report
+> 1. The profile: where the serial time goes.
+> 2. What you changed.
+> 3. Old and new time per step for each thread count.
+> 4. The bit-identity evidence.
+> 5. The PR link and its checks.
+> 6. The expected wall time of a full 64³ vortex run at 8 and 16 cores with the fix.
+
+**20:23:13 · Orca (owner message relayed through the coordinator; time recorded when filed)**
+
+> Owner: the fix is the goal
+> The owner has just asked again for the single-threaded part to be fixed, not only found. Treat the fix and the PR as the deliverable. Send the profile result to Opi as a non-blocking status note, then go straight on to the fix without waiting for a reply. Use as many Mac cores as help with builds and test runs.
+
+**20:23:13 · Orca (owner requirement relayed through the coordinator; time recorded when filed)**
+
+> Owner: Peano–Hilbert ordering for load balance
+> New owner requirement for load balance: work must be distributed across cores, and exchanged between them, along a Peano–Hilbert space-filling curve.
+>
+> 1. Finish the current bottleneck fix first, keeping it bit-identical.
+> 2. Then order the per-cell and per-face parallel work by Peano–Hilbert key. Split it into contiguous curve ranges of balanced cost, so each thread gets a compact, cache-local block. Do the exchanges along the same ordering.
+>    - First check whether the repo already has Peano–Hilbert keys, for example in the gravity or cosmology crates, and reuse them.
+> 3. Keep results bit-identical. The curve should decide which thread does which cell; per-cell arithmetic and every reduction must keep their current order.
+>    - If you find that a true memory reordering along the curve is needed for the speedup, and it changes bits, stop and tell Opi with the measured gain before doing it.
+> 4. Measure it separately: time per step and per-thread load (busy time per thread) at 8 and 16 threads, before and after the curve ordering.
+> 5. If it is small, include it in the same PR. Otherwise make it a second PR stacked on the first.
+>
+> Report the load-balance numbers alongside the earlier timing table.
