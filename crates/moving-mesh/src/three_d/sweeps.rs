@@ -101,6 +101,13 @@ pub struct SharedSweeps3 {
     pub max_relative_face_correction: f64,
 }
 
+/// [`SweepExchange3`] as rows: faces in the key order of [`SharedSweeps3::faces`],
+/// cell increments in the order of [`SharedSweeps3::owners`].
+pub struct SweepExchangeRows3<const N: usize> {
+    pub faces: Vec<[f64; N]>,
+    pub cell_increments: Vec<[f64; N]>,
+}
+
 pub struct SweepExchange3<const N: usize> {
     /// The single corrected exchange for every canonical face. Positive leaves the left owner.
     pub faces: BTreeMap<FaceKey3, [f64; N]>,
@@ -625,10 +632,15 @@ impl SharedSweeps3 {
         let rows = |q: &BTreeMap<CellId, [f64; N]>| q.values().copied().collect::<Vec<_>>();
         let physical: Vec<_> = physical.values().copied().collect();
         let predicted = predicted.map(rows);
-        let (faces, cells) = self.exchange_rows(&physical, &rows(old), predicted.as_deref())?;
+        let rows = self.exchange_rows(&physical, &rows(old), predicted.as_deref())?;
         Ok(SweepExchange3 {
-            faces: self.faces.keys().copied().zip(faces).collect(),
-            cell_increments: self.owners.iter().copied().zip(cells).collect(),
+            faces: self.faces.keys().copied().zip(rows.faces).collect(),
+            cell_increments: self
+                .owners
+                .iter()
+                .copied()
+                .zip(rows.cell_increments)
+                .collect(),
         })
     }
 
@@ -651,7 +663,7 @@ impl SharedSweeps3 {
         physical: &[[f64; N]],
         old: &[[f64; N]],
         predicted: Option<&[[f64; N]]>,
-    ) -> Result<(Vec<[f64; N]>, Vec<[f64; N]>), SweepError3> {
+    ) -> Result<SweepExchangeRows3<N>, SweepError3> {
         let valid = |q: &[[f64; N]]| q.len() == self.owners.len() && all_finite(q);
         if physical.len() != self.faces.len()
             || !valid(old)
@@ -692,7 +704,10 @@ impl SharedSweeps3 {
         if !all_finite(&increments) {
             return Err(SweepError3::NonFinite);
         }
-        Ok((exchange, increments))
+        Ok(SweepExchangeRows3 {
+            faces: exchange,
+            cell_increments: increments,
+        })
     }
 }
 

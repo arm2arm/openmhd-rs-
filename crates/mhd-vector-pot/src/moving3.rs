@@ -1713,8 +1713,10 @@ impl PeriodicMhd3 {
             .map(|r| averages_on_sweep(sweep, (r.epoch, &r.average_rows, &r.averages)))
             .transpose()?;
         // Cells and sweep owners share one order (checked when the sweep was built).
-        let (face_exchanges, increments) =
-            sweep.exchange_rows(&integrated, &averages, predicted.as_deref())?;
+        let sweeps::SweepExchangeRows3 {
+            faces: face_exchanges,
+            cell_increments: increments,
+        } = sweep.exchange_rows(&integrated, &averages, predicted.as_deref())?;
         let rows = parallel::map(self.state.len(), |i| {
             let s = &self.state[i];
             let c = &end_g.cells()[i];
@@ -1883,7 +1885,9 @@ impl PeriodicMhd3 {
                 averages_on_sweep(sweep, (epoch, &r.entropy_average_rows, &r.entropy_averages))
             })
             .transpose()?;
-        let (_, increments) = sweep.exchange_rows(&integrated, &averages, predicted.as_deref())?;
+        let increments = sweep
+            .exchange_rows(&integrated, &averages, predicted.as_deref())?
+            .cell_increments;
         let gamma = self.model.eos.gamma();
         let translation = end.translation.unwrap_or([0.; 3]);
         let n = trial.len();
