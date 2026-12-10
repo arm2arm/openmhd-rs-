@@ -1633,3 +1633,47 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > - Keep the shared clock and the default behaviour unchanged.
 > - Do not merge. Do not comment on, label or close GitHub issues. Per-cell MHD (#14) stays out of this work.
 > - You own the pull request you open until it is ready to merge. Watch its checks and reviews, and fix what fails or is asked. Then report with the PR link, the head commit, the check results, the timings and the accuracy numbers against the frozen criteria.
+
+**13:40:00 · Orca (owner decision and task relayed through the coordinator; time recorded when filed)**
+
+> Repository arm2arm/openmhd-rs-, Rust moving-Voronoi MHD with a vector potential (crates/mhd-vector-pot). Base: current origin/main (d5289376 or later).
+>
+> Background. M2 closed on 9 December 2026 as executed but not passed. One failure was the rigid 64³ vortex in C03, which lost positivity at step 1092 (t = 0.1774). A replay with per-cell output found the cause. In the failing cell (60, 30, 14), in a thin z-column, the Mach number relative to the mesh rose from 3.5 to 30, and kinetic energy reached 97% of the total. Internal energy, computed as total minus kinetic minus magnetic, was drained by a face-flux imbalance. That is truncation error amplified by the uniform flow through the rigid mesh, not a defect in the rigid motion itself. The fixed-mesh vortex also fell to a minimum pressure of 7.8e-4 at t = 0.618 before it recovered. Evidence: benchmarks/m2/c03/RESULTS.md, diagnose_rigid_vortex.py, the replay sbatch files and the `--watch` option in crates/mhd-vector-pot/examples/m2c-c03-initial.rs (all on main since PR #89, 026d6524).
+>
+> Owner decision (10 December 2026): add a dual-energy (entropy) update for fast-flow cells. This must be merged before per-cell MHD time steps (#14) start.
+>
+> Task:
+> 1. Design, and write the design into the PR description before running any benchmark. Use an AREPO-style entropy switch (Springel 2010): carry an advected entropy variable (ρA with A = P/ρ^γ, fluxed with the mass flux). In cells where the thermal energy is a small fraction of the total, or of the kinetic plus magnetic energy, set pressure from the entropy instead of from E − kinetic − magnetic. Elsewhere, resynchronize the entropy from the energy. The switch must stay off in shocks. State the criterion and the threshold values, and say how total energy is resynchronized when the entropy branch is used. State every place where pressure enters (reconstruction, the Riemann solver, CFL, outputs) and which value each one uses.
+> 2. Make it opt-in, behind a flag or profile. With it off, every existing output must stay byte-identical, and the current default and the frozen M1/M2 profiles must not change.
+> 3. Before running anything, commit a freeze json with:
+>    - the rigid 64³ vortex, with the C03 setup and endpoint, must keep positive pressure everywhere to the end. Also record minimum pressure, energy budgets, divergence and the C03 accuracy and spectrum metrics, reported against the old C03 limits without changing those limits;
+>    - the fixed 64³ vortex, measured the same way;
+>    - no-regression checks with the switch on: the M1 shock-tube and Brio–Wu cases, with set tolerances against the switch-off results, and evidence that the switch does not fire inside shocks;
+>    - switch-off byte-identity on the existing release controls.
+>    Never loosen a threshold after measuring.
+> 4. Run on this Mac. Before any run on Newton or another cluster, ask me with an estimate in node-hours and wait; the owner decides. (For reference, the rigid 64³ replay on Newton took about 0.67 node-hours.)
+> 5. Open one PR to main with the code, the freeze, the results, and plots if they help. You own the pull request you open until it is ready to merge. Watch its checks and fix what fails, then report with the PR link, the head commit, the check results and each frozen check's result. A separate reviewer will read it after you report.
+>
+> Do not merge. Do not comment on, label or close GitHub issues. Per-cell MHD (#14) and the gravity code stay out of this work.
+
+**14:05:00 · Orca (coordinator answer, relayed to Claude Code; time recorded when filed)**
+
+> Approved copying the pinned Athena++ CT vortex 128³ endpoint table from Newton for the Mac accuracy reduction; the coordinator copied it (SHA-256 c960f3a6…). Do not commit it.
+
+**14:27:00 · Orca (owner decision relayed through the coordinator; time recorded when filed)**
+
+> Owner decision (10 December 2026): the two long validation runs move to Newton. They are the fixed 64³ and the rigid 64³ C03 vortex, both with the dual-energy switch on. No other Newton compute is approved.
+>
+> Keep preparing the branch and its short checks on the Mac. That means the design in the PR, the freeze json committed before any run, the switch-off byte-identity checks, the shock-tube and Brio–Wu no-regression checks, and the unit tests. Do not change the frozen endpoints, thresholds or required diagnostics. The single-PR plan with a separate review afterwards stays.
+>
+> When the freeze and the required controls are ready, stage and submit the two runs yourself: [Newton access route and run-folder location; private endpoints redacted]. Submit as user arm2arm, never as root, and check with `squeue -u arm2arm`. Before you submit, check squeue and the run folders for an existing submission of these runs, and do not submit twice. Make a new dated campaign folder for this. The C03 replay sbatch files on main (from PR #89) show the earlier layout and build steps. Build on Newton from the exact pushed commit that holds the freeze, and record that SHA in each run folder. Pin the inputs by hash. Submit two independent jobs (no dependency between them), so they can run at the same time if nodes are free. Do not touch any other job in the queue. Do not resubmit or extend the runs, and do not run anything else on Newton, without asking me first.
+>
+> When both are submitted, send me the two Slurm job IDs, the source commit, the run folder, and the expected runtime in wall hours and node-hours for each, before you continue. When they finish, fetch the results, evaluate them against the freeze, and put them in the PR.
+
+**14:28:00 · Claude Code (user, in this session)**
+
+> can u handoff to codex?
+
+**14:29:00 · Codex (worktree handoff; time recorded when received)**
+
+> You are taking over an in-progress task from Claude Code, at the user's request ("can u handoff to codex?"). You now own it until the PR is ready to merge. Work in THIS worktree: /Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy, branch arm2arm/mhd-dual-energy, base origin/main d5289376. All code so far is UNCOMMITTED in this worktree (nothing committed, pushed, or submitted yet). Do not discard it.
