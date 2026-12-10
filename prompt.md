@@ -1692,3 +1692,27 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **15:10:07 · Orca (coordinator reply relaying owner approval; time recorded when received)**
 
 > Yes. The owner approved this retry. Submit exactly one replacement for each motion, fixed and rigid-rest, from 58317933 with the same frozen arguments and resources, as two independent jobs under arm2arm. Run squeue -u arm2arm first and make sure no replacement is already queued. Keep the failed job records and use new run directories. Run the solver directly under srun and take the elapsed time from the shell built-in, but keep the exit-code capture, finished.txt and failing the job when the solver fails. If the sbatch template lives in the repository, commit the fix to the PR branch. Do not report a job as running from squeue alone, because the earlier jobs showed RUNNING while they were building. Send me the new job IDs, the run folder, the time each one reached solver startup (non-empty trace with the first evolution steps) and the revised finish estimate. Nothing else runs on Newton.
+
+**17:39:12 · Codex (user, in this session)**
+
+> if Review is pending. chan you review and merge ?
+
+**17:42:02 · Codex (user, in this session)**
+
+> for speedup can u run them on both nodes? nnew001-002? so totally 96 cores
+
+**17:49:00 · Orca (owner task relayed through the coordinator; time recorded when filed)**
+
+> The owner asked me to fix PR #94 (https://github.com/arm2arm/openmhd-rs-/pull/94). The only problem is a merge conflict: GitHub shows it as CONFLICTING. All three checks passed at head ca71cd72.
+>
+> Cause: I merged docs-only PR #95 into main at 17:48 (merge commit 20c4c2d2). It appended an entry to prompt.md, and #94 also appends to prompt.md. Main is 2 commits ahead of the merge base d5289376, and they change only docs/ROADMAP.md, docs/REFERENCES.md and prompt.md. No source, test or benchmark file changed.
+>
+> Please do this:
+> 1. In the mhd-dual-energy workspace, fetch origin and merge origin/main into arm2arm/mhd-dual-energy with a merge commit. Do not rebase or force-push, so the existing history and the frozen commit 58317933 stay reachable.
+> 2. Resolve prompt.md by keeping both entries in date order: main's roadmap entry and this branch's entries. Change nothing else.
+> 3. Push, and confirm that GitHub shows #94 as MERGEABLE. Watch the checks on the new head until they pass, and fix anything that fails.
+> 4. Leave the PR as a draft and do not merge it.
+>
+> Do not touch Newton jobs 1564 and 1565, their run folder, or the freeze. They were built from 58317933, and this merge changes no code they use. Note that in the PR or the results file only if you think it needs saying.
+>
+> Reply with the new head SHA, the mergeable state and the check results.
