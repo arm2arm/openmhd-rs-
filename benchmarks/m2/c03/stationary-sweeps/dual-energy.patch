@@ -1,5 +1,5 @@
 diff --git a/crates/mhd-vector-pot/src/moving3.rs b/crates/mhd-vector-pot/src/moving3.rs
-index 5acf97d22eb523fafcc0270a9e25b99356cf3534..bd5ed69141b99e6fe797f45c0e68ef8a56fcfd57 100644
+index 5acf97d22eb523fafcc0270a9e25b99356cf3534..9ced32944d1fe0344a8ddcc7cc2f439086956f8c 100644
 --- a/crates/mhd-vector-pot/src/moving3.rs
 +++ b/crates/mhd-vector-pot/src/moving3.rs
 @@ -512,6 +512,8 @@ struct DualState3 {
@@ -113,3 +113,14 @@ index 5acf97d22eb523fafcc0270a9e25b99356cf3534..bd5ed69141b99e6fe797f45c0e68ef8a
                  increment: corrector_increment.as_ref(),
                  origin,
              },
+@@ -1949,8 +1994,8 @@ impl PeriodicMhd3 {
+             old: self,
+             endpoint: end_g,
+             rates: &predicted,
+-            predictor_sweep: &predictor_sweep,
+-            sweep: &heun_sweep,
++            predictor_sweep,
++            sweep: heun_sweep,
+             dt,
+             end_time,
+         })?;
