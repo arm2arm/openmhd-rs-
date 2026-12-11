@@ -38,3 +38,4 @@ Order	UTC date	Series	Local label	Change
 37	2026-12-11	cloud	8d290dec	Collect REANA outputs by exact file and resume the existing preflight
 38	2026-12-11	cloud	519ebc17	Archive the moving cloud REANA pair and its failed density gate
 39	2026-12-11	cloud	5c0891ed	Freeze the unmagnetized HLLD cloud comparator
+40	2026-12-11	cloud	5218506b	Select and count guarded HLLD cloud face fluxes

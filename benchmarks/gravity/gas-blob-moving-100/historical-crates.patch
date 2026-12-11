@@ -1,14 +1,20 @@
 diff --git a/crates/cosmology/examples/gas-blob-moving-100.rs b/crates/cosmology/examples/gas-blob-moving-100.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..34385b28e1d3ba7b85ddd9012e5d63d9fe429d09
+index 0000000000000000000000000000000000000000..b02b61f645aee6c5076fea1199f7af2a4c30c161
 --- /dev/null
 +++ b/crates/cosmology/examples/gas-blob-moving-100.rs
-@@ -0,0 +1,541 @@
+@@ -0,0 +1,609 @@
 +//! Periodic, unmagnetized, adaptive 100-cell pre-stellar contraction benchmark.
 +use cosmology::{ComovingParticle, EntityId, ParticleId, ParticleMesh, Vec3};
 +use galaxy_types::CellId;
-+use mhd_core::{Conservative, IdealGas, Primitive, dot};
-+use mhd_vector_pot::moving3::{CellState3, Model3, PeriodicMhd3, Result};
++use mhd_core::{
++    Conservative, FaceCompletion, FluxMethod, IdealGas, Primitive, RiemannSolver, dot,
++    riemann_with_solver,
++};
++use mhd_vector_pot::moving3::{
++    CellState3, CoupledMethods3, FaceReconstruction3, Model3, PeriodicMhd3, Result,
++    UnmagnetizedHlldFaces3,
++};
 +use moving_mesh::three_d::{Boundary3, CellGeometry3, Domain3, Generator3, Image3};
 +use std::{collections::BTreeMap, sync::OnceLock};
 +
@@ -118,7 +124,7 @@ index 0000000000000000000000000000000000000000..34385b28e1d3ba7b85ddd9012e5d63d9
 +    total * h.into_iter().product::<f64>()
 +}
 +
-+fn initial_gas() -> Result<PeriodicMhd3> {
++fn initial_gas(contact: bool) -> Result<PeriodicMhd3> {
 +    let domain = Domain3 {
 +        anchor: [0.; 3],
 +        width: [BOX_LENGTH; 3],
@@ -137,7 +143,7 @@ index 0000000000000000000000000000000000000000..34385b28e1d3ba7b85ddd9012e5d63d9
 +    let motion = sites.iter().map(|site| (site.id, [0.; 3])).collect();
 +    let eos = IdealGas::new(GAMMA)?;
 +    let excess = OnceLock::new();
-+    PeriodicMhd3::from_conserved_integrals(
++    PeriodicMhd3::from_conserved_integrals_with_methods(
 +        domain,
 +        &sites,
 +        motion,
@@ -146,6 +152,14 @@ index 0000000000000000000000000000000000000000..34385b28e1d3ba7b85ddd9012e5d63d9
 +            mean_field: [0.; 3],
 +            reference_velocity: [0.; 3],
 +            field_scale: 1.,
++        },
++        CoupledMethods3 {
++            face: if contact {
++                FaceReconstruction3::LimitedLinearUnmagnetizedHlldDiagnostic
++            } else {
++                FaceReconstruction3::LimitedLinear
++            },
++            ..CoupledMethods3::default()
 +        },
 +        |geometry, owner| {
 +            let cell = geometry.cell(owner)?;
@@ -450,10 +464,48 @@ index 0000000000000000000000000000000000000000..34385b28e1d3ba7b85ddd9012e5d63d9
 +    Ok(())
 +}
 +
-+fn run(name: &str) -> Result<()> {
++fn contact_preflight(gas: &PeriodicMhd3) -> Result<()> {
++    let velocity = [0.1, 0., 0.];
++    let left = Primitive {
++        density: 1.,
++        velocity,
++        pressure: 1.,
++        magnetic: [0.; 3],
++    };
++    let right = Primitive {
++        density: 2.,
++        ..left
++    };
++    let flux = riemann_with_solver(
++        IdealGas::new(GAMMA)?,
++        left,
++        right,
++        [1., 0., 0.],
++        velocity,
++        FaceCompletion::SignalWeighted,
++        RiemannSolver::Hlld,
++    )?;
++    let counts = gas
++        .unmagnetized_hlld_faces()
++        .ok_or("missing diagnostic face methods")?;
++    if flux.method != FluxMethod::Hlld
++        || flux.fluid[0] != 0.
++        || counts.hlld == 0
++        || counts.hlld + counts.hll_fallback + counts.upwind != 3 * COUNT
++    {
++        return Err("unmagnetized HLLD contact or stage selection failed".into());
++    }
++    println!("metric contact_preflight 1");
++    Ok(())
++}
++
++fn run(name: &str, contact: bool) -> Result<()> {
 +    println!("case {name}");
 +    registration();
-+    let mut gas = initial_gas()?;
++    let mut gas = initial_gas(contact)?;
++    if contact {
++        println!("metric unmagnetized_hlld 1");
++    }
 +    let mesh = (name != "control")
 +        .then(|| ParticleMesh::new(PM_SIDE, BOX_LENGTH))
 +        .transpose()?;
@@ -471,12 +523,16 @@ index 0000000000000000000000000000000000000000..34385b28e1d3ba7b85ddd9012e5d63d9
 +    snapshot(&gas, 0, 0);
 +    if name == "preflight" {
 +        preflight(&mut gas, &field)?;
++        if contact {
++            contact_preflight(&gas)?;
++        }
 +        budget.print();
 +        return Ok(());
 +    }
 +
 +    let stop = FREE_FALL_FRACTION * std::f64::consts::PI / 8.0_f64.sqrt();
 +    let mut steps = 0;
++    let mut fluxes = UnmagnetizedHlldFaces3::default();
 +    for frame in 1..SNAPSHOTS {
 +        let target = stop * frame as f64 / (SNAPSHOTS - 1) as f64;
 +        while gas.time() < target {
@@ -503,6 +559,11 @@ index 0000000000000000000000000000000000000000..34385b28e1d3ba7b85ddd9012e5d63d9
 +                    budget.kick(&mut gas, &field, dt / 2.)?;
 +                }
 +                let (report, predictor) = gas.step_with_predictor(dt)?;
++                for counts in report.unmagnetized_hlld_faces.into_iter().flatten() {
++                    fluxes.hlld += counts.hlld;
++                    fluxes.hll_fallback += counts.hll_fallback;
++                    fluxes.upwind += counts.upwind;
++                }
 +                budget.observe(
 +                    &predictor.cells,
 +                    &predictor.field,
@@ -531,25 +592,132 @@ index 0000000000000000000000000000000000000000..34385b28e1d3ba7b85ddd9012e5d63d9
 +        snapshot(&gas, frame, steps);
 +    }
 +    budget.print();
++    if contact {
++        println!("metric faces_hlld {}", fluxes.hlld);
++        println!("metric faces_hll_fallback {}", fluxes.hll_fallback);
++        println!("metric faces_upwind {}", fluxes.upwind);
++    }
 +    Ok(())
 +}
 +
 +fn main() -> Result<()> {
 +    let args: Vec<_> = std::env::args().skip(1).collect();
 +    match args.as_slice() {
-+        [name] if matches!(name.as_str(), "preflight" | "gravity" | "control") => run(name),
++        [name] if matches!(name.as_str(), "preflight" | "gravity" | "control") => run(name, false),
++        [flag, name] if flag == "--unmagnetized-hlld"
++            && matches!(name.as_str(), "preflight" | "gravity" | "control") => run(name, true),
 +        [name] if name == "--registration" => {
 +            registration();
 +            Ok(())
 +        }
-+        _ => Err("usage: gas-blob-moving-100 {preflight|gravity|control|--registration}".into()),
++        _ => Err("usage: gas-blob-moving-100 [--unmagnetized-hlld] {preflight|gravity|control|--registration}".into()),
 +    }
 +}
+diff --git a/crates/mhd-vector-pot/examples/m2c-alfven.rs b/crates/mhd-vector-pot/examples/m2c-alfven.rs
+index 15fbc7ce7d939e768957d57fea0ef5602c4b5930..e728982bc03c1ed6619c52910ba6f6c9bfdbdb3e 100644
+--- a/crates/mhd-vector-pot/examples/m2c-alfven.rs
++++ b/crates/mhd-vector-pot/examples/m2c-alfven.rs
+@@ -455,6 +455,11 @@ fn induction_rates(
+             baseline = sim.induction_rate_diagnostics()?;
+             let schema = match sim.face_reconstruction() {
+                 FaceReconstruction3::LimitedLinear => "m2c-oblique-induction-rates-v1",
++                FaceReconstruction3::LimitedLinearUnmagnetizedHlldDiagnostic => {
++                    return Err(
++                        "unmagnetized cloud diagnostic is unavailable for Alfvén waves".into(),
++                    );
++                }
+                 FaceReconstruction3::LimitedLinearResolvedFaces => {
+                     "m2c-oblique-induction-resolved-face-rates-v1"
+                 }
 diff --git a/crates/mhd-vector-pot/src/moving3.rs b/crates/mhd-vector-pot/src/moving3.rs
-index c54ed3e18e609319ead358b98d3f94a00df567df..e7b1b017577c2560b58a6f16da7e8e0e289d2e4a 100644
+index c54ed3e18e609319ead358b98d3f94a00df567df..2f4d444cf7e55fa88eb9c9826e620fb28d935471 100644
 --- a/crates/mhd-vector-pot/src/moving3.rs
 +++ b/crates/mhd-vector-pot/src/moving3.rs
-@@ -1455,13 +1455,83 @@ impl PeriodicMhd3 {
+@@ -153,6 +153,8 @@ pub enum MagneticReconstruction3 {
+ pub enum FaceReconstruction3 {
+     #[default]
+     LimitedLinear,
++    /// Limited-linear traces with unblended HLLD on an unmagnetized product mesh.
++    LimitedLinearUnmagnetizedHlldDiagnostic,
+     /// Use owner-cell states on roundoff-area faces and keep those faces out of gas limiting.
+     LimitedLinearResolvedFaces,
+     /// Also keep roundoff-area faces out of the potential limiter.
+@@ -262,6 +264,15 @@ pub struct StepReport3 {
+     pub cartesian_departure_sides: [Option<DepartureSide3>; 2],
+     /// Whole-face fallbacks at the old state and endpoint predictor.
+     pub face_reconstruction_fallbacks: [usize; 2],
++    /// Old and predictor face methods in the opt-in unmagnetized diagnostic.
++    pub unmagnetized_hlld_faces: [Option<UnmagnetizedHlldFaces3>; 2],
++}
++
++#[derive(Clone, Copy, Debug, Default)]
++pub struct UnmagnetizedHlldFaces3 {
++    pub hlld: usize,
++    pub hll_fallback: usize,
++    pub upwind: usize,
+ }
+ 
+ /// Actual first-stage state on the same endpoint cells as the accepted step.
+@@ -393,6 +404,7 @@ struct Epoch {
+     face_fits: Option<CellAverageFaceFits>,
+     gas_limiter_faces: Option<Vec<bool>>,
+     limit_potential_on_resolved_faces: bool,
++    unmagnetized_hlld_diagnostic: bool,
+ }
+ 
+ struct StageGeometry<'a> {
+@@ -500,6 +512,11 @@ impl Epoch {
+             FaceReconstruction3::LimitedLinearResolvedFaces
+                 | FaceReconstruction3::LimitedLinearResolvedLimiters
+         );
++        let unmagnetized_hlld_diagnostic =
++            methods.face == FaceReconstruction3::LimitedLinearUnmagnetizedHlldDiagnostic;
++        if unmagnetized_hlld_diagnostic && !support.is_cartesian_product() {
++            return Err("unmagnetized HLLD diagnostic requires product geometry".into());
++        }
+         if translation.is_some()
+             && methods != SPLIT_TRANSLATED_METRIC
+             && methods != SPLIT_RESOLVED_FACES_METRIC
+@@ -520,8 +537,9 @@ impl Epoch {
+         let fits = parallel::map(mesh.cells().len(), |i| CellFits::build(mesh, i))
+             .into_iter()
+             .collect::<Result<_>>()?;
+-        let uses_cell_averages =
+-            methods.face != FaceReconstruction3::LimitedLinear && !use_resolved_faces;
++        let uses_cell_averages = methods.face != FaceReconstruction3::LimitedLinear
++            && !unmagnetized_hlld_diagnostic
++            && !use_resolved_faces;
+         let face_fits = uses_cell_averages
+             .then(|| CellAverageFaceFits::build(support.geometry(), &sampler.fits, methods.face))
+             .transpose()?;
+@@ -537,6 +555,7 @@ impl Epoch {
+             gas_limiter_faces,
+             limit_potential_on_resolved_faces: methods.face
+                 == FaceReconstruction3::LimitedLinearResolvedLimiters,
++            unmagnetized_hlld_diagnostic,
+         })
+     }
+ 
+@@ -579,6 +598,7 @@ struct Rates {
+     average_rows: Vec<[f64; 8]>,
+     timestep_limit: f64,
+     face_reconstruction_fallbacks: usize,
++    unmagnetized_hlld_faces: Option<UnmagnetizedHlldFaces3>,
+     /// Entropy fluxes and shock flags; present only with the dual-energy closure.
+     dual: Option<DualRates>,
+ }
+@@ -1215,6 +1235,10 @@ impl PeriodicMhd3 {
+     pub fn face_reconstruction_fallbacks(&self) -> usize {
+         self.staged.face_reconstruction_fallbacks
+     }
++    /// Face methods on the current accepted state for the unmagnetized diagnostic.
++    pub fn unmagnetized_hlld_faces(&self) -> Option<UnmagnetizedHlldFaces3> {
++        self.staged.unmagnetized_hlld_faces
++    }
+     pub fn field(&self) -> &[Vec3] {
+         &self.closure.b
+     }
+@@ -1455,13 +1479,83 @@ impl PeriodicMhd3 {
          &mut self,
          acceleration: &[Vec3],
          duration: f64,
@@ -634,3 +802,153 @@ index c54ed3e18e609319ead358b98d3f94a00df567df..e7b1b017577c2560b58a6f16da7e8e0e
              || self.model.mean_field != [0.; 3]
              || self
                  .state
+@@ -2091,6 +2185,10 @@ impl PeriodicMhd3 {
+             old.face_reconstruction_fallbacks,
+             predicted.face_reconstruction_fallbacks,
+         ];
++        let unmagnetized_hlld_faces = [
++            old.unmagnetized_hlld_faces,
++            predicted.unmagnetized_hlld_faces,
++        ];
+         let cartesian_departure_sides = [
+             self.epoch.magnetic.rates.departure_side(),
+             arrival.magnetic.rates.departure_side(),
+@@ -2205,6 +2303,7 @@ impl PeriodicMhd3 {
+                 corrector,
+                 cartesian_departure_sides,
+                 face_reconstruction_fallbacks,
++                unmagnetized_hlld_faces,
+             },
+             observed,
+         ))
+diff --git a/crates/mhd-vector-pot/src/moving3/checkpoint.rs b/crates/mhd-vector-pot/src/moving3/checkpoint.rs
+index 532d2e58085e8244f9dbc26e753ce5f02e565f92..2b941187c7afac59c0a7b4ad6aa852cf37e6d1ad 100644
+--- a/crates/mhd-vector-pot/src/moving3/checkpoint.rs
++++ b/crates/mhd-vector-pot/src/moving3/checkpoint.rs
+@@ -177,6 +177,9 @@ impl PeriodicMhd3 {
+     /// Save the last accepted state and opaque caller metadata. The SHA-256
+     /// envelope covers the case data, executable identity and rebuild witness.
+     pub fn checkpoint_bytes(&self, metadata: &[u8]) -> Result<Vec<u8>> {
++        if self.epoch.unmagnetized_hlld_diagnostic {
++            return Err("unmagnetized HLLD diagnostic has no checkpoint format".into());
++        }
+         if self.dual.is_some() {
+             return Err("dual-energy states have no checkpoint format".into());
+         }
+diff --git a/crates/mhd-vector-pot/src/moving3/stage.rs b/crates/mhd-vector-pot/src/moving3/stage.rs
+index 0eba6d55cebe7c863efd4927938f0730a1bc9fb5..12a6e83848b629fb9354879ea6cec50d3c9dd4ba 100644
+--- a/crates/mhd-vector-pot/src/moving3/stage.rs
++++ b/crates/mhd-vector-pot/src/moving3/stage.rs
+@@ -1,7 +1,10 @@
+ //! Spatial reconstruction and the two reevaluated right-hand sides (S1–S10).
+ use super::*;
+ use crate::auxiliary3::{SmoothVelocity3, VelocitySample3};
+-use mhd_core::{FaceCompletion, Primitive, cross, riemann_with_pressure_blend};
++use mhd_core::{
++    FaceCompletion, FluxMethod, Primitive, RiemannSolver, cross, riemann_with_pressure_blend,
++    riemann_with_solver,
++};
+ use moving_mesh::parallel;
+ use moving_mesh::three_d::fit::{
+     CellAverageFit3, CellAveragePolynomial3, FitOrder3, PointFit3, SampleKey3, StencilSample3,
+@@ -811,6 +814,17 @@ impl StageGeometry<'_> {
+         mut observe: impl FnMut(RawPotentialRate3, Vec3),
+     ) -> Result<Rates> {
+         let g = self.epoch.support.geometry();
++        let contact = self.epoch.unmagnetized_hlld_diagnostic;
++        if contact
++            && (model.mean_field != [0.; 3]
++                || dual_energy.is_some()
++                || state.iter().any(|c| c.potential != [0.; 3] || c.phi != 0.)
++                || closed.b.iter().any(|&b| b != [0.; 3]))
++        {
++            return Err(
++                "unmagnetized HLLD diagnostic requires zero field and total-energy closure".into(),
++            );
++        }
+         let motion = self.magnetic.rates.cells_and_faces();
+         let op = self.magnetic.samples();
+         let mesh = op.mesh();
+@@ -946,15 +960,27 @@ impl StageGeometry<'_> {
+             };
+             let wn = motion.face(g.face_ref(j)?)?.normal_speed;
+             let face_velocity = axpy(w, wn - dot(w, f.normal), f.normal);
+-            let flux = riemann_with_pressure_blend(
+-                model.eos,
+-                left,
+-                right,
+-                f.normal,
+-                face_velocity,
+-                FaceCompletion::SignalWeighted,
+-                ratios[l].min(ratios[r]).powi(3),
+-            )?;
++            let flux = if contact {
++                riemann_with_solver(
++                    model.eos,
++                    left,
++                    right,
++                    f.normal,
++                    face_velocity,
++                    FaceCompletion::SignalWeighted,
++                    RiemannSolver::Hlld,
++                )
++            } else {
++                riemann_with_pressure_blend(
++                    model.eos,
++                    left,
++                    right,
++                    f.normal,
++                    face_velocity,
++                    FaceCompletion::SignalWeighted,
++                    ratios[l].min(ratios[r]).powi(3),
++                )
++            }?;
+             let target = axpy(
+                 flux.induction,
+                 dot(f.normal, flux.magnetic),
+@@ -994,7 +1020,7 @@ impl StageGeometry<'_> {
+                     crate::dual_energy::shock_side(gamma, shock_mach, cell(l), cell(r), f.normal);
+                 (f.area * mass * face_entropy, side)
+             });
+-            Ok((entry, target, sample, fallback, dual))
++            Ok((entry, target, sample, fallback, dual, flux.method))
+         };
+         // Face rows in face order; the maps are built once after the commit.
+         let mut face_rows = Vec::with_capacity(mesh.faces().len());
+@@ -1002,6 +1028,7 @@ impl StageGeometry<'_> {
+         let mut solutions = Vec::with_capacity(mesh.faces().len());
+         let mut db = vec![[0.; 3]; n];
+         let mut face_reconstruction_fallbacks = 0;
++        let mut unmagnetized_hlld_faces = contact.then(UnmagnetizedHlldFaces3::default);
+         let mut dual = entropy.map(|_| DualRates {
+             entropy_flux: BTreeMap::new(),
+             entropy_averages: BTreeMap::new(),
+@@ -1019,7 +1046,19 @@ impl StageGeometry<'_> {
+             STAGE_GRAIN,
+             solve_face,
+             |j, result| -> Result<()> {
+-                let (entry, target, sample, fallback, face_dual) = result?;
++                let (entry, target, sample, fallback, face_dual, flux_method) = result?;
++                if let Some(counts) = &mut unmagnetized_hlld_faces {
++                    match flux_method {
++                        FluxMethod::Hlld => counts.hlld += 1,
++                        FluxMethod::HllFallback => counts.hll_fallback += 1,
++                        FluxMethod::Upwind => counts.upwind += 1,
++                        _ => {
++                            return Err(
++                                "unexpected face method in unmagnetized HLLD diagnostic".into()
++                            );
++                        }
++                    }
++                }
+                 let f = &mesh.faces()[j];
+                 let l = f.left;
+                 let r = f.right.expect("periodic operator");
+@@ -1217,6 +1256,7 @@ impl StageGeometry<'_> {
+             face_rows,
+             average_rows: averages_rows,
+             face_reconstruction_fallbacks,
++            unmagnetized_hlld_faces,
+             dual,
+         })
+     }
