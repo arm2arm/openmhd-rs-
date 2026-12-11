@@ -3,6 +3,7 @@
 import argparse
 import importlib.util
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -15,10 +16,41 @@ spec = importlib.util.spec_from_file_location(
 common = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(common)
 from reana_cases import sha
+from check import evaluate
+from remote import PREFIX_TAGS
 
 REG = json.loads((HERE / "registration.json").read_text())
 BUILD_LOGS = ("fmt.log", "compile.log", "clippy.log", "initial.txt", "initial.json")
 PROGRAM = "gas-blob-evrard.gz"
+SIX_HOUR = "six-hour.json"
+SIX_PILOT = "pilot-indexed-six-hour"
+SIX_LONG = "long-indexed-six-hour"
+
+
+def execution():
+    plan = json.loads((HERE / SIX_HOUR).read_text())
+    if plan["registration_sha256"] != sha(HERE / "registration.json"):
+        raise ValueError("The six-hour plan does not match the scientific registration")
+    total = sum(plan[key] for key in ("prepare_job_seconds", "build_job_seconds",
+        "pilot_job_seconds", "long_job_seconds", "reserve_seconds"))
+    if total != plan["total_job_wall_seconds"] or total != 21600:
+        raise ValueError("Incorrect six-hour budget")
+    return plan
+
+
+def prefix_records(path, last_frame):
+    rows = []
+    current = None
+    last_cell = f"cell {REG['geometry']['count']-1} ".encode()
+    for line in path.read_bytes().splitlines(keepends=True):
+        tag = line.split(b" ", 1)[0]
+        if tag in PREFIX_TAGS:
+            rows.append(line)
+        if tag == b"frame":
+            current = int(line.split()[1])
+        elif current == last_frame and line.startswith(last_cell) and line.endswith(b"\n"):
+            return b"".join(rows)
+    raise ValueError(f"{path} lacks the complete frame {last_frame}")
 
 
 def prepare_build(dest, mode):
@@ -43,17 +75,22 @@ def prepare_build(dest, mode):
         "source-test": ["workspace-checks.json", "source-test.log"],
         "build": ["build.json", PROGRAM, *BUILD_LOGS],
         "profile-build": ["build.json", PROGRAM, *BUILD_LOGS],
+        "six-hour-build": ["build.json", PROGRAM, *BUILD_LOGS],
     }[mode]
     job = common.step(mode, "python3 evrard.py " + mode, 2 if mode == "build" else 4,
                       "4Gi" if mode == "build" else "8Gi")
+    prep = common.step("prepare", "python3 remote.py prepare", 2, "4Gi")
+    if mode == "six-hour-build":
+        plan = execution()
+        prep["kubernetes_job_timeout"] = plan["prepare_job_seconds"]
+        job["kubernetes_job_timeout"] = plan["build_job_seconds"]
     config = common.workflow(dest, ["snapshot.json", *sorted(metadata["upload_sha256"])],
-        ["runtime.json", *outputs],
-        [common.step("prepare", "python3 remote.py prepare", 2, "4Gi"), job])
+        ["runtime.json", *outputs], [prep, job])
     metadata["workflow_sha256"] = sha(config)
     common.write(metadata_path, metadata)
 
 
-def prepare_case(dest, case, resources=None):
+def prepare_case(dest, case, resources=None, site_job_limit=None):
     build = dest.parent / "build"
     out = build / "outputs"
     executable = out / PROGRAM
@@ -90,12 +127,60 @@ def prepare_case(dest, case, resources=None):
             raise ValueError("Resource profile belongs to a different numerical registration")
         cpus, memory = profile["compute_cpus"], profile["compute_memory"]
     profile_case = case in {"profile-baseline", "profile-indexed"}
+    extra = {}
+    extra_files = []
+    deadline = None
+    pilot_prefix = None
     if profile_case:
         calibration = json.loads((HERE / "event-profile.json").read_text())
         if (calibration["registration_sha256"] != receipt["registration_sha256"]
                 or cpus != calibration["compute_cpus"] or memory != calibration["compute_memory"]):
             raise ValueError("The timed replay must use the frozen event-profile configuration")
         timeout = calibration["timeout_seconds"]
+    elif case in {SIX_PILOT, SIX_LONG}:
+        plan = execution()
+        build_spec = json.loads((build / "reana.yaml").read_text())
+        steps = build_spec["workflow"]["specification"]["steps"]
+        if (steps[-1]["name"] != "six-hour-build"
+                or steps[0]["kubernetes_job_timeout"] != plan["prepare_job_seconds"]
+                or steps[-1]["kubernetes_job_timeout"] != plan["build_job_seconds"]
+                or (cpus, memory) != (plan["compute_cpus"], plan["compute_memory"])):
+            raise ValueError("The six-hour cases require their shared pinned build and resource profile")
+        extra["execution_plan_sha256"] = sha(HERE / SIX_HOUR)
+        if case == SIX_PILOT:
+            deadline = plan["pilot_job_seconds"]
+            timeout = plan["pilot_executor_seconds"]
+        else:
+            if site_job_limit is None or site_job_limit <= 0:
+                raise ValueError("Supply the confirmed site per-job limit before preparing the long case")
+            pilot_dir = dest.parent / SIX_PILOT / "outputs"
+            pilot_stdout = pilot_dir / "stdout.txt"
+            pilot_receipt = pilot_dir / "run.json"
+            run = json.loads(pilot_receipt.read_text())
+            verdict = evaluate(pilot_stdout)
+            archive = HERE / plan["indexed_replay"]
+            elapsed = run["elapsed_seconds"]
+            if (not verdict["passed"] or verdict["case"] != SIX_PILOT
+                    or run["case"] != SIX_PILOT or run["returncode"] != 0
+                    or run["stdout_sha256"] != verdict["stdout_sha256"]
+                    or run["binary_sha256"] != receipt["binary_sha256"]
+                    or run["build_sha256"] != sha(out / "build.json")
+                    or run["resource_profile_sha256"] != sha(resources)
+                    or run["execution_plan_sha256"] != extra["execution_plan_sha256"]
+                    or not math.isfinite(elapsed) or not 0 < elapsed <= plan["pilot_executor_seconds"]
+                    or sha(archive) != plan["indexed_replay_sha256"]
+                    or prefix_records(pilot_stdout, plan["indexed_replay_frame"])
+                       != prefix_records(archive, plan["indexed_replay_frame"])):
+                raise ValueError("The original pilot gates and indexed replay prefix must pass")
+            deadline = min(site_job_limit, plan["long_job_seconds"])
+            timeout = plan["long_executor_seconds"] - (plan["long_job_seconds"] - deadline)
+            forecast = plan["projection_with_headroom_multiplier"] * elapsed
+            if forecast > timeout:
+                raise ValueError(f"Measured pilot projects {forecast:.1f} s with headroom; {timeout} s is available")
+            pilot_prefix = prefix_records(pilot_stdout, plan["pilot_frame"])
+            extra.update(pilot_run_sha256=sha(pilot_receipt),
+                         pilot_elapsed_seconds=elapsed, projected_elapsed_seconds=forecast)
+        extra["kubernetes_job_timeout"] = deadline
     else:
         timeout = REG["execution"][case+"_timeout_seconds"]
     dest.mkdir()
@@ -106,6 +191,11 @@ def prepare_case(dest, case, resources=None):
         part = f"program.part{len(parts):03d}"
         (dest / part).write_bytes(data[offset:offset+1024**2])
         parts.append(part)
+    if pilot_prefix is not None:
+        path = dest / "pilot-prefix.txt"
+        path.write_bytes(pilot_prefix)
+        extra["pilot_prefix_sha256"] = sha(path)
+        extra_files.append(path.name)
     common.write(dest / "case.json", dict(
         case=case, parts=parts, source_revision=receipt["source_revision"],
         registration_sha256=receipt["registration_sha256"],
@@ -113,20 +203,28 @@ def prepare_case(dest, case, resources=None):
         gzip_sha256=receipt["gzip_sha256"], timeout_seconds=timeout,
         threads=cpus, resource_profile_sha256=sha(resources) if resources else None,
         event_profile_sha256=sha(HERE / "event-profile.json") if profile_case else None,
+        **extra,
     ))
-    common.workflow(dest, ["case.json", "evrard.py", *parts],
+    step = common.step(case, "python3 evrard.py run", cpus, memory)
+    if deadline is not None:
+        step["kubernetes_job_timeout"] = deadline
+    common.workflow(dest, ["case.json", "evrard.py", *parts, *extra_files],
         ["start.json", "run.json", "stdout.txt", "stderr.txt"],
-        [common.step(case, "python3 evrard.py run", cpus, memory)])
+        [step])
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("stem")
-    build_modes = {"build", "profile-build", "checks", "source-test"}
-    cases = build_modes | {"pilot", "long", "profile-baseline", "profile-indexed"}
+    build_modes = {"build", "profile-build", "six-hour-build", "checks", "source-test"}
+    cases = build_modes | {"pilot", "long", "profile-baseline", "profile-indexed", SIX_PILOT, SIX_LONG}
     parser.add_argument("case", choices=sorted(cases))
     parser.add_argument("--collect-only", action="store_true")
+    parser.add_argument("--submit-only", action="store_true",
+                        help="submit the workflow and return to a separate monitor")
+    parser.add_argument("--site-job-limit", type=int,
+                        help="confirmed maximum Kubernetes pod deadline for the long six-hour case")
     parser.add_argument("--resources", type=Path, help="frozen resource-only profile for a case")
     args = parser.parse_args()
     if "REANA_SERVER_URL" not in os.environ and "REANA_ACCESS_TOKEN" not in os.environ:
@@ -134,19 +232,21 @@ def main():
         private = json.loads(path.read_text())
         os.environ.update(REANA_SERVER_URL=private["server_url"],
                           REANA_ACCESS_TOKEN=private["access_token"])
-    dest = args.directory.absolute() / ("build" if args.case == "profile-build" else args.case)
+    dest = args.directory.absolute() / ("build" if args.case in {"profile-build", "six-hour-build"} else args.case)
     name = f"{args.stem}-{args.case}"
     command = ["reana-client"]
     if not args.collect_only:
         if args.case in build_modes:
             prepare_build(dest, args.case)
         else:
-            prepare_case(dest, args.case, args.resources)
+            prepare_case(dest, args.case, args.resources, args.site_job_limit)
         common.submit(command, dest, name)
+        if args.submit_only:
+            return 0
     workflow_name = name + ".1"
     # The common collector watches for 30 minutes at a time. A workspace
     # check has up to an hour for tests after preparation and Clippy.
-    windows = 3 if args.case in {"checks", "long"} else 1
+    windows = 12 if args.case == SIX_LONG else 3 if args.case in {"checks", "long", SIX_PILOT} else 1
     for window in range(windows):
         try:
             return 0 if common.collect(command, dest, workflow_name) else 1

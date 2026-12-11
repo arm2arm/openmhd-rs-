@@ -1,0 +1,19 @@
+{
+  "id": "gas-blob-evrard-indexed-six-hour-v1",
+  "registration_sha256": "c334fe313c0c11312cf99916e8f91bdd8fdb806124ace1efbcf30c7f91fbb65c",
+  "indexed_replay": "evidence/20261211/profile-indexed/stdout.txt",
+  "indexed_replay_sha256": "ed0d1b2017f92e774486ff41a421ff4067689420e3058794bca8e2f4c1b4be5c",
+  "indexed_replay_frame": 3,
+  "pilot_frame": 8,
+  "compute_cpus": 16,
+  "compute_memory": "8Gi",
+  "total_job_wall_seconds": 21600,
+  "prepare_job_seconds": 240,
+  "build_job_seconds": 660,
+  "pilot_job_seconds": 2400,
+  "pilot_executor_seconds": 2280,
+  "long_job_seconds": 18000,
+  "long_executor_seconds": 17880,
+  "reserve_seconds": 300,
+  "projection_with_headroom_multiplier": 16.5
+}

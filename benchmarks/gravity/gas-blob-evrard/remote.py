@@ -8,6 +8,7 @@ from pathlib import Path
 import platform
 import subprocess
 import sys
+import threading
 import time
 
 
@@ -21,6 +22,51 @@ def sha(path):
 
 def save(path, data):
     path.write_text(json.dumps(data, indent=2) + "\n")
+
+
+PREFIX_TAGS = {b"team", b"parameters", b"budget", b"frame", b"cell", b"topology"}
+
+
+def verify_live_prefix(exe, case, env, stdout, stderr, status):
+    """Keep the long child at its pilot boundary until its output is verified."""
+    data = Path("pilot-prefix.txt").read_bytes()
+    if digest(data) != case["pilot_prefix_sha256"]:
+        raise ValueError("Wrong pilot prefix digest")
+    expected = iter(data.splitlines(keepends=True))
+    with subprocess.Popen([exe, case["case"]], env=env, stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE, stderr=stderr) as child:
+        def copy():
+            pending = next(expected, None)
+            try:
+                for line in child.stdout:
+                    stdout.write(line)
+                    if pending is None or line.split(b" ", 1)[0] not in PREFIX_TAGS:
+                        continue
+                    if line != pending:
+                        status["prefix_error"] = "Cold restart differs from the accepted pilot records"
+                        child.kill()
+                        return
+                    pending = next(expected, None)
+                    if pending is None:
+                        stdout.flush()
+                        child.stdin.write(b"verified-pilot-prefix\n")
+                        child.stdin.flush()
+                        status["pilot_prefix_verified"] = True
+            except Exception as error:
+                status["prefix_error"] = str(error)
+                child.kill()
+
+        reader = threading.Thread(target=copy)
+        reader.start()
+        try:
+            rc = child.wait(timeout=case["timeout_seconds"])
+        except subprocess.TimeoutExpired:
+            child.kill()
+            child.wait()
+            rc = 124
+        finally:
+            reader.join()
+        return rc if rc or status["pilot_prefix_verified"] else 1
 
 
 def build(jobs=2):
@@ -80,17 +126,23 @@ def run():
     timer = time.monotonic()
     save(out / "start.json", dict(started_utc=start, case=case["case"],
                                  source_revision=case["source_revision"]))
+    prefix_status = {}
     with (out / "stdout.txt").open("xb") as stdout, (out / "stderr.txt").open("xb") as stderr:
-        try:
-            rc = subprocess.run([exe, case["case"]], env=env, stdout=stdout, stderr=stderr,
-                                timeout=case["timeout_seconds"]).returncode
-        except subprocess.TimeoutExpired:
-            rc = 124
+        if case["case"] == "long-indexed-six-hour":
+            prefix_status["pilot_prefix_verified"] = False
+            rc = verify_live_prefix(exe, case, env, stdout, stderr, prefix_status)
+        else:
+            try:
+                rc = subprocess.run([exe, case["case"]], env=env, stdout=stdout, stderr=stderr,
+                                    timeout=case["timeout_seconds"]).returncode
+            except subprocess.TimeoutExpired:
+                rc = 124
     record = dict(case, command=["./program", case["case"]], returncode=rc,
                   elapsed_seconds=time.monotonic()-timer, started_utc=start,
                   ended_utc=datetime.now(timezone.utc).isoformat(), platform=platform.platform(),
                   runner_sha256=sha(Path(__file__)),
                   stdout_sha256=sha(out / "stdout.txt"), stderr_sha256=sha(out / "stderr.txt"))
+    record.update(prefix_status)
     for name in ("cpu.max", "memory.max"):
         path = Path("/sys/fs/cgroup") / name
         if path.exists():
@@ -132,5 +184,6 @@ def checks(source_gate=False):
 
 
 if __name__ == "__main__":
-    {"build": build, "profile-build": lambda: build(jobs=4), "run": run, "checks": checks,
+    {"build": build, "profile-build": lambda: build(jobs=4), "six-hour-build": lambda: build(jobs=4),
+     "run": run, "checks": checks,
      "source-test": lambda: checks(source_gate=True)}[sys.argv[1]]()
