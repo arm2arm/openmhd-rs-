@@ -127,6 +127,12 @@ views, retaining periodic owner/image charts.
 
 The moving-mesh driver exports the outward polygon loop for each cell at every requested step. A five-generator example shows two cells first touching at a point, then opening a triangular face of area $1/192$. [See the measured face birth and run the example](docs/galaxy/DYNAMIC_TESSELLATION_3D.md#measured-results). A separate 69-generator experiment measures how much face area exists between its birth and disappearance. [Three views of the transient face and the area integral](benchmarks/m2/events/AREA.md#measured-exposure).
 
+### Rotating gas disks in 2D
+
+Five movies follow Voronoi cells through disk rotation, central heating and
+outward-propagating ripples, up to 15,000 cells. The ideal gas evolves in a
+prescribed radial gravitational field. [Watch the rotating disk movies](docs/galaxy/ROTATING_VORONOI_DISK_MOVIES.md).
+
 ### A collisionless galaxy merger in 3D
 
 [![One frame from the collisionless merger showing particle motion, projected density and the 3D Voronoi mesh](docs/images/nbody_merger_100/particles-density-voronoi.png)](docs/images/nbody_merger_100/particles-density-voronoi.mp4)
