@@ -36,7 +36,7 @@ printf '%s\n' "$(date -u +%FT%TZ)" > solver-started.txt
 code=0
 srun --exact --ntasks=1 --cpus-per-task="$threads" --cpu-bind=cores --kill-on-bad-exit=1 \
     "$py" -B "$campaign/measure.py" resources.json "$driver" --projected-initial-v1 segment \
-    periodic-orszag-tang-v1 64 "$threads" fixed 1 6144 6145 endpoint.ckpt > trace.txt 2> evolution.stderr || code=$?
+    periodic-orszag-tang-v1 64 "$threads" fixed 1 6144 18446744073709551615 endpoint.ckpt > trace.txt 2> evolution.stderr || code=$?
 printf '%s\n' "$code" > solver-exit.txt
 if [[ -f initial.words ]]; then
     if cmp initial.words <(tail -n +4 "$initial"); then
