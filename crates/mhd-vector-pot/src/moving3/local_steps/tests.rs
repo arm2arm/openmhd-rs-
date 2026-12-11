@@ -4,6 +4,14 @@ use crate::dual_energy::DualEnergy;
 use moving_mesh::three_d::fit::SampleKey3;
 
 #[test]
+fn macro_clock_separates_limits_in_one_refined_bin() {
+    assert_eq!(macro_width(1., [0.26, 0.48].into_iter()), 0.37);
+    assert_eq!(macro_width(1., [0.26, 0.51].into_iter()), 1.);
+    assert_eq!(macro_width(1., [0.26, 0.26].into_iter()), 1.);
+    assert_eq!(macro_width(0.25, [0.26, 0.48].into_iter()), 0.25);
+}
+
+#[test]
 fn reciprocal_posting_includes_periodic_images_and_deferred_entropy() {
     // Two images connect 0 to 1. Owner 2 has a coarser clock, and one face is
     // periodic to itself. Rates are small integers so all six budgets are exact.
