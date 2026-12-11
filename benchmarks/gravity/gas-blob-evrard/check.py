@@ -33,6 +33,8 @@ def read(path):
             case = words[1]
         elif tag == "parameters":
             parameters = list(map(float, words))
+        elif tag == "team":
+            assert int(words[0]) > 0
         elif tag == "budget":
             budget = dict(zip(BUDGET, map(float, words), strict=True))
         elif tag == "frame":

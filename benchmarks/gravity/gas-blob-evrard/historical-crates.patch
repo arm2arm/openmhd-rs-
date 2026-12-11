@@ -1,9 +1,9 @@
 diff --git a/crates/cosmology/examples/gas-blob-evrard.rs b/crates/cosmology/examples/gas-blob-evrard.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..402751aeeffbaa2233eb2c1f71986b46afb8bf77
+index 0000000000000000000000000000000000000000..8eb85f2e6b5fad953d0c6da19d40bf727303421a
 --- /dev/null
 +++ b/crates/cosmology/examples/gas-blob-evrard.rs
-@@ -0,0 +1,516 @@
+@@ -0,0 +1,518 @@
 +//! Periodic finite-volume analogue of the Evrard collapse.
 +use cosmology::{ComovingParticle, EntityId, ParticleId, ParticleMesh, Vec3};
 +use galaxy_types::CellId;
@@ -452,6 +452,7 @@ index 0000000000000000000000000000000000000000..402751aeeffbaa2233eb2c1f71986b46
 +fn run(name: &str, frames: usize) -> Result<()> {
 +    let start = Instant::now();
 +    println!("case gas-blob-evrard-v1 {name}");
++    println!("team {}", moving_mesh::parallel::team_size());
 +    println!(
 +        "parameters {COUNT} {BOX} {GAMMA:.17e} {U0} {T0} {AMBIENT} {CORE} {QUAD} {PM_SIDE} {MAX_DT} {CFL} {DRIFT} {GRAVITY_STEP} {OUTPUT_INTERVAL} {PILOT_FRAMES} {LONG_FRAMES} {LEVEL}"
 +    );
@@ -513,12 +514,13 @@ index 0000000000000000000000000000000000000000..402751aeeffbaa2233eb2c1f71986b46
 +}
 +
 +fn main() -> Result<()> {
-+    match std::env::args().nth(1).as_deref() {
++    let threads = std::env::var("RAYON_NUM_THREADS").map_or(Ok(1), |value| value.parse())?;
++    moving_mesh::parallel::with_threads(threads, || match std::env::args().nth(1).as_deref() {
 +        Some("initial") => run("initial", 0),
 +        Some("pilot") => run("pilot", PILOT_FRAMES),
 +        Some("long") => run("long", LONG_FRAMES),
 +        _ => Err("usage: gas-blob-evrard {initial|pilot|long}".into()),
-+    }
++    })?
 +}
 diff --git a/crates/mhd-vector-pot/src/moving3.rs b/crates/mhd-vector-pot/src/moving3.rs
 index 2f4d444cf7e55fa88eb9c9826e620fb28d935471..05e34c2827527f567732eb25e88d0d6db035b759 100644

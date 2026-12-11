@@ -34,7 +34,8 @@ def build():
                    snapshot_sha256=sha(snapshot_path), runtime_sha256=sha(OUTPUT / "runtime.json"),
                    registration_sha256=sha(packet / "registration.json"), sites_sha256=sha(packet / "sites.txt"),
                    commands=[])
-    env = dict(environment(), CARGO_BUILD_JOBS="2", CARGO_NET_RETRY="5", CARGO_HTTP_TIMEOUT="90")
+    env = dict(environment(), CARGO_BUILD_JOBS="2", CARGO_NET_RETRY="5", CARGO_HTTP_TIMEOUT="90",
+               RAYON_NUM_THREADS="2")
 
     def run(output, argv):
         output_path = OUTPUT / output
