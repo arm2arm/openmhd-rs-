@@ -6,7 +6,7 @@ import json
 import math
 from pathlib import Path
 
-from check import COUNT, PARAMETERS, parse, require, summarize
+from check import COUNT, END, PARAMETERS, parse, require, summarize
 
 HERE = Path(__file__).resolve().parent
 METHOD = json.loads((HERE / "hlld-registration.json").read_text())
@@ -75,7 +75,7 @@ def plot(cases, destination):
     )):
         for key, case in cases.items():
             samples = case["samples"]
-            tff = samples[-1]["time"] / PARAMETERS["free_fall_fraction"]
+            tff = END / PARAMETERS["free_fall_fraction"]
             start = samples[0][field]
             contact = key.startswith("hlld")
             gravity = key.endswith("_gravity")

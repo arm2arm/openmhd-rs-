@@ -43,3 +43,4 @@ Order	UTC date	Series	Local label	Change
 42	2026-12-11	cloud	3ae70ca3	Archive the matched HLLD cloud results and unchanged density failure
 43	2026-12-11	cloud	7af9790b	Freeze the one-free-fall-time HLLD cloud extension
 44	2026-12-11	cloud	50533b35	Extend the selected HLLD clock through one free-fall time
+45	2026-12-11	cloud	b59dee95	Verify byte-identical half-time histories before gating the extension
