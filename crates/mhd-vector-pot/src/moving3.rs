@@ -1456,12 +1456,82 @@ impl PeriodicMhd3 {
         acceleration: &[Vec3],
         duration: f64,
     ) -> Result<()> {
+        self.kick_unmagnetized_gas(acceleration, duration, false)
+    }
+
+    /// Apply a synchronized body-force kick without changing the product mesh or its clock.
+    /// The separable trajectory remains subject to the normal smooth-step guards.
+    pub fn kick_product_unmagnetized_gas(
+        &mut self,
+        acceleration: &[Vec3],
+        duration: f64,
+    ) -> Result<()> {
+        self.check_unmagnetized_product()?;
+        smooth_path(self.geometry(), &self.velocity, 0.)?;
+        self.kick_unmagnetized_gas(acceleration, duration, true)
+    }
+
+    /// Set a new piecewise-constant plane velocity from the current accepted state.
+    /// Rebind motion-dependent stages at the current positions and leave material
+    /// integrals, clock, and source-adjusted conservation target intact.
+    pub fn set_unmagnetized_product_velocity(
+        &mut self,
+        velocity: BTreeMap<CellId, Vec3>,
+    ) -> Result<()> {
+        self.check_unmagnetized_product()?;
+        if velocity.len() != self.state.len()
+            || self.geometry().cells().iter().any(|c| {
+                !velocity
+                    .get(&c.generator.id)
+                    .is_some_and(|v| v.iter().all(|u| u.is_finite()))
+            })
+        {
+            return Err("invalid product mesh velocity catalog".into());
+        }
+        // Check separability and the current cyclic spacing. Every proposed
+        // step separately certifies that these planes stay apart over its dt.
+        smooth_path(self.geometry(), &velocity, 0.)?;
+        if velocity != self.velocity {
+            let sites: Vec<_> = self
+                .geometry()
+                .cells()
+                .iter()
+                .map(|c| c.generator)
+                .collect();
+            *self = self.rebuild_for_velocity(&sites, velocity)?;
+        }
+        Ok(())
+    }
+
+    fn check_unmagnetized_product(&self) -> Result<()> {
+        if !self.epoch.support.is_cartesian_product()
+            || self.dual.is_some()
+            || self.epoch.translation.is_some()
+            || self.model.mean_field != [0.; 3]
+            || self
+                .state
+                .iter()
+                .any(|c| c.potential != [0.; 3] || c.phi != 0.)
+        {
+            return Err(
+                "source-driven motion requires unmagnetized product-mesh total-energy gas".into(),
+            );
+        }
+        Ok(())
+    }
+
+    fn kick_unmagnetized_gas(
+        &mut self,
+        acceleration: &[Vec3],
+        duration: f64,
+        product: bool,
+    ) -> Result<()> {
         if !duration.is_finite() || duration <= 0. || acceleration.len() != self.state.len() {
             return Err("invalid gas kick duration or acceleration count".into());
         }
         if self.dual.is_some()
             || self.epoch.translation.is_some()
-            || self.velocity.values().any(|w| *w != [0.; 3])
+            || (!product && self.velocity.values().any(|w| *w != [0.; 3]))
             || self.model.mean_field != [0.; 3]
             || self
                 .state
