@@ -15,7 +15,7 @@ def verified(path, program):
     body = path.read_bytes()
     assert hashlib.sha256(body[:-32]).digest() == body[-32:]
     envelope = struct.unpack_from('<16sQQQQQ', body)
-    assert envelope == (b'OPENMHD-RESTART\0', layout, len(body) - 64, 0x4D32_4333_0000_0005, layout, 0)
+    assert envelope == (b'OPENMHD-RESTART\0', layout, len(body) - 64, 0x4D32_4333_0000_0005, 0x4D32_4333_0000_0001, 0)
     src_size, source, executable_size, executable = struct.unpack_from('<Q32sQ32s', body, 56)
     assert src_size == executable_size == 32 and executable.hex() == program
     return body
