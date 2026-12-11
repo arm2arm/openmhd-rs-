@@ -27,7 +27,8 @@ The minimum local stage density was 0.1707 and pressure was 0.08734. The largest
 | restart-mixed-vortex-16-rigid-rest | 2 | byte-identical | byte-identical |
 
 With the flag omitted, all 29 controls were byte-identical to pinned main. The matrix covers the M1 defaults and problem cases, the C02 waves, the C03 fixed, rigid and boost fixtures, and projected-initial controls.
-[Switch-off evidence](evidence/switch-off-9770fd00.json)
+The fixed and rigid-rest 8³ vortex prefixes were also byte-identical with dual energy enabled and local stepping omitted.
+[Switch-off evidence](evidence/switch-off-9770fd00.json) · [Dual-energy prefixes](evidence/switch-off-dual-prefix-9770fd00.json)
 
 ## Wave ladder verdicts
 
