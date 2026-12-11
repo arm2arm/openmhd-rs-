@@ -1,0 +1,237 @@
+use super::*;
+use crate::benchmarks::oblique3::ObliqueWave3;
+use crate::dual_energy::DualEnergy;
+use moving_mesh::three_d::fit::SampleKey3;
+
+#[test]
+fn macro_cfl_limit_brackets_distinct_limits_within_the_bin_depth() {
+    assert_eq!(macro_cfl_limit([0.26, 0.48].into_iter()), 0.37);
+    assert_eq!(macro_cfl_limit([0.26, 0.26].into_iter()), 0.26);
+    assert_eq!(macro_cfl_limit([0.25, 16.].into_iter()), 2.);
+    assert_eq!(macro_cfl_limit([0.25, f64::INFINITY].into_iter()), 2.);
+}
+
+#[test]
+fn reciprocal_posting_includes_periodic_images_and_deferred_entropy() {
+    // Two images connect 0 to 1. Owner 2 has a coarser clock, and one face is
+    // periodic to itself. Rates are small integers so all six budgets are exact.
+    let pairs = [[0, 1], [1, 0], [1, 2], [2, 2]];
+    let fluxes = [[1., 2., 3., 4., 5., 6.], [2.; 6], [3.; 6], [1000.; 6]];
+    for cell_widths in [[4, 4, 8], [2, 4, 8]] {
+        let mut pending = [[0.; 6]; 3];
+        let mut state = [[0.; 6]; 3];
+        let mut cursors = [0; 4];
+        let mut sampled = [FaceSample::default(); 4];
+        for tick in 1..=8 {
+            for (j, owners) in pairs.into_iter().enumerate() {
+                let stride = cell_widths[owners[0]].min(cell_widths[owners[1]]);
+                if tick % stride == 0 {
+                    sampled[j]
+                        .post(
+                            owners,
+                            (tick, stride, f64::from(stride)),
+                            &mut cursors[j],
+                            &mut pending,
+                        )
+                        .unwrap();
+                    let before = pending;
+                    assert!(
+                        sampled[j]
+                            .post(
+                                owners,
+                                (tick, stride, f64::from(stride)),
+                                &mut cursors[j],
+                                &mut pending
+                            )
+                            .is_err()
+                    );
+                    assert_eq!(before, pending);
+                }
+                if tick % stride == stride / 2 {
+                    sampled[j] = FaceSample {
+                        flux: fluxes[j],
+                        midpoint_tick: tick,
+                        post_shock_right: None,
+                    };
+                }
+            }
+            for (i, stride) in cell_widths.into_iter().enumerate() {
+                if tick % stride == 0 {
+                    state[i] = add(state[i], std::mem::take(&mut pending[i]));
+                }
+            }
+            let total = state
+                .into_iter()
+                .zip(pending)
+                .fold([0.; 6], |sum, (s, p)| add(sum, add(s, p)));
+            assert_eq!(total, [0.; 6]);
+            if tick == 4 {
+                assert_eq!(pending[2], [12.; 6]);
+            }
+        }
+        assert_eq!(cursors, [8; 4]);
+        assert_eq!(pending, [[0.; 6]; 3]);
+        let want: [[f64; 3]; 6] = std::array::from_fn(|k| {
+            [
+                8. * (fluxes[1][k] - fluxes[0][k]),
+                8. * (fluxes[0][k] - fluxes[1][k] - fluxes[2][k]),
+                8. * fluxes[2][k],
+            ]
+        });
+        assert_eq!(want, std::array::from_fn(|k| state.map(|row| row[k])));
+    }
+}
+
+fn wave(moving: bool) -> PeriodicMhd3 {
+    let domain = Domain3 {
+        anchor: [0.; 3],
+        width: [1.; 3],
+        boundary: Boundary3::Periodic,
+    };
+    let n = 8;
+    let generators: Vec<_> = (0..n * n * n)
+        .map(|i| Generator3 {
+            id: SampleKey3::from_words(14, i as u64, Image3::ZERO).owner,
+            position: [i % n, (i / n) % n, i / (n * n)]
+                .map(|j| (f64::from(j) + 0.5) / f64::from(n)),
+            winding: Image3::ZERO,
+        })
+        .collect();
+    let velocity = generators
+        .iter()
+        .map(|g| {
+            let shape = if moving { g.position[0] } else { 0. };
+            (g.id, [shape, 0., 0.])
+        })
+        .collect();
+    let wave = ObliqueWave3::Standing;
+    let sim = PeriodicMhd3::from_conserved_integrals_with_projected_field(
+        domain,
+        &generators,
+        velocity,
+        wave.model().unwrap(),
+        CoupledMethods3 {
+            face: FaceReconstruction3::CompactCellAverages,
+            correction: InductionCorrection3::MeshScaledResidual,
+            ..CoupledMethods3::default()
+        },
+        |g, i| wave.sample(g, i, 0.).map(|w| (w.state, w.mean_field)),
+    )
+    .unwrap();
+    if moving {
+        sim
+    } else {
+        sim.with_dual_energy(DualEnergy::V1).unwrap()
+    }
+}
+
+#[test]
+fn one_bin_has_the_global_checkpoint_and_injection() {
+    let mut baseline = wave(false);
+    let end = 1. / 1024.;
+    let mut local = LocalSteps3::new(wave(false), end, end).unwrap();
+    let report = local.advance(100_000).unwrap();
+    assert!(report.synchronized);
+    baseline
+        .step_with_certified_predictor(end, 100_000)
+        .unwrap();
+    let baseline = LocalSteps3::new(baseline, end, end).unwrap();
+    assert_eq!(
+        baseline.checkpoint_bytes(&[]).unwrap(),
+        local.checkpoint_bytes(&[]).unwrap()
+    );
+    assert!(LocalSteps3::new(wave(true), end, end).is_err());
+}
+
+#[test]
+fn real_mixed_hierarchy_restarts_with_pending_face_fluxes() {
+    let initial = wave(false);
+    let end = 1. / 512.;
+    let caps = initial
+        .geometry()
+        .cells()
+        .iter()
+        .map(|c| {
+            if c.generator.position[0] < 0.5 {
+                end / 2.
+            } else {
+                end
+            }
+        })
+        .collect();
+    let mut local = LocalSteps3::new(initial, end, end)
+        .unwrap()
+        .with_cell_step_caps(caps)
+        .unwrap();
+    let mut checkpoint = None;
+    let mut mixed_faces = 0;
+    let mut suffix = Vec::new();
+    while !local.is_finished() {
+        let event = local.advance(100_000).unwrap();
+        mixed_faces += event.committed_mixed_faces;
+        assert_eq!(event.rejected_trials, 0);
+        if checkpoint.is_some() {
+            suffix.push(event);
+        } else if local.pending_cells() > 0 {
+            checkpoint = Some(local.checkpoint_bytes(b"partial").unwrap());
+        }
+    }
+    assert!(mixed_faces > 0);
+    parallel::with_threads(4, || {
+        let checkpoint = checkpoint.unwrap();
+        let (mut resumed, metadata) = LocalSteps3::from_checkpoint(&checkpoint).unwrap();
+        assert_eq!(metadata, b"partial");
+        assert_eq!(resumed.checkpoint_bytes(&metadata).unwrap(), checkpoint);
+        for event in suffix {
+            assert_eq!(resumed.advance(100_000).unwrap(), event);
+        }
+        assert!(resumed.is_finished());
+        assert_eq!(
+            resumed.checkpoint_bytes(&[]).unwrap(),
+            local.checkpoint_bytes(&[]).unwrap()
+        );
+    })
+    .unwrap();
+}
+
+#[test]
+fn failed_exchange_does_not_change_published_checkpoint() {
+    let initial = wave(false);
+    let width = 1. / 512.;
+    let caps = initial
+        .geometry()
+        .cells()
+        .iter()
+        .enumerate()
+        .map(|(i, _)| if i % 2 == 0 { width / 2. } else { width })
+        .collect::<Vec<_>>();
+    let mut sim = initial;
+    let original = sim.local_parent_checkpoint(&[]).unwrap();
+    let schedule = Schedule::new(&sim, &caps, width).unwrap();
+    let mut h = Hierarchy::new(&sim, width, schedule).unwrap();
+    h.advance(&mut sim).unwrap();
+    h.face_sample.iter_mut().for_each(|f| f.midpoint_tick = 0);
+    assert!(h.advance(&mut sim).is_err());
+    assert_eq!(sim.local_parent_checkpoint(&[]).unwrap(), original);
+}
+
+#[test]
+fn restart_preserves_prior_dual_energy_injection() {
+    let mut sim = wave(false);
+    let previous = sim.state[0].conserved[4];
+    sim.state[0].conserved[4] += 1e-6 * sim.budget_scales[4];
+    let mut dual = sim.dual.take().unwrap();
+    dual.injected = sim.state[0].conserved[4] - previous;
+    sim.closure = sim
+        .epoch
+        .close(&sim.model, &sim.state, sim.origin.position)
+        .unwrap();
+    sim.install_dual_energy(dual.clone()).unwrap();
+    let end = 1. / 1024.;
+    let local = LocalSteps3::new(sim, end, end).unwrap();
+    let bytes = local.checkpoint_bytes(&[]).unwrap();
+    let (restored, _) = LocalSteps3::from_checkpoint(&bytes).unwrap();
+    assert_eq!(restored.synchronized().injected_energy(), dual.injected);
+    assert_eq!(restored.synchronized().entropy().unwrap(), dual.entropy);
+    assert_eq!(restored.checkpoint_bytes(&[]).unwrap(), bytes);
+}

@@ -24,6 +24,8 @@ use std::time::{Duration, Instant};
 
 #[path = "m2c_oblique/cubic_affine.rs"]
 mod cubic_affine;
+#[path = "m2c_oblique/local_steps.rs"]
+mod local_steps;
 
 const PATH_IMAGE_BUDGET: usize = 100_000;
 const METRIC_WINDOW_CHECKPOINT: &str = "m2c-oblique-metric-window-v1";
@@ -141,6 +143,7 @@ enum Selection<'a> {
     Initial,
     Evolve(u32, CoupledMethods3),
     ProjectedInitial(u32),
+    LocalComparison(local_steps::Comparison),
     Boost(u32, Vec3),
     CalibrateCompact(u32, usize, InductionCorrection3),
     Rates(FaceReconstruction3),
@@ -1102,8 +1105,10 @@ fn run(
         );
     }
     let boost = if rigid_rest_frame {
-        let supported = matches!(selection, Selection::ProjectedInitial(_))
-            || matches!(selection, Selection::Evolve(_, methods)
+        let supported = matches!(
+            selection,
+            Selection::ProjectedInitial(_) | Selection::LocalComparison(_)
+        ) || matches!(selection, Selection::Evolve(_, methods)
                 if methods.face == FaceReconstruction3::CompactCellAverages
                     && methods.correction == InductionCorrection3::MeshScaledResidual)
             || matches!(selection, Selection::ResidualSegment(request)
@@ -1216,7 +1221,7 @@ fn run(
     }
     let methods = match selection {
         Selection::Evolve(_, methods) => methods,
-        Selection::ProjectedInitial(_) => CoupledMethods3 {
+        Selection::ProjectedInitial(_) | Selection::LocalComparison(_) => CoupledMethods3 {
             face: FaceReconstruction3::CompactCellAverages,
             correction: InductionCorrection3::MeshScaledResidual,
             ..CoupledMethods3::default()
@@ -1267,6 +1272,7 @@ fn run(
     let projected_initial = matches!(
         selection,
         Selection::ProjectedInitial(_)
+            | Selection::LocalComparison(_)
             | Selection::ResidualSegment(ResidualSegment {
                 profile: ResidualSegmentProfile::ProjectedInitial,
                 ..
@@ -1387,6 +1393,9 @@ fn run(
         words(out, [initialization.as_secs_f64()])?;
     }
     let caps = match selection {
+        Selection::LocalComparison(comparison) => {
+            return local_steps::run(&mut out, sim, wave, boost, comparison);
+        }
         Selection::Initial => None,
         Selection::Evolve(count, _)
         | Selection::ProjectedInitial(count)
@@ -1698,6 +1707,9 @@ fn main() -> Result<()> {
     let args = &args[usize::from(sample_phase || time_stages)..];
     let (wave, catalog, threads, selection) =
         match args {
+            [mode, wave, catalog, threads, comparison] if mode == "compare-local-steps-v1" => {
+                (wave, catalog, threads, Selection::LocalComparison(local_steps::Comparison::parse(comparison)?))
+            }
             [mode, wave, catalog, threads] if mode == "initial" => {
                 (wave, catalog, threads, Selection::Initial)
             }

@@ -1,0 +1,4184 @@
+{
+  "build": {
+    "source": "e233971d215aa1c574a6bcee31d8cbbb6091c3b7",
+    "registration": "bb559b3f03a9e641187ea99b2b572d4f2771d2ec",
+    "sha256": "abfe0b7809926519ef857455bc5b778c9916b8f0e2ee43b9543416a755421ce3",
+    "job": "1613",
+    "finished_utc": "2026-12-11T17:39:02Z",
+    "rustc": [
+      "rustc 1.85.1 (4eb161250 2025-03-15)",
+      "binary: rustc",
+      "commit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181",
+      "commit-date: 2025-03-15",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.85.1",
+      "LLVM version: 19.1.7"
+    ]
+  },
+  "records": {
+    "wave-standing-8-fixed-global": {
+      "job": "1621",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:40:55Z",
+      "finish_utc": "2026-12-11T17:42:23Z",
+      "status": 0,
+      "argv": [
+        "compare-local-steps-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "global"
+      ],
+      "hashes": {
+        "evolution.stdout": "7acc79f1f3067c697e2002bd1e6dd95ed3784fe6372766a0b967401b9c4e8f91",
+        "evolution.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "argv.txt": "428df8716ed1b11b2379a68bc2b4125d430f865dbee1c0d1e2ba5f6b8b0cfaf0",
+        "catalog.txt": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854058,
+          0.41501142568315835,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.004348693319695062
+        },
+        "min_density": 0.9902170858286707,
+        "min_pressure": 0.08914663164018279,
+        "budget": 1.0145141431919488e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.597230484776234e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 0,
+        "projections": 0,
+        "synchronized_intervals": 0,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "e846d10276aaffa4256f1b064c363d36c3bfda31e7f57bc7172e0fa8987a192c",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 1.52587890625e-05,
+        "expected_intervals": 8192,
+        "observed_intervals": 8192,
+        "expected_events": 8192,
+        "observed_events": 8192,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 8192,
+            "minimum": 1.52587890625e-05,
+            "median": 1.52587890625e-05,
+            "maximum": 1.52587890625e-05,
+            "time_weighted_rms": 1.52587890625e-05
+          }
+        },
+        "expected_bin_population": null,
+        "observed_populations": null
+      },
+      "passed": true
+    },
+    "wave-standing-8-fixed-0": {
+      "job": "1618",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:40:55Z",
+      "finish_utc": "2026-12-11T17:40:59Z",
+      "status": 0,
+      "argv": [
+        "compare-local-steps-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "0"
+      ],
+      "hashes": {
+        "evolution.stdout": "ff488644be06f9cd237d853da138e0c0de12573b01b25b7bdb187da2b20a75bb",
+        "evolution.stderr": "c08eafbe4721d00f81a486e40bb55083f2ba2f77a9b5f697c42d4b36c62cd440",
+        "argv.txt": "2787133198d5faf8cb8e4583acd7de79af79bfe468c0e7873d77c37a925a6c71",
+        "catalog.txt": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854058,
+          0.41501142568315835,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0043486970706969755
+        },
+        "min_density": 0.9902167321011269,
+        "min_pressure": 0.08915875802096333,
+        "budget": 8.230963803255433e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.503898487283736e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 1572864,
+        "projections": 1024,
+        "synchronized_intervals": 256,
+        "rejected_trials": 0,
+        "mixed_faces": 65536,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "ad895f55adf0e1eededc2543d11a7de9269b3b991fed74488ea29c1fe2547dd7",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.00048828125,
+        "expected_intervals": 256,
+        "observed_intervals": 256,
+        "expected_events": 1024,
+        "observed_events": 1024,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 256,
+            "minimum": 0.00048828125,
+            "median": 0.00048828125,
+            "maximum": 0.00048828125,
+            "time_weighted_rms": 0.00048828125
+          },
+          "finest_cell_steps": {
+            "count": 512,
+            "minimum": 0.000244140625,
+            "median": 0.000244140625,
+            "maximum": 0.000244140625,
+            "time_weighted_rms": 0.000244140625
+          },
+          "events_per_interval": {
+            "4": 256
+          },
+          "mixed_intervals": 256,
+          "mixed_face_posts": 65536,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          256,
+          256,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              256,
+              256,
+              0,
+              0
+            ],
+            "intervals": 256
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-standing-8-fixed-1": {
+      "job": "1619",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:40:55Z",
+      "finish_utc": "2026-12-11T17:41:04Z",
+      "status": 0,
+      "argv": [
+        "compare-local-steps-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "1"
+      ],
+      "hashes": {
+        "evolution.stdout": "18b61afcd2b039ac513132611d827ea5c0fe50dae5c6befc2af455cb16adc3be",
+        "evolution.stderr": "dc622bda47e3a4ddeea922b9e828cca2c1482ab0af43afafd48d26f79dbe0438",
+        "argv.txt": "40ca61148a553e018e595a5b0b04f104c1fcd2d8c34092581999ba00c01263eb",
+        "catalog.txt": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854058,
+          0.41501142568315835,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.004348694261069383
+        },
+        "min_density": 0.9902169978704242,
+        "min_pressure": 0.08915182900938536,
+        "budget": 8.613799328988245e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.519284131479114e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 3145728,
+        "projections": 2048,
+        "synchronized_intervals": 512,
+        "rejected_trials": 0,
+        "mixed_faces": 131072,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "6f8c551151f3fcc792206295b234104ab42fba9afbea1ae4685ef21ae648cace",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.000244140625,
+        "expected_intervals": 512,
+        "observed_intervals": 512,
+        "expected_events": 2048,
+        "observed_events": 2048,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 512,
+            "minimum": 0.000244140625,
+            "median": 0.000244140625,
+            "maximum": 0.000244140625,
+            "time_weighted_rms": 0.000244140625
+          },
+          "finest_cell_steps": {
+            "count": 1024,
+            "minimum": 0.0001220703125,
+            "median": 0.0001220703125,
+            "maximum": 0.0001220703125,
+            "time_weighted_rms": 0.0001220703125
+          },
+          "events_per_interval": {
+            "4": 512
+          },
+          "mixed_intervals": 512,
+          "mixed_face_posts": 131072,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          256,
+          256,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              256,
+              256,
+              0,
+              0
+            ],
+            "intervals": 512
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-standing-8-fixed-2": {
+      "job": "1620",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:40:55Z",
+      "finish_utc": "2026-12-11T17:41:14Z",
+      "status": 0,
+      "argv": [
+        "compare-local-steps-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "2"
+      ],
+      "hashes": {
+        "evolution.stdout": "e7006f46eb80935291c53aa25a7164915caca0315f1ef28cb06a6e6aefd475ef",
+        "evolution.stderr": "cf6e623172d430ca53c3ddadc2e95b413715fe8e1c9456270c8d05dea8f6fa21",
+        "argv.txt": "8afe41f1873ef03f0d19bdf4e8c427144b014dbdc9d4da93a641348247a04c6c",
+        "catalog.txt": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854058,
+          0.41501142568315835,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.004348693563322062
+        },
+        "min_density": 0.9902170642222156,
+        "min_pressure": 0.0891483641547272,
+        "budget": 9.379470380453866e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.536763448264367e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 6291456,
+        "projections": 4096,
+        "synchronized_intervals": 1024,
+        "rejected_trials": 0,
+        "mixed_faces": 262144,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "5abe969c6e5397b1ef9c7467b2017aabdc790bf7ad855820e082ea0ef03b821a",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.0001220703125,
+        "expected_intervals": 1024,
+        "observed_intervals": 1024,
+        "expected_events": 4096,
+        "observed_events": 4096,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 1024,
+            "minimum": 0.0001220703125,
+            "median": 0.0001220703125,
+            "maximum": 0.0001220703125,
+            "time_weighted_rms": 0.0001220703125
+          },
+          "finest_cell_steps": {
+            "count": 2048,
+            "minimum": 6.103515625e-05,
+            "median": 6.103515625e-05,
+            "maximum": 6.103515625e-05,
+            "time_weighted_rms": 6.103515625e-05
+          },
+          "events_per_interval": {
+            "4": 1024
+          },
+          "mixed_intervals": 1024,
+          "mixed_face_posts": 262144,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          256,
+          256,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              256,
+              256,
+              0,
+              0
+            ],
+            "intervals": 1024
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-standing-8-rigid-global": {
+      "job": "1625",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:40:55Z",
+      "finish_utc": "2026-12-11T17:42:21Z",
+      "status": 0,
+      "argv": [
+        "--rigid-rest-frame",
+        "compare-local-steps-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "global"
+      ],
+      "hashes": {
+        "evolution.stdout": "b6bd8d2c9a5d72c20a5cf0f16e5e544391a76c0fc8fc9ee14016961efa36b546",
+        "evolution.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "argv.txt": "da3bde427de4d392d9754e1afcbe64337f4f29b9de2b81811559cd9509ac4fef",
+        "catalog.txt": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854017,
+          0.41501142568315835,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.002312211124852433
+        },
+        "min_density": 0.9885379068033291,
+        "min_pressure": 0.08915073188110335,
+        "budget": 9.18594897970826e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.682296646440634e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 0,
+        "projections": 0,
+        "synchronized_intervals": 0,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "5c6731ab572115695ba4db1aab45dc14ed0290bf82fe7209eaa830d2a0be7678",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 1.52587890625e-05,
+        "expected_intervals": 8192,
+        "observed_intervals": 8192,
+        "expected_events": 8192,
+        "observed_events": 8192,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 8192,
+            "minimum": 1.52587890625e-05,
+            "median": 1.52587890625e-05,
+            "maximum": 1.52587890625e-05,
+            "time_weighted_rms": 1.52587890625e-05
+          }
+        },
+        "expected_bin_population": null,
+        "observed_populations": null
+      },
+      "passed": true
+    },
+    "wave-standing-8-rigid-0": {
+      "job": "1622",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:40:55Z",
+      "finish_utc": "2026-12-11T17:41:00Z",
+      "status": 0,
+      "argv": [
+        "--rigid-rest-frame",
+        "compare-local-steps-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "0"
+      ],
+      "hashes": {
+        "evolution.stdout": "1c8f0ae8c5c7855eef041910ace3a6881c0ab98705acb52b1f1b6ee85079ca6b",
+        "evolution.stderr": "e1d6bdbd787abb4d3b56937c3dd676bca068d44a3081b62b8c24e3aa485d3ba3",
+        "argv.txt": "be1c7156f4e49b6ad242b6357afbaa788a24eccdaf545860744a6dc65add7bbc",
+        "catalog.txt": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854017,
+          0.41501142568315835,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.002312203439499651
+        },
+        "min_density": 0.9885378803488275,
+        "min_pressure": 0.0891915599010161,
+        "budget": 6.561392128363044e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.627535898449667e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 1572864,
+        "projections": 1024,
+        "synchronized_intervals": 256,
+        "rejected_trials": 0,
+        "mixed_faces": 65536,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "ff08728ff1948e004221a3a1b3ca2cf36834a8e67f2172155770901ed6f4c247",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.00048828125,
+        "expected_intervals": 256,
+        "observed_intervals": 256,
+        "expected_events": 1024,
+        "observed_events": 1024,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 256,
+            "minimum": 0.00048828125,
+            "median": 0.00048828125,
+            "maximum": 0.00048828125,
+            "time_weighted_rms": 0.00048828125
+          },
+          "finest_cell_steps": {
+            "count": 512,
+            "minimum": 0.000244140625,
+            "median": 0.000244140625,
+            "maximum": 0.000244140625,
+            "time_weighted_rms": 0.000244140625
+          },
+          "events_per_interval": {
+            "4": 256
+          },
+          "mixed_intervals": 256,
+          "mixed_face_posts": 65536,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          256,
+          256,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              256,
+              256,
+              0,
+              0
+            ],
+            "intervals": 256
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-standing-8-rigid-1": {
+      "job": "1623",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:40:55Z",
+      "finish_utc": "2026-12-11T17:41:04Z",
+      "status": 0,
+      "argv": [
+        "--rigid-rest-frame",
+        "compare-local-steps-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "1"
+      ],
+      "hashes": {
+        "evolution.stdout": "d7f7edddd5ec6641668461ab9d7e018a8e08d644ec27d4faed0585ab45254e35",
+        "evolution.stderr": "5efc6ff191f219a124742a96d60dbe1474f9c2d10b8c4fe3144650fa180c0360",
+        "argv.txt": "1638c02fba2df2890012357fd49493281670ff569aaecee36b4a107b9eff37c0",
+        "catalog.txt": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854017,
+          0.41501142568315835,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0023122092289186865
+        },
+        "min_density": 0.9885379011422296,
+        "min_pressure": 0.08916823094971142,
+        "budget": 7.479987026333869e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.598326112178793e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 3145728,
+        "projections": 2048,
+        "synchronized_intervals": 512,
+        "rejected_trials": 0,
+        "mixed_faces": 131072,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "b668cd5c354900dbbc4ede968c938488ee41ce9a4d9a24994f584f7bc7ad14c7",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.000244140625,
+        "expected_intervals": 512,
+        "observed_intervals": 512,
+        "expected_events": 2048,
+        "observed_events": 2048,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 512,
+            "minimum": 0.000244140625,
+            "median": 0.000244140625,
+            "maximum": 0.000244140625,
+            "time_weighted_rms": 0.000244140625
+          },
+          "finest_cell_steps": {
+            "count": 1024,
+            "minimum": 0.0001220703125,
+            "median": 0.0001220703125,
+            "maximum": 0.0001220703125,
+            "time_weighted_rms": 0.0001220703125
+          },
+          "events_per_interval": {
+            "4": 512
+          },
+          "mixed_intervals": 512,
+          "mixed_face_posts": 131072,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          256,
+          256,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              256,
+              256,
+              0,
+              0
+            ],
+            "intervals": 512
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-standing-8-rigid-2": {
+      "job": "1624",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:40:55Z",
+      "finish_utc": "2026-12-11T17:41:13Z",
+      "status": 0,
+      "argv": [
+        "--rigid-rest-frame",
+        "compare-local-steps-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "2"
+      ],
+      "hashes": {
+        "evolution.stdout": "6a4e75a0d49d86885bcdc4ac535ef3858fcc22c57a62eae5de856978a08eed35",
+        "evolution.stderr": "fffb016f1f73e984c648a7ab01997ee269731ab25873c7f8a742d72d0c91a8d6",
+        "argv.txt": "37cd40ef4eed408bb6f2d2fccf4ec33978846b0984b40f0c5b56e54248864cd7",
+        "catalog.txt": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854017,
+          0.41501142568315835,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0023122106540639665
+        },
+        "min_density": 0.9885379058998649,
+        "min_pressure": 0.08915656537497205,
+        "budget": 7.34875918376661e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.610701683644166e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 6291456,
+        "projections": 4096,
+        "synchronized_intervals": 1024,
+        "rejected_trials": 0,
+        "mixed_faces": 262144,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "5fc8c8a8023ed17bc2e6f33b45fa6a29e6c140044968c5e55254ae46c5ba075a",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.0001220703125,
+        "expected_intervals": 1024,
+        "observed_intervals": 1024,
+        "expected_events": 4096,
+        "observed_events": 4096,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 1024,
+            "minimum": 0.0001220703125,
+            "median": 0.0001220703125,
+            "maximum": 0.0001220703125,
+            "time_weighted_rms": 0.0001220703125
+          },
+          "finest_cell_steps": {
+            "count": 2048,
+            "minimum": 6.103515625e-05,
+            "median": 6.103515625e-05,
+            "maximum": 6.103515625e-05,
+            "time_weighted_rms": 6.103515625e-05
+          },
+          "events_per_interval": {
+            "4": 1024
+          },
+          "mixed_intervals": 1024,
+          "mixed_face_posts": 262144,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          256,
+          256,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              256,
+              256,
+              0,
+              0
+            ],
+            "intervals": 1024
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-standing-16-fixed-global": {
+      "job": "1629",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:40:56Z",
+      "finish_utc": "2026-12-11T17:52:45Z",
+      "status": 0,
+      "argv": [
+        "compare-local-steps-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "global"
+      ],
+      "hashes": {
+        "evolution.stdout": "48394589fc5b8b270e0a081926ba9c4270113e4b3ff8eb181577f1165bc2c912",
+        "evolution.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "argv.txt": "428df8716ed1b11b2379a68bc2b4125d430f865dbee1c0d1e2ba5f6b8b0cfaf0",
+        "catalog.txt": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213218,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.005561157564749575
+        },
+        "min_density": 0.9943836470060489,
+        "min_pressure": 0.09916725383609527,
+        "budget": 1.0164283208206765e-13,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.3484516626167168e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 0,
+        "projections": 0,
+        "synchronized_intervals": 0,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "c60b89f87426eea5de54aa4a8aabcf1bb124bd4605b56cd4f867abd6885c5cd0",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 1.52587890625e-05,
+        "expected_intervals": 8192,
+        "observed_intervals": 8192,
+        "expected_events": 8192,
+        "observed_events": 8192,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 8192,
+            "minimum": 1.52587890625e-05,
+            "median": 1.52587890625e-05,
+            "maximum": 1.52587890625e-05,
+            "time_weighted_rms": 1.52587890625e-05
+          }
+        },
+        "expected_bin_population": null,
+        "observed_populations": null
+      },
+      "passed": true
+    },
+    "wave-standing-16-fixed-0": {
+      "job": "1626",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:40:55Z",
+      "finish_utc": "2026-12-11T17:41:35Z",
+      "status": 0,
+      "argv": [
+        "compare-local-steps-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "0"
+      ],
+      "hashes": {
+        "evolution.stdout": "206ad8c16e3b8241253ca4419db16efef6eae682863fac982a94999b874e94cb",
+        "evolution.stderr": "5d61686e1b56f28aa42ef4516cb6eb38a8bf839ce6cc5d9c3812cf9b475a7443",
+        "argv.txt": "2787133198d5faf8cb8e4583acd7de79af79bfe468c0e7873d77c37a925a6c71",
+        "catalog.txt": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213218,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.005561159537614176
+        },
+        "min_density": 0.9943831306974792,
+        "min_pressure": 0.09916722009608211,
+        "budget": 6.661338147751325e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.3227094086368048e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 12582912,
+        "projections": 1024,
+        "synchronized_intervals": 256,
+        "rejected_trials": 0,
+        "mixed_faces": 262144,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "ee8db079d1518b9e5e3b56fda03b0842e90fcf2a982c2975b12e3ca4de88cee1",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.00048828125,
+        "expected_intervals": 256,
+        "observed_intervals": 256,
+        "expected_events": 1024,
+        "observed_events": 1024,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 256,
+            "minimum": 0.00048828125,
+            "median": 0.00048828125,
+            "maximum": 0.00048828125,
+            "time_weighted_rms": 0.00048828125
+          },
+          "finest_cell_steps": {
+            "count": 512,
+            "minimum": 0.000244140625,
+            "median": 0.000244140625,
+            "maximum": 0.000244140625,
+            "time_weighted_rms": 0.000244140625
+          },
+          "events_per_interval": {
+            "4": 256
+          },
+          "mixed_intervals": 256,
+          "mixed_face_posts": 262144,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          2048,
+          2048,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              2048,
+              2048,
+              0,
+              0
+            ],
+            "intervals": 256
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-standing-16-fixed-1": {
+      "job": "1627",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:40:55Z",
+      "finish_utc": "2026-12-11T17:42:14Z",
+      "status": 0,
+      "argv": [
+        "compare-local-steps-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "1"
+      ],
+      "hashes": {
+        "evolution.stdout": "33b9238d4597820b796bb6318f3f74f6b29cd7b17462f82c2a96c049ddea6f87",
+        "evolution.stderr": "924a6c1f11d0161fbbc7457bcd5d232906414732cc32bf9051b602dc936208b0",
+        "argv.txt": "40ca61148a553e018e595a5b0b04f104c1fcd2d8c34092581999ba00c01263eb",
+        "catalog.txt": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213218,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.005561158099128203
+        },
+        "min_density": 0.9943835182697818,
+        "min_pressure": 0.09916724535535708,
+        "budget": 6.910181239477669e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.3207260154998522e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 25165824,
+        "projections": 2048,
+        "synchronized_intervals": 512,
+        "rejected_trials": 0,
+        "mixed_faces": 524288,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "d93408131725cc9381dc53c876985e2ac05a0aaedad1d83d64ef54df98ee7bce",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.000244140625,
+        "expected_intervals": 512,
+        "observed_intervals": 512,
+        "expected_events": 2048,
+        "observed_events": 2048,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 512,
+            "minimum": 0.000244140625,
+            "median": 0.000244140625,
+            "maximum": 0.000244140625,
+            "time_weighted_rms": 0.000244140625
+          },
+          "finest_cell_steps": {
+            "count": 1024,
+            "minimum": 0.0001220703125,
+            "median": 0.0001220703125,
+            "maximum": 0.0001220703125,
+            "time_weighted_rms": 0.0001220703125
+          },
+          "events_per_interval": {
+            "4": 512
+          },
+          "mixed_intervals": 512,
+          "mixed_face_posts": 524288,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          2048,
+          2048,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              2048,
+              2048,
+              0,
+              0
+            ],
+            "intervals": 512
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-standing-16-fixed-2": {
+      "job": "1628",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:40:56Z",
+      "finish_utc": "2026-12-11T17:43:31Z",
+      "status": 0,
+      "argv": [
+        "compare-local-steps-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "2"
+      ],
+      "hashes": {
+        "evolution.stdout": "1f042bc1b14c945e96d8cf8261c9917ea6e60c91d0c8adbb53c044315c71f626",
+        "evolution.stderr": "3ec51741664ae0d97038664ebe0f1f225098158b7e1bb16604d02852bb5ad911",
+        "argv.txt": "8afe41f1873ef03f0d19bdf4e8c427144b014dbdc9d4da93a641348247a04c6c",
+        "catalog.txt": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213218,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0055611576974252805
+        },
+        "min_density": 0.9943836152611132,
+        "min_pressure": 0.09916725184680772,
+        "budget": 7.484434528076921e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.3413451674639397e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 50331648,
+        "projections": 4096,
+        "synchronized_intervals": 1024,
+        "rejected_trials": 0,
+        "mixed_faces": 1048576,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "2180128805021243d094803954ef4767be13e734bbe753f455f32643ca6f5319",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.0001220703125,
+        "expected_intervals": 1024,
+        "observed_intervals": 1024,
+        "expected_events": 4096,
+        "observed_events": 4096,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 1024,
+            "minimum": 0.0001220703125,
+            "median": 0.0001220703125,
+            "maximum": 0.0001220703125,
+            "time_weighted_rms": 0.0001220703125
+          },
+          "finest_cell_steps": {
+            "count": 2048,
+            "minimum": 6.103515625e-05,
+            "median": 6.103515625e-05,
+            "maximum": 6.103515625e-05,
+            "time_weighted_rms": 6.103515625e-05
+          },
+          "events_per_interval": {
+            "4": 1024
+          },
+          "mixed_intervals": 1024,
+          "mixed_face_posts": 1048576,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          2048,
+          2048,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              2048,
+              2048,
+              0,
+              0
+            ],
+            "intervals": 1024
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-standing-16-rigid-global": {
+      "job": "1633",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:41:05Z",
+      "finish_utc": "2026-12-11T17:52:55Z",
+      "status": 0,
+      "argv": [
+        "--rigid-rest-frame",
+        "compare-local-steps-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "global"
+      ],
+      "hashes": {
+        "evolution.stdout": "19640d5b511011e3fdb58999c7f27415666ccf46e99ea3e7639f1c4a7f454e18",
+        "evolution.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "argv.txt": "da3bde427de4d392d9754e1afcbe64337f4f29b9de2b81811559cd9509ac4fef",
+        "catalog.txt": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213233,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.004596276371659407
+        },
+        "min_density": 0.9945726605732252,
+        "min_pressure": 0.09924393014223507,
+        "budget": 5.240252676230739e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.899827669508187e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 0,
+        "projections": 0,
+        "synchronized_intervals": 0,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "3c320ce98d8a8a0d6151790698c3ec999d331870c2587b43ce1e007c14b1f60b",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 1.52587890625e-05,
+        "expected_intervals": 8192,
+        "observed_intervals": 8192,
+        "expected_events": 8192,
+        "observed_events": 8192,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 8192,
+            "minimum": 1.52587890625e-05,
+            "median": 1.52587890625e-05,
+            "maximum": 1.52587890625e-05,
+            "time_weighted_rms": 1.52587890625e-05
+          }
+        },
+        "expected_bin_population": null,
+        "observed_populations": null
+      },
+      "passed": true
+    },
+    "wave-standing-16-rigid-0": {
+      "job": "1630",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:41:00Z",
+      "finish_utc": "2026-12-11T17:41:40Z",
+      "status": 0,
+      "argv": [
+        "--rigid-rest-frame",
+        "compare-local-steps-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "0"
+      ],
+      "hashes": {
+        "evolution.stdout": "2e26b4f0c841a30f0842941d51a4557d84bc7104f284462c96d0c9d97aab21e1",
+        "evolution.stderr": "1af10c3a57c76d44f20ef76c02df7814d69104a191120ca090aa5971a359430e",
+        "argv.txt": "be1c7156f4e49b6ad242b6357afbaa788a24eccdaf545860744a6dc65add7bbc",
+        "catalog.txt": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213233,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.004596266964326277
+        },
+        "min_density": 0.9945724371636114,
+        "min_pressure": 0.09925158577810164,
+        "budget": 1.994663207022354e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.8702443479692648e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 12582912,
+        "projections": 1024,
+        "synchronized_intervals": 256,
+        "rejected_trials": 0,
+        "mixed_faces": 262144,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "96c99e28dd3850b7bba232063c9aaedc2a6f947497d22f37e90e4f52b6212394",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.00048828125,
+        "expected_intervals": 256,
+        "observed_intervals": 256,
+        "expected_events": 1024,
+        "observed_events": 1024,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 256,
+            "minimum": 0.00048828125,
+            "median": 0.00048828125,
+            "maximum": 0.00048828125,
+            "time_weighted_rms": 0.00048828125
+          },
+          "finest_cell_steps": {
+            "count": 512,
+            "minimum": 0.000244140625,
+            "median": 0.000244140625,
+            "maximum": 0.000244140625,
+            "time_weighted_rms": 0.000244140625
+          },
+          "events_per_interval": {
+            "4": 256
+          },
+          "mixed_intervals": 256,
+          "mixed_face_posts": 262144,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          2048,
+          2048,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              2048,
+              2048,
+              0,
+              0
+            ],
+            "intervals": 256
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-standing-16-rigid-1": {
+      "job": "1631",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:41:00Z",
+      "finish_utc": "2026-12-11T17:42:19Z",
+      "status": 0,
+      "argv": [
+        "--rigid-rest-frame",
+        "compare-local-steps-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "1"
+      ],
+      "hashes": {
+        "evolution.stdout": "fe1d0be1d19661f4ef97529554cbe5b28cd888e5ec3ca27d6abb55afc2be388a",
+        "evolution.stderr": "388f1d4b7d4b6d2fff2cbba5eeb2040afeb9d36b31ae7d7d4dd8f74d19871657",
+        "argv.txt": "1638c02fba2df2890012357fd49493281670ff569aaecee36b4a107b9eff37c0",
+        "catalog.txt": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213233,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.004596274017561321
+        },
+        "min_density": 0.9945726011942787,
+        "min_pressure": 0.09924721246986225,
+        "budget": 2.5064517930346687e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.8947980484018434e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 25165824,
+        "projections": 2048,
+        "synchronized_intervals": 512,
+        "rejected_trials": 0,
+        "mixed_faces": 524288,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "8a3974d5b3577ccd52303b276c784c866d9809672393fdbf30826ddb9e3ab704",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.000244140625,
+        "expected_intervals": 512,
+        "observed_intervals": 512,
+        "expected_events": 2048,
+        "observed_events": 2048,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 512,
+            "minimum": 0.000244140625,
+            "median": 0.000244140625,
+            "maximum": 0.000244140625,
+            "time_weighted_rms": 0.000244140625
+          },
+          "finest_cell_steps": {
+            "count": 1024,
+            "minimum": 0.0001220703125,
+            "median": 0.0001220703125,
+            "maximum": 0.0001220703125,
+            "time_weighted_rms": 0.0001220703125
+          },
+          "events_per_interval": {
+            "4": 512
+          },
+          "mixed_intervals": 512,
+          "mixed_face_posts": 524288,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          2048,
+          2048,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              2048,
+              2048,
+              0,
+              0
+            ],
+            "intervals": 512
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-standing-16-rigid-2": {
+      "job": "1632",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:41:04Z",
+      "finish_utc": "2026-12-11T17:43:40Z",
+      "status": 0,
+      "argv": [
+        "--rigid-rest-frame",
+        "compare-local-steps-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "2"
+      ],
+      "hashes": {
+        "evolution.stdout": "d85e636c087d774716cafd9435a47405f7ad9522091075ee0da479fdb1fde717",
+        "evolution.stderr": "1615b0a6327c8c9a34ef9a2e960502b56531a438596b7a6ee2e30107390a1666",
+        "argv.txt": "37cd40ef4eed408bb6f2d2fccf4ec33978846b0984b40f0c5b56e54248864cd7",
+        "catalog.txt": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213233,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.004596275788887503
+        },
+        "min_density": 0.99457264854774,
+        "min_pressure": 0.09924502447491554,
+        "budget": 2.690170772628833e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.8891899655128454e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 50331648,
+        "projections": 4096,
+        "synchronized_intervals": 1024,
+        "rejected_trials": 0,
+        "mixed_faces": 1048576,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "1a7c6f36dd5d25ede4404b54065c0fdbf25e9a0b907a70481c7f217da3bf760a",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.0001220703125,
+        "expected_intervals": 1024,
+        "observed_intervals": 1024,
+        "expected_events": 4096,
+        "observed_events": 4096,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 1024,
+            "minimum": 0.0001220703125,
+            "median": 0.0001220703125,
+            "maximum": 0.0001220703125,
+            "time_weighted_rms": 0.0001220703125
+          },
+          "finest_cell_steps": {
+            "count": 2048,
+            "minimum": 6.103515625e-05,
+            "median": 6.103515625e-05,
+            "maximum": 6.103515625e-05,
+            "time_weighted_rms": 6.103515625e-05
+          },
+          "events_per_interval": {
+            "4": 1024
+          },
+          "mixed_intervals": 1024,
+          "mixed_face_posts": 1048576,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          2048,
+          2048,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              2048,
+              2048,
+              0,
+              0
+            ],
+            "intervals": 1024
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-travelling-8-fixed-global": {
+      "job": "1637",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:41:24Z",
+      "finish_utc": "2026-12-11T17:42:52Z",
+      "status": 0,
+      "argv": [
+        "compare-local-steps-v1",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "global"
+      ],
+      "hashes": {
+        "evolution.stdout": "94fe2d4e2d275344ebc1d7f1807f11835943b4180209b2105ecea64a50a1b4fe",
+        "evolution.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "argv.txt": "09f46efb76c5151fd8510f511030e5c4659d5b2a82566b59aba1c29ff8bf1393",
+        "catalog.txt": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854063,
+          0.4150114256831585,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.001692141827054331
+        },
+        "min_density": 0.9881335243537083,
+        "min_pressure": 0.08915039714981511,
+        "budget": 1.0934014636459812e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.710656017546115e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 0,
+        "projections": 0,
+        "synchronized_intervals": 0,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "5ac4c3988f5bfb63ed3d8ef82c2fc99e71e419b6eb3db60e555c204bf6540bd0",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 1.52587890625e-05,
+        "expected_intervals": 8192,
+        "observed_intervals": 8192,
+        "expected_events": 8192,
+        "observed_events": 8192,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 8192,
+            "minimum": 1.52587890625e-05,
+            "median": 1.52587890625e-05,
+            "maximum": 1.52587890625e-05,
+            "time_weighted_rms": 1.52587890625e-05
+          }
+        },
+        "expected_bin_population": null,
+        "observed_populations": null
+      },
+      "passed": true
+    },
+    "wave-travelling-8-fixed-0": {
+      "job": "1634",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:41:13Z",
+      "finish_utc": "2026-12-11T17:41:18Z",
+      "status": 0,
+      "argv": [
+        "compare-local-steps-v1",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "0"
+      ],
+      "hashes": {
+        "evolution.stdout": "46ab9eef73f63dd3df5d2581fd278ed8d1b5ea1f1627ff1d8ef10af5bb8d4cfc",
+        "evolution.stderr": "37583332b3cb39173bb96b4596f8c8bcee15976792b727ec7793c7ea5f04a2a9",
+        "argv.txt": "69fd5ff2f1c8f2948483d19e7e662d6d443d6093ae7bbebfe52c5c61e9dca4bb",
+        "catalog.txt": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854063,
+          0.4150114256831585,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.001692121982997357
+        },
+        "min_density": 0.9881333045896376,
+        "min_pressure": 0.08918887082941686,
+        "budget": 1.0429367807084744e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.606980414204643e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 1572864,
+        "projections": 1024,
+        "synchronized_intervals": 256,
+        "rejected_trials": 0,
+        "mixed_faces": 65536,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "a9dfc6092e775c9022a49f7b9924489ea86e7a48e60b1ac093fc850a23aeffda",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.00048828125,
+        "expected_intervals": 256,
+        "observed_intervals": 256,
+        "expected_events": 1024,
+        "observed_events": 1024,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 256,
+            "minimum": 0.00048828125,
+            "median": 0.00048828125,
+            "maximum": 0.00048828125,
+            "time_weighted_rms": 0.00048828125
+          },
+          "finest_cell_steps": {
+            "count": 512,
+            "minimum": 0.000244140625,
+            "median": 0.000244140625,
+            "maximum": 0.000244140625,
+            "time_weighted_rms": 0.000244140625
+          },
+          "events_per_interval": {
+            "4": 256
+          },
+          "mixed_intervals": 256,
+          "mixed_face_posts": 65536,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          256,
+          256,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              256,
+              256,
+              0,
+              0
+            ],
+            "intervals": 256
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-travelling-8-fixed-1": {
+      "job": "1635",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:41:14Z",
+      "finish_utc": "2026-12-11T17:41:23Z",
+      "status": 0,
+      "argv": [
+        "compare-local-steps-v1",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "1"
+      ],
+      "hashes": {
+        "evolution.stdout": "d480806eb694922881cf8ab5af58ebadb979baf6cf85879e25dc4a08ae975751",
+        "evolution.stderr": "01b64ca8a1f1740608996ae8deec8135e625b26cf711f6c483e6c3e1dea77317",
+        "argv.txt": "b33d62ec510181cc5728f8ca4f3963a39633609ac97ed928357dbd54e334843d",
+        "catalog.txt": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854063,
+          0.4150114256831585,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0016921369520804547
+        },
+        "min_density": 0.9881334654400282,
+        "min_pressure": 0.08916688940684538,
+        "budget": 1.0261152197293055e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.612533670581505e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 3145728,
+        "projections": 2048,
+        "synchronized_intervals": 512,
+        "rejected_trials": 0,
+        "mixed_faces": 131072,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "bbd8a1dac53650cadacd8feff23bb73a29bce915f814655098779b2090a884cd",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.000244140625,
+        "expected_intervals": 512,
+        "observed_intervals": 512,
+        "expected_events": 2048,
+        "observed_events": 2048,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 512,
+            "minimum": 0.000244140625,
+            "median": 0.000244140625,
+            "maximum": 0.000244140625,
+            "time_weighted_rms": 0.000244140625
+          },
+          "finest_cell_steps": {
+            "count": 1024,
+            "minimum": 0.0001220703125,
+            "median": 0.0001220703125,
+            "maximum": 0.0001220703125,
+            "time_weighted_rms": 0.0001220703125
+          },
+          "events_per_interval": {
+            "4": 512
+          },
+          "mixed_intervals": 512,
+          "mixed_face_posts": 131072,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          256,
+          256,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              256,
+              256,
+              0,
+              0
+            ],
+            "intervals": 512
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-travelling-8-fixed-2": {
+      "job": "1636",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:41:18Z",
+      "finish_utc": "2026-12-11T17:41:37Z",
+      "status": 0,
+      "argv": [
+        "compare-local-steps-v1",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "2"
+      ],
+      "hashes": {
+        "evolution.stdout": "bca6fc8b37bd84d8ff357db2f64bc6341a9d594f50efae3f829703afde36387f",
+        "evolution.stderr": "98fa8f0a54a51f0fdc2043349273a2fe76c9b3ec1e5e1ff0378bf123c6b92ad8",
+        "argv.txt": "df38dae13fc7801be2071e55e51ca11ac5b8935180bbce7caec8c69674ccdeed",
+        "catalog.txt": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854063,
+          0.4150114256831585,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0016921406421184608
+        },
+        "min_density": 0.9881335086895826,
+        "min_pressure": 0.0891558953517775,
+        "budget": 9.756505367917987e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.702252400085889e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 6291456,
+        "projections": 4096,
+        "synchronized_intervals": 1024,
+        "rejected_trials": 0,
+        "mixed_faces": 262144,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "37cb617c5ae9a8c1e0f7afc0502aad1ec506113cda010aae06a789479314bddf",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.0001220703125,
+        "expected_intervals": 1024,
+        "observed_intervals": 1024,
+        "expected_events": 4096,
+        "observed_events": 4096,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 1024,
+            "minimum": 0.0001220703125,
+            "median": 0.0001220703125,
+            "maximum": 0.0001220703125,
+            "time_weighted_rms": 0.0001220703125
+          },
+          "finest_cell_steps": {
+            "count": 2048,
+            "minimum": 6.103515625e-05,
+            "median": 6.103515625e-05,
+            "maximum": 6.103515625e-05,
+            "time_weighted_rms": 6.103515625e-05
+          },
+          "events_per_interval": {
+            "4": 1024
+          },
+          "mixed_intervals": 1024,
+          "mixed_face_posts": 262144,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          256,
+          256,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              256,
+              256,
+              0,
+              0
+            ],
+            "intervals": 1024
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-travelling-8-rigid-global": {
+      "job": "1617",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:39:06Z",
+      "finish_utc": "2026-12-11T17:40:21Z",
+      "status": 0,
+      "argv": [
+        "--rigid-rest-frame",
+        "compare-local-steps-v1",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "global"
+      ],
+      "hashes": {
+        "evolution.stdout": "25fe98e2266bbe21906b0377441a7fe4a53609e392f30dfd3994ce1844eeb47f",
+        "evolution.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "argv.txt": "7a7fe348d5c6b9d951382f1b7817b72bce513fe7a4bf149bb90bb3ce5c2b1585",
+        "catalog.txt": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854071,
+          0.4150114256831587,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0010909468090260785
+        },
+        "min_density": 0.9837439476395899,
+        "min_pressure": 0.08915573452866977,
+        "budget": 6.994405055138486e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.0029658379084764e-14,
+        "sampled_faces": 0,
+        "riemann_solves": 0,
+        "projections": 0,
+        "synchronized_intervals": 0,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "dd3c78f2a600e878fe7ff99da9fc4f056e4fab418202f334ba3344eb1ccca013",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 1.52587890625e-05,
+        "expected_intervals": 8192,
+        "observed_intervals": 8192,
+        "expected_events": 8192,
+        "observed_events": 8192,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 8192,
+            "minimum": 1.52587890625e-05,
+            "median": 1.52587890625e-05,
+            "maximum": 1.52587890625e-05,
+            "time_weighted_rms": 1.52587890625e-05
+          }
+        },
+        "expected_bin_population": null,
+        "observed_populations": null
+      },
+      "passed": true
+    },
+    "wave-travelling-8-rigid-0": {
+      "job": "1614",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:39:05Z",
+      "finish_utc": "2026-12-11T17:39:10Z",
+      "status": 0,
+      "argv": [
+        "--rigid-rest-frame",
+        "compare-local-steps-v1",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "0"
+      ],
+      "hashes": {
+        "evolution.stdout": "ca30af6b91f264ae0ede35b5f05df7c2f095feb54ba6e331b2950e72f7640682",
+        "evolution.stderr": "91ae90249b3a7eeeeb95c9a9638fdf9c3eb09a469819b172814db1a609b18b21",
+        "argv.txt": "b5d2c54905ceb6e498f5cbb3003dbb3ae7833b553d0cec119c6e8345cc7ffeff",
+        "catalog.txt": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854071,
+          0.4150114256831587,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0010909151467966254
+        },
+        "min_density": 0.9837438280448737,
+        "min_pressure": 0.08923156751662466,
+        "budget": 4.190796196454166e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.93962925158125e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 1572864,
+        "projections": 1024,
+        "synchronized_intervals": 256,
+        "rejected_trials": 0,
+        "mixed_faces": 65536,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "6edc6c75845c306ec383db642a5347474e968368fb3b9a6bcdc85a823713f640",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.00048828125,
+        "expected_intervals": 256,
+        "observed_intervals": 256,
+        "expected_events": 1024,
+        "observed_events": 1024,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 256,
+            "minimum": 0.00048828125,
+            "median": 0.00048828125,
+            "maximum": 0.00048828125,
+            "time_weighted_rms": 0.00048828125
+          },
+          "finest_cell_steps": {
+            "count": 512,
+            "minimum": 0.000244140625,
+            "median": 0.000244140625,
+            "maximum": 0.000244140625,
+            "time_weighted_rms": 0.000244140625
+          },
+          "events_per_interval": {
+            "4": 256
+          },
+          "mixed_intervals": 256,
+          "mixed_face_posts": 65536,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          256,
+          256,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              256,
+              256,
+              0,
+              0
+            ],
+            "intervals": 256
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-travelling-8-rigid-1": {
+      "job": "1615",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:39:06Z",
+      "finish_utc": "2026-12-11T17:39:14Z",
+      "status": 0,
+      "argv": [
+        "--rigid-rest-frame",
+        "compare-local-steps-v1",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "1"
+      ],
+      "hashes": {
+        "evolution.stdout": "aff1af2e657d6d72926be41dc934beadee6e213e1ffa148ada0c2437e0a45ef6",
+        "evolution.stderr": "62b387b95926c889e35b5d59b899eb03b7de4ec7c0eff5b931c2b9a993780721",
+        "argv.txt": "8917da362d8018e1b39eb8490071c32a63d21ccb14d3d2075e83e8075564ec50",
+        "catalog.txt": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854071,
+          0.4150114256831587,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.001090939015994034
+        },
+        "min_density": 0.983743920950507,
+        "min_pressure": 0.08918824093091557,
+        "budget": 4.325983170533333e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.950581790306828e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 3145728,
+        "projections": 2048,
+        "synchronized_intervals": 512,
+        "rejected_trials": 0,
+        "mixed_faces": 131072,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "7ffd55edd1fb050e2d6caa6048f47680fbb19e2e8cbd1b1ba9640a2f308d0cd0",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.000244140625,
+        "expected_intervals": 512,
+        "observed_intervals": 512,
+        "expected_events": 2048,
+        "observed_events": 2048,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 512,
+            "minimum": 0.000244140625,
+            "median": 0.000244140625,
+            "maximum": 0.000244140625,
+            "time_weighted_rms": 0.000244140625
+          },
+          "finest_cell_steps": {
+            "count": 1024,
+            "minimum": 0.0001220703125,
+            "median": 0.0001220703125,
+            "maximum": 0.0001220703125,
+            "time_weighted_rms": 0.0001220703125
+          },
+          "events_per_interval": {
+            "4": 512
+          },
+          "mixed_intervals": 512,
+          "mixed_face_posts": 131072,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          256,
+          256,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              256,
+              256,
+              0,
+              0
+            ],
+            "intervals": 512
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-travelling-8-rigid-2": {
+      "job": "1616",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:39:06Z",
+      "finish_utc": "2026-12-11T17:39:22Z",
+      "status": 0,
+      "argv": [
+        "--rigid-rest-frame",
+        "compare-local-steps-v1",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "2"
+      ],
+      "hashes": {
+        "evolution.stdout": "1944a9a27979551a16d045b0dfc7a73fe810e2c39d7300542473fd59d3dd5c43",
+        "evolution.stderr": "82d562180f971b74ceedeb6c5d54503946373c1acf517e935ff8e5dc8c155c9c",
+        "argv.txt": "b718a4180b0ac602491ad4c6ee6b5e475d35edbd3a505715c9530d766e637f8f",
+        "catalog.txt": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854071,
+          0.4150114256831587,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0010909449176977062
+        },
+        "min_density": 0.9837439348796971,
+        "min_pressure": 0.08916657190896606,
+        "budget": 4.7315440927708325e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.0013762682837396e-14,
+        "sampled_faces": 0,
+        "riemann_solves": 6291456,
+        "projections": 4096,
+        "synchronized_intervals": 1024,
+        "rejected_trials": 0,
+        "mixed_faces": 262144,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "caf15a9da71642dab88541a4e78516f3f4d9fde52925f9dec3b21c9135852de1",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.0001220703125,
+        "expected_intervals": 1024,
+        "observed_intervals": 1024,
+        "expected_events": 4096,
+        "observed_events": 4096,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 1024,
+            "minimum": 0.0001220703125,
+            "median": 0.0001220703125,
+            "maximum": 0.0001220703125,
+            "time_weighted_rms": 0.0001220703125
+          },
+          "finest_cell_steps": {
+            "count": 2048,
+            "minimum": 6.103515625e-05,
+            "median": 6.103515625e-05,
+            "maximum": 6.103515625e-05,
+            "time_weighted_rms": 6.103515625e-05
+          },
+          "events_per_interval": {
+            "4": 1024
+          },
+          "mixed_intervals": 1024,
+          "mixed_face_posts": 262144,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          256,
+          256,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              256,
+              256,
+              0,
+              0
+            ],
+            "intervals": 1024
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-travelling-16-fixed-global": {
+      "job": "1641",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:42:14Z",
+      "finish_utc": "2026-12-11T17:54:01Z",
+      "status": 0,
+      "argv": [
+        "compare-local-steps-v1",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "global"
+      ],
+      "hashes": {
+        "evolution.stdout": "36cd8720ce6808f01bf6679adbcaa4fc2d9050f562f484da177fe963d10fe86d",
+        "evolution.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "argv.txt": "09f46efb76c5151fd8510f511030e5c4659d5b2a82566b59aba1c29ff8bf1393",
+        "catalog.txt": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213218,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.003896040167329073
+        },
+        "min_density": 0.9941055021763008,
+        "min_pressure": 0.09900262653128253,
+        "budget": 4.2558549277298195e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.135944470597107e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 0,
+        "projections": 0,
+        "synchronized_intervals": 0,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "d8d45980ff29ae97cc5c72eadbf66c1bd22285ac81bd1113a63a1404d4447fbe",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 1.52587890625e-05,
+        "expected_intervals": 8192,
+        "observed_intervals": 8192,
+        "expected_events": 8192,
+        "observed_events": 8192,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 8192,
+            "minimum": 1.52587890625e-05,
+            "median": 1.52587890625e-05,
+            "maximum": 1.52587890625e-05,
+            "time_weighted_rms": 1.52587890625e-05
+          }
+        },
+        "expected_bin_population": null,
+        "observed_populations": null
+      },
+      "passed": true
+    },
+    "wave-travelling-16-fixed-0": {
+      "job": "1638",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:41:35Z",
+      "finish_utc": "2026-12-11T17:42:16Z",
+      "status": 0,
+      "argv": [
+        "compare-local-steps-v1",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "0"
+      ],
+      "hashes": {
+        "evolution.stdout": "02abb002c143f814c58bf0c7d16f4c54e45e637e2cd2481007aac9a0112c1948",
+        "evolution.stderr": "d74f11e2460ff73ee64fd24d76824676c33196ed8c01f970ec49f154fc3e54a6",
+        "argv.txt": "69fd5ff2f1c8f2948483d19e7e662d6d443d6093ae7bbebfe52c5c61e9dca4bb",
+        "catalog.txt": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213218,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0038960417130048646
+        },
+        "min_density": 0.9941030189357025,
+        "min_pressure": 0.09900201535483175,
+        "budget": 2.2540891712086793e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.1076112349210276e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 12582912,
+        "projections": 1024,
+        "synchronized_intervals": 256,
+        "rejected_trials": 0,
+        "mixed_faces": 262144,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "f56eaaf0abf28ea28395010cb75058e7911f75df3edb5c3241eaa9fd06d88a3a",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.00048828125,
+        "expected_intervals": 256,
+        "observed_intervals": 256,
+        "expected_events": 1024,
+        "observed_events": 1024,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 256,
+            "minimum": 0.00048828125,
+            "median": 0.00048828125,
+            "maximum": 0.00048828125,
+            "time_weighted_rms": 0.00048828125
+          },
+          "finest_cell_steps": {
+            "count": 512,
+            "minimum": 0.000244140625,
+            "median": 0.000244140625,
+            "maximum": 0.000244140625,
+            "time_weighted_rms": 0.000244140625
+          },
+          "events_per_interval": {
+            "4": 256
+          },
+          "mixed_intervals": 256,
+          "mixed_face_posts": 262144,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          2048,
+          2048,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              2048,
+              2048,
+              0,
+              0
+            ],
+            "intervals": 256
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-travelling-16-fixed-1": {
+      "job": "1639",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:41:37Z",
+      "finish_utc": "2026-12-11T17:42:56Z",
+      "status": 0,
+      "argv": [
+        "compare-local-steps-v1",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "1"
+      ],
+      "hashes": {
+        "evolution.stdout": "680f8ca383f62af48a77ab46fc22baa4b9fb0bc3bcab8c6e1728dc69d5cd3eca",
+        "evolution.stderr": "9cf8aab6a71526e838f266392be0ed238c6b37c6b88576b6e9bbfc9b9b88438e",
+        "argv.txt": "b33d62ec510181cc5728f8ca4f3963a39633609ac97ed928357dbd54e334843d",
+        "catalog.txt": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213218,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0038960403852256642
+        },
+        "min_density": 0.9941048668115356,
+        "min_pressure": 0.09900247896751777,
+        "budget": 2.8260222445004337e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.1269827536855555e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 25165824,
+        "projections": 2048,
+        "synchronized_intervals": 512,
+        "rejected_trials": 0,
+        "mixed_faces": 524288,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "e696e731d359c5cb4c13805db841a8a20ae471bb3f6ef72d8a9c94c3fcc6ccd9",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.000244140625,
+        "expected_intervals": 512,
+        "observed_intervals": 512,
+        "expected_events": 2048,
+        "observed_events": 2048,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 512,
+            "minimum": 0.000244140625,
+            "median": 0.000244140625,
+            "maximum": 0.000244140625,
+            "time_weighted_rms": 0.000244140625
+          },
+          "finest_cell_steps": {
+            "count": 1024,
+            "minimum": 0.0001220703125,
+            "median": 0.0001220703125,
+            "maximum": 0.0001220703125,
+            "time_weighted_rms": 0.0001220703125
+          },
+          "events_per_interval": {
+            "4": 512
+          },
+          "mixed_intervals": 512,
+          "mixed_face_posts": 524288,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          2048,
+          2048,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              2048,
+              2048,
+              0,
+              0
+            ],
+            "intervals": 512
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-travelling-16-fixed-2": {
+      "job": "1640",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:41:40Z",
+      "finish_utc": "2026-12-11T17:44:17Z",
+      "status": 0,
+      "argv": [
+        "compare-local-steps-v1",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "2"
+      ],
+      "hashes": {
+        "evolution.stdout": "aa8f3cc22248cd304f865b41da993dd0f89da3614bc305bfe2c8303e133a5612",
+        "evolution.stderr": "7c883c8bf4bfc2f0961220d432f4a66cda599f0abe9ed35845401b3d76941947",
+        "argv.txt": "df38dae13fc7801be2071e55e51ca11ac5b8935180bbce7caec8c69674ccdeed",
+        "catalog.txt": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213218,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0038960402033266653
+        },
+        "min_density": 0.9941053484016182,
+        "min_pressure": 0.09900258981768104,
+        "budget": 2.506412585896218e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.123935152986271e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 50331648,
+        "projections": 4096,
+        "synchronized_intervals": 1024,
+        "rejected_trials": 0,
+        "mixed_faces": 1048576,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "c873e99a96430018064998aceab4357b42a5e34ffaec7919b217330fa2996c34",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.0001220703125,
+        "expected_intervals": 1024,
+        "observed_intervals": 1024,
+        "expected_events": 4096,
+        "observed_events": 4096,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 1024,
+            "minimum": 0.0001220703125,
+            "median": 0.0001220703125,
+            "maximum": 0.0001220703125,
+            "time_weighted_rms": 0.0001220703125
+          },
+          "finest_cell_steps": {
+            "count": 2048,
+            "minimum": 6.103515625e-05,
+            "median": 6.103515625e-05,
+            "maximum": 6.103515625e-05,
+            "time_weighted_rms": 6.103515625e-05
+          },
+          "events_per_interval": {
+            "4": 1024
+          },
+          "mixed_intervals": 1024,
+          "mixed_face_posts": 1048576,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          2048,
+          2048,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              2048,
+              2048,
+              0,
+              0
+            ],
+            "intervals": 1024
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-travelling-16-rigid-global": {
+      "job": "1645",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:42:24Z",
+      "finish_utc": "2026-12-11T17:54:11Z",
+      "status": 0,
+      "argv": [
+        "--rigid-rest-frame",
+        "compare-local-steps-v1",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "global"
+      ],
+      "hashes": {
+        "evolution.stdout": "4770479bf504c0b4ef96db7d6d81768f194c1091e97bb0458d7cdb902833667b",
+        "evolution.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "argv.txt": "7a7fe348d5c6b9d951382f1b7817b72bce513fe7a4bf149bb90bb3ce5c2b1585",
+        "catalog.txt": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213289,
+          0.4104952688105643,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.003573930534749224
+        },
+        "min_density": 0.993270941720701,
+        "min_pressure": 0.0964491975799149,
+        "budget": 5.0182080713057076e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 2.1992618872838003e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 0,
+        "projections": 0,
+        "synchronized_intervals": 0,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "e5f8dd8ad583c9b8c6b9fa94f6043af6e1ff59092cc39247e5d1d44d82c4432f",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 1.52587890625e-05,
+        "expected_intervals": 8192,
+        "observed_intervals": 8192,
+        "expected_events": 8192,
+        "observed_events": 8192,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 8192,
+            "minimum": 1.52587890625e-05,
+            "median": 1.52587890625e-05,
+            "maximum": 1.52587890625e-05,
+            "time_weighted_rms": 1.52587890625e-05
+          }
+        },
+        "expected_bin_population": null,
+        "observed_populations": null
+      },
+      "passed": true
+    },
+    "wave-travelling-16-rigid-0": {
+      "job": "1642",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:42:16Z",
+      "finish_utc": "2026-12-11T17:42:56Z",
+      "status": 0,
+      "argv": [
+        "--rigid-rest-frame",
+        "compare-local-steps-v1",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "0"
+      ],
+      "hashes": {
+        "evolution.stdout": "ad9935e9181d66b6076c756d2efb44ac6c8b9ddbff3e2cabbc9a522f5647bf79",
+        "evolution.stderr": "3a21148eb13ea1368ac18538c90a6fbc89f55bba850fefb14b0ab976a42dd2ee",
+        "argv.txt": "b5d2c54905ceb6e498f5cbb3003dbb3ae7833b553d0cec119c6e8345cc7ffeff",
+        "catalog.txt": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213289,
+          0.4104952688105643,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.003573536412501323
+        },
+        "min_density": 0.9932694490241742,
+        "min_pressure": 0.09644807735317981,
+        "budget": 1.852061544884593e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 2.1891425001918595e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 12582912,
+        "projections": 1024,
+        "synchronized_intervals": 256,
+        "rejected_trials": 0,
+        "mixed_faces": 262144,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "181f90a3f8cfbc1de0b2ba2139535a23be87b2086e5f07a2f147f14ea9baa53b",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.00048828125,
+        "expected_intervals": 256,
+        "observed_intervals": 256,
+        "expected_events": 1024,
+        "observed_events": 1024,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 256,
+            "minimum": 0.00048828125,
+            "median": 0.00048828125,
+            "maximum": 0.00048828125,
+            "time_weighted_rms": 0.00048828125
+          },
+          "finest_cell_steps": {
+            "count": 512,
+            "minimum": 0.000244140625,
+            "median": 0.000244140625,
+            "maximum": 0.000244140625,
+            "time_weighted_rms": 0.000244140625
+          },
+          "events_per_interval": {
+            "4": 256
+          },
+          "mixed_intervals": 256,
+          "mixed_face_posts": 262144,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          2048,
+          2048,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              2048,
+              2048,
+              0,
+              0
+            ],
+            "intervals": 256
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-travelling-16-rigid-1": {
+      "job": "1643",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:42:19Z",
+      "finish_utc": "2026-12-11T17:43:38Z",
+      "status": 0,
+      "argv": [
+        "--rigid-rest-frame",
+        "compare-local-steps-v1",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "1"
+      ],
+      "hashes": {
+        "evolution.stdout": "7b80f3e88de19617093198f5134043ee43bd1730d912506e5c76f3b3513a172c",
+        "evolution.stderr": "34c15847f2f38a35c091bd33662c81cae2de6bc0dc4ab7be41c55e8f43ad2af5",
+        "argv.txt": "8917da362d8018e1b39eb8490071c32a63d21ccb14d3d2075e83e8075564ec50",
+        "catalog.txt": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213289,
+          0.4104952688105643,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.003573831982685906
+        },
+        "min_density": 0.9932705404936752,
+        "min_pressure": 0.09644891934268697,
+        "budget": 2.3252159541616787e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 2.189694652417442e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 25165824,
+        "projections": 2048,
+        "synchronized_intervals": 512,
+        "rejected_trials": 0,
+        "mixed_faces": 524288,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "247a2be2966545a0b0e986d4d2498d4fcfc4109a7749296dfaf17fb101ebdb8a",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.000244140625,
+        "expected_intervals": 512,
+        "observed_intervals": 512,
+        "expected_events": 2048,
+        "observed_events": 2048,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 512,
+            "minimum": 0.000244140625,
+            "median": 0.000244140625,
+            "maximum": 0.000244140625,
+            "time_weighted_rms": 0.000244140625
+          },
+          "finest_cell_steps": {
+            "count": 1024,
+            "minimum": 0.0001220703125,
+            "median": 0.0001220703125,
+            "maximum": 0.0001220703125,
+            "time_weighted_rms": 0.0001220703125
+          },
+          "events_per_interval": {
+            "4": 512
+          },
+          "mixed_intervals": 512,
+          "mixed_face_posts": 524288,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          2048,
+          2048,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              2048,
+              2048,
+              0,
+              0
+            ],
+            "intervals": 512
+          }
+        ]
+      },
+      "passed": true
+    },
+    "wave-travelling-16-rigid-2": {
+      "job": "1644",
+      "node": "nnew001",
+      "threads": 4,
+      "start_utc": "2026-12-11T17:42:22Z",
+      "finish_utc": "2026-12-11T17:44:52Z",
+      "status": 0,
+      "argv": [
+        "--rigid-rest-frame",
+        "compare-local-steps-v1",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "2"
+      ],
+      "hashes": {
+        "evolution.stdout": "b221e6612449c599f70f20f50231015bfe4a182410c7da74f04d6571333514ef",
+        "evolution.stderr": "36607e8cd90ae47e301a2efe2c562f0074908c252563324eddeaade3b51b405b",
+        "argv.txt": "b718a4180b0ac602491ad4c6ee6b5e475d35edbd3a505715c9530d766e637f8f",
+        "catalog.txt": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c"
+      },
+      "stage": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213289,
+          0.4104952688105643,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.003573906261033206
+        },
+        "min_density": 0.9932708395517597,
+        "min_pressure": 0.09644912934950038,
+        "budget": 1.9331737293320933e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 2.1871692926002596e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 50331648,
+        "projections": 4096,
+        "synchronized_intervals": 1024,
+        "rejected_trials": 0,
+        "mixed_faces": 1048576,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "d42f4a205025c05d191ad105e0810198a5acc6cface7c5db1d00899934acd6bf",
+        "entropy_sha256": null
+      },
+      "clock": {
+        "passed": true,
+        "checks": {
+          "grid": true,
+          "populations": true,
+          "sizes": true,
+          "no_retries": true,
+          "mixed_faces": true
+        },
+        "width": 0.0001220703125,
+        "expected_intervals": 1024,
+        "observed_intervals": 1024,
+        "expected_events": 4096,
+        "observed_events": 4096,
+        "off_grid": 0,
+        "wrong_bins": 0,
+        "rejected_trials": 0,
+        "rejected_attempts": [],
+        "observed_clocks": {
+          "steps": {
+            "count": 1024,
+            "minimum": 0.0001220703125,
+            "median": 0.0001220703125,
+            "maximum": 0.0001220703125,
+            "time_weighted_rms": 0.0001220703125
+          },
+          "finest_cell_steps": {
+            "count": 2048,
+            "minimum": 6.103515625e-05,
+            "median": 6.103515625e-05,
+            "maximum": 6.103515625e-05,
+            "time_weighted_rms": 6.103515625e-05
+          },
+          "events_per_interval": {
+            "4": 1024
+          },
+          "mixed_intervals": 1024,
+          "mixed_face_posts": 1048576,
+          "abandoned_events": 0
+        },
+        "expected_bin_population": [
+          2048,
+          2048,
+          0,
+          0
+        ],
+        "observed_populations": [
+          {
+            "bins": [
+              2048,
+              2048,
+              0,
+              0
+            ],
+            "intervals": 1024
+          }
+        ]
+      },
+      "passed": true
+    }
+  },
+  "families": {
+    "standing-16-fixed": {
+      "passed": true,
+      "checks": {
+        "stage_and_clocks": true,
+        "fields": true,
+        "magnetic": true
+      },
+      "norms": {
+        "0": {
+          "density": 2.314887338614375e-07,
+          "pressure": 5.03304636996505e-07,
+          "velocity": 4.849438500080904e-07,
+          "magnetic": 1.604683415559594e-07
+        },
+        "1": {
+          "density": 5.769272293210635e-08,
+          "pressure": 1.2521655998890966e-07,
+          "velocity": 1.2063524768657737e-07,
+          "magnetic": 3.992531077690027e-08
+        },
+        "2": {
+          "density": 1.4190239258459044e-08,
+          "pressure": 3.07782659488458e-08,
+          "velocity": 2.964584278946965e-08,
+          "magnetic": 9.81228329060715e-09
+        }
+      },
+      "magnetic_initial_over_half": 4.0192133369391865,
+      "magnetic_half_over_quarter": 4.068911342492418
+    },
+    "standing-16-rigid": {
+      "passed": true,
+      "checks": {
+        "stage_and_clocks": true,
+        "fields": true,
+        "magnetic": true
+      },
+      "norms": {
+        "0": {
+          "density": 2.3337659353259935e-07,
+          "pressure": 1.1142142231197689e-06,
+          "velocity": 1.6436740339331156e-06,
+          "magnetic": 5.772987493882292e-07
+        },
+        "1": {
+          "density": 5.826703172991739e-08,
+          "pressure": 2.7671341420644934e-07,
+          "velocity": 4.096248190569919e-07,
+          "magnetic": 1.4376149120475374e-07
+        },
+        "2": {
+          "density": 1.4460906402403214e-08,
+          "pressure": 6.890763705027199e-08,
+          "velocity": 1.0200347179375822e-07,
+          "magnetic": 3.579783830522372e-08
+        }
+      },
+      "magnetic_initial_over_half": 4.015670292164719,
+      "magnetic_half_over_quarter": 4.015926603695946
+    },
+    "standing-8-fixed": {
+      "passed": true,
+      "checks": {
+        "stage_and_clocks": true,
+        "fields": true,
+        "magnetic": true
+      },
+      "norms": {
+        "0": {
+          "density": 1.6083787488505898e-07,
+          "pressure": 9.375238650555697e-07,
+          "velocity": 5.887451055164783e-07,
+          "magnetic": 1.5481678284601085e-07
+        },
+        "1": {
+          "density": 4.002568016695657e-08,
+          "pressure": 2.3282165090967637e-07,
+          "velocity": 1.4637434731898625e-07,
+          "magnetic": 3.852241888114953e-08
+        },
+        "2": {
+          "density": 9.843182648301696e-09,
+          "pressure": 5.7155590278564983e-08,
+          "velocity": 3.6131276021355894e-08,
+          "magnetic": 9.538345859988609e-09
+        }
+      },
+      "magnetic_initial_over_half": 4.018874913427841,
+      "magnetic_half_over_quarter": 4.038689668692254
+    },
+    "standing-8-rigid": {
+      "passed": true,
+      "checks": {
+        "stage_and_clocks": true,
+        "fields": true,
+        "magnetic": true
+      },
+      "norms": {
+        "0": {
+          "density": 1.1641714143585148e-07,
+          "pressure": 7.487854872904164e-07,
+          "velocity": 5.757761462408927e-07,
+          "magnetic": 1.8028234213371992e-07
+        },
+        "1": {
+          "density": 2.9151981496746554e-08,
+          "pressure": 1.8680485621701552e-07,
+          "velocity": 1.4310633285369137e-07,
+          "magnetic": 4.4669512669578624e-08
+        },
+        "2": {
+          "density": 7.099287812565441e-09,
+          "pressure": 4.638115085192003e-08,
+          "velocity": 3.533398445341205e-08,
+          "magnetic": 1.1113342926914537e-08
+        }
+      },
+      "magnetic_initial_over_half": 4.035914684524822,
+      "magnetic_half_over_quarter": 4.0194487800243275
+    },
+    "travelling-16-fixed": {
+      "passed": true,
+      "checks": {
+        "stage_and_clocks": true,
+        "fields": true,
+        "magnetic": true
+      },
+      "norms": {
+        "0": {
+          "density": 5.06730860073333e-07,
+          "pressure": 2.086899589768049e-06,
+          "velocity": 7.386435372839352e-06,
+          "magnetic": 2.966884474824747e-06
+        },
+        "1": {
+          "density": 1.2664533703118713e-07,
+          "pressure": 5.21401546036051e-07,
+          "velocity": 1.838796550029618e-06,
+          "magnetic": 7.384031745294995e-07
+        },
+        "2": {
+          "density": 3.156362236614546e-08,
+          "pressure": 1.298251689405372e-07,
+          "velocity": 4.523383235472035e-07,
+          "magnetic": 1.8153464613427185e-07
+        }
+      },
+      "magnetic_initial_over_half": 4.01797361815949,
+      "magnetic_half_over_quarter": 4.0675606020866155
+    },
+    "travelling-16-rigid": {
+      "passed": true,
+      "checks": {
+        "stage_and_clocks": true,
+        "fields": true,
+        "magnetic": true
+      },
+      "norms": {
+        "0": {
+          "density": 1.0531826915356648e-06,
+          "pressure": 5.445524497817133e-06,
+          "velocity": 1.7718829187034063e-05,
+          "magnetic": 7.156682803585058e-06
+        },
+        "1": {
+          "density": 2.6258279241776435e-07,
+          "pressure": 1.3536863185154005e-06,
+          "velocity": 4.4082746896485526e-06,
+          "magnetic": 1.7807328725104811e-06
+        },
+        "2": {
+          "density": 6.525190188530353e-08,
+          "pressure": 3.355293190059327e-07,
+          "velocity": 1.0838606055448995e-06,
+          "magnetic": 4.377922716649455e-07
+        }
+      },
+      "magnetic_initial_over_half": 4.018953608407055,
+      "magnetic_half_over_quarter": 4.067529254772512
+    },
+    "travelling-8-fixed": {
+      "passed": true,
+      "checks": {
+        "stage_and_clocks": true,
+        "fields": true,
+        "magnetic": true
+      },
+      "norms": {
+        "0": {
+          "density": 1.3413331872600895e-07,
+          "pressure": 1.0214287469336382e-06,
+          "velocity": 1.1504963912261205e-06,
+          "magnetic": 3.529525840284377e-07
+        },
+        "1": {
+          "density": 3.337187826210272e-08,
+          "pressure": 2.541989535538403e-07,
+          "velocity": 2.861184477831409e-07,
+          "magnetic": 8.771700641329669e-08
+        },
+        "2": {
+          "density": 8.300692965878403e-09,
+          "pressure": 6.332749242742612e-08,
+          "velocity": 7.04342522567959e-08,
+          "magnetic": 2.1575782501659e-08
+        }
+      },
+      "magnetic_initial_over_half": 4.0237645863725575,
+      "magnetic_half_over_quarter": 4.065530712805062
+    },
+    "travelling-8-rigid": {
+      "passed": true,
+      "checks": {
+        "stage_and_clocks": true,
+        "fields": true,
+        "magnetic": true
+      },
+      "norms": {
+        "0": {
+          "density": 3.0570902914304685e-07,
+          "pressure": 2.4225091724687895e-06,
+          "velocity": 1.9970960915944166e-06,
+          "magnetic": 7.451161644080213e-07
+        },
+        "1": {
+          "density": 7.529261193575491e-08,
+          "pressure": 6.230953085502761e-07,
+          "velocity": 4.961949364338971e-07,
+          "magnetic": 1.8516952391464465e-07
+        },
+        "2": {
+          "density": 1.8597615437454876e-08,
+          "pressure": 1.5045152691285882e-07,
+          "velocity": 1.2223872053464667e-07,
+          "magnetic": 4.5613743156730114e-08
+        }
+      },
+      "magnetic_initial_over_half": 4.023967598207405,
+      "magnetic_half_over_quarter": 4.059511697568799
+    }
+  },
+  "missing": [],
+  "passed": true
+}

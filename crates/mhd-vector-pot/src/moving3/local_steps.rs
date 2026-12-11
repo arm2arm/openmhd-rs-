@@ -1,0 +1,657 @@
+//! Conservative dyadic midpoint subcycling on a common stationary metric.
+mod restart;
+#[cfg(test)]
+mod tests;
+
+use super::*;
+use crate::dual_energy::{Branch, select};
+use moving_mesh::three_d::kinetic::clock::DyadicClock3;
+
+const MAX_BIN: u8 = 3;
+const MAX_RETRIES: u8 = 16;
+const BUDGET_LIMIT: f64 = 1e-10;
+
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+struct FaceSample {
+    flux: [f64; 6],
+    post_shock_right: Option<bool>,
+    midpoint_tick: u32,
+}
+
+impl FaceSample {
+    fn at(rates: &Rates, j: usize, midpoint_tick: u32) -> Self {
+        Self {
+            flux: std::array::from_fn(|k| {
+                if k < 5 {
+                    rates.face_rows[j][k]
+                } else {
+                    rates.dual.as_ref().map_or(0., |r| r.entropy_rows[j][0])
+                }
+            }),
+            post_shock_right: rates.dual.as_ref().and_then(|r| r.face_shock_sides[j]),
+            midpoint_tick,
+        }
+    }
+
+    fn scatter(self, owners: [usize; 2], width: f64, registers: &mut [[f64; 6]]) {
+        let [left, right] = owners;
+        if left != right {
+            let exchange = self.flux.map(|x| width * x);
+            registers[left] = sub(registers[left], exchange);
+            registers[right] = add(registers[right], exchange);
+        }
+    }
+
+    fn post(
+        self,
+        owners: [usize; 2],
+        interval: (u32, u32, f64),
+        cursor: &mut u32,
+        registers: &mut [[f64; 6]],
+    ) -> Result<()> {
+        let (tick, stride, width) = interval;
+        if cursor.checked_add(stride) != Some(tick) || self.midpoint_tick != tick - stride / 2 {
+            return Err("MHD local face interval was omitted or posted twice".into());
+        }
+        self.scatter(owners, width, registers);
+        *cursor = tick;
+        Ok(())
+    }
+}
+
+#[derive(Clone, Debug)]
+struct Schedule {
+    bins: Vec<u8>,
+    faces: Vec<[usize; 2]>,
+    counts: [usize; MAX_BIN as usize + 1],
+    finest: u8,
+}
+
+impl Schedule {
+    fn new(sim: &PeriodicMhd3, caps: &[f64], width: f64) -> Option<Self> {
+        let faces = sim
+            .epoch
+            .magnetic
+            .samples()
+            .mesh()
+            .faces()
+            .iter()
+            .map(|face| [face.left, face.right.expect("periodic MHD face")])
+            .collect::<Vec<_>>();
+        let mut bins = Vec::with_capacity(sim.state.len());
+        for (&cfl, &cap) in sim.staged.cell_timestep_limits.iter().zip(caps) {
+            bins.push((0..=MAX_BIN).find(|&bin| width / f64::from(1u32 << bin) <= cfl.min(cap))?);
+        }
+        loop {
+            let mut changed = false;
+            for &[left, right] in &faces {
+                let new_left = bins[left].max(bins[right].saturating_sub(1));
+                let new_right = bins[right].max(bins[left].saturating_sub(1));
+                changed |= (bins[left], bins[right]) != (new_left, new_right);
+                bins[left] = new_left;
+                bins[right] = new_right;
+            }
+            if !changed {
+                break;
+            }
+        }
+        let mut counts = [0; MAX_BIN as usize + 1];
+        for &bin in &bins {
+            counts[usize::from(bin)] += 1;
+        }
+        let finest = *bins.iter().max()?;
+        Some(Self {
+            bins,
+            faces,
+            counts,
+            finest,
+        })
+    }
+
+    fn mixed(&self) -> bool {
+        self.counts[usize::from(self.finest)] != self.bins.len()
+    }
+}
+
+/// Bound the macro width independently of the requested cap. The midpoint
+/// allows a split across differing CFL limits, and the depth bound ensures
+/// the smallest bin can accommodate the fastest cell.
+fn macro_cfl_limit(bounds: impl Iterator<Item = f64>) -> f64 {
+    let (low, high) = bounds.fold((f64::INFINITY, 0_f64), |(low, high), limit| {
+        (low.min(limit), high.max(limit))
+    });
+    (low + 0.5 * (high - low)).min(f64::from(1u32 << MAX_BIN) * low)
+}
+
+#[derive(Clone, Debug)]
+struct Hierarchy {
+    width: f64,
+    clock: DyadicClock3,
+    tick: u32,
+    schedule: Schedule,
+    cells: Vec<CellState3>,
+    /// Mass, momentum, total energy and advected entropy, in that order.
+    pending: Vec<[f64; 6]>,
+    entropy: Vec<f64>,
+    shocked: Vec<bool>,
+    injected: f64,
+    source_entropy: f64,
+    face_cursor: Vec<u32>,
+    face_sample: Vec<FaceSample>,
+    potential_rate: Vec<Vec3>,
+    cleaning_rate: Vec<f64>,
+    origin: AuxiliaryOrigin3,
+    bulk: Vec3,
+}
+
+/// One local event. A synchronized event publishes a new scientific state.
+#[derive(Clone, Debug, PartialEq)]
+pub struct LocalEvent3 {
+    pub time: f64,
+    pub synchronized: bool,
+    pub tick: u32,
+    pub ticks: u32,
+    pub cells_per_bin: [usize; MAX_BIN as usize + 1],
+    pub committed_cells: usize,
+    pub committed_faces: usize,
+    pub committed_mixed_faces: usize,
+    pub sampled_faces: usize,
+    pub riemann_solves: usize,
+    pub projections: usize,
+    pub rejected_trials: usize,
+    pub min_density: f64,
+    pub min_pressure: f64,
+    pub budget: Conservative,
+    pub entropy_budget: f64,
+    pub injected: f64,
+    pub projection_residual: f64,
+}
+
+/// Local integration and its synchronized parent. Ownership prevents a caller
+/// from modifying the mesh, refinement or parallel layout during subcycling.
+pub struct LocalSteps3 {
+    synchronized: PeriodicMhd3,
+    hierarchy: Option<Hierarchy>,
+    end: f64,
+    cap: f64,
+    cell_caps: Vec<f64>,
+}
+
+impl LocalSteps3 {
+    /// Uses the fixed-metric chart of the supplied periodic solver. A rigid
+    /// laboratory trajectory must first be represented in its mesh-rest chart.
+    pub fn new(sim: PeriodicMhd3, end: f64, cap: f64) -> Result<Self> {
+        if sim.epoch.translation.is_some() || sim.velocity.values().any(|&v| v != [0.; 3]) {
+            return Err(
+                "MHD local steps require a stationary mesh metric in its rest chart".into(),
+            );
+        }
+        if !(end.is_finite() && end >= sim.time && cap.is_finite() && cap > 0.) {
+            return Err("invalid MHD local step endpoint or cap".into());
+        }
+        let cell_caps = vec![f64::INFINITY; sim.state.len()];
+        Ok(Self {
+            synchronized: sim,
+            hierarchy: None,
+            end,
+            cap,
+            cell_caps,
+        })
+    }
+
+    /// A fixed, owner-ordered ceiling can force different time resolutions in
+    /// a controlled comparison. It is measured in the solver's time units.
+    pub fn with_cell_step_caps(mut self, caps: Vec<f64>) -> Result<Self> {
+        if self.hierarchy.is_some()
+            || caps.len() != self.cell_caps.len()
+            || caps.iter().any(|&cap| cap.is_nan() || cap <= 0.)
+        {
+            return Err(
+                "MHD local step ceilings need one positive value per synchronized owner".into(),
+            );
+        }
+        self.cell_caps = caps;
+        Ok(self)
+    }
+
+    pub fn synchronized(&self) -> &PeriodicMhd3 {
+        &self.synchronized
+    }
+
+    pub fn is_finished(&self) -> bool {
+        self.hierarchy.is_none() && self.synchronized.time.to_bits() == self.end.to_bits()
+    }
+
+    pub fn pending_cells(&self) -> usize {
+        self.hierarchy.as_ref().map_or(0, |h| {
+            h.pending
+                .iter()
+                .filter(|row| row.iter().any(|&x| x != 0.))
+                .count()
+        })
+    }
+
+    /// Advance through the next aligned event, or through an ordinary Heun
+    /// step when all cells fit the same bin. Failed trials restart at the
+    /// unchanged synchronized parent, with a smaller macro duration.
+    pub fn advance(&mut self, path_image_budget: usize) -> Result<LocalEvent3> {
+        if self.is_finished() {
+            return Err("MHD local stepping has reached its endpoint".into());
+        }
+        let sim = &mut self.synchronized;
+        let mut width = self.hierarchy.as_ref().map_or_else(
+            || {
+                macro_cfl_limit(sim.staged.cell_timestep_limits.iter().copied())
+                    .min(self.cap)
+                    .min(self.end - sim.time)
+            },
+            |h| h.width,
+        );
+        let mut last_error = None;
+        for rejected in 0..=MAX_RETRIES {
+            let schedule = self
+                .hierarchy
+                .is_none()
+                .then(|| Schedule::new(sim, &self.cell_caps, width));
+            let result = match schedule {
+                Some(None) => Err("MHD local subcycle needs a finer bin".into()),
+                Some(Some(schedule)) if !schedule.mixed() => {
+                    let dt = width / f64::from(1u32 << schedule.finest);
+                    synchronized_step(sim, dt, path_image_budget, schedule.counts)
+                }
+                Some(Some(schedule)) => Hierarchy::new(sim, width, schedule)
+                    .and_then(|h| self.hierarchy.insert(h).advance(sim)),
+                None => self
+                    .hierarchy
+                    .as_mut()
+                    .expect("existing hierarchy")
+                    .advance(sim),
+            };
+            match result {
+                Ok(mut event) => {
+                    if event.synchronized {
+                        self.hierarchy = None;
+                    }
+                    event.rejected_trials = usize::from(rejected);
+                    return Ok(event);
+                }
+                Err(error) => {
+                    self.hierarchy = None;
+                    width *= 0.5;
+                    last_error = Some(error);
+                }
+            }
+        }
+        Err(format!(
+            "MHD local interval retries exhausted: {}",
+            last_error.unwrap()
+        )
+        .into())
+    }
+}
+
+fn normalized_budget(sim: &PeriodicMhd3, totals: Conservative, injected: f64) -> Conservative {
+    std::array::from_fn(|k| {
+        let injection = if k == 4 { injected } else { 0. };
+        (totals[k] - (sim.initial_totals[k] + injection)) / sim.budget_scales[k]
+    })
+}
+
+fn synchronized_step(
+    sim: &mut PeriodicMhd3,
+    dt: f64,
+    path_image_budget: usize,
+    counts: [usize; MAX_BIN as usize + 1],
+) -> Result<LocalEvent3> {
+    let report = sim.step_with_certified_predictor(dt, path_image_budget)?.0;
+    let injected = sim.dual.as_ref().map_or(0., |d| d.injected);
+    let faces = sim.geometry().faces().len();
+    Ok(LocalEvent3 {
+        time: sim.time,
+        synchronized: true,
+        tick: 1,
+        ticks: 1,
+        cells_per_bin: counts,
+        committed_cells: sim.state.len(),
+        committed_faces: faces,
+        committed_mixed_faces: 0,
+        sampled_faces: 2 * faces,
+        riemann_solves: 2 * faces,
+        projections: 2,
+        rejected_trials: 0,
+        min_density: report
+            .predictor
+            .min_density
+            .min(report.corrector.min_density),
+        min_pressure: report
+            .predictor
+            .min_pressure
+            .min(report.corrector.min_pressure),
+        budget: normalized_budget(sim, totals(&sim.state), injected),
+        entropy_budget: 0.,
+        injected,
+        projection_residual: report
+            .predictor
+            .solve
+            .true_residual
+            .max(report.corrector.solve.true_residual),
+    })
+}
+
+impl Hierarchy {
+    fn new(sim: &PeriodicMhd3, width: f64, schedule: Schedule) -> Result<Self> {
+        let clock = DyadicClock3::new(sim.time, width, 1.)?;
+        let size = sim.state.len();
+        let (projected, _) = sim.epoch.screen.correction(&sim.staged.defect, 1.)?;
+        Ok(Self {
+            width,
+            clock,
+            tick: 0,
+            face_cursor: vec![0; schedule.faces.len()],
+            face_sample: (0..schedule.faces.len())
+                .map(|j| FaceSample::at(&sim.staged, j, 0))
+                .collect(),
+            schedule,
+            cells: sim.state.clone(),
+            pending: vec![[0.; 6]; size],
+            entropy: sim
+                .dual
+                .as_ref()
+                .map(|d| d.entropy.clone())
+                .unwrap_or_default(),
+            shocked: vec![false; size],
+            injected: sim.dual.as_ref().map_or(0., |d| d.injected),
+            source_entropy: 0.,
+            potential_rate: sim
+                .staged
+                .raw
+                .iter()
+                .zip(projected)
+                .map(|(&a, p)| add(a, p))
+                .collect(),
+            cleaning_rate: sim.staged.chi.clone(),
+            origin: sim.origin,
+            bulk: sim.closure.bulk,
+        })
+    }
+
+    fn elapsed(&self, ticks: u32) -> Result<f64> {
+        Ok(self.clock.stage(ticks)?.elapsed_arg)
+    }
+
+    fn advance(&mut self, sim: &mut PeriodicMhd3) -> Result<LocalEvent3> {
+        let ticks = self.clock.ticks();
+        let tick = self.tick + (ticks >> (self.schedule.finest + 1));
+        let synchronized = tick == ticks;
+        let time = self.clock.stage(tick)?.time_arg;
+        let dt = self.clock.interval(self.tick, tick)?.step_arg;
+        let cell_stride = |i: usize| ticks >> self.schedule.bins[i];
+        let due = |i| tick % cell_stride(i) == 0;
+        let midpoint = |stride| tick % stride == stride / 2;
+        let mut committed_faces = 0;
+        let mut committed_mixed_faces = 0;
+        let mut sample_faces = Vec::new();
+        let mut shadow_shocks = self.shocked.clone();
+        for (j, &owners) in self.schedule.faces.iter().enumerate() {
+            let stride = cell_stride(owners[0]).min(cell_stride(owners[1]));
+            if tick % stride == 0 {
+                let width = self.elapsed(stride)?;
+                self.face_sample[j].post(
+                    owners,
+                    (tick, stride, width),
+                    &mut self.face_cursor[j],
+                    &mut self.pending,
+                )?;
+                if let Some(right) = self.face_sample[j].post_shock_right {
+                    self.shocked[owners[usize::from(right)]] = true;
+                    shadow_shocks[owners[usize::from(right)]] = true;
+                }
+                committed_faces += 1;
+                committed_mixed_faces +=
+                    usize::from(self.schedule.bins[owners[0]] != self.schedule.bins[owners[1]]);
+            } else if let Some(right) = self.face_sample[j].post_shock_right {
+                shadow_shocks[owners[usize::from(right)]] = true;
+            }
+            if midpoint(stride) {
+                sample_faces.push(j);
+            }
+        }
+        let mut shadow_pending = self.pending.clone();
+        for (j, &owners) in self.schedule.faces.iter().enumerate() {
+            let elapsed = tick - self.face_cursor[j];
+            if elapsed != 0 {
+                self.face_sample[j].scatter(owners, self.elapsed(elapsed)?, &mut shadow_pending);
+            }
+        }
+        let conserved: Conservative = std::array::from_fn(|k| {
+            self.cells
+                .iter()
+                .zip(&self.pending)
+                .map(|(c, p)| c.conserved[k] + p[k])
+                .sum()
+        });
+        let preclosure_budget = normalized_budget(sim, conserved, self.injected);
+        enforce_budget(&preclosure_budget)?;
+        let cells = parallel::map(self.cells.len(), |i| -> Result<_> {
+            let stride = cell_stride(i);
+            let elapsed = self.elapsed(if due(i) { stride } else { tick % stride })?;
+            Ok(CellState3 {
+                conserved: std::array::from_fn(|k| {
+                    self.cells[i].conserved[k] + shadow_pending[i][k]
+                }),
+                potential: axpy(self.cells[i].potential, elapsed, self.potential_rate[i]),
+                phi: self.cells[i].phi + elapsed * self.cleaning_rate[i],
+            })
+        });
+        let mut shadow: Vec<_> = cells.into_iter().collect::<Result<_>>()?;
+        let field = sim
+            .epoch
+            .magnetic_field(sim.model.mean_field, shadow.iter().map(|c| c.potential))?;
+        let g = sim.geometry();
+        let gamma = sim.model.eos.gamma();
+        let mut shadow_entropy = Vec::with_capacity(self.entropy.len());
+        let mut committed_cells = 0;
+        for (i, c) in shadow.iter_mut().enumerate() {
+            if let Some(dual) = &sim.dual {
+                let volume = g.cells()[i].volume;
+                let advected = self.entropy[i] + shadow_pending[i][5];
+                let choice = select(
+                    dual.params,
+                    gamma,
+                    c.conserved.map(|x| x / volume),
+                    field[i],
+                    advected / volume,
+                    [0.; 3],
+                    shadow_shocks[i],
+                );
+                let entropy = choice.entropy * volume;
+                if !entropy.is_finite() || entropy <= 0. {
+                    return Err("MHD local closure has nonpositive entropy".into());
+                }
+                shadow_entropy.push(entropy);
+                let before = c.conserved[4];
+                if choice.branch == Branch::Entropy {
+                    c.conserved[4] = choice.energy * volume;
+                }
+                if due(i) {
+                    self.injected += c.conserved[4] - before;
+                    self.source_entropy += entropy - advected;
+                    self.entropy[i] = entropy;
+                }
+            }
+            if due(i) {
+                committed_cells += 1;
+                self.cells[i] = *c;
+                self.pending[i] = [0.; 6];
+                self.shocked[i] = false;
+            }
+        }
+        // The bulk velocity is independent of the thermal switch and of the
+        // auxiliary origin. Integrate it before depositing on the new origin.
+        let (weighted, volume) = shadow.iter().zip(g.cells()).try_fold(
+            ([0.; 3], 0.),
+            |(sum, volume), (c, geo)| -> Result<_> {
+                let u = c.conserved.map(|x| x / geo.volume);
+                if !u.iter().all(|x| x.is_finite()) || u[0] <= 0. {
+                    return Err("MHD local predictor has nonpositive density".into());
+                }
+                let v = [u[1] / u[0], u[2] / u[0], u[3] / u[0]];
+                Ok((axpy(sum, geo.volume, v), volume + geo.volume))
+            },
+        )?;
+        let bulk = weighted.map(|x| x / volume);
+        let origin = self
+            .origin
+            .shifted(g.domain(), add(self.bulk, bulk).map(|x| 0.5 * x), dt)?;
+        let closed = sim
+            .epoch
+            .close_with_field(&sim.model, &shadow, origin.position, field)?;
+        if closed.auxiliary.intervals() != sim.closure.auxiliary.intervals() {
+            return Err("auxiliary root changed on local MHD step".into());
+        }
+        let projection_due = self
+            .schedule
+            .counts
+            .iter()
+            .enumerate()
+            .any(|(bin, &count)| count > 0 && midpoint(ticks >> bin));
+        let rates = if projection_due || synchronized {
+            let stage = sim.epoch.stage_geometry(DepartureSide3::Future);
+            let entropy = sim
+                .dual
+                .as_ref()
+                .map(|d| (shadow_entropy.as_slice(), d.params));
+            let rates = if synchronized {
+                stage.rates(
+                    &shadow,
+                    &closed,
+                    &sim.model,
+                    &sim.velocity,
+                    sim.methods.induction,
+                    entropy,
+                )
+            } else {
+                stage.rates_observing::<false>(
+                    &shadow,
+                    &closed,
+                    &sim.model,
+                    &sim.velocity,
+                    sim.methods.induction,
+                    entropy,
+                    |_, _| {},
+                )
+            };
+            Some(rates?)
+        } else {
+            None
+        };
+        let mut projection_residual = 0.;
+        if let Some(rates) = &rates {
+            for (i, &bound) in rates.cell_timestep_limits.iter().enumerate() {
+                if self.elapsed(cell_stride(i))? > bound {
+                    return Err("MHD local common-time CFL exceeded".into());
+                }
+            }
+            for &j in &sample_faces {
+                self.face_sample[j] = FaceSample::at(rates, j, tick);
+            }
+            if projection_due {
+                let (corrected, solve) = sim.epoch.screen.correction(&rates.defect, 1.)?;
+                projection_residual = solve.true_residual;
+                for (i, p) in corrected.into_iter().enumerate() {
+                    if midpoint(cell_stride(i)) {
+                        self.potential_rate[i] = add(rates.raw[i], p);
+                        self.cleaning_rate[i] = rates.chi[i];
+                    }
+                }
+            }
+        }
+        let accepted: Conservative = std::array::from_fn(|k| {
+            self.cells
+                .iter()
+                .zip(&self.pending)
+                .map(|(c, p)| c.conserved[k] + p[k])
+                .sum()
+        });
+        let budget = normalized_budget(sim, accepted, self.injected);
+        enforce_budget(&budget)?;
+        let entropy_budget = sim.dual.as_ref().map_or(0., |d| {
+            let start: f64 = d.entropy.iter().sum();
+            let current: f64 = self
+                .entropy
+                .iter()
+                .zip(&self.pending)
+                .map(|(s, p)| s + p[5])
+                .sum();
+            (current - (start + self.source_entropy)) / start
+        });
+        enforce_budget(&[entropy_budget])?;
+        let event = LocalEvent3 {
+            time,
+            synchronized,
+            tick,
+            ticks,
+            cells_per_bin: self.schedule.counts,
+            committed_cells,
+            committed_faces,
+            committed_mixed_faces,
+            sampled_faces: sample_faces.len(),
+            riemann_solves: if rates.is_some() {
+                self.schedule.faces.len()
+            } else {
+                0
+            },
+            projections: usize::from(projection_due) + usize::from(self.tick == 0),
+            rejected_trials: 0,
+            min_density: closed
+                .gas
+                .iter()
+                .map(|q| q.density)
+                .fold(f64::INFINITY, f64::min),
+            min_pressure: closed
+                .gas
+                .iter()
+                .map(|q| q.pressure)
+                .fold(f64::INFINITY, f64::min),
+            budget,
+            entropy_budget,
+            injected: self.injected,
+            projection_residual,
+        };
+        if synchronized {
+            if self.pending.iter().flatten().any(|&x| x != 0.)
+                || self.face_cursor.iter().any(|&cursor| cursor != ticks)
+            {
+                return Err("MHD local synchronization left a pending exchange".into());
+            }
+            let gauge_offset = sim.gauge_offset_after(self.width)?;
+            sim.state = std::mem::take(&mut self.cells);
+            sim.closure = closed;
+            parallel::discard(std::mem::replace(
+                &mut sim.staged,
+                rates.expect("synchronized rates"),
+            ));
+            sim.time = time;
+            sim.origin = origin;
+            sim.gauge_offset = gauge_offset;
+            if let Some(dual) = &mut sim.dual {
+                dual.entropy = std::mem::take(&mut self.entropy);
+                dual.injected = self.injected;
+            }
+        }
+        self.tick = tick;
+        self.origin = origin;
+        self.bulk = bulk;
+        Ok(event)
+    }
+}
+
+fn enforce_budget(values: &[f64]) -> Result<()> {
+    if values
+        .iter()
+        .any(|v| !v.is_finite() || v.abs() > BUDGET_LIMIT)
+    {
+        return Err("MHD local periodic budget exceeded".into());
+    }
+    Ok(())
+}

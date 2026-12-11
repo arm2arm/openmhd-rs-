@@ -26,6 +26,8 @@ use std::{fs, io::ErrorKind};
 #[path = "m2c_c03/advection.rs"]
 mod advection;
 use advection::{AdvectedField, Targets};
+#[path = "m2c_c03/local_steps.rs"]
+mod local_steps;
 
 const GAMMA: f64 = 5. / 3.;
 const EPSILON: f64 = 0.2;
@@ -998,12 +1000,33 @@ fn evolve(
         writeln!(out, "WATCH {} {} {ids}", w.count, w.first)?;
     }
     let mut step = first;
+    let m4_timer = local_steps::profile_timer();
+    let m4_backoff = m4_timer.is_some() && std::env::var_os("OPENMHD_M4_GLOBAL_BACKOFF").is_some();
     let steps = segment.map_or(usize::MAX, |spec| spec.steps);
     while sim.time() < end && step - first < steps {
         let start = sim.time();
         let limit = sim.timestep_limit();
-        let dt = cap.min(limit).min(end - start);
-        let (report, predictor) = sim.step_with_certified_predictor(dt, PATH_IMAGE_BUDGET)?;
+        let mut dt = cap.min(limit).min(end - start);
+        let mut retries = 0;
+        let (report, predictor) = loop {
+            match sim.step_with_certified_predictor(dt, PATH_IMAGE_BUDGET) {
+                Err(error)
+                    if m4_backoff
+                        && retries < 16
+                        && matches!(
+                            error.to_string().as_str(),
+                            "predictor CFL exceeded" | "corrector CFL exceeded"
+                        ) =>
+                {
+                    dt *= 0.5;
+                    retries += 1;
+                }
+                result => break result?,
+            }
+        };
+        if retries != 0 {
+            eprintln!("M4_CFL_RETRIES {retries}");
+        }
         step = step
             .checked_add(1)
             .ok_or("C03 accepted step counter overflow")?;
@@ -1075,6 +1098,7 @@ fn evolve(
             }
         }
     }
+    local_steps::profile_elapsed(m4_timer);
     let finished = sim.time().to_bits() == end.to_bits();
     if finished {
         write_endpoint(out, &sim, step)?;
@@ -1118,6 +1142,11 @@ fn main() -> Result<()> {
         return Err("--dual-energy-v1 requires the projected-initial profile".into());
     }
     let args = &args[usize::from(dual)..];
+    let local = args.first().is_some_and(|arg| arg == local_steps::OPTION);
+    if local && profile != Profile::ProjectedInitial {
+        return Err("--mhd-local-steps-v1 requires --projected-initial-v1".into());
+    }
+    let args = &args[usize::from(local)..];
     let (targets, args) = match args {
         [option, path, rest @ ..] if option == "--targets" => {
             if profile != Profile::ProjectedInitial {
@@ -1133,8 +1162,22 @@ fn main() -> Result<()> {
         }
         _ => (None, args),
     };
+    if local
+        && !args
+            .first()
+            .is_some_and(|command| matches!(command.as_str(), "evolve" | "segment" | "resume"))
+    {
+        return Err(
+            "--mhd-local-steps-v1 supports evolve, segment and resume on fixed or rigid-rest meshes. Remeshing, refinement and MPI time bins are unsupported".into(),
+        );
+    }
     if let [command, name, side, threads, motion] = args {
-        if command != "initial" || profile != Profile::ProjectedInitial || watch.is_some() || dual {
+        if command != "initial"
+            || profile != Profile::ProjectedInitial
+            || watch.is_some()
+            || dual
+            || local
+        {
             return Err(
                 "initial FIXTURE N THREADS MOTION requires the projected-initial profile".into(),
             );
@@ -1198,7 +1241,11 @@ fn main() -> Result<()> {
                 watch: watch.as_ref(),
                 dual,
             };
-            evolve(&mut output, &case, segment)?;
+            if local {
+                local_steps::evolve(&mut output, &case, segment)?;
+            } else {
+                evolve(&mut output, &case, segment)?;
+            }
         } else if watch.is_some() || dual {
             return Err("--watch applies to evolve, segment and resume commands".into());
         } else {

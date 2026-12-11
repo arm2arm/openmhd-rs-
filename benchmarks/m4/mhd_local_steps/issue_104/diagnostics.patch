@@ -1,0 +1,249 @@
+--- a/crates/mhd-vector-pot/src/moving3/local_steps.rs
++++ b/crates/mhd-vector-pot/src/moving3/local_steps.rs
+@@ -235,27 +235,64 @@
+     /// step when all cells fit the same bin. Failed trials restart at the
+     /// unchanged synchronized parent, with a smaller macro duration.
+     pub fn advance(&mut self, path_image_budget: usize) -> Result<LocalEvent3> {
++        self.advance_diagnostic(path_image_budget, None)
++    }
++
++    /// Diagnostic build only: require an exact prescribed macro endpoint and
++    /// preserve CFL checks and bin assignment from the current accepted state.
++    pub fn advance_diagnostic(
++        &mut self,
++        path_image_budget: usize,
++        macro_end: Option<f64>,
++    ) -> Result<LocalEvent3> {
+         if self.is_finished() {
+             return Err("MHD local stepping has reached its endpoint".into());
+         }
+         let sim = &mut self.synchronized;
+         let mut width = self.hierarchy.as_ref().map_or_else(
+             || {
+-                macro_cfl_limit(sim.staged.cell_timestep_limits.iter().copied())
+-                    .min(self.cap)
+-                    .min(self.end - sim.time)
++                macro_end.map_or_else(
++                    || {
++                        macro_cfl_limit(sim.staged.cell_timestep_limits.iter().copied())
++                            .min(self.cap)
++                            .min(self.end - sim.time)
++                    },
++                    |end| end - sim.time,
++                )
+             },
+             |h| h.width,
+         );
++        let trace = std::env::var_os("MHD104_TRACE").is_some();
++        let uniform_midpoint = std::env::var_os("MHD104_UNIFORM_MIDPOINT").is_some();
+         let mut last_error = None;
+         for rejected in 0..=MAX_RETRIES {
+             let schedule = self
+                 .hierarchy
+                 .is_none()
+                 .then(|| Schedule::new(sim, &self.cell_caps, width));
++            if trace {
++                if let Some(schedule) = &schedule {
++                    let (low, high) = sim
++                        .staged
++                        .cell_timestep_limits
++                        .iter()
++                        .fold((f64::INFINITY, 0_f64), |(low, high), &dt| {
++                            (low.min(dt), high.max(dt))
++                        });
++                    eprintln!(
++                        "MHD104_PROPOSE {:016x} {:016x} {:016x} {:016x} {:016x} {:?}",
++                        sim.time.to_bits(),
++                        width.to_bits(),
++                        low.to_bits(),
++                        high.to_bits(),
++                        self.cap.to_bits(),
++                        schedule.as_ref().map(|s| s.counts),
++                    );
++                }
++            }
+             let result = match schedule {
+                 Some(None) => Err("MHD local subcycle needs a finer bin".into()),
+-                Some(Some(schedule)) if !schedule.mixed() => {
++                Some(Some(schedule)) if !schedule.mixed() && !uniform_midpoint => {
+                     let dt = width / f64::from(1u32 << schedule.finest);
+                     synchronized_step(sim, dt, path_image_budget, schedule.counts)
+                 }
+@@ -276,7 +313,18 @@
+                     return Ok(event);
+                 }
+                 Err(error) => {
++                    if trace {
++                        eprintln!(
++                            "MHD104_REJECT {:016x} {:016x} {} {error}",
++                            sim.time.to_bits(),
++                            width.to_bits(),
++                            self.hierarchy.as_ref().map_or(0, |h| h.tick),
++                        );
++                    }
+                     self.hierarchy = None;
++                    if macro_end.is_some() {
++                        return Err(error);
++                    }
+                     width *= 0.5;
+                     last_error = Some(error);
+                 }
+--- a/crates/mhd-vector-pot/examples/m2c_oblique/local_steps.rs
++++ b/crates/mhd-vector-pot/examples/m2c_oblique/local_steps.rs
+@@ -59,9 +59,19 @@
+         ],
+     )?;
+     let mut step = 0;
++    let trace = std::env::var_os("MHD104_TRACE").is_some();
+     match comparison {
+         Comparison::Global { halving } => {
+-            let cap: f64 = if halving { 1. / 65536. } else { 1. / 512. };
++            let cap: f64 = match std::env::var("MHD104_GLOBAL_DENOM") {
++                Ok(denominator) => 1. / denominator.parse::<f64>()?,
++                Err(_) if halving => 1. / 65536.,
++                Err(_) => 1. / 512.,
++            };
++            let replay = std::env::var("MHD104_REPLAY")
++                .ok()
++                .map(std::fs::read_to_string)
++                .transpose()?;
++            let mut targets = replay.as_deref().map(str::lines);
+             let baseline = sim.cells().iter().fold([0.; 5], |mut sum, c| {
+                 for (value, x) in sum.iter_mut().zip(c.conserved) {
+                     *value += x;
+@@ -69,17 +79,36 @@
+                 sum
+             });
+             while sim.time() < end {
+-                let mut dt = cap.min(sim.timestep_limit()).min(end - sim.time());
++                let cfl = sim.timestep_limit();
++                let start = sim.time();
++                let target = targets
++                    .as_mut()
++                    .map(|lines| -> Result<f64> {
++                        let bits =
++                            u64::from_str_radix(lines.next().ok_or("short replay clock")?, 16)?;
++                        Ok(f64::from_bits(bits))
++                    })
++                    .transpose()?;
++                let mut dt = target.map_or_else(|| cap.min(cfl).min(end - start), |t| t - start);
++                let proposed = dt;
+                 let mut rejected = 0;
+                 let (report, predictor) = loop {
+                     match sim.step_with_certified_predictor(dt, PATH_IMAGE_BUDGET) {
+                         Err(error)
+-                            if rejected < 16
++                            if target.is_none()
++                                && rejected < 16
+                                 && matches!(
+                                     error.to_string().as_str(),
+                                     "predictor CFL exceeded" | "corrector CFL exceeded"
+                                 ) =>
+                         {
++                            if trace {
++                                eprintln!(
++                                    "MHD104_GLOBAL_REJECT {:016x} {:016x} {error}",
++                                    start.to_bits(),
++                                    dt.to_bits(),
++                                );
++                            }
+                             dt *= 0.5;
+                             rejected += 1;
+                         }
+@@ -87,6 +116,13 @@
+                     }
+                 };
+                 step += 1;
++                if target.is_some_and(|t| t != sim.time()) {
++                    return Err("replay clock endpoint rounded differently".into());
++                }
++                if trace {
++                    write!(out, "MHD104_GLOBAL_EVENT {rejected}")?;
++                    words(out, [start, sim.time(), cfl, proposed, dt])?;
++                }
+                 if halving {
+                     write!(out, "WAVE_CLOCK_EVENT {rejected} {} 0 1", sim.cells().len())?;
+                     words(out, [sim.time()])?;
+@@ -113,14 +149,22 @@
+                     )?;
+                 }
+             }
++            if targets.is_some_and(|mut lines| lines.next().is_some()) {
++                return Err("unused replay clock targets".into());
++            }
+         }
+         Comparison::Local { level, halving } => {
+-            let coarse = if halving { 2048u32 } else { 64 };
++            let coarse = match std::env::var("MHD104_LOCAL_DENOM") {
++                Ok(denominator) => denominator.parse::<u32>()?,
++                Err(_) if halving => 2048,
++                Err(_) => 64,
++            };
+             let coarse = 1. / f64::from(coarse << level);
++            let uniform_midpoint = std::env::var_os("MHD104_UNIFORM_MIDPOINT").is_some();
+             let caps = cells
+                 .iter()
+                 .map(|c| {
+-                    if c.generator.position[0] < 0.5 {
++                    if !uniform_midpoint && c.generator.position[0] < 0.5 {
+                         0.5 * coarse
+                     } else {
+                         coarse
+@@ -128,9 +172,46 @@
+                 })
+                 .collect();
+             let mut local = LocalSteps3::new(sim, end, coarse)?.with_cell_step_caps(caps)?;
++            let replay = std::env::var("MHD104_MACRO_REPLAY")
++                .ok()
++                .map(std::fs::read_to_string)
++                .transpose()?;
++            let mut targets = replay.as_deref().map(str::lines);
++            let read_time = |line: Option<&str>| -> Result<f64> {
++                let bits = u64::from_str_radix(line.ok_or("short local macro replay")?, 16)?;
++                Ok(f64::from_bits(bits))
++            };
++            let mut target = targets
++                .as_mut()
++                .map(|lines| read_time(lines.next()))
++                .transpose()?;
+             while !local.is_finished() {
+-                let event = local.advance(PATH_IMAGE_BUDGET)?;
++                let event = if target.is_some() {
++                    local.advance_diagnostic(PATH_IMAGE_BUDGET, target)?
++                } else {
++                    local.advance(PATH_IMAGE_BUDGET)?
++                };
++                if event.synchronized {
++                    if target.is_some_and(|t| t != event.time) {
++                        return Err("local macro replay left the prescribed clock".into());
++                    }
++                    if !local.is_finished() {
++                        target = targets
++                            .as_mut()
++                            .map(|lines| read_time(lines.next()))
++                            .transpose()?;
++                    }
++                }
+                 step += 1;
++                if trace {
++                    let [a, b, c, d] = event.cells_per_bin;
++                    write!(
++                        out,
++                        "MHD104_LOCAL_EVENT {} {a} {b} {c} {d}",
++                        event.rejected_trials
++                    )?;
++                    words(out, [event.time])?;
++                }
+                 if halving {
+                     let [first, second, ..] = event.cells_per_bin;
+                     write!(
+@@ -162,6 +243,9 @@
+                     .chain(event.budget),
+                 )?;
+             }
++            if targets.is_some_and(|mut lines| lines.next().is_some()) {
++                return Err("unused local macro replay targets".into());
++            }
+             return snapshot(out, local.synchronized(), wave, step, boost);
+         }
+     }

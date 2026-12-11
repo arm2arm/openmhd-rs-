@@ -6,6 +6,7 @@ mod checkpoint;
 pub mod event;
 pub mod kinematic;
 pub mod ledger;
+pub mod local_steps;
 mod magnetic;
 pub mod midpoint;
 mod projection;
@@ -578,6 +579,7 @@ struct Rates {
     face_rows: Vec<[f64; 8]>,
     average_rows: Vec<[f64; 8]>,
     timestep_limit: f64,
+    cell_timestep_limits: Vec<f64>,
     face_reconstruction_fallbacks: usize,
     /// Entropy fluxes and shock flags; present only with the dual-energy closure.
     dual: Option<DualRates>,
@@ -597,6 +599,7 @@ struct DualRates {
     /// Pre-shock side of a detected shock face (reported only).
     pre_shock: Vec<bool>,
     shock_faces: usize,
+    face_shock_sides: Vec<Option<bool>>,
 }
 
 /// Accepted entropy of the opt-in dual-energy closure.
@@ -759,6 +762,7 @@ struct Continuation {
     origin: AuxiliaryOrigin3,
     gauge_offset: Vec3,
     initial_totals: Conservative,
+    injected_energy: f64,
 }
 
 impl PeriodicMhd3 {
@@ -1068,6 +1072,7 @@ impl PeriodicMhd3 {
             origin,
             gauge_offset,
             initial_totals,
+            injected_energy,
         } = saved.unwrap_or(Continuation {
             time: 0.,
             origin: AuxiliaryOrigin3 {
@@ -1076,6 +1081,7 @@ impl PeriodicMhd3 {
             },
             gauge_offset: [0.; 3],
             initial_totals: current,
+            injected_energy: 0.,
         });
         if !time.is_finite()
             || time < 0.
@@ -1100,11 +1106,14 @@ impl PeriodicMhd3 {
             None,
         )?;
         let budget_scales = conservation_scales(initial_totals)?;
-        if current
-            .iter()
-            .zip(initial_totals)
-            .zip(budget_scales)
-            .any(|((&q, b), s)| !q.is_finite() || (q - b).abs() > 1e-10 * s)
+        let mut expected = initial_totals;
+        expected[4] += injected_energy;
+        if !injected_energy.is_finite()
+            || current
+                .iter()
+                .zip(expected)
+                .zip(budget_scales)
+                .any(|((&q, b), s)| !q.is_finite() || (q - b).abs() > 1e-10 * s)
         {
             return Err("accepted total disagrees with the initial conservation budget".into());
         }
@@ -1153,8 +1162,23 @@ impl PeriodicMhd3 {
                 c.volume * crate::dual_energy::entropy_density(gamma, q.density, q.pressure)
             })
             .collect();
-        if !entropy.iter().all(|s| s.is_finite() && *s > 0.) {
-            return Err("initial entropy must be finite and positive".into());
+        self.install_dual_energy(DualState3 {
+            params,
+            entropy,
+            injected: 0.,
+        })?;
+        Ok(self)
+    }
+
+    fn install_dual_energy(&mut self, dual: DualState3) -> Result<()> {
+        dual.params.validate()?;
+        if dual.entropy.len() != self.state.len()
+            || !dual.injected.is_finite()
+            || !dual.entropy.iter().all(|s| s.is_finite() && *s > 0.)
+        {
+            return Err(
+                "accepted dual energy needs finite injection and positive entropy per cell".into(),
+            );
         }
         self.staged = self.epoch.stage_geometry(DepartureSide3::Future).rates(
             &self.state,
@@ -1162,14 +1186,10 @@ impl PeriodicMhd3 {
             &self.model,
             &self.velocity,
             self.methods.induction,
-            Some((&entropy, params)),
+            Some((&dual.entropy, dual.params)),
         )?;
-        self.dual = Some(DualState3 {
-            params,
-            entropy,
-            injected: 0.,
-        });
-        Ok(self)
+        self.dual = Some(dual);
+        Ok(())
     }
 
     /// The dual-energy parameters, when the closure is enabled.
@@ -1276,7 +1296,7 @@ impl PeriodicMhd3 {
         let stage = epoch.stage_geometry(DepartureSide3::Future);
         let evaluate = |state: &[CellState3], closure: &Closure| -> Result<_> {
             let mut target = Vec::with_capacity(state.len());
-            let rates = stage.rates_observing(
+            let rates = stage.rates_observing::<true>(
                 state,
                 closure,
                 &self.model,
@@ -1372,7 +1392,7 @@ impl PeriodicMhd3 {
         let mut finite_volume = Vec::with_capacity(potential.len());
         let replay = epoch
             .stage_geometry(DepartureSide3::Future)
-            .rates_observing(
+            .rates_observing::<true>(
                 &self.state,
                 &self.closure,
                 &self.model,
@@ -1724,6 +1744,7 @@ impl PeriodicMhd3 {
             origin: self.origin,
             gauge_offset: self.gauge_offset,
             initial_totals: self.initial_totals,
+            injected_energy: 0.,
         };
         Self::assemble_integrals(
             original.domain(),

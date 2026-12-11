@@ -788,7 +788,7 @@ impl StageGeometry<'_> {
         induction_transport: InductionTransport3,
         entropy: Option<(&[f64], crate::dual_energy::DualEnergy)>,
     ) -> Result<Rates> {
-        self.rates_observing(
+        self.rates_observing::<true>(
             state,
             closed,
             model,
@@ -800,7 +800,7 @@ impl StageGeometry<'_> {
     }
 
     #[allow(clippy::too_many_arguments)]
-    pub(super) fn rates_observing(
+    pub(super) fn rates_observing<const KEYED: bool>(
         &self,
         state: &[CellState3],
         closed: &Closure,
@@ -1010,6 +1010,7 @@ impl StageGeometry<'_> {
             shocked: vec![false; n],
             pre_shock: vec![false; n],
             shock_faces: 0,
+            face_shock_sides: Vec::with_capacity(mesh.faces().len()),
         });
         // One solve per canonical face. Scatter the two incidences in
         // their original order to preserve each cell's floating-point sum.
@@ -1029,6 +1030,7 @@ impl StageGeometry<'_> {
                 }
                 if let (Some(rates), Some((flux, side))) = (dual.as_mut(), face_dual) {
                     entropy_rows.push([flux]);
+                    rates.face_shock_sides.push(side);
                     if let Some(right_high) = side {
                         let (high, low) = if right_high { (r, l) } else { (l, r) };
                         rates.shocked[high] = true;
@@ -1055,6 +1057,11 @@ impl StageGeometry<'_> {
         });
         let (maps, cells) = parallel::overlap(
             || {
+                if !KEYED {
+                    // A fixed-metric local sample uses its canonical rows
+                    // directly. Only the synchronized state needs keyed maps.
+                    return (BTreeMap::new(), BTreeMap::new(), None, BTreeMap::new());
+                }
                 let keyed = |rows: &[[f64; 8]]| -> BTreeMap<_, _> {
                     g.faces()
                         .iter()
@@ -1171,6 +1178,7 @@ impl StageGeometry<'_> {
                 let mut raw = Vec::with_capacity(n);
                 let mut chi = Vec::with_capacity(n);
                 let mut target = Vec::with_capacity(n);
+                let mut cell_timestep_limits = Vec::with_capacity(n);
                 let mut timestep_limit = f64::INFINITY;
                 parallel::visit_ordered(
                     n,
@@ -1180,6 +1188,7 @@ impl StageGeometry<'_> {
                     |_, result| -> Result<()> {
                         let (rate, cleaning_rate, physical, bound) = result?;
                         timestep_limit = timestep_limit.min(bound);
+                        cell_timestep_limits.push(bound);
                         chi.push(cleaning_rate);
                         raw.push(rate.combine(rate.transport));
                         target.push(physical);
@@ -1191,15 +1200,15 @@ impl StageGeometry<'_> {
                 let defect: Vec<_> = (0..n)
                     .map(|i| sub(sub(target[i], geom_rate[i]), raw_curl[i]))
                     .collect();
-                Ok((raw, chi, defect, timestep_limit))
+                Ok((raw, chi, defect, timestep_limit, cell_timestep_limits))
             },
         );
         let averages_rows = averages;
         let (face_flux, entropy_flux, entropy_averages, averages) = maps;
-        let (raw, chi, defect, timestep_limit) = cells?;
-        if let (Some(rates), Some(entropy_averages)) = (dual.as_mut(), entropy_averages) {
+        let (raw, chi, defect, timestep_limit, cell_timestep_limits) = cells?;
+        if let Some(rates) = dual.as_mut() {
             rates.entropy_flux = entropy_flux;
-            rates.entropy_averages = entropy_averages;
+            rates.entropy_averages = entropy_averages.unwrap_or_default();
             rates.entropy_rows = entropy_rows;
             rates.entropy_average_rows = entropy_average_rows;
         }
@@ -1208,6 +1217,7 @@ impl StageGeometry<'_> {
         }
         Ok(Rates {
             timestep_limit,
+            cell_timestep_limits,
             raw,
             chi,
             defect,

@@ -1,0 +1,31 @@
+{
+  "job": 1610,
+  "threads": 48,
+  "source": "9770fd0026f13a4cb0cd923393d84e96bdf275f3",
+  "binary_sha256": "caf74372851192f0b84456cff9f78eee646b2bd102648c739daffbe2a9562cbb",
+  "finished_utc": "2026-12-11T07:34:50Z",
+  "endpoint": 1,
+  "cap_count": 384,
+  "profiling_events_per_motion": 32,
+  "motions": {
+    "fixed": {
+      "seconds": 124.049895713,
+      "simulated_time": 0.00657385852162333,
+      "linear_estimate_node_hours": 5.241716756054127,
+      "mixed_face_intervals": 0,
+      "minimum_pressure": 0.13038825529286674,
+      "minimum_density": 0.21869657818289717,
+      "maximum_budget": 6.915020181156269e-12
+    },
+    "rigid-rest": {
+      "seconds": 117.683244485,
+      "simulated_time": 0.006288354497383826,
+      "linear_estimate_node_hours": 5.198464900209158,
+      "mixed_face_intervals": 0,
+      "minimum_pressure": 0.13051015230403837,
+      "minimum_density": 0.21882183133317581,
+      "maximum_budget": 6.920293838325222e-12
+    }
+  },
+  "linear_estimate_total_node_hours": 10.440181656263285
+}

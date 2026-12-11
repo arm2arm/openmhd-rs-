@@ -1861,6 +1861,28 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > we have merge conflicts: https://github.com/arm2arm/openmhd-rs-/pull/96
 
+**05:53:46 · Orca (coordinator dispatch, time recorded when filed)**
+
+> Task: per-cell (hierarchical, power-of-two) MHD time steps for OpenMHD-RS, issue #14 (https://github.com/arm2arm/openmhd-rs-/issues/14). This is the second part of the owner's adaptive time stepping plan. The gravity time bins (`--block-step`, PRs #91–#93) are already on main.
+>
+> Why now: the owner set pressure robustness as the prerequisite for per-cell MHD steps (docs/ROADMAP.md, issue #14 section). It is done: the dual-energy switch `--dual-energy-v1` (PR #94) and its 64³ vortex evidence (PR #98) are on main, and the rigid 64³ vortex kept positive pressure to t = 1. The roadmap puts MPI local-timestep metadata exchange after this work, so the scope here is shared memory (Rayon) on the existing moving Voronoi mesh, with no refinement and no MPI exchange of time bins.
+>
+> Scope:
+> 1. An opt-in flag, `--mhd-local-steps-v1` or a similar name. With it off, output must stay byte-identical to main; prove this with the existing controls.
+> 2. Active/inactive cell scheduling on power-of-two bins and synchronization points. Reuse the gravity time-bin machinery where it fits.
+> 3. Conservative deferred flux accounting across faces between cells on different bins. No flux may be lost or counted twice at bin boundaries; test this directly as a conservation check.
+> 4. Consistent evolution of the vector potential A, the gauge, curl B and mesh stages for cells at different times. Write the chosen scheme into the PR before implementing it. If a choice changes default physics, or needs the owner's judgement, stop and ask me.
+> 5. Restart from a partly synchronized hierarchy reproduces an uninterrupted run.
+> 6. Compare local-step against global-step runs within predeclared physical tolerances. Freeze the acceptance criteria and the test matrix in a commit before measuring anything. Never loosen a threshold after seeing results.
+> 7. Interaction with `--dual-energy-v1` must work (the C03 vortex uses both).
+>
+> How to work:
+> - Open a draft PR early with the design and the frozen criteria. Keep prompt.md appends in a single, separate commit so later merge conflicts stay easy.
+> - Use the Mac's cores fully. Short Newton jobs for scaling or profiling are fine: submit as arm2arm, one job per node, and size jobs to use the cores they reserve. Before any run that would take more than a few node-hours, or a multi-day run, ask me with a node-hour estimate. Access: [private login route and partition details omitted].
+> - Do not merge anything, and do not comment on, label or close GitHub issues.
+> - You own the pull request you open until it is ready to merge: watch its checks and reviews, fix what fails or is asked, then report.
+> - Report when the design and frozen criteria are pushed, and again with the results: a table of local-step vs global-step differences against the frozen tolerances, the conservation checks, the restart identity, and wall-time speedup.
+
 **05:53:58 · Orca (owner task relayed through the coordinator; time recorded when filed)**
 
 > Fix PR #96 conflict after #98 merge
@@ -1873,6 +1895,24 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > - report the new head, mergeability and check results.
 >
 > Do not merge #96, mark it ready or change its draft state, and do not comment on, label or close any GitHub issue.
+
+**07:26:05 · Orca (owner decision relayed by coordinator, time recorded when filed)**
+
+> The owner decided both questions on PR #100. Please go ahead in this order.
+>
+> 1. Fix the macro-width inversion as you described: compute a CFL-derived width limit that does not depend on the macro cap, then take the minimum of that limit, the cap and the remaining time. Keep bin assignment and trial rejection unchanged.
+>
+> 2. Before measuring anything, freeze a separate step-halving check in its own commit. It needs a common dyadic clock below the CFL envelope, with retries explicitly accounted for, and a finer global reference. Keep the original 5 wave-ladder failures recorded as failures on 08a8b196. Every original tolerance stays unchanged: loosen nothing, and do not reinterpret the old verdicts.
+>
+> 3. On the fixed code, rerun the full short matrix: the passing mixed comparisons, both restart checks, the single-bin controls and the timings, plus the new step-halving check. Report every verdict, old and new, in the PR.
+>
+> 4. As soon as the short reruns finish, submit the two 64³ vortex runs (fixed and rigid-rest, to t = 1) on Newton without asking again. The owner approved them at about 11 node-hours total. Submit as arm2arm, one job per node, with each job sized to use the cores it reserves. Run them whatever the step-halving verdict is. Report first instead, and do not submit, in any of these cases:
+>    - the reruns show a fault that would make the 64³ results meaningless, such as a crash, lost positivity or a conservation failure;
+>    - a new estimate exceeds 15 node-hours.
+>
+> 5. Report to me twice: with the job IDs once the solver has started and its traces are stepping, and again with the endpoint evaluation against the frozen 64³ criteria.
+>
+> As before: no merge, keep PR #100 a draft, and do not comment on, label or close GitHub issues.
 
 **12:14:21 · Orca (owner request relayed through the coordinator; time recorded when filed)**
 
@@ -1894,6 +1934,42 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 >
 > Test classifier cases that represent PR #101, an executable change, mixed changes, benchmark/freeze inputs, workflow or Cargo.lock changes, renames/deletions crossing classes, and unusable diff. Run workflow syntax linting and full code check, compare exact test inventory if any invocation changes, and exercise the docs route on hosted Actions if practical (a small temporary non-merge branch or stacked test PR only if needed, no landing unrelated changes). Record visible required check, tested head, baseline and observed savings. Report the first safe implemented PR, the deep plan link, and a precise remaining verification gap if hosted scheduling prevents measurement. Notify Codi early with the plan/PR link and then use worker_done with full evidence when ready.
 
+**13:41:05 · Codex (user approval of the proposed branch merge, recorded when filed)**
+
+> ok do it your plan
+
+**13:41:05 · Codex (user, in this session; time recorded when filed)**
+
+> can you tell me progress?
+
+**13:41:05 · Orca (owner instruction relayed by Codi, recorded when filed)**
+
+> The owner-approved movie PR #101 merged as 96fa0c04 and GitHub now reports a conflict on draft PR #100. Once you have preserved the endpoint evidence, merge current origin/main into your branch with a merge commit and preserve both prompt.md entries. Keep the validation scoped to the commits that actually ran. Report the new PR head and checks along with the endpoint verdicts requested earlier.
+
+**16:53:39 · Orca (owner request relayed through the coordinator, UTC time recorded when filed)**
+
+> Machine: local ArmanMacProM5 in the existing mhd-local-steps workspace for draft PR #100. This is the owner’s new request to solve issue #104 (https://github.com/arm2arm/openmhd-rs-/issues/104). Read the current issue and project instructions before working. The draft is clean and green at 9eeb47e5fd3fc0a876f261f7fa43a1cc0a07bec8. Preserve existing workspace state and coordinate if the remote head changed. The owner previously chose to keep PR #100 a draft. Work on this bug in that draft without merging or marking it ready. Do not edit GitHub issues, change thresholds, or use Newton or other cluster resources without an owner decision.
+>
+> Reproduce and explain why five of the eight original Mixed smooth wave cap-ladder families have higher quarter-cap magnetic error on solver 9770fd00, even though the separate step-halving test passes. Use the existing frozen conditions, committed benchmark drivers, and archived evidence. Keep both historical sets of failures on 08a8b196 and 9770fd00 and all original results. Before any new trial, record the diagnostic cases and acceptance comparisons against the frozen criteria. Use archived accepted-event traces if available and local scientific runs where needed. For every family and ceiling, reconstruct the accepted global and local clocks, step distributions, retries/halving and mixed-bin exposure from actual records. Account for the unchanged clocks in the two 16^3 rigid passing cases if confirmed.
+>
+> Separate the effect of binding CFL limits and changed clock histories from genuine mixed-bin magnetic coupling error and finite error in the original global comparator. Use controlled timing, matching endpoints and existing tests to isolate plausible causes. A finer global reference, matched-clock probes, or extra recorded diagnostics may help diagnose causality. Keep such diagnostic runs separate and never substitute them for the original frozen global reference, metrics or tolerance when deciding pass/fail. Explain the mechanism with evidence rather than accepting a correlation or a cap inversion guess.
+>
+> If a defensible solver fix is supported, implement the smallest general correction. Rerun all eight original ladders and the relevant frozen step-halving, positivity, conservation, restart and switch-off checks, prioritizing reuse of the unchanged harness and verified evidence. Keep unsupported mesh modes out of scope. Identify the exact solver code that each piece of evidence used and treat the old 64^3 runs as evidence for their pinned solver, not for untested new code. Do not launch another 64^3 run. If every unchanged gate cannot be passed or controlled evidence identifies a limitation of the original experiment rather than a solver defect, deliver a reproducible diagnosis and the decision the owner needs with data and smallest next experiment. Do not hard-code knobs for the goal or silently weaken the gate.
+>
+> Record the findings and new evidence separately from the historical records. Push a verified issue-scoped change to the existing draft PR #100 when justified and follow the CI/reviews through readiness for the owner. If interpretation or resource access needs an owner decision, report the exact question and what has been measured so far. Notify Codi early with concrete progress or blocker. Use worker_done with the baseline, per-family verdicts, exact new head, test results, and links or artifact paths. Keep unrelated work, including the independent CT128 accuracy issue, outside this scope.
+
+**17:34:06 · Orca (owner decision relayed through the coordinator, UTC time recorded when filed)**
+
+> The owner now explicitly says to run all pending jobs on Newton. This overrides the normal REANA venue for the pending #104 wave follow-up. Please act on this now while your existing GitHub checks continue. Both pilot nodes were idle at the coordinator check. Use the existing Newton access and Slurm wrappers. Submit as arm2arm, size requests to measured threads, and report job IDs and the exact registered cases and source as soon as Slurm accepts them.
+>
+> Preserve the completed REANA runs and the original frozen 3/8 verdict. Start the targeted experiment proposed in ISSUE_104.md: at the original t=1/8 endpoint on travelling-8-rigid, genuinely refine a prescribed common dyadic clock, hold the bin partition as designed, verify accepted events and compare to the synchronized fine-clock endpoint at the same time. Freeze its selectors, acceptance and the conditional extension to the other seven wave families in a commit before measuring. Run the predeclared remaining wave cases on Newton if that initial qualification supports proceeding. Keep new qualification results separate from the original cap-ladder check. Follow the relevant checks on draft PR #100 and preserve the owner’s decision that the PR stays a draft.
+>
+> A separate worker is preparing issue #105 vortex experiments on Newton. Size these short wave jobs reasonably so both lanes can make progress, and reuse a verified binary when compatible with the new diagnostic. This request is for submitted and completed scientific controls. Do not cancel any jobs or merge the PR. Report the job receipts, observed limits and exact distinction between the new and frozen original results with worker_done.
+
+**17:46:11 · Orca (owner request relayed through the coordinator, UTC time recorded when filed)**
+
+> The owner asked to hear whether all eight wave families pass when the Newton extension finishes. Please send the complete eight-family verdicts and artifact as soon as the reference jobs finish and are reduced, even if PR checks are still running.
+
 **18:46:48 · Orca (owner chat relayed through the coordinator, UTC time recorded when filed)**
 
 > go over milestones what are left? to pick up the quickest, to implement self gravitational gas blob test
@@ -1901,3 +1977,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **19:00:38 · Orca (owner answer to item 15, events e377/e378, UTC time recorded when filed)**
 
 > Run on REANA
+
+**19:50:13 · Orca (owner-authorized branch sync relayed through the coordinator, UTC time recorded when filed)**
+
+> PR #106 passed serial and MPICH CI at ef43fb39 and was merged into main as 4b28fa13ce6e40949d78d58c4911cbbcb298ae51 on the owner's authorization. Both it and your draft PR #100 edited prompt.md. Apply the routine post-merge branch sync now: fetch current origin/main, merge it into arm2arm/mhd-local-steps with a merge commit, reconcile prompt.md preserving both histories in UTC order, and push only your feature branch. Keep PR #100 a draft. Preserve its frozen wave reports, scope and solver logic. Verify the resulting head, mergeability and checks and report them. Do not merge the PR or change issues.
