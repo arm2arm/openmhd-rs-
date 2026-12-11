@@ -77,6 +77,8 @@ def run():
                OPENBLAS_NUM_THREADS="1")
     start = datetime.now(timezone.utc).isoformat()
     timer = time.monotonic()
+    save(out / "start.json", dict(started_utc=start, case=case["case"],
+                                 source_revision=case["source_revision"]))
     with (out / "stdout.txt").open("xb") as stdout, (out / "stderr.txt").open("xb") as stderr:
         try:
             rc = subprocess.run([exe, case["case"]], env=env, stdout=stdout, stderr=stderr,
@@ -86,6 +88,7 @@ def run():
     record = dict(case, command=["./program", case["case"]], returncode=rc,
                   elapsed_seconds=time.monotonic()-timer, started_utc=start,
                   ended_utc=datetime.now(timezone.utc).isoformat(), platform=platform.platform(),
+                  runner_sha256=sha(Path(__file__)),
                   stdout_sha256=sha(out / "stdout.txt"), stderr_sha256=sha(out / "stderr.txt"))
     for name in ("cpu.max", "memory.max"):
         path = Path("/sys/fs/cgroup") / name

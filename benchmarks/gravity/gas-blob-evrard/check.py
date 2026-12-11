@@ -23,7 +23,10 @@ def read(path):
     frames = []
     topology = []
     budget = None
-    for line in path.read_text().splitlines():
+    lines = path.read_text().splitlines(keepends=True)
+    if lines and not lines[-1].endswith("\n"):
+        lines.pop()
+    for line in lines:
         tag, *words = line.split()
         if tag == "case":
             assert words[0] == REG["id"]
@@ -146,10 +149,11 @@ def evaluate(path):
         M["ambient_density"], M["core_cap_radius"], M["quadrature_per_axis"], M["pm_side"],
         *[S[name] for name in ("max_dt", "cfl_fraction", "drift_fraction", "gravity_fraction",
                                 "output_interval", "pilot_frames", "long_frames", "event_level")]]
-    count = {"initial": 0, "pilot": S["pilot_frames"], "long": S["long_frames"]}[case]
+    count = {"initial": 0, "pilot": S["pilot_frames"], "long": S["long_frames"]}.get(case)
     limits = REG["gates"]
     gates = dict(parameters=params == expected,
-                 completed=bool(final and len(frames) == count + 1 and final["time"] == count*S["output_interval"]))
+                 completed=bool(count is not None and final and len(frames) == count + 1
+                                and final["time"] == count*S["output_interval"]))
     verdict = dict(case=case, gates=gates, passed=False, complete=final,
                    stdout_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
     if not frames:
