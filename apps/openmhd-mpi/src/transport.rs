@@ -1,7 +1,7 @@
 mod halo;
 use mhd_io::{Decoder, Encoder, digest};
 use mhd_parallel::halo::{HaloPlan, HaloRows};
-use mhd_parallel::{RankTeam, layout::Layout, map_indexed};
+use mhd_parallel::{RankTeam, layout::Layout, map_indexed, partition::Curve};
 use mpi::{Count, datatype::PartitionMut, topology::SimpleCommunicator, traits::*};
 use std::{cell::Cell, num::NonZeroUsize, time::Instant};
 
@@ -10,6 +10,7 @@ pub struct MpiLayout<'a> {
     world: &'a SimpleCommunicator,
     pub team: RankTeam,
     sparse: bool,
+    curve: Curve,
     traffic: std::cell::RefCell<std::collections::BTreeMap<String, halo::Traffic>>,
     pub bytes_received: Cell<u64>,
     pub work: Cell<u64>,
@@ -21,11 +22,16 @@ impl<'a> MpiLayout<'a> {
             world,
             team,
             sparse,
+            curve: Curve::Morton,
             traffic: Default::default(),
             bytes_received: Cell::new(0),
             work: Cell::new(0),
             exchange_seconds: Cell::new(0.),
         }
+    }
+    pub fn with_curve(mut self, curve: Curve) -> Self {
+        self.curve = curve;
+        self
     }
     fn agree_bytes(&self, input: &[u8]) -> Result<(), String> {
         let hash = digest(&[input]);
@@ -72,6 +78,9 @@ impl<'a> MpiLayout<'a> {
     }
 }
 impl Layout for MpiLayout<'_> {
+    fn partition_curve(&self) -> Curve {
+        self.curve
+    }
     fn agree(&self, input: &[u8]) -> Result<(), String> {
         self.agree_bytes(input)
     }

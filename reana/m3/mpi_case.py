@@ -309,13 +309,13 @@ def main():
         out = "epoch-"+str(rep)
         args = ["mpiexec", "-launcher", "fork", "-n", str(c["ranks"])]
         rank_paths = []
-        if c.get("indexed"):
+        if c.get("indexed") or "curve" in c:
             # Hydra may interleave partial writes from different ranks. A
             # dedicated stderr file keeps each rank's timing rows intact.
             args.extend(["-errfile-pattern", f"stderr-{rep}-%r"])
             rank_paths = [Path(f"stderr-{rep}-{rank}") for rank in range(c["ranks"])]
         args.extend([str(exe), str(c["threads"]), *(["--halo", c["halo"]] if "halo" in c else []),
-                     *arguments(c, out)])
+                     *(["--curve", c["curve"]] if "curve" in c else []), *arguments(c, out)])
         begin=time.monotonic()
         run=subprocess.run(args,env=env,capture_output=True,timeout=c["timeout"])
         sec=time.monotonic()-begin
@@ -325,6 +325,12 @@ def main():
             log.write(run.stdout + stderr)
         require(run.returncode == 0, "driver exited " + str(run.returncode) + " " + stderr[-1200:].decode(errors="replace"))
         require(len(rank_stderr) == len(rank_paths), "missing original per-rank stderr")
+        if "curve" in c:
+            expected = {"morton": "Morton", "peano-hilbert": "PeanoHilbert"}[c["curve"]]
+            for rank, path in enumerate(rank_paths):
+                reports = re.findall(r"^openmhd-mpi rank=(\d+) .* curve=(\w+)$",
+                                     rank_stderr[path.name].decode(), re.MULTILINE)
+                require(reports == [(str(rank), expected)], "wrong rank or partition curve")
         stats = []
         for match in re.finditer(r"openmhd-mpi rank=(\d+) ranks=(\d+) threads=(\d+) work_items=(\d+) halo_bytes_received=(\d+) exchange_seconds=([\d.]+) total_seconds=([\d.]+)",stderr.decode()):
             idx,r,t,work,halo,exchange,elapsed=match.groups()

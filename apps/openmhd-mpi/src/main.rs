@@ -6,7 +6,7 @@ mod gravity_run;
 mod mesh_run;
 mod mhd2;
 mod point3;
-use mhd_parallel::layout::Layout;
+use mhd_parallel::{layout::Layout, partition::Curve};
 use mpi::{Threading, traits::*};
 use openmhd_mpi::transport::MpiLayout;
 use std::{error::Error, num::NonZeroUsize, path::Path, time::Instant};
@@ -75,7 +75,7 @@ fn main() {
     else {
         if world.rank() == 0 {
             eprintln!(
-                "usage: openmhd-mpi THREADS_PER_RANK [--halo full|sparse] MODE [arguments]; modes include mesh, lloyd, field3, mhd2, compare2 and gravity"
+                "usage: openmhd-mpi THREADS_PER_RANK [--halo full|sparse] [--curve morton|peano-hilbert] MODE [arguments]; modes include mesh, lloyd, field3, mhd2, compare2 and gravity"
             );
         }
         world.abort(2)
@@ -84,13 +84,20 @@ fn main() {
         eprintln!("rank {} could not start its thread pool: {e}", world.rank());
         world.abort(2)
     });
-    let (sparse, rest) = match rest {
-        [flag, mode, tail @ ..] if flag == "--halo" && (mode == "full" || mode == "sparse") => {
-            (mode == "sparse", tail)
+    let mut rest = rest;
+    let mut sparse = None;
+    let mut curve = None;
+    while let [flag, value, tail @ ..] = rest {
+        match (flag.as_str(), value.as_str()) {
+            ("--halo", "full" | "sparse") if sparse.is_none() => sparse = Some(value == "sparse"),
+            ("--curve", "morton") if curve.is_none() => curve = Some(Curve::Morton),
+            ("--curve", "peano-hilbert") if curve.is_none() => curve = Some(Curve::PeanoHilbert),
+            _ => break,
         }
-        _ => (true, rest),
-    };
-    let layout = MpiLayout::new(&world, team, sparse);
+        rest = tail;
+    }
+    let curve = curve.unwrap_or_default();
+    let layout = MpiLayout::new(&world, team, sparse.unwrap_or(true)).with_curve(curve);
     let mut command = mhd_io::Encoder::new();
     for arg in &args {
         command.string(arg);
@@ -104,7 +111,7 @@ fn main() {
         world.abort(1);
     }
     let line = format!(
-        "openmhd-mpi rank={} ranks={} threads={} work_items={} halo_bytes_received={} exchange_seconds={:.9} total_seconds={:.9}",
+        "openmhd-mpi rank={} ranks={} threads={} work_items={} halo_bytes_received={} exchange_seconds={:.9} total_seconds={:.9} curve={curve:?}",
         world.rank(),
         world.size(),
         threads,

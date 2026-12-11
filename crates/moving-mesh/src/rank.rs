@@ -3,14 +3,23 @@ use super::{Cell, Vec2};
 use mhd_io::{Decoder, Encoder};
 use mhd_parallel::{
     layout::Exchange,
-    partition::{EntityId, Partition, Site},
+    partition::{Curve, EntityId, Partition, Site},
 };
 use std::{collections::BTreeMap, num::NonZeroUsize};
 pub fn cell_ranks(
     points: &[Vec2],
     lengths: Vec2,
+    weights: impl Iterator<Item = u64>,
+    ranks: NonZeroUsize,
+) -> Result<Vec<usize>, String> {
+    cell_ranks_with_curve(points, lengths, weights, ranks, Curve::Morton)
+}
+pub(super) fn cell_ranks_with_curve(
+    points: &[Vec2],
+    lengths: Vec2,
     mut weights: impl Iterator<Item = u64>,
     ranks: NonZeroUsize,
+    curve: Curve,
 ) -> Result<Vec<usize>, String> {
     let sites: Vec<_> = points
         .iter()
@@ -29,7 +38,7 @@ pub fn cell_ranks(
     if sites.len() != points.len() || weights.next().is_some() {
         return Err("expected one partition weight per cell".into());
     }
-    let part = Partition::new(&sites, [0.; 3], [lengths[0], lengths[1], 1.], ranks)?;
+    let part = Partition::planar(&sites, lengths, ranks, curve)?;
     sites.iter().map(|s| part.owner(s.id)).collect()
 }
 /// Cell and face ownership for a fixed or rigid planar epoch. The Riemann solve
@@ -41,11 +50,12 @@ pub struct MeshRanks<'a> {
 }
 impl<'a> MeshRanks<'a> {
     pub fn new(mesh: &super::Mesh, exchange: &'a dyn Exchange) -> Result<Self, String> {
-        let cells = cell_ranks(
+        let cells = cell_ranks_with_curve(
             &mesh.generators,
             mesh.lengths,
             mesh.cells.iter().map(|c| c.faces.len().max(1) as u64),
             exchange.rank_count(),
+            exchange.rank_curve(),
         )?;
         let faces = mesh
             .faces

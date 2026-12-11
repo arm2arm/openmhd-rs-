@@ -1901,3 +1901,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **19:00:38 · Orca (owner answer to item 15, events e377/e378, UTC time recorded when filed)**
 
 > Run on REANA
+
+**23:20:31 · Codex (user, in this session)**
+
+> go over project,  look the goal and roadmap if tge main code implementation is done right and the goals are not diverged, we wanted to develop openmhd-rs in rust the arepo like recent Springers paper version , we are almost  done but gravity, multi timestepping and mpi parallelization hsing piano-hylbert filling  curves for workloadbala cing in laraljel mode. project: https://github.com/arm2arm/openmhd-rs-  review and how we want forward and implement all futures what we planned.

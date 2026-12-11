@@ -508,11 +508,12 @@ impl Mesh {
             Ok((cell, edges))
         };
         let built = if let Some(context) = layout {
-            let owners = rank::cell_ranks(
+            let owners = rank::cell_ranks_with_curve(
                 &generators,
                 lengths,
                 std::iter::repeat_n(1, generators.len()),
                 context.rank_count(),
+                context.rank_curve(),
             )?;
             rank::clips(context, &owners, compute)?
         } else {
