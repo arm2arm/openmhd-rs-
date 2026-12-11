@@ -1,0 +1,351 @@
+//! Fixed periodic ideal-gas self-gravity benchmark for issue #15.
+use cosmology::{ComovingParticle, EntityId, ParticleId, ParticleMesh, Vec3};
+use galaxy_types::CellId;
+use mhd_core::{Conservative, IdealGas, Primitive, dot};
+use mhd_vector_pot::moving3::{CellState3, Model3, PeriodicMhd3, Result};
+use moving_mesh::three_d::{Boundary3, Domain3, Generator3, Image3};
+
+const SIDE: usize = 8;
+const BOX_LENGTH: f64 = 1.;
+const GAMMA: f64 = 5. / 3.;
+const PRESSURE: f64 = 0.1;
+const BACKGROUND_DENSITY: f64 = 1.;
+const AMPLITUDE: f64 = 2.;
+const BLOB_RADIUS: f64 = 3. / 8.;
+const CORE_RADIUS: f64 = 3. / 16.;
+const G: f64 = 1.;
+const SCALE_FACTOR: f64 = 1.;
+const DT: f64 = 1. / 128.;
+const STEPS: usize = 16;
+const DX: f64 = BOX_LENGTH / SIDE as f64;
+
+fn print_parameters() {
+    println!("side {SIDE}");
+    println!("box_length {BOX_LENGTH}");
+    println!("gamma {GAMMA}");
+    println!("pressure {PRESSURE}");
+    println!("background_density {BACKGROUND_DENSITY}");
+    println!("density_amplitude {AMPLITUDE}");
+    println!("blob_radius {BLOB_RADIUS}");
+    println!("core_radius {CORE_RADIUS}");
+    println!("gravitational_constant {G}");
+    println!("scale_factor {SCALE_FACTOR}");
+    println!("dt {DT}");
+    println!("steps {STEPS}");
+}
+
+fn radial_offset(position: Vec3) -> Vec3 {
+    position.map(|x| x - BOX_LENGTH / 2.)
+}
+
+fn norm(vector: Vec3) -> f64 {
+    dot(vector, vector).sqrt()
+}
+
+fn gas() -> Result<PeriodicMhd3> {
+    let sites: Vec<_> = (0..SIDE.pow(3))
+        .map(|i| Generator3 {
+            id: CellId::new(EntityId::new(1, i as u64)),
+            position: [i % SIDE, i / SIDE % SIDE, i / SIDE.pow(2)].map(|j| DX * (j as f64 + 0.5)),
+            winding: Image3::ZERO,
+        })
+        .collect();
+    let motion = sites.iter().map(|site| (site.id, [0.; 3])).collect();
+    let eos = IdealGas::new(GAMMA)?;
+    PeriodicMhd3::new(
+        Domain3 {
+            anchor: [0.; 3],
+            width: [BOX_LENGTH; 3],
+            boundary: Boundary3::Periodic,
+        },
+        &sites,
+        motion,
+        Model3 {
+            eos,
+            mean_field: [0.; 3],
+            reference_velocity: [0.; 3],
+            field_scale: 1.,
+        },
+        |cell| {
+            let displacement = radial_offset(centroid(cell));
+            let quadrature_offset = DX / (2. * 3.0_f64.sqrt());
+            let mut average_excess = 0.;
+            for corner in 0..8 {
+                let sample = std::array::from_fn(|axis| {
+                    let sign = if corner & (1 << axis) == 0 { -1. } else { 1. };
+                    displacement[axis] + sign * quadrature_offset
+                });
+                average_excess += (1. - dot(sample, sample) / BLOB_RADIUS.powi(2))
+                    .max(0.)
+                    .powi(3)
+                    / 8.;
+            }
+            let gas = Primitive {
+                density: BACKGROUND_DENSITY + AMPLITUDE * average_excess,
+                velocity: [0.; 3],
+                pressure: PRESSURE,
+                magnetic: [0.; 3],
+            };
+            Ok(CellState3 {
+                conserved: eos.conservative(gas)?.map(|q| cell.volume * q),
+                potential: [0.; 3],
+                phi: 0.,
+            })
+        },
+    )
+}
+
+fn centroid(cell: &moving_mesh::three_d::CellGeometry3) -> Vec3 {
+    std::array::from_fn(|k| cell.generator.position[k] + cell.centroid_offset[k])
+}
+
+fn forces(mesh: &ParticleMesh, gas: &PeriodicMhd3, uniform: bool) -> Result<Vec<Vec3>> {
+    let particles = gas
+        .geometry()
+        .cells()
+        .iter()
+        .zip(gas.cells())
+        .map(|(cell, state)| {
+            let mass = if uniform {
+                BACKGROUND_DENSITY * cell.volume
+            } else {
+                state.conserved[0]
+            };
+            ComovingParticle::from_peculiar_velocity(
+                ParticleId::new(cell.generator.id.entity()),
+                mass,
+                centroid(cell),
+                [0.; 3],
+                SCALE_FACTOR,
+            )
+        })
+        .collect::<std::result::Result<Vec<_>, _>>()?;
+    Ok(mesh.forces(&particles, G)?)
+}
+
+fn core_average(gas: &PeriodicMhd3, vectors: impl IntoIterator<Item = Vec3>) -> (f64, f64) {
+    let mut mass = 0.;
+    let mut inward = 0.;
+    for ((cell, state), vector) in gas.geometry().cells().iter().zip(gas.cells()).zip(vectors) {
+        let offset = radial_offset(centroid(cell));
+        let r = norm(offset);
+        if r < CORE_RADIUS {
+            let m = state.conserved[0];
+            mass += m;
+            inward -= m * dot(vector, offset) / r;
+        }
+    }
+    (mass, inward / mass)
+}
+
+fn totals(cells: &[CellState3]) -> Conservative {
+    cells.iter().fold([0.; 5], |sum, cell| {
+        std::array::from_fn(|k| sum[k] + cell.conserved[k])
+    })
+}
+
+struct Budget {
+    initial: Conservative,
+    work: f64,
+    mass_error: f64,
+    momentum_error: f64,
+    energy_error: f64,
+    kick_error: f64,
+    min_density: f64,
+    min_pressure: f64,
+}
+
+impl Budget {
+    fn new(gas: &PeriodicMhd3) -> Self {
+        Self {
+            initial: totals(gas.cells()),
+            work: 0.,
+            mass_error: 0.,
+            momentum_error: 0.,
+            energy_error: 0.,
+            kick_error: 0.,
+            min_density: f64::INFINITY,
+            min_pressure: f64::INFINITY,
+        }
+    }
+
+    fn observe(
+        &mut self,
+        cells: &[CellState3],
+        field: &[Vec3],
+        min_density: f64,
+        min_pressure: f64,
+    ) -> Result<()> {
+        if !(min_density.is_finite()
+            && min_density > 0.
+            && min_pressure.is_finite()
+            && min_pressure > 0.)
+            || cells.iter().any(|c| {
+                !c.conserved.iter().all(|x| x.is_finite()) || c.potential != [0.; 3] || c.phi != 0.
+            })
+            || field.iter().any(|b| *b != [0.; 3])
+        {
+            return Err("invalid or magnetized gas state".into());
+        }
+        let q = totals(cells);
+        let mass = self.initial[0];
+        let sound_speed = (GAMMA * PRESSURE / BACKGROUND_DENSITY).sqrt();
+        let momentum = std::array::from_fn(|k| q[k + 1] - self.initial[k + 1]);
+        self.mass_error = self.mass_error.max((q[0] - mass).abs() / mass);
+        self.momentum_error = self
+            .momentum_error
+            .max(norm(momentum) / (mass * sound_speed));
+        self.energy_error = self
+            .energy_error
+            .max((q[4] - self.initial[4] - self.work).abs() / self.initial[4]);
+        self.min_density = self.min_density.min(min_density);
+        self.min_pressure = self.min_pressure.min(min_pressure);
+        Ok(())
+    }
+
+    fn observe_endpoint(&mut self, gas: &PeriodicMhd3) -> Result<()> {
+        let (density, pressure) = gas
+            .primitives()
+            .iter()
+            .fold((f64::INFINITY, f64::INFINITY), |(density, pressure), q| {
+                (density.min(q.density), pressure.min(q.pressure))
+            });
+        self.observe(gas.cells(), gas.field(), density, pressure)
+    }
+
+    fn kick(&mut self, gas: &mut PeriodicMhd3, acceleration: &[Vec3]) -> Result<()> {
+        let before = gas.cells().to_vec();
+        let h = DT / 2.;
+        gas.kick_fixed_unmagnetized_gas(acceleration, h)?;
+        let mut l1_error = 0.;
+        for ((old, new), &g) in before.iter().zip(gas.cells()).zip(acceleration) {
+            let (old, new) = (old.conserved, new.conserved);
+            if old[0] != new[0] {
+                return Err("gas kick changed a cell mass".into());
+            }
+            let mean_velocity = std::array::from_fn(|k| (old[k + 1] + new[k + 1]) / (2. * old[0]));
+            let work = old[0] * h * dot(g, mean_velocity);
+            self.work += work;
+            l1_error += (new[4] - old[4] - work).abs();
+        }
+        self.kick_error = self.kick_error.max(l1_error / self.initial[4]);
+        self.observe_endpoint(gas)
+    }
+
+    fn print(&self) {
+        println!("min_density {}", self.min_density);
+        println!("min_pressure {}", self.min_pressure);
+        println!("relative_mass_error {}", self.mass_error);
+        println!("relative_momentum_error {}", self.momentum_error);
+        println!("relative_energy_work_error {}", self.energy_error);
+        println!("relative_kick_work_error {}", self.kick_error);
+        println!("energy_work {}", self.work);
+    }
+}
+
+fn run_case(gravity: bool) -> Result<()> {
+    let mut gas = gas()?;
+    let mut budget = Budget::new(&gas);
+    budget.observe_endpoint(&gas)?;
+    let (initial_core_mass, _) = core_average(&gas, [[0.; 3]; SIDE.pow(3)]);
+    let mesh = gravity
+        .then(|| ParticleMesh::new(SIDE, BOX_LENGTH))
+        .transpose()?;
+    let mut field = if let Some(mesh) = &mesh {
+        let uniform_max = forces(mesh, &gas, true)?
+            .into_iter()
+            .map(norm)
+            .fold(0., f64::max);
+        let field = forces(mesh, &gas, false)?;
+        let (_, inward) = core_average(&gas, field.iter().copied());
+        println!("uniform_acceleration {uniform_max}");
+        println!("initial_core_inward_acceleration {inward}");
+        field
+    } else {
+        Vec::new()
+    };
+    for step in 1..=STEPS {
+        let update = (|| -> Result<()> {
+            if gravity {
+                budget.kick(&mut gas, &field)?;
+            }
+            let (report, predictor) = gas.step_with_predictor(DT)?;
+            budget.observe(
+                &predictor.cells,
+                &predictor.field,
+                report.predictor.min_density,
+                report.predictor.min_pressure,
+            )?;
+            budget.observe_endpoint(&gas)?;
+            if let Some(mesh) = &mesh {
+                field = forces(mesh, &gas, false)?;
+                budget.kick(&mut gas, &field)?;
+            }
+            Ok(())
+        })();
+        update.map_err(|e| format!("step {step}: {e}"))?;
+    }
+    let (core_mass, core_inward_speed) =
+        core_average(&gas, gas.primitives().iter().map(|q| q.velocity));
+    println!("time {}", gas.time());
+    println!("initial_core_mass {initial_core_mass}");
+    println!("core_mass {core_mass}");
+    println!("core_inward_speed {core_inward_speed}");
+    budget.print();
+    Ok(())
+}
+
+fn main() -> Result<()> {
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    match args.as_slice() {
+        [arg] if arg == "--registration" => print_parameters(),
+        [arg] if arg == "gravity" || arg == "control" => {
+            println!("case {arg}");
+            print_parameters();
+            run_case(arg == "gravity")?;
+        }
+        _ => return Err("usage: gas-blob {gravity|control|--registration}".into()),
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    #[ignore = "execute the new gas-kick regression on REANA"]
+    fn gas_kick_is_atomic_and_preserves_thermal_state() -> Result<()> {
+        let mut gas = gas()?;
+        let before: Vec<_> = gas.cells().iter().map(|c| c.conserved).collect();
+        let old_dt = gas.timestep_limit();
+        let mut acceleration = vec![[1., -0.5, 0.]; before.len()];
+        let valid = acceleration[0];
+        acceleration.last_mut().unwrap()[0] = f64::NAN;
+        assert!(gas.kick_fixed_unmagnetized_gas(&acceleration, DT).is_err());
+        assert!(
+            gas.cells()
+                .iter()
+                .map(|c| c.conserved)
+                .eq(before.iter().copied())
+        );
+        assert_eq!(gas.timestep_limit(), old_dt);
+        assert_eq!(gas.time(), 0.);
+
+        acceleration.last_mut().unwrap()[0] = valid[0];
+        let mut budget = Budget::new(&gas);
+        budget.kick(&mut gas, &acceleration)?;
+        assert_eq!(gas.time(), 0.);
+        assert!(budget.kick_error < 1e-14);
+        for q in gas.primitives() {
+            assert!((q.pressure - PRESSURE).abs() < 1e-14);
+            assert_eq!(q.magnetic, [0.; 3]);
+            assert!((q.velocity[0] - DT / 2.).abs() < 1e-14);
+            assert!((q.velocity[1] + DT / 4.).abs() < 1e-14);
+            assert_eq!(q.velocity[2], 0.);
+        }
+        gas.step(DT)?;
+        assert_eq!(gas.time(), DT);
+        Ok(())
+    }
+}

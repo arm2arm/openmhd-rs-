@@ -1,0 +1,31 @@
+{
+  "case": "kick",
+  "source_revision": "64dd1b01c77c4847e86b03dbb3e61e0b944b77e0",
+  "build_sha256": "171852197887f6dc9e14e9b42586b2633635fb6e478994efa3c961b6ffa73995",
+  "registration_sha256": "b751c518127785795bf58b4dbfb7f627b2993629bb907f44eee3e92d8087e658",
+  "binary_sha256": "69820ea0e4c5aafcf2ef5cf5076f298eb5c68dee04759e978f801553bd7014ef",
+  "gzip_sha256": "1e6056281d32c0ccb5bffbcb87a495b27d7f05f2aa41aa3ec3ba68f952d0c11c",
+  "arguments": [
+    "--ignored",
+    "--exact",
+    "tests::gas_kick_is_atomic_and_preserves_thermal_state"
+  ],
+  "parts": [
+    "program.part000",
+    "program.part001"
+  ],
+  "command": [
+    "./program",
+    "--ignored",
+    "--exact",
+    "tests::gas_kick_is_atomic_and_preserves_thermal_state"
+  ],
+  "returncode": 0,
+  "started_utc": "2026-12-11T19:10:37.662530+00:00",
+  "ended_utc": "2026-12-11T19:10:37.927630+00:00",
+  "platform": "Linux-5.14.0-687.61.1.el9_8.x86_64-x86_64-with-glibc2.35",
+  "stdout_sha256": "ae1003f39ce00f97a90633d68ab9b2d8865c62b42f95469ef5515998ae3ae26d",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "cpu.max": "max 100000",
+  "memory.max": "2147483648"
+}

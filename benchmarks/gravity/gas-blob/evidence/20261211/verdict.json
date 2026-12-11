@@ -1,0 +1,114 @@
+{
+  "id": "gas-blob-periodic-fixed-v1",
+  "pass": true,
+  "checks": {
+    "uniform_acceleration": {
+      "value": 0.0,
+      "relation": "<=",
+      "limit": 1e-12,
+      "pass": true
+    },
+    "initial_core_inward_acceleration": {
+      "value": 0.41618944628450266,
+      "relation": ">=",
+      "limit": 0.15,
+      "pass": true
+    },
+    "gravity.min_density": {
+      "value": 0.9930372117768872,
+      "relation": ">=",
+      "limit": 5e-324,
+      "pass": true
+    },
+    "gravity.min_pressure": {
+      "value": 0.0988431755147173,
+      "relation": ">=",
+      "limit": 5e-324,
+      "pass": true
+    },
+    "gravity.relative_mass_error": {
+      "value": 2.9124881950679198e-15,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "gravity.relative_momentum_error": {
+      "value": 9.449369146294327e-18,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "gravity.relative_energy_work_error": {
+      "value": 6.2811445859326846e-15,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "gravity.relative_kick_work_error": {
+      "value": 6.511039970874717e-17,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "control.min_density": {
+      "value": 1.0,
+      "relation": ">=",
+      "limit": 5e-324,
+      "pass": true
+    },
+    "control.min_pressure": {
+      "value": 0.1,
+      "relation": ">=",
+      "limit": 5e-324,
+      "pass": true
+    },
+    "control.relative_mass_error": {
+      "value": 0.0,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "control.relative_momentum_error": {
+      "value": 0.0,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "control.relative_energy_work_error": {
+      "value": 0.0,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "control.relative_kick_work_error": {
+      "value": 0.0,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "control_core_mass_relative_change": {
+      "value": 0.0,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "control_core_radial_speed_abs": {
+      "value": 0.0,
+      "relation": "<=",
+      "limit": 1e-10,
+      "pass": true
+    },
+    "core_mass_relative_gain_over_control": {
+      "value": 0.06443298456637625,
+      "relation": ">=",
+      "limit": 0.01,
+      "pass": true
+    },
+    "core_inward_speed_gain_over_control": {
+      "value": 0.052762592793093525,
+      "relation": ">=",
+      "limit": 0.02,
+      "pass": true
+    }
+  }
+}

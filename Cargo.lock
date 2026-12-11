@@ -63,6 +63,8 @@ dependencies = [
  "libm",
  "mhd-core",
  "mhd-parallel",
+ "mhd-vector-pot",
+ "moving-mesh",
  "rayon",
  "rustfft",
 ]

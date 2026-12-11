@@ -219,6 +219,8 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - [ ] A transfer and mean-field consistency during topology changes.
 - [ ] Hierarchical local timesteps and deferred flux accounting ([issue #14](https://github.com/arm2arm/openmhd-rs-/issues/14)). The MHD per-cell time steps have a prerequisite, set by the owner on 9 December 2026: pressure robustness in kinetic-dominated cells comes first, either a positivity-preserving limiter or a dual-energy/entropy update (to be chosen). The reason is the C03 rigid vortex, which lost positivity through numerical internal-energy loss in such a cell. The gravity time bins (C1 branch) do not depend on it and may proceed. [M2 close record](../tests/reference/m2_close/not-passed-20261209/m2-close.json)
 - [ ] Optional self-gravity only after core MHD validation.
+  The [fixed periodic gas-blob prototype](../benchmarks/gravity/gas-blob/README.md)
+  registers the first unmagnetized gas-coupling check.
 - [ ] MRI and magnetic collapse cases with necessary boundary physics.
 
 **Gate:** adaptive and global-step comparisons show controlled error and budget consistency.
