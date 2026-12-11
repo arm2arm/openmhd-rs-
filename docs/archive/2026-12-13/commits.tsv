@@ -16,3 +16,4 @@ Order	UTC date	Series	Local label	Change
 15	2026-12-11	vortex	6831070e	Use the existing streaming archive digest for the vortex review
 16	2026-12-11	vortex	bf1c0510	Retrieve, authenticate and reduce completed Newton controls
 17	2026-12-11	vortex	fbc37cb9	Match the archived topological checkpoint envelope exactly
+18	2026-12-11	vortex	14e763be	Preserve valid stage measurements if a control stops early

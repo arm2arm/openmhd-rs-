@@ -12,7 +12,7 @@ from review_athena_refinement import spectrum
 from review_c03_accuracy import spectrum_l1
 from review_c03_fields import ct_endpoint, difference, restrict
 from review_initial import number, require
-from stitch_segments import PhysicalReview, read_segment, receipt
+from stitch_segments import PhysicalReview, read_segment, read_stage, receipt
 from voronoi_cartesian_remap import CHANNELS
 
 HOME = Path(__file__).resolve().parent
@@ -139,7 +139,32 @@ def stage_review(trace, stderr, initial, frozen):
                     end=1., cap_count=6144, audit=False, profile='projected-initial-v1', targets='-')
         stream.seek(0)
         physical = PhysicalReview(initial, case)
-        marker = receipt(stderr.read_bytes())
+        errors = stderr.read_bytes()
+        if not errors.startswith(b'C03_CHECKPOINT '):
+            stream.readline()
+            model = stream.readline().split()
+            require(len(model) == 16 and model[0] == b'EVOLUTION', 'partial trace evolution model')
+            stop, cap, *fields = map(number, model[1:])
+            require(stop == 1. and cap == 1 / 6144, 'partial trace preserves the frozen clock')
+            physical.header(fields)
+            time = 0.
+            step = 0
+            while True:
+                predictor = stream.readline()
+                if not predictor.startswith(b'STAGE '):
+                    break
+                corrector = stream.readline()
+                if not corrector.startswith(b'STAGE '):
+                    break
+                left = read_stage(lambda: predictor, case, step + 1, b'predictor', time, cap, physical)
+                right = read_stage(lambda: corrector, case, step + 1, b'corrector', time, cap, physical)
+                require(left == right, 'partial trace preserves both Heun stage clocks')
+                step += 1
+                time = right[1]
+            result = physical.result(step, partial=True)
+            return dict(result, passed=False, time=time, error=errors.decode(errors='replace').strip()
+                        or 'unsealed native endpoint')
+        marker = receipt(errors)
         time = read_segment(stream.readline, case, marker, 0., physical)
         require(not stream.read(1), 'no extra native trace data')
         result = physical.result(marker['last'], not marker['finished'])
