@@ -135,7 +135,7 @@ def residual_metrics(candidate, ct64, ct128, masks, field_names):
 def stage_review(trace, stderr, initial, frozen):
     with trace.open('rb') as stream:
         header = stream.readline().split()
-        require(len(header) == 8, 'projected fixed evolution header')
+        require(len(header) == 7, 'projected fixed evolution header')
         case = dict(fixture=FIXTURE, n=SIZE, threads=int(header[3]), motion='fixed',
                     end=1., cap_count=6144, audit=False, profile='projected-initial-v1', targets='-')
         stream.seek(0)

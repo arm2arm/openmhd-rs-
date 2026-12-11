@@ -12,3 +12,4 @@ Order	UTC date	Series	Local label	Change
 11	2026-12-11	vortex	b8ddb1dd	Record matched vortex endpoints and checksummed evidence on Newton
 12	2026-12-11	vortex	df41a8da	Let the fixed vortex drivers reach the exact requested endpoint
 13	2026-12-11	vortex	d4716c93	Compare both vortex controls with all 13 original C03 criteria
+14	2026-12-11	vortex	71ba57f7	Decode face branches and the archived induction decision ledger
