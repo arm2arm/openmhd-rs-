@@ -30,6 +30,14 @@ auxiliary grid have no effect on that velocity. The constant gauge offset
 at a partial event can be reconstructed from its synchronized parent and
 integer tick.
 
+For each conservative component, the sum of the committed cell integrals
+plus the sum of their pending registers is invariant under a face post
+and a cell commit, up to floating-point summation. A face post contributes
+the same computed exchange with opposite signs. A cell commit moves its
+pending amount into the committed integral. With dual energy, the energy
+budget subtracts accepted thermal resets, and the entropy budget subtracts
+accepted resynchronizations from the advected entropy inventory.
+
 ## Reproduce the checks
 
 - The [switch-off evidence](evidence/switch-off.json) compares the pinned
@@ -51,3 +59,15 @@ integer tick.
 - `review_scale.py` uses the pinned archived global traces and CT128
   endpoint for the 64³ vortex qualification. Enable the
   `moving-mesh/large-geometry-budget` Cargo feature for a 64³ build.
+
+## Supplemental restart clock
+
+The registered rigid-rest vortex at cap count 16 reached its short endpoint
+with a single occupied bin throughout. Its restart attempt therefore had
+no eligible cut. Keep that result and its physical comparator. A separate
+restart-only probe uses the same fixture, resolution, end time, dual-energy
+parameters and identity criteria. It tries cap counts 64, 56, 48, 42, 36,
+32, 28 and 24, in that order. Each trial is limited to 16 events. Use the
+first clock with a nonzero deferred register for the uninterrupted run and
+the two resumes. The probe leaves the frozen physical accuracy matrix in
+place.

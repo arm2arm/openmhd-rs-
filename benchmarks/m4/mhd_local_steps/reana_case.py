@@ -28,9 +28,23 @@ def run(binary, command, base, label, threads):
 
 
 def restart(binary, case, raw):
-    command = case["argv"]
+    command = list(case["argv"])
+    resume = list(case["resume"])
+    records = {}
+    if "probe_caps" in case:
+        for cap in case["probe_caps"]:
+            label = f"probe-{cap}"
+            command[-1] = str(cap)
+            records[label] = run(binary, [*command, "16", label + ".chk"], raw, label, 1)
+            with (raw / (label + ".stdout")).open("rb") as stream:
+                pending = any(int(row.split()[16]) > 0 for row in stream if row.startswith(b"LOCAL_EVENT "))
+            if pending and records[label]["status"] == 0:
+                resume[-1] = str(cap)
+                break
+        else:
+            return dict(runs=records, cut=None, passed=False)
     maximum = "10000000"
-    records = {"full": run(binary, [*command, maximum, "full.chk"], raw, "full", 1)}
+    records["full"] = run(binary, [*command, maximum, "full.chk"], raw, "full", 1)
     with (raw / "full.stdout").open("rb") as stream:
         cut = next((int(row.split()[1]) for row in stream
                     if row.startswith(b"LOCAL_EVENT ") and int(row.split()[16]) > 0), None)
@@ -40,7 +54,7 @@ def restart(binary, case, raw):
     identity = {}
     for threads in (1, 4):
         label = f"resume-{threads}"
-        records[label] = run(binary, [*case["resume"], maximum, "partial.chk", label + ".chk"],
+        records[label] = run(binary, [*resume, maximum, "partial.chk", label + ".chk"],
                              raw, label, threads)
         if records["first"]["status"] == records[label]["status"] == 0:
             joined = (raw / "first.stdout").read_bytes() + (raw / (label + ".stdout")).read_bytes()
@@ -48,7 +62,7 @@ def restart(binary, case, raw):
                 trace=hashlib.sha256(joined).hexdigest() == records["full"]["stdout"],
                 checkpoint=sha(raw / (label + ".chk")) == sha(raw / "full.chk"),
             )
-    return dict(runs=records, cut=cut, identity=identity,
+    return dict(runs=records, cut=cut, identity=identity, selected_cap_count=int(command[-1]),
                 passed=len(identity) == 2 and all(all(i.values()) for i in identity.values()))
 
 

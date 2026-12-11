@@ -106,7 +106,7 @@ def prepare_case(dest, build, description, threads):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("build", "cases"))
+    parser.add_argument("mode", choices=("build", "cases", "restart-probe"))
     parser.add_argument("output", type=Path)
     parser.add_argument("--revision", default="HEAD")
     parser.add_argument("--build", type=Path)
@@ -114,6 +114,10 @@ def main():
     args = parser.parse_args()
     if args.mode == "build":
         prepare_build(args.output.resolve(), args.revision)
+    elif args.mode == "restart-probe":
+        case = next(c for c in short_cases() if c["name"] == "restart-mixed-vortex-16-rigid-rest")
+        case.update(name="restart-rigid-vortex-clock-probe", probe_caps=[64, 56, 48, 42, 36, 32, 28, 24])
+        prepare_case(args.output, args.build, case, args.threads)
     else:
         for case in short_cases():
             prepare_case(args.output / case["name"], args.build, case, args.threads)

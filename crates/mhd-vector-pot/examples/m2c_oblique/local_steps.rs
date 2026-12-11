@@ -60,9 +60,23 @@ pub(super) fn run(
                 sum
             });
             while sim.time() < end {
-                let dt = cap.min(sim.timestep_limit()).min(end - sim.time());
-                let (report, predictor) =
-                    sim.step_with_certified_predictor(dt, PATH_IMAGE_BUDGET)?;
+                let mut dt = cap.min(sim.timestep_limit()).min(end - sim.time());
+                let mut rejected = 0;
+                let (report, predictor) = loop {
+                    match sim.step_with_certified_predictor(dt, PATH_IMAGE_BUDGET) {
+                        Err(error)
+                            if rejected < 16
+                                && matches!(
+                                    error.to_string().as_str(),
+                                    "predictor CFL exceeded" | "corrector CFL exceeded"
+                                ) =>
+                        {
+                            dt *= 0.5;
+                            rejected += 1;
+                        }
+                        result => break result?,
+                    }
+                };
                 step += 1;
                 for (stage, state) in [
                     (&report.predictor, predictor.cells.as_slice()),

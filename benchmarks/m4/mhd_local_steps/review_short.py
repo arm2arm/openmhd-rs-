@@ -203,7 +203,7 @@ def review(directory):
                         if hashlib.file_digest(stream, "sha256").hexdigest() != run["stdout"]:
                             raise ValueError(f"unexpected trace contents for {name}/{label}")
                 reduced, science[name] = summarize(case, archive)
-        except (ValueError, KeyError) as error:
+        except (ValueError, KeyError, OSError) as error:
             records[name] = dict(record, passed=False, reduction_error=str(error))
             continue
         records[name] = dict(record, reduced=reduced, passed=reduced["passed"])
