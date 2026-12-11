@@ -1,0 +1,337 @@
+{
+  "id": "gas-blob-moving-100-periodic-v1",
+  "passed": false,
+  "cases": {
+    "gravity": {
+      "steps": 36,
+      "metrics": {
+        "unmagnetized_hlld": 1,
+        "initial_core_inward_acceleration": 0.7201530715363806,
+        "min_density": 9.999900406896514e-05,
+        "min_pressure": 8.23202056675218e-06,
+        "relative_mass_error": 1.956148633834458e-15,
+        "relative_momentum_error": 2.0092975918745072e-16,
+        "relative_energy_work_error": 2.3679839694338905e-15,
+        "relative_kick_work_error": 7.451708706384912e-17,
+        "relative_volume_closure": 2.220446049250313e-16,
+        "relative_gcl_error": 6.347021125333669e-15,
+        "energy_work": 0.03939856320070694,
+        "faces_hlld": 21600,
+        "faces_hll_fallback": 0,
+        "faces_upwind": 0
+      },
+      "core_count": 10,
+      "initial": {
+        "core_mean_volume": 0.144580078125,
+        "core_mean_density": 0.5329985166942978,
+        "core_inward_speed": -0.0,
+        "core_width_min_pc": [
+          0.037500000000000006,
+          0.037500000000000006,
+          0.0734375
+        ],
+        "core_width_max_pc": [
+          0.05625,
+          0.05625,
+          0.0734375
+        ],
+        "core_temperature_k": [
+          1000.0,
+          1000.0000000000002
+        ],
+        "all_temperature_k": [
+          999.9999999999999,
+          1000.0000000000003
+        ]
+      },
+      "final": {
+        "core_mean_volume": 0.13177397092705959,
+        "core_mean_density": 0.4941368711322976,
+        "core_inward_speed": 0.21707886072510169,
+        "core_width_min_pc": [
+          0.03330119251323032,
+          0.03330119251323032,
+          0.07417727746280944
+        ],
+        "core_width_max_pc": [
+          0.0583567562230122,
+          0.0583567562230122,
+          0.07417727746280948
+        ],
+        "core_temperature_k": [
+          1089.7949037791248,
+          1114.6467187433884
+        ],
+        "all_temperature_k": [
+          877.2826314637621,
+          1137.2480146890389
+        ]
+      }
+    },
+    "control": {
+      "steps": 36,
+      "metrics": {
+        "unmagnetized_hlld": 1,
+        "initial_core_inward_acceleration": 0.0,
+        "min_density": 0.0001,
+        "min_pressure": 8.232135336389626e-06,
+        "relative_mass_error": 2.1734984820382866e-15,
+        "relative_momentum_error": 5.190603843905144e-17,
+        "relative_energy_work_error": 1.7161695666977323e-15,
+        "relative_kick_work_error": 0.0,
+        "relative_volume_closure": 2.220446049250313e-16,
+        "relative_gcl_error": 6.318283127808415e-15,
+        "energy_work": 0.0,
+        "faces_hlld": 21600,
+        "faces_hll_fallback": 0,
+        "faces_upwind": 0
+      },
+      "core_count": 10,
+      "initial": {
+        "core_mean_volume": 0.144580078125,
+        "core_mean_density": 0.5329985166942978,
+        "core_inward_speed": -0.0,
+        "core_width_min_pc": [
+          0.037500000000000006,
+          0.037500000000000006,
+          0.0734375
+        ],
+        "core_width_max_pc": [
+          0.05625,
+          0.05625,
+          0.0734375
+        ],
+        "core_temperature_k": [
+          1000.0,
+          1000.0000000000002
+        ],
+        "all_temperature_k": [
+          999.9999999999999,
+          1000.0000000000003
+        ]
+      },
+      "final": {
+        "core_mean_volume": 0.17894551967467492,
+        "core_mean_density": 0.32470563811400166,
+        "core_inward_speed": -0.08812261372711715,
+        "core_width_min_pc": [
+          0.04035562745729107,
+          0.04035562745729107,
+          0.07856734013020804
+        ],
+        "core_width_max_pc": [
+          0.06045909010470071,
+          0.06045909010470071,
+          0.07856734013020808
+        ],
+        "core_temperature_k": [
+          876.5729454358204,
+          925.6654070852471
+        ],
+        "all_temperature_k": [
+          810.778117976837,
+          1049.2334251057878
+        ]
+      }
+    }
+  },
+  "end_code_time": 0.5553603672697958,
+  "end_kyr": 8.280076530374567,
+  "isothermal_sound_speed_km_s": 1.881669569906911,
+  "velocity_unit_km_s": 6.5582370567972,
+  "uniform_sphere_virial": 0.41160676681948116,
+  "gates": {
+    "identical_initial_snapshots": {
+      "actual": true,
+      "relation": "==",
+      "limit": true,
+      "passed": true
+    },
+    "gravity/persistent_cell_count": {
+      "actual": true,
+      "relation": "==",
+      "limit": true,
+      "passed": true
+    },
+    "gravity/snapshots_box_volume": {
+      "actual": 2.220446049250313e-16,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "gravity/start_at_rest": {
+      "actual": true,
+      "relation": "==",
+      "limit": true,
+      "passed": true
+    },
+    "gravity/initial_temperature_error_k": {
+      "actual": 3.410605131648481e-13,
+      "relation": "<=",
+      "limit": 1e-09,
+      "passed": true
+    },
+    "gravity/initial_cloud_mass_error": {
+      "actual": 5.551115123125783e-16,
+      "relation": "<=",
+      "limit": 1e-12,
+      "passed": true
+    },
+    "gravity/initial_core_inward_acceleration": {
+      "actual": 0.7201530715363806,
+      "relation": ">=",
+      "limit": 0.1,
+      "passed": true
+    },
+    "gravity/relative_volume_closure": {
+      "actual": 2.220446049250313e-16,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "gravity/relative_gcl_error": {
+      "actual": 6.347021125333669e-15,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "gravity/relative_mass_error": {
+      "actual": 1.956148633834458e-15,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "gravity/relative_momentum_error": {
+      "actual": 2.0092975918745072e-16,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "gravity/relative_energy_work_error": {
+      "actual": 2.3679839694338905e-15,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "gravity/relative_kick_work_error": {
+      "actual": 7.451708706384912e-17,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "gravity/positive_accepted_and_predictor_gas": {
+      "actual": true,
+      "relation": "==",
+      "limit": true,
+      "passed": true
+    },
+    "control/persistent_cell_count": {
+      "actual": true,
+      "relation": "==",
+      "limit": true,
+      "passed": true
+    },
+    "control/snapshots_box_volume": {
+      "actual": 2.220446049250313e-16,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "control/start_at_rest": {
+      "actual": true,
+      "relation": "==",
+      "limit": true,
+      "passed": true
+    },
+    "control/initial_temperature_error_k": {
+      "actual": 3.410605131648481e-13,
+      "relation": "<=",
+      "limit": 1e-09,
+      "passed": true
+    },
+    "control/initial_cloud_mass_error": {
+      "actual": 5.551115123125783e-16,
+      "relation": "<=",
+      "limit": 1e-12,
+      "passed": true
+    },
+    "control/relative_volume_closure": {
+      "actual": 2.220446049250313e-16,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "control/relative_gcl_error": {
+      "actual": 6.318283127808415e-15,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "control/relative_mass_error": {
+      "actual": 2.1734984820382866e-15,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "control/relative_momentum_error": {
+      "actual": 5.190603843905144e-17,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "control/relative_energy_work_error": {
+      "actual": 1.7161695666977323e-15,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "control/relative_kick_work_error": {
+      "actual": 0.0,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "control/positive_accepted_and_predictor_gas": {
+      "actual": true,
+      "relation": "==",
+      "limit": true,
+      "passed": true
+    },
+    "core_inward_speed": {
+      "actual": 0.21707886072510169,
+      "relation": ">=",
+      "limit": 0.01,
+      "passed": true
+    },
+    "core_inward_speed_gain_over_control": {
+      "actual": 0.30520147445221885,
+      "relation": ">=",
+      "limit": 0.02,
+      "passed": true
+    },
+    "core_density_gain_from_initial": {
+      "actual": -0.07291135780831703,
+      "relation": ">=",
+      "limit": 0.005,
+      "passed": false
+    },
+    "core_density_gain_over_control": {
+      "actual": 0.5217994796838419,
+      "relation": ">=",
+      "limit": 0.01,
+      "passed": true
+    },
+    "core_volume_reduction_from_initial": {
+      "actual": 0.08857449355414382,
+      "relation": ">=",
+      "limit": 0.005,
+      "passed": true
+    },
+    "core_volume_reduction_vs_control": {
+      "actual": 0.26360843698894376,
+      "relation": ">=",
+      "limit": 0.01,
+      "passed": true
+    }
+  }
+}
