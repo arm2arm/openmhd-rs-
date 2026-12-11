@@ -1,0 +1,321 @@
+{
+  "archive_sha256": "aed01bc7fdec6e62d6cb0a1412c1caecf17c4041095d9eee60f3b52f7e8c7bbe",
+  "source": "85c823130ecc8daad0e248d2fa95e5228c6ebcf6",
+  "binary": "298ba073414f17fe7bafc1208020f95b9801b1c31fa1ee4e65ab0c4c70d235d4",
+  "matched": 22,
+  "controls": 6,
+  "checks": {
+    "jitter_changed_cell_epochs": 47,
+    "jitter_cell_epochs": 54
+  },
+  "cases": {
+    "jitter-mesh-serial": {
+      "workflow": "omh-ph-85c82313-jitter-mesh-serial.1",
+      "uuid": "e5696333-e307-4413-8802-b4e92e2ea9b3",
+      "work": [
+        1
+      ],
+      "halo_bytes": [
+        0
+      ]
+    },
+    "jitter-mesh-morton": {
+      "workflow": "omh-ph-85c82313-jitter-mesh-morton.1",
+      "uuid": "5a3a9438-0f70-4346-b5cd-5b1ba23b4029",
+      "work": [
+        17,
+        12,
+        13,
+        13
+      ],
+      "halo_bytes": [
+        87374,
+        96772,
+        94883,
+        97123
+      ]
+    },
+    "jitter-mesh-peano-hilbert": {
+      "workflow": "omh-ph-85c82313-jitter-mesh-peano-hilbert.1",
+      "uuid": "90764e67-43b5-47d5-8986-e8a52c38ed21",
+      "work": [
+        14,
+        14,
+        13,
+        14
+      ],
+      "halo_bytes": [
+        91121,
+        96034,
+        94883,
+        94114
+      ]
+    },
+    "periodic-self-serial": {
+      "workflow": "omh-ph-85c82313-periodic-self-serial.1",
+      "uuid": "a564a8ff-2c87-4a01-84eb-0330a1e63c0a",
+      "work": [
+        1
+      ],
+      "halo_bytes": [
+        0
+      ]
+    },
+    "periodic-self-morton": {
+      "workflow": "omh-ph-85c82313-periodic-self-morton.1",
+      "uuid": "348d850c-4bfe-45da-b0d6-de0e512781c8",
+      "work": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "halo_bytes": [
+        1610,
+        1732,
+        194,
+        1732
+      ]
+    },
+    "periodic-self-peano-hilbert": {
+      "workflow": "omh-ph-85c82313-periodic-self-peano-hilbert.1",
+      "uuid": "81dc5f17-a392-4141-93eb-9388fada38be",
+      "work": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "halo_bytes": [
+        1610,
+        1732,
+        194,
+        1732
+      ]
+    },
+    "swept-flip-serial": {
+      "workflow": "omh-ph-85c82313-swept-flip-serial.1",
+      "uuid": "89312877-a9c9-4af3-b40c-5a16b1eed611",
+      "work": [
+        1
+      ],
+      "halo_bytes": [
+        0
+      ]
+    },
+    "swept-flip-morton": {
+      "workflow": "omh-ph-85c82313-swept-flip-morton.1",
+      "uuid": "d07f320f-b86b-4164-a4c3-04bf95ed1d24",
+      "work": [
+        76,
+        124,
+        236,
+        75
+      ],
+      "halo_bytes": [
+        20755,
+        18291,
+        15337,
+        20176
+      ]
+    },
+    "swept-flip-peano-hilbert": {
+      "workflow": "omh-ph-85c82313-swept-flip-peano-hilbert.1",
+      "uuid": "b3b4c08b-b07a-45c0-a3fa-7ca42871d92b",
+      "work": [
+        97,
+        75,
+        216,
+        123
+      ],
+      "halo_bytes": [
+        20390,
+        20360,
+        14701,
+        19172
+      ]
+    },
+    "curl-flux3-serial": {
+      "workflow": "omh-ph-85c82313-curl-flux3-serial.1",
+      "uuid": "1d1b4dd5-9b2f-4386-8a19-f2f525f6c829",
+      "work": [
+        2
+      ],
+      "halo_bytes": [
+        0
+      ]
+    },
+    "curl-flux3-morton": {
+      "workflow": "omh-ph-85c82313-curl-flux3-morton.1",
+      "uuid": "e73f583d-ed16-4a19-9943-b3c52c912a1e",
+      "work": [
+        673,
+        527,
+        452,
+        335
+      ],
+      "halo_bytes": [
+        862430,
+        973949,
+        1021286,
+        1099941
+      ]
+    },
+    "curl-flux3-peano-hilbert": {
+      "workflow": "omh-ph-85c82313-curl-flux3-peano-hilbert.1",
+      "uuid": "183fd4e2-4741-4e21-a71e-478f704d3b26",
+      "work": [
+        607,
+        452,
+        410,
+        518
+      ],
+      "halo_bytes": [
+        908348,
+        1024830,
+        1052868,
+        981664
+      ]
+    },
+    "alfven-serial": {
+      "workflow": "omh-ph-85c82313-alfven-serial.1",
+      "uuid": "ef8bbc2e-149e-405b-b722-4d111984acb6",
+      "work": [
+        0
+      ],
+      "halo_bytes": [
+        0
+      ]
+    },
+    "alfven-morton": {
+      "workflow": "omh-ph-85c82313-alfven-morton.1",
+      "uuid": "ddcb8012-3e46-4081-b37c-345a44474d72",
+      "work": [
+        2112,
+        2032,
+        2032,
+        1952
+      ],
+      "halo_bytes": [
+        422888,
+        438408,
+        438408,
+        453928
+      ]
+    },
+    "alfven-peano-hilbert": {
+      "workflow": "omh-ph-85c82313-alfven-peano-hilbert.1",
+      "uuid": "fda89011-9d81-44d0-99d5-88f6851dd72d",
+      "work": [
+        2112,
+        2032,
+        1952,
+        2032
+      ],
+      "halo_bytes": [
+        422888,
+        438408,
+        453928,
+        438408
+      ]
+    },
+    "kdk-serial": {
+      "workflow": "omh-ph-85c82313-kdk-serial.1",
+      "uuid": "23a25410-a64e-4809-a887-b17a166fd83f",
+      "work": [
+        1
+      ],
+      "halo_bytes": [
+        0
+      ]
+    },
+    "kdk-morton": {
+      "workflow": "omh-ph-85c82313-kdk-morton.1",
+      "uuid": "57829399-1dff-4d38-92f8-380721c7237a",
+      "work": [
+        138925,
+        138091,
+        139689,
+        138176
+      ],
+      "halo_bytes": [
+        27038796,
+        27107568,
+        27003698,
+        27102043
+      ]
+    },
+    "kdk-peano-hilbert": {
+      "workflow": "omh-ph-85c82313-kdk-peano-hilbert.1",
+      "uuid": "6a92c230-4dd9-4c9e-930d-f5b44cd48be5",
+      "work": [
+        139996,
+        138533,
+        137700,
+        138652
+      ],
+      "halo_bytes": [
+        26969181,
+        27078838,
+        27132983,
+        27071103
+      ]
+    },
+    "jitter-mesh-reverse": {
+      "workflow": "omh-ph-85c82313-jitter-mesh-reverse.1",
+      "uuid": "fbdbff3c-c632-44e2-89b2-740826c379a2",
+      "work": [
+        14,
+        14,
+        13,
+        14
+      ],
+      "halo_bytes": [
+        91121,
+        96034,
+        94883,
+        94114
+      ]
+    },
+    "curl-flux3-full": {
+      "workflow": "omh-ph-85c82313-curl-flux3-full.1",
+      "uuid": "d5c4bfdf-4be5-48df-b90b-19381d187bc3",
+      "work": [
+        607,
+        452,
+        410,
+        518
+      ],
+      "halo_bytes": [
+        929444,
+        1051430,
+        1080452,
+        1005120
+      ]
+    },
+    "alfven-hybrid": {
+      "workflow": "omh-ph-85c82313-alfven-hybrid.1",
+      "uuid": "c20f701e-7633-474b-ae1b-1110a7241007",
+      "work": [
+        4144,
+        3984
+      ],
+      "halo_bytes": [
+        275816,
+        306856
+      ]
+    },
+    "kdk-hybrid": {
+      "workflow": "omh-ph-85c82313-kdk-hybrid.1",
+      "uuid": "03fa14db-64df-4d13-88b6-d4f4a23091ca",
+      "work": [
+        278529,
+        276352
+      ],
+      "halo_bytes": [
+        17963432,
+        18119499
+      ]
+    }
+  }
+}
