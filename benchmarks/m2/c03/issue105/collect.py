@@ -14,7 +14,7 @@ import tarfile
 ROOT = Path(__file__).resolve().parent
 FILES = {'execution.txt', 'solver-started.txt', 'solver-exit.txt', 'evolution.stderr', 'trace.txt.gz',
          'native-trace.sha256', 'diagnostics.txt', 'resources.json', 'endpoint.ckpt', 'initial-match.txt',
-         'initial-words.sha256', 'outputs.sha256', 'finished.txt'}
+         'initial-words.sha256', 'verified-initial.sha256', 'outputs.sha256', 'finished.txt'}
 
 
 def newton(command, **kwargs):

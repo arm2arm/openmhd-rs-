@@ -64,6 +64,7 @@ check_old 1656 c03-i105-gas-plm gas-van-leer node-B
 # The held jobs and both exact old jobs have been independently identified above.
 archived-scancel 1655 1656
 printf '%s\n' "$(date -u +%FT%TZ)" > switch/old-cancel-requested.txt
-archived-scontrol release "$weight" "$gas"
+archived-scontrol release "$weight"
+archived-scontrol release "$gas"
 printf '%s\n' "$(date -u +%FT%TZ)" > switch/new-released.txt
 squeue -j "$weight,$gas" -o '%.12i,%.20j,%.8u,%.8T,%.6C,%.13R'

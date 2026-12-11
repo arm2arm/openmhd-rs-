@@ -31,6 +31,10 @@ trap 'rc=$?; printf "%s %s\n" "$rc" "$(date -u +%FT%TZ)" > finished.tmp; mv fini
         "$SLURM_JOB_ID" "$SLURMD_NODENAME" "$threads" "$SLURM_MEM_PER_NODE" "$variant" "$expected_binary"
     cat "$campaign/inputs.sha256" "$campaign/parity-inputs.sha256" "$campaign/replacement-inputs.sha256"
 } > execution.txt
+srun --exact --ntasks=1 --cpus-per-task="$threads" --cpu-bind=cores --kill-on-bad-exit=1 \
+    "$driver" --projected-initial-v1 initial periodic-orszag-tang-v1 64 "$threads" fixed > verified-initial.txt
+cmp <(tail -n +2 verified-initial.txt) <(tail -n +2 "$initial")
+sha256sum verified-initial.txt > verified-initial.sha256
 printf '%s\n' "$(date -u +%FT%TZ)" > solver-started.txt
 code=0
 srun --exact --ntasks=1 --cpus-per-task="$threads" --cpu-bind=cores --kill-on-bad-exit=1 \
@@ -51,7 +55,7 @@ if [[ -s trace.txt ]]; then
 fi
 # Retain partial trajectories and diagnostics if positivity or any other solver check stops the run.
 files=(execution.txt solver-started.txt solver-exit.txt evolution.stderr trace.txt.gz native-trace.sha256)
-for file in diagnostics.txt resources.json endpoint.ckpt initial-match.txt initial-words.sha256; do
+for file in diagnostics.txt resources.json endpoint.ckpt initial-match.txt initial-words.sha256 verified-initial.sha256; do
     [[ ! -f "$file" ]] || files+=("$file")
 done
 sha256sum "${files[@]}" > outputs.sha256

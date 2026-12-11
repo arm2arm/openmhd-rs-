@@ -27,3 +27,4 @@ Order	UTC date	Series	Local label	Change
 26	2026-12-11	vortex	fe31a790	Prepare the owner-authorized parity-gated replacement without touching live runs
 27	2026-12-11	vortex	7080482e	Limit the authorized Slurm cancellation to two explicit job IDs
 28	2026-12-11	vortex	151b8084	Document the stationary cache, canonical accumulation and parity scope
+29	2026-12-11	vortex	4931e292	Verify cycle-zero fields before either optimized evolution starts
