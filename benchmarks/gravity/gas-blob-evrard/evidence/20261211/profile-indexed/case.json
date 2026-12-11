@@ -1,0 +1,16 @@
+{
+  "case": "profile-indexed",
+  "parts": [
+    "program.part000",
+    "program.part001"
+  ],
+  "source_revision": "ed9ba824281be11f068405fc7640e0abe211fe6a",
+  "registration_sha256": "c334fe313c0c11312cf99916e8f91bdd8fdb806124ace1efbcf30c7f91fbb65c",
+  "build_sha256": "af52999db1c97fb479217bab6d0444baef0f53f649c8165aac76fb1987d117cf",
+  "binary_sha256": "722a1c12ba0cc12fb1804da883be6b678437c9ad75f41ecce671c97bfd9a5d70",
+  "gzip_sha256": "1a5ec99cd8f50e1a986fb87bd21b65ec8f2fb6b886bdcba9d87aaf748921e89c",
+  "timeout_seconds": 600,
+  "threads": 16,
+  "resource_profile_sha256": "b1635967394a778427ad7dafbcf294e58594a088091fc732f853a56a6fde87de",
+  "event_profile_sha256": "f1e11b43cce5354516a80215c8d41aea1bd5e3839a09668f70eebb400af4c88f"
+}

@@ -64,10 +64,14 @@ def main():
     old, new = map(phases, (baseline, indexed))
     kinetics = before / "stderr.txt", after / "stderr.txt"
     macro_times = []
+    plan_times = []
     for path in kinetics:
-        lines = [line.split() for line in path.read_text().splitlines()
+        stderr = path.read_text().splitlines()
+        lines = [line.split() for line in stderr
                  if line.startswith(("accepted macro 6 ", "accepted macro 7 "))]
         macro_times.append(float(lines[1][5])-float(lines[0][5]) if len(lines) == 2 else None)
+        planned = [float(line.split()[-2]) for line in stderr if line.startswith("event plan at ")]
+        plan_times.append(planned[0] if len(planned) == 1 else None)
     a, b = macro_times
     gates = dict(both_completed=baseline["completed"] and indexed["completed"],
                  same_binary=baseline["binary"] == indexed["binary"],
@@ -79,6 +83,8 @@ def main():
                  event_runtime_gain=a is not None and b is not None and b <= a*REG["max_event_time_ratio"])
     result = dict(gates=gates, passed=all(gates.values()), archive_sha256=sha(retained),
                   baseline_macro_seconds=a, indexed_macro_seconds=b,
+                  baseline_elapsed_seconds=baseline["elapsed"], indexed_elapsed_seconds=indexed["elapsed"],
+                  baseline_planning_seconds=plan_times[0], indexed_planning_seconds=plan_times[1],
                   baseline_phase_seconds=old, indexed_phase_seconds=new,
                   pilot_qualification="open")
     print(json.dumps(result, indent=2))
