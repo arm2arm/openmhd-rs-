@@ -1,44 +1,47 @@
-name: Serial reference checks
+name: Serial docs route replay
 
 on:
   push:
-    branches: [main]
-  pull_request:
-  workflow_dispatch:
-
-concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('serial-pr-{0}', github.event.pull_request.number) || format('serial-run-{0}', github.run_id) }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    branches: [arm2arm/ci-speedup-docs-probe]
 
 permissions:
   actions: read
   contents: read
 
 jobs:
-  check:
+  replay:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Fetch routing implementation
+        uses: actions/checkout@v4
         with:
-          fetch-depth: 2
           persist-credentials: false
       - run: python3 -m unittest discover -s .github/scripts
-      - name: Select serial check route
+      - name: Fetch the exact PR 101 merge result
+        uses: actions/checkout@v4
+        with:
+          ref: cdd8c0db09650df403d79948279a16c76bdd4e59
+          fetch-depth: 2
+          path: movie-pr
+          persist-credentials: false
+      - name: Select serial check route on PR 101
         id: route
+        working-directory: movie-pr
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 .github/scripts/serial_route.py
-      - name: Install pinned Rust toolchain
-        if: steps.route.outputs.docs_only != 'true'
-        run: rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy
-      - if: steps.route.outputs.docs_only != 'true'
-        run: cargo fmt --check
-      - if: steps.route.outputs.docs_only != 'true'
-        run: cargo clippy --all-targets --all-features -- -D warnings
-      - if: steps.route.outputs.docs_only != 'true'
-        run: cargo build --workspace --locked
-      - if: steps.route.outputs.docs_only != 'true'
-        run: cargo test --workspace --locked
+        run: |
+          export GITHUB_EVENT_NAME=pull_request
+          export GITHUB_SHA=cdd8c0db09650df403d79948279a16c76bdd4e59
+          export GITHUB_EVENT_PATH="$RUNNER_TEMP/movie-pr.json"
+          python3 -c 'import json; import sys; json.dump({"pull_request":{"base":{"ref":"main","sha":"41ccb33d112525fc4fbf2f8ab9bde483a565e024","repo":{"full_name":"arm2arm/openmhd-rs-"}},"head":{"sha":"c7b292ae9d3340f6e78c7c6ba86ce3ca14248f47"}}},sys.stdout)' > "$GITHUB_EVENT_PATH"
+          python3 ../.github/scripts/serial_route.py
+      - name: Verify the docs route was selected
+        env:
+          DOCS_ONLY: ${{ steps.route.outputs.docs_only }}
+        run: test "$DOCS_ONLY" = true
       - run: python3 scripts/check_m0_spec.py
+        working-directory: movie-pr
       - run: python3 scripts/check_reference_packet.py
+        working-directory: movie-pr
       - run: python3 benchmarks/m2/c03/check_freeze.py
+        working-directory: movie-pr
