@@ -41,7 +41,8 @@ def read_file(path):
                 magnetic_energy_absolute=dict(zip(ENERGY, energy[3:])),
             )
         elif tag == 'INDUCTION_REPLAY':
-            result['induction_replay'].append(dict(zip(INDUCTION, map(value, row), strict=True)))
+            assert len(row) == len(INDUCTION)
+            result['induction_replay'].append(dict(zip(INDUCTION, map(value, row))))
         elif tag == 'STEP_WALL':
             step, seconds = row
             result['wall_seconds'][step] = float(seconds)

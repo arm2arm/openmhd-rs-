@@ -2,12 +2,12 @@
 
 import argparse
 import gzip
-import hashlib
 import json
 from pathlib import Path
 
 import numpy as np
 
+from c03_run import sha256_file
 from review_athena_refinement import spectrum
 from review_c03_accuracy import spectrum_l1
 from review_c03_fields import ct_endpoint, difference, restrict
@@ -22,8 +22,7 @@ TARGET = 16
 
 
 def digest(path):
-    with path.open('rb') as stream:
-        return hashlib.file_digest(stream, 'sha256').hexdigest()
+    return sha256_file(path)[1]
 
 
 def fixed_grid(path):
