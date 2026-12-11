@@ -5,3 +5,4 @@ Order	UTC date	Series	Local label	Change
 04	2026-12-10	sweeps	01ff8abe	Pass cached sweep references directly to accepted stages
 05	2026-12-11	vortex	690fc68e	Freeze matched C03 vortex isolation controls for issue 105
 06	2026-12-11	vortex	b2b48d41	Pin original-source vortex selectors and observer patches
+07	2026-12-11	vortex	bab26f2e	Build the pinned vortex executable on Newton
