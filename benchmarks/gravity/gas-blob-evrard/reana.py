@@ -88,7 +88,7 @@ def prepare_case(dest, case):
         threads=REG["execution"]["compute_cpus"],
     ))
     common.workflow(dest, ["case.json", "evrard.py", *parts],
-        ["run.json", "stdout.txt", "stderr.txt"],
+        ["start.json", "run.json", "stdout.txt", "stderr.txt"],
         [common.step(case, "python3 evrard.py run",
                     REG["execution"]["compute_cpus"], REG["execution"]["compute_memory"])])
 
