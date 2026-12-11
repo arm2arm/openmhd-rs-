@@ -25,7 +25,7 @@ def prepare_build(dest, mode):
     freezer = common.freezer
     accepted = freezer.allowed
     root_files = {"Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "reana/remote.py"}
-    if mode in {"checks", "checks-optimized"}:
+    if mode == "checks":
         root_files.add("docs/galaxy/fixtures/geometry3_analytic_v1.json")
     prefixes = ("crates/", "apps/", str(HERE.relative_to(ROOT)) + "/")
     freezer.allowed = lambda p: accepted(p) and (
@@ -40,7 +40,6 @@ def prepare_build(dest, mode):
     metadata["upload_sha256"]["evrard.py"] = sha(dest / "evrard.py")
     outputs = {
         "checks": ["workspace-checks.json", "workspace-clippy.log", "workspace-tests.log"],
-        "checks-optimized": ["workspace-checks.json", "workspace-clippy.log", "workspace-tests.log"],
         "source-test": ["workspace-checks.json", "source-test.log"],
         "build": ["build.json", PROGRAM, *BUILD_LOGS],
         "profile-build": ["build.json", PROGRAM, *BUILD_LOGS],
@@ -124,7 +123,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("stem")
-    build_modes = {"build", "profile-build", "checks", "checks-optimized", "source-test"}
+    build_modes = {"build", "profile-build", "checks", "source-test"}
     cases = build_modes | {"pilot", "long", "profile-baseline", "profile-indexed"}
     parser.add_argument("case", choices=sorted(cases))
     parser.add_argument("--collect-only", action="store_true")
@@ -147,7 +146,7 @@ def main():
     workflow_name = name + ".1"
     # The common collector watches for 30 minutes at a time. A workspace
     # check has up to an hour for tests after preparation and Clippy.
-    windows = 3 if args.case in {"checks", "checks-optimized", "long"} else 1
+    windows = 3 if args.case in {"checks", "long"} else 1
     for window in range(windows):
         try:
             return 0 if common.collect(command, dest, workflow_name) else 1

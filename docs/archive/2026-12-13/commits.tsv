@@ -57,3 +57,4 @@ Order	UTC date	Series	Local label	Change
 56	2026-12-11	evrard	ed9ba824	Freeze a bounded replay of the Evrard event bottleneck
 57	2026-12-11	evrard	e0ac7ee3	Qualify indexed clipping on the recorded first Evrard event
 58	2026-12-11	evrard	d747a63c	Support full-duration REANA collection and an optimized debug test mode
+59	2026-12-11	evrard	141aa3f0	Record full workspace verification and reject the alternate test profile
