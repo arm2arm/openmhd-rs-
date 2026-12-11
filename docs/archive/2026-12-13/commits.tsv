@@ -52,3 +52,4 @@ Order	UTC date	Series	Local label	Change
 51	2026-12-11	evrard	0b1e3fb8	Enter the declared Rayon team explicitly before the collapse pilot
 52	2026-12-11	evrard	f7335394	Archive the measured unstructured Evrard initial geometry
 53	2026-12-11	evrard	de6796d4	Freeze a resource-only 16-thread Evrard runtime calibration
+54	2026-12-11	evrard	4b9900e7	Cover the guarded Evrard gravity source hook and pin the threaded build
