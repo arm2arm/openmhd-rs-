@@ -1,0 +1,191 @@
+# How close is OpenMHD-RS to the moving-mesh paper?
+
+Review of [main at 4b28fa13](https://github.com/arm2arm/openmhd-rs-/tree/4b28fa13ce6e40949d78d58c4911cbbcb298ae51)
+and [draft #100 at aaf0eafd](https://github.com/arm2arm/openmhd-rs-/pull/100), 11 December 2026 UTC.
+The comparison uses [Springel, Mayer & Pakmor, v1](https://arxiv.org/abs/2609.35989v1)
+and the [equation and stencil map](PAPER_IMPLEMENTATION_SPEC.md). The evidence below
+separates results on main, branch experiments and the changes in this review.
+
+**Keep the Rust solver. Make an accurate, conservative 3D solution the next milestone.**
+The project still evolves a vector potential on Voronoi cells and uses one moving-face
+Riemann flux for both gas neighbours. Several central numerical choices have changed
+since the paper specification. A reproducing executable must name its profile, and
+every comparison needs to say which profile ran. Neither the successful regular waves
+nor agreement between MPI ranks validates the shock solution.
+
+## Findings in priority order
+
+### 1. The pressure blend is the strongest lead on the vortex error
+
+[The M2 decision](../tests/reference/m2_close/not-passed-20261209/m2-close.json)
+records six missed gates. In [C03](../benchmarks/m2/c03/RESULTS.md), both 64³ blast
+frames and the fixed 64³ vortex missed all twelve field comparisons and the magnetic
+spectrum. The original rigid-rest vortex lost positive pressure at time 0.1774.
+The sphere order lower bounds were 0.642 and 0.679 against 1.8.
+These are different failure modes.
+
+In [the coupled stage](../crates/mhd-vector-pot/src/moving3/stage.rs), each cell
+takes the smallest adjacent pressure ratio, with ratios bounded above by one. The
+face weight is the cube of the smaller of its two cell ratios. Even a perfectly
+admissible HLLD fan can therefore acquire an HLL contribution from a pressure jump
+on a different face. This changes both gas and induction. The fallback in
+[the face solver](../crates/mhd-core/src/lib.rs) for an inadmissible HLLD state
+is a separate decision.
+
+A recent local experiment on branch `arm2arm/c03-vortex-ct128-gap` at
+`bce7329c` materially changes the recommendation for
+[#105](https://github.com/arm2arm/openmhd-rs-/issues/105). Its archived fixed,
+projected-initial, global-step vortex uses 64³ cells, a 1/6144 cap, time 1,
+and a common 16³ comparison grid against the pinned Athena++ CT128 endpoint.
+
+| Fixed case | CT128 checks passed | Magnetic vector L1 | Spectrum L1 |
+| --- | ---: | ---: | ---: |
+| Historical C03 | 0/13 | 0.067535 | 0.005064 |
+| Full HLLD weight, job 1662 | 13/13 | 0.034453 | 0.001363 |
+| Gas-only directional van Leer, job 1663 | 0/13 | 0.081145 | 0.007266 |
+| Frozen maximum | | 0.053875 | 0.003334 |
+
+The full-weight run kept the original signal-weighted face completion and HLL
+fallback. Initial jumps were unchanged, with 749,536 blended faces switching to
+HLLD. The minimum stage pressure was 0.000329. The largest stage budget residual
+was 8.98e−14. This is a strong single-fixture result. It cannot change the
+historical verdict or establish stability in the other frame. The experiment is
+outside the reviewed GitHub main and uses a separately patched executable.
+Its local evidence can be read with
+
+```sh
+git show bce7329c:benchmarks/m2/c03/issue105/pr97/verified-endpoints/README.md
+```
+
+The SHA-256 of the companion `summary.json` is
+`0842b300c071e5b4b87020a30438629efe325a5cda15ebbe2d8779d433d9d85c`.
+Preserve that series and review the patches before adoption. Keep the M1 profile
+and defaults intact. The next controlled comparison should carry full HLLD weight
+into a named, restart-identified 3D profile. First match the fixed control's
+initial jumps, branch counts and short prefix. Then check rigid-rest positivity
+through the old failure, both blast frames, shock tubes and boosts before
+expensive refinement. Report the raw energy ledger even when entropy is enabled.
+
+### 2. Positive pressure and conserved total energy require separate checks
+
+The [opt-in entropy closure](../crates/mhd-vector-pot/src/dual_energy.rs) takes a
+cold threshold of 0.1 times generator-relative kinetic plus magnetic energy and a
+compressive shock threshold of Mach 1.1. These are engineering choices. Section
+4.7 describes low plasma beta at both endpoints and a bound on the maximum
+Riemann Mach number. The paper does not supply the two numerical thresholds there.
+
+The [replacement vortices](../benchmarks/m2/dual_energy/RESULTS.md#accelerated-64³-vortex-results)
+both reached time 1. Including the energy added by the closure, maximum raw stage
+residuals were 1.473e−4 and 1.085e−3 against 1e−10. Subtracting the recorded
+injection gives 8.65e−14 and 5.45e−14. That verifies accounting. Both runs still
+missed all thirteen CT128 limits. Do not silently replace the raw budget with
+the corrected one.
+
+### 3. Motion, reconstruction and adaptation have different evidence
+
+| Paper requirement | Rust implementation and boundary of the evidence |
+| --- | --- |
+| Cell-centred A, cleaning scalar, smoothed auxiliary velocity, prescribed mean flux | [General endpoint reference](VECTOR_POTENTIAL_REFERENCE.md) and [3D stage](../crates/mhd-vector-pot/src/moving3/stage.rs). The auxiliary origin and gauge frame must survive restart. [M1](../tests/reference/m1_final_acceptance/acceptance.json) accepts only the named iterative quadratic Heun profile on single-process periodic fixed or rigid 2.5D. |
+| Section 5.1 centroid least-squares curl and endpoint prediction | [Static point operators](../crates/mhd-vector-pot/src/operators3.rs) and [coupled 3D magnetic stage](../crates/mhd-vector-pot/src/moving3/magnetic.rs) are distinct. The coupled path builds a shared-face cell-average curl plus mean field, and [screens the curl-rate defect](../crates/mhd-vector-pot/src/moving3/projection.rs) against a finite-volume induction target. Compact conserved traces, projected initialization, re-evaluated Heun slopes and the screened correction are project choices. |
+| One oriented moving-face solve, opposite extensive updates | [Face reconstruction and flux scatter](../crates/mhd-vector-pot/src/moving3/stage.rs) and [physical face ledger](galaxy/M2C_PHYSICAL_FACE_LEDGER.md). A common normal field and signal-weighted face completion are explicit choices. Density and pressure recovery can switch compact traces back to limited linear. A stage budget can close even when the solution is too diffusive. |
+| Moving mesh, changing neighbours | [M2c scope](galaxy/M2C_GATE_STATUS.md) includes prescribed motion, transient faces, kinematic F01/F02, a coupled uniform state, four regular wave families and 16 boost pairs. Jittered and deforming waves, further boosts and general state-dependent topology changes still need qualification. |
+| Section 5.3 refinement and derefinement | [#13](https://github.com/arm2arm/openmhd-rs-/issues/13) remains open. Changing neighbours at fixed generator count does not exercise insertion or deletion. Test active-cell eligibility, farthest-vertex insertion, conservative overlap transfer, a fitted A at the new centroid and Jacobian shifts at surviving centroids. Specify the transfer of the cleaning scalar explicitly. |
+
+The independent [divergence measurements](../crates/mhd-vector-pot/src/operators3.rs)
+are the trace of the unrestricted linear least-squares gradient of cell B,
+the signed sum of face area times normal component of the two-cell arithmetic
+mean divided by volume, and the same face sum using averaged component-limited
+traces. Keep all three. Global periodic cancellation and a small projection
+residual do not bound local divergence. For the [sphere](../benchmarks/m2/c03/SPHERE_INVESTIGATION.md),
+isolate the diffusive A transport using the qualified characteristic transport
+as a control, then repeat the coupled ladder under a new freeze.
+
+### 4. Local timesteps work on a limited chart
+
+[Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100) has a working
+[dyadic scheduler and deferred flux registers](https://github.com/arm2arm/openmhd-rs-/blob/aaf0eafd9b8858b0ded8b13259aaf112583e0744/crates/mhd-vector-pot/src/moving3/local_steps.rs).
+A face posts on the faster clock. Signed contributions to mass, three momenta,
+energy and entropy are held for the passive cell. The draft uses common-time
+midpoint states and still evaluates full stages. Section 5.2 instead describes
+cell endpoint rates for A and the scalar, with temporal prediction for passive
+neighbours. Quantify that difference, including the cost of the global curl
+correction. Keep the fixed calculation chart and rigid mesh-rest transformation
+distinct from a deforming mesh.
+
+- [#104](https://github.com/arm2arm/openmhd-rs-/issues/104) retains 3/8 passing
+  cap ladders. A lower ceiling can repartition bins without halving actual times.
+  The [separate true clock-halving runs](https://github.com/arm2arm/openmhd-rs-/blob/aaf0eafd9b8858b0ded8b13259aaf112583e0744/benchmarks/m4/mhd_local_steps/ISSUE_104_NEWTON.md)
+  passed 8/8, reducing the magnetic discrepancy by 16.13–16.36 over two halvings.
+- The [64³ comparison](https://github.com/arm2arm/openmhd-rs-/blob/aaf0eafd9b8858b0ded8b13259aaf112583e0744/benchmarks/m4/mhd_local_steps/SCALE_RESULTS.md)
+  passed all local-to-global field and spectrum checks, while both missed all
+  thirteen CT128 comparisons. Only 18/4,634 and 15/4,724 synchronized intervals
+  were mixed. There were 4,657 and 4,803 rejected trials. Measure actual solves,
+  mixed intervals, projections and retries on a sustained multirate case before
+  claiming speedup or adopting the draft.
+
+### 5. MPI ownership is real, but a full 3D step still needs distribution
+
+[The MPI dispatch](../apps/openmhd-mpi/src/main.rs) covers meshing, single-epoch
+3D operators, 2.5D evolution, comparison kernels and direct gravity.
+[Transport](../apps/openmhd-mpi/src/transport.rs) keeps MPI on the initializing
+thread and uses a Rayon team per rank. Sparse exchange covers selected rows.
+Geometry catalogues and some stages remain replicated or globally gathered.
+There is no MPI driver for a complete coupled `PeriodicMhd3` trajectory.
+
+This review adds [Peano–Hilbert ownership and time-bin work estimates](M3_CURVE_COMPARISON.md).
+Stable IDs determine face ownership, the curve determines which rank holds the
+ID, and the scientific accumulation order stays fixed. Time-bin weighting
+uses a forecast of the counts of cell closes and face exchanges. It does not
+remove the draft's full-stage work or migrate partially synchronized state.
+
+### 6. Gravity has several implementations with different boundaries
+
+| Path | Present scope | Work remaining |
+| --- | --- | --- |
+| [Direct gravity](../crates/gravity/src/direct.rs) and [KDK](../crates/gravity/src/kdk.rs) | Isolated collisionless pair reference, symmetric impulses, global clock, restart and MPI ownership | A scalable force tree or equivalent, force error versus direct, joint gas and particle source bookkeeping |
+| [Cosmological PM](../crates/cosmology/src/mesh.rs) and [block stepping](../crates/cosmology/src/block.rs) | Periodic mesh force, Gaussian split, finer pair kicks in logarithmic scale factor | [C1](C1_PERIODIC_DARK_MATTER.md) matched GADGET-4 power at 0/12 bands at 32³ and 6/12 at 64³. The project's 64³ timestep comparison passed 1/12. Resolve force and time convergence before adding comoving gas. |
+| [Gas blob](../benchmarks/gravity/gas-blob/README.md) and [magnetic extension in this review](../benchmarks/gravity/gas-blob/MAGNETIC.md) | Fixed periodic 8³ cells, globally synchronized particle-mesh half-kicks on either side of the fluid step. No collisionless matter in the box. | Refine force resolution and dt independently. Check potential energy, frame and mesh dependence, then the coupled collapse problem with its specified boundaries. |
+
+Preserve two further unmerged local experiments. At `cef1e942`,
+`benchmarks/gravity/gas-blob-moving-100/ONE_TFF.md` records 32/32 checks
+for an unmagnetized product-mesh cloud pair over one free-fall time. At
+`b889ecf5`, `benchmarks/gravity/gas-blob-evrard/SIX_HOUR_RESULT.md` records
+the unstructured pilot through time 0.2. The projected cost stopped escalation
+to time 3. Neither covers a magnetized deforming collapse. The MHD paper
+does not determine the project's force boundary, softening or domain split.
+
+## Implementation order and exit conditions
+
+1. **Recover 3D accuracy** under [#9](https://github.com/arm2arm/openmhd-rs-/issues/9)
+   and #105. Compare the full-weight Riemann candidate and sphere transport
+   separately. Require a newly frozen coupled pass, including raw budgets,
+   shock references, independent divergence and the historical boost pairs.
+   Complete the jittered and deforming wave ladders and the missing stage records.
+2. **Finish the single-rank clock and adaptation contracts** under
+   [#14](https://github.com/arm2arm/openmhd-rs-/issues/14) and #13. Compare actual
+   equal-clock and mixed-clock steps with refined global solutions. Check a
+   restart mid-interval and rollback after a rejected predictor. Test insertion
+   and removal at synchronization first. Preserve total gas integrals, periodic
+   mean field and the measured curl of an affine potential under remapping.
+3. **Run one coupled timestep across ranks** under
+   [#10](https://github.com/arm2arm/openmhd-rs-/issues/10). Start from frozen
+   geometry and global time. Compare every stage to one rank before allowing
+   motion. Exchange geometry, primitive and reconstruction data, A, scalar,
+   auxiliary state and projection contributions. Next add advertised times,
+   rates and pending face registers. Repartition at synchronization and restart
+   on a different rank count. Include a self face, an empty rank, a periodic
+   crossing and a transient face. Measure peak memory per rank, forecast error,
+   communication bytes and per-stage wall time on multiple nodes under
+   [#12](https://github.com/arm2arm/openmhd-rs-/issues/12).
+4. **Combine gravity and MHD** under [#15](https://github.com/arm2arm/openmhd-rs-/issues/15)
+   after the core tests. Use the direct force as an independent small-system
+   reference. Test reciprocal gas and particle impulses, work versus changes in
+   gravitational potential energy, asynchronous force updates and collapse.
+   Retain separate acceptance for isolated and periodic boundaries.
+5. **Publish the evidence** under [#16](https://github.com/arm2arm/openmhd-rs-/issues/16).
+   Keep cosmology, discs, star formation and the merger as downstream scientific
+   applications. They cannot establish solver accuracy by themselves.
+
+Use the [execution policy](REANA.md) for new tests. Run short preflights before
+longer campaigns, keep independent cases separate, and retain every failed
+decision. The changes here do not modify an accepted profile or relax a limit.
