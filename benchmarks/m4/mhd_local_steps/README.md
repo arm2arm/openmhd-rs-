@@ -50,6 +50,9 @@ accepted resynchronizations from the advected entropy inventory.
   containing `build.json`. Submit each generated case directory as its own
   workflow. Download its result and trace archives into the matching case
   directory and pass the parent directory to `review_short.py`.
+- Use `prepare_reana.py halving` and `review_short.py --halving` for the
+  separately [frozen step-halving matrix](STEP_HALVING_FREEZE.md). It
+  measures the executed dyadic clock, including rejected trials.
 - `profile_mac.py` times the registered short blast and vortex. It uses
   three repetitions at each thread count, with both a steady solver timer
   and process wall time. The ordinary same-cap Heun control stops on a
@@ -77,14 +80,12 @@ place.
 
 ## Macro-interval selection
 
-The original implementation started at the full cap and halved cells'
-intervals from there. A range of distinct CFL limits could then all land
-in the same refined bin, with no deferred face exchanges. When the two
-extrema would select that same refined bin, use the midpoint of the
-effective limits as the requested macro width, capped by the original
-interval. If the extrema are equal or the midpoint is indistinguishable
-from an endpoint in binary64, keep the full cap. This choice applies
-before assigning bins. Identical bin assignments still take the existing
-Heun path. The frozen cap, per-cell ceilings, accepted-time CFL checks,
-neighbor-bin constraint, physical comparisons and acceptance thresholds
-all continue to apply.
+The cap-dependent selector on `08a8b196` could move the accepted macro
+clock in the opposite direction to the requested cap. The revised selector
+computes the midpoint of the two physical CFL extrema, limited by the
+smallest CFL multiplied by the number of finest intervals. The proposed
+macro width is the minimum of that value, the requested cap and the time
+remaining. The per-cell ceilings still enter bin assignment. A retry
+still halves the attempted width and starts from the same synchronized
+parent. A common accepted clock is verified separately in the supplemental
+step-halving matrix.
