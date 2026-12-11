@@ -1743,6 +1743,14 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 >
 > Reply with the new head SHA, the mergeable state and the check results.
 
+**18:49:05 · Orca**
+
+> pick some task which can be developed without interruption or distraction of other parallel developments,  which milestone or issue could be tackled now?
+
+**18:50:48 · Orca**
+
+> ok go
+
 **19:50:29 · Codex (user, in this session)**
 
 > do we need to keep them running up to end? looks very slow, can we speedup?
@@ -1846,3 +1854,22 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **22:31:44 · Orca (owner request relayed through the coordinator, recorded when filed)**
 
 > The owner asked to fix the merge conflict on PR #98 (https://github.com/arm2arm/openmhd-rs-/pull/98). It is CONFLICTING because I merged PR #97 into main at 23:21 CET (merge commit c53b957d). #97 also appends to prompt.md; it is the only file both PRs touch. Please fetch origin and merge origin/main into arm2arm/dual-energy-vortex-results with a merge commit. Do not rebase or force-push, so freeze amendments ec1aee7c and e76f386b stay reachable at their SHAs. Resolve prompt.md by keeping all entries in chronological order and change nothing else. Push, confirm GitHub shows MERGEABLE, and watch the checks until they pass. Keep the PR a draft until the endpoint evaluation is in, and do not touch jobs 1580 and 1581. Reply with the new head, the mergeable state and the checks.
+
+## 2026-12-11
+
+**00:41:15 · Codex (user, in this session)**
+
+> we have merge conflicts: https://github.com/arm2arm/openmhd-rs-/pull/96
+
+**05:53:58 · Orca (owner task relayed through the coordinator; time recorded when filed)**
+
+> Fix PR #96 conflict after #98 merge
+> PR #96 (https://github.com/arm2arm/openmhd-rs-/pull/96, branch arm2arm/c1-matched-box-replay) is CONFLICTING again. On the owner's OK I merged PR #98 into main at 11f00d9d, and both PRs append to prompt.md.
+>
+> Please fix it the same way as last time:
+> - merge origin/main into arm2arm/c1-matched-box-replay with a merge commit (no rebase, no force-push);
+> - keep every prompt.md entry from both sides in chronological order;
+> - run the C1 cosmology tests, push, and watch the three CI checks;
+> - report the new head, mergeability and check results.
+>
+> Do not merge #96, mark it ready or change its draft state, and do not comment on, label or close any GitHub issue.
