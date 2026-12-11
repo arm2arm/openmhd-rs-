@@ -40,7 +40,7 @@ def draw(path, frames, verdict):
     for i, pair in enumerate(zip(*frames)):
         time = pair[0][0] / verdict["end_code_time"] * verdict["end_kyr"]
         fig = plt.figure(figsize=(12.8, 7.2), dpi=100, facecolor="#f5f7fb")
-        fig.text(0.06, 0.931, "A molecular cloud contracts under self-gravity",
+        fig.text(0.06, 0.931, "A molecular cloud on a moving Voronoi mesh",
                  fontsize=23, weight="bold", color=INK)
         fig.text(0.06, 0.882, f"100 moving Voronoi cells   •   1,000 M☉ cloud   •   "
                  f"1000 K initially   •   {time:.2f} kyr elapsed", fontsize=12, color=MUTED)
@@ -93,12 +93,15 @@ def main():
     parser.add_argument("control", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
+    saved = json.loads(args.verdict.read_bytes())
+    if not saved["passed"]:
+        raise SystemExit("Movie delivery requires a passing paired verdict")
     reduction = subprocess.check_output(
         [sys.executable, Path(__file__).with_name("check.py"), "--preflight", args.preflight,
          args.gravity, args.control]
     )
     verdict = json.loads(reduction)
-    if verdict != json.loads(args.verdict.read_bytes()) or not verdict["passed"]:
+    if verdict != saved:
         raise ValueError("Snapshot records do not reproduce the accepted gate verdict")
     frames = [parse(case)[2] for case in (args.gravity, args.control)]
     args.output.parent.mkdir(parents=True, exist_ok=True)
