@@ -1,0 +1,30 @@
+{
+  "id": "gas-blob-periodic-fixed-v1",
+  "base": "d680216f",
+  "parameters": {
+    "side": 8,
+    "box_length": 1.0,
+    "gamma": 1.6666666666666667,
+    "pressure": 0.1,
+    "background_density": 1.0,
+    "density_amplitude": 2.0,
+    "blob_radius": 0.375,
+    "core_radius": 0.1875,
+    "gravitational_constant": 1.0,
+    "scale_factor": 1.0,
+    "dt": 0.0078125,
+    "steps": 16
+  },
+  "limits": {
+    "uniform_acceleration_max": 1e-12,
+    "initial_core_inward_acceleration_min": 0.15,
+    "relative_mass_error_max": 1e-10,
+    "relative_momentum_error_max": 1e-10,
+    "relative_energy_work_error_max": 1e-10,
+    "relative_kick_work_error_max": 1e-10,
+    "control_core_mass_relative_change_max": 1e-10,
+    "control_core_radial_speed_abs_max": 1e-10,
+    "core_mass_relative_gain_over_control_min": 0.01,
+    "core_inward_speed_gain_over_control_min": 0.02
+  }
+}
