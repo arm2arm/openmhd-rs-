@@ -1969,3 +1969,15 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **17:46:11 · Orca (owner request relayed through the coordinator, UTC time recorded when filed)**
 
 > The owner asked to hear whether all eight wave families pass when the Newton extension finishes. Please send the complete eight-family verdicts and artifact as soon as the reference jobs finish and are reduced, even if PR checks are still running.
+
+**18:46:48 · Orca (owner chat relayed through the coordinator, UTC time recorded when filed)**
+
+> go over milestones what are left? to pick up the quickest, to implement self gravitational gas blob test
+
+**19:00:38 · Orca (owner answer to item 15, events e377/e378, UTC time recorded when filed)**
+
+> Run on REANA
+
+**19:50:13 · Orca (owner-authorized branch sync relayed through the coordinator, UTC time recorded when filed)**
+
+> PR #106 passed serial and MPICH CI at ef43fb39 and was merged into main as 4b28fa13ce6e40949d78d58c4911cbbcb298ae51 on the owner's authorization. Both it and your draft PR #100 edited prompt.md. Apply the routine post-merge branch sync now: fetch current origin/main, merge it into arm2arm/mhd-local-steps with a merge commit, reconcile prompt.md preserving both histories in UTC order, and push only your feature branch. Keep PR #100 a draft. Preserve its frozen wave reports, scope and solver logic. Verify the resulting head, mergeability and checks and report them. Do not merge the PR or change issues.

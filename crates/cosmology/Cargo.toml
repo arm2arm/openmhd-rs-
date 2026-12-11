@@ -15,5 +15,9 @@ mhd-parallel = { path = "../mhd-parallel" }
 rayon = "=1.10.0"
 rustfft = { version = "=6.4.1", default-features = false }
 
+[dev-dependencies]
+mhd-vector-pot = { path = "../mhd-vector-pot" }
+moving-mesh = { path = "../moving-mesh" }
+
 [lints]
 workspace = true

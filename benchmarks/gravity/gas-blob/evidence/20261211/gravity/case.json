@@ -1,0 +1,15 @@
+{
+  "case": "gravity",
+  "source_revision": "64dd1b01c77c4847e86b03dbb3e61e0b944b77e0",
+  "build_sha256": "171852197887f6dc9e14e9b42586b2633635fb6e478994efa3c961b6ffa73995",
+  "registration_sha256": "b751c518127785795bf58b4dbfb7f627b2993629bb907f44eee3e92d8087e658",
+  "binary_sha256": "d7d47f94617125524acc9d469b864849ee17b8cc5ca5ef086c78e7484fd41cb9",
+  "gzip_sha256": "b0814ffb8ea162c4274b43b4556c3c6dbafe9134f838382d0a8c6e071ff8a4b3",
+  "arguments": [
+    "gravity"
+  ],
+  "parts": [
+    "program.part000",
+    "program.part001"
+  ]
+}

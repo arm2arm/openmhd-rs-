@@ -1,0 +1,54 @@
+{
+  "version": "0.9.0",
+  "inputs": {
+    "files": [
+      "snapshot.json",
+      "build.py",
+      "remote.py",
+      "source.bundle.part000",
+      "source.tar.gz.part000"
+    ]
+  },
+  "workflow": {
+    "type": "serial",
+    "specification": {
+      "steps": [
+        {
+          "name": "prepare-pinned-rust",
+          "environment": "gitlab-p4n.aip.de:5005/p4nreana/reana-env@sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+          "compute_backend": "kubernetes",
+          "kubernetes_cpu_request": "2",
+          "kubernetes_cpu_limit": "2",
+          "kubernetes_memory_limit": "4Gi",
+          "commands": [
+            "python3 remote.py prepare"
+          ]
+        },
+        {
+          "name": "build-and-check-registration",
+          "environment": "gitlab-p4n.aip.de:5005/p4nreana/reana-env@sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+          "compute_backend": "kubernetes",
+          "kubernetes_cpu_request": "2",
+          "kubernetes_cpu_limit": "2",
+          "kubernetes_memory_limit": "4Gi",
+          "commands": [
+            "python3 build.py"
+          ]
+        }
+      ]
+    }
+  },
+  "outputs": {
+    "files": [
+      "outputs/runtime.json",
+      "outputs/build.json",
+      "outputs/build.log",
+      "outputs/compile-kick.log",
+      "outputs/parameters.txt",
+      "outputs/registration.log",
+      "outputs/kick-list.txt",
+      "outputs/gas-blob.gz",
+      "outputs/gas-blob-kick.gz"
+    ]
+  }
+}
