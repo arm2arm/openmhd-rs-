@@ -25,6 +25,8 @@ that force because the kick leaves the masses and positions fixed. The
 control omits both kicks and evolves with the same fixed clock, 16 steps of
 `1/128` to `t=1/8`.
 
+The separate [magnetized pair](MAGNETIC.md) uses the same fixed mesh and impulse clock with a uniform guide field.
+
 ## Frozen checks
 
 - On the gravity case's mesh, a separate uniform mass calculation has

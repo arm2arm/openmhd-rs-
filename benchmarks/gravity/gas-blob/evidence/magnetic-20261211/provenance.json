@@ -1,0 +1,229 @@
+{
+  "build": {
+    "workflow": "omh-ph-ca54ba59-magnetic.1",
+    "uuid": "c1512332-7ad6-4184-926c-e6d6f4dd3fce",
+    "spec": "c781f7937517c1a9ea6b41bff0ace023388ae931d37c24afb7fa1c1e4e830003",
+    "inputs": "7e5d6de88be4af268dae000303f2abf2740e2015f01eec7e49b1780999b5edab",
+    "raw_build_sha256": "2d3f4b14bf4b4af3ed202cf804b21e6fd2e2971f531b253d30e59d3f8f62fb3c",
+    "source": "ca54ba59be4598041885921293332c432b2772c0",
+    "snapshot": "3011e21a8a02126cec89a5904321e7def5b48e8b79a700b0121f0af333e72832",
+    "runtime": "e9bbaf6ade93edc71e205cc7b3aa80ef1280ccb33cf6c83d972e18ae17459fd8",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "status": 0,
+        "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "status": 0,
+        "sha": "9d94ebd860d7e76dfa8ca5e8b5a3ff99b424375a8252924eb9a71dbf7b35b60c"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "cosmology",
+          "--example",
+          "gas-blob"
+        ],
+        "status": 0,
+        "sha": "507e64c20668197ff195ac40956546c89e84286b461a3a8125a79d357bf27f35"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "cosmology",
+          "--example",
+          "gas-blob",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "status": 0,
+        "sha": "e0dded43ae6fa8eaa5d34db62fc8bc9b48831f20104a121f79f1fad516dc9835"
+      },
+      {
+        "cmd": [
+          "<workflow>/outputs/kick",
+          "--list",
+          "--format",
+          "terse"
+        ],
+        "status": 0,
+        "sha": "229b96cd5b2d99e54cd5f0576701a3ee927902134d7ecf5e836fecfe17fd2a3e"
+      },
+      {
+        "cmd": [
+          "<workflow>/outputs/gas-blob",
+          "--registration"
+        ],
+        "status": 0,
+        "sha": "ae83f53e41a94326f5d20230753b670f4d023a968a13add8a184d7e956ad18ac"
+      }
+    ],
+    "binaries": {
+      "gas-blob": {
+        "sha256": "0248d620a47da493745df16b2fd7e3b21a0e5bd57c655714a66721ef2629db54",
+        "compressed": "cc497548f1d5ebaf2139d10b1bf4e035ff66b646eff93f73b69e09c88cee718a",
+        "bytes": 3922432
+      },
+      "kick": {
+        "sha256": "12c0bafb581c6cdd4307434d6a333b341a292ddc6e38ed523cdd043c8b042601",
+        "compressed": "bd3790664b28f3cfe0ed73ddf19fd421c5f3c0310efc9c89c713487e9bbd2cee",
+        "bytes": 5802496
+      }
+    },
+    "passed": true
+  },
+  "registrations": {
+    "registration.json": "b751c518127785795bf58b4dbfb7f627b2993629bb907f44eee3e92d8087e658",
+    "magnetic.json": "98e4610684046379483642561d4daa08f6d8fd50637265d65741b4ae5f6599c9",
+    "check.py": "acbfef2ca8465da14cea3dcdc29732fee6dc07dbac4d9c3cc358b30bac24b03e"
+  },
+  "cases": {
+    "gravity": {
+      "workflow": "omh-ph-ca54ba59-gravity.1",
+      "uuid": "623a7b82-435a-4e05-a4ea-75691f24533e",
+      "spec": "7156fc6574b31bce1dec33e8368c69de98193f2a104ed82770eb3ccf5a82ab79",
+      "inputs": "c8f34c10d3d46d7118da7520a21da3a99963321e097646a770e8fe3ab49a638d",
+      "file": "evidence/20261211/gravity/stdout.txt",
+      "args": [
+        "gravity"
+      ],
+      "kind": "gas-blob",
+      "name": "gravity",
+      "parent": "c1512332-7ad6-4184-926c-e6d6f4dd3fce",
+      "sha256": "0248d620a47da493745df16b2fd7e3b21a0e5bd57c655714a66721ef2629db54",
+      "source": "ca54ba59be4598041885921293332c432b2772c0",
+      "stdout": "8a582578ffba972cba19e077804fd4764369db1f5ddbcf79d17c84678bf17231",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "control": {
+      "workflow": "omh-ph-ca54ba59-control.1",
+      "uuid": "8bfe00b3-1611-4060-862f-b07a5aff7f92",
+      "spec": "7156fc6574b31bce1dec33e8368c69de98193f2a104ed82770eb3ccf5a82ab79",
+      "inputs": "cee96226307186757aa682557a87707e4e6f769826bf4bd65b8517d885258b31",
+      "file": "evidence/20261211/control/stdout.txt",
+      "args": [
+        "control"
+      ],
+      "kind": "gas-blob",
+      "name": "control",
+      "parent": "c1512332-7ad6-4184-926c-e6d6f4dd3fce",
+      "sha256": "0248d620a47da493745df16b2fd7e3b21a0e5bd57c655714a66721ef2629db54",
+      "source": "ca54ba59be4598041885921293332c432b2772c0",
+      "stdout": "b3fb15748e2b5d515284abf3ad938e85a1334ceae3c929b062cf7a27509ef08b",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "magnetic-gravity": {
+      "workflow": "omh-ph-ca54ba59-magnetic-gravity.1",
+      "uuid": "17d1c280-6f47-407b-8e31-b645c6a16c02",
+      "spec": "7156fc6574b31bce1dec33e8368c69de98193f2a104ed82770eb3ccf5a82ab79",
+      "inputs": "c8debfa5321adf99a77833d401ce0680e7fc3361a996faefa35126d4a3b45bca",
+      "file": "evidence/magnetic-20261211/magnetic-gravity.txt",
+      "args": [
+        "magnetic-gravity"
+      ],
+      "kind": "gas-blob",
+      "name": "magnetic-gravity",
+      "parent": "c1512332-7ad6-4184-926c-e6d6f4dd3fce",
+      "sha256": "0248d620a47da493745df16b2fd7e3b21a0e5bd57c655714a66721ef2629db54",
+      "source": "ca54ba59be4598041885921293332c432b2772c0",
+      "stdout": "8e9f59b74a3ced2eefa77aaae51dc2b2d98756b5a09cd1b59d28fbc2d12905fa",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "magnetic-control": {
+      "workflow": "omh-ph-ca54ba59-magnetic-control.1",
+      "uuid": "8ae206a2-f411-428a-a76e-5e6bfa3ffc72",
+      "spec": "7156fc6574b31bce1dec33e8368c69de98193f2a104ed82770eb3ccf5a82ab79",
+      "inputs": "d725c6879e60e16ae80a009d730277617d9d9861154f7066d614ac2482c1a988",
+      "file": "evidence/magnetic-20261211/magnetic-control.txt",
+      "args": [
+        "magnetic-control"
+      ],
+      "kind": "gas-blob",
+      "name": "magnetic-control",
+      "parent": "c1512332-7ad6-4184-926c-e6d6f4dd3fce",
+      "sha256": "0248d620a47da493745df16b2fd7e3b21a0e5bd57c655714a66721ef2629db54",
+      "source": "ca54ba59be4598041885921293332c432b2772c0",
+      "stdout": "f12248d0b986c95e0fa138bfdc2929bac4110cd1f9d06a05bacd70f6d65f6ee0",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "kick-original": {
+      "workflow": "omh-ph-ca54ba59-kick-original.1",
+      "uuid": "c0cb912f-0dbe-49a3-846d-1f894b6bd549",
+      "spec": "7156fc6574b31bce1dec33e8368c69de98193f2a104ed82770eb3ccf5a82ab79",
+      "inputs": "cd180c62ab4f813a0ce87afe6eae71327cfc77c4524c783eb25d2c5c14aa8c73",
+      "file": "evidence/magnetic-20261211/kick-original.txt",
+      "args": [
+        "--exact",
+        "tests::gas_kick_is_atomic_and_preserves_thermal_state",
+        "--ignored"
+      ],
+      "kind": "kick",
+      "name": "kick-original",
+      "parent": "c1512332-7ad6-4184-926c-e6d6f4dd3fce",
+      "sha256": "12c0bafb581c6cdd4307434d6a333b341a292ddc6e38ed523cdd043c8b042601",
+      "source": "ca54ba59be4598041885921293332c432b2772c0",
+      "stdout": "fc30bf6765c54ec6d6258b11b54abc5050cb205b2ee2ccbdb761babfbf322268",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "kick-mhd": {
+      "workflow": "omh-ph-ca54ba59-kick-mhd.1",
+      "uuid": "ca5693af-7a1b-4503-a671-cf75fda22881",
+      "spec": "7156fc6574b31bce1dec33e8368c69de98193f2a104ed82770eb3ccf5a82ab79",
+      "inputs": "9c6930511475dc657642cb7eca4765f3cc52c59bb9597dad6f14b2b1b5b7a758",
+      "file": "evidence/magnetic-20261211/kick-mhd.txt",
+      "args": [
+        "--exact",
+        "tests::fixed_mhd_impulse_preserves_field_pressure_and_restart"
+      ],
+      "kind": "kick",
+      "name": "kick-mhd",
+      "parent": "c1512332-7ad6-4184-926c-e6d6f4dd3fce",
+      "sha256": "12c0bafb581c6cdd4307434d6a333b341a292ddc6e38ed523cdd043c8b042601",
+      "source": "ca54ba59be4598041885921293332c432b2772c0",
+      "stdout": "bfaf918fd9995c08be6d84a23693ccaabba158784ba531eaa4c00c3e7b24f866",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0,
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    }
+  }
+}

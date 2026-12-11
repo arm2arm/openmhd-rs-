@@ -47,3 +47,35 @@ target/release/examples/gas-blob magnetic-gravity > magnetic-gravity.txt
 target/release/examples/gas-blob magnetic-control > magnetic-control.txt
 python3 benchmarks/gravity/gas-blob/check.py --magnetic magnetic-gravity.txt magnetic-control.txt
 ```
+
+## Measurements
+
+All 22 comparisons passed at `ca54ba59`. Both impulse regressions passed.
+The original [gravity](evidence/20261211/gravity/stdout.txt) and
+[control](evidence/20261211/control/stdout.txt) files matched the new runs
+byte for byte. [Checks and limits](evidence/magnetic-20261211/verdict.json) ·
+[Build, six workflow IDs and SHA-256 digests](evidence/magnetic-20261211/provenance.json)
+
+| Quantity | [Gravity](evidence/magnetic-20261211/magnetic-gravity.txt) | [Control](evidence/magnetic-20261211/magnetic-control.txt) |
+| --- | ---: | ---: |
+| Core mass at 1/8 | 0.04025235 | 0.03783008 |
+| Inward speed at 1/8 | 0.052651 | −3.49e−20 |
+| Minimum pressure | 0.098841 | 0.1 |
+| Maximum relative mass error | 4.78e−15 | 0 |
+| Maximum relative energy minus work error | 6.37e−15 | 0 |
+| Maximum relative guide-field mean drift | 3.66e−15 | 2.19e−34 |
+| Relative field RMS change | 0.012278 | 1.56e−17 |
+| Cell least-squares divergence RMS | 1.73e−4 | 1.13e−17 |
+| Arithmetic-face divergence RMS | 1.73e−4 | 3.93e−18 |
+| Limited-face divergence RMS | 7.99e−4 | 5.23e−18 |
+
+The core mass increased by 6.403% relative to the control. The mean magnetic
+field was preserved within roundoff while the local field changed. These
+dimensional divergence values do not use the normalized C03 scale. Recompute
+the paired verdict from the archive with
+
+```sh
+cd benchmarks/gravity/gas-blob
+python3 check.py --magnetic evidence/magnetic-20261211/magnetic-gravity.txt \
+  evidence/magnetic-20261211/magnetic-control.txt
+```
