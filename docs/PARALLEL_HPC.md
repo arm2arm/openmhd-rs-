@@ -23,6 +23,35 @@ Use the same executable when resuming a 2.5D MHD checkpoint. The checkpoint reco
 
 Supply a new output directory for each run. Rank zero reads shared inputs, broadcasts the bytes and writes the scientific files. Every rank verifies the command arguments. The mesh example writes vertices, volumes, oriented face incidences and an ownership history. The MHD example writes the full numerical state and a versioned checkpoint. The Slurm example passes the requested CPUs per task to the Rayon team and reserves distinct cores for each rank. [Slurm script](../examples/slurm/hybrid.sbatch) · [Driver dispatch](../apps/openmhd-mpi/src/main.rs).
 
+## Spatial ownership and time bins
+
+Pass `--curve peano-hilbert` or `--curve morton` after the thread count,
+before the mode. Either can be combined with `--halo full` or `--halo sparse`.
+Morton remains the default. The [partitioner](../crates/mhd-parallel/src/partition.rs)
+uses 21 bits per axis and breaks ties by permanent ID. The Hilbert key uses
+two dimensions in the plane and three for volumes and particles. Assign each
+site to the rank containing the midpoint of its cumulative work interval.
+The smaller persistent ID determines the writer for each shared face.
+
+```bash
+mpiexec -n 4 "$exe" 1 --curve peano-hilbert mesh \
+  docs/galaxy/fixtures/m2c_tessellation_flip.txt hilbert-output 0.5 0.5
+mpiexec -n 4 "$exe" 1 --curve peano-hilbert --halo sparse field3-bins \
+  0.0078125 input.txt fields.txt 1.6666666666666667 0.5 -0.25 0.125 bins-output
+```
+
+The second command takes a periodic generator catalogue and a field file with
+rows `ID density vx vy vz pressure Ax Ay Az phi local_dt`. The first number
+after the mode is the synchronization interval, followed by the two files,
+gamma, mean B and output directory. The [fixture generator](../reana/m3/mpi_case.py)
+uses these inputs for [the time-bin comparison](M3_CURVE_COMPARISON.md).
+Geometry starts with unit costs. Once the face catalogue is known,
+`field3-bins` recomputes rank ownership using the local step bounds and
+predicted face counts. It rejects a bound finer than one eighth of the
+interval. The extra `ownership.csv` gives the bin, cell count, combined
+work estimate and the two rank assignments for each ID. Both `field3` modes
+return a single instantaneous evaluation. Neither advances the 3D solver.
+
 ## Run with Rayon on one machine
 
 The positional geometry and gravity examples accept a leading `--threads N`. The following command follows five generators through a 3D Voronoi face flip using four worker threads and writes the mesh at its initial and two later epochs.
@@ -38,7 +67,7 @@ For the accepted 2.5D vector-potential profile, the ordinary `vector-potential` 
 
 | Path | Parallel work and ordering |
 | --- | --- |
-| Periodic 2D and bounded or periodic 3D Voronoi geometry | Ranks own generators in weighted Morton order. 3D owners compute exact clipping and send the supporting plane triples. Each rank reconstructs identical oriented polygons and validates shared faces. The next 3D rebuild uses measured clipping work, including the inner rebuilds of Lloyd prediction. |
+| Periodic 2D and bounded or periodic 3D Voronoi geometry | Ranks own generators in weighted Morton or Peano–Hilbert order. 3D owners compute exact clipping and send the supporting plane triples. Each rank reconstructs identical oriented polygons and validates shared faces. The next 3D rebuild uses measured clipping work, including the inner rebuilds of Lloyd prediction. |
 | Geometry and motion | Independent per-face geometry, centroid and motion kernels use Rayon. Generator trajectories retain persistent IDs through position updates, periodic crossings and changes in adjacency. Euler and Heun swept-volume quadrature and face corrections have rank owners. Their small grounded graph solve retains the original Cholesky order. |
 | Gas and vector potential in 2.5D | Owners exchange cell positions, conserved integrals, vector potential and cleaning scalar. One owner computes the Riemann solution for each shared face at each stage. The accepted solver updates both cells in the original face order and keeps its global timestep. The iterative projection distributes curl applications and their transposes. |
 | 3D field and fluid operators | Shared-face reconstruction, curl, its transpose and Gram diagonal, moving-curl derivatives and ALE fluxes expose rank-aware entry points. Magnetic and fluid flux contributions retain their original signs and summation order. |
