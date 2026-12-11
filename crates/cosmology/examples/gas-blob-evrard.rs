@@ -446,6 +446,7 @@ fn advance(gas: &mut PeriodicMhd3, budget: &mut Budget, clock: DyadicClock3) -> 
 fn run(name: &str, frames: usize) -> Result<()> {
     let start = Instant::now();
     println!("case gas-blob-evrard-v1 {name}");
+    println!("team {}", moving_mesh::parallel::team_size());
     println!(
         "parameters {COUNT} {BOX} {GAMMA:.17e} {U0} {T0} {AMBIENT} {CORE} {QUAD} {PM_SIDE} {MAX_DT} {CFL} {DRIFT} {GRAVITY_STEP} {OUTPUT_INTERVAL} {PILOT_FRAMES} {LONG_FRAMES} {LEVEL}"
     );
@@ -507,10 +508,11 @@ fn run(name: &str, frames: usize) -> Result<()> {
 }
 
 fn main() -> Result<()> {
-    match std::env::args().nth(1).as_deref() {
+    let threads = std::env::var("RAYON_NUM_THREADS").map_or(Ok(1), |value| value.parse())?;
+    moving_mesh::parallel::with_threads(threads, || match std::env::args().nth(1).as_deref() {
         Some("initial") => run("initial", 0),
         Some("pilot") => run("pilot", PILOT_FRAMES),
         Some("long") => run("long", LONG_FRAMES),
         _ => Err("usage: gas-blob-evrard {initial|pilot|long}".into()),
-    }
+    })?
 }
