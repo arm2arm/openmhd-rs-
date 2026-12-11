@@ -36,3 +36,26 @@ both held submissions, after all parity receipts pass. Replacement runs
 start at cycle zero and use the exact binary tested in the paired replay.
 The original accuracy limits and CT tables remain pinned in the parent
 experiment.
+
+## Measured parity and replacement
+
+| 16-thread paired replay | Original evolved seconds per step | PR #97 evolved seconds per step | Speedup | Original native prefix |
+| --- | ---: | ---: | ---: | --- |
+| Baseline | 11.994 | 2.928 | 4.10× | 32-thread pinned run and 8-thread C03 archive |
+| Pressure weight one | 11.704 | 2.784 | 4.20× | 32-thread pinned run |
+| Gas-only van Leer | 11.519 | 2.609 | 4.42× | 32-thread pinned run |
+
+All three mode pairs had exact clocks, native stage records, stage ledgers,
+complete scientific checkpoint payloads and terminal field exports. They
+also passed the detailed 8³ exchange audit comparison and rejected the
+original archived checkpoint in the ordinary resume path. See the
+[verified parity and switch receipt](parity-receipt.json) for the phase hashes,
+stage timing samples, input identities and held submission records.
+
+Slurm accepted 1662 and 1663 on hold before the authorized cancellation of
+1655 and 1656. The replacements were released at 18:31 UTC. Both use the
+verified PR #97 binary, 16 CPUs and 20 GiB on pilot. Their wall limit is seven
+hours. The evolved replays forecast approximately 4.75 and 4.45 wall hours.
+The frozen case, comparator and 13 limits are the original ones. Each run
+starts from its verified cycle-zero state because ordinary restart checks
+bind checkpoints to the producing source and executable.
