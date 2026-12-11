@@ -53,3 +53,4 @@ Order	UTC date	Series	Local label	Change
 52	2026-12-11	evrard	f7335394	Archive the measured unstructured Evrard initial geometry
 53	2026-12-11	evrard	de6796d4	Freeze a resource-only 16-thread Evrard runtime calibration
 54	2026-12-11	evrard	4b9900e7	Cover the guarded Evrard gravity source hook and pin the threaded build
+55	2026-12-11	evrard	64031992	Archive the verified Evrard prefix and blocked long-run gate
