@@ -26,6 +26,8 @@ def measure(directory):
     case, _, frames, changes, complete = read(out)
     if run["case"] != case:
         raise ValueError("Run and archive disagree about case")
+    threads = next((int(line.split()[1]) for line in out.read_text().splitlines()
+                    if line.startswith("team ")), 1)
     macros, plans = [], []
     active = None
     prior_elapsed = prior_time = 0.
@@ -51,6 +53,7 @@ def measure(directory):
     smooth_times = [m["macro_seconds"] for m in macros[1:] if not m["event"]]
     return dict(case=case, code_revision=run["source_revision"], started_utc=run["started_utc"],
                 run_elapsed_seconds=run["elapsed_seconds"], child_returncode=run["returncode"],
+                actual_team_threads=threads, declared_team_threads=run["threads"],
                 accepted_macro_time=prior_time, accepted_archive_time=frames[-1]["time"] if frames else None,
                 accepted_macros=macros, certified_event_attempts=plans,
                 median_event_macro_seconds=statistics.median(event_times) if event_times else None,

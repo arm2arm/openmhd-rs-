@@ -1,0 +1,7 @@
+{
+  "profile": "team16-runtime-calibration-v1",
+  "registration_sha256": "c334fe313c0c11312cf99916e8f91bdd8fdb806124ace1efbcf30c7f91fbb65c",
+  "compute_cpus": 16,
+  "compute_memory": "8Gi",
+  "reason": "The one-thread run reached t=0.025 in 222.829 seconds. Calibrate native owner-level parallelism using the explicit-team executable and unchanged pilot and long gates, timestep, physics and wall limits."
+}

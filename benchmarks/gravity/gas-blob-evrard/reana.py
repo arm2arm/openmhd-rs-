@@ -49,7 +49,7 @@ def prepare_build(dest, checks=False):
     common.write(metadata_path, metadata)
 
 
-def prepare_case(dest, case):
+def prepare_case(dest, case, resources=None):
     build = dest.parent / "build"
     out = build / "outputs"
     executable = out / PROGRAM
@@ -75,8 +75,16 @@ def prepare_case(dest, case):
         projection = elapsed * REG["stepping"]["long_frames"] / REG["stepping"]["pilot_frames"]
         if (not verdict["passed"] or verdict["stdout_sha256"] != sha(pilot / "outputs/stdout.txt")
                 or run["returncode"] != 0 or run["binary_sha256"] != receipt["binary_sha256"]
+                or run.get("resource_profile_sha256") != (sha(resources) if resources else None)
                 or projection > REG["execution"]["long_runtime_projection_limit_seconds"]):
             raise ValueError(f"Pilot verdict or long runtime prerequisite failed (linear estimate {projection:.1f} s)")
+    cpus = REG["execution"]["compute_cpus"]
+    memory = REG["execution"]["compute_memory"]
+    if resources:
+        profile = json.loads(resources.read_text())
+        if profile["registration_sha256"] != receipt["registration_sha256"]:
+            raise ValueError("Resource profile belongs to a different numerical registration")
+        cpus, memory = profile["compute_cpus"], profile["compute_memory"]
     dest.mkdir()
     shutil.copyfile(HERE / "remote.py", dest / "evrard.py")
     data = executable.read_bytes()
@@ -90,12 +98,11 @@ def prepare_case(dest, case):
         registration_sha256=receipt["registration_sha256"],
         build_sha256=sha(out / "build.json"), binary_sha256=receipt["binary_sha256"],
         gzip_sha256=receipt["gzip_sha256"], timeout_seconds=REG["execution"][case+"_timeout_seconds"],
-        threads=REG["execution"]["compute_cpus"],
+        threads=cpus, resource_profile_sha256=sha(resources) if resources else None,
     ))
     common.workflow(dest, ["case.json", "evrard.py", *parts],
         ["start.json", "run.json", "stdout.txt", "stderr.txt"],
-        [common.step(case, "python3 evrard.py run",
-                    REG["execution"]["compute_cpus"], REG["execution"]["compute_memory"])])
+        [common.step(case, "python3 evrard.py run", cpus, memory)])
 
 
 def main():
@@ -104,6 +111,7 @@ def main():
     parser.add_argument("stem")
     parser.add_argument("case", choices=["build", "pilot", "long", "checks"])
     parser.add_argument("--collect-only", action="store_true")
+    parser.add_argument("--resources", type=Path, help="frozen resource-only profile for a case")
     args = parser.parse_args()
     if "REANA_SERVER_URL" not in os.environ and "REANA_ACCESS_TOKEN" not in os.environ:
         path = Path.home() / ".config/openmhd/reana-p4n.json"
@@ -117,7 +125,7 @@ def main():
         if args.case in {"build", "checks"}:
             prepare_build(dest, checks=args.case == "checks")
         else:
-            prepare_case(dest, args.case)
+            prepare_case(dest, args.case, args.resources)
         common.submit(command, dest, name)
     # The long run's own deadline is one hour. Reuse the common bounded
     # collector and reattach to that exact workflow if still active.
