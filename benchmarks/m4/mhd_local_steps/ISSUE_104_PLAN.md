@@ -45,3 +45,23 @@ the original `0.005` field limit, magnetic quarter-vs-initial rule and
 Only a general solver correction supported by these controls warrants
 rerunning all unchanged gates on a new solver. No cluster submission or
 64³ evolution is part of this diagnostic registration.
+
+## REANA follow-up
+
+The coordinator authorized short REANA controls after the read-only archived
+clock reduction. The original source and evidence remain pinned. Use a
+separate diagnostic source fixture from `9770fd00` and the normal build
+preflight. Run one four-thread workflow per case. Complete the fine-Heun
+and clock controls on the five failing families. Use the other three archived
+families as negative controls. Retain the completed Mac cases separately
+as exploratory evidence.
+
+Use the archived coarse synchronization times as an additional common
+macro clock for both the original and quarter localized caps in each failing
+family. Keep the two localized ceilings, recompute bin assignments and
+apply every original stage CFL check. Record a prescribed-clock failure
+if a stage rejects or an interval splits. Compare the quarter result on
+this common clock directly with its independently chosen original clock.
+Compare the two localized caps on the common clock against each fine
+Heun reference. This tests the effect of bin allocation at fixed
+synchronization times and separates it from feedback into the macro clock.
