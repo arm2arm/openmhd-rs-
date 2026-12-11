@@ -4,6 +4,7 @@ import argparse
 import hashlib
 from itertools import product
 import json
+import math
 from pathlib import Path
 import subprocess
 import tempfile
@@ -164,7 +165,7 @@ def main():
         picture(frames[-1], args.destination / "latest-voronoi-slice.png", mode, last, vmax)
         with tempfile.TemporaryDirectory() as path:
             tmp = Path(path)
-            repeats = 3 if len(frames) < 24 else 1
+            repeats = math.ceil(4 * FPS / len(frames))
             checks.clear()
             for j, frame in enumerate(frames):
                 filename = tmp / f"state-{j:04d}.png"
