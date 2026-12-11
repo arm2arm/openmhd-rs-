@@ -100,13 +100,19 @@ def run():
     raise SystemExit(rc)
 
 
-def checks(source_gate=False):
+def checks(source_gate=False, optimized=False):
     from remote import OUTPUT, SOURCE, WORK, environment, verify_source
 
     snapshot = json.loads((WORK / "snapshot.json").read_text())
     verify_source(snapshot)
     env = dict(environment(), CARGO_BUILD_JOBS="4", RUST_TEST_THREADS="4")
     receipt = dict(source_revision=snapshot["source_revision"], commands=[])
+    if optimized:
+        test_profile = dict(CARGO_PROFILE_TEST_OPT_LEVEL="1",
+                            CARGO_PROFILE_TEST_DEBUG_ASSERTIONS="true",
+                            CARGO_PROFILE_TEST_OVERFLOW_CHECKS="true")
+        env.update(test_profile)
+        receipt["test_profile"] = test_profile
     tasks = {
         "workspace-clippy.log": ["cargo", "clippy", "--all-targets", "--all-features", "--locked"],
         "workspace-tests.log": ["cargo", "test", "--workspace", "--locked"],
@@ -133,4 +139,5 @@ def checks(source_gate=False):
 
 if __name__ == "__main__":
     {"build": build, "profile-build": lambda: build(jobs=4), "run": run, "checks": checks,
+     "checks-optimized": lambda: checks(optimized=True),
      "source-test": lambda: checks(source_gate=True)}[sys.argv[1]]()
