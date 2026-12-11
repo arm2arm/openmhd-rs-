@@ -47,7 +47,7 @@ fn threaded_error_selection_and_explicit_thread_limits() {
         .unwrap();
         assert_eq!(result.unwrap_err(), "bad 33");
     }
-    for threads in [0, 25] {
+    for threads in [0, parallel::MAX_CLI_THREADS + 1] {
         assert!(parallel::with_threads(threads, || ()).is_err());
     }
     parallel::with_threads(4, || {

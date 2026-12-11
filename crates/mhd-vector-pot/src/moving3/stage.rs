@@ -786,6 +786,7 @@ impl StageGeometry<'_> {
         model: &Model3,
         velocity: &BTreeMap<CellId, Vec3>,
         induction_transport: InductionTransport3,
+        entropy: Option<(&[f64], crate::dual_energy::DualEnergy)>,
     ) -> Result<Rates> {
         self.rates_observing(
             state,
@@ -793,10 +794,12 @@ impl StageGeometry<'_> {
             model,
             velocity,
             induction_transport,
+            entropy,
             |_, _| {},
         )
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub(super) fn rates_observing(
         &self,
         state: &[CellState3],
@@ -804,6 +807,7 @@ impl StageGeometry<'_> {
         model: &Model3,
         velocity: &BTreeMap<CellId, Vec3>,
         induction_transport: InductionTransport3,
+        dual_energy: Option<(&[f64], crate::dual_energy::DualEnergy)>,
         mut observe: impl FnMut(RawPotentialRate3, Vec3),
     ) -> Result<Rates> {
         let g = self.epoch.support.geometry();
@@ -847,6 +851,36 @@ impl StageGeometry<'_> {
         let q_lim = parallel::map(n, |i| {
             limited_on_faces(mesh, i, &q, &q_grad, false, limiter_faces)
         });
+        // Dual energy: the entropy function A = (∫ρA dV)/m of each cell and its
+        // gradient, limited like the gas primitives on the same faces.
+        let entropy = dual_energy.map(|(s, _)| s);
+        let entropy_function = entropy
+            .map(|s| -> Result<_> {
+                if s.len() != n {
+                    return Err("one entropy per cell is required".into());
+                }
+                let values: Vec<[f64; 1]> = mesh
+                    .cells()
+                    .iter()
+                    .zip(s)
+                    .zip(&closed.gas)
+                    .map(|((c, &s), g)| [s / (c.volume * g.density)])
+                    .collect();
+                if !values.iter().all(|a| a[0].is_finite() && a[0] > 0.) {
+                    return Err("entropy function must be finite and positive".into());
+                }
+                let grad: Vec<_> =
+                    parallel::map(n, |i| gradients(&self.epoch.fits[i].linear, &values))
+                        .into_iter()
+                        .collect::<Result<_>>()?;
+                let lim = parallel::map(n, |i| {
+                    limited_on_faces(mesh, i, &values, &grad, false, limiter_faces)
+                });
+                Ok((values, lim))
+            })
+            .transpose()?;
+        let gamma = model.eos.gamma();
+        let shock_mach = dual_energy.map_or(f64::INFINITY, |(_, p)| p.shock_mach);
         enum Donor {
             Linear(Vec<[Vec3; 3]>),
             CompactPoint(Vec<PotentialJet>),
@@ -939,12 +973,44 @@ impl StageGeometry<'_> {
                 magnetic: flux.magnetic,
                 max_speed: flux.max_speed,
             };
-            Ok((entry, target, sample, fallback))
+            // Entropy flux: mass flux times the upwind face value of A, and the
+            // compressive-face shock detector on the two cell states.
+            let dual = entropy_function.as_ref().map(|(a, lim)| {
+                let trace = |i: usize, d: Vec3| {
+                    if limiter_faces.is_some_and(|faces| !faces[j]) {
+                        a[i][0]
+                    } else {
+                        a[i][0] + dot(lim[i][0], d)
+                    }
+                };
+                let mass = flux.fluid[0];
+                let face_entropy = crate::dual_energy::upwind(mass, trace(l, dl), trace(r, dr));
+                let cell = |i: usize| crate::dual_energy::ShockState {
+                    density: q[i][0],
+                    velocity: [q[i][1], q[i][2], q[i][3]],
+                    pressure: q[i][4],
+                };
+                let side =
+                    crate::dual_energy::shock_side(gamma, shock_mach, cell(l), cell(r), f.normal);
+                (f.area * mass * face_entropy, side)
+            });
+            Ok((entry, target, sample, fallback, dual))
         };
-        let mut face_flux = BTreeMap::new();
+        // Face rows in face order; the maps are built once after the commit.
+        let mut face_rows = Vec::with_capacity(mesh.faces().len());
+        let mut entropy_rows = Vec::with_capacity(entropy.map_or(0, |_| mesh.faces().len()));
         let mut solutions = Vec::with_capacity(mesh.faces().len());
         let mut db = vec![[0.; 3]; n];
         let mut face_reconstruction_fallbacks = 0;
+        let mut dual = entropy.map(|_| DualRates {
+            entropy_flux: BTreeMap::new(),
+            entropy_averages: BTreeMap::new(),
+            entropy_rows: Vec::new(),
+            entropy_average_rows: Vec::new(),
+            shocked: vec![false; n],
+            pre_shock: vec![false; n],
+            shock_faces: 0,
+        });
         // One solve per canonical face. Scatter the two incidences in
         // their original order to preserve each cell's floating-point sum.
         parallel::visit_ordered(
@@ -953,7 +1019,7 @@ impl StageGeometry<'_> {
             STAGE_GRAIN,
             solve_face,
             |j, result| -> Result<()> {
-                let (entry, target, sample, fallback) = result?;
+                let (entry, target, sample, fallback, face_dual) = result?;
                 let f = &mesh.faces()[j];
                 let l = f.left;
                 let r = f.right.expect("periodic operator");
@@ -961,117 +1027,182 @@ impl StageGeometry<'_> {
                     db[l] = sub(db[l], target);
                     db[r] = add(db[r], target);
                 }
-                face_flux.insert(g.faces()[j].key, entry);
+                if let (Some(rates), Some((flux, side))) = (dual.as_mut(), face_dual) {
+                    entropy_rows.push([flux]);
+                    if let Some(right_high) = side {
+                        let (high, low) = if right_high { (r, l) } else { (l, r) };
+                        rates.shocked[high] = true;
+                        rates.pre_shock[low] = true;
+                        rates.shock_faces += 1;
+                    }
+                }
+                face_rows.push(entry);
                 solutions.push(sample);
                 face_reconstruction_fallbacks += fallback;
                 Ok(())
             },
         )?;
-        let geom_rate = self.magnetic.rate(&self.epoch.support, &a)?;
-        let cell_rate = |i: usize| -> Result<_> {
-            let c = &mesh.cells()[i];
-            let kinematics = motion.cell(g.cell_ref(i)?)?;
-            let u = closed.auxiliary.sample(c.centroid)?;
-            let relative = sub(kinematics.centroid_velocity, u.value);
-            let fit = &self.epoch.fits[i];
-            let transport = match &donor {
-                Donor::Linear(limited)
-                    if induction_transport == InductionTransport3::DirectionalUpwind =>
-                {
-                    fit.directional_potential_transport(mesh, i, relative, &a, limited)?
-                }
-                Donor::Linear(limited) => {
-                    fit.potential_transport(mesh, i, relative, &a, limited)?
-                }
-                Donor::CompactPoint(jets) => fit.quadratic_potential_transport(
-                    mesh,
-                    i,
-                    relative,
-                    &a,
-                    jets,
-                    FacePotential::LOW_DISSIPATION_POINT,
-                )?,
-            };
-            let mut emf = [0.; 3];
-            let mut area = 0.;
-            for &(j, _) in &fit.samples {
-                let f = &mesh.faces()[j];
-                let sol = &solutions[j];
-                emf = axpy(
-                    emf,
-                    f.area,
-                    sub(sol.electromotive, cross(u.value, sol.magnetic)),
-                );
-                area += f.area;
-            }
-            let mean_source = cross(sub(u.value, model.reference_velocity), model.mean_field);
-            let rate = RawPotentialRate3 {
-                guide_cleaning: add(phi_grad[i], mean_source),
-                electromotive: emf.map(|x| x / area),
-                distortion: std::array::from_fn(|k| {
-                    (0..3).map(|j| u.jacobian[j][k] * a[i][j]).sum()
-                }),
-                relative_velocity: relative,
-                transport,
-            };
-            let cs2 = model.eos.gamma() * q[i][4] / q[i][0];
-            let radius = (3. * c.volume / (4. * std::f64::consts::PI)).cbrt();
-            let cleaning = crate::gauge::Cleaning::default().bounds(cs2.sqrt(), radius)?;
-            let wave_sum: f64 = fit
-                .samples
+        if entropy.is_some() && !entropy_rows.iter().all(|x| x[0].is_finite()) {
+            return Err("nonfinite entropy flux".into());
+        }
+        // The keyed face and cell maps are built while the cell rates are evaluated.
+        let entropy_average_rows: Vec<[f64; 1]> = entropy.map_or_else(Vec::new, |s| {
+            mesh.cells()
                 .iter()
-                .map(|&(j, _)| mesh.faces()[j].area * solutions[j].max_speed)
-                .sum();
-            let mut bound = cleaning
-                .hyperbolic
-                .min(cleaning.diffusive)
-                .min(c.volume / wave_sum);
-            bound = bound.min(fit.transport_time(relative));
-            for k in 0..3 {
-                bound = bound.min(1. / u.jacobian.iter().map(|row| row[k].abs()).sum::<f64>());
-            }
-            for &(j, forward) in &fit.samples {
-                let (peer, _, _) = side(mesh, i, j, forward);
-                let dw = sub(velocity[&c.id], velocity[&mesh.cells()[peer].id]);
-                bound = bound.min(radius / dot(dw, dw).sqrt());
-            }
-            let div_a: f64 = (0..3).map(|k| a_grad[i][k][k]).sum();
-            let cleaning_rate =
-                crate::gauge::Cleaning::default().rate(state[i].phi, div_a, cs2.sqrt(), radius)?;
-            let physical = std::array::from_fn(|k| {
-                (db[i][k] - kinematics.volume_rate * closed.b[i][k]) / c.volume
-            });
-            Ok((rate, cleaning_rate, physical, 0.3 * bound))
-        };
-        let mut raw = Vec::with_capacity(n);
-        let mut chi = Vec::with_capacity(n);
-        let mut target = Vec::with_capacity(n);
-        let mut timestep_limit = f64::INFINITY;
-        parallel::visit_ordered(
-            n,
-            STAGE_BATCH,
-            STAGE_GRAIN,
-            cell_rate,
-            |_, result| -> Result<()> {
-                let (rate, cleaning_rate, physical, bound) = result?;
-                timestep_limit = timestep_limit.min(bound);
-                chi.push(cleaning_rate);
-                raw.push(rate.combine(rate.transport));
-                target.push(physical);
-                observe(rate, physical);
-                Ok(())
+                .zip(s)
+                .map(|(c, &s)| [s / c.volume])
+                .collect()
+        });
+        let (maps, cells) = parallel::overlap(
+            || {
+                let keyed = |rows: &[[f64; 8]]| -> BTreeMap<_, _> {
+                    g.faces()
+                        .iter()
+                        .map(|f| f.key)
+                        .zip(rows.iter().copied())
+                        .collect()
+                };
+                let face_flux = keyed(&face_rows);
+                let entropy_flux: BTreeMap<_, _> = g
+                    .faces()
+                    .iter()
+                    .map(|f| f.key)
+                    .zip(entropy_rows.iter().copied())
+                    .collect();
+                let cells = |rows: &[[f64; 1]]| -> BTreeMap<_, _> {
+                    mesh.cells()
+                        .iter()
+                        .map(|c| c.id)
+                        .zip(rows.iter().copied())
+                        .collect()
+                };
+                let entropy_averages = entropy.map(|_| cells(&entropy_average_rows));
+                let averages: BTreeMap<_, _> = mesh
+                    .cells()
+                    .iter()
+                    .map(|cell| cell.id)
+                    .zip(averages.iter().copied())
+                    .collect();
+                (face_flux, entropy_flux, entropy_averages, averages)
             },
-        )?;
-        let raw_curl = self.magnetic.field(&self.epoch.support, &raw)?;
-        let defect = (0..n)
-            .map(|i| sub(sub(target[i], geom_rate[i]), raw_curl[i]))
-            .collect();
-        let averages = mesh
-            .cells()
-            .iter()
-            .zip(averages)
-            .map(|(cell, average)| (cell.id, average))
-            .collect();
+            || -> Result<_> {
+                let geom_rate = self.magnetic.rate(&self.epoch.support, &a)?;
+                let cell_rate = |i: usize| -> Result<_> {
+                    let c = &mesh.cells()[i];
+                    let kinematics = motion.cell(g.cell_ref(i)?)?;
+                    let u = closed.auxiliary.sample(c.centroid)?;
+                    let relative = sub(kinematics.centroid_velocity, u.value);
+                    let fit = &self.epoch.fits[i];
+                    let transport = match &donor {
+                        Donor::Linear(limited)
+                            if induction_transport == InductionTransport3::DirectionalUpwind =>
+                        {
+                            fit.directional_potential_transport(mesh, i, relative, &a, limited)?
+                        }
+                        Donor::Linear(limited) => {
+                            fit.potential_transport(mesh, i, relative, &a, limited)?
+                        }
+                        Donor::CompactPoint(jets) => fit.quadratic_potential_transport(
+                            mesh,
+                            i,
+                            relative,
+                            &a,
+                            jets,
+                            FacePotential::LOW_DISSIPATION_POINT,
+                        )?,
+                    };
+                    let mut emf = [0.; 3];
+                    let mut area = 0.;
+                    for &(j, _) in &fit.samples {
+                        let f = &mesh.faces()[j];
+                        let sol = &solutions[j];
+                        emf = axpy(
+                            emf,
+                            f.area,
+                            sub(sol.electromotive, cross(u.value, sol.magnetic)),
+                        );
+                        area += f.area;
+                    }
+                    let mean_source =
+                        cross(sub(u.value, model.reference_velocity), model.mean_field);
+                    let rate = RawPotentialRate3 {
+                        guide_cleaning: add(phi_grad[i], mean_source),
+                        electromotive: emf.map(|x| x / area),
+                        distortion: std::array::from_fn(|k| {
+                            (0..3).map(|j| u.jacobian[j][k] * a[i][j]).sum()
+                        }),
+                        relative_velocity: relative,
+                        transport,
+                    };
+                    let cs2 = model.eos.gamma() * q[i][4] / q[i][0];
+                    let radius = (3. * c.volume / (4. * std::f64::consts::PI)).cbrt();
+                    let cleaning = crate::gauge::Cleaning::default().bounds(cs2.sqrt(), radius)?;
+                    let wave_sum: f64 = fit
+                        .samples
+                        .iter()
+                        .map(|&(j, _)| mesh.faces()[j].area * solutions[j].max_speed)
+                        .sum();
+                    let mut bound = cleaning
+                        .hyperbolic
+                        .min(cleaning.diffusive)
+                        .min(c.volume / wave_sum);
+                    bound = bound.min(fit.transport_time(relative));
+                    for k in 0..3 {
+                        bound =
+                            bound.min(1. / u.jacobian.iter().map(|row| row[k].abs()).sum::<f64>());
+                    }
+                    for &(j, forward) in &fit.samples {
+                        let (peer, _, _) = side(mesh, i, j, forward);
+                        let dw = sub(velocity[&c.id], velocity[&mesh.cells()[peer].id]);
+                        bound = bound.min(radius / dot(dw, dw).sqrt());
+                    }
+                    let div_a: f64 = (0..3).map(|k| a_grad[i][k][k]).sum();
+                    let cleaning_rate = crate::gauge::Cleaning::default().rate(
+                        state[i].phi,
+                        div_a,
+                        cs2.sqrt(),
+                        radius,
+                    )?;
+                    let physical = std::array::from_fn(|k| {
+                        (db[i][k] - kinematics.volume_rate * closed.b[i][k]) / c.volume
+                    });
+                    Ok((rate, cleaning_rate, physical, 0.3 * bound))
+                };
+                let mut raw = Vec::with_capacity(n);
+                let mut chi = Vec::with_capacity(n);
+                let mut target = Vec::with_capacity(n);
+                let mut timestep_limit = f64::INFINITY;
+                parallel::visit_ordered(
+                    n,
+                    STAGE_BATCH,
+                    STAGE_GRAIN,
+                    cell_rate,
+                    |_, result| -> Result<()> {
+                        let (rate, cleaning_rate, physical, bound) = result?;
+                        timestep_limit = timestep_limit.min(bound);
+                        chi.push(cleaning_rate);
+                        raw.push(rate.combine(rate.transport));
+                        target.push(physical);
+                        observe(rate, physical);
+                        Ok(())
+                    },
+                )?;
+                let raw_curl = self.magnetic.field(&self.epoch.support, &raw)?;
+                let defect: Vec<_> = (0..n)
+                    .map(|i| sub(sub(target[i], geom_rate[i]), raw_curl[i]))
+                    .collect();
+                Ok((raw, chi, defect, timestep_limit))
+            },
+        );
+        let averages_rows = averages;
+        let (face_flux, entropy_flux, entropy_averages, averages) = maps;
+        let (raw, chi, defect, timestep_limit) = cells?;
+        if let (Some(rates), Some(entropy_averages)) = (dual.as_mut(), entropy_averages) {
+            rates.entropy_flux = entropy_flux;
+            rates.entropy_averages = entropy_averages;
+            rates.entropy_rows = entropy_rows;
+            rates.entropy_average_rows = entropy_average_rows;
+        }
         if !timestep_limit.is_finite() || timestep_limit <= 0. {
             return Err("invalid MHD timestep limit".into());
         }
@@ -1082,7 +1213,11 @@ impl StageGeometry<'_> {
             defect,
             face_flux,
             averages,
+            epoch: g.epoch(),
+            face_rows,
+            average_rows: averages_rows,
             face_reconstruction_fallbacks,
+            dual,
         })
     }
 }

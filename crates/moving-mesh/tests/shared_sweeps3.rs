@@ -344,3 +344,191 @@ fn exchange_requires_exact_face_owner_and_stage_catalogs() {
     missing.pop_last();
     assert!(e.exchanges(&all, &missing, None).is_err());
 }
+
+/// Neumaier accumulation as in the reference implementation.
+#[derive(Clone, Copy, Default)]
+struct Neumaier(f64, f64);
+impl Neumaier {
+    fn add(&mut self, x: f64) {
+        let next = self.0 + x;
+        self.1 += if self.0.abs() >= x.abs() {
+            (self.0 - next) + x
+        } else {
+            (x - next) + self.0
+        };
+        self.0 = next;
+    }
+}
+
+type Keyed<const N: usize> = (BTreeMap<FaceKey3, [f64; N]>, BTreeMap<CellId, [f64; N]>);
+
+/// The serial keyed exchange that the row implementation replaced.
+fn keyed_reference<const N: usize>(
+    s: &SharedSweeps3,
+    physical: &BTreeMap<FaceKey3, [f64; N]>,
+    old: &BTreeMap<CellId, [f64; N]>,
+    predicted: Option<&BTreeMap<CellId, [f64; N]>>,
+) -> Keyed<N> {
+    let mut sums: BTreeMap<_, _> = old
+        .keys()
+        .map(|&id| (id, [Neumaier::default(); N]))
+        .collect();
+    let mut faces = BTreeMap::new();
+    for (&key, face) in s.faces() {
+        let mut ex = physical[&key];
+        match key {
+            FaceKey3::Interior { lo, hi, .. } if lo != hi => {
+                for (k, x) in ex.iter_mut().enumerate() {
+                    let mean = match predicted {
+                        Some(q) => {
+                            0.25 * old[&lo][k]
+                                + 0.25 * old[&hi][k]
+                                + 0.25 * q[&lo][k]
+                                + 0.25 * q[&hi][k]
+                        }
+                        None => 0.5 * old[&lo][k] + 0.5 * old[&hi][k],
+                    };
+                    *x = (-mean).mul_add(face.correction, *x);
+                }
+                for (k, x) in ex.iter().enumerate() {
+                    sums.get_mut(&lo).unwrap()[k].add(-*x);
+                    sums.get_mut(&hi).unwrap()[k].add(*x);
+                }
+            }
+            FaceKey3::Interior { .. } => {}
+            FaceKey3::Boundary { cell, .. } => {
+                for (acc, x) in sums.get_mut(&cell).unwrap().iter_mut().zip(ex) {
+                    acc.add(-x);
+                }
+            }
+        }
+        faces.insert(key, ex);
+    }
+    let cells = sums
+        .into_iter()
+        .map(|(id, s)| (id, s.map(|n| n.0 + n.1)))
+        .collect();
+    (faces, cells)
+}
+
+#[test]
+fn row_exchanges_reproduce_the_keyed_serial_sums_on_every_team() {
+    let periodic = unit(Boundary3::Periodic);
+    let b = 0.382_683_432_365_089_8;
+    let c = 0.923_879_532_511_286_7;
+    let (sites, speeds) = shear_lattice(&[b, c, c, b, -b, -c, -c, -b]);
+    let initial = HalfSpaceOracle3::build_indexed_periodic(periodic, &sites).unwrap();
+    let dt = 1.0 / 400.0;
+    let endpoints = generator_endpoints3(&initial, &speeds, dt).unwrap();
+    let end = HalfSpaceOracle3::build_indexed_periodic(periodic, &endpoints).unwrap();
+    let old_rates = prescribed_motion_rates3(&initial, &speeds, [0.; 3]).unwrap();
+    let next_rates = prescribed_motion_rates3(&end, &speeds, [0.; 3]).unwrap();
+    let euler = SharedSweeps3::euler(&initial, &old_rates, &end, dt).unwrap();
+    let heun = SharedSweeps3::heun(&initial, &old_rates, &end, &next_rates, dt).unwrap();
+    assert!(end.faces().len() > initial.faces().len());
+
+    // Each union face names its own key in the endpoint geometries that have it.
+    for s in [&euler, &heun] {
+        assert_eq!(s.endpoint_faces().len(), s.faces().len());
+        assert_eq!(s.owners().len(), initial.cells().len());
+        for (key, [start, finish]) in s.faces().keys().zip(s.endpoint_faces()) {
+            for (geometry, index) in [(&initial, start), (&end, finish)] {
+                match index {
+                    Some(i) => assert_eq!(geometry.faces()[*i].key, *key),
+                    None => assert!(geometry.faces().iter().all(|f| f.key != *key)),
+                }
+            }
+        }
+    }
+
+    let value = |i: usize, k: usize| (0.37 * i as f64 + 1.3 * k as f64).sin() + 2.0;
+    let physical: BTreeMap<_, _> = heun
+        .faces()
+        .keys()
+        .enumerate()
+        .map(|(j, &key)| {
+            (
+                key,
+                std::array::from_fn::<f64, 3, _>(|k| 1e-3 * value(j, k)),
+            )
+        })
+        .collect();
+    let cells = |shift: usize| -> BTreeMap<_, _> {
+        initial
+            .cells()
+            .iter()
+            .enumerate()
+            .map(|(i, c)| {
+                (
+                    c.generator.id,
+                    std::array::from_fn::<f64, 3, _>(|k| value(i + shift, k)),
+                )
+            })
+            .collect()
+    };
+    let (old, predicted) = (cells(0), cells(7));
+    let bits = |x: &[f64; 3]| x.map(f64::to_bits);
+    for (s, stage) in [(&euler, None), (&heun, Some(&predicted))] {
+        let (faces, increments) = keyed_reference(s, &physical, &old, stage);
+        for threads in [1, 2, 3, 8] {
+            let actual = mhd_parallel::with_threads(threads, || {
+                s.exchanges(&physical, &old, stage).unwrap()
+            })
+            .unwrap();
+            assert!(actual.faces.keys().eq(faces.keys()));
+            assert!(actual.faces.values().map(bits).eq(faces.values().map(bits)));
+            assert!(actual.cell_increments.keys().eq(increments.keys()));
+            assert!(
+                actual
+                    .cell_increments
+                    .values()
+                    .map(bits)
+                    .eq(increments.values().map(bits)),
+                "{threads} threads"
+            );
+        }
+    }
+}
+
+#[test]
+fn row_exchanges_reproduce_the_keyed_serial_sums_with_wall_faces() {
+    let (g, w) = smooth();
+    let (_, e, t) = stages(&g, &w, 0.125);
+    assert!(
+        t.faces()
+            .keys()
+            .any(|k| matches!(k, FaceKey3::Boundary { .. }))
+    );
+    let physical: BTreeMap<_, _> = t
+        .faces()
+        .keys()
+        .enumerate()
+        .map(|(j, &key)| (key, [0.1 * j as f64 - 0.3, 0.25]))
+        .collect();
+    let cells = |base: f64| -> BTreeMap<_, _> {
+        g.cells()
+            .iter()
+            .enumerate()
+            .map(|(i, c)| (c.generator.id, [base + i as f64, base / (1.0 + i as f64)]))
+            .collect()
+    };
+    let (old, predicted) = (cells(1.0), cells(7.0));
+    let bits = |x: &[f64; 2]| x.map(f64::to_bits);
+    for (s, stage) in [(&e, None), (&t, Some(&predicted))] {
+        let (faces, increments) = keyed_reference(s, &physical, &old, stage);
+        for threads in [1, 4] {
+            let actual = mhd_parallel::with_threads(threads, || {
+                s.exchanges(&physical, &old, stage).unwrap()
+            })
+            .unwrap();
+            assert!(actual.faces.values().map(bits).eq(faces.values().map(bits)));
+            assert!(
+                actual
+                    .cell_increments
+                    .values()
+                    .map(bits)
+                    .eq(increments.values().map(bits))
+            );
+        }
+    }
+}

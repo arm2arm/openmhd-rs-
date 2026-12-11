@@ -66,6 +66,9 @@ impl Simulation {
         self.checkpoint_version(metadata, 2)
     }
     fn checkpoint_version(&self, metadata: &[u8], version: u64) -> Result<Vec<u8>, String> {
+        if self.dual.is_some() {
+            return Err("dual-energy states have no checkpoint format".into());
+        }
         self.validate_version(version)?;
         if mesh_io::mesh_bytes(&self.state.mesh)? != mesh_io::mesh_bytes(&self.geometry.mesh)? {
             return Err("accepted mesh/cache mismatch".into());
@@ -335,6 +338,7 @@ impl Simulation {
             initial_mean,
             // Recomputed from the restored state: the same inputs give the same closure.
             closure: None,
+            dual: None,
         };
         sim.validate_version(version)?;
         sim.primitives()?;

@@ -11,6 +11,7 @@ pub mod auxiliary3;
 pub mod benchmarks;
 pub mod ct;
 pub mod diagnostics;
+pub mod dual_energy;
 pub mod gauge;
 pub mod general;
 pub mod moving3;

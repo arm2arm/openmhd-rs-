@@ -1,0 +1,56 @@
+{
+  "schema": "openmhd-dual-energy-newton-attempt-v1",
+  "source_commit": "58317933bb5fc3d5c3add30ce84ff8684a861170",
+  "campaign": "dual-energy-20261210-58317933",
+  "outcome": "pre_evolution_runner_failure",
+  "attempts": {
+    "fixed": {
+      "slurm_job_id": 1562,
+      "started_utc": "2026-12-10T15:01:00Z",
+      "finished_utc": "2026-12-10T15:02:21Z",
+      "wall_seconds": 81.0,
+      "node_hours": 0.00375,
+      "returncode": 1,
+      "argv": [
+        "--projected-initial-v1",
+        "--dual-energy-v1",
+        "evolve",
+        "periodic-orszag-tang-v1",
+        "64",
+        "8",
+        "fixed",
+        "1.0",
+        "6144"
+      ],
+      "binary_sha256": "08579123c3419201498ffc9596bc852f972ce2753ea4e6f5ef725969956d5e69",
+      "trace_bytes": 0,
+      "evolution_error": "srun: error: nnew001: task 0: Exited with exit code 2\nsrun: Terminating StepId=1562.1\n[2026-12-10T16:02:21.564] error: execve(): /usr/bin/time: No such file or directory",
+      "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)",
+      "frozen_checks": "unexecuted"
+    },
+    "rigid-rest": {
+      "slurm_job_id": 1563,
+      "started_utc": "2026-12-10T15:01:00Z",
+      "finished_utc": "2026-12-10T15:02:21Z",
+      "wall_seconds": 81.0,
+      "node_hours": 0.00375,
+      "returncode": 1,
+      "argv": [
+        "--projected-initial-v1",
+        "--dual-energy-v1",
+        "evolve",
+        "periodic-orszag-tang-v1",
+        "64",
+        "8",
+        "rigid-rest",
+        "1.0",
+        "6144"
+      ],
+      "binary_sha256": "7bd4343e718a9e28438b66ccd37648e16b6e248cc7fbfe565ae1fccdf6a7c301",
+      "trace_bytes": 0,
+      "evolution_error": "srun: error: nnew001: task 0: Exited with exit code 2\nsrun: Terminating StepId=1563.1\n[2026-12-10T16:02:21.135] error: execve(): /usr/bin/time: No such file or directory",
+      "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)",
+      "frozen_checks": "unexecuted"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "openmhd-dual-energy-validation-freeze-v1",
+  "frozen_utc": "2026-12-10",
+  "base_commit": "d528937666f2624900efcb2d3e929162575f4da9",
+  "switch": {"name": "dual-energy-entropy-v1", "flag": "--dual-energy-v1", "cold_fraction": 0.1, "shock_mach": 1.1},
+  "c03_vortex": {
+    "execution": "Newton, one independent run per motion, exact pushed source commit containing this freeze",
+    "argv_prefix": ["--projected-initial-v1", "--dual-energy-v1", "evolve", "periodic-orszag-tang-v1", "64", "8"],
+    "motions": ["fixed", "rigid-rest"],
+    "argv_suffix": ["1.0", "6144"],
+    "step_cap_per_axis": 96,
+    "required": "Complete to t=1 with finite, strictly positive density and thermal pressure at every predictor and corrector closure and at the endpoint",
+    "measurements": {
+      "stage_minima": ["pressure", "density"],
+      "raw_budget": "Report maximum absolute normalized residual for each conserved variable by stage and endpoint, and verdict against the historical 1e-10 limit, including any raw energy failure",
+      "corrected_budget": "Subtract prior accepted injection plus the current closure injection from the energy difference before normalizing. Compare all components to the same historical 1e-10 limit",
+      "divergence": "Report the native limited-face dimensionless RMS against the historical 0.1 limit",
+      "accuracy": "Use the existing C03 volume-weighted per-field L1 and magnetic spectrum comparisons on the common 16^3 grid against the pinned Athena++ CT 128^3 endpoint. Report each verdict against the original vortex limits."
+    },
+    "c03_limits": {
+      "path": "benchmarks/m2/c03/freeze_v1.json",
+      "sha256": "9f39fc1d5c6feaaa4d70553b8cf847058976fbd7079389fc56c56525203d8771",
+      "keys": ["limits.every_stage.budget", "limits.divergence", "limits.accuracy.periodic-orszag-tang-v1"]
+    },
+    "ct_reference": {
+      "path": "benchmarks/m2/c03/reference_accuracy_v1.json",
+      "sha256": "4639fffc682d0820a60d9fdf04ac27a49d1907129b0552ae79d9d6dcba2ac7f5",
+      "endpoint_bytes": 236834132,
+      "endpoint_sha256": "c960f3a67b4b7b695e56ee662b92e02a9d629c95c34ee9e7dddee1bb38703485"
+    }
+  },
+  "m1_brio_wu": {
+    "execution": "Mac, every case with the switch on and off",
+    "candidate_argv": ["--profile", "bulk-frame-heun-quadratic-v1", "--projection-screening", "1", "--riemann", "hlld-pressure", "--potential-limiter", "smooth-extrema"],
+    "projection": "iterative",
+    "short": {"configuration_source": "scripts/run_shock_repro.py", "nx": [256], "ny": 4, "time": 0.01, "jitter": [0, 0.15], "pairs": 4},
+    "full": {"configuration_source": "scripts/run_m1_physics.py", "nx": [256, 512, 1024], "ny": 4, "time": 0.1, "meshes": ["regular", "planar", "columns"], "pairs": 18},
+    "boosts": [[0, 0, 0], [2, -1, 0]],
+    "requirements": {
+      "positive": "Both variants complete with positive density and pressure at accepted closures",
+      "on_off_scaled_l1": "At the endpoint pair cells by row ID, weight by switch-off cell volume and divide by total volume and the registered Brio field scales (all 1)",
+      "on_off_scaled_l1_max": {"rho": 0.003, "p": 0.004, "vx": 0.003, "by": 0.004},
+      "registered_gates": "Evaluate the registered short-screen and full Brio gates in both variants, subtracting cumulative accepted injection from the energy budget at each sampled time",
+      "entropy_and_shocked_max_per_closure": 0
+    },
+    "report": ["entropy and pre_shock overlap", "entropy-branch cells within two nominal x cells of reference shock positions, in the unboosted chart"]
+  },
+  "switch_off_identity": {
+    "execution": "Mac, release binaries built with the same toolchain and flags from the base and candidate commits",
+    "required": "Byte equality of native scientific output and success for both builds",
+    "c03": {"n": 8, "threads": 2, "cap_count": 4, "fixtures_and_endpoints": {"periodic-blast-v1": 0.0001220703125, "periodic-orszag-tang-v1": 0.001953125, "c03-field-advection-v1:sphere": 0.0078125, "c03-field-advection-v1:tube_z": 0.0078125}, "motions": ["fixed", "rigid-rest", "boost-b1", "boost-b2"], "projected_controls": "Run benchmarks/m2/c03/check_projected_controls.py for both builds if local F02 targets are available"},
+    "m1": {"candidate_cases": ["brio-wu", "orszag-tang", "alfven"], "default_profile_case": "alfven", "n": 16, "time": 0.01},
+    "c02": "Compare archived C02 projected-initial standing and travelling full-period fixed and rigid traces at 8^3 and 16^3 if archived case arguments are available",
+    "workspace_tests": "cargo test --workspace on both trees, comparing success rather than elapsed times or harness order"
+  }
+}

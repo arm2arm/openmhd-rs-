@@ -1,0 +1,87 @@
+{
+  "schema": "openmhd-dual-energy-newton-launch-v1",
+  "source_commit": "58317933bb5fc3d5c3add30ce84ff8684a861170",
+  "campaign": "dual-energy-20261210-58317933",
+  "queued_utc": "2026-12-10",
+  "partition": "pilot",
+  "independent_jobs": true,
+  "threads_per_job": 8,
+  "memory_gib_per_job": 48,
+  "wall_limit_hours": 48,
+  "expected_wall_hours_per_job": 26,
+  "expected_node_hours_per_job": 4.333333333333333,
+  "jobs": {
+    "fixed": {
+      "slurm_job_id": 1562,
+      "input_sha256": {
+        "../source.tar.gz": "3673fd90888eae0194f1eb3eebd28b429f73e49e677016a25960cc56035d1608",
+        "../run_vortex.sbatch": "906357e991f25346181b6e7094022cc2522099278d6e2b4bbfc9fdb4a3e1f3e7",
+        "source.txt": "ad0bdbfbb1ba86b0675412741779b2a48d1959fe7f6c02c5c271b8b6dbf6b7bf",
+        "freeze_v1.json": "c3ae66b628765c853b301ef92f795995c389bfc0177afe53d4a7ffeb160f2abb",
+        "case.json": "fdae5bcea11e5eb7ff0b0caf9b5e5f7bf4d7984b7839bb93361d6c1619a50b43"
+      },
+      "source_commit": "58317933bb5fc3d5c3add30ce84ff8684a861170",
+      "motion": "fixed",
+      "argv": [
+        "--projected-initial-v1",
+        "--dual-energy-v1",
+        "evolve",
+        "periodic-orszag-tang-v1",
+        "64",
+        "8",
+        "fixed",
+        "1.0",
+        "6144"
+      ],
+      "threads": 8,
+      "wall_limit_hours": 48,
+      "memory_gib": 48,
+      "initial_reference_mac": {
+        "bytes": 90177840,
+        "sha256": "e6b291943bd6ddc7f1064a667ec6cc73651f4a56f72b98ee625d7ae2701c61b8"
+      },
+      "ct_reference": {
+        "path": "benchmarks/m2/c03/reference_accuracy_v1.json",
+        "sha256": "4639fffc682d0820a60d9fdf04ac27a49d1907129b0552ae79d9d6dcba2ac7f5",
+        "endpoint_bytes": 236834132,
+        "endpoint_sha256": "c960f3a67b4b7b695e56ee662b92e02a9d629c95c34ee9e7dddee1bb38703485"
+      }
+    },
+    "rigid-rest": {
+      "slurm_job_id": 1563,
+      "input_sha256": {
+        "../source.tar.gz": "3673fd90888eae0194f1eb3eebd28b429f73e49e677016a25960cc56035d1608",
+        "../run_vortex.sbatch": "906357e991f25346181b6e7094022cc2522099278d6e2b4bbfc9fdb4a3e1f3e7",
+        "source.txt": "ad0bdbfbb1ba86b0675412741779b2a48d1959fe7f6c02c5c271b8b6dbf6b7bf",
+        "freeze_v1.json": "c3ae66b628765c853b301ef92f795995c389bfc0177afe53d4a7ffeb160f2abb",
+        "case.json": "21b42fa177b99ae0cc5b80f579daa34764f8fed211cad06049766846b210f3c8"
+      },
+      "source_commit": "58317933bb5fc3d5c3add30ce84ff8684a861170",
+      "motion": "rigid-rest",
+      "argv": [
+        "--projected-initial-v1",
+        "--dual-energy-v1",
+        "evolve",
+        "periodic-orszag-tang-v1",
+        "64",
+        "8",
+        "rigid-rest",
+        "1.0",
+        "6144"
+      ],
+      "threads": 8,
+      "wall_limit_hours": 48,
+      "memory_gib": 48,
+      "initial_reference_mac": {
+        "bytes": 90177845,
+        "sha256": "b1558f8cc9b25a562e49363bf813c3e08da1eaf2aded09cd1b943ff5a6cab506"
+      },
+      "ct_reference": {
+        "path": "benchmarks/m2/c03/reference_accuracy_v1.json",
+        "sha256": "4639fffc682d0820a60d9fdf04ac27a49d1907129b0552ae79d9d6dcba2ac7f5",
+        "endpoint_bytes": 236834132,
+        "endpoint_sha256": "c960f3a67b4b7b695e56ee662b92e02a9d629c95c34ee9e7dddee1bb38703485"
+      }
+    }
+  }
+}

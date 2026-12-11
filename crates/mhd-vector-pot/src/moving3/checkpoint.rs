@@ -177,6 +177,9 @@ impl PeriodicMhd3 {
     /// Save the last accepted state and opaque caller metadata. The SHA-256
     /// envelope covers the case data, executable identity and rebuild witness.
     pub fn checkpoint_bytes(&self, metadata: &[u8]) -> Result<Vec<u8>> {
+        if self.dual.is_some() {
+            return Err("dual-energy states have no checkpoint format".into());
+        }
         let mut w = Encoder::new();
         let metric = self.methods.magnetic == MagneticReconstruction3::PeriodicMetric;
         let low_dissipation = self.methods.induction == InductionTransport3::LowDissipationPoint;

@@ -1,0 +1,4721 @@
+{
+  "reference_sha256": "9fd60e9c2e15939f4e9f162451cec12b8324910d3e1b59d192a78c8be606a878",
+  "reference_shock_x_at_t_0p1": [
+    0.969970703125,
+    1.1429443359375
+  ],
+  "groups": {
+    "short": {
+      "runs": {
+        "off/j0.0_base": {
+          "config": {
+            "name": "j0.0_base",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.0,
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.01,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true
+          },
+          "diagnostics": {
+            "min_density": 0.11510403488897047,
+            "min_pressure": 0.06797507544678671,
+            "max_raw_accepted_budget": 3.989011849881263e-15,
+            "max_corrected_sampled_budget": 2.7424456467933686e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0,
+              "L1": 0.0
+            },
+            "final": {
+              "max": 3.3306690738754696e-16,
+              "L1": 6.223320470066795e-17
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.03866808408933628,
+          "seconds": 1.194498375,
+          "sha256": {
+            "geometry.json": "76eea6704383ecae2c277e078b55f0b06dd7ef5035005890d6f48166bc03bcdd",
+            "summary.json": "89c29296980ba932641d46e73e358b8fe2e5d9cd73b44d194bd97cf05035078b",
+            "timing.json": "972809e639157334439035de87a28b898de79619b87f9d6bd0582b43f7c51a02",
+            "run.log": "40f9bd4d3823198912fa335f85a297999613788e29d7df513dec8eeab93178d3",
+            "history.json": "d0ee4698f409e340ac8008a5005557fdc5fba35f6252fe53ca1d467079d114c1",
+            "initial.csv": "278f15295a96a9c529b04ae87652f7a9700505b00bcc0008705d00b355001c17",
+            "physics.json": "a7b6696b9e6e3feefe70759cd3ceb6250d38a70a86c6cdfcd9d64851ade7c338",
+            "accepted_diagnostics.csv": "cd8651c4dea88e2e83e785d3caf5c1a4f8b79cfd56624a55c565fc9ec6141a56",
+            "final.csv": "d3c831167b35230c5c2a3a5b7c64e514a56d9d94fca45ca91b503097a647acae",
+            "run.json": "df51094d96e417ea3895055d296e3184578dd589d3706712d6e7e849f6213752",
+            "final_shock_faces.csv": "0ffe53a57ffb745a48550efc556f0e30a67d5dc53c924b1a9724d39c5adbb2d9"
+          }
+        },
+        "off/j0.0_boost": {
+          "config": {
+            "name": "j0.0_boost",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.0,
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.01,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true
+          },
+          "diagnostics": {
+            "min_density": 0.11510403488897036,
+            "min_pressure": 0.06797507544679049,
+            "max_raw_accepted_budget": 8.71322478888298e-15,
+            "max_corrected_sampled_budget": 7.572207257005447e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0,
+              "L1": 0.0
+            },
+            "final": {
+              "max": 1.1102230246251565e-15,
+              "L1": 8.586881206085195e-17
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.038668084089336245,
+          "seconds": 1.218352916,
+          "sha256": {
+            "geometry.json": "00e09600d2e9d476e43563068323ac6f701e4fb95ddeb8b62d651c584b742a02",
+            "summary.json": "eda3f5a0b3ce3c558eca7de09b881727ce86a75c8511fbd40e193fcdc2e32d30",
+            "timing.json": "81b06b340dd60727df706d41eb3bd357e21c933ea20e8ff258b03e8ce412d401",
+            "run.log": "4f1bf36051197e842ef3b0902e096a5ac56087ba6d5784e2f6819275847f4fc3",
+            "history.json": "711913b00f3fc371e0af51d76cc93f862c716b7ef34a6ec95e15ab0da0d65435",
+            "initial.csv": "32b29592f207dfaa0c0a1ff665fa26fa5d04f20f4f4dac1c1c6cd18a611085e8",
+            "physics.json": "1a5a2f8f67608ff0310c886872588b1af2a3d2679af4dde40cd366213cdc45f2",
+            "accepted_diagnostics.csv": "c18121a8ee7514bf09b9fd05b32d692b0594820dc0c156758de7feefcce53b24",
+            "final.csv": "95f0a54b1fdb23f7849d5f479a9032bc454c082b0593ba79ed32437c6814c0ef",
+            "run.json": "3ee22554ab607f65aa4b15d345dfd1c78d0c7b83ab08d223749ddd5b303d35d4",
+            "final_shock_faces.csv": "862de05495e07ecf6c459ce20bec415deb63303a97434162812cca1c50ad5042"
+          }
+        },
+        "off/j0.15_base": {
+          "config": {
+            "name": "j0.15_base",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.15,
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.01,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true
+          },
+          "diagnostics": {
+            "min_density": 0.11445868289562397,
+            "min_pressure": 0.04107574908677536,
+            "max_raw_accepted_budget": 1.4958794437054742e-15,
+            "max_corrected_sampled_budget": 7.479397218527371e-16
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0356737724393269,
+              "L1": 0.0005867731903898536
+            },
+            "final": {
+              "max": 0.03757375433195009,
+              "L1": 0.0011440321346637935
+            },
+            "gate_applies": false,
+            "passed": null
+          },
+          "signal_travel_x": 0.03919837442891128,
+          "seconds": 1.98749025,
+          "sha256": {
+            "geometry.json": "5da3cfe5a0ab28a671526f51473786941e8ab2ac92ac4962d5dddf639cb80b1d",
+            "summary.json": "28ae11300ddd7a5195400c8df3b55acb6c397477a208e3a1d44cb3c72258be99",
+            "timing.json": "2150785f4804d62b1c487bba16aff0159df7bde9b8a9b46bddcfffc3b2fd4f55",
+            "run.log": "ba53ae08d46b4bf930e3ca89597cb37aa60a23b10bdc9fada9f852f42472ab14",
+            "history.json": "78be74a0720fc31fb0fe4cea09e40f0925152446a8605f71fb634e6d0847d82c",
+            "initial.csv": "7741bfdb9869fb62413b0e88b4b91785868ceae989710ce46e126a4ad60aa534",
+            "physics.json": "d6d6ede122e64f0721becb2bae9f7ab484528aebbbcd7810733cb3db9366c16a",
+            "accepted_diagnostics.csv": "d9289992cb74970e7ee7adbc9d3390e1377af80fc4dde47a0efe1d93327e71d1",
+            "final.csv": "eeac123a1cd02df567e569ac07dcee23098907ef6454c8d3a9dcb364a451f833",
+            "run.json": "4d3e2b0529113f4ac9765cc7b1af5c84031745332656ce9a9a3be806d1f0a714",
+            "final_shock_faces.csv": "bece67dbab78b3178d20ab098a69d4beac871fffdb337e6d29e3bcb90fd6800c"
+          }
+        },
+        "off/j0.15_boost": {
+          "config": {
+            "name": "j0.15_boost",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.15,
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.01,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true
+          },
+          "diagnostics": {
+            "min_density": 0.11445868289562394,
+            "min_pressure": 0.04107574908677614,
+            "max_raw_accepted_budget": 2.385763930289388e-15,
+            "max_corrected_sampled_budget": 3.972054645195638e-16
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0356737724393269,
+              "L1": 0.0005867731903898536
+            },
+            "final": {
+              "max": 0.037573754331948206,
+              "L1": 0.0011440321346637913
+            },
+            "gate_applies": false,
+            "passed": null
+          },
+          "signal_travel_x": 0.0391983744289113,
+          "seconds": 2.035708667,
+          "sha256": {
+            "geometry.json": "9afd5abbdb16c629ef064a818b013dbcb20961ea01e7810e8e46be701ba44c11",
+            "summary.json": "a06bfec600fe8da8e1f64cca3e753ba49f60acb051f16e1fb5da3af23a6b479c",
+            "timing.json": "aaeac7086f62d69f5625767425e9dcea5ec3a553e35eff7a8e9b685f62810619",
+            "run.log": "3d3e57c54f10304720d6cbe8fadf58b4d3f6dc93027d6e08a7354068a1519a33",
+            "history.json": "5f851a9f4e3a336bd88abbe7986f89a645d7327c3d755bad893e8380652a3588",
+            "initial.csv": "f328ff9dfa652533143d75882fdaaa1184d59fe2c51773d4c3fd4ef527ea2f6f",
+            "physics.json": "70880a70bf72df84887672dd06ca73ad887d3c1e43e0fba6a64b9a2050782f96",
+            "accepted_diagnostics.csv": "c694ae129cee67e63feef26be8b2cdc8ec9ea764fe768100c82a90088c5b0cff",
+            "final.csv": "310fbcecb67e13633af9b33e0c43712d638f6d97cb66d17668a05b30fe3d7179",
+            "run.json": "e44043522e1bda3ff62679cee1efe669bcbc4b10ae1400c1f79eb7fe131ef38c",
+            "final_shock_faces.csv": "f8ce6e1689aadcc23a368e8a6dad83e5aea6d6e684587911380b30389662b118"
+          }
+        },
+        "on/j0.0_base": {
+          "config": {
+            "name": "j0.0_base",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.0,
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.01,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.11510403488897047,
+            "min_pressure": 0.06797507544678671,
+            "max_raw_accepted_budget": 3.989011849881263e-15,
+            "closure_counts": {
+              "entropy": 0,
+              "cold": 0,
+              "shocked": 1640,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 0,
+              "injected": 0.0,
+              "entropy_near_reference_shocks": [
+                0,
+                0
+              ]
+            },
+            "max_corrected_sampled_budget": 2.7424456467933686e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0,
+              "L1": 0.0
+            },
+            "final": {
+              "max": 3.3306690738754696e-16,
+              "L1": 6.223320470066795e-17
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.03866808408933628,
+          "seconds": 1.232646083,
+          "sha256": {
+            "geometry.json": "76eea6704383ecae2c277e078b55f0b06dd7ef5035005890d6f48166bc03bcdd",
+            "summary.json": "ceb39c5e3537aff3af7ec9cf9dcf2004c604d62e974c3374514111b705ec9e60",
+            "timing.json": "8f72a9911b7f81e751d6be8a0e8effa59493f776144d265e6c5d0034761cfaa8",
+            "run.log": "af406658fb8ecac7a73530044250cb7fff272cfe6a78892708788f0e000554da",
+            "dual_energy_cells.csv": "8947a43048e1c165439289dd9c60e798df74463dd3058bae58a5ff4ac7578393",
+            "history.json": "d0ee4698f409e340ac8008a5005557fdc5fba35f6252fe53ca1d467079d114c1",
+            "dual_energy.csv": "c47650b7c0e1e6e4c031860ec79b866d77768f7d859fb98ab4e684b2a0ecf844",
+            "initial.csv": "278f15295a96a9c529b04ae87652f7a9700505b00bcc0008705d00b355001c17",
+            "physics.json": "a7b6696b9e6e3feefe70759cd3ceb6250d38a70a86c6cdfcd9d64851ade7c338",
+            "accepted_diagnostics.csv": "cd8651c4dea88e2e83e785d3caf5c1a4f8b79cfd56624a55c565fc9ec6141a56",
+            "final.csv": "d3c831167b35230c5c2a3a5b7c64e514a56d9d94fca45ca91b503097a647acae",
+            "run.json": "d142c115be93beca2d5a4cd1a6db2e44f2d8a0b2d268df78b43045fcfc937d05",
+            "final_shock_faces.csv": "0ffe53a57ffb745a48550efc556f0e30a67d5dc53c924b1a9724d39c5adbb2d9"
+          }
+        },
+        "on/j0.0_boost": {
+          "config": {
+            "name": "j0.0_boost",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.0,
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.01,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.11510403488897036,
+            "min_pressure": 0.06797507544679049,
+            "max_raw_accepted_budget": 8.71322478888298e-15,
+            "closure_counts": {
+              "entropy": 0,
+              "cold": 0,
+              "shocked": 1640,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 0,
+              "injected": 0.0,
+              "entropy_near_reference_shocks": [
+                0,
+                0
+              ]
+            },
+            "max_corrected_sampled_budget": 7.572207257005447e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0,
+              "L1": 0.0
+            },
+            "final": {
+              "max": 1.1102230246251565e-15,
+              "L1": 8.586881206085195e-17
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.038668084089336245,
+          "seconds": 1.246895542,
+          "sha256": {
+            "geometry.json": "00e09600d2e9d476e43563068323ac6f701e4fb95ddeb8b62d651c584b742a02",
+            "summary.json": "8abdaa6e78f8b2dc0ba0606edcac76ebc7cd19ace56f3368fd62aec9a3636f9a",
+            "timing.json": "564f09d76d18e1be757485a03f53692e4b494eb1932a09406c4eac513a2e472c",
+            "run.log": "a24c9714b9fc8fc6d92137b1bfb6040a7bc56ae3032e90cbf65fbc0176f7f26b",
+            "dual_energy_cells.csv": "8947a43048e1c165439289dd9c60e798df74463dd3058bae58a5ff4ac7578393",
+            "history.json": "711913b00f3fc371e0af51d76cc93f862c716b7ef34a6ec95e15ab0da0d65435",
+            "dual_energy.csv": "5703d590055aecefded1aff81e4f9b516e51679fc95515099db44b865cd6177c",
+            "initial.csv": "32b29592f207dfaa0c0a1ff665fa26fa5d04f20f4f4dac1c1c6cd18a611085e8",
+            "physics.json": "1a5a2f8f67608ff0310c886872588b1af2a3d2679af4dde40cd366213cdc45f2",
+            "accepted_diagnostics.csv": "c18121a8ee7514bf09b9fd05b32d692b0594820dc0c156758de7feefcce53b24",
+            "final.csv": "95f0a54b1fdb23f7849d5f479a9032bc454c082b0593ba79ed32437c6814c0ef",
+            "run.json": "68d5a62b235f6a17e59a0f098e989cee7454ac8d128115c42d157a13609e28f8",
+            "final_shock_faces.csv": "862de05495e07ecf6c459ce20bec415deb63303a97434162812cca1c50ad5042"
+          }
+        },
+        "on/j0.15_base": {
+          "config": {
+            "name": "j0.15_base",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.15,
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.01,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.11422239902714831,
+            "min_pressure": 0.0657970941253958,
+            "max_raw_accepted_budget": 4.2225402079204265e-05,
+            "closure_counts": {
+              "entropy": 146,
+              "cold": 146,
+              "shocked": 3162,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 105,
+              "injected": 1.88034993629392e-05,
+              "entropy_near_reference_shocks": [
+                0,
+                2
+              ]
+            },
+            "max_corrected_sampled_budget": 1.1102230246251571e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0356737724393269,
+              "L1": 0.0005867731903898536
+            },
+            "final": {
+              "max": 0.03691643398983313,
+              "L1": 0.0011388610368460118
+            },
+            "gate_applies": false,
+            "passed": null
+          },
+          "signal_travel_x": 0.039206722618807865,
+          "seconds": 1.961334167,
+          "sha256": {
+            "geometry.json": "5da3cfe5a0ab28a671526f51473786941e8ab2ac92ac4962d5dddf639cb80b1d",
+            "summary.json": "a7b830c7f99dcfbf7e00ce46b5865eb33a1834870ba652e7cd6774efe1467be2",
+            "timing.json": "a3b02afd72e798b875be45d0cc3d9beed8c18e0af58621659a7366df67b3a8e0",
+            "run.log": "dbe4a06644512ec259c04b20234962158b9b4d9e5c894dde5d119479dfce81ae",
+            "dual_energy_cells.csv": "9020a131e5711642326c04f34c8eb7cd3dd12de535c4944dfdc179f52cea495d",
+            "history.json": "8873c9b50103abd957fb5a8747979bab4860745e5ff3c2a51332d44c1edab9d3",
+            "dual_energy.csv": "4d4ce094a2cc2a02c0d422b00a38253e3a640809eb12c4cc7b6d010ecbc41c18",
+            "initial.csv": "7741bfdb9869fb62413b0e88b4b91785868ceae989710ce46e126a4ad60aa534",
+            "physics.json": "8fb2bc9896105d9edb14f980b7dab066087ac2a7300e36d77ba2197d5ffd2240",
+            "accepted_diagnostics.csv": "cff2294ed6709ccf4630649e1e738a855a2b454d6b823308e59be2baefc323f0",
+            "final.csv": "0f4718acff563e4f18fa127a4ad85643fbe20987b53a7dced0f907d1dea3130d",
+            "run.json": "6ceb4a55aa1f3e48e886c33a3e44281611a518a3ee3d7eb4fe2de9340ffe8435",
+            "final_shock_faces.csv": "278b57d019da345ce8e9c829e8123de25b7a7fc96bdc7a398e08153e7c096faf"
+          }
+        },
+        "on/j0.15_boost": {
+          "config": {
+            "name": "j0.15_boost",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.15,
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.01,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.11422239902714837,
+            "min_pressure": 0.06579709412539803,
+            "max_raw_accepted_budget": 1.7568232982014305e-05,
+            "closure_counts": {
+              "entropy": 146,
+              "cold": 146,
+              "shocked": 3162,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 105,
+              "injected": 1.880349936293852e-05,
+              "entropy_near_reference_shocks": [
+                0,
+                2
+              ]
+            },
+            "max_corrected_sampled_budget": 9.992007221626413e-16
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0356737724393269,
+              "L1": 0.0005867731903898536
+            },
+            "final": {
+              "max": 0.03691643398983313,
+              "L1": 0.0011388610368460246
+            },
+            "gate_applies": false,
+            "passed": null
+          },
+          "signal_travel_x": 0.039206722618807886,
+          "seconds": 1.995902,
+          "sha256": {
+            "geometry.json": "fe11d57f78da864316712b6aeb3d6923f50094da25d3170eb9a93e1893e9f02d",
+            "summary.json": "37a42642118b83dba82f5dfb1e3ef46bdba90ad64212d23a4bf0db09107b34e6",
+            "timing.json": "6ef6bb7aca141f87836c34f543382fa853c01dc3da293e32912bc028a6dbb8ae",
+            "run.log": "1ee0605164d443ddd3f6251b44fe8cdcad74a043ac59f70b59cbc1dc303abbbc",
+            "dual_energy_cells.csv": "ad117f313fdd4faa8fbd4b320e02bf3b6c57a9ee6f29d9ff1081a2f1716ffe84",
+            "history.json": "37e3eac2a7a91ddb8e94b1e1d33f461189ea2019996348819c159bc0aaa2f576",
+            "dual_energy.csv": "7d8b81d78d42e7ea9228c67c4635c8a8b6984c6dfe2d59afc2ed6cf744a093a4",
+            "initial.csv": "f328ff9dfa652533143d75882fdaaa1184d59fe2c51773d4c3fd4ef527ea2f6f",
+            "physics.json": "a766203a3f52c79ad27132bf1361de3206a8a7798d0e1f8e47c063a2a8c82450",
+            "accepted_diagnostics.csv": "0671497726c493c8b9dde3ac92cd81cff3018a9268798c2cf431dd2dc24b41cf",
+            "final.csv": "dd9fcf0e60180a0c2570fbfc02f5337d3d5b43197dd60b842ab43b21664d7a95",
+            "run.json": "0e02c8a11369444bda6487e733d015ad89d1c75faf007085e71d4ff0270cda9f",
+            "final_shock_faces.csv": "3e9beef01c0ee166506215329dd4de6431243d2f123dba46c242c3664fe2f922"
+          }
+        }
+      },
+      "boost_pairs": {
+        "off/j0.0_base": {
+          "relative_L1": {
+            "rho": 5.59583846274081e-16,
+            "p": 1.5923677307294604e-15,
+            "vx": 1.4116312285761268e-15,
+            "by": 9.600881287902263e-16,
+            "bx": 1.1644331332494318e-16,
+            "bz": 0.0,
+            "vy": 1.10540872259017e-15,
+            "vz": 0.0,
+            "energy": 1.0337734567014065e-15
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812500000000004
+          },
+          "position_max": 4.440892098500626e-16,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "off/j0.15_base": {
+          "relative_L1": {
+            "rho": 4.658765691378684e-16,
+            "p": 1.2272084916150161e-15,
+            "vx": 1.0624149707126113e-15,
+            "by": 5.785654497479461e-16,
+            "bx": 3.6767023033400684e-16,
+            "bz": 0.0,
+            "vy": 8.268935270913961e-16,
+            "vz": 0.0,
+            "energy": 8.784796530047913e-16
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812499999999998
+          },
+          "position_max": 1.3322676295501878e-15,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "on/j0.0_base": {
+          "relative_L1": {
+            "rho": 5.59583846274081e-16,
+            "p": 1.5923677307294604e-15,
+            "vx": 1.4116312285761268e-15,
+            "by": 9.600881287902263e-16,
+            "bx": 1.1644331332494318e-16,
+            "bz": 0.0,
+            "vy": 1.10540872259017e-15,
+            "vz": 0.0,
+            "energy": 1.0337734567014065e-15
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812500000000004
+          },
+          "position_max": 4.440892098500626e-16,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "on/j0.15_base": {
+          "relative_L1": {
+            "rho": 4.428584041891593e-16,
+            "p": 1.2413542395566229e-15,
+            "vx": 1.0371959477709817e-15,
+            "by": 4.615755423129335e-16,
+            "bx": 3.412353276644948e-16,
+            "bz": 0.0,
+            "vy": 7.878966716979769e-16,
+            "vz": 0.0,
+            "energy": 8.097600121686774e-16
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812499999999998
+          },
+          "position_max": 8.881784197001252e-16,
+          "volume_relative_max": 0.0,
+          "passed": true
+        }
+      },
+      "profile_families": {},
+      "on_off": {
+        "j0.0_base": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 0.0,
+            "p": 0.0,
+            "vx": 0.0,
+            "by": 0.0
+          }
+        },
+        "j0.0_boost": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 0.0,
+            "p": 0.0,
+            "vx": 0.0,
+            "by": 0.0
+          }
+        },
+        "j0.15_base": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 1.4774215852649713e-05,
+            "p": 0.00011203346973095708,
+            "vx": 0.00024994306250254294,
+            "by": 5.855390982553319e-05
+          }
+        },
+        "j0.15_boost": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 1.4774215852656329e-05,
+            "p": 0.00011203346973096944,
+            "vx": 0.00024994306250262523,
+            "by": 5.855390982553732e-05
+          }
+        }
+      },
+      "passed": true
+    },
+    "full": {
+      "runs": {
+        "off/brio-wu_n256_j0.0_base": {
+          "config": {
+            "name": "brio-wu_n256_j0.0_base",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.0,
+            "jitter_mode": "planar",
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true
+          },
+          "diagnostics": {
+            "min_density": 0.11251610850714022,
+            "min_pressure": 0.06797507544678671,
+            "max_raw_accepted_budget": 4.986264812351579e-15,
+            "max_corrected_sampled_budget": 1.7451926843230526e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0,
+              "L1": 0.0
+            },
+            "final": {
+              "max": 3.219646771412954e-15,
+              "L1": 3.307900828253274e-16
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.3852490343324254,
+          "seconds": 8.599135917,
+          "sha256": {
+            "geometry.json": "92b62b130bddc5b25675cf3f7781e5e5bbefa314a10ba533c29f497b0ae9d08c",
+            "summary.json": "67dd58c261a097ee56bdced09423ee251016febbf5ef37a691366946c45617e7",
+            "timing.json": "60e227a2fd13d2ff9e0d3f557c621895aea23185dcdd7efce03053e07c2d7cd7",
+            "run.log": "fea0d28e8a8ad3bc39a78c47aa23f23100d20cf27ae3e0f14b7fbae99bd7e15c",
+            "history.json": "52503ea0468ce9582150dbb1aa5f190b6e37a5d09331d93e8ce1e8fee635d70b",
+            "initial.csv": "278f15295a96a9c529b04ae87652f7a9700505b00bcc0008705d00b355001c17",
+            "physics.json": "e76d5e887b5dd7b63e4d8be6f0d7ade43b8c575584d547147c545afc9e7fb4dc",
+            "accepted_diagnostics.csv": "ae0fa942075171b002affd93b82c10b7027f3f7e5744a1f8760c242ed4367b3d",
+            "final.csv": "e89ab78245cc1d715db07a4127f0f7b55b6582dcbf75af0d106a05e6efe9e265",
+            "run.json": "a9b2ab74638203da65d78310215da8acb5a154cbe6e848798634b2a6a93e78b6",
+            "final_shock_faces.csv": "f62621daa90f067ac7a07172cb027ff2823cb5167c958d71695b5b5946013133"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.008160384594036726,
+              "L2": 0.021355544771532918
+            },
+            "p": {
+              "L1": 0.009236758405810744,
+              "L2": 0.025799555725373936
+            },
+            "vx": {
+              "L1": 0.015901129698051814,
+              "L2": 0.029919314205128326
+            },
+            "by": {
+              "L1": 0.012893699792989429,
+              "L2": 0.035508391659403074
+            }
+          }
+        },
+        "off/brio-wu_n256_j0.0_boost": {
+          "config": {
+            "name": "brio-wu_n256_j0.0_boost",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.0,
+            "jitter_mode": "planar",
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true
+          },
+          "diagnostics": {
+            "min_density": 0.11251610850714004,
+            "min_pressure": 0.06797507544679049,
+            "max_raw_accepted_budget": 9.024411388485944e-15,
+            "max_corrected_sampled_budget": 7.77966499007409e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0,
+              "L1": 0.0
+            },
+            "final": {
+              "max": 1.7763568394002505e-15,
+              "L1": 3.542088497510143e-16
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.38524903433242447,
+          "seconds": 8.82666875,
+          "sha256": {
+            "geometry.json": "6827b2f7463011c4377d229ece8df819c721770fa8566ca5465eb74a19030a78",
+            "summary.json": "8b90fcfff09561b2537654f34cb3e701704079ddcb2bb2d52b9ef6b5ec1328c7",
+            "timing.json": "536367ecf553d3550e312f305bdb702b6b94c31f382128b18dbc0431f4a95387",
+            "run.log": "5cfaa83cdb9b491a539af0013563bf92538a1154f5df3889b2ab0ff3c65d8b6e",
+            "history.json": "8ef81a471c30ce3106719a9867b92d473923b70ab125e30d835673f119da2e84",
+            "initial.csv": "32b29592f207dfaa0c0a1ff665fa26fa5d04f20f4f4dac1c1c6cd18a611085e8",
+            "physics.json": "01a39954ed05629a130288e58f29abd00276c9ec584b093b6cadae5e417f2486",
+            "accepted_diagnostics.csv": "2c8a95a03f0668e10b7b58f30b1972123b9afdf30f87c8c5acf3717fffeff092",
+            "final.csv": "6984959db08a276a92d42842ff4ee4df1fd63d4d3443d89b8c6180a963a777f9",
+            "run.json": "b957acf3c7f72da3d8941b923844a8707c5cf19162816a8c997debc268ff60f0",
+            "final_shock_faces.csv": "80d8dc5c96e0783db24e4298c58033b9f03aa321a426c68591f8c45bdf72a606"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.008160384594038018,
+              "L2": 0.021355544771539597
+            },
+            "p": {
+              "L1": 0.009236758405813585,
+              "L2": 0.025799555725377024
+            },
+            "vx": {
+              "L1": 0.015901129698047932,
+              "L2": 0.02991931420511749
+            },
+            "by": {
+              "L1": 0.01289369979298886,
+              "L2": 0.035508391659391694
+            }
+          }
+        },
+        "off/brio-wu_n256_j0.15_base": {
+          "config": {
+            "name": "brio-wu_n256_j0.15_base",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "planar",
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true
+          },
+          "diagnostics": {
+            "min_density": 0.10924532420268507,
+            "min_pressure": 0.04107574908677536,
+            "max_raw_accepted_budget": 2.368475785867001e-15,
+            "max_corrected_sampled_budget": 7.7715611723761e-16
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0356737724393269,
+              "L1": 0.0005867731903898536
+            },
+            "final": {
+              "max": 0.02909308282633838,
+              "L1": 0.0019122259601787779
+            },
+            "gate_applies": false,
+            "passed": null
+          },
+          "signal_travel_x": 0.391250970502237,
+          "seconds": 15.277337500000002,
+          "sha256": {
+            "geometry.json": "1bec08ade29b231c8cb1a82c002306de6851e7626e4d5c94c0404620815c23c5",
+            "summary.json": "10239187e4730aa8dcfcabb333f45718ce50b47b354429e45c63278bd50616b0",
+            "timing.json": "0bbdf87604f36c21bd7336ae4af5e0c036a78ddf4ad5465d7b3461f19f5ed758",
+            "run.log": "8c03d0545cd426b8e7eab525a7fe972c137e8011720ed1ee0bb563ccb223d7eb",
+            "history.json": "c59fce599a9e7ddbaa3f5725b3b684d3622cfa36866a1dea36833b6ee275e492",
+            "initial.csv": "7741bfdb9869fb62413b0e88b4b91785868ceae989710ce46e126a4ad60aa534",
+            "physics.json": "b0cf52853090cd6a6e406531d1e520499cd51c131dfdf637d6a0b22bd6d7d64c",
+            "accepted_diagnostics.csv": "78fa86ff963a1646c6c3cd451a00e663d2fe669f99f72de4a90f5e7be6466f31",
+            "final.csv": "128ccbc62ce4e9ecd16cbbfd806f5e61df489a76e30c2fcd51a5368932d44ee7",
+            "run.json": "2a6a42fbde22e48390f81352cf931fee64140427fcb24e21f4ef8aaf1ffad16c",
+            "final_shock_faces.csv": "947e873ce9bf9b7852c7fb1bc0009c8acc9c41f741044a6b16b339346f30f4af"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.013868459373090435,
+              "L2": 0.031644684941275675
+            },
+            "p": {
+              "L1": 0.01584547802035957,
+              "L2": 0.03705444152006807
+            },
+            "vx": {
+              "L1": 0.027282377846535488,
+              "L2": 0.05005105513033553
+            },
+            "by": {
+              "L1": 0.02271756917970926,
+              "L2": 0.05172376971637728
+            }
+          }
+        },
+        "off/brio-wu_n256_j0.15_boost": {
+          "config": {
+            "name": "brio-wu_n256_j0.15_boost",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "planar",
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true
+          },
+          "diagnostics": {
+            "min_density": 0.10924532420268525,
+            "min_pressure": 0.04107574908677614,
+            "max_raw_accepted_budget": 2.385763930289388e-15,
+            "max_corrected_sampled_budget": 6.661338147750942e-16
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0356737724393269,
+              "L1": 0.0005867731903898536
+            },
+            "final": {
+              "max": 0.02909308282634493,
+              "L1": 0.001912225960178879
+            },
+            "gate_applies": false,
+            "passed": null
+          },
+          "signal_travel_x": 0.39125097050223623,
+          "seconds": 15.664818915999998,
+          "sha256": {
+            "geometry.json": "563e2298128946043ba1a2a1a394174f63fdeb8379f8e30567c762f723ed2d40",
+            "summary.json": "c8594b0e479aaf02877b95a303f32fd2665e625b5edde41667ad36638db6c1b4",
+            "timing.json": "481a2c1809d183400491132b6ff81c046de3d61a78cf8d6de5e847d72396ee21",
+            "run.log": "ff11e2f9ebf762e65dcfbd48c50be5967bbc53b1bdf799774cf2460f09ad03ea",
+            "history.json": "fecd017818dbdf92ea2e7b4e2389c0f3b52fe5b90e15f63c3732e103a4906ac1",
+            "initial.csv": "f328ff9dfa652533143d75882fdaaa1184d59fe2c51773d4c3fd4ef527ea2f6f",
+            "physics.json": "98aaafd235ccd1316eb50c733fcd0f38ee8287f3f64f3cd81866c3fd0fac129d",
+            "accepted_diagnostics.csv": "e6c750b267d70a8a5ddd7749fff639567e8ec2d6a56bc3deb60e601929acf95f",
+            "final.csv": "16f10e7f67b1e4b15abe1e73265726301e72fb7dedaa7c38db318931be7762e1",
+            "run.json": "233bec9fea188e895c7101ad2e8310392246d399369c1b820d6a48cdc76d8a44",
+            "final_shock_faces.csv": "b6755513f5d021f7290190f5d415ba42b02eeb06a9d5c70b6fe8271396b65e1f"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.013868459373089382,
+              "L2": 0.03164468494127458
+            },
+            "p": {
+              "L1": 0.01584547802035858,
+              "L2": 0.03705444152006731
+            },
+            "vx": {
+              "L1": 0.027282377846535952,
+              "L2": 0.050051055130335746
+            },
+            "by": {
+              "L1": 0.022717569179707863,
+              "L2": 0.05172376971637422
+            }
+          }
+        },
+        "off/brio-wu_n256_j0.15c_base": {
+          "config": {
+            "name": "brio-wu_n256_j0.15c_base",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "columns",
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true
+          },
+          "diagnostics": {
+            "min_density": 0.11239768094708977,
+            "min_pressure": 0.06500223395951754,
+            "max_raw_accepted_budget": 2.6177890264845795e-15,
+            "max_corrected_sampled_budget": 5.551115123125785e-16
+          },
+          "bx": {
+            "initial": {
+              "max": 4.440892098500626e-16,
+              "L1": 1.865258435763257e-18
+            },
+            "final": {
+              "max": 3.4416913763379853e-15,
+              "L1": 8.744115588391193e-16
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.38565211552943324,
+          "seconds": 8.6789315,
+          "sha256": {
+            "geometry.json": "27744bf5789e778fcd48bd07b3401e6a327edc63cd8c7495db0a96e18ea5d431",
+            "summary.json": "297bf16d6387259a298fcb39b538b49ce432bc9870ca0b74b19942d01bcbc011",
+            "timing.json": "35c7dd10d633b947982292dcc0a8bb01e9457c970ef49ba6c50e77362f354b57",
+            "run.log": "f21d769cd1ca5366a338b3150898a32ba2e32f19c62f8217259e88bed8b63677",
+            "history.json": "9c95516327fa5cb0a5f1fd0e8a2e57ebeb514e458d9bb6498bb6a779200bd3c0",
+            "initial.csv": "ae00d77db447e846d493627bc1010ef4ab47832f8cdd3b58677682b23841a013",
+            "physics.json": "d3d225d1666c1d46678a18ecdfb759e820d511a9e087f9ff49a06948bcf45f1d",
+            "accepted_diagnostics.csv": "62906598bc49829707b146c51ac69e05ebb9c05a5e61309066544550e3f3be5e",
+            "final.csv": "c0246249203bc32b3692c683ff540fac7fd32c3362469f363e55f2d392316417",
+            "run.json": "7b5aba40fdfc3f0a8d2baad0edf228cc5d5a08c8ef840186476056dff79bc209",
+            "final_shock_faces.csv": "ade6b7e5c5fd730fa9f1562d5c29fe5a8882625793f6055ac951467e2a4bc503"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.008374891133914103,
+              "L2": 0.022406943518825027
+            },
+            "p": {
+              "L1": 0.009096872226148304,
+              "L2": 0.025549957508496035
+            },
+            "vx": {
+              "L1": 0.01652601323788105,
+              "L2": 0.03136708744183567
+            },
+            "by": {
+              "L1": 0.012589560970284885,
+              "L2": 0.03627786610687377
+            }
+          }
+        },
+        "off/brio-wu_n256_j0.15c_boost": {
+          "config": {
+            "name": "brio-wu_n256_j0.15c_boost",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "columns",
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true
+          },
+          "diagnostics": {
+            "min_density": 0.11239768094708937,
+            "min_pressure": 0.06500223395951676,
+            "max_raw_accepted_budget": 2.442490654175345e-15,
+            "max_corrected_sampled_budget": 3.1118659960296365e-16
+          },
+          "bx": {
+            "initial": {
+              "max": 4.440892098500626e-16,
+              "L1": 1.865258435763257e-18
+            },
+            "final": {
+              "max": 3.885780586188048e-15,
+              "L1": 1.0091827628182423e-15
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.3856521155294331,
+          "seconds": 8.88048175,
+          "sha256": {
+            "geometry.json": "c2f554c823e0c09ddb59aaa50db1bc61a99e9092101ce8e8c6370be71a1109d9",
+            "summary.json": "65ded21f56b2018fc250a41adf8dab937bdc03998258cb14330a0cdb4c63eab6",
+            "timing.json": "8d6171ce2d5907f7969a07726aaa04fea0d7cc097b8e976e2f70dd35352b68d4",
+            "run.log": "52ec1636ad21c16653e59fb780d90da4decb47fc143f520b34a9690937f7d60c",
+            "history.json": "f6e20a3546e8166b598977b863b03fe9303b2a106590a83a55f637ccdc6ff84d",
+            "initial.csv": "100a8e9187fe69d128c049f283ba326e21922b363d82b07c03f540515a2c338a",
+            "physics.json": "b5a764fa0c341b9412a4e3435ba221a00173016e68c39966a690e1121a7ad388",
+            "accepted_diagnostics.csv": "9276dff82b5ac90e3482beaa76cbac674c2c7c4e4713ec9dbebadd6552a2914e",
+            "final.csv": "d44f997bb72c738a80d138d32760eb9e465feb4b03b0363e2154722ca5acb5b9",
+            "run.json": "95a4aa72e25a08ea9ee05a35c51f1a578bb68d9746e4987aa44a6786861a30d7",
+            "final_shock_faces.csv": "75d780312329fcb88f03e01f4449408db01f3d71abb82b3710af0c19d3b94f1f"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.008374891133913846,
+              "L2": 0.022406943518825457
+            },
+            "p": {
+              "L1": 0.009096872226148986,
+              "L2": 0.025549957508497867
+            },
+            "vx": {
+              "L1": 0.016526013237882657,
+              "L2": 0.03136708744183665
+            },
+            "by": {
+              "L1": 0.012589560970286203,
+              "L2": 0.0362778661068816
+            }
+          }
+        },
+        "off/brio-wu_n512_j0.0_base": {
+          "config": {
+            "name": "brio-wu_n512_j0.0_base",
+            "case": "brio-wu",
+            "n": 512,
+            "ny": 4,
+            "jitter": 0.0,
+            "jitter_mode": "planar",
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true
+          },
+          "diagnostics": {
+            "min_density": 0.1121849760762995,
+            "min_pressure": 0.05961723862042678,
+            "max_raw_accepted_budget": 2.119162545249421e-14,
+            "max_corrected_sampled_budget": 1.8199866565083265e-14
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0,
+              "L1": 0.0
+            },
+            "final": {
+              "max": 3.885780586188048e-15,
+              "L1": 4.414871246360974e-16
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.3837402201029719,
+          "seconds": 22.216464542,
+          "sha256": {
+            "geometry.json": "59369ebb75d9edd76ec65d01234ac267040e37298b20e97ec5cf6d32f1af4263",
+            "summary.json": "1ed94a19750953346ee9253572e2932f91bac02daa68eb60703f809064220f32",
+            "timing.json": "ef2e3f5b229ef89b034f77b61a26c0ad12525b9f007143149c66279be326ef41",
+            "run.log": "6202f136b43f2c1afb6ea04b4ba1250abda88b08791bfbb9aef959aa86fbf1af",
+            "history.json": "a19e3e0ef39fdc223018340f79e5d0c001cc2ac4ff8c62ccd7e77f87065c6d2a",
+            "initial.csv": "2aceb31261f1b2ca85ba3539c30d09c6e02234ee5e170a80436dd796d8f879e5",
+            "physics.json": "92c7faf392e328acf3694b9819ac5a3269622baffd05046168e5cbf2b24cf324",
+            "accepted_diagnostics.csv": "7f5b15af3310d8673c3b9a19114a54054a01c01276e13fbd0a0d1e260eacd872",
+            "final.csv": "f043f5e819726a23c623a318a8422f30881f0d27186d0e1796b1c696a6571288",
+            "run.json": "13dcfe403ce477563e7ed3d20d03ee012ec231a8be5d809732f3790bd79c37b1",
+            "final_shock_faces.csv": "ff94b01c01574e55246313412364851482bde64209d10aff522261e601bfc78b"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.004387139199898456,
+              "L2": 0.014840492142673944
+            },
+            "p": {
+              "L1": 0.00479573986788077,
+              "L2": 0.015534370607816404
+            },
+            "vx": {
+              "L1": 0.00874043750880387,
+              "L2": 0.017711962822793515
+            },
+            "by": {
+              "L1": 0.0065328911452186755,
+              "L2": 0.020128992369086728
+            }
+          }
+        },
+        "off/brio-wu_n512_j0.0_boost": {
+          "config": {
+            "name": "brio-wu_n512_j0.0_boost",
+            "case": "brio-wu",
+            "n": 512,
+            "ny": 4,
+            "jitter": 0.0,
+            "jitter_mode": "planar",
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true
+          },
+          "diagnostics": {
+            "min_density": 0.11218497607629915,
+            "min_pressure": 0.05961723862042745,
+            "max_raw_accepted_budget": 9.54305572115755e-15,
+            "max_corrected_sampled_budget": 7.468478390471126e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0,
+              "L1": 0.0
+            },
+            "final": {
+              "max": 3.219646771412954e-15,
+              "L1": 4.690258598172292e-16
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.3837402201029709,
+          "seconds": 22.811898250000002,
+          "sha256": {
+            "geometry.json": "634eed1ea9c27f8c035676a71bbbc27a5aad903d696e324af950767d4e5cd878",
+            "summary.json": "4d2c30a3faaf62481bbf56a9e6f73990b454e425244f41e97baf30e1ed2724eb",
+            "timing.json": "117fd7cf5474a97f55f52bf143f19cb2934b2e548fce56379b0624049a5cd3ba",
+            "run.log": "80b9f8586021db1cdacea301cfb310f1ebb04ce5602aa2a3e4f2c1fc522bc43f",
+            "history.json": "cb6136192923605457c58f96b782579b6e73595f69459e8af29df23002046bd7",
+            "initial.csv": "c6cee96b87e68e617f2cf90f6d660c584d2f23548c54ef38071f9962c59dd265",
+            "physics.json": "065925e201ea438de177a1767c37f736abdad4b2415ee071f428463baa9150c9",
+            "accepted_diagnostics.csv": "9b0ddb36513982843628b38f5c463b4361feaaf66ded18992e8ff2efda48ebd4",
+            "final.csv": "2b6ce63d79ca1f1979955a377cf7ce94218db5bbbff24cb9336d40a23ca76178",
+            "run.json": "44864dc588c5b96eda616b2b1b458dd3cc65ca2dc666b6dec2b57421d7247d19",
+            "final_shock_faces.csv": "a9b1efdb9dfb82dd85974b44ac6ad4877dd193decfcc0bd40f30dac2e4271a69"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.00438713919989875,
+              "L2": 0.014840492142675176
+            },
+            "p": {
+              "L1": 0.004795739867880319,
+              "L2": 0.015534370607813892
+            },
+            "vx": {
+              "L1": 0.008740437508804485,
+              "L2": 0.017711962822798355
+            },
+            "by": {
+              "L1": 0.006532891145218819,
+              "L2": 0.0201289923690883
+            }
+          }
+        },
+        "off/brio-wu_n512_j0.15_base": {
+          "config": {
+            "name": "brio-wu_n512_j0.15_base",
+            "case": "brio-wu",
+            "n": 512,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "planar",
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true
+          },
+          "diagnostics": {
+            "min_density": 0.10999531982638129,
+            "min_pressure": 0.04983081123879529,
+            "max_raw_accepted_budget": 4.736951571734005e-15,
+            "max_corrected_sampled_budget": 2.6177890264845815e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.04571357071430571,
+              "L1": 0.00033520085401703636
+            },
+            "final": {
+              "max": 0.020135583077692476,
+              "L1": 0.0007986780761474098
+            },
+            "gate_applies": false,
+            "passed": null
+          },
+          "signal_travel_x": 0.39054272919144234,
+          "seconds": 69.289676708,
+          "sha256": {
+            "geometry.json": "7310d7968bb05925ce12ec82c3cefc56a7e17ad37f9b90d011f0ab5a75fc09e7",
+            "summary.json": "b1c1a7b3313ae81a07c082e25dadded2492c368903c79f4cd2fb327779df912d",
+            "timing.json": "de64fe84b1bdc2964ba00db0db49888f87b8caf63354963698b2cd591942eab2",
+            "run.log": "5d992f9e5f1087c627fcb2fd9215b2ec7eb833e0a719d1289b27a8f5a16f26de",
+            "history.json": "e49710cc9152b8ee1dd73f5aa1af8ad18b0ce1de6fd8664b297f13be4dbea6b2",
+            "initial.csv": "d7fadf577c0c6bb05b7d0c790a2787aa68a5f8e1efe0a7c42ee9303b6428f6e3",
+            "physics.json": "e3819d71839fd8fc203bed1d4474901ca0a03dd4636d1d3badad95501b1b5518",
+            "accepted_diagnostics.csv": "7b84d54af5052ec691d05527e1f9aef72c5e250e1f526a2b4ceea8c7698d494e",
+            "final.csv": "84aa52c9d1ec84618301cc2cc815b4c8180f4aebbb9aee5bcf9e8f95e69fdae6",
+            "run.json": "6ffd33a053c34696ebad118887e736f97d5d0a77e6631321ef8001710e6e5c50",
+            "final_shock_faces.csv": "89941ebf6c8621c48760b5ed2fba74960b99c2267708689a4bdd99667f220e8a"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.01067813244254029,
+              "L2": 0.02689973433478711
+            },
+            "p": {
+              "L1": 0.011685436381932339,
+              "L2": 0.02987732498476888
+            },
+            "vx": {
+              "L1": 0.019317070570849172,
+              "L2": 0.037398599536009915
+            },
+            "by": {
+              "L1": 0.015808690029304715,
+              "L2": 0.040999066392382315
+            }
+          }
+        },
+        "off/brio-wu_n512_j0.15_boost": {
+          "config": {
+            "name": "brio-wu_n512_j0.15_boost",
+            "case": "brio-wu",
+            "n": 512,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "planar",
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true
+          },
+          "diagnostics": {
+            "min_density": 0.10999531982638154,
+            "min_pressure": 0.04983081123879596,
+            "max_raw_accepted_budget": 3.21559486256396e-15,
+            "max_corrected_sampled_budget": 1.554312234475221e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.04571357071430571,
+              "L1": 0.00033520085401703636
+            },
+            "final": {
+              "max": 0.0201355830776917,
+              "L1": 0.000798678076147262
+            },
+            "gate_applies": false,
+            "passed": null
+          },
+          "signal_travel_x": 0.39054272919144295,
+          "seconds": 71.17100725,
+          "sha256": {
+            "geometry.json": "3ca2e85bee5ec0289aea37e951e26be1de2b510890f848e22019385267c2e261",
+            "summary.json": "e4c6cc1ff0715ac9761610e2d185fc66d3b7a3dcd8298caa0c469be0fa60fb7b",
+            "timing.json": "d366f2d78d997a6f441ac9fdeb9ee22fcbeb0716b86d3528e220cfcee7c1821a",
+            "run.log": "575a593ff1a79c2deee5be015918b9761196a95b5836ef13346b527746ac911a",
+            "history.json": "c7d93aaf86cb769ad44a3b7a8291961285dc4af4163652ad3cab9c8f70ac9322",
+            "initial.csv": "138285e568901fb87bf5ee94da8dcf0e63779c9c753e89d71b56674b6bed29e4",
+            "physics.json": "0968956d3d7e548773e74a76a3e9c12df0d82529858db326bdb9d36bddb72b23",
+            "accepted_diagnostics.csv": "2bcb69489e6ccc18ea397f1c27cbd65dc0101fee02a0c15e7a59f626af761e0c",
+            "final.csv": "998e58c004f69bf0f1bb0fcda643efbd77c0c5604ad6f583d0d4b6d23117de5d",
+            "run.json": "24abde1d831b36418c31c2a6b42304688af4d5edf29f218fe8f33cc60c2a25f6",
+            "final_shock_faces.csv": "ffd083603ca7b0f36f028f176191366ae8876432a0b24ab6281d691586b45697"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.010678132442541307,
+              "L2": 0.026899734334789427
+            },
+            "p": {
+              "L1": 0.011685436381933326,
+              "L2": 0.029877324984771927
+            },
+            "vx": {
+              "L1": 0.019317070570850515,
+              "L2": 0.037398599536010484
+            },
+            "by": {
+              "L1": 0.015808690029306,
+              "L2": 0.04099906639238728
+            }
+          }
+        },
+        "off/brio-wu_n512_j0.15c_base": {
+          "config": {
+            "name": "brio-wu_n512_j0.15c_base",
+            "case": "brio-wu",
+            "n": 512,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "columns",
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true
+          },
+          "diagnostics": {
+            "min_density": 0.1112955163241633,
+            "min_pressure": 0.05697376432966639,
+            "max_raw_accepted_budget": 3.4903853686460957e-15,
+            "max_corrected_sampled_budget": 6.232831015439456e-16
+          },
+          "bx": {
+            "initial": {
+              "max": 5.551115123125783e-16,
+              "L1": 3.746490587232796e-18
+            },
+            "final": {
+              "max": 6.439293542825908e-15,
+              "L1": 1.549482350595468e-15
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.3839890040144303,
+          "seconds": 26.264196042000002,
+          "sha256": {
+            "geometry.json": "c7465ecc0a935fc14957354353e9832f1e734c13a981b81d4859a2627a3471a0",
+            "summary.json": "baa5a1a6650d2cb47969ddafea3737827f0f393be502aa5f83d8c15c11e668f2",
+            "timing.json": "e3f6207ccd80630206a21dcde06347be760bb1a59b9f00fcd18357aa7ad6ab04",
+            "run.log": "05eb222543160733358edc725f5350e29229249e7c8c1a744e847f5ac2d78859",
+            "history.json": "8eb1f2cb0512ac6fa541845346720a9dc2d8daa40f718c6f5355e387a7fc1c51",
+            "initial.csv": "dced1549ad1773399f818c60c2508820e2fd69a15df482796f6af1bc0fd1abac",
+            "physics.json": "94bfad472014732d0cc10d36a76af221cadab681d87bca2eff6fc9892c2582b1",
+            "accepted_diagnostics.csv": "f2c8fd1468e936969ce8e7f5f43f70466fd020917224f730ab9e3480468dc2f0",
+            "final.csv": "06a2a4d7a336656a99cf9619924832d22ceaf6ece12eb1a69760c1272b920584",
+            "run.json": "28e7b572c91cd7edd3b77ae7568743f90bd779f1742c9911e33cc1ab3dcbb947",
+            "final_shock_faces.csv": "7d8de68e8a6be5505022ee6e88f08d7dd3634af7701dd41f0279e295415b5a39"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.004427444706641175,
+              "L2": 0.01565274451796817
+            },
+            "p": {
+              "L1": 0.00493408504468349,
+              "L2": 0.016096747396071077
+            },
+            "vx": {
+              "L1": 0.008933774719356944,
+              "L2": 0.018178912509349526
+            },
+            "by": {
+              "L1": 0.006823744100737506,
+              "L2": 0.020740915918248132
+            }
+          }
+        },
+        "off/brio-wu_n512_j0.15c_boost": {
+          "config": {
+            "name": "brio-wu_n512_j0.15c_boost",
+            "case": "brio-wu",
+            "n": 512,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "columns",
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true
+          },
+          "diagnostics": {
+            "min_density": 0.11129551632416206,
+            "min_pressure": 0.056973764329667276,
+            "max_raw_accepted_budget": 3.3193237290982687e-15,
+            "max_corrected_sampled_budget": 2.5932216633580224e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 5.551115123125783e-16,
+              "L1": 3.746490587232796e-18
+            },
+            "final": {
+              "max": 5.329070518200751e-15,
+              "L1": 1.4912825146488464e-15
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.3839890040144338,
+          "seconds": 27.21767,
+          "sha256": {
+            "geometry.json": "43163d4af3bd3e4c47fe5fa9c50b2bde61c4938aacbeea51cc5fdc483ca0ba08",
+            "summary.json": "198a76457faccb83090535d8bb24f8c2ebb1e6748d649d4976a7a661ed782978",
+            "timing.json": "a12e8e42e2042c1a7fee9a64891bcc09306b03a536d4fdc2d6ae631501dc2b23",
+            "run.log": "3b8815440272ba8211f124ff812a774eb7c501b372d6cedb9b5781b130db0aaa",
+            "history.json": "1f19a3ce924d994a8ef98207c9a1bf8cb71aa872f20d19b1c3307a906e10bf37",
+            "initial.csv": "70bc91555533e45c99c3308b1c8d6738c686a2bc857ba86191dc8a2e917bbdcc",
+            "physics.json": "034321eecde12ebf3e2920f811a2aa010c313af945581350054e5ebb00a63bdd",
+            "accepted_diagnostics.csv": "3378e7b86bd251e810035dde481e974da0f5cd161407d4194ba311ff18407f3a",
+            "final.csv": "e17af01e4b4a3665292feb8f383b4a2e34b193af2210fb116a0caa4e736d312a",
+            "run.json": "9e48b0aaa7fd0e51c175fd6a5d181bb279e86c84c395b92f29782d4437ff1929",
+            "final_shock_faces.csv": "8dc21ce53f5aacae2a664e32fae926a39e8d209c480d9893ae542245224b071f"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.004427444706641939,
+              "L2": 0.015652744517968185
+            },
+            "p": {
+              "L1": 0.0049340850446834015,
+              "L2": 0.01609674739607146
+            },
+            "vx": {
+              "L1": 0.008933774719354356,
+              "L2": 0.018178912509342424
+            },
+            "by": {
+              "L1": 0.0068237441007390695,
+              "L2": 0.020740915918246283
+            }
+          }
+        },
+        "off/brio-wu_n1024_j0.0_base": {
+          "config": {
+            "name": "brio-wu_n1024_j0.0_base",
+            "case": "brio-wu",
+            "n": 1024,
+            "ny": 4,
+            "jitter": 0.0,
+            "jitter_mode": "planar",
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true
+          },
+          "diagnostics": {
+            "min_density": 0.1116680172715569,
+            "min_pressure": 0.05465687626332694,
+            "max_raw_accepted_budget": 1.2216348790261372e-14,
+            "max_corrected_sampled_budget": 7.85336707945374e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0,
+              "L1": 0.0
+            },
+            "final": {
+              "max": 1.176836406102666e-14,
+              "L1": 4.809520837145698e-16
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.3826835494029888,
+          "seconds": 80.73379762500001,
+          "sha256": {
+            "geometry.json": "ae4b2e6ec4e46d9c2f36900facc8ed1c5bd429c90094fd68e1cc1e1dc2ff0dff",
+            "summary.json": "2d3379594c698bf809dee263e44ddeeacde98778279ec190b48de0329ea9b6eb",
+            "timing.json": "38e0b422a25380f96fa1fd8b08f1f5b2cb95e56a788db2057de4334a9ab109de",
+            "run.log": "259c02d8ee11dbf5e56fe938ef5f7db23a3c176f222d9ca5589660f8b92a5b80",
+            "history.json": "03b996d813bb934443ba59bdc8dce6c04bca6cbe6dacdb6c239be11c579c537a",
+            "initial.csv": "a5777561ab790d4e1947a716a648c187d968622c384256ff52d82e1e4bf0b57d",
+            "physics.json": "809d242930a3c99c6b08f6a4895ecc356c00a8d01b2c580b10bed7687440bd81",
+            "accepted_diagnostics.csv": "c323565ad8a5e89133d1ff37d10ac9371a0883c61a10921f44812a868175b077",
+            "final.csv": "e052d5fd46be869dbb9dc7b2f4f87830c245a70b344b75a83237d6627300b758",
+            "run.json": "d250864089d0ffcd72de65c34285f5d2452ef7b29ac405d1b00b0f387f1213ae",
+            "final_shock_faces.csv": "b81e30c1f838338b19887d22d8a3ea0c282cd78d16327167c5c6a8be483a7134"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.0022088860170691354,
+              "L2": 0.010491275833227934
+            },
+            "p": {
+              "L1": 0.002358514948785859,
+              "L2": 0.011140687580745276
+            },
+            "vx": {
+              "L1": 0.004770627926308008,
+              "L2": 0.014721943946964907
+            },
+            "by": {
+              "L1": 0.003269416819808831,
+              "L2": 0.014754172852687415
+            }
+          }
+        },
+        "off/brio-wu_n1024_j0.0_boost": {
+          "config": {
+            "name": "brio-wu_n1024_j0.0_boost",
+            "case": "brio-wu",
+            "n": 1024,
+            "ny": 4,
+            "jitter": 0.0,
+            "jitter_mode": "planar",
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true
+          },
+          "diagnostics": {
+            "min_density": 0.1116680172715548,
+            "min_pressure": 0.05465687626332938,
+            "max_raw_accepted_budget": 3.142984655989932e-14,
+            "max_corrected_sampled_budget": 2.9147811496144256e-14
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0,
+              "L1": 0.0
+            },
+            "final": {
+              "max": 1.5987211554602254e-14,
+              "L1": 4.948840816310085e-16
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.38268354940299437,
+          "seconds": 82.69523899999999,
+          "sha256": {
+            "geometry.json": "b41a2a135cb7017f9711f062f6dc06677b618eda64106d0be5f2b621f82ddb87",
+            "summary.json": "2b7f1d0754103d75ae007fb5d4cde6f365693a39f1e4b2a106107b864f22f049",
+            "timing.json": "a8746bbf20ec16faba305f99e623e4a7ee9bf848b59b89b3a1f9d84fe518b06a",
+            "run.log": "0db140216d6c0196dfdd497e32d2bd82de7ad239ceb6f3ee3a0ee985ebd7a9d3",
+            "history.json": "44c24710e76e7486e6626901f3acd1331d4ca3579c2128c5fa1a0a4ec219038f",
+            "initial.csv": "9b10121ec93120232741b9a76b58050c76e56c409ec4d5a2f16775a82f3e0217",
+            "physics.json": "a59250df15faff6ca74b1f5d69f7ad848b541778d5e7bd1b4a6142e56303b983",
+            "accepted_diagnostics.csv": "92815053c7b3f0feff80a9c631d965f91b65d705db91b0f86021b36b347d079b",
+            "final.csv": "090d1f056c1f766f8f405ea45af95646467eceba012552a0e5b6cae84dcdc505",
+            "run.json": "c25d93b2f2da796e442433f781608abf46e0246369a765a7d4baed71b39a6e31",
+            "final_shock_faces.csv": "ada5d071bd484e13fed958be95833bf0a3061387696a7edc2307e50dc1f6c747"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.002208886017067884,
+              "L2": 0.010491275833218839
+            },
+            "p": {
+              "L1": 0.00235851494878438,
+              "L2": 0.011140687580748092
+            },
+            "vx": {
+              "L1": 0.004770627926304475,
+              "L2": 0.01472194394696184
+            },
+            "by": {
+              "L1": 0.003269416819808871,
+              "L2": 0.014754172852691443
+            }
+          }
+        },
+        "off/brio-wu_n1024_j0.15_base": {
+          "config": {
+            "name": "brio-wu_n1024_j0.15_base",
+            "case": "brio-wu",
+            "n": 1024,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "planar",
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true
+          },
+          "diagnostics": {
+            "min_density": 0.10896891185588571,
+            "min_pressure": 0.03363101838981053,
+            "max_raw_accepted_budget": 8.476650180997686e-15,
+            "max_corrected_sampled_budget": 4.113668470190053e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.035541294272627755,
+              "L1": 0.00020129510487734654
+            },
+            "final": {
+              "max": 0.028358033244496705,
+              "L1": 0.0008854454895100175
+            },
+            "gate_applies": false,
+            "passed": null
+          },
+          "signal_travel_x": 0.3886920107257252,
+          "seconds": 213.90870158299998,
+          "sha256": {
+            "geometry.json": "f7ed72925a548e37b9e3fccfba6e21326f20994a35d5d8066ea87cccabc332c9",
+            "summary.json": "e7bf7463a33e440b637b70851be4d93e31522b8d0f273ba1a51b7ae530a2c6d0",
+            "timing.json": "87c12bde42bc7b7fcebfe4045a3733dbf328c9aef646e3339c57ed5a4e79f8e4",
+            "run.log": "831643a87e140d8ce73b5c4f6b9f0a21e7108ee7310e0596286351059de178fa",
+            "history.json": "e3ca33a0759ee9ceac34a8187bcc587c77f812aa292f28a95d296c361727fd89",
+            "initial.csv": "4657a9dec2e2c32ebd3e6baa3d90f95934cbc97dc01f22e9b38ee19bc2e37c27",
+            "physics.json": "e92e96c53bd9b4acce84b9751c771dd8f35a530bff2ecda7adecde46ca3c08f0",
+            "accepted_diagnostics.csv": "aa891bd6c184aa1add9e5e6a9597f181f079ea91d862c7803eb7ffbfc47e007e",
+            "final.csv": "1daf63886a36cfdc1af5bf8308fd0e1b4432c083065cfdb074e3e08ee1f0581e",
+            "run.json": "11b413df23a484a055fa190c26a3519c7cdf586b648da39a77fc9f99e8a7650d",
+            "final_shock_faces.csv": "7726fcede2483938248c30f52dd493fee9cb0150466dc3267f8ba85958b54f4a"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.006766159152097297,
+              "L2": 0.02053397938673859
+            },
+            "p": {
+              "L1": 0.007522435369962372,
+              "L2": 0.021839932708791056
+            },
+            "vx": {
+              "L1": 0.012154446317521097,
+              "L2": 0.026825019806732534
+            },
+            "by": {
+              "L1": 0.009498550388859368,
+              "L2": 0.029125122692714098
+            }
+          }
+        },
+        "off/brio-wu_n1024_j0.15_boost": {
+          "config": {
+            "name": "brio-wu_n1024_j0.15_boost",
+            "case": "brio-wu",
+            "n": 1024,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "planar",
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true
+          },
+          "diagnostics": {
+            "min_density": 0.10896891185588621,
+            "min_pressure": 0.03363101838980875,
+            "max_raw_accepted_budget": 4.9789855936474176e-15,
+            "max_corrected_sampled_budget": 1.9708484641521027e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.035541294272627755,
+              "L1": 0.00020129510487734654
+            },
+            "final": {
+              "max": 0.02835803324450048,
+              "L1": 0.0008854454895099736
+            },
+            "gate_applies": false,
+            "passed": null
+          },
+          "signal_travel_x": 0.3886920107257266,
+          "seconds": 217.96767458299996,
+          "sha256": {
+            "geometry.json": "406bd522a4cbd7a68e1939779fefb83b668531945d8162e7465586154966f9b6",
+            "summary.json": "92e95ab9d7ae022e9b4d99758689a2ae8bec78724903d16cd0e7ad56b9f4082a",
+            "timing.json": "e65b6cca2294d535544e85a78fea1f8a261614d5a86010c0dfac9c789d6bc58e",
+            "run.log": "b088864f23b399a68bf510b21febf117c8f7ff1bdb8ccad372e39cce81d3c7af",
+            "history.json": "e9b93f5078c0d6a6e5fb09495f9688210ac2c99340e84096d77e6f659784df44",
+            "initial.csv": "3dd99869d814331dbfea1eb82b2bc592997497c5672f89d74071bd468e6734a7",
+            "physics.json": "837ec9dbfed07eb355a5d7912996e9397358e690ca171494f2e6ca2fdbc45418",
+            "accepted_diagnostics.csv": "3bff623a2614111b537579b24e71ae9424a8bce46668408ddd6691441d50c187",
+            "final.csv": "eb52a6600647adbfd3ed3af2e8fdff127f1fe46bc0ddb86919d83582adf79b1d",
+            "run.json": "093cff83b4bd96de2c8ddcd3f8092c23e554d12c7c1cdc5468b2e3af45ff3255",
+            "final_shock_faces.csv": "c1bdfc96c7fd1eaf52fbf5948a4c2d924b4f1cf61199aa502079e6242052b53b"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.0067661591520975254,
+              "L2": 0.020533979386740148
+            },
+            "p": {
+              "L1": 0.00752243536996176,
+              "L2": 0.02183993270879485
+            },
+            "vx": {
+              "L1": 0.012154446317519857,
+              "L2": 0.026825019806733123
+            },
+            "by": {
+              "L1": 0.009498550388857737,
+              "L2": 0.029125122692708703
+            }
+          }
+        },
+        "off/brio-wu_n1024_j0.15c_base": {
+          "config": {
+            "name": "brio-wu_n1024_j0.15c_base",
+            "case": "brio-wu",
+            "n": 1024,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "columns",
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true
+          },
+          "diagnostics": {
+            "min_density": 0.1123231264360308,
+            "min_pressure": 0.04567046400880492,
+            "max_raw_accepted_budget": 5.858861154513101e-15,
+            "max_corrected_sampled_budget": 3.615041988954892e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 1.1102230246251565e-16,
+              "L1": 1.4944971503490817e-19
+            },
+            "final": {
+              "max": 1.2323475573339238e-14,
+              "L1": 2.1662889030299743e-15
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.3828005569026106,
+          "seconds": 119.06353658299997,
+          "sha256": {
+            "geometry.json": "7ba905d2d236ab56325c1f38af8a0e99ca234eee61faba6099db03e756b619d1",
+            "summary.json": "1aba15b54c5e828cdbcb16e367a7c541c913f7e90e0d513f95c9e35f3f5c50f4",
+            "timing.json": "1337f4940ef492c7dd1ff774aaabdfeefbf44752a6b067d06866628c2dd3d915",
+            "run.log": "cfce0c3bb440b664ec6db38141701e85867d7ff9cdeefd3867a6855fbe9f5d7d",
+            "history.json": "ea8af3a9375388bf3cf6fef63a7e8bd5658184078da0cd738b2a8926888163b2",
+            "initial.csv": "8c598b40da9fe98565c59a803c8e0074b4f2a58ecad45c743b57c6f7608e8e5b",
+            "physics.json": "2a7a447a3ffd07dc2cad15a5e6456ede9fe8c420c5ba1337dc41cdf46be30cb4",
+            "accepted_diagnostics.csv": "6c8eb134e2cff095d2e31687d1b369885fe63a0f56e1e1ff578efb64e3256cb1",
+            "final.csv": "70ea49a60f91da2d9e75d20b064916a09d4b8633ea2000d2d2067c91c74830c3",
+            "run.json": "cfdb156b7ed2a07cd8b4f5448a67a1b8bf9dd6f01e398b080bbd5fbe8d903420",
+            "final_shock_faces.csv": "f32011cdc77369f8355bd2413bb94135c0fb9786e57fdeba440cbbdcd5e3b088"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.002363586359245354,
+              "L2": 0.010795696055766982
+            },
+            "p": {
+              "L1": 0.002475479117296654,
+              "L2": 0.011663992119797297
+            },
+            "vx": {
+              "L1": 0.005050774806457424,
+              "L2": 0.0161785758196295
+            },
+            "by": {
+              "L1": 0.003325995056179104,
+              "L2": 0.014902880931501017
+            }
+          }
+        },
+        "off/brio-wu_n1024_j0.15c_boost": {
+          "config": {
+            "name": "brio-wu_n1024_j0.15c_boost",
+            "case": "brio-wu",
+            "n": 1024,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "columns",
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true
+          },
+          "diagnostics": {
+            "min_density": 0.11232312643603262,
+            "min_pressure": 0.04567046400880992,
+            "max_raw_accepted_budget": 3.8857805861880455e-15,
+            "max_corrected_sampled_budget": 1.1102230246251558e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 1.1102230246251565e-16,
+              "L1": 1.4944971503490817e-19
+            },
+            "final": {
+              "max": 9.992007221626409e-15,
+              "L1": 1.927721964349526e-15
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.3828005569026149,
+          "seconds": 121.67816804200001,
+          "sha256": {
+            "geometry.json": "fd48958e872a837a77d9c5198343d99e0ff943ec624d8810e82d1f115516ea6f",
+            "summary.json": "136e1bced4148d5c3d20f0a4d38acdaf7ec876ec50d96ba87065a8c81cd2ae08",
+            "timing.json": "8150ffe5b76353ca2c44396eb5c64cf7ab7c3ee417a5447ad14727f8513c0629",
+            "run.log": "5b6b9438f5badc2bc9665749f197320b74af44e77d1adfb754a3bb9946f88e4c",
+            "history.json": "f74d5514ede1895ddc7a0954c09fa8acff70582c716c63ecd3b881dd97863512",
+            "initial.csv": "80ab8c6d07e4a966a242a09ac785d7a20e43b7d00d5c2388a7c5804abdca00b1",
+            "physics.json": "32d139a39c3412c44a9d8ff21a7714ff3beee4471925e740c53f855aa11bd1fa",
+            "accepted_diagnostics.csv": "d1d7492e902ce41aabfc1f23e6089c516dcb8b2375fc7666dd89da476928069f",
+            "final.csv": "d0fb78aa94a3d71fd3bd03238c887f6338751fe76015d2e1c8e763c52b6c0a86",
+            "run.json": "6801e5369cc67c34ffc6fcb813e28bebb3976486797546c497609ea148cb3343",
+            "final_shock_faces.csv": "787c3d2723a80ed85eb56b8cbbc4d2531fe78931801696b12e7a040c53dd78cc"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.0023635863592418103,
+              "L2": 0.010795696055764166
+            },
+            "p": {
+              "L1": 0.0024754791172986817,
+              "L2": 0.011663992119799271
+            },
+            "vx": {
+              "L1": 0.005050774806450306,
+              "L2": 0.016178575819633428
+            },
+            "by": {
+              "L1": 0.003325995056177605,
+              "L2": 0.0149028809315035
+            }
+          }
+        },
+        "on/brio-wu_n256_j0.0_base": {
+          "config": {
+            "name": "brio-wu_n256_j0.0_base",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.0,
+            "jitter_mode": "planar",
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.11251610850714022,
+            "min_pressure": 0.06797507544678671,
+            "max_raw_accepted_budget": 4.986264812351579e-15,
+            "closure_counts": {
+              "entropy": 0,
+              "cold": 0,
+              "shocked": 27928,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 0,
+              "injected": 0.0,
+              "entropy_near_reference_shocks": [
+                0,
+                0
+              ]
+            },
+            "max_corrected_sampled_budget": 1.7451926843230526e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0,
+              "L1": 0.0
+            },
+            "final": {
+              "max": 3.219646771412954e-15,
+              "L1": 3.307900828253274e-16
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.3852490343324254,
+          "seconds": 8.892242709,
+          "sha256": {
+            "geometry.json": "92b62b130bddc5b25675cf3f7781e5e5bbefa314a10ba533c29f497b0ae9d08c",
+            "summary.json": "6b056231c0d146f6abec67276b08a2e2ab6528276daf3fc44f86c15ca9947a8d",
+            "timing.json": "67362bda699ae418970269b1a4a7419873e62f5a0de97ede94b4e600411ef603",
+            "run.log": "9bedfa9cb6a725719f8da507caa2d6bace649fce2d6146243849d5765e26bd95",
+            "dual_energy_cells.csv": "8947a43048e1c165439289dd9c60e798df74463dd3058bae58a5ff4ac7578393",
+            "history.json": "52503ea0468ce9582150dbb1aa5f190b6e37a5d09331d93e8ce1e8fee635d70b",
+            "dual_energy.csv": "6581371236401f67ab6fef2eb1747c27a872446a6661c70f4bda3cc31ce1cb95",
+            "initial.csv": "278f15295a96a9c529b04ae87652f7a9700505b00bcc0008705d00b355001c17",
+            "physics.json": "e76d5e887b5dd7b63e4d8be6f0d7ade43b8c575584d547147c545afc9e7fb4dc",
+            "accepted_diagnostics.csv": "ae0fa942075171b002affd93b82c10b7027f3f7e5744a1f8760c242ed4367b3d",
+            "final.csv": "e89ab78245cc1d715db07a4127f0f7b55b6582dcbf75af0d106a05e6efe9e265",
+            "run.json": "981210f030ef5ae9a062dca3221be48fdb45400e34bbd9cacdcc95de90a7f919",
+            "final_shock_faces.csv": "f62621daa90f067ac7a07172cb027ff2823cb5167c958d71695b5b5946013133"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.008160384594036726,
+              "L2": 0.021355544771532918
+            },
+            "p": {
+              "L1": 0.009236758405810744,
+              "L2": 0.025799555725373936
+            },
+            "vx": {
+              "L1": 0.015901129698051814,
+              "L2": 0.029919314205128326
+            },
+            "by": {
+              "L1": 0.012893699792989429,
+              "L2": 0.035508391659403074
+            }
+          }
+        },
+        "on/brio-wu_n256_j0.0_boost": {
+          "config": {
+            "name": "brio-wu_n256_j0.0_boost",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.0,
+            "jitter_mode": "planar",
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.11251610850714004,
+            "min_pressure": 0.06797507544679049,
+            "max_raw_accepted_budget": 9.024411388485944e-15,
+            "closure_counts": {
+              "entropy": 0,
+              "cold": 0,
+              "shocked": 27928,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 0,
+              "injected": 0.0,
+              "entropy_near_reference_shocks": [
+                0,
+                0
+              ]
+            },
+            "max_corrected_sampled_budget": 7.77966499007409e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0,
+              "L1": 0.0
+            },
+            "final": {
+              "max": 1.7763568394002505e-15,
+              "L1": 3.542088497510143e-16
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.38524903433242447,
+          "seconds": 9.133238583,
+          "sha256": {
+            "geometry.json": "6827b2f7463011c4377d229ece8df819c721770fa8566ca5465eb74a19030a78",
+            "summary.json": "e1de619e495d6946fb2c5e0db218b2fe346e1414cdb39440fe4c47d47a5f7cde",
+            "timing.json": "61d37734c8f1fd47a68ab261e91fc7859b30410e83a0905e23361c68bf2016d7",
+            "run.log": "4439fb86ec6c82c1107a4aac85dae07e5b49eec9eb46908b33d91a67b8e8a1ce",
+            "dual_energy_cells.csv": "8947a43048e1c165439289dd9c60e798df74463dd3058bae58a5ff4ac7578393",
+            "history.json": "8ef81a471c30ce3106719a9867b92d473923b70ab125e30d835673f119da2e84",
+            "dual_energy.csv": "c63323f7ece42810f36a243e5ca785bfae9b10f94735b42225448bd3ece59314",
+            "initial.csv": "32b29592f207dfaa0c0a1ff665fa26fa5d04f20f4f4dac1c1c6cd18a611085e8",
+            "physics.json": "01a39954ed05629a130288e58f29abd00276c9ec584b093b6cadae5e417f2486",
+            "accepted_diagnostics.csv": "2c8a95a03f0668e10b7b58f30b1972123b9afdf30f87c8c5acf3717fffeff092",
+            "final.csv": "6984959db08a276a92d42842ff4ee4df1fd63d4d3443d89b8c6180a963a777f9",
+            "run.json": "e84d630b73010a3cb0b879d4be011c6d1697a67e6c19332cbf019a24a312ebf7",
+            "final_shock_faces.csv": "80d8dc5c96e0783db24e4298c58033b9f03aa321a426c68591f8c45bdf72a606"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.008160384594038018,
+              "L2": 0.021355544771539597
+            },
+            "p": {
+              "L1": 0.009236758405813585,
+              "L2": 0.025799555725377024
+            },
+            "vx": {
+              "L1": 0.015901129698047932,
+              "L2": 0.02991931420511749
+            },
+            "by": {
+              "L1": 0.01289369979298886,
+              "L2": 0.035508391659391694
+            }
+          }
+        },
+        "on/brio-wu_n256_j0.15_base": {
+          "config": {
+            "name": "brio-wu_n256_j0.15_base",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "planar",
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.10938601692288923,
+            "min_pressure": 0.0657970941253958,
+            "max_raw_accepted_budget": 6.078850287014292e-05,
+            "closure_counts": {
+              "entropy": 344,
+              "cold": 344,
+              "shocked": 63172,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 203,
+              "injected": 2.706988018370612e-05,
+              "entropy_near_reference_shocks": [
+                0,
+                2
+              ]
+            },
+            "max_corrected_sampled_budget": 1.5100903383649666e-16
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0356737724393269,
+              "L1": 0.0005867731903898536
+            },
+            "final": {
+              "max": 0.02909457689336359,
+              "L1": 0.0019087956220391648
+            },
+            "gate_applies": false,
+            "passed": null
+          },
+          "signal_travel_x": 0.391152861638507,
+          "seconds": 15.612546041999998,
+          "sha256": {
+            "geometry.json": "1bec08ade29b231c8cb1a82c002306de6851e7626e4d5c94c0404620815c23c5",
+            "summary.json": "c3c0effd0dc496140661d7280b5f2588cce15e160fccf8c642374eed5cb3275a",
+            "timing.json": "099954e9b99bb689a9238dded47a39e9cf8d50c5624d13ffd7ced76ac32fe038",
+            "run.log": "d8c97ce22e623fb1618f6ee2458ac9904d2188ae8a9083f9b855b41d3b3333e7",
+            "dual_energy_cells.csv": "320edd5c688a61d611a78d83a172f2d72d4080e0ebd731cf554af73305bde1d2",
+            "history.json": "2e373119a0d99dfebd341a323165630feb83e90f0afc6d3deb4a665d2e0a51c4",
+            "dual_energy.csv": "a2b45bcb1a9d66dc38374e115189694377520763689d076ca31cbab47e47744a",
+            "initial.csv": "7741bfdb9869fb62413b0e88b4b91785868ceae989710ce46e126a4ad60aa534",
+            "physics.json": "d68ce705e2d7926dde9e4d043f31e1b9da041079798047c543672c5f282c270e",
+            "accepted_diagnostics.csv": "88227ecaf9d819ad47de8464fbeba3f4f5feeac65adc8ab1f9cc2770cfb06208",
+            "final.csv": "b5e548e9886124887f05d0a7f8a4e85fecbd0d6c5bff9f8f57bed54ca260769c",
+            "run.json": "829022cac7bcf254b73d3fc4cca0aab67cc5753e4155dfe2e49ae05dc68f6c6d",
+            "final_shock_faces.csv": "d0093f7c7f51bb533665e3bf47bc49c96fa58619c331858154e9b5cf7b2609ad"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.013863266740993805,
+              "L2": 0.03165394552546397
+            },
+            "p": {
+              "L1": 0.015825429001358745,
+              "L2": 0.03696684557843286
+            },
+            "vx": {
+              "L1": 0.027193955559935486,
+              "L2": 0.04967724122614511
+            },
+            "by": {
+              "L1": 0.022673849929500237,
+              "L2": 0.051661316347786125
+            }
+          }
+        },
+        "on/brio-wu_n256_j0.15_boost": {
+          "config": {
+            "name": "brio-wu_n256_j0.15_boost",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "planar",
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.1093860169228895,
+            "min_pressure": 0.06579709412539803,
+            "max_raw_accepted_budget": 2.5291566888044494e-05,
+            "closure_counts": {
+              "entropy": 344,
+              "cold": 344,
+              "shocked": 63172,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 203,
+              "injected": 2.7069880183705714e-05,
+              "entropy_near_reference_shocks": [
+                0,
+                2
+              ]
+            },
+            "max_corrected_sampled_budget": 7.67381357026295e-16
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0356737724393269,
+              "L1": 0.0005867731903898536
+            },
+            "final": {
+              "max": 0.02909457689337258,
+              "L1": 0.0019087956220394959
+            },
+            "gate_applies": false,
+            "passed": null
+          },
+          "signal_travel_x": 0.3911528616385077,
+          "seconds": 16.019463791,
+          "sha256": {
+            "geometry.json": "62cee4a2090e4daa1d9ae158c46e1216a1ec9f722b4f9ed51132a34b0b30c3cd",
+            "summary.json": "b94cf23db5ead6411d49228e7488e36bb915a7a59f2ccffc4b0669a856ba6c4a",
+            "timing.json": "e770a46b5b5317ef2993e59d7e2fc3aa1bc13d28843443b3ddc13b9eb389f650",
+            "run.log": "b25869c759bbfc0b59958dc19226c9ef19a9d255fbf02683d689e4efa795ee98",
+            "dual_energy_cells.csv": "689b536a2e01f4ed86f91dbc473433816aa06aee04f5f49a97ff67d75e929aab",
+            "history.json": "5c89757014d2a1872bc291f66e9d03d963f014cd88cd0a9cbb4d59b07e40f525",
+            "dual_energy.csv": "7cab1cde3b83a642207166773bca68dd986525e2c45c279166c5c0d5550613d3",
+            "initial.csv": "f328ff9dfa652533143d75882fdaaa1184d59fe2c51773d4c3fd4ef527ea2f6f",
+            "physics.json": "2fbfa8c1d768eab40f110105cd2134c7b71722e6976a478de8126f50d7f8f81c",
+            "accepted_diagnostics.csv": "b947cfb034cfe15915d77eaeaf5a8ea5db2df7dba73c4dbde39d0c5460a0dfd5",
+            "final.csv": "bfb2c121bbe5e0b9c0f029c61ab42c51336c4206459d8169eab057cc0e8d0a94",
+            "run.json": "65d4c7208c97896459ec8a33012f09f003a17d4d91a434837b3f404295616ced",
+            "final_shock_faces.csv": "3b820597fea1cda1c265ba2d657931b69d4a20cdfa7cef6cc8fe69bd90784d34"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.013863266740993509,
+              "L2": 0.03165394552546355
+            },
+            "p": {
+              "L1": 0.01582542900135884,
+              "L2": 0.036966845578433764
+            },
+            "vx": {
+              "L1": 0.027193955559935507,
+              "L2": 0.049677241226145634
+            },
+            "by": {
+              "L1": 0.022673849929498585,
+              "L2": 0.05166131634778395
+            }
+          }
+        },
+        "on/brio-wu_n256_j0.15c_base": {
+          "config": {
+            "name": "brio-wu_n256_j0.15c_base",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "columns",
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.11244744263047754,
+            "min_pressure": 0.06713742207919637,
+            "max_raw_accepted_budget": 5.396713788491868e-06,
+            "closure_counts": {
+              "entropy": 28,
+              "cold": 28,
+              "shocked": 29332,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 20,
+              "injected": 2.4032241075610107e-06,
+              "entropy_near_reference_shocks": [
+                0,
+                0
+              ]
+            },
+            "max_corrected_sampled_budget": 4.440892098500628e-16
+          },
+          "bx": {
+            "initial": {
+              "max": 4.440892098500626e-16,
+              "L1": 1.865258435763257e-18
+            },
+            "final": {
+              "max": 3.552713678800501e-15,
+              "L1": 9.000345724368317e-16
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.38564470652404564,
+          "seconds": 8.939524041999999,
+          "sha256": {
+            "geometry.json": "27744bf5789e778fcd48bd07b3401e6a327edc63cd8c7495db0a96e18ea5d431",
+            "summary.json": "cb26770c285ba86dd80b23fb9479e9207f296577218908ee52012894d23b1181",
+            "timing.json": "76a0bfc0c1d07fe9b0bcd0083ee540b79a84064a1b9c04106c4c513b45ca737d",
+            "run.log": "e6775a22d8d238dedae697f974f5699524e0565c4595269066f4d4fbd60b751f",
+            "dual_energy_cells.csv": "52122b97655d07f3478732df6bdef4fe86e882bdc11a965d814b4d888d1c0c4e",
+            "history.json": "fa5cc81f0cd08fdc373e856763c2301ed23aa17863f7a5ccc770af5695a77d99",
+            "dual_energy.csv": "b2988d72340bf55f143ce06e4f7ae346a90bb4da0a22719785affada944829a3",
+            "initial.csv": "ae00d77db447e846d493627bc1010ef4ab47832f8cdd3b58677682b23841a013",
+            "physics.json": "bd73ed692c4deceae44f771dff8483b4e283f267bcbfacc2e0ff033abe657b24",
+            "accepted_diagnostics.csv": "429d28e842ec3fa7d409138a26f0f2146d08d05aa2e08956802b29b3af637ea4",
+            "final.csv": "464d03aeb1bfcc20439a393250ba6dbc8c150e1d4d9223a302ca30609dc7968c",
+            "run.json": "9f0ba1358454f5c3558a4b701801f9c7a1e2da7637330edf5919959f53b3a08f",
+            "final_shock_faces.csv": "a74b30ac154427a1ef53e1992928daf965bbdec824ff23a222dadb65bfcbfd90"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.008374901904305574,
+              "L2": 0.022407012913784014
+            },
+            "p": {
+              "L1": 0.009096864227951754,
+              "L2": 0.02554996718569047
+            },
+            "vx": {
+              "L1": 0.016525901017570396,
+              "L2": 0.0313667741932648
+            },
+            "by": {
+              "L1": 0.012589542888119627,
+              "L2": 0.036277867891330494
+            }
+          }
+        },
+        "on/brio-wu_n256_j0.15c_boost": {
+          "config": {
+            "name": "brio-wu_n256_j0.15c_boost",
+            "case": "brio-wu",
+            "n": 256,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "columns",
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.11244744263047729,
+            "min_pressure": 0.06713742207919471,
+            "max_raw_accepted_budget": 2.245348073621497e-06,
+            "closure_counts": {
+              "entropy": 28,
+              "cold": 28,
+              "shocked": 29332,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 20,
+              "injected": 2.4032241075614173e-06,
+              "entropy_near_reference_shocks": [
+                0,
+                0
+              ]
+            },
+            "max_corrected_sampled_budget": 9.747625510849334e-16
+          },
+          "bx": {
+            "initial": {
+              "max": 4.440892098500626e-16,
+              "L1": 1.865258435763257e-18
+            },
+            "final": {
+              "max": 3.3306690738754696e-15,
+              "L1": 8.554495952412557e-16
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.38564470652404587,
+          "seconds": 9.207628374999999,
+          "sha256": {
+            "geometry.json": "6ec82322cb148ddd0838b557e407010e5c59fbca75f6c8a7de62a169b59a666c",
+            "summary.json": "38acb4bc4fc96fc5545fcea4e46d71998ab82c4ef00d89a818ab7cf3079f2eb0",
+            "timing.json": "83b6ffd2def292e2a45b5ac0dcb7976600723a65daaed2d24780dbe1bda22a29",
+            "run.log": "4eeda2d763cd5e14ba88b34615fa9a19e22dacf6c88fb7926e04b985f59edc18",
+            "dual_energy_cells.csv": "dcb7fae70117e3ce0f70bf3bf7f3ee8c39337d75e714aa53a75ae58e99c7c11a",
+            "history.json": "55d5b80824d805b224904e68e58d9e7403b433b63fcdd31cfee28ebda6bf22a7",
+            "dual_energy.csv": "aaf15d474745f1232df283558ce52763bd9aa5b23703b392472f2520551c3ff0",
+            "initial.csv": "100a8e9187fe69d128c049f283ba326e21922b363d82b07c03f540515a2c338a",
+            "physics.json": "fe6835be5a950262e884fb0216e739ba32d1378f4033a7cb2d8a945d0665a668",
+            "accepted_diagnostics.csv": "22f11e09aa849bf8b103574c535b391e77ab7cc664125f51d0fbc88eb819673b",
+            "final.csv": "b391ff39e7ab92fbf91fed96230a3819fb7026c1469ad272c1e8258785665e09",
+            "run.json": "adf4dc7655dc12ecba6261ff59484a4371717067b11c4fb557e251f0d80252c5",
+            "final_shock_faces.csv": "e22fc2fec4d9b4c57485dd0f790a1a0b42b0f6a14104cdd410dc31752a06c255"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.008374901904304694,
+              "L2": 0.022407012913780874
+            },
+            "p": {
+              "L1": 0.009096864227952717,
+              "L2": 0.02554996718569119
+            },
+            "vx": {
+              "L1": 0.01652590101757318,
+              "L2": 0.031366774193271954
+            },
+            "by": {
+              "L1": 0.012589542888122182,
+              "L2": 0.03627786789134558
+            }
+          }
+        },
+        "on/brio-wu_n512_j0.0_base": {
+          "config": {
+            "name": "brio-wu_n512_j0.0_base",
+            "case": "brio-wu",
+            "n": 512,
+            "ny": 4,
+            "jitter": 0.0,
+            "jitter_mode": "planar",
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.11243405396729853,
+            "min_pressure": 0.06779282394430308,
+            "max_raw_accepted_budget": 3.541186698485213e-05,
+            "closure_counts": {
+              "entropy": 264,
+              "cold": 264,
+              "shocked": 38464,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 152,
+              "injected": 1.5769347007376817e-05,
+              "entropy_near_reference_shocks": [
+                0,
+                72
+              ]
+            },
+            "max_corrected_sampled_budget": 1.7926483322945608e-14
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0,
+              "L1": 0.0
+            },
+            "final": {
+              "max": 4.6629367034256575e-15,
+              "L1": 4.1926098010014456e-16
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.38366688016676537,
+          "seconds": 22.858382666999997,
+          "sha256": {
+            "geometry.json": "59369ebb75d9edd76ec65d01234ac267040e37298b20e97ec5cf6d32f1af4263",
+            "summary.json": "992ad196f8739ceda2063557d173d8213a687dc3ae92c9a2110ea358528a2568",
+            "timing.json": "dc94e71c3de6a80f40c161530c0d817018824a390a839c7b8acffabef1d570a2",
+            "run.log": "94d354e83ef723fea9888fc48f12adf67d762e9b1f9f794774701f5cbc380c7d",
+            "dual_energy_cells.csv": "730eddb2fcbde1a8b2bf3e5d1400858844f613dcfa6aa0bd7e5d99f9405a3eac",
+            "history.json": "ebc7f92557b99c4ad3c0426dd208a9cb0f5ba303325ea04dde9e1ebc14ee5cd1",
+            "dual_energy.csv": "093a06d5c3f46c4772a19485fa23e6be02fb98031c3efeff14e0eb09cc1844aa",
+            "initial.csv": "2aceb31261f1b2ca85ba3539c30d09c6e02234ee5e170a80436dd796d8f879e5",
+            "physics.json": "935093a8c20d3ee5689a94058f12d9398532a5121092a6d8d7ec24178fae498a",
+            "accepted_diagnostics.csv": "4d36c480536156b2ede26fb15bb63f56e593a7af75c7232eed0fa1e6190c7557",
+            "final.csv": "989094329c06cfa74d8dd06e9eb94f6beefa4e8bfd60bad6e6e98f7ba33ab8f1",
+            "run.json": "3cb3f748e41917cafdbc67782d316d10daf4c58c983c538128da513f99ccc0bc",
+            "final_shock_faces.csv": "29099329f87993b0b101fee5ac3147315a8f1808596a0a72bf01b51d4976eeb2"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.004366870248591574,
+              "L2": 0.014807440619268263
+            },
+            "p": {
+              "L1": 0.004775943152857734,
+              "L2": 0.015446550517502742
+            },
+            "vx": {
+              "L1": 0.008702516530052367,
+              "L2": 0.017494192672475435
+            },
+            "by": {
+              "L1": 0.006507773999331226,
+              "L2": 0.020031153229416145
+            }
+          }
+        },
+        "on/brio-wu_n512_j0.0_boost": {
+          "config": {
+            "name": "brio-wu_n512_j0.0_boost",
+            "case": "brio-wu",
+            "n": 512,
+            "ny": 4,
+            "jitter": 0.0,
+            "jitter_mode": "planar",
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.11243405396729804,
+            "min_pressure": 0.06779282394429831,
+            "max_raw_accepted_budget": 1.4733404499550182e-05,
+            "closure_counts": {
+              "entropy": 264,
+              "cold": 264,
+              "shocked": 38464,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 152,
+              "injected": 1.576934700738076e-05,
+              "entropy_near_reference_shocks": [
+                0,
+                72
+              ]
+            },
+            "max_corrected_sampled_budget": 7.222856617276549e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0,
+              "L1": 0.0
+            },
+            "final": {
+              "max": 3.552713678800501e-15,
+              "L1": 4.572622662457615e-16
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.38366688016676453,
+          "seconds": 23.509056791000003,
+          "sha256": {
+            "geometry.json": "81f3def0dfb7eea09fca7945723311bd1d44f7fdd74ecbcf3b5f29dbcb073099",
+            "summary.json": "a1bd3b25e11e10489ff2660492030c9528c7dcac991e64d73c77b054ba80db33",
+            "timing.json": "856f921f6ce4971018fe7bb263f5691f92802fdee9a03e05ba4b51eec7e828ca",
+            "run.log": "638e2273744caff7553a1811d9a72b663e81c726dff940c25e5f54c437a8590d",
+            "dual_energy_cells.csv": "60355829832db17961632e470f6fe4350822fee84de244ecf344b5397f24393a",
+            "history.json": "77fceac0dfef4cdbba8c2aa7bef119472db264bb53854301cb21e3cc64ed48fa",
+            "dual_energy.csv": "db71e4e88b9d5335b5c7b41c9361c7766da29116964187efc7beccdc5d630c9e",
+            "initial.csv": "c6cee96b87e68e617f2cf90f6d660c584d2f23548c54ef38071f9962c59dd265",
+            "physics.json": "023e0856ee85f76ae2e65837dab3f0f609c900997fd56ec22fb16f1170bd2a8e",
+            "accepted_diagnostics.csv": "e8ed0ba0384df9b7771b0db1ab346ea1e4d469ca194bcb67390580feb6f91261",
+            "final.csv": "28c51965f29a9847f8e1dd99b9b5a90192b19d976be05eee4343a6fc34076371",
+            "run.json": "b3aa870c564d9fd57df38c86a61587401b97cdbb903d7e99054c492f353334b8",
+            "final_shock_faces.csv": "78d6952b0fb7cbe4afc199435b2615062197a8adff87116f5aa82d6da9e780e7"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.004366870248592704,
+              "L2": 0.01480744061927076
+            },
+            "p": {
+              "L1": 0.004775943152857668,
+              "L2": 0.015446550517498218
+            },
+            "vx": {
+              "L1": 0.008702516530049775,
+              "L2": 0.01749419267247091
+            },
+            "by": {
+              "L1": 0.006507773999332496,
+              "L2": 0.020031153229427605
+            }
+          }
+        },
+        "on/brio-wu_n512_j0.15_base": {
+          "config": {
+            "name": "brio-wu_n512_j0.15_base",
+            "case": "brio-wu",
+            "n": 512,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "planar",
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.11012666647242665,
+            "min_pressure": 0.0664830508640053,
+            "max_raw_accepted_budget": 2.9281468033085903e-05,
+            "closure_counts": {
+              "entropy": 897,
+              "cold": 897,
+              "shocked": 166341,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 268,
+              "injected": 1.3039403731126e-05,
+              "entropy_near_reference_shocks": [
+                0,
+                0
+              ]
+            },
+            "max_corrected_sampled_budget": 2.8010295363527227e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.04571357071430571,
+              "L1": 0.00033520085401703636
+            },
+            "final": {
+              "max": 0.019975183298541643,
+              "L1": 0.0007986281927671675
+            },
+            "gate_applies": false,
+            "passed": null
+          },
+          "signal_travel_x": 0.3905640107833352,
+          "seconds": 71.668538875,
+          "sha256": {
+            "geometry.json": "7310d7968bb05925ce12ec82c3cefc56a7e17ad37f9b90d011f0ab5a75fc09e7",
+            "summary.json": "8a3ff8517454aa3bf58908117e6267817ba792542bbe114e98906af33f78bcd4",
+            "timing.json": "9a5634daaa4192e615ad922ec4628c0588015c0794c60c7125bafa2dce08ad4f",
+            "run.log": "ec2da3e523c6e7173b07484f69b24acd5c7ab4769d6ee1ee466a49336f3d447c",
+            "dual_energy_cells.csv": "26a91d6ec95e55d3137be95ea46d03d6281414a8079ffb07d9e1395bff2554c8",
+            "history.json": "3ea8478eedd988e8432c28c2f4a4d5f7b0ed0052af11ae0a3d86b7b44718fa02",
+            "dual_energy.csv": "8f6727c54bf676d4e016a33364f585f374ed18eb4b8a9cd948b73b09b1c3069b",
+            "initial.csv": "d7fadf577c0c6bb05b7d0c790a2787aa68a5f8e1efe0a7c42ee9303b6428f6e3",
+            "physics.json": "93933193ea06a0f13a1b25c0f565c997f0132b5e6f1bb772e4a6f09a4e638586",
+            "accepted_diagnostics.csv": "884d7f689047e36a67d0486a0bfbab03d301724683e109311d67103283446d9f",
+            "final.csv": "ecdc5911c1ce1ec82c12a77e69fd7fc303c677bea4c520ce7c74ee257aac5438",
+            "run.json": "fd391a2441ab117ddd68982174dd31eefbcd4e0358cc3f1c4a86d0682ee56e7a",
+            "final_shock_faces.csv": "326a968ec75026d59406be5e4ff162fd3293ddd25bf078b4313d32d44828d02e"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.010674459074108246,
+              "L2": 0.026898358299144064
+            },
+            "p": {
+              "L1": 0.011684562196214245,
+              "L2": 0.029858550718561094
+            },
+            "vx": {
+              "L1": 0.01929983949707263,
+              "L2": 0.03732796280810295
+            },
+            "by": {
+              "L1": 0.015811417317307282,
+              "L2": 0.04099015002840588
+            }
+          }
+        },
+        "on/brio-wu_n512_j0.15_boost": {
+          "config": {
+            "name": "brio-wu_n512_j0.15_boost",
+            "case": "brio-wu",
+            "n": 512,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "planar",
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.1101266664724264,
+            "min_pressure": 0.0664830508640073,
+            "max_raw_accepted_budget": 1.2182800569184432e-05,
+            "closure_counts": {
+              "entropy": 897,
+              "cold": 897,
+              "shocked": 166341,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 268,
+              "injected": 1.3039403731124251e-05,
+              "entropy_near_reference_shocks": [
+                0,
+                0
+              ]
+            },
+            "max_corrected_sampled_budget": 1.443289932012705e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.04571357071430571,
+              "L1": 0.00033520085401703636
+            },
+            "final": {
+              "max": 0.019975183298541976,
+              "L1": 0.0007986281927671837
+            },
+            "gate_applies": false,
+            "passed": null
+          },
+          "signal_travel_x": 0.3905640107833354,
+          "seconds": 73.72797175000001,
+          "sha256": {
+            "geometry.json": "aee2dd5105c6af0b189ea96b6425e2f2ccba462e1049056d6fde6eafc9cb89c2",
+            "summary.json": "4db00d6ad75d9849dd858f310126a54c21c47c4ca4c2f258ba10fbea23d06973",
+            "timing.json": "98a900eed8c08726222ad83da78f99fecb7dc66b7dea03feb2e0471b470af0ac",
+            "run.log": "81f303ca55f67287eec36388ae2c105bdb73a1e846336d5bd6e646c4a7c6fedb",
+            "dual_energy_cells.csv": "5fe64a8a627d8a67226896787b45969a4acc6d0b629c18c40636b073abb2a5d7",
+            "history.json": "947c694604d30c84b326dca0e2d6cb0359091eace88bfc43749f9c6be7803c4a",
+            "dual_energy.csv": "7cf03dd952be51bcde952f18a1fc4cb7564cd9e31a0ff1eadf04fa68c2da2220",
+            "initial.csv": "138285e568901fb87bf5ee94da8dcf0e63779c9c753e89d71b56674b6bed29e4",
+            "physics.json": "6090e7a07507ea8ce7dba67cfb00bd30eb75bd47cf8b457178fee89c34fa3418",
+            "accepted_diagnostics.csv": "c16356725b014ff3af2e8af06d43bb7237e7f56e2f74c8c1e494bd4403d44358",
+            "final.csv": "f6b38bc860a0cb66fb7ff86cff0e55dd14211fd9cad073c2847572428869cc2c",
+            "run.json": "e5574ee951dfaa17d94e1981587864739c6cdf67d35cc716fdb0f818b163d263",
+            "final_shock_faces.csv": "238bb65a6224651bbcabb24bd6638f5ad0b9883b7b0cfdf77a13e87c85f1cb94"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.010674459074108373,
+              "L2": 0.026898358299143964
+            },
+            "p": {
+              "L1": 0.011684562196214209,
+              "L2": 0.029858550718561066
+            },
+            "vx": {
+              "L1": 0.019299839497072254,
+              "L2": 0.03732796280810226
+            },
+            "by": {
+              "L1": 0.01581141731730689,
+              "L2": 0.040990150028402374
+            }
+          }
+        },
+        "on/brio-wu_n512_j0.15c_base": {
+          "config": {
+            "name": "brio-wu_n512_j0.15c_base",
+            "case": "brio-wu",
+            "n": 512,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "columns",
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.11153303883096304,
+            "min_pressure": 0.0666326867815259,
+            "max_raw_accepted_budget": 3.596476509134731e-05,
+            "closure_counts": {
+              "entropy": 280,
+              "cold": 280,
+              "shocked": 42824,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 152,
+              "injected": 1.6015559453085327e-05,
+              "entropy_near_reference_shocks": [
+                0,
+                112
+              ]
+            },
+            "max_corrected_sampled_budget": 2.7180270837853793e-16
+          },
+          "bx": {
+            "initial": {
+              "max": 5.551115123125783e-16,
+              "L1": 3.746490587232796e-18
+            },
+            "final": {
+              "max": 5.10702591327572e-15,
+              "L1": 1.5676365272785504e-15
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.3839087710998465,
+          "seconds": 27.502531792,
+          "sha256": {
+            "geometry.json": "c7465ecc0a935fc14957354353e9832f1e734c13a981b81d4859a2627a3471a0",
+            "summary.json": "f1aca795fd81eaadc08c327f2926937fddc8ae307ada7e879f759355bb0385e1",
+            "timing.json": "aaea207507638e62bdbed5137b18de0c9a45e8d9c11b00fa32c248b4ab632f05",
+            "run.log": "2c01a50d0dec279dee1a81c391cb4de56497db5519473988da12bbdb4db43f43",
+            "dual_energy_cells.csv": "1effa7e05f069ab51b78f36c18acfa88872fd3b90847bbff9ce8764ab9c6d3af",
+            "history.json": "c1455b150cbff9ca506679639be80c4b1c032863f74c00937820ee6a3c5f221e",
+            "dual_energy.csv": "b33be1f84cfdd26e27c4ee57484fcbf13e806f1fc63553f9960cfebf6fe78411",
+            "initial.csv": "dced1549ad1773399f818c60c2508820e2fd69a15df482796f6af1bc0fd1abac",
+            "physics.json": "dee7e18bd2a1be19c5f0e2abb395d58d9ae7c3e4ab5c21ff2c17a112d9dc1660",
+            "accepted_diagnostics.csv": "3a9dd5369bd7075087b908f231b8da3523cc2526565584f7c6390f5b13488603",
+            "final.csv": "421aa94d43304668566884c44f84f75ab2af0e03353252584deee5e8197cb7f3",
+            "run.json": "a3a8f091a941bd8d083e4cf3a688d49708681f8aa7258a0b0ff0bc43ff68c6fc",
+            "final_shock_faces.csv": "bd1cc4f4590920c3c9d0614fc2d686bfdd5e7714902fcee03fd0c752420a66f9"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.004405877521848201,
+              "L2": 0.015587233600230739
+            },
+            "p": {
+              "L1": 0.004903199535612559,
+              "L2": 0.015930714688022637
+            },
+            "vx": {
+              "L1": 0.00888140335913488,
+              "L2": 0.017746855701880396
+            },
+            "by": {
+              "L1": 0.0067984494516501945,
+              "L2": 0.020571720600370887
+            }
+          }
+        },
+        "on/brio-wu_n512_j0.15c_boost": {
+          "config": {
+            "name": "brio-wu_n512_j0.15c_boost",
+            "case": "brio-wu",
+            "n": 512,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "columns",
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.11153303883096292,
+            "min_pressure": 0.066632686781528,
+            "max_raw_accepted_budget": 1.4963442411202149e-05,
+            "closure_counts": {
+              "entropy": 280,
+              "cold": 280,
+              "shocked": 42824,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 152,
+              "injected": 1.6015559453082454e-05,
+              "entropy_near_reference_shocks": [
+                0,
+                112
+              ]
+            },
+            "max_corrected_sampled_budget": 1.355147683521421e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 5.551115123125783e-16,
+              "L1": 3.746490587232796e-18
+            },
+            "final": {
+              "max": 6.106226635438361e-15,
+              "L1": 1.4945711408293953e-15
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.38390877109984745,
+          "seconds": 28.429674541000004,
+          "sha256": {
+            "geometry.json": "887cb4ee7d047d9031b8c0048001d7e29157f5fa9d1fe4837067884f7909aba6",
+            "summary.json": "3b8aef7e005f2b381f84db080d301e89aff1687a56cdc6ff40ec48066d4ed6b2",
+            "timing.json": "dfdff38123dc562768b0ad0e03829e498792a2808ee6b0e0d780292900165a94",
+            "run.log": "14c36a320a5e16aa1dc66d6288aff33c711a99ccbf357cad8e2c0c1b3d864cb7",
+            "dual_energy_cells.csv": "5f88f443cab0e00e741c6ecc0b76662dd2b4150020b99fe2039d0b6d2c80ab73",
+            "history.json": "38316920a4d0b87e0559efa3af70b9ac32226d1c77d9f84d2f43b8d422996224",
+            "dual_energy.csv": "820c5bba6b12a47b67e88a662a866c25738e14ea6dbe720a6b60e6eb9e83d166",
+            "initial.csv": "70bc91555533e45c99c3308b1c8d6738c686a2bc857ba86191dc8a2e917bbdcc",
+            "physics.json": "9708a2f573291a2f1e0b13ec5b56eb1df894c8058311a62a5b12d59c7841f49c",
+            "accepted_diagnostics.csv": "25cd84f86ae84b28dd3edacc1eb4d4fb4065c9748a554163d2b2997985d4c412",
+            "final.csv": "dafbb9ec23e0ef0a5aa5a2040d440150e43d0c2ad657045ad55e96592bda0295",
+            "run.json": "e093dec9f09ba037382330cb423ede4714385290472b2696d6e609a6f79a5caf",
+            "final_shock_faces.csv": "ebe0f5029d237407518c392c10955f18c50d0a2f8e6157ad5de74146ae118bd4"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.004405877521848335,
+              "L2": 0.015587233600228583
+            },
+            "p": {
+              "L1": 0.004903199535614962,
+              "L2": 0.015930714688026468
+            },
+            "vx": {
+              "L1": 0.008881403359135275,
+              "L2": 0.01774685570188755
+            },
+            "by": {
+              "L1": 0.006798449451648455,
+              "L2": 0.020571720600364326
+            }
+          }
+        },
+        "on/brio-wu_n1024_j0.0_base": {
+          "config": {
+            "name": "brio-wu_n1024_j0.0_base",
+            "case": "brio-wu",
+            "n": 1024,
+            "ny": 4,
+            "jitter": 0.0,
+            "jitter_mode": "planar",
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.11204488964467504,
+            "min_pressure": 0.06761927630356535,
+            "max_raw_accepted_budget": 2.8600668474011497e-05,
+            "closure_counts": {
+              "entropy": 288,
+              "cold": 288,
+              "shocked": 67920,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 168,
+              "injected": 1.273623517991458e-05,
+              "entropy_near_reference_shocks": [
+                0,
+                72
+              ]
+            },
+            "max_corrected_sampled_budget": 8.659299134943649e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0,
+              "L1": 0.0
+            },
+            "final": {
+              "max": 2.90878432451791e-14,
+              "L1": 5.518589057951218e-16
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.38262821059495694,
+          "seconds": 81.71509237500001,
+          "sha256": {
+            "geometry.json": "ae4b2e6ec4e46d9c2f36900facc8ed1c5bd429c90094fd68e1cc1e1dc2ff0dff",
+            "summary.json": "a94ff0098cac189d66a11f8a83fae10496b8446207bff483798316286685d5ec",
+            "timing.json": "63e049603430cb39ab9a1c43b620e46df5256f14039a3418787305fd6b26f6ce",
+            "run.log": "f917b546b731125a13c488dabfc95a4ece3e5974054f30ab8cdfe8a1fdc217ca",
+            "dual_energy_cells.csv": "0821d13f4da4d35a5e49169f8f94ec0b35bfe26deaf497fcbeda8f4294978ae5",
+            "history.json": "d0e022407486ec32c3ec4d87828b1f13b3ad1bb7ee4f4f2cc236ee0cc9f295f3",
+            "dual_energy.csv": "cc849aaf3f2c08eb7540877b0118d11b3daabb473fbfd66f64ec3615bec0ed7d",
+            "initial.csv": "a5777561ab790d4e1947a716a648c187d968622c384256ff52d82e1e4bf0b57d",
+            "physics.json": "e7fa8b31b0efefa87c9177513ce8116e59935679e4b07481d76d2d448694f957",
+            "accepted_diagnostics.csv": "38df9173b88e2846e6452ee84371c78fd0a7190459e55806845e49d9ed2609f9",
+            "final.csv": "5bf399ed66de2239cb0479e66a415019d21af6306416b973caaffaa747f3e2ec",
+            "run.json": "389f32cc6494390dc7c61bf170ad1575b3bfc4b91f84649104874369972bcc21",
+            "final_shock_faces.csv": "0d76ff4e686ccce6a8a9c28253fe73eb8c9d91b9917f1093106a556fd8410150"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.0022077023708886295,
+              "L2": 0.010430403138112896
+            },
+            "p": {
+              "L1": 0.002355757967394692,
+              "L2": 0.010930932992316405
+            },
+            "vx": {
+              "L1": 0.004770950857735899,
+              "L2": 0.014357885315037724
+            },
+            "by": {
+              "L1": 0.003265506247321577,
+              "L2": 0.014575579433716583
+            }
+          }
+        },
+        "on/brio-wu_n1024_j0.0_boost": {
+          "config": {
+            "name": "brio-wu_n1024_j0.0_boost",
+            "case": "brio-wu",
+            "n": 1024,
+            "ny": 4,
+            "jitter": 0.0,
+            "jitter_mode": "planar",
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.11204488964467298,
+            "min_pressure": 0.06761927630356612,
+            "max_raw_accepted_budget": 1.1899548190162898e-05,
+            "closure_counts": {
+              "entropy": 288,
+              "cold": 288,
+              "shocked": 67920,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 168,
+              "injected": 1.2736235179907153e-05,
+              "entropy_near_reference_shocks": [
+                0,
+                72
+              ]
+            },
+            "max_corrected_sampled_budget": 2.838703359560931e-14
+          },
+          "bx": {
+            "initial": {
+              "max": 0.0,
+              "L1": 0.0
+            },
+            "final": {
+              "max": 2.275957200481571e-14,
+              "L1": 5.93465164164253e-16
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.38262821059494845,
+          "seconds": 83.61450725000002,
+          "sha256": {
+            "geometry.json": "a0fb634e752a3a22b5b2063ad7a8c5cfb02484353033b0e150d3700fde7e0778",
+            "summary.json": "36ef4fc60fa7ae857e8ac8d64f96a7582def4edcbaca667f46d06d49b558593f",
+            "timing.json": "4b362b0268ab0cdf2f2869fcd60aa9d3b85995cad941ca3acb177b5187d23ce5",
+            "run.log": "5776dd519a55e7119c683e7a68eafa716e2cdd0e479119d17a43e896bdff8b74",
+            "dual_energy_cells.csv": "b70aeb46effb5d90831ea763b4957e5a61ac9451eee9ca3b87ff2d5b4f046eac",
+            "history.json": "d4fc6a72632914248111682d47a9a37129dc38eae83ac9d6d7b946e831993429",
+            "dual_energy.csv": "fe2338ececb94cb8dad4916d68866fc6566d0cb693458cf98f1fc3a17eb019f3",
+            "initial.csv": "9b10121ec93120232741b9a76b58050c76e56c409ec4d5a2f16775a82f3e0217",
+            "physics.json": "0069737ddee63eb4915d13fcf2c4082e426ca4913d8a11eb9f4d341ffaac139b",
+            "accepted_diagnostics.csv": "b6b182950a88f765b5f3b09ff43aa49f2e27f428149e17172a5a0e3338d8d1c7",
+            "final.csv": "4208032fb91384652dc3cefa814119e3dc59b65a8f7f74d32863e989c11fdf66",
+            "run.json": "b54174904642d59944c18f8f20f339ab4a95e64e0220bda7bb135e25febe19c2",
+            "final_shock_faces.csv": "23ff3de8f7795e2d74e7f52081f2b07422c5ac73fab7d21b444e68db0b9a1ac4"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.002207702370890728,
+              "L2": 0.010430403138112904
+            },
+            "p": {
+              "L1": 0.002355757967397606,
+              "L2": 0.010930932992325094
+            },
+            "vx": {
+              "L1": 0.0047709508577460594,
+              "L2": 0.014357885315029253
+            },
+            "by": {
+              "L1": 0.003265506247329316,
+              "L2": 0.014575579433718497
+            }
+          }
+        },
+        "on/brio-wu_n1024_j0.15_base": {
+          "config": {
+            "name": "brio-wu_n1024_j0.15_base",
+            "case": "brio-wu",
+            "n": 1024,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "planar",
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.10927416335972519,
+            "min_pressure": 0.0654192602372855,
+            "max_raw_accepted_budget": 2.8213463865954544e-05,
+            "closure_counts": {
+              "entropy": 951,
+              "cold": 987,
+              "shocked": 328552,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 412,
+              "injected": 1.25638081241842e-05,
+              "entropy_near_reference_shocks": [
+                0,
+                0
+              ]
+            },
+            "max_corrected_sampled_budget": 3.151135358507237e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.035541294272627755,
+              "L1": 0.00020129510487734654
+            },
+            "final": {
+              "max": 0.028077264967695692,
+              "L1": 0.0008804099234573072
+            },
+            "gate_applies": false,
+            "passed": null
+          },
+          "signal_travel_x": 0.3886482308908629,
+          "seconds": 218.27895300000003,
+          "sha256": {
+            "geometry.json": "f7ed72925a548e37b9e3fccfba6e21326f20994a35d5d8066ea87cccabc332c9",
+            "summary.json": "e2f9f885d9fed8308d051bcf8f6ed2cc14fee40655392b421b95e0cf62d59c6f",
+            "timing.json": "e63464bdb1a26fccc513d8477fe9e0f38915ef60e999ab9f5b48828e5d3418c6",
+            "run.log": "467b31228e32fd426d1aa66eb610d180af65350d965c29abc3e2ae6aa12230fd",
+            "dual_energy_cells.csv": "eeae855c1be0e43c81381a5d24cff70963cbb1e4b90141ce0dc82417d035f240",
+            "history.json": "450f65b24278f685574799f00b8643728b8f688067e960ef9f236752fadf51ee",
+            "dual_energy.csv": "7e2b13df2b39e0fbaa4ed29d1803e6cc54bdf99933dbec316e5da6b816756710",
+            "initial.csv": "4657a9dec2e2c32ebd3e6baa3d90f95934cbc97dc01f22e9b38ee19bc2e37c27",
+            "physics.json": "4c25edb0b0eeae49db33e0555a76010b4b4a040c03b00dd3fb9b9ff6869b8cb9",
+            "accepted_diagnostics.csv": "9d33b770a647d2e4c35487dfc5805f8f58a6828eb3f51c5a1029a08f11b8706b",
+            "final.csv": "f3fc82fa6db6612439e15c29632cbe1074186373392b14eb9420162a5331df81",
+            "run.json": "c2adebe996ae7e1a1ef06a903df32e009ba52316f4fd30f3a8c3b73ceb598158",
+            "final_shock_faces.csv": "745bb6eedde5f5bdf9826fe11d8641863114d8931982960b611d6b9214efdad9"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.006763660261237168,
+              "L2": 0.020527611550364103
+            },
+            "p": {
+              "L1": 0.007510213123199979,
+              "L2": 0.02179131951685418
+            },
+            "vx": {
+              "L1": 0.012102137694357393,
+              "L2": 0.026735422865624057
+            },
+            "by": {
+              "L1": 0.009457439050726142,
+              "L2": 0.029072843670985768
+            }
+          }
+        },
+        "on/brio-wu_n1024_j0.15_boost": {
+          "config": {
+            "name": "brio-wu_n1024_j0.15_boost",
+            "case": "brio-wu",
+            "n": 1024,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "planar",
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.10927416335972578,
+            "min_pressure": 0.06541926023728584,
+            "max_raw_accepted_budget": 1.1738448471488236e-05,
+            "closure_counts": {
+              "entropy": 951,
+              "cold": 987,
+              "shocked": 328552,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 412,
+              "injected": 1.2563808124184393e-05,
+              "entropy_near_reference_shocks": [
+                0,
+                0
+              ]
+            },
+            "max_corrected_sampled_budget": 1.8873791418627665e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 0.035541294272627755,
+              "L1": 0.00020129510487734654
+            },
+            "final": {
+              "max": 0.02807726496770091,
+              "L1": 0.0008804099234572617
+            },
+            "gate_applies": false,
+            "passed": null
+          },
+          "signal_travel_x": 0.38864823089086314,
+          "seconds": 221.397673,
+          "sha256": {
+            "geometry.json": "c8e2712f5a620f659c5ac50333dd6d93464bb27aca882bd1caeb1472903bbb9e",
+            "summary.json": "0c4eaaa81ed067857e81757d00bf6ec31e80351dbcd5ba40ecb41901c5d19332",
+            "timing.json": "3ff1a7f28b55ccfca1d01a6e587ee464ab3b229b953124eff0fa6569c2cad63b",
+            "run.log": "650a46464acd668f3ebac629a7099291644990d05a99136486bf3cd9100f27d2",
+            "dual_energy_cells.csv": "db293ad0409dab560aca178ca38048439dfd3e5df7d7fafd3612180b0acbc1ca",
+            "history.json": "04317a1ddec67e3cb25ee4d830c8908e9ae5df94bb337e54a8b9da1fe680d057",
+            "dual_energy.csv": "c8c7f0c34813e497093a3782c96d534acefebdc29d2a7fb4df787b4e1e652f68",
+            "initial.csv": "3dd99869d814331dbfea1eb82b2bc592997497c5672f89d74071bd468e6734a7",
+            "physics.json": "a3a70ae15d7de133e2b58a5c4f4bfbb197a2c565f8914d344a9662cb7ba69475",
+            "accepted_diagnostics.csv": "da001e717201181626eefa9add557f09dbfef19592c15032ec9e2267704ce4cc",
+            "final.csv": "7a1d2d003da1a3b2601b17bcefd55f34d0df8838b4c29d4d5187912c79022c5c",
+            "run.json": "e9480ef5eebbdef7b26b1f51cbeedc3d0404144efc244d8106ac7f0eed9a6426",
+            "final_shock_faces.csv": "aa11a2a0a70961742e04bd216b39f7ce1e5909fc9d0a027fe4037dd0767f726c"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.006763660261237008,
+              "L2": 0.02052761155036322
+            },
+            "p": {
+              "L1": 0.007510213123198521,
+              "L2": 0.02179131951684981
+            },
+            "vx": {
+              "L1": 0.012102137694358304,
+              "L2": 0.026735422865623925
+            },
+            "by": {
+              "L1": 0.009457439050724922,
+              "L2": 0.02907284367098226
+            }
+          }
+        },
+        "on/brio-wu_n1024_j0.15c_base": {
+          "config": {
+            "name": "brio-wu_n1024_j0.15c_base",
+            "case": "brio-wu",
+            "n": 1024,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "columns",
+            "boost": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.11256450511827377,
+            "min_pressure": 0.06811967645351213,
+            "max_raw_accepted_budget": 2.7868956330472967e-05,
+            "closure_counts": {
+              "entropy": 216,
+              "cold": 216,
+              "shocked": 77840,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 120,
+              "injected": 1.2410394615528213e-05,
+              "entropy_near_reference_shocks": [
+                0,
+                4
+              ]
+            },
+            "max_corrected_sampled_budget": 2.2506343034904563e-15
+          },
+          "bx": {
+            "initial": {
+              "max": 1.1102230246251565e-16,
+              "L1": 1.4944971503490817e-19
+            },
+            "final": {
+              "max": 1.0325074129013956e-14,
+              "L1": 2.1106733014269285e-15
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.3827257096108115,
+          "seconds": 121.93214479099998,
+          "sha256": {
+            "geometry.json": "7ba905d2d236ab56325c1f38af8a0e99ca234eee61faba6099db03e756b619d1",
+            "summary.json": "93dca77cb58d7b63dc54424a5b96d62d8ebbf2f06352fe4c49a999368a3a0d63",
+            "timing.json": "b0b92f331a1a76e35803a21223338aeab0ae4f61739a3556dc595b5b14c2ca81",
+            "run.log": "4efba828496b4da329d89c923ad7a49afd2dde8b37fbceee3fc952f540edec2d",
+            "dual_energy_cells.csv": "2533718b75f9712e5fb8f3a5a88d24a8b707811f4a55b598bf778411debba86c",
+            "history.json": "d6b3b5d325f5680f626d442560240c72e5ec583591a43fa4b8da92edf42540a4",
+            "dual_energy.csv": "e2dba2d52728135043a2a2d08af0ea599031be008df885aa95f1dcebf1ca3ecb",
+            "initial.csv": "8c598b40da9fe98565c59a803c8e0074b4f2a58ecad45c743b57c6f7608e8e5b",
+            "physics.json": "efb54bd71dabaf4dd0b39e55da0b6ac0cecdc40cbc6eeb6e7b424e23120f38fe",
+            "accepted_diagnostics.csv": "e7bff0ee2a7e2f25fd3cc6b26861566b98718327193e1970fcc7043b4c6c69be",
+            "final.csv": "91d4b956b136bfdcd2c1aa5db73e5b2e0abb27d739e32febed7513e4e71591cf",
+            "run.json": "2ef23589403644e5efdfec94b191cabea89bff88ee27fd6f0be92d336282ae9b",
+            "final_shock_faces.csv": "5d7312bc72ddfcae3ab3928b8f1d6bbbff2c67aa92b288176e912f41b24bee1c"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.002358802962075781,
+              "L2": 0.010764506606231754
+            },
+            "p": {
+              "L1": 0.0024713395810239255,
+              "L2": 0.011584201791261128
+            },
+            "vx": {
+              "L1": 0.005052472892371397,
+              "L2": 0.01607466364168956
+            },
+            "by": {
+              "L1": 0.0033244451855518084,
+              "L2": 0.014822900356528747
+            }
+          }
+        },
+        "on/brio-wu_n1024_j0.15c_boost": {
+          "config": {
+            "name": "brio-wu_n1024_j0.15c_boost",
+            "case": "brio-wu",
+            "n": 1024,
+            "ny": 4,
+            "jitter": 0.15,
+            "jitter_mode": "columns",
+            "boost": [
+              2.0,
+              -1.0,
+              0.0
+            ],
+            "time": 0.1,
+            "profile": "bulk-frame-heun-quadratic-v1",
+            "riemann_solver": "hlld-pressure"
+          },
+          "checks": {
+            "positive": true,
+            "corrected_budget": true,
+            "seam": true,
+            "bx": true,
+            "entropy_excluded_from_post_shock": true
+          },
+          "diagnostics": {
+            "min_density": 0.11256450511827568,
+            "min_pressure": 0.0681196764535158,
+            "max_raw_accepted_budget": 1.1595113221574128e-05,
+            "closure_counts": {
+              "entropy": 216,
+              "cold": 216,
+              "shocked": 77840,
+              "entropy_shocked_max": 0,
+              "entropy_pre_shock": 120,
+              "injected": 1.2410394615526777e-05,
+              "entropy_near_reference_shocks": [
+                0,
+                4
+              ]
+            },
+            "max_corrected_sampled_budget": 6.238685647729988e-16
+          },
+          "bx": {
+            "initial": {
+              "max": 1.1102230246251565e-16,
+              "L1": 1.4944971503490817e-19
+            },
+            "final": {
+              "max": 1.2656542480726785e-14,
+              "L1": 1.9421083578074323e-15
+            },
+            "gate_applies": true,
+            "passed": true
+          },
+          "signal_travel_x": 0.38272570961081,
+          "seconds": 123.85252708300001,
+          "sha256": {
+            "geometry.json": "641fccc1c3de5c11708fa67ca078e60edd73278067e82e358925f884231ebdab",
+            "summary.json": "ab50c70b965df74a1baf7a71401547d0b86e49078f2be29e18b2d721aa5194e5",
+            "timing.json": "392cce51ac096efe9cbed90e4c8a9f3b9611de2890b4387803b5cd5a00916af8",
+            "run.log": "97eacacbc0817e46a48e6fa0f5c4d90020b6dace866eeb8d97cf4bd28cfa9b47",
+            "dual_energy_cells.csv": "bd7170a33d17a0e3f3fdcd49635ec38fc6e3945d19a86584ec8479be7b7ed41d",
+            "history.json": "0cad2b649c84306e141cab4000841960267e38eb55b1d149e42eee773225c16d",
+            "dual_energy.csv": "8d0e3fd0cdd6b71a978b424e6db6bc62a052540edf8c8ee46b9e9e34e3ba45a7",
+            "initial.csv": "80ab8c6d07e4a966a242a09ac785d7a20e43b7d00d5c2388a7c5804abdca00b1",
+            "physics.json": "18d1994a89345c43e6cab3e6ac880af7a9c8914cb8162e495e1e77db6406a906",
+            "accepted_diagnostics.csv": "eb86ab649cb2567b4ecea5cf461a00345297127e2dd54a6958dd09eaa45afa5e",
+            "final.csv": "225880ec85b7029772fac9ee0e56a83553da9d07b167ba5ed8efa730c0dd464f",
+            "run.json": "e6c0ee363da324a68535dc89a9631143c9fe1a61e0ae5d4f3961bc5646195017",
+            "final_shock_faces.csv": "d4d3898108c5aa9f7a2d70a8dc1499ad0294902083bad1dfcfc3fdbefd05f9f5"
+          },
+          "reference_errors": {
+            "rho": {
+              "L1": 0.0023588029620771754,
+              "L2": 0.010764506606231307
+            },
+            "p": {
+              "L1": 0.002471339581030088,
+              "L2": 0.011584201791264206
+            },
+            "vx": {
+              "L1": 0.005052472892380092,
+              "L2": 0.016074663641700584
+            },
+            "by": {
+              "L1": 0.003324445185551565,
+              "L2": 0.014822900356534338
+            }
+          }
+        }
+      },
+      "boost_pairs": {
+        "off/brio-wu_n256_j0.0_base": {
+          "relative_L1": {
+            "rho": 4.096793434008039e-15,
+            "p": 4.3050415662881925e-15,
+            "vx": 6.843267272294007e-15,
+            "by": 3.839275089251998e-15,
+            "bx": 4.891920202254596e-16,
+            "bz": 0.0,
+            "vy": 6.760580562443588e-15,
+            "vz": 0.0,
+            "energy": 7.273665101025558e-15
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812500000000004
+          },
+          "position_max": 4.440892098500626e-15,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "off/brio-wu_n256_j0.15_base": {
+          "relative_L1": {
+            "rho": 2.6025498054699166e-15,
+            "p": 2.569501628749522e-15,
+            "vx": 3.782186253706612e-15,
+            "by": 1.9243565007372424e-15,
+            "bx": 1.221964918393782e-15,
+            "bz": 0.0,
+            "vy": 3.6569274687190876e-15,
+            "vz": 0.0,
+            "energy": 4.820826836847191e-15
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812499999999998
+          },
+          "position_max": 2.886579864025407e-15,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "off/brio-wu_n256_j0.15c_base": {
+          "relative_L1": {
+            "rho": 4.422715219887017e-15,
+            "p": 4.444800271421661e-15,
+            "vx": 7.477843002646209e-15,
+            "by": 3.85568983768913e-15,
+            "bx": 6.408053629464276e-16,
+            "bz": 0.0,
+            "vy": 7.0447251325741696e-15,
+            "vz": 0.0,
+            "energy": 8.334832200731322e-15
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812500000000002
+          },
+          "position_max": 1.9984014443252818e-15,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "off/brio-wu_n512_j0.0_base": {
+          "relative_L1": {
+            "rho": 1.047512770968595e-14,
+            "p": 9.541087538089688e-15,
+            "vx": 1.6543407269087318e-14,
+            "by": 7.968306597232536e-15,
+            "bx": 6.551833728329903e-16,
+            "bz": 0.0,
+            "vy": 1.628518125172302e-14,
+            "vz": 0.0,
+            "energy": 1.8558680420903728e-14
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812500000000004
+          },
+          "position_max": 1.7763568394002505e-15,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "off/brio-wu_n512_j0.15_base": {
+          "relative_L1": {
+            "rho": 4.1377498315917894e-15,
+            "p": 3.9170333354046784e-15,
+            "vx": 5.960872167966322e-15,
+            "by": 3.314026942232285e-15,
+            "bx": 1.5293519870851185e-15,
+            "bz": 0.0,
+            "vy": 5.563767032363176e-15,
+            "vz": 0.0,
+            "energy": 7.379148855469428e-15
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812499999999987
+          },
+          "position_max": 4.440892098500626e-15,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "off/brio-wu_n512_j0.15c_base": {
+          "relative_L1": {
+            "rho": 1.2246942847024563e-14,
+            "p": 1.0398905942557022e-14,
+            "vx": 1.8857053768916462e-14,
+            "by": 9.332122917495592e-15,
+            "bx": 8.668875966276703e-16,
+            "bz": 0.0,
+            "vy": 1.7278642237590028e-14,
+            "vz": 0.0,
+            "energy": 2.162172117285131e-14
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812500000000053
+          },
+          "position_max": 3.1086244689504383e-15,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "off/brio-wu_n1024_j0.0_base": {
+          "relative_L1": {
+            "rho": 2.6820654529767507e-14,
+            "p": 2.0821126940628876e-14,
+            "vx": 5.238019219755419e-14,
+            "by": 2.1242329320244127e-14,
+            "bx": 7.339506606640622e-16,
+            "bz": 0.0,
+            "vy": 4.892365073212137e-14,
+            "vz": 0.0,
+            "energy": 4.988106053935731e-14
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.78125
+          },
+          "position_max": 3.1086244689504383e-15,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "off/brio-wu_n1024_j0.15_base": {
+          "relative_L1": {
+            "rho": 6.175290504636957e-15,
+            "p": 5.157515984179115e-15,
+            "vx": 8.937397466663552e-15,
+            "by": 4.489794940393686e-15,
+            "bx": 2.2174333087670163e-15,
+            "bz": 0.0,
+            "vy": 8.111925612068316e-15,
+            "vz": 0.0,
+            "energy": 1.1165038756610687e-14
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812500000000002
+          },
+          "position_max": 5.329070518200751e-15,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "off/brio-wu_n1024_j0.15c_base": {
+          "relative_L1": {
+            "rho": 3.0062175824888094e-14,
+            "p": 2.5258431801474683e-14,
+            "vx": 5.695693131877624e-14,
+            "by": 2.09530488835018e-14,
+            "bx": 1.0323790340438955e-15,
+            "bz": 0.0,
+            "vy": 5.429464369974523e-14,
+            "vz": 0.0,
+            "energy": 6.252407959231406e-14
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812500000000018
+          },
+          "position_max": 6.439293542825908e-15,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "on/brio-wu_n256_j0.0_base": {
+          "relative_L1": {
+            "rho": 4.096793434008039e-15,
+            "p": 4.3050415662881925e-15,
+            "vx": 6.843267272294007e-15,
+            "by": 3.839275089251998e-15,
+            "bx": 4.891920202254596e-16,
+            "bz": 0.0,
+            "vy": 6.760580562443588e-15,
+            "vz": 0.0,
+            "energy": 7.273665101025558e-15
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812500000000004
+          },
+          "position_max": 4.440892098500626e-15,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "on/brio-wu_n256_j0.15_base": {
+          "relative_L1": {
+            "rho": 2.5097677381482683e-15,
+            "p": 2.6887783263665396e-15,
+            "vx": 3.737268297810907e-15,
+            "by": 1.9548154286008046e-15,
+            "bx": 1.3339369620976367e-15,
+            "bz": 0.0,
+            "vy": 3.3597100443191865e-15,
+            "vz": 0.0,
+            "energy": 4.564394741715474e-15
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812499999999998
+          },
+          "position_max": 2.220446049250313e-15,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "on/brio-wu_n256_j0.15c_base": {
+          "relative_L1": {
+            "rho": 4.508794092410895e-15,
+            "p": 4.5254972876245374e-15,
+            "vx": 8.068516436275959e-15,
+            "by": 3.5439554021013824e-15,
+            "bx": 5.890672663163906e-16,
+            "bz": 0.0,
+            "vy": 7.689390478837722e-15,
+            "vz": 0.0,
+            "energy": 8.530382339669754e-15
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812500000000002
+          },
+          "position_max": 2.6645352591003757e-15,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "on/brio-wu_n512_j0.0_base": {
+          "relative_L1": {
+            "rho": 1.1585601456063493e-14,
+            "p": 8.788163339407129e-15,
+            "vx": 1.5538135014758758e-14,
+            "by": 7.600636699883756e-15,
+            "bx": 6.15338942994148e-16,
+            "bz": 0.0,
+            "vy": 1.6055273486975205e-14,
+            "vz": 0.0,
+            "energy": 2.0476188970507144e-14
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812500000000004
+          },
+          "position_max": 2.4424906541753444e-15,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "on/brio-wu_n512_j0.15_base": {
+          "relative_L1": {
+            "rho": 3.822502182856684e-15,
+            "p": 3.6140078490398775e-15,
+            "vx": 5.423827384778156e-15,
+            "by": 2.7495846928286055e-15,
+            "bx": 1.429097114898868e-15,
+            "bz": 0.0,
+            "vy": 4.319160383405224e-15,
+            "vz": 0.0,
+            "energy": 6.930997548295297e-15
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812499999999987
+          },
+          "position_max": 4.218847493575595e-15,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "on/brio-wu_n512_j0.15c_base": {
+          "relative_L1": {
+            "rho": 1.2499310852007032e-14,
+            "p": 1.0392915972182668e-14,
+            "vx": 1.7198294988968935e-14,
+            "by": 8.539636410106943e-15,
+            "bx": 8.069810795689369e-16,
+            "bz": 0.0,
+            "vy": 1.660451352307981e-14,
+            "vz": 0.0,
+            "energy": 2.268650145373514e-14
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812500000000053
+          },
+          "position_max": 2.220446049250313e-15,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "on/brio-wu_n1024_j0.0_base": {
+          "relative_L1": {
+            "rho": 2.6579866779785633e-14,
+            "p": 2.473184417678409e-14,
+            "vx": 6.927238730553009e-14,
+            "by": 2.9446602355922766e-14,
+            "bx": 9.101606187472688e-16,
+            "bz": 0.0,
+            "vy": 6.393021620790116e-14,
+            "vz": 0.0,
+            "energy": 5.705797676441567e-14
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.78125
+          },
+          "position_max": 3.3306690738754696e-15,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "on/brio-wu_n1024_j0.15_base": {
+          "relative_L1": {
+            "rho": 6.2328632143887096e-15,
+            "p": 4.824438819688563e-15,
+            "vx": 8.119561730120626e-15,
+            "by": 3.824688228586681e-15,
+            "bx": 2.121230550919533e-15,
+            "bz": 0.0,
+            "vy": 7.306589883729437e-15,
+            "vz": 0.0,
+            "energy": 1.0711422531833905e-14
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812500000000002
+          },
+          "position_max": 5.773159728050814e-15,
+          "volume_relative_max": 0.0,
+          "passed": true
+        },
+        "on/brio-wu_n1024_j0.15c_base": {
+          "relative_L1": {
+            "rho": 3.129185816012327e-14,
+            "p": 2.5650820675678116e-14,
+            "vx": 5.3781664433656254e-14,
+            "by": 2.394277436561669e-14,
+            "bx": 1.050984384781204e-15,
+            "bz": 0.0,
+            "vy": 4.835703519554561e-14,
+            "vz": 0.0,
+            "energy": 6.60430386021435e-14
+          },
+          "scales": {
+            "rho": 1.0,
+            "p": 1.0,
+            "vx": 1.0,
+            "by": 1.0,
+            "bx": 1.0,
+            "bz": 1.0,
+            "vy": 1.4142135623730951,
+            "vz": 1.4142135623730951,
+            "energy": 1.7812500000000018
+          },
+          "position_max": 4.440892098500626e-15,
+          "volume_relative_max": 0.0,
+          "passed": true
+        }
+      },
+      "profile_families": {
+        "off/j0.0": {
+          "required": true,
+          "passed": true,
+          "fields": {
+            "rho": true,
+            "p": true,
+            "vx": true,
+            "by": true
+          }
+        },
+        "off/j0.15": {
+          "required": false,
+          "passed": true,
+          "fields": {
+            "rho": true,
+            "p": true,
+            "vx": true,
+            "by": true
+          }
+        },
+        "off/j0.15c": {
+          "required": true,
+          "passed": true,
+          "fields": {
+            "rho": true,
+            "p": true,
+            "vx": true,
+            "by": true
+          }
+        },
+        "on/j0.0": {
+          "required": true,
+          "passed": true,
+          "fields": {
+            "rho": true,
+            "p": true,
+            "vx": true,
+            "by": true
+          }
+        },
+        "on/j0.15": {
+          "required": false,
+          "passed": true,
+          "fields": {
+            "rho": true,
+            "p": true,
+            "vx": true,
+            "by": true
+          }
+        },
+        "on/j0.15c": {
+          "required": true,
+          "passed": true,
+          "fields": {
+            "rho": true,
+            "p": true,
+            "vx": true,
+            "by": true
+          }
+        }
+      },
+      "on_off": {
+        "brio-wu_n256_j0.0_base": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 0.0,
+            "p": 0.0,
+            "vx": 0.0,
+            "by": 0.0
+          }
+        },
+        "brio-wu_n256_j0.0_boost": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 0.0,
+            "p": 0.0,
+            "vx": 0.0,
+            "by": 0.0
+          }
+        },
+        "brio-wu_n256_j0.15_base": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 0.00011489784485351044,
+            "p": 0.00015313544198975032,
+            "vx": 0.0003887834104535405,
+            "by": 0.00019458387807764802
+          }
+        },
+        "brio-wu_n256_j0.15_boost": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 0.00011489784485363445,
+            "p": 0.0001531354419897477,
+            "vx": 0.00038878341045365763,
+            "by": 0.00019458387807766195
+          }
+        },
+        "brio-wu_n256_j0.15c_base": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 1.083753516535269e-05,
+            "p": 1.414795555603706e-05,
+            "vx": 3.4585242425121313e-05,
+            "by": 1.9223320151914442e-05
+          }
+        },
+        "brio-wu_n256_j0.15c_boost": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 1.0837535165456234e-05,
+            "p": 1.4147955556017962e-05,
+            "vx": 3.4585242424092006e-05,
+            "by": 1.9223320151779987e-05
+          }
+        },
+        "brio-wu_n512_j0.0_base": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 7.840749871690081e-05,
+            "p": 9.603478795096364e-05,
+            "vx": 0.00027457016394447526,
+            "by": 0.00014093207175489944
+          }
+        },
+        "brio-wu_n512_j0.0_boost": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 7.840749871656526e-05,
+            "p": 9.603478795089843e-05,
+            "vx": 0.0002745701639423663,
+            "by": 0.00014093207175576759
+          }
+        },
+        "brio-wu_n512_j0.15_base": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 6.241063086415255e-05,
+            "p": 7.749488807787227e-05,
+            "vx": 0.00020118512805024618,
+            "by": 0.00011512383314569656
+          }
+        },
+        "brio-wu_n512_j0.15_boost": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 6.241063086285219e-05,
+            "p": 7.749488807673551e-05,
+            "vx": 0.0002011851280493429,
+            "by": 0.0001151238331446068
+          }
+        },
+        "brio-wu_n512_j0.15c_base": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 8.056323583988375e-05,
+            "p": 9.55588924915742e-05,
+            "vx": 0.0002796816660937276,
+            "by": 0.00015496632082233862
+          }
+        },
+        "brio-wu_n512_j0.15c_boost": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 8.056323584157493e-05,
+            "p": 9.555889249412802e-05,
+            "vx": 0.00027968166609117006,
+            "by": 0.00015496632082132015
+          }
+        },
+        "brio-wu_n1024_j0.0_base": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 6.67014429491526e-05,
+            "p": 8.139354030694941e-05,
+            "vx": 0.00023484745927977957,
+            "by": 0.00012167986892367818
+          }
+        },
+        "brio-wu_n1024_j0.0_boost": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 6.670144294616289e-05,
+            "p": 8.139354031025807e-05,
+            "vx": 0.0002348474592896656,
+            "by": 0.00012167986893094869
+          }
+        },
+        "brio-wu_n1024_j0.15_base": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 5.973697292120503e-05,
+            "p": 7.502004368457294e-05,
+            "vx": 0.0002028850090347712,
+            "by": 0.00010975903984521054
+          }
+        },
+        "brio-wu_n1024_j0.15_boost": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 5.973697292140692e-05,
+            "p": 7.502004368411105e-05,
+            "vx": 0.0002028850090364466,
+            "by": 0.00010975903984482799
+          }
+        },
+        "brio-wu_n1024_j0.15c_base": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 6.592369077854695e-05,
+            "p": 8.126415890545937e-05,
+            "vx": 0.0002222731261424372,
+            "by": 0.00012167714561177324
+          }
+        },
+        "brio-wu_n1024_j0.15c_boost": {
+          "passed": true,
+          "scaled_l1": {
+            "rho": 6.592369078137372e-05,
+            "p": 8.12641589047347e-05,
+            "vx": 0.00022227312613474405,
+            "by": 0.00012167714561132953
+          }
+        }
+      },
+      "passed": true
+    }
+  },
+  "passed": true,
+  "source_commit": "9aacecdf707404fc2a4ec492d2678522af704bb3",
+  "toolchain": "Rust 1.85.1, aarch64-apple-darwin, release",
+  "inputs": {
+    "binary_sha256": "b3c7bea6ef8aef2afc75b04971082585bec0ec064cc6feebfed1b03983c29d4b",
+    "freeze_sha256": "c3ae66b628765c853b301ef92f795995c389bfc0177afe53d4a7ffeb160f2abb",
+    "configurations": {
+      "short": {
+        "j0.0_base": {
+          "name": "j0.0_base",
+          "case": "brio-wu",
+          "n": 256,
+          "ny": 4,
+          "jitter": 0.0,
+          "boost": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "time": 0.01,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "j0.0_boost": {
+          "name": "j0.0_boost",
+          "case": "brio-wu",
+          "n": 256,
+          "ny": 4,
+          "jitter": 0.0,
+          "boost": [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          "time": 0.01,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "j0.15_base": {
+          "name": "j0.15_base",
+          "case": "brio-wu",
+          "n": 256,
+          "ny": 4,
+          "jitter": 0.15,
+          "boost": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "time": 0.01,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "j0.15_boost": {
+          "name": "j0.15_boost",
+          "case": "brio-wu",
+          "n": 256,
+          "ny": 4,
+          "jitter": 0.15,
+          "boost": [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          "time": 0.01,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        }
+      },
+      "full": {
+        "brio-wu_n256_j0.0_base": {
+          "name": "brio-wu_n256_j0.0_base",
+          "case": "brio-wu",
+          "n": 256,
+          "ny": 4,
+          "jitter": 0.0,
+          "jitter_mode": "planar",
+          "boost": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "time": 0.1,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "brio-wu_n256_j0.0_boost": {
+          "name": "brio-wu_n256_j0.0_boost",
+          "case": "brio-wu",
+          "n": 256,
+          "ny": 4,
+          "jitter": 0.0,
+          "jitter_mode": "planar",
+          "boost": [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          "time": 0.1,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "brio-wu_n256_j0.15_base": {
+          "name": "brio-wu_n256_j0.15_base",
+          "case": "brio-wu",
+          "n": 256,
+          "ny": 4,
+          "jitter": 0.15,
+          "jitter_mode": "planar",
+          "boost": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "time": 0.1,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "brio-wu_n256_j0.15_boost": {
+          "name": "brio-wu_n256_j0.15_boost",
+          "case": "brio-wu",
+          "n": 256,
+          "ny": 4,
+          "jitter": 0.15,
+          "jitter_mode": "planar",
+          "boost": [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          "time": 0.1,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "brio-wu_n256_j0.15c_base": {
+          "name": "brio-wu_n256_j0.15c_base",
+          "case": "brio-wu",
+          "n": 256,
+          "ny": 4,
+          "jitter": 0.15,
+          "jitter_mode": "columns",
+          "boost": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "time": 0.1,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "brio-wu_n256_j0.15c_boost": {
+          "name": "brio-wu_n256_j0.15c_boost",
+          "case": "brio-wu",
+          "n": 256,
+          "ny": 4,
+          "jitter": 0.15,
+          "jitter_mode": "columns",
+          "boost": [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          "time": 0.1,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "brio-wu_n512_j0.0_base": {
+          "name": "brio-wu_n512_j0.0_base",
+          "case": "brio-wu",
+          "n": 512,
+          "ny": 4,
+          "jitter": 0.0,
+          "jitter_mode": "planar",
+          "boost": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "time": 0.1,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "brio-wu_n512_j0.0_boost": {
+          "name": "brio-wu_n512_j0.0_boost",
+          "case": "brio-wu",
+          "n": 512,
+          "ny": 4,
+          "jitter": 0.0,
+          "jitter_mode": "planar",
+          "boost": [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          "time": 0.1,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "brio-wu_n512_j0.15_base": {
+          "name": "brio-wu_n512_j0.15_base",
+          "case": "brio-wu",
+          "n": 512,
+          "ny": 4,
+          "jitter": 0.15,
+          "jitter_mode": "planar",
+          "boost": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "time": 0.1,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "brio-wu_n512_j0.15_boost": {
+          "name": "brio-wu_n512_j0.15_boost",
+          "case": "brio-wu",
+          "n": 512,
+          "ny": 4,
+          "jitter": 0.15,
+          "jitter_mode": "planar",
+          "boost": [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          "time": 0.1,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "brio-wu_n512_j0.15c_base": {
+          "name": "brio-wu_n512_j0.15c_base",
+          "case": "brio-wu",
+          "n": 512,
+          "ny": 4,
+          "jitter": 0.15,
+          "jitter_mode": "columns",
+          "boost": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "time": 0.1,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "brio-wu_n512_j0.15c_boost": {
+          "name": "brio-wu_n512_j0.15c_boost",
+          "case": "brio-wu",
+          "n": 512,
+          "ny": 4,
+          "jitter": 0.15,
+          "jitter_mode": "columns",
+          "boost": [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          "time": 0.1,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "brio-wu_n1024_j0.0_base": {
+          "name": "brio-wu_n1024_j0.0_base",
+          "case": "brio-wu",
+          "n": 1024,
+          "ny": 4,
+          "jitter": 0.0,
+          "jitter_mode": "planar",
+          "boost": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "time": 0.1,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "brio-wu_n1024_j0.0_boost": {
+          "name": "brio-wu_n1024_j0.0_boost",
+          "case": "brio-wu",
+          "n": 1024,
+          "ny": 4,
+          "jitter": 0.0,
+          "jitter_mode": "planar",
+          "boost": [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          "time": 0.1,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "brio-wu_n1024_j0.15_base": {
+          "name": "brio-wu_n1024_j0.15_base",
+          "case": "brio-wu",
+          "n": 1024,
+          "ny": 4,
+          "jitter": 0.15,
+          "jitter_mode": "planar",
+          "boost": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "time": 0.1,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "brio-wu_n1024_j0.15_boost": {
+          "name": "brio-wu_n1024_j0.15_boost",
+          "case": "brio-wu",
+          "n": 1024,
+          "ny": 4,
+          "jitter": 0.15,
+          "jitter_mode": "planar",
+          "boost": [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          "time": 0.1,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "brio-wu_n1024_j0.15c_base": {
+          "name": "brio-wu_n1024_j0.15c_base",
+          "case": "brio-wu",
+          "n": 1024,
+          "ny": 4,
+          "jitter": 0.15,
+          "jitter_mode": "columns",
+          "boost": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "time": 0.1,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        },
+        "brio-wu_n1024_j0.15c_boost": {
+          "name": "brio-wu_n1024_j0.15c_boost",
+          "case": "brio-wu",
+          "n": 1024,
+          "ny": 4,
+          "jitter": 0.15,
+          "jitter_mode": "columns",
+          "boost": [
+            2.0,
+            -1.0,
+            0.0
+          ],
+          "time": 0.1,
+          "profile": "bulk-frame-heun-quadratic-v1",
+          "riemann_solver": "hlld-pressure"
+        }
+      }
+    },
+    "candidate_flags": [
+      "--profile",
+      "bulk-frame-heun-quadratic-v1",
+      "--projection-screening",
+      "1",
+      "--riemann",
+      "hlld-pressure",
+      "--potential-limiter",
+      "smooth-extrema"
+    ]
+  },
+  "source_confirmation": {
+    "source_commit": "58317933bb5fc3d5c3add30ce84ff8684a861170",
+    "candidate_binary_sha256": "c11001cf03d9100a23d9c0eca03a1a90829e5ad4881a1315fbb94a1373e50a64",
+    "passing_replayed_evolutions": 44,
+    "all_scientific_output_bytes_match": true
+  }
+}

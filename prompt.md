@@ -1634,6 +1634,65 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > - Do not merge. Do not comment on, label or close GitHub issues. Per-cell MHD (#14) stays out of this work.
 > - You own the pull request you open until it is ready to merge. Watch its checks and reviews, and fix what fails or is asked. Then report with the PR link, the head commit, the check results, the timings and the accuracy numbers against the frozen criteria.
 
+**13:40:00 · Orca (owner decision and task relayed through the coordinator; time recorded when filed)**
+
+> Repository arm2arm/openmhd-rs-, Rust moving-Voronoi MHD with a vector potential (crates/mhd-vector-pot). Base: current origin/main (d5289376 or later).
+>
+> Background. M2 closed on 9 December 2026 as executed but not passed. One failure was the rigid 64³ vortex in C03, which lost positivity at step 1092 (t = 0.1774). A replay with per-cell output found the cause. In the failing cell (60, 30, 14), in a thin z-column, the Mach number relative to the mesh rose from 3.5 to 30, and kinetic energy reached 97% of the total. Internal energy, computed as total minus kinetic minus magnetic, was drained by a face-flux imbalance. That is truncation error amplified by the uniform flow through the rigid mesh, not a defect in the rigid motion itself. The fixed-mesh vortex also fell to a minimum pressure of 7.8e-4 at t = 0.618 before it recovered. Evidence: benchmarks/m2/c03/RESULTS.md, diagnose_rigid_vortex.py, the replay sbatch files and the `--watch` option in crates/mhd-vector-pot/examples/m2c-c03-initial.rs (all on main since PR #89, 026d6524).
+>
+> Owner decision (10 December 2026): add a dual-energy (entropy) update for fast-flow cells. This must be merged before per-cell MHD time steps (#14) start.
+>
+> Task:
+> 1. Design, and write the design into the PR description before running any benchmark. Use an AREPO-style entropy switch (Springel 2010): carry an advected entropy variable (ρA with A = P/ρ^γ, fluxed with the mass flux). In cells where the thermal energy is a small fraction of the total, or of the kinetic plus magnetic energy, set pressure from the entropy instead of from E − kinetic − magnetic. Elsewhere, resynchronize the entropy from the energy. The switch must stay off in shocks. State the criterion and the threshold values, and say how total energy is resynchronized when the entropy branch is used. State every place where pressure enters (reconstruction, the Riemann solver, CFL, outputs) and which value each one uses.
+> 2. Make it opt-in, behind a flag or profile. With it off, every existing output must stay byte-identical, and the current default and the frozen M1/M2 profiles must not change.
+> 3. Before running anything, commit a freeze json with:
+>    - the rigid 64³ vortex, with the C03 setup and endpoint, must keep positive pressure everywhere to the end. Also record minimum pressure, energy budgets, divergence and the C03 accuracy and spectrum metrics, reported against the old C03 limits without changing those limits;
+>    - the fixed 64³ vortex, measured the same way;
+>    - no-regression checks with the switch on: the M1 shock-tube and Brio–Wu cases, with set tolerances against the switch-off results, and evidence that the switch does not fire inside shocks;
+>    - switch-off byte-identity on the existing release controls.
+>    Never loosen a threshold after measuring.
+> 4. Run on this Mac. Before any run on Newton or another cluster, ask me with an estimate in node-hours and wait; the owner decides. (For reference, the rigid 64³ replay on Newton took about 0.67 node-hours.)
+> 5. Open one PR to main with the code, the freeze, the results, and plots if they help. You own the pull request you open until it is ready to merge. Watch its checks and fix what fails, then report with the PR link, the head commit, the check results and each frozen check's result. A separate reviewer will read it after you report.
+>
+> Do not merge. Do not comment on, label or close GitHub issues. Per-cell MHD (#14) and the gravity code stay out of this work.
+
+**14:05:00 · Orca (coordinator answer, relayed to Claude Code; time recorded when filed)**
+
+> Approved copying the pinned Athena++ CT vortex 128³ endpoint table from Newton for the Mac accuracy reduction; the coordinator copied it (SHA-256 c960f3a6…). Do not commit it.
+
+**14:27:00 · Orca (owner decision relayed through the coordinator; time recorded when filed)**
+
+> Owner decision (10 December 2026): the two long validation runs move to Newton. They are the fixed 64³ and the rigid 64³ C03 vortex, both with the dual-energy switch on. No other Newton compute is approved.
+>
+> Keep preparing the branch and its short checks on the Mac. That means the design in the PR, the freeze json committed before any run, the switch-off byte-identity checks, the shock-tube and Brio–Wu no-regression checks, and the unit tests. Do not change the frozen endpoints, thresholds or required diagnostics. The single-PR plan with a separate review afterwards stays.
+>
+> When the freeze and the required controls are ready, stage and submit the two runs yourself: [Newton access route and run-folder location; private endpoints redacted]. Submit as user arm2arm, never as root, and check with `squeue -u arm2arm`. Before you submit, check squeue and the run folders for an existing submission of these runs, and do not submit twice. Make a new dated campaign folder for this. The C03 replay sbatch files on main (from PR #89) show the earlier layout and build steps. Build on Newton from the exact pushed commit that holds the freeze, and record that SHA in each run folder. Pin the inputs by hash. Submit two independent jobs (no dependency between them), so they can run at the same time if nodes are free. Do not touch any other job in the queue. Do not resubmit or extend the runs, and do not run anything else on Newton, without asking me first.
+>
+> When both are submitted, send me the two Slurm job IDs, the source commit, the run folder, and the expected runtime in wall hours and node-hours for each, before you continue. When they finish, fetch the results, evaluate them against the freeze, and put them in the PR.
+
+**14:28:00 · Claude Code (user, in this session)**
+
+> can u handoff to codex?
+
+**14:29:00 · Codex (worktree handoff; time recorded when received)**
+
+> You are taking over an in-progress task from Claude Code, at the user's request ("can u handoff to codex?"). You now own it until the PR is ready to merge. Work in THIS worktree: /Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy, branch arm2arm/mhd-dual-energy, base origin/main d5289376. All code so far is UNCOMMITTED in this worktree (nothing committed, pushed, or submitted yet). Do not discard it.
+
+**15:10:07 · Opi (owner decision and task relayed to Codex; time recorded when received)**
+
+> From Opi. Newton jobs 1562 and 1563 both failed at 16:02:21 CET, before the solver started. Each built successfully, but then evolution.err shows `execve(): /usr/bin/time: No such file or directory` on nnew001, and srun ended with exit code 2. The cause is line 52 of run_vortex.sbatch, `bound /usr/bin/time -v -o timing.txt ...`. The owner approved a retry of the same two runs.
+>
+> Do this now:
+> 1. Fix the timing wrapper, so it no longer depends on /usr/bin/time. For example, use bash's `time` builtin with TIMEFORMAT, or `date +%s.%N` before and after, plus the peak RSS if the node can give it. Keep a timing.txt with wall and CPU time. Keep the failure handling: capture the solver's exit code, record it in finished.txt, and fail the job when the solver fails. If the sbatch template is in the repository, commit the fix to the PR branch.
+> 2. Keep the solver source frozen. The binary must be built from 58317933 (or reuse the binary already built in the failed run folders, if its hash matches binary.sha256). The freeze, endpoints, thresholds and inputs stay unchanged.
+> 3. Keep the failed attempt's logs. Leave the original run folders as they are, or move them into an attempt-1 subfolder. Run the retry in a new folder, for example dual-energy-20261210-58317933-r2.
+> 4. Run squeue -u arm2arm and look at the run folders for an existing retry. Submit only if there is none. Submit the same two runs, fixed and rigid-rest, as two independent jobs under arm2arm with the same resources. Do not run anything else.
+> 5. Wait until each job has actually reached solver startup, meaning the trace shows the first evolution steps. Then send me the new job IDs, the run folder, the time each reached solver startup, and a revised finish estimate. Do not report a job as running before that point.
+
+**15:10:07 · Orca (coordinator reply relaying owner approval; time recorded when received)**
+
+> Yes. The owner approved this retry. Submit exactly one replacement for each motion, fixed and rigid-rest, from 58317933 with the same frozen arguments and resources, as two independent jobs under arm2arm. Run squeue -u arm2arm first and make sure no replacement is already queued. Keep the failed job records and use new run directories. Run the solver directly under srun and take the elapsed time from the shell built-in, but keep the exit-code capture, finished.txt and failing the job when the solver fails. If the sbatch template lives in the repository, commit the fix to the PR branch. Do not report a job as running from squeue alone, because the earlier jobs showed RUNNING while they were building. Send me the new job IDs, the run folder, the time each one reached solver startup (non-empty trace with the first evolution steps) and the revised finish estimate. Nothing else runs on Newton.
+
 **16:48:13 · Orca (owner task relayed through the coordinator; time recorded when filed)**
 
 > Repository arm2arm/openmhd-rs-. This is a docs-only PR to main, with no code changes.
@@ -1660,6 +1719,30 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 >
 > Open one PR to main. You own the pull request you open until it is ready to merge: watch its checks and fix what fails. Then report with the PR link, the head commit, the check results and a two-line summary of what each new milestone says. Do not merge. Do not comment on, label or close GitHub issues, and do not create issues.
 
+**17:39:12 · Codex (user, in this session)**
+
+> if Review is pending. chan you review and merge ?
+
+**17:42:02 · Codex (user, in this session)**
+
+> for speedup can u run them on both nodes? nnew001-002? so totally 96 cores
+
+**17:49:00 · Orca (owner task relayed through the coordinator; time recorded when filed)**
+
+> The owner asked me to fix PR #94 (https://github.com/arm2arm/openmhd-rs-/pull/94). The only problem is a merge conflict: GitHub shows it as CONFLICTING. All three checks passed at head ca71cd72.
+>
+> Cause: I merged docs-only PR #95 into main at 17:48 (merge commit 20c4c2d2). It appended an entry to prompt.md, and #94 also appends to prompt.md. Main is 2 commits ahead of the merge base d5289376, and they change only docs/ROADMAP.md, docs/REFERENCES.md and prompt.md. No source, test or benchmark file changed.
+>
+> Please do this:
+> 1. In the mhd-dual-energy workspace, fetch origin and merge origin/main into arm2arm/mhd-dual-energy with a merge commit. Do not rebase or force-push, so the existing history and the frozen commit 58317933 stay reachable.
+> 2. Resolve prompt.md by keeping both entries in date order: main's roadmap entry and this branch's entries. Change nothing else.
+> 3. Push, and confirm that GitHub shows #94 as MERGEABLE. Watch the checks on the new head until they pass, and fix anything that fails.
+> 4. Leave the PR as a draft and do not merge it.
+>
+> Do not touch Newton jobs 1564 and 1565, their run folder, or the freeze. They were built from 58317933, and this merge changes no code they use. Note that in the PR or the results file only if you think it needs saying.
+>
+> Reply with the new head SHA, the mergeable state and the check results.
+
 **18:49:05 · Orca**
 
 > pick some task which can be developed without interruption or distraction of other parallel developments,  which milestone or issue could be tackled now?
@@ -1667,3 +1750,77 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **18:50:48 · Orca**
 
 > ok go
+
+**20:23:13 · Orca (owner task relayed through the coordinator; time recorded when filed)**
+
+> Find out why the 64³ vortex solver uses only about 2 of 8 cores, then fix it
+>
+> The owner wants this done now and wants development to use as much of the available hardware as possible. Work quickly.
+>
+> Evidence so far (Newton, 10 Dec 2026, 19:45 CET)
+> - Jobs 1564 and 1565 run `m2c-c03-initial --projected-initial-v1 --dual-energy-v1 evolve periodic-orszag-tang-v1 64 8 <fixed|rigid-rest> 1.0 6144`.
+>   - Source: frozen commit 58317933 on branch `arm2arm/mhd-dual-energy`, PR #94.
+>   - Each job has 8 pinned cores (`--cpus-per-task=8`), with `RAYON_NUM_THREADS=8` and `OMP_NUM_THREADS=1`.
+> - `top -H` shows, in each job, one thread at 100% and the other 7–8 threads at 12–14%.
+> - Cumulative CPU after about 3.5 h wall time: main thread about 211 min; each worker thread about 35.7 min. So roughly 80% of wall time is serial, and each job uses about 2.2 of its 8 cores.
+> - Progress: step 831 of 6144 after 3.5 h, so about 26 h per run.
+> - The node (nnew001) has 48 cores and is 92% idle.
+> - perf, gdb and eu-stack are not installed there. The release binary is not stripped.
+>
+> Task
+> 1. Profile on this Mac. It has 18 cores (6 performance cores) and 128 GB of RAM, and `/usr/bin/sample` is available. You may `cargo install samply` in your own workspace if it helps.
+>    - Build commit 58317933 and current main.
+>    - Run the same 64³ case for a short stretch, either with a smaller end time or step count through existing arguments, or by sampling a few minutes of a normal run and then killing it. Use `RAYON_NUM_THREADS=8`.
+>    - Get per-thread call stacks, and say which functions or phases take the serial time and what share of wall time each takes.
+>    - Check whether the same hotspot exists on main without `--dual-energy-v1`, and in the fixed-mesh path versus the rigid-rest path.
+> 2. Message Opi straight away with the profile result, a few lines and non-blocking, as soon as you have it. Then continue with the fix without waiting for a reply.
+> 3. Fix it.
+>    - Parallelise or remove the serial work, so the case scales to 8 threads and beyond.
+>    - Base the branch on main if the hotspot is on main. If it exists only in the dual-energy code, branch from `arm2arm/mhd-dual-energy` and open the PR against that branch. Do not push to `arm2arm/mhd-dual-energy` itself.
+>    - Results must stay bit-for-bit what they were before the change, for every thread count where they were deterministic before. Prove it on short runs by comparing output and trace hashes at 1, 2, 4 and 8 threads, old against new.
+>    - If exact identity is impossible for some part, for example a reduction order, stop and tell Opi before changing it. Never loosen any gate or threshold.
+> 4. Measure. Record wall time per step at 1, 2, 4, 8 and, if useful, 16 threads, old against new, on the Mac.
+>    - You may also submit short scaling jobs on Newton to confirm the speedup on Linux, for example at 8, 16 and 32 cores.
+>    - Each job must run for one hour or less, as user arm2arm. Access details are in Opi's notes. [Login route and partition omitted here.]
+>    - There is no `/usr/bin/time` on the compute nodes, so use the bash `time` builtin or `date`. The sbatch build step takes about 15 minutes.
+>    - Report the job IDs.
+> 5. Open the PR with the profile, the fix, the identity evidence and the scaling table. You own the pull request you open until it is ready to merge: watch its checks and reviews, fix what fails or is asked, then report.
+>
+> Do not
+> - Touch Newton jobs 1564 and 1565, their run folder `dual-energy-20261210-58317933-r2`, the freeze files, or the PR #94 branch.
+> - Merge, or comment on, label or close GitHub issues.
+> - Start any run on Newton longer than one hour without Opi's OK.
+>
+> Report
+> 1. The profile: where the serial time goes.
+> 2. What you changed.
+> 3. Old and new time per step for each thread count.
+> 4. The bit-identity evidence.
+> 5. The PR link and its checks.
+> 6. The expected wall time of a full 64³ vortex run at 8 and 16 cores with the fix.
+
+**20:23:13 · Orca (owner message relayed through the coordinator; time recorded when filed)**
+
+> Owner: the fix is the goal
+> The owner has just asked again for the single-threaded part to be fixed, not only found. Treat the fix and the PR as the deliverable. Send the profile result to Opi as a non-blocking status note, then go straight on to the fix without waiting for a reply. Use as many Mac cores as help with builds and test runs.
+
+**20:23:13 · Orca (owner requirement relayed through the coordinator; time recorded when filed)**
+
+> Owner: Peano–Hilbert ordering for load balance
+> New owner requirement for load balance: work must be distributed across cores, and exchanged between them, along a Peano–Hilbert space-filling curve.
+>
+> 1. Finish the current bottleneck fix first, keeping it bit-identical.
+> 2. Then order the per-cell and per-face parallel work by Peano–Hilbert key. Split it into contiguous curve ranges of balanced cost, so each thread gets a compact, cache-local block. Do the exchanges along the same ordering.
+>    - First check whether the repo already has Peano–Hilbert keys, for example in the gravity or cosmology crates, and reuse them.
+> 3. Keep results bit-identical. The curve should decide which thread does which cell; per-cell arithmetic and every reduction must keep their current order.
+>    - If you find that a true memory reordering along the curve is needed for the speedup, and it changes bits, stop and tell Opi with the measured gain before doing it.
+> 4. Measure it separately: time per step and per-thread load (busy time per thread) at 8 and 16 threads, before and after the curve ordering.
+> 5. If it is small, include it in the same PR. Otherwise make it a second PR stacked on the first.
+>
+> Report the load-balance numbers alongside the earlier timing table.
+
+## 2026-12-11
+
+**00:41:15 · Codex (user, in this session)**
+
+> we have merge conflicts: https://github.com/arm2arm/openmhd-rs-/pull/96
