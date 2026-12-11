@@ -27,7 +27,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def parse(path):
+def parse(path, *, allow_midpoint=False):
     case, params, metrics, frames, steps = None, {}, {}, [], []
     for line in path.read_text().splitlines():
         tag, *parts = line.split()
@@ -61,6 +61,8 @@ def parse(path):
             index, *raw = parts
             require(int(index) == len(steps) + 1 and len(raw) == 5, "Invalid step record")
             steps.append(list(map(float, raw)))
+        elif tag == "midpoint_metric" and allow_midpoint:
+            continue
         else:
             raise ValueError(f"Unknown record {tag}")
     require(params == PARAMETERS, f"{path}: compiled parameters differ from registration")
@@ -81,9 +83,9 @@ class Gates:
             passed = actual == limit
         self.rows[name] = dict(actual=actual, relation=relation, limit=limit, passed=passed)
 
-    def report(self, **data):
+    def report(self, registration_id=REGISTRATION["id"], **data):
         passed = all(row["passed"] for row in self.rows.values())
-        print(json.dumps({"id": REGISTRATION["id"], "passed": passed, **data,
+        print(json.dumps({"id": registration_id, "passed": passed, **data,
                           "gates": self.rows}, indent=2, allow_nan=False))
         return 0 if passed else 1
 
@@ -113,7 +115,7 @@ def frame_gates(gates, frames, prefix):
     gates.add(f"{prefix}/snapshots_box_volume", error, "<=", LIMITS["relative_volume_closure_max"])
 
 
-def evaluate(gates, prefix, record):
+def evaluate(gates, prefix, record, *, end=END, snapshots=PARAMETERS["snapshots"]):
     case, metrics, frames, steps = record
     require(case == prefix, f"Expected case {prefix}")
     frame_gates(gates, frames, prefix)
@@ -123,7 +125,7 @@ def evaluate(gates, prefix, record):
         gates.add(f"{prefix}/{name}", metrics[name], "<=", LIMITS[f"{name}_max"])
     gates.add(f"{prefix}/positive_accepted_and_predictor_gas",
               metrics["min_density"] > 0 and metrics["min_pressure"] > 0, "==", True)
-    require(len(frames) == PARAMETERS["snapshots"] and 0 < len(steps) <= PARAMETERS["maximum_steps"],
+    require(len(frames) == snapshots and 0 < len(steps) <= PARAMETERS["maximum_steps"],
             f"{prefix}: incomplete time coverage")
     last_time = 0.
     for time, dt, cfl, cross, gravity in steps:
@@ -132,7 +134,7 @@ def evaluate(gates, prefix, record):
                 and (prefix != "control" or gravity == math.inf), f"{prefix}: invalid adaptive clock")
         last_time = time
     for i, (time, index, _) in enumerate(frames):
-        expected = END * i / (len(frames) - 1)
+        expected = end * i / (len(frames) - 1)
         require(math.isclose(time, expected, abs_tol=1e-14)
                 and (index == 0 if i == 0 else index > frames[i - 1][1] and time == steps[index - 1][0]),
                 f"{prefix}: frame clock mismatch")
@@ -157,6 +159,31 @@ def summarize(cells, cohort):
                 all_temperature_k=[min(c[10] for c in cells), max(c[10] for c in cells)])
 
 
+def paired_results(gates, initial, gravity, control, *, end=END, snapshots=PARAMETERS["snapshots"]):
+    require(initial[0] == "preflight" and len(initial[2]) == 1 and not initial[3],
+            "Expected prerequisite record")
+    gates.add("identical_initial_snapshots", gravity[2][0] == control[2][0] == initial[2][0],
+              "==", True)
+    results = {name: evaluate(gates, name, record, end=end, snapshots=snapshots)
+               for name, record in zip(("gravity", "control"), (gravity, control))}
+    g, c = results["gravity"], results["control"]
+    final, start, off = g["final"], g["initial"], c["final"]
+    d, v, s = "core_mean_density", "core_mean_volume", "core_inward_speed"
+    for name, actual in (
+        ("core_inward_speed", final[s]),
+        ("core_inward_speed_gain_over_control", final[s] - off[s]),
+        ("core_density_gain_from_initial", final[d] / start[d] - 1),
+        ("core_density_gain_over_control", final[d] / off[d] - 1),
+        ("core_volume_reduction_from_initial", 1 - final[v] / start[v]),
+        ("core_volume_reduction_vs_control", 1 - final[v] / off[v]),
+    ):
+        gates.add(name, actual, ">=", LIMITS[f"{name}_min"])
+    t_unit_kyr = RADIUS * 3.085677581491367e16 / V_UNIT / (365.25 * 86400 * 1000)
+    return dict(cases=results, end_code_time=end, end_kyr=end * t_unit_kyr,
+                isothermal_sound_speed_km_s=C_ISO / 1000, velocity_unit_km_s=V_UNIT / 1000,
+                uniform_sphere_virial=5 * (C_ISO / V_UNIT)**2)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--preflight", type=Path)
@@ -172,31 +199,8 @@ def main():
         return gates.report()
     if len(args.cases) != 2 or not args.preflight:
         parser.error("Provide --preflight PREFLIGHT GRAVITY CONTROL for paired reduction")
-
     gravity, control = map(parse, args.cases)
-    initial = parse(args.preflight)
-    require(initial[0] == "preflight" and len(initial[2]) == 1 and not initial[3],
-            "Expected prerequisite record")
-    gates.add("identical_initial_snapshots", gravity[2][0] == control[2][0] == initial[2][0],
-              "==", True)
-    results = {name: evaluate(gates, name, record)
-               for name, record in zip(("gravity", "control"), (gravity, control))}
-    g, c = results["gravity"], results["control"]
-    final, start, off = g["final"], g["initial"], c["final"]
-    d, v, s = "core_mean_density", "core_mean_volume", "core_inward_speed"
-    for name, actual in (
-        ("core_inward_speed", final[s]),
-        ("core_inward_speed_gain_over_control", final[s] - off[s]),
-        ("core_density_gain_from_initial", final[d] / start[d] - 1),
-        ("core_density_gain_over_control", final[d] / off[d] - 1),
-        ("core_volume_reduction_from_initial", 1 - final[v] / start[v]),
-        ("core_volume_reduction_vs_control", 1 - final[v] / off[v]),
-    ):
-        gates.add(name, actual, ">=", LIMITS[f"{name}_min"])
-    t_unit_kyr = RADIUS * 3.085677581491367e16 / V_UNIT / (365.25 * 86400 * 1000)
-    return gates.report(cases=results, end_code_time=END, end_kyr=END * t_unit_kyr,
-                        isothermal_sound_speed_km_s=C_ISO / 1000, velocity_unit_km_s=V_UNIT / 1000,
-                        uniform_sphere_virial=5 * (C_ISO / V_UNIT)**2)
+    return gates.report(**paired_results(gates, parse(args.preflight), gravity, control))
 
 
 if __name__ == "__main__":

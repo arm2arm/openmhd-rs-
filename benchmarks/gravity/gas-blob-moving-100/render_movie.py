@@ -89,6 +89,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--preflight", required=True, type=Path)
     parser.add_argument("--verdict", required=True, type=Path)
+    parser.add_argument("--one-free-fall-time", action="store_true")
     parser.add_argument("gravity", type=Path)
     parser.add_argument("control", type=Path)
     parser.add_argument("output", type=Path)
@@ -96,14 +97,16 @@ def main():
     saved = json.loads(args.verdict.read_bytes())
     if not saved["passed"]:
         raise SystemExit("Movie delivery requires a passing paired verdict")
+    reducer = "check_one_tff.py" if args.one_free_fall_time else "check.py"
     reduction = subprocess.check_output(
-        [sys.executable, Path(__file__).with_name("check.py"), "--preflight", args.preflight,
+        [sys.executable, Path(__file__).with_name(reducer), "--preflight", args.preflight,
          args.gravity, args.control]
     )
     verdict = json.loads(reduction)
     if verdict != saved:
         raise ValueError("Snapshot records do not reproduce the accepted gate verdict")
-    frames = [parse(case)[2] for case in (args.gravity, args.control)]
+    frames = [parse(case, allow_midpoint=args.one_free_fall_time)[2]
+              for case in (args.gravity, args.control)]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="gas-cloud-frames-") as work:
         path = Path(work)
