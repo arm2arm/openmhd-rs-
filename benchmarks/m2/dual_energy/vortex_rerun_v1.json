@@ -1,0 +1,40 @@
+{
+  "schema": "openmhd-dual-energy-vortex-rerun-v1",
+  "parent_freeze_sha256": "c3ae66b628765c853b301ef92f795995c389bfc0177afe53d4a7ffeb160f2abb",
+  "original_source": "58317933bb5fc3d5c3add30ce84ff8684a861170",
+  "solver_source": "2dc71e9cce108368caf924096e25c18333ea24f1",
+  "threads": 16,
+  "reason": "PR 97 reuses stationary sweeps and parallelizes ordered exchanges to reduce wall time. One independent fixed run on nnew001 and one rigid-rest run on nnew002.",
+  "changes": "Only the solver source and execution layout are amended. All physical inputs, cap, target, diagnostic operators, reference pins, gates and thresholds are inherited from freeze_v1.json.",
+  "thread_evidence": "PR 97 worker reports Mac traces across 1, 2, 4, 8 and 16 threads match outside the thread-count header. Job 1567 compared old and new full trace digests at matched 8, 16 and 24 threads for short fixed 64-cubed runs (7 and 13 steps). Worker timings reported to the coordinator: 3.42 s/step at 8 and 2.43 at 16. The owner selected 16 using the evidence at freeze time.",
+  "identity": {
+    "rule": "Require byte equality of each available STAGE and DUAL line in original order from step 1 through each recorded cut. Stop the campaign at the first discrepancy. Check the prefix as the solver emits it. Report when both runs have passed step 1330.",
+    "fixed_missing": "Job 1564 stopped after STAGE 1322 corrector. DUAL 1322 corrector is unavailable.",
+    "references": {
+      "fixed": {
+        "job": 1564,
+        "through_step": 1322,
+        "records": 5287,
+        "trace_sha256": "b3ed74f2e00dea061cd698858d35fccd4b18753c8d6350f3da1af6dc954c2691",
+        "prefix_sha256": "5fe90cd75c476e36d0fa53a1e975e758e60ca8cb8c00d12fc867ccf73bfc1119",
+        "last_record": [
+          "STAGE",
+          "1322",
+          "corrector"
+        ]
+      },
+      "rigid-rest": {
+        "job": 1565,
+        "through_step": 1329,
+        "records": 5316,
+        "trace_sha256": "6c80ff1b75c9c2a76d62dc609c37a4ddd614a90308c6e8adb372597c08a8b3a8",
+        "prefix_sha256": "6de6f173f8efd33fbf846f40b7e51202efb6bf467bbc379e89a8ef2a41d3a25f",
+        "last_record": [
+          "DUAL",
+          "1329",
+          "corrector"
+        ]
+      }
+    }
+  }
+}

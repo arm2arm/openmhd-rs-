@@ -1,0 +1,46 @@
+{
+  "schema": "openmhd-dual-energy-vortex-rerun-v2",
+  "parent_freeze_sha256": "c3ae66b628765c853b301ef92f795995c389bfc0177afe53d4a7ffeb160f2abb",
+  "original_source": "58317933bb5fc3d5c3add30ce84ff8684a861170",
+  "solver_source": "2dc71e9cce108368caf924096e25c18333ea24f1",
+  "threads": 32,
+  "reason": "PR 97 reuses stationary sweeps and parallelizes ordered exchanges to reduce wall time. One independent fixed run on nnew001 and one rigid-rest run on nnew002.",
+  "changes": "Only the solver source and execution layout are amended. All physical inputs, cap, target, diagnostic operators, reference pins, gates and thresholds are inherited from freeze_v1.json.",
+  "thread_evidence": "Newton job 1567 measured fixed 64-cubed vortex with dual energy. The difference between elapsed times for 13 and 7 steps divided by six was 3.42, 2.43, 2.18 and 1.97 seconds per step at 8, 16, 24 and 32 cores, respectively. Old/new full trace hashes agreed for matched 8, 16 and 24 threads. The old binary did not run at 32 threads. The macOS comparison across thread counts excluded the header. The live comparison to the cancelled Newton runs remains mandatory.",
+  "identity": {
+    "rule": "Require byte equality of each available STAGE and DUAL line in original order from step 1 through each recorded cut. Stop the campaign at the first discrepancy. Check the prefix as the solver emits it. Report when both runs have passed step 1330.",
+    "fixed_missing": "Job 1564 stopped after STAGE 1322 corrector. DUAL 1322 corrector is unavailable.",
+    "references": {
+      "fixed": {
+        "job": 1564,
+        "through_step": 1322,
+        "records": 5287,
+        "trace_sha256": "b3ed74f2e00dea061cd698858d35fccd4b18753c8d6350f3da1af6dc954c2691",
+        "prefix_sha256": "5fe90cd75c476e36d0fa53a1e975e758e60ca8cb8c00d12fc867ccf73bfc1119",
+        "last_record": [
+          "STAGE",
+          "1322",
+          "corrector"
+        ]
+      },
+      "rigid-rest": {
+        "job": 1565,
+        "through_step": 1329,
+        "records": 5316,
+        "trace_sha256": "6c80ff1b75c9c2a76d62dc609c37a4ddd614a90308c6e8adb372597c08a8b3a8",
+        "prefix_sha256": "6de6f173f8efd33fbf846f40b7e51202efb6bf467bbc379e89a8ef2a41d3a25f",
+        "last_record": [
+          "DUAL",
+          "1329",
+          "corrector"
+        ]
+      }
+    }
+  },
+  "supersedes": "vortex_rerun_v1.json",
+  "history": "The owner stopped 16-thread jobs 1570 and 1571 shortly after both traces reached step 29 to use the measured faster layout. Reuse the solver executable from each corresponding 16-thread directory after verifying its recorded hash.",
+  "binary_sha256": {
+    "fixed": "4b49302db8bac27dbcf1c4a63c6bd962fc2be697967b9a217c8d8adf7ee21ff0",
+    "rigid-rest": "1ca91be0e159d940022773b4575ec36b7320f33b13e1abfa6b6477f45b7fcb29"
+  }
+}

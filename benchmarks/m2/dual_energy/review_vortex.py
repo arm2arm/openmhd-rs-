@@ -222,8 +222,13 @@ def main():
     parser.add_argument('ct128', type=Path)
     parser.add_argument('motion', choices=('fixed', 'rigid-rest'))
     parser.add_argument('output', type=Path)
+    parser.add_argument('--rerun-amendment', choices=('v1', 'v2'), help='use the pinned accelerated rerun layout')
     args = parser.parse_args()
     frozen, c03, reference = registered()
+    if args.rerun_amendment:
+        amendment = json.loads((HERE / f'vortex_rerun_{args.rerun_amendment}.json').read_text())
+        require(sha256_file(HERE / 'freeze_v1.json')[1] == amendment['parent_freeze_sha256'], 'intact parent freeze')
+        frozen['argv_prefix'][-1] = str(amendment['threads'])
     args.output.mkdir()
     result, snapshot, baseline, scales = trace_review(args.trace, args.initial, args.motion, args.output, frozen, c03)
     if snapshot:
