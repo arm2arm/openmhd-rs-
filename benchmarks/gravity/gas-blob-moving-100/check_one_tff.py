@@ -106,6 +106,8 @@ def main():
     paths = dict(gravity=args.gravity, control=args.control)
     half = reproduce_half(args.preflight, paths)
     records = {name: parse(path, allow_midpoint=True) for name, path in paths.items()}
+    require(all(record[2][-1][0] == ONE_TFF for record in records.values()),
+            "An endpoint differs from one initial free-fall time")
     gates = Gates()
     result = paired_results(gates, parse(args.preflight), **records,
                            end=ONE_TFF, snapshots=REG["output_intervals"] + 1)
