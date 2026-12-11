@@ -1,5 +1,7 @@
 # Moving 100-cell molecular cloud
 
+> **Historical experiment.** See [archive scope and source recovery](ARCHIVE.md) before using these scripts. Both half-time density failures are retained.
+
 The [frozen registration](registration.json) defines a short pre-stellar
 contraction experiment and a matched gravity-off control. Both use a
 non-crossing 5 × 5 × 4 product of moving planes in a periodic cube. Squared
@@ -171,7 +173,7 @@ and 4 GiB. Three independent 1-CPU, 2 GiB leaves ran concurrently. The
 collector initially downloaded the output directory using a pattern that
 matched no files. The collector fix resumed the original finished build
 by listing explicit outputs. Both evolutions and the regression ran once.
-[Build receipt](evidence/20261211/build/build.json) ·
+[Build receipt](evidence/20261211/build/build.json) (redacted copy) ·
 [Source manifest](evidence/20261211/build/snapshot.json)
 
 The archive retains all 13 density and Voronoi snapshots per case,

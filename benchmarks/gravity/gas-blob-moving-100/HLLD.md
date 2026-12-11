@@ -85,7 +85,7 @@ The common Linux release executable was built with Rust 1.85.1 from
 `5218506bb4f0ded2b7b4a64d77796869d56197cc`. Preflight passed
 the zero-field moving contact and original initial-state checks.
 The two independent leaves declared one CPU and 2 GiB each.
-[Build receipt](evidence/20261211-hlld/build/build.json) ·
+[Build receipt](evidence/20261211-hlld/build/build.json) (redacted copy) ·
 [Source manifest](evidence/20261211-hlld/build/snapshot.json)
 
 ## Reproduce
