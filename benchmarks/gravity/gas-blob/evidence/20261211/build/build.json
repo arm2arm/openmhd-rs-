@@ -1,0 +1,74 @@
+{
+  "source_revision": "64dd1b01c77c4847e86b03dbb3e61e0b944b77e0",
+  "snapshot_sha256": "f4756e3dcc4bf4ec04564238dea0107ea47d8d2cfb11c8be231194063c2c7e80",
+  "runtime_sha256": "ae54b17a171e73e6d93f5a1ed0b36aa62d76eb3ec18bf5420d027dd8f9469ee1",
+  "registration_sha256": "b751c518127785795bf58b4dbfb7f627b2993629bb907f44eee3e92d8087e658",
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--release",
+        "-p",
+        "cosmology",
+        "--example",
+        "gas-blob"
+      ],
+      "returncode": 0,
+      "log_sha256": "7ad5240e16c3f0dc5b33dc6939a749b1a60edbe4a912c02ad3ff17c70ed2196a"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "-p",
+        "cosmology",
+        "--example",
+        "gas-blob",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "returncode": 0,
+      "log_sha256": "5b92e1780283734a336dee186e5a3866f8f6f6982f2ccd9de398c18e445fd275"
+    },
+    {
+      "command": [
+        "/var/reana/users/d94d6259-190f-4665-bb05-96e420944ff2/workflows/39571571-4ee7-47b1-882d-62ad9fee6aea/outputs/gas-blob",
+        "--registration"
+      ],
+      "returncode": 0,
+      "log_sha256": "ae83f53e41a94326f5d20230753b670f4d023a968a13add8a184d7e956ad18ac"
+    },
+    {
+      "command": [
+        "/opt/conda/bin/python3",
+        "benchmarks/gravity/gas-blob/check.py"
+      ],
+      "returncode": 0,
+      "log_sha256": "bd4a1754e7245a7b561f25b668e7d82cf4767ea6b2b6039580fb0fc85083a3f5"
+    },
+    {
+      "command": [
+        "/var/reana/users/d94d6259-190f-4665-bb05-96e420944ff2/workflows/39571571-4ee7-47b1-882d-62ad9fee6aea/outputs/gas-blob-kick",
+        "--list",
+        "--format",
+        "terse"
+      ],
+      "returncode": 0,
+      "log_sha256": "a739f6b97d14e347c7b38fcaacc6a72e15772653bd42cd8db1a30872cdd65e9f"
+    }
+  ],
+  "programs": {
+    "gas-blob": {
+      "sha256": "d7d47f94617125524acc9d469b864849ee17b8cc5ca5ef086c78e7484fd41cb9",
+      "gzip_sha256": "b0814ffb8ea162c4274b43b4556c3c6dbafe9134f838382d0a8c6e071ff8a4b3"
+    },
+    "gas-blob-kick": {
+      "sha256": "69820ea0e4c5aafcf2ef5cf5076f298eb5c68dee04759e978f801553bd7014ef",
+      "gzip_sha256": "1e6056281d32c0ccb5bffbcb87a495b27d7f05f2aa41aa3ec3ba68f952d0c11c"
+    }
+  }
+}

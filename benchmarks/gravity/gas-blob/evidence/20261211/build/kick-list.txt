@@ -1,0 +1,1 @@
+tests::gas_kick_is_atomic_and_preserves_thermal_state: test

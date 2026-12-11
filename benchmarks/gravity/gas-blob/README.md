@@ -88,5 +88,56 @@ positive gas through initial, kick, predictor and corrector states.
 python3 benchmarks/gravity/gas-blob/check.py gravity.txt control.txt > verdict.json
 ```
 
-The two formal evolutions and the gas-kick test are pending an authorized
-REANA run.
+## Measured REANA results
+
+The fixed `8³` pair at `t=0.125` passed all 18 numeric gates from
+`0272d11d`. Both runs kept the magnetic field exactly zero. The separate
+gas-kick regression passed. The two cases used the same Linux release
+executable built from `64dd1b01c77c4847e86b03dbb3e61e0b944b77e0` with
+Rust 1.85.1. [All gate values, limits and verdicts](evidence/20261211/verdict.json)
+
+| Diagnostic | Gravity | Control |
+|---|---:|---:|
+| Final core mass | 0.0402675801132 | 0.0378300754458 |
+| Final core inward speed | 0.0527625927931 | 0 |
+| Minimum density | 0.993037211777 | 1 |
+| Minimum pressure | 0.0988431755147 | 0.1 |
+| Maximum relative mass error | 2.91 × 10⁻¹⁵ | 0 |
+| Maximum relative momentum error | 9.45 × 10⁻¹⁸ | 0 |
+| Maximum relative gas-energy work error | 6.28 × 10⁻¹⁵ | 0 |
+| Maximum relative L1 kick work error | 6.51 × 10⁻¹⁷ | 0 |
+
+Gravity added 0.00243750466735 core mass, or 6.4433% over the control,
+and 0.0527625927931 inward speed. The frozen floors were 1% and 0.02.
+The initial inward acceleration was 0.416189446285, above the 0.15
+floor. The uniform-density force was exactly zero. The gravity kicks
+did 0.000691116036915 total work in code units.
+
+| Workflow | REANA name | REANA UUID |
+|---|---|---|
+| Build and registration | `gas-blob-v1-build-20261211.1` | `39571571-4ee7-47b1-882d-62ad9fee6aea` |
+| Gravity | `gas-blob-v1-20261211-gravity.1` | `f5777915-4cd8-448a-94dc-a480aeff7548` |
+| Control | `gas-blob-v1-20261211-control.1` | `2b09e957-050c-4c08-84c1-e53f58a64504` |
+| Kick regression | `gas-blob-v1-20261211-kick.1` | `0b6071b5-9a3e-442c-ad33-b0f1f05fbdeb` |
+
+The build declared 2 CPUs and 4 GiB. The three leaves were submitted
+concurrently with 1 CPU and 2 GiB declared per workflow and one thread
+for Rayon, the regression harness and any threaded libraries. The leaves
+reported a 2 GiB memory cgroup and `cpu.max = max 100000`, so the runtime
+metadata confirms the memory limit and records no hard CPU quota.
+
+The [build receipt](evidence/20261211/build/build.json) records the two
+executable hashes, exact commands and uncompressed log hashes. The
+[source snapshot](evidence/20261211/build/snapshot.json) maps the 285
+selected inputs to the frozen Git commit. The [evidence directory](evidence/20261211)
+contains the submitted specifications, job logs, raw stdout and stderr,
+and runner receipts. Gzip files preserve the original bytes. To verify
+and re-reduce the collected run from the repository root, use
+
+```sh
+evidence=benchmarks/gravity/gas-blob/evidence/20261211
+(cd "$evidence" && shasum -c sha256.txt)
+python3 benchmarks/gravity/gas-blob/check.py "$evidence/gravity/stdout.txt" "$evidence/control/stdout.txt" > /tmp/gas-blob-verdict.json
+cmp "$evidence/verdict.json" /tmp/gas-blob-verdict.json
+gzip -dc "$evidence/kick/stdout.txt.gz"
+```
