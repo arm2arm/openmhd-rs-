@@ -1,0 +1,257 @@
+{
+  "case": "initial",
+  "gates": {
+    "parameters": true,
+    "completed": true,
+    "frozen_sites": true,
+    "snapshots": true,
+    "persistent_geometry": true,
+    "initial_rest": true,
+    "initial_temperature": true,
+    "initial_mass": true,
+    "finite_and_positive": true,
+    "mass_error": true,
+    "source_adjusted_momentum_error": true,
+    "net_momentum_error": true,
+    "energy_minus_work_error": true,
+    "kick_work_error": true,
+    "volume_closure": true,
+    "gcl_error": true
+  },
+  "passed": true,
+  "complete": {
+    "macros": 0,
+    "time": 0.0,
+    "seconds": 10.629
+  },
+  "stdout_sha256": "dfb34931002082d8a87ffb113f5ab42e66650777b04c59ae5c1010cd35bf56ef",
+  "archive_end_time": 0.0,
+  "archived_frames": 1,
+  "max_generator_drift": 0.0,
+  "last_budget": {
+    "mass_error": 0.0,
+    "source_adjusted_momentum_error": 0.0,
+    "net_momentum_error": 0.0,
+    "energy_minus_work_error": 0.0,
+    "kick_work_error": 0.0,
+    "volume_closure": 0.0,
+    "gcl_error": 0.0,
+    "density": 9.999999999999999e-05,
+    "pressure": 3.3333333333333333e-06,
+    "temperature": 999.9999999999999,
+    "work": 0.0,
+    "changed_faces": 0.0,
+    "event_steps": 0.0,
+    "smooth_steps": 0.0
+  },
+  "topology_changes": [],
+  "radial": {
+    "shell_width": 0.2,
+    "summaries": [
+      {
+        "time": 0.0,
+        "shells": [
+          {
+            "count": 2,
+            "mass": 0.040402429564587186,
+            "volume": 0.041339270430049355,
+            "density": 0.9773377503832003,
+            "pressure": 0.03257792501277334,
+            "radial_velocity": 0.0,
+            "entropy": 0.03383301010535271,
+            "temperature": 999.9999999999999,
+            "sound_speed": 0.23570226039551584
+          },
+          {
+            "count": 6,
+            "mass": 0.09361846349416372,
+            "volume": 0.1902082250694746,
+            "density": 0.49218935437712574,
+            "pressure": 0.016406311812570865,
+            "radial_velocity": 0.0,
+            "entropy": 0.053293738964242575,
+            "temperature": 1000.0,
+            "sound_speed": 0.2357022603955159
+          },
+          {
+            "count": 11,
+            "mass": 0.16202044558765102,
+            "volume": 0.4923443236695124,
+            "density": 0.3290795441289737,
+            "pressure": 0.010969318137632461,
+            "radial_velocity": 0.0,
+            "entropy": 0.06984363918625226,
+            "temperature": 1000.0000000000001,
+            "sound_speed": 0.2357022603955159
+          },
+          {
+            "count": 11,
+            "mass": 0.16964583794946977,
+            "volume": 0.7196550512808602,
+            "density": 0.23573215757678606,
+            "pressure": 0.00785773858589287,
+            "radial_velocity": 0.0,
+            "entropy": 0.08718710930175813,
+            "temperature": 999.9999999999997,
+            "sound_speed": 0.23570226039551587
+          },
+          {
+            "count": 7,
+            "mass": 0.1227468816344706,
+            "volume": 0.9182005681842283,
+            "density": 0.13368199267966754,
+            "pressure": 0.004456066422655586,
+            "radial_velocity": 0.0,
+            "entropy": 0.12730935174670194,
+            "temperature": 1000.0000000000002,
+            "sound_speed": 0.23570226039551587
+          },
+          {
+            "count": 15,
+            "mass": 0.2385567724723894,
+            "volume": 5.087998501387293,
+            "density": 0.046886171921502046,
+            "pressure": 0.0015628723973834017,
+            "radial_velocity": 0.0,
+            "entropy": 0.25393816728721214,
+            "temperature": 1000.0,
+            "sound_speed": 0.23570226039551587
+          },
+          {
+            "count": 16,
+            "mass": 0.1745764775472832,
+            "volume": 8.223336560125185,
+            "density": 0.021229397127414375,
+            "pressure": 0.0007076465709138122,
+            "radial_velocity": 0.0,
+            "entropy": 0.4292899127860465,
+            "temperature": 999.9999999999997,
+            "sound_speed": 0.2357022603955158
+          },
+          null,
+          null,
+          {
+            "count": 12,
+            "mass": 0.0016138085935385041,
+            "volume": 16.13808593538504,
+            "density": 0.00010000000000000002,
+            "pressure": 3.333333333333334e-06,
+            "radial_velocity": 0.0,
+            "entropy": 15.471962778709274,
+            "temperature": 999.9999999999998,
+            "sound_speed": 0.23570226039551587
+          },
+          {
+            "count": 6,
+            "mass": 0.0009477095275342387,
+            "volume": 9.477095275342384,
+            "density": 0.00010000000000000003,
+            "pressure": 3.333333333333335e-06,
+            "radial_velocity": 0.0,
+            "entropy": 15.471962778709276,
+            "temperature": 1000.0,
+            "sound_speed": 0.23570226039551587
+          },
+          {
+            "count": 6,
+            "mass": 0.0009802607503776903,
+            "volume": 9.802607503776901,
+            "density": 0.00010000000000000002,
+            "pressure": 3.333333333333335e-06,
+            "radial_velocity": 0.0,
+            "entropy": 15.471962778709276,
+            "temperature": 1000.0,
+            "sound_speed": 0.23570226039551587
+          },
+          {
+            "count": 3,
+            "mass": 0.0005130919036177088,
+            "volume": 5.1309190361770876,
+            "density": 0.0001,
+            "pressure": 3.333333333333334e-06,
+            "radial_velocity": 0.0,
+            "entropy": 15.471962778709276,
+            "temperature": 999.9999999999999,
+            "sound_speed": 0.23570226039551587
+          },
+          {
+            "count": 2,
+            "mass": 0.00033505914368823803,
+            "volume": 3.3505914368823797,
+            "density": 0.00010000000000000002,
+            "pressure": 3.3333333333333346e-06,
+            "radial_velocity": 0.0,
+            "entropy": 15.471962778709274,
+            "temperature": 999.9999999999998,
+            "sound_speed": 0.23570226039551587
+          },
+          {
+            "count": 2,
+            "mass": 0.00027627090597618964,
+            "volume": 2.7627090597618964,
+            "density": 0.0001,
+            "pressure": 3.3333333333333333e-06,
+            "radial_velocity": 0.0,
+            "entropy": 15.471962778709276,
+            "temperature": 1000.0,
+            "sound_speed": 0.23570226039551584
+          },
+          null,
+          {
+            "count": 1,
+            "mass": 0.00016649092525277084,
+            "volume": 1.6649092525277085,
+            "density": 9.999999999999999e-05,
+            "pressure": 3.333333333333334e-06,
+            "radial_velocity": 0.0,
+            "entropy": 15.471962778709278,
+            "temperature": 1000.0,
+            "sound_speed": 0.2357022603955159
+          },
+          null
+        ],
+        "central": {
+          "count": 10,
+          "mass": 0.16555619419805395,
+          "volume": 0.3124049548956847,
+          "density": 0.5299409999861715,
+          "pressure": 0.017664699999539055,
+          "radial_velocity": 0.0,
+          "entropy": 0.05028745878320338,
+          "temperature": 999.9999999999999,
+          "sound_speed": 0.23570226039551587
+        },
+        "infall": {
+          "count": 27,
+          "mass": 0.4228778640322884,
+          "volume": 2.04934248373844,
+          "density": 0.2063480688990883,
+          "pressure": 0.006878268963302944,
+          "radial_velocity": 0.0,
+          "entropy": 0.09403345632789653,
+          "temperature": 1000.0000000000001,
+          "sound_speed": 0.23570226039551587
+        },
+        "kinetic": 0.0,
+        "thermal": 0.050320000000000024,
+        "max_temperature": 1000.0000000000002
+      }
+    ],
+    "reference_profile": null,
+    "initial_central": {
+      "count": 10,
+      "mass": 0.16555619419805395,
+      "volume": 0.3124049548956847,
+      "density": 0.5299409999861715,
+      "pressure": 0.017664699999539055,
+      "radial_velocity": 0.0,
+      "entropy": 0.05028745878320338,
+      "temperature": 999.9999999999999,
+      "sound_speed": 0.23570226039551587
+    },
+    "infall_time": null,
+    "bounce_time": null,
+    "shock_candidate_count": 0,
+    "outward_shock_candidate": null
+  }
+}

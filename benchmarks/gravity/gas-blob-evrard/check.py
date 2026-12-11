@@ -36,7 +36,9 @@ def read(path):
         elif tag == "team":
             assert int(words[0]) > 0
         elif tag == "budget":
-            budget = dict(zip(BUDGET, map(float, words), strict=True))
+            if len(words) != len(BUDGET):
+                raise ValueError("Wrong number of budget fields")
+            budget = dict(zip(BUDGET, map(float, words)))
         elif tag == "frame":
             i, t, n, faces, oblique, non_six = words
             frames.append(dict(index=int(i), time=float(t), macros=int(n), faces=int(faces),
