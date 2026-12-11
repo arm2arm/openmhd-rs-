@@ -4,6 +4,7 @@ import json
 import os
 import re
 import subprocess
+from http.client import HTTPException
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -17,6 +18,7 @@ PROSE = {
 MEDIA = re.compile(rb"docs/images/rotating_voronoi_disk/[a-z0-9][a-z0-9-]*\.(jpg|mp4)")
 SHA = re.compile(r"[0-9a-f]{40}")
 RAW_FILE = re.compile(rb"(:(?:100644|000000)) 100644 [0-9a-f]{40} [0-9a-f]{40} ([MA])")
+# Keep these names in sync with ci.yml so a skipped Rust step cannot prove a base.
 RUST_STEPS = {
     "Install pinned Rust toolchain",
     "Run cargo fmt --check",
@@ -109,7 +111,7 @@ def select_route(event_name, event, repository, merge_sha):
         return False, "The merge diff is empty or contains changes outside the audited docs and media set."
     try:
         baseline = green_baseline(base_sha, repository)
-    except (OSError, ValueError, TypeError, KeyError):
+    except (HTTPException, OSError, ValueError, TypeError, KeyError):
         return False, "The main branch Actions baseline could not be verified."
     if baseline is None:
         return False, "The exact base SHA has no verified full Rust check on a main push."
