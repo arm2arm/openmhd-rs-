@@ -1,0 +1,291 @@
+{
+  "flux-opt1": {
+    "source": "85c823130ecc8daad0e248d2fa95e5228c6ebcf6",
+    "workflow": "omh-ph-85c82313-flux-opt1.1",
+    "uuid": "6a17fe50-5ac5-404b-9f0d-066af95cfa89",
+    "status": "failed",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "-p",
+          "mhd-core",
+          "--test",
+          "completion"
+        ],
+        "status": 101,
+        "sha": "5758914d8622ffcd71889f330d86a9bda9a3d3818296d6c5da7a5b5af8cff51b"
+      }
+    ],
+    "result": "test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+  },
+  "flux-opt3": {
+    "source": "85c823130ecc8daad0e248d2fa95e5228c6ebcf6",
+    "workflow": "omh-ph-85c82313-flux-opt3.1",
+    "uuid": "da5f32e2-8ad2-4e90-8928-9412433ae645",
+    "status": "failed",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "-p",
+          "mhd-core",
+          "--test",
+          "completion"
+        ],
+        "status": 101,
+        "sha": "080541fc0cef0a68b6dc7793b1102771f139e7f1b5008746103b06e1564326e5"
+      }
+    ],
+    "result": "test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+  },
+  "flux-release": {
+    "source": "85c823130ecc8daad0e248d2fa95e5228c6ebcf6",
+    "workflow": "omh-ph-85c82313-flux-release.1",
+    "uuid": "f4680593-5f8c-4e43-ae68-40ce505ff01b",
+    "status": "finished",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--release",
+          "--locked",
+          "-p",
+          "mhd-core",
+          "--test",
+          "probe",
+          "--",
+          "--nocapture"
+        ],
+        "status": 0,
+        "sha": "92f35201417e555afcf961e3b31a564ae65e8e9558c7c2aca7acf099c7b4353d"
+      }
+    ],
+    "result": "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+    "probe_sha256": "450066d5b7f338820e023af4e25bc13d591a0ca842b44d5883f49e3ff5586335"
+  },
+  "opt1-base": {
+    "source": "85c823130ecc8daad0e248d2fa95e5228c6ebcf6",
+    "workflow": "omh-ph-85c82313-opt1-base.1",
+    "uuid": "add2ac80-085d-4597-a83b-e185184f4ea9",
+    "status": "failed",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "-p",
+          "mhd-core",
+          "--test",
+          "probe",
+          "--",
+          "--nocapture"
+        ],
+        "status": 101,
+        "sha": "027e61e78a0d2f71d4db8acbf0acc1c859cd3f4747db8988ac3b0bfc654eb481"
+      }
+    ],
+    "result": "test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+    "probe_sha256": "450066d5b7f338820e023af4e25bc13d591a0ca842b44d5883f49e3ff5586335"
+  },
+  "opt1-trace": {
+    "source": "85c823130ecc8daad0e248d2fa95e5228c6ebcf6",
+    "workflow": "omh-ph-85c82313-opt1-trace.1",
+    "uuid": "3da3bcaa-ccd2-4474-af6b-82de814a38b3",
+    "status": "failed",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "-p",
+          "mhd-core",
+          "--test",
+          "probe",
+          "--",
+          "--nocapture"
+        ],
+        "status": 101,
+        "sha": "ec6bb5116b16245617dada54fc4d6da86f314aefa6f739662f1bdab4ea259a00"
+      }
+    ],
+    "result": "test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+    "probe_sha256": "4eb54ae3e258aa7e1126b1f590db5cc299b73f8c8fcd762c9261543fad17d18e",
+    "last_two_calls": [
+      "input Primitive { density: 1.0, velocity: [2.20168128073438, -1.10000001, 0.8400000000000001], pressure: 1.0, magnetic: [0.0, -1e-8, -0.004562414995177748] } Primitive { density: 1.0, velocity: [2.19831871926562, -1.10000001, 0.8400000000000001], pressure: 1.0, magnetic: [0.0, -1e-8, -0.004562414995177748] } [0.0, -1.0, 0.0] [2.2, -1.1, 0.8]",
+      "input Primitive { density: 1.0, velocity: [0.8400000000000001, 2.4504646431151915, -0.22939816210797792], pressure: 1.0, magnetic: [-0.004562414995177748, 3.61615431964962e-9, -9.323273456060344e-9] } Primitive { density: 1.0, velocity: [0.04, 0.22105951192955448, -0.02151763454990166], pressure: 1.0, magnetic: [-0.004562414995177748, 3.61615431964962e-9, -9.323273456060344e-9] } [0.0, 0.361615431964962, -0.9323273456060345] [0.0, 0.2226270123177031, -0.020909648167611053]"
+    ],
+    "comparison": "[8.318719273004395e-11, 1.649843920800288e-5, -4.253662606627995e-5] != [-1.9916812807343808e-8, 0.000625887517246809, 0.006455851779732091]"
+  },
+  "opt1-caller": {
+    "source": "85c823130ecc8daad0e248d2fa95e5228c6ebcf6",
+    "workflow": "omh-ph-85c82313-opt1-caller.1",
+    "uuid": "6046302c-bd61-4e61-937f-81441ccbf27b",
+    "status": "failed",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "-p",
+          "mhd-core",
+          "--test",
+          "probe",
+          "--",
+          "--nocapture"
+        ],
+        "status": 101,
+        "sha": "6bb4de721ffd5b5ae78ecd0eebca39e91fc11cf42c453cc4cc682e3468537b4e"
+      }
+    ],
+    "result": "test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+    "probe_sha256": "f56bf27356234bf2127b304e5bbdea6b0cd59151ec6ecc4f072557a8a9f3d1ff"
+  },
+  "opt1-explicit": {
+    "source": "85c823130ecc8daad0e248d2fa95e5228c6ebcf6",
+    "workflow": "omh-ph-85c82313-opt1-explicit.1",
+    "uuid": "5e047f89-66f7-457a-abe2-fad70c506ec5",
+    "status": "failed",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "-p",
+          "mhd-core",
+          "--test",
+          "probe",
+          "--",
+          "--nocapture"
+        ],
+        "status": 101,
+        "sha": "1146698b1539cab8984ba859432c5a0322ba0747b0666e3b319085c9b0c2d3e7"
+      }
+    ],
+    "result": "test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+    "probe_sha256": "90d02f0a7d94cb53955fa384b2d1fa09f323cb26838237afd6eb603cd5f52ab2"
+  },
+  "opt1-copy": {
+    "source": "85c823130ecc8daad0e248d2fa95e5228c6ebcf6",
+    "workflow": "omh-ph-85c82313-opt1-copy.1",
+    "uuid": "f903e1a0-97da-4f53-a68a-be6edc19c767",
+    "status": "finished",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "-p",
+          "mhd-core",
+          "--test",
+          "probe",
+          "--",
+          "--nocapture"
+        ],
+        "status": 0,
+        "sha": "607463827d770e6d05bef960d7802411d0c34f2e0d16dc944c095c314c42fdf5"
+      }
+    ],
+    "result": "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+    "probe_sha256": "942d7c4b3c5b88014940108b0aa855a476a52289b5948e2df790d93bd128ae6e"
+  },
+  "covariance-debug": {
+    "source": "560e6189c37c11568801bb2edf79c190d4007b95",
+    "workflow": "omh-ph-560e6189-covariance-debug.1",
+    "uuid": "36639450-364f-4ad6-a31f-f691575d2ba1",
+    "status": "finished",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "-p",
+          "mhd-core",
+          "--test",
+          "completion"
+        ],
+        "status": 0,
+        "sha": "73fb3d61b475420083a7a37b3a39bfa1f55589356fc64e8383e4a913c4afc120"
+      }
+    ],
+    "result": "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+  },
+  "covariance-1": {
+    "source": "560e6189c37c11568801bb2edf79c190d4007b95",
+    "workflow": "omh-ph-560e6189-covariance-1.1",
+    "uuid": "33ec40ff-348e-421c-bd20-1407f5be94eb",
+    "status": "finished",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "-p",
+          "mhd-core",
+          "--test",
+          "completion"
+        ],
+        "status": 0,
+        "sha": "3efa4fb24f7d9107c91327b8598e3d3c5836ac094179b09e04c57ce84102ace7"
+      }
+    ],
+    "result": "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  },
+  "covariance-3": {
+    "source": "560e6189c37c11568801bb2edf79c190d4007b95",
+    "workflow": "omh-ph-560e6189-covariance-3.1",
+    "uuid": "b6c91352-cd2e-4085-b649-1cdc8f9cad5b",
+    "status": "finished",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "-p",
+          "mhd-core",
+          "--test",
+          "completion"
+        ],
+        "status": 0,
+        "sha": "c767e68280a9195ccef2c941d58b8a6dd8a96f4cfd73c0d479cb78f7f930ed23"
+      }
+    ],
+    "result": "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  },
+  "covariance-release": {
+    "source": "560e6189c37c11568801bb2edf79c190d4007b95",
+    "workflow": "omh-ph-560e6189-covariance-release.1",
+    "uuid": "bbeb3802-c3d2-426b-a04d-edc0fdb97035",
+    "status": "finished",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "-p",
+          "mhd-core",
+          "--release",
+          "--test",
+          "completion"
+        ],
+        "status": 0,
+        "sha": "8845b56f3d34eae968ca63235de072a5ce4152d407d55696b04723d38f1274d9"
+      }
+    ],
+    "result": "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  }
+}
