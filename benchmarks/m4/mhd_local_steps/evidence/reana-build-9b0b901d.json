@@ -1,0 +1,75 @@
+{
+  "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--check"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--locked",
+        "-p",
+        "mhd-vector-pot",
+        "--lib",
+        "moving3::local_steps::tests"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "-p",
+        "mhd-vector-pot",
+        "--example",
+        "m2c-c03-initial",
+        "--example",
+        "m2c-alfven"
+      ],
+      "status": 0
+    }
+  ],
+  "programs": {
+    "m2c-c03-initial": {
+      "sha256": "641e941312991994861b03dee41dcab253f5407065fb311c8ba5ccd6e0a483ca",
+      "packed_sha256": "95c2dd2725fa858d5b3759a6adb9b5d7cc68d9525b80660cb6651a8d7299146c"
+    },
+    "m2c-alfven": {
+      "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+      "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+    }
+  },
+  "passed": true,
+  "workflow": "openmhd-m4-local-build-9b0b901d.1",
+  "build_log_sha256": "54f92e4c3a2dd38b51878c499632485967c3684d87775b26713438e09314762f",
+  "focussed_tests": [
+    "test moving3::local_steps::tests::failed_exchange_does_not_change_published_checkpoint ... ok",
+    "test moving3::local_steps::tests::one_bin_has_the_global_checkpoint_and_injection ... ok",
+    "test moving3::local_steps::tests::real_mixed_hierarchy_restarts_with_pending_face_fluxes ... ok",
+    "test moving3::local_steps::tests::reciprocal_posting_includes_periodic_images_and_deferred_entropy ... ok",
+    "test moving3::local_steps::tests::restart_preserves_prior_dual_energy_injection ... ok",
+    "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 106 filtered out; finished in 2.60s"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "job": 1609,
+  "threads": 48,
+  "source": "08a8b196c178402c16dbe922a8dfde9812f951cf",
+  "binary_sha256": "83b73abfc6178d5324b1ff8164dd1a04e7d1b470c6616b736cd405286e85b0a3",
+  "finished_utc": "2026-12-11T06:51:58Z",
+  "endpoint": 1,
+  "cap_count": 384,
+  "profiling_events_per_motion": 32,
+  "motions": {
+    "fixed": {
+      "seconds": 130.039422768,
+      "simulated_time": 0.00657385852162333,
+      "linear_estimate_node_hours": 5.494803662291187,
+      "mixed_face_intervals": 0,
+      "minimum_pressure": 0.13038825529286674,
+      "minimum_density": 0.21869657818289717,
+      "maximum_budget": 6.915020181156269e-12,
+      "checkpoint_sha256": "d88f00f10347d3e8bc5b73113a04a2e022f6d0ba21e591ed52cde908e7d6a3e3"
+    },
+    "rigid-rest": {
+      "seconds": 126.696288297,
+      "simulated_time": 0.006288354497383826,
+      "linear_estimate_node_hours": 5.596601373296466,
+      "mixed_face_intervals": 0,
+      "minimum_pressure": 0.13051015230403837,
+      "minimum_density": 0.21882183133317581,
+      "maximum_budget": 6.920293838325222e-12,
+      "checkpoint_sha256": "97d2ad18394cc373bcd1142cc6793b2f6ef72f131285de5b3b225d5794d4f453"
+    }
+  },
+  "linear_estimate_total_node_hours": 11.091405035587654,
+  "proposed_wall_cap_hours_per_motion": 8,
+  "proposed_total_node_hour_cap": 16
+}

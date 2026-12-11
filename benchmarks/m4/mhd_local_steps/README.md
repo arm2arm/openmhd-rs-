@@ -59,6 +59,9 @@ accepted resynchronizations from the advected entropy inventory.
 - `review_scale.py` uses the pinned archived global traces and CT128
   endpoint for the 64³ vortex qualification. Enable the
   `moving-mesh/large-geometry-budget` Cargo feature for a 64³ build.
+  `short_newton.sbatch` measures a bounded prefix. After resource approval
+  and short-case qualification, `scale_newton.sbatch` reuses that binary by
+  SHA-256 for one motion on each node.
 
 ## Supplemental restart clock
 

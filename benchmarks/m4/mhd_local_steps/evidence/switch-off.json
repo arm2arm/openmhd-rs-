@@ -1,6 +1,6 @@
 {
   "baseline": "11f00d9df42b7f07b5f8a5e2b1a0f41cc9614069",
-  "candidate": "2528cf0649c562153ebf28fe0a98c7d93836eec1",
+  "candidate": "08a8b196c178402c16dbe922a8dfde9812f951cf",
   "platform": "Apple arm64, Rust 1.85.1, release, locked",
   "matrix": "benchmarks/m2/dual_energy/check_switch_off.py",
   "passed": true,
@@ -11,9 +11,9 @@
       "vector-potential": "d0ce5279eeb6dcc05c74412d066566af76742a319d8a857c3ea9521484734d6f"
     },
     "candidate": {
-      "m2c-c03-initial": "41b2d3a29ee071958db8f66cad61713ddb4a734a6c538fdf81629ce30503d136",
-      "m2c-alfven": "7e30d3ad50d4d27b346ead1223a5d8038716bdc74bc2a06bc6a18696a5ade255",
-      "vector-potential": "a687c6c7ca355663320283b2492cc5d9dd2445a2ff2e03f93dee21b68718c562"
+      "m2c-c03-initial": "a07bad79d58841872c21ba778756a8e4d77caf327feeced6e362171d1f61b1f3",
+      "m2c-alfven": "8e76bee500697013b4739a99d96b7e0c6417581d024a63896e6f8eeddfa2c771",
+      "vector-potential": "89141c147d24d2257cde61c2527a8d1ac768242f007425b9546cff4e30d2798c"
     }
   },
   "cases": {
@@ -267,7 +267,7 @@
         },
         "candidate": {
           "returncode": 0,
-          "stdout": "fc7ff4d70c9e070eb2a5659e5663d8255867367498c3fe6f13f91eaf0d3fc000",
+          "stdout": "3b669ea35568a0a855da9b02f7a6f1fadbe5d4b35c4f062d439c32fcf6a5c53f",
           "stderr": "b00b53236864ebf11954a097f903964394df18d0daff5f372b5f86af1ab63061"
         }
       }
