@@ -3,10 +3,20 @@ use super::{
     checkpoint_digest, initialize_case, publish_checkpoint, words, write_endpoint,
 };
 use mhd_vector_pot::moving3::local_steps::LocalSteps3;
-use std::{fs, io::Write};
+use std::{fs, io::Write, time::Instant};
 
 pub(super) const OPTION: &str = "--mhd-local-steps-v1";
 const SCHEMA: &str = "openmhd-c03-mhd-local-steps-v1";
+
+pub(super) fn profile_timer() -> Option<Instant> {
+    std::env::var_os("OPENMHD_M4_TIMING").map(|_| Instant::now())
+}
+
+pub(super) fn profile_elapsed(timer: Option<Instant>) {
+    if let Some(start) = timer {
+        eprintln!("M4_TIMING {:.9}", start.elapsed().as_secs_f64());
+    }
+}
 
 pub(super) fn evolve(
     out: &mut impl Write,
@@ -91,6 +101,7 @@ pub(super) fn evolve(
     }
     let mut event = first;
     let limit = segment.map_or(usize::MAX, |s| s.steps);
+    let timer = profile_timer();
     while !local.is_finished() && event - first < limit {
         let report = local.advance(PATH_IMAGE_BUDGET)?;
         event = event
@@ -129,6 +140,7 @@ pub(super) fn evolve(
             .chain(report.budget),
         )?;
     }
+    profile_elapsed(timer);
     if local.is_finished() {
         let sim = local.synchronized();
         write_endpoint(out, sim, event)?;

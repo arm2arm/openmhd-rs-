@@ -1000,12 +1000,33 @@ fn evolve(
         writeln!(out, "WATCH {} {} {ids}", w.count, w.first)?;
     }
     let mut step = first;
+    let m4_timer = local_steps::profile_timer();
+    let m4_backoff = m4_timer.is_some() && std::env::var_os("OPENMHD_M4_GLOBAL_BACKOFF").is_some();
     let steps = segment.map_or(usize::MAX, |spec| spec.steps);
     while sim.time() < end && step - first < steps {
         let start = sim.time();
         let limit = sim.timestep_limit();
-        let dt = cap.min(limit).min(end - start);
-        let (report, predictor) = sim.step_with_certified_predictor(dt, PATH_IMAGE_BUDGET)?;
+        let mut dt = cap.min(limit).min(end - start);
+        let mut retries = 0;
+        let (report, predictor) = loop {
+            match sim.step_with_certified_predictor(dt, PATH_IMAGE_BUDGET) {
+                Err(error)
+                    if m4_backoff
+                        && retries < 16
+                        && matches!(
+                            error.to_string().as_str(),
+                            "predictor CFL exceeded" | "corrector CFL exceeded"
+                        ) =>
+                {
+                    dt *= 0.5;
+                    retries += 1;
+                }
+                result => break result?,
+            }
+        };
+        if retries != 0 {
+            eprintln!("M4_CFL_RETRIES {retries}");
+        }
         step = step
             .checked_add(1)
             .ok_or("C03 accepted step counter overflow")?;
@@ -1077,6 +1098,7 @@ fn evolve(
             }
         }
     }
+    local_steps::profile_elapsed(m4_timer);
     let finished = sim.time().to_bits() == end.to_bits();
     if finished {
         write_endpoint(out, &sim, step)?;
