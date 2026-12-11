@@ -21,3 +21,4 @@ Order	UTC date	Series	Local label	Change
 20	2026-12-11	vortex	525fd272	Recover checksummed partial evidence from a terminal Slurm job
 21	2026-12-11	vortex	5afb9c09	Freeze PR 97 backport and exact vortex parity requirements
 22	2026-12-11	vortex	c66efbc2	Pin PR 97 arithmetic backport and guarded evolved-state replay
+23	2026-12-11	vortex	5be7c6cc	Pin explicit read-only replay on both arithmetic paths
