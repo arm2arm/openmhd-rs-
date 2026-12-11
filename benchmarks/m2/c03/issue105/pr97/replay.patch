@@ -1,0 +1,15 @@
+diff --git a/crates/mhd-vector-pot/src/moving3/stage.rs b/crates/mhd-vector-pot/src/moving3/stage.rs
+index 67fe8f2..9c09d01 100644
+--- a/crates/mhd-vector-pot/src/moving3/stage.rs
++++ b/crates/mhd-vector-pot/src/moving3/stage.rs
+@@ -12,6 +12,10 @@ use std::sync::OnceLock;
+ const STAGE_BATCH: NonZeroUsize = NonZeroUsize::new(4096).unwrap();
+ const STAGE_GRAIN: NonZeroUsize = NonZeroUsize::new(32).unwrap();
+ 
++thread_local! {
++    pub(super) static ARCHIVE_REPLAY_LOAD: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
++}
++
+ struct FaceRateSample {
+     electromotive: Vec3,
+     magnetic: Vec3,

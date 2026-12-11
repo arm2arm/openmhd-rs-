@@ -20,3 +20,4 @@ Order	UTC date	Series	Local label	Change
 19	2026-12-11	vortex	1692d3dc	Record Newton prefix parity and hold the conditional induction control
 20	2026-12-11	vortex	525fd272	Recover checksummed partial evidence from a terminal Slurm job
 21	2026-12-11	vortex	5afb9c09	Freeze PR 97 backport and exact vortex parity requirements
+22	2026-12-11	vortex	c66efbc2	Pin PR 97 arithmetic backport and guarded evolved-state replay

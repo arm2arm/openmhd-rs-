@@ -14,7 +14,7 @@
     "checkpoint_sha256": "a5924aa987881b6c6b6ed9c957f27b8a85a8d7ca7724e8d4c27962723f004d02",
     "accepted_step": 4098
   },
-  "fresh_prefix_steps": 6,
+  "fresh_prefix_steps": 4,
   "evolved_replay_steps": 8,
   "threading": "One 16-CPU allocation per node, one Rayon team and no nested math threads. Compare fresh candidate prefix with preserved 32-thread native records and checkpoints, and time paired 16-thread controls and candidates in the same allocation.",
   "required_identity": "All accepted step numbers, clock words, stage records, face and magnetic ledgers other than wall timing, and complete scientific checkpoint payloads, including rebuild witness. Compare only physical data from the same variant and same initial or evolved state. Header thread and build identities and external receipt hashes are provenance. Diagnostic replay emits full exact-bit terminal gas, potential, cleaning, primitive and magnetic field words. Optional owner-order native exchange audit is read-only.",
