@@ -1495,6 +1495,56 @@ impl PeriodicMhd3 {
         self.kick_unmagnetized_gas(acceleration, duration, true)
     }
 
+    /// Rebind unmagnetized total-energy gas to a new affine trajectory at the
+    /// current accepted generators. Subsequent motion still needs a smooth
+    /// interval certificate or a separate certified event plan.
+    pub fn rebind_unmagnetized_event_velocity(
+        &mut self,
+        velocity: BTreeMap<CellId, Vec3>,
+    ) -> Result<()> {
+        self.check_unmagnetized_event_gas()?;
+        if velocity != self.velocity {
+            let sites: Vec<_> = self
+                .geometry()
+                .cells()
+                .iter()
+                .map(|c| c.generator)
+                .collect();
+            *self = self.rebuild_for_velocity(&sites, velocity)?;
+        }
+        Ok(())
+    }
+
+    /// Apply a synchronized body-force kick between certified intervals.
+    /// The same thermal-energy-preserving update and source totals are used
+    /// as for the fixed and product gas hooks.
+    pub fn kick_event_unmagnetized_gas(
+        &mut self,
+        acceleration: &[Vec3],
+        duration: f64,
+    ) -> Result<()> {
+        self.check_unmagnetized_event_gas()?;
+        self.kick_unmagnetized_gas(acceleration, duration, true)
+    }
+
+    fn check_unmagnetized_event_gas(&self) -> Result<()> {
+        if self.methods.face != FaceReconstruction3::LimitedLinear
+            || self.dual.is_some()
+            || self.epoch.translation.is_some()
+            || self.model.mean_field != [0.; 3]
+            || self
+                .state
+                .iter()
+                .any(|c| c.potential != [0.; 3] || c.phi != 0.)
+            || self.field().iter().any(|b| *b != [0.; 3])
+        {
+            return Err(
+                "event source requires limited-linear unmagnetized total-energy gas".into(),
+            );
+        }
+        Ok(())
+    }
+
     /// Set a new piecewise-constant plane velocity from the current accepted state.
     /// Rebind motion-dependent stages at the current positions and leave material
     /// integrals, clock, and source-adjusted conservation target intact.
@@ -1548,14 +1598,14 @@ impl PeriodicMhd3 {
         &mut self,
         acceleration: &[Vec3],
         duration: f64,
-        product: bool,
+        allow_motion: bool,
     ) -> Result<()> {
         if !duration.is_finite() || duration <= 0. || acceleration.len() != self.state.len() {
             return Err("invalid gas kick duration or acceleration count".into());
         }
         if self.dual.is_some()
             || self.epoch.translation.is_some()
-            || (!product && self.velocity.values().any(|w| *w != [0.; 3]))
+            || (!allow_motion && self.velocity.values().any(|w| *w != [0.; 3]))
             || self.model.mean_field != [0.; 3]
             || self
                 .state

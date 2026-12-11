@@ -340,6 +340,14 @@ impl FrozenEventBranch3<'_> {
         &self.knots
     }
 
+    /// Recover a completed certified endpoint, including its source totals.
+    pub fn finish_certified(self) -> Result<PeriodicMhd3> {
+        if self.required.is_none() || self.knots.get(self.cursor) != Some(&self.clock.ticks()) {
+            return Err("event branch did not complete its certified clock".into());
+        }
+        Ok(self.trial)
+    }
+
     /// Advance one exact clock interval. A rejection preserves the trial at its
     /// previous knot. Each endpoint cloud is evaluated from the macro origin.
     pub fn advance(&mut self) -> Result<Option<EventStep3>> {

@@ -1,0 +1,83 @@
+{
+  "id": "gas-blob-evrard-v1",
+  "geometry": {
+    "count": 100,
+    "site_file": "sites.txt",
+    "cloud_sites": 68,
+    "ambient_sites": 32,
+    "box": 4,
+    "center": [
+      2,
+      2,
+      2
+    ],
+    "minimum_oblique_fraction": 0.95,
+    "minimum_non_six_cells": 90,
+    "minimum_changed_face_keys": 1,
+    "minimum_max_generator_drift": 0.001
+  },
+  "model": {
+    "G": 1,
+    "cloud_mass": 1,
+    "cloud_radius": 1,
+    "gamma": 1.6666666666666667,
+    "u0": 0.05,
+    "temperature_K": 1000,
+    "mean_molecular_weight": 2.33,
+    "cloud_radius_pc": 0.1,
+    "ambient_density": 0.0001,
+    "ambient_mass": 0.0064,
+    "core_cap_radius": 0.05,
+    "quadrature_per_axis": 64,
+    "pm_side": 32
+  },
+  "stepping": {
+    "max_dt": 0.05,
+    "cfl_fraction": 0.4,
+    "drift_fraction": 0.2,
+    "gravity_fraction": 0.15,
+    "output_interval": 0.025,
+    "pilot_frames": 8,
+    "long_frames": 120,
+    "event_level": 8,
+    "max_owner_images": 100000,
+    "root_fraction_bits": 60,
+    "max_minors": 120000,
+    "max_root_occurrences": 100000,
+    "max_basis_checks": 50000000,
+    "max_candidate_clouds": 64
+  },
+  "gates": {
+    "mass_error": 2e-12,
+    "source_adjusted_momentum_error": 2e-12,
+    "net_momentum_error": 2e-12,
+    "energy_minus_work_error": 2e-11,
+    "kick_work_error": 2e-13,
+    "volume_closure": 5e-11,
+    "gcl_error": 5e-10,
+    "initial_temperature_abs_error_K": 1e-9,
+    "minimum_pilot_infall_speed": 0.01,
+    "minimum_pilot_central_heating_fraction": 0.01
+  },
+  "long_diagnostics": {
+    "radial_shell_width": 0.2,
+    "profile_time": 0.8,
+    "central_radius": 0.45,
+    "infall_speed_threshold": 0.05,
+    "bounce_radial_speed_threshold": 0.025,
+    "bounce_min_temperature_ratio": 1.1,
+    "shock_min_density_ratio": 1.2,
+    "shock_min_pressure_ratio": 1.5,
+    "shock_min_entropy_ratio": 1.05,
+    "shock_min_relative_mach": 1.05,
+    "shock_min_radius_displacement": 0.2,
+    "shock_min_time_span": 0.1
+  },
+  "execution": {
+    "pilot_timeout_seconds": 900,
+    "long_timeout_seconds": 3600,
+    "long_runtime_projection_limit_seconds": 2700,
+    "compute_cpus": 2,
+    "compute_memory": "4Gi"
+  }
+}

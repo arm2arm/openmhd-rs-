@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Stage and collect the immutable build, then individually gated REANA runs."""
+import argparse
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+spec = importlib.util.spec_from_file_location(
+    "gas_blob_reana", HERE.parent / "gas-blob-moving-100/reana.py")
+common = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(common)
+from reana_cases import sha
+
+REG = json.loads((HERE / "registration.json").read_text())
+BUILD_LOGS = ("fmt.log", "compile.log", "clippy.log", "initial.txt", "initial.json")
+PROGRAM = "gas-blob-evrard.gz"
+
+
+def prepare_build(dest):
+    freezer = common.freezer
+    accepted = freezer.allowed
+    root_files = {"Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "reana/remote.py"}
+    prefixes = ("crates/", "apps/", str(HERE.relative_to(ROOT)) + "/")
+    freezer.allowed = lambda p: accepted(p) and (
+        p in root_files or (p.startswith(prefixes) and "/evidence/" not in p)
+    )
+    freezer.prepare(dest, minimal=True, compact_history=True)
+    metadata_path = dest / "snapshot.json"
+    metadata = json.loads(metadata_path.read_text())
+    if metadata["dirty_status"]:
+        raise ValueError("Commit the frozen registration and implementation first")
+    shutil.copyfile(HERE / "remote.py", dest / "evrard.py")
+    metadata["upload_sha256"]["evrard.py"] = sha(dest / "evrard.py")
+    config = common.workflow(dest, ["snapshot.json", *sorted(metadata["upload_sha256"])],
+        ["runtime.json", "build.json", PROGRAM, *BUILD_LOGS],
+        [common.step("prepare", "python3 remote.py prepare", 2, "4Gi"),
+         common.step("build", "python3 evrard.py build", 2, "4Gi")])
+    metadata["workflow_sha256"] = sha(config)
+    common.write(metadata_path, metadata)
+
+
+def prepare_case(dest, case):
+    build = dest.parent / "build"
+    out = build / "outputs"
+    executable = out / PROGRAM
+    receipt = json.loads((out / "build.json").read_text())
+    snapshot = json.loads((build / "snapshot.json").read_text())
+    if (receipt["snapshot_sha256"] != sha(build / "snapshot.json")
+            or receipt["source_revision"] != snapshot["source_revision"]
+            or receipt["registration_sha256"] != sha(HERE / "registration.json")
+            or receipt["sites_sha256"] != sha(HERE / "sites.txt")
+            or receipt["runtime_sha256"] != sha(out / "runtime.json")
+            or receipt["gzip_sha256"] != sha(executable)
+            or [c["output"] for c in receipt["commands"]] != list(BUILD_LOGS)
+            or any(c["returncode"] or sha(out / c["output"]) != c["sha256"]
+                   for c in receipt["commands"])
+            or not json.loads((out / "initial.json").read_text())["passed"]):
+        raise ValueError("REANA build and initial geometry need a verified pass")
+    if case == "long":
+        pilot = dest.parent / "pilot"
+        verdict = json.loads((pilot / "verdict.json").read_text())
+        run_path = pilot / "outputs/run.json"
+        run = json.loads(run_path.read_text())
+        elapsed = run["elapsed_seconds"]
+        projection = elapsed * REG["stepping"]["long_frames"] / REG["stepping"]["pilot_frames"]
+        if (not verdict["passed"] or verdict["stdout_sha256"] != sha(pilot / "outputs/stdout.txt")
+                or run["returncode"] != 0 or run["binary_sha256"] != receipt["binary_sha256"]
+                or projection > REG["execution"]["long_runtime_projection_limit_seconds"]):
+            raise ValueError(f"Pilot verdict or long runtime prerequisite failed (linear estimate {projection:.1f} s)")
+    dest.mkdir()
+    shutil.copyfile(HERE / "remote.py", dest / "evrard.py")
+    data = executable.read_bytes()
+    parts = []
+    for offset in range(0, len(data), 1024**2):
+        part = f"program.part{len(parts):03d}"
+        (dest / part).write_bytes(data[offset:offset+1024**2])
+        parts.append(part)
+    common.write(dest / "case.json", dict(
+        case=case, parts=parts, source_revision=receipt["source_revision"],
+        registration_sha256=receipt["registration_sha256"],
+        build_sha256=sha(out / "build.json"), binary_sha256=receipt["binary_sha256"],
+        gzip_sha256=receipt["gzip_sha256"], timeout_seconds=REG["execution"][case+"_timeout_seconds"],
+        threads=REG["execution"]["compute_cpus"],
+    ))
+    common.workflow(dest, ["case.json", "evrard.py", *parts],
+        ["run.json", "stdout.txt", "stderr.txt"],
+        [common.step(case, "python3 evrard.py run",
+                    REG["execution"]["compute_cpus"], REG["execution"]["compute_memory"])])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("stem")
+    parser.add_argument("case", choices=["build", "pilot", "long"])
+    parser.add_argument("--collect-only", action="store_true")
+    args = parser.parse_args()
+    if "REANA_SERVER_URL" not in os.environ and "REANA_ACCESS_TOKEN" not in os.environ:
+        path = Path.home() / ".config/openmhd/reana-p4n.json"
+        private = json.loads(path.read_text())
+        os.environ.update(REANA_SERVER_URL=private["server_url"],
+                          REANA_ACCESS_TOKEN=private["access_token"])
+    dest = args.directory.absolute() / args.case
+    name = f"{args.stem}-{args.case}"
+    command = ["reana-client"]
+    if not args.collect_only:
+        if args.case == "build":
+            prepare_build(dest)
+        else:
+            prepare_case(dest, args.case)
+        common.submit(command, dest, name)
+    # The long run's own deadline is one hour. Reuse the common bounded
+    # collector and reattach to that exact workflow if still active.
+    return 0 if common.collect(command, dest, name + ".1") else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
