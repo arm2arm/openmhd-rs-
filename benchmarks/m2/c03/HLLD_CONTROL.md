@@ -38,3 +38,28 @@ cargo build --release --locked -p mhd-vector-pot --example m2c-c03-initial
 target/release/examples/m2c-c03-initial --projected-initial-v1 --hlld-weight-one-v1 \
     evolve periodic-orszag-tang-v1 8 1 fixed 0.000244140625 2
 ```
+
+## Outcome
+
+At `90a45ad6` all four full-weight outputs matched the one-expression
+control after the schema token. All four baseline runs matched the earlier
+unmodified implementation byte for byte. The interrupted vortex resumed
+exactly with its own profile and refused the pressure-blend profile.
+All four full-weight endpoints differed from their respective baselines.
+The commit passed the extended face-reconstruction and restart test.
+[Build identifiers, 17 REANA receipts and original outputs](../../../tests/reference/m2_hlld_control/provenance.json) ·
+[Measurements for both methods](../../../tests/reference/m2_hlld_control/verdict.json)
+
+| Full HLLD weight, 8³ | Min density | Min pressure | Max projection residual | Cell LS / mean face / limited face divergence RMS |
+| --- | ---: | ---: | ---: | --- |
+| Vortex, fixed | 0.22098 | 0.13337 | 4.53e−15 | 3.04e−4 / 3.04e−4 / 4.93e−4 |
+| Vortex, rigid-rest | 0.22097 | 0.13334 | 9.08e−15 | 3.06e−4 / 3.06e−4 / 4.97e−4 |
+| Blast, fixed | 0.99185 | 0.94586 | 2.00e−14 | 5.86e−3 / 5.86e−3 / 7.02e−3 |
+| Blast, rigid-rest | 0.99171 | 0.94507 | 2.00e−14 | 5.86e−3 / 5.86e−3 / 7.01e−3 |
+
+The largest absolute change in any box integral between the first
+predictor and the recorded stages was 5.69e−14 in code units. Divergence
+has units of B per unit length. The 64³ reference comparison and the
+normalized C03 divergence threshold do not apply to these short controls.
+The archived old and literal runs used separate builds at `560e6189`.
+Recompute with `python3 benchmarks/m2/c03/check_hlld.py`.
