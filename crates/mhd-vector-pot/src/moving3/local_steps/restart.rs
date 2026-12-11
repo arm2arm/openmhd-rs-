@@ -1,5 +1,6 @@
 use super::{AuxiliaryOrigin3, FaceSample, Hierarchy, LocalSteps3, Result, Schedule};
-use crate::moving3::{CellState3, PeriodicMhd3};
+use crate::dual_energy::DualEnergy;
+use crate::moving3::{CellState3, DualState3, PeriodicMhd3};
 use mhd_io::{Decoder, Encoder, seal, unseal};
 use moving_mesh::three_d::{Image3, kinetic::clock::DyadicClock3};
 
@@ -8,7 +9,17 @@ const FORMAT: u64 = 0x4d34_4c53_0000_0001;
 impl LocalSteps3 {
     pub fn checkpoint_bytes(&self, metadata: &[u8]) -> Result<Vec<u8>> {
         let mut writer = Encoder::new();
-        writer.bytes(&self.synchronized.checkpoint_bytes(metadata)?);
+        writer.bytes(&self.synchronized.local_parent_checkpoint(metadata)?);
+        writer.boolean(self.synchronized.dual.is_some());
+        if let Some(dual) = &self.synchronized.dual {
+            writer.float(dual.params.cold_fraction);
+            writer.float(dual.params.shock_mach);
+            writer.float(dual.injected);
+            writer.usize(dual.entropy.len());
+            for &entropy in &dual.entropy {
+                writer.float(entropy);
+            }
+        }
         writer.float(self.end);
         writer.float(self.cap);
         for &cap in &self.cell_caps {
@@ -23,7 +34,26 @@ impl LocalSteps3 {
 
     pub fn from_checkpoint(bytes: &[u8]) -> Result<(Self, Vec<u8>)> {
         let mut reader = Decoder::new(unseal(bytes, FORMAT)?);
-        let (sim, metadata) = PeriodicMhd3::from_checkpoint(reader.bytes()?)?;
+        let parent = reader.bytes()?;
+        let dual = if reader.boolean()? {
+            let params = DualEnergy {
+                cold_fraction: reader.float()?,
+                shock_mach: reader.float()?,
+            };
+            let injected = reader.float()?;
+            let n = reader.count(8)?;
+            let entropy = (0..n)
+                .map(|_| reader.float())
+                .collect::<std::result::Result<_, _>>()?;
+            Some(DualState3 {
+                params,
+                injected,
+                entropy,
+            })
+        } else {
+            None
+        };
+        let (sim, metadata) = PeriodicMhd3::from_local_parent_checkpoint(parent, dual)?;
         let local = Self::new(sim, reader.float()?, reader.float()?)?;
         let caps = (0..local.cell_caps.len())
             .map(|_| reader.float())

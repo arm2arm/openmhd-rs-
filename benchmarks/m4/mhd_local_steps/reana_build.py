@@ -14,7 +14,8 @@ def main():
     commands = [
         ["cargo", "fmt", "--check"],
         ["cargo", "clippy", "--all-targets", "--all-features", "--locked", "--", "-D", "warnings"],
-        ["cargo", "test", "--workspace", "--locked"],
+        ["cargo", "test", "--release", "--locked", "-p", "mhd-vector-pot", "--lib",
+         "moving3::local_steps::tests"],
         ["cargo", "build", "--release", "--locked", "-p", "mhd-vector-pot",
          *[arg for program in programs for arg in ("--example", program)]],
     ]

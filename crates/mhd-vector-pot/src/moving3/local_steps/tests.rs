@@ -127,9 +127,10 @@ fn one_bin_has_the_global_checkpoint_and_injection() {
     baseline
         .step_with_certified_predictor(end, 100_000)
         .unwrap();
+    let baseline = LocalSteps3::new(baseline, end, end).unwrap();
     assert_eq!(
         baseline.checkpoint_bytes(&[]).unwrap(),
-        local.synchronized().checkpoint_bytes(&[]).unwrap(),
+        local.checkpoint_bytes(&[]).unwrap()
     );
     assert!(LocalSteps3::new(wave(true), end, end).is_err());
 }
@@ -189,7 +190,6 @@ fn real_mixed_hierarchy_restarts_with_pending_face_fluxes() {
 fn failed_exchange_does_not_change_published_checkpoint() {
     let initial = wave(false);
     let width = 1. / 512.;
-    let original = initial.checkpoint_bytes(&[]).unwrap();
     let caps = initial
         .geometry()
         .cells()
@@ -198,10 +198,32 @@ fn failed_exchange_does_not_change_published_checkpoint() {
         .map(|(i, _)| if i % 2 == 0 { width / 2. } else { width })
         .collect::<Vec<_>>();
     let mut sim = initial;
+    let original = sim.local_parent_checkpoint(&[]).unwrap();
     let schedule = Schedule::new(&sim, &caps, width).unwrap();
     let mut h = Hierarchy::new(&sim, width, schedule).unwrap();
     h.advance(&mut sim).unwrap();
     h.face_sample.iter_mut().for_each(|f| f.midpoint_tick = 0);
     assert!(h.advance(&mut sim).is_err());
-    assert_eq!(sim.checkpoint_bytes(&[]).unwrap(), original);
+    assert_eq!(sim.local_parent_checkpoint(&[]).unwrap(), original);
+}
+
+#[test]
+fn restart_preserves_prior_dual_energy_injection() {
+    let mut sim = wave(false);
+    let previous = sim.state[0].conserved[4];
+    sim.state[0].conserved[4] += 1e-6 * sim.budget_scales[4];
+    let mut dual = sim.dual.take().unwrap();
+    dual.injected = sim.state[0].conserved[4] - previous;
+    sim.closure = sim
+        .epoch
+        .close(&sim.model, &sim.state, sim.origin.position)
+        .unwrap();
+    sim.install_dual_energy(dual.clone()).unwrap();
+    let end = 1. / 1024.;
+    let local = LocalSteps3::new(sim, end, end).unwrap();
+    let bytes = local.checkpoint_bytes(&[]).unwrap();
+    let (restored, _) = LocalSteps3::from_checkpoint(&bytes).unwrap();
+    assert_eq!(restored.synchronized().injected_energy(), dual.injected);
+    assert_eq!(restored.synchronized().entropy().unwrap(), dual.entropy);
+    assert_eq!(restored.checkpoint_bytes(&[]).unwrap(), bytes);
 }
