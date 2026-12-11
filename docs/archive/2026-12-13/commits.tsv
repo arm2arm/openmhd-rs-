@@ -60,3 +60,4 @@ Order	UTC date	Series	Local label	Change
 59	2026-12-11	evrard	141aa3f0	Record full workspace verification and reject the alternate test profile
 60	2026-12-11	evrard	a34ac772	Freeze the six-hour indexed Evrard execution
 61	2026-12-11	evrard	cf5e6a26	Record the deployed REANA deadline limits
+62	2026-12-11	evrard	b889ecf5	Record the complete indexed Evrard pilot and launch decision

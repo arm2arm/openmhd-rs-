@@ -23,7 +23,7 @@ Tessellation accounts for 81.6% of the baseline event macro wall time. Using the
 
 | Workflow | Identifier |
 | --- | --- |
-| [Common build](evidence/20261211/profile-build/build.json) | `run-ref-042` |
+| [Common build](evidence/20261211/profile-build/build.json) (redacted copy) | `run-ref-042` |
 | [All-pairs replay](evidence/20261211/profile-baseline/run.json) | `run-ref-043` |
 | [Indexed replay](evidence/20261211/profile-indexed/run.json) | `run-ref-044` |
 
@@ -44,6 +44,6 @@ python3 "$packet/event_profile.py" "$dir/profile-baseline/outputs" "$dir/profile
 
 The default test profile passed on the same Rust source revision as the replay build. REANA completed `cargo clippy --all-targets --all-features --locked` in 214.15 s and `cargo test --workspace --locked` in 2,859.85 s, including compilation. The test log records 810 passes, zero failures, and 10 ignored tests. The vector-potential unit group alone took 1,296.20 s, which accounts for the insufficiency of the earlier ten-minute deadline. The workspace runner now allows one hour for tests and can keep collecting past its first 30-minute observation window. [Default-debug check receipt](evidence/20261211/profile-checks/workspace-checks.json)
 
-A separate check with test optimization level 1, debug assertions and overflow checks stopped at `mhd-core`'s `completion_is_continuous_covariant_and_preserves_conservative_fluxes` assertion. That crate and its test did not change in this work. The default profile passed the test. The optimized settings were dropped from the workspace runner and the original failure files are preserved. [Optimized check receipt](evidence/20261211/profile-checks-optimized/workspace-checks.json) · [Failure log](evidence/20261211/profile-checks-optimized/workspace-tests.log.gz)
+A separate check with test optimization level 1, debug assertions and overflow checks stopped at `mhd-core`'s `completion_is_continuous_covariant_and_preserves_conservative_fluxes` assertion. That crate and its test did not change in this work. The default profile passed the test. The optimized settings were dropped from the workspace runner and the original failure files are preserved. [Optimized check receipt](evidence/20261211/profile-checks-optimized/workspace-checks.json) · [Failure log](evidence/20261211/profile-checks-optimized/workspace-tests.log.gz) (redacted copy)
 
 The default workspace workflow is `gas-blob-evrard-profile-20261211-checks.1` (`run-ref-045`). Run it with `python3 "$packet/reana.py" "$dir" "$stem" checks`. The uncompressed test logs match the receipts after gzip decompression.

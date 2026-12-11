@@ -1,10 +1,16 @@
 # 100-cell Evrard-style periodic collapse
 
+> **Historical experiment.** See [archive scope and source recovery](ARCHIVE.md) before using these scripts. The visualization is disputed and the full collapse remains unvalidated.
+
 The [frozen protocol](FREEZE.md) defines the model, physical reference, acceptance criteria and `t=3` endpoint. [Exact registration](registration.json) · [Frozen initial generators](sites.txt)
 
 The benchmark uses periodic particle-mesh gravity and the existing certified ALE update on 100 persistent irregular Voronoi generators. The archived [initial state](evidence/20261211/team-build/initial.txt) has 748 shared faces, all oblique by the registered normal test. All 100 cells have other than six incidences. The measured initial temperature is 1,000 K throughout. The serial and explicit-team Linux binaries reproduce the initial geometry and state records byte for byte.
 
-## Measured initial collapse
+## Indexed pilot through t=0.2
+
+The separately registered six-hour execution completed the t=0.2 pilot in 1,253.966 s. It passed all 21 scientific checks, with seven independently corroborated face changes. The measured projection with headroom exceeded the long job's 17,880 s allowance by 2,810.444 s. The t=3 workflow remained unsubmitted. [Pilot result, timing, and reproduction commands](SIX_HOUR_RESULT.md)
+
+## Original pilot attempts
 
 The longest archived evolution reached `t=0.125` (1,186 years) in 728.733 s inside the 16-thread executable, excluding queue and compilation. The next completed macro reached `t=0.1364411552` at 735.409 s. The workflow's 900 s cap stopped the third certified event window before another complete macro or snapshot. The registered `t=0.2` completion gate remains open. All registered geometry, motion, positivity and conservation checks pass on the archived prefix. [Prefix verdict](evidence/20261211/pilot-team16/verdict.json) · [Raw timing](evidence/20261211/pilot-team16/timing.json)
 
@@ -73,4 +79,4 @@ python3 "$packet/reana.py" /tmp/openmhd-evrard-20261211 gas-blob-evrard-v1-20261
 python3 "$packet/reana.py" /tmp/openmhd-evrard-20261211 gas-blob-evrard-v1-20261211 source-test
 ```
 
-The source-test receipt hashes the uncompressed log. Its [gzip archive](evidence/20261211/source-test/source-test.log.gz) preserves the original bytes.
+The source-test receipt hashes the uncompressed log. Its [gzip archive](evidence/20261211/source-test/source-test.log.gz) (redacted copy) preserves the original bytes.
