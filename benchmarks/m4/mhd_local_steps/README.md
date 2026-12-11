@@ -6,6 +6,9 @@ chart. Deforming metrics need an analysis of the geometric conservation law
 on each local interval. Remeshing, refinement and distributed bin exchange
 also need separate qualification.
 
+[Issue #104 clock and comparator diagnosis](ISSUE_104.md) traces the original
+Mixed smooth wave cap ladders and the fixed-clock controls.
+
 ```sh
 cargo build --release --locked -p mhd-vector-pot --example m2c-c03-initial
 target/release/examples/m2c-c03-initial \
