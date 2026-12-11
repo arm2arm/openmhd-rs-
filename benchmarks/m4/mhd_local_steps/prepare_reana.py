@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from prepare_general_geometry_jobs import stage
+from cases import short_cases
 
 SOURCE = ("Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "crates", "apps",
           "docs/galaxy/fixtures/geometry3_analytic_v1.json", "reana/remote.py")
@@ -53,14 +54,18 @@ def prepare_build(dest, revision):
         bundle = work / "source.bundle"
         git("bundle", "create", str(bundle), "HEAD", cwd=tree)
         bootstrap = (tree / "reana/remote.py").read_bytes()
-        inputs = {"source.tar.gz.part000": source, "source.bundle.part000": bundle.read_bytes(),
+        files = [path for path in sorted(tree.rglob("*"))
+                 if path.is_file() and ".git" not in path.relative_to(tree).parts]
+        with tarfile.open(source_file, "w:gz") as archive:
+            for path in files:
+                archive.add(path, arcname=str(path.relative_to(tree)), recursive=False)
+        inputs = {"source.tar.gz.part000": source_file.read_bytes(), "source.bundle.part000": bundle.read_bytes(),
                   "remote.py": bootstrap, "reana_build.py": (HERE / "reana_build.py").read_bytes()}
         snapshot = dict(
             revision=fixture, source_revision=revision, compact_history=True,
             upload_sha256={name: sha(body) for name, body in inputs.items()},
             source_sha256={str(path.relative_to(tree)): sha(path.read_bytes())
-                           for path in sorted(tree.rglob("*"))
-                           if path.is_file() and ".git" not in path.relative_to(tree).parts},
+                           for path in files},
             archives={name: dict(parts=[name + ".part000"], sha256=sha(inputs[name + ".part000"]))
                       for name in ("source.tar.gz", "source.bundle")},
         )
@@ -84,6 +89,17 @@ def prepare_case(dest, build, description, threads):
         "binary.gz": packed, "case.json": encode(description),
         "reana_case.py": (HERE / "reana_case.py").read_bytes(),
     }
+    if program == "m2c-alfven":
+        sys.path.insert(0, str(ROOT / "benchmarks/m2/alfven"))
+        from evolution_inputs import DOMAIN, catalog_rows, velocity_words
+        from fixed_mesh import build_catalog
+        n, motion = description["n"], description["motion"]
+        catalog = DOMAIN + b"".join(prefix + b" " + velocity_words(motion, point) + b" 0\n"
+                                    for prefix, point, _ in catalog_rows(build_catalog(n, "regular"), n))
+        description["catalog_sha256"] = sha(catalog)
+        inputs["catalog.txt"] = catalog
+    description["freeze_sha256"] = sha((HERE / "FREEZE.md").read_bytes())
+    inputs["case.json"] = encode(description)
     stage(dest, inputs, "reana_case.py", ["case-results.json", "traces.tar.gz"],
           threads, "8Gi", 1800, "local-mhd-case")
 
@@ -99,7 +115,7 @@ def main():
     if args.mode == "build":
         prepare_build(args.output.resolve(), args.revision)
     else:
-        for case in json.loads((HERE / "cases.json").read_bytes()):
+        for case in short_cases():
             prepare_case(args.output / case["name"], args.build, case, args.threads)
 
 
