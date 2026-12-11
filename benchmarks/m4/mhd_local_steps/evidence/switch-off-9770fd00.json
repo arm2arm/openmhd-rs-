@@ -1,0 +1,1240 @@
+{
+  "freeze_sha256": "c3ae66b628765c853b301ef92f795995c389bfc0177afe53d4a7ffeb160f2abb",
+  "cases": {
+    "c03-periodic-blast-v1-fixed": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-blast-v1",
+            "8",
+            "2",
+            "fixed",
+            "0.0001220703125",
+            "4"
+          ],
+          "stdout": "d97a43bb943f0a41a7b281a06069726a81fa30603c70e16bae25fe40da236398",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-blast-v1",
+            "8",
+            "2",
+            "fixed",
+            "0.0001220703125",
+            "4"
+          ],
+          "stdout": "d97a43bb943f0a41a7b281a06069726a81fa30603c70e16bae25fe40da236398",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true
+    },
+    "c03-periodic-blast-v1-rigid-rest": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-blast-v1",
+            "8",
+            "2",
+            "rigid-rest",
+            "0.0001220703125",
+            "4"
+          ],
+          "stdout": "84f4787a9f18e4c06bab7240716af01e235d5ad479c3937cdf7b5d604c2159f0",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-blast-v1",
+            "8",
+            "2",
+            "rigid-rest",
+            "0.0001220703125",
+            "4"
+          ],
+          "stdout": "84f4787a9f18e4c06bab7240716af01e235d5ad479c3937cdf7b5d604c2159f0",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true
+    },
+    "c03-periodic-blast-v1-boost-b1": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-blast-v1",
+            "8",
+            "2",
+            "boost-b1",
+            "0.0001220703125",
+            "4"
+          ],
+          "stdout": "0e46cb6cfe8cec02f00a3ee5a7a3c39644cac393ff3f7b5829917359c4ee3309",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-blast-v1",
+            "8",
+            "2",
+            "boost-b1",
+            "0.0001220703125",
+            "4"
+          ],
+          "stdout": "0e46cb6cfe8cec02f00a3ee5a7a3c39644cac393ff3f7b5829917359c4ee3309",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true
+    },
+    "c03-periodic-blast-v1-boost-b2": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-blast-v1",
+            "8",
+            "2",
+            "boost-b2",
+            "0.0001220703125",
+            "4"
+          ],
+          "stdout": "e1f2530beaf8039b62bc2fd397c0d8ee37618e98c123e1946aff6bf9266d9a2a",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-blast-v1",
+            "8",
+            "2",
+            "boost-b2",
+            "0.0001220703125",
+            "4"
+          ],
+          "stdout": "e1f2530beaf8039b62bc2fd397c0d8ee37618e98c123e1946aff6bf9266d9a2a",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true
+    },
+    "c03-periodic-orszag-tang-v1-fixed": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "2",
+            "fixed",
+            "0.001953125",
+            "4"
+          ],
+          "stdout": "da7c2988a0b0525115afaeb9f552e093534b395d1a367191a151243ae21ff864",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "2",
+            "fixed",
+            "0.001953125",
+            "4"
+          ],
+          "stdout": "da7c2988a0b0525115afaeb9f552e093534b395d1a367191a151243ae21ff864",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true
+    },
+    "c03-periodic-orszag-tang-v1-rigid-rest": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "2",
+            "rigid-rest",
+            "0.001953125",
+            "4"
+          ],
+          "stdout": "d4d82d135b7838ce11bd9cca682cf8f0ac5fb8702f34651e5446f12aa44dac5a",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "2",
+            "rigid-rest",
+            "0.001953125",
+            "4"
+          ],
+          "stdout": "d4d82d135b7838ce11bd9cca682cf8f0ac5fb8702f34651e5446f12aa44dac5a",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true
+    },
+    "c03-periodic-orszag-tang-v1-boost-b1": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "2",
+            "boost-b1",
+            "0.001953125",
+            "4"
+          ],
+          "stdout": "fc4d77d658b241027153d627a86d5c4c661451a2a89e10ac9f6956409bc6ccd0",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "2",
+            "boost-b1",
+            "0.001953125",
+            "4"
+          ],
+          "stdout": "fc4d77d658b241027153d627a86d5c4c661451a2a89e10ac9f6956409bc6ccd0",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true
+    },
+    "c03-periodic-orszag-tang-v1-boost-b2": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "2",
+            "boost-b2",
+            "0.001953125",
+            "4"
+          ],
+          "stdout": "5572402eff3a745552cb55e9bbafd40e35063762b298d2d74b60d89fd287aa7a",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "2",
+            "boost-b2",
+            "0.001953125",
+            "4"
+          ],
+          "stdout": "5572402eff3a745552cb55e9bbafd40e35063762b298d2d74b60d89fd287aa7a",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true
+    },
+    "c03-c03-field-advection-v1:sphere-fixed": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "--targets",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/targets/sphere-8/targets.txt",
+            "evolve",
+            "c03-field-advection-v1:sphere",
+            "8",
+            "2",
+            "fixed",
+            "0.0078125",
+            "4"
+          ],
+          "stdout": "0ca9cac7a8a693ad2155e882795cbcb5da92bf2fcc3b7e9d2a2202983668b01a",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "--targets",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/targets/sphere-8/targets.txt",
+            "evolve",
+            "c03-field-advection-v1:sphere",
+            "8",
+            "2",
+            "fixed",
+            "0.0078125",
+            "4"
+          ],
+          "stdout": "0ca9cac7a8a693ad2155e882795cbcb5da92bf2fcc3b7e9d2a2202983668b01a",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true
+    },
+    "c03-c03-field-advection-v1:sphere-rigid-rest": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "--targets",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/targets/sphere-8/targets.txt",
+            "evolve",
+            "c03-field-advection-v1:sphere",
+            "8",
+            "2",
+            "rigid-rest",
+            "0.0078125",
+            "4"
+          ],
+          "stdout": "e6888596825042f1730b74adbcf137f6a981d00e8cbf420ea4031d3f21ba0b37",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "--targets",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/targets/sphere-8/targets.txt",
+            "evolve",
+            "c03-field-advection-v1:sphere",
+            "8",
+            "2",
+            "rigid-rest",
+            "0.0078125",
+            "4"
+          ],
+          "stdout": "e6888596825042f1730b74adbcf137f6a981d00e8cbf420ea4031d3f21ba0b37",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true
+    },
+    "c03-c03-field-advection-v1:sphere-boost-b1": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "--targets",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/targets/sphere-8/targets.txt",
+            "evolve",
+            "c03-field-advection-v1:sphere",
+            "8",
+            "2",
+            "boost-b1",
+            "0.0078125",
+            "4"
+          ],
+          "stdout": "3c23980b2b66d560c79b78300529a34d0c7036a55ffb117f456e95cb09131b25",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "--targets",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/targets/sphere-8/targets.txt",
+            "evolve",
+            "c03-field-advection-v1:sphere",
+            "8",
+            "2",
+            "boost-b1",
+            "0.0078125",
+            "4"
+          ],
+          "stdout": "3c23980b2b66d560c79b78300529a34d0c7036a55ffb117f456e95cb09131b25",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true
+    },
+    "c03-c03-field-advection-v1:sphere-boost-b2": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "--targets",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/targets/sphere-8/targets.txt",
+            "evolve",
+            "c03-field-advection-v1:sphere",
+            "8",
+            "2",
+            "boost-b2",
+            "0.0078125",
+            "4"
+          ],
+          "stdout": "68e0296745638d2215fba6749a4a4a6df1e4ab9fe2655c4295068f5140f07b17",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "--targets",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/targets/sphere-8/targets.txt",
+            "evolve",
+            "c03-field-advection-v1:sphere",
+            "8",
+            "2",
+            "boost-b2",
+            "0.0078125",
+            "4"
+          ],
+          "stdout": "68e0296745638d2215fba6749a4a4a6df1e4ab9fe2655c4295068f5140f07b17",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true
+    },
+    "c03-c03-field-advection-v1:tube_z-fixed": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "--targets",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/targets/tube_z-8/targets.txt",
+            "evolve",
+            "c03-field-advection-v1:tube_z",
+            "8",
+            "2",
+            "fixed",
+            "0.0078125",
+            "4"
+          ],
+          "stdout": "448da94397371d5646bf523193689cb36e573e3c90ff4e585a1dedea2b009b79",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "--targets",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/targets/tube_z-8/targets.txt",
+            "evolve",
+            "c03-field-advection-v1:tube_z",
+            "8",
+            "2",
+            "fixed",
+            "0.0078125",
+            "4"
+          ],
+          "stdout": "448da94397371d5646bf523193689cb36e573e3c90ff4e585a1dedea2b009b79",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true
+    },
+    "c03-c03-field-advection-v1:tube_z-rigid-rest": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "--targets",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/targets/tube_z-8/targets.txt",
+            "evolve",
+            "c03-field-advection-v1:tube_z",
+            "8",
+            "2",
+            "rigid-rest",
+            "0.0078125",
+            "4"
+          ],
+          "stdout": "75ed464beee76b0ff981cc2e79e3ec0ec97ade9f5ef7ea8a055694431e660b56",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "--targets",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/targets/tube_z-8/targets.txt",
+            "evolve",
+            "c03-field-advection-v1:tube_z",
+            "8",
+            "2",
+            "rigid-rest",
+            "0.0078125",
+            "4"
+          ],
+          "stdout": "75ed464beee76b0ff981cc2e79e3ec0ec97ade9f5ef7ea8a055694431e660b56",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true
+    },
+    "c03-c03-field-advection-v1:tube_z-boost-b1": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "--targets",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/targets/tube_z-8/targets.txt",
+            "evolve",
+            "c03-field-advection-v1:tube_z",
+            "8",
+            "2",
+            "boost-b1",
+            "0.0078125",
+            "4"
+          ],
+          "stdout": "049f5a9eff8699ed8eb436597cbe9e40a9f07bbec3a7faf3eb0c1ecfe4692533",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "--targets",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/targets/tube_z-8/targets.txt",
+            "evolve",
+            "c03-field-advection-v1:tube_z",
+            "8",
+            "2",
+            "boost-b1",
+            "0.0078125",
+            "4"
+          ],
+          "stdout": "049f5a9eff8699ed8eb436597cbe9e40a9f07bbec3a7faf3eb0c1ecfe4692533",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true
+    },
+    "c03-c03-field-advection-v1:tube_z-boost-b2": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "--targets",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/targets/tube_z-8/targets.txt",
+            "evolve",
+            "c03-field-advection-v1:tube_z",
+            "8",
+            "2",
+            "boost-b2",
+            "0.0078125",
+            "4"
+          ],
+          "stdout": "eeaabb34fb18f979e4b6bf73246770c01775335f6645b503a5a310cf9580509d",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-c03-initial",
+            "--projected-initial-v1",
+            "--targets",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/targets/tube_z-8/targets.txt",
+            "evolve",
+            "c03-field-advection-v1:tube_z",
+            "8",
+            "2",
+            "boost-b2",
+            "0.0078125",
+            "4"
+          ],
+          "stdout": "eeaabb34fb18f979e4b6bf73246770c01775335f6645b503a5a310cf9580509d",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true
+    },
+    "projected-controls": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/venv/bin/python",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/benchmarks/m2/c03/check_projected_controls.py",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-c03-initial",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/targets"
+          ],
+          "stdout": "ff1904aff885f316a7a521f5f2fdfe05fb3a308daed23dccab9515024dd3679d",
+          "stderr": "b00b53236864ebf11954a097f903964394df18d0daff5f372b5f86af1ab63061"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/venv/bin/python",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/benchmarks/m2/c03/check_projected_controls.py",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-c03-initial",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy/results/dual_energy/targets"
+          ],
+          "stdout": "e0e3641b3bcda6df4e0d744ac3430664c4b34178141f97463aaaf673fb8a0495",
+          "stderr": "b00b53236864ebf11954a097f903964394df18d0daff5f372b5f86af1ab63061"
+        }
+      },
+      "cases": 16,
+      "passed": true
+    },
+    "c02-fixed-n16-standing": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-alfven",
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "standing",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/switch-off-identity-9770fd00/c02-fixed-n16-standing/catalog.txt",
+            "4",
+            "256"
+          ],
+          "stdout": "ba8c0120154f10194b6fe4830a983a1ab98844043a8a7aac510d2bbbdebe6449",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-alfven",
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "standing",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/switch-off-identity-9770fd00/c02-fixed-n16-standing/catalog.txt",
+            "4",
+            "256"
+          ],
+          "stdout": "ba8c0120154f10194b6fe4830a983a1ab98844043a8a7aac510d2bbbdebe6449",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "catalog_sha256": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69"
+    },
+    "c02-fixed-n16-travelling": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-alfven",
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "travelling",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/switch-off-identity-9770fd00/c02-fixed-n16-travelling/catalog.txt",
+            "4",
+            "256"
+          ],
+          "stdout": "40fab7fbdda30aac0c000ff89359eca9f2e2c4a4af7a0f2980071bae077b25ba",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-alfven",
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "travelling",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/switch-off-identity-9770fd00/c02-fixed-n16-travelling/catalog.txt",
+            "4",
+            "256"
+          ],
+          "stdout": "40fab7fbdda30aac0c000ff89359eca9f2e2c4a4af7a0f2980071bae077b25ba",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "catalog_sha256": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69"
+    },
+    "c02-fixed-n8-standing": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-alfven",
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "standing",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/switch-off-identity-9770fd00/c02-fixed-n8-standing/catalog.txt",
+            "4",
+            "128"
+          ],
+          "stdout": "18b9896f57bca04e3646a6bfc3d3b8adba0af5934283ce772eeb5e7a1629ce29",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-alfven",
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "standing",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/switch-off-identity-9770fd00/c02-fixed-n8-standing/catalog.txt",
+            "4",
+            "128"
+          ],
+          "stdout": "18b9896f57bca04e3646a6bfc3d3b8adba0af5934283ce772eeb5e7a1629ce29",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "catalog_sha256": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5"
+    },
+    "c02-fixed-n8-travelling": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-alfven",
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "travelling",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/switch-off-identity-9770fd00/c02-fixed-n8-travelling/catalog.txt",
+            "4",
+            "128"
+          ],
+          "stdout": "1fcc966eefad4ec0af2cd75aa02d310ca125a1f7f3e1e92efc3480746d08323e",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-alfven",
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "travelling",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/switch-off-identity-9770fd00/c02-fixed-n8-travelling/catalog.txt",
+            "4",
+            "128"
+          ],
+          "stdout": "1fcc966eefad4ec0af2cd75aa02d310ca125a1f7f3e1e92efc3480746d08323e",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "catalog_sha256": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5"
+    },
+    "c02-rigid-n16-standing": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-alfven",
+            "--rigid-rest-frame",
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "standing",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/switch-off-identity-9770fd00/c02-rigid-n16-standing/catalog.txt",
+            "4",
+            "256"
+          ],
+          "stdout": "e92012d8549a0f004ae40fa6f5514fdef20f30b580cbc2982d3bed95b5261c34",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-alfven",
+            "--rigid-rest-frame",
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "standing",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/switch-off-identity-9770fd00/c02-rigid-n16-standing/catalog.txt",
+            "4",
+            "256"
+          ],
+          "stdout": "e92012d8549a0f004ae40fa6f5514fdef20f30b580cbc2982d3bed95b5261c34",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "catalog_sha256": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c"
+    },
+    "c02-rigid-n16-travelling": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-alfven",
+            "--rigid-rest-frame",
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "travelling",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/switch-off-identity-9770fd00/c02-rigid-n16-travelling/catalog.txt",
+            "4",
+            "256"
+          ],
+          "stdout": "32468a1a5aef86e4c92c50d965a51683d6272e5b480451ba9c82114fef0be95d",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-alfven",
+            "--rigid-rest-frame",
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "travelling",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/switch-off-identity-9770fd00/c02-rigid-n16-travelling/catalog.txt",
+            "4",
+            "256"
+          ],
+          "stdout": "32468a1a5aef86e4c92c50d965a51683d6272e5b480451ba9c82114fef0be95d",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "catalog_sha256": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c"
+    },
+    "c02-rigid-n8-standing": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-alfven",
+            "--rigid-rest-frame",
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "standing",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/switch-off-identity-9770fd00/c02-rigid-n8-standing/catalog.txt",
+            "4",
+            "128"
+          ],
+          "stdout": "0b70bf6a14f85a608742df8ab5476370c433ccfc17913394649063d38273085c",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-alfven",
+            "--rigid-rest-frame",
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "standing",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/switch-off-identity-9770fd00/c02-rigid-n8-standing/catalog.txt",
+            "4",
+            "128"
+          ],
+          "stdout": "0b70bf6a14f85a608742df8ab5476370c433ccfc17913394649063d38273085c",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "catalog_sha256": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466"
+    },
+    "c02-rigid-n8-travelling": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/examples/m2c-alfven",
+            "--rigid-rest-frame",
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "travelling",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/switch-off-identity-9770fd00/c02-rigid-n8-travelling/catalog.txt",
+            "4",
+            "128"
+          ],
+          "stdout": "a6d69bd937f53540bc38e0b4f71aac4f959273bedae25d31dc303c2954bc71d6",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/examples/m2c-alfven",
+            "--rigid-rest-frame",
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "travelling",
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/switch-off-identity-9770fd00/c02-rigid-n8-travelling/catalog.txt",
+            "4",
+            "128"
+          ],
+          "stdout": "a6d69bd937f53540bc38e0b4f71aac4f959273bedae25d31dc303c2954bc71d6",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "catalog_sha256": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466"
+    },
+    "m1-brio-wu": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/vector-potential",
+            "--case",
+            "brio-wu",
+            "--n",
+            "16",
+            "--time",
+            "0.01",
+            "--threads",
+            "1",
+            "--trace-diagnostics",
+            "--output",
+            "data",
+            "--profile",
+            "bulk-frame-heun-quadratic-v1",
+            "--projection-screening",
+            "1",
+            "--riemann",
+            "hlld-pressure",
+            "--potential-limiter",
+            "smooth-extrema"
+          ],
+          "stdout": "63fb307730c8a94859c710ff0cefeed6483bfee974427410535ae423329affb6",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timing_sha256": "9da3b52e79e36a64a6634cf9d7c3f139437128ef4d649d85814323948697491b",
+          "scientific_files": {
+            "geometry.json": "64a36fdfb3604bb4b99bd15f8b0987473a2a202d0e993edc385f9462d591348c",
+            "summary.json": "fd88113f26650f57956ce078673f4b83f7b3ec9da30c5a5dd45278864ef0f676",
+            "history.json": "0e329f9fbbc877721084382a92883c715938a2307353316a614658a70f85c408",
+            "initial.csv": "c3f95e3f333cd2f4c5bc1677e3e39d4af817b076f83700ec7d87ac7745039628",
+            "physics.json": "8545138a1e02e58f9ff2a7b803a5769b23146bf47ce460fe7b20a72fdedc3a91",
+            "accepted_diagnostics.csv": "797d4ce9dcadf3ea376075bba3b119bc6bad8987183db95678da8606fc4e7cf3",
+            "final.csv": "8bb9dbf1841799d42c5d465ee83449dc708b9c7dc77befff3183cd1799ddb8c1",
+            "final_shock_faces.csv": "a6718647d4afdaafd72d1bf2c762773dcec5579e00a0d4af8472bba0b33e1345"
+          },
+          "stdout_without_mesh_time": "9e193731b1b260520fa6f1b8245e7d21bc66d99d1f22ec2510e0eba9b7de638f"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/vector-potential",
+            "--case",
+            "brio-wu",
+            "--n",
+            "16",
+            "--time",
+            "0.01",
+            "--threads",
+            "1",
+            "--trace-diagnostics",
+            "--output",
+            "data",
+            "--profile",
+            "bulk-frame-heun-quadratic-v1",
+            "--projection-screening",
+            "1",
+            "--riemann",
+            "hlld-pressure",
+            "--potential-limiter",
+            "smooth-extrema"
+          ],
+          "stdout": "63fb307730c8a94859c710ff0cefeed6483bfee974427410535ae423329affb6",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timing_sha256": "babeaf79f9c7d758e7d72b98c0feb45b3d556d84614d881f6345728a20cfb8f8",
+          "scientific_files": {
+            "geometry.json": "64a36fdfb3604bb4b99bd15f8b0987473a2a202d0e993edc385f9462d591348c",
+            "summary.json": "fd88113f26650f57956ce078673f4b83f7b3ec9da30c5a5dd45278864ef0f676",
+            "history.json": "0e329f9fbbc877721084382a92883c715938a2307353316a614658a70f85c408",
+            "initial.csv": "c3f95e3f333cd2f4c5bc1677e3e39d4af817b076f83700ec7d87ac7745039628",
+            "physics.json": "8545138a1e02e58f9ff2a7b803a5769b23146bf47ce460fe7b20a72fdedc3a91",
+            "accepted_diagnostics.csv": "797d4ce9dcadf3ea376075bba3b119bc6bad8987183db95678da8606fc4e7cf3",
+            "final.csv": "8bb9dbf1841799d42c5d465ee83449dc708b9c7dc77befff3183cd1799ddb8c1",
+            "final_shock_faces.csv": "a6718647d4afdaafd72d1bf2c762773dcec5579e00a0d4af8472bba0b33e1345"
+          },
+          "stdout_without_mesh_time": "9e193731b1b260520fa6f1b8245e7d21bc66d99d1f22ec2510e0eba9b7de638f"
+        }
+      },
+      "passed": true
+    },
+    "m1-orszag-tang": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/vector-potential",
+            "--case",
+            "orszag-tang",
+            "--n",
+            "16",
+            "--time",
+            "0.01",
+            "--threads",
+            "1",
+            "--trace-diagnostics",
+            "--output",
+            "data",
+            "--profile",
+            "bulk-frame-heun-quadratic-v1",
+            "--projection-screening",
+            "1",
+            "--riemann",
+            "hlld-pressure",
+            "--potential-limiter",
+            "smooth-extrema"
+          ],
+          "stdout": "3bc5d60ba678e38b52370ccee34ec4b7ac42eea9b2c045afe71b743a67ea09b6",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timing_sha256": "a4494f13c341a9bf508a978e095250911ff47ee66697b38aac1bb241d295aac4",
+          "scientific_files": {
+            "geometry.json": "4eae51765556b01625177a50af323163feb9e2b69608965d4dda37728deef225",
+            "summary.json": "13005ee9d5a4fd15780c8d38641c999da6103a951a99d1f65c87f985eaae34fa",
+            "history.json": "55f00dfec19d414974309d5bbdf52761c96b5d36db5339a247366bdcdaa40d77",
+            "initial.csv": "2c8f96c22ab11bbc6eba427f766b99f3506f79be3491d12f33e5ac1fe64c626b",
+            "physics.json": "129c352034860ef88199817804713c6f60de705bf9d82e191f67c1cb56b71441",
+            "accepted_diagnostics.csv": "6567d611d43b906aa43d9292146b0652a80f1d90f83c5eccf2bbbfd7533181c7",
+            "final.csv": "8fde4b236adecf91a1f50c182e197235defcdd8214f36fe4006cdf0286560db5",
+            "final_shock_faces.csv": "3f8587a1adab045f1413263c60df3883bf5dc27783abeafd17490efbeb8034eb"
+          },
+          "stdout_without_mesh_time": "b196da3e982977a1fb9d79efb44cd08b30ab3a0f038f520f99eee22d870e2d8e"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/vector-potential",
+            "--case",
+            "orszag-tang",
+            "--n",
+            "16",
+            "--time",
+            "0.01",
+            "--threads",
+            "1",
+            "--trace-diagnostics",
+            "--output",
+            "data",
+            "--profile",
+            "bulk-frame-heun-quadratic-v1",
+            "--projection-screening",
+            "1",
+            "--riemann",
+            "hlld-pressure",
+            "--potential-limiter",
+            "smooth-extrema"
+          ],
+          "stdout": "3bc5d60ba678e38b52370ccee34ec4b7ac42eea9b2c045afe71b743a67ea09b6",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timing_sha256": "6fb6919323106f4d507ae73c24a312054b03983d9205584ca970b3c2e740409c",
+          "scientific_files": {
+            "geometry.json": "4eae51765556b01625177a50af323163feb9e2b69608965d4dda37728deef225",
+            "summary.json": "13005ee9d5a4fd15780c8d38641c999da6103a951a99d1f65c87f985eaae34fa",
+            "history.json": "55f00dfec19d414974309d5bbdf52761c96b5d36db5339a247366bdcdaa40d77",
+            "initial.csv": "2c8f96c22ab11bbc6eba427f766b99f3506f79be3491d12f33e5ac1fe64c626b",
+            "physics.json": "129c352034860ef88199817804713c6f60de705bf9d82e191f67c1cb56b71441",
+            "accepted_diagnostics.csv": "6567d611d43b906aa43d9292146b0652a80f1d90f83c5eccf2bbbfd7533181c7",
+            "final.csv": "8fde4b236adecf91a1f50c182e197235defcdd8214f36fe4006cdf0286560db5",
+            "final_shock_faces.csv": "3f8587a1adab045f1413263c60df3883bf5dc27783abeafd17490efbeb8034eb"
+          },
+          "stdout_without_mesh_time": "b196da3e982977a1fb9d79efb44cd08b30ab3a0f038f520f99eee22d870e2d8e"
+        }
+      },
+      "passed": true
+    },
+    "m1-alfven": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/vector-potential",
+            "--case",
+            "alfven",
+            "--n",
+            "16",
+            "--time",
+            "0.01",
+            "--threads",
+            "1",
+            "--trace-diagnostics",
+            "--output",
+            "data",
+            "--profile",
+            "bulk-frame-heun-quadratic-v1",
+            "--projection-screening",
+            "1",
+            "--riemann",
+            "hlld-pressure",
+            "--potential-limiter",
+            "smooth-extrema"
+          ],
+          "stdout": "f7173af88d832bbb76864c0e47399791724ade3f52dd06a72d5cdedd468ca86e",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timing_sha256": "d48e94dba281c753f8ce4390248f64ab1471ade89825373b74a7172d6fbe479b",
+          "scientific_files": {
+            "summary.json": "b0aa694470902905cdee03a2603074b11b383412479c7100a7a8256cfa50eeeb",
+            "history.json": "ba84f1d43950ad9988cef23e226750efc38953d088f0dd0c3261a0995a4f0bc4",
+            "initial.csv": "11bc3eb4f0d05aedc4625ed5f92f80ac1e22d1652447f63e4d864c8273a82a26",
+            "accepted_diagnostics.csv": "a14522eb7ae665182602f03e305c661e7751007e1c576d871f07246bbadf2cc6",
+            "final.csv": "9d367d449d9f80bcbe2b133bea0de8495254599943a20b5fb1dfa34d708cbb00",
+            "final_shock_faces.csv": "c7a65009ece8de604d97e4292eeb8ede5c268e756a8dc87e1fc5a0cf680e121a"
+          },
+          "stdout_without_mesh_time": "0a8c46748601349ce093a7e960fde554bab325fbce9f98a387d0d841ef1fe7e4"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/vector-potential",
+            "--case",
+            "alfven",
+            "--n",
+            "16",
+            "--time",
+            "0.01",
+            "--threads",
+            "1",
+            "--trace-diagnostics",
+            "--output",
+            "data",
+            "--profile",
+            "bulk-frame-heun-quadratic-v1",
+            "--projection-screening",
+            "1",
+            "--riemann",
+            "hlld-pressure",
+            "--potential-limiter",
+            "smooth-extrema"
+          ],
+          "stdout": "f7173af88d832bbb76864c0e47399791724ade3f52dd06a72d5cdedd468ca86e",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timing_sha256": "419ca5b9c59c096ba68639096ce40ad611da4d0accb92057c6be1951aea1eda9",
+          "scientific_files": {
+            "summary.json": "b0aa694470902905cdee03a2603074b11b383412479c7100a7a8256cfa50eeeb",
+            "history.json": "ba84f1d43950ad9988cef23e226750efc38953d088f0dd0c3261a0995a4f0bc4",
+            "initial.csv": "11bc3eb4f0d05aedc4625ed5f92f80ac1e22d1652447f63e4d864c8273a82a26",
+            "accepted_diagnostics.csv": "a14522eb7ae665182602f03e305c661e7751007e1c576d871f07246bbadf2cc6",
+            "final.csv": "9d367d449d9f80bcbe2b133bea0de8495254599943a20b5fb1dfa34d708cbb00",
+            "final_shock_faces.csv": "c7a65009ece8de604d97e4292eeb8ede5c268e756a8dc87e1fc5a0cf680e121a"
+          },
+          "stdout_without_mesh_time": "0a8c46748601349ce093a7e960fde554bab325fbce9f98a387d0d841ef1fe7e4"
+        }
+      },
+      "passed": true
+    },
+    "m1-default": {
+      "records": {
+        "base": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/results/m4-local-steps/main-target/release/vector-potential",
+            "--case",
+            "alfven",
+            "--n",
+            "16",
+            "--time",
+            "0.01",
+            "--threads",
+            "1",
+            "--trace-diagnostics",
+            "--output",
+            "data"
+          ],
+          "stdout": "f7173af88d832bbb76864c0e47399791724ade3f52dd06a72d5cdedd468ca86e",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timing_sha256": "0f7b6c8a6dfda0281e23d7763585409e615645845bb7b3dbc54423122bb28705",
+          "scientific_files": {
+            "summary.json": "c6d40027b052d65eb00aa62bd0ad5fe27d1ccb6cccccafd38197b44adc4866ea",
+            "history.json": "94d968ca6cf753c4b91c29beb3cafdbd08994d1e3a2186f5635410f11deefa36",
+            "initial.csv": "f4a76b0b893f0813664e4e1cef143475be5b002c105bea918951debd7824f1dd",
+            "accepted_diagnostics.csv": "01bf01b633a76338a6a3d88527e9c0f0c6ddcde72064132231ad79983d49b18f",
+            "final.csv": "24f30e8b6021ad37557b0db069c86522f93183ace789857ab9028c4d274ba2d9"
+          },
+          "stdout_without_mesh_time": "0a8c46748601349ce093a7e960fde554bab325fbce9f98a387d0d841ef1fe7e4"
+        },
+        "candidate": {
+          "returncode": 0,
+          "argv": [
+            "/Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-local-steps/target/release/vector-potential",
+            "--case",
+            "alfven",
+            "--n",
+            "16",
+            "--time",
+            "0.01",
+            "--threads",
+            "1",
+            "--trace-diagnostics",
+            "--output",
+            "data"
+          ],
+          "stdout": "f7173af88d832bbb76864c0e47399791724ade3f52dd06a72d5cdedd468ca86e",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timing_sha256": "4d7b1d02c491ec4e7e79910d60c881371cd986cfefae5242f6a31ad2bc3a329a",
+          "scientific_files": {
+            "summary.json": "c6d40027b052d65eb00aa62bd0ad5fe27d1ccb6cccccafd38197b44adc4866ea",
+            "history.json": "94d968ca6cf753c4b91c29beb3cafdbd08994d1e3a2186f5635410f11deefa36",
+            "initial.csv": "f4a76b0b893f0813664e4e1cef143475be5b002c105bea918951debd7824f1dd",
+            "accepted_diagnostics.csv": "01bf01b633a76338a6a3d88527e9c0f0c6ddcde72064132231ad79983d49b18f",
+            "final.csv": "24f30e8b6021ad37557b0db069c86522f93183ace789857ab9028c4d274ba2d9"
+          },
+          "stdout_without_mesh_time": "0a8c46748601349ce093a7e960fde554bab325fbce9f98a387d0d841ef1fe7e4"
+        }
+      },
+      "passed": true
+    }
+  },
+  "binary_sha256": {
+    "base": {
+      "m2c-c03-initial": "bb4e23e3168f921ead3fc817170f6c29540cc88fb3bc0f4745b1ec03676b489f",
+      "m2c-alfven": "e8e33fe41f159ce277e1bf2432e3e65dd97c4106eb94365c1ef8d69a6226a37d",
+      "vector-potential": "d0ce5279eeb6dcc05c74412d066566af76742a319d8a857c3ea9521484734d6f"
+    },
+    "candidate": {
+      "m2c-c03-initial": "4cb7e5bba0dc30afff75dd8574a660ca5d280f82bf31db01f50a3972d3a7d4fd",
+      "m2c-alfven": "07afd933361f9184cd27a4dd0bf6613a6e1b72ebb1be8caaa9de6a03bd75770c",
+      "vector-potential": "d5081f47de14112e1eb818da687fad73aeae95e57916717a139a5252c1766da7"
+    }
+  },
+  "passed": true
+}
