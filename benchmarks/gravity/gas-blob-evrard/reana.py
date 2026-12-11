@@ -42,6 +42,7 @@ def prepare_build(dest, mode):
         "checks": ["workspace-checks.json", "workspace-clippy.log", "workspace-tests.log"],
         "source-test": ["workspace-checks.json", "source-test.log"],
         "build": ["build.json", PROGRAM, *BUILD_LOGS],
+        "profile-build": ["build.json", PROGRAM, *BUILD_LOGS],
     }[mode]
     job = common.step(mode, "python3 evrard.py " + mode, 2 if mode == "build" else 4,
                       "4Gi" if mode == "build" else "8Gi")
@@ -88,6 +89,15 @@ def prepare_case(dest, case, resources=None):
         if profile["registration_sha256"] != receipt["registration_sha256"]:
             raise ValueError("Resource profile belongs to a different numerical registration")
         cpus, memory = profile["compute_cpus"], profile["compute_memory"]
+    profile_case = case in {"profile-baseline", "profile-indexed"}
+    if profile_case:
+        calibration = json.loads((HERE / "event-profile.json").read_text())
+        if (calibration["registration_sha256"] != receipt["registration_sha256"]
+                or cpus != calibration["compute_cpus"] or memory != calibration["compute_memory"]):
+            raise ValueError("The timed replay must use the frozen event-profile configuration")
+        timeout = calibration["timeout_seconds"]
+    else:
+        timeout = REG["execution"][case+"_timeout_seconds"]
     dest.mkdir()
     shutil.copyfile(HERE / "remote.py", dest / "evrard.py")
     data = executable.read_bytes()
@@ -100,8 +110,9 @@ def prepare_case(dest, case, resources=None):
         case=case, parts=parts, source_revision=receipt["source_revision"],
         registration_sha256=receipt["registration_sha256"],
         build_sha256=sha(out / "build.json"), binary_sha256=receipt["binary_sha256"],
-        gzip_sha256=receipt["gzip_sha256"], timeout_seconds=REG["execution"][case+"_timeout_seconds"],
+        gzip_sha256=receipt["gzip_sha256"], timeout_seconds=timeout,
         threads=cpus, resource_profile_sha256=sha(resources) if resources else None,
+        event_profile_sha256=sha(HERE / "event-profile.json") if profile_case else None,
     ))
     common.workflow(dest, ["case.json", "evrard.py", *parts],
         ["start.json", "run.json", "stdout.txt", "stderr.txt"],
@@ -112,7 +123,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("stem")
-    parser.add_argument("case", choices=["build", "pilot", "long", "checks", "source-test"])
+    build_modes = {"build", "profile-build", "checks", "source-test"}
+    cases = build_modes | {"pilot", "long", "profile-baseline", "profile-indexed"}
+    parser.add_argument("case", choices=sorted(cases))
     parser.add_argument("--collect-only", action="store_true")
     parser.add_argument("--resources", type=Path, help="frozen resource-only profile for a case")
     args = parser.parse_args()
@@ -121,11 +134,11 @@ def main():
         private = json.loads(path.read_text())
         os.environ.update(REANA_SERVER_URL=private["server_url"],
                           REANA_ACCESS_TOKEN=private["access_token"])
-    dest = args.directory.absolute() / args.case
+    dest = args.directory.absolute() / ("build" if args.case == "profile-build" else args.case)
     name = f"{args.stem}-{args.case}"
     command = ["reana-client"]
     if not args.collect_only:
-        if args.case in {"build", "checks", "source-test"}:
+        if args.case in build_modes:
             prepare_build(dest, args.case)
         else:
             prepare_case(dest, args.case, args.resources)

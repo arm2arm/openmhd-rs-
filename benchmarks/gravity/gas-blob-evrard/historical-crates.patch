@@ -1,21 +1,22 @@
 diff --git a/crates/cosmology/examples/gas-blob-evrard.rs b/crates/cosmology/examples/gas-blob-evrard.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..8eb85f2e6b5fad953d0c6da19d40bf727303421a
+index 0000000000000000000000000000000000000000..54635509a5e846ea8f94e05647952f276e0fcd46
 --- /dev/null
 +++ b/crates/cosmology/examples/gas-blob-evrard.rs
-@@ -0,0 +1,518 @@
+@@ -0,0 +1,619 @@
 +//! Periodic finite-volume analogue of the Evrard collapse.
 +use cosmology::{ComovingParticle, EntityId, ParticleId, ParticleMesh, Vec3};
 +use galaxy_types::CellId;
 +use mhd_core::{Conservative, IdealGas, dot};
 +use mhd_vector_pot::moving3::{
 +    CellState3, Model3, PeriodicMhd3, PredictorState3, Result, StepReport3,
-+    event::CertifiedEventLimits3,
++    event::{CertifiedEventLimits3, EventStep3, EventStepTimes3},
 +};
 +use moving_mesh::three_d::{
 +    Boundary3, CellGeometry3, Domain3, Generator3, Image3, ValidatedGeometry3,
 +    kinetic::{clock::DyadicClock3, contact::topology::FaceTopologyLimits3},
 +};
++use std::hash::{DefaultHasher, Hash, Hasher};
 +use std::io::{self, Write};
 +use std::sync::OnceLock;
 +use std::time::Instant;
@@ -384,7 +385,52 @@ index 0000000000000000000000000000000000000000..8eb85f2e6b5fad953d0c6da19d40bf72
 +    Ok(())
 +}
 +
-+fn advance(gas: &mut PeriodicMhd3, budget: &mut Budget, clock: DyadicClock3) -> Result<()> {
++#[derive(Clone, Copy)]
++enum EventProfile {
++    Baseline,
++    Indexed,
++}
++
++fn fingerprint(step: &EventStep3, state: &PeriodicMhd3) -> u64 {
++    let mut hash = DefaultHasher::new();
++    for cell in state.geometry().cells() {
++        cell.generator.id.hash(&mut hash);
++        cell.generator.position.map(f64::to_bits).hash(&mut hash);
++        cell.generator.winding.hash(&mut hash);
++        cell.volume.to_bits().hash(&mut hash);
++        cell.centroid_offset.map(f64::to_bits).hash(&mut hash);
++    }
++    for cell in step.predictor.cells.iter().chain(state.cells()) {
++        cell.conserved.map(f64::to_bits).hash(&mut hash);
++        cell.potential.map(f64::to_bits).hash(&mut hash);
++        cell.phi.to_bits().hash(&mut hash);
++    }
++    for (key, row) in step.ledger.faces() {
++        key.hash(&mut hash);
++        for sample in [row.old, row.predictor] {
++            sample.area.to_bits().hash(&mut hash);
++            sample.rate.map(f64::to_bits).hash(&mut hash);
++        }
++        [
++            row.predictor_raw_swept_volume,
++            row.predictor_swept_volume_correction,
++            row.raw_swept_volume,
++            row.swept_volume_correction,
++        ]
++        .map(f64::to_bits)
++        .hash(&mut hash);
++        row.predictor_gcl_exchange.map(f64::to_bits).hash(&mut hash);
++        row.gcl_exchange.map(f64::to_bits).hash(&mut hash);
++    }
++    hash.finish()
++}
++
++fn advance(
++    gas: &mut PeriodicMhd3,
++    budget: &mut Budget,
++    clock: DyadicClock3,
++    profile: Option<EventProfile>,
++) -> Result<()> {
 +    let interval = clock.interval(0, clock.ticks())?;
 +    match gas.step_with_certified_predictor(interval.step_arg, SMOOTH_IMAGES) {
 +        Ok((report, predictor)) => {
@@ -411,10 +457,53 @@ index 0000000000000000000000000000000000000000..8eb85f2e6b5fad953d0c6da19d40bf72
 +        plan.candidate_clouds(),
 +        start.elapsed().as_secs_f64()
 +    );
-+    let mut branch = gas.certified_event_branch(LEVEL, &plan)?;
++    let mut branch = match profile {
++        Some(EventProfile::Indexed) => gas.certified_indexed_gas_event_branch(LEVEL, &plan)?,
++        _ => gas.certified_event_branch(LEVEL, &plan)?,
++    };
++    if profile.is_some() {
++        let mut hash = DefaultHasher::new();
++        branch.knots().hash(&mut hash);
++        for witness in plan.witnesses() {
++            witness.face.hash(&mut hash);
++            witness.component.hash(&mut hash);
++            witness.root_bounds.hash(&mut hash);
++            witness.root_fraction_bits.hash(&mut hash);
++            witness.stage.tick.hash(&mut hash);
++            witness.stage.time_arg.to_bits().hash(&mut hash);
++            witness.stage.elapsed_arg.to_bits().hash(&mut hash);
++        }
++        println!(
++            "plan_fingerprint {} {:016x}",
++            branch.knots().len(),
++            hash.finish()
++        );
++    }
 +    let mut previous: Vec<_> = gas.geometry().faces().iter().map(|face| face.key).collect();
-+    while let Some(step) = branch.advance()? {
++    let mut times = EventStepTimes3::default();
++    let mut steps = 0;
++    loop {
++        let next = if profile.is_some() {
++            branch.advance_timed()?.map(|(step, sample)| {
++                times.tessellation += sample.tessellation;
++                times.operators += sample.operators;
++                times.heun_and_ledger += sample.heun_and_ledger;
++                step
++            })
++        } else {
++            branch.advance()?
++        };
++        let Some(step) = next else { break };
++        steps += 1;
 +        let state = branch.state();
++        if profile.is_some() {
++            println!(
++                "step_fingerprint {} {} {:016x}",
++                step.interval.begin.tick,
++                step.interval.end.tick,
++                fingerprint(&step, state),
++            );
++        }
 +        let next: Vec<_> = state
 +            .geometry()
 +            .faces()
@@ -446,10 +535,18 @@ index 0000000000000000000000000000000000000000..8eb85f2e6b5fad953d0c6da19d40bf72
 +        }
 +    }
 +    *gas = branch.finish_certified()?;
++    if profile.is_some() {
++        println!(
++            "event_profile {steps} {:.9} {:.9} {:.9}",
++            times.tessellation.as_secs_f64(),
++            times.operators.as_secs_f64(),
++            times.heun_and_ledger.as_secs_f64(),
++        );
++    }
 +    Ok(())
 +}
 +
-+fn run(name: &str, frames: usize) -> Result<()> {
++fn run(name: &str, frames: usize, profile: Option<EventProfile>) -> Result<()> {
 +    let start = Instant::now();
 +    println!("case gas-blob-evrard-v1 {name}");
 +    println!("team {}", moving_mesh::parallel::team_size());
@@ -492,7 +589,7 @@ index 0000000000000000000000000000000000000000..8eb85f2e6b5fad953d0c6da19d40bf72
 +                .map(|(cell, q)| (cell.generator.id, q.velocity))
 +                .collect();
 +            gas.rebind_unmagnetized_event_velocity(velocity)?;
-+            advance(&mut gas, &mut budget, clock)?;
++            advance(&mut gas, &mut budget, clock, profile)?;
 +            acceleration = forces(&mesh, &gas)?;
 +            budget.kick(&mut gas, &acceleration, 0.5 * dt)?;
 +            macros += 1;
@@ -516,10 +613,14 @@ index 0000000000000000000000000000000000000000..8eb85f2e6b5fad953d0c6da19d40bf72
 +fn main() -> Result<()> {
 +    let threads = std::env::var("RAYON_NUM_THREADS").map_or(Ok(1), |value| value.parse())?;
 +    moving_mesh::parallel::with_threads(threads, || match std::env::args().nth(1).as_deref() {
-+        Some("initial") => run("initial", 0),
-+        Some("pilot") => run("pilot", PILOT_FRAMES),
-+        Some("long") => run("long", LONG_FRAMES),
-+        _ => Err("usage: gas-blob-evrard {initial|pilot|long}".into()),
++        Some("initial") => run("initial", 0, None),
++        Some("pilot") => run("pilot", PILOT_FRAMES, None),
++        Some("long") => run("long", LONG_FRAMES, None),
++        Some("profile-baseline") => run("profile-baseline", 3, Some(EventProfile::Baseline)),
++        Some("profile-indexed") => run("profile-indexed", 3, Some(EventProfile::Indexed)),
++        _ => Err(
++            "usage: gas-blob-evrard {initial|pilot|long|profile-baseline|profile-indexed}".into(),
++        ),
 +    })?
 +}
 diff --git a/crates/mhd-vector-pot/src/moving3.rs b/crates/mhd-vector-pot/src/moving3.rs
@@ -672,10 +773,79 @@ index 2f4d444cf7e55fa88eb9c9826e620fb28d935471..0fdc87972db42e43163815b8d61e0338
      fn supplied_magnetic_target_preserves_material_pressure_and_the_accepted_state() {
          let domain = Domain3 {
 diff --git a/crates/mhd-vector-pot/src/moving3/event.rs b/crates/mhd-vector-pot/src/moving3/event.rs
-index 48d073e8776c03d7fd3817da9cb83120bf129f97..837501858642efe025a3d0a2e7904e45a0c8ec31 100644
+index 48d073e8776c03d7fd3817da9cb83120bf129f97..b8c51e656b015bb3d32b66e1d5e63d3cfc9d9dcc 100644
 --- a/crates/mhd-vector-pot/src/moving3/event.rs
 +++ b/crates/mhd-vector-pot/src/moving3/event.rs
-@@ -340,6 +340,14 @@ impl FrozenEventBranch3<'_> {
+@@ -16,7 +16,10 @@ pub use refinement::{
+     EventRefinementRejection3, EventRefinementReport3,
+ };
+ use std::collections::{BTreeMap, BTreeSet, btree_map::Entry};
+-use std::sync::Arc;
++use std::{
++    sync::Arc,
++    time::{Duration, Instant},
++};
+ 
+ /// An isolated branch of the S-EVENT experiment. Each returned ledger comes
+ /// from the two Riemann stages that actually advance the branch state.
+@@ -27,6 +30,7 @@ pub struct FrozenEventBranch3<'a> {
+     knots: Vec<u32>,
+     cursor: usize,
+     required: Option<&'a BTreeMap<u32, BTreeSet<FaceKey3>>>,
++    indexed_endpoints: bool,
+ }
+ 
+ #[derive(Clone, Copy, Debug)]
+@@ -94,6 +98,19 @@ pub struct EventStep3 {
+     pub predictor: PredictorState3,
+ }
+ 
++#[derive(Default)]
++pub struct EventStepTimes3 {
++    pub tessellation: Duration,
++    pub operators: Duration,
++    pub heun_and_ledger: Duration,
++}
++
++enum EventPhase {
++    Tessellation,
++    Operators,
++    HeunAndLedger,
++}
++
+ fn event_cloud(
+     base: &ValidatedGeometry3,
+     velocity: &BTreeMap<CellId, Vec3>,
+@@ -282,6 +299,20 @@ impl PeriodicMhd3 {
+         Ok(branch)
+     }
+ 
++    /// Use the exact indexed periodic clipper to build the endpoints on this
++    /// certified gas trajectory. Clock knots and physical witness checks are
++    /// identical to the default branch. The origin state uses its usual builder.
++    pub fn certified_indexed_gas_event_branch<'a>(
++        &'a self,
++        level: u8,
++        plan: &'a CertifiedEventPlan3,
++    ) -> Result<FrozenEventBranch3<'a>> {
++        self.check_unmagnetized_event_gas()?;
++        let mut branch = self.certified_event_branch(level, plan)?;
++        branch.indexed_endpoints = true;
++        Ok(branch)
++    }
++
+     /// Start a private dyadic trial from this accepted state. The finest-branch
+     /// decision needs separate coverage, physical exchange and convergence checks.
+     pub fn event_branch(
+@@ -328,6 +359,7 @@ impl PeriodicMhd3 {
+             knots,
+             cursor: 0,
+             required: None,
++            indexed_endpoints: false,
+         })
+     }
+ }
+@@ -340,15 +372,48 @@ impl FrozenEventBranch3<'_> {
          &self.knots
      }
  
@@ -690,3 +860,96 @@ index 48d073e8776c03d7fd3817da9cb83120bf129f97..837501858642efe025a3d0a2e7904e45
      /// Advance one exact clock interval. A rejection preserves the trial at its
      /// previous knot. Each endpoint cloud is evaluated from the macro origin.
      pub fn advance(&mut self) -> Result<Option<EventStep3>> {
+         self.advance_with_parent_endpoint(None)
+     }
+ 
++    /// Measure the same accepted advance without selecting a different clock.
++    pub fn advance_timed(&mut self) -> Result<Option<(EventStep3, EventStepTimes3)>> {
++        let mut previous = Instant::now();
++        let mut times = EventStepTimes3::default();
++        let step = self.advance_observed(None, |phase| {
++            let now = Instant::now();
++            let elapsed = now.duration_since(previous);
++            previous = now;
++            match phase {
++                EventPhase::Tessellation => times.tessellation = elapsed,
++                EventPhase::Operators => times.operators = elapsed,
++                EventPhase::HeunAndLedger => times.heun_and_ledger = elapsed,
++            }
++        })?;
++        Ok(step.map(|step| (step, times)))
++    }
++
+     fn advance_with_parent_endpoint(
+         &mut self,
+         parent: Option<&Self>,
++    ) -> Result<Option<EventStep3>> {
++        self.advance_observed(parent, |_| {})
++    }
++
++    fn advance_observed(
++        &mut self,
++        parent: Option<&Self>,
++        mut observe: impl FnMut(EventPhase),
+     ) -> Result<Option<EventStep3>> {
+         let Some(&next) = self.knots.get(self.cursor + 1) else {
+             return Ok(None);
+@@ -365,25 +430,37 @@ impl FrozenEventBranch3<'_> {
+         let shared = parent.filter(|parent| {
+             std::ptr::eq(self.base, parent.base)
+                 && self.clock == parent.clock
++                && self.indexed_endpoints == parent.indexed_endpoints
+                 && parent.knots[parent.cursor] == next
+         });
+-        let end = if let Some(parent) = shared {
+-            Arc::clone(&parent.trial.epoch)
+-        } else {
+-            let sites = event_cloud(
+-                self.base.geometry(),
+-                &self.base.velocity,
+-                interval.end.elapsed_arg,
+-                self.base.epoch.translation,
+-            )?;
+-            Arc::new(Epoch::new_with_translation(
+-                self.base.geometry().domain(),
+-                &sites,
++        let support = match shared {
++            Some(_) => None,
++            None => {
++                let sites = event_cloud(
++                    self.base.geometry(),
++                    &self.base.velocity,
++                    interval.end.elapsed_arg,
++                    self.base.epoch.translation,
++                )?;
++                let domain = self.base.geometry().domain();
++                Some(if self.indexed_endpoints {
++                    HalfSpaceOracle3::build_supported_indexed_periodic(domain, &sites)?
++                } else {
++                    Epoch::support_at(domain, &sites)?
++                })
++            }
++        };
++        observe(EventPhase::Tessellation);
++        let end = match support {
++            Some(support) => Arc::new(Epoch::from_support(
++                support,
+                 &self.base.velocity,
+                 self.trial.methods,
+                 self.base.epoch.translation,
+-            )?)
++            )?),
++            None => Arc::clone(&shared.expect("a reused endpoint has a parent").trial.epoch),
+         };
++        observe(EventPhase::Operators);
+         let parent_epoch = self.base.geometry().epoch();
+         let clock = self.clock;
+         let required = self.required;
+@@ -420,6 +497,7 @@ impl FrozenEventBranch3<'_> {
+                 Ok((ledger, PredictorState3::capture(s)?))
+             },
+         )?;
++        observe(EventPhase::HeunAndLedger);
+         self.cursor += 1;
+         Ok(Some(EventStep3 {
+             interval,
