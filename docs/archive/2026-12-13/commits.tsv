@@ -29,3 +29,4 @@ Order	UTC date	Series	Local label	Change
 28	2026-12-11	vortex	151b8084	Document the stationary cache, canonical accumulation and parity scope
 29	2026-12-11	vortex	4931e292	Verify cycle-zero fields before either optimized evolution starts
 30	2026-12-11	vortex	8d53a584	Record exact PR 97 parity and the authorized held-job switch
+31	2026-12-11	vortex	373a256c	Match every complete pre-switch stage pair to the optimized live runs
