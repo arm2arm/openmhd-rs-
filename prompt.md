@@ -1901,3 +1901,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **19:00:38 · Orca (owner answer to item 15, events e377/e378, UTC time recorded when filed)**
 
 > Run on REANA
+
+**19:54:51 · Orca (owner request relayed through the coordinator, UTC time recorded when filed)**
+
+> we want to simulate 100 gas elements collapsing,  initial  temperature 1000 Kelvin,  typical gas blob collapse in starformation tasks, the ideal politropic gas, use moving  mesh to increase integration resolution

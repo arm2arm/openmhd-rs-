@@ -1,0 +1,60 @@
+{
+  "id": "gas-blob-moving-100-periodic-v1",
+  "base": "4b28fa13ce6e40949d78d58c4911cbbcb298ae51",
+  "parameters": {
+    "planes_x": [
+      -1.125,
+      -0.375,
+      0,
+      0.375,
+      1.125
+    ],
+    "planes_y": [
+      -1.125,
+      -0.375,
+      0,
+      0.375,
+      1.125
+    ],
+    "planes_z": [
+      -1.125,
+      -0.34375,
+      0.34375,
+      1.125
+    ],
+    "box_length": 6,
+    "cloud_radius_pc": 0.1,
+    "cloud_mass_solar": 1000,
+    "temperature_k": 1000,
+    "mean_molecular_weight": 2.33,
+    "gamma": 1.4,
+    "ambient_density": 0.0001,
+    "quadrature_points_per_axis": 24,
+    "pm_side": 24,
+    "core_radius": 0.75,
+    "free_fall_fraction": 0.5,
+    "cfl_fraction": 0.5,
+    "crossing_fraction": 0.25,
+    "gravity_fraction": 0.2,
+    "snapshots": 13,
+    "maximum_steps": 256
+  },
+  "limits": {
+    "cell_count": 100,
+    "initial_temperature_error_k_max": 1e-9,
+    "initial_cloud_mass_error_max": 1e-12,
+    "initial_core_inward_acceleration_min": 0.1,
+    "relative_volume_closure_max": 1e-10,
+    "relative_gcl_error_max": 1e-10,
+    "relative_mass_error_max": 1e-10,
+    "relative_momentum_error_max": 1e-10,
+    "relative_energy_work_error_max": 1e-10,
+    "relative_kick_work_error_max": 1e-10,
+    "core_inward_speed_min": 0.01,
+    "core_inward_speed_gain_over_control_min": 0.02,
+    "core_density_gain_from_initial_min": 0.005,
+    "core_density_gain_over_control_min": 0.01,
+    "core_volume_reduction_from_initial_min": 0.005,
+    "core_volume_reduction_vs_control_min": 0.01
+  }
+}
