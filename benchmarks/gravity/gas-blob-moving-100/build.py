@@ -10,8 +10,10 @@ from remote import OUTPUT, SOURCE, WORK, environment, sha, verify_source
 
 NAME = "gas-blob-moving-100"
 PACKET = Path("benchmarks/gravity") / NAME
-contact = sys.argv[1:] == ["--unmagnetized-hlld"]
-if sys.argv[1:] and not contact:
+flags = sys.argv[1:]
+contact = "--unmagnetized-hlld" in flags
+one_tff = flags == ["--unmagnetized-hlld", "--one-free-fall-time"]
+if flags not in ([], ["--unmagnetized-hlld"]) and not one_tff:
     raise SystemExit("Unknown build selection")
 snapshot = json.loads((WORK / "snapshot.json").read_text())
 verify_source(snapshot)
@@ -30,6 +32,13 @@ if contact:
     if method["baseline_registration_sha256"] != receipt["registration_sha256"]:
         raise SystemExit("The original cloud registration changed")
     receipt["comparator_registration_sha256"] = sha(registration)
+if one_tff:
+    registration = SOURCE / PACKET / "one-tff-registration.json"
+    horizon = json.loads(registration.read_text())
+    if (horizon["physical_registration_sha256"] != receipt["registration_sha256"]
+            or horizon["hlld_registration_sha256"] != receipt["comparator_registration_sha256"]):
+        raise SystemExit("The inherited cloud registrations changed")
+    receipt["one_tff_registration_sha256"] = sha(registration)
 
 
 def save():
@@ -62,7 +71,7 @@ def pack(name, source):
 common = ["--locked", "--release", "-p", "cosmology"]
 run("compile.log", ["cargo", "build", *common, "--example", NAME])
 example = pack(NAME, SOURCE / "target/release/examples" / NAME)
-initial = run("preflight.txt", [example, *(["--unmagnetized-hlld"] if contact else []), "preflight"])
+initial = run("preflight.txt", [example, *flags, "preflight"])
 run("preflight.json", [sys.executable, PACKET / "check.py", "--preflight", initial])
 if not contact:
     records = run("compile-fixed-kick.log", ["cargo", "test", *common, "--example", "gas-blob",
