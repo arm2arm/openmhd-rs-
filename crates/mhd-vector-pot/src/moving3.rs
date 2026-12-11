@@ -153,6 +153,8 @@ pub enum MagneticReconstruction3 {
 pub enum FaceReconstruction3 {
     #[default]
     LimitedLinear,
+    /// Limited-linear traces with unblended HLLD on an unmagnetized product mesh.
+    LimitedLinearUnmagnetizedHlldDiagnostic,
     /// Use owner-cell states on roundoff-area faces and keep those faces out of gas limiting.
     LimitedLinearResolvedFaces,
     /// Also keep roundoff-area faces out of the potential limiter.
@@ -262,6 +264,15 @@ pub struct StepReport3 {
     pub cartesian_departure_sides: [Option<DepartureSide3>; 2],
     /// Whole-face fallbacks at the old state and endpoint predictor.
     pub face_reconstruction_fallbacks: [usize; 2],
+    /// Old and predictor face methods in the opt-in unmagnetized diagnostic.
+    pub unmagnetized_hlld_faces: [Option<UnmagnetizedHlldFaces3>; 2],
+}
+
+#[derive(Clone, Copy, Debug, Default)]
+pub struct UnmagnetizedHlldFaces3 {
+    pub hlld: usize,
+    pub hll_fallback: usize,
+    pub upwind: usize,
 }
 
 /// Actual first-stage state on the same endpoint cells as the accepted step.
@@ -393,6 +404,7 @@ struct Epoch {
     face_fits: Option<CellAverageFaceFits>,
     gas_limiter_faces: Option<Vec<bool>>,
     limit_potential_on_resolved_faces: bool,
+    unmagnetized_hlld_diagnostic: bool,
 }
 
 struct StageGeometry<'a> {
@@ -500,6 +512,11 @@ impl Epoch {
             FaceReconstruction3::LimitedLinearResolvedFaces
                 | FaceReconstruction3::LimitedLinearResolvedLimiters
         );
+        let unmagnetized_hlld_diagnostic =
+            methods.face == FaceReconstruction3::LimitedLinearUnmagnetizedHlldDiagnostic;
+        if unmagnetized_hlld_diagnostic && !support.is_cartesian_product() {
+            return Err("unmagnetized HLLD diagnostic requires product geometry".into());
+        }
         if translation.is_some()
             && methods != SPLIT_TRANSLATED_METRIC
             && methods != SPLIT_RESOLVED_FACES_METRIC
@@ -520,8 +537,9 @@ impl Epoch {
         let fits = parallel::map(mesh.cells().len(), |i| CellFits::build(mesh, i))
             .into_iter()
             .collect::<Result<_>>()?;
-        let uses_cell_averages =
-            methods.face != FaceReconstruction3::LimitedLinear && !use_resolved_faces;
+        let uses_cell_averages = methods.face != FaceReconstruction3::LimitedLinear
+            && !unmagnetized_hlld_diagnostic
+            && !use_resolved_faces;
         let face_fits = uses_cell_averages
             .then(|| CellAverageFaceFits::build(support.geometry(), &sampler.fits, methods.face))
             .transpose()?;
@@ -537,6 +555,7 @@ impl Epoch {
             gas_limiter_faces,
             limit_potential_on_resolved_faces: methods.face
                 == FaceReconstruction3::LimitedLinearResolvedLimiters,
+            unmagnetized_hlld_diagnostic,
         })
     }
 
@@ -579,6 +598,7 @@ struct Rates {
     average_rows: Vec<[f64; 8]>,
     timestep_limit: f64,
     face_reconstruction_fallbacks: usize,
+    unmagnetized_hlld_faces: Option<UnmagnetizedHlldFaces3>,
     /// Entropy fluxes and shock flags; present only with the dual-energy closure.
     dual: Option<DualRates>,
 }
@@ -1214,6 +1234,10 @@ impl PeriodicMhd3 {
     /// Number of pairs that used limited linear traces at this accepted state.
     pub fn face_reconstruction_fallbacks(&self) -> usize {
         self.staged.face_reconstruction_fallbacks
+    }
+    /// Face methods on the current accepted state for the unmagnetized diagnostic.
+    pub fn unmagnetized_hlld_faces(&self) -> Option<UnmagnetizedHlldFaces3> {
+        self.staged.unmagnetized_hlld_faces
     }
     pub fn field(&self) -> &[Vec3] {
         &self.closure.b
@@ -2161,6 +2185,10 @@ impl PeriodicMhd3 {
             old.face_reconstruction_fallbacks,
             predicted.face_reconstruction_fallbacks,
         ];
+        let unmagnetized_hlld_faces = [
+            old.unmagnetized_hlld_faces,
+            predicted.unmagnetized_hlld_faces,
+        ];
         let cartesian_departure_sides = [
             self.epoch.magnetic.rates.departure_side(),
             arrival.magnetic.rates.departure_side(),
@@ -2275,6 +2303,7 @@ impl PeriodicMhd3 {
                 corrector,
                 cartesian_departure_sides,
                 face_reconstruction_fallbacks,
+                unmagnetized_hlld_faces,
             },
             observed,
         ))

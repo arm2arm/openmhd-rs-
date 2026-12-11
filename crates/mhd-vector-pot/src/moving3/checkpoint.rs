@@ -177,6 +177,9 @@ impl PeriodicMhd3 {
     /// Save the last accepted state and opaque caller metadata. The SHA-256
     /// envelope covers the case data, executable identity and rebuild witness.
     pub fn checkpoint_bytes(&self, metadata: &[u8]) -> Result<Vec<u8>> {
+        if self.epoch.unmagnetized_hlld_diagnostic {
+            return Err("unmagnetized HLLD diagnostic has no checkpoint format".into());
+        }
         if self.dual.is_some() {
             return Err("dual-energy states have no checkpoint format".into());
         }

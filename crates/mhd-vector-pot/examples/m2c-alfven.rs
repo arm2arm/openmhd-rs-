@@ -455,6 +455,11 @@ fn induction_rates(
             baseline = sim.induction_rate_diagnostics()?;
             let schema = match sim.face_reconstruction() {
                 FaceReconstruction3::LimitedLinear => "m2c-oblique-induction-rates-v1",
+                FaceReconstruction3::LimitedLinearUnmagnetizedHlldDiagnostic => {
+                    return Err(
+                        "unmagnetized cloud diagnostic is unavailable for Alfvén waves".into(),
+                    );
+                }
                 FaceReconstruction3::LimitedLinearResolvedFaces => {
                     "m2c-oblique-induction-resolved-face-rates-v1"
                 }

@@ -10,6 +10,9 @@ from remote import OUTPUT, SOURCE, WORK, environment, sha, verify_source
 
 NAME = "gas-blob-moving-100"
 PACKET = Path("benchmarks/gravity") / NAME
+contact = sys.argv[1:] == ["--unmagnetized-hlld"]
+if sys.argv[1:] and not contact:
+    raise SystemExit("Unknown build selection")
 snapshot = json.loads((WORK / "snapshot.json").read_text())
 verify_source(snapshot)
 env = dict(environment(), CARGO_BUILD_JOBS="2", CARGO_NET_RETRY="5", CARGO_HTTP_TIMEOUT="90")
@@ -21,6 +24,12 @@ receipt = {
     "commands": [],
     "programs": {},
 }
+if contact:
+    registration = SOURCE / PACKET / "hlld-registration.json"
+    method = json.loads(registration.read_text())
+    if method["baseline_registration_sha256"] != receipt["registration_sha256"]:
+        raise SystemExit("The original cloud registration changed")
+    receipt["comparator_registration_sha256"] = sha(registration)
 
 
 def save():
@@ -53,15 +62,16 @@ def pack(name, source):
 common = ["--locked", "--release", "-p", "cosmology"]
 run("compile.log", ["cargo", "build", *common, "--example", NAME])
 example = pack(NAME, SOURCE / "target/release/examples" / NAME)
-initial = run("preflight.txt", [example, "preflight"])
+initial = run("preflight.txt", [example, *(["--unmagnetized-hlld"] if contact else []), "preflight"])
 run("preflight.json", [sys.executable, PACKET / "check.py", "--preflight", initial])
-records = run("compile-fixed-kick.log", ["cargo", "test", *common, "--example", "gas-blob",
-                                        "--no-run", "--message-format=json"])
-messages = (json.loads(line) for line in records.read_text().splitlines() if line.startswith("{"))
-tests = [Path(m["executable"]) for m in messages if m.get("reason") == "compiler-artifact"
-         and m.get("executable") and m["target"]["name"] == "gas-blob" and m["profile"]["test"]]
-if len(tests) != 1:
-    raise SystemExit("Expected one fixed-gas test executable")
-pack("fixed-kick", tests[0])
+if not contact:
+    records = run("compile-fixed-kick.log", ["cargo", "test", *common, "--example", "gas-blob",
+                                            "--no-run", "--message-format=json"])
+    messages = (json.loads(line) for line in records.read_text().splitlines() if line.startswith("{"))
+    tests = [Path(m["executable"]) for m in messages if m.get("reason") == "compiler-artifact"
+             and m.get("executable") and m["target"]["name"] == "gas-blob" and m["profile"]["test"]]
+    if len(tests) != 1:
+        raise SystemExit("Expected one fixed-gas test executable")
+    pack("fixed-kick", tests[0])
 verify_source(snapshot)
 print((OUTPUT / "preflight.json").read_text(), flush=True)

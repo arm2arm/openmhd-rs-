@@ -42,7 +42,7 @@ def workflow(directory, inputs, outputs, steps):
     return path
 
 
-def prepare(directory):
+def prepare(directory, contact=False):
     accepted = freezer.allowed
     root_files = {"Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "reana/remote.py"}
     prefixes = ("crates/", "apps/", str(HERE.relative_to(ROOT)) + "/")
@@ -56,15 +56,18 @@ def prepare(directory):
         raise ValueError("Commit a clean source revision before freezing the REANA inputs")
     shutil.copyfile(HERE / "build.py", directory / "build.py")
     snapshot["upload_sha256"]["build.py"] = sha(directory / "build.py")
+    logs = BUILD_LOGS[:-1] if contact else BUILD_LOGS
+    programs = [NAME + ".gz"] if contact else [NAME + ".gz", "fixed-kick.gz"]
+    build_command = "python3 build.py" + (" --unmagnetized-hlld" if contact else "")
     spec = workflow(directory, ["snapshot.json", *sorted(snapshot["upload_sha256"])],
-                    ["build.json", "runtime.json", *BUILD_LOGS, NAME + ".gz", "fixed-kick.gz"],
+                    ["build.json", "runtime.json", *logs, *programs],
                     [step("prepare-pinned-rust", "python3 remote.py prepare", 2, "4Gi"),
-                     step("build-and-preflight", "python3 build.py", 2, "4Gi")])
+                     step("build-and-preflight", build_command, 2, "4Gi")])
     snapshot["workflow_sha256"] = sha(spec)
     write(path, snapshot)
 
 
-def fanout(build_dir):
+def fanout(build_dir, contact=False):
     outputs = build_dir / "outputs"
     snapshot_path = build_dir / "snapshot.json"
     snapshot = json.loads(snapshot_path.read_text())
@@ -73,22 +76,29 @@ def fanout(build_dir):
     runtime_path = outputs / "runtime.json"
     runtime = json.loads(runtime_path.read_text())
     registration = HERE / "registration.json"
+    comparator = sha(HERE / "hlld-registration.json") if contact else None
+    logs = BUILD_LOGS[:-1] if contact else BUILD_LOGS
     if (receipt["source_revision"] != snapshot["source_revision"]
             or receipt["snapshot_sha256"] != sha(snapshot_path)
             or receipt["runtime_sha256"] != sha(runtime_path)
             or receipt["registration_sha256"] != sha(registration)
+            or receipt.get("comparator_registration_sha256") != comparator
             or runtime["image"] != IMAGE or runtime["machine"] != "x86_64"
             or runtime["snapshot_sha256"] != receipt["snapshot_sha256"]
             or "1.85.1" not in runtime["rustc"]
-            or [cmd["log"] for cmd in receipt["commands"]] != list(BUILD_LOGS)
+            or [cmd["log"] for cmd in receipt["commands"]] != list(logs)
             or any(cmd["returncode"] or cmd["log_sha256"] != sha(outputs / cmd["log"])
                    for cmd in receipt["commands"])
             or not json.loads((outputs / "preflight.json").read_text())["passed"]):
         raise ValueError("A matching successful build and preflight are required")
     subprocess.run([sys.executable, HERE / "check.py", "--preflight", outputs / "preflight.txt"],
                    check=True, stdout=subprocess.DEVNULL)
+    if contact:
+        preflight = (outputs / "preflight.txt").read_text().splitlines()
+        if not {"metric unmagnetized_hlld 1", "metric contact_preflight 1"} <= set(preflight):
+            raise ValueError("Missing selected HLLD contact and stage evidence")
     leaves = {}
-    for case in CASES:
+    for case in (CASES[:2] if contact else CASES):
         program = "fixed-kick" if case == "fixed-kick" else NAME
         hashes = receipt["programs"][program]
         artifact = outputs / (program + ".gz")
@@ -108,11 +118,14 @@ def fanout(build_dir):
             parts.append(part)
         args = ["--ignored", "--exact", "tests::gas_kick_is_atomic_and_preserves_thermal_state"
                 ] if case == "fixed-kick" else [case]
-        write(dest / "case.json",
-              dict(case=case, source_revision=receipt["source_revision"],
-                   build_sha256=sha(receipt_path), registration_sha256=sha(registration),
-                   binary_sha256=hashes["sha256"], gzip_sha256=hashes["gzip_sha256"],
-                   arguments=args, parts=parts))
+        record = dict(case=case, source_revision=receipt["source_revision"],
+                      build_sha256=sha(receipt_path), registration_sha256=sha(registration),
+                      binary_sha256=hashes["sha256"], gzip_sha256=hashes["gzip_sha256"],
+                      arguments=args, parts=parts)
+        if contact:
+            args.insert(0, "--unmagnetized-hlld")
+            record["comparator_registration_sha256"] = comparator
+        write(dest / "case.json", record)
         workflow(dest, ["run.py", "case.json", *parts], ["run.json", "stdout.txt", "stderr.txt"],
                  [step("run-" + case, "python3 run.py", 1, "2Gi")])
         leaves[case] = dest
@@ -168,6 +181,7 @@ def main():
     parser.add_argument("directory", type=Path, help="fresh local output directory")
     parser.add_argument("stem", help="unique REANA workflow name prefix")
     parser.add_argument("--client", default="reana-client")
+    parser.add_argument("--unmagnetized-hlld", action="store_true")
     parser.add_argument("--resume-build", action="store_true",
                         help="collect a submitted build before any case packets have been staged")
     args = parser.parse_args()
@@ -178,11 +192,11 @@ def main():
         if not (build / "submission.log").is_file() or any((build.parent / case).exists() for case in CASES):
             parser.error("--resume-build requires a submitted build and no local case packets")
     else:
-        prepare(build)
+        prepare(build, args.unmagnetized_hlld)
         submit(command, build, name)
     if not collect(command, build, name + ".1"):
         return 1
-    leaves = fanout(build)
+    leaves = fanout(build, args.unmagnetized_hlld)
 
     def case_worker(item):
         case, directory = item

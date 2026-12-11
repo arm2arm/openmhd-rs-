@@ -1,7 +1,10 @@
 //! Spatial reconstruction and the two reevaluated right-hand sides (S1–S10).
 use super::*;
 use crate::auxiliary3::{SmoothVelocity3, VelocitySample3};
-use mhd_core::{FaceCompletion, Primitive, cross, riemann_with_pressure_blend};
+use mhd_core::{
+    FaceCompletion, FluxMethod, Primitive, RiemannSolver, cross, riemann_with_pressure_blend,
+    riemann_with_solver,
+};
 use moving_mesh::parallel;
 use moving_mesh::three_d::fit::{
     CellAverageFit3, CellAveragePolynomial3, FitOrder3, PointFit3, SampleKey3, StencilSample3,
@@ -811,6 +814,17 @@ impl StageGeometry<'_> {
         mut observe: impl FnMut(RawPotentialRate3, Vec3),
     ) -> Result<Rates> {
         let g = self.epoch.support.geometry();
+        let contact = self.epoch.unmagnetized_hlld_diagnostic;
+        if contact
+            && (model.mean_field != [0.; 3]
+                || dual_energy.is_some()
+                || state.iter().any(|c| c.potential != [0.; 3] || c.phi != 0.)
+                || closed.b.iter().any(|&b| b != [0.; 3]))
+        {
+            return Err(
+                "unmagnetized HLLD diagnostic requires zero field and total-energy closure".into(),
+            );
+        }
         let motion = self.magnetic.rates.cells_and_faces();
         let op = self.magnetic.samples();
         let mesh = op.mesh();
@@ -946,15 +960,27 @@ impl StageGeometry<'_> {
             };
             let wn = motion.face(g.face_ref(j)?)?.normal_speed;
             let face_velocity = axpy(w, wn - dot(w, f.normal), f.normal);
-            let flux = riemann_with_pressure_blend(
-                model.eos,
-                left,
-                right,
-                f.normal,
-                face_velocity,
-                FaceCompletion::SignalWeighted,
-                ratios[l].min(ratios[r]).powi(3),
-            )?;
+            let flux = if contact {
+                riemann_with_solver(
+                    model.eos,
+                    left,
+                    right,
+                    f.normal,
+                    face_velocity,
+                    FaceCompletion::SignalWeighted,
+                    RiemannSolver::Hlld,
+                )
+            } else {
+                riemann_with_pressure_blend(
+                    model.eos,
+                    left,
+                    right,
+                    f.normal,
+                    face_velocity,
+                    FaceCompletion::SignalWeighted,
+                    ratios[l].min(ratios[r]).powi(3),
+                )
+            }?;
             let target = axpy(
                 flux.induction,
                 dot(f.normal, flux.magnetic),
@@ -994,7 +1020,7 @@ impl StageGeometry<'_> {
                     crate::dual_energy::shock_side(gamma, shock_mach, cell(l), cell(r), f.normal);
                 (f.area * mass * face_entropy, side)
             });
-            Ok((entry, target, sample, fallback, dual))
+            Ok((entry, target, sample, fallback, dual, flux.method))
         };
         // Face rows in face order; the maps are built once after the commit.
         let mut face_rows = Vec::with_capacity(mesh.faces().len());
@@ -1002,6 +1028,7 @@ impl StageGeometry<'_> {
         let mut solutions = Vec::with_capacity(mesh.faces().len());
         let mut db = vec![[0.; 3]; n];
         let mut face_reconstruction_fallbacks = 0;
+        let mut unmagnetized_hlld_faces = contact.then(UnmagnetizedHlldFaces3::default);
         let mut dual = entropy.map(|_| DualRates {
             entropy_flux: BTreeMap::new(),
             entropy_averages: BTreeMap::new(),
@@ -1019,7 +1046,19 @@ impl StageGeometry<'_> {
             STAGE_GRAIN,
             solve_face,
             |j, result| -> Result<()> {
-                let (entry, target, sample, fallback, face_dual) = result?;
+                let (entry, target, sample, fallback, face_dual, flux_method) = result?;
+                if let Some(counts) = &mut unmagnetized_hlld_faces {
+                    match flux_method {
+                        FluxMethod::Hlld => counts.hlld += 1,
+                        FluxMethod::HllFallback => counts.hll_fallback += 1,
+                        FluxMethod::Upwind => counts.upwind += 1,
+                        _ => {
+                            return Err(
+                                "unexpected face method in unmagnetized HLLD diagnostic".into()
+                            );
+                        }
+                    }
+                }
                 let f = &mesh.faces()[j];
                 let l = f.left;
                 let r = f.right.expect("periodic operator");
@@ -1217,6 +1256,7 @@ impl StageGeometry<'_> {
             face_rows,
             average_rows: averages_rows,
             face_reconstruction_fallbacks,
+            unmagnetized_hlld_faces,
             dual,
         })
     }

@@ -1,8 +1,14 @@
 //! Periodic, unmagnetized, adaptive 100-cell pre-stellar contraction benchmark.
 use cosmology::{ComovingParticle, EntityId, ParticleId, ParticleMesh, Vec3};
 use galaxy_types::CellId;
-use mhd_core::{Conservative, IdealGas, Primitive, dot};
-use mhd_vector_pot::moving3::{CellState3, Model3, PeriodicMhd3, Result};
+use mhd_core::{
+    Conservative, FaceCompletion, FluxMethod, IdealGas, Primitive, RiemannSolver, dot,
+    riemann_with_solver,
+};
+use mhd_vector_pot::moving3::{
+    CellState3, CoupledMethods3, FaceReconstruction3, Model3, PeriodicMhd3, Result,
+    UnmagnetizedHlldFaces3,
+};
 use moving_mesh::three_d::{Boundary3, CellGeometry3, Domain3, Generator3, Image3};
 use std::{collections::BTreeMap, sync::OnceLock};
 
@@ -112,7 +118,7 @@ fn integrate_cloud(cell: &CellGeometry3) -> f64 {
     total * h.into_iter().product::<f64>()
 }
 
-fn initial_gas() -> Result<PeriodicMhd3> {
+fn initial_gas(contact: bool) -> Result<PeriodicMhd3> {
     let domain = Domain3 {
         anchor: [0.; 3],
         width: [BOX_LENGTH; 3],
@@ -131,7 +137,7 @@ fn initial_gas() -> Result<PeriodicMhd3> {
     let motion = sites.iter().map(|site| (site.id, [0.; 3])).collect();
     let eos = IdealGas::new(GAMMA)?;
     let excess = OnceLock::new();
-    PeriodicMhd3::from_conserved_integrals(
+    PeriodicMhd3::from_conserved_integrals_with_methods(
         domain,
         &sites,
         motion,
@@ -140,6 +146,14 @@ fn initial_gas() -> Result<PeriodicMhd3> {
             mean_field: [0.; 3],
             reference_velocity: [0.; 3],
             field_scale: 1.,
+        },
+        CoupledMethods3 {
+            face: if contact {
+                FaceReconstruction3::LimitedLinearUnmagnetizedHlldDiagnostic
+            } else {
+                FaceReconstruction3::LimitedLinear
+            },
+            ..CoupledMethods3::default()
         },
         |geometry, owner| {
             let cell = geometry.cell(owner)?;
@@ -444,10 +458,48 @@ fn preflight(gas: &mut PeriodicMhd3, field: &[Vec3]) -> Result<()> {
     Ok(())
 }
 
-fn run(name: &str) -> Result<()> {
+fn contact_preflight(gas: &PeriodicMhd3) -> Result<()> {
+    let velocity = [0.1, 0., 0.];
+    let left = Primitive {
+        density: 1.,
+        velocity,
+        pressure: 1.,
+        magnetic: [0.; 3],
+    };
+    let right = Primitive {
+        density: 2.,
+        ..left
+    };
+    let flux = riemann_with_solver(
+        IdealGas::new(GAMMA)?,
+        left,
+        right,
+        [1., 0., 0.],
+        velocity,
+        FaceCompletion::SignalWeighted,
+        RiemannSolver::Hlld,
+    )?;
+    let counts = gas
+        .unmagnetized_hlld_faces()
+        .ok_or("missing diagnostic face methods")?;
+    if flux.method != FluxMethod::Hlld
+        || flux.fluid[0] != 0.
+        || counts.hlld == 0
+        || counts.hlld + counts.hll_fallback + counts.upwind != 3 * COUNT
+    {
+        return Err("unmagnetized HLLD contact or stage selection failed".into());
+    }
+    println!("metric contact_preflight 1");
+    Ok(())
+}
+
+fn run(name: &str, contact: bool) -> Result<()> {
     println!("case {name}");
     registration();
-    let mut gas = initial_gas()?;
+    let mut gas = initial_gas(contact)?;
+    if contact {
+        println!("metric unmagnetized_hlld 1");
+    }
     let mesh = (name != "control")
         .then(|| ParticleMesh::new(PM_SIDE, BOX_LENGTH))
         .transpose()?;
@@ -465,12 +517,16 @@ fn run(name: &str) -> Result<()> {
     snapshot(&gas, 0, 0);
     if name == "preflight" {
         preflight(&mut gas, &field)?;
+        if contact {
+            contact_preflight(&gas)?;
+        }
         budget.print();
         return Ok(());
     }
 
     let stop = FREE_FALL_FRACTION * std::f64::consts::PI / 8.0_f64.sqrt();
     let mut steps = 0;
+    let mut fluxes = UnmagnetizedHlldFaces3::default();
     for frame in 1..SNAPSHOTS {
         let target = stop * frame as f64 / (SNAPSHOTS - 1) as f64;
         while gas.time() < target {
@@ -497,6 +553,11 @@ fn run(name: &str) -> Result<()> {
                     budget.kick(&mut gas, &field, dt / 2.)?;
                 }
                 let (report, predictor) = gas.step_with_predictor(dt)?;
+                for counts in report.unmagnetized_hlld_faces.into_iter().flatten() {
+                    fluxes.hlld += counts.hlld;
+                    fluxes.hll_fallback += counts.hll_fallback;
+                    fluxes.upwind += counts.upwind;
+                }
                 budget.observe(
                     &predictor.cells,
                     &predictor.field,
@@ -525,17 +586,24 @@ fn run(name: &str) -> Result<()> {
         snapshot(&gas, frame, steps);
     }
     budget.print();
+    if contact {
+        println!("metric faces_hlld {}", fluxes.hlld);
+        println!("metric faces_hll_fallback {}", fluxes.hll_fallback);
+        println!("metric faces_upwind {}", fluxes.upwind);
+    }
     Ok(())
 }
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.as_slice() {
-        [name] if matches!(name.as_str(), "preflight" | "gravity" | "control") => run(name),
+        [name] if matches!(name.as_str(), "preflight" | "gravity" | "control") => run(name, false),
+        [flag, name] if flag == "--unmagnetized-hlld"
+            && matches!(name.as_str(), "preflight" | "gravity" | "control") => run(name, true),
         [name] if name == "--registration" => {
             registration();
             Ok(())
         }
-        _ => Err("usage: gas-blob-moving-100 {preflight|gravity|control|--registration}".into()),
+        _ => Err("usage: gas-blob-moving-100 [--unmagnetized-hlld] {preflight|gravity|control|--registration}".into()),
     }
 }
