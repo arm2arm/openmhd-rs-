@@ -1,0 +1,30 @@
+{
+  "source_revision": "ed9ba824281be11f068405fc7640e0abe211fe6a",
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--all-targets",
+        "--all-features",
+        "--locked"
+      ],
+      "output": "workspace-clippy.log",
+      "returncode": 0,
+      "elapsed_seconds": 214.14620836498216,
+      "sha256": "755475c1adba8c6db454f117433400c0c2158a24ca1fef6dea6f17ea01110ebc"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked"
+      ],
+      "output": "workspace-tests.log",
+      "returncode": 0,
+      "elapsed_seconds": 2859.854903603904,
+      "sha256": "84236699db284516b4ac3ad7bd00aa1c081176a13b8c750881ced1cdbc0f5192"
+    }
+  ]
+}
