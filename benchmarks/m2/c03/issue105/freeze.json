@@ -21,7 +21,8 @@
       1546,
       1557,
       1558
-    ]
+    ],
+    "endpoint_checkpoint_sha256": "9b5173704c3cce6a5db2620751e860ed2ba6d13da95a577a8cca19de1cdae2d5"
   },
   "reference_tables": {
     "half_cfl": {
@@ -164,7 +165,8 @@
     3840,
     4608,
     5376,
-    6144
+    6144,
+    6145
   ],
   "conditional_gate": {
     "raw_donor": "At both archived states, the low-dissipation donor must reduce RMS B-rate mismatch to the identical finite-volume target by at least 25% after the same screened correction, and raw baseline RMS mismatch must exceed twice the post-correction RMS mismatch. Use the existing LowDissipationPoint transport only, pin exact selector in a new commit before submission.",

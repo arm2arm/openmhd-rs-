@@ -1,0 +1,160 @@
+diff --git a/crates/mhd-vector-pot/examples/m2c-c03-initial.rs b/crates/mhd-vector-pot/examples/m2c-c03-initial.rs
+index e1b6ce8..a695123 100644
+--- a/crates/mhd-vector-pot/examples/m2c-c03-initial.rs
++++ b/crates/mhd-vector-pot/examples/m2c-c03-initial.rs
+@@ -577,6 +577,11 @@ impl EvolutionCase<'_> {
+         if self.profile == Profile::ProjectedInitial {
+             key.bytes(self.targets.map_or(&[][..], |t| &t.digest[..]));
+         }
++        if let Ok(variant) = std::env::var("OPENMHD_ISSUE105_VARIANT") {
++            if !matches!(variant.as_str(), "" | "baseline") {
++                key.string(&variant);
++            }
++        }
+         mhd_io::digest(&[&key.finish()])
+     }
+ 
+@@ -774,6 +779,17 @@ fn evolve(
+     } = case;
+     let fixture = Fixture::select(name, profile)?;
+     let prescribed = Motion::select(motion, profile)?;
++    if std::env::var("OPENMHD_ISSUE105_VARIANT")
++        .is_ok_and(|variant| !matches!(variant.as_str(), "" | "baseline"))
++        && (profile != Profile::ProjectedInitial
++            || fixture != Fixture::Vortex
++            || motion != "fixed"
++            || end != 1.
++            || cap_count != 6144
++            || targets.is_some())
++    {
++        return Err("issue 105 variants require the original fixed projected vortex clock".into());
++    }
+     if !end.is_finite() || end <= 0. || end > fixture.end_time() || cap_count == 0 {
+         return Err(
+             "expected positive end time within the fixture duration and nonzero cap count".into(),
+diff --git a/crates/mhd-vector-pot/src/moving3/stage.rs b/crates/mhd-vector-pot/src/moving3/stage.rs
+index b236690..67fe8f2 100644
+--- a/crates/mhd-vector-pot/src/moving3/stage.rs
++++ b/crates/mhd-vector-pot/src/moving3/stage.rs
+@@ -577,6 +577,60 @@ impl RawPotentialRate3 {
+     }
+ }
+ 
++fn van_leer_half(backward: f64, forward: f64) -> f64 {
++    if (backward > 0. && forward > 0.) || (backward < 0. && forward < 0.) {
++        backward * forward / (backward + forward)
++    } else {
++        0.
++    }
++}
++
++/// One gas slope per owner and coordinate direction on the periodic cubic mesh.
++fn directional_gas_slopes(
++    mesh: &OperatorMesh3,
++    fits: &[CellFits],
++    q: &[[f64; 8]],
++) -> Result<Vec<[[f64; 5]; 3]>> {
++    parallel::map(q.len(), |i| -> Result<_> {
++        let mut neighbors = [[None; 2]; 3];
++        let width = mesh.cells()[i].volume.cbrt();
++        for &(j, forward) in &fits[i].samples {
++            let normal = mesh.faces()[j].normal;
++            let axis = normal
++                .iter()
++                .position(|v| v.abs() == 1.)
++                .ok_or("PLM needs axial faces")?;
++            let (peer, offset, _) = side(mesh, i, j, forward);
++            let direction = usize::from(offset[axis] > 0.);
++            if normal
++                .iter()
++                .enumerate()
++                .any(|(k, v)| k != axis && *v != 0.)
++                || (offset[axis].abs() - 0.5 * width).abs() > 1e-14
++                || offset
++                    .iter()
++                    .enumerate()
++                    .any(|(k, v)| k != axis && v.abs() > 1e-14)
++                || neighbors[axis][direction].replace(peer).is_some()
++            {
++                return Err("PLM requires six centered faces of a Cartesian cube".into());
++            }
++        }
++        let mut slopes = [[0.; 5]; 3];
++        for (slope, peers) in slopes.iter_mut().zip(neighbors) {
++            let [Some(lo), Some(hi)] = peers else {
++                return Err("PLM axis lacks a periodic neighbor".into());
++            };
++            for k in 0..5 {
++                slope[k] = van_leer_half(q[i][k] - q[lo][k], q[hi][k] - q[i][k]);
++            }
++        }
++        Ok(slopes)
++    })
++    .into_iter()
++    .collect()
++}
++
+ fn pack(q: Primitive) -> [f64; 8] {
+     let [x, y, z] = q.velocity;
+     let [bx, by, bz] = q.magnetic;
+@@ -882,6 +936,14 @@ impl StageGeometry<'_> {
+         }
+         static AUDIT: OnceLock<bool> = OnceLock::new();
+         let audit = *AUDIT.get_or_init(|| std::env::var_os("OPENMHD_ISSUE105_AUDIT").is_some());
++        static VARIANT: OnceLock<String> = OnceLock::new();
++        let variant =
++            VARIANT.get_or_init(|| std::env::var("OPENMHD_ISSUE105_VARIANT").unwrap_or_default());
++        let gas_slopes = match variant.as_str() {
++            "" | "baseline" | "weight-one" => None,
++            "gas-van-leer" => Some(directional_gas_slopes(mesh, &self.epoch.fits, &q)?),
++            _ => return Err("unknown issue 105 solver variant".into()),
++        };
+         let mut vortex_face_audit = audit.then(|| VortexFaceAudit3 {
+             weight_min: 1.,
+             ..VortexFaceAudit3::default()
+@@ -896,7 +958,7 @@ impl StageGeometry<'_> {
+                 }
+                 primitive(std::array::from_fn(|k| q[i][k] + dot(q_lim[i][k], d)))
+             };
+-            let (left, right, fallback) = if let Some(traces) = &face_traces {
++            let (mut left, mut right, fallback) = if let Some(traces) = &face_traces {
+                 let [left, right] = traces.pair([l, r], [dl, dr], g.faces()[j].covariance)?;
+                 let recover = |[rho, x, y, z, energy, bx, by, bz]: [f64; 8]| {
+                     model.eos.recover([rho, x, y, z, energy], [bx, by, bz])
+@@ -908,6 +970,23 @@ impl StageGeometry<'_> {
+             } else {
+                 (linear(l, dl), linear(r, dr), 0)
+             };
++            if let Some(slopes) = gas_slopes.as_ref().filter(|_| fallback == 0) {
++                let axis = f
++                    .normal
++                    .iter()
++                    .position(|v| v.abs() == 1.)
++                    .ok_or("PLM needs axial faces")?;
++                let trace = |i: usize, offset: Vec3, magnetic: Vec3| {
++                    let mut values = q[i];
++                    for (value, slope) in values[..5].iter_mut().zip(slopes[i][axis]) {
++                        *value += offset[axis].signum() * slope;
++                    }
++                    values[5..].copy_from_slice(&magnetic);
++                    primitive(values)
++                };
++                left = trace(l, dl, left.magnetic);
++                right = trace(r, dr, right.magnetic);
++            }
+             let w = axpy(
+                 [0.; 3],
+                 0.5,
+@@ -919,7 +998,11 @@ impl StageGeometry<'_> {
+             };
+             let wn = motion.face(g.face_ref(j)?)?.normal_speed;
+             let face_velocity = axpy(w, wn - dot(w, f.normal), f.normal);
+-            let weight = ratios[l].min(ratios[r]).powi(3);
++            let weight = if variant == "weight-one" {
++                1.
++            } else {
++                ratios[l].min(ratios[r]).powi(3)
++            };
+             let flux = riemann_with_pressure_blend(
+                 model.eos,
+                 left,
