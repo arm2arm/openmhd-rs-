@@ -1,0 +1,23 @@
+{
+  "schema": "openmhd-issue105-pr97-performance-parity-v1",
+  "original_source": "dea3a7c4c3fc00e6823184422c6573a63faa9703",
+  "upstream_performance_change": "529d5e36d41bbf721b8956a190d0655effc6d41c",
+  "original_binary_sha256": "640a690b10dcb2ff26b2ae93d1a1f1558d6e2d6e794be3d2e9b6cdc620563b66",
+  "original_issue105_freeze_sha256": "1fc3c85886a4e442374ac058f87b6fbf2f69649a99e93eec9a2fdd5d9251b1e5",
+  "original_running_jobs": [1655, 1656],
+  "rustc": "1.85.1 (4eb161250 2025-03-15)",
+  "variants": ["baseline", "weight-one", "gas-van-leer"],
+  "evolved_archive": {
+    "row": "vortex-n64-fixed",
+    "source_job": 1557,
+    "checkpoint": "seg-001.ckpt",
+    "checkpoint_sha256": "a5924aa987881b6c6b6ed9c957f27b8a85a8d7ca7724e8d4c27962723f004d02",
+    "accepted_step": 4098
+  },
+  "fresh_prefix_steps": 6,
+  "evolved_replay_steps": 8,
+  "threading": "One 16-CPU allocation per node, one Rayon team and no nested math threads. Compare fresh candidate prefix with preserved 32-thread native records and checkpoints, and time paired 16-thread controls and candidates in the same allocation.",
+  "required_identity": "All accepted step numbers, clock words, stage records, face and magnetic ledgers other than wall timing, and complete scientific checkpoint payloads, including rebuild witness. Compare only physical data from the same variant and same initial or evolved state. Header thread and build identities and external receipt hashes are provenance. Diagnostic replay emits full exact-bit terminal gas, potential, cleaning, primitive and magnetic field words. Optional owner-order native exchange audit is read-only.",
+  "cache_rule": "Reuse Euler and Heun sweep objects only on the same Arc geometry epoch, no rebuilt epoch this step, and an identical dt bit pattern. Rebuild otherwise. Canonical faces and original signed per-owner Neumaier accumulation remain in ascending FaceKey3 order.",
+  "limits": "No change to the original 13 criteria, fixtures, clocks, evolved equations or source restart compatibility. Isolated short validation only."
+}
