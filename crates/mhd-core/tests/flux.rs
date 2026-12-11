@@ -75,6 +75,7 @@ fn q() -> Primitive {
         magnetic: [0.8, 0.4, -0.2],
     }
 }
+#[track_caller]
 fn close(a: f64, b: f64) {
     assert!(
         (a - b).abs() < 1e-11 * (1.0 + a.abs() + b.abs()),
@@ -356,14 +357,15 @@ fn rotations_and_magnetic_reversal_preserve_flux_symmetry() {
     r.magnetic = [-0.2, 0.5, 0.7];
     let w = [0.1, -0.2, 0.0];
     let rotate = |v: Vec3| [v[2], v[0], v[1]]; // Proper cyclic rotation.
-    let rotate_q = |mut q: Primitive| {
-        q.velocity = rotate(q.velocity);
-        q.magnetic = rotate(q.magnetic);
-        q
+    // Build both transforms independently from the original laboratory state.
+    let rotate_q = |q: Primitive| Primitive {
+        velocity: rotate(q.velocity),
+        magnetic: rotate(q.magnetic),
+        ..q
     };
-    let negate_b = |mut q: Primitive| {
-        q.magnetic = q.magnetic.map(|v| -v);
-        q
+    let negate_b = |q: Primitive| Primitive {
+        magnetic: q.magnetic.map(|v| -v),
+        ..q
     };
     // Exercise both choices of tangent basis, including a nearly z-normal face.
     for n in [[0.6, 0.8, 0.0], [0.0, 0.0, 1.0]] {
@@ -377,6 +379,8 @@ fn rotations_and_magnetic_reversal_preserve_flux_symmetry() {
             close(rotated.induction[k], rotate(f.induction)[k]);
             close(rotated.electromotive[k], rotate(f.electromotive)[k]);
         }
+        assert_eq!(l.velocity, q().velocity);
+        assert_eq!(r.velocity, [-0.2, 0.5, -0.4]);
         let reversed = riemann(eos, negate_b(l), negate_b(r), n, w).unwrap();
         for k in 0..5 {
             close(reversed.fluid[k], f.fluid[k]);
