@@ -1162,6 +1162,15 @@ fn main() -> Result<()> {
         }
         _ => (None, args),
     };
+    if local
+        && !args
+            .first()
+            .is_some_and(|command| matches!(command.as_str(), "evolve" | "segment" | "resume"))
+    {
+        return Err(
+            "--mhd-local-steps-v1 supports evolve, segment and resume on fixed or rigid-rest meshes. Remeshing, refinement and MPI time bins are unsupported".into(),
+        );
+    }
     if let [command, name, side, threads, motion] = args {
         if command != "initial"
             || profile != Profile::ProjectedInitial
