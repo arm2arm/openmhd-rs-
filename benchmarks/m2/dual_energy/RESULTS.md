@@ -1,7 +1,8 @@
 # Dual-energy validation
 
 The Mac controls passed all 22 frozen Brio–Wu comparisons and 29 switch-off
-checks. Both 64³ C03 replacements have completed their first steps. Endpoint verdicts are pending.
+checks. Both 64³ replacements reached time 1 with positive pressure. Both
+missed the raw budget, field and spectrum limits. [Endpoint verdicts](#accelerated-64³-vortex-results)
 [Preregistered criteria](freeze_v1.json)
 
 ## Brio–Wu

@@ -1,15 +1,24 @@
 # OpenMHD-RS implementation roadmap
 
-**All time ranges are tentative, not commitments.** Milestones are gated by scientific tests, not only feature completion.
+Time ranges below are historical estimates. Scientific tests determine acceptance.
+See the [paper-to-code review and implementation order](SOLVER_REVIEW.md).
 
-**Owner goal, 2026-11-22:** a 3D moving-mesh galaxy merger with collisionless
-dark matter/stars, self-gravitating gas and a published multiphase ISM/star
-formation model. [The staged goal](GALAXY_MERGER_PLAN.md) extends this roadmap
-with gravity/particle, ISM and equilibrium-galaxy gates. M1, M2a static geometry and M2b static spatial operators have scoped acceptance.
-**On 9 December 2026 the owner closed M2 as executed but not passed.** C03 failed against its frozen limits, so the M2 physical gate is not accepted. Nothing was loosened, reinterpreted or rerun, and everything that passed stays as recorded. The next step is pressure robustness in kinetic-dominated cells, before the M4 per-cell time steps. [M2 close record](../tests/reference/m2_close/not-passed-20261209/m2-close.json) · [C03 results](../benchmarks/m2/c03/RESULTS.md)
+**Current priority, 11 December 2026.** Resolve the 3D shock and transport
+errors. M1, M2a and M2b have scoped acceptance. On 9 December the owner
+closed M2 as executed with six failed physical gates. Keep those decisions
+and all thresholds intact. The optional entropy closure restored vortex
+positivity while adding energy. The [full HLLD weight control](../benchmarks/m2/c03/HLLD_CONTROL.md)
+isolates a leading cause of accuracy loss. Sphere advection needs its own
+transport comparison. [M2 close record](../tests/reference/m2_close/not-passed-20261209/m2-close.json) · [C03 results](../benchmarks/m2/c03/RESULTS.md)
+
+**Owner goal, 22 November 2026.** A 3D moving-mesh galaxy merger with collisionless
+dark matter and stars, self-gravitating gas and a published multiphase ISM and star
+formation model. [The staged goal](GALAXY_MERGER_PLAN.md) adds gravity, ISM and
+equilibrium-galaxy checks to the solver milestones.
+
 On 8 December 2026 the owner closed M2c with a scoped qualification. The registered periodic M02 motion prerequisite passed six smooth shear trajectories and all 54 transient-face paths. The opt-in F01 kinematic transport holds its scoped qualification. The named F02 characteristic profile passed all 144 compact-field crossings and 48 refinement comparisons. C01 validates the coupled uniform magnetized state through smooth motion and topology change. [F02 qualification](../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-qualification.json) · [M02 results](../benchmarks/m2/motion/README.md)
 C02 holds the scoped qualification `openmhd-c02-regular-fixed-rigid-projected-initial-v1`. All four regular fixed and rigid wave families passed with `compact-cell-averages-projected-initial-v1` on one executable. B01 is scoped to its 16 fixed and rigid wave pairs. The strict C02 gate stays open: the four deforming families have no ladders, and the jittered rigid travelling family was projected above 2% at $64^3$. The jittered C02 families, the deforming B01 windows and other B01 fixtures and the stage packets are carried forward; C03 ran on 8–9 December and failed (see below). No threshold changed. [Gate-by-gate status and stopped chains, 8 December 2026](galaxy/M2C_GATE_STATUS.md) · [Scoped close record](../tests/reference/m2c_oblique_wave/m2c-scoped-close-20261208/scoped-close.json)
-The smooth translating and laboratory-stationary helices passed their 8³–32³ spatial ladders. Their finest relative L1 magnetic-field errors were 0.216% and 0.522%, respectively. One-box field transport, coupled evolution across face connectivity changes, and the 3D blast and vortex benchmarks remain open.
+The smooth translating and laboratory-stationary helices passed their 8³–32³ spatial ladders. Their finest relative L1 magnetic-field errors were 0.216% and 0.522%, respectively. The nonuniform coupled topology-change checks and the failed C03 gates still need qualification.
 Collisionless gravity has its own validation sequence.
 
 **Owner goal, 2026-11-29.** Follow galaxy formation within cosmological large-scale structure (LSS), from high-redshift initial conditions in an expanding universe. Work starts with a periodic dark-matter-only box. [Cosmology milestones](#cosmological-large-scale-structure-and-galaxy-formation)
@@ -100,9 +109,10 @@ Carried forward as open work:
 - the deforming B01 windows and other B01 fixtures;
 - the stage packets.
 
-The follow-up the owner chose is pressure robustness in kinetic-dominated
-cells, either a positivity-preserving limiter or a dual-energy/entropy update
-(to be chosen later). It comes before the M4 per-cell time steps.
+The owner prioritized pressure robustness in kinetic-dominated cells.
+[Dual-energy measurements](../benchmarks/m2/dual_energy/RESULTS.md#accelerated-64³-vortex-results)
+now cover both vortex endpoints. The raw budget and CT128 accuracy limits
+still fail. Separate the pressure closure, face solver and timestep comparisons.
 [Close record](../tests/reference/m2_close/not-passed-20261209/m2-close.json) ·
 [C03 results](../benchmarks/m2/c03/RESULTS.md) ·
 [Gate status](galaxy/M2C_GATE_STATUS.md#m2-close-owner-decision-9-december-2026)
@@ -200,6 +210,7 @@ The regression builds also passed 510 ordinary Rust tests, 9 scientific-example 
 The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads on one REANA node. All 126 fixed-input comparisons and three larger serial/parallel pairs reproduced their scientific outputs. A separate 48-case comparison measured the same direct-gravity force kernel with MPI/OpenMP and MPI/Rayon. [Measurements and replay](M3_SINGLE_NODE_EXTENSION.md).
 
 - [x] Partition persistent cell IDs in weighted Morton order and rebalance 3D geometry using clipping work from the preceding epoch.
+- [x] Add opt-in weighted Peano–Hilbert rank ownership for the supported mesh, field, planar and gravity kernels. [Comparison](M3_CURVE_COMPARISON.md)
 - [x] Exchange full geometry and state halos at global stages, including vector potential, cleaning scalar and mesh velocity.
 - [x] Compute each shared-face flux on one owner and apply equal-and-opposite updates in a stable order.
 - [x] Run face, cell and pair kernels with one Rayon team per rank and MPI calls on the initializing thread.
@@ -209,7 +220,8 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - [x] Run indexed periodic clipping with MPI rank ownership. Nine one-node layout comparisons matched their serial files byte for byte, including periodic wrapping and empty ranks. [Indexed geometry and timings](PARALLEL_HPC.md#indexed-periodic-tessellation).
 - [ ] Distribute the geometry catalogue and the remaining globally gathered stages, and measure inter-node performance on Slurm.
   The local periodic tessellator uses Rayon for owner clipping and cell closure. The combined changes reduced time for the first tessellation from 806.25 to 301.48 seconds in a matched eight-thread C02 trial on a $32^3$ jittered rigid mesh. Reusing the exact plane minors reduced the same measured phase from 191.85 to 185.11 seconds in a separate matched allocation. On $16^3$, the optimized executable took 61.95 seconds at one thread and 11.51 seconds at eight threads, with identical scientific stage records and checkpoint digests. [Certified periodic search](../benchmarks/m2/alfven/README.md#tighter-certified-periodic-search) · [Exact plane intersections and thread scaling](../benchmarks/m2/alfven/README.md#reusing-exact-plane-minors).
-- [ ] Exchange local-timestep metadata when the M4 hierarchical stepping algorithm is available.
+- [x] Forecast time-bin workload from cell caps and canonical faces for one 3D field epoch.
+- [ ] Advance a coupled 3D step across ranks. Exchange passive states, rates, timestep metadata and pending registers when stepping asynchronously. Verify ownership migration and restart between rank layouts.
 
 **Gate for this stage.** On the registered layouts, final states, checkpoints and conserved quantities reproduce the serial calculation. The coupled 3D moving-MHD physical gates remain in M2.
 
@@ -217,10 +229,8 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 
 - [ ] Adaptive cell insertion/removal and conservative remapping.
 - [ ] A transfer and mean-field consistency during topology changes.
-- [ ] Hierarchical local timesteps and deferred flux accounting ([issue #14](https://github.com/arm2arm/openmhd-rs-/issues/14)). The MHD per-cell time steps have a prerequisite, set by the owner on 9 December 2026: pressure robustness in kinetic-dominated cells comes first, either a positivity-preserving limiter or a dual-energy/entropy update (to be chosen). The reason is the C03 rigid vortex, which lost positivity through numerical internal-energy loss in such a cell. The gravity time bins (C1 branch) do not depend on it and may proceed. [M2 close record](../tests/reference/m2_close/not-passed-20261209/m2-close.json)
-- [ ] Optional self-gravity only after core MHD validation.
-  The [fixed periodic gas-blob prototype](../benchmarks/gravity/gas-blob/README.md)
-  registers the first unmagnetized gas-coupling check.
+- [ ] Hierarchical local timesteps and deferred flux accounting ([#14](https://github.com/arm2arm/openmhd-rs-/issues/14)). [Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100) has fixed-metric dyadic steps. Retain the original cap-ladder failures under [#104](https://github.com/arm2arm/openmhd-rs-/issues/104) and the separate passing clock-halving runs. Require sustained mixed clocks, moving metrics and restart coverage. The shared and local pressure-blended vortices both miss the independent reference under [#105](https://github.com/arm2arm/openmhd-rs-/issues/105).
+- [ ] Qualify self-gravity for combined gas and particles, including work and potential energy. The [fixed periodic prototype](../benchmarks/gravity/gas-blob/README.md) and [magnetized pair](../benchmarks/gravity/gas-blob/MAGNETIC.md) cover a limited source check. Collapse remains gated on core MHD.
 - [ ] MRI and magnetic collapse cases with necessary boundary physics.
 
 **Gate:** adaptive and global-step comparisons show controlled error and budget consistency.
@@ -268,7 +278,7 @@ Dependencies and blockers:
 
 - M1's acceptance covers periodic, single-process, fixed or rigid 2.5D meshes. A mesh that follows the shear flow deforms continuously, which is outside that scope. M6a needs a deforming-mesh qualification for shear flow, or a declared mesh-motion choice with its own gates.
 - With AREPO's default scheme, Zier & Springel (2022) found grid noise once strong shear left the mesh unstructured. Higher-order integration of the face fluxes corrected it. [arXiv:2205.07916](https://arxiv.org/abs/2205.07916)
-- Gravitoturbulence is shock-dominated and cooled, so pressure robustness applies here too. Open draft PR #94 adds an opt-in dual-energy entropy closure to the 2.5D and 3D drivers.
+- Gravitoturbulence is shock-dominated and cooled, so pressure robustness applies here too. The opt-in dual-energy closure is available in the 2.5D and 3D drivers. Its energy adjustment needs a separate ledger.
 - The paper's runs use $2048^2$ cells (51 per initial scale height) in a box 40 scale heights wide. Runs of that size need the parallel 2.5D path from M3.
 
 Validation outline. Its gates are frozen before runs:
@@ -299,7 +309,7 @@ Paper I describes paper II as hydrodynamical, so the first M6b target needs no m
 
 Dependencies and blockers:
 
-- Accepted 3D moving-mesh MHD. On 9 December 2026 M2 was closed as executed but not passed. Its pressure-robustness follow-up, an opt-in dual-energy entropy closure, is in open draft PR #94. A C03 rerun under a new freeze is carried forward. The deforming C02 families are open, and a shearing box deforms its mesh.
+- Accepted 3D moving-mesh MHD. On 9 December 2026 M2 was closed as executed but not passed. The opt-in dual-energy closure restored positive vortex pressure, with a measured energy adjustment. A C03 rerun under a new freeze is carried forward. The deforming C02 families are open, and a shearing box deforms its mesh.
 - M6a, for the shear-periodic boundary, self-gravity coupling and cooling.
 - The open inter-node item in M3. Riols et al. (2017) found results independent of box size only for horizontal sizes above about 40 scale heights.
 - Paper I's analytic model also has turbulent dust diffusion and a stopping time that varies with gas density. Paper II will settle which of these the simulations need.
@@ -319,12 +329,14 @@ The [cosmological galaxy-formation slides (PowerPoint)](slides/cosmological-gala
 
 The companion [code internals slides (PowerPoint)](slides/code-internals.pptx) trace the Rust solvers for gas, magnetic fields and collisionless particles. Benchmark figures illustrate the code paths for mesh motion, field reconstruction, timestepping and MPI exchange. Embedded movies and stills show the 2D Orszag–Tang mesh replay and a prescribed 3D Voronoi deformation.
 
-The existing collisionless merger starts from two assembled galaxies in isolated, non-expanding coordinates. The cosmological target starts from small density fluctuations and follows the growth of haloes and galaxies. All three stages below are planned. [Isolated merger setup](galaxy/NBODY_MERGER_100.md#initial-conditions-and-evolution)
+The existing collisionless merger starts from two assembled galaxies in isolated, non-expanding coordinates. The cosmological target starts from small density fluctuations and follows the growth of haloes and galaxies. C1 is in progress. The two later stages depend on its validation. [Isolated merger setup](galaxy/NBODY_MERGER_100.md#initial-conditions-and-evolution)
 
 ### C1 — Periodic dark-matter cosmology
 
 The [periodic collisionless reference](C1_PERIODIC_DARK_MATTER.md) supplies
-the comoving particle-mesh and Gaussian-split gravity foundation.
+the comoving particle-mesh and Gaussian-split gravity foundation, including
+block steps. The matched GADGET-4 power checks passed 0/12 bands at 32³ and
+6/12 at 64³. Both campaigns remain failed under [#66](https://github.com/arm2arm/openmhd-rs-/issues/66).
 
 - [ ] Evolve a small dark-matter-only box in an expanding ΛCDM universe. Specify the expansion history, scale-factor integration and comoving units. Read the same high-redshift particle initial conditions as a pinned GADGET-4 run, with explicit mass, position and velocity conventions.
 - [ ] Compute periodic gravitational forces from the density contrast. Check the uniform-density force, the force and linear growth of a single density mode, and convergence with timestep and force resolution.

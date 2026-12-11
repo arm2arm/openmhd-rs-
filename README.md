@@ -6,9 +6,16 @@ An independent implementation of the ideal-MHD method described by
 [Springel, Mayer & Pakmor (2026)](https://arxiv.org/abs/2609.35989),
 with conservative gas dynamics and a magnetic field reconstructed from a
 cell-centred vector potential. The project uses Rust 2024 and `f64`, with
-MPI spatial ownership and Rayon thread teams for the mesh, magnetic operators,
-conservative evolution and direct gravity. [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
-It is independently written, rather than an AREPO fork.
+Rayon thread teams and MPI spatial ownership for geometry, 3D field
+operators, 2.5D evolution and direct gravity. Coupled 3D MHD still runs
+in one process. [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
+
+**Current scientific status.** The periodic fixed/rigid 2.5D reference and
+selected 3D geometry, operator and wave tests passed within their registered
+scope. M2 closed on 9 December with six failed 3D physical checks.
+[Paper-to-code review and next steps](docs/SOLVER_REVIEW.md) ·
+[C03 results](benchmarks/m2/c03/RESULTS.md). This is an independent solver,
+developed without AREPO source.
 
 [Illustrated overview](docs/OVERVIEW.md) · [Results](#results-at-a-glance) · [The formalism](#the-formalism) ·
 [Code and execution](#code-and-execution) · [Roadmap](docs/ROADMAP.md) ·
@@ -214,13 +221,24 @@ option is a separate choice. [Full configuration and campaign plan](docs/M1_FULL
 | Component | Code | Guide |
 | --- | --- | --- |
 | States, EOS and face fluxes | [`mhd-core`](crates/mhd-core) | [Conservative flux validation](docs/CORE_FLUX_VALIDATION.md) |
-| Vector potential and 2.5D evolution | [`mhd-vector-pot`](crates/mhd-vector-pot) | [Method and discrete operators](docs/VECTOR_POTENTIAL_REFERENCE.md) |
+| Vector potential, 2.5D and coupled 3D evolution | [`mhd-vector-pot`](crates/mhd-vector-pot) | [Method and discrete operators](docs/VECTOR_POTENTIAL_REFERENCE.md) |
 | Voronoi geometry and reconstruction | [`moving-mesh`](crates/moving-mesh) | [Static 3D implementation](docs/galaxy/M2A_IMPLEMENTATION.md) · [Predictive Lloyd mesh motion](docs/galaxy/LLOYD_REGULARISATION.md) |
 | Persistent entity identity | [`galaxy-types`](crates/galaxy-types) | [Identity implementation](docs/galaxy/IDENTITY_IMPLEMENTATION.md) |
 | Direct gravity and collisionless KDK | [`gravity`](crates/gravity) | [Gravity implementation](docs/galaxy/G1_IMPLEMENTATION.md) · [Force–energy gradient results](docs/galaxy/G1_FORCE_GRADIENT.md#measured-reana-results) |
+| Periodic particle-mesh gravity and time bins | [`cosmology`](crates/cosmology) | [Cosmology results](docs/C1_PERIODIC_DARK_MATTER.md) · [Fixed magnetized gas](benchmarks/gravity/gas-blob/MAGNETIC.md) |
+| MPI ownership and Rayon kernels | [`mhd-parallel`](crates/mhd-parallel), [`openmhd-mpi`](apps/openmhd-mpi) | [Morton and Peano–Hilbert comparison](docs/M3_CURVE_COMPARISON.md) |
 | Checkpoints and command-line drivers | [`mhd-io`](crates/mhd-io), [`openmhd`](apps/openmhd) | [Restart contract](docs/CHECKPOINT_RESTART.md) |
 
 ## What comes next
+
+The next physical comparison isolates pressure blending in the blast and vortex.
+The [full HLLD weight control](benchmarks/m2/c03/HLLD_CONTROL.md) keeps the
+existing fallback. The sphere transport order needs a separate investigation.
+[Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100) explores individual
+MHD timesteps on fixed metrics. Full moving 3D evolution across MPI ranks,
+adaptation and magnetic collapse remain open. [Implementation order](docs/SOLVER_REVIEW.md#implementation-order-and-exit-conditions)
+
+### Evidence behind the current scope
 
 The [galaxy-merger plan](docs/GALAXY_MERGER_PLAN.md) separates static geometry,
 moving geometry, gravity, gas/MHD, equilibrium components and published
@@ -256,9 +274,9 @@ The regular fixed waves passed the same refinement with the same executable,
 at 0.169% (standing) and 0.991% (travelling) on $64^3$. On 8 December 2026
 the owner closed M2c with a scoped qualification covering these four regular
 fixed and rigid families. B01 is scoped to its fixed and rigid wave pairs.
-The jittered and deforming families, the remaining B01 fixtures, the 3D blast
-and vortex benchmarks and the stage packets are carried forward as open
-work. [Gate status and scoped close](docs/galaxy/M2C_GATE_STATUS.md)
+The jittered and deforming families, the remaining B01 fixtures and the
+stage packets remain open. The subsequent C03 blast and vortex results
+are recorded in the [M2 decision](tests/reference/m2_close/not-passed-20261209/m2-close.json). [Gate status and scoped close](docs/galaxy/M2C_GATE_STATUS.md)
 
 Deforming 3D MHD, cross-node MPI scaling, mesh adaptation, local timesteps,
 general Galilean invariance and the full-duration magnetized merger retain separate

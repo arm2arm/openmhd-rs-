@@ -60,8 +60,9 @@ git show bce7329c:benchmarks/m2/c03/issue105/pr97/verified-endpoints/README.md
 The SHA-256 of the companion `summary.json` is
 `0842b300c071e5b4b87020a30438629efe325a5cda15ebbe2d8779d433d9d85c`.
 Preserve that series and review the patches before adoption. Keep the M1 profile
-and defaults intact. The next controlled comparison should carry full HLLD weight
-into a named, restart-identified 3D profile. First match the fixed control's
+and defaults intact. The new [full-weight integration check](../benchmarks/m2/c03/HLLD_CONTROL.md)
+gives the compact face method distinct output and checkpoint identities.
+Before carrying this result to larger cases, match the 64³ control's
 initial jumps, branch counts and short prefix. Then check rigid-rest positivity
 through the old failure, both blast frames, shock tubes and boosts before
 expensive refinement. Report the raw energy ledger even when entropy is enabled.
@@ -148,7 +149,9 @@ remove the draft's full-stage work or migrate partially synchronized state.
 
 Preserve two further unmerged local experiments. At `cef1e942`,
 `benchmarks/gravity/gas-blob-moving-100/ONE_TFF.md` records 32/32 checks
-for an unmagnetized product-mesh cloud pair over one free-fall time. At
+for an unmagnetized product-mesh cloud pair over one free-fall time.
+Its limited-linear HLLD diagnostic rejects magnetized states. Reuse its
+branch-count instrumentation when comparing the compact vortex method. At
 `b889ecf5`, `benchmarks/gravity/gas-blob-evrard/SIX_HOUR_RESULT.md` records
 the unstructured pilot through time 0.2. The projected cost stopped escalation
 to time 3. Neither covers a magnetized deforming collapse. The MHD paper

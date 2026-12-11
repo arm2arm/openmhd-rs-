@@ -2,6 +2,21 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Solver review, 11 December 2026 UTC
+
+Start with the [solver review](SOLVER_REVIEW.md) and [roadmap](ROADMAP.md).
+The [M2 close](../tests/reference/m2_close/not-passed-20261209/m2-close.json)
+supersedes the December 8 chronology below. The failed C03 decision still
+stands. Keep the 2.5D accepted profile and the 3D pressure blend unchanged
+by default. The separate [full HLLD weight profile](../benchmarks/m2/c03/HLLD_CONTROL.md)
+needs a new physical campaign before adoption. Preserve the local #105 controls
+and the draft [#100](https://github.com/arm2arm/openmhd-rs-/pull/100) work.
+
+[Rank ownership](M3_CURVE_COMPARISON.md) now supports Peano–Hilbert and a
+single-epoch forecast from local step bounds. The [magnetic source check](../benchmarks/gravity/gas-blob/MAGNETIC.md)
+is a fixed, periodic, globally synchronized experiment. General 3D MPI time
+evolution, mesh adaptation and magnetic collapse remain unqualified.
+
 ## M2c checkpoint (2026-12-08, scoped close)
 
 On 8 December 2026 the owner closed M2c with a scoped qualification, as was
