@@ -379,12 +379,6 @@ fn snapshot(gas: &PeriodicMhd3, frame: usize, macros: usize) -> Result<()> {
     Ok(())
 }
 
-#[derive(Clone, Copy)]
-enum EventProfile {
-    Baseline,
-    Indexed,
-}
-
 fn fingerprint(step: &EventStep3, state: &PeriodicMhd3) -> u64 {
     let mut hash = DefaultHasher::new();
     for cell in state.geometry().cells() {
@@ -423,7 +417,8 @@ fn advance(
     gas: &mut PeriodicMhd3,
     budget: &mut Budget,
     clock: DyadicClock3,
-    profile: Option<EventProfile>,
+    profile: bool,
+    indexed: bool,
 ) -> Result<()> {
     let interval = clock.interval(0, clock.ticks())?;
     match gas.step_with_certified_predictor(interval.step_arg, SMOOTH_IMAGES) {
@@ -451,11 +446,12 @@ fn advance(
         plan.candidate_clouds(),
         start.elapsed().as_secs_f64()
     );
-    let mut branch = match profile {
-        Some(EventProfile::Indexed) => gas.certified_indexed_gas_event_branch(LEVEL, &plan)?,
-        _ => gas.certified_event_branch(LEVEL, &plan)?,
+    let mut branch = if indexed {
+        gas.certified_indexed_gas_event_branch(LEVEL, &plan)?
+    } else {
+        gas.certified_event_branch(LEVEL, &plan)?
     };
-    if profile.is_some() {
+    if profile {
         let mut hash = DefaultHasher::new();
         branch.knots().hash(&mut hash);
         for witness in plan.witnesses() {
@@ -477,7 +473,7 @@ fn advance(
     let mut times = EventStepTimes3::default();
     let mut steps = 0;
     loop {
-        let next = if profile.is_some() {
+        let next = if profile {
             branch.advance_timed()?.map(|(step, sample)| {
                 times.tessellation += sample.tessellation;
                 times.operators += sample.operators;
@@ -490,7 +486,7 @@ fn advance(
         let Some(step) = next else { break };
         steps += 1;
         let state = branch.state();
-        if profile.is_some() {
+        if profile {
             println!(
                 "step_fingerprint {} {} {:016x}",
                 step.interval.begin.tick,
@@ -529,7 +525,7 @@ fn advance(
         }
     }
     *gas = branch.finish_certified()?;
-    if profile.is_some() {
+    if profile {
         println!(
             "event_profile {steps} {:.9} {:.9} {:.9}",
             times.tessellation.as_secs_f64(),
@@ -540,7 +536,7 @@ fn advance(
     Ok(())
 }
 
-fn run(name: &str, frames: usize, profile: Option<EventProfile>) -> Result<()> {
+fn run(name: &str, frames: usize, profile: bool, indexed: bool) -> Result<()> {
     let start = Instant::now();
     println!("case gas-blob-evrard-v1 {name}");
     println!("team {}", moving_mesh::parallel::team_size());
@@ -583,7 +579,7 @@ fn run(name: &str, frames: usize, profile: Option<EventProfile>) -> Result<()> {
                 .map(|(cell, q)| (cell.generator.id, q.velocity))
                 .collect();
             gas.rebind_unmagnetized_event_velocity(velocity)?;
-            advance(&mut gas, &mut budget, clock, profile)?;
+            advance(&mut gas, &mut budget, clock, profile, indexed)?;
             acceleration = forces(&mesh, &gas)?;
             budget.kick(&mut gas, &acceleration, 0.5 * dt)?;
             macros += 1;
@@ -595,6 +591,13 @@ fn run(name: &str, frames: usize, profile: Option<EventProfile>) -> Result<()> {
         }
         budget.record();
         snapshot(&gas, frame, macros)?;
+        if name == "long-indexed-six-hour" && frame == PILOT_FRAMES {
+            let mut receipt = String::new();
+            io::stdin().read_line(&mut receipt)?;
+            if receipt.trim_end() != "verified-pilot-prefix" {
+                return Err("unverified indexed pilot prefix at t=0.2".into());
+            }
+        }
     }
     println!(
         "complete {macros} {:.17e} {:.3}",
@@ -606,14 +609,16 @@ fn run(name: &str, frames: usize, profile: Option<EventProfile>) -> Result<()> {
 
 fn main() -> Result<()> {
     let threads = std::env::var("RAYON_NUM_THREADS").map_or(Ok(1), |value| value.parse())?;
-    moving_mesh::parallel::with_threads(threads, || match std::env::args().nth(1).as_deref() {
-        Some("initial") => run("initial", 0, None),
-        Some("pilot") => run("pilot", PILOT_FRAMES, None),
-        Some("long") => run("long", LONG_FRAMES, None),
-        Some("profile-baseline") => run("profile-baseline", 3, Some(EventProfile::Baseline)),
-        Some("profile-indexed") => run("profile-indexed", 3, Some(EventProfile::Indexed)),
-        _ => Err(
-            "usage: gas-blob-evrard {initial|pilot|long|profile-baseline|profile-indexed}".into(),
-        ),
+    moving_mesh::parallel::with_threads(threads, || {
+        match std::env::args().nth(1).as_deref() {
+        Some("initial") => run("initial", 0, false, false),
+        Some("pilot") => run("pilot", PILOT_FRAMES, false, false),
+        Some("long") => run("long", LONG_FRAMES, false, false),
+        Some("profile-baseline") => run("profile-baseline", 3, true, false),
+        Some("profile-indexed") => run("profile-indexed", 3, true, true),
+        Some("pilot-indexed-six-hour") => run("pilot-indexed-six-hour", PILOT_FRAMES, false, true),
+        Some("long-indexed-six-hour") => run("long-indexed-six-hour", LONG_FRAMES, false, true),
+        _ => Err("usage: gas-blob-evrard {initial|pilot|long|profile-baseline|profile-indexed|pilot-indexed-six-hour|long-indexed-six-hour}".into()),
+    }
     })?
 }

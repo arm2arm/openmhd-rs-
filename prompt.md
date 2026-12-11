@@ -1925,3 +1925,11 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **20:50:29 · Orca (owner request relayed through the coordinator, UTC time recorded when filed)**
 
 > the grid doesn't look like. voronoi mesh, so.e squeres, we should see how gas evolving long term on collapsing in his gravity, like in gas collapse in gadget test simulations
+
+**22:33:10 · Orca (coordinator dispatch, UTC time recorded when filed)**
+
+> Continue preparation for the unstructured Evrard-style collapse while I ask the owner about the extra cluster time. Do not submit a REANA or Newton workflow yet. Use the archived indexed replay and original native schedule to prepare a separately labeled execution plan for a complete t=0.2 pilot and, if its scientific checks pass and timing fits, the t=3 continuation within a total six-hour REANA budget. Keep the original 180-second pilot performance verdict and the 45-minute projection gate recorded as failed. Use the same physical conditions, site set, clock, and scientific thresholds for any longer-budget experiment. Confirm any REANA per-job or wall-time constraint and whether the validated pilot state can be resumed exactly or the long run must start from the original state. Keep the geometry and physics guards and avoid another small timeout or duplicate build. This preparation authorizes no new cluster use and no publication. Report the concrete execution command or remaining technical prerequisite to me.
+
+**22:36:15 · Orca (owner approval relayed through the coordinator, UTC time recorded when filed)**
+
+> The owner explicitly approved the longer run on item 18 (e410/e411). You may proceed on REANA with up to six hours total of cluster wall time for this new execution plan, including completing the pilot. Use the same physical setup, registered t=0.2 and t=3 endpoints, scientific checks and witnessed clock. Freeze the separately labeled longer-budget execution plan and its hard limits before submitting. Preserve the earlier 180-second and 45-minute performance failure records. Reuse the qualified indexed build and previously validated inputs where possible, with the existing 16-thread allocation.

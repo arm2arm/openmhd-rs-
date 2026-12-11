@@ -149,11 +149,12 @@ def diagnostics(frames):
 
 def evaluate(path):
     case, params, frames, topology, final = read(path)
+    scientific_case = {"pilot-indexed-six-hour": "pilot", "long-indexed-six-hour": "long"}.get(case, case)
     expected = [G["count"], G["box"], M["gamma"], M["u0"], M["temperature_K"],
         M["ambient_density"], M["core_cap_radius"], M["quadrature_per_axis"], M["pm_side"],
         *[S[name] for name in ("max_dt", "cfl_fraction", "drift_fraction", "gravity_fraction",
                                 "output_interval", "pilot_frames", "long_frames", "event_level")]]
-    count = {"initial": 0, "pilot": S["pilot_frames"], "long": S["long_frames"]}.get(case)
+    count = {"initial": 0, "pilot": S["pilot_frames"], "long": S["long_frames"]}.get(scientific_case)
     limits = REG["gates"]
     gates = dict(parameters=params == expected,
                  completed=bool(count is not None and final and len(frames) == count + 1
@@ -197,7 +198,7 @@ def evaluate(path):
         gates["central_heating"] = any(f["central"] and f["central"]["temperature"] >=
                                        M["temperature_K"]*(1+limits["minimum_pilot_central_heating_fraction"])
                                        for f in result["summaries"])
-    if case == "long":
+    if scientific_case == "long":
         gates["profile_t0p8"] = result["reference_profile"] is not None
         gates["detected_bounce"] = result["bounce_time"] is not None
         gates["outward_shock_candidate"] = result["outward_shock_candidate"] is not None
