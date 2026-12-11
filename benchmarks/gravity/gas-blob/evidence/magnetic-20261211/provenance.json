@@ -187,7 +187,7 @@
       "uuid": "c0cb912f-0dbe-49a3-846d-1f894b6bd549",
       "spec": "7156fc6574b31bce1dec33e8368c69de98193f2a104ed82770eb3ccf5a82ab79",
       "inputs": "cd180c62ab4f813a0ce87afe6eae71327cfc77c4524c783eb25d2c5c14aa8c73",
-      "file": "evidence/magnetic-20261211/kick-original.txt",
+      "file": "evidence/magnetic-20261211/kick-original.txt.gz",
       "args": [
         "--exact",
         "tests::gas_kick_is_atomic_and_preserves_thermal_state",
@@ -202,14 +202,15 @@
       "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "returncode": 0,
       "cpu_max": "max 100000",
-      "memory_max": "2147483648"
+      "memory_max": "2147483648",
+      "gzip_sha256": "463a9fc0ed51d99d0c1b4d1f43f47b178f3451c424485d55cdde100b930fa552"
     },
     "kick-mhd": {
       "workflow": "omh-ph-ca54ba59-kick-mhd.1",
       "uuid": "ca5693af-7a1b-4503-a671-cf75fda22881",
       "spec": "7156fc6574b31bce1dec33e8368c69de98193f2a104ed82770eb3ccf5a82ab79",
       "inputs": "9c6930511475dc657642cb7eca4765f3cc52c59bb9597dad6f14b2b1b5b7a758",
-      "file": "evidence/magnetic-20261211/kick-mhd.txt",
+      "file": "evidence/magnetic-20261211/kick-mhd.txt.gz",
       "args": [
         "--exact",
         "tests::fixed_mhd_impulse_preserves_field_pressure_and_restart"
@@ -223,7 +224,8 @@
       "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "returncode": 0,
       "cpu_max": "max 100000",
-      "memory_max": "2147483648"
+      "memory_max": "2147483648",
+      "gzip_sha256": "1850f24f4391e415a467dbb2922467237fe1d342fe521e39424ad7a7db9de643"
     }
   }
 }
