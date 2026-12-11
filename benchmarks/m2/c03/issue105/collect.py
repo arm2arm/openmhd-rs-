@@ -58,6 +58,36 @@ def retrieve(variant, job, destination):
     transfer.unlink()
 
 
+def retrieve_unsealed(variant, job, destination):
+    """Recover immutable partial artifacts after Slurm reports a terminal job."""
+    folder = shlex.quote(f'{REMOTE}/endpoint-{variant}-{job}')
+    names = (*sorted(FILES - {'outputs.sha256'}), 'trace.txt')
+    available = ('for name in ' + ' '.join(names) +
+                 '; do if test -f "$name"; then printf "%s\\n" "$name"; fi; done')
+    change = f'cd {folder} && '
+    files = newton(change + available, capture_output=True, text=True).stdout.split()
+    assert files and all(name in {*FILES, 'trace.txt'} for name in files), files
+    archive = shlex.join(['tar', '-cf', '-', *files])
+    checksums = shlex.join(['sha256sum', *files])
+    destination.mkdir(parents=True, exist_ok=True)
+    manifest = destination / 'terminal-unsealed.sha256'
+    manifest.write_bytes(newton(change + checksums, capture_output=True).stdout)
+    transfer = destination / 'transfer.tar.part'
+    with transfer.open('wb') as stream:
+        newton(change + archive, stdout=stream)
+    with tarfile.open(transfer) as bundle:
+        for member in bundle:
+            assert member.isfile() and member.name in files, member.name
+            with bundle.extractfile(member) as source, (destination / member.name).open('wb') as target:
+                shutil.copyfileobj(source, target)
+    verify(destination, manifest.name)
+    transfer.unlink()
+    if not (destination / 'trace.txt').exists():
+        (destination / 'trace.txt').touch()
+    if not (destination / 'evolution.stderr').exists():
+        (destination / 'evolution.stderr').touch()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('variant', choices=('weight-one', 'gas-van-leer'))
@@ -65,8 +95,10 @@ def main():
     parser.add_argument('destination', type=Path)
     for name in ('initial', 'baseline', 'ct32', 'ct64', 'ct128', 'ct64half'):
         parser.add_argument(name, type=Path)
+    parser.add_argument('--terminal-unsealed', action='store_true')
     args = parser.parse_args()
-    retrieve(args.variant, args.job, args.destination)
+    fetch = retrieve_unsealed if args.terminal_unsealed else retrieve
+    fetch(args.variant, args.job, args.destination)
     subprocess.run([sys.executable, ROOT / 'review.py', args.initial, args.baseline,
                     args.ct32, args.ct64, args.ct128, args.ct64half,
                     args.destination / 'trace.txt', args.destination / 'evolution.stderr',
