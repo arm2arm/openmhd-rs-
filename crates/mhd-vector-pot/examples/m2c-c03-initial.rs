@@ -31,13 +31,18 @@ const GAMMA: f64 = 5. / 3.;
 const EPSILON: f64 = 0.2;
 const PATH_IMAGE_BUDGET: usize = 100_000;
 const PROJECTED_OPTION: &str = "--projected-initial-v1";
+const HLLD_OPTION: &str = "--hlld-weight-one-v1";
 const DUAL_ENERGY_OPTION: &str = "--dual-energy-v1";
 const DUAL_ENERGY_SCHEMA: &str = "openmhd-c03-projected-initial-dual-energy-evolution-v1";
 
 /// `compact-cell-averages-projected-initial-v1`, as in the scoped C02 executable.
-fn projected_methods() -> CoupledMethods3 {
+fn projected_methods(full_hlld: bool) -> CoupledMethods3 {
     CoupledMethods3 {
-        face: FaceReconstruction3::CompactCellAverages,
+        face: if full_hlld {
+            FaceReconstruction3::CompactCellAveragesHlld
+        } else {
+            FaceReconstruction3::CompactCellAverages
+        },
         correction: InductionCorrection3::MeshScaledResidual,
         ..CoupledMethods3::default()
     }
@@ -292,10 +297,11 @@ fn initialize_case(
     motion: Motion,
     profile: Profile,
     targets: Option<&Targets>,
+    full_hlld: bool,
 ) -> Result<PeriodicMhd3> {
     match profile {
         Profile::Default => initialize(fixture, n, motion),
-        Profile::ProjectedInitial => initialize_projected(fixture, n, motion, targets),
+        Profile::ProjectedInitial => initialize_projected(fixture, n, motion, targets, full_hlld),
     }
 }
 
@@ -307,6 +313,7 @@ fn initialize_projected(
     n: u32,
     motion: Motion,
     targets: Option<&Targets>,
+    full_hlld: bool,
 ) -> Result<PeriodicMhd3> {
     if let Some(targets) = targets {
         let field = match fixture {
@@ -331,7 +338,7 @@ fn initialize_projected(
         &sites,
         mesh_velocity,
         model,
-        projected_methods(),
+        projected_methods(full_hlld),
         |g, owner| {
             let cell = g.cell(owner)?;
             if cell.volume != width.powi(3) || cell.centroid_offset != [0.; 3] {
@@ -410,7 +417,7 @@ fn prepare_projected(
     let motion = Motion::select(motion_name, Profile::ProjectedInitial)?;
     let model = fixture.model()?;
     let count = n.pow(3);
-    let sim = initialize_projected(fixture, n, motion, targets)?;
+    let sim = initialize_projected(fixture, n, motion, targets, false)?;
     writeln!(
         out,
         "openmhd-c03-projected-initial-v1 {name} {n} {} {motion_name} {count} {}",
@@ -798,12 +805,16 @@ struct EvolutionCase<'a> {
     watch: Option<&'a Watch>,
     /// Opt-in dual-energy closure (single `evolve` runs only).
     dual: bool,
+    full_hlld: bool,
 }
 
 impl EvolutionCase<'_> {
     fn checkpoint_tag(&self) -> &'static str {
         match self.profile {
             Profile::Default => SEGMENT_CHECKPOINT,
+            Profile::ProjectedInitial if self.full_hlld => {
+                "openmhd-c03-projected-initial-hlld-weight-one-segment-v1"
+            }
             Profile::ProjectedInitial => PROJECTED_SEGMENT_CHECKPOINT,
         }
     }
@@ -832,7 +843,7 @@ impl EvolutionCase<'_> {
             return Err("checkpoint belongs to a different C03 evolution case".into());
         }
         if self.profile == Profile::ProjectedInitial
-            && (sim.face_reconstruction() != FaceReconstruction3::CompactCellAverages
+            && (sim.face_reconstruction() != projected_methods(self.full_hlld).face
                 || sim.induction_correction() != InductionCorrection3::MeshScaledResidual)
         {
             return Err("checkpoint does not use the projected-initial C03 operators".into());
@@ -923,12 +934,24 @@ fn evolve(
         targets,
         watch,
         dual,
+        full_hlld,
     } = case;
     if dual && (segment.is_some() || audit || profile != Profile::ProjectedInitial) {
         return Err("--dual-energy-v1 applies to a projected-initial evolve run".into());
     }
     let fixture = Fixture::select(name, profile)?;
     let prescribed = Motion::select(motion, profile)?;
+    if full_hlld
+        && (profile != Profile::ProjectedInitial
+            || dual
+            || audit
+            || !matches!(fixture, Fixture::Blast | Fixture::Vortex)
+            || targets.is_some())
+    {
+        return Err(
+            "--hlld-weight-one-v1 requires projected total-energy blast or vortex evolution".into(),
+        );
+    }
     if !end.is_finite() || end <= 0. || end > fixture.end_time() || cap_count == 0 {
         return Err(
             "expected positive end time within the fixture duration and nonzero cap count".into(),
@@ -944,7 +967,7 @@ fn evolve(
         let (sim, first) = case.restore(&bytes)?;
         (sim, first, checkpoint_digest(&bytes))
     } else {
-        let sim = initialize_case(fixture, n, prescribed, profile, targets)?;
+        let sim = initialize_case(fixture, n, prescribed, profile, targets, full_hlld)?;
         let sim = if dual {
             sim.with_dual_energy(DualEnergy::V1)?
         } else {
@@ -958,6 +981,9 @@ fn evolve(
             (Profile::Default, true) => "openmhd-c03-cartesian-face-audit-v1",
             (Profile::Default, false) => "openmhd-c03-cartesian-evolution-v1",
             (Profile::ProjectedInitial, true) => "openmhd-c03-projected-initial-face-audit-v1",
+            (Profile::ProjectedInitial, false) if full_hlld => {
+                "openmhd-c03-projected-initial-hlld-weight-one-evolution-v1"
+            }
             (Profile::ProjectedInitial, false) if dual => DUAL_ENERGY_SCHEMA,
             (Profile::ProjectedInitial, false) => "openmhd-c03-projected-initial-evolution-v1",
         };
@@ -1113,6 +1139,11 @@ fn main() -> Result<()> {
         Profile::Default
     };
     let args = &args[usize::from(profile == Profile::ProjectedInitial)..];
+    let full_hlld = args.first().is_some_and(|arg| arg == HLLD_OPTION);
+    if full_hlld && profile != Profile::ProjectedInitial {
+        return Err("--hlld-weight-one-v1 requires --projected-initial-v1".into());
+    }
+    let args = &args[usize::from(full_hlld)..];
     let dual = args.first().is_some_and(|arg| arg == DUAL_ENERGY_OPTION);
     if dual && profile != Profile::ProjectedInitial {
         return Err("--dual-energy-v1 requires the projected-initial profile".into());
@@ -1134,7 +1165,12 @@ fn main() -> Result<()> {
         _ => (None, args),
     };
     if let [command, name, side, threads, motion] = args {
-        if command != "initial" || profile != Profile::ProjectedInitial || watch.is_some() || dual {
+        if command != "initial"
+            || profile != Profile::ProjectedInitial
+            || watch.is_some()
+            || dual
+            || full_hlld
+        {
             return Err(
                 "initial FIXTURE N THREADS MOTION requires the projected-initial profile".into(),
             );
@@ -1175,7 +1211,8 @@ fn main() -> Result<()> {
                 "expected FIXTURE N THREADS, evolve/audit FIXTURE N THREADS MOTION END_TIME CAP_COUNT, ",
                 "segment/audit-segment FIXTURE N THREADS MOTION END_TIME CAP_COUNT STEPS OUTPUT, or ",
                 "resume/audit-resume FIXTURE N THREADS MOTION END_TIME CAP_COUNT STEPS PARENT OUTPUT. ",
-                "Prefix --projected-initial-v1 [--dual-energy-v1] [--targets F02_TARGETS] for the frozen C03 profile ",
+                "Prefix --projected-initial-v1 [--dual-energy-v1 | --hlld-weight-one-v1] [--targets F02_TARGETS]. ",
+                "The full HLLD weight is an experimental projected blast/vortex profile. ",
                 "(--dual-energy-v1 adds the opt-in dual-energy closure to an evolve run), ",
                 "which also takes initial FIXTURE N THREADS MOTION. ",
                 "An evolution may also take the output-only --watch COUNT FIRST IDS after those options"
@@ -1197,6 +1234,7 @@ fn main() -> Result<()> {
                 targets: targets.as_ref(),
                 watch: watch.as_ref(),
                 dual,
+                full_hlld,
             };
             evolve(&mut output, &case, segment)?;
         } else if watch.is_some() || dual {

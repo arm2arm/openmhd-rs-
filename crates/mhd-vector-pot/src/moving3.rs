@@ -161,6 +161,9 @@ pub enum FaceReconstruction3 {
     QuadraticCellAverages,
     /// Refit the gradient on the face neighbours using the wide quadratic curvature.
     CompactCellAverages,
+    /// Identical compact traces with full HLLD weight and the usual HLL fallback.
+    /// This experimental 3D face profile is separate from the C03 baseline.
+    CompactCellAveragesHlld,
     /// Average the wide quadratic and compact refitted gradients.
     BlendedCellAverages,
     /// Combine the wide face-pair mean with the compact conserved jump.
@@ -2731,6 +2734,7 @@ mod tests {
             FaceReconstruction3::CompactCellAverages,
             FaceReconstruction3::BlendedCellAverages,
             FaceReconstruction3::WideCenterCompactJump,
+            FaceReconstruction3::CompactCellAveragesHlld,
         ]
         .map(|face| {
             PeriodicMhd3::from_conserved_integrals_with_methods(

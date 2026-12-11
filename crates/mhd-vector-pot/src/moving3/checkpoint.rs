@@ -20,9 +20,10 @@ const MESH_SCALED_RESIDUAL_FORMAT: u64 = 0x4d32_4333_0000_000b;
 const SPLIT_TRANSLATED_METRIC_FORMAT: u64 = 0x4d32_4333_0000_000c;
 const SPLIT_RESOLVED_FACES_METRIC_FORMAT: u64 = 0x4d32_4333_0000_000d;
 const SPLIT_RESOLVED_LIMITERS_METRIC_FORMAT: u64 = 0x4d32_4333_0000_000e;
+const COMPACT_HLLD_FORMAT: u64 = 0x4d32_4333_0000_000f;
 const RECORD_BYTES: usize = 20 * 8;
 
-const CELL_AVERAGE_FORMATS: [(u64, FaceReconstruction3); 4] = [
+const CELL_AVERAGE_FORMATS: [(u64, FaceReconstruction3); 5] = [
     (
         QUADRATIC_CELL_AVERAGES_FORMAT,
         FaceReconstruction3::QuadraticCellAverages,
@@ -30,6 +31,10 @@ const CELL_AVERAGE_FORMATS: [(u64, FaceReconstruction3); 4] = [
     (
         COMPACT_CELL_AVERAGES_FORMAT,
         FaceReconstruction3::CompactCellAverages,
+    ),
+    (
+        COMPACT_HLLD_FORMAT,
+        FaceReconstruction3::CompactCellAveragesHlld,
     ),
     (
         BLENDED_CELL_AVERAGES_FORMAT,

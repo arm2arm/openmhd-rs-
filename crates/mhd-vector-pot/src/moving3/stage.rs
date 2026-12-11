@@ -120,6 +120,7 @@ impl CellAverageFaceFits {
         let compact_covariances = matches!(
             reconstruction,
             FaceReconstruction3::CompactCellAverages
+                | FaceReconstruction3::CompactCellAveragesHlld
                 | FaceReconstruction3::BlendedCellAverages
                 | FaceReconstruction3::WideCenterCompactJump
         )
@@ -903,15 +904,22 @@ impl StageGeometry<'_> {
             }
         };
         let mut ratios = vec![1.0_f64; n];
-        for (face, f) in mesh.faces().iter().enumerate() {
-            if limiter_faces.is_some_and(|faces| !faces[face]) {
-                continue;
+        // A unit ratio removes only the pressure blending term. Keep the
+        // signal-weighted face completion, upwinding and HLL admissibility fallback.
+        let full_hlld = self.epoch.face_fits.as_ref().is_some_and(|fits| {
+            fits.reconstruction == FaceReconstruction3::CompactCellAveragesHlld
+        });
+        if !full_hlld {
+            for (face, f) in mesh.faces().iter().enumerate() {
+                if limiter_faces.is_some_and(|faces| !faces[face]) {
+                    continue;
+                }
+                let l = f.left;
+                let r = f.right.unwrap();
+                let ratio = q[l][4].min(q[r][4]) / q[l][4].max(q[r][4]);
+                ratios[l] = ratios[l].min(ratio);
+                ratios[r] = ratios[r].min(ratio);
             }
-            let l = f.left;
-            let r = f.right.unwrap();
-            let ratio = q[l][4].min(q[r][4]) / q[l][4].max(q[r][4]);
-            ratios[l] = ratios[l].min(ratio);
-            ratios[r] = ratios[r].min(ratio);
         }
         let solve_face = |j: usize| -> Result<_> {
             let f = &mesh.faces()[j];
