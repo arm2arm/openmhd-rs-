@@ -1846,3 +1846,27 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **22:31:44 · Orca (owner request relayed through the coordinator, recorded when filed)**
 
 > The owner asked to fix the merge conflict on PR #98 (https://github.com/arm2arm/openmhd-rs-/pull/98). It is CONFLICTING because I merged PR #97 into main at 23:21 CET (merge commit c53b957d). #97 also appends to prompt.md; it is the only file both PRs touch. Please fetch origin and merge origin/main into arm2arm/dual-energy-vortex-results with a merge commit. Do not rebase or force-push, so freeze amendments ec1aee7c and e76f386b stay reachable at their SHAs. Resolve prompt.md by keeping all entries in chronological order and change nothing else. Push, confirm GitHub shows MERGEABLE, and watch the checks until they pass. Keep the PR a draft until the endpoint evaluation is in, and do not touch jobs 1580 and 1581. Reply with the new head, the mergeable state and the checks.
+
+## 2026-12-11 UTC
+
+**05:53:46 · Orca (coordinator dispatch, time recorded when filed)**
+
+> Task: per-cell (hierarchical, power-of-two) MHD time steps for OpenMHD-RS, issue #14 (https://github.com/arm2arm/openmhd-rs-/issues/14). This is the second part of the owner's adaptive time stepping plan. The gravity time bins (`--block-step`, PRs #91–#93) are already on main.
+>
+> Why now: the owner set pressure robustness as the prerequisite for per-cell MHD steps (docs/ROADMAP.md, issue #14 section). It is done: the dual-energy switch `--dual-energy-v1` (PR #94) and its 64³ vortex evidence (PR #98) are on main, and the rigid 64³ vortex kept positive pressure to t = 1. The roadmap puts MPI local-timestep metadata exchange after this work, so the scope here is shared memory (Rayon) on the existing moving Voronoi mesh, with no refinement and no MPI exchange of time bins.
+>
+> Scope:
+> 1. An opt-in flag, `--mhd-local-steps-v1` or a similar name. With it off, output must stay byte-identical to main; prove this with the existing controls.
+> 2. Active/inactive cell scheduling on power-of-two bins and synchronization points. Reuse the gravity time-bin machinery where it fits.
+> 3. Conservative deferred flux accounting across faces between cells on different bins. No flux may be lost or counted twice at bin boundaries; test this directly as a conservation check.
+> 4. Consistent evolution of the vector potential A, the gauge, curl B and mesh stages for cells at different times. Write the chosen scheme into the PR before implementing it. If a choice changes default physics, or needs the owner's judgement, stop and ask me.
+> 5. Restart from a partly synchronized hierarchy reproduces an uninterrupted run.
+> 6. Compare local-step against global-step runs within predeclared physical tolerances. Freeze the acceptance criteria and the test matrix in a commit before measuring anything. Never loosen a threshold after seeing results.
+> 7. Interaction with `--dual-energy-v1` must work (the C03 vortex uses both).
+>
+> How to work:
+> - Open a draft PR early with the design and the frozen criteria. Keep prompt.md appends in a single, separate commit so later merge conflicts stay easy.
+> - Use the Mac's cores fully. Short Newton jobs for scaling or profiling are fine: submit as arm2arm, one job per node, and size jobs to use the cores they reserve. Before any run that would take more than a few node-hours, or a multi-day run, ask me with a node-hour estimate. Access: [private login route and partition details omitted].
+> - Do not merge anything, and do not comment on, label or close GitHub issues.
+> - You own the pull request you open until it is ready to merge: watch its checks and reviews, fix what fails or is asked, then report.
+> - Report when the design and frozen criteria are pushed, and again with the results: a table of local-step vs global-step differences against the frozen tolerances, the conservation checks, the restart identity, and wall-time speedup.
