@@ -39,3 +39,4 @@ Order	UTC date	Series	Local label	Change
 38	2026-12-11	cloud	519ebc17	Archive the moving cloud REANA pair and its failed density gate
 39	2026-12-11	cloud	5c0891ed	Freeze the unmagnetized HLLD cloud comparator
 40	2026-12-11	cloud	5218506b	Select and count guarded HLLD cloud face fluxes
+41	2026-12-11	cloud	9a728467	Compare cloud snapshots on moving cohorts and fixed cubes
