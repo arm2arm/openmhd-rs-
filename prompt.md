@@ -1870,3 +1870,21 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > - Do not merge anything, and do not comment on, label or close GitHub issues.
 > - You own the pull request you open until it is ready to merge: watch its checks and reviews, fix what fails or is asked, then report.
 > - Report when the design and frozen criteria are pushed, and again with the results: a table of local-step vs global-step differences against the frozen tolerances, the conservation checks, the restart identity, and wall-time speedup.
+
+**07:26:05 · Orca (owner decision relayed by coordinator, time recorded when filed)**
+
+> The owner decided both questions on PR #100. Please go ahead in this order.
+>
+> 1. Fix the macro-width inversion as you described: compute a CFL-derived width limit that does not depend on the macro cap, then take the minimum of that limit, the cap and the remaining time. Keep bin assignment and trial rejection unchanged.
+>
+> 2. Before measuring anything, freeze a separate step-halving check in its own commit. It needs a common dyadic clock below the CFL envelope, with retries explicitly accounted for, and a finer global reference. Keep the original 5 wave-ladder failures recorded as failures on 08a8b196. Every original tolerance stays unchanged: loosen nothing, and do not reinterpret the old verdicts.
+>
+> 3. On the fixed code, rerun the full short matrix: the passing mixed comparisons, both restart checks, the single-bin controls and the timings, plus the new step-halving check. Report every verdict, old and new, in the PR.
+>
+> 4. As soon as the short reruns finish, submit the two 64³ vortex runs (fixed and rigid-rest, to t = 1) on Newton without asking again. The owner approved them at about 11 node-hours total. Submit as arm2arm, one job per node, with each job sized to use the cores it reserves. Run them whatever the step-halving verdict is. Report first instead, and do not submit, in any of these cases:
+>    - the reruns show a fault that would make the 64³ results meaningless, such as a crash, lost positivity or a conservation failure;
+>    - a new estimate exceeds 15 node-hours.
+>
+> 5. Report to me twice: with the job IDs once the solver has started and its traces are stepping, and again with the endpoint evaluation against the frozen 64³ criteria.
+>
+> As before: no merge, keep PR #100 a draft, and do not comment on, label or close GitHub issues.
