@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/cluster-storage/c03-issue105-pr97-20261211/bin/pr97",
+    "--projected-initial-v1",
+    "segment",
+    "periodic-orszag-tang-v1",
+    "64",
+    "16",
+    "fixed",
+    "1",
+    "6144",
+    "18446744073709551615",
+    "endpoint.ckpt"
+  ],
+  "returncode": 0,
+  "wall_seconds": 16383.690120525993,
+  "peak_rss_kib": 9418824,
+  "user_seconds": 148924.364584,
+  "system_seconds": 10216.804614
+}

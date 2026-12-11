@@ -1,0 +1,2 @@
+# Preserve context markers in the archived unified diffs.
+*.patch -whitespace

@@ -1,5 +1,23 @@
 # Issue #105 matched 64³ C03 vortex controls
 
+The [completed endpoint comparison](pr97/verified-endpoints/README.md)
+reports 13/13 frozen checks for pressure weight one and 0/13 for gas-only
+van Leer reconstruction. Both results apply to the fixed 64³ fixture.
+The source patches here document the experiments. The solver defaults
+remain unchanged.
+
+### Archive scope
+
+Node labels and run roots are anonymized in the preflight, parity, execution
+and resource records. Checksums in the original manifests refer to the raw
+files before redaction. The comparison tables, numerical ledgers and patches
+are preserved byte for byte. The [historical queue replacement](pr97/switch.sh.txt)
+is preserved as disabled text. The archived batch examples require the
+expected scheduler account in `OPENMHD_JOB_USER` and use `OPENMHD_PYTHON`
+or the local `python3`.
+To use the optional collector, set `OPENMHD_CLUSTER_HOST` to an SSH config
+alias and supply the campaign directory with `--campaign`.
+
 Build from the pinned original source using the benchmark patches in this directory. The pressure control preserves the original reconstructed states, signal-weighted face completion, averaged trace normal B and HLL fallback. The reconstruction control substitutes density, all three velocities and pressure on admissible faces. Its periodic directional stencil uses the upstream and downstream cell averages in that face's coordinate direction, with the half-cell increment from the harmonic van Leer slope. Its three magnetic traces remain the original compact traces. It keeps the original limited linear fallback pair and pressure-stencil blend. Both controls use the original vector-potential transport, curl, correction and dual-energy-free global Heun update.
 
 Diagnostic instrumentation and the variant selector live in separate patches. Diagnostics read solved face and closed stage data without changing flux, ordering, state, default trajectory, or checkpoint data. Require an initial export equal to the original archive after normalizing the single thread-count header word. Require the baseline's stage prefix to match the archived trace and the diagnostic-on/off baseline traces and checkpoint payloads to match byte for byte. Require matching candidate prefixes across compared thread counts before changing allocation. Check face pair closure, positivity and original stage budgets before endpoint submission. The frozen table pins and 13 criteria apply exactly as archived.
