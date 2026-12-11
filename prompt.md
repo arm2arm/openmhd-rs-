@@ -1877,3 +1877,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **12:14:21 · Orca (owner request relayed through the coordinator; time recorded when filed)**
 
 > The bot owner explicitly asked to put the 2D disk simulations on GitHub, merge that work, and publish a new OpenMHD-RS development progress report with the movies on their blog.
+
+**12:25:49 · Orca (user, in this session)**
+
+> in the Rotating gas disks on a moving Voronoi mesh tables put small thumbnails from movies to have an impression wht user will see.
