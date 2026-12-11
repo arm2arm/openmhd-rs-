@@ -23,3 +23,4 @@ Order	UTC date	Series	Local label	Change
 22	2026-12-11	vortex	c66efbc2	Pin PR 97 arithmetic backport and guarded evolved-state replay
 23	2026-12-11	vortex	5be7c6cc	Pin explicit read-only replay on both arithmetic paths
 24	2026-12-11	vortex	35087f2d	Build paired replay binaries on spare Newton cores
+25	2026-12-11	vortex	04f2f484	Require exact fresh, evolved and native face audit parity
