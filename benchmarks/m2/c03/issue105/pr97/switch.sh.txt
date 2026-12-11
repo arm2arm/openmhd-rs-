@@ -62,7 +62,7 @@ printf 'held weight-one %s\nheld gas-van-leer %s\n' "$weight" "$gas" | tee switc
 check_old 1655 c03-i105-omega1 weight-one node-A
 check_old 1656 c03-i105-gas-plm gas-van-leer node-B
 # The held jobs and both exact old jobs have been independently identified above.
-archived-scancel --user=archived-operator 1655 1656
+archived-scancel 1655 1656
 printf '%s\n' "$(date -u +%FT%TZ)" > switch/old-cancel-requested.txt
 archived-scontrol release "$weight" "$gas"
 printf '%s\n' "$(date -u +%FT%TZ)" > switch/new-released.txt

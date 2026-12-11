@@ -25,3 +25,4 @@ Order	UTC date	Series	Local label	Change
 24	2026-12-11	vortex	35087f2d	Build paired replay binaries on spare Newton cores
 25	2026-12-11	vortex	04f2f484	Require exact fresh, evolved and native face audit parity
 26	2026-12-11	vortex	fe31a790	Prepare the owner-authorized parity-gated replacement without touching live runs
+27	2026-12-11	vortex	7080482e	Limit the authorized Slurm cancellation to two explicit job IDs
