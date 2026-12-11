@@ -17,3 +17,4 @@ Order	UTC date	Series	Local label	Change
 16	2026-12-11	vortex	bf1c0510	Retrieve, authenticate and reduce completed Newton controls
 17	2026-12-11	vortex	fbc37cb9	Match the archived topological checkpoint envelope exactly
 18	2026-12-11	vortex	14e763be	Preserve valid stage measurements if a control stops early
+19	2026-12-11	vortex	1692d3dc	Record Newton prefix parity and hold the conditional induction control
