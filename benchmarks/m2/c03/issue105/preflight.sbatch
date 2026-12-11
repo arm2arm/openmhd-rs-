@@ -3,6 +3,7 @@ set -euo pipefail
 campaign=$1
 archive=$2
 mode=$3
+results=${4:-.}
 cd "$campaign"
 test "$(id -un)" = "${OPENMHD_JOB_USER:?set the expected job account}"
 sha256sum --strict -c binary.sha256
@@ -25,7 +26,7 @@ trial() (
     command=$6
     instrument=$7
     export RAYON_NUM_THREADS="$threads" OPENMHD_ISSUE105_VARIANT="$variant"
-    cd "$campaign/$mode"
+    cd "$campaign/$results/$mode"
     if [[ "$instrument" == yes ]]; then
         export OPENMHD_ISSUE105_AUDIT=1 OPENMHD_ISSUE105_DIAGNOSTICS="$name.diagnostics"
     fi
@@ -50,6 +51,8 @@ trial() (
         touch "$name.initial-matched"
     fi
 )
+mkdir -p "$results"
+cd "$results"
 mkdir "$mode"
 case "$mode" in
     baseline)
@@ -60,14 +63,14 @@ case "$mode" in
         trial baseline-off 32 baseline 64 4 segment no
         cmp "$mode/baseline32.trace" "$mode/baseline-off.trace"
         cmp "$mode/baseline32.ckpt" "$mode/baseline-off.ckpt"
-        "$py" -B audit_prefix.py match "$mode/baseline32.trace" "$archive/seg-000.out" > "$mode/archive-parity.json"
+        "$py" -B "$campaign/audit_prefix.py" match "$mode/baseline32.trace" "$archive/seg-000.out" > "$mode/archive-parity.json"
         OPENMHD_ISSUE105_AUDIT=1 RAYON_NUM_THREADS=32 srun --exact --ntasks=1 --cpus-per-task=32 \
             --cpu-bind=cores --kill-on-bad-exit=1 "$driver" issue105-replay 32 "$checkpoint" > "$mode/archive-final.diagnostics"
         ;;
     weight-one|gas-van-leer)
         trial "$mode-32" 32 "$mode" 64 4 segment yes
         trial "$mode-48" 48 "$mode" 64 4 segment yes
-        "$py" -B audit_prefix.py match "$mode/$mode-32.trace" "$mode/$mode-48.trace" > "$mode/thread-parity.json"
+        "$py" -B "$campaign/audit_prefix.py" match "$mode/$mode-32.trace" "$mode/$mode-48.trace" > "$mode/thread-parity.json"
         cmp "$mode/$mode-32.ckpt" "$mode/$mode-48.ckpt"
         ;;
     *) exit 2 ;;

@@ -7,3 +7,4 @@ Order	UTC date	Series	Local label	Change
 06	2026-12-11	vortex	b2b48d41	Pin original-source vortex selectors and observer patches
 07	2026-12-11	vortex	bab26f2e	Build the pinned vortex executable on Newton
 08	2026-12-11	vortex	c7245dde	Qualify the native stage audits and matched Newton prefixes
+09	2026-12-11	vortex	317c4f95	Use the archived explicit Rayon API for Newton allocations
