@@ -4,11 +4,11 @@ use crate::dual_energy::DualEnergy;
 use moving_mesh::three_d::fit::SampleKey3;
 
 #[test]
-fn macro_clock_separates_limits_in_one_refined_bin() {
-    assert_eq!(macro_width(1., [0.26, 0.48].into_iter()), 0.37);
-    assert_eq!(macro_width(1., [0.26, 0.51].into_iter()), 1.);
-    assert_eq!(macro_width(1., [0.26, 0.26].into_iter()), 1.);
-    assert_eq!(macro_width(0.25, [0.26, 0.48].into_iter()), 0.25);
+fn macro_cfl_limit_brackets_distinct_limits_within_the_bin_depth() {
+    assert_eq!(macro_cfl_limit([0.26, 0.48].into_iter()), 0.37);
+    assert_eq!(macro_cfl_limit([0.26, 0.26].into_iter()), 0.26);
+    assert_eq!(macro_cfl_limit([0.25, 16.].into_iter()), 2.);
+    assert_eq!(macro_cfl_limit([0.25, f64::INFINITY].into_iter()), 2.);
 }
 
 #[test]

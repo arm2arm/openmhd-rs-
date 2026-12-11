@@ -113,22 +113,14 @@ impl Schedule {
     }
 }
 
-/// Adjust the macro width when dyadic rounding would put distinct stability
-/// limits wholly inside a single refined bin.
-fn macro_width(cap: f64, bounds: impl Iterator<Item = f64>) -> f64 {
+/// Bound the macro width independently of the requested cap. The midpoint
+/// allows a split across differing CFL limits, and the depth bound ensures
+/// the smallest bin can accommodate the fastest cell.
+fn macro_cfl_limit(bounds: impl Iterator<Item = f64>) -> f64 {
     let (low, high) = bounds.fold((f64::INFINITY, 0_f64), |(low, high), limit| {
         (low.min(limit), high.max(limit))
     });
-    let band = (1..=MAX_BIN)
-        .map(|bin| cap / f64::from(1u32 << bin))
-        .find(|&dt| dt <= low && dt < cap);
-    if band.is_some_and(|dt| high < 2. * dt) {
-        let middle = low + 0.5 * (high - low);
-        if low < middle && middle < high {
-            return middle.min(cap);
-        }
-    }
-    cap
+    (low + 0.5 * (high - low)).min(f64::from(1u32 << MAX_BIN) * low)
 }
 
 #[derive(Clone, Debug)]
@@ -249,14 +241,9 @@ impl LocalSteps3 {
         let sim = &mut self.synchronized;
         let mut width = self.hierarchy.as_ref().map_or_else(
             || {
-                macro_width(
-                    self.cap.min(self.end - sim.time),
-                    sim.staged
-                        .cell_timestep_limits
-                        .iter()
-                        .zip(&self.cell_caps)
-                        .map(|(&cfl, &ceiling)| cfl.min(ceiling)),
-                )
+                macro_cfl_limit(sim.staged.cell_timestep_limits.iter().copied())
+                    .min(self.cap)
+                    .min(self.end - sim.time)
             },
             |h| h.width,
         );
