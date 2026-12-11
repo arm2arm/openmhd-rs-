@@ -550,6 +550,16 @@ fn totals(state: &[CellState3]) -> Conservative {
     state.iter().fold([0.; 5], |sum, c| add(sum, c.conserved))
 }
 
+fn conservation_scales(expected: Conservative) -> Result<Conservative> {
+    let [mass, _, _, _, energy] = expected;
+    let momentum = mass * (2. * energy / mass).sqrt();
+    let scales = [mass, momentum, momentum, momentum, energy];
+    if !expected.iter().all(|x| x.is_finite()) || !scales.iter().all(|x| x.is_finite() && *x > 0.) {
+        return Err("invalid conservation budget".into());
+    }
+    Ok(scales)
+}
+
 struct StageUpdate<'a> {
     next: Option<&'a Rates>,
     sweep: &'a SharedSweeps3,
@@ -1089,18 +1099,7 @@ impl PeriodicMhd3 {
             methods.induction,
             None,
         )?;
-        let momentum_scale =
-            initial_totals[0] * (2. * initial_totals[4] / initial_totals[0]).sqrt();
-        let budget_scales = [
-            initial_totals[0],
-            momentum_scale,
-            momentum_scale,
-            momentum_scale,
-            initial_totals[4],
-        ];
-        if !budget_scales.iter().all(|x| x.is_finite() && *x > 0.) {
-            return Err("invalid initial conservation scales".into());
-        }
+        let budget_scales = conservation_scales(initial_totals)?;
         if current
             .iter()
             .zip(initial_totals)
@@ -1222,7 +1221,7 @@ impl PeriodicMhd3 {
     pub fn primitives(&self) -> &[mhd_core::Primitive] {
         &self.closure.gas
     }
-    /// Initial scales for the five conservative components, in their stored order.
+    /// Scales of the conserved components, including any applied source.
     pub fn conservation_scales(&self) -> Conservative {
         self.budget_scales
     }
@@ -1446,6 +1445,69 @@ impl PeriodicMhd3 {
             finite_volume,
             low_dissipation_solve,
         })
+    }
+
+    /// Apply a synchronized body-force kick in cell order on a fixed mesh.
+    /// The update holds thermal energy fixed and refreshes the hydro stage
+    /// without advancing its clock. This reference hook requires zero magnetic
+    /// and cleaning state and the total-energy closure.
+    pub fn kick_fixed_unmagnetized_gas(
+        &mut self,
+        acceleration: &[Vec3],
+        duration: f64,
+    ) -> Result<()> {
+        if !duration.is_finite() || duration <= 0. || acceleration.len() != self.state.len() {
+            return Err("invalid gas kick duration or acceleration count".into());
+        }
+        if self.dual.is_some()
+            || self.epoch.translation.is_some()
+            || self.velocity.values().any(|w| *w != [0.; 3])
+            || self.model.mean_field != [0.; 3]
+            || self
+                .state
+                .iter()
+                .any(|c| c.potential != [0.; 3] || c.phi != 0.)
+        {
+            return Err("gas kick requires fixed-mesh unmagnetized total-energy gas".into());
+        }
+        let mut trial = self.state.clone();
+        let mut source = [0.; 5];
+        for (cell, &g) in trial.iter_mut().zip(acceleration) {
+            let q = &mut cell.conserved;
+            let before = [q[1], q[2], q[3]];
+            let impulse = g.map(|a| q[0] * (a * duration));
+            let after = add(before, impulse);
+            let mass = q[0];
+            let work =
+                0.5 * (dot(after, after.map(|p| p / mass)) - dot(before, before.map(|p| p / mass)));
+            q[1..4].copy_from_slice(&after);
+            q[4] += work;
+            source = add(source, [0., impulse[0], impulse[1], impulse[2], work]);
+        }
+        // Carry the applied source in the expected totals used by the
+        // conservative hydro check and checkpoint. Preserve the hydro residual.
+        let expected = add(self.initial_totals, source);
+        let scales = conservation_scales(expected)?;
+        let closure = self.epoch.close_with_field(
+            &self.model,
+            &trial,
+            self.origin.position,
+            self.field().to_vec(),
+        )?;
+        let staged = self.epoch.stage_geometry(DepartureSide3::Future).rates(
+            &trial,
+            &closure,
+            &self.model,
+            &self.velocity,
+            self.methods.induction,
+            None,
+        )?;
+        self.state = trial;
+        self.closure = closure;
+        self.staged = staged;
+        self.initial_totals = expected;
+        self.budget_scales = scales;
+        Ok(())
     }
 
     /// S11–S14 on rebuilt endpoint geometry. All trial data are private until

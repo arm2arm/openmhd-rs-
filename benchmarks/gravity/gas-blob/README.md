@@ -54,3 +54,39 @@ advection and roundoff in the matched stationary control. The budget limits
 use the finite-volume reference's relative conservation scale. This packet
 does not establish convergence, isolated collapse, magnetic amplification,
 or a total gas-plus-gravitational energy invariant.
+
+## Reproduce
+
+Build the example from the pinned source with the workspace toolchain.
+The registration preflight runs no evolution.
+
+```sh
+cargo build --locked --release -p cosmology --example gas-blob
+target/release/examples/gas-blob --registration | python3 benchmarks/gravity/gas-blob/check.py
+```
+
+In the authorized REANA campaign, run the two case commands as separate
+one-CPU workflows with 2 GiB of memory each, using the same verified
+executable. Keep stdout, stderr, exit status, source and binary hashes, and
+runner metadata for both. The gas-kick test exercises atomic rejection
+and an accepted uniform acceleration, then takes a hydro step with the
+source-adjusted conservation target.
+
+```sh
+target/release/examples/gas-blob gravity > gravity.txt
+target/release/examples/gas-blob control > control.txt
+cargo test --locked --release -p cosmology --example gas-blob -- --ignored gas_kick_is_atomic_and_preserves_thermal_state
+```
+
+Compare the two outputs after successful runs. The reducer reports the
+actual value, frozen limit and verdict for every numeric gate. A solver
+failure exits with the step and error, and the reducer rejects incomplete
+output. The Rust executable checks exact zero magnetic field and finite,
+positive gas through initial, kick, predictor and corrector states.
+
+```sh
+python3 benchmarks/gravity/gas-blob/check.py gravity.txt control.txt > verdict.json
+```
+
+The two formal evolutions and the gas-kick test are pending an authorized
+REANA run.
