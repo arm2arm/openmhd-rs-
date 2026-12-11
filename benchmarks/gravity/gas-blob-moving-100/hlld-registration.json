@@ -1,0 +1,37 @@
+{
+  "id": "gas-blob-moving-100-unmagnetized-hlld-v1",
+  "baseline_revision": "519ebc172459226a8d65390a2ac84e880797e632",
+  "baseline_registration_sha256": "d1d367fde6d74de162c310a776ead5bc724f3830a39b2ee054141a8cb4ba5102",
+  "baseline_registration": "registration.json",
+  "baseline_evidence": "evidence/20261211",
+  "selector": "--unmagnetized-hlld",
+  "flux": {
+    "solver": "Hlld",
+    "completion": "SignalWeighted",
+    "fallback": "HllFallback",
+    "scope": "unmagnetized total-energy gas on a periodic Cartesian-product Voronoi mesh"
+  },
+  "matched_cases": [
+    "gravity",
+    "control"
+  ],
+  "case_cpu": 1,
+  "case_memory": "2Gi",
+  "comparison": {
+    "same_initial_snapshot": true,
+    "core_cohort": "original persistent owners",
+    "fixed_centered_cube_half_widths_in_cloud_radii": [
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "snapshot_fields": [
+      "core_mass_weighted_density",
+      "core_mean_cell_volume",
+      "core_mass",
+      "fixed_cube_mean_density"
+    ],
+    "face_count_scope": "old and endpoint predictor fluxes of accepted Heun steps"
+  }
+}

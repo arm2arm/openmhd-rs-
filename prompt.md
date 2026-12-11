@@ -1905,3 +1905,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **19:54:51 · Orca (owner request relayed through the coordinator, UTC time recorded when filed)**
 
 > we want to simulate 100 gas elements collapsing,  initial  temperature 1000 Kelvin,  typical gas blob collapse in starformation tasks, the ideal politropic gas, use moving  mesh to increase integration resolution
+
+**20:16:00 · Orca (coordinator follow-up on the owner request, UTC time recorded when filed)**
+
+> Make one controlled numerical follow-up, using the same physical initial conditions, 100 cells, trajectory policy, thermodynamics, endpoint, and every originally frozen acceptance floor. Keep the pressure-blend baseline and its registration and results. Register a separate method-only comparator in a commit before measuring. Reuse the existing contact-resolving HLLD face flux in an explicitly scoped diagnostic zero-field cloud variant, with its normal HLL fallback and all existing gas admissibility, ALE, positivity, momentum and work checks. The archived pressure-weight-one experiment in the issue #105 worktree may be useful for wiring, but do not modify that workspace, the original pressure sensor or any default path. Prefer a small named diagnostic selector over pervasive changes. If the existing contact flux is unsuitable at zero field, inspect and demonstrate the constraint rather than weakening a guard.
