@@ -53,6 +53,16 @@ def retrieve(variant, job, destination, campaign):
     with gzip.open(destination / 'trace.txt.gz', 'rb') as src, (destination / 'trace.txt').open('wb') as dst:
         shutil.copyfileobj(src, dst)
     verify(destination, 'native-trace.sha256')
+    checkpoint = destination / 'endpoint.ckpt'
+    if checkpoint.is_file():
+        rows = (destination / 'evolution.stderr').read_text().splitlines()
+        receipts = [row.split() for row in rows if row.startswith('C03_CHECKPOINT ')]
+        assert len(receipts) == 1, 'unique native checkpoint receipt'
+        receipt = receipts[0]
+        assert len(receipt) == 8 and int(receipt[5]) == checkpoint.stat().st_size
+        assert receipt[6] == sha256(checkpoint), 'native checkpoint file matches its solver receipt'
+        payload = checkpoint.read_bytes()
+        assert hashlib.sha256(payload[:-32]).digest() == payload[-32:], 'native checkpoint seal'
     transfer.unlink()
 
 
