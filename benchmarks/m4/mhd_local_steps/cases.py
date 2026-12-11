@@ -12,19 +12,25 @@ def c03(fixture, n, motion, end, cap, local, command="evolve", threads="{threads
     return [*flags, command, fixture, str(n), str(threads), motion, str(end), str(cap)]
 
 
-def short_cases():
+def wave_cases(halving=False):
     for wave in ("standing", "travelling"):
         for n in (8, 16):
             for motion in ("fixed", "rigid"):
-                base = f"wave-{wave}-{n}-{motion}"
+                base = f"{'halving' if halving else 'wave'}-{wave}-{n}-{motion}"
                 for variant in ("global", "0", "1", "2"):
                     flags = ["--rigid-rest-frame"] if motion == "rigid" else []
                     yield dict(
                         name=f"{base}-{variant}", pair=base, variant=variant,
                         program="m2c-alfven", fixture=wave, n=n, motion=motion,
-                        argv=[*flags, "compare-local-steps-v1", wave, "catalog.txt", "{threads}", variant],
-                        end=1/8, tolerance=0.005,
+                        argv=[*flags, "compare-local-steps-v1", wave, "catalog.txt", "{threads}",
+                              f"halving-{variant}" if halving else variant],
+                        end=1/32 if halving else 1/8, tolerance=0.005,
+                        **({"halving": True} if halving else {}),
                     )
+
+
+def short_cases():
+    yield from wave_cases()
     controls = [
         ("single-vortex-8-fixed", VORTEX, 8, "fixed", 1/64, 128),
         ("single-vortex-8-rigid-rest", VORTEX, 8, "rigid-rest", 1/64, 128),

@@ -4,18 +4,24 @@ use std::io::Write;
 
 #[derive(Clone, Copy)]
 pub(super) enum Comparison {
-    Local(u8),
-    Global,
+    Local { level: u8, halving: bool },
+    Global { halving: bool },
 }
 
 impl Comparison {
     pub(super) fn parse(text: &str) -> Result<Self> {
+        let halving = text.starts_with("halving-");
+        let text = text.strip_prefix("halving-").unwrap_or(text);
         match text {
-            "0" => Ok(Self::Local(0)),
-            "1" => Ok(Self::Local(1)),
-            "2" => Ok(Self::Local(2)),
-            "global" => Ok(Self::Global),
-            _ => Err("choose local refinement 0, 1, 2, or global".into()),
+            "0" | "1" | "2" => Ok(Self::Local {
+                level: text.parse()?,
+                halving,
+            }),
+            "global" => Ok(Self::Global { halving }),
+            _ => Err(
+                "choose local refinement 0, 1, 2, or global, optionally prefixed by halving-"
+                    .into(),
+            ),
         }
     }
 }
@@ -27,7 +33,10 @@ pub(super) fn run(
     boost: Vec3,
     comparison: Comparison,
 ) -> Result<()> {
-    let end = 1. / 8.;
+    let halving = match comparison {
+        Comparison::Local { halving, .. } | Comparison::Global { halving } => halving,
+    };
+    let end = if halving { 1. / 32. } else { 1. / 8. };
     let cells = sim.geometry().cells();
     let gas = sim.primitives();
     let total_volume: f64 = cells.iter().map(|c| c.volume).sum();
@@ -51,8 +60,8 @@ pub(super) fn run(
     )?;
     let mut step = 0;
     match comparison {
-        Comparison::Global => {
-            let cap: f64 = 1. / 512.;
+        Comparison::Global { halving } => {
+            let cap: f64 = if halving { 1. / 65536. } else { 1. / 512. };
             let baseline = sim.cells().iter().fold([0.; 5], |mut sum, c| {
                 for (value, x) in sum.iter_mut().zip(c.conserved) {
                     *value += x;
@@ -78,6 +87,10 @@ pub(super) fn run(
                     }
                 };
                 step += 1;
+                if halving {
+                    write!(out, "WAVE_CLOCK_EVENT {rejected} {} 0 1", sim.cells().len())?;
+                    words(out, [sim.time()])?;
+                }
                 for (stage, state) in [
                     (&report.predictor, predictor.cells.as_slice()),
                     (&report.corrector, sim.cells()),
@@ -101,8 +114,9 @@ pub(super) fn run(
                 }
             }
         }
-        Comparison::Local(level) => {
-            let coarse = 1. / f64::from(64u32 << level);
+        Comparison::Local { level, halving } => {
+            let coarse = if halving { 2048u32 } else { 64 };
+            let coarse = 1. / f64::from(coarse << level);
             let caps = cells
                 .iter()
                 .map(|c| {
@@ -117,6 +131,16 @@ pub(super) fn run(
             while !local.is_finished() {
                 let event = local.advance(PATH_IMAGE_BUDGET)?;
                 step += 1;
+                if halving {
+                    let [first, second, ..] = event.cells_per_bin;
+                    write!(
+                        out,
+                        "WAVE_CLOCK_EVENT {} {first} {second} {}",
+                        event.rejected_trials,
+                        usize::from(event.tick == event.ticks),
+                    )?;
+                    words(out, [event.time])?;
+                }
                 write!(
                     out,
                     "LOCAL_WAVE_EVENT {step} {} {} {} {} {}",

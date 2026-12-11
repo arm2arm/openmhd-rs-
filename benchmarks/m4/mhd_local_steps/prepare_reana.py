@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from prepare_general_geometry_jobs import stage
-from cases import short_cases
+from cases import short_cases, wave_cases
 
 SOURCE = ("Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "crates", "apps",
           "docs/galaxy/fixtures/geometry3_analytic_v1.json", "reana/remote.py")
@@ -98,7 +98,8 @@ def prepare_case(dest, build, description, threads):
                                     for prefix, point, _ in catalog_rows(build_catalog(n, "regular"), n))
         description["catalog_sha256"] = sha(catalog)
         inputs["catalog.txt"] = catalog
-    description["freeze_sha256"] = sha((HERE / "FREEZE.md").read_bytes())
+    freeze = "STEP_HALVING_FREEZE.md" if description.get("halving") else "FREEZE.md"
+    description["freeze_sha256"] = sha((HERE / freeze).read_bytes())
     inputs["case.json"] = encode(description)
     stage(dest, inputs, "reana_case.py", ["case-results.json", "traces.tar.gz"],
           threads, "8Gi", 1800, "local-mhd-case")
@@ -106,7 +107,7 @@ def prepare_case(dest, build, description, threads):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("build", "cases", "restart-probe"))
+    parser.add_argument("mode", choices=("build", "cases", "halving", "restart-probe"))
     parser.add_argument("output", type=Path)
     parser.add_argument("--revision", default="HEAD")
     parser.add_argument("--build", type=Path)
@@ -119,7 +120,7 @@ def main():
         case.update(name="restart-rigid-vortex-clock-probe", probe_caps=[64, 56, 48, 42, 36, 32, 28, 24])
         prepare_case(args.output, args.build, case, args.threads)
     else:
-        for case in short_cases():
+        for case in wave_cases(halving=True) if args.mode == "halving" else short_cases():
             prepare_case(args.output / case["name"], args.build, case, args.threads)
 
 

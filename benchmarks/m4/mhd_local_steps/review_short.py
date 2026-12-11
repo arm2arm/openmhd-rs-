@@ -9,7 +9,7 @@ from pathlib import Path
 import struct
 import tarfile
 
-from cases import short_cases
+from cases import short_cases, wave_cases
 
 
 HERE = Path(__file__).resolve().parent
@@ -57,6 +57,24 @@ def endpoint_fields(rows, scales, mean_field):
                 dimensionless_divergence_rms=divergence)
 
 
+def halving_clock(case, events):
+    owners = case["n"]**3
+    global_ = case["variant"] == "global"
+    width = 1/65536 if global_ else 1/(2048 << int(case["variant"]))
+    events_per_interval = 1 if global_ else 4
+    populations = (owners, 0) if global_ else (owners//2, owners//2)
+    expected_events = int(case["end"] / width) * events_per_interval
+    off_grid = sum(
+        (first, second) != populations or time != i*width/events_per_interval
+        or synchronized != int(i % events_per_interval == 0)
+        for i, (_, first, second, synchronized, time) in enumerate(events, 1)
+    )
+    retries = sum(event[0] for event in events)
+    return dict(passed=len(events) == expected_events and not off_grid and not retries,
+                requested_width=width, expected_events=expected_events,
+                observed_events=len(events), off_grid=off_grid, retries=retries)
+
+
 def summarize(case, archive):
     get = archive.extractfile
     wave = case["program"] == "m2c-alfven"
@@ -70,6 +88,7 @@ def summarize(case, archive):
     snapshot = entropy = None
     scientific = hashlib.sha256()
     global_stage = None
+    clock_events = []
     for raw in get("evolution.stdout"):
         row = raw.split()
         tag = row[0]
@@ -83,6 +102,8 @@ def summarize(case, archive):
                 rows[row[1]] = (volume, density, p, (mx/mass, my/mass, mz/mass), (bx, by, bz), f(row[-1]))
         elif tag == b"LOCAL_WAVE_SCALES":
             scales = fields(row[1:])
+        elif tag == b"WAVE_CLOCK_EVENT":
+            clock_events.append((*map(int, row[1:5]), f(row[5])))
         elif tag in (b"LOCAL_EVENT", b"GLOBAL_WAVE_EVENT", b"LOCAL_WAVE_EVENT"):
             if tag == b"LOCAL_EVENT":
                 counts = list(map(int, row[5:9]))
@@ -158,6 +179,9 @@ def summarize(case, archive):
                   divergence=end["dimensionless_divergence_rms"] <= div_limit)
     if not wave and not local and case["tolerance"] > 0:
         checks["global_half_cfl"] = cfl_margin >= 2.
+    clock = halving_clock(case, clock_events) if case.get("halving") else None
+    if clock is not None:
+        checks["clock"] = clock["passed"]
     return dict(
         passed=all(checks.values()), checks=checks, scales=scales, endpoint=end,
         min_density=rho, min_pressure=pressure, budget=budget, raw_budget=raw_budget,
@@ -166,6 +190,7 @@ def summarize(case, archive):
         synchronized_intervals=syncs, rejected_trials=retries, mixed_faces=int(observed_mixed),
         cell_bins_at_synchronization=histogram, scientific_sha256=scientific.hexdigest(),
         entropy_sha256=None if entropy is None else hashlib.sha256(b" ".join(entropy)).hexdigest(),
+        **({"clock": clock} if clock is not None else {}),
     ), rows
 
 
@@ -181,9 +206,9 @@ def compare(local, reference, scales):
             for name, norm, s in zip(("density", "pressure", "velocity", "magnetic"), norms, scales)}
 
 
-def review(directory):
+def review(directory, halving=False):
     records, science, pairs, missing = {}, {}, {}, []
-    for case in short_cases():
+    for case in wave_cases(halving=True) if halving else short_cases():
         name = case["name"]
         folder = directory / name / "outputs"
         report_path = folder / "case-results.json"
@@ -223,6 +248,9 @@ def review(directory):
             ref = base["reduced"]
             norms = compare(science[name], science[variants["global"]], ref["scales"])
             checks = dict(fields=max(norms.values()) <= tolerance)
+            if halving:
+                checks.update(clock=local["clock"]["passed"] and ref["clock"]["passed"],
+                              mixed_faces=local["mixed_faces"] > 0)
             if tolerance == 0:
                 checks.update(identity=local["scientific_sha256"] == ref["scientific_sha256"]
                               and local["entropy_sha256"] == ref["entropy_sha256"]
@@ -243,7 +271,8 @@ def review(directory):
             )
         comparisons[pair] = comparison
     return dict(records=records, missing=missing, comparisons=comparisons, cfl_mixed=cfl_mixed,
-                passed=not missing and len(comparisons) == 15 and cfl_mixed
+                passed=not missing and len(comparisons) == (8 if halving else 15)
+                and (halving or cfl_mixed)
                 and all(r["passed"] for r in records.values())
                 and all(r["passed"] for pair in comparisons.values() for r in pair.values()))
 
@@ -252,8 +281,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--halving", action="store_true")
     args = parser.parse_args()
-    verdict = review(args.directory)
+    verdict = review(args.directory, args.halving)
     args.output.write_text(json.dumps(verdict, indent=2, allow_nan=False) + "\n")
     return 0 if verdict["passed"] else 1
 
