@@ -65,3 +65,12 @@ this common clock directly with its independently chosen original clock.
 Compare the two localized caps on the common clock against each fine
 Heun reference. This tests the effect of bin allocation at fixed
 synchronization times and separates it from feedback into the macro clock.
+
+The coordinator also authorized a trace-only replay of the twelve original
+passing-family cases after the first REANA diagnostic batch. Use the same
+verified diagnostic binary and four-thread, one-case workflows, with every
+comparison setting unchanged. Require exact agreement with the archived
+accepted event times, scientific endpoint digest and accepted mixed-face
+totals. Use the new instrumentation to recover initially rejected trials
+and bin populations omitted from the original traces. This replay adds
+no new comparator or endpoint to the three passing families.
