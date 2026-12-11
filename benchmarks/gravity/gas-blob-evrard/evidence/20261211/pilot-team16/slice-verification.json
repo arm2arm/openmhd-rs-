@@ -1,0 +1,56 @@
+{
+  "source_sha256": "7d6e85ddf9c6bed7aaf6e11df1e429e547f103084d96edb587dc69c0d03ce541",
+  "mode": "Incomplete pilot diagnostic",
+  "start": 0.0,
+  "end": 0.125,
+  "density_min": 0.0001,
+  "density_max": 1.022647773578132,
+  "coverage": [
+    {
+      "time": 0.0,
+      "fraction": 0.9999999999999999,
+      "polygon_count": 46,
+      "max_power_violation": 8.881784197001252e-16
+    },
+    {
+      "time": 0.025,
+      "fraction": 0.9999999999999998,
+      "polygon_count": 46,
+      "max_power_violation": 8.881784197001252e-16
+    },
+    {
+      "time": 0.05,
+      "fraction": 1.0,
+      "polygon_count": 46,
+      "max_power_violation": 8.881784197001252e-16
+    },
+    {
+      "time": 0.07500000000000001,
+      "fraction": 0.9999999999999998,
+      "polygon_count": 46,
+      "max_power_violation": 8.881784197001252e-16
+    },
+    {
+      "time": 0.1,
+      "fraction": 1.0,
+      "polygon_count": 46,
+      "max_power_violation": 8.881784197001252e-16
+    },
+    {
+      "time": 0.125,
+      "fraction": 1.0,
+      "polygon_count": 46,
+      "max_power_violation": 8.881784197001252e-16
+    }
+  ],
+  "movie": "evrard-pilot.mp4",
+  "mp4_sha256": "aa8454a2859694fe94ff1e9b101bc02e8889104c304d9a5199327f138483e390",
+  "full_decode_passed": true,
+  "stream": {
+    "codec_name": "h264",
+    "width": 1152,
+    "height": 1008,
+    "nb_read_frames": "48"
+  },
+  "fps": 12
+}

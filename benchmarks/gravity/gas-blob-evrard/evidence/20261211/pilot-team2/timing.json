@@ -1,0 +1,86 @@
+{
+  "case": "pilot",
+  "code_revision": "0b1e3fb82d4c1445349aa713bdf44986a11a6805",
+  "started_utc": "2026-12-11T21:12:30.312764+00:00",
+  "run_elapsed_seconds": 900.0438124528155,
+  "child_returncode": 124,
+  "actual_team_threads": 2,
+  "declared_team_threads": 2,
+  "accepted_macro_time": 0.05,
+  "accepted_archive_time": 0.05,
+  "accepted_macros": [
+    {
+      "number": 1,
+      "from_time": 0.0,
+      "to_time": 0.011828291740516458,
+      "elapsed_total": 47.481,
+      "macro_seconds": 47.481,
+      "event": null
+    },
+    {
+      "number": 2,
+      "from_time": 0.011828291740516458,
+      "to_time": 0.02365294663145011,
+      "elapsed_total": 85.53,
+      "macro_seconds": 38.049,
+      "event": null
+    },
+    {
+      "number": 3,
+      "from_time": 0.02365294663145011,
+      "to_time": 0.025,
+      "elapsed_total": 125.477,
+      "macro_seconds": 39.947,
+      "event": null
+    },
+    {
+      "number": 4,
+      "from_time": 0.025,
+      "to_time": 0.036812507325081456,
+      "elapsed_total": 166.281,
+      "macro_seconds": 40.804,
+      "event": null
+    },
+    {
+      "number": 5,
+      "from_time": 0.036812507325081456,
+      "to_time": 0.04860679699557316,
+      "elapsed_total": 207.832,
+      "macro_seconds": 41.55099999999999,
+      "event": null
+    },
+    {
+      "number": 6,
+      "from_time": 0.04860679699557316,
+      "to_time": 0.05,
+      "elapsed_total": 247.454,
+      "macro_seconds": 39.622000000000014,
+      "event": null
+    }
+  ],
+  "certified_event_attempts": [
+    {
+      "message": "certifying event path at 5.00000000000000028e-2, dt 1.17658201971620798e-2",
+      "latest_micro": {
+        "cumulative_steps": 64,
+        "trial_time": 0.05289549481414536,
+        "window_seconds": 466.795
+      },
+      "start": 0.05,
+      "witnesses": 749,
+      "rounded_clouds": 2,
+      "planning_seconds": 69.781
+    }
+  ],
+  "median_event_macro_seconds": null,
+  "median_smooth_macro_seconds": 39.947,
+  "pilot_throughput_linear_t3_seconds": 54002.62874716893,
+  "topology_changes": [
+    [
+      0.05009192047029033,
+      0,
+      1
+    ]
+  ],
+  "finished_binary_time": null
+}

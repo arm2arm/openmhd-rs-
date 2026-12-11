@@ -1,0 +1,22 @@
+{
+  "source_revision": "4b9900e7f28f7e8ba67751df77c5a977d32a6195",
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "-p",
+        "mhd-vector-pot",
+        "--lib",
+        "moving3::tests::unmagnetized_event_source_preserves_heat_and_uncertified_motion_guard",
+        "--",
+        "--exact"
+      ],
+      "output": "source-test.log",
+      "returncode": 0,
+      "elapsed_seconds": 261.2260917238891,
+      "sha256": "f0faadf2579399be928ca4c79da52cdf799192f672f9fa63b4cd42c96f56ea2d"
+    }
+  ]
+}

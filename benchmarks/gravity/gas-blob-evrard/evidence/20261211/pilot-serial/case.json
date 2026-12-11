@@ -1,0 +1,14 @@
+{
+  "case": "pilot",
+  "parts": [
+    "program.part000",
+    "program.part001"
+  ],
+  "source_revision": "de00a36c65bdd7f5be076bdc94be63e86997554e",
+  "registration_sha256": "c334fe313c0c11312cf99916e8f91bdd8fdb806124ace1efbcf30c7f91fbb65c",
+  "build_sha256": "fb7d380064ce57b176f1cb6f77bb6d975559a0243c9db909087d90355b9b5fc2",
+  "binary_sha256": "d0b599ada20af5721a826f19cfd46cd7f1c48185ef90918a117fce4cd3da98db",
+  "gzip_sha256": "4386205e617cb4d6fd76bb59496687c901c74b88806f153b02a2226f538e8f3a",
+  "timeout_seconds": 900,
+  "threads": 2
+}
