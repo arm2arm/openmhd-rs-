@@ -1873,3 +1873,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > - report the new head, mergeability and check results.
 >
 > Do not merge #96, mark it ready or change its draft state, and do not comment on, label or close any GitHub issue.
+
+**12:14:21 · Orca (owner request relayed through the coordinator; time recorded when filed)**
+
+> The bot owner explicitly asked to put the 2D disk simulations on GitHub, merge that work, and publish a new OpenMHD-RS development progress report with the movies on their blog.
