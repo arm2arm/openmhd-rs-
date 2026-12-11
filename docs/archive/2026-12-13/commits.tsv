@@ -9,3 +9,4 @@ Order	UTC date	Series	Local label	Change
 08	2026-12-11	vortex	c7245dde	Qualify the native stage audits and matched Newton prefixes
 09	2026-12-11	vortex	317c4f95	Use the archived explicit Rayon API for Newton allocations
 10	2026-12-11	vortex	b2cb4bf8	Verify the archived endpoint in an isolated diagnostic replay
+11	2026-12-11	vortex	b8ddb1dd	Record matched vortex endpoints and checksummed evidence on Newton
