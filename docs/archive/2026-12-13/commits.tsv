@@ -55,3 +55,4 @@ Order	UTC date	Series	Local label	Change
 54	2026-12-11	evrard	4b9900e7	Cover the guarded Evrard gravity source hook and pin the threaded build
 55	2026-12-11	evrard	64031992	Archive the verified Evrard prefix and blocked long-run gate
 56	2026-12-11	evrard	ed9ba824	Freeze a bounded replay of the Evrard event bottleneck
+57	2026-12-11	evrard	e0ac7ee3	Qualify indexed clipping on the recorded first Evrard event

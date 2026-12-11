@@ -14,6 +14,8 @@ Through the last archived frame, the maximum relative mass, source-adjusted mome
 
 The `t=3` case was gated out. Its 2,700 s projected limit requires a completed `t=0.2` pilot in at most 180 s. Either of the two measured event windows alone exceeds that time, even at 16 threads. The source of the dominant cost is repeated certified endpoint geometry and physical Heun updates at the native event knots. The archived interval ends before the reference profile time `t=0.8`. Bounce and outward shock resolution remain unmeasured.
 
+The measured throughput at the timeout, including time spent in the unfinished third window, linearly projects about 19,792 s to t=3. This estimate uses the last accepted macro time and serves as a runtime diagnostic. The [bounded first-event replay](EVENT_PROFILE.md) distinguishes tessellation from operator construction and the physical update.
+
 | Executing threads | Wall time through t=0.05 | Median smooth macro | Latest archived time | Executable wall time |
 | ---: | ---: | ---: | ---: | ---: |
 | [1](evidence/20261211/pilot-serial/timing.json) | 436.006 s | 70.516 s | 0.050 | 900.061 s |
