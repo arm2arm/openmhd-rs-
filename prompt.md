@@ -1874,6 +1874,14 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 >
 > Do not merge #96, mark it ready or change its draft state, and do not comment on, label or close any GitHub issue.
 
+**12:14:21 · Orca (owner request relayed through the coordinator; time recorded when filed)**
+
+> The bot owner explicitly asked to put the 2D disk simulations on GitHub, merge that work, and publish a new OpenMHD-RS development progress report with the movies on their blog.
+
+**12:25:49 · Orca (user, in this session)**
+
+> in the Rotating gas disks on a moving Voronoi mesh tables put small thumbnails from movies to have an impression wht user will see.
+
 **12:51:53 · Orca (owner task relayed through the coordinator, UTC time recorded when filed)**
 
 > Machine: local ArmanMacProM5, with a fresh Orca child of public arm2arm/openmhd-rs- from current main. Owner requests a deep evidence-based plan and authorizes safe implementation immediately. Own the CI PR you open until ready to merge: watch checks and reviews, fix failures and in-scope review asks, then report. Codi coordinates landing. Never merge yourself, edit GitHub issues, change rulesets or thresholds, interrupt the separate movie PR #101 or the solver PR #100, or use Newton. Do not require another decision for routine improvements. Keep this PR limited to CI, necessary routing regression coverage, and a concise plan/evidence document.
