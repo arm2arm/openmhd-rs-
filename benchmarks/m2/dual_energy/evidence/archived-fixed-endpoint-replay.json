@@ -1,0 +1,72 @@
+{
+  "scope": "Replay of the existing fixed vortex endpoint. No new evolution.",
+  "historical_trace_sha256": "a65dc66039b66f939132408dc104bd54dbc8f447851012d5796cb7827d7b59c3",
+  "historical_trace_bytes": 587003761,
+  "reproduced_field_errors": {
+    "dens": {
+      "error": 0.01471819700982261,
+      "limit": 0.012258099429967471,
+      "passed": false
+    },
+    "mom1": {
+      "error": 0.01916838152914742,
+      "limit": 0.014968906661992082,
+      "passed": false
+    },
+    "mom2": {
+      "error": 0.01880483841041303,
+      "limit": 0.016906394480023554,
+      "passed": false
+    },
+    "mom3": {
+      "error": 0.0090359191672028,
+      "limit": 0.007675575902956388,
+      "passed": false
+    },
+    "Etot": {
+      "error": 0.022758506564920032,
+      "limit": 0.0180414319907839,
+      "passed": false
+    },
+    "press": {
+      "error": 0.015954060283864584,
+      "limit": 0.014438357444550205,
+      "passed": false
+    },
+    "Bcc1": {
+      "error": 0.0434805510249819,
+      "limit": 0.03228523196418396,
+      "passed": false
+    },
+    "Bcc2": {
+      "error": 0.03726232761392034,
+      "limit": 0.03224199433352685,
+      "passed": false
+    },
+    "Bcc3": {
+      "error": 0.016631797974498513,
+      "limit": 0.013500462013939993,
+      "passed": false
+    },
+    "magnetic_energy": {
+      "error": 0.010547941132739835,
+      "limit": 0.009661286281459541,
+      "passed": false
+    },
+    "gas_energy": {
+      "error": 0.024778253870999613,
+      "limit": 0.01995100153159258,
+      "passed": false
+    },
+    "magnetic_vector": {
+      "error": 0.06753475248916196,
+      "limit": 0.05387457531279516,
+      "passed": false
+    }
+  },
+  "reproduced_magnetic_spectrum": {
+    "error": 0.0050639635225363565,
+    "limit": 0.0033339510934849597,
+    "passed": false
+  }
+}

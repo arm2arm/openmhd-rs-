@@ -1,5 +1,5 @@
 #!/bin/bash
-# Submit one frozen C03 vortex per job with --cpus-per-task=8.
+# Submit one frozen C03 vortex per job using the thread count in its campaign inputs.
 # Usage: sbatch run_vortex.sbatch RUN_DIR fixed|rigid-rest
 set -euo pipefail
 
@@ -11,7 +11,11 @@ case "$motion" in
 esac
 cd "$run"
 test "$(id -un)" = arm2arm
-test "$SLURM_CPUS_PER_TASK" = 8
+threads=8
+if [[ -f amendment.json ]]; then
+    threads=$(/opt/ohpc/pub/apps/python-viz/3.12/bin/python3 -c 'import json; print(json.load(open("amendment.json"))["threads"])')
+fi
+test "$SLURM_CPUS_PER_TASK" = "$threads"
 sha256sum --strict -c inputs.sha256
 
 source_commit=$(cat source.txt)
@@ -39,22 +43,42 @@ test "$(rustc --version)" = 'rustc 1.85.1 (4eb161250 2025-03-15)'
     "$python" -V
     uname -sm
 } > environment.txt
-(
-    cd source
-    bound cargo build --locked --release -p mhd-vector-pot \
-        --features moving-mesh/large-geometry-budget --example m2c-c03-initial
-) > build.out 2> build.err
-driver="$CARGO_TARGET_DIR/release/examples/m2c-c03-initial"
+if [[ -f binary-input.sha256 ]]; then
+    sha256sum --strict -c binary-input.sha256
+    driver="$run/m2c-c03-initial"
+else
+    (
+        cd source
+        bound cargo build --locked --release -p mhd-vector-pot \
+            --features moving-mesh/large-geometry-budget --example m2c-c03-initial
+    ) > build.out 2> build.err
+    driver="$CARGO_TARGET_DIR/release/examples/m2c-c03-initial"
+fi
 sha256sum "$driver" > binary.sha256
-argv=(--projected-initial-v1 --dual-energy-v1 evolve periodic-orszag-tang-v1 64 8 "$motion" 1.0 6144)
+argv=(--projected-initial-v1 --dual-energy-v1 evolve periodic-orszag-tang-v1 64 "$threads" "$motion" 1.0 6144)
 printf '%s\n' "${argv[@]}" > argv.txt
 code=0
 start=$SECONDS
 export TIMEFORMAT=$'wall_seconds=%3R\nuser_cpu_seconds=%3U\nsystem_cpu_seconds=%3S'
 # Time the solver on the compute node. Keep solver stderr separate from Bash's
 # timing output and preserve its exit status through srun.
-bound bash -c '{ time "${@:2}" 2>&3; } 3>&2 2>"$1"' bash "$run/timing.txt" \
-    "$driver" "${argv[@]}" > trace.txt 2> evolution.err || code=$?
+solve() {
+    bound bash -c '{ time "${@:2}" 2>&3; } 3>&2 2>"$1"' bash "$run/timing.txt" \
+        "$driver" "${argv[@]}" 2> evolution.err
+}
+if [[ -f amendment.json ]]; then
+    solve | "$python" ../guard_prefix.py "$motion" "$run" || code=$?
+    if [[ -f difference.json ]]; then
+        # The guard has closed the pipe to this solver. Stop its campaign peer.
+        peer=fixed
+        [[ "$motion" = fixed ]] && peer=rigid-rest
+        if [[ -s "../$peer/job-id.txt" ]]; then
+            scancel --user=arm2arm --name="dual-fast-$peer" "$(cat "../$peer/job-id.txt")"
+        fi
+    fi
+else
+    solve > trace.txt || code=$?
+fi
 if [[ ! -s timing.txt ]]; then
     printf 'srun_wall_seconds=%d\nsolver_cpu_seconds=unavailable\n' "$((SECONDS - start))" > timing.txt
 fi

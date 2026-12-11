@@ -1751,6 +1751,14 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > ok go
 
+**19:50:29 · Codex (user, in this session)**
+
+> do we need to keep them running up to end? looks very slow, can we speedup?
+
+**20:00:06 · Codex (user, in this session)**
+
+> this test make nonsense 22h only one test?  improve now !
+
 **20:23:13 · Orca (owner task relayed through the coordinator; time recorded when filed)**
 
 > Find out why the 64³ vortex solver uses only about 2 of 8 cores, then fix it
@@ -1819,8 +1827,49 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 >
 > Report the load-balance numbers alongside the earlier timing table.
 
+**20:51:07 · Codex (owner decision, recorded at cancellation in UTC)**
+
+> why we need to run this test up to end? the outcome is clear, stop them
+
+**21:14:00 · Codex (user, time recorded on receipt of the planning task)**
+
+> go over project and review the roadmap and milesyones, what are the most show stoppers, plan speedup on massively parallel implementation,  just plan and make boost speedup implementations plans: multimestepping , Peano-Hilbert space-filling curves to distribute load balance
+
+**21:14:12 · Orca (owner decision relayed by coordinator, time recorded when filed)**
+
+> Rerun both 64³ C03 vortex cases to t = 1 on PR #97 source 2dc71e9c, and check them against the runs cancelled at 21:51 (jobs 1564 and 1565). Commit the freeze amendment first. Compare every STAGE and DUAL line through the cancelled prefixes and cancel on a difference. Use one job per node after checking drain reasons. Report solver startup, the prefix verdict after both pass step 1330, and the endpoint results. Open a results PR, watch checks, and leave merging to the owner.
+
+**21:15:00 · Orca (coordinator relaying PR #97 worker evidence, time recorded when filed)**
+
+> The PR #97 worker has already measured that 2dc71e9c gives byte-identical traces across thread counts, so you can skip the Mac 8-vs-16 check in step 3. On the Mac, the 2dc71e9c traces at 1, 2, 4, 8 and 16 threads differ only in the first header line, which records the thread count. Newton job 1567 found equal full-trace SHA-256 for 2dc71e9c and 58317933 at 8, 16 and 24 threads (64³ fixed with dual energy, 7 and 13 steps). Use at least 16 threads, or 24 if the 1567 timings show a gain. Keep the identity criterion on STAGE and DUAL lines only: the header will differ from the cancelled 8-thread runs. Record this evidence in the freeze amendment.
+
+**21:18:00 · Orca (coordinator decision, recorded when filed)**
+
+> Yes. Freeze exact equality for every available record: 5287 lines through STAGE 1322 corrector for fixed, and 5316 lines through 1329 for rigid-rest. Record the missing DUAL 1322 corrector record as unavailable because the job was cancelled mid-step, then proceed. For job 1567, I have asked the PR #97 worker to send you its 24-thread timing and output directory directly. Do not wait for it: submit at 16 threads now (2.43 s/step measured), unless that data arrives first and shows 24 is faster.
+
+**21:22:00 · Orca (owner decision relayed through coordinator, recorded when filed)**
+
+> The owner's standing rule is to use most of the available resources. Job 1567 measured 2dc71e9c at 1.97 s/step with 32 threads, against 2.43 s/step with 16, with equal trace hashes at every thread count. Each job has a 48-core node to itself, so 32 threads finishes about 45 minutes sooner (about 3.4 h). Jobs 1570 and 1571 are only a few minutes in. Please cancel both now and resubmit the same two cases at 32 threads, one per node, from the same binary if the sbatch allows. Record the thread-count change in the freeze amendment with the 1567 evidence; the identity criterion and gates stay unchanged. Report the new job IDs once the traces show steps. If you judge that the restart costs more than it saves, for example because of a long rebuild, keep 1570 and 1571 running and tell me why.
+
+**22:31:44 · Orca (owner request relayed through the coordinator, recorded when filed)**
+
+> The owner asked to fix the merge conflict on PR #98 (https://github.com/arm2arm/openmhd-rs-/pull/98). It is CONFLICTING because I merged PR #97 into main at 23:21 CET (merge commit c53b957d). #97 also appends to prompt.md; it is the only file both PRs touch. Please fetch origin and merge origin/main into arm2arm/dual-energy-vortex-results with a merge commit. Do not rebase or force-push, so freeze amendments ec1aee7c and e76f386b stay reachable at their SHAs. Resolve prompt.md by keeping all entries in chronological order and change nothing else. Push, confirm GitHub shows MERGEABLE, and watch the checks until they pass. Keep the PR a draft until the endpoint evaluation is in, and do not touch jobs 1580 and 1581. Reply with the new head, the mergeable state and the checks.
+
 ## 2026-12-11
 
 **00:41:15 · Codex (user, in this session)**
 
 > we have merge conflicts: https://github.com/arm2arm/openmhd-rs-/pull/96
+
+**05:53:58 · Orca (owner task relayed through the coordinator; time recorded when filed)**
+
+> Fix PR #96 conflict after #98 merge
+> PR #96 (https://github.com/arm2arm/openmhd-rs-/pull/96, branch arm2arm/c1-matched-box-replay) is CONFLICTING again. On the owner's OK I merged PR #98 into main at 11f00d9d, and both PRs append to prompt.md.
+>
+> Please fix it the same way as last time:
+> - merge origin/main into arm2arm/c1-matched-box-replay with a merge commit (no rebase, no force-push);
+> - keep every prompt.md entry from both sides in chronological order;
+> - run the C1 cosmology tests, push, and watch the three CI checks;
+> - report the new head, mergeability and check results.
+>
+> Do not merge #96, mark it ready or change its draft state, and do not comment on, label or close any GitHub issue.
