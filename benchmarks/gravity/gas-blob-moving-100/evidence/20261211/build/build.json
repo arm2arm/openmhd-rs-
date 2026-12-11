@@ -1,0 +1,70 @@
+{
+  "source_revision": "c4ec25ec7575be12f4f59b72127759551055710d",
+  "snapshot_sha256": "64c3574fada176d9363a020784484eacb33353518bcfc96d46c7806bbf83d74e",
+  "runtime_sha256": "a7ba4d7f5110ef31ccf1a40469b622c1f08505595635fe3748cc6f2fda53899e",
+  "registration_sha256": "d1d367fde6d74de162c310a776ead5bc724f3830a39b2ee054141a8cb4ba5102",
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--release",
+        "-p",
+        "cosmology",
+        "--example",
+        "gas-blob-moving-100"
+      ],
+      "returncode": 0,
+      "log": "compile.log",
+      "log_sha256": "f19f1eda509d921844494c20929edccd2b86a9e157bc1164eef95619deb2a8e5"
+    },
+    {
+      "command": [
+        "/workspace/outputs/gas-blob-moving-100",
+        "preflight"
+      ],
+      "returncode": 0,
+      "log": "preflight.txt",
+      "log_sha256": "c2234a9eebc67397c588bfcfc36af214a9689ea69fc4294e4e17405b422715d8"
+    },
+    {
+      "command": [
+        "/opt/conda/bin/python3",
+        "benchmarks/gravity/gas-blob-moving-100/check.py",
+        "--preflight",
+        "/workspace/outputs/preflight.txt"
+      ],
+      "returncode": 0,
+      "log": "preflight.json",
+      "log_sha256": "ca0bb532bae9dcb1b4c053656820aedf26b35af68f574fab9b2dade9a7a0cced"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "-p",
+        "cosmology",
+        "--example",
+        "gas-blob",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "returncode": 0,
+      "log": "compile-fixed-kick.log",
+      "log_sha256": "19298813d6a26f1cdef5a6a8ab9da986c6c344ba4328765672483be83a36f286"
+    }
+  ],
+  "programs": {
+    "gas-blob-moving-100": {
+      "sha256": "8360e4b729c473b6cdfa86486b1594698c04c250f1c53747a71c2e647402bc0e",
+      "gzip_sha256": "dca4a609c3b38fa8f6ba5441f47c6a69b39a1323c4a5d9759f434fe700d13334"
+    },
+    "fixed-kick": {
+      "sha256": "578f8657bb3af0f8ff49fa4a470d6ad80ed12c02e08bd9972c20def0e46d1fdc",
+      "gzip_sha256": "0fae38ae9b3908eb39e23905b06cd3d1f5ac5e55c5e2299833ed8d7501df92bc"
+    }
+  }
+}

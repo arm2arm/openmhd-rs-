@@ -1,0 +1,17 @@
+{
+  "case": "fixed-kick",
+  "source_revision": "c4ec25ec7575be12f4f59b72127759551055710d",
+  "build_sha256": "e8ccfd64ffdfb4348da8c426d7b90605d139b7913a5a6c31bff8746ef44b6ed5",
+  "registration_sha256": "d1d367fde6d74de162c310a776ead5bc724f3830a39b2ee054141a8cb4ba5102",
+  "binary_sha256": "578f8657bb3af0f8ff49fa4a470d6ad80ed12c02e08bd9972c20def0e46d1fdc",
+  "gzip_sha256": "0fae38ae9b3908eb39e23905b06cd3d1f5ac5e55c5e2299833ed8d7501df92bc",
+  "arguments": [
+    "--ignored",
+    "--exact",
+    "tests::gas_kick_is_atomic_and_preserves_thermal_state"
+  ],
+  "parts": [
+    "program.part000",
+    "program.part001"
+  ]
+}

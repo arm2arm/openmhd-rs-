@@ -36,3 +36,4 @@ Order	UTC date	Series	Local label	Change
 35	2026-12-11	cloud	c4ec25ec	Evolve and verify the registered moving molecular cloud
 36	2026-12-11	cloud	0157a144	Render matched cloud snapshots on a shared density scale
 37	2026-12-11	cloud	8d290dec	Collect REANA outputs by exact file and resume the existing preflight
+38	2026-12-11	cloud	519ebc17	Archive the moving cloud REANA pair and its failed density gate

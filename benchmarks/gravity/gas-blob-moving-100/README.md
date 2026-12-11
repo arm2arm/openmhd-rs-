@@ -82,8 +82,8 @@ not estimate a total periodic gravitational energy.
 
 ## Reproduce
 
-From the repository root, check out the source revision recorded in the
-evidence. With REANA credentials configured in the client environment, use
+From a clean checkout of this results branch with REANA credentials
+configured in the client environment, use
 a fresh output directory and unique workflow prefix. The runner waits for
 the pinned Rust build and initial-state preflight, then submits gravity,
 control, and the historical fixed-gas kick regression as independent
@@ -97,7 +97,7 @@ python3 "$packet/check.py" --preflight "$output/build/outputs/preflight.txt" \
   "$output/gravity/outputs/stdout.txt" "$output/control/outputs/stdout.txt" > "$output/verdict.json"
 ```
 
-Use the results revision for the movie renderer. It uses Python with
+After a passing replay, use the results revision for the movie renderer. It uses Python with
 Matplotlib and FFmpeg with libx264, then re-reduces the input snapshots against
 the saved verdict. It shows a slice through the actual rectangular Voronoi
 cells at z = +0.025 pc relative to the box center, on one density scale.
@@ -106,4 +106,92 @@ cells at z = +0.025 pc relative to the box center, on one density scale.
 python3 "$packet/render_movie.py" --preflight "$output/build/outputs/preflight.txt" \
   --verdict "$output/verdict.json" "$output/gravity/outputs/stdout.txt" \
   "$output/control/outputs/stdout.txt" "$output/comparison.mp4"
+```
+
+## REANA result on 2026-12-11
+
+The paired result **failed the frozen density increase from initial state**.
+The gravity case passed the inward-flow, relative-to-control density and
+core-volume gates. Both evolutions reached 0.5553603673 code time
+(8.280 kyr, half an initial free-fall time), each in 36 accepted steps.
+The gravity timesteps ranged from 0.00770 to 0.01929 code units and the
+control timesteps from 0.00446 to 0.02097.
+The preflight passed all seven checks, including a maximum initial
+temperature error of 3.41 × 10⁻¹³ K and an initial inward PM acceleration
+of 0.720153 in code units. The fixed-gas kick regression passed unchanged.
+[All 32 paired gate verdicts](evidence/20261211/verdict.json) ·
+[Preflight results](evidence/20261211/build/preflight.json)
+
+| Measurement | Initial | Gravity endpoint | Gravity-off endpoint |
+| --- | ---: | ---: | ---: |
+| Mass-weighted core inward speed (km/s) | 0 | 1.300 | −0.521 |
+| Mass-weighted core density (code units) | 0.532999 | 0.392929 | 0.285780 |
+| Mean core cell volume (10⁻⁴ pc³) | 1.44580 | 1.34516 | 1.79561 |
+| Core cohort mass (solar masses) | 683.39 | 475.64 | 477.78 |
+| Core x and y widths (pc) | 0.03750–0.05625 | 0.03353–0.05880 | 0.04013–0.06090 |
+| Core z width (pc) | 0.07344 | 0.07463 | 0.07884 |
+| Box x and y widths (pc) | 0.03750–0.22500 | 0.03353–0.22443 | 0.04013–0.21903 |
+| Box z widths (pc) | 0.07344–0.22656 | 0.07463–0.22537 | 0.07884–0.22116 |
+| Core temperature range (K) | 1000 | 1138–1195 | 945–957 |
+| Box temperature range (K) | 1000 | 863–1195 | 841–1007 |
+
+Gravity made the core cells 6.96% smaller by mean volume than initially
+and 25.09% smaller than the control. The narrowest core widths shrank in
+x and y while the z width grew. The core density exceeded the matched
+control by 37.49% and fell 26.28% from its own initial value, against the
+registered floor of a 0.5% increase. The box retained all 100 IDs, positive
+finite gas, and zero magnetic field. The largest relative mass,
+momentum, work-corrected energy, and GCL residuals across the pair were
+1.96 × 10⁻¹⁵, 1.13 × 10⁻¹⁶, 1.94 × 10⁻¹⁵, and 8.00 × 10⁻¹⁵, respectively.
+
+The core cohort lost 30.40% of its initial mass in the gravity run. Its
+mass declined at every sampled time in both cases. Because the kicks
+preserve cell mass, the mass change comes from net ALE transport across
+the cohort boundary. All 34 boundary faces start with a nominal HLL
+weight above 0.99999989 under the existing pressure-dependent blend.
+Strong pressure gradients on this coarse layout produce a nearly pure
+HLL interface flux there. The snapshots diagnose net mass transport
+and the dominance of the dissipative blend. They cannot resolve the
+separate contributions of physical pressure-driven transport and
+numerical diffusion. This audit found no defect in the source, moving
+geometry, or work budget that would justify changing the frozen run.
+[Per-snapshot mass and flux-blend diagnostics](evidence/20261211/snapshot-diagnostics.json)
+
+| Workflow | REANA name | REANA UUID |
+| --- | --- | --- |
+| Build and preflight | `gas-blob-moving100-v1-20261211-build.1` | `run-ref-004` |
+| Gravity | `gas-blob-moving100-v1-20261211-gravity.1` | `run-ref-005` |
+| Gravity off | `gas-blob-moving100-v1-20261211-control.1` | `run-ref-006` |
+| Fixed-gas kick regression | `gas-blob-moving100-v1-20261211-fixed-kick.1` | `run-ref-007` |
+
+The numerical source was `c4ec25ec7575be12f4f59b72127759551055710d`
+with the freeze at `6334fbe0`. Both evolutions used the same pinned
+Linux x86-64 release binary with Rust 1.85.1. The build declared two CPUs
+and 4 GiB. Three independent 1-CPU, 2 GiB leaves ran concurrently. The
+collector initially downloaded the output directory using a pattern that
+matched no files. The collector fix resumed the original finished build
+by listing explicit outputs. Both evolutions and the regression ran once.
+[Build receipt](evidence/20261211/build/build.json) ·
+[Source manifest](evidence/20261211/build/snapshot.json)
+
+The archive retains all 13 density and Voronoi snapshots per case,
+adaptive clock records, logs, receipts, and gate outcomes. Movie delivery
+was conditional on a fully passing pair. Verify and re-reduce from the
+repository root with the archived streams below.
+
+```sh
+packet=benchmarks/gravity/gas-blob-moving-100
+evidence="$packet/evidence/20261211"
+(cd "$evidence" && shasum -a 256 -c sha256.txt)
+replay=$(mktemp -d)
+gzip -dc "$evidence/build/preflight.txt.gz" > "$replay/preflight.txt"
+gzip -dc "$evidence/gravity/stdout.txt.gz" > "$replay/gravity.txt"
+gzip -dc "$evidence/control/stdout.txt.gz" > "$replay/control.txt"
+rc=0
+python3 "$packet/check.py" --preflight "$replay/preflight.txt" \
+  "$replay/gravity.txt" "$replay/control.txt" > "$replay/verdict.json" || rc=$?
+test "$rc" -eq 1
+cmp "$evidence/verdict.json" "$replay/verdict.json"
+python3 "$packet/diagnose.py" "$replay/gravity.txt" "$replay/control.txt" \
+  | cmp "$evidence/snapshot-diagnostics.json" -
 ```
