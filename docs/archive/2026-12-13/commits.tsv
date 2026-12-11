@@ -34,3 +34,4 @@ Order	UTC date	Series	Local label	Change
 33	2026-12-11	vortex	bce7329c	Report both authenticated vortex endpoints against the 13 frozen gates
 34	2026-12-11	cloud	6334fbe0	Freeze the 100-cell moving gas collapse benchmark
 35	2026-12-11	cloud	c4ec25ec	Evolve and verify the registered moving molecular cloud
+36	2026-12-11	cloud	0157a144	Render matched cloud snapshots on a shared density scale
