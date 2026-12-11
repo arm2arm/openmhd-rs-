@@ -185,18 +185,17 @@ reduces the measured asynchronous error. No general solver change follows
 from these results. The original gate stays open with both sets of failures
 and its existing tolerances.
 
-If qualification at `t = 1/8` requires a temporal refinement verdict, the
-smallest targeted experiment is to extend the common dyadic clock check to
-that endpoint on travelling-8-rigid, which has the largest remaining
-reversal against fine Heun. Preserve the bin partition, verify every
-accepted event and compare with a synchronized fine-clock endpoint at the
-same time. Freeze any new qualification separately before extending that
-experiment to the other seven families.
+The owner commissioned a separate temporal refinement experiment at
+`t = 1/8`. Travelling-8-rigid was the pilot because it had the largest
+remaining reversal against fine Heun. It passed on Newton and unlocked
+the other seven registered families, which also passed. All eight held
+their bin partition and exact clocks, with zero rejected trials.
+[Original-endpoint clock refinement](ISSUE_104_NEWTON.md)
 
 The positivity, conservation, restart, switch-off and short step-halving
 evidence remains tied to the solver that ran it. The two archived 64³ runs
-qualify their local-to-global comparisons for `9770fd00`. This study made
-no production solver change and used no new 64³ or Newton runs.
+qualify their local-to-global comparisons for `9770fd00`. The REANA
+diagnosis and Newton wave study made no production solver change.
 [Short-run evidence](RERUNS.md) · [Pinned 64³ results](SCALE_RESULTS.md)
 
 ## Reproduce the reduction
