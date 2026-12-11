@@ -1,0 +1,28 @@
+{
+  "file": "gas-blob-moving-100-one-tff.mp4",
+  "sha256": "07d7ccefd822133f565c978df5f10e8d7ce9b7977ef7d4d616fc7e7f55ae274a",
+  "bytes": 178190,
+  "video": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "24/1",
+        "nb_frames": "216"
+      }
+    ],
+    "format": {
+      "duration": "9.000000"
+    }
+  },
+  "snapshot_frames_per_case": 25,
+  "verdict_sha256": "e6d018821c17b68c72569f6dfa9faacb7b6ed3e53c5495583cf219cf2319685f",
+  "source_stdout_sha256": {
+    "gravity": "ec0a4a4ea979c7cf53cfaef250d2415bfd8b72d41a63c1ad4989acbc954aec36",
+    "control": "7af629589798c236da4b5c1e25960b9583ac8458f62777aca2a2618faa8cd3da"
+  }
+}

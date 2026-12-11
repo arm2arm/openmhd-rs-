@@ -1,0 +1,1127 @@
+{
+  "id": "gas-blob-moving-100-unmagnetized-hlld-one-tff-v1",
+  "passed": true,
+  "cases": {
+    "gravity": {
+      "steps": 80,
+      "metrics": {
+        "unmagnetized_hlld": 1,
+        "initial_core_inward_acceleration": 0.7201530715363806,
+        "min_density": 9.999900406896514e-05,
+        "min_pressure": 8.23202056675218e-06,
+        "relative_mass_error": 1.956148633834458e-15,
+        "relative_momentum_error": 3.396434014144653e-16,
+        "relative_energy_work_error": 6.600652179606663e-15,
+        "relative_kick_work_error": 1.1783650493750611e-16,
+        "relative_volume_closure": 2.220446049250313e-16,
+        "relative_gcl_error": 6.347021125333669e-15,
+        "energy_work": 0.12745884578223027,
+        "faces_hlld": 48000,
+        "faces_hll_fallback": 0,
+        "faces_upwind": 0
+      },
+      "core_count": 10,
+      "initial": {
+        "core_mean_volume": 0.144580078125,
+        "core_mean_density": 0.5329985166942978,
+        "core_inward_speed": -0.0,
+        "core_width_min_pc": [
+          0.037500000000000006,
+          0.037500000000000006,
+          0.0734375
+        ],
+        "core_width_max_pc": [
+          0.05625,
+          0.05625,
+          0.0734375
+        ],
+        "core_temperature_k": [
+          1000.0,
+          1000.0000000000002
+        ],
+        "all_temperature_k": [
+          999.9999999999999,
+          1000.0000000000003
+        ]
+      },
+      "final": {
+        "core_mean_volume": 0.09201261253648124,
+        "core_mean_density": 0.6638928308445217,
+        "core_inward_speed": 0.3088502789048336,
+        "core_width_min_pc": [
+          0.023654632230393033,
+          0.023654632230393033,
+          0.07316549080287252
+        ],
+        "core_width_max_pc": [
+          0.06054244706100458,
+          0.06054244706100458,
+          0.07316549080287256
+        ],
+        "core_temperature_k": [
+          1547.9164597942074,
+          1581.9820825874222
+        ],
+        "all_temperature_k": [
+          877.5287407170938,
+          1581.9820825874222
+        ]
+      }
+    },
+    "control": {
+      "steps": 63,
+      "metrics": {
+        "unmagnetized_hlld": 1,
+        "initial_core_inward_acceleration": 0.0,
+        "min_density": 0.0001,
+        "min_pressure": 8.232135336389626e-06,
+        "relative_mass_error": 2.1734984820382866e-15,
+        "relative_momentum_error": 8.748108942915065e-17,
+        "relative_energy_work_error": 1.7161695666977323e-15,
+        "relative_kick_work_error": 0.0,
+        "relative_volume_closure": 2.220446049250313e-16,
+        "relative_gcl_error": 8.026821386755318e-15,
+        "energy_work": 0.0,
+        "faces_hlld": 37800,
+        "faces_hll_fallback": 0,
+        "faces_upwind": 0
+      },
+      "core_count": 10,
+      "initial": {
+        "core_mean_volume": 0.144580078125,
+        "core_mean_density": 0.5329985166942978,
+        "core_inward_speed": -0.0,
+        "core_width_min_pc": [
+          0.037500000000000006,
+          0.037500000000000006,
+          0.0734375
+        ],
+        "core_width_max_pc": [
+          0.05625,
+          0.05625,
+          0.0734375
+        ],
+        "core_temperature_k": [
+          1000.0,
+          1000.0000000000002
+        ],
+        "all_temperature_k": [
+          999.9999999999999,
+          1000.0000000000003
+        ]
+      },
+      "final": {
+        "core_mean_volume": 0.26847648595741624,
+        "core_mean_density": 0.1772641402683758,
+        "core_inward_speed": -0.14794820453320834,
+        "core_width_min_pc": [
+          0.04761682254077153,
+          0.047616822540771514,
+          0.08787496001479263
+        ],
+        "core_width_max_pc": [
+          0.06829881325629182,
+          0.06829881325629182,
+          0.08787496001479267
+        ],
+        "core_temperature_k": [
+          737.1902093535625,
+          803.4041798174145
+        ],
+        "all_temperature_k": [
+          709.7440986870416,
+          1063.8957397252584
+        ]
+      }
+    }
+  },
+  "end_code_time": 1.1107207345395915,
+  "end_kyr": 16.560153060749133,
+  "isothermal_sound_speed_km_s": 1.881669569906911,
+  "velocity_unit_km_s": 6.5582370567972,
+  "uniform_sphere_virial": 0.41160676681948116,
+  "first_half": {
+    "cases": {
+      "gravity": {
+        "prefix_sha256": "d06f952281d85009825c71dc9ae3d7d6a1637cf561a2c195b887972624adf397",
+        "exact": true
+      },
+      "control": {
+        "prefix_sha256": "acf470fb372e05ad72ca34e9e205bea9008c16a64cb63fb2927c991c5798fee3",
+        "exact": true
+      }
+    },
+    "verdict_sha256": "8ca321af941b2a15eaeb4da4f5cbb6fcd2a8a00b1c1d9f803871ca88af013b2c",
+    "verdict_identical": true
+  },
+  "fixed_cube_half_widths": [
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "trajectories": {
+    "gravity": {
+      "samples": [
+        {
+          "time": 0.0,
+          "steps": 0,
+          "mean_core_density": 0.5329985166942978,
+          "mean_core_cell_volume": 0.144580078125,
+          "core_mass": 0.6833919557572962,
+          "core_inward_speed": -0.0,
+          "fixed_cube_density": [
+            0.6600464389059679,
+            0.3770337117870144,
+            0.2915388656646438,
+            0.1232784635131303
+          ]
+        },
+        {
+          "time": 0.046280030605816314,
+          "steps": 3,
+          "mean_core_density": 0.5179833597685938,
+          "mean_core_cell_volume": 0.14460509676896438,
+          "core_mass": 0.6673574686669597,
+          "core_inward_speed": 0.024611890015138346,
+          "fixed_cube_density": [
+            0.6402614584908393,
+            0.36900816496744127,
+            0.28685258530615115,
+            0.12155711791108383
+          ]
+        },
+        {
+          "time": 0.09256006121163263,
+          "steps": 6,
+          "mean_core_density": 0.5056669971921081,
+          "mean_core_cell_volume": 0.14459349017225537,
+          "core_mass": 0.6532581026183029,
+          "core_inward_speed": 0.04778479264602812,
+          "fixed_cube_density": [
+            0.6234873399559925,
+            0.3615891049120225,
+            0.2824453787991045,
+            0.12001581291640238
+          ]
+        },
+        {
+          "time": 0.13884009181744894,
+          "steps": 9,
+          "mean_core_density": 0.49588765487098785,
+          "mean_core_cell_volume": 0.1444125696982293,
+          "core_mass": 0.6406097611519805,
+          "core_inward_speed": 0.0695975595536072,
+          "fixed_cube_density": [
+            0.6095200369708921,
+            0.3548886478003652,
+            0.2783116865453361,
+            0.11859215458327133
+          ]
+        },
+        {
+          "time": 0.18512012242326525,
+          "steps": 12,
+          "mean_core_density": 0.48843262988825403,
+          "mean_core_cell_volume": 0.1440071351177194,
+          "core_mass": 0.6291247959785982,
+          "core_inward_speed": 0.09010538570193226,
+          "fixed_cube_density": [
+            0.5980760733026836,
+            0.348909398386178,
+            0.2744441133194953,
+            0.11725346874783195
+          ]
+        },
+        {
+          "time": 0.23140015302908157,
+          "steps": 15,
+          "mean_core_density": 0.48311254639181417,
+          "mean_core_cell_volume": 0.14335379506992457,
+          "core_mass": 0.6186214033697851,
+          "core_inward_speed": 0.10938496796607823,
+          "fixed_cube_density": [
+            0.5888743699559783,
+            0.34362261324602666,
+            0.2708383027920162,
+            0.11598257046043504
+          ]
+        },
+        {
+          "time": 0.2776801836348979,
+          "steps": 18,
+          "mean_core_density": 0.47977730635280047,
+          "mean_core_cell_volume": 0.14244374172977325,
+          "core_mass": 0.6089780877956178,
+          "core_inward_speed": 0.12757629651603167,
+          "fixed_cube_density": [
+            0.5816609504802396,
+            0.3389994797655089,
+            0.26750173719411136,
+            0.11477442558591974
+          ]
+        },
+        {
+          "time": 0.3239602142407142,
+          "steps": 21,
+          "mean_core_density": 0.4782255033229905,
+          "mean_core_cell_volume": 0.1412754867389492,
+          "core_mass": 0.5999033195581022,
+          "core_inward_speed": 0.14474875144637245,
+          "fixed_cube_density": [
+            0.576145422538553,
+            0.33497276278834315,
+            0.2644381234469979,
+            0.1136265848149391
+          ]
+        },
+        {
+          "time": 0.3702402448465305,
+          "steps": 24,
+          "mean_core_density": 0.4783407723476168,
+          "mean_core_cell_volume": 0.13985215697551004,
+          "core_mass": 0.59126298187303,
+          "core_inward_speed": 0.160959664581677,
+          "fixed_cube_density": [
+            0.5720883025122637,
+            0.3314845361236262,
+            0.26163395383056093,
+            0.1125318797597879
+          ]
+        },
+        {
+          "time": 0.41652027545234677,
+          "steps": 27,
+          "mean_core_density": 0.48004233157493786,
+          "mean_core_cell_volume": 0.13818057251471136,
+          "core_mass": 0.5829663097375386,
+          "core_inward_speed": 0.17625878861237543,
+          "fixed_cube_density": [
+            0.5692749401540059,
+            0.3284802557154006,
+            0.25907291708628405,
+            0.1114838302057456
+          ]
+        },
+        {
+          "time": 0.46280030605816314,
+          "steps": 30,
+          "mean_core_density": 0.4832697212352948,
+          "mean_core_cell_volume": 0.13626980784818102,
+          "core_mass": 0.5749338671858836,
+          "core_inward_speed": 0.19068887075200133,
+          "fixed_cube_density": [
+            0.5675072734254292,
+            0.3259107293098441,
+            0.2567430645357895,
+            0.11047871863261974
+          ]
+        },
+        {
+          "time": 0.5090803366639794,
+          "steps": 33,
+          "mean_core_density": 0.4879786572935649,
+          "mean_core_cell_volume": 0.13413033781400016,
+          "core_mass": 0.567093898066455,
+          "core_inward_speed": 0.20428581715953076,
+          "fixed_cube_density": [
+            0.5665999153627581,
+            0.323725732406294,
+            0.2546275722875676,
+            0.10951165884337648
+          ]
+        },
+        {
+          "time": 0.5553603672697958,
+          "steps": 36,
+          "mean_core_density": 0.4941368711322976,
+          "mean_core_cell_volume": 0.13177397092705959,
+          "core_mass": 0.5593822382746174,
+          "core_inward_speed": 0.21707886072510169,
+          "fixed_cube_density": [
+            0.5663779628939426,
+            0.3218768964215431,
+            0.2527095457667943,
+            0.10857814682857213
+          ]
+        },
+        {
+          "time": 0.6016403978756121,
+          "steps": 39,
+          "mean_core_density": 0.5017188389452365,
+          "mean_core_cell_volume": 0.12921361869497563,
+          "core_mass": 0.5517380800792909,
+          "core_inward_speed": 0.22908953920679656,
+          "fixed_cube_density": [
+            0.566673820298684,
+            0.3203171946803126,
+            0.25039742969528783,
+            0.10767401148475429
+          ]
+        },
+        {
+          "time": 0.6479204284814284,
+          "steps": 42,
+          "mean_core_density": 0.5107015827867137,
+          "mean_core_cell_volume": 0.12646307163957868,
+          "core_mass": 0.5441024889186987,
+          "core_inward_speed": 0.24033177385390853,
+          "fixed_cube_density": [
+            0.5673251984503356,
+            0.3190006987050171,
+            0.2481203131407415,
+            0.10679528379320868
+          ]
+        },
+        {
+          "time": 0.6942004590872447,
+          "steps": 45,
+          "mean_core_density": 0.5210605603564002,
+          "mean_core_cell_volume": 0.12353686125812088,
+          "core_mass": 0.5364183010120852,
+          "core_inward_speed": 0.25081235444011335,
+          "fixed_cube_density": [
+            0.5681738854567295,
+            0.317882700680715,
+            0.24590460176353693,
+            0.10593821598597482
+          ]
+        },
+        {
+          "time": 0.740480489693061,
+          "steps": 48,
+          "mean_core_density": 0.5327645793759785,
+          "mean_core_cell_volume": 0.12045021692060624,
+          "core_mass": 0.5286294404677406,
+          "core_inward_speed": 0.2605310708979499,
+          "fixed_cube_density": [
+            0.5690644040984248,
+            0.3169193928782336,
+            0.2437404303939951,
+            0.10509916803017132
+          ]
+        },
+        {
+          "time": 0.7867605202988773,
+          "steps": 52,
+          "mean_core_density": 0.5457710191814678,
+          "mean_core_cell_volume": 0.11721831418555088,
+          "core_mass": 0.520678469181823,
+          "core_inward_speed": 0.26948095341899114,
+          "fixed_cube_density": [
+            0.569841962086727,
+            0.3160676710559291,
+            0.24161795131149758,
+            0.1042745087121182
+          ]
+        },
+        {
+          "time": 0.8330405509046935,
+          "steps": 56,
+          "mean_core_density": 0.5600190182011109,
+          "mean_core_cell_volume": 0.11385739521461849,
+          "core_mass": 0.5125106460291177,
+          "core_inward_speed": 0.2776486724542067,
+          "fixed_cube_density": [
+            0.5703543044695327,
+            0.31528449722747365,
+            0.23952692551478164,
+            0.1034604442593215
+          ]
+        },
+        {
+          "time": 0.87932058151051,
+          "steps": 60,
+          "mean_core_density": 0.5754225732472769,
+          "mean_core_cell_volume": 0.11038508940042828,
+          "core_mass": 0.5040769951638537,
+          "core_inward_speed": 0.2850151874276767,
+          "fixed_cube_density": [
+            0.5704540119755213,
+            0.31452874295156485,
+            0.2374587658099481,
+            0.10265377664429011
+          ]
+        },
+        {
+          "time": 0.9256006121163263,
+          "steps": 64,
+          "mean_core_density": 0.5918603749099761,
+          "mean_core_cell_volume": 0.10681971143205157,
+          "core_mass": 0.4953245592883692,
+          "core_inward_speed": 0.29155613406914516,
+          "fixed_cube_density": [
+            0.5699946344995106,
+            0.3137593404612568,
+            0.2354056641650306,
+            0.10185162111224068
+          ]
+        },
+        {
+          "time": 0.9718806427221426,
+          "steps": 68,
+          "mean_core_density": 0.6091690966675034,
+          "mean_core_cell_volume": 0.10318017044098174,
+          "core_mass": 0.4862011674596376,
+          "core_inward_speed": 0.29724277027767154,
+          "fixed_cube_density": [
+            0.5688329516370035,
+            0.3129345715418213,
+            0.23335871207738917,
+            0.10105068483571748
+          ]
+        },
+        {
+          "time": 1.018160673327959,
+          "steps": 72,
+          "mean_core_density": 0.6271352770868773,
+          "mean_core_cell_volume": 0.09948587925845488,
+          "core_mass": 0.4766560826725605,
+          "core_inward_speed": 0.3020431426046938,
+          "fixed_cube_density": [
+            0.5668314050546964,
+            0.3120131057305879,
+            0.2313088423397725,
+            0.10024760875770714
+          ]
+        },
+        {
+          "time": 1.0644407039337753,
+          "steps": 76,
+          "mean_core_density": 0.6454878945572711,
+          "mean_core_cell_volume": 0.09575665991282081,
+          "core_mass": 0.4666408639612438,
+          "core_inward_speed": 0.3059235489911844,
+          "fixed_cube_density": [
+            0.563860871981344,
+            0.31095428442795375,
+            0.22924683299210802,
+            0.09943896765523955
+          ]
+        },
+        {
+          "time": 1.1107207345395915,
+          "steps": 80,
+          "mean_core_density": 0.6638928308445217,
+          "mean_core_cell_volume": 0.09201261253648124,
+          "core_mass": 0.45611056008700496,
+          "core_inward_speed": 0.3088502789048336,
+          "fixed_cube_density": [
+            0.559804139797462,
+            0.30971845290944944,
+            0.22716322917823992,
+            0.0986212372150979
+          ]
+        }
+      ],
+      "accepted_steps": 80,
+      "mean_core_density_fractional_change": 0.24558101017248912,
+      "mean_core_cell_volume_fractional_change": -0.36358719866695854,
+      "core_mass_fractional_change": -0.3325783889545947,
+      "fixed_cube_density_fractional_change": [
+        -0.15187158539126167,
+        -0.1785390981578624,
+        -0.22081322275725312,
+        -0.20001244009182662
+      ],
+      "face_counts": {
+        "hlld": 48000,
+        "hll_fallback": 0,
+        "upwind": 0
+      },
+      "first_sample_above_initial_core_density": {
+        "frame": 17,
+        "time": 0.7867605202988773,
+        "time_over_tff": 0.7083333333333334,
+        "accepted_steps": 52,
+        "density": 0.5457710191814678,
+        "fractional_gain": 0.02396348598939091
+      },
+      "first_sample_reaching_core_density_floor": {
+        "frame": 17,
+        "time": 0.7867605202988773,
+        "time_over_tff": 0.7083333333333334,
+        "accepted_steps": 52,
+        "density": 0.5457710191814678,
+        "fractional_gain": 0.02396348598939091
+      },
+      "first_samples_above_fixed_cube_initial_density": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "control": {
+      "samples": [
+        {
+          "time": 0.0,
+          "steps": 0,
+          "mean_core_density": 0.5329985166942978,
+          "mean_core_cell_volume": 0.144580078125,
+          "core_mass": 0.6833919557572962,
+          "core_inward_speed": -0.0,
+          "fixed_cube_density": [
+            0.6600464389059679,
+            0.3770337117870144,
+            0.2915388656646438,
+            0.1232784635131303
+          ]
+        },
+        {
+          "time": 0.046280030605816314,
+          "steps": 3,
+          "mean_core_density": 0.5163063585490362,
+          "mean_core_cell_volume": 0.1448242858283747,
+          "core_mass": 0.6666381363694249,
+          "core_inward_speed": -0.007995057584249917,
+          "fixed_cube_density": [
+            0.6385369111063988,
+            0.36832570294083383,
+            0.2865139513910675,
+            0.12148299875039299
+          ]
+        },
+        {
+          "time": 0.09256006121163263,
+          "steps": 6,
+          "mean_core_density": 0.49901116520455013,
+          "mean_core_cell_volume": 0.1457414431597014,
+          "core_mass": 0.6512371664616369,
+          "core_inward_speed": -0.015998057367001373,
+          "fixed_cube_density": [
+            0.6171968086639485,
+            0.35887926263161996,
+            0.2810729896397812,
+            0.11978184438022367
+          ]
+        },
+        {
+          "time": 0.13884009181744894,
+          "steps": 9,
+          "mean_core_density": 0.48141210020781555,
+          "mean_core_cell_volume": 0.14720139988006745,
+          "core_mass": 0.6368685174661916,
+          "core_inward_speed": -0.023938967857246238,
+          "fixed_cube_density": [
+            0.59622430879366,
+            0.34893516761630905,
+            0.2752535550900073,
+            0.11812824369274
+          ]
+        },
+        {
+          "time": 0.18512012242326525,
+          "steps": 12,
+          "mean_core_density": 0.4636429462713447,
+          "mean_core_cell_volume": 0.1491394024837927,
+          "core_mass": 0.623305792311898,
+          "core_inward_speed": -0.031784662723154014,
+          "fixed_cube_density": [
+            0.5756471382987659,
+            0.3386402513237505,
+            0.26912146107215523,
+            0.1165052258982787
+          ]
+        },
+        {
+          "time": 0.23140015302908157,
+          "steps": 15,
+          "mean_core_density": 0.44565524076340535,
+          "mean_core_cell_volume": 0.1515166339900872,
+          "core_mass": 0.6103179563161149,
+          "core_inward_speed": -0.0395188171580057,
+          "fixed_cube_density": [
+            0.5552255083777743,
+            0.32808834120731056,
+            0.2627767924619951,
+            0.11491780726545957
+          ]
+        },
+        {
+          "time": 0.2776801836348979,
+          "steps": 18,
+          "mean_core_density": 0.4275787899656917,
+          "mean_core_cell_volume": 0.1543061878849366,
+          "core_mass": 0.5978686199256374,
+          "core_inward_speed": -0.04709866818267771,
+          "fixed_cube_density": [
+            0.5349800832377024,
+            0.3173988464105907,
+            0.2558910132006471,
+            0.11336991600040351
+          ]
+        },
+        {
+          "time": 0.3239602142407142,
+          "steps": 21,
+          "mean_core_density": 0.40957398943473267,
+          "mean_core_cell_volume": 0.1574882237973207,
+          "core_mass": 0.5859491769330838,
+          "core_inward_speed": -0.054484186723495774,
+          "fixed_cube_density": [
+            0.5150079887034006,
+            0.30667630849541766,
+            0.2477722981149567,
+            0.1118620458047489
+          ]
+        },
+        {
+          "time": 0.3702402448465305,
+          "steps": 24,
+          "mean_core_density": 0.3917844709209326,
+          "mean_core_cell_volume": 0.16104894990604646,
+          "core_mass": 0.574540369408198,
+          "core_inward_speed": -0.06165723124641002,
+          "fixed_cube_density": [
+            0.49541663694625987,
+            0.296001195995857,
+            0.23961578637292838,
+            0.11039132474491126
+          ]
+        },
+        {
+          "time": 0.41652027545234677,
+          "steps": 27,
+          "mean_core_density": 0.37432825076787585,
+          "mean_core_cell_volume": 0.1649793405620157,
+          "core_mass": 0.5636364431967196,
+          "core_inward_speed": -0.06860991132195847,
+          "fixed_cube_density": [
+            0.47628959518506603,
+            0.2854376430613814,
+            0.23147709916144596,
+            0.10895444229801772
+          ]
+        },
+        {
+          "time": 0.46280030605816314,
+          "steps": 30,
+          "mean_core_density": 0.35729399920166055,
+          "mean_core_cell_volume": 0.16927385226592687,
+          "core_mass": 0.5532126101097443,
+          "core_inward_speed": -0.07533792832893212,
+          "fixed_cube_density": [
+            0.4576934418381007,
+            0.2750351710808816,
+            0.2234016317433151,
+            0.10754868341402933
+          ]
+        },
+        {
+          "time": 0.5090803366639794,
+          "steps": 33,
+          "mean_core_density": 0.34073866222018606,
+          "mean_core_cell_volume": 0.1739295559922892,
+          "core_mass": 0.5432415770083687,
+          "core_inward_speed": -0.08184146436299981,
+          "fixed_cube_density": [
+            0.43965532833136767,
+            0.2648299336557878,
+            0.2154265416780675,
+            0.10617186576595951
+          ]
+        },
+        {
+          "time": 0.5553603672697958,
+          "steps": 36,
+          "mean_core_density": 0.32470563811400166,
+          "mean_core_cell_volume": 0.17894551967467492,
+          "core_mass": 0.5336988915119967,
+          "core_inward_speed": -0.08812261372711715,
+          "fixed_cube_density": [
+            0.4221937878878346,
+            0.2548508166649327,
+            0.20758229006331816,
+            0.10482219164972763
+          ]
+        },
+        {
+          "time": 0.6016403978756121,
+          "steps": 39,
+          "mean_core_density": 0.3092270624135277,
+          "mean_core_cell_volume": 0.18432236865560495,
+          "core_mass": 0.5245622334370352,
+          "core_inward_speed": -0.09418478172383304,
+          "fixed_cube_density": [
+            0.40532109299900815,
+            0.24512069737832856,
+            0.19989368153096887,
+            0.10349814730454159
+          ]
+        },
+        {
+          "time": 0.6479204284814284,
+          "steps": 42,
+          "mean_core_density": 0.29432526406350074,
+          "mean_core_cell_volume": 0.19006196629981248,
+          "core_mass": 0.5158109422527374,
+          "core_inward_speed": -0.10003232448056586,
+          "fixed_cube_density": [
+            0.38904404147807614,
+            0.2356573022953185,
+            0.19238067906197878,
+            0.10219842716298631
+          ]
+        },
+        {
+          "time": 0.6942004590872447,
+          "steps": 45,
+          "mean_core_density": 0.28001410217226563,
+          "mean_core_cell_volume": 0.1961671839230788,
+          "core_mass": 0.5074257102569152,
+          "core_inward_speed": -0.10567028051314718,
+          "fixed_cube_density": [
+            0.37336468033353626,
+            0.22647392056935045,
+            0.18505906803985037,
+            0.10092187862443154
+          ]
+        },
+        {
+          "time": 0.740480489693061,
+          "steps": 47,
+          "mean_core_density": 0.2662995665075019,
+          "mean_core_cell_volume": 0.20264333819680705,
+          "core_mass": 0.4993907873596375,
+          "core_inward_speed": -0.11110456224155789,
+          "fixed_cube_density": [
+            0.3582815974271108,
+            0.21757976397279644,
+            0.17794056408254055,
+            0.09966768705549808
+          ]
+        },
+        {
+          "time": 0.7867605202988773,
+          "steps": 49,
+          "mean_core_density": 0.2531820659420438,
+          "mean_core_cell_volume": 0.20949551749018847,
+          "core_mass": 0.4916896825269146,
+          "core_inward_speed": -0.11634102110316462,
+          "fixed_cube_density": [
+            0.3437894575764438,
+            0.208980993979698,
+            0.17103415164628932,
+            0.09843496921948956
+          ]
+        },
+        {
+          "time": 0.8330405509046935,
+          "steps": 51,
+          "mean_core_density": 0.24065714744875402,
+          "mean_core_cell_volume": 0.2167288360154463,
+          "core_mass": 0.48430588584260825,
+          "core_inward_speed": -0.1213853750472716,
+          "fixed_cube_density": [
+            0.32987976096795557,
+            0.20068104595657846,
+            0.16434628440792792,
+            0.09722283039327187
+          ]
+        },
+        {
+          "time": 0.87932058151051,
+          "steps": 53,
+          "mean_core_density": 0.22871613659779882,
+          "mean_core_cell_volume": 0.22434892803142376,
+          "core_mass": 0.4772237413434649,
+          "core_inward_speed": -0.1262434852128399,
+          "fixed_cube_density": [
+            0.3165415871247396,
+            0.19268093014833185,
+            0.1578810636772877,
+            0.09603043517488072
+          ]
+        },
+        {
+          "time": 0.9256006121163263,
+          "steps": 55,
+          "mean_core_density": 0.21734694274884844,
+          "mean_core_cell_volume": 0.23236187675961797,
+          "core_mass": 0.470428388128061,
+          "core_inward_speed": -0.13092131368342358,
+          "fixed_cube_density": [
+            0.30376203946475644,
+            0.1849795995497956,
+            0.1516405713826818,
+            0.0948569963485082
+          ]
+        },
+        {
+          "time": 0.9718806427221426,
+          "steps": 57,
+          "mean_core_density": 0.2065347675068375,
+          "mean_core_cell_volume": 0.24077415482882633,
+          "core_mass": 0.4639057133230604,
+          "core_inward_speed": -0.13542480958870926,
+          "fixed_cube_density": [
+            0.2915266411056472,
+            0.17757427655227948,
+            0.14562516657579166,
+            0.09370176685290338
+          ]
+        },
+        {
+          "time": 1.018160673327959,
+          "steps": 59,
+          "mean_core_density": 0.19626272266117062,
+          "mean_core_cell_volume": 0.24959257298717624,
+          "core_mass": 0.45764231315859877,
+          "core_inward_speed": -0.13975988642719314,
+          "fixed_cube_density": [
+            0.27981968508715926,
+            0.1704607427136382,
+            0.13983374939144758,
+            0.09256403667724712
+          ]
+        },
+        {
+          "time": 1.0644407039337753,
+          "steps": 61,
+          "mean_core_density": 0.18651236278764954,
+          "mean_core_cell_volume": 0.2588242330869831,
+          "core_mass": 0.451625453893834,
+          "core_inward_speed": -0.1439324177152813,
+          "fixed_cube_density": [
+            0.2686245353913454,
+            0.1636335926445689,
+            0.1342639942455818,
+            0.09144313536810508
+          ]
+        },
+        {
+          "time": 1.1107207345395915,
+          "steps": 63,
+          "mean_core_density": 0.1772641402683758,
+          "mean_core_cell_volume": 0.26847648595741624,
+          "core_mass": 0.445843035362384,
+          "core_inward_speed": -0.14794820453320834,
+          "fixed_cube_density": [
+            0.25792388765511565,
+            0.15708645662448104,
+            0.12891255549498584,
+            0.09033841443453146
+          ]
+        }
+      ],
+      "accepted_steps": 63,
+      "mean_core_density_fractional_change": -0.6674209501223698,
+      "mean_core_cell_volume_fractional_change": 0.8569396934845945,
+      "core_mass_fractional_change": -0.3476027459698058,
+      "fixed_cube_density_fractional_change": [
+        -0.6092337259138516,
+        -0.5833623049781318,
+        -0.5578203434348492,
+        -0.2672003538970976
+      ],
+      "face_counts": {
+        "hlld": 37800,
+        "hll_fallback": 0,
+        "upwind": 0
+      },
+      "first_sample_above_initial_core_density": null,
+      "first_sample_reaching_core_density_floor": null,
+      "first_samples_above_fixed_cube_initial_density": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "gates": {
+    "identical_initial_snapshots": {
+      "actual": true,
+      "relation": "==",
+      "limit": true,
+      "passed": true
+    },
+    "gravity/persistent_cell_count": {
+      "actual": true,
+      "relation": "==",
+      "limit": true,
+      "passed": true
+    },
+    "gravity/snapshots_box_volume": {
+      "actual": 2.220446049250313e-16,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "gravity/start_at_rest": {
+      "actual": true,
+      "relation": "==",
+      "limit": true,
+      "passed": true
+    },
+    "gravity/initial_temperature_error_k": {
+      "actual": 3.410605131648481e-13,
+      "relation": "<=",
+      "limit": 1e-09,
+      "passed": true
+    },
+    "gravity/initial_cloud_mass_error": {
+      "actual": 5.551115123125783e-16,
+      "relation": "<=",
+      "limit": 1e-12,
+      "passed": true
+    },
+    "gravity/initial_core_inward_acceleration": {
+      "actual": 0.7201530715363806,
+      "relation": ">=",
+      "limit": 0.1,
+      "passed": true
+    },
+    "gravity/relative_volume_closure": {
+      "actual": 2.220446049250313e-16,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "gravity/relative_gcl_error": {
+      "actual": 6.347021125333669e-15,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "gravity/relative_mass_error": {
+      "actual": 1.956148633834458e-15,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "gravity/relative_momentum_error": {
+      "actual": 3.396434014144653e-16,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "gravity/relative_energy_work_error": {
+      "actual": 6.600652179606663e-15,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "gravity/relative_kick_work_error": {
+      "actual": 1.1783650493750611e-16,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "gravity/positive_accepted_and_predictor_gas": {
+      "actual": true,
+      "relation": "==",
+      "limit": true,
+      "passed": true
+    },
+    "control/persistent_cell_count": {
+      "actual": true,
+      "relation": "==",
+      "limit": true,
+      "passed": true
+    },
+    "control/snapshots_box_volume": {
+      "actual": 2.220446049250313e-16,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "control/start_at_rest": {
+      "actual": true,
+      "relation": "==",
+      "limit": true,
+      "passed": true
+    },
+    "control/initial_temperature_error_k": {
+      "actual": 3.410605131648481e-13,
+      "relation": "<=",
+      "limit": 1e-09,
+      "passed": true
+    },
+    "control/initial_cloud_mass_error": {
+      "actual": 5.551115123125783e-16,
+      "relation": "<=",
+      "limit": 1e-12,
+      "passed": true
+    },
+    "control/relative_volume_closure": {
+      "actual": 2.220446049250313e-16,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "control/relative_gcl_error": {
+      "actual": 8.026821386755318e-15,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "control/relative_mass_error": {
+      "actual": 2.1734984820382866e-15,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "control/relative_momentum_error": {
+      "actual": 8.748108942915065e-17,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "control/relative_energy_work_error": {
+      "actual": 1.7161695666977323e-15,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "control/relative_kick_work_error": {
+      "actual": 0.0,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "control/positive_accepted_and_predictor_gas": {
+      "actual": true,
+      "relation": "==",
+      "limit": true,
+      "passed": true
+    },
+    "core_inward_speed": {
+      "actual": 0.3088502789048336,
+      "relation": ">=",
+      "limit": 0.01,
+      "passed": true
+    },
+    "core_inward_speed_gain_over_control": {
+      "actual": 0.4567984834380419,
+      "relation": ">=",
+      "limit": 0.02,
+      "passed": true
+    },
+    "core_density_gain_from_initial": {
+      "actual": 0.24558101017248912,
+      "relation": ">=",
+      "limit": 0.005,
+      "passed": true
+    },
+    "core_density_gain_over_control": {
+      "actual": 2.745217898213343,
+      "relation": ">=",
+      "limit": 0.01,
+      "passed": true
+    },
+    "core_volume_reduction_from_initial": {
+      "actual": 0.36358719866695854,
+      "relation": ">=",
+      "limit": 0.005,
+      "passed": true
+    },
+    "core_volume_reduction_vs_control": {
+      "actual": 0.6572786916204065,
+      "relation": ">=",
+      "limit": 0.01,
+      "passed": true
+    }
+  }
+}

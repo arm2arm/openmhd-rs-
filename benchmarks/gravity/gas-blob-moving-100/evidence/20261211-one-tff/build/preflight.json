@@ -1,0 +1,48 @@
+{
+  "id": "gas-blob-moving-100-periodic-v1",
+  "passed": true,
+  "gates": {
+    "preflight/persistent_cell_count": {
+      "actual": true,
+      "relation": "==",
+      "limit": true,
+      "passed": true
+    },
+    "preflight/snapshots_box_volume": {
+      "actual": 0.0,
+      "relation": "<=",
+      "limit": 1e-10,
+      "passed": true
+    },
+    "preflight/start_at_rest": {
+      "actual": true,
+      "relation": "==",
+      "limit": true,
+      "passed": true
+    },
+    "preflight/initial_temperature_error_k": {
+      "actual": 3.410605131648481e-13,
+      "relation": "<=",
+      "limit": 1e-09,
+      "passed": true
+    },
+    "preflight/initial_cloud_mass_error": {
+      "actual": 5.551115123125783e-16,
+      "relation": "<=",
+      "limit": 1e-12,
+      "passed": true
+    },
+    "preflight/initial_core_inward_acceleration": {
+      "actual": 0.7201530715363806,
+      "relation": ">=",
+      "limit": 0.1,
+      "passed": true
+    },
+    "guard_regression": {
+      "actual": 1,
+      "relation": "==",
+      "limit": 1,
+      "passed": true
+    }
+  }
+}
