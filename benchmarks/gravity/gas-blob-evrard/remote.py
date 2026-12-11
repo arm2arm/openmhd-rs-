@@ -99,5 +99,32 @@ def run():
     raise SystemExit(rc)
 
 
+def checks():
+    from remote import OUTPUT, SOURCE, WORK, environment, verify_source
+
+    snapshot = json.loads((WORK / "snapshot.json").read_text())
+    verify_source(snapshot)
+    env = dict(environment(), CARGO_BUILD_JOBS="4", RUST_TEST_THREADS="4")
+    receipt = dict(source_revision=snapshot["source_revision"], commands=[])
+    tasks = {
+        "workspace-clippy.log": ["cargo", "clippy", "--all-targets", "--all-features", "--locked"],
+        "workspace-tests.log": ["cargo", "test", "--workspace", "--locked"],
+    }
+    for name, args in tasks.items():
+        path = OUTPUT / name
+        start = time.monotonic()
+        with path.open("wb") as stream:
+            try:
+                rc = subprocess.run(args, cwd=SOURCE, env=env, stdout=stream, stderr=subprocess.STDOUT,
+                                    timeout=600).returncode
+            except subprocess.TimeoutExpired:
+                rc = 124
+        receipt["commands"].append(dict(command=args, output=name, returncode=rc,
+                                        elapsed_seconds=time.monotonic()-start, sha256=sha(path)))
+        save(OUTPUT / "workspace-checks.json", receipt)
+    verify_source(snapshot)
+    raise SystemExit(int(any(c["returncode"] for c in receipt["commands"])))
+
+
 if __name__ == "__main__":
-    {"build": build, "run": run}[sys.argv[1]]()
+    {"build": build, "run": run, "checks": checks}[sys.argv[1]]()

@@ -48,3 +48,4 @@ Order	UTC date	Series	Local label	Change
 47	2026-12-11	cloud	cef1e942	Archive the passing one-free-fall-time cloud pair
 48	2026-12-11	evrard	de00a36c	Freeze the unstructured Evrard-style gas collapse pilot
 49	2026-12-11	evrard	fde9f0e8	Add the periodic Voronoi slice renderer and timing report
+50	2026-12-11	evrard	bd863926	Stage bounded REANA workspace regression checks
