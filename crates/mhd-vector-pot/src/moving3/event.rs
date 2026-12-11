@@ -16,7 +16,10 @@ pub use refinement::{
     EventRefinementRejection3, EventRefinementReport3,
 };
 use std::collections::{BTreeMap, BTreeSet, btree_map::Entry};
-use std::sync::Arc;
+use std::{
+    sync::Arc,
+    time::{Duration, Instant},
+};
 
 /// An isolated branch of the S-EVENT experiment. Each returned ledger comes
 /// from the two Riemann stages that actually advance the branch state.
@@ -27,6 +30,7 @@ pub struct FrozenEventBranch3<'a> {
     knots: Vec<u32>,
     cursor: usize,
     required: Option<&'a BTreeMap<u32, BTreeSet<FaceKey3>>>,
+    indexed_endpoints: bool,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -92,6 +96,19 @@ pub struct EventStep3 {
     pub report: StepReport3,
     pub ledger: HeunFaceLedger3,
     pub predictor: PredictorState3,
+}
+
+#[derive(Default)]
+pub struct EventStepTimes3 {
+    pub tessellation: Duration,
+    pub operators: Duration,
+    pub heun_and_ledger: Duration,
+}
+
+enum EventPhase {
+    Tessellation,
+    Operators,
+    HeunAndLedger,
 }
 
 fn event_cloud(
@@ -282,6 +299,20 @@ impl PeriodicMhd3 {
         Ok(branch)
     }
 
+    /// Use the exact indexed periodic clipper to build the endpoints on this
+    /// certified gas trajectory. Clock knots and physical witness checks are
+    /// identical to the default branch. The origin state uses its usual builder.
+    pub fn certified_indexed_gas_event_branch<'a>(
+        &'a self,
+        level: u8,
+        plan: &'a CertifiedEventPlan3,
+    ) -> Result<FrozenEventBranch3<'a>> {
+        self.check_unmagnetized_event_gas()?;
+        let mut branch = self.certified_event_branch(level, plan)?;
+        branch.indexed_endpoints = true;
+        Ok(branch)
+    }
+
     /// Start a private dyadic trial from this accepted state. The finest-branch
     /// decision needs separate coverage, physical exchange and convergence checks.
     pub fn event_branch(
@@ -328,6 +359,7 @@ impl PeriodicMhd3 {
             knots,
             cursor: 0,
             required: None,
+            indexed_endpoints: false,
         })
     }
 }
@@ -354,9 +386,34 @@ impl FrozenEventBranch3<'_> {
         self.advance_with_parent_endpoint(None)
     }
 
+    /// Measure the same accepted advance without selecting a different clock.
+    pub fn advance_timed(&mut self) -> Result<Option<(EventStep3, EventStepTimes3)>> {
+        let mut previous = Instant::now();
+        let mut times = EventStepTimes3::default();
+        let step = self.advance_observed(None, |phase| {
+            let now = Instant::now();
+            let elapsed = now.duration_since(previous);
+            previous = now;
+            match phase {
+                EventPhase::Tessellation => times.tessellation = elapsed,
+                EventPhase::Operators => times.operators = elapsed,
+                EventPhase::HeunAndLedger => times.heun_and_ledger = elapsed,
+            }
+        })?;
+        Ok(step.map(|step| (step, times)))
+    }
+
     fn advance_with_parent_endpoint(
         &mut self,
         parent: Option<&Self>,
+    ) -> Result<Option<EventStep3>> {
+        self.advance_observed(parent, |_| {})
+    }
+
+    fn advance_observed(
+        &mut self,
+        parent: Option<&Self>,
+        mut observe: impl FnMut(EventPhase),
     ) -> Result<Option<EventStep3>> {
         let Some(&next) = self.knots.get(self.cursor + 1) else {
             return Ok(None);
@@ -373,25 +430,37 @@ impl FrozenEventBranch3<'_> {
         let shared = parent.filter(|parent| {
             std::ptr::eq(self.base, parent.base)
                 && self.clock == parent.clock
+                && self.indexed_endpoints == parent.indexed_endpoints
                 && parent.knots[parent.cursor] == next
         });
-        let end = if let Some(parent) = shared {
-            Arc::clone(&parent.trial.epoch)
-        } else {
-            let sites = event_cloud(
-                self.base.geometry(),
-                &self.base.velocity,
-                interval.end.elapsed_arg,
-                self.base.epoch.translation,
-            )?;
-            Arc::new(Epoch::new_with_translation(
-                self.base.geometry().domain(),
-                &sites,
+        let support = match shared {
+            Some(_) => None,
+            None => {
+                let sites = event_cloud(
+                    self.base.geometry(),
+                    &self.base.velocity,
+                    interval.end.elapsed_arg,
+                    self.base.epoch.translation,
+                )?;
+                let domain = self.base.geometry().domain();
+                Some(if self.indexed_endpoints {
+                    HalfSpaceOracle3::build_supported_indexed_periodic(domain, &sites)?
+                } else {
+                    Epoch::support_at(domain, &sites)?
+                })
+            }
+        };
+        observe(EventPhase::Tessellation);
+        let end = match support {
+            Some(support) => Arc::new(Epoch::from_support(
+                support,
                 &self.base.velocity,
                 self.trial.methods,
                 self.base.epoch.translation,
-            )?)
+            )?),
+            None => Arc::clone(&shared.expect("a reused endpoint has a parent").trial.epoch),
         };
+        observe(EventPhase::Operators);
         let parent_epoch = self.base.geometry().epoch();
         let clock = self.clock;
         let required = self.required;
@@ -428,6 +497,7 @@ impl FrozenEventBranch3<'_> {
                 Ok((ledger, PredictorState3::capture(s)?))
             },
         )?;
+        observe(EventPhase::HeunAndLedger);
         self.cursor += 1;
         Ok(Some(EventStep3 {
             interval,

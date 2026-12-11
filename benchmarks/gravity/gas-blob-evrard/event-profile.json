@@ -1,0 +1,12 @@
+{
+  "registration_sha256": "c334fe313c0c11312cf99916e8f91bdd8fdb806124ace1efbcf30c7f91fbb65c",
+  "retained_archive": "evidence/20261211/pilot-team16/stdout.txt",
+  "retained_archive_sha256": "7d6e85ddf9c6bed7aaf6e11df1e429e547f103084d96edb587dc69c0d03ce541",
+  "last_frame": 3,
+  "end_time": 0.07500000000000001,
+  "event_microsteps": 258,
+  "compute_cpus": 16,
+  "compute_memory": "8Gi",
+  "timeout_seconds": 600,
+  "max_event_time_ratio": 0.8
+}

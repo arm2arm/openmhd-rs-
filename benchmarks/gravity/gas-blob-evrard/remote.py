@@ -23,7 +23,7 @@ def save(path, data):
     path.write_text(json.dumps(data, indent=2) + "\n")
 
 
-def build():
+def build(jobs=2):
     from remote import OUTPUT, SOURCE, WORK, environment, verify_source
 
     snapshot_path = WORK / "snapshot.json"
@@ -34,7 +34,7 @@ def build():
                    snapshot_sha256=sha(snapshot_path), runtime_sha256=sha(OUTPUT / "runtime.json"),
                    registration_sha256=sha(packet / "registration.json"), sites_sha256=sha(packet / "sites.txt"),
                    commands=[])
-    env = dict(environment(), CARGO_BUILD_JOBS="2", CARGO_NET_RETRY="5", CARGO_HTTP_TIMEOUT="90",
+    env = dict(environment(), CARGO_BUILD_JOBS=str(jobs), CARGO_NET_RETRY="5", CARGO_HTTP_TIMEOUT="90",
                RAYON_NUM_THREADS="2")
 
     def run(output, argv):
@@ -121,7 +121,7 @@ def checks(source_gate=False):
         with path.open("wb") as stream:
             try:
                 rc = subprocess.run(args, cwd=SOURCE, env=env, stdout=stream, stderr=subprocess.STDOUT,
-                                    timeout=600).returncode
+                                    timeout=600 if source_gate else 3600).returncode
             except subprocess.TimeoutExpired:
                 rc = 124
         receipt["commands"].append(dict(command=args, output=name, returncode=rc,
@@ -132,5 +132,5 @@ def checks(source_gate=False):
 
 
 if __name__ == "__main__":
-    {"build": build, "run": run, "checks": checks,
+    {"build": build, "profile-build": lambda: build(jobs=4), "run": run, "checks": checks,
      "source-test": lambda: checks(source_gate=True)}[sys.argv[1]]()

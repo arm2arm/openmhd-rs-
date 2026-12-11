@@ -4,12 +4,13 @@ use galaxy_types::CellId;
 use mhd_core::{Conservative, IdealGas, dot};
 use mhd_vector_pot::moving3::{
     CellState3, Model3, PeriodicMhd3, PredictorState3, Result, StepReport3,
-    event::CertifiedEventLimits3,
+    event::{CertifiedEventLimits3, EventStep3, EventStepTimes3},
 };
 use moving_mesh::three_d::{
     Boundary3, CellGeometry3, Domain3, Generator3, Image3, ValidatedGeometry3,
     kinetic::{clock::DyadicClock3, contact::topology::FaceTopologyLimits3},
 };
+use std::hash::{DefaultHasher, Hash, Hasher};
 use std::io::{self, Write};
 use std::sync::OnceLock;
 use std::time::Instant;
@@ -378,7 +379,52 @@ fn snapshot(gas: &PeriodicMhd3, frame: usize, macros: usize) -> Result<()> {
     Ok(())
 }
 
-fn advance(gas: &mut PeriodicMhd3, budget: &mut Budget, clock: DyadicClock3) -> Result<()> {
+#[derive(Clone, Copy)]
+enum EventProfile {
+    Baseline,
+    Indexed,
+}
+
+fn fingerprint(step: &EventStep3, state: &PeriodicMhd3) -> u64 {
+    let mut hash = DefaultHasher::new();
+    for cell in state.geometry().cells() {
+        cell.generator.id.hash(&mut hash);
+        cell.generator.position.map(f64::to_bits).hash(&mut hash);
+        cell.generator.winding.hash(&mut hash);
+        cell.volume.to_bits().hash(&mut hash);
+        cell.centroid_offset.map(f64::to_bits).hash(&mut hash);
+    }
+    for cell in step.predictor.cells.iter().chain(state.cells()) {
+        cell.conserved.map(f64::to_bits).hash(&mut hash);
+        cell.potential.map(f64::to_bits).hash(&mut hash);
+        cell.phi.to_bits().hash(&mut hash);
+    }
+    for (key, row) in step.ledger.faces() {
+        key.hash(&mut hash);
+        for sample in [row.old, row.predictor] {
+            sample.area.to_bits().hash(&mut hash);
+            sample.rate.map(f64::to_bits).hash(&mut hash);
+        }
+        [
+            row.predictor_raw_swept_volume,
+            row.predictor_swept_volume_correction,
+            row.raw_swept_volume,
+            row.swept_volume_correction,
+        ]
+        .map(f64::to_bits)
+        .hash(&mut hash);
+        row.predictor_gcl_exchange.map(f64::to_bits).hash(&mut hash);
+        row.gcl_exchange.map(f64::to_bits).hash(&mut hash);
+    }
+    hash.finish()
+}
+
+fn advance(
+    gas: &mut PeriodicMhd3,
+    budget: &mut Budget,
+    clock: DyadicClock3,
+    profile: Option<EventProfile>,
+) -> Result<()> {
     let interval = clock.interval(0, clock.ticks())?;
     match gas.step_with_certified_predictor(interval.step_arg, SMOOTH_IMAGES) {
         Ok((report, predictor)) => {
@@ -405,10 +451,53 @@ fn advance(gas: &mut PeriodicMhd3, budget: &mut Budget, clock: DyadicClock3) -> 
         plan.candidate_clouds(),
         start.elapsed().as_secs_f64()
     );
-    let mut branch = gas.certified_event_branch(LEVEL, &plan)?;
+    let mut branch = match profile {
+        Some(EventProfile::Indexed) => gas.certified_indexed_gas_event_branch(LEVEL, &plan)?,
+        _ => gas.certified_event_branch(LEVEL, &plan)?,
+    };
+    if profile.is_some() {
+        let mut hash = DefaultHasher::new();
+        branch.knots().hash(&mut hash);
+        for witness in plan.witnesses() {
+            witness.face.hash(&mut hash);
+            witness.component.hash(&mut hash);
+            witness.root_bounds.hash(&mut hash);
+            witness.root_fraction_bits.hash(&mut hash);
+            witness.stage.tick.hash(&mut hash);
+            witness.stage.time_arg.to_bits().hash(&mut hash);
+            witness.stage.elapsed_arg.to_bits().hash(&mut hash);
+        }
+        println!(
+            "plan_fingerprint {} {:016x}",
+            branch.knots().len(),
+            hash.finish()
+        );
+    }
     let mut previous: Vec<_> = gas.geometry().faces().iter().map(|face| face.key).collect();
-    while let Some(step) = branch.advance()? {
+    let mut times = EventStepTimes3::default();
+    let mut steps = 0;
+    loop {
+        let next = if profile.is_some() {
+            branch.advance_timed()?.map(|(step, sample)| {
+                times.tessellation += sample.tessellation;
+                times.operators += sample.operators;
+                times.heun_and_ledger += sample.heun_and_ledger;
+                step
+            })
+        } else {
+            branch.advance()?
+        };
+        let Some(step) = next else { break };
+        steps += 1;
         let state = branch.state();
+        if profile.is_some() {
+            println!(
+                "step_fingerprint {} {} {:016x}",
+                step.interval.begin.tick,
+                step.interval.end.tick,
+                fingerprint(&step, state),
+            );
+        }
         let next: Vec<_> = state
             .geometry()
             .faces()
@@ -440,10 +529,18 @@ fn advance(gas: &mut PeriodicMhd3, budget: &mut Budget, clock: DyadicClock3) -> 
         }
     }
     *gas = branch.finish_certified()?;
+    if profile.is_some() {
+        println!(
+            "event_profile {steps} {:.9} {:.9} {:.9}",
+            times.tessellation.as_secs_f64(),
+            times.operators.as_secs_f64(),
+            times.heun_and_ledger.as_secs_f64(),
+        );
+    }
     Ok(())
 }
 
-fn run(name: &str, frames: usize) -> Result<()> {
+fn run(name: &str, frames: usize, profile: Option<EventProfile>) -> Result<()> {
     let start = Instant::now();
     println!("case gas-blob-evrard-v1 {name}");
     println!("team {}", moving_mesh::parallel::team_size());
@@ -486,7 +583,7 @@ fn run(name: &str, frames: usize) -> Result<()> {
                 .map(|(cell, q)| (cell.generator.id, q.velocity))
                 .collect();
             gas.rebind_unmagnetized_event_velocity(velocity)?;
-            advance(&mut gas, &mut budget, clock)?;
+            advance(&mut gas, &mut budget, clock, profile)?;
             acceleration = forces(&mesh, &gas)?;
             budget.kick(&mut gas, &acceleration, 0.5 * dt)?;
             macros += 1;
@@ -510,9 +607,13 @@ fn run(name: &str, frames: usize) -> Result<()> {
 fn main() -> Result<()> {
     let threads = std::env::var("RAYON_NUM_THREADS").map_or(Ok(1), |value| value.parse())?;
     moving_mesh::parallel::with_threads(threads, || match std::env::args().nth(1).as_deref() {
-        Some("initial") => run("initial", 0),
-        Some("pilot") => run("pilot", PILOT_FRAMES),
-        Some("long") => run("long", LONG_FRAMES),
-        _ => Err("usage: gas-blob-evrard {initial|pilot|long}".into()),
+        Some("initial") => run("initial", 0, None),
+        Some("pilot") => run("pilot", PILOT_FRAMES, None),
+        Some("long") => run("long", LONG_FRAMES, None),
+        Some("profile-baseline") => run("profile-baseline", 3, Some(EventProfile::Baseline)),
+        Some("profile-indexed") => run("profile-indexed", 3, Some(EventProfile::Indexed)),
+        _ => Err(
+            "usage: gas-blob-evrard {initial|pilot|long|profile-baseline|profile-indexed}".into(),
+        ),
     })?
 }
