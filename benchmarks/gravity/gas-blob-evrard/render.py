@@ -24,9 +24,9 @@ FPS = 12
 def clip(poly, normal, bound):
     out = []
     left = poly[-1]
-    dleft = float(left @ normal - bound)
+    dleft = float(left[0]*normal[0] + left[1]*normal[1] - bound)
     for right in poly:
-        dright = float(right @ normal - bound)
+        dright = float(right[0]*normal[0] + right[1]*normal[1] - bound)
         if (dleft <= 0.) != (dright <= 0.):
             out.append((dleft * right - dright * left) / (dleft - dright))
         if dright <= 0.:
@@ -39,6 +39,11 @@ def area(poly):
     a = poly - poly[0]
     b = np.roll(a, -1, axis=0)
     return 0.5 * abs(float(np.sum(a[:, 0]*b[:, 1] - a[:, 1]*b[:, 0])))
+
+
+def plane_values(normals, vertices):
+    return (normals[:, 0, None]*vertices[None, :, 0]
+            + normals[:, 1, None]*vertices[None, :, 1])
 
 
 def power_slice(rows, extent):
@@ -55,7 +60,7 @@ def power_slice(rows, extent):
     norms = np.sum(points**2, axis=1)
     rectangle = np.asarray([(-extent, -extent), (extent, -extent),
                             (extent, extent), (-extent, extent)])
-    power_at_corners = norms[:, None] - 2*planar @ rectangle.T
+    power_at_corners = norms[:, None] - 2*plane_values(planar, rectangle)
     result = []
     max_violation = 0.
     for i, p in enumerate(planar):
@@ -73,14 +78,14 @@ def power_slice(rows, extent):
                 break
         if len(poly) < 3:
             continue
-        candidates = np.flatnonzero(np.max(normal @ poly.T - bound[:, None], axis=1) > 0.)
+        candidates = np.flatnonzero(np.max(plane_values(normal, poly) - bound[:, None], axis=1) > 0.)
         for j in candidates:
             poly = clip(poly, normal[j], bound[j])
             if len(poly) < 3:
                 break
         if len(poly) < 3 or area(poly) <= 1e-14:
             continue
-        violation = float(np.max(normal @ poly.T - bound[:, None]))
+        violation = float(np.max(plane_values(normal, poly) - bound[:, None]))
         if violation > 2e-11:
             raise ValueError(f"Incorrect power-cell vertex, owner image {i}, residual {violation}")
         max_violation = max(max_violation, violation)
@@ -93,7 +98,7 @@ def power_slice(rows, extent):
 
 def picture(frame, dest, mode, last_time, initial_density_max):
     fig, axis = plt.subplots(figsize=(8, 7), dpi=144, facecolor="#0e1621")
-    fig.subplots_adjust(left=0.13, right=0.86, top=0.82, bottom=0.12)
+    fig.subplots_adjust(left=0.13, right=0.86, top=0.82, bottom=0.15)
     xy_limit = G["box"]/2
     rows = frame["cells"]
     clipped, coverage = power_slice(rows, xy_limit)
@@ -121,7 +126,8 @@ def picture(frame, dest, mode, last_time, initial_density_max):
     fig.text(0.13, 0.89,
              f"t = {time:.3f} dynamical units  ·  {time*TIME_UNIT_YEARS/1000:.2f} kyr",
              color="#d3e2ec", fontsize=11)
-    fig.text(0.13, 0.05, f"Central xy slice  ·  100 moving Voronoi cells  ·  {mode} through t={last_time:.3f}",
+    owners = "100 Voronoi cells" if last_time == 0 else "100 moving Voronoi cells"
+    fig.text(0.13, 0.05, f"Central xy slice  ·  {owners}  ·  {mode} through t={last_time:.3f}",
              color="#b9ccdb", fontsize=10)
     fig.savefig(dest, dpi=144)
     plt.close(fig)
