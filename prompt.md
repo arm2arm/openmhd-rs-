@@ -1743,6 +1743,14 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 >
 > Reply with the new head SHA, the mergeable state and the check results.
 
+**18:49:05 · Orca**
+
+> pick some task which can be developed without interruption or distraction of other parallel developments,  which milestone or issue could be tackled now?
+
+**18:50:48 · Orca**
+
+> ok go
+
 **19:50:29 · Codex (user, in this session)**
 
 > do we need to keep them running up to end? looks very slow, can we speedup?
@@ -1847,7 +1855,11 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > The owner asked to fix the merge conflict on PR #98 (https://github.com/arm2arm/openmhd-rs-/pull/98). It is CONFLICTING because I merged PR #97 into main at 23:21 CET (merge commit c53b957d). #97 also appends to prompt.md; it is the only file both PRs touch. Please fetch origin and merge origin/main into arm2arm/dual-energy-vortex-results with a merge commit. Do not rebase or force-push, so freeze amendments ec1aee7c and e76f386b stay reachable at their SHAs. Resolve prompt.md by keeping all entries in chronological order and change nothing else. Push, confirm GitHub shows MERGEABLE, and watch the checks until they pass. Keep the PR a draft until the endpoint evaluation is in, and do not touch jobs 1580 and 1581. Reply with the new head, the mergeable state and the checks.
 
-## 2026-12-11 UTC
+## 2026-12-11
+
+**00:41:15 · Codex (user, in this session)**
+
+> we have merge conflicts: https://github.com/arm2arm/openmhd-rs-/pull/96
 
 **05:53:46 · Orca (coordinator dispatch, time recorded when filed)**
 
@@ -1871,6 +1883,19 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > - You own the pull request you open until it is ready to merge: watch its checks and reviews, fix what fails or is asked, then report.
 > - Report when the design and frozen criteria are pushed, and again with the results: a table of local-step vs global-step differences against the frozen tolerances, the conservation checks, the restart identity, and wall-time speedup.
 
+**05:53:58 · Orca (owner task relayed through the coordinator; time recorded when filed)**
+
+> Fix PR #96 conflict after #98 merge
+> PR #96 (https://github.com/arm2arm/openmhd-rs-/pull/96, branch arm2arm/c1-matched-box-replay) is CONFLICTING again. On the owner's OK I merged PR #98 into main at 11f00d9d, and both PRs append to prompt.md.
+>
+> Please fix it the same way as last time:
+> - merge origin/main into arm2arm/c1-matched-box-replay with a merge commit (no rebase, no force-push);
+> - keep every prompt.md entry from both sides in chronological order;
+> - run the C1 cosmology tests, push, and watch the three CI checks;
+> - report the new head, mergeability and check results.
+>
+> Do not merge #96, mark it ready or change its draft state, and do not comment on, label or close any GitHub issue.
+
 **07:26:05 · Orca (owner decision relayed by coordinator, time recorded when filed)**
 
 > The owner decided both questions on PR #100. Please go ahead in this order.
@@ -1888,3 +1913,11 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > 5. Report to me twice: with the job IDs once the solver has started and its traces are stepping, and again with the endpoint evaluation against the frozen 64³ criteria.
 >
 > As before: no merge, keep PR #100 a draft, and do not comment on, label or close GitHub issues.
+
+**12:14:21 · Orca (owner request relayed through the coordinator; time recorded when filed)**
+
+> The bot owner explicitly asked to put the 2D disk simulations on GitHub, merge that work, and publish a new OpenMHD-RS development progress report with the movies on their blog.
+
+**12:25:49 · Orca (user, in this session)**
+
+> in the Rotating gas disks on a moving Voronoi mesh tables put small thumbnails from movies to have an impression wht user will see.
