@@ -21,11 +21,11 @@ BUILD_LOGS = ("fmt.log", "compile.log", "clippy.log", "initial.txt", "initial.js
 PROGRAM = "gas-blob-evrard.gz"
 
 
-def prepare_build(dest, checks=False):
+def prepare_build(dest, mode):
     freezer = common.freezer
     accepted = freezer.allowed
     root_files = {"Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "reana/remote.py"}
-    if checks:
+    if mode == "checks":
         root_files.add("docs/galaxy/fixtures/geometry3_analytic_v1.json")
     prefixes = ("crates/", "apps/", str(HERE.relative_to(ROOT)) + "/")
     freezer.allowed = lambda p: accepted(p) and (
@@ -38,10 +38,13 @@ def prepare_build(dest, checks=False):
         raise ValueError("Commit the frozen registration and implementation first")
     shutil.copyfile(HERE / "remote.py", dest / "evrard.py")
     metadata["upload_sha256"]["evrard.py"] = sha(dest / "evrard.py")
-    outputs = (["workspace-checks.json", "workspace-clippy.log", "workspace-tests.log"] if checks
-               else ["build.json", PROGRAM, *BUILD_LOGS])
-    job = (common.step("checks", "python3 evrard.py checks", 4, "8Gi") if checks
-           else common.step("build", "python3 evrard.py build", 2, "4Gi"))
+    outputs = {
+        "checks": ["workspace-checks.json", "workspace-clippy.log", "workspace-tests.log"],
+        "source-test": ["workspace-checks.json", "source-test.log"],
+        "build": ["build.json", PROGRAM, *BUILD_LOGS],
+    }[mode]
+    job = common.step(mode, "python3 evrard.py " + mode, 2 if mode == "build" else 4,
+                      "4Gi" if mode == "build" else "8Gi")
     config = common.workflow(dest, ["snapshot.json", *sorted(metadata["upload_sha256"])],
         ["runtime.json", *outputs],
         [common.step("prepare", "python3 remote.py prepare", 2, "4Gi"), job])
@@ -109,7 +112,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("stem")
-    parser.add_argument("case", choices=["build", "pilot", "long", "checks"])
+    parser.add_argument("case", choices=["build", "pilot", "long", "checks", "source-test"])
     parser.add_argument("--collect-only", action="store_true")
     parser.add_argument("--resources", type=Path, help="frozen resource-only profile for a case")
     args = parser.parse_args()
@@ -122,8 +125,8 @@ def main():
     name = f"{args.stem}-{args.case}"
     command = ["reana-client"]
     if not args.collect_only:
-        if args.case in {"build", "checks"}:
-            prepare_build(dest, checks=args.case == "checks")
+        if args.case in {"build", "checks", "source-test"}:
+            prepare_build(dest, args.case)
         else:
             prepare_case(dest, args.case, args.resources)
         common.submit(command, dest, name)

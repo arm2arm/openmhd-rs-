@@ -100,7 +100,7 @@ def run():
     raise SystemExit(rc)
 
 
-def checks():
+def checks(source_gate=False):
     from remote import OUTPUT, SOURCE, WORK, environment, verify_source
 
     snapshot = json.loads((WORK / "snapshot.json").read_text())
@@ -111,6 +111,10 @@ def checks():
         "workspace-clippy.log": ["cargo", "clippy", "--all-targets", "--all-features", "--locked"],
         "workspace-tests.log": ["cargo", "test", "--workspace", "--locked"],
     }
+    if source_gate:
+        tasks = {"source-test.log": ["cargo", "test", "--locked", "-p", "mhd-vector-pot", "--lib",
+                                    "moving3::tests::unmagnetized_event_source_preserves_heat_and_uncertified_motion_guard",
+                                    "--", "--exact"]}
     for name, args in tasks.items():
         path = OUTPUT / name
         start = time.monotonic()
@@ -128,4 +132,5 @@ def checks():
 
 
 if __name__ == "__main__":
-    {"build": build, "run": run, "checks": checks}[sys.argv[1]]()
+    {"build": build, "run": run, "checks": checks,
+     "source-test": lambda: checks(source_gate=True)}[sys.argv[1]]()

@@ -2385,6 +2385,70 @@ mod tests {
     }
 
     #[test]
+    fn unmagnetized_event_source_preserves_heat_and_uncertified_motion_guard() {
+        let sites = cubic_jitter_sites();
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let mut sim = PeriodicMhd3::from_conserved_integrals(
+            domain,
+            &sites,
+            sites.iter().map(|g| (g.id, [0.; 3])).collect(),
+            Model3 {
+                eos: IdealGas::new(5. / 3.).unwrap(),
+                mean_field: [0.; 3],
+                reference_velocity: [0.; 3],
+                field_scale: 1.,
+            },
+            |geometry, owner| {
+                let volume = geometry.cell(owner)?.volume;
+                Ok(CellState3 {
+                    conserved: [volume, 0., 0., 0., 1.5 * volume],
+                    potential: [0.; 3],
+                    phi: 0.,
+                })
+            },
+        )
+        .unwrap();
+        let velocity = sites
+            .iter()
+            .enumerate()
+            .map(|(i, g)| (g.id, [0.01 * i as f64, 0., 0.]))
+            .collect::<BTreeMap<_, _>>();
+        assert!(
+            sim.set_unmagnetized_product_velocity(velocity.clone())
+                .is_err()
+        );
+        sim.rebind_unmagnetized_event_velocity(velocity).unwrap();
+        assert!(sim.step(0.001).is_err());
+        let good = vec![[2., -1., 0.5]; sites.len()];
+        assert!(sim.kick_fixed_unmagnetized_gas(&good, 0.125).is_err());
+        assert!(sim.kick_product_unmagnetized_gas(&good, 0.125).is_err());
+        let before = sim.cells().to_vec();
+        let mut bad = good.clone();
+        bad.last_mut().unwrap()[2] = f64::NAN;
+        assert!(sim.kick_event_unmagnetized_gas(&bad, 0.125).is_err());
+        assert!(
+            sim.cells()
+                .iter()
+                .zip(&before)
+                .all(|(a, b)| a.conserved == b.conserved)
+        );
+
+        sim.kick_event_unmagnetized_gas(&good, 0.125).unwrap();
+        for ((new, old), q) in sim.cells().iter().zip(&before).zip(sim.primitives()) {
+            assert_eq!(new.conserved[0], old.conserved[0]);
+            assert_eq!(new.conserved[1], 0.25 * old.conserved[0]);
+            assert_eq!(new.conserved[2], -0.125 * old.conserved[0]);
+            assert_eq!(new.conserved[3], 0.0625 * old.conserved[0]);
+            assert!((q.pressure - 1.).abs() < 1e-14);
+        }
+        assert_eq!(sim.time(), 0.);
+    }
+
+    #[test]
     fn supplied_magnetic_target_preserves_material_pressure_and_the_accepted_state() {
         let domain = Domain3 {
             anchor: [0.; 3],
