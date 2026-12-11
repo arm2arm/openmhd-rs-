@@ -1456,19 +1456,30 @@ impl PeriodicMhd3 {
         acceleration: &[Vec3],
         duration: f64,
     ) -> Result<()> {
-        if !duration.is_finite() || duration <= 0. || acceleration.len() != self.state.len() {
-            return Err("invalid gas kick duration or acceleration count".into());
-        }
-        if self.dual.is_some()
-            || self.epoch.translation.is_some()
-            || self.velocity.values().any(|w| *w != [0.; 3])
-            || self.model.mean_field != [0.; 3]
+        if self.model.mean_field != [0.; 3]
             || self
                 .state
                 .iter()
                 .any(|c| c.potential != [0.; 3] || c.phi != 0.)
         {
             return Err("gas kick requires fixed-mesh unmagnetized total-energy gas".into());
+        }
+        self.kick_fixed_mhd(acceleration, duration)
+    }
+
+    /// Synchronized source substep at fixed cell volumes, in geometry cell order.
+    /// The impulse changes only momentum and kinetic energy. A, phi and the
+    /// guide field stay fixed, so the existing reconstructed B is still valid.
+    /// Recompute velocity-dependent rates and CFL before committing the trial.
+    pub fn kick_fixed_mhd(&mut self, acceleration: &[Vec3], duration: f64) -> Result<()> {
+        if !duration.is_finite() || duration <= 0. || acceleration.len() != self.state.len() {
+            return Err("invalid gas kick duration or acceleration count".into());
+        }
+        if self.dual.is_some()
+            || self.epoch.translation.is_some()
+            || self.velocity.values().any(|w| *w != [0.; 3])
+        {
+            return Err("body force requires fixed-mesh total-energy MHD".into());
         }
         let mut trial = self.state.clone();
         let mut source = [0.; 5];

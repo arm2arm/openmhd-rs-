@@ -5,6 +5,7 @@ use mhd_core::{Conservative, IdealGas, Primitive, dot};
 use mhd_vector_pot::moving3::{CellState3, Model3, PeriodicMhd3, Result};
 use moving_mesh::three_d::{Boundary3, Domain3, Generator3, Image3};
 
+const GUIDE: Vec3 = [0., 0., 0.125];
 const SIDE: usize = 8;
 const BOX_LENGTH: f64 = 1.;
 const GAMMA: f64 = 5. / 3.;
@@ -42,7 +43,7 @@ fn norm(vector: Vec3) -> f64 {
     dot(vector, vector).sqrt()
 }
 
-fn gas() -> Result<PeriodicMhd3> {
+fn gas(guide: Vec3, velocity: Vec3) -> Result<PeriodicMhd3> {
     let sites: Vec<_> = (0..SIDE.pow(3))
         .map(|i| Generator3 {
             id: CellId::new(EntityId::new(1, i as u64)),
@@ -62,7 +63,7 @@ fn gas() -> Result<PeriodicMhd3> {
         motion,
         Model3 {
             eos,
-            mean_field: [0.; 3],
+            mean_field: guide,
             reference_velocity: [0.; 3],
             field_scale: 1.,
         },
@@ -82,9 +83,9 @@ fn gas() -> Result<PeriodicMhd3> {
             }
             let gas = Primitive {
                 density: BACKGROUND_DENSITY + AMPLITUDE * average_excess,
-                velocity: [0.; 3],
+                velocity,
                 pressure: PRESSURE,
-                magnetic: [0.; 3],
+                magnetic: guide,
             };
             Ok(CellState3 {
                 conserved: eos.conservative(gas)?.map(|q| cell.volume * q),
@@ -145,6 +146,8 @@ fn totals(cells: &[CellState3]) -> Conservative {
 }
 
 struct Budget {
+    guide: Vec3,
+    mean_drift: f64,
     initial: Conservative,
     work: f64,
     mass_error: f64,
@@ -156,8 +159,10 @@ struct Budget {
 }
 
 impl Budget {
-    fn new(gas: &PeriodicMhd3) -> Self {
+    fn new(gas: &PeriodicMhd3, guide: Vec3) -> Self {
         Self {
+            guide,
+            mean_drift: 0.,
             initial: totals(gas.cells()),
             work: 0.,
             mass_error: 0.,
@@ -180,12 +185,31 @@ impl Budget {
             && min_density > 0.
             && min_pressure.is_finite()
             && min_pressure > 0.)
+            || cells.len() != SIDE.pow(3)
+            || field.len() != cells.len()
             || cells.iter().any(|c| {
-                !c.conserved.iter().all(|x| x.is_finite()) || c.potential != [0.; 3] || c.phi != 0.
+                !c.conserved
+                    .iter()
+                    .chain(&c.potential)
+                    .all(|x| x.is_finite())
+                    || !c.phi.is_finite()
             })
-            || field.iter().any(|b| *b != [0.; 3])
+            || field.iter().flatten().any(|x| !x.is_finite())
         {
-            return Err("invalid or magnetized gas state".into());
+            return Err("invalid gas or magnetic state".into());
+        }
+        if self.guide == [0.; 3] {
+            if cells.iter().any(|c| c.potential != [0.; 3] || c.phi != 0.)
+                || field.iter().any(|b| *b != [0.; 3])
+            {
+                return Err("magnetized state in the original gas-blob case".into());
+            }
+        } else {
+            // Fixed equal-volume cells, including at the predictor.
+            let drift = std::array::from_fn(|k| {
+                field.iter().map(|b| b[k]).sum::<f64>() / field.len() as f64 - self.guide[k]
+            });
+            self.mean_drift = self.mean_drift.max(norm(drift) / norm(self.guide));
         }
         let q = totals(cells);
         let mass = self.initial[0];
@@ -216,7 +240,22 @@ impl Budget {
     fn kick(&mut self, gas: &mut PeriodicMhd3, acceleration: &[Vec3]) -> Result<()> {
         let before = gas.cells().to_vec();
         let h = DT / 2.;
-        gas.kick_fixed_unmagnetized_gas(acceleration, h)?;
+        if self.guide == [0.; 3] {
+            gas.kick_fixed_unmagnetized_gas(acceleration, h)?;
+        } else {
+            let time = gas.time();
+            let field = gas.field().to_vec();
+            gas.kick_fixed_mhd(acceleration, h)?;
+            if gas.time() != time
+                || gas.field() != field
+                || before
+                    .iter()
+                    .zip(gas.cells())
+                    .any(|(a, b)| a.potential != b.potential || a.phi != b.phi)
+            {
+                return Err("body force changed the magnetic state or clock".into());
+            }
+        }
         let mut l1_error = 0.;
         for ((old, new), &g) in before.iter().zip(gas.cells()).zip(acceleration) {
             let (old, new) = (old.conserved, new.conserved);
@@ -243,9 +282,36 @@ impl Budget {
     }
 }
 
-fn run_case(gravity: bool) -> Result<()> {
-    let mut gas = gas()?;
-    let mut budget = Budget::new(&gas);
+fn magnetic_endpoint(gas: &PeriodicMhd3, budget: &Budget) -> Result<()> {
+    use mhd_vector_pot::operators3::independent_divergence;
+    use moving_mesh::three_d::{fit::FitOrder3, operator_mesh::OperatorMesh3};
+    let mesh = OperatorMesh3::from_validated(gas.geometry())?;
+    let fits = (0..mesh.cells().len())
+        .map(|i| mesh.fit(i, FitOrder3::Linear))
+        .collect::<std::result::Result<Vec<_>, _>>()?;
+    let div = independent_divergence(&mesh, gas.field(), &fits)?;
+    let rms =
+        |values: &[f64]| (values.iter().map(|x| x * x).sum::<f64>() / values.len() as f64).sqrt();
+    let perturbation: Vec<_> = gas
+        .field()
+        .iter()
+        .map(|b| norm(std::array::from_fn(|k| b[k] - budget.guide[k])))
+        .collect();
+    println!("guide_bz {}", budget.guide[2]);
+    println!("relative_mean_drift {}", budget.mean_drift);
+    println!(
+        "relative_field_rms {}",
+        rms(&perturbation) / norm(budget.guide)
+    );
+    println!("div_cell_ls_rms {}", rms(&div.cell_ls));
+    println!("div_face_mean_rms {}", rms(&div.face_mean));
+    println!("div_face_limited_rms {}", rms(&div.face_limited));
+    Ok(())
+}
+
+fn run_case(gravity: bool, guide: Vec3) -> Result<()> {
+    let mut gas = gas(guide, [0.; 3])?;
+    let mut budget = Budget::new(&gas, guide);
     budget.observe_endpoint(&gas)?;
     let (initial_core_mass, _) = core_average(&gas, [[0.; 3]; SIDE.pow(3)]);
     let mesh = gravity
@@ -292,6 +358,9 @@ fn run_case(gravity: bool) -> Result<()> {
     println!("core_mass {core_mass}");
     println!("core_inward_speed {core_inward_speed}");
     budget.print();
+    if guide != [0.; 3] {
+        magnetic_endpoint(&gas, &budget)?;
+    }
     Ok(())
 }
 
@@ -299,12 +368,25 @@ fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.as_slice() {
         [arg] if arg == "--registration" => print_parameters(),
-        [arg] if arg == "gravity" || arg == "control" => {
+        [arg]
+            if matches!(
+                arg.as_str(),
+                "gravity" | "control" | "magnetic-gravity" | "magnetic-control"
+            ) =>
+        {
             println!("case {arg}");
             print_parameters();
-            run_case(arg == "gravity")?;
+            let guide = if arg.starts_with("magnetic-") {
+                GUIDE
+            } else {
+                [0.; 3]
+            };
+            run_case(arg.ends_with("gravity"), guide)?;
         }
-        _ => return Err("usage: gas-blob {gravity|control|--registration}".into()),
+        _ => return Err(
+            "usage: gas-blob {gravity|control|magnetic-gravity|magnetic-control|--registration}"
+                .into(),
+        ),
     }
     Ok(())
 }
@@ -316,7 +398,7 @@ mod tests {
     #[test]
     #[ignore = "execute the new gas-kick regression on REANA"]
     fn gas_kick_is_atomic_and_preserves_thermal_state() -> Result<()> {
-        let mut gas = gas()?;
+        let mut gas = gas([0.; 3], [0.; 3])?;
         let before: Vec<_> = gas.cells().iter().map(|c| c.conserved).collect();
         let old_dt = gas.timestep_limit();
         let mut acceleration = vec![[1., -0.5, 0.]; before.len()];
@@ -333,7 +415,7 @@ mod tests {
         assert_eq!(gas.time(), 0.);
 
         acceleration.last_mut().unwrap()[0] = valid[0];
-        let mut budget = Budget::new(&gas);
+        let mut budget = Budget::new(&gas, [0.; 3]);
         budget.kick(&mut gas, &acceleration)?;
         assert_eq!(gas.time(), 0.);
         assert!(budget.kick_error < 1e-14);
@@ -346,6 +428,39 @@ mod tests {
         }
         gas.step(DT)?;
         assert_eq!(gas.time(), DT);
+        Ok(())
+    }
+
+    #[test]
+    fn fixed_mhd_impulse_preserves_field_pressure_and_restart() -> Result<()> {
+        let acceleration = vec![[1., -0.5, 0.25]; SIDE.pow(3)];
+        for frame in [[0.; 3], [0.25, -0.125, 0.5]] {
+            let mut sim = gas(GUIDE, frame)?;
+            let initial = sim.checkpoint_bytes(b"before")?;
+            assert!(sim.kick_fixed_unmagnetized_gas(&acceleration, DT).is_err());
+            let mut invalid = acceleration.clone();
+            invalid.last_mut().unwrap()[2] = f64::NAN;
+            assert!(sim.kick_fixed_mhd(&invalid, DT).is_err());
+            assert_eq!(sim.checkpoint_bytes(b"before")?, initial);
+            sim.kick_fixed_mhd(&acceleration, DT)?;
+            assert_eq!(sim.time(), 0.);
+            for q in sim.primitives() {
+                assert_eq!(q.magnetic, GUIDE);
+                assert!((q.pressure - PRESSURE).abs() < 1e-14);
+                for (i, v) in frame.into_iter().enumerate() {
+                    assert!((q.velocity[i] - v - DT * acceleration[0][i]).abs() < 1e-14);
+                }
+            }
+            let saved = sim.checkpoint_bytes(b"kick")?;
+            let (mut resumed, metadata) = PeriodicMhd3::from_checkpoint(&saved)?;
+            assert_eq!(metadata, b"kick");
+            sim.step(DT)?;
+            resumed.step(DT)?;
+            assert_eq!(
+                sim.checkpoint_bytes(b"end")?,
+                resumed.checkpoint_bytes(b"end")?
+            );
+        }
         Ok(())
     }
 }

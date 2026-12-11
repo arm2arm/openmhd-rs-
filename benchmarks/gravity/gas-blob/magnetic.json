@@ -1,0 +1,8 @@
+{
+  "id": "gas-blob-periodic-fixed-magnetic-v1",
+  "base_registration": "gas-blob-periodic-fixed-v1",
+  "guide_bz": 0.125,
+  "max_relative_mean_drift": 1e-10,
+  "max_control_relative_field_rms": 1e-10,
+  "min_gravity_relative_field_rms": 1e-8
+}
