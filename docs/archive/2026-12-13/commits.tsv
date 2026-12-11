@@ -32,3 +32,4 @@ Order	UTC date	Series	Local label	Change
 31	2026-12-11	vortex	373a256c	Match every complete pre-switch stage pair to the optimized live runs
 32	2026-12-11	vortex	febbbe5a	Verify terminal checkpoint seals against the solver receipt
 33	2026-12-11	vortex	bce7329c	Report both authenticated vortex endpoints against the 13 frozen gates
+34	2026-12-11	cloud	6334fbe0	Freeze the 100-cell moving gas collapse benchmark
