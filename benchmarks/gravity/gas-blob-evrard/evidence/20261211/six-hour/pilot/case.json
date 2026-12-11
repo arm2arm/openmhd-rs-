@@ -1,0 +1,18 @@
+{
+  "case": "pilot-indexed-six-hour",
+  "parts": [
+    "program.part000",
+    "program.part001"
+  ],
+  "source_revision": "a34ac772ce02eaac5ca36c671bd47e526ddcc970",
+  "registration_sha256": "c334fe313c0c11312cf99916e8f91bdd8fdb806124ace1efbcf30c7f91fbb65c",
+  "build_sha256": "0dc68eb5df1eb2997d4151a4670f5dd924b317d71c1b03174e65cbbe7b23f1f4",
+  "binary_sha256": "d805d32437009a6457f907704b248ca78afa5f9912379939820595ee98221048",
+  "gzip_sha256": "c71936a5345af57f9e1b1b04078b85d689974f3736738690e11f60bbdb1e9aee",
+  "timeout_seconds": 2280,
+  "threads": 16,
+  "resource_profile_sha256": "b1635967394a778427ad7dafbcf294e58594a088091fc732f853a56a6fde87de",
+  "event_profile_sha256": null,
+  "execution_plan_sha256": "e23d1acc874a8378dfdeefbf0aa17bc0873bfa1a80b139ff69a4f72bb7ee8543",
+  "kubernetes_job_timeout": 2400
+}

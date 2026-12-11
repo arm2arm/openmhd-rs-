@@ -1,0 +1,172 @@
+{
+  "case": "pilot-indexed-six-hour",
+  "scipy": "1.13.1",
+  "representation": "[low ID, high ID, lifted image x, y, z]",
+  "stdout_sha256": "b89b4a0437f7f58b6958de3697a2585e3d86e6ab59c048ed8ccb0c48c53bc69a",
+  "all_counts_match": true,
+  "native_stage_face_changes": [
+    [
+      0.05009192047029033,
+      0,
+      1
+    ],
+    [
+      0.07676145328593034,
+      1,
+      0
+    ],
+    [
+      0.14712057469663728,
+      0,
+      1
+    ],
+    [
+      0.16275321017194025,
+      1,
+      0
+    ],
+    [
+      0.17378285697407722,
+      1,
+      0
+    ],
+    [
+      0.1883056147029812,
+      0,
+      1
+    ],
+    [
+      0.199183118305249,
+      0,
+      1
+    ]
+  ],
+  "frames": [
+    {
+      "time": 0.0,
+      "native_face_count": 748,
+      "reconstructed_count": 748,
+      "count_match": true,
+      "arrived": [],
+      "departed": []
+    },
+    {
+      "time": 0.025,
+      "native_face_count": 748,
+      "reconstructed_count": 748,
+      "count_match": true,
+      "arrived": [],
+      "departed": []
+    },
+    {
+      "time": 0.05,
+      "native_face_count": 748,
+      "reconstructed_count": 748,
+      "count_match": true,
+      "arrived": [],
+      "departed": []
+    },
+    {
+      "time": 0.07500000000000001,
+      "native_face_count": 749,
+      "reconstructed_count": 749,
+      "count_match": true,
+      "arrived": [
+        [
+          56,
+          70,
+          0,
+          0,
+          0
+        ]
+      ],
+      "departed": []
+    },
+    {
+      "time": 0.1,
+      "native_face_count": 748,
+      "reconstructed_count": 748,
+      "count_match": true,
+      "arrived": [],
+      "departed": [
+        [
+          51,
+          79,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "time": 0.125,
+      "native_face_count": 748,
+      "reconstructed_count": 748,
+      "count_match": true,
+      "arrived": [],
+      "departed": []
+    },
+    {
+      "time": 0.15000000000000002,
+      "native_face_count": 749,
+      "reconstructed_count": 749,
+      "count_match": true,
+      "arrived": [
+        [
+          31,
+          34,
+          0,
+          0,
+          0
+        ]
+      ],
+      "departed": []
+    },
+    {
+      "time": 0.17500000000000002,
+      "native_face_count": 747,
+      "reconstructed_count": 747,
+      "count_match": true,
+      "arrived": [],
+      "departed": [
+        [
+          0,
+          38,
+          0,
+          0,
+          0
+        ],
+        [
+          24,
+          61,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "time": 0.2,
+      "native_face_count": 749,
+      "reconstructed_count": 749,
+      "count_match": true,
+      "arrived": [
+        [
+          38,
+          61,
+          0,
+          0,
+          0
+        ],
+        [
+          56,
+          82,
+          0,
+          0,
+          0
+        ]
+      ],
+      "departed": []
+    }
+  ]
+}

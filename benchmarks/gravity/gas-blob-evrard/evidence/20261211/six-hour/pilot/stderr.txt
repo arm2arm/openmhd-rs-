@@ -1,0 +1,102 @@
+accepted macro 1 time 1.18282917405164584e-2, 7.784 s total
+accepted macro 2 time 2.36529466314501086e-2, 14.284 s total
+accepted macro 3 time 2.50000000000000014e-2, 20.606 s total
+accepted macro 4 time 3.68125073250814561e-2, 27.111 s total
+accepted macro 5 time 4.86067969955731594e-2, 33.765 s total
+accepted macro 6 time 5.00000000000000028e-2, 40.134 s total
+smooth path rejected at 5.00000000000000028e-2: vertex supports require event resolution for 00000000000000010000000000000033
+certifying event path at 5.00000000000000028e-2, dt 1.17658201971620798e-2
+event plan at 5.00000000000000028e-2: 749 witnesses, 2 rounded clouds, 42.969 s
+event microsteps 32 at 5.14247672895001007e-2, window 56.285 s
+event microsteps 64 at 5.28954948141453565e-2, window 68.586 s
+event microsteps 96 at 5.43662223387906193e-2, window 80.842 s
+event microsteps 128 at 5.58369498634358752e-2, window 93.035 s
+event microsteps 160 at 5.72617171529359731e-2, window 105.285 s
+event microsteps 192 at 5.87324446775812359e-2, window 117.428 s
+event microsteps 224 at 6.02031722022264917e-2, window 129.663 s
+event microsteps 256 at 6.16738997268717545e-2, window 141.822 s
+accepted macro 7 time 6.17658201971620843e-2, 188.275 s total
+accepted macro 8 time 7.34989415155786474e-2, 194.775 s total
+accepted macro 9 time 7.50000000000000111e-2, 201.192 s total
+smooth path rejected at 7.50000000000000111e-2: vertex supports require event resolution for 00000000000000010000000000000033
+certifying event path at 7.50000000000000111e-2, dt 1.16882096437736366e-2
+event plan at 7.50000000000000111e-2: 749 witnesses, 2 rounded clouds, 43.207 s
+event microsteps 288 at 7.63240549987087430e-2, window 55.636 s
+event microsteps 320 at 7.77394241352594578e-2, window 67.794 s
+event microsteps 352 at 7.92004503407311572e-2, window 79.844 s
+event microsteps 384 at 8.06614765462028704e-2, window 92.003 s
+event microsteps 416 at 8.21225027516745698e-2, window 104.347 s
+event microsteps 448 at 8.35835289571462692e-2, window 116.584 s
+event microsteps 480 at 8.50445551626179824e-2, window 128.826 s
+event microsteps 512 at 8.65055813680896818e-2, window 140.989 s
+accepted macro 10 time 8.66882096437736477e-2, 347.081 s total
+accepted macro 11 time 9.83295512221265822e-2, 353.454 s total
+accepted macro 12 time 1.00000000000000006e-1, 359.641 s total
+accepted macro 13 time 1.11579858243642818e-1, 366.009 s total
+accepted macro 14 time 1.23099194012855628e-1, 372.534 s total
+accepted macro 15 time 1.25000000000000000e-1, 378.755 s total
+accepted macro 16 time 1.36441155214500287e-1, 385.338 s total
+smooth path rejected at 1.36441155214500287e-1: vertex supports require event resolution for 00000000000000010000000000000012
+certifying event path at 1.36441155214500287e-1, dt 1.13676980766198223e-2
+event plan at 1.36441155214500287e-1: 749 witnesses, 2 rounded clouds, 43.002 s
+event microsteps 544 at 1.37684497191630589e-1, window 56.544 s
+event microsteps 576 at 1.39105459451208058e-1, window 68.742 s
+event microsteps 608 at 1.40526421710785526e-1, window 80.955 s
+event microsteps 640 at 1.41947383970363022e-1, window 93.094 s
+event microsteps 672 at 1.43368346229940491e-1, window 105.200 s
+event microsteps 704 at 1.44789308489517959e-1, window 120.792 s
+event microsteps 736 at 1.46210270749095456e-1, window 133.038 s
+event microsteps 768 at 1.47231587373166772e-1, window 145.301 s
+event microsteps 800 at 1.47575726670408192e-1, window 157.518 s
+accepted macro 17 time 1.47808853291120118e-1, 553.125 s total
+accepted macro 18 time 1.50000000000000022e-1, 559.317 s total
+accepted macro 19 time 1.61272724915023785e-1, 569.450 s total
+smooth path rejected at 1.61272724915023785e-1: vertex supports require event resolution for 00000000000000010000000000000000
+certifying event path at 1.61272724915023785e-1, dt 1.11872684665184421e-2
+event plan at 1.61272724915023785e-1: 749 witnesses, 2 rounded clouds, 47.849 s
+event microsteps 832 at 1.61753427856944493e-1, window 54.459 s
+event microsteps 864 at 1.63064435880364622e-1, window 72.372 s
+event microsteps 896 at 1.64462844438679423e-1, window 86.031 s
+event microsteps 928 at 1.65861252996994252e-1, window 99.759 s
+event microsteps 960 at 1.67259661555309053e-1, window 113.300 s
+event microsteps 992 at 1.68658070113623854e-1, window 128.762 s
+event microsteps 1024 at 1.70056478671938655e-1, window 142.437 s
+event microsteps 1056 at 1.71454887230253455e-1, window 156.056 s
+accepted macro 20 time 1.72459993381542220e-1, 736.973 s total
+smooth path rejected at 1.72459993381542220e-1: vertex supports require event resolution for 00000000000000010000000000000000
+certifying event path at 1.72459993381542220e-1, dt 2.54000661845779629e-3
+event plan at 1.72459993381542220e-1: 748 witnesses, 2 rounded clouds, 50.354 s
+event microsteps 1088 at 1.72549290489222379e-1, window 55.266 s
+event microsteps 1120 at 1.72866791316529600e-1, window 68.922 s
+event microsteps 1152 at 1.73174370242983489e-1, window 82.520 s
+event microsteps 1184 at 1.73491871070290710e-1, window 99.245 s
+event microsteps 1216 at 1.73799449996744571e-1, window 113.015 s
+event microsteps 1248 at 1.74116950824051792e-1, window 126.780 s
+event microsteps 1280 at 1.74434451651359013e-1, window 140.492 s
+event microsteps 1312 at 1.74751952478666234e-1, window 157.808 s
+accepted macro 21 time 1.75000000000000017e-1, 906.991 s total
+accepted macro 22 time 1.86075475142357893e-1, 913.371 s total
+smooth path rejected at 1.86075475142357893e-1: vertex supports require event resolution for 00000000000000010000000000000026
+certifying event path at 1.86075475142357893e-1, dt 1.09791486061455636e-2
+event plan at 1.86075475142357893e-1: 748 witnesses, 2 rounded clouds, 49.778 s
+event microsteps 1344 at 1.86375686237057192e-1, window 53.762 s
+event microsteps 1376 at 1.87748079812825375e-1, window 67.564 s
+event microsteps 1408 at 1.89077586089350824e-1, window 81.177 s
+event microsteps 1440 at 1.90449979665119007e-1, window 94.900 s
+event microsteps 1472 at 1.91822373240887217e-1, window 111.862 s
+event microsteps 1504 at 1.93151879517412639e-1, window 125.641 s
+event microsteps 1536 at 1.94524273093180849e-1, window 139.413 s
+event microsteps 1568 at 1.95896666668949032e-1, window 153.160 s
+accepted macro 23 time 1.97054623748503466e-1, 1081.124 s total
+smooth path rejected at 1.97054623748503466e-1: vertex supports require event resolution for 00000000000000010000000000000035
+certifying event path at 1.97054623748503466e-1, dt 2.94537625149654536e-3
+event plan at 1.97054623748503466e-1: 749 witnesses, 2 rounded clouds, 47.695 s
+event microsteps 1600 at 1.97112150628415500e-1, window 50.929 s
+event microsteps 1632 at 1.97480322659852575e-1, window 67.945 s
+event microsteps 1664 at 1.97848494691289650e-1, window 81.618 s
+event microsteps 1696 at 1.98216666722726725e-1, window 95.342 s
+event microsteps 1728 at 1.98584838754163773e-1, window 109.031 s
+event microsteps 1760 at 1.98953010785600848e-1, window 122.633 s
+event microsteps 1792 at 1.99309677441055516e-1, window 139.709 s
+event microsteps 1824 at 1.99666344096510157e-1, window 153.386 s
+accepted macro 24 time 2.00000000000000011e-1, 1253.852 s total
