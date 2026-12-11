@@ -17,8 +17,6 @@ FILES = {'execution.txt', 'solver-started.txt', 'solver-exit.txt', 'evolution.st
          'initial-words.sha256', 'outputs.sha256', 'finished.txt'}
 
 
-REMOTE = os.environ['OPENMHD_CAMPAIGN_DIR']
-
 def newton(command, **kwargs):
     host = os.environ['OPENMHD_CLUSTER_HOST']
     return subprocess.run(['ssh', '-o', 'BatchMode=yes', '--', host, command], check=True, **kwargs)
@@ -38,8 +36,8 @@ def verify(destination, manifest):
         assert Path(name).name == name and sha256(destination / name) == expected, name
 
 
-def retrieve(variant, job, destination):
-    folder = shlex.quote(f'{REMOTE}/endpoint-{variant}-{job}')
+def retrieve(variant, job, destination, campaign):
+    folder = shlex.quote(f'{campaign}/endpoint-{variant}-{job}')
     command = (f'cd {folder} && test -s finished.txt && test -s outputs.sha256 && '
                'tar -cf - finished.txt outputs.sha256 $(awk \'{print $2}\' outputs.sha256)')
     destination.mkdir(parents=True, exist_ok=True)
@@ -58,9 +56,9 @@ def retrieve(variant, job, destination):
     transfer.unlink()
 
 
-def retrieve_unsealed(variant, job, destination):
+def retrieve_unsealed(variant, job, destination, campaign):
     """Recover immutable partial artifacts after Slurm reports a terminal job."""
-    folder = shlex.quote(f'{REMOTE}/endpoint-{variant}-{job}')
+    folder = shlex.quote(f'{campaign}/endpoint-{variant}-{job}')
     names = (*sorted(FILES - {'outputs.sha256'}), 'trace.txt')
     available = ('for name in ' + ' '.join(names) +
                  '; do if test -f "$name"; then printf "%s\\n" "$name"; fi; done')
@@ -96,9 +94,10 @@ def main():
     for name in ('initial', 'baseline', 'ct32', 'ct64', 'ct128', 'ct64half'):
         parser.add_argument(name, type=Path)
     parser.add_argument('--terminal-unsealed', action='store_true')
+    parser.add_argument('--campaign', required=True)
     args = parser.parse_args()
     fetch = retrieve_unsealed if args.terminal_unsealed else retrieve
-    fetch(args.variant, args.job, args.destination)
+    fetch(args.variant, args.job, args.destination, campaign=args.campaign)
     subprocess.run([sys.executable, ROOT / 'review.py', args.initial, args.baseline,
                     args.ct32, args.ct64, args.ct128, args.ct64half,
                     args.destination / 'trace.txt', args.destination / 'evolution.stderr',

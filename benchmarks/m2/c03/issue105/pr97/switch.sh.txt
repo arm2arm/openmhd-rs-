@@ -1,0 +1,69 @@
+# Historical scheduler record. Submission and cancellation are disabled.
+exit 1
+
+#!/bin/bash
+# The owner authorized switching exactly 1655/1656 after the three parity jobs pass.
+set -euo pipefail
+campaign=$1
+previous=$2
+archive=$3
+wall=$4
+cd "$campaign"
+test "$(id -un)" = archived-operator
+sha256sum --strict -c replacement-inputs.sha256
+sha256sum --strict -c binaries.sha256
+for row in baseline weight-one gas-van-leer; do
+    test -f "$row/PASS"
+    (cd "$row" && grep -E '  (parity.json|normal-fingerprint-guard.log)$' outputs.sha256 | sha256sum --strict -c)
+done
+expected_binary=$(awk '$2 == "bin/pr97" { print $1 }' binaries.sha256)
+check_old() {
+    local job=$1 name=$2 variant=$3 node=$4
+    local detail
+    detail=$(archived-scontrol show job -o "$job")
+    [[ "$detail" == *"JobId=$job JobName=$name "* && "$detail" == *' UserId=archived-operator('* &&
+       "$detail" == *' JobState=RUNNING '* && "$detail" == *" NodeList=$node "* &&
+       "$detail" == *"Command=$previous/endpoint.archived-sbatch "* ]]
+    local execution="$previous/endpoint-$variant-$job/execution.txt"
+    grep -Fx "job $job" "$execution"
+    grep -Fx "variant $variant" "$execution"
+    grep -Fx 'binary 640a690b10dcb2ff26b2ae93d1a1f1558d6e2d6e794be3d2e9b6cdc620563b66' "$execution"
+    printf '%s\n' "$detail" > "switch/old-$job.archived-scontrol"
+    cp "$execution" "switch/old-$job.execution.txt"
+    local candidate="$previous/endpoint-$variant-$job"
+    cp "$candidate/trace.txt" "switch/old-$job.pre-switch.trace"
+    cp "$candidate/diagnostics.txt" "switch/old-$job.pre-switch.diagnostics"
+}
+mkdir -p switch
+check_old 1655 c03-i105-omega1 weight-one node-A
+check_old 1656 c03-i105-gas-plm gas-van-leer node-B
+hold() {
+    local variant=$1 node=$2 name=$3
+    local idfile="switch/$variant.job"
+    if [[ ! -s "$idfile" ]]; then
+        local job
+        job=$(archived-sbatch --parsable --hold -p pilot -w "$node" -N1 -n1 -c16 --mem=20G -t "$wall" \
+            -J "$name" -o replacement-%j.out -e replacement-%j.err replacement.archived-sbatch \
+            "$campaign" "$archive" "$variant" "$expected_binary")
+        printf '%s\n' "$job" > "$idfile"
+    fi
+    local held
+    held=$(archived-scontrol show job -o "$(cat "$idfile")")
+    [[ "$held" == *"JobName=$name "* && "$held" == *' UserId=archived-operator('* &&
+       "$held" == *' JobState=PENDING '* && "$held" == *' Reason=JobHeldUser '* &&
+       "$held" == *" ReqNodeList=$node "* && "$held" == *' CPUs/Task=16 '* ]]
+    printf '%s\n' "$held" > "switch/$variant.held.archived-scontrol"
+    cat "$idfile"
+}
+weight=$(hold weight-one node-A c03-i105-pr97-w1)
+gas=$(hold gas-van-leer node-B c03-i105-pr97-plm)
+[[ "$weight" =~ ^[0-9]+$ && "$gas" =~ ^[0-9]+$ && "$weight" != "$gas" ]]
+printf 'held weight-one %s\nheld gas-van-leer %s\n' "$weight" "$gas" | tee switch/replacements.txt
+check_old 1655 c03-i105-omega1 weight-one node-A
+check_old 1656 c03-i105-gas-plm gas-van-leer node-B
+# The held jobs and both exact old jobs have been independently identified above.
+archived-scancel --user=archived-operator 1655 1656
+printf '%s\n' "$(date -u +%FT%TZ)" > switch/old-cancel-requested.txt
+archived-scontrol release "$weight" "$gas"
+printf '%s\n' "$(date -u +%FT%TZ)" > switch/new-released.txt
+squeue -j "$weight,$gas" -o '%.12i,%.20j,%.8u,%.8T,%.6C,%.13R'
