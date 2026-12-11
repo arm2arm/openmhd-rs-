@@ -79,3 +79,31 @@ contraction and mesh response. Its scope excludes isolated-cloud
 convergence, Jeans-scale resolution, general topology changes and star
 formation. Its energy diagnostic accounts for applied gas work and does
 not estimate a total periodic gravitational energy.
+
+## Reproduce
+
+From the repository root, check out the source revision recorded in the
+evidence. With REANA credentials configured in the client environment, use
+a fresh output directory and unique workflow prefix. The runner waits for
+the pinned Rust build and initial-state preflight, then submits gravity,
+control, and the historical fixed-gas kick regression as independent
+one-CPU, 2 GiB workflows. The gravity and control use the same executable.
+
+```sh
+packet=benchmarks/gravity/gas-blob-moving-100
+output=results/moving-cloud/replay
+python3 "$packet/reana.py" "$output" "gas-blob-moving100-$(date -u +%Y%m%d%H%M%S)"
+python3 "$packet/check.py" --preflight "$output/build/outputs/preflight.txt" \
+  "$output/gravity/outputs/stdout.txt" "$output/control/outputs/stdout.txt" > "$output/verdict.json"
+```
+
+Use the results revision for the movie renderer. It uses Python with
+Matplotlib and FFmpeg with libx264, then re-reduces the input snapshots against
+the saved verdict. It shows a slice through the actual rectangular Voronoi
+cells at z = +0.025 pc relative to the box center, on one density scale.
+
+```sh
+python3 "$packet/render_movie.py" --preflight "$output/build/outputs/preflight.txt" \
+  --verdict "$output/verdict.json" "$output/gravity/outputs/stdout.txt" \
+  "$output/control/outputs/stdout.txt" "$output/comparison.mp4"
+```
