@@ -147,10 +147,18 @@ def collect(command, directory, name):
                 write(directory / "status.json", row)
                 logs = client(command, directory, "logs", "-w", name)
                 (directory / "reana.log").write_text(logs.stdout + logs.stderr)
-                result = client(command, directory, "download", "-w", name, "outputs")
+                files = json.loads((directory / "reana.yaml").read_text())["outputs"]["files"]
+                if current[0] != "finished":
+                    listing = client(command, directory, "ls", "-w", name, "outputs/*", "--json")
+                    available = {item["name"] for item in json.loads(listing.stdout)} if not listing.returncode else set()
+                    files = [file for file in files if file in available]
+                if not files:
+                    return False
+                result = client(command, directory, "download", "-w", name, *files)
                 if result.returncode:
                     print(result.stdout, result.stderr, flush=True)
-                return current[0] == "finished" and not result.returncode
+                return (current[0] == "finished" and not result.returncode
+                        and all((directory / file).is_file() for file in files))
         time.sleep(10)
     raise RuntimeError(f"No terminal status after 30 minutes: {name}")
 
@@ -160,12 +168,18 @@ def main():
     parser.add_argument("directory", type=Path, help="fresh local output directory")
     parser.add_argument("stem", help="unique REANA workflow name prefix")
     parser.add_argument("--client", default="reana-client")
+    parser.add_argument("--resume-build", action="store_true",
+                        help="collect a submitted build before any case packets have been staged")
     args = parser.parse_args()
     command = shlex.split(args.client)
     build = args.directory.absolute() / "build"
-    prepare(build)
     name = args.stem + "-build"
-    submit(command, build, name)
+    if args.resume_build:
+        if not (build / "submission.log").is_file() or any((build.parent / case).exists() for case in CASES):
+            parser.error("--resume-build requires a submitted build and no local case packets")
+    else:
+        prepare(build)
+        submit(command, build, name)
     if not collect(command, build, name + ".1"):
         return 1
     leaves = fanout(build)
