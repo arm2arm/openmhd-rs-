@@ -71,8 +71,11 @@ def make_inputs(c):
             points.append(f"cell {name} " + " ".join(format(x, ".17g") for x in pos)
                           + " 0 0 0 " + " ".join(map(str,velocity)) + " 1")
             phase = 2 * math.pi * (pos[0] + pos[1])
+            dt = "0.001"
+            if c.get("clustered_dt"):
+                dt = "0.0009765625" if max(ijk) < 2 else "0.0078125"
             fields.append(f"{name} {1+0.05*math.cos(phase):.17g} 0.125 -0.0625 0.25 1 "
-                          + f"0 {0.0125*math.sin(phase):.17g} {0.025*math.cos(phase):.17g} 0 0.001")
+                          + f"0 {0.0125*math.sin(phase):.17g} {0.025*math.cos(phase):.17g} 0 {dt}")
         if c.get("reverse"):
             points.reverse()
             fields.reverse()
@@ -275,7 +278,9 @@ def arguments(c, out):
     if c["family"]=="compare2":
         return [mode,c["problem"],str(c["n"]),str(c["jitter"]),c["times"][-1],out]
     if c["family"]=="field3":
-        return [mode,"input.txt","fields.txt","1.6666666666666667","0.5","-0.25","0.125",out]
+        if "interval" in c:
+            mode = "field3-bins-reference" if c["reference"] else "field3-bins"
+        return [mode,*([c["interval"]] if "interval" in c else []),"input.txt","fields.txt","1.6666666666666667","0.5","-0.25","0.125",out]
     if c["family"]=="gravity":
         return [mode,"input.txt","0.125","0.0001",str(c["steps"]),str(c["stride"]),out]
     return [mode,c["problem"],str(c["n"]),str(c["ny"]),str(c["jitter"]),

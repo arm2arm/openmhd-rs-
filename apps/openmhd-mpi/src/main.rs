@@ -33,6 +33,8 @@ fn options(layout: &MpiLayout<'_>, args: &[String]) -> Result<()> {
         }
         "field3"
         | "field3-reference"
+        | "field3-bins"
+        | "field3-bins-reference"
         | "field3-tangent"
         | "field3-tangent-reference"
         | "field3-tangent-points"

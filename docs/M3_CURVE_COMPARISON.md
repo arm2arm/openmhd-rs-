@@ -23,3 +23,22 @@ reversed particle catalogue with two ranks of two Rayon workers. Each case
 uses 4 GiB, one CPU per worker, one thread per external library, and the
 same verified release binary. Check formatting, strict Clippy, unit tests
 of the curve and the locked MPI build before launching the cases.
+
+## Additional time-bin comparison plan
+
+[Six more workflows](../reana/m3/mpi_matrix.py) use the same jittered 4³
+field fixture with eight short steps in one octant. In code time units the
+macro interval is 1/128. The eight cells have a bound of 1/1024, the others
+1/128. At a synchronized epoch choose the coarsest admissible dyadic bin
+0–3 and refine until face neighbours differ by at most one bin. This follows
+the scheduling convention in [draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100).
+For a cell in bin b count 2^b closes. Charge each geometric face once to the
+smaller persistent ID at the faster of its two rates. Retain the unit-cost
+geometry cut and compare it with a new cut using those integer event counts.
+Use that second cut for the actual field operators. Compare both curves with
+and without weighting against a serial reference, including a reversed
+Hilbert catalogue. Require identical scientific bytes, identical per-ID bins
+and weights across curves, and identical owners after reversing the input.
+Report predicted work, rank communication and actual single-epoch row counts
+separately. This does not evolve a subcycle or predict wall-clock speed.
+Keep the same resources and build checks as above.

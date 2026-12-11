@@ -80,3 +80,16 @@ def curve_cases():
     cases["alfven-hybrid"] = dict(cases["alfven-peano-hilbert"], ranks=2, threads=2)
     cases["kdk-hybrid"] = dict(cases["kdk-peano-hilbert"], ranks=2, threads=2, reverse=True)
     return cases
+
+
+def time_bin_cases():
+    """Single-epoch field operators with a deliberately clustered short-step region."""
+    cases = {}
+    base = fixed("curl-flux3", 1, 1, True, clustered_dt=True)
+    cases["bin-serial"] = base
+    for curve in ("morton", "peano-hilbert"):
+        c = dict(base, reference=False, ranks=4, curve=curve)
+        cases["bin-" + curve] = c
+        cases["bin-weighted-" + curve] = dict(c, interval="0.0078125")
+    cases["bin-reverse"] = dict(cases["bin-weighted-peano-hilbert"], reverse=True)
+    return cases

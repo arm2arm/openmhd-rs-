@@ -2,12 +2,23 @@
 use super::{MpiLayout, Result, mesh_run::partition, save, shared_input};
 use galaxy_types::EntityId;
 use mhd_core::{IdealGas, Primitive};
-use mhd_parallel::layout::{Layout, LocalLayout};
+use mhd_parallel::{
+    layout::{Layout, LocalLayout},
+    time_bins::dyadic_work,
+};
 use mhd_vector_pot::operators3::{SharedFaceCurl3, conservative_rates_on};
 use moving_mesh::three_d::{HalfSpaceOracle3, motion_io, prescribed_motion_rates3};
 use std::{collections::BTreeMap, io::Write, num::NonZeroUsize, path::Path};
 
 pub fn run(layout: &MpiLayout<'_>, args: &[String], mode: &str) -> Result<()> {
+    let (interval, args) = if mode.starts_with("field3-bins") {
+        let (width, rest) = args
+            .split_first()
+            .ok_or("missing synchronization interval")?;
+        (Some(width.parse::<f64>()?), rest)
+    } else {
+        (None, args)
+    };
     let [catalog, field, gamma, bx, by, bz, out] = args else {
         return Err("field3 CATALOG FIELD GAMMA MEAN_BX MEAN_BY MEAN_BZ DIRECTORY".into());
     };
@@ -90,6 +101,53 @@ pub fn run(layout: &MpiLayout<'_>, args: &[String], mode: &str) -> Result<()> {
                 .ok_or("missing field ID")
         })
         .collect::<std::result::Result<Vec<_>, _>>()?;
+    // Geometry ownership starts with unit costs. Once the face catalogue
+    // exists, an optional second cut forecasts individual step workloads.
+    // Hold that cut fixed for all operators at this common epoch.
+    let mut ownership = Vec::new();
+    let part = if let Some(width) = interval {
+        let cells = mesh
+            .cells()
+            .iter()
+            .zip(&ordered)
+            .map(|(cell, row)| (cell.generator.id.entity(), row[9]))
+            .collect::<Vec<_>>();
+        let faces = mesh
+            .faces()
+            .iter()
+            .map(|f| {
+                Ok([
+                    f.left as usize,
+                    f.right.ok_or("time bins require periodic faces")? as usize,
+                ])
+            })
+            .collect::<Result<Vec<_>>>()?;
+        let work = dyadic_work(width, 3, &cells, &faces)?;
+        let weights = mesh
+            .cells()
+            .iter()
+            .zip(&work)
+            .map(|(cell, count)| (cell.generator.id, count.weight()))
+            .collect();
+        let weighted = partition(catalog.domain, &catalog.generators, &weights, layout)?;
+        if layout.rank() == 0 {
+            writeln!(ownership, "id,bin,cell_updates,weight,unit_owner,owner")?;
+            for ((id, _), count) in cells.into_iter().zip(work) {
+                writeln!(
+                    ownership,
+                    "{id},{},{},{},{},{}",
+                    count.bin(),
+                    count.cell_updates(),
+                    count.weight(),
+                    part.owner(id)?,
+                    weighted.owner(id)?
+                )?;
+            }
+        }
+        weighted
+    } else {
+        part
+    };
     // The input catalog was broadcast once above. Stage halos publish from the authoritative owner.
     let fields = ordered;
     let a = fields
@@ -177,6 +235,9 @@ pub fn run(layout: &MpiLayout<'_>, args: &[String], mode: &str) -> Result<()> {
         let dir = Path::new(out);
         std::fs::create_dir(dir)?;
         save(dir, "rates.csv", &bytes)?;
+        if interval.is_some() {
+            save(dir, "ownership.csv", &ownership)?;
+        }
         save(dir, "field-operators.csv", &operators)?;
         if let Some(points) = points {
             save(dir, "point-operators.csv", &points)?;
