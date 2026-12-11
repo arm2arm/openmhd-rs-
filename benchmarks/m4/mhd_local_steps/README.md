@@ -71,3 +71,17 @@ parameters and identity criteria. It tries cap counts 64, 56, 48, 42, 36,
 first clock with a nonzero deferred register for the uninterrupted run and
 the two resumes. The probe leaves the frozen physical accuracy matrix in
 place.
+
+## Macro-interval selection
+
+The original implementation started at the full cap and halved cells'
+intervals from there. A range of distinct CFL limits could then all land
+in the same refined bin, with no deferred face exchanges. When the two
+extrema would select that same refined bin, use the midpoint of the
+effective limits as the requested macro width, capped by the original
+interval. If the extrema are equal or the midpoint is indistinguishable
+from an endpoint in binary64, keep the full cap. This choice applies
+before assigning bins. Identical bin assignments still take the existing
+Heun path. The frozen cap, per-cell ceilings, accepted-time CFL checks,
+neighbor-bin constraint, physical comparisons and acceptance thresholds
+all continue to apply.
