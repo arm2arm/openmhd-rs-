@@ -376,7 +376,7 @@ impl Budget {
         self.endpoint(gas)
     }
 
-    fn print(&self) {
+    fn print(&self, tag: &str) {
         for (name, value) in [
             ("min_density", self.min_density),
             ("min_pressure", self.min_pressure),
@@ -388,7 +388,7 @@ impl Budget {
             ("relative_gcl_error", self.gcl_error),
             ("energy_work", self.work),
         ] {
-            println!("metric {name} {value:.17e}");
+            println!("{tag} {name} {value:.17e}");
         }
     }
 }
@@ -493,7 +493,13 @@ fn contact_preflight(gas: &PeriodicMhd3) -> Result<()> {
     Ok(())
 }
 
-fn run(name: &str, contact: bool) -> Result<()> {
+fn print_fluxes(tag: &str, fluxes: UnmagnetizedHlldFaces3) {
+    println!("{tag} faces_hlld {}", fluxes.hlld);
+    println!("{tag} faces_hll_fallback {}", fluxes.hll_fallback);
+    println!("{tag} faces_upwind {}", fluxes.upwind);
+}
+
+fn run(name: &str, contact: bool, one_tff: bool) -> Result<()> {
     println!("case {name}");
     registration();
     let mut gas = initial_gas(contact)?;
@@ -520,15 +526,17 @@ fn run(name: &str, contact: bool) -> Result<()> {
         if contact {
             contact_preflight(&gas)?;
         }
-        budget.print();
+        budget.print("metric");
         return Ok(());
     }
 
-    let stop = FREE_FALL_FRACTION * std::f64::consts::PI / 8.0_f64.sqrt();
+    let half_time = FREE_FALL_FRACTION * std::f64::consts::PI / 8.0_f64.sqrt();
+    let half_intervals = SNAPSHOTS - 1;
+    let intervals = half_intervals * if one_tff { 2 } else { 1 };
     let mut steps = 0;
     let mut fluxes = UnmagnetizedHlldFaces3::default();
-    for frame in 1..SNAPSHOTS {
-        let target = stop * frame as f64 / (SNAPSHOTS - 1) as f64;
+    for frame in 1..=intervals {
+        let target = half_time * frame as f64 / half_intervals as f64;
         while gas.time() < target {
             let step = (|| -> Result<()> {
                 if steps >= MAXIMUM_STEPS {
@@ -584,12 +592,14 @@ fn run(name: &str, contact: bool) -> Result<()> {
             steps += 1;
         }
         snapshot(&gas, frame, steps);
+        if one_tff && frame == half_intervals {
+            budget.print("midpoint_metric");
+            print_fluxes("midpoint_metric", fluxes);
+        }
     }
-    budget.print();
+    budget.print("metric");
     if contact {
-        println!("metric faces_hlld {}", fluxes.hlld);
-        println!("metric faces_hll_fallback {}", fluxes.hll_fallback);
-        println!("metric faces_upwind {}", fluxes.upwind);
+        print_fluxes("metric", fluxes);
     }
     Ok(())
 }
@@ -597,13 +607,16 @@ fn run(name: &str, contact: bool) -> Result<()> {
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.as_slice() {
-        [name] if matches!(name.as_str(), "preflight" | "gravity" | "control") => run(name, false),
+        [name] if matches!(name.as_str(), "preflight" | "gravity" | "control") => run(name, false, false),
         [flag, name] if flag == "--unmagnetized-hlld"
-            && matches!(name.as_str(), "preflight" | "gravity" | "control") => run(name, true),
+            && matches!(name.as_str(), "preflight" | "gravity" | "control") => run(name, true, false),
+        [flag, horizon, name] if flag == "--unmagnetized-hlld"
+            && horizon == "--one-free-fall-time"
+            && matches!(name.as_str(), "preflight" | "gravity" | "control") => run(name, true, true),
         [name] if name == "--registration" => {
             registration();
             Ok(())
         }
-        _ => Err("usage: gas-blob-moving-100 [--unmagnetized-hlld] {preflight|gravity|control|--registration}".into()),
+        _ => Err("usage: gas-blob-moving-100 [--unmagnetized-hlld [--one-free-fall-time]] {preflight|gravity|control|--registration}".into()),
     }
 }

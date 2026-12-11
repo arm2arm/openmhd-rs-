@@ -21,6 +21,7 @@ from reana_cases import IMAGE, sha
 NAME = HERE.name
 FIXED = HERE.parent / "gas-blob/evidence/20261211/run.py"
 CASES = ("gravity", "control", "fixed-kick")
+REPLAYS = ("half-hlld-gravity", "half-hlld-control", "half-pressure-gravity", "half-pressure-control")
 BUILD_LOGS = ("compile.log", "preflight.txt", "preflight.json", "compile-fixed-kick.log")
 
 
@@ -42,7 +43,7 @@ def workflow(directory, inputs, outputs, steps):
     return path
 
 
-def prepare(directory, contact=False):
+def prepare(directory, contact=False, one_tff=False):
     accepted = freezer.allowed
     root_files = {"Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "reana/remote.py"}
     prefixes = ("crates/", "apps/", str(HERE.relative_to(ROOT)) + "/")
@@ -59,6 +60,8 @@ def prepare(directory, contact=False):
     logs = BUILD_LOGS[:-1] if contact else BUILD_LOGS
     programs = [NAME + ".gz"] if contact else [NAME + ".gz", "fixed-kick.gz"]
     build_command = "python3 build.py" + (" --unmagnetized-hlld" if contact else "")
+    if one_tff:
+        build_command += " --one-free-fall-time"
     spec = workflow(directory, ["snapshot.json", *sorted(snapshot["upload_sha256"])],
                     ["build.json", "runtime.json", *logs, *programs],
                     [step("prepare-pinned-rust", "python3 remote.py prepare", 2, "4Gi"),
@@ -67,7 +70,7 @@ def prepare(directory, contact=False):
     write(path, snapshot)
 
 
-def fanout(build_dir, contact=False):
+def fanout(build_dir, contact=False, one_tff=False):
     outputs = build_dir / "outputs"
     snapshot_path = build_dir / "snapshot.json"
     snapshot = json.loads(snapshot_path.read_text())
@@ -77,12 +80,14 @@ def fanout(build_dir, contact=False):
     runtime = json.loads(runtime_path.read_text())
     registration = HERE / "registration.json"
     comparator = sha(HERE / "hlld-registration.json") if contact else None
+    horizon = sha(HERE / "one-tff-registration.json") if one_tff else None
     logs = BUILD_LOGS[:-1] if contact else BUILD_LOGS
     if (receipt["source_revision"] != snapshot["source_revision"]
             or receipt["snapshot_sha256"] != sha(snapshot_path)
             or receipt["runtime_sha256"] != sha(runtime_path)
             or receipt["registration_sha256"] != sha(registration)
             or receipt.get("comparator_registration_sha256") != comparator
+            or receipt.get("one_tff_registration_sha256") != horizon
             or runtime["image"] != IMAGE or runtime["machine"] != "x86_64"
             or runtime["snapshot_sha256"] != receipt["snapshot_sha256"]
             or "1.85.1" not in runtime["rustc"]
@@ -98,7 +103,10 @@ def fanout(build_dir, contact=False):
         if not {"metric unmagnetized_hlld 1", "metric contact_preflight 1"} <= set(preflight):
             raise ValueError("Missing selected HLLD contact and stage evidence")
     leaves = {}
-    for case in (CASES[:2] if contact else CASES):
+    cases = CASES[:2] if contact else CASES
+    if one_tff:
+        cases = (*cases, *REPLAYS)
+    for case in cases:
         program = "fixed-kick" if case == "fixed-kick" else NAME
         hashes = receipt["programs"][program]
         artifact = outputs / (program + ".gz")
@@ -117,14 +125,17 @@ def fanout(build_dir, contact=False):
             (dest / part).write_bytes(packed[start:start + chunk])
             parts.append(part)
         args = ["--ignored", "--exact", "tests::gas_kick_is_atomic_and_preserves_thermal_state"
-                ] if case == "fixed-kick" else [case]
+                ] if case == "fixed-kick" else [case.split("-")[-1]]
         record = dict(case=case, source_revision=receipt["source_revision"],
                       build_sha256=sha(receipt_path), registration_sha256=sha(registration),
                       binary_sha256=hashes["sha256"], gzip_sha256=hashes["gzip_sha256"],
                       arguments=args, parts=parts)
-        if contact:
+        if contact and not case.startswith("half-pressure-"):
             args.insert(0, "--unmagnetized-hlld")
             record["comparator_registration_sha256"] = comparator
+        if one_tff and case in CASES[:2]:
+            args.insert(1, "--one-free-fall-time")
+            record["one_tff_registration_sha256"] = horizon
         write(dest / "case.json", record)
         workflow(dest, ["run.py", "case.json", *parts], ["run.json", "stdout.txt", "stderr.txt"],
                  [step("run-" + case, "python3 run.py", 1, "2Gi")])
@@ -182,21 +193,24 @@ def main():
     parser.add_argument("stem", help="unique REANA workflow name prefix")
     parser.add_argument("--client", default="reana-client")
     parser.add_argument("--unmagnetized-hlld", action="store_true")
+    parser.add_argument("--one-free-fall-time", action="store_true")
     parser.add_argument("--resume-build", action="store_true",
                         help="collect a submitted build before any case packets have been staged")
     args = parser.parse_args()
+    if args.one_free_fall_time and not args.unmagnetized_hlld:
+        parser.error("--one-free-fall-time requires --unmagnetized-hlld")
     command = shlex.split(args.client)
     build = args.directory.absolute() / "build"
     name = args.stem + "-build"
     if args.resume_build:
-        if not (build / "submission.log").is_file() or any((build.parent / case).exists() for case in CASES):
+        if not (build / "submission.log").is_file() or any((build.parent / case).exists() for case in (*CASES, *REPLAYS)):
             parser.error("--resume-build requires a submitted build and no local case packets")
     else:
-        prepare(build, args.unmagnetized_hlld)
+        prepare(build, args.unmagnetized_hlld, args.one_free_fall_time)
         submit(command, build, name)
     if not collect(command, build, name + ".1"):
         return 1
-    leaves = fanout(build, args.unmagnetized_hlld)
+    leaves = fanout(build, args.unmagnetized_hlld, args.one_free_fall_time)
 
     def case_worker(item):
         case, directory = item
