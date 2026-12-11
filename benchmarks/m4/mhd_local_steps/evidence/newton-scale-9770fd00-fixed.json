@@ -1,0 +1,393 @@
+{
+  "passed": true,
+  "motion": "fixed",
+  "n": 64,
+  "endpoint": {
+    "dens": {
+      "value": 1.2048717091015362e-06,
+      "limit": 0.012258099429967471,
+      "passed": true
+    },
+    "mom1": {
+      "value": 1.089089946097522e-06,
+      "limit": 0.014968906661992082,
+      "passed": true
+    },
+    "mom2": {
+      "value": 1.1854160450370016e-06,
+      "limit": 0.016906394480023554,
+      "passed": true
+    },
+    "mom3": {
+      "value": 6.455351924849383e-07,
+      "limit": 0.007675575902956388,
+      "passed": true
+    },
+    "Etot": {
+      "value": 2.5616912687244093e-06,
+      "limit": 0.0180414319907839,
+      "passed": true
+    },
+    "press": {
+      "value": 1.407041321846853e-06,
+      "limit": 0.014438357444550205,
+      "passed": true
+    },
+    "Bcc1": {
+      "value": 1.5531729272264582e-06,
+      "limit": 0.03228523196418396,
+      "passed": true
+    },
+    "Bcc2": {
+      "value": 1.529131160767775e-06,
+      "limit": 0.03224199433352685,
+      "passed": true
+    },
+    "Bcc3": {
+      "value": 7.737738963273558e-07,
+      "limit": 0.013500462013939993,
+      "passed": true
+    },
+    "magnetic_energy": {
+      "value": 4.995898508616162e-07,
+      "limit": 0.009661286281459541,
+      "passed": true
+    },
+    "gas_energy": {
+      "value": 2.327725820227169e-06,
+      "limit": 0.01995100153159258,
+      "passed": true
+    },
+    "magnetic_vector": {
+      "value": 2.627934004027636e-06,
+      "limit": 0.05387457531279516,
+      "passed": true
+    },
+    "spectrum": {
+      "value": 1.1465202794170658e-07,
+      "limit": 0.0033339510934849597,
+      "passed": true
+    }
+  },
+  "coverage": {
+    "local": {
+      "source_cells": 262144,
+      "target_cells": 4096,
+      "positive_intersections": 262144,
+      "exact_source_and_target_volume": true,
+      "max_native_volume_error": 0.0,
+      "frame_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frame_translation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "input_conserved": [
+        0.2210485320720769,
+        1.1382327182933703e-18,
+        -1.0687497665587662e-18,
+        3.218843395921057e-19,
+        0.35365008520792923
+      ],
+      "projected_conserved": [
+        0.2210485320720769,
+        1.1740509442113206e-18,
+        -1.069320366085063e-18,
+        3.1711085476047263e-19,
+        0.35365008520792923
+      ],
+      "normalized_conserved_error": [
+        0.0,
+        9.058543462806435e-20,
+        1.4430643831037426e-21,
+        1.2072295237471614e-20,
+        0.0
+      ]
+    },
+    "global": {
+      "source_cells": 262144,
+      "target_cells": 4096,
+      "positive_intersections": 262144,
+      "exact_source_and_target_volume": true,
+      "max_native_volume_error": 0.0,
+      "frame_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frame_translation": [
+        "0",
+        "0",
+        "0"
+      ],
+      "input_conserved": [
+        0.2210485320720769,
+        6.387094034509412e-19,
+        -6.080720746657005e-19,
+        3.6138300144024053e-19,
+        0.3536499346239542
+      ],
+      "projected_conserved": [
+        0.2210485320720769,
+        7.194349610940142e-19,
+        -5.365664207641599e-19,
+        3.7072084385034063e-19,
+        0.3536499346239542
+      ],
+      "normalized_conserved_error": [
+        0.0,
+        2.041575509151059e-19,
+        1.8084011561330356e-19,
+        2.3615706016009557e-20,
+        0.0
+      ]
+    }
+  },
+  "endpoint_diagnostics": {
+    "local": {
+      "volume": 1.0,
+      "mean_field": [
+        -2.466238996326852e-20,
+        -1.673580766638725e-19,
+        -3.243189066182597e-20
+      ],
+      "normalized_mean_error": 6.10597224895381e-19,
+      "dimensionless_divergence_rms": 0.016914467520131052
+    },
+    "global": {
+      "volume": 1.0,
+      "mean_field": [
+        1.9140380348048273e-19,
+        6.98165252413132e-20,
+        4.0604228318696746e-21
+      ],
+      "normalized_mean_error": 7.223809593650646e-19,
+      "dimensionless_divergence_rms": 0.016915455410857805
+    }
+  },
+  "endpoint_checks": {
+    "local": {
+      "volume": true,
+      "mean": true,
+      "divergence": true
+    },
+    "global": {
+      "volume": true,
+      "mean": true,
+      "divergence": true
+    }
+  },
+  "local_trace": {
+    "bytes": 588744535,
+    "sha256": "57d018cb5a0a7db284701e2a94a1f5e3d4d74d918b3a2020bc47e7ac604b49d1"
+  },
+  "global_trace": {
+    "bytes": 604645578,
+    "sha256": "ac4668b041c8507a96ae06547759520714727544fe1cb262b99afc14a552992f"
+  },
+  "ct": {
+    "local": {
+      "dens": {
+        "value": 0.01468685550660222,
+        "limit": 0.012258099429967471,
+        "passed": false
+      },
+      "mom1": {
+        "value": 0.019152468650973514,
+        "limit": 0.014968906661992082,
+        "passed": false
+      },
+      "mom2": {
+        "value": 0.018795020766248588,
+        "limit": 0.016906394480023554,
+        "passed": false
+      },
+      "mom3": {
+        "value": 0.009034520274035635,
+        "limit": 0.007675575902956388,
+        "passed": false
+      },
+      "Etot": {
+        "value": 0.022730949290924566,
+        "limit": 0.0180414319907839,
+        "passed": false
+      },
+      "press": {
+        "value": 0.015945515399713357,
+        "limit": 0.014438357444550205,
+        "passed": false
+      },
+      "Bcc1": {
+        "value": 0.043461053808551,
+        "limit": 0.03228523196418396,
+        "passed": false
+      },
+      "Bcc2": {
+        "value": 0.03726196254846398,
+        "limit": 0.03224199433352685,
+        "passed": false
+      },
+      "Bcc3": {
+        "value": 0.01662106316075544,
+        "limit": 0.013500462013939993,
+        "passed": false
+      },
+      "magnetic_energy": {
+        "value": 0.010548962350928292,
+        "limit": 0.009661286281459541,
+        "passed": false
+      },
+      "gas_energy": {
+        "value": 0.02476491007585971,
+        "limit": 0.01995100153159258,
+        "passed": false
+      },
+      "magnetic_vector": {
+        "value": 0.06751574491991641,
+        "limit": 0.05387457531279516,
+        "passed": false
+      },
+      "spectrum": {
+        "value": 0.005062923315326041,
+        "limit": 0.0033339510934849597,
+        "passed": false
+      }
+    },
+    "global_": {
+      "dens": {
+        "value": 0.014687206772210465,
+        "limit": 0.012258099429967471,
+        "passed": false
+      },
+      "mom1": {
+        "value": 0.0191526666255905,
+        "limit": 0.014968906661992082,
+        "passed": false
+      },
+      "mom2": {
+        "value": 0.018795309828102305,
+        "limit": 0.016906394480023554,
+        "passed": false
+      },
+      "mom3": {
+        "value": 0.009034613142403022,
+        "limit": 0.007675575902956388,
+        "passed": false
+      },
+      "Etot": {
+        "value": 0.022731572043693055,
+        "limit": 0.0180414319907839,
+        "passed": false
+      },
+      "press": {
+        "value": 0.01594584337374777,
+        "limit": 0.014438357444550205,
+        "passed": false
+      },
+      "Bcc1": {
+        "value": 0.04346150781157325,
+        "limit": 0.03228523196418396,
+        "passed": false
+      },
+      "Bcc2": {
+        "value": 0.03726233594108783,
+        "limit": 0.03224199433352685,
+        "passed": false
+      },
+      "Bcc3": {
+        "value": 0.01662122488718434,
+        "limit": 0.013500462013939993,
+        "passed": false
+      },
+      "magnetic_energy": {
+        "value": 0.010549025030312534,
+        "limit": 0.009661286281459541,
+        "passed": false
+      },
+      "gas_energy": {
+        "value": 0.024765402386749333,
+        "limit": 0.01995100153159258,
+        "passed": false
+      },
+      "magnetic_vector": {
+        "value": 0.06751641854500261,
+        "limit": 0.05387457531279516,
+        "passed": false
+      },
+      "spectrum": {
+        "value": 0.005063022263984233,
+        "limit": 0.0033339510934849597,
+        "passed": false
+      }
+    }
+  },
+  "local": {
+    "syncs": 4634,
+    "mixed_faces": 2956,
+    "riemann_solves": 7331119104,
+    "projection_calls": 9331,
+    "projection_residual": 9.66596040670058e-13,
+    "min_density": 0.02884975726540504,
+    "min_pressure": 0.0041136237165787645,
+    "budget": 6.954698173189342e-12,
+    "entropy_budget": 5.95708081961581e-14,
+    "raw_energy_budget": 0.00014774272935276457,
+    "injection": 5.224151047209336e-05
+  },
+  "execution": {
+    "job": 1611,
+    "start_utc": "2026-12-11T07:49:28Z",
+    "finish_utc": "2026-12-11T12:44:29Z",
+    "wall_seconds": 17701.0,
+    "solver_seconds": 17649.482146597,
+    "source": "9770fd0026f13a4cb0cd923393d84e96bdf275f3",
+    "node": "nnew001",
+    "threads": 48,
+    "binary_sha256": "caf74372851192f0b84456cff9f78eee646b2bd102648c739daffbe2a9562cbb",
+    "argv": [
+      "--projected-initial-v1",
+      "--dual-energy-v1",
+      "--mhd-local-steps-v1",
+      "evolve",
+      "periodic-orszag-tang-v1",
+      "64",
+      "48",
+      "fixed",
+      "1.0",
+      "384"
+    ],
+    "outputs_sha256": {
+      "trace.txt": "57d018cb5a0a7db284701e2a94a1f5e3d4d74d918b3a2020bc47e7ac604b49d1",
+      "evolution.stderr": "4fb960f4317d3a8ec90a4b9189d11b42aac2f4b61377370d2b0855c8f12de263"
+    }
+  },
+  "clock": {
+    "events": 4706,
+    "syncs": 4634,
+    "rejected_trials": 4657,
+    "rollbacks_after_visible_partial_events": 9,
+    "mixed_syncs": 18,
+    "events_with_mixed_posts": 42,
+    "mixed_posts_in_trace": 2956,
+    "mixed_posts_in_synchronized_intervals": 2400
+  },
+  "archived_global_execution": {
+    "job": 1580,
+    "threads": 32,
+    "wall_seconds": 17114.521,
+    "cap_count": 6144,
+    "steps": 6145
+  },
+  "criteria_sha256": {
+    "benchmarks/m4/mhd_local_steps/FREEZE.md": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f",
+    "benchmarks/m2/c03/freeze_v1.json": "9f39fc1d5c6feaaa4d70553b8cf847058976fbd7079389fc56c56525203d8771"
+  },
+  "ct_passed": {
+    "local": false,
+    "global_": false
+  }
+}
