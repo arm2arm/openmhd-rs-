@@ -6,6 +6,7 @@ mod checkpoint;
 pub mod event;
 pub mod kinematic;
 pub mod ledger;
+pub mod local_steps;
 mod magnetic;
 pub mod midpoint;
 mod projection;
@@ -568,6 +569,7 @@ struct Rates {
     face_rows: Vec<[f64; 8]>,
     average_rows: Vec<[f64; 8]>,
     timestep_limit: f64,
+    cell_timestep_limits: Vec<f64>,
     face_reconstruction_fallbacks: usize,
     /// Entropy fluxes and shock flags; present only with the dual-energy closure.
     dual: Option<DualRates>,
@@ -587,6 +589,7 @@ struct DualRates {
     /// Pre-shock side of a detected shock face (reported only).
     pre_shock: Vec<bool>,
     shock_faces: usize,
+    face_shock_sides: Vec<Option<bool>>,
 }
 
 /// Accepted entropy of the opt-in dual-energy closure.
@@ -1277,7 +1280,7 @@ impl PeriodicMhd3 {
         let stage = epoch.stage_geometry(DepartureSide3::Future);
         let evaluate = |state: &[CellState3], closure: &Closure| -> Result<_> {
             let mut target = Vec::with_capacity(state.len());
-            let rates = stage.rates_observing(
+            let rates = stage.rates_observing::<true>(
                 state,
                 closure,
                 &self.model,
@@ -1373,7 +1376,7 @@ impl PeriodicMhd3 {
         let mut finite_volume = Vec::with_capacity(potential.len());
         let replay = epoch
             .stage_geometry(DepartureSide3::Future)
-            .rates_observing(
+            .rates_observing::<true>(
                 &self.state,
                 &self.closure,
                 &self.model,

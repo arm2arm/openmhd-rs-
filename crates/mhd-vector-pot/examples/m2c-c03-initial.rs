@@ -26,6 +26,8 @@ use std::{fs, io::ErrorKind};
 #[path = "m2c_c03/advection.rs"]
 mod advection;
 use advection::{AdvectedField, Targets};
+#[path = "m2c_c03/local_steps.rs"]
+mod local_steps;
 
 const GAMMA: f64 = 5. / 3.;
 const EPSILON: f64 = 0.2;
@@ -1118,6 +1120,11 @@ fn main() -> Result<()> {
         return Err("--dual-energy-v1 requires the projected-initial profile".into());
     }
     let args = &args[usize::from(dual)..];
+    let local = args.first().is_some_and(|arg| arg == local_steps::OPTION);
+    if local && profile != Profile::ProjectedInitial {
+        return Err("--mhd-local-steps-v1 requires --projected-initial-v1".into());
+    }
+    let args = &args[usize::from(local)..];
     let (targets, args) = match args {
         [option, path, rest @ ..] if option == "--targets" => {
             if profile != Profile::ProjectedInitial {
@@ -1134,7 +1141,12 @@ fn main() -> Result<()> {
         _ => (None, args),
     };
     if let [command, name, side, threads, motion] = args {
-        if command != "initial" || profile != Profile::ProjectedInitial || watch.is_some() || dual {
+        if command != "initial"
+            || profile != Profile::ProjectedInitial
+            || watch.is_some()
+            || dual
+            || local
+        {
             return Err(
                 "initial FIXTURE N THREADS MOTION requires the projected-initial profile".into(),
             );
@@ -1198,7 +1210,11 @@ fn main() -> Result<()> {
                 watch: watch.as_ref(),
                 dual,
             };
-            evolve(&mut output, &case, segment)?;
+            if local {
+                local_steps::evolve(&mut output, &case, segment)?;
+            } else {
+                evolve(&mut output, &case, segment)?;
+            }
         } else if watch.is_some() || dual {
             return Err("--watch applies to evolve, segment and resume commands".into());
         } else {
