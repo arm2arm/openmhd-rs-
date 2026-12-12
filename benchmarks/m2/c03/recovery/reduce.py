@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+import tarfile
 
 import numpy as np
 
@@ -60,6 +61,18 @@ def outputs(folder):
     terminal = read(state / "terminal.json")
     require(terminal["id"] == rec["uuid"] and terminal["status"] == "finished",
             "unique successful REANA workflow")
+    spec = read(folder / "spec.json")
+    inputs = read(state / "inputs.json")
+    workflow = read(folder / "stage/reana.yaml")
+    hashes = dict(spec["inputs"], **{"reana.yaml": spec["workflow_sha256"]})
+    require(inputs["uuid"] == rec["uuid"] and rec["inputs"] == digest(state / "inputs.json")
+            and rec["spec"] == spec["workflow_sha256"] == digest(folder / "stage/reana.yaml")
+            and hashes.keys() == inputs["files"].keys()
+            and set(workflow["outputs"]["files"]) == rec["outputs"].keys(), "complete workflow pin inventory")
+    for path, pin in inputs["files"].items():
+        local = folder / "stage" / path
+        require(digest(local) == pin["sha256"] == hashes[path]
+                and local.stat().st_size == pin["bytes"], "REANA input digest and size")
     for path, pin in rec["outputs"].items():
         require(digest(state / "outputs" / path) == pin["sha256"], "downloaded REANA output digest")
     return state / "outputs", rec["uuid"]
@@ -68,7 +81,8 @@ def outputs(folder):
 def build_info(folder):
     out, uid = outputs(folder)
     meta = read(out / "outputs/build.json")
-    require(meta["passed"] and meta["snapshot"] == digest(folder / "stage/snapshot.json")
+    require(meta["passed"] and meta["runtime"] == digest(out / "outputs/runtime.json")
+            and meta["snapshot"] == digest(folder / "stage/snapshot.json")
             and meta["source"] == read(folder / "stage/snapshot.json")["source_revision"]
             and len(meta["commands"]) >= 5
             and all(cmd["status"] == 0 and cmd["sha"] == digest(out / f"outputs/log{i}.txt")
@@ -79,9 +93,10 @@ def build_info(folder):
     return dict(parent=uid, source=meta["source"], binary_sha256=meta["binary_sha256"])
 
 
-def read_physics(folder, case, targets):
+def read_physics(folder, case, targets, physical=None):
     """Use the original projected initializer, measured scales and physical limits."""
-    physical = PhysicalReview(folder / "initial.txt", case, targets)
+    if physical is None:
+        physical = PhysicalReview(folder / "initial.txt", case, targets)
     n = case["n"]
     cap = case["end"] / case["cap_count"]
     with (folder / "stitched.txt").open("rb") as stream:
@@ -121,12 +136,21 @@ def field_error(folder, case):
     return dict(error=magnetic_error(magnetic, lo, hi, volumes), evaluator=info)
 
 
-def review(folder, work, build):
+def review(folder, work, build, prereq=None):
     out, uid = outputs(folder)
     run = read(out / "run.json")
     spec = read(folder / "stage/case.json")
     require(all(run[k] == v for k, v in spec.items()) and all(run[k] == v for k, v in build.items())
             and run["flag"] in PROFILES and folder.name == run["name"], "case and binary identity")
+    if prereq is not None:
+        from prerequisites import ARCHIVE, unpacked
+        require(run["libm"] == prereq["libm_sha256"] == unpacked(folder / "stage/runtime.gz")
+                and unpacked(folder / "stage/driver.gz") == build["binary_sha256"]
+                and run["flag"] == "--cartesian-mass-frame-v1", "same control driver, method and libm")
+        if run["fixture"] in ADVECTION:
+            with tarfile.open(ARCHIVE) as archive:
+                ref = json.load(archive.extractfile(f'phase0-1/runs/{run["matrix"]}/case.json'))
+            require(ref["targets"] == run["targets"], "registered F02 midpoint bytes")
     case = {k: run[k] for k in ("fixture", "n", "threads", "motion", "end", "cap_count", "targets")}
     case.update(flag=run["flag"], audit=False, profile="projected-initial-v1", program_sha256=build["binary_sha256"])
     n, fixture, motion = case["n"], case["fixture"], case["motion"]
@@ -223,7 +247,12 @@ def boost(base, pair, case):
 
 
 def campaign(root, ct_root):
-    build = build_info(root / "hl-new")
+    prereq = None
+    if (root / "compatible").exists():
+        from prerequisites import verify
+        prereq = verify(root)
+        require(prereq["passed"], "verified wave outputs, baseline controls and restarts")
+    build = build_info(root / "hl-new") if prereq is None else prereq["build"]
     reports, boosts, ladders, work = {}, {}, {}, {}
     with tempfile.TemporaryDirectory() as tmp:
         for folder in sorted(root.glob("rec-*")):
@@ -231,7 +260,7 @@ def campaign(root, ct_root):
                 continue
             stage = Path(tmp) / folder.name
             stage.mkdir()
-            report = review(folder, stage, build)
+            report = review(folder, stage, build, prereq)
             case = report["case"]
             key = case["fixture"], case["n"], case["motion"]
             require(key not in work, "one case per fixture, resolution and frame")
@@ -257,10 +286,15 @@ def campaign(root, ct_root):
                     ladders[f"{field}-{motion}"] = dict(ladder_trend(errors, field), errors=errors)
     require(len({v["case"]["flag"] for v in reports.values()}) <= 1, "one flux profile per campaign")
     required = {row["id"] for row in FREEZE["matrix"]}
-    complete = required == {v["case"]["matrix"] for v in reports.values() if v["case"]["matrix"]}
-    passed = complete and len(boosts) == 8 and len(ladders) == 4 and all(
-        v["passed"] for group in (reports, boosts, ladders) for v in group.values())
+    staging = {row["id"] for row in FREEZE["matrix"] if row["role"] != "accuracy"}
+    present = {v["case"]["matrix"] for v in reports.values() if v["case"]["matrix"]}
+    complete = required == present
+    stage_passed = (prereq is not None and staging <= present and len(boosts) == 8 and len(ladders) == 4
+                    and all(v["passed"] for group in (boosts, ladders) for v in group.values())
+                    and all(v["passed"] for v in reports.values() if v["case"]["n"] < 64))
+    passed = complete and stage_passed and all(v["passed"] for v in reports.values())
     return dict(schema="openmhd-c03-cartesian-recovery-v1", build=build, cases=reports,
+                prerequisites=prereq, pending=sorted(required - present), staging_passed=stage_passed,
                 boosts=boosts, ladders=ladders, complete=complete, passed=passed)
 
 

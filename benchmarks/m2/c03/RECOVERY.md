@@ -74,3 +74,64 @@ two complete ladders and their boosts. Verify that the two shock methods
 have identical scientific output under both frame options at short times.
 Retain the original staging, pressure, conservation, divergence, spectral,
 common-grid, clock, and boost requirements for any full qualification.
+
+## Reproducing the reference arithmetic
+
+[REANA control review](../../../tests/reference/m2_c03_recovery/bfb699b518/prerequisites.json)
+for Rust source `bfb699b518` records 8/8 exact C02 wave outputs and 16/16
+exact C03 initial and frozen-profile controls. For each fixture and chart
+at 8³ the mass-frame driver also reproduced the four steps as 1+3 including
+a change of thread count, with an identical checkpoint. Switching profiles
+at the join was rejected. Across 128 predictor or corrector records the
+minimum pressure was 0.132574, the maximum gas budget error was 2.89e−15,
+and the smallest CFL to timestep ratio was 1.3839. These are short controls.
+
+The initial REANA build using glibc 2.35 missed all eight C02 native hashes.
+The same initial exports matched in the 16 short C03 cases but all 16
+baseline traces differed. A loader-only substitution failed at startup.
+Use Rust 1.85.1, the committed lock file and the x86-64 glibc 2.34 math
+library from the archived environment. Its SHA-256 is in the control
+review. Put `libm.so.6` and a `libm.so` symlink in a job-private directory.
+Set `RUSTFLAGS=-Lnative=<directory>` for the release build of both examples
+with `moving-mesh/large-geometry-budget`, and `LD_LIBRARY_PATH=<directory>`
+for the driver processes. Confirm the path with `ldd` and the older
+`hypot` symbol with `objdump -T`. No system library is installed or replaced.
+The library itself is excluded from the repository.
+
+Each [work item](recovery/run_case.py) uses one Rayon worker per requested
+core with OMP, MKL and OpenBLAS limited to one. The [control verifier](recovery/prerequisites.py)
+and [physical reducer](recovery/reduce.py) consume the per-workflow staging
+directories, REANA input and terminal receipts, and downloaded artifacts.
+Use the following commands at the repository root for read-only reductions
+of completed results. The CT directory has one subdirectory per fixture
+with the three registered compressed tables. Partial sets list the missing
+rows and cannot pass. A four-step 64³ cost probe has a separate name and
+can never stand in for the endpoint.
+
+```sh
+export PYTHONPATH=benchmarks/m2/c03:benchmarks/m2/c03/athena:benchmarks/m2/alfven:benchmarks/m2/advection:scripts:reana
+python3 -B benchmarks/m2/c03/recovery/prerequisites.py "$CAMPAIGN"
+python3 -B benchmarks/m2/c03/recovery/reduce.py "$CAMPAIGN" --ct-root "$CT_ROOT"
+python3 -B benchmarks/m2/c03/recovery/compare_staging.py "$CAMPAIGN" "$CT_ROOT"
+```
+
+## Low thermal energy experiment
+
+The [32³ adaptive diagnostic](../../../tests/reference/m2_c03_recovery/7feecce51d/diagnostic-blast.json)
+uses the first REANA arithmetic environment and the same conservative remap
+as C03. At fixed 32³ the pressure and magnetic-vector differences to CT128
+are 0.17037 and 0.04268. The respective correlations with CT128 minus CT64
+are 0.934 and 0.931, compared with 0.927 and 0.917 in the rigid-rest run.
+This supports testing a more dissipative reconstruction in magnetically
+dominated shocks. These 32³ measurements have no accuracy verdict.
+
+Test a separate opt-in control. Weight the first-order HLL contribution
+using the smaller cell thermal-to-magnetic energy ratio on a face and the
+same pressure sensor as the adaptive method. The cold limit is the existing
+0.1 thermal fraction, using magnetic energy alone to preserve invariance
+under uniform boosts. Reduce reconstruction towards the cell value and
+HLLD towards HLL with the same bounded weight. Keep the conserved energy,
+magnetic target, stage clocks and other method choices. Compare against
+the original adaptive profile on the shock problems and check that
+weak-field transport is unchanged. Record the results before considering
+a full campaign.
