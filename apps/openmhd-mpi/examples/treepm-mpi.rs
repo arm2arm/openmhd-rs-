@@ -178,10 +178,11 @@ fn run(world: &SimpleCommunicator) -> Result<()> {
             if !(momentum < 1e-10 && closure < 1e-10) {
                 return Err("force or potential closure".into());
             }
-            let hash = initial
-                .iter()
-                .map(|b| format!("{b:02x}"))
-                .collect::<String>();
+            use std::fmt::Write as _;
+            let mut hash = String::with_capacity(2 * initial.len());
+            for byte in initial {
+                write!(hash, "{byte:02x}")?;
+            }
             println!(
                 "side={n} mesh={pm} particles={} ranks={ranks} input={hash} exact={} pairs={} groups={} energy={energy} momentum={momentum} closure={closure} fft={fft}",
                 p.len(),
