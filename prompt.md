@@ -1963,3 +1963,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **20:28:36 · Codex (user, in this session, approximate UTC)**
 
 > review and how we want forward and implement all futures what we planned. show all developments progress and status and plans
+
+**20:33:33 · Codex (user, in this session, approximate UTC)**
+
+> can u estimate when we can  be able to run fully large scale cosmological simulation with gas and dm  with multilevel timestepping

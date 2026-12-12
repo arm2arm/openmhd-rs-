@@ -483,6 +483,9 @@ Validation outline. Its gates are frozen before runs:
 
 ## Cosmological large-scale structure and galaxy formation
 
+See the [planning windows and two-node memory estimates](DEVELOPMENT_STATUS.md#when-can-we-run-cosmology-with-gas-and-dark-matter)
+for a small coupled demonstration, a 128³ scaling run and a 256³ validation target.
+
 The [cosmological galaxy-formation slides (PowerPoint)](slides/cosmological-galaxy-formation.pptx) define the comoving variables and give the equations for gravity, moving-mesh magnetohydrodynamics and two-phase star formation.
 
 The companion [code internals slides (PowerPoint)](slides/code-internals.pptx) trace the Rust solvers for gas, magnetic fields and collisionless particles. Benchmark figures illustrate the code paths for mesh motion, field reconstruction, timestepping and MPI exchange. Embedded movies and stills show the 2D Orszag–Tang mesh replay and a prescribed 3D Voronoi deformation.

@@ -135,3 +135,66 @@ varied from 26.9% faster to 11.7% slower by case. Measure fixed-input
 time per accepted interval, solves, projection cost, retries, peak
 rank load and exchanged bytes. Optimize the largest measured cost
 and require scientific parity again.
+
+## When can we run cosmology with gas and dark matter?
+
+Planning estimate made 12 December 2026. **Allow 6–12 months for an
+initial validated 256³ + 256³ run**, subject to the capacity and
+convergence checks below. Each side count refers separately to gas
+cells and collisionless dark-matter particles. This assumes sustained
+engineering time, concurrent independent tests on REANA and access to
+two Newton nodes. It covers non-radiative gas in an expanding periodic
+box with hierarchical time bins. Cooling, stars, feedback, precision
+survey statistics and galaxy formation require additional work.
+
+| Earliest target window | Deliverable | What would move the date |
+| --- | --- | --- |
+| February–March 2027, about 8–12 weeks | Small 32³–64³ coupled demonstration with at least two active time bins. Validate uniform expansion, one growing density mode and planar collapse against a synchronized comparison. | Clock or force errors, failure of the gas/particle energy ledger, or inconsistent comoving variables. |
+| Spring 2027, about 3–6 months | 128³ engineering box on two nodes. Check migration, restart across rank layouts, growth history, power and halo statistics. | Per-rank geometry replication, communication, force resolution and a slow late-time bin hierarchy. |
+| June–December 2027, about 6–12 months | First validated 256³ box, contingent on measured two-node memory and throughput and matching reference runs. | Unresolved C1/C2 convergence, mesh event cost, a redesign of the gravity solver or a larger allocation. |
+| 512³ and above | No reliable two-node date yet. Re-estimate after the 128³ scaling measurement. | At today's memory per gas cell, 512³ alone needs several times the total memory of both nodes. |
+
+The ranges are cumulative engineering estimates. They assume the first
+month goes into integrating and measuring the local clocks and distributed
+step, with the following one or two months spent on force convergence,
+the shared gravity source, expansion and smaller comparisons. The
+remaining months allow for local mesh storage, communication, restart,
+verification, production-scale tuning and reruns. A failed physics gate
+can extend any window. Smaller exploratory tests can run before a result
+is suitable for science.
+
+### Memory and wall time
+
+On 12 December Slurm reported 48 cores and 360,000 MB on each of
+`nnew001` and `nnew002`. My planning budget is **500 GiB combined**
+after reserving headroom. It requires a partitioned solver with balanced
+per-rank storage. A single-process calculation cannot pool that memory.
+The current [product](../crates/moving-mesh/src/three_d/oracle/product.rs)
+and [indexed](../crates/moving-mesh/src/three_d/oracle/indexed.rs)
+geometry paths both cap the large-budget build at 64³ generators.
+
+[Newton job 1672](../tests/reference/m2_c03_recovery/bdeda42e1f/newton-rigid64.json.gz)
+reported a peak child-process RSS of 9,553,664 KiB, or 36.44 KiB per
+cell. This uses the [Linux driver measurement](../benchmarks/m2/c03/recovery/run_case.py)
+because Slurm accounting was unavailable. The 32-core 64³ rigid vortex
+took 15,831 s for 6,145 accepted steps including segment restarts.
+It contains neither particle gravity nor general mesh deformation.
+No wall-time forecast for a full cosmological evolution follows from
+this measurement.
+
+![Gas memory sensitivity under constant per-cell storage, with only 64 cubed measured](images/m4_pilots_20261212/cosmology-memory.png)
+
+Holding storage per gas cell constant gives 72.9 GiB at 128³,
+583.1 GiB at 256³ and 4.56 TiB at 512³. The two-node budget allows at
+most 31.25 KiB per gas cell **including** its share of dark matter,
+force grids, halos and deferred updates at 256³, and 3.91 KiB at 512³.
+Use measured total memory across ranks, peak per node, late-time steps
+per hour, active fractions, pair kicks, exchanged bytes and checkpoint
+I/O at 64³ and 128³ to revise this estimate. Solve the memory and
+distribution problem before raising a generator limit. [Reproduce the
+capacity figure](../benchmarks/cosmology/project_memory.py) from the
+repository root with
+
+```sh
+python3 benchmarks/cosmology/project_memory.py memory.png --budget-gib 500
+```
