@@ -1,41 +1,61 @@
 # Knowledge graph and development record
 
 Which papers OpenMHD-RS is built on, how much the repository relies on each, and how the code and its literature grew together.
-Snapshot: `main` at `33fcc76` (30 November 2026, 13:15 CET), 731 commits since 3 November 2026.
-The record is refreshed only on request; see [Refreshing on request](#refreshing-on-request).
+The **12 December 2026 development snapshot** at `0de1662a25` (23:53 CET)
+has 1,587 commits since 3 November, including 96 merges. The graph
+distinguishes the local review branch from [public source at 4b28fa13](https://github.com/arm2arm/openmhd-rs-/tree/4b28fa13ce6e40949d78d58c4911cbbcb298ae51).
+It links only files that are identical there. The owner requests each refresh.
 
-![Radial knowledge graph: OpenMHD-RS at the centre and 56 works around it, grouped in seven research areas](images/knowledge_graph/knowledge_graph.png)
+[Interactive knowledge graph](https://arm2arm.github.io/openmhd-rs/knowledge-graph/) ·
+[Development report and simulations](https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html#december-2026) ·
+[Roadmap and open checks](DEVELOPMENT_STATUS.md)
 
-The code sits at the centre and each work sits in its research area. A work is closer to the centre and
-larger when more repository files cite it. Hollow circles are classic methods that the code names without
-citing them; their original papers are shown for context. A dark ring marks works that are also cited inside
-Rust source.
+![OpenMHD-RS with 64 cited works and ten named methods across seven areas](images/knowledge_graph/knowledge_graph.png)
 
-## What the record shows
+Larger, closer circles indicate more files citing a work, with extra
+weight for Rust files and primary-source records. Dark rings mark
+citations in Rust. Hollow circles identify named methods whose origins
+are included for context. The method paper occupies the central spoke.
 
-- Springel, Mayer & Pakmor (2026), the method being implemented, is cited in 150 files. The most referenced
-  other work is Miyoshi & Kusano (2005), the HLLD Riemann solver, in 172 files.
-- Seven other works are cited inside Rust source: the HLLD solver (Miyoshi & Kusano 2005), the shock-only
-  contact-speed correction (Minoshima & Miyoshi 2021), the pressure-ratio blend exponent (Simon & Mandal 2018),
-  positive Laplacian stencils (Seibold 2008), the constrained-transport comparator (Mocz, Vogelsberger &
-  Hernquist 2014), predictive Lloyd mesh motion (Mocz et al. 2015) and the benchmarked `meshless_voronoi` crate.
-  Every other work is cited in specifications, reviews or primary-source records.
-- 24 works were cited before 22 November, mostly for the 2.5D solver. 30 entered on 22 November, the day the
-  galaxy-merger goal was set: gravity, galaxy models, ISM physics, 3D geometry and boundary conditions.
-- The eight ISM cooling and star-formation papers, the bounded-domain MHD sources and the equilibrium-galaxy
-  sources have no Rust citations yet. Those components are specifications.
-- Of 58,389 lines of Rust, 25,631 are 3D mesh and MHD code written since 22 November; the 2.5D MHD solver has 20,080.
+## What changed since 30 November
+
+| Measurement | 30 November | 12 December |
+| --- | ---: | ---: |
+| Reachable commits | 731 | 1,587 |
+| Lines of Rust in crates and applications | 58,389 | 92,566 |
+| 3D mesh and MHD lines | 25,631 | 51,624 |
+| Works and named methods | 56 | 74 |
+| Components tracked | 27 | 37 |
+
+The main paper appears in 155 files. Miyoshi & Kusano's HLLD solver
+appears in 201. Nine additional works have citations in Rust. The
+new entries include GADGET-4, supercomoving gas variables, Voronoi
+particle forces, disk dynamics and the halo model. Cosmology now
+counts toward gravity and galaxies. Edits to the component list and
+code classifications affect the breakdown. None of these counts
+measures physical validation.
+
+## Scientific status at the snapshot
+
+| Development | Measured scope | Remaining work |
+| --- | --- | --- |
+| [3D MHD recovery](../benchmarks/m2/c03/RECOVERY.md) | All six missed checks passed together on the 28-case opt-in Drift build. | Deforming grids, further wave and topology checks. |
+| [Individual clocks](../benchmarks/m4/drift-steps/README.md) | Prescribed two-level clocks achieved magnetic orders near two. Both initial fluid-selected schedules failed the no-retry rule. | Retest the reserved CFL width. Qualify moving volumes and mixed clocks across ranks. |
+| [MPI face solves](../benchmarks/m4/drift-steps/slurm/README.md) | All four small synchronized 3D restarts matched serial bytes across a rank layout change. | Distribute state, projection and reconstruction. |
+| [Planar gas and matter](../benchmarks/cosmology/planar-gas/README.md) | A 50 Mpc/h square reached redshift zero, from 4,096 to 4,918 moving gas cells with 4,096 particles. | Validate 3D coupling and expansion work. |
+| [TreePM](C1_TREEPM.md) | The static 64³ particle field agreed across 96 ranks. Small particle trajectories exercised block clocks. | Matched 3D power and timestep tests are unresolved. The 64³ gas plus 64³ matter target is open. |
+| [Isolated galaxy pair](../benchmarks/galaxy/isolated-merger/README.md) | An exploratory encounter with planar gas and live 3D halos is registered. | Check sustained coalescence and separate numerical contraction from tidal evolution. |
 
 ![Development timeline: milestones, lines of Rust by subsystem, commits per day, implementation map and the first appearance of each work](images/knowledge_graph/development_timeline.png)
 
 The timeline panels share one time axis: milestones recorded in the repository, lines of Rust by subsystem,
-commits per day, an implementation map of 27 algorithm and physics components, and the first appearance of each
+commits per day, an implementation map of 37 algorithm and physics components, and the first appearance of each
 work. In the map, each tick is a commit that touches the component, the band runs from its first to its last
 commit, a hollow band is a specification without code, and a star marks the accepted milestone that covers it.
 
 ## Animation and interactive version
 
-![Animation: the knowledge graph and the code growing together from 3 to 30 November 2026](images/knowledge_graph/knowledge_graph_evolution.gif)
+![Animation: the knowledge graph and the code growing together from 3 November to 12 December 2026](images/knowledge_graph/knowledge_graph_evolution.gif)
 
 One frame per six hours. [MP4 version](images/knowledge_graph/knowledge_graph_evolution.mp4).
 
@@ -50,7 +70,7 @@ the `images/knowledge_graph/` folder and open the page in a browser. It loads D3
   its text, an author–year citation, or a short source ID defined in the specifications (P26, TY13, SH03 and so on).
   Works mentioned only to say they are not used, such as Dedner cleaning or Powell source terms, are left out.
   The catalogue and its match patterns are in [`catalog.py`](../scripts/knowledge_graph/catalog.py). Titles,
-  authors and DOIs of the 29 arXiv works were checked against the arXiv API ([records](data/knowledge_graph/arxiv_meta.json)).
+  authors and DOIs of the 45 arXiv works were checked against the arXiv API ([records](data/knowledge_graph/arxiv_meta.json)).
 - **Named methods.** Voronoi, Heun, HLL, Rusanov, Brio–Wu, Orszag–Tang, Lloyd, Plummer, Morton order and
   Neumaier summation are named in the code without a citation. Their original papers are added for context;
   they are not citations made by the repository.
@@ -59,10 +79,11 @@ the `images/knowledge_graph/` folder and open the page in a browser. It loads D3
   configs once. A method name that exists only because of one paper counts toward it (HLLD, Athena++, GalIC),
   and the `paper-*` profile names count toward Springel, Mayer & Pakmor. Frozen evidence copies, third-party
   licence texts, `prompt.md` and this record's own files are excluded.
-- **History.** Development ran on branches that were merged later, so the first-parent chain of `main` skips
-  most of November. The history replays every commit merged into `main`, with merges as first-parent diffs, in
-  topological order, and cuts it at six-hour steps of author time. The replayed final state matches the snapshot
-  in 1,545 of 1,553 text files; the last point is the snapshot itself.
+- **History.** Replay all reachable changes in topological order, recording
+  the resolution of each merge against every parent. Sample at six-hour
+  author-time intervals. The replay reproduced all 1,923 selected text
+  files byte for byte with zero extra paths. The endpoint reads the Git
+  tree directly. Intermediate samples combine work on parallel branches.
 - **Implementation map.** Components are sets of path patterns. Their statuses and the milestone dates are
   curated from the roadmap and acceptance records in [`extract.py`](../scripts/knowledge_graph/extract.py) and
   [`viz_common.py`](../scripts/knowledge_graph/viz_common.py).
@@ -75,10 +96,14 @@ checkout with `python3` (matplotlib and numpy) and `ffmpeg`:
 ```sh
 git fetch origin
 scripts/knowledge_graph/refresh.sh origin/main
+# Reproduce this review snapshot in a checkout containing both commits.
+KG_PUBLIC_REF=4b28fa13 scripts/knowledge_graph/refresh.sh 0de1662a25
 ```
 
 The script reads git objects only and rewrites `docs/images/knowledge_graph/` and `docs/data/knowledge_graph/`
-in about a minute and a half. Before committing a refresh:
+from the selected Git tree. For a development snapshot, set `KG_PUBLIC_REF`
+to a public ancestor. Review the dated status block in `template.html`
+along with the following checks before committing a refresh.
 
 1. Add every `uncatalogued identifier` that the script reports to `catalog.py`, then run it again.
 2. Add new milestones to `EVENTS` in `viz_common.py` and update the component statuses in `extract.py`.
@@ -94,5 +119,5 @@ in about a minute and a half. Before committing a refresh:
 | [`images/knowledge_graph/knowledge_graph_evolution.mp4`](images/knowledge_graph/knowledge_graph_evolution.mp4), [`.gif`](images/knowledge_graph/knowledge_graph_evolution.gif) | Animation |
 | [`images/knowledge_graph/index.html`](images/knowledge_graph/index.html) | Interactive page |
 | [`data/knowledge_graph/data.json`](data/knowledge_graph/data.json) | Per-work counts and citing files, the replayed history and the component activity |
-| [`data/knowledge_graph/arxiv_meta.json`](data/knowledge_graph/arxiv_meta.json) | arXiv API records for the 29 arXiv works |
+| [`data/knowledge_graph/arxiv_meta.json`](data/knowledge_graph/arxiv_meta.json) | arXiv API records for the 45 arXiv works |
 | [`../scripts/knowledge_graph/`](../scripts/knowledge_graph/) | Catalogue, extraction, figures, animation, page builder and `refresh.sh` |

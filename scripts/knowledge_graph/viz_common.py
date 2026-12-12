@@ -41,10 +41,25 @@ EVENTS = [
     dict(t="2026-11-26T13:50:00+01:00", kind="accept", key="M2a", level=1, label="M2a accepted: static 3D Voronoi geometry"),
     dict(t="2026-11-27T18:14:00+01:00", kind="event", level=2, label="100 + 100 collisionless merger published"),
     dict(t="2026-11-27T20:42:00+01:00", kind="accept", key="M2b", level=0, label="M2b accepted: static 3D curl operators"),
-    dict(t="2026-11-28T07:46:00+01:00", kind="accept", key="M3", level=1, label="M3: 1, 2 and 4 MPI ranks byte-identical"),
-    dict(t="2026-11-28T16:25:00+01:00", kind="event", level=2, label="Moving 3D helix: spatial order 2.57"),
+    dict(t="2026-11-28T07:46:00+01:00", kind="event", level=3, label="M3 output identical on 1, 2 and 4 ranks"),
+    dict(t="2026-11-28T16:25:00+01:00", kind="event", level=4, label="Moving 3D helix reaches spatial order 2.57"),
     dict(t="2026-11-29T10:48:00+01:00", kind="goal", level=0, label="Owner goal: cosmological structure formation"),
+    dict(t="2026-12-04T21:06:26+01:00", kind="event", level=0, label="Smooth 3D moving-mesh controls reviewed"),
+    dict(t="2026-12-07T00:45:16+01:00", kind="event", level=1, label="Deforming Alfvén wave reaches window 15"),
+    dict(t="2026-12-09T13:45:56+01:00", kind="event", level=0, label="Six original C03 checks fail"),
+    dict(t="2026-12-10T19:57:14+01:00", kind="event", level=1, label="Matched 3D power misses its target"),
+    dict(t="2026-12-12T00:25:23+01:00", kind="event", level=0, label="Weighted Peano–Hilbert rank ownership"),
+    dict(t="2026-12-12T22:45:34+01:00", kind="event", level=1, label="Adaptive 64² gas and matter on 96 cores"),
+    dict(t="2026-12-12T22:55:58+01:00", kind="event", level=2, label="64³ particle TreePM force on 96 ranks"),
+    dict(t="2026-12-12T23:23:42+01:00", kind="event", level=3, label="Drift recovers all six regular-grid checks"),
+    dict(t="2026-12-12T23:52:04+01:00", kind="event", level=4, label="MPI restarts match. CFL schedules retry."),
 ]
+
+
+def loc_ticks(cumulative):
+    """Leave headroom above the largest stacked sample, including earlier peaks."""
+    top = max(20000, math.ceil(1.05 * cumulative[-1].max() / 20000) * 20000)
+    return list(range(0, top + 1, 20000))
 
 
 def events():
