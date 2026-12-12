@@ -82,7 +82,7 @@ def restarts(root, archive, parent):
         key = item["fixture"], item["motion"]
         require(key not in entries, "one control per fixture and motion")
         entries[key] = item
-    verified = {}
+    verified, flags = {}, set()
     for folder in sorted(root.glob("preserve-*")):
         out, uid, result = case_outputs(folder, parent, parent["binary_sha256"], "control-result.json")
         key = result["fixture"], result["motion"]
@@ -93,6 +93,20 @@ def restarts(root, archive, parent):
         if not shock:
             require(unpacked(folder / "stage/target.gz") == result["targets"].split(":")[1],
                     "original midpoint file")
+        flag = result.get("flag", "--cartesian-mass-frame-v1")
+        flags.add(flag)
+        if flag == "--cartesian-resolved-hlld-v1":
+            reference = "--cartesian-cold-hlld-v1"
+            identical = False if not shock else None
+        elif flag == "--cartesian-cold-hlld-v1":
+            reference = "--cartesian-mass-frame-v1"
+            identical = True if not shock else None
+            if result["fixture"] == "periodic-blast-v1":
+                identical = False
+        else:
+            require(flag == "--cartesian-mass-frame-v1", "supported checkpoint profile")
+            reference = "--cartesian-adaptive-hlld-v1"
+            identical = shock
         calls = result["commands"]
         passed = result["restart_passed"] and len(calls) == 8
         if passed:
@@ -102,14 +116,16 @@ def restarts(root, archive, parent):
                       and all(c["status"] == 0 for i, c in enumerate(calls) if i != 5)
                       and wrong["status"] != 0 and "different C03 evolution case" in wrong["stderr"]
                       and unpacked(out / "direct.gz") == direct["stdout"] == full["stdout"]
-                      and result["same_solution"] == shock)
+                      and all(c["args"][1] == flag for c in (full, start, end, direct))
+                      and adaptive["args"][1] == wrong["args"][1] == reference
+                      and (identical is None or result["same_solution"] == identical))
         stages = None
         if passed:
             with tempfile.TemporaryDirectory() as tmp:
                 work = Path(tmp)
                 require(unpack(out / "direct.gz", work / "stitched.txt") == direct["stdout"],
                         "direct trace for stage checks")
-                case = dict(old["case"], flag="--cartesian-mass-frame-v1", program_sha256=parent["binary_sha256"])
+                case = dict(old["case"], flag=flag, program_sha256=parent["binary_sha256"])
                 review = read_physics(work, case, None, ControlReview(old, first["stdout"]))
                 stages = review["stages"]
                 passed = review["passed"] and stages["count"] == 8
@@ -119,7 +135,8 @@ def restarts(root, archive, parent):
                                      same_solution=result.get("same_solution"),
                                      checkpoint=result.get("checkpoint_sha256"), passed=passed)
     require(not entries and len(verified) == 16, "four fixtures by four charts")
-    return verified
+    require(len(flags) == 1, "same checkpoint profile in all charts")
+    return verified, flags.pop()
 
 
 def verify(root):
@@ -130,10 +147,10 @@ def verify(root):
         root / "compatible/state/outputs/outputs/wave.gz") == program, "math and wave driver hashes")
     with tarfile.open(ARCHIVE) as archive:
         wave = waves(root, archive, build, program)
-        controls = restarts(root, archive, build)
+        controls, flag = restarts(root, archive, build)
     all_cases = [*wave.values(), *controls.values()]
     require(len({case["workflow"] for case in all_cases}) == 24, "separate workflows")
-    return dict(schema="openmhd-c03-recovery-prerequisites-v1", build=build, wave_sha256=program,
+    return dict(schema="openmhd-c03-recovery-prerequisites-v1", build=build, flag=flag, wave_sha256=program,
                 archive_sha256=digest(ARCHIVE), libm_sha256=LIBM, waves=wave, controls=controls,
                 passed=all(row["passed"] for row in all_cases))
 

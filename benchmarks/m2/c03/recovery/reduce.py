@@ -29,6 +29,8 @@ from review_initial import require, number, LOCAL_LIMIT
 from stitch_segments import PhysicalReview, read_stage, read_snapshot
 
 PROFILES = {
+    "--cartesian-resolved-hlld-v1": "openmhd-c03-projected-initial-cartesian-resolved-hlld-evolution-v1",
+    "--cartesian-cold-hlld-v1": "openmhd-c03-projected-initial-cartesian-cold-hlld-evolution-v1",
     "--cartesian-adaptive-hlld-v1": "openmhd-c03-projected-initial-cartesian-adaptive-hlld-evolution-v1",
     "--cartesian-mass-frame-v1": "openmhd-c03-projected-initial-cartesian-mass-frame-evolution-v1",
 }
@@ -146,7 +148,7 @@ def review(folder, work, build, prereq=None):
         from prerequisites import ARCHIVE, unpacked
         require(run["libm"] == prereq["libm_sha256"] == unpacked(folder / "stage/runtime.gz")
                 and unpacked(folder / "stage/driver.gz") == build["binary_sha256"]
-                and run["flag"] == "--cartesian-mass-frame-v1", "same control driver, method and libm")
+                and run["flag"] == prereq["flag"], "same control driver, method and libm")
         if run["fixture"] in ADVECTION:
             with tarfile.open(ARCHIVE) as archive:
                 ref = json.load(archive.extractfile(f'phase0-1/runs/{run["matrix"]}/case.json'))

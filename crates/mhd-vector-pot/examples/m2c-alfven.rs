@@ -466,6 +466,7 @@ fn induction_rates(
                 }
                 FaceReconstruction3::CartesianAdaptiveHlld
                 | FaceReconstruction3::CartesianColdHlld
+                | FaceReconstruction3::CartesianResolvedHlld
                 | FaceReconstruction3::CompactCellAveragesHlld => {
                     return Err("unregistered full-HLLD Alfvén rate profile".into());
                 }
@@ -1445,6 +1446,7 @@ fn run(
         (
             FaceReconstruction3::CartesianAdaptiveHlld
             | FaceReconstruction3::CartesianColdHlld
+            | FaceReconstruction3::CartesianResolvedHlld
             | FaceReconstruction3::CompactCellAveragesHlld,
             _,
         ) => {

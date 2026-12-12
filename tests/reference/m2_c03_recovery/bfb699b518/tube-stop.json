@@ -1,0 +1,86 @@
+{
+  "build": {
+    "parent": "dab9dc3e-b862-408f-b5fb-07f181432e2e",
+    "source": "bfb699b5186480eaeefe52b3917f46c760f6154f",
+    "binary_sha256": "a7833e2444f1fc6ede7ba6108d9c03d8477162779cf18d111e57cbe1df660f53"
+  },
+  "profile": "--cartesian-mass-frame-v1",
+  "cases": {
+    "rec-advection-tube-z-n16-fixed": {
+      "uuid": "bcaf49ba-9f6e-4b19-aa2a-7aed906b539a",
+      "error": [
+        6.85882467967619e-05,
+        6.858994368340146e-05
+      ],
+      "initial": "89d0f1a441051d54f441df8367d5ec791f526df1e56190c6cf843612c9b9cf57",
+      "endpoint": "375873498ec9896f3bca096f3d1dba1de1d032e163f04f45eee3dd898e8f6e54"
+    },
+    "rec-advection-tube-z-n16-rigid": {
+      "uuid": "748f54bd-a4f7-4f35-927f-5710252dc1bd",
+      "error": [
+        6.691022422873185e-05,
+        6.691194141422504e-05
+      ],
+      "initial": "1d6267f3d47865061a8339157a7b2272928e07e8699b264b4168db7d69d5841d",
+      "endpoint": "b7fab1ea6c2064e3ee26df0c3edbb1393f87f3864169697e97c521e359f7ef81"
+    },
+    "rec-advection-tube-z-n8-fixed": {
+      "uuid": "f20cdf05-f871-4bfc-b72e-e9711017f60d",
+      "error": [
+        6.671497664670105e-05,
+        6.671752530305895e-05
+      ],
+      "initial": "d5e2f67f0b9fe18ab79cb5312d21357cc6a269babc462cf0cbcca1eb4378205d",
+      "endpoint": "b644ceed5fce28a2689bcb8ce7edc10e20f3e89d192ad6fa8c5f11bc4d221d1d"
+    },
+    "rec-advection-tube-z-n8-rigid": {
+      "uuid": "bc7e00e9-bfc6-4688-b7f6-c8e8bf81ba7e",
+      "error": [
+        6.477578162838103e-05,
+        6.477838117081397e-05
+      ],
+      "initial": "5de1edb26dc7a8dfc4b1d029aa3627a9f008432e378634559cab6e67e80f3331",
+      "endpoint": "fb0c014d8bc7f371529a11aa7a08a3efa07c0b4f5dfd9034ab0d7c35205b9418"
+    }
+  },
+  "stops": {
+    "rec-advection-tube-z-n16-boost-b1": {
+      "partial": {
+        "initial.gz": "7e9aab922c4f82ec0c0aadfc2a8334a390dc3cb2164235cb80a3636a1469e629",
+        "run.json": "aa2af0617701af1ef5f204f6121a5a1fe5a01483f1edd06001dd4acdab095213",
+        "trace.txt": "3c0f01d74711926e5874e79ac0365716fca5e48b5d3bb1430a551ff9415b5c35"
+      },
+      "status": "stopped",
+      "uuid": "4cfb27d9-f7b9-4345-b4e8-fb5f0402a88b"
+    },
+    "rec-advection-tube-z-n16-boost-b2": {
+      "partial": {
+        "initial.gz": "f098790b324ecee330c11a3b3d7e01a1cd4f0c16908ded13ab7bbc0ede1e3b59",
+        "run.json": "efe54975edff69b9058c58cc25484639f6102b710eee20405c09bdb372f4239a",
+        "trace.txt": "107222397c488db63409f1e61531a482c0d7fe8f4e859b8eb250793c09c816bc"
+      },
+      "status": "stopped",
+      "uuid": "3c09299d-7f87-4d52-b22e-141fdf7bbba5"
+    },
+    "rec-advection-tube-z-n32-fixed": {
+      "partial": {
+        "initial.gz": "686e7c48f8f178261daf03b2e595828e8bd65e9ff46eaf1529cbfd0f23feb255",
+        "run.json": "c1047c10c741a0d038fbb0cfc36380031160b63c6e004ecd45e6536f209100a5",
+        "trace.txt": "92a2691b73c0fa4e2b87aa1d025200b21b766b8ad0e94513ba998ee3862f0cb8"
+      },
+      "status": "stopped",
+      "uuid": "bc875b19-3fc8-481c-9e4d-debb9c7551fe"
+    },
+    "rec-advection-tube-z-n32-rigid": {
+      "partial": {
+        "initial.gz": "1663b9b19d8f1f488286426e1e579f67985841fd179598db4d1e340283c304a2",
+        "run.json": "e0f6710e4b8a0ec5e6046e27f63d966079d778ad17dcd4e59f18bdb5d4075159",
+        "trace.txt": "76a6efb1860020b2714c167976377854fc72f96b2fe4228fa376c70b2dbda68f"
+      },
+      "status": "stopped",
+      "uuid": "f7814583-9929-4da8-8885-270568e861ab"
+    }
+  },
+  "passed": false,
+  "reason": "Both 16\u00b3 lower errors exceed their respective 8\u00b3 upper bounds. The two 32\u00b3 and two boost workflows were stopped."
+}

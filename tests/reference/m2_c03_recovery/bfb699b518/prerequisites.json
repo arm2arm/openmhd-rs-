@@ -5,6 +5,7 @@
     "source": "bfb699b5186480eaeefe52b3917f46c760f6154f",
     "binary_sha256": "a7833e2444f1fc6ede7ba6108d9c03d8477162779cf18d111e57cbe1df660f53"
   },
+  "flag": "--cartesian-mass-frame-v1",
   "wave_sha256": "24b348a1248b7072e767d85bceac10d505c3c302388e47c613c9c5912c791543",
   "archive_sha256": "4f4d14c408d051ec5535f89c3246f806140c3e48886ee264951394cd1c7cafb7",
   "libm_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",

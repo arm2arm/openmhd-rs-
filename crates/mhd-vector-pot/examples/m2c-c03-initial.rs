@@ -31,6 +31,7 @@ const GAMMA: f64 = 5. / 3.;
 const EPSILON: f64 = 0.2;
 const PATH_IMAGE_BUDGET: usize = 100_000;
 const PROJECTED_OPTION: &str = "--projected-initial-v1";
+const RESOLVED_OPTION: &str = "--cartesian-resolved-hlld-v1";
 const COLD_OPTION: &str = "--cartesian-cold-hlld-v1";
 const MASS_FRAME_OPTION: &str = "--cartesian-mass-frame-v1";
 const ADAPTIVE_OPTION: &str = "--cartesian-adaptive-hlld-v1";
@@ -45,6 +46,7 @@ enum FluxProfile {
     Adaptive,
     MassFrame,
     Cold,
+    Resolved,
 }
 
 impl FluxProfile {
@@ -52,6 +54,7 @@ impl FluxProfile {
         match self {
             Self::Compact => FaceReconstruction3::CompactCellAverages,
             Self::FullHlld => FaceReconstruction3::CompactCellAveragesHlld,
+            Self::Resolved => FaceReconstruction3::CartesianResolvedHlld,
             Self::Cold => FaceReconstruction3::CartesianColdHlld,
             Self::Adaptive | Self::MassFrame => FaceReconstruction3::CartesianAdaptiveHlld,
         }
@@ -60,7 +63,7 @@ impl FluxProfile {
     /// The initial momentum divided by the total mass in the evolved
     /// chart. The periodic vortex has zero mean by sine orthogonality.
     fn reference(self, fixture: Fixture, shift: Vec3) -> Vec3 {
-        if !matches!(self, Self::MassFrame | Self::Cold) {
+        if !matches!(self, Self::MassFrame | Self::Cold | Self::Resolved) {
             return shift;
         }
         let mean = match fixture {
@@ -841,6 +844,9 @@ impl EvolutionCase<'_> {
     fn checkpoint_tag(&self) -> &'static str {
         match self.profile {
             Profile::Default => SEGMENT_CHECKPOINT,
+            Profile::ProjectedInitial if self.face == FluxProfile::Resolved => {
+                "openmhd-c03-projected-initial-cartesian-resolved-hlld-segment-v1"
+            }
             Profile::ProjectedInitial if self.face == FluxProfile::Cold => {
                 "openmhd-c03-projected-initial-cartesian-cold-hlld-segment-v1"
             }
@@ -981,7 +987,7 @@ fn evolve(
     let prescribed = Motion::select(motion, profile)?;
     if matches!(
         face,
-        FluxProfile::Adaptive | FluxProfile::MassFrame | FluxProfile::Cold
+        FluxProfile::Adaptive | FluxProfile::MassFrame | FluxProfile::Cold | FluxProfile::Resolved
     ) && (profile != Profile::ProjectedInitial || dual || audit)
     {
         return Err("Cartesian adaptive HLLD requires projected total-energy evolution".into());
@@ -1026,6 +1032,9 @@ fn evolve(
             (Profile::Default, true) => "openmhd-c03-cartesian-face-audit-v1",
             (Profile::Default, false) => "openmhd-c03-cartesian-evolution-v1",
             (Profile::ProjectedInitial, true) => "openmhd-c03-projected-initial-face-audit-v1",
+            (Profile::ProjectedInitial, false) if face == FluxProfile::Resolved => {
+                "openmhd-c03-projected-initial-cartesian-resolved-hlld-evolution-v1"
+            }
             (Profile::ProjectedInitial, false) if face == FluxProfile::Cold => {
                 "openmhd-c03-projected-initial-cartesian-cold-hlld-evolution-v1"
             }
@@ -1195,6 +1204,7 @@ fn main() -> Result<()> {
     let args = &args[usize::from(profile == Profile::ProjectedInitial)..];
     let face = match args.first().map(String::as_str) {
         Some(HLLD_OPTION) => FluxProfile::FullHlld,
+        Some(RESOLVED_OPTION) => FluxProfile::Resolved,
         Some(COLD_OPTION) => FluxProfile::Cold,
         Some(MASS_FRAME_OPTION) => FluxProfile::MassFrame,
         Some(ADAPTIVE_OPTION) => FluxProfile::Adaptive,
@@ -1272,7 +1282,7 @@ fn main() -> Result<()> {
                 "expected FIXTURE N THREADS, evolve/audit FIXTURE N THREADS MOTION END_TIME CAP_COUNT, ",
                 "segment/audit-segment FIXTURE N THREADS MOTION END_TIME CAP_COUNT STEPS OUTPUT, or ",
                 "resume/audit-resume FIXTURE N THREADS MOTION END_TIME CAP_COUNT STEPS PARENT OUTPUT. ",
-                "Prefix --projected-initial-v1 [--dual-energy-v1 | --hlld-weight-one-v1 | --cartesian-adaptive-hlld-v1 | --cartesian-mass-frame-v1 | --cartesian-cold-hlld-v1] [--targets F02_TARGETS]. ",
+                "Prefix --projected-initial-v1 [--dual-energy-v1 | --hlld-weight-one-v1 | --cartesian-adaptive-hlld-v1 | --cartesian-mass-frame-v1 | --cartesian-cold-hlld-v1 | --cartesian-resolved-hlld-v1] [--targets F02_TARGETS]. ",
                 "The full HLLD weight is an experimental projected blast/vortex profile. ",
                 "(--dual-energy-v1 adds the opt-in dual-energy closure to an evolve run), ",
                 "which also takes initial FIXTURE N THREADS MOTION. ",
@@ -1348,6 +1358,7 @@ mod tests {
                 for k in 0..3 {
                     assert!((reference[k] - total[k + 1] / total[0]).abs() < 3e-13);
                 }
+                assert_eq!(FluxProfile::Resolved.reference(fixture, shift), reference);
                 assert_eq!(FluxProfile::Cold.reference(fixture, shift), reference);
                 assert_eq!(FluxProfile::Adaptive.reference(fixture, shift), shift);
             }

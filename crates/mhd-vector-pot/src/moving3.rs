@@ -169,6 +169,8 @@ pub enum FaceReconstruction3 {
     CartesianAdaptiveHlld,
     /// As above, with extra flattening at magnetically dominated pressure jumps.
     CartesianColdHlld,
+    /// Use distinct periodic owners, increasing the stencil order where possible.
+    CartesianResolvedHlld,
     /// Average the wide quadratic and compact refitted gradients.
     BlendedCellAverages,
     /// Combine the wide face-pair mean with the compact conserved jump.
@@ -536,9 +538,16 @@ impl Epoch {
             .transpose()?;
         let lines = matches!(
             methods.face,
-            FaceReconstruction3::CartesianAdaptiveHlld | FaceReconstruction3::CartesianColdHlld
+            FaceReconstruction3::CartesianAdaptiveHlld
+                | FaceReconstruction3::CartesianColdHlld
+                | FaceReconstruction3::CartesianResolvedHlld
         )
-        .then(|| cartesian::Lines::build(mesh))
+        .then(|| {
+            cartesian::Lines::build(
+                mesh,
+                methods.face == FaceReconstruction3::CartesianResolvedHlld,
+            )
+        })
         .transpose()?;
         let gas_limiter_faces = use_resolved_faces.then(|| stage::resolved_gas_faces(mesh));
         Ok(Self {
@@ -2750,6 +2759,7 @@ mod tests {
             FaceReconstruction3::CompactCellAveragesHlld,
             FaceReconstruction3::CartesianAdaptiveHlld,
             FaceReconstruction3::CartesianColdHlld,
+            FaceReconstruction3::CartesianResolvedHlld,
         ]
         .map(|face| {
             PeriodicMhd3::from_conserved_integrals_with_methods(

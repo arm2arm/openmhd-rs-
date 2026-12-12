@@ -4,10 +4,31 @@
 use super::*;
 use moving_mesh::three_d::operator_mesh::OperatorMesh3;
 
-pub(super) struct Lines(Vec<[usize; 10]>);
+struct Line {
+    owners: [usize; 16],
+    width: usize,
+}
+
+pub(super) struct Lines(Vec<Line>);
+
+/// Each side needs width-1 cells. Use only a stencil whose union fits
+/// before the first wrap, even in a rectangular periodic domain.
+fn distinct_width(owners: &[usize; 16]) -> usize {
+    let count = owners[1..]
+        .iter()
+        .position(|&i| i == owners[0])
+        .map_or(16, |i| i + 1);
+    match count {
+        16 => 16,
+        10.. => 10,
+        8.. => 8,
+        4.. => 4,
+        _ => 0,
+    }
+}
 
 impl Lines {
-    pub(super) fn build(mesh: &OperatorMesh3) -> Result<Self> {
+    pub(super) fn build(mesh: &OperatorMesh3, distinct: bool) -> Result<Self> {
         let h = mesh.cells()[0].volume.cbrt();
         let err = "Cartesian HLLD requires uniform periodic cubic cells";
         let mut next = vec![[usize::MAX; 6]; mesh.cells().len()];
@@ -43,14 +64,17 @@ impl Lines {
             .iter()
             .zip(directions)
             .map(|(f, d)| {
-                let mut line = [f.left; 10];
-                for i in (0..4).rev() {
+                let mut line = [f.left; 16];
+                for i in (0..7).rev() {
                     line[i] = next[line[i + 1]][d ^ 1];
                 }
-                for i in 5..10 {
+                for i in 8..16 {
                     line[i] = next[line[i - 1]][d];
                 }
-                line
+                Line {
+                    owners: line,
+                    width: if distinct { distinct_width(&line) } else { 10 },
+                }
             })
             .collect();
         Ok(Self(lines))
@@ -63,7 +87,12 @@ impl Lines {
         averages: &[[f64; 8]],
         compact: [[f64; 8]; 2],
     ) -> [[f64; 8]; 2] {
-        let line = self.0[face];
+        let Line { owners, width } = &self.0[face];
+        if *width == 0 {
+            return compact;
+        }
+        let line = &owners[8 - width / 2..8 + width / 2];
+        let (weights, denominator) = stencil(*width);
         let mut weight = 1.0_f64;
         for pair in line.windows(2) {
             weight = weight.min(smooth_weight(gas[pair[0]], gas[pair[1]]));
@@ -73,20 +102,46 @@ impl Lines {
         }
         std::array::from_fn(|s| {
             std::array::from_fn(|k| {
-                let high = face_average(std::array::from_fn(|i| {
-                    averages[line[if s == 0 { i } else { 9 - i }]][k]
-                }));
+                let high = face_average(weights, denominator, |i| {
+                    averages[line[if s == 0 { i } else { line.len() - 1 - i }]][k]
+                });
                 compact[s][k] + weight * (high - compact[s][k])
             })
         })
     }
 }
 
-/// Evaluate the degree-eight polynomial matching the nine cell means at
-/// the right edge of cell 4. Center the differences to preserve constants.
-fn face_average(q: [f64; 9]) -> f64 {
-    let weights = [4., -41., 199., -641., 1879., 1375., -305., 55., -5.];
-    q[4] + (0..9).map(|i| weights[i] * (q[i] - q[4])).sum::<f64>() / 2520.
+/// Differentiate the Lagrange interpolant of the primitive integral at
+/// the right edge of the central cell. Each coefficient sums the derivative
+/// weights of the cell boundaries beyond the given average.
+fn stencil(width: usize) -> (&'static [f64], f64) {
+    match width {
+        4 => (&[-1., 5., 2.], 6.),
+        8 => (&[-3., 25., -101., 319., 214., -38., 4.], 420.),
+        10 => (
+            &[4., -41., 199., -641., 1879., 1375., -305., 55., -5.],
+            2520.,
+        ),
+        16 => (
+            &[
+                -7., 113., -867., 4229., -14881., 41175., -98965., 261395., 216350., -63930.,
+                20154., -5326., 1044., -132., 8.,
+            ],
+            360360.,
+        ),
+        _ => unreachable!("internal Cartesian stencil"),
+    }
+}
+
+fn face_average(weights: &[f64], denominator: f64, q: impl Fn(usize) -> f64) -> f64 {
+    let center = q(weights.len() / 2);
+    center
+        + weights
+            .iter()
+            .enumerate()
+            .map(|(i, w)| w * (q(i) - center))
+            .sum::<f64>()
+            / denominator
 }
 
 /// Dimensionless, symmetric and invariant to a common velocity shift.
@@ -134,18 +189,44 @@ pub(super) fn cold_weight(left: [f64; 8], right: [f64; 8], ratio: f64, gamma: f6
 mod tests {
     use super::*;
     #[test]
-    fn nine_cell_average_reconstruction_is_exact_through_degree_eight() {
-        for p in 0_i32..=8 {
-            let q = std::array::from_fn(|i| {
-                let x = (i as f64 - 4.) / 4.;
-                4. * ((x + 0.125).powi(p + 1) - (x - 0.125).powi(p + 1)) / f64::from(p + 1)
-            });
-            assert!(
-                (face_average(q) - 0.125_f64.powi(p)).abs() < 2e-15,
-                "degree {p}"
+    fn face_average_matches_every_resolved_polynomial() {
+        for width in [4, 8, 10, 16] {
+            let (weights, denominator) = stencil(width);
+            let half = (width / 2 - 1) as f64;
+            let h = 2. / (width as f64);
+            for p in 0..(width - 1) as i32 {
+                let means = |i: usize| {
+                    let x = (i as f64 - half) * h;
+                    ((x + h / 2.).powi(p + 1) - (x - h / 2.).powi(p + 1)) / (h * f64::from(p + 1))
+                };
+                assert!(
+                    (face_average(weights, denominator, means) - (h / 2.).powi(p)).abs() < 2e-15,
+                    "width {width}, degree {p}"
+                );
+            }
+            assert_eq!(face_average(weights, denominator, |_| 3.125), 3.125);
+        }
+    }
+
+    #[test]
+    fn stencil_union_never_uses_an_owner_twice() {
+        for n in 2..=32 {
+            let owners = std::array::from_fn(|i| i % n);
+            let width = distinct_width(&owners);
+            let line = &owners[8 - width / 2..8 + width / 2];
+            assert_eq!(
+                line.iter().collect::<std::collections::BTreeSet<_>>().len(),
+                width
+            );
+            assert_eq!(
+                width,
+                [4, 8, 10, 16]
+                    .into_iter()
+                    .filter(|&w| w <= n)
+                    .max()
+                    .unwrap_or(0)
             );
         }
-        assert_eq!(face_average([3.125; 9]), 3.125);
     }
     #[test]
     fn cold_shock_uses_neither_bulk_velocity_nor_magnetic_polarity() {

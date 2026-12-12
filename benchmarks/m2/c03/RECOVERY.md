@@ -143,3 +143,25 @@ Use this fraction of the piecewise-constant cell primitive in each trace.
 Multiply the adaptive HLLD weight by the complementary fraction and use the
 same single Riemann problem for the shared gas and magnetic flux. The
 switch reads no bulk velocity. It is unrelated to the entropy update.
+
+## Tube regression and distinct periodic stencils
+
+[The mass-frame tube run](../../../tests/reference/m2_c03_recovery/bfb699b518/tube-stop.json)
+failed the 8³ to 16³ decrease in both frames. In units of the field scale,
+the fixed errors were 0.06672 and 0.06859 and the rigid errors were 0.06478
+and 0.06691. All four remaining tube workflows stopped and their partial
+outputs are retained. The 64³ accuracy phase is blocked for this method.
+The independent fixed 16³ sphere measurement was 0.05753. The cold switch
+does not act on these fields, so no additional full tube ladder is needed
+for the cold-only control.
+
+Test `--cartesian-resolved-hlld-v1` with the mass-frame and cold treatment.
+Instead of reusing an owner in a wrapped line, choose the largest available
+union of 4, 8, 10 or 16 distinct cells on that axis. Use the compact trace if
+there are fewer than four. For width W, each side reconstructs from W−1
+means through polynomial degree W−2. Reversing the orientation exchanges
+the two stencils. The coefficients differentiate the polynomial interpolating
+the cumulative cell integrals at their edges. The pressure and smoothness
+sensors, geometric assumptions, clocks, targets and criteria stay fixed.
+Check for distinct cells and polynomial exactness, repeat both coarse
+tube pairs and the sphere controls, and keep each method's evidence separate.

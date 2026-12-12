@@ -123,6 +123,7 @@ impl CellAverageFaceFits {
                 | FaceReconstruction3::CompactCellAveragesHlld
                 | FaceReconstruction3::CartesianAdaptiveHlld
                 | FaceReconstruction3::CartesianColdHlld
+                | FaceReconstruction3::CartesianResolvedHlld
                 | FaceReconstruction3::BlendedCellAverages
                 | FaceReconstruction3::WideCenterCompactJump
         )
@@ -923,11 +924,12 @@ impl StageGeometry<'_> {
                 ratios[r] = ratios[r].min(ratio);
             }
         }
-        let cold_control = self
-            .epoch
-            .face_fits
-            .as_ref()
-            .is_some_and(|fits| fits.reconstruction == FaceReconstruction3::CartesianColdHlld);
+        let cold_control = self.epoch.face_fits.as_ref().is_some_and(|fits| {
+            matches!(
+                fits.reconstruction,
+                FaceReconstruction3::CartesianColdHlld | FaceReconstruction3::CartesianResolvedHlld
+            )
+        });
         let solve_face = |j: usize| -> Result<_> {
             let f = &mesh.faces()[j];
             let l = f.left;
