@@ -703,3 +703,36 @@ The [slip profile's fixed blast](../../../tests/reference/m2_c03_recovery/fbe451
 also passed the independent full review. Its minimum pressure was 0.75788,
 the maximum gas budget residual 1.101e−13 and the limited-face divergence
 RMS 3.903e−5. The spectral error was 0.008671 against 0.024694.
+
+### Rigid vortex Fourier diagnostics
+
+[Common-grid comparisons](../../../tests/reference/m2_c03_recovery/vortex-modes-initial.json)
+use the archived REANA endpoints and the three Newton diagnostics at 32³.
+[The reader](recovery/vortex_modes.py) first reproduces all twelve original
+L1 differences against the CT128 reference. It then uses a forward-normalized
+FFT of each 16³ comparison field. For each numerical mode u and reference
+mode v, the squared difference is the sum of
+
+- the squared negative part of `|u| − |v|` (amplitude deficit),
+- the squared positive part (amplitude excess), and
+- `2 (|u| |v| − Re(u conj(v)))` (phase).
+
+The terms sum over all modes to the mean squared error in real space.
+The table reports their percentages of that error, rounded. This is a
+diagnostic decomposition. All registered decisions still use the
+original L1 and resolved spectrum tests.
+
+| Resolved 64³ | Amplitude deficit | Amplitude excess | Phase |
+| --- | ---: | ---: | ---: |
+| Fixed x momentum | 28.64 | 49.74 | 21.62 |
+| Rigid x momentum | 26.89 | 49.18 | 23.93 |
+| Rigid total energy | 26.58 | 41.23 | 32.19 |
+| Rigid B x | 43.15 | 18.42 | 38.42 |
+
+At 32³, reducing the trace jump lowered rigid x momentum mean squared
+error from 0.001687 (guide) to 0.001619 (centered). The contribution
+from excess amplitudes increased. At 64³, x momentum mean squared error
+nearly doubles from fixed to rigid. Its amplitude deficit explains only
+about one quarter of the rigid error. Simply removing diffusion in all
+channels is therefore poorly motivated. Field errors also involve phase.
+These measurements do not identify a unique cause.
