@@ -30,6 +30,11 @@ triangular-shaped-cloud assignment and comoving spline softening. Its
 smoothing length is 1.5 force cells and the direct correction extends to
 the larger of eight smoothing lengths and the spline radius.
 
+The experimental [mutual TreePM solver](C1_TREEPM.md) uses
+`--treepm-quadrupole EPS THETA` with the same TSC mesh and an octree
+for the short-range term. [Force and block-clock comparisons](../benchmarks/cosmology/treepm/README.md)
+measure opening and timestep errors separately.
+
 The controls cover periodic Poisson modes, analytic expansion and drift,
 linear growth and refinement, softened pairs, coincident particles,
 synchronized restart and the parallel force gather. The periodic

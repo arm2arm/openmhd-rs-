@@ -56,3 +56,55 @@ The acceleration limit scales as √η. Compare the momentum and position
 differences with the new reference and with the matching bucket clocks.
 Report the measured levels at each coarse step, including any nonmonotone
 results. These diagnostics cannot establish cosmological convergence.
+
+## Results on 12 December 2026
+
+[REANA evidence, source 691690a5be](../../../tests/reference/c1_treepm/691690a5be/report.json) ·
+[Cloud table](../../../tests/reference/c1_treepm/691690a5be/clouds.csv) ·
+[Periodic seams](../../../tests/reference/c1_treepm/691690a5be/seams.csv) ·
+[Uniform](../../../tests/reference/c1_treepm/691690a5be/uniform.csv)
+
+All three full-opening comparisons matched the direct total acceleration
+to relative L2 error ≤ 2.45 × 10⁻¹⁵. The eight-cloud and periodic seam
+tests covered all 8,384,952 pairs inside the cutoff at every opening.
+At θ = 0.3 the walk evaluated 1,509,937 pairs exactly and represented
+the rest with 8,875 mutual interactions. The corresponding uniform
+catalog accepted zero groups and thus conveys no information about
+multipole accuracy at that angle.
+
+| θ | Cloud force error, monopole | Quadrupole | Quadrupole local energy error | PM + octree, seconds |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.7 | 4.8264% | 1.0501% | 0.04335% | 0.036 |
+| 0.5 | 1.3720% | 0.3088% | 0.02847% | 0.052 |
+| 0.3 | 0.4137% | 0.08159% | 0.002744% | 0.095 |
+| 0.15 | 0.03356% | 0.005126% | 0.0001014% | 0.440 |
+
+The direct bucket solve took 0.677 seconds on this cloud catalog.
+All timings are single observations. The forces use the same PM
+grid in each comparison. This isolates short-force approximation
+error and leaves absolute PM error unmeasured.
+
+All 14 trajectories passed the momentum, inventory and synchronized
+restart checks. Full opening reproduced the direct bin records and
+agreed to 2.21 × 10⁻¹⁵ in relative momentum. In the first four
+quadrupole steps the occupied bins were 0, 1 and 2. In the first
+step 196, 362 and 18 particles occupied those bins respectively.
+
+The table reports final relative L2 canonical momentum differences
+from the **122-step** direct shared-clock calculation. The 62-step
+reference itself differs from that run by 0.001384%.
+
+| Δ ln a | η | Coarse steps | Occupied levels | Direct buckets | Quadrupole 0.3 | Quadrupole 0.15 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.002 | 0.005 | 4 | 3 | 0.03592% | 0.03615% | 0.03592% |
+| 0.001 | 0.005 | 8 | 2 | 0.04405% | 0.04505% | — |
+| 0.001 | 0.00125 | 8 | 3 | 0.01071% | 0.01156% | 0.01071% |
+| 0.0005 | 0.0003125 | 16 | 2–3 | 0.001997% | 0.005311% | 0.001997% |
+
+At fixed η the half-cap degradation occurs with both direct and
+approximate short forces. Scaling η with the square of the cap
+improves both. At the smallest tested steps the θ = 0.3 force error
+is visible against the matching bucket run, with relative momentum
+difference 0.00494%. Tightening θ to 0.15 reduces that difference to
+1.62 × 10⁻⁹. Verify all three parameters in larger runs. The tests
+last only Δa = 0.0038 with collisionless matter, no gas or magnetic field.

@@ -499,6 +499,14 @@ The existing collisionless merger starts from two assembled galaxies in isolated
 
 ### C1 — Periodic dark-matter cosmology
 
+- [x] [Experimental mutual TreePM](C1_TREEPM.md) with full second
+  moments, direct leaves and block clocks. [Three static catalogs
+  and fourteen short trajectories](../benchmarks/cosmology/treepm/README.md)
+  exercised periodic seams, force errors, mixed clocks and restart.
+- [ ] Verify on the matched 3D cosmological initial conditions.
+  Require convergence in opening angle, local and coarse time limits,
+  PM resolution and softening separately.
+
 - [x] [Planar 50 Mpc/h demonstration](../benchmarks/cosmology/planar/README.md).
   Six REANA workflows at 64² and 128² passed the registered controls
   with collisionless matter and shared clocks. The measured long-wave
