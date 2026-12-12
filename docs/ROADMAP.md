@@ -1,7 +1,8 @@
 # OpenMHD-RS implementation roadmap
 
 Time ranges below are historical estimates. Scientific tests determine acceptance.
-See the [paper-to-code review and implementation order](SOLVER_REVIEW.md).
+See the [development status and implementation order](DEVELOPMENT_STATUS.md) and
+the [paper-to-code review](SOLVER_REVIEW.md).
 
 ## Current progress, 12 December 2026
 
@@ -38,7 +39,9 @@ x-momentum error exceeded the limit by 3.21%. The
 [Slip rigid vortex](../tests/reference/m2_c03_recovery/fbe4515eb7/vortex-n64-rigid.json.gz)
 missed x momentum by 5.16% and the magnetic spectrum by 0.50%.
 Both profiles reproduced all 13 checkpoints across Newton and REANA.
-The Slip fixed vortex is pending. [Drift](../benchmarks/m2/c03/RECOVERY.md#drift-selection-on-12-december)
+The [Slip fixed vortex](../tests/reference/m2_c03_recovery/fbe4515eb7/vortex-n64-fixed.json.gz)
+also passed. The [full Slip matrix](../tests/reference/m2_c03_recovery/fbe4515eb7/outcome.json)
+therefore recovered five of the six cases. [Drift](../benchmarks/m2/c03/RECOVERY.md#drift-selection-on-12-december)
 passed its short controls, repeated 32³ comparison and
 [all 24 staging cases](../tests/reference/m2_c03_recovery/bdeda42e1f/diagnostics.json.gz).
 [All four timing prefixes](../tests/reference/m2_c03_recovery/bdeda42e1f/timing.json)

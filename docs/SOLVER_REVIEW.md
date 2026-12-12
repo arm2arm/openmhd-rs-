@@ -13,6 +13,11 @@ since the paper specification. A reproducing executable must name its profile, a
 every comparison needs to say which profile ran. Neither the successful regular waves
 nor agreement between MPI ranks validates the shock solution.
 
+For the subsequent C03 recovery, measured planar motion, current
+milestone status and implementation order, see the
+[development review](DEVELOPMENT_STATUS.md). The pressure-blend analysis
+below describes the original comparison and its historical candidates.
+
 ## What changed on this branch
 
 Verification completed on REANA on 12 December 2026 UTC. Each row describes

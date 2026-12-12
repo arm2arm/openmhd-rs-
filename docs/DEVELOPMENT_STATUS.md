@@ -1,0 +1,137 @@
+# OpenMHD-RS development review
+
+**12 December 2026 UTC · local branch `review/c03-recovery`**
+
+The immediate target is a conservative 3D vector-potential MHD step that
+gives the same physical answer with different clocks and rank layouts.
+The longer-term target is a validated gas and dark-matter calculation.
+The current solver can evolve waves and shocks in restricted geometries.
+A production cosmological or galaxy-merger run is premature.
+
+[Detailed roadmap](ROADMAP.md) · [Code review](SOLVER_REVIEW.md) ·
+[Validation protocol](VALIDATION.md) · [Open GitHub work](https://github.com/arm2arm/openmhd-rs-/issues)
+
+## What is actually available
+
+At review time [GitHub main](https://github.com/arm2arm/openmhd-rs-/tree/4b28fa13ce6e40949d78d58c4911cbbcb298ae51)
+was `4b28fa13`. The recovery commits, workload comparisons and planar
+motion work below are local. [PR #100](https://github.com/arm2arm/openmhd-rs-/pull/100)
+is a separate draft. The evidence column distinguishes accepted scopes
+from experiments. Counts refer to their own test sets. Adding them into
+one percentage would treat a static geometry test and a whole coupled
+solver as equal amounts of work.
+
+| Area | Evidence and scope | Still required |
+| --- | --- | --- |
+| M0 · method | [Equation and stencil map](PAPER_IMPLEMENTATION_SPEC.md) accepted under the labelled AI review. | Keep project choices and unresolved details explicit, including the [comparison in #73](https://github.com/arm2arm/openmhd-rs-/issues/73). |
+| M1 · periodic 2.5D | [214 fresh runs, 58 checks](../tests/reference/m1_final_acceptance/acceptance.json) on the selected fixed/rigid reference. | Preserve these results when integrating shared operators. No general deforming-mesh claim. |
+| M2a/b · 3D geometry and operators | [Static geometry](galaxy/M2A_FINALIZATION_STATUS.md) and [revision 2 spatial operators](galaxy/M2B_STATIC_OPERATORS.md) accepted in scope. | Keep the failed original O02 result and independent divergence diagnostics. |
+| M2c · moving geometry | [Four regular wave families](galaxy/M2C_GATE_STATUS.md) through 64³ achieved orders 2.61–2.91. A [69-cell nonlinear trajectory](../benchmarks/m2/events/COUPLED.md) crossed a transient face. | Jittered and deforming waves, extra boost windows, nonlinear topology paths, missing stage records. |
+| M2c · shocks and transport | See the six-case recovery below. [Planar motion](../benchmarks/m2/planar-motion/README.md) completed 12 regularized/control comparisons. | Qualify general fluid-driven deformation separately from periodic Cartesian results. |
+| M4 · individual steps | The draft handles dyadic bins, conservative face registers, restart and rollback. Eight of eight prescribed-clock wave families passed. The original varying-cap ladder passed three of eight. | Verify the recovered face method in sustained mixed bins, including state with pending flux at restart. Test CFL-selected bins and moving volumes. |
+| M3 · MPI and Rayon | [21 families reproduced serial outputs](M3_PARALLEL_RESULTS.md). [22 curve comparisons and six weighted-bin cases](M3_CURVE_COMPARISON.md) passed on REANA. | A complete coupled 3D step across ranks, sparse data exchange, load migration, cross-layout restart, two-node throughput and memory. |
+| M4 · adaptation | Cell motion concentrates resolution. [Split/merge visualization](galaxy/ORSZAG_TANG_MESH_MOVIE.md) replays a fixed-grid solution. | Actually insert and remove cells, conserve gas integrals, transport A and the cleaning scalar, rebuild curl and check the mean field. |
+| M4 / G1–G2 · gravity | [63 static gates](galaxy/STATIC_GRAVITY_COMPARISON_RESULTS.md), [seven force-gradient catalogs](galaxy/G1_FORCE_GRADIENT.md) and [22 fixed gas checks](../benchmarks/gravity/gas-blob/MAGNETIC.md). | Reciprocal gas–particle gravity, mass-transfer work, potential energy, equilibrium, resolved collapse and scalable force accuracy. |
+| C1 · expanding dark matter | [Particle-mesh, Gaussian split and block stepping](C1_PERIODIC_DARK_MATTER.md) exist. Matched power passed **0/12** bands at 32³ and **6/12** at 64³. The 64³ time-refinement comparison passed **1/12**. | Separate force and timestep error. Reproduce linear growth, matched power and resolved halo statistics. |
+| C2–C3 · large-scale structure | [Coupling sequence and target observables](ROADMAP.md#c2--gas-and-magnetic-fields-in-an-expanding-box) specified. | Shared periodic forces, expansion work, gas and magnetic evolution, planar crossing, matched 3D boxes, then galaxy formation. |
+| G3–G5 · galaxy physics | [Cooling and interstellar-medium design](galaxy/ISM_STAR_FORMATION_SPEC.md) and [galaxy plan](GALAXY_MERGER_PLAN.md). | One-zone controls, star formation and feedback budgets, isolated galaxies, then a resolved merger. |
+| M5 · release | Reproducible benchmark packets and targeted restart tests exist. | Unified release matrix, timing, memory, strong/weak scaling, reproducible archives and scientific review. |
+| M6 · discs | [Separate research plan](ROADMAP.md#m6--self-gravitating-disc-physics-future-unscheduled). | Shear boundaries, disc gravity, cooling, non-ideal transport and stratified gas/dust. These are independent of the first gas and dark-matter box. |
+
+## Where the Rust methods differ from the paper
+
+The conservative moving-face gas update and cell-centred vector
+potential remain the core design. The code reconstructs B with a
+discrete curl and adds the mean field. Project-specific choices include
+the time integrator, projected initial field, screened correction and
+the Cartesian Drift flux. The [operator comparison](SOLVER_REVIEW.md#3-motion-reconstruction-and-adaptation-have-different-evidence)
+details the checks. The Cartesian reconstruction assumes regular
+lines of cells. A successful vortex on that grid cannot justify using
+the same stencil on an arbitrary Voronoi mesh. Keep independent
+least-squares, face-mean and limited-face divergence measurements.
+
+## Six previously failed C03 checks
+
+Five of six pass together on each of the completed Centered, Guide and
+[Slip releases](../tests/reference/m2_c03_recovery/fbe4515eb7/outcome.json).
+All three missed at least one rigid-vortex limit.
+The Drift build `bdeda42e1f` passed the 24 staging cases and both
+64³ blasts. Both 64³ REANA vortex endpoints are pending. Its independent
+[Newton rigid run](../tests/reference/m2_c03_recovery/bdeda42e1f/newton-rigid64.json.gz)
+passed all 12 field checks and the spectrum. Its tightest margin was 1.91%
+on x momentum. The [full matrix](../benchmarks/m2/c03/RECOVERY.md)
+requires one release, all 28 cases, four refinement ladders, eight
+boost pairs and independently checked endpoints.
+
+![Six benchmark verdicts by release, with accuracy margins](images/c03_recovery_20261212/progress.png)
+
+## Where the physics is already visible
+
+At 64 × 4 × 4 the moving regularized wave density error is 0.01003%.
+The Sod density error is 2.11995%, with the strongest pressure change
+0.125 initial cell widths ahead of the analytical shock. The control
+without centering achieved 2.08826%. Centering improves mesh quality
+but slightly worsens this shock error. These are planar tests with a
+constant axial field, fixed connectivity and no gravity.
+
+[Wave and shock movie](images/planar_motion_20261212/wave-and-shock.mp4) ·
+[Cell centering](images/planar_motion_20261212/regularization.png) ·
+[Blast slices](images/c03_recovery_20261212/blast.png) ·
+[Vortex slices](images/c03_recovery_20261212/vortex.png)
+
+![Wave and shock density against exact profiles](images/planar_motion_20261212/profiles.png)
+
+## Implementation order and decisions
+
+1. **Close the C03 comparison on one release** ([#9](https://github.com/arm2arm/openmhd-rs-/issues/9),
+   [#105](https://github.com/arm2arm/openmhd-rs-/issues/105)). Check the
+   12 fields, spectra, divergence, positivity, budgets, symmetry,
+   stage history and checkpoint continuity. Preserve the 9 December failures
+   and keep the opt-in profile distinct from the original method.
+2. **Prove individual clocks on the same spatial method**
+   ([#14](https://github.com/arm2arm/openmhd-rs-/issues/14),
+   [#104](https://github.com/arm2arm/openmhd-rs-/issues/104)).
+   Compare the unchanged global stream, one-bin equivalence, 2:1 bins,
+   mid-interval resume on a different thread count, and rejection of the
+   wrong method. Halve actual clocks twice against a refined reference.
+   Record full face solves and projection costs before optimizing.
+3. **Distribute one synchronized step first**, then mixed events
+   ([#10](https://github.com/arm2arm/openmhd-rs-/issues/10)).
+   Keep one owner per face, a fixed per-ID summation order and reciprocal
+   updates. Migrate cell state, pending registers, bin clocks, counters
+   and image keys. Compare 1/2/4 ranks and 2→4 restart. Use both Newton
+   nodes for [#12](https://github.com/arm2arm/openmhd-rs-/issues/12)
+   only after rank parity. Time bins reduced forecast peak/mean load
+   from 1.731 to 1.017 in the Peano–Hilbert test. Actual timestep
+   throughput and communication must decide the default.
+4. **Couple gravity and finish moving/adaptive validation**
+   ([#15](https://github.com/arm2arm/openmhd-rs-/issues/15),
+   [#13](https://github.com/arm2arm/openmhd-rs-/issues/13)).
+   Compare joint gas and particle forces with the direct reference.
+   Include the work of mass crossing faces and monitor gas plus particle
+   plus gravitational potential energy. Vary force resolution, time and
+   mesh spacing independently. Keep the 100-cell movie archived and
+   excluded. Qualify synchronized conservative remapping before enabling
+   it with local steps.
+5. **Build the first gas and dark-matter demonstration** after correcting
+   [C1](https://github.com/arm2arm/openmhd-rs-/issues/66). Validate a
+   homogeneous box and one growing mode. Follow a planar perturbation
+   past the first particle crossing and compare the gas shock and entropy
+   with the dark-matter phase space. Then compare a matched 3D box,
+   baryon fractions, spectra and halo masses. Cooling and star formation
+   enter only after those non-radiative controls.
+6. **Publish the scientific record** under [#16](https://github.com/arm2arm/openmhd-rs-/issues/16)
+   after independent review. Keep numerical changes, validation archives
+   and MPI scaling in separate reviewable changes. Archive closed and
+   failed outcomes together.
+
+## How to shorten the cycle
+
+Use Newton for fast independent screens and parallel REANA workflows
+for registered cases. Run short rigid tests and restart controls before
+large sweeps. Reuse an executable only with verified identities. The
+[paired timings](C03_PERFORMANCE.md#combining-the-two-optimizations)
+varied from 26.9% faster to 11.7% slower by case. Measure fixed-input
+time per accepted interval, solves, projection cost, retries, peak
+rank load and exchanged bytes. Optimize the largest measured cost
+and require scientific parity again.

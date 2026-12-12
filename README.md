@@ -14,6 +14,7 @@ in one process. [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling]
 selected 3D geometry, operator and wave tests passed within their registered
 scope. Five of the six failed December 9 checks now pass on one opt-in
 release. The rigid-rest vortex still needs full accuracy validation.
+[Development status and implementation order](docs/DEVELOPMENT_STATUS.md) ·
 [Current roadmap and case evidence](docs/ROADMAP.md#current-progress-12-december-2026) ·
 [Paper-to-code review and next steps](docs/SOLVER_REVIEW.md) ·
 [C03 results](benchmarks/m2/c03/RESULTS.md) ·
