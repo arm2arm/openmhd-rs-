@@ -27,7 +27,7 @@ impl State {
         self.gas.checkpoint_bytes(&data.finish())
     }
 
-    pub(super) fn restore(setup: Setup, bytes: &[u8]) -> Result<Self> {
+    pub(crate) fn restore(setup: Setup, bytes: &[u8]) -> Result<Self> {
         let (gas, data) = PeriodicMhd3::from_checkpoint(bytes)?;
         let mut d = Decoder::new(&data);
         if d.string()? != "c2-fixed-treepm-v1"
