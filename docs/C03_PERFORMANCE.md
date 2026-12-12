@@ -141,3 +141,65 @@ the paired experiment above. A single cross-worker comparison cannot
 identify a best thread count. Hold placement fixed when measuring a
 code change. For these stationary charts the mesh is reused and its
 preparation took less than 1%. Start with the spatial rate evaluations.
+
+## Combining the two optimizations
+
+The second change defers the gas-slope calculation until a Cartesian
+face actually needs a limited linear reconstruction. This avoids
+forming and retaining the two full buffers of raw and limited gas
+gradients when all the faces use high-order traces. A fallback can
+compute a slope more than once for the same cell. The benefit therefore
+depends on how often a face needs limiting. The general smooth limiter
+still has access to neighbouring slopes. A regression checks identical
+floating-point results on a jittered mesh with and without a face mask.
+
+The [paired measurements on both changes](../tests/reference/m2_c03_recovery/bdeda42e1f/paired.json)
+compare the timed baseline at `444130898a` with `bdeda42e1f`. Each
+pair used the centered profile for 16 steps in each run, with two runs
+of each executable on one eight-thread REANA worker. The 30 timed steps
+per executable exclude the first step of each run. All four comparisons
+match the same native reference for all 32 stages. Negative changes in
+the final column indicate less time per step.
+
+| 64³ case | Baseline seconds | Both changes, seconds | Time change |
+| --- | ---: | ---: | ---: |
+| Fixed blast | 2.549 | 2.312 | −9.3% |
+| Rigid blast | 2.603 | 2.477 | −4.9% |
+| Fixed vortex | 6.424 | 7.175 | +11.7% |
+| Rigid vortex | 8.189 | 5.986 | −26.9% |
+
+Treat the fixed-vortex slowdown as a measured result. Both updated
+runs took longer than either baseline run. Rate evaluations rose from
+3.949 to 4.385 seconds and the two screened corrections together rose
+from 0.777 to 0.981 seconds, although the projection code was unchanged.
+For the rigid vortex, the two baseline means differed by 2.266 seconds.
+These observations do not support extrapolating either extreme to a
+full trajectory.
+
+### Isolating the slope change
+
+A [second set of four pairs](../tests/reference/m2_c03_recovery/bdeda42e1f/marginal.json)
+held the velocity optimization fixed and compared `a59ac1cff9` with
+`bdeda42e1f`. The two builds reproduced the same native stage prefixes
+as the first comparisons. The fixed vortex averaged 9.039 seconds
+before and 6.873 seconds after. Its two baseline observations were
+7.310 and 10.768 seconds. The rigid vortex averaged 2.061 and 1.757
+seconds, with overlapping observations. All four means fell in this
+experiment. The large spread within worker pairs and the different
+direction on the fixed vortex in the combined experiment make a general
+speedup estimate unreliable.
+
+![Elapsed time per step for each pair with separate runs visible](images/c03_recovery_20261212/runtime.png)
+
+Recreate this figure from the three archived comparisons with
+`python3 benchmarks/m2/c03/recovery/plot_runtime.py docs/images/c03_recovery_20261212/runtime.png`.
+Each column uses four independent workflows. Compute each percentage
+within its own pair. The timings do not add across columns. The
+absolute times show the effect of worker variability even on one input.
+
+For turnaround, use an early rigid-rest screen on both fixtures before
+scheduling another candidate for the full matrix. On `bdeda42e1f` the
+32³ rigid blast and vortex evolution took 123 and 741 seconds on two
+REANA workers. Their [complete native outputs](../tests/reference/m2_c03_recovery/bdeda42e1f/parity.json)
+matched the original Drift build. The 64³ validation keeps its
+original cap and accuracy requirements.
