@@ -248,6 +248,29 @@ and [four additional restart pairs](../../../tests/reference/m2_c03_recovery/ae9
 passed. The [timing probes](../../../tests/reference/m2_c03_recovery/ae975aa17c/probes.json)
 include four steps each. No probe counts toward the four accuracy cases.
 
+## Selected staging results
+
+The [independent reduction of 24 REANA workflows](../../../tests/reference/m2_c03_recovery/ae975aa17c/diagnostics.json.gz)
+includes UUIDs, artifact hashes and full error enclosures. The table shows
+rounded upper bounds on the **unscaled** cell-average magnetic L1 error.
+Order is reported as the lower end of the fitted interval. Both sphere
+orders exceed 1.8. Both tube ladders meet their strict decrease requirement.
+
+| Fixture and motion | 8³ | 16³ | 32³ | Order |
+| --- | ---: | ---: | ---: | ---: |
+| Sphere, fixed | 1.48859e−4 | 3.65150e−5 | 2.76257e−6 | 2.87590 |
+| Sphere, rigid rest | 1.62605e−4 | 3.59780e−5 | 2.74883e−6 | 2.94321 |
+| Tube, fixed | 9.33978e−5 | 4.78418e−5 | 3.10874e−5 | 0.79351 |
+| Tube, rigid rest | 8.38210e−5 | 4.68532e−5 | 3.11874e−5 | 0.71315 |
+
+All eight 16³ boost pairs passed. The largest normalized discrepancy was
+2.014e−12. Over 54,798 stage records the minimum density was 0.03199 and
+minimum pressure 0.005325. Maxima were 6.262e−14 for the gas budgets,
+1.869e−14 for the mean field, 2.762e−13 for the GCL residual and 1.000e−11
+for projection. The 32³ minimum CFL to step ratios were 1.7174 for the
+blast and 1.6026 for the vortex, both above 1.25. This meets the staging
+requirements for the four separate 64³ comparisons.
+
 ## Why the first two options were rejected
 
 | Experiment | Fixed sphere order lower bound | Rigid sphere order lower bound | Tube | Decision |

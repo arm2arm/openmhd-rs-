@@ -7,8 +7,8 @@ See the [paper-to-code review and implementation order](SOLVER_REVIEW.md).
 are testing shared HLLD fluxes, pressure-sensitive reconstruction and
 transport in the initial mass frame on the regular periodic meshes.
 Keep the fixed and rigid results separate. The [candidate record](../benchmarks/m2/c03/recovery/selection.json)
-pins the build and criteria for the 64³ tests. Require the complete
-staging matrix and physical comparisons before carrying this method into
+pins the build and criteria for the 64³ tests. [All 24 staging rows](../benchmarks/m2/c03/RECOVERY.md#selected-staging-results)
+passed. Require the four full shock comparisons before carrying this method into
 individual timesteps, distributed evolution and coupled gravity.
 
 **11 December 2026 review.** Resolve the 3D shock and transport

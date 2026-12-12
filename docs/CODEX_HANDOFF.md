@@ -8,7 +8,9 @@ Use the [recovery record](../benchmarks/m2/c03/RECOVERY.md) for the new experime
 The [selected release](../benchmarks/m2/c03/recovery/selection.json) is
 `ae975aa17c` with the opt-in projected-initial and distinct-stencil options.
 All wave and restart controls passed on the pinned REANA arithmetic environment.
-Check the physical reduction before any 64³ escalation. The mass-frame
+The [24 staging rows](../benchmarks/m2/c03/RECOVERY.md#selected-staging-results)
+passed, including all boost comparisons and both sphere orders. Require the
+four full 64³ comparisons before proceeding. The earlier mass-frame
 tube pair failed already at 16³ and has a [stop record](../tests/reference/m2_c03_recovery/bfb699b518/tube-stop.json).
 These experiments leave the December 9 decision and solver defaults unchanged.
 
