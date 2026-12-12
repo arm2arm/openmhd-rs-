@@ -43,3 +43,34 @@ fixture and frame. No pressure floor, entropy injection, or oracle field is
 used. GCL, curl, gauge, projection and timestep are unchanged. Compute one
 oriented Riemann flux per face. The new reconstruction is restricted to
 regular cubes. It makes no claim about general moving Voronoi stencils.
+
+## Mass-frame control
+
+The first adaptive profile retained 92.3% of the magnetic energy after
+one fixed 16³ sphere crossing but increased the normalized L1 error to
+0.1894, compared with 0.1049 in the old run. The two resolutions available
+at design time (8³ and 16³) do not decide the three-level gate. Preserve
+the full first series including the original REANA midpoint tables.
+
+Test `--projected-initial-v1 --cartesian-mass-frame-v1` with the same
+adaptive face reconstruction. Use the existing model's constant induction
+reference velocity U equal to the initial integrated momentum divided by
+the total mass in the evolved chart. This is the box flow plus the chart
+shift for both transported fields and just the chart shift for the two
+zero-momentum shock problems. Require the initial gas integrals to recover
+these values in the four charts. The face target is now
+`area * (flux.induction + B_n U)`. Changing U shifts the discrete target
+rate by a constant vector times the negative discrete divergence of the
+Riemann normal field. It removes that source for uniform advection in the
+continuum bulk frame. Both incidences still use one flux, the gas equations
+are unchanged, and the guide-field term uses the same reference. This is
+an engineering control. It does not impose a translated terminal solution.
+
+Use the original Newton target files after verifying them against each
+archived case digest. The freshly generated REANA sphere targets differ
+from those midpoints by up to 1.04e−17 in code units. The tube files are
+byte-identical. Use independent F02 enclosures in both series. Repeat the
+two complete ladders and their boosts. Verify that the two shock methods
+have identical scientific output under both frame options at short times.
+Retain the original staging, pressure, conservation, divergence, spectral,
+common-grid, clock, and boost requirements for any full qualification.

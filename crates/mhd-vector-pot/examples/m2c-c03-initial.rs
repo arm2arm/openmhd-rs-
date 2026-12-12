@@ -31,15 +31,46 @@ const GAMMA: f64 = 5. / 3.;
 const EPSILON: f64 = 0.2;
 const PATH_IMAGE_BUDGET: usize = 100_000;
 const PROJECTED_OPTION: &str = "--projected-initial-v1";
+const MASS_FRAME_OPTION: &str = "--cartesian-mass-frame-v1";
 const ADAPTIVE_OPTION: &str = "--cartesian-adaptive-hlld-v1";
 const HLLD_OPTION: &str = "--hlld-weight-one-v1";
 const DUAL_ENERGY_OPTION: &str = "--dual-energy-v1";
 const DUAL_ENERGY_SCHEMA: &str = "openmhd-c03-projected-initial-dual-energy-evolution-v1";
 
-/// `compact-cell-averages-projected-initial-v1`, as in the scoped C02 executable.
-fn projected_methods(face: FaceReconstruction3) -> CoupledMethods3 {
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum FluxProfile {
+    Compact,
+    FullHlld,
+    Adaptive,
+    MassFrame,
+}
+
+impl FluxProfile {
+    fn reconstruction(self) -> FaceReconstruction3 {
+        match self {
+            Self::Compact => FaceReconstruction3::CompactCellAverages,
+            Self::FullHlld => FaceReconstruction3::CompactCellAveragesHlld,
+            Self::Adaptive | Self::MassFrame => FaceReconstruction3::CartesianAdaptiveHlld,
+        }
+    }
+
+    /// The initial momentum divided by the total mass in the evolved
+    /// chart. The periodic vortex has zero mean by sine orthogonality.
+    fn reference(self, fixture: Fixture, shift: Vec3) -> Vec3 {
+        if self != Self::MassFrame {
+            return shift;
+        }
+        let mean = match fixture {
+            Fixture::Advection(_) => advection::FLOW,
+            Fixture::Blast | Fixture::Vortex => [0.; 3],
+        };
+        std::array::from_fn(|k| mean[k] + shift[k])
+    }
+}
+
+fn projected_methods(face: FluxProfile) -> CoupledMethods3 {
     CoupledMethods3 {
-        face,
+        face: face.reconstruction(),
         correction: InductionCorrection3::MeshScaledResidual,
         ..CoupledMethods3::default()
     }
@@ -294,7 +325,7 @@ fn initialize_case(
     motion: Motion,
     profile: Profile,
     targets: Option<&Targets>,
-    face: FaceReconstruction3,
+    face: FluxProfile,
 ) -> Result<PeriodicMhd3> {
     match profile {
         Profile::Default => initialize(fixture, n, motion),
@@ -310,7 +341,7 @@ fn initialize_projected(
     n: u32,
     motion: Motion,
     targets: Option<&Targets>,
-    face: FaceReconstruction3,
+    face: FluxProfile,
 ) -> Result<PeriodicMhd3> {
     if let Some(targets) = targets {
         let field = match fixture {
@@ -327,9 +358,7 @@ fn initialize_projected(
         .map(|g| (g.id, motion.velocity(g.position)))
         .collect();
     let mut model = fixture.model()?;
-    for (reference, s) in model.reference_velocity.iter_mut().zip(shift) {
-        *reference += s;
-    }
+    model.reference_velocity = face.reference(fixture, shift);
     PeriodicMhd3::from_conserved_integrals_with_projected_field(
         DOMAIN,
         &sites,
@@ -414,13 +443,7 @@ fn prepare_projected(
     let motion = Motion::select(motion_name, Profile::ProjectedInitial)?;
     let model = fixture.model()?;
     let count = n.pow(3);
-    let sim = initialize_projected(
-        fixture,
-        n,
-        motion,
-        targets,
-        FaceReconstruction3::CompactCellAverages,
-    )?;
+    let sim = initialize_projected(fixture, n, motion, targets, FluxProfile::Compact)?;
     writeln!(
         out,
         "openmhd-c03-projected-initial-v1 {name} {n} {} {motion_name} {count} {}",
@@ -808,21 +831,20 @@ struct EvolutionCase<'a> {
     watch: Option<&'a Watch>,
     /// Opt-in dual-energy closure (single `evolve` runs only).
     dual: bool,
-    face: FaceReconstruction3,
+    face: FluxProfile,
 }
 
 impl EvolutionCase<'_> {
     fn checkpoint_tag(&self) -> &'static str {
         match self.profile {
             Profile::Default => SEGMENT_CHECKPOINT,
-            Profile::ProjectedInitial
-                if self.face == FaceReconstruction3::CartesianAdaptiveHlld =>
-            {
+            Profile::ProjectedInitial if self.face == FluxProfile::MassFrame => {
+                "openmhd-c03-projected-initial-cartesian-mass-frame-segment-v1"
+            }
+            Profile::ProjectedInitial if self.face == FluxProfile::Adaptive => {
                 "openmhd-c03-projected-initial-cartesian-adaptive-hlld-segment-v1"
             }
-            Profile::ProjectedInitial
-                if self.face == FaceReconstruction3::CompactCellAveragesHlld =>
-            {
+            Profile::ProjectedInitial if self.face == FluxProfile::FullHlld => {
                 "openmhd-c03-projected-initial-hlld-weight-one-segment-v1"
             }
             Profile::ProjectedInitial => PROJECTED_SEGMENT_CHECKPOINT,
@@ -853,7 +875,7 @@ impl EvolutionCase<'_> {
             return Err("checkpoint belongs to a different C03 evolution case".into());
         }
         if self.profile == Profile::ProjectedInitial
-            && (sim.face_reconstruction() != self.face
+            && (sim.face_reconstruction() != self.face.reconstruction()
                 || sim.induction_correction() != InductionCorrection3::MeshScaledResidual)
         {
             return Err("checkpoint does not use the projected-initial C03 operators".into());
@@ -951,12 +973,12 @@ fn evolve(
     }
     let fixture = Fixture::select(name, profile)?;
     let prescribed = Motion::select(motion, profile)?;
-    if face == FaceReconstruction3::CartesianAdaptiveHlld
+    if matches!(face, FluxProfile::Adaptive | FluxProfile::MassFrame)
         && (profile != Profile::ProjectedInitial || dual || audit)
     {
         return Err("Cartesian adaptive HLLD requires projected total-energy evolution".into());
     }
-    if face == FaceReconstruction3::CompactCellAveragesHlld
+    if face == FluxProfile::FullHlld
         && (profile != Profile::ProjectedInitial
             || dual
             || audit
@@ -996,14 +1018,13 @@ fn evolve(
             (Profile::Default, true) => "openmhd-c03-cartesian-face-audit-v1",
             (Profile::Default, false) => "openmhd-c03-cartesian-evolution-v1",
             (Profile::ProjectedInitial, true) => "openmhd-c03-projected-initial-face-audit-v1",
-            (Profile::ProjectedInitial, false)
-                if face == FaceReconstruction3::CartesianAdaptiveHlld =>
-            {
+            (Profile::ProjectedInitial, false) if face == FluxProfile::MassFrame => {
+                "openmhd-c03-projected-initial-cartesian-mass-frame-evolution-v1"
+            }
+            (Profile::ProjectedInitial, false) if face == FluxProfile::Adaptive => {
                 "openmhd-c03-projected-initial-cartesian-adaptive-hlld-evolution-v1"
             }
-            (Profile::ProjectedInitial, false)
-                if face == FaceReconstruction3::CompactCellAveragesHlld =>
-            {
+            (Profile::ProjectedInitial, false) if face == FluxProfile::FullHlld => {
                 "openmhd-c03-projected-initial-hlld-weight-one-evolution-v1"
             }
             (Profile::ProjectedInitial, false) if dual => DUAL_ENERGY_SCHEMA,
@@ -1162,11 +1183,12 @@ fn main() -> Result<()> {
     };
     let args = &args[usize::from(profile == Profile::ProjectedInitial)..];
     let face = match args.first().map(String::as_str) {
-        Some(HLLD_OPTION) => FaceReconstruction3::CompactCellAveragesHlld,
-        Some(ADAPTIVE_OPTION) => FaceReconstruction3::CartesianAdaptiveHlld,
-        _ => FaceReconstruction3::CompactCellAverages,
+        Some(HLLD_OPTION) => FluxProfile::FullHlld,
+        Some(MASS_FRAME_OPTION) => FluxProfile::MassFrame,
+        Some(ADAPTIVE_OPTION) => FluxProfile::Adaptive,
+        _ => FluxProfile::Compact,
     };
-    let special = face != FaceReconstruction3::CompactCellAverages;
+    let special = face != FluxProfile::Compact;
     if special && profile != Profile::ProjectedInitial {
         return Err("optional HLLD methods require --projected-initial-v1".into());
     }
@@ -1238,7 +1260,7 @@ fn main() -> Result<()> {
                 "expected FIXTURE N THREADS, evolve/audit FIXTURE N THREADS MOTION END_TIME CAP_COUNT, ",
                 "segment/audit-segment FIXTURE N THREADS MOTION END_TIME CAP_COUNT STEPS OUTPUT, or ",
                 "resume/audit-resume FIXTURE N THREADS MOTION END_TIME CAP_COUNT STEPS PARENT OUTPUT. ",
-                "Prefix --projected-initial-v1 [--dual-energy-v1 | --hlld-weight-one-v1 | --cartesian-adaptive-hlld-v1] [--targets F02_TARGETS]. ",
+                "Prefix --projected-initial-v1 [--dual-energy-v1 | --hlld-weight-one-v1 | --cartesian-adaptive-hlld-v1 | --cartesian-mass-frame-v1] [--targets F02_TARGETS]. ",
                 "The full HLLD weight is an experimental projected blast/vortex profile. ",
                 "(--dual-energy-v1 adds the opt-in dual-energy closure to an evolve run), ",
                 "which also takes initial FIXTURE N THREADS MOTION. ",
@@ -1281,4 +1303,41 @@ fn cartesian_side(side: &str) -> Result<u32> {
         return Err("select 8, 16, 32 or 64 cells per side".into());
     }
     Ok(n)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn mass_frame_matches_independent_box_integrals_in_each_chart() {
+        for fixture in [
+            Fixture::Advection(AdvectedField::Sphere),
+            Fixture::Advection(AdvectedField::TubeZ),
+            Fixture::Vortex,
+            Fixture::Blast,
+        ] {
+            for motion in [
+                Motion::Fixed,
+                Motion::RigidRest,
+                Motion::Boost1,
+                Motion::Boost2,
+            ] {
+                let shift = motion.frame_shift();
+                let mut total = [0.; 5];
+                for i in 0..512 {
+                    let x = [i % 8, i / 8 % 8, i / 64].map(|j| (f64::from(j) + 0.5) / 8.);
+                    let q = fixture.material(x, 0.125, 1. / 512.).gas_conserved;
+                    for (t, v) in total.iter_mut().zip(shift_frame(q, shift)) {
+                        *t += v;
+                    }
+                }
+                let reference = FluxProfile::MassFrame.reference(fixture, shift);
+                for k in 0..3 {
+                    assert!((reference[k] - total[k + 1] / total[0]).abs() < 3e-13);
+                }
+                assert_eq!(FluxProfile::Adaptive.reference(fixture, shift), shift);
+            }
+        }
+    }
 }
