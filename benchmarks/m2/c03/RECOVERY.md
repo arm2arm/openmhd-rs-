@@ -793,3 +793,44 @@ maximum gas budget residual 2.69e−14. On the blast the minimum
 pressure was 0.76832, spectrum error 0.01826 and limited-face RMS
 0.00011144. These data justify testing the candidate at 64³ after
 the required staging. They cannot establish a full-resolution result.
+
+### Rigid blast and vortex midplanes
+
+The guide-field correction reduced the registered rigid blast density
+error from 0.006854 to 0.001192 (limit 0.006151) and the pressure error
+from 0.206394 to 0.067079 (limit 0.149288). The signed differences show
+where the blast front and central pressure changed.
+[Resolved](../../../tests/reference/m2_c03_recovery/ae975aa17c/blast-n64-rigid.json.gz)
+and [Guide](../../../tests/reference/m2_c03_recovery/f9395b2ddf/blast-n64-rigid.json.gz)
+used the same initial conditions, integration time and CT128 target.
+
+![Rigid blast density, pressure and x magnetic field, both candidates and signed errors](../../../docs/images/c03_recovery_20261212/blast.png)
+
+The rigid vortex shows stronger local differences in x momentum and
+the magnetic field than the fixed run, especially near the centre of
+this plane. Both columns use the [Resolved build](../../../tests/reference/m2_c03_recovery/ae975aa17c/outcome.json).
+
+![Fixed and rigid vortex on the resolved profile with matching reference and signed errors](../../../docs/images/c03_recovery_20261212/vortex.png)
+
+The [comparison reader](recovery/plot_comparison.py) checks the initial
+state, terminal snapshot, 16³ remap and CT table against each archived
+receipt. It reconstructs the laboratory-frame conserved fields on 64³
+and verifies all twelve archived L1 differences on the original 16³
+comparison grid. The displayed planes average the central two layers
+of each 64³ field, including the restricted CT128 target. The last two
+columns share a symmetric error scale within each row. The resolution
+and slice choices here are for display only.
+
+Run from the repository root with the collected REANA reduction
+directories and frozen CT tables under `results/`. The first step needs
+the C03 review environment. The second needs NumPy and Matplotlib.
+
+```sh
+python3 -B benchmarks/m2/c03/recovery/plot_comparison.py extract results results/c03-planes.npz
+python3 -B benchmarks/m2/c03/recovery/plot_comparison.py plot results/c03-planes.npz docs/images/c03_recovery_20261212
+```
+
+The [Slip rigid blast](../../../tests/reference/m2_c03_recovery/fbe4515eb7/blast-n64-rigid.json.gz)
+also passed all twelve fields, the spectrum (0.007403 ≤ 0.024694),
+inversion, divergence and all 2,050 stages. Minimum pressure was
+0.752176 and maximum normalized gas budget error was 5.152e−14.

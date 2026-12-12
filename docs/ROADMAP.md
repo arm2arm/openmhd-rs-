@@ -5,7 +5,7 @@ See the [paper-to-code review and implementation order](SOLVER_REVIEW.md).
 
 ## Current progress, 12 December 2026
 
-[Measured turnaround, worker comparisons and changes to the development sequence](C03_PERFORMANCE.md)
+[Validation plots of the 64³ blast and vortex](../benchmarks/m2/c03/RECOVERY.md#rigid-blast-and-vortex-midplanes) · [Measured turnaround and solver performance](C03_PERFORMANCE.md)
 
 **Active work is M2 / C03. Five of the six previously failed cases now
 pass on the same opt-in guide-field release (`f9395b2ddf`).** The remaining
@@ -26,7 +26,9 @@ The [resolved profile](../tests/reference/m2_c03_recovery/ae975aa17c/outcome.jso
 completed the matrix with three of six cases recovered. Both the
 [slip](../tests/reference/m2_c03_recovery/fbe4515eb7/diagnostics.json.gz)
 and [centered](../tests/reference/m2_c03_recovery/cb0f4e90f5/diagnostics.json.gz)
-profiles passed the 24 staging cases. Their full 64³ tests are underway.
+profiles passed the 24 staging cases. Slip also passed both 64³
+blasts and Centered passed the fixed blast. The remaining 64³ tests
+are underway.
 [Newton comparisons](../benchmarks/m2/c03/RECOVERY.md#separating-clock-error-from-face-dissipation)
 measure the effect of spatial reconstruction and halving the timestep.
 Each profile must independently pass the 28-row matrix, including all
