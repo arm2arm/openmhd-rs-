@@ -167,6 +167,8 @@ pub enum FaceReconstruction3 {
     CompactCellAveragesHlld,
     /// Sensor-selected line averages and compact HLLD on regular periodic cubes.
     CartesianAdaptiveHlld,
+    /// As above, with extra flattening at magnetically dominated pressure jumps.
+    CartesianColdHlld,
     /// Average the wide quadratic and compact refitted gradients.
     BlendedCellAverages,
     /// Combine the wide face-pair mean with the compact conserved jump.
@@ -532,9 +534,12 @@ impl Epoch {
         let face_fits = uses_cell_averages
             .then(|| CellAverageFaceFits::build(support.geometry(), &sampler.fits, methods.face))
             .transpose()?;
-        let lines = (methods.face == FaceReconstruction3::CartesianAdaptiveHlld)
-            .then(|| cartesian::Lines::build(mesh))
-            .transpose()?;
+        let lines = matches!(
+            methods.face,
+            FaceReconstruction3::CartesianAdaptiveHlld | FaceReconstruction3::CartesianColdHlld
+        )
+        .then(|| cartesian::Lines::build(mesh))
+        .transpose()?;
         let gas_limiter_faces = use_resolved_faces.then(|| stage::resolved_gas_faces(mesh));
         Ok(Self {
             support,
@@ -2744,6 +2749,7 @@ mod tests {
             FaceReconstruction3::WideCenterCompactJump,
             FaceReconstruction3::CompactCellAveragesHlld,
             FaceReconstruction3::CartesianAdaptiveHlld,
+            FaceReconstruction3::CartesianColdHlld,
         ]
         .map(|face| {
             PeriodicMhd3::from_conserved_integrals_with_methods(

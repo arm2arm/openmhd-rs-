@@ -122,6 +122,7 @@ impl CellAverageFaceFits {
             FaceReconstruction3::CompactCellAverages
                 | FaceReconstruction3::CompactCellAveragesHlld
                 | FaceReconstruction3::CartesianAdaptiveHlld
+                | FaceReconstruction3::CartesianColdHlld
                 | FaceReconstruction3::BlendedCellAverages
                 | FaceReconstruction3::WideCenterCompactJump
         )
@@ -922,6 +923,11 @@ impl StageGeometry<'_> {
                 ratios[r] = ratios[r].min(ratio);
             }
         }
+        let cold_control = self
+            .epoch
+            .face_fits
+            .as_ref()
+            .is_some_and(|fits| fits.reconstruction == FaceReconstruction3::CartesianColdHlld);
         let solve_face = |j: usize| -> Result<_> {
             let f = &mesh.faces()[j];
             let l = f.left;
@@ -961,6 +967,22 @@ impl StageGeometry<'_> {
             } else {
                 (linear(l, dl), linear(r, dr), 0)
             };
+            let cold = if cold_control {
+                cartesian::cold_weight(q[l], q[r], ratio, model.eos.gamma())
+            } else {
+                0.
+            };
+            let flatten = |high, cell: [f64; 8]| {
+                if cold == 0. {
+                    return high;
+                }
+                let trace = pack(high);
+                primitive(std::array::from_fn(|k| {
+                    (1. - cold) * trace[k] + cold * cell[k]
+                }))
+            };
+            let (left, right) = (flatten(left, q[l]), flatten(right, q[r]));
+            let hlld_weight = (1. - cold) * hlld_weight;
             let w = axpy(
                 [0.; 3],
                 0.5,

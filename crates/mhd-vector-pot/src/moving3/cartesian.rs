@@ -113,6 +113,23 @@ pub(super) fn shock_weights(ratio: f64) -> (f64, f64) {
     )
 }
 
+/// Relative thermal energy, evaluated on the *cell* states. Use magnetic
+/// energy alone as the comparison scale, so a chart boost cannot turn on
+/// the switch. Vanish with the pressure jump to keep smooth traces accurate.
+pub(super) fn cold_weight(left: [f64; 8], right: [f64; 8], ratio: f64, gamma: f64) -> f64 {
+    let cold = |q: [f64; 8]| {
+        let field = [q[5], q[6], q[7]];
+        let threshold = crate::dual_energy::DualEnergy::V1.cold_fraction * 0.5 * dot(field, field);
+        let thermal = q[4] / (gamma - 1.);
+        if thermal >= threshold {
+            0.
+        } else {
+            1. - thermal / threshold
+        }
+    };
+    cold(left).max(cold(right)) * (8. * (1. - ratio)).clamp(0., 1.)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -129,6 +146,19 @@ mod tests {
             );
         }
         assert_eq!(face_average([3.125; 9]), 3.125);
+    }
+    #[test]
+    fn cold_shock_uses_neither_bulk_velocity_nor_magnetic_polarity() {
+        let warm = [1., 0., 0., 0., 10., 0., 0., 0.];
+        let mut cold = [1., 0., 0., 0., 1., 0., 10., 0.];
+        assert_eq!(cold_weight(warm, warm, 0., 1.5), 0.);
+        assert_eq!(cold_weight(warm, cold, 1., 1.5), 0.);
+        assert_eq!(cold_weight(warm, cold, 0.5, 1.5), 0.6);
+        cold[1] = -100.;
+        cold[6] = -10.;
+        assert_eq!(cold_weight(cold, warm, 0.9375, 1.5), 0.3);
+        cold[4] = 2.5;
+        assert_eq!(cold_weight(cold, warm, 0., 1.5), 0.);
     }
     #[test]
     fn transitions_are_bounded_symmetric_and_frame_independent() {

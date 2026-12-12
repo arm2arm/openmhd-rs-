@@ -135,3 +135,11 @@ magnetic target, stage clocks and other method choices. Compare against
 the original adaptive profile on the shock problems and check that
 weak-field transport is unchanged. Record the results before considering
 a full campaign.
+
+For `--cartesian-cold-hlld-v1`, set the cell weight to zero if magnetic
+energy density M vanishes. Otherwise use max(0, 1 − P/((γ−1) 0.1 M)).
+Take the maximum of the two cell weights and multiply by min(1, 8(1−r)).
+Use this fraction of the piecewise-constant cell primitive in each trace.
+Multiply the adaptive HLLD weight by the complementary fraction and use the
+same single Riemann problem for the shared gas and magnetic flux. The
+switch reads no bulk velocity. It is unrelated to the entropy update.

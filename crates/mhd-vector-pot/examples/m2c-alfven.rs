@@ -465,6 +465,7 @@ fn induction_rates(
                     "m2c-oblique-induction-quadratic-cell-averages-v1"
                 }
                 FaceReconstruction3::CartesianAdaptiveHlld
+                | FaceReconstruction3::CartesianColdHlld
                 | FaceReconstruction3::CompactCellAveragesHlld => {
                     return Err("unregistered full-HLLD Alfvén rate profile".into());
                 }
@@ -1443,6 +1444,7 @@ fn run(
     let header = match (sim.face_reconstruction(), sim.induction_transport()) {
         (
             FaceReconstruction3::CartesianAdaptiveHlld
+            | FaceReconstruction3::CartesianColdHlld
             | FaceReconstruction3::CompactCellAveragesHlld,
             _,
         ) => {
