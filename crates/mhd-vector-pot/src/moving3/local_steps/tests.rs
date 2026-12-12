@@ -5,10 +5,10 @@ use moving_mesh::three_d::fit::SampleKey3;
 
 #[test]
 fn macro_cfl_limit_brackets_distinct_limits_within_the_bin_depth() {
-    assert_eq!(macro_cfl_limit([0.26, 0.48].into_iter()), 0.37);
-    assert_eq!(macro_cfl_limit([0.26, 0.26].into_iter()), 0.26);
-    assert_eq!(macro_cfl_limit([0.25, 16.].into_iter()), 2.);
-    assert_eq!(macro_cfl_limit([0.25, f64::INFINITY].into_iter()), 2.);
+    assert_eq!(macro_cfl_limit([0.26, 0.48].into_iter()), 0.37 * 0.875);
+    assert_eq!(macro_cfl_limit([0.26, 0.26].into_iter()), 0.26 * 0.875);
+    assert_eq!(macro_cfl_limit([0.25, 16.].into_iter()), 1.75);
+    assert_eq!(macro_cfl_limit([0.25, f64::INFINITY].into_iter()), 1.75);
 }
 
 #[test]

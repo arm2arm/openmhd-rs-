@@ -8,6 +8,10 @@ use crate::dual_energy::{Branch, select};
 use moving_mesh::three_d::kinetic::clock::DyadicClock3;
 
 const MAX_BIN: u8 = 3;
+// A bin stays fixed for a whole macro interval, while its signal speed
+// can grow at the intermediate stages. Reserve one eighth at scheduling
+// only. The actual stage CFL and the physical endpoint remain unchanged.
+const CFL_RESERVE_FACTOR: f64 = 7. / 8.;
 const MAX_RETRIES: u8 = 16;
 const BUDGET_LIMIT: f64 = 1e-10;
 
@@ -86,7 +90,12 @@ impl Schedule {
             .iter()
             .zip(&sim.staged.cell_timestep_limits)
             .zip(caps)
-            .map(|((cell, &cfl), &cap)| (cell.generator.id.entity(), cfl.min(cap).min(width)))
+            .map(|((cell, &cfl), &cap)| {
+                (
+                    cell.generator.id.entity(),
+                    (CFL_RESERVE_FACTOR * cfl).min(cap).min(width),
+                )
+            })
             .collect::<Vec<_>>();
         let work = parallel::time_bins::dyadic_work(width, MAX_BIN, &cells, &faces).ok()?;
         let bins = work.iter().map(|plan| plan.bin()).collect::<Vec<_>>();
@@ -115,7 +124,7 @@ fn macro_cfl_limit(bounds: impl Iterator<Item = f64>) -> f64 {
     let (low, high) = bounds.fold((f64::INFINITY, 0_f64), |(low, high), limit| {
         (low.min(limit), high.max(limit))
     });
-    (low + 0.5 * (high - low)).min(f64::from(1u32 << MAX_BIN) * low)
+    CFL_RESERVE_FACTOR * (low + 0.5 * (high - low)).min(f64::from(1u32 << MAX_BIN) * low)
 }
 
 #[derive(Clone, Debug)]

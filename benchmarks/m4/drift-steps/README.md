@@ -99,3 +99,14 @@ event rows, 14 and 19 respectively reported a retry. The archived
 `cfl.json` files retain the event rows and original trace hashes.
 The runner completed, but this schedule is ineligible for acceptance.
 See the separate [synchronized MPI comparisons](slurm/README.md).
+
+### Scheduling trial with a CFL reserve
+
+Freeze the complete schedule at the start of the common interval.
+Use 7/8 of each initial CFL bound for binning and the same factor on
+the width proposed by the spread in limits. This leaves room for
+intermediate increases in the wave speed. Check every new measured
+bound in full, with the original stops and the same target time,
+control clocks and accuracy requirements. This reserve is a project
+choice for the opt-in local clock. Bump the local checkpoint format
+to reject histories that would reconstruct the old bin map.

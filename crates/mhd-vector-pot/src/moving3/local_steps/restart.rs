@@ -4,7 +4,7 @@ use crate::moving3::{CellState3, DualState3, PeriodicMhd3};
 use mhd_io::{Decoder, Encoder, seal, unseal};
 use moving_mesh::three_d::{Image3, kinetic::clock::DyadicClock3};
 
-const FORMAT: u64 = 0x4d34_4c53_0000_0001;
+const FORMAT: u64 = 0x4d34_4c53_0000_0002;
 
 impl LocalSteps3 {
     pub fn checkpoint_bytes(&self, metadata: &[u8]) -> Result<Vec<u8>> {
