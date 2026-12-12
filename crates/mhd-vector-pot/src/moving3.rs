@@ -2115,6 +2115,44 @@ impl PeriodicMhd3 {
         dt: f64,
         end_time: f64,
         rebuilt: Option<Arc<Epoch>>,
+        observe: impl FnMut(StepPhase),
+        capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
+    ) -> Result<(StepReport3, T)> {
+        self.advance_on::<FINITE_ENDPOINT, T>(dt, end_time, rebuilt, None, observe, capture)
+    }
+
+    /// Take a synchronized Drift step in a stationary simulation chart.
+    /// Call collectively on the communication thread. Every rank holds a
+    /// checkpoint-equivalent state. Only the two new face sweeps are shared.
+    pub fn step_with_distributed_faces(
+        &mut self,
+        dt: f64,
+        layout: &dyn parallel::layout::Exchange,
+    ) -> Result<StepReport3> {
+        let eligible = self.face_reconstruction() == FaceReconstruction3::CartesianDriftHlld
+            && self.induction_correction() == InductionCorrection3::MeshScaledResidual
+            && self.dual.is_none()
+            && self.velocity.values().all(|w| *w == [0.; 3])
+            && self.epoch.translation.is_none();
+        layout.agree_bytes(&[u8::from(eligible)])?;
+        if !eligible {
+            return Err("rank-owned faces require stationary total-energy Drift with mesh-scaled correction".into());
+        }
+        layout.agree_bytes(&self.checkpoint_bytes(&dt.to_le_bytes())?)?;
+        let end = self.time + dt;
+        self.check_interval(dt, end)?;
+        self.check_smooth_interval(dt, None)?;
+        Ok(self
+            .advance_on::<false, _>(dt, end, None, Some(layout), |_| {}, |_| Ok(()))?
+            .0)
+    }
+
+    fn advance_on<const FINITE_ENDPOINT: bool, T>(
+        &mut self,
+        dt: f64,
+        end_time: f64,
+        rebuilt: Option<Arc<Epoch>>,
+        ranks: Option<&dyn parallel::layout::Exchange>,
         mut observe: impl FnMut(StepPhase),
         capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
     ) -> Result<(StepReport3, T)> {
@@ -2157,7 +2195,7 @@ impl PeriodicMhd3 {
         // The Heun quadrature approaches the endpoint from this interval.
         let arrival = end.stage_geometry(DepartureSide3::Past);
         observe(StepPhase::HeunPhaseStart);
-        let predicted = arrival.rates(
+        let predicted = arrival.rates_scheduled::<true>(
             &trial,
             &closure_p,
             &self.model,
@@ -2167,6 +2205,8 @@ impl PeriodicMhd3 {
                 .as_ref()
                 .zip(predictor.dual.as_ref())
                 .map(|(d, p)| (p.entropy.as_slice(), d.params)),
+            ranks,
+            |_, _| {},
         )?;
         observe(StepPhase::PredictorRates);
         let face_reconstruction_fallbacks = [
@@ -2230,17 +2270,21 @@ impl PeriodicMhd3 {
         let offset = self.gauge_offset_after(dt)?;
         // Recompute the accepted right-hand side for the next interval.
         observe(StepPhase::HeunPhaseStart);
-        let staged = end.stage_geometry(DepartureSide3::Future).rates(
-            &state,
-            &closure,
-            &self.model,
-            &self.velocity,
-            self.methods.induction,
-            self.dual
-                .as_ref()
-                .zip(corrector.dual.as_ref())
-                .map(|(d, c)| (c.entropy.as_slice(), d.params)),
-        )?;
+        let staged = end
+            .stage_geometry(DepartureSide3::Future)
+            .rates_scheduled::<true>(
+                &state,
+                &closure,
+                &self.model,
+                &self.velocity,
+                self.methods.induction,
+                self.dual
+                    .as_ref()
+                    .zip(corrector.dual.as_ref())
+                    .map(|(d, c)| (c.entropy.as_slice(), d.params)),
+                ranks,
+                |_, _| {},
+            )?;
         observe(StepPhase::AcceptedRates);
         let riemann_solves = predicted.riemann_solves + staged.riemann_solves;
         if dt > staged.timestep_limit {
@@ -2259,6 +2303,25 @@ impl PeriodicMhd3 {
             dt,
             end_time,
         })?;
+        if let Some(layout) = ranks {
+            // Compare integrals, potential, cleaning scalar, magnetic field
+            // and next CFL before any rank publishes the corrected state.
+            let mut out = mhd_io::Encoder::new();
+            out.float(end_time);
+            out.float(staged.timestep_limit);
+            out.floats(&origin.position);
+            for winding in origin.winding.0 {
+                out.u64(winding as u64);
+            }
+            out.floats(&offset);
+            for (cell, field) in state.iter().zip(&closure.b) {
+                out.floats(&cell.conserved);
+                out.floats(&cell.potential);
+                out.float(cell.phi);
+                out.floats(field);
+            }
+            layout.agree_bytes(&out.finish())?;
+        }
         if let (Some(accepted), Some(stage)) = (self.dual.as_mut(), corrector.dual.as_ref()) {
             accepted.entropy.clone_from(&stage.entropy);
             accepted.injected += stage.injected;
@@ -2770,6 +2833,100 @@ mod tests {
         assert!((now[4] - initial[4] - injected).abs() <= 1e-12 * scale[4]);
         // The 4³ low-beta wave is barely resolved; its reset stays small.
         assert!(injected > 0. && injected <= 1e-4 * scale[4]);
+    }
+
+    #[test]
+    fn distributed_drift_matches_serial_and_rejects_reordered_packets_before_commit() {
+        use moving_mesh::parallel::{layout::Exchange, partition::Curve};
+        use std::cell::Cell;
+        struct Split {
+            sweeps: Cell<usize>,
+            corrupt: bool,
+        }
+        impl Exchange for Split {
+            fn rank_count(&self) -> NonZeroUsize {
+                NonZeroUsize::new(7).unwrap()
+            }
+            fn rank_curve(&self) -> Curve {
+                Curve::PeanoHilbert
+            }
+            fn agree_bytes(&self, _: &[u8]) -> std::result::Result<(), String> {
+                Ok(())
+            }
+            fn exchange(
+                &self,
+                owners: &[usize],
+                compute: &(dyn Fn(usize) -> std::result::Result<Vec<u8>, String> + Send + Sync),
+            ) -> std::result::Result<Vec<Vec<u8>>, String> {
+                self.sweeps.set(self.sweeps.get() + 1);
+                let mut packets = vec![vec![]; owners.len()];
+                for rank in (0..7).rev() {
+                    assert!(owners.contains(&rank));
+                    for (j, &owner) in owners.iter().enumerate() {
+                        if owner == rank {
+                            packets[j] = compute(j)?;
+                        }
+                    }
+                }
+                if self.corrupt && self.sweeps.get() == 2 {
+                    packets.swap(0, 1);
+                }
+                Ok(packets)
+            }
+        }
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites: Vec<_> = (0..64)
+            .map(|i| Generator3 {
+                id: CellId::new(EntityId::new(1, i + 1)),
+                position: [i % 4, (i / 4) % 4, i / 16].map(|x| (x as f64 + 0.5) / 4.),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let wave = ObliqueWave3::Standing;
+        let mut serial = PeriodicMhd3::from_conserved_integrals_with_methods(
+            domain,
+            &sites,
+            sites.iter().map(|g| (g.id, [0.; 3])).collect(),
+            wave.model().unwrap(),
+            CoupledMethods3 {
+                face: FaceReconstruction3::CartesianDriftHlld,
+                correction: InductionCorrection3::MeshScaledResidual,
+                ..CoupledMethods3::default()
+            },
+            |g, i| Ok(wave.sample(g, i, 0.)?.state),
+        )
+        .unwrap();
+        let dt = serial.timestep_limit() / 16.;
+        let before = serial.checkpoint_bytes(&[]).unwrap();
+        let (mut distributed, _) = PeriodicMhd3::from_checkpoint(&before).unwrap();
+        let broken = Split {
+            sweeps: Cell::new(0),
+            corrupt: true,
+        };
+        let err = distributed
+            .step_with_distributed_faces(dt, &broken)
+            .err()
+            .unwrap();
+        assert!(err.to_string().contains("face index mismatch"));
+        assert_eq!(before, distributed.checkpoint_bytes(&[]).unwrap());
+        let plan = Split {
+            sweeps: Cell::new(0),
+            corrupt: false,
+        };
+        for _ in 0..2 {
+            let reference = serial.step(dt).unwrap();
+            let candidate = distributed.step_with_distributed_faces(dt, &plan).unwrap();
+            assert_eq!(candidate.riemann_solves, reference.riemann_solves);
+            assert_eq!(
+                distributed.checkpoint_bytes(&[]).unwrap(),
+                serial.checkpoint_bytes(&[]).unwrap()
+            );
+        }
+        assert_eq!(plan.sweeps.get(), 4);
     }
 
     #[test]

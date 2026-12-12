@@ -1,0 +1,53 @@
+# Rank-owned 3D Drift face sweeps (#10, #12)
+
+## Scope and preconditions
+
+Use the synchronized, fixed-metric Drift controls only. Keep the
+[serial control definitions](../README.md), 8³ cells, four equal
+steps and both rest frames. Require the independent 28-case C03
+recovery and the 8³ global and equal-clock checks. Use a single
+revision, manifest and release profile for both executables.
+Record the source, compiler, MPI environment and executable digests.
+Each node uses 48 physical CPUs, with one CPU per MPI rank or
+twelve per rank for the hybrid restart. BLAS and OpenMP use one.
+The runner checks disjoint CPU masks before accepting a result.
+
+## Algorithm and limitations
+
+After the first serial step, all ranks read the same native C03
+checkpoint. Each reconstructs the cached starting rates. For each
+additional Heun step, assign both new face sweeps to the rank owning
+the lower persistent cell ID on each face. Weight a cell by its count
+of assigned faces, at least one, in a three-dimensional Peano–Hilbert
+ordering. Each face producer returns one lossless binary64 record.
+Check index, source rank, width and inventory, then scatter in canonical
+order with opposite signs at the two incidences. Preserve donor solves
+and reconstruction fallbacks. Each rank advances all cells, including
+the vector potential and both screened solves. Compare the candidate
+states on all ranks before commit and the full checkpoint before output.
+
+This implementation replicates mesh, cells, projection and reconstruction.
+It exchanges full face arrays. Each rank's team parallelizes its owned
+face solves. MPI runs on the calling thread. The test measures agreement
+and work coverage. It cannot establish distributed memory scaling, mixed
+time bins, topology changes or a general moving geometry.
+
+## Registered comparisons
+
+Run both vortex and blast, each fixed and rigid-rest. Record native
+serial checkpoints after steps one, two and four. Resume step one
+on 96 ranks through step four. Separately run step two on 96 ranks
+and resume it on eight ranks with twelve threads each through step four.
+Require identical checkpoint bytes at each comparison, a positive
+density and pressure in both stages, true residual ≤ 10⁻⁹, GCL residual
+and sweep correction ≤ 10⁻¹², exactly two sweeps of 1,536 faces per
+advanced step and nonempty work on every rank. Fail on the first
+mismatch. Check message rejection and rollback in the Rust regression
+with a deliberately reordered second sweep.
+
+Use the [Newton staging environment](../../../cosmology/planar-gas/slurm/README.md)
+with the offline registry, `ohpc.sh` and `affinity.py`. Put this source at
+`face-source/` with the full Git revision in `face-revision`. Run
+`sbatch --partition=pilot face-build.sh`, then submit `face-check.sh`
+after a successful build and the preconditions above. The Python
+driver launches only one two-node step at a time inside the allocation.

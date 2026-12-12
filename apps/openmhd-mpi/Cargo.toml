@@ -23,3 +23,9 @@ mhd-planar = { path = "../../crates/mhd-planar" }
 
 [dev-dependencies]
 cosmology = { path = "../../crates/cosmology" }
+
+# Use the native serial driver to generate and verify MPI restart fixtures
+# with the exact dependency versions and compilation profile of the MPI app.
+[[example]]
+name = "drift-reference"
+path = "../../crates/mhd-vector-pot/examples/m2c-c03-initial.rs"

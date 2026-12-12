@@ -1,4 +1,5 @@
 //! Spatial reconstruction and the two reevaluated right-hand sides (S1–S10).
+mod distributed;
 use super::*;
 use crate::auxiliary3::{SmoothVelocity3, VelocitySample3};
 use mhd_core::{FaceCompletion, Primitive, cross, riemann_with_pressure_blend};
@@ -859,6 +860,30 @@ impl StageGeometry<'_> {
         velocity: &BTreeMap<CellId, Vec3>,
         induction_transport: InductionTransport3,
         dual_energy: Option<(&[f64], crate::dual_energy::DualEnergy)>,
+        observe: impl FnMut(RawPotentialRate3, Vec3),
+    ) -> Result<Rates> {
+        self.rates_scheduled::<KEYED>(
+            state,
+            closed,
+            model,
+            velocity,
+            induction_transport,
+            dual_energy,
+            None,
+            observe,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn rates_scheduled<const KEYED: bool>(
+        &self,
+        state: &[CellState3],
+        closed: &Closure,
+        model: &Model3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        induction_transport: InductionTransport3,
+        dual_energy: Option<(&[f64], crate::dual_energy::DualEnergy)>,
+        ranks: Option<&dyn parallel::layout::Exchange>,
         mut observe: impl FnMut(RawPotentialRate3, Vec3),
     ) -> Result<Rates> {
         let g = self.epoch.support.geometry();
@@ -1224,37 +1249,42 @@ impl StageGeometry<'_> {
         });
         // One shared flux per canonical face. Scatter the two incidences in
         // their original order to preserve each cell's floating-point sum.
-        parallel::visit_ordered(
-            mesh.faces().len(),
-            STAGE_BATCH,
-            STAGE_GRAIN,
-            solve_face,
-            |j, result| -> Result<()> {
-                let (entry, target, sample, fallback, face_dual, donor) = result?;
-                riemann_solves += 1 + usize::from(donor);
-                let f = &mesh.faces()[j];
-                let l = f.left;
-                let r = f.right.expect("periodic operator");
-                if l != r {
-                    db[l] = sub(db[l], target);
-                    db[r] = add(db[r], target);
+        let scatter = |j: usize, result: Result<distributed::Solution>| -> Result<()> {
+            let (entry, target, sample, fallback, face_dual, donor) = result?;
+            riemann_solves += 1 + usize::from(donor);
+            let f = &mesh.faces()[j];
+            let l = f.left;
+            let r = f.right.expect("periodic operator");
+            if l != r {
+                db[l] = sub(db[l], target);
+                db[r] = add(db[r], target);
+            }
+            if let (Some(rates), Some((flux, side))) = (dual.as_mut(), face_dual) {
+                entropy_rows.push([flux]);
+                rates.face_shock_sides.push(side);
+                if let Some(right_high) = side {
+                    let (high, low) = if right_high { (r, l) } else { (l, r) };
+                    rates.shocked[high] = true;
+                    rates.pre_shock[low] = true;
+                    rates.shock_faces += 1;
                 }
-                if let (Some(rates), Some((flux, side))) = (dual.as_mut(), face_dual) {
-                    entropy_rows.push([flux]);
-                    rates.face_shock_sides.push(side);
-                    if let Some(right_high) = side {
-                        let (high, low) = if right_high { (r, l) } else { (l, r) };
-                        rates.shocked[high] = true;
-                        rates.pre_shock[low] = true;
-                        rates.shock_faces += 1;
-                    }
-                }
-                face_rows.push(entry);
-                solutions.push(sample);
-                face_reconstruction_fallbacks += fallback;
-                Ok(())
-            },
-        )?;
+            }
+            face_rows.push(entry);
+            solutions.push(sample);
+            face_reconstruction_fallbacks += fallback;
+            Ok(())
+        };
+        if let Some(layout) = ranks {
+            distributed::visit(mesh, layout, solve_face, scatter)?;
+        } else {
+            parallel::visit_ordered(
+                mesh.faces().len(),
+                STAGE_BATCH,
+                STAGE_GRAIN,
+                solve_face,
+                scatter,
+            )?;
+        }
         if entropy.is_some() && !entropy_rows.iter().all(|x| x[0].is_finite()) {
             return Err("nonfinite entropy flux".into());
         }
