@@ -1,0 +1,417 @@
+{
+  "schema": "openmhd-c03-recovery-prerequisites-v1",
+  "build": {
+    "parent": "1cd17e7c-758d-4dc9-a12e-89353eabb804",
+    "source": "c91fe98cb9792c8950061c2ebed6df7feae3923b",
+    "binary_sha256": "71901d2770cc2c2a05b7d79c1ab42460094a4ae1293ce29f8e04fdbd27f7d6ad"
+  },
+  "flag": "--cartesian-drift-hlld-v1",
+  "wave_sha256": "39c4b8591e20023fa117b2dd6e628fcd48fded2c5a17d1e133a57ccb5b9c78ef",
+  "archive_sha256": "4f4d14c408d051ec5535f89c3246f806140c3e48886ee264951394cd1c7cafb7",
+  "libm_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+  "waves": {
+    "fixed-n16-standing": {
+      "workflow": "fce33dc6-b8b6-4ec6-8f7e-eb659ac407a9",
+      "expected": "305545d28b78adb760a4fdc3e333cfae7b36ba72ac895962ea775921f2f991f7",
+      "observed": "305545d28b78adb760a4fdc3e333cfae7b36ba72ac895962ea775921f2f991f7",
+      "passed": true
+    },
+    "fixed-n16-travelling": {
+      "workflow": "3fe0a7bb-a085-4aec-ada6-9a4c3583e64c",
+      "expected": "b8ba550e0a6a41df5b87020c0f89ff639bcb09e092cfbb782751d5913e58f4dd",
+      "observed": "b8ba550e0a6a41df5b87020c0f89ff639bcb09e092cfbb782751d5913e58f4dd",
+      "passed": true
+    },
+    "fixed-n8-standing": {
+      "workflow": "6b4a7f77-52e6-40e0-8414-97a0e2ad0420",
+      "expected": "812abe59b27e2e79a7ebca262a2aee8c1d94435ad7df25d10e7e89e89d08f6ae",
+      "observed": "812abe59b27e2e79a7ebca262a2aee8c1d94435ad7df25d10e7e89e89d08f6ae",
+      "passed": true
+    },
+    "fixed-n8-travelling": {
+      "workflow": "0d45c60d-0460-4352-bd6b-909e7a60cb9e",
+      "expected": "4e25bd3c70f9018a0d7df3b45760c613d96d1bd4dd9e7d99efd3190d7ce9d5af",
+      "observed": "4e25bd3c70f9018a0d7df3b45760c613d96d1bd4dd9e7d99efd3190d7ce9d5af",
+      "passed": true
+    },
+    "rigid-n16-standing": {
+      "workflow": "8ff164d2-fce9-417a-b83c-8143506cf764",
+      "expected": "e3f4c5622a30f5f04fd8f60ba25e9394df21fc35ad047773dae4a6724c8b004a",
+      "observed": "e3f4c5622a30f5f04fd8f60ba25e9394df21fc35ad047773dae4a6724c8b004a",
+      "passed": true
+    },
+    "rigid-n16-travelling": {
+      "workflow": "2129782e-b8c9-4169-8e90-0b9ce4385f18",
+      "expected": "a3bed504043cb22690bdc09617db48b71a7fba99f50c830cd71892b6c074f520",
+      "observed": "a3bed504043cb22690bdc09617db48b71a7fba99f50c830cd71892b6c074f520",
+      "passed": true
+    },
+    "rigid-n8-standing": {
+      "workflow": "d4edc5a5-4a9d-4cc2-a40f-a1f8e2fe79a2",
+      "expected": "0bcf9910feb32be78f16fd5a87cee425686af43781bb5fc0c8f0af87031e6b8c",
+      "observed": "0bcf9910feb32be78f16fd5a87cee425686af43781bb5fc0c8f0af87031e6b8c",
+      "passed": true
+    },
+    "rigid-n8-travelling": {
+      "workflow": "59bbcd3b-9c07-4d77-86d9-2676ea74138e",
+      "expected": "95e9646f61e7901a087c8c1e3354352d64ca1c534b53cb4eda04a26184b13db3",
+      "observed": "95e9646f61e7901a087c8c1e3354352d64ca1c534b53cb4eda04a26184b13db3",
+      "passed": true
+    }
+  },
+  "controls": {
+    "preserve-blast-boost-b1": {
+      "workflow": "6fd78ab0-c44a-450b-beeb-d76def076b24",
+      "stages": {
+        "capped_steps": 4,
+        "count": 8,
+        "final_shorter_step": false,
+        "maximum_budget_error": 1.3322676295501878e-15,
+        "maximum_gcl_error": 0,
+        "maximum_mean_error": 1.1580429779916288e-15,
+        "maximum_projection_residual": 2.2622024562782916e-14,
+        "maximum_relative_sweep_correction": 0,
+        "minimum_cfl_to_dt": 8.856970887407511,
+        "minimum_density": 0.9999306767323685,
+        "minimum_pressure": 0.9995464406942414
+      },
+      "initial_match": true,
+      "baseline_match": true,
+      "restart_match": true,
+      "same_solution": true,
+      "checkpoint": "2b96349614faf09263956b3d7abbc62d09e4cc5cca2b999f17731bb6a1db9101",
+      "passed": true
+    },
+    "preserve-blast-boost-b2": {
+      "workflow": "eb8041b3-51ba-4c4f-893b-008de818469f",
+      "stages": {
+        "capped_steps": 4,
+        "count": 8,
+        "final_shorter_step": false,
+        "maximum_budget_error": 1.3322676295501878e-15,
+        "maximum_gcl_error": 0,
+        "maximum_mean_error": 1.1580429779916288e-15,
+        "maximum_projection_residual": 2.2607132569671567e-14,
+        "maximum_relative_sweep_correction": 0,
+        "minimum_cfl_to_dt": 8.856970887407511,
+        "minimum_density": 0.9999306767323685,
+        "minimum_pressure": 0.9995464406942272
+      },
+      "initial_match": true,
+      "baseline_match": true,
+      "restart_match": true,
+      "same_solution": true,
+      "checkpoint": "29d5972261132498d7baea1d790df77383f20c8d80afb180c627d1ae992bfe7e",
+      "passed": true
+    },
+    "preserve-blast-fixed": {
+      "workflow": "fd55114f-3f03-45ac-8d10-5dd2ae35478f",
+      "stages": {
+        "capped_steps": 4,
+        "count": 8,
+        "final_shorter_step": false,
+        "maximum_budget_error": 2.9044684916540026e-15,
+        "maximum_gcl_error": 0,
+        "maximum_mean_error": 1.1580429779916288e-15,
+        "maximum_projection_residual": 2.2150505293438447e-14,
+        "maximum_relative_sweep_correction": 0,
+        "minimum_cfl_to_dt": 8.856970887407511,
+        "minimum_density": 0.9999306767323685,
+        "minimum_pressure": 0.9995464406942414
+      },
+      "initial_match": true,
+      "baseline_match": true,
+      "restart_match": true,
+      "same_solution": true,
+      "checkpoint": "1e2547cccc157a63559368cabafac04f84445f662fdcbb89988e6d9622964dc9",
+      "passed": true
+    },
+    "preserve-blast-rigid-rest": {
+      "workflow": "cd485dd9-0c02-4ee3-a2e9-4de474a1962c",
+      "stages": {
+        "capped_steps": 4,
+        "count": 8,
+        "final_shorter_step": false,
+        "maximum_budget_error": 9.213405083083211e-16,
+        "maximum_gcl_error": 0,
+        "maximum_mean_error": 8.379058453350834e-16,
+        "maximum_projection_residual": 2.2771262337075052e-14,
+        "maximum_relative_sweep_correction": 0,
+        "minimum_cfl_to_dt": 8.856970887407511,
+        "minimum_density": 0.9999262649086897,
+        "minimum_pressure": 0.9994910565387349
+      },
+      "initial_match": true,
+      "baseline_match": true,
+      "restart_match": true,
+      "same_solution": true,
+      "checkpoint": "2e6def7e9c2455970663eb2901297a55e869900d707a0a5c69a716837c7eb656",
+      "passed": true
+    },
+    "preserve-sphere-boost-b1": {
+      "workflow": "17a0301d-8807-4e82-8ae6-c272c94697f7",
+      "stages": {
+        "capped_steps": 4,
+        "count": 8,
+        "final_shorter_step": false,
+        "maximum_budget_error": 1.154181070355869e-15,
+        "maximum_gcl_error": 0,
+        "maximum_mean_error": 7.747804417390156e-18,
+        "maximum_projection_residual": 1.529229631458407e-14,
+        "maximum_relative_sweep_correction": 0,
+        "minimum_cfl_to_dt": 1.3838998138822127,
+        "minimum_density": 0.9999998305084092,
+        "minimum_pressure": 0.9999995497556227
+      },
+      "initial_match": true,
+      "baseline_match": true,
+      "restart_match": true,
+      "same_solution": true,
+      "checkpoint": "c7a6156bd63108c44deaca359eed4213fd576f36be865b6c9cfa487ed074ed4b",
+      "passed": true
+    },
+    "preserve-sphere-boost-b2": {
+      "workflow": "f2167c44-f26e-45bb-b42e-b0c5e292b5c3",
+      "stages": {
+        "capped_steps": 4,
+        "count": 8,
+        "final_shorter_step": false,
+        "maximum_budget_error": 1.4895098273665122e-15,
+        "maximum_gcl_error": 0,
+        "maximum_mean_error": 9.310914289644826e-18,
+        "maximum_projection_residual": 1.5329396787544332e-14,
+        "maximum_relative_sweep_correction": 0,
+        "minimum_cfl_to_dt": 1.383899813882216,
+        "minimum_density": 0.9999998305084095,
+        "minimum_pressure": 0.9999995497556333
+      },
+      "initial_match": true,
+      "baseline_match": true,
+      "restart_match": true,
+      "same_solution": true,
+      "checkpoint": "08e3adee3aaed570b85081b660158b96934a190bdd10f6fe82efc18040b27a4f",
+      "passed": true
+    },
+    "preserve-sphere-fixed": {
+      "workflow": "760e06aa-eef4-462e-b408-01f9f69cc85f",
+      "stages": {
+        "capped_steps": 4,
+        "count": 8,
+        "final_shorter_step": false,
+        "maximum_budget_error": 2.059544043098514e-15,
+        "maximum_gcl_error": 0,
+        "maximum_mean_error": 8.637809535144083e-18,
+        "maximum_projection_residual": 1.5571161257891175e-14,
+        "maximum_relative_sweep_correction": 0,
+        "minimum_cfl_to_dt": 1.383899813882212,
+        "minimum_density": 0.9999998305084092,
+        "minimum_pressure": 0.9999995497556227
+      },
+      "initial_match": true,
+      "baseline_match": true,
+      "restart_match": true,
+      "same_solution": true,
+      "checkpoint": "41ff82f3cd93bef177b6da779d3896410cca46adf41b1f8a6dc9a662ba458e78",
+      "passed": true
+    },
+    "preserve-sphere-rigid-rest": {
+      "workflow": "b16c2f0b-5cde-42ff-92c5-a959c688c9fe",
+      "stages": {
+        "capped_steps": 4,
+        "count": 8,
+        "final_shorter_step": false,
+        "maximum_budget_error": 5.616938269973231e-16,
+        "maximum_gcl_error": 0,
+        "maximum_mean_error": 1.0301706286033424e-17,
+        "maximum_projection_residual": 1.617408454941256e-14,
+        "maximum_relative_sweep_correction": 0,
+        "minimum_cfl_to_dt": 1.383899869558846,
+        "minimum_density": 0.999999838109651,
+        "minimum_pressure": 0.9999995906040786
+      },
+      "initial_match": true,
+      "baseline_match": true,
+      "restart_match": true,
+      "same_solution": true,
+      "checkpoint": "dc84556243c2d756f4f5456c6633e97fb51a9187ebd0457062c9fabfbcb5c3fc",
+      "passed": true
+    },
+    "preserve-tube-z-boost-b1": {
+      "workflow": "df976abc-c352-44a4-980c-7de3f0208775",
+      "stages": {
+        "capped_steps": 4,
+        "count": 8,
+        "final_shorter_step": false,
+        "maximum_budget_error": 1.7312716086341739e-15,
+        "maximum_gcl_error": 0,
+        "maximum_mean_error": 2.2788614440885058e-17,
+        "maximum_projection_residual": 1.520848257780566e-14,
+        "maximum_relative_sweep_correction": 0,
+        "minimum_cfl_to_dt": 1.383901649838733,
+        "minimum_density": 0.9999999966287247,
+        "minimum_pressure": 0.9999999562022797
+      },
+      "initial_match": true,
+      "baseline_match": true,
+      "restart_match": true,
+      "same_solution": true,
+      "checkpoint": "4afdf4cf3c62f79ce807fa30225376ab4099ede7da11c53e31a4353696d056bb",
+      "passed": true
+    },
+    "preserve-tube-z-boost-b2": {
+      "workflow": "388a1bdb-3485-4882-a335-705538649cfd",
+      "stages": {
+        "capped_steps": 4,
+        "count": 8,
+        "final_shorter_step": false,
+        "maximum_budget_error": 1.6653345369377348e-15,
+        "maximum_gcl_error": 0,
+        "maximum_mean_error": 1.4956316497619914e-17,
+        "maximum_projection_residual": 1.5950654132945576e-14,
+        "maximum_relative_sweep_correction": 0,
+        "minimum_cfl_to_dt": 1.383901649838713,
+        "minimum_density": 0.9999999966287245,
+        "minimum_pressure": 0.9999999562022596
+      },
+      "initial_match": true,
+      "baseline_match": true,
+      "restart_match": true,
+      "same_solution": true,
+      "checkpoint": "83fd3b33ffa546ede8cc83903a2c5ae9b95226da218cb7dfca318edcff1f8a72",
+      "passed": true
+    },
+    "preserve-tube-z-fixed": {
+      "workflow": "f0014edc-4a37-492d-a354-3374c08fadb0",
+      "stages": {
+        "capped_steps": 4,
+        "count": 8,
+        "final_shorter_step": false,
+        "maximum_budget_error": 1.6653345369377348e-15,
+        "maximum_gcl_error": 0,
+        "maximum_mean_error": 1.8462526366767478e-17,
+        "maximum_projection_residual": 1.4849607651462842e-14,
+        "maximum_relative_sweep_correction": 0,
+        "minimum_cfl_to_dt": 1.383901649838734,
+        "minimum_density": 0.9999999966287247,
+        "minimum_pressure": 0.9999999562022803
+      },
+      "initial_match": true,
+      "baseline_match": true,
+      "restart_match": true,
+      "same_solution": true,
+      "checkpoint": "b736bb486a49690ba7a5e1c8d8eac0dee3ff94c6f415165c7f16696352a9e052",
+      "passed": true
+    },
+    "preserve-tube-z-rigid-rest": {
+      "workflow": "c8361380-ff39-4eda-81c0-74492eab9a04",
+      "stages": {
+        "capped_steps": 4,
+        "count": 8,
+        "final_shorter_step": false,
+        "maximum_budget_error": 1.2357264262866052e-15,
+        "maximum_gcl_error": 0,
+        "maximum_mean_error": 1.5631440459726803e-17,
+        "maximum_projection_residual": 1.7708517811585836e-14,
+        "maximum_relative_sweep_correction": 0,
+        "minimum_cfl_to_dt": 1.3839016500939403,
+        "minimum_density": 0.999999996707075,
+        "minimum_pressure": 0.9999999575856022
+      },
+      "initial_match": true,
+      "baseline_match": true,
+      "restart_match": true,
+      "same_solution": true,
+      "checkpoint": "1af204f093765e51c428148a1752305228e9a54375ccfcbc5c4318314a4049e8",
+      "passed": true
+    },
+    "preserve-vortex-boost-b1": {
+      "workflow": "b58065af-afa0-4e13-a91d-104408fd7c00",
+      "stages": {
+        "capped_steps": 4,
+        "count": 8,
+        "final_shorter_step": false,
+        "maximum_budget_error": 1.2556326592831072e-15,
+        "maximum_gcl_error": 0,
+        "maximum_mean_error": 4.1754396382676104e-17,
+        "maximum_projection_residual": 4.7932299298599385e-15,
+        "maximum_relative_sweep_correction": 0,
+        "minimum_cfl_to_dt": 6.664862777230452,
+        "minimum_density": 0.22046456949466273,
+        "minimum_pressure": 0.13273898891070277
+      },
+      "initial_match": true,
+      "baseline_match": true,
+      "restart_match": true,
+      "same_solution": true,
+      "checkpoint": "1a1383b4c5467d11ffb36e4aace21850164e3d8c6a620b008a926bc3d20b9650",
+      "passed": true
+    },
+    "preserve-vortex-boost-b2": {
+      "workflow": "3e9aa183-d790-45de-ae95-62bb3f24a97d",
+      "stages": {
+        "capped_steps": 4,
+        "count": 8,
+        "final_shorter_step": false,
+        "maximum_budget_error": 1.1967545339920852e-15,
+        "maximum_gcl_error": 0,
+        "maximum_mean_error": 2.893751620069449e-17,
+        "maximum_projection_residual": 4.936578714873632e-15,
+        "maximum_relative_sweep_correction": 0,
+        "minimum_cfl_to_dt": 6.664862777230408,
+        "minimum_density": 0.22046456949466275,
+        "minimum_pressure": 0.1327389889107025
+      },
+      "initial_match": true,
+      "baseline_match": true,
+      "restart_match": true,
+      "same_solution": true,
+      "checkpoint": "8d49c44153e8940994e1cc51c710ad01345e86f763e74e5c3feeff97353430b1",
+      "passed": true
+    },
+    "preserve-vortex-fixed": {
+      "workflow": "09880584-4cdd-4b4a-ad16-e678ce7ab919",
+      "stages": {
+        "capped_steps": 4,
+        "count": 8,
+        "final_shorter_step": false,
+        "maximum_budget_error": 1.43190042897945e-15,
+        "maximum_gcl_error": 0,
+        "maximum_mean_error": 3.7952568743997014e-17,
+        "maximum_projection_residual": 4.8505044666090934e-15,
+        "maximum_relative_sweep_correction": 0,
+        "minimum_cfl_to_dt": 6.664862777230452,
+        "minimum_density": 0.22046456949466273,
+        "minimum_pressure": 0.13273898891070274
+      },
+      "initial_match": true,
+      "baseline_match": true,
+      "restart_match": true,
+      "same_solution": true,
+      "checkpoint": "d23d498570cd67ae55b3977bbde50c2ef3f3019bb0950055b05437a1d4f14b23",
+      "passed": true
+    },
+    "preserve-vortex-rigid-rest": {
+      "workflow": "a6c61bd2-1366-47a1-8646-de2e4504c44d",
+      "stages": {
+        "capped_steps": 4,
+        "count": 8,
+        "final_shorter_step": false,
+        "maximum_budget_error": 1.6323224570680395e-15,
+        "maximum_gcl_error": 0,
+        "maximum_mean_error": 3.200550901149545e-17,
+        "maximum_projection_residual": 3.4262001797127453e-15,
+        "maximum_relative_sweep_correction": 0,
+        "minimum_cfl_to_dt": 5.895157572113143,
+        "minimum_density": 0.22046304377139214,
+        "minimum_pressure": 0.132523315150244
+      },
+      "initial_match": true,
+      "baseline_match": true,
+      "restart_match": true,
+      "same_solution": false,
+      "checkpoint": "fd91ba5e006bd8895ee87f57ed7017c04691fe7381b7434697b391eea7bd7248",
+      "passed": true
+    }
+  },
+  "passed": true
+}
