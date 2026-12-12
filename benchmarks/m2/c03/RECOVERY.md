@@ -496,12 +496,12 @@ the corresponding complete outputs have been checked.
 ### Newton execution check
 
 After the owner added the two Newton nodes on 12 December, Slurm jobs
-1664 and 1665 ran [these two layouts](slurm/prefix.sbatch) with the
+1664 and 1665 ran [these two layouts](recovery/slurm/prefix.sbatch) with the
 unmodified REANA guide executable. Each job used 32 GiB with BLAS and
 OpenMP limited to one thread. Use the driver, `reference.json` (the
 REANA timing run's `run.json`), its trace as `reference.gz` and both
 scripts in a case directory with an input SHA-256 manifest. The
-[worker](slurm/prefix.py) checks driver and math-library identity and
+[worker](recovery/slurm/prefix.py) checks driver and math-library identity and
 compares against the original 8-thread 32-step vortex prefix. Only the
 thread count in the native header can differ. The solver receipt,
 checkpoint digest and all 64 stage lines must be byte-identical.
@@ -627,3 +627,37 @@ the x momentum, total energy, B x and spectrum errors were 0.029926,
 RMS increased from the guide control's 0.031481 to 0.038524 and the z
 momentum error increased 0.10%. The minimum pressure was 0.005208.
 Retain all checks for the registered 64³ cases.
+
+### Paired full-resolution Newton readback
+
+The owner approved longer 64³ vortex runs after staging on 12 December
+with the same checkpoint and failure stops. The [Slurm job](recovery/slurm/rigid64.sbatch)
+is a separate 32-thread diagnostic for each new rigid-rest release.
+The registered eight-thread REANA row remains required.
+
+In a fresh `newton-rigid64` directory under the downloaded campaign, use
+the files staged for `rec-vortex-n64-rigid`. In `case.json` change only
+`threads` to 32 and `name` to `rigid64-slip` or `rigid64-centered`.
+Include `prefix.py`, `rigid64.sbatch` and the matching 32-step REANA
+timing workflow's `run.json` and `trace.gz` as `reference.json` and
+`reference.gz`. Create `inputs.sha256` for exactly these nine files.
+Use one task with 32 cores and 32 GiB on one of the two allocated nodes.
+Pass the absolute working directory as the first argument and save the
+allocation ID in `jobid`.
+
+A mismatch in the 32-step trace, receipt or restart digest stops the
+job before the full run. During evolution, each 512-step segment must
+pass the same stage and checkpoint reader as the corresponding REANA
+workflow before the next segment begins. Keep all checkpoint files.
+After collection, run the [reader](recovery/slurm/review_rigid64.py)
+with the campaign directory containing the original timing and build
+receipts and all four registered case directories.
+
+```sh
+python3 -B benchmarks/m2/c03/recovery/slurm/review_rigid64.py \
+    "$CAMPAIGN/newton-rigid64" "$CT_ROOT" "$CAMPAIGN/prerequisites.json"
+```
+
+The report separates the native headers from the payload digests so that
+the complete trajectory can be compared across thread counts. A passing
+prefix alone establishes agreement for the first 32 steps only.

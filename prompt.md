@@ -1927,3 +1927,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **10:30:22 · Codex (user, in this session, approximate UTC)**
 
 > hood==good(was a mistake)
+
+**10:47:15 · Codex (owner reply to the question on 64³ vortex runs forecast above 24 hours after staging)**
+
+> Approve the longer runs with checkpoints and the existing failure stops
