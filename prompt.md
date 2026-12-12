@@ -1915,3 +1915,15 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **09:20:26 · Codex (user, in this session)**
 
 > you can also use for runs nnewl2 cluster with 2 nodes in idle. the reana nodes are slower than nnewl2 nodes: nnew001-nnew002
+
+**10:29:34 · Codex (user, in this session, approximate UTC)**
+
+> what stage are we developing? is roadmap completness updated?
+
+**10:30:03 · Codex (user, in this session, approximate UTC)**
+
+> hood keep going
+
+**10:30:22 · Codex (user, in this session, approximate UTC)**
+
+> hood==good(was a mistake)

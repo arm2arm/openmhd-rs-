@@ -12,8 +12,10 @@ The [24 staging rows](../benchmarks/m2/c03/RECOVERY.md#selected-staging-results)
 passed, including all boost comparisons and both sphere orders. Its 64³
 blasts passed the magnetic comparisons and missed five gas fields each.
 The [guide-field release](../benchmarks/m2/c03/recovery/selection-guide.json)
-at `f9395b2ddf` passed the same 24 staging checks. Evaluate its four
-full 64³ comparisons before proceeding. The earlier mass-frame
+at `f9395b2ddf` passed the 24 staging rows, both 64³ blasts and the fixed
+64³ vortex. The rigid vortex is outstanding. The slip release `fbe4515eb7`
+passed staging. The centered control `cb0f4e90f5` is separate. Follow the
+[current six-case table and implementation sequence](ROADMAP.md#current-progress-12-december-2026). The earlier mass-frame
 tube pair failed already at 16³ and has a [stop record](../tests/reference/m2_c03_recovery/bfb699b518/tube-stop.json).
 These experiments leave the December 9 decision and solver defaults unchanged.
 

@@ -3,15 +3,42 @@
 Time ranges below are historical estimates. Scientific tests determine acceptance.
 See the [paper-to-code review and implementation order](SOLVER_REVIEW.md).
 
-**12 December 2026.** [The C03 recovery experiments](../benchmarks/m2/c03/RECOVERY.md)
-are testing shared HLLD fluxes, pressure-sensitive reconstruction and
-transport in the initial mass frame on the regular periodic meshes.
-Keep the fixed and rigid results separate. The first candidate recovered
-both sphere orders but missed five gas comparisons on both 64³ blasts.
-[The guide-field option](../benchmarks/m2/c03/RECOVERY.md#guide-field-staging)
-also passed all 24 staging rows. Require all four 64³ tests to pass
-on the same release before carrying the method into
-individual timesteps, distributed evolution and coupled gravity.
+## Current progress, 12 December 2026
+
+**Active work is M2 / C03. Five of the six previously failed cases now
+pass on the same opt-in guide-field release (`f9395b2ddf`).** The remaining
+case is the rigid-rest 64³ vortex. The original 9 December decision stands.
+This count covers six specific cases on regular periodic grids. It is not
+a percentage of the project or a qualification for deforming meshes.
+
+| C03 case | Current result | Evidence |
+| --- | --- | --- |
+| Sphere, fixed | Pass, order lower bound 2.87590 ≥ 1.8 | [Guide staging](../tests/reference/m2_c03_recovery/f9395b2ddf/diagnostics.json.gz) |
+| Sphere, rigid rest | Pass, 2.94321 ≥ 1.8 | [Both ladders](../benchmarks/m2/c03/RECOVERY.md#selected-staging-results) |
+| Blast, fixed | Pass, all 12 fields, inversion, spectrum and divergence | [Endpoint](../tests/reference/m2_c03_recovery/f9395b2ddf/blast-n64-fixed.json.gz) |
+| Blast, rigid rest | Pass, all 12 fields, inversion, spectrum and divergence | [Endpoint](../tests/reference/m2_c03_recovery/f9395b2ddf/blast-n64-rigid.json.gz) |
+| Vortex, fixed | Pass, 12 fields, spectrum 0.001423 ≤ 0.003334, divergence RMS 0.02568 | [Endpoint](../tests/reference/m2_c03_recovery/f9395b2ddf/vortex-n64-fixed.json.gz) |
+| Vortex, rigid rest | Open, guide run past the old pressure failure. The earlier resolved method reached time 1 but missed x momentum, total energy, B x and the spectrum. | [Measured misses](../benchmarks/m2/c03/RECOVERY.md#rigid-vortex-residual) |
+
+The [slip profile](../benchmarks/m2/c03/recovery/selection-slip.json) passed
+all 24 staging cases. Full 64³ tests are underway. The [reduced-jump
+profile](../benchmarks/m2/c03/recovery/selection-centered.json) is in staging.
+[Newton comparisons](../benchmarks/m2/c03/RECOVERY.md#separating-clock-error-from-face-dissipation)
+measure the effect of spatial reconstruction and halving the timestep.
+Each profile must independently pass the 28-row matrix, including all
+boost pairs, both tube ladders and the stage diagnostics. Never combine
+successful cases from different releases to close C03.
+
+### Implementation sequence and outstanding work
+
+| Area | Verified or implemented | Work still needed |
+| --- | --- | --- |
+| M0, M1, M2a, M2b | Equation map and scoped 2.5D, static geometry and operator qualifications | Preserve their registered assumptions and historical failures |
+| M2c and C03 | Regular fixed and rigid wave qualification and the five cases above | Close the rigid vortex, then separately qualify jitter, deformation, topology changes, boost windows and missing stage records |
+| Individual timesteps, M4 / #14 | [Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100) has fixed-geometry dyadic clocks and deferred face exchanges | After C03, integrate the validated profile, test sustained mixed clocks, convergence, rollback and mid-interval restart |
+| MPI + Rayon, M3 / #10 and #12 | [Weighted Peano–Hilbert ownership](M3_CURVE_COMPARISON.md), time-bin cost estimates, operator checks and planar MPI runs | Distribute one complete coupled 3D step, then asynchronous updates, migration, cross-layout restart and two-node scaling |
+| Gravity, M4 / #15 | Direct pairs and [magnetized fixed gas kick](../benchmarks/gravity/gas-blob/MAGNETIC.md) | Couple gas and particles, verify reciprocal forces, work and potential energy, then collapse and scalable forces |
+| M4 adaptation, M5 and applications | [Staged galaxy plan](GALAXY_MERGER_PLAN.md) and selected benchmark evidence | Conservative remeshing, full validation and scaling, galaxy equilibrium, ISM, star formation and merger. M6 disc and cosmological work have their own gates. |
 
 **11 December 2026 review.** Resolve the 3D shock and transport
 errors. M1, M2a and M2b have scoped acceptance. On 9 December the owner
@@ -95,15 +122,15 @@ The historical [projected-limiter experiment](M1_PROJECTED_CONTROLS.md) passes b
 
 ## M2 — Full 3D moving Voronoi mesh (4–8 weeks)
 
-**December 9, 2026. M2 is closed as executed but not passed (owner decision).**
+**Historical decision, 9 December 2026. M2 closed as executed without a pass.**
+See [current recovery progress](#current-progress-12-december-2026) above.
 C03 failed against its frozen limits in six gates:
 
 - the sphere advection order;
 - the blast and fixed-vortex $64^3$ accuracy and spectrum;
 - the rigid rest vortex positivity.
 
-The M2 physical gate is therefore not accepted. No threshold changed and
-nothing was rerun. What passed stays as recorded:
+That decision preserved the original thresholds and the following results.
 
 - M2a and M2b acceptance;
 - the M2c scoped qualifications (F01, F02, C01, C02 and the scoped B01);
@@ -111,7 +138,7 @@ nothing was rerun. What passed stays as recorded:
   `tube_z` advection, blast divergence and inversion, and the fixed vortex's
   physical checks.
 
-Carried forward as open work:
+The December 9 decision carried forward the following work.
 
 - a C03 rerun under a new freeze after a method change;
 - sphere field advection with characteristic transport;
