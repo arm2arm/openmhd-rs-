@@ -77,6 +77,11 @@ cell centres to control cell shape. **Refinement and coarsening** add
 and remove generators and require a separate transfer of conserved
 quantities and magnetic state.
 
+- [Moving gas in a 50 Mpc/h square](../benchmarks/cosmology/planar-gas/README.md).
+  The 64² gas plus 64² particle model inserted 822 generators during
+  evolution. [A matched control](images/c1_gas_20261212/refinement.png)
+  separates insertion from ordinary compression. Coarsening and
+  remapping magnetic variables remain open.
 - [Rotating disk with radial pulses](images/rotating_voronoi_disk/pulsing-voronoi-disk.mp4).
   Gas evolves across Lloyd-regularized moving Voronoi faces in 2D with
   [prescribed radial gravity](galaxy/ROTATING_VORONOI_DISK_MOVIES.md).
@@ -511,6 +516,11 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
 - [ ] Compare the matter power spectrum and halo mass function at matched redshifts using the same estimators and halo definition. Register tolerances and statistically resolved scales and mass bins before running. Archive the inputs, reference version, REANA outputs and measured differences. C1 passes when the analytic checks and matched-box comparisons meet those thresholds. [GitHub milestone](https://github.com/arm2arm/openmhd-rs-/milestone/1) · [Tracking issue #66](https://github.com/arm2arm/openmhd-rs-/issues/66)
 
 ### C2 — Gas and magnetic fields in an expanding box
+
+- [x] [Planar pilot with gas and collisionless matter](../benchmarks/cosmology/planar-gas/README.md).
+  Six REANA workflows covered uniform expansion, growth and collapse
+  with a shared PM field, predictive Lloyd motion, conservative insertion
+  and synchronized time. The 3D and magnetic tests below remain separate.
 
 The first target for joint collapse is non-radiative gas plus dark
 matter. Star formation is a later C3 question. A regularized mesh

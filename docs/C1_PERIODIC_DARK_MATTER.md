@@ -52,6 +52,12 @@ sensitivity to timesteps and resolution. It does not enter the matched
 
 [![Simulated particles and measured density](images/c1_planar_20261212/collapse.png)](images/c1_planar_20261212/collapse.mp4)
 
+The [planar gas extension](../benchmarks/cosmology/planar-gas/README.md)
+couples a moving Voronoi gas to the same 64² realization, with 84% of
+the mass left in collisionless matter. This pilot uses synchronized time
+and PM alone. Its cell insertions change gas resolution while the
+gravitational spacing stays fixed.
+
 ## Replay the matched GADGET-4 verdicts
 
 Run the command from the repository root.

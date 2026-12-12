@@ -33,6 +33,16 @@ or magnetic evolution. [Static figure, renderer and provenance](docs/MESH_MOTION
 
 ## Results at a glance
 
+**Adaptive gas and dark matter.** Starting with 64² moving gas cells
+and 64² dark-matter particles, a 50 Mpc/h planar model reached 4,918
+gas cells at redshift zero. Gas and dark matter share periodic PM
+gravity. The experiment uses one global clock.
+[Movie](docs/images/c1_gas_20261212/gas.mp4) ·
+[Insertion control](docs/images/c1_gas_20261212/refinement.png) ·
+[Method and measurements](benchmarks/cosmology/planar-gas/README.md).
+
+[![Dark matter and the measured gas Voronoi mesh](docs/images/c1_gas_20261212/evolution.png)](benchmarks/cosmology/planar-gas/README.md)
+
 **Planar gravitational collapse.** The collisionless 64² test follows a
 periodic 50 Mpc/h square from redshift 49 to 0. Six REANA runs check
 growth, conservation, time integration and resolution.

@@ -87,14 +87,20 @@ def images(s, center, width):
 
 def cells(ax, s, center, width, norm, zoom):
     for idx, polygons, sites in images(s, center, width):
-        collection = PolyCollection(polygons, linewidths=.48 if zoom else .18, closed=True,
-                                    edgecolors=BORDER, facecolors=PALETTE(norm(s.density[idx])),
-                                    antialiaseds=True)
-        ax.add_collection(collection)
+        # Paint values first without antialiased gaps. Cap outline and
+        # marker widths at a fraction of each cell's actual size so the
+        # dense core remains visible in the whole-box view.
+        pitch = 315 * np.sqrt(s.area[idx])/width
+        ax.add_collection(PolyCollection(polygons, linewidths=0, edgecolors="none",
+            facecolors=PALETTE(norm(s.density[idx])), antialiaseds=False))
+        ax.add_collection(PolyCollection(polygons, facecolors="none", edgecolors=BORDER,
+            linewidths=np.minimum(.48 if zoom else .18, pitch*.065), antialiaseds=True))
         if zoom:
             new = s.born[idx] > 0
-            ax.scatter(*sites[~new].T, s=3., c=BORDER, lw=0)
-            ax.scatter(*sites[new].T, s=11., c=NEW, edgecolors=BORDER, lw=.5)
+            ax.scatter(*sites[~new].T, s=np.minimum(2.6, (.3*pitch[~new])**2),
+                       c=BORDER, lw=0)
+            ax.scatter(*sites[new].T, s=np.minimum(10., (.52*pitch[new])**2),
+                       c=NEW, edgecolors=BORDER, lw=.32)
 
 
 def row(fig, y, s, focus, norm, bottom, caption):

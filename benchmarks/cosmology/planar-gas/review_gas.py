@@ -87,6 +87,7 @@ def inspect(root, identity, name, archive):
                              ("mass_error", "momentum_error", "energy_error"))}
     history = []
     chosen = []
+    samples = KEEP if name == "adaptive" else ([72] if name in LARGE else [])
     worst_area, worst_center, density_change = 0., 0., 0.
     previous = None
     for s in frames(out/"frames.gz"):
@@ -110,7 +111,7 @@ def inspect(root, identity, name, archive):
                             if np.any(s.density > 4) else None,
                             min_width=float(np.sqrt(s.area.min())),
                             rms_offset=float(np.sqrt(np.mean(np.sum((s.centroid-s.x)**2, axis=1)/s.area)))))
-        if name == "adaptive" and s.epoch in KEEP:
+        if s.epoch in samples:
             chosen.append(s.raw.tobytes())
     require(s.step == len(table) and s.a == 1, "final epoch")
     shifts = (s.x[:n*n]-x0 + L/2) % L - L/2
@@ -136,9 +137,9 @@ def inspect(root, identity, name, archive):
     if archive:
         (archive/(name+"-steps.gz")).write_bytes((out/"steps.gz").read_bytes())
         if chosen:
-            sample = archive/"adaptive-frames.gz"
+            sample = archive/(name+"-frames.gz")
             sample.write_bytes(gzip.compress(b"".join(chosen), compresslevel=6, mtime=0))
-            results.update(sample_indices=KEEP, samples_sha256=digest(sample))
+            results.update(sample_indices=samples, samples_sha256=digest(sample))
     return results, dict(dm=cic(s.dm[:, :2], np.ones(n*n)), gas=cic(s.centroid, s.mass))
 
 
