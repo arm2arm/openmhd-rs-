@@ -5,6 +5,8 @@ See the [paper-to-code review and implementation order](SOLVER_REVIEW.md).
 
 ## Current progress, 12 December 2026
 
+[Measured turnaround, worker comparisons and changes to the development sequence](C03_PERFORMANCE.md)
+
 **Active work is M2 / C03. Five of the six previously failed cases now
 pass on the same opt-in guide-field release (`f9395b2ddf`).** The remaining
 case is the rigid-rest 64³ vortex. The original 9 December decision stands.
