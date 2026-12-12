@@ -67,6 +67,16 @@ boost pairs and independently checked endpoints.
 
 ## Where the physics is already visible
 
+The [50 Mpc/h planar cosmological test](../benchmarks/cosmology/planar/README.md)
+evolves 4096 collisionless columns from redshift 49 to 0. Peak CIC density
+rises from 1.24 to 113.93 times the mean, and the lattice folds. Doubling
+particle and mesh resolution changes the long-wave modes by 2.732%.
+[Watch the evolution](images/c1_planar_20261212/collapse.mp4) ·
+[Compare resolutions](images/c1_planar_20261212/resolution.png).
+The [first joint 3D target](ROADMAP.md#c2--gas-and-magnetic-fields-in-an-expanding-box)
+starts with 64³ dark-matter particles and 64³ gas cells. It requires
+periodic TreePM, conservative adaptation and a separate coupled audit.
+
 At 64 × 4 × 4 the moving regularized wave density error is 0.01003%.
 The Sod density error is 2.11995%, with the strongest pressure change
 0.125 initial cell widths ahead of the analytical shock. The control
@@ -149,7 +159,7 @@ survey statistics and galaxy formation require additional work.
 
 | Earliest target window | Deliverable | What would move the date |
 | --- | --- | --- |
-| February–March 2027, about 8–12 weeks | Small 32³–64³ coupled demonstration with at least two active time bins. Validate uniform expansion, one growing density mode and planar collapse against a synchronized comparison. | Clock or force errors, failure of the gas/particle energy ledger, or inconsistent comoving variables. |
+| February–March 2027, about 8–12 weeks | Target 64³ particles plus 64³ initial moving cells, with at least two active time bins. Validate uniform expansion, one growing density mode and planar collapse against a synchronized comparison. | Clock or force errors, failure of the gas/particle energy ledger, or inconsistent comoving variables. |
 | Spring 2027, about 3–6 months | 128³ engineering box on two nodes. Check migration, restart across rank layouts, growth history, power and halo statistics. | Per-rank geometry replication, communication, force resolution and a slow late-time bin hierarchy. |
 | June–December 2027, about 6–12 months | First validated 256³ box, contingent on measured two-node memory and throughput and matching reference runs. | Unresolved C1/C2 convergence, mesh event cost, a redesign of the gravity solver or a larger allocation. |
 | 512³ and above | No reliable two-node date yet. Re-estimate after the 128³ scaling measurement. | At today's memory per gas cell, 512³ alone needs several times the total memory of both nodes. |

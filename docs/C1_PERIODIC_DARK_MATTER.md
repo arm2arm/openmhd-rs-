@@ -38,6 +38,20 @@ have separate entry points and validation gates.
 
 [Frozen C1 foundation source](https://github.com/arm2arm/openmhd-rs-/tree/5dafe52c39136caa2e362016ea2b46c51964e300/crates/cosmology)
 
+## Planar collapse at 50 Mpc/h
+
+Use `--planar-pm` after the optional thread count to integrate a
+z-invariant density in the same expanding background. Supply one row per
+column with its integrated mass and zero z and z momentum. The total
+mass normalization stays unchanged. The solver uses only x and y FFTs
+and retains the original spectral gradient, CIC and shared step.
+The [six-case experiment](../benchmarks/cosmology/planar/README.md)
+checks 64² particle collapse, uniform expansion, linear growth and
+sensitivity to timesteps and resolution. It does not enter the matched
+3D verdicts below.
+
+[![Simulated particles and measured density](images/c1_planar_20261212/collapse.png)](images/c1_planar_20261212/collapse.mp4)
+
 ## Replay the matched GADGET-4 verdicts
 
 Run the command from the repository root.

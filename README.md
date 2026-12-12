@@ -33,6 +33,13 @@ or magnetic evolution. [Static figure, renderer and provenance](docs/MESH_MOTION
 
 ## Results at a glance
 
+**Planar gravitational collapse.** The collisionless 64² test follows a
+periodic 50 Mpc/h square from redshift 49 to 0. Six REANA runs check
+growth, conservation, time integration and resolution.
+[Movie](docs/images/c1_planar_20261212/collapse.mp4) ·
+[Snapshots and limitations](benchmarks/cosmology/planar/README.md) ·
+[64² and 128² comparison](docs/images/c1_planar_20261212/resolution.png).
+
 **Moving 3D MHD.** On a smooth periodic deformation, the evolved magnetic helix reached
 0.216% relative L1 field error at 32³ cells, down from 7.66% at 8³. The measured spatial
 order was 2.57. The panels show the vertical magnetic field on the outer cell layers at

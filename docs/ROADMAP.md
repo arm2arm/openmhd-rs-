@@ -494,6 +494,12 @@ The existing collisionless merger starts from two assembled galaxies in isolated
 
 ### C1 — Periodic dark-matter cosmology
 
+- [x] [Planar 50 Mpc/h demonstration](../benchmarks/cosmology/planar/README.md).
+  Six REANA workflows at 64² and 128² passed the registered controls
+  with collisionless matter and shared clocks. The measured long-wave
+  amplitude differs by 0.3155% from theory.
+  [Movie](images/c1_planar_20261212/collapse.mp4) · [Resolution check](images/c1_planar_20261212/resolution.png)
+
 The [periodic collisionless reference](C1_PERIODIC_DARK_MATTER.md) supplies
 the comoving particle-mesh and Gaussian-split gravity foundation, including
 block steps. The matched GADGET-4 power checks passed 0/12 bands at 32³ and
@@ -509,6 +515,18 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
 The first target for joint collapse is non-radiative gas plus dark
 matter. Star formation is a later C3 question. A regularized mesh
 or a gas-only collapse cannot test the shared gravitational potential.
+
+The first 3D coupled target is **64³ dark-matter particles and 64³
+initial moving gas cells**. Follow the flow with regularized Voronoi
+generators. Test conservative split and merge separately from compression
+by mesh motion. Open refinement headroom beyond the current 64³ geometry
+limit only with measured memory and topology checks. Transfer gas integrals
+by overlap, reconstruct A, specify cleaning-scalar transfer, and recheck
+curl, mean magnetic field, energy and independent divergence operators.
+For gravity, compute long-range modes with periodic PM and the complementary
+short-range force with a Barnes–Hut octree, including a quadrupole
+comparison. Check reciprocal impulses, potential derivatives and mixed
+clocks against exact short-range sums before coupling gas and dark matter.
 
 Proposed intermediate comparisons, with tolerances to be registered
 before running them, are as follows.

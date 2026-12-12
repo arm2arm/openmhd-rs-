@@ -49,3 +49,89 @@ distinction between possible 2D cosmologies.
 
 Run each case in a separate REANA workflow after the Rust preflight.
 Keep all outcomes, initial conditions, code revision and receipts.
+
+## Results on REANA
+
+The [six recorded runs](../../../tests/reference/c1_planar_collapse/877f9ecfa5/report.json)
+passed the registered demonstration checks. All shared one Rust release
+at `877f9ecfa5`, with the [driver](run_case.py) frozen in `dae8b8e57f`.
+The build used eight CPUs and 12 GiB. Each independent simulation requested
+one CPU and 2 GiB. The finest 64² solver run took 4.73 s including CSV output
+for 73 epochs and 820 synchronized steps. Workflow setup, initial conditions,
+compression and download are outside that timing.
+
+![Particle positions and unsmoothed CIC density across four epochs](../../../docs/images/c1_planar_20261212/collapse.png)
+
+[Movie of the 73 saved epochs](../../../docs/images/c1_planar_20261212/collapse.mp4).
+The initial and final frames are held. Spacing in physical time varies.
+The lower panels show density at the CIC nodes separated by 0.78125 Mpc/h.
+Each pixel represents the same density scale in all snapshots.
+
+| Redshift | Peak / mean | RMS density contrast | Reversed triangles out of 8192 |
+| ---: | ---: | ---: | ---: |
+| 49 | 1.24 | 0.061 | 0 |
+| 9 | 4.49 | 0.324 | 0 |
+| 3 | 35.43 | 1.225 | 207 |
+| 1 | 73.70 | 3.099 | 1790 |
+| 0 | 113.93 | 3.982 | 3290 |
+
+The first saved reversed triangles appear at z ≈ 4.86. Initial neighboring
+particles have passed each other in at least one direction. The initial
+particle lattice is only a diagnostic here. Its triangles carry no
+hydrodynamic forces. The uniform control stayed fixed. The growing-wave
+control reached 0.00996845 against 0.01 in linear theory, a relative
+difference of 0.3155%. Across the six cases the maximum relative mass
+residual was 2.23 × 10⁻¹⁶ or less. The mean canonical momentum divided by
+L H0 remained below 1.44 × 10⁻¹⁶. A separate unit test compared forces
+with explicit uniform stacks of 7, 8 and 32 three-dimensional layers,
+including unequal masses and a periodic seam.
+
+![Resolution comparison and independent linear control](../../../docs/images/c1_planar_20261212/resolution.png)
+
+The relative L2 change of complex final density modes 0 < |n| ≤ 8
+(wavelengths ≥ 6.25 Mpc/h) fell from **0.02656% to 0.00673%** when
+the log-step cap halved twice. Doubling particle and mesh resolution
+together changed these modes by **2.732%** with coherence 0.99970.
+The main knots and filaments persist. Stripes in low-density regions
+change substantially. The peak on the common measurement grid moves
+from 113.93 to 118.48 times the mean. These measurements do not establish
+convergence of small scales or halo abundances. The old 3D matched-box
+failures remain open.
+
+## Reproduction
+
+The registered initial modes, cosmology and epoch list are in
+[run_case.py](run_case.py). Build the pinned source with
+`cargo build --locked --release -p cosmology --example cosmology-box`.
+The [receipts](../../../tests/reference/c1_planar_collapse/877f9ecfa5/receipts.json.gz)
+give command arguments, configuration, IC and snapshot hashes, driver
+revision and binary identity per case. In each isolated working directory
+provide the corresponding receipt's `spec` as `case.json`, the pinned
+driver as `case.py` and the gzip-compressed release as `box.gz`.
+Run `python3 -B case.py` on REANA. For different compilers or builds,
+use a new binary digest and separate provenance. The native output
+`states.gz` stores four little-endian f64 values (x, y, q_x, q_y) per
+particle, in increasing ID order, then by epoch. The runner checks all
+implicit fields against the CSV before packing.
+
+[review.py](review.py) verifies the full staged REANA workflows and
+reduces their lossless streams using NumPy and SciPy. It calculates the
+independent growing solution with a hypergeometric function. To repeat
+the reduction from those workspace folders run
+`python3 benchmarks/cosmology/planar/review.py results/877f9ecfa5 OUT`.
+The committed [samples](../../../tests/reference/c1_planar_collapse/877f9ecfa5/samples.npz)
+include all fine positions, the initial and final specific momenta,
+each final density grid and the measured and predicted growing wave.
+Figures and movie can be rebuilt with NumPy, Matplotlib and ffmpeg from
+the repository root without access to the full workspace.
+
+```sh
+python3 benchmarks/cosmology/planar/plot.py \
+  tests/reference/c1_planar_collapse/877f9ecfa5 OUT --movie
+```
+
+The [REANA code checks](../../../tests/reference/c1_planar_collapse/877f9ecfa5/checks.json)
+passed formatting, strict workspace Clippy with all targets and features,
+seven focused release tests and 830 workspace tests. Ten mesh tests were
+marked ignored. The workspace run used test optimization level 1 with
+debug assertions and overflow checks enabled.
