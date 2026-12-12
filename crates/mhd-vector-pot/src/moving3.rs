@@ -173,6 +173,8 @@ pub enum FaceReconstruction3 {
     CartesianResolvedHlld,
     /// Add a bounded donor-cell HLL flux at shocks with a coherent guide field.
     CartesianGuideHlld,
+    /// Restore a local fifth-order face trace for resolved bulk transport.
+    CartesianSlipHlld,
     /// Average the wide quadratic and compact refitted gradients.
     BlendedCellAverages,
     /// Combine the wide face-pair mean with the compact conserved jump.
@@ -544,6 +546,7 @@ impl Epoch {
                 | FaceReconstruction3::CartesianColdHlld
                 | FaceReconstruction3::CartesianResolvedHlld
                 | FaceReconstruction3::CartesianGuideHlld
+                | FaceReconstruction3::CartesianSlipHlld
         )
         .then(|| {
             cartesian::Lines::build(
@@ -552,6 +555,7 @@ impl Epoch {
                     methods.face,
                     FaceReconstruction3::CartesianResolvedHlld
                         | FaceReconstruction3::CartesianGuideHlld
+                        | FaceReconstruction3::CartesianSlipHlld
                 ),
             )
         })
@@ -2768,6 +2772,7 @@ mod tests {
             FaceReconstruction3::CartesianColdHlld,
             FaceReconstruction3::CartesianResolvedHlld,
             FaceReconstruction3::CartesianGuideHlld,
+            FaceReconstruction3::CartesianSlipHlld,
         ]
         .map(|face| {
             PeriodicMhd3::from_conserved_integrals_with_methods(

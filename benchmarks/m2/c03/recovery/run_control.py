@@ -35,7 +35,9 @@ method = [spec["flag"]]
 cold = method == ["--cartesian-cold-hlld-v1"]
 resolved = method == ["--cartesian-resolved-hlld-v1"]
 guide = method == ["--cartesian-guide-hlld-v1"]
-comparison = ["--cartesian-resolved-hlld-v1" if guide else
+slip = method == ["--cartesian-slip-hlld-v1"]
+comparison = ["--cartesian-guide-hlld-v1" if slip else
+              "--cartesian-resolved-hlld-v1" if guide else
               "--cartesian-cold-hlld-v1" if resolved else
               "--cartesian-mass-frame-v1" if cold else "--cartesian-adaptive-hlld-v1"]
 calls = []
@@ -72,7 +74,10 @@ try:
     spec["initial_match"] = sha(initial) == spec["initial_sha256"]
     spec["baseline_match"] = sha(original) == spec["trace_sha256"]
     spec["same_solution"] = full.split(b" ", 1)[1] == control.split(b" ", 1)[1]
-    if guide:
+    if slip:
+        if spec["motion"] != "rigid-rest" and spec["targets"] == "-":
+            assert spec["same_solution"]
+    elif guide:
         assert spec["same_solution"] == (spec["fixture"] != "periodic-blast-v1")
     elif resolved:
         if spec["targets"] != "-":

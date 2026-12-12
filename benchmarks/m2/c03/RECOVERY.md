@@ -511,3 +511,27 @@ passed. Fixed took 111.24 and 113.89 s at 32 and 48 threads. Rigid rest
 took 115.65 and 113.50 s. Use 32 threads for additional independent
 Newton diagnostics. Keep the 8-thread registered cases on REANA.
 This placement check does not establish a general scaling result.
+
+### Bulk transport across the mesh
+
+On the 16³ common grid the resolved rigid vortex has 0.042564 resolved
+magnetic energy compared with CT128's 0.043530 and CT64's 0.041158.
+Its second shell carries 0.01317 compared with CT128's 0.01445. Test
+whether improving advection across the mesh reduces smoothing of the
+field and momentum without compromising the accepted stage budgets.
+
+Use `--cartesian-slip-hlld-v1` with the same guide-field and shock
+treatments. Define the relative speed as the absolute difference between
+the normal component of the initial mass-frame velocity and the shared
+normal mesh speed. Divide by the larger of the two cell bounds
+`sqrt((γ P + |B|²)/ρ)`. For the compact part of a trace, mix in the
+fifth-order finite-volume trace with weight bounded by twice that ratio
+and by `clip(2 − 4 J, 0, 1)` for every scaled jump J on the six-cell
+line. Use it only with six distinct owners. The one-sided coefficients
+are (2, −13, 47, 27, −3) / 60 with the opposite side reflected.
+Use identical blending on all conserved and field components. The
+original wider smooth trace takes priority. The change vanishes with
+the relative speed or at an unresolved jump. It uses no fixture,
+laboratory boost or target data. Its higher-order contribution concerns
+the face averages only. Time integration and the independent divergence
+review remain unchanged. Preserve both older releases as controls.

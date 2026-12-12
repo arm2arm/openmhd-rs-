@@ -125,6 +125,7 @@ impl CellAverageFaceFits {
                 | FaceReconstruction3::CartesianColdHlld
                 | FaceReconstruction3::CartesianResolvedHlld
                 | FaceReconstruction3::CartesianGuideHlld
+                | FaceReconstruction3::CartesianSlipHlld
                 | FaceReconstruction3::BlendedCellAverages
                 | FaceReconstruction3::WideCenterCompactJump
         )
@@ -931,18 +932,24 @@ impl StageGeometry<'_> {
                 FaceReconstruction3::CartesianColdHlld
                     | FaceReconstruction3::CartesianResolvedHlld
                     | FaceReconstruction3::CartesianGuideHlld
+                    | FaceReconstruction3::CartesianSlipHlld
             )
         });
-        let guide_squared = if self
-            .epoch
-            .face_fits
-            .as_ref()
-            .is_some_and(|fits| fits.reconstruction == FaceReconstruction3::CartesianGuideHlld)
-        {
+        let guide_squared = if self.epoch.face_fits.as_ref().is_some_and(|fits| {
+            matches!(
+                fits.reconstruction,
+                FaceReconstruction3::CartesianGuideHlld | FaceReconstruction3::CartesianSlipHlld
+            )
+        }) {
             dot(model.mean_field, model.mean_field)
         } else {
             0.
         };
+        let resolve_slip = self
+            .epoch
+            .face_fits
+            .as_ref()
+            .is_some_and(|fits| fits.reconstruction == FaceReconstruction3::CartesianSlipHlld);
         let solve_face = |j: usize| -> Result<_> {
             let f = &mesh.faces()[j];
             let l = f.left;
@@ -953,6 +960,18 @@ impl StageGeometry<'_> {
                 }
                 primitive(std::array::from_fn(|k| q[i][k] + dot(q_lim[i][k], d)))
             };
+            let wn = motion.face(g.face_ref(j)?)?.normal_speed;
+            let slip = if resolve_slip {
+                cartesian::slip_weight(
+                    dot(model.reference_velocity, f.normal),
+                    wn,
+                    gamma,
+                    q[l],
+                    q[r],
+                )
+            } else {
+                0.
+            };
             let ratio = ratios[l].min(ratios[r]);
             let (trace_weight, hlld_weight) = if self.epoch.lines.is_some() {
                 cartesian::shock_weights(ratio)
@@ -962,7 +981,7 @@ impl StageGeometry<'_> {
             let (left, right, fallback) = if let Some(traces) = &face_traces {
                 let pair = traces.pair([l, r], [dl, dr], g.faces()[j].covariance)?;
                 let [left, right] = match &self.epoch.lines {
-                    Some(lines) => lines.traces(j, &q, &averages, pair),
+                    Some(lines) => lines.traces(j, &q, &averages, pair, slip),
                     None => pair,
                 };
                 let recover = |[rho, x, y, z, energy, bx, by, bz]: [f64; 8]| {
@@ -1007,7 +1026,6 @@ impl StageGeometry<'_> {
                 Some(translation) => add(w, translation),
                 None => w,
             };
-            let wn = motion.face(g.face_ref(j)?)?.normal_speed;
             let face_velocity = axpy(w, wn - dot(w, f.normal), f.normal);
             let mut flux = riemann_with_pressure_blend(
                 model.eos,

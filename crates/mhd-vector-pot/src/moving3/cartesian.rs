@@ -86,29 +86,68 @@ impl Lines {
         gas: &[[f64; 8]],
         averages: &[[f64; 8]],
         compact: [[f64; 8]; 2],
+        slip: f64,
     ) -> [[f64; 8]; 2] {
         let Line { owners, width } = &self.0[face];
         if *width == 0 {
             return compact;
         }
         let line = &owners[8 - width / 2..8 + width / 2];
-        let (weights, denominator) = stencil(*width);
         let mut weight = 1.0_f64;
         for pair in line.windows(2) {
             weight = weight.min(smooth_weight(gas[pair[0]], gas[pair[1]]));
             if weight == 0. {
-                return compact;
+                break;
             }
         }
-        std::array::from_fn(|s| {
-            std::array::from_fn(|k| {
-                let high = face_average(weights, denominator, |i| {
-                    averages[line[if s == 0 { i } else { line.len() - 1 - i }]][k]
-                });
-                compact[s][k] + weight * (high - compact[s][k])
-            })
-        })
+        // The narrow union is used only when six distinct owners exist.
+        let compact = if weight < 1. && slip > 0. && *width >= 6 {
+            let local = &owners[5..11];
+            let weight = local.windows(2).fold(slip, |w, pair| {
+                w.min((2. - 4. * scaled_jump(gas[pair[0]], gas[pair[1]])).clamp(0., 1.))
+            });
+            blend_line(local, averages, compact, weight)
+        } else {
+            compact
+        };
+        blend_line(line, averages, compact, weight)
     }
+}
+
+fn blend_line(
+    line: &[usize],
+    averages: &[[f64; 8]],
+    base: [[f64; 8]; 2],
+    weight: f64,
+) -> [[f64; 8]; 2] {
+    if weight == 0. {
+        return base;
+    }
+    let (weights, denominator) = stencil(line.len());
+    std::array::from_fn(|s| {
+        std::array::from_fn(|k| {
+            let high = face_average(weights, denominator, |i| {
+                averages[line[if s == 0 { i } else { line.len() - 1 - i }]][k]
+            });
+            base[s][k] + weight * (high - base[s][k])
+        })
+    })
+}
+
+/// Relative normal advection speed in units of a fast wave speed bound.
+pub(super) fn slip_weight(
+    mean_normal: f64,
+    mesh_normal: f64,
+    gamma: f64,
+    left: [f64; 8],
+    right: [f64; 8],
+) -> f64 {
+    let fast_squared = |q: [f64; 8]| {
+        let b = [q[5], q[6], q[7]];
+        (gamma * q[4] + dot(b, b)) / q[0]
+    };
+    (2. * (mean_normal - mesh_normal).abs() / fast_squared(left).max(fast_squared(right)).sqrt())
+        .min(1.)
 }
 
 /// Differentiate the Lagrange interpolant of the primitive integral at
@@ -117,6 +156,7 @@ impl Lines {
 fn stencil(width: usize) -> (&'static [f64], f64) {
     match width {
         4 => (&[-1., 5., 2.], 6.),
+        6 => (&[2., -13., 47., 27., -3.], 60.),
         8 => (&[-3., 25., -101., 319., 214., -38., 4.], 420.),
         10 => (
             &[4., -41., 199., -641., 1879., 1375., -305., 55., -5.],
@@ -145,7 +185,7 @@ fn face_average(weights: &[f64], denominator: f64, q: impl Fn(usize) -> f64) -> 
 }
 
 /// Dimensionless, symmetric and invariant to a common velocity shift.
-fn smooth_weight(left: [f64; 8], right: [f64; 8]) -> f64 {
+fn scaled_jump(left: [f64; 8], right: [f64; 8]) -> f64 {
     let rho = left[0].min(right[0]);
     let pressure = left[4].min(right[4]);
     let mut jump = ((left[4] - right[4]) / pressure)
@@ -156,7 +196,11 @@ fn smooth_weight(left: [f64; 8], right: [f64; 8]) -> f64 {
             .max((left[k] - right[k]).abs() * (rho / pressure).sqrt())
             .max((left[k + 4] - right[k + 4]).abs() / pressure.sqrt());
     }
-    (2. - 32. * jump).clamp(0., 1.)
+    jump
+}
+
+fn smooth_weight(left: [f64; 8], right: [f64; 8]) -> f64 {
+    (2. - 32. * scaled_jump(left, right)).clamp(0., 1.)
 }
 
 /// Reduce extrapolation near a strong pressure discontinuity. A single
@@ -208,7 +252,7 @@ mod tests {
     use super::*;
     #[test]
     fn face_average_matches_every_resolved_polynomial() {
-        for width in [4, 8, 10, 16] {
+        for width in [4, 6, 8, 10, 16] {
             let (weights, denominator) = stencil(width);
             let half = (width / 2 - 1) as f64;
             let h = 2. / (width as f64);
@@ -258,6 +302,37 @@ mod tests {
         assert_eq!(cold_weight(cold, warm, 0.9375, 1.5), 0.3);
         cold[4] = 2.5;
         assert_eq!(cold_weight(cold, warm, 0., 1.5), 0.);
+    }
+    #[test]
+    fn slip_trace_is_orientation_symmetric_and_preserves_a_common_boost() {
+        let a = [1., 0., 0., 0., 2., 0., 0., 0.];
+        let b = [1., 0., 0., 0., 2., 0., 1., 0.];
+        assert_eq!(slip_weight(0.5, 0., 1.5, a, b), 0.5);
+        assert_eq!(slip_weight(2.5, 2., 1.5, a, b), 0.5);
+        assert_eq!(slip_weight(-0.5, 0., 1.5, b, a), 0.5);
+        assert_eq!(slip_weight(0.5, 0.5, 1.5, a, b), 0.);
+        let ids = std::array::from_fn(|i| i);
+        let lines = Lines(vec![
+            Line {
+                owners: ids,
+                width: 16,
+            },
+            Line {
+                owners: std::array::from_fn(|i| 15 - i),
+                width: 16,
+            },
+        ]);
+        let mut gas = [a; 16];
+        for (i, q) in gas.iter_mut().enumerate() {
+            q[1] = (i as f64) / 8.;
+        }
+        let base = [[0.; 8]; 2];
+        assert_eq!(lines.traces(0, &gas, &gas, base, 0.), base);
+        let [left, right] = lines.traces(0, &gas, &gas, base, 0.5);
+        assert_eq!(left[0], 0.5);
+        assert_eq!(lines.traces(1, &gas, &gas, base, 0.5), [right, left]);
+        gas[9][4] = 50.;
+        assert_eq!(lines.traces(0, &gas, &gas, base, 1.), base);
     }
     #[test]
     fn guide_diffusion_is_symmetric_bounded_and_vanishes_for_smooth_pressure() {
