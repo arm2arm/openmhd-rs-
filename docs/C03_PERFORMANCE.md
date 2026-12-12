@@ -79,3 +79,42 @@ REANA rows on the same release.
    numerical method through the entire matrix. Individual timesteps,
    distributed coupled 3D evolution and gravity retain their own
    validation requirements in the [roadmap](ROADMAP.md).
+
+## First optimization on REANA
+
+The [eight-thread comparison](../tests/reference/m2_c03_recovery/a59ac1cff9/paired.json)
+runs the same centered 64³ inputs using the timing build at `444130898a`
+and a build with an exact common-velocity check at `a59ac1cff9`. Each
+case gets its own worker. Run the two executables in A, B, B, A order
+on that worker. For each of the four invocations measure 16 accepted
+steps and exclude the first from the mean. Every run reproduced all
+32 native stages byte for byte against the existing REANA reference.
+The repeated checkpoints were identical within each build. The restart
+header includes executable identity, so separate builds have their own
+checkpoint hashes. [Worker](../benchmarks/m2/c03/recovery/compare_speed.py)
+and [receipt reader](../benchmarks/m2/c03/recovery/speed_summary.py).
+
+| Case | Original seconds per step | Optimized seconds per step | Reduction |
+| --- | ---: | ---: | ---: |
+| Fixed blast | 3.371 | 3.171 | 5.9% |
+| Rigid blast | 2.630 | 1.986 | 24.5% |
+| Fixed vortex | 1.887 | 1.822 | 3.4% |
+| Rigid vortex | 3.170 | 3.021 | 4.7% |
+
+The rigid blast's baseline repeats varied from 3.165 to 2.094 seconds.
+Do not budget a 24.5% improvement. The two vortex pairs both showed
+smaller gains, with both optimized runs faster than either baseline
+run on the respective worker. These are short measurements only.
+
+For the rigid vortex, the two calls that reconstruct the spatial rates
+took 2.287 of 3.170 seconds before the change. With six incident faces
+and three unique faces per cell, the original code issued 18 generator
+velocity map lookups per cell per stage. Two stages at 64³ used
+9,437,184 lookups per step. The new path checks the full ordered owner
+list and bitwise-equal finite velocities once per stage. A uniform
+generator velocity gives the same face mean everywhere and an infinite
+relative-speed step bound. Other cases still take the original route.
+The measured time for the two rate evaluations fell to 2.150 seconds.
+The [optimized workspace checks](../tests/reference/m2_c03_recovery/a59ac1cff9/builds.json)
+passed formatting, strict Clippy and 826 tests with the opt-level 1 test
+profile. The ten large ignored cases are excluded from that count.

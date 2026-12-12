@@ -1,0 +1,178 @@
+{
+  "compatible": {
+    "workflow": "70d800f7-ddfc-4d6d-915e-6bf6fd5c0ab8",
+    "source": "a59ac1cff99ba36ad98724e634b6077cc26e9074",
+    "summary": null,
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "status": 0,
+        "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "status": 0,
+        "sha": "cc0989eea3b1566a8970389dbedde0237dd29fc083b91e3ee315c99e53e1e360"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "mhd-vector-pot",
+          "--features",
+          "moving-mesh/large-geometry-budget",
+          "--example",
+          "m2c-alfven",
+          "--example",
+          "m2c-c03-initial"
+        ],
+        "status": 0,
+        "sha": "72a85acf5a6b403ccb72f7ef8cecc7dae5e3967b5c267fb9bf63d6e6d1ac0762"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "mhd-vector-pot",
+          "--features",
+          "moving-mesh/large-geometry-budget",
+          "--lib",
+          "moving3::tests::quadratic_cell_average_faces_change_the_shared_flux_and_restart_exactly",
+          "--",
+          "--exact"
+        ],
+        "status": 0,
+        "sha": "1c67f8d61fc4643f48136eb004670bbe1eea7fd464e253715b1bfb313649aa2e"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "mhd-vector-pot",
+          "--features",
+          "moving-mesh/large-geometry-budget",
+          "--lib",
+          "moving3::cartesian::tests"
+        ],
+        "status": 0,
+        "sha": "59693fd15b20befeef3130f8d91a3424fefc418b45df13aa266bc1e9162b8687"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "mhd-vector-pot",
+          "--features",
+          "moving-mesh/large-geometry-budget",
+          "--example",
+          "m2c-c03-initial",
+          "mass_frame_matches_independent_box_integrals_in_each_chart"
+        ],
+        "status": 0,
+        "sha": "654859ed0dd4b5f29cb49d36ab878a96075e1164781bf3dd60073e1c6bbdb734"
+      },
+      {
+        "cmd": [
+          "objdump",
+          "-T",
+          "/var/reana/users/d94d6259-190f-4665-bb05-96e420944ff2/workflows/70d800f7-ddfc-4d6d-915e-6bf6fd5c0ab8/outputs/wave"
+        ],
+        "status": 0,
+        "sha": "9250f8860509b1ef37facd197f43872505e82d1c2de19d429055dc8ffdc7299e"
+      },
+      {
+        "cmd": [
+          "objdump",
+          "-T",
+          "/var/reana/users/d94d6259-190f-4665-bb05-96e420944ff2/workflows/70d800f7-ddfc-4d6d-915e-6bf6fd5c0ab8/outputs/vortex"
+        ],
+        "status": 0,
+        "sha": "6e0702a70822ef0d9ef266db0ad89f2e9f2f4fa57f30cb1bc1447b48b7e531eb"
+      }
+    ],
+    "test_env": null,
+    "inputs": "dab283c9441dff76d1798747d28ad650ac04007b4334f0111c893c9e8b8884ca",
+    "result": "138d6c2c9fa7d14fad1b8f4666eef3a1008575bc3f36a8b210807a5feaf643a6",
+    "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7"
+  },
+  "suite-opt1": {
+    "workflow": "dc437a13-9768-4ea6-931b-cd92aa83daa5",
+    "source": "a59ac1cff99ba36ad98724e634b6077cc26e9074",
+    "summary": {
+      "passed": 826,
+      "failed": 0,
+      "ignored": 10
+    },
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "status": 0,
+        "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "status": 0,
+        "sha": "eaa01a83a9d3a87dd303730aa9eda6b7fa52fa4bcfcc3c8cb8d1d6c2f98b8ea4"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--workspace",
+          "--locked",
+          "--no-fail-fast"
+        ],
+        "status": 0,
+        "sha": "7c7c6e4aae2f5ea46ed9d3c498b372e68312518ef7f1873a99ffdd4e94c39266"
+      }
+    ],
+    "test_env": {
+      "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+      "CARGO_PROFILE_TEST_OVERFLOW_CHECKS": "true",
+      "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS": "true"
+    },
+    "inputs": "67448ec866ce963567a79452a3c07de61a1468c6311a48207a735c4b5f213f9b",
+    "result": "00c68b8191399f376b47baa72ded300b5eb41c4f4eae7c280a59ca08d920c902",
+    "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "schema": "openmhd-c03-worker-comparison-v1",
+  "builds": {
+    "before": {
+      "parent": "cdcf1ab1-22aa-45db-a204-ac5774df2c4d",
+      "source": "444130898a5a3610c8d478950597a8ec2cb5ec76",
+      "binary_sha256": "1fd18f219f1544e81bdc11152aeabd93a853a0e629f432fe5f8a2e2be254fee3"
+    },
+    "after": {
+      "parent": "70d800f7-ddfc-4d6d-915e-6bf6fd5c0ab8",
+      "source": "a59ac1cff99ba36ad98724e634b6077cc26e9074",
+      "binary_sha256": "aa856ff2d712aa7470d06e4b9e4d5fdca228a00b28e60e7cb0fb5e9cae9e468b"
+    }
+  },
+  "cases": {
+    "blast-n64-fixed": {
+      "workflow": "08dfa02a-1145-44d1-95de-94eec0b72065",
+      "receipt": "c12e63ea5e706fb07d5b1367d95ed8a58e762c8703678b0a984e89338c87eeb8",
+      "stage_prefix": "aad8661270b335dc509d40b07fbbae3cecb9b40601582b8b86cf23115d90ee73",
+      "seconds_per_step": {
+        "before": {
+          "total": 3.3714803746,
+          "rates": 2.491858258766667,
+          "repeats": [
+            3.3313076974,
+            3.4116530518
+          ],
+          "checkpoint": "21af4366d1d3d575cfea8a75d024db59e027850f749f5dee5e97cd97eefcbf4d"
+        },
+        "after": {
+          "total": 3.171270113433333,
+          "rates": 2.2838265255666665,
+          "repeats": [
+            3.1936456683333336,
+            3.148894558533333
+          ],
+          "checkpoint": "10b4c4d3c2f4567a8dd6487dead087af068ac6990f064beb375c9c84439474ca"
+        }
+      },
+      "speedup": 1.0631325159968514
+    },
+    "blast-n64-rigid": {
+      "workflow": "12ccb9fe-6d84-428a-b2cd-67f1603e9324",
+      "receipt": "a87788714b43293bcf825fe7ff2eb2357206fb5092ece0613c2e26fa97a1e2d8",
+      "stage_prefix": "f591f0ec0d14f78add7d8b798f3dfc194da510ead894cc790905ad8927b2c069",
+      "seconds_per_step": {
+        "before": {
+          "total": 2.6298689866333333,
+          "rates": 1.7863388599666667,
+          "repeats": [
+            3.16539897,
+            2.0943390032666667
+          ],
+          "checkpoint": "83799d125f17f087d09ae5ca7421da75cc1227c8a4bf46fa87da84980a4cbae6"
+        },
+        "after": {
+          "total": 1.9864623042666667,
+          "rates": 1.2736356050333333,
+          "repeats": [
+            1.9719494332,
+            2.000975175333333
+          ],
+          "checkpoint": "0a72d0c33729ea1a875701282582bc1585d6bb052f42ea2face8d97f7c28e9da"
+        }
+      },
+      "speedup": 1.3238957421868573
+    },
+    "vortex-n64-fixed": {
+      "workflow": "aef6781b-e79d-4a3a-af68-6125a57bb3f1",
+      "receipt": "7efde093e2a1b9ff05cd65f109f7996b7559afdb888a3db78addb1457f16061b",
+      "stage_prefix": "6501a7921b0ba7981b30077b34e326673bc86e636ce08f28ac778bbce416593d",
+      "seconds_per_step": {
+        "before": {
+          "total": 1.8866295151333334,
+          "rates": 1.1917476434,
+          "repeats": [
+            1.8910897888666665,
+            1.8821692414000002
+          ],
+          "checkpoint": "6ca133bbd6d4c053985d9fa5cb2630d46e96a868304fcf09dae5804f2e485818"
+        },
+        "after": {
+          "total": 1.8217916819666666,
+          "rates": 1.1233524945,
+          "repeats": [
+            1.8373108736666668,
+            1.8062724902666667
+          ],
+          "checkpoint": "c7e3ac99edefc3323fdbc3e6463b689e68a5fb988368eeae18062d8819a6cbc8"
+        }
+      },
+      "speedup": 1.0355901466718043
+    },
+    "vortex-n64-rigid": {
+      "workflow": "8d6ead8a-ac02-4fb1-a0de-2dafb812645e",
+      "receipt": "92daf8cc88b9991a55fa7b37ef9a3f2aa7c86a1bdf77e4eb49a195fd13337b3f",
+      "stage_prefix": "218450d3be4befabb326e0dc82a3ecfc2db3b9cc3a52eb5ab526d363d115f076",
+      "seconds_per_step": {
+        "before": {
+          "total": 3.1698437460999997,
+          "rates": 2.286533520266667,
+          "repeats": [
+            3.1517249372666667,
+            3.1879625549333332
+          ],
+          "checkpoint": "8edfeed772c5728c86a2ecc0f241c9dd0966d2a4a7bc0a29e24ba6fa4557f86e"
+        },
+        "after": {
+          "total": 3.0206999851,
+          "rates": 2.1496416289666667,
+          "repeats": [
+            3.0334608629333335,
+            3.007939107266667
+          ],
+          "checkpoint": "5d0fd9c0b4700c19be702f019d4ef87766897d108138b5640138f37d3642176b"
+        }
+      },
+      "speedup": 1.0493739072849575
+    }
+  }
+}
