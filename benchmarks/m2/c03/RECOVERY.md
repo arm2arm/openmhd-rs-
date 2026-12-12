@@ -862,3 +862,42 @@ and vortex used Drift (1,026 and 6,144 stages). The
 reproduced the previous physical diagnostics, conservative remap,
 all twelve errors and magnetic spectrum exactly. These runs precede
 the registered matrix and supply no 64³ verdict.
+
+### Guide decision and the next comparisons
+
+The [Guide decision](../../../tests/reference/m2_c03_recovery/f9395b2ddf/outcome.json)
+reconciles all 28 rows, four ladders and eight boosts with their
+independent reviews. Five of the six cases passed. The rigid vortex
+reached time 1 with minimum pressure 0.00446719 and normalized
+limited-face divergence RMS 0.022647. The x momentum, total energy,
+x magnetic field and magnetic spectrum errors exceeded their limits
+by 7.43%, 1.47%, 1.59% and 2.99%. The mean field is zero on this
+fixture. The full Resolved and Guide rigid vortex traces, after the
+first schema token, have the same SHA-256
+`5cb2d256dc8e26db124ffed4c06bc7f1cf090d1bdadc82a1169dbe85cc741513`.
+These runs agree through every one of the 12,290 stages and the final
+snapshot. The pressure failure is resolved on this build. The C03
+decision remains failed.
+
+The [Centered rigid blast](../../../tests/reference/m2_c03_recovery/cb0f4e90f5/blast-n64-rigid.json.gz)
+passed its independent endpoint review with spectrum error 0.007400,
+limited-face divergence RMS 3.854e−5 and minimum pressure 0.752129.
+
+The [Drift staging review](../../../tests/reference/m2_c03_recovery/bdeda42e1f/diagnostics.json.gz)
+passed all 24 fresh cases, four refinement comparisons and eight boosts.
+The sphere order lower bounds were 2.875897 and 2.943206 and both tube
+ladders decreased strictly. The minimum pressure was 0.00532537 and
+the minimum CFL to step ratio was 1.38387. Maximum budget, mean field,
+geometric conservation, projection and normalized boost differences
+were 6.262e−14, 2.045e−14, 2.761e−13, 9.999e−12 and 2.014e−12.
+All 24 initial conditions and full stage streams after the first
+schema token agreed with Guide. The registered staging matrix contains
+no rigid shock endpoints.
+
+The [progress plot](../../../docs/images/c03_recovery_20261212/progress.png)
+reads the original verdicts and each release's own archived reviews.
+To refresh it after adding a new endpoint, run
+`python3 benchmarks/m2/c03/recovery/plot_progress.py docs/images/c03_recovery_20261212/progress.png`.
+The two lower charts use different denominators. The left shows how
+far the Guide run missed the registered 64³ limits. The right compares
+the 32³ errors against Guide at the same resolution.

@@ -8,10 +8,12 @@ See the [paper-to-code review and implementation order](SOLVER_REVIEW.md).
 [Validation plots of the 64³ blast and vortex](../benchmarks/m2/c03/RECOVERY.md#rigid-blast-and-vortex-midplanes) · [Measured turnaround and solver performance](C03_PERFORMANCE.md)
 
 **Active work is M2 / C03. Five of the six previously failed cases now
-pass on the same opt-in guide-field release (`f9395b2ddf`).** The remaining
-case is the rigid-rest 64³ vortex. The original 9 December decision stands.
+pass on the same opt-in guide-field release (`f9395b2ddf`).** The rigid-rest
+64³ vortex finished with positive pressure but missed four accuracy limits. The original 9 December decision stands.
 This count covers six specific cases on regular periodic grids. It is not
 a percentage of the project or a qualification for deforming meshes.
+
+![C03 progress on each build, Guide accuracy misses and smaller rigid diagnostics](images/c03_recovery_20261212/progress.png)
 
 | C03 case | Current result | Evidence |
 | --- | --- | --- |
@@ -20,17 +22,19 @@ a percentage of the project or a qualification for deforming meshes.
 | Blast, fixed | Pass, all 12 fields, inversion, spectrum and divergence | [Endpoint](../tests/reference/m2_c03_recovery/f9395b2ddf/blast-n64-fixed.json.gz) |
 | Blast, rigid rest | Pass, all 12 fields, inversion, spectrum and divergence | [Endpoint](../tests/reference/m2_c03_recovery/f9395b2ddf/blast-n64-rigid.json.gz) |
 | Vortex, fixed | Pass, 12 fields, spectrum 0.001423 ≤ 0.003334, divergence RMS 0.02568 | [Endpoint](../tests/reference/m2_c03_recovery/f9395b2ddf/vortex-n64-fixed.json.gz) |
-| Vortex, rigid rest | Open, guide run past the old pressure failure. The earlier resolved method reached time 1 but missed x momentum, total energy, B x and the spectrum. | [Measured misses](../benchmarks/m2/c03/RECOVERY.md#rigid-vortex-residual) |
+| Vortex, rigid rest | Fail at time 1. Errors exceed the limits by 7.43% in x momentum, 1.47% in total energy, 1.59% in B x and 2.99% in the magnetic spectrum. | [Guide endpoint](../tests/reference/m2_c03_recovery/f9395b2ddf/vortex-n64-rigid.json.gz) |
 
+The [Guide review](../tests/reference/m2_c03_recovery/f9395b2ddf/outcome.json)
+reconciles all 28 cases with the independent endpoint checks.
 The [resolved profile](../tests/reference/m2_c03_recovery/ae975aa17c/outcome.json)
 completed the matrix with three of six cases recovered. Both the
 [slip](../tests/reference/m2_c03_recovery/fbe4515eb7/diagnostics.json.gz)
 and [centered](../tests/reference/m2_c03_recovery/cb0f4e90f5/diagnostics.json.gz)
-profiles passed the 24 staging cases. Slip also passed both 64³
-blasts and Centered passed the fixed blast. The remaining 64³ tests
-are underway. [Drift](../benchmarks/m2/c03/RECOVERY.md#drift-selection-on-12-december)
-passed its short controls and repeated 32³ comparison. The new build
-must pass a fresh staging matrix before its 64³ endpoints.
+profiles passed the 24 staging cases and both 64³ blasts. Their 64³
+vortex tests are underway. [Drift](../benchmarks/m2/c03/RECOVERY.md#drift-selection-on-12-december)
+passed its short controls, repeated 32³ comparison and
+[all 24 staging cases](../tests/reference/m2_c03_recovery/bdeda42e1f/diagnostics.json.gz).
+Its 64³ endpoints remain pending.
 [Newton comparisons](../benchmarks/m2/c03/RECOVERY.md#separating-clock-error-from-face-dissipation)
 measure the effect of spatial reconstruction and halving the timestep.
 Each profile must independently pass the 28-row matrix, including all

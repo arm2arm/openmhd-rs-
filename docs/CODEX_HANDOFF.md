@@ -13,9 +13,14 @@ passed, including all boost comparisons and both sphere orders. Its 64³
 blasts passed the magnetic comparisons and missed five gas fields each.
 The [guide-field release](../benchmarks/m2/c03/recovery/selection-guide.json)
 at `f9395b2ddf` passed the 24 staging rows, both 64³ blasts and the fixed
-64³ vortex. The rigid vortex is outstanding. The slip release `fbe4515eb7`
-and centered release `cb0f4e90f5` each passed all 24 staging cases and
-began their four full-resolution runs on REANA. Follow the
+64³ vortex. The [rigid vortex](../tests/reference/m2_c03_recovery/f9395b2ddf/vortex-n64-rigid.json.gz)
+reached the endpoint and failed the same three field limits and
+spectrum as Resolved. The slip release `fbe4515eb7` and centered
+release `cb0f4e90f5` each passed all 24 staging cases and both blasts.
+Drift `bdeda42e1f` passed the 32³ comparisons and the registered
+24-case staging review. The optimized build and thresholds are pinned
+in [selection five](../benchmarks/m2/c03/recovery/selection-drift.json).
+Follow the
 [current six-case table and implementation sequence](ROADMAP.md#current-progress-12-december-2026). The earlier mass-frame
 tube pair failed already at 16³ and has a [stop record](../tests/reference/m2_c03_recovery/bfb699b518/tube-stop.json).
 These experiments leave the December 9 decision and solver defaults unchanged.
