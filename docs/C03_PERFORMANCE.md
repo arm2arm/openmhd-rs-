@@ -118,3 +118,26 @@ The measured time for the two rate evaluations fell to 2.150 seconds.
 The [optimized workspace checks](../tests/reference/m2_c03_recovery/a59ac1cff9/builds.json)
 passed formatting, strict Clippy and 826 tests with the opt-level 1 test
 profile. The ten large ignored cases are excluded from that count.
+
+## Thread-count comparison
+
+[Three independent 32-step REANA workflows](../tests/reference/m2_c03_recovery/step-summary.json)
+ran the centered rigid vortex on the same timed executable. Each worker
+first ran the untimed path. All six native outputs matched the same
+reference after accounting for the thread-count token. All six restart
+hashes matched within this executable. The means and phase shares below
+use steps 2 through 32.
+
+| Threads | Seconds per step | Rate evaluations | Screened corrections | Remaining Heun work | Geometry | Driver and cleanup |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4 | 11.473 | 69.1% | 7.6% | 22.5% | 0.4% | 0.4% |
+| 8 | 9.228 | 65.2% | 13.1% | 20.2% | 0.7% | 0.8% |
+| 16 | 9.580 | 62.2% | 17.0% | 19.3% | 0.7% | 0.7% |
+
+Keep eight threads for the registered cases. The 16-thread sample was
+slightly slower and used twice the requested cores. Different workers
+had different throughput. The same 8-thread input averaged 3.170 s in
+the paired experiment above. A single cross-worker comparison cannot
+identify a best thread count. Hold placement fixed when measuring a
+code change. For these stationary charts the mesh is reused and its
+preparation took less than 1%. Start with the spatial rate evaluations.

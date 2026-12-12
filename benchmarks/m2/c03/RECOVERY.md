@@ -765,3 +765,31 @@ donor contribution still uses w. Scatter one shared rate with opposite
 signs. Compare uniform states, normal reversal, boosts, energy, sign
 and CFL before measuring any change on the vortex. No timestep,
 mesh velocity, freeze or reference data changes.
+
+### Rigid 32³ screen before promotion
+
+For `c91fe98cb9` REANA completed the [build and 825 workspace tests](../../../tests/reference/m2_c03_recovery/c91fe98cb9/builds.json),
+[ten release motion cases and the debug restart](../../../tests/reference/m2_c03_recovery/c91fe98cb9/mesh-tests.json),
+[wave and chart controls](../../../tests/reference/m2_c03_recovery/c91fe98cb9/prerequisites.json),
+[exact two-segment restarts](../../../tests/reference/m2_c03_recovery/c91fe98cb9/restarts.json)
+and [four-step probes](../../../tests/reference/m2_c03_recovery/c91fe98cb9/probes.json).
+Two additional eight-thread REANA workers then ran the rigid blast
+and vortex concurrently at 32³. Their [readback](../../../tests/reference/m2_c03_recovery/c91fe98cb9/rigid32.json)
+uses the [same initial and stage checks and conservative remap](recovery/rigid_diagnostics.py).
+They have no registered accuracy verdict.
+
+| Rigid vortex | x momentum | Energy | B x | Spectrum | Limited-face RMS |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Guide | 0.030933 | 0.035971 | 0.065884 | 0.010018 | 0.031481 |
+| Centered | 0.029926 | 0.035304 | 0.064413 | 0.009834 | 0.038524 |
+| Drift | 0.029280 | 0.034464 | 0.061584 | 0.009562 | 0.034695 |
+
+The drift control reduced all twelve field differences and the
+spectrum difference relative to each previous rigid 32³ control.
+Relative to guide, x momentum improved by 5.35%, total energy by
+4.19%, B x by 6.53% and the spectrum by 4.55%. Limited-face RMS
+increased from guide. The minimum pressure was 0.005161 and the
+maximum gas budget residual 2.69e−14. On the blast the minimum
+pressure was 0.76832, spectrum error 0.01826 and limited-face RMS
+0.00011144. These data justify testing the candidate at 64³ after
+the required staging. They cannot establish a full-resolution result.
