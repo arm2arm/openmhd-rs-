@@ -424,6 +424,15 @@ impl Mesh {
         Self::build_impl(generators, lengths, true, true, None)
     }
 
+    /// Rank-owned version of `build_spatial`, with the same per-cell clipping order.
+    pub fn build_spatial_on(
+        generators: Vec<Vec2>,
+        lengths: Vec2,
+        layout: &dyn parallel::layout::Exchange,
+    ) -> Result<Self, String> {
+        Self::build_impl(generators, lengths, true, true, Some(layout))
+    }
+
     /// Original exhaustive clipping order, retained for numerical equivalence checks.
     pub fn build_all_pairs(generators: Vec<Vec2>, lengths: Vec2) -> Result<Self, String> {
         Self::build_impl(generators, lengths, false, false, None)

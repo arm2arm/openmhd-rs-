@@ -89,6 +89,7 @@ fn insert(
     gas: &[Gas],
     parents: &[usize],
     epoch: usize,
+    ranks: Ranks<'_>,
 ) -> Result<(Mesh, Vec<Gas>, f64)> {
     let n = gas.len();
     let mut sites = mesh.generators.clone();
@@ -108,7 +109,7 @@ fn insert(
             born: epoch,
         });
     }
-    let next = Mesh::build_spatial(sites, [L; 2])?;
+    let next = geometry(sites, ranks)?;
     let transfers =
         mhd_parallel::try_map(parents.len(), |i| transfers(mesh, &next, n + i, parents[i]))?;
     let mut areas: Vec<_> = mesh.cells.iter().map(|c| c.volume).collect();
@@ -142,6 +143,7 @@ pub(super) fn adapt(
     epoch: usize,
     initial: usize,
     reference: f64,
+    ranks: Ranks<'_>,
 ) -> Result<f64> {
     let gas = primitives(&state.mesh, &state.gas)?;
     let score = |i: usize| gas[i].density * state.gas[i].u[0];
@@ -171,7 +173,7 @@ pub(super) fn adapt(
     if parents.is_empty() {
         return Ok(0.);
     }
-    let (mesh, gas, error) = insert(&state.mesh, &state.gas, &parents, epoch)?;
+    let (mesh, gas, error) = insert(&state.mesh, &state.gas, &parents, epoch, ranks)?;
     state.mesh = mesh;
     state.gas = gas;
     Ok(error)
@@ -193,7 +195,7 @@ mod tests {
                 born: 0,
             })
             .collect();
-        let (next, cells, error) = insert(&mesh, &gas, &[0, 6, 78, 143], 4).unwrap();
+        let (next, cells, error) = insert(&mesh, &gas, &[0, 6, 78, 143], 4, None).unwrap();
         assert_eq!(next.cells.len(), 148);
         assert!(error < 1e-10);
         assert_eq!(cells[147].parent, 143);

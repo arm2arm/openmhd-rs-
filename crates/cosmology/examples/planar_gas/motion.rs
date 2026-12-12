@@ -1,7 +1,10 @@
 //! Hydro-only ALE drift in supercomoving time. One shared flux per old face.
 use super::*;
 use mhd_core::{FaceCompletion, RiemannSolver, riemann_with_solver};
-use moving_mesh::dot;
+use moving_mesh::{
+    dot,
+    rank::{Entities, MeshRanks, scheduled_rows},
+};
 
 pub(super) fn relative(p: Vec2, q: Vec2) -> Vec2 {
     std::array::from_fn(|k| {
@@ -23,14 +26,20 @@ pub(super) fn rms(mesh: &Mesh) -> f64 {
     (squared / mesh.cells.len() as f64).sqrt()
 }
 
-fn predict(mesh: &Mesh, gas: &[Primitive], dt: f64, lloyd: bool) -> Result<(Mesh, f64)> {
+fn predict(
+    mesh: &Mesh,
+    gas: &[Primitive],
+    dt: f64,
+    lloyd: bool,
+    ranks: Ranks<'_>,
+) -> Result<(Mesh, f64)> {
     let advected = mesh
         .generators
         .iter()
         .zip(gas)
         .map(|(p, q)| std::array::from_fn(|k| p[k] + dt * q.velocity[k]))
         .collect();
-    let trial = Mesh::build_spatial(advected, [L; 2])?;
+    let trial = geometry(advected, ranks)?;
     let before = rms(&trial);
     if !lloyd {
         return Ok((trial, before));
@@ -49,7 +58,7 @@ fn predict(mesh: &Mesh, gas: &[Primitive], dt: f64, lloyd: bool) -> Result<(Mesh
             std::array::from_fn(|k| p[k] + factor * d[k])
         })
         .collect();
-    Ok((Mesh::build_spatial(sites, [L; 2])?, before))
+    Ok((geometry(sites, ranks)?, before))
 }
 
 struct Sweep {
@@ -168,18 +177,27 @@ pub(super) struct Drift {
     pub gcl: f64,
 }
 
-pub(super) fn advance(mesh: &Mesh, cells: &[Gas], dt: f64, lloyd: bool) -> Result<Drift> {
+pub(super) fn advance(
+    mesh: &Mesh,
+    cells: &[Gas],
+    dt: f64,
+    lloyd: bool,
+    ranks: Ranks<'_>,
+) -> Result<Drift> {
     let gas = primitives(mesh, cells)?;
-    let (next, free_rms) = predict(mesh, &gas, dt, lloyd)?;
+    let (next, free_rms) = predict(mesh, &gas, dt, lloyd, ranks)?;
     let relaxed_rms = rms(&next);
     let (areas, gcl) = sweeps(mesh, &next)?;
     let mut updated = cells.to_vec();
     let mut speeds = vec![0.0; cells.len()];
-    let fluxes = mhd_parallel::try_map(mesh.faces.len(), |k| {
+    let plan = ranks
+        .map(|layout| MeshRanks::new(mesh, layout))
+        .transpose()?;
+    let fluxes = scheduled_rows(mesh.faces.len(), plan.as_ref(), Entities::Faces, |k| {
         let face = &mesh.faces[k];
         let normal = [face.normal[0], face.normal[1], 0.];
         let speed = areas[k].area / (dt * face.area);
-        riemann_with_solver(
+        let flux = riemann_with_solver(
             eos(),
             gas[face.left],
             gas[face.right],
@@ -187,16 +205,19 @@ pub(super) fn advance(mesh: &Mesh, cells: &[Gas], dt: f64, lloyd: bool) -> Resul
             normal.map(|x| x * speed),
             FaceCompletion::Intermediate,
             RiemannSolver::Hll,
-        )
+        )?;
+        let [m, x, y, z, e] = flux.fluid;
+        Ok([m, x, y, z, e, flux.max_speed])
     })?;
     for (face, flux) in mesh.faces.iter().zip(fluxes) {
         let (i, j) = (face.left, face.right);
-        for (k, f) in flux.fluid.into_iter().enumerate() {
+        let flux = flux?;
+        for (k, &f) in flux[..5].iter().enumerate() {
             let amount = f * (dt * face.area * L);
             updated[i].u[k] -= amount;
             updated[j].u[k] += amount;
         }
-        let rate = dt * face.area * flux.max_speed;
+        let rate = dt * face.area * flux[5];
         speeds[i] += rate;
         speeds[j] += rate;
     }

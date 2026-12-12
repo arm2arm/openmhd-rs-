@@ -1979,3 +1979,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **20:56:01 · Codex (user, in this session, approximate UTC)**
 
 > add gas particles and in plots show gas refined grids with moving mesh voronoi lloyd regularised meshes
+
+**21:08:37 · Codex (user, in this session, approximate UTC)**
+
+> run tests on nnewl2 cluster in mpi parallel  we have 96 cores free
