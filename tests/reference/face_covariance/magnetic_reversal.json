@@ -1,0 +1,239 @@
+{
+  "suite-opt1": {
+    "source": "90a45ad6d243e637609b0d02da24d29adafc2002",
+    "workflow": "omh-ph-90a45ad6-suite-opt1.1",
+    "uuid": "8c1366ed-a5ed-473d-98d4-36156519458f",
+    "status": "failed",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "status": 0,
+        "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "status": 0,
+        "sha": "ecc3bf6680a6984001b1d926fe0ff3993f6232b770612f877fc55c8664b751b4"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--workspace",
+          "--locked"
+        ],
+        "status": 101,
+        "sha": "2d745a4c7cf2fde27b678b09519657bf9105aef3b2fdd56e0eebf4ed0252c1b8"
+      }
+    ],
+    "result": [
+      "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+      "test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s",
+      "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+      "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "stopped_at": "test rotations_and_magnetic_reversal_preserve_flux_symmetry ... FAILED"
+  },
+  "trace-reversal": {
+    "source": "90a45ad6d243e637609b0d02da24d29adafc2002",
+    "workflow": "omh-ph-90a45ad6-trace-reversal.1",
+    "uuid": "c9c5279b-bdce-45ee-ae04-000e2ee6d25b",
+    "status": "failed",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "-p",
+          "mhd-core",
+          "--test",
+          "probe",
+          "rotations_and_magnetic_reversal_preserve_flux_symmetry",
+          "--",
+          "--exact",
+          "--nocapture"
+        ],
+        "status": 101,
+        "sha": "c990054114dcefcd0b97e49d8cad1e833a3de38e2eaaf6d56bab9a56a2b1ea61"
+      }
+    ],
+    "result": [
+      "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s"
+    ],
+    "probe_sha256": "eedc3d7a2b0130645b0ebe2462f7e66c3c5f8a800904ab6809f996b186bf8b9e",
+    "trace": [
+      "after rotation left=Primitive { density: 1.3, velocity: [0.6, -0.3, 0.2], pressure: 0.7, magnetic: [0.8, 0.4, -0.2] } right=Primitive { density: 0.4, velocity: [-0.2, 0.5, -0.4], pressure: 0.1, magnetic: [-0.2, 0.5, 0.7] }",
+      "0.9812342842615578 != 0.45209066255478514"
+    ]
+  },
+  "trace-inputs": {
+    "source": "90a45ad6d243e637609b0d02da24d29adafc2002",
+    "workflow": "omh-ph-90a45ad6-trace-inputs.1",
+    "uuid": "68d83732-ce49-40a9-b9f9-23857c0d775c",
+    "status": "failed",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "-p",
+          "mhd-core",
+          "--test",
+          "probe",
+          "rotations_and_magnetic_reversal_preserve_flux_symmetry",
+          "--",
+          "--exact",
+          "--nocapture"
+        ],
+        "status": 101,
+        "sha": "3ddc3e3847b74e3ec726ddbafd05e8fb1dc13117544f57a95f2e5568c005815c"
+      }
+    ],
+    "result": [
+      "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s"
+    ],
+    "probe_sha256": "5098d2bf977ee51c5b8ba804529977207e6ef6303762c6f1bfcea693ed9afcc8",
+    "trace": [
+      "call l=Primitive { density: 1.3, velocity: [0.6, -0.3, 0.2], pressure: 0.7, magnetic: [0.8, 0.4, -0.2] } r=Primitive { density: 0.4, velocity: [-0.2, 0.5, -0.4], pressure: 0.1, magnetic: [-0.2, 0.5, 0.7] } n=[0.6, 0.8, 0.0] w=[0.1, -0.2, 0.0]",
+      "call l=Primitive { density: 1.3, velocity: [0.2, 0.6, -0.3], pressure: 0.7, magnetic: [-0.2, 0.8, 0.4] } r=Primitive { density: 0.4, velocity: [-0.4, -0.2, 0.5], pressure: 0.1, magnetic: [0.7, -0.2, 0.5] } n=[0.0, 0.6, 0.8] w=[0.0, 0.1, -0.2]",
+      "call l=Primitive { density: 1.3, velocity: [0.2, 0.6, -0.3], pressure: 0.7, magnetic: [0.2, -0.8, -0.4] } r=Primitive { density: 0.4, velocity: [-0.2, 0.5, -0.4], pressure: 0.1, magnetic: [0.2, -0.5, -0.7] } n=[0.6, 0.8, 0.0] w=[0.1, -0.2, 0.0]",
+      "0.9812342842615578 != 0.45209066255478514"
+    ]
+  },
+  "core-debug": {
+    "source": "d21be0ac7037a48d37a6df28892aab777bd874ee",
+    "workflow": "omh-ph-d21be0ac-core-debug.1",
+    "uuid": "5d4edc34-3147-4a0d-8a02-e0ff6bc64947",
+    "status": "finished",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "-p",
+          "mhd-core",
+          "--tests"
+        ],
+        "status": 0,
+        "sha": "fecf9dec9cd0473c0fe1a42b31f53066a7e25dd857bf410abb74fe6542cd0e8b"
+      }
+    ],
+    "result": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s"
+    ]
+  },
+  "core-1": {
+    "source": "d21be0ac7037a48d37a6df28892aab777bd874ee",
+    "workflow": "omh-ph-d21be0ac-core-1.1",
+    "uuid": "452b4a98-bd08-4825-be6d-fd091c9e964b",
+    "status": "finished",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "-p",
+          "mhd-core",
+          "--tests"
+        ],
+        "status": 0,
+        "sha": "c805f0f8e7caeaddc3253b328d465dd4aa17595837c501e210681ec4640a86ef"
+      }
+    ],
+    "result": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ]
+  },
+  "core-3": {
+    "source": "d21be0ac7037a48d37a6df28892aab777bd874ee",
+    "workflow": "omh-ph-d21be0ac-core-3.1",
+    "uuid": "dd89c42d-b2f6-44d8-9b93-e3626198612a",
+    "status": "finished",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "-p",
+          "mhd-core",
+          "--tests"
+        ],
+        "status": 0,
+        "sha": "721094e165a32bb44deca0035f32bcb7ddf8ed03b247758d0c12d245b4a286ca"
+      }
+    ],
+    "result": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ]
+  },
+  "core-release": {
+    "source": "d21be0ac7037a48d37a6df28892aab777bd874ee",
+    "workflow": "omh-ph-d21be0ac-core-release.1",
+    "uuid": "015fab43-5124-4bfb-b756-de9bc4e89ef6",
+    "status": "finished",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "-p",
+          "mhd-core",
+          "--release",
+          "--tests"
+        ],
+        "status": 0,
+        "sha": "1aa0a4d96f2fc8b29419d9f95641feedabc943c81057a44800c53b2280258210"
+      }
+    ],
+    "result": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ]
+  }
+}

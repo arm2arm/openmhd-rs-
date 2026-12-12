@@ -64,3 +64,21 @@ and release runs. [Workflow identities, raw log hashes and traced inputs](../tes
 The `flux-opt1` and `flux-opt3` keys designate the unaltered test target.
 The `opt1-*` keys designate instrumented or control copies, and
 `covariance-*` the revised test target. CI defaults have not changed.
+
+## Rotation followed by magnetic reversal, 12 December 2026 UTC
+
+With the first change in place, the optimized workspace check at `90a45ad6`
+passed the completion target and stopped at a second test in `flux.rs`.
+In the failing instrumented copy, the original inputs printed correctly
+between calls. Tracing the solver arguments instead showed that the reversal
+received the left velocity [0.2, 0.6, −0.3] from the preceding rotation,
+along with its reversed rotated magnetic field. The right state used the
+correct laboratory frame. Negating the magnetic field should have left the
+left velocity at [0.6, −0.3, 0.2]. The mass fluxes consequently differed by
+about 0.529. The original source uses by-value copies. The underlying
+code-generation cause remains unresolved.
+
+Commit `d21be0ac` constructs both states independently and checks both
+original velocities. The same 31 core tests passed in each of the debug,
+level-1, level-3 and release runs. No solver expression or tolerance changed
+to address either failure. [Recorded arguments, commands and results](../tests/reference/face_covariance/magnetic_reversal.json)
