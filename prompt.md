@@ -2004,3 +2004,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **22:39:27 · Codex (user, in this session, approximate UTC)**
 
 > ok separate work: update the knowledge graph information on our code, add recent developments reports and progress there, once ready,  pu/update  it on our  arm2arm blogpost on GitHub
+
+**23:23:50 · Codex (user, in this session, approximate UTC)**
+
+> put  galaxy merger movie and results on blog in arm2arm github

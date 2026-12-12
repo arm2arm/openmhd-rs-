@@ -85,7 +85,7 @@ def main(destination):
     fig.text(
         0.04,
         0.861,
-        "Force accuracy and particle clocks on REANA    /    Parallel timings on nnew001 and nnew002",
+        "Force accuracy and particle clocks on REANA    /    Parallel timings on two 48-core nodes",
         color=PALE,
         size=12,
     )

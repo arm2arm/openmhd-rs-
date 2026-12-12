@@ -1045,3 +1045,15 @@ matched both scientific payloads, stage diagnostics, accuracy and all
 together. The original 9 December failures remain in the record. These
 results cover only regular periodic fixed and rigid-rest charts using
 global timesteps, the projected initialization and the Drift face method.
+
+### Same-release figure check
+
+The revised [blast](../../../docs/images/c03_recovery_20261212/drift/blast.png)
+and [vortex](../../../docs/images/c03_recovery_20261212/drift/vortex.png)
+figures use the fixed and rigid-rest 64³ endpoints of `bdeda42e1f`.
+Extraction reproduced all 48 archived field errors against the reference
+on the common 16³ grid before saving the
+[display planes](../../../docs/images/c03_recovery_20261212/drift/planes.npz).
+Pass `--drift` to `recovery/plot_comparison.py extract` to select this
+release. The plot command reads the selection from the archive.
+The earlier comparisons retain their original profiles.

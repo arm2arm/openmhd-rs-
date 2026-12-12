@@ -13,6 +13,7 @@ import numpy as np
 
 RESOLVED = "ae975aa17c"
 GUIDE = "f9395b2ddf"
+DRIFT = "bdeda42e1f"
 COMPARISONS = {
     "vortex": ((RESOLVED, "vortex-n64-fixed"), (RESOLVED, "vortex-n64-rigid")),
     "blast": ((RESOLVED, "blast-n64-rigid"), (GUIDE, "blast-n64-rigid")),
@@ -57,7 +58,7 @@ def grid64(folder, revision, matrix, reference):
     return grid
 
 
-def extract(folder, output):
+def extract(folder, output, drift=False):
     from reduce import HERE, read, require
     from plot_c03_midplanes import BLAST, VORTEX, plane
     from review_c03_campaign import sha256_pin
@@ -65,7 +66,7 @@ def extract(folder, output):
     from voronoi_cartesian_remap import CHANNELS
 
     registration = read(HERE / "reference_accuracy_v1.json")["fixtures"]
-    planes = {}
+    planes = {"profile": "drift" if drift else "historical"}
     for family, fixture in (("vortex", VORTEX), ("blast", BLAST)):
         row = registration[fixture]["spatial"][-1]
         table = folder / "ct" / fixture / "ct-n128.tab.gz"
@@ -76,7 +77,9 @@ def extract(folder, output):
         reference = dict(fixture=fixture, table=pin, coarse=restrict(values, 16))
         grids = [restrict(values, 64)]
         del values
-        for revision, matrix in COMPARISONS[family]:
+        cases = ([(DRIFT, f"{family}-n64-{m}") for m in ("fixed", "rigid")]
+                 if drift else COMPARISONS[family])
+        for revision, matrix in cases:
             grids.append(grid64(folder, revision, matrix, reference))
         for key in ("dens", "Bcc1", "press" if family == "blast" else "mom1"):
             planes[family + "_" + key] = np.stack([plane(g[..., CHANNELS.index(key)], fixture) for g in grids])
@@ -104,6 +107,8 @@ def plot(path, directory):
                          "font.family": "DejaVu Sans", "font.size": 11})
     with np.load(path, allow_pickle=False) as archive:
         for name, (title, cut, first, second, scope, rows) in settings.items():
+            if "profile" in archive and archive["profile"].item() == "drift":
+                first, second, scope = "Fixed", "Rigid", "Drift on both grids"
             fig = plt.figure(figsize=(14, 9.65), facecolor="white")
             fig.text(.028, .948, title, weight="bold", size=21)
             fig.text(.028, .905, f"{scope}   •   {cut}   •   Laboratory frame   •   Periodic unit box   •   Code units",
@@ -144,5 +149,11 @@ if __name__ == "__main__":
     parser.add_argument("mode", choices=("extract", "plot"))
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--drift", action="store_true", help="extract fixed and rigid fields from the final Drift campaign")
     args = parser.parse_args()
-    (extract if args.mode == "extract" else plot)(args.source, args.output)
+    if args.mode == "extract":
+        extract(args.source, args.output, args.drift)
+    elif args.drift:
+        parser.error("plot reads the profile from the archive, use --drift with extract")
+    else:
+        plot(args.source, args.output)

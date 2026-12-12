@@ -128,3 +128,8 @@ These short controls stop at t = 1/64 and use one process. They leave
 full-duration stability, work reduction, deforming volumes and MPI
 subcycling open. The separate MPI manifest had an argument lint and
 a test import failure, recorded [here](../../../tests/reference/m4_drift/0de1662a25/separate-mpi-failures.json).
+
+After correcting the driver lint and test import, the separate MPI
+manifest passed strict Clippy and nine tests on REANA. The
+[4bb85f41f7 checks](../../../tests/reference/m4_drift/4bb85f41f7/checks.json)
+also record the workspace and release mesh checks.
