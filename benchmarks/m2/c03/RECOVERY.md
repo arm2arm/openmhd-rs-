@@ -1004,3 +1004,12 @@ minimum pressure was 0.00453327, maximum budget error was 6.08e−14
 and maximum true projection residual was 1.01e−12. This is a separate
 thread-count comparison. The REANA matrix uses its own eight-thread
 endpoint.
+
+### Slip 28-case review
+
+The [fixed vortex](../../../tests/reference/m2_c03_recovery/fbe4515eb7/vortex-n64-fixed.json.gz)
+passed all 12 field checks and the spectrum comparison at time 1.
+The spectrum error was 0.00142332 and the limited-face normalized RMS
+was 0.02568. The [combined reduction](../../../tests/reference/m2_c03_recovery/fbe4515eb7/outcome.json)
+matched the individual reviews, all four refinement ladders and all
+eight boost pairs. The two rigid-vortex misses leave Slip at five of six.
