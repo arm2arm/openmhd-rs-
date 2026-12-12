@@ -535,3 +535,19 @@ the relative speed or at an unresolved jump. It uses no fixture,
 laboratory boost or target data. Its higher-order contribution concerns
 the face averages only. Time integration and the independent divergence
 review remain unchanged. Preserve both older releases as controls.
+
+[The third selection](recovery/selection-slip.json) binds the release at
+`fbe4515eb7` before the first staging or accuracy run. Its [REANA
+builds](../../../tests/reference/m2_c03_recovery/fbe4515eb7/builds.json)
+passed formatting, strict Clippy, eight focused release tests and 821
+workspace tests. The [ten release-only motion cases and debug restart](../../../tests/reference/m2_c03_recovery/fbe4515eb7/mesh-tests.json),
+[24 compatibility checks](../../../tests/reference/m2_c03_recovery/fbe4515eb7/prerequisites.json),
+[four restart chains](../../../tests/reference/m2_c03_recovery/fbe4515eb7/restarts.json)
+and [four timing probes](../../../tests/reference/m2_c03_recovery/fbe4515eb7/probes.json)
+completed. Only the two rigid-rest shock cases changed on the 8³ short
+comparisons with the guide profile. Run the entire staging matrix.
+Use a [separate 32³ rigid-rest vortex](recovery/slurm/rigid.sbatch)
+on each Newton node to measure the change in the CT128 differences.
+The [reader](recovery/slurm/review_rigid.py) checks the authenticated
+data, the native stage budgets and the conservative comparison grid.
+These additional trajectories have no accuracy gate.
