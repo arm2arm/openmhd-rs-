@@ -1975,3 +1975,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **20:43:07 · Codex (user, in this session, approximate UTC)**
 
 > I am worried that you are developing project right, as a test can you show 64^2 2d simulation for collapting 50Mpc/h cosmological box structures.
+
+**20:56:01 · Codex (user, in this session, approximate UTC)**
+
+> add gas particles and in plots show gas refined grids with moving mesh voronoi lloyd regularised meshes
