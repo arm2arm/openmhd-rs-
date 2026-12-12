@@ -968,3 +968,14 @@ review in `newton-rigid64.json` and the registered review in
 ```sh
 python3 -B benchmarks/m2/c03/recovery/slurm/compare_threads.py results/cb0f4e90f5
 ```
+
+### Slip cross-cluster comparison
+
+The [eight-thread REANA review](../../../tests/reference/m2_c03_recovery/fbe4515eb7/vortex-n64-rigid.json.gz)
+confirmed both misses from Newton job 1670. Its
+[thread comparison](../../../tests/reference/m2_c03_recovery/fbe4515eb7/thread-parity.json)
+matched the two payloads, all 13 checkpoints, stage diagnostics and
+accuracy measurements. The segmented runs took 29,985 s on this REANA
+worker and 16,166 s on Newton. The timing order was reversed on the
+Centered pair. These runs differ in host and thread count, so they
+do not establish a general scaling factor.

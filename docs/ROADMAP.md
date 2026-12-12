@@ -33,8 +33,11 @@ and [centered](../tests/reference/m2_c03_recovery/cb0f4e90f5/diagnostics.json.gz
 profiles passed the 24 staging cases and both 64³ blasts. The
 [Centered rigid vortex](../tests/reference/m2_c03_recovery/cb0f4e90f5/vortex-n64-rigid.json.gz)
 passed 11 of 12 fields, the spectrum and the physical checks. Its
-x-momentum error exceeded the limit by 3.21%. The other three vortex
-runs on these two builds are pending. [Drift](../benchmarks/m2/c03/RECOVERY.md#drift-selection-on-12-december)
+x-momentum error exceeded the limit by 3.21%. The
+[Slip rigid vortex](../tests/reference/m2_c03_recovery/fbe4515eb7/vortex-n64-rigid.json.gz)
+missed x momentum by 5.16% and the magnetic spectrum by 0.50%.
+Both profiles reproduced all 13 checkpoints across Newton and REANA.
+Their fixed vortices are pending. [Drift](../benchmarks/m2/c03/RECOVERY.md#drift-selection-on-12-december)
 passed its short controls, repeated 32³ comparison and
 [all 24 staging cases](../tests/reference/m2_c03_recovery/bdeda42e1f/diagnostics.json.gz).
 [All four timing prefixes](../tests/reference/m2_c03_recovery/bdeda42e1f/timing.json)
