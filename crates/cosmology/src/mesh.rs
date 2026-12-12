@@ -1,3 +1,4 @@
+mod energy;
 use crate::{
     ComovingParticle, Error, Multipole, ShortForces, Vec3, finite_vector, positive,
     split::{
@@ -6,6 +7,7 @@ use crate::{
     },
     wrap,
 };
+pub use energy::MeshEnergy;
 use rayon::prelude::*;
 use rustfft::{Fft, FftPlanner, num_complex::Complex64};
 use std::{f64::consts::PI, sync::Arc};
