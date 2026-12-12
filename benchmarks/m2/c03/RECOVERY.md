@@ -470,3 +470,44 @@ its limit was 6.65e−12 on the fixed grid and 0.0526 in the rigid-rest
 frame. Pressure was closest to its limit in both frames at 46.7% and
 44.9%. This is agreement with the frozen finite-resolution donor-cell
 CT reference. It does not measure error against a continuum solution.
+
+### Rigid vortex residual
+
+The [resolved rigid vortex](../../../tests/reference/m2_c03_recovery/ae975aa17c/vortex-n64-rigid.json.gz)
+reached the endpoint after 6,145 steps, including the final clock remainder.
+At step 1,092 the predictor and corrector minima were 0.021807. Over the
+whole run the minimum pressure was 0.004467 and the maximum budget error
+6.351e−14. The limited-face divergence RMS was 0.022647. Positivity recovered
+but the full accuracy criterion failed.
+
+| Missed check | Error | Frozen limit |
+| --- | ---: | ---: |
+| x momentum | 0.016081 | 0.014969 |
+| Total energy | 0.018306 | 0.018041 |
+| B x | 0.032798 | 0.032285 |
+| Magnetic spectrum | 0.003434 | 0.003334 |
+
+The [guide fixed vortex](../../../tests/reference/m2_c03_recovery/f9395b2ddf/vortex-n64-fixed.json.gz)
+passed the twelve fields and the spectrum (0.001423), with minimum pressure
+0.004477 and limited-face divergence RMS 0.025684. The guide term vanishes
+for this zero-mean fixture. Keep each release and motion separate until
+the corresponding complete outputs have been checked.
+
+### Newton execution check
+
+After the owner added the two Newton nodes on 12 December, Slurm jobs
+1664 and 1665 ran [these two layouts](slurm/prefix.sbatch) with the
+unmodified REANA guide executable. Each job used 32 GiB with BLAS and
+OpenMP limited to one thread. Use the driver, `reference.json` (the
+REANA timing run's `run.json`), its trace as `reference.gz` and both
+scripts in a case directory with an input SHA-256 manifest. The
+[worker](slurm/prefix.py) checks driver and math-library identity and
+compares against the original 8-thread 32-step vortex prefix. Only the
+thread count in the native header can differ. The solver receipt,
+checkpoint digest and all 64 stage lines must be byte-identical.
+
+All [four comparisons](../../../tests/reference/m2_c03_recovery/f9395b2ddf/newton.json)
+passed. Fixed took 111.24 and 113.89 s at 32 and 48 threads. Rigid rest
+took 115.65 and 113.50 s. Use 32 threads for additional independent
+Newton diagnostics. Keep the 8-thread registered cases on REANA.
+This placement check does not establish a general scaling result.

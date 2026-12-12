@@ -1911,3 +1911,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **00:26:36 · Codex (user, in this session)**
 
 > go ahead with your recommended plan, first fix all 6 failed 3D MHD validation cases and test on REANA, then continue with individual timesteps, MPI parallelization and gravity until we finish the roadmap.
+
+**09:20:26 · Codex (user, in this session)**
+
+> you can also use for runs nnewl2 cluster with 2 nodes in idle. the reana nodes are slower than nnewl2 nodes: nnew001-nnew002
