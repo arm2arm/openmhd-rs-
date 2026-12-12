@@ -36,7 +36,9 @@ cold = method == ["--cartesian-cold-hlld-v1"]
 resolved = method == ["--cartesian-resolved-hlld-v1"]
 guide = method == ["--cartesian-guide-hlld-v1"]
 slip = method == ["--cartesian-slip-hlld-v1"]
-comparison = ["--cartesian-guide-hlld-v1" if slip else
+centered = method == ["--cartesian-centered-hlld-v1"]
+comparison = ["--cartesian-slip-hlld-v1" if centered else
+              "--cartesian-guide-hlld-v1" if slip else
               "--cartesian-resolved-hlld-v1" if guide else
               "--cartesian-cold-hlld-v1" if resolved else
               "--cartesian-mass-frame-v1" if cold else "--cartesian-adaptive-hlld-v1"]
@@ -74,7 +76,7 @@ try:
     spec["initial_match"] = sha(initial) == spec["initial_sha256"]
     spec["baseline_match"] = sha(original) == spec["trace_sha256"]
     spec["same_solution"] = full.split(b" ", 1)[1] == control.split(b" ", 1)[1]
-    if slip:
+    if slip or centered:
         if spec["motion"] != "rigid-rest" and spec["targets"] == "-":
             assert spec["same_solution"]
     elif guide:

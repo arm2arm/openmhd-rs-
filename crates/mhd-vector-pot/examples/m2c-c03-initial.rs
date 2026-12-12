@@ -31,6 +31,7 @@ const GAMMA: f64 = 5. / 3.;
 const EPSILON: f64 = 0.2;
 const PATH_IMAGE_BUDGET: usize = 100_000;
 const PROJECTED_OPTION: &str = "--projected-initial-v1";
+const CENTERED_OPTION: &str = "--cartesian-centered-hlld-v1";
 const SLIP_OPTION: &str = "--cartesian-slip-hlld-v1";
 const GUIDE_OPTION: &str = "--cartesian-guide-hlld-v1";
 const RESOLVED_OPTION: &str = "--cartesian-resolved-hlld-v1";
@@ -48,6 +49,7 @@ enum FluxProfile {
     Adaptive,
     MassFrame,
     Cold,
+    Centered,
     Slip,
     Guide,
     Resolved,
@@ -58,6 +60,7 @@ impl FluxProfile {
         match self {
             Self::Compact => FaceReconstruction3::CompactCellAverages,
             Self::FullHlld => FaceReconstruction3::CompactCellAveragesHlld,
+            Self::Centered => FaceReconstruction3::CartesianCenteredHlld,
             Self::Slip => FaceReconstruction3::CartesianSlipHlld,
             Self::Guide => FaceReconstruction3::CartesianGuideHlld,
             Self::Resolved => FaceReconstruction3::CartesianResolvedHlld,
@@ -71,7 +74,12 @@ impl FluxProfile {
     fn reference(self, fixture: Fixture, shift: Vec3) -> Vec3 {
         if !matches!(
             self,
-            Self::MassFrame | Self::Cold | Self::Resolved | Self::Guide | Self::Slip
+            Self::MassFrame
+                | Self::Cold
+                | Self::Resolved
+                | Self::Guide
+                | Self::Slip
+                | Self::Centered
         ) {
             return shift;
         }
@@ -853,6 +861,9 @@ impl EvolutionCase<'_> {
     fn checkpoint_tag(&self) -> &'static str {
         match self.profile {
             Profile::Default => SEGMENT_CHECKPOINT,
+            Profile::ProjectedInitial if self.face == FluxProfile::Centered => {
+                "openmhd-c03-projected-initial-cartesian-centered-hlld-segment-v1"
+            }
             Profile::ProjectedInitial if self.face == FluxProfile::Slip => {
                 "openmhd-c03-projected-initial-cartesian-slip-hlld-segment-v1"
             }
@@ -1008,6 +1019,7 @@ fn evolve(
             | FluxProfile::Resolved
             | FluxProfile::Guide
             | FluxProfile::Slip
+            | FluxProfile::Centered
     ) && (profile != Profile::ProjectedInitial || dual || audit)
     {
         return Err("Cartesian adaptive HLLD requires projected total-energy evolution".into());
@@ -1052,6 +1064,9 @@ fn evolve(
             (Profile::Default, true) => "openmhd-c03-cartesian-face-audit-v1",
             (Profile::Default, false) => "openmhd-c03-cartesian-evolution-v1",
             (Profile::ProjectedInitial, true) => "openmhd-c03-projected-initial-face-audit-v1",
+            (Profile::ProjectedInitial, false) if face == FluxProfile::Centered => {
+                "openmhd-c03-projected-initial-cartesian-centered-hlld-evolution-v1"
+            }
             (Profile::ProjectedInitial, false) if face == FluxProfile::Slip => {
                 "openmhd-c03-projected-initial-cartesian-slip-hlld-evolution-v1"
             }
@@ -1230,6 +1245,7 @@ fn main() -> Result<()> {
     let args = &args[usize::from(profile == Profile::ProjectedInitial)..];
     let face = match args.first().map(String::as_str) {
         Some(HLLD_OPTION) => FluxProfile::FullHlld,
+        Some(CENTERED_OPTION) => FluxProfile::Centered,
         Some(SLIP_OPTION) => FluxProfile::Slip,
         Some(GUIDE_OPTION) => FluxProfile::Guide,
         Some(RESOLVED_OPTION) => FluxProfile::Resolved,
@@ -1310,7 +1326,7 @@ fn main() -> Result<()> {
                 "expected FIXTURE N THREADS, evolve/audit FIXTURE N THREADS MOTION END_TIME CAP_COUNT, ",
                 "segment/audit-segment FIXTURE N THREADS MOTION END_TIME CAP_COUNT STEPS OUTPUT, or ",
                 "resume/audit-resume FIXTURE N THREADS MOTION END_TIME CAP_COUNT STEPS PARENT OUTPUT. ",
-                "Prefix --projected-initial-v1 [--dual-energy-v1 | --hlld-weight-one-v1 | --cartesian-adaptive-hlld-v1 | --cartesian-mass-frame-v1 | --cartesian-cold-hlld-v1 | --cartesian-resolved-hlld-v1 | --cartesian-guide-hlld-v1 | --cartesian-slip-hlld-v1] [--targets F02_TARGETS]. ",
+                "Prefix --projected-initial-v1 [--dual-energy-v1 | --hlld-weight-one-v1 | --cartesian-adaptive-hlld-v1 | --cartesian-mass-frame-v1 | --cartesian-cold-hlld-v1 | --cartesian-resolved-hlld-v1 | --cartesian-guide-hlld-v1 | --cartesian-slip-hlld-v1 | --cartesian-centered-hlld-v1] [--targets F02_TARGETS]. ",
                 "The full HLLD weight is an experimental projected blast/vortex profile. ",
                 "(--dual-energy-v1 adds the opt-in dual-energy closure to an evolve run), ",
                 "which also takes initial FIXTURE N THREADS MOTION. ",
@@ -1386,6 +1402,7 @@ mod tests {
                 for k in 0..3 {
                     assert!((reference[k] - total[k + 1] / total[0]).abs() < 3e-13);
                 }
+                assert_eq!(FluxProfile::Centered.reference(fixture, shift), reference);
                 assert_eq!(FluxProfile::Slip.reference(fixture, shift), reference);
                 assert_eq!(FluxProfile::Guide.reference(fixture, shift), reference);
                 assert_eq!(FluxProfile::Resolved.reference(fixture, shift), reference);

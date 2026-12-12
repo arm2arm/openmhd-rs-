@@ -175,6 +175,8 @@ pub enum FaceReconstruction3 {
     CartesianGuideHlld,
     /// Restore a local fifth-order face trace for resolved bulk transport.
     CartesianSlipHlld,
+    /// Limit the upwind jump correction to pressure-resolved bulk transport.
+    CartesianCenteredHlld,
     /// Average the wide quadratic and compact refitted gradients.
     BlendedCellAverages,
     /// Combine the wide face-pair mean with the compact conserved jump.
@@ -547,6 +549,7 @@ impl Epoch {
                 | FaceReconstruction3::CartesianResolvedHlld
                 | FaceReconstruction3::CartesianGuideHlld
                 | FaceReconstruction3::CartesianSlipHlld
+                | FaceReconstruction3::CartesianCenteredHlld
         )
         .then(|| {
             cartesian::Lines::build(
@@ -556,6 +559,7 @@ impl Epoch {
                     FaceReconstruction3::CartesianResolvedHlld
                         | FaceReconstruction3::CartesianGuideHlld
                         | FaceReconstruction3::CartesianSlipHlld
+                        | FaceReconstruction3::CartesianCenteredHlld
                 ),
             )
         })
@@ -2773,6 +2777,7 @@ mod tests {
             FaceReconstruction3::CartesianResolvedHlld,
             FaceReconstruction3::CartesianGuideHlld,
             FaceReconstruction3::CartesianSlipHlld,
+            FaceReconstruction3::CartesianCenteredHlld,
         ]
         .map(|face| {
             PeriodicMhd3::from_conserved_integrals_with_methods(

@@ -87,6 +87,7 @@ impl Lines {
         averages: &[[f64; 8]],
         compact: [[f64; 8]; 2],
         slip: f64,
+        center: f64,
     ) -> [[f64; 8]; 2] {
         let Line { owners, width } = &self.0[face];
         if *width == 0 {
@@ -110,8 +111,23 @@ impl Lines {
         } else {
             compact
         };
+        let compact = if center > 0. && weight < 1. {
+            center_pair(compact, center)
+        } else {
+            compact
+        };
         blend_line(line, averages, compact, weight)
     }
+}
+
+/// Remove at most half the reconstructed jump while retaining the
+/// two-sided mean of every conserved channel. Taper before strong shocks.
+pub(super) fn center_fraction(slip: f64, pressure_ratio: f64) -> f64 {
+    0.25 * slip * (4. * pressure_ratio - 2.).clamp(0., 1.)
+}
+
+fn center_pair([a, b]: [[f64; 8]; 2], fraction: f64) -> [[f64; 8]; 2] {
+    [axpy(a, fraction, sub(b, a)), axpy(b, fraction, sub(a, b))]
 }
 
 fn blend_line(
@@ -304,6 +320,21 @@ mod tests {
         assert_eq!(cold_weight(cold, warm, 0., 1.5), 0.);
     }
     #[test]
+    fn bounded_centering_retains_the_mean_and_does_not_invert_the_jump() {
+        let a = [1., -2., 3., 4., 5., -6., 7., 8.];
+        let b = [-2., 4., 8., 1., 9., 7., -5., 3.];
+        let fraction = center_fraction(1., 1.);
+        assert_eq!(center_fraction(1., 0.5), 0.);
+        assert_eq!(center_fraction(0., 1.), 0.);
+        assert_eq!(center_fraction(0.5, 0.625), 0.0625);
+        assert_eq!(fraction, 0.25);
+        let [l, r] = center_pair([a, b], fraction);
+        assert_eq!(add(l, r), add(a, b));
+        assert_eq!(sub(l, r), sub(a, b).map(|v| 0.5 * v));
+        assert_eq!(center_pair([b, a], fraction), [r, l]);
+        assert_eq!(center_pair([a, a], fraction), [a, a]);
+    }
+    #[test]
     fn slip_trace_is_orientation_symmetric_and_preserves_a_common_boost() {
         let a = [1., 0., 0., 0., 2., 0., 0., 0.];
         let b = [1., 0., 0., 0., 2., 0., 1., 0.];
@@ -327,12 +358,12 @@ mod tests {
             q[1] = (i as f64) / 8.;
         }
         let base = [[0.; 8]; 2];
-        assert_eq!(lines.traces(0, &gas, &gas, base, 0.), base);
-        let [left, right] = lines.traces(0, &gas, &gas, base, 0.5);
+        assert_eq!(lines.traces(0, &gas, &gas, base, 0., 0.), base);
+        let [left, right] = lines.traces(0, &gas, &gas, base, 0.5, 0.);
         assert_eq!(left[0], 0.5);
-        assert_eq!(lines.traces(1, &gas, &gas, base, 0.5), [right, left]);
+        assert_eq!(lines.traces(1, &gas, &gas, base, 0.5, 0.), [right, left]);
         gas[9][4] = 50.;
-        assert_eq!(lines.traces(0, &gas, &gas, base, 1.), base);
+        assert_eq!(lines.traces(0, &gas, &gas, base, 1., 0.), base);
     }
     #[test]
     fn guide_diffusion_is_symmetric_bounded_and_vanishes_for_smooth_pressure() {

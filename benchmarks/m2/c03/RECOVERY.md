@@ -575,3 +575,22 @@ with 32 CPUs, 24 GiB and 150 minutes. Pass the absolute directory as
 the first script argument and store the allocation ID in `jobid`.
 Pass the case directory, pinned CT root and release prerequisites file
 to [the diagnostic reader](recovery/slurm/review_rigid.py).
+
+### Controlled reduction of the reconstructed jump
+
+The 32³ slip diagnostic changed x momentum and the magnetic vector by
+less than one percent. Test whether the residual difference is sensitive
+to the dissipation from the upwind jump. Keep the third selection fixed
+for its own campaign. This additional control uses a separate checkpoint
+and the opt-in `--cartesian-centered-hlld-v1` profile.
+
+Given the normal speed weight s from the slip experiment and incident
+pressure ratio r, use the fraction `f = 0.25 s clip(4 r − 2, 0, 1)`.
+For the compact and narrow part of a trace pair L and R, use
+`L + f (R − L)` and `R + f (L − R)` on all eight conserved channels.
+This preserves the pair mean and retains at least half the jump. The
+correction vanishes for equal mesh and bulk normal speed and when an
+incident pressure ratio is at most one half. Keep the original wide
+smooth trace, admissibility fallback, shared solve and guide treatment.
+Measure positivity and all common-grid differences before considering
+the large cases. This is a separate engineering hypothesis.

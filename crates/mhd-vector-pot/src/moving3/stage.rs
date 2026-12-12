@@ -126,6 +126,7 @@ impl CellAverageFaceFits {
                 | FaceReconstruction3::CartesianResolvedHlld
                 | FaceReconstruction3::CartesianGuideHlld
                 | FaceReconstruction3::CartesianSlipHlld
+                | FaceReconstruction3::CartesianCenteredHlld
                 | FaceReconstruction3::BlendedCellAverages
                 | FaceReconstruction3::WideCenterCompactJump
         )
@@ -933,23 +934,31 @@ impl StageGeometry<'_> {
                     | FaceReconstruction3::CartesianResolvedHlld
                     | FaceReconstruction3::CartesianGuideHlld
                     | FaceReconstruction3::CartesianSlipHlld
+                    | FaceReconstruction3::CartesianCenteredHlld
             )
         });
         let guide_squared = if self.epoch.face_fits.as_ref().is_some_and(|fits| {
             matches!(
                 fits.reconstruction,
-                FaceReconstruction3::CartesianGuideHlld | FaceReconstruction3::CartesianSlipHlld
+                FaceReconstruction3::CartesianGuideHlld
+                    | FaceReconstruction3::CartesianSlipHlld
+                    | FaceReconstruction3::CartesianCenteredHlld
             )
         }) {
             dot(model.mean_field, model.mean_field)
         } else {
             0.
         };
-        let resolve_slip = self
-            .epoch
-            .face_fits
-            .as_ref()
-            .is_some_and(|fits| fits.reconstruction == FaceReconstruction3::CartesianSlipHlld);
+        let resolve_slip = self.epoch.face_fits.as_ref().is_some_and(|fits| {
+            matches!(
+                fits.reconstruction,
+                FaceReconstruction3::CartesianSlipHlld | FaceReconstruction3::CartesianCenteredHlld
+            )
+        });
+        let centered =
+            self.epoch.face_fits.as_ref().is_some_and(|fits| {
+                fits.reconstruction == FaceReconstruction3::CartesianCenteredHlld
+            });
         let solve_face = |j: usize| -> Result<_> {
             let f = &mesh.faces()[j];
             let l = f.left;
@@ -981,7 +990,14 @@ impl StageGeometry<'_> {
             let (left, right, fallback) = if let Some(traces) = &face_traces {
                 let pair = traces.pair([l, r], [dl, dr], g.faces()[j].covariance)?;
                 let [left, right] = match &self.epoch.lines {
-                    Some(lines) => lines.traces(j, &q, &averages, pair, slip),
+                    Some(lines) => {
+                        let center = if centered {
+                            cartesian::center_fraction(slip, ratio)
+                        } else {
+                            0.
+                        };
+                        lines.traces(j, &q, &averages, pair, slip, center)
+                    }
                     None => pair,
                 };
                 let recover = |[rho, x, y, z, energy, bx, by, bz]: [f64; 8]| {
