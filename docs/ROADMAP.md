@@ -28,7 +28,9 @@ completed the matrix with three of six cases recovered. Both the
 and [centered](../tests/reference/m2_c03_recovery/cb0f4e90f5/diagnostics.json.gz)
 profiles passed the 24 staging cases. Slip also passed both 64³
 blasts and Centered passed the fixed blast. The remaining 64³ tests
-are underway.
+are underway. [Drift](../benchmarks/m2/c03/RECOVERY.md#drift-selection-on-12-december)
+passed its short controls and repeated 32³ comparison. The new build
+must pass a fresh staging matrix before its 64³ endpoints.
 [Newton comparisons](../benchmarks/m2/c03/RECOVERY.md#separating-clock-error-from-face-dissipation)
 measure the effect of spatial reconstruction and halving the timestep.
 Each profile must independently pass the 28-row matrix, including all

@@ -834,3 +834,31 @@ The [Slip rigid blast](../../../tests/reference/m2_c03_recovery/fbe4515eb7/blast
 also passed all twelve fields, the spectrum (0.007403 ≤ 0.024694),
 inversion, divergence and all 2,050 stages. Minimum pressure was
 0.752176 and maximum normalized gas budget error was 5.152e−14.
+
+### Drift selection on 12 December
+
+[Selection five](recovery/selection-drift.json) fixes the optimized build
+`bdeda42e1f` for `--projected-initial-v1 --cartesian-drift-hlld-v1`.
+The original rules, readers, comparison tables and 512-step checkpoint
+interval remain pinned. Use 24 fresh REANA staging cases, four
+refinement comparisons, eight boosts and four timing prefixes before
+the four full 64³ endpoints.
+
+The [build and workspace suite](../../../tests/reference/m2_c03_recovery/bdeda42e1f/builds.json)
+passed formatting, strict Clippy and 827 tests. The
+[ten release motion cases and debug restart](../../../tests/reference/m2_c03_recovery/bdeda42e1f/mesh-tests.json),
+[eight waves and sixteen controls](../../../tests/reference/m2_c03_recovery/bdeda42e1f/prerequisites.json),
+[four restart chains](../../../tests/reference/m2_c03_recovery/bdeda42e1f/restarts.json)
+and [four cost probes](../../../tests/reference/m2_c03_recovery/bdeda42e1f/probes.json)
+passed. The workspace path in the two binary inspection commands is
+represented by `$REANA_WORKSPACE`.
+
+The [stream digests](../../../tests/reference/m2_c03_recovery/bdeda42e1f/parity.json)
+match before and after the two performance changes. These include the
+initial state, each stage and the complete endpoint. The 16³ fixed blast
+and vortex used Centered (514 and 3,074 stages). The 32³ rigid blast
+and vortex used Drift (1,026 and 6,144 stages). The
+[second 32³ comparison](../../../tests/reference/m2_c03_recovery/bdeda42e1f/rigid32.json)
+reproduced the previous physical diagnostics, conservative remap,
+all twelve errors and magnetic spectrum exactly. These runs precede
+the registered matrix and supply no 64³ verdict.

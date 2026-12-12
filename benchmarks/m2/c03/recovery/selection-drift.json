@@ -1,0 +1,30 @@
+{
+  "schema": "openmhd-c03-recovery-selection-v1",
+  "recorded_utc": "2026-12-12T12:49:19.482359+00:00",
+  "scope": "Regular periodic fixed and rigid-rest only. Recorded before the first staging or accuracy case for this release. Test bounded sampling-speed correction to the Riemann flux. Selected after 32 cubed rigid vortex comparisons improved all twelve field errors and the spectrum relative to Guide. The pilot has no 64 cubed accuracy verdict.",
+  "build": {
+    "parent": "94e079d2-62cc-4298-a6d3-07a4db0986ec",
+    "source": "bdeda42e1fe3b927bb801c13f9463e585b6014a8",
+    "binary_sha256": "63e9d56a7dbf096a6d861732912e1fdd1ec0e801035b128f0f86d9c4b3e6e126"
+  },
+  "flag": "--cartesian-drift-hlld-v1",
+  "libm_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+  "wave_sha256": "d068e496773a2311fdbbea7c616f8950b947f6df1df0033970f2ef40b64dc2cf",
+  "archive_sha256": "4f4d14c408d051ec5535f89c3246f806140c3e48886ee264951394cd1c7cafb7",
+  "pins": {
+    "benchmarks/m2/c03/freeze_v1.json": "9f39fc1d5c6feaaa4d70553b8cf847058976fbd7079389fc56c56525203d8771",
+    "benchmarks/m2/c03/reference_accuracy_v1.json": "4639fffc682d0820a60d9fdf04ac27a49d1907129b0552ae79d9d6dcba2ac7f5",
+    "benchmarks/m2/c03/review_c03_accuracy.py": "d40d75da2d594413e9245021ea5b396b2aeac01d249811451f96488c36b71665",
+    "benchmarks/m2/c03/review_c03_boost.py": "98836803d8d5132f271366c5c3b0e774182105362c178da02721279ec2dfd82d",
+    "benchmarks/m2/c03/review_c03_campaign.py": "e8b49c2eefa64aedc43e81c04e75285a1335af83135118c09160c2edfbba6db2",
+    "benchmarks/m2/c03/review_c03_projected_initial.py": "747deea4ef935f1adceeee6cdb9fcc41494ceeb6ecc8d8d1b3cc661b4e23a1ed",
+    "benchmarks/m2/c03/stitch_segments.py": "89bbd33618b4566f8716d0a26f3b1a7486d711513c9d9034bcbd414c0932cebc",
+    "benchmarks/m2/c03/voronoi_cartesian_remap.py": "2760a6166a86b3e213f4951b592849269ffd471a9cb39e13231f51047e6252cc",
+    "benchmarks/m2/c03/review_c03_fields.py": "68fa4fefcb5c8a4232bbd527bfe4f52016620db5be340650a228a342c994bdd4",
+    "benchmarks/m2/c03/f02_targets.py": "fe824e6aa50237faad4f222c4ba7b2a86ba89a0fb3b2f2e6ca716ef6cfb65438",
+    "benchmarks/m2/advection/compact_diagnostics.py": "ebf4f5e3c95ce19819981ea1aa4e1b329e239259e674f0312ad882d467234ce9"
+  },
+  "stage_rows": 24,
+  "accuracy_rows": 4,
+  "segment_steps": 512
+}

@@ -11,6 +11,7 @@ RECORDS = {
     "--cartesian-guide-hlld-v1": "selection-guide.json",
     "--cartesian-slip-hlld-v1": "selection-slip.json",
     "--cartesian-centered-hlld-v1": "selection-centered.json",
+    "--cartesian-drift-hlld-v1": "selection-drift.json",
 }
 
 
