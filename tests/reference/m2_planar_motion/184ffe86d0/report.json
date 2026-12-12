@@ -340,6 +340,54 @@
         "exact_peak_rho": 1.1040808032
       }
     },
+    "p-wave-centroid-64": {
+      "workflow": "a4605933-c243-4cca-b28d-77a37312e297",
+      "run": {
+        "case": {
+          "binary_sha256": "93d8a53fb79fdb5cd212ec3831f2b128cd699263b5b75e3d3dcce72d5b835217",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "motion": "centroid",
+          "n": 64,
+          "parent": "87f94b82-2a94-434a-b587-0431694144a9",
+          "problem": "wave",
+          "source": "184ffe86d012e90172600665f0ebacda6b6c348f",
+          "threads": 4
+        },
+        "elapsed": 1026.0074835809646,
+        "rows": 2624,
+        "status": 0,
+        "stderr": "",
+        "raw": "04ad0e1058e17b8ee2648db85ff21cb446c1326f1f061d62eee6478ef41e2885",
+        "compressed": "c392eea399893e44f584f50050792d21a1590743f3982ba9455b32b338454e6c"
+      },
+      "result": "6c02c0c6824d3603c40fd49c775aaac96942e4d2620a5a437254f2530ed0dba5",
+      "inputs": "845677bc31658adc756f3234ec50b90d1846a21791f48095272d177a2a0ca5c9",
+      "metrics": {
+        "n": 64,
+        "time": 0.125,
+        "steps": 512,
+        "l1": 0.00010047331520029327,
+        "relative_l1": 0.00010027273963919298,
+        "min_density": 0.9040688150349145,
+        "min_pressure": 0.6202318352146636,
+        "max_gcl": 1.0632832782801415e-14,
+        "max_solve": 9.992946616348928e-12,
+        "mass_drift": 1.0636864117108106e-14,
+        "momentum_drift": 3.808772958599908e-17,
+        "energy_drift": 7.633199423182597e-15,
+        "max_field_error": 1.1102230246251565e-16,
+        "max_displacement": 0.01321849847348866,
+        "final_width_in_h": [
+          0.9233710202760683,
+          1.0757170423600058
+        ],
+        "final_rms_offset_in_h": 0.010762993531703112,
+        "peak": 0.3845685049097203,
+        "exact_peak": 0.39,
+        "peak_rho": 1.1035353886119232,
+        "exact_peak_rho": 1.1040808032
+      }
+    },
     "p-wave-fluid-16": {
       "workflow": "945cbddf-2b00-41e0-ac82-e3deb5f12518",
       "run": {
@@ -433,6 +481,54 @@
         "peak": 0.38198938523023346,
         "exact_peak": 0.39,
         "peak_rho": 1.1026014957730732,
+        "exact_peak_rho": 1.1040808032
+      }
+    },
+    "p-wave-fluid-64": {
+      "workflow": "61a0eba9-9baf-4e93-b060-952c719f7475",
+      "run": {
+        "case": {
+          "binary_sha256": "93d8a53fb79fdb5cd212ec3831f2b128cd699263b5b75e3d3dcce72d5b835217",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "motion": "fluid",
+          "n": 64,
+          "parent": "87f94b82-2a94-434a-b587-0431694144a9",
+          "problem": "wave",
+          "source": "184ffe86d012e90172600665f0ebacda6b6c348f",
+          "threads": 4
+        },
+        "elapsed": 1373.7038887980161,
+        "rows": 2624,
+        "status": 0,
+        "stderr": "",
+        "raw": "8f8c52a69f351805eb077759d477be657ce83948053d884377f08510ea7fd7e9",
+        "compressed": "4e770d619e81d541a0e887332390dff61d0f9170e472f958289dd1be0d54c899"
+      },
+      "result": "6763529439d1adb9f8a77ad88258ba41e53b4175dd24e774ea17ec73e58e8591",
+      "inputs": "e516ff958157c03df4ee4c8c3ccd823b60df4def2ddd9d2a81bdb88bd2f4d4e8",
+      "metrics": {
+        "n": 64,
+        "time": 0.125,
+        "steps": 512,
+        "l1": 0.00010048724617556172,
+        "relative_l1": 0.00010028664280396095,
+        "min_density": 0.9040688150353099,
+        "min_pressure": 0.6202318352155184,
+        "max_gcl": 1.3322831106789803e-14,
+        "max_solve": 9.99862050619551e-12,
+        "mass_drift": 1.0636864117108106e-14,
+        "momentum_drift": 4.068462023958992e-17,
+        "energy_drift": 6.27892210616633e-15,
+        "max_field_error": 8.326672684688674e-17,
+        "max_displacement": 0.012177372617022564,
+        "final_width_in_h": [
+          0.9232289232237036,
+          1.0759424407806752
+        ],
+        "final_rms_offset_in_h": 0.08001146760834262,
+        "peak": 0.38458208002344796,
+        "exact_peak": 0.39,
+        "peak_rho": 1.1035350187560733,
         "exact_peak_rho": 1.1040808032
       }
     }

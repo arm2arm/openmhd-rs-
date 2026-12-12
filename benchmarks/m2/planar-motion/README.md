@@ -88,3 +88,37 @@ fit to reject a cell with w/h = 0.5, the wide fit to take a positive
 step there, and a byte-exact restart with a distinct reconstruction
 identifier. Repeat both problems, all resolutions and both motion
 laws without combining measurements across executables.
+
+### Replaying the compact stencil evidence
+
+[Eight complete trajectories](../../../tests/reference/m2_planar_motion/184ffe86d0/report.json)
+and four explicit stop records make up the compact cubic sample. On the
+regularized wave the relative density L1 errors were 0.14932%, 0.04157%
+and 0.01003% at 16, 32 and 64 axial cells. At 64 the RMS distance between
+generator and centroid fell from 0.08001 h for the fluid-following control
+to 0.01076 h with regularization. The density errors were nearly equal.
+On the 64-cell shock pair the [centroid](../../../tests/reference/m2_planar_motion/184ffe86d0/p-sod-centroid-64-stop.json)
+and [fluid](../../../tests/reference/m2_planar_motion/184ffe86d0/p-sod-fluid-64-stop.json)
+runs stopped after the same **step counts** as at 32, at half the physical
+time. These rejected runs have no endpoint errors.
+
+The replay checks identities, initial conditions, native trace digests,
+all recorded budgets, moving interval boundaries and the independent
+density measurements. It also reports an exploratory pressure-front
+location and thickness. On the right half of the box interpolate between
+the cell centres where pressure drops through 90%, 50% and 10% of the
+analytical pressure jump above the ambient value. Take the outermost
+crossing of each level. The midpoint and 10–90% thickness complement
+the original face-based position, without using the exact location to
+choose a search interval. These are diagnostic estimates.
+
+From the repository root with NumPy installed, run
+
+```sh
+python3 -B benchmarks/m2/planar-motion/replay.py tests/reference/m2_planar_motion/184ffe86d0
+```
+
+The [ten release mesh tests and two debug example tests](../../../tests/reference/m2_planar_motion/184ffe86d0/mesh-tests.json)
+passed separately. The workspace suite on this source passed 828 tests
+with overflow checks and debug assertions enabled at test optimization
+level 1. Its ten ignored entries correspond to the separate mesh jobs.
