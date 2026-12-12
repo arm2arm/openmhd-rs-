@@ -112,17 +112,19 @@ Two unmerged experiments test unmagnetized gas on moving meshes.
 The left panel follows the same ten core owners on a 100-cell product
 mesh, with 25 snapshots per run. Density increased 24.56% from the
 initial value over one initial free-fall time. Both runs together passed
-32 checks. The separate unstructured Evrard pilot passed 21 checks up
-to time 0.2. The projected runtime exceeded its launch criterion for
-time 3, so the bounce and outward shock are still unmeasured.
+32 checks.
 
-[Play the 3D gas collapse pilot](images/m4_pilots_20261212/evrard-pilot-indexed-six-hour.mp4).
-Nine accepted states show the central section of the 100-cell
-unmagnetized, periodic gas cloud. The pilot recorded seven changes of
-face adjacency and a central temperature rise from 1,000 K to 1,071 K.
-It contains no collisionless component. Rendering the archived states
-with the original script reproduced the 54-frame H.264 movie and its
-[recorded SHA-256 digest](images/m4_pilots_20261212/evrard-verification.json) exactly.
+**The recovered 100-cell movie is withdrawn as evidence of collapse.**
+The [initial-state audit](../benchmarks/gravity/evrard-audit/README.md)
+found only 62.25% of the cloud mass inside the intended radius using
+the saved cell averages, and 58.82% using the centroids before gravity
+deposition. The periodic gas-only pilot passed 21 early-infall and
+geometry checks through time 0.2. It had no centroid regularization
+or adaptive refinement. It never reached the reference profile time,
+bounce or outgoing shock. The archived bytes remain available for
+reproduction. Before replacing the movie, verify the initial mass and
+force profiles, then compare the resolved collapse to the matched
+[one-dimensional reference required by G-COLLAPSE](galaxy/GRAVITY_PARTICLES_SPEC.md).
 
 **Individual timesteps, #14.** [Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100)
 implements power-of-two time bins with deferred conservative updates

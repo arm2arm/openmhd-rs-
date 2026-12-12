@@ -180,7 +180,10 @@ Its limited-linear HLLD diagnostic rejects magnetized states. Reuse its
 branch-count instrumentation when comparing the compact vortex method. At
 `b889ecf5`, `benchmarks/gravity/gas-blob-evrard/SIX_HOUR_RESULT.md` records
 the unstructured pilot through time 0.2. The projected cost stopped escalation
-to time 3. Neither covers a magnetized deforming collapse. The MHD paper
+to time 3. The [initial-state audit](../benchmarks/gravity/evrard-audit/README.md)
+found a 37.75% deficit in cloud mass inside the target radius when
+integrating the cell averages. Retire this setup as a collapse demonstration.
+Neither covers a magnetized deforming collapse. The MHD paper
 does not determine the project's force boundary, softening or domain split.
 
 ## Implementation order and exit conditions

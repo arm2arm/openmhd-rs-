@@ -1951,3 +1951,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **14:36:09 · Codex (user, in this session, approximate UTC)**
 
 > can u show that regulirized adaptive moving mesh simulations are working and captioring the density waves, shocks etc.  or do we need still to develop further to simulate gravity collapse of large scale structures with gas and dm?
+
+**20:07:42 · Codex (user, in this session, approximate UTC)**
+
+> I recovered the [3D self-gravitating gas movie]([local project path]/docs/images/m4_pilots_20261212/evrard-pilot-indexed-six-hour.mp4)  is wrong, hopefully lather you can implement it right
