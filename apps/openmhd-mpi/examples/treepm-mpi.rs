@@ -1,0 +1,153 @@
+//! Static 3D TreePM check. The mutual tree work is shared. Only rank zero
+//! performs the long-range FFT. Particle storage remains replicated.
+use cosmology::{ComovingParticle, EntityId, Multipole, ParticleId, ParticleMesh, Vec3};
+use mhd_io::digest;
+use mpi::{collective::SystemOperation, topology::SimpleCommunicator, traits::*};
+use std::{
+    error::Error,
+    f64::consts::TAU,
+    fs::File,
+    io::{BufWriter, Write},
+    num::NonZeroUsize,
+    time::Instant,
+};
+type Result<T> = std::result::Result<T, Box<dyn Error>>;
+const LENGTH: f64 = 50.;
+const G: f64 = 1.;
+const THETA: f64 = 0.3;
+const EPS: f64 = 0.02;
+
+fn catalog(n: usize) -> Result<Vec<ComovingParticle>> {
+    let count = n.pow(3);
+    let mass = 3. * 0.3 * LENGTH.powi(3) / (8. * std::f64::consts::PI * G * count as f64);
+    (0..count)
+        .map(|i| {
+            let p = [i % n, i / n % n, i / n / n].map(|j| {
+                let u = (j as f64 + 0.5) / n as f64;
+                LENGTH * (u - 0.72 * (TAU * u).sin() / TAU)
+            });
+            Ok(ComovingParticle::from_canonical_momentum(
+                ParticleId::new(EntityId::new(1, i as u64)),
+                mass,
+                p,
+                [0.; 3],
+            )?)
+        })
+        .collect()
+}
+
+fn agree(world: &SimpleCommunicator, bytes: &[u8]) -> Result<[u8; 32]> {
+    let h = digest(&[bytes]);
+    let mut hashes = vec![0u8; 32 * world.size() as usize];
+    world.all_gather_into(&h[..], &mut hashes[..]);
+    if hashes.chunks_exact(32).any(|x| x != h) {
+        return Err("inconsistent MPI input".into());
+    }
+    Ok(h)
+}
+
+fn run(world: &SimpleCommunicator) -> Result<()> {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    agree(world, args.join("\0").as_bytes())?;
+    let [side, mode] = args.as_slice() else {
+        return Err("expected 16|64 reference|distributed".into());
+    };
+    let n: usize = side.parse()?;
+    if !matches!(n, 16 | 64) {
+        return Err("unsupported particle lattice".into());
+    }
+    let ranks = NonZeroUsize::new(world.size() as usize).ok_or("empty MPI world")?;
+    let rank = world.rank() as usize;
+    let reference = match mode.as_str() {
+        "reference" if ranks.get() == 1 => true,
+        "distributed" => false,
+        _ => return Err("expected one rank for reference or distributed mode".into()),
+    };
+    let p = catalog(n)?;
+    let pm = 2 * n;
+    let mesh = ParticleMesh::gaussian_split_tsc(pm, LENGTH, EPS)?
+        .with_octree(THETA, Multipole::Quadrupole)?;
+    let mut inputs = Vec::with_capacity(p.len() * 32);
+    for v in &p {
+        for x in v.position().into_iter().chain([v.mass()]) {
+            inputs.extend(x.to_le_bytes());
+        }
+    }
+    let initial = agree(world, &inputs)?;
+    drop(inputs);
+    let start = Instant::now();
+    let part = if reference {
+        mesh.tree_short(&p, G)?
+    } else {
+        mesh.tree_share(&p, G, rank, ranks)?
+    };
+    let short = start.elapsed().as_secs_f64();
+    let counts = [part.exact_pairs, part.covered_pairs, part.accepted_groups];
+    let mut summed = [0u64; 3];
+    let mut local = Vec::with_capacity(4 * p.len() + 1);
+    for (a, phi) in part.acceleration.into_iter().zip(part.potential) {
+        local.extend(a);
+        local.push(phi);
+    }
+    local.push(part.energy);
+    let mut reduced = vec![0.; local.len()];
+    let t = Instant::now();
+    world.all_reduce_into(&counts[..], &mut summed[..], SystemOperation::sum());
+    world.all_reduce_into(&local[..], &mut reduced[..], SystemOperation::sum());
+    let exchange = t.elapsed().as_secs_f64();
+    eprintln!(
+        "tree rank={rank} exact={} pairs={} groups={} short={short} exchange={exchange}",
+        counts[0], counts[1], counts[2]
+    );
+    if rank == 0 {
+        let t = Instant::now();
+        let long = mesh.tree_long(&p, G)?;
+        let fft = t.elapsed().as_secs_f64();
+        let energy = reduced.pop().ok_or("empty reduction")?;
+        let mut out = BufWriter::new(File::create_new("field.bin")?);
+        let mut net = [0.; 3];
+        let mut magnitude = 0.;
+        let mut potential_energy = 0.;
+        for ((target, a), v) in p.iter().zip(long).zip(reduced.chunks_exact(4)) {
+            let total: Vec3 = std::array::from_fn(|k| a[k] + v[k]);
+            for (m, x) in net.iter_mut().zip(total) {
+                *m += target.mass() * x;
+            }
+            magnitude += target.mass() * mhd_core::dot(total, total).sqrt();
+            potential_energy += 0.5 * target.mass() * v[3];
+            for x in v.iter().copied().chain(total) {
+                if !x.is_finite() {
+                    return Err("nonfinite force".into());
+                }
+                out.write_all(&x.to_le_bytes())?;
+            }
+        }
+        out.flush()?;
+        let momentum = mhd_core::dot(net, net).sqrt() / magnitude;
+        let closure = (potential_energy / energy - 1.).abs();
+        if !(momentum < 1e-10 && closure < 1e-10) {
+            return Err("force or potential closure".into());
+        }
+        let hash = initial
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect::<String>();
+        println!(
+            "side={n} mesh={pm} particles={} ranks={ranks} input={hash} exact={} pairs={} groups={} energy={energy} momentum={momentum} closure={closure} fft={fft}",
+            p.len(),
+            summed[0],
+            summed[1],
+            summed[2]
+        );
+    }
+    Ok(())
+}
+
+fn main() {
+    let universe = mpi::initialize().expect("MPI initialization");
+    let world = universe.world();
+    if let Err(e) = run(&world) {
+        eprintln!("rank {}: {e}", world.rank());
+        world.abort(1);
+    }
+}

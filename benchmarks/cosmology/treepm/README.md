@@ -108,3 +108,33 @@ is visible against the matching bucket run, with relative momentum
 difference 0.00494%. Tightening θ to 0.15 reduces that difference to
 1.62 × 10⁻⁹. Verify all three parameters in larger runs. The tests
 last only Δa = 0.0038 with collisionless matter, no gas or magnetic field.
+
+## Two-node force protocol
+
+Compare the one-process mutual traversal with a 96-rank sum using
+the same Rust example `treepm-mpi`. Use one physical core per process.
+Start with a 16³ lattice and 32³ PM. Only after passing this check,
+repeat at 64³ particles and 128³ PM. In each dimension move each
+cell-center coordinate u in the unit cube to
+50 [u − 0.72 sin(2πu)/(2π)] comoving Mpc/h. This synthetic snapshot
+concentrates matter at the periodic seams. Use G = H0 = 1,
+Ωm = 0.3, ε = 0.02 and θ = 0.3. No time evolution or gas is involved.
+
+Traverse the same tree down to a set of disjoint node-pair jobs,
+stopping at accepted groups, exact leaves or pairs of nodes with
+at most max(16, floor(N / (4 × ranks))) members each. Weigh jobs
+by the number of candidate pairs, or one for an already accepted
+multipole. Partition the periodic midpoints in Peano–Hilbert order.
+An owner completes both sides of each mutual interaction. Sum
+short accelerations and potentials over ranks and add the long field
+on rank zero. Particle positions, tree and force arrays are replicated.
+The FFT runs once on rank zero. MPI summation changes rounding.
+
+Require equal input digests and exact, represented and accepted-group
+counts. Every rank must cover at least one pair. Require relative
+L2 differences below 10⁻¹⁰ in short force, total force and potential,
+relative difference below 10⁻¹⁰ in short energy and residuals below
+10⁻¹⁰ in both total momentum rate and short potential closure. Compare
+every particle. Record job times, per-rank work and the time spent
+in reductions. The comparator tests parallel implementation error.
+Absolute force accuracy is a separate issue.

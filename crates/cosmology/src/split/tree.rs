@@ -4,6 +4,8 @@
 use super::{GaussianSplit, ShortRangeKernel};
 use crate::{ComovingParticle, Error, Vec3, finite_vector, positive, wrap};
 use mhd_core::dot;
+use mhd_parallel::partition::{Curve, EntityId, Partition, Site};
+use std::num::NonZeroUsize;
 use std::{array::from_fn, f64::consts::FRAC_2_SQRT_PI, ops::Range};
 
 const LEAF: usize = 16;
@@ -222,7 +224,30 @@ impl Field {
     }
 }
 
+/// A prefix of the serial traversal. Each job owns both signs of all
+/// forces below an unordered node pair. Never partition particle targets.
+struct Frontier {
+    limit: usize,
+    pairs: Vec<(usize, usize)>,
+    sites: Vec<Site>,
+}
+
+impl Frontier {
+    fn push(&mut self, i: usize, j: usize, position: Vec3, weight: u64) {
+        if weight == 0 {
+            return;
+        }
+        self.sites.push(Site {
+            id: EntityId::new(1, self.pairs.len() as u64),
+            position,
+            weight,
+        });
+        self.pairs.push((i, j));
+    }
+}
+
 struct Walk<'a> {
+    frontier: Option<Frontier>,
     tree: &'a Tree<'a>,
     kernel: ShortRangeKernel,
     opening: Opening,
@@ -320,6 +345,13 @@ impl Walk<'_> {
             uniform = low == high;
         }
         if i == j {
+            if let Some(front) = &mut self.frontier {
+                if a.members.len() <= front.limit || a.children.is_empty() {
+                    let n = a.members.len() as u64;
+                    front.push(i, i, a.center, n * (n - 1) / 2);
+                    return;
+                }
+            }
             if a.children.is_empty() {
                 for p in a.members.clone() {
                     for q in p + 1..a.members.end {
@@ -341,17 +373,31 @@ impl Walk<'_> {
         if d - span >= self.kernel.cutoff {
             return;
         }
-        if a.children.is_empty() && b.children.is_empty() {
+        let leaves = a.children.is_empty() && b.children.is_empty();
+        let accept = !leaves
+            && uniform
+            && span < self.opening.theta * d
+            && d - span > self.kernel.spline_radius
+            && d + span < self.kernel.cutoff;
+        if let Some(front) = &mut self.frontier {
+            if leaves || accept || a.members.len().max(b.members.len()) <= front.limit {
+                let position = from_fn(|k| wrap(a.center[k] + 0.5 * r[k], tree.length));
+                let weight = if accept {
+                    1
+                } else {
+                    a.members.len() as u64 * b.members.len() as u64
+                };
+                front.push(i, j, position, weight);
+                return;
+            }
+        }
+        if leaves {
             for p in a.members.clone() {
                 for q in b.members.clone() {
                     self.exact(tree.order[p], tree.order[q]);
                 }
             }
-        } else if uniform
-            && span < self.opening.theta * d
-            && d - span > self.kernel.spline_radius
-            && d + span < self.kernel.cutoff
-        {
+        } else if accept {
             // All pairs lie in one smooth radial branch and share one
             // periodic image, because the cutoff is below half a box.
             self.interaction(i, j, r, d);
@@ -391,6 +437,7 @@ pub(crate) fn calculate(
     gravity: f64,
     opening: Opening,
     bins: Option<(&[u8], u8)>,
+    shard: Option<(usize, NonZeroUsize)>,
 ) -> Result<ShortForces, Error> {
     positive(gravity, "tree gravitational constant")?;
     let n = particles.len();
@@ -420,7 +467,16 @@ pub(crate) fn calculate(
     let nodes = tree.nodes.len();
     let kernel = split.kernel;
     let shift = libm::erfc(kernel.cutoff * kernel.inv_diameter) / kernel.cutoff;
+    if shard.is_some_and(|(rank, ranks)| rank >= ranks.get()) {
+        return Err(Error::Invalid("octree rank"));
+    }
+    let frontier = shard.map(|(_, ranks)| Frontier {
+        limit: (n / ranks.get() / 4).max(LEAF),
+        pairs: Vec::new(),
+        sites: Vec::new(),
+    });
     let mut walk = Walk {
+        frontier,
         tree: &tree,
         kernel,
         gravity,
@@ -438,6 +494,29 @@ pub(crate) fn calculate(
         },
     };
     walk.visit(root, root);
+    if let Some((rank, ranks)) = shard {
+        let front = walk
+            .frontier
+            .take()
+            .ok_or(Error::Invalid("tree frontier"))?;
+        let owners = Partition::with_curve(
+            &front.sites,
+            [0.; 3],
+            [length; 3],
+            ranks,
+            Curve::PeanoHilbert,
+        )
+        .map_err(|_| Error::Invalid("tree partition"))?;
+        for (site, (i, j)) in front.sites.iter().zip(front.pairs) {
+            if owners
+                .owner(site.id)
+                .map_err(|_| Error::Invalid("tree ownership"))?
+                == rank
+            {
+                walk.visit(i, j);
+            }
+        }
+    }
     walk.distribute(root);
     let out = walk.out;
     if !out.energy.is_finite()
@@ -645,6 +724,46 @@ mod tests {
         assert_eq!(total, all.covered_pairs);
         for (a, b) in sum.into_iter().zip(all.acceleration) {
             assert!(norm(sub(a, b)) < 1e-10);
+        }
+    }
+
+    #[test]
+    fn hilbert_shares_recover_the_mutual_walk_without_double_counting() {
+        let mut p = clouds();
+        for v in &mut p {
+            v.position[0] += 0.5;
+        }
+        let m = mesh(0.3, Multipole::Quadrupole);
+        let reference = m.tree_short(&p, 1.3).unwrap();
+        let combined = m.forces(&p, 1.3).unwrap();
+        for n in [1, 3, 7, 96] {
+            let count = NonZeroUsize::new(n).unwrap();
+            assert!(m.tree_share(&p, 1.3, n, count).is_err());
+            let mut field = m.tree_long(&p, 1.3).unwrap();
+            let mut phi = vec![0.; p.len()];
+            let mut energy = 0.;
+            let mut pairs = 0;
+            let mut exact = 0;
+            let mut groups = 0;
+            for rank in 0..n {
+                let share = m.tree_share(&p, 1.3, rank, count).unwrap();
+                pairs += share.covered_pairs;
+                exact += share.exact_pairs;
+                groups += share.accepted_groups;
+                energy += share.energy;
+                for i in 0..p.len() {
+                    phi[i] += share.potential[i];
+                    add_scaled(&mut field[i], 1., share.acceleration[i]);
+                }
+            }
+            assert_eq!(pairs, reference.covered_pairs);
+            assert_eq!(groups, reference.accepted_groups);
+            assert_eq!(exact, reference.exact_pairs);
+            assert!((energy - reference.energy).abs() < 2e-11);
+            for i in 0..p.len() {
+                assert!(norm(sub(field[i], combined[i])) < 2e-10);
+                assert!((phi[i] - reference.potential[i]).abs() < 2e-11);
+            }
         }
     }
 

@@ -158,7 +158,56 @@ impl ParticleMesh {
             .split
             .as_ref()
             .ok_or(Error::Invalid("missing Gaussian split"))?;
-        tree::calculate(split, self.box_length, particles, gravity, opening, bins)
+        tree::calculate(
+            split,
+            self.box_length,
+            particles,
+            gravity,
+            opening,
+            bins,
+            None,
+        )
+    }
+
+    /// One Peano–Hilbert share of the reciprocal short force. Sum the
+    /// acceleration, potential, energy and interaction counts of all ranks.
+    /// The caller must pass the same particle order and configuration on
+    /// every rank. Each rank rebuilds the same tree. No MPI calls here.
+    pub fn tree_share(
+        &self,
+        particles: &[ComovingParticle],
+        gravity: f64,
+        rank: usize,
+        ranks: std::num::NonZeroUsize,
+    ) -> Result<ShortForces, Error> {
+        let opening = self
+            .opening
+            .ok_or(Error::Invalid("missing octree opening"))?;
+        let split = self
+            .split
+            .as_ref()
+            .ok_or(Error::Invalid("missing Gaussian split"))?;
+        tree::calculate(
+            split,
+            self.box_length,
+            particles,
+            gravity,
+            opening,
+            None,
+            Some((rank, ranks)),
+        )
+    }
+
+    /// Long force to add exactly once to the summed tree shares.
+    pub fn tree_long(
+        &self,
+        particles: &[ComovingParticle],
+        gravity: f64,
+    ) -> Result<Vec<Vec3>, Error> {
+        if self.opening.is_none() {
+            return Err(Error::Invalid("missing octree opening"));
+        }
+        self.mesh_forces(particles, gravity)
     }
 
     pub fn box_length(&self) -> f64 {
