@@ -189,13 +189,14 @@ figcaption { font-size: 13px; color: var(--ink-2); }
 
   <section class="panel" id="results" aria-labelledby="results-h">
     <div class="panel-head">
-      <h2 id="results-h">What changed on 12 December</h2>
-      <p class="sub">Results on the development branch. The four accepted milestones below have narrower scopes than the complete 3D solver.</p>
+      <h2 id="results-h">Results from 12–13 December</h2>
+      <p class="sub">The source snapshot closes on 12 December. The measurements below include the follow-up runs on that code.</p>
     </div>
     <div class="method">
       <p><b>3D magnetohydrodynamics.</b> One 28-case REANA campaign recovered all six failed checks with an opt-in method for regular fixed and rigidly translating grids. Deforming grids remain open.</p>
-      <p><b>Time integration.</b> Prescribed two-level clocks showed magnetic orders of 2.01–2.02. Both initial fluid-selected schedules retried steps and failed the no-retry check.</p>
+      <p><b>Time integration.</b> Prescribed two-level clocks showed magnetic orders of 2.01–2.02. Both initial fluid-selected schedules retried steps. After reserving ⅛ of each starting CFL limit, both 16³ repeats passed without retries to t = 1/64.</p>
       <p><b>Parallel execution.</b> Four small synchronized 3D restarts matched serial bytes after a switch from 96 MPI ranks to 8 ranks with 12 threads each. The cell state remains replicated.</p>
+      <p><b>Isolated encounter.</b> Two 10,000-cell disks in live halos met the sampled coalescence criterion at 7.70 Gyr. A secondary gas knot remained. This experiment uses planar isothermal gas and no stars.</p>
       <p><b>Self-gravity.</b> The planar 50 Mpc/h box reached redshift zero with 4,918 moving gas cells and 4,096 dark matter particles. A separate 64³ particle test compared TreePM forces across ranks. A 3D gas and dark matter evolution remains a target.</p>
     </div>
     <a href="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html#december-2026">Read the progress report and see the simulations →</a>
@@ -328,6 +329,12 @@ figcaption { font-size: 13px; color: var(--ink-2); }
     .attr("stroke-width", d => d.kind === "named" ? 2.2 : 2);
   nodeSel.append("circle").attr("class", "ring-focus").attr("fill", "none").attr("stroke", "none");
   nodeSel.append("circle").attr("class", "hit").attr("r", 13).attr("fill", "transparent");
+  // Keep the inner labels away from dense adjacent spokes, with a guide
+  // connecting each displaced caption to its own marker.
+  const guides = gE.selectAll("line.guide").data(nodesData.filter(d => d.r * RU < 192)).join("line")
+    .attr("class", "guide").attr("x1", px).attr("y1", py)
+    .attr("x2", d => 206 * Math.cos(d.a)).attr("y2", d => -206 * Math.sin(d.a))
+    .attr("stroke", d => col(d.area)).attr("stroke-opacity", .56);
   const labelSel = gL.selectAll("text").data(nodesData, d => d.id).join("text")
     .attr("class", d => "halo" + (d.kind === "named" ? " t2" : ""))
     .attr("font-size", d => d.kind === "named" ? 11.5 : 12.5).attr("font-style", d => d.kind === "named" ? "italic" : null)
@@ -342,8 +349,8 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   gP.append("circle").attr("r", 12).attr("fill", "var(--surface)").attr("stroke", "var(--ink)").attr("stroke-width", 2.6);
   gP.append("circle").attr("r", 6).attr("fill", "var(--ink)");
   gP.append("circle").attr("class", "ring-focus").attr("r", 17).attr("fill", "none").attr("stroke", "none");
-  gP.append("text").attr("y", -42).attr("text-anchor", "middle").attr("font-size", 15).attr("font-weight", 600).attr("class", "halo").text(P.label);
-  gP.append("text").attr("y", -24).attr("text-anchor", "middle").attr("font-size", 12).attr("class", "halo t2").text("the method being implemented");
+  gP.append("text").attr("y", -42).attr("text-anchor", "middle").attr("font-size", 15).attr("font-weight", 600).attr("class", "halo").text("Springel et al.");
+  gP.append("text").attr("y", -24).attr("text-anchor", "middle").attr("font-size", 12).attr("class", "halo t2").text("2026 · primary method");
   gC.append("circle").attr("r", CODE_R).attr("fill", "var(--ink)").attr("stroke", "var(--surface)").attr("stroke-width", 2.5);
   gC.append("text").attr("y", -4).attr("text-anchor", "middle").attr("font-size", 13.5).attr("font-weight", 600).style("fill", "var(--surface)").text("OpenMHD-RS");
   const codeLoc = gC.append("text").attr("y", 14).attr("text-anchor", "middle").attr("font-size", 11).style("fill", "var(--surface)");
@@ -464,8 +471,9 @@ figcaption { font-size: 13px; color: var(--ink-2); }
     nodeSel.select("circle.ring-focus").attr("r", d => nodeR(d.str[i], d.kind) / 2 + 7)
       .attr("stroke", d => d.id === state.selected ? "var(--ink)" : "none").attr("stroke-width", 1.6);
     gP.select("circle.ring-focus").attr("stroke", state.selected === "P26" ? "var(--ink)" : "none").attr("stroke-width", 1.6);
+    guides.attr("display", d => visible(d) ? null : "none").classed("dimmed", d => !matches(d));
     labelSel.attr("display", d => visible(d) ? null : "none").classed("dimmed", d => !matches(d))
-      .attr("dx", d => { const off = nodeR(d.str[i], d.kind) / 2 + ((d.kind !== "named" && (d.bt.rust || 0) > 0) ? 8 : 5); return Math.cos(d.a) >= -1e-9 ? off : -off; })
+      .attr("dx", d => { const off = Math.max(212 - d.r * RU, nodeR(d.str[i], d.kind) / 2 + ((d.kind !== "named" && (d.bt.rust || 0) > 0) ? 8 : 5)); return Math.cos(d.a) >= -1e-9 ? off : -off; })
       .attr("font-weight", d => d.id === state.selected ? 600 : null);
     const loc = D.loc[i].reduce((a, b) => a + b, 0);
     codeLoc.text(fmt(loc) + " lines");

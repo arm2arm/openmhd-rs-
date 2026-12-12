@@ -110,3 +110,21 @@ bound in full, with the original stops and the same target time,
 control clocks and accuracy requirements. This reserve is a project
 choice for the opt-in local clock. Bump the local checkpoint format
 to reject histories that would reconstruct the old bin map.
+
+### Measured outcome on 0de1662a25
+
+The [12 short checks](../../../tests/reference/m4_drift/0de1662a25/short.json)
+and [12 controlled refinement cases](../../../tests/reference/m4_drift/0de1662a25/refine.json)
+passed again. The two additional [CFL-selected REANA runs](../../../tests/reference/m4_drift/0de1662a25/cfl.json)
+passed against the same-build global references without a retry.
+
+| 16³ vortex | Events | Mixed intervals | Peak pending cells | Relative magnetic error | Limited-face divergence RMS |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fixed | 41 | 10 | 388 | 1.59 × 10⁻⁵ | 0.001643 |
+| Rigid rest | 45 | 11 | 1,043 | 1.94 × 10⁻⁵ | 0.001678 |
+
+The maximum normalized budget error was 1.09 × 10⁻¹³.
+These short controls stop at t = 1/64 and use one process. They leave
+full-duration stability, work reduction, deforming volumes and MPI
+subcycling open. The separate MPI manifest had an argument lint and
+a test import failure, recorded [here](../../../tests/reference/m4_drift/0de1662a25/separate-mpi-failures.json).

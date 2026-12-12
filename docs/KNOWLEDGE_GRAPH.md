@@ -40,11 +40,11 @@ measures physical validation.
 | Development | Measured scope | Remaining work |
 | --- | --- | --- |
 | [3D MHD recovery](../benchmarks/m2/c03/RECOVERY.md) | All six missed checks passed together on the 28-case opt-in Drift build. | Deforming grids, further wave and topology checks. |
-| [Individual clocks](../benchmarks/m4/drift-steps/README.md) | Prescribed two-level clocks achieved magnetic orders near two. Both initial fluid-selected schedules failed the no-retry rule. | Retest the reserved CFL width. Qualify moving volumes and mixed clocks across ranks. |
+| [Individual clocks](../benchmarks/m4/drift-steps/README.md) | Prescribed two-level clocks achieved magnetic orders near two. Both initial fluid-selected schedules failed the no-retry rule. | Both [reserved-width repeats](../tests/reference/m4_drift/0de1662a25/cfl.json) subsequently passed. Qualify longer runs, moving volumes and mixed clocks across ranks. |
 | [MPI face solves](../benchmarks/m4/drift-steps/slurm/README.md) | All four small synchronized 3D restarts matched serial bytes across a rank layout change. | Distribute state, projection and reconstruction. |
 | [Planar gas and matter](../benchmarks/cosmology/planar-gas/README.md) | A 50 Mpc/h square reached redshift zero, from 4,096 to 4,918 moving gas cells with 4,096 particles. | Validate 3D coupling and expansion work. |
 | [TreePM](C1_TREEPM.md) | The static 64³ particle field agreed across 96 ranks. Small particle trajectories exercised block clocks. | Matched 3D power and timestep tests are unresolved. The 64³ gas plus 64³ matter target is open. |
-| [Isolated galaxy pair](../benchmarks/galaxy/isolated-merger/README.md) | An exploratory encounter with planar gas and live 3D halos is registered. | Check sustained coalescence and separate numerical contraction from tidal evolution. |
+| [Isolated galaxy pair](../benchmarks/galaxy/isolated-merger/README.md) | An exploratory encounter with planar gas and live 3D halos is registered. | The subsequent run met the sampled coalescence criterion at 7.70 Gyr. Check the surviving gas knot and long-duration disk contraction. |
 
 ![Development timeline: milestones, lines of Rust by subsystem, commits per day, implementation map and the first appearance of each work](images/knowledge_graph/development_timeline.png)
 
@@ -60,7 +60,7 @@ commit, a hollow band is a specification without code, and a star marks the acce
 One frame per six hours. [MP4 version](images/knowledge_graph/knowledge_graph_evolution.mp4).
 
 [`images/knowledge_graph/index.html`](images/knowledge_graph/index.html) is the interactive version: a time
-slider, area filters, search, details for each work with links to the files that cite it, the linked
+slider, area filters, search, details for each work with links to publicly available matching files, the linked
 code-growth chart and implementation map, and a sortable table of every work. GitHub shows its source; download
 the `images/knowledge_graph/` folder and open the page in a browser. It loads D3 from cdnjs and fonts from Google Fonts.
 

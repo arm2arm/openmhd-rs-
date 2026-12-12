@@ -20,6 +20,10 @@ irregular and deforming geometry.
 [Individual MHD timesteps](../benchmarks/m4/drift-steps/README.md)
 passed the short controls and prescribed two-level refinement.
 Both initial fluid-selected schedules failed the no-retry check.
+With a one-eighth reserve at bin selection,
+[both 16³ repeats](../tests/reference/m4_drift/0de1662a25/cfl.json)
+passed without retries over 10 and 11 mixed intervals respectively.
+The target time was only 1/64.
 [Rank-owned 3D face sweeps](../benchmarks/m4/drift-steps/slurm/README.md)
 reproduced four synchronized serial continuations on 96 cores, including
 a change of rank layout at restart. Distributed state and mixed-clock
