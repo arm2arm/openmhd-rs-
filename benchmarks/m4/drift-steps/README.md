@@ -1,0 +1,89 @@
+# Individual timesteps on the C03 Drift method (#14, #104)
+
+Use the Rust port of [draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100)
+from `aaf0eafd9b8858b0ded8b13259aaf112583e0744`. Its
+[method](https://github.com/arm2arm/openmhd-rs-/blob/aaf0eafd9b8858b0ded8b13259aaf112583e0744/benchmarks/m4/mhd_local_steps/FREEZE.md)
+assigns dyadic intervals from the cell CFL limits, restricts neighbours
+to a factor of two, and posts one shared face integral with opposite signs
+at the faster clock. Pending deposits are part of the predicted state and
+checkpoint. Equal clocks dispatch to the ordinary Heun update. Keep the
+[earlier cap-ladder failures](https://github.com/arm2arm/openmhd-rs-/blob/aaf0eafd9b8858b0ded8b13259aaf112583e0744/benchmarks/m4/mhd_local_steps/RESULTS.md)
+separate from this experiment with measured clock widths.
+
+## Changes under review
+
+The CLI accepts `--projected-initial-v1 --cartesian-drift-hlld-v1 --mhd-local-steps-v1`
+in that order. Append `--half-box-clocks-v1` for a controlled split.
+The switch is explicit and applies only to Drift. Default CFL scheduling
+still operates in both cases. Verify the actual saved method, cap, target,
+per-owner ceilings and closure as well as the case digest on resume.
+The historical compact dual-energy path remains opt-in. Drift uses total
+energy. Keep the ordinary C03 path and its existing time-step failures
+unchanged. No environment variable enables implicit global retries.
+
+The execution schedule and the MPI weight forecast use the same
+`mhd_parallel::time_bins::dyadic_work` limiter. The face work counts
+refer to committed face intervals. Actual Riemann calls additionally
+include full-stencil evaluations for the curl and screened correction,
+and any second donor solve on a face. Measure the latter separately.
+Each reported event includes the largest true residual of its solves,
+including the projection that starts a mixed interval.
+
+## Frozen short campaign
+
+Require a single complete six-case C03 recovery and an immutable clean
+build with formatting, strict Clippy and the local-step regression tests
+before the physical cases. Run each independent case in its own REANA
+workflow with four CPUs and 5 GiB, single-thread BLAS. The 8³ short
+controls use two Rayon workers to reproduce the original trace header.
+The 16³ refinements use four. A restart is a dependent replay on one
+worker. Preserve all failed cases.
+
+1. Reproduce the original Drift 8³ short vortex and blast scientific
+   streams for fixed and rigid-rest charts with local time stepping
+   disabled. Check one-bin endpoint bytes against the corresponding
+   synchronized endpoint. Require the exact 2:1 bins in a separate
+   four-macro control, a nonempty flux register after event two,
+   restart on one thread with identical concatenated stream and final
+   checkpoint, and rejection of the wrong clock law and face method.
+2. On each chart run a 16³ periodic Orszag–Tang vortex to t = 1/64.
+   Use [the C03 initial data, units and model](../../m2/c03/RECOVERY.md),
+   binary64, γ = 5/3, the projected field, mesh-scaled correction and
+   the Drift reconstruction. Keep the fixed Cartesian Voronoi metric
+   in each simulation chart. No gravity, topology changes or MPI.
+   Choose H = 1/2048, H/2 and H/4 with x < 0.5 limited to half of each
+   width. Compare against synchronized Heun at H/32 on that chart.
+   Include a synchronized run at H and one-bin local run at H.
+3. Require the exact endpoint and times, zero retries, the prescribed
+   half-box counts throughout, positive gas states, maximum absolute
+   normalized budget 10⁻¹⁰ and true projection residual 10⁻⁹. Check
+   the unit volume and the mean field. Report the volume-weighted
+   dimensionless cell least-squares, face-mean and limited-face
+   divergence RMS using the effective radius and 10⁻¹² field-scale
+   denominator floor of C03. Require limited-face RMS ≤ 0.1.
+   Compare density, pressure, velocity and magnetic field in volume
+   L1 relative to the refined solution's corresponding L1 norm.
+   Require all errors < 0.005 and decreasing magnetic error with
+   measured order ≥ 1.8 on each halving. Treat a failed clock or
+   physical check as a failure even if its endpoint appears accurate.
+
+For a 16³ split the count of fine-interval faces is 3N³/2 + N².
+Each half-interval has 2N² posts crossing a bin boundary, including
+the periodic seam. Require 3N³/2 cell closes and 9N³/2 + N² face
+posts per macro, with empty registers at synchronization. Measure
+work and wall times independently of accuracy. A forced partition
+is a convergence diagnostic. Production speed, CFL-driven clocks,
+deforming metrics and distributed ownership require separate evidence.
+
+## CFL-selected follow-up
+
+After both short and refinement reviews pass, run two additional 16³
+vortices at t = 1/64 using only the cell CFL limits and a loose ceiling
+of 1/128. Omit the imposed half-box multiplier. Reuse the two matched
+1,024-step workflows. Measure every bin population and accepted macro
+width. Require at least two mixed intervals with pending flux at some
+intermediate event. Check the dyadic event and closure counts, one post
+for each sample in a mixed interval, empty registers at synchronization
+and no retries. Apply the same positivity, divergence, mean, budget,
+projection and 0.005 relative field error limits. A single CFL-selected
+path gives no temporal order.

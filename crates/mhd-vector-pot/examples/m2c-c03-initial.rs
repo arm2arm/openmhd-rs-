@@ -28,6 +28,8 @@ use std::{fs, io::ErrorKind};
 #[path = "m2c_c03/advection.rs"]
 mod advection;
 use advection::{AdvectedField, Targets};
+#[path = "m2c_c03/local_steps.rs"]
+mod local_steps;
 
 const GAMMA: f64 = 5. / 3.;
 const EPSILON: f64 = 0.2;
@@ -1150,6 +1152,7 @@ fn evolve(
             Ok(file)
         }).transpose()?;
     let mut step = first;
+    let m4_timer = local_steps::profile_timer();
     let steps = segment.map_or(usize::MAX, |spec| spec.steps);
     while sim.time() < end && step - first < steps {
         let start = sim.time();
@@ -1256,6 +1259,7 @@ fn evolve(
     if let Some(mut file) = timings {
         file.flush()?;
     }
+    local_steps::profile_elapsed(m4_timer);
     let finished = sim.time().to_bits() == end.to_bits();
     if finished {
         write_endpoint(out, &sim, step)?;
@@ -1316,6 +1320,21 @@ fn main() -> Result<()> {
         return Err("--dual-energy-v1 requires the projected-initial profile".into());
     }
     let args = &args[usize::from(dual)..];
+    let local = args.first().is_some_and(|arg| arg == local_steps::OPTION);
+    if local && profile != Profile::ProjectedInitial {
+        return Err("--mhd-local-steps-v1 requires --projected-initial-v1".into());
+    }
+    if local && special && (face != FluxProfile::Drift || dual) {
+        return Err("local HLLD runs require Drift without dual energy".into());
+    }
+    let args = &args[usize::from(local)..];
+    let split = args.first().is_some_and(|arg| arg == local_steps::SPLIT);
+    if split && (!local || face != FluxProfile::Drift) {
+        return Err(
+            "--half-box-clocks-v1 requires --cartesian-drift-hlld-v1 --mhd-local-steps-v1".into(),
+        );
+    }
+    let args = &args[usize::from(split)..];
     let (targets, args) = match args {
         [option, path, rest @ ..] if option == "--targets" => {
             if profile != Profile::ProjectedInitial {
@@ -1331,12 +1350,22 @@ fn main() -> Result<()> {
         }
         _ => (None, args),
     };
+    if local
+        && !args
+            .first()
+            .is_some_and(|command| matches!(command.as_str(), "evolve" | "segment" | "resume"))
+    {
+        return Err(
+            "--mhd-local-steps-v1 supports evolve, segment and resume on fixed or rigid-rest meshes. Remeshing, refinement and MPI time bins are unsupported".into(),
+        );
+    }
     if let [command, name, side, threads, motion] = args {
         if command != "initial"
             || profile != Profile::ProjectedInitial
             || watch.is_some()
             || dual
             || special
+            || local
         {
             return Err(
                 "initial FIXTURE N THREADS MOTION requires the projected-initial profile".into(),
@@ -1378,7 +1407,7 @@ fn main() -> Result<()> {
                 "expected FIXTURE N THREADS, evolve/audit FIXTURE N THREADS MOTION END_TIME CAP_COUNT, ",
                 "segment/audit-segment FIXTURE N THREADS MOTION END_TIME CAP_COUNT STEPS OUTPUT, or ",
                 "resume/audit-resume FIXTURE N THREADS MOTION END_TIME CAP_COUNT STEPS PARENT OUTPUT. ",
-                "Prefix --projected-initial-v1 [--dual-energy-v1 | --hlld-weight-one-v1 | --cartesian-adaptive-hlld-v1 | --cartesian-mass-frame-v1 | --cartesian-cold-hlld-v1 | --cartesian-resolved-hlld-v1 | --cartesian-guide-hlld-v1 | --cartesian-slip-hlld-v1 | --cartesian-centered-hlld-v1 | --cartesian-drift-hlld-v1] [--targets F02_TARGETS]. ",
+                "Prefix --projected-initial-v1 [--dual-energy-v1 | --hlld-weight-one-v1 | --cartesian-adaptive-hlld-v1 | --cartesian-mass-frame-v1 | --cartesian-cold-hlld-v1 | --cartesian-resolved-hlld-v1 | --cartesian-guide-hlld-v1 | --cartesian-slip-hlld-v1 | --cartesian-centered-hlld-v1 | --cartesian-drift-hlld-v1] [--mhd-local-steps-v1 [--half-box-clocks-v1]] [--targets F02_TARGETS]. ",
                 "The full HLLD weight is an experimental projected blast/vortex profile. ",
                 "(--dual-energy-v1 adds the opt-in dual-energy closure to an evolve run), ",
                 "which also takes initial FIXTURE N THREADS MOTION. ",
@@ -1403,7 +1432,11 @@ fn main() -> Result<()> {
                 dual,
                 face,
             };
-            evolve(&mut output, &case, segment)?;
+            if local {
+                local_steps::evolve(&mut output, &case, segment, split)?;
+            } else {
+                evolve(&mut output, &case, segment)?;
+            }
         } else if watch.is_some() || dual {
             return Err("--watch applies to evolve, segment and resume commands".into());
         } else {

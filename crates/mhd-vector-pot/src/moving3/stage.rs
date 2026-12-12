@@ -839,7 +839,7 @@ impl StageGeometry<'_> {
         induction_transport: InductionTransport3,
         entropy: Option<(&[f64], crate::dual_energy::DualEnergy)>,
     ) -> Result<Rates> {
-        self.rates_observing(
+        self.rates_observing::<true>(
             state,
             closed,
             model,
@@ -851,7 +851,7 @@ impl StageGeometry<'_> {
     }
 
     #[allow(clippy::too_many_arguments)]
-    pub(super) fn rates_observing(
+    pub(super) fn rates_observing<const KEYED: bool>(
         &self,
         state: &[CellState3],
         closed: &Closure,
@@ -1203,7 +1203,7 @@ impl StageGeometry<'_> {
                     crate::dual_energy::shock_side(gamma, shock_mach, cell(l), cell(r), f.normal);
                 (f.area * mass * face_entropy, side)
             });
-            Ok((entry, target, sample, fallback, dual))
+            Ok((entry, target, sample, fallback, dual, donor_weight > 0.))
         };
         // Face rows in face order; the maps are built once after the commit.
         let mut face_rows = Vec::with_capacity(mesh.faces().len());
@@ -1211,6 +1211,7 @@ impl StageGeometry<'_> {
         let mut solutions = Vec::with_capacity(mesh.faces().len());
         let mut db = vec![[0.; 3]; n];
         let mut face_reconstruction_fallbacks = 0;
+        let mut riemann_solves = 0;
         let mut dual = entropy.map(|_| DualRates {
             entropy_flux: BTreeMap::new(),
             entropy_averages: BTreeMap::new(),
@@ -1219,6 +1220,7 @@ impl StageGeometry<'_> {
             shocked: vec![false; n],
             pre_shock: vec![false; n],
             shock_faces: 0,
+            face_shock_sides: Vec::with_capacity(mesh.faces().len()),
         });
         // One shared flux per canonical face. Scatter the two incidences in
         // their original order to preserve each cell's floating-point sum.
@@ -1228,7 +1230,8 @@ impl StageGeometry<'_> {
             STAGE_GRAIN,
             solve_face,
             |j, result| -> Result<()> {
-                let (entry, target, sample, fallback, face_dual) = result?;
+                let (entry, target, sample, fallback, face_dual, donor) = result?;
+                riemann_solves += 1 + usize::from(donor);
                 let f = &mesh.faces()[j];
                 let l = f.left;
                 let r = f.right.expect("periodic operator");
@@ -1238,6 +1241,7 @@ impl StageGeometry<'_> {
                 }
                 if let (Some(rates), Some((flux, side))) = (dual.as_mut(), face_dual) {
                     entropy_rows.push([flux]);
+                    rates.face_shock_sides.push(side);
                     if let Some(right_high) = side {
                         let (high, low) = if right_high { (r, l) } else { (l, r) };
                         rates.shocked[high] = true;
@@ -1264,6 +1268,11 @@ impl StageGeometry<'_> {
         });
         let (maps, cells) = parallel::overlap(
             || {
+                if !KEYED {
+                    // A fixed-metric local sample uses its canonical rows
+                    // directly. Only the synchronized state needs keyed maps.
+                    return (BTreeMap::new(), BTreeMap::new(), None, BTreeMap::new());
+                }
                 let keyed = |rows: &[[f64; 8]]| -> BTreeMap<_, _> {
                     g.faces()
                         .iter()
@@ -1383,6 +1392,7 @@ impl StageGeometry<'_> {
                 let mut raw = Vec::with_capacity(n);
                 let mut chi = Vec::with_capacity(n);
                 let mut target = Vec::with_capacity(n);
+                let mut cell_timestep_limits = Vec::with_capacity(n);
                 let mut timestep_limit = f64::INFINITY;
                 parallel::visit_ordered(
                     n,
@@ -1392,6 +1402,7 @@ impl StageGeometry<'_> {
                     |_, result| -> Result<()> {
                         let (rate, cleaning_rate, physical, bound) = result?;
                         timestep_limit = timestep_limit.min(bound);
+                        cell_timestep_limits.push(bound);
                         chi.push(cleaning_rate);
                         raw.push(rate.combine(rate.transport));
                         target.push(physical);
@@ -1403,15 +1414,15 @@ impl StageGeometry<'_> {
                 let defect: Vec<_> = (0..n)
                     .map(|i| sub(sub(target[i], geom_rate[i]), raw_curl[i]))
                     .collect();
-                Ok((raw, chi, defect, timestep_limit))
+                Ok((raw, chi, defect, timestep_limit, cell_timestep_limits))
             },
         );
         let averages_rows = averages;
         let (face_flux, entropy_flux, entropy_averages, averages) = maps;
-        let (raw, chi, defect, timestep_limit) = cells?;
-        if let (Some(rates), Some(entropy_averages)) = (dual.as_mut(), entropy_averages) {
+        let (raw, chi, defect, timestep_limit, cell_timestep_limits) = cells?;
+        if let Some(rates) = dual.as_mut() {
             rates.entropy_flux = entropy_flux;
-            rates.entropy_averages = entropy_averages;
+            rates.entropy_averages = entropy_averages.unwrap_or_default();
             rates.entropy_rows = entropy_rows;
             rates.entropy_average_rows = entropy_average_rows;
         }
@@ -1420,6 +1431,8 @@ impl StageGeometry<'_> {
         }
         Ok(Rates {
             timestep_limit,
+            cell_timestep_limits,
+            riemann_solves,
             raw,
             chi,
             defect,
