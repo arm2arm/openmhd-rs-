@@ -122,3 +122,76 @@ The [ten release mesh tests and two debug example tests](../../../tests/referenc
 passed separately. The workspace suite on this source passed 828 tests
 with overflow checks and debug assertions enabled at test optimization
 level 1. Its ten ignored entries correspond to the separate mesh jobs.
+
+## Results with four-width support
+
+All [12 independent REANA jobs on d81879a434](../../../tests/reference/m2_planar_motion/d81879a434/report.json)
+finished on one executable. The two problems, two motion laws and three
+resolutions comprise 3,584 accepted steps. At 64 × 4 × 4 the box contains
+1,024 three-dimensional cells. The solution varies along x only. Motion
+compresses and expands the cells while preserving their identities.
+
+[Watch the recorded wave and shock](../../../docs/images/planar_motion_20261212/wave-and-shock.mp4).
+Each frame uses a saved state, with a pause on the last one. Both
+panels span their own full physical time interval. The dashed curves
+in the lower panels are the analytic trajectories. The thin lines join
+the actual generator positions. The color scale is local to each panel.
+
+![Measured moving-cell density and exact wave and shock solutions](../../../docs/images/planar_motion_20261212/profiles.png)
+
+The relative density L1 is the sum of the actual volume times the
+absolute difference of measured and exact average densities, divided
+by the exact total mass. The shock error covers the **whole periodic
+domain**, including both rarefactions, both contacts and both shocks.
+The picture enlarges just the right fan. Each shock position in the
+last column uses the face with the largest outward pressure drop past
+the exact contact, in units of h = 1/N. Positive means ahead.
+
+| Axial N | Wave, centroid | Wave, fluid | Sod, centroid | Sod, fluid | Centroid shock position error / h |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 16 | 0.14932% | 0.14928% | 4.42516% | 4.43337% | −0.339 |
+| 32 | 0.04157% | 0.04158% | 2.54372% | 2.46987% | −0.219 |
+| 64 | 0.01003% | 0.01003% | 2.11995% | 2.08826% | +0.125 |
+
+The regularized wave has observed orders 1.84 and 2.05 across the two
+doublings. The fitted peak at 64 is 1.10354 at x = 0.38457 against
+1.10408 at 0.39000. The Sod errors decrease more slowly, with orders
+0.80 and 0.26. At N = 64 the strongest pressure drop is at x = 0.86146
+against 0.85951. The separate interpolated midpoint is 0.85876.
+The pressure transition narrows from 0.09504 to 0.04368 to 0.01751
+box lengths across the ladder. The density jump at the contact is
+smeared and the post-shock pressure has small oscillations. These short
+experiments establish neither a universal order nor an arbitrary-mesh
+MHD shock qualification.
+
+![Cell widths and pressure in the shock tube, plus centering histories in both runs](../../../docs/images/planar_motion_20261212/regularization.png)
+
+The 64-plane regularized Sod run spans 0.453 to 1.948 h in final cell
+width. RMS generator-to-centroid distance is 45.4% lower than in the
+fluid-following shock run and 86.5% lower for the wave. The regularized
+Sod density error is slightly larger at 32 and 64. Centering improves
+the geometry measure without a consistent improvement in density error.
+
+Across all 12 jobs the peak relative mass and total energy drifts
+were 1.09e−14 and 7.51e−15. Maximum momentum drift divided by initial
+mass was 7.85e−17 in code velocity units. Maximum geometric residual
+was 1.36e−14 and field deviation was 8.33e−17. The uniform parallel
+field exercises field preservation. A transverse magnetic shock,
+changing neighbors, local clocks, splitting, merging and gravitational
+forces each require their own experiment.
+
+The frozen build passed formatting, strict all-target all-feature Clippy,
+the uniform-state and rollback test, and three release example checks.
+The locked workspace suite passed 828 with 10 ignored in the optimized
+test profile with debug assertions and overflow checks. [All ten
+release mesh cases and the three debug example tests](../../../tests/reference/m2_planar_motion/d81879a434/mesh-tests.json)
+passed separately. Replay with NumPy. The plots also require Matplotlib
+and the optional movie uses FFmpeg.
+
+```sh
+archive=tests/reference/m2_planar_motion/d81879a434
+plots=docs/images/planar_motion_20261212
+python3 -B benchmarks/m2/planar-motion/replay.py "$archive"
+python3 -B benchmarks/m2/planar-motion/plot.py "$archive" 64 "$plots/profiles.png" --movie "$plots/wave-and-shock.mp4"
+python3 -B benchmarks/m2/planar-motion/regularization.py "$archive" "$plots/regularization.png"
+```

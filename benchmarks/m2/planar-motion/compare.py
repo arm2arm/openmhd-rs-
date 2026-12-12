@@ -75,13 +75,15 @@ def exact_average(case, time, center, width):
     """Gauss integration on each moving interval, breaking at every fan boundary."""
     left, right = center - width / 2, center + width / 2
     if case == "wave":
-        return wave(center[:, None] + width[:, None] * NODES / 2, time) @ WEIGHTS / 2
+        values = wave(center[:, None] + width[:, None] * NODES / 2, time)
+        return np.sum(values * WEIGHTS, axis=-1) / 2
     require(left.min() > -0.1 and right.max() < 1.1, "fan image inventory")
     breaks = np.r_[0.75 + time * EDGES, 0.25 - time * EDGES]
     knots = np.sort(np.column_stack((left, right, np.clip(breaks, left[:, None], right[:, None]))))
     a, b = knots[:, :-1], knots[:, 1:]
     sample = (a + b)[..., None] / 2 + (b - a)[..., None] * NODES / 2
-    return ((b - a) * (sod(sample, time) @ WEIGHTS)).sum(axis=1) / (2 * width)
+    values = np.sum(sod(sample, time) * WEIGHTS, axis=-1)
+    return ((b - a) * values).sum(axis=1) / (2 * width)
 
 
 def load(path, case, n):

@@ -70,10 +70,15 @@ quantities and magnetic state.
 - [Rotating disk with radial pulses](images/rotating_voronoi_disk/pulsing-voronoi-disk.mp4).
   Gas evolves across Lloyd-regularized moving Voronoi faces in 2D with
   [prescribed radial gravity](galaxy/ROTATING_VORONOI_DISK_MOVIES.md).
-- [Planar 3D wave and Sod diagnostic](../benchmarks/m2/planar-motion/README.md).
-  The experiment compares the centroid velocity correction with fluid-following
-  motion, using fixed cell counts, an axial guide field and global time.
-  The registered C03 blast and vortex grids only translate or stay fixed.
+- [Moving sound wave and shock tube](images/planar_motion_20261212/wave-and-shock.mp4).
+  All [12 planar comparisons](../benchmarks/m2/planar-motion/README.md#results-with-four-width-support)
+  finished on REANA with the four-width cubic reconstruction. At
+  64 × 4 × 4 the regularized wave and Sod density errors were 0.010%
+  and 2.12%. The moving cells have fixed connectivity and an axial
+  guide field. [Centering improved](images/planar_motion_20261212/regularization.png),
+  with a slight increase in shock-tube density error versus the
+  fluid-following control at 32 and 64. The four narrower-stencil
+  shock failures remain in the archive. This is separate from C03.
 - [Orszag–Tang refinement movie](galaxy/ORSZAG_TANG_MESH_MOVIE.md).
   The polygons split and merge in a passive replay. The MHD evolution
   stays on the underlying fixed grid. Conservative split and merge during
