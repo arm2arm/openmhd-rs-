@@ -59,6 +59,27 @@ intra-node communication. They are not a physical network measurement.
 The work ratio counts scheduled items, which can differ in cost.
 A nearly even count alone cannot guarantee speedup.
 
+## Scaling on the same initial conditions
+
+[Job 1682](../../../../tests/reference/c1_planar_gas/104cc5672f/gas-1682.json)
+used the same binary. The launcher captured the affinity of each process
+before executing the solver. All ten layouts had disjoint CPU masks,
+and each two-node layout used 48 cores on each host. Slurm warned that
+some steps requested more CPUs per task than the original one-thread
+allocation. The saved masks verify that the steps were actually placed
+on the requested cores. All frames and step ledgers matched job 1680.
+
+![Coupled gas timings and aggregate received bytes](../../../../docs/images/c1_gas_20261212/scaling.png)
+
+Start this particular 64² run with **8 ranks and 12 threads per rank**,
+four ranks per node. The two measurements were 69.62 and 69.81 s,
+compared with 92.44 and 92.82 s for 96 ranks. The 16 × 6 observation
+was close at 70.72 s, while receiving more than twice the aggregate
+payload. The one-rank threaded measurements used the distributed
+path, including its packing costs. They do not measure the performance
+of the separate non-MPI executable. Test larger problems independently.
+The next scaling target is reducing replicated work and exchange volume.
+
 ## Reproduction
 
 Run `python3 benchmarks/cosmology/planar-gas/slurm/review.py` from the

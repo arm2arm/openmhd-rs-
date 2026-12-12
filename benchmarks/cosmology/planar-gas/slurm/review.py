@@ -135,3 +135,4 @@ if __name__ == "__main__":
     matrix()
     base = read(CLUSTER / "gas-1680.json")
     coupled(base, base, False)
+    coupled(base, read(CLUSTER / "gas-1682.json"), True)

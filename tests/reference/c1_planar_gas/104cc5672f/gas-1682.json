@@ -1,0 +1,3411 @@
+{
+  "job": "1682",
+  "hosts": "nnew[001-002]",
+  "revision": "104cc5672fc278adc59438d5c00bff1d24d4fe4a",
+  "binary": "bc1bfff5db57b942fd995c5c05eb2d2dbafa96fb7fe61c878c4f99e14a844e2a",
+  "initial_sha256": "a26675b69512e8d5e7abe97cef84e63445e1def4a6bef80b7c32d1dbaf3aca7e",
+  "epochs_sha256": "fa4d1ea04171e6914ad37f2528cb696ef0cd38a1390950362a19ca146d195f7c",
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-4.el9_9)",
+  "mpi": "mpicc: Open MPI 5.0.10 (Language: C)",
+  "profile": "adaptive",
+  "cap": 0.02,
+  "launcher": "srun --mpi=pmix_v4 --cpu-bind=cores",
+  "curve": "peano-hilbert",
+  "runs": [
+    {
+      "ranks": 1,
+      "threads": 8,
+      "nodes": 1,
+      "rank_stats": [
+        {
+          "rank": 0,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "work": 22228046,
+          "received": 0,
+          "exchange": 0.86035242,
+          "seconds": 120.233472301
+        }
+      ],
+      "wall": 122.3557121049962,
+      "frames": "21426c5274554be13054d7484099fff9058f47559afd22ae66d9694a1ce85f6f",
+      "ledger": "3e19a045d0887cce183c74f499a2fa93bf5ab325f7486239c975855f57074fa5",
+      "steps": 982,
+      "cells": 4918,
+      "epochs": 73,
+      "errors": {
+        "mass_error": 2.6201263381153694e-14,
+        "energy_error": 5.8540937298092e-15,
+        "momentum_error": 5.3045705104381234e-17,
+        "gcl": 1.9999746303511756e-10,
+        "remap": 4.545253062815391e-13
+      },
+      "peak_final": 138.57093976451588,
+      "bytes": 0,
+      "matched": true
+    },
+    {
+      "ranks": 1,
+      "threads": 24,
+      "nodes": 1,
+      "rank_stats": [
+        {
+          "rank": 0,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          "work": 22228046,
+          "received": 0,
+          "exchange": 0.885572451,
+          "seconds": 124.525038753
+        }
+      ],
+      "wall": 126.66236040799413,
+      "frames": "21426c5274554be13054d7484099fff9058f47559afd22ae66d9694a1ce85f6f",
+      "ledger": "3e19a045d0887cce183c74f499a2fa93bf5ab325f7486239c975855f57074fa5",
+      "steps": 982,
+      "cells": 4918,
+      "epochs": 73,
+      "errors": {
+        "mass_error": 2.6201263381153694e-14,
+        "energy_error": 5.8540937298092e-15,
+        "momentum_error": 5.3045705104381234e-17,
+        "gcl": 1.9999746303511756e-10,
+        "remap": 4.545253062815391e-13
+      },
+      "peak_final": 138.57093976451588,
+      "bytes": 0,
+      "matched": true
+    },
+    {
+      "ranks": 1,
+      "threads": 48,
+      "nodes": 1,
+      "rank_stats": [
+        {
+          "rank": 0,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47
+            ]
+          },
+          "work": 22228046,
+          "received": 0,
+          "exchange": 0.938711801,
+          "seconds": 177.977469965
+        }
+      ],
+      "wall": 180.11442962300498,
+      "frames": "21426c5274554be13054d7484099fff9058f47559afd22ae66d9694a1ce85f6f",
+      "ledger": "3e19a045d0887cce183c74f499a2fa93bf5ab325f7486239c975855f57074fa5",
+      "steps": 982,
+      "cells": 4918,
+      "epochs": 73,
+      "errors": {
+        "mass_error": 2.6201263381153694e-14,
+        "energy_error": 5.8540937298092e-15,
+        "momentum_error": 5.3045705104381234e-17,
+        "gcl": 1.9999746303511756e-10,
+        "remap": 4.545253062815391e-13
+      },
+      "peak_final": 138.57093976451588,
+      "bytes": 0,
+      "matched": true
+    },
+    {
+      "ranks": 2,
+      "threads": 48,
+      "nodes": 2,
+      "rank_stats": [
+        {
+          "rank": 0,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47
+            ]
+          },
+          "work": 11104644,
+          "received": 1729980539,
+          "exchange": 1.128240116,
+          "seconds": 116.880249516
+        },
+        {
+          "rank": 1,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47
+            ]
+          },
+          "work": 11123402,
+          "received": 1728844191,
+          "exchange": 2.652297286,
+          "seconds": 116.878823551
+        }
+      ],
+      "wall": 119.02537054201821,
+      "frames": "21426c5274554be13054d7484099fff9058f47559afd22ae66d9694a1ce85f6f",
+      "ledger": "3e19a045d0887cce183c74f499a2fa93bf5ab325f7486239c975855f57074fa5",
+      "steps": 982,
+      "cells": 4918,
+      "epochs": 73,
+      "errors": {
+        "mass_error": 2.6201263381153694e-14,
+        "energy_error": 5.8540937298092e-15,
+        "momentum_error": 5.3045705104381234e-17,
+        "gcl": 1.9999746303511756e-10,
+        "remap": 4.545253062815391e-13
+      },
+      "peak_final": 138.57093976451588,
+      "bytes": 3458824730,
+      "matched": true
+    },
+    {
+      "ranks": 4,
+      "threads": 24,
+      "nodes": 2,
+      "rank_stats": [
+        {
+          "rank": 0,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          "work": 5548098,
+          "received": 2594842842,
+          "exchange": 2.047445659,
+          "seconds": 74.432411597
+        },
+        {
+          "rank": 1,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47
+            ]
+          },
+          "work": 5556546,
+          "received": 2594034211,
+          "exchange": 2.156435528,
+          "seconds": 74.430675811
+        },
+        {
+          "rank": 2,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          "work": 5563461,
+          "received": 2593967884,
+          "exchange": 2.883332862,
+          "seconds": 74.430495144
+        },
+        {
+          "rank": 3,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47
+            ]
+          },
+          "work": 5559941,
+          "received": 2593772821,
+          "exchange": 2.527728336,
+          "seconds": 74.430477666
+        }
+      ],
+      "wall": 76.71423461998347,
+      "frames": "21426c5274554be13054d7484099fff9058f47559afd22ae66d9694a1ce85f6f",
+      "ledger": "3e19a045d0887cce183c74f499a2fa93bf5ab325f7486239c975855f57074fa5",
+      "steps": 982,
+      "cells": 4918,
+      "epochs": 73,
+      "errors": {
+        "mass_error": 2.6201263381153694e-14,
+        "energy_error": 5.8540937298092e-15,
+        "momentum_error": 5.3045705104381234e-17,
+        "gcl": 1.9999746303511756e-10,
+        "remap": 4.545253062815391e-13
+      },
+      "peak_final": 138.57093976451588,
+      "bytes": 10376617758,
+      "matched": true
+    },
+    {
+      "ranks": 8,
+      "threads": 12,
+      "nodes": 2,
+      "rank_stats": [
+        {
+          "rank": 0,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          "work": 2792658,
+          "received": 3025939962,
+          "exchange": 3.254102557,
+          "seconds": 67.33677097
+        },
+        {
+          "rank": 1,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35
+            ]
+          },
+          "work": 2755440,
+          "received": 3027942962,
+          "exchange": 2.732541742,
+          "seconds": 67.335028075
+        },
+        {
+          "rank": 2,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          "work": 2781350,
+          "received": 3026298250,
+          "exchange": 3.438766083,
+          "seconds": 67.335012553
+        },
+        {
+          "rank": 3,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47
+            ]
+          },
+          "work": 2775196,
+          "received": 3026776043,
+          "exchange": 3.226332588,
+          "seconds": 67.334992677
+        },
+        {
+          "rank": 4,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          "work": 2784715,
+          "received": 3026487000,
+          "exchange": 3.343857131,
+          "seconds": 67.334914036
+        },
+        {
+          "rank": 5,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35
+            ]
+          },
+          "work": 2778746,
+          "received": 3026520966,
+          "exchange": 3.204698923,
+          "seconds": 67.334914062
+        },
+        {
+          "rank": 6,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          "work": 2768741,
+          "received": 3027337364,
+          "exchange": 3.525170664,
+          "seconds": 67.334917008
+        },
+        {
+          "rank": 7,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47
+            ]
+          },
+          "work": 2791200,
+          "received": 3025475539,
+          "exchange": 3.231436117,
+          "seconds": 67.334938639
+        }
+      ],
+      "wall": 69.80961773198214,
+      "frames": "21426c5274554be13054d7484099fff9058f47559afd22ae66d9694a1ce85f6f",
+      "ledger": "3e19a045d0887cce183c74f499a2fa93bf5ab325f7486239c975855f57074fa5",
+      "steps": 982,
+      "cells": 4918,
+      "epochs": 73,
+      "errors": {
+        "mass_error": 2.6201263381153694e-14,
+        "energy_error": 5.8540937298092e-15,
+        "momentum_error": 5.3045705104381234e-17,
+        "gcl": 1.9999746303511756e-10,
+        "remap": 4.545253062815391e-13
+      },
+      "peak_final": 138.57093976451588,
+      "bytes": 24212778086,
+      "matched": true
+    },
+    {
+      "ranks": 16,
+      "threads": 6,
+      "nodes": 2,
+      "rank_stats": [
+        {
+          "rank": 0,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "work": 1401076,
+          "received": 3242533154,
+          "exchange": 6.332366247,
+          "seconds": 68.078696888
+        },
+        {
+          "rank": 1,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              24,
+              25,
+              26,
+              27,
+              28,
+              29
+            ]
+          },
+          "work": 1391582,
+          "received": 3242734026,
+          "exchange": 5.351764126,
+          "seconds": 68.076797286
+        },
+        {
+          "rank": 2,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          "work": 1380931,
+          "received": 3243254484,
+          "exchange": 4.98888934,
+          "seconds": 68.076823179
+        },
+        {
+          "rank": 3,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              30,
+              31,
+              32,
+              33,
+              34,
+              35
+            ]
+          },
+          "work": 1374509,
+          "received": 3244015696,
+          "exchange": 4.838189114,
+          "seconds": 68.076852218
+        },
+        {
+          "rank": 4,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ]
+          },
+          "work": 1405884,
+          "received": 3241503123,
+          "exchange": 6.289183521,
+          "seconds": 68.076942594
+        },
+        {
+          "rank": 5,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              36,
+              37,
+              38,
+              39,
+              40,
+              41
+            ]
+          },
+          "work": 1375466,
+          "received": 3244122345,
+          "exchange": 6.504269202,
+          "seconds": 68.076834756
+        },
+        {
+          "rank": 6,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          "work": 1384383,
+          "received": 3242831789,
+          "exchange": 6.04189682,
+          "seconds": 68.076769442
+        },
+        {
+          "rank": 7,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              42,
+              43,
+              44,
+              45,
+              46,
+              47
+            ]
+          },
+          "work": 1390813,
+          "received": 3243271472,
+          "exchange": 6.222169318,
+          "seconds": 68.076796556
+        },
+        {
+          "rank": 8,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "work": 1393102,
+          "received": 3243036798,
+          "exchange": 5.913828692,
+          "seconds": 68.076868005
+        },
+        {
+          "rank": 9,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              24,
+              25,
+              26,
+              27,
+              28,
+              29
+            ]
+          },
+          "work": 1391613,
+          "received": 3242777420,
+          "exchange": 4.97147432,
+          "seconds": 68.076754622
+        },
+        {
+          "rank": 10,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          "work": 1391029,
+          "received": 3242849056,
+          "exchange": 4.953148035,
+          "seconds": 68.076775057
+        },
+        {
+          "rank": 11,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              30,
+              31,
+              32,
+              33,
+              34,
+              35
+            ]
+          },
+          "work": 1387717,
+          "received": 3242999128,
+          "exchange": 5.139487622,
+          "seconds": 68.07677741
+        },
+        {
+          "rank": 12,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ]
+          },
+          "work": 1375889,
+          "received": 3243736513,
+          "exchange": 6.254827991,
+          "seconds": 68.076802902
+        },
+        {
+          "rank": 13,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              36,
+              37,
+              38,
+              39,
+              40,
+              41
+            ]
+          },
+          "work": 1392852,
+          "received": 3242928069,
+          "exchange": 6.482023237,
+          "seconds": 68.07672556
+        },
+        {
+          "rank": 14,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          "work": 1388506,
+          "received": 3242866951,
+          "exchange": 6.389150589,
+          "seconds": 68.076725316
+        },
+        {
+          "rank": 15,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              42,
+              43,
+              44,
+              45,
+              46,
+              47
+            ]
+          },
+          "work": 1402694,
+          "received": 3241935806,
+          "exchange": 5.746687736,
+          "seconds": 68.07681193
+        }
+      ],
+      "wall": 70.71686630600016,
+      "frames": "21426c5274554be13054d7484099fff9058f47559afd22ae66d9694a1ce85f6f",
+      "ledger": "3e19a045d0887cce183c74f499a2fa93bf5ab325f7486239c975855f57074fa5",
+      "steps": 982,
+      "cells": 4918,
+      "epochs": 73,
+      "errors": {
+        "mass_error": 2.6201263381153694e-14,
+        "energy_error": 5.8540937298092e-15,
+        "momentum_error": 5.3045705104381234e-17,
+        "gcl": 1.9999746303511756e-10,
+        "remap": 4.545253062815391e-13
+      },
+      "peak_final": 138.57093976451588,
+      "bytes": 51887395830,
+      "matched": true
+    },
+    {
+      "ranks": 24,
+      "threads": 4,
+      "nodes": 2,
+      "rank_stats": [
+        {
+          "rank": 0,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "work": 938244,
+          "received": 3314410079,
+          "exchange": 7.613689548,
+          "seconds": 70.492781181
+        },
+        {
+          "rank": 1,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              24,
+              25,
+              26,
+              27
+            ]
+          },
+          "work": 926582,
+          "received": 3315640258,
+          "exchange": 7.682515064,
+          "seconds": 70.490917724
+        },
+        {
+          "rank": 2,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "work": 927832,
+          "received": 3314926909,
+          "exchange": 7.383804486,
+          "seconds": 70.491059496
+        },
+        {
+          "rank": 3,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "work": 915178,
+          "received": 3315547488,
+          "exchange": 6.430252498,
+          "seconds": 70.490956483
+        },
+        {
+          "rank": 4,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          "work": 921364,
+          "received": 3315446182,
+          "exchange": 7.446570717,
+          "seconds": 70.490915804
+        },
+        {
+          "rank": 5,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              32,
+              33,
+              34,
+              35
+            ]
+          },
+          "work": 918898,
+          "received": 3315986576,
+          "exchange": 6.945503651,
+          "seconds": 70.49109454
+        },
+        {
+          "rank": 6,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "work": 938194,
+          "received": 3314296977,
+          "exchange": 7.432722467,
+          "seconds": 70.490876434
+        },
+        {
+          "rank": 7,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              36,
+              37,
+              38,
+              39
+            ]
+          },
+          "work": 931327,
+          "received": 3314650624,
+          "exchange": 7.813662598,
+          "seconds": 70.490920074
+        },
+        {
+          "rank": 8,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              16,
+              17,
+              18,
+              19
+            ]
+          },
+          "work": 911829,
+          "received": 3316387933,
+          "exchange": 6.339870826,
+          "seconds": 70.490981388
+        },
+        {
+          "rank": 9,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              40,
+              41,
+              42,
+              43
+            ]
+          },
+          "work": 919537,
+          "received": 3315479530,
+          "exchange": 5.58547634,
+          "seconds": 70.490964502
+        },
+        {
+          "rank": 10,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          "work": 929254,
+          "received": 3314987944,
+          "exchange": 6.054322281,
+          "seconds": 70.490899598
+        },
+        {
+          "rank": 11,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              44,
+              45,
+              46,
+              47
+            ]
+          },
+          "work": 926405,
+          "received": 3315345853,
+          "exchange": 6.324581075,
+          "seconds": 70.490980212
+        },
+        {
+          "rank": 12,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "work": 929493,
+          "received": 3315069565,
+          "exchange": 7.049850784,
+          "seconds": 70.491067041
+        },
+        {
+          "rank": 13,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              24,
+              25,
+              26,
+              27
+            ]
+          },
+          "work": 927052,
+          "received": 3315392638,
+          "exchange": 7.30658461,
+          "seconds": 70.490881628
+        },
+        {
+          "rank": 14,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "work": 928170,
+          "received": 3315062081,
+          "exchange": 7.273251681,
+          "seconds": 70.49092784
+        },
+        {
+          "rank": 15,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "work": 928569,
+          "received": 3315072562,
+          "exchange": 7.252047694,
+          "seconds": 70.490983607
+        },
+        {
+          "rank": 16,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          "work": 926851,
+          "received": 3314981440,
+          "exchange": 7.469074415,
+          "seconds": 70.490971219
+        },
+        {
+          "rank": 17,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              32,
+              33,
+              34,
+              35
+            ]
+          },
+          "work": 923326,
+          "received": 3315504248,
+          "exchange": 7.690464962,
+          "seconds": 70.491002149
+        },
+        {
+          "rank": 18,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "work": 916748,
+          "received": 3315761413,
+          "exchange": 7.295527563,
+          "seconds": 70.490926659
+        },
+        {
+          "rank": 19,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              36,
+              37,
+              38,
+              39
+            ]
+          },
+          "work": 921466,
+          "received": 3315551530,
+          "exchange": 7.534617772,
+          "seconds": 70.490943004
+        },
+        {
+          "rank": 20,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              16,
+              17,
+              18,
+              19
+            ]
+          },
+          "work": 930527,
+          "received": 3315061705,
+          "exchange": 6.170107672,
+          "seconds": 70.491002124
+        },
+        {
+          "rank": 21,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              40,
+              41,
+              42,
+              43
+            ]
+          },
+          "work": 926032,
+          "received": 3315231020,
+          "exchange": 6.362128215,
+          "seconds": 70.490964646
+        },
+        {
+          "rank": 22,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          "work": 928190,
+          "received": 3315115928,
+          "exchange": 6.290701018,
+          "seconds": 70.491192922
+        },
+        {
+          "rank": 23,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              44,
+              45,
+              46,
+              47
+            ]
+          },
+          "work": 936978,
+          "received": 3314165875,
+          "exchange": 5.789976443,
+          "seconds": 70.490981541
+        }
+      ],
+      "wall": 73.26840730299591,
+      "frames": "21426c5274554be13054d7484099fff9058f47559afd22ae66d9694a1ce85f6f",
+      "ledger": "3e19a045d0887cce183c74f499a2fa93bf5ab325f7486239c975855f57074fa5",
+      "steps": 982,
+      "cells": 4918,
+      "epochs": 73,
+      "errors": {
+        "mass_error": 2.6201263381153694e-14,
+        "energy_error": 5.8540937298092e-15,
+        "momentum_error": 5.3045705104381234e-17,
+        "gcl": 1.9999746303511756e-10,
+        "remap": 4.545253062815391e-13
+      },
+      "peak_final": 138.57093976451588,
+      "bytes": 79565076358,
+      "matched": true
+    },
+    {
+      "ranks": 48,
+      "threads": 2,
+      "nodes": 2,
+      "rank_stats": [
+        {
+          "rank": 0,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              0,
+              1
+            ]
+          },
+          "work": 471623,
+          "received": 3387343079,
+          "exchange": 6.363111445,
+          "seconds": 74.172275119
+        },
+        {
+          "rank": 1,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              24,
+              25
+            ]
+          },
+          "work": 466621,
+          "received": 3387542762,
+          "exchange": 6.884441608,
+          "seconds": 74.170618579
+        },
+        {
+          "rank": 2,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              2,
+              3
+            ]
+          },
+          "work": 462832,
+          "received": 3388215989,
+          "exchange": 7.06461963,
+          "seconds": 74.17053143
+        },
+        {
+          "rank": 3,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              26,
+              27
+            ]
+          },
+          "work": 463750,
+          "received": 3387900031,
+          "exchange": 6.98404853,
+          "seconds": 74.17104356
+        },
+        {
+          "rank": 4,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              4,
+              5
+            ]
+          },
+          "work": 465052,
+          "received": 3387563940,
+          "exchange": 6.740811461,
+          "seconds": 74.171182189
+        },
+        {
+          "rank": 5,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              28,
+              29
+            ]
+          },
+          "work": 462780,
+          "received": 3387838731,
+          "exchange": 6.562121433,
+          "seconds": 74.170836954
+        },
+        {
+          "rank": 6,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              6,
+              7
+            ]
+          },
+          "work": 454678,
+          "received": 3388406009,
+          "exchange": 6.488642538,
+          "seconds": 74.17066881
+        },
+        {
+          "rank": 7,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              30,
+              31
+            ]
+          },
+          "work": 460500,
+          "received": 3387617241,
+          "exchange": 4.632590915,
+          "seconds": 74.170699822
+        },
+        {
+          "rank": 8,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              8,
+              9
+            ]
+          },
+          "work": 465753,
+          "received": 3387799910,
+          "exchange": 6.669712421,
+          "seconds": 74.170870021
+        },
+        {
+          "rank": 9,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              32,
+              33
+            ]
+          },
+          "work": 455611,
+          "received": 3388122034,
+          "exchange": 6.027733428,
+          "seconds": 74.17046827
+        },
+        {
+          "rank": 10,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              10,
+              11
+            ]
+          },
+          "work": 458495,
+          "received": 3388228035,
+          "exchange": 6.058646943,
+          "seconds": 74.17076276
+        },
+        {
+          "rank": 11,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              34,
+              35
+            ]
+          },
+          "work": 460403,
+          "received": 3388234303,
+          "exchange": 5.310541363,
+          "seconds": 74.170627177
+        },
+        {
+          "rank": 12,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              12,
+              13
+            ]
+          },
+          "work": 471967,
+          "received": 3386839176,
+          "exchange": 5.918079712,
+          "seconds": 74.170606666
+        },
+        {
+          "rank": 13,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              36,
+              37
+            ]
+          },
+          "work": 466227,
+          "received": 3387933563,
+          "exchange": 6.565967005,
+          "seconds": 74.170518506
+        },
+        {
+          "rank": 14,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              14,
+              15
+            ]
+          },
+          "work": 467690,
+          "received": 3387299060,
+          "exchange": 6.726440046,
+          "seconds": 74.170399817
+        },
+        {
+          "rank": 15,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              38,
+              39
+            ]
+          },
+          "work": 463637,
+          "received": 3387827326,
+          "exchange": 6.871446057,
+          "seconds": 74.17057898
+        },
+        {
+          "rank": 16,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              16,
+              17
+            ]
+          },
+          "work": 455184,
+          "received": 3388390977,
+          "exchange": 7.004414013,
+          "seconds": 74.170385301
+        },
+        {
+          "rank": 17,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              40,
+              41
+            ]
+          },
+          "work": 456645,
+          "received": 3388472718,
+          "exchange": 6.430548888,
+          "seconds": 74.170367131
+        },
+        {
+          "rank": 18,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              18,
+              19
+            ]
+          },
+          "work": 462270,
+          "received": 3387748340,
+          "exchange": 5.673201818,
+          "seconds": 74.170468281
+        },
+        {
+          "rank": 19,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              42,
+              43
+            ]
+          },
+          "work": 457267,
+          "received": 3388206952,
+          "exchange": 6.126513619,
+          "seconds": 74.170409491
+        },
+        {
+          "rank": 20,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              20,
+              21
+            ]
+          },
+          "work": 464846,
+          "received": 3387445173,
+          "exchange": 6.490449068,
+          "seconds": 74.170460238
+        },
+        {
+          "rank": 21,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              44,
+              45
+            ]
+          },
+          "work": 464408,
+          "received": 3388018533,
+          "exchange": 6.497385738,
+          "seconds": 74.170411925
+        },
+        {
+          "rank": 22,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              22,
+              23
+            ]
+          },
+          "work": 463317,
+          "received": 3387828226,
+          "exchange": 6.959877902,
+          "seconds": 74.170915494
+        },
+        {
+          "rank": 23,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              46,
+              47
+            ]
+          },
+          "work": 463088,
+          "received": 3387993389,
+          "exchange": 6.728667745,
+          "seconds": 74.17040499
+        },
+        {
+          "rank": 24,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              0,
+              1
+            ]
+          },
+          "work": 464381,
+          "received": 3387881651,
+          "exchange": 6.522169707,
+          "seconds": 74.170987902
+        },
+        {
+          "rank": 25,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              24,
+              25
+            ]
+          },
+          "work": 465112,
+          "received": 3387663676,
+          "exchange": 6.573956796,
+          "seconds": 74.170938316
+        },
+        {
+          "rank": 26,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              2,
+              3
+            ]
+          },
+          "work": 463609,
+          "received": 3388060147,
+          "exchange": 6.780693288,
+          "seconds": 74.170373099
+        },
+        {
+          "rank": 27,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              26,
+              27
+            ]
+          },
+          "work": 463443,
+          "received": 3387808253,
+          "exchange": 6.765627756,
+          "seconds": 74.17041377
+        },
+        {
+          "rank": 28,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              4,
+              5
+            ]
+          },
+          "work": 464016,
+          "received": 3387764156,
+          "exchange": 6.829729639,
+          "seconds": 74.170754849
+        },
+        {
+          "rank": 29,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              28,
+              29
+            ]
+          },
+          "work": 464154,
+          "received": 3387773687,
+          "exchange": 6.833957045,
+          "seconds": 74.170900219
+        },
+        {
+          "rank": 30,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              6,
+              7
+            ]
+          },
+          "work": 464102,
+          "received": 3387833345,
+          "exchange": 6.743981181,
+          "seconds": 74.170517935
+        },
+        {
+          "rank": 31,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              30,
+              31
+            ]
+          },
+          "work": 464467,
+          "received": 3387714979,
+          "exchange": 6.63915202,
+          "seconds": 74.17065046
+        },
+        {
+          "rank": 32,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              8,
+              9
+            ]
+          },
+          "work": 462460,
+          "received": 3387869408,
+          "exchange": 6.47493305,
+          "seconds": 74.170392555
+        },
+        {
+          "rank": 33,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              32,
+              33
+            ]
+          },
+          "work": 464391,
+          "received": 3387587794,
+          "exchange": 6.388120973,
+          "seconds": 74.170426887
+        },
+        {
+          "rank": 34,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              10,
+              11
+            ]
+          },
+          "work": 463753,
+          "received": 3387781647,
+          "exchange": 6.738973583,
+          "seconds": 74.170727062
+        },
+        {
+          "rank": 35,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              34,
+              35
+            ]
+          },
+          "work": 459573,
+          "received": 3388198363,
+          "exchange": 6.557657558,
+          "seconds": 74.170363601
+        },
+        {
+          "rank": 36,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              12,
+              13
+            ]
+          },
+          "work": 459810,
+          "received": 3387823218,
+          "exchange": 6.275745532,
+          "seconds": 74.170326531
+        },
+        {
+          "rank": 37,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              36,
+              37
+            ]
+          },
+          "work": 456938,
+          "received": 3388413957,
+          "exchange": 6.036067542,
+          "seconds": 74.170803675
+        },
+        {
+          "rank": 38,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              14,
+              15
+            ]
+          },
+          "work": 459141,
+          "received": 3388068014,
+          "exchange": 6.160369283,
+          "seconds": 74.170523404
+        },
+        {
+          "rank": 39,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              38,
+              39
+            ]
+          },
+          "work": 462325,
+          "received": 3387959278,
+          "exchange": 6.606399132,
+          "seconds": 74.171125466
+        },
+        {
+          "rank": 40,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              16,
+              17
+            ]
+          },
+          "work": 465264,
+          "received": 3387690857,
+          "exchange": 6.720434444,
+          "seconds": 74.170718793
+        },
+        {
+          "rank": 41,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              40,
+              41
+            ]
+          },
+          "work": 465263,
+          "received": 3387846610,
+          "exchange": 6.919951197,
+          "seconds": 74.170588417
+        },
+        {
+          "rank": 42,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              18,
+              19
+            ]
+          },
+          "work": 464373,
+          "received": 3387709662,
+          "exchange": 6.97614307,
+          "seconds": 74.170734119
+        },
+        {
+          "rank": 43,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              42,
+              43
+            ]
+          },
+          "work": 461659,
+          "received": 3387997120,
+          "exchange": 6.972087109,
+          "seconds": 74.171204264
+        },
+        {
+          "rank": 44,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              20,
+              21
+            ]
+          },
+          "work": 462474,
+          "received": 3387728845,
+          "exchange": 7.118654342,
+          "seconds": 74.170467002
+        },
+        {
+          "rank": 45,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              44,
+              45
+            ]
+          },
+          "work": 465716,
+          "received": 3387862845,
+          "exchange": 7.073877517,
+          "seconds": 74.170570608
+        },
+        {
+          "rank": 46,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              22,
+              23
+            ]
+          },
+          "work": 464990,
+          "received": 3387665088,
+          "exchange": 6.846022625,
+          "seconds": 74.170593229
+        },
+        {
+          "rank": 47,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              46,
+              47
+            ]
+          },
+          "work": 471988,
+          "received": 3386976549,
+          "exchange": 5.721841918,
+          "seconds": 74.170353735
+        }
+      ],
+      "wall": 77.43244186401716,
+      "frames": "21426c5274554be13054d7484099fff9058f47559afd22ae66d9694a1ce85f6f",
+      "ledger": "3e19a045d0887cce183c74f499a2fa93bf5ab325f7486239c975855f57074fa5",
+      "steps": 982,
+      "cells": 4918,
+      "epochs": 73,
+      "errors": {
+        "mass_error": 2.6201263381153694e-14,
+        "energy_error": 5.8540937298092e-15,
+        "momentum_error": 5.3045705104381234e-17,
+        "gcl": 1.9999746303511756e-10,
+        "remap": 4.545253062815391e-13
+      },
+      "peak_final": 138.57093976451588,
+      "bytes": 162616494646,
+      "matched": true
+    },
+    {
+      "ranks": 96,
+      "threads": 1,
+      "nodes": 2,
+      "rank_stats": [
+        {
+          "rank": 0,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              0
+            ]
+          },
+          "work": 237202,
+          "received": 3424582123,
+          "exchange": 10.374349074,
+          "seconds": 86.878334221
+        },
+        {
+          "rank": 1,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              24
+            ]
+          },
+          "work": 234421,
+          "received": 3424959534,
+          "exchange": 11.224131286,
+          "seconds": 86.87658831
+        },
+        {
+          "rank": 2,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              1
+            ]
+          },
+          "work": 236829,
+          "received": 3424515035,
+          "exchange": 11.226133389,
+          "seconds": 86.876315231
+        },
+        {
+          "rank": 3,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              25
+            ]
+          },
+          "work": 229792,
+          "received": 3425226305,
+          "exchange": 11.567699094,
+          "seconds": 86.87655154
+        },
+        {
+          "rank": 4,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              2
+            ]
+          },
+          "work": 230662,
+          "received": 3425329690,
+          "exchange": 11.48782687,
+          "seconds": 86.876481367
+        },
+        {
+          "rank": 5,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              26
+            ]
+          },
+          "work": 232170,
+          "received": 3425084877,
+          "exchange": 11.553277765,
+          "seconds": 86.877888792
+        },
+        {
+          "rank": 6,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              3
+            ]
+          },
+          "work": 232803,
+          "received": 3424834180,
+          "exchange": 11.509758323,
+          "seconds": 86.87685689
+        },
+        {
+          "rank": 7,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              27
+            ]
+          },
+          "work": 230947,
+          "received": 3425264429,
+          "exchange": 11.57936449,
+          "seconds": 86.876722666
+        },
+        {
+          "rank": 8,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              4
+            ]
+          },
+          "work": 232864,
+          "received": 3424839271,
+          "exchange": 11.236558666,
+          "seconds": 86.876865302
+        },
+        {
+          "rank": 9,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              28
+            ]
+          },
+          "work": 232188,
+          "received": 3424923247,
+          "exchange": 11.275056569,
+          "seconds": 86.876481998
+        },
+        {
+          "rank": 10,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              5
+            ]
+          },
+          "work": 232272,
+          "received": 3424940411,
+          "exchange": 11.150004752,
+          "seconds": 86.87656014
+        },
+        {
+          "rank": 11,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              29
+            ]
+          },
+          "work": 230508,
+          "received": 3425096898,
+          "exchange": 11.180474968,
+          "seconds": 86.876848484
+        },
+        {
+          "rank": 12,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              6
+            ]
+          },
+          "work": 228504,
+          "received": 3425271673,
+          "exchange": 11.289569302,
+          "seconds": 86.876602747
+        },
+        {
+          "rank": 13,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              30
+            ]
+          },
+          "work": 226174,
+          "received": 3425332914,
+          "exchange": 10.922864481,
+          "seconds": 86.877036838
+        },
+        {
+          "rank": 14,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              7
+            ]
+          },
+          "work": 228164,
+          "received": 3425209457,
+          "exchange": 9.527686965,
+          "seconds": 86.876938455
+        },
+        {
+          "rank": 15,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              31
+            ]
+          },
+          "work": 232336,
+          "received": 3424606362,
+          "exchange": 9.037685998,
+          "seconds": 86.877449652
+        },
+        {
+          "rank": 16,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              8
+            ]
+          },
+          "work": 233005,
+          "received": 3424966079,
+          "exchange": 10.784558465,
+          "seconds": 86.877304611
+        },
+        {
+          "rank": 17,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              32
+            ]
+          },
+          "work": 232748,
+          "received": 3425032409,
+          "exchange": 11.864131408,
+          "seconds": 86.877029475
+        },
+        {
+          "rank": 18,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              9
+            ]
+          },
+          "work": 229478,
+          "received": 3425112267,
+          "exchange": 11.134571481,
+          "seconds": 86.876508121
+        },
+        {
+          "rank": 19,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              33
+            ]
+          },
+          "work": 226133,
+          "received": 3425208345,
+          "exchange": 10.082497967,
+          "seconds": 86.877249501
+        },
+        {
+          "rank": 20,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              10
+            ]
+          },
+          "work": 229156,
+          "received": 3425123519,
+          "exchange": 10.615958541,
+          "seconds": 86.876573316
+        },
+        {
+          "rank": 21,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              34
+            ]
+          },
+          "work": 229339,
+          "received": 3425303094,
+          "exchange": 10.754451484,
+          "seconds": 86.877218832
+        },
+        {
+          "rank": 22,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              11
+            ]
+          },
+          "work": 230257,
+          "received": 3425142236,
+          "exchange": 9.986025483,
+          "seconds": 86.877646601
+        },
+        {
+          "rank": 23,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              35
+            ]
+          },
+          "work": 230146,
+          "received": 3425290645,
+          "exchange": 10.09674671,
+          "seconds": 86.87645097
+        },
+        {
+          "rank": 24,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              12
+            ]
+          },
+          "work": 235815,
+          "received": 3424311948,
+          "exchange": 10.585797552,
+          "seconds": 86.876681026
+        },
+        {
+          "rank": 25,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              36
+            ]
+          },
+          "work": 236152,
+          "received": 3424725806,
+          "exchange": 10.647682595,
+          "seconds": 86.877719583
+        },
+        {
+          "rank": 26,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              13
+            ]
+          },
+          "work": 234092,
+          "received": 3425042556,
+          "exchange": 11.149551991,
+          "seconds": 86.877973975
+        },
+        {
+          "rank": 27,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              37
+            ]
+          },
+          "work": 232135,
+          "received": 3425089585,
+          "exchange": 11.439735685,
+          "seconds": 86.876801268
+        },
+        {
+          "rank": 28,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              14
+            ]
+          },
+          "work": 232097,
+          "received": 3424873961,
+          "exchange": 11.343409786,
+          "seconds": 86.876765528
+        },
+        {
+          "rank": 29,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              38
+            ]
+          },
+          "work": 235593,
+          "received": 3424623677,
+          "exchange": 11.347737255,
+          "seconds": 86.877058014
+        },
+        {
+          "rank": 30,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              15
+            ]
+          },
+          "work": 232695,
+          "received": 3424943627,
+          "exchange": 11.632713015,
+          "seconds": 86.876256831
+        },
+        {
+          "rank": 31,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              39
+            ]
+          },
+          "work": 230942,
+          "received": 3425082277,
+          "exchange": 11.463304797,
+          "seconds": 86.876757589
+        },
+        {
+          "rank": 32,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              16
+            ]
+          },
+          "work": 229302,
+          "received": 3424936806,
+          "exchange": 11.693976971,
+          "seconds": 86.876791528
+        },
+        {
+          "rank": 33,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              40
+            ]
+          },
+          "work": 225882,
+          "received": 3425652749,
+          "exchange": 11.56724549,
+          "seconds": 86.876976759
+        },
+        {
+          "rank": 34,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              17
+            ]
+          },
+          "work": 228771,
+          "received": 3425289232,
+          "exchange": 11.399270931,
+          "seconds": 86.876381967
+        },
+        {
+          "rank": 35,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              41
+            ]
+          },
+          "work": 227874,
+          "received": 3425382064,
+          "exchange": 10.954725489,
+          "seconds": 86.87736669
+        },
+        {
+          "rank": 36,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              18
+            ]
+          },
+          "work": 233156,
+          "received": 3424876599,
+          "exchange": 11.171202719,
+          "seconds": 86.877523975
+        },
+        {
+          "rank": 37,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              42
+            ]
+          },
+          "work": 229114,
+          "received": 3425070319,
+          "exchange": 9.617438538,
+          "seconds": 86.877984793
+        },
+        {
+          "rank": 38,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              19
+            ]
+          },
+          "work": 228784,
+          "received": 3425145711,
+          "exchange": 10.987465262,
+          "seconds": 86.87666035
+        },
+        {
+          "rank": 39,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              43
+            ]
+          },
+          "work": 228483,
+          "received": 3425259819,
+          "exchange": 10.801215403,
+          "seconds": 86.877804507
+        },
+        {
+          "rank": 40,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              20
+            ]
+          },
+          "work": 231382,
+          "received": 3424961757,
+          "exchange": 11.391016011,
+          "seconds": 86.87803221
+        },
+        {
+          "rank": 41,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              44
+            ]
+          },
+          "work": 233464,
+          "received": 3424681994,
+          "exchange": 10.950976516,
+          "seconds": 86.876624875
+        },
+        {
+          "rank": 42,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              21
+            ]
+          },
+          "work": 232742,
+          "received": 3425024645,
+          "exchange": 11.147114755,
+          "seconds": 86.87747503
+        },
+        {
+          "rank": 43,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              45
+            ]
+          },
+          "work": 231666,
+          "received": 3425192466,
+          "exchange": 11.150596435,
+          "seconds": 86.876986778
+        },
+        {
+          "rank": 44,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              22
+            ]
+          },
+          "work": 231257,
+          "received": 3425160375,
+          "exchange": 11.587891709,
+          "seconds": 86.876730038
+        },
+        {
+          "rank": 45,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              46
+            ]
+          },
+          "work": 232060,
+          "received": 3424866429,
+          "exchange": 11.688930959,
+          "seconds": 86.877562504
+        },
+        {
+          "rank": 46,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              23
+            ]
+          },
+          "work": 231397,
+          "received": 3425165358,
+          "exchange": 11.547818686,
+          "seconds": 86.877146774
+        },
+        {
+          "rank": 47,
+          "binding": {
+            "node": "nnew001",
+            "cpus": [
+              47
+            ]
+          },
+          "work": 231691,
+          "received": 3425026609,
+          "exchange": 11.517937161,
+          "seconds": 86.878191812
+        },
+        {
+          "rank": 48,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              0
+            ]
+          },
+          "work": 232687,
+          "received": 3424925753,
+          "exchange": 11.184667614,
+          "seconds": 86.864043957
+        },
+        {
+          "rank": 49,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              24
+            ]
+          },
+          "work": 231694,
+          "received": 3425154476,
+          "exchange": 11.484914623,
+          "seconds": 86.863217108
+        },
+        {
+          "rank": 50,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              1
+            ]
+          },
+          "work": 232967,
+          "received": 3424780167,
+          "exchange": 11.245627489,
+          "seconds": 86.863516301
+        },
+        {
+          "rank": 51,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              25
+            ]
+          },
+          "work": 232145,
+          "received": 3425082087,
+          "exchange": 11.450623325,
+          "seconds": 86.863298794
+        },
+        {
+          "rank": 52,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              2
+            ]
+          },
+          "work": 231602,
+          "received": 3425194210,
+          "exchange": 11.561438506,
+          "seconds": 86.86392014
+        },
+        {
+          "rank": 53,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              26
+            ]
+          },
+          "work": 232007,
+          "received": 3425064515,
+          "exchange": 11.467015928,
+          "seconds": 86.863829673
+        },
+        {
+          "rank": 54,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              3
+            ]
+          },
+          "work": 231916,
+          "received": 3424817802,
+          "exchange": 11.408445111,
+          "seconds": 86.864921596
+        },
+        {
+          "rank": 55,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              27
+            ]
+          },
+          "work": 231527,
+          "received": 3425189029,
+          "exchange": 11.556599405,
+          "seconds": 86.863387082
+        },
+        {
+          "rank": 56,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              4
+            ]
+          },
+          "work": 232343,
+          "received": 3424967977,
+          "exchange": 11.449263053,
+          "seconds": 86.863480714
+        },
+        {
+          "rank": 57,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              28
+            ]
+          },
+          "work": 231673,
+          "received": 3424994757,
+          "exchange": 11.573399648,
+          "seconds": 86.862837837
+        },
+        {
+          "rank": 58,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              5
+            ]
+          },
+          "work": 231658,
+          "received": 3425010735,
+          "exchange": 11.547097385,
+          "seconds": 86.863626461
+        },
+        {
+          "rank": 59,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              29
+            ]
+          },
+          "work": 232496,
+          "received": 3424961530,
+          "exchange": 11.51356788,
+          "seconds": 86.863177409
+        },
+        {
+          "rank": 60,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              6
+            ]
+          },
+          "work": 231775,
+          "received": 3425068027,
+          "exchange": 11.495061289,
+          "seconds": 86.864368259
+        },
+        {
+          "rank": 61,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              30
+            ]
+          },
+          "work": 232327,
+          "received": 3424963896,
+          "exchange": 11.412853588,
+          "seconds": 86.850765996
+        },
+        {
+          "rank": 62,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              7
+            ]
+          },
+          "work": 232400,
+          "received": 3425138961,
+          "exchange": 11.425848194,
+          "seconds": 86.864399208
+        },
+        {
+          "rank": 63,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              31
+            ]
+          },
+          "work": 232067,
+          "received": 3424774596,
+          "exchange": 11.245488861,
+          "seconds": 86.86376652
+        },
+        {
+          "rank": 64,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              8
+            ]
+          },
+          "work": 230750,
+          "received": 3425026869,
+          "exchange": 11.20625455,
+          "seconds": 86.864206436
+        },
+        {
+          "rank": 65,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              32
+            ]
+          },
+          "work": 231710,
+          "received": 3425041117,
+          "exchange": 11.078954028,
+          "seconds": 86.863647988
+        },
+        {
+          "rank": 66,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              9
+            ]
+          },
+          "work": 231988,
+          "received": 3424886127,
+          "exchange": 11.120647655,
+          "seconds": 86.863540875
+        },
+        {
+          "rank": 67,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              33
+            ]
+          },
+          "work": 232403,
+          "received": 3424900245,
+          "exchange": 10.948227408,
+          "seconds": 86.86474693
+        },
+        {
+          "rank": 68,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              10
+            ]
+          },
+          "work": 231758,
+          "received": 3424969787,
+          "exchange": 11.23946398,
+          "seconds": 86.863396778
+        },
+        {
+          "rank": 69,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              34
+            ]
+          },
+          "work": 231995,
+          "received": 3425010438,
+          "exchange": 11.445962012,
+          "seconds": 86.863633814
+        },
+        {
+          "rank": 70,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              11
+            ]
+          },
+          "work": 231133,
+          "received": 3425044380,
+          "exchange": 11.300941275,
+          "seconds": 86.863466929
+        },
+        {
+          "rank": 71,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              35
+            ]
+          },
+          "work": 228440,
+          "received": 3425352561,
+          "exchange": 11.157525767,
+          "seconds": 86.864933547
+        },
+        {
+          "rank": 72,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              12
+            ]
+          },
+          "work": 230494,
+          "received": 3424889854,
+          "exchange": 10.940755624,
+          "seconds": 86.86480663
+        },
+        {
+          "rank": 73,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              36
+            ]
+          },
+          "work": 229316,
+          "received": 3425131942,
+          "exchange": 10.839422079,
+          "seconds": 86.863991265
+        },
+        {
+          "rank": 74,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              13
+            ]
+          },
+          "work": 227759,
+          "received": 3425408414,
+          "exchange": 10.550237011,
+          "seconds": 86.863507174
+        },
+        {
+          "rank": 75,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              37
+            ]
+          },
+          "work": 229179,
+          "received": 3425204121,
+          "exchange": 10.741276231,
+          "seconds": 86.863614559
+        },
+        {
+          "rank": 76,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              14
+            ]
+          },
+          "work": 229092,
+          "received": 3425149891,
+          "exchange": 10.934422455,
+          "seconds": 86.863811481
+        },
+        {
+          "rank": 77,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              38
+            ]
+          },
+          "work": 230049,
+          "received": 3425116701,
+          "exchange": 10.892041127,
+          "seconds": 86.863882898
+        },
+        {
+          "rank": 78,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              15
+            ]
+          },
+          "work": 230832,
+          "received": 3425113985,
+          "exchange": 11.131761981,
+          "seconds": 86.86349948
+        },
+        {
+          "rank": 79,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              39
+            ]
+          },
+          "work": 231493,
+          "received": 3425043871,
+          "exchange": 11.278812025,
+          "seconds": 86.864690682
+        },
+        {
+          "rank": 80,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              16
+            ]
+          },
+          "work": 234024,
+          "received": 3424619474,
+          "exchange": 11.247749183,
+          "seconds": 86.863673185
+        },
+        {
+          "rank": 81,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              40
+            ]
+          },
+          "work": 231240,
+          "received": 3425269961,
+          "exchange": 11.331185507,
+          "seconds": 86.863705989
+        },
+        {
+          "rank": 82,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              17
+            ]
+          },
+          "work": 233505,
+          "received": 3424958028,
+          "exchange": 11.469838505,
+          "seconds": 86.863578076
+        },
+        {
+          "rank": 83,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              41
+            ]
+          },
+          "work": 231758,
+          "received": 3425087160,
+          "exchange": 11.441149893,
+          "seconds": 86.864497861
+        },
+        {
+          "rank": 84,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              18
+            ]
+          },
+          "work": 232173,
+          "received": 3424990837,
+          "exchange": 11.466946118,
+          "seconds": 86.86425974
+        },
+        {
+          "rank": 85,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              42
+            ]
+          },
+          "work": 232200,
+          "received": 3424917403,
+          "exchange": 11.557108743,
+          "seconds": 86.864221228
+        },
+        {
+          "rank": 86,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              19
+            ]
+          },
+          "work": 231583,
+          "received": 3425016017,
+          "exchange": 11.48153984,
+          "seconds": 86.863359822
+        },
+        {
+          "rank": 87,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              43
+            ]
+          },
+          "work": 230076,
+          "received": 3425179681,
+          "exchange": 11.549469344,
+          "seconds": 86.86389429
+        },
+        {
+          "rank": 88,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              20
+            ]
+          },
+          "work": 231593,
+          "received": 3425030391,
+          "exchange": 11.472944322,
+          "seconds": 86.864085539
+        },
+        {
+          "rank": 89,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              44
+            ]
+          },
+          "work": 230881,
+          "received": 3424897032,
+          "exchange": 11.570785011,
+          "seconds": 86.864587559
+        },
+        {
+          "rank": 90,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              21
+            ]
+          },
+          "work": 232245,
+          "received": 3425012847,
+          "exchange": 11.48052113,
+          "seconds": 86.864980768
+        },
+        {
+          "rank": 91,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              45
+            ]
+          },
+          "work": 233471,
+          "received": 3425048576,
+          "exchange": 11.513532679,
+          "seconds": 86.864023764
+        },
+        {
+          "rank": 92,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              22
+            ]
+          },
+          "work": 232024,
+          "received": 3425126793,
+          "exchange": 11.445959269,
+          "seconds": 86.864601698
+        },
+        {
+          "rank": 93,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              46
+            ]
+          },
+          "work": 232966,
+          "received": 3424736873,
+          "exchange": 11.118167743,
+          "seconds": 86.864184466
+        },
+        {
+          "rank": 94,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              23
+            ]
+          },
+          "work": 234091,
+          "received": 3424739074,
+          "exchange": 10.759524379,
+          "seconds": 86.863866113
+        },
+        {
+          "rank": 95,
+          "binding": {
+            "node": "nnew002",
+            "cpus": [
+              47
+            ]
+          },
+          "work": 237897,
+          "received": 3424436053,
+          "exchange": 9.799061275,
+          "seconds": 86.86376048
+        }
+      ],
+      "wall": 92.81631546100834,
+      "frames": "21426c5274554be13054d7484099fff9058f47559afd22ae66d9694a1ce85f6f",
+      "ledger": "3e19a045d0887cce183c74f499a2fa93bf5ab325f7486239c975855f57074fa5",
+      "steps": 982,
+      "cells": 4918,
+      "epochs": 73,
+      "errors": {
+        "mass_error": 2.6201263381153694e-14,
+        "energy_error": 5.8540937298092e-15,
+        "momentum_error": 5.3045705104381234e-17,
+        "gcl": 1.9999746303511756e-10,
+        "remap": 4.545253062815391e-13
+      },
+      "peak_final": 138.57093976451588,
+      "bytes": 328802026390,
+      "matched": true
+    }
+  ],
+  "baseline": "1680"
+}

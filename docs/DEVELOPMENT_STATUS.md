@@ -100,6 +100,15 @@ constant axial field, fixed connectivity and no gravity.
 
 ![Wave and shock density against exact profiles](images/planar_motion_20261212/profiles.png)
 
+[Measured Newton scaling](../benchmarks/cosmology/planar-gas/slurm/README.md)
+favored eight MPI ranks with twelve threads each on this 64² problem.
+Ten layouts reproduced all 73 frames and 982 accepted steps. The
+96-rank run had max/mean scheduled work 1.027 but received about
+13.6 times as much data in aggregate as 8 × 12. Reduce replicated
+state exchanges before extrapolating to distributed 3D.
+
+![Newton timing and rank traffic](images/c1_gas_20261212/scaling.png)
+
 ## Implementation order and decisions
 
 1. **Close the C03 comparison on one release** ([#9](https://github.com/arm2arm/openmhd-rs-/issues/9),
