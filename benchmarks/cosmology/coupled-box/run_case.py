@@ -15,6 +15,9 @@ STATIC = {
     'offset-fine': ('offset', 8, 32, 16, 0),
     'offset-pm': ('offset', 8, 48, 8, 0),
     'offset-tree': ('offset', 8, 32, 8, 0.3),
+    'offset-spatial': ('offset', 16, 32, 8, 0),
+    'offset-spatial-half': ('offset', 16, 32, 16, 0),
+    'offset-spatial-pm': ('offset', 16, 48, 8, 0),
 }
 EXPANDING = {
     'expansion': ('expansion', 8, 32, 8, 0),
@@ -23,7 +26,8 @@ EXPANDING = {
     'mode-spatial': ('mode', 16, 32, 8, 0),
     'warm': ('warm', 8, 32, 16, 0),
     'warm-half': ('warm', 8, 32, 32, 0),
-    'warm-spatial': ('warm', 16, 32, 16, 0),
+    'warm-spatial-safe': ('warm', 16, 32, 32, 0),
+    'warm-spatial-half': ('warm', 16, 32, 64, 0),
 }
 CASES = {**STATIC, **EXPANDING}
 RESTART = {'offset', 'mode', 'warm'}

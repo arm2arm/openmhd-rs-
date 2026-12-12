@@ -100,3 +100,20 @@ the release example on the path
 coupled-box --threads 4 offset 8 32 8 0 > steps.csv
 coupled-box --threads 1 offset 8 32 8 0 resume middle.chk > resumed.csv
 ```
+
+## Revision 2 after a CFL stop
+
+On the first build `017de8dcdf` all six static controls passed. Six
+expanding cases finished but the 16³ warm run at 16 intervals exceeded
+the hydro CFL limit before step one. The [original verdict and
+trace](../../../tests/reference/c2_coupled_box/017de8dcdf/original.json)
+stay failed. The corresponding 8³ warm run used 95.6% of the limit.
+Doubling the grid count per dimension halves the available time per step.
+
+Before repeating, register 32 and 64 intervals for the 16³ warm case.
+Apply the same growth, phase and 0.1% step-change limits to these.
+Repeat the static offset signal at 16³ on PM 32³ at 8 and 16 steps
+and PM 48³ at 8 steps. Retain the same static limits. Report the
+change in the two work estimates separately from the acceptance tests.
+Compare the original binary on these five new cases first. Repeat
+the full amended matrix with the driver shared by the MPI executable.

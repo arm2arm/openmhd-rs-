@@ -146,11 +146,14 @@ def review(root, expanded):
                                 passed=bool(max(delta) < 0.001))
     for label, other in [('step', 'offset-fine'), ('pm', 'offset-pm'), ('opening', 'offset-tree')]:
         compare(label, 'offset', other, 'final_cos')
+    compare('spatial-step', 'offset-spatial', 'offset-spatial-half', 'final_cos')
+    compare('spatial-pm', 'offset-spatial', 'offset-spatial-pm', 'final_cos')
     x, y, z = [np.array(runs[v]['final_cos']) for v in ('offset-coarse','offset','offset-fine')]
     order = [math.log2(abs(s/t)) if s and t else None for s, t in zip(x-y, y-z)]
     if expanded:
         for case in ('mode', 'warm'):
             compare(case+'-step', case, case+'-half', 'amplitude')
+        compare('warm-fine-step', 'warm-spatial-safe', 'warm-spatial-half', 'amplitude')
     passed = all(all(v['checks'].values()) for v in runs.values()) and all(
         v['passed'] for v in comparisons.values())
     return dict(passed=passed, build=pins, runs=runs, offset_order=order,
