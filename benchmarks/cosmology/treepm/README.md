@@ -165,3 +165,23 @@ before submitting `sbatch tree-force.sh 64`. To replay the independent
 audit, copy the two outputs `1/field.bin` and `96/field.bin` as
 `1.bin` and `96.bin` alongside `result.json`. Run
 `python3 slurm/audit.py DIRECTORY` from this benchmark directory.
+
+### Timing follow-up
+
+A repeated launch of the 64³ force calculation on all 96 ranks took
+14.194 s in total, including four identical evaluations lasting 2.025,
+1.918, 1.868 and 1.868 s with field output. Rank zero spent 3.275 s
+initializing MPI, 1.760 s finalizing, 0.235 s preparing the inputs and
+checking agreement, 0.540–0.562 s per FFT and 0.036–0.038 s per write.
+This did not reproduce the original 41 s elapsed time. The unmeasured
+delay in that first run cannot be assigned to any specific stage.
+
+Compare two schedules on the same initial conditions with
+`treepm-mpi 64 paired --repeat 8`. A computes PM after the MPI sum.
+B lets rank zero compute PM just after its own tree traversal and
+before entering the reduction, overlapping work on slower ranks.
+Run A B B A B A A B. Require all output hashes to match the first
+distributed calculation, compare the four median per-iteration times
+and report all eight times. The schedule comparison includes the final
+barrier and output. It reuses the process group and FFT plan while
+rebuilding the tree each time. It does not advance physical time.

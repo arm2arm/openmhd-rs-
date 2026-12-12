@@ -55,7 +55,12 @@ fn run(world: &SimpleCommunicator) -> Result<()> {
         [side, mode, option, count] if option == "--repeat" => {
             (side, mode, count.parse::<usize>()?)
         }
-        _ => return Err("expected 16|64 reference|distributed [--repeat N]".into()),
+        _ => {
+            return Err(
+                "expected 16|64 reference|distributed|distributed-overlap|paired [--repeat N]"
+                    .into(),
+            );
+        }
     };
     if !(1..=16).contains(&iterations) {
         return Err("repeat count must be between 1 and 16".into());
@@ -68,7 +73,8 @@ fn run(world: &SimpleCommunicator) -> Result<()> {
     let rank = world.rank() as usize;
     let reference = match mode.as_str() {
         "reference" if ranks.get() == 1 => true,
-        "distributed" => false,
+        "distributed" | "distributed-overlap" => false,
+        "paired" if iterations == 8 && ranks.get() > 1 => false,
         _ => return Err("expected one rank for reference or distributed mode".into()),
     };
     let args_time = setup.elapsed().as_secs_f64();
@@ -91,6 +97,10 @@ fn run(world: &SimpleCommunicator) -> Result<()> {
         world.barrier();
     }
     for iteration in 0..iterations {
+        // Within one launch compare both schedules four times each, with
+        // balanced positions in the sequence. No additional worker threads.
+        let overlap = mode == "distributed-overlap"
+            || (mode == "paired" && matches!(iteration, 1 | 2 | 4 | 7));
         let start = Instant::now();
         let part = if reference {
             mesh.tree_short(&p, G)?
@@ -107,6 +117,15 @@ fn run(world: &SimpleCommunicator) -> Result<()> {
         }
         local.push(part.energy);
         let mut reduced = vec![0.; local.len()];
+        let mut fft = 0.;
+        let early = if rank == 0 && overlap {
+            let t = Instant::now();
+            let field = mesh.tree_long(&p, G)?;
+            fft = t.elapsed().as_secs_f64();
+            Some(field)
+        } else {
+            None
+        };
         let t = Instant::now();
         world.all_reduce_into(&counts[..], &mut summed[..], SystemOperation::sum());
         world.all_reduce_into(&local[..], &mut reduced[..], SystemOperation::sum());
@@ -116,12 +135,16 @@ fn run(world: &SimpleCommunicator) -> Result<()> {
             counts[0], counts[1], counts[2]
         );
         let after_reduce = start.elapsed().as_secs_f64();
-        let mut fft = 0.;
         let mut output = 0.;
         if rank == 0 {
-            let t = Instant::now();
-            let long = mesh.tree_long(&p, G)?;
-            fft = t.elapsed().as_secs_f64();
+            let long = if let Some(field) = early {
+                field
+            } else {
+                let t = Instant::now();
+                let field = mesh.tree_long(&p, G)?;
+                fft = t.elapsed().as_secs_f64();
+                field
+            };
             let write = Instant::now();
             let energy = reduced.pop().ok_or("empty reduction")?;
             let path = if iteration == 0 {
@@ -172,7 +195,7 @@ fn run(world: &SimpleCommunicator) -> Result<()> {
             world.barrier();
             let total = start.elapsed().as_secs_f64();
             eprintln!(
-                "iteration rank={rank} index={iteration} reduce_done={after_reduce} fft={fft} output={output} before_barrier={before} total={total}"
+                "iteration rank={rank} index={iteration} overlap={overlap} reduce_done={after_reduce} fft={fft} output={output} before_barrier={before} total={total}"
             );
         }
     }
