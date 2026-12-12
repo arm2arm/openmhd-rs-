@@ -109,6 +109,18 @@ state exchanges before extrapolating to distributed 3D.
 
 ![Newton timing and rank traffic](images/c1_gas_20261212/scaling.png)
 
+The [3D gravity pilot](../benchmarks/cosmology/treepm/README.md)
+compared 262,144 collisionless particles and a 128³ PM grid on one
+and 96 ranks. The relative total-force difference was 2.18 × 10⁻¹⁶.
+Overlapping rank zero's PM calculation with remote short forces
+reduced median time per repeated calculation by 24.2% and 23.6%
+on two jobs. The first 96-rank job took 41.21 seconds including launch
+and output, with an unexplained delay that did not repeat. The FFT
+and particle storage still need distribution. The 576-particle
+time integration and the 64³ single-epoch comparison are separate.
+
+![Measured gravity, block clocks and PM scheduling](images/c1_gas_20261212/gravity.png)
+
 ## Implementation order and decisions
 
 1. **Close the C03 comparison on one release** ([#9](https://github.com/arm2arm/openmhd-rs-/issues/9),

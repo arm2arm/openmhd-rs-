@@ -51,6 +51,13 @@ growth, conservation, time integration and resolution.
 [Snapshots and limitations](benchmarks/cosmology/planar/README.md) ·
 [64² and 128² comparison](docs/images/c1_planar_20261212/resolution.png).
 
+**Three-dimensional gravity.** On a single 64³ particle snapshot
+the mutual octree plus PM field agreed between one and 96 ranks
+to 2.18 × 10⁻¹⁶ relative L2. Short mixed-clock integrations used
+576 collisionless particles.
+[Results and limitations](benchmarks/cosmology/treepm/README.md) ·
+[Accuracy and timing](docs/images/c1_gas_20261212/gravity.png).
+
 **Moving 3D MHD.** On a smooth periodic deformation, the evolved magnetic helix reached
 0.216% relative L1 field error at 32³ cells, down from 7.66% at 8³. The measured spatial
 order was 2.57. The panels show the vertical magnetic field on the outer cell layers at

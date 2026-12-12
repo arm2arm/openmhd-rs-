@@ -185,3 +185,35 @@ distributed calculation, compare the four median per-iteration times
 and report all eight times. The schedule comparison includes the final
 barrier and output. It reuses the process group and FFT plan while
 rebuilding the tree each time. It does not advance physical time.
+
+The [four repeats](../../../tests/reference/c1_treepm/175e816f04/profile-1687.json.gz)
+and both paired jobs reproduced the distributed field digest for
+every evaluation. These are elapsed seconds per force calculation
+measured through the final barrier, using the slowest rank. They
+exclude launching processes and finalizing MPI.
+
+| Job | A in order | B in order | Median A | Median B | Elapsed reduction |
+| --- | --- | --- | ---: | ---: | ---: |
+| [1689](../../../tests/reference/c1_treepm/042b43b51e/paired-1689.json.gz) | 2.033, 1.868, 1.860, 1.859 | 1.533, 1.401, 1.406, 1.420 | 1.864 | 1.413 | 24.2% |
+| [1691](../../../tests/reference/c1_treepm/3884ed1340/confirm-1691.json.gz) | 2.019, 1.878, 1.872, 1.880 | 1.544, 1.434, 1.428, 1.436 | 1.879 | 1.435 | 23.6% |
+
+Job 1691 repeats the calculation on `3884ed1340` after the standalone
+MPI package's strict Clippy check flagged `format_collect` on the
+input checksum. The fix only changes hexadecimal formatting. The
+original [workspace results](../../../tests/reference/c1_treepm/65e260a4fe/checks.json)
+include 838 passed tests, ten separately run mesh regressions, a debug
+restart and 29 release tests. The standalone MPI manifest is checked
+separately. Keep the default ordering for comparison and select
+`distributed-overlap` for repeated timing on this benchmark.
+
+![Force and clock errors with timing measurements](../../../docs/images/c1_gas_20261212/gravity.png)
+
+Regenerate the figure from the retained receipts with
+`python3 plot.py gravity.png`. To reproduce the second paired job,
+use the original Newton staging layout, source `3884ed1340` under
+`confirm-source/`, its full commit in `confirm-revision`, and the
+original 64³ receipt as `tree-large.json`. Submit the archived
+`confirm-build.sh` before `confirm.sh`. The latter verifies every
+field digest and the per-rank work against the original distributed
+output. Repeated evaluation at one epoch does not test time evolution
+or eliminate the need for domain-local state and a distributed FFT.

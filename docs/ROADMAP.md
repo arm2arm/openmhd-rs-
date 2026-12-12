@@ -503,6 +503,10 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   moments, direct leaves and block clocks. [Three static catalogs
   and fourteen short trajectories](../benchmarks/cosmology/treepm/README.md)
   exercised periodic seams, force errors, mixed clocks and restart.
+- [x] [Static 64³ particle MPI comparison](../benchmarks/cosmology/treepm/README.md#newton-results).
+  Peano–Hilbert ownership distributes reciprocal octree jobs over
+  96 ranks. A separate FFT on rank zero supplies the long force.
+- [ ] Distribute storage and FFT work and advance the coupled 3D system.
 - [ ] Verify on the matched 3D cosmological initial conditions.
   Require convergence in opening angle, local and coarse time limits,
   PM resolution and softening separately.
