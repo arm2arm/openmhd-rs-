@@ -899,7 +899,7 @@ reads the original verdicts and each release's own archived reviews.
 To refresh it after adding a new endpoint, run
 `python3 benchmarks/m2/c03/recovery/plot_progress.py docs/images/c03_recovery_20261212/progress.png`.
 The two lower charts use different denominators. The left shows how
-far the Guide run missed the registered 64³ limits. The right compares
+each completed run compares with the registered 64³ limits. The right compares
 the 32³ errors against Guide at the same resolution.
 
 ### Drift accuracy submission
@@ -912,3 +912,16 @@ vortices. Four independent workflows started at 13:44 UTC on
 12 December. Each uses eight threads, the selected binary, the
 registered limits, 512-step checkpoints and the original failure stops.
 No prefix counts as a passed endpoint.
+
+### Centered rigid vortex on 12 December
+
+The [independent 64³ review](../../../tests/reference/m2_c03_recovery/cb0f4e90f5/vortex-n64-rigid.json.gz)
+covers the complete 6,144-step REANA evolution. The physical checks
+passed, including a limited-face normalized divergence RMS of 0.02723.
+Eleven of twelve field errors passed. The x-momentum error of 0.0154492
+exceeded 0.0149689 by 3.21%. Total energy and B x now have margins of
+4.78% and 3.06% below their limits and the spectrum error is 0.00326251
+against 0.00333395. This endpoint fails the original joint criterion.
+The two rigid-blast archives for Slip and Centered also now include the
+spatial breakdown computed after the endpoint checks. Their verdicts
+and all prior measurements are unchanged.

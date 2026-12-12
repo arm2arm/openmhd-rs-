@@ -13,7 +13,7 @@ pass on the same opt-in guide-field release (`f9395b2ddf`).** The rigid-rest
 This count covers six specific cases on regular periodic grids. It is not
 a percentage of the project or a qualification for deforming meshes.
 
-![C03 progress on each build, Guide accuracy misses and smaller rigid diagnostics](images/c03_recovery_20261212/progress.png)
+![C03 progress on each build, completed rigid vortex margins and smaller diagnostics](images/c03_recovery_20261212/progress.png)
 
 | C03 case | Current result | Evidence |
 | --- | --- | --- |
@@ -30,8 +30,11 @@ The [resolved profile](../tests/reference/m2_c03_recovery/ae975aa17c/outcome.jso
 completed the matrix with three of six cases recovered. Both the
 [slip](../tests/reference/m2_c03_recovery/fbe4515eb7/diagnostics.json.gz)
 and [centered](../tests/reference/m2_c03_recovery/cb0f4e90f5/diagnostics.json.gz)
-profiles passed the 24 staging cases and both 64³ blasts. Their 64³
-vortex tests are underway. [Drift](../benchmarks/m2/c03/RECOVERY.md#drift-selection-on-12-december)
+profiles passed the 24 staging cases and both 64³ blasts. The
+[Centered rigid vortex](../tests/reference/m2_c03_recovery/cb0f4e90f5/vortex-n64-rigid.json.gz)
+passed 11 of 12 fields, the spectrum and the physical checks. Its
+x-momentum error exceeded the limit by 3.21%. The other three vortex
+runs on these two builds are pending. [Drift](../benchmarks/m2/c03/RECOVERY.md#drift-selection-on-12-december)
 passed its short controls, repeated 32³ comparison and
 [all 24 staging cases](../tests/reference/m2_c03_recovery/bdeda42e1f/diagnostics.json.gz).
 [All four timing prefixes](../tests/reference/m2_c03_recovery/bdeda42e1f/timing.json)

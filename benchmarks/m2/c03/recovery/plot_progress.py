@@ -87,8 +87,8 @@ def pilots():
     return values
 
 
-def guide_misses():
-    report = read(ARCHIVE / BUILDS["Guide"] / "vortex-n64-rigid.json.gz")
+def endpoint_margins(name):
+    report = read(ARCHIVE / BUILDS[name] / "vortex-n64-rigid.json.gz")
     accuracy = report["measurement"]["reference_accuracy"]
     fields, spectrum = accuracy["fields"], accuracy["spectrum"]
     return 100 * (np.array([fields["errors"][k] / fields["limits"][k] for k in FIELDS]
@@ -122,20 +122,26 @@ def draw(path):
         ax.text(6, i, f"{values.count(True)} / 6", ha="center", va="center", weight="bold", size=12)
     left = fig.add_axes([.085, .137, .38, .239])
     right = fig.add_axes([.59, .137, .36, .239])
-    fig.text(.055, .442, "64³ rigid vortex  /  Guide", size=13, weight="bold")
-    fig.text(.055, .407, "Error above the acceptance limit  •  lower is better", color=muted, size=10)
+    fig.text(.055, .442, "64³ rigid vortex  /  endpoint errors", size=13, weight="bold")
+    fig.text(.055, .407, "Error relative to limit  •  at or below zero passes", color=muted, size=10)
     fig.text(.55, .442, "32³ rigid vortex  /  early comparison", size=13, weight="bold")
-    fig.text(.55, .407, "Error reduction relative to Guide  •  higher is better", color=muted, size=10)
+    fig.text(.55, .407, "Error relative to Guide  •  lower is better", color=muted, size=10)
     x = np.arange(4)
-    bars = left.bar(x, guide_misses(), width=.56, color="#B45221")
-    left.bar_label(bars, fmt="%.2f%%", padding=4, color=ink, fontsize=10)
-    left.set_ylim(0, 9.5)
-    for i, (name, color) in enumerate((("Slip", "#AA4A12"), ("Centered", "#3068BD"), ("Drift", "#6244AF"))):
-        change = 100 * (1 - early[name] / early["Guide"])
-        right.bar(x + (i - 1) * .233, change, width=.215, color=color, label=name)
-    right.legend(loc="upper left", ncol=3, fontsize=9, frameon=False, columnspacing=1, handlelength=1.5)
-    right.set_ylim(top=8.5)
+    colors = {"Guide": "#14776A", "Slip": "#AA4A12", "Centered": "#3068BD", "Drift": "#6244AF"}
+    complete = [name for name in colors if rows[name][-1] is not None]
+    step = .77 / len(complete)
+    for i, name in enumerate(complete):
+        bars = left.bar(x + (i - (len(complete) - 1) / 2) * step, endpoint_margins(name),
+                        width=step * .93, color=colors[name], label=name)
+        if len(complete) == 2:
+            left.bar_label(bars, fmt="%.1f", padding=2, color=ink, fontsize=9)
+    for i, name in enumerate(("Slip", "Centered", "Drift")):
+        change = 100 * (early[name] / early["Guide"] - 1)
+        right.bar(x + (i - 1) * .233, change, width=.215, color=colors[name], label=name)
     for chart in (left, right):
+        chart.legend(loc="upper right", ncol=4, fontsize=9, frameon=False, columnspacing=.9, handlelength=1.3)
+        lo, hi = chart.get_ylim()
+        chart.set_ylim(lo - .10 * (hi-lo), hi + .26 * (hi-lo))
         chart.set_xticks(x, LABELS, fontsize=9)
         chart.yaxis.set_major_formatter(PercentFormatter(100, decimals=0))
         chart.axhline(0, color=muted, lw=.75)
