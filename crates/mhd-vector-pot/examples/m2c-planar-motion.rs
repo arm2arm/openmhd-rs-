@@ -69,6 +69,22 @@ impl Problem {
 
 fn initial(problem: Problem, n: usize, magnetic: MagneticReconstruction3) -> Result<PeriodicMhd3> {
     let h = 1. / n as f64;
+    let planes: Vec<_> = (0..n)
+        .map(|id| {
+            let dx = if id % 2 == 0 { 0.08 } else { -0.08 };
+            (0.5 + id as f64 + dx) * h
+        })
+        .collect();
+    with_planes(problem, &planes, magnetic)
+}
+
+fn with_planes(
+    problem: Problem,
+    planes: &[f64],
+    magnetic: MagneticReconstruction3,
+) -> Result<PeriodicMhd3> {
+    let n = planes.len();
+    let h = 1. / n as f64;
     let length = SIDE as f64 * h;
     let domain = Domain3 {
         anchor: [0.; 3],
@@ -76,17 +92,14 @@ fn initial(problem: Problem, n: usize, magnetic: MagneticReconstruction3) -> Res
         boundary: Boundary3::Periodic,
     };
     let sites: Vec<_> = (0..n * SIDE * SIDE)
-        .map(|id| {
-            let dx = if id % 2 == 0 { 0.08 } else { -0.08 };
-            Generator3 {
-                id: SampleKey3::from_words(304, id as u64, Image3::ZERO).owner,
-                position: [
-                    (0.5 + (id % n) as f64 + dx) * h,
-                    (0.5 + (id / n % SIDE) as f64) * h,
-                    (0.5 + (id / n / SIDE) as f64) * h,
-                ],
-                winding: Image3::ZERO,
-            }
+        .map(|id| Generator3 {
+            id: SampleKey3::from_words(304, id as u64, Image3::ZERO).owner,
+            position: [
+                planes[id % n],
+                (0.5 + (id / n % SIDE) as f64) * h,
+                (0.5 + (id / n / SIDE) as f64) * h,
+            ],
+            winding: Image3::ZERO,
         })
         .collect();
     let model = Model3 {
@@ -166,7 +179,7 @@ fn sample(sim: &PeriodicMhd3, n: usize, step: usize, emit: bool) -> Result<()> {
 }
 
 fn run(problem: Problem, n: usize, law: MeshMotionLaw3) -> Result<()> {
-    let mut sim = initial(problem, n, MagneticReconstruction3::PeriodicMetricCubic)?;
+    let mut sim = initial(problem, n, MagneticReconstruction3::PeriodicMetricCubicWide)?;
     let start = totals(&sim);
     let steps = 8 * n;
     let dt = problem.duration() / steps as f64;
@@ -242,6 +255,49 @@ fn main() -> Result<()> {
 mod tests {
     use super::*;
     #[test]
+    fn four_widths_retain_transverse_cubic_information_in_compressed_cells() -> Result<()> {
+        // With x width h/2 and transverse spacing h, 2.5 V^(1/3) < 2 h.
+        // On the surviving transverse rows y^3 = h^2 y (and similarly z).
+        let planes = [0.5, 1.5, 2.5, 3., 3.5, 4.5, 5.75, 7.].map(|x| x / 8.);
+        let narrow = with_planes(
+            Problem::Wave,
+            &planes,
+            MagneticReconstruction3::PeriodicMetricCubic,
+        );
+        let error = narrow.err().ok_or("lost cubic rank was not detected")?;
+        use moving_mesh::three_d::fit::FitError3;
+        assert!(
+            matches!(
+                error.downcast_ref::<FitError3>(),
+                Some(
+                    FitError3::RankDeficient
+                        | FitError3::PeriodicFitDecisionUnresolved
+                        | FitError3::IllConditioned
+                )
+            ),
+            "{error}"
+        );
+        let mut sim = with_planes(
+            Problem::Wave,
+            &planes,
+            MagneticReconstruction3::PeriodicMetricCubicWide,
+        )?;
+        sim.step_planar_midpoint(
+            DyadicClock3::new(0., 1. / 2048., 1.)?,
+            MeshMotionLaw3::CentroidRegularized,
+        )?;
+        let bytes = sim.checkpoint_bytes(b"compressed")?;
+        let (resumed, tag) = PeriodicMhd3::from_checkpoint(&bytes)?;
+        assert_eq!(
+            resumed.magnetic_reconstruction(),
+            MagneticReconstruction3::PeriodicMetricCubicWide
+        );
+        assert_eq!(tag, b"compressed");
+        assert_eq!(bytes, resumed.checkpoint_bytes(&tag)?);
+        Ok(())
+    }
+
+    #[test]
     fn changing_quadratic_support_rejects_the_step_without_moving_cells() -> Result<()> {
         let mut sim = initial(Problem::Sod, 8, MagneticReconstruction3::PeriodicMetric)?;
         let before = sim.checkpoint_bytes(b"planar quadratic")?;
@@ -262,7 +318,7 @@ mod tests {
         let mut sim = initial(
             Problem::Sod,
             8,
-            MagneticReconstruction3::PeriodicMetricCubic,
+            MagneticReconstruction3::PeriodicMetricCubicWide,
         )?;
         for (i, (c, q)) in sim
             .geometry()

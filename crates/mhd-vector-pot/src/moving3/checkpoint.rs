@@ -28,6 +28,7 @@ const CARTESIAN_GUIDE_HLLD_FORMAT: u64 = 0x4d32_4333_0000_0013;
 const CARTESIAN_SLIP_HLLD_FORMAT: u64 = 0x4d32_4333_0000_0014;
 const CARTESIAN_CENTERED_HLLD_FORMAT: u64 = 0x4d32_4333_0000_0015;
 const CARTESIAN_DRIFT_HLLD_FORMAT: u64 = 0x4d32_4333_0000_0016;
+const PERIODIC_WIDE_CUBIC_FORMAT: u64 = 0x4d32_4333_0000_0017;
 const RECORD_BYTES: usize = 20 * 8;
 
 const CELL_AVERAGE_FORMATS: [(u64, FaceReconstruction3); 12] = [
@@ -115,11 +116,21 @@ fn get_induction(r: &mut Decoder<'_>) -> Result<InductionTransport3> {
     }
 }
 
+fn magnetic_format(method: MagneticReconstruction3) -> u64 {
+    match method {
+        MagneticReconstruction3::Topological => FORMAT,
+        MagneticReconstruction3::PeriodicMetric => PERIODIC_METRIC_FORMAT,
+        MagneticReconstruction3::PeriodicMetricCubic => PERIODIC_CUBIC_FORMAT,
+        MagneticReconstruction3::PeriodicMetricCubicWide => PERIODIC_WIDE_CUBIC_FORMAT,
+    }
+}
+
 fn get_full_magnetic(reader: &mut Decoder<'_>) -> Result<MagneticReconstruction3> {
     match reader.u64()? {
         FORMAT => Ok(MagneticReconstruction3::Topological),
         PERIODIC_METRIC_FORMAT => Ok(MagneticReconstruction3::PeriodicMetric),
         PERIODIC_CUBIC_FORMAT => Ok(MagneticReconstruction3::PeriodicMetricCubic),
+        PERIODIC_WIDE_CUBIC_FORMAT => Ok(MagneticReconstruction3::PeriodicMetricCubicWide),
         _ => Err("invalid checkpoint magnetic reconstruction".into()),
     }
 }
@@ -161,12 +172,8 @@ impl PeriodicMhd3 {
             InductionTransport3::LowDissipationPoint => w.u64(LOW_DISSIPATION_POINT_FORMAT),
             InductionTransport3::DirectionalUpwind => w.u64(DIRECTIONAL_UPWIND_FORMAT),
         }
-        let magnetic_format = match self.methods.magnetic {
-            MagneticReconstruction3::Topological => None,
-            MagneticReconstruction3::PeriodicMetric => Some(PERIODIC_METRIC_FORMAT),
-            MagneticReconstruction3::PeriodicMetricCubic => Some(PERIODIC_CUBIC_FORMAT),
-        };
-        if let Some(format) = magnetic_format {
+        let format = magnetic_format(self.methods.magnetic);
+        if format != FORMAT {
             w.u64(format);
             w.u64(match self.epoch.magnetic.rates.departure_side() {
                 None => 0,
@@ -238,11 +245,7 @@ impl PeriodicMhd3 {
             }
         } else if self.methods.correction == InductionCorrection3::MeshScaledResidual {
             w.u64(face_format.unwrap_or(FORMAT));
-            w.u64(match self.methods.magnetic {
-                MagneticReconstruction3::Topological => FORMAT,
-                MagneticReconstruction3::PeriodicMetric => PERIODIC_METRIC_FORMAT,
-                MagneticReconstruction3::PeriodicMetricCubic => PERIODIC_CUBIC_FORMAT,
-            });
+            w.u64(magnetic_format(self.methods.magnetic));
             w.u64(match self.methods.induction {
                 InductionTransport3::LinearUpwind => 0,
                 InductionTransport3::LowDissipationPoint => 1,
@@ -251,18 +254,18 @@ impl PeriodicMhd3 {
             MESH_SCALED_RESIDUAL_FORMAT
         } else if self.methods.induction == InductionTransport3::DirectionalUpwind {
             w.u64(face_format.unwrap_or(FORMAT));
-            w.u64(match self.methods.magnetic {
-                MagneticReconstruction3::Topological => FORMAT,
-                MagneticReconstruction3::PeriodicMetric => PERIODIC_METRIC_FORMAT,
-                MagneticReconstruction3::PeriodicMetricCubic => PERIODIC_CUBIC_FORMAT,
-            });
+            w.u64(magnetic_format(self.methods.magnetic));
             w.u64(u64::from(refine));
             DIRECTIONAL_UPWIND_FORMAT
-        } else if self.methods.magnetic == MagneticReconstruction3::PeriodicMetricCubic {
+        } else if matches!(
+            self.methods.magnetic,
+            MagneticReconstruction3::PeriodicMetricCubic
+                | MagneticReconstruction3::PeriodicMetricCubicWide
+        ) {
             w.u64(face_format.unwrap_or(FORMAT));
             w.u64(u64::from(low_dissipation));
             w.u64(u64::from(refine));
-            PERIODIC_CUBIC_FORMAT
+            magnetic_format(self.methods.magnetic)
         } else if refine {
             w.u64(face_format.unwrap_or(FORMAT));
             w.u64(u64::from(metric));
@@ -367,7 +370,16 @@ impl PeriodicMhd3 {
                     correction,
                 },
             )
-        } else if let Ok(payload) = mhd_io::unseal(bytes, PERIODIC_CUBIC_FORMAT) {
+        } else if let Some((payload, magnetic)) = [
+            MagneticReconstruction3::PeriodicMetricCubic,
+            MagneticReconstruction3::PeriodicMetricCubicWide,
+        ]
+        .into_iter()
+        .find_map(|method| {
+            mhd_io::unseal(bytes, magnetic_format(method))
+                .ok()
+                .map(|payload| (payload, method))
+        }) {
             let mut reader = Decoder::new(payload);
             let face = get_face(&mut reader)?;
             let induction = get_induction(&mut reader)?;
@@ -376,7 +388,7 @@ impl PeriodicMhd3 {
                 reader,
                 CoupledMethods3 {
                     induction,
-                    magnetic: MagneticReconstruction3::PeriodicMetricCubic,
+                    magnetic,
                     face,
                     correction,
                 },

@@ -45,7 +45,8 @@ fn stencil(
     match magnetic {
         MagneticReconstruction3::Topological => mesh.fit(owner, FitOrder3::Quadratic).unwrap(),
         MagneticReconstruction3::PeriodicMetric => metric.fit(owner).unwrap(),
-        MagneticReconstruction3::PeriodicMetricCubic => unreachable!("quadratic control"),
+        MagneticReconstruction3::PeriodicMetricCubic
+        | MagneticReconstruction3::PeriodicMetricCubicWide => unreachable!("quadratic control"),
     }
 }
 
@@ -99,13 +100,15 @@ fn check(magnetic: MagneticReconstruction3, dt: f64, amplitude: f64) {
         MagneticReconstruction3::PeriodicMetric => {
             SharedFaceCurl3::from_validated_metric(evolved.geometry())
         }
-        MagneticReconstruction3::PeriodicMetricCubic => unreachable!("quadratic control"),
+        MagneticReconstruction3::PeriodicMetricCubic
+        | MagneticReconstruction3::PeriodicMetricCubicWide => unreachable!("quadratic control"),
     }
     .unwrap();
     let alternate = match magnetic {
         MagneticReconstruction3::Topological => MagneticReconstruction3::PeriodicMetric,
         MagneticReconstruction3::PeriodicMetric => MagneticReconstruction3::Topological,
-        MagneticReconstruction3::PeriodicMetricCubic => unreachable!("quadratic control"),
+        MagneticReconstruction3::PeriodicMetricCubic
+        | MagneticReconstruction3::PeriodicMetricCubicWide => unreachable!("quadratic control"),
     };
     let gradient_field = |method| {
         (0..before.len())

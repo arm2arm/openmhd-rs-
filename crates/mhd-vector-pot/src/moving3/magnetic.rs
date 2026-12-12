@@ -3,8 +3,6 @@ use super::*;
 use crate::operators3::{MovingCubicFaceCurl3, MovingSharedFaceCurl3};
 use moving_mesh::three_d::operator_mesh::MetricRadius3;
 
-const CUBIC_RADIUS: MetricRadius3 = MetricRadius3::TwoAndAHalfWidths;
-
 enum Curl {
     Quadratic(MovingSharedFaceCurl3),
     Cubic {
@@ -25,10 +23,16 @@ impl MagneticStage {
         method: MagneticReconstruction3,
         translation: Option<Vec3>,
     ) -> Result<(Self, Option<Self>)> {
-        if method == MagneticReconstruction3::PeriodicMetricCubic {
-            return Self::build_cubic(support, velocity);
-        }
-        let metric = method == MagneticReconstruction3::PeriodicMetric;
+        let metric = match method {
+            MagneticReconstruction3::PeriodicMetricCubic => {
+                return Self::build_cubic(support, velocity, MetricRadius3::TwoAndAHalfWidths);
+            }
+            MagneticReconstruction3::PeriodicMetricCubicWide => {
+                return Self::build_cubic(support, velocity, MetricRadius3::FourWidths);
+            }
+            MagneticReconstruction3::Topological => false,
+            MagneticReconstruction3::PeriodicMetric => true,
+        };
         match PrescribedPolygonRates3::build(support, velocity) {
             Ok(rates) => {
                 let rates = match translation {
@@ -83,6 +87,7 @@ impl MagneticStage {
     fn build_cubic(
         support: &SupportedGeometry3,
         velocity: &BTreeMap<CellId, Vec3>,
+        radius: MetricRadius3,
     ) -> Result<(Self, Option<Self>)> {
         // The raw potential, gauge and gas fits keep their metric quadratic sampling.
         let samples = Arc::new(SharedFaceCurl3::from_validated_metric(support.geometry())?);
@@ -95,7 +100,7 @@ impl MagneticStage {
         };
         match PrescribedCubicPolygonRates3::build(support, velocity) {
             Ok(rates) => {
-                let op = MovingCubicFaceCurl3::assemble(support, &rates, CUBIC_RADIUS)?;
+                let op = MovingCubicFaceCurl3::assemble(support, &rates, radius)?;
                 Ok((stage(op, rates), None))
             }
             Err(GeometryError3::InvalidTopology("non-simple moving periodic vertex"))
@@ -107,10 +112,7 @@ impl MagneticStage {
                         support, velocity, &departure,
                     )?;
                     let op = MovingCubicFaceCurl3::assemble_cartesian_departure(
-                        support,
-                        &rates,
-                        &departure,
-                        CUBIC_RADIUS,
+                        support, &rates, &departure, radius,
                     )?;
                     Ok(stage(op, rates))
                 };

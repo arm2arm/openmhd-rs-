@@ -147,6 +147,8 @@ pub enum MagneticReconstruction3 {
     PeriodicMetric,
     /// Two-and-a-half-width cubic Stokes reconstruction on the same periodic stages.
     PeriodicMetricCubic,
+    /// Four-width cubic Stokes reconstruction for anisotropic compressed cells.
+    PeriodicMetricCubicWide,
 }
 
 /// Spatial traces and limiter policies for the coupled update.

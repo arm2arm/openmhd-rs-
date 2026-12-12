@@ -61,3 +61,30 @@ For the next run select the existing `PeriodicMetricCubic` reconstruction
 with radius 2.5 widths. It admits rows entering and leaving at zero weight
 through its smooth cutoff. Each stage still rebuilds and checks the fit.
 Keep the same mesh, states, time intervals, limits and default gas traces.
+
+### Transverse support under compression
+
+The 2.5-width build at `184ffe86d0` reached both N = 16 endpoints.
+At N = 32, the [centroid](../../../tests/reference/m2_planar_motion/184ffe86d0/p-sod-centroid-32-stop.json)
+and [fluid](../../../tests/reference/m2_planar_motion/184ffe86d0/p-sod-fluid-32-stop.json)
+Sod cases stopped after 206 and 188 accepted steps, respectively.
+The QR interval check returned `PeriodicFitDecisionUnresolved`.
+The last saved profiles put the minimum width near 0.522 h for
+initial spacing h = 1/N. The support radius was then about 2.012 h.
+
+The failure has a geometric explanation. At axial width w, a cubic
+stencil of radius 2.5 (w h²)^(1/3) loses its second transverse layer
+when w/h ≤ (2/2.5)³ = 0.512. With only 0 and ±h in the y direction,
+y³ = h² y on every row. The same degeneracy affects z. Even before
+that limit the weights on the second layer tend to zero. A smaller
+timestep cannot supply the missing spatial information.
+
+The follow-up uses `PeriodicMetricCubicWide` with radius 4 V^(1/3)
+throughout each trajectory, including both one-sided tangents.
+It uses the same weighted fit, rank and conditioning criteria.
+The corresponding transverse cutoff is w/h = 0.125. This does not
+guarantee rank on arbitrary meshes. The preflight requires the narrow
+fit to reject a cell with w/h = 0.5, the wide fit to take a positive
+step there, and a byte-exact restart with a distinct reconstruction
+identifier. Repeat both problems, all resolutions and both motion
+laws without combining measurements across executables.
