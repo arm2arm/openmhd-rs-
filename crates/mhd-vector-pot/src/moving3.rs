@@ -171,6 +171,8 @@ pub enum FaceReconstruction3 {
     CartesianColdHlld,
     /// Use distinct periodic owners, increasing the stencil order where possible.
     CartesianResolvedHlld,
+    /// Add a bounded donor-cell HLL flux at shocks with a coherent guide field.
+    CartesianGuideHlld,
     /// Average the wide quadratic and compact refitted gradients.
     BlendedCellAverages,
     /// Combine the wide face-pair mean with the compact conserved jump.
@@ -541,11 +543,16 @@ impl Epoch {
             FaceReconstruction3::CartesianAdaptiveHlld
                 | FaceReconstruction3::CartesianColdHlld
                 | FaceReconstruction3::CartesianResolvedHlld
+                | FaceReconstruction3::CartesianGuideHlld
         )
         .then(|| {
             cartesian::Lines::build(
                 mesh,
-                methods.face == FaceReconstruction3::CartesianResolvedHlld,
+                matches!(
+                    methods.face,
+                    FaceReconstruction3::CartesianResolvedHlld
+                        | FaceReconstruction3::CartesianGuideHlld
+                ),
             )
         })
         .transpose()?;
@@ -2760,6 +2767,7 @@ mod tests {
             FaceReconstruction3::CartesianAdaptiveHlld,
             FaceReconstruction3::CartesianColdHlld,
             FaceReconstruction3::CartesianResolvedHlld,
+            FaceReconstruction3::CartesianGuideHlld,
         ]
         .map(|face| {
             PeriodicMhd3::from_conserved_integrals_with_methods(

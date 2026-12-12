@@ -185,6 +185,24 @@ pub(super) fn cold_weight(left: [f64; 8], right: [f64; 8], ratio: f64, gamma: f6
     cold(left).max(cold(right)) * (8. * (1. - ratio)).clamp(0., 1.)
 }
 
+/// Blend a first-order HLL flux into the complete face flux. The guide
+/// Alfvén speed squared divided by the sum of that and the sound speed
+/// squared at the lower pressure is independent of density. A pressure
+/// jump is necessary, so the extra diffusion vanishes in a uniform state.
+pub(super) fn guide_weight(
+    guide_squared: f64,
+    gamma: f64,
+    pressure: [f64; 2],
+    ratio: f64,
+    cold: f64,
+) -> f64 {
+    if guide_squared == 0. {
+        return 0.;
+    }
+    let fraction = guide_squared / (guide_squared + gamma * pressure[0].min(pressure[1]));
+    0.5 * (1. - cold) * fraction * (8. * (1. - ratio)).clamp(0., 1.)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -240,6 +258,18 @@ mod tests {
         assert_eq!(cold_weight(cold, warm, 0.9375, 1.5), 0.3);
         cold[4] = 2.5;
         assert_eq!(cold_weight(cold, warm, 0., 1.5), 0.);
+    }
+    #[test]
+    fn guide_diffusion_is_symmetric_bounded_and_vanishes_for_smooth_pressure() {
+        let pressures = [2., 8.];
+        assert_eq!(guide_weight(0., 1.5, pressures, 0.25, 0.), 0.);
+        assert_eq!(guide_weight(3., 1.5, [2., 2.], 1., 0.), 0.);
+        assert_eq!(guide_weight(3., 1.5, pressures, 0.25, 0.), 0.25);
+        assert_eq!(guide_weight(3., 1.5, [8., 2.], 0.25, 0.), 0.25);
+        assert_eq!(guide_weight(3., 1.5, pressures, 0.25, 0.5), 0.125);
+        assert_eq!(guide_weight(3., 1.5, [2., 2.125], 0.9375, 0.), 0.125);
+        assert_eq!(guide_weight(3., 1.5, pressures, 0.25, 1.), 0.);
+        assert!(guide_weight(1e30, 1.5, pressures, 0., 0.) <= 0.5);
     }
     #[test]
     fn transitions_are_bounded_symmetric_and_frame_independent() {

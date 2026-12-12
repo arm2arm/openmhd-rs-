@@ -323,3 +323,43 @@ of the magnetic energy. Even cells intersecting the analytic support have
 normalized RMS 0.5092. Accurate transport alone does not establish a small
 independent divergence. The 0.1 threshold applies only to the 64³ blast
 and vortex endpoints.
+
+## Rigid blast result and guide field experiment
+
+The [rigid 64³ blast](../../../tests/reference/m2_c03_recovery/ae975aa17c/blast-n64-rigid.json.gz)
+completed 1,025 steps on the resolved profile. The minimum pressure was
+0.72221 and maximum normalized gas budget error 5.091e−14. The limited-face
+divergence RMS was 0.000292. Inversion and the magnetic spectrum passed
+(0.02067 versus 0.02469). Five fields failed. Errors relative to the limit
+were 1.114 for density, 1.080 and 1.076 for x and z momentum, 1.383 for
+pressure and 1.439 for gas energy. This rules out the resolved profile
+for adoption. Keep the independent fixed and vortex measurements.
+
+The CT128 hot cavity accounts for 68.5% of the pressure difference and
+76.5% of the density difference. Pressure residuals correlate at 0.839
+with the last CT refinement increment and project onto it with coefficient
+1.411. Pressure and density in this region respond weakly to the previous
+cold treatment. Its weight is zero when thermal energy exceeds one tenth
+of magnetic energy.
+
+Test a separate `--cartesian-guide-hlld-v1` profile. The hypothesis is
+that a coherent magnetic field needs a dissipative contribution across
+strong pressure gradients including the hot side. At each canonical face
+let G be the squared periodic mean field, P the lower of the two pressures,
+r the existing minimum incident pressure ratio and c the old cold fraction.
+The added donor fraction is
+
+    w = 0.5 (1 − c) G / (G + γ P) clip(8 (1 − r), 0, 1).
+
+The magnetic factor compares the squared guide Alfvén speed with its sum
+with the squared sound speed at the same density. It is an engineering
+choice. The one-half cap and cold complement limit additional dissipation.
+Use a convex combination of the resolved flux and the piecewise-constant
+HLL flux, with weight w on HLL. Combine the gas flux, induction flux,
+face magnetic field and electromotive term with that same weight. Use
+the larger speed bound. Evaluate both Riemann problems on the same
+moving face only when w is positive, then scatter a single signed flux.
+This adds no source of heat or magnetic field. The correction vanishes
+for a uniform pressure or zero mean field. Require exact agreement on
+the zero-mean controls and a distinct restart format. Keep the same
+staging, comparison, and independent divergence rules.

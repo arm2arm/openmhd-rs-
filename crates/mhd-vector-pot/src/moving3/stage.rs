@@ -124,6 +124,7 @@ impl CellAverageFaceFits {
                 | FaceReconstruction3::CartesianAdaptiveHlld
                 | FaceReconstruction3::CartesianColdHlld
                 | FaceReconstruction3::CartesianResolvedHlld
+                | FaceReconstruction3::CartesianGuideHlld
                 | FaceReconstruction3::BlendedCellAverages
                 | FaceReconstruction3::WideCenterCompactJump
         )
@@ -927,9 +928,21 @@ impl StageGeometry<'_> {
         let cold_control = self.epoch.face_fits.as_ref().is_some_and(|fits| {
             matches!(
                 fits.reconstruction,
-                FaceReconstruction3::CartesianColdHlld | FaceReconstruction3::CartesianResolvedHlld
+                FaceReconstruction3::CartesianColdHlld
+                    | FaceReconstruction3::CartesianResolvedHlld
+                    | FaceReconstruction3::CartesianGuideHlld
             )
         });
+        let guide_squared = if self
+            .epoch
+            .face_fits
+            .as_ref()
+            .is_some_and(|fits| fits.reconstruction == FaceReconstruction3::CartesianGuideHlld)
+        {
+            dot(model.mean_field, model.mean_field)
+        } else {
+            0.
+        };
         let solve_face = |j: usize| -> Result<_> {
             let f = &mesh.faces()[j];
             let l = f.left;
@@ -996,7 +1009,7 @@ impl StageGeometry<'_> {
             };
             let wn = motion.face(g.face_ref(j)?)?.normal_speed;
             let face_velocity = axpy(w, wn - dot(w, f.normal), f.normal);
-            let flux = riemann_with_pressure_blend(
+            let mut flux = riemann_with_pressure_blend(
                 model.eos,
                 left,
                 right,
@@ -1005,6 +1018,29 @@ impl StageGeometry<'_> {
                 FaceCompletion::SignalWeighted,
                 hlld_weight,
             )?;
+            let donor_weight =
+                cartesian::guide_weight(guide_squared, gamma, [q[l][4], q[r][4]], ratio, cold);
+            if donor_weight > 0. {
+                let low = riemann_with_pressure_blend(
+                    model.eos,
+                    primitive(q[l]),
+                    primitive(q[r]),
+                    f.normal,
+                    face_velocity,
+                    FaceCompletion::SignalWeighted,
+                    0.,
+                )?;
+                // Combine every quantity used below on the same oriented face.
+                // Keep the larger speed bound for the timestep estimate.
+                fn mix<const N: usize>(a: [f64; N], b: [f64; N], w: f64) -> [f64; N] {
+                    std::array::from_fn(|k| a[k] + w * (b[k] - a[k]))
+                }
+                flux.fluid = mix(flux.fluid, low.fluid, donor_weight);
+                flux.induction = mix(flux.induction, low.induction, donor_weight);
+                flux.magnetic = mix(flux.magnetic, low.magnetic, donor_weight);
+                flux.electromotive = mix(flux.electromotive, low.electromotive, donor_weight);
+                flux.max_speed = flux.max_speed.max(low.max_speed);
+            }
             let target = axpy(
                 flux.induction,
                 dot(f.normal, flux.magnetic),
@@ -1061,7 +1097,7 @@ impl StageGeometry<'_> {
             pre_shock: vec![false; n],
             shock_faces: 0,
         });
-        // One solve per canonical face. Scatter the two incidences in
+        // One shared flux per canonical face. Scatter the two incidences in
         // their original order to preserve each cell's floating-point sum.
         parallel::visit_ordered(
             mesh.faces().len(),

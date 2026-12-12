@@ -95,7 +95,10 @@ def restarts(root, archive, parent):
                     "original midpoint file")
         flag = result.get("flag", "--cartesian-mass-frame-v1")
         flags.add(flag)
-        if flag == "--cartesian-resolved-hlld-v1":
+        if flag == "--cartesian-guide-hlld-v1":
+            reference = "--cartesian-resolved-hlld-v1"
+            identical = result["fixture"] != "periodic-blast-v1"
+        elif flag == "--cartesian-resolved-hlld-v1":
             reference = "--cartesian-cold-hlld-v1"
             identical = False if not shock else None
         elif flag == "--cartesian-cold-hlld-v1":
