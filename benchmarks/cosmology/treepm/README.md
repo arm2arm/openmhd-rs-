@@ -39,3 +39,20 @@ The read-only command `python3 benchmarks/cosmology/treepm/review.py
 WORKFLOW_ROOT ARCHIVE_DIR` reduces the force runs. Add `--steps` to
 audit the trajectories, check restart hashes and retain endpoints.
 It needs Python with NumPy and the downloaded REANA workflow directories.
+
+## Follow-up after the first six comparisons
+
+The first cap reduction increased the relative momentum difference from
+0.0350% to 0.0438% against the 62-step reference. The half-cap run used
+two occupied bins where the primary had three. It did not halve every
+particle interval. Retain the original results.
+
+Compare eight further runs with the same initial conditions, binary and
+restart checks using `review.py --refine`. Add a shared-clock direct
+reference at cap 0.0000625 and a bucket-only half-cap control with
+the original η. For each of buckets, θ = 0.3 and θ = 0.15, also halve
+and quarter the cap while scaling η by 1/4 and 1/16 respectively.
+The acceleration limit scales as √η. Compare the momentum and position
+differences with the new reference and with the matching bucket clocks.
+Report the measured levels at each coarse step, including any nonmonotone
+results. These diagnostics cannot establish cosmological convergence.

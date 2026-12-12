@@ -18,6 +18,18 @@ PROFILES = {
     "half": (0.3, 0.001, True),
     "tight": (0.15, 0.002, True),
 }
+ORIGINAL = frozenset(PROFILES)
+EXTRA = {
+    "finer": (None, 0.0000625, False),
+    "bucket-half": (None, 0.001, True),
+    "bucket-scaled": (None, 0.001, True),
+    "bucket-quarter": (None, 0.0005, True),
+    "quad-scaled": (0.3, 0.001, True),
+    "quad-quarter": (0.3, 0.0005, True),
+    "tight-scaled": (0.15, 0.001, True),
+    "tight-quarter": (0.15, 0.0005, True),
+}
+PROFILES.update(EXTRA)
 INITIAL = 0.5
 MIDDLE = 0.5019
 LAST = 0.5038
@@ -61,7 +73,10 @@ def command(profile):
         if theta is None
         else ["--treepm-quadrupole", "0.0015", str(theta)]
     )
-    clock = ["--block-step", "0.005", "8"] if block else []
+    eta = 0.005
+    if profile.endswith(("-scaled", "-quarter")):
+        eta *= (cap / 0.002) ** 2
+    clock = ["--block-step", str(eta), "8"] if block else []
     return ["./box", "--threads", "2", *force, *clock], str(cap)
 
 

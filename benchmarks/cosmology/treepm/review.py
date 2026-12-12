@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from steps import PROFILES, command, digest, initial, require
+from steps import ORIGINAL, PROFILES, command, digest, initial, require
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "m2/c03/recovery"))
@@ -106,10 +106,13 @@ def force(root, release, name, archive):
 def evolution(root, release, name, archive):
     out, item = pin(root / ("orbit-" + name), release, name, "cosmology-box", "box.gz")
     r = read(out / "record.json")
+    scripts = {digest((HERE / "steps.py").read_bytes())}
+    if name in ORIGINAL:
+        scripts.add("93b7329e62805a99c14e3d300104bd863f518d54257801a3e8cf6db06c7fe398")  # 612e7256
     require(
         r["initial"] == digest(initial())
         and r["inputs"] == item["config"]
-        and item["script"] == digest((HERE / "steps.py").read_bytes()),
+        and item["script"] in scripts,
         "trajectory inputs",
     )
     baseline, restart = r["runs"]
@@ -169,20 +172,25 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--steps", action="store_true")
+    parser.add_argument("--refine", action="store_true")
     args = parser.parse_args()
     args.archive.mkdir(exist_ok=True, parents=True)
     release = review_build(args.root)
     release["static"] = {
         k: force(args.root, release, k, args.archive) for k in ["uniform", "clouds", "seams"]
     }
-    if args.steps:
+    if args.steps or args.refine:
         states = {}
         records = {}
         for name in PROFILES:
+            if not args.refine and name not in ORIGINAL:
+                continue
             records[name], states[name] = evolution(args.root, release, name, args.archive)
         for k, r in records.items():
             r["comparisons"] = {}
-            for ref in ["reference", "buckets", "quad"]:
+            for ref in ["reference", "buckets", "quad"] + (
+                ["finer", "bucket-half", "bucket-scaled", "bucket-quarter"] if args.refine else []
+            ):
                 d = states[k] - states[ref]
                 d[:, :3] -= np.rint(d[:, :3])
                 r["comparisons"][ref] = {
@@ -199,7 +207,7 @@ def main():
                 r["comparisons"]["buckets"],
             )
         require(
-            records["opened"]["levels"] == records["buckets"]["levels"]
+            records["opened"]["record"]["bins"] == records["buckets"]["record"]["bins"]
             and max(records["opened"]["comparisons"]["buckets"].values()) < 1e-10,
             "fully opened clock comparison",
         )
