@@ -297,12 +297,21 @@ def campaign(root, ct_root):
     staging = {row["id"] for row in FREEZE["matrix"] if row["role"] != "accuracy"}
     present = {v["case"]["matrix"] for v in reports.values() if v["case"]["matrix"]}
     complete = required == present
-    stage_passed = (prereq is not None and staging <= present and len(boosts) == 8 and len(ladders) == 4
+    selected = False
+    if prereq is not None and prereq["flag"] == "--cartesian-resolved-hlld-v1":
+        from selection import check
+        selection = check(prereq)
+        require(len(staging) == selection["stage_rows"]
+                and len(required - staging) == selection["accuracy_rows"], "frozen matrix size")
+        require(all(v["case"].get("segment_steps") == selection["segment_steps"]
+                    for v in reports.values() if v["case"]["n"] == 64), "selected accuracy schedule")
+        selected = True
+    stage_passed = (selected and staging <= present and len(boosts) == 8 and len(ladders) == 4
                     and all(v["passed"] for group in (boosts, ladders) for v in group.values())
                     and all(v["passed"] for v in reports.values() if v["case"]["n"] < 64))
     passed = complete and stage_passed and all(v["passed"] for v in reports.values())
     return dict(schema="openmhd-c03-cartesian-recovery-v1", build=build, cases=reports,
-                prerequisites=prereq, pending=sorted(required - present), staging_passed=stage_passed,
+                prerequisites=prereq, selected=selected, pending=sorted(required - present), staging_passed=stage_passed,
                 boosts=boosts, ladders=ladders, complete=complete, passed=passed)
 
 

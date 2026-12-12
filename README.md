@@ -14,7 +14,8 @@ in one process. [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling]
 selected 3D geometry, operator and wave tests passed within their registered
 scope. M2 closed on 9 December with six failed 3D physical checks.
 [Paper-to-code review and next steps](docs/SOLVER_REVIEW.md) ·
-[C03 results](benchmarks/m2/c03/RESULTS.md). This is an independent solver,
+[C03 results](benchmarks/m2/c03/RESULTS.md) ·
+[REANA recovery experiments](benchmarks/m2/c03/RECOVERY.md). This is an independent solver,
 developed without AREPO source.
 
 [Illustrated overview](docs/OVERVIEW.md) · [Results](#results-at-a-glance) · [The formalism](#the-formalism) ·

@@ -185,3 +185,65 @@ review repeats the clock and budget checks over the joined output, checks
 each block's byte count and hash, then passes the snapshot to the original
 accuracy and divergence readers. Cost probes and short chains are reviewed
 separately with `recovery/probes.py` and `recovery/restart_review.py`.
+
+## Comparison of two shock controls at 32³
+
+[Full 11-case diagnostic reduction](../../../tests/reference/m2_c03_recovery/d05a3c2540/diagnostics.json.gz)
+and [32³ common-grid comparison](../../../tests/reference/m2_c03_recovery/d05a3c2540/diagnostic-blast.json)
+for `d05a3c2540`. The initial batch of cold restart metadata reused the
+previous source label. The verifier rejected it before any dependent
+simulation. Preserve those workflows separately. The [replacement set](../../../tests/reference/m2_c03_recovery/d05a3c2540/prerequisites.json)
+uses the correct immutable revision. All 11 diagnostic trajectories reached
+their endpoints with positive pressure and the two blast boost errors
+were below 1.38e−12. No comparison at 32³ can award the 64³ accuracy gate.
+
+| 32³ blast | Minimum pressure | Minimum CFL / dt | Density L1 to CT128 | Pressure L1 | Magnetic vector L1 | Total energy L1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Adaptive, fixed | 0.68451 | 1.7176 | 0.00814 | 0.17037 | 0.04268 | 0.45163 |
+| Cold, fixed | 0.77514 | 1.7174 | 0.00626 | 0.16635 | 0.03834 | 0.37470 |
+| Adaptive, rigid rest | 0.67128 | 1.7164 | 0.00652 | 0.15634 | 0.03667 | 0.39919 |
+| Cold, rigid rest | 0.76797 | 1.7162 | 0.00569 | 0.15671 | 0.03744 | 0.37159 |
+
+The change reduces the fixed blast errors above. The rigid magnetic and
+pressure errors rise slightly. The first series used the unpinned REANA
+math library. Both sets are exploratory.
+
+## Replaying a case
+
+[The input preparer](recovery/prepare_cases.py) verifies the matching wave
+and restart controls, writes the job files and emits one resource manifest
+per independent REANA workflow. Point it at a downloaded build and control
+directory. Provide the original midpoint files as `sphere-N.txt` and
+`tube_z-N.txt`. A separate output directory is required per invocation.
+
+```sh
+python3 -B benchmarks/m2/c03/recovery/prepare_cases.py "$CAMPAIGN" staging "$STAGE" --targets "$TARGETS"
+python3 -B benchmarks/m2/c03/recovery/prepare_cases.py "$CAMPAIGN" probes "$PROBES"
+python3 -B benchmarks/m2/c03/recovery/prepare_cases.py "$CAMPAIGN" accuracy "$ACCURACY"
+```
+
+Preparation does not submit jobs. The accuracy preparation first rechecks
+all 24 staging rows, four ladders, eight boosts and both CFL margins. Use a
+separate REANA workflow for each case and preserve the declared CPU and
+memory. The command for segmented runs includes the packaged native readers.
+
+## Solver selected for the accuracy comparison
+
+[The selection record](recovery/selection.json) was made during staging and
+before any 64³ accuracy trajectory. It binds the existing limits and
+reviewers to the release at `ae975aa17c`. Keep the exploratory results,
+including the tube regression, separate from this series. The command
+prefix is `--projected-initial-v1 --cartesian-resolved-hlld-v1`. Every
+case uses total energy and the same face policy. All tests are in the
+original nondimensional box with the registered ideal gas, γ = 5/3 and
+binary64 states. No retrospective change to the original C03 decision
+is implied.
+
+The [release build and workspace](../../../tests/reference/m2_c03_recovery/ae975aa17c/builds.json)
+passed formatting, strict Clippy and 819 workspace tests on REANA. The test
+profile used optimization level 1 with overflow checks and debug assertions
+enabled. The [ten release mesh tests and debug restart](../../../tests/reference/m2_c03_recovery/ae975aa17c/mesh-tests.json)
+passed separately. The [24 prerequisites](../../../tests/reference/m2_c03_recovery/ae975aa17c/prerequisites.json)
+and [four additional restart pairs](../../../tests/reference/m2_c03_recovery/ae975aa17c/restarts.json)
+passed. The [timing probes](../../../tests/reference/m2_c03_recovery/ae975aa17c/probes.json)
+include four steps each. No probe counts toward the four accuracy cases.

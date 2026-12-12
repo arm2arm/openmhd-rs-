@@ -3,7 +3,15 @@
 Time ranges below are historical estimates. Scientific tests determine acceptance.
 See the [paper-to-code review and implementation order](SOLVER_REVIEW.md).
 
-**Current priority, 11 December 2026.** Resolve the 3D shock and transport
+**12 December 2026.** [The C03 recovery experiments](../benchmarks/m2/c03/RECOVERY.md)
+are testing shared HLLD fluxes, pressure-sensitive reconstruction and
+transport in the initial mass frame on the regular periodic meshes.
+Keep the fixed and rigid results separate. The [candidate record](../benchmarks/m2/c03/recovery/selection.json)
+pins the build and criteria for the 64³ tests. Require the complete
+staging matrix and physical comparisons before carrying this method into
+individual timesteps, distributed evolution and coupled gravity.
+
+**11 December 2026 review.** Resolve the 3D shock and transport
 errors. M1, M2a and M2b have scoped acceptance. On 9 December the owner
 closed M2 as executed with six failed physical gates. Keep those decisions
 and all thresholds intact. The optional entropy closure restored vortex

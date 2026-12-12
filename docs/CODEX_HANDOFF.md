@@ -2,6 +2,16 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## C03 recovery, 12 December 2026 UTC
+
+Use the [recovery record](../benchmarks/m2/c03/RECOVERY.md) for the new experiments.
+The [selected release](../benchmarks/m2/c03/recovery/selection.json) is
+`ae975aa17c` with the opt-in projected-initial and distinct-stencil options.
+All wave and restart controls passed on the pinned REANA arithmetic environment.
+Check the physical reduction before any 64³ escalation. The mass-frame
+tube pair failed already at 16³ and has a [stop record](../tests/reference/m2_c03_recovery/bfb699b518/tube-stop.json).
+These experiments leave the December 9 decision and solver defaults unchanged.
+
 ## Solver review, 11 December 2026 UTC
 
 Start with the [solver review](SOLVER_REVIEW.md) and [roadmap](ROADMAP.md).
