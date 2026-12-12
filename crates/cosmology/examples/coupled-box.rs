@@ -1,0 +1,482 @@
+//! C2 two-component controls. Unit periodic box and G=1. The gas grid
+//! is stationary in comoving coordinates. This is a fixed-resolution pilot.
+use cosmology::{
+    ComovingParticle as Point, EntityId, FlatLambdaCdm, Multipole, ParticleId, ParticleMesh, Vec3,
+};
+use galaxy_types::CellId;
+use mhd_core::{IdealGas, Primitive, dot};
+use mhd_vector_pot::moving3::{
+    CellState3, CoupledMethods3, FaceReconstruction3, InductionCorrection3, Model3, PeriodicMhd3,
+    Result,
+};
+use moving_mesh::three_d::{Boundary3, Domain3, Generator3, Image3};
+use std::f64::consts::{PI, TAU};
+#[path = "coupled/budget.rs"]
+mod budget;
+#[path = "coupled/restart.rs"]
+mod restart;
+
+const GAMMA: f64 = 5. / 3.;
+const FB: f64 = 0.16;
+const SOFTENING: f64 = 1. / 16.;
+const STATIC_END: f64 = 0.04;
+const A0: f64 = 0.25;
+const A1: f64 = 0.3125;
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Case {
+    Uniform,
+    Offset,
+    Expansion,
+    Mode,
+    Warm,
+}
+impl Case {
+    fn background(self) -> Result<Option<FlatLambdaCdm>> {
+        Ok(match self {
+            Self::Uniform | Self::Offset => None,
+            Self::Expansion | Self::Mode | Self::Warm => Some(FlatLambdaCdm::new(1., 1., 1.)?),
+        })
+    }
+
+    fn gas_state(self, x: Vec3, n: usize, mean: f64) -> Primitive {
+        let half = PI / n as f64;
+        let sinc = half.sin() / half;
+        let factor = match self {
+            Self::Offset => 1. + sinc * dot([0.08, 0.04, 0.02], x.map(|v| (TAU * v).cos())),
+            Self::Mode | Self::Warm => 1. + 1e-3 * sinc * (TAU * x[0]).cos(),
+            _ => 1.,
+        };
+        let mut velocity = [0.; 3];
+        if matches!(self, Self::Mode | Self::Warm) {
+            velocity[0] = -A0.sqrt() * 1e-3 * sinc * (TAU * x[0]).sin() / TAU;
+        }
+        let sound = match self {
+            Self::Mode | Self::Expansion => 0.002,
+            Self::Warm => 0.12,
+            _ => 0.25,
+        };
+        Primitive {
+            density: mean * factor,
+            velocity,
+            pressure: mean * sound * sound * factor.powf(GAMMA) / GAMMA,
+            magnetic: [0.; 3],
+        }
+    }
+
+    fn make(self, n: usize) -> Result<(PeriodicMhd3, Vec<Point>)> {
+        let mass = self.background()?.map_or(1., |bg| bg.mean_density_today());
+        let cells = n.pow(3);
+        let mut dm = Vec::with_capacity(cells);
+        let mut sites = Vec::with_capacity(cells);
+        for i in 0..cells {
+            let at = [i % n, i / n % n, i / n / n];
+            sites.push(Generator3 {
+                id: CellId::new(EntityId::new(1, i as u64)),
+                position: at.map(|j| (j as f64 + 0.5) / n as f64),
+                winding: Image3::ZERO,
+            });
+            let mut x = at.map(|j| j as f64 / n as f64);
+            let mut q = [0.; 3];
+            if self == Self::Offset {
+                for (k, value) in x.iter_mut().enumerate() {
+                    *value -=
+                        [0.06, 0.03, 0.02][k] * (TAU * *value - [1., 0.7, 0.3][k]).sin() / TAU;
+                }
+            } else if matches!(self, Self::Mode | Self::Warm) {
+                let shift = -1e-3 * (TAU * x[0]).sin() / TAU;
+                x[0] += shift;
+                q[0] = A0.sqrt() * shift;
+            }
+            dm.push(Point::from_canonical_momentum(
+                ParticleId::new(EntityId::new(2, i as u64)),
+                (1. - FB) * mass / cells as f64,
+                x.map(wrap),
+                q,
+            )?);
+        }
+        let eos = IdealGas::new(GAMMA)?;
+        let sim = PeriodicMhd3::from_conserved_integrals_with_methods(
+            Domain3 {
+                anchor: [0.; 3],
+                width: [1.; 3],
+                boundary: Boundary3::Periodic,
+            },
+            &sites,
+            sites.iter().map(|g| (g.id, [0.; 3])).collect(),
+            Model3 {
+                eos,
+                mean_field: [0.; 3],
+                reference_velocity: [0.; 3],
+                field_scale: 1.,
+            },
+            CoupledMethods3 {
+                face: FaceReconstruction3::CartesianDriftHlld,
+                correction: InductionCorrection3::MeshScaledResidual,
+                ..CoupledMethods3::default()
+            },
+            |geometry, owner| {
+                let cell = geometry.cell(owner)?;
+                let q = self.gas_state(cell.generator.position, n, FB * mass);
+                Ok(CellState3 {
+                    conserved: eos.conservative(q)?.map(|v| cell.volume * v),
+                    potential: [0.; 3],
+                    phi: 0.,
+                })
+            },
+        )?;
+        Ok((sim, dm))
+    }
+}
+
+fn add(x: Vec3, y: Vec3) -> Vec3 {
+    std::array::from_fn(|k| x[k] + y[k])
+}
+fn mul(x: Vec3, a: f64) -> Vec3 {
+    x.map(|v| a * v)
+}
+fn norm(x: Vec3) -> f64 {
+    dot(x, x).sqrt()
+}
+
+fn catalogue(gas: &PeriodicMhd3, dm: &[Point]) -> Result<Vec<Point>> {
+    let mut list = Vec::with_capacity(gas.cells().len() + dm.len());
+    for (state, cell) in gas.cells().iter().zip(gas.geometry().cells()) {
+        let [m, x, y, z, _] = state.conserved;
+        let position = add(cell.generator.position, cell.centroid_offset);
+        list.push(Point::from_canonical_momentum(
+            ParticleId::new(cell.generator.id.entity()),
+            m,
+            position,
+            [x / m, y / m, z / m],
+        )?);
+    }
+    list.extend_from_slice(dm);
+    Ok(list)
+}
+
+struct Field {
+    force: Vec<Vec3>,
+    potential: Vec<f64>,
+    mesh: f64,
+    self_term: f64,
+    tree: f64,
+    groups: u64,
+    pair_count: u64,
+}
+
+fn field(mesh: &ParticleMesh, list: &[Point]) -> Result<Field> {
+    let mut force = mesh.tree_long(list, 1.)?;
+    let short = mesh.tree_short(list, 1.)?;
+    for (a, b) in force.iter_mut().zip(short.acceleration) {
+        *a = add(*a, b);
+    }
+    let e = mesh.mesh_energy(list, 1.)?;
+    let potential = e
+        .potential
+        .iter()
+        .zip(short.potential)
+        .map(|(x, y)| x + y)
+        .collect();
+    Ok(Field {
+        force,
+        potential,
+        mesh: e.pairs(),
+        self_term: e.diagonal,
+        tree: short.energy,
+        groups: short.accepted_groups,
+        pair_count: short.covered_pairs,
+    })
+}
+
+fn impulse(list: &[Point], v: &[Vec3]) -> Vec3 {
+    list.iter()
+        .zip(v)
+        .fold([0.; 3], |p, (i, &a)| add(p, mul(a, i.mass())))
+}
+
+fn kick(gas: &mut PeriodicMhd3, dm: &mut [Point], force: &[Vec3], dt: f64) -> Result<f64> {
+    let n = gas.cells().len();
+    if force.len() != n + dm.len() {
+        return Err("force inventory".into());
+    }
+    let mut previous = Vec::with_capacity(n);
+    for (c, &g) in gas.cells().iter().zip(force) {
+        let [m, x, y, z, e] = c.conserved;
+        let v = [x / m, y / m, z / m];
+        previous.push((m, e, dt * m * dot(g, add(v, mul(g, 0.5 * dt)))));
+    }
+    gas.kick_fixed_unmagnetized_gas(&force[..n], dt)?;
+    let mut residual = 0.;
+    for (c, (m, e, w)) in gas.cells().iter().zip(previous) {
+        if c.conserved[0] != m {
+            return Err("kick changed gas mass".into());
+        }
+        residual += ((c.conserved[4] - e) - w).abs();
+    }
+    for (p, &g) in dm.iter_mut().zip(&force[n..]) {
+        let v = p.canonical_momentum();
+        let q = add(v, mul(g, dt));
+        *p = Point::from_canonical_momentum(p.id(), p.mass(), p.position(), q)?;
+        residual += p.mass()
+            * (0.5 * (dot(q, q) - dot(v, v)) - dt * dot(g, add(v, mul(g, 0.5 * dt)))).abs();
+    }
+    Ok(residual)
+}
+
+fn wrap(x: f64) -> f64 {
+    let y = x.rem_euclid(1.);
+    if y == 1. { 0. } else { y }
+}
+
+fn drift(dm: &mut [Point], dt: f64) -> Result<()> {
+    for p in dm {
+        let q = p.canonical_momentum();
+        let x = add(p.position(), mul(q, dt)).map(wrap);
+        *p = Point::from_canonical_momentum(p.id(), p.mass(), x, q)?;
+    }
+    Ok(())
+}
+
+fn mode(list: &[Point]) -> [f64; 2] {
+    let mut z = [0., 0.];
+    let mut mass = 0.;
+    for p in list {
+        let (s, c) = (TAU * p.position()[0]).sin_cos();
+        z[0] += p.mass() * c;
+        z[1] += p.mass() * s;
+        mass += p.mass();
+    }
+    z.map(|v| 2. * v / mass)
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct Setup {
+    case: Case,
+    side: usize,
+    pm: usize,
+    steps: usize,
+    theta: f64,
+}
+
+impl Setup {
+    fn parse(args: &[String]) -> Result<Self> {
+        let [name, n, m, s, t, ..] = args else {
+            return Err("expected CASE SIDE PM STEPS THETA [resume CHECKPOINT]".into());
+        };
+        let case = match name.as_str() {
+            "uniform" => Case::Uniform,
+            "offset" => Case::Offset,
+            "expansion" => Case::Expansion,
+            "mode" => Case::Mode,
+            "warm" => Case::Warm,
+            _ => return Err("unknown coupled case".into()),
+        };
+        let setup = Self {
+            case,
+            side: n.parse()?,
+            pm: m.parse()?,
+            steps: s.parse()?,
+            theta: t.parse()?,
+        };
+        if !matches!(setup.side, 4 | 8 | 16 | 32 | 64)
+            || !matches!(setup.pm, 32 | 48 | 64 | 96 | 128)
+            || !(1..=4096).contains(&setup.steps)
+            || !(0.0..=0.5).contains(&setup.theta)
+        {
+            return Err("unsupported coupled controls".into());
+        }
+        Ok(setup)
+    }
+
+    fn a(self, step: usize) -> f64 {
+        match self.case {
+            Case::Uniform | Case::Offset => 1.,
+            _ if step == self.steps => A1,
+            _ => A0 * ((A1 / A0).ln() * step as f64 / self.steps as f64).exp(),
+        }
+    }
+
+    fn factors(self, step: usize) -> Result<(f64, f64, f64)> {
+        if step >= self.steps {
+            return Err("step outside coupled interval".into());
+        }
+        if let Some(bg) = self.case.background()? {
+            Ok(bg.step_factors(self.a(step), self.a(step + 1))?)
+        } else {
+            let dt = STATIC_END / self.steps as f64;
+            Ok((0.5 * dt, dt, 0.5 * dt))
+        }
+    }
+
+    fn mesh(self) -> Result<ParticleMesh> {
+        Ok(ParticleMesh::gaussian_split_tsc(self.pm, 1., SOFTENING)?
+            .with_octree(self.theta, Multipole::Quadrupole)?)
+    }
+}
+
+/// A checkpoint is made only between complete synchronized steps. A failed
+/// kick or hydro stage consumes the trial and cannot advance the accepted file.
+struct State {
+    gas: PeriodicMhd3,
+    dm: Vec<Point>,
+    step: usize,
+}
+
+impl State {
+    fn initial(setup: Setup) -> Result<Self> {
+        let (gas, dm) = setup.case.make(setup.side)?;
+        Ok(Self { gas, dm, step: 0 })
+    }
+
+    fn evaluate(&self, mesh: &ParticleMesh) -> Result<budget::Sample> {
+        let list = catalogue(&self.gas, &self.dm)?;
+        let gravity = field(mesh, &list)?;
+        budget::Sample::new(&self.gas, list, gravity)
+    }
+
+    fn advance(
+        mut self,
+        setup: Setup,
+        mesh: &ParticleMesh,
+        old: &budget::Sample,
+    ) -> Result<(Self, budget::Sample, budget::Work)> {
+        let (before, dt, after) = setup.factors(self.step)?;
+        let mut residual = kick(&mut self.gas, &mut self.dm, &old.gravity.force, before)?;
+        let fraction = dt / self.gas.timestep_limit();
+        if !fraction.is_finite() || fraction > 1. {
+            return Err("hydro clock exceeds CFL".into());
+        }
+        let report = self.gas.step(dt)?;
+        drift(&mut self.dm, dt)?;
+        // Both components now have their endpoint masses and coordinates.
+        // Velocity does not enter the force or the potential.
+        let gravity = field(mesh, &catalogue(&self.gas, &self.dm)?)?;
+        residual += kick(&mut self.gas, &mut self.dm, &gravity.force, after)?;
+        let list = catalogue(&self.gas, &self.dm)?;
+        let new = budget::Sample::new(&self.gas, list, gravity)?;
+        let mut work = budget::Work::measure(
+            &report,
+            old,
+            &new,
+            setup.a(self.step),
+            setup.a(self.step + 1),
+        )?;
+        work.kick_error = residual;
+        work.cfl = fraction;
+        self.step += 1;
+        Ok((self, new, work))
+    }
+}
+
+fn run(args: &[String]) -> Result<()> {
+    let setup = Setup::parse(args)?;
+    let mesh = setup.mesh()?;
+    let mut state = match &args[5..] {
+        [] => State::initial(setup)?,
+        [mode, file] if mode == "resume" => State::restore(setup, &std::fs::read(file)?)?,
+        _ => return Err("invalid resume options".into()),
+    };
+    let mut sample = state.evaluate(&mesh)?;
+    let mut trace = std::io::BufWriter::new(std::io::stdout().lock());
+    sample.write(&mut trace, setup, &state, &budget::Work::default(), true)?;
+    while state.step < setup.steps {
+        let (next, new, work) = state.advance(setup, &mesh, &sample)?;
+        state = next;
+        sample = new;
+        sample.write(&mut trace, setup, &state, &work, false)?;
+        if state.step == setup.steps / 2 || state.step == setup.steps {
+            let path = if state.step == setup.steps {
+                "end.chk"
+            } else {
+                "middle.chk"
+            };
+            mhd_io::write_atomic(std::path::Path::new(path), &state.checkpoint(setup)?)?;
+        }
+    }
+    std::io::Write::flush(&mut trace)?;
+    Ok(())
+}
+
+fn main() -> std::result::Result<(), String> {
+    mhd_parallel::run_cli(&std::env::args().skip(1).collect::<Vec<_>>(), run)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn small(case: Case) -> Setup {
+        Setup {
+            case,
+            side: 4,
+            pm: 32,
+            steps: 4,
+            theta: 0.,
+        }
+    }
+
+    #[test]
+    fn opened_tree_matches_bucket_force_on_the_joint_catalogue() -> Result<()> {
+        let opt = small(Case::Offset);
+        let s = State::initial(opt)?;
+        let p = catalogue(&s.gas, &s.dm)?;
+        let v = opt.mesh()?.forces(&p, 1.)?;
+        let reference = ParticleMesh::gaussian_split_tsc(32, 1., SOFTENING)?.forces(&p, 1.)?;
+        assert!(
+            reference
+                .iter()
+                .zip(&v)
+                .all(|(&x, &y)| norm(add(x, mul(y, -1.))) < 2e-12)
+        );
+        let n = s.dm.len();
+        assert!(norm(impulse(&p[..n], &v[..n])) > 1e-8);
+        assert!(norm(impulse(&p, &v)) < 2e-13);
+        Ok(())
+    }
+
+    #[test]
+    fn sealing_binds_both_clocks_and_all_particles() -> Result<()> {
+        let opt = small(Case::Mode);
+        let m = opt.mesh()?;
+        let s = State::initial(opt)?;
+        let f = s.evaluate(&m)?;
+        let (s, _, w) = s.advance(opt, &m, &f)?;
+        assert!(w.kick_error < 1e-14);
+        let mut bytes = s.checkpoint(opt)?;
+        let copy = State::restore(opt, &bytes)?;
+        assert_eq!(copy.checkpoint(opt)?, bytes);
+        for changed in [
+            Setup { pm: 48, ..opt },
+            Setup { steps: 8, ..opt },
+            Setup {
+                case: Case::Warm,
+                ..opt
+            },
+        ] {
+            assert!(State::restore(changed, &bytes).is_err());
+        }
+        let k = bytes.len() / 2;
+        bytes[k] ^= 1;
+        assert!(State::restore(opt, &bytes).is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn uniform_expansion_keeps_comoving_pressure_and_centroids() -> Result<()> {
+        let opt = small(Case::Expansion);
+        let s = State::initial(opt)?;
+        let m = opt.mesh()?;
+        let f = s.evaluate(&m)?;
+        let p = s.gas.primitives()[0].pressure;
+        let (e, _, _) = s.advance(opt, &m, &f)?;
+        assert!(
+            e.gas
+                .primitives()
+                .iter()
+                .all(|q| (q.pressure / p - 1.).abs() < 1e-11 && norm(q.velocity) < 1e-12)
+        );
+        assert!(e.dm.iter().all(|p| norm(p.canonical_momentum()) < 1e-12));
+        assert_eq!(wrap(-1e-25), 0.);
+        Ok(())
+    }
+}
