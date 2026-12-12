@@ -637,6 +637,29 @@ pub(super) fn limited_on_faces<const N: usize>(
     std::array::from_fn(|k| grad[i][k].map(|v| v * scale[k]))
 }
 
+/// The non-smooth gas limiter uses only the owner's raw slope and the
+/// neighboring cell values. A high-order face only needs this calculation
+/// when it blends towards a linear trace or rejects a reconstructed state.
+fn fallback_slope<const N: usize>(
+    mesh: &OperatorMesh3,
+    owner: usize,
+    fit: &MeshFit3,
+    values: &[[f64; N]],
+    resolved: Option<&[bool]>,
+) -> Result<[Vec3; N]> {
+    let gradient = gradients(fit, values)?;
+    let scale = limiter_scale(
+        mesh,
+        owner,
+        values,
+        |_, k| gradient[k],
+        false,
+        resolved,
+        |_, k, d, _| dot(gradient[k], d),
+    );
+    Ok(std::array::from_fn(|k| gradient[k].map(|v| v * scale[k])))
+}
+
 fn limiter_scale<const N: usize>(
     mesh: &OperatorMesh3,
     i: usize,
@@ -866,19 +889,23 @@ impl StageGeometry<'_> {
             .transpose()?;
         let a: Vec<_> = state.iter().map(|s| s.potential).collect();
         let phi: Vec<_> = state.iter().map(|s| [s.phi]).collect();
-        let q_grad: Vec<_> = parallel::map(n, |i| gradients(&self.epoch.fits[i].linear, &q))
-            .into_iter()
-            .collect::<Result<_>>()?;
+        let limiter_faces = self.epoch.gas_limiter_faces.as_deref();
+        let q_lim = if self.epoch.lines.is_some() && face_traces.is_some() {
+            None
+        } else {
+            let q_grad: Vec<_> = parallel::map(n, |i| gradients(&self.epoch.fits[i].linear, &q))
+                .into_iter()
+                .collect::<Result<_>>()?;
+            Some(parallel::map(n, |i| {
+                limited_on_faces(mesh, i, &q, &q_grad, false, limiter_faces)
+            }))
+        };
         let a_grad: Vec<_> = parallel::map(n, |i| gradients(&op.fits[i], &a))
             .into_iter()
             .collect::<Result<_>>()?;
         let phi_grad: Vec<_> = parallel::map(n, |i| gradients(&op.fits[i], &phi).map(|v| v[0]))
             .into_iter()
             .collect::<Result<_>>()?;
-        let limiter_faces = self.epoch.gas_limiter_faces.as_deref();
-        let q_lim = parallel::map(n, |i| {
-            limited_on_faces(mesh, i, &q, &q_grad, false, limiter_faces)
-        });
         // Dual energy: the entropy function A = (∫ρA dV)/m of each cell and its
         // gradient, limited like the gas primitives on the same faces.
         let entropy = dual_energy.map(|(s, _)| s);
@@ -995,11 +1022,17 @@ impl StageGeometry<'_> {
             let f = &mesh.faces()[j];
             let l = f.left;
             let (r, dl, dr) = side(mesh, l, j, true);
-            let linear = |i: usize, d: Vec3| {
+            let linear = |i: usize, d: Vec3| -> Result<Primitive> {
                 if limiter_faces.is_some_and(|faces| !faces[j]) {
-                    return primitive(q[i]);
+                    return Ok(primitive(q[i]));
                 }
-                primitive(std::array::from_fn(|k| q[i][k] + dot(q_lim[i][k], d)))
+                let slope = match &q_lim {
+                    Some(limited) => limited[i],
+                    None => fallback_slope(mesh, i, &self.epoch.fits[i].linear, &q, limiter_faces)?,
+                };
+                Ok(primitive(std::array::from_fn(|k| {
+                    q[i][k] + dot(slope[k], d)
+                })))
             };
             let wn = motion.face(g.face_ref(j)?)?.normal_speed;
             let slip = if resolve_slip {
@@ -1042,12 +1075,12 @@ impl StageGeometry<'_> {
                             let (a, b) = (pack(base), pack(high));
                             primitive(std::array::from_fn(|k| a[k] + trace_weight * (b[k] - a[k])))
                         };
-                        (blend(linear(l, dl), left), blend(linear(r, dr), right), 1)
+                        (blend(linear(l, dl)?, left), blend(linear(r, dr)?, right), 1)
                     }
-                    _ => (linear(l, dl), linear(r, dr), 1),
+                    _ => (linear(l, dl)?, linear(r, dr)?, 1),
                 }
             } else {
-                (linear(l, dl), linear(r, dr), 0)
+                (linear(l, dl)?, linear(r, dr)?, 0)
             };
             let cold = if cold_control {
                 cartesian::cold_weight(q[l], q[r], ratio, model.eos.gamma())
@@ -1429,6 +1462,39 @@ mod compact_donor_tests {
         );
         velocity.insert(ids[2], [0., -0., 0.]);
         assert_eq!(uniform_generator_mean(ids.into_iter(), &velocity), None);
+    }
+
+    #[test]
+    fn fallback_slope_reproduces_the_full_gas_limiter_bitwise() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites = super::super::tests::cubic_jitter_sites();
+        let g = HalfSpaceOracle3::build_supported_periodic(domain, &sites).unwrap();
+        let mesh = OperatorMesh3::from_validated(g.geometry()).unwrap();
+        let values: Vec<[f64; 8]> = (0..sites.len())
+            .map(|i| std::array::from_fn(|k| ((i * (k + 1)) % 17) as f64 - 8.))
+            .collect();
+        let fits: Vec<_> = (0..sites.len())
+            .map(|i| mesh.fit(i, FitOrder3::Linear).unwrap())
+            .collect();
+        let slopes: Vec<_> = fits
+            .iter()
+            .map(|fit| gradients(fit, &values).unwrap())
+            .collect();
+        let mask: Vec<_> = (0..mesh.faces().len()).map(|j| j % 4 != 0).collect();
+        for resolved in [None, Some(mask.as_slice())] {
+            for (i, fit) in fits.iter().enumerate() {
+                let full = limited_on_faces(&mesh, i, &values, &slopes, false, resolved);
+                let fallback = fallback_slope(&mesh, i, fit, &values, resolved).unwrap();
+                assert_eq!(
+                    full.map(|v| v.map(f64::to_bits)),
+                    fallback.map(|v| v.map(f64::to_bits))
+                );
+            }
+        }
     }
 
     #[test]
