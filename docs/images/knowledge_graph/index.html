@@ -198,13 +198,13 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   <section class="panel" id="results" aria-labelledby="results-h">
     <div class="panel-head">
       <h2 id="results-h">Results from 12–13 December</h2>
-      <p class="sub">The source snapshot closes on 12 December. The measurements below include the follow-up runs on that code.</p>
+      <p class="sub">The source snapshot closes on 12 December. The measurements also include later runs, with their own source revisions in the report.</p>
     </div>
     <div class="method">
       <p><b>3D magnetohydrodynamics.</b> One 28-case REANA campaign recovered all six failed checks with an opt-in method for regular fixed and rigidly translating grids. Deforming grids remain open.</p>
       <p><b>Time integration.</b> Prescribed two-level clocks showed magnetic orders of 2.01–2.02. Both initial fluid-selected schedules retried steps. After reserving ⅛ of each starting CFL limit, both 16³ repeats passed without retries to t = 1/64.</p>
       <p><b>Parallel execution.</b> Four small synchronized 3D restarts matched serial bytes after a switch from 96 MPI ranks to 8 ranks with 12 threads each. The cell state remains replicated.</p>
-      <p><b>Isolated encounter.</b> Two 10,000-cell disks in live halos met the sampled coalescence criterion at 7.70 Gyr. A secondary gas knot remained. This experiment uses planar isothermal gas and no stars.</p>
+      <p><b><a href="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html#encounter">Galaxy merger movie and results</a>.</b> Two 10,000-cell disks in live halos met the sampled coalescence criterion at 7.70 Gyr. By 10 Gyr the strongest off-center gas concentration held 1.15% of the gas in a 2 kpc aperture. The isolated disk also contracted substantially. This experiment uses planar isothermal gas and no stars.</p>
       <p><b>Self-gravity.</b> The planar 50 Mpc/h box reached redshift zero with 4,918 moving gas cells and 4,096 dark matter particles. A separate 64³ particle test compared TreePM forces across ranks. A 3D gas and dark matter evolution remains a target.</p>
     </div>
     <a href="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html#december-2026">Read the progress report and see the simulations →</a>

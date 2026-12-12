@@ -29,6 +29,12 @@ reproduced four synchronized serial continuations on 96 cores, including
 a change of rank layout at restart. Distributed state and mixed-clock
 MPI evolution remain open.
 
+The separate [isolated galaxy pair](../benchmarks/galaxy/isolated-merger/README.md#results-from-12-december-2026-utc)
+met both core criteria at 7.70 Gyr on 96 cores. The 48-core continuation
+followed the pair to 10 Gyr. A long isolated control showed pronounced
+gas contraction. This exploratory planar isothermal run leaves the G5
+merger and the 64³ gas plus 64³ dark matter cosmological target open.
+
 ![C03 progress on each build, completed rigid vortex margins and smaller diagnostics](images/c03_recovery_20261212/progress.png)
 
 | C03 case | Drift release | Evidence |

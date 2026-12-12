@@ -2008,3 +2008,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **23:23:50 · Codex (user, in this session, approximate UTC)**
 
 > put  galaxy merger movie and results on blog in arm2arm github
+
+**23:26:07 · Codex (user, in this session, approximate UTC)**
+
+> the blogpost is not updated , can u check

@@ -123,16 +123,21 @@ def main():
     parser.add_argument('source',type=Path)
     parser.add_argument('out',type=Path)
     parser.add_argument('--previews',action='store_true')
+    parser.add_argument('--continuation',type=Path,help='verified outputs from 7.70 to 10 Gyr')
     args=parser.parse_args()
     args.out.mkdir(exist_ok=True,parents=True)
     files=sorted(args.source.glob('frame-*.bin'))
     assert len(files)==386
+    if args.continuation:
+        extra=sorted(args.continuation.glob('frame-*.bin'))
+        assert len(extra)==116 and files[-1].read_bytes()==extra[0].read_bytes()
+        files.extend(extra[1:])
     d=np.array([np.fromfile(f,'<f8',count=3,offset=16) for f in files])
     assert np.array_equal(d[:,0],np.arange(len(d))*20)
     # Smooth only the camera width. No time interpolation of physical fields.
     width1 = gaussian_filter1d(d[:,2], 2)+460
     width2 = np.maximum(gaussian_filter1d(d[:,1], 2)+70,d[:,1]+54)
-    stills = {0,203,260,341,347,len(files)-1}
+    stills = {0,203,260,341,347,385,len(files)-1}
     def render(k):
         return picture(files[k],width1[k],width2[k])
     if args.previews:

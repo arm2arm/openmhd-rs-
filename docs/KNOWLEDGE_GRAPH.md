@@ -44,7 +44,7 @@ measures physical validation.
 | [MPI face solves](../benchmarks/m4/drift-steps/slurm/README.md) | All four small synchronized 3D restarts matched serial bytes across a rank layout change. | Distribute state, projection and reconstruction. |
 | [Planar gas and matter](../benchmarks/cosmology/planar-gas/README.md) | A 50 Mpc/h square reached redshift zero, from 4,096 to 4,918 moving gas cells with 4,096 particles. | Validate 3D coupling and expansion work. |
 | [TreePM](C1_TREEPM.md) | The static 64³ particle field agreed across 96 ranks. Small particle trajectories exercised block clocks. | Matched 3D power and timestep tests are unresolved. The 64³ gas plus 64³ matter target is open. |
-| [Isolated galaxy pair](../benchmarks/galaxy/isolated-merger/README.md) | An exploratory encounter with planar gas and live 3D halos is registered. | The subsequent run met the sampled coalescence criterion at 7.70 Gyr. Check the surviving gas knot and long-duration disk contraction. |
+| [Isolated galaxy pair](../benchmarks/galaxy/isolated-merger/README.md) | An exploratory encounter with planar gas and live 3D halos is registered. | The subsequent run met the sampled coalescence criterion at 7.70 Gyr. At 10 Gyr the strongest secondary aperture held 1.15% of the gas. Strong contraction in isolation limits interpretation. |
 
 ![Development timeline: milestones, lines of Rust by subsystem, commits per day, implementation map and the first appearance of each work](images/knowledge_graph/development_timeline.png)
 
