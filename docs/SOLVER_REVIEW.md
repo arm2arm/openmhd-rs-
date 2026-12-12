@@ -13,6 +13,32 @@ since the paper specification. A reproducing executable must name its profile, a
 every comparison needs to say which profile ran. Neither the successful regular waves
 nor agreement between MPI ranks validates the shock solution.
 
+## What changed on this branch
+
+Verification completed on REANA on 12 December 2026 UTC. Each row describes
+the source actually run. Numerical controls are small and independently
+scheduled. No accepted profile, CI default or scientific limit changed.
+
+| Change and source | Observed result | Remaining limit |
+| --- | --- | --- |
+| [Peano–Hilbert ownership](M3_CURVE_COMPARISON.md), `85c82313` | All 16 distributed results matched six serial controls byte for byte. Of 54 jittered cell assignments, 47 changed rank. | One node. The spatial curve is optional and Morton remains the default. |
+| [Time-bin weighting](../crates/mhd-parallel/src/time_bins.rs), `4523bf87` | All six controls matched. Forecast peak/mean fell from 1.731 to 1.017 for Hilbert on the clustered 64-cell case. | Forecast events only. Communication slightly increased. There is no distributed subcycling result here. |
+| [Fixed-mesh MHD impulse](../benchmarks/gravity/gas-blob/MAGNETIC.md), `ca54ba59` | 22/22 paired checks, two kick tests and byte-identical unmagnetized outputs. Core mass rose 6.403% relative to the stationary control. | One fixed periodic resolution, total-energy closure, global time. |
+| [Compact full HLLD weight](../benchmarks/m2/c03/HLLD_CONTROL.md), `90a45ad6` | 17 workflows matched the original and literal-weight controls, with exact restart and rejection of the wrong profile. | Two steps at 8³, fixed and rigid-rest. The separate 64³ experiment below is still outside this branch. |
+| [Face test inputs](CI_SPEEDUP.md#face-covariance-investigation-11-december-2026-utc), `560e6189` and `d21be0ac` | All 31 core tests passed in debug, release and test optimization levels 1 and 3. | Two optimized test failures were retained with argument traces. Their compiler-level cause remains open. |
+
+[Build commands, workflow IDs and test counts](../tests/reference/rust_mhd_review/verification.json)
+cover Rust 1.85.1, formatting and strict Clippy for the workspace. The two
+default-profile `cargo test --workspace --locked` runs each passed 813 at
+`85c82313` and `560e6189`. The latest Rust source, `d21be0ac`, passed
+815 using test optimization level 1 with overflow checks and debug assertions
+enabled, plus `--no-fail-fast`. The only inventory additions were the two bin
+tests. All ten ignored mesh-motion tests passed separately on the release
+build. The updated 3D face restart regression also passed separately in debug.
+The standalone MPI builds passed formatting, strict Clippy and release linking.
+The 13 M0 algebra checks, independent packet integrity and C03 freeze checks
+passed. These runs do not establish the performance criterion for changing CI.
+
 ## Findings in priority order
 
 ### 1. The pressure blend is the strongest lead on the vortex error

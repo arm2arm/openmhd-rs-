@@ -1,0 +1,341 @@
+{
+  "workspace": {
+    "85c823130e": {
+      "source": "85c823130ecc8daad0e248d2fa95e5228c6ebcf6",
+      "snapshot": "409cba23b3f661375ed47ba5d5f14d0e42edc0092337e41d08bbc8b67821daba",
+      "runtime": "a3bd684fe74ed2e632bf8d6997db99522826d2077d8324998610068a72eea9f7",
+      "commands": [
+        {
+          "cmd": [
+            "cargo",
+            "fmt",
+            "--check"
+          ],
+          "status": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "status": 0,
+          "sha": "d8b81bef09de14d8df4e0ec8a758857bebe85507934d24389d2d782b0953f93e"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "test",
+            "--workspace",
+            "--locked"
+          ],
+          "status": 0,
+          "sha": "4f589034972d58d77ca3b4e45bc2400e0e2586c1e25b978ba2bab636be3ca337"
+        }
+      ],
+      "passed": true,
+      "workflow": "omh-ph-85c82313-workspace.1",
+      "uuid": "81833a77-0073-4f91-b886-182cdf03548b",
+      "spec": "a73b347d1d5de907e9bd2627d322687dbb6452d798a9f746cee67b3aa59c08bb",
+      "inputs": "ee930d20a126de0c483f39a2d16ce56a1cd3136bde70bce96772637de54012d4",
+      "passed_tests": 813,
+      "ignored": 10,
+      "sets": 70,
+      "inventory_sha256": "20091f0f5b7b13ffab7b1e641bb488df07c9b66d46fb161d4e518d9bbe239caf"
+    },
+    "560e6189c3": {
+      "source": "560e6189c37c11568801bb2edf79c190d4007b95",
+      "snapshot": "162aa7fdae21d2216d898ce9f309e9ab93d52db5d9768bf4f282b3825e6b2a9f",
+      "runtime": "c16c94ca80495200d8391c02ac655f7fcfca0f70d91f06ae6bf45876e3354063",
+      "commands": [
+        {
+          "cmd": [
+            "cargo",
+            "fmt",
+            "--check"
+          ],
+          "status": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "status": 0,
+          "sha": "ff3c72426867bd2802c0cf9a2a2448bdb15c70ffaa89799ff7c552c736ef4f71"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "test",
+            "--workspace",
+            "--locked"
+          ],
+          "status": 0,
+          "sha": "6ee3bccfbd86a3d3d281ee0d749c2bda252149d7d6c7714f7c031be732168cfc"
+        }
+      ],
+      "passed": true,
+      "workflow": "omh-ph-560e6189-workspace.1",
+      "uuid": "9b89957c-5020-414c-8b95-111babc38cb5",
+      "spec": "a73b347d1d5de907e9bd2627d322687dbb6452d798a9f746cee67b3aa59c08bb",
+      "inputs": "ead69d081b8f9a5f0e990e9ffb35655b5da75bf61eea05c1f11b025a2baf8cc3",
+      "passed_tests": 813,
+      "ignored": 10,
+      "sets": 70,
+      "inventory_sha256": "20091f0f5b7b13ffab7b1e641bb488df07c9b66d46fb161d4e518d9bbe239caf"
+    },
+    "d21be0ac70": {
+      "source": "d21be0ac7037a48d37a6df28892aab777bd874ee",
+      "snapshot": "72561adcf191195ac95f85a63e3738d542220094081559a02123c010edd1e39b",
+      "runtime": "8aa776a2f7c9630e56da2e14564d1d1219f01eaccf49855e8b3911a2943c7e54",
+      "commands": [
+        {
+          "cmd": [
+            "cargo",
+            "fmt",
+            "--check"
+          ],
+          "status": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "status": 0,
+          "sha": "b0387c37d35079db4bfa56932edcfe297451685c57085ea7b60146aa4738b889"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "test",
+            "--workspace",
+            "--locked",
+            "--no-fail-fast"
+          ],
+          "status": 0,
+          "sha": "ef1f97d70558991baa3ecb14e24aeb33a551c1fb8d98144335024d007585eacc"
+        }
+      ],
+      "test_env": {
+        "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+        "CARGO_PROFILE_TEST_OVERFLOW_CHECKS": "true",
+        "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS": "true"
+      },
+      "passed": true,
+      "workflow": "omh-ph-d21be0ac-suite-opt1.1",
+      "uuid": "432ab650-9c1b-439d-993a-5d1c13d35348",
+      "spec": "6755dd7e8f3f693df17253d5ddf717cd528fc20c8e35d56b00b49ec30c42f92d",
+      "inputs": "19bed62ff1496201188235d685d3eab6bf0d43c32ccaf2a76909bde9f718a427",
+      "passed_tests": 815,
+      "ignored": 10,
+      "sets": 70,
+      "inventory_sha256": "bf900a0ff8da07179be522fb74cff3c4063ab023bfb661e5a5a2a23d4f930e30"
+    }
+  },
+  "preflight": {
+    "gate-m0": {
+      "workflow": "omh-ph-90a45ad6-gate-m0.1",
+      "uuid": "18bf530b-d80b-45c4-9d8c-75e37a63eaf4",
+      "spec": "747baa3c70cc7bdb289906a021e04120884bfb8329505a2454cd71e46e4b39c0",
+      "inputs": "a8f2c363f8937ebb02f3f7f8696ba84d949713d354ac61dc38441b0977c851e9",
+      "sha256": "46f029abf30de9d37acf64c50bc47d6dbb1c73c9a04b6896f16137386fce9427",
+      "summary": "OK"
+    },
+    "gate-packet": {
+      "workflow": "omh-ph-90a45ad6-gate-packet.1",
+      "uuid": "349f7ab4-c13f-470e-9c83-211f07cfbbba",
+      "spec": "9722c139bd46770c80e80701c011a6c3480c20512bb4497844b0025e1432f73f",
+      "inputs": "68f90e0a9da7544254e459a342af921647597294cd2365ccd3fabc8ca22b8f9b",
+      "sha256": "9969f946a2448f7b70289a5b8678b97e46d355c53d8d9f4dec9d9eac83f35653",
+      "summary": "M0 independent reference hashes, grids, positive states and history times verified."
+    },
+    "gate-freeze": {
+      "workflow": "omh-ph-90a45ad6-gate-freeze.1",
+      "uuid": "350ce636-c7d3-40cb-bbb5-7c539d738b8f",
+      "spec": "400db585e3716473e4ea5d0a89860b8060dfc5f1d096d8e8b09dcf32b3f26fc4",
+      "inputs": "b7370a1a59c9cdb13dd2453c90d8f5cfd17c34c770769bdcbbe61a261e811a47",
+      "sha256": "42c4b763f13e2c041229f5e7cda44271cc18cf7a888e021d204a875c2115e001",
+      "summary": "C03 freeze consistent: 28 runs, 9.87 estimated node-hours, no new threshold"
+    }
+  },
+  "release_motion": {
+    "build": "93ec848c-b864-4482-a81c-b32a4cf8ccda",
+    "workflow": "omh-ph-d21be0ac-motion-regressions.1",
+    "binary": "2147e70ffac798da68cb9e880dfe4ec07c3d97b78a429f496fc9426a63f7015a",
+    "source": "d21be0ac7037a48d37a6df28892aab777bd874ee",
+    "build_log_sha256": "46f4bebfe5df08ee19cc3991b8bdbce5d70530013ca4491e75cb4515482385f0",
+    "cases": {
+      "bounded_h1024": {
+        "workflow": "omh-ph-d21be0ac-motion-bounded-h1024.1",
+        "uuid": "67cae759-0ef8-487d-af14-f993ac1a1c1c",
+        "sha256": "f28ec3fa937ac9cf2fe13e2d65ca47010ce906e606aa491144e445625aa47d01",
+        "output": [
+          "running 1 test",
+          "test bounded_h1024 ... SMOOTH boundary=Bounded inverse_h=1024 scaled_fd_error=5.96046447753906250e-8 analytic=5.96046447753906250e-8",
+          "ok",
+          "",
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.16s"
+        ]
+      },
+      "bounded_h128": {
+        "workflow": "omh-ph-d21be0ac-motion-bounded-h128.1",
+        "uuid": "bcc2d1b6-3928-4438-90fa-eea4a58a1b8f",
+        "sha256": "00a90d2efa8cfbc9d45677b01f2db144038a85ff94dbd15093b63b9d0ae7cb92",
+        "output": [
+          "running 1 test",
+          "test bounded_h128 ... SMOOTH boundary=Bounded inverse_h=128 scaled_fd_error=3.81469726562500000e-6 analytic=3.81469726562500000e-6",
+          "ok",
+          "",
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.16s"
+        ]
+      },
+      "bounded_h256": {
+        "workflow": "omh-ph-d21be0ac-motion-bounded-h256.1",
+        "uuid": "bd1a2a85-fbf1-4030-87e5-467d5d4b5da1",
+        "sha256": "7de58e71991ce90745e1d2f3b2df3e7bc81c99626a7f15fcaba2824216c87133",
+        "output": [
+          "running 1 test",
+          "test bounded_h256 ... SMOOTH boundary=Bounded inverse_h=256 scaled_fd_error=9.53674316406250000e-7 analytic=9.53674316406250000e-7",
+          "ok",
+          "",
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.15s"
+        ]
+      },
+      "bounded_h512": {
+        "workflow": "omh-ph-d21be0ac-motion-bounded-h512.1",
+        "uuid": "d3cbbba2-71cc-4253-a323-470fa23ab2c8",
+        "sha256": "54f5430c316a086ac21098e902726d01241f8a38e6cd167ffaeabbcb3209a11b",
+        "output": [
+          "running 1 test",
+          "test bounded_h512 ... SMOOTH boundary=Bounded inverse_h=512 scaled_fd_error=2.38418579101562500e-7 analytic=2.38418579101562500e-7",
+          "ok",
+          "",
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.17s"
+        ]
+      },
+      "periodic_h1024": {
+        "workflow": "omh-ph-d21be0ac-motion-periodic-h1024.1",
+        "uuid": "1292aa43-e312-4c6a-bd67-cbd2970ab9e3",
+        "sha256": "1b9770fd3fd8e9448852e1d669bc2499497e57b6383e0f833f0a2541053e4054",
+        "output": [
+          "running 1 test",
+          "test periodic_h1024 ... SMOOTH boundary=Periodic inverse_h=1024 scaled_fd_error=5.96046447753906250e-8 analytic=5.96046447753906250e-8",
+          "ok",
+          "",
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.60s"
+        ]
+      },
+      "periodic_h128": {
+        "workflow": "omh-ph-d21be0ac-motion-periodic-h128.1",
+        "uuid": "e6006772-7c23-4f45-b3d7-da9d10f19c3f",
+        "sha256": "0fb6fee979c6151aabbdd7867e6020025c569058b7925b66a789531c02ea9fdc",
+        "output": [
+          "running 1 test",
+          "test periodic_h128 ... SMOOTH boundary=Periodic inverse_h=128 scaled_fd_error=3.81469726562500000e-6 analytic=3.81469726562500000e-6",
+          "ok",
+          "",
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.60s"
+        ]
+      },
+      "periodic_h256": {
+        "workflow": "omh-ph-d21be0ac-motion-periodic-h256.1",
+        "uuid": "41a74d87-920a-434d-a4b2-36e8dc040df4",
+        "sha256": "27280de11aa7f4a015cc818fa049e844b2dc8c874d84e5b67cbbd317c5f5bdc6",
+        "output": [
+          "running 1 test",
+          "test periodic_h256 ... SMOOTH boundary=Periodic inverse_h=256 scaled_fd_error=9.53674316406250000e-7 analytic=9.53674316406250000e-7",
+          "ok",
+          "",
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.59s"
+        ]
+      },
+      "periodic_h512": {
+        "workflow": "omh-ph-d21be0ac-motion-periodic-h512.1",
+        "uuid": "da90e978-79b5-45fb-b512-6162be178241",
+        "sha256": "169471f382b62fec524b1675f32e107c77174a2fd7d74710aa2e4d5d39753316",
+        "output": [
+          "running 1 test",
+          "test periodic_h512 ... SMOOTH boundary=Periodic inverse_h=512 scaled_fd_error=2.38418579101562500e-7 analytic=2.38418579101562500e-7",
+          "ok",
+          "",
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.64s"
+        ]
+      },
+      "rigid_4_cubed_multiple_wraps": {
+        "workflow": "omh-ph-d21be0ac-motion-rigid-4-cubed-multiple-wraps.1",
+        "uuid": "69c19564-d30b-4d8e-91cc-99adbbba0980",
+        "sha256": "e241a090954cbba83b675cd2241bf2d90a9e39bc2265aa0327c5a5198c75d031",
+        "output": [
+          "running 1 test",
+          "test rigid_4_cubed_multiple_wraps ... RIGID n=4 cells=64 faces=192 volume_closure=0.00000000000000000e0",
+          "ok",
+          "",
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.24s"
+        ]
+      },
+      "rigid_8_cubed_multiple_wraps": {
+        "workflow": "omh-ph-d21be0ac-motion-rigid-8-cubed-multiple-wraps.1",
+        "uuid": "96c854f0-a03f-4596-9b1c-3f66d9811536",
+        "sha256": "047dde0e36222ff9b3dd8b93408a12872eb0d68c2c66450f8d77c791c47fd7eb",
+        "output": [
+          "running 1 test",
+          "test rigid_8_cubed_multiple_wraps ... RIGID n=8 cells=512 faces=1536 volume_closure=0.00000000000000000e0",
+          "ok",
+          "",
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 9.98s"
+        ]
+      }
+    }
+  },
+  "debug_face_restart": {
+    "source": "d21be0ac7037a48d37a6df28892aab777bd874ee",
+    "workflow": "omh-ph-d21be0ac-restart-debug.1",
+    "uuid": "adcf1d42-bef3-4d29-8cec-b605a5cd1b7f",
+    "command": {
+      "cmd": [
+        "cargo",
+        "test",
+        "--locked",
+        "-p",
+        "mhd-vector-pot",
+        "--lib",
+        "moving3::tests::quadratic_cell_average_faces_change_the_shared_flux_and_restart_exactly",
+        "--",
+        "--exact"
+      ],
+      "status": 0,
+      "sha": "c57d198b6ed0178f0c4b6b4eba0c2b56596757f1fc336ecae92314608c478d9e"
+    },
+    "output": [
+      "running 1 test",
+      "test moving3::tests::quadratic_cell_average_faces_change_the_shared_flux_and_restart_exactly ... ok",
+      "",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 105 filtered out; finished in 24.99s"
+    ]
+  }
+}
