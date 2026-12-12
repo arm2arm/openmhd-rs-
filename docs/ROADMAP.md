@@ -45,7 +45,10 @@ passed its short controls, repeated 32³ comparison and
 matched the original probes. Four checkpointed 64³ REANA runs started
 on 12 December at 13:44 UTC. The [fixed](../tests/reference/m2_c03_recovery/bdeda42e1f/blast-n64-fixed.json.gz)
 and [rigid](../tests/reference/m2_c03_recovery/bdeda42e1f/blast-n64-rigid.json.gz)
-blasts passed independent endpoint review. Both Drift vortices are pending.
+blasts passed independent endpoint review. Both registered Drift vortices are pending. A
+[separate Newton rigid-vortex diagnostic](../tests/reference/m2_c03_recovery/bdeda42e1f/newton-rigid64.json.gz)
+passed all checks with the same executable at 32 threads. The x-momentum
+error was 1.91% below the limit.
 [Newton comparisons](../benchmarks/m2/c03/RECOVERY.md#separating-clock-error-from-face-dissipation)
 measure the effect of spatial reconstruction and halving the timestep.
 Each profile must independently pass the 28-row matrix, including all

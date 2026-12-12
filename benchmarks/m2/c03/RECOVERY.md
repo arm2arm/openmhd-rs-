@@ -988,3 +988,19 @@ and limited-face normalized RMS of 0.02568. The [full matrix](../../../tests/ref
 agreed with all four independent endpoint reviews and the 24 staging
 cases, including all four ladders and eight boost pairs. The single
 rigid-vortex x-momentum miss keeps this release at five of six.
+
+### Drift full-resolution comparison on Newton
+
+[Slurm job 1672](../../../tests/reference/m2_c03_recovery/bdeda42e1f/newton-rigid64.json.gz)
+passed the independent rigid-rest vortex diagnostic. The 32-thread run
+used the same Drift executable and first reproduced the 32-step REANA
+prefix and checkpoint. The full evolution took 15,831 s. All 12 fields
+passed against CT128 on the conservative 16³ comparison grid. The
+smallest margin was 1.91% on x momentum (0.01468371 versus 0.01496891).
+The spectrum error was 0.00305937 versus 0.00333395. The independent
+normalized RMS values for cell least squares, face mean and limited face
+were 0.0258022, 0.0258022 and 0.0270363. Across the 12,290 stages,
+minimum pressure was 0.00453327, maximum budget error was 6.08e−14
+and maximum true projection residual was 1.01e−12. This is a separate
+thread-count comparison. The REANA matrix uses its own eight-thread
+endpoint.
