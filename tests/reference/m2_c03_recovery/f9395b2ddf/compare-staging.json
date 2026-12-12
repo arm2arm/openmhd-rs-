@@ -1,0 +1,125 @@
+{
+  "digest": "SHA256 of native evolution after schema and following ASCII space",
+  "cases": {
+    "rec-advection-sphere-n16-boost-b1": {
+      "resolved": "97b39e7f6c6ab7cefc9209a4d2dd50b1f630858ebc082397390cb82448a322cb",
+      "guide": "97b39e7f6c6ab7cefc9209a4d2dd50b1f630858ebc082397390cb82448a322cb",
+      "identical": true
+    },
+    "rec-advection-sphere-n16-boost-b2": {
+      "resolved": "ff786d93e0f828160ef94bd945b9f882ab2d0b1d18f550f7ab2b7ee630366f57",
+      "guide": "ff786d93e0f828160ef94bd945b9f882ab2d0b1d18f550f7ab2b7ee630366f57",
+      "identical": true
+    },
+    "rec-advection-sphere-n16-fixed": {
+      "resolved": "43084f8b470b24cd3a30dc0ecc1ac2efff25fbf379e5d24e36c8211439829113",
+      "guide": "43084f8b470b24cd3a30dc0ecc1ac2efff25fbf379e5d24e36c8211439829113",
+      "identical": true
+    },
+    "rec-advection-sphere-n16-rigid": {
+      "resolved": "1ed0312250ea82b0cdf8ebcb253c9bae684b35c4ec72a5188b41a2ef9a453b61",
+      "guide": "1ed0312250ea82b0cdf8ebcb253c9bae684b35c4ec72a5188b41a2ef9a453b61",
+      "identical": true
+    },
+    "rec-advection-sphere-n32-fixed": {
+      "resolved": "ff2558723ff7e59cf64f744c90f807b93f856716fdfd6d3971bfa637fe3bad46",
+      "guide": "ff2558723ff7e59cf64f744c90f807b93f856716fdfd6d3971bfa637fe3bad46",
+      "identical": true
+    },
+    "rec-advection-sphere-n32-rigid": {
+      "resolved": "5ed60869903f1252e8793b962892dfc912d5f71333f36650c12d2900269c213f",
+      "guide": "5ed60869903f1252e8793b962892dfc912d5f71333f36650c12d2900269c213f",
+      "identical": true
+    },
+    "rec-advection-sphere-n8-fixed": {
+      "resolved": "f741e766f286f67e499d89cca2d3b785a7fde7854f546ff0cfb3bfcbd0749878",
+      "guide": "f741e766f286f67e499d89cca2d3b785a7fde7854f546ff0cfb3bfcbd0749878",
+      "identical": true
+    },
+    "rec-advection-sphere-n8-rigid": {
+      "resolved": "5bea68f7b2e83abdfae4ccaeef8a8557edbc78ed261c08818069465928f9ab57",
+      "guide": "5bea68f7b2e83abdfae4ccaeef8a8557edbc78ed261c08818069465928f9ab57",
+      "identical": true
+    },
+    "rec-advection-tube-z-n16-boost-b1": {
+      "resolved": "7960812d68e15630ea573216504d4562af54d0ca9d9f2e34590ca6933ed87a66",
+      "guide": "7960812d68e15630ea573216504d4562af54d0ca9d9f2e34590ca6933ed87a66",
+      "identical": true
+    },
+    "rec-advection-tube-z-n16-boost-b2": {
+      "resolved": "0c380db300fe86766a068be7e6262e9367f6feb58c5272c550740430d0f9fc96",
+      "guide": "0c380db300fe86766a068be7e6262e9367f6feb58c5272c550740430d0f9fc96",
+      "identical": true
+    },
+    "rec-advection-tube-z-n16-fixed": {
+      "resolved": "6fddd82210e13832df3394d4196be64c35b232778b1b39938f5f80dcd6880bb2",
+      "guide": "6fddd82210e13832df3394d4196be64c35b232778b1b39938f5f80dcd6880bb2",
+      "identical": true
+    },
+    "rec-advection-tube-z-n16-rigid": {
+      "resolved": "4f4d6acf8620aebc33f28a326e691d06ddac67bb1046a270bdfe7ddf8d105680",
+      "guide": "4f4d6acf8620aebc33f28a326e691d06ddac67bb1046a270bdfe7ddf8d105680",
+      "identical": true
+    },
+    "rec-advection-tube-z-n32-fixed": {
+      "resolved": "b03fe4aa6c4a557bd254ba09c22606f3219a2534808800f378a3b94d10c62329",
+      "guide": "b03fe4aa6c4a557bd254ba09c22606f3219a2534808800f378a3b94d10c62329",
+      "identical": true
+    },
+    "rec-advection-tube-z-n32-rigid": {
+      "resolved": "52923c72e774ae6084272d005b9fc1b01ebba4d9ccfc19f0ce9cb4f15b85ec3b",
+      "guide": "52923c72e774ae6084272d005b9fc1b01ebba4d9ccfc19f0ce9cb4f15b85ec3b",
+      "identical": true
+    },
+    "rec-advection-tube-z-n8-fixed": {
+      "resolved": "43b6fe25702c450a0a57f6cd7cca9b65a3d9d798760dde764061420d331298a6",
+      "guide": "43b6fe25702c450a0a57f6cd7cca9b65a3d9d798760dde764061420d331298a6",
+      "identical": true
+    },
+    "rec-advection-tube-z-n8-rigid": {
+      "resolved": "db856084d8d63a44fd105eb778b52a6e40c23ebb29682cf8fb016746310ef359",
+      "guide": "db856084d8d63a44fd105eb778b52a6e40c23ebb29682cf8fb016746310ef359",
+      "identical": true
+    },
+    "rec-blast-n16-boost-b1": {
+      "resolved": "5d6c5d7e166d7c2b8a15797cfd340f0a22e90859254c6e64254e30553cc011db",
+      "guide": "09f2845393bb04c93fe431daf17d9431fc36e8290cf566906b337adb8e0a3ac7",
+      "identical": false
+    },
+    "rec-blast-n16-boost-b2": {
+      "resolved": "f33f0b707044322fc8d4d3c95b7dc863d83820c32acb038bc68cb0427b25db41",
+      "guide": "1491dc275fb6e6313adfbf51d56dfc8ea6693087df53909590fb31ce23fb45ce",
+      "identical": false
+    },
+    "rec-blast-n16-fixed": {
+      "resolved": "0980f828367aaeac3a41e2a52acb42784911fc9a5255b5795f675a7fcb61ed2c",
+      "guide": "95dce3669392061c24104e36bedf19fd271fce7420b0735bebe45ca4198c282e",
+      "identical": false
+    },
+    "rec-blast-n32-fixed": {
+      "resolved": "5a93755667855b0c9c8e4a886f7e2b64ffe12985dfaf427524c985b6b7e806fc",
+      "guide": "cc74b35cd45d692f55d140e55a9e14e6b4eda8c30257fd87761ddf078353654c",
+      "identical": false
+    },
+    "rec-vortex-n16-boost-b1": {
+      "resolved": "f35fd93d8685cd3b8acbd37eca228e0de889999868f69025a4fd8dad3f3426e7",
+      "guide": "f35fd93d8685cd3b8acbd37eca228e0de889999868f69025a4fd8dad3f3426e7",
+      "identical": true
+    },
+    "rec-vortex-n16-boost-b2": {
+      "resolved": "002217890b54838382dee09ae2d6519469e4a3533f025409825fbf7358158bb0",
+      "guide": "002217890b54838382dee09ae2d6519469e4a3533f025409825fbf7358158bb0",
+      "identical": true
+    },
+    "rec-vortex-n16-fixed": {
+      "resolved": "6ec382128326cb78101368ad38802ab5b509502072911889c12db9bf0f1028d3",
+      "guide": "6ec382128326cb78101368ad38802ab5b509502072911889c12db9bf0f1028d3",
+      "identical": true
+    },
+    "rec-vortex-n32-fixed": {
+      "resolved": "203db67eaf97a6794459531cddf402090e8542c1c0bf7bbc3c0e1ff90dd5124e",
+      "guide": "203db67eaf97a6794459531cddf402090e8542c1c0bf7bbc3c0e1ff90dd5124e",
+      "identical": true
+    }
+  }
+}

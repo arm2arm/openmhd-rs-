@@ -335,6 +335,20 @@ were 1.114 for density, 1.080 and 1.076 for x and z momentum, 1.383 for
 pressure and 1.439 for gas energy. This rules out the resolved profile
 for adoption. Keep the independent fixed and vortex measurements.
 
+The [fixed blast](../../../tests/reference/m2_c03_recovery/ae975aa17c/blast-n64-fixed.json.gz)
+also took 1,025 steps. Minimum pressure was 0.72457 and maximum budget
+error 8.085e−14. Inversion, the spectrum (0.02240) and the limited-face
+divergence RMS (0.000296) passed. The same five fields failed. Both rows
+used the complete restart chain and reproduced the 32-step prefixes.
+
+| Failed comparison | Registered limit | Fixed error | Rigid-rest error |
+| --- | ---: | ---: | ---: |
+| Density | 0.006151 | 0.007350 | 0.006854 |
+| Momentum x | 0.024415 | 0.028124 | 0.026366 |
+| Momentum z | 0.024415 | 0.028124 | 0.026262 |
+| Pressure | 0.149288 | 0.212274 | 0.206394 |
+| Gas energy | 0.235860 | 0.350807 | 0.339425 |
+
 The CT128 hot cavity accounts for 68.5% of the pressure difference and
 76.5% of the density difference. Pressure residuals correlate at 0.839
 with the last CT refinement increment and project onto it with coefficient
@@ -379,3 +393,35 @@ matched the resolved profile exactly after stripping the schema name.
 All [two-block restart checks](../../../tests/reference/m2_c03_recovery/f9395b2ddf/restarts.json)
 and [four-step prefixes](../../../tests/reference/m2_c03_recovery/f9395b2ddf/probes.json)
 completed. Use a fresh 24-row staging series on this release.
+
+### Guide field staging
+
+The [new reduction](../../../tests/reference/m2_c03_recovery/f9395b2ddf/diagnostics.json.gz)
+passed all 24 rows, eight boost pairs and four ladders. The 54,798 stage
+records had positive density and pressure. The maximum gas budget error
+was 6.262e−14. At 32³ the minimum CFL to step ratios were 1.7249 for the
+blast and 1.6026 for the vortex. Both blast boost comparisons stayed
+below 5.45e−13. [Comparing all 24 native streams](../../../tests/reference/m2_c03_recovery/f9395b2ddf/compare-staging.json)
+after the first ASCII space confirmed byte equality for all 20 zero-mean
+runs, including the two sphere orders. All four blast runs changed.
+
+The fixed 32³ blast on the 16³ comparison grid shows a tradeoff. This
+diagnostic does not apply the 64³ limits. Numbers are L1 differences
+against the pinned CT128 tables.
+
+| Profile | Density | Pressure | x momentum | Magnetic vector | Magnetic energy | Total energy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Resolved](../../../tests/reference/m2_c03_recovery/ae975aa17c/staging-blast.json) | 0.00627 | 0.16636 | 0.02484 | 0.03834 | 0.30177 | 0.37472 |
+| [Guide](../../../tests/reference/m2_c03_recovery/f9395b2ddf/staging-blast.json) | 0.00609 | 0.10559 | 0.02528 | 0.04163 | 0.32952 | 0.37248 |
+
+The [32-step probes](../../../tests/reference/m2_c03_recovery/f9395b2ddf/timing.json)
+again reproduced the earlier four-step prefixes. Each full case starts
+from its own initial data, with the same 512-step block size, eight CPU
+cores, 32 GiB and 85,800 s time limit as the first selection.
+
+| Case | Estimated hours | Full REANA workflow |
+| --- | ---: | --- |
+| blast-n64-fixed | 1.34 | `88fc19aa-e087-4442-b5ba-415dd01e8b45` |
+| blast-n64-rigid | 1.94 | `f52b0097-9666-44f8-9534-2d6e420fa88f` |
+| vortex-n64-fixed | 11.18 | `06ebad0f-f698-49f5-8a7b-fab847d7419b` |
+| vortex-n64-rigid | 3.76 | `a2d36bdc-c0af-4823-91e1-4d7fbd30e729` |

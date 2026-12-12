@@ -5,12 +5,15 @@
 ## C03 recovery, 12 December 2026 UTC
 
 Use the [recovery record](../benchmarks/m2/c03/RECOVERY.md) for the new experiments.
-The [selected release](../benchmarks/m2/c03/recovery/selection.json) is
+The [first selection](../benchmarks/m2/c03/recovery/selection.json) is
 `ae975aa17c` with the opt-in projected-initial and distinct-stencil options.
 All wave and restart controls passed on the pinned REANA arithmetic environment.
 The [24 staging rows](../benchmarks/m2/c03/RECOVERY.md#selected-staging-results)
-passed, including all boost comparisons and both sphere orders. Require the
-four full 64³ comparisons before proceeding. The earlier mass-frame
+passed, including all boost comparisons and both sphere orders. Its 64³
+blasts passed the magnetic comparisons and missed five gas fields each.
+The [guide-field release](../benchmarks/m2/c03/recovery/selection-guide.json)
+at `f9395b2ddf` passed the same 24 staging checks. Evaluate its four
+full 64³ comparisons before proceeding. The earlier mass-frame
 tube pair failed already at 16³ and has a [stop record](../tests/reference/m2_c03_recovery/bfb699b518/tube-stop.json).
 These experiments leave the December 9 decision and solver defaults unchanged.
 
