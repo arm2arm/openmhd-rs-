@@ -637,7 +637,7 @@ The registered eight-thread REANA row remains required.
 
 In a fresh `newton-rigid64` directory under the downloaded campaign, use
 the files staged for `rec-vortex-n64-rigid`. In `case.json` change only
-`threads` to 32 and `name` to `rigid64-slip` or `rigid64-centered`.
+`threads` to 32 and `name` to `rigid64-slip`, `rigid64-centered` or `rigid64-drift`.
 Include `prefix.py`, `rigid64.sbatch` and the matching 32-step REANA
 timing workflow's `run.json` and `trace.gz` as `reference.json` and
 `reference.gz`. Create `inputs.sha256` for exactly these nine files.
@@ -916,7 +916,9 @@ No prefix counts as a passed endpoint.
 ### Centered rigid vortex on 12 December
 
 The [independent 64³ review](../../../tests/reference/m2_c03_recovery/cb0f4e90f5/vortex-n64-rigid.json.gz)
-covers the complete 6,144-step REANA evolution. The physical checks
+covers the REANA evolution to time 1. The step cap was 1/6,144.
+Reaching the exact end time required 6,145 accepted steps including
+the final short interval, giving 12,290 stage records. The physical checks
 passed, including a limited-face normalized divergence RMS of 0.02723.
 Eleven of twelve field errors passed. The x-momentum error of 0.0154492
 exceeded 0.0149689 by 3.21%. Total energy and B x now have margins of
@@ -925,3 +927,14 @@ against 0.00333395. This endpoint fails the original joint criterion.
 The two rigid-blast archives for Slip and Centered also now include the
 spatial breakdown computed after the endpoint checks. Their verdicts
 and all prior measurements are unchanged.
+
+### Newton Slip diagnostic on 12 December
+
+[Slurm job 1670](../../../tests/reference/m2_c03_recovery/fbe4515eb7/newton-rigid64.json.gz)
+reached time 1 on 32 threads. The paired prefix and checkpoint matched
+the registered eight-thread REANA timing probe. Across all 12,290 stages,
+pressure stayed above 0.00451 and the maximum budget residual was
+6.08e−14. Limited-face normalized divergence RMS was 0.02599.
+The x-momentum error of 0.0157414 and spectrum error of 0.00335070
+missed the limits by 5.16% and 0.50%, respectively. Keep the independent
+REANA row and the thread comparison separate.
