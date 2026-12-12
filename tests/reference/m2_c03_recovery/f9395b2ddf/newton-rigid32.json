@@ -1,0 +1,219 @@
+{
+  "job": "1666",
+  "node": "nnew001",
+  "case": {
+    "binary_sha256": "154a628825ebd69fab251b4fe0388461ef9111af91263d3851bd4125fbae3b3d",
+    "cap_count": 3072,
+    "end": 1.0,
+    "fixture": "periodic-orszag-tang-v1",
+    "flag": "--cartesian-guide-hlld-v1",
+    "libm": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+    "matrix": null,
+    "motion": "rigid-rest",
+    "n": 32,
+    "name": "rigid32-guide",
+    "parent": "98bd16e4-f60d-4785-b5b0-9cb478dbb1d9",
+    "source": "f9395b2ddf4b64c59413ce260247de421482d951",
+    "targets": "-",
+    "threads": 32
+  },
+  "inputs": {
+    "driver.gz": "8977da80e8ea37236caa09669814bec03042b5965d0b9468ddf85ff8688ca491",
+    "runtime.gz": "054564ec7743359ea2ec81f3ef58b01dab69560a76e74e89a6679e848d33e498",
+    "case.json": "f4451084bc40a49d67379f583efe5ff20e397de21bceb7bfea3f5cf6cdf9f8ab",
+    "case.py": "0bf93d5dfe914f8af86cd27d860443e56eda811cb46450b0d4a89cfa447fe329",
+    "rigid.sbatch": "d8de92795c134ef632ca4905c9488a81aaa9fca41ab2e4a479a4b0e5fff64947"
+  },
+  "outputs": {
+    "inputs.sha256": "9e3765fed5e5aff090ae4daa77f853ef77cf2a985b1ec030c3c8f0ef95e0c410",
+    "placement.txt": "883503ea5a898b9147c30cf529d36cd600dec44cc00c0158c642c7a53e088559",
+    "run.json": "cde9c1ead02df77dea6d71648deb63e7eed1372afe29b467fdc21a1d42997bdb",
+    "initial.gz": "0fd259e1aa1631fa1c25fbe7466694cf202bb4dd36c17fd5d15d0c8d64bc418f",
+    "trace.gz": "256e6f815badd6af02162844e69ffcb26bdcbc6dc713ebc7a990cdfd017fc99a"
+  },
+  "commands": [
+    {
+      "args": [
+        "--projected-initial-v1",
+        "initial",
+        "periodic-orszag-tang-v1",
+        "32",
+        "32",
+        "rigid-rest"
+      ],
+      "code": 0,
+      "stdout": "87456da7a228cf66703fac9e5c1f694f2eb9d66da6d53f9b128d94f26ac77edb",
+      "stderr": "",
+      "seconds": 2.9980878040078096,
+      "rss_kib": 979652
+    },
+    {
+      "args": [
+        "--projected-initial-v1",
+        "--cartesian-guide-hlld-v1",
+        "evolve",
+        "periodic-orszag-tang-v1",
+        "32",
+        "32",
+        "rigid-rest",
+        "1.0",
+        "3072"
+      ],
+      "code": 0,
+      "stdout": "d56783947df4dd38d4e380188a9a6ce787c48f4822ed36a235c89aa72ae911ea",
+      "stderr": "",
+      "seconds": 816.3546388359973,
+      "rss_kib": 1232436
+    }
+  ],
+  "physical": {
+    "schema": "openmhd-c03-cartesian-stage-budget-review-v1",
+    "passed": true,
+    "initial": {
+      "bytes": 11272500,
+      "sha256": "87456da7a228cf66703fac9e5c1f694f2eb9d66da6d53f9b128d94f26ac77edb",
+      "totals": [
+        0.2210485320720769,
+        -0.11052426603603845,
+        0.05526213301801923,
+        -0.02763106650900961,
+        0.3896252394640757
+      ],
+      "scales": [
+        0.2210485320720769,
+        0.41503273905022325,
+        0.41503273905022325,
+        0.41503273905022325,
+        0.3896252394640757
+      ],
+      "cells": 32768,
+      "motion": "rigid-rest",
+      "frame_velocity": [
+        0.5,
+        -0.25,
+        0.125
+      ],
+      "frame_shift": [
+        -0.5,
+        0.25,
+        -0.125
+      ],
+      "mean_field": [
+        6.776263578034403e-21,
+        3.8878812278972386e-19,
+        -4.214852544308394e-34
+      ],
+      "mean_pressure": 0.1328797107794086,
+      "minimum_pressure": 0.1326325152288022,
+      "max_material_error": 3.3306690738754696e-16,
+      "max_pressure_error": 1.6653345369377348e-16,
+      "max_gas_pressure_deviation": 1.3350431871117507e-14,
+      "max_target_deviation_over_scale": 2.367405160226989e-13,
+      "target_l1_over_scale": 1.512729932229396e-13
+    },
+    "thresholds": {
+      "budget": 1e-10,
+      "normalized_mean": 1e-09,
+      "gcl": 1e-12,
+      "projection": 1e-09
+    },
+    "stages": {
+      "count": 6144,
+      "minimum_density": 0.03172943016138532,
+      "minimum_pressure": 0.00514142412751495,
+      "maximum_budget_error": 1.8806461235942706e-14,
+      "maximum_mean_error": 1.6258144292664855e-16,
+      "maximum_gcl_error": 0.0,
+      "maximum_projection_residual": 3.751710593328672e-13,
+      "maximum_relative_sweep_correction": 0.0,
+      "minimum_cfl_to_dt": 1.5811615523490814,
+      "capped_steps": 3071,
+      "final_shorter_step": true
+    },
+    "endpoint": {
+      "volume": 1.0,
+      "totals": [
+        0.2210485320720769,
+        -0.11052426603603845,
+        0.05526213301801922,
+        -0.02763106650900961,
+        0.3896252394640757
+      ],
+      "mean_field": [
+        -5.450789364479431e-19,
+        2.952042170079245e-20,
+        3.4081495598409846e-20
+      ],
+      "budget_error": 1.6718907331952795e-17,
+      "normalized_mean_error": 1.938854044766034e-18,
+      "reported_divergence_rms": {
+        "cell_ls": 0.13188038346833791,
+        "face_mean": 0.13188038346833797,
+        "face_limited": 0.16864021815838
+      },
+      "dimensionless_divergence_rms": {
+        "cell_ls": 0.034717846709582605,
+        "face_mean": 0.03471784670958261,
+        "face_limited": 0.031480762576749616
+      }
+    }
+  },
+  "remap": {
+    "source_cells": 32768,
+    "target_cells": 4096,
+    "positive_intersections": 32768,
+    "exact_source_and_target_volume": true,
+    "max_native_volume_error": 0.0,
+    "frame_velocity": [
+      0.5,
+      -0.25,
+      0.125
+    ],
+    "frame_translation": [
+      "1/2",
+      "-1/4",
+      "1/8"
+    ],
+    "input_conserved": [
+      0.2210485320720769,
+      -6.8775898943496984e-18,
+      3.639065299641288e-18,
+      1.4133009422734018e-18,
+      0.35335946467100054
+    ],
+    "projected_conserved": [
+      0.2210485320720769,
+      -6.878225169060139e-18,
+      3.615983651828608e-18,
+      1.3864605857572812e-18,
+      0.35335946467100054
+    ],
+    "normalized_conserved_error": [
+      0.0,
+      1.607290535287686e-21,
+      5.839822278211926e-20,
+      6.790802511590473e-20,
+      0.0
+    ]
+  },
+  "ct": {
+    "bytes": 236834132,
+    "sha256": "c960f3a67b4b7b695e56ee662b92e02a9d629c95c34ee9e7dddee1bb38703485"
+  },
+  "physical_gate_evaluated": false,
+  "errors": {
+    "dens": 0.024875962029112124,
+    "mom1": 0.030933169027739398,
+    "mom2": 0.03266412044976299,
+    "mom3": 0.013632222867813988,
+    "Etot": 0.03597111840536594,
+    "press": 0.028481381475292996,
+    "Bcc1": 0.06588420148042667,
+    "Bcc2": 0.06688866612354924,
+    "Bcc3": 0.026143554722980408,
+    "magnetic_energy": 0.0178076124221556,
+    "gas_energy": 0.039956128279153125,
+    "magnetic_vector": 0.11077117790823673
+  },
+  "spectrum": 0.010017756198379702
+}

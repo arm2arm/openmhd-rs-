@@ -551,3 +551,27 @@ on each Newton node to measure the change in the CT128 differences.
 The [reader](recovery/slurm/review_rigid.py) checks the authenticated
 data, the native stage budgets and the conservative comparison grid.
 These additional trajectories have no accuracy gate.
+
+### Newton comparison at 32³
+
+[Job 1666, guide](../../../tests/reference/m2_c03_recovery/f9395b2ddf/newton-rigid32.json)
+and [job 1667, slip](../../../tests/reference/m2_c03_recovery/fbe4515eb7/newton-rigid32.json)
+used 32 threads each on separate nodes. Driver times were 816 and 812
+seconds. Both reached time 1 with positive pressure and all native stage
+checks passing. On the common grid, x momentum improved by 0.69%, while
+the spectrum error grew by 0.71%. There is no 32³ accuracy criterion.
+
+| Profile | x momentum | Total energy | B x | Magnetic spectrum | Limited-face RMS |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Guide | 0.030933 | 0.035971 | 0.065884 | 0.010018 | 0.031481 |
+| Slip | 0.030721 | 0.035998 | 0.065453 | 0.010089 | 0.031064 |
+
+To reproduce these diagnostics, use the corresponding release's
+`driver.gz`, `runtime.gz` and [worker](recovery/run_case.py). Write the
+receipt's `case` object to `case.json`, keep its name, full precision
+and exact build pins, and include the Slurm script in the input SHA-256
+manifest. Set the working directory to that folder. Request one task
+with 32 CPUs, 24 GiB and 150 minutes. Pass the absolute directory as
+the first script argument and store the allocation ID in `jobid`.
+Pass the case directory, pinned CT root and release prerequisites file
+to [the diagnostic reader](recovery/slurm/review_rigid.py).
