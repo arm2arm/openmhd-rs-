@@ -661,3 +661,27 @@ python3 -B benchmarks/m2/c03/recovery/slurm/review_rigid64.py \
 The report separates the native headers from the payload digests so that
 the complete trajectory can be compared across thread counts. A passing
 prefix alone establishes agreement for the first 32 steps only.
+
+### Combined REANA decisions
+
+Use [the recovery reducer](recovery/reduce.py) first. It reads the
+workflow receipts, traces, checkpoint chains and CT tables. The
+[outcome reader](recovery/outcome.py) compares that complete reduction
+with the separately archived 24-row staging report and four endpoint
+reports. All 28 matrix identifiers and all 28 workflow identifiers must
+be distinct. Each release has its own six-case summary. A failed
+physical comparison is an outcome of the review and is retained.
+
+```sh
+python3 -B benchmarks/m2/c03/recovery/reduce.py "$CAMPAIGN" --ct-root "$CT_ROOT" > combined.json
+python3 -B benchmarks/m2/c03/recovery/outcome.py combined.json "$RELEASE_ARCHIVE"
+```
+
+[Resolved release, ae975aa17c](../../../tests/reference/m2_c03_recovery/ae975aa17c/outcome.json)
+recovered both sphere orders and the [fixed vortex](../../../tests/reference/m2_c03_recovery/ae975aa17c/vortex-n64-fixed.json.gz).
+Both blasts and the rigid vortex failed accuracy. The four independent
+endpoint reports agree with the combined reduction. The complete fixed
+vortex trace including all 12,290 stages and the snapshot is identical
+to the guide release after removing the first schema token and one
+space. SHA-256 of those remaining bytes is
+`389924512493d8c4b72cbbf21cebf7a182b0c1689258ccfd08787d3ee0c644b2`.
