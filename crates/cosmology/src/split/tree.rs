@@ -1,8 +1,10 @@
 //! Reciprocal octree correction for the existing periodic Gaussian PM split.
 //! The opening criterion is symmetric. Both forces are derivatives of one
 //! approximate interaction energy. See docs/C1_TREEPM.md.
+mod isolated;
 use super::{GaussianSplit, ShortRangeKernel};
 use crate::{ComovingParticle, Error, Vec3, finite_vector, positive, wrap};
+pub use isolated::isolated_share;
 use mhd_core::dot;
 use mhd_parallel::partition::{Curve, EntityId, Partition, Site};
 use std::num::NonZeroUsize;
@@ -104,6 +106,7 @@ struct Tree<'a> {
     order: Vec<usize>,
     nodes: Vec<Node>,
     length: f64,
+    isolated: bool,
     bins: Option<(&'a [u8], u8)>,
 }
 
@@ -192,6 +195,9 @@ impl Tree<'_> {
     }
 
     fn image(&self, a: Vec3, b: Vec3) -> Vec3 {
+        if self.isolated {
+            return sub(b, a);
+        }
         sub(b, a).map(|d| d - self.length * (d / self.length).round())
     }
 }
@@ -271,8 +277,15 @@ impl Walk<'_> {
             return;
         }
         let r = square.sqrt();
-        let k = self.gravity * self.kernel.potential(r, self.shift);
-        let f = self.gravity * self.kernel.radial_factor(r);
+        let (k, f) = if t.isolated && r >= self.kernel.spline_radius {
+            let g = self.gravity / r;
+            (-g, g / square)
+        } else {
+            (
+                self.gravity * self.kernel.potential(r, self.shift),
+                self.gravity * self.kernel.radial_factor(r),
+            )
+        };
         let (a, b) = (t.particles[i].mass(), t.particles[j].mass());
         add_scaled(&mut self.out.acceleration[i], b * f, delta);
         add_scaled(&mut self.out.acceleration[j], -a * f, delta);
@@ -285,8 +298,14 @@ impl Walk<'_> {
 
     fn interaction(&mut self, i: usize, j: usize, r: Vec3, d: f64) {
         let (a, b) = (&self.tree.nodes[i], &self.tree.nodes[j]);
-        let k = self.kernel.potential(d, self.shift);
-        let f = self.kernel.radial_factor(d);
+        let (k, f) = if self.tree.isolated {
+            (-1. / d, 1. / d.powi(3))
+        } else {
+            (
+                self.kernel.potential(d, self.shift),
+                self.kernel.radial_factor(d),
+            )
+        };
         let g = self.gravity;
         let mut force = r.map(|v| g * a.mass * b.mass * f * v);
         let mut energy = g * a.mass * b.mass * k;
@@ -374,14 +393,18 @@ impl Walk<'_> {
             return;
         }
         let leaves = a.children.is_empty() && b.children.is_empty();
-        let accept = !leaves
+        let accept = (!leaves || tree.isolated && a.members.len() * b.members.len() > 12)
             && uniform
             && span < self.opening.theta * d
             && d - span > self.kernel.spline_radius
             && d + span < self.kernel.cutoff;
         if let Some(front) = &mut self.frontier {
             if leaves || accept || a.members.len().max(b.members.len()) <= front.limit {
-                let position = from_fn(|k| wrap(a.center[k] + 0.5 * r[k], tree.length));
+                let position = if tree.isolated {
+                    a.center
+                } else {
+                    from_fn(|k| wrap(a.center[k] + 0.5 * r[k], tree.length))
+                };
                 let weight = if accept {
                     1
                 } else {
@@ -391,7 +414,7 @@ impl Walk<'_> {
                 return;
             }
         }
-        if leaves {
+        if leaves && !accept {
             for p in a.members.clone() {
                 for q in b.members.clone() {
                     self.exact(tree.order[p], tree.order[q]);
@@ -461,6 +484,7 @@ pub(crate) fn calculate(
         order,
         nodes: Vec::new(),
         length,
+        isolated: false,
         bins,
     };
     let root = tree.build(0..n, [0.5 * length; 3], length, 0)?;
