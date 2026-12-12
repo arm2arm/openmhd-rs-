@@ -127,6 +127,7 @@ impl CellAverageFaceFits {
                 | FaceReconstruction3::CartesianGuideHlld
                 | FaceReconstruction3::CartesianSlipHlld
                 | FaceReconstruction3::CartesianCenteredHlld
+                | FaceReconstruction3::CartesianDriftHlld
                 | FaceReconstruction3::BlendedCellAverages
                 | FaceReconstruction3::WideCenterCompactJump
         )
@@ -935,6 +936,7 @@ impl StageGeometry<'_> {
                     | FaceReconstruction3::CartesianGuideHlld
                     | FaceReconstruction3::CartesianSlipHlld
                     | FaceReconstruction3::CartesianCenteredHlld
+                    | FaceReconstruction3::CartesianDriftHlld
             )
         });
         let guide_squared = if self.epoch.face_fits.as_ref().is_some_and(|fits| {
@@ -943,6 +945,7 @@ impl StageGeometry<'_> {
                 FaceReconstruction3::CartesianGuideHlld
                     | FaceReconstruction3::CartesianSlipHlld
                     | FaceReconstruction3::CartesianCenteredHlld
+                    | FaceReconstruction3::CartesianDriftHlld
             )
         }) {
             dot(model.mean_field, model.mean_field)
@@ -952,13 +955,20 @@ impl StageGeometry<'_> {
         let resolve_slip = self.epoch.face_fits.as_ref().is_some_and(|fits| {
             matches!(
                 fits.reconstruction,
-                FaceReconstruction3::CartesianSlipHlld | FaceReconstruction3::CartesianCenteredHlld
+                FaceReconstruction3::CartesianSlipHlld
+                    | FaceReconstruction3::CartesianCenteredHlld
+                    | FaceReconstruction3::CartesianDriftHlld
             )
         });
         let centered =
             self.epoch.face_fits.as_ref().is_some_and(|fits| {
                 fits.reconstruction == FaceReconstruction3::CartesianCenteredHlld
             });
+        let drift = self
+            .epoch
+            .face_fits
+            .as_ref()
+            .is_some_and(|fits| fits.reconstruction == FaceReconstruction3::CartesianDriftHlld);
         let solve_face = |j: usize| -> Result<_> {
             let f = &mesh.faces()[j];
             let l = f.left;
@@ -1043,15 +1053,37 @@ impl StageGeometry<'_> {
                 None => w,
             };
             let face_velocity = axpy(w, wn - dot(w, f.normal), f.normal);
-            let mut flux = riemann_with_pressure_blend(
-                model.eos,
-                left,
-                right,
-                f.normal,
-                face_velocity,
-                FaceCompletion::SignalWeighted,
-                hlld_weight,
-            )?;
+            let delta = if drift {
+                cartesian::drift_speed(
+                    dot(model.reference_velocity, f.normal) - wn,
+                    gamma,
+                    [q[l], q[r]],
+                    ratio,
+                    cold,
+                )
+            } else {
+                0.
+            };
+            let mut flux = if delta != 0. {
+                cartesian::drift_flux(
+                    model.eos,
+                    [left, right],
+                    f.normal,
+                    face_velocity,
+                    delta,
+                    hlld_weight,
+                )?
+            } else {
+                riemann_with_pressure_blend(
+                    model.eos,
+                    left,
+                    right,
+                    f.normal,
+                    face_velocity,
+                    FaceCompletion::SignalWeighted,
+                    hlld_weight,
+                )?
+            };
             let donor_weight =
                 cartesian::guide_weight(guide_squared, gamma, [q[l][4], q[r][4]], ratio, cold);
             if donor_weight > 0. {

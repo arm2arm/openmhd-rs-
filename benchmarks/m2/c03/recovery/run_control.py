@@ -36,7 +36,7 @@ cold = method == ["--cartesian-cold-hlld-v1"]
 resolved = method == ["--cartesian-resolved-hlld-v1"]
 guide = method == ["--cartesian-guide-hlld-v1"]
 slip = method == ["--cartesian-slip-hlld-v1"]
-centered = method == ["--cartesian-centered-hlld-v1"]
+centered = method in (["--cartesian-centered-hlld-v1"], ["--cartesian-drift-hlld-v1"])
 comparison = ["--cartesian-slip-hlld-v1" if centered else
               "--cartesian-guide-hlld-v1" if slip else
               "--cartesian-resolved-hlld-v1" if guide else

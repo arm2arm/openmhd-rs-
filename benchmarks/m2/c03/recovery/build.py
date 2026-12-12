@@ -46,7 +46,7 @@ def build():
     filters = [
         (1, "--lib", "moving3::tests::quadratic_cell_average_faces_change_the_shared_flux_and_restart_exactly",
          "--", "--exact"),
-        (7, "--lib", "moving3::cartesian::tests"),
+        (10, "--lib", "moving3::cartesian::tests"),
         (1, "--example", "m2c-c03-initial", "mass_frame_matches_independent_box_integrals_in_each_chart"),
     ]
     for count, *args in filters:

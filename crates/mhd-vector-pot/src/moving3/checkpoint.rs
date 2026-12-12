@@ -27,9 +27,10 @@ const CARTESIAN_RESOLVED_HLLD_FORMAT: u64 = 0x4d32_4333_0000_0012;
 const CARTESIAN_GUIDE_HLLD_FORMAT: u64 = 0x4d32_4333_0000_0013;
 const CARTESIAN_SLIP_HLLD_FORMAT: u64 = 0x4d32_4333_0000_0014;
 const CARTESIAN_CENTERED_HLLD_FORMAT: u64 = 0x4d32_4333_0000_0015;
+const CARTESIAN_DRIFT_HLLD_FORMAT: u64 = 0x4d32_4333_0000_0016;
 const RECORD_BYTES: usize = 20 * 8;
 
-const CELL_AVERAGE_FORMATS: [(u64, FaceReconstruction3); 11] = [
+const CELL_AVERAGE_FORMATS: [(u64, FaceReconstruction3); 12] = [
     (
         QUADRATIC_CELL_AVERAGES_FORMAT,
         FaceReconstruction3::QuadraticCellAverages,
@@ -65,6 +66,10 @@ const CELL_AVERAGE_FORMATS: [(u64, FaceReconstruction3); 11] = [
     (
         CARTESIAN_CENTERED_HLLD_FORMAT,
         FaceReconstruction3::CartesianCenteredHlld,
+    ),
+    (
+        CARTESIAN_DRIFT_HLLD_FORMAT,
+        FaceReconstruction3::CartesianDriftHlld,
     ),
     (
         BLENDED_CELL_AVERAGES_FORMAT,

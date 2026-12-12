@@ -736,3 +736,32 @@ nearly doubles from fixed to rigid. Its amplitude deficit explains only
 about one quarter of the rigid error. Simply removing diffusion in all
 channels is therefore poorly motivated. Field errors also involve phase.
 These measurements do not identify a unique cause.
+
+### Riemann sampling and relative motion
+
+An independent short control on the slip reconstruction tests the
+effect of sampling different parts of a Riemann fan as the bulk
+translation changes. The test is an engineering choice on a regular
+mesh, with the same ideal-gas total-energy evolution and wave, restart
+and physical controls. Use the opt-in `--cartesian-drift-hlld-v1`.
+
+Let n be the shared normal, w the face velocity, and d the normal
+component of the initial mass-frame velocity minus w. Bound d in
+magnitude by half the lower cell sound speed. Multiply that result by
+`(1 − smooth_weight) clip(4 r − 2, 0, 1) (1 − cold)` using the existing
+two-cell jump, incident pressure ratio r and cold-gas fraction. Call
+the result δ. A common boost leaves this scalar unchanged. The change
+vanishes on smooth traces, at strong shocks and in the absence of
+relative normal motion.
+
+Evaluate HLLD at w + δ n. Return to the true face by adding δ times
+the average of the two reconstructed conserved traces. Use the shared
+normal field when computing the two energies. Add δ times the mean
+trace field to the induction flux. For the returned completion field
+B and mean trace field H, add δ n × (H − B) to the electromotive
+term. This preserves the tangential induction relation in the true
+face frame. Increase the wave speed bound by |δ|. The guide-field
+donor contribution still uses w. Scatter one shared rate with opposite
+signs. Compare uniform states, normal reversal, boosts, energy, sign
+and CFL before measuring any change on the vortex. No timestep,
+mesh velocity, freeze or reference data changes.

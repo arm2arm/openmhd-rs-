@@ -263,9 +263,188 @@ pub(super) fn guide_weight(
     0.5 * (1. - cold) * fraction * (8. * (1. - ratio)).clamp(0., 1.)
 }
 
+/// Shift the normal Riemann sampling speed towards the mass frame. Retain
+/// the baseline in smooth regions and where pressure or cold-gas control
+/// is active. The centered transport part stays subsonic in both cells.
+pub(super) fn drift_speed(
+    slip: f64,
+    gamma: f64,
+    [l, r]: [[f64; 8]; 2],
+    ratio: f64,
+    cold: f64,
+) -> f64 {
+    let bound = 0.5 * (gamma * (l[4] / l[0]).min(r[4] / r[0])).sqrt();
+    let weight = (1. - smooth_weight(l, r)) * (4. * ratio - 2.).clamp(0., 1.) * (1. - cold);
+    slip.clamp(-bound, bound) * weight
+}
+
+/// One Riemann solve at w' = w + delta n. Return its flux to the real
+/// face via F(w) = F(w') + delta U, with the symmetric conserved trace
+/// for U. The normal field is the same single value as in the fan.
+pub(super) fn drift_flux(
+    eos: IdealGas,
+    [left, right]: [mhd_core::Primitive; 2],
+    normal: Vec3,
+    velocity: Vec3,
+    delta: f64,
+    hlld: f64,
+) -> Result<mhd_core::FaceFlux> {
+    let mut flux = mhd_core::riemann_with_pressure_blend(
+        eos,
+        left,
+        right,
+        normal,
+        axpy(velocity, delta, normal),
+        mhd_core::FaceCompletion::SignalWeighted,
+        hlld,
+    )?;
+    let field = add(left.magnetic, right.magnetic).map(|x| 0.5 * x);
+    let bn = dot(normal, field);
+    let common = |mut q: mhd_core::Primitive| {
+        q.magnetic = axpy(q.magnetic, bn - dot(normal, q.magnetic), normal);
+        eos.conservative(q)
+    };
+    flux.fluid = axpy(flux.fluid, 0.5 * delta, add(common(left)?, common(right)?));
+    flux.induction = axpy(flux.induction, delta, field);
+    // Keep the completion state and normal EMF. The tangential correction
+    // enforces n x (F_B + B_n w) = (E - w x B)_t in the actual face frame.
+    flux.electromotive = axpy(
+        flux.electromotive,
+        delta,
+        cross(normal, sub(field, flux.magnetic)),
+    );
+    flux.max_speed += delta.abs();
+    if !flux.max_speed.is_finite()
+        || !flux
+            .fluid
+            .iter()
+            .chain(&flux.induction)
+            .chain(&flux.electromotive)
+            .all(|x| x.is_finite())
+    {
+        return Err("nonfinite Cartesian drift flux".into());
+    }
+    Ok(flux)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    fn drift_states() -> [mhd_core::Primitive; 2] {
+        [
+            mhd_core::Primitive {
+                density: 1.25,
+                pressure: 0.75,
+                velocity: [0.5, -0.75, 0.125],
+                magnetic: [0.25, 0.5, -0.25],
+            },
+            mhd_core::Primitive {
+                density: 0.875,
+                pressure: 0.625,
+                velocity: [-0.125, 0.25, 0.625],
+                magnetic: [0.375, -0.125, 0.25],
+            },
+        ]
+    }
+
+    fn close<const N: usize>(a: [f64; N], b: [f64; N]) {
+        for (x, y) in a.into_iter().zip(b) {
+            assert!(
+                (x - y).abs() <= 2e-13 * x.abs().max(y.abs()).max(1.),
+                "{x} != {y}"
+            );
+        }
+    }
+
+    #[test]
+    fn drift_speed_respects_cell_bounds_and_uses_no_absolute_velocity() {
+        let a = [1., 0.125, -0.25, 0., 1., 0., 0., 0.];
+        let mut b = a;
+        b[1] += 0.25;
+        assert_eq!(drift_speed(1., 1.5, [a, a], 1., 0.), 0.);
+        assert_eq!(drift_speed(1., 1.5, [a, b], 0.5, 0.), 0.);
+        assert_eq!(drift_speed(1., 1.5, [a, b], 1., 1.), 0.);
+        assert_eq!(drift_speed(0., 1.5, [a, b], 1., 0.), 0.);
+        let d = drift_speed(2., 1.5, [a, b], 1., 0.);
+        assert_eq!(d, 0.5 * 1.5f64.sqrt());
+        let boost = |mut q: [f64; 8]| {
+            q[1] += 10.;
+            q[3] -= 4.;
+            q
+        };
+        assert_eq!(drift_speed(-2., 1.5, [boost(b), boost(a)], 1., 0.), -d);
+    }
+
+    #[test]
+    fn drift_uniform_state_matches_the_unsplit_ale_flux() {
+        let gas = IdealGas::new(5. / 3.).unwrap();
+        let q = drift_states()[0];
+        let v = [0.125, 0.25, -0.25];
+        for n in [[1., 0., 0.], [0., -1., 0.], [0., 0., 1.]] {
+            let expected = mhd_core::riemann_with_pressure_blend(
+                gas,
+                q,
+                q,
+                n,
+                v,
+                mhd_core::FaceCompletion::SignalWeighted,
+                1.,
+            )
+            .unwrap();
+            for delta in [-0.375, 0., 0.25] {
+                let f = drift_flux(gas, [q, q], n, v, delta, 1.).unwrap();
+                close(f.fluid, expected.fluid);
+                close(f.induction, expected.induction);
+                close(f.electromotive, expected.electromotive);
+                close(f.magnetic, expected.magnetic);
+                assert!(f.max_speed + 1e-14 >= expected.max_speed);
+            }
+        }
+    }
+
+    #[test]
+    fn drift_flux_reverses_and_galilean_transforms_as_one_face() {
+        let gas = IdealGas::new(5. / 3.).unwrap();
+        let [a, b] = drift_states();
+        let n = [1., 0., 0.];
+        let w = [0.125, -0.25, 0.5];
+        let shift = [2., -1., 0.5];
+        let boost = |mut q: mhd_core::Primitive| {
+            q.velocity = add(q.velocity, shift);
+            q
+        };
+        for weight in [0., 0.75, 1.] {
+            let f = drift_flux(gas, [a, b], n, w, 0.25, weight).unwrap();
+            let r = drift_flux(gas, [b, a], n.map(|x| -x), w, -0.25, weight).unwrap();
+            close(f.fluid, r.fluid.map(|x| -x));
+            close(f.induction, r.induction.map(|x| -x));
+            close(f.electromotive, r.electromotive);
+            close(f.magnetic, r.magnetic);
+            let e = sub(f.electromotive, cross(w, f.magnetic));
+            let bn = dot(n, f.magnetic);
+            close(cross(n, axpy(f.induction, bn, w)), axpy(e, -dot(n, e), n));
+            let g = drift_flux(gas, [boost(a), boost(b)], n, add(w, shift), 0.25, weight).unwrap();
+            let [m, x, y, z, energy] = f.fluid;
+            let [px, py, pz] = axpy([x, y, z], m, shift);
+            close(
+                g.fluid,
+                [
+                    m,
+                    px,
+                    py,
+                    pz,
+                    energy + dot(shift, [x, y, z]) + 0.5 * m * dot(shift, shift),
+                ],
+            );
+            close(g.induction, axpy(f.induction, -bn, shift));
+            close(
+                g.electromotive,
+                add(f.electromotive, cross(shift, f.magnetic)),
+            );
+            close(g.magnetic, f.magnetic);
+        }
+    }
+
     #[test]
     fn face_average_matches_every_resolved_polynomial() {
         for width in [4, 6, 8, 10, 16] {

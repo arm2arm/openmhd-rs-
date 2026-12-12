@@ -95,7 +95,7 @@ def restarts(root, archive, parent):
                     "original midpoint file")
         flag = result.get("flag", "--cartesian-mass-frame-v1")
         flags.add(flag)
-        if flag == "--cartesian-centered-hlld-v1":
+        if flag in ("--cartesian-centered-hlld-v1", "--cartesian-drift-hlld-v1"):
             reference = "--cartesian-slip-hlld-v1"
             identical = True if shock and result["motion"] != "rigid-rest" else None
         elif flag == "--cartesian-slip-hlld-v1":

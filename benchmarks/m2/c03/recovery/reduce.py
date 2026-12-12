@@ -29,6 +29,7 @@ from review_initial import require, number, LOCAL_LIMIT
 from stitch_segments import PhysicalReview, read_stage, read_snapshot
 
 PROFILES = {
+    "--cartesian-drift-hlld-v1": "openmhd-c03-projected-initial-cartesian-drift-hlld-evolution-v1",
     "--cartesian-centered-hlld-v1": "openmhd-c03-projected-initial-cartesian-centered-hlld-evolution-v1",
     "--cartesian-slip-hlld-v1": "openmhd-c03-projected-initial-cartesian-slip-hlld-evolution-v1",
     "--cartesian-guide-hlld-v1": "openmhd-c03-projected-initial-cartesian-guide-hlld-evolution-v1",
