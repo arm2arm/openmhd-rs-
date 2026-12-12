@@ -58,6 +58,26 @@ successful cases from different releases to close C03.
 | Gravity, M4 / #15 | Direct pairs and [magnetized fixed gas kick](../benchmarks/gravity/gas-blob/MAGNETIC.md) | Couple gas and particles, verify reciprocal forces, work and potential energy, then collapse and scalable forces |
 | M4 adaptation, M5 and applications | [Staged galaxy plan](GALAXY_MERGER_PLAN.md) and selected benchmark evidence | Conservative remeshing, full validation and scaling, galaxy equilibrium, ISM, star formation and merger. M6 disc and cosmological work have their own gates. |
 
+### What the moving mesh can demonstrate
+
+Cells can concentrate in compressed gas by moving closer together at
+fixed cell count. **Regularization** steers generators toward their
+cell centres to control cell shape. **Refinement and coarsening** add
+and remove generators and require a separate transfer of conserved
+quantities and magnetic state.
+
+- [Rotating disk with radial pulses](images/rotating_voronoi_disk/pulsing-voronoi-disk.mp4).
+  Gas evolves across Lloyd-regularized moving Voronoi faces in 2D with
+  [prescribed radial gravity](galaxy/ROTATING_VORONOI_DISK_MOVIES.md).
+- [Planar 3D wave and Sod diagnostic](../benchmarks/m2/planar-motion/README.md).
+  The experiment compares the centroid velocity correction with fluid-following
+  motion, using fixed cell counts, an axial guide field and global time.
+  The registered C03 blast and vortex grids only translate or stay fixed.
+- [Orszag–Tang refinement movie](galaxy/ORSZAG_TANG_MESH_MOVIE.md).
+  The polygons split and merge in a passive replay. The MHD evolution
+  stays on the underlying fixed grid. Conservative split and merge during
+  coupled MHD evolution is still open under #13.
+
 ### Self-gravity and individual timesteps
 
 These results come from separate experiments. The current 3D C03
@@ -82,6 +102,14 @@ initial value over one initial free-fall time. Both runs together passed
 32 checks. The separate unstructured Evrard pilot passed 21 checks up
 to time 0.2. The projected runtime exceeded its launch criterion for
 time 3, so the bounce and outward shock are still unmeasured.
+
+[Play the 3D gas collapse pilot](images/m4_pilots_20261212/evrard-pilot-indexed-six-hour.mp4).
+Nine accepted states show the central section of the 100-cell
+unmagnetized, periodic gas cloud. The pilot recorded seven changes of
+face adjacency and a central temperature rise from 1,000 K to 1,071 K.
+It contains no collisionless component. Rendering the archived states
+with the original script reproduced the 54-frame H.264 movie and its
+[recorded SHA-256 digest](images/m4_pilots_20261212/evrard-verification.json) exactly.
 
 **Individual timesteps, #14.** [Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100)
 implements power-of-two time bins with deferred conservative updates
@@ -448,13 +476,37 @@ The existing collisionless merger starts from two assembled galaxies in isolated
 The [periodic collisionless reference](C1_PERIODIC_DARK_MATTER.md) supplies
 the comoving particle-mesh and Gaussian-split gravity foundation, including
 block steps. The matched GADGET-4 power checks passed 0/12 bands at 32³ and
-6/12 at 64³. Both campaigns remain failed under [#66](https://github.com/arm2arm/openmhd-rs-/issues/66).
+6/12 at 64³. The independent 64³ timestep comparison passed only 1/12
+bands. Both matched campaigns remain failed under [#66](https://github.com/arm2arm/openmhd-rs-/issues/66).
 
 - [ ] Evolve a small dark-matter-only box in an expanding ΛCDM universe. Specify the expansion history, scale-factor integration and comoving units. Read the same high-redshift particle initial conditions as a pinned GADGET-4 run, with explicit mass, position and velocity conventions.
 - [ ] Compute periodic gravitational forces from the density contrast. Check the uniform-density force, the force and linear growth of a single density mode, and convergence with timestep and force resolution.
 - [ ] Compare the matter power spectrum and halo mass function at matched redshifts using the same estimators and halo definition. Register tolerances and statistically resolved scales and mass bins before running. Archive the inputs, reference version, REANA outputs and measured differences. C1 passes when the analytic checks and matched-box comparisons meet those thresholds. [GitHub milestone](https://github.com/arm2arm/openmhd-rs-/milestone/1) · [Tracking issue #66](https://github.com/arm2arm/openmhd-rs-/issues/66)
 
 ### C2 — Gas and magnetic fields in an expanding box
+
+The first target for joint collapse is non-radiative gas plus dark
+matter. Star formation is a later C3 question. A regularized mesh
+or a gas-only collapse cannot test the shared gravitational potential.
+
+Proposed intermediate comparisons, with tolerances to be registered
+before running them, are as follows.
+
+1. In a non-expanding periodic box, deposit gas and particles on the
+   same gravity mesh. Verify a homogeneous solution and reciprocal
+   gas–particle impulses. Compare the changes in gas, particle and
+   potential energy as force spacing and time resolution vary separately.
+2. In an expanding box, verify homogeneous expansion, then the growth
+   and phase of a single density mode in **both** components. Include the
+   separate pressureless and adiabatic limits and monitor expansion work.
+3. Follow planar collapse past the first particle crossing. Measure the
+   gas shock position, density and entropy profiles separately from the
+   collisionless phase-space structure. Repeat at higher resolution and
+   compare synchronized, individual-step and cross-rank runs.
+4. Proceed to matched 3D initial conditions only after these controls.
+   Compare the gas and dark-matter spectra, halo masses and baryon
+   fractions over preselected resolved scales. The M4 split/merge
+   comparison must demonstrate conservation before enabling refinement.
 
 - [ ] Build on C1 and the validated moving 3D MHD operators. Review the scale-factor conventions for gas, magnetic field and vector potential in Appendix A, and couple gas and dark matter to the same periodic gravity solver. [Equation map](PAPER_IMPLEMENTATION_SPEC.md)
 - [ ] Verify homogeneous adiabatic expansion and magnetic flux freezing, then compare a non-radiative gas and dark-matter box with AREPO from matched initial conditions. Measure convergence, baryon mass conservation and independent magnetic-divergence diagnostics. [AREPO cosmological examples](https://arepo-code.org/wp-content/userguide/simtypes.html#cosmological-simulations)
