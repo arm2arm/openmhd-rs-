@@ -1,6 +1,9 @@
 use crate::{
-    ComovingParticle, Error, Vec3, finite_vector, positive,
-    split::{GaussianSplit, ShortRange},
+    ComovingParticle, Error, Multipole, ShortForces, Vec3, finite_vector, positive,
+    split::{
+        GaussianSplit, ShortRange,
+        tree::{self, Opening},
+    },
     wrap,
 };
 use rayon::prelude::*;
@@ -27,6 +30,7 @@ pub struct ParticleMesh {
     forward: Arc<dyn Fft<f64>>,
     inverse: Arc<dyn Fft<f64>>,
     split: Option<GaussianSplit>,
+    pub(crate) opening: Option<Opening>,
     assignment: Assignment,
 }
 
@@ -83,6 +87,7 @@ impl ParticleMesh {
             forward: planner.plan_fft_forward(side),
             inverse: planner.plan_fft_inverse(side),
             split: None,
+            opening: None,
             assignment: Assignment::Cic,
         })
     }
@@ -118,6 +123,42 @@ impl ParticleMesh {
         )?);
         mesh.assignment = assignment;
         Ok(mesh)
+    }
+
+    /// Select a mutual octree for just the local part of a 3D Gaussian split.
+    /// Theta is the sum of bounding radii divided by center separation at
+    /// opening. Zero opens every pair. The direct bucket solver is the default.
+    pub fn with_octree(mut self, theta: f64, order: Multipole) -> Result<Self, Error> {
+        if self.split.is_none() {
+            return Err(Error::Invalid("octree requires Gaussian split"));
+        }
+        self.opening = Some(Opening::new(theta, order)?);
+        Ok(self)
+    }
+
+    /// Diagnostic for the screened short-range correction, excluding PM.
+    pub fn tree_short(
+        &self,
+        particles: &[ComovingParticle],
+        gravity: f64,
+    ) -> Result<ShortForces, Error> {
+        self.tree_bin(particles, gravity, None)
+    }
+
+    pub(crate) fn tree_bin(
+        &self,
+        particles: &[ComovingParticle],
+        gravity: f64,
+        bins: Option<(&[u8], u8)>,
+    ) -> Result<ShortForces, Error> {
+        let opening = self
+            .opening
+            .ok_or(Error::Invalid("missing octree opening"))?;
+        let split = self
+            .split
+            .as_ref()
+            .ok_or(Error::Invalid("missing Gaussian split"))?;
+        tree::calculate(split, self.box_length, particles, gravity, opening, bins)
     }
 
     pub fn box_length(&self) -> f64 {
@@ -267,6 +308,17 @@ impl ParticleMesh {
         gravitational_constant: f64,
         long_range: &[Vec3],
     ) -> Result<Vec<Vec3>, Error> {
+        if self.opening.is_some() {
+            let short = self.tree_short(particles, gravitational_constant)?;
+            return short
+                .acceleration
+                .into_iter()
+                .zip(long_range)
+                .map(|(a, b)| {
+                    finite_vector(std::array::from_fn(|k| a[k] + b[k]), "TreePM acceleration")
+                })
+                .collect();
+        }
         let short = self.short_range(particles)?;
         Self::complete_forces_with_index(
             particles,

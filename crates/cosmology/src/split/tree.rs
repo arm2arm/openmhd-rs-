@@ -1,0 +1,685 @@
+//! Reciprocal octree correction for the existing periodic Gaussian PM split.
+//! The opening criterion is symmetric. Both forces are derivatives of one
+//! approximate interaction energy. See docs/C1_TREEPM.md.
+use super::{GaussianSplit, ShortRangeKernel};
+use crate::{ComovingParticle, Error, Vec3, finite_vector, positive, wrap};
+use mhd_core::dot;
+use std::{array::from_fn, f64::consts::FRAC_2_SQRT_PI, ops::Range};
+
+const LEAF: usize = 16;
+const DEPTH: usize = 48;
+type Matrix = [Vec3; 3];
+
+/// Terms retained in the expansion of a *pair* of mass distributions.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Multipole {
+    Monopole,
+    Quadrupole,
+}
+
+/// Only the short-range correction, in input order. Potential is shifted
+/// to zero at the truncation radius and excludes self-interactions.
+#[derive(Debug)]
+pub struct ShortForces {
+    pub acceleration: Vec<Vec3>,
+    pub potential: Vec<f64>,
+    pub energy: f64,
+    pub nodes: usize,
+    pub accepted_groups: u64,
+    pub exact_pairs: u64,
+    /// Number of unordered particle pairs represented, including exact pairs.
+    pub covered_pairs: u64,
+}
+
+#[derive(Clone, Copy)]
+pub(crate) struct Opening {
+    theta: f64,
+    order: Multipole,
+}
+
+impl Opening {
+    pub(crate) fn new(theta: f64, order: Multipole) -> Result<Self, Error> {
+        if !(0.0..=0.7).contains(&theta) {
+            return Err(Error::Invalid("octree opening parameter"));
+        }
+        Ok(Self { theta, order })
+    }
+}
+
+fn sub(a: Vec3, b: Vec3) -> Vec3 {
+    from_fn(|k| a[k] - b[k])
+}
+fn multiply(m: Matrix, d: Vec3) -> Vec3 {
+    m.map(|row| dot(row, d))
+}
+fn trace(m: Matrix) -> f64 {
+    m[0][0] + m[1][1] + m[2][2]
+}
+fn add_scaled(a: &mut Vec3, scale: f64, b: Vec3) {
+    for (x, y) in a.iter_mut().zip(b) {
+        *x += scale * y;
+    }
+}
+
+impl ShortRangeKernel {
+    // Integral of r * radial_factor(r), continuous at both spline joins.
+    fn potential(self, r: f64, shift: f64) -> f64 {
+        let t = self.inv_diameter * r;
+        if r >= self.spline_radius {
+            return shift - libm::erfc(t) / r;
+        }
+        let x = r / self.spline_radius;
+        let spline = if x < 0.5 {
+            -14. / 5. + x * x * (16. / 3. + x * x * (-48. / 5. + 32. / 5. * x))
+        } else {
+            -16. / 5.
+                + x * x * (32. / 3. + x * (-16. + x * (48. / 5. - 32. / 15. * x)))
+                + 1. / (15. * x)
+        };
+        let gaussian = if t == 0. {
+            FRAC_2_SQRT_PI * self.inv_diameter
+        } else {
+            libm::erf(t) / r
+        };
+        spline / self.spline_radius + gaussian + shift
+    }
+}
+
+struct Node {
+    members: Range<usize>,
+    children: Vec<usize>,
+    center: Vec3,
+    radius: f64,
+    mass: f64,
+    second: Matrix,
+    low: u8,
+    high: u8,
+}
+
+struct Tree<'a> {
+    particles: &'a [ComovingParticle],
+    positions: Vec<Vec3>,
+    order: Vec<usize>,
+    nodes: Vec<Node>,
+    length: f64,
+    bins: Option<(&'a [u8], u8)>,
+}
+
+impl Tree<'_> {
+    fn build(
+        &mut self,
+        members: Range<usize>,
+        mid: Vec3,
+        width: f64,
+        depth: usize,
+    ) -> Result<usize, Error> {
+        let mut low = u8::MAX;
+        let mut high = 0;
+        let mut mass = 0.;
+        let mut center = [0.; 3];
+        let ids = &self.order[members.clone()];
+        // Accumulate offsets around a real member, even if a cloud is
+        // much smaller than its geometric octant.
+        let origin = self.positions[ids[0]];
+        for &i in ids {
+            let bin = self.bins.map_or(0, |(bins, _)| bins[i]);
+            low = low.min(bin);
+            high = high.max(bin);
+            let m = self.particles[i].mass();
+            mass += m;
+            add_scaled(&mut center, m, sub(self.positions[i], origin));
+        }
+        positive(mass, "tree node mass")?;
+        center = finite_vector(from_fn(|k| origin[k] + center[k] / mass), "tree center")?;
+        let mut second = [[0.; 3]; 3];
+        let mut square = 0.0_f64;
+        for &i in ids {
+            let d = sub(self.positions[i], center);
+            square = square.max(dot(d, d));
+            for (row, x) in second.iter_mut().zip(d) {
+                add_scaled(row, self.particles[i].mass() * x, d);
+            }
+        }
+        if !square.is_finite() || second.iter().flatten().any(|x| !x.is_finite()) {
+            return Err(Error::Nonrepresentable("tree node moments"));
+        }
+        let mut children = Vec::new();
+        if members.len() > LEAF && depth < DEPTH && square > 0. {
+            let positions = &self.positions;
+            let octant = |&i: &usize| -> usize {
+                let p = positions[i];
+                usize::from(p[0] >= mid[0])
+                    | (usize::from(p[1] >= mid[1]) << 1)
+                    | (usize::from(p[2] >= mid[2]) << 2)
+            };
+            let ids = &mut self.order[members.clone()];
+            ids.sort_by_key(octant);
+            let mut counts = [0usize; 8];
+            for i in ids.iter() {
+                counts[octant(i)] += 1;
+            }
+            let mut first = members.start;
+            for (slot, count) in counts.into_iter().enumerate() {
+                if count == 0 {
+                    continue;
+                }
+                let child = from_fn(|k| {
+                    mid[k]
+                        + if slot & (1 << k) == 0 {
+                            -0.25 * width
+                        } else {
+                            0.25 * width
+                        }
+                });
+                children.push(self.build(first..first + count, child, 0.5 * width, depth + 1)?);
+                first += count;
+            }
+        }
+        let id = self.nodes.len();
+        self.nodes.push(Node {
+            members,
+            children,
+            center,
+            radius: square.sqrt(),
+            mass,
+            second,
+            low,
+            high,
+        });
+        Ok(id)
+    }
+
+    fn image(&self, a: Vec3, b: Vec3) -> Vec3 {
+        sub(b, a).map(|d| d - self.length * (d / self.length).round())
+    }
+}
+
+// Local polynomial at the node center: phi(d)=phi0-a0.d+d.H.d/2.
+// Accumulate accepted interactions here, then shift once per tree edge.
+#[derive(Clone, Copy, Default)]
+struct Field {
+    phi: f64,
+    accel: Vec3,
+    hessian: Matrix,
+}
+
+impl Field {
+    fn evaluate(self, d: Vec3) -> (f64, Vec3) {
+        let hd = multiply(self.hessian, d);
+        (
+            self.phi - dot(self.accel, d) + 0.5 * dot(hd, d),
+            sub(self.accel, hd),
+        )
+    }
+
+    fn inherit(&mut self, parent: Field, d: Vec3) {
+        let (phi, accel) = parent.evaluate(d);
+        self.phi += phi;
+        add_scaled(&mut self.accel, 1., accel);
+        for (row, h) in self.hessian.iter_mut().zip(parent.hessian) {
+            add_scaled(row, 1., h);
+        }
+    }
+}
+
+struct Walk<'a> {
+    tree: &'a Tree<'a>,
+    kernel: ShortRangeKernel,
+    opening: Opening,
+    gravity: f64,
+    shift: f64,
+    local: Vec<Field>,
+    out: ShortForces,
+}
+
+impl Walk<'_> {
+    fn exact(&mut self, i: usize, j: usize) {
+        let t = self.tree;
+        if t.bins
+            .is_some_and(|(bins, target)| bins[i].max(bins[j]) != target)
+        {
+            return;
+        }
+        let delta = t.image(t.positions[i], t.positions[j]);
+        let square = dot(delta, delta);
+        if square >= self.kernel.cutoff * self.kernel.cutoff {
+            return;
+        }
+        let r = square.sqrt();
+        let k = self.gravity * self.kernel.potential(r, self.shift);
+        let f = self.gravity * self.kernel.radial_factor(r);
+        let (a, b) = (t.particles[i].mass(), t.particles[j].mass());
+        add_scaled(&mut self.out.acceleration[i], b * f, delta);
+        add_scaled(&mut self.out.acceleration[j], -a * f, delta);
+        self.out.potential[i] += b * k;
+        self.out.potential[j] += a * k;
+        self.out.energy += a * b * k;
+        self.out.exact_pairs += 1;
+        self.out.covered_pairs += 1;
+    }
+
+    fn interaction(&mut self, i: usize, j: usize, r: Vec3, d: f64) {
+        let (a, b) = (&self.tree.nodes[i], &self.tree.nodes[j]);
+        let k = self.kernel.potential(d, self.shift);
+        let f = self.kernel.radial_factor(d);
+        let g = self.gravity;
+        let mut force = r.map(|v| g * a.mass * b.mass * f * v);
+        let mut energy = g * a.mass * b.mass * k;
+        let mut hessian = [[0.; 3]; 3];
+        let mut half_a = 0.;
+        let mut half_b = 0.;
+        if self.opening.order == Multipole::Quadrupole {
+            // H = f I + h rr^T, h = f'/d and j3 = h'/d. The Gaussian
+            // source has nonzero Laplacian: retain the trace of S.
+            let alpha = self.kernel.inv_diameter;
+            let source = 2. * FRAC_2_SQRT_PI * alpha.powi(3) * (-(alpha * d).powi(2)).exp();
+            let h = -(3. * f + source) / (d * d);
+            let j3 = (2. * alpha * alpha * source - 5. * h) / (d * d);
+            hessian = from_fn(|m| from_fn(|n| h * r[m] * r[n] + if m == n { f } else { 0. }));
+            let half = |s| 0.5 * (f * trace(s) + h * dot(r, multiply(s, r)));
+            half_a = half(a.second);
+            half_b = half(b.second);
+            energy += g * (b.mass * half_a + a.mass * half_b);
+            let moment: Matrix =
+                from_fn(|m| from_fn(|n| b.mass * a.second[m][n] + a.mass * b.second[m][n]));
+            let mr = multiply(moment, r);
+            add_scaled(
+                &mut force,
+                0.5 * g * (h * trace(moment) + j3 * dot(r, mr)),
+                r,
+            );
+            add_scaled(&mut force, g * h, mr);
+        }
+        // Derivatives with respect to the center and internal offsets.
+        for (id, m, other, half_other, sign) in [
+            (i, a.mass, b.mass, half_b, 1.),
+            (j, b.mass, a.mass, half_a, -1.),
+        ] {
+            let field = &mut self.local[id];
+            field.phi += g * (other * k + half_other);
+            add_scaled(&mut field.accel, sign / m, force);
+            for (row, h) in field.hessian.iter_mut().zip(hessian) {
+                add_scaled(row, g * other, h);
+            }
+        }
+        self.out.energy += energy;
+        self.out.accepted_groups += 1;
+        self.out.covered_pairs += a.members.len() as u64 * b.members.len() as u64;
+    }
+
+    fn visit(&mut self, i: usize, j: usize) {
+        let tree = self.tree;
+        let (a, b) = (&tree.nodes[i], &tree.nodes[j]);
+        let mut uniform = true;
+        if let Some((_, target)) = tree.bins {
+            let low = a.low.max(b.low);
+            let high = a.high.max(b.high);
+            if target < low || target > high {
+                return;
+            }
+            uniform = low == high;
+        }
+        if i == j {
+            if a.children.is_empty() {
+                for p in a.members.clone() {
+                    for q in p + 1..a.members.end {
+                        self.exact(tree.order[p], tree.order[q]);
+                    }
+                }
+            } else {
+                for (p, &left) in a.children.iter().enumerate() {
+                    for &right in &a.children[p..] {
+                        self.visit(left, right);
+                    }
+                }
+            }
+            return;
+        }
+        let r = tree.image(a.center, b.center);
+        let d = dot(r, r).sqrt();
+        let span = a.radius + b.radius + 128. * f64::EPSILON * tree.length;
+        if d - span >= self.kernel.cutoff {
+            return;
+        }
+        if a.children.is_empty() && b.children.is_empty() {
+            for p in a.members.clone() {
+                for q in b.members.clone() {
+                    self.exact(tree.order[p], tree.order[q]);
+                }
+            }
+        } else if uniform
+            && span < self.opening.theta * d
+            && d - span > self.kernel.spline_radius
+            && d + span < self.kernel.cutoff
+        {
+            // All pairs lie in one smooth radial branch and share one
+            // periodic image, because the cutoff is below half a box.
+            self.interaction(i, j, r, d);
+        } else if b.children.is_empty() || (!a.children.is_empty() && a.radius >= b.radius) {
+            for &child in &a.children {
+                self.visit(child, j);
+            }
+        } else {
+            for &child in &b.children {
+                self.visit(i, child);
+            }
+        }
+    }
+
+    fn distribute(&mut self, id: usize) {
+        let tree = self.tree;
+        let node = &tree.nodes[id];
+        let field = self.local[id];
+        if node.children.is_empty() {
+            for &i in &tree.order[node.members.clone()] {
+                let (phi, accel) = field.evaluate(sub(tree.positions[i], node.center));
+                self.out.potential[i] += phi;
+                add_scaled(&mut self.out.acceleration[i], 1., accel);
+            }
+        }
+        for &child in &node.children {
+            self.local[child].inherit(field, sub(tree.nodes[child].center, node.center));
+            self.distribute(child);
+        }
+    }
+}
+
+pub(crate) fn calculate(
+    split: &GaussianSplit,
+    length: f64,
+    particles: &[ComovingParticle],
+    gravity: f64,
+    opening: Opening,
+    bins: Option<(&[u8], u8)>,
+) -> Result<ShortForces, Error> {
+    positive(gravity, "tree gravitational constant")?;
+    let n = particles.len();
+    if n == 0 || n > u32::MAX as usize || bins.is_some_and(|(levels, _)| levels.len() != n) {
+        return Err(Error::Invalid("octree particle or bin count"));
+    }
+    let mut order: Vec<_> = (0..n).collect();
+    order.sort_unstable_by_key(|&i| particles[i].id());
+    for w in order.windows(2) {
+        if particles[w[0]].id() == particles[w[1]].id() {
+            return Err(Error::DuplicateParticle(particles[w[0]].id()));
+        }
+    }
+    let positions = particles
+        .iter()
+        .map(|p| p.position().map(|x| wrap(x, length)))
+        .collect();
+    let mut tree = Tree {
+        particles,
+        positions,
+        order,
+        nodes: Vec::new(),
+        length,
+        bins,
+    };
+    let root = tree.build(0..n, [0.5 * length; 3], length, 0)?;
+    let nodes = tree.nodes.len();
+    let kernel = split.kernel;
+    let shift = libm::erfc(kernel.cutoff * kernel.inv_diameter) / kernel.cutoff;
+    let mut walk = Walk {
+        tree: &tree,
+        kernel,
+        gravity,
+        opening,
+        shift,
+        local: vec![Field::default(); nodes],
+        out: ShortForces {
+            acceleration: vec![[0.; 3]; n],
+            potential: vec![0.; n],
+            energy: 0.,
+            nodes,
+            accepted_groups: 0,
+            exact_pairs: 0,
+            covered_pairs: 0,
+        },
+    };
+    walk.visit(root, root);
+    walk.distribute(root);
+    let out = walk.out;
+    if !out.energy.is_finite()
+        || out
+            .potential
+            .iter()
+            .chain(out.acceleration.iter().flatten())
+            .any(|x| !x.is_finite())
+    {
+        return Err(Error::Nonrepresentable("tree force or potential"));
+    }
+    Ok(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{EntityId, ParticleId, ParticleMesh};
+    use mhd_core::cross;
+
+    fn point(i: usize, mass: f64, pos: Vec3) -> ComovingParticle {
+        ComovingParticle::from_canonical_momentum(
+            ParticleId::new(EntityId::new(1, i as u64)),
+            mass,
+            pos,
+            [0.; 3],
+        )
+        .unwrap()
+    }
+    fn mesh(theta: f64, order: Multipole) -> ParticleMesh {
+        ParticleMesh::gaussian_split_tsc(32, 1., 0.008)
+            .unwrap()
+            .with_octree(theta, order)
+            .unwrap()
+    }
+
+    fn clouds() -> Vec<ComovingParticle> {
+        (0..80)
+            .map(|i| {
+                let x = i as f64;
+                let y = if i < 40 { 0. } else { 1. };
+                point(
+                    i,
+                    (1. + 0.2 * (x * 1.3).sin()) / 80.,
+                    [
+                        0.417 + y * 0.153 + 0.004 * (1.7 * x).sin(),
+                        0.292 + y * 0.027 + 0.002 * (2.3 * x).cos(),
+                        0.336 + y * 0.013 + 0.003 * (1.1 * x).cos(),
+                    ],
+                )
+            })
+            .collect()
+    }
+
+    fn norm(x: Vec3) -> f64 {
+        dot(x, x).sqrt()
+    }
+
+    #[test]
+    fn exact_spline_potential_and_screened_tail_differentiate_to_force() {
+        let field = mesh(0., Multipole::Quadrupole);
+        let x = 0.25;
+        for r in [0.0, 0.004, 0.0112, 0.017, 0.0224, 0.073, 0.224] {
+            let at = |delta: f64| {
+                field
+                    .tree_short(
+                        &[
+                            point(0, 0.3, [x, 0., 0.]),
+                            point(1, 0.8, [x + delta, 0., 0.]),
+                        ],
+                        1.3,
+                    )
+                    .unwrap()
+            };
+            let step = 1e-7;
+            let gradient = (at(r + step).energy - at(r - step).energy) / (2. * step);
+            let f = at(r);
+            let force = f.acceleration[0][0] * 0.3;
+            assert!(
+                (gradient - force).abs() < 2e-6 * (1. + force.abs()),
+                "r={r} {gradient} {force}"
+            );
+            assert_eq!(f.exact_pairs, 1);
+            assert!((force + 0.8 * f.acceleration[1][0]).abs() < 1e-12);
+        }
+    }
+
+    #[test]
+    fn full_open_matches_direct_periodic_buckets_near_seams_and_cutoff() {
+        let mut points = clouds();
+        for x in [-0.001, 0.001, 1.001, 0.125, 0.5, 0.50000001, 0.49999999] {
+            points.push(point(points.len(), 0.05, [x, 0.95, 0.84]));
+        }
+        let direct = ParticleMesh::gaussian_split(32, 1., 0.008).unwrap();
+        let short = direct.short_range(&points).unwrap().unwrap();
+        let mut count = 0;
+        for i in 0..points.len() {
+            short.for_each_within(i, |j| i < j, |_, _, _| count += 1);
+        }
+        let tree = mesh(0., Multipole::Quadrupole);
+        let values = tree.tree_short(&points, 1.5).unwrap();
+        assert_eq!(values.accepted_groups, 0);
+        assert_eq!(values.exact_pairs, count);
+        for (i, &v) in values.acceleration.iter().enumerate() {
+            let expected = short.acceleration(i, &points, 1.5);
+            assert!(norm(sub(v, expected)) < 1e-11 * (1. + norm(expected)));
+        }
+        let mut seam = clouds();
+        for p in &mut seam {
+            p.position[0] += 0.5;
+        }
+        let exact = tree.tree_short(&seam, 1.).unwrap();
+        let grouped = mesh(0.35, Multipole::Quadrupole)
+            .tree_short(&seam, 1.)
+            .unwrap();
+        assert!(grouped.accepted_groups > 0);
+        assert_eq!(exact.covered_pairs, grouped.covered_pairs);
+        for (a, b) in exact.acceleration.into_iter().zip(grouped.acceleration) {
+            assert!(norm(sub(a, b)) < 0.05);
+        }
+    }
+
+    #[test]
+    fn mutual_quadrupole_matches_energy_derivatives_and_cancels_torque() {
+        let p = clouds();
+        let approx = mesh(0.3, Multipole::Quadrupole);
+        let f = approx.tree_short(&p, 1.7).unwrap();
+        assert_eq!(f.accepted_groups, 1);
+        assert_eq!(f.covered_pairs, 80 * 79 / 2);
+        assert_eq!(f.exact_pairs, 40 * 39);
+        let mut net = [0.; 3];
+        let mut torque = [0.; 3];
+        let mut energy = 0.;
+        for (i, b) in p.iter().enumerate() {
+            add_scaled(&mut net, b.mass(), f.acceleration[i]);
+            add_scaled(
+                &mut torque,
+                b.mass(),
+                cross(b.position(), f.acceleration[i]),
+            );
+            energy += 0.5 * b.mass() * f.potential[i];
+        }
+        assert!(norm(net) < 1e-11 && norm(torque) < 1e-11);
+        assert!((energy - f.energy).abs() < 1e-11);
+        for i in [3, 67] {
+            for axis in 0..4 {
+                let at = |delta: f64| {
+                    let mut modified = p.clone();
+                    if axis == 3 {
+                        modified[i].mass += delta;
+                    } else {
+                        modified[i].position[axis] += delta;
+                    }
+                    let result = approx.tree_short(&modified, 1.7).unwrap();
+                    assert_eq!(result.accepted_groups, 1);
+                    result.energy
+                };
+                let h = 2e-7;
+                let measured = (at(h) - at(-h)) / (2. * h);
+                let expected = if axis == 3 {
+                    f.potential[i]
+                } else {
+                    -p[i].mass() * f.acceleration[i][axis]
+                };
+                assert!(
+                    (measured - expected).abs() < 2e-6 * (1. + expected.abs()),
+                    "{measured} {expected}"
+                );
+            }
+        }
+        let exact = mesh(0., Multipole::Quadrupole).tree_short(&p, 1.7).unwrap();
+        let mono = mesh(0.3, Multipole::Monopole).tree_short(&p, 1.7).unwrap();
+        let err = |est: &ShortForces| {
+            est.acceleration
+                .iter()
+                .zip(&exact.acceleration)
+                .map(|(&a, &b)| norm(sub(a, b)).powi(2))
+                .sum::<f64>()
+                .sqrt()
+        };
+        assert!(err(&f) < 0.25 * err(&mono));
+    }
+
+    #[test]
+    fn bins_cover_each_unordered_pair_once_and_preserve_reciprocity() {
+        let p = clouds();
+        let field = mesh(0.3, Multipole::Quadrupole);
+        let bins: Vec<_> = (0..p.len())
+            .map(|i| if i < 40 { (i % 2) as u8 } else { 2 })
+            .collect();
+        let all = field.tree_short(&p, 1.0).unwrap();
+        let mut sum = vec![[0.; 3]; p.len()];
+        let mut total = 0;
+        for level in 0..3 {
+            let part = field.tree_bin(&p, 1., Some((&bins, level))).unwrap();
+            let mut net = [0.; 3];
+            for (i, &a) in part.acceleration.iter().enumerate() {
+                add_scaled(&mut sum[i], 1., a);
+                add_scaled(&mut net, p[i].mass(), a);
+            }
+            assert!(norm(net) < 1e-11);
+            assert_eq!(part.covered_pairs, [190, 590, 2380][level as usize]);
+            total += part.covered_pairs;
+        }
+        assert_eq!(total, all.covered_pairs);
+        for (a, b) in sum.into_iter().zip(all.acceleration) {
+            assert!(norm(sub(a, b)) < 1e-10);
+        }
+    }
+
+    #[test]
+    fn stable_ids_and_degenerate_clouds() {
+        let field = mesh(0.3, Multipole::Quadrupole);
+        let mut p = clouds();
+        let result = field.tree_short(&p, 1.).unwrap();
+        p.reverse();
+        let other = field.tree_short(&p, 1.).unwrap();
+        assert!(
+            result
+                .acceleration
+                .into_iter()
+                .eq(other.acceleration.into_iter().rev())
+        );
+        assert_eq!(result.energy, other.energy);
+        assert!(field.tree_short(&[], 1.).is_err());
+        assert!(field.tree_short(&[p[0], p[0]], 1.).is_err());
+        assert!(field.tree_short(&p, f64::NAN).is_err());
+        assert!(
+            ParticleMesh::new(32, 1.)
+                .unwrap()
+                .with_octree(0.2, Multipole::Quadrupole)
+                .is_err()
+        );
+        for theta in [f64::NAN, -0.01, 0.71] {
+            assert!(Opening::new(theta, Multipole::Quadrupole).is_err());
+        }
+        for x in &mut p {
+            x.position = [0.99; 3];
+        }
+        let result = field.tree_short(&p, 1.).unwrap();
+        assert_eq!(result.nodes, 1);
+        assert_eq!(result.exact_pairs, 80 * 79 / 2);
+        assert!(result.acceleration.iter().flatten().all(|&x| x == 0.));
+    }
+}

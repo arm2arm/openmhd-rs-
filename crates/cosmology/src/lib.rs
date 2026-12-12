@@ -11,6 +11,7 @@ pub use block::BlockStepReport;
 pub use galaxy_types::{EntityId, ParticleId};
 pub use mesh::ParticleMesh;
 pub use mhd_core::Vec3;
+pub use split::tree::{Multipole, ShortForces};
 
 use std::fmt;
 

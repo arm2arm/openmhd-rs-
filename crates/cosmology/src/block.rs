@@ -101,12 +101,16 @@ impl ComovingSystem {
         };
         let mesh_at_end = self.mesh.mesh_forces(&next, gravity)?;
         mesh_kick(&mut next, &mesh_at_end, last_kick)?;
-        let force = ParticleMesh::complete_forces_with_index(
-            &next,
-            gravity,
-            &mesh_at_end,
-            short_range.as_deref(),
-        )?;
+        let force = if self.mesh.opening.is_some() {
+            self.mesh.complete_forces(&next, gravity, &mesh_at_end)?
+        } else {
+            ParticleMesh::complete_forces_with_index(
+                &next,
+                gravity,
+                &mesh_at_end,
+                short_range.as_deref(),
+            )?
+        };
         self.scale_factor = scale_end;
         self.particles = next;
         self.force = force;
@@ -200,6 +204,17 @@ impl BlockIntegrator<'_> {
         if active.is_empty() {
             return Ok(());
         }
+        if self.mesh.opening.is_some() {
+            // The faster member owns the pair clock. Nodes containing
+            // different pair clocks must open before applying this kick.
+            let field = self.mesh.tree_bin(
+                self.particles,
+                self.background.gravitational_constant(),
+                Some((self.particle_bins, bin as u8)),
+            )?;
+            mesh_kick(self.particles, &field.acceleration, factor)?;
+            return self.record_pairs(bin, field.covered_pairs, multiplicity);
+        }
         if self.short_range.is_none() {
             self.short_range = self.mesh.short_range(self.particles)?.map(Arc::new);
         }
@@ -240,6 +255,10 @@ impl BlockIntegrator<'_> {
                 }
             }
         }
+        self.record_pairs(bin, count, multiplicity)
+    }
+
+    fn record_pairs(&mut self, bin: usize, count: u64, multiplicity: u64) -> Result<(), Error> {
         let scheduled = count
             .checked_mul(multiplicity)
             .ok_or(Error::Nonrepresentable("block pair count"))?;

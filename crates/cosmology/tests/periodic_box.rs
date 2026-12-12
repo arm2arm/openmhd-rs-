@@ -561,3 +561,46 @@ fn invalid_mass_and_nonadvancing_steps_are_rejected_atomically() {
     assert_eq!(system.forces(), forces);
     assert_eq!(system.scale_factor(), 0.25);
 }
+
+#[test]
+fn treepm_mixed_clocks_match_the_direct_split_and_restart() {
+    let (background, particles) = clock_fixture();
+    let tree = || {
+        clock_mesh()
+            .with_octree(0.3, cosmology::Multipole::Quadrupole)
+            .unwrap()
+    };
+    let mut baseline =
+        ComovingSystem::new(background, clock_mesh(), 1., particles.clone()).unwrap();
+    let mut tested = ComovingSystem::new(background, tree(), 1., particles.clone()).unwrap();
+    assert!(tested.block_step_to(1.004, 0.001, 0).is_err());
+    assert_eq!(tested.particles(), particles);
+    for a in [1.002, 1.005] {
+        let expected = baseline.block_step_to(a, 0.001, 12).unwrap();
+        let actual = tested.block_step_to(a, 0.001, 12).unwrap();
+        assert_eq!(actual.particles_per_bin, expected.particles_per_bin);
+        assert_eq!(actual.pair_kicks_per_bin, expected.pair_kicks_per_bin);
+        assert!(actual.particles_per_bin.iter().filter(|&&n| n > 0).count() >= 2);
+        for (p, q) in tested.particles().iter().zip(baseline.particles()) {
+            for (x, y) in p
+                .position()
+                .into_iter()
+                .chain(p.canonical_momentum())
+                .zip(q.position().into_iter().chain(q.canonical_momentum()))
+            {
+                assert!((x - y).abs() < 2e-13);
+            }
+        }
+    }
+    let mut restored = ComovingSystem::new(
+        background,
+        tree(),
+        tested.scale_factor(),
+        tested.particles().to_vec(),
+    )
+    .unwrap();
+    restored.block_step_to(1.009, 0.001, 12).unwrap();
+    tested.block_step_to(1.009, 0.001, 12).unwrap();
+    assert_eq!(restored.particles(), tested.particles());
+    assert_eq!(restored.forces(), tested.forces());
+}
