@@ -36,7 +36,8 @@ passed its short controls, repeated 32³ comparison and
 [all 24 staging cases](../tests/reference/m2_c03_recovery/bdeda42e1f/diagnostics.json.gz).
 [All four timing prefixes](../tests/reference/m2_c03_recovery/bdeda42e1f/timing.json)
 matched the original probes. Four checkpointed 64³ REANA runs started
-on 12 December at 13:44 UTC.
+on 12 December at 13:44 UTC. The [fixed blast](../tests/reference/m2_c03_recovery/bdeda42e1f/blast-n64-fixed.json.gz)
+passed its independent endpoint review.
 [Newton comparisons](../benchmarks/m2/c03/RECOVERY.md#separating-clock-error-from-face-dissipation)
 measure the effect of spatial reconstruction and halving the timestep.
 Each profile must independently pass the 28-row matrix, including all
@@ -53,6 +54,63 @@ successful cases from different releases to close C03.
 | MPI + Rayon, M3 / #10 and #12 | [Weighted Peano–Hilbert ownership](M3_CURVE_COMPARISON.md), time-bin cost estimates, operator checks and planar MPI runs | Distribute one complete coupled 3D step, then asynchronous updates, migration, cross-layout restart and two-node scaling |
 | Gravity, M4 / #15 | Direct pairs and [magnetized fixed gas kick](../benchmarks/gravity/gas-blob/MAGNETIC.md) | Couple gas and particles, verify reciprocal forces, work and potential energy, then collapse and scalable forces |
 | M4 adaptation, M5 and applications | [Staged galaxy plan](GALAXY_MERGER_PLAN.md) and selected benchmark evidence | Conservative remeshing, full validation and scaling, galaxy equilibrium, ISM, star formation and merger. M6 disc and cosmological work have their own gates. |
+
+### Self-gravity and individual timesteps
+
+These results come from separate experiments. The current 3D C03
+campaign uses global time without gravity. The two M4 items stay open
+until the combined methods have their own validation results.
+
+![Moving cloud with gravity on and off, and magnetic error under actual clock halving](images/m4_pilots_20261212/gravity-timesteps.png)
+
+**Self-gravity, #15.** The collisionless direct solver passed
+[63 static comparisons in nine small catalogs](galaxy/STATIC_GRAVITY_COMPARISON_RESULTS.md).
+The [magnetized fixed periodic gas test](../benchmarks/gravity/gas-blob/MAGNETIC.md)
+passed 22 checks and two impulse regressions. On the 8³ gas grid, core
+mass rose 6.4% versus the control over 16 synchronized steps. The
+energy-minus-work residual reached 6.37e−15. This measures the gravity
+source update and leaves the gas plus gravitational potential energy
+budget to be verified.
+
+Two unmerged experiments test unmagnetized gas on moving meshes.
+The left panel follows the same ten core owners on a 100-cell product
+mesh, with 25 snapshots per run. Density increased 24.56% from the
+initial value over one initial free-fall time. Both runs together passed
+32 checks. The separate unstructured Evrard pilot passed 21 checks up
+to time 0.2. The projected runtime exceeded its launch criterion for
+time 3, so the bounce and outward shock are still unmeasured.
+
+**Individual timesteps, #14.** [Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100)
+implements power-of-two time bins with deferred conservative updates
+for passive neighbours. It includes tests for a restart with pending
+face fluxes and for rollback on a rejected exchange. The right panel
+uses the actual clock-halving runs on Newton. All eight wave families
+passed at time 1/8 with no retries across 32 jobs. The earlier experiment
+that changed the timestep ceiling still passes only three of eight
+families. The ceiling can change which cells occupy each bin.
+
+The [older 64³ vortex comparison](https://github.com/arm2arm/openmhd-rs-/blob/aaf0eafd9b8858b0ded8b13259aaf112583e0744/benchmarks/m4/mhd_local_steps/SCALE_RESULTS.md)
+saw mixed bins in only 18 of 4,634 fixed intervals and 15 of 4,724
+rigid-rest intervals. Both versions agreed with each other and missed
+the independent CT128 accuracy limits. The draft still evaluates full
+stages. Measure useful face solves, projection cost and retries under
+sustained mixed clocks before making a speed claim.
+
+**Next integration checks.** After a single C03 release passes,
+repeat equal-clock and mixed-clock runs on that release with restart
+and rollback. Carry the time bins and pending fluxes across MPI
+ownership changes. For self-gravity, compare coupled gas and particle
+forces against the direct reference, check equal and opposite impulses
+and track gas, particle and potential energy together. Vary force
+resolution and time independently before a magnetized collapse run.
+
+Sources for the pilot plots in the local Git history
+
+- `cef1e942:benchmarks/gravity/gas-blob-moving-100/evidence/20261211-one-tff/verdict.json` supplies the two core density series and the initial free-fall time.
+- `aaf0eafd:benchmarks/m4/mhd_local_steps/evidence/issue-104-newton.json` supplies the magnetic errors at each of the three prescribed widths.
+- `b889ecf5:benchmarks/gravity/gas-blob-evrard/SIX_HOUR_RESULT.md` records the separate unstructured pilot and launch decision.
+
+### Earlier decisions
 
 **11 December 2026 review.** Resolve the 3D shock and transport
 errors. M1, M2a and M2b have scoped acceptance. On 9 December the owner

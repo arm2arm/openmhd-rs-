@@ -1943,3 +1943,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **12:34:14 · Codex (user, in this session, approximate UTC)**
 
 > can u show any plots of progress?
+
+**14:20:35 · Codex (user, in this session, approximate UTC)**
+
+> how is progress in Self-gravity and Individual timesteps
