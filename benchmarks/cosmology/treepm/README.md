@@ -138,3 +138,30 @@ relative difference below 10⁻¹⁰ in short energy and residuals below
 every particle. Record job times, per-rank work and the time spent
 in reductions. The comparator tests parallel implementation error.
 Absolute force accuracy is a separate issue.
+
+### Newton results
+
+| Particles | PM | Pairs in range | Accepted groups | Total force L2 difference | Serial s | 96 ranks s |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| [16³](../../../tests/reference/c1_treepm/65e260a4fe/16.json) | 32³ | 2,575,992 | 660 | 5.88 × 10⁻¹⁶ | 2.54 | 5.94 |
+| [64³](../../../tests/reference/c1_treepm/65e260a4fe/64.json) | 128³ | 297,015,468 | 253,352 | 2.18 × 10⁻¹⁶ | 51.10 | 41.21 |
+
+Both tests passed. The larger one evaluated 268,225,932 exact pairs.
+The short acceleration, short potential and short energy changed by
+3.76 × 10⁻¹⁵, 2.00 × 10⁻¹⁵ and 4.51 × 10⁻¹² respectively.
+In the 64³ case the longest tree calculation fell from 48.36 s to
+1.25 s. Maximum exact-plus-group interactions divided by mean was
+2.09. The overall speedup was only 1.24× with launch and I/O included.
+Both counts and full numerical fields were independently rechecked
+after download. The receipts retain the SHA-256 digests.
+
+For the original two-node comparison use a fresh shared directory
+with the [Newton environment and affinity helper](../planar-gas/slurm/README.md),
+the three `slurm/tree-*` scripts, source `65e260a4fe` under `tree-source/`,
+the full commit in `tree-revision` and the locked offline Cargo registry.
+Submit `sbatch tree-build.sh` then `sbatch tree-force.sh 16`.
+Save the passed `tree-JOBID/result.json` as `tree-pilot.json`
+before submitting `sbatch tree-force.sh 64`. To replay the independent
+audit, copy the two outputs `1/field.bin` and `96/field.bin` as
+`1.bin` and `96.bin` alongside `result.json`. Run
+`python3 slurm/audit.py DIRECTORY` from this benchmark directory.
