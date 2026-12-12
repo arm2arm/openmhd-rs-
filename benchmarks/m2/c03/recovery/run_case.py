@@ -59,15 +59,21 @@ def run():
         path = Path(f"{label}.txt")
         args = ["--projected-initial-v1", *args]
         start = time.monotonic()
-        with path.open("wb") as stream:
-            result = subprocess.run([exe, *args], stdout=stream, stderr=subprocess.PIPE, env=env)
+        if "segment_steps" in case and label == "trace":
+            import segments
+            case["segments"], code, stderr = segments.run(exe, env, case, path)
+            args = None
+        else:
+            with path.open("wb") as stream:
+                result = subprocess.run([exe, *args], stdout=stream, stderr=subprocess.PIPE, env=env)
+            code, stderr = result.returncode, result.stderr.decode()
         elapsed = time.monotonic() - start
         case["commands"].append(dict(
-            args=args, code=result.returncode, stdout=compress(path), stderr=result.stderr.decode(),
+            args=args, code=code, stdout=compress(path), stderr=stderr,
             seconds=elapsed, rss_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
         ))
         Path("run.json").write_text(json.dumps(case, indent=2) + "\n")
-        if result.returncode:
+        if code:
             if label == "initial":
                 Path("trace.gz").write_bytes(gzip.compress(b"", mtime=0))
             break

@@ -165,3 +165,23 @@ the cumulative cell integrals at their edges. The pressure and smoothness
 sensors, geometric assumptions, clocks, targets and criteria stay fixed.
 Check for distinct cells and polynomial exactness, repeat both coarse
 tube pairs and the sphere controls, and keep each method's evidence separate.
+
+## Resource checks and segmented evolution
+
+The [eight-cell-per-axis restart controls](../../../tests/reference/m2_c03_recovery/bfb699b518/restarts.json)
+compare the entire uninterrupted native output with two successive two-step
+segments on both shock problems in each chart. All four traces and final
+checkpoint hashes match. The [four-step 64³ probes](../../../tests/reference/m2_c03_recovery/bfb699b518/probes.json)
+include initialization and checkpoint I/O. Wall times ranged from 34.7 to
+168.4 seconds under changing load. Peak driver RSS was below 10 GiB. They
+are insufficient to claim an end-to-end time or the 64³ pressure result.
+
+For long runs set `segment_steps` in the input case. The [segment runner](recovery/segments.py)
+writes a checkpoint per block in the same REANA workflow. It compares
+the binary checkpoint digest to the solver receipt and checks the parent,
+clock, accepted step and predictor/corrector budgets before continuing.
+It joins native streams without inserting or deleting rows. The offline
+review repeats the clock and budget checks over the joined output, checks
+each block's byte count and hash, then passes the snapshot to the original
+accuracy and divergence readers. Cost probes and short chains are reviewed
+separately with `recovery/probes.py` and `recovery/restart_review.py`.

@@ -170,6 +170,9 @@ def review(folder, work, build, prereq=None):
     expected = [["--projected-initial-v1", *target_args, "initial", *common],
                 ["--projected-initial-v1", run["flag"], *target_args, "evolve", *common,
                  str(case["end"]), str(case["cap_count"])]]
+    if "segment_steps" in run:
+        expected[1] = None
+        report["segments"] = run.get("segments", [])
     for i, command in enumerate(run["commands"]):
         name, local = (("initial", "initial"), ("trace", "stitched"))[i]
         require(command["args"] == expected[i] and command["stdout"] ==
@@ -182,6 +185,9 @@ def review(folder, work, build, prereq=None):
                         if row.startswith(b"STAGE ") and row.split()[2] == b"corrector"), default=0)
             return report
     require(len(run["commands"]) == 2, "completed initialization and evolution")
+    if "segment_steps" in run:
+        from segments import verify_list
+        verify_list(run, report["segments"], work / "stitched.txt")
     targets = None
     if fixture in ADVECTION:
         path = work / "targets.txt"
