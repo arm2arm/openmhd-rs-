@@ -979,3 +979,12 @@ accuracy measurements. The segmented runs took 29,985 s on this REANA
 worker and 16,166 s on Newton. The timing order was reversed on the
 Centered pair. These runs differ in host and thread count, so they
 do not establish a general scaling factor.
+
+### Centered 28-case review
+
+The [fixed vortex](../../../tests/reference/m2_c03_recovery/cb0f4e90f5/vortex-n64-fixed.json.gz)
+passed its independent REANA review with a spectrum error of 0.00142332
+and limited-face normalized RMS of 0.02568. The [full matrix](../../../tests/reference/m2_c03_recovery/cb0f4e90f5/outcome.json)
+agreed with all four independent endpoint reviews and the 24 staging
+cases, including all four ladders and eight boost pairs. The single
+rigid-vortex x-momentum miss keeps this release at five of six.

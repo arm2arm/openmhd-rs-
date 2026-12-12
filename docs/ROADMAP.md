@@ -7,25 +7,26 @@ See the [paper-to-code review and implementation order](SOLVER_REVIEW.md).
 
 [Validation plots of the 64³ blast and vortex](../benchmarks/m2/c03/RECOVERY.md#rigid-blast-and-vortex-midplanes) · [Measured turnaround and solver performance](C03_PERFORMANCE.md)
 
-**Active work is M2 / C03. Five of the six previously failed cases now
-pass on the same opt-in guide-field release (`f9395b2ddf`).** The rigid-rest
-64³ vortex finished with positive pressure but missed four accuracy limits. The original 9 December decision stands.
-This count covers six specific cases on regular periodic grids. It is not
-a percentage of the project or a qualification for deforming meshes.
+**M2 / C03 remains open.** The [Centered review](../tests/reference/m2_c03_recovery/cb0f4e90f5/outcome.json)
+reconciled all 28 cases on one release. Five of the six earlier failures
+now pass. The 64³ rigid vortex misses one x-momentum limit by 3.21%.
+The table covers this release on regular periodic grids only. The original
+9 December decision stands.
 
 ![C03 progress on each build, completed rigid vortex margins and smaller diagnostics](images/c03_recovery_20261212/progress.png)
 
-| C03 case | Current result | Evidence |
+| C03 case | Centered release | Evidence |
 | --- | --- | --- |
-| Sphere, fixed | Pass, order lower bound 2.87590 ≥ 1.8 | [Guide staging](../tests/reference/m2_c03_recovery/f9395b2ddf/diagnostics.json.gz) |
-| Sphere, rigid rest | Pass, 2.94321 ≥ 1.8 | [Both ladders](../benchmarks/m2/c03/RECOVERY.md#selected-staging-results) |
-| Blast, fixed | Pass, all 12 fields, inversion, spectrum and divergence | [Endpoint](../tests/reference/m2_c03_recovery/f9395b2ddf/blast-n64-fixed.json.gz) |
-| Blast, rigid rest | Pass, all 12 fields, inversion, spectrum and divergence | [Endpoint](../tests/reference/m2_c03_recovery/f9395b2ddf/blast-n64-rigid.json.gz) |
-| Vortex, fixed | Pass, 12 fields, spectrum 0.001423 ≤ 0.003334, divergence RMS 0.02568 | [Endpoint](../tests/reference/m2_c03_recovery/f9395b2ddf/vortex-n64-fixed.json.gz) |
-| Vortex, rigid rest | Fail at time 1. Errors exceed the limits by 7.43% in x momentum, 1.47% in total energy, 1.59% in B x and 2.99% in the magnetic spectrum. | [Guide endpoint](../tests/reference/m2_c03_recovery/f9395b2ddf/vortex-n64-rigid.json.gz) |
+| Sphere, fixed | Pass, order lower bound 2.87590 ≥ 1.8 | [Centered staging](../tests/reference/m2_c03_recovery/cb0f4e90f5/diagnostics.json.gz) |
+| Sphere, rigid rest | Pass, 2.94321 ≥ 1.8 | [Both ladders](../tests/reference/m2_c03_recovery/cb0f4e90f5/diagnostics.json.gz) |
+| Blast, fixed | Pass, all 12 fields, inversion, spectrum and divergence | [Endpoint](../tests/reference/m2_c03_recovery/cb0f4e90f5/blast-n64-fixed.json.gz) |
+| Blast, rigid rest | Pass, all 12 fields, inversion, spectrum and divergence | [Endpoint](../tests/reference/m2_c03_recovery/cb0f4e90f5/blast-n64-rigid.json.gz) |
+| Vortex, fixed | Pass, 12 fields, spectrum 0.001423 ≤ 0.003334, divergence RMS 0.02568 | [Endpoint](../tests/reference/m2_c03_recovery/cb0f4e90f5/vortex-n64-fixed.json.gz) |
+| Vortex, rigid rest | Fail at time 1. Only x momentum missed, 0.0154492 versus 0.0149689. | [Endpoint](../tests/reference/m2_c03_recovery/cb0f4e90f5/vortex-n64-rigid.json.gz) |
 
 The [Guide review](../tests/reference/m2_c03_recovery/f9395b2ddf/outcome.json)
-reconciles all 28 cases with the independent endpoint checks.
+also passed five cases. Its rigid vortex missed four limits, by 7.43%
+in x momentum, 1.47% in total energy, 1.59% in B x and 2.99% in the spectrum.
 The [resolved profile](../tests/reference/m2_c03_recovery/ae975aa17c/outcome.json)
 completed the matrix with three of six cases recovered. Both the
 [slip](../tests/reference/m2_c03_recovery/fbe4515eb7/diagnostics.json.gz)
@@ -37,7 +38,7 @@ x-momentum error exceeded the limit by 3.21%. The
 [Slip rigid vortex](../tests/reference/m2_c03_recovery/fbe4515eb7/vortex-n64-rigid.json.gz)
 missed x momentum by 5.16% and the magnetic spectrum by 0.50%.
 Both profiles reproduced all 13 checkpoints across Newton and REANA.
-Their fixed vortices are pending. [Drift](../benchmarks/m2/c03/RECOVERY.md#drift-selection-on-12-december)
+The Slip fixed vortex is pending. [Drift](../benchmarks/m2/c03/RECOVERY.md#drift-selection-on-12-december)
 passed its short controls, repeated 32³ comparison and
 [all 24 staging cases](../tests/reference/m2_c03_recovery/bdeda42e1f/diagnostics.json.gz).
 [All four timing prefixes](../tests/reference/m2_c03_recovery/bdeda42e1f/timing.json)
