@@ -149,8 +149,14 @@ def draw(path):
         chart.grid(axis="y", color=grid, lw=.8)
         chart.set_axisbelow(True)
         chart.tick_params(length=0, pad=5)
-    fig.text(.055, .046, "Pending means no endpoint verdict in the archive. The 32³ diagnostics cannot pass a 64³ test.",
-             color=muted, fontsize=10)
+    outcome = ARCHIVE / BUILDS["Drift"] / "outcome.json"
+    if outcome.exists() and read(outcome)["passed"] and all(rows["Drift"]):
+        margin = -endpoint_margins("Drift")[0]
+        note = (f"Drift passed all {read(outcome)['matrix_rows']} cases on regular fixed and rigid-rest grids. "
+                f"Rigid vortex x momentum was {margin:.2f}% below its limit.")
+    else:
+        note = "Pending means no endpoint verdict in the archive. The 32³ diagnostics cannot pass a 64³ test."
+    fig.text(.055, .046, note, color=muted, fontsize=10)
     fig.savefig(path, dpi=160)
     plt.close(fig)
 

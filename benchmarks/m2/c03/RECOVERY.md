@@ -4,6 +4,8 @@ These runs test new methods against the [registered physical limits](freeze_v1.j
 Keep the original [failed verdicts](RESULTS.md). No change to benchmark initial
 conditions, cap, target, ladder, boost, units or equation of state is permitted.
 
+[Final Drift matrix and limits](#drift-28-case-review)
+
 ## Short controls
 
 Use the [verified full HLLD executable](HLLD_CONTROL.md) from 90a45ad6 with
@@ -1013,3 +1015,33 @@ The spectrum error was 0.00142332 and the limited-face normalized RMS
 was 0.02568. The [combined reduction](../../../tests/reference/m2_c03_recovery/fbe4515eb7/outcome.json)
 matched the individual reviews, all four refinement ladders and all
 eight boost pairs. The two rigid-vortex misses leave Slip at five of six.
+
+### Drift 28-case review
+
+The [aggregate reduction](../../../tests/reference/m2_c03_recovery/bdeda42e1f/outcome.json)
+passed all six recovery gates on `bdeda42e1f` using one executable and
+the thresholds frozen in [selection five](recovery/selection-drift.json).
+The 24 staging rows matched the preliminary review. Both sphere orders,
+both tube orders and all eight boost comparisons passed. Both blasts
+also passed the inversion checks. Each of the four independent endpoint
+reviews passed its 12 field comparisons, spectrum and physical checks.
+
+| REANA 64³ case | Stages | Minimum pressure | Maximum normalized budget error | Spectrum error / limit | Cell LS RMS | Face mean RMS | Limited face RMS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Blast fixed](../../../tests/reference/m2_c03_recovery/bdeda42e1f/blast-n64-fixed.json.gz) | 2,050 | 0.757884 | 1.1e-13 | 0.00867076 / 0.0246937 | 3.70826e-05 | 3.70826e-05 | 3.9025e-05 |
+| [Blast rigid](../../../tests/reference/m2_c03_recovery/bdeda42e1f/blast-n64-rigid.json.gz) | 2,050 | 0.752228 | 5.26e-14 | 0.00740258 / 0.0246937 | 3.71813e-05 | 3.71813e-05 | 3.84804e-05 |
+| [Vortex fixed](../../../tests/reference/m2_c03_recovery/bdeda42e1f/vortex-n64-fixed.json.gz) | 12,290 | 0.00447694 | 8.19e-14 | 0.00142332 / 0.00333395 | 0.0219246 | 0.0219246 | 0.0256836 |
+| [Vortex rigid](../../../tests/reference/m2_c03_recovery/bdeda42e1f/vortex-n64-rigid.json.gz) | 12,290 | 0.00453327 | 6.08e-14 | 0.00305937 / 0.00333395 | 0.0258022 | 0.0258022 | 0.0270363 |
+
+The last three columns use the independently evaluated dimensionless
+magnetic divergence RMS for the cell least-squares, face-mean and
+limited-face operators. The rigid vortex reached t = 1 with x-momentum
+error 0.01468371 against 0.01496891. Its
+[thread comparison](../../../tests/reference/m2_c03_recovery/bdeda42e1f/thread-parity.json)
+matched both scientific payloads, stage diagnostics, accuracy and all
+13 checkpoint digests. The measured elapsed times were
+30,829 seconds on REANA at eight threads and
+15,831 seconds on Newton at 32 threads. Machine and thread count changed
+together. The original 9 December failures remain in the record. These
+results cover only regular periodic fixed and rigid-rest charts using
+global timesteps, the projected initialization and the Drift face method.

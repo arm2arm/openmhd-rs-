@@ -17,8 +17,9 @@ at `f9395b2ddf` passed the 24 staging rows, both 64³ blasts and the fixed
 reached the endpoint and failed the same three field limits and
 spectrum as Resolved. The slip release `fbe4515eb7` and centered
 release `cb0f4e90f5` each passed all 24 staging cases and both blasts.
-Drift `bdeda42e1f` passed the 32³ comparisons and the registered
-24-case staging review. The optimized build and thresholds are pinned
+Drift `bdeda42e1f` passed [all 28 registered cases](../tests/reference/m2_c03_recovery/bdeda42e1f/outcome.json)
+on REANA, including the six earlier misses. All 13 rigid-vortex checkpoints
+matched Newton. The optimized build and thresholds are pinned
 in [selection five](../benchmarks/m2/c03/recovery/selection-drift.json).
 Follow the
 [current six-case table and implementation sequence](ROADMAP.md#current-progress-12-december-2026). The earlier mass-frame

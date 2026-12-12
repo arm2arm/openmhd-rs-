@@ -12,8 +12,10 @@ in one process. [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling]
 
 **Current scientific status.** The periodic fixed/rigid 2.5D reference and
 selected 3D geometry, operator and wave tests passed within their registered
-scope. Five of the six failed December 9 checks now pass on one opt-in
-release. The rigid-rest vortex still needs full accuracy validation.
+scope. The [Drift recovery](tests/reference/m2_c03_recovery/bdeda42e1f/outcome.json)
+passed all six previously failed checks in a single 28-case REANA
+campaign on regular fixed and rigid-rest grids. This remains an
+opt-in method. Deforming 3D validation is open.
 [Development status and implementation order](docs/DEVELOPMENT_STATUS.md) ·
 [Current roadmap and case evidence](docs/ROADMAP.md#current-progress-12-december-2026) ·
 [Paper-to-code review and next steps](docs/SOLVER_REVIEW.md) ·

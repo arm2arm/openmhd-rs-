@@ -8,22 +8,30 @@ the [paper-to-code review](SOLVER_REVIEW.md).
 
 [Validation plots of the 64³ blast and vortex](../benchmarks/m2/c03/RECOVERY.md#rigid-blast-and-vortex-midplanes) · [Measured turnaround and solver performance](C03_PERFORMANCE.md)
 
-**M2 / C03 remains open.** The [Centered review](../tests/reference/m2_c03_recovery/cb0f4e90f5/outcome.json)
-reconciled all 28 cases on one release. Five of the six earlier failures
-now pass. The 64³ rigid vortex misses one x-momentum limit by 3.21%.
-The table covers this release on regular periodic grids only. The original
-9 December decision stands.
+**All six C03 recovery checks passed together on REANA.** The
+[Drift review](../tests/reference/m2_c03_recovery/bdeda42e1f/outcome.json)
+reconciled all 28 cases on one release, including four refinement
+ladders and eight boost pairs. The opt-in
+`--projected-initial-v1 --cartesian-drift-hlld-v1` method applies to
+regular periodic grids with fixed or rigid-rest coordinates. The original
+9 December decision and solver defaults stand. Full M2 still requires
+irregular and deforming geometry.
 
 ![C03 progress on each build, completed rigid vortex margins and smaller diagnostics](images/c03_recovery_20261212/progress.png)
 
-| C03 case | Centered release | Evidence |
+| C03 case | Drift release | Evidence |
 | --- | --- | --- |
-| Sphere, fixed | Pass, order lower bound 2.87590 ≥ 1.8 | [Centered staging](../tests/reference/m2_c03_recovery/cb0f4e90f5/diagnostics.json.gz) |
-| Sphere, rigid rest | Pass, 2.94321 ≥ 1.8 | [Both ladders](../tests/reference/m2_c03_recovery/cb0f4e90f5/diagnostics.json.gz) |
-| Blast, fixed | Pass, all 12 fields, inversion, spectrum and divergence | [Endpoint](../tests/reference/m2_c03_recovery/cb0f4e90f5/blast-n64-fixed.json.gz) |
-| Blast, rigid rest | Pass, all 12 fields, inversion, spectrum and divergence | [Endpoint](../tests/reference/m2_c03_recovery/cb0f4e90f5/blast-n64-rigid.json.gz) |
-| Vortex, fixed | Pass, 12 fields, spectrum 0.001423 ≤ 0.003334, divergence RMS 0.02568 | [Endpoint](../tests/reference/m2_c03_recovery/cb0f4e90f5/vortex-n64-fixed.json.gz) |
-| Vortex, rigid rest | Fail at time 1. Only x momentum missed, 0.0154492 versus 0.0149689. | [Endpoint](../tests/reference/m2_c03_recovery/cb0f4e90f5/vortex-n64-rigid.json.gz) |
+| Sphere, fixed | Pass, order lower bound 2.87590 ≥ 1.8 | [Drift staging](../tests/reference/m2_c03_recovery/bdeda42e1f/diagnostics.json.gz) |
+| Sphere, rigid rest | Pass, 2.94321 ≥ 1.8 | [Both ladders](../tests/reference/m2_c03_recovery/bdeda42e1f/diagnostics.json.gz) |
+| Blast, fixed | Pass, all 12 fields, inversion, spectrum and divergence | [Endpoint](../tests/reference/m2_c03_recovery/bdeda42e1f/blast-n64-fixed.json.gz) |
+| Blast, rigid rest | Pass, all 12 fields, inversion, spectrum and divergence | [Endpoint](../tests/reference/m2_c03_recovery/bdeda42e1f/blast-n64-rigid.json.gz) |
+| Vortex, fixed | Pass, 12 fields, spectrum 0.001423 ≤ 0.003334, divergence RMS 0.02568 | [Endpoint](../tests/reference/m2_c03_recovery/bdeda42e1f/vortex-n64-fixed.json.gz) |
+| Vortex, rigid rest | Pass, 12 fields, spectrum 0.003059 ≤ 0.003334, divergence RMS 0.02704 | [Endpoint](../tests/reference/m2_c03_recovery/bdeda42e1f/vortex-n64-rigid.json.gz) |
+
+The divergence entries use the limited-face normalized RMS. The
+[Drift endpoint review](../benchmarks/m2/c03/RECOVERY.md#drift-28-case-review)
+also reports cell least squares and face means. The tightest rigid
+vortex comparison, x momentum, passed by 1.91%.
 
 The [Guide review](../tests/reference/m2_c03_recovery/f9395b2ddf/outcome.json)
 also passed five cases. Its rigid vortex missed four limits, by 7.43%
@@ -45,13 +53,9 @@ therefore recovered five of the six cases. [Drift](../benchmarks/m2/c03/RECOVERY
 passed its short controls, repeated 32³ comparison and
 [all 24 staging cases](../tests/reference/m2_c03_recovery/bdeda42e1f/diagnostics.json.gz).
 [All four timing prefixes](../tests/reference/m2_c03_recovery/bdeda42e1f/timing.json)
-matched the original probes. Four checkpointed 64³ REANA runs started
-on 12 December at 13:44 UTC. The [fixed](../tests/reference/m2_c03_recovery/bdeda42e1f/blast-n64-fixed.json.gz)
-and [rigid](../tests/reference/m2_c03_recovery/bdeda42e1f/blast-n64-rigid.json.gz)
-blasts passed independent endpoint review. Both registered Drift vortices are pending. A
-[separate Newton rigid-vortex diagnostic](../tests/reference/m2_c03_recovery/bdeda42e1f/newton-rigid64.json.gz)
-passed all checks with the same executable at 32 threads. The x-momentum
-error was 1.91% below the limit.
+matched the original probes. The eight-thread REANA rigid vortex
+[reproduced every checkpoint](../tests/reference/m2_c03_recovery/bdeda42e1f/thread-parity.json)
+of the [32-thread Newton run](../tests/reference/m2_c03_recovery/bdeda42e1f/newton-rigid64.json.gz).
 [Newton comparisons](../benchmarks/m2/c03/RECOVERY.md#separating-clock-error-from-face-dissipation)
 measure the effect of spatial reconstruction and halving the timestep.
 Each profile must independently pass the 28-row matrix, including all
@@ -63,8 +67,8 @@ successful cases from different releases to close C03.
 | Area | Verified or implemented | Work still needed |
 | --- | --- | --- |
 | M0, M1, M2a, M2b | Equation map and scoped 2.5D, static geometry and operator qualifications | Preserve their registered assumptions and historical failures |
-| M2c and C03 | Regular fixed and rigid wave qualification and the five cases above | Close the rigid vortex, then separately qualify jitter, deformation, topology changes, boost windows and missing stage records |
-| Individual timesteps, M4 / #14 | [Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100) has fixed-geometry dyadic clocks and deferred face exchanges | After C03, integrate the validated profile, test sustained mixed clocks, convergence, rollback and mid-interval restart |
+| M2c and C03 | Regular fixed and rigid wave qualification and all six Drift cases above | Qualify jitter, deformation, topology changes, boost windows and missing stage records |
+| Individual timesteps, M4 / #14 | [Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100) has fixed-geometry dyadic clocks and deferred face exchanges | Integrate the recovered profile, test sustained mixed clocks, convergence, rollback and mid-interval restart |
 | MPI + Rayon, M3 / #10 and #12 | [Weighted Peano–Hilbert ownership](M3_CURVE_COMPARISON.md), time-bin cost estimates, operator checks and [two-node planar collapse on 96 cores](../benchmarks/cosmology/planar-gas/slurm/README.md) | Distribute one complete coupled 3D step, then asynchronous updates, migration, cross-layout restart and two-node scaling |
 | Gravity, M4 / #15 | Direct pairs and [magnetized fixed gas kick](../benchmarks/gravity/gas-blob/MAGNETIC.md) | Couple gas and particles, verify reciprocal forces, work and potential energy, then collapse and scalable forces |
 | M4 adaptation, M5 and applications | [Staged galaxy plan](GALAXY_MERGER_PLAN.md) and selected benchmark evidence | Conservative remeshing, full validation and scaling, galaxy equilibrium, ISM, star formation and merger. M6 disc and cosmological work have their own gates. |
@@ -150,8 +154,7 @@ the independent CT128 accuracy limits. The draft still evaluates full
 stages. Measure useful face solves, projection cost and retries under
 sustained mixed clocks before making a speed claim.
 
-**Next integration checks.** After a single C03 release passes,
-repeat equal-clock and mixed-clock runs on that release with restart
+**Next integration checks.** Use the Drift release to repeat equal-clock and mixed-clock runs on that release with restart
 and rollback. Carry the time bins and pending fluxes across MPI
 ownership changes. For self-gravity, compare coupled gas and particle
 forces against the direct reference, check equal and opposite impulses
@@ -363,6 +366,10 @@ with its results. [Scoped acceptance](../tests/reference/m2b_static_operators/ac
 On 8 December 2026 the owner scoped C03 to the scoped C02 (regular fixed or rigid meshes, `compact-cell-averages-projected-initial-v1`) and froze its limits and costed run plan. The campaign ran on 8–9 December with no threshold or run changed, and **failed**: the sphere advection order, the blast and vortex $64^3$ accuracy and spectrum, and the rigid rest vortex positivity miss their frozen limits. The fixed $64^3$ vortex reached $t=1$ with every physical check passing. An owner-approved replay traced the vortex failure to numerical internal-energy loss in a kinetic-dominated cell, not a rigid-motion defect. [C03 results](../benchmarks/m2/c03/RESULTS.md) · [Frozen C03 gate](../benchmarks/m2/c03/FREEZE.md)
 **Verdict: not passed.** On 9 December 2026 the owner closed M2 without accepting this gate. [Close record](../tests/reference/m2_close/not-passed-20261209/m2-close.json)
 
+The 12 December [Drift recovery](../tests/reference/m2_c03_recovery/bdeda42e1f/outcome.json)
+passed the six checks on regular fixed and rigid-rest grids. The original
+method retains its failure record.
+
 ## M3 — Hybrid MPI + Rayon (3–6 weeks)
 
 **November 28, 2026. The global-timestep MPI + Rayon reference passed its one-node layout comparisons.**
@@ -472,7 +479,7 @@ Paper I describes paper II as hydrodynamical, so the first M6b target needs no m
 
 Dependencies and blockers:
 
-- Accepted 3D moving-mesh MHD. On 9 December 2026 M2 was closed as executed but not passed. The opt-in dual-energy closure restored positive vortex pressure, with a measured energy adjustment. A C03 rerun under a new freeze is carried forward. The deforming C02 families are open, and a shearing box deforms its mesh.
+- Accepted 3D moving-mesh MHD. On 9 December 2026 M2 was closed as executed but not passed. The opt-in dual-energy closure restored positive vortex pressure, with a measured energy adjustment. The 12 December Drift recovery passed in the regular fixed/rigid scope. The deforming C02 families are open, and a shearing box deforms its mesh.
 - M6a, for the shear-periodic boundary, self-gravity coupling and cooling.
 - The open inter-node item in M3. Riols et al. (2017) found results independent of box size only for horizontal sizes above about 40 scale heights.
 - Paper I's analytic model also has turbulent dust diffusion and a stopping time that varies with gas density. Paper II will settle which of these the simulations need.

@@ -52,16 +52,16 @@ least-squares, face-mean and limited-face divergence measurements.
 
 ## Six previously failed C03 checks
 
-Five of six pass together on each of the completed Centered, Guide and
-[Slip releases](../tests/reference/m2_c03_recovery/fbe4515eb7/outcome.json).
-All three missed at least one rigid-vortex limit.
-The Drift build `bdeda42e1f` passed the 24 staging cases and both
-64³ blasts. Both 64³ REANA vortex endpoints are pending. Its independent
-[Newton rigid run](../tests/reference/m2_c03_recovery/bdeda42e1f/newton-rigid64.json.gz)
-passed all 12 field checks and the spectrum. Its tightest margin was 1.91%
-on x momentum. The [full matrix](../benchmarks/m2/c03/RECOVERY.md)
-requires one release, all 28 cases, four refinement ladders, eight
-boost pairs and independently checked endpoints.
+The [Drift release](../tests/reference/m2_c03_recovery/bdeda42e1f/outcome.json)
+`bdeda42e1f` recovered **six of six** on REANA. The full 28-case review
+includes two sphere and two tube refinement ladders, eight boost pairs,
+and independent endpoint measurements for each 64³ blast and vortex.
+The rigid vortex matched [all 13 Newton checkpoints](../tests/reference/m2_c03_recovery/bdeda42e1f/thread-parity.json).
+Its x-momentum error of 0.01468371 was 1.91% below the limit of 0.01496891.
+The earlier Guide, Slip and Centered builds recovered five of six each.
+The [full history](../benchmarks/m2/c03/RECOVERY.md) preserves those
+misses. Keep the opt-in profile separate from default behaviour and
+from the pending deforming-mesh tests.
 
 ![Six benchmark verdicts by release, with accuracy margins](images/c03_recovery_20261212/progress.png)
 
@@ -123,8 +123,8 @@ time integration and the 64³ single-epoch comparison are separate.
 
 ## Implementation order and decisions
 
-1. **Close the C03 comparison on one release** ([#9](https://github.com/arm2arm/openmhd-rs-/issues/9),
-   [#105](https://github.com/arm2arm/openmhd-rs-/issues/105)). Check the
+1. **Completed the C03 recovery on one release** ([#9](https://github.com/arm2arm/openmhd-rs-/issues/9),
+   [#105](https://github.com/arm2arm/openmhd-rs-/issues/105)). Checked the
    12 fields, spectra, divergence, positivity, budgets, symmetry,
    stage history and checkpoint continuity. Preserve the 9 December failures
    and keep the opt-in profile distinct from the original method.
