@@ -122,6 +122,32 @@ def read_physics(folder, case, targets, physical=None):
     return physical.result(step)
 
 
+def field_divergence(cells, field, time, shift, n):
+    """Report where the registered limited-face diagnostic is large, with no new gate."""
+    from compact_field import profile, center, AMPLITUDE
+    from stitch_segments import DIVERGENCE_FLOOR
+    radius, _, axes = profile(field)
+    origin = np.array(center(time), dtype=np.float64) - shift
+    position = np.array([v["position"] for v in cells.values()])
+    displacement = position - origin
+    nearest = np.maximum(0., np.abs(displacement - np.rint(displacement)) - 0.5 / n)
+    exterior = np.sum(nearest[:, axes]**2, axis=1) > float(radius)**2
+    volume = np.array([v["volume"] for v in cells.values()])
+    strength = np.linalg.norm([v["magnetic"] for v in cells.values()], axis=1)
+    div = np.array([v["divergence"][2] for v in cells.values()])
+    scale = np.cbrt(3. * volume / (4. * np.pi))
+    normalized = scale * div / (strength + DIVERGENCE_FLOOR * float(AMPLITUDE))
+    result = {}
+    for key, mask in (("all", np.ones(len(volume), dtype=bool)), ("intersects_support", ~exterior),
+                      ("outside_support", exterior)):
+        weight = volume[mask]
+        result[key] = dict(cells=int(mask.sum()), volume=float(weight.sum()),
+                           magnetic_energy=float(0.5 * (weight @ strength[mask]**2)),
+                           div_b_squared_integral=float(weight @ div[mask]**2),
+                           normalized_squared_integral=float(weight @ normalized[mask]**2))
+    return result
+
+
 def field_error(folder, case):
     n, motion = case["n"], case["motion"]
     cells, time = final_cells(folder, n)
@@ -135,7 +161,8 @@ def field_error(folder, case):
                 and abs(cell["volume"] * n**3 - 1.) <= LOCAL_LIMIT, "Cartesian endpoint in its own chart")
         magnetic[i], volumes[i] = cell["magnetic"], cell["volume"]
     lo, hi, info = intervals(field, n, time, MOTIONS[motion][0])
-    return dict(error=magnetic_error(magnetic, lo, hi, volumes), evaluator=info)
+    return dict(error=magnetic_error(magnetic, lo, hi, volumes), evaluator=info,
+                face_limited=field_divergence(cells, field, time, MOTIONS[motion][0], n))
 
 
 def review(folder, work, build, prereq=None):
@@ -200,6 +227,10 @@ def review(folder, work, build, prereq=None):
     report.update(physical=physical, passed=physical["passed"])
     if fixture in ADVECTION and motion in ("fixed", "rigid-rest"):
         report["transport"] = field_error(work, case)
+        integral = report["transport"]["face_limited"]["all"]["normalized_squared_integral"]
+        rms = physical["endpoint"]["dimensionless_divergence_rms"]["face_limited"]
+        require(abs(integral - physical["endpoint"]["volume"] * rms**2) <= 1e-12,
+                "same limited-face statistic as the registered reader")
     if n == 32 and fixture in DIVERGENCE:
         report["margin_passed"] = physical["stages"]["minimum_cfl_to_dt"] >= MARGIN
         report["passed"] &= report["margin_passed"]

@@ -247,3 +247,37 @@ passed separately. The [24 prerequisites](../../../tests/reference/m2_c03_recove
 and [four additional restart pairs](../../../tests/reference/m2_c03_recovery/ae975aa17c/restarts.json)
 passed. The [timing probes](../../../tests/reference/m2_c03_recovery/ae975aa17c/probes.json)
 include four steps each. No probe counts toward the four accuracy cases.
+
+## Why the first two options were rejected
+
+| Experiment | Fixed sphere order lower bound | Rigid sphere order lower bound | Tube | Decision |
+| --- | ---: | ---: | --- | --- |
+| [Adaptive](../../../tests/reference/m2_c03_recovery/7feecce51d/diagnostics.json.gz) | 1.55157 | 1.57562 | Both ladders decreased | Failed both sphere orders and the wave identity prerequisite |
+| [Mass frame](../../../tests/reference/m2_c03_recovery/bfb699b518/diagnostics.json.gz) | 2.53051 | 2.63160 | Both coarse pairs increased | Failed tube transport |
+
+These reductions include the case UUIDs, commands, native hashes, stage
+budgets, enclosed transport errors, independently measured divergence and
+available boost pairs. In the first experiment, the slower vortex B1
+diagnostic could no longer finish within its time budget and was stopped
+after both sphere failures and the successful B1 run on the pinned build.
+Four tube workflows were stopped in the mass-frame series. The incomplete
+sets do not confer C03 acceptance.
+
+### Independent divergence check
+
+For compact field transport the native limited-face divergence is reported
+alongside the cell least-squares and face-mean estimates. Use the same
+volume-weighted RMS of `r div B / (|B| + 1e-12 B_scale)` as the original
+stage reader, with `r=(3V/(4π))^(1/3)`. The additional diagnostic splits
+integrals between cells intersecting the translated analytic support and
+those wholly outside it. Use the nearest periodic displacement from the
+field centre to the closed cell box, ignoring the axial direction for a
+tube. Keep all cells in the reported RMS. This calculation changes no gate.
+
+On the selected 32³ rigid sphere the limited-face RMS is 0.4954. The
+exterior accounts for 95.51% of the volume, 95.25% of the squared normalized
+integral, 0.77% of the unnormalized squared divergence integral and 0.00474%
+of the magnetic energy. Even cells intersecting the analytic support have
+normalized RMS 0.5092. Accurate transport alone does not establish a small
+independent divergence. The 0.1 threshold applies only to the 64³ blast
+and vortex endpoints.
