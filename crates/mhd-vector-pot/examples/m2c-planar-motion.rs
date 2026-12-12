@@ -67,7 +67,7 @@ impl Problem {
     }
 }
 
-fn initial(problem: Problem, n: usize) -> Result<PeriodicMhd3> {
+fn initial(problem: Problem, n: usize, magnetic: MagneticReconstruction3) -> Result<PeriodicMhd3> {
     let h = 1. / n as f64;
     let length = SIDE as f64 * h;
     let domain = Domain3 {
@@ -101,7 +101,7 @@ fn initial(problem: Problem, n: usize) -> Result<PeriodicMhd3> {
         sites.iter().map(|g| (g.id, [0.; 3])).collect(),
         model,
         CoupledMethods3 {
-            magnetic: MagneticReconstruction3::PeriodicMetric,
+            magnetic,
             ..CoupledMethods3::default()
         },
         |geometry, owner| {
@@ -166,7 +166,7 @@ fn sample(sim: &PeriodicMhd3, n: usize, step: usize, emit: bool) -> Result<()> {
 }
 
 fn run(problem: Problem, n: usize, law: MeshMotionLaw3) -> Result<()> {
-    let mut sim = initial(problem, n)?;
+    let mut sim = initial(problem, n, MagneticReconstruction3::PeriodicMetricCubic)?;
     let start = totals(&sim);
     let steps = 8 * n;
     let dt = problem.duration() / steps as f64;
@@ -242,8 +242,28 @@ fn main() -> Result<()> {
 mod tests {
     use super::*;
     #[test]
+    fn changing_quadratic_support_rejects_the_step_without_moving_cells() -> Result<()> {
+        let mut sim = initial(Problem::Sod, 8, MagneticReconstruction3::PeriodicMetric)?;
+        let before = sim.checkpoint_bytes(b"planar quadratic")?;
+        let clock = DyadicClock3::new(0., Problem::Sod.duration() / 64., 1.)?;
+        let failure = sim
+            .step_planar_midpoint(clock, MeshMotionLaw3::CentroidRegularized)
+            .unwrap_err();
+        assert_eq!(
+            failure.to_string(),
+            "quadratic fit support changed on smooth path"
+        );
+        assert_eq!(sim.checkpoint_bytes(b"planar quadratic")?, before);
+        Ok(())
+    }
+
+    #[test]
     fn displaced_sites_keep_sod_faces_and_respond_to_the_pressure_jump() -> Result<()> {
-        let mut sim = initial(Problem::Sod, 8)?;
+        let mut sim = initial(
+            Problem::Sod,
+            8,
+            MagneticReconstruction3::PeriodicMetricCubic,
+        )?;
         for (i, (c, q)) in sim
             .geometry()
             .cells()

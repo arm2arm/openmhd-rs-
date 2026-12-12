@@ -1,0 +1,82 @@
+{
+  "source": "db947a29bdfe4993b1bdb195c9dff6452e679fc0",
+  "workflow": "8d822e12-a9e7-46d6-9195-546b5bba668e",
+  "status": "failed",
+  "commands": [
+    {
+      "cmd": [
+        "cargo",
+        "fmt",
+        "--check"
+      ],
+      "status": 0,
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "cmd": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "status": 0,
+      "sha": "0fd53de80e8c8c5abd6b61920966a447fd89bf70838425c2f38cdecd78c34929"
+    },
+    {
+      "cmd": [
+        "cargo",
+        "build",
+        "--locked",
+        "--release",
+        "-p",
+        "mhd-vector-pot",
+        "--features",
+        "moving-mesh/large-geometry-budget",
+        "--example",
+        "m2c-planar-motion"
+      ],
+      "status": 0,
+      "sha": "e63638e72705fe02537ea82ae56db6f5f095664895a5da285c524c9baff6937d"
+    },
+    {
+      "cmd": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "-p",
+        "mhd-vector-pot",
+        "--features",
+        "moving-mesh/large-geometry-budget",
+        "--lib",
+        "moving3::midpoint::tests::planar_midpoint_preserves"
+      ],
+      "status": 0,
+      "sha": "3c75555f8f87eb57128df95934e374e40b6569f717b5c9c41120395a06ad1b16"
+    },
+    {
+      "cmd": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "-p",
+        "mhd-vector-pot",
+        "--features",
+        "moving-mesh/large-geometry-budget",
+        "--example",
+        "m2c-planar-motion"
+      ],
+      "status": 101,
+      "sha": "bfa2feb07b380246832c254920f3c350e6cf1698a9b264464d5ca49d433db9a0"
+    }
+  ],
+  "snapshot": "e3f90f5d26e62579c58c8c4a102de0c7ac0c3c219188cdd1a27b406a5e5c6df6",
+  "error": "quadratic fit support changed on smooth path",
+  "fixture": "N=8 Sod centroid first step"
+}

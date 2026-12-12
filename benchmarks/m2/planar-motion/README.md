@@ -2,7 +2,7 @@
 
 These exploratory controls isolate whether **moving Voronoi finite volumes**
 follow compression and expansion. They use the general periodic, limited-linear
-3D vector-potential integrator with periodic metric reconstruction, in code
+3D vector-potential integrator with periodic cubic metric reconstruction, in code
 units and binary64. They do not change a C03 criterion or default.
 
 Run one REANA workflow per case with the release example
@@ -47,3 +47,17 @@ after checking transverse consistency. Compare exact **cell averages** over
 the measured moving intervals using volume-weighted density L1 and report
 the change with resolution. Keep failed attempts. Neither convergence order
 nor a particular discontinuity thickness is assumed.
+
+## Reconstruction choice
+
+On 12 December the [first REANA preflight](../../../tests/reference/m2_planar_motion/db947a29bd/quadratic.json)
+passed formatting, strict Clippy and the uniform-state rollback test.
+At N = 8 the very first moving Sod update changed the quadratic fit
+support. The smooth-path check correctly rejected the trial. No physical
+runs used that build. The example now retains the rejection and requires
+a byte-identical checkpoint after it.
+
+For the next run select the existing `PeriodicMetricCubic` reconstruction
+with radius 2.5 widths. It admits rows entering and leaving at zero weight
+through its smooth cutoff. Each stage still rebuilds and checks the fit.
+Keep the same mesh, states, time intervals, limits and default gas traces.
