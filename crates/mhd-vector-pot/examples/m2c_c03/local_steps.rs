@@ -229,8 +229,8 @@ pub(super) fn evolve(
 
 #[cfg(test)]
 mod tests {
+    use super::super::{Profile, initialize_projected};
     use super::*;
-    use crate::{Profile, initialize_projected};
 
     #[test]
     fn drift_mixed_clock_restart_preserves_all_events_and_cached_solution() {

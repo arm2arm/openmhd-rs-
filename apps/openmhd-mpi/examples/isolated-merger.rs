@@ -339,7 +339,7 @@ fn run(world: &SimpleCommunicator) -> Result<()> {
         return Err("THREADS GALAXIES STEPS DT_MYR EVERY THETA".into());
     };
     let (ng, dt, output, limit) = (ng.parse()?, dt.parse()?, output.parse()?, limit.parse()?);
-    if !matches!(ng, 1 | 2) || !(0. < dt && dt <= 2.) || output == 0 || limit == 0 {
+    if !(matches!(ng, 1 | 2) && 0. < dt && dt <= 2.) || output == 0 || limit == 0 {
         return Err("unsupported encounter".into());
     }
     let team = RankTeam::new(workers.parse()?)?;
