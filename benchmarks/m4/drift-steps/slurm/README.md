@@ -6,7 +6,11 @@ Use the synchronized, fixed-metric Drift controls only. Keep the
 [serial control definitions](../README.md), 8³ cells, four equal
 steps and both rest frames. Require the independent 28-case C03
 recovery and the 8³ global and equal-clock checks. Use a single
-revision, manifest and release profile for both executables.
+binary for the native serial reference and the MPI mode. Job 1693
+used two executables with matching dependencies, and the checkpoint
+reader correctly rejected their different executable fingerprints.
+The combined driver preserves this validation and dispatches serial
+commands before initializing MPI.
 Record the source, compiler, MPI environment and executable digests.
 Each node uses 48 physical CPUs, with one CPU per MPI rank or
 twelve per rank for the hybrid restart. BLAS and OpenMP use one.

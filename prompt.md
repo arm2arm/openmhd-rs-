@@ -1996,3 +1996,11 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > are u going to implement this as well soon: 64³ gas + 64³ dark matter
 > Open
+
+**22:34:00 · Codex (user, in this session, approximate UTC)**
+
+> just side project similar to 2d gas+dm simulation, run 2 disk galaxies merget each 10kgas 10k dm , nfw profile and mw like  disks are separated like mw and andromeda, merge them till they fully  merged run fully on 48 or 96 cores , render similarly like on gas+dm case.
+
+**22:39:27 · Codex (user, in this session, approximate UTC)**
+
+> ok separate work: update the knowledge graph information on our code, add recent developments reports and progress there, once ready,  pu/update  it on our  arm2arm blogpost on GitHub

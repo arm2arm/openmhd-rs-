@@ -1290,7 +1290,7 @@ fn evolve(
     Ok(())
 }
 
-fn main() -> Result<()> {
+pub fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let profile = if args.first().is_some_and(|arg| arg == PROJECTED_OPTION) {
         Profile::ProjectedInitial

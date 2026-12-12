@@ -92,6 +92,7 @@ summary = dict(job=job, revision=Path("face-revision").read_text().strip(),
                files={name:sha(base/name) for name in [
                    "face-reference","face-mpi","face-build.sh","face-check.sh","face-check.py","affinity.py"]},
                cases=[])
+require(sha(base/"face-mpi")==sha(base/"face-reference"), "executable identity")
 for problem in ("vortex","blast"):
     for motion in ("fixed","rigid-rest"):
         summary["cases"].append(run(problem,motion))

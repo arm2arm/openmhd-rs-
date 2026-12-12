@@ -11,7 +11,7 @@ set -eu
 source ohpc.sh
 { rustc --version; cargo --version; mpirun --version | head -1; } > face-toolchain.txt
 pkg=face-source/apps/openmhd-mpi/Cargo.toml
-cargo build --manifest-path "$pkg" --release --example drift-reference --example drift-mpi --locked --offline --jobs 32
-strip -o face-reference target/release/examples/drift-reference
+cargo build --manifest-path "$pkg" --release --example drift-mpi --locked --offline --jobs 32
 strip -o face-mpi target/release/examples/drift-mpi
+cp face-mpi face-reference
 sha256sum face-reference face-mpi >face.sha256

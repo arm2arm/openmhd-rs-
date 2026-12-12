@@ -108,7 +108,15 @@ fn resume(layout: &MpiLayout<'_>, args: &[String]) -> Result<()> {
     Ok(())
 }
 
-fn main() {
+// Checkpoints seal the executable digest. The reference mode must run
+// the serial driver inside this very executable, before initializing MPI.
+#[path = "../../../crates/mhd-vector-pot/examples/m2c-c03-initial.rs"]
+mod reference;
+
+fn main() -> Result<()> {
+    if std::env::args().nth(1).as_deref() == Some("--projected-initial-v1") {
+        return reference::main();
+    }
     let (universe, support) = mpi::initialize_with_threading(Threading::Funneled).expect("MPI");
     let world = universe.world();
     if support < Threading::Funneled {
@@ -125,4 +133,5 @@ fn main() {
         eprintln!("rank {}: {e}", world.rank());
         world.abort(1);
     }
+    Ok(())
 }
