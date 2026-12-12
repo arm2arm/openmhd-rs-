@@ -4,7 +4,7 @@
 mod isolated;
 use super::{GaussianSplit, ShortRangeKernel};
 use crate::{ComovingParticle, Error, Vec3, finite_vector, positive, wrap};
-pub use isolated::isolated_share;
+pub use isolated::{isolated_share, isolated_share_with_lanes};
 use mhd_core::dot;
 use mhd_parallel::partition::{Curve, EntityId, Partition, Site};
 use std::num::NonZeroUsize;

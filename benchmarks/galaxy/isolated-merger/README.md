@@ -49,3 +49,23 @@ and halo centers within 10 kpc continuously at sampled times over
 750 Myr. This is a sustained coalescence diagnostic. Inspect the
 images and late-time separation history for surviving double cores.
 A relaxed equilibrium remnant would require further measurements.
+
+## Follow-up after the 7.70 Gyr stop
+
+The original core criterion passed, but the last gas map contains a
+second compact knot about 10 kpc from the common centre. Extend the
+same orbit to 10 Gyr to follow its fate. This is a separate, post hoc
+diagnostic. Preserve the original outcome. Use the verified 7.68 Gyr
+state to reproduce the next ten steps in full before continuing the
+7.70 Gyr state. Require both files to match byte for byte. Run the same
+two ranks on one 48-core node, with 24 threads and 48 deterministic
+partial sums per rank. The restart reads the fixed masses in original
+label order and checks both the hash and the step metadata.
+
+Measure the strongest secondary gas concentration outside 5 kpc using
+a 50 kpc square centred between the two tagged gas cores. Use a 0.25 kpc
+histogram with Gaussian smoothing of 0.75 kpc. Count each progenitor's
+gas and halo members within 2 kpc of this peak and the midpoint.
+Distinguish a gas clump from a surviving second massive halo. Check
+whether the secondary aperture contains less than 5% of the gas over
+the final 750 Myr of samples. This does not establish relaxation.

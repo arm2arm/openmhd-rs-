@@ -11,6 +11,28 @@ pub fn isolated_share(
     rank: usize,
     ranks: NonZeroUsize,
 ) -> Result<ShortForces, Error> {
+    isolated_share_with_lanes(
+        particles,
+        gravity,
+        epsilon,
+        theta,
+        rank,
+        ranks,
+        NonZeroUsize::new(rayon::current_num_threads()).unwrap(),
+    )
+}
+
+/// Fix the number of partial sums independently of the physical thread
+/// count. A restart can reproduce the original summation order on fewer CPUs.
+pub fn isolated_share_with_lanes(
+    particles: &[ComovingParticle],
+    gravity: f64,
+    epsilon: f64,
+    theta: f64,
+    rank: usize,
+    ranks: NonZeroUsize,
+    sums: NonZeroUsize,
+) -> Result<ShortForces, Error> {
     positive(gravity, "isolated G")?;
     let n = particles.len();
     if rank >= ranks.get() || n == 0 || n > u32::MAX as usize {
@@ -89,8 +111,8 @@ pub fn isolated_share(
         .ok_or(Error::Invalid("empty isolated frontier"))?;
     drop(plan);
     // Each lane stores both signs. The lane reduction order is fixed for
-    // this communicator and thread count, independent of work stealing.
-    let lanes = rayon::current_num_threads().min(front.pairs.len()).max(1);
+    // this communicator and lane count, independent of work stealing.
+    let lanes = sums.get().min(front.pairs.len()).max(1);
     let workers = lanes
         .checked_mul(ranks.get())
         .ok_or(Error::Invalid("worker count"))?;

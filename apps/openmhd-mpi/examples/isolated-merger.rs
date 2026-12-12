@@ -4,7 +4,7 @@
 mod initial;
 #[path = "merger/voronoi.rs"]
 mod voronoi;
-use cosmology::{ComovingParticle, EntityId, ParticleId, Vec3, isolated_share};
+use cosmology::{ComovingParticle, EntityId, ParticleId, Vec3, isolated_share_with_lanes};
 use mhd_core::dot;
 use mhd_parallel::RankTeam;
 use mpi::{Threading, collective::SystemOperation, topology::SimpleCommunicator, traits::*};
@@ -35,6 +35,50 @@ fn shift(a: Vec3, h: f64, b: Vec3) -> Vec3 {
 fn norm(x: Vec3) -> f64 {
     dot(x, x).sqrt()
 }
+/// Only the original 2 Myr encounter with this mass ordering is supported.
+/// The Slurm script also verifies the file against the archived outer hash.
+fn restore(b: &mut [Body], bytes: &[u8]) -> Result<(usize, f64)> {
+    let len = 16 + (27 + 4 * N * 6 + 2 * N) * 8;
+    if b.len() != 4 * N
+        || bytes.len() != len + 32
+        || mhd_io::digest(&[&bytes[..len]]) != bytes[len..]
+    {
+        return Err("invalid encounter snapshot length or checksum".into());
+    }
+    let mut r = mhd_io::Decoder::new(&bytes[..len]);
+    let step = r.usize()?;
+    if step == 0 || r.usize()? != 2 {
+        return Err("wrong encounter layout".into());
+    }
+    let data = r.floats::<27>()?;
+    if data[0] != step as f64 * 2. || data.iter().any(|v| !v.is_finite()) {
+        return Err("wrong encounter time".into());
+    }
+    for p in b {
+        p.x = r.floats()?;
+        p.v = r.floats()?;
+        if p.x.iter().chain(&p.v).any(|x| !x.is_finite()) {
+            return Err("invalid snapshot state".into());
+        }
+    }
+    for _ in 0..2 * N {
+        if !(1e-12..=PI * 1.5 * 1.5 + 1e-8).contains(&r.float()?) {
+            return Err("invalid gas area".into());
+        }
+    }
+    r.finish()?;
+    Ok((step, data[9]))
+}
+
+#[test]
+fn rejects_partial_or_corrupt_continuation() {
+    let mut b = initial::bodies(2);
+    let mut bytes = vec![0; 16 + (27 + 4 * N * 6 + 2 * N) * 8 + 32];
+    assert!(restore(&mut b, &bytes).is_err());
+    bytes.pop();
+    assert!(restore(&mut b, &bytes).is_err());
+}
+
 struct Gravity {
     field: Vec<Vec3>,
     energy: f64,
@@ -66,9 +110,17 @@ impl Run<'_> {
         let rank = self.world.rank() as usize;
         let size = NonZeroUsize::new(self.world.size() as usize).unwrap();
         let theta = self.theta;
-        let short = self
-            .team
-            .install(|| isolated_share(&particles, G, EPS, theta, rank, size))?;
+        let short = self.team.install(|| {
+            isolated_share_with_lanes(
+                &particles,
+                G,
+                EPS,
+                theta,
+                rank,
+                size,
+                NonZeroUsize::new(48).unwrap(),
+            )
+        })?;
         let mut f = vec![[0.; 3]; b.len()];
         self.world.all_reduce_into(
             short.acceleration.as_flattened(),
@@ -260,20 +312,44 @@ impl Run<'_> {
         Ok((gs, ds))
     }
 
-    fn evolve(&self, limit: usize, delta: f64, interval: usize) -> Result<()> {
+    fn evolve(
+        &self,
+        limit: usize,
+        delta: f64,
+        interval: usize,
+        follow: Option<&str>,
+    ) -> Result<()> {
         let start = Instant::now();
         let mut b = initial::bodies(self.ng);
+        let (first, mut loss) = if let Some(path) = follow {
+            if self.ng != 2
+                || delta != 2.
+                || interval != 10
+                || self.theta != 0.4
+                || self.world.size() != 2
+            {
+                return Err("unsupported encounter continuation".into());
+            }
+            let saved = restore(&mut b, &std::fs::read(path)?)?;
+            if saved.0 >= limit || saved.0 % interval != 0 {
+                return Err("invalid continuation interval".into());
+            }
+            saved
+        } else {
+            (0, 0.)
+        };
         let mut gravity = self.force(&b)?;
         self.audit(&b, &gravity)?;
-        initial::spin(&mut b, &gravity.field, self.ng);
+        if first == 0 {
+            initial::spin(&mut b, &gravity.field, self.ng);
+        }
         let n = self.ng * N;
-        let mut loss = 0.;
-        self.frame(0, &b, &gravity, 0., loss)?;
+        self.frame(first, &b, &gravity, first as f64 * delta, loss)?;
         let mut gravity_sec = 0.;
         let mut hydro_sec = 0.;
         let mut compact = 0.;
         let mut count = 0;
-        for step in 1..=limit {
+        for step in first + 1..=limit {
             for (p, &a) in b.iter_mut().zip(&gravity.field) {
                 p.v = shift(p.v, 0.5 * delta, a);
             }
@@ -320,7 +396,7 @@ impl Run<'_> {
                 } else {
                     compact = 0.;
                 }
-                if compact >= 750. + interval as f64 * delta {
+                if first == 0 && compact >= 750. + interval as f64 * delta {
                     break;
                 }
             }
@@ -335,7 +411,11 @@ impl Run<'_> {
 
 fn run(world: &SimpleCommunicator) -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let [workers, ng, limit, dt, output, theta] = args.as_slice() else {
+    let (args, follow) = match args.as_slice() {
+        [args @ .., opt, path] if opt == "--follow-remnant" => (args, Some(path.as_str())),
+        _ => (args.as_slice(), None),
+    };
+    let [workers, ng, limit, dt, output, theta] = args else {
         return Err("THREADS GALAXIES STEPS DT_MYR EVERY THETA".into());
     };
     let (ng, dt, output, limit) = (ng.parse()?, dt.parse()?, output.parse()?, limit.parse()?);
@@ -349,7 +429,7 @@ fn run(world: &SimpleCommunicator) -> Result<()> {
         ng,
         theta: theta.parse()?,
     };
-    sim.evolve(limit, dt, output)
+    sim.evolve(limit, dt, output, follow)
 }
 
 fn main() {
