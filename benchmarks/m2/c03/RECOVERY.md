@@ -594,3 +594,36 @@ incident pressure ratio is at most one half. Keep the original wide
 smooth trace, admissibility fallback, shared solve and guide treatment.
 Measure positivity and all common-grid differences before considering
 the large cases. This is a separate engineering hypothesis.
+
+### Separating clock error from face dissipation
+
+The [slip staging series](../../../tests/reference/m2_c03_recovery/fbe4515eb7/diagnostics.json.gz)
+passed all 24 rows. Initial outputs and native evolution records after
+the schema were identical to the guide selection throughout this
+staging set. The only rigid-rest rows in staging are the sphere and
+tube ladders. Rigid shock evolution still requires its own test.
+
+[Newton job 1668](../../../tests/reference/m2_c03_recovery/fbe4515eb7/newton-half.json)
+repeated job 1667 with cap 1/6144 instead of 1/3072. Use the same
+reader with `--half-step`. All 12 L1 errors against CT128 changed by
+less than 0.005% relative to the original errors. The spectral error
+changed from 0.01008909 to 0.01008924. This single comparison indicates
+low sensitivity to the timestep at this resolution.
+
+The [fourth selection](recovery/selection-centered.json) at `cb0f4e90f5`
+was recorded before staging. REANA completed the [release checks and
+822 workspace tests](../../../tests/reference/m2_c03_recovery/cb0f4e90f5/builds.json),
+[ten release cases and debug restart](../../../tests/reference/m2_c03_recovery/cb0f4e90f5/mesh-tests.json),
+[24 controls](../../../tests/reference/m2_c03_recovery/cb0f4e90f5/prerequisites.json),
+[four restart checks](../../../tests/reference/m2_c03_recovery/cb0f4e90f5/restarts.json)
+and [four timing probes](../../../tests/reference/m2_c03_recovery/cb0f4e90f5/probes.json).
+A rigid-blast restart creation request timed out. Three queries showed
+that no such workflow was present before retrying the original inputs.
+
+[Newton job 1669](../../../tests/reference/m2_c03_recovery/cb0f4e90f5/newton-rigid32.json)
+then measured the reduced jump at the same 1/3072 cap. Against CT128
+the x momentum, total energy, B x and spectrum errors were 0.029926,
+0.035304, 0.064413 and 0.009834 respectively. The limited-face divergence
+RMS increased from the guide control's 0.031481 to 0.038524 and the z
+momentum error increased 0.10%. The minimum pressure was 0.005208.
+Retain all checks for the registered 64³ cases.

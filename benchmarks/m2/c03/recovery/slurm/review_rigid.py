@@ -26,7 +26,7 @@ def check_pins(folder, name, files):
     return pins
 
 
-def review(folder, ct_root, controls):
+def review(folder, ct_root, controls, half=False):
     inputs = check_pins(folder, "inputs.sha256", ["case.json", "case.py", "rigid.sbatch", "driver.gz", "runtime.gz"])
     outputs = check_pins(folder, "outputs.sha256",
                          ["inputs.sha256", "placement.txt", "run.json", "initial.gz", "trace.gz"])
@@ -36,15 +36,16 @@ def review(folder, ct_root, controls):
     case = read(folder / "case.json")
     run = read(folder / "run.json")
     fixture = "periodic-orszag-tang-v1"
+    cap = 6144 if half else 3072
     required = dict(fixture=fixture, n=32, motion="rigid-rest", threads=32, targets="-", matrix=None,
-                    cap_count=3072, end=1., flag=controls["flag"], libm=controls["libm_sha256"], **controls["build"])
+                    cap_count=cap, end=1., flag=controls["flag"], libm=controls["libm_sha256"], **controls["build"])
     require(controls["passed"] and all(case[k] == v for k, v in required.items())
             and all(run[k] == v for k, v in case.items())
             and unpacked(folder / "driver.gz") == case["binary_sha256"]
             and unpacked(folder / "runtime.gz") == case["libm"], "one pinned build and diagnostic")
     common = [fixture, "32", count, case["motion"]]
     flag = "--projected-initial-v1"
-    args = [[flag, "initial", *common], [flag, case["flag"], "evolve", *common, "1.0", "3072"]]
+    args = [[flag, "initial", *common], [flag, case["flag"], "evolve", *common, "1.0", str(cap)]]
     require(len(run["commands"]) == 2, "both Slurm commands")
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -77,5 +78,6 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("ct_root", type=Path)
     parser.add_argument("controls", type=Path)
+    parser.add_argument("--half-step", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(review(args.folder, args.ct_root, read(args.controls)), indent=2, allow_nan=False))
+    print(json.dumps(review(args.folder, args.ct_root, read(args.controls), args.half_step), indent=2, allow_nan=False))

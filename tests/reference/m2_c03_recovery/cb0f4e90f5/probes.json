@@ -1,0 +1,51 @@
+{
+  "build": {
+    "parent": "e6f7385b-31fd-40b8-895f-91a11bb7e0f1",
+    "source": "cb0f4e90f5dbb4f7d24cfdff833d3bb5a6e26127",
+    "binary_sha256": "9d96bcc18a46ce53eb46280c6de55fbf6dc57e9b0d4d7012ee49841cdbdf8eef"
+  },
+  "flag": "--cartesian-centered-hlld-v1",
+  "endpoints": 0,
+  "cases": {
+    "blast-n64-fixed": {
+      "workflow": "296cea01-bbf1-447e-b294-4077d003a282",
+      "trace": "1fbaea9c246c8ea9e96410a1fbba27229304456e2e9d55f09fbcf46ed01b4d98",
+      "seconds_including_startup": 57.062480646010954,
+      "peak_rss_kib": 9551704,
+      "checkpoint": "00bb38b277091c4ac4ba0c43055c1fdcb40e94c6006933889f8c27c937481b6c",
+      "checkpoint_bytes": 41943624,
+      "steps": 4,
+      "end_time": 7.8125e-05
+    },
+    "blast-n64-rigid": {
+      "workflow": "cf3bc84b-2a62-4f21-94d3-c78ed868e415",
+      "trace": "f14fbcba89b87a091607e603f91bdd43fb5fbc97132327aa4c659ac2459dc52b",
+      "seconds_including_startup": 25.87681224697735,
+      "peak_rss_kib": 9342876,
+      "checkpoint": "2c8e9c4d2020094a2608dec09362ae333617b1e070065494c1925f40bf9a1a31",
+      "checkpoint_bytes": 41943624,
+      "steps": 4,
+      "end_time": 7.8125e-05
+    },
+    "vortex-n64-fixed": {
+      "workflow": "34192050-fbf2-4738-803c-888a669d0f17",
+      "trace": "13f05b8763e0049c339656a3e25a839941bc50928f8423502023d50e673eca96",
+      "seconds_including_startup": 61.09884545899695,
+      "peak_rss_kib": 9633656,
+      "checkpoint": "c61ce339be0b25b8ed2809511d228d7e0dd6d0467d70be40f16c35463fa5e20a",
+      "checkpoint_bytes": 41943624,
+      "steps": 4,
+      "end_time": 0.0006510416666666666
+    },
+    "vortex-n64-rigid": {
+      "workflow": "fccde689-ad0d-42f9-9e5c-65e73b64c993",
+      "trace": "5499e2909c94414b7344d92dffb319ea89452d86fb684f3670e45a9dd173d844",
+      "seconds_including_startup": 25.668472869030666,
+      "peak_rss_kib": 9628440,
+      "checkpoint": "56383caa0888b0cd51e5c62a008fcb168ef2f910c99685020e769e695d81b14f",
+      "checkpoint_bytes": 41943624,
+      "steps": 4,
+      "end_time": 0.0006510416666666666
+    }
+  }
+}
