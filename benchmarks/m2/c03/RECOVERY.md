@@ -425,3 +425,48 @@ cores, 32 GiB and 85,800 s time limit as the first selection.
 | blast-n64-rigid | 1.94 | `f52b0097-9666-44f8-9534-2d6e420fa88f` |
 | vortex-n64-fixed | 11.18 | `06ebad0f-f698-49f5-8a7b-fab847d7419b` |
 | vortex-n64-rigid | 3.76 | `a2d36bdc-c0af-4823-91e1-4d7fbd30e729` |
+
+### Guide field blast endpoints
+
+Both [fixed](../../../tests/reference/m2_c03_recovery/f9395b2ddf/blast-n64-fixed.json.gz)
+and [rigid-rest](../../../tests/reference/m2_c03_recovery/f9395b2ddf/blast-n64-rigid.json.gz)
+64³ cases passed. The table shows rounded L1 errors on the registered
+16³ comparison grid relative to CT128. The spectral row is the L1
+difference of the magnetic energy in resolved shells. Decisions use the
+full precision values.
+
+| Quantity | Fixed | Rigid rest | Limit |
+| --- | ---: | ---: | ---: |
+| Density | 0.001346 | 0.001192 | 0.006151 |
+| Momentum x | 0.006747 | 0.006417 | 0.024415 |
+| Momentum y | 0.006003 | 0.005434 | 0.022741 |
+| Momentum z | 0.006747 | 0.006403 | 0.024415 |
+| Total energy | 0.097571 | 0.094270 | 0.349573 |
+| Gas pressure | 0.069669 | 0.067079 | 0.149288 |
+| B x | 0.006781 | 0.006286 | 0.023907 |
+| B y | 0.003721 | 0.003440 | 0.012106 |
+| B z | 0.006781 | 0.006299 | 0.023907 |
+| Magnetic energy | 0.083777 | 0.076988 | 0.319314 |
+| Gas energy | 0.108885 | 0.104646 | 0.235860 |
+| Magnetic vector | 0.011677 | 0.010837 | 0.039715 |
+| Spectrum | 0.008671 | 0.007405 | 0.024694 |
+
+| Stage or endpoint diagnostic | Fixed | Rigid rest |
+| --- | ---: | ---: |
+| Predictor and corrector records | 2050 | 2050 |
+| Minimum density | 0.247512 | 0.243931 |
+| Minimum pressure | 0.757884 | 0.751987 |
+| Minimum CFL / dt | 1.72235 | 1.72179 |
+| Maximum gas budget error | 1.10086e-13 | 4.4631e-14 |
+| Maximum mean field error | 6.00846e-14 | 3.78345e-14 |
+| Maximum GCL residual | 0 | 0 |
+| Maximum projection residual | 4.30932e-13 | 4.24812e-13 |
+| Cell least-squares divergence RMS | 3.70826e-05 | 3.71459e-05 |
+| Face mean divergence RMS | 3.70826e-05 | 3.71459e-05 |
+| Limited face divergence RMS | 3.9025e-05 | 3.83907e-05 |
+
+All inversion checks passed. The largest inversion residual divided by
+its limit was 6.65e−12 on the fixed grid and 0.0526 in the rigid-rest
+frame. Pressure was closest to its limit in both frames at 46.7% and
+44.9%. This is agreement with the frozen finite-resolution donor-cell
+CT reference. It does not measure error against a continuum solution.
