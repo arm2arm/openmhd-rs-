@@ -65,9 +65,10 @@ impl Run<'_> {
             .collect::<std::result::Result<Vec<_>, _>>()?;
         let rank = self.world.rank() as usize;
         let size = NonZeroUsize::new(self.world.size() as usize).unwrap();
+        let theta = self.theta;
         let short = self
             .team
-            .install(|| isolated_share(&particles, G, EPS, self.theta, rank, size))?;
+            .install(|| isolated_share(&particles, G, EPS, theta, rank, size))?;
         let mut f = vec![[0.; 3]; b.len()];
         self.world.all_reduce_into(
             short.acceleration.as_flattened(),
