@@ -20,9 +20,11 @@ a percentage of the project or a qualification for deforming meshes.
 | Vortex, fixed | Pass, 12 fields, spectrum 0.001423 ≤ 0.003334, divergence RMS 0.02568 | [Endpoint](../tests/reference/m2_c03_recovery/f9395b2ddf/vortex-n64-fixed.json.gz) |
 | Vortex, rigid rest | Open, guide run past the old pressure failure. The earlier resolved method reached time 1 but missed x momentum, total energy, B x and the spectrum. | [Measured misses](../benchmarks/m2/c03/RECOVERY.md#rigid-vortex-residual) |
 
-The [slip profile](../benchmarks/m2/c03/recovery/selection-slip.json) passed
-all 24 staging cases. Full 64³ tests are underway. The [reduced-jump
-profile](../benchmarks/m2/c03/recovery/selection-centered.json) is in staging.
+The [resolved profile](../tests/reference/m2_c03_recovery/ae975aa17c/outcome.json)
+completed the matrix with three of six cases recovered. Both the
+[slip](../tests/reference/m2_c03_recovery/fbe4515eb7/diagnostics.json.gz)
+and [centered](../tests/reference/m2_c03_recovery/cb0f4e90f5/diagnostics.json.gz)
+profiles passed the 24 staging cases. Their full 64³ tests are underway.
 [Newton comparisons](../benchmarks/m2/c03/RECOVERY.md#separating-clock-error-from-face-dissipation)
 measure the effect of spatial reconstruction and halving the timestep.
 Each profile must independently pass the 28-row matrix, including all

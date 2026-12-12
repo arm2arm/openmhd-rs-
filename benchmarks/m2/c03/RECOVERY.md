@@ -685,3 +685,21 @@ vortex trace including all 12,290 stages and the snapshot is identical
 to the guide release after removing the first schema token and one
 space. SHA-256 of those remaining bytes is
 `389924512493d8c4b72cbbf21cebf7a182b0c1689258ccfd08787d3ee0c644b2`.
+
+### Centered staging
+
+All [24 staging rows](../../../tests/reference/m2_c03_recovery/cb0f4e90f5/diagnostics.json.gz),
+four refinement comparisons and eight boost pairs passed on `cb0f4e90f5`.
+Each initial state and each trace after the first schema token matched
+the guide release in these rows. The minimum pressure was 0.00532537,
+the minimum CFL to step ratio 1.38387 and the maximum gas budget error
+6.262e−14. The maximum mean-field, GCL and projection errors were
+2.045e−14, 2.761e−13 and 9.999e−12. The largest normalized boost
+difference was 2.014e−12. These staging rows contain no rigid-rest shock
+endpoint. [All four 32-step timing checks](../../../tests/reference/m2_c03_recovery/cb0f4e90f5/timing.json)
+passed before submission of the four independent 64³ workflows.
+
+The [slip profile's fixed blast](../../../tests/reference/m2_c03_recovery/fbe4515eb7/blast-n64-fixed.json.gz)
+also passed the independent full review. Its minimum pressure was 0.75788,
+the maximum gas budget residual 1.101e−13 and the limited-face divergence
+RMS 3.903e−5. The spectral error was 0.008671 against 0.024694.

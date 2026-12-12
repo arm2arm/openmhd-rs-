@@ -14,7 +14,8 @@ blasts passed the magnetic comparisons and missed five gas fields each.
 The [guide-field release](../benchmarks/m2/c03/recovery/selection-guide.json)
 at `f9395b2ddf` passed the 24 staging rows, both 64³ blasts and the fixed
 64³ vortex. The rigid vortex is outstanding. The slip release `fbe4515eb7`
-passed staging. The centered control `cb0f4e90f5` is separate. Follow the
+and centered release `cb0f4e90f5` each passed all 24 staging cases and
+began their four full-resolution runs on REANA. Follow the
 [current six-case table and implementation sequence](ROADMAP.md#current-progress-12-december-2026). The earlier mass-frame
 tube pair failed already at 16³ and has a [stop record](../tests/reference/m2_c03_recovery/bfb699b518/tube-stop.json).
 These experiments leave the December 9 decision and solver defaults unchanged.
