@@ -901,3 +901,14 @@ To refresh it after adding a new endpoint, run
 The two lower charts use different denominators. The left shows how
 far the Guide run missed the registered 64³ limits. The right compares
 the 32³ errors against Guide at the same resolution.
+
+### Drift accuracy submission
+
+All four [32-step workflows](../../../tests/reference/m2_c03_recovery/bdeda42e1f/timing.json)
+matched their four-step probes and returned identified checkpoints.
+The estimates including startup were 0.70 and 2.21 hours for fixed
+and rigid blasts and 12.63 and 12.84 hours for fixed and rigid
+vortices. Four independent workflows started at 13:44 UTC on
+12 December. Each uses eight threads, the selected binary, the
+registered limits, 512-step checkpoints and the original failure stops.
+No prefix counts as a passed endpoint.

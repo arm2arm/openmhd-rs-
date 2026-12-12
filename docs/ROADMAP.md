@@ -34,7 +34,9 @@ profiles passed the 24 staging cases and both 64³ blasts. Their 64³
 vortex tests are underway. [Drift](../benchmarks/m2/c03/RECOVERY.md#drift-selection-on-12-december)
 passed its short controls, repeated 32³ comparison and
 [all 24 staging cases](../tests/reference/m2_c03_recovery/bdeda42e1f/diagnostics.json.gz).
-Its 64³ endpoints remain pending.
+[All four timing prefixes](../tests/reference/m2_c03_recovery/bdeda42e1f/timing.json)
+matched the original probes. Four checkpointed 64³ REANA runs started
+on 12 December at 13:44 UTC.
 [Newton comparisons](../benchmarks/m2/c03/RECOVERY.md#separating-clock-error-from-face-dissipation)
 measure the effect of spatial reconstruction and halving the timestep.
 Each profile must independently pass the 28-row matrix, including all
