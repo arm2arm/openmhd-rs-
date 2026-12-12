@@ -1947,3 +1947,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **14:20:35 · Codex (user, in this session, approximate UTC)**
 
 > how is progress in Self-gravity and Individual timesteps
+
+**14:36:09 · Codex (user, in this session, approximate UTC)**
+
+> can u show that regulirized adaptive moving mesh simulations are working and captioring the density waves, shocks etc.  or do we need still to develop further to simulate gravity collapse of large scale structures with gas and dm?
