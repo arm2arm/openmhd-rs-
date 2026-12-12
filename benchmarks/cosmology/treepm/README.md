@@ -202,8 +202,10 @@ MPI package's strict Clippy check flagged `format_collect` on the
 input checksum. The fix only changes hexadecimal formatting. The
 original [workspace results](../../../tests/reference/c1_treepm/65e260a4fe/checks.json)
 include 838 passed tests, ten separately run mesh regressions, a debug
-restart and 29 release tests. The standalone MPI manifest is checked
-separately. Keep the default ordering for comparison and select
+restart and 29 release tests. The [standalone MPI checks](../../../tests/reference/c1_treepm/3884ed1340/mpi-checks.json)
+record four passing tests on each of the four revisions and preserve
+the three earlier strict lint failures. Formatting, strict Clippy and
+the release build passed on `3884ed1340`. Keep the default ordering for comparison and select
 `distributed-overlap` for repeated timing on this benchmark.
 
 ![Force and clock errors with timing measurements](../../../docs/images/c1_gas_20261212/gravity.png)
