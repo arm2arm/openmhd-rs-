@@ -1,0 +1,820 @@
+{
+  "job": "1680",
+  "hosts": "nnew[001-002]",
+  "revision": "104cc5672fc278adc59438d5c00bff1d24d4fe4a",
+  "binary": "bc1bfff5db57b942fd995c5c05eb2d2dbafa96fb7fe61c878c4f99e14a844e2a",
+  "initial_sha256": "a26675b69512e8d5e7abe97cef84e63445e1def4a6bef80b7c32d1dbaf3aca7e",
+  "epochs_sha256": "fa4d1ea04171e6914ad37f2528cb696ef0cd38a1390950362a19ca146d195f7c",
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-4.el9_9)",
+  "mpi": "mpicc: Open MPI 5.0.10 (Language: C)",
+  "profile": "adaptive",
+  "cap": 0.02,
+  "launcher": "srun --mpi=pmix_v4 --cpu-bind=cores",
+  "curve": "peano-hilbert",
+  "runs": [
+    {
+      "ranks": 1,
+      "threads": 1,
+      "nodes": 1,
+      "rank_stats": [
+        {
+          "rank": 0,
+          "work": 0,
+          "received": 0,
+          "exchange": 0.0,
+          "seconds": 214.111815886
+        }
+      ],
+      "wall": 216.27535838002223,
+      "frames": "21426c5274554be13054d7484099fff9058f47559afd22ae66d9694a1ce85f6f",
+      "ledger": "3e19a045d0887cce183c74f499a2fa93bf5ab325f7486239c975855f57074fa5",
+      "steps": 982,
+      "cells": 4918,
+      "epochs": 73,
+      "errors": {
+        "mass_error": 2.6201263381153694e-14,
+        "energy_error": 5.8540937298092e-15,
+        "momentum_error": 5.3045705104381234e-17,
+        "gcl": 1.9999746303511756e-10,
+        "remap": 4.545253062815391e-13
+      },
+      "peak_final": 138.57093976451588,
+      "bytes": 0,
+      "matched": true
+    },
+    {
+      "ranks": 96,
+      "threads": 1,
+      "nodes": 2,
+      "rank_stats": [
+        {
+          "rank": 0,
+          "work": 237202,
+          "received": 3424582123,
+          "exchange": 10.382909657,
+          "seconds": 86.471871483
+        },
+        {
+          "rank": 1,
+          "work": 234421,
+          "received": 3424959534,
+          "exchange": 11.20116434,
+          "seconds": 86.463704018
+        },
+        {
+          "rank": 2,
+          "work": 236829,
+          "received": 3424515035,
+          "exchange": 11.183953991,
+          "seconds": 86.463888928
+        },
+        {
+          "rank": 3,
+          "work": 229792,
+          "received": 3425226305,
+          "exchange": 11.56645279,
+          "seconds": 86.463611318
+        },
+        {
+          "rank": 4,
+          "work": 230662,
+          "received": 3425329690,
+          "exchange": 11.50131626,
+          "seconds": 86.46369874
+        },
+        {
+          "rank": 5,
+          "work": 232170,
+          "received": 3425084877,
+          "exchange": 11.524129164,
+          "seconds": 86.464794816
+        },
+        {
+          "rank": 6,
+          "work": 232803,
+          "received": 3424834180,
+          "exchange": 11.500388159,
+          "seconds": 86.464513869
+        },
+        {
+          "rank": 7,
+          "work": 230947,
+          "received": 3425264429,
+          "exchange": 11.524398879,
+          "seconds": 86.463252265
+        },
+        {
+          "rank": 8,
+          "work": 232864,
+          "received": 3424839271,
+          "exchange": 11.241937047,
+          "seconds": 86.463986654
+        },
+        {
+          "rank": 9,
+          "work": 232188,
+          "received": 3424923247,
+          "exchange": 11.221993354,
+          "seconds": 86.464994527
+        },
+        {
+          "rank": 10,
+          "work": 232272,
+          "received": 3424940411,
+          "exchange": 11.077333385,
+          "seconds": 86.464192243
+        },
+        {
+          "rank": 11,
+          "work": 230508,
+          "received": 3425096898,
+          "exchange": 11.120440159,
+          "seconds": 86.464033222
+        },
+        {
+          "rank": 12,
+          "work": 228504,
+          "received": 3425271673,
+          "exchange": 11.248393649,
+          "seconds": 86.463723201
+        },
+        {
+          "rank": 13,
+          "work": 226174,
+          "received": 3425332914,
+          "exchange": 10.809611355,
+          "seconds": 86.464756333
+        },
+        {
+          "rank": 14,
+          "work": 228164,
+          "received": 3425209457,
+          "exchange": 9.452885449,
+          "seconds": 86.463343336
+        },
+        {
+          "rank": 15,
+          "work": 232336,
+          "received": 3424606362,
+          "exchange": 8.960947358,
+          "seconds": 86.464649055
+        },
+        {
+          "rank": 16,
+          "work": 233005,
+          "received": 3424966079,
+          "exchange": 10.718172448,
+          "seconds": 86.463495375
+        },
+        {
+          "rank": 17,
+          "work": 232748,
+          "received": 3425032409,
+          "exchange": 11.709303618,
+          "seconds": 86.463378728
+        },
+        {
+          "rank": 18,
+          "work": 229478,
+          "received": 3425112267,
+          "exchange": 11.07861444,
+          "seconds": 86.464205553
+        },
+        {
+          "rank": 19,
+          "work": 226133,
+          "received": 3425208345,
+          "exchange": 9.958451557,
+          "seconds": 86.464288544
+        },
+        {
+          "rank": 20,
+          "work": 229156,
+          "received": 3425123519,
+          "exchange": 10.541213303,
+          "seconds": 86.464471541
+        },
+        {
+          "rank": 21,
+          "work": 229339,
+          "received": 3425303094,
+          "exchange": 10.634658143,
+          "seconds": 86.463962995
+        },
+        {
+          "rank": 22,
+          "work": 230257,
+          "received": 3425142236,
+          "exchange": 9.884754141,
+          "seconds": 86.463494628
+        },
+        {
+          "rank": 23,
+          "work": 230146,
+          "received": 3425290645,
+          "exchange": 10.010833717,
+          "seconds": 86.463818518
+        },
+        {
+          "rank": 24,
+          "work": 235815,
+          "received": 3424311948,
+          "exchange": 10.485720503,
+          "seconds": 86.463941229
+        },
+        {
+          "rank": 25,
+          "work": 236152,
+          "received": 3424725806,
+          "exchange": 10.530221948,
+          "seconds": 86.463290854
+        },
+        {
+          "rank": 26,
+          "work": 234092,
+          "received": 3425042556,
+          "exchange": 11.051468564,
+          "seconds": 86.464627472
+        },
+        {
+          "rank": 27,
+          "work": 232135,
+          "received": 3425089585,
+          "exchange": 11.316495279,
+          "seconds": 86.463644746
+        },
+        {
+          "rank": 28,
+          "work": 232097,
+          "received": 3424873961,
+          "exchange": 11.322242975,
+          "seconds": 86.464476091
+        },
+        {
+          "rank": 29,
+          "work": 235593,
+          "received": 3424623677,
+          "exchange": 11.214339711,
+          "seconds": 86.463718573
+        },
+        {
+          "rank": 30,
+          "work": 232695,
+          "received": 3424943627,
+          "exchange": 11.506599517,
+          "seconds": 86.46355571
+        },
+        {
+          "rank": 31,
+          "work": 230942,
+          "received": 3425082277,
+          "exchange": 11.333501314,
+          "seconds": 86.463361532
+        },
+        {
+          "rank": 32,
+          "work": 229302,
+          "received": 3424936806,
+          "exchange": 11.659099612,
+          "seconds": 86.464700779
+        },
+        {
+          "rank": 33,
+          "work": 225882,
+          "received": 3425652749,
+          "exchange": 11.474987563,
+          "seconds": 86.465032286
+        },
+        {
+          "rank": 34,
+          "work": 228771,
+          "received": 3425289232,
+          "exchange": 11.324576057,
+          "seconds": 86.46411526
+        },
+        {
+          "rank": 35,
+          "work": 227874,
+          "received": 3425382064,
+          "exchange": 10.825379611,
+          "seconds": 86.463769285
+        },
+        {
+          "rank": 36,
+          "work": 233156,
+          "received": 3424876599,
+          "exchange": 11.055926722,
+          "seconds": 86.463594677
+        },
+        {
+          "rank": 37,
+          "work": 229114,
+          "received": 3425070319,
+          "exchange": 9.489061588,
+          "seconds": 86.463311591
+        },
+        {
+          "rank": 38,
+          "work": 228784,
+          "received": 3425145711,
+          "exchange": 10.904128839,
+          "seconds": 86.463529539
+        },
+        {
+          "rank": 39,
+          "work": 228483,
+          "received": 3425259819,
+          "exchange": 10.662825373,
+          "seconds": 86.465096848
+        },
+        {
+          "rank": 40,
+          "work": 231382,
+          "received": 3424961757,
+          "exchange": 11.30245724,
+          "seconds": 86.46361307
+        },
+        {
+          "rank": 41,
+          "work": 233464,
+          "received": 3424681994,
+          "exchange": 10.869136912,
+          "seconds": 86.464161995
+        },
+        {
+          "rank": 42,
+          "work": 232742,
+          "received": 3425024645,
+          "exchange": 11.054026697,
+          "seconds": 86.46334611
+        },
+        {
+          "rank": 43,
+          "work": 231666,
+          "received": 3425192466,
+          "exchange": 11.061498426,
+          "seconds": 86.463511312
+        },
+        {
+          "rank": 44,
+          "work": 231257,
+          "received": 3425160375,
+          "exchange": 11.486680368,
+          "seconds": 86.464160536
+        },
+        {
+          "rank": 45,
+          "work": 232060,
+          "received": 3424866429,
+          "exchange": 11.557835666,
+          "seconds": 86.463958588
+        },
+        {
+          "rank": 46,
+          "work": 231397,
+          "received": 3425165358,
+          "exchange": 11.424681861,
+          "seconds": 86.463622405
+        },
+        {
+          "rank": 47,
+          "work": 231691,
+          "received": 3425026609,
+          "exchange": 11.374625667,
+          "seconds": 86.464068616
+        },
+        {
+          "rank": 48,
+          "work": 232687,
+          "received": 3424925753,
+          "exchange": 11.179413328,
+          "seconds": 86.46070635
+        },
+        {
+          "rank": 49,
+          "work": 231694,
+          "received": 3425154476,
+          "exchange": 11.353392296,
+          "seconds": 86.460495259
+        },
+        {
+          "rank": 50,
+          "work": 232967,
+          "received": 3424780167,
+          "exchange": 11.159886431,
+          "seconds": 86.459912203
+        },
+        {
+          "rank": 51,
+          "work": 232145,
+          "received": 3425082087,
+          "exchange": 11.431359079,
+          "seconds": 86.460907188
+        },
+        {
+          "rank": 52,
+          "work": 231602,
+          "received": 3425194210,
+          "exchange": 11.533316351,
+          "seconds": 86.460056794
+        },
+        {
+          "rank": 53,
+          "work": 232007,
+          "received": 3425064515,
+          "exchange": 11.441521168,
+          "seconds": 86.460755575
+        },
+        {
+          "rank": 54,
+          "work": 231916,
+          "received": 3424817802,
+          "exchange": 11.421145767,
+          "seconds": 86.460052191
+        },
+        {
+          "rank": 55,
+          "work": 231527,
+          "received": 3425189029,
+          "exchange": 11.524378542,
+          "seconds": 86.460507093
+        },
+        {
+          "rank": 56,
+          "work": 232343,
+          "received": 3424967977,
+          "exchange": 11.488507887,
+          "seconds": 86.460390957
+        },
+        {
+          "rank": 57,
+          "work": 231673,
+          "received": 3424994757,
+          "exchange": 11.492635329,
+          "seconds": 86.460687389
+        },
+        {
+          "rank": 58,
+          "work": 231658,
+          "received": 3425010735,
+          "exchange": 11.451762145,
+          "seconds": 86.460500182
+        },
+        {
+          "rank": 59,
+          "work": 232496,
+          "received": 3424961530,
+          "exchange": 11.492315992,
+          "seconds": 86.460022437
+        },
+        {
+          "rank": 60,
+          "work": 231775,
+          "received": 3425068027,
+          "exchange": 11.359240884,
+          "seconds": 86.460717556
+        },
+        {
+          "rank": 61,
+          "work": 232327,
+          "received": 3424963896,
+          "exchange": 11.396572968,
+          "seconds": 86.460849916
+        },
+        {
+          "rank": 62,
+          "work": 232400,
+          "received": 3425138961,
+          "exchange": 11.422375001,
+          "seconds": 86.461341021
+        },
+        {
+          "rank": 63,
+          "work": 232067,
+          "received": 3424774596,
+          "exchange": 11.23770272,
+          "seconds": 86.460947952
+        },
+        {
+          "rank": 64,
+          "work": 230750,
+          "received": 3425026869,
+          "exchange": 11.229637866,
+          "seconds": 86.460779308
+        },
+        {
+          "rank": 65,
+          "work": 231710,
+          "received": 3425041117,
+          "exchange": 11.076790895,
+          "seconds": 86.461282436
+        },
+        {
+          "rank": 66,
+          "work": 231988,
+          "received": 3424886127,
+          "exchange": 11.06484753,
+          "seconds": 86.46059012
+        },
+        {
+          "rank": 67,
+          "work": 232403,
+          "received": 3424900245,
+          "exchange": 10.951189862,
+          "seconds": 86.459934759
+        },
+        {
+          "rank": 68,
+          "work": 231758,
+          "received": 3424969787,
+          "exchange": 11.247972978,
+          "seconds": 86.460263877
+        },
+        {
+          "rank": 69,
+          "work": 231995,
+          "received": 3425010438,
+          "exchange": 11.429312931,
+          "seconds": 86.461884754
+        },
+        {
+          "rank": 70,
+          "work": 231133,
+          "received": 3425044380,
+          "exchange": 11.313573017,
+          "seconds": 86.460954743
+        },
+        {
+          "rank": 71,
+          "work": 228440,
+          "received": 3425352561,
+          "exchange": 11.182595144,
+          "seconds": 86.460310835
+        },
+        {
+          "rank": 72,
+          "work": 230494,
+          "received": 3424889854,
+          "exchange": 10.999379483,
+          "seconds": 86.460172483
+        },
+        {
+          "rank": 73,
+          "work": 229316,
+          "received": 3425131942,
+          "exchange": 10.84548432,
+          "seconds": 86.459954471
+        },
+        {
+          "rank": 74,
+          "work": 227759,
+          "received": 3425408414,
+          "exchange": 10.568889957,
+          "seconds": 86.46041807
+        },
+        {
+          "rank": 75,
+          "work": 229179,
+          "received": 3425204121,
+          "exchange": 10.835852161,
+          "seconds": 86.460151379
+        },
+        {
+          "rank": 76,
+          "work": 229092,
+          "received": 3425149891,
+          "exchange": 10.900126995,
+          "seconds": 86.460349935
+        },
+        {
+          "rank": 77,
+          "work": 230049,
+          "received": 3425116701,
+          "exchange": 10.881990916,
+          "seconds": 86.460191499
+        },
+        {
+          "rank": 78,
+          "work": 230832,
+          "received": 3425113985,
+          "exchange": 11.120510374,
+          "seconds": 86.460202125
+        },
+        {
+          "rank": 79,
+          "work": 231493,
+          "received": 3425043871,
+          "exchange": 11.313805288,
+          "seconds": 86.461802388
+        },
+        {
+          "rank": 80,
+          "work": 234024,
+          "received": 3424619474,
+          "exchange": 11.310833653,
+          "seconds": 86.460288029
+        },
+        {
+          "rank": 81,
+          "work": 231240,
+          "received": 3425269961,
+          "exchange": 11.356251581,
+          "seconds": 86.461592375
+        },
+        {
+          "rank": 82,
+          "work": 233505,
+          "received": 3424958028,
+          "exchange": 11.520741064,
+          "seconds": 86.461525247
+        },
+        {
+          "rank": 83,
+          "work": 231758,
+          "received": 3425087160,
+          "exchange": 11.48787599,
+          "seconds": 86.461441982
+        },
+        {
+          "rank": 84,
+          "work": 232173,
+          "received": 3424990837,
+          "exchange": 11.513176832,
+          "seconds": 86.460155638
+        },
+        {
+          "rank": 85,
+          "work": 232200,
+          "received": 3424917403,
+          "exchange": 11.571218189,
+          "seconds": 86.460145968
+        },
+        {
+          "rank": 86,
+          "work": 231583,
+          "received": 3425016017,
+          "exchange": 11.551285165,
+          "seconds": 86.460654509
+        },
+        {
+          "rank": 87,
+          "work": 230076,
+          "received": 3425179681,
+          "exchange": 11.608717744,
+          "seconds": 86.460580886
+        },
+        {
+          "rank": 88,
+          "work": 231593,
+          "received": 3425030391,
+          "exchange": 11.588785928,
+          "seconds": 86.460030774
+        },
+        {
+          "rank": 89,
+          "work": 230881,
+          "received": 3424897032,
+          "exchange": 11.643879721,
+          "seconds": 86.460076515
+        },
+        {
+          "rank": 90,
+          "work": 232245,
+          "received": 3425012847,
+          "exchange": 11.635952194,
+          "seconds": 86.461055789
+        },
+        {
+          "rank": 91,
+          "work": 233471,
+          "received": 3425048576,
+          "exchange": 11.592614579,
+          "seconds": 86.461104992
+        },
+        {
+          "rank": 92,
+          "work": 232024,
+          "received": 3425126793,
+          "exchange": 11.509644888,
+          "seconds": 86.460075827
+        },
+        {
+          "rank": 93,
+          "work": 232966,
+          "received": 3424736873,
+          "exchange": 11.172178054,
+          "seconds": 86.460830979
+        },
+        {
+          "rank": 94,
+          "work": 234091,
+          "received": 3424739074,
+          "exchange": 10.849925135,
+          "seconds": 86.461497905
+        },
+        {
+          "rank": 95,
+          "work": 237897,
+          "received": 3424436053,
+          "exchange": 9.868240374,
+          "seconds": 86.460434614
+        }
+      ],
+      "wall": 92.43541057198308,
+      "frames": "21426c5274554be13054d7484099fff9058f47559afd22ae66d9694a1ce85f6f",
+      "ledger": "3e19a045d0887cce183c74f499a2fa93bf5ab325f7486239c975855f57074fa5",
+      "steps": 982,
+      "cells": 4918,
+      "epochs": 73,
+      "errors": {
+        "mass_error": 2.6201263381153694e-14,
+        "energy_error": 5.8540937298092e-15,
+        "momentum_error": 5.3045705104381234e-17,
+        "gcl": 1.9999746303511756e-10,
+        "remap": 4.545253062815391e-13
+      },
+      "peak_final": 138.57093976451588,
+      "bytes": 328802026390,
+      "matched": true
+    },
+    {
+      "ranks": 8,
+      "threads": 12,
+      "nodes": 2,
+      "rank_stats": [
+        {
+          "rank": 0,
+          "work": 2792658,
+          "received": 3025939962,
+          "exchange": 3.219474519,
+          "seconds": 67.256856787
+        },
+        {
+          "rank": 1,
+          "work": 2755440,
+          "received": 3027942962,
+          "exchange": 2.83724399,
+          "seconds": 67.255329689
+        },
+        {
+          "rank": 2,
+          "work": 2781350,
+          "received": 3026298250,
+          "exchange": 3.368172338,
+          "seconds": 67.2554219
+        },
+        {
+          "rank": 3,
+          "work": 2775196,
+          "received": 3026776043,
+          "exchange": 3.162696188,
+          "seconds": 67.255329201
+        },
+        {
+          "rank": 4,
+          "work": 2784715,
+          "received": 3026487000,
+          "exchange": 3.076508747,
+          "seconds": 67.2551578
+        },
+        {
+          "rank": 5,
+          "work": 2778746,
+          "received": 3026520966,
+          "exchange": 3.257734141,
+          "seconds": 67.255115281
+        },
+        {
+          "rank": 6,
+          "work": 2768741,
+          "received": 3027337364,
+          "exchange": 3.423571267,
+          "seconds": 67.255149046
+        },
+        {
+          "rank": 7,
+          "work": 2791200,
+          "received": 3025475539,
+          "exchange": 3.09999276,
+          "seconds": 67.255135523
+        }
+      ],
+      "wall": 69.61875857997802,
+      "frames": "21426c5274554be13054d7484099fff9058f47559afd22ae66d9694a1ce85f6f",
+      "ledger": "3e19a045d0887cce183c74f499a2fa93bf5ab325f7486239c975855f57074fa5",
+      "steps": 982,
+      "cells": 4918,
+      "epochs": 73,
+      "errors": {
+        "mass_error": 2.6201263381153694e-14,
+        "energy_error": 5.8540937298092e-15,
+        "momentum_error": 5.3045705104381234e-17,
+        "gcl": 1.9999746303511756e-10,
+        "remap": 4.545253062815391e-13
+      },
+      "peak_final": 138.57093976451588,
+      "bytes": 24212778086,
+      "matched": true
+    }
+  ]
+}

@@ -125,3 +125,7 @@ ledger and the controls. This also needs SciPy. Pass
 `--full-stream WORKFLOW_ROOT/gas-adaptive/state/outputs/frames.gz`
 to `plot_gas.py` with FFmpeg to reproduce the movie. Only five adaptive
 epochs, both comparison endpoints and all six ledgers are retained here.
+
+[Two-node MPI measurements, rank checks and reproduction](slurm/README.md)
+cover the same initial conditions with distributed gas face solves
+and polygon clipping at 96 cores.
