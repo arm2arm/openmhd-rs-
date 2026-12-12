@@ -219,6 +219,8 @@ directory. Provide the original midpoint files as `sphere-N.txt` and
 ```sh
 python3 -B benchmarks/m2/c03/recovery/prepare_cases.py "$CAMPAIGN" staging "$STAGE" --targets "$TARGETS"
 python3 -B benchmarks/m2/c03/recovery/prepare_cases.py "$CAMPAIGN" probes "$PROBES"
+python3 -B benchmarks/m2/c03/recovery/prepare_cases.py "$CAMPAIGN" timing "$TIMING"
+python3 -B benchmarks/m2/c03/recovery/probes.py "$CAMPAIGN" --steps 32
 python3 -B benchmarks/m2/c03/recovery/prepare_cases.py "$CAMPAIGN" accuracy "$ACCURACY"
 ```
 
@@ -270,6 +272,23 @@ minimum pressure 0.005325. Maxima were 6.262e−14 for the gas budgets,
 for projection. The 32³ minimum CFL to step ratios were 1.7174 for the
 blast and 1.6026 for the vortex, both above 1.25. This meets the staging
 requirements for the four separate 64³ comparisons.
+
+## Cost estimate and accuracy run inventory
+
+After the 24 staging rows passed, four independent [32-step probes](../../../tests/reference/m2_c03_recovery/ae975aa17c/timing.json)
+reproduced the four-step prefixes byte for byte. Estimates below multiply
+the elapsed seconds (including initialization and one checkpoint) by the
+ratio of nominal to sampled steps. Queue time, node placement and changes in
+solver cost remain sources of uncertainty. Each accuracy row uses a new
+REANA workflow with 8 CPU cores, 32 GiB and an 85,800 s time limit. No
+probe state is used to initialize the physical comparison.
+
+| Case | Sample seconds | Estimated hours | Full REANA workflow |
+| --- | ---: | ---: | --- |
+| blast-n64-fixed | 204.45 | 1.82 | `e7d14de4-b525-4b66-8138-a4b43339a1e0` |
+| blast-n64-rigid | 81.27 | 0.72 | `6bd89f9a-0345-47db-bad3-7c52024e124b` |
+| vortex-n64-fixed | 199.85 | 10.66 | `f3f12550-ea64-4942-848a-9c99e786ab5e` |
+| vortex-n64-rigid | 72.55 | 3.87 | `950a1c7c-2d63-42a0-85eb-402b5f6384f3` |
 
 ## Why the first two options were rejected
 

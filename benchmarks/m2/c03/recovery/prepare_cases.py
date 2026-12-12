@@ -45,7 +45,7 @@ def materialize(root, row, phase, controls, targets=None):
     """Return the case specification, inputs and required output files."""
     source = root / "compatible"
     n = row["n"]
-    require((n == 64) == (phase != "staging") and phase in ("staging", "probes", "accuracy"),
+    require((n == 64) == (phase != "staging") and phase in ("staging", "probes", "timing", "accuracy"),
             "registered phase")
     inputs = {
         "runtime.gz": (source / "stage/math.gz").read_bytes(),
@@ -61,13 +61,14 @@ def materialize(root, row, phase, controls, targets=None):
             old = json.load(archive.extractfile(f'phase0-1/runs/{row["id"]}/case.json'))
         require(old["targets"] == label, "pinned F02 midpoint")
         inputs["target.gz"] = gzip.compress(path.read_bytes(), mtime=0)
-    key = ("cost-" if phase == "probes" else "rec-") + row["id"].replace("_", "-")
+    prefix = {"probes": "cost-", "timing": "rate-"}.get(phase, "rec-")
+    key = prefix + row["id"].replace("_", "-")
     case = dict(name=key, fixture=driver_fixture(row), n=n, threads=row["threads"], motion=driver_motion(row),
                 cap_count=row["cap_count"], end=float(row["end_time"]), targets=label, matrix=row["id"],
                 flag=controls["flag"], libm=controls["libm_sha256"], **controls["build"])
     outputs = ["run.json", "initial.gz", "trace.gz"]
-    if phase == "probes":
-        case["prefix"] = 4
+    if phase in ("probes", "timing"):
+        case["prefix"] = 4 if phase == "probes" else 32
         outputs.remove("initial.gz")
     if phase == "accuracy":
         case["segment_steps"] = check(controls)["segment_steps"]
@@ -79,7 +80,7 @@ def materialize(root, row, phase, controls, targets=None):
 def prepare(root, phase, targets, output):
     controls = verify(root)
     require(controls["passed"], "matched build, wave and restart controls")
-    if phase == "accuracy":
+    if phase in ("accuracy", "timing"):
         review = campaign(root, None)
         require(review["staging_passed"], "all staging and comparison gates")
     output.mkdir()
@@ -101,7 +102,7 @@ def prepare(root, phase, targets, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("campaign", type=Path)
-    parser.add_argument("phase", choices=("staging", "probes", "accuracy"))
+    parser.add_argument("phase", choices=("staging", "probes", "timing", "accuracy"))
     parser.add_argument("output", type=Path)
     parser.add_argument("--targets", type=Path, help="directory with the six original F02 midpoint files")
     args = parser.parse_args()
