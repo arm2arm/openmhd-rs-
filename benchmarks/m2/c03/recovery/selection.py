@@ -6,8 +6,16 @@ import json
 ROOT = Path(__file__).resolve().parents[4]
 
 
+RECORDS = {
+    "--cartesian-resolved-hlld-v1": "selection.json",
+    "--cartesian-guide-hlld-v1": "selection-guide.json",
+}
+
+
 def check(controls):
-    selection = json.loads(Path(__file__).with_name("selection.json").read_bytes())
+    if controls["flag"] not in RECORDS:
+        raise ValueError("unregistered C03 comparison profile")
+    selection = json.loads(Path(__file__).with_name(RECORDS[controls["flag"]]).read_bytes())
     if selection["schema"] != "openmhd-c03-recovery-selection-v1":
         raise ValueError("unrecognized selection version")
     if not controls["passed"] or any(selection[k] != controls[k] for k in (

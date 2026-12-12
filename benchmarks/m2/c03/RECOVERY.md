@@ -363,3 +363,19 @@ This adds no source of heat or magnetic field. The correction vanishes
 for a uniform pressure or zero mean field. Require exact agreement on
 the zero-mean controls and a distinct restart format. Keep the same
 staging, comparison, and independent divergence rules.
+
+### Guide field preflight
+
+[Second selection](recovery/selection-guide.json) fixes the executable,
+tools and original physical rules before the first staging row for
+`f9395b2ddf`. The [build and workspace](../../../tests/reference/m2_c03_recovery/f9395b2ddf/builds.json)
+passed formatting, strict Clippy, seven focused release tests and 820
+workspace tests on REANA. All [ten ignored cases and the debug restart](../../../tests/reference/m2_c03_recovery/f9395b2ddf/mesh-tests.json)
+passed separately. The [compatibility controls](../../../tests/reference/m2_c03_recovery/f9395b2ddf/prerequisites.json)
+reproduced the eight archived waves on the companion wave executable
+and all sixteen original short C03 controls on the new binary. The four
+blast traces changed under the new option. The twelve zero-mean traces
+matched the resolved profile exactly after stripping the schema name.
+All [two-block restart checks](../../../tests/reference/m2_c03_recovery/f9395b2ddf/restarts.json)
+and [four-step prefixes](../../../tests/reference/m2_c03_recovery/f9395b2ddf/probes.json)
+completed. Use a fresh 24-row staging series on this release.

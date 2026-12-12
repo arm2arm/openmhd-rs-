@@ -330,8 +330,8 @@ def campaign(root, ct_root):
     present = {v["case"]["matrix"] for v in reports.values() if v["case"]["matrix"]}
     complete = required == present
     selected = False
-    if prereq is not None and prereq["flag"] == "--cartesian-resolved-hlld-v1":
-        from selection import check
+    from selection import check, RECORDS
+    if prereq is not None and prereq["flag"] in RECORDS:
         selection = check(prereq)
         require(len(staging) == selection["stage_rows"]
                 and len(required - staging) == selection["accuracy_rows"], "frozen matrix size")

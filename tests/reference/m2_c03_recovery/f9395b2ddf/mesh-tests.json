@@ -1,0 +1,65 @@
+{
+  "source": "f9395b2ddf4b64c59413ce260247de421482d951",
+  "build": "3125461b-43e7-4935-ad31-10e40652e271",
+  "binary": "8679a19b9d4d781d3769650ee1585ba58db02069b8443f58e415617834248fbc",
+  "cases": {
+    "bounded_h1024": {
+      "workflow": "fe0dcbce-d3b1-4d43-b8e0-f613200bb6d4",
+      "stdout": "b891b32e0a677a81a98db7fcb6680334564f10895da6140f84a5c6857a169583"
+    },
+    "bounded_h128": {
+      "workflow": "a2706e24-ce03-4764-8f3c-6f71e6a5f515",
+      "stdout": "19097cfacabe05c8cf8bdcc8bdd638b0c877c513176234dfca0e02889e84adc6"
+    },
+    "bounded_h256": {
+      "workflow": "b6a1633a-d8b6-47da-b090-888eef0aedd5",
+      "stdout": "f10c1d2cb69d7dc77eddfa357230858d2f8cbc91dbfa400b3641f35e506f272b"
+    },
+    "bounded_h512": {
+      "workflow": "65f3e958-929c-4de1-b350-00761db692cd",
+      "stdout": "75afd7ae42eedfd1ae811d719c9d8d42fc396f6eb81e680cc9f6f21c665311b0"
+    },
+    "periodic_h1024": {
+      "workflow": "e594c85d-fde3-4b41-a726-d35c9a3f9d1a",
+      "stdout": "63f8987b47732a92b150555e4853daf98b1c8970a24be9272dddab9010721ac1"
+    },
+    "periodic_h128": {
+      "workflow": "b1de81b9-bf5d-421b-95d5-89f7f72e1942",
+      "stdout": "f62c070d74ee4ad38684d27cb283e773c30e58c29b491da3f062a929d4847ed2"
+    },
+    "periodic_h256": {
+      "workflow": "4e091c58-1a09-4683-800b-7543d4e03664",
+      "stdout": "7e665124dede846fc43e14992951aae3c464fe2de4a6efb4fb8ae138c115aeee"
+    },
+    "periodic_h512": {
+      "workflow": "1d062417-ea48-4bd0-8cd3-b3c023aaa1cb",
+      "stdout": "e6bf2bf6454652deac4d048a3360f2fd9a3759e8d261eb43a8c70f28510bd296"
+    },
+    "rigid_4_cubed_multiple_wraps": {
+      "workflow": "325c008c-aa73-42c0-9bca-8181053f2377",
+      "stdout": "3889e4b64f16c838e0e56d56b18b946649ac473cadadc813ec79e79fc2c09bf2"
+    },
+    "rigid_8_cubed_multiple_wraps": {
+      "workflow": "ef5bcb6b-b83b-4863-ba2e-1a48f24c02b2",
+      "stdout": "8fb9ab58105d2a5e2b6b17b908f9ca1905374810a6083cab3571a643de3aeba9"
+    }
+  },
+  "debug": {
+    "workflow": "d7dc6045-637b-4e03-84ad-250d46c53ac8",
+    "command": {
+      "cmd": [
+        "cargo",
+        "test",
+        "--locked",
+        "-p",
+        "mhd-vector-pot",
+        "--lib",
+        "moving3::tests::quadratic_cell_average_faces_change_the_shared_flux_and_restart_exactly",
+        "--",
+        "--exact"
+      ],
+      "status": 0,
+      "sha": "a66038a4a4b983872648eb651a519463304cf6a8de8a8fd61b36cd7ac291273a"
+    }
+  }
+}
