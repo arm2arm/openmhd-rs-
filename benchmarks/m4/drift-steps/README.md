@@ -87,3 +87,15 @@ for each sample in a mixed interval, empty registers at synchronization
 and no retries. Apply the same positivity, divergence, mean, budget,
 projection and 0.005 relative field error limits. A single CFL-selected
 path gives no temporal order.
+
+## Results, 12 December
+
+Both [cd0f049ec1](../../../tests/reference/m4_drift/cd0f049ec1) and
+[6258cfa6a4](../../../tests/reference/m4_drift/6258cfa6a4) passed all 12
+short and 12 prescribed refinement workflows per build. The magnetic
+orders were about 2.01–2.02. On the same builds both CFL-selected
+cases **failed** the no-retry requirement. Of 31 fixed and 20 rigid
+event rows, 14 and 19 respectively reported a retry. The archived
+`cfl.json` files retain the event rows and original trace hashes.
+The runner completed, but this schedule is ineligible for acceptance.
+See the separate [synchronized MPI comparisons](slurm/README.md).

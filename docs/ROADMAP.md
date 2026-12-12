@@ -17,6 +17,14 @@ regular periodic grids with fixed or rigid-rest coordinates. The original
 9 December decision and solver defaults stand. Full M2 still requires
 irregular and deforming geometry.
 
+[Individual MHD timesteps](../benchmarks/m4/drift-steps/README.md)
+passed the short controls and prescribed two-level refinement.
+Both initial fluid-selected schedules failed the no-retry check.
+[Rank-owned 3D face sweeps](../benchmarks/m4/drift-steps/slurm/README.md)
+reproduced four synchronized serial continuations on 96 cores, including
+a change of rank layout at restart. Distributed state and mixed-clock
+MPI evolution remain open.
+
 ![C03 progress on each build, completed rigid vortex margins and smaller diagnostics](images/c03_recovery_20261212/progress.png)
 
 | C03 case | Drift release | Evidence |

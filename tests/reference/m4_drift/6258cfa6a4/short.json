@@ -1,0 +1,1258 @@
+{
+  "phase": "short",
+  "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+  "build": {
+    "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+    "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+    "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19"
+  },
+  "cases": {
+    "time-vortex-fixed-global-4": {
+      "workflow": "f19ec554-4142-4975-bcf5-4b29079141a0",
+      "inputs": "b658a3880f8154b8d3c116ceb634d78f83a60fe2e94ca57e4e251cc2d6225926",
+      "result": "a6d67dfc2e852b373fcbe633315b71d8b71d8b2b6e91f7c156558c9a91b219eb",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 4,
+          "end": 0.001953125,
+          "fixture": "periodic-orszag-tang-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "global",
+          "motion": "fixed",
+          "n": 8,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 2
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "evolve",
+              "periodic-orszag-tang-v1",
+              "8",
+              "2",
+              "fixed",
+              "0.001953125",
+              "4"
+            ],
+            "seconds": 0.10880154196638614,
+            "status": 0,
+            "stdout": "4e2efdfa7c59b16d73db554246b22f049845cab699cd139d76bf18a1ea26c1c3",
+            "stderr": "M4_TIMING 0.032553377\n"
+          }
+        ],
+        "trace": "4e2efdfa7c59b16d73db554246b22f049845cab699cd139d76bf18a1ea26c1c3",
+        "compressed": "337c336ea2409c901ff9573cccff700c9375ecc4621fdfba707bfe6d876f4304"
+      },
+      "diagnostics": {
+        "events": 4,
+        "worst_budget": 1.909200571972606e-15,
+        "min_density": 0.22046456949466273,
+        "min_pressure": 0.13273898891070274,
+        "max_projection": 4.8505044666090934e-15,
+        "divergence": {
+          "cell_ls": 0.0008654267476958343,
+          "face_mean": 0.0008654267476958398,
+          "face_limited": 0.00141868793684891
+        },
+        "totals": [
+          0.2210485320720769,
+          3.604972223514302e-18,
+          -3.4423418976414766e-18,
+          -6.708500942254059e-19,
+          0.3489071942225743
+        ],
+        "scales": [
+          0.22104853207207573,
+          0.3927478150474842,
+          0.3927478150474842,
+          0.3927478150474842,
+          0.3489071942225732
+        ],
+        "endpoint": "ad972246b6c4c8494e9282baae139dff2bea15eede6ffdb642a0d1cfb8ff58cf"
+      }
+    },
+    "time-vortex-fixed-equal-4": {
+      "workflow": "436507ea-2855-4087-a153-96725f8bc5c4",
+      "inputs": "b92432c0647e24c2d1b9d09f51e0a7062169003414f8d8b80f243a0464492710",
+      "result": "282866f69035c2c97345d1665dad3973b59ffc2024544f5bb52049aa71b430b2",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 4,
+          "end": 0.001953125,
+          "fixture": "periodic-orszag-tang-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "equal",
+          "motion": "fixed",
+          "n": 8,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 2
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "evolve",
+              "periodic-orszag-tang-v1",
+              "8",
+              "2",
+              "fixed",
+              "0.001953125",
+              "4"
+            ],
+            "seconds": 0.11134150199359283,
+            "status": 0,
+            "stdout": "84ec3ff6a64d87fbc45cacfee5fc678cc257a1fa1b4b3b24961cd0b84e7ac927",
+            "stderr": "M4_TIMING 0.035439310\n"
+          }
+        ],
+        "trace": "84ec3ff6a64d87fbc45cacfee5fc678cc257a1fa1b4b3b24961cd0b84e7ac927",
+        "compressed": "77c66f880e03177fb558c493755a81b02115d11705c908d3c6ff587990b85d10"
+      },
+      "diagnostics": {
+        "events": 4,
+        "worst_budget": 5.39922043491739e-15,
+        "min_density": 0.22046456949466273,
+        "min_pressure": 0.13273898891070274,
+        "max_projection": 4.8505044666090934e-15,
+        "divergence": {
+          "cell_ls": 0.0008654267476958343,
+          "face_mean": 0.0008654267476958398,
+          "face_limited": 0.00141868793684891
+        },
+        "totals": [
+          0.2210485320720769,
+          3.604972223514302e-18,
+          -3.4423418976414766e-18,
+          -6.708500942254059e-19,
+          0.3489071942225743
+        ],
+        "scales": [
+          0.22104853207207573,
+          0.3927478150474842,
+          0.3927478150474842,
+          0.3927478150474842,
+          0.3489071942225732
+        ],
+        "endpoint": "ad972246b6c4c8494e9282baae139dff2bea15eede6ffdb642a0d1cfb8ff58cf",
+        "cell_closes": 2048,
+        "posts": 6144,
+        "mixed_posts": 0,
+        "samples": 12288,
+        "riemann_calls": 12288,
+        "projections": 8
+      }
+    },
+    "time-vortex-fixed-restart-4": {
+      "workflow": "75582a21-13ed-4872-9aa4-0661dfda087c",
+      "inputs": "64a49fa227eb0516a27ca887cf32a138463fca3ba4a0e78fb273edee6e0c4f52",
+      "result": "b20987e081552b76466c7fdf1f9d426d00342ebece37c39912a109519da6ff7f",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 4,
+          "end": 0.001953125,
+          "fixture": "periodic-orszag-tang-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "restart",
+          "motion": "fixed",
+          "n": 8,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 2
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "--half-box-clocks-v1",
+              "segment",
+              "periodic-orszag-tang-v1",
+              "8",
+              "2",
+              "fixed",
+              "0.001953125",
+              "4",
+              "16",
+              "direct"
+            ],
+            "seconds": 0.4359965422190726,
+            "status": 0,
+            "stdout": "ebaf3ed26ba63861054dc489053b74ed184db2a37bf5e862c8363b3022ddfe6c",
+            "stderr": "M4_TIMING 0.089714251\nLOCAL_CHECKPOINT 0 16 1 86655 c3ea4987a276df4449d46e30dce84555fc284cad74dd5c20b5f6f07cff13d202 -\n"
+          },
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "--half-box-clocks-v1",
+              "segment",
+              "periodic-orszag-tang-v1",
+              "8",
+              "2",
+              "fixed",
+              "0.001953125",
+              "4",
+              "2",
+              "partial"
+            ],
+            "seconds": 0.3158442690037191,
+            "status": 0,
+            "stdout": "7c93fddd848f571a169578e7b25790932e4ce36631ffd9f4f517a6596bc4e090",
+            "stderr": "M4_TIMING 0.012007404\nLOCAL_CHECKPOINT 0 2 0 279783 ce543b4b003ca232d420255cc4f9f3b06debfa0359ef7e2e0d96a53ae1938b79 -\n"
+          },
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "resume",
+              "periodic-orszag-tang-v1",
+              "8",
+              "1",
+              "fixed",
+              "0.001953125",
+              "4",
+              "14",
+              "partial",
+              "wrong"
+            ],
+            "seconds": 0.33894163416698575,
+            "status": 1,
+            "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr": "Error: \"MHD local-step checkpoint belongs to a different evolution\"\n"
+          },
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--mhd-local-steps-v1",
+              "resume",
+              "periodic-orszag-tang-v1",
+              "8",
+              "1",
+              "fixed",
+              "0.001953125",
+              "4",
+              "14",
+              "partial",
+              "wrong"
+            ],
+            "seconds": 0.3606257517822087,
+            "status": 1,
+            "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr": "Error: \"MHD local-step checkpoint belongs to a different evolution\"\n"
+          },
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "--half-box-clocks-v1",
+              "resume",
+              "periodic-orszag-tang-v1",
+              "8",
+              "1",
+              "fixed",
+              "0.001953125",
+              "4",
+              "14",
+              "partial",
+              "resumed"
+            ],
+            "seconds": 0.5323253571987152,
+            "status": 0,
+            "stdout": "0a474957bf80a67eadf21b935e83e0b1f00fbe58121296f151ed67682fe4ce60",
+            "stderr": "M4_TIMING 0.133973587\nLOCAL_CHECKPOINT 2 16 1 86655 c3ea4987a276df4449d46e30dce84555fc284cad74dd5c20b5f6f07cff13d202 ce543b4b003ca232d420255cc4f9f3b06debfa0359ef7e2e0d96a53ae1938b79\n"
+          }
+        ],
+        "checkpoint": "c3ea4987a276df4449d46e30dce84555fc284cad74dd5c20b5f6f07cff13d202",
+        "pending": 128,
+        "trace": "ebaf3ed26ba63861054dc489053b74ed184db2a37bf5e862c8363b3022ddfe6c",
+        "compressed": "72b60df8c766657dd96e6cddec7812b28cb186bb7ab690526b9cde52948c3de5"
+      },
+      "diagnostics": {
+        "events": 16,
+        "worst_budget": 5.775910232702324e-15,
+        "min_density": 0.22046458521609805,
+        "min_pressure": 0.13273947651799053,
+        "max_projection": 4.807841715006858e-15,
+        "divergence": {
+          "cell_ls": 0.0008654239257901386,
+          "face_mean": 0.0008654239257901451,
+          "face_limited": 0.0014186911989725395
+        },
+        "totals": [
+          0.2210485320720769,
+          2.8731357570865868e-18,
+          -3.3610267347050637e-18,
+          -8.538092108323347e-19,
+          0.3489071942225743
+        ],
+        "scales": [
+          0.22104853207207573,
+          0.3927478150474842,
+          0.3927478150474842,
+          0.3927478150474842,
+          0.3489071942225732
+        ],
+        "endpoint": "127b8ebe8a4ffc771ac10cb5b924afd96c4215ce8262d680dcf5e0e565eac6a4",
+        "cell_closes": 3072,
+        "posts": 9472,
+        "mixed_posts": 1024,
+        "samples": 9472,
+        "riemann_calls": 24576,
+        "projections": 16
+      }
+    },
+    "time-vortex-rigid-rest-global-4": {
+      "workflow": "76204837-b003-4565-b1e5-3f9bab206e4b",
+      "inputs": "6377cb50004d399a7ba40eb59c197be6734fd222af65f34b0ba4c1d27401205c",
+      "result": "62979450db8b25fad9419c1a768309d92bdc7d664f9c725a8c37f8a45394778e",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 4,
+          "end": 0.001953125,
+          "fixture": "periodic-orszag-tang-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "global",
+          "motion": "rigid-rest",
+          "n": 8,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 2
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "evolve",
+              "periodic-orszag-tang-v1",
+              "8",
+              "2",
+              "rigid-rest",
+              "0.001953125",
+              "4"
+            ],
+            "seconds": 0.11038479598937556,
+            "status": 0,
+            "stdout": "5901a5e8c6cd17130e6452cff1208a972b46a5356ebfc68e295cfd6327d9aef3",
+            "stderr": "M4_TIMING 0.034566750\n"
+          }
+        ],
+        "trace": "5901a5e8c6cd17130e6452cff1208a972b46a5356ebfc68e295cfd6327d9aef3",
+        "compressed": "3395113fde12cd70b5bda86b45341e1d95d22f9a7bd6da0c71706d757d2d7c35"
+      },
+      "diagnostics": {
+        "events": 4,
+        "worst_budget": 2.511265318566228e-15,
+        "min_density": 0.22046304377139214,
+        "min_pressure": 0.132523315150244,
+        "max_projection": 3.4262001797127453e-15,
+        "divergence": {
+          "cell_ls": 0.0008656887407092344,
+          "face_mean": 0.0008656887407092413,
+          "face_limited": 0.0014079780737091248
+        },
+        "totals": [
+          0.2210485320720769,
+          -0.11052426603603845,
+          0.055262133018019216,
+          -0.02763106650900961,
+          0.38517296901564946
+        ],
+        "scales": [
+          0.22104853207207573,
+          0.412654624098053,
+          0.412654624098053,
+          0.412654624098053,
+          0.38517296901565073
+        ],
+        "endpoint": "92835c2d8b3b75bf575e8d41df8189ff16f44694a7f3eaf7b2a5f1a04ac81306"
+      }
+    },
+    "time-vortex-rigid-rest-equal-4": {
+      "workflow": "3e715541-fa2b-4abe-b2fd-30ff8e4bad96",
+      "inputs": "f1e493ee0cae3e70bfbad683be7205a7c15432506052254e5336519e0f85b7d7",
+      "result": "31005493e5ffc4d44d7f3abf723825859bf209defebb5ef6d0e5bb3a60a2670b",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 4,
+          "end": 0.001953125,
+          "fixture": "periodic-orszag-tang-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "equal",
+          "motion": "rigid-rest",
+          "n": 8,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 2
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "evolve",
+              "periodic-orszag-tang-v1",
+              "8",
+              "2",
+              "rigid-rest",
+              "0.001953125",
+              "4"
+            ],
+            "seconds": 0.11243491800269112,
+            "status": 0,
+            "stdout": "e4cbf19b81ad4ffcde269e9280ffeb4d92fed4453d6c52ff2ef8311aafb5ad03",
+            "stderr": "M4_TIMING 0.035432099\n"
+          }
+        ],
+        "trace": "e4cbf19b81ad4ffcde269e9280ffeb4d92fed4453d6c52ff2ef8311aafb5ad03",
+        "compressed": "43d1fdd2b2ed0bbb7faad8b6f512413abcee7a79ace66cbe65b5d3e4e50b0be1"
+      },
+      "diagnostics": {
+        "events": 4,
+        "worst_budget": 6.027036764558947e-15,
+        "min_density": 0.22046304377139214,
+        "min_pressure": 0.132523315150244,
+        "max_projection": 3.4262001797127453e-15,
+        "divergence": {
+          "cell_ls": 0.0008656887407092344,
+          "face_mean": 0.0008656887407092413,
+          "face_limited": 0.0014079780737091248
+        },
+        "totals": [
+          0.2210485320720769,
+          -0.11052426603603845,
+          0.055262133018019216,
+          -0.02763106650900961,
+          0.38517296901564946
+        ],
+        "scales": [
+          0.22104853207207573,
+          0.412654624098053,
+          0.412654624098053,
+          0.412654624098053,
+          0.38517296901565073
+        ],
+        "endpoint": "92835c2d8b3b75bf575e8d41df8189ff16f44694a7f3eaf7b2a5f1a04ac81306",
+        "cell_closes": 2048,
+        "posts": 6144,
+        "mixed_posts": 0,
+        "samples": 12288,
+        "riemann_calls": 12288,
+        "projections": 8
+      }
+    },
+    "time-vortex-rigid-rest-restart-4": {
+      "workflow": "519ced78-5883-4741-bfed-97f14144c9b2",
+      "inputs": "d1d968bbe0bdfeb352433f5f5f5d14938cafdf0a486a97779c81a62fee1d3c91",
+      "result": "5ba9f723a790a891ca887c8594c2edb4b999a8ae0b03682f8ddc43ab3b8e163f",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 4,
+          "end": 0.001953125,
+          "fixture": "periodic-orszag-tang-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "restart",
+          "motion": "rigid-rest",
+          "n": 8,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 2
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "--half-box-clocks-v1",
+              "segment",
+              "periodic-orszag-tang-v1",
+              "8",
+              "2",
+              "rigid-rest",
+              "0.001953125",
+              "4",
+              "16",
+              "direct"
+            ],
+            "seconds": 0.1613010229775682,
+            "status": 0,
+            "stdout": "8954bff4f71ad42113cfce2191fe595227349658bb9b05107bfde3b683b2e76c",
+            "stderr": "M4_TIMING 0.044645035\nLOCAL_CHECKPOINT 0 16 1 86655 7d739941330d829cc6a133518a5f7e0365e3f93f07869c613addf6a202917f7b -\n"
+          },
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "--half-box-clocks-v1",
+              "segment",
+              "periodic-orszag-tang-v1",
+              "8",
+              "2",
+              "rigid-rest",
+              "0.001953125",
+              "4",
+              "2",
+              "partial"
+            ],
+            "seconds": 0.12377638398902491,
+            "status": 0,
+            "stdout": "d059a4c46771459843b1665d050f15f0b1c20a4f97ffa375f1ddf78221874267",
+            "stderr": "M4_TIMING 0.007942511\nLOCAL_CHECKPOINT 0 2 0 279783 b6e8548ba74317ecc204a67b5afb5ec0a3fa3f55f7f935a9aa5e42032f4e70b8 -\n"
+          },
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "resume",
+              "periodic-orszag-tang-v1",
+              "8",
+              "1",
+              "rigid-rest",
+              "0.001953125",
+              "4",
+              "14",
+              "partial",
+              "wrong"
+            ],
+            "seconds": 0.09727348102023825,
+            "status": 1,
+            "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr": "Error: \"MHD local-step checkpoint belongs to a different evolution\"\n"
+          },
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--mhd-local-steps-v1",
+              "resume",
+              "periodic-orszag-tang-v1",
+              "8",
+              "1",
+              "rigid-rest",
+              "0.001953125",
+              "4",
+              "14",
+              "partial",
+              "wrong"
+            ],
+            "seconds": 0.08693844795925543,
+            "status": 1,
+            "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr": "Error: \"MHD local-step checkpoint belongs to a different evolution\"\n"
+          },
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "--half-box-clocks-v1",
+              "resume",
+              "periodic-orszag-tang-v1",
+              "8",
+              "1",
+              "rigid-rest",
+              "0.001953125",
+              "4",
+              "14",
+              "partial",
+              "resumed"
+            ],
+            "seconds": 0.21251732198288664,
+            "status": 0,
+            "stdout": "46b4319c3cafbffd57a01de07a0f626c5edcaa9371351cdb8164919f831591e3",
+            "stderr": "M4_TIMING 0.062741027\nLOCAL_CHECKPOINT 2 16 1 86655 7d739941330d829cc6a133518a5f7e0365e3f93f07869c613addf6a202917f7b b6e8548ba74317ecc204a67b5afb5ec0a3fa3f55f7f935a9aa5e42032f4e70b8\n"
+          }
+        ],
+        "checkpoint": "7d739941330d829cc6a133518a5f7e0365e3f93f07869c613addf6a202917f7b",
+        "pending": 128,
+        "trace": "8954bff4f71ad42113cfce2191fe595227349658bb9b05107bfde3b683b2e76c",
+        "compressed": "75f4ef1ec2cc5e6e3852c4688fc8e54b435529a14923dfdb431a014222e99a9d"
+      },
+      "diagnostics": {
+        "events": 16,
+        "worst_budget": 5.39922043491739e-15,
+        "min_density": 0.2204630489718606,
+        "min_pressure": 0.13252444499735866,
+        "max_projection": 3.330404204065502e-15,
+        "divergence": {
+          "cell_ls": 0.0008656843822734445,
+          "face_mean": 0.0008656843822734459,
+          "face_limited": 0.0014079774500119807
+        },
+        "totals": [
+          0.2210485320720769,
+          -0.11052426603603845,
+          0.055262133018019216,
+          -0.02763106650900961,
+          0.38517296901564946
+        ],
+        "scales": [
+          0.22104853207207573,
+          0.412654624098053,
+          0.412654624098053,
+          0.412654624098053,
+          0.38517296901565073
+        ],
+        "endpoint": "b43fc21c36ce792ce5732b81337e544bcfeaced02427ee29f94fc5a07c084169",
+        "cell_closes": 3072,
+        "posts": 9472,
+        "mixed_posts": 1024,
+        "samples": 9472,
+        "riemann_calls": 24576,
+        "projections": 16
+      }
+    },
+    "time-blast-fixed-global-4": {
+      "workflow": "c99ed76a-1456-43f9-90b8-d2026c8a3ea7",
+      "inputs": "1601f059c8971931ef77f65da6791e0cdb699d1fa398cbe1ef18819f192f5b48",
+      "result": "150d532c8b8650201630d1faadb6dcd439509109aa4abe670b93c6d323d6554d",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 4,
+          "end": 0.0001220703125,
+          "fixture": "periodic-blast-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "global",
+          "motion": "fixed",
+          "n": 8,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 2
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "evolve",
+              "periodic-blast-v1",
+              "8",
+              "2",
+              "fixed",
+              "0.0001220703125",
+              "4"
+            ],
+            "seconds": 0.11412233696319163,
+            "status": 0,
+            "stdout": "ac79736b549e79643ef9fc594a5fb176bf00cb6d9131c0c95b0305c400dea1b8",
+            "stderr": "M4_TIMING 0.037761031\n"
+          }
+        ],
+        "trace": "ac79736b549e79643ef9fc594a5fb176bf00cb6d9131c0c95b0305c400dea1b8",
+        "compressed": "19b4cf9d29e30d4b757e59c94c4c9e3c713adcfc8dd7df9c638ee04ba50860b3"
+      },
+      "diagnostics": {
+        "events": 4,
+        "worst_budget": 2.9044684916540026e-15,
+        "min_density": 0.9999306767323685,
+        "min_pressure": 0.9995464406942414,
+        "max_projection": 2.2150505293438447e-14,
+        "divergence": {
+          "cell_ls": 4.3995057110742074e-07,
+          "face_mean": 4.3995057110772335e-07,
+          "face_limited": 3.9305308491510036e-07
+        },
+        "totals": [
+          1.0,
+          1.8151848463493974e-22,
+          4.168457143513075e-22,
+          2.806269843251387e-20,
+          53.82031249999999
+        ],
+        "scales": [
+          1.0,
+          10.375,
+          10.375,
+          10.375,
+          53.82031249999999
+        ],
+        "endpoint": "28e4a686dea7977b3fe89f6afe39e47393f30a1f4d46437169768367478a787b"
+      }
+    },
+    "time-blast-fixed-equal-4": {
+      "workflow": "290d5156-b40a-4a11-9007-6a84993dd3e5",
+      "inputs": "7cc3d8965587499d0cb82d645db542815dcc537eeaea01747d243921f89c61a9",
+      "result": "fef97531c779111ce6d2c27562b7aaafaae081b8b90e6987a17be475ec798148",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 4,
+          "end": 0.0001220703125,
+          "fixture": "periodic-blast-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "equal",
+          "motion": "fixed",
+          "n": 8,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 2
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "evolve",
+              "periodic-blast-v1",
+              "8",
+              "2",
+              "fixed",
+              "0.0001220703125",
+              "4"
+            ],
+            "seconds": 0.33660768810659647,
+            "status": 0,
+            "stdout": "31dd42ccc293d76e17dcb96424b1fc97705c0ab00f8a568c1f6e4ca56a999aa2",
+            "stderr": "M4_TIMING 0.078968958\n"
+          }
+        ],
+        "trace": "31dd42ccc293d76e17dcb96424b1fc97705c0ab00f8a568c1f6e4ca56a999aa2",
+        "compressed": "70cce2175937745013b3c16323562e76ecdb942328c67c89e230c8a4defba004"
+      },
+      "diagnostics": {
+        "events": 4,
+        "worst_budget": 2.9044684916540026e-15,
+        "min_density": 0.9999306767323685,
+        "min_pressure": 0.9995464406942414,
+        "max_projection": 2.2150505293438447e-14,
+        "divergence": {
+          "cell_ls": 4.3995057110742074e-07,
+          "face_mean": 4.3995057110772335e-07,
+          "face_limited": 3.9305308491510036e-07
+        },
+        "totals": [
+          1.0,
+          1.8151848463493974e-22,
+          4.168457143513075e-22,
+          2.806269843251387e-20,
+          53.82031249999999
+        ],
+        "scales": [
+          1.0,
+          10.375,
+          10.375,
+          10.375,
+          53.82031249999999
+        ],
+        "endpoint": "28e4a686dea7977b3fe89f6afe39e47393f30a1f4d46437169768367478a787b",
+        "cell_closes": 2048,
+        "posts": 6144,
+        "mixed_posts": 0,
+        "samples": 12288,
+        "riemann_calls": 24576,
+        "projections": 8
+      }
+    },
+    "time-blast-fixed-restart-4": {
+      "workflow": "e0e9dccf-bf37-4709-bf23-f086999528a5",
+      "inputs": "91fe813670025eda567fae7bf144e0bb58415d0512ef39cd57e34e6b5acccda5",
+      "result": "a7ef1d99828171942d08d2fef720f8bbc6c7281435a742bee6db67923c4f6ab6",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 4,
+          "end": 0.0001220703125,
+          "fixture": "periodic-blast-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "restart",
+          "motion": "fixed",
+          "n": 8,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 2
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "--half-box-clocks-v1",
+              "segment",
+              "periodic-blast-v1",
+              "8",
+              "2",
+              "fixed",
+              "0.0001220703125",
+              "4",
+              "16",
+              "direct"
+            ],
+            "seconds": 0.15021032799268141,
+            "status": 0,
+            "stdout": "c784bede159217b24e6ebe134f9daf51644cf38961e9a2bf9da2483e316c789c",
+            "stderr": "M4_TIMING 0.050145043\nLOCAL_CHECKPOINT 0 16 1 86655 98a1f66f077894da9f4859d867f31a41cbd3cb961b260bc13b78c44387fc2405 -\n"
+          },
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "--half-box-clocks-v1",
+              "segment",
+              "periodic-blast-v1",
+              "8",
+              "2",
+              "fixed",
+              "0.0001220703125",
+              "4",
+              "2",
+              "partial"
+            ],
+            "seconds": 0.11733237199950963,
+            "status": 0,
+            "stdout": "06bf4792147835d9b6a5b7c4ad25d468d15ab1c283c8800bc946dda312f5e83d",
+            "stderr": "M4_TIMING 0.007995181\nLOCAL_CHECKPOINT 0 2 0 279783 12777f10b9f9e2f436fe78b0c9ed94f47243f04d176ead21d2aec492d3d59be1 -\n"
+          },
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "resume",
+              "periodic-blast-v1",
+              "8",
+              "1",
+              "fixed",
+              "0.0001220703125",
+              "4",
+              "14",
+              "partial",
+              "wrong"
+            ],
+            "seconds": 0.08390680298907682,
+            "status": 1,
+            "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr": "Error: \"MHD local-step checkpoint belongs to a different evolution\"\n"
+          },
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--mhd-local-steps-v1",
+              "resume",
+              "periodic-blast-v1",
+              "8",
+              "1",
+              "fixed",
+              "0.0001220703125",
+              "4",
+              "14",
+              "partial",
+              "wrong"
+            ],
+            "seconds": 0.0815949720563367,
+            "status": 1,
+            "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr": "Error: \"MHD local-step checkpoint belongs to a different evolution\"\n"
+          },
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "--half-box-clocks-v1",
+              "resume",
+              "periodic-blast-v1",
+              "8",
+              "1",
+              "fixed",
+              "0.0001220703125",
+              "4",
+              "14",
+              "partial",
+              "resumed"
+            ],
+            "seconds": 0.19889138400321826,
+            "status": 0,
+            "stdout": "05ad0be98dbd32b50e682404ff8b2498462828a738da9e4009b836bf5c4ce6db",
+            "stderr": "M4_TIMING 0.078138594\nLOCAL_CHECKPOINT 2 16 1 86655 98a1f66f077894da9f4859d867f31a41cbd3cb961b260bc13b78c44387fc2405 12777f10b9f9e2f436fe78b0c9ed94f47243f04d176ead21d2aec492d3d59be1\n"
+          }
+        ],
+        "checkpoint": "98a1f66f077894da9f4859d867f31a41cbd3cb961b260bc13b78c44387fc2405",
+        "pending": 128,
+        "trace": "c784bede159217b24e6ebe134f9daf51644cf38961e9a2bf9da2483e316c789c",
+        "compressed": "daa8dadbe0084b9e0e58a0892b47be29bc121b146a6524dbd4a9fb89b127db21"
+      },
+      "diagnostics": {
+        "events": 16,
+        "worst_budget": 1.5842555409021832e-15,
+        "min_density": 0.9999306833311635,
+        "min_pressure": 0.9995125505459679,
+        "max_projection": 2.2572876396198333e-14,
+        "divergence": {
+          "cell_ls": 4.170655509980689e-07,
+          "face_mean": 4.170655509950362e-07,
+          "face_limited": 4.1112233315191074e-07
+        },
+        "totals": [
+          1.0,
+          -7.740624825037248e-20,
+          1.3079030071073986e-20,
+          7.944539345926096e-20,
+          53.82031249999999
+        ],
+        "scales": [
+          1.0,
+          10.375,
+          10.375,
+          10.375,
+          53.82031249999999
+        ],
+        "endpoint": "9a897e0c431a17c0b60559945dc6d655608b2f8aff407a1a809af98e691db7b9",
+        "cell_closes": 3072,
+        "posts": 9472,
+        "mixed_posts": 1024,
+        "samples": 9472,
+        "riemann_calls": 49152,
+        "projections": 16
+      }
+    },
+    "time-blast-rigid-rest-global-4": {
+      "workflow": "e433c522-d11f-4385-9c23-d77d4560de0d",
+      "inputs": "2e7e7430885742126e7b46f9a06e491853e3ce6f671fac821e1c78a775aba40c",
+      "result": "384b841aceb66ab34c4fddf1f98d1c053380cf65dc98e8e4adae5d792800d763",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 4,
+          "end": 0.0001220703125,
+          "fixture": "periodic-blast-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "global",
+          "motion": "rigid-rest",
+          "n": 8,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 2
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "evolve",
+              "periodic-blast-v1",
+              "8",
+              "2",
+              "rigid-rest",
+              "0.0001220703125",
+              "4"
+            ],
+            "seconds": 0.10928726999554783,
+            "status": 0,
+            "stdout": "7c867c6ecbbfee63a32cfa7bcf555491343cc7aa58cbe050f46db2a6c6c8f550",
+            "stderr": "M4_TIMING 0.032334356\n"
+          }
+        ],
+        "trace": "7c867c6ecbbfee63a32cfa7bcf555491343cc7aa58cbe050f46db2a6c6c8f550",
+        "compressed": "50fa4b0f3d0f59ea6499e4bb595315a27cd81dcae90b9e1a38875b3603e45fa5"
+      },
+      "diagnostics": {
+        "events": 4,
+        "worst_budget": 1.8426810166166422e-15,
+        "min_density": 0.9999262649086897,
+        "min_pressure": 0.9994910565387349,
+        "max_projection": 2.2771262337075052e-14,
+        "divergence": {
+          "cell_ls": 4.433610345885071e-07,
+          "face_mean": 4.433610345874468e-07,
+          "face_limited": 4.051002386633993e-07
+        },
+        "totals": [
+          1.0,
+          -0.5,
+          0.25,
+          -0.125,
+          53.98437499999999
+        ],
+        "scales": [
+          1.0,
+          10.390801220310202,
+          10.390801220310202,
+          10.390801220310202,
+          53.98437499999999
+        ],
+        "endpoint": "fc9442553048ab8b27337f5128e1ec45ea11ddcb2c2c7b0d7b5db86b461399fa"
+      }
+    },
+    "time-blast-rigid-rest-equal-4": {
+      "workflow": "af3b8b49-10e9-4165-9e12-09d67af736f2",
+      "inputs": "df4ad78a2d181f58c70d57ba2494f0c184cfc8d1489520a57d068eef1e67567c",
+      "result": "00f80f6c81537c8ff25bba5302aa563c548a549c7f7f1c486c67bef332713ba6",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 4,
+          "end": 0.0001220703125,
+          "fixture": "periodic-blast-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "equal",
+          "motion": "rigid-rest",
+          "n": 8,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 2
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "evolve",
+              "periodic-blast-v1",
+              "8",
+              "2",
+              "rigid-rest",
+              "0.0001220703125",
+              "4"
+            ],
+            "seconds": 0.12194658297812566,
+            "status": 0,
+            "stdout": "c0707a68251090dcc8f63bac0ab7c700d5704d375c23950a6cdf4b57b5b4180e",
+            "stderr": "M4_TIMING 0.040939042\n"
+          }
+        ],
+        "trace": "c0707a68251090dcc8f63bac0ab7c700d5704d375c23950a6cdf4b57b5b4180e",
+        "compressed": "bbfe754aae9fd3de6995df39a03943ee387835c91e451b2958d17945de531997"
+      },
+      "diagnostics": {
+        "events": 4,
+        "worst_budget": 6.661338147750939e-16,
+        "min_density": 0.9999262649086897,
+        "min_pressure": 0.9994910565387349,
+        "max_projection": 2.2771262337075052e-14,
+        "divergence": {
+          "cell_ls": 4.433610345885071e-07,
+          "face_mean": 4.433610345874468e-07,
+          "face_limited": 4.051002386633993e-07
+        },
+        "totals": [
+          1.0,
+          -0.5,
+          0.25,
+          -0.125,
+          53.98437499999999
+        ],
+        "scales": [
+          1.0,
+          10.390801220310202,
+          10.390801220310202,
+          10.390801220310202,
+          53.98437499999999
+        ],
+        "endpoint": "fc9442553048ab8b27337f5128e1ec45ea11ddcb2c2c7b0d7b5db86b461399fa",
+        "cell_closes": 2048,
+        "posts": 6144,
+        "mixed_posts": 0,
+        "samples": 12288,
+        "riemann_calls": 24576,
+        "projections": 8
+      }
+    },
+    "time-blast-rigid-rest-restart-4": {
+      "workflow": "3fb746c6-f954-430e-9246-7d18d7fd4af3",
+      "inputs": "256138418475e63a80fab5d3b464fd4c9f40b8cec982a571d3a721861d59014c",
+      "result": "40b5a0b521cfbeb2ee2372d940235942721445c4fe70a9db0ed0532903ba1d22",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 4,
+          "end": 0.0001220703125,
+          "fixture": "periodic-blast-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "restart",
+          "motion": "rigid-rest",
+          "n": 8,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 2
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "--half-box-clocks-v1",
+              "segment",
+              "periodic-blast-v1",
+              "8",
+              "2",
+              "rigid-rest",
+              "0.0001220703125",
+              "4",
+              "16",
+              "direct"
+            ],
+            "seconds": 0.17362911702366546,
+            "status": 0,
+            "stdout": "cedb1f245298eb8b1093f14e199684a7105cfcab05515071d7651e4eb704363e",
+            "stderr": "M4_TIMING 0.042089676\nLOCAL_CHECKPOINT 0 16 1 86655 9c046453ef3965eb3a5ce4a0d5549bf7fef5daf98dfc6613a1b39328df15234b -\n"
+          },
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "--half-box-clocks-v1",
+              "segment",
+              "periodic-blast-v1",
+              "8",
+              "2",
+              "rigid-rest",
+              "0.0001220703125",
+              "4",
+              "2",
+              "partial"
+            ],
+            "seconds": 0.12628324696561322,
+            "status": 0,
+            "stdout": "eb588ecab4ed8904b28fdbe0fea130dac31d30dfa3b5d90e450c7cafc0824e78",
+            "stderr": "M4_TIMING 0.007904827\nLOCAL_CHECKPOINT 0 2 0 279783 80f79c7747fd5a9d7531aa665e495c85ca61a277cb4e079dcbff39cb47335e37 -\n"
+          },
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "resume",
+              "periodic-blast-v1",
+              "8",
+              "1",
+              "rigid-rest",
+              "0.0001220703125",
+              "4",
+              "14",
+              "partial",
+              "wrong"
+            ],
+            "seconds": 0.08060583798214793,
+            "status": 1,
+            "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr": "Error: \"MHD local-step checkpoint belongs to a different evolution\"\n"
+          },
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--mhd-local-steps-v1",
+              "resume",
+              "periodic-blast-v1",
+              "8",
+              "1",
+              "rigid-rest",
+              "0.0001220703125",
+              "4",
+              "14",
+              "partial",
+              "wrong"
+            ],
+            "seconds": 0.07957039697794244,
+            "status": 1,
+            "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr": "Error: \"MHD local-step checkpoint belongs to a different evolution\"\n"
+          },
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "--half-box-clocks-v1",
+              "resume",
+              "periodic-blast-v1",
+              "8",
+              "1",
+              "rigid-rest",
+              "0.0001220703125",
+              "4",
+              "14",
+              "partial",
+              "resumed"
+            ],
+            "seconds": 0.18565875699277967,
+            "status": 0,
+            "stdout": "f7c6473cdb494f1ae23e91e959195e7489e67bcdb564f60dd88f50795daf0b7c",
+            "stderr": "M4_TIMING 0.067866108\nLOCAL_CHECKPOINT 2 16 1 86655 9c046453ef3965eb3a5ce4a0d5549bf7fef5daf98dfc6613a1b39328df15234b 80f79c7747fd5a9d7531aa665e495c85ca61a277cb4e079dcbff39cb47335e37\n"
+          }
+        ],
+        "checkpoint": "9c046453ef3965eb3a5ce4a0d5549bf7fef5daf98dfc6613a1b39328df15234b",
+        "pending": 128,
+        "trace": "cedb1f245298eb8b1093f14e199684a7105cfcab05515071d7651e4eb704363e",
+        "compressed": "1d1d1dd72372db333742942e983e90e27c94415de21072d5b83dbf762b09443f"
+      },
+      "diagnostics": {
+        "events": 16,
+        "worst_budget": 9.213405083083211e-16,
+        "min_density": 0.9999263139804919,
+        "min_pressure": 0.9994866988767656,
+        "max_projection": 2.2375460611426393e-14,
+        "divergence": {
+          "cell_ls": 4.21157996526625e-07,
+          "face_mean": 4.211579965271625e-07,
+          "face_limited": 4.176453246723862e-07
+        },
+        "totals": [
+          1.0,
+          -0.5,
+          0.25,
+          -0.125,
+          53.98437499999999
+        ],
+        "scales": [
+          1.0,
+          10.390801220310202,
+          10.390801220310202,
+          10.390801220310202,
+          53.98437499999999
+        ],
+        "endpoint": "08732b06288a69db5eb68bd0375bf2ca4e540b136f01f22ffb1d2df421179493",
+        "cell_closes": 3072,
+        "posts": 9472,
+        "mixed_posts": 1024,
+        "samples": 9472,
+        "riemann_calls": 49152,
+        "projections": 16
+      }
+    }
+  },
+  "groups": {
+    "vortex-fixed": {
+      "one_bin": true,
+      "passed": true
+    },
+    "vortex-rigid-rest": {
+      "one_bin": true,
+      "passed": true
+    },
+    "blast-fixed": {
+      "one_bin": true,
+      "passed": true
+    },
+    "blast-rigid-rest": {
+      "one_bin": true,
+      "passed": true
+    }
+  },
+  "passed": true
+}

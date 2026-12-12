@@ -7,8 +7,8 @@ An independent implementation of the ideal-MHD method described by
 with conservative gas dynamics and a magnetic field reconstructed from a
 cell-centred vector potential. The project uses Rust 2024 and `f64`, with
 Rayon thread teams and MPI spatial ownership for geometry, 3D field
-operators, 2.5D evolution and direct gravity. Coupled 3D MHD still runs
-in one process. [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
+operators, 2.5D evolution and direct gravity. The [synchronized 3D pilot](benchmarks/m4/drift-steps/slurm/README.md)
+distributes face solves and keeps the remaining state on each rank. [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
 
 **Current scientific status.** The periodic fixed/rigid 2.5D reference and
 selected 3D geometry, operator and wave tests passed within their registered

@@ -55,3 +55,15 @@ with the offline registry, `ohpc.sh` and `affinity.py`. Put this source at
 `sbatch --partition=pilot face-build.sh`, then submit `face-check.sh`
 after a successful build and the preconditions above. The Python
 driver launches only one two-node step at a time inside the allocation.
+
+## Two-node result, 12 December
+
+[Slurm 1695, revision eb279628a2](../../../../tests/reference/m4_drift/eb279628a2/face-1695.json.gz)
+reproduced the serial checkpoint bytes in all four cases, both directly
+on 96 ranks and after a restart on 8 ranks × 12 threads. The launcher
+warned about the change in CPUs per task. The measured masks covered
+96 distinct cores in every layout. With 96 ranks, each rank produced
+28–38 records in two sweeps per step. With 8 ranks the range was
+382–388. The maximum measured projection residual was 2.06 × 10⁻¹⁴.
+The serial first step and the short synchronized continuations limit
+what this result establishes. These runs measure reproducibility.
