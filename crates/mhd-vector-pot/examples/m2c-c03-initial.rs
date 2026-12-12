@@ -1,4 +1,6 @@
 //! Initialize and evolve the C03 blast, 3D Orszag–Tang and field-advection fixtures.
+//! Set OPENMHD_C03_STEP_TIMINGS to a new file to measure accepted steps.
+//! Timing records are separate from the scientific stream and checkpoint.
 //!
 //! Without a profile option the driver keeps its original default operators and
 //! output. `--projected-initial-v1` selects the frozen C03 configuration: the
@@ -1138,13 +1140,30 @@ fn evolve(
         };
         writeln!(out, "WATCH {} {} {ids}", w.count, w.first)?;
     }
+    let mut timings = std::env::var_os("OPENMHD_C03_STEP_TIMINGS")
+        .map(|path| -> Result<_> {
+            if Some(Path::new(&path)) == output {
+                return Err("timings and checkpoint require distinct destinations".into());
+            }
+            let mut file = io::BufWriter::new(fs::File::create_new(path)?);
+            writeln!(file, "step,total_ns,path_ns,mesh_ns,operators_ns,heun_ns,predictor_projection_ns,predictor_rates_ns,corrector_projection_ns,accepted_rates_ns")?;
+            Ok(file)
+        }).transpose()?;
     let mut step = first;
     let steps = segment.map_or(usize::MAX, |spec| spec.steps);
     while sim.time() < end && step - first < steps {
         let start = sim.time();
         let limit = sim.timestep_limit();
         let dt = cap.min(limit).min(end - start);
-        let (report, predictor) = sim.step_with_certified_predictor(dt, PATH_IMAGE_BUDGET)?;
+        let (report, predictor, measurement) = if timings.is_some() {
+            let begin = std::time::Instant::now();
+            let (report, predictor, phases) =
+                sim.step_with_certified_predictor_timed(dt, PATH_IMAGE_BUDGET)?;
+            (report, predictor, Some((begin, phases)))
+        } else {
+            let (report, predictor) = sim.step_with_certified_predictor(dt, PATH_IMAGE_BUDGET)?;
+            (report, predictor, None)
+        };
         step = step
             .checked_add(1)
             .ok_or("C03 accepted step counter overflow")?;
@@ -1215,6 +1234,27 @@ fn evolve(
                 }
             }
         }
+        if let (Some(file), Some((begin, phases))) = (&mut timings, measurement) {
+            drop((report, predictor));
+            write!(file, "{step}")?;
+            for duration in [
+                begin.elapsed(),
+                phases.path_preparation,
+                phases.tessellation,
+                phases.geometry_operators,
+                phases.heun_advance,
+                phases.predictor_projection,
+                phases.predictor_rates,
+                phases.corrector_projection,
+                phases.accepted_rates,
+            ] {
+                write!(file, ",{}", duration.as_nanos())?;
+            }
+            writeln!(file)?;
+        }
+    }
+    if let Some(mut file) = timings {
+        file.flush()?;
     }
     let finished = sim.time().to_bits() == end.to_bits();
     if finished {
