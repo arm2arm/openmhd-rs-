@@ -938,3 +938,13 @@ pressure stayed above 0.00451 and the maximum budget residual was
 The x-momentum error of 0.0157414 and spectrum error of 0.00335070
 missed the limits by 5.16% and 0.50%, respectively. Keep the independent
 REANA row and the thread comparison separate.
+
+### Drift blast endpoints on 12 December
+
+Both the [fixed](../../../tests/reference/m2_c03_recovery/bdeda42e1f/blast-n64-fixed.json.gz)
+and [rigid](../../../tests/reference/m2_c03_recovery/bdeda42e1f/blast-n64-rigid.json.gz)
+64³ REANA cases passed. On the rigid grid the largest fraction of a
+field limit was 44.93% for pressure, the spectrum error was 0.007403
+against 0.024694 and limited-face normalized divergence RMS was
+3.85e−5. Minimum pressure was 0.75223 and the maximum conservation
+residual was 5.26e−14 over 2,050 stages.

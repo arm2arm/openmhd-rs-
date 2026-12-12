@@ -39,8 +39,9 @@ passed its short controls, repeated 32³ comparison and
 [all 24 staging cases](../tests/reference/m2_c03_recovery/bdeda42e1f/diagnostics.json.gz).
 [All four timing prefixes](../tests/reference/m2_c03_recovery/bdeda42e1f/timing.json)
 matched the original probes. Four checkpointed 64³ REANA runs started
-on 12 December at 13:44 UTC. The [fixed blast](../tests/reference/m2_c03_recovery/bdeda42e1f/blast-n64-fixed.json.gz)
-passed its independent endpoint review.
+on 12 December at 13:44 UTC. The [fixed](../tests/reference/m2_c03_recovery/bdeda42e1f/blast-n64-fixed.json.gz)
+and [rigid](../tests/reference/m2_c03_recovery/bdeda42e1f/blast-n64-rigid.json.gz)
+blasts passed independent endpoint review. Both Drift vortices are pending.
 [Newton comparisons](../benchmarks/m2/c03/RECOVERY.md#separating-clock-error-from-face-dissipation)
 measure the effect of spatial reconstruction and halving the timestep.
 Each profile must independently pass the 28-row matrix, including all
