@@ -121,6 +121,7 @@ impl CellAverageFaceFits {
             reconstruction,
             FaceReconstruction3::CompactCellAverages
                 | FaceReconstruction3::CompactCellAveragesHlld
+                | FaceReconstruction3::CartesianAdaptiveHlld
                 | FaceReconstruction3::BlendedCellAverages
                 | FaceReconstruction3::WideCenterCompactJump
         )
@@ -931,13 +932,30 @@ impl StageGeometry<'_> {
                 }
                 primitive(std::array::from_fn(|k| q[i][k] + dot(q_lim[i][k], d)))
             };
+            let ratio = ratios[l].min(ratios[r]);
+            let (trace_weight, hlld_weight) = if self.epoch.lines.is_some() {
+                cartesian::shock_weights(ratio)
+            } else {
+                (1., ratio.powi(3))
+            };
             let (left, right, fallback) = if let Some(traces) = &face_traces {
-                let [left, right] = traces.pair([l, r], [dl, dr], g.faces()[j].covariance)?;
+                let pair = traces.pair([l, r], [dl, dr], g.faces()[j].covariance)?;
+                let [left, right] = match &self.epoch.lines {
+                    Some(lines) => lines.traces(j, &q, &averages, pair),
+                    None => pair,
+                };
                 let recover = |[rho, x, y, z, energy, bx, by, bz]: [f64; 8]| {
                     model.eos.recover([rho, x, y, z, energy], [bx, by, bz])
                 };
                 match (recover(left), recover(right)) {
-                    (Ok(left), Ok(right)) => (left, right, 0),
+                    (Ok(left), Ok(right)) if trace_weight == 1. => (left, right, 0),
+                    (Ok(left), Ok(right)) if trace_weight > 0. => {
+                        let blend = |base, high| {
+                            let (a, b) = (pack(base), pack(high));
+                            primitive(std::array::from_fn(|k| a[k] + trace_weight * (b[k] - a[k])))
+                        };
+                        (blend(linear(l, dl), left), blend(linear(r, dr), right), 1)
+                    }
                     _ => (linear(l, dl), linear(r, dr), 1),
                 }
             } else {
@@ -961,7 +979,7 @@ impl StageGeometry<'_> {
                 f.normal,
                 face_velocity,
                 FaceCompletion::SignalWeighted,
-                ratios[l].min(ratios[r]).powi(3),
+                hlld_weight,
             )?;
             let target = axpy(
                 flux.induction,

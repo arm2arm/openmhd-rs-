@@ -464,7 +464,8 @@ fn induction_rates(
                 FaceReconstruction3::QuadraticCellAverages => {
                     "m2c-oblique-induction-quadratic-cell-averages-v1"
                 }
-                FaceReconstruction3::CompactCellAveragesHlld => {
+                FaceReconstruction3::CartesianAdaptiveHlld
+                | FaceReconstruction3::CompactCellAveragesHlld => {
                     return Err("unregistered full-HLLD Alfvén rate profile".into());
                 }
                 FaceReconstruction3::CompactCellAverages => match sim.induction_correction() {
@@ -1440,7 +1441,11 @@ fn run(
     };
     let end = ObliqueWave3::end_time();
     let header = match (sim.face_reconstruction(), sim.induction_transport()) {
-        (FaceReconstruction3::CompactCellAveragesHlld, _) => {
+        (
+            FaceReconstruction3::CartesianAdaptiveHlld
+            | FaceReconstruction3::CompactCellAveragesHlld,
+            _,
+        ) => {
             return Err("unregistered full-HLLD Alfvén evolution profile".into());
         }
         (FaceReconstruction3::CompactCellAverages, _) if projected_initial => {

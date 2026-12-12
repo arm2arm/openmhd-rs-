@@ -1,6 +1,7 @@
 //! Coupled ideal MHD on smooth prescribed periodic 3D Voronoi trajectories.
 //! The finite-step reference supports a rigid translation or a non-crossing
 //! product of moving planes. General deforming topology needs an event controller.
+mod cartesian;
 pub mod characteristic;
 mod checkpoint;
 pub mod event;
@@ -164,6 +165,8 @@ pub enum FaceReconstruction3 {
     /// Identical compact traces with full HLLD weight and the usual HLL fallback.
     /// This experimental 3D face profile is separate from the C03 baseline.
     CompactCellAveragesHlld,
+    /// Sensor-selected line averages and compact HLLD on regular periodic cubes.
+    CartesianAdaptiveHlld,
     /// Average the wide quadratic and compact refitted gradients.
     BlendedCellAverages,
     /// Combine the wide face-pair mean with the compact conserved jump.
@@ -394,6 +397,7 @@ struct Epoch {
     screen: ScreenedCurl,
     fits: Vec<CellFits>,
     face_fits: Option<CellAverageFaceFits>,
+    lines: Option<cartesian::Lines>,
     gas_limiter_faces: Option<Vec<bool>>,
     limit_potential_on_resolved_faces: bool,
 }
@@ -528,6 +532,9 @@ impl Epoch {
         let face_fits = uses_cell_averages
             .then(|| CellAverageFaceFits::build(support.geometry(), &sampler.fits, methods.face))
             .transpose()?;
+        let lines = (methods.face == FaceReconstruction3::CartesianAdaptiveHlld)
+            .then(|| cartesian::Lines::build(mesh))
+            .transpose()?;
         let gas_limiter_faces = use_resolved_faces.then(|| stage::resolved_gas_faces(mesh));
         Ok(Self {
             support,
@@ -537,6 +544,7 @@ impl Epoch {
             screen,
             fits,
             face_fits,
+            lines,
             gas_limiter_faces,
             limit_potential_on_resolved_faces: methods.face
                 == FaceReconstruction3::LimitedLinearResolvedLimiters,
@@ -2735,6 +2743,7 @@ mod tests {
             FaceReconstruction3::BlendedCellAverages,
             FaceReconstruction3::WideCenterCompactJump,
             FaceReconstruction3::CompactCellAveragesHlld,
+            FaceReconstruction3::CartesianAdaptiveHlld,
         ]
         .map(|face| {
             PeriodicMhd3::from_conserved_integrals_with_methods(

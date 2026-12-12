@@ -1905,3 +1905,9 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **23:20:31 · Codex (user, in this session)**
 
 > go over project,  look the goal and roadmap if tge main code implementation is done right and the goals are not diverged, we wanted to develop openmhd-rs in rust the arepo like recent Springers paper version , we are almost  done but gravity, multi timestepping and mpi parallelization hsing piano-hylbert filling  curves for workloadbala cing in laraljel mode. project: https://github.com/arm2arm/openmhd-rs-  review and how we want forward and implement all futures what we planned.
+
+## 2026-12-12
+
+**00:26:36 · Codex (user, in this session)**
+
+> go ahead with your recommended plan, first fix all 6 failed 3D MHD validation cases and test on REANA, then continue with individual timesteps, MPI parallelization and gravity until we finish the roadmap.
