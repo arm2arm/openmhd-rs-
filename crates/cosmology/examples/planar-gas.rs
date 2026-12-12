@@ -239,9 +239,10 @@ fn run(args: &[String]) -> Result<()> {
     };
     let n = side.parse::<usize>().map_err(err)?;
     let cap = cap.parse::<f64>().map_err(err)?;
-    if !matches!(profile.as_str(), "adaptive" | "lloyd" | "flow")
-        || !(8..=128).contains(&n)
-        || !(0. < cap && cap <= 0.05)
+    if !(matches!(profile.as_str(), "adaptive" | "lloyd" | "flow")
+        && (8..=128).contains(&n)
+        && 0. < cap
+        && cap <= 0.05)
     {
         return Err("invalid gas profile, resolution or timestep".into());
     }
