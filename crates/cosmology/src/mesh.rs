@@ -15,10 +15,12 @@ enum Assignment {
     Tsc,
 }
 
-/// A cubic periodic mesh with matched mass assignment and force gather.
+/// Periodic mesh with matched mass assignment and force gather.
+/// The planar reduction retains only modes with k_z = 0.
 pub struct ParticleMesh {
     side: usize,
     cells: usize,
+    planar: bool,
     box_length: f64,
     cell_width: f64,
     wave_numbers: Vec<f64>,
@@ -30,12 +32,25 @@ pub struct ParticleMesh {
 
 impl ParticleMesh {
     pub fn new(side: usize, box_length: f64) -> Result<Self, Error> {
+        Self::build(side, box_length, false)
+    }
+
+    /// A z-invariant density in a periodic cube. Each 2D particle is one
+    /// column of length L carrying the full column mass. Supply z = q_z = 0.
+    /// The expansion law, box mass and Poisson scale remain three-dimensional.
+    pub fn planar(side: usize, box_length: f64) -> Result<Self, Error> {
+        Self::build(side, box_length, true)
+    }
+
+    fn build(side: usize, box_length: f64, planar: bool) -> Result<Self, Error> {
         if side < 3 {
             return Err(Error::Invalid(
                 "mesh dimension with no resolved gradient modes",
             ));
         }
-        let cells = side.checked_pow(3).ok_or(Error::Allocation)?;
+        let cells = side
+            .checked_pow(if planar { 2 } else { 3 })
+            .ok_or(Error::Allocation)?;
         // Check the largest individual buffer before planning the transforms.
         std::alloc::Layout::array::<Complex64>(cells).map_err(|_| Error::Allocation)?;
         positive(box_length, "periodic comoving box length")?;
@@ -61,6 +76,7 @@ impl ParticleMesh {
         Ok(Self {
             side,
             cells,
+            planar,
             box_length,
             cell_width,
             wave_numbers,
@@ -131,6 +147,19 @@ impl ParticleMesh {
         particles: &[ComovingParticle],
         gravitational_constant: f64,
     ) -> Result<Vec<Vec3>, Error> {
+        if self.planar {
+            if particles
+                .iter()
+                .any(|p| p.position()[2] != 0.0 || p.canonical_momentum()[2] != 0.0)
+            {
+                return Err(Error::Invalid("planar columns require z = q_z = 0"));
+            }
+            return self.mesh_forces_with(particles, gravitational_constant, |x| {
+                // With z=0 the lower four CIC weights carry all the mass.
+                let corners = self.stencil(x);
+                std::array::from_fn::<_, 4, _>(|i| corners[i])
+            });
+        }
         match self.assignment {
             Assignment::Cic => {
                 self.mesh_forces_with(particles, gravitational_constant, |x| self.stencil(x))
@@ -170,7 +199,7 @@ impl ParticleMesh {
             .max(self.inverse.get_inplace_scratch_len());
         let mut scratch = allocate(scratch_len, zero)?;
         let mut line = allocate(self.side, zero)?;
-        let tile_cells = if mhd_parallel::team_size() > 1 && self.side >= 32 {
+        let tile_cells = if !self.planar && mhd_parallel::team_size() > 1 && self.side >= 32 {
             self.side * FFT_TILE_COLUMNS
         } else {
             0
@@ -194,7 +223,8 @@ impl ParticleMesh {
 
         let mut work = allocate(self.cells, zero)?;
         let mut long_range = allocate(particles.len(), [0.0; 3])?;
-        for axis in 0..3 {
+        let dimensions = if self.planar { 2 } else { 3 };
+        for axis in 0..dimensions {
             self.spectral_force(&mass, &mut work, axis, coefficient);
             transform(
                 self.side,
@@ -379,10 +409,14 @@ fn transform(
     }
     // Consecutive x-lines can be transformed as a batch.
     fft.process_with_scratch(grid, scratch);
-    for z in 0..n {
+    let planes = grid.len() / (n * n);
+    for z in 0..planes {
         for x in 0..n {
             transform_line(fft, grid, line, scratch, z * n * n + x, n);
         }
+    }
+    if planes == 1 {
+        return;
     }
     for base in 0..n * n {
         transform_line(fft, grid, line, scratch, base, n * n);
@@ -452,6 +486,65 @@ fn transform_line(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn column(id: usize, mass: f64, x: Vec3, qz: f64) -> ComovingParticle {
+        let id = crate::ParticleId::new(crate::EntityId::new(1, id as u64));
+        ComovingParticle::from_canonical_momentum(id, mass, x, [0.0, 0.0, qz]).unwrap()
+    }
+
+    #[test]
+    fn planar_matches_a_uniform_stack_in_three_dimensions() {
+        for side in [7, 8, 32] {
+            let square = ParticleMesh::planar(side, 1.0).unwrap();
+            let cube = ParticleMesh::new(side, 1.0).unwrap();
+            let points = [
+                column(1, 0.3, [-0.03, 0.68, 0.0], 0.0),
+                column(2, 0.5, [0.08, 0.76, 0.0], 0.0),
+                column(3, 0.2, [0.44, 1.41, 0.0], 0.0),
+            ];
+            let mut layers = Vec::new();
+            for z in 0..side {
+                for p in points {
+                    let [x, y, _] = p.position();
+                    layers.push(column(
+                        layers.len() + 1,
+                        p.mass() / side as f64,
+                        [x, y, z as f64 / side as f64],
+                        0.0,
+                    ));
+                }
+            }
+            let reduced = square.forces(&points, 1.0).unwrap();
+            let full = cube.forces(&layers, 1.0).unwrap();
+            assert!(reduced[0][0].abs() > 0.1);
+            for (g, reference) in reduced.iter().cycle().zip(full) {
+                assert_eq!(g[2], 0.0);
+                for (value, target) in g.iter().zip(reference) {
+                    assert!((value - target).abs() < 2e-12);
+                }
+            }
+            for axis in 0..2 {
+                let net = points
+                    .iter()
+                    .zip(&reduced)
+                    .map(|(p, g)| p.mass() * g[axis])
+                    .sum::<f64>();
+                assert!(net.abs() < 1e-13);
+            }
+        }
+    }
+
+    #[test]
+    fn planar_rejects_out_of_plane_states_and_unresolved_meshes() {
+        assert!(ParticleMesh::planar(2, 1.0).is_err());
+        let mesh = ParticleMesh::planar(8, 1.0).unwrap();
+        for p in [
+            column(1, 1.0, [0.0, 0.0, 0.1], 0.0),
+            column(2, 1.0, [0.0; 3], 0.2),
+        ] {
+            assert!(mesh.forces(&[p], 1.0).is_err());
+        }
+    }
 
     #[test]
     fn periodic_tsc_stencil_preserves_weight_and_first_moment() {

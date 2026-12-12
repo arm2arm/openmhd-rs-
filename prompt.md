@@ -1967,3 +1967,11 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **20:33:33 · Codex (user, in this session, approximate UTC)**
 
 > can u estimate when we can  be able to run fully large scale cosmological simulation with gas and dm  with multilevel timestepping
+
+**20:39:14 · Codex (user, in this session, approximate UTC)**
+
+> with adaptive cells initially probably you should start with 64^3 particles, then it should follow collapse, like in SPH like but with refined moving cells like in arepo.  the gavity must be calculated by BHTree(octree) large scales with multipole expansion PM methods.
+
+**20:43:07 · Codex (user, in this session, approximate UTC)**
+
+> I am worried that you are developing project right, as a test can you show 64^2 2d simulation for collapting 50Mpc/h cosmological box structures.

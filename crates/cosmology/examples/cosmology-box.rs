@@ -98,6 +98,7 @@ fn write_snapshot(dir: &Path, snapshot: usize, system: &ComovingSystem) -> Resul
 #[derive(Clone, Copy)]
 enum ForceProfile {
     ParticleMesh,
+    Planar,
     GaussianCic(f64),
     GaussianTsc(f64),
 }
@@ -112,6 +113,7 @@ enum Timestep {
 fn force_mesh(side: usize, length: f64, profile: ForceProfile) -> Result<ParticleMesh> {
     Ok(match profile {
         ForceProfile::ParticleMesh => ParticleMesh::new(side, length)?,
+        ForceProfile::Planar => ParticleMesh::planar(side, length)?,
         ForceProfile::GaussianCic(eps) => ParticleMesh::gaussian_split(side, length, eps)?,
         ForceProfile::GaussianTsc(eps) => ParticleMesh::gaussian_split_tsc(side, length, eps)?,
     })
@@ -119,6 +121,7 @@ fn force_mesh(side: usize, length: f64, profile: ForceProfile) -> Result<Particl
 
 fn run(args: &[String]) -> Result<()> {
     let (profile, args) = match args.first().map(String::as_str) {
+        Some("--planar-pm") => (ForceProfile::Planar, &args[1..]),
         Some(option @ ("--gaussian-split" | "--gaussian-split-tsc")) => {
             let softening = args
                 .get(1)
@@ -153,7 +156,7 @@ fn run(args: &[String]) -> Result<()> {
         if !(eta.is_finite() && eta > 0.0) {
             return Err("timestep accuracy must be positive and finite".into());
         }
-        if matches!(profile, ForceProfile::ParticleMesh) {
+        if matches!(profile, ForceProfile::ParticleMesh | ForceProfile::Planar) {
             return Err("force-limited timesteps require a softened Gaussian split".into());
         }
     };
@@ -171,7 +174,7 @@ fn run(args: &[String]) -> Result<()> {
     ] = args
     else {
         return Err(concat!(
-            "usage: cosmology-box [--threads N] [--gaussian-split SOFTENING | --gaussian-split-tsc SOFTENING] ",
+            "usage: cosmology-box [--threads N] [--planar-pm | --gaussian-split SOFTENING | --gaussian-split-tsc SOFTENING] ",
             "[--acceleration-step ETA | --block-step ETA MAXIMUM_BIN] ",
             "INPUT BOX_LENGTH MESH_SIDE OMEGA_M H0 G ",
             "INITIAL_A MAX_LOG_STEP OUTPUT_EPOCHS OUTPUT_DIRECTORY"
@@ -199,6 +202,9 @@ fn run(args: &[String]) -> Result<()> {
     let mut header = fs::File::create_new(dir.join("configuration.txt"))?;
     match profile {
         ForceProfile::ParticleMesh => writeln!(header, "model=flat-lambda-cdm-pm-v1")?,
+        ForceProfile::Planar => {
+            writeln!(header, "model=flat-lambda-cdm-planar-pm-v1\ncolumn_axis=z")?
+        }
         ForceProfile::GaussianCic(eps) => writeln!(
             header,
             "model=flat-lambda-cdm-gaussian-split-v1\nsoftening_comoving={eps:.17e}"
@@ -319,7 +325,7 @@ fn initial_forces(args: &[String], profile: ForceProfile) -> Result<()> {
     ] = args
     else {
         return Err(concat!(
-            "usage: cosmology-box [--threads N] [--gaussian-split SOFTENING | --gaussian-split-tsc SOFTENING] ",
+            "usage: cosmology-box [--threads N] [--planar-pm | --gaussian-split SOFTENING | --gaussian-split-tsc SOFTENING] ",
             "--initial-forces INPUT BOX_LENGTH MESH_SIDE ",
             "OMEGA_M H0 G INITIAL_A SHIFT_X SHIFT_Y SHIFT_Z"
         )
