@@ -786,6 +786,26 @@ impl Epoch {
     }
 }
 
+/// For a uniform generator velocity every face has the same arithmetic
+/// mean and all relative generator speeds vanish. Check the owners in
+/// order before bypassing keyed lookups. A different order is harmless
+/// and uses the general path.
+fn uniform_generator_mean(
+    owners: impl ExactSizeIterator<Item = CellId>,
+    velocity: &BTreeMap<CellId, Vec3>,
+) -> Option<Vec3> {
+    let v = *velocity.values().next()?;
+    if owners.len() != velocity.len()
+        || !v.iter().all(|x| x.is_finite())
+        || !owners
+            .zip(velocity)
+            .all(|(id, (&key, w))| key == id && w.map(f64::to_bits) == v.map(f64::to_bits))
+    {
+        return None;
+    }
+    Some(axpy([0.; 3], 0.5, add(v, v)))
+}
+
 impl StageGeometry<'_> {
     pub(super) fn rates(
         &self,
@@ -969,6 +989,8 @@ impl StageGeometry<'_> {
             .face_fits
             .as_ref()
             .is_some_and(|fits| fits.reconstruction == FaceReconstruction3::CartesianDriftHlld);
+        let common_velocity =
+            uniform_generator_mean(mesh.cells().iter().map(|cell| cell.id), velocity);
         let solve_face = |j: usize| -> Result<_> {
             let f = &mesh.faces()[j];
             let l = f.left;
@@ -1043,11 +1065,13 @@ impl StageGeometry<'_> {
             };
             let (left, right) = (flatten(left, q[l]), flatten(right, q[r]));
             let hlld_weight = (1. - cold) * hlld_weight;
-            let w = axpy(
-                [0.; 3],
-                0.5,
-                add(velocity[&mesh.cells()[l].id], velocity[&mesh.cells()[r].id]),
-            );
+            let w = common_velocity.unwrap_or_else(|| {
+                axpy(
+                    [0.; 3],
+                    0.5,
+                    add(velocity[&mesh.cells()[l].id], velocity[&mesh.cells()[r].id]),
+                )
+            });
             let w = match self.epoch.translation {
                 Some(translation) => add(w, translation),
                 None => w,
@@ -1303,10 +1327,13 @@ impl StageGeometry<'_> {
                         bound =
                             bound.min(1. / u.jacobian.iter().map(|row| row[k].abs()).sum::<f64>());
                     }
-                    for &(j, forward) in &fit.samples {
-                        let (peer, _, _) = side(mesh, i, j, forward);
-                        let dw = sub(velocity[&c.id], velocity[&mesh.cells()[peer].id]);
-                        bound = bound.min(radius / dot(dw, dw).sqrt());
+                    // For a common velocity this term is +infinity on every face.
+                    if common_velocity.is_none() {
+                        for &(j, forward) in &fit.samples {
+                            let (peer, _, _) = side(mesh, i, j, forward);
+                            let dw = sub(velocity[&c.id], velocity[&mesh.cells()[peer].id]);
+                            bound = bound.min(radius / dot(dw, dw).sqrt());
+                        }
                     }
                     let div_a: f64 = (0..3).map(|k| a_grad[i][k][k]).sum();
                     let cleaning_rate = crate::gauge::Cleaning::default().rate(
@@ -1377,6 +1404,32 @@ impl StageGeometry<'_> {
 #[cfg(test)]
 mod compact_donor_tests {
     use super::*;
+
+    #[test]
+    fn uniform_motion_requires_matching_owners_and_exact_velocities() {
+        use moving_mesh::parallel::partition::EntityId;
+        let ids = [1, 2, 3].map(|i| CellId::new(EntityId::new(1, i)));
+        let v = [0.5, -0.25, 0.125];
+        let mut velocity: BTreeMap<_, _> = ids.iter().map(|&id| (id, v)).collect();
+        assert_eq!(uniform_generator_mean(ids.into_iter(), &velocity), Some(v));
+        assert_eq!(
+            uniform_generator_mean(ids.into_iter().rev(), &velocity),
+            None
+        );
+        assert_eq!(
+            uniform_generator_mean(ids[1..].iter().copied(), &velocity),
+            None
+        );
+        velocity.insert(ids[1], [0.5, -0.25, 0.125 + f64::EPSILON]);
+        assert_eq!(uniform_generator_mean(ids.into_iter(), &velocity), None);
+        velocity.values_mut().for_each(|w| *w = [0.; 3]);
+        assert_eq!(
+            uniform_generator_mean(ids.into_iter(), &velocity),
+            Some([0.; 3])
+        );
+        velocity.insert(ids[2], [0., -0., 0.]);
+        assert_eq!(uniform_generator_mean(ids.into_iter(), &velocity), None);
+    }
 
     #[test]
     fn roundoff_area_policy_excludes_only_selected_limiter_constraints() {
