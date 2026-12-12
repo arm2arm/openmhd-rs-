@@ -948,3 +948,23 @@ field limit was 44.93% for pressure, the spectrum error was 0.007403
 against 0.024694 and limited-face normalized divergence RMS was
 3.85e−5. Minimum pressure was 0.75223 and the maximum conservation
 residual was 5.26e−14 over 2,050 stages.
+
+### Centered cross-cluster comparison
+
+The [32-thread Newton review](../../../tests/reference/m2_c03_recovery/cb0f4e90f5/newton-rigid64.json.gz)
+and the eight-thread REANA endpoint agree. Their
+[complete stream and checkpoint comparison](../../../tests/reference/m2_c03_recovery/cb0f4e90f5/thread-parity.json)
+matched all 13 checkpoint digests, the initial and evolution payloads
+after their thread-count headers, the stage diagnostics and all
+reference errors. Both missed the same x-momentum limit by 3.21%.
+The segmented evolutions took 15,965 s on Newton and 12,398 s on
+this REANA allocation. Queue time, prefix checks and initial-state
+generation are excluded. Timings on other REANA workers vary widely.
+
+Run the comparison on the collected campaign after storing the Newton
+review in `newton-rigid64.json` and the registered review in
+`rec-vortex-n64-rigid/endpoint.json`.
+
+```sh
+python3 -B benchmarks/m2/c03/recovery/slurm/compare_threads.py results/cb0f4e90f5
+```
