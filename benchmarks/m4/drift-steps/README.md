@@ -148,3 +148,34 @@ One workflow per run on REANA with four CPUs and 5 GiB. Keep an
 unsuccessful result and stop extending this sequence on any failed gate.
 Use the same reference timestep 1/65536 throughout. This measures
 duration sensitivity at fixed spatial resolution.
+
+### Measured duration at fixed spatial resolution
+
+The [1/16](../../../tests/reference/m4_drift/0de1662a25/cfl-16.json)
+and [1/8](../../../tests/reference/m4_drift/0de1662a25/cfl-8.json)
+comparisons passed all four pairs on REANA. Each used its own
+synchronized reference and local workflow. There were no retries.
+The table reports the local endpoint with normalized magnetic error
+against the corresponding reference. The three normalized divergence
+RMS columns are the cell least-squares, face-mean and limited-face
+measurements from the C03 trace.
+
+| End time | Chart | Events | Mixed intervals | Relative B error | Cell LS | Face mean | Limited face |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1/16 | Fixed | 169 | 42 | 5.2434 × 10⁻⁵ | 0.01272 | 0.01272 | 0.00987 |
+| 1/16 | Rigid rest | 180 | 45 | 5.4853 × 10⁻⁵ | 0.02765 | 0.02765 | 0.01077 |
+| 1/8 | Fixed | 345 | 86 | 7.5583 × 10⁻⁵ | 0.03704 | 0.03704 | 0.03696 |
+| 1/8 | Rigid rest | 353 | 88 | 8.3099 × 10⁻⁵ | 0.01959 | 0.01959 | 0.02933 |
+
+The largest normalized budget discrepancy was 1.095 × 10⁻¹³.
+At 1/8 the fixed case reached 0.03696 limited-face RMS and its global
+reference reached 0.03694. The corresponding rigid-rest values were
+0.02933 and 0.02932. Keep measuring this spatial error as gradients
+steepen. These tests give no speedup estimate against a global run at
+a comparable CFL limit. In the retained workflow directory, review the
+earlier windows first and then run the following for each new phase.
+
+```sh
+python3 review.py "$RUNS" "$BASE" cfl-16 > "$RUNS/cfl-16.json"
+python3 review.py "$RUNS" "$BASE" cfl-8 > "$RUNS/cfl-8.json"
+```

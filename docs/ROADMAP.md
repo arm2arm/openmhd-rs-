@@ -23,7 +23,10 @@ Both initial fluid-selected schedules failed the no-retry check.
 With a one-eighth reserve at bin selection,
 [both 16³ repeats](../tests/reference/m4_drift/0de1662a25/cfl.json)
 passed without retries over 10 and 11 mixed intervals respectively.
-The target time was only 1/64.
+The [longer windows](../benchmarks/m4/drift-steps/README.md#measured-duration-at-fixed-spatial-resolution)
+passed at t = 1/16 and 1/8. At 1/8 the fixed and rigid-rest cases had
+86 and 88 mixed intervals. The maximum relative field error against
+8,192-step references was 0.00831%.
 [Rank-owned 3D face sweeps](../benchmarks/m4/drift-steps/slurm/README.md)
 reproduced four synchronized serial continuations on 96 cores, including
 a change of rank layout at restart. Distributed state and mixed-clock
@@ -92,7 +95,7 @@ successful cases from different releases to close C03.
 | --- | --- | --- |
 | M0, M1, M2a, M2b | Equation map and scoped 2.5D, static geometry and operator qualifications | Preserve their registered assumptions and historical failures |
 | M2c and C03 | Regular fixed and rigid wave qualification and all six Drift cases above | Qualify jitter, deformation, topology changes, boost windows and missing stage records |
-| Individual timesteps, M4 / #14 | [Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100) has fixed-geometry dyadic clocks and deferred face exchanges | Extend the [short Drift clocks](../benchmarks/m4/drift-steps/README.md) to sustained mixed clocks, moving volumes and gravity |
+| Individual timesteps, M4 / #14 | [Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100) has fixed-geometry dyadic clocks and deferred face exchanges | Extend the [16³ mixed clocks](../benchmarks/m4/drift-steps/README.md) past t = 1/8, to moving volumes and gravity |
 | MPI + Rayon, M3 / #10 and #12 | [Weighted Peano–Hilbert ownership](M3_CURVE_COMPARISON.md), time-bin cost estimates, operator checks and [two-node planar collapse on 96 cores](../benchmarks/cosmology/planar-gas/slurm/README.md) | Move from [replicated state and distributed 3D faces and tree work](../benchmarks/cosmology/coupled-box/RESULTS.md) to distributed state, FFTs, asynchronous updates, migration and scaling |
 | Gravity, M4 / #15 | Direct pairs and [magnetized fixed gas kick](../benchmarks/gravity/gas-blob/MAGNETIC.md) | Extend the [shared gravity and work checks](../benchmarks/cosmology/coupled-box/RESULTS.md) to moving gas, mixed clocks, resolved collapse and scalable force accuracy |
 | M4 adaptation, M5 and applications | [Staged galaxy plan](GALAXY_MERGER_PLAN.md) and selected benchmark evidence | Conservative remeshing, full validation and scaling, galaxy equilibrium, ISM, star formation and merger. M6 disc and cosmological work have their own gates. |
