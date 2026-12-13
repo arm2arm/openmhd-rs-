@@ -77,15 +77,15 @@ archives retain all 13 snapshots. The MP4 was conditional on all gates passing.
 
 | Workflow | REANA name | REANA UUID |
 | --- | --- | --- |
-| Build and preflight | `gas-blob-moving100-hlld-20261211-build.1` | `8f8c3cad-cd2e-426b-9b27-0202c4f7a5fc` |
-| Gravity | `gas-blob-moving100-hlld-20261211-gravity.1` | `98287195-2c2c-414c-82e0-48f3b2a26bb8` |
-| Gravity off | `gas-blob-moving100-hlld-20261211-control.1` | `5cf503f4-20af-4eef-ad9a-785471df4160` |
+| Build and preflight | `gas-blob-moving100-hlld-20261211-build.1` | `run-ref-013` |
+| Gravity | `gas-blob-moving100-hlld-20261211-gravity.1` | `run-ref-014` |
+| Gravity off | `gas-blob-moving100-hlld-20261211-control.1` | `run-ref-015` |
 
 The common Linux release executable was built with Rust 1.85.1 from
 `5218506bb4f0ded2b7b4a64d77796869d56197cc`. Preflight passed
 the zero-field moving contact and original initial-state checks.
 The two independent leaves declared one CPU and 2 GiB each.
-Build receipt (site record held locally) ·
+[Build receipt](evidence/20261211-hlld/build/build.json) (redacted copy) ·
 [Source manifest](evidence/20261211-hlld/build/snapshot.json)
 
 ## Reproduce

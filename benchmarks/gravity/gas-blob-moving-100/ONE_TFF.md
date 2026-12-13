@@ -79,9 +79,9 @@ to this coarse, periodic, pre-stellar experiment.
 
 | Workflow | REANA name | REANA UUID |
 | --- | --- | --- |
-| Build and preflight | `gas-blob-moving100-one-tff-20261211-build.1` | `5cc7b79f-44e5-4441-a748-a3c01adfbc93` |
-| Gravity | `gas-blob-moving100-one-tff-20261211-gravity.1` | `17b809e7-18c1-484d-b42f-d19396256cfe` |
-| Gravity off | `gas-blob-moving100-one-tff-20261211-control.1` | `8ecafea5-cd87-47a1-8bd7-7e7e8c99efab` |
+| Build and preflight | `gas-blob-moving100-one-tff-20261211-build.1` | `run-ref-020` |
+| Gravity | `gas-blob-moving100-one-tff-20261211-gravity.1` | `run-ref-021` |
+| Gravity off | `gas-blob-moving100-one-tff-20261211-control.1` | `run-ref-022` |
 
 The one-time opt-in horizon switch required a new executable. The
 build pinned Linux x86-64 and Rust 1.85.1 on source
@@ -90,7 +90,7 @@ verified executable and ran as independent leaves. The archive
 contains their workflow specifications, statuses, logs and raw
 streams. The MP4 uses only the 25 snapshots from each validated
 extension. It shows a z = +0.025 pc slice through the recorded cells.
-Build receipt (site record held locally) ·
+[Build receipt](evidence/20261211-one-tff/build/build.json) (redacted copy) ·
 [Source manifest](evidence/20261211-one-tff/build/snapshot.json) ·
 [Movie metadata and source digests](evidence/20261211-one-tff/movie.json)
 

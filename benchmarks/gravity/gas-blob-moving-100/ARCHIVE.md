@@ -28,6 +28,7 @@ snapshot and need not be available on the remote. The patch SHA-256 is
 `c5c6e7af770512c4b42638c1abf6201a9f9e7ac35f125fe47c35701edc6bf792`.
 
 The registrations, scientific outputs, reducers and verdicts are preserved.
-Site configuration, private build paths and submission logs remain local.
+The public workflow and log copies use anonymized service identifiers,
+paths and image names. See the [archive checksum notes](../../../docs/archive/2026-12-13/README.md).
 The historical workflow instructions describe the original runs. Restoring
 the source does not submit a workflow.

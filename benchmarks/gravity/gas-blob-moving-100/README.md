@@ -161,10 +161,10 @@ geometry, or work budget that would justify changing the frozen run.
 
 | Workflow | REANA name | REANA UUID |
 | --- | --- | --- |
-| Build and preflight | `gas-blob-moving100-v1-20261211-build.1` | `d74f6aaf-06c1-423b-bb2f-be97d4ed20be` |
-| Gravity | `gas-blob-moving100-v1-20261211-gravity.1` | `199a2318-a817-480b-988a-6a9c9b880d78` |
-| Gravity off | `gas-blob-moving100-v1-20261211-control.1` | `39c77262-9767-4fea-941f-96c331484ce0` |
-| Fixed-gas kick regression | `gas-blob-moving100-v1-20261211-fixed-kick.1` | `630c2922-1b1f-483b-97f1-9f4f1aadbbed` |
+| Build and preflight | `gas-blob-moving100-v1-20261211-build.1` | `run-ref-004` |
+| Gravity | `gas-blob-moving100-v1-20261211-gravity.1` | `run-ref-005` |
+| Gravity off | `gas-blob-moving100-v1-20261211-control.1` | `run-ref-006` |
+| Fixed-gas kick regression | `gas-blob-moving100-v1-20261211-fixed-kick.1` | `run-ref-007` |
 
 The numerical source was `c4ec25ec7575be12f4f59b72127759551055710d`
 with the freeze at `6334fbe0`. Both evolutions used the same pinned
@@ -173,7 +173,7 @@ and 4 GiB. Three independent 1-CPU, 2 GiB leaves ran concurrently. The
 collector initially downloaded the output directory using a pattern that
 matched no files. The collector fix resumed the original finished build
 by listing explicit outputs. Both evolutions and the regression ran once.
-Build receipt (site record held locally) ·
+[Build receipt](evidence/20261211/build/build.json) (redacted copy) ·
 [Source manifest](evidence/20261211/build/snapshot.json)
 
 The archive retains all 13 density and Voronoi snapshots per case,

@@ -1,0 +1,53 @@
+{
+  "source_revision": "50533b356700aa73663d3f00fa49407daa782d0a",
+  "snapshot_sha256": "0fdfdd787c83f38699326292701906b0896dac4210541337209fd1c06e43eb0a",
+  "runtime_sha256": "c06263ea5d94f65a016885ca460ec864fe9ca6905a2cf82ec6f052263358cb29",
+  "registration_sha256": "d1d367fde6d74de162c310a776ead5bc724f3830a39b2ee054141a8cb4ba5102",
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--release",
+        "-p",
+        "cosmology",
+        "--example",
+        "gas-blob-moving-100"
+      ],
+      "returncode": 0,
+      "log": "compile.log",
+      "log_sha256": "62bfc3ee54073babbd4cb64eba0a510c1f049afd8760799b32baa553b774dc37"
+    },
+    {
+      "command": [
+        "/workspace/outputs/gas-blob-moving-100",
+        "--unmagnetized-hlld",
+        "--one-free-fall-time",
+        "preflight"
+      ],
+      "returncode": 0,
+      "log": "preflight.txt",
+      "log_sha256": "d0045ecb55d771468daba186523c79c78ec0f0b5ca3f4af505f7aae26fc70500"
+    },
+    {
+      "command": [
+        "/opt/conda/bin/python3",
+        "benchmarks/gravity/gas-blob-moving-100/check.py",
+        "--preflight",
+        "/workspace/outputs/preflight.txt"
+      ],
+      "returncode": 0,
+      "log": "preflight.json",
+      "log_sha256": "ca0bb532bae9dcb1b4c053656820aedf26b35af68f574fab9b2dade9a7a0cced"
+    }
+  ],
+  "programs": {
+    "gas-blob-moving-100": {
+      "sha256": "12df1caffc8e035a5268348ffe5e255c38fc79bd38274bc33d4946ea2777c635",
+      "gzip_sha256": "ff1ba862ab3df2e8c409474f6fab0f4813ce2a230de5eec063f69f31f1410152"
+    }
+  },
+  "comparator_registration_sha256": "be2f4610d3375efe56bac6fbae46d81181472efd33517108bcd3e1c5ed17e67e",
+  "one_tff_registration_sha256": "ccb8be9eab5002f706138053fba95c9733296427b4ab2050e3b5210b9086ff43"
+}
