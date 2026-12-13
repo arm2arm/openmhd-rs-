@@ -121,8 +121,10 @@ generic positions after the uniform controls.
 ## Adaptive continuation
 
 The `chain wave` triplet follows the same first window as `offset wave`.
-Split the moving central cell at the common boundary. Take one ordinary
-moving tick and require a nonempty pending register. Restart and advance
+Split the moving central cell at the common boundary. The first
+ordinary tick samples the fastest face midpoints. Require zero commits
+then, and require a mixed-face commit and a nonempty pending register
+at the first fast-cell close on the second tick. Restart and advance
 both copies on the 28-cell mesh to 2H with the same individual timesteps.
 Require identical ticks, retire exactly the inserted child, compare the
 two edit reports and require byte-identical adaptive checkpoints at 2H.

@@ -269,9 +269,15 @@ fn follow_event(solver: MovingSteps3) -> Result<AdaptiveSteps3> {
     if run.synchronized().cells().len() != 28 || insert.action != CellAction3::Split {
         return Err("incorrect insertion".into());
     }
-    run.advance()?;
+    // The first half tick samples the fastest face midpoints. The next
+    // tick posts them, leaving their slow neighbours with real transfers.
+    let mid = run.advance()?;
+    if mid.event.committed_faces != 0 || run.pending_cells() != 0 || run.is_synchronized() {
+        return Err("unexpected commit at the first face midpoint".into());
+    }
+    let fast = run.advance()?;
     let pending = run.pending_cells();
-    if pending == 0 || run.is_synchronized() {
+    if pending == 0 || fast.event.committed_mixed_faces == 0 || run.is_synchronized() {
         return Err("no pending gas after insertion".into());
     }
     let checkpoint = run.checkpoint_bytes(TAG)?;
