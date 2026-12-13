@@ -1,0 +1,72 @@
+{
+  "source_revision": "de00a36c65bdd7f5be076bdc94be63e86997554e",
+  "snapshot_sha256": "84ceb2a57ad5cd055916e3d2531c2f6309c41a5ee655b7ae9919af67c354a4db",
+  "runtime_sha256": "ebc4db747b8ec0324be1b2a67af74f6e986cab30e63880b8e35c709be67ce20a",
+  "registration_sha256": "c334fe313c0c11312cf99916e8f91bdd8fdb806124ace1efbcf30c7f91fbb65c",
+  "sites_sha256": "2e5cbe1411c8694bccf6e7ea0b9c4eb05b8bb12d0d7c03cda521d58c6b4a1a83",
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--check"
+      ],
+      "returncode": 0,
+      "output": "fmt.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "-p",
+        "cosmology",
+        "--example",
+        "gas-blob-evrard"
+      ],
+      "returncode": 0,
+      "output": "compile.log",
+      "sha256": "6b6d6d6b557f9b4f244fcb808c528ed29bcff4cb968ed5393f7beb4cfae2cce0"
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "-p",
+        "cosmology",
+        "--example",
+        "gas-blob-evrard",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "returncode": 0,
+      "output": "clippy.log",
+      "sha256": "d27203c4667f00f95237d54f28fabe0104499ac584ef8036ff81f2616c504f5a"
+    },
+    {
+      "command": [
+        "/workspace/outputs/gas-blob-evrard",
+        "initial"
+      ],
+      "returncode": 0,
+      "output": "initial.txt",
+      "sha256": "dfb34931002082d8a87ffb113f5ab42e66650777b04c59ae5c1010cd35bf56ef"
+    },
+    {
+      "command": [
+        "/opt/conda/bin/python3",
+        "/workspace/source/benchmarks/gravity/gas-blob-evrard/check.py",
+        "/workspace/outputs/initial.txt"
+      ],
+      "returncode": 0,
+      "output": "initial.json",
+      "sha256": "9189e6454b5a43a68b38fb361c82529b4677be0a23a6c6b4fa8ad6ba58155ddd"
+    }
+  ],
+  "binary_sha256": "d0b599ada20af5721a826f19cfd46cd7f1c48185ef90918a117fce4cd3da98db",
+  "gzip_sha256": "4386205e617cb4d6fd76bb59496687c901c74b88806f153b02a2226f538e8f3a"
+}

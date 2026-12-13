@@ -1,0 +1,126 @@
+diff --git a/crates/mhd-vector-pot/src/moving3.rs b/crates/mhd-vector-pot/src/moving3.rs
+index 5acf97d22eb523fafcc0270a9e25b99356cf3534..9ced32944d1fe0344a8ddcc7cc2f439086956f8c 100644
+--- a/crates/mhd-vector-pot/src/moving3.rs
++++ b/crates/mhd-vector-pot/src/moving3.rs
+@@ -512,6 +512,8 @@ struct DualState3 {
+     entropy: Vec<f64>,
+     /// Total energy added by entropy-branch resets in accepted steps.
+     injected: f64,
++    /// A zero-flux stationary sweep is independent of the positive timestep.
++    stationary_sweeps: Option<Arc<[SharedSweeps3; 2]>>,
+ }
+ 
+ /// If the sites are a Cartesian product and each plane has one axial speed,
+@@ -1053,10 +1055,36 @@ impl PeriodicMhd3 {
+             self.methods.induction,
+             Some((&entropy, params)),
+         )?;
++        let stationary_sweeps = if self.epoch.translation.is_none()
++            && self.epoch.incoming.is_none()
++            && self.velocity.values().all(|w| *w == [0.; 3])
++        {
++            let geometry = self.geometry();
++            let motion = self.epoch.magnetic.rates.cells_and_faces();
++            // With identical endpoint volumes and zero normal flux, every raw
++            // sweep is zero at any positive timestep. Explicitly check the
++            // face rates before reusing those catalogs at subsequent steps.
++            if (0..geometry.faces().len()).all(|i| {
++                geometry
++                    .face_ref(i)
++                    .and_then(|face| motion.face(face))
++                    .is_ok_and(|rate| rate.volume_flux == 0.)
++            }) {
++                Some(Arc::new([
++                    SharedSweeps3::euler(geometry, motion, geometry, 1.)?,
++                    SharedSweeps3::heun(geometry, motion, geometry, motion, 1.)?,
++                ]))
++            } else {
++                None
++            }
++        } else {
++            None
++        };
+         self.dual = Some(DualState3 {
+             params,
+             entropy,
+             injected: 0.,
++            stationary_sweeps,
+         });
+         Ok(self)
+     }
+@@ -1842,7 +1870,18 @@ impl PeriodicMhd3 {
+         let old = &self.staged;
+         let old_motion = self.epoch.magnetic.rates.cells_and_faces();
+         let end_g = end.support.geometry();
+-        let predictor_sweep = SharedSweeps3::euler(g, old_motion, end_g, dt)?;
++        let stationary_sweeps = self
++            .dual
++            .as_ref()
++            .and_then(|state| state.stationary_sweeps.as_deref())
++            .filter(|sweeps| rebuilt.is_none() && sweeps[0].start_epoch == g.epoch());
++        let predictor_storage;
++        let predictor_sweep = if let Some(sweeps) = stationary_sweeps {
++            &sweeps[0]
++        } else {
++            predictor_storage = SharedSweeps3::euler(g, old_motion, end_g, dt)?;
++            &predictor_storage
++        };
+         observe(StepPhase::HeunPhaseStart);
+         let predictor_increment = if FINITE_ENDPOINT {
+             None
+@@ -1858,7 +1897,7 @@ impl PeriodicMhd3 {
+             &bg,
+             StageUpdate {
+                 next: None,
+-                sweep: &predictor_sweep,
++                sweep: predictor_sweep,
+                 increment: predictor_increment.as_ref(),
+                 origin: op,
+             },
+@@ -1889,13 +1928,19 @@ impl PeriodicMhd3 {
+         if dt > predicted.timestep_limit {
+             return Err("predictor CFL exceeded".into());
+         }
+-        let heun_sweep = SharedSweeps3::heun(
+-            g,
+-            old_motion,
+-            end_g,
+-            arrival.magnetic.rates.cells_and_faces(),
+-            dt,
+-        )?;
++        let heun_storage;
++        let heun_sweep = if let Some(sweeps) = stationary_sweeps {
++            &sweeps[1]
++        } else {
++            heun_storage = SharedSweeps3::heun(
++                g,
++                old_motion,
++                end_g,
++                arrival.magnetic.rates.cells_and_faces(),
++                dt,
++            )?;
++            &heun_storage
++        };
+         observe(StepPhase::HeunPhaseStart);
+         let corrector_increment = if let Some((zp, _)) = predictor_increment {
+             let (mut zh, solve) = end.screen.correction(&predicted.defect, 0.5 * dt)?;
+@@ -1918,7 +1963,7 @@ impl PeriodicMhd3 {
+             &bg,
+             StageUpdate {
+                 next: Some(&predicted),
+-                sweep: &heun_sweep,
++                sweep: heun_sweep,
+                 increment: corrector_increment.as_ref(),
+                 origin,
+             },
+@@ -1949,8 +1994,8 @@ impl PeriodicMhd3 {
+             old: self,
+             endpoint: end_g,
+             rates: &predicted,
+-            predictor_sweep: &predictor_sweep,
+-            sweep: &heun_sweep,
++            predictor_sweep,
++            sweep: heun_sweep,
+             dt,
+             end_time,
+         })?;

@@ -1226,6 +1226,24 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 ## 2026-11-29
 
+**08:50:07 · Orca**
+
+> on the main github repo u have message: Your main branch isn't protected
+> Protect this branch from force pushing or deletion, or require status checks before merging. View documentation.
+> should i protect it? will this influence on your development process?
+
+**08:51:42 · Orca**
+
+> van u do this for me, hopefully the parallel developments will not harm
+
+**08:54:06 · Orca**
+
+> is this influencing on AI developers some how?
+
+**08:55:37 · Orca**
+
+> good , can u set protect settings by yourself
+
 **09:21:53 · Orca**
 
 > can u overview  me is project has fully cosmological framework implemented? we are pluning to run simulations like gadget2, gadget3 gadget4 or arepo. galaxy formation in LLS cosmological framework
@@ -1292,6 +1310,10 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > do not do anything on issue 20, we will comeback later, continue work on  knowledge-graph work,
 
+**12:18:34 · Orca (logged)**
+
+> fix this: https://github.com/arm2arm/openmhd-rs-/pull/63
+
 **12:48:54 · Claude Code**
 
 > put this into the repo
@@ -1311,6 +1333,14 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **21:15:26 · Claude Code**
 
 > yes remove Branch
+
+**21:18:32 · Orca (logged)**
+
+> what is the current status,  what are the next steps
+
+**23:14:30 · Orca (logged)**
+
+> can we delegate some issue  to another ai
 
 **23:21:49 · Claude Code**
 
@@ -1351,7 +1381,120 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > continue
 
+**13:43:29 · Orca**
+
+> what is the status?
+
+**14:02:01 · Orca**
+
+> cah u check why jobs on reana  pending soo many are there limits on our reana server? in worker nodes we see only 10% load, but many jobs are pending  or queued..
+
+**14:15:06 · Orca**
+
+> from this laptop you can access kubernetes  [private access instructions redacted]
+
+**14:34:10 · Orca**
+
+> can u do this: I recommend reducing the scheduler delay to 1–2 seconds
+
+**14:37:49 · Orca**
+
+> can u elaborate more on : Internal
+> DNS failures
+
+**14:41:32 · Orca**
+
+> can u add dns properly  to our [internal network] so no problems later?
+
+**14:55:35 · Orca**
+
+> what is the status?
+
+**15:04:28 · Orca**
+
+> good, is reana REANA_SCHEDULER_REQUEUE_SLEEP pushed to 2 sec ?
+
+**15:18:20 · Orca**
+
+> check why this workflow doesn't work: [private REANA workflow URL redacted; workflow UUID run-ref-048]
+
+**15:29:08 · Orca**
+
+> just remove it
+
+**15:30:48 · Orca**
+
+> are there any stack workflows??
+
+**15:35:35 · Orca**
+
+> there are created,  why they are not running
+
+**15:55:27 · Orca**
+
+> what is the status?
+
+**16:54:47 · Orca**
+
+> what is the status?
+
+**17:33:03 · Orca**
+
+> 14: our launcher rejects their long names after REANA creates them. It aborts before uploading inputs or starting them—a local client bug. cN u fix it?
+
+**17:57:23 · Orca**
+
+> what is the status?
+
+**18:52:05 · Orca**
+
+> what is the status?
+
+**19:46:34 · Orca**
+
+> what is the status?
+
+**20:59:23 · Orca**
+
+> what is the status?
+
+**21:27:50 · Orca**
+
+> can you show progress , on what stage we are?
+
+**21:44:08 · Orca**
+
+> why it is progressing so slow, can we some how speedup development time?
+
+**21:58:48 · Orca**
+
+> we have old pending, created and queued reana  jobs before 17:00 , please check them and remove if they are hanging or run in need it.
+
+**22:20:47 · Orca**
+
+> we have many hanging non running  jobs before  20:00 chrck them
+
+**22:27:37 · Orca**
+
+> what is status  of this: [private REANA workflow URL redacted; workflow UUID run-ref-049]
+
+**22:31:14 · Orca**
+
+> check this: [private REANA workflow URL redacted; workflow UUID run-ref-050]
+
+**23:00:41 · Orca**
+
+> show status of all developments
+
 ## 2026-12-03
+
+**07:36:37 · Orca**
+
+> Orca restarted. Resume the original unfinished user task with existing commitments and authorization. Check what's completed or still running before repeating actions. Recover needed interrupted work, re-ask only necessary unanswered questions, and continue until done or genuinely blocked.
+
+**15:15:46 · Orca**
+
+> what milestones are achieved recently, we are going to present the project to collaborators, we want to write a paper on findings and code
 
 **20:40:26 · Orca (logged)**
 
@@ -1360,6 +1503,22 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **20:42:31 · Orca (logged)**
 
 > what stage are we? review and show what left to run 32^3 DM only  cosmological box?
+
+**20:48:28 · Orca (logged)**
+
+> is our implementations lcdm conform?
+
+**20:54:25 · Orca (logged)**
+
+> any measurements on progress in percentage and steps
+
+**21:07:53 · Orca (logged)**
+
+> can u check faster? what is the  time bottleneck?
+
+**21:13:37 · Orca (logged)**
+
+> whi part we can speedup  more?
 
 **21:21:53 · Orca (logged)**
 
@@ -1379,6 +1538,229 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > why this is in milestone still open:
 > Validate the separately named shared-face cell-average curl for periodic moving MHD. Candidate and gates.
+
+**04:19:01 · Orca**
+
+> why this is in milestone still open:
+> Validate the separately named shared-face cell-average curl for periodic moving MHD. Candidate and gates.
+
+**07:02:06 · Orca**
+
+> any plots or movies from cosmology
+
+**07:11:37 · Orca**
+
+> where are we i. milestones?
+
+**07:16:19 · Orca**
+
+> Orca restarted. Resume the original unfinished user task with existing commitments and authorization. Check what's completed or still running before repeating actions. Recover needed interrupted work, re-ask only necessary unanswered questions, and continue until done or genuinely blocked.
+
+**07:52:29 · Orca**
+
+> is fft goes over fftw-MPI?
+
+**08:02:18 · Orca**
+
+> do we have in implementation plans: to have fftw-mpi to add scalability and performance?
+
+**08:05:55 · Orca**
+
+> what output format do we have in project?
+
+**11:12:25 · Orca**
+
+> can u deploy this html on my blog: https://github.com/arm2arm/openmhd-rs-/blob/main/docs/images/nbody_merger_100/orbit.html
+
+**11:47:40 · Orca**
+
+> what phase are you maybe we should  stop for the moment the further development,  finalize last steps what are still running  and freeze it. we need to move our reana jobs to slurm jobs, how to do it we need to understand
+
+**11:59:07 · Orca**
+
+> plan how to go to slurm job queue to newton [internal login host] jobqueue, we want to benchmark thos code on new rl9.x enviroment, also move expencive cis from reana to slurm [internal compute node] node
+
+**12:08:06 · Orca**
+
+> can u try accessing [internal Newton login] [private access instructions redacted]
+
+**12:17:44 · Orca (recorded after approval)**
+
+> good rewrite our workflows to move analysis and ci benchmarks to [internal Newton login], do not execute anything,  just show plan, after review we say go, you continue our goal
+
+**12:17:44 · Orca**
+
+> go
+
+**12:28:22 · Orca**
+
+> btw just for some Tests you can also use [internal Newton login], its idle node, just to speedup development
+
+**12:41:46 · Orca**
+
+> how did you fix ucx? module load?
+
+**12:57:08 · Orca**
+
+> so are u able to continue our goal on [internal Newton login] or we need to wait for reana runs to finish
+
+**13:22:23 · Orca**
+
+> continue the goal go
+
+**13:30:51 · Orca**
+
+> why our goal is paused?
+
+**13:33:17 · Orca**
+
+> i activate manually goal
+
+**14:27:57 · Orca**
+
+> on [internal compute node] we have low load, you can put more
+
+**15:54:49 · Orca**
+
+> why we have still high load on reana
+
+**17:58:03 · Orca**
+
+> where we are nake avfull review
+
+**18:05:03 · Orca**
+
+> 75 is merged
+
+**18:43:39 · Orca**
+
+> why ypu are draining [internal compute node]?
+
+**18:46:01 · Orca**
+
+> if [shared storage] not stable,  use [scratch directory]
+
+**18:52:17 · Orca**
+
+> are there still reana jobs related to our openhmd project?
+
+**18:55:19 · Orca**
+
+> is slurm jobs possible to speedup using more cores
+
+**19:20:24 · Orca (recorded)**
+
+> show progress of goal
+
+**19:30:27 · Orca (recorded)**
+
+> set node [internal compute node] to IDLE
+
+**19:50:11 · Orca (recorded)**
+
+> lustre ik why jobs arw not running
+
+**20:11:52 · Orca (recorded)**
+
+> only 3 running can we run more
+
+**20:13:41 · Orca (recorded)**
+
+> ok let me know how to move node to operation mode, rhe lustre is back 100%
+
+**20:28:23 · Orca (recorded)**
+
+> should i reboot node??
+
+**20:33:59 · Orca (recorded)**
+
+> what is it:  sinfo
+> PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
+> pilot*       up 7-00:00:00      1   comp [internal compute node]
+> [administrator shell prompt redacted]
+
+**20:38:35 · Orca (recorded)**
+
+> how to clean up kill task event
+
+**20:46:33 · Orca (recorded)**
+
+> scontrol update NodeName=[internal compute node] State=DRAIN Reason="stuck Lustre cleanup for job 455"
+> [administrator shell prompt redacted] squeue -w [internal compute node]
+>              JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+>                455     pilot openmhd-  [project user] CG      35:20      1 [internal compute node]
+>                468     pilot openmhd-  [project user]  R    3:49:48      1 [internal compute node]
+>                462     pilot openmhd-  [project user]  R    4:01:32      1 [internal compute node]
+>                465     pilot openmhd-  [project user]  R    4:01:32      1 [internal compute node]
+> [administrator shell prompt redacted] scontrol update NodeName=[internal compute node] State=RESUME. Sl
+> Invalid input: State=RESUME.
+> Request aborted
+> Valid states are: NoResp DRAIN FAIL FUTURE RESUME POWER_DOWN POWER_UP UNDRAIN
+> Not all states are valid given a node's prior state
+> [administrator shell prompt redacted] sinfo
+> PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
+> pilot*       up 7-00:00:00      1   drng [internal compute node]
+> [administrator shell prompt redacted]
+
+## 2026-12-05
+
+**17:45:55 · Orca (recorded)**
+
+> what phase it is?show curren goal progress how much is left
+
+**17:49:18 · Orca (recorded)**
+
+> can u prioritize m2 to finalize it?
+
+**21:36:04 · Orca (recorded)**
+
+> any progress since last report
+
+**21:59:42 · Orca (recorded)**
+
+> we we could have more nodes? would be possible to speedup the development?
+
+**23:56:06 · Orca (recorded)**
+
+> we have now [internal compute node] node aswell why jobs are not starting there?
+
+## 2026-12-06
+
+**08:31:18 · Orca (recorded)**
+
+> how far we are in goals points show in percentage to reach 100% goal
+
+**08:34:41 · Orca (recorded)**
+
+> how to speedup the development?
+
+**08:43:39 · Orca (recorded)**
+
+> any butiful plots since yesterday?
+
+**08:50:28 · Orca (recorded)**
+
+> why on [internal compute node] we have : slurm_b01_window.py many processes, i though we have mpi rust code as main code, what for these slurm_b01_window.py
+
+**12:18:24 · Orca (recorded)**
+
+> how we can boost the development?
+
+**18:11:25 · Orca (recorded)**
+
+> on what task are u working?
+
+**22:38:37 · Orca (recorded)**
+
+> in this stage make a 128^3  cosmological simulation with same internal units as in gadget4, make Darkmatter only and run in parallel, make 16 snapshots equi log(a) distance up to z=0 amke a in the end nice movie
+
+**23:50:11 · Orca (recorded)**
+
+> was cosmology simulation having multitimestepping?
+
+**23:53:04 · Orca (recorded)**
+
+> resolution of gravity and simulation is degrading that the constant timesteping is involved,  we require adaptive multi timesteping,  is it still in planning to develop?
 
 ## 2026-12-07
 
@@ -1602,6 +1984,28 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 ## 2026-12-10
 
+**09:40:08 · Orca (owner decision relayed by coordinator, recorded)**
+
+> The owner decided on 10 December 2026, after your answer on the gravity time bins:
+>
+> 1. You (Codex, in this chat) build the PR. Use the path you proposed: split a small PR off current main, not the whole C1 branch.
+> 2. PR first, with the 128³ slowdown documented. Kick fusion and neighbour-index reuse go in a later follow-up PR, not this one. Leave that experiment parked on the C1 branch.
+> 3. [Internal compute cluster] jobs 464 and 467 are cancelled (I did it; the queue for [account redacted] is empty). The older 64³ global acceleration-clock study is retired.
+>
+> What to do:
+> - Start a fresh branch from current origin/main (for example [branch prefix]/gravity-time-bins). Bring over only what the time bins need. That means the minimal PM and Gaussian-split gravity prerequisites, then the opt-in dyadic time bins (e0ba3f31, 80a1ac19, f1f8dfb0, 3dc41ea7 and whatever they depend on). If the prerequisites are large, open them as a first PR and stack the bins PR on it. Say which you did.
+> - Keep the bins opt-in, so the default behaviour on main does not change.
+> - Before you rerun anything, write the comparison tolerances into the PR (description or a checked-in json). Write where each number comes from. Take position RMS ≤ 0.00207873 softening lengths and relative peculiar-velocity RMS ≤ 0.05504%: if they are values you measured in the late 128³ probe, say so plainly. Do not loosen them later.
+> - Rerun on main the Rust checks and pinned comparisons that fit on this Mac. That is the 20 controls, the short 64³ nonlinear comparison and the late 128³ accuracy probe. Report the numbers against the frozen tolerances.
+> - Document the slowdown in the PR: 916 s and 1,118 s adaptive versus 277 s shared at 128³, and the cause as you understand it.
+> - No [internal compute cluster] or other cluster runs without the owner's OK. If something needs the cluster (the full adaptive run, the power and halo checks), list it with an estimated cost in node-hours and stop there.
+> - Do not merge. Do not comment on, label or close GitHub issues. Per-cell MHD (#14) stays out of this work.
+> - You own the pull request you open until it is ready to merge. Watch its checks and reviews, and fix what fails or is asked. Then report with the PR link(s), the head commit, the check results and the measured numbers against the tolerances.
+
+**10:19:07 · Orca (recorded)**
+
+> stop 8 background processes, they are not ned it if for login
+
 **10:19:47 · Orca (owner decision and task relayed to Codex; time recorded when filed)**
 
 > The owner decided on 10 December 2026, after your answer on the gravity time bins:
@@ -1660,6 +2064,14 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > Approved copying the pinned Athena++ CT vortex 128³ endpoint table from Newton for the Mac accuracy reduction; the coordinator copied it (SHA-256 c960f3a6…). Do not commit it.
 
+**14:09:28 · Orca**
+
+> show  all what  tasks are implementing?
+
+**14:21:56 · Orca**
+
+> csn wf delegate  that runs must be moved to newton
+
 **14:27:00 · Orca (owner decision relayed through the coordinator; time recorded when filed)**
 
 > Owner decision (10 December 2026): the two long validation runs move to Newton. They are the fixed 64³ and the rigid 64³ C03 vortex, both with the dual-energy switch on. No other Newton compute is approved.
@@ -1692,6 +2104,18 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **15:10:07 · Orca (coordinator reply relaying owner approval; time recorded when received)**
 
 > Yes. The owner approved this retry. Submit exactly one replacement for each motion, fixed and rigid-rest, from 58317933 with the same frozen arguments and resources, as two independent jobs under arm2arm. Run squeue -u arm2arm first and make sure no replacement is already queued. Keep the failed job records and use new run directories. Run the solver directly under srun and take the elapsed time from the shell built-in, but keep the exit-code capture, finished.txt and failing the job when the solver fails. If the sbatch template lives in the repository, commit the fix to the PR branch. Do not report a job as running from squeue alone, because the earlier jobs showed RUNNING while they were building. Send me the new job IDs, the run folder, the time each one reached solver startup (non-empty trace with the first evolution steps) and the revised finish estimate. Nothing else runs on Newton.
+
+**15:37:46 · Orca (recorded)**
+
+> what are those 8 background commands running over 5h?
+
+**15:46:13 · Orca (recorded)**
+
+> are all jobs running on macos laptop or on slurm [internal compute cluster] ?
+
+**16:11:14 · Orca (recorded)**
+
+> do we need them? if not kill them
 
 **16:48:13 · Orca (owner task relayed through the coordinator; time recorded when filed)**
 
@@ -1851,9 +2275,57 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > The owner's standing rule is to use most of the available resources. Job 1567 measured 2dc71e9c at 1.97 s/step with 32 threads, against 2.43 s/step with 16, with equal trace hashes at every thread count. Each job has a 48-core node to itself, so 32 threads finishes about 45 minutes sooner (about 3.4 h). Jobs 1570 and 1571 are only a few minutes in. Please cancel both now and resubmit the same two cases at 32 threads, one per node, from the same binary if the sbatch allows. Record the thread-count change in the freeze amendment with the 1567 evidence; the identity criterion and gates stay unchanged. Report the new job IDs once the traces show steps. If you judge that the restart costs more than it saves, for example because of a long rebuild, keep 1570 and 1571 running and tell me why.
 
+**21:37:18 · Codex (user request, time recorded when filed)**
+
+> can u make a nice 3d animation of merging  ideal gas, dm simulation of disk like rotating object, where central heat source blowing the gas, show voronoi grid, use always  Lloyd regilarisation. simulation should be similar like in other papers tests.
+
+**21:50:00 · Codex (user request, time recorded when filed)**
+
+> but it is unclear what is rendered as  moving mesh? as we understand the each gas pasticle is a cell, finite volume mesh of moving mesh. should be  much fine on dence places or less on low density places?
+
+**21:50:00 · Codex (user request, time recorded when filed)**
+
+> can u do 2d simulation of gas rotating disk? to show how voronoi grid moves with particles.
+
+**21:55:56 · Codex (user request, time recorded when filed)**
+
+> looks good put in the middle heat generator, show density weighted temperature as color, show mesh and elements centers
+
+**22:03:19 · Codex (user request, time recorded when filed)**
+
+> add pulsating heat waves, to generate ripples , rotate faster, simulate longer
+
+**22:17:00 · Codex (user request, time recorded when filed)**
+
+> make realistic  disk density distribution,  then syart simulate, make 15 sec movie
+
+**22:25:38 · Codex (user request, time recorded when filed)**
+
+> allow  resolution 10 better
+
 **22:31:44 · Orca (owner request relayed through the coordinator, recorded when filed)**
 
 > The owner asked to fix the merge conflict on PR #98 (https://github.com/arm2arm/openmhd-rs-/pull/98). It is CONFLICTING because I merged PR #97 into main at 23:21 CET (merge commit c53b957d). #97 also appends to prompt.md; it is the only file both PRs touch. Please fetch origin and merge origin/main into arm2arm/dual-energy-vortex-results with a merge commit. Do not rebase or force-push, so freeze amendments ec1aee7c and e76f386b stay reachable at their SHAs. Resolve prompt.md by keeping all entries in chronological order and change nothing else. Push, confirm GitHub shows MERGEABLE, and watch the checks until they pass. Keep the PR a draft until the endpoint evaluation is in, and do not touch jobs 1580 and 1581. Reply with the new head, the mergeable state and the checks.
+
+**23:23:39 · Codex (user request, time recorded when filed)**
+
+> can u generate 2xdisk galaxy merger,  mimics andromeda and Milky Way merger, use known profiles for dark matter,  gas and stable stelkar disk , total number of particles  25K in each gakaxy. make metger simulation  using  parallel multiple cores as much as possible. run tgem on newton  [compute cluster].
+
+**23:31:33 · Codex (owner solver clarification, recorded when filed)**
+
+> why you are running gadget4,  but we planned to use openmhd-rs
+
+**23:34:22 · Codex (owner decision, recorded when filed)**
+
+> looks we are not ready on openmhd-rs to run this galaxy merger,  we can wait and plan for future
+
+**23:53:20 · Codex (user request, time recorded when filed)**
+
+> can u check the Newton jobs and finish issue #9?
+
+**23:55:10 · Codex (user request, time recorded when filed)**
+
+> can u wait for the Newton jobs and check both endpoints when they finish?
 
 ## 2026-12-11
 
@@ -1914,6 +2386,14 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 >
 > As before: no merge, keep PR #100 a draft, and do not comment on, label or close GitHub issues.
 
+**11:30:26 · Codex (user, in this session)**
+
+> why it is still open: https://github.com/arm2arm/openmhd-rs-/pull/96
+
+**11:31:18 · Codex (owner update, in this session)**
+
+> ok done manually
+
 **12:14:21 · Orca (owner request relayed through the coordinator; time recorded when filed)**
 
 > The bot owner explicitly asked to put the 2D disk simulations on GitHub, merge that work, and publish a new OpenMHD-RS development progress report with the movies on their blog.
@@ -1946,6 +2426,10 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > The owner-approved movie PR #101 merged as 96fa0c04 and GitHub now reports a conflict on draft PR #100. Once you have preserved the endpoint evidence, merge current origin/main into your branch with a merge commit and preserve both prompt.md entries. Keep the validation scoped to the commits that actually ran. Report the new PR head and checks along with the endpoint verdicts requested earlier.
 
+**16:34:21 · Orca (owner request relayed through the coordinator; UTC time recorded when filed)**
+
+> The owner asked to publish the longer OpenMHD-RS overview and merge its pull request.
+
 **16:53:39 · Orca (owner request relayed through the coordinator, UTC time recorded when filed)**
 
 > Machine: local ArmanMacProM5 in the existing mhd-local-steps workspace for draft PR #100. This is the owner’s new request to solve issue #104 (https://github.com/arm2arm/openmhd-rs-/issues/104). Read the current issue and project instructions before working. The draft is clean and green at 9eeb47e5fd3fc0a876f261f7fa43a1cc0a07bec8. Preserve existing workspace state and coordinate if the remote head changed. The owner previously chose to keep PR #100 a draft. Work on this bug in that draft without merging or marking it ready. Do not edit GitHub issues, change thresholds, or use Newton or other cluster resources without an owner decision.
@@ -1958,6 +2442,14 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 >
 > Record the findings and new evidence separately from the historical records. Push a verified issue-scoped change to the existing draft PR #100 when justified and follow the CI/reviews through readiness for the owner. If interpretation or resource access needs an owner decision, report the exact question and what has been measured so far. Notify Codi early with concrete progress or blocker. Use worker_done with the baseline, per-family verdicts, exact new head, test results, and links or artifact paths. Keep unrelated work, including the independent CT128 accuracy issue, outside this scope.
 
+**16:55 UTC · Orca (owner task relayed through the coordinator; approximate dispatch time)**
+
+> Machine: local [local workstation]. Owner asks to explore issue #105 in parallel with #104: https://github.com/arm2arm/openmhd-rs-/issues/105. Work independently in your new workspace from main. Read the current issue, frozen C03 criteria and repository instructions. Analyze the existing artifacts for the 64^3 projected Orszag–Tang vortex comparisons against Athena++ HLLD linear CT128. Do not edit the solver, draft PR #100, freeze, issue, or any other shared workspace; use a scratch folder and an Orca report for analysis. Do not start new evolutions or external compute. If you need archived files in the local mhd-dual-energy or mhd-local-steps workspaces, read them without modifying or moving them.
+>
+> Verify comparator provenance and reproducibility first. Cross-check original C03, PR #98, and PR #100 endpoints with the pinned CT32/CT64/CT128 and CT128 half-CFL evidence, to the degree available, for motion/frame and t=1, initial conditions and magnetic projection, coordinate layout, cell-average conservative remap onto 16^3, normalizations and shell binning. Quantify the additional gap and its actual variation across snapshots or solver versions. Do not assume the Athena++ endpoint is an exact solution, or infer a cause solely because one numerical method differs. Use actual archived data to compare residual direction to the CT64→CT128 refinement vector, spatial distribution of residuals (shocks, current sheets and smooth regions) or signed/normed spectra as feasible. Pin source SHAs and explicitly say what evidence is missing.
+>
+> Investigate the relative support for reconstruction/limiting, Riemann flux choice, vector-potential/curl projection versus CT, mesh/time integration, and other possibilities using the implementation and existing comparisons. Identify operating modes rather than guessing; verify which flux and reconstruction are used for C03 and its CT reference. The existing blast/donor-cell explanation is a separate comparison. Propose the smallest controlled matched experiment or set of 2–3 runs that would resolve open candidates, with estimated resource cost and an unchanged acceptance rule. Send an evidence-based exploratory report with source links, measured numbers, and prioritized follow-up, and mark worker_done. Do not claim or deliver a solver fix in this exploratory task.
+
 **17:34:06 · Orca (owner decision relayed through the coordinator, UTC time recorded when filed)**
 
 > The owner now explicitly says to run all pending jobs on Newton. This overrides the normal REANA venue for the pending #104 wave follow-up. Please act on this now while your existing GitHub checks continue. Both pilot nodes were idle at the coordinator check. Use the existing Newton access and Slurm wrappers. Submit as arm2arm, size requests to measured threads, and report job IDs and the exact registered cases and source as soon as Slurm accepts them.
@@ -1966,9 +2458,33 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 >
 > A separate worker is preparing issue #105 vortex experiments on Newton. Size these short wave jobs reasonably so both lanes can make progress, and reuse a verified binary when compatible with the new diagnostic. This request is for submitted and completed scientific controls. Do not cancel any jobs or merge the PR. Report the job receipts, observed limits and exact distinction between the new and frozen original results with worker_done.
 
+**17:38:19 UTC · Orca (owner continuation relayed through the coordinator)**
+
+> The owner now explicitly says to run all the pending jobs on Newton. Execute the previously proposed #105 matched 64^3 vortex controls from your archive report for this continuation. Work in your existing isolated workspace and use the exact archived original fixed C03 endpoint/initial state from dea3a7c4 as the baseline. Do not edit draft PR #100 or GitHub issues. Pin each solver variant, the frozen original 13 C03 criteria, source/fixture hashes and the diagnostic isolation rule in a commit before measuring. Current plan is two matched fixed-mesh controls at t=1 with the same cap 1/6144, global Heun and dual energy off. First, set the pressure blend weight to one while preserving the original field convention, reconstruction and admissibility fallback. Second, vary only the gas reconstruction to the proposed directional Cartesian van Leer PLM while preserving the other solver pieces. Use the conditional induction variant only if the pre-registered stage ledger supports that choice and freeze the exact variant before launch.
+>
+> Use Newton through the existing access route as [operator], partition pilot. The live queue check showed [compute node 1] and [compute node 2] idle with 48 cores each. Use a short stage audit and matched prefix to confirm instrumentation and numerical parity, then promptly submit the two independent controls in parallel where the nodes are available. Calibrate threads and request CPUs/memory matching actual use. Archived global endpoint jobs used 32 threads and about 4.75–4.94 h; the proposed controls were estimated at 5–7 h each at comparable throughput. Use available cores where your reproducibility and scaling checks support it. Avoid duplicating an existing complete baseline. Separate stage diagnostic changes from the experiment flags and do not silently substitute different comparators or fields. A separate worker is preparing a short common-clock #104 run, so coordinate scarce capacity with that lane.
+>
+> Return Slurm submission IDs, exact source/configuration pins, resources and current status as soon as the jobs are accepted, and verify solver progress rather than interpreting build time as evolution. Own those jobs through checksummed retrieval and comparison against the archived baseline and CT128. Preserve all frozen original outcomes and include the stage measurements that support or rule out each cause. Do not cancel jobs or merge or launch unplanned day-scale campaigns. If a necessary run cannot be submitted or the baseline fails, report the concrete blocker and continue independent work. Use worker_done once both outcomes and the status of the conditional control are verified.
+
 **17:46:11 · Orca (owner request relayed through the coordinator, UTC time recorded when filed)**
 
 > The owner asked to hear whether all eight wave families pass when the Newton extension finishes. Please send the complete eight-family verdicts and artifact as soon as the reference jobs finish and are reduced, even if PR checks are still running.
+
+**18:14:50 UTC · Orca (owner follow-up relayed through the coordinator)**
+
+> The owner asked to use the PR #97 optimization for both current vortex controls if results are preserved. Please begin the backport and parity checks now as part of the existing #105 worker assignment. Continue monitoring Newton jobs 1655 and 1656. Do not alter or stop those jobs or any binary or checkpoint they use.
+>
+> Work in separate local and Newton scratch directories. Backport only the relevant PR #97 stationary sweep reuse, deterministic row-based face exchanges and other strictly arithmetic-preserving prerequisites onto the exact source/harness used by 1655 and 1656. Preserve both experimental variants, their face flux and reconstruction, induction, closure, exact initial fields, pinned toolchain and frozen C03 inputs. Do not bring in intervening physics changes. Review preservation of the order of per-owner accumulation and the conditions for reusing stationary sweeps. Pin your candidate and bit-identity criteria in commits before measuring.
+>
+> Use the spare Newton cores for short verified pairs. Latest sinfo showed 16 idle cores on each pilot node alongside the two 32-core allocations. Verify optimized versus the pinned unoptimized baseline and both variants, comparing the original scientific stage payloads, accepted clocks, conserved fields and A/B endpoint states byte for byte. Ignore only clearly non-scientific metadata such as timings or the source fingerprint header. Include the archived/native 32-thread prefix and a sufficiently long or representative evolved-state replay for both variants to exercise the stationary reuse and face ordering. Use existing read-only replay support for evolved states and keep the standard restart compatibility checks intact. Measure realistic per-step speed. If a mismatch appears, diagnose it under the original math and retain the evidence.
+>
+> Report exactly which comparisons were bit-identical, source and binary pins, timings and projected wall time, and whether either variant requires a fresh run from t=0 because checkpoints encode the older source fingerprint. This is authorization for short validation, not for canceling 1655/1656 or launching duplicate full runs. If parity is demonstrated, send the verified switch plan and decision needed promptly rather than waiting for old endpoints. The two ongoing jobs and their verification remain your responsibility.
+
+**18:17:09 UTC · Orca (owner replacement decision relayed through the coordinator)**
+
+> The owner explicitly approved the switch: if both exact vortex variants pass the registered PR #97 bit-for-bit scientific parity checks, stop both old Newton jobs and restart them with the optimized solver on Newton. This replaces the earlier instruction to wait for approval after validation. If either variant fails or parity remains unverified, keep both original jobs running and report the evidence.
+>
+> When both pass, preserve the receipts and traces, verify that Slurm jobs 1655 (pressure-blend) and 1656 (reconstruction) are still the intended [operator] jobs, and prepare both full replacement scripts using the verified binary. Stage both jobs on hold first if practical, so submission is proven before the old runs are stopped. Cancel only 1655 and 1656, then start the matching optimized jobs from t=0 using the original hashed initial states and the frozen C03 setup. Keep the restart fingerprint guard. Record the old and new IDs, exact build, settings, and measured timing. Confirm actual solver progress on both replacement jobs and notify Codi promptly. Continue monitoring until you can report all 13 frozen checks separately for each endpoint.
 
 **18:46:48 · Orca (owner chat relayed through the coordinator, UTC time recorded when filed)**
 
@@ -1978,9 +2494,45 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > Run on REANA
 
+**19:26:20 · Orca (owner chat relayed through the coordinator; UTC time recorded when filed)**
+
+> can u merge pr #106 when ci passes and make a movie of the blob collapse?
+
 **19:50:13 · Orca (owner-authorized branch sync relayed through the coordinator, UTC time recorded when filed)**
 
 > PR #106 passed serial and MPICH CI at ef43fb39 and was merged into main as 4b28fa13ce6e40949d78d58c4911cbbcb298ae51 on the owner's authorization. Both it and your draft PR #100 edited prompt.md. Apply the routine post-merge branch sync now: fetch current origin/main, merge it into arm2arm/mhd-local-steps with a merge commit, reconcile prompt.md preserving both histories in UTC order, and push only your feature branch. Keep PR #100 a draft. Preserve its frozen wave reports, scope and solver logic. Verify the resulting head, mergeability and checks and report them. Do not merge the PR or change issues.
+
+**19:54:51 · Orca (owner request relayed through the coordinator, UTC time recorded when filed)**
+
+> we want to simulate 100 gas elements collapsing,  initial  temperature 1000 Kelvin,  typical gas blob collapse in starformation tasks, the ideal politropic gas, use moving  mesh to increase integration resolution
+
+**20:16:00 · Orca (coordinator follow-up on the owner request, UTC time recorded when filed)**
+
+> Continue the owner's 100-element, 1000 K moving-mesh collapse task. The first pair at 519ebc17 must remain intact, with its 31/32 verdict and failed absolute core-density result. From the existing archived snapshots I independently checked exact rectangular overlaps with fixed centered cubes of half-width 0.25, 0.5, 0.75 and 1.0 cloud radii. All four had lower endpoint density with gravity than initially (31.65%, 27.29%, 23.36%, 20.18% drops), so a fixed physical region also shows the drop. The existing diagnosis shows 30.40% mass loss from the core cohort, and a nearly pure nominal HLL boundary blend at initialization. This does not establish an implementation defect.
+>
+> Make one controlled numerical follow-up, using the same physical initial conditions, 100 cells, trajectory policy, thermodynamics, endpoint, and every originally frozen acceptance floor. Keep the pressure-blend baseline and its registration and results. Register a separate method-only comparator in a commit before measuring. Reuse the existing contact-resolving HLLD face flux in an explicitly scoped diagnostic zero-field cloud variant, with its normal HLL fallback and all existing gas admissibility, ALE, positivity, momentum and work checks. The archived pressure-weight-one experiment in the issue #105 worktree may be useful for wiring, but do not modify that workspace, the original pressure sensor or any default path. Prefer a small named diagnostic selector over pervasive changes. If the existing contact flux is unsuitable at zero field, inspect and demonstrate the constraint rather than weakening a guard.
+>
+> Run the matched comparator gravity and control on REANA, with the original 1-CPU 2-GiB per-case resources and a pinned common build. The prior authorization is for the same short 100-cell cloud simulation. Do not start Newton or longer campaigns. Compare frozen verdicts, the absolute density and core volume trajectory and mass transport to the baseline. Record the actual flux path and fallbacks where feasible. Preserve every failed result and report whether the method accounts for the original loss, even if it still fails. If the comparator passes, render the requested moving-cloud movie from its validated snapshots and report exact paths. If no safe equivalent control can be run, report the specific blocker and the useful diagnostic work completed. Do not change the cloud parameters or merge or modify GitHub issues.
+
+**20:29:57 · Orca (coordinator follow-up on the owner request, UTC time recorded when filed)**
+
+> Continue the owner's request to simulate actual collapse of the same 100 moving ideal-gas cells at 1000 K. I verified the archived HLLD result and immutable original registration. At half a mean-density free-fall time the HLLD core was 7.29% below its initial density. The HLLD report shows a minimum at 0.292 t_ff followed by recovery through the endpoint. Use this evidence to test one physically defined extension to exactly one initial free-fall time (about 16.56 kyr). This is a separate longer-horizon experiment, not a reinterpretation or threshold change for either of the failed half-time runs. Retain the original registrations, artifacts and 31/32 verdicts untouched.
+>
+> Use the same HLLD selector, zero-field safeguards, 100 cells, initial profile and temperature, mesh motion, PM gravity, matched gravity-off control, CFL limits, and physical budget thresholds. Register and commit the extra interval and its verdict criteria before measurement. Keep the same +0.5% density floor and definitions, with a separately labeled one-free-fall-time endpoint. Preserve the existing output times in the first half, then append evenly spaced outputs over the second half at the same cadence. Verify that the first-half states and recorded failure reproduce exactly. If a binary switch is needed, make it opt-in and limited to the time horizon, and check the existing default still reproduces. Reuse an immutable preflight build where possible. Do not change the cloud parameters, other methods, or time horizon again.
+>
+> Run the matched extensions concurrently on REANA with the same one-CPU and 2-GiB resources per case after preflight, under the owner's ongoing short 100-cell simulation request. Do not use Newton, start a long campaign, touch the vortex work, or merge. Record the full evolution, first sampled crossing of initial density if any, endpoint and all frozen gate results, including the fixed-cube density diagnostics. Save evidence and commands as before. Use the actual longer-run snapshots to produce a short comparison MP4 in [local scratch directory]/gas-blob-moving-100 if the pair exhibits the registered collapse. If it does not, preserve that result and plot its actual trajectory. Report the exact final MP4 or plot and provenance paths, repository commit, and what the extension shows via worker_done.
+
+**20:50:29 · Orca (owner request relayed through the coordinator, UTC time recorded when filed)**
+
+> the grid doesn't look like. voronoi mesh, so.e squeres, we should see how gas evolving long term on collapsing in his gravity, like in gas collapse in gadget test simulations
+
+**22:33:10 · Orca (coordinator dispatch, UTC time recorded when filed)**
+
+> Continue preparation for the unstructured Evrard-style collapse while I ask the owner about the extra cluster time. Do not submit a REANA or Newton workflow yet. Use the archived indexed replay and original native schedule to prepare a separately labeled execution plan for a complete t=0.2 pilot and, if its scientific checks pass and timing fits, the t=3 continuation within a total six-hour REANA budget. Keep the original 180-second pilot performance verdict and the 45-minute projection gate recorded as failed. Use the same physical conditions, site set, clock, and scientific thresholds for any longer-budget experiment. Confirm any REANA per-job or wall-time constraint and whether the validated pilot state can be resumed exactly or the long run must start from the original state. Keep the geometry and physics guards and avoid another small timeout or duplicate build. This preparation authorizes no new cluster use and no publication. Report the concrete execution command or remaining technical prerequisite to me.
+
+**22:36:15 · Orca (owner approval relayed through the coordinator, UTC time recorded when filed)**
+
+> The owner explicitly approved the longer run on item 18 (e410/e411). You may proceed on REANA with up to six hours total of cluster wall time for this new execution plan, including completing the pilot. Use the same physical setup, registered t=0.2 and t=3 endpoints, scientific checks and witnessed clock. Freeze the separately labeled longer-budget execution plan and its hard limits before submitting. Preserve the earlier 180-second and 45-minute performance failure records. Reuse the qualified indexed build and previously validated inputs where possible, with the existing 16-thread allocation.
 
 **23:20:31 · Codex (user, in this session)**
 
@@ -2164,3 +2716,43 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **13:51:06 · Codex (user, in this session, approximate UTC)**
 
 > ok go ahead with your recommended plan, start with arbitrary topology changes and individual timesteps across topology events, use nnewl2 cluster for tests and keep going until all green
+
+**15:51:50 · Codex (user, in this session, approximate UTC)**
+
+> looks cis are finished
+
+**15:54:51 · Codex (user, in this session, approximate UTC)**
+
+> did u  me and pr all loxal chaches? we need to sync to github
+
+**15:56:24 · Codex (user, approval in this session, approximate UTC)**
+
+> Merge #110 and open separate PRs for the remaining changes
+
+**16:25:27 · Codex (user, in this session, UTC)**
+
+> on "One limitation:" note can u anonymise the prjvate dara then pr and mr
+
+**16:38:29 · Codex (user, in this session, UTC)**
+
+> we see you show  31 files changed,  can u  commit all and pr, mr?
+
+**16:52:52 · Codex (owner approval in this session, UTC)**
+
+> Yes, merge #112, #115 and #119 when green and close the five duplicates
+
+**17:00:55 · Codex (user, in this session, UTC)**
+
+> can i merge: https://github.com/arm2arm/openmhd-rs-/pull/114
+
+**17:39:43 · Codex (user, in this session, UTC)**
+
+> can u merge it: https://github.com/arm2arm/openmhd-rs-/pull/116
+
+**18:03:53 · Codex (user, in this session, UTC)**
+
+> can i merge this: https://github.com/arm2arm/openmhd-rs-/pull/117
+
+**18:05:53 · Codex (user, in this session, UTC)**
+
+> we merged 2 prs

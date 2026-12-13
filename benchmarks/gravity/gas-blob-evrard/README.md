@@ -34,13 +34,13 @@ All three case executables ended at their wall timeout (status 124). Their accep
 
 | Workflow | Identifier | Purpose |
 | --- | --- | --- |
-| `gas-blob-evrard-v1-20261211-build.1` | `eb70de8b-baa5-4741-b6a1-624d07d0935b` | Build and 1-thread initial geometry at source `de00a36c` |
-| `gas-blob-evrard-v1-20261211-pilot.1` | `a6065284-c246-4c92-a9ff-d5e1d47fe85b` | Original pilot. A Kubernetes CPU declaration alone leaves the original Rust entry point serial. |
-| `gas-blob-evrard-team-20261211-build.1` | `4612a2bf-dcf0-412c-b011-00f2ddfafe5e` | Build and explicit 2-thread initial geometry at source `0b1e3fb8` |
-| `gas-blob-evrard-team-20261211-pilot.1` | `0852b298-5fd8-4e9e-a2b9-45f416bc690c` | Matched experiment with an explicit 2-thread team |
-| `gas-blob-evrard-team16-20261211-pilot.1` | `7cc91587-1e29-45a0-ba3d-f9d256c32032` | Same explicit-team binary with the [frozen 16-thread allocation](team16.json) |
-| `gas-blob-evrard-v1-20261211-checks.1` | `29609072-bf5a-4789-a90d-4d8a487e5053` | Workspace Clippy passed. The workspace test command reached its 600 s deadline. |
-| `gas-blob-evrard-v1-20261211-source-test.1` | `fad2668e-d475-4b85-8cf9-c83bf6f2583d` | The targeted irregular-mesh gravity-kick and motion-guard regression passed. |
+| `gas-blob-evrard-v1-20261211-build.1` | `run-ref-035` | Build and 1-thread initial geometry at source `de00a36c` |
+| `gas-blob-evrard-v1-20261211-pilot.1` | `run-ref-036` | Original pilot. A Kubernetes CPU declaration alone leaves the original Rust entry point serial. |
+| `gas-blob-evrard-team-20261211-build.1` | `run-ref-037` | Build and explicit 2-thread initial geometry at source `0b1e3fb8` |
+| `gas-blob-evrard-team-20261211-pilot.1` | `run-ref-038` | Matched experiment with an explicit 2-thread team |
+| `gas-blob-evrard-team16-20261211-pilot.1` | `run-ref-039` | Same explicit-team binary with the [frozen 16-thread allocation](team16.json) |
+| `gas-blob-evrard-v1-20261211-checks.1` | `run-ref-040` | Workspace Clippy passed. The workspace test command reached its 600 s deadline. |
+| `gas-blob-evrard-v1-20261211-source-test.1` | `run-ref-041` | The targeted irregular-mesh gravity-kick and motion-guard regression passed. |
 
 The initial build and each case have their own workflow. The resource-only calibration keeps the same model, binary, step algorithm, numerical gates and case wall limits. An explicit Rayon pool places the physics calls inside the declared team. Frozen inputs, executable digests and command receipts are under [evidence/20261211](evidence/20261211).
 
@@ -79,4 +79,4 @@ python3 "$packet/reana.py" /tmp/openmhd-evrard-20261211 gas-blob-evrard-v1-20261
 python3 "$packet/reana.py" /tmp/openmhd-evrard-20261211 gas-blob-evrard-v1-20261211 source-test
 ```
 
-The source-test receipt hashes the uncompressed log. Its gzip archive (site record held locally) preserves the original bytes.
+The source-test receipt hashes the uncompressed log. Its [gzip archive](evidence/20261211/source-test/source-test.log.gz) (redacted copy) preserves the original bytes.

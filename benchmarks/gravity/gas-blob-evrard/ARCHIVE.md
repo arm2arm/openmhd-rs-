@@ -8,7 +8,7 @@ the recovered visualization. Treat the rendering and full-collapse physics
 as unvalidated. This archive contains no movie.
 
 The proposed [seven-hour budget](seven-hour.json) and its runner changes
-are preserved for review. Its hashes match the historical six-hour plan,
+are preserved for review. Its original hashes match the private six-hour plan,
 decision, pilot run and local build record. This is a proposed extension.
 No new workflow was submitted for this archive.
 
@@ -28,6 +28,7 @@ cp -R "$packet" "../cloud-replay/$packet"
 Together the two patches reproduced all seven changed Rust files byte for
 byte from the original local snapshot `b889ecf5`. The additional patch
 SHA-256 is `836cab38f9542790223ae8f1c3e5b2cedccb3955b92faa34693f889d99f48b22`.
-Site-specific manifests, private build paths and raw service logs remain
-local. The runner still requires its original pinned inputs before it can
-stage an extension.
+The public versions of the decision, build record and service logs are
+redacted. The proposed budget retains its original hash checks. Staging
+requires the private decision and build records that match those hashes.
+See the [public checksum notes](../../../docs/archive/2026-12-13/README.md).

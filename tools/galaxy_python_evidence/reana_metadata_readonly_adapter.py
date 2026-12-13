@@ -63,7 +63,8 @@ def parse_json(data):
 
 
 def workflow_identity(workflow):
-    ensure(type(workflow) is str and re.fullmatch(r'[a-z][a-z0-9-]{0,62}\.[1-9][0-9]*', workflow),
+    # REANA can return workflow names longer than a Kubernetes DNS label.
+    ensure(type(workflow) is str and re.fullmatch(r'[a-z][a-z0-9-]*\.[1-9][0-9]*', workflow),
            'invalid_workflow')
     name, version = workflow.rsplit('.', 1)
     return name, int(version)

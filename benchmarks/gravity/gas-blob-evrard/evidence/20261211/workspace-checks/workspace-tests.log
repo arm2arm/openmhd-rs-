@@ -1,0 +1,347 @@
+   Compiling cfg-if v1.0.5
+   Compiling crossbeam-utils v0.8.23
+   Compiling typenum v1.20.1
+   Compiling galaxy-types v0.1.0 (/workspace/source/crates/galaxy-types)
+   Compiling either v1.19.0
+   Compiling generic-array v0.14.7
+   Compiling crossbeam-epoch v0.9.21
+   Compiling cpufeatures v0.2.17
+   Compiling crossbeam-deque v0.8.8
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling rayon-core v1.13.0
+   Compiling digest v0.10.7
+   Compiling num-traits v0.2.19
+   Compiling sha2 v0.10.9
+   Compiling rayon v1.10.0
+   Compiling mhd-io v0.1.0 (/workspace/source/crates/mhd-io)
+   Compiling bytemuck v1.25.2
+   Compiling mhd-core v0.1.0 (/workspace/source/crates/mhd-core)
+   Compiling num-complex v0.4.6
+   Compiling mhd-parallel v0.1.0 (/workspace/source/crates/mhd-parallel)
+   Compiling libm v0.2.16
+   Compiling moving-mesh v0.1.0 (/workspace/source/crates/moving-mesh)
+   Compiling reborrow v0.5.5
+   Compiling pulp v0.21.5
+   Compiling bitflags v2.13.2
+   Compiling dyn-stack v0.13.2
+   Compiling raw-cpuid v11.6.0
+   Compiling once_cell v1.21.4
+   Compiling nano-gemm-core v0.1.0
+   Compiling num-integer v0.1.47
+   Compiling libc v0.2.191
+   Compiling strength_reduce v0.2.4
+   Compiling gemm-common v0.18.2
+   Compiling gemm-c64 v0.18.2
+   Compiling gemm-c32 v0.18.2
+   Compiling gemm-f32 v0.18.2
+   Compiling gemm-f64 v0.18.2
+   Compiling num_cpus v1.17.0
+   Compiling transpose v0.2.3
+   Compiling equator v0.2.2
+   Compiling primal-check v0.3.4
+   Compiling nano-gemm-c32 v0.1.0
+   Compiling nano-gemm-f32 v0.1.0
+   Compiling nano-gemm-c64 v0.1.0
+   Compiling nano-gemm-f64 v0.1.0
+   Compiling qd v0.7.7
+   Compiling generativity v1.2.1
+   Compiling faer-traits v0.22.1
+   Compiling equator v0.4.2
+   Compiling private-gemm-x86 v0.1.22
+   Compiling rustfft v6.4.1
+   Compiling nano-gemm v0.1.3
+   Compiling gemm v0.18.2
+   Compiling mhd-vector-pot v0.1.0 (/workspace/source/crates/mhd-vector-pot)
+   Compiling faer v0.22.6
+   Compiling mhd-planar v0.1.0 (/workspace/source/crates/mhd-planar)
+   Compiling cosmology v0.1.0 (/workspace/source/crates/cosmology)
+   Compiling gravity v0.1.0 (/workspace/source/crates/gravity)
+   Compiling openmhd v0.1.0 (/workspace/source/apps/openmhd)
+   Compiling field-loop v0.1.0 (/workspace/source/apps/field-loop)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7m 43s
+     Running unittests src/lib.rs (target/debug/deps/cosmology-931b7a2fccef8cb2)
+
+running 3 tests
+test mesh::tests::periodic_tsc_stencil_preserves_weight_and_first_moment ... ok
+test mesh::tests::odd_mesh_transform_round_trips_three_axes ... ok
+test mesh::tests::parallel_fft_preserves_every_serial_coefficient ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/periodic_box.rs (target/debug/deps/periodic_box-1f1928b81bf42a1b)
+
+running 15 tests
+test flat_background_and_eds_time_factors_match_analytic_values ... ok
+test gaussian_split_preserves_zero_force_on_coincident_and_uniform_particles ... ok
+test global_acceleration_step_uses_physical_time_and_the_cached_force ... ok
+test invalid_mass_and_nonadvancing_steps_are_rejected_atomically ... ok
+test matched_assignment_and_gather_have_zero_internal_net_force ... ok
+test gaussian_split_resolves_a_softened_pair_across_the_periodic_seam ... ok
+test nyquist_component_has_a_real_spectral_gradient_on_other_axes ... ok
+test parallel_force_gather_preserves_each_particle_component ... ok
+test periodic_poisson_matches_oblique_fourier_force ... ok
+test block_step_failure_and_restart_keep_synchronized_state ... ok
+test timestep_refinement_converges_to_fixed_mesh_linear_growth ... ok
+test uniform_density_free_streams_with_periodic_wrapping ... ok
+test single_block_bin_matches_synchronized_gaussian_split_step ... ok
+test mesh_refinement_recovers_flat_lambda_cdm_linear_growth ... ok
+test block_clocks_refine_close_periodic_pair_and_conserve_momentum ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.00s
+
+     Running unittests src/main.rs (target/debug/deps/field_loop-63250fb57f2ca97c)
+
+running 2 tests
+test tests::rejects_unknown_or_missing_options ... ok
+test tests::case_selects_default_limiter_and_explicit_override_wins ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/galaxy_types-317832bf2c4f2e04)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/identity.rs (target/debug/deps/identity-c027a9e77c896590)
+
+running 26 tests
+test allocator_checkpoints_preserve_zero_max_and_exhausted_states ... ok
+test checked_event_restore_rejects_sparse_cursor_and_continues_above_high_water ... ok
+test checked_real_restore_rejects_sparse_cursor_and_continues_above_high_water ... ok
+test checked_restore_maximum_and_namespace_guards_are_atomic ... ok
+test allocator_namespace_failure_preserves_allocator_and_registry ... ok
+test entity_id_encodes_zero_and_max_payloads ... ok
+test entity_id_canonical_namespace_counter_layout ... ok
+test entity_id_order_is_namespace_then_counter ... ok
+test entity_id_parses_uppercase_and_mixed_case ... ok
+test entity_id_rejects_non_ascii_and_non_hex ... ok
+test entity_id_round_trips_canonical_text ... ok
+test event_allocator_exhaustion_is_atomic ... ok
+test entity_id_rejects_wrong_lengths_and_framing ... ok
+test event_allocator_has_separate_sequence_and_checkpoint ... ok
+test event_allocator_restart_preserves_exhaustion ... ok
+test kind_wrappers_are_distinct_and_preserve_payload ... ok
+test namespace_reservations_are_checked_and_atomic ... ok
+test real_allocator_issues_max_once_then_stays_exhausted ... ok
+test real_allocator_restart_does_not_reuse_ids ... ok
+test real_allocator_shares_cell_particle_counter_stream ... ok
+test registry_iteration_is_canonical_for_checkpoint_export ... ok
+test registry_rejects_cell_particle_payload_collision ... ok
+test registry_rejects_duplicate_ids_for_each_kind ... ok
+test registry_rejects_event_real_namespace_overlap_both_orders ... ok
+test stale_event_checkpoint_is_rejected_without_advancement ... ok
+test stale_real_checkpoint_is_rejected_without_advancement ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/gravity-4800aed26d212b69)
+
+running 9 tests
+test direct::tests::cache_g_guard_isolated ... ok
+test direct::tests::cache_epsilon_guard_isolated ... ok
+test direct::tests::cache_backend_guard_isolated ... ok
+test direct::tests::cache_model_guard_isolated ... ok
+test direct::tests::cache_revision_guard_isolated ... ok
+test direct::tests::cache_sources_guard_isolated ... ok
+test direct::tests::cache_state_guard_isolated ... ok
+test direct::tests::cache_time_guard_isolated ... ok
+test direct::tests::cache_units_guard_isolated ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/parallel_gravity.rs (target/debug/deps/parallel_gravity-fd04388b0cebc252)
+
+running 2 tests
+test portable_restart_validates_the_saved_force_generation_and_model ... ok
+test unique_pairs_and_kdk_restart_are_bitwise_layout_invariant ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+
+     Running tests/reference.rs (target/debug/deps/reference-73493d7143812854)
+
+running 30 tests
+test coincident_distinct_sources_keep_negative_pair_energy ... ok
+test dimensionless_fixture_cannot_silently_convert_to_si ... ok
+test empty_catalog_has_no_pairs_and_no_com_or_timestep ... ok
+test eps4_axis_force_potential_energy_and_acceleration ... ok
+test cache_rejects_real_changed_epoch_sources_momentum_and_backend ... ok
+test eps4_oblique_pair_raw_torques_cancel ... ok
+test eps4_three_source_superposition_retains_colocated_pair ... ok
+test equal_masses_have_equal_and_opposite_accelerations ... ok
+test boost_keeps_internal_diagnostics_and_raw_lab_energy_transform ... ok
+test exact_rounded_mass_ratio_uses_pinned_dyadic_q ... ok
+test failed_trial_evaluation_leaves_catalog_and_force_cache_unchanged ... ok
+test free_kdk_exact_manual_drift_and_undefined_internal_virial ... ok
+test invalid_model_and_unrepresentable_scales_are_rejected ... ok
+test input_permutation_has_identical_sorted_state_and_evaluation ... ok
+test invalid_particle_data_and_duplicate_ids_are_rejected ... ok
+test isolated_translation_preserves_raw_pair_answers ... ok
+test nonrepresentable_displacement_or_pair_energy_fails_closed ... ok
+test one_source_including_zero_payload_has_no_self_force_or_energy ... ok
+test physical_units_have_one_checked_si_owner_and_explicit_cgs_boundary ... ok
+test persistent_id_relabel_is_not_storage_identity ... ok
+test pair_kdk_retains_actual_rounded_drift_and_full_endpoint_cache ... ok
+test raw_diagnostics_keep_nonzero_lab_momentum_and_angular_momentum ... ok
+test right_angle_rotation_covaries_raw_force ... ok
+test in_memory_restart_preserves_short_fixed_step_history_exactly ... ok
+test rounded_nonadvancing_time_is_atomic ... ok
+test rejected_dt_and_revision_leave_complete_accepted_state_unchanged ... ok
+test species_and_analysis_relabel_change_pins_without_changing_physics ... ok
+test synthetic_si_rescaling_preserves_force_potential_and_energy_units ... ok
+test wrong_common_softening_class_is_rejected_even_with_one_source ... ok
+test short_fixed_list_velocity_reversal_keeps_raw_residuals ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/mhd_core-0e426dfabb94422a)
+
+running 1 test
+test shock::tests::sensor_has_published_limits_and_no_activation_for_normal_compression ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/completion.rs (target/debug/deps/completion-075f088aec6ee3ba)
+
+running 4 tests
+test actual_standing_wave_face_retains_roundoff_boost_covariance ... ok
+test uniform_upwind_rotational_and_fallback_controls ... ok
+test completion_is_continuous_at_both_outer_wave_boundaries ... ok
+test completion_is_continuous_covariant_and_preserves_conservative_fluxes ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/flux.rs (target/debug/deps/flux-610b630a76e72766)
+
+running 13 tests
+test eos_roundtrip_and_invalid_states ... ok
+test common_normal_field_preserves_face_pressure_but_cell_energy_is_fixed ... ok
+test both_supersonic_branches_use_analytic_donor_flux ... ok
+test explicit_hll_contact_diffusion_matches_two_wave_formula ... ok
+test fast_speed_exact_limits_across_scales ... ok
+test invalid_face_and_overflow_inputs_return_errors ... ok
+test isolated_rotational_discontinuity ... ok
+test orientation_and_joint_boost ... ok
+test rotations_and_magnetic_reversal_preserve_flux_symmetry ... ok
+test rusanov_analytic_diffusion_orientation_and_boost ... ok
+test stationary_contact_is_resolved ... ok
+test uniform_ale_equals_analytic_and_emf ... ok
+test zero_field_and_degenerate_states ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/pressure_blend.rs (target/debug/deps/pressure_blend-0eeb2774963265c5)
+
+running 4 tests
+test blend_preserves_uniform_physical_flux_and_unmodified_contact_at_unit_weight ... ok
+test all_conservative_and_induction_components_share_one_convex_weight ... ok
+test blended_flux_is_covariant_under_owner_reversal_rotation_and_joint_boost ... ok
+test pressure_blend_endpoints_retain_exact_fluxes_and_invalid_weights_are_rejected ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/shock.rs (target/debug/deps/shock-814e2d0bffc5f46a)
+
+running 4 tests
+test active_pressure_correction_retains_symmetric_pressure_in_energy_flux ... ok
+test active_sensor_flux_has_normal_rotation_and_joint_boost_covariance ... ok
+test active_sensor_preserves_uniform_state_and_stationary_contact ... ok
+test inactive_sensor_is_bit_identical_and_missing_sensor_is_rejected ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/symmetric_completion.rs (target/debug/deps/symmetric_completion-720ada04589416b5)
+
+running 5 tests
+test completion_rotates_with_all_physical_vectors ... ok
+test finite_normal_field_stationary_rotational_waves_are_continuous ... ok
+test zero_normal_field_source_has_a_continuous_limit_and_uniform_states_are_exact ... ok
+test nonuniform_hll_fallback_preserves_fluxes_and_covariance ... ok
+test continuous_completion_preserves_fluxes_reversal_and_joint_boost ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running unittests src/lib.rs (target/debug/deps/mhd_io-eb2e768bcc51046b)
+
+running 3 tests
+test tests::sha256_matches_standard_vector ... ok
+test tests::exact_bits_and_checked_envelope ... ok
+test tests::atomic_replace_and_failed_write_preserve_existing_data ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src/lib.rs (target/debug/deps/mhd_parallel-9588378cd26c73d4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/mhd_planar-5c407a84687f5f86)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/coupled.rs (target/debug/deps/coupled-851b50494b9efbb9)
+
+running 5 tests
+test magnetic_pressure_accelerates_initially_stationary_gas ... ok
+test coupled_uniform_state_on_regular_and_irregular_mesh ... ok
+test vortex_feedback_and_galilean_boost ... ok
+test brio_wu_remains_physical_and_conservative ... ok
+test smooth_entropy_wave_errors_decrease ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.69s
+
+     Running unittests src/lib.rs (target/debug/deps/mhd_vector_pot-82837bf4b2e78410)
+
+running 106 tests
+test benchmarks::tests::shock_and_vortex_packet_normalizations ... ok
+test auxiliary::tests::spline_partition_aliases_and_two_derivatives_are_continuous ... ok
+test benchmarks::tests::loop_reference_sign_support_and_periodic_translation ... ok
+test benchmarks::tests::wave_reference_sign_period_and_joint_boost ... ok
+test dual_energy::tests::cold_drained_cell_takes_the_entropy_pressure ... ok
+test dual_energy::tests::shocks_entropy_gain_and_invalid_entropy_keep_the_energy ... ok
+test dual_energy::tests::the_cold_test_uses_the_velocity_relative_to_the_generator ... ok
+test dual_energy::tests::the_detector_marks_only_the_post_shock_side_of_compressive_faces ... ok
+test dual_energy::tests::warm_cells_keep_energy_and_resynchronize_entropy ... ok
+test auxiliary::tests::centred_jets_converge_for_periodic_smooth_data ... ok
+test ct::admissibility_tests::joint_magnetic_fluid_blend_is_positive_and_preserves_budgets_and_divergence ... ok
+test general::endpoint_cleaning_test::endpoint_uses_phi_star_but_frozen_initial_cleaning_source ... ok
+test general::fallback_accounting_test::partial_failed_sweep_keeps_successful_hll_counts ... ok
+test general::pressure_blend::tests::cell_ratios_give_the_face_stencil_bit_for_bit ... ok
+test general::pressure_blend::tests::irregular_periodic_pressure_stencil_is_rotation_invariant ... ok
+test general::pressure_blend::tests::pressure_blend_audit_preserves_state_and_periodic_budgets ... ok
+test general::pressure_blend::tests::pressure_stencil_is_symmetric_scale_invariant_and_detects_transverse_jump ... ok
+test general::rate_audit::tests::frozen_face_groups_preserve_periodic_budgets_and_sum_to_production ... ok
+test general::rate_audit::tests::uniform_rigid_state_has_zero_rates_in_both_face_groups ... ok
+test general::shock_sensor::tests::active_sensor_audit_preserves_state_and_periodic_conservative_exchange ... ok
+test general::shock_sensor::tests::cartesian_affine_sensor_reduces_to_transverse_velocity_differences ... ok
+test general::shock_sensor::tests::irregular_periodic_sensor_preserves_owner_reversal_boost_and_rotation ... ok
+test general::tests::accepted_closure_is_the_closure_a_fresh_evaluation_computes ... ok
+test general::tests::bulk_gauge_offset_and_geometry_survive_rejected_trial ... ok
+test general::tests::cached_geometry_matches_rebuilt_clipping_evolution ... ok
+test general::tests::cold_supersonic_flow_takes_the_entropy_pressure ... ok
+test general::tests::default_trial_step_is_the_historical_first_trial_bit_for_bit ... ok
+test general::tests::dual_energy_without_cold_cells_keeps_every_default_bit ... ok
+test general::tests::endpoint_winding_topology_and_rejected_trial_are_consistent ... ok
+test general::tests::face_exchanges_cancel_at_both_geometries ... ok
+test general::tests::literal_profile_shock_keeps_bx_and_pressure_on_y_invariant_nonuniform_mesh ... ok
+test general::tests::trial_stage_stops_at_its_bound_and_otherwise_equals_the_full_evaluation ... ok
+test general::tests::trial_step_fraction_is_validated_and_shortens_only_the_first_trial ... ok
+test moving3::characteristic::spline::tests::half_knot_crosses_the_periodic_seam ... ok
+test moving3::characteristic::spline::tests::periodic_spline_preserves_a_constant ... ok
+test moving3::event::refinement::tests::sums_opposite_face_bin_errors_and_clock_bounds_before_applying_the_gate ... ok
+test general::checkpoint::tests::incompatible_or_invalid_checkpoint_is_rejected ... ok
+test general::checkpoint::tests::observer_error_retains_complete_accepted_state ... ok
+test general::checkpoint::tests::accepted_step_resume_matches_every_final_state_bit ... ok
+test moving3::event::tests::split_translation_keeps_lifted_face_witnesses_across_a_seam ... ok
+test moving3::ledger::tests::large_finite_rates_do_not_overflow_the_zero_crossing_formula ... ok
+test moving3::ledger::tests::predictor_and_corrector_integrate_the_actual_face_key_union ... ok
+test moving3::ledger::tests::signed_cancellation_keeps_both_absolute_triangles ... ok
+test moving3::midpoint::tests::centroid_quarter_law_matches_scalar_reference_and_joint_boost ... ok
+test moving3::event::tests::split_metric_event_restarts_its_accepted_first_step has been running for over 60 seconds
+test moving3::event::tests::split_metric_resolved_faces_restarts_its_accepted_first_step has been running for over 60 seconds
+test moving3::event::tests::split_metric_resolved_limiters_restart_their_accepted_first_step has been running for over 60 seconds
+test moving3::midpoint::tests::midpoint_frozen_path_commits_nonuniform_motion_and_preserves_uniform_mhd has been running for over 60 seconds

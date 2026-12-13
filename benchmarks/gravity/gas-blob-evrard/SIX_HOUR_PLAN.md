@@ -54,4 +54,4 @@ site_limit=1209600  # Site-confirmed maximum Kubernetes job deadline in seconds
 python3 "$packet/reana.py" "$dir" "$stem" long-indexed-six-hour --resources "$packet/team16.json" --site-job-limit "$site_limit"
 ```
 
-Leave the long job unsubmitted if the site deadline, pilot scientific result, indexed reference prefix, matched binary, or measured runtime criterion fails. The original commands retain their existing defaults and performance gate. Reference build receipt (site record held locally) · [REANA launcher](reana.py)
+Leave the long job unsubmitted if the site deadline, pilot scientific result, indexed reference prefix, matched binary, or measured runtime criterion fails. The original commands retain their existing defaults and performance gate. [Reference build receipt](evidence/20261211/profile-build/build.json) (redacted copy) · [REANA launcher](reana.py)

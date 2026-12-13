@@ -18,12 +18,12 @@ The cold-start extrapolation to t=3 is 18,809.495 s. Applying the frozen 10% hea
 
 | REANA workflow | UUID | Result |
 | --- | --- | --- |
-| `gas-blob-evrard-six-hour-20261211-six-hour-build.1` | `f9da4491-6afd-4905-891c-5043504a5362` | Format, release build, Clippy and initial-state preflight passed at `a34ac772`. |
-| `gas-blob-evrard-six-hour-20261211-pilot-indexed-six-hour.1` | `41a1d64f-acb0-4b7e-b37a-3d393e5c09a7` | Completed at t=0.2 using the frozen 16-thread team and 8 GiB. |
+| `gas-blob-evrard-six-hour-20261211-six-hour-build.1` | `run-ref-046` | Format, release build, Clippy and initial-state preflight passed at `a34ac772`. |
+| `gas-blob-evrard-six-hour-20261211-pilot-indexed-six-hour.1` | `run-ref-047` | Completed at t=0.2 using the frozen 16-thread team and 8 GiB. |
 
 ## Reproduce the evidence
 
-These commands record the approved build and pilot submissions. The evidence reductions below also work from the archived pilot directory by replacing `out` with `"$packet/evidence/20261211/six-hour/pilot"`. Build receipt (site record held locally) · [Pilot packet](evidence/20261211/six-hour/pilot/case.json) · Pilot workflow specification (site record held locally)
+These commands record the approved build and pilot submissions. The evidence reductions below also work from the archived pilot directory by replacing `out` with `"$packet/evidence/20261211/six-hour/pilot"`. [Build receipt](evidence/20261211/six-hour/build/build.json) (redacted copy) · [Pilot packet](evidence/20261211/six-hour/pilot/case.json) · [Pilot workflow specification](evidence/20261211/six-hour/pilot/reana.yaml) (redacted copy)
 
 ```sh
 packet=benchmarks/gravity/gas-blob-evrard
