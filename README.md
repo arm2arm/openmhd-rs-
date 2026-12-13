@@ -22,7 +22,9 @@ opt-in method.
 now work together on smooth periodic 3D paths. The implementation uses
 fluid-driven Lloyd corrections, four dyadic time levels, conservative
 face exchanges and checkpoint restart with pending flux. Time refinement
-of a prescribed moving wave passed. General deformation through repeated
+of a prescribed moving wave passed. The [wave and shock profiles](docs/images/moving-clocks-profiles.png)
+show actual generator trajectories and analytical gas solutions.
+General deformation through repeated
 changes of neighbours and conservative 3D refinement remain open.
 
 [Development status and implementation order](docs/DEVELOPMENT_STATUS.md) ·

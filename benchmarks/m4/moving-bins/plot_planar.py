@@ -28,6 +28,7 @@ def draw(proof, filename):
         ctx.stroke()
 
     def dot(x, y, shade):
+        ctx.new_path()
         ctx.arc(x, y, 3.2, 0., 2*pi)
         color("ffffff")
         ctx.fill_preserve()
@@ -59,7 +60,7 @@ def draw(proof, filename):
             left = 75 + i*533
             right = left + 446
             label(left, 171, name, 18, bold=True)
-            label(right, 171, f"L1 error  {100*record['relative_l1']:.3f}%", 15, muted, 1)
+            label(right, 171, f"L1 error  {100*record['relative_l1']:.4f}%", 15, muted, 1)
             lo, hi = ((0.88, 1.12) if i == 0 else (0., 1.10))
             def xp(x):
                 return left+(right-left)*x

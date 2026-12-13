@@ -127,6 +127,10 @@ target/release/examples/moving-bins wave mixed 8 0.0078125 8 rest 2
 target/release/examples/moving-bins cfl auto 8 0.0625 1 rest 2
 target/release/examples/moving-bins irregular mixed 4 0.000003814697265625 4 rest 8
 target/release/examples/gas-blob moving-mixed
+cargo test --locked --release -p mhd-vector-pot --features moving-mesh/large-geometry-budget --example m2c-planar-motion
+cargo build --locked --release -p mhd-vector-pot --features moving-mesh/large-geometry-budget --example m2c-planar-motion
+target/release/examples/m2c-planar-motion sod 64 lloyd-mixed 4
+cargo test --locked --release -p mhd-vector-pot --test m2c_coupled event::mixed_clocks_bracket_a_reviewed_synchronous_interval -- --exact
 ```
 
 For the MPI example, use the separate manifest under
@@ -136,4 +140,6 @@ source archive, the [CPU binding logger](../../cosmology/planar-gas/slurm/affini
 and `parallel.py` staged as `move-parallel.py`. All REANA reductions check
 the original workflow receipts before export. The archive replay then
 checks raw numerical hashes and recomputes the numerical verdict without
-an account or a compiled executable.
+an account or a compiled executable. Use the
+[offline replay instructions](RESULTS.md#build-history-and-replay)
+to verify the exported data.

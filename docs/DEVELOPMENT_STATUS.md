@@ -30,7 +30,7 @@ solver as equal amounts of work.
 | M1 · periodic 2.5D | [214 fresh runs, 58 checks](../tests/reference/m1_final_acceptance/acceptance.json) on the selected fixed/rigid reference. | Preserve these results when integrating shared operators. No general deforming-mesh claim. |
 | M2a/b · 3D geometry and operators | [Static geometry](galaxy/M2A_FINALIZATION_STATUS.md) and [revision 2 spatial operators](galaxy/M2B_STATIC_OPERATORS.md) accepted in scope. | Keep the failed original O02 result and independent divergence diagnostics. |
 | 🟢 Moving Voronoi mesh · smooth periodic 3D | [Fluid velocities and predictive Lloyd corrections](../benchmarks/m4/moving-bins/RESULTS.md#where-the-mesh-moves) passed the independent 4³ irregular and plane-constrained 8³ tests. [Regular waves](galaxy/M2C_GATE_STATUS.md) and a [69-cell transient face](../benchmarks/m2/events/COUPLED.md) have separate evidence. | Full-period jittered and deforming waves, extra boost windows, repeated nonlinear topology changes and complete stage records. |
-| M2c · shocks and transport | See the six-case recovery below. [Planar motion](../benchmarks/m2/planar-motion/README.md) completed 12 regularized/control comparisons. | Qualify general fluid-driven deformation separately from periodic Cartesian results. |
+| M2c · shocks and transport | See the six-case recovery below. [Planar motion](../benchmarks/m2/planar-motion/README.md) completed 12 regularized/control comparisons. The [new wave and shock runs](../benchmarks/m4/moving-bins/RESULTS.md#analytical-wave-and-shock) with equal and mixed clocks passed 24/24 checks. | Qualify general fluid-driven deformation separately from periodic Cartesian results. |
 | 🟢 Individual timesteps · gas and MHD | [Four levels, automatic CFL and deferred flux](../benchmarks/m4/moving-bins/RESULTS.md#which-clocks-were-tested) passed on moving volumes. The wave's time orders were 2.01–2.08. Two pending restarts matched serial across 4 → 96 ranks. Both [16³ Drift cases](../benchmarks/m4/drift-steps/README.md#quarter-time-comparison) reached t = 1/4. | Reduce the [35–38% extra face work](../benchmarks/m4/drift-steps/README.md#measured-cost-at-comparable-accuracy) at matched accuracy. Test independent gravity clocks and topology events. The original varying-cap ladder passed three of eight. |
 | M3 · MPI and Rayon | [21 families reproduced serial outputs](M3_PARALLEL_RESULTS.md). [22 curve comparisons and six weighted-bin cases](M3_CURVE_COMPARISON.md) passed on REANA. [Four solver comparisons and the gas pilot](../benchmarks/cosmology/planar-gas/slurm/README.md) matched serial output on 96 Newton ranks. | [Four small synchronized 3D face tests](../benchmarks/m4/drift-steps/slurm/README.md) restarted across layouts. [Moving mixed clocks](../benchmarks/m4/moving-bins/RESULTS.md#mpi-and-work) now distribute face solves. Distribute cell data, projection, reconstruction and pending registers. Measure memory and throughput. |
 | M4 · adaptation | [Conservative insertion](../benchmarks/cosmology/planar-gas/README.md) added 822 gas cells in a planar zero-field run. The older [split/merge visualization](galaxy/ORSZAG_TANG_MESH_MOVIE.md) replays a fixed-grid solution. | Qualify 3D insertion and removal, conserve gas integrals, transport A and the cleaning scalar, rebuild curl and check the mean field. |
@@ -54,6 +54,15 @@ The [full comparison](../benchmarks/m4/moving-bins/RESULTS.md) records
 25/25 moving-volume checks, 7/7 irregular checks and 7/7 gravity checks.
 All four [Newton runs](../tests/reference/m4_moving_bins/330acffa06/newton-1728.json)
 reproduced serial checkpoints with 96 ranks. Cell storage is replicated.
+
+At 64 × 4 × 4 the mixed-clock density errors were 0.00948% for a
+smooth wave and 2.046% for the Sod shock. The guide field is constant
+in both analytical solutions. Each run used 512 or 1,024 steps per
+owner. At the same macro interval the mixed schedule used 67% more
+face solves than the synchronous one. See the [analytical tests and
+work counts](../benchmarks/m4/moving-bins/RESULTS.md#analytical-wave-and-shock).
+
+![Numerical profiles against the exact gas solutions with the two sets of generator tracks](images/moving-clocks-profiles.png)
 
 ![Measured moving gas cell widths and compression](images/moving-bins.png)
 
@@ -177,7 +186,8 @@ The [first adaptive joint 3D target](ROADMAP.md#c2--gas-and-magnetic-fields-in-a
 starts with 64³ dark-matter particles and 64³ gas cells. It requires
 periodic TreePM, conservative adaptation and a separate coupled audit.
 
-At 64 × 4 × 4 the moving regularized wave density error is 0.01003%.
+In the earlier synchronized cubic test at 64 × 4 × 4 the moving
+regularized wave density error is 0.01003%.
 The Sod density error is 2.11995%, with the strongest pressure change
 0.125 initial cell widths ahead of the analytical shock. The control
 without centering achieved 2.08826%. Centering improves mesh quality

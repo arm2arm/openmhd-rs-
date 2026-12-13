@@ -9,8 +9,12 @@ import numpy as np
 
 def profile(root):
     record = json.loads((root/"short.json").read_bytes())
-    case = record["cases"]["cfl-auto-rest-1"]
     raw = gzip.decompress((root/"bin-cfl-auto-rest-1/state/outputs/trace.gz").read_bytes())
+    return from_trace(record, raw)
+
+
+def from_trace(record, raw):
+    case = record["cases"]["cfl-auto-rest-1"]
     if not all(case["checks"].values()) or hashlib.sha256(raw).hexdigest() != case["trace"]:
         raise ValueError("unverified CFL trajectory")
     rows = [line.split() for line in raw.splitlines()]

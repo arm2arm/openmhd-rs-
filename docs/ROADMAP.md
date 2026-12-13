@@ -147,7 +147,11 @@ quantities and magnetic state.
 - [Rotating disk with radial pulses](images/rotating_voronoi_disk/pulsing-voronoi-disk.mp4).
   Gas evolves across Lloyd-regularized moving Voronoi faces in 2D with
   [prescribed radial gravity](galaxy/ROTATING_VORONOI_DISK_MOVIES.md).
-- [Moving sound wave and shock tube](images/planar_motion_20261212/wave-and-shock.mp4).
+- [Moving wave and shock with individual steps](images/moving-clocks-profiles.png).
+  All [24 comparisons](../benchmarks/m4/moving-bins/RESULTS.md#analytical-wave-and-shock)
+  passed. The two finest mixed runs each used 512 and 1,024 steps
+  per owner and the measured widths in their analytical comparisons.
+- [Earlier synchronized sound wave and shock tube](images/planar_motion_20261212/wave-and-shock.mp4).
   All [12 planar comparisons](../benchmarks/m2/planar-motion/README.md#results-with-four-width-support)
   finished on REANA with the four-width cubic reconstruction. At
   64 × 4 × 4 the regularized wave and Sod density errors were 0.010%
@@ -463,6 +467,7 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - [ ] A transfer and mean-field consistency during topology changes.
 - [x] Advance [3D generator trajectories and shared swept volumes](../benchmarks/m4/moving-bins/METHOD.md) between topology events with a capped fluid-driven Lloyd law.
 - [x] Implement [hierarchical local timesteps and deferred flux accounting](../benchmarks/m4/moving-bins/RESULTS.md#which-clocks-were-tested) under [#14](https://github.com/arm2arm/openmhd-rs-/issues/14). Verify 2:1 neighbours, actual four-level updates, sustained automatic 2:1 steps, restart, rollback and two clock halvings with moving metrics.
+- [x] Compare [regularized moving wave and shock profiles](../benchmarks/m4/moving-bins/RESULTS.md#analytical-wave-and-shock) to exact cell averages with equal and mixed clocks over three axial resolutions.
 - [x] Check [shared gravity kicks around moving gas subcycles](../benchmarks/m4/moving-bins/RESULTS.md#self-gravity), including the work of the kicks and restart between force intervals.
 - [ ] Qualify adaptive gas clocks through topology changes, local gravity kicks and owner migration. Demonstrate a matched-accuracy speedup for magnetic states. Retain the original cap-ladder failures under [#104](https://github.com/arm2arm/openmhd-rs-/issues/104) and independent pressure-blended vortex failures under [#105](https://github.com/arm2arm/openmhd-rs-/issues/105).
 - [x] Measure gas and particle work and periodic potential energy in a [shared-clock, fixed-grid control](../benchmarks/cosmology/coupled-box/RESULTS.md#static-force-and-gravitational-work).

@@ -12,6 +12,51 @@ uses the same solver source. All tests use binary64 and periodic
 boundaries. See the registration for the initial conditions, EOS and
 units of each problem.
 
+## Analytical wave and shock
+
+The [14 wave and shock runs](../../../tests/reference/m4_moving_bins/2a65959a15/planar.json)
+passed **24/24** checks after [four example tests](../../../tests/reference/m4_moving_bins/2a65959a15/checks.json).
+The library stayed at the same revision. The example uses a periodic
+N × 4 × 4 product mesh, γ = 1.4 and a constant axial guide field.
+The analytical comparison integrates density over each measured
+cell. Each reported error is the sum of absolute cell mass errors
+divided by the total mass in the exact solution.
+
+![Computed and exact wave and shock densities above the measured generator paths for the two timestep populations](../../../docs/images/moving-clocks-profiles.png)
+
+| Problem | Axial cells | Equal clocks | Mixed clocks |
+| --- | ---: | ---: | ---: |
+| Sound wave | 16 | 0.14967% | 0.14965% |
+| Sound wave | 32 | 0.04036% | 0.04035% |
+| Sound wave | 64 | 0.009483% | 0.009481% |
+| Sod | 16 | 4.43430% | 4.43417% |
+| Sod | 32 | 2.56953% | 2.56948% |
+| Sod | 64 | 2.04604% | 2.04607% |
+
+At the finest resolution the mixed wave peak at x = 0.38144 was
+0.548 initial widths behind the exact peak at 0.39000. The right
+shock at 0.85243 was 0.453 widths behind the exact shock at 0.85951.
+Density errors decreased with resolution. The measured shock position
+in initial widths varied nonmonotonically. The narrowest and widest
+cells in the final shock solution spanned 0.475 and 1.846 initial
+widths. Each path in the lower panels follows the same generator in
+the 33 saved outputs. The number of generators stays fixed.
+
+On each of these two finest mixed runs, 512 owners took 512 steps and
+512 took 1,024. The runs each recorded 786,432 cell updates and 32,768
+cross-bin exchanges. Both pending restarts at N = 16 reproduced the
+full stream byte for byte. Across the 14 runs, maximum normalized
+mass and energy errors were below 1.18e−14 and 8.84e−15. Maximum
+corrected relative volume error was below 1.37e−14. The axial guide
+field changed by less than 9.72e−17 in any component. These are
+gas-dynamical shock and sound tests with planar symmetry.
+
+Individual timesteps reduce the number of cell updates relative
+to running every owner on the fastest clock. For the same **macro**
+interval, the N = 64 mixed schedules used 7,864,320 Riemann solves
+each versus 4,718,592 for equal clocks. Full magnetic stages and the
+plane pressure synchronization still cost work.
+
 ## Where the mesh moves
 
 ![Eight measured Voronoi planes, generator positions, density changes and changes in cell volume](../../../docs/images/moving-bins.png)
@@ -158,17 +203,25 @@ open until the magnetized solver wins at equal accuracy.
   also passed both targeted tests.
 
 The full export checks source revisions, executable and math-library
-hashes, arguments and workflow outputs. The following commands replay
-the numerical streams from the repository root with Python and NumPy.
-The first command should recover the original failed check.
+hashes, arguments and workflow outputs. Run the [offline verifier](replay.py) from the repository root with
+Python and NumPy. It recomputes the numerical decisions from the
+archived streams, compares both solver revisions, reconstructs the
+compression profile and checks the recorded rank counts and restart
+digests. The original 20/21 decision is a required historical control.
+The Newton summary records the byte comparisons made by the cluster
+driver. Full per-rank dumps and build logs stay in the run directories.
 
 ```sh
 p=benchmarks/m4/moving-bins
+python3 -B "$p/replay.py"
+```
+
+With Pycairo, reproduce the two figures from the verified data.
+
+```sh
 r=tests/reference/m4_moving_bins
-python3 -B "$p/archive.py" "$r/de9d7a3a59" short
-python3 -B "$p/archive.py" "$r/330acffa06" refine
-python3 -B "$p/review_irregular.py" "$r/d3ab12e5b1"
-python3 -B "$p/review_blob.py" "$r/330acffa06/gravity.json"
+python3 -B "$p/plot_planar.py" "$r/2a65959a15" moving-clocks-profiles.png
+python3 -B "$p/plot.py" "$r/330acffa06/profile.json" moving-bins.png
 ```
 
 The next physical gates are deformation through repeated topology
