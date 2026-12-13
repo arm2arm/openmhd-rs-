@@ -122,7 +122,7 @@ the corrected one.
 | Section 5.1 centroid least-squares curl and endpoint prediction | [Static point operators](../crates/mhd-vector-pot/src/operators3.rs) and [coupled 3D magnetic stage](../crates/mhd-vector-pot/src/moving3/magnetic.rs) are distinct. The coupled path builds a shared-face cell-average curl plus mean field, and [screens the curl-rate defect](../crates/mhd-vector-pot/src/moving3/projection.rs) against a finite-volume induction target. Compact conserved traces, projected initialization, re-evaluated Heun slopes and the screened correction are project choices. |
 | One oriented moving-face solve, opposite extensive updates | [Face reconstruction and flux scatter](../crates/mhd-vector-pot/src/moving3/stage.rs) and [physical face ledger](galaxy/M2C_PHYSICAL_FACE_LEDGER.md). A common normal field and signal-weighted face completion are explicit choices. Density and pressure recovery can switch compact traces back to limited linear. A stage budget can close even when the solution is too diffusive. |
 | Moving mesh, changing neighbours | [M2c scope](galaxy/M2C_GATE_STATUS.md) includes prescribed motion, transient faces, kinematic F01/F02, a coupled uniform state, four regular wave families and 16 boost pairs. Jittered and deforming waves, further boosts and general state-dependent topology changes still need qualification. |
-| Section 5.3 refinement and derefinement | [#13](https://github.com/arm2arm/openmhd-rs-/issues/13) remains open. The [subsequent planar pilot](../benchmarks/cosmology/planar-gas/README.md) exercises conservative insertion in unmagnetized gas. Deletion and magnetic transfer are still open. Test active-cell eligibility, farthest-vertex insertion, conservative overlap transfer, a fitted A at the new centroid and Jacobian shifts at surviving centroids. Specify the transfer of the cleaning scalar explicitly. |
+| Section 5.3 refinement and derefinement | [Synchronized 3D implementation](../benchmarks/m4/adaptation/RESULTS.md) uses seeded conflict resolution, farthest vertices, conservative single-site overlap, a free intercept at the new centroid and Jacobian shifts for survivors. The project transfers the cleaning scalar with the same rule as A. [#13](https://github.com/arm2arm/openmhd-rs-/issues/13) still needs longer nonlinear comparisons. |
 
 The independent [divergence measurements](../crates/mhd-vector-pot/src/operators3.rs)
 are the trace of the unrestricted linear least-squares gradient of cell B,
@@ -232,9 +232,9 @@ does not determine the project's force boundary, softening or domain split.
 2. **Finish the single-rank clock and adaptation contracts** under
    [#14](https://github.com/arm2arm/openmhd-rs-/issues/14) and #13. Compare actual
    equal-clock and mixed-clock steps on longer fluid-driven paths. Keep the
-   pending restart and rejected predictor regressions. Test insertion
-   and removal at synchronization first. Preserve total gas integrals, periodic
-   mean field and the measured curl of an affine potential under remapping.
+   pending restart and rejected predictor regressions. Extend the synchronized
+   split and merge checks to sustained adaptation. Preserve total gas
+   integrals, periodic mean field and smooth magnetic accuracy.
 3. **Distribute state across ranks** under
    [#10](https://github.com/arm2arm/openmhd-rs-/issues/10). Retain the
    synchronized fixed-grid comparisons. Compare every stage to one rank

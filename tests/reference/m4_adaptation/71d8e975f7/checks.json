@@ -1,0 +1,85 @@
+{
+  "motion-build": {
+    "workflow": "273d8249-3c32-45e3-b945-139d6a867f01",
+    "build_sha256": "cb329713543408ef69cb71dccbbf48931aec509e9f358df34246b46730827b42",
+    "source": "71d8e975f751507f62644133c5b00e6543ff92de",
+    "snapshot": "85f125e5328420e325862e61a15df570f973f14575d2a00ebd9a7198db48e14a",
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "--release",
+          "-p",
+          "mhd-vector-pot",
+          "--example",
+          "adaptive-mesh",
+          "--features",
+          "moving-mesh/large-geometry-budget",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "sha256": "64b8fbadc9c9a323900849401d7321e1cc101fba4e46ec6a9cb50b3249f5f571",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "mhd-vector-pot",
+          "--features",
+          "moving-mesh/large-geometry-budget",
+          "--example",
+          "adaptive-mesh"
+        ],
+        "sha256": "9a9cfb86050b98389782220cdd5eb0f6ecd8f87693597638d181b15bb081ff09",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "mhd-vector-pot",
+          "--features",
+          "moving-mesh/large-geometry-budget",
+          "--lib",
+          "moving3::local_steps::moving::adaptive::tests::"
+        ],
+        "sha256": "e16abd0c4044303f757fdd11684618330c74816352ca03cbc5cf7c1628727d15",
+        "status": 0
+      },
+      {
+        "command": [
+          "objdump",
+          "-T",
+          "moving"
+        ],
+        "sha256": "192437f0b7cca529e8bd4ce76fb72f2b4b9c1acf011d6a9a4251f252d06115d8",
+        "status": 0
+      }
+    ],
+    "tests": {
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0
+    },
+    "test_environment": {}
+  }
+}

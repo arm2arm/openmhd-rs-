@@ -2,6 +2,22 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Adaptive 3D cells, 13 December 2026 UTC
+
+[PR #108](https://github.com/arm2arm/openmhd-rs-/pull/108) targets
+[PR #107](https://github.com/arm2arm/openmhd-rs-/pull/107). Retain
+the separate #100 archive during integration. See the [API, evidence
+and replay commands](../benchmarks/m4/adaptation/RESULTS.md).
+
+Use `AdaptiveSteps3` on a synchronized periodic total-energy parent.
+Store the outer restart, reserve a distinct namespace and resolve all
+handles again after an edit. Call the mass or user policy at the start
+of synchronized windows only. The test deliberately alternates the
+largest and smallest mass selections. Do not copy those thresholds
+into a collapse model. New geometry is global and the motion needs
+a fresh certificate after each edit. Track donor mixing and magnetic
+errors versus a matched fixed-count control before scaling.
+
 ## Regularized moving cells with individual gas clocks, 13 December 2026 UTC
 
 On `review/c03-recovery`, start with the [method](../benchmarks/m4/moving-bins/METHOD.md),

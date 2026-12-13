@@ -14,6 +14,13 @@ The [replay commands](../benchmarks/m4/moving-bins/RESULTS.md#build-history-and-
 include the original four-level failure. Preserve the thresholds and
 measure the time and spatial errors separately.
 
+The [adaptive 3D registration](../benchmarks/m4/adaptation/README.md)
+and [measurements](../benchmarks/m4/adaptation/RESULTS.md) cover
+mass-selected refinement, conservative cell-by-cell transfers, density
+errors after insertion and removal, periodic mean and independent
+magnetic divergences. Keep the time interval, ID changes and magnetic
+energy changes visible when comparing to a fixed-count control.
+
 The [historical HLL completion study](M1_HLL_RESULTS.md) passes the complete loop/shock/vortex packet but fails irregular-wave convergence; the matched profile also fails irregular-wave convergence. The compact derivative experiment also fails wave order (1.64016) and two standing-wave boost pairs.
 
 ## General-component operator/coupling packet (issue #6)

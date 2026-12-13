@@ -1,4 +1,4 @@
-"""Verify independent REANA receipts, then reduce or replay the seven raw traces."""
+"""Verify independent REANA receipts and replay the adaptive controls."""
 import gzip
 import json
 from pathlib import Path
@@ -13,6 +13,7 @@ from review import require
 
 CASES = ("patch-4-rest", "patch-8-rest", "mixed-4-rest", "mixed-4-boost",
          "equal-4-rest", "resume-4-rest", "fixed-4-rest")
+CYCLES = ("uniform-4-rest", "field-4-rest", "field-8-rest")
 DT = 2.**-20
 FIELD = np.array([0.125, -0.0625, 0.25])
 
@@ -153,9 +154,10 @@ def patch_errors(frames, n):
 def audit(name, raw):
     mode, size, chart = name.split("-")
     n = int(size)
-    patch = mode == "patch"
+    cycling = mode in ("uniform", "field")
+    patch = mode == "patch" or cycling
     frames, links = unpack(raw)
-    require(len(frames) == (3 if patch else 5 if mode == "fixed" else 9),
+    require(len(frames) == (17 if cycling else 3 if patch else 5 if mode == "fixed" else 9),
             "frame count")
     time, start = frames[0]
     require(time == 0 and {int(i, 16) for i in start} == {(40 << 64)+k for k in range(n**3)},
@@ -196,7 +198,29 @@ def audit(name, raw):
                   mean_field_error=max(field_errors), budget=max(defects), edits=edits,
                   peak_rms_divergence=np.max(divergences, axis=0).tolist(),
                   last_rms_divergence=divergences[-1].tolist())
-    if patch:
+    if cycling:
+        initial = np.array(list(start.values()))
+        energies, amplitudes, changes = [], [], []
+        for i, (_, state) in enumerate(frames):
+            c = np.array(list(state.values()))
+            b = c[:, 9:12]-FIELD
+            amplitudes.append(maximum(b))
+            energies.append(float(0.5*c[:, 3]@(b*b).sum(axis=1)))
+            if i % 2 == 0:
+                require(list(start) == list(state) and maximum(c[:, :4]-initial[:, :4]) < 1e-12,
+                        "restored magnetic mesh")
+                changes.append(float(c[:, 3]@((c[:, 9:12]-initial[:, 9:12])**2).sum(axis=1)))
+        report.update(fluctuation_energy=energies, max_component_change=max(amplitudes))
+        if mode == "uniform":
+            require(max(amplitudes) <= 2e-12, "spurious magnetic field")
+        else:
+            require(energies[0] > 0, "missing magnetic signal")
+            relative = np.array(energies)/energies[0]-1.
+            rms = float(np.sqrt(changes[-1]/(2*energies[0])))
+            report.update(restored_energy_drift=relative[2::2].tolist(),
+                          insertion_energy_drift=relative[1::2].tolist(), relative_rms_change=rms)
+            require(maximum(relative[2::2]) < (0.05 if n == 4 else 0.01), "magnetic energy drift")
+    elif patch:
         report["errors"] = patch_errors(frames, n)
     else:
         report["mixed_faces"] = sum(d["mixed_faces"] for d in clocks)
@@ -205,6 +229,11 @@ def audit(name, raw):
 
 
 def compare(traces):
+    if set(traces) == set(CYCLES):
+        reports = {name:audit(name, traces[name])[0] for name in CYCLES}
+        coarse, fine = (reports[name]["relative_rms_change"] for name in CYCLES[1:])
+        require(fine < coarse, "magnetic error did not decrease")
+        return dict(cases=reports, coarse_rms=coarse, fine_rms=fine)
     require(set(traces) == set(CASES), "campaign membership")
     reports, frames = {}, {}
     for name in CASES:
@@ -234,18 +263,18 @@ def compare(traces):
                 error_ratios=ratios, density_rms={k:density_spread(k) for k in [ref, "fixed-4-rest"]})
 
 
-def extract(root, dest):
+def extract(root, dest, cases):
     release = review.release(root, "../adaptation/run_case.py")
     require(release["source"].startswith(root.name) and root.name == dest.name, "revision")
     records, traces = {}, {}
-    for name in CASES:
+    for name in cases:
         mode, size, chart = name.split("-")
         job = dict(release, mode=mode, n=int(size), chart=chart, threads=4)
         args = [mode, size, chart, "4"]
         raw, workflow, seconds = review.raw_case(root, job, name, args)
         records[name] = dict(workflow=workflow, seconds=seconds, sha256=review.sha(raw))
         traces[name] = raw
-    require(len({r["workflow"] for r in records.values()}) == len(CASES), "repeated workflow")
+    require(len({r["workflow"] for r in records.values()}) == len(cases), "repeated workflow")
     result = compare(traces)
     dest.mkdir(exist_ok=True, parents=True)
     for name, raw in traces.items():
@@ -254,23 +283,41 @@ def extract(root, dest):
     (dest/"comparison.json").write_text(json.dumps(manifest, indent=2, allow_nan=False)+"\n")
 
 
+def same_report(actual, original):
+    # Re-evaluate the gates before this comparison. NumPy reductions and
+    # quadrature may round differently across processors. IDs, hashes,
+    # counts and flags always compare exactly.
+    if isinstance(actual, dict):
+        return (isinstance(original, dict) and actual.keys() == original.keys()
+                and all(same_report(v, original[k]) for k, v in actual.items()))
+    if isinstance(actual, list):
+        return (isinstance(original, list) and len(actual) == len(original)
+                and all(same_report(a, b) for a, b in zip(actual, original)))
+    if isinstance(actual, float):
+        return isinstance(original, float) and np.isclose(actual, original, rtol=2e-12, atol=2e-15)
+    return type(actual) is type(original) and actual == original
+
+
 def replay(dest):
     manifest = review.read(dest/"comparison.json")
     release = manifest["release"]
     require(release["script"] == review.digest(HERE/"run_case.py")
             and release["source"].startswith(dest.name), "unbound release")
-    traces = {name:gzip.decompress((dest/(name+".gz")).read_bytes()) for name in CASES}
+    cases = tuple(manifest["runs"])
+    require(cases in (CASES, CYCLES), "incomplete comparison")
+    traces = {name:gzip.decompress((dest/(name+".gz")).read_bytes()) for name in cases}
     require(all(review.sha(raw) == manifest["runs"][k]["sha256"] for k, raw in traces.items()),
             "trace digest")
     result = compare(traces)
-    require(result == manifest["measurements"], "archived measurements differ")
-    print("Verified", len(CASES), "adaptive traces")
+    require(same_report(result, manifest["measurements"]), "archived measurements differ")
+    print("Verified", len(cases), "adaptive traces")
     print({k:v for k, v in result.items() if k != "cases"})
 
 
 if __name__ == "__main__":
     if len(sys.argv) == 3:
-        extract(Path(sys.argv[1]), Path(sys.argv[2]))
+        root = Path(sys.argv[1])
+        extract(root, Path(sys.argv[2]), CYCLES if (root/"bin-field-4-rest").is_dir() else CASES)
     elif len(sys.argv) != 2:
         raise SystemExit("usage: verify.py [REANA_RESULTS] EVIDENCE")
     replay(Path(sys.argv[-1]))

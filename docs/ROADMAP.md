@@ -120,12 +120,13 @@ successful cases from different releases to close C03.
 | --- | --- | --- |
 | M0, M1, M2a, M2b | Equation map and scoped 2.5D, static geometry and operator qualifications | Preserve their registered assumptions and historical failures |
 | M2c and C03 | Regular fixed and rigid wave qualification and all six Drift cases above | Qualify jitter, deformation, topology changes, boost windows and missing stage records |
-| Moving Voronoi mesh, #9 | [Independent predictive Lloyd velocities](../benchmarks/m4/moving-bins/METHOD.md), space-time face measures and positive moving-cell tests | Repeated neighbour changes, full periods and magnetic split/merge |
+| Moving Voronoi mesh, #9 | [Independent predictive Lloyd velocities](../benchmarks/m4/moving-bins/METHOD.md), space-time face measures and positive moving-cell tests | Repeated neighbour changes during hydro steps, full periods and local remeshing |
 | Individual timesteps, M4 / #14 | [Four levels with conservative exchanges](../benchmarks/m4/moving-bins/RESULTS.md), restart and measured second order on the moving wave. [Drift at 16³](../benchmarks/m4/drift-steps/README.md#quarter-time-comparison) passes through t = 1/4 | Reduce magnetic stage cost and qualify sustained coupled gas and particle clocks |
 | MPI + Rayon, M3 / #10 and #12 | [Weighted Peano–Hilbert ownership](M3_CURVE_COMPARISON.md), time-bin cost estimates, operator checks and [first crossing with a 4-to-96 rank restart](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing) | Move from [replicated state and distributed 3D faces and tree work](../benchmarks/cosmology/coupled-box/RESULTS.md) to distributed state, FFTs, asynchronous updates, migration and scaling |
 | Gravity, M4 / #15 | Direct pairs, [fixed gas kick](../benchmarks/gravity/gas-blob/MAGNETIC.md) and [moving gas with PM gravity](../benchmarks/m4/moving-bins/RESULTS.md#self-gravity) | Extend the [shared gravity and work checks](../benchmarks/cosmology/coupled-box/RESULTS.md) to moving gas, mixed clocks, resolved collapse and scalable force accuracy |
 | C1 and C2, #66 | [64³ nonlinear particle restart](../benchmarks/cosmology/nonlinear-clock/RESULTS.md), [fixed 64³ + 64³ early growth](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-grid-growth-at-64-cells-per-axis) | Full matched power and halo checks, gas energy through collapse, moving volumes and independent clocks |
-| M4 adaptation, M5 and applications | [Staged galaxy plan](GALAXY_MERGER_PLAN.md) and selected benchmark evidence | Conservative remeshing, full validation and scaling, galaxy equilibrium, ISM, star formation and merger. M6 disc and cosmological work have their own gates. |
+| Adaptive 3D cells, M4 / #13 | [Periodic MHD insertion and removal](../benchmarks/m4/adaptation/RESULTS.md) at synchronization, two gas clocks, conservative overlap, potential transfer, smaller density error and exact restart | Long nonlinear trials, adaptive gravity, distributed local remeshing and cost |
+| M5 and applications | [Staged galaxy plan](GALAXY_MERGER_PLAN.md) and selected benchmark evidence | Full validation and scaling, galaxy equilibrium, ISM, star formation and merger. M6 disc and cosmological work have their own gates. |
 
 ### What the moving mesh can demonstrate
 
@@ -162,8 +163,11 @@ quantities and magnetic state.
   shock failures remain in the archive. This is separate from C03.
 - [Orszag–Tang refinement movie](galaxy/ORSZAG_TANG_MESH_MOVIE.md).
   The polygons split and merge in a passive replay. The MHD evolution
-  stays on the underlying fixed grid. Conservative split and merge during
-  coupled MHD evolution is still open under #13.
+  stays on the underlying fixed grid.
+- [Adaptive 3D MHD slice](images/adaptive-remap-3d.png). The solver
+  inserted and retired two real generators while alternating gas clocks.
+  [Independent replay](../benchmarks/m4/adaptation/RESULTS.md) checks
+  every volume transfer, the conserved state and the mean field.
 
 ### Self-gravity and individual timesteps
 
@@ -463,8 +467,9 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 
 ## M4 — Mesh adaptation and physical extensions (4–8 weeks)
 
-- [ ] Adaptive cell insertion/removal and conservative remapping.
-- [ ] A transfer and mean-field consistency during topology changes.
+- [x] [Insert and remove 3D generators](../benchmarks/m4/adaptation/README.md) at periodic MHD synchronization. Verify all five gas integrals, volume overlap, persistent IDs and rejection without partial edits.
+- [x] [Transfer A and the cleaning scalar](../benchmarks/m4/adaptation/RESULTS.md) at these edits and rebuild curl. Check mean field and report three independent divergence operators.
+- [ ] Qualify sustained nonlinear refinement and coarsening under self-gravity, including local mesh and distributed owner updates.
 - [x] Advance [3D generator trajectories and shared swept volumes](../benchmarks/m4/moving-bins/METHOD.md) between topology events with a capped fluid-driven Lloyd law.
 - [x] Implement [hierarchical local timesteps and deferred flux accounting](../benchmarks/m4/moving-bins/RESULTS.md#which-clocks-were-tested) under [#14](https://github.com/arm2arm/openmhd-rs-/issues/14). Verify 2:1 neighbours, actual four-level updates, sustained automatic 2:1 steps, restart, rollback and two clock halvings with moving metrics.
 - [x] Compare [regularized moving wave and shock profiles](../benchmarks/m4/moving-bins/RESULTS.md#analytical-wave-and-shock) to exact cell averages with equal and mixed clocks over three axial resolutions.

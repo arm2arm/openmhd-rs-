@@ -24,8 +24,13 @@ fluid-driven Lloyd corrections, four dyadic time levels, conservative
 face exchanges and checkpoint restart with pending flux. Time refinement
 of a prescribed moving wave passed. The [wave and shock profiles](docs/images/moving-clocks-profiles.png)
 show actual generator trajectories and analytical gas solutions.
-General deformation through repeated
-changes of neighbours and conservative 3D refinement remain open.
+
+[Adaptive splitting and merging](benchmarks/m4/adaptation/RESULTS.md)
+now transfer gas and magnetic state on a periodic 3D mesh at common
+clock boundaries. In the first split, [ten neighbours supplied one
+new cell](docs/images/adaptive-remap-3d.png). Sustained nonlinear
+deformation, local mesh rebuilds and cosmological collapse with
+adaptive gas and dark matter are still open.
 
 [Development status and implementation order](docs/DEVELOPMENT_STATUS.md) ·
 [Current roadmap and case evidence](docs/ROADMAP.md#current-progress-13-december-2026) ·
