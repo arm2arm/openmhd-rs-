@@ -38,6 +38,13 @@ reduced the drift to +0.02581% on the original schedule and diagnostic.
 The sign depends on which self terms enter the potential energy.
 Repeat the clock and grid comparisons with the volume forces.
 
+On a separate [adaptive 64-cell test with 64 live particles](../benchmarks/m4/adaptation/volume/remap/README.md)
+both methods passed their short integration and restart checks on both
+platforms. Constraining gas mass on the 8³ gravity grid reduced the
+maximum potential jump at an edit from 2.75e−5 to 3.15e−14. Keeping
+the correction fixed while translating the matter by a grid spacing
+changed a force component by 0.0306. Keep the method experimental.
+
 The [local event solver](../benchmarks/m4/topology-clocks/RESULTS.md#combined-result)
 passed **24 of 24 cases on both platforms** with the same final code.
 It retains pending gas transfers by cell ID through changing contacts.
@@ -732,9 +739,13 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   The [volume-integrated reference](../benchmarks/m4/adaptation/volume/README.md)
   now covers 4³, 8³ and 16³ periodic PM meshes. Refined tetrahedral
   samples approached the integrated forces for gas and particles.
-  Mixing donor densities during insertion and removal still changes
-  the potential. Track retained samples through motion against this
-  reference and bound the cost before increasing the cell count.
+  The [retained samples and constrained volume weights](../benchmarks/m4/adaptation/volume/remap/README.md)
+  have now been compared through four shared gravity intervals.
+  At 8³ the respective gas acceleration RMS differences from the
+  uncorrected integral were 1.464 and 0.006211. Both differences grew
+  with finer PM sampling. Resolve motion of the correction, measure
+  long-time errors and bound storage at larger cell counts before
+  repeating with expansion and short forces.
 
 The first target for joint collapse is non-radiative gas plus dark
 matter. Star formation is a later C3 question. A regularized mesh
