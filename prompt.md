@@ -2792,3 +2792,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **21:29:24 · Codex (user, in this session, approximate UTC)**
 
 > show full roadmap and goal progress what is done and what is missing or progressing
+
+**23:02:24 · Codex (user, in this session, approximate UTC)**
+
+> can u quick add to CITATION.cff  Dr Arman Khalatyan  ( AIP ) or how generally one adds it, add webpage, orcid, linkeid etc
