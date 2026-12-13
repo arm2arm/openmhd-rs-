@@ -152,6 +152,58 @@ resumed four-rank endpoints both matched serial. The prefix evaluated
 include repeated evaluations at different times. This comparison
 checks consistency of distributed face work on replicated geometry.
 
+### Balancing face work
+
+The [first two Newton launches](../../../tests/reference/m4_adaptation/3616148cd5/newton-history.json)
+are retained. The serial reference on job 1729 exceeded its 180 s
+launcher limit. With the limit raised to 900 s, job 1730 reproduced
+the serial checkpoint but assigned no faces to ranks 1, 23 and 43
+of the 48-rank continuation. The check stopped before the direct run.
+
+The [revised assignment](../../../docs/PARALLEL_HPC.md#balancing-replicated-periodic-mhd-face-work)
+can split one producer's ordered face list between ranks. The
+[second MPICH comparison](../../../tests/reference/m4_adaptation/6737bf0462/mpi.json)
+passed the original gates and a stricter balance check. Every stage
+reproduced its serial checkpoint. Counts give the smallest and largest
+number of Riemann solves assigned to any rank, summed over that stage.
+
+| REANA segment | Sweeps | Earlier assignment | Revised assignment |
+| --- | ---: | ---: | ---: |
+| 2 ranks to first pending flux | 2 | 532–558 | 544–546 |
+| 4 ranks from pending flux | 14 | 1,816–1,972 | 1,888–1,902 |
+| 4 ranks from initial conditions | 16 | 2,064–2,256 | 2,160–2,176 |
+
+### Two-node restart on 96 cores
+
+[Newton job 1731](../../../tests/reference/m4_adaptation/6737bf0462/newton.json)
+used Open MPI on two nodes. The four-rank prefix reproduced the
+serial checkpoint with 32 pending cells after the first insertion.
+All 48 ranks of the continuation received work. Their final state
+matched both the direct 48-rank result and the one-process reference
+byte for byte. All 96 CPU bindings were disjoint within each layout.
+
+| Stage | Ranks × threads | Sweeps | Faces | Per rank | Elapsed seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Prefix | 4 × 24 | 2 | 1,090 | 272–274 | 58.49 |
+| Restart | 48 × 2 | 14 | 7,566 | 154–168 | 249.98 |
+| Direct | 48 × 2 | 16 | 8,656 | 176–192 | 260.84 |
+
+One serial rank completed the direct case in 244.01 s. The direct
+parallel run was 6.9% slower on this 64–65 cell case. The ranks
+received 62,940,896 bytes in the direct exchanges, summed over ranks.
+The timing includes process launch. One sample cannot establish a
+scaling law. Both geometry and cell state are still replicated.
+The [workload record](../../../tests/reference/m4_adaptation/6737bf0462/newton.json)
+retains each rank count, the serial and parallel hashes, the toolchain
+and the exact source revision.
+
+## Live dark matter
+
+The [adaptive PM controls](GRAVITY.md) measure the discontinuity that
+appears when the gas mass is redeposited at a new set of centroids.
+They compare this with retaining a fixed set of gas mass carriers.
+Both include two local gas clocks and a combined checkpoint.
+
 ## Regression coverage
 
 The [locked REANA checks](../../../tests/reference/m4_adaptation/3616148cd5/checks.json)
@@ -160,7 +212,9 @@ the ten separately executed geometry regressions, debug restart, the
 MPI build and 23 standalone MPI tests. The workspace used optimization
 level 1 with overflow and debug checks enabled. The five release checks
 also [passed on the cycling driver revision](../../../tests/reference/m4_adaptation/71d8e975f7/checks.json).
-The test sets overlap.
+The [balance revision](../../../tests/reference/m4_adaptation/6737bf0462/checks.json)
+passed 872 workspace and 23 MPI tests with the same checks, including
+the ten separate geometry regressions. The test sets overlap.
 
 ## Limits
 
@@ -192,5 +246,53 @@ r=tests/reference/m4_adaptation
 python3 -B "$p/verify.py" "$r/3616148cd5"
 python3 -B "$p/verify.py" "$r/71d8e975f7"
 python3 -B "$p/verify_mpi.py" "$r/3616148cd5"
+python3 -B "$p/verify_mpi.py" "$r/6737bf0462"
 python3 -B "$p/plot.py" "$r/3616148cd5" docs/images/adaptive-remap-3d.png
 ```
+
+## Running the examples
+
+Use the workspace root and the locked Rust toolchain for the build
+stage. Build the MPI example separately with the MPI installation
+that will launch it. The geometry feature provides room for a 513th
+cell in the fine sine comparison. The four-cell-per-axis controls fit
+the default limit.
+
+```sh
+cargo build --locked --release -p mhd-vector-pot --example adaptive-mesh --features moving-mesh/large-geometry-budget
+cargo build --locked --release -p cosmology --example adaptive-gravity --features large-geometry-budget
+cargo build --locked --release --manifest-path apps/openmhd-mpi/Cargo.toml --example adaptive-mpi
+```
+
+The [serial REANA runner](run_case.py) stages a single stripped binary
+as `driver` and verifies the math library. Pass the mode, cells per
+axis, frame or deposition choice, and Rayon thread count. Each row
+below belongs to a separate workflow with the corresponding binary.
+
+| Binary | Arguments | Output |
+| --- | --- | --- |
+| `adaptive-mesh` | `mixed 4 rest 4` | Moving magnetic gas, edits, cells and clock ledger |
+| `adaptive-mesh` | `field 8 rest 4` | Eight sine insertion and removal cycles |
+| `adaptive-gravity` | `mixed 4 rest 4` | Live particles with cell-centred PM sources |
+| `adaptive-gravity` | `mixed 4 retained 4` | Same gravity windows with retained PM sites |
+
+The [MPI runner](mpi_case.py) passes `serial` or the Rayon thread count
+per rank, `new` or a checkpoint filename, a stop name, and a fresh
+output filename. Set `RAYON_NUM_THREADS=1` for the one-thread MPI
+jobs. Use the same binary for the whole chain. Checkpoints bind both
+source and executable. The two-rank job produces the input file for
+the continuation, which the runner verifies before launching four
+ranks. These are the individual child commands for the gas-only chain.
+
+```sh
+./driver serial new pending reference-pending
+./driver serial new end reference-end
+mpiexec -n 2 ./driver 1 new pending prefix
+mpiexec -n 4 ./driver 1 prefix end restart
+mpiexec -n 4 ./driver 1 new end direct
+```
+
+For the [coupled chain](GRAVITY.md#collective-gravity-windows) replace
+`pending` with `split` and `end` with `joint`, using separate output
+files. The first checkpoint then holds 65 cells after the first
+complete pair of gravity kicks. Never mix the two checkpoint families.

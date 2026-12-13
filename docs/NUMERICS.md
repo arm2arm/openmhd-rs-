@@ -38,6 +38,20 @@ fixed total gas energy. Reject a failed fit or nonpositive pressure
 without committing any edits. See the [transfer and magnetic
 measurements](../benchmarks/m4/adaptation/RESULTS.md).
 
+## PM sampling across edits
+
+The [retained-site comparison](../benchmarks/m4/adaptation/GRAVITY.md)
+holds the positions of 64 gas quadrature sites fixed during each edit.
+Let Wᵢⱼ ≥ 0 be the fraction of gas cell i's mass assigned to site j.
+Each row sums to one. Transfer those fractions with the conserved
+mass so that the site masses M = Wᵀm stay fixed under a pure remap.
+Return the interpolated site accelerations with a = Wg. Then the gas
+impulse per unit time is mᵀa = Mᵀg. The same potential and impulse
+can therefore survive a change of gas cells, up to roundoff. This
+says nothing about resolving structure finer than the PM sites.
+Between edits the sites move and their masses can change. Test
+mechanical work and total energy drift independently.
+
 ## Governing equations
 
 Use ideal MHD in units with magnetic permeability `μ0=1`. For density `ρ`, velocity `v`, pressure `p`, magnetic field `B` and adiabatic index `γ`, the conserved fluid state is:

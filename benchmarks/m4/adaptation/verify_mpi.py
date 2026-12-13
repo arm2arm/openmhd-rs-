@@ -10,19 +10,22 @@ NAMES = {"sp": (0, "pending"), "prefix": (2, "pending"),
          "serial": (0, "end"), "direct": (4, "end"), "restart": (4, "end")}
 
 
-def check(records, base, balanced):
+def check(records, base, balanced, joint=False):
     require(set(records) == set(NAMES) and
             len({v["workflow"] for v in records.values()}) == 5, "distinct runs")
     work = {}
     for name, (ranks, stop) in NAMES.items():
         rec = records[name]
+        prefix = stop == "pending"
+        if joint:
+            stop = "split" if prefix else "joint"
         job = dict(base, ranks=ranks, stop=stop)
         if name == "restart":
             job.update(pending=records["prefix"]["checkpoint"],
                        predecessor=records["prefix"]["workflow"])
         require(rec["case"] == job and rec["stderr"] == "" and rec["seconds"] > 0
                 and len(rec["rows"]) == ranks, "segment identity")
-        require(rec["checkpoint"] == records["sp" if stop == "pending" else "serial"]["checkpoint"],
+        require(rec["checkpoint"] == records["sp" if prefix else "serial"]["checkpoint"],
                 "serial mismatch")
         if not ranks:
             continue
@@ -32,25 +35,33 @@ def check(records, base, balanced):
         counts = []
         for line in rec["rows"]:
             parts = line.split()
-            require(parts[0] == "ADAPT" and len(parts) == 12, "MPI row")
-            rank, size, steps, count, received, pending = map(int, parts[1:7])
+            require(len(parts) == 12 and parts[0] == ("JOINT" if joint else "ADAPT"), "MPI row")
+            rank, size, steps, count, received, marker = map(int, parts[1:7])
+            # The gas-only checkpoint carries pending flux. The shared
+            # gravity checkpoint is synchronized and records the owner count.
+            if joint:
+                require(marker == (65 if prefix else 64), "gravity checkpoint catalog")
+            else:
+                require(marker == (32 if prefix else 0), "uncommitted gas ledger")
             pressure, gcl, budget = map(float, parts[7:10])
             faces, edits = map(int, parts[10:])
             require(size == ranks and count > 0 and received > 0 and
-                    (pending > 0) == (stop == "pending") and pressure > 0
+                    pressure > 0
                     and 0 <= gcl <= 1e-12 and 0 <= budget <= 1e-10, "rank check")
             seen.add(rank)
             done += count
             counts.append(count)
-            shared.add((steps, pending, pressure, gcl, budget, faces, edits))
+            shared.add((steps, marker, pressure, gcl, budget, faces, edits))
         require(seen == set(range(ranks)) and len(shared) == 1, "rank agreement")
-        steps, pending, _, _, _, faces, edits = shared.pop()
+        steps, marker, _, _, _, faces, edits = shared.pop()
+        if joint:
+            require(steps == 4*edits, "four hydro ticks per gravity window")
         require(faces == done, "face coverage")
         if balanced:
             require(max(counts)-min(counts) <= steps, "unbalanced face work")
-        work[name] = [steps, pending, faces, edits]
+        work[name] = [steps, marker, faces, edits]
     p, r, d = (work[k] for k in ("prefix", "restart", "direct"))
-    require(p[1] > 0 and r[1] == d[1] == 0 and p[3] == 1 and d[3] == 4 and d[0] == 16
+    require(p[3] == 1 and d[3] == 4 and d[0] == 16
             and all(p[k]+r[k] == d[k] for k in (0, 2, 3)), "restart work")
     return work
 
@@ -80,12 +91,27 @@ def extract(root, dest):
         records[name] = dict(row, workflow=workflow)
         states[name] = raw
     balanced = not base["source"].startswith("3616148cd5")
-    work = check(records, base, balanced)
+    joint = records["serial"]["case"]["stop"] == "joint"
+    work = check(records, base, balanced, joint)
     predecessor = gzip.decompress((root/"admp-restart/stage/prefix.gz").read_bytes())
     require(states["sp"] == states["prefix"] == predecessor and
             states["serial"] == states["direct"] == states["restart"], "actual native bytes")
     report = dict(release=base, build=receipt, segments=records, work=work, balanced=balanced)
+    if joint:
+        report["gravity"] = True
+        audit_gravity(dest, base)
     (dest/"mpi.json").write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
+
+
+def audit_gravity(dest, base):
+    checks = review.read(dest/"checks.json")
+    require(all(checks[k]["source"] == base["source"] and
+                checks[k]["tests"]["passed"] >= n for k, n in
+                [("motion-build", 2), ("kdk-solver", 4)]), "joint solver checks")
+    gravity = review.read(dest/"gravity.json")
+    require(gravity["release"]["source"] == base["source"] and
+            gravity["measurements"]["same_restart"] and
+            "centroid_reference" in gravity["measurements"], "joint serial comparison")
 
 
 def newton(dest):
@@ -104,10 +130,14 @@ def newton(dest):
         rec = case[part]
         stop = "pending" if part == "prefix" else "end"
         lo, hi = rec["work_range"]
+        counts = rec["rank_face_counts"]
+        require(len(counts) == rec["ranks"] and sum(counts) == rec["work"] and
+                (min(counts), max(counts)) == (lo, hi), "rank workloads")
         require(rec["same_as_serial"] and rec["ranks"] == (4 if part == "prefix" else 48)
                 and rec["ranks"]*rec["threads"] == 96 and 0 < lo <= hi and hi-lo <= rec["events"]
-                and rec["pressure"] > 0 and rec["budget"] <= 1e-10 and rec["gcl"] <= 1e-12
-                and (rec["pending"] > 0) == (part == "prefix")
+                and rec["pressure"] > 0 and 0 <= rec["budget"] <= 1e-10 and 0 <= rec["gcl"] <= 1e-12
+                and rec["pending"] == (32 if part == "prefix" else 0)
+                and rec["edits"] == {"prefix": 1, "restart": 3, "direct": 4}[part]
                 and rec["checkpoint"] == hashes["adaptive/"+part] == hashes["adaptive/reference-"+stop],
                 "Newton rank and hash checks")
     for item in ("edits", "events", "work"):
@@ -128,8 +158,11 @@ def replay(dest):
             and release["source"].startswith(dest.name)
             and release["parent"] == report["build"]["workflow"], "MPI binding")
     balanced = not release["source"].startswith("3616148cd5")
+    joint = report.get("gravity", False)
+    if joint:
+        audit_gravity(dest, release)
     require(report.get("balanced", False) == balanced and
-            report["work"] == check(report["segments"], release, balanced), "MPI accounting")
+            report["work"] == check(report["segments"], release, balanced, joint), "MPI accounting")
     print("Verified MPICH restart", report["work"])
 
 

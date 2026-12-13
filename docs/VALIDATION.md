@@ -21,6 +21,14 @@ errors after insertion and removal, periodic mean and independent
 magnetic divergences. Keep the time interval, ID changes and magnetic
 energy changes visible when comparing to a fixed-count control.
 
+In the [adaptive 3D gas and particle controls](../benchmarks/m4/adaptation/GRAVITY.md),
+separate three effects. Measure the instantaneous change in PM energy
+on a cell edit with no time elapsed. Independently compare applied kick
+work with both species' energy changes. Then measure drift of gas total,
+particle kinetic and pair energy together across the entire trajectory.
+An accurate kick and a continuous PM assignment alone cannot certify
+the long-time energy balance.
+
 The [historical HLL completion study](M1_HLL_RESULTS.md) passes the complete loop/shock/vortex packet but fails irregular-wave convergence; the matched profile also fails irregular-wave convergence. The compact derivative experiment also fails wave order (1.64016) and two standing-wave boost pairs.
 
 ## General-component operator/coupling packet (issue #6)
