@@ -1,0 +1,352 @@
+{
+  "provenance": {
+    "newton": {
+      "baseline": {
+        "adaptive_gravity_physical_lines_identical": "779654b2bd",
+        "chain_identical": "e8193869e1"
+      },
+      "binaries": {
+        "adaptive-gravity": "5fc7d256371a7bf1787cb40faa01a22e492576f1dae6b4cf9a9c3ddeb46bb8be",
+        "topology-clocks": "667b17ff86daf1bf973f27bf3bdf0aae2770347a53b2d45cad6987ea3ccc0ad1"
+      },
+      "build": {
+        "elapsed": 187.4799813569989,
+        "job": "1748",
+        "log": "138e7e9c8a0cd769640eb8e78dde839cffc0038b5e453f866c4e381ed3a57185",
+        "tests": [
+          7,
+          0,
+          0
+        ]
+      },
+      "build_script": "69a93f0155e0bd12454fc369276b67c81aa8036c5fdbf38f34d622ec38a2c78c",
+      "input_list": "801a992c98e87e6b4e8bc8a7df9e6046aaed195b5c65f40ede1303e73491b402",
+      "source_archive": "8f558ed54edcc32ca9655d4c8453a3e1908d4df6e36ce76ff15062b59f536c7d",
+      "suite": {
+        "elapsed": 421.7477015350014,
+        "job": "1749",
+        "log": "64de3ad4866958b53425c8b3fd6f0d38160f482cff702ea8089e17bc9deec5b1",
+        "tests": [
+          878,
+          0,
+          10
+        ]
+      },
+      "trials": {
+        "chain": {
+          "elapsed": 102.072,
+          "sha256": "478b6942799dde26926304631502d608eee9c16449c993f1f97f279d638bb65d",
+          "status": 0
+        },
+        "equal": {
+          "elapsed": 100.808,
+          "sha256": "7913d5c93c0c933142efbd3cbedc1aa2ef4bd61a8fad794a0d07f6637826976c",
+          "status": 0
+        },
+        "late": {
+          "elapsed": 99.672,
+          "sha256": "2938b9a861e00ca98c5513c181cbe639c1fb32b6abc217b2598e1a7904aea413",
+          "status": 0
+        },
+        "mixed": {
+          "elapsed": 101.997,
+          "sha256": "102216d380861c2f1616e77c9bcb4ef8fa0265bdd2d697ae9e6eeb8315ce8b56",
+          "status": 0
+        },
+        "off": {
+          "elapsed": 101.109,
+          "sha256": "f12e44b8c9f99e4b189f17c1ad009224c4050789635ee0c780f5a19f3fff342b",
+          "status": 0
+        },
+        "original": {
+          "elapsed": 37.843,
+          "sha256": "9de0ca63eec634addee18afc69cda9248b8d387a275c98a9bb05733de295681e",
+          "status": 0
+        },
+        "reject": {
+          "elapsed": 99.758,
+          "sha256": "e74f801be40852dde6089378bf25802a07eb590abfdebbb7e9222974b2a3518a",
+          "status": 0
+        }
+      }
+    },
+    "reana": {
+      "build": {
+        "binary": "b041bd9d5d653a612091bc47453c35a1f3c979b3fb6e853df0ef42a10e5e4dec",
+        "build": "200dff76d0a2a85483baa5d9048dbd774e2685eaef80f506e1b72fdbe2e1b771",
+        "commands": [
+          {
+            "cmd": [
+              "cargo",
+              "build",
+              "--locked",
+              "--release",
+              "-p",
+              "cosmology",
+              "--example",
+              "adaptive-gravity"
+            ],
+            "sha": "042a257f44191682f3b8906aa977321b98daaff23e0d4172fa0617d1072ffcd1",
+            "status": 0
+          },
+          {
+            "cmd": [
+              "cargo",
+              "test",
+              "--locked",
+              "--release",
+              "-p",
+              "mhd-vector-pot",
+              "--test",
+              "m2c_coupled",
+              "kick_event_windows"
+            ],
+            "sha": "7765e5a12a3413d9c49abdbfa257423bbf491c5cb38fd7ae3b9a7d12875d8fef",
+            "status": 0
+          },
+          {
+            "cmd": [
+              "cargo",
+              "test",
+              "--locked",
+              "--release",
+              "-p",
+              "mhd-vector-pot",
+              "--lib",
+              "source_and_topology_do_not_interrupt"
+            ],
+            "sha": "37dd584fed3283fa4d5ffbd6dba4ba221e27ab6570fba633755352f1c7cf8dab",
+            "status": 0
+          },
+          {
+            "cmd": [
+              "cargo",
+              "test",
+              "--locked",
+              "--release",
+              "-p",
+              "mhd-vector-pot",
+              "--lib",
+              "distributed_kdk"
+            ],
+            "sha": "94dd433b4e4811f7ab51b825f4666c77d6830b327e4a7f289075e7922e26792f",
+            "status": 0
+          },
+          {
+            "cmd": [
+              "cargo",
+              "test",
+              "--locked",
+              "--release",
+              "-p",
+              "cosmology",
+              "--example",
+              "adaptive-gravity"
+            ],
+            "sha": "f47c45ee97b1b8d87bf47841c46a33a5adb87374b59009705a683f57d00adc72",
+            "status": 0
+          }
+        ],
+        "snapshot": "f7818a37bc6166f50e0f98db0ac65721c8916ffa6433f58d256696ac65cb248b",
+        "tests": [
+          5,
+          0,
+          0
+        ],
+        "workflow_sha256": "60672aed84bcbb95c39c78477f90bfb01073eeb6ad2239e6091d57dddfdaa549"
+      },
+      "failed_preflight": {
+        "log_sha256": "54dc205e35035bce3eda46784f538dfe00f7e8ab658d133d0631583c83ef3dda",
+        "reason": "source_and_contact_do_not_interrupt selected zero tests. Corrected to source_and_topology_do_not_interrupt for the separate build and all five physical cases.",
+        "status": "failed"
+      },
+      "geometry": {
+        "bounded_h1024": {
+          "sha256": "908d1cf57beb2d1070e21b2b61c7cbf93e58366fa916210c6623742c1196a62e",
+          "workflow_sha256": "2234ed6c91ef72dfdfaf47f8fd668ffe6df268f89e18dc41b81e157f39cedaad"
+        },
+        "bounded_h128": {
+          "sha256": "95910e7f64d1ac4da910919ab9b9f830248efe5ecbb8a799d09cbf82c8ec9425",
+          "workflow_sha256": "20e87afb57b2757dffa24eb9742df25f7171a666ce7802beb306417cbbb9b427"
+        },
+        "bounded_h256": {
+          "sha256": "646357aa3977cced08b27478877b2c42f90f93b9e164e032637c47f20a357c5e",
+          "workflow_sha256": "323ff6fcd70434113f509b4f536e1626faea2c12d1f860fcd493dea1ee5cbf0e"
+        },
+        "bounded_h512": {
+          "sha256": "9a7d4f9d43772e6e2bbe0c3d477d42ba53761de075e871421d6eac88edd4f59f",
+          "workflow_sha256": "6dbf0b72b5e75356043aef83b5c9a84c1d45cbefe1e3115d8423d4316070d389"
+        },
+        "periodic_h1024": {
+          "sha256": "f5fc7e73e309f31afe467b87ddc28955fce6ae56896d95a7dda69356e5cf45fd",
+          "workflow_sha256": "f11628638d186460d007a7db9bc3698fe7538601b1e0323db27d77024b36e90b"
+        },
+        "periodic_h128": {
+          "sha256": "b2943e82e8f12695bc6b93dfa597bfe291b557467cfddaf8906acd6e5979c7c9",
+          "workflow_sha256": "6853a568c2e26010bd4dac51376660a77b62285e3c31c3fa17c341fa4c3a3c15"
+        },
+        "periodic_h256": {
+          "sha256": "4abcf71e8ec19867d6a9670d36df593554b5f1eff7d311a2e0eed147b991fa3a",
+          "workflow_sha256": "45c8f6c9b07514ad7378715323e5d162e969f5ad3b806d85072e1d276db440b3"
+        },
+        "periodic_h512": {
+          "sha256": "844fb12e722dc8452de765c5a151ca73c16d6224aaa4747ce624f038ae2ba7ea",
+          "workflow_sha256": "0da22cbfef4c71651680bbe913a6f86301f4a6b8497e0ef61958bd85afb670d0"
+        },
+        "rigid_4_cubed_multiple_wraps": {
+          "sha256": "8123ad22c8dc9acb03a0622a071768ba700c42fbc6e2d1137e67ae08613be2bc",
+          "workflow_sha256": "49c53793a8c4eee8cb9edf3ef092455fccbaa8fe823a09a69a58a6a3b219c60b"
+        },
+        "rigid_8_cubed_multiple_wraps": {
+          "sha256": "d1b721d9045751798fb028d7547c1f49f2af6865410b0c66c93d61e531ac6190",
+          "workflow_sha256": "7fccce3c41e62048dd8e79816e9dbdd8fc5fd03ee1b0965d777bbfbb0c6f5381"
+        }
+      },
+      "geometry_binary": "551b189df65d87e0f59d3940fb93ae9f712918d3e2eae9df6e480ed5a9529285",
+      "mpi": {
+        "build": "3c32fe6ae0867d61f09615f4673ebb9144e4de3100bc477323110b5d947ead1b",
+        "commands": [
+          {
+            "cmd": [
+              "cargo",
+              "test",
+              "--manifest-path",
+              "apps/openmhd-mpi/Cargo.toml",
+              "--all-targets",
+              "--all-features",
+              "--locked",
+              "--no-fail-fast"
+            ],
+            "sha": "bdeac74f4af5d54c3fa5bcdef1c73f5ca008be48c6ee13035c57c54551b444a8",
+            "status": 0
+          }
+        ],
+        "snapshot": "02a37846b61a44e779dee07ad08ea3fc24d7e2bfbeaa6d17356a2b2b63a3f86b",
+        "tests": [
+          25,
+          0,
+          0
+        ],
+        "workflow_sha256": "ed85bc5ce7c66cb20868a8c45278b27161ff6eb753de293ce68a456e3acd216d"
+      },
+      "partition": {
+        "answer_sha256": "549b5389f569549d9975857361917a13e021b0e044051fc8809d6174007d7d77",
+        "script_sha256": "454b107065b2604548f9185368d111af8f57d569db2e667f35f48718c3cd32e4",
+        "workflow_sha256": "d0eb809fdae199e36189dce3c89dc85dcff694193c527e98117095ca3e77210a"
+      },
+      "restart": {
+        "build": "63e64cd08f814bea58f99368e5fa7ce83bf6c5eae49c5caaa2289d09a7c06ab3",
+        "commands": [
+          {
+            "cmd": [
+              "cargo",
+              "test",
+              "--locked",
+              "-p",
+              "mhd-vector-pot",
+              "--lib",
+              "moving3::tests::quadratic_cell_average_faces_change_the_shared_flux_and_restart_exactly",
+              "--",
+              "--exact"
+            ],
+            "sha": "b151007eb18f2a341008c18f3e40f2593a31fe666ecb75fa3e11e011ca8d4fe9",
+            "status": 0
+          }
+        ],
+        "snapshot": "0925d7232ab637aa888f6ec79560c384883775854a1ca01488663c9cdb80248c",
+        "tests": [
+          1,
+          0,
+          0
+        ],
+        "workflow_sha256": "8bb1070738eeb6f15487de03faa1ff17aa3ad0f983ac47b5576a6ba3e02caf2b"
+      },
+      "trials": {
+        "equal": {
+          "elapsed": 94.22535976022482,
+          "sha256": "3ad8251d4021062e10d009216483443b6aece70f8880c02690fcd8e7fa463df6",
+          "status": 0,
+          "workflow_sha256": "4264997ba68ae19f67b06df6f08ac5af8c17b57ade9c58810191fe7319fa6928"
+        },
+        "late": {
+          "elapsed": 52.285402230976615,
+          "sha256": "2938b9a861e00ca98c5513c181cbe639c1fb32b6abc217b2598e1a7904aea413",
+          "status": 0,
+          "workflow_sha256": "c35a13e623bc1e5984faf18a7a892a0f0996b2dd2753510edabf4269b4225b94"
+        },
+        "mixed": {
+          "elapsed": 58.22615257196594,
+          "sha256": "5985b978bba61b1c14eaf75ceeb80ec1a5d1168e9bccf64624e4e0548f0480e5",
+          "status": 0,
+          "workflow_sha256": "ff4ea52c6379b3f7cc89048ab6b56a1689734fc8ed4d0a8dfba1590be58d4fa7"
+        },
+        "off": {
+          "elapsed": 57.71931993501494,
+          "sha256": "e80e5f5aa3c34dafb35002d808caa1bfed5a95befc92a152c7ca38c84d7ced9a",
+          "status": 0,
+          "workflow_sha256": "ee9227063cce00eed76c3489878a94f525f2349fb3e6ae4006b69d292464cef1"
+        },
+        "reject": {
+          "elapsed": 94.11804199498147,
+          "sha256": "e74f801be40852dde6089378bf25802a07eb590abfdebbb7e9222974b2a3518a",
+          "status": 0,
+          "workflow_sha256": "6e6320c583a6c0caa64dd72709a58b6f60ac9023a88701258ac4611032ded080"
+        }
+      }
+    }
+  },
+  "results": {
+    "newton": {
+      "dm_max": 5.580822184589329e-10,
+      "dm_signal": 0.023547088936423606,
+      "energy_drift": 0.001796164609596751,
+      "finest": [
+        10.0,
+        1027.0,
+        20.0,
+        20.0,
+        30810.0,
+        24.0,
+        18459.0
+      ],
+      "gas_max": 7.459620902878833e-08,
+      "gas_replay": 9.384781790235619e-19,
+      "gas_signal": 0.0006672600115001613,
+      "max_abs_divergence": [
+        4.013033743841381e-05,
+        6.969050517653745e-05,
+        0.00011895254597412794
+      ],
+      "max_mass_momentum": 1.6653345369377348e-16,
+      "max_work_residual": 1.7867651802561113e-16,
+      "restart": "1bc835c11133acd93a42fb46020ff9efbc2ca749883d5153c1d2c065e095d5bc"
+    },
+    "reana": {
+      "dm_max": 5.580822184589329e-10,
+      "dm_signal": 0.023547088936423606,
+      "energy_drift": 0.001796164609596751,
+      "finest": [
+        10.0,
+        1027.0,
+        20.0,
+        20.0,
+        30810.0,
+        24.0,
+        18459.0
+      ],
+      "gas_max": 7.45962090286257e-08,
+      "gas_replay": 9.384781790235619e-19,
+      "gas_signal": 0.0006672600115001613,
+      "max_abs_divergence": [
+        4.013033743841381e-05,
+        6.969050517653745e-05,
+        0.00011895254597412794
+      ],
+      "max_mass_momentum": 1.6653345369377348e-16,
+      "max_work_residual": 1.7867651802561113e-16,
+      "restart": "a25ecf430349ceb722b96f49d8a00c677738ffe501351b6460cc35f52bd7b9b6"
+    }
+  },
+  "sha256": "b782f52980d0a8913fea12127f661cb95d2c82f9768a16add59141a882051538",
+  "source": "6f7901a7210314fdeaa08da9495addb493b7a439"
+}

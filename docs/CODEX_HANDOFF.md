@@ -2,6 +2,23 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Changing contacts under gravity, 13 December 2026 UTC
+
+Use `advance_kdk_resolving_events` on a synchronized `MovingSteps3` or
+`AdaptiveSteps3`. The two kicks bracket a private hydro trial. A
+`MovingAdvance3` entry records a normal tick or a reviewed contact.
+Keep external particles and recorded histories private until the
+closing kick succeeds. A failed trial preserves the gas parent, while
+the caller must discard its own trial data. Never edit cell owners
+inside a kick pair. The existing MPI entry point requires fixed support.
+
+The [periodic PM comparison](../benchmarks/m4/topology-clocks/GRAVITY.md)
+uses live particles and a prescribed gas trajectory with a verified
+change in neighbors. Keep both definitions of the mesh potential in the
+work audit. They give a different sign for the particle residual.
+Vary force resolution separately from the kick interval before
+considering any change to the energy update.
+
 ## Changing contacts and gas clocks, 13 December 2026 UTC
 
 Use the opt-in [topology example](../crates/mhd-vector-pot/examples/topology-clocks.rs)

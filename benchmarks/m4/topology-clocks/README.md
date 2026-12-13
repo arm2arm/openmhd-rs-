@@ -2,6 +2,8 @@
 
 [Measurements and rejected trials](RESULTS.md) · [Archived checks](../../../tests/reference/m4_topology_clocks/)
 
+[Local gas clocks with live particles and periodic gravity](GRAVITY.md)
+
 13 December 2026 UTC. Registration before the first measurement. This is
 a project integration experiment with periodic total-energy ideal MHD,
 binary64, gamma 5/3 and unit box, permeability and code units. It is
