@@ -89,8 +89,8 @@ impl Execution for Distributed<'_> {
 // Compare every carrier, not just totals or selected density modes.
 // Integral differences use the reference cell mass in unit box coordinates.
 fn compare(args: &[String]) -> Result<()> {
-    let setup = Setup::parse(args)?;
-    let [base, other] = &args[5..] else {
+    let (setup, tail) = Setup::parse(args)?;
+    let [base, other] = tail else {
         return Err("expected two accepted checkpoint paths".into());
     };
     let x = State::restore(setup, &std::fs::read(base)?)?;

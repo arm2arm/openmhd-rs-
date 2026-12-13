@@ -16,7 +16,7 @@ mod restart;
 
 const GAMMA: f64 = 5. / 3.;
 const FB: f64 = 0.16;
-const SOFTENING: f64 = 1. / 16.;
+const DEFAULT_SOFTENING: f64 = 1. / 16.;
 const STATIC_END: f64 = 0.04;
 const A0: f64 = 0.25;
 const A1: f64 = 0.3125;
@@ -275,12 +275,15 @@ pub(super) struct Setup {
     pm: usize,
     steps: usize,
     theta: f64,
+    softening: f64,
 }
 
 impl Setup {
-    pub(super) fn parse(args: &[String]) -> Result<Self> {
-        let [name, n, m, s, t, ..] = args else {
-            return Err("expected CASE SIDE PM STEPS THETA [resume CHECKPOINT]".into());
+    pub(super) fn parse(args: &[String]) -> Result<(Self, &[String])> {
+        let [name, n, m, s, t, tail @ ..] = args else {
+            return Err(
+                "expected CASE SIDE PM STEPS THETA [--softening EPS] [resume CHECKPOINT]".into(),
+            );
         };
         let case = match name.as_str() {
             "uniform" => Case::Uniform,
@@ -290,12 +293,18 @@ impl Setup {
             "warm" => Case::Warm,
             _ => return Err("unknown coupled case".into()),
         };
+        let (softening, tail) = match tail {
+            [flag, value, rest @ ..] if flag == "--softening" => (value.parse()?, rest),
+            [flag] if flag == "--softening" => return Err("missing comoving softening".into()),
+            _ => (DEFAULT_SOFTENING, tail),
+        };
         let setup = Self {
             case,
             side: n.parse()?,
             pm: m.parse()?,
             steps: s.parse()?,
             theta: t.parse()?,
+            softening,
         };
         if !matches!(setup.side, 4 | 8 | 16 | 32 | 64)
             || !matches!(setup.pm, 32 | 48 | 64 | 96 | 128)
@@ -304,7 +313,10 @@ impl Setup {
         {
             return Err("unsupported coupled controls".into());
         }
-        Ok(setup)
+        if !(softening > 0. && 2.8 * softening < 0.5) {
+            return Err("spline radius must lie inside the periodic half box".into());
+        }
+        Ok((setup, tail))
     }
 
     fn a(self, step: usize) -> f64 {
@@ -328,8 +340,10 @@ impl Setup {
     }
 
     fn mesh(self) -> Result<ParticleMesh> {
-        Ok(ParticleMesh::gaussian_split_tsc(self.pm, 1., SOFTENING)?
-            .with_octree(self.theta, Multipole::Quadrupole)?)
+        Ok(
+            ParticleMesh::gaussian_split_tsc(self.pm, 1., self.softening)?
+                .with_octree(self.theta, Multipole::Quadrupole)?,
+        )
     }
 }
 
@@ -390,14 +404,14 @@ impl State {
 
 pub fn run(args: &[String], exec: &impl Execution) -> Result<()> {
     exec.agree(args.join("\0").as_bytes())?;
-    let setup = Setup::parse(args)?;
+    let (setup, tail) = Setup::parse(args)?;
     let mesh = setup.mesh()?;
-    let mut state = match &args[5..] {
+    let mut state = match tail {
         [] => State::initial(setup)?,
         [mode, file] if mode == "resume" => State::restore(setup, &std::fs::read(file)?)?,
         _ => return Err("invalid resume options".into()),
     };
-    if args.len() > 5 {
+    if !tail.is_empty() {
         exec.agree(&state.checkpoint(setup)?)?;
     }
     let mut sample = state.evaluate(&mesh, exec)?;
@@ -440,6 +454,7 @@ mod tests {
             pm: 32,
             steps: 4,
             theta: 0.,
+            softening: DEFAULT_SOFTENING,
         }
     }
 
@@ -449,7 +464,7 @@ mod tests {
         let s = State::initial(opt)?;
         let p = catalogue(&s.gas, &s.dm)?;
         let v = opt.mesh()?.forces(&p, 1.)?;
-        let reference = ParticleMesh::gaussian_split_tsc(32, 1., SOFTENING)?.forces(&p, 1.)?;
+        let reference = ParticleMesh::gaussian_split_tsc(32, 1., opt.softening)?.forces(&p, 1.)?;
         assert!(
             reference
                 .iter()
@@ -459,6 +474,34 @@ mod tests {
         let n = s.dm.len();
         assert!(norm(impulse(&p[..n], &v[..n])) > 1e-8);
         assert!(norm(impulse(&p, &v)) < 2e-13);
+        Ok(())
+    }
+
+    #[test]
+    fn softening_is_explicit_and_bound_to_the_native_restart() -> Result<()> {
+        let args = ["mode", "4", "32", "4", "0"].map(str::to_owned);
+        let (base, tail) = Setup::parse(&args)?;
+        assert!(tail.is_empty());
+        assert_eq!(base.softening, 1. / 16.);
+        let parse = |value: &str| {
+            let mut input = args.to_vec();
+            input.extend(["--softening", value, "resume", "middle.chk"].map(str::to_owned));
+            Setup::parse(&input).map(|(opt, rest)| {
+                assert_eq!(rest, ["resume", "middle.chk"]);
+                opt
+            })
+        };
+        for bad in ["0", "-0.1", "inf", "NaN", "0.2", "bad"] {
+            assert!(parse(bad).is_err());
+        }
+        let fine = parse("0.03125")?;
+        assert_eq!(fine.softening, 1. / 32.);
+        let initial = State::initial(base)?;
+        let bytes = initial.checkpoint(base)?;
+        assert_eq!(initial.checkpoint(parse("0.0625")?)?, bytes);
+        assert!(State::restore(fine, &bytes).is_err());
+        let bytes = initial.checkpoint(fine)?;
+        assert_eq!(State::restore(fine, &bytes)?.checkpoint(fine)?, bytes);
         Ok(())
     }
 

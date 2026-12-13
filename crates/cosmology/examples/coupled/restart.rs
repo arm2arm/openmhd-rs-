@@ -1,7 +1,6 @@
 //! The native gas checkpoint seals both payloads in the same digest.
 use super::{
-    EntityId, FB, FaceReconstruction3, GAMMA, ParticleId, PeriodicMhd3, Point, Result, SOFTENING,
-    Setup, State,
+    EntityId, FB, FaceReconstruction3, GAMMA, ParticleId, PeriodicMhd3, Point, Result, Setup, State,
 };
 use mhd_io::{Decoder, Encoder};
 
@@ -13,7 +12,7 @@ impl State {
         data.usize(setup.side);
         data.usize(setup.pm);
         data.usize(setup.steps);
-        data.floats(&[setup.theta, FB, GAMMA, SOFTENING]);
+        data.floats(&[setup.theta, FB, GAMMA, setup.softening]);
         data.usize(self.step);
         data.float(setup.a(self.step));
         data.usize(self.dm.len());
@@ -35,7 +34,7 @@ impl State {
             || d.usize()? != setup.side
             || d.usize()? != setup.pm
             || d.usize()? != setup.steps
-            || d.floats::<4>()? != [setup.theta, FB, GAMMA, SOFTENING]
+            || d.floats::<4>()? != [setup.theta, FB, GAMMA, setup.softening]
         {
             return Err("wrong coupled checkpoint protocol".into());
         }
