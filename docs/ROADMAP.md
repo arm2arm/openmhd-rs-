@@ -24,6 +24,14 @@ irregular mesh passed seven checks on 64 cells through t = 2⁻¹⁸.
 Four more gas cases tested a shared gravity clock. Scope is limited to
 periodic total-energy evolution between certified changes of topology.
 
+The [local event solver](../benchmarks/m4/topology-clocks/RESULTS.md)
+retains pending gas transfers by cell ID through changing contacts.
+The periodic metric profile passed the six uniform controls on both
+nnewl2 and REANA. Off-grid motion, layer shear and fluid advection
+also passed the nonuniform local versus shared and boost comparisons.
+The first predictive Lloyd trial failed in all three frames on a
+partially deformed mesh. Preserve those rejections separately.
+
 The earlier [Drift timesteps](../benchmarks/m4/drift-steps/README.md)
 passed the short controls and prescribed two-level refinement.
 Both initial fluid-selected schedules failed the no-retry check.
@@ -478,7 +486,8 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - [x] Compare [regularized moving wave and shock profiles](../benchmarks/m4/moving-bins/RESULTS.md#analytical-wave-and-shock) to exact cell averages with equal and mixed clocks over three axial resolutions.
 - [x] Check [shared gravity kicks around moving gas subcycles](../benchmarks/m4/moving-bins/RESULTS.md#self-gravity), including the work of the kicks and restart between force intervals.
 - [x] [Switch from individual to synchronized steps and back](../benchmarks/m4/moving-bins/RESULTS.md#returning-to-individual-clocks-after-synchronous-review) with a declined trial, reviewed acceptance and exact restart on the smooth 27-cell control.
-- [ ] Qualify adaptive gas clocks through topology changes, local gravity kicks and owner migration. Demonstrate a matched-accuracy speedup for magnetic states. Retain the original cap-ladder failures under [#104](https://github.com/arm2arm/openmhd-rs-/issues/104) and independent pressure-blended vortex failures under [#105](https://github.com/arm2arm/openmhd-rs-/issues/105).
+- [x] [Advance individual gas clocks through certified changes of neighbours](../benchmarks/m4/topology-clocks/RESULTS.md) on the registered 27-cell paths. Cover pending gas at off-grid contacts, conservative replay, synchronization, rollback and comparison to shared clocks.
+- [ ] Qualify repeated nonlinear events, local gravity kicks and owner migration. Demonstrate a matched-accuracy speedup for magnetic states. Retain the original cap-ladder failures under [#104](https://github.com/arm2arm/openmhd-rs-/issues/104) and independent pressure-blended vortex failures under [#105](https://github.com/arm2arm/openmhd-rs-/issues/105).
 - [x] Measure gas and particle work and periodic potential energy in a [shared-clock, fixed-grid control](../benchmarks/cosmology/coupled-box/RESULTS.md#static-force-and-gravitational-work).
 - [ ] Qualify self-gravity for combined gas and particles on moving meshes, including work and potential energy. The [fixed periodic prototype](../benchmarks/gravity/gas-blob/README.md) and [magnetized pair](../benchmarks/gravity/gas-blob/MAGNETIC.md) cover a limited source check. Collapse remains gated on core MHD.
 - [ ] MRI and magnetic collapse cases with necessary boundary physics.
