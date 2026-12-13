@@ -190,3 +190,32 @@ The local cap remains 1/128. Compare each endpoint to its own
 reference. Preserve any failure and stop extending this ladder.
 Reconcile the four receipts with
 `python3 review.py "$RUNS" "$BASE" cfl-4 > "$RUNS/cfl-4.json"`.
+
+### Measured cost at comparable accuracy
+
+All six pairs in the [work comparison](COST.md) passed their numerical
+checks on REANA. Each single-bin endpoint matched the corresponding
+global digest at 128, 256 and 512 steps. At 128 steps each of the four
+relative errors was already smaller than the corresponding mixed result
+on both charts. [Twelve new runs and the original four](../../../tests/reference/m4_drift/0de1662a25/cost.json)
+show **no work saving** at 16³ and t = 1/8.
+
+| Chart and clocks | Cell updates | Riemann solves | Projections | Largest relative error | Solver s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fixed, 128 equal | 524,288 | 3,145,728 | 256 | 0.00550% | 6.08 |
+| Fixed, mixed | 416,116 | 4,251,648 | 346 | 0.00801% | 8.97 |
+| Rigid rest, 128 equal | 524,288 | 3,145,728 | 256 | 0.00712% | 15.40 |
+| Rigid rest, mixed | 512,007 | 4,349,952 | 354 | 0.00831% | 6.40 |
+
+The ordinary global runs took 6.05 and 6.38 s. Elapsed times across
+containers vary widely. The counts show the cost directly. The mixed
+schedule reduced cell commits but increased face solves by 35.2% and
+38.3%. The [local integrator](../../../crates/mhd-vector-pot/src/moving3/local_steps.rs)
+reconstructs rates on all faces at a common projection time, including
+faces that will not post a flux. Only 1,311,868 and 1,622,443 face
+samples were requested. A cheaper operator must retain the full
+induction defect, common-time CFL check and one shared flux on each
+interface. Keep the synchronized baseline for this workload.
+
+Run `python3 review_cost.py "$RUNS"` to verify the native traces,
+endpoint errors and counts. Keep timing separate from correctness.
