@@ -52,8 +52,9 @@ solver as equal amounts of work.
 
 ### Latest build and physical checks
 
-The [changing-neighbour solver](../benchmarks/m4/topology-clocks/RESULTS.md)
-retains gas balances by cell ID through face insertion and removal.
+The [changing-neighbour solver](../benchmarks/m4/topology-clocks/RESULTS.md#combined-result)
+passed **24/24 cases on each of nnewl2 and REANA**. It retains gas
+balances by cell ID through face insertion and removal.
 Both Newton and REANA passed the six uniform controls and the three-frame
 nonuniform comparisons for a prescribed crossing, shear, fluid advection
 and two predictive Lloyd meshes. The initially rejected Lloyd path
@@ -61,6 +62,11 @@ had 121 births and 20 retirements after the polygon derivative repair.
 The irregular path had six births and seven retirements. Its finer
 comparison had the larger gas difference. Keep repeated nonlinear
 convergence and distributed event execution open.
+
+The [adaptive continuation](../benchmarks/m4/topology-clocks/RESULTS.md#adaptive-restart-timing)
+split the moving central cell after a contact change. It restarted
+with 18 pending owners, retired the new child at the next synchronized
+boundary and reproduced the final checkpoint exactly on both platforms.
 
 The [adaptive 3D suite](../benchmarks/m4/adaptation/RESULTS.md)
 passed seven comparisons and three magnetic cycling controls. The

@@ -2,13 +2,35 @@
 
 13 December 2026 UTC. See the [experiment and reproduction commands](README.md)
 and [numerical method](../../../docs/NUMERICS.md#local-clocks-through-a-change-of-neighbours).
-All results use 27 cells and one interval of length 1/256 in a periodic unit box.
+Every event starts with 27 cells and spans 1/256 in a periodic unit box.
+The adaptive continuation adds another interval of the same duration.
 The two machines use independent builds of the locked Rust 1.85.1 tree.
 Newton runs use nnewl2 Slurm allocations of 48 cores with up to six
 concurrent processes of eight Rayon threads each. REANA uses one workflow
 per case, four threads and 5 GiB per evolution. Each process owns the whole
 mesh. These runs measure numerical consistency across changes of neighbours.
 They do not measure MPI scaling.
+
+## Combined result
+
+[Revision e8193869e1](../../../tests/reference/m4_topology_clocks/e8193869e1/checks.json)
+passed **24 of 24 cases on each platform**. Newton job 1745 completed
+in 12 minutes 51 seconds, including the build and five preflight
+tests. REANA repeated all 877 enabled workspace tests on this revision.
+The solver source matches 65d8ef1109. The example now checks both
+the first midpoint and the first fast-cell close after insertion.
+
+| Comparison across all final cases | Largest difference, rounded up | Limit |
+| --- | ---: | ---: |
+| Local vs shared clock, including A and cleaning | 1.566e−11 | 1e−8 |
+| Primitive fields after undoing the boost | 7.328e−15 | 1e−8 |
+| Uniform state | 7.994e−15 | 1e−10 |
+| Gas replay in box units | 8.140e−18 | 1e−10 |
+| Geometric conservation residual | 3.296e−15 | 1e−12 |
+| Endpoint values between platforms, including divergence | 1.367e−15 | Diagnostic |
+
+These are short periodic tests. Repeated nonlinear collapse, fully
+distributed event ownership and matched-accuracy speedup remain open.
 
 ## Why the first trials stopped
 
@@ -142,6 +164,21 @@ integrator samples a face at its midpoint and posts its flux when the
 fast neighbour closes. Newton job 1743 was withdrawn while pending.
 The corrected check requires both the empty first midpoint and the
 mixed transfer at the subsequent close. The integrator did not change.
+
+On the corrected continuation, Newton job 1745 and REANA each passed
+all three frames. The central split after the event increased the mesh
+from 27 to 28 owners. At the first fast-cell close 18 owners carried
+pending gas. Each restart reproduced the remaining ticks, the merge
+report and the final 27-cell checkpoint byte for byte. At 2H the
+maximum local versus shared difference was below 2.628e−12 and the
+reversed boost difference was below 5.774e−15. Both copies used the
+ordinary local integrator after the split.
+
+The largest individual edit budget residual was 2.603e−16 of the
+corresponding gas scale. The split changed integrated magnetic energy
+by about +3.330e−8 and removal by −3.311e−8 in code units. Conserving
+total energy still allows changes in magnetic and thermal energy when
+the field is reconstructed on a new mesh.
 
 ## Reproducing the checks
 

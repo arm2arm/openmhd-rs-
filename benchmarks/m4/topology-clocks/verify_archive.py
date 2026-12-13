@@ -18,6 +18,7 @@ PROFILES = {
     "af017dc984": (("jitter",), (), 6),
     "8d042f6fc7": (("chain",), ("chain",), 6),
     "65d8ef1109": (("lloyd", "jitter"), (), 6),
+    "e8193869e1": (("offset", "shear", "fluid", "lloyd", "jitter", "chain"), (), 6),
 }
 
 
@@ -63,10 +64,16 @@ def verify(folder):
         require(build.get("tests", {}).get("failed", 0) == 0, "test failure")
     for item in report.get("geometry", {}).values():
         workflow(item)
+    if folder.name in {"65d8ef1109", "e8193869e1"}:
+        for key, counts in [("event-build", (5, 0)), ("suite-opt1", (877, 10))]:
+            row = report["reana"][key]["tests"]
+            require((row["passed"], row["ignored"]) == counts, "test inventory " + key)
+        jobs = list(report["newton"]["cargo"].values())
+        require(len(jobs) == 1 and jobs[0]["tests"] == dict(passed=5, ignored=0, failed=0)
+                and "receipt" in jobs[0], "Newton preflight")
     if folder.name == "65d8ef1109":
         require(len(report["geometry"]) == 10, "missing geometry regressions")
-        for key, counts in [("event-build", (5, 0)), ("suite-opt1", (877, 10)),
-                            ("mpi-tests", (25, 0)), ("restart-debug", (1, 0))]:
+        for key, counts in [("mpi-tests", (25, 0)), ("restart-debug", (1, 0))]:
             row = report["reana"][key]["tests"]
             require((row["passed"], row["ignored"]) == counts, "test inventory " + key)
         require(report["reana"]["mpi"]["binary"], "MPI binary")

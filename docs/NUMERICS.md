@@ -43,7 +43,10 @@ times the difference between the closing predictor and opening
 derivatives. Keep the screened induction correction on the common
 geometry grid. This still requires every face evaluation at each guard.
 The periodic metric curl uses distinct incoming and outgoing derivatives
-at a Cartesian split. Other singular configurations can reject a trial.
+at a Cartesian split. For a partially deformed mesh the quadratic metric
+profile can also integrate [one-sided edge speeds](../benchmarks/m4/topology-clocks/README.md#polygonal-one-sided-derivatives)
+on the actual polygons. Unrepresentable geometry, singular intersections
+and failed area-vector closure still reject a trial.
 Publish the finest solution only after comparison of the nested histories,
 the native sweep gate and the caller's review. Restart and cell edits
 remain at synchronized event boundaries.

@@ -24,8 +24,9 @@ irregular mesh passed seven checks on 64 cells through t = 2⁻¹⁸.
 Four more gas cases tested a shared gravity clock. Scope is limited to
 periodic total-energy evolution between certified changes of topology.
 
-The [local event solver](../benchmarks/m4/topology-clocks/RESULTS.md)
-retains pending gas transfers by cell ID through changing contacts.
+The [local event solver](../benchmarks/m4/topology-clocks/RESULTS.md#combined-result)
+passed **24 of 24 cases on both platforms** with the same final code.
+It retains pending gas transfers by cell ID through changing contacts.
 The periodic metric profile passed the six uniform controls on both
 nnewl2 and REANA. Off-grid motion, layer shear and fluid advection
 also passed the nonuniform local versus shared and boost comparisons.
@@ -483,6 +484,7 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - [x] [Insert and remove 3D generators](../benchmarks/m4/adaptation/README.md) at periodic MHD synchronization. Verify all five gas integrals, volume overlap, persistent IDs and rejection without partial edits.
 - [x] [Transfer A and the cleaning scalar](../benchmarks/m4/adaptation/RESULTS.md) at these edits and rebuild curl. Check mean field and report three independent divergence operators.
 - [x] [Compare two PM source choices on 64 moving cells and 64 live particles](../benchmarks/m4/adaptation/GRAVITY.md#measurements-at-fixed-scale-factor) at fixed scale factor. Check force reciprocity through mass assignment, both species’ kick work, energy across cell edits and combined restart.
+- [x] [Split after a topology event and restart pending gas](../benchmarks/m4/topology-clocks/RESULTS.md#adaptive-restart-timing) on a 27 → 28 → 27 owner sequence. Verify the final merge and exact restart in all three frames.
 - [ ] Qualify sustained nonlinear refinement and coarsening under self-gravity, including local mesh and distributed owner updates.
 - [x] Advance [3D generator trajectories and shared swept volumes](../benchmarks/m4/moving-bins/METHOD.md) between topology events with a capped fluid-driven Lloyd law.
 - [x] Implement [hierarchical local timesteps and deferred flux accounting](../benchmarks/m4/moving-bins/RESULTS.md#which-clocks-were-tested) under [#14](https://github.com/arm2arm/openmhd-rs-/issues/14). Verify 2:1 neighbours, actual four-level updates, sustained automatic 2:1 steps, restart, rollback and two clock halvings with moving metrics.

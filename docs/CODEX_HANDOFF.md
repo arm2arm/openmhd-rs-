@@ -10,7 +10,8 @@ for the callbacks on `MovingSteps3` or `AdaptiveSteps3`. A successful
 topology window. Record each level separately. Discard external trial
 records on rejection. No open face ledger crosses a cell edit. Preserve
 the parent checkpoint until the window closes. The [registered checks](../benchmarks/m4/topology-clocks/README.md)
-use the periodic metric reconstruction and one-sided Cartesian rates.
+use periodic metric reconstruction with one-sided rates on Cartesian
+and partially deformed geometry.
 Keep the original topological-curl failures and the shared-clock API.
 These runs use Rayon within a process. The distributed face and gravity
 entry points retain their previous fixed-support requirements.
