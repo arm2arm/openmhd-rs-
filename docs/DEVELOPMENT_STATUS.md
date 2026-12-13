@@ -79,6 +79,15 @@ solver as equal amounts of work.
 
 ### Latest build and physical checks
 
+The [build and regression record](../tests/reference/m4_volume_cic/4fe11a1392/checks.json)
+at `4fe11a1392` covers 882 enabled workspace tests, all ten ignored
+geometry cases run individually in release mode and a debug restart on
+nnewl2. All passed. REANA rejected the initial standalone MPI build
+because its separate Cargo lockfile lacked the new moving-mesh
+dependency of cosmology. Revision `5f1dff38` added that entry without
+changing the solver. All 25 MPI application tests passed on REANA.
+The new volume-force experiments ran with one process per case.
+
 The [64³ vortex with local gas timesteps](../benchmarks/m4/drift-steps/scale/README.md)
 passed both pending-flux restart tests. Fixed and rigid-rest
 continuations reached [event 4,112](../tests/reference/m4_drift/0de1662a25/vortex-64-progress-4112.json)
