@@ -17,6 +17,7 @@ PROFILES = {
     "4b3ecb5ffe": (("offset", "shear", "fluid", "lloyd"), ("lloyd",), 6),
     "af017dc984": (("jitter",), (), 6),
     "8d042f6fc7": (("chain",), ("chain",), 6),
+    "65d8ef1109": (("lloyd", "jitter"), (), 6),
 }
 
 
@@ -62,6 +63,13 @@ def verify(folder):
         require(build.get("tests", {}).get("failed", 0) == 0, "test failure")
     for item in report.get("geometry", {}).values():
         workflow(item)
+    if folder.name == "65d8ef1109":
+        require(len(report["geometry"]) == 10, "missing geometry regressions")
+        for key, counts in [("event-build", (5, 0)), ("suite-opt1", (877, 10)),
+                            ("mpi-tests", (25, 0)), ("restart-debug", (1, 0))]:
+            row = report["reana"][key]["tests"]
+            require((row["passed"], row["ignored"]) == counts, "test inventory " + key)
+        require(report["reana"]["mpi"]["binary"], "MPI binary")
     for platform, cases in [("reana", report["cases"]),
                             ("newton", report.get("newton", {}).get("cases", {}))]:
         if platform == "newton" and "newton" not in report:

@@ -106,6 +106,32 @@ consistency gate, but the finer pair had larger errors. These results
 establish short-window consistency only. The final divergence maxima
 were 3.769e−5, 6.531e−5 and 1.259e−4 in the same operator order as above.
 
+## Lloyd motion from a partially deformed mesh
+
+[Revision 65d8ef1109](../../../tests/reference/m4_topology_clocks/65d8ef1109/checks.json)
+introduced the [polygon derivative](README.md#polygonal-one-sided-derivatives).
+The ten raw oriented moments agreed with the Cartesian construction
+and with independent one-sided geometry rebuilds on the partially
+displaced mesh under their respective bounds. Newton job 1744 and
+REANA each passed 12 of 12 cases. The three previously rejected Lloyd
+runs completed with unchanged initial positions, velocities, iteration
+count and limits.
+
+The local rest frame had 121 face births and 20 retirements at every
+level. In each branch, 128 changes had at least one inactive owner with
+pending gas. At the finest level, 1090 intervals produced 19026 local
+commits versus 29430 shared commits. The largest clock difference was
+below 1.218e−11 and the largest reversed boost difference below
+5.552e−15. The finest pair differed by at most 2.036e−10 in gas and
+5.306e−11 in the magnetic vector. Rest-frame divergence maxima were
+3.592e−5, 6.521e−5 and 1.174e−4 respectively for cell least squares,
+arithmetic faces and limited faces.
+
+REANA passed 877 enabled workspace tests, all ten separately run
+geometry regressions, the debug restart, the MPI build and 25 MPI
+tests on this solver. These checks cover compatibility of the existing
+MPI path. The changing-contact runs use one shared-memory process each.
+
 ## Adaptive restart timing
 
 The [first continuation](../../../tests/reference/m4_topology_clocks/8d042f6fc7/checks.json)
