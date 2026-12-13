@@ -167,6 +167,9 @@ fn catalogue(gas: &PeriodicMhd3, dm: &[Point]) -> Result<Vec<Point>> {
 pub struct Field {
     pub force: Vec<Vec3>,
     pub potential: Vec<f64>,
+    /// Potential at the right boundary of each x layer. Only the
+    /// independent plane-symmetric reference supplies these values.
+    pub layer_faces: Option<Vec<f64>>,
     pub mesh: f64,
     pub self_term: f64,
     pub tree: f64,
@@ -206,6 +209,7 @@ pub trait Execution {
         Ok(Field {
             force,
             potential,
+            layer_faces: None,
             mesh: e.pairs(),
             self_term: e.diagonal,
             tree: short.energy,

@@ -1,4 +1,4 @@
-//! Static C2 diagnostic. Rebuild a plane-symmetric 3D catalogue from the
+//! Plane-symmetric C2 diagnostic. Rebuild a plane-symmetric 3D catalogue from the
 //! recorded plane means and compare with a continuous transverse layer.
 //! The kernel below integrates the cubic spline analytically. It shares
 //! no force code, quadrature or FFT with the main solver.
@@ -6,6 +6,9 @@ use cosmology::{ComovingParticle as Point, EntityId, Multipole, ParticleId, Part
 use std::f64::consts::PI;
 use std::io::{self, Read};
 
+pub mod coupled;
+#[path = "sheet_force/infall.rs"]
+mod infall;
 #[path = "sheet_force/volumes.rs"]
 mod volumes;
 
@@ -142,13 +145,16 @@ fn read_record(text: &str) -> Result<Catalogue> {
 
 fn main() -> Result<()> {
     // One record per line: side, epsilon, n gas densities and n unwrapped DM positions.
+    let args = std::env::args().skip(1).collect::<Vec<_>>();
+    if args.first().is_some_and(|flag| flag == "--infall") {
+        return mhd_parallel::run_cli(&args[1..], infall::run).map_err(|e| e.to_string().into());
+    }
     let mut text = String::new();
     io::stdin().read_to_string(&mut text)?;
-    let args = std::env::args().skip(1).collect::<Vec<_>>();
     match args.as_slice() {
         [flag] if flag == "--volumes" => return volumes::write(&text),
         [] => (),
-        _ => return Err("expected no arguments or --volumes".into()),
+        _ => return Err("expected no arguments, --volumes or --infall".into()),
     }
     let Catalogue { n, eps, x, mass } = read_record(&text)?;
     let h = 1. / n as f64;

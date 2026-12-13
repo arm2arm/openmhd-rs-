@@ -78,6 +78,7 @@ impl Execution for Distributed<'_> {
             force,
             potential,
             tree: sum[0],
+            layer_faces: None,
             mesh: sum[1],
             self_term: sum[2],
             pair_count: totals[0],

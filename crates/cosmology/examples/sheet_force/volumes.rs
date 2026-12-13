@@ -31,7 +31,7 @@ impl Layer {
         4. * PI * value
     }
 
-    fn sample(&self, c: &Catalogue, x: f64, averaged: bool) -> f64 {
+    pub(super) fn sample(&self, c: &Catalogue, x: f64, averaged: bool) -> f64 {
         c.mass
             .iter()
             .enumerate()

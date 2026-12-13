@@ -102,7 +102,14 @@ impl Sample {
             ("max_speed", speed),
             ("gas_energy", self.gas_energy),
             ("dm_kinetic", self.dm_energy),
-            ("mesh_pair", field.mesh),
+            (
+                if field.layer_faces.is_some() {
+                    "layer_energy"
+                } else {
+                    "mesh_pair"
+                },
+                field.mesh,
+            ),
             ("mesh_self", field.self_term),
             ("tree", field.tree),
             ("pair_identity", half_sum - self.potential_energy()),
@@ -165,9 +172,24 @@ pub(super) struct Transport {
     transported: f64,
 }
 
+/// Return the lower x layer of the physical face, even across the seam.
+/// Cell identifiers are sorted independently of the direction of transport.
+fn layer_edge(l: usize, r: usize, side: usize) -> Result<Option<usize>> {
+    if l == r {
+        Ok(None)
+    } else if (l + 1) % side == r {
+        Ok(Some(l))
+    } else if (r + 1) % side == l {
+        Ok(Some(r))
+    } else {
+        Err("nonadjacent gas layers".into())
+    }
+}
+
 impl Transport {
-    /// Positive mass travels from lo to hi. Both neighbours get half the
-    /// downhill work. The hydro flux itself stays exactly antisymmetric.
+    /// Positive mass travels from lo to hi. The TreePM test splits work
+    /// equally. The layer reference uses the same face value on both
+    /// sides. The hydro flux itself stays exactly antisymmetric.
     pub fn from_faces(
         report: &StepReport3,
         old: &Sample,
@@ -180,6 +202,18 @@ impl Transport {
         if new.potential.len() != old.list.len() || pending.as_ref().is_some_and(|p| p.len() != n) {
             return Err("invalid face work inventory".into());
         }
+        let layers = match (&old.gravity.layer_faces, &new.layer_faces) {
+            (None, None) => None,
+            (Some(start), Some(end))
+                if start.len() == end.len()
+                    && start.len().checked_pow(3) == Some(n)
+                    && start.iter().chain(end).all(|p| p.is_finite())
+                    && pending.is_some() =>
+            {
+                Some((start, end))
+            }
+            _ => return Err("inconsistent layer potential inventory".into()),
+        };
         let mut delta = vec![0.; n];
         let phi = |i: usize| 0.5 * (a * old.gravity.potential[i] + b * new.potential[i]);
         let mut faces = 0.;
@@ -202,8 +236,18 @@ impl Transport {
                 let work = row[0] * (phi(l) - phi(r));
                 faces += work;
                 if let Some(w) = pending.as_deref_mut() {
-                    w[l] += 0.5 * work;
-                    w[r] += 0.5 * work;
+                    if let Some((start, end)) = layers {
+                        let side = start.len();
+                        let face = match layer_edge(l % side, r % side, side)? {
+                            Some(i) => 0.5 * (a * start[i] + b * end[i]),
+                            None => phi(l),
+                        };
+                        w[l] += row[0] * (phi(l) - face);
+                        w[r] += row[0] * (face - phi(r));
+                    } else {
+                        w[l] += 0.5 * work;
+                        w[r] += 0.5 * work;
+                    }
                 }
                 transported += row[0].abs();
             }
@@ -305,6 +349,20 @@ mod tests {
         let (next, _, _) = state.advance(opt, &m, &second, &Serial)?;
         let (replay, _, _) = resumed.advance(opt, &m, &sample, &Serial)?;
         assert_eq!(next.checkpoint(opt)?, replay.checkpoint(opt)?);
+        Ok(())
+    }
+
+    #[test]
+    fn two_face_orientations_share_the_same_periodic_layer_value() -> Result<()> {
+        for side in [8, 16] {
+            for i in 0..side {
+                let j = (i + 1) % side;
+                assert_eq!(super::layer_edge(i, j, side)?, Some(i));
+                assert_eq!(super::layer_edge(j, i, side)?, Some(i));
+                assert_eq!(super::layer_edge(i, i, side)?, None);
+            }
+            assert!(super::layer_edge(0, side / 2, side).is_err());
+        }
         Ok(())
     }
 
