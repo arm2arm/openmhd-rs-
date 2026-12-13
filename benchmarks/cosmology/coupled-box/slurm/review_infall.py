@@ -31,7 +31,7 @@ LINEAR = Study('linear','a211a392c739f567c58012a912a3280388ab5a8d',
                ('LINEAR.md','linear.sh','linear.py','infall.py'),[13,16,16,19])
 
 
-def unpack(path,job,study):
+def unpack(path,job,study,cases=CASES):
     folder = study.name+'-'+job
     with tarfile.open(path) as a:
         def get(name):
@@ -50,7 +50,7 @@ def unpack(path,job,study):
         if study==LINEAR:
             require('PASSED drift' in log and sha(get('linear-prefixes.json'))==sums['linear-prefixes.json'],
                     'default controls or previous references failed')
-        for n,steps,_ in CASES:
+        for n,steps,_ in cases:
             name = f'{n}-{steps}'
             base = folder+'/'+name+'/'
             result = dict(phases={},csv={},errors={})
@@ -78,9 +78,9 @@ def unpack(path,job,study):
     return packet
 
 
-def stage(data,phase,rank,binary):
+def stage(data,phase,rank,binary,cases=CASES):
     record = data['phases'][phase]
-    require(tuple(record['case'])==CASES[rank] and record['rank']==rank
+    require(tuple(record['case'])==cases[rank] and record['rank']==rank
             and record['phase']==phase and record['binary']==binary,'run identity')
     for part in ('drift','stop','finish','midpoint'):
         if part+'_csv' in record:
