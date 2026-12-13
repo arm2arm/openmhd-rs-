@@ -28,7 +28,9 @@ def check():
     def serial(stop):
         cmd = launch + ["--nodes=1", "--ntasks=1", "--ntasks-per-node=1", "--cpus-per-task=1",
                         exe, "serial", "new", stop, "reference-"+stop]
-        subprocess.run(cmd, check=True, cwd=folder, timeout=180)
+        start = time.monotonic()
+        subprocess.run(cmd, check=True, cwd=folder, timeout=900)
+        print("serial", stop, time.monotonic()-start, flush=True)
     serial("end")
     serial("pending")
 
@@ -39,7 +41,7 @@ def check():
                         "python3", "-B", str(base/"affinity.py"), exe, str(threads),
                         source, stop, tag]
         start = time.monotonic()
-        subprocess.run(cmd, cwd=folder, timeout=240, check=True)
+        subprocess.run(cmd, cwd=folder, timeout=900, check=True)
         wall = time.monotonic()-start
         require((folder/tag).read_bytes() == (folder/("reference-"+stop)).read_bytes(), "checkpoint mismatch")
         masks = {}

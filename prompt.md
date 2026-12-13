@@ -2050,3 +2050,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > implement this: Adaptive 3D cell splitting and merging
 > 🟡
 > Still open
+
+**09:38:05 · Codex (user, in this session, approximate UTC)**
+
+> push all new successful developments to github, pr and mr. keep in parallel to finalize all non green points

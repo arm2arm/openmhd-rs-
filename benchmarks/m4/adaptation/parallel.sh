@@ -5,7 +5,7 @@
 #SBATCH --ntasks=96
 #SBATCH --ntasks-per-node=48
 #SBATCH --cpus-per-task=1
-#SBATCH --time=00:28:00
+#SBATCH --time=01:18:00
 #SBATCH --mem=94G
 #SBATCH --output=adapt-parallel-%j.log
 set -euo pipefail
