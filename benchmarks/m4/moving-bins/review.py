@@ -36,7 +36,7 @@ def release(root):
                 math_sha256=b["math_sha256"], script=digest(HERE/"run_case.py"))
 
 
-def audit(root, job, key):
+def raw_case(root, job, key):
     folder = root / ("bin-" + key)
     out, uid = outputs(folder)
     r = read(out / "run.json")
@@ -48,7 +48,12 @@ def audit(root, job, key):
             "bound evolution")
     raw = gzip.decompress((out/"trace.gz").read_bytes())
     require(sha(raw) == r["trace"] and digest(out/"trace.gz") == r["compressed"], "trace")
-    return measure(raw, job, uid, r["seconds"])
+    return raw, uid, r["seconds"]
+
+
+def audit(root, job, key):
+    raw, uid, seconds=raw_case(root, job, key)
+    return measure(raw, job, uid, seconds)
 
 
 def measure(raw, job, uid, seconds):

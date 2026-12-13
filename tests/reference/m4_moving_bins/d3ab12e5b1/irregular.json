@@ -1,0 +1,437 @@
+{
+  "parent": "c8ea5d02-5c50-48ec-99a5-f64abd4d7ad6",
+  "source": "d3ab12e5b1e07181557fee3ae1ddbddbc255a967",
+  "binary_sha256": "94650a2700495be42071cd0ffa90ddb76da7f362395e19dd31a3e43ccec0dc7a",
+  "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+  "script": "c30d7fa06e232795b7788b40b1b07356d3b14f20e7650925683caa5b19d2fdd3",
+  "cases": {
+    "mixed-rest": {
+      "workflow": "26638ab4-aff2-4e8b-baca-b9bd72a724d7",
+      "trace": "2eb60a3db2cdd754933b6cc848aaf7b57747d5efbee8de908c97d5ed886536e6",
+      "seconds": 18.255882451019716,
+      "ticks": 16,
+      "intervals": 4,
+      "mixed": 4,
+      "bins": [
+        [
+          32,
+          32,
+          0,
+          0
+        ],
+        [
+          32,
+          32,
+          0,
+          0
+        ],
+        [
+          32,
+          32,
+          0,
+          0
+        ],
+        [
+          32,
+          32,
+          0,
+          0
+        ]
+      ],
+      "min_density": 0.9999979804117992,
+      "min_pressure": 0.99999668706437,
+      "max_budget": 8.611743932945489e-16,
+      "max_projection": 8.207828885792269e-12,
+      "max_gcl": 2.1513129505392473e-15,
+      "pending_max": 32,
+      "density_range": 4.1405486655987644e-06,
+      "volume_spread": 0.28060419464249486,
+      "work": {
+        "cells": 384,
+        "faces": 3548,
+        "mixed_faces": 1200,
+        "samples": 3548,
+        "solves": 10740,
+        "restaging": 2148,
+        "projections": 16
+      },
+      "div_rms": [
+        1.1585900978633401e-07,
+        2.008671141764344e-07,
+        1.9607760606749396e-07
+      ],
+      "checks": {
+        "clock": true,
+        "positive": true,
+        "volume": true,
+        "budget": true,
+        "projection": true,
+        "gcl": true,
+        "commits": true,
+        "mixed": true,
+        "split": true,
+        "path": true,
+        "lloyd": true,
+        "mean": true,
+        "volumes": true,
+        "evolution": true
+      },
+      "path_error": 5.5439510772765834e-17,
+      "correction_max": 0.10000000000000003,
+      "mean_error": 2.422705261251239e-16,
+      "volume_change": 4.47224574474242e-08,
+      "density_change": 2.1209604648131375e-06,
+      "field_change": 4.2059788089160444e-07,
+      "velocity_range": [
+        [
+          0.3521326596367161,
+          0.4205180691801348,
+          0.38784762651644533
+        ],
+        [
+          0.35213227074351733,
+          0.42051761264521587,
+          0.38784740095935
+        ],
+        [
+          0.3521318818479475,
+          0.420517156103119,
+          0.3878471754005649
+        ],
+        [
+          0.35213149295000745,
+          0.42051669955384285,
+          0.3878469498400908
+        ]
+      ],
+      "volume_closure": 0.0
+    },
+    "resume-rest": {
+      "workflow": "f61e2b9d-6c59-4a77-b0fc-dd12514528f3",
+      "trace": "2eb60a3db2cdd754933b6cc848aaf7b57747d5efbee8de908c97d5ed886536e6",
+      "seconds": 24.729239877022337,
+      "ticks": 16,
+      "intervals": 4,
+      "mixed": 4,
+      "bins": [
+        [
+          32,
+          32,
+          0,
+          0
+        ],
+        [
+          32,
+          32,
+          0,
+          0
+        ],
+        [
+          32,
+          32,
+          0,
+          0
+        ],
+        [
+          32,
+          32,
+          0,
+          0
+        ]
+      ],
+      "min_density": 0.9999979804117992,
+      "min_pressure": 0.99999668706437,
+      "max_budget": 8.611743932945489e-16,
+      "max_projection": 8.207828885792269e-12,
+      "max_gcl": 2.1513129505392473e-15,
+      "pending_max": 32,
+      "density_range": 4.1405486655987644e-06,
+      "volume_spread": 0.28060419464249486,
+      "work": {
+        "cells": 384,
+        "faces": 3548,
+        "mixed_faces": 1200,
+        "samples": 3548,
+        "solves": 10740,
+        "restaging": 2148,
+        "projections": 16
+      },
+      "div_rms": [
+        1.1585900978633401e-07,
+        2.008671141764344e-07,
+        1.9607760606749396e-07
+      ],
+      "checks": {
+        "clock": true,
+        "positive": true,
+        "volume": true,
+        "budget": true,
+        "projection": true,
+        "gcl": true,
+        "commits": true,
+        "mixed": true,
+        "split": true,
+        "path": true,
+        "lloyd": true,
+        "mean": true,
+        "volumes": true,
+        "evolution": true
+      },
+      "path_error": 5.5439510772765834e-17,
+      "correction_max": 0.10000000000000003,
+      "mean_error": 2.422705261251239e-16,
+      "volume_change": 4.47224574474242e-08,
+      "density_change": 2.1209604648131375e-06,
+      "field_change": 4.2059788089160444e-07,
+      "velocity_range": [
+        [
+          0.3521326596367161,
+          0.4205180691801348,
+          0.38784762651644533
+        ],
+        [
+          0.35213227074351733,
+          0.42051761264521587,
+          0.38784740095935
+        ],
+        [
+          0.3521318818479475,
+          0.420517156103119,
+          0.3878471754005649
+        ],
+        [
+          0.35213149295000745,
+          0.42051669955384285,
+          0.3878469498400908
+        ]
+      ],
+      "volume_closure": 0.0
+    },
+    "equal-rest": {
+      "workflow": "9f458379-ef02-413d-ae4e-780acd18ff82",
+      "trace": "10cfdad0e9b00c70c40ca20fba0a804e79aa7362d0dc43e1013c2d006c9e9266",
+      "seconds": 21.251486730761826,
+      "ticks": 4,
+      "intervals": 4,
+      "mixed": 0,
+      "bins": [
+        [
+          64,
+          0,
+          0,
+          0
+        ],
+        [
+          64,
+          0,
+          0,
+          0
+        ],
+        [
+          64,
+          0,
+          0,
+          0
+        ],
+        [
+          64,
+          0,
+          0,
+          0
+        ]
+      ],
+      "min_density": 0.9999979804101279,
+      "min_pressure": 0.9999966870614331,
+      "max_budget": 5.741162621963659e-16,
+      "max_projection": 8.207830445519363e-12,
+      "max_gcl": 1.1268783699346734e-15,
+      "pending_max": 0,
+      "density_range": 4.14054866537672e-06,
+      "volume_spread": 0.28060419464249486,
+      "work": {
+        "cells": 256,
+        "faces": 2148,
+        "mixed_faces": 0,
+        "samples": 4296,
+        "solves": 6444,
+        "restaging": 2148,
+        "projections": 8
+      },
+      "div_rms": [
+        1.1585900978209106e-07,
+        2.0086711417347588e-07,
+        1.9607760604960843e-07
+      ],
+      "checks": {
+        "clock": true,
+        "positive": true,
+        "volume": true,
+        "budget": true,
+        "projection": true,
+        "gcl": true,
+        "commits": true,
+        "equal": true,
+        "path": true,
+        "lloyd": true,
+        "mean": true,
+        "volumes": true,
+        "evolution": true
+      },
+      "path_error": 5.5439510772765834e-17,
+      "correction_max": 0.10000000000000003,
+      "mean_error": 2.422705261251239e-16,
+      "volume_change": 4.47224574474242e-08,
+      "density_change": 2.120960464591093e-06,
+      "field_change": 4.2059788089160444e-07,
+      "velocity_range": [
+        [
+          0.3521326596367161,
+          0.4205180691801348,
+          0.38784762651644533
+        ],
+        [
+          0.35213227074351733,
+          0.4205176126452159,
+          0.38784740095935
+        ],
+        [
+          0.3521318818479475,
+          0.42051715610311896,
+          0.3878471754005649
+        ],
+        [
+          0.35213149295000745,
+          0.42051669955384285,
+          0.3878469498400908
+        ]
+      ],
+      "volume_closure": 0.0
+    },
+    "mixed-boost": {
+      "workflow": "da87237d-cc76-4ad3-911f-6584f4b357db",
+      "trace": "04f15cf5898aedff5396b9ba42e6065217e0a3632491cb95c54505e965f11bfa",
+      "seconds": 20.211604491982143,
+      "ticks": 16,
+      "intervals": 4,
+      "mixed": 4,
+      "bins": [
+        [
+          32,
+          32,
+          0,
+          0
+        ],
+        [
+          32,
+          32,
+          0,
+          0
+        ],
+        [
+          32,
+          32,
+          0,
+          0
+        ],
+        [
+          32,
+          32,
+          0,
+          0
+        ]
+      ],
+      "min_density": 0.9999979804117992,
+      "min_pressure": 0.9999966870643706,
+      "max_budget": 4.440892098500626e-16,
+      "max_projection": 8.207853139361048e-12,
+      "max_gcl": 2.1513130360247442e-15,
+      "pending_max": 32,
+      "density_range": 4.1405486655987644e-06,
+      "volume_spread": 0.28060419464249486,
+      "work": {
+        "cells": 384,
+        "faces": 3548,
+        "mixed_faces": 1200,
+        "samples": 3548,
+        "solves": 10740,
+        "restaging": 2148,
+        "projections": 16
+      },
+      "div_rms": [
+        1.1585900978633401e-07,
+        2.008671141764344e-07,
+        1.9607760606749396e-07
+      ],
+      "checks": {
+        "clock": true,
+        "positive": true,
+        "volume": true,
+        "budget": true,
+        "projection": true,
+        "gcl": true,
+        "commits": true,
+        "mixed": true,
+        "split": true,
+        "path": true,
+        "lloyd": true,
+        "mean": true,
+        "volumes": true,
+        "evolution": true
+      },
+      "path_error": 5.5439365188978025e-17,
+      "correction_max": 0.1000000000000001,
+      "mean_error": 2.422705261251239e-16,
+      "volume_change": 4.47224574474242e-08,
+      "density_change": 2.1209604648131375e-06,
+      "field_change": 4.2059788089160444e-07,
+      "velocity_range": [
+        [
+          0.35213265963671625,
+          0.42051806918013473,
+          0.38784762651644533
+        ],
+        [
+          0.3521322707435175,
+          0.420517612645216,
+          0.38784740095935
+        ],
+        [
+          0.3521318818479474,
+          0.4205171561031192,
+          0.3878471754005649
+        ],
+        [
+          0.352131492950007,
+          0.4205166995538431,
+          0.3878469498400908
+        ]
+      ],
+      "volume_closure": 0.0
+    }
+  },
+  "tests": {
+    "mixed-rest": true,
+    "resume-rest": true,
+    "equal-rest": true,
+    "mixed-boost": true,
+    "restart": true,
+    "boost": true,
+    "equal": true
+  },
+  "passed": true,
+  "boost": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    8.881784197001252e-16,
+    5.412337245047638e-16,
+    3.469446951953614e-16,
+    1.5612511283791264e-16,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_clock_difference": 5.551115123125783e-16
+}

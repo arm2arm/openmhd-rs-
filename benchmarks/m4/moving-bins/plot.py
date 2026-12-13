@@ -94,7 +94,7 @@ for i in range(8):
     if i in (0, 3, 4, 7):
         label(x-7, zero-unit*(rho[i]-1)*100+(-9 if rho[i]>1. else 19), f"{(rho[i]-1)*100:+.1f}", 14, ink, 0.5, True)
     label(x, 467, f"{data['x'][i]:.2f}", 14, muted, 0.5)
-label((left+right)/2, 495, "Generator x and y in box widths", 15, muted, 0.5)
+label((left+right)/2, 495, "Generator x in box widths", 15, muted, 0.5)
 line(461, 519, 1015, 519, thin)
 a, b, c, d = data["bins"][0]
 if c or d or any(v != data["bins"][0] for v in data["bins"][:-1]) or data["bins"][-1] != [512, 0, 0, 0]:
