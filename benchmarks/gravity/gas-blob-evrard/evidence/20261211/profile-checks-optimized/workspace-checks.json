@@ -1,0 +1,35 @@
+{
+  "source_revision": "d747a63ccb686ca77603cf8920e6640e918aa57f",
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--all-targets",
+        "--all-features",
+        "--locked"
+      ],
+      "output": "workspace-clippy.log",
+      "returncode": 0,
+      "elapsed_seconds": 215.5687869861722,
+      "sha256": "e4f3ee4a2b4b3f654409ebf15b16136c232b03ccd3dd3df93bfc07dfa865e55f"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked"
+      ],
+      "output": "workspace-tests.log",
+      "returncode": 101,
+      "elapsed_seconds": 554.5402913317084,
+      "sha256": "7fd6eb58798fc08bc1b8f54336bf0972e2178d999622b4789dca2278a8b1e241"
+    }
+  ],
+  "test_profile": {
+    "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+    "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS": "true",
+    "CARGO_PROFILE_TEST_OVERFLOW_CHECKS": "true"
+  }
+}

@@ -1,0 +1,9 @@
+accepted macro 1 time 1.18282917405164584e-2, 81.551 s total
+accepted macro 2 time 2.36529466314501086e-2, 152.313 s total
+accepted macro 3 time 2.50000000000000014e-2, 222.829 s total
+accepted macro 4 time 3.68125073250814561e-2, 292.981 s total
+accepted macro 5 time 4.86067969955731594e-2, 366.391 s total
+accepted macro 6 time 5.00000000000000028e-2, 436.006 s total
+smooth path rejected at 5.00000000000000028e-2: vertex supports require event resolution for 00000000000000010000000000000033
+certifying event path at 5.00000000000000028e-2, dt 1.17658201971620798e-2
+event plan at 5.00000000000000028e-2: 749 witnesses, 2 rounded clouds, 91.988 s

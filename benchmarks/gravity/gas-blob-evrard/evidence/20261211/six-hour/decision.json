@@ -1,0 +1,20 @@
+{
+  "plan_id": "gas-blob-evrard-indexed-six-hour-v1",
+  "pilot_workflow": "gas-blob-evrard-six-hour-20261211-pilot-indexed-six-hour.1",
+  "pilot_workflow_id": "41a1d64f-acb0-4b7e-b37a-3d393e5c09a7",
+  "build_workflow_id": "f9da4491-6afd-4905-891c-5043504a5362",
+  "pilot_scientific_passed": true,
+  "pilot_run_sha256": "f44f30259bdbe876b31ec32bef15e4c8466a370feec25fe4d17c0ea98c40845c",
+  "matched_indexed_prefix_t0p075_sha256": "d8b6b6a54e155d1026c1ce6fd64517272c6f7ecfe4f521266e201f48c2cd1098",
+  "matched_original_prefix_t0p125_sha256": "857ae3a6108e32e92217fdebd22590d95652d65d4196a3bfd453ad0d3e5f8714",
+  "pilot_seconds": 1253.966325560119,
+  "nominal_cold_t3_seconds": 18809.494883401785,
+  "headroom_cold_t3_seconds": 20690.444371741964,
+  "long_executor_limit_seconds": 17880,
+  "over_limit_seconds": 2810.4443717419636,
+  "build_workflow_span_seconds": 379.0,
+  "build_workflow_span_plus_pilot_executor_and_long_projection_seconds": 22323.410697302083,
+  "long_submission_permitted": false,
+  "dry_staging_rejection": "Measured pilot projects 20690.4 s with headroom; 17880 s is available",
+  "long_submitted": false
+}

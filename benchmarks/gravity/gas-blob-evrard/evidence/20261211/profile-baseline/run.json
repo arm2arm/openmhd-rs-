@@ -1,0 +1,30 @@
+{
+  "case": "profile-baseline",
+  "parts": [
+    "program.part000",
+    "program.part001"
+  ],
+  "source_revision": "ed9ba824281be11f068405fc7640e0abe211fe6a",
+  "registration_sha256": "c334fe313c0c11312cf99916e8f91bdd8fdb806124ace1efbcf30c7f91fbb65c",
+  "build_sha256": "af52999db1c97fb479217bab6d0444baef0f53f649c8165aac76fb1987d117cf",
+  "binary_sha256": "722a1c12ba0cc12fb1804da883be6b678437c9ad75f41ecce671c97bfd9a5d70",
+  "gzip_sha256": "1a5ec99cd8f50e1a986fb87bd21b65ec8f2fb6b886bdcba9d87aaf748921e89c",
+  "timeout_seconds": 600,
+  "threads": 16,
+  "resource_profile_sha256": "b1635967394a778427ad7dafbcf294e58594a088091fc732f853a56a6fde87de",
+  "event_profile_sha256": "f1e11b43cce5354516a80215c8d41aea1bd5e3839a09668f70eebb400af4c88f",
+  "command": [
+    "./program",
+    "profile-baseline"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 442.01661273278296,
+  "started_utc": "2026-12-11T21:39:52.728847+00:00",
+  "ended_utc": "2026-12-11T21:47:14.745502+00:00",
+  "platform": "Linux-5.14.0-687.61.1.el9_8.x86_64-x86_64-with-glibc2.35",
+  "runner_sha256": "c49f29dbbadc6e59421bac8f92ca5beec0d0a3c864e13793578fd7dc148d6ac2",
+  "stdout_sha256": "be13101eed8f42735502e922b96d606b46497bb899dcb493e9f48c24ba6f506b",
+  "stderr_sha256": "63fc1831ca6e9488c167f53762c310dee3ca9d8a9f01f4a1680523445d7db384",
+  "cpu.max": "max 100000",
+  "memory.max": "8589934592"
+}
