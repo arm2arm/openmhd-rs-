@@ -6,6 +6,9 @@ use cosmology::{ComovingParticle as Point, EntityId, Multipole, ParticleId, Part
 use std::f64::consts::PI;
 use std::io::{self, Read};
 
+#[path = "sheet_force/volumes.rs"]
+mod volumes;
+
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 const MEAN: f64 = 3. / (8. * PI);
 const FB: f64 = 0.16;
@@ -100,10 +103,14 @@ impl Layer {
     }
 }
 
-fn main() -> Result<()> {
-    // One stdin record: side, epsilon, n gas densities and n unwrapped DM positions.
-    let mut text = String::new();
-    io::stdin().read_to_string(&mut text)?;
+struct Catalogue {
+    n: usize,
+    eps: f64,
+    x: Vec<f64>,
+    mass: Vec<f64>,
+}
+
+fn read_record(text: &str) -> Result<Catalogue> {
     let mut words = text.split_whitespace();
     let n: usize = words.next().ok_or("missing n")?.parse()?;
     let eps: f64 = words.next().ok_or("missing softening")?.parse()?;
@@ -130,6 +137,21 @@ fn main() -> Result<()> {
     if (mass.iter().sum::<f64>() - MEAN).abs() > 1e-12 {
         return Err("mass inventory".into());
     }
+    Ok(Catalogue { n, eps, x, mass })
+}
+
+fn main() -> Result<()> {
+    // One record per line: side, epsilon, n gas densities and n unwrapped DM positions.
+    let mut text = String::new();
+    io::stdin().read_to_string(&mut text)?;
+    let args = std::env::args().skip(1).collect::<Vec<_>>();
+    match args.as_slice() {
+        [flag] if flag == "--volumes" => return volumes::write(&text),
+        [] => (),
+        _ => return Err("expected no arguments or --volumes".into()),
+    }
+    let Catalogue { n, eps, x, mass } = read_record(&text)?;
+    let h = 1. / n as f64;
     let mut points = Vec::with_capacity(2 * n.pow(3));
     for component in 0..2 {
         let shift = if component == 0 { 0.5 } else { 0. };
