@@ -323,14 +323,27 @@ mod tests {
             face: FluxProfile::Drift,
         };
         let drift = case.checkpoint_identity();
-        let auto = schema(&case, false).unwrap();
-        assert_ne!(auto, schema(&case, true).unwrap());
+        use LocalQuadrature3::{Midpoint, SharedStages, SharedStagesWide};
+        let auto = schema(&case, false, Midpoint).unwrap();
+        let methods = [
+            auto,
+            schema(&case, true, Midpoint).unwrap(),
+            schema(&case, false, SharedStages).unwrap(),
+            schema(&case, true, SharedStages).unwrap(),
+            schema(&case, false, SharedStagesWide).unwrap(),
+        ];
+        for (i, label) in methods.iter().enumerate() {
+            assert!(!methods[..i].contains(label));
+        }
+        assert!(schema(&case, true, SharedStagesWide).is_err());
         case.dual = true;
-        assert!(schema(&case, false).is_err());
+        assert!(schema(&case, false, Midpoint).is_err());
+        assert!(schema(&case, false, SharedStages).is_err());
         case.dual = false;
         case.face = FluxProfile::Compact;
-        assert_ne!(auto, schema(&case, false).unwrap());
+        assert_ne!(auto, schema(&case, false, Midpoint).unwrap());
         assert_ne!(case.checkpoint_identity(), drift);
-        assert!(schema(&case, true).is_err());
+        assert!(schema(&case, true, Midpoint).is_err());
+        assert!(schema(&case, false, SharedStages).is_err());
     }
 }
