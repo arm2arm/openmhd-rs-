@@ -1,0 +1,70 @@
+{
+  "source": "e233971d215aa1c574a6bcee31d8cbbb6091c3b7",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--check"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--locked",
+        "-p",
+        "mhd-vector-pot",
+        "--lib",
+        "moving3::local_steps::tests"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "-p",
+        "mhd-vector-pot",
+        "--example",
+        "m2c-c03-initial",
+        "--example",
+        "m2c-alfven"
+      ],
+      "status": 0
+    }
+  ],
+  "programs": {
+    "m2c-c03-initial": {
+      "sha256": "5f9767097b4d9df97f3bd1f344bf611de28327ed6aef640f7407dd0649f3c99b",
+      "packed_sha256": "7a202a6b89b86a8dc25e6dac4b3c550feeee2d7029371d5b3eda573fcfaacb94"
+    },
+    "m2c-alfven": {
+      "sha256": "c39ac662015ba178c964da0d0a7cf9bd94617ba47d0e232fc1629a8f8f929ae6",
+      "packed_sha256": "a034167878e754dc59707be48db8accbac591a1f826b1620dccdf0995c1a8fe3"
+    }
+  },
+  "passed": true,
+  "workflow": "openmhd-m4-issue104-build.1",
+  "parent": "9770fd0026f13a4cb0cd923393d84e96bdf275f3",
+  "source_tree": "8bf906923693c472e792815d24e4c1ef94e403ef",
+  "diagnostic_patch_sha256": "3518b622d8d6cea0a4b93d4bde47c5fa9870fbec35388f7f2a85e693439a3398",
+  "focused_tests_passed": 6
+}

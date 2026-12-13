@@ -1,0 +1,5283 @@
+{
+  "records": {
+    "wave-standing-8-fixed-global": {
+      "case": {
+        "name": "wave-standing-8-fixed-global",
+        "pair": "wave-standing-8-fixed",
+        "variant": "global",
+        "program": "m2c-alfven",
+        "fixture": "standing",
+        "n": 8,
+        "motion": "fixed",
+        "argv": [
+          "compare-local-steps-v1",
+          "standing",
+          "catalog.txt",
+          "{threads}",
+          "global"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "compare-local-steps-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "global"
+          ],
+          "seconds": 0.5120015220018104,
+          "status": 0,
+          "stdout": "dae1d725eeac738169ead2f43b915a31563418d2f0ca0e1c4b0ff6324ae21a9d",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854058,
+          0.41501142568315835,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.004348716494067628
+        },
+        "min_density": 0.9902109608773059,
+        "min_pressure": 0.08936619561029661,
+        "budget": 7.082457226057001e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.531611119543832e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 0,
+        "projections": 0,
+        "synchronized_intervals": 0,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "dc7fcf91dbe995aac6b06c777bcbca16cfae4b29d546a6d8108a2c1bcfc6b36c",
+        "entropy_sha256": null
+      }
+    },
+    "wave-standing-8-fixed-0": {
+      "case": {
+        "name": "wave-standing-8-fixed-0",
+        "pair": "wave-standing-8-fixed",
+        "variant": "0",
+        "program": "m2c-alfven",
+        "fixture": "standing",
+        "n": 8,
+        "motion": "fixed",
+        "argv": [
+          "compare-local-steps-v1",
+          "standing",
+          "catalog.txt",
+          "{threads}",
+          "0"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "compare-local-steps-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "0"
+          ],
+          "seconds": 0.5108147020218894,
+          "status": 0,
+          "stdout": "e190f6910147350cfa5bd6e19aa693544b7f4ed740225a6fab3ef9eb955728bb",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854058,
+          0.41501142568315835,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0043484879510987265
+        },
+        "min_density": 0.990203586964665,
+        "min_pressure": 0.08925566648193685,
+        "budget": 7.465292751789812e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.455196468261073e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 184320,
+        "projections": 125,
+        "synchronized_intervals": 18,
+        "rejected_trials": 0,
+        "mixed_faces": 27520,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "99dfea7cc0f91ac36bb8a7fec9aff33f75037ecbdd1882bb4d474772422d00b2",
+        "entropy_sha256": null
+      }
+    },
+    "wave-standing-8-fixed-1": {
+      "case": {
+        "name": "wave-standing-8-fixed-1",
+        "pair": "wave-standing-8-fixed",
+        "variant": "1",
+        "program": "m2c-alfven",
+        "fixture": "standing",
+        "n": 8,
+        "motion": "fixed",
+        "argv": [
+          "compare-local-steps-v1",
+          "standing",
+          "catalog.txt",
+          "{threads}",
+          "1"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "compare-local-steps-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "1"
+          ],
+          "seconds": 0.4822611340787262,
+          "status": 0,
+          "stdout": "f26082a84ed3d8f4f8aaff2b5c411dfa26532eeffa99344dd73e8334b8ae509f",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854058,
+          0.41501142568315835,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.004348539896906711
+        },
+        "min_density": 0.9902054875795809,
+        "min_pressure": 0.08925566648193685,
+        "budget": 7.656710514656218e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.423166767999365e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 188928,
+        "projections": 126,
+        "synchronized_intervals": 26,
+        "rejected_trials": 0,
+        "mixed_faces": 24960,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "a5cc34aa543e0ee02902938f7d3657c6232481cb4d3fce2c0f39531214a5d6b3",
+        "entropy_sha256": null
+      }
+    },
+    "wave-standing-8-fixed-2": {
+      "case": {
+        "name": "wave-standing-8-fixed-2",
+        "pair": "wave-standing-8-fixed",
+        "variant": "2",
+        "program": "m2c-alfven",
+        "fixture": "standing",
+        "n": 8,
+        "motion": "fixed",
+        "argv": [
+          "compare-local-steps-v1",
+          "standing",
+          "catalog.txt",
+          "{threads}",
+          "2"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "compare-local-steps-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "2"
+          ],
+          "seconds": 0.39389642397873104,
+          "status": 0,
+          "stdout": "6df0ab18086136882507e5093d2587cc70b3f94566f2daeab6188630d607a8c2",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854058,
+          0.41501142568315835,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0043486949248235885
+        },
+        "min_density": 0.9902065043655792,
+        "min_pressure": 0.08925566648193685,
+        "budget": 8.039546040389028e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.493545070356745e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 199680,
+        "projections": 131,
+        "synchronized_intervals": 39,
+        "rejected_trials": 0,
+        "mixed_faces": 11376,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "f4406e66e6a4a5c72996f404e92325ce1b11042c21e431fbcaefe24c3f19f163",
+        "entropy_sha256": null
+      }
+    },
+    "wave-standing-8-rigid-global": {
+      "case": {
+        "name": "wave-standing-8-rigid-global",
+        "pair": "wave-standing-8-rigid",
+        "variant": "global",
+        "program": "m2c-alfven",
+        "fixture": "standing",
+        "n": 8,
+        "motion": "rigid",
+        "argv": [
+          "--rigid-rest-frame",
+          "compare-local-steps-v1",
+          "standing",
+          "catalog.txt",
+          "{threads}",
+          "global"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--rigid-rest-frame",
+            "compare-local-steps-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "global"
+          ],
+          "seconds": 1.2137636067345738,
+          "status": 0,
+          "stdout": "5573a70eeb6b1d416e644e835da95bf25449e0d7e1e302b5e8ea41e4b624ed88",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854017,
+          0.41501142568315835,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.002312002010021992
+        },
+        "min_density": 0.9885329403050257,
+        "min_pressure": 0.0898830658550273,
+        "budget": 7.086303498632087e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.497282252993954e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 0,
+        "projections": 0,
+        "synchronized_intervals": 0,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "0dce68651a19b91b0dc380ec9932cecd0ce6e525c8d40163cc60be635635fcdf",
+        "entropy_sha256": null
+      }
+    },
+    "wave-standing-8-rigid-0": {
+      "case": {
+        "name": "wave-standing-8-rigid-0",
+        "pair": "wave-standing-8-rigid",
+        "variant": "0",
+        "program": "m2c-alfven",
+        "fixture": "standing",
+        "n": 8,
+        "motion": "rigid",
+        "argv": [
+          "--rigid-rest-frame",
+          "compare-local-steps-v1",
+          "standing",
+          "catalog.txt",
+          "{threads}",
+          "0"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--rigid-rest-frame",
+            "compare-local-steps-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "0"
+          ],
+          "seconds": 0.46939792099874467,
+          "status": 0,
+          "stdout": "69d971594f9cf5ac43906622b7c3fda2555906c844171861d0481f002ebb82f6",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854017,
+          0.41501142568315835,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0023119981669775867
+        },
+        "min_density": 0.9885329403050257,
+        "min_pressure": 0.0898830658550273,
+        "budget": 6.692619970930305e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.474323988966588e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 196608,
+        "projections": 128,
+        "synchronized_intervals": 64,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "84c78fcc51e0365f3d98700b4663632dec4124e7ced9ed1706313936ffec34ca",
+        "entropy_sha256": null
+      }
+    },
+    "wave-standing-8-rigid-1": {
+      "case": {
+        "name": "wave-standing-8-rigid-1",
+        "pair": "wave-standing-8-rigid",
+        "variant": "1",
+        "program": "m2c-alfven",
+        "fixture": "standing",
+        "n": 8,
+        "motion": "rigid",
+        "argv": [
+          "--rigid-rest-frame",
+          "compare-local-steps-v1",
+          "standing",
+          "catalog.txt",
+          "{threads}",
+          "1"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--rigid-rest-frame",
+            "compare-local-steps-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "1"
+          ],
+          "seconds": 0.5364027349278331,
+          "status": 0,
+          "stdout": "9693998aa0477cbc574a11a8d2eaae655c804c8ed3ae8878ea302e07b6bb8751",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854017,
+          0.41501142568315835,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0023120010922280504
+        },
+        "min_density": 0.9885329403050257,
+        "min_pressure": 0.0898830658550273,
+        "budget": 6.692619970930305e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.497282252993954e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 196608,
+        "projections": 128,
+        "synchronized_intervals": 64,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "f4e3c1fd30c459570fdbd3eaeeb8f41c238184c17677560cd6e9f6e575917a34",
+        "entropy_sha256": null
+      }
+    },
+    "wave-standing-8-rigid-2": {
+      "case": {
+        "name": "wave-standing-8-rigid-2",
+        "pair": "wave-standing-8-rigid",
+        "variant": "2",
+        "program": "m2c-alfven",
+        "fixture": "standing",
+        "n": 8,
+        "motion": "rigid",
+        "argv": [
+          "--rigid-rest-frame",
+          "compare-local-steps-v1",
+          "standing",
+          "catalog.txt",
+          "{threads}",
+          "2"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--rigid-rest-frame",
+            "compare-local-steps-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "2"
+          ],
+          "seconds": 1.5154610751196742,
+          "status": 0,
+          "stdout": "1023d5d41787758a87857fbf873e203850b19e6cccb65da647672b0dc1fac001",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854017,
+          0.41501142568315835,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.002312002010021992
+        },
+        "min_density": 0.9885329403050257,
+        "min_pressure": 0.0898830658550273,
+        "budget": 6.692619970930305e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.497282252993954e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 196608,
+        "projections": 128,
+        "synchronized_intervals": 64,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "0dce68651a19b91b0dc380ec9932cecd0ce6e525c8d40163cc60be635635fcdf",
+        "entropy_sha256": null
+      }
+    },
+    "wave-standing-16-fixed-global": {
+      "case": {
+        "name": "wave-standing-16-fixed-global",
+        "pair": "wave-standing-16-fixed",
+        "variant": "global",
+        "program": "m2c-alfven",
+        "fixture": "standing",
+        "n": 16,
+        "motion": "fixed",
+        "argv": [
+          "compare-local-steps-v1",
+          "standing",
+          "catalog.txt",
+          "{threads}",
+          "global"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "compare-local-steps-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "global"
+          ],
+          "seconds": 3.2976688370108604,
+          "status": 0,
+          "stdout": "bd4d3f8e1a9672d93dafb3a01cf56a9c00338d1012ff2b7d950258369bd17cb3",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213218,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.005561189930359024
+        },
+        "min_density": 0.9943754148726899,
+        "min_pressure": 0.09916584633199636,
+        "budget": 8.518090447555574e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.3171344261955498e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 0,
+        "projections": 0,
+        "synchronized_intervals": 0,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "ad2ac8f2f0fd997afac5ba81e5202905127a0e1c95d75dcddd62b99d01910bfa",
+        "entropy_sha256": null
+      }
+    },
+    "wave-standing-16-fixed-0": {
+      "case": {
+        "name": "wave-standing-16-fixed-0",
+        "pair": "wave-standing-16-fixed",
+        "variant": "0",
+        "program": "m2c-alfven",
+        "fixture": "standing",
+        "n": 16,
+        "motion": "fixed",
+        "argv": [
+          "compare-local-steps-v1",
+          "standing",
+          "catalog.txt",
+          "{threads}",
+          "0"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "compare-local-steps-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "0"
+          ],
+          "seconds": 20.719719207379967,
+          "status": 0,
+          "stdout": "aa5c6b6603f0d8e7ce6bf28e6203fce4f2b1a05b28a628807a10d9fe2f463142",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213218,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.005561406362446644
+        },
+        "min_density": 0.994378341951271,
+        "min_pressure": 0.0991667531118837,
+        "budget": 6.546487490031476e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.3160438025236255e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 2801664,
+        "projections": 235,
+        "synchronized_intervals": 24,
+        "rejected_trials": 0,
+        "mixed_faces": 390144,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "61b1714b29cbc5c76978526407a4be540870c5d4a2cd170f3bf66eecf89ce177",
+        "entropy_sha256": null
+      }
+    },
+    "wave-standing-16-fixed-1": {
+      "case": {
+        "name": "wave-standing-16-fixed-1",
+        "pair": "wave-standing-16-fixed",
+        "variant": "1",
+        "program": "m2c-alfven",
+        "fixture": "standing",
+        "n": 16,
+        "motion": "fixed",
+        "argv": [
+          "compare-local-steps-v1",
+          "standing",
+          "catalog.txt",
+          "{threads}",
+          "1"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "compare-local-steps-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "1"
+          ],
+          "seconds": 11.675208633299917,
+          "status": 0,
+          "stdout": "8772ddb0759f1ddbece01cbb452d0badfcd3982b5d6c7f01297386516bc0f0be",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213218,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.005561431097778257
+        },
+        "min_density": 0.9943793837600202,
+        "min_pressure": 0.0991667531118837,
+        "budget": 6.546487490031476e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.3160438025236255e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 2838528,
+        "projections": 238,
+        "synchronized_intervals": 19,
+        "rejected_trials": 0,
+        "mixed_faces": 420864,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "8c752b8e32bdc6d588b4a950e9f1e7e6f2c823307b9fe290c65f7a948af0441c",
+        "entropy_sha256": null
+      }
+    },
+    "wave-standing-16-fixed-2": {
+      "case": {
+        "name": "wave-standing-16-fixed-2",
+        "pair": "wave-standing-16-fixed",
+        "variant": "2",
+        "program": "m2c-alfven",
+        "fixture": "standing",
+        "n": 16,
+        "motion": "fixed",
+        "argv": [
+          "compare-local-steps-v1",
+          "standing",
+          "catalog.txt",
+          "{threads}",
+          "2"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "compare-local-steps-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "2"
+          ],
+          "seconds": 4.698670682962984,
+          "status": 0,
+          "stdout": "720017ceb7be6cb0e6e8c36d96d20f87710467d37fd549d1ef314dbab7f01b97",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213218,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.005561395350507006
+        },
+        "min_density": 0.9943797779163823,
+        "min_pressure": 0.0991664996567816,
+        "budget": 6.508203937458192e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.327259396378865e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 2863104,
+        "projections": 237,
+        "synchronized_intervals": 34,
+        "rejected_trials": 0,
+        "mixed_faces": 396288,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "95b50d07c30c8b6c0b247a38d8c156f633c27bc5d863e4db8e337d8c771ecedb",
+        "entropy_sha256": null
+      }
+    },
+    "wave-standing-16-rigid-global": {
+      "case": {
+        "name": "wave-standing-16-rigid-global",
+        "pair": "wave-standing-16-rigid",
+        "variant": "global",
+        "program": "m2c-alfven",
+        "fixture": "standing",
+        "n": 16,
+        "motion": "rigid",
+        "argv": [
+          "--rigid-rest-frame",
+          "compare-local-steps-v1",
+          "standing",
+          "catalog.txt",
+          "{threads}",
+          "global"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--rigid-rest-frame",
+            "compare-local-steps-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "global"
+          ],
+          "seconds": 7.341610638890415,
+          "status": 1,
+          "stdout": "5452ec523ec6db1127aeeb433a9afcf8cbae008a980a1a4dd61b18a7abbba267",
+          "stderr": "92e31386bb2165439157e23c16d665da07d69989964cc0e5ca675b592239e9db"
+        }
+      },
+      "passed": false
+    },
+    "wave-standing-16-rigid-0": {
+      "case": {
+        "name": "wave-standing-16-rigid-0",
+        "pair": "wave-standing-16-rigid",
+        "variant": "0",
+        "program": "m2c-alfven",
+        "fixture": "standing",
+        "n": 16,
+        "motion": "rigid",
+        "argv": [
+          "--rigid-rest-frame",
+          "compare-local-steps-v1",
+          "standing",
+          "catalog.txt",
+          "{threads}",
+          "0"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--rigid-rest-frame",
+            "compare-local-steps-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "0"
+          ],
+          "seconds": 19.498856199905276,
+          "status": 0,
+          "stdout": "9040bbf447158744a6aa301e52293407e79007d9ea5c255111915805e2b580f4",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213233,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.00459623929221945
+        },
+        "min_density": 0.9945716682179286,
+        "min_pressure": 0.09931243667236968,
+        "budget": 3.976203629787982e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.911339318736825e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 3145728,
+        "projections": 256,
+        "synchronized_intervals": 128,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "bc6b2337d29b9b368f9c841a0f531f4ac6bc1702c9b5aeed41ea0aae4476a665",
+        "entropy_sha256": null
+      }
+    },
+    "wave-standing-16-rigid-1": {
+      "case": {
+        "name": "wave-standing-16-rigid-1",
+        "pair": "wave-standing-16-rigid",
+        "variant": "1",
+        "program": "m2c-alfven",
+        "fixture": "standing",
+        "n": 16,
+        "motion": "rigid",
+        "argv": [
+          "--rigid-rest-frame",
+          "compare-local-steps-v1",
+          "standing",
+          "catalog.txt",
+          "{threads}",
+          "1"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--rigid-rest-frame",
+            "compare-local-steps-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "1"
+          ],
+          "seconds": 23.575812961906195,
+          "status": 0,
+          "stdout": "41271f0b18f6b60621cbf343549bfac3d4ececca1b7af86dda6c386bcc9fd785",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213233,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.004596239611323377
+        },
+        "min_density": 0.9945716682179286,
+        "min_pressure": 0.09931243667236968,
+        "budget": 3.976203629787982e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.8811347155628576e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 3145728,
+        "projections": 256,
+        "synchronized_intervals": 128,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "352433e6e3564e268c03a8f73ffba7df804598c401cac221b8f3a48793356e10",
+        "entropy_sha256": null
+      }
+    },
+    "wave-standing-16-rigid-2": {
+      "case": {
+        "name": "wave-standing-16-rigid-2",
+        "pair": "wave-standing-16-rigid",
+        "variant": "2",
+        "program": "m2c-alfven",
+        "fixture": "standing",
+        "n": 16,
+        "motion": "rigid",
+        "argv": [
+          "--rigid-rest-frame",
+          "compare-local-steps-v1",
+          "standing",
+          "catalog.txt",
+          "{threads}",
+          "2"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--rigid-rest-frame",
+            "compare-local-steps-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "2"
+          ],
+          "seconds": 19.868737123906612,
+          "status": 0,
+          "stdout": "e7e8f579eeaa35907611e894c023070d47a78fa44ae56417e97c443e39be30c2",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213233,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.004596239770999444
+        },
+        "min_density": 0.9945716682179286,
+        "min_pressure": 0.09931243667236968,
+        "budget": 3.976203629787982e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.857635852267081e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 3145728,
+        "projections": 256,
+        "synchronized_intervals": 128,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "bb880d74c95d18be0f75af66dc7ab02e59686acbac3a45a9a83694aeecc4e127",
+        "entropy_sha256": null
+      }
+    },
+    "wave-travelling-8-fixed-global": {
+      "case": {
+        "name": "wave-travelling-8-fixed-global",
+        "pair": "wave-travelling-8-fixed",
+        "variant": "global",
+        "program": "m2c-alfven",
+        "fixture": "travelling",
+        "n": 8,
+        "motion": "fixed",
+        "argv": [
+          "compare-local-steps-v1",
+          "travelling",
+          "catalog.txt",
+          "{threads}",
+          "global"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "compare-local-steps-v1",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "global"
+          ],
+          "seconds": 1.0631707105785608,
+          "status": 0,
+          "stdout": "dccb4c3f84ab6620c354ab4133d0d21fdc779cb19d2735eb98d2f0e431900b83",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854063,
+          0.4150114256831585,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0016914275561715152
+        },
+        "min_density": 0.9881302088614576,
+        "min_pressure": 0.0898388034908851,
+        "budget": 8.57899609937616e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.559521490888797e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 0,
+        "projections": 0,
+        "synchronized_intervals": 0,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "52b4930834b20327041b724c6e3f79e3517f7fa3bed6d41f3149273015124006",
+        "entropy_sha256": null
+      }
+    },
+    "wave-travelling-8-fixed-0": {
+      "case": {
+        "name": "wave-travelling-8-fixed-0",
+        "pair": "wave-travelling-8-fixed",
+        "variant": "0",
+        "program": "m2c-alfven",
+        "fixture": "travelling",
+        "n": 8,
+        "motion": "fixed",
+        "argv": [
+          "compare-local-steps-v1",
+          "travelling",
+          "catalog.txt",
+          "{threads}",
+          "0"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "compare-local-steps-v1",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "0"
+          ],
+          "seconds": 1.2255496736615896,
+          "status": 0,
+          "stdout": "ae41cdffc5d73f6ff86e6a94538292f9c94eb9686e650cd3e5c335c68f26872a",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854063,
+          0.4150114256831585,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0016891008620763329
+        },
+        "min_density": 0.988113451542168,
+        "min_pressure": 0.09051355280308264,
+        "budget": 7.737918050417713e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.485093241635241e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 98304,
+        "projections": 64,
+        "synchronized_intervals": 32,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "81e64b0c697e12265ce2d7b152a019a0efe6842e568f1603f9fd5e91ce04da35",
+        "entropy_sha256": null
+      }
+    },
+    "wave-travelling-8-fixed-1": {
+      "case": {
+        "name": "wave-travelling-8-fixed-1",
+        "pair": "wave-travelling-8-fixed",
+        "variant": "1",
+        "program": "m2c-alfven",
+        "fixture": "travelling",
+        "n": 8,
+        "motion": "fixed",
+        "argv": [
+          "compare-local-steps-v1",
+          "travelling",
+          "catalog.txt",
+          "{threads}",
+          "1"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "compare-local-steps-v1",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "1"
+          ],
+          "seconds": 0.9297710601240396,
+          "status": 0,
+          "stdout": "92daa7b149337f5bfbf52266686d5ea40af674357f4286c4700160df24c0af29",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854063,
+          0.4150114256831585,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0016891296088648944
+        },
+        "min_density": 0.988113451542168,
+        "min_pressure": 0.09051355280308264,
+        "budget": 7.737918050417713e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.485093241635241e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 98304,
+        "projections": 64,
+        "synchronized_intervals": 32,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "4e3372ebce3f9ce14d69971782fd6ca2674d06181a0f0e1828b808b3d601b6b1",
+        "entropy_sha256": null
+      }
+    },
+    "wave-travelling-8-fixed-2": {
+      "case": {
+        "name": "wave-travelling-8-fixed-2",
+        "pair": "wave-travelling-8-fixed",
+        "variant": "2",
+        "program": "m2c-alfven",
+        "fixture": "travelling",
+        "n": 8,
+        "motion": "fixed",
+        "argv": [
+          "compare-local-steps-v1",
+          "travelling",
+          "catalog.txt",
+          "{threads}",
+          "2"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "compare-local-steps-v1",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "2"
+          ],
+          "seconds": 0.4372627540724352,
+          "status": 0,
+          "stdout": "af321fcea6a78696940d3f3843cc835415069899a3dba57a9de85b0479a96a6d",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854063,
+          0.4150114256831585,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0016907044237268092
+        },
+        "min_density": 0.9881184865269024,
+        "min_pressure": 0.08949567457196958,
+        "budget": 8.91542731895954e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.525411813037357e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 196608,
+        "projections": 128,
+        "synchronized_intervals": 32,
+        "rejected_trials": 0,
+        "mixed_faces": 8192,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "75fe4b00d5d054b0b6ed87294ade11e53674b50c10e97add36bbbf4064710e51",
+        "entropy_sha256": null
+      }
+    },
+    "wave-travelling-8-rigid-global": {
+      "case": {
+        "name": "wave-travelling-8-rigid-global",
+        "pair": "wave-travelling-8-rigid",
+        "variant": "global",
+        "program": "m2c-alfven",
+        "fixture": "travelling",
+        "n": 8,
+        "motion": "rigid",
+        "argv": [
+          "--rigid-rest-frame",
+          "compare-local-steps-v1",
+          "travelling",
+          "catalog.txt",
+          "{threads}",
+          "global"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--rigid-rest-frame",
+            "compare-local-steps-v1",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "global"
+          ],
+          "seconds": 1.0111174467019737,
+          "status": 0,
+          "stdout": "2a70781bd4ea7623d9b3fdf7114ce99688e85aea1cd1a42c5e1aa7601318044b",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854071,
+          0.4150114256831587,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0010897722486184471
+        },
+        "min_density": 0.9837315090074876,
+        "min_pressure": 0.09050099721468523,
+        "budget": 3.650048300137499e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.817781351814574e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 0,
+        "projections": 0,
+        "synchronized_intervals": 0,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "4a3494fade75d35dba98b395fb863d3e67b1b9499d876cf21b7cb8413ca53ce1",
+        "entropy_sha256": null
+      }
+    },
+    "wave-travelling-8-rigid-0": {
+      "case": {
+        "name": "wave-travelling-8-rigid-0",
+        "pair": "wave-travelling-8-rigid",
+        "variant": "0",
+        "program": "m2c-alfven",
+        "fixture": "travelling",
+        "n": 8,
+        "motion": "rigid",
+        "argv": [
+          "--rigid-rest-frame",
+          "compare-local-steps-v1",
+          "travelling",
+          "catalog.txt",
+          "{threads}",
+          "0"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--rigid-rest-frame",
+            "compare-local-steps-v1",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "0"
+          ],
+          "seconds": 1.1406884831376374,
+          "status": 0,
+          "stdout": "e55759a167e64e3330201fbdbbb86d98a29b4540665c11c2bc21975df89254b9",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854071,
+          0.4150114256831587,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0010897551490978226
+        },
+        "min_density": 0.9837315090074876,
+        "min_pressure": 0.09050099721468523,
+        "budget": 3.3306690738754696e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.817781351814574e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 196608,
+        "projections": 128,
+        "synchronized_intervals": 64,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "c8c92c2b87a5f54343d35cf6d8ffb4a0b8bcec2f8dc92cdd91368a90970fb3cd",
+        "entropy_sha256": null
+      }
+    },
+    "wave-travelling-8-rigid-1": {
+      "case": {
+        "name": "wave-travelling-8-rigid-1",
+        "pair": "wave-travelling-8-rigid",
+        "variant": "1",
+        "program": "m2c-alfven",
+        "fixture": "travelling",
+        "n": 8,
+        "motion": "rigid",
+        "argv": [
+          "--rigid-rest-frame",
+          "compare-local-steps-v1",
+          "travelling",
+          "catalog.txt",
+          "{threads}",
+          "1"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--rigid-rest-frame",
+            "compare-local-steps-v1",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "1"
+          ],
+          "seconds": 1.1827914901077747,
+          "status": 0,
+          "stdout": "e9fe31397c48719d0d7b281f263995ed94224dfa203544159ef9456c80bd32cc",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854071,
+          0.4150114256831587,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0010897668856902733
+        },
+        "min_density": 0.9837315090074876,
+        "min_pressure": 0.09050099721468523,
+        "budget": 3.3306690738754696e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.817781351814574e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 196608,
+        "projections": 128,
+        "synchronized_intervals": 64,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "414c18ffdab120a8f8734441d293719162939d47ff6ba3cb1c17b737c6b07112",
+        "entropy_sha256": null
+      }
+    },
+    "wave-travelling-8-rigid-2": {
+      "case": {
+        "name": "wave-travelling-8-rigid-2",
+        "pair": "wave-travelling-8-rigid",
+        "variant": "2",
+        "program": "m2c-alfven",
+        "fixture": "travelling",
+        "n": 8,
+        "motion": "rigid",
+        "argv": [
+          "--rigid-rest-frame",
+          "compare-local-steps-v1",
+          "travelling",
+          "catalog.txt",
+          "{threads}",
+          "2"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--rigid-rest-frame",
+            "compare-local-steps-v1",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "2"
+          ],
+          "seconds": 0.964529266115278,
+          "status": 0,
+          "stdout": "b237c718ad774b087d9ee4de029b25f5cf979a813d3969d30f7b74ee46ca1d9f",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10360435696854071,
+          0.4150114256831587,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0010897722486184471
+        },
+        "min_density": 0.9837315090074876,
+        "min_pressure": 0.09050099721468523,
+        "budget": 3.3306690738754696e-15,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 9.817781351814574e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 196608,
+        "projections": 128,
+        "synchronized_intervals": 64,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "4a3494fade75d35dba98b395fb863d3e67b1b9499d876cf21b7cb8413ca53ce1",
+        "entropy_sha256": null
+      }
+    },
+    "wave-travelling-16-fixed-global": {
+      "case": {
+        "name": "wave-travelling-16-fixed-global",
+        "pair": "wave-travelling-16-fixed",
+        "variant": "global",
+        "program": "m2c-alfven",
+        "fixture": "travelling",
+        "n": 16,
+        "motion": "fixed",
+        "argv": [
+          "compare-local-steps-v1",
+          "travelling",
+          "catalog.txt",
+          "{threads}",
+          "global"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "compare-local-steps-v1",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "global"
+          ],
+          "seconds": 9.798925430048257,
+          "status": 0,
+          "stdout": "0f9aa216cf3eb6f6e47d91b7233626534ec654cbbdc55a7bb27af5e31dcedd5c",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213218,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.003896209848045044
+        },
+        "min_density": 0.9940991314148209,
+        "min_pressure": 0.09899383083574195,
+        "budget": 1.984944195541971e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.0752299278641795e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 0,
+        "projections": 0,
+        "synchronized_intervals": 0,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "9a9ba17d3ed11258a2015c290e79fe4fbdf18b750ed51d0df909e91d37b69c9d",
+        "entropy_sha256": null
+      }
+    },
+    "wave-travelling-16-fixed-0": {
+      "case": {
+        "name": "wave-travelling-16-fixed-0",
+        "pair": "wave-travelling-16-fixed",
+        "variant": "0",
+        "program": "m2c-alfven",
+        "fixture": "travelling",
+        "n": 16,
+        "motion": "fixed",
+        "argv": [
+          "compare-local-steps-v1",
+          "travelling",
+          "catalog.txt",
+          "{threads}",
+          "0"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "compare-local-steps-v1",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "0"
+          ],
+          "seconds": 9.094654577318579,
+          "status": 0,
+          "stdout": "130fe8a5819475daa4b662193072404ebf02adfb18ed143af83cbb663e590896",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213218,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0038962134862757618
+        },
+        "min_density": 0.9940991314148209,
+        "min_pressure": 0.09899531571638728,
+        "budget": 1.984944195541971e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.0755931645155919e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 1572864,
+        "projections": 128,
+        "synchronized_intervals": 64,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "2b9f633e7953bb79c9a99e89e073dad85afca5804bcb189e5987662ea5bc27e6",
+        "entropy_sha256": null
+      }
+    },
+    "wave-travelling-16-fixed-1": {
+      "case": {
+        "name": "wave-travelling-16-fixed-1",
+        "pair": "wave-travelling-16-fixed",
+        "variant": "1",
+        "program": "m2c-alfven",
+        "fixture": "travelling",
+        "n": 16,
+        "motion": "fixed",
+        "argv": [
+          "compare-local-steps-v1",
+          "travelling",
+          "catalog.txt",
+          "{threads}",
+          "1"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "compare-local-steps-v1",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "1"
+          ],
+          "seconds": 3.040992705966346,
+          "status": 0,
+          "stdout": "d2924e09d5fec7b98da99e21fafb0d1d750a6149ef9d6fb561b9f0c067622a44",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213218,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.003896211184246269
+        },
+        "min_density": 0.9940991314148209,
+        "min_pressure": 0.09899383083574195,
+        "budget": 1.984944195541971e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.0857270632715e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 1572864,
+        "projections": 128,
+        "synchronized_intervals": 64,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "ae8e416dd84cb09cca1935f691e8492497568bc808174ac3d07606d05227bf88",
+        "entropy_sha256": null
+      }
+    },
+    "wave-travelling-16-fixed-2": {
+      "case": {
+        "name": "wave-travelling-16-fixed-2",
+        "pair": "wave-travelling-16-fixed",
+        "variant": "2",
+        "program": "m2c-alfven",
+        "fixture": "travelling",
+        "n": 16,
+        "motion": "fixed",
+        "argv": [
+          "compare-local-steps-v1",
+          "travelling",
+          "catalog.txt",
+          "{threads}",
+          "2"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "compare-local-steps-v1",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "2"
+          ],
+          "seconds": 9.832706766668707,
+          "status": 0,
+          "stdout": "3cf6603e2ad485853ec16d8b3f0bf98a6f7315ccbabd3a248fd926ac4f8d4d0b",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213218,
+          0.41049526881056425,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.003896209848045044
+        },
+        "min_density": 0.9940991314148209,
+        "min_pressure": 0.09899383083574195,
+        "budget": 1.984944195541971e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 1.0752299278641795e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 1572864,
+        "projections": 128,
+        "synchronized_intervals": 64,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "9a9ba17d3ed11258a2015c290e79fe4fbdf18b750ed51d0df909e91d37b69c9d",
+        "entropy_sha256": null
+      }
+    },
+    "wave-travelling-16-rigid-global": {
+      "case": {
+        "name": "wave-travelling-16-rigid-global",
+        "pair": "wave-travelling-16-rigid",
+        "variant": "global",
+        "program": "m2c-alfven",
+        "fixture": "travelling",
+        "n": 16,
+        "motion": "rigid",
+        "argv": [
+          "--rigid-rest-frame",
+          "compare-local-steps-v1",
+          "travelling",
+          "catalog.txt",
+          "{threads}",
+          "global"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--rigid-rest-frame",
+            "compare-local-steps-v1",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "global"
+          ],
+          "seconds": 2.5575026078149676,
+          "status": 1,
+          "stdout": "691b5f5ec35e94945fe91aef946639d4fa7d191dde206aab846423e72f75ee07",
+          "stderr": "92e31386bb2165439157e23c16d665da07d69989964cc0e5ca675b592239e9db"
+        }
+      },
+      "passed": false
+    },
+    "wave-travelling-16-rigid-0": {
+      "case": {
+        "name": "wave-travelling-16-rigid-0",
+        "pair": "wave-travelling-16-rigid",
+        "variant": "0",
+        "program": "m2c-alfven",
+        "fixture": "travelling",
+        "n": 16,
+        "motion": "rigid",
+        "argv": [
+          "--rigid-rest-frame",
+          "compare-local-steps-v1",
+          "travelling",
+          "catalog.txt",
+          "{threads}",
+          "0"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--rigid-rest-frame",
+            "compare-local-steps-v1",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "0"
+          ],
+          "seconds": 16.889078764244914,
+          "status": 0,
+          "stdout": "b3bf86e1d1d9073952bf871fb4e08158f0001aee7551d89d74819de03419c04a",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213289,
+          0.4104952688105643,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.003571112073687814
+        },
+        "min_density": 0.9932668321161197,
+        "min_pressure": 0.09644435517376741,
+        "budget": 4.1522341120980855e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 2.130294184924595e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 3317760,
+        "projections": 271,
+        "synchronized_intervals": 122,
+        "rejected_trials": 0,
+        "mixed_faces": 51200,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "0f0d1223bb146086b1e1aba631d988a25e81a25ba4a70f71f9223104b909aa92",
+        "entropy_sha256": null
+      }
+    },
+    "wave-travelling-16-rigid-1": {
+      "case": {
+        "name": "wave-travelling-16-rigid-1",
+        "pair": "wave-travelling-16-rigid",
+        "variant": "1",
+        "program": "m2c-alfven",
+        "fixture": "travelling",
+        "n": 16,
+        "motion": "rigid",
+        "argv": [
+          "--rigid-rest-frame",
+          "compare-local-steps-v1",
+          "travelling",
+          "catalog.txt",
+          "{threads}",
+          "1"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--rigid-rest-frame",
+            "compare-local-steps-v1",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "1"
+          ],
+          "seconds": 5.6842873060377315,
+          "status": 0,
+          "stdout": "39ba52a5fc45dcbedc9b11c1c39264f45cf2b86d47105cfe74fd9703f4d25225",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213289,
+          0.4104952688105643,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.003571702819928752
+        },
+        "min_density": 0.9932668321161197,
+        "min_pressure": 0.09644435517376741,
+        "budget": 4.1522341120980855e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 2.1402192991799606e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 3145728,
+        "projections": 256,
+        "synchronized_intervals": 128,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "df234b1ac3b096c6586c64166caa93b79595c1d7d1f6b387393f0d07d42a141c",
+        "entropy_sha256": null
+      }
+    },
+    "wave-travelling-16-rigid-2": {
+      "case": {
+        "name": "wave-travelling-16-rigid-2",
+        "pair": "wave-travelling-16-rigid",
+        "variant": "2",
+        "program": "m2c-alfven",
+        "fixture": "travelling",
+        "n": 16,
+        "motion": "rigid",
+        "argv": [
+          "--rigid-rest-frame",
+          "compare-local-steps-v1",
+          "travelling",
+          "catalog.txt",
+          "{threads}",
+          "2"
+        ],
+        "end": 0.125,
+        "tolerance": 0.005,
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "24ff1193d1176860611519f0753bc5cd6f319fa901180c517f76b6867cf54ae7",
+          "packed_sha256": "80cdfe52c9872b82f9ac2391b9374d4d3619921e1fce41a7cc1aa8215bed1a5a"
+        },
+        "threads": 4,
+        "catalog_sha256": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c",
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--rigid-rest-frame",
+            "compare-local-steps-v1",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "2"
+          ],
+          "seconds": 13.833399944007397,
+          "status": 0,
+          "stdout": "12b9a7cc1776c7dce692e6f2ba9044314b2c14f7262cb546d4e3c534d9156de8",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          0.10110826057213289,
+          0.4104952688105643,
+          1.004987562112089
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ],
+          "normalized_mean_error": null,
+          "dimensionless_divergence_rms": 0.0035717125717113414
+        },
+        "min_density": 0.9932668321161197,
+        "min_pressure": 0.09644435517376741,
+        "budget": 4.1522341120980855e-14,
+        "raw_budget": 0.0,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 2.1509137498583066e-15,
+        "sampled_faces": 0,
+        "riemann_solves": 3145728,
+        "projections": 256,
+        "synchronized_intervals": 128,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "104266ea3c1415e0787f17c1c9aff40c0074361fcc60d19e298a87def1aaf486",
+        "entropy_sha256": null
+      }
+    },
+    "single-vortex-8-fixed-global": {
+      "case": {
+        "name": "single-vortex-8-fixed-global",
+        "pair": "single-vortex-8-fixed",
+        "variant": "global",
+        "program": "m2c-c03-initial",
+        "fixture": "periodic-orszag-tang-v1",
+        "n": 8,
+        "motion": "fixed",
+        "end": 0.015625,
+        "tolerance": 0.0,
+        "argv": [
+          "--projected-initial-v1",
+          "--dual-energy-v1",
+          "evolve",
+          "periodic-orszag-tang-v1",
+          "8",
+          "{threads}",
+          "fixed",
+          "0.015625",
+          "128"
+        ],
+        "initial": [
+          "--projected-initial-v1",
+          "initial",
+          "periodic-orszag-tang-v1",
+          "8",
+          "{threads}",
+          "fixed"
+        ],
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "641e941312991994861b03dee41dcab253f5407065fb311c8ba5ccd6e0a483ca",
+          "packed_sha256": "95c2dd2725fa858d5b3759a6adb9b5d7cc68d9525b80660cb6651a8d7299146c"
+        },
+        "threads": 4,
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--projected-initial-v1",
+            "--dual-energy-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "4",
+            "fixed",
+            "0.015625",
+            "128"
+          ],
+          "seconds": 2.0185605380684137,
+          "status": 0,
+          "stdout": "1e67de34c427539e429179ab67feeb378e700d3f8a30c2286c8aaea61540f84a",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "initial": {
+          "argv": [
+            "--projected-initial-v1",
+            "initial",
+            "periodic-orszag-tang-v1",
+            "8",
+            "4",
+            "fixed"
+          ],
+          "seconds": 0.1630221400409937,
+          "status": 0,
+          "stdout": "e23bbc5b06ccfcfdb89e55ed78df8fa0aab44bf0a34b8f4fd89cd3b4d56867c4",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          0.2210485320720769,
+          0.1365585961481283,
+          1.0146744388137885,
+          0.28209479177387814
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            -1.2874900798265365e-18,
+            -8.673617379884035e-19,
+            -1.1315830779725419e-21
+          ],
+          "normalized_mean_error": 5.503117697011652e-18,
+          "dimensionless_divergence_rms": 0.00981248856343449
+        },
+        "min_density": 0.21539049465814628,
+        "min_pressure": 0.12558125915979315,
+        "budget": 2.7623918504228507e-15,
+        "raw_budget": 2.7623918504228507e-15,
+        "entropy_budget": 0.0,
+        "injection": 0.0,
+        "projection_residual": 1.1083552939315125e-14,
+        "sampled_faces": 393216,
+        "riemann_solves": 393216,
+        "projections": 256,
+        "synchronized_intervals": 128,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "b9581b9cfd440212045a0076bb837542210c5967e5b5748fe79c87c59ac41e55",
+        "entropy_sha256": "3567c79a4d74b688f20ce3d554d9c8acad51eb9deb5d3cdfe0e3d4bece8cf6bf"
+      }
+    },
+    "single-vortex-8-fixed-local": {
+      "case": {
+        "name": "single-vortex-8-fixed-local",
+        "pair": "single-vortex-8-fixed",
+        "variant": "local",
+        "program": "m2c-c03-initial",
+        "fixture": "periodic-orszag-tang-v1",
+        "n": 8,
+        "motion": "fixed",
+        "end": 0.015625,
+        "tolerance": 0.0,
+        "argv": [
+          "--projected-initial-v1",
+          "--dual-energy-v1",
+          "--mhd-local-steps-v1",
+          "evolve",
+          "periodic-orszag-tang-v1",
+          "8",
+          "{threads}",
+          "fixed",
+          "0.015625",
+          "128"
+        ],
+        "initial": [
+          "--projected-initial-v1",
+          "initial",
+          "periodic-orszag-tang-v1",
+          "8",
+          "{threads}",
+          "fixed"
+        ],
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "641e941312991994861b03dee41dcab253f5407065fb311c8ba5ccd6e0a483ca",
+          "packed_sha256": "95c2dd2725fa858d5b3759a6adb9b5d7cc68d9525b80660cb6651a8d7299146c"
+        },
+        "threads": 4,
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--projected-initial-v1",
+            "--dual-energy-v1",
+            "--mhd-local-steps-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "4",
+            "fixed",
+            "0.015625",
+            "128"
+          ],
+          "seconds": 2.4540658690966666,
+          "status": 0,
+          "stdout": "ec61755b83c8395b2f780790580a9c9e51d559f5a4da727e1cfa1107decf48a2",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "initial": {
+          "argv": [
+            "--projected-initial-v1",
+            "initial",
+            "periodic-orszag-tang-v1",
+            "8",
+            "4",
+            "fixed"
+          ],
+          "seconds": 0.1962726372294128,
+          "status": 0,
+          "stdout": "e23bbc5b06ccfcfdb89e55ed78df8fa0aab44bf0a34b8f4fd89cd3b4d56867c4",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          0.2210485320720769,
+          0.1365585961481283,
+          1.0146744388137885,
+          0.28209479177387814
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            -1.2874900798265365e-18,
+            -8.673617379884035e-19,
+            -1.1315830779725419e-21
+          ],
+          "normalized_mean_error": 5.503117697011652e-18,
+          "dimensionless_divergence_rms": 0.00981248856343449
+        },
+        "min_density": 0.21539049465814628,
+        "min_pressure": 0.12558125915979315,
+        "budget": 7.157106157913748e-15,
+        "raw_budget": 7.157106157913748e-15,
+        "entropy_budget": 0.0,
+        "injection": 0.0,
+        "projection_residual": 1.1083552939315125e-14,
+        "sampled_faces": 393216,
+        "riemann_solves": 393216,
+        "projections": 256,
+        "synchronized_intervals": 128,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          65536,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "b9581b9cfd440212045a0076bb837542210c5967e5b5748fe79c87c59ac41e55",
+        "entropy_sha256": "3567c79a4d74b688f20ce3d554d9c8acad51eb9deb5d3cdfe0e3d4bece8cf6bf"
+      }
+    },
+    "single-vortex-8-rigid-rest-global": {
+      "case": {
+        "name": "single-vortex-8-rigid-rest-global",
+        "pair": "single-vortex-8-rigid-rest",
+        "variant": "global",
+        "program": "m2c-c03-initial",
+        "fixture": "periodic-orszag-tang-v1",
+        "n": 8,
+        "motion": "rigid-rest",
+        "end": 0.015625,
+        "tolerance": 0.0,
+        "argv": [
+          "--projected-initial-v1",
+          "--dual-energy-v1",
+          "evolve",
+          "periodic-orszag-tang-v1",
+          "8",
+          "{threads}",
+          "rigid-rest",
+          "0.015625",
+          "128"
+        ],
+        "initial": [
+          "--projected-initial-v1",
+          "initial",
+          "periodic-orszag-tang-v1",
+          "8",
+          "{threads}",
+          "rigid-rest"
+        ],
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "641e941312991994861b03dee41dcab253f5407065fb311c8ba5ccd6e0a483ca",
+          "packed_sha256": "95c2dd2725fa858d5b3759a6adb9b5d7cc68d9525b80660cb6651a8d7299146c"
+        },
+        "threads": 4,
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--projected-initial-v1",
+            "--dual-energy-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "4",
+            "rigid-rest",
+            "0.015625",
+            "128"
+          ],
+          "seconds": 2.1061377907171845,
+          "status": 0,
+          "stdout": "916400c4c1a06262e7ef64f9bb156a2a498fb8f082ba2c6770bf2a9f76e5dd71",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "initial": {
+          "argv": [
+            "--projected-initial-v1",
+            "initial",
+            "periodic-orszag-tang-v1",
+            "8",
+            "4",
+            "rigid-rest"
+          ],
+          "seconds": 0.15241626696661115,
+          "status": 0,
+          "stdout": "fd3548a41e07024e2bd464b22c55d9df9799223b5536e3a450a03ef9c79c5d8d",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          0.2210485320720769,
+          0.1365585961481283,
+          1.0146744388137885,
+          0.28209479177387814
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            -1.0842021724855044e-18,
+            -2.710505431213761e-19,
+            -2.5013941723603557e-21
+          ],
+          "normalized_mean_error": 3.9616924917486344e-18,
+          "dimensionless_divergence_rms": 0.010007409788901862
+        },
+        "min_density": 0.21509175870981484,
+        "min_pressure": 0.1252256793441369,
+        "budget": 2.0176808336880757e-15,
+        "raw_budget": 2.0176808336880757e-15,
+        "entropy_budget": 0.0,
+        "injection": 0.0,
+        "projection_residual": 1.054532290195292e-14,
+        "sampled_faces": 393216,
+        "riemann_solves": 393216,
+        "projections": 256,
+        "synchronized_intervals": 128,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "a92f2b7c6b3b7c0afea2a817e8ea79ec4c1593c198871feb34a0f3bf307bb8c5",
+        "entropy_sha256": "1c314fb6c4a092a197b20ae48f03c1de0d75bb1b251cf4a07566d6d9a0bcff65"
+      }
+    },
+    "single-vortex-8-rigid-rest-local": {
+      "case": {
+        "name": "single-vortex-8-rigid-rest-local",
+        "pair": "single-vortex-8-rigid-rest",
+        "variant": "local",
+        "program": "m2c-c03-initial",
+        "fixture": "periodic-orszag-tang-v1",
+        "n": 8,
+        "motion": "rigid-rest",
+        "end": 0.015625,
+        "tolerance": 0.0,
+        "argv": [
+          "--projected-initial-v1",
+          "--dual-energy-v1",
+          "--mhd-local-steps-v1",
+          "evolve",
+          "periodic-orszag-tang-v1",
+          "8",
+          "{threads}",
+          "rigid-rest",
+          "0.015625",
+          "128"
+        ],
+        "initial": [
+          "--projected-initial-v1",
+          "initial",
+          "periodic-orszag-tang-v1",
+          "8",
+          "{threads}",
+          "rigid-rest"
+        ],
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "641e941312991994861b03dee41dcab253f5407065fb311c8ba5ccd6e0a483ca",
+          "packed_sha256": "95c2dd2725fa858d5b3759a6adb9b5d7cc68d9525b80660cb6651a8d7299146c"
+        },
+        "threads": 4,
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--projected-initial-v1",
+            "--dual-energy-v1",
+            "--mhd-local-steps-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "4",
+            "rigid-rest",
+            "0.015625",
+            "128"
+          ],
+          "seconds": 4.277952056843787,
+          "status": 0,
+          "stdout": "4753438601d11ed948ad4e39e7446df8d1b14354ba375ca198a706244758ea5a",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "initial": {
+          "argv": [
+            "--projected-initial-v1",
+            "initial",
+            "periodic-orszag-tang-v1",
+            "8",
+            "4",
+            "rigid-rest"
+          ],
+          "seconds": 0.252945545129478,
+          "status": 0,
+          "stdout": "fd3548a41e07024e2bd464b22c55d9df9799223b5536e3a450a03ef9c79c5d8d",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          0.2210485320720769,
+          0.1365585961481283,
+          1.0146744388137885,
+          0.28209479177387814
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            -1.0842021724855044e-18,
+            -2.710505431213761e-19,
+            -2.5013941723603557e-21
+          ],
+          "normalized_mean_error": 3.9616924917486344e-18,
+          "dimensionless_divergence_rms": 0.010007409788901862
+        },
+        "min_density": 0.21509175870981484,
+        "min_pressure": 0.1252256793441369,
+        "budget": 6.6548530942005036e-15,
+        "raw_budget": 6.6548530942005036e-15,
+        "entropy_budget": 0.0,
+        "injection": 0.0,
+        "projection_residual": 1.054532290195292e-14,
+        "sampled_faces": 393216,
+        "riemann_solves": 393216,
+        "projections": 256,
+        "synchronized_intervals": 128,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          65536,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "a92f2b7c6b3b7c0afea2a817e8ea79ec4c1593c198871feb34a0f3bf307bb8c5",
+        "entropy_sha256": "1c314fb6c4a092a197b20ae48f03c1de0d75bb1b251cf4a07566d6d9a0bcff65"
+      }
+    },
+    "mixed-blast-16-fixed-global": {
+      "case": {
+        "name": "mixed-blast-16-fixed-global",
+        "pair": "mixed-blast-16-fixed",
+        "variant": "global",
+        "program": "m2c-c03-initial",
+        "fixture": "periodic-blast-v1",
+        "n": 16,
+        "motion": "fixed",
+        "end": 0.00390625,
+        "tolerance": 0.02,
+        "argv": [
+          "--projected-initial-v1",
+          "evolve",
+          "periodic-blast-v1",
+          "16",
+          "{threads}",
+          "fixed",
+          "0.00390625",
+          "256"
+        ],
+        "initial": [
+          "--projected-initial-v1",
+          "initial",
+          "periodic-blast-v1",
+          "16",
+          "{threads}",
+          "fixed"
+        ],
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "641e941312991994861b03dee41dcab253f5407065fb311c8ba5ccd6e0a483ca",
+          "packed_sha256": "95c2dd2725fa858d5b3759a6adb9b5d7cc68d9525b80660cb6651a8d7299146c"
+        },
+        "threads": 4,
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-blast-v1",
+            "16",
+            "4",
+            "fixed",
+            "0.00390625",
+            "256"
+          ],
+          "seconds": 36.30446682404727,
+          "status": 0,
+          "stdout": "ba53a228f98d85ffc817933f77813f3b8900b640f06b2ab98941a144d24a99c2",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "initial": {
+          "argv": [
+            "--projected-initial-v1",
+            "initial",
+            "periodic-blast-v1",
+            "16",
+            "4",
+            "fixed"
+          ],
+          "seconds": 1.2138204327784479,
+          "status": 0,
+          "stdout": "6b53f9b72e273811ae76d957f761a7235ae3a2258acf658ed7e136bdccb7ca9d",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true,
+          "global_half_cfl": true
+        },
+        "scales": [
+          1.0,
+          1.7734375,
+          1.3817674959125419,
+          10.0
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            7.071067811865475,
+            7.678883062452267e-20,
+            7.071067811865475
+          ],
+          "normalized_mean_error": 7.678883062452267e-21,
+          "dimensionless_divergence_rms": 0.0012559398056944183
+        },
+        "min_density": 0.7806691996733135,
+        "min_pressure": 0.7752536607432935,
+        "budget": 1.0103029524088925e-14,
+        "raw_budget": 1.0103029524088925e-14,
+        "entropy_budget": 0.0,
+        "injection": 0,
+        "projection_residual": 6.55409890319768e-14,
+        "sampled_faces": 6291456,
+        "riemann_solves": 6291456,
+        "projections": 512,
+        "synchronized_intervals": 256,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "c440dcb768db248b8a7c61bd470fd25026100cbf9dc321713512cc1395af7248",
+        "entropy_sha256": null
+      }
+    },
+    "mixed-blast-16-fixed-local": {
+      "case": {
+        "name": "mixed-blast-16-fixed-local",
+        "pair": "mixed-blast-16-fixed",
+        "variant": "local",
+        "program": "m2c-c03-initial",
+        "fixture": "periodic-blast-v1",
+        "n": 16,
+        "motion": "fixed",
+        "end": 0.00390625,
+        "tolerance": 0.02,
+        "argv": [
+          "--projected-initial-v1",
+          "--mhd-local-steps-v1",
+          "evolve",
+          "periodic-blast-v1",
+          "16",
+          "{threads}",
+          "fixed",
+          "0.00390625",
+          "16"
+        ],
+        "initial": [
+          "--projected-initial-v1",
+          "initial",
+          "periodic-blast-v1",
+          "16",
+          "{threads}",
+          "fixed"
+        ],
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "641e941312991994861b03dee41dcab253f5407065fb311c8ba5ccd6e0a483ca",
+          "packed_sha256": "95c2dd2725fa858d5b3759a6adb9b5d7cc68d9525b80660cb6651a8d7299146c"
+        },
+        "threads": 4,
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--projected-initial-v1",
+            "--mhd-local-steps-v1",
+            "evolve",
+            "periodic-blast-v1",
+            "16",
+            "4",
+            "fixed",
+            "0.00390625",
+            "16"
+          ],
+          "seconds": 4.34407604066655,
+          "status": 0,
+          "stdout": "5ab6e033ead8d60107c33675066b7fdb264c9981ae454d75dfbf669b6ebfdb34",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "initial": {
+          "argv": [
+            "--projected-initial-v1",
+            "initial",
+            "periodic-blast-v1",
+            "16",
+            "4",
+            "fixed"
+          ],
+          "seconds": 0.9613949209451675,
+          "status": 0,
+          "stdout": "6b53f9b72e273811ae76d957f761a7235ae3a2258acf658ed7e136bdccb7ca9d",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          1.0,
+          1.7734375,
+          1.3817674959125419,
+          10.0
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            7.071067811865475,
+            2.768738946337494e-20,
+            7.071067811865475
+          ],
+          "normalized_mean_error": 2.768738946337494e-21,
+          "dimensionless_divergence_rms": 0.0012550627045483092
+        },
+        "min_density": 0.7804869763876201,
+        "min_pressure": 0.7762864821341254,
+        "budget": 7.105427357601002e-15,
+        "raw_budget": 7.105427357601002e-15,
+        "entropy_budget": 0.0,
+        "injection": 0.0,
+        "projection_residual": 5.975225907432875e-14,
+        "sampled_faces": 321926,
+        "riemann_solves": 847872,
+        "projections": 72,
+        "synchronized_intervals": 19,
+        "rejected_trials": 5,
+        "mixed_faces": 2104,
+        "cell_bins_at_synchronization": [
+          77336,
+          488,
+          0,
+          0
+        ],
+        "scientific_sha256": "220b4e5661a2c9344170bd60fb8dbbffdf119db04f4b87b6fb378ca62188ece6",
+        "entropy_sha256": null
+      }
+    },
+    "restart-mixed-blast-16-fixed": {
+      "case": {
+        "name": "restart-mixed-blast-16-fixed",
+        "pair": "mixed-blast-16-fixed",
+        "variant": "restart",
+        "program": "m2c-c03-initial",
+        "fixture": "periodic-blast-v1",
+        "n": 16,
+        "motion": "fixed",
+        "end": 0.00390625,
+        "argv": [
+          "--projected-initial-v1",
+          "--mhd-local-steps-v1",
+          "segment",
+          "periodic-blast-v1",
+          "16",
+          "1",
+          "fixed",
+          "0.00390625",
+          "16"
+        ],
+        "resume": [
+          "--projected-initial-v1",
+          "--mhd-local-steps-v1",
+          "resume",
+          "periodic-blast-v1",
+          "16",
+          "{threads}",
+          "fixed",
+          "0.00390625",
+          "16"
+        ],
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "641e941312991994861b03dee41dcab253f5407065fb311c8ba5ccd6e0a483ca",
+          "packed_sha256": "95c2dd2725fa858d5b3759a6adb9b5d7cc68d9525b80660cb6651a8d7299146c"
+        },
+        "threads": 4,
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "full": {
+          "argv": [
+            "--projected-initial-v1",
+            "--mhd-local-steps-v1",
+            "segment",
+            "periodic-blast-v1",
+            "16",
+            "1",
+            "fixed",
+            "0.00390625",
+            "16",
+            "10000000",
+            "full.chk"
+          ],
+          "seconds": 13.969128470867872,
+          "status": 0,
+          "stdout": "35afe16738c48e332b42415bcb6c254533d11c9c785add5b1896381567a8a01d",
+          "stderr": "e484fb8662a4a6bad1706d5a7936f5c340a49d4a4e5fcd8e35ef2183af556339"
+        },
+        "first": {
+          "argv": [
+            "--projected-initial-v1",
+            "--mhd-local-steps-v1",
+            "segment",
+            "periodic-blast-v1",
+            "16",
+            "1",
+            "fixed",
+            "0.00390625",
+            "16",
+            "2",
+            "partial.chk"
+          ],
+          "seconds": 3.0547494157217443,
+          "status": 0,
+          "stdout": "ec2436a20d7f2439b0829076c36cfacd79781ae21534300cc967c3895d539590",
+          "stderr": "5df93ac0da87c3523f737fd1dbcd1e2c7d10e10e0461ceb145e865c840fce7eb"
+        },
+        "resume-1": {
+          "argv": [
+            "--projected-initial-v1",
+            "--mhd-local-steps-v1",
+            "resume",
+            "periodic-blast-v1",
+            "16",
+            "1",
+            "fixed",
+            "0.00390625",
+            "16",
+            "10000000",
+            "partial.chk",
+            "resume-1.chk"
+          ],
+          "seconds": 13.674185655079782,
+          "status": 0,
+          "stdout": "962e2f345ae260dc2e7a0aa84d92c5be3f0d2707f786a1bca2918eb5761d84cc",
+          "stderr": "5d9969e8e65205653c076bde40b47f912950746bf6fe9e6bbcbb86e241438266"
+        },
+        "resume-4": {
+          "argv": [
+            "--projected-initial-v1",
+            "--mhd-local-steps-v1",
+            "resume",
+            "periodic-blast-v1",
+            "16",
+            "4",
+            "fixed",
+            "0.00390625",
+            "16",
+            "10000000",
+            "partial.chk",
+            "resume-4.chk"
+          ],
+          "seconds": 5.350902407895774,
+          "status": 0,
+          "stdout": "962e2f345ae260dc2e7a0aa84d92c5be3f0d2707f786a1bca2918eb5761d84cc",
+          "stderr": "5d9969e8e65205653c076bde40b47f912950746bf6fe9e6bbcbb86e241438266"
+        }
+      },
+      "cut": 2,
+      "identity": {
+        "resume-1": {
+          "trace": true,
+          "checkpoint": true
+        },
+        "resume-4": {
+          "trace": true,
+          "checkpoint": true
+        }
+      },
+      "passed": true
+    },
+    "mixed-vortex-16-fixed-global": {
+      "case": {
+        "name": "mixed-vortex-16-fixed-global",
+        "pair": "mixed-vortex-16-fixed",
+        "variant": "global",
+        "program": "m2c-c03-initial",
+        "fixture": "periodic-orszag-tang-v1",
+        "n": 16,
+        "motion": "fixed",
+        "end": 0.0625,
+        "tolerance": 0.02,
+        "argv": [
+          "--projected-initial-v1",
+          "--dual-energy-v1",
+          "evolve",
+          "periodic-orszag-tang-v1",
+          "16",
+          "{threads}",
+          "fixed",
+          "0.0625",
+          "256"
+        ],
+        "initial": [
+          "--projected-initial-v1",
+          "initial",
+          "periodic-orszag-tang-v1",
+          "16",
+          "{threads}",
+          "fixed"
+        ],
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "641e941312991994861b03dee41dcab253f5407065fb311c8ba5ccd6e0a483ca",
+          "packed_sha256": "95c2dd2725fa858d5b3759a6adb9b5d7cc68d9525b80660cb6651a8d7299146c"
+        },
+        "threads": 4,
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--projected-initial-v1",
+            "--dual-energy-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "16",
+            "4",
+            "fixed",
+            "0.0625",
+            "256"
+          ],
+          "seconds": 27.89954595034942,
+          "status": 0,
+          "stdout": "cf0f42baf159ef9199f84b046ea6863b7e4baeff825333b43c0ad9d257f1a059",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "initial": {
+          "argv": [
+            "--projected-initial-v1",
+            "initial",
+            "periodic-orszag-tang-v1",
+            "16",
+            "4",
+            "fixed"
+          ],
+          "seconds": 1.0708402711898088,
+          "status": 0,
+          "stdout": "50d3a5bb4203346f22962a91c5c27dd468dadb18b3101ae33447d30423286012",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true,
+          "global_half_cfl": true
+        },
+        "scales": [
+          0.2210485320720769,
+          0.13362744884685673,
+          1.003754400357133,
+          0.28209479177387814
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            2.6305666968166365e-19,
+            3.8037073287638425e-19,
+            1.0538281003925573e-21
+          ],
+          "normalized_mean_error": 1.6394261719090008e-18,
+          "dimensionless_divergence_rms": 0.009504984800511545
+        },
+        "min_density": 0.1707436622046997,
+        "min_pressure": 0.08821393591005182,
+        "budget": 9.135785702614412e-15,
+        "raw_budget": 9.135785702614412e-15,
+        "entropy_budget": 0.0,
+        "injection": 0.0,
+        "projection_residual": 2.7247888177822888e-14,
+        "sampled_faces": 6291456,
+        "riemann_solves": 6291456,
+        "projections": 512,
+        "synchronized_intervals": 256,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "86bb6b52e7f583b696ad5bf82b953b12bc7fea52e5313723ae4ba0f509fd1f9c",
+        "entropy_sha256": "17498976fcdf93671bdc3a6367762f78240710f52c8a7535585eb730cf821494"
+      }
+    },
+    "mixed-vortex-16-fixed-local": {
+      "case": {
+        "name": "mixed-vortex-16-fixed-local",
+        "pair": "mixed-vortex-16-fixed",
+        "variant": "local",
+        "program": "m2c-c03-initial",
+        "fixture": "periodic-orszag-tang-v1",
+        "n": 16,
+        "motion": "fixed",
+        "end": 0.0625,
+        "tolerance": 0.02,
+        "argv": [
+          "--projected-initial-v1",
+          "--dual-energy-v1",
+          "--mhd-local-steps-v1",
+          "evolve",
+          "periodic-orszag-tang-v1",
+          "16",
+          "{threads}",
+          "fixed",
+          "0.0625",
+          "16"
+        ],
+        "initial": [
+          "--projected-initial-v1",
+          "initial",
+          "periodic-orszag-tang-v1",
+          "16",
+          "{threads}",
+          "fixed"
+        ],
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "641e941312991994861b03dee41dcab253f5407065fb311c8ba5ccd6e0a483ca",
+          "packed_sha256": "95c2dd2725fa858d5b3759a6adb9b5d7cc68d9525b80660cb6651a8d7299146c"
+        },
+        "threads": 4,
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--projected-initial-v1",
+            "--dual-energy-v1",
+            "--mhd-local-steps-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "16",
+            "4",
+            "fixed",
+            "0.0625",
+            "16"
+          ],
+          "seconds": 8.277289669960737,
+          "status": 0,
+          "stdout": "1bc706ab87058fe8d54e3f7e889399f55486efb95bf9c09e7ce02a88e248a535",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "initial": {
+          "argv": [
+            "--projected-initial-v1",
+            "initial",
+            "periodic-orszag-tang-v1",
+            "16",
+            "4",
+            "fixed"
+          ],
+          "seconds": 0.8993655839003623,
+          "status": 0,
+          "stdout": "50d3a5bb4203346f22962a91c5c27dd468dadb18b3101ae33447d30423286012",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          0.2210485320720769,
+          0.13362744884685673,
+          1.003754400357133,
+          0.28209479177387814
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            4.660798792266788e-19,
+            1.878560258332428e-19,
+            8.159309562223065e-21
+          ],
+          "normalized_mean_error": 1.7816006233525122e-18,
+          "dimensionless_divergence_rms": 0.009505534281055888
+        },
+        "min_density": 0.1707404591763725,
+        "min_pressure": 0.08821062792630376,
+        "budget": 1.0873778829390584e-13,
+        "raw_budget": 1.0873778829390584e-13,
+        "entropy_budget": 1.3571101171574175e-15,
+        "injection": 0.0,
+        "projection_residual": 2.465485620894137e-14,
+        "sampled_faces": 1573072,
+        "riemann_solves": 1658880,
+        "projections": 137,
+        "synchronized_intervals": 64,
+        "rejected_trials": 2,
+        "mixed_faces": 176,
+        "cell_bins_at_synchronization": [
+          12278,
+          10,
+          249856,
+          0
+        ],
+        "scientific_sha256": "03aaea6a4fc269773e46d055369cd6c9ff580dc6f0097df56e28d54ebdd7dfeb",
+        "entropy_sha256": "4ff51718ecc997385d3a842de917da8832363e776f4422ee89ceb8e680712b37"
+      }
+    },
+    "mixed-vortex-16-rigid-rest-global": {
+      "case": {
+        "name": "mixed-vortex-16-rigid-rest-global",
+        "pair": "mixed-vortex-16-rigid-rest",
+        "variant": "global",
+        "program": "m2c-c03-initial",
+        "fixture": "periodic-orszag-tang-v1",
+        "n": 16,
+        "motion": "rigid-rest",
+        "end": 0.0625,
+        "tolerance": 0.02,
+        "argv": [
+          "--projected-initial-v1",
+          "--dual-energy-v1",
+          "evolve",
+          "periodic-orszag-tang-v1",
+          "16",
+          "{threads}",
+          "rigid-rest",
+          "0.0625",
+          "256"
+        ],
+        "initial": [
+          "--projected-initial-v1",
+          "initial",
+          "periodic-orszag-tang-v1",
+          "16",
+          "{threads}",
+          "rigid-rest"
+        ],
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "641e941312991994861b03dee41dcab253f5407065fb311c8ba5ccd6e0a483ca",
+          "packed_sha256": "95c2dd2725fa858d5b3759a6adb9b5d7cc68d9525b80660cb6651a8d7299146c"
+        },
+        "threads": 4,
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--projected-initial-v1",
+            "--dual-energy-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "16",
+            "4",
+            "rigid-rest",
+            "0.0625",
+            "256"
+          ],
+          "seconds": 38.1217968929559,
+          "status": 0,
+          "stdout": "5d03fc805ed6194d23ad0fd18b82f7c65e5cbd7400782b15de59ab290e987942",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "initial": {
+          "argv": [
+            "--projected-initial-v1",
+            "initial",
+            "periodic-orszag-tang-v1",
+            "16",
+            "4",
+            "rigid-rest"
+          ],
+          "seconds": 1.457986252848059,
+          "status": 0,
+          "stdout": "3e08bcc8a2dd1c72b46a3a6db55891c205d39313c920ef3b4ac363dc1f3593d0",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true,
+          "global_half_cfl": true
+        },
+        "scales": [
+          0.2210485320720769,
+          0.13362744884685673,
+          1.003754400357133,
+          0.28209479177387814
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            1.3823180652496156e-19,
+            -2.497159007624084e-19,
+            -1.2199259673932052e-20
+          ],
+          "normalized_mean_error": 1.0127205424741532e-18,
+          "dimensionless_divergence_rms": 0.010551749302046288
+        },
+        "min_density": 0.17127851225873786,
+        "min_pressure": 0.08734570766319529,
+        "budget": 5.712680924745236e-15,
+        "raw_budget": 5.712680924745236e-15,
+        "entropy_budget": 0.0,
+        "injection": 0.0,
+        "projection_residual": 2.3505426110655336e-14,
+        "sampled_faces": 6291456,
+        "riemann_solves": 6291456,
+        "projections": 512,
+        "synchronized_intervals": 256,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "6e928aa846e302563be25efc58c8ea2796134825e4aeb03523aaceabe9cb0108",
+        "entropy_sha256": "32dc8940daf9a166c06f935aa68476d1067930490fdcfa260a1af58f7417b013"
+      }
+    },
+    "mixed-vortex-16-rigid-rest-local": {
+      "case": {
+        "name": "mixed-vortex-16-rigid-rest-local",
+        "pair": "mixed-vortex-16-rigid-rest",
+        "variant": "local",
+        "program": "m2c-c03-initial",
+        "fixture": "periodic-orszag-tang-v1",
+        "n": 16,
+        "motion": "rigid-rest",
+        "end": 0.0625,
+        "tolerance": 0.02,
+        "argv": [
+          "--projected-initial-v1",
+          "--dual-energy-v1",
+          "--mhd-local-steps-v1",
+          "evolve",
+          "periodic-orszag-tang-v1",
+          "16",
+          "{threads}",
+          "rigid-rest",
+          "0.0625",
+          "16"
+        ],
+        "initial": [
+          "--projected-initial-v1",
+          "initial",
+          "periodic-orszag-tang-v1",
+          "16",
+          "{threads}",
+          "rigid-rest"
+        ],
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "641e941312991994861b03dee41dcab253f5407065fb311c8ba5ccd6e0a483ca",
+          "packed_sha256": "95c2dd2725fa858d5b3759a6adb9b5d7cc68d9525b80660cb6651a8d7299146c"
+        },
+        "threads": 4,
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--projected-initial-v1",
+            "--dual-energy-v1",
+            "--mhd-local-steps-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "16",
+            "4",
+            "rigid-rest",
+            "0.0625",
+            "16"
+          ],
+          "seconds": 3.2582248440012336,
+          "status": 0,
+          "stdout": "de8b8a4aa4a2c04403da6f7cd7eb5ef20ae56461049cc011723b1642b189f7d4",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "initial": {
+          "argv": [
+            "--projected-initial-v1",
+            "initial",
+            "periodic-orszag-tang-v1",
+            "16",
+            "4",
+            "rigid-rest"
+          ],
+          "seconds": 0.31965657498221844,
+          "status": 0,
+          "stdout": "3e08bcc8a2dd1c72b46a3a6db55891c205d39313c920ef3b4ac363dc1f3593d0",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          0.2210485320720769,
+          0.13362744884685673,
+          1.003754400357133,
+          0.28209479177387814
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            -4.091036786340262e-19,
+            -6.223045184358938e-20,
+            -2.0414817517808723e-21
+          ],
+          "normalized_mean_error": 1.4669349630694641e-18,
+          "dimensionless_divergence_rms": 0.010554616096355315
+        },
+        "min_density": 0.1712737241875294,
+        "min_pressure": 0.08733744862743906,
+        "budget": 1.0748215563462287e-13,
+        "raw_budget": 1.0748215563462287e-13,
+        "entropy_budget": 0.0,
+        "injection": 0.0,
+        "projection_residual": 2.2953186487557287e-14,
+        "sampled_faces": 1572864,
+        "riemann_solves": 1572864,
+        "projections": 128,
+        "synchronized_intervals": 64,
+        "rejected_trials": 2,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          8192,
+          4096,
+          249856,
+          0
+        ],
+        "scientific_sha256": "c4c2fec6030ff22d4567db040af7420ce1cb3284d2d6ca1ab54599ca1bb46b38",
+        "entropy_sha256": "b706f649113558815fdfeb2ec96fb03493bef59a58d1df597bc72fab76cf8260"
+      }
+    },
+    "restart-mixed-vortex-16-rigid-rest": {
+      "case": {
+        "name": "restart-mixed-vortex-16-rigid-rest",
+        "pair": "mixed-vortex-16-rigid-rest",
+        "variant": "restart",
+        "program": "m2c-c03-initial",
+        "fixture": "periodic-orszag-tang-v1",
+        "n": 16,
+        "motion": "rigid-rest",
+        "end": 0.0625,
+        "argv": [
+          "--projected-initial-v1",
+          "--dual-energy-v1",
+          "--mhd-local-steps-v1",
+          "segment",
+          "periodic-orszag-tang-v1",
+          "16",
+          "1",
+          "rigid-rest",
+          "0.0625",
+          "16"
+        ],
+        "resume": [
+          "--projected-initial-v1",
+          "--dual-energy-v1",
+          "--mhd-local-steps-v1",
+          "resume",
+          "periodic-orszag-tang-v1",
+          "16",
+          "{threads}",
+          "rigid-rest",
+          "0.0625",
+          "16"
+        ],
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "641e941312991994861b03dee41dcab253f5407065fb311c8ba5ccd6e0a483ca",
+          "packed_sha256": "95c2dd2725fa858d5b3759a6adb9b5d7cc68d9525b80660cb6651a8d7299146c"
+        },
+        "threads": 4,
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "full": {
+          "argv": [
+            "--projected-initial-v1",
+            "--dual-energy-v1",
+            "--mhd-local-steps-v1",
+            "segment",
+            "periodic-orszag-tang-v1",
+            "16",
+            "1",
+            "rigid-rest",
+            "0.0625",
+            "16",
+            "10000000",
+            "full.chk"
+          ],
+          "seconds": 23.47939958702773,
+          "status": 0,
+          "stdout": "33a07298908d526572b3d7a33a5a8425b9ed744b36a46e6e64858a6a3b890a77",
+          "stderr": "097f81e5a6d8dcddc0c70a9908c070b7e8de702a48ef1e145aa420b263f6c328"
+        }
+      },
+      "cut": null,
+      "passed": false
+    },
+    "mixed-vortex-32-fixed-global": {
+      "case": {
+        "name": "mixed-vortex-32-fixed-global",
+        "pair": "mixed-vortex-32-fixed",
+        "variant": "global",
+        "program": "m2c-c03-initial",
+        "fixture": "periodic-orszag-tang-v1",
+        "n": 32,
+        "motion": "fixed",
+        "end": 0.015625,
+        "tolerance": 0.02,
+        "argv": [
+          "--projected-initial-v1",
+          "--dual-energy-v1",
+          "evolve",
+          "periodic-orszag-tang-v1",
+          "32",
+          "{threads}",
+          "fixed",
+          "0.015625",
+          "256"
+        ],
+        "initial": [
+          "--projected-initial-v1",
+          "initial",
+          "periodic-orszag-tang-v1",
+          "32",
+          "{threads}",
+          "fixed"
+        ],
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "641e941312991994861b03dee41dcab253f5407065fb311c8ba5ccd6e0a483ca",
+          "packed_sha256": "95c2dd2725fa858d5b3759a6adb9b5d7cc68d9525b80660cb6651a8d7299146c"
+        },
+        "threads": 4,
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--projected-initial-v1",
+            "--dual-energy-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "32",
+            "4",
+            "fixed",
+            "0.015625",
+            "256"
+          ],
+          "seconds": 231.82218011002988,
+          "status": 0,
+          "stdout": "7231517181c6afe57ead43d2894ee611cd33005b3349c877174d8446374f85d1",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "initial": {
+          "argv": [
+            "--projected-initial-v1",
+            "initial",
+            "periodic-orszag-tang-v1",
+            "32",
+            "4",
+            "fixed"
+          ],
+          "seconds": 7.286755966022611,
+          "status": 0,
+          "stdout": "350caee6b211b3ad28eea4e072428c5169bb5d8d1f4a36ae879f8a236f9648c8",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true,
+          "global_half_cfl": true
+        },
+        "scales": [
+          0.2210485320720769,
+          0.1328797107794086,
+          1.0009441236716023,
+          0.28209479177387814
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            -1.0357459322021481e-19,
+            3.9940664031306707e-19,
+            -4.75199752275229e-21
+          ],
+          "normalized_mean_error": 1.462788636811295e-18,
+          "dimensionless_divergence_rms": 0.0003004343009797475
+        },
+        "min_density": 0.21382331327553908,
+        "min_pressure": 0.1258954845670249,
+        "budget": 2.215045330933825e-14,
+        "raw_budget": 2.215045330933825e-14,
+        "entropy_budget": 0.0,
+        "injection": 0.0,
+        "projection_residual": 1.0565326274611045e-14,
+        "sampled_faces": 50331648,
+        "riemann_solves": 50331648,
+        "projections": 512,
+        "synchronized_intervals": 256,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "d7dad264789041cacdeb962e39d3b79c416a6348d442bb22b603360633517859",
+        "entropy_sha256": "8c5dd75051d6462b3694b8a49db91e37691fc36556186df319a124041dc91bdd"
+      }
+    },
+    "mixed-vortex-32-fixed-local": {
+      "case": {
+        "name": "mixed-vortex-32-fixed-local",
+        "pair": "mixed-vortex-32-fixed",
+        "variant": "local",
+        "program": "m2c-c03-initial",
+        "fixture": "periodic-orszag-tang-v1",
+        "n": 32,
+        "motion": "fixed",
+        "end": 0.015625,
+        "tolerance": 0.02,
+        "argv": [
+          "--projected-initial-v1",
+          "--dual-energy-v1",
+          "--mhd-local-steps-v1",
+          "evolve",
+          "periodic-orszag-tang-v1",
+          "32",
+          "{threads}",
+          "fixed",
+          "0.015625",
+          "8"
+        ],
+        "initial": [
+          "--projected-initial-v1",
+          "initial",
+          "periodic-orszag-tang-v1",
+          "32",
+          "{threads}",
+          "fixed"
+        ],
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "641e941312991994861b03dee41dcab253f5407065fb311c8ba5ccd6e0a483ca",
+          "packed_sha256": "95c2dd2725fa858d5b3759a6adb9b5d7cc68d9525b80660cb6651a8d7299146c"
+        },
+        "threads": 4,
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--projected-initial-v1",
+            "--dual-energy-v1",
+            "--mhd-local-steps-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "32",
+            "4",
+            "fixed",
+            "0.015625",
+            "8"
+          ],
+          "seconds": 37.414807107299566,
+          "status": 0,
+          "stdout": "d44f273f3c3e6139032c7efc3d8289e6d7e2b4e55c9709fa753f555ead8d15d2",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "initial": {
+          "argv": [
+            "--projected-initial-v1",
+            "initial",
+            "periodic-orszag-tang-v1",
+            "32",
+            "4",
+            "fixed"
+          ],
+          "seconds": 11.80852265888825,
+          "status": 0,
+          "stdout": "350caee6b211b3ad28eea4e072428c5169bb5d8d1f4a36ae879f8a236f9648c8",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          0.2210485320720769,
+          0.1328797107794086,
+          1.0009441236716023,
+          0.28209479177387814
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            9.662131299109406e-20,
+            -1.372838575429758e-19,
+            -6.8362600218386395e-22
+          ],
+          "normalized_mean_error": 5.951118053405746e-19,
+          "dimensionless_divergence_rms": 0.0003004353514642016
+        },
+        "min_density": 0.21382308390253596,
+        "min_pressure": 0.12589531750687075,
+        "budget": 2.2500937254358035e-13,
+        "raw_budget": 2.2500937254358035e-13,
+        "entropy_budget": 0.0,
+        "injection": 0.0,
+        "projection_residual": 1.0509462700573917e-14,
+        "sampled_faces": 6094848,
+        "riemann_solves": 6094848,
+        "projections": 62,
+        "synchronized_intervals": 31,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          32768,
+          32768,
+          950272,
+          0
+        ],
+        "scientific_sha256": "c2462f73e34cfffd9b44d13a5ebdb3327607a0bfcbdb97e77780b972c59e499b",
+        "entropy_sha256": "2f896e61db56d05bf31efbc131099d733368312034e8190261b74db79e71aee8"
+      }
+    },
+    "mixed-vortex-32-rigid-rest-global": {
+      "case": {
+        "name": "mixed-vortex-32-rigid-rest-global",
+        "pair": "mixed-vortex-32-rigid-rest",
+        "variant": "global",
+        "program": "m2c-c03-initial",
+        "fixture": "periodic-orszag-tang-v1",
+        "n": 32,
+        "motion": "rigid-rest",
+        "end": 0.015625,
+        "tolerance": 0.02,
+        "argv": [
+          "--projected-initial-v1",
+          "--dual-energy-v1",
+          "evolve",
+          "periodic-orszag-tang-v1",
+          "32",
+          "{threads}",
+          "rigid-rest",
+          "0.015625",
+          "256"
+        ],
+        "initial": [
+          "--projected-initial-v1",
+          "initial",
+          "periodic-orszag-tang-v1",
+          "32",
+          "{threads}",
+          "rigid-rest"
+        ],
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "641e941312991994861b03dee41dcab253f5407065fb311c8ba5ccd6e0a483ca",
+          "packed_sha256": "95c2dd2725fa858d5b3759a6adb9b5d7cc68d9525b80660cb6651a8d7299146c"
+        },
+        "threads": 4,
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--projected-initial-v1",
+            "--dual-energy-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "32",
+            "4",
+            "rigid-rest",
+            "0.015625",
+            "256"
+          ],
+          "seconds": 232.0703175761737,
+          "status": 0,
+          "stdout": "e351778573d2e54c1571d42e9d04d15554751eba4cf5c0d8ee8436ed18dc9fc5",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "initial": {
+          "argv": [
+            "--projected-initial-v1",
+            "initial",
+            "periodic-orszag-tang-v1",
+            "32",
+            "4",
+            "rigid-rest"
+          ],
+          "seconds": 7.254792292136699,
+          "status": 0,
+          "stdout": "bef78f5a3f3c6155baabe39d6cdeb4da9b91fc83490cad6e40d91bee1baa055c",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true,
+          "global_half_cfl": true
+        },
+        "scales": [
+          0.2210485320720769,
+          0.1328797107794086,
+          1.0009441236716023,
+          0.28209479177387814
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            -1.8149997000638533e-19,
+            -2.128259201892279e-19,
+            -4.807858063493762e-21
+          ],
+          "normalized_mean_error": 9.916889712952636e-19,
+          "dimensionless_divergence_rms": 0.0003518896675908903
+        },
+        "min_density": 0.21384226466208325,
+        "min_pressure": 0.12589598159615117,
+        "budget": 1.4817211882864206e-14,
+        "raw_budget": 1.4817211882864206e-14,
+        "entropy_budget": 0.0,
+        "injection": 0.0,
+        "projection_residual": 6.801753528938368e-15,
+        "sampled_faces": 50331648,
+        "riemann_solves": 50331648,
+        "projections": 512,
+        "synchronized_intervals": 256,
+        "rejected_trials": 0,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "scientific_sha256": "5e0efac4f1cbbb9a56c76f37a6d7c41dcf76df43da167a6deefe158afd8d2e03",
+        "entropy_sha256": "e754e855b6374fb406c4abf6c88605efe780ebd8c1c5592b5f10a5dd8df21473"
+      }
+    },
+    "mixed-vortex-32-rigid-rest-local": {
+      "case": {
+        "name": "mixed-vortex-32-rigid-rest-local",
+        "pair": "mixed-vortex-32-rigid-rest",
+        "variant": "local",
+        "program": "m2c-c03-initial",
+        "fixture": "periodic-orszag-tang-v1",
+        "n": 32,
+        "motion": "rigid-rest",
+        "end": 0.015625,
+        "tolerance": 0.02,
+        "argv": [
+          "--projected-initial-v1",
+          "--dual-energy-v1",
+          "--mhd-local-steps-v1",
+          "evolve",
+          "periodic-orszag-tang-v1",
+          "32",
+          "{threads}",
+          "rigid-rest",
+          "0.015625",
+          "8"
+        ],
+        "initial": [
+          "--projected-initial-v1",
+          "initial",
+          "periodic-orszag-tang-v1",
+          "32",
+          "{threads}",
+          "rigid-rest"
+        ],
+        "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+        "binary": {
+          "sha256": "641e941312991994861b03dee41dcab253f5407065fb311c8ba5ccd6e0a483ca",
+          "packed_sha256": "95c2dd2725fa858d5b3759a6adb9b5d7cc68d9525b80660cb6651a8d7299146c"
+        },
+        "threads": 4,
+        "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+      },
+      "runs": {
+        "evolution": {
+          "argv": [
+            "--projected-initial-v1",
+            "--dual-energy-v1",
+            "--mhd-local-steps-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "32",
+            "4",
+            "rigid-rest",
+            "0.015625",
+            "8"
+          ],
+          "seconds": 38.51235173875466,
+          "status": 0,
+          "stdout": "86a61de77bd60ddf82ab16fe284dd4ef35b12cf75c0af2596251ca0d206f6c9f",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "initial": {
+          "argv": [
+            "--projected-initial-v1",
+            "initial",
+            "periodic-orszag-tang-v1",
+            "32",
+            "4",
+            "rigid-rest"
+          ],
+          "seconds": 7.497920270077884,
+          "status": 0,
+          "stdout": "bef78f5a3f3c6155baabe39d6cdeb4da9b91fc83490cad6e40d91bee1baa055c",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "passed": true,
+      "reduced": {
+        "passed": true,
+        "checks": {
+          "positive": true,
+          "budget": true,
+          "projection": true,
+          "gcl": true,
+          "volume": true,
+          "mean": true,
+          "divergence": true
+        },
+        "scales": [
+          0.2210485320720769,
+          0.1328797107794086,
+          1.0009441236716023,
+          0.28209479177387814
+        ],
+        "endpoint": {
+          "volume": 1.0,
+          "mean_field": [
+            3.314161162739647e-19,
+            5.828715778645721e-19,
+            3.7365299232668797e-23
+          ],
+          "normalized_mean_error": 2.3768756020364776e-18,
+          "dimensionless_divergence_rms": 0.000351889630702835
+        },
+        "min_density": 0.21384204519969088,
+        "min_pressure": 0.1258956483226292,
+        "budget": 2.1898233577902017e-13,
+        "raw_budget": 2.1898233577902017e-13,
+        "entropy_budget": 0.0,
+        "injection": 0.0,
+        "projection_residual": 6.807822454982617e-15,
+        "sampled_faces": 6291456,
+        "riemann_solves": 6291456,
+        "projections": 64,
+        "synchronized_intervals": 32,
+        "rejected_trials": 2,
+        "mixed_faces": 0,
+        "cell_bins_at_synchronization": [
+          65536,
+          32768,
+          950272,
+          0
+        ],
+        "scientific_sha256": "16d1ee0ace2eaf738c0e1ad3e975399a492e6d9bae6a16b621034ff8eaa0309d",
+        "entropy_sha256": "b315ea511a79e81cfa9fd60ae6f6a13b98b40a1db650263eb875e56a8124126b"
+      }
+    }
+  },
+  "missing": [],
+  "comparisons": {
+    "wave-standing-8-fixed": {
+      "0": {
+        "norms": {
+          "density": 4.411256371383062e-06,
+          "pressure": 2.5868777510476402e-05,
+          "velocity": 1.5909999797437985e-05,
+          "magnetic": 4.402184432675707e-06
+        },
+        "tolerance": 0.005,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      },
+      "1": {
+        "norms": {
+          "density": 3.1917147940087494e-06,
+          "pressure": 1.8833810552875813e-05,
+          "velocity": 1.1915540441391983e-05,
+          "magnetic": 3.2861047038590235e-06
+        },
+        "tolerance": 0.005,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      },
+      "2": {
+        "norms": {
+          "density": 1.991745020421239e-06,
+          "pressure": 1.39446749547912e-05,
+          "velocity": 7.829097548844305e-06,
+          "magnetic": 2.6164147030310625e-06
+        },
+        "tolerance": 0.005,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      },
+      "ladder": {
+        "coarse": 4.402184432675707e-06,
+        "fine": 2.6164147030310625e-06,
+        "mixed_faces": 63856,
+        "passed": true
+      }
+    },
+    "wave-standing-8-rigid": {
+      "0": {
+        "norms": {
+          "density": 4.259430813830303e-08,
+          "pressure": 1.9444379160795475e-07,
+          "velocity": 1.4413591800228427e-07,
+          "magnetic": 2.7378143671079936e-08
+        },
+        "tolerance": 0.005,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      },
+      "1": {
+        "norms": {
+          "density": 1.3419782535217806e-08,
+          "pressure": 6.16279837994001e-08,
+          "velocity": 4.51950033595243e-08,
+          "magnetic": 8.11394516743782e-09
+        },
+        "tolerance": 0.005,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      },
+      "2": {
+        "norms": {
+          "density": 0.0,
+          "pressure": 0.0,
+          "velocity": 0.0,
+          "magnetic": 0.0
+        },
+        "tolerance": 0.005,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      },
+      "ladder": {
+        "coarse": 2.7378143671079936e-08,
+        "fine": 0.0,
+        "mixed_faces": 0,
+        "passed": false
+      }
+    },
+    "wave-standing-16-fixed": {
+      "0": {
+        "norms": {
+          "density": 2.206089108268899e-06,
+          "pressure": 5.721467384291493e-06,
+          "velocity": 8.322266483287637e-06,
+          "magnetic": 1.9665049122185775e-06
+        },
+        "tolerance": 0.005,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      },
+      "1": {
+        "norms": {
+          "density": 2.3526569626412775e-06,
+          "pressure": 6.145020589513947e-06,
+          "velocity": 8.522614425614198e-06,
+          "magnetic": 2.3146327591700857e-06
+        },
+        "tolerance": 0.005,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      },
+      "2": {
+        "norms": {
+          "density": 2.3667966811183848e-06,
+          "pressure": 6.228092793227412e-06,
+          "velocity": 6.761399268967042e-06,
+          "magnetic": 1.5854730530450523e-06
+        },
+        "tolerance": 0.005,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      },
+      "ladder": {
+        "coarse": 1.9665049122185775e-06,
+        "fine": 1.5854730530450523e-06,
+        "mixed_faces": 1207296,
+        "passed": true
+      }
+    },
+    "wave-travelling-8-fixed": {
+      "0": {
+        "norms": {
+          "density": 7.266916510827214e-06,
+          "pressure": 3.368299631204622e-05,
+          "velocity": 7.668516038005463e-05,
+          "magnetic": 2.90032954706674e-05
+        },
+        "tolerance": 0.005,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      },
+      "1": {
+        "norms": {
+          "density": 7.182793571289736e-06,
+          "pressure": 3.332616477371048e-05,
+          "velocity": 7.581155804300511e-05,
+          "magnetic": 2.8669523187020172e-05
+        },
+        "tolerance": 0.005,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      },
+      "2": {
+        "norms": {
+          "density": 7.786014743965675e-06,
+          "pressure": 6.43932480208776e-05,
+          "velocity": 5.4162546441182736e-05,
+          "magnetic": 1.791158022891651e-05
+        },
+        "tolerance": 0.005,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      },
+      "ladder": {
+        "coarse": 2.90032954706674e-05,
+        "fine": 1.791158022891651e-05,
+        "mixed_faces": 8192,
+        "passed": true
+      }
+    },
+    "wave-travelling-8-rigid": {
+      "0": {
+        "norms": {
+          "density": 1.0025603077758183e-07,
+          "pressure": 6.074718356960037e-07,
+          "velocity": 5.712301792847469e-07,
+          "magnetic": 2.2674984653518227e-07
+        },
+        "tolerance": 0.005,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      },
+      "1": {
+        "norms": {
+          "density": 3.193494336399365e-08,
+          "pressure": 1.9189896492043213e-07,
+          "velocity": 1.794476889054145e-07,
+          "magnetic": 7.134764496228137e-08
+        },
+        "tolerance": 0.005,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      },
+      "2": {
+        "norms": {
+          "density": 0.0,
+          "pressure": 0.0,
+          "velocity": 0.0,
+          "magnetic": 0.0
+        },
+        "tolerance": 0.005,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      },
+      "ladder": {
+        "coarse": 2.2674984653518227e-07,
+        "fine": 0.0,
+        "mixed_faces": 0,
+        "passed": false
+      }
+    },
+    "wave-travelling-16-fixed": {
+      "0": {
+        "norms": {
+          "density": 3.577909524210554e-08,
+          "pressure": 2.3535293068543456e-07,
+          "velocity": 2.216222368398344e-06,
+          "magnetic": 9.068197166362474e-07
+        },
+        "tolerance": 0.005,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      },
+      "1": {
+        "norms": {
+          "density": 1.1723447211002113e-08,
+          "pressure": 7.551821861590101e-08,
+          "velocity": 6.976326802912077e-07,
+          "magnetic": 2.854574394742876e-07
+        },
+        "tolerance": 0.005,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      },
+      "2": {
+        "norms": {
+          "density": 0.0,
+          "pressure": 0.0,
+          "velocity": 0.0,
+          "magnetic": 0.0
+        },
+        "tolerance": 0.005,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      },
+      "ladder": {
+        "coarse": 9.068197166362474e-07,
+        "fine": 0.0,
+        "mixed_faces": 0,
+        "passed": false
+      }
+    },
+    "single-vortex-8-fixed": {
+      "local": {
+        "norms": {
+          "density": 0.0,
+          "pressure": 0.0,
+          "velocity": 0.0,
+          "magnetic": 0.0
+        },
+        "tolerance": 0.0,
+        "checks": {
+          "fields": true,
+          "identity": true,
+          "single_bin": true
+        },
+        "passed": true
+      }
+    },
+    "single-vortex-8-rigid-rest": {
+      "local": {
+        "norms": {
+          "density": 0.0,
+          "pressure": 0.0,
+          "velocity": 0.0,
+          "magnetic": 0.0
+        },
+        "tolerance": 0.0,
+        "checks": {
+          "fields": true,
+          "identity": true,
+          "single_bin": true
+        },
+        "passed": true
+      }
+    },
+    "mixed-blast-16-fixed": {
+      "local": {
+        "norms": {
+          "density": 5.852745725639508e-06,
+          "pressure": 0.0005101680319134754,
+          "velocity": 5.7133572769480645e-05,
+          "magnetic": 8.955109326026264e-06
+        },
+        "tolerance": 0.02,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      }
+    },
+    "mixed-vortex-16-fixed": {
+      "local": {
+        "norms": {
+          "density": 1.4514731690393384e-05,
+          "pressure": 2.536481744407691e-05,
+          "velocity": 2.142464374985776e-05,
+          "magnetic": 2.4062386581911293e-05
+        },
+        "tolerance": 0.02,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      }
+    },
+    "mixed-vortex-16-rigid-rest": {
+      "local": {
+        "norms": {
+          "density": 1.6653429216909672e-05,
+          "pressure": 2.9317702355912613e-05,
+          "velocity": 2.481001631721251e-05,
+          "magnetic": 3.0308776605712486e-05
+        },
+        "tolerance": 0.02,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      }
+    },
+    "mixed-vortex-32-fixed": {
+      "local": {
+        "norms": {
+          "density": 1.4292622742529797e-06,
+          "pressure": 2.723772426719214e-06,
+          "velocity": 2.247052774266601e-06,
+          "magnetic": 2.3047667619620723e-06
+        },
+        "tolerance": 0.02,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      }
+    },
+    "mixed-vortex-32-rigid-rest": {
+      "local": {
+        "norms": {
+          "density": 1.4534253119621817e-06,
+          "pressure": 2.9240991230099852e-06,
+          "velocity": 2.4512484283100723e-06,
+          "magnetic": 2.6112103997548667e-06
+        },
+        "tolerance": 0.02,
+        "checks": {
+          "fields": true
+        },
+        "passed": true
+      }
+    }
+  },
+  "cfl_mixed": true,
+  "passed": false,
+  "workflows": {
+    "wave-travelling-8-fixed-global": "openmhd-m4-ls1-wave-travelling-8-fixed-global.1",
+    "mixed-vortex-32-fixed-global": "openmhd-m4-ls1-mixed-vortex-32-fixed-global.1",
+    "single-vortex-8-fixed-local": "openmhd-m4-ls1-single-vortex-8-fixed-local.1",
+    "wave-standing-8-rigid-2": "openmhd-m4-ls1-wave-standing-8-rigid-2.1",
+    "wave-travelling-16-fixed-global": "openmhd-m4-ls1-wave-travelling-16-fixed-global.1",
+    "wave-standing-8-fixed-global": "openmhd-m4-ls1-wave-standing-8-fixed-global.1",
+    "wave-standing-16-rigid-global": "openmhd-m4-ls1-wave-standing-16-rigid-global.1",
+    "mixed-vortex-16-fixed-global": "openmhd-m4-ls1-mixed-vortex-16-fixed-global.1",
+    "mixed-vortex-16-rigid-rest-global": "openmhd-m4-ls1-mixed-vortex-16-rigid-rest-global.1",
+    "wave-standing-16-fixed-1": "openmhd-m4-ls1-wave-standing-16-fixed-1.1",
+    "wave-travelling-16-fixed-0": "openmhd-m4-ls1-wave-travelling-16-fixed-0.1",
+    "single-vortex-8-rigid-rest-local": "openmhd-m4-ls1-single-vortex-8-rigid-rest-local.1",
+    "single-vortex-8-rigid-rest-global": "openmhd-m4-ls1-single-vortex-8-rigid-rest-global.1",
+    "wave-travelling-8-fixed-2": "openmhd-m4-ls1-wave-travelling-8-fixed-2.1",
+    "wave-travelling-16-fixed-1": "openmhd-m4-ls1-wave-travelling-16-fixed-1.1",
+    "wave-standing-16-fixed-0": "openmhd-m4-ls1-wave-standing-16-fixed-0.1",
+    "wave-travelling-16-rigid-2": "openmhd-m4-ls1-wave-travelling-16-rigid-2.1",
+    "wave-travelling-8-rigid-1": "openmhd-m4-ls1-wave-travelling-8-rigid-1.1",
+    "wave-travelling-8-rigid-0": "openmhd-m4-ls1-wave-travelling-8-rigid-0.1",
+    "restart-mixed-blast-16-fixed": "openmhd-m4-ls1-restart-mixed-blast-16-fixed.1",
+    "wave-standing-16-rigid-2": "openmhd-m4-ls1-wave-standing-16-rigid-2.1",
+    "wave-standing-8-fixed-1": "openmhd-m4-ls1-wave-standing-8-fixed-1.1",
+    "single-vortex-8-fixed-global": "openmhd-m4-ls1-single-vortex-8-fixed-global.1",
+    "wave-standing-8-fixed-0": "openmhd-m4-ls1-wave-standing-8-fixed-0.1",
+    "restart-mixed-vortex-16-rigid-rest": "openmhd-m4-ls1-restart-mixed-vortex-16-rigid-rest.1",
+    "wave-standing-8-rigid-0": "openmhd-m4-ls1-wave-standing-8-rigid-0.1",
+    "wave-standing-8-rigid-1": "openmhd-m4-ls1-wave-standing-8-rigid-1.1",
+    "mixed-vortex-32-fixed-local": "openmhd-m4-ls1-mixed-vortex-32-fixed-local.1",
+    "wave-travelling-16-rigid-global": "openmhd-m4-ls1-wave-travelling-16-rigid-global.1",
+    "wave-standing-16-fixed-2": "openmhd-m4-ls1-wave-standing-16-fixed-2.1",
+    "wave-standing-8-rigid-global": "openmhd-m4-ls1-wave-standing-8-rigid-global.1",
+    "wave-travelling-8-fixed-0": "openmhd-m4-ls1-wave-travelling-8-fixed-0.1",
+    "wave-standing-16-fixed-global": "openmhd-m4-ls1-wave-standing-16-fixed-global.1",
+    "mixed-blast-16-fixed-global": "openmhd-m4-ls1-mixed-blast-16-fixed-global.1",
+    "wave-travelling-8-fixed-1": "openmhd-m4-ls1-wave-travelling-8-fixed-1.1",
+    "wave-travelling-16-fixed-2": "openmhd-m4-ls1-wave-travelling-16-fixed-2.1",
+    "mixed-vortex-16-rigid-rest-local": "openmhd-m4-ls1-mixed-vortex-16-rigid-rest-local.1",
+    "wave-travelling-8-rigid-global": "openmhd-m4-ls1-wave-travelling-8-rigid-global.1",
+    "wave-travelling-16-rigid-1": "openmhd-m4-ls1-wave-travelling-16-rigid-1.1",
+    "mixed-vortex-32-rigid-rest-global": "openmhd-m4-ls1-mixed-vortex-32-rigid-rest-global.1",
+    "wave-standing-16-rigid-0": "openmhd-m4-ls1-wave-standing-16-rigid-0.1",
+    "wave-travelling-8-rigid-2": "openmhd-m4-ls1-wave-travelling-8-rigid-2.1",
+    "mixed-vortex-32-rigid-rest-local": "openmhd-m4-ls1-mixed-vortex-32-rigid-rest-local.1",
+    "wave-standing-16-rigid-1": "openmhd-m4-ls1-wave-standing-16-rigid-1.1",
+    "wave-travelling-16-rigid-0": "openmhd-m4-ls1-wave-travelling-16-rigid-0.1",
+    "mixed-blast-16-fixed-local": "openmhd-m4-ls1-mixed-blast-16-fixed-local.1",
+    "wave-standing-8-fixed-2": "openmhd-m4-ls1-wave-standing-8-fixed-2.1",
+    "mixed-vortex-16-fixed-local": "openmhd-m4-ls1-mixed-vortex-16-fixed-local.1"
+  }
+}

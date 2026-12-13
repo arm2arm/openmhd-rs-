@@ -1,0 +1,76 @@
+{
+  "source": "08a8b196c178402c16dbe922a8dfde9812f951cf",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--check"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--locked",
+        "-p",
+        "mhd-vector-pot",
+        "--lib",
+        "moving3::local_steps::tests"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "-p",
+        "mhd-vector-pot",
+        "--example",
+        "m2c-c03-initial",
+        "--example",
+        "m2c-alfven"
+      ],
+      "status": 0
+    }
+  ],
+  "programs": {
+    "m2c-c03-initial": {
+      "sha256": "4ae1d5fb4d8b8444de7e08d75b7df063ecffe2a14914e7296a0d411debd8d01e",
+      "packed_sha256": "82669ab46530c950c0a5f572037e1ee1cf25a15a6fb41609b8e48aed41d64857"
+    },
+    "m2c-alfven": {
+      "sha256": "bf811619ed137d7003d898e25de4a11a7ddfd712cccbc18ccfdddc24fb3b715c",
+      "packed_sha256": "965bbfcf74e4bcfa55914a0257a404f4bd996c033c1e31f80558eb99c71fd7d9"
+    }
+  },
+  "passed": true,
+  "workflow": "openmhd-m4-local-build-08a8b196.1",
+  "build_log_sha256": "ff25e047ecf3d771c52d99f1d142f6e832ba170373a3a43755e90cfe08560d79",
+  "focused_tests": [
+    "test moving3::local_steps::tests::failed_exchange_does_not_change_published_checkpoint ... ok",
+    "test moving3::local_steps::tests::macro_clock_separates_limits_in_one_refined_bin ... ok",
+    "test moving3::local_steps::tests::one_bin_has_the_global_checkpoint_and_injection ... ok",
+    "test moving3::local_steps::tests::real_mixed_hierarchy_restarts_with_pending_face_fluxes ... ok",
+    "test moving3::local_steps::tests::reciprocal_posting_includes_periodic_images_and_deferred_entropy ... ok",
+    "test moving3::local_steps::tests::restart_preserves_prior_dual_energy_injection ... ok",
+    "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 106 filtered out; finished in 2.48s"
+  ]
+}
