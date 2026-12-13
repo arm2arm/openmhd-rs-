@@ -2146,3 +2146,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **12:04:06 · Codex (user, in this session, approximate UTC)**
 
 > Okay, go for the recommendation steps. Sounds good
+
+**12:49:48 · Codex (user, in this session, approximate UTC)**
+
+> why 109 taking soo long? can we move some computational intensive ci to nnewl2 cluster?
