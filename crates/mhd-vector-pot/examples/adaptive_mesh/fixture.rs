@@ -8,7 +8,7 @@ pub const DT: f64 = 1. / 1_048_576.;
 const FIELD: Vec3 = [0.125, -0.0625, 0.25];
 
 pub fn setup(n: usize, mode: &str, boost: Vec3) -> Result<AdaptiveSteps3> {
-    let patch = mode == "patch";
+    let patch = matches!(mode, "patch" | "field" | "uniform");
     let domain = Domain3 {
         anchor: [0.; 3],
         width: [1.; 3],
@@ -52,13 +52,18 @@ pub fn setup(n: usize, mode: &str, boost: Vec3) -> Result<AdaptiveSteps3> {
         |c| {
             let p: Vec3 =
                 std::array::from_fn(|k| TAU * (c.generator.position[k] + c.centroid_offset[k]));
-            let density = if patch {
+            let density = if matches!(mode, "field" | "uniform") {
+                1.
+            } else if patch {
                 1. + 0.25 * p[0].sin() * (PI * h).sin() / (PI * h)
             } else {
                 1. + 0.18 * p[0].sin() * p[1].cos() + 0.09 * p[2].sin()
             };
             let mut velocity = boost;
             let mut potential = [0.; 3];
+            if mode == "field" {
+                potential[2] = 0.003 * p[0].sin();
+            }
             if !patch {
                 for k in 0..3 {
                     velocity[k] += 0.08 * p[(k + 1) % 3].sin() + 0.04 * p[k].sin();

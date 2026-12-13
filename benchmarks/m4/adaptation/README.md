@@ -139,3 +139,24 @@ Require byte-for-byte equality at the first nonempty ledger and at
 the endpoint, exact cumulative face counts, four edits and positive
 work on each rank. All ranks retain geometry and cell states. This
 tests consistency across layouts, without a scaling claim.
+
+## Magnetic cycling control
+
+For issue #13 also test repeated adaptation without any physical
+evolution. Reuse the patch insert/remove pair eight times at one
+location. Run a uniform control at 4³ and an initially sinusoidal
+A_z = 0.003 sin(2πx) at 4³ and 8³. These three separate workflows
+have unit density, zero velocity and the same mean field and total
+energy prescription as above. Apply the same independent remap,
+closure, mean-field, positivity and budget checks to all 16 edits.
+
+* Uniform B must stay within 2e-12 componentwise at every edit.
+* For the sine, compute the energy of the fluctuating field alone,
+  Σ V |B − B_mean|² / 2. Compare like geometries after each complete
+  cycle. Require the largest fractional deviation to stay below
+  0.05 on the coarse grid and 0.01 on the fine grid. Require the
+  final volume RMS change in B relative to the original fluctuation
+  RMS to decrease at 8³. Report signed energy changes including
+  intermediate insertions. The tolerances are engineering targets
+  for cumulative drift. They do not assert exact preservation of
+  magnetic energy or impose a magnetic correction to the gas budget.

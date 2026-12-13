@@ -106,8 +106,11 @@ fn execute(n: usize, mode: &str, boost: Vec3) -> Result<()> {
     let mut run = setup(n, mode, boost)?;
     let mut out = BufWriter::new(std::io::stdout().lock());
     snapshot(&mut out, run.synchronized(), boost)?;
-    if mode == "patch" {
-        patch(&mut out, &mut run, n)?;
+    if matches!(mode, "patch" | "field" | "uniform") {
+        let cycles = if mode == "patch" { 1 } else { 8 };
+        for _ in 0..cycles {
+            patch(&mut out, &mut run, n)?;
+        }
         out.flush()?;
         return Ok(());
     }
@@ -169,19 +172,19 @@ fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let [mode, n, chart, threads] = args.as_slice() else {
         return Err(
-            "usage: adaptive-mesh patch|mixed|resume|equal|fixed n rest|boost threads".into(),
+            "usage: adaptive-mesh patch|field|uniform|mixed|resume|equal|fixed n rest|boost threads".into(),
         );
     };
     let n: usize = n.parse()?;
     if !matches!(
         (mode.as_str(), n),
-        ("patch", 4 | 8) | ("mixed" | "resume" | "equal" | "fixed", 4)
+        ("patch" | "field", 4 | 8) | ("uniform" | "mixed" | "resume" | "equal" | "fixed", 4)
     ) {
         return Err("unsupported validation case".into());
     }
     let boost = match chart.as_str() {
         "rest" => [0.; 3],
-        "boost" if mode != "patch" => [1., -0.5, 0.25],
+        "boost" if !matches!(mode.as_str(), "patch" | "field" | "uniform") => [1., -0.5, 0.25],
         _ => return Err("invalid boost".into()),
     };
     moving_mesh::parallel::with_threads(threads.parse()?, || execute(n, mode, boost))?
