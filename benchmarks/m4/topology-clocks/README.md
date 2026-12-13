@@ -96,6 +96,18 @@ potential component and cleaning scalar. The boost comparison uses
 the physical primitives alone, since the gauge is frame dependent.
 The last four numbers of the extended cell record are A and phi.
 
+For the full set of 24 runs on Newton, submit
+`sbatch benchmarks/m4/topology-clocks/newton.sbatch` from the repository
+root. The [replay launcher](newton.sbatch) expects a clean checkout,
+Rust 1.85.1, cached Cargo dependencies, Python 3 and a writable results
+directory. It builds offline and runs four groups of six processes.
+Each group must pass the native checks and the Python comparisons before
+the next starts. The output under `results/topology-<job>` includes the
+revision, toolchain, binary digest, logs, reductions and trace hashes.
+The archived runs used isolated source bundles and node-local builds.
+
+For a single comparison use the following commands.
+
 ```sh
 cargo build --locked --release -p mhd-vector-pot --example topology-clocks
 target/release/examples/topology-clocks offset wave rest 8 > rest.log
