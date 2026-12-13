@@ -60,6 +60,35 @@ these diagnostics was 7.518e−16. The strict nonzero test counted
 different numbers of tiny balances on the fixed control. All birth,
 retirement, mixed-face, commit and changing-contact counts agreed.
 
+## Nonuniform gas and magnetic field
+
+On [4b3ecb5ffe](../../../tests/reference/m4_topology_clocks/4b3ecb5ffe/checks.json)
+both Newton job 1741 and REANA completed 15 of 18 runs. Six were uniform
+controls. The table gives upper bounds rounded outwards across both
+platforms. The comparisons use absolute differences at each of the 27
+owners. The shared-clock comparison includes A and the cleaning scalar.
+The last column compares the two finest local resolutions in units of
+the original conserved scales.
+
+| Motion | Local vs shared | Reversed boost | Level 9 vs 10 gas |
+| --- | ---: | ---: | ---: |
+| Between clock ticks | 2.642e−12 | 6.440e−15 | 1.845e−10 |
+| Sheared layer | 3.131e−12 | 6.884e−15 | 1.325e−10 |
+| Fluid advection | 1.566e−11 | 5.108e−15 | 7.610e−10 |
+
+Across the completed runs the endpoint divergence maxima were
+3.769e−5 for the cell linear least-squares operator, 6.663e−5 for the
+arithmetic face sum and 1.404e−4 for the limited face sum. These are
+independent diagnostics in code units. The magnetic field comes from
+the shared-face curl of the potential. Its divergence is not zero
+under those other operators.
+
+All three predictive Lloyd runs stopped at a non-simple moving periodic
+vertex. This initial grid has moved one generator before applying Lloyd
+motion. The remaining intersections can split even though the full
+mesh no longer forms a Cartesian product. This rejection motivated the
+general polygon derivative below.
+
 ## Reproducing the checks
 
 Run `python3 -B benchmarks/m4/topology-clocks/verify_archive.py` from the

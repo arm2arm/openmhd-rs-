@@ -128,3 +128,32 @@ Check both edits against the 1e−10 gas budget and report the change in
 integrated magnetic energy for each. Compare the final 27 cell states
 across the three frames using the same 1e−8 bounds. The shared-clock
 control uses shared steps during the first window only.
+
+## Polygonal one-sided derivatives
+
+On a partially deformed epoch, the plane of a face with generator
+separation d and relative speed u satisfies d · x = |d|²/2. Work in
+the left generator's moving coordinates. The normal speed at a
+point x is α = u · (d − x)/|d|. The centroid and covariance determine
+the integrals of α and xα over the face. Combine these with the normal
+rotation and the Reynolds boundary term for each edge.
+
+The [implementation](../../../crates/moving-mesh/src/three_d/oracle/product/departure/polygon.rs)
+intersects the exact active planes at both endpoints. In the tangent
+plane the other constraints bound transverse edge speed by affine
+functions of position. A surviving edge follows the smallest outward
+bound. For a face opening along a line integrate the positive part of
+the gap between the minimum upper and maximum lower bounds. Split the
+edge exactly where the active bounds change. Two Gauss points on each
+segment integrate the degree-two basis times this affine speed.
+An isolated vertex has zero first-order area. Both incident owners
+use a single oriented moment rate with opposite signs.
+
+Before the new coupled runs, require the ten oriented moments to
+agree with the existing Cartesian formula within 2e−13 on both sides.
+On a partially displaced grid compare to the three-point forward and
+backward differences of independent full rebuilds at h = 2⁻¹⁹ and
+2h, with maximum absolute error below 2e−8. Require area-vector
+closure within 1e−12 of the sum of absolute rates. Only the quadratic
+periodic metric profile uses this additional path. Keep the original
+three Lloyd cases and all error limits.
