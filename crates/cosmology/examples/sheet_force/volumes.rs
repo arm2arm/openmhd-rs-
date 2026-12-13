@@ -72,7 +72,7 @@ mod tests {
     #[test]
     fn exact_potential_matches_direct_averaging_and_differentiates_to_force() {
         for eps in [1. / 8., 1. / 16., 1. / 32.] {
-            for n in [8, 16] {
+            for n in [8, 16, 32] {
                 let layer = Layer::new(eps, n);
                 for k in 0..=2 {
                     for d in [0., 0.015, 0.044, 0.083, 0.11, 0.35, 0.495, 0.5, 0.51, 0.875] {
@@ -108,7 +108,7 @@ mod tests {
     #[test]
     fn force_is_the_difference_across_a_cell_and_work_is_the_mass_derivative() {
         // Deliberately break reflection symmetry with unequal masses and offsets.
-        for n in [8, 16] {
+        for n in [8, 16, 32] {
             let h = 1. / n as f64;
             let layer = Layer::new(1. / 16., n);
             let mut c = Catalogue {

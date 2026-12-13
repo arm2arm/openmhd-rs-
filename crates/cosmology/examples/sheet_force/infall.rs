@@ -111,7 +111,8 @@ pub(super) fn run(args: &[String]) -> Result<()> {
     let n: usize = side.parse()?;
     let count: usize = steps.parse()?;
     let eps: f64 = length.parse()?;
-    if !matches!(n, 8 | 16)
+    // The finer spatial comparison keeps the physical smoothing fixed.
+    if !(matches!(n, 8 | 16) || (n == 32 && eps == 1. / 16.))
         || !matches!(count, 192 | 384)
         || ![1. / 8., 1. / 16., 1. / 32.].contains(&eps)
     {
