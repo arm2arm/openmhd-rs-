@@ -1,0 +1,330 @@
+{
+  "cases": {
+    "birth-uniform-rest": {
+      "elapsed": 0.04542289627715945,
+      "error": "Error: InvalidTopology(\"non-simple moving periodic vertex\")",
+      "exit": 1,
+      "sha256": "4c6cd60b1d3ec1d5c90997da16c2e243940f48b28751cbeaaaa16ebbafdfd17d",
+      "status": "failed",
+      "workflow": "5a12678d-af9c-4541-b2f1-0c7fa6557b57"
+    },
+    "cross-uniform-rest": {
+      "elapsed": 42.37201454397291,
+      "error": "Error: InvalidTopology(\"non-simple moving periodic vertex\")",
+      "exit": 1,
+      "sha256": "e766c9ad6cca831c5784cf365ee9b5f75dd839da71361dbbdee73ffcef3fa2f3",
+      "status": "failed",
+      "workflow": "59546426-7cdd-47da-9723-f3b98a8fbccb"
+    },
+    "death-uniform-rest": {
+      "elapsed": 107.71544569311664,
+      "error": "Error: InvalidTopology(\"non-simple moving periodic vertex\")",
+      "exit": 1,
+      "sha256": "da45e90bf5603edfb978a8f7c531c7a74033b9b2987673e880e75317dd8abdb0",
+      "status": "failed",
+      "workflow": "ec2459fc-5eec-4e5d-aa5b-4dba0677a2ed"
+    },
+    "shear-uniform-rest": {
+      "elapsed": 49.48481830302626,
+      "error": "Error: InvalidTopology(\"non-simple moving periodic vertex\")",
+      "exit": 1,
+      "sha256": "e766c9ad6cca831c5784cf365ee9b5f75dd839da71361dbbdee73ffcef3fa2f3",
+      "status": "failed",
+      "workflow": "f3ffa476-a191-4f2d-a911-0143d5f8c335"
+    },
+    "smooth-uniform-rest": {
+      "elapsed": 4.217773524986114,
+      "exit": 0,
+      "sha256": "5ab126c782bc52516fc29739789feaa250c51f30595a6500ea9e702ab107e4fd",
+      "status": "finished",
+      "workflow": "e927440d-9f68-4bb1-bd2c-372d19d77b75"
+    }
+  },
+  "metrics": {
+    "newton": {
+      "smooth-uniform-rest": {
+        "branches": [
+          {
+            "births": 0,
+            "commits": 4608,
+            "deaths": 0,
+            "deferred": 1664,
+            "gcl": 0.0,
+            "level": 8,
+            "mixed": 4608,
+            "replay": 0.0,
+            "steps": 256,
+            "uniform": 2.22044604925e-16
+          },
+          {
+            "births": 0,
+            "commits": 9216,
+            "deaths": 0,
+            "deferred": 3328,
+            "gcl": 0.0,
+            "level": 9,
+            "mixed": 9216,
+            "replay": 0.0,
+            "steps": 512,
+            "uniform": 2.22044604925e-16
+          },
+          {
+            "births": 0,
+            "commits": 18432,
+            "deaths": 0,
+            "deferred": 6656,
+            "gcl": 0.0,
+            "level": 10,
+            "mixed": 18432,
+            "replay": 0.0,
+            "steps": 1024,
+            "uniform": 2.22044604925e-16
+          }
+        ],
+        "case": "smooth-uniform-rest",
+        "divergence_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pairs": [
+          {
+            "field": 0.0,
+            "gas": 0.0,
+            "signed": 0.0
+          },
+          {
+            "field": 0.0,
+            "gas": 0.0,
+            "signed": 0.0
+          }
+        ],
+        "sha256": "d205a32fcfcaee598fda5962ac3789d55a04f4281a44afb0578657e0ad4035fd"
+      }
+    },
+    "reana": {
+      "smooth-uniform-rest": {
+        "branches": [
+          {
+            "births": 0,
+            "commits": 4608,
+            "deaths": 0,
+            "deferred": 1792,
+            "gcl": 0.0,
+            "level": 8,
+            "mixed": 4608,
+            "replay": 0.0,
+            "steps": 256,
+            "uniform": 2.22044604925e-16
+          },
+          {
+            "births": 0,
+            "commits": 9216,
+            "deaths": 0,
+            "deferred": 3584,
+            "gcl": 0.0,
+            "level": 9,
+            "mixed": 9216,
+            "replay": 0.0,
+            "steps": 512,
+            "uniform": 2.22044604925e-16
+          },
+          {
+            "births": 0,
+            "commits": 18432,
+            "deaths": 0,
+            "deferred": 7168,
+            "gcl": 0.0,
+            "level": 10,
+            "mixed": 18432,
+            "replay": 0.0,
+            "steps": 1024,
+            "uniform": 2.22044604925e-16
+          }
+        ],
+        "case": "smooth-uniform-rest",
+        "divergence_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pairs": [
+          {
+            "field": 0.0,
+            "gas": 0.0,
+            "signed": 0.0
+          },
+          {
+            "field": 0.0,
+            "gas": 0.0,
+            "signed": 0.0
+          }
+        ],
+        "sha256": "5ab126c782bc52516fc29739789feaa250c51f30595a6500ea9e702ab107e4fd"
+      }
+    }
+  },
+  "newton": {
+    "archive": "641ae78704eee63af1b72c7f0760cd05d74d93649772dd6507899d7757176391",
+    "binary": "1e3471476acd8f19b7fedcfb032121cd3637aea7424835e106e8de578d71ad59",
+    "cargo": {
+      "1736": {
+        "launcher_error": "Failed to serialize launcher receipt after Cargo returned success",
+        "log": "d7171c53c9f2c312da3591dd0156c21ffc627e414c612d7bd4f92daf6a00da2c",
+        "targets": 2,
+        "tests": {
+          "failed": 0,
+          "ignored": 0,
+          "passed": 2
+        }
+      },
+      "1737": {
+        "launcher_error": "Failed to serialize launcher receipt after Cargo returned success",
+        "log": "feef37265d9721f14d39a1bc481c0d19e62534056c3444c47db9a2fe20aa50ff",
+        "targets": 70,
+        "tests": {
+          "failed": 0,
+          "ignored": 10,
+          "passed": 874
+        }
+      }
+    },
+    "cases": {
+      "birth-uniform-rest": {
+        "error": "Error: InvalidTopology(\"non-simple moving periodic vertex\")",
+        "log": "4c6cd60b1d3ec1d5c90997da16c2e243940f48b28751cbeaaaa16ebbafdfd17d"
+      },
+      "cross-uniform-rest": {
+        "error": "Error: InvalidTopology(\"non-simple moving periodic vertex\")",
+        "log": "e766c9ad6cca831c5784cf365ee9b5f75dd839da71361dbbdee73ffcef3fa2f3"
+      },
+      "death-uniform-rest": {
+        "error": "Error: InvalidTopology(\"non-simple moving periodic vertex\")",
+        "log": "da45e90bf5603edfb978a8f7c531c7a74033b9b2987673e880e75317dd8abdb0"
+      },
+      "shear-uniform-rest": {
+        "error": "Error: InvalidTopology(\"non-simple moving periodic vertex\")",
+        "log": "e766c9ad6cca831c5784cf365ee9b5f75dd839da71361dbbdee73ffcef3fa2f3"
+      },
+      "smooth-uniform-rest": {
+        "log": "d205a32fcfcaee598fda5962ac3789d55a04f4281a44afb0578657e0ad4035fd"
+      }
+    },
+    "inputs": "304796a6c9dbd6ad22cf761b8245de415668be26844699016dc79d31f614abf8"
+  },
+  "reana": {
+    "event-build": {
+      "binary": "fa576bb7e6312625ff08201c4b883c620f5daa8a6d6d0bdf9e09c8c79d0344e3",
+      "build": "39736b1e07a2ec57cb988f36dd967a680578f730179f894f4cfebffa275b36f7",
+      "commands": [
+        {
+          "command": [
+            "cargo",
+            "build",
+            "--locked",
+            "--release",
+            "-p",
+            "mhd-vector-pot",
+            "--example",
+            "topology-clocks"
+          ],
+          "sha256": "fc46dd7b221d43fc2ef29119897f7c222dc072cc14f3ced14cf9db5fc8efbd51",
+          "status": 0
+        },
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "--release",
+            "-p",
+            "mhd-vector-pot",
+            "--test",
+            "m2c_coupled",
+            "local_event_registers"
+          ],
+          "sha256": "d12856b631ff57d418259001e1217a68f915547d380780022f8616f6cc1074aa",
+          "status": 0
+        },
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "--release",
+            "-p",
+            "mhd-vector-pot",
+            "--lib",
+            "source_and_topology_do_not_interrupt"
+          ],
+          "sha256": "38858d10976bd00737cf88c9674fedbde2e26fbbe29a29fe08c14c3650e55865",
+          "status": 0
+        }
+      ],
+      "snapshot": "bc2042fde8b2d5b243268b7f8638da5e0eaeaf4439b592d6e3135da5dee52ba1",
+      "status": "finished",
+      "test_environment": {},
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 2
+      },
+      "workflow": "49b44681-3d88-4989-b5b2-55d99ef5402c"
+    },
+    "suite-opt1": {
+      "build": "56f3ca7ff6aaaaa1d03d7dc73a4055f966530602ada098087f3a99f5b76affc7",
+      "commands": [
+        {
+          "command": [
+            "cargo",
+            "fmt",
+            "--check"
+          ],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0
+        },
+        {
+          "command": [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "sha256": "bd617e45e401f2d0c689578f21ef5be12c1789cda1602667bd05e37cdcddfda9",
+          "status": 0
+        },
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--workspace",
+            "--locked",
+            "--no-fail-fast"
+          ],
+          "sha256": "8f3e6f4e5bddb89f71e2bb1e83fe59e1a2b47556f4c39f78e5d6f343950d07d2",
+          "status": 0
+        }
+      ],
+      "snapshot": "05bab67ec246675e0871734e3acb73739e606b1b8ffa04d2cee54f19b76d1ab2",
+      "status": "finished",
+      "test_environment": {
+        "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS": "true",
+        "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+        "CARGO_PROFILE_TEST_OVERFLOW_CHECKS": "true"
+      },
+      "tests": {
+        "failed": 0,
+        "ignored": 10,
+        "passed": 874
+      },
+      "workflow": "47661f9e-0c20-43a4-b986-fff5223e1e33"
+    }
+  },
+  "source": "ff7e80ed0c9f4ffd22be1ac7cffb3689ea491151",
+  "traces_sha256": "768008082bbf59e3e8408ed9fefad246e9f0ec4693cb5c07d5c43f708b1bf10c"
+}
