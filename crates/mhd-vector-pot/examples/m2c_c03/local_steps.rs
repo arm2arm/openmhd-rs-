@@ -3,13 +3,43 @@ use super::{
     PATH_IMAGE_BUDGET, Result, Segment, Targets, checkpoint_digest, initialize_case,
     publish_checkpoint, words, write_endpoint,
 };
-use mhd_vector_pot::moving3::local_steps::LocalSteps3;
+use mhd_vector_pot::moving3::local_steps::{LocalQuadrature3, LocalSteps3};
 use std::{fs, io::Write, time::Instant};
 
 pub(super) const OPTION: &str = "--mhd-local-steps-v1";
 pub(super) const SPLIT: &str = "--half-box-clocks-v1";
 
-fn schema(case: &EvolutionCase<'_>, split: bool) -> Result<&'static str> {
+pub(super) fn quadrature(
+    args: &[String],
+    drift_local: bool,
+) -> Result<(LocalQuadrature3, &[String])> {
+    let rule = match args.first().map(String::as_str) {
+        Some("--shared-stages-v1") => LocalQuadrature3::SharedStages,
+        Some("--wide-shared-stages-v1") => LocalQuadrature3::SharedStagesWide,
+        _ => return Ok((LocalQuadrature3::Midpoint, args)),
+    };
+    if !drift_local {
+        return Err("shared stages require local Drift clocks".into());
+    }
+    Ok((rule, &args[1..]))
+}
+
+fn schema(case: &EvolutionCase<'_>, split: bool, rule: LocalQuadrature3) -> Result<&'static str> {
+    if rule != LocalQuadrature3::Midpoint {
+        if case.face != FluxProfile::Drift || case.dual {
+            return Err("shared stages require total-energy Drift".into());
+        }
+        return match (rule, split) {
+            (LocalQuadrature3::SharedStages, false) => Ok("openmhd-c03-drift-shared-stages-v1"),
+            (LocalQuadrature3::SharedStages, true) => {
+                Ok("openmhd-c03-drift-shared-stages-half-box-v1")
+            }
+            (LocalQuadrature3::SharedStagesWide, false) => {
+                Ok("openmhd-c03-drift-wide-shared-stages-v1")
+            }
+            _ => Err("wide shared stages require automatic clocks".into()),
+        };
+    }
     match (case.face, case.dual, split) {
         (FluxProfile::Compact, _, false) => Ok("openmhd-c03-mhd-local-steps-v1"),
         (FluxProfile::Drift, false, false) => Ok("openmhd-c03-drift-local-steps-v1"),
@@ -43,8 +73,9 @@ pub(super) fn evolve(
     case: &EvolutionCase<'_>,
     segment: Option<Segment<'_>>,
     split: bool,
+    rule: LocalQuadrature3,
 ) -> Result<()> {
-    let schema = schema(case, split)?;
+    let schema = schema(case, split, rule)?;
     if case.audit || case.watch.is_some() {
         return Err(
             "MHD local stepping has its own event trace and requires evolve, segment or resume"
@@ -85,6 +116,7 @@ pub(super) fn evolve(
             || reader.bytes()? != case.checkpoint_identity()
             || reader.boolean()? != case.dual
             || local.is_finished()
+            || local.quadrature() != rule
             || local.synchronized().face_reconstruction() != case.face.reconstruction()
             || local.synchronized().induction_correction()
                 != InductionCorrection3::MeshScaledResidual
@@ -119,7 +151,7 @@ pub(super) fn evolve(
         } else {
             initial
         };
-        let mut local = LocalSteps3::new(initial, end, cap)?;
+        let mut local = LocalSteps3::new(initial, end, cap)?.with_quadrature(rule)?;
         if split {
             let caps = local
                 .synchronized()

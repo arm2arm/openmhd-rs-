@@ -83,6 +83,15 @@ fn reciprocal_posting_includes_periodic_images_and_deferred_entropy() {
 }
 
 fn wave(moving: bool) -> PeriodicMhd3 {
+    let sim = total_wave(moving);
+    if moving {
+        sim
+    } else {
+        sim.with_dual_energy(DualEnergy::V1).unwrap()
+    }
+}
+
+fn total_wave(moving: bool) -> PeriodicMhd3 {
     let domain = Domain3 {
         anchor: [0.; 3],
         width: [1.; 3],
@@ -105,7 +114,7 @@ fn wave(moving: bool) -> PeriodicMhd3 {
         })
         .collect();
     let wave = ObliqueWave3::Standing;
-    let sim = PeriodicMhd3::from_conserved_integrals_with_projected_field(
+    PeriodicMhd3::from_conserved_integrals_with_projected_field(
         domain,
         &generators,
         velocity,
@@ -117,12 +126,139 @@ fn wave(moving: bool) -> PeriodicMhd3 {
         },
         |g, i| wave.sample(g, i, 0.).map(|w| (w.state, w.mean_field)),
     )
-    .unwrap();
-    if moving {
-        sim
-    } else {
-        sim.with_dual_energy(DualEnergy::V1).unwrap()
+    .unwrap()
+}
+
+#[test]
+fn shared_stages_integrate_affine_slow_rates_and_preserve_the_depth_bound() {
+    for (a, b) in [(-2., 4.), (0., 0.), (7., -12.)] {
+        assert_eq!(slow_average(a, a + 0.75 * b), a + 0.5 * b);
     }
+    assert_eq!(macro_limit([1., 4.].into_iter(), 2. / 3.), 3. * 0.875);
+    assert_eq!(macro_limit([1., 100.].into_iter(), 2. / 3.), 8. * 0.875);
+}
+
+#[test]
+fn shared_stages_leave_single_and_deeper_clocks_unchanged() {
+    let h = 1. / 2048.;
+    assert!(
+        LocalSteps3::new(wave(false), h, h)
+            .unwrap()
+            .with_quadrature(LocalQuadrature3::SharedStages)
+            .is_err()
+    );
+    for split in [false, true] {
+        let run = |rule| {
+            let sim = total_wave(false);
+            let caps = sim
+                .geometry()
+                .cells()
+                .iter()
+                .map(|c| {
+                    if split && c.generator.position[0] < 0.5 {
+                        h / 4.
+                    } else {
+                        h
+                    }
+                })
+                .collect();
+            let mut local = LocalSteps3::new(sim, h, h)
+                .unwrap()
+                .with_cell_step_caps(caps)
+                .unwrap()
+                .with_quadrature(rule)
+                .unwrap();
+            let mut events = vec![];
+            while !local.is_finished() {
+                events.push(local.advance(100_000).unwrap());
+            }
+            assert_eq!(events.len(), if split { 8 } else { 1 });
+            (
+                events,
+                local.synchronized().local_parent_checkpoint(&[]).unwrap(),
+            )
+        };
+        assert_eq!(
+            run(LocalQuadrature3::Midpoint),
+            run(LocalQuadrature3::SharedStages)
+        );
+    }
+}
+
+#[test]
+fn shared_stages_preserve_all_three_pending_restarts_and_fast_face_counts() {
+    let h = 1. / 2048.;
+    let n = 8usize;
+    let faces = 3 * n.pow(3);
+    let fine = faces / 2 + n.pow(2);
+    let sim = total_wave(false);
+    let caps = sim
+        .geometry()
+        .cells()
+        .iter()
+        .map(|c| {
+            if c.generator.position[0] < 0.5 {
+                h / 2.
+            } else {
+                h
+            }
+        })
+        .collect();
+    let mut local = LocalSteps3::new(sim, h, h)
+        .unwrap()
+        .with_cell_step_caps(caps)
+        .unwrap()
+        .with_quadrature(LocalQuadrature3::SharedStages)
+        .unwrap();
+    let mut saved = vec![];
+    let mut history = vec![];
+    for i in 0..4 {
+        let e = local.advance(100_000).unwrap();
+        assert_eq!(e.cells_per_bin, [256, 256, 0, 0]);
+        assert_eq!(e.rejected_trials, 0);
+        assert_eq!(e.committed_cells, [0, 256, 0, 512][i]);
+        assert_eq!(e.committed_faces, [0, fine, 0, faces][i]);
+        assert_eq!(
+            e.committed_mixed_faces,
+            [0, 2 * n.pow(2), 0, 2 * n.pow(2)][i]
+        );
+        assert_eq!(e.sampled_faces, [faces, 0, faces, 0][i]);
+        assert_eq!(e.projections, [2, 0, 1, 0][i]);
+        assert_eq!(e.riemann_solves, [faces, 0, faces, faces][i]);
+        assert_eq!(local.pending_cells() > 0, i == 1 || i == 2);
+        assert!(e.budget.iter().all(|v| v.abs() <= 1e-10));
+        history.push(e);
+        if i < 3 {
+            saved.push(local.checkpoint_bytes(b"shared").unwrap());
+        }
+    }
+    let terminal = local.checkpoint_bytes(&[]).unwrap();
+    for (i, bytes) in saved.iter().enumerate() {
+        let (mut resumed, meta) = LocalSteps3::from_checkpoint(bytes).unwrap();
+        assert_eq!(resumed.quadrature(), LocalQuadrature3::SharedStages);
+        assert_eq!(resumed.checkpoint_bytes(&meta).unwrap(), *bytes);
+        for expected in &history[i + 1..] {
+            assert_eq!(&resumed.advance(100_000).unwrap(), expected);
+        }
+        assert_eq!(resumed.checkpoint_bytes(&[]).unwrap(), terminal);
+    }
+    let (trial, _) = LocalSteps3::from_checkpoint(&saved[1]).unwrap();
+    assert!(trial.with_quadrature(LocalQuadrature3::Midpoint).is_err());
+    let (mut invalid, _) = LocalSteps3::from_checkpoint(&saved[1]).unwrap();
+    let state = invalid.hierarchy.as_mut().unwrap();
+    let j = state
+        .schedule
+        .faces
+        .iter()
+        .position(|&[l, r]| state.schedule.bins[l] == 0 && state.schedule.bins[r] == 0)
+        .unwrap();
+    state.face_sample[j].midpoint_tick = state.clock.ticks() / 2;
+    assert!(LocalSteps3::from_checkpoint(&invalid.checkpoint_bytes(&[]).unwrap()).is_err());
+    let wide = local
+        .with_quadrature(LocalQuadrature3::SharedStagesWide)
+        .unwrap();
+    let (wide, _) = LocalSteps3::from_checkpoint(&wide.checkpoint_bytes(&[]).unwrap()).unwrap();
+    assert_eq!(wide.quadrature(), LocalQuadrature3::SharedStagesWide);
 }
 
 #[test]
