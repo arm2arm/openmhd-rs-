@@ -106,7 +106,11 @@ enum ForceProfile {
 enum Timestep {
     Logarithmic,
     Acceleration(f64),
-    Block { eta: f64, maximum_bin: u8 },
+    Block {
+        eta: f64,
+        maximum_bin: u8,
+        fuse_kicks: bool,
+    },
 }
 
 fn force_mesh(side: usize, length: f64, profile: ForceProfile) -> Result<ParticleMesh> {
@@ -140,13 +144,18 @@ fn run(args: &[String]) -> Result<()> {
         [option, eta, rest @ ..] if option == "--acceleration-step" => {
             (Timestep::Acceleration(eta.parse()?), rest)
         }
-        [option, eta, maximum_bin, rest @ ..] if option == "--block-step" => (
-            Timestep::Block {
-                eta: eta.parse()?,
-                maximum_bin: maximum_bin.parse()?,
-            },
-            rest,
-        ),
+        [option, eta, maximum_bin, rest @ ..]
+            if option == "--block-step" || option == "--block-step-fused" =>
+        {
+            (
+                Timestep::Block {
+                    eta: eta.parse()?,
+                    maximum_bin: maximum_bin.parse()?,
+                    fuse_kicks: option == "--block-step-fused",
+                },
+                rest,
+            )
+        }
         _ => (Timestep::Logarithmic, args),
     };
     if let Timestep::Acceleration(eta) | Timestep::Block { eta, .. } = timestep {
@@ -172,7 +181,7 @@ fn run(args: &[String]) -> Result<()> {
     else {
         return Err(concat!(
             "usage: cosmology-box [--threads N] [--gaussian-split SOFTENING | --gaussian-split-tsc SOFTENING] ",
-            "[--acceleration-step ETA | --block-step ETA MAXIMUM_BIN] ",
+            "[--acceleration-step ETA | --block-step ETA MAXIMUM_BIN | --block-step-fused ETA MAXIMUM_BIN] ",
             "INPUT BOX_LENGTH MESH_SIDE OMEGA_M H0 G ",
             "INITIAL_A MAX_LOG_STEP OUTPUT_EPOCHS OUTPUT_DIRECTORY"
         )
@@ -232,10 +241,19 @@ fn run(args: &[String]) -> Result<()> {
             )?;
             Some(log)
         }
-        Timestep::Block { eta, maximum_bin } => {
+        Timestep::Block {
+            eta,
+            maximum_bin,
+            fuse_kicks,
+        } => {
+            let scheme = if fuse_kicks {
+                "gaussian-split-adaptive-block-fused-v1"
+            } else {
+                "gaussian-split-adaptive-block-v1"
+            };
             writeln!(
                 header,
-                "timestep=gaussian-split-adaptive-block-v1\nacceleration_step_eta={eta:.17e}\nmaximum_bin={maximum_bin}"
+                "timestep={scheme}\nacceleration_step_eta={eta:.17e}\nmaximum_bin={maximum_bin}"
             )?;
             let mut log = BufWriter::new(fs::File::create_new(dir.join("block_timesteps.csv"))?);
             writeln!(
@@ -271,8 +289,16 @@ fn run(args: &[String]) -> Result<()> {
                         "{steps},{start:.17e},{ceiling:.17e},{target:.17e},{g_max:.17e}"
                     )?;
                 }
-                Timestep::Block { eta, maximum_bin } => {
-                    let report = system.block_step_to(ceiling, eta, maximum_bin)?;
+                Timestep::Block {
+                    eta,
+                    maximum_bin,
+                    fuse_kicks,
+                } => {
+                    let report = if fuse_kicks {
+                        system.block_step_fused_to(ceiling, eta, maximum_bin)?
+                    } else {
+                        system.block_step_to(ceiling, eta, maximum_bin)?
+                    };
                     let log = timestep_log.as_mut().unwrap();
                     for (bin, (particles, pairs)) in report
                         .particles_per_bin

@@ -126,6 +126,40 @@ fn block_clocks_refine_close_periodic_pair_and_conserve_momentum() {
 }
 
 #[test]
+fn fused_kicks_share_the_dyadic_clock_and_reduce_pair_evaluations() {
+    let (background, particles) = clock_fixture();
+    let mut separate =
+        ComovingSystem::new(background, clock_mesh(), 1., particles.clone()).unwrap();
+    let mut fused = ComovingSystem::new(background, clock_mesh(), 1., particles).unwrap();
+    for end in [1.004, 1.008] {
+        let base = separate.block_step_to(end, 0.001, 12).unwrap();
+        let grouped = fused.block_step_fused_to(end, 0.001, 12).unwrap();
+        assert_eq!(base.particles_per_bin, grouped.particles_per_bin);
+        assert_eq!(base.mesh_evaluations, grouped.mesh_evaluations);
+        assert_eq!(base.finest_intervals, grouped.finest_intervals);
+        assert_eq!(
+            grouped.pair_kicks_per_bin.last(),
+            Some(&(u64::from(grouped.finest_intervals) + 1))
+        );
+        assert!(
+            grouped.pair_kicks_per_bin.iter().sum::<u64>()
+                < base.pair_kicks_per_bin.iter().sum::<u64>()
+        );
+        assert_eq!(fused.scale_factor(), end);
+        for (a, b) in separate.particles().iter().zip(fused.particles()) {
+            for (x, y) in a
+                .position()
+                .into_iter()
+                .chain(a.canonical_momentum())
+                .zip(b.position().into_iter().chain(b.canonical_momentum()))
+            {
+                assert!((x - y).abs() <= 3e-14, "{x} versus {y}");
+            }
+        }
+    }
+}
+
+#[test]
 fn block_step_failure_and_restart_keep_synchronized_state() {
     let (background, particles) = clock_fixture();
     let mut system = ComovingSystem::new(background, clock_mesh(), 1., particles.clone()).unwrap();

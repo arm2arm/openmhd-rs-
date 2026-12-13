@@ -14,22 +14,26 @@ from gadget_snapshot import snapshot_header
 from run_adaptive_interval import pin, read, require, save
 
 
-IC_GENERATOR_PARAMETERS = {
+EXCLUDED_PARAMETERS = {
     "NSample", "GridSize", "Seed", "SphereMode", "PowerSpectrumType",
     "ReNormalizeInputSpectrum", "PrimordialIndex", "ShapeGamma", "Sigma8",
     "PowerSpectrumFile", "InputSpectrum_UnitLength_in_cm",
+    "ActivePartFracForPMinsteadOfEwald",
 }
 
 
 def build_parameters(folder, settings, epochs, wall_seconds):
+    require(len(epochs) >= 2 and all(math.log(b / a) >= settings["MaxSizeTimestep"]
+                                   for a, b in zip(epochs, epochs[1:])),
+            "output spacing covers the native maximum timestep")
     source = Path("gadget_c1_box128.txt")
     values = {}
     for line in source.read_text().splitlines():
         parts = line.split()
-        if parts and not line.startswith("%") and parts[0] not in IC_GENERATOR_PARAMETERS:
+        if parts and not line.startswith("%") and parts[0] not in EXCLUDED_PARAMETERS:
             require(len(parts) == 2 and parts[0] not in values, "unique original GADGET parameter")
             values[parts[0]] = parts[1]
-    values.update(settings, InitCondFile="../initial.hdf5", OutputDir="output",
+    values.update(settings, InitCondFile="../initial", OutputDir="output",
                   TimeMax=epochs[-1], TimeLimitCPU=wall_seconds, CpuTimeBetRestartFile=1200)
     parameters = folder / "parameters.txt"
     parameters.write_text("".join(f"{key} {value}\n" for key, value in values.items()))
