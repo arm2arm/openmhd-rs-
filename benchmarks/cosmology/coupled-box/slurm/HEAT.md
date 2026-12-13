@@ -55,3 +55,47 @@ native fine heat to coarse heat separate from the ratio after combining
 cells. The increase from combining cells is velocity variance. It
 provides no evidence of extra irreversible heating. Neither comparison
 establishes a resolved shock or an order of convergence.
+
+## Identify the local loss
+
+[Reconstruct the work](review_local.py) with
+`python3 benchmarks/cosmology/coupled-box/slurm/review_local.py`.
+This second reduction uses the archived masses, momenta and positions.
+It evaluates the layer potential independently of the Rust real-space
+integrals. Sum paired positive and negative modes in the unit periodic
+box, omit the mean, and apply −1/(π k²) to each mass coefficient for
+G = 1. Each finite gas layer contributes sin(π k/N)/(π k/N) as a
+source or target. A particle layer and an interface are points in x.
+The multiplier for spline smoothing is the integral of
+sin(2π k r)/(2π k r) over the normalized radial shell masses. Use
+128 Gauss–Legendre nodes on each of the two polynomial pieces of the
+[spline](../../../../crates/cosmology/examples/sheet-force.rs). Compare
+256 with 512 positive modes.
+
+Measure the rightward mass J at each face from cumulative changes of
+mass to its left. Reflection fixes zero net transport at the periodic
+seam and the central face. For one cell, let Fₗ, Fᵣ and V be the
+endpoint averages of a times the potential on the left face, right
+face and gas volume. The measured gas work splits exactly into
+
+$$
+W = \tfrac12(J_l+J_r)(F_l-F_r)
+   +(J_l-J_r)\left[\tfrac12(F_l+F_r)-V\right].
+$$
+
+The first term uses the mean transported mass and the potential drop
+across the cell. The second measures the difference between the average
+face potential and the volume average. Recover the kinetic energy change
+of the two gravity kicks from the initial and final gas velocities and
+the volume acceleration N times the face potential drop at each
+endpoint, using the original kick durations. Subtract that kinetic
+energy change from W to get the gravity contribution to thermal energy.
+Convert to K with N(γ−1)/ρ^γ at the new density. Subtract this change
+before recovering the contribution of the fluid step, which includes
+advection. Cumulative sums follow a fixed spatial plane, not a fluid
+parcel. These diagnostics cannot predict a changed trajectory.
+
+Check the recorded potential energy, face work, transported mass,
+symmetry, recombined K and the work split to 10⁻¹⁰ in their recorded
+units. Require a change below 10⁻⁷ in every cumulative contribution
+under mode doubling. These are consistency checks on saved data only.

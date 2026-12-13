@@ -713,3 +713,34 @@ Even at matched resolution the close density profiles conceal a large
 difference in thermal energy. Combining cells transfers unresolved
 kinetic energy into the inferred heat. Compare mass, momentum, energy
 and entropy separately when changing the mesh.
+
+## Local heat loss during first crossing
+
+A separate [Fourier reduction](slurm/HEAT.md#identify-the-local-loss)
+reconstructed the layer potential from the measured gas and particle
+positions and masses. Across [3,087 accepted intervals](../../../tests/reference/c2_coupled_box/27553dae41/local.json),
+the largest absolute differences in binding energy and gas work were
+1.01 × 10⁻¹⁶ and 6.23 × 10⁻¹⁷ in box units. The entropy histories
+closed to 1.47 × 10⁻¹² of initial K. Doubling the number of positive
+modes from 256 to 512 changed the cumulative terms by less than
+9.81 × 10⁻¹⁴.
+
+At the minimum K in the 384-step trajectories, the three columns of
+changes sum to K/K₀ − 1. Each follows the affected spatial plane from
+the beginning of that run.
+
+| Side and reconstruction | a | Plane | Fluid update | Work from mean mass flux minus kinetic kicks | Potential curvature | K/K₀ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 16 Drift | 0.62500 | 7 | +2.40921 | −3.14573 | +0.41276 | 0.67624 |
+| 16 limited linear | 0.62500 | 8 | +2.41941 | −3.17553 | +0.41115 | 0.65503 |
+| 32 Drift | 0.37957 | 17 | −0.01712 | −0.12694 | −0.00500 | 0.85095 |
+| 32 limited linear | 0.58044 | 19 | +0.16552 | −0.26870 | −0.01656 | 0.88026 |
+
+In the 32³ Drift run the largest local loss comes before first
+crossing. Gravity accounts for 0.13193 of the 0.14905 decrease.
+In the limited-linear calculation, positive gas transport partly
+offsets the source loss. The small curvature term alone cannot
+account for either 32³ minimum. The next controlled comparison must
+test the impulse and the measured face mass flux together, preserve
+reciprocal momentum and potential energy, and track the minimum K
+on every step. A pressure floor would obscure the effect.
