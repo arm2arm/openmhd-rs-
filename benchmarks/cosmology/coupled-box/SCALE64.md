@@ -45,3 +45,11 @@ SHA-256 hashes against the softening sweep, plus all original per-run
 physical checks. Only then repeat the 64³ tests. Preserve the thresholds,
 cost limits, clock settings and analysis. Record content hashes for the
 separate code and campaign revisions.
+
+## Release test correction
+
+The first capacity build failed compiling the
+new example test, also present in the first sheet build. It called a string method on a boxed error.
+Source `7e65652123` converts the error to text. The release includes the
+additional sheet option. Run the capacity checks on this corrected
+source, with all three 32³ controls and the original physical gates.

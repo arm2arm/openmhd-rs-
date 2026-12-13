@@ -16,7 +16,7 @@ def review(root, preflight):
     pins = build(root, 'eps32-n32')
     pins.update(script=digest(HERE/'scale64.py'), protocol=digest(HERE/'SCALE64.md'))
     commands = read(root/'coupled-build/state/outputs/outputs/build.json')['commands']
-    require(pins['source'].startswith('a6582f0b58') and
+    require(pins['source'].startswith('7e65652123') and
             all('large-geometry-budget' in c['cmd'] for c in commands[2:]), 'capacity build')
     CASES.update({**CASES64, **REPEATS})
     repeat = {}

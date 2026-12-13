@@ -64,3 +64,7 @@ coupled-box --threads 8 crossing 16 64 192 0
 All density, pressure, velocity and entropy columns are means over
 the transverse plane in the simulation's supercomoving units. The
 particle columns use initial mass labels and unwrapped x positions.
+
+Use the corrected release `7e65652123` after the [test compilation
+fix](SCALE64.md#release-test-correction). No initial data or acceptance
+criterion changed.
