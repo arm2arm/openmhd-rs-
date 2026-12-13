@@ -65,3 +65,20 @@ norms of velocity and B against the reference by owner. Require both
 successive orders ≥ 1.8 above a 1e-11 absolute floor and all finest
 errors ≤ 0.005. This estimates temporal error only. A complete period,
 spatial convergence and topology changes are additional tests.
+
+## MPI restart across both Newton nodes
+
+Use the [shared fixture](../../../crates/mhd-vector-pot/examples/moving_bins/fixture.rs)
+for the same wave and gas in 8³ cells, t = 1/512 and two intervals.
+Use a single executable for the serial and MPI paths. Compare the complete
+native checkpoint at the first event with outstanding flux and at the
+endpoint. Use four ranks with 24 threads to write the pending checkpoint,
+then 96 ranks with one thread to resume. Also run the full trajectory on
+96 ranks for both equal and mixed clocks. Require byte equality to serial,
+nonoverlapping 48-core masks per node, identical rank diagnostics, positive
+pressure and the same budget, GCL and solve gates as above. Count exactly
+1,536 owner face computations per evaluation. Equal steps use four
+distributed sweeps, mixed steps eight with two before restart. Initial
+conditions, Lloyd prediction, velocity restaging, geometry and projections
+remain replicated and replay is serial on each rank. These are agreement
+and transport tests. See [parallel.sh](parallel.sh) and [parallel.py](parallel.py).

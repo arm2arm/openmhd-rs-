@@ -1781,6 +1781,17 @@ impl PeriodicMhd3 {
         &mut self,
         dt: f64,
         path_image_budget: Option<usize>,
+        observe: impl FnMut(StepPhase),
+        capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
+    ) -> Result<(StepReport3, T)> {
+        self.step_observing_on::<FINITE_ENDPOINT, T>(dt, path_image_budget, None, observe, capture)
+    }
+
+    fn step_observing_on<const FINITE_ENDPOINT: bool, T>(
+        &mut self,
+        dt: f64,
+        path_image_budget: Option<usize>,
+        ranks: Option<&dyn parallel::layout::Exchange>,
         mut observe: impl FnMut(StepPhase),
         capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
     ) -> Result<(StepReport3, T)> {
@@ -1813,8 +1824,14 @@ impl PeriodicMhd3 {
             None
         };
         observe(StepPhase::GeometryOperators);
-        let accepted =
-            self.advance_to::<FINITE_ENDPOINT, T>(dt, end_time, rebuilt, &mut observe, capture)?;
+        let accepted = self.advance_on::<FINITE_ENDPOINT, T>(
+            dt,
+            end_time,
+            rebuilt,
+            ranks,
+            &mut observe,
+            capture,
+        )?;
         observe(StepPhase::HeunAdvance);
         Ok(accepted)
     }

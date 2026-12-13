@@ -115,6 +115,26 @@ impl MovingSteps3 {
     /// Advance one common tick. When all bins coincide, use the certified
     /// Heun path at that bin width, with a matching Lloyd prediction.
     pub fn advance(&mut self) -> Result<MovingEvent3> {
+        self.advance_on(None)
+    }
+
+    /// Collective face sweeps with replicated gas and geometry. All ranks
+    /// must hold the same native parent and pending ledger. A new weighted
+    /// curve partition is constructed from the moving centroids at each
+    /// common-time sweep. No communicator or owner rank is checkpointed.
+    pub fn advance_with_distributed_faces(
+        &mut self,
+        layout: &dyn parallel::layout::Exchange,
+    ) -> Result<MovingEvent3> {
+        let state = self.checkpoint_bytes(&[])?;
+        layout.agree_bytes(&mhd_io::digest(&[&state]))?;
+        self.advance_on(Some(layout))
+    }
+
+    fn advance_on(
+        &mut self,
+        ranks: Option<&dyn parallel::layout::Exchange>,
+    ) -> Result<MovingEvent3> {
         if self.is_finished() {
             return Err("moving steps reached their endpoint".into());
         }
@@ -147,8 +167,13 @@ impl MovingSteps3 {
                         break Trial { sim, h, metric };
                     }
                     if schedule.finest == 0 {
-                        let (mut event, max_gcl) =
-                            synchronized_step(&mut sim, width, self.budget, schedule.counts)?;
+                        let (mut event, max_gcl) = synchronized_step(
+                            &mut sim,
+                            width,
+                            self.budget,
+                            schedule.counts,
+                            ranks,
+                        )?;
                         enforce_budget(&event.budget)?;
                         enforce_budget(&[max_gcl])?;
                         event.riemann_solves += restaging_solves;
@@ -171,7 +196,7 @@ impl MovingSteps3 {
         };
         let mut event = trial
             .h
-            .advance_on(&mut trial.sim, Some(&mut trial.metric))?;
+            .advance_on(&mut trial.sim, Some(&mut trial.metric), ranks)?;
         event.projection_residual = event.projection_residual.max(startup);
         event.riemann_solves += restaging_solves;
         let max_gcl = trial.metric.max_gcl;

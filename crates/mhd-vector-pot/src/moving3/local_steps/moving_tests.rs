@@ -259,3 +259,71 @@ fn moving_rejection_does_not_modify_the_parent() -> Result<()> {
     assert!(run.with_cell_step_caps(vec![DT; 63]).is_err());
     Ok(())
 }
+
+#[test]
+fn moving_collectives_reproduce_pending_serial_bytes_and_reject_a_bad_exchange() -> Result<()> {
+    use parallel::{
+        layout::{Exchange, LocalLayout},
+        partition::Curve,
+    };
+    struct Corrupt;
+    impl Exchange for Corrupt {
+        fn rank_count(&self) -> NonZeroUsize {
+            NonZeroUsize::new(4).unwrap()
+        }
+        fn rank_curve(&self) -> Curve {
+            Curve::PeanoHilbert
+        }
+        fn agree_bytes(&self, state: &[u8]) -> std::result::Result<(), String> {
+            assert_eq!(state.len(), 32);
+            Ok(())
+        }
+        fn exchange(
+            &self,
+            owners: &[usize],
+            compute: &(dyn Fn(usize) -> std::result::Result<Vec<u8>, String> + Send + Sync),
+        ) -> std::result::Result<Vec<Vec<u8>>, String> {
+            let mut rows = vec![vec![]; owners.len()];
+            for rank in (0..4).rev() {
+                assert!(owners.contains(&rank));
+                for (j, &r) in owners.iter().enumerate() {
+                    if r == rank {
+                        rows[j] = compute(j)?;
+                    }
+                }
+            }
+            rows.swap(0, 1);
+            Ok(rows)
+        }
+    }
+    let mut serial = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;
+    let parent = serial.checkpoint_bytes(b"rank")?;
+    let (mut distributed, _) = MovingSteps3::from_checkpoint(&parent)?;
+    let l = LocalLayout(NonZeroUsize::new(2).unwrap());
+    for _ in 0..2 {
+        assert_eq!(
+            serial.advance()?,
+            distributed.advance_with_distributed_faces(&l)?
+        );
+        assert_eq!(
+            serial.checkpoint_bytes(b"rank")?,
+            distributed.checkpoint_bytes(b"rank")?
+        );
+    }
+    assert!(distributed.pending_cells() > 0);
+    let late = distributed.checkpoint_bytes(b"rank")?;
+    let error = distributed
+        .advance_with_distributed_faces(&Corrupt)
+        .unwrap_err();
+    assert!(error.to_string().contains("face index mismatch"), "{error}");
+    assert_eq!(parent, distributed.checkpoint_bytes(b"rank")?);
+    let (mut next, _) = MovingSteps3::from_checkpoint(&late)?;
+    while !serial.is_finished() {
+        assert_eq!(serial.advance()?, next.advance_with_distributed_faces(&l)?);
+    }
+    assert_eq!(
+        serial.checkpoint_bytes(b"rank")?,
+        next.checkpoint_bytes(b"rank")?
+    );
+    Ok(())
+}

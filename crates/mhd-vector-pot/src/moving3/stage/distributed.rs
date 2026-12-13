@@ -1,4 +1,4 @@
-//! Replicated, stationary metric. Partition only the face Riemann problems.
+//! Replicated metric at a single time. Partition only the face Riemann problems.
 //! MPI runs on the invoking thread, after each rank's local Rayon work.
 use super::{FaceRateSample, OperatorMesh3, Result, Vec3};
 use mhd_io::{Decoder, Encoder};
@@ -17,12 +17,24 @@ pub(super) type Solution = (
 );
 
 fn owners(mesh: &OperatorMesh3, layout: &dyn Exchange) -> Result<Vec<usize>> {
+    let domain = mesh.domain();
     let mut sites: Vec<_> = mesh
         .cells()
         .iter()
         .map(|c| Site {
             id: c.id.entity(),
-            position: c.centroid,
+            // The centroid is represented in its generator's chart and
+            // can lie across a periodic seam after a drift.
+            position: std::array::from_fn(|k| {
+                let x = c.centroid[k];
+                let lo = domain.anchor[k];
+                let w = domain.width[k];
+                if (lo..lo + w).contains(&x) {
+                    x
+                } else {
+                    lo + (x - lo).rem_euclid(w)
+                }
+            }),
             weight: 0,
         })
         .collect();
@@ -45,7 +57,6 @@ fn owners(mesh: &OperatorMesh3, layout: &dyn Exchange) -> Result<Vec<usize>> {
     for site in &mut sites {
         site.weight = site.weight.max(1);
     }
-    let domain = mesh.domain();
     let part = Partition::with_curve(
         &sites,
         domain.anchor,

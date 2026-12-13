@@ -279,7 +279,7 @@ impl LocalSteps3 {
                 Some(None) => Err("MHD local subcycle needs a finer bin".into()),
                 Some(Some(schedule)) if !schedule.mixed() => {
                     let dt = width / f64::from(1u32 << schedule.finest);
-                    synchronized_step(sim, dt, path_image_budget, schedule.counts)
+                    synchronized_step(sim, dt, path_image_budget, schedule.counts, None)
                         .map(|(event, _)| event)
                 }
                 Some(Some(schedule)) => {
@@ -330,8 +330,11 @@ fn synchronized_step(
     dt: f64,
     path_image_budget: usize,
     counts: [usize; MAX_BIN as usize + 1],
+    ranks: Option<&dyn parallel::layout::Exchange>,
 ) -> Result<(LocalEvent3, f64)> {
-    let report = sim.step_with_certified_predictor(dt, path_image_budget)?.0;
+    let report = sim
+        .step_observing_on::<false, _>(dt, Some(path_image_budget), ranks, |_| {}, |_| Ok(()))?
+        .0;
     let injected = sim.dual.as_ref().map_or(0., |d| d.injected);
     let faces = sim.geometry().faces().len();
     Ok((
@@ -417,13 +420,14 @@ impl Hierarchy {
     }
 
     fn advance(&mut self, sim: &mut PeriodicMhd3) -> Result<LocalEvent3> {
-        self.advance_on(sim, None)
+        self.advance_on(sim, None, None)
     }
 
     fn advance_on(
         &mut self,
         sim: &mut PeriodicMhd3,
         mut moving: Option<&mut MovingMetric>,
+        ranks: Option<&dyn parallel::layout::Exchange>,
     ) -> Result<LocalEvent3> {
         let ticks = self.clock.ticks();
         let tick = self.tick + (ticks >> (self.schedule.finest + 1));
@@ -590,22 +594,25 @@ impl Hierarchy {
                 .as_ref()
                 .map(|d| (shadow_entropy.as_slice(), d.params));
             let rates = if synchronized {
-                stage.rates(
+                stage.rates_scheduled::<true>(
                     &shadow,
                     &closed,
                     &sim.model,
                     &sim.velocity,
                     sim.methods.induction,
                     entropy,
+                    ranks,
+                    |_, _| {},
                 )
             } else {
-                stage.rates_observing::<false>(
+                stage.rates_scheduled::<false>(
                     &shadow,
                     &closed,
                     &sim.model,
                     &sim.velocity,
                     sim.methods.induction,
                     entropy,
+                    ranks,
                     |_, _| {},
                 )
             };
