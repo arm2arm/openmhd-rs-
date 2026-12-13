@@ -36,7 +36,7 @@ solver as equal amounts of work.
 | 🟢 Moving Voronoi mesh · smooth periodic 3D | [Fluid velocities and predictive Lloyd corrections](../benchmarks/m4/moving-bins/RESULTS.md#where-the-mesh-moves) passed the independent 4³ irregular and plane-constrained 8³ tests. [Regular waves](galaxy/M2C_GATE_STATUS.md) and a [69-cell transient face](../benchmarks/m2/events/COUPLED.md) have separate evidence. | Full-period jittered and deforming waves, extra boost windows, repeated nonlinear topology changes and complete stage records. |
 | M2c · shocks and transport | See the six-case recovery below. [Planar motion](../benchmarks/m2/planar-motion/README.md) completed 12 regularized/control comparisons. The [new wave and shock runs](../benchmarks/m4/moving-bins/RESULTS.md#analytical-wave-and-shock) with equal and mixed clocks passed 24/24 checks. | Qualify general fluid-driven deformation separately from periodic Cartesian results. |
 | 🟢 Individual timesteps · gas and MHD | [Four levels, automatic CFL and deferred flux](../benchmarks/m4/moving-bins/RESULTS.md#which-clocks-were-tested) passed on moving volumes. The wave's time orders were 2.01–2.08. Two pending restarts matched serial across 4 → 96 ranks. Both [16³ Drift cases](../benchmarks/m4/drift-steps/README.md#quarter-time-comparison) reached t = 1/4. | Reduce the [35–38% extra face work](../benchmarks/m4/drift-steps/README.md#measured-cost-at-comparable-accuracy) at matched accuracy. Test independent gravity clocks. The original varying-cap ladder passed three of eight. |
-| 🟢 Individual timesteps · certified 3D contacts | [Two local bins and three refinement levels](../benchmarks/m4/topology-clocks/RESULTS.md) passed for off-grid crossing, layer shear and fluid motion on 27 cells. Gas transfers stayed with their owners through face birth and retirement. | Test repeated changes on larger nonlinear meshes, MPI ownership and self-gravity. All faces still use the common guarded grid. |
+| 🟢 Individual timesteps · certified 3D contacts | [Two local bins and three refinement levels](../benchmarks/m4/topology-clocks/RESULTS.md) passed for off-grid crossing, layer shear and fluid motion on 27 cells. Gas transfers stayed with their owners through face birth and retirement. | [Five short PM cases](../benchmarks/m4/topology-clocks/GRAVITY.md) passed. Test repeated changes on larger nonlinear meshes, MPI ownership and gravity work. All faces still use the common guarded grid. |
 | M3 · MPI and Rayon | [21 families reproduced serial outputs](M3_PARALLEL_RESULTS.md). [Peano–Hilbert weighting](M3_CURVE_COMPARISON.md) and [96-rank solver comparisons](../benchmarks/cosmology/planar-gas/slurm/README.md) passed. The [adaptive 4 → 48 rank restart](../benchmarks/m4/adaptation/RESULTS.md#two-node-restart-on-96-cores) used all 96 cores, with 154–168 face solves per rank in the continuation. | The 64–65 cell direct run was 6.9% slower than serial. Distribute cell data, projection, reconstruction and pending registers. Measure memory and throughput on larger meshes. |
 | 🟢 Adaptive 3D cell splitting and merging · synchronized periodic MHD | [Seven comparisons](../benchmarks/m4/adaptation/RESULTS.md) checked changing the owner count, gas integrals, A and scalar transfer, curl, mean B, boosted motion, smaller spatial errors and exact restart. [Slice and volume shares](images/adaptive-remap-3d.png). | Limit divergence and mixing over longer runs. Replace global rebuilds with local geometry, migrate owners and test coupled collapse. |
 | M4 / G1–G2 · gravity | [63 static gates](galaxy/STATIC_GRAVITY_COMPARISON_RESULTS.md), [seven force-gradient catalogs](galaxy/G1_FORCE_GRADIENT.md) [22 fixed gas checks](../benchmarks/gravity/gas-blob/MAGNETIC.md) and [seven moving-gas checks](../benchmarks/m4/moving-bins/RESULTS.md#self-gravity). | The [3D two-component pilot](../benchmarks/cosmology/coupled-box/RESULTS.md) now measures reciprocal gravity, potential energy and work of mass transfer. Extend the short moving-volume test to equilibrium, resolved collapse and scalable force accuracy. |
@@ -51,6 +51,17 @@ solver as equal amounts of work.
 | M6 · discs | [Gressel papers and Rust code reviewed](galaxy/M6_DISC_METHODS.md). Unscheduled. | Shear boundaries and gauge, sheet and vertical vacuum gravity, cooling, non-ideal transport, dust drag and diffusion. These are independent of the first gas and dark-matter box. |
 
 ### Latest build and physical checks
+
+The [changing-contact gravity test](../benchmarks/m4/topology-clocks/GRAVITY.md)
+at `6f7901a721` passed five cases on each of Newton and REANA. The same
+source passed 878 workspace tests, all ten separate geometry cases, a
+debug restart and 25 MPI regressions. Two
+local gas bins crossed 20 face births and 20 retirements with 64 live
+particles present. Each platform restarted exactly. A late force
+failure and a rejected history each left the parent checkpoint intact.
+This short serial test retains synchronous gravity. The PM pair-energy
+budget drifted by 0.07583% with either gas schedule. See the
+[independent energy partition](../benchmarks/m4/topology-clocks/GRAVITY.md#why-the-energy-test-stays-open).
 
 The [changing-neighbour solver](../benchmarks/m4/topology-clocks/RESULTS.md#combined-result)
 passed **24/24 cases on each of nnewl2 and REANA**. It retains gas
@@ -316,7 +327,7 @@ eight left margin. Those measurements apply to a = 0.59460–0.60601.
    ([#15](https://github.com/arm2arm/openmhd-rs-/issues/15),
    [#13](https://github.com/arm2arm/openmhd-rs-/issues/13)).
    Extend the [fixed grid checks](../benchmarks/cosmology/coupled-box/RESULTS.md)
-   to clustered forces, moving volumes and changing mesh connectivity.
+   to clustered forces. Extend the [short contact and PM test](../benchmarks/m4/topology-clocks/GRAVITY.md) to repeated events and fluid-selected motion.
    Track the discrepancy between gas energy gain and face work. Separate
    force, time, softening, particle and gas sampling errors. Keep the 100-cell movie archived and
    excluded. Compare [retained PM sources](../benchmarks/m4/adaptation/GRAVITY.md)

@@ -20,9 +20,9 @@ pub struct MovingKick3 {
 }
 
 #[derive(Clone, Debug, PartialEq)]
-pub struct MovingKdk3 {
+pub struct MovingKdk3<E = MovingEvent3> {
     pub opening: MovingKick3,
-    pub events: Vec<MovingEvent3>,
+    pub events: Vec<E>,
     pub closing: MovingKick3,
 }
 
@@ -99,7 +99,26 @@ impl MovingSteps3 {
         dt: f64,
         force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
     ) -> Result<MovingKdk3> {
-        self.advance_kdk_on(dt, force, None)
+        self.advance_kdk_on(dt, force, None, Self::advance)
+    }
+
+    /// Apply two synchronized kicks around local gas steps, allowing
+    /// certified contact changes inside the hydro interval. Each event
+    /// has three recorded levels and a separate review before continuation.
+    /// Only the final accepted hydro state supplies the closing force.
+    /// Stage external particle changes and audit records privately until
+    /// this entire call succeeds, including the closing kick.
+    pub fn advance_kdk_resolving_events(
+        &mut self,
+        dt: f64,
+        limits: CertifiedEventLimits3,
+        force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
+        mut record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
+        mut review: impl FnMut(&EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
+    ) -> Result<MovingKdk3<MovingAdvance3>> {
+        self.advance_kdk_on(dt, force, None, |inner| {
+            inner.advance_resolving_events(limits, &mut record, &mut review)
+        })
     }
 
     /// Collective KDK over replicated gas. Distribute the hydro face work.
@@ -114,15 +133,18 @@ impl MovingSteps3 {
     ) -> Result<MovingKdk3> {
         let start = self.checkpoint_bytes(&dt.to_le_bytes())?;
         layout.agree_bytes(&mhd_io::digest(&[&start]))?;
-        self.advance_kdk_on(dt, force, Some(layout))
+        self.advance_kdk_on(dt, force, Some(layout), |inner| {
+            inner.advance_with_distributed_faces(layout)
+        })
     }
 
-    fn advance_kdk_on(
+    fn advance_kdk_on<E>(
         &mut self,
         dt: f64,
         mut force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
         layout: Option<&dyn parallel::layout::Exchange>,
-    ) -> Result<MovingKdk3> {
+        mut advance: impl FnMut(&mut Self) -> Result<E>,
+    ) -> Result<MovingKdk3<E>> {
         self.check_window(dt)?;
         let mut evaluate = |sim: &PeriodicMhd3| -> Result<Vec<Vec3>> {
             let result = force(sim);
@@ -147,10 +169,7 @@ impl MovingSteps3 {
             .with_cell_step_caps(self.cell_caps.clone())?;
         let mut events = Vec::new();
         while !inner.is_finished() {
-            events.push(match layout {
-                Some(l) => inner.advance_with_distributed_faces(l)?,
-                None => inner.advance()?,
-            });
+            events.push(advance(&mut inner)?);
         }
         let mut sim = inner.into_synchronized()?;
         let g = evaluate(&sim)?;
