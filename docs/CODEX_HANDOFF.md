@@ -2,6 +2,18 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Adaptive PM remap, 13 December 2026 UTC
+
+The [remap comparison](../benchmarks/m4/adaptation/volume/remap/README.md)
+at `a555f1fc6c` ran two active gravity assignments on the same initial
+state. The sparse constrained assignment preserves gas node mass
+through an edit. Its grid-fixed factors are experimental. A one-node
+displacement exposed sensitivity to relative motion. Keep both
+retained sites and uncorrected volume integration as controls.
+Test transporting the correction under translations, shear and mass
+exchange before longer runs. Resolve the residual work budget and
+the separate changing-contact drift. No production default changed.
+
 ## Volume-integrated gravity, 13 December 2026 UTC
 
 Use the [adaptive example and replay commands](../benchmarks/m4/adaptation/volume/README.md)

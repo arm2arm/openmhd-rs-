@@ -3,6 +3,11 @@
 [Method and tests](PLAN.md) · [Overlap diagnostic](OVERLAP.md) ·
 [Changing contact](CONTACT.md) · [Execution records](../../../../tests/reference/m4_volume_cic/0971eb5da1/index.json)
 
+The [adaptive remap comparison](remap/README.md) follows two
+assignments under actual forces. Constraining the gas mass at PM
+nodes suppressed the jump during an edit. A displacement control
+exposed sensitivity to motion relative to the stored correction.
+
 The optional Rust [volume assignment](../../../../crates/cosmology/src/mesh/volume.rs)
 integrates cloud-in-cell (CIC) weights over the actual periodic
 polyhedra. Both gas and live particles deposit on the same gravity

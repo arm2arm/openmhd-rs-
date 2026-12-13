@@ -11,6 +11,8 @@ use joint::{Sources, catalog, checkpoint, initial, resume};
 use mhd_core::dot;
 use mhd_vector_pot::moving3::{PeriodicMhd3, Result};
 
+#[path = "adaptive_gravity/remap.rs"]
+mod remap;
 #[path = "adaptive_gravity/volume.rs"]
 mod volume;
 
@@ -114,6 +116,12 @@ fn main() -> Result<()> {
     if frame == "volume" {
         let side = n.parse()?;
         return moving_mesh::parallel::with_threads(threads.parse()?, || volume::run(mode, side))?;
+    }
+    if matches!(frame.as_str(), "sites" | "balanced") {
+        let side = n.parse()?;
+        return moving_mesh::parallel::with_threads(threads.parse()?, || {
+            remap::run(mode, side, frame)
+        })?;
     }
     if !matches!(
         mode.as_str(),

@@ -79,6 +79,14 @@ solver as equal amounts of work.
 
 ### Latest build and physical checks
 
+The [adaptive gravity checks](../tests/reference/m4_pm_remap/a555f1fc6c/checks.json)
+at `a555f1fc6c` passed 885 workspace tests in 70 suites on nnewl2,
+including all 882 previously enabled tests. All ten separate release
+geometry cases, a debug restart and 25 standalone MPI application tests
+passed. The [remap study](../benchmarks/m4/adaptation/volume/remap/README.md)
+ran 14 one-process cases on each of nnewl2 and REANA with four exact
+restart comparisons. Both systems replayed the full archive.
+
 The [build and regression record](../tests/reference/m4_volume_cic/4fe11a1392/checks.json)
 at `4fe11a1392` covers 882 enabled workspace tests, all ten ignored
 geometry cases run individually in release mode and a debug restart on
@@ -90,9 +98,9 @@ The new volume-force experiments ran with one process per case.
 
 The [64³ vortex with local gas timesteps](../benchmarks/m4/drift-steps/scale/README.md)
 passed both pending-flux restart tests. Fixed and rigid-rest
-continuations reached [event 4,112](../tests/reference/m4_drift/0de1662a25/vortex-64-progress-4112.json)
-on nnewl2, at t = 0.41560 and
-0.41480. All 1,028 accepted intervals per run used both timestep
+continuations reached [event 5,648](../tests/reference/m4_drift/0de1662a25/vortex-64-progress-5648.json)
+on nnewl2, at t = 0.56195 and
+0.55667. All 1,412 accepted intervals per run used both timestep
 levels. These are intermediate values. The [13 accuracy comparisons
 per chart](../benchmarks/m4/drift-steps/scale/REGISTRATION.md) require t = 1.
 The successful earlier C03 comparisons used global steps.
@@ -112,6 +120,14 @@ The recorded density mixing predicts it even with gravity kicks
 disabled. Keeping each donor density on its own piece removed the
 jump to roundoff in a snapshot calculation. Transport of these pieces,
 long-term accuracy and cost are still open. No default changed.
+
+The [constrained weights](../benchmarks/m4/adaptation/volume/remap/README.md)
+preserved the gas mass at PM nodes during edits. The maximum jump at
+8³ fell to 3.15e−14. Total energy still drifted by −5.76e−8 over
+four short intervals. A one-spacing translation with fixed factors
+changed a force component by 0.0306. Translating the correction
+along with the matter restored agreement to roundoff on saved
+states. How to transport it across a deforming flow remains open.
 
 The [changing-contact gravity test](../benchmarks/m4/topology-clocks/GRAVITY.md)
 at `6f7901a721` passed five cases on each of Newton and REANA. The same
@@ -391,9 +407,10 @@ eight left margin. Those measurements apply to a = 0.59460–0.60601.
    to clustered forces. Extend the [short contact and PM test](../benchmarks/m4/topology-clocks/GRAVITY.md) to repeated events and fluid-selected motion.
    Track the discrepancy between gas energy gain and face work. Separate
    force, time, softening, particle and gas sampling errors. Keep the 100-cell movie archived and
-   excluded. Compare [retained PM sources](../benchmarks/m4/adaptation/GRAVITY.md)
-   against a space- and time-refined force reference. Track how
-   sampling errors grow as the gas changes its number of cells.
+   excluded. Extend the [four-interval comparison](../benchmarks/m4/adaptation/volume/remap/README.md)
+   through bulk translation, shearing and gas transfer. Compare
+   transported corrections and retained sources against a time-
+   and space-refined force reference before adding expansion.
 5. **Resolve the nonlinear timestep error** in
    [C1](https://github.com/arm2arm/openmhd-rs-/issues/66). In parallel,
    test the shorter PM clock later in the nonlinear history. Use the

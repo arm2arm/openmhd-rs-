@@ -1,7 +1,10 @@
 //! Cell averages of cloud-in-cell shape functions on a periodic Voronoi mesh.
 //! Each gas density is constant on one validated polyhedron. This opt-in
 //! project discretization leaves the particle-only and TreePM paths separate.
+mod balance;
 mod integrate;
+
+pub use balance::{CicBalance, RemapReport};
 
 use super::{ComovingParticle, Error, ParticleMesh, Vec3, positive};
 use moving_mesh::three_d::{Boundary3, GeometryEpoch3, ValidatedGeometry3};
@@ -26,7 +29,7 @@ pub struct VolumeForces {
 pub struct VolumeEnergy {
     pub deposited: f64,
     pub particle_diagonal: f64,
-    /// Mass derivatives of deposited energy minus the particle diagonal.
+    /// Mass derivatives at fixed weights, after removing the particle diagonal.
     pub gas_potential: Vec<f64>,
     pub particle_potential: Vec<f64>,
 }
