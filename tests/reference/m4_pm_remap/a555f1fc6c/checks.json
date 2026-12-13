@@ -1,0 +1,93 @@
+{
+  "source": "a555f1fc6ca95e471f43359792c676ae048351d0",
+  "motion": {
+    "log": "05f8f0aa7a5d29357876b8547ec50d7b794908716df77d7225f60cc52318ad6a",
+    "elapsed": 30.747113879000608
+  },
+  "restart": {
+    "log": "40d57e45b6e6a900cc1a3cba262168e2aaff31dbb4a6390e762f452cbc66c146",
+    "elapsed": 145.34597074299927
+  },
+  "geometry": {
+    "bounded_h1024": "9048189133190a3255bac7c47156f1e319f82d1fad0992570809f8247e353fa6",
+    "bounded_h128": "8a8889063c0211796436098a8f2f4d526766820390b3f7b57d7cc99f984d4c25",
+    "bounded_h256": "5df0920327843ac6262544c87a567612fa0c3009fd6eccf49dbc3a43050761b6",
+    "bounded_h512": "17d2b2d4abe7c7cb4f95ac4d6191057df7f8dcae8ab47f9338a20731f3d9a00d",
+    "periodic_h1024": "0b75efacbcae6c30e0ca4dca7c2994aabe718d449140c6cbbc2b73594b1b4e5b",
+    "periodic_h128": "8a5f14927cc12f56e441c6deec6f6ff634bc53299edd988621ff457658c5aeeb",
+    "periodic_h256": "4e2fbf770bf8918205017f19d59c335c1e25004b7d16fa2613e7571504061f76",
+    "periodic_h512": "211685ea3e6ec629d7c30df18b0e85687825cb5604730c0010bc4460b83037bd",
+    "rigid_4_cubed_multiple_wraps": "30e5093788c4c902e7851003b9c4038f97365691a7a9f4b2f3e0d7894e21d481",
+    "rigid_8_cubed_multiple_wraps": "23b97c18637b09c82e62f030dc7ac23d495842e1d3b34a218a27b383de21ca07"
+  },
+  "binary": "13c53fed4ee4422b6dc2740200fc135fb72ef617698f480c3001e82fe81e870c",
+  "workspace": {
+    "suite_count": 70,
+    "passed": 885,
+    "ignored_run_separately": 10,
+    "log": "9158ca24883ae19fb368d72bcbda5437d5c6340376b0c4b27cf4f2d99346848c",
+    "inventory_sha256": "f9afd3896224b8649ac4d2d2d5d6cba92645bcecb497d671f886f09fd13d17c1"
+  },
+  "mpi": {
+    "workflow": "8614a4ab-dfe4-4602-8b61-34cc70266a6d",
+    "command": [
+      "cargo",
+      "test",
+      "--manifest-path",
+      "apps/openmhd-mpi/Cargo.toml",
+      "--all-targets",
+      "--all-features",
+      "--locked",
+      "--no-fail-fast"
+    ],
+    "status": 0,
+    "passed": 25,
+    "log": "96f0645a676f15bc7ac8e198d64ff11f0ce7367df481ca2b5054d8b02e3c6732",
+    "tests": [
+      "coupled::budget::tests::bad_work_rejects_the_whole_kick",
+      "coupled::budget::tests::face_work_replaces_both_kicks_and_seals_the_choice",
+      "coupled::budget::tests::two_face_orientations_share_the_same_periodic_layer_value",
+      "coupled::crossing::tests::crossing_has_a_distinct_clock_and_restart",
+      "coupled::crossing::tests::exact_sheet_starts_ordered_with_uniform_gas_entropy",
+      "coupled::restart::tests::resume_between_scheduled_outputs_matches_the_uninterrupted_run",
+      "coupled::restart::tests::stop_is_absolute_and_cadence_does_not_change_the_clock",
+      "coupled::tests::changing_the_face_policy_requires_a_matching_native_state",
+      "coupled::tests::grid_size_respects_compiled_geometry_capacity",
+      "coupled::tests::opened_tree_matches_bucket_force_on_the_joint_catalogue",
+      "coupled::tests::sealing_binds_both_clocks_and_all_particles",
+      "coupled::tests::softening_is_explicit_and_bound_to_the_native_restart",
+      "coupled::tests::uniform_expansion_keeps_comoving_pressure_and_centroids",
+      "initial::tests::both_live_profiles_match_their_mass_quantiles",
+      "joint::tests::deposit_and_gather_are_transposes_across_two_edits",
+      "joint::tests::opening_drifts_once_and_both_impulses_do_work",
+      "planar_gas::refine::tests::seam_and_interior_insertions_retain_every_integral",
+      "planar_gas::tests::lloyd_drifts_preserve_uniform_states_and_improve_centering",
+      "planar_gas::tests::packet_and_direct_drift_agree_through_lloyd_correction",
+      "planar_gas::tests::reciprocal_gas_and_dark_matter_kick_preserves_heat_and_total_momentum",
+      "reference::local_steps::tests::drift_mixed_clock_restart_preserves_all_events_and_cached_solution",
+      "reference::local_steps::tests::restart_schema_distinguishes_clock_law_and_selected_flux",
+      "reference::tests::mass_frame_matches_independent_box_integrals_in_each_chart",
+      "rejects_partial_or_corrupt_continuation",
+      "voronoi::tests::bounded_area_and_reciprocal_compression"
+    ]
+  },
+  "frozen": {
+    "workflow": "550ed959-07ec-49fd-bd06-e975ae28b8f2",
+    "slurm": "818bd8d4b940cfef66c5cb42c87476308c34c9ebb4fc3fb1b1263639cbc1d909",
+    "reana": "4b4fe709098869dc54cd9f59d265196bf459e073c90c6dcc8a3939af20579780",
+    "workers": 10,
+    "replay_abs": 1e-12,
+    "replay_rel": 1e-10
+  },
+  "active": {
+    "workflow": "a8cc2584-2300-4664-a80d-ccc5575742e7",
+    "slurm": "f95dd200750f68de2e2ec54bb938ca92f8659213f579e966c83302419943e4ae",
+    "reana": "c48bf9f2eefa5eb4f483c4b8397e1a04da9960fa606c0d9b31d472800530af77",
+    "workers": 10,
+    "replay_abs": 1e-12,
+    "replay_rel": 1e-10,
+    "platform_error": 1.351783268654927e-15,
+    "archive_index": "c4921b7c9a7fecdbf10f7689a005d6c61ef3bcab8c9ce90226a34404d3ab77d4",
+    "review": "019e1f2c6340213d847cf6c1cf91ea4595e68569f706e9f39ea681857f135e00"
+  }
+}

@@ -7,6 +7,7 @@ from frozen import (RETAINED, Mesh, Sites, check, cic, edit_errors, evaluate,
 from overlap import compare_edit
 from review import DT, FIELD
 from sample import force_comparisons
+from translation import displacements, summarize
 
 
 def values(rows, tag, count):
@@ -87,6 +88,7 @@ def review(key, raw):
     prior = original(mode) if not balanced and mesh.n == 8 else None
     b = np.ones(mesh.n**3)
     records, windows, hashes = [], [], set()
+    shifts = []
     for step in range(9):
         label = "START" if not step else ("EDIT" if step % 2 else "END")
         tick = step//2
@@ -125,6 +127,9 @@ def review(key, raw):
             check(delta-np.round(delta), "site drift")
             weights = sites.rows(mesh.n)
         model = f["active"] = evaluate(mesh, f, weights)
+        if edit and mode in ("mixed", "fixed"):
+            f["assigned"] = weights
+            shifts.extend(displacements(mesh, f, b if balanced else None, mode == "fixed"))
         energy, diagonal, it, error = values(rows, "MODEL", 4)
         require(it == iterations and 0 <= error <= 1e-12, ("iterations", it, iterations))
         check(error-residual, "node residual", 1e-13)
@@ -188,4 +193,5 @@ def review(key, raw):
     comparison = {k:rms([r["comparison"][k] for r in records]) for k in ("4", "32", "256")}
     require(np.all(np.array(comparison["256"][:2]) < comparison["4"][:2]), "refined force")
     return dict(rms=rms([r["difference"] for r in records]), comparison=comparison,
-                change=change, windows=windows, frames=records)
+                change=change, windows=windows, frames=records,
+                translation=summarize(shifts) if shifts else {})

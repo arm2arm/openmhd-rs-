@@ -20,7 +20,7 @@ def read():
     index = json.loads((DATA/"index.json").read_bytes())
     require(index["source"] == "a555f1fc6ca95e471f43359792c676ae048351d0" and
             tuple(index["cases"]) == CASES, "remap release or cases")
-    for name in ("run.py", "frozen.py", "active.py", "PLAN.md"):
+    for name in ("run.py", "frozen.py", "active.py", "translation.py", "PLAN.md", "TRANSLATION.md"):
         require(sha((HERE/name).read_bytes()) == index["scripts"][name], name)
     archive = DATA/"traces.xz"
     require(sha(archive.read_bytes()) == index["sha256"], "packed trace hash")
