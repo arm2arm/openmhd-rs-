@@ -260,6 +260,28 @@ after [binary identity verification](CHECKPOINTS.md). The default size
 limit stays at 32³. To reproduce the plot from the [stored histories](../../../tests/reference/c2_coupled_box/7e65652123/scale64.csv.json.gz),
 run `python3 benchmarks/cosmology/coupled-box/plot_scale64.py`.
 
+## Restart from a saved large grid
+
+All three [fresh REANA continuations](../../../tests/reference/c2_coupled_box/7e65652123/restart64.json)
+passed their [registered comparisons](RESTART64.md) on `7e65652123`.
+Each file contains both species in 60,817,982 bytes. Each resumed
+row at the midpoint reproduced all state diagnostics, with only the
+eight per-step diagnostics reset. Every following row and the complete final
+checkpoint matched the uninterrupted run byte for byte.
+
+| ε | Resumed at step | Total steps | Equal subsequent rows | Runtime, eight cores |
+| ---: | ---: | ---: | ---: | ---: |
+| 1/32 | 4 | 8 | 4/4 | 655.9 s |
+| 1/64 | 4 | 8 | 4/4 | 324.1 s |
+| 1/32 | 8 | 16 | 8/8 | 593.6 s |
+
+Use `python3 benchmarks/cosmology/coupled-box/review_restart64.py`
+to recheck the archived records. With downloaded native files in RUNS,
+add `--bundle "$RUNS" output.zip` to package the original Linux
+executable, case arguments, three histories, six state files, guide
+and checksums. The [new rolling checkpoint options](SEGMENTS.md)
+require a new build. Retain the original binary for these six files.
+
 ## First crossing
 
 ![The particle layers change order as the central gas density and entropy increase](../../../docs/images/c2_coupled_20261213/sheet.png)

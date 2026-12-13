@@ -44,7 +44,8 @@ MPI evolution remain open.
 After the 17 original controls and three exact 32³ repeats, all three
 [fixed 64³ gas plus 64³ particle tests](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-grid-growth-at-64-cells-per-axis)
 passed on a 128³ particle mesh. Maximum absolute linear growth error
-was 0.03887%. The [8³ first crossing](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing)
+was 0.03887%. All three [midpoint restarts](../benchmarks/cosmology/coupled-box/RESULTS.md#restart-from-a-saved-large-grid)
+reproduced the final checkpoints byte for byte. The [8³ first crossing](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing)
 reproduced the serial result on 96 ranks. The separate
 [energy experiment](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity)
 lost pressure at 8³ and 16³. Adaptive 64³ + 64³ collapse remains open.
@@ -609,6 +610,10 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   At ε = 1/64 the measured errors were −0.01040% for gas and −0.01265%
   for dark matter. At ε = 1/32 halving the step changed both growth
   factors by less than 0.00237%.
+- [x] [Resume each large growth control](../benchmarks/cosmology/coupled-box/RESULTS.md#restart-from-a-saved-large-grid).
+  The original executable reproduced every later row and all three
+  endpoints exactly. Use [the same binary](../benchmarks/cosmology/coupled-box/RESTART64.md)
+  when opening these checkpoints.
 - [x] [Repeat first crossing on 96 ranks](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing)
   at 8³ with replicated state and a shared timestep. Both rank-changing
   restarts reproduced the crossing time and central entropy.
@@ -616,12 +621,16 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   All four 8³ and 16³ controls passed the registered reversal,
   time refinement and gas diagnostics. The original source adds
   too much work during infall.
+- [x] [Compare the discrete field with integrated layers](../benchmarks/cosmology/coupled-box/RESULTS.md#gravity-reconstructed-from-the-recorded-states)
+  and [reconstruct local heating](../benchmarks/cosmology/coupled-box/RESULTS.md#where-the-thermal-energy-went)
+  across 1,412 accepted steps. The work and kinetic terms disagree
+  early in infall. The pressure issue persists under time refinement.
 - [ ] Reconcile the gas momentum and work sources. The
   [opt-in face source](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity)
   balances transported work but loses pressure at all three tested
-  softening lengths. Preserve those rejections. Compare the volume
-  average of the acceleration against its value at the centroid and
-  measure local thermal energy before and after each kick.
+  softening lengths. Preserve those rejections. Test the same
+  potential model for gas impulses, particle impulses and face work.
+  Verify momentum, energy, heating and pressure together.
 - [ ] Resolve the gas shock and quantify heating before the fold.
   Separate work discretization from spatial sampling, then test
   mixed clocks, transport on deforming cells and rank migration.

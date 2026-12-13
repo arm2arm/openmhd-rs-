@@ -38,7 +38,9 @@ or magnetic evolution. [Static figure, renderer and provenance](docs/MESH_MOTION
 **Gas and dark matter in 3D.** The three [early growth tests](benchmarks/cosmology/coupled-box/RESULTS.md#fixed-grid-growth-at-64-cells-per-axis)
 with 64³ gas cells and 64³ particles passed on REANA. The gas sites
 are fixed in comoving coordinates. Both species share the same steps.
-The largest growth error was below 0.039%.
+The largest growth error was below 0.039%. All three
+[midpoint restarts](benchmarks/cosmology/coupled-box/RESULTS.md#restart-from-a-saved-large-grid)
+reproduced the final files byte for byte. [Checkpoint and restart guide](docs/CHECKPOINT_RESTART.md).
 
 [![64³ gas and particle growth against two-fluid theory](docs/images/c2_coupled_20261213/scale64.png)](benchmarks/cosmology/coupled-box/RESULTS.md)
 

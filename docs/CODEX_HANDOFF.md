@@ -23,13 +23,16 @@ settings and original failures in their archives.
   distinct from whole-file identity across executables. The 96-rank
   Newton sheet uses 8³ of each species. State and geometry remain
   replicated. Do not extrapolate its timings to the larger box.
+- [All three 64³ restarts](../benchmarks/cosmology/coupled-box/RESULTS.md#restart-from-a-saved-large-grid)
+  used the original Linux executable. Keep the six checkpoints with that
+  executable. New builds support [short allocations](../benchmarks/cosmology/coupled-box/SEGMENTS.md)
+  with the same full timeline and optional rolling saves.
 - The [work-source experiment](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity)
   on `787eb7e4e3` failed positivity under refinement of time and changes
   of force smoothing. Keep `--face-work` experimental. The default has
-  a substantial energy defect. Next separate the momentum quadrature
-  from face transport. Record force and local work by cell before the
-  failed update, compare an independent plane-integrated force with
-  centroid sampling and retest entropy and energy together. A pressure
+  a substantial energy defect. [Newton 1718 and 1719](../benchmarks/cosmology/coupled-box/RESULTS.md#where-the-thermal-energy-went)
+  separated contributions to K for 1,412 accepted intervals. Compare
+  a reciprocal volume force with work from the same potential. A pressure
   floor would conceal the discrepancy. Do not start a long adaptive
   collapse on these results.
 
