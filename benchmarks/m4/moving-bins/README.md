@@ -186,3 +186,18 @@ less than 0.1% for the wave and 5% for Sod at N = 64. For both schedules
 require the finest wave peak and outward shock within one initial width
 of their exact positions. These are planar gas tests. The axial magnetic
 field is constant in the analytical solution.
+
+## Synchronization before and after independent event review
+
+Use the [27-cell compression fixture](../../../crates/mhd-vector-pot/tests/m2c_coupled/event.rs)
+with the existing oblique guide field, constant gas, generator velocities
+and dyadic duration 1/256 per window. Bracket the three-branch event
+solver with two mixed intervals having nine fast and 18 slow owners.
+Require outstanding flux and 36 commits per mixed interval, no pending
+flux at the boundaries, and a byte-exact rollback after a declined
+review. Check all 256, 512 and 1,024 accepted intervals for actual
+clock endpoints, step limits, GCL ≤ 1e-12 and preservation of uniform
+primitive variables within 1e-10. Require exact agreement with the
+reviewed fine checkpoint and identical completion after restart. This
+tests the control transfer with smooth geometry. Face creation and
+destruction need their own exposure and exchange reference.
