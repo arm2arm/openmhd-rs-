@@ -198,3 +198,103 @@ fn rejects_stale_masses_unsupported_kernels_and_excess_storage() {
         assert!(mesh.volume_cic(&g, 100_000).is_err());
     }
 }
+
+#[test]
+fn remap_redistributes_nonuniform_gas_without_changing_node_or_particle_forces() {
+    let mesh = ParticleMesh::new(12, 2.).unwrap();
+    let old = geometry(3, 0.02, [0.07, 0.5, 0.]);
+    let new = geometry(4, 0.02, [0.07, 0.5, 0.]);
+    let masses = |g: &ValidatedGeometry3| {
+        let mut m = g
+            .cells()
+            .iter()
+            .map(|c| {
+                c.volume * (1. + 0.07 * (c.generator.position[0] * std::f64::consts::PI).sin())
+            })
+            .collect::<Vec<_>>();
+        let total = m.iter().sum::<f64>();
+        for x in &mut m {
+            *x /= total;
+        }
+        m
+    };
+    let (a, b) = (masses(&old), masses(&new));
+    let p = dm();
+    let prior = CicBalance::new(&mesh, 1728).unwrap();
+    let v = prior.assignment(&old, 100_000).unwrap();
+    let target = v.gas_nodes(&old, &a).unwrap();
+    let run = || prior.remap(&new, &b, &target, 100_000, 2048).unwrap();
+    let (f, report) = run();
+    let (parallel, same) = mhd_parallel::with_threads(4, run).unwrap();
+    assert_eq!(report, same);
+    assert_eq!(f.factors(), parallel.factors());
+    assert!(report.iterations > 0 && report.residual <= 1e-12);
+    let u = f.assignment(&new, 100_000).unwrap();
+    let actual = u.gas_nodes(&new, &b).unwrap();
+    for (x, y) in actual.iter().zip(&target) {
+        assert!((x / y - 1.).abs() <= 1e-12);
+    }
+    let orig = v.forces(&old, &a, &p, 1.).unwrap();
+    let post = u.forces(&new, &b, &p, 1.).unwrap();
+    for (x, y) in orig
+        .particles
+        .iter()
+        .flatten()
+        .zip(post.particles.iter().flatten())
+    {
+        assert!((x - y).abs() < 1e-11);
+    }
+    assert!(
+        (v.energy(&old, &a, &p, 1.).unwrap().deposited
+            - u.energy(&new, &b, &p, 1.).unwrap().deposited)
+            .abs()
+            < 1e-12
+    );
+    assert!(u.gas_nodes(&old, &b).is_err());
+}
+
+#[test]
+fn uniform_density_needs_no_balance_correction_after_refinement() {
+    let old = geometry(2, 0.03, [0.8; 3]);
+    let new = geometry(3, 0.01, [0.6; 3]);
+    let mesh = ParticleMesh::new(5, 2.).unwrap();
+    let map = CicBalance::new(&mesh, 125).unwrap();
+    let masses = |g: &ValidatedGeometry3| g.cells().iter().map(|c| c.volume).collect::<Vec<_>>();
+    let target = map
+        .assignment(&old, 10_000)
+        .unwrap()
+        .gas_nodes(&old, &masses(&old))
+        .unwrap();
+    let (next, r) = map.remap(&new, &masses(&new), &target, 10_000, 0).unwrap();
+    assert_eq!(r.iterations, 0);
+    assert_eq!(next.factors(), map.factors());
+    assert_eq!(
+        next.assignment(&new, 10_000).unwrap().rows(),
+        mesh.volume_cic(&new, 10_000).unwrap().rows()
+    );
+}
+
+#[test]
+fn failed_remaps_leave_the_input_balance_unchanged() {
+    let g = geometry(1, 0., [0.; 3]);
+    let mesh = ParticleMesh::new(4, 2.).unwrap();
+    assert!(CicBalance::new(&mesh, 63).is_err());
+    let f = CicBalance::new(&mesh, 64).unwrap();
+    let mut t = vec![1.; 64];
+    t[0] = 0.5;
+    t[1] = 1.5;
+    for (size, cap) in [(0, 2), (1000, 0)] {
+        assert!(f.remap(&g, &[64.], &t, size, cap).is_err());
+    }
+    assert!(f.remap(&g, &[65.], &t, 1000, 8).is_err());
+    assert!(f.remap(&g, &[64.], &t[..63], 1000, 8).is_err());
+    for bad in [0., -1., f64::NAN, f64::INFINITY] {
+        t[0] = bad;
+        assert!(f.remap(&g, &[64.], &t, 1000, 8).is_err());
+        let mut saved = f.factors().to_vec();
+        saved[0] = bad;
+        assert!(CicBalance::from_factors(&mesh, saved).is_err());
+    }
+    assert!(CicBalance::from_factors(&mesh, vec![0.5; 64]).is_err());
+    assert_eq!(f.factors(), &[1.; 64]);
+}
