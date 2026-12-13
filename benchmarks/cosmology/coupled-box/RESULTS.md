@@ -595,3 +595,42 @@ with NumPy and SciPy to verify the [complete and partial traces](../../../tests/
 Exit 1 retains the failed result. The 16³ endpoints demonstrate why
 a successful restart, pressure positivity and energy accounting are
 insufficient for scientific acceptance.
+
+## Gas reconstruction on the same layer force
+
+[Newton 1722](../../../tests/reference/c2_coupled_box/a211a392c7/linear-summary.json)
+**failed the physical comparison**. The build passed all 64 release
+checks on Newton. Four independent 24-core teams reproduced their
+previous Drift histories byte for byte up to the registered stops.
+All four attempts to resume a Drift checkpoint with the other
+reconstruction failed with the intended error. Only then did each team
+run [limited linear](slurm/LINEAR.md) under the same force and clock.
+
+| Side | Steps | Last accepted step | Last a | Thermal / minimum adiabatic energy | Minimum final plane K/K₀ | Verdict |
+| ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 8 | 192 | 114 | 0.430742 | 0.25618 | 0.01794 | Next primitive rejected |
+| 8 | 384 | 229 | 0.431771 | 0.24436 | 0.00349 | Next primitive rejected |
+| 16 | 192 | 192 | 0.625000 | 0.75431 | 0.65989 | Central heating failed |
+| 16 | 384 | 384 | 0.625000 | 0.74991 | 0.65503 | Central heating failed |
+
+The 16³ peak reached 4.73224 times mean density. The 384-step
+run reproduced the reversal time of the 192-step run to
+Δa = 1.23 × 10⁻⁶. Halving the step reduced peak energy error
+from 0.02068% to 0.00517% of initial gas energy. The one-thread
+replay matched subsequent samples and final bytes. The 384-step
+central K ratio rose to 1.08216 at a = 0.312116 but fell to
+0.65503 by a = 0.625. Neither spatial reconstruction removed the
+deficit. The small energy error and similar compression histories
+are poor indicators of the gas temperature in this problem.
+
+![Gas compression and thermal energy relative to the minimum adiabatic bound for both reconstructions](../../../docs/images/c2_coupled_20261213/infall.png)
+
+The [figure](slurm/plot_infall.py) uses the 384-step histories up
+to the last accepted states. With equal cell volumes and initially
+uniform entropy K₀ the plotted ratio is Σp / (K₀ Σρ^(5/3)).
+Run `python3 benchmarks/cosmology/coupled-box/slurm/review_infall.py --linear`
+to recheck the [measured histories](../../../tests/reference/c2_coupled_box/a211a392c7/linear.json.gz).
+Exit 1 retains the failures. The [first REANA build](../../../tests/reference/c2_coupled_box/7718215439/checks.json)
+passed 851 workspace checks, all ten separate geometry cases, a debug
+restart check, 62 release checks and 22 standalone MPI package checks.
+The release sets repeat common driver tests across executables.
