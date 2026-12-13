@@ -36,7 +36,12 @@ standing-8-fixed, standing-8-rigid and travelling-8-rigid, from 6,144 to
 3,520 for standing-16-fixed and from 12,288 to 6,336 for travelling-16-fixed.
 Across the whole trajectory, the maximum paired displacement of a
 synchronization time is at most `3.94e-7` code time. The largest relative
-change in time-weighted RMS width is 2.3 parts per million. For
+change in time-weighted RMS width is **2.517 parts per million** in
+travelling-8-rigid. The initial and quarter values are
+`0.0027332983310882895` and `0.00273330520973226`. The
+[archive review](../../../scripts/review_mhd_issues.py) reconstructs
+`sqrt(sum(dt³) / sum(dt))` from accepted synchronization times and
+corrects the earlier 2.3 ppm summary. The frozen verdicts are unchanged. For
 travelling-8-fixed the quarter macro cap binds from the start. Its
 time-weighted RMS width falls from `0.00570104` to `0.00390625`.
 
