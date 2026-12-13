@@ -1,0 +1,200 @@
+use super::*;
+use crate::{EntityId, ParticleId};
+use moving_mesh::three_d::{Domain3, Generator3, HalfSpaceOracle3, Image3, fit::SampleKey3};
+
+fn geometry(n: usize, jitter: f64, offset: Vec3) -> ValidatedGeometry3 {
+    let domain = Domain3 {
+        anchor: [0.; 3],
+        width: [2.; 3],
+        boundary: Boundary3::Periodic,
+    };
+    let sites = (0..n.pow(3))
+        .map(|i| {
+            let indices = [i % n, i / n % n, i / n / n];
+            let position = std::array::from_fn(|k| {
+                let shift = jitter * ((i * 23 + k * 101) as f64).cos();
+                ((indices[k] as f64 + 0.5) * 2. / n as f64 + offset[k] + shift).rem_euclid(2.)
+            });
+            Generator3 {
+                id: SampleKey3::from_words(1, i as u64, Image3::ZERO).owner,
+                position,
+                winding: Image3::ZERO,
+            }
+        })
+        .collect::<Vec<_>>();
+    HalfSpaceOracle3::build(domain, &sites).unwrap()
+}
+
+fn dm() -> Vec<ComovingParticle> {
+    [[1.94, 0.5, -0.2], [0.61, 1.34, 1.68], [0.08, -0.3, 1.45]]
+        .into_iter()
+        .enumerate()
+        .map(|(i, x)| {
+            ComovingParticle::from_canonical_momentum(
+                ParticleId::new(EntityId::new(9, i as u64)),
+                0.1 * (1 + i) as f64,
+                x,
+                [0.; 3],
+            )
+            .unwrap()
+        })
+        .collect()
+}
+
+#[test]
+fn boxes_match_separable_integrals_including_wraps_and_self_images() {
+    // Independent one-dimensional trapezoids split at the hat apex.
+    fn average(center: f64, radius: f64, node: usize, n: usize) -> f64 {
+        let mut total = 0.;
+        let hi = center + radius;
+        let mut x = center - radius;
+        while x < hi {
+            let next = (x.floor() + 1.).min(hi);
+            let hat = |z: f64| {
+                let d = (z - node as f64).abs().rem_euclid(n as f64);
+                (1. - d.min(n as f64 - d)).max(0.)
+            };
+            total += (next - x) * 0.5 * (hat(x) + hat(next));
+            x = next;
+        }
+        total / (2. * radius)
+    }
+    for (count, shift) in [
+        (1, [0.37, -0.2, 0.65]),
+        (2, [0.; 3]),
+        (2, [0.25, 0.49, -0.61]),
+    ] {
+        let g = geometry(count, 0., shift);
+        for n in [3_usize, 4, 7] {
+            let mesh = ParticleMesh::new(n, 2.).unwrap();
+            let v = mesh.volume_cic(&g, 100_000).unwrap();
+            for (row, cell) in v.rows().iter().zip(g.cells()) {
+                let mut actual = vec![0.; n.pow(3)];
+                for &(j, w) in row {
+                    assert_eq!(actual[j], 0.);
+                    actual[j] = w;
+                }
+                for (j, a) in actual.into_iter().enumerate() {
+                    let expected = [j % n, j / n % n, j / n / n]
+                        .into_iter()
+                        .enumerate()
+                        .map(|(k, l)| {
+                            average(
+                                cell.generator.position[k] * n as f64 / 2.,
+                                n as f64 / (2 * count) as f64,
+                                l,
+                                n,
+                            )
+                        })
+                        .product::<f64>();
+                    assert!((a - expected).abs() < 2e-14, "{a} {expected}");
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn uniform_irregular_gas_creates_no_field_or_artificial_binding() {
+    let g = geometry(2, 0.08, [0.461, 0.24, 0.59]);
+    let mesh = ParticleMesh::new(7, 2.).unwrap();
+    let v = mesh.volume_cic(&g, 100_000).unwrap();
+    let mass = g.cells().iter().map(|c| c.volume).collect::<Vec<_>>();
+    let mut grid = vec![0.; 343];
+    for (row, m) in v.rows().iter().zip(&mass) {
+        for &(j, w) in row {
+            grid[j] += m * w;
+        }
+    }
+    assert!(grid.iter().all(|m| (m - 8. / 343.).abs() < 1e-14));
+    let f = v.forces(&g, &mass, &[], 1.).unwrap();
+    assert!(f.gas.iter().flatten().all(|a| a.abs() < 1e-13));
+    let p = dm();
+    let combined = v.energy(&g, &mass, &p, 1.).unwrap();
+    let bare = mesh.mesh_energy(&p, 1.).unwrap();
+    assert_eq!(combined.particle_diagonal, bare.diagonal);
+    assert!((combined.deposited - bare.deposited).abs() < 1e-13);
+    let joint = v.forces(&g, &mass, &p, 1.).unwrap();
+    for (a, b) in joint
+        .particles
+        .iter()
+        .flatten()
+        .zip(mesh.forces(&p, 1.).unwrap().iter().flatten())
+    {
+        assert!((a - b).abs() < 1e-13);
+    }
+}
+
+#[test]
+fn reciprocal_forces_mass_derivatives_and_parallel_replay() {
+    let g = geometry(2, 0.072, [0.4, -0.1, 0.02]);
+    let mesh = ParticleMesh::new(8, 2.).unwrap();
+    let m = (0..8).map(|i| 0.4 + i as f64 / 8.).collect::<Vec<_>>();
+    let p = dm();
+    let run = || {
+        let v = mesh.volume_cic(&g, 100_000).unwrap();
+        let f = v.forces(&g, &m, &p, 1.2).unwrap();
+        let e = v.energy(&g, &m, &p, 1.2).unwrap();
+        (v.rows, f, e)
+    };
+    let serial = run();
+    let parallel = mhd_parallel::with_threads(3, run).unwrap();
+    assert_eq!(serial, parallel);
+    let (_, f, e) = serial;
+    for k in 0..3 {
+        let drift = m.iter().zip(&f.gas).map(|(m, a)| m * a[k]).sum::<f64>()
+            + p.iter()
+                .zip(&f.particles)
+                .map(|(p, a)| p.mass() * a[k])
+                .sum::<f64>();
+        assert!(drift.abs() < 1e-13);
+    }
+    let v = mesh.volume_cic(&g, 100_000).unwrap();
+    let potential = |shift: f64| {
+        let mut mass = m.clone();
+        mass[0] += shift;
+        mass[2] -= shift;
+        let a = v.energy(&g, &mass, &p, 1.2).unwrap();
+        a.deposited - a.particle_diagonal
+    };
+    let d = 0.125;
+    assert!(
+        ((potential(d) - potential(-d)) / (2. * d) - (e.gas_potential[0] - e.gas_potential[2]))
+            .abs()
+            < 1e-12
+    );
+    let gas = m
+        .iter()
+        .zip(&e.gas_potential)
+        .map(|(m, v)| m * v)
+        .sum::<f64>();
+    let dark = p
+        .iter()
+        .zip(&e.particle_potential)
+        .map(|(p, v)| p.mass() * v)
+        .sum::<f64>();
+    assert!((0.5 * (gas + dark) - (e.deposited - e.particle_diagonal)).abs() < 1e-12);
+}
+
+#[test]
+fn rejects_stale_masses_unsupported_kernels_and_excess_storage() {
+    let g = geometry(1, 0., [0.; 3]);
+    let new = geometry(1, 0., [0.1; 3]);
+    let mesh = ParticleMesh::new(4, 2.).unwrap();
+    let v = mesh.volume_cic(&g, 4096).unwrap();
+    assert!(mesh.volume_cic(&g, v.node_bound() - 1).is_err());
+    assert!(mesh.volume_cic(&g, v.node_bound()).is_ok());
+    assert!(v.forces(&new, &[1.], &[], 1.).is_err());
+    assert!(v.energy(&new, &[1.], &[], 1.).is_err());
+    assert!(v.forces(&g, &[], &[], 1.).is_err());
+    for x in [0., -1., f64::NAN, f64::INFINITY] {
+        assert!(v.energy(&g, &[x], &[], 1.).is_err());
+    }
+    for mesh in [
+        ParticleMesh::planar(4, 2.).unwrap(),
+        ParticleMesh::new(4, 1.).unwrap(),
+        ParticleMesh::gaussian_split(32, 2., 0.01).unwrap(),
+    ] {
+        assert!(mesh.volume_cic(&g, 100_000).is_err());
+    }
+}

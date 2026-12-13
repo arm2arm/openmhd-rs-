@@ -29,8 +29,14 @@ passed all five cases on both Newton and REANA. It advanced 27 moving
 gas cells and 64 live particles with two gas bins and synchronized
 particle-mesh gravity. Each platform reproduced its second window from
 the first checkpoint. **Gravity work remains open.** Gas plus particle
-kinetic and PM pair energy drifted by 0.07583% over the two windows.
-Vary the force resolution and gravity step independently before scaling.
+kinetic and PM pair energy drifted by +0.07583% over the two windows.
+In the [centroid comparison](../tests/reference/m4_contact_gravity/6f7901a721/force-clock/README.md)
+shortening the gravity interval eightfold removed just 0.027% of the
+residual at fixed gas schedule. Changing the PM grid gave nonmonotone
+results. The [volume assignment](../benchmarks/m4/adaptation/volume/CONTACT.md)
+reduced the drift to +0.02581% on the original schedule and diagnostic.
+The sign depends on which self terms enter the potential energy.
+Repeat the clock and grid comparisons with the volume forces.
 
 The [local event solver](../benchmarks/m4/topology-clocks/RESULTS.md#combined-result)
 passed **24 of 24 cases on both platforms** with the same final code.
@@ -60,6 +66,12 @@ more face solves. Keep the cost target open.
 [Both quarter-time runs](../benchmarks/m4/drift-steps/README.md#quarter-time-comparison)
 passed against 16,384 steps with 164 and 165 mixed intervals. The
 largest relative error was 0.01381% or less.
+
+The [64³ local vortex](../benchmarks/m4/drift-steps/scale/README.md)
+restarted exactly on both charts with pending flux at event two.
+The [endpoint comparison](../benchmarks/m4/drift-steps/scale/REGISTRATION.md)
+requires both runs to reach t = 1. Keep the local verdict separate from
+the earlier global-step result.
 
 [Rank-owned 3D face sweeps](../benchmarks/m4/drift-steps/slurm/README.md)
 reproduced four synchronized serial continuations on 96 cores, including
@@ -142,7 +154,7 @@ successful cases from different releases to close C03.
 | Moving Voronoi mesh, #9 | [Independent predictive Lloyd velocities](../benchmarks/m4/moving-bins/METHOD.md), space-time face measures and positive moving-cell tests | Repeated neighbour changes during hydro steps, full periods and local remeshing |
 | Individual timesteps, M4 / #14 | [Four levels with conservative exchanges](../benchmarks/m4/moving-bins/RESULTS.md), restart and measured second order on the moving wave. [Drift at 16³](../benchmarks/m4/drift-steps/README.md#quarter-time-comparison) passes through t = 1/4 | Reduce magnetic stage cost and qualify sustained coupled gas and particle clocks |
 | MPI + Rayon, M3 / #10 and #12 | [Weighted Peano–Hilbert ownership](M3_CURVE_COMPARISON.md), time-bin cost estimates, operator checks and [first crossing with a 4-to-96 rank restart](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing) | Move from [replicated state and distributed 3D faces and tree work](../benchmarks/cosmology/coupled-box/RESULTS.md) to distributed state, FFTs, asynchronous updates, migration and scaling |
-| Gravity, M4 / #15 | Direct pairs, [moving gas with PM gravity](../benchmarks/m4/moving-bins/RESULTS.md#self-gravity) and [adaptive gas with live particles](../benchmarks/m4/adaptation/GRAVITY.md) on a shared gravity clock | Test spatial and temporal convergence, [gas work](../benchmarks/cosmology/coupled-box/RESULTS.md), local gravity clocks and scalable TreePM |
+| Gravity, M4 / #15 | Direct pairs, [moving gas with PM gravity](../benchmarks/m4/moving-bins/RESULTS.md#self-gravity), [adaptive gas and particles](../benchmarks/m4/adaptation/GRAVITY.md) and [integrated Voronoi forces](../benchmarks/m4/adaptation/volume/README.md) on a shared gravity clock | Resolve energy changes from remapping and [gas work](../benchmarks/cosmology/coupled-box/RESULTS.md). Test coupled convergence, local gravity clocks and scalable TreePM. |
 | C1 and C2, #66 | [64³ nonlinear particle restart](../benchmarks/cosmology/nonlinear-clock/RESULTS.md), [fixed 64³ + 64³ early growth](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-grid-growth-at-64-cells-per-axis) | Full matched power and halo checks, gas energy through collapse, moving volumes and independent clocks |
 | Adaptive 3D cells, M4 / #13 | [Periodic MHD insertion and removal](../benchmarks/m4/adaptation/RESULTS.md) at synchronization, two gas clocks, conservative overlap, potential transfer, smaller density error and exact restart | Long nonlinear trials, gravitational force resolution, distributed local remeshing and cost |
 | M5 and applications | [Staged galaxy plan](GALAXY_MERGER_PLAN.md) and selected benchmark evidence | Full validation and scaling, galaxy equilibrium, ISM, star formation and merger. M6 disc and cosmological work have their own gates. |
@@ -717,6 +729,12 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
 
 - [x] [Test regularized 3D gas with live dark matter](../benchmarks/m4/adaptation/GRAVITY.md) over four short PM intervals without expansion, including two splits, two merges and local gas steps.
 - [ ] Check the evolution of the gas quadrature sites against a refined force reference. Bound sampling error and memory as the mesh changes. Repeat with expansion and reciprocal short-range forces.
+  The [volume-integrated reference](../benchmarks/m4/adaptation/volume/README.md)
+  now covers 4³, 8³ and 16³ periodic PM meshes. Refined tetrahedral
+  samples approached the integrated forces for gas and particles.
+  Mixing donor densities during insertion and removal still changes
+  the potential. Track retained samples through motion against this
+  reference and bound the cost before increasing the cell count.
 
 The first target for joint collapse is non-radiative gas plus dark
 matter. Star formation is a later C3 question. A regularized mesh

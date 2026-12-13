@@ -11,6 +11,9 @@ use joint::{Sources, catalog, checkpoint, initial, resume};
 use mhd_core::dot;
 use mhd_vector_pot::moving3::{PeriodicMhd3, Result};
 
+#[path = "adaptive_gravity/volume.rs"]
+mod volume;
+
 fn snapshot(
     label: &str,
     mesh: &ParticleMesh,
@@ -106,8 +109,12 @@ fn main() -> Result<()> {
         }
     }
     let [mode, n, frame, threads] = args.as_slice() else {
-        return Err("expected mode 4 rest|retained threads".into());
+        return Err("expected mode 4 rest|retained threads or mode PM_SIDE volume threads".into());
     };
+    if frame == "volume" {
+        let side = n.parse()?;
+        return moving_mesh::parallel::with_threads(threads.parse()?, || volume::run(mode, side))?;
+    }
     if !matches!(
         mode.as_str(),
         "fixed" | "mixed" | "resume" | "equal" | "off"

@@ -1,0 +1,5 @@
+# Force clock replay protocol, second control
+
+13 December 2026 UTC. The first comparison stopped at the cross-binary digest. The new driver reproduced 107 of 107 physical lines and restarted exactly within the run. The old and diagnostic executables have different SHA-256 values. The solver explicitly puts the executable hash into the checkpoint at crates/mhd-vector-pot/src/moving3/checkpoint.rs and checks it on read. Leave those requirements in place. Retain the failed comparison. No time or grid measurements had run at this decision.
+
+With both nodes in Slurm cleanup, repeat the two exact verified Newton binaries on REANA. Require all output rows, including the final checkpoint digest, to match the corresponding Newton run byte for byte within each binary. Require all 107 original rows preceding the final digest to match exactly between binaries, excluding only the new SAMPLE records. Verify the diagnostic by the independent NumPy reconstruction in PLAN.md. Start the new comparisons only if both controls and the independent review pass. Keep the 12 cases and limits in PLAN.md unchanged.

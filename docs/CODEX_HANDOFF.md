@@ -2,6 +2,25 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Volume-integrated gravity, 13 December 2026 UTC
+
+Use the [adaptive example and replay commands](../benchmarks/m4/adaptation/volume/README.md)
+for the optional periodic 3D calculation. Rebuild `ParticleMesh::volume_cic`
+whenever the geometry epoch changes. Preserve the centroid and
+retained-site controls. Compare the same energy definition on both
+[contact trajectories](../benchmarks/m4/adaptation/volume/CONTACT.md)
+and keep the early wrapper errors in the record. The original
+[time and grid study](../tests/reference/m4_contact_gravity/6f7901a721/force-clock/README.md)
+applies to the centroid force only.
+
+Next measure retained-site forces against the volume integral on
+their own gas and particle states. Track a sample's contribution
+through insertion, motion and removal. Measure peak storage and
+separate gas work, particle work and instantaneous mixing. The
+overlap replay preserves donor densities only at the edit itself.
+Neither long-term energy conservation nor adaptive cosmological
+collapse has passed.
+
 ## Changing contacts under gravity, 13 December 2026 UTC
 
 Use `advance_kdk_resolving_events` on a synchronized `MovingSteps3` or
@@ -16,8 +35,8 @@ The [periodic PM comparison](../benchmarks/m4/topology-clocks/GRAVITY.md)
 uses live particles and a prescribed gas trajectory with a verified
 change in neighbors. Keep both definitions of the mesh potential in the
 work audit. They give a different sign for the particle residual.
-Vary force resolution separately from the kick interval before
-considering any change to the energy update.
+Vary force resolution separately from the kick interval for each
+new assignment before considering any change to the energy update.
 
 ## Changing contacts and gas clocks, 13 December 2026 UTC
 

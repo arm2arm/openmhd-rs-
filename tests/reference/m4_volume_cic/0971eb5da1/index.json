@@ -1,0 +1,146 @@
+{
+  "source": "0971eb5da120c358b19cbd5294436e033af0ed6c",
+  "binaries": {
+    "slurm": "3c3d8b4e49da44af49d014ede47388ec112b9ad5f403c1ac10eebf470f75b839",
+    "reana": "81fd5d489fd6333c54d4d31b2ce99bf837b4acfbf84b34046e9628394dc39b9e"
+  },
+  "reana_release": "2f890349-928a-499b-adff-7092fca714db",
+  "tests": {
+    "release": {
+      "cosmology": 20,
+      "example": 3,
+      "slurm_log": "b3373915367e5b956332210a7ca72043ad28796774aed75e1772889d332b9a93",
+      "reana_logs": [
+        "c6e6f70e2f1f551c691e99d52f8646cb18e1596284d164723c54afb4cab4db79",
+        "db785a55365830b79321c09428f1661653b4af37c0bddf30c47b2682ab2c50cd"
+      ]
+    },
+    "workspace": {
+      "passed": 881,
+      "ignored": 10,
+      "failed": 0,
+      "slurm_log": "31996fe2afa80878cada479465ffa4d304fa01fe4ff146b822376c7f8be92872"
+    }
+  },
+  "scripts": {
+    "review.py": "7f07918cb90b6980d1f6baab94c94fa57bc1f08c1ddf95ea80c3a0ce0cc79f99",
+    "sample.py": "e30cf8f13f590c92e69e70d5a999468121e9acafdbdbff4c69021b6014d1bc50",
+    "overlap.py": "c9d71f0bfacfdca540ff8ff33e771fdec462cb833c5ec50993b2c1c40855afa9",
+    "run.py": "69ecbc4b83580e4981242cf9a25ca6986d11c6c7a2fad9d8da82628156243728"
+  },
+  "cases": {
+    "mixed-8": {
+      "slurm": {
+        "trace": "26816a0968bad759da0d25206a43352e1e0e24019014c5be47d61392d29b6bab",
+        "status": 0,
+        "seconds": 71.82639024899981,
+        "comparison": "f85a642f8f3ba78995160a1fe78c2e7f2aa8389cb4259df64ad83c69dd6d3995"
+      },
+      "reana": {
+        "trace": "142592c84a482631fbe4d37ab98dfc138e20733e592410c82e1bccf720343191",
+        "status": 0,
+        "seconds": 64.00963400537148,
+        "comparison": "2a81a7e4768edb58ed82570211cd7e146f7c1769d320645a610546a48101f960",
+        "workflow": "b223012f-2e16-4459-88ed-9043811ab910",
+        "review": "718ace12-7646-41d5-a882-c63c0b398f92"
+      }
+    },
+    "resume-8": {
+      "slurm": {
+        "trace": "26816a0968bad759da0d25206a43352e1e0e24019014c5be47d61392d29b6bab",
+        "status": 0,
+        "seconds": 73.30095559499978,
+        "comparison": "0f3b0e80780ccb484830604dc480c0d2dcf09ed699bfd14e54ff4f46187f566d"
+      },
+      "reana": {
+        "trace": "142592c84a482631fbe4d37ab98dfc138e20733e592410c82e1bccf720343191",
+        "status": 0,
+        "seconds": 36.241131371993106,
+        "comparison": "c0c69b1fa697d1268ee9b1a72acbaadb94e362b8a020bdc14c3d9f9c1ab796e8",
+        "workflow": "3fddc7e8-ecb3-4cc9-9477-49e4d5cae2c7",
+        "review": "2c9619ef-ac7f-441e-a991-3f86e8173249"
+      }
+    },
+    "equal-8": {
+      "slurm": {
+        "trace": "507ed1824e1615cdcc2bb5a7577de0f1ba95e19738293dfa43528a3432afba6c",
+        "status": 0,
+        "seconds": 54.10572115900004,
+        "comparison": "ba48e21eaa9221a46970be0ba66ab1e2d73a5a1649a68ab9cc5e510f182555c5"
+      },
+      "reana": {
+        "trace": "fb31d7430d60435770bfdee87dfe322efe0726c89785800ca2cfee7fc7858284",
+        "status": 0,
+        "seconds": 28.658408324001357,
+        "comparison": "fc7776bc7454aac26ffe058a9cb3cd4b5fbd5ad61a438b8f983b18c8eb8df237",
+        "workflow": "5a44da82-8579-4e04-afba-7cd81e708d9c",
+        "review": "792f72fd-59a4-4a85-9a34-2d53b779ee75"
+      }
+    },
+    "off-8": {
+      "slurm": {
+        "trace": "9143af1663d844749c5ee4017e1b908bd34a724f781ed43cefb5fab385f80b77",
+        "status": 0,
+        "seconds": 75.58965799400039,
+        "comparison": "51f9193ca9dba67f0718d407a82ec0a5e7a1882657d7abaa945ca4c78498826c"
+      },
+      "reana": {
+        "trace": "1f4df41e9fa79021b7884dd07811f490658e661dfc233bb7e74793ec67786214",
+        "status": 0,
+        "seconds": 64.0986002907157,
+        "comparison": "12866c21c7c91c011d75a7f3588b736f8dfe95e376b3befe07246d5c3a69b134",
+        "workflow": "c2f6d54b-8ae8-4071-a968-17b941dfee1a",
+        "review": "29616a60-2253-4cb4-ade0-5f6529db1045"
+      }
+    },
+    "fixed-8": {
+      "slurm": {
+        "trace": "936c6b3ed2bd50f05514ae196b809d20176150ddb14f5378caf8ed45ef33dbe3",
+        "status": 0,
+        "seconds": 64.0171182680001,
+        "comparison": "03f4f4a255fabc3841145f91f5cc7c51fadf0dbea2333d3ab8212be06c7f425d"
+      },
+      "reana": {
+        "trace": "89170021045b3796958e0ee7ff9979b4775819da1a2496e3cf3b0a95107b5d6b",
+        "status": 0,
+        "seconds": 57.26680534007028,
+        "comparison": "d35271d9fa2af6d6d097c10f9bcc05ffe592b70e688c8fdba9265e4cac098b31",
+        "workflow": "4b585ab7-e24c-4544-b482-677bb9d7cdbc",
+        "review": "b48768e7-1507-4eb8-9248-2d22800e1a2c"
+      }
+    },
+    "mixed-4": {
+      "slurm": {
+        "trace": "b1dd048cd1e6052dc0e4cb46f2ce7dec89be1940b231a8c7a6dbd579463f21e4",
+        "status": 0,
+        "seconds": 74.62284114199974,
+        "comparison": "874e005947ce7bf3449d0588617148ebe896df3d1917def557792484fd766a13"
+      },
+      "reana": {
+        "trace": "53eccf4cb645a5fe4f6418d9efee92a848f42aea7732120be0833d0d67cfa6f8",
+        "status": 0,
+        "seconds": 37.75633829302387,
+        "comparison": "3e6bf861ba067841d868fb4e381e81387559c47d998ea4f09c9b65ae1d1e5a26",
+        "workflow": "2a3f1b3a-f83e-4877-ab2f-479f128ac482",
+        "review": "29b63f22-041b-40eb-8537-a73d91bae82b"
+      }
+    },
+    "mixed-16": {
+      "slurm": {
+        "trace": "848b65ccd7b0c88f4656684be88040db21d96592e2c3724722e97d746e700acc",
+        "status": 0,
+        "seconds": 75.00507014599998,
+        "comparison": "72c97bc46e5ce4d201235421332a6978a0f1c615cac02b2cda6eae8bb2579e1f"
+      },
+      "reana": {
+        "trace": "5bf26bc43237ddfbba5e2994971b5b440bd47744326d67f262377ed610ce0278",
+        "status": 0,
+        "seconds": 36.26159501296934,
+        "comparison": "99873c299c34d2faf2087ec4debf9859d24a254c16c774d86f137cb113068162",
+        "workflow": "0bd4c69c-e026-475d-99b9-de77c58b048f",
+        "review": "b153fccc-9e9e-4448-9f89-897d3abc2cec"
+      }
+    }
+  },
+  "sha256": "263fd6f0863ce46b8891a4e2af1e1743d226cf8b277952ea2c32e67747a938a2"
+}

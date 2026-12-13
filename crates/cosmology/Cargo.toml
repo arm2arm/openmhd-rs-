@@ -15,13 +15,13 @@ galaxy-types = { path = "../galaxy-types" }
 libm = "=0.2.16"
 mhd-core = { path = "../mhd-core" }
 mhd-parallel = { path = "../mhd-parallel" }
+moving-mesh = { path = "../moving-mesh" }
 rayon = "=1.10.0"
 rustfft = { version = "=6.4.1", default-features = false }
 
 [dev-dependencies]
 mhd-io = { path = "../mhd-io" }
 mhd-vector-pot = { path = "../mhd-vector-pot" }
-moving-mesh = { path = "../moving-mesh" }
 
 [lints]
 workspace = true

@@ -1,0 +1,5 @@
+# Replay on one platform
+
+13 December 2026 UTC. A copy of each Newton binary ran on REANA. Each completed its internal byte-exact restart. Neither exit digest equalled the digest measured on Newton. The diagnostic and unmodified drivers agreed on every physical line on REANA. The unmodified Newton binary produced all 107 archived REANA physical lines exactly. The largest Newton versus REANA difference in the original mixed cell components was 1.735e-18. Preserve both cross-platform failures. Their dependent comparisons were not run.
+
+Newton has capacity again. Reproduce both original and diagnostic logs on Newton with their corresponding binary from jobs 1748 and 1750, including all 108 and 381 lines respectively. Compare all 107 common physical lines exactly. Require the complete independent NumPy preflight. If any check fails stop before starting the twelve comparisons. Keep the driver, executable, tolerances, work checks and restart checks unchanged. Use six concurrent eight-thread cases per wave in one allocation to avoid long Slurm cleanup between jobs.

@@ -31,7 +31,10 @@ clock boundaries. In the first split, [ten neighbours supplied one
 new cell](docs/images/adaptive-remap-3d.png). A [small 3D gravity
 test](benchmarks/m4/adaptation/GRAVITY.md#measurements-at-fixed-scale-factor)
 now advances 64 live dark-matter particles with this adaptive gas.
-It uses a shared PM clock at fixed scale factor. Sustained nonlinear
+It uses a shared PM clock at fixed scale factor. A [volume-integrated
+gas assignment](benchmarks/m4/adaptation/volume/README.md) reduces the
+[energy drift on a changing contact](benchmarks/m4/adaptation/volume/CONTACT.md)
+but leaves an energy jump when cell edits mix gas. Sustained nonlinear
 deformation, local mesh rebuilds and cosmological collapse with
 adaptive gas and dark matter are still open.
 

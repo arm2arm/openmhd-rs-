@@ -38,6 +38,16 @@ particle kinetic and pair energy together across the entire trajectory.
 An accurate kick and a continuous PM assignment alone cannot certify
 the long-time energy balance.
 
+For the [volume assignment](../benchmarks/m4/adaptation/volume/README.md)
+rebuild each recorded polyhedron from its oriented faces and refine
+independent tetrahedral samples on the same force grid. Check the
+uniform deposition, particle and gas accelerations, transpose gather,
+separate kick work, pressure and both clock choices. Recompute the
+[changing-contact energy](../benchmarks/m4/adaptation/volume/CONTACT.md)
+with each potential definition applied to both trajectories. Keep
+the residual sign and initial normalization explicit. The tests
+only cover short nonexpanding intervals with synchronized gravity.
+
 The [historical HLL completion study](M1_HLL_RESULTS.md) passes the complete loop/shock/vortex packet but fails irregular-wave convergence; the matched profile also fails irregular-wave convergence. The compact derivative experiment also fails wave order (1.64016) and two standing-wave boost pairs.
 
 ## General-component operator/coupling packet (issue #6)

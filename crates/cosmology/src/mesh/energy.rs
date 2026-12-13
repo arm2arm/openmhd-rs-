@@ -35,18 +35,21 @@ impl ParticleMesh {
         if self.planar {
             return Err(Error::Invalid("3D potential energy requires a 3D mesh"));
         }
-        match self.assignment {
-            Assignment::Cic => self.energy_with(points, gravity, |x| self.stencil(x)),
-            Assignment::Tsc => self.energy_with(points, gravity, |x| self.tsc_stencil(x)),
-        }
+        let (energy, _) = match self.assignment {
+            Assignment::Cic => self.energy_with(points, gravity, |x| self.stencil(x), &[], &[]),
+            Assignment::Tsc => self.energy_with(points, gravity, |x| self.tsc_stencil(x), &[], &[]),
+        }?;
+        Ok(energy)
     }
 
-    fn energy_with<const N: usize>(
+    pub(super) fn energy_with<const N: usize>(
         &self,
         points: &[ComovingParticle],
         gravity: f64,
         stencil: impl Fn(Vec3) -> [(usize, f64); N] + Sync + Send,
-    ) -> Result<MeshEnergy, Error> {
+        gas: &[Vec<(usize, f64)>],
+        masses: &[f64],
+    ) -> Result<(MeshEnergy, Vec<f64>), Error> {
         let n = self.side;
         let scale = positive(
             4. * PI * gravity / self.box_length.powi(3),
@@ -56,6 +59,11 @@ impl ParticleMesh {
         let mut spectrum = allocate(self.cells, zero)?;
         let mut kernel = allocate(self.cells, zero)?;
         let coords = |i: usize| [i % n, i / n % n, i / n / n];
+        for (row, m) in gas.iter().zip(masses) {
+            for &(j, w) in row {
+                spectrum[j].re += m * w;
+            }
+        }
         for p in points {
             for (j, w) in stencil(p.position()) {
                 spectrum[j].re += p.mass() * w;
@@ -142,11 +150,22 @@ impl ParticleMesh {
         {
             return Err(Error::Nonrepresentable("mesh potential energy"));
         }
-        Ok(MeshEnergy {
-            deposited,
-            diagonal,
-            potential,
-        })
+        // A cell is a volume of continuous fluid. Only point particles lose
+        // their assignment diagonal, independent of how the gas is partitioned.
+        let gas_potential = mhd_parallel::map(gas.len(), |i| {
+            gas[i].iter().map(|&(j, w)| w * spectrum[j].re).sum::<f64>()
+        });
+        if gas_potential.iter().any(|v| !v.is_finite()) {
+            return Err(Error::Nonrepresentable("gas potential"));
+        }
+        Ok((
+            MeshEnergy {
+                deposited,
+                diagonal,
+                potential,
+            },
+            gas_potential,
+        ))
     }
 }
 

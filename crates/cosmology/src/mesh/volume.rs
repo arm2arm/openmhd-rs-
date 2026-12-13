@@ -1,0 +1,155 @@
+//! Cell averages of cloud-in-cell shape functions on a periodic Voronoi mesh.
+//! Each gas density is constant on one validated polyhedron. This opt-in
+//! project discretization leaves the particle-only and TreePM paths separate.
+mod integrate;
+
+use super::{ComovingParticle, Error, ParticleMesh, Vec3, positive};
+use moving_mesh::three_d::{Boundary3, GeometryEpoch3, ValidatedGeometry3};
+use std::num::NonZeroUsize;
+
+/// Sparse assignment in geometry order. Remake after every motion or edit.
+/// Node numbers use x as the fastest axis. Images of the same node are summed.
+pub struct VolumeCic<'a> {
+    mesh: &'a ParticleMesh,
+    epoch: GeometryEpoch3,
+    rows: Vec<Vec<(usize, f64)>>,
+    nodes: usize,
+}
+
+#[derive(Debug, PartialEq)]
+pub struct VolumeForces {
+    pub gas: Vec<Vec3>,
+    pub particles: Vec<Vec3>,
+}
+
+#[derive(Debug, PartialEq)]
+pub struct VolumeEnergy {
+    pub deposited: f64,
+    pub particle_diagonal: f64,
+    /// Mass derivatives of deposited energy minus the particle diagonal.
+    pub gas_potential: Vec<f64>,
+    pub particle_potential: Vec<f64>,
+}
+
+impl ParticleMesh {
+    /// Build volume-averaged CIC weights for an origin-anchored periodic cube.
+    /// The budget bounds the sum of unwrapped node-box sizes, before clipping
+    /// or compaction. It does not include the FFT buffers or input geometry.
+    pub fn volume_cic(
+        &self,
+        geometry: &ValidatedGeometry3,
+        max_nodes: usize,
+    ) -> Result<VolumeCic<'_>, Error> {
+        let domain = geometry.domain();
+        if self.planar
+            || self.split.is_some()
+            || domain.boundary != Boundary3::Periodic
+            || domain.width != [self.box_length; 3]
+            || domain.anchor != [0.; 3]
+        {
+            return Err(Error::Invalid(
+                "volume CIC requires matching periodic 3D PM",
+            ));
+        }
+        let count = geometry.cells().len();
+        let bounds = |i| integrate::Bounds::new(geometry, i, self.cell_width);
+        let boxes = mhd_parallel::map(count, bounds)
+            .into_iter()
+            .collect::<Result<Vec<_>, _>>()?;
+        let nodes = boxes.iter().try_fold(0_usize, |n, b| {
+            n.checked_add(b.count)
+                .filter(|&v| v <= max_nodes)
+                .ok_or(Error::Allocation)
+        })?;
+        let rows = mhd_parallel::map_indexed(count, NonZeroUsize::MIN, |i| {
+            boxes[i].integrate(geometry, i, self)
+        })
+        .into_iter()
+        .collect::<Result<Vec<_>, _>>()?;
+        Ok(VolumeCic {
+            mesh: self,
+            epoch: geometry.epoch(),
+            rows,
+            nodes,
+        })
+    }
+}
+
+impl VolumeCic<'_> {
+    pub fn rows(&self) -> &[Vec<(usize, f64)>] {
+        &self.rows
+    }
+
+    pub fn node_bound(&self) -> usize {
+        self.nodes
+    }
+
+    fn validate(&self, geometry: &ValidatedGeometry3, masses: &[f64]) -> Result<(), Error> {
+        if self.epoch != geometry.epoch() || self.rows.len() != masses.len() {
+            return Err(Error::Invalid("stale volume CIC geometry or mass count"));
+        }
+        for &m in masses {
+            positive(m, "gas mass")?;
+        }
+        Ok(())
+    }
+
+    /// The gas receives the transpose gather of the same weights that
+    /// deposited its mass. Dark matter still uses its ordinary eight nodes.
+    pub fn forces(
+        &self,
+        geometry: &ValidatedGeometry3,
+        masses: &[f64],
+        particles: &[ComovingParticle],
+        gravity: f64,
+    ) -> Result<VolumeForces, Error> {
+        self.validate(geometry, masses)?;
+        let points = mhd_parallel::map(particles.len(), |i| {
+            self.mesh.stencil(particles[i].position())
+        });
+        let rows: Vec<_> = self
+            .rows
+            .iter()
+            .map(Vec::as_slice)
+            .chain(points.iter().map(|p| p.as_slice()))
+            .collect();
+        let m = masses
+            .iter()
+            .copied()
+            .chain(particles.iter().map(ComovingParticle::mass));
+        let mut gas = self.mesh.assigned_forces(&rows, m, gravity)?;
+        if gas.iter().flatten().any(|g| !g.is_finite()) {
+            return Err(Error::Nonrepresentable("volume CIC acceleration"));
+        }
+        let particles = gas.split_off(masses.len());
+        Ok(VolumeForces { gas, particles })
+    }
+
+    /// The gas self binding is retained. The spectral acceleration need not
+    /// equal the position derivative of this discrete potential energy.
+    pub fn energy(
+        &self,
+        geometry: &ValidatedGeometry3,
+        masses: &[f64],
+        particles: &[ComovingParticle],
+        gravity: f64,
+    ) -> Result<VolumeEnergy, Error> {
+        self.validate(geometry, masses)?;
+        let (e, gas_potential) = self.mesh.energy_with(
+            particles,
+            gravity,
+            |x| self.mesh.stencil(x),
+            &self.rows,
+            masses,
+        )?;
+        Ok(VolumeEnergy {
+            deposited: e.deposited,
+            particle_diagonal: e.diagonal,
+            gas_potential,
+            particle_potential: e.potential,
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests;

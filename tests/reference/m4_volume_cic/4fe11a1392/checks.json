@@ -1,0 +1,81 @@
+{
+  "source": "4fe11a13922224b877d94b7fdfe11c74e75080a4",
+  "motion": {
+    "log": "5488090f9d975cc7b8af81efc24977ab4814a40ab0c02b0fe6ee2d0e14ab3d00",
+    "elapsed": 28.356109422999907
+  },
+  "restart": {
+    "log": "a47a2c71bdb1199965b6f6a1fb8ade833e333955c5d64d4cfc6b9e4eeed8e085",
+    "elapsed": 146.62744055700023
+  },
+  "geometry": {
+    "bounded_h1024": "3e4d0cda1e15fd0f7e21d335f90e53869349b2e78d6313d65694733e22080fb8",
+    "bounded_h128": "075c3528170de56d2216a34470dd38d6631f17cabb41ca817cb01cb91c258a5f",
+    "bounded_h256": "a3295346466ee00ab2d2c2a4e0ce796b94414598bbeee9cc750b50196d5f42b4",
+    "bounded_h512": "f1c9ee3f2bdf06a0108a396ecf9f01e3f68f1286d8ff2e55c053e9b5e35551db",
+    "periodic_h1024": "424c20b7407689030e9e413f4d549af555f17c82a8188363dff710770e51899c",
+    "periodic_h128": "4e617170495aeea484be2b9d6aef3d30eee6cc9e15ee2c1cafbe907368f03cbf",
+    "periodic_h256": "2ad4fe1beb4c5dc6d6c2697a7bc0d95bcff5893d3ed3bd1a82a052241a1f536e",
+    "periodic_h512": "90d69c5c98b46ecd6c24fae0beedf94bb7351bbeeb75c163fa1233ef5bbb9c1e",
+    "rigid_4_cubed_multiple_wraps": "0ee724ef304728df5c054d5431e6dc0bc7584a98ef1d8610c183824bd647b140",
+    "rigid_8_cubed_multiple_wraps": "4dd967991c088da83a3ac7c2db19632b2195c8e4111cc7145a92b0a5085790d6"
+  },
+  "binary": "662483bb5c443cac02054c619877d261025a94306dad3696135d8e38a1a66c8d",
+  "workspace": {
+    "suite_count": 70,
+    "passed": 882,
+    "ignored_run_separately": 10,
+    "inventory_sha256": "2a10d4e1d1facef423eff549a3dfd20bae296c77b5a7ffc44a8d27dbb161bc41"
+  },
+  "mpi_previous_attempt": {
+    "source": "4fe11a13922224b877d94b7fdfe11c74e75080a4",
+    "workflow": "48d428f7-e4e6-46ea-a834-43f9da21beee",
+    "status": 101,
+    "error": "Standalone lockfile missing moving-mesh in the cosmology dependency list",
+    "log": "bdb51a1b22acdf11c63d57ed800dd5aa6d933e1bac090c7b9006352c36af8699"
+  },
+  "mpi": {
+    "source": "5f1dff384f74043ab371a2d13ea3b3917b2d4071",
+    "workflow": "a2f412b7-d26f-412a-9b19-82fbffd6a093",
+    "command": [
+      "cargo",
+      "test",
+      "--manifest-path",
+      "apps/openmhd-mpi/Cargo.toml",
+      "--all-targets",
+      "--all-features",
+      "--locked",
+      "--no-fail-fast"
+    ],
+    "status": 0,
+    "passed": 25,
+    "log": "d561c3614a746a63a62c099929eb6068e53119dd8706b76d5e4158d8f685f8ac",
+    "tests": [
+      "coupled::budget::tests::bad_work_rejects_the_whole_kick",
+      "coupled::budget::tests::face_work_replaces_both_kicks_and_seals_the_choice",
+      "coupled::budget::tests::two_face_orientations_share_the_same_periodic_layer_value",
+      "coupled::crossing::tests::crossing_has_a_distinct_clock_and_restart",
+      "coupled::crossing::tests::exact_sheet_starts_ordered_with_uniform_gas_entropy",
+      "coupled::restart::tests::resume_between_scheduled_outputs_matches_the_uninterrupted_run",
+      "coupled::restart::tests::stop_is_absolute_and_cadence_does_not_change_the_clock",
+      "coupled::tests::changing_the_face_policy_requires_a_matching_native_state",
+      "coupled::tests::grid_size_respects_compiled_geometry_capacity",
+      "coupled::tests::opened_tree_matches_bucket_force_on_the_joint_catalogue",
+      "coupled::tests::sealing_binds_both_clocks_and_all_particles",
+      "coupled::tests::softening_is_explicit_and_bound_to_the_native_restart",
+      "coupled::tests::uniform_expansion_keeps_comoving_pressure_and_centroids",
+      "initial::tests::both_live_profiles_match_their_mass_quantiles",
+      "joint::tests::deposit_and_gather_are_transposes_across_two_edits",
+      "joint::tests::opening_drifts_once_and_both_impulses_do_work",
+      "planar_gas::refine::tests::seam_and_interior_insertions_retain_every_integral",
+      "planar_gas::tests::lloyd_drifts_preserve_uniform_states_and_improve_centering",
+      "planar_gas::tests::packet_and_direct_drift_agree_through_lloyd_correction",
+      "planar_gas::tests::reciprocal_gas_and_dark_matter_kick_preserves_heat_and_total_momentum",
+      "reference::local_steps::tests::drift_mixed_clock_restart_preserves_all_events_and_cached_solution",
+      "reference::local_steps::tests::restart_schema_distinguishes_clock_law_and_selected_flux",
+      "reference::tests::mass_frame_matches_independent_box_integrals_in_each_chart",
+      "rejects_partial_or_corrupt_continuation",
+      "voronoi::tests::bounded_area_and_reciprocal_compression"
+    ]
+  }
+}

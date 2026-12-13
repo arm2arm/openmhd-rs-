@@ -1,6 +1,6 @@
 # OpenMHD-RS development review
 
-**13 December 2026 UTC · integrated solver and topology branch**
+**13 December 2026 UTC · moving MHD, local clocks and gravity**
 
 The immediate target is a conservative 3D vector-potential MHD step that
 gives the same physical answer with different clocks and rank layouts.
@@ -12,6 +12,33 @@ A production cosmological or galaxy-merger run is premature.
 
 [Detailed roadmap](ROADMAP.md) · [Code review](SOLVER_REVIEW.md) ·
 [Validation protocol](VALIDATION.md) · [Open GitHub work](https://github.com/arm2arm/openmhd-rs-/issues)
+
+## Roadmap at a glance
+
+On 13 December 2026 the [roadmap](ROADMAP.md) had **92 of 141 items
+checked**. M0–M5 have 76 checked items out of 92.
+The [disc programme](galaxy/M6_DISC_METHODS.md) and cosmology account
+for the other 49 tasks. A completed measurement can record a failure.
+These counts give no estimate of the remaining computing time.
+
+| Milestone | Checked | Open | What still determines readiness |
+| --- | ---: | ---: | --- |
+| M0 · method | 7/7 | 0 | Preserve the distinction between the equations and project choices. |
+| M1 · serial reference | 9/9 | 0 | Acceptance covers the named periodic fixed and rigid 2.5D variant. |
+| M2 · 3D moving MHD | 34/39 | 5 | Shared-face curl, evolving gauge, one-box advection, full-period waves and repeated nonlinear neighbour changes. |
+| M3 · MPI and Rayon | 14/16 | 2 | Replace replicated state, distribute global stages and migrate asynchronous owners between ranks. |
+| M4 · refinement, clocks and gravity | 11/15 | 4 | Sustained adaptive collapse, local gravity kicks, work and potential balance, MRI and magnetic collapse. |
+| M5 · release | 1/6 | 5 | Consolidate archives, schedule large runs, report scaling and method limits, verify release notices. |
+| M6a · razor-thin discs | 0/10 | 10 | Shearing sheet, gauge boundaries, gravity, cooling, transport and comparisons. |
+| M6b · stratified gas and dust | 0/10 | 10 | Stiff drag, dust transport, vertical gravity and settling tests. |
+| C1 · dark matter | 4/10 | 6 | Matched initial conditions, force and time convergence, distributed FFT, power and halo statistics. |
+| C2 · gas plus dark matter | 12/17 | 5 | Gas work and shock heating, sampling, magnetic expansion and a matched 3D box. |
+| C3 · galaxy formation | 0/2 | 2 | Validated C2, galaxy physics and convergence across resolved halo masses. |
+
+The [G1–G5 galaxy plan](GALAXY_MERGER_PLAN.md#dependency-order-and-acceptance)
+has separate gates. The isolated pair is an experiment outside these
+141 items. Its isolated disk control needs to be stable before a
+merger can qualify.
 
 ## What is actually available
 
@@ -51,6 +78,40 @@ solver as equal amounts of work.
 | M6 · discs | [Gressel papers and Rust code reviewed](galaxy/M6_DISC_METHODS.md). Unscheduled. | Shear boundaries and gauge, sheet and vertical vacuum gravity, cooling, non-ideal transport, dust drag and diffusion. These are independent of the first gas and dark-matter box. |
 
 ### Latest build and physical checks
+
+The [build and regression record](../tests/reference/m4_volume_cic/4fe11a1392/checks.json)
+at `4fe11a1392` covers 882 enabled workspace tests, all ten ignored
+geometry cases run individually in release mode and a debug restart on
+nnewl2. All passed. REANA rejected the initial standalone MPI build
+because its separate Cargo lockfile lacked the new moving-mesh
+dependency of cosmology. Revision `5f1dff38` added that entry without
+changing the solver. All 25 MPI application tests passed on REANA.
+The new volume-force experiments ran with one process per case.
+
+The [64³ vortex with local gas timesteps](../benchmarks/m4/drift-steps/scale/README.md)
+passed both pending-flux restart tests. Fixed and rigid-rest
+continuations reached [event 4,112](../tests/reference/m4_drift/0de1662a25/vortex-64-progress-4112.json)
+on nnewl2, at t = 0.41560 and
+0.41480. All 1,028 accepted intervals per run used both timestep
+levels. These are intermediate values. The [13 accuracy comparisons
+per chart](../benchmarks/m4/drift-steps/scale/REGISTRATION.md) require t = 1.
+The successful earlier C03 comparisons used global steps.
+
+The [volume-integrated gravity comparison](../benchmarks/m4/adaptation/volume/README.md)
+uses the measured 3D Voronoi cells to deposit the gas and return
+its average acceleration. Both nnewl2 and REANA completed seven
+adaptive cases and a [five-run follow-up](../benchmarks/m4/adaptation/volume/CONTACT.md)
+with exact restarts. On the 27-cell changing contact the original
+energy diagnostic fell from +0.07583% to +0.02581%. All five potential
+definitions still showed a drift. The [centroid clock study](../tests/reference/m4_contact_gravity/6f7901a721/force-clock/README.md)
+found little benefit from shortening the synchronized gravity step.
+
+On the separate adaptive test with 64 initial gas cells, the largest
+instantaneous potential jump on the 8³ grid was 2.75e−5 in code units.
+The recorded density mixing predicts it even with gravity kicks
+disabled. Keeping each donor density on its own piece removed the
+jump to roundoff in a snapshot calculation. Transport of these pieces,
+long-term accuracy and cost are still open. No default changed.
 
 The [changing-contact gravity test](../benchmarks/m4/topology-clocks/GRAVITY.md)
 at `6f7901a721` passed five cases on each of Newton and REANA. The same

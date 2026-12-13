@@ -135,10 +135,21 @@ convention. It does not uniquely assign the cause of the drift.
 ![Gas and particle energy residuals for both potential estimates](../../../docs/images/gravity-contact-budget.png)
 
 The gas residual is large with either convention. The particle residual
-changes sign. Next, hold the trajectory and mass sampling fixed and vary
-the force mesh and gravity clock separately. Evaluate the spectral CIC
-force against the derivative of the assignment energy before considering
-a correction. No compensating energy was added.
+changes sign. No compensating energy was added.
+
+The [centroid grid and clock study](../../../tests/reference/m4_contact_gravity/6f7901a721/force-clock/README.md)
+then held the gas schedule fixed and shortened the gravity interval
+eightfold. This changed the pair residual by just 0.027%. The particle
+spectral work remained different from the line integral of the pair
+energy gradient. Using the latter force directly would lose momentum
+balance in these states. Increasing the PM resolution gave no monotone
+drift trend at this fixed number of carriers.
+
+The [volume comparison](../adaptation/volume/CONTACT.md) changed the gas
+assignment on the original mixed schedule. With the original definition
+of energy applied to both runs, drift fell from +0.07583% to +0.02581%.
+All five diagnostics still showed a drift. The two gravity assignments
+need separate resolution tests.
 
 ## Replay
 

@@ -164,6 +164,26 @@ pub fn advance(
     disabled: bool,
     layout: Option<&dyn Exchange>,
 ) -> Result<(MovingKdk3, f64)> {
+    advance_using(gas, dm, sources, layout, |_, all| {
+        if disabled {
+            Ok(vec![[0.; 3]; all.len()])
+        } else {
+            Ok(mesh.forces(all, 1.)?)
+        }
+    })
+}
+
+/// Keep the particle trial private for all choices of gas quadrature.
+pub fn advance_using(
+    gas: &mut AdaptiveSteps3,
+    dm: &mut Vec<Particle>,
+    sources: &mut Option<Sources>,
+    layout: Option<&dyn Exchange>,
+    evaluate: impl Fn(&PeriodicMhd3, &[Particle]) -> Result<Vec<Vec3>>,
+) -> Result<(MovingKdk3, f64)> {
+    if dm.len() != N {
+        return Err("wrong number of dark matter particles".into());
+    }
     let mut next = sources.clone();
     let initial = sources::before(gas.synchronized());
     let mut trial = dm.clone();
@@ -176,11 +196,10 @@ pub fn advance(
             }
         }
         let all = catalog(sim, &trial, next.as_ref())?;
-        let mut field = if disabled {
-            vec![[0.; 3]; all.len()]
-        } else {
-            mesh.forces(&all, 1.)?
-        };
+        let mut field = evaluate(sim, &all)?;
+        if field.len() != all.len() {
+            return Err("incomplete joint force".into());
+        }
         for (p, g) in trial.iter_mut().zip(field.drain(all.len() - N..)) {
             let (next, w) = kick(*p, g, calls == 0, DT)?;
             work += w;
