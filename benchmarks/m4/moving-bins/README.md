@@ -82,3 +82,33 @@ distributed sweeps, mixed steps eight with two before restart. Initial
 conditions, Lloyd prediction, velocity restaging, geometry and projections
 remain replicated and replay is serial on each rank. These are agreement
 and transport tests. See [parallel.sh](parallel.sh) and [parallel.py](parallel.py).
+
+### Four-level fixture correction
+
+The first campaign at `de9d7a3a59` passed 20 of 21 comparisons. The
+deep test requested 0,0,1,1,2,2,3,3 along x. Across the periodic seam
+this puts a bin-3 neighbour next to a bin-0 cell. The 2:1 limiter correctly
+refined both bin-0 cells. Populations were 0,192,192,128 and the check
+requiring all four bins failed. Repeat all cases with the deep fixture
+mirrored to 0,1,2,3,3,2,1,0. Require all four levels again and preserve
+the limiter and the original uniform-gas tolerance.
+
+## Gravity window
+
+Use the [magnetic gas blob](../../gravity/gas-blob/MAGNETIC.md) with its
+original EOS, units, initial cell quadrature, B, PM force and boundary.
+Take four shared kick-drift-kick intervals of 1/512 with the force evaluated
+on actual gas masses and centroids at both ends. Use the same one-iteration
+plane-constrained rule as the gas control. Compare synchronized hydro against
+a half-box split at twice the rate, a split restart after interval two, and
+a split control with zero force. Require four mixed intervals for each
+split trajectory, exact restart including the final checkpoint digest, eight
+force calls and the stage gates above. Independently check the kinetic
+work against integrated mass times acceleration dotted into mean velocity,
+scaled absolute error ≤ 1e-12. Require conservation including work within
+1e-10 and mean guide-field error ≤ 1e-9. Require the mixed gravity run to
+exceed the zero-force inward speed by 1e-4 and relative volume spread by
+1e-6. Require the two gravity clocks to agree to 0.005 absolute in core
+mass, inward speed and relative volume spread. Measure all three volume
+RMS divergence diagnostics. These tests do not check potential energy,
+asynchronous gravity or resolved collapse.

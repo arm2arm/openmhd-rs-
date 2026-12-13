@@ -327,3 +327,110 @@ fn moving_collectives_reproduce_pending_serial_bytes_and_reject_a_bad_exchange()
     );
     Ok(())
 }
+
+#[test]
+fn moving_kick_drift_kick_recomputes_acceleration_and_rolls_back_late_failure() -> Result<()> {
+    let mut run = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;
+    let parent = run.checkpoint_bytes(b"gas")?;
+    let mut times = vec![];
+    let result = run.advance_kdk(DT, |s| {
+        times.push(s.time());
+        let mut a = vec![[0.25, 0., 0.]; 64];
+        if s.time() > 0. {
+            a[63][2] = f64::NAN;
+        }
+        Ok(a)
+    });
+    assert!(result.is_err());
+    assert_eq!(times, [0., DT]);
+    assert_eq!(parent, run.checkpoint_bytes(b"gas")?);
+    let initial = totals(run.synchronized().cells());
+    let mut samples = vec![];
+    let r = run.advance_kdk(DT, |s| {
+        samples.push(s.geometry().cells()[0].volume);
+        Ok(vec![[0.25, 0., 0.]; 64])
+    })?;
+    assert_eq!(samples.len(), 2);
+    assert_ne!(samples[0], samples[1]);
+    assert_eq!(r.events.len(), 4);
+    let after = totals(run.synchronized().cells());
+    assert!((after[1] - initial[1] - DT * 0.25).abs() < 1e-12);
+    assert!((after[4] - initial[4] - r.opening.work - r.closing.work).abs() < 1e-12);
+    assert!(run.is_finished());
+    let bytes = run.checkpoint_bytes(b"gas")?;
+    assert_eq!(
+        bytes,
+        MovingSteps3::from_checkpoint(&bytes)?
+            .0
+            .checkpoint_bytes(b"gas")?
+    );
+    Ok(())
+}
+
+#[test]
+fn source_and_topology_do_not_interrupt_inflight_faces() -> Result<()> {
+    use crate::moving3::event::CertifiedEventLimits3;
+    use moving_mesh::three_d::kinetic::contact::topology::FaceTopologyLimits3;
+    let mut run = mixed(cloud(false, false)?, MeshMotion3::Prescribed, DT)?;
+    run.advance()?;
+    run.advance()?;
+    let bytes = run.checkpoint_bytes(&[])?;
+    assert!(run.pending_cells() > 0);
+    assert!(run.advance_kdk(DT, |_| panic!("unexpected force")).is_err());
+    let limits = CertifiedEventLimits3 {
+        max_owner_images: LIMIT,
+        topology: FaceTopologyLimits3 {
+            fraction_bits: 60,
+            max_minors: 120_000,
+            max_root_occurrences: 100_000,
+            max_basis_checks: 50_000_000,
+        },
+        max_candidate_clouds: 64,
+    };
+    assert!(
+        run.advance_reviewed_event(
+            DT,
+            limits,
+            |_, _, _| panic!("unexpected step"),
+            |_, _| panic!("unexpected review")
+        )
+        .is_err()
+    );
+    assert_eq!(bytes, run.checkpoint_bytes(&[])?);
+    Ok(())
+}
+
+#[test]
+fn irregular_compressive_flow_changes_the_lloyd_path_and_stays_conservative() -> Result<()> {
+    let sim = cloud(true, true)?;
+    let dt = 2_f64.powi(-20);
+    let initial = sim.primitives().to_vec();
+    let mut run = mixed(sim, MeshMotion3::Fluid(LLOYD), dt)?;
+    let mut commits = 0;
+    while !run.is_finished() {
+        let r = run.advance()?;
+        commits += r.event.committed_cells;
+        assert!(r.max_gcl <= 1e-12 && r.event.budget.into_iter().all(|e| e.abs() <= 1e-10));
+        assert!(r.event.min_density > 0. && r.event.min_pressure > 0.);
+    }
+    assert_eq!(commits, 96);
+    let end = run.synchronized();
+    let mut corrected = 0;
+    for ((c, q), gas) in end
+        .geometry()
+        .cells()
+        .iter()
+        .zip(initial)
+        .zip(end.primitives())
+    {
+        let w = end.generator_velocities()[&c.generator.id];
+        let dv = sub(w, q.velocity);
+        let speed = dot(dv, dv).sqrt();
+        assert!(speed <= 0.1 * (5. * q.pressure / (3. * q.density)).sqrt() + 1e-12);
+        if speed > 1e-4 && (gas.density - q.density).abs() > 1e-10 {
+            corrected += 1;
+        }
+    }
+    assert!(corrected > 32);
+    Ok(())
+}

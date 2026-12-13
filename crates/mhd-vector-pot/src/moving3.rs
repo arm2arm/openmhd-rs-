@@ -1586,6 +1586,26 @@ impl PeriodicMhd3 {
         {
             return Err("body force requires fixed-mesh total-energy MHD".into());
         }
+        self.kick_instantaneous(acceleration, duration, supplied_work)
+    }
+
+    /// The geometry is held fixed during this source impulse. A moving
+    /// integrator may call it only between complete synchronized windows.
+    fn kick_instantaneous(
+        &mut self,
+        acceleration: &[Vec3],
+        duration: f64,
+        supplied_work: Option<&[f64]>,
+    ) -> Result<()> {
+        if self.dual.is_some()
+            || self.epoch.translation.is_some()
+            || !duration.is_finite()
+            || duration <= 0.
+            || acceleration.len() != self.state.len()
+            || acceleration.iter().flatten().any(|v| !v.is_finite())
+        {
+            return Err("invalid synchronized MHD source".into());
+        }
         let mut trial = self.state.clone();
         let mut source = [0.; 5];
         for (i, (cell, &g)) in trial.iter_mut().zip(acceleration).enumerate() {

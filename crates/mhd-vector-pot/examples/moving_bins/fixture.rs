@@ -122,7 +122,10 @@ pub fn start(
                 .map(|c| {
                     let x = c.generator.position[0];
                     if mode == "deep" {
-                        cap / f64::from(1u32 << ((x * 4.) as u32))
+                        // Mirror about x=1/2. Adjacent clock exponents must
+                        // differ by at most one, including across the seam.
+                        let bin = (8. * x.min(1. - x)).floor().min(3.) as u32;
+                        cap / f64::from(1u32 << bin)
                     } else if x < 0.5 {
                         cap / 2.
                     } else {

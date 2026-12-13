@@ -2,6 +2,8 @@
 //! certificate or a failed substep drops the complete trial, including
 //! generator winding, samples and the partial flux ledger.
 use super::*;
+mod coupling;
+pub use coupling::{MovingKdk3, MovingKick3};
 use mhd_io::{Decoder, Encoder, seal, unseal};
 
 const FORMAT: u64 = 0x4d34_4d56_0000_0001;

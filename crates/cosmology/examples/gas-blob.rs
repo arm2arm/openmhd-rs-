@@ -1,4 +1,6 @@
-//! Fixed periodic ideal-gas self-gravity benchmark for issue #15.
+//! Periodic ideal-gas self-gravity controls for issue #15.
+#[path = "gas_blob/moving.rs"]
+mod moving;
 use cosmology::{ComovingParticle, EntityId, ParticleId, ParticleMesh, Vec3};
 use galaxy_types::CellId;
 use mhd_core::{Conservative, IdealGas, Primitive, dot};
@@ -367,6 +369,7 @@ fn run_case(gravity: bool, guide: Vec3) -> Result<()> {
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.as_slice() {
+        [arg] if arg.starts_with("moving-")=>moving::run(arg)?,
         [arg] if arg == "--registration" => print_parameters(),
         [arg]
             if matches!(
@@ -384,7 +387,7 @@ fn main() -> Result<()> {
             run_case(arg.ends_with("gravity"), guide)?;
         }
         _ => return Err(
-            "usage: gas-blob {gravity|control|magnetic-gravity|magnetic-control|--registration}"
+            "usage: gas-blob {gravity|control|magnetic-gravity|magnetic-control|moving-{equal,mixed,restart,control}|--registration}"
                 .into(),
         ),
     }

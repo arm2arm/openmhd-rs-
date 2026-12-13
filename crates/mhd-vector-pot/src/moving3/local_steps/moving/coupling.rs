@@ -1,0 +1,129 @@
+//! Operations which may only straddle complete synchronized windows.
+use super::*;
+use crate::moving3::event::{CertifiedEventLimits3, EventRefinementReport3, EventStep3};
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct MovingKick3 {
+    pub impulse: Vec3,
+    /// Independent mechanical work from the average velocity during the kick.
+    pub work: f64,
+    /// Sum over cells of |delta E - m dt g . (v_before+v_after)/2|.
+    pub work_residual: f64,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MovingKdk3 {
+    pub opening: MovingKick3,
+    pub events: Vec<MovingEvent3>,
+    pub closing: MovingKick3,
+}
+
+fn kick(sim: &mut PeriodicMhd3, acceleration: &[Vec3], duration: f64) -> Result<MovingKick3> {
+    let before = sim.state.clone();
+    sim.kick_instantaneous(acceleration, duration, None)?;
+    let mut result = MovingKick3 {
+        impulse: [0.; 3],
+        work: 0.,
+        work_residual: 0.,
+    };
+    for ((a, b), &g) in before.iter().zip(&sim.state).zip(acceleration) {
+        if a.conserved[0] != b.conserved[0] || a.potential != b.potential || a.phi != b.phi {
+            return Err("body force altered mass, potential or cleaning state".into());
+        }
+        let m = a.conserved[0];
+        let mean = std::array::from_fn(|k| (a.conserved[k + 1] + b.conserved[k + 1]) / (2. * m));
+        let work = m * duration * dot(g, mean);
+        result.work += work;
+        result.work_residual += (b.conserved[4] - a.conserved[4] - work).abs();
+        result.impulse = axpy(result.impulse, m * duration, g);
+    }
+    if !result.work.is_finite() || !result.impulse.into_iter().all(f64::is_finite) {
+        return Err("nonfinite impulse or work".into());
+    }
+    enforce_budget(&[result.work_residual / sim.budget_scales[4]])?;
+    enforce_budget(&normalized_budget(sim, totals(&sim.state), 0.))?;
+    Ok(result)
+}
+
+impl MovingSteps3 {
+    fn check_window(&self, dt: f64) -> Result<()> {
+        if self.active.is_some()
+            || !dt.is_finite()
+            || dt <= 0.
+            || dt > self.end - self.parent.time
+            || self.parent.time + dt <= self.parent.time
+            || self.parent.time + dt > self.end
+        {
+            return Err("window must start at synchronization and fit the remaining time".into());
+        }
+        Ok(())
+    }
+
+    /// Synchronized force update around one or more moving hydro intervals.
+    /// The callback sees actual endpoint volumes and masses in owner order.
+    /// The force clock is shared. Only the hydro clocks are local. Any
+    /// failure, even in the final force evaluation, drops the entire window.
+    pub fn advance_kdk(
+        &mut self,
+        dt: f64,
+        mut force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
+    ) -> Result<MovingKdk3> {
+        self.check_window(dt)?;
+        let mut sim = self.parent.motion_trial(MeshMotion3::Prescribed, dt)?;
+        let end = sim.time + dt;
+        let g = force(&sim)?;
+        let opening = kick(&mut sim, &g, 0.5 * dt)?;
+        let mut inner = Self::new(sim, self.motion, end, self.cap, self.budget)?
+            .with_cell_step_caps(self.cell_caps.clone())?;
+        let mut events = Vec::new();
+        while !inner.is_finished() {
+            events.push(inner.advance()?);
+        }
+        let mut sim = inner.into_synchronized()?;
+        let g = force(&sim)?;
+        let closing = kick(&mut sim, &g, 0.5 * dt)?;
+        self.parent = sim;
+        Ok(MovingKdk3 {
+            opening,
+            events,
+            closing,
+        })
+    }
+
+    /// Resolve a topology interval with the existing three-level certified
+    /// event solver. This is a separate, synchronous decision. It never
+    /// reinterprets a pending face on a changed contact graph. Both native
+    /// acceptance and the caller's independent history review must succeed.
+    pub fn advance_reviewed_event(
+        &mut self,
+        dt: f64,
+        limits: CertifiedEventLimits3,
+        mut record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
+        review: impl FnOnce(&EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
+    ) -> Result<EventRefinementReport3> {
+        self.check_window(dt)?;
+        if dt > self.cap || limits.max_owner_images > self.budget {
+            return Err("moving event exceeds duration or image budget".into());
+        }
+        let mut sim = self.parent.motion_trial(self.motion, dt)?;
+        let clock = DyadicClock3::new(sim.time, dt, 1.)?;
+        let plan = sim.plan_certified_event_indexed_witnesses(clock, limits)?;
+        let cell_limit = self.cell_caps.iter().copied().fold(self.cap, f64::min);
+        let report = sim.review_and_commit_event_refinements(
+            &plan,
+            |level, step, state| {
+                if step.interval.step_arg > cell_limit {
+                    return Err("event interval exceeds a cell step ceiling".into());
+                }
+                record(level, step, state)
+            },
+            review,
+        )?;
+        if sim.time != self.parent.time + dt {
+            return Err("event solver reached a different endpoint".into());
+        }
+        enforce_budget(&normalized_budget(&sim, totals(&sim.state), 0.))?;
+        self.parent = sim;
+        Ok(report)
+    }
+}
