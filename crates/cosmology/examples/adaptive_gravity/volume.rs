@@ -147,20 +147,20 @@ pub(super) fn run(mode: &str, side: usize) -> Result<()> {
             joint::edit(&mut gas, &mut None, window)?;
         }
         snapshot(&mut out, "EDIT", &mesh, gas.synchronized(), &dm)?;
-        let (report, work) =
-            joint::advance_using(&mut gas, &mut dm, &mut None, None, |s, particles, sites| {
-                if sites.is_some() {
-                    return Err("unexpected retained sites".into());
-                }
-                if mode == "off" {
-                    return Ok(vec![[0.; 3]; s.cells().len() + particles.len()]);
-                }
-                let g = s.geometry();
-                let assignment = mesh.volume_cic(g, NODE_LIMIT)?;
-                let mut field = assignment.forces(g, &masses(s), particles, 1.)?;
-                field.gas.append(&mut field.particles);
-                Ok(field.gas)
-            })?;
+        let (report, work) = joint::advance_using(&mut gas, &mut dm, &mut None, None, |s, all| {
+            if mode == "off" {
+                return Ok(vec![[0.; 3]; all.len()]);
+            }
+            // Use the common mass order. The spatial stencil comes wholly
+            // from the polyhedra, independent of the centroid positions.
+            let (cells, particles) = all.split_at(s.cells().len());
+            let mass = cells.iter().map(Particle::mass).collect::<Vec<_>>();
+            let g = s.geometry();
+            let assignment = mesh.volume_cic(g, NODE_LIMIT)?;
+            let mut field = assignment.forces(g, &mass, particles, 1.)?;
+            field.gas.append(&mut field.particles);
+            Ok(field.gas)
+        })?;
         let mut mixed = 0;
         let mut gcl = 0_f64;
         let mut projection = 0_f64;

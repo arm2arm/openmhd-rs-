@@ -156,12 +156,11 @@ pub fn advance(
     disabled: bool,
     layout: Option<&dyn Exchange>,
 ) -> Result<(MovingKdk3, f64)> {
-    advance_using(gas, dm, sources, layout, |sim, particles, sites| {
-        let all = catalog(sim, particles, sites)?;
+    advance_using(gas, dm, sources, layout, |_, all| {
         if disabled {
             Ok(vec![[0.; 3]; all.len()])
         } else {
-            Ok(mesh.forces(&all, 1.)?)
+            Ok(mesh.forces(all, 1.)?)
         }
     })
 }
@@ -172,7 +171,7 @@ pub fn advance_using(
     dm: &mut Vec<Particle>,
     sources: &mut Option<Sources>,
     layout: Option<&dyn Exchange>,
-    evaluate: impl Fn(&PeriodicMhd3, &[Particle], Option<&Sources>) -> Result<Vec<Vec3>>,
+    evaluate: impl Fn(&PeriodicMhd3, &[Particle]) -> Result<Vec<Vec3>>,
 ) -> Result<(MovingKdk3, f64)> {
     if dm.len() != N {
         return Err("wrong number of dark matter particles".into());
@@ -188,12 +187,12 @@ pub fn advance_using(
                 s.drift(&initial, sim)?;
             }
         }
-        let gas_count = if next.is_some() { N } else { sim.cells().len() };
-        let mut field = evaluate(sim, &trial, next.as_ref())?;
-        if field.len() != gas_count + N {
+        let all = catalog(sim, &trial, next.as_ref())?;
+        let mut field = evaluate(sim, &all)?;
+        if field.len() != all.len() {
             return Err("incomplete joint force".into());
         }
-        for (p, g) in trial.iter_mut().zip(field.drain(gas_count..)) {
+        for (p, g) in trial.iter_mut().zip(field.drain(all.len() - N..)) {
             let (next, w) = kick(*p, g, calls == 0)?;
             work += w;
             *p = next;
