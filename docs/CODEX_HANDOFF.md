@@ -31,10 +31,16 @@ settings and original failures in their archives.
   on `787eb7e4e3` failed positivity under refinement of time and changes
   of force smoothing. Keep `--face-work` experimental. The default has
   a substantial energy defect. [Newton 1718 and 1719](../benchmarks/cosmology/coupled-box/RESULTS.md#where-the-thermal-energy-went)
-  separated contributions to K for 1,412 accepted intervals. Compare
-  a reciprocal volume force with work from the same potential. A pressure
+  separated contributions to K for 1,412 accepted intervals. A pressure
   floor would conceal the discrepancy. Do not start a long adaptive
   collapse on these results.
+- [Newton 1720–1722](../benchmarks/cosmology/coupled-box/RESULTS.md#force-and-work-from-a-common-layer-potential)
+  used a separate integrated layer force and the potential at each face.
+  Both gas reconstructions lost pressure at 8³ and ended below the
+  adiabatic thermal bound at 16³. Recheck the two archived histories with
+  `slurm/review_infall.py` and its `--linear` option from the coupled-box
+  benchmark directory. Each currently reports a verified failure.
+  Keep these diagnostics separate from the 3D TreePM force tests.
 
 ## Joint 3D controls and disc review, 13 December 2026 UTC
 

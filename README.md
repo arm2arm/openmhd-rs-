@@ -47,7 +47,9 @@ reproduced the final files byte for byte. [Checkpoint and restart guide](docs/CH
 The [8³ sheet](benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing)
 reproduced its first particle crossing across 96 MPI ranks and a
 change of layout at restart. [Energy and pressure](benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity)
-remain unresolved in collapse. Adaptive 3D cosmology is open.
+remain unresolved in collapse. A separate [plane-symmetric comparison](benchmarks/cosmology/coupled-box/RESULTS.md#gas-reconstruction-on-the-same-layer-force)
+found similar gas compression with two reconstructions. Both failed the
+16³ heating check. Adaptive 3D cosmology is open.
 
 **Adaptive gas and dark matter.** Starting with 64² moving gas cells
 and 64² dark-matter particles, a 50 Mpc/h planar model reached 4,918

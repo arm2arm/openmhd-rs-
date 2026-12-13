@@ -48,7 +48,9 @@ was 0.03887%. All three [midpoint restarts](../benchmarks/cosmology/coupled-box/
 reproduced the final checkpoints byte for byte. The [8³ first crossing](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing)
 reproduced the serial result on 96 ranks. The separate
 [energy experiment](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity)
-lost pressure at 8³ and 16³. Adaptive 64³ + 64³ collapse remains open.
+lost pressure at 8³ and 16³. A [plane-symmetric gravity experiment](../benchmarks/cosmology/coupled-box/RESULTS.md#gas-reconstruction-on-the-same-layer-force)
+reduced the energy error. Both 16³ reconstructions still lost entropy
+in the centre. Adaptive 64³ + 64³ collapse remains open.
 
 The separate [isolated galaxy pair](../benchmarks/galaxy/isolated-merger/README.md#results-from-12-december-2026-utc)
 met both core criteria at 7.70 Gyr on 96 cores. The 48-core continuation
@@ -628,12 +630,17 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   and [reconstruct local heating](../benchmarks/cosmology/coupled-box/RESULTS.md#where-the-thermal-energy-went)
   across 1,412 accepted steps. The work and kinetic terms disagree
   early in infall. The pressure issue persists under time refinement.
+- [x] [Compare two gas reconstructions with one integrated layer potential](../benchmarks/cosmology/coupled-box/RESULTS.md#gas-reconstruction-on-the-same-layer-force).
+  Both reconstructions failed the physical tests. At 8³ each lost
+  pressure. At 16³ the finer clock gave only 75–78% of the minimum
+  adiabatic thermal energy. These are isolated diagnostics.
 - [ ] Reconcile the gas momentum and work sources. The
   [opt-in face source](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity)
   balances transported work but loses pressure at all three tested
-  softening lengths. Preserve those rejections. Test the same
-  potential model for gas impulses, particle impulses and face work.
-  Verify momentum, energy, heating and pressure together.
+  softening lengths. Preserve those rejections. Check the effect of
+  spatial sampling at fixed smoothing, then test reciprocal impulses
+  and mass transfer against a common 3D potential. Verify momentum,
+  energy, heating and pressure together.
 - [ ] Resolve the gas shock and quantify heating before the fold.
   Separate work discretization from spatial sampling, then test
   mixed clocks, transport on deforming cells and rank migration.

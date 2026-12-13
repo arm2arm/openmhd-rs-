@@ -633,4 +633,9 @@ to recheck the [measured histories](../../../tests/reference/c2_coupled_box/a211
 Exit 1 retains the failures. The [first REANA build](../../../tests/reference/c2_coupled_box/7718215439/checks.json)
 passed 851 workspace checks, all ten separate geometry cases, a debug
 restart check, 62 release checks and 22 standalone MPI package checks.
-The release sets repeat common driver tests across executables.
+The [limited-linear build](../../../tests/reference/c2_coupled_box/a211a392c7/checks.json)
+passed the same workspace, geometry and debug restart checks, 64 release
+checks and 23 standalone MPI package checks. Both builds passed formatting
+and strict Clippy. The release sets repeat common driver tests across
+executables. The workspace runs used optimization level one with debug
+assertions and overflow checks.
