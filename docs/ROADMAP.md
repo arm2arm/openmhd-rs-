@@ -91,11 +91,12 @@ largest relative error was 0.01381% or less.
 
 The [64³ local vortex](../benchmarks/m4/drift-steps/scale/README.md)
 restarted exactly on both charts with pending flux at event two.
-At [event 8,720](../tests/reference/m4_drift/0de1662a25/vortex-64-progress-8720.json)
-the fixed and rigid-rest paths reached t = 0.83388 and 0.81388.
-The [endpoint comparison](../benchmarks/m4/drift-steps/scale/REGISTRATION.md)
-requires both runs to reach t = 1. Keep the local verdict separate from
-the earlier global-step result.
+At [t = 1](../benchmarks/m4/drift-steps/scale/RESULTS.md) both charts
+passed all 13 local-to-CT128, 13 local-to-synchronized and 13 repeated
+synchronized-to-CT128 comparisons. Mixed clocks covered 2,660 of 2,661
+fixed intervals and 2,735 of 2,736 rigid-rest intervals. The limits
+and earlier failures stand. These regular meshes had fixed neighbours.
+The speedup, deformation and independent gravity tests remain open.
 
 [Rank-owned 3D face sweeps](../benchmarks/m4/drift-steps/slurm/README.md)
 reproduced four synchronized serial continuations on 96 cores, including

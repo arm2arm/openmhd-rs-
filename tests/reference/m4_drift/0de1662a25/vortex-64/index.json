@@ -1,0 +1,54 @@
+{
+  "source": "0de1662a253e1eb9ddb235d657f79f85f7836ca9",
+  "freeze": "9f39fc1d5c6feaaa4d70553b8cf847058976fbd7079389fc56c56525203d8771",
+  "inputs": {
+    "benchmarks/m4/drift-steps/compare.py": "b255832d632ea814660e5ce5317f5289201fce6b20cfb485c21498d3c9812b93",
+    "benchmarks/m4/drift-steps/natural.py": "524bc0a245f2525ec5762cc57164231cedd9898787371ae3d104ceff874f9b04",
+    "benchmarks/m4/drift-steps/scale/continue_local.py": "aec6c613fb52fb19f95f9e0f304a2abab3fb56ec087744893785d98c174bfbd5",
+    "benchmarks/m4/drift-steps/scale/case.py": "96b0eaf353fc856dbc16c2f29af494011c1cdc373da169e28e92456479c5d1c2",
+    "benchmarks/m4/drift-steps/scale/compare_vortex.py": "81ccf35dba1e1b9514bf911fc2d87ea3519a56a5a62148d83ae79a25e180bc1f",
+    "benchmarks/m4/drift-steps/scale/export_vortex.py": "48911603a7a3eba2e7bdeb28241ae3bc7ce6ce4d683b08a614c819929f990cc4",
+    "benchmarks/m2/c03/review_athena_initial.py": "4d5c6f521edd89c4ea6111f9f6109d3847503aaa84c86a7ddb27567b22e09b53",
+    "benchmarks/m2/c03/athena/reference.py": "3c3acf0e1bacfff2f26b4dc4836690f822a67ca25fcad0fd851409055bbb5729",
+    "benchmarks/m2/c03/review_athena_refinement.py": "c1d6a775e4fd73311ce89d2dec828421c50984b5fea8523e2edc527bc05e049d",
+    "benchmarks/m2/c03/review_c03_initial.py": "756247bcd28a2d536d211baf884a177009a8b336fd5361f79a0ce09e56ba2a19",
+    "benchmarks/m2/c03/review_c03_fields.py": "68fa4fefcb5c8a4232bbd527bfe4f52016620db5be340650a228a342c994bdd4",
+    "benchmarks/m2/c03/review_c03_accuracy.py": "d40d75da2d594413e9245021ea5b396b2aeac01d249811451f96488c36b71665",
+    "benchmarks/m2/c03/voronoi_cartesian_remap.py": "2760a6166a86b3e213f4951b592849269ffd471a9cb39e13231f51047e6252cc",
+    "benchmarks/m2/c03/freeze_v1.json": "9f39fc1d5c6feaaa4d70553b8cf847058976fbd7079389fc56c56525203d8771",
+    "benchmarks/m2/c03/reference_accuracy_v1.json": "4639fffc682d0820a60d9fdf04ac27a49d1907129b0552ae79d9d6dcba2ac7f5",
+    "benchmarks/m2/alfven/review_initial.py": "60e87486acca21a65bf7bf2b7faee7762134c3c17fd84a445bf8e066d81a548d",
+    "benchmarks/m2/alfven/evolution_inputs.py": "6ea01a3c3d9f96434ef9e5137624d7ad8d8c906d7d0968aef44dd30435d39ee7",
+    "benchmarks/m2/alfven/review_evolution.py": "b2291d1ff23376304ce19e56336d0944d64188ba31e57ae72ffd10ff2e9e0871",
+    "benchmarks/m2/alfven/fourier_cell.py": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8",
+    "benchmarks/m2/alfven/initial_geometry.py": "b1669fa884ddf9cc993fd4377619a5535824b625e3b06ee1678787ed83501235",
+    "benchmarks/m2/alfven/jitter_geometry.py": "a447f00ecb4957d78a74459a88308af8edc175b8b6357a210dd78cee70e14850",
+    "benchmarks/m2/alfven/jitter_reference.py": "16a2858704a62ce3c62be089b111cf52bd7974bdf52251e7623229d4239a67d2",
+    "benchmarks/m2/alfven/oblique_wave.py": "be3e5454e0251716e999ce2bbcd5e4e0f2a83cfbd1edf00a671c41c175a14752",
+    "scripts/galaxy_geometry3_general_bridge.py": "b9dcc0e58efbe21879d28d47368a613395f58388d3a4d55bba328c5e8179b2a9",
+    "scripts/galaxy_geometry3_general_reference.py": "8d7e72cbdf48754769ce29de44a12fcf114749fb2a87a8d232751d4e9ed4c501",
+    "scripts/galaxy_geometry3_reference.py": "2b9f55d5ed72a08a90c3445fcd62b7702598174e04603e7ecd0d672c387df2df",
+    "tests/reference/m2_c03_recovery/bdeda42e1f/outcome.json": "9d3351fda2f748814383f40eae5be4617fde90c0e44dc219bf1feec1cfe71e4a",
+    "tests/reference/m2_c03_recovery/bdeda42e1f/vortex-n64-fixed.json.gz": "b94d42faa057a29b87cab0221f745a6c307159f3339502799c31af13cb4d53a2",
+    "tests/reference/m2_c03_recovery/bdeda42e1f/vortex-n64-rigid.json.gz": "46b4fdf727d9e2030a9791fc362aa95483272b00cc47b8db26894670100c10f7",
+    "benchmarks/m4/drift-steps/scale/REGISTRATION.md": "e2a79b3ef90dcbad6ac81fc20340a2e72db544bc2a88ce371b4d320710ed11aa",
+    "benchmarks/m4/drift-steps/scale/review_prefix.py": "986ee9ec24d9ffbcccc5134cf82a20c276b3f9346c98096ebab97deb22b30980",
+    "tests/reference/m4_drift/0de1662a25/vortex-64-prefix.json.gz": "6fac47f704be1e8178fe9facc26e91a380e297cf55105d6a5d9096e8525c12f5"
+  },
+  "charts": {
+    "fixed": {
+      "preflight": "212cf7bb8cfee7c88d1b473588bb34846b42903252a3121250de8d47db219d95",
+      "progress": "871a3e29d6327df56e8db7043eabaa54d549201e1712e2404f1fb1096be6cb68",
+      "comparison.json": "da21db28df900e463ef8f87ce3edad9865327275049985ca09db16f4890ea4ae",
+      "grids.npz": "e95b37376ffc55b99ccc37a2479e4072383ec844cff55a3ee3042c9a55c49f85",
+      "clocks.json.gz": "e02ebf267ff36ff9c6abf4912570e9801099549434996947d6be419ee863907b"
+    },
+    "rigid-rest": {
+      "preflight": "01e8ea34875c0562d559e0b3a01916c6adeda16d504d4e722014ee4068e36ffe",
+      "progress": "80c6de813394c2c11385ca68662a9f862e50a33fa443173a2c5d57a242c90c1d",
+      "comparison.json": "24f9d544d0d5e5f2a276f7a5fdba4a924717b7604646754e8d5193517eeb5041",
+      "grids.npz": "a324f8317f95652378d884881f6fdcf7261e23d1cefb1b3746b1e9e49e94fcf4",
+      "clocks.json.gz": "5adcce4bb6acc6ed1d39ec480d8c998d91d5ec9a52d2a035603110d10184e599"
+    }
+  }
+}

@@ -84,6 +84,17 @@ work audit. They give a different sign for the particle residual.
 Vary force resolution separately from the kick interval for each
 new assignment before considering any change to the energy update.
 
+## 64³ local vortex endpoints, 13 December 2026 UTC
+
+The [registered local runs](../benchmarks/m4/drift-steps/scale/RESULTS.md)
+at `0de1662a25` reached t = 1 in both charts. The 78 accuracy checks
+passed, including 26 repeated synchronized-to-CT128 comparisons.
+nnewl2 and REANA replayed all 21,582 events and rejected 14 altered
+records. The original pressure-blended failures under #105 stand.
+Keep this result scoped to regular fixed and rigid-rest meshes. Next
+measure cost at matched accuracy and preserve a common magnetic time
+when reducing the number of face solves.
+
 ## Changing contacts and gas clocks, 13 December 2026 UTC
 
 Use the opt-in [topology example](../crates/mhd-vector-pot/examples/topology-clocks.rs)
