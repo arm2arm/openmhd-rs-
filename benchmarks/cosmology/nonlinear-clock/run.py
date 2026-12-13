@@ -30,6 +30,7 @@ def case(label):
         cap, steps = LABELS[label]
         window['selections']['shared'] = dict(cap=cap, steps=steps)
     cpus = sorted(os.sched_getaffinity(0))
+    print(label, cpus, flush=True)
     require(len(cpus) == window['threads'], 'unexpected binding')
     endpoint, record = run_selection(plan, window, selection, binary, source, dest)
     record.update(cpus=cpus, path=str(endpoint.relative_to(out)), binary=pin(binary))
@@ -37,7 +38,7 @@ def case(label):
 
 
 def launch(label):
-    subprocess.run(['srun', '--exact', '--nodes=1', '--ntasks=1', '--cpus-per-task=8',
+    subprocess.run(['srun', '--exact', '--nodes=1', '--ntasks=1', '--cpus-per-task=8', '--mem=18G',
                     '--cpu-bind=cores', '--kill-on-bad-exit=1', 'python3', '-B', __file__, label],
                    check=True)
 
