@@ -17,7 +17,7 @@ from reduce import build_info, digest, outputs, read
 
 def review(folder, baseline, phase):
     short = phase == "short"
-    windows = {"cfl": 64, "cfl-16": 16, "cfl-8": 8}
+    windows = {"cfl": 64, "cfl-16": 16, "cfl-8": 8, "cfl-4": 4}
     cfl = phase in windows
     require(phase in ("short", "refine") or cfl, "phase")
     denominator = windows.get(phase, 64)
@@ -38,7 +38,7 @@ def review(folder, baseline, phase):
         refinement=read(folder/"refine.json")
         require(refinement["passed"] and refinement["build"]==build, "verified refinement")
         if denominator != 64:
-            previous = "cfl" if denominator == 16 else "cfl-16"
+            previous = {16: "cfl", 8: "cfl-16", 4: "cfl-8"}[denominator]
             gate = read(folder / f"{previous}.json")
             require(gate["phase"] == previous and gate["build"] == build and gate["passed"],
                     "earlier CFL comparison")

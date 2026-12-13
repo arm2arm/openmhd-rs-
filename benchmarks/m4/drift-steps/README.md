@@ -179,3 +179,14 @@ earlier windows first and then run the following for each new phase.
 python3 review.py "$RUNS" "$BASE" cfl-16 > "$RUNS/cfl-16.json"
 python3 review.py "$RUNS" "$BASE" cfl-8 > "$RUNS/cfl-8.json"
 ```
+
+### Quarter-time comparison
+
+Register t = 1/4 after both 1/8 comparisons passed. Keep the 16³
+resolution, clock settings, four independent workflows, cost per
+workflow and all acceptance limits of the 1/8 experiment. Each fixed
+or rigid-rest reference now takes 16,384 steps of size 1/65536.
+The local cap remains 1/128. Compare each endpoint to its own
+reference. Preserve any failure and stop extending this ladder.
+Reconcile the four receipts with
+`python3 review.py "$RUNS" "$BASE" cfl-4 > "$RUNS/cfl-4.json"`.
