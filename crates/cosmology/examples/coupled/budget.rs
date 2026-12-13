@@ -126,14 +126,23 @@ impl Sample {
         if !fields.iter().all(|(_, v)| v.is_finite()) {
             return Err("nonfinite joint diagnostic".into());
         }
+        let profile = setup.case == super::Case::Crossing;
         if first {
-            writeln!(out, "{}", fields.map(|(name, _)| name).join(","))?;
+            write!(out, "{}", fields.map(|(name, _)| name).join(","))?;
+            if profile {
+                super::crossing::write(out, state, setup.side, true)?;
+            }
+            writeln!(out)?;
         }
-        writeln!(
+        write!(
             out,
             "{}",
             fields.map(|(_, v)| format!("{v:.17e}")).join(",")
         )?;
+        if profile {
+            super::crossing::write(out, state, setup.side, false)?;
+        }
+        writeln!(out)?;
         Ok(())
     }
 }

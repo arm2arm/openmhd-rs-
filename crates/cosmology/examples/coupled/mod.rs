@@ -12,6 +12,7 @@ use mhd_vector_pot::moving3::{
 use moving_mesh::three_d::{Boundary3, Domain3, Generator3, HalfSpaceOracle3, Image3};
 use std::f64::consts::{PI, TAU};
 mod budget;
+mod crossing;
 mod restart;
 
 const GAMMA: f64 = 5. / 3.;
@@ -28,16 +29,22 @@ enum Case {
     Expansion,
     Mode,
     Warm,
+    Crossing,
 }
 impl Case {
     fn background(self) -> Result<Option<FlatLambdaCdm>> {
         Ok(match self {
             Self::Uniform | Self::Offset => None,
-            Self::Expansion | Self::Mode | Self::Warm => Some(FlatLambdaCdm::new(1., 1., 1.)?),
+            Self::Expansion | Self::Mode | Self::Warm | Self::Crossing => {
+                Some(FlatLambdaCdm::new(1., 1., 1.)?)
+            }
         })
     }
 
     fn gas_state(self, x: Vec3, n: usize, mean: f64) -> Primitive {
+        if self == Self::Crossing {
+            return crossing::gas(x[0], n, mean);
+        }
         let half = PI / n as f64;
         let sinc = half.sin() / half;
         let factor = match self {
@@ -81,8 +88,12 @@ impl Case {
                     *value -=
                         [0.06, 0.03, 0.02][k] * (TAU * *value - [1., 0.7, 0.3][k]).sin() / TAU;
                 }
-            } else if matches!(self, Self::Mode | Self::Warm) {
-                let shift = -1e-3 * (TAU * x[0]).sin() / TAU;
+            } else if matches!(self, Self::Mode | Self::Warm | Self::Crossing) {
+                let shift = if self == Self::Crossing {
+                    crossing::displacement(x[0])
+                } else {
+                    -1e-3 * (TAU * x[0]).sin() / TAU
+                };
                 x[0] += shift;
                 q[0] = A0.sqrt() * shift;
             }
@@ -291,6 +302,7 @@ impl Setup {
             "expansion" => Case::Expansion,
             "mode" => Case::Mode,
             "warm" => Case::Warm,
+            "crossing" => Case::Crossing,
             _ => return Err("unknown coupled case".into()),
         };
         let (softening, tail) = match tail {
@@ -327,10 +339,15 @@ impl Setup {
     }
 
     fn a(self, step: usize) -> f64 {
+        let end = if self.case == Case::Crossing {
+            crossing::END
+        } else {
+            A1
+        };
         match self.case {
             Case::Uniform | Case::Offset => 1.,
-            _ if step == self.steps => A1,
-            _ => A0 * ((A1 / A0).ln() * step as f64 / self.steps as f64).exp(),
+            _ if step == self.steps => end,
+            _ => A0 * ((end / A0).ln() * step as f64 / self.steps as f64).exp(),
         }
     }
 
