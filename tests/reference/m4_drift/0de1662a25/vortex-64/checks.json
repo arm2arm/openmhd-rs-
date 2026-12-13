@@ -1,0 +1,28 @@
+{
+  "index": "dfc8940b53d83b38496fa7ad37df727d1e064da5181878ddc8649501daa6ac16",
+  "reviewers": {
+    "benchmarks/m4/drift-steps/scale/review_vortex.py": "ea827eb23351d54c1f07ef8707d35c923f4845fa109572357b9938ee37288469",
+    "benchmarks/m4/drift-steps/scale/test_vortex.py": "e40b859f81ab7f34ddd9eb00a2b8f301aa73bffac17a8f7af16c4192ec150619"
+  },
+  "events": {
+    "fixed": 10641,
+    "rigid-rest": 10941
+  },
+  "accuracy_per_chart": {
+    "local_ct": 13,
+    "local_global": 13,
+    "global_ct": 13
+  },
+  "corruptions_rejected_per_chart": 7,
+  "slurm": {
+    "threads": 1,
+    "mem_gib": 2,
+    "log": "468958497f657936c5b8ea2789e4b7b273675c46d56225e5d2365c3a532d3033"
+  },
+  "reana": {
+    "workflow": "605ff22b-d1c0-401e-818c-569df09ad10f",
+    "threads": 1,
+    "mem_gib": 2,
+    "log": "2ab622a832912f0764e92126f9c6f13633e6e2e877085e4b38128c9981fef1dd"
+  }
+}

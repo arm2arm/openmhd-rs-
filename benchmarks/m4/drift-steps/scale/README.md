@@ -4,10 +4,11 @@
 [Event and reference archive](../../../../tests/reference/m4_drift/0de1662a25/vortex-64-prefix.json.gz)
 · [Earlier 16³ results](../README.md#quarter-time-comparison)
 
-The two 64³ restarts reproduced the direct event streams and final
-checkpoint bytes exactly. The preflight covers the first 16 events of
-each trajectory. A continuation has independently checked the first
-528 events. The local t = 1 verdict requires the complete trajectory.
+**[Both charts passed at t = 1](RESULTS.md).** The two 64³ restarts
+reproduced the direct event streams and final checkpoint bytes exactly
+at event 16. The first 528 events below are a historical prefix. The
+full comparison covers 10,641 fixed and 10,941 rigid-rest events and
+all 78 registered accuracy checks.
 
 ## Restart with flux pending
 

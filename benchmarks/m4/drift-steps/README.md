@@ -2,8 +2,9 @@
 
 The [64³ CFL-selected vortex tests](scale/README.md) extend the 16³
 campaign below. Both charts reproduced the event stream and checkpoint
-after a restart with pending gas deposits. The first 528 events test
-clock and exchange accounting. Endpoint accuracy has its own comparison.
+after a restart with pending gas deposits. At t = 1 both passed all
+[field and spectrum comparisons](scale/RESULTS.md) against the shared
+Drift solution and the independent CT128 reference.
 
 Use the Rust port of [draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100)
 from `aaf0eafd9b8858b0ded8b13259aaf112583e0744`. Its
