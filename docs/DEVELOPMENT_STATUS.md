@@ -1,6 +1,6 @@
 # OpenMHD-RS development review
 
-**13 December 2026 UTC · local branch `review/c03-recovery`**
+**13 December 2026 UTC · integrated solver on `main`**
 
 The immediate target is a conservative 3D vector-potential MHD step that
 gives the same physical answer with different clocks and rank layouts.
@@ -15,12 +15,14 @@ A production cosmological or galaxy-merger run is premature.
 
 ## What is actually available
 
-[PR #107](https://github.com/arm2arm/openmhd-rs-/pull/107)
-publishes the recovery, parallel and new 3D gas and particle controls
-against `4b28fa13`. [PR #108](https://github.com/arm2arm/openmhd-rs-/pull/108)
-adds conservative 3D refinement on that branch. [PR #100](https://github.com/arm2arm/openmhd-rs-/pull/100)
-is a separate draft. The [integration review](CODEX_HANDOFF.md#integrating-the-individual-timestep-work)
-identifies seven overlapping Rust files requiring manual reconciliation.
+[PR #107](https://github.com/arm2arm/openmhd-rs-/pull/107) merged the
+recovery, moving clocks, MPI and gravity controls at `76490d4f`.
+[PR #108](https://github.com/arm2arm/openmhd-rs-/pull/108) added the
+adaptive 3D solver at `6995ba77`. The [historical #100 benchmarks](../benchmarks/m4/mhd_local_steps/README.md)
+retain their original solver revisions and failed checks. See the
+[integration record](CODEX_HANDOFF.md#integrating-the-individual-timestep-work)
+for the restart format and archive identity.
+
 The evidence column distinguishes accepted scopes
 from experiments. Counts refer to their own test sets. Adding them into
 one percentage would treat a static geometry test and a whole coupled

@@ -1,0 +1,46 @@
+{
+  "fixed": {
+    "argv": [
+      "--projected-initial-v1",
+      "--dual-energy-v1",
+      "evolve",
+      "periodic-orszag-tang-v1",
+      "8",
+      "1",
+      "fixed",
+      "0.015625",
+      "128"
+    ],
+    "passed": true,
+    "main": {
+      "sha256": "48a05ac25fe36b9046a549dacf8d910514225e74aade5074794f47047eb1736e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate": {
+      "sha256": "48a05ac25fe36b9046a549dacf8d910514225e74aade5074794f47047eb1736e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "rigid-rest": {
+    "argv": [
+      "--projected-initial-v1",
+      "--dual-energy-v1",
+      "evolve",
+      "periodic-orszag-tang-v1",
+      "8",
+      "1",
+      "rigid-rest",
+      "0.015625",
+      "128"
+    ],
+    "passed": true,
+    "main": {
+      "sha256": "9f6f25e31d3153a10f98ef19b5242667c724b719e7cd62022002c319db077d75",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate": {
+      "sha256": "9f6f25e31d3153a10f98ef19b5242667c724b719e7cd62022002c319db077d75",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

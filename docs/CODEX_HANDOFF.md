@@ -4,10 +4,11 @@
 
 ## Adaptive 3D cells, 13 December 2026 UTC
 
-[PR #108](https://github.com/arm2arm/openmhd-rs-/pull/108) targets
-[PR #107](https://github.com/arm2arm/openmhd-rs-/pull/107). Retain
-the separate #100 archive during integration. See the [API, evidence
-and replay commands](../benchmarks/m4/adaptation/RESULTS.md).
+[PR #107](https://github.com/arm2arm/openmhd-rs-/pull/107) and
+[PR #108](https://github.com/arm2arm/openmhd-rs-/pull/108) landed on
+`main` as `76490d4f` and `6995ba77`. See the [adaptive API and replay
+commands](../benchmarks/m4/adaptation/RESULTS.md) and the [historical
+timestep archive](#integrating-the-individual-timestep-work).
 
 Use `AdaptiveSteps3` on a synchronized periodic total-energy parent.
 Store the outer restart, reserve a distinct namespace and resolve all
@@ -132,20 +133,14 @@ The [disc method review](galaxy/M6_DISC_METHODS.md) leaves M6 unscheduled.
 
 ### Integrating the individual timestep work
 
-On 13 December, [draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100)
-still pointed at `aaf0eafd`, with base `4b28fa13`. At the review snapshot
-`6c5b6390`, the local recovery branch already had 125 commits after the
-same base. The 491 changed files included 57 Rust files. Both branches
-touch all **11** Rust files in the draft. The local branch already
-integrates its clock logic in `cd0f049e` and changes the schedule in
-`0de1662a`.
-
-A read-only check compared both heads with their common ancestor using
-`git merge-file -p` on temporary copies, with an empty ancestor for
-joint additions. Two Rust files were identical, two combined into the
-existing recovery version, and seven produced overlapping edits. The
-prompt log also overlaps. This check predicts file-level overlaps.
-Neither ref was changed.
+The solver on `main` incorporates the clock logic in `cd0f049e` and the
+CFL scheduling reserve in `0de1662a`. A trial merge of [PR #100](https://github.com/arm2arm/openmhd-rs-/pull/100)
+at `aaf0eafd` against the integrated solver found seven Rust conflicts
+and a prompt history conflict. The other four Rust files either matched
+or resolved to the integrated version. The archive commit preserves
+all 50 files in [the original benchmark directory](../benchmarks/m4/mhd_local_steps/README.md)
+without changing the solver. The prompt histories were reconciled by
+date, source and time.
 
 | Path under `crates/mhd-vector-pot` | Reconciliation |
 | --- | --- |
@@ -154,20 +149,25 @@ Neither ref was changed.
 | `src/moving3/local_steps/restart.rs` | Draft format ends in 0001, current format in 0002. Reject incompatible restarts. The separate C2 synchronized checkpoint is a different protocol. |
 | `examples/m2c-c03-initial.rs`, `examples/m2c_c03/local_steps.rs` | Keep explicit method flags, clock selection and wrong-method rejection. |
 
-Recommended order for review
+### Checking the archive
 
-1. Preserve the [draft benchmark archive](https://github.com/arm2arm/openmhd-rs-/tree/aaf0eafd9b8858b0ded8b13259aaf112583e0744/benchmarks/m4/mhd_local_steps)
-   with its original source pins. Its 50 files are unique to the draft.
-   Keep the historical failures. Reconcile prompt entries by source and time.
-2. Review one integrated clock implementation. Recheck the
-   [Drift short, restart, refinement and fluid-selected cases](../benchmarks/m4/drift-steps/README.md)
-   against that source. Confirm the working profile in the native restart
-   before adding another schedule. Preserve the independent 28-case C03
-   decision and repeat changed numerical paths.
-3. Review distributed face work, gravity and the new cosmology controls
-   separately. Repeat cross-layout restarts on the integrated revision
-   before mixing clocks across ranks. A successful synchronized restart
-   does not test a pending flux register.
+[Commit f78c632d](https://github.com/arm2arm/openmhd-rs-/commit/f78c632d677d0c5afb167ca85e98565141881124)
+retains the directory as Git tree `d47f7bf00282aea6401c9cff871ea79fd7f5adbe`.
+The tree identifies all file names, modes and contents, including
+the diagnostic patches and compressed clock records. To verify the
+archived revision without fetching the draft branch, run
+
+```sh
+git rev-parse f78c632d677d0c5afb167ca85e98565141881124:benchmarks/m4/mhd_local_steps
+```
+
+Use the original source pins for historical reproduction. Both
+[original cap ladders](../benchmarks/m4/mhd_local_steps/RERUNS.md)
+passed 3/8. The [separate prescribed clocks](../benchmarks/m4/mhd_local_steps/ISSUE_104_NEWTON.md)
+passed 8/8 at the original endpoint. Both [64³ vortex comparisons](../benchmarks/m4/mhd_local_steps/SCALE_RESULTS.md)
+missed the independent CT128 limits. For the integrated solver, use
+the [Drift comparisons](../benchmarks/m4/drift-steps/README.md) and
+[moving timesteps](../benchmarks/m4/moving-bins/RESULTS.md).
 
 ## C03 recovery, 12 December 2026 UTC
 

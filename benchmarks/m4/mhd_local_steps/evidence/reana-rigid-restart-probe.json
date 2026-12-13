@@ -1,0 +1,231 @@
+{
+  "case": {
+    "name": "restart-rigid-vortex-clock-probe",
+    "pair": "mixed-vortex-16-rigid-rest",
+    "variant": "restart",
+    "program": "m2c-c03-initial",
+    "fixture": "periodic-orszag-tang-v1",
+    "n": 16,
+    "motion": "rigid-rest",
+    "end": 0.0625,
+    "argv": [
+      "--projected-initial-v1",
+      "--dual-energy-v1",
+      "--mhd-local-steps-v1",
+      "segment",
+      "periodic-orszag-tang-v1",
+      "16",
+      "1",
+      "rigid-rest",
+      "0.0625",
+      "16"
+    ],
+    "resume": [
+      "--projected-initial-v1",
+      "--dual-energy-v1",
+      "--mhd-local-steps-v1",
+      "resume",
+      "periodic-orszag-tang-v1",
+      "16",
+      "{threads}",
+      "rigid-rest",
+      "0.0625",
+      "16"
+    ],
+    "probe_caps": [
+      64,
+      56,
+      48,
+      42,
+      36,
+      32,
+      28,
+      24
+    ],
+    "source": "9b0b901dbf7fe18dfd24423120c1b9a6d9c2ff97",
+    "binary": {
+      "sha256": "641e941312991994861b03dee41dcab253f5407065fb311c8ba5ccd6e0a483ca",
+      "packed_sha256": "95c2dd2725fa858d5b3759a6adb9b5d7cc68d9525b80660cb6651a8d7299146c"
+    },
+    "threads": 4,
+    "freeze_sha256": "6777e3fdc4b8c1b91ca88a13db402f23dbe912c5253a6af0e300b158cfd8b68f"
+  },
+  "runs": {
+    "probe-64": {
+      "argv": [
+        "--projected-initial-v1",
+        "--dual-energy-v1",
+        "--mhd-local-steps-v1",
+        "segment",
+        "periodic-orszag-tang-v1",
+        "16",
+        "1",
+        "rigid-rest",
+        "0.0625",
+        "64",
+        "16",
+        "probe-64.chk"
+      ],
+      "seconds": 7.674306979868561,
+      "status": 0,
+      "stdout": "ed71abd107b54730ebbd76b721b9822a723ce7625809d588eabb54108341ea0c",
+      "stderr": "d5b078691cf1e3e30d178de8586f616fbfb7409302817efa4411e52565ed1a33"
+    },
+    "probe-56": {
+      "argv": [
+        "--projected-initial-v1",
+        "--dual-energy-v1",
+        "--mhd-local-steps-v1",
+        "segment",
+        "periodic-orszag-tang-v1",
+        "16",
+        "1",
+        "rigid-rest",
+        "0.0625",
+        "56",
+        "16",
+        "probe-56.chk"
+      ],
+      "seconds": 7.798441369086504,
+      "status": 0,
+      "stdout": "635e76751c35b97b94affaf1bac1e4c901155544607615515a46c06dc60b1fa6",
+      "stderr": "ee11cc6daa7ffe901cfcf7f3b72a821364794921e984afcf2cd12949ae9c2b32"
+    },
+    "probe-48": {
+      "argv": [
+        "--projected-initial-v1",
+        "--dual-energy-v1",
+        "--mhd-local-steps-v1",
+        "segment",
+        "periodic-orszag-tang-v1",
+        "16",
+        "1",
+        "rigid-rest",
+        "0.0625",
+        "48",
+        "16",
+        "probe-48.chk"
+      ],
+      "seconds": 7.620545742101967,
+      "status": 0,
+      "stdout": "39ccea57ce252f554178fffd8bb89854f0c8139d9af089d4134232d38ee7a224",
+      "stderr": "5c37350a065df044b1b2162a9ff36ad15a0a06d835a529abb3cc923a08fdf59a"
+    },
+    "probe-42": {
+      "argv": [
+        "--projected-initial-v1",
+        "--dual-energy-v1",
+        "--mhd-local-steps-v1",
+        "segment",
+        "periodic-orszag-tang-v1",
+        "16",
+        "1",
+        "rigid-rest",
+        "0.0625",
+        "42",
+        "16",
+        "probe-42.chk"
+      ],
+      "seconds": 7.203160650096834,
+      "status": 0,
+      "stdout": "d47e70376a1b845d17faa776d1f1ff756e49a3c2632adee73d7701e11ab4c8b5",
+      "stderr": "ba191ed2cfe1e9f828a4ce6cc16a84868701833d6c6894109b6d2e6f65ce00b0"
+    },
+    "full": {
+      "argv": [
+        "--projected-initial-v1",
+        "--dual-energy-v1",
+        "--mhd-local-steps-v1",
+        "segment",
+        "periodic-orszag-tang-v1",
+        "16",
+        "1",
+        "rigid-rest",
+        "0.0625",
+        "42",
+        "10000000",
+        "full.chk"
+      ],
+      "seconds": 43.00533802527934,
+      "status": 0,
+      "stdout": "93aa944b00f57c43cca0227f8493f7261384c17351b5651758d22d3cb0b8b1d0",
+      "stderr": "54dadbaa847245ab7abd77b79b952c722e98ea1c7e7a874ca9cee7017a092047"
+    },
+    "first": {
+      "argv": [
+        "--projected-initial-v1",
+        "--dual-energy-v1",
+        "--mhd-local-steps-v1",
+        "segment",
+        "periodic-orszag-tang-v1",
+        "16",
+        "1",
+        "rigid-rest",
+        "0.0625",
+        "42",
+        "5",
+        "partial.chk"
+      ],
+      "seconds": 4.158614774234593,
+      "status": 0,
+      "stdout": "2ce35f0ed5a173c309941d26b56eea7672fe0acd9136218d35c88207db121313",
+      "stderr": "dc526f8e8549e53896ab6d575e8e6ef4e5410482a8d915b198afe417c4458911"
+    },
+    "resume-1": {
+      "argv": [
+        "--projected-initial-v1",
+        "--dual-energy-v1",
+        "--mhd-local-steps-v1",
+        "resume",
+        "periodic-orszag-tang-v1",
+        "16",
+        "1",
+        "rigid-rest",
+        "0.0625",
+        "42",
+        "10000000",
+        "partial.chk",
+        "resume-1.chk"
+      ],
+      "seconds": 44.25218106107786,
+      "status": 0,
+      "stdout": "1b762212df48e841a9fabf099502a8a9f2028bf355bfe1f56f50dc4106171fdd",
+      "stderr": "821c12b5b988c44a8dc367d623b7a64e366e623b676e7b28e9b924d65580ace9"
+    },
+    "resume-4": {
+      "argv": [
+        "--projected-initial-v1",
+        "--dual-energy-v1",
+        "--mhd-local-steps-v1",
+        "resume",
+        "periodic-orszag-tang-v1",
+        "16",
+        "4",
+        "rigid-rest",
+        "0.0625",
+        "42",
+        "10000000",
+        "partial.chk",
+        "resume-4.chk"
+      ],
+      "seconds": 13.760742614977062,
+      "status": 0,
+      "stdout": "1b762212df48e841a9fabf099502a8a9f2028bf355bfe1f56f50dc4106171fdd",
+      "stderr": "821c12b5b988c44a8dc367d623b7a64e366e623b676e7b28e9b924d65580ace9"
+    }
+  },
+  "cut": 5,
+  "identity": {
+    "resume-1": {
+      "trace": true,
+      "checkpoint": true
+    },
+    "resume-4": {
+      "trace": true,
+      "checkpoint": true
+    }
+  },
+  "selected_cap_count": 42,
+  "passed": true,
+  "workflow": "openmhd-m4-ls1-rigid-restart-probe.1"
+}

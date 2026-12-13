@@ -206,19 +206,19 @@ reproduction. Before replacing the movie, verify the initial mass and
 force profiles, then compare the resolved collapse to the matched
 [one-dimensional reference required by G-COLLAPSE](galaxy/GRAVITY_PARTICLES_SPEC.md).
 
-**Individual timesteps, #14.** [Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100)
-implements power-of-two time bins with deferred conservative updates
-for passive neighbours. It includes tests for a restart with pending
-face fluxes and for rollback on a rejected exchange. The right panel
-uses the actual clock-halving runs on Newton. All eight wave families
+**Individual timesteps, #14.** The [integrated solver](../benchmarks/m4/moving-bins/RESULTS.md)
+uses power-of-two time bins with deferred conservative updates
+for passive neighbours. It covers restart with pending face fluxes
+and rollback on a rejected exchange. The right panel uses the
+[historical clock-halving runs from #100](../benchmarks/m4/mhd_local_steps/ISSUE_104_NEWTON.md). All eight wave families
 passed at time 1/8 with no retries across 32 jobs. The earlier experiment
 that changed the timestep ceiling still passes only three of eight
 families. The ceiling can change which cells occupy each bin.
 
-The [older 64³ vortex comparison](https://github.com/arm2arm/openmhd-rs-/blob/aaf0eafd9b8858b0ded8b13259aaf112583e0744/benchmarks/m4/mhd_local_steps/SCALE_RESULTS.md)
+The [older 64³ vortex comparison](../benchmarks/m4/mhd_local_steps/SCALE_RESULTS.md)
 saw mixed bins in only 18 of 4,634 fixed intervals and 15 of 4,724
 rigid-rest intervals. Both versions agreed with each other and missed
-the independent CT128 accuracy limits. The draft still evaluates full
+the independent CT128 accuracy limits. The prototype evaluated full
 stages. The new [16³ cost measurement](../benchmarks/m4/drift-steps/README.md#measured-cost-at-comparable-accuracy)
 confirms that these stages cost more solves than a matched global clock.
 
