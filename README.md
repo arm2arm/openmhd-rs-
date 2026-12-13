@@ -35,14 +35,17 @@ or magnetic evolution. [Static figure, renderer and provenance](docs/MESH_MOTION
 
 ## Results at a glance
 
-**Gas and dark matter in 3D.** Two serial builds reproduced the
-same 17 time histories in a periodic, zero-field test. A separate
-resolution study reached 32³ fixed gas cells and 32³ particles on a
-64³ force grid. The [method and results](benchmarks/cosmology/coupled-box/RESULTS.md)
-cover gravitational work, linear growth and synchronized MPI restarts.
-The adaptive 64³ + 64³ cosmological calculation remains open.
+**Gas and dark matter in 3D.** The three [early growth tests](benchmarks/cosmology/coupled-box/RESULTS.md#fixed-64³-gas-and-64³-dark-matter)
+with 64³ gas cells and 64³ particles passed on REANA. The gas sites
+are fixed in comoving coordinates. Both species share the same steps.
+The largest growth error was below 0.039%.
 
-[![Linear growth errors and measured work mismatch](docs/images/c2_coupled_20261213/controls.png)](benchmarks/cosmology/coupled-box/RESULTS.md)
+[![64³ gas and particle growth against two-fluid theory](docs/images/c2_coupled_20261213/scale64.png)](benchmarks/cosmology/coupled-box/RESULTS.md)
+
+The [8³ sheet](benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing)
+reproduced its first particle crossing across 96 MPI ranks and a
+change of layout at restart. [Energy and pressure](benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity)
+remain unresolved in collapse. Adaptive 3D cosmology is open.
 
 **Adaptive gas and dark matter.** Starting with 64² moving gas cells
 and 64² dark-matter particles, a 50 Mpc/h planar model reached 4,918
@@ -65,7 +68,10 @@ growth, conservation, time integration and resolution.
 **Three-dimensional gravity.** On a single 64³ particle snapshot
 the mutual octree plus PM field agreed between one and 96 ranks
 to 2.18 × 10⁻¹⁶ relative L2. Short mixed-clock integrations used
-576 collisionless particles.
+576 collisionless particles. A [separate nonlinear restart](benchmarks/cosmology/nonlinear-clock/RESULTS.md)
+tested individual steps with 64³ particles. Eight PM intervals passed
+the trajectory checks with direct pairs and three tree openings.
+The matched full-history power, halo and temporal checks remain open.
 [Results and limitations](benchmarks/cosmology/treepm/README.md) ·
 [Accuracy and timing](docs/images/c1_gas_20261212/gravity.png).
 
@@ -271,12 +277,12 @@ option is a separate choice. [Full configuration and campaign plan](docs/M1_FULL
 
 ## What comes next
 
-The next physical comparison isolates pressure blending in the blast and vortex.
-The [full HLLD weight control](benchmarks/m2/c03/HLLD_CONTROL.md) keeps the
-existing fallback. The sphere transport order needs a separate investigation.
-[Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100) explores individual
-MHD timesteps on fixed metrics. Full moving 3D evolution across MPI ranks,
-adaptation and magnetic collapse remain open. [Implementation order](docs/SOLVER_REVIEW.md#implementation-order-and-exit-conditions)
+Keep the six recovered C03 cases as controls while testing deformation.
+[Individual MHD timesteps](benchmarks/m4/drift-steps/README.md#quarter-time-comparison)
+now pass two 16³ tests through t = 1/4. The mixed schedule requires
+more face solves at comparable accuracy at t = 1/8. Address this
+overhead, resolve gas work in the collapse test and move the MPI
+solver beyond replicated storage. [Implementation order](docs/DEVELOPMENT_STATUS.md#implementation-order-and-decisions)
 
 ### Evidence behind the current scope
 

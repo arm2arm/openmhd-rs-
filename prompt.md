@@ -2026,3 +2026,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **00:42:35 · Codex (user, in this session, approximate UTC)**
 
 > "Current implementation status" looks good,  keep implting until all is green
+
+**01:52:50 · Codex (user, in this session, approximate UTC)**
+
+> usually you can use nnewl2 cluster we have  96 cores free

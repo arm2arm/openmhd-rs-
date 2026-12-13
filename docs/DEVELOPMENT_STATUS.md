@@ -29,12 +29,13 @@ solver as equal amounts of work.
 | M2a/b · 3D geometry and operators | [Static geometry](galaxy/M2A_FINALIZATION_STATUS.md) and [revision 2 spatial operators](galaxy/M2B_STATIC_OPERATORS.md) accepted in scope. | Keep the failed original O02 result and independent divergence diagnostics. |
 | M2c · moving geometry | [Four regular wave families](galaxy/M2C_GATE_STATUS.md) through 64³ achieved orders 2.61–2.91. A [69-cell nonlinear trajectory](../benchmarks/m2/events/COUPLED.md) crossed a transient face. | Jittered and deforming waves, extra boost windows, nonlinear topology paths, missing stage records. |
 | M2c · shocks and transport | See the six-case recovery below. [Planar motion](../benchmarks/m2/planar-motion/README.md) completed 12 regularized/control comparisons. | Qualify general fluid-driven deformation separately from periodic Cartesian results. |
-| M4 · individual steps | The draft handles dyadic bins, conservative face registers, restart and rollback. Eight of eight prescribed-clock wave families passed. The original varying-cap ladder passed three of eight. | [Drift](../benchmarks/m4/drift-steps/README.md) passed pending restart, 12 short checks and 12 prescribed runs. Both initial fluid-selected cases retried. With a one-eighth reserve both 16³ repeats passed to t = 1/64 and [then to 1/16 and 1/8](../benchmarks/m4/drift-steps/README.md#measured-duration-at-fixed-spatial-resolution). At 1/8 both charts had zero retries and maximum relative error 0.00831%. [Matched accuracy](../benchmarks/m4/drift-steps/README.md#measured-cost-at-comparable-accuracy) cost 35–38% more face solves. Reduce that overhead and extend to moving volumes. |
+| M4 · individual steps | Eight prescribed-clock wave families passed. [Drift](../benchmarks/m4/drift-steps/README.md) passed pending restart and 12 short checks. With a one-eighth reserve, both 16³ cases [reached t = 1/4](../benchmarks/m4/drift-steps/README.md#quarter-time-comparison) with 329 mixed intervals in total and no retries. | The original varying-cap ladder passed three of eight. At t = 1/8 [matched accuracy](../benchmarks/m4/drift-steps/README.md#measured-cost-at-comparable-accuracy) cost 35–38% more face solves. Reduce that overhead and extend to moving volumes. |
 | M3 · MPI and Rayon | [21 families reproduced serial outputs](M3_PARALLEL_RESULTS.md). [22 curve comparisons and six weighted-bin cases](M3_CURVE_COMPARISON.md) passed on REANA. [Four solver comparisons and the gas pilot](../benchmarks/cosmology/planar-gas/slurm/README.md) matched serial output on 96 Newton ranks. | [Four small synchronized 3D face tests](../benchmarks/m4/drift-steps/slurm/README.md) restarted across layouts. Distribute cell data, projection, reconstruction and mixed clocks. Measure memory and throughput. |
 | M4 · adaptation | [Conservative insertion](../benchmarks/cosmology/planar-gas/README.md) added 822 gas cells in a planar zero-field run. The older [split/merge visualization](galaxy/ORSZAG_TANG_MESH_MOVIE.md) replays a fixed-grid solution. | Qualify 3D insertion and removal, conserve gas integrals, transport A and the cleaning scalar, rebuild curl and check the mean field. |
 | M4 / G1–G2 · gravity | [63 static gates](galaxy/STATIC_GRAVITY_COMPARISON_RESULTS.md), [seven force-gradient catalogs](galaxy/G1_FORCE_GRADIENT.md) and [22 fixed gas checks](../benchmarks/gravity/gas-blob/MAGNETIC.md). | The [3D two-component pilot](../benchmarks/cosmology/coupled-box/RESULTS.md) now measures reciprocal gravity, potential energy and work of mass transfer. Extend to moving volumes, equilibrium, resolved collapse and scalable force accuracy. |
 | C1 · expanding dark matter | [Particle-mesh, Gaussian split and block stepping](C1_PERIODIC_DARK_MATTER.md) exist. [Mutual TreePM](C1_TREEPM.md) passed small force, particle clock and restart controls. [64³ mixed particle clocks](../benchmarks/cosmology/nonlinear-clock/RESULTS.md) passed a short nonlinear restart with eight PM intervals at all three tree openings. Matched power passed **0/12** bands at 32³ and **6/12** at 64³. The 64³ time-refinement comparison passed **1/12**. | Prioritize [time convergence](C1_PERIODIC_DARK_MATTER.md#what-to-investigate-first) at fixed force settings. Repeat matched power and resolved halo statistics. |
-| C2 · 3D gas and dark matter | [17 static and expanding controls](../benchmarks/cosmology/coupled-box/RESULTS.md) passed after shortening warm steps. Two serial builds gave identical CSV histories. Fixed comoving grids reached 32³ per component. Two 8³ two-node jobs passed all layouts and restart comparisons. | First crossing and gas entropy, adaptive moving 64³ + 64³, mixed clocks, distributed storage and FFTs, magnetic expansion and matched 3D boxes. |
+| C2 · fixed 3D gas and dark matter | [17 controls](../benchmarks/cosmology/coupled-box/RESULTS.md) and [3/3 fixed 64³ + 64³ growth tests](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-64³-gas-and-64³-dark-matter) passed. The [8³ sheet](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing) restarted on 96 ranks and matched serial. | Resolve the default energy error. The [face-work alternative](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity) failed four collapse runs and four additional smoothing diagnostics. |
+| C2 · adaptive 3D collapse | [Planar pilot](../benchmarks/cosmology/planar-gas/README.md) with regularization and insertion. The 3D fixed-grid work supplies a comparison. | Moving 64³ + 64³, conservative adaptation, mixed clocks, distributed storage and FFTs, magnetic expansion and matched 3D boxes. |
 | C3 · galaxy formation | [Scope defined](ROADMAP.md#c3--galaxy-formation-in-large-scale-structure). | Requires validated C2 and the isolated cooling, star formation and feedback models. |
 | Isolated pair · side experiment | [Two disks and live halos](../benchmarks/galaxy/isolated-merger/README.md) with 10,000 gas cells and 10,000 halo particles each. Original centers stayed together through 10 Gyr. The strongest secondary aperture ended at 1.15% of gas. | The isolated gas disk contracted by 72% in radius over 7.70 Gyr. Stabilize the control and check resolution before interpreting central densities. Gas stays in the plane and there are no stars. |
 | G3–G5 · galaxy physics | [Cooling and interstellar-medium design](galaxy/ISM_STAR_FORMATION_SPEC.md) and [galaxy plan](GALAXY_MERGER_PLAN.md). | One-zone controls, star formation and feedback budgets, isolated galaxies, then a resolved merger. |
@@ -101,6 +102,23 @@ error to 0.164%. The eight workflows passed their controls. No default
 has changed. [Softening plot](images/c2_coupled_20261213/softening.png)
 
 ![Gas and dark matter growth and work mismatch](images/c2_coupled_20261213/controls.png)
+
+The [fixed 64³ + 64³ runs](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-64³-gas-and-64³-dark-matter)
+all passed the linear tests. The smallest measured errors on this grid
+occurred at ε = 1/64, the length where 32³ gas did worse. The largest
+measured process footprint was 9.05 GiB. No mesh was refined during
+these runs.
+
+![Fixed 64³ + 64³ growth and independent two-fluid errors](images/c2_coupled_20261213/scale64.png)
+
+[First crossing at 8³ and 16³](../benchmarks/cosmology/coupled-box/RESULTS.md#first-crossing)
+shows that the gas compresses as particle layers pass through one another.
+At 16³ the peak energy defect reaches 1.13 times initial gas energy.
+The alternative source closes the work difference but loses pressure.
+The two-node comparison confirms the same trajectory, including the
+error, on different layouts. The physical collapse gate stays open.
+
+![Layer separation, gas density and entropy through first crossing](images/c2_coupled_20261213/sheet.png)
 
 The [first adaptive joint 3D target](ROADMAP.md#c2--gas-and-magnetic-fields-in-an-expanding-box)
 starts with 64³ dark-matter particles and 64³ gas cells. It requires

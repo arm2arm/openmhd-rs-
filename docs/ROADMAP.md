@@ -31,6 +31,9 @@ passed at t = 1/16 and 1/8. At 1/8 the fixed and rigid-rest cases had
 showed that the 128-step synchronized solution was more accurate
 in all four fields at that time. The mixed schedule needed 35–38%
 more face solves. Keep the cost target open.
+[Both quarter-time runs](../benchmarks/m4/drift-steps/README.md#quarter-time-comparison)
+passed against 16,384 steps with 164 and 165 mixed intervals. The
+largest relative error was 0.01381% or less.
 
 [Rank-owned 3D face sweeps](../benchmarks/m4/drift-steps/slurm/README.md)
 reproduced four synchronized serial continuations on 96 cores, including
@@ -38,10 +41,13 @@ a change of rank layout at restart. Distributed state and mixed-clock
 MPI evolution remain open.
 
 [Gas and dark matter now evolve together in 3D](../benchmarks/cosmology/coupled-box/RESULTS.md).
-Two builds matched on all 17 registered time histories after one CFL
-rejection and a shorter-step amendment. A fixed 64³ force grid comparison
-reached **32³ gas cells plus 32³ particles**. The gas sites stay fixed in
-comoving coordinates. The first 64³ + 64³ adaptive run remains open.
+After the 17 original controls and three exact 32³ repeats, all three
+[fixed 64³ gas plus 64³ particle tests](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-64³-gas-and-64³-dark-matter)
+passed on a 128³ particle mesh. Maximum absolute linear growth error
+was 0.03887%. The [8³ first crossing](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing)
+reproduced the serial result on 96 ranks. The separate
+[energy experiment](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity)
+lost pressure at 8³ and 16³. Adaptive 64³ + 64³ collapse remains open.
 
 The separate [isolated galaxy pair](../benchmarks/galaxy/isolated-merger/README.md#results-from-12-december-2026-utc)
 met both core criteria at 7.70 Gyr on 96 cores. The 48-core continuation
@@ -100,9 +106,10 @@ successful cases from different releases to close C03.
 | --- | --- | --- |
 | M0, M1, M2a, M2b | Equation map and scoped 2.5D, static geometry and operator qualifications | Preserve their registered assumptions and historical failures |
 | M2c and C03 | Regular fixed and rigid wave qualification and all six Drift cases above | Qualify jitter, deformation, topology changes, boost windows and missing stage records |
-| Individual timesteps, M4 / #14 | [Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100) has fixed-geometry dyadic clocks and deferred face exchanges | Extend the [16³ mixed clocks](../benchmarks/m4/drift-steps/README.md) past t = 1/8, to moving volumes and gravity |
-| MPI + Rayon, M3 / #10 and #12 | [Weighted Peano–Hilbert ownership](M3_CURVE_COMPARISON.md), time-bin cost estimates, operator checks and [two-node planar collapse on 96 cores](../benchmarks/cosmology/planar-gas/slurm/README.md) | Move from [replicated state and distributed 3D faces and tree work](../benchmarks/cosmology/coupled-box/RESULTS.md) to distributed state, FFTs, asynchronous updates, migration and scaling |
+| Individual timesteps, M4 / #14 | [Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100) has fixed-geometry dyadic clocks and deferred face exchanges. The [integrated 16³ comparison](../benchmarks/m4/drift-steps/README.md#quarter-time-comparison) passes through t = 1/4 | Reduce full-stage work and test sustained mixed clocks with moving volumes and gravity |
+| MPI + Rayon, M3 / #10 and #12 | [Weighted Peano–Hilbert ownership](M3_CURVE_COMPARISON.md), time-bin cost estimates, operator checks and [first crossing with a 4-to-96 rank restart](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing) | Move from [replicated state and distributed 3D faces and tree work](../benchmarks/cosmology/coupled-box/RESULTS.md) to distributed state, FFTs, asynchronous updates, migration and scaling |
 | Gravity, M4 / #15 | Direct pairs and [magnetized fixed gas kick](../benchmarks/gravity/gas-blob/MAGNETIC.md) | Extend the [shared gravity and work checks](../benchmarks/cosmology/coupled-box/RESULTS.md) to moving gas, mixed clocks, resolved collapse and scalable force accuracy |
+| C1 and C2, #66 | [64³ nonlinear particle restart](../benchmarks/cosmology/nonlinear-clock/RESULTS.md), [fixed 64³ + 64³ early growth](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-64³-gas-and-64³-dark-matter) | Full matched power and halo checks, gas energy through collapse, moving volumes and independent clocks |
 | M4 adaptation, M5 and applications | [Staged galaxy plan](GALAXY_MERGER_PLAN.md) and selected benchmark evidence | Conservative remeshing, full validation and scaling, galaxy equilibrium, ISM, star formation and merger. M6 disc and cosmological work have their own gates. |
 
 ### What the moving mesh can demonstrate
@@ -183,11 +190,11 @@ The [older 64³ vortex comparison](https://github.com/arm2arm/openmhd-rs-/blob/a
 saw mixed bins in only 18 of 4,634 fixed intervals and 15 of 4,724
 rigid-rest intervals. Both versions agreed with each other and missed
 the independent CT128 accuracy limits. The draft still evaluates full
-stages. Measure useful face solves, projection cost and retries under
-sustained mixed clocks before making a speed claim.
+stages. The new [16³ cost measurement](../benchmarks/m4/drift-steps/README.md#measured-cost-at-comparable-accuracy)
+confirms that these stages cost more solves than a matched global clock.
 
-**Next integration checks.** Use the Drift release to repeat equal-clock and mixed-clock runs on that release with restart
-and rollback. Carry the time bins and pending fluxes across MPI
+**Next integration checks.** Keep the equal-clock, mixed-clock, pending
+restart and rollback checks on Drift. Carry time bins and pending fluxes across MPI
 ownership changes. For self-gravity, compare coupled gas and particle
 forces against the direct reference, check equal and opposite impulses
 and track gas, particle and potential energy together. Vary force
@@ -598,10 +605,23 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   grew within 0.032% for gas and 0.041% for dark matter. Smaller ε worsened
   the gas error. Isolate sampling and relative lattice offsets before
   choosing adaptive softening.
+- [x] [Test fixed 64³ growth on PM 128³](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-64³-gas-and-64³-dark-matter).
+  At ε = 1/64 the measured errors were −0.01040% for gas and −0.01265%
+  for dark matter. At ε = 1/32 halving the step changed both growth
+  factors by less than 0.00237%.
+- [x] [Repeat first crossing on 96 ranks](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing)
+  at 8³ with replicated state and a shared timestep. Both rank-changing
+  restarts reproduced the crossing time and central entropy.
 - [x] [Measure gas compression and collisionless first crossing](../benchmarks/cosmology/coupled-box/RESULTS.md#first-crossing).
   All four 8³ and 16³ controls passed the registered reversal,
   time refinement and gas diagnostics. The original source adds
   too much work during infall.
+- [ ] Reconcile the gas momentum and work sources. The
+  [opt-in face source](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity)
+  balances transported work but loses pressure at all three tested
+  softening lengths. Preserve those rejections. Compare the volume
+  average of the acceleration against its value at the centroid and
+  measure local thermal energy before and after each kick.
 - [ ] Resolve the gas shock and quantify heating before the fold.
   Separate work discretization from spatial sampling, then test
   mixed clocks, transport on deforming cells and rank migration.

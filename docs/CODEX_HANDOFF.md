@@ -2,6 +2,37 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Fixed 64³ + 64³, individual clocks and gas work, 13 December 2026 UTC
+
+The [status table](DEVELOPMENT_STATUS.md) and [roadmap](ROADMAP.md)
+separate the three new fixed 64³ + 64³ controls from the adaptive target.
+These commits are on `review/c03-recovery`. Keep the older default
+settings and original failures in their archives.
+
+- [Mixed MHD steps](../benchmarks/m4/drift-steps/README.md#quarter-time-comparison)
+  passed to t = 1/4 on the frozen `0de1662a25` build. The 1/8 work
+  comparison found 35–38% extra Riemann solves. Keep the induction
+  defect and common-time CFL calculation consistent during optimization.
+- [C1](../benchmarks/cosmology/nonlinear-clock/RESULTS.md) on `bfa848c466`
+  retained all six snapshot hashes after the FFT change. At the nonlinear
+  restart the eight-PM-interval block schedule passed with direct buckets
+  and reciprocal TreePM. The two-interval position test failed. The full
+  power, halo and timestep comparisons have no revised verdict.
+- [C2](../benchmarks/cosmology/coupled-box/RESULTS.md) on `7e65652123`
+  uses `--features large-geometry-budget` at 64³. Keep state comparison
+  distinct from whole-file identity across executables. The 96-rank
+  Newton sheet uses 8³ of each species. State and geometry remain
+  replicated. Do not extrapolate its timings to the larger box.
+- The [work-source experiment](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity)
+  on `787eb7e4e3` failed positivity under refinement of time and changes
+  of force smoothing. Keep `--face-work` experimental. The default has
+  a substantial energy defect. Next separate the momentum quadrature
+  from face transport. Record force and local work by cell before the
+  failed update, compare an independent plane-integrated force with
+  centroid sampling and retest entropy and energy together. A pressure
+  floor would conceal the discrepancy. Do not start a long adaptive
+  collapse on these results.
+
 ## Joint 3D controls and disc review, 13 December 2026 UTC
 
 Use the [coupled results and replay](../benchmarks/cosmology/coupled-box/RESULTS.md)
