@@ -76,3 +76,66 @@ clock, after retiring an ID, and after the next synchronization.
 Corrupted bytes, a reused namespace and an inconsistent high-water
 mark must fail. These are unit checks, before acceptance of any
 physical campaign.
+
+## Registered remap and evolution comparisons
+
+The release driver is [adaptive-mesh](../../../crates/mhd-vector-pot/examples/adaptive-mesh.rs).
+Run each row as a separate REANA workflow with [run_case.py](run_case.py),
+four Rayon threads, one BLAS thread, 5 GiB and a 5,300 s execution limit
+after a locked eight-core, 12 GiB release build and the five solver tests.
+Use the C03 reference math library. Every case uses a periodic unit cube,
+gamma 5/3, a mean field (1/8, −1/16, 1/4) and a unit field scale.
+
+| Mode | N per side | Frame | Purpose |
+| --- | --- | --- | --- |
+| patch | 4, 8 | rest | Spatial comparison on an exact density wave |
+| mixed | 4 | rest, boost | Two local clocks, two splits and two merges |
+| resume | 4 | rest | Resume during pending flux and again immediately after an insertion |
+| equal | 4 | rest | Matched single-clock control |
+| fixed | 4 | rest | Moving mesh without adaptation |
+
+The patch uses exact volume averages of 1 + sin(2πx)/4 on cubes.
+Insert at the centre, then remove the added site without elapsed time.
+For each of eight donors compute the analytic octant contribution by
+integrating the density over a tetrahedron of edge 3/(4N). Check
+against the exact averages on the clipped cells. The maximum absolute
+density error on both the clipped and restored grids must decrease
+at 8³. A piecewise constant transfer mixes different donor states.
+
+The other five runs use the deterministic jitter of the M4 irregular
+fixture, centroid density and velocity perturbations in all three
+directions, a transverse cosine potential of amplitude 0.003, and
+unit pressure in the initial total energy computed with the mean
+field. Thermal pressure after curl reconstruction is measured. Use
+one predictive Lloyd iteration capped at 0.1 of the sound speed.
+Advance four intervals of 2⁻²⁰ with a second, twice as fast bin for
+x < 1/2 initially, except for equal. For each insertion set the
+upper threshold halfway between the two largest masses. For removal
+set the lower threshold halfway between the two smallest. This
+deliberately tests both decisions on the current catalog. It does
+not calibrate production mass limits.
+
+Require the expected stable IDs and volumes, every overlap and all
+five conserved components independently reconstructed within 1e-10
+of their box scales, volume and geometric closure within 1e-12,
+positive density and pressure, the expected bin deadlines, actual
+cross-bin fluxes, no pending flux at synchronization, projection
+residual ≤1e-9 and volume-weighted mean B within 1e-9. Compare the
+physical positions, volumes, primitives and centroid offsets after
+undoing the (1, −1/2, 1/4) boost to 1e-9. Require exact trace replay
+after both restarts and the same edits with equal clocks. Report
+the effect of changing clocks and disabling adaptation. Report the
+volume-weighted RMS of the cell least-squares, arithmetic face and
+limited face divergences separately. No zero-divergence criterion
+is implied for those independent operators.
+
+## Parallel restart
+
+The optional [two-node test](parallel.sh) uses the same mixed case
+and a Peano–Hilbert partition of face work. Compare native checkpoints
+from one process with a four-rank prefix, a 48-rank continuation and
+a direct 48-rank run, using 96 physical cores for each MPI segment.
+Require byte-for-byte equality at the first nonempty ledger and at
+the endpoint, exact cumulative face counts, four edits and positive
+work on each rank. All ranks retain geometry and cell states. This
+tests consistency across layouts, without a scaling claim.
