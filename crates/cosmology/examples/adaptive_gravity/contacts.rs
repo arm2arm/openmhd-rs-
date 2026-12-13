@@ -5,6 +5,7 @@ mod trajectory;
 
 use super::{
     Particle, ParticleMesh, PeriodicMhd3, Result, catalog, checkpoint, initial, joint, snapshot,
+    volume,
 };
 use mhd_core::dot;
 use mhd_vector_pot::{
@@ -75,6 +76,8 @@ fn window(
             let all = catalog(s, &trial, None)?;
             let field = if mode == "off" {
                 vec![[0.; 3]; all.len()]
+            } else if mode == "probe-volume" {
+                volume::accelerations(mesh, s, &all)?
             } else {
                 mesh.forces(&all, 1.)?
             };
@@ -184,7 +187,10 @@ fn window(
 }
 
 pub(super) fn run(mode: &str) -> Result<()> {
-    if !matches!(mode, "off" | "equal" | "mixed" | "reject" | "late") {
+    if !matches!(
+        mode,
+        "off" | "equal" | "mixed" | "reject" | "late" | "probe-centroid" | "probe-volume"
+    ) {
         return Err("unknown contact mode".into());
     }
     let mesh = ParticleMesh::new(8, 1.)?;
@@ -194,8 +200,18 @@ pub(super) fn run(mode: &str) -> Result<()> {
     }
     let mut gas = AdaptiveSteps3::new(solver, 8, 17)?;
     let mut dm = initial()?;
+    // Evaluate both potential definitions on both trajectories. Keep the
+    // historical centroid records, including the original contact controls.
+    let measure = |label: &str, s: &PeriodicMhd3, particles: &[Particle]| -> Result<()> {
+        snapshot(label, &mesh, s, particles, None)?;
+        if matches!(mode, "probe-centroid" | "probe-volume") {
+            volume::snapshot(&mut std::io::stdout().lock(), label, &mesh, s, particles)?;
+            println!("END_VOLUME");
+        }
+        Ok(())
+    };
     let parent = checkpoint(&gas, &dm, None, 0)?;
-    snapshot("START", &mesh, gas.synchronized(), &dm, None)?;
+    measure("START", gas.synchronized(), &dm)?;
     window(&mut gas, &mut dm, &mesh, mode, 0)?;
     if matches!(mode, "reject" | "late") {
         if checkpoint(&gas, &dm, None, 0)? != parent {
@@ -205,7 +221,7 @@ pub(super) fn run(mode: &str) -> Result<()> {
         return Ok(());
     }
     let saved = checkpoint(&gas, &dm, None, 1)?;
-    snapshot("CONTACT", &mesh, gas.synchronized(), &dm, None)?;
+    measure("CONTACT", gas.synchronized(), &dm)?;
     let (mut restart, mut copy, sources) = joint::resume_at(&saved, 1, H)?;
     if sources.is_some() {
         return Err("unexpected remap sites".into());
@@ -220,7 +236,7 @@ pub(super) fn run(mode: &str) -> Result<()> {
         return Err("joint contact restart differs".into());
     }
     let s = gas.synchronized();
-    snapshot("END", &mesh, s, &dm, None)?;
+    measure("END", s, &dm)?;
     let geometry = OperatorMesh3::from_validated(s.geometry())?;
     let fits = (0..s.cells().len())
         .map(|i| geometry.fit(i, FitOrder3::Linear))

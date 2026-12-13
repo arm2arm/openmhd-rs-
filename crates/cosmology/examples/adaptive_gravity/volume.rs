@@ -40,7 +40,23 @@ fn masses(s: &PeriodicMhd3) -> Vec<f64> {
     s.cells().iter().map(|u| u.conserved[0]).collect()
 }
 
-fn snapshot(
+pub(super) fn accelerations(
+    mesh: &ParticleMesh,
+    s: &PeriodicMhd3,
+    all: &[Particle],
+) -> Result<Vec<cosmology::Vec3>> {
+    // Use the common mass order. The spatial stencil comes wholly
+    // from the polyhedra, independent of the centroid positions.
+    let (cells, particles) = all.split_at(s.cells().len());
+    let mass = cells.iter().map(Particle::mass).collect::<Vec<_>>();
+    let g = s.geometry();
+    let assignment = mesh.volume_cic(g, NODE_LIMIT)?;
+    let mut field = assignment.forces(g, &mass, particles, 1.)?;
+    field.gas.append(&mut field.particles);
+    Ok(field.gas)
+}
+
+pub(super) fn snapshot(
     out: &mut impl Write,
     label: &str,
     mesh: &ParticleMesh,
@@ -151,15 +167,7 @@ pub(super) fn run(mode: &str, side: usize) -> Result<()> {
             if mode == "off" {
                 return Ok(vec![[0.; 3]; all.len()]);
             }
-            // Use the common mass order. The spatial stencil comes wholly
-            // from the polyhedra, independent of the centroid positions.
-            let (cells, particles) = all.split_at(s.cells().len());
-            let mass = cells.iter().map(Particle::mass).collect::<Vec<_>>();
-            let g = s.geometry();
-            let assignment = mesh.volume_cic(g, NODE_LIMIT)?;
-            let mut field = assignment.forces(g, &mass, particles, 1.)?;
-            field.gas.append(&mut field.particles);
-            Ok(field.gas)
+            accelerations(&mesh, s, all)
         })?;
         let mut mixed = 0;
         let mut gcl = 0_f64;
