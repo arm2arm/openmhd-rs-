@@ -22,7 +22,7 @@ def read_trace(data):
     tag, path, field, frame = lines[-1].split()
     require(tag == "PASS" and frame in ("rest", "boost", "sync"), "incomplete run")
     require(field in ("uniform", "wave"), "field")
-    require(path in ("smooth", "birth", "death", "cross", "shear", "offset", "fluid", "lloyd"),
+    require(path in ("smooth", "birth", "death", "cross", "shear", "offset", "fluid", "lloyd", "jitter"),
             "path")
     branches, pairs, cells = [], [], []
     for line in lines[:-1]:
@@ -70,7 +70,7 @@ def read_trace(data):
         else:
             raise ValueError("unexpected record " + tag)
     require(len(cells) == 27 and len(branches) == 3 and len(pairs) == 2, "missing evidence")
-    if path in ("offset", "fluid", "lloyd") and frame != "sync":
+    if path in ("offset", "fluid", "lloyd", "jitter") and frame != "sync":
         require(all(b.get("contacts", 0) > 0 for b in branches), "no pending contact")
     if any("contacts" in b for b in branches):
         require(all("contacts" in b for b in branches), "missing contact level")

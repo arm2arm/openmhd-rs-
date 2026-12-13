@@ -101,3 +101,17 @@ target/release/examples/topology-clocks offset wave sync 8 > sync.log
 target/release/examples/topology-clocks offset wave boost 8 > boost.log
 python3 -B benchmarks/m4/topology-clocks/review.py rest.log sync.log boost.log
 ```
+
+## Irregular predictive Lloyd control
+
+The `jitter wave` triplet uses the same gas velocity, predictive Lloyd
+iteration, step ceilings and checks as `lloyd wave`. Perturb all 81
+coordinates in owner and xyz order before applying the central offset.
+Starting at 0x3271a6bd, take the upper 16 bits of each successive
+32-bit linear congruential state (multiplier 1664525 and increment
+1013904223), subtract 32768 and divide by 2²⁷. The displacement is at
+most 2⁻¹² in each coordinate. This removes the prescribed Cartesian
+coincidence. Require both a birth and a retirement in each trajectory
+and at least one changing contact with an inactive owner carrying
+deferred gas in each local branch. Run this as a separate test of
+generic positions after the uniform controls.

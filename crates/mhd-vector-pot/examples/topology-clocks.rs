@@ -41,16 +41,23 @@ fn start(path: &str, field: &str, boost: Vec3) -> Result<MovingSteps3> {
         "birth" => 0.,
         "death" => 1.,
         "cross" | "shear" => 0.375,
-        "offset" | "fluid" | "lloyd" => 0.375 + 1. / 2048.,
+        "offset" | "fluid" | "lloyd" | "jitter" => 0.375 + 1. / 2048.,
         "smooth" => 0.,
         _ => return Err("unknown path".into()),
     };
     let mut sites = Vec::new();
     let mut speeds = BTreeMap::new();
     let mut caps = Vec::new();
+    let mut seed = 0x3271_a6bd_u32;
     for i in 0..27 {
         let id = SampleKey3::from_words(7, i as u64, Image3::ZERO).owner;
         let mut p = [i % 3, i / 3 % 3, i / 9].map(|j| [0.125, 0.4375, 0.8125][j]);
+        if path == "jitter" {
+            for x in &mut p {
+                seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                *x += (f64::from(seed >> 16) - 32768.) / 134_217_728.;
+            }
+        }
         let selected = if path == "shear" {
             i / 3 % 3 == 1
         } else {
@@ -71,12 +78,12 @@ fn start(path: &str, field: &str, boost: Vec3) -> Result<MovingSteps3> {
     }
     let eos = IdealGas::new(5. / 3.)?;
     let v = std::array::from_fn(|k| [0.125, -0.0625, 0.25][k] + boost[k]);
-    let motion = if matches!(path, "fluid" | "lloyd") {
+    let motion = if matches!(path, "fluid" | "lloyd" | "jitter") {
         if field != "wave" {
             return Err("fluid test requires nonuniform gas".into());
         }
         MeshMotion3::Fluid(LloydConfig3 {
-            iterations: usize::from(path == "lloyd"),
+            iterations: usize::from(path != "fluid"),
             sound_speed_fraction: Some(0.01),
         })
     } else {
@@ -293,7 +300,7 @@ fn run(path: &str, field: &str, chart: &str) -> Result<()> {
                 || (path != "smooth" && path != "death" && a.births == 0)
                 || (path != "smooth" && path != "birth" && a.deaths == 0)
                 || (!sync
-                    && matches!(path, "offset" | "fluid" | "lloyd")
+                    && matches!(path, "offset" | "fluid" | "lloyd" | "jitter")
                     && a.deferred_contacts == 0)
             {
                 return Err(format!(
