@@ -1,0 +1,82 @@
+{
+  "case": "pilot",
+  "code_revision": "de00a36c65bdd7f5be076bdc94be63e86997554e",
+  "started_utc": "2026-12-11T21:05:19.254591+00:00",
+  "run_elapsed_seconds": 900.0614157430828,
+  "child_returncode": 124,
+  "actual_team_threads": 1,
+  "declared_team_threads": 2,
+  "accepted_macro_time": 0.05,
+  "accepted_archive_time": 0.05,
+  "accepted_macros": [
+    {
+      "number": 1,
+      "from_time": 0.0,
+      "to_time": 0.011828291740516458,
+      "elapsed_total": 81.551,
+      "macro_seconds": 81.551,
+      "event": null
+    },
+    {
+      "number": 2,
+      "from_time": 0.011828291740516458,
+      "to_time": 0.02365294663145011,
+      "elapsed_total": 152.313,
+      "macro_seconds": 70.76199999999999,
+      "event": null
+    },
+    {
+      "number": 3,
+      "from_time": 0.02365294663145011,
+      "to_time": 0.025,
+      "elapsed_total": 222.829,
+      "macro_seconds": 70.51600000000002,
+      "event": null
+    },
+    {
+      "number": 4,
+      "from_time": 0.025,
+      "to_time": 0.036812507325081456,
+      "elapsed_total": 292.981,
+      "macro_seconds": 70.15199999999999,
+      "event": null
+    },
+    {
+      "number": 5,
+      "from_time": 0.036812507325081456,
+      "to_time": 0.04860679699557316,
+      "elapsed_total": 366.391,
+      "macro_seconds": 73.41000000000003,
+      "event": null
+    },
+    {
+      "number": 6,
+      "from_time": 0.04860679699557316,
+      "to_time": 0.05,
+      "elapsed_total": 436.006,
+      "macro_seconds": 69.61499999999995,
+      "event": null
+    }
+  ],
+  "certified_event_attempts": [
+    {
+      "message": "certifying event path at 5.00000000000000028e-2, dt 1.17658201971620798e-2",
+      "latest_micro": null,
+      "start": 0.05,
+      "witnesses": 749,
+      "rounded_clouds": 2,
+      "planning_seconds": 91.988
+    }
+  ],
+  "median_event_macro_seconds": null,
+  "median_smooth_macro_seconds": 70.51600000000002,
+  "pilot_throughput_linear_t3_seconds": 54003.684944584966,
+  "topology_changes": [
+    [
+      0.05009192047029033,
+      0,
+      1
+    ]
+  ],
+  "finished_binary_time": null
+}

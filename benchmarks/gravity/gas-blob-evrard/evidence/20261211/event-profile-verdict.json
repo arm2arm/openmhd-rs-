@@ -1,0 +1,33 @@
+{
+  "gates": {
+    "both_completed": true,
+    "same_binary": true,
+    "teams": true,
+    "baseline_matches_archive": true,
+    "matching_states": true,
+    "same_plan": true,
+    "same_steps": true,
+    "event_runtime_gain": true
+  },
+  "passed": true,
+  "archive_sha256": "7d6e85ddf9c6bed7aaf6e11df1e429e547f103084d96edb587dc69c0d03ce541",
+  "baseline_macro_seconds": 369.485,
+  "indexed_macro_seconds": 175.067,
+  "baseline_elapsed_seconds": 442.01661273278296,
+  "indexed_elapsed_seconds": 248.40302973380312,
+  "baseline_planning_seconds": 45.011,
+  "indexed_planning_seconds": 45.149,
+  "baseline_phase_seconds": {
+    "steps": 258,
+    "tessellation": 301.543232005,
+    "operators": 10.333109894,
+    "heun_and_ledger": 5.752003848
+  },
+  "indexed_phase_seconds": {
+    "steps": 258,
+    "tessellation": 106.729770876,
+    "operators": 11.292346224,
+    "heun_and_ledger": 5.986446057
+  },
+  "pilot_qualification": "open"
+}

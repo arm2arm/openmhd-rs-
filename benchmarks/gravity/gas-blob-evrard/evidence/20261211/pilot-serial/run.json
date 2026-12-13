@@ -1,0 +1,28 @@
+{
+  "case": "pilot",
+  "parts": [
+    "program.part000",
+    "program.part001"
+  ],
+  "source_revision": "de00a36c65bdd7f5be076bdc94be63e86997554e",
+  "registration_sha256": "c334fe313c0c11312cf99916e8f91bdd8fdb806124ace1efbcf30c7f91fbb65c",
+  "build_sha256": "fb7d380064ce57b176f1cb6f77bb6d975559a0243c9db909087d90355b9b5fc2",
+  "binary_sha256": "d0b599ada20af5721a826f19cfd46cd7f1c48185ef90918a117fce4cd3da98db",
+  "gzip_sha256": "4386205e617cb4d6fd76bb59496687c901c74b88806f153b02a2226f538e8f3a",
+  "timeout_seconds": 900,
+  "threads": 2,
+  "command": [
+    "./program",
+    "pilot"
+  ],
+  "returncode": 124,
+  "elapsed_seconds": 900.0614157430828,
+  "started_utc": "2026-12-11T21:05:19.254591+00:00",
+  "ended_utc": "2026-12-11T21:20:19.316101+00:00",
+  "platform": "Linux-5.14.0-687.61.1.el9_8.x86_64-x86_64-with-glibc2.35",
+  "runner_sha256": "c8d963db7707f942ca359c910f384d0fa4dd4de987a885f24b0ac612c713bfc1",
+  "stdout_sha256": "d354d08edbb4b81d9fd8cfbf4057e766997a83b6a6a72f6484ab540100902498",
+  "stderr_sha256": "755b72c48953f3d474591d0f59eaa88e5b2aafe3e81267fc2601cdeb7be932a7",
+  "cpu.max": "max 100000",
+  "memory.max": "4294967296"
+}

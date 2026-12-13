@@ -1,0 +1,74 @@
+{
+  "source_sha256": "b89b4a0437f7f58b6958de3697a2585e3d86e6ab59c048ed8ccb0c48c53bc69a",
+  "mode": "Qualified pilot-indexed-six-hour",
+  "start": 0.0,
+  "end": 0.2,
+  "density_min": 0.0001,
+  "density_max": 1.022647773578132,
+  "coverage": [
+    {
+      "time": 0.0,
+      "fraction": 0.9999999999999999,
+      "polygon_count": 46,
+      "max_power_violation": 8.881784197001252e-16
+    },
+    {
+      "time": 0.025,
+      "fraction": 0.9999999999999998,
+      "polygon_count": 46,
+      "max_power_violation": 8.881784197001252e-16
+    },
+    {
+      "time": 0.05,
+      "fraction": 1.0,
+      "polygon_count": 46,
+      "max_power_violation": 8.881784197001252e-16
+    },
+    {
+      "time": 0.07500000000000001,
+      "fraction": 0.9999999999999998,
+      "polygon_count": 46,
+      "max_power_violation": 8.881784197001252e-16
+    },
+    {
+      "time": 0.1,
+      "fraction": 1.0,
+      "polygon_count": 46,
+      "max_power_violation": 8.881784197001252e-16
+    },
+    {
+      "time": 0.125,
+      "fraction": 1.0,
+      "polygon_count": 46,
+      "max_power_violation": 8.881784197001252e-16
+    },
+    {
+      "time": 0.15000000000000002,
+      "fraction": 1.0,
+      "polygon_count": 46,
+      "max_power_violation": 8.881784197001252e-16
+    },
+    {
+      "time": 0.17500000000000002,
+      "fraction": 1.0,
+      "polygon_count": 46,
+      "max_power_violation": 1.7763568394002505e-15
+    },
+    {
+      "time": 0.2,
+      "fraction": 0.9999999999999999,
+      "polygon_count": 46,
+      "max_power_violation": 8.881784197001252e-16
+    }
+  ],
+  "movie": "evrard-pilot-indexed-six-hour.mp4",
+  "mp4_sha256": "bd56fae9c366b3420a8d12d665f901db9cd85cf1c09476d340b5cf983cf395dd",
+  "full_decode_passed": true,
+  "stream": {
+    "codec_name": "h264",
+    "width": 1152,
+    "height": 1008,
+    "nb_read_frames": "54"
+  },
+  "fps": 12
+}
