@@ -1,0 +1,102 @@
+[
+  {
+    "source": "a6582f0b58ebb2873e1e89feb7da54a63415ba36",
+    "case": "coupled-build",
+    "snapshot": "fd228f2ed5a0498a4e417165125f368bf9f7ccc8fa27fbe51c99358f0253d79a",
+    "workflow": "f2d93276-149d-44f7-9690-d29115040640",
+    "status": "failed",
+    "rust": "error[E0599]: no method named `contains` found for struct `Box<dyn std::error::Error + Send + Sync>` in the current scope",
+    "command": {
+      "cmd": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "-p",
+        "cosmology",
+        "--features",
+        "large-geometry-budget",
+        "--lib",
+        "--example",
+        "coupled-box",
+        "--test",
+        "periodic_box",
+        "--no-fail-fast"
+      ],
+      "status": 101,
+      "sha": "a735ec0952f8e478da8b7ea725125936b70f963da229815beb98513899f17acc"
+    }
+  },
+  {
+    "source": "a6582f0b58ebb2873e1e89feb7da54a63415ba36",
+    "case": "mpi-tests",
+    "snapshot": "546f7cfd4d10a9c5dae371dcf2f1ec09f76f33ccd1910966038f5bcfce0a4a0f",
+    "workflow": "19dc87b6-a8a8-44e5-bf5c-ff9114faf4a7",
+    "status": "failed",
+    "rust": "error[E0599]: no method named `contains` found for struct `Box<dyn std::error::Error + Send + Sync>` in the current scope",
+    "command": {
+      "cmd": [
+        "cargo",
+        "test",
+        "--manifest-path",
+        "apps/openmhd-mpi/Cargo.toml",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--no-fail-fast"
+      ],
+      "status": 101,
+      "sha": "84d210bde41b3ecc4c9b86db784436d33a1c54916d226385a9e5489fd5bf47e7"
+    }
+  },
+  {
+    "source": "1599d3d4b3c345db471f325adcc271425b1e6c24",
+    "case": "coupled-build",
+    "snapshot": "469cc3163bd8bf12a0fc2ddc2df8b56116090f2be272d4f4957926e102b332df",
+    "workflow": "180e7ab1-b2bb-4af1-b277-c42f420fcc77",
+    "status": "failed",
+    "rust": "error[E0599]: no method named `contains` found for struct `Box<dyn std::error::Error + Send + Sync>` in the current scope",
+    "command": {
+      "cmd": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "-p",
+        "cosmology",
+        "--features",
+        "large-geometry-budget",
+        "--lib",
+        "--example",
+        "coupled-box",
+        "--test",
+        "periodic_box",
+        "--no-fail-fast"
+      ],
+      "status": 101,
+      "sha": "d2df6f20e62cbb62d3d7d5325d72c5259058aa6f7b73e418f48010ca1961e8fa"
+    }
+  },
+  {
+    "source": "1599d3d4b3c345db471f325adcc271425b1e6c24",
+    "case": "mpi-tests",
+    "snapshot": "cc40f235e3fa7f66cd3b277e7368f95fd3dbb9854012764089af008bdaa2c420",
+    "workflow": "de105a7d-600f-4044-a9e0-4b08e66d328d",
+    "status": "failed",
+    "rust": "error[E0599]: no method named `contains` found for struct `Box<dyn std::error::Error + Send + Sync>` in the current scope",
+    "command": {
+      "cmd": [
+        "cargo",
+        "test",
+        "--manifest-path",
+        "apps/openmhd-mpi/Cargo.toml",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--no-fail-fast"
+      ],
+      "status": 101,
+      "sha": "796dad2098f7ad977e655c1369a1f5e3edac82fa73daab61e10a6ab0f58afcac"
+    }
+  }
+]

@@ -2,8 +2,9 @@
 
 **13 December 2026 UTC · fixed comoving gas sites, zero field, one clock**
 
-The two components gravitate together. Both grow close to linear theory.
-The runs below span a short interval before shell crossing. They test
+The two components gravitate together. The early growth runs measure
+linear modes. The [collapse runs](#first-crossing) follow the gas and
+particle layers past the first change in their order. Both test
 components of [C2](../../../docs/ROADMAP.md#c2--gas-and-magnetic-fields-in-an-expanding-box).
 The [matched cosmological box](../../../docs/C1_PERIODIC_DARK_MATTER.md)
 still fails. No run here has adaptive geometry, independent clocks or
@@ -210,3 +211,40 @@ and [softening histories](../../../tests/reference/c2_coupled_box/b6d8eb52f5/sof
 are stored once per case in each study. Checkpoint hashes and native comparator errors
 are retained. Repeating the full-state comparisons requires native files
 or new runs.
+
+## First crossing
+
+[All four REANA runs](../../../tests/reference/c2_coupled_box/7e65652123/crossing.json)
+passed their [registered diagnostics](CROSSING.md) between a = 0.25
+and 0.625. Both 192-step cases reproduced the subsequent samples and
+final checkpoint from a one-thread restart. [Transverse means and
+step histories](../../../tests/reference/c2_coupled_box/7e65652123/crossing.csv.json.gz)
+retain the initial particle labels. The following values use 384 steps.
+
+| Number per species | First layer reversal in a | Final gas peak / mean | Central K at a = 0.31212 / initial K | Final K / initial K |
+| --- | ---: | ---: | ---: | ---: |
+| 8³ | 0.487888 | 2.6765 | 1.2232 | 6.1679 |
+| 16³ | 0.446152 | 4.7478 | 1.1469 | 3.4064 |
+
+Halving the step shifts the first reversal by at most 7.70 × 10⁻⁷
+in a and the final peak density by at most 0.000351%. Spatial sampling
+changes both substantially. The cold continuum fold at a = 0.4 is
+earlier than reversal of the two finite, labelled layers. The central
+entropy proxy K increases well before that fold.
+
+**The energy error remains large.** At 8³ and 16³ the peak energy defect
+after expansion work is 3.510 and 1.133 times the *initial gas energy*.
+The 16³ endpoint defect is 2.0132 × 10⁻⁵ in code units. Gas kicks
+supply 1.1285 × 10⁻⁴ and face transport accounts for 9.2697 × 10⁻⁵.
+Their difference, 2.0156 × 10⁻⁵, nearly explains the defect. Refining
+time alone does little. The accounting check independently recovers
+the residual to 3.53 × 10⁻¹⁹. It places no smallness requirement on
+that residual. Keep the energy and shock-accuracy decisions open.
+
+[Release checks](../../../tests/reference/c2_coupled_box/7e65652123/checks.json)
+for this branch cover 851 workspace tests, all ten separately scheduled
+geometry tests, the debug restart, 39 release tests and 17 in the
+separate MPI package. Counts overlap. Two earlier revisions each had
+a [compilation failure](../../../tests/reference/c2_coupled_box/7e65652123/failed-builds.json)
+in a test of the geometry limit. The corrected test formats the boxed
+error before checking the hint.
