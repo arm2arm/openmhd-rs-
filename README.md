@@ -49,7 +49,12 @@ reproduced its first particle crossing across 96 MPI ranks and a
 change of layout at restart. [Energy and pressure](benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity)
 remain unresolved in collapse. A separate [plane-symmetric comparison](benchmarks/cosmology/coupled-box/RESULTS.md#gas-reconstruction-on-the-same-layer-force)
 found similar gas compression with two reconstructions. Both failed the
-16³ heating check. Adaptive 3D cosmology is open.
+16³ heating check. All four [32³ runs](benchmarks/cosmology/coupled-box/RESULTS.md#spatial-comparison-at-fixed-softening)
+kept positive pressure and showed central heating. Some cells lost
+entropy, and the heat changed substantially with spatial resolution.
+Adaptive 3D cosmology is open.
+
+[![Gas compression, entropy and dark matter streams at two resolutions](docs/images/c2_coupled_20261213/spatial.png)](benchmarks/cosmology/coupled-box/RESULTS.md#spatial-comparison-at-fixed-softening)
 
 **Adaptive gas and dark matter.** Starting with 64² moving gas cells
 and 64² dark-matter particles, a 50 Mpc/h planar model reached 4,918

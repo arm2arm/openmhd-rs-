@@ -41,6 +41,16 @@ settings and original failures in their archives.
   `slurm/review_infall.py` and its `--linear` option from the coupled-box
   benchmark directory. Each currently reports a verified failure.
   Keep these diagnostics separate from the 3D TreePM force tests.
+- [Newton 1723](../benchmarks/cosmology/coupled-box/RESULTS.md#spatial-comparison-at-fixed-softening)
+  on `27553dae41` finished all four 32³ trajectories. Both 192-step
+  midpoint replays matched on 12 threads. The pressure, balance,
+  reversal and central heating checks passed. The separate local
+  entropy warning still makes `slurm/review_spatial.py` return 1.
+  Use `slurm/review_heat.py` for the aligned volumes and
+  `slurm/review_local.py` for the independent Fourier decomposition.
+  At step 175 of 384 in Drift, plane 17 lost 0.14905 K₀. Of that,
+  0.13193 came from gravitational work minus kinetic kicks. Test the
+  face mass flux and impulse together before a larger collapse.
 
 ## Joint 3D controls and disc review, 13 December 2026 UTC
 

@@ -50,7 +50,10 @@ reproduced the serial result on 96 ranks. The separate
 [energy experiment](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity)
 lost pressure at 8³ and 16³. A [plane-symmetric gravity experiment](../benchmarks/cosmology/coupled-box/RESULTS.md#gas-reconstruction-on-the-same-layer-force)
 reduced the energy error. Both 16³ reconstructions still lost entropy
-in the centre. Adaptive 64³ + 64³ collapse remains open.
+in the centre. All four [32³ runs](../benchmarks/cosmology/coupled-box/RESULTS.md#spatial-comparison-at-fixed-softening)
+passed the central heating test. Local entropy still fell by up to
+15%, and the thermal energy changed strongly with spatial sampling.
+Adaptive 64³ + 64³ collapse remains open.
 
 The separate [isolated galaxy pair](../benchmarks/galaxy/isolated-merger/README.md#results-from-12-december-2026-utc)
 met both core criteria at 7.70 Gyr on 96 cores. The 48-core continuation
@@ -634,13 +637,20 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   Both reconstructions failed the physical tests. At 8³ each lost
   pressure. At 16³ the finer clock gave only 75–78% of the minimum
   adiabatic thermal energy. These are isolated diagnostics.
+- [x] [Compare the fixed 32³ layer cases with 16³](../benchmarks/cosmology/coupled-box/RESULTS.md#energy-at-matched-spatial-resolution).
+  The density difference on common volumes stayed below 0.62% in the
+  finer-clock runs. Native thermal energy changed by a factor of about
+  three. The [local budgets](../benchmarks/cosmology/coupled-box/RESULTS.md#local-heat-loss-during-first-crossing)
+  identify the main loss in the difference between work on transported
+  mass and kinetic energy added by the impulses.
 - [ ] Reconcile the gas momentum and work sources. The
   [opt-in face source](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity)
   balances transported work but loses pressure at all three tested
-  softening lengths. Preserve those rejections. Check the effect of
-  spatial sampling at fixed smoothing, then test reciprocal impulses
-  and mass transfer against a common 3D potential. Verify momentum,
-  energy, heating and pressure together.
+  softening lengths. Preserve those rejections. [First-update bounds](../benchmarks/cosmology/coupled-box/RESULTS.md#can-sharing-work-alone-prevent-the-first-loss)
+  rule out a change of work shares alone at 8³. Test an impulse
+  consistent with the measured mass transfer on the same short layer
+  histories, then check the common 3D potential. Verify momentum,
+  energy, local entropy, central heating and pressure together.
 - [ ] Resolve the gas shock and quantify heating before the fold.
   Separate work discretization from spatial sampling, then test
   mixed clocks, transport on deforming cells and rank migration.

@@ -35,13 +35,25 @@ solver as equal amounts of work.
 | M4 / G1–G2 · gravity | [63 static gates](galaxy/STATIC_GRAVITY_COMPARISON_RESULTS.md), [seven force-gradient catalogs](galaxy/G1_FORCE_GRADIENT.md) and [22 fixed gas checks](../benchmarks/gravity/gas-blob/MAGNETIC.md). | The [3D two-component pilot](../benchmarks/cosmology/coupled-box/RESULTS.md) now measures reciprocal gravity, potential energy and work of mass transfer. Extend to moving volumes, equilibrium, resolved collapse and scalable force accuracy. |
 | C1 · expanding dark matter | [Particle-mesh, Gaussian split and block stepping](C1_PERIODIC_DARK_MATTER.md) exist. [Mutual TreePM](C1_TREEPM.md) passed small force, particle clock and restart controls. [64³ mixed particle clocks](../benchmarks/cosmology/nonlinear-clock/RESULTS.md) passed a short nonlinear restart with eight PM intervals at all three tree openings. Matched power passed **0/12** bands at 32³ and **6/12** at 64³. The 64³ time-refinement comparison passed **1/12**. | Prioritize [time convergence](C1_PERIODIC_DARK_MATTER.md#what-to-investigate-first) at fixed force settings. Repeat matched power and resolved halo statistics. |
 | C2 · fixed 3D gas and dark matter | [17 controls](../benchmarks/cosmology/coupled-box/RESULTS.md) and [3/3 fixed 64³ + 64³ growth tests](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-grid-growth-at-64-cells-per-axis) passed. [All three restarts](../benchmarks/cosmology/coupled-box/RESULTS.md#restart-from-a-saved-large-grid) were byte exact. The [8³ sheet](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing) restarted on 96 ranks. [Rolling saves](../benchmarks/cosmology/coupled-box/RESULTS.md#rolling-mpi-restart) passed across 2 → 4 ranks. | Resolve the default energy error. The [face-work alternative](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity) failed four collapse runs and four additional smoothing diagnostics. |
-| C2 · gas heating during collapse | [Plane-symmetric tests](../benchmarks/cosmology/coupled-box/RESULTS.md#gas-reconstruction-on-the-same-layer-force) used the same potential for work and impulses. Both methods reproduced their 16³ restart. | Both gas reconstructions lost pressure at 8³ and failed the heating test at 16³. Keep the 3D TreePM result separate. |
+| C2 · gas heating during collapse | [Four 32³ plane-symmetric cases](../benchmarks/cosmology/coupled-box/RESULTS.md#spatial-comparison-at-fixed-softening) passed pressure, central heating and time refinement. Both 192-step restarts were exact. | Local entropy loss reached 15%. Both gas reconstructions lost pressure at 8³ and failed central heating at 16³. Resolve the [work and impulse mismatch](../benchmarks/cosmology/coupled-box/RESULTS.md#local-heat-loss-during-first-crossing). Keep 3D TreePM separate. |
 | C2 · adaptive 3D collapse | [Planar pilot](../benchmarks/cosmology/planar-gas/README.md) with regularization and insertion. The 3D fixed-grid work supplies a comparison. | Moving 64³ + 64³, conservative adaptation, mixed clocks, distributed storage and FFTs, magnetic expansion and matched 3D boxes. |
 | C3 · galaxy formation | [Scope defined](ROADMAP.md#c3--galaxy-formation-in-large-scale-structure). | Requires validated C2 and the isolated cooling, star formation and feedback models. |
 | Isolated pair · side experiment | [Two disks and live halos](../benchmarks/galaxy/isolated-merger/README.md) with 10,000 gas cells and 10,000 halo particles each. Original centers stayed together through 10 Gyr. The strongest secondary aperture ended at 1.15% of gas. | The isolated gas disk contracted by 72% in radius over 7.70 Gyr. Stabilize the control and check resolution before interpreting central densities. Gas stays in the plane and there are no stars. |
 | G3–G5 · galaxy physics | [Cooling and interstellar-medium design](galaxy/ISM_STAR_FORMATION_SPEC.md) and [galaxy plan](GALAXY_MERGER_PLAN.md). | One-zone controls, star formation and feedback budgets, isolated galaxies, then a resolved merger. |
 | M5 · release | Reproducible benchmark packets and targeted restart tests exist. | Unified release matrix, timing, memory, strong/weak scaling, reproducible archives and scientific review. |
 | M6 · discs | [Gressel papers and Rust code reviewed](galaxy/M6_DISC_METHODS.md). Unscheduled. | Shear boundaries and gauge, sheet and vertical vacuum gravity, cooling, non-ideal transport, dust drag and diffusion. These are independent of the first gas and dark-matter box. |
+
+### Latest build and physical checks
+
+The [REANA record](../tests/reference/c2_coupled_box/27553dae41/checks.json)
+for `27553dae41` covers 16 successful workflows. The workspace passed
+851 tests. The ten geometry tests ignored in that invocation each
+passed separately. Strict Clippy, formatting, 23 standalone MPI tests,
+64 release checks and a debug restart check passed. Some suites share
+tests. The physical checks above keep their own verdicts. In particular,
+[work sharing alone](../benchmarks/cosmology/coupled-box/RESULTS.md#can-sharing-work-alone-prevent-the-first-loss)
+cannot prevent the first thermal deficit at 8³ with the observed
+mass transfer and momentum.
 
 ## Where the Rust methods differ from the paper
 
@@ -135,6 +147,17 @@ entropy at the measured densities. Limited linear ended with 75.0%.
 The deficit persisted under time refinement.
 
 ![Compression and heat retention at 8³ and 16³ with the same gravity](images/c2_coupled_20261213/infall.png)
+
+The [32³ comparison](../benchmarks/cosmology/coupled-box/RESULTS.md#spatial-comparison-at-fixed-softening)
+reached the final epoch on both clocks with each reconstruction.
+Peak gas density reached 8.65–8.68 times the mean. The particle
+layers crossed and the gas heated in the centre. On the same spatial
+volumes the 384-step density differences between 16³ and 32³ were
+below 0.62%, yet the finer runs contained about three times the thermal
+energy. Local K fell by up to 15%. A resolved shock requires convergence
+of the energy and gas profiles as well as a credible density peak.
+
+![Gas profiles and the particle fold in the plane-symmetric test](images/c2_coupled_20261213/spatial.png)
 
 ![Layer separation, gas density and entropy through first crossing](images/c2_coupled_20261213/sheet.png)
 

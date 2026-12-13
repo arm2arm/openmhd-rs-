@@ -659,7 +659,15 @@ fixed gas cells evolve in 3D without magnetic fields.
 | Limited linear | 192 | 0.4367869 | 8.64944 | 1.03783 | 1.75406 | 0.87700 |
 | Limited linear | 384 | 0.4367872 | 8.64944 | 1.03816 | 1.75296 | 0.88026 |
 
-All 64 release checks passed on Newton. Four teams with 24 cores
+The [REANA checks](../../../tests/reference/c2_coupled_box/27553dae41/checks.json)
+for `27553dae41` passed in 16 workflows. The workspace passed 851
+tests with debug assertions and overflow checks enabled. The ten
+geometry tests skipped there each passed in a separate release job.
+The standalone MPI package passed 23 tests. Formatting, strict Clippy,
+the debug restart and 64 release checks also passed. Counts overlap
+where the drivers share code.
+
+All 64 release checks passed again on Newton. Four teams with 24 cores
 each advanced to a = 0.46050 and passed the early controls before
 resuming from their own stopped states. Both 192-step cases reproduced
 every subsequent sample and the final bytes when restarted at step 96
