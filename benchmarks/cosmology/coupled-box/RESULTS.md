@@ -1,0 +1,141 @@
+# Gas and dark matter in a periodic 3D box
+
+**13 December 2026 UTC · fixed comoving gas sites, zero field, one clock**
+
+The two components gravitate together. Both grow close to linear theory.
+The runs below span a short interval before shell crossing. They test
+components of [C2](../../../docs/ROADMAP.md#c2--gas-and-magnetic-fields-in-an-expanding-box).
+The [matched cosmological box](../../../docs/C1_PERIODIC_DARK_MATTER.md)
+still fails. No run here has adaptive geometry, independent clocks or
+magnetic evolution in an expanding universe.
+
+![Growth errors and discrepancy between two estimates of gas work](../../../docs/images/c2_coupled_20261213/controls.png)
+
+## What ran
+
+The [serial driver](../../../crates/cosmology/examples/coupled/mod.rs)
+advances gas by the fixed Cartesian Drift HLLD method and collisionless
+matter by kick–drift–kick. Both see a single compensated TSC mesh plus a
+reciprocal short-range tree. Gas contributes its cell mass at its centroid.
+The [work diagnostic](../../../crates/cosmology/examples/coupled/budget.rs)
+subtracts self terms and compares the gas energy gain with mass transported
+through the potential difference at each face. It does not impose agreement
+by a global energy correction. The [protocol](README.md) defines the clock,
+units, EOS, tests and failure stops.
+
+| REANA campaign | Outcome |
+| --- | --- |
+| [First attempt](../../../tests/reference/c2_coupled_box/017de8dcdf/original.json) | Six static and six expanding cases passed. At 16³ the warm 16-interval case exceeded the CFL bound before step one. The rejection stays in the archive. |
+| [Amended tests](../../../tests/reference/c2_coupled_box/017de8dcdf/amended.json) | 17/17 on `017de8dcdf`. Retained twelve successful histories. Added 32 and 64 warm intervals and three static 16³ runs. |
+| [Independent repeat](../../../tests/reference/c2_coupled_box/7cb8b2f6f0/report.json) | 17/17 on the shared driver `7cb8b2f6f0` in serial mode. Every CSV hash matched the first build. Three one-thread restarts reproduced the four-thread final checkpoint and subsequent samples on each build. |
+| [Spacing](../../../tests/reference/c2_coupled_box/017de8dcdf/spacing.json) | 4/4 on the first binary at PM 64³. Changed the gas and particle counts together. |
+| [Time, force and opening](../../../tests/reference/c2_coupled_box/017de8dcdf/refinement.json) | 8/8 on the first binary. Tested one more time halving, PM 96³ and 128³, and actual quadrupole grouping. |
+
+The combined archive has 29 distinct successful histories and 17 repeats.
+It also preserves the [failed trace](../../../tests/reference/c2_coupled_box/017de8dcdf/rejected-trace.txt).
+The two-pass amplitude screens do not determine an order of spatial accuracy.
+
+## Static force and gravitational work
+
+The 8³ offset case gave observed time orders 1.965 for gas and 2.000 for
+particles from the final cosine coefficients at 4, 8 and 16 steps. Over
+the 17 amended cases, the maximum component mass error was 9.05 × 10⁻¹⁴,
+the net force norm stayed below 4.69 × 10⁻¹⁷ and the total momentum norm
+below 1.49 × 10⁻¹⁸. The measured pressure ratio under homogeneous expansion
+was 0.32768, consistent with the adiabatic factor $(0.25/0.3125)^5$.
+
+For the static comparison below, every row uses 16 steps to time 0.04.
+The work column is the magnitude of the cumulative discrepancy divided
+by the magnitude of the cumulative face work. The energy column is the
+maximum absolute total energy change divided by the initial gas energy.
+
+| Gas cells and particles, each | PM | Work discrepancy | Energy fraction |
+| --- | --- | ---: | ---: |
+| 8³ | 32³ | 27.36% | 1.58 × 10⁻⁵ |
+| 16³ | 32³ | 2.140% | 2.00 × 10⁻⁶ |
+| 16³ | 64³ | 2.155% | 1.21 × 10⁻⁶ |
+| 32³ | 64³ | 0.0160% | 2.53 × 10⁻⁷ |
+
+At 8³ the θ = 0.3 control never used a multipole. At 16³ and PM 32³,
+θ = 0.3 and 0.5 reached 28 and 48 accepted groups per evaluation,
+respectively. The largest relative change of a final cosine coefficient
+against the fully opened calculation was 2.05 × 10⁻⁹ or less. This is
+one short smooth test. It provides no per-particle error bound for haloes.
+
+## Growth in the expanding box
+
+The [independent two-fluid reference](review.py) starts from unit
+growth and unit logarithmic derivative. The Einstein–de Sitter box
+expands from 0.25 to 0.3125. The initial density contrast is 0.001.
+At 8³ and 16³ the largest amplitude errors on PM 32³ were 0.389% for
+gas and 0.149% for dark matter, both below the 2% limits. The two
+components respond differently to resolution.
+
+For the near-pressureless mode the following signed values measure
+100 times the simulated growth divided by the unsoftened reference,
+minus 100. Softening stays fixed at 1/16 of the box.
+
+| Count per component | PM | Intervals | Gas | Dark matter |
+| --- | --- | ---: | ---: | ---: |
+| 16³ | 64³ | 8 | −0.12360% | −0.14675% |
+| 16³ | 64³ | 16 | −0.12132% | −0.14448% |
+| 16³ | 96³ | 8 | −0.10768% | −0.14886% |
+| 16³ | 128³ | 8 | −0.10533% | −0.14869% |
+| 32³ | 64³ | 8 | −0.13900% | −0.14369% |
+| 32³ | 64³ | 16 | −0.13672% | −0.14141% |
+| 32³ | 96³ | 8 | −0.13832% | −0.14315% |
+| 32³ | 128³ | 8 | −0.13607% | −0.14339% |
+
+At 32³, doubling the step count or changing PM 96³ to 128³ changes
+growth by less than 0.0023% for either component. These variations
+leave most of the discrepancy in place. Vary gravitational softening
+independently before increasing the gas count.
+
+## Two-node comparison
+
+The [MPI driver](../../../apps/openmhd-mpi/examples/coupled-box-mpi.rs)
+uses Peano–Hilbert ownership of shared face work and partitions reciprocal
+tree interactions. Rank zero evaluates the periodic mesh force and mesh
+potential. Cell, particle and tree storage are replicated. The [comparison
+protocol](slurm/README.md) covers serial, 2, 4 and 96 ranks, eight ranks
+with twelve threads each, and 2 → 4 and 96 → 8 rank restarts at step four.
+It checks every conserved gas integral divided by its reference cell mass
+and each periodic particle position and canonical momentum component.
+
+The [static offset comparison](../../../tests/reference/c2_coupled_box/7cb8b2f6f0/mpi-offset.json.gz)
+passed on both nodes. The largest differences were 3.59 × 10⁻¹⁶ for
+gas and 2.61 × 10⁻¹⁸ for particles. The 96 × 1 and 8 × 12 runs received
+360.7 MB and 26.5 MB of aggregate recorded face traffic, respectively.
+The largest measured rank times were 1.60 and 1.14 seconds. Launch
+and teardown made the corresponding job steps 7.18 and 37.51 seconds.
+These 8³ comparisons measure reproducibility. They cannot establish
+a production scaling curve.
+
+## Reproduce the review
+
+Use the [original](../../../tests/reference/c2_coupled_box/017de8dcdf/checks.json)
+and [shared-driver](../../../tests/reference/c2_coupled_box/7cb8b2f6f0/checks.json)
+build receipts for exact commands, test profiles and workflow identifiers.
+Each workspace passed formatting and strict Clippy. Each workspace test
+run passed 850 with ten expensive dynamic geometry tests excluded and
+then passed those ten separately in release mode. The shared driver
+passed 34 release tests and 13 MPI package tests, which overlap those
+suites. The [spacing](SPACING.md) and [time and force](REFINEMENT.md)
+checks have their own protocols. Use Python 3, NumPy and SciPy to
+reconcile downloaded workflows, and Matplotlib for the figure.
+
+```sh
+cd benchmarks/cosmology/coupled-box
+python3 review.py "$FIRST" "$FIRST/amended.json" --amendment --expanded
+python3 review_spacing.py "$FIRST" "$FIRST/spacing.json"
+python3 review_refinement.py "$FIRST" "$FIRST/refinement.json"
+python3 review.py "$SECOND" "$SECOND/c2-report.json" --expanded
+python3 archive.py
+python3 plot.py
+```
+
+FIRST and SECOND identify the two local workflow directories. The last
+two commands use only the committed records. [Scalar histories](../../../tests/reference/c2_coupled_box/trajectories.json.gz)
+are stored once per case. Checkpoint hashes and native comparator errors
+are retained. Repeating the full-state comparisons requires native files
+or new runs.

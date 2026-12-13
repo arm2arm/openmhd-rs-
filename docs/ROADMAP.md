@@ -4,7 +4,7 @@ Time ranges below are historical estimates. Scientific tests determine acceptanc
 See the [development status and implementation order](DEVELOPMENT_STATUS.md) and
 the [paper-to-code review](SOLVER_REVIEW.md).
 
-## Current progress, 12 December 2026
+## Current progress, 13 December 2026
 
 [Validation plots of the 64³ blast and vortex](../benchmarks/m2/c03/RECOVERY.md#rigid-blast-and-vortex-midplanes) · [Measured turnaround and solver performance](C03_PERFORMANCE.md)
 
@@ -28,6 +28,12 @@ The target time was only 1/64.
 reproduced four synchronized serial continuations on 96 cores, including
 a change of rank layout at restart. Distributed state and mixed-clock
 MPI evolution remain open.
+
+[Gas and dark matter now evolve together in 3D](../benchmarks/cosmology/coupled-box/RESULTS.md).
+Two builds matched on all 17 registered time histories after one CFL
+rejection and a shorter-step amendment. A fixed 64³ force grid comparison
+reached **32³ gas cells plus 32³ particles**. The gas sites stay fixed in
+comoving coordinates. The first 64³ + 64³ adaptive run remains open.
 
 The separate [isolated galaxy pair](../benchmarks/galaxy/isolated-merger/README.md#results-from-12-december-2026-utc)
 met both core criteria at 7.70 Gyr on 96 cores. The 48-core continuation
@@ -86,9 +92,9 @@ successful cases from different releases to close C03.
 | --- | --- | --- |
 | M0, M1, M2a, M2b | Equation map and scoped 2.5D, static geometry and operator qualifications | Preserve their registered assumptions and historical failures |
 | M2c and C03 | Regular fixed and rigid wave qualification and all six Drift cases above | Qualify jitter, deformation, topology changes, boost windows and missing stage records |
-| Individual timesteps, M4 / #14 | [Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100) has fixed-geometry dyadic clocks and deferred face exchanges | Integrate the recovered profile, test sustained mixed clocks, convergence, rollback and mid-interval restart |
-| MPI + Rayon, M3 / #10 and #12 | [Weighted Peano–Hilbert ownership](M3_CURVE_COMPARISON.md), time-bin cost estimates, operator checks and [two-node planar collapse on 96 cores](../benchmarks/cosmology/planar-gas/slurm/README.md) | Distribute one complete coupled 3D step, then asynchronous updates, migration, cross-layout restart and two-node scaling |
-| Gravity, M4 / #15 | Direct pairs and [magnetized fixed gas kick](../benchmarks/gravity/gas-blob/MAGNETIC.md) | Couple gas and particles, verify reciprocal forces, work and potential energy, then collapse and scalable forces |
+| Individual timesteps, M4 / #14 | [Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100) has fixed-geometry dyadic clocks and deferred face exchanges | Extend the [short Drift clocks](../benchmarks/m4/drift-steps/README.md) to sustained mixed clocks, moving volumes and gravity |
+| MPI + Rayon, M3 / #10 and #12 | [Weighted Peano–Hilbert ownership](M3_CURVE_COMPARISON.md), time-bin cost estimates, operator checks and [two-node planar collapse on 96 cores](../benchmarks/cosmology/planar-gas/slurm/README.md) | Move from [replicated state and distributed 3D faces and tree work](../benchmarks/cosmology/coupled-box/RESULTS.md) to distributed state, FFTs, asynchronous updates, migration and scaling |
+| Gravity, M4 / #15 | Direct pairs and [magnetized fixed gas kick](../benchmarks/gravity/gas-blob/MAGNETIC.md) | Extend the [shared gravity and work checks](../benchmarks/cosmology/coupled-box/RESULTS.md) to moving gas, mixed clocks, resolved collapse and scalable force accuracy |
 | M4 adaptation, M5 and applications | [Staged galaxy plan](GALAXY_MERGER_PLAN.md) and selected benchmark evidence | Conservative remeshing, full validation and scaling, galaxy equilibrium, ISM, star formation and merger. M6 disc and cosmological work have their own gates. |
 
 ### What the moving mesh can demonstrate
@@ -270,7 +276,7 @@ The historical [projected-limiter experiment](M1_PROJECTED_CONTROLS.md) passes b
 ## M2 — Full 3D moving Voronoi mesh (4–8 weeks)
 
 **Historical decision, 9 December 2026. M2 closed as executed without a pass.**
-See [current recovery progress](#current-progress-12-december-2026) above.
+See [current recovery progress](#current-progress-13-december-2026) above.
 C03 failed against its frozen limits in six gates:
 
 - the sphere advection order;
@@ -526,7 +532,7 @@ The [cosmological galaxy-formation slides (PowerPoint)](slides/cosmological-gala
 
 The companion [code internals slides (PowerPoint)](slides/code-internals.pptx) trace the Rust solvers for gas, magnetic fields and collisionless particles. Benchmark figures illustrate the code paths for mesh motion, field reconstruction, timestepping and MPI exchange. Embedded movies and stills show the 2D Orszag–Tang mesh replay and a prescribed 3D Voronoi deformation.
 
-The existing collisionless merger starts from two assembled galaxies in isolated, non-expanding coordinates. The cosmological target starts from small density fluctuations and follows the growth of haloes and galaxies. C1 is in progress. The two later stages depend on its validation. [Isolated merger setup](galaxy/NBODY_MERGER_100.md#initial-conditions-and-evolution)
+The existing collisionless merger starts from two assembled galaxies in isolated, non-expanding coordinates. The cosmological target starts from small density fluctuations and follows the growth of haloes and galaxies. C1 is in progress. The C2 operator controls below can run independently. Matched C2 evolution and C3 depend on C1 validation. [Isolated merger setup](galaxy/NBODY_MERGER_100.md#initial-conditions-and-evolution)
 
 ### C1 — Periodic dark-matter cosmology
 
@@ -537,7 +543,7 @@ The existing collisionless merger starts from two assembled galaxies in isolated
 - [x] [Static 64³ particle MPI comparison](../benchmarks/cosmology/treepm/README.md#newton-results).
   Peano–Hilbert ownership distributes reciprocal octree jobs over
   96 ranks. A separate FFT on rank zero supplies the long force.
-- [ ] Distribute storage and FFT work and advance the coupled 3D system.
+- [ ] Distribute storage and FFT work beyond the small synchronized 3D pilot.
 - [ ] Verify on the matched 3D cosmological initial conditions.
   Require convergence in opening angle, local and coarse time limits,
   PM resolution and softening separately.
@@ -560,6 +566,15 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
 
 ### C2 — Gas and magnetic fields in an expanding box
 
+- [x] [Shared-clock non-magnetic 3D controls](../benchmarks/cosmology/coupled-box/RESULTS.md).
+  The amended static force, work and linear growth comparisons passed.
+  Their 17 scalar histories repeated byte for byte with the MPI-capable
+  source in serial mode. A separate four-case study reached 32³ per
+  component. The two work estimates approach one another as both
+  species are refined. The growth errors do not decrease monotonically.
+- [ ] Follow the gas shock and collisionless sheet through first crossing,
+  then test mixed clocks, transport on deforming cells and rank migration.
+
 - [x] [Planar pilot with gas and collisionless matter](../benchmarks/cosmology/planar-gas/README.md).
   Six REANA workflows covered uniform expansion, growth and collapse
   with a shared PM field, predictive Lloyd motion, conservative insertion
@@ -569,7 +584,7 @@ The first target for joint collapse is non-radiative gas plus dark
 matter. Star formation is a later C3 question. A regularized mesh
 or a gas-only collapse cannot test the shared gravitational potential.
 
-The first 3D coupled target is **64³ dark-matter particles and 64³
+The first adaptive 3D coupled target is **64³ dark-matter particles and 64³
 initial moving gas cells**. Follow the flow with regularized Voronoi
 generators. Test conservative split and merge separately from compression
 by mesh motion. Open refinement headroom beyond the current 64³ geometry
@@ -581,8 +596,9 @@ short-range force with a Barnes–Hut octree, including a quadrupole
 comparison. Check reciprocal impulses, potential derivatives and mixed
 clocks against exact short-range sums before coupling gas and dark matter.
 
-Proposed intermediate comparisons, with tolerances to be registered
-before running them, are as follows.
+The intermediate comparisons below have separate gates. The [first
+protocol](../benchmarks/cosmology/coupled-box/README.md) covers the fixed,
+zero-field subset of steps 1 and 2. Register each extension before running.
 
 1. In a non-expanding periodic box, deposit gas and particles on the
    same gravity mesh. Verify a homogeneous solution and reciprocal

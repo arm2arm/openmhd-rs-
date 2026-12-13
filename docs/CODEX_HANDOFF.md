@@ -2,6 +2,17 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Joint 3D controls and disc review, 13 December 2026 UTC
+
+Use the [coupled results and replay](../benchmarks/cosmology/coupled-box/RESULTS.md)
+for the small synchronized gas and particle tests. Source `017de8dcdf`
+and the serial driver shared by the MPI build `7cb8b2f6f0` agree on all
+17 amended CSV histories. Preserve the earlier CFL stop. The 32³ runs
+used fixed sites and a common clock. Keep C1 and C2 open. The next
+independent tasks are [nonlinear time refinement](C1_PERIODIC_DARK_MATTER.md#what-to-investigate-first),
+a non-radiative first-crossing comparison and mixed-clock state migration.
+The [disc method review](galaxy/M6_DISC_METHODS.md) leaves M6 unscheduled.
+
 ## C03 recovery, 12 December 2026 UTC
 
 Use the [recovery record](../benchmarks/m2/c03/RECOVERY.md) for the new experiments.
@@ -22,7 +33,7 @@ on REANA, including the six earlier misses. All 13 rigid-vortex checkpoints
 matched Newton. The optimized build and thresholds are pinned
 in [selection five](../benchmarks/m2/c03/recovery/selection-drift.json).
 Follow the
-[current six-case table and implementation sequence](ROADMAP.md#current-progress-12-december-2026). The earlier mass-frame
+[current six-case table and implementation sequence](ROADMAP.md#current-progress-13-december-2026). The earlier mass-frame
 tube pair failed already at 16³ and has a [stop record](../tests/reference/m2_c03_recovery/bfb699b518/tube-stop.json).
 These experiments leave the December 9 decision and solver defaults unchanged.
 

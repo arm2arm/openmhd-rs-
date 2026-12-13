@@ -100,6 +100,30 @@ timestep comparison passed one of twelve. Issue #66 remains open.
 [32³ verification](https://github.com/arm2arm/openmhd-rs-/blob/3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af/tests/reference/c1_periodic_dark_matter/3ebd072099/matched-box32/verification.json) ·
 [64³ verification](https://github.com/arm2arm/openmhd-rs-/blob/3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af/tests/reference/c1_periodic_dark_matter/6542b4e3b/matched-box64-slurm/verification.json)
 
+### What to investigate first
+
+The 13 December replay of the archived 64³ campaign isolates the largest
+sensitivity in the time integration. At $a=1$ the 12–16 mode band gives
+the following signed differences, computed as $100(P_1/P_2-1)$.
+[Resolved protocol](https://github.com/arm2arm/openmhd-rs-/blob/3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af/tests/reference/c1_periodic_dark_matter/6542b4e3b/matched-box64-slurm/resolved-protocol.json)
+· [Epoch measurements](https://github.com/arm2arm/openmhd-rs-/blob/3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af/tests/reference/c1_periodic_dark_matter/6542b4e3b/matched-box64-slurm/epoch-3.json)
+
+| First run | Reference | Final high band | Passing bands across epochs |
+| --- | --- | ---: | ---: |
+| PM 256³, max Δ ln a = 0.01 | PM 512³, 0.01 | −0.46% | 12/12 |
+| PM 512³, 0.01 | PM 512³, 0.005 | −15.70% | 1/12 |
+| PM 512³, 0.005 | GADGET-4 force reference | −14.22% | 6/12 |
+
+Keep initial phases, assignment, PM grid and softening fixed. Compare
+short nonlinear restart windows with another halving of the common
+interval, then test short-range subcycling with identical PM endpoints.
+Measure phase coherence, velocities, power and halo membership. These
+ratios demonstrate sensitivity. They cannot assign all of the matched
+error to the clock or establish that a smaller step alone will pass.
+The [new two-component tests](../benchmarks/cosmology/coupled-box/RESULTS.md)
+use small perturbations and different softening. They leave this verdict
+unchanged.
+
 To remeasure a prepared epoch from its particle snapshots, use
 `python3 benchmarks/cosmology/review_matched_box.py INPUT_DIRECTORY OUTPUT.json`
 with NumPy, SciPy and h5py. The input directory contains the resolved

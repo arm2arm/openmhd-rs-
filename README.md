@@ -17,7 +17,7 @@ passed all six previously failed checks in a single 28-case REANA
 campaign on regular fixed and rigid-rest grids. This remains an
 opt-in method. Deforming 3D validation is open.
 [Development status and implementation order](docs/DEVELOPMENT_STATUS.md) ·
-[Current roadmap and case evidence](docs/ROADMAP.md#current-progress-12-december-2026) ·
+[Current roadmap and case evidence](docs/ROADMAP.md#current-progress-13-december-2026) ·
 [Paper-to-code review and next steps](docs/SOLVER_REVIEW.md) ·
 [C03 results](benchmarks/m2/c03/RESULTS.md) ·
 [REANA recovery experiments](benchmarks/m2/c03/RECOVERY.md). This is an independent solver,
@@ -34,6 +34,15 @@ one cell highlighted. This independent kinematic illustration has no fluid
 or magnetic evolution. [Static figure, renderer and provenance](docs/MESH_MOTION_3D_PREVIEW.md).*
 
 ## Results at a glance
+
+**Gas and dark matter in 3D.** Two serial builds reproduced the
+same 17 time histories in a periodic, zero-field test. A separate
+resolution study reached 32³ fixed gas cells and 32³ particles on a
+64³ force grid. The [method and results](benchmarks/cosmology/coupled-box/RESULTS.md)
+cover gravitational work, linear growth and synchronized MPI restarts.
+The adaptive 64³ + 64³ cosmological calculation remains open.
+
+[![Linear growth errors and measured work mismatch](docs/images/c2_coupled_20261213/controls.png)](benchmarks/cosmology/coupled-box/RESULTS.md)
 
 **Adaptive gas and dark matter.** Starting with 64² moving gas cells
 and 64² dark-matter particles, a 50 Mpc/h planar model reached 4,918
