@@ -2044,3 +2044,9 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > Current implementation status shows Moving Voronoi mesh
 > 🟡 and Individual timesteps
 > 🟡 implement them till green
+
+**09:18:21 · Codex (user, in this session, approximate UTC)**
+
+> implement this: Adaptive 3D cell splitting and merging
+> 🟡
+> Still open
