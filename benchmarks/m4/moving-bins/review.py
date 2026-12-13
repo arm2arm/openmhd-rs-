@@ -7,8 +7,32 @@ import sys
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / "m2/c03/recovery"))
-from reduce import digest, outputs, read, require
+
+
+def outputs(folder):
+    # Only export needs the staging, manifest and download receipt reader.
+    import_path = str(HERE.parents[1] / "m2/c03/recovery")
+    if import_path not in sys.path:
+        sys.path.insert(0, import_path)
+    from reduce import outputs as verified_outputs
+    return verified_outputs(folder)
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024**2), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def sha(raw):
