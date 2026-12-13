@@ -56,7 +56,7 @@ def linear(sound):
 
 
 def reduction(root, name, pins, threads=4):
-    case, n, pm, steps, theta = CASES[name]
+    case, n, pm, steps, theta = CASES[name][:5]
     folder = root / ('c2-' + name)
     out, uid = outputs(folder)
     r = read(out/'run.json')
