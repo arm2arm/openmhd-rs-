@@ -1,0 +1,941 @@
+diff --git a/crates/mhd-parallel/src/lib.rs b/crates/mhd-parallel/src/lib.rs
+index 52a55b5..42b384c 100644
+--- a/crates/mhd-parallel/src/lib.rs
++++ b/crates/mhd-parallel/src/lib.rs
+@@ -101,6 +101,36 @@ pub fn visit_ordered<T: Send, E>(
+     Ok(())
+ }
+ 
++/// Run `background` on another team member while this thread runs
++/// `foreground`; outside a team both run here, `background` first. The two
++/// must be independent, so the results do not depend on the team size.
++pub fn overlap<A: Send, B>(
++    background: impl FnOnce() -> A + Send,
++    foreground: impl FnOnce() -> B,
++) -> (A, B) {
++    if team_size() > 1 {
++        let mut done = None;
++        let b = rayon::in_place_scope(|scope| {
++            scope.spawn(|_| done = Some(background()));
++            foreground()
++        });
++        (done.expect("scoped work completes"), b)
++    } else {
++        let a = background();
++        (a, foreground())
++    }
++}
++
++/// Release `value` on a team member so large maps are freed off the calling
++/// thread; outside a team it is dropped here.
++pub fn discard<T: Send + 'static>(value: T) {
++    if team_size() > 1 {
++        rayon::spawn(move || drop(value));
++    } else {
++        drop(value);
++    }
++}
++
+ /// Execution entry point for resource-declared jobs. The legacy CLI keeps its
+ /// existing 1–24 validation. This entry point accepts an explicit nonzero team.
+ pub fn with_team<T: Send>(
+diff --git a/crates/mhd-vector-pot/src/moving3.rs b/crates/mhd-vector-pot/src/moving3.rs
+index 731a799..060ae23 100644
+--- a/crates/mhd-vector-pot/src/moving3.rs
++++ b/crates/mhd-vector-pot/src/moving3.rs
+@@ -39,6 +39,69 @@ fn sub<const N: usize>(a: [f64; N], b: [f64; N]) -> [f64; N] {
+     axpy(a, -1., b)
+ }
+ 
++/// Face rates of one stage: geometry, rows in its face order and the keyed map.
++type FaceRates<'a, const N: usize> = (
++    GeometryEpoch3,
++    &'a [[f64; N]],
++    &'a BTreeMap<FaceKey3, [f64; N]>,
++);
++/// Cell averages of one stage: geometry, rows in its cell order and the keyed map.
++type CellRows<'a, const N: usize> = (
++    GeometryEpoch3,
++    &'a [[f64; N]],
++    &'a BTreeMap<CellId, [f64; N]>,
++);
++
++/// Time-integrated face rates on the sweep's union of faces. Rates evaluated on
++/// the sweep's own endpoint geometries are read by face index, others by key.
++fn integrated_on_sweep<const N: usize>(
++    sweep: &SharedSweeps3,
++    old: FaceRates<'_, N>,
++    new: Option<FaceRates<'_, N>>,
++    dt: f64,
++) -> Vec<[f64; N]> {
++    if old.0 != sweep.start_epoch || new.is_some_and(|stage| stage.0 != sweep.end_epoch) {
++        return ledger::integrated_rows(sweep.faces().keys(), old.2, new.map(|stage| stage.2), dt);
++    }
++    let sources = sweep.endpoint_faces();
++    parallel::map(sources.len(), |j| {
++        let [start, end] = sources[j];
++        let initial = start.map_or([0.; N], |i| old.1[i]);
++        let rate = match new {
++            None => initial,
++            Some((_, rows, _)) => add(initial, end.map_or([0.; N], |i| rows[i])).map(|x| 0.5 * x),
++        };
++        rate.map(|x| dt * x)
++    })
++}
++
++/// Cell averages in the sweep's owner order. Both endpoint geometries keep
++/// that order, so rows evaluated on either are used directly.
++fn averages_on_sweep<'a, const N: usize>(
++    sweep: &SharedSweeps3,
++    stage: CellRows<'a, N>,
++) -> std::result::Result<std::borrow::Cow<'a, [[f64; N]]>, sweeps::SweepError3> {
++    if (stage.0 == sweep.start_epoch || stage.0 == sweep.end_epoch)
++        && stage.1.len() == sweep.owners().len()
++    {
++        Ok(std::borrow::Cow::Borrowed(stage.1))
++    } else {
++        sweep_rows(stage.2, sweep).map(std::borrow::Cow::Owned)
++    }
++}
++
++/// Values of a per-owner map in the sweep's owner order, if it has exactly those keys.
++fn sweep_rows<const N: usize>(
++    map: &BTreeMap<CellId, [f64; N]>,
++    sweep: &SharedSweeps3,
++) -> std::result::Result<Vec<[f64; N]>, sweeps::SweepError3> {
++    if map.len() == sweep.owners().len() && map.keys().eq(sweep.owners()) {
++        Ok(map.values().copied().collect())
++    } else {
++        Err(sweeps::SweepError3::ExchangeCatalog)
++    }
++}
++
+ #[derive(Clone, Copy, Debug)]
+ pub struct Model3 {
+     pub eos: IdealGas,
+@@ -467,6 +530,9 @@ struct Rates {
+     defect: Vec<Vec3>,
+     face_flux: BTreeMap<FaceKey3, [f64; 8]>,
+     averages: BTreeMap<CellId, [f64; 8]>,
++    epoch: GeometryEpoch3,
++    face_rows: Vec<[f64; 8]>,
++    average_rows: Vec<[f64; 8]>,
+     timestep_limit: f64,
+     face_reconstruction_fallbacks: usize,
+     vortex_face_audit: Option<VortexFaceAudit3>,
+@@ -571,6 +637,17 @@ pub struct PeriodicMhd3 {
+     time: f64,
+     origin: AuxiliaryOrigin3,
+     gauge_offset: Vec3,
++    stationary_sweeps: Option<StationarySweeps>,
++}
++
++/// The Euler and Heun swept-volume catalogs depend only on the epoch's geometry,
++/// its motion rates and dt. A stationary step keeps its epoch, so a following
++/// step with the same epoch and the same dt bits reuses them unchanged.
++struct StationarySweeps {
++    epoch: Arc<Epoch>,
++    dt: u64,
++    euler: Arc<SharedSweeps3>,
++    heun: Arc<SharedSweeps3>,
+ }
+ 
+ const SPLIT_TRANSLATED_METRIC: CoupledMethods3 = CoupledMethods3 {
+@@ -967,6 +1044,7 @@ impl PeriodicMhd3 {
+             time,
+             origin,
+             gauge_offset,
++            stationary_sweeps: None,
+         })
+     }
+     pub fn geometry(&self) -> &ValidatedGeometry3 {
+@@ -1498,18 +1576,23 @@ impl PeriodicMhd3 {
+         let old = &self.staged;
+         let g = self.geometry();
+         let end_g = end.support.geometry();
+-        let integrated = ledger::integrated_fluxes(
+-            sweep.faces().keys(),
+-            &old.face_flux,
+-            new.map(|r| &r.face_flux),
++        let integrated = integrated_on_sweep(
++            sweep,
++            (old.epoch, &old.face_rows, &old.face_flux),
++            new.map(|r| (r.epoch, r.face_rows.as_slice(), &r.face_flux)),
+             dt,
+         );
+-        let exchange = sweep.exchanges(&integrated, &old.averages, new.map(|r| &r.averages))?;
+-        let mut trial = Vec::with_capacity(self.state.len());
+-        let mut raw_a = Vec::new();
+-        let mut target_field = Vec::new();
+-        for (i, (s, c)) in self.state.iter().zip(end_g.cells()).enumerate() {
+-            let delta = exchange.cell_increments[&c.generator.id];
++        let averages = averages_on_sweep(sweep, (old.epoch, &old.average_rows, &old.averages))?;
++        let predicted = new
++            .map(|r| averages_on_sweep(sweep, (r.epoch, &r.average_rows, &r.averages)))
++            .transpose()?;
++        // Cells and sweep owners share one order (checked when the sweep was built).
++        let (face_exchanges, increments) =
++            sweep.exchange_rows(&integrated, &averages, predicted.as_deref())?;
++        let rows = parallel::map(self.state.len(), |i| {
++            let s = &self.state[i];
++            let c = &end_g.cells()[i];
++            let delta = &increments[i];
+             let (r, chi) = if let Some(next) = new {
+                 (
+                     add(old.raw[i], next.raw[i]).map(|x| 0.5 * x),
+@@ -1519,17 +1602,30 @@ impl PeriodicMhd3 {
+                 (old.raw[i], old.chi[i])
+             };
+             let raw = axpy(s.potential, dt, r);
+-            raw_a.push(raw);
+-            trial.push(CellState3 {
++            let cell = CellState3 {
+                 conserved: std::array::from_fn(|k| s.conserved[k] + delta[k]),
+                 potential: raw,
+                 phi: s.phi + dt * chi,
+-            });
+-            target_field.push(std::array::from_fn(|k| {
++            };
++            let target: Vec3 = std::array::from_fn(|k| {
+                 (g.cells()[i].volume * self.field()[i][k] + delta[k + 5]) / c.volume
+-            }));
++            });
++            (cell, raw, target)
++        });
++        let mut trial = Vec::with_capacity(rows.len());
++        let mut raw_a = Vec::with_capacity(rows.len());
++        let mut target_field = Vec::with_capacity(rows.len());
++        for (cell, raw, target) in rows {
++            trial.push(cell);
++            raw_a.push(raw);
++            target_field.push(target);
+         }
+-        let braw = end.magnetic.field(&end.support, &raw_a)?;
++        // The stage report's face map is built while the raw field is evaluated.
++        let (exchanges, braw) = parallel::overlap(
++            || -> BTreeMap<_, _> { sweep.faces().keys().copied().zip(face_exchanges).collect() },
++            || end.magnetic.field(&end.support, &raw_a),
++        );
++        let braw = braw?;
+         let endpoint_increment;
+         let (correction, solve) = match increment {
+             Some(pair) => pair,
+@@ -1604,7 +1700,7 @@ impl PeriodicMhd3 {
+                 .fold(f64::INFINITY, f64::min),
+             magnetic_transfers: transfers,
+             target_field,
+-            exchanges: exchange.faces,
++            exchanges,
+         };
+         Ok((trial, closed, report))
+     }
+@@ -1617,13 +1713,20 @@ impl PeriodicMhd3 {
+         mut observe: impl FnMut(StepPhase),
+         capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
+     ) -> Result<(StepReport3, T)> {
++        let stationary = rebuilt.is_none();
++        let reused = self.stationary_sweeps.take().filter(|cached| {
++            stationary && Arc::ptr_eq(&cached.epoch, &self.epoch) && cached.dt == dt.to_bits()
++        });
+         let end = rebuilt.as_deref().unwrap_or(&self.epoch);
+         let g = self.geometry();
+         let domain = g.domain();
+         let old = &self.staged;
+         let old_motion = self.epoch.magnetic.rates.cells_and_faces();
+         let end_g = end.support.geometry();
+-        let predictor_sweep = SharedSweeps3::euler(g, old_motion, end_g, dt)?;
++        let predictor_sweep = match &reused {
++            Some(cached) => Arc::clone(&cached.euler),
++            None => Arc::new(SharedSweeps3::euler(g, old_motion, end_g, dt)?),
++        };
+         observe(StepPhase::HeunPhaseStart);
+         let predictor_increment = if FINITE_ENDPOINT {
+             None
+@@ -1667,13 +1770,16 @@ impl PeriodicMhd3 {
+         if dt > predicted.timestep_limit {
+             return Err("predictor CFL exceeded".into());
+         }
+-        let heun_sweep = SharedSweeps3::heun(
+-            g,
+-            old_motion,
+-            end_g,
+-            arrival.magnetic.rates.cells_and_faces(),
+-            dt,
+-        )?;
++        let heun_sweep = match &reused {
++            Some(cached) => Arc::clone(&cached.heun),
++            None => Arc::new(SharedSweeps3::heun(
++                g,
++                old_motion,
++                end_g,
++                arrival.magnetic.rates.cells_and_faces(),
++                dt,
++            )?),
++        };
+         observe(StepPhase::HeunPhaseStart);
+         let corrector_increment = if let Some((zp, _)) = predictor_increment {
+             let (mut zh, solve) = end.screen.correction(&predicted.defect, 0.5 * dt)?;
+@@ -1728,11 +1834,21 @@ impl PeriodicMhd3 {
+             dt,
+             end_time,
+         })?;
+-        self.staged = staged;
++        // The replaced rates hold large keyed maps; free them off this thread.
++        parallel::discard(std::mem::replace(&mut self.staged, staged));
++        parallel::discard(predicted);
+         self.time = end_time;
+         if let Some(end) = rebuilt {
+             self.epoch = end;
+         }
++        if stationary {
++            self.stationary_sweeps = Some(StationarySweeps {
++                epoch: Arc::clone(&self.epoch),
++                dt: dt.to_bits(),
++                euler: predictor_sweep,
++                heun: heun_sweep,
++            });
++        }
+         self.state = state;
+         self.closure = closure;
+         self.origin = origin;
+diff --git a/crates/mhd-vector-pot/src/moving3/ledger.rs b/crates/mhd-vector-pot/src/moving3/ledger.rs
+index 63c8da1..3a00120 100644
+--- a/crates/mhd-vector-pot/src/moving3/ledger.rs
++++ b/crates/mhd-vector-pot/src/moving3/ledger.rs
+@@ -13,19 +13,58 @@ pub fn integrated_fluxes<'a>(
+     predicted: Option<&BTreeMap<FaceKey3, [f64; 8]>>,
+     dt: f64,
+ ) -> BTreeMap<FaceKey3, [f64; 8]> {
+-    keys.map(|&key| {
+-        let initial = old.get(&key).copied().unwrap_or([0.; 8]);
+-        let rate = match predicted {
++    let keys: Vec<_> = keys.collect();
++    let rows = integrated_rows(keys.iter().copied(), old, predicted, dt);
++    keys.into_iter().copied().zip(rows).collect()
++}
++
++/// [`integrated_fluxes`] as rows in the order of `keys`.
++pub fn integrated_rows<'a, const N: usize>(
++    keys: impl Iterator<Item = &'a FaceKey3>,
++    old: &BTreeMap<FaceKey3, [f64; N]>,
++    predicted: Option<&BTreeMap<FaceKey3, [f64; N]>>,
++    dt: f64,
++) -> Vec<[f64; N]> {
++    let mut old = Aligned::new(old);
++    let mut predicted = predicted.map(Aligned::new);
++    keys.map(|key| {
++        let initial = old.get(key).unwrap_or([0.; N]);
++        let rate = match predicted.as_mut() {
+             None => initial,
+-            Some(stage) => {
+-                super::add(initial, stage.get(&key).copied().unwrap_or([0.; 8])).map(|x| 0.5 * x)
+-            }
++            Some(stage) => super::add(initial, stage.get(key).unwrap_or([0.; N])).map(|x| 0.5 * x),
+         };
+-        (key, rate.map(|x| dt * x))
++        rate.map(|x| dt * x)
+     })
+     .collect()
+ }
+ 
++/// Map lookups for a sequence of keys. Ascending keys advance one merged
++/// pass over the map; any other key falls back to an ordinary lookup.
++pub(super) struct Aligned<'a, K, V> {
++    map: &'a BTreeMap<K, V>,
++    entries: std::iter::Peekable<std::collections::btree_map::Iter<'a, K, V>>,
++    last: Option<&'a K>,
++}
++
++impl<'a, K: Ord, V: Copy> Aligned<'a, K, V> {
++    pub(super) fn new(map: &'a BTreeMap<K, V>) -> Self {
++        Self {
++            map,
++            entries: map.iter().peekable(),
++            last: None,
++        }
++    }
++
++    pub(super) fn get(&mut self, key: &'a K) -> Option<V> {
++        if self.last.is_some_and(|last| key <= last) {
++            return self.map.get(key).copied();
++        }
++        self.last = Some(key);
++        while self.entries.next_if(|&(k, _)| k < key).is_some() {}
++        self.entries.next_if(|&(k, _)| k == key).map(|(_, v)| *v)
++    }
++}
++
+ /// Rates include face area, and are oriented outward from the canonical left owner.
+ /// Components are mass, three momenta, energy and three completed induction fluxes.
+ #[derive(Clone, Copy, Debug, Default)]
+diff --git a/crates/mhd-vector-pot/src/moving3/stage.rs b/crates/mhd-vector-pot/src/moving3/stage.rs
+index 67fe8f2..0e65489 100644
+--- a/crates/mhd-vector-pot/src/moving3/stage.rs
++++ b/crates/mhd-vector-pot/src/moving3/stage.rs
+@@ -1033,7 +1033,7 @@ impl StageGeometry<'_> {
+             let measured = audit.then(|| (weight, flux.method, sub(pack(right), pack(left))));
+             Ok((entry, target, sample, fallback, measured))
+         };
+-        let mut face_flux = BTreeMap::new();
++        let mut face_rows = Vec::with_capacity(mesh.faces().len());
+         let mut solutions = Vec::with_capacity(mesh.faces().len());
+         let mut db = vec![[0.; 3]; n];
+         let mut face_reconstruction_fallbacks = 0;
+@@ -1074,117 +1074,139 @@ impl StageGeometry<'_> {
+                     db[l] = sub(db[l], target);
+                     db[r] = add(db[r], target);
+                 }
+-                face_flux.insert(g.faces()[j].key, entry);
++                face_rows.push(entry);
+                 solutions.push(sample);
+                 face_reconstruction_fallbacks += fallback;
+                 Ok(())
+             },
+         )?;
+-        let geom_rate = self.magnetic.rate(&self.epoch.support, &a)?;
+-        let cell_rate = |i: usize| -> Result<_> {
+-            let c = &mesh.cells()[i];
+-            let kinematics = motion.cell(g.cell_ref(i)?)?;
+-            let u = closed.auxiliary.sample(c.centroid)?;
+-            let relative = sub(kinematics.centroid_velocity, u.value);
+-            let fit = &self.epoch.fits[i];
+-            let transport = match &donor {
+-                Donor::Linear(limited)
+-                    if induction_transport == InductionTransport3::DirectionalUpwind =>
+-                {
+-                    fit.directional_potential_transport(mesh, i, relative, &a, limited)?
+-                }
+-                Donor::Linear(limited) => {
+-                    fit.potential_transport(mesh, i, relative, &a, limited)?
+-                }
+-                Donor::CompactPoint(jets) => fit.quadratic_potential_transport(
+-                    mesh,
+-                    i,
+-                    relative,
+-                    &a,
+-                    jets,
+-                    FacePotential::LOW_DISSIPATION_POINT,
+-                )?,
+-            };
+-            let mut emf = [0.; 3];
+-            let mut area = 0.;
+-            for &(j, _) in &fit.samples {
+-                let f = &mesh.faces()[j];
+-                let sol = &solutions[j];
+-                emf = axpy(
+-                    emf,
+-                    f.area,
+-                    sub(sol.electromotive, cross(u.value, sol.magnetic)),
+-                );
+-                area += f.area;
+-            }
+-            let mean_source = cross(sub(u.value, model.reference_velocity), model.mean_field);
+-            let rate = RawPotentialRate3 {
+-                guide_cleaning: add(phi_grad[i], mean_source),
+-                electromotive: emf.map(|x| x / area),
+-                distortion: std::array::from_fn(|k| {
+-                    (0..3).map(|j| u.jacobian[j][k] * a[i][j]).sum()
+-                }),
+-                relative_velocity: relative,
+-                transport,
+-            };
+-            let cs2 = model.eos.gamma() * q[i][4] / q[i][0];
+-            let radius = (3. * c.volume / (4. * std::f64::consts::PI)).cbrt();
+-            let cleaning = crate::gauge::Cleaning::default().bounds(cs2.sqrt(), radius)?;
+-            let wave_sum: f64 = fit
+-                .samples
+-                .iter()
+-                .map(|&(j, _)| mesh.faces()[j].area * solutions[j].max_speed)
+-                .sum();
+-            let mut bound = cleaning
+-                .hyperbolic
+-                .min(cleaning.diffusive)
+-                .min(c.volume / wave_sum);
+-            bound = bound.min(fit.transport_time(relative));
+-            for k in 0..3 {
+-                bound = bound.min(1. / u.jacobian.iter().map(|row| row[k].abs()).sum::<f64>());
+-            }
+-            for &(j, forward) in &fit.samples {
+-                let (peer, _, _) = side(mesh, i, j, forward);
+-                let dw = sub(velocity[&c.id], velocity[&mesh.cells()[peer].id]);
+-                bound = bound.min(radius / dot(dw, dw).sqrt());
+-            }
+-            let div_a: f64 = (0..3).map(|k| a_grad[i][k][k]).sum();
+-            let cleaning_rate =
+-                crate::gauge::Cleaning::default().rate(state[i].phi, div_a, cs2.sqrt(), radius)?;
+-            let physical = std::array::from_fn(|k| {
+-                (db[i][k] - kinematics.volume_rate * closed.b[i][k]) / c.volume
+-            });
+-            Ok((rate, cleaning_rate, physical, 0.3 * bound))
+-        };
+-        let mut raw = Vec::with_capacity(n);
+-        let mut chi = Vec::with_capacity(n);
+-        let mut target = Vec::with_capacity(n);
+-        let mut timestep_limit = f64::INFINITY;
+-        parallel::visit_ordered(
+-            n,
+-            STAGE_BATCH,
+-            STAGE_GRAIN,
+-            cell_rate,
+-            |_, result| -> Result<()> {
+-                let (rate, cleaning_rate, physical, bound) = result?;
+-                timestep_limit = timestep_limit.min(bound);
+-                chi.push(cleaning_rate);
+-                raw.push(rate.combine(rate.transport));
+-                target.push(physical);
+-                observe(rate, physical);
+-                Ok(())
++        // Build keyed views independently while preserving the ordered cell-rate scatter.
++        let ((face_flux, averages_map), cells) = parallel::overlap(
++            || {
++                let face_flux = g
++                    .faces()
++                    .iter()
++                    .map(|f| f.key)
++                    .zip(face_rows.iter().copied())
++                    .collect();
++                let averages_map = mesh
++                    .cells()
++                    .iter()
++                    .map(|c| c.id)
++                    .zip(averages.iter().copied())
++                    .collect();
++                (face_flux, averages_map)
+             },
+-        )?;
+-        let raw_curl = self.magnetic.field(&self.epoch.support, &raw)?;
+-        let defect = (0..n)
+-            .map(|i| sub(sub(target[i], geom_rate[i]), raw_curl[i]))
+-            .collect();
+-        let averages = mesh
+-            .cells()
+-            .iter()
+-            .zip(averages)
+-            .map(|(cell, average)| (cell.id, average))
+-            .collect();
++            || -> Result<_> {
++                let geom_rate = self.magnetic.rate(&self.epoch.support, &a)?;
++                let cell_rate = |i: usize| -> Result<_> {
++                    let c = &mesh.cells()[i];
++                    let kinematics = motion.cell(g.cell_ref(i)?)?;
++                    let u = closed.auxiliary.sample(c.centroid)?;
++                    let relative = sub(kinematics.centroid_velocity, u.value);
++                    let fit = &self.epoch.fits[i];
++                    let transport = match &donor {
++                        Donor::Linear(limited)
++                            if induction_transport == InductionTransport3::DirectionalUpwind =>
++                        {
++                            fit.directional_potential_transport(mesh, i, relative, &a, limited)?
++                        }
++                        Donor::Linear(limited) => {
++                            fit.potential_transport(mesh, i, relative, &a, limited)?
++                        }
++                        Donor::CompactPoint(jets) => fit.quadratic_potential_transport(
++                            mesh,
++                            i,
++                            relative,
++                            &a,
++                            jets,
++                            FacePotential::LOW_DISSIPATION_POINT,
++                        )?,
++                    };
++                    let mut emf = [0.; 3];
++                    let mut area = 0.;
++                    for &(j, _) in &fit.samples {
++                        let f = &mesh.faces()[j];
++                        let sol = &solutions[j];
++                        emf = axpy(
++                            emf,
++                            f.area,
++                            sub(sol.electromotive, cross(u.value, sol.magnetic)),
++                        );
++                        area += f.area;
++                    }
++                    let mean_source =
++                        cross(sub(u.value, model.reference_velocity), model.mean_field);
++                    let rate = RawPotentialRate3 {
++                        guide_cleaning: add(phi_grad[i], mean_source),
++                        electromotive: emf.map(|x| x / area),
++                        distortion: std::array::from_fn(|k| {
++                            (0..3).map(|j| u.jacobian[j][k] * a[i][j]).sum()
++                        }),
++                        relative_velocity: relative,
++                        transport,
++                    };
++                    let cs2 = model.eos.gamma() * q[i][4] / q[i][0];
++                    let radius = (3. * c.volume / (4. * std::f64::consts::PI)).cbrt();
++                    let cleaning = crate::gauge::Cleaning::default().bounds(cs2.sqrt(), radius)?;
++                    let wave_sum: f64 = fit
++                        .samples
++                        .iter()
++                        .map(|&(j, _)| mesh.faces()[j].area * solutions[j].max_speed)
++                        .sum();
++                    let mut bound = cleaning
++                        .hyperbolic
++                        .min(cleaning.diffusive)
++                        .min(c.volume / wave_sum);
++                    bound = bound.min(fit.transport_time(relative));
++                    for k in 0..3 {
++                        bound =
++                            bound.min(1. / u.jacobian.iter().map(|row| row[k].abs()).sum::<f64>());
++                    }
++                    for &(j, forward) in &fit.samples {
++                        let (peer, _, _) = side(mesh, i, j, forward);
++                        let dw = sub(velocity[&c.id], velocity[&mesh.cells()[peer].id]);
++                        bound = bound.min(radius / dot(dw, dw).sqrt());
++                    }
++                    let div_a: f64 = (0..3).map(|k| a_grad[i][k][k]).sum();
++                    let cleaning_rate = crate::gauge::Cleaning::default().rate(
++                        state[i].phi,
++                        div_a,
++                        cs2.sqrt(),
++                        radius,
++                    )?;
++                    let physical = std::array::from_fn(|k| {
++                        (db[i][k] - kinematics.volume_rate * closed.b[i][k]) / c.volume
++                    });
++                    Ok((rate, cleaning_rate, physical, 0.3 * bound))
++                };
++                let mut raw = Vec::with_capacity(n);
++                let mut chi = Vec::with_capacity(n);
++                let mut target = Vec::with_capacity(n);
++                let mut timestep_limit = f64::INFINITY;
++                parallel::visit_ordered(
++                    n,
++                    STAGE_BATCH,
++                    STAGE_GRAIN,
++                    cell_rate,
++                    |_, result| -> Result<()> {
++                        let (rate, cleaning_rate, physical, bound) = result?;
++                        timestep_limit = timestep_limit.min(bound);
++                        chi.push(cleaning_rate);
++                        raw.push(rate.combine(rate.transport));
++                        target.push(physical);
++                        observe(rate, physical);
++                        Ok(())
++                    },
++                )?;
++                let raw_curl = self.magnetic.field(&self.epoch.support, &raw)?;
++                let defect = (0..n)
++                    .map(|i| sub(sub(target[i], geom_rate[i]), raw_curl[i]))
++                    .collect();
++                Ok((raw, chi, defect, timestep_limit))
++            },
++        );
++        let (raw, chi, defect, timestep_limit) = cells?;
+         if !timestep_limit.is_finite() || timestep_limit <= 0. {
+             return Err("invalid MHD timestep limit".into());
+         }
+@@ -1194,7 +1216,10 @@ impl StageGeometry<'_> {
+             chi,
+             defect,
+             face_flux,
+-            averages,
++            averages: averages_map,
++            epoch: g.epoch(),
++            face_rows,
++            average_rows: averages,
+             face_reconstruction_fallbacks,
+             vortex_face_audit,
+         })
+diff --git a/crates/moving-mesh/src/three_d/sweeps.rs b/crates/moving-mesh/src/three_d/sweeps.rs
+index c423afe..84eb7fa 100644
+--- a/crates/moving-mesh/src/three_d/sweeps.rs
++++ b/crates/moving-mesh/src/three_d/sweeps.rs
+@@ -45,6 +45,24 @@ impl std::fmt::Display for SweepError3 {
+ }
+ impl std::error::Error for SweepError3 {}
+ 
++/// Whether every entry is finite; the order of the test does not matter.
++fn all_finite<const N: usize>(rows: &[[f64; N]]) -> bool {
++    mhd_parallel::map_indexed(rows.len().div_ceil(FINITE_CHUNK), FINITE_GRAIN, |c| {
++        let end = rows.len().min((c + 1) * FINITE_CHUNK);
++        rows[c * FINITE_CHUNK..end]
++            .iter()
++            .flatten()
++            .all(|x| x.is_finite())
++    })
++    .into_iter()
++    .all(|finite| finite)
++}
++const FINITE_CHUNK: usize = 16384;
++const FINITE_GRAIN: std::num::NonZeroUsize = std::num::NonZeroUsize::MIN;
++
++/// Minimum rows per task for the per-face and per-owner exchange passes.
++const EXCHANGE_GRAIN: std::num::NonZeroUsize = std::num::NonZeroUsize::new(1024).unwrap();
++
+ #[derive(Clone, Copy, Debug)]
+ pub struct FaceSweep3 {
+     /// Signed volume swept outward from the canonical left cell.
+@@ -70,6 +88,11 @@ pub struct SharedSweeps3 {
+     predictor: bool,
+     faces: BTreeMap<FaceKey3, FaceSweep3>,
+     owners: Vec<CellId>,
++    /// Owner rows of every face in key order, and each owner's incident faces
++    /// in the same order, so exchanges reproduce the canonical per-cell sums.
++    incidence: Incidence,
++    /// Index of each face, in key order, in the start and end geometries.
++    endpoint_faces: Vec<[Option<usize>; 2]>,
+     pub components: Vec<ComponentSweep3>,
+     pub max_raw_relative_defect: f64,
+     pub max_corrected_relative_defect: f64,
+@@ -84,6 +107,87 @@ pub struct SweepExchange3<const N: usize> {
+     pub cell_increments: BTreeMap<CellId, [f64; N]>,
+ }
+ 
++/// Owner rows of one canonical face.
++#[derive(Clone, Copy, Debug)]
++enum FaceRows {
++    /// Interior face between two distinct owners: (lo, hi).
++    Pair(usize, usize),
++    /// Interior face of an owner with its own periodic image; it exchanges nothing.
++    SelfImage,
++    Boundary(usize),
++}
++
++/// Index form of the canonical face catalog. `cell_faces[offsets[i]..offsets[i + 1]]`
++/// lists owner `i`'s incident faces in ascending key order with the sign of
++/// their contribution (`true` adds, `false` subtracts the face exchange).
++#[derive(Clone, Debug, Default)]
++struct Incidence {
++    faces: Vec<FaceRows>,
++    /// Graph correction of each face, in key order.
++    corrections: Vec<f64>,
++    offsets: Vec<usize>,
++    cell_faces: Vec<(usize, bool)>,
++}
++
++impl Incidence {
++    fn new(
++        faces: &BTreeMap<FaceKey3, FaceSweep3>,
++        index: &BTreeMap<CellId, usize>,
++    ) -> Result<Self, SweepError3> {
++        let row = |id: &CellId| -> Result<usize, SweepError3> {
++            index.get(id).copied().ok_or(SweepError3::ExchangeCatalog)
++        };
++        let rows = faces
++            .keys()
++            .map(|key| {
++                Ok(match key {
++                    FaceKey3::Interior { lo, hi, .. } if lo == hi => FaceRows::SelfImage,
++                    FaceKey3::Interior { lo, hi, .. } => FaceRows::Pair(row(lo)?, row(hi)?),
++                    FaceKey3::Boundary { cell, .. } => FaceRows::Boundary(row(cell)?),
++                })
++            })
++            .collect::<Result<Vec<_>, SweepError3>>()?;
++        let n = index.len();
++        let mut counts = vec![0_usize; n + 1];
++        for face in &rows {
++            match *face {
++                FaceRows::Pair(lo, hi) => {
++                    counts[lo + 1] += 1;
++                    counts[hi + 1] += 1;
++                }
++                FaceRows::Boundary(cell) => counts[cell + 1] += 1,
++                FaceRows::SelfImage => {}
++            }
++        }
++        for i in 0..n {
++            counts[i + 1] += counts[i];
++        }
++        let offsets = counts.clone();
++        let mut next = counts;
++        let mut cell_faces = vec![(0, false); offsets[n]];
++        let mut push = |cell: usize, entry| {
++            cell_faces[next[cell]] = entry;
++            next[cell] += 1;
++        };
++        for (j, face) in rows.iter().enumerate() {
++            match *face {
++                FaceRows::Pair(lo, hi) => {
++                    push(lo, (j, false));
++                    push(hi, (j, true));
++                }
++                FaceRows::Boundary(cell) => push(cell, (j, false)),
++                FaceRows::SelfImage => {}
++            }
++        }
++        Ok(Self {
++            faces: rows,
++            corrections: faces.values().map(|s| s.correction).collect(),
++            offsets,
++            cell_faces,
++        })
++    }
++}
++
+ #[derive(Clone, Copy)]
+ struct Edge {
+     left: usize,
+@@ -354,11 +458,13 @@ impl SharedSweeps3 {
+             return Err(SweepError3::NonFinite);
+         }
+         let mut faces = BTreeMap::<FaceKey3, FaceSweep3>::new();
++        // The last face of each key in the start and end geometries.
++        let mut sources = BTreeMap::<FaceKey3, [Option<usize>; 2]>::new();
+         let stages = [
+             (start, Some(old), if new.is_some() { 0.5 } else { 1.0 }),
+             (end, new, 0.5),
+         ];
+-        for (geometry, rates, share) in stages {
++        for (side, (geometry, rates, share)) in stages.into_iter().enumerate() {
+             let endpoint = if let Some(r) = rates {
+                 Some(face_rows(
+                     geometry.faces().len(),
+@@ -374,6 +480,7 @@ impl SharedSweeps3 {
+                 None
+             };
+             for (i, f) in geometry.faces().iter().enumerate() {
++                sources.entry(f.key).or_insert([None; 2])[side] = Some(i);
+                 let entry = faces.entry(f.key).or_insert(FaceSweep3 {
+                     raw: 0.0,
+                     correction: 0.0,
+@@ -481,12 +588,16 @@ impl SharedSweeps3 {
+             }
+             max_corrected_relative_defect = max_corrected_relative_defect.max(relative);
+         }
++        let incidence = Incidence::new(&faces, &index)?;
++        let endpoint_faces = sources.into_values().collect();
+         Ok(Self {
+             start_epoch: start.epoch(),
+             end_epoch: end.epoch(),
+             predictor: new.is_none(),
+             faces,
+             owners,
++            incidence,
++            endpoint_faces,
+             components,
+             max_raw_relative_defect,
+             max_corrected_relative_defect,
+@@ -503,63 +614,85 @@ impl SharedSweeps3 {
+         old: &BTreeMap<CellId, [f64; N]>,
+         predicted: Option<&BTreeMap<CellId, [f64; N]>>,
+     ) -> Result<SweepExchange3<N>, SweepError3> {
+-        let valid = |q: &BTreeMap<CellId, [f64; N]>| {
+-            q.keys().copied().eq(self.owners.iter().copied())
+-                && q.values().flatten().all(|x| x.is_finite())
+-        };
++        let owned =
++            |q: &BTreeMap<CellId, [f64; N]>| q.keys().copied().eq(self.owners.iter().copied());
+         if !physical.keys().eq(self.faces.keys())
++            || !owned(old)
++            || predicted.is_some_and(|q| !owned(q))
++        {
++            return Err(SweepError3::ExchangeCatalog);
++        }
++        let rows = |q: &BTreeMap<CellId, [f64; N]>| q.values().copied().collect::<Vec<_>>();
++        let physical: Vec<_> = physical.values().copied().collect();
++        let predicted = predicted.map(rows);
++        let (faces, cells) = self.exchange_rows(&physical, &rows(old), predicted.as_deref())?;
++        Ok(SweepExchange3 {
++            faces: self.faces.keys().copied().zip(faces).collect(),
++            cell_increments: self.owners.iter().copied().zip(cells).collect(),
++        })
++    }
++
++    /// Cell owners in the order of both endpoint geometries' cells.
++    pub fn owners(&self) -> &[CellId] {
++        &self.owners
++    }
++
++    /// For each face of [`Self::faces`] in key order, its index in the start
++    /// and in the end geometry's faces, or `None` where that endpoint lacks it.
++    pub fn endpoint_faces(&self) -> &[[Option<usize>; 2]] {
++        &self.endpoint_faces
++    }
++
++    /// [`Self::exchanges`] on rows: `physical` follows the key order of
++    /// [`Self::faces`], and `old` and `predicted` follow [`Self::owners`].
++    /// Returns the corrected face exchanges and the cell increments in those orders.
++    pub fn exchange_rows<const N: usize>(
++        &self,
++        physical: &[[f64; N]],
++        old: &[[f64; N]],
++        predicted: Option<&[[f64; N]]>,
++    ) -> Result<(Vec<[f64; N]>, Vec<[f64; N]>), SweepError3> {
++        let valid = |q: &[[f64; N]]| q.len() == self.owners.len() && all_finite(q);
++        if physical.len() != self.faces.len()
+             || !valid(old)
+             || predicted.is_some() == self.predictor
+             || predicted.is_some_and(|q| !valid(q))
+         {
+             return Err(SweepError3::ExchangeCatalog);
+         }
+-        let mut sums: BTreeMap<_, _> = self
+-            .owners
+-            .iter()
+-            .map(|&id| (id, [Sum::default(); N]))
+-            .collect();
+-        let mut faces = BTreeMap::new();
+-        for (&key, s) in &self.faces {
+-            let mut ex = physical[&key];
+-            match key {
+-                FaceKey3::Interior { lo, hi, .. } => {
+-                    if lo != hi {
+-                        apply_correction(
+-                            &mut ex,
+-                            s.correction,
+-                            &old[&lo],
+-                            &old[&hi],
+-                            predicted.map(|q| (&q[&lo], &q[&hi])),
+-                        );
+-                        for (k, x) in ex.iter().enumerate() {
+-                            sums.get_mut(&lo).unwrap()[k].add(-*x);
+-                            sums.get_mut(&hi).unwrap()[k].add(*x);
+-                        }
+-                    }
+-                }
+-                FaceKey3::Boundary { cell, .. } => {
+-                    for (acc, x) in sums.get_mut(&cell).unwrap().iter_mut().zip(ex) {
+-                        acc.add(-x);
+-                    }
+-                }
+-            }
+-            if !ex.iter().all(|x| x.is_finite()) {
+-                return Err(SweepError3::NonFinite);
++        // Each face exchange is independent. Each owner then adds its incident
++        // exchanges in ascending key order, the order of the serial reference sum.
++        let incidence = &self.incidence;
++        let exchange = mhd_parallel::map_indexed(physical.len(), EXCHANGE_GRAIN, |j| {
++            let mut ex = physical[j];
++            if let FaceRows::Pair(lo, hi) = incidence.faces[j] {
++                apply_correction(
++                    &mut ex,
++                    incidence.corrections[j],
++                    &old[lo],
++                    &old[hi],
++                    predicted.map(|q| (&q[lo], &q[hi])),
++                );
+             }
+-            faces.insert(key, ex);
++            ex
++        });
++        if !all_finite(&exchange) {
++            return Err(SweepError3::NonFinite);
+         }
+-        let cell_increments: BTreeMap<_, _> = sums
+-            .into_iter()
+-            .map(|(id, s)| (id, s.map(Sum::get)))
+-            .collect();
+-        if !cell_increments.values().flatten().all(|x| x.is_finite()) {
++        let increments = mhd_parallel::map_indexed(self.owners.len(), EXCHANGE_GRAIN, |i| {
++            let mut sums = [Sum::default(); N];
++            let range = incidence.offsets[i]..incidence.offsets[i + 1];
++            for &(j, adds) in &incidence.cell_faces[range] {
++                for (acc, &x) in sums.iter_mut().zip(&exchange[j]) {
++                    acc.add(if adds { x } else { -x });
++                }
++            }
++            sums.map(Sum::get)
++        });
++        if !all_finite(&increments) {
+             return Err(SweepError3::NonFinite);
+         }
+-        Ok(SweepExchange3 {
+-            faces,
+-            cell_increments,
+-        })
++        Ok((exchange, increments))
+     }
+ }
+ 

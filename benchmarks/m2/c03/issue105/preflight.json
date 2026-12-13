@@ -1,0 +1,282 @@
+{
+  "schema": "openmhd-c03-issue105-preflight-v1",
+  "base_source": "dea3a7c4c3fc00e6823184422c6573a63faa9703",
+  "experiment_patches_commit": "b2b48d41961be2203e1205a45c435b8a5d3ad1a6",
+  "newton_team_commit": "317c4f95",
+  "endpoint_harness_commit": "df41a8da",
+  "experiment_freeze_sha256": "1fc3c85886a4e442374ac058f87b6fbf2f69649a99e93eec9a2fdd5d9251b1e5",
+  "binary_sha256": "640a690b10dcb2ff26b2ae93d1a1f1558d6e2d6e794be3d2e9b6cdc620563b66",
+  "partition": "pilot",
+  "user": "arm2arm",
+  "endpoints": [
+    {
+      "job": 1655,
+      "node": "node-A",
+      "variant": "weight-one",
+      "cpus": 32,
+      "memory_gib": 20,
+      "wall_limit": "23:50:00"
+    },
+    {
+      "job": 1656,
+      "node": "node-B",
+      "variant": "gas-van-leer",
+      "cpus": 32,
+      "memory_gib": 20,
+      "wall_limit": "23:50:00"
+    }
+  ],
+  "preflight_jobs": {
+    "build": 1646,
+    "team_rebuild": 1650,
+    "baseline": 1651,
+    "weight_one": 1652,
+    "gas_van_leer": 1653,
+    "final_archive_replay": 1657
+  },
+  "archive_parity": {
+    "matched_initial_cells": 262144,
+    "matched_stage_rows": 8,
+    "on_off_trace_and_checkpoint_equal": true
+  },
+  "calibration": {
+    "weight-one": {
+      "32": {
+        "seconds_per_step": [
+          11.481811467,
+          10.789989039,
+          11.76483797,
+          10.744412422
+        ],
+        "steady_median_step_s": 10.789989039,
+        "peak_rss_kib": 9077976
+      },
+      "48": {
+        "seconds_per_step": [
+          11.708556233,
+          10.644897281,
+          11.844272972,
+          11.530330305
+        ],
+        "steady_median_step_s": 11.530330305,
+        "peak_rss_kib": 9090068
+      }
+    },
+    "gas-van-leer": {
+      "32": {
+        "seconds_per_step": [
+          11.53846764,
+          10.939140139,
+          11.912489235,
+          10.887825995
+        ],
+        "steady_median_step_s": 10.939140139,
+        "peak_rss_kib": 9113464
+      },
+      "48": {
+        "seconds_per_step": [
+          11.430807355,
+          11.628679824,
+          11.811288577,
+          11.09772411
+        ],
+        "steady_median_step_s": 11.628679824,
+        "peak_rss_kib": 9102180
+      }
+    }
+  },
+  "prefix_stages": {
+    "baseline": {
+      "count": 8,
+      "minimum_density": 0.22086206160377528,
+      "minimum_pressure": 0.13245803993358524,
+      "maximum_budget_error": 4.9346363509826115e-14,
+      "maximum_mean_error": 2.3738833096265192e-17,
+      "maximum_gcl_error": 0.0,
+      "maximum_projection_residual": 1.0404200054207042e-14,
+      "maximum_relative_sweep_correction": 0.0,
+      "minimum_cfl_to_dt": 2.3676684932591088,
+      "capped_steps": 4,
+      "final_shorter_step": false
+    },
+    "weight-one": {
+      "count": 8,
+      "minimum_density": 0.2208620615116975,
+      "minimum_pressure": 0.13245803993425992,
+      "maximum_budget_error": 3.704116344885167e-14,
+      "maximum_mean_error": 2.5328522368315145e-17,
+      "maximum_gcl_error": 0.0,
+      "maximum_projection_residual": 1.024229429560742e-14,
+      "maximum_relative_sweep_correction": 0.0,
+      "minimum_cfl_to_dt": 2.367668493222429,
+      "capped_steps": 4,
+      "final_shorter_step": false
+    },
+    "gas-van-leer": {
+      "count": 8,
+      "minimum_density": 0.22086233932006846,
+      "minimum_pressure": 0.13245713675200205,
+      "maximum_budget_error": 7.860260447112251e-14,
+      "maximum_mean_error": 3.4671729226675354e-17,
+      "maximum_gcl_error": 0.0,
+      "maximum_projection_residual": 1.4663079199995682e-13,
+      "maximum_relative_sweep_correction": 0.0,
+      "minimum_cfl_to_dt": 2.3676118990019965,
+      "capped_steps": 4,
+      "final_shorter_step": false
+    }
+  },
+  "first_predictor_faces": {
+    "baseline": {
+      "branches": {
+        "upwind": 36896,
+        "hlld": 0,
+        "hll_fallback": 0,
+        "hll": 0,
+        "hlld_shock": 0,
+        "hlld_pressure": 749536,
+        "rusanov": 0
+      },
+      "weight_below_half": 0,
+      "weight_below_point9": 0,
+      "reconstruction_fallbacks": 0,
+      "weight_min": 0.9998113711120794,
+      "weight_mean": 0.9998854934339131,
+      "jump_rms": {
+        "density": 0.0,
+        "vx": 6.560707814914704e-05,
+        "vy": 6.560707814914994e-05,
+        "vz": 1.2866718995181718e-05,
+        "pressure": 4.761806858500957e-05,
+        "bx": 1.8148172078807956e-05,
+        "by": 0.0001448478137707257,
+        "bz": 7.446375005394161e-17
+      }
+    },
+    "weight-one": {
+      "branches": {
+        "upwind": 36896,
+        "hlld": 749536,
+        "hll_fallback": 0,
+        "hll": 0,
+        "hlld_shock": 0,
+        "hlld_pressure": 0,
+        "rusanov": 0
+      },
+      "weight_below_half": 0,
+      "weight_below_point9": 0,
+      "reconstruction_fallbacks": 0,
+      "weight_min": 1.0,
+      "weight_mean": 1.0,
+      "jump_rms": {
+        "density": 0.0,
+        "vx": 6.560707814914704e-05,
+        "vy": 6.560707814914994e-05,
+        "vz": 1.2866718995181718e-05,
+        "pressure": 4.761806858500957e-05,
+        "bx": 1.8148172078807956e-05,
+        "by": 0.0001448478137707257,
+        "bz": 7.446375005394161e-17
+      }
+    },
+    "gas-van-leer": {
+      "branches": {
+        "upwind": 36864,
+        "hlld": 0,
+        "hll_fallback": 0,
+        "hll": 0,
+        "hlld_shock": 0,
+        "hlld_pressure": 749568,
+        "rusanov": 0
+      },
+      "weight_below_half": 0,
+      "weight_below_point9": 0,
+      "reconstruction_fallbacks": 0,
+      "weight_min": 0.9998113711120794,
+      "weight_mean": 0.9998854934339131,
+      "jump_rms": {
+        "density": 0.0,
+        "vx": 0.0005568968520684573,
+        "vy": 0.0005568968520684588,
+        "vz": 0.00010921814474966921,
+        "pressure": 1.3519755171195552e-07,
+        "bx": 1.8148172078807956e-05,
+        "by": 0.0001448478137707257,
+        "bz": 7.446375005394161e-17
+      }
+    }
+  },
+  "first_stage_native_exchange_audits": {
+    "baseline": {
+      "stages": 2,
+      "max_projection_residual": 4.167384763615579e-15,
+      "native_shared_face_count": 1536,
+      "max_absolute_exchange_error": 0.0
+    },
+    "weight-one": {
+      "stages": 2,
+      "max_projection_residual": 4.373428924202746e-15,
+      "native_shared_face_count": 1536,
+      "max_absolute_exchange_error": 0.0
+    },
+    "gas-van-leer": {
+      "stages": 2,
+      "max_projection_residual": 1.4757470202573646e-14,
+      "native_shared_face_count": 1536,
+      "max_absolute_exchange_error": 0.0
+    }
+  },
+  "induction_choice": {
+    "selection": "hold",
+    "donor_gate": false,
+    "correction_gate": false,
+    "replays": [
+      {
+        "time": 0.0,
+        "raw_rms": 0.001750914775200259,
+        "closed_rms": 0.0003043754031827508,
+        "donor_raw_rms": 0.003959581152881406,
+        "donor_closed_rms": 0.0003043754033971718,
+        "donor_closed_effect_rms": 9.581466004803434e-09,
+        "baseline_solver_residual": 1.0118148807160843e-14,
+        "donor_solver_residual": 5.372259853025649e-15
+      },
+      {
+        "time": 1.0,
+        "raw_rms": 0.3586447819163326,
+        "closed_rms": 0.13161928152024438,
+        "donor_raw_rms": 0.3620218934895998,
+        "donor_closed_rms": 0.1316173246208137,
+        "donor_closed_effect_rms": 0.000689830547161965,
+        "baseline_solver_residual": 4.728664047955042e-13,
+        "donor_solver_residual": 4.880721927697644e-13
+      }
+    ]
+  },
+  "archive_final_faces": {
+    "branches": {
+      "upwind": 2918,
+      "hlld": 0,
+      "hll_fallback": 6,
+      "hll": 0,
+      "hlld_shock": 0,
+      "hlld_pressure": 783508,
+      "rusanov": 0
+    },
+    "weight_below_half": 170594,
+    "weight_below_point9": 762786,
+    "reconstruction_fallbacks": 2,
+    "weight_min": 0.018085553337290866,
+    "weight_mean": 0.6397359027111523,
+    "jump_rms": {
+      "density": 0.0016898939562478396,
+      "vx": 0.009870189063740261,
+      "vy": 0.009337639910948053,
+      "vz": 0.005536049737639409,
+      "pressure": 0.0022700467275618185,
+      "bx": 0.005373979134462677,
+      "by": 0.005121418541217298,
+      "bz": 0.002453006196751681
+    }
+  }
+}
