@@ -15,6 +15,7 @@ PROFILES = {
     "c62a5b699c": ((), CONTROLS[1:], 6),
     "c5ed453313": ((), (), 6),
     "4b3ecb5ffe": (("offset", "shear", "fluid", "lloyd"), ("lloyd",), 6),
+    "8d042f6fc7": (("chain",), ("chain",), 6),
 }
 
 
@@ -45,7 +46,8 @@ def verify(folder):
     paths, rejected, count = PROFILES[folder.name]
     required = {p + "-uniform-rest" for p in CONTROLS[:count]}
     required.update(p + "-wave-" + frame for p in paths for frame in ("rest", "sync", "boost"))
-    require(("newton" in report) == (folder.name != "c62a5b699c"), "Newton coverage")
+    require(("newton" in report) == (folder.name not in {"c62a5b699c", "8d042f6fc7"}),
+            "Newton coverage")
 
     def workflow(row, status="finished"):
         uid = UUID(row["workflow"])

@@ -89,6 +89,17 @@ motion. The remaining intersections can split even though the full
 mesh no longer forms a Cartesian product. This rejection motivated the
 general polygon derivative below.
 
+## Adaptive restart timing
+
+The [first continuation](../../../tests/reference/m4_topology_clocks/8d042f6fc7/checks.json)
+passed the six uniform controls on REANA. Each of the three adaptive
+runs completed the contact and insertion, then stopped because the
+test expected pending gas one tick too early. The ordinary moving
+integrator samples a face at its midpoint and posts its flux when the
+fast neighbour closes. Newton job 1743 was withdrawn while pending.
+The corrected check requires both the empty first midpoint and the
+mixed transfer at the subsequent close. The integrator did not change.
+
 ## Reproducing the checks
 
 Run `python3 -B benchmarks/m4/topology-clocks/verify_archive.py` from the
