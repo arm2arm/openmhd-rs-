@@ -573,3 +573,58 @@ fn mixed_clocks_bracket_a_reviewed_synchronous_interval() -> Result<()> {
     assert_eq!(run.checkpoint_bytes(TAG)?, restart.checkpoint_bytes(TAG)?);
     Ok(())
 }
+
+// Stop as soon as both fast and slow owner boundaries have occurred. A
+// recorder rejection must discard the entire private three-level trial.
+#[test]
+fn local_event_registers_close_by_owner_and_roll_back_on_record_error() -> Result<()> {
+    use local_steps::MovingSteps3;
+    let sites = sites();
+    let base = PeriodicMhd3::new(domain(), &sites, flow(&sites), model(), init)?;
+    let dt = 1. / 256.;
+    let limits = CertifiedEventLimits3 {
+        max_owner_images: 100_000,
+        topology: FaceTopologyLimits3 {
+            fraction_bits: 52,
+            max_minors: 80_000,
+            max_root_occurrences: 16_000,
+            max_basis_checks: 20_000_000,
+        },
+        max_candidate_clouds: 1,
+    };
+    let caps = (0..27)
+        .map(|i| if i % 3 == 1 { dt / 2. } else { dt })
+        .collect();
+    let mut run = MovingSteps3::new(base, MeshMotion3::Prescribed, dt, dt, 100_000)?
+        .with_cell_step_caps(caps)?;
+    let before = run.checkpoint_bytes(b"clocks")?;
+    let mut observed = [0; 3];
+    let error = run
+        .advance_reviewed_local_event(
+            dt,
+            limits,
+            |level, step, sim| {
+                let i = usize::from(level - 8);
+                observed[i] += 1;
+                let c = step.clocks.as_ref().unwrap();
+                assert_eq!(c.births + c.deaths, 0);
+                assert!(c.mixed_faces > 0);
+                for (j, gas) in sim.primitives().iter().enumerate() {
+                    let fast = j % 3 == 1;
+                    assert_eq!(c.committed[j], fast || observed[i] % 2 == 0);
+                    assert_eq!(c.pending[j] == [0.; 5], c.committed[j]);
+                    assert!((gas.density - 1.).abs() < 1e-10 && (gas.pressure - 1.).abs() < 1e-10);
+                }
+                if observed[2] == 2 {
+                    return Err("stop after slow close".into());
+                }
+                Ok(())
+            },
+            |_, _| panic!("rejected before review"),
+        )
+        .unwrap_err();
+    assert_eq!(error.to_string(), "stop after slow close");
+    assert_eq!(observed, [1, 1, 2]);
+    assert_eq!(before, run.checkpoint_bytes(b"clocks")?);
+    Ok(())
+}

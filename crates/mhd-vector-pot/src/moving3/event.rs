@@ -1,6 +1,9 @@
 //! Coupled physical trials on a single immutable, prescribed periodic trajectory.
+mod clocks;
 mod refinement;
 use super::{Epoch, PeriodicMhd3, PredictorState3, Result, StepReport3, ledger::HeunFaceLedger3};
+pub use clocks::EventClockStep3;
+pub(super) use clocks::EventRegisters;
 use moving_mesh::three_d::{
     Domain3, FaceKey3, Generator3, GeometryEpoch3, GeometryError3, HalfSpaceOracle3,
     IndexedPeriodicFaces3, ValidatedGeometry3, Vec3,
@@ -26,6 +29,7 @@ pub struct FrozenEventBranch3<'a> {
     clock: DyadicClock3,
     knots: Vec<u32>,
     cursor: usize,
+    registers: Option<EventRegisters>,
     required: Option<&'a BTreeMap<u32, BTreeSet<FaceKey3>>>,
 }
 
@@ -88,6 +92,8 @@ impl CertifiedEventPlan3 {
 }
 
 pub struct EventStep3 {
+    /// Present only on the opt-in locally clocked trajectory.
+    pub clocks: Option<EventClockStep3>,
     pub interval: HeunInterval3,
     pub report: StepReport3,
     pub ledger: HeunFaceLedger3,
@@ -327,6 +333,7 @@ impl PeriodicMhd3 {
             clock,
             knots,
             cursor: 0,
+            registers: None,
             required: None,
         })
     }
@@ -387,10 +394,17 @@ impl FrozenEventBranch3<'_> {
         let parent_epoch = self.base.geometry().epoch();
         let clock = self.clock;
         let required = self.required;
-        let (report, (ledger, predictor)) = self.trial.advance_to::<false, _>(
+        if let Some(registers) = &mut self.registers {
+            registers.begin(interval, &self.trial)?;
+        }
+        let (report, (ledger, predictor)) = self.trial.advance_on::<false, _>(
             interval.step_arg,
             interval.end.time_arg,
             Some(end),
+            super::StepContext {
+                ranks: None,
+                clocks: self.registers.as_mut(),
+            },
             |_| {},
             |s| {
                 let ledger =
@@ -421,12 +435,17 @@ impl FrozenEventBranch3<'_> {
             },
         )?;
         self.cursor += 1;
-        Ok(Some(EventStep3 {
+        let mut step = EventStep3 {
+            clocks: None,
             interval,
             report,
             ledger,
             predictor,
-        }))
+        };
+        if let Some(registers) = &mut self.registers {
+            step.clocks = Some(registers.finish(&self.trial, &step)?);
+        }
+        Ok(Some(step))
     }
 }
 

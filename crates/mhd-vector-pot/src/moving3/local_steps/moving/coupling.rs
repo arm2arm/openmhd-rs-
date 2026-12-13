@@ -143,6 +143,31 @@ impl MovingSteps3 {
         &mut self,
         dt: f64,
         limits: CertifiedEventLimits3,
+        record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
+        review: impl FnOnce(&EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
+    ) -> Result<EventRefinementReport3> {
+        self.review_event_window(dt, limits, false, record, review)
+    }
+
+    /// Keep individual cell clocks through a certified change of neighbours.
+    /// Every event face uses the guarded quadrature. The recorded states
+    /// include predictions for inactive cells. Only the closed fine branch
+    /// is published, and only after both native gates and external review.
+    pub fn advance_reviewed_local_event(
+        &mut self,
+        dt: f64,
+        limits: CertifiedEventLimits3,
+        record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
+        review: impl FnOnce(&EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
+    ) -> Result<EventRefinementReport3> {
+        self.review_event_window(dt, limits, true, record, review)
+    }
+
+    fn review_event_window(
+        &mut self,
+        dt: f64,
+        limits: CertifiedEventLimits3,
+        local: bool,
         mut record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
         review: impl FnOnce(&EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
     ) -> Result<EventRefinementReport3> {
@@ -154,8 +179,9 @@ impl MovingSteps3 {
         let clock = DyadicClock3::new(sim.time, dt, 1.)?;
         let plan = sim.plan_certified_event_indexed_witnesses(clock, limits)?;
         let cell_limit = self.cell_caps.iter().copied().fold(self.cap, f64::min);
-        let report = sim.review_and_commit_event_refinements(
+        let report = sim.commit_event_clocks(
             &plan,
+            local.then_some(self.cell_caps.as_slice()),
             |level, step, state| {
                 if step.interval.step_arg > cell_limit {
                     return Err("event interval exceeds a cell step ceiling".into());

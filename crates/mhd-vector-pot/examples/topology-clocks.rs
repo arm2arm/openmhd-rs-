@@ -1,0 +1,322 @@
+//! Short periodic face-birth, face-retirement and mixed-clock controls.
+use mhd_core::{IdealGas, Primitive};
+use mhd_vector_pot::{
+    moving3::{
+        event::{CertifiedEventLimits3, EventStep3},
+        local_steps::MovingSteps3,
+        *,
+    },
+    operators3::independent_divergence,
+};
+use moving_mesh::three_d::{
+    fit::{FitOrder3, SampleKey3},
+    kinetic::contact::topology::FaceTopologyLimits3,
+    operator_mesh::OperatorMesh3,
+    *,
+};
+use std::collections::BTreeMap;
+
+const H: f64 = 1. / 256.;
+const SPEED: f64 = 0.125;
+const MEAN: Vec3 = [0.25, -0.125, 0.5];
+const TAG: &[u8] = b"event clocks v1";
+const LIMITS: CertifiedEventLimits3 = CertifiedEventLimits3 {
+    max_owner_images: 100_000,
+    topology: FaceTopologyLimits3 {
+        fraction_bits: 60,
+        max_minors: 120_000,
+        max_root_occurrences: 100_000,
+        max_basis_checks: 50_000_000,
+    },
+    max_candidate_clouds: 128,
+};
+
+fn start(path: &str, field: &str, boost: Vec3) -> Result<MovingSteps3> {
+    let domain = Domain3 {
+        anchor: [0.; 3],
+        width: [1.; 3],
+        boundary: Boundary3::Periodic,
+    };
+    let phase = match path {
+        "birth" => 0.,
+        "death" => 1.,
+        "cross" | "shear" => 0.375,
+        "smooth" => 0.,
+        _ => return Err("unknown path".into()),
+    };
+    let mut sites = Vec::new();
+    let mut speeds = BTreeMap::new();
+    let mut caps = Vec::new();
+    for i in 0..27 {
+        let id = SampleKey3::from_words(7, i as u64, Image3::ZERO).owner;
+        let mut p = [i % 3, i / 3 % 3, i / 9].map(|j| [0.125, 0.4375, 0.8125][j]);
+        let selected = if path == "shear" {
+            i / 3 % 3 == 1
+        } else {
+            i == 13 && path != "smooth"
+        };
+        let mut w = boost;
+        if selected {
+            p[0] -= phase * H * SPEED;
+            w[0] += SPEED;
+        }
+        sites.push(Generator3 {
+            id,
+            position: p,
+            winding: Image3::ZERO,
+        });
+        speeds.insert(id, w);
+        caps.push(if i % 3 == 1 { H / 2. } else { H });
+    }
+    let eos = IdealGas::new(5. / 3.)?;
+    let v = std::array::from_fn(|k| [0.125, -0.0625, 0.25][k] + boost[k]);
+    let sim = PeriodicMhd3::new(
+        domain,
+        &sites,
+        speeds,
+        Model3 {
+            eos,
+            mean_field: MEAN,
+            reference_velocity: v,
+            field_scale: 1.,
+        },
+        |c| {
+            let p = c.generator.position;
+            let a = if field == "wave" {
+                (std::f64::consts::TAU * p[1]).sin()
+            } else {
+                0.
+            };
+            let gas = Primitive {
+                velocity: [v[0] + 0.01 * a, v[1], v[2]],
+                density: 1. + 0.03 * a,
+                pressure: 1. + 0.02 * a,
+                magnetic: MEAN,
+            };
+            Ok(CellState3 {
+                conserved: eos.conservative(gas)?.map(|x| x * c.volume),
+                potential: [0., 0., 0.001 * a],
+                phi: 0.0001 * a,
+            })
+        },
+    )?;
+    MovingSteps3::new(sim, MeshMotion3::Prescribed, H, H, LIMITS.max_owner_images)?
+        .with_cell_step_caps(caps)
+}
+
+#[derive(Default)]
+struct Audit {
+    intervals: usize,
+    births: usize,
+    deaths: usize,
+    commits: usize,
+    mixed: usize,
+    deferred: usize,
+    max_error: f64,
+    max_uniform: f64,
+    prev: Vec<[f64; 5]>,
+    pending: Vec<[f64; 5]>,
+    tick: u32,
+}
+
+impl Audit {
+    fn observe(
+        &mut self,
+        step: &EventStep3,
+        state: &PeriodicMhd3,
+        uniform: bool,
+        boost: Vec3,
+    ) -> Result<()> {
+        let clocks = step.clocks.as_ref().ok_or("missing local clock trace")?;
+        if self.tick != step.interval.begin.tick {
+            return Err("history gap".into());
+        }
+        self.tick = step.interval.end.tick;
+        self.intervals += 1;
+        self.births += clocks.births;
+        self.deaths += clocks.deaths;
+        self.mixed += clocks.mixed_faces;
+        let ids: BTreeMap<_, _> = state
+            .geometry()
+            .cells()
+            .iter()
+            .enumerate()
+            .map(|(i, c)| (c.generator.id, i))
+            .collect();
+        for (face, r) in step.ledger.faces() {
+            let FaceKey3::Interior { lo, hi, .. } = face else {
+                return Err("wall".into());
+            };
+            if lo == hi {
+                continue;
+            }
+            // Independently integrate physical face rates and their geometric
+            // correction. Never use the solver's cell increment as the oracle.
+            for k in 0..5 {
+                let x = step.interval.endpoint_weight * (r.old.rate[k] + r.predictor.rate[k])
+                    + r.gcl_exchange[k];
+                self.pending[ids[lo]][k] -= x;
+                self.pending[ids[hi]][k] += x;
+            }
+        }
+        let scales = state.conservation_scales();
+        for (i, c) in state.cells().iter().enumerate() {
+            for (k, scale) in scales.into_iter().enumerate() {
+                let expected = self.prev[i][k] + self.pending[i][k];
+                let error = (expected - c.conserved[k]).abs() / scale;
+                if !error.is_finite() || error > 1e-10 {
+                    return Err("face replay differs from gas".into());
+                }
+                self.max_error = self.max_error.max(error);
+                let wanted = if clocks.committed[i] {
+                    0.
+                } else {
+                    self.pending[i][k]
+                };
+                if (clocks.pending[i][k] - wanted).abs() > 1e-10 * scale {
+                    return Err("pending replay".into());
+                }
+            }
+            if clocks.committed[i] {
+                self.commits += 1;
+                self.prev[i] = c.conserved;
+                self.pending[i] = [0.; 5];
+            } else if clocks.pending[i] != [0.; 5] {
+                self.deferred += 1;
+            }
+            if uniform {
+                let q = state.primitives()[i];
+                self.max_uniform = self
+                    .max_uniform
+                    .max((q.density - 1.).abs())
+                    .max((q.pressure - 1.).abs());
+                for k in 0..3 {
+                    self.max_uniform = self
+                        .max_uniform
+                        .max((q.magnetic[k] - MEAN[k]).abs())
+                        .max((q.velocity[k] - boost[k] - [0.125, -0.0625, 0.25][k]).abs());
+                }
+            }
+        }
+        if self.intervals % 256 == 0 {
+            eprintln!(
+                "at {} births={} deaths={}",
+                self.intervals, self.births, self.deaths
+            );
+        }
+        Ok(())
+    }
+}
+
+fn run(path: &str, field: &str, chart: &str) -> Result<()> {
+    let boost = match chart {
+        "rest" => [0.; 3],
+        "boost" => [0.25, -0.125, 0.0625],
+        _ => return Err("unknown frame".into()),
+    };
+    if !matches!(field, "uniform" | "wave") {
+        return Err("unknown field".into());
+    }
+    let mut solver = start(path, field, boost)?;
+    let parent = solver.checkpoint_bytes(TAG)?;
+    let mut audits: [Audit; 3] = std::array::from_fn(|_| Audit {
+        prev: solver
+            .synchronized()
+            .cells()
+            .iter()
+            .map(|c| c.conserved)
+            .collect(),
+        pending: vec![[0.; 5]; 27],
+        ..Audit::default()
+    });
+    let result = solver.advance_reviewed_local_event(
+        H,
+        LIMITS,
+        |level, step, state| {
+            audits[usize::from(level - 8)].observe(step, state, field == "uniform", boost)
+        },
+        |r, s| {
+            if !r.within_candidate_tolerance || s.time() != H {
+                return Err("invalid terminal state".into());
+            }
+            Ok(())
+        },
+    );
+    if result.is_err() {
+        assert_eq!(parent, solver.checkpoint_bytes(TAG)?);
+    }
+    let report = result?;
+    for (i, a) in audits.iter().enumerate() {
+        println!(
+            "BRANCH {} {} {} {} {} {} {} {:.12e} {:.12e} {:.12e}",
+            i + 8,
+            a.intervals,
+            a.births,
+            a.deaths,
+            a.commits,
+            a.mixed,
+            a.deferred,
+            a.max_error,
+            a.max_uniform,
+            report.branches[i].max_gcl_residual
+        );
+        if a.max_uniform > 1e-10
+            || a.pending.iter().any(|p| *p != [0.; 5])
+            || a.mixed == 0
+            || a.commits >= a.intervals * 27
+            || (path != "smooth" && a.deferred == 0)
+            || (matches!(path, "cross" | "birth" | "shear") && a.births == 0)
+            || (matches!(path, "cross" | "death" | "shear") && a.deaths == 0)
+        {
+            return Err("event coverage or uniform preservation".into());
+        }
+    }
+    for pair in report.pairs {
+        println!(
+            "PAIR {:.12e} {:.12e} {:.12e}",
+            pair.exchange.signed.into_iter().fold(0., f64::max),
+            pair.endpoint.gas_max.into_iter().fold(0., f64::max),
+            pair.endpoint.field_vector_max
+        );
+    }
+    let bytes = solver.checkpoint_bytes(TAG)?;
+    let (resume, tag) = MovingSteps3::from_checkpoint(&bytes)?;
+    if !solver.is_finished()
+        || !resume.is_finished()
+        || tag != TAG
+        || resume.checkpoint_bytes(TAG)? != bytes
+    {
+        return Err("synchronized event restart differs".into());
+    }
+    let s = solver.synchronized();
+    let mesh = OperatorMesh3::from_validated(s.geometry())?;
+    let fits = (0..27)
+        .map(|i| mesh.fit(i, FitOrder3::Linear))
+        .collect::<std::result::Result<Vec<_>, _>>()?;
+    let div = independent_divergence(&mesh, s.field(), &fits)?;
+    for (i, q) in s.primitives().iter().enumerate() {
+        print!("CELL {i}");
+        for v in [q.density, q.pressure]
+            .into_iter()
+            .chain((0..3).map(|k| q.velocity[k] - boost[k]))
+            .chain(q.magnetic)
+            .chain([div.cell_ls[i], div.face_mean[i], div.face_limited[i]])
+        {
+            if !v.is_finite() {
+                return Err("nonfinite endpoint".into());
+            }
+            print!(" {v:.17e}");
+        }
+        println!();
+    }
+    println!("PASS {path} {field} {chart}");
+    Ok(())
+}
+
+fn main() -> Result<()> {
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    let [path, field, chart, threads] = args.as_slice() else {
+        return Err("expected path field chart threads".into());
+    };
+    moving_mesh::parallel::with_threads(threads.parse()?, || run(path, field, chart))?
+}

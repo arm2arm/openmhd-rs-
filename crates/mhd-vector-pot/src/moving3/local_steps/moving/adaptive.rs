@@ -111,6 +111,18 @@ impl AdaptiveSteps3 {
             .advance_reviewed_event(dt, limits, record, review)
     }
 
+    /// Cell IDs and the allocator remain fixed across the changing face graph.
+    pub fn advance_reviewed_local_event(
+        &mut self,
+        dt: f64,
+        limits: CertifiedEventLimits3,
+        record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
+        review: impl FnOnce(&EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
+    ) -> Result<EventRefinementReport3> {
+        self.inner
+            .advance_reviewed_local_event(dt, limits, record, review)
+    }
+
     /// Merge cells strictly below lower and split cells strictly above upper.
     /// Use zero and positive infinity to disable the respective directions.
     pub fn adapt_mass(&mut self, lower: f64, upper: f64, limit: usize) -> Result<Vec<CellEdit3>> {

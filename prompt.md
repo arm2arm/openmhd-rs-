@@ -2160,3 +2160,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > Adaptive 3D cell splitting and merging
 >
 > report are they still open?
+
+**13:51:06 · Codex (user, in this session, approximate UTC)**
+
+> ok go ahead with your recommended plan, start with arbitrary topology changes and individual timesteps across topology events, use nnewl2 cluster for tests and keep going until all green

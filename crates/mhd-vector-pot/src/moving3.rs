@@ -614,7 +614,14 @@ fn conservation_scales(expected: Conservative) -> Result<Conservative> {
     Ok(scales)
 }
 
+#[derive(Default)]
+struct StepContext<'a> {
+    ranks: Option<&'a dyn parallel::layout::Exchange>,
+    clocks: Option<&'a mut event::EventRegisters>,
+}
+
 struct StageUpdate<'a> {
+    clocks: Option<&'a mut event::EventRegisters>,
     next: Option<&'a Rates>,
     sweep: &'a SharedSweeps3,
     increment: Option<&'a (Vec<Vec3>, SolveReport)>,
@@ -1850,7 +1857,10 @@ impl PeriodicMhd3 {
             dt,
             end_time,
             rebuilt,
-            ranks,
+            StepContext {
+                ranks,
+                clocks: None,
+            },
             &mut observe,
             capture,
         )?;
@@ -1929,6 +1939,7 @@ impl PeriodicMhd3 {
         update: StageUpdate<'_>,
     ) -> Result<(Vec<CellState3>, Closure, StageReport3)> {
         let StageUpdate {
+            clocks,
             next: new,
             sweep,
             increment,
@@ -1956,25 +1967,32 @@ impl PeriodicMhd3 {
             let s = &self.state[i];
             let c = &end_g.cells()[i];
             let delta = &increments[i];
-            let (r, chi) = if let Some(next) = new {
-                (
-                    add(old.raw[i], next.raw[i]).map(|x| 0.5 * x),
-                    0.5 * (old.chi[i] + next.chi[i]),
-                )
+            let cell = if let Some(clock) = clocks.as_deref() {
+                clock.stage(i, s, delta, dt, new)
             } else {
-                (old.raw[i], old.chi[i])
-            };
-            let raw = axpy(s.potential, dt, r);
-            let cell = CellState3 {
-                conserved: std::array::from_fn(|k| s.conserved[k] + delta[k]),
-                potential: raw,
-                phi: s.phi + dt * chi,
+                let (r, chi) = if let Some(next) = new {
+                    (
+                        add(old.raw[i], next.raw[i]).map(|x| 0.5 * x),
+                        0.5 * (old.chi[i] + next.chi[i]),
+                    )
+                } else {
+                    (old.raw[i], old.chi[i])
+                };
+                let raw = axpy(s.potential, dt, r);
+                CellState3 {
+                    conserved: std::array::from_fn(|k| s.conserved[k] + delta[k]),
+                    potential: raw,
+                    phi: s.phi + dt * chi,
+                }
             };
             let target: Vec3 = std::array::from_fn(|k| {
                 (g.cells()[i].volume * self.field()[i][k] + delta[k + 5]) / c.volume
             });
-            (cell, raw, target)
+            (cell, cell.potential, target)
         });
+        if let Some(clock) = clocks.filter(|_| new.is_some()) {
+            clock.post(&increments);
+        }
         let mut trial = Vec::with_capacity(rows.len());
         let mut raw_a = Vec::with_capacity(rows.len());
         let mut target_field = Vec::with_capacity(rows.len());
@@ -2187,6 +2205,7 @@ impl PeriodicMhd3 {
         Ok(report)
     }
 
+    #[cfg(test)]
     fn advance_to<const FINITE_ENDPOINT: bool, T>(
         &mut self,
         dt: f64,
@@ -2195,7 +2214,14 @@ impl PeriodicMhd3 {
         observe: impl FnMut(StepPhase),
         capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
     ) -> Result<(StepReport3, T)> {
-        self.advance_on::<FINITE_ENDPOINT, T>(dt, end_time, rebuilt, None, observe, capture)
+        self.advance_on::<FINITE_ENDPOINT, T>(
+            dt,
+            end_time,
+            rebuilt,
+            StepContext::default(),
+            observe,
+            capture,
+        )
     }
 
     /// Take a synchronized Drift step in a stationary simulation chart.
@@ -2220,7 +2246,17 @@ impl PeriodicMhd3 {
         self.check_interval(dt, end)?;
         self.check_smooth_interval(dt, None)?;
         Ok(self
-            .advance_on::<false, _>(dt, end, None, Some(layout), |_| {}, |_| Ok(()))?
+            .advance_on::<false, _>(
+                dt,
+                end,
+                None,
+                StepContext {
+                    ranks: Some(layout),
+                    clocks: None,
+                },
+                |_| {},
+                |_| Ok(()),
+            )?
             .0)
     }
 
@@ -2229,10 +2265,11 @@ impl PeriodicMhd3 {
         dt: f64,
         end_time: f64,
         rebuilt: Option<Arc<Epoch>>,
-        ranks: Option<&dyn parallel::layout::Exchange>,
+        context: StepContext<'_>,
         mut observe: impl FnMut(StepPhase),
         capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
     ) -> Result<(StepReport3, T)> {
+        let StepContext { ranks, mut clocks } = context;
         let stationary = rebuilt.is_none();
         let reused = self.stationary_sweeps.take().filter(|cached| {
             stationary
@@ -2263,6 +2300,7 @@ impl PeriodicMhd3 {
             dt,
             &bg,
             StageUpdate {
+                clocks: clocks.as_deref_mut(),
                 next: None,
                 sweep: &predictor_sweep,
                 increment: predictor_increment.as_ref(),
@@ -2297,6 +2335,9 @@ impl PeriodicMhd3 {
         ];
         if dt > predicted.timestep_limit {
             return Err("predictor CFL exceeded".into());
+        }
+        if let Some(c) = &clocks {
+            c.check_cfl(&predicted)?;
         }
         let heun_sweep = match &reused {
             Some(cached) => Arc::clone(&cached.heun),
@@ -2339,6 +2380,7 @@ impl PeriodicMhd3 {
             dt,
             &bg,
             StageUpdate {
+                clocks: clocks.as_deref_mut(),
                 next: Some(&predicted),
                 sweep: &heun_sweep,
                 increment: corrector_increment.as_ref(),
@@ -2368,6 +2410,9 @@ impl PeriodicMhd3 {
         let riemann_solves = predicted.riemann_solves + staged.riemann_solves;
         if dt > staged.timestep_limit {
             return Err("corrector CFL exceeded".into());
+        }
+        if let Some(c) = clocks {
+            c.check_cfl(&staged)?;
         }
         let observed = capture(AcceptedStages {
             predictor: &trial,
