@@ -1,4 +1,5 @@
 mod energy;
+mod volume;
 use crate::{
     ComovingParticle, Error, Multipole, ShortForces, Vec3, finite_vector, positive,
     split::{
@@ -11,6 +12,7 @@ pub use energy::MeshEnergy;
 use rayon::prelude::*;
 use rustfft::{Fft, FftPlanner, num_complex::Complex64};
 use std::{f64::consts::PI, sync::Arc};
+pub use volume::{VolumeCic, VolumeEnergy, VolumeForces};
 
 // Transpose eight neighbouring lines at a time for contiguous grid access.
 const FFT_BATCH: usize = 8;
@@ -270,17 +272,32 @@ impl ParticleMesh {
         gravitational_constant: f64,
         stencil: impl Fn(Vec3) -> [(usize, f64); N] + Sync + Send,
     ) -> Result<Vec<Vec3>, Error> {
+        let stencils = mhd_parallel::map(particles.len(), |i| stencil(particles[i].position()));
+        self.assigned_forces(
+            &stencils,
+            particles.iter().map(ComovingParticle::mass),
+            gravitational_constant,
+        )
+    }
+
+    // Both representations share the same transform and transpose gather.
+    // Point-only calls keep their array stencils, with no per-point allocations.
+    fn assigned_forces<S: AsRef<[(usize, f64)]> + Sync>(
+        &self,
+        stencils: &[S],
+        masses: impl Iterator<Item = f64>,
+        gravitational_constant: f64,
+    ) -> Result<Vec<Vec3>, Error> {
         let volume = self.box_length.powi(3);
         let coefficient = positive(
             4.0 * PI * gravitational_constant / volume,
             "Fourier force scale",
         )?;
-        let stencils = mhd_parallel::map(particles.len(), |i| stencil(particles[i].position()));
         let zero = Complex64::new(0.0, 0.0);
         let mut mass = allocate(self.cells, zero)?;
-        for (particle, stencil) in particles.iter().zip(&stencils) {
-            for &(index, weight) in stencil {
-                mass[index].re += particle.mass() * weight;
+        for (m, stencil) in masses.zip(stencils) {
+            for &(index, weight) in stencil.as_ref() {
+                mass[index].re += m * weight;
             }
         }
         if mass.iter().any(|m| !m.re.is_finite()) {
@@ -311,7 +328,7 @@ impl ParticleMesh {
         }
 
         let mut work = allocate(self.cells, zero)?;
-        let mut long_range = allocate(particles.len(), [0.0; 3])?;
+        let mut long_range = allocate(stencils.len(), [0.0; 3])?;
         let dimensions = if self.planar { 2 } else { 3 };
         for axis in 0..dimensions {
             self.spectral_force(&mass, &mut work, axis, coefficient);
@@ -325,15 +342,15 @@ impl ParticleMesh {
             );
             // Gather while this inverse transform is still in the work buffer.
             // Every particle component sees its stencil in the same order.
-            let gather = |(force, stencil): (&mut Vec3, &[(usize, f64); N])| {
-                for &(index, weight) in stencil {
+            let gather = |(force, stencil): (&mut Vec3, &S)| {
+                for &(index, weight) in stencil.as_ref() {
                     force[axis] += weight * work[index].re;
                 }
             };
             if mhd_parallel::team_size() > 1 {
-                long_range.par_iter_mut().zip(&stencils).for_each(gather);
+                long_range.par_iter_mut().zip(stencils).for_each(gather);
             } else {
-                long_range.iter_mut().zip(&stencils).for_each(gather);
+                long_range.iter_mut().zip(stencils).for_each(gather);
             }
         }
 
