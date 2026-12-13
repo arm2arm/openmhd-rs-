@@ -2030,3 +2030,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **01:52:50 · Codex (user, in this session, approximate UTC)**
 
 > usually you can use nnewl2 cluster we have  96 cores free
+
+**02:09:10 · Codex (user, in this session, approximate UTC)**
+
+> is code has restart files?
