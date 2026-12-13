@@ -89,6 +89,23 @@ motion. The remaining intersections can split even though the full
 mesh no longer forms a Cartesian product. This rejection motivated the
 general polygon derivative below.
 
+## Irregular predictive Lloyd motion
+
+On [af017dc984](../../../tests/reference/m4_topology_clocks/af017dc984/checks.json)
+Newton job 1742 and REANA passed nine runs each, including the three
+nonuniform cases on a mesh perturbed in all three coordinates. Each
+branch recorded six births and seven retirements. The local branches
+had six, seven and eight changing contacts with pending gas across
+328, 631 and 1237 intervals. The finest local branch committed 20349
+cell states versus 33399 on the shared clock.
+
+The maximum paired differences were below 1.398e−12 for the clocks and
+7.328e−15 for the boost. On the local rest frame the two successive gas
+differences were 4.799e−11 and 1.213e−9. Both cleared the 1e−4
+consistency gate, but the finer pair had larger errors. These results
+establish short-window consistency only. The final divergence maxima
+were 3.769e−5, 6.531e−5 and 1.259e−4 in the same operator order as above.
+
 ## Adaptive restart timing
 
 The [first continuation](../../../tests/reference/m4_topology_clocks/8d042f6fc7/checks.json)

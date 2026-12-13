@@ -15,6 +15,7 @@ PROFILES = {
     "c62a5b699c": ((), CONTROLS[1:], 6),
     "c5ed453313": ((), (), 6),
     "4b3ecb5ffe": (("offset", "shear", "fluid", "lloyd"), ("lloyd",), 6),
+    "af017dc984": (("jitter",), (), 6),
     "8d042f6fc7": (("chain",), ("chain",), 6),
 }
 
