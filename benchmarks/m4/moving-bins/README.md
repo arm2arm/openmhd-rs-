@@ -112,3 +112,23 @@ exceed the zero-force inward speed by 1e-4 and relative volume spread by
 mass, inward speed and relative volume spread. Measure all three volume
 RMS divergence diagnostics. These tests do not check potential energy,
 asynchronous gravity or resolved collapse.
+
+## Zero-field work control
+
+For serial total-energy moving midpoints with exactly zero A, phi, guide
+field and reconstructed B, use the same validated face-frame signals to
+bound the timestep on passive faces. Assemble the Riemann fan only on
+faces sampled at this tick. Reject a magnetic trace in the shortcut and
+require exactly zero induction terms before skipping a screened correction.
+Keep full solves at synchronization, in the MPI comparison, for coupled
+magnetic states and for the Drift normal-speed shift.
+
+Compare each event and all checkpoint bytes against the complete face
+sweeps of a local two-thread rank layout. Use the 4³ compressive fixture
+with a half-box split. The prescribed path requires 304 midpoint face
+samples and 192 final faces. The constrained plane path requires 384
+midpoint samples and 192 final faces. Both full comparisons perform 768
+solves after velocity restaging. Require identical pending restart and
+all clock, projection-residual and physical diagnostics, with only the
+work counters exempt. Include the same restaging work in overall costs.
+These are operation counts on a specific fixture.

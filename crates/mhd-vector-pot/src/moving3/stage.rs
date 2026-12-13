@@ -871,6 +871,7 @@ impl StageGeometry<'_> {
             induction_transport,
             dual_energy,
             None,
+            None,
             observe,
         )
     }
@@ -885,6 +886,7 @@ impl StageGeometry<'_> {
         induction_transport: InductionTransport3,
         dual_energy: Option<(&[f64], crate::dual_energy::DualEnergy)>,
         ranks: Option<&dyn parallel::layout::Exchange>,
+        active_faces: Option<&[usize]>,
         mut observe: impl FnMut(RawPotentialRate3, Vec3),
     ) -> Result<Rates> {
         let g = self.epoch.support.geometry();
@@ -1044,6 +1046,35 @@ impl StageGeometry<'_> {
             .is_some_and(|fits| fits.reconstruction == FaceReconstruction3::CartesianDriftHlld);
         let common_velocity =
             uniform_generator_mean(mesh.cells().iter().map(|cell| cell.id), velocity);
+        // A non-keyed midpoint is never published. In strictly
+        // unmagnetized total-energy gas, induction and its projection
+        // vanish identically. Passive faces then supply only their CFL
+        // speed. Guard the whole state, not just the two adjacent cells.
+        let active = active_faces
+            .map(|indices| -> Result<Vec<bool>> {
+                if KEYED
+                    || ranks.is_some()
+                    || dual_energy.is_some()
+                    || drift
+                    || model.mean_field != [0.; 3]
+                    || state.iter().any(|c| c.phi != 0. || c.potential != [0.; 3])
+                    || closed.b.iter().any(|&b| b != [0.; 3])
+                {
+                    return Err("invalid sparse hydro midpoint".into());
+                }
+                let mut mask = vec![false; mesh.faces().len()];
+                for &j in indices {
+                    let use_face = mask
+                        .get_mut(j)
+                        .ok_or("face index outside sparse midpoint")?;
+                    if *use_face {
+                        return Err("duplicate sparse midpoint face".into());
+                    }
+                    *use_face = true;
+                }
+                Ok(mask)
+            })
+            .transpose()?;
         let solve_face = |j: usize| -> Result<_> {
             let f = &mesh.faces()[j];
             let l = f.left;
@@ -1136,6 +1167,24 @@ impl StageGeometry<'_> {
                 None => w,
             };
             let face_velocity = axpy(w, wn - dot(w, f.normal), f.normal);
+            if active.as_ref().is_some_and(|mask| !mask[j]) {
+                if left.magnetic != [0.; 3] || right.magnetic != [0.; 3] {
+                    return Err("unexpected magnetic trace on a hydro face".into());
+                }
+                let max_speed = mhd_core::riemann_signal_speed(
+                    model.eos,
+                    left,
+                    right,
+                    f.normal,
+                    face_velocity,
+                )?;
+                let sample = FaceRateSample {
+                    electromotive: [0.; 3],
+                    magnetic: [0.; 3],
+                    max_speed,
+                };
+                return Ok(([0.; 8], [0.; 3], sample, fallback, None, false));
+            }
             let delta = if drift {
                 cartesian::drift_speed(
                     dot(model.reference_velocity, f.normal) - wn,
@@ -1252,7 +1301,9 @@ impl StageGeometry<'_> {
         // their original order to preserve each cell's floating-point sum.
         let scatter = |j: usize, result: Result<distributed::Solution>| -> Result<()> {
             let (entry, target, sample, fallback, face_dual, donor) = result?;
-            riemann_solves += 1 + usize::from(donor);
+            if active.as_ref().is_none_or(|mask| mask[j]) {
+                riemann_solves += 1 + usize::from(donor);
+            }
             let f = &mesh.faces()[j];
             let l = f.left;
             let r = f.right.expect("periodic operator");

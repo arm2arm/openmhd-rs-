@@ -10,6 +10,15 @@ const LLOYD: LloydConfig3 = LloydConfig3 {
 };
 
 fn cloud(irregular: bool, compression: bool) -> Result<PeriodicMhd3> {
+    let mean_field = if compression {
+        [0.125, 0., 0.]
+    } else {
+        [0.125, -0.0625, 0.25]
+    };
+    cloud_with_field(irregular, compression, mean_field)
+}
+
+fn cloud_with_field(irregular: bool, compression: bool, mean_field: Vec3) -> Result<PeriodicMhd3> {
     let domain = Domain3 {
         anchor: [0.; 3],
         width: [1.; 3],
@@ -42,11 +51,6 @@ fn cloud(irregular: bool, compression: bool) -> Result<PeriodicMhd3> {
         })
         .collect();
     let eos = IdealGas::new(5. / 3.)?;
-    let mean_field = if compression {
-        [0.125, 0., 0.]
-    } else {
-        [0.125, -0.0625, 0.25]
-    };
     let v = if compression {
         [0.; 3]
     } else {
@@ -146,6 +150,11 @@ fn deformation_preserves_uniform_mhd_and_restarts_pending_exchanges() -> Result<
     let mut broken = bytes.clone();
     broken[42] ^= 1;
     assert!(MovingSteps3::from_checkpoint(&broken).is_err());
+    // A valid envelope with an altered geometric witness must fail replay.
+    let mut body = mhd_io::unseal(&bytes, moving::FORMAT)?.to_vec();
+    *body.last_mut().unwrap() ^= 1;
+    let forged = mhd_io::seal(moving::FORMAT, &body);
+    assert!(MovingSteps3::from_checkpoint(&forged).is_err());
     while !run.is_finished() {
         let r = run.advance()?;
         assert_eq!(r, resumed.advance()?);
@@ -432,5 +441,39 @@ fn irregular_compressive_flow_changes_the_lloyd_path_and_stays_conservative() ->
         }
     }
     assert!(corrected > 32);
+    Ok(())
+}
+
+#[test]
+fn hydro_midpoints_skip_only_unsampled_faces_and_match_every_full_checkpoint() -> Result<()> {
+    use parallel::layout::LocalLayout;
+    let layout = LocalLayout(NonZeroUsize::new(2).unwrap());
+    for (motion, expected) in [
+        (MeshMotion3::Prescribed, 304),
+        (MeshMotion3::Planes(LLOYD), 384),
+    ] {
+        let mut sparse = mixed(cloud_with_field(false, true, [0.; 3])?, motion, DT)?;
+        let bytes = sparse.checkpoint_bytes(b"hydro")?;
+        let (mut full, _) = MovingSteps3::from_checkpoint(&bytes)?;
+        let mut recorded = [0; 4];
+        while !sparse.is_finished() {
+            let mut a = sparse.advance()?;
+            let b = full.advance_with_distributed_faces(&layout)?;
+            recorded[0] += a.event.riemann_solves - a.restaging_solves;
+            recorded[1] += b.event.riemann_solves - b.restaging_solves;
+            recorded[2] += a.event.projections;
+            recorded[3] += b.event.projections;
+            a.event.riemann_solves = b.event.riemann_solves;
+            a.event.projections = b.event.projections;
+            assert_eq!(a, b);
+            let checkpoint = sparse.checkpoint_bytes(b"hydro")?;
+            assert_eq!(checkpoint, full.checkpoint_bytes(b"hydro")?);
+            if sparse.pending_cells() > 0 {
+                sparse = MovingSteps3::from_checkpoint(&checkpoint)?.0;
+            }
+        }
+        // Three midpoint evaluations plus the full synchronized stage.
+        assert_eq!(recorded, [expected + 192, 4 * 192, 1, 4]);
+    }
     Ok(())
 }

@@ -2281,6 +2281,7 @@ impl PeriodicMhd3 {
                 .zip(predictor.dual.as_ref())
                 .map(|(d, p)| (p.entropy.as_slice(), d.params)),
             ranks,
+            None,
             |_, _| {},
         )?;
         observe(StepPhase::PredictorRates);
@@ -2358,6 +2359,7 @@ impl PeriodicMhd3 {
                     .zip(corrector.dual.as_ref())
                     .map(|(d, c)| (c.entropy.as_slice(), d.params)),
                 ranks,
+                None,
                 |_, _| {},
             )?;
         observe(StepPhase::AcceptedRates);

@@ -6,7 +6,7 @@ mod coupling;
 pub use coupling::{MovingKdk3, MovingKick3};
 use mhd_io::{Decoder, Encoder, seal, unseal};
 
-const FORMAT: u64 = 0x4d34_4d56_0000_0001;
+pub(super) const FORMAT: u64 = 0x4d34_4d56_0000_0001;
 
 struct Trial {
     sim: PeriodicMhd3,
@@ -177,7 +177,9 @@ impl MovingSteps3 {
                             ranks,
                         )?;
                         enforce_budget(&event.budget)?;
-                        enforce_budget(&[max_gcl])?;
+                        if !max_gcl.is_finite() || max_gcl > GCL_LIMIT {
+                            return Err("synchronized moving geometric conservation failure".into());
+                        }
                         event.riemann_solves += restaging_solves;
                         self.parent = sim;
                         return Ok(MovingEvent3 {

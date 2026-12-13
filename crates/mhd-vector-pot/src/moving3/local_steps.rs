@@ -20,6 +20,7 @@ const MAX_BIN: u8 = 3;
 const CFL_RESERVE_FACTOR: f64 = 7. / 8.;
 const MAX_RETRIES: u8 = 16;
 const BUDGET_LIMIT: f64 = 1e-10;
+const GCL_LIMIT: f64 = 1e-12;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 struct FaceSample {
@@ -587,6 +588,14 @@ impl Hierarchy {
             .iter()
             .enumerate()
             .any(|(bin, &count)| count > 0 && midpoint(ticks >> bin));
+        let sparse_hydro = moving.is_some()
+            && ranks.is_none()
+            && !synchronized
+            && sim.dual.is_none()
+            && sim.methods.face != FaceReconstruction3::CartesianDriftHlld
+            && sim.model.mean_field == [0.; 3]
+            && shadow.iter().all(|c| c.potential == [0.; 3] && c.phi == 0.)
+            && closed.b.iter().all(|&b| b == [0.; 3]);
         let rates = if projection_due || synchronized {
             let stage = epoch.stage_geometry(DepartureSide3::Future);
             let entropy = sim
@@ -602,6 +611,7 @@ impl Hierarchy {
                     sim.methods.induction,
                     entropy,
                     ranks,
+                    None,
                     |_, _| {},
                 )
             } else {
@@ -613,6 +623,7 @@ impl Hierarchy {
                     sim.methods.induction,
                     entropy,
                     ranks,
+                    sparse_hydro.then_some(sample_faces.as_slice()),
                     |_, _| {},
                 )
             };
@@ -633,7 +644,19 @@ impl Hierarchy {
                     path.sample(rates, &closed, j)?;
                 }
             }
-            if projection_due {
+            if projection_due && sparse_hydro {
+                if rates.defect.iter().chain(&rates.raw).any(|&v| v != [0.; 3])
+                    || rates.chi.iter().any(|&x| x != 0.)
+                {
+                    return Err("zero-field midpoint generated induction".into());
+                }
+                for i in 0..shadow.len() {
+                    if midpoint(cell_stride(i)) {
+                        self.potential_rate[i] = add(rates.raw[i], [0.; 3]);
+                        self.cleaning_rate[i] = rates.chi[i];
+                    }
+                }
+            } else if projection_due {
                 let (corrected, solve) = epoch.screen.correction(&rates.defect, 1.)?;
                 projection_residual = solve.true_residual;
                 for (i, p) in corrected.into_iter().enumerate() {
@@ -675,7 +698,7 @@ impl Hierarchy {
             committed_mixed_faces,
             sampled_faces: sample_faces.len(),
             riemann_solves: rates.as_ref().map_or(0, |r| r.riemann_solves),
-            projections: usize::from(projection_due) + usize::from(self.tick == 0),
+            projections: usize::from(projection_due && !sparse_hydro) + usize::from(self.tick == 0),
             rejected_trials: 0,
             min_density: closed
                 .gas

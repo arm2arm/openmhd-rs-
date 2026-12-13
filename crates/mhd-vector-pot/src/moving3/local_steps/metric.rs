@@ -126,7 +126,7 @@ impl MovingMetric {
             dt,
         )?;
         if !sweep.max_corrected_relative_defect.is_finite()
-            || sweep.max_corrected_relative_defect > BUDGET_LIMIT
+            || sweep.max_corrected_relative_defect > GCL_LIMIT
         {
             return Err("moving local geometric conservation failure".into());
         }
