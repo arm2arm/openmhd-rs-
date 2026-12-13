@@ -1,0 +1,194 @@
+{
+  "cases": {
+    "birth-uniform-rest": {
+      "elapsed": 0.012011840008199215,
+      "error": "Error: InvalidTopology(\"non-simple moving periodic vertex\")",
+      "exit": 1,
+      "sha256": "4c6cd60b1d3ec1d5c90997da16c2e243940f48b28751cbeaaaa16ebbafdfd17d",
+      "status": "failed",
+      "workflow": "3351598c-76b4-49f3-b0d2-48191e3247b9"
+    },
+    "cross-uniform-rest": {
+      "elapsed": 27.32236687897239,
+      "error": "Error: InvalidTopology(\"non-simple moving periodic vertex\")",
+      "exit": 1,
+      "sha256": "e766c9ad6cca831c5784cf365ee9b5f75dd839da71361dbbdee73ffcef3fa2f3",
+      "status": "failed",
+      "workflow": "7130d602-0da0-415a-becb-54a001b59951"
+    },
+    "death-uniform-rest": {
+      "elapsed": 69.92674768395955,
+      "error": "Error: InvalidTopology(\"non-simple moving periodic vertex\")",
+      "exit": 1,
+      "sha256": "da45e90bf5603edfb978a8f7c531c7a74033b9b2987673e880e75317dd8abdb0",
+      "status": "failed",
+      "workflow": "037efc04-3427-47cf-b0d4-6320f92aa10a"
+    },
+    "offset-uniform-rest": {
+      "elapsed": 28.623404693964403,
+      "error": "Error: InvalidTopology(\"non-simple moving periodic vertex\")",
+      "exit": 1,
+      "sha256": "e766c9ad6cca831c5784cf365ee9b5f75dd839da71361dbbdee73ffcef3fa2f3",
+      "status": "failed",
+      "workflow": "17c5cc6b-4a21-4c3c-a76d-43ba1509bebe"
+    },
+    "shear-uniform-rest": {
+      "elapsed": 49.369768453296274,
+      "error": "Error: InvalidTopology(\"non-simple moving periodic vertex\")",
+      "exit": 1,
+      "sha256": "e766c9ad6cca831c5784cf365ee9b5f75dd839da71361dbbdee73ffcef3fa2f3",
+      "status": "failed",
+      "workflow": "46144911-9770-4605-b512-e3f526b641c3"
+    },
+    "smooth-uniform-rest": {
+      "elapsed": 4.549874707998242,
+      "exit": 0,
+      "sha256": "048d01e1b1335a7eb2ad3a74c1301751b3a444995d481023a1bd1f491929d278",
+      "status": "finished",
+      "workflow": "31d8f6ed-b1a8-4516-895e-4d21fe825695"
+    }
+  },
+  "metrics": {
+    "reana": {
+      "smooth-uniform-rest": {
+        "branches": [
+          {
+            "births": 0,
+            "commits": 4608,
+            "contacts": 0,
+            "deaths": 0,
+            "deferred": 1792,
+            "gcl": 0.0,
+            "level": 8,
+            "mixed": 4608,
+            "replay": 0.0,
+            "steps": 256,
+            "uniform": 2.22044604925e-16
+          },
+          {
+            "births": 0,
+            "commits": 9216,
+            "contacts": 0,
+            "deaths": 0,
+            "deferred": 3584,
+            "gcl": 0.0,
+            "level": 9,
+            "mixed": 9216,
+            "replay": 0.0,
+            "steps": 512,
+            "uniform": 2.22044604925e-16
+          },
+          {
+            "births": 0,
+            "commits": 18432,
+            "contacts": 0,
+            "deaths": 0,
+            "deferred": 7168,
+            "gcl": 0.0,
+            "level": 10,
+            "mixed": 18432,
+            "replay": 0.0,
+            "steps": 1024,
+            "uniform": 2.22044604925e-16
+          }
+        ],
+        "case": "smooth-uniform-rest",
+        "divergence_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pairs": [
+          {
+            "field": 0.0,
+            "gas": 0.0,
+            "signed": 0.0
+          },
+          {
+            "field": 0.0,
+            "gas": 0.0,
+            "signed": 0.0
+          }
+        ],
+        "sha256": "048d01e1b1335a7eb2ad3a74c1301751b3a444995d481023a1bd1f491929d278"
+      }
+    }
+  },
+  "reana": {
+    "event-build": {
+      "binary": "564800e16c8782eaa4d6cfa088cd0b426cc2b3d26655999298c50271b8114f91",
+      "build": "19f6550112f803176c75df370e18fde61cdebc3c53a9cd934f6010716f227535",
+      "commands": [
+        {
+          "command": [
+            "cargo",
+            "build",
+            "--locked",
+            "--release",
+            "-p",
+            "mhd-vector-pot",
+            "--example",
+            "topology-clocks"
+          ],
+          "sha256": "1bd9394ed385d4ae6a7a5bbe2354f4a632fa228bb6452ef547e9c1c9bf2b6697",
+          "status": 0
+        },
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "--release",
+            "-p",
+            "mhd-vector-pot",
+            "--test",
+            "m2c_coupled",
+            "local_event_registers"
+          ],
+          "sha256": "bb83dac6a8311ee54271529dedd737bd2f67068a3d676e836a2172b29ad7f653",
+          "status": 0
+        },
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "--release",
+            "-p",
+            "mhd-vector-pot",
+            "--lib",
+            "source_and_topology_do_not_interrupt"
+          ],
+          "sha256": "f67274278ceea732c0d90aacd34fff88fc146ef29403eef90cd0727de1a228f7",
+          "status": 0
+        },
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "--release",
+            "-p",
+            "mhd-vector-pot",
+            "--test",
+            "m2c_coupled",
+            "automatic_event_routing"
+          ],
+          "sha256": "5fd8992eaab81efcd958d5f3416b0d8df73164b33ab121658df30fd627bf9374",
+          "status": 0
+        }
+      ],
+      "snapshot": "045605f3e767d628e454702d1480b454737da0b3dc673bfe80999677814ca6ab",
+      "status": "finished",
+      "test_environment": {},
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 3
+      },
+      "workflow": "c981d016-7487-4831-b82e-5fce042ef6b0"
+    }
+  },
+  "source": "c62a5b699c3200fa7ff51634b51dcdc9906b9683",
+  "traces_sha256": "f96207742d167de434c19de8ccd85ccc3d712a614ade72e9ad3745d0d3521772"
+}

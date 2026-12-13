@@ -52,11 +52,13 @@ impl MagneticStage {
                     None,
                 ))
             }
-            Err(GeometryError3::InvalidTopology("non-simple moving periodic vertex"))
-                if metric && support.is_cartesian_product() =>
-            {
+            Err(GeometryError3::InvalidTopology("non-simple moving periodic vertex")) if metric => {
                 let tangent = |side| -> Result<_> {
-                    let departure = CartesianDeparture3::build(support, velocity, side)?;
+                    let departure = if support.is_cartesian_product() {
+                        CartesianDeparture3::build(support, velocity, side)?
+                    } else {
+                        CartesianDeparture3::build_polygonal(support, velocity, side)?
+                    };
                     let rates = PrescribedPolygonRates3::from_cartesian_departure(
                         support, velocity, &departure,
                     )?;

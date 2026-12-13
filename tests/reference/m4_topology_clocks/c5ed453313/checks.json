@@ -1,0 +1,1081 @@
+{
+  "cases": {
+    "birth-uniform-rest": {
+      "elapsed": 83.40347584203118,
+      "exit": 0,
+      "sha256": "48374e44999d0c437bf7327fc3676258a0ec8139537c8857e26ace5f6d240ffa",
+      "status": "finished",
+      "workflow": "2e9bf497-b96f-4fc2-b7ac-d06150a8d074"
+    },
+    "cross-uniform-rest": {
+      "elapsed": 134.64540302706882,
+      "exit": 0,
+      "sha256": "e9f0db2ee94501239bad740500b27f792e767fb46257a821400c681d25f7273d",
+      "status": "finished",
+      "workflow": "54859016-0ddc-4b87-b424-da9c947ef6d0"
+    },
+    "death-uniform-rest": {
+      "elapsed": 133.73583634616807,
+      "exit": 0,
+      "sha256": "60e090ac61540a4bb9c31d6863cd08d9e55e588bf5cca0dbcc4b981c071626ad",
+      "status": "finished",
+      "workflow": "74f7bdc7-6b3c-4fed-900c-afd1d7aba914"
+    },
+    "offset-uniform-rest": {
+      "elapsed": 134.87881424790248,
+      "exit": 0,
+      "sha256": "a01998ce406648c290374b035e368ee2fd0809dafe7175b6974a174379e693ff",
+      "status": "finished",
+      "workflow": "ba9252a7-267f-4a60-9385-8d40c048a435"
+    },
+    "shear-uniform-rest": {
+      "elapsed": 153.09917852608487,
+      "exit": 0,
+      "sha256": "02baaffeb697ac08befe2277c141f8cb34c36227aabdb36dd9fe91a46c4009d4",
+      "status": "finished",
+      "workflow": "b4a72cc9-bcf5-4cb6-8b6a-aca70f1497c0"
+    },
+    "smooth-uniform-rest": {
+      "elapsed": 15.886400836985558,
+      "exit": 0,
+      "sha256": "048d01e1b1335a7eb2ad3a74c1301751b3a444995d481023a1bd1f491929d278",
+      "status": "finished",
+      "workflow": "d478cc01-f368-4bb6-b557-7c745fd88f22"
+    }
+  },
+  "geometry": {
+    "bounded_h1024": {
+      "log": "e6b3617a9c23c7da6a443a9e5879c00a209e71d1381bd7c7f00594d728d99ca7",
+      "status": "finished",
+      "workflow": "e1acb805-adcf-4af9-8bc4-fd02467ceb81"
+    },
+    "bounded_h128": {
+      "log": "b1dd5a07e7430360f21509a401bd8871c24132291b9106a610b87132d868678b",
+      "status": "finished",
+      "workflow": "9138a6a2-2cf3-4073-adc2-991db04fa0cb"
+    },
+    "bounded_h256": {
+      "log": "646357aa3977cced08b27478877b2c42f90f93b9e164e032637c47f20a357c5e",
+      "status": "finished",
+      "workflow": "e5673aee-de07-4b93-a1ab-eca4da7747d6"
+    },
+    "bounded_h512": {
+      "log": "54f5430c316a086ac21098e902726d01241f8a38e6cd167ffaeabbcb3209a11b",
+      "status": "finished",
+      "workflow": "dc9b97e5-0dbd-43b7-873f-3ca02aac3983"
+    },
+    "periodic_h1024": {
+      "log": "f5fc7e73e309f31afe467b87ddc28955fce6ae56896d95a7dda69356e5cf45fd",
+      "status": "finished",
+      "workflow": "4de8e483-0d60-434a-a7c0-7676f10bd666"
+    },
+    "periodic_h128": {
+      "log": "a8b1bc58d8a3e693852db17973bf707adc5a379696b537365a8801e02d488b9f",
+      "status": "finished",
+      "workflow": "9cefaced-9999-4a51-b653-0bb88babcb31"
+    },
+    "periodic_h256": {
+      "log": "83f321bcc527eec5cefb447f50148e2303ebd788d60972379cd9e9b81b9e44b5",
+      "status": "finished",
+      "workflow": "154ad7be-a456-4254-ae9d-a40fbc74bcf4"
+    },
+    "periodic_h512": {
+      "log": "f6deaf5b05ea6fe067df25f99e87c65276823ce47d7e55f296696fe169127905",
+      "status": "finished",
+      "workflow": "51790882-3a18-4152-bf28-f652bc745be7"
+    },
+    "rigid_4_cubed_multiple_wraps": {
+      "log": "c54d510fc2ae65e350e8dfc18f2415228fdb151947e2b4674bf656f52cbc9034",
+      "status": "finished",
+      "workflow": "ae7dce33-4be7-4399-9eb9-4b520c327669"
+    },
+    "rigid_8_cubed_multiple_wraps": {
+      "log": "7112d64ea4ed917f22ed630a6050a9dc3363a821d08aefdf3f31891087c5bd03",
+      "status": "finished",
+      "workflow": "b917443f-8a73-407f-b47d-f4fbaed1d45e"
+    }
+  },
+  "metrics": {
+    "newton": {
+      "birth-uniform-rest": {
+        "branches": [
+          {
+            "births": 20,
+            "commits": 4608,
+            "contacts": 12,
+            "deaths": 0,
+            "deferred": 2304,
+            "gcl": 1.591615820565e-15,
+            "level": 8,
+            "mixed": 7680,
+            "replay": 0.0,
+            "steps": 256,
+            "uniform": 2.22044604925e-15
+          },
+          {
+            "births": 20,
+            "commits": 9216,
+            "contacts": 12,
+            "deaths": 0,
+            "deferred": 4608,
+            "gcl": 1.59161577211e-15,
+            "level": 9,
+            "mixed": 15360,
+            "replay": 8.139092047653e-18,
+            "steps": 512,
+            "uniform": 4.662936703426e-15
+          },
+          {
+            "births": 20,
+            "commits": 18432,
+            "contacts": 12,
+            "deaths": 0,
+            "deferred": 9216,
+            "gcl": 1.818989405105e-15,
+            "level": 10,
+            "mixed": 30720,
+            "replay": 0.0,
+            "steps": 1024,
+            "uniform": 3.774758283726e-15
+          }
+        ],
+        "case": "birth-uniform-rest",
+        "divergence_max": [
+          0.0,
+          3.4165850144974835e-16,
+          3.4165850144974835e-16
+        ],
+        "pairs": [
+          {
+            "field": 0.0,
+            "gas": 3.005830719024e-15,
+            "signed": 1.130685920188e-14
+          },
+          {
+            "field": 0.0,
+            "gas": 5.410495294244e-15,
+            "signed": 2.830568140405e-15
+          }
+        ],
+        "sha256": "c0eb4040ee572d5f1470c2aa5f922747088caae098004e2555773fd88450c6d0"
+      },
+      "cross-uniform-rest": {
+        "branches": [
+          {
+            "births": 20,
+            "commits": 4608,
+            "contacts": 12,
+            "deaths": 20,
+            "deferred": 2304,
+            "gcl": 1.250555296901e-15,
+            "level": 8,
+            "mixed": 7680,
+            "replay": 0.0,
+            "steps": 256,
+            "uniform": 2.22044604925e-15
+          },
+          {
+            "births": 20,
+            "commits": 9216,
+            "contacts": 12,
+            "deaths": 20,
+            "deferred": 4608,
+            "gcl": 1.47792889551e-15,
+            "level": 9,
+            "mixed": 15360,
+            "replay": 0.0,
+            "steps": 512,
+            "uniform": 4.662936703426e-15
+          },
+          {
+            "births": 20,
+            "commits": 18432,
+            "contacts": 12,
+            "deaths": 20,
+            "deferred": 9216,
+            "gcl": 1.818989405105e-15,
+            "level": 10,
+            "mixed": 30720,
+            "replay": 0.0,
+            "steps": 1024,
+            "uniform": 5.773159728051e-15
+          }
+        ],
+        "case": "cross-uniform-rest",
+        "divergence_max": [
+          0.0,
+          3.4165844902460667e-16,
+          3.4165844902460667e-16
+        ],
+        "pairs": [
+          {
+            "field": 0.0,
+            "gas": 4.208071286194e-15,
+            "signed": 1.152595411375e-14
+          },
+          {
+            "field": 0.0,
+            "gas": 7.814989531504e-15,
+            "signed": 2.886562237187e-15
+          }
+        ],
+        "sha256": "7f1cae0102525194ba80b05541085313dbfd15d3ffa3d90dffc7937b8cf6303d"
+      },
+      "death-uniform-rest": {
+        "branches": [
+          {
+            "births": 0,
+            "commits": 4608,
+            "contacts": 0,
+            "deaths": 20,
+            "deferred": 2304,
+            "gcl": 1.477928902096e-15,
+            "level": 8,
+            "mixed": 7680,
+            "replay": 0.0,
+            "steps": 256,
+            "uniform": 2.22044604925e-15
+          },
+          {
+            "births": 0,
+            "commits": 9216,
+            "contacts": 0,
+            "deaths": 20,
+            "deferred": 4608,
+            "gcl": 1.477928929137e-15,
+            "level": 9,
+            "mixed": 15360,
+            "replay": 0.0,
+            "steps": 512,
+            "uniform": 3.774758283726e-15
+          },
+          {
+            "births": 0,
+            "commits": 18432,
+            "contacts": 0,
+            "deaths": 20,
+            "deferred": 9216,
+            "gcl": 1.705302572025e-15,
+            "level": 10,
+            "mixed": 30720,
+            "replay": 0.0,
+            "steps": 1024,
+            "uniform": 3.330669073875e-15
+          }
+        ],
+        "case": "death-uniform-rest",
+        "divergence_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pairs": [
+          {
+            "field": 0.0,
+            "gas": 3.306220267159e-15,
+            "signed": 1.188015698364e-14
+          },
+          {
+            "field": 0.0,
+            "gas": 3.747049636114e-15,
+            "signed": 2.973415913738e-15
+          }
+        ],
+        "sha256": "8d2dff3c468661ec1d793b68a28da1676523537ad05f28ebcd8af61ca37662b5"
+      },
+      "offset-uniform-rest": {
+        "branches": [
+          {
+            "births": 20,
+            "commits": 4635,
+            "contacts": 24,
+            "deaths": 20,
+            "deferred": 2358,
+            "gcl": 1.818989483728e-15,
+            "level": 8,
+            "mixed": 7770,
+            "replay": 8.139092047653e-18,
+            "steps": 259,
+            "uniform": 1.998401444325e-15
+          },
+          {
+            "births": 20,
+            "commits": 9243,
+            "contacts": 24,
+            "deaths": 20,
+            "deferred": 4662,
+            "gcl": 1.591615769945e-15,
+            "level": 9,
+            "mixed": 15450,
+            "replay": 0.0,
+            "steps": 515,
+            "uniform": 2.6645352591e-15
+          },
+          {
+            "births": 20,
+            "commits": 18459,
+            "contacts": 24,
+            "deaths": 20,
+            "deferred": 9270,
+            "gcl": 1.591615748042e-15,
+            "level": 10,
+            "mixed": 30810,
+            "replay": 8.139092047653e-18,
+            "steps": 1027,
+            "uniform": 3.330669073875e-15
+          }
+        ],
+        "case": "offset-uniform-rest",
+        "divergence_max": [
+          0.0,
+          3.758424673553148e-16,
+          3.758424673553148e-16
+        ],
+        "pairs": [
+          {
+            "field": 0.0,
+            "gas": 3.394386246469e-15,
+            "signed": 1.149431842308e-14
+          },
+          {
+            "field": 0.0,
+            "gas": 2.805277852487e-15,
+            "signed": 2.876776567006e-15
+          }
+        ],
+        "sha256": "63036652aeafd001417b7079bbe4e83c7d37bf5feddf3df6af9fd429679aa660"
+      },
+      "shear-uniform-rest": {
+        "branches": [
+          {
+            "births": 18,
+            "commits": 4608,
+            "contacts": 18,
+            "deaths": 18,
+            "deferred": 2304,
+            "gcl": 1.818989403541e-15,
+            "level": 8,
+            "mixed": 7680,
+            "replay": 0.0,
+            "steps": 256,
+            "uniform": 2.22044604925e-15
+          },
+          {
+            "births": 18,
+            "commits": 9216,
+            "contacts": 18,
+            "deaths": 18,
+            "deferred": 4608,
+            "gcl": 2.273736754432e-15,
+            "level": 9,
+            "mixed": 15360,
+            "replay": 8.139092047653e-18,
+            "steps": 512,
+            "uniform": 2.442490654175e-15
+          },
+          {
+            "births": 18,
+            "commits": 18432,
+            "contacts": 18,
+            "deaths": 18,
+            "deferred": 9216,
+            "gcl": 2.160049903222e-15,
+            "level": 10,
+            "mixed": 30720,
+            "replay": 8.139092047653e-18,
+            "steps": 1024,
+            "uniform": 7.993605777301e-15
+          }
+        ],
+        "case": "shear-uniform-rest",
+        "divergence_max": [
+          0.0,
+          1.8792740845974341e-16,
+          1.8792740845974341e-16
+        ],
+        "pairs": [
+          {
+            "field": 0.0,
+            "gas": 1.202164169814e-15,
+            "signed": 5.644343326177e-14
+          },
+          {
+            "field": 0.0,
+            "gas": 6.83318857437e-15,
+            "signed": 1.411236047367e-14
+          }
+        ],
+        "sha256": "1dd7c513a3a91b683429fd0ac6c5177e4a1c5dc2f488b6beb0eac5f357f911d6"
+      },
+      "smooth-uniform-rest": {
+        "branches": [
+          {
+            "births": 0,
+            "commits": 4608,
+            "contacts": 0,
+            "deaths": 0,
+            "deferred": 1664,
+            "gcl": 0.0,
+            "level": 8,
+            "mixed": 4608,
+            "replay": 0.0,
+            "steps": 256,
+            "uniform": 2.22044604925e-16
+          },
+          {
+            "births": 0,
+            "commits": 9216,
+            "contacts": 0,
+            "deaths": 0,
+            "deferred": 3328,
+            "gcl": 0.0,
+            "level": 9,
+            "mixed": 9216,
+            "replay": 0.0,
+            "steps": 512,
+            "uniform": 2.22044604925e-16
+          },
+          {
+            "births": 0,
+            "commits": 18432,
+            "contacts": 0,
+            "deaths": 0,
+            "deferred": 6656,
+            "gcl": 0.0,
+            "level": 10,
+            "mixed": 18432,
+            "replay": 0.0,
+            "steps": 1024,
+            "uniform": 2.22044604925e-16
+          }
+        ],
+        "case": "smooth-uniform-rest",
+        "divergence_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pairs": [
+          {
+            "field": 0.0,
+            "gas": 0.0,
+            "signed": 0.0
+          },
+          {
+            "field": 0.0,
+            "gas": 0.0,
+            "signed": 0.0
+          }
+        ],
+        "sha256": "a4cb6b6b479b12823e373b947eae6f3d5bd83561de7143988df04654d0a19394"
+      }
+    },
+    "reana": {
+      "birth-uniform-rest": {
+        "branches": [
+          {
+            "births": 20,
+            "commits": 4608,
+            "contacts": 12,
+            "deaths": 0,
+            "deferred": 2304,
+            "gcl": 1.591615820512e-15,
+            "level": 8,
+            "mixed": 7680,
+            "replay": 0.0,
+            "steps": 256,
+            "uniform": 2.22044604925e-15
+          },
+          {
+            "births": 20,
+            "commits": 9216,
+            "contacts": 12,
+            "deaths": 0,
+            "deferred": 4608,
+            "gcl": 1.591615771927e-15,
+            "level": 9,
+            "mixed": 15360,
+            "replay": 8.139092047653e-18,
+            "steps": 512,
+            "uniform": 4.662936703426e-15
+          },
+          {
+            "births": 20,
+            "commits": 18432,
+            "contacts": 12,
+            "deaths": 0,
+            "deferred": 9216,
+            "gcl": 1.818989418664e-15,
+            "level": 10,
+            "mixed": 30720,
+            "replay": 0.0,
+            "steps": 1024,
+            "uniform": 3.774758283726e-15
+          }
+        ],
+        "case": "birth-uniform-rest",
+        "divergence_max": [
+          0.0,
+          5.637799426671705e-16,
+          5.637799426671705e-16
+        ],
+        "pairs": [
+          {
+            "field": 0.0,
+            "gas": 3.005830719024e-15,
+            "signed": 1.130687192715e-14
+          },
+          {
+            "field": 0.0,
+            "gas": 5.410495294244e-15,
+            "signed": 2.830474766326e-15
+          }
+        ],
+        "sha256": "48374e44999d0c437bf7327fc3676258a0ec8139537c8857e26ace5f6d240ffa"
+      },
+      "cross-uniform-rest": {
+        "branches": [
+          {
+            "births": 20,
+            "commits": 4608,
+            "contacts": 12,
+            "deaths": 20,
+            "deferred": 2304,
+            "gcl": 1.250555296909e-15,
+            "level": 8,
+            "mixed": 7680,
+            "replay": 0.0,
+            "steps": 256,
+            "uniform": 2.22044604925e-15
+          },
+          {
+            "births": 20,
+            "commits": 9216,
+            "contacts": 12,
+            "deaths": 20,
+            "deferred": 4608,
+            "gcl": 1.477928895509e-15,
+            "level": 9,
+            "mixed": 15360,
+            "replay": 0.0,
+            "steps": 512,
+            "uniform": 4.662936703426e-15
+          },
+          {
+            "births": 20,
+            "commits": 18432,
+            "contacts": 12,
+            "deaths": 20,
+            "deferred": 9216,
+            "gcl": 1.818989418664e-15,
+            "level": 10,
+            "mixed": 30720,
+            "replay": 0.0,
+            "steps": 1024,
+            "uniform": 5.773159728051e-15
+          }
+        ],
+        "case": "cross-uniform-rest",
+        "divergence_max": [
+          0.0,
+          3.4165844902460667e-16,
+          3.4165844902460667e-16
+        ],
+        "pairs": [
+          {
+            "field": 0.0,
+            "gas": 4.208071286194e-15,
+            "signed": 1.15259602126e-14
+          },
+          {
+            "field": 0.0,
+            "gas": 7.814989531504e-15,
+            "signed": 2.88656628895e-15
+          }
+        ],
+        "sha256": "e9f0db2ee94501239bad740500b27f792e767fb46257a821400c681d25f7273d"
+      },
+      "death-uniform-rest": {
+        "branches": [
+          {
+            "births": 0,
+            "commits": 4608,
+            "contacts": 0,
+            "deaths": 20,
+            "deferred": 2304,
+            "gcl": 1.477928902126e-15,
+            "level": 8,
+            "mixed": 7680,
+            "replay": 0.0,
+            "steps": 256,
+            "uniform": 2.22044604925e-15
+          },
+          {
+            "births": 0,
+            "commits": 9216,
+            "contacts": 0,
+            "deaths": 20,
+            "deferred": 4608,
+            "gcl": 1.477928937891e-15,
+            "level": 9,
+            "mixed": 15360,
+            "replay": 0.0,
+            "steps": 512,
+            "uniform": 3.774758283726e-15
+          },
+          {
+            "births": 0,
+            "commits": 18432,
+            "contacts": 0,
+            "deaths": 20,
+            "deferred": 9216,
+            "gcl": 1.70530258656e-15,
+            "level": 10,
+            "mixed": 30720,
+            "replay": 0.0,
+            "steps": 1024,
+            "uniform": 3.330669073875e-15
+          }
+        ],
+        "case": "death-uniform-rest",
+        "divergence_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pairs": [
+          {
+            "field": 0.0,
+            "gas": 3.306220267159e-15,
+            "signed": 1.188015727327e-14
+          },
+          {
+            "field": 0.0,
+            "gas": 3.747049636114e-15,
+            "signed": 2.973425295831e-15
+          }
+        ],
+        "sha256": "60e090ac61540a4bb9c31d6863cd08d9e55e588bf5cca0dbcc4b981c071626ad"
+      },
+      "offset-uniform-rest": {
+        "branches": [
+          {
+            "births": 20,
+            "commits": 4635,
+            "contacts": 24,
+            "deaths": 20,
+            "deferred": 2358,
+            "gcl": 1.818989483728e-15,
+            "level": 8,
+            "mixed": 7770,
+            "replay": 0.0,
+            "steps": 259,
+            "uniform": 1.998401444325e-15
+          },
+          {
+            "births": 20,
+            "commits": 9243,
+            "contacts": 24,
+            "deaths": 20,
+            "deferred": 4662,
+            "gcl": 1.591615769945e-15,
+            "level": 9,
+            "mixed": 15450,
+            "replay": 0.0,
+            "steps": 515,
+            "uniform": 2.6645352591e-15
+          },
+          {
+            "births": 20,
+            "commits": 18459,
+            "contacts": 24,
+            "deaths": 20,
+            "deferred": 9270,
+            "gcl": 1.591615748042e-15,
+            "level": 10,
+            "mixed": 30810,
+            "replay": 8.139092047653e-18,
+            "steps": 1027,
+            "uniform": 3.330669073875e-15
+          }
+        ],
+        "case": "offset-uniform-rest",
+        "divergence_max": [
+          0.0,
+          3.758424673553148e-16,
+          3.758424673553148e-16
+        ],
+        "pairs": [
+          {
+            "field": 0.0,
+            "gas": 3.394386246469e-15,
+            "signed": 1.149432023943e-14
+          },
+          {
+            "field": 0.0,
+            "gas": 2.604900863024e-15,
+            "signed": 2.876786539976e-15
+          }
+        ],
+        "sha256": "a01998ce406648c290374b035e368ee2fd0809dafe7175b6974a174379e693ff"
+      },
+      "shear-uniform-rest": {
+        "branches": [
+          {
+            "births": 18,
+            "commits": 4608,
+            "contacts": 18,
+            "deaths": 18,
+            "deferred": 2304,
+            "gcl": 1.81898940355e-15,
+            "level": 8,
+            "mixed": 7680,
+            "replay": 0.0,
+            "steps": 256,
+            "uniform": 2.22044604925e-15
+          },
+          {
+            "births": 18,
+            "commits": 9216,
+            "contacts": 18,
+            "deaths": 18,
+            "deferred": 4608,
+            "gcl": 2.273736754432e-15,
+            "level": 9,
+            "mixed": 15360,
+            "replay": 8.139092047653e-18,
+            "steps": 512,
+            "uniform": 2.442490654175e-15
+          },
+          {
+            "births": 18,
+            "commits": 18432,
+            "contacts": 18,
+            "deaths": 18,
+            "deferred": 9216,
+            "gcl": 2.160049903222e-15,
+            "level": 10,
+            "mixed": 30720,
+            "replay": 8.139092047653e-18,
+            "steps": 1024,
+            "uniform": 7.993605777301e-15
+          }
+        ],
+        "case": "shear-uniform-rest",
+        "divergence_max": [
+          0.0,
+          1.8792740845974341e-16,
+          1.8792740845974341e-16
+        ],
+        "pairs": [
+          {
+            "field": 0.0,
+            "gas": 1.202164169814e-15,
+            "signed": 5.644345827051e-14
+          },
+          {
+            "field": 0.0,
+            "gas": 6.83318857437e-15,
+            "signed": 1.411233997987e-14
+          }
+        ],
+        "sha256": "02baaffeb697ac08befe2277c141f8cb34c36227aabdb36dd9fe91a46c4009d4"
+      },
+      "smooth-uniform-rest": {
+        "branches": [
+          {
+            "births": 0,
+            "commits": 4608,
+            "contacts": 0,
+            "deaths": 0,
+            "deferred": 1792,
+            "gcl": 0.0,
+            "level": 8,
+            "mixed": 4608,
+            "replay": 0.0,
+            "steps": 256,
+            "uniform": 2.22044604925e-16
+          },
+          {
+            "births": 0,
+            "commits": 9216,
+            "contacts": 0,
+            "deaths": 0,
+            "deferred": 3584,
+            "gcl": 0.0,
+            "level": 9,
+            "mixed": 9216,
+            "replay": 0.0,
+            "steps": 512,
+            "uniform": 2.22044604925e-16
+          },
+          {
+            "births": 0,
+            "commits": 18432,
+            "contacts": 0,
+            "deaths": 0,
+            "deferred": 7168,
+            "gcl": 0.0,
+            "level": 10,
+            "mixed": 18432,
+            "replay": 0.0,
+            "steps": 1024,
+            "uniform": 2.22044604925e-16
+          }
+        ],
+        "case": "smooth-uniform-rest",
+        "divergence_max": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pairs": [
+          {
+            "field": 0.0,
+            "gas": 0.0,
+            "signed": 0.0
+          },
+          {
+            "field": 0.0,
+            "gas": 0.0,
+            "signed": 0.0
+          }
+        ],
+        "sha256": "048d01e1b1335a7eb2ad3a74c1301751b3a444995d481023a1bd1f491929d278"
+      }
+    }
+  },
+  "newton": {
+    "archive": "6586a0a89d2596ed67394124472b45b3ae0d6df440cd5cc3b62c6ef0fc9096c9",
+    "binary": "c6ce54b5b88f52561db9ba70e02bf8b237f0624b00c4cd31da72b2532772c85a",
+    "cargo": {
+      "1740": {
+        "log": "74a563118af86fc321d08bea56376fe3af2ec697553bc0797deb8e9c3f12c0ba",
+        "receipt": "4c43b5eee02e658e1ab57f388260a183033b89dfdaf8629d8840dea8c9a5740f",
+        "targets": 3,
+        "tests": {
+          "failed": 0,
+          "ignored": 0,
+          "passed": 3
+        }
+      }
+    },
+    "cases": {
+      "birth-uniform-rest": {
+        "log": "c0eb4040ee572d5f1470c2aa5f922747088caae098004e2555773fd88450c6d0"
+      },
+      "cross-uniform-rest": {
+        "log": "7f1cae0102525194ba80b05541085313dbfd15d3ffa3d90dffc7937b8cf6303d"
+      },
+      "death-uniform-rest": {
+        "log": "8d2dff3c468661ec1d793b68a28da1676523537ad05f28ebcd8af61ca37662b5"
+      },
+      "offset-uniform-rest": {
+        "log": "63036652aeafd001417b7079bbe4e83c7d37bf5feddf3df6af9fd429679aa660"
+      },
+      "shear-uniform-rest": {
+        "log": "1dd7c513a3a91b683429fd0ac6c5177e4a1c5dc2f488b6beb0eac5f357f911d6"
+      },
+      "smooth-uniform-rest": {
+        "log": "a4cb6b6b479b12823e373b947eae6f3d5bd83561de7143988df04654d0a19394"
+      }
+    },
+    "inputs": "ceb358a0c6814dd51f223d968a7133954261e640edc68ebc88a8c60f2b4dca90"
+  },
+  "reana": {
+    "event-build": {
+      "binary": "cf166e60760681a16a0d50686a5f89db4c7f17a2cb0769ff547e3c829f2d2862",
+      "build": "470fbe2811b3ade09c6dfb46373bbe11f8b968f132e7022b17445a54f16e3e51",
+      "commands": [
+        {
+          "command": [
+            "cargo",
+            "build",
+            "--locked",
+            "--release",
+            "-p",
+            "mhd-vector-pot",
+            "--example",
+            "topology-clocks"
+          ],
+          "sha256": "c9bcdd01a3480a460d5d262d3740c76fb3f68391ccd1c8909ae6d92dedd97dd0",
+          "status": 0
+        },
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "--release",
+            "-p",
+            "mhd-vector-pot",
+            "--test",
+            "m2c_coupled",
+            "local_event_registers"
+          ],
+          "sha256": "bf3f4f08e3ee74eb460723b1bce76a83986ded12bd72efa964f1f00571e94a50",
+          "status": 0
+        },
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "--release",
+            "-p",
+            "mhd-vector-pot",
+            "--lib",
+            "source_and_topology_do_not_interrupt"
+          ],
+          "sha256": "36f2d029b7a9238232f004ff0ca0d9cdf608a6893c25c11cc01eadefbfa1ceef",
+          "status": 0
+        },
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "--release",
+            "-p",
+            "mhd-vector-pot",
+            "--test",
+            "m2c_coupled",
+            "automatic_event_routing"
+          ],
+          "sha256": "6827d1eb0f7d1dd85c58799f52c5e4ced68d2f0cce2316088d2b91d38bd07b27",
+          "status": 0
+        }
+      ],
+      "snapshot": "f82222ca44706b3ba0450bb714d427b19ef54ac68becfa42d122b59472dfc4bf",
+      "status": "finished",
+      "test_environment": {},
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 3
+      },
+      "workflow": "b2b0a177-5029-46d0-961e-e0caed03f253"
+    },
+    "motion-regressions": {
+      "binary": "4801465159fdf85ee047aa96cd5813f34ba90930a8d2cd8717c7c62e4e143673",
+      "build": "9142911a7905881614de6a80b91bda18a722b3db321f716db9fec2960e1b6434",
+      "commands": [
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "--release",
+            "-p",
+            "moving-mesh",
+            "--test",
+            "dynamic_tessellation3",
+            "--no-run",
+            "--message-format=json"
+          ],
+          "sha256": "04145ca589d0ac9b558f9f3cdf76cba1371aefceee5eb02071cbe1ee73cfccb0",
+          "status": 0
+        },
+        {
+          "command": [
+            "mesh",
+            "--ignored",
+            "--list",
+            "--format",
+            "terse"
+          ],
+          "sha256": "66242c2235ea8c1f3bf8d5058600a3f0964ed3cbc9474461a0472fb2fecfed7d",
+          "status": 0
+        }
+      ],
+      "snapshot": "0ecd19bcb601c9c336a57918099de91f3cca7d7e61d3a2d32ac5fef6308b7f0f",
+      "status": "finished",
+      "test_environment": {},
+      "workflow": "1ba73c52-8dd9-4d88-be5b-990f6f85d7c5"
+    },
+    "restart-debug": {
+      "build": "1fc78f8a55a118cf74f75a4e0390412a0982d5b38a709a6d11f43b82b63f55c4",
+      "commands": [
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--locked",
+            "-p",
+            "mhd-vector-pot",
+            "--lib",
+            "moving3::tests::quadratic_cell_average_faces_change_the_shared_flux_and_restart_exactly",
+            "--",
+            "--exact"
+          ],
+          "sha256": "c47a4642dce0884d7cca08e1532bcf8d2b5d3a3777df8c4f496b06c30270db5e",
+          "status": 0
+        }
+      ],
+      "snapshot": "0ecd19bcb601c9c336a57918099de91f3cca7d7e61d3a2d32ac5fef6308b7f0f",
+      "status": "finished",
+      "test_environment": {},
+      "tests": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 1
+      },
+      "workflow": "2e8e1b98-9652-4442-92bd-7fdb8af673b5"
+    },
+    "suite-opt1": {
+      "build": "2584387304ea9943d9c00429fe455b0ee77a8895fa758c8521de8eb7656d55bb",
+      "commands": [
+        {
+          "command": [
+            "cargo",
+            "fmt",
+            "--check"
+          ],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0
+        },
+        {
+          "command": [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "sha256": "7a47bdfb0eeddf7c3b6b5684537463d594ad75c7929ea07087337970e0bea33c",
+          "status": 0
+        },
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--workspace",
+            "--locked",
+            "--no-fail-fast"
+          ],
+          "sha256": "c232a811e9864d9d662c4ec616c57d71f99a32bed9f153e9699643bb9b87975c",
+          "status": 0
+        }
+      ],
+      "snapshot": "b545a376af8772abb2a810b37215d58fc6f005269bea453187845b6a9600b4a7",
+      "status": "finished",
+      "test_environment": {
+        "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS": "true",
+        "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+        "CARGO_PROFILE_TEST_OVERFLOW_CHECKS": "true"
+      },
+      "tests": {
+        "failed": 0,
+        "ignored": 10,
+        "passed": 875
+      },
+      "workflow": "f1f54398-a586-4df2-882b-8ad05c6ca9be"
+    }
+  },
+  "source": "c5ed453313a328e2ed6fdc81c717572a8353b2a8",
+  "traces_sha256": "1bdf1524cfcff415aff056952b0c5e4d7b15105f3625ae371d49ab4906900a94"
+}

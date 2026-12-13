@@ -14,6 +14,15 @@ The [replay commands](../benchmarks/m4/moving-bins/RESULTS.md#build-history-and-
 include the original four-level failure. Preserve the thresholds and
 measure the time and spatial errors separately.
 
+The [changing-contact protocol](../benchmarks/m4/topology-clocks/README.md)
+uses its own registered three-level event histories. Check the actual
+births, retirements and asynchronous commits, independently scatter
+the recorded gas fluxes, and require an empty pending ledger at the
+common endpoint. Compare to the shared clock on the same trajectory and
+undo the uniform boost on physical variables. The [archive reviewer](../benchmarks/m4/topology-clocks/verify_archive.py)
+recomputes the reductions from the saved summaries and endpoint cells.
+The step-by-step ledger audit runs inside the executable.
+
 The [adaptive 3D registration](../benchmarks/m4/adaptation/README.md)
 and [measurements](../benchmarks/m4/adaptation/RESULTS.md) cover
 mass-selected refinement, conservative cell-by-cell transfers, density

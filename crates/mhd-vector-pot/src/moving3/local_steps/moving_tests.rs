@@ -397,6 +397,15 @@ fn source_and_topology_do_not_interrupt_inflight_faces() -> Result<()> {
         max_candidate_clouds: 64,
     };
     assert!(
+        run.advance_reviewed_local_event(
+            DT,
+            limits,
+            |_, _, _| panic!("unexpected clocked step"),
+            |_, _| panic!("unexpected clocked review")
+        )
+        .is_err()
+    );
+    assert!(
         run.advance_reviewed_event(
             DT,
             limits,

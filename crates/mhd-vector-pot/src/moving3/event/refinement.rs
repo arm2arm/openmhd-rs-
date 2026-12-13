@@ -361,7 +361,7 @@ impl PeriodicMhd3 {
         plan: &CertifiedEventPlan3,
         record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
     ) -> Result<EventRefinementReport3> {
-        let (report, _) = self.trial_event_refinements(plan, record)?;
+        let (report, _) = self.trial_event_refinements(plan, None, record)?;
         Ok(report)
     }
 
@@ -374,7 +374,17 @@ impl PeriodicMhd3 {
         record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
         review: impl FnOnce(&EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
     ) -> Result<EventRefinementReport3> {
-        let (report, finest) = self.trial_event_refinements(plan, record)?;
+        self.commit_event_clocks(plan, None, record, review)
+    }
+
+    pub(in crate::moving3) fn commit_event_clocks(
+        &mut self,
+        plan: &CertifiedEventPlan3,
+        caps: Option<&[f64]>,
+        record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
+        review: impl FnOnce(&EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
+    ) -> Result<EventRefinementReport3> {
+        let (report, finest) = self.trial_event_refinements(plan, caps, record)?;
         if !report.within_candidate_tolerance
             || report.branches[2].max_relative_corrector_sweep > FINEST_SWEEP_TOLERANCE
         {
@@ -388,11 +398,20 @@ impl PeriodicMhd3 {
     fn trial_event_refinements(
         &self,
         plan: &CertifiedEventPlan3,
+        caps: Option<&[f64]>,
         mut record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
     ) -> Result<(EventRefinementReport3, PeriodicMhd3)> {
         let mut coarse = self.certified_event_branch(LEVELS[0], plan)?;
         let mut middle = self.certified_event_branch(LEVELS[1], plan)?;
         let mut fine = self.certified_event_branch(LEVELS[2], plan)?;
+        if let Some(caps) = caps {
+            for (branch, level) in [&mut coarse, &mut middle, &mut fine]
+                .into_iter()
+                .zip(LEVELS)
+            {
+                branch.registers = Some(super::EventRegisters::new(self, plan, level, caps)?);
+            }
+        }
         let scales = Scales::new(self, plan.clock.stage(plan.clock.ticks())?.elapsed_arg)?;
         let mut branches = LEVELS.map(EventBranchSummary3::new);
         let mut cm = EventExchangeDifference3::default();

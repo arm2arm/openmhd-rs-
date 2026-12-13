@@ -5,7 +5,7 @@ use super::*;
 mod adaptive;
 mod coupling;
 pub use adaptive::AdaptiveSteps3;
-pub use coupling::{MovingKdk3, MovingKick3};
+pub use coupling::{MovingAdvance3, MovingKdk3, MovingKick3};
 use mhd_io::{Decoder, Encoder, seal, unseal};
 
 pub(super) const FORMAT: u64 = 0x4d34_4d56_0000_0001;

@@ -573,3 +573,121 @@ fn mixed_clocks_bracket_a_reviewed_synchronous_interval() -> Result<()> {
     assert_eq!(run.checkpoint_bytes(TAG)?, restart.checkpoint_bytes(TAG)?);
     Ok(())
 }
+
+// Stop as soon as both fast and slow owner boundaries have occurred. A
+// recorder rejection must discard the entire private three-level trial.
+#[test]
+fn local_event_registers_close_by_owner_and_roll_back_on_record_error() -> Result<()> {
+    use local_steps::MovingSteps3;
+    let sites = sites();
+    let base = PeriodicMhd3::new(domain(), &sites, flow(&sites), model(), init)?;
+    let dt = 1. / 256.;
+    let limits = CertifiedEventLimits3 {
+        max_owner_images: 100_000,
+        topology: FaceTopologyLimits3 {
+            fraction_bits: 52,
+            max_minors: 80_000,
+            max_root_occurrences: 16_000,
+            max_basis_checks: 20_000_000,
+        },
+        max_candidate_clouds: 1,
+    };
+    let caps = (0..27)
+        .map(|i| if i % 3 == 1 { dt / 2. } else { dt })
+        .collect();
+    let mut run = MovingSteps3::new(base, MeshMotion3::Prescribed, dt, dt, 100_000)?
+        .with_cell_step_caps(caps)?;
+    let before = run.checkpoint_bytes(b"clocks")?;
+    let mut observed = [0; 3];
+    let error = run
+        .advance_reviewed_local_event(
+            dt,
+            limits,
+            |level, step, sim| {
+                let i = usize::from(level - 8);
+                observed[i] += 1;
+                let c = step.clocks.as_ref().unwrap();
+                assert_eq!(c.births + c.deaths, 0);
+                assert!(c.mixed_faces > 0);
+                for (j, gas) in sim.primitives().iter().enumerate() {
+                    let fast = j % 3 == 1;
+                    assert_eq!(c.committed[j], fast || observed[i] % 2 == 0);
+                    assert_eq!(c.pending[j] == [0.; 5], c.committed[j]);
+                    assert!((gas.density - 1.).abs() < 1e-10 && (gas.pressure - 1.).abs() < 1e-10);
+                }
+                if observed[2] == 2 {
+                    return Err("stop after slow close".into());
+                }
+                Ok(())
+            },
+            |_, _| panic!("rejected before review"),
+        )
+        .unwrap_err();
+    assert_eq!(error.to_string(), "stop after slow close");
+    assert_eq!(observed, [1, 1, 2]);
+    assert_eq!(before, run.checkpoint_bytes(b"clocks")?);
+    Ok(())
+}
+
+#[test]
+fn automatic_event_routing_preserves_smooth_ticks_and_budget_errors() -> Result<()> {
+    use local_steps::{MovingAdvance3, MovingSteps3};
+    let mut generators = sites();
+    let dt = 1. / 256.;
+    let limits = CertifiedEventLimits3 {
+        max_owner_images: 100_000,
+        topology: FaceTopologyLimits3 {
+            fraction_bits: 52,
+            max_minors: 80_000,
+            max_root_occurrences: 16_000,
+            max_basis_checks: 20_000_000,
+        },
+        max_candidate_clouds: 0,
+    };
+    let caps: Vec<_> = (0..27)
+        .map(|i| if i % 3 == 1 { dt / 2. } else { dt })
+        .collect();
+    let sim = PeriodicMhd3::new(domain(), &generators, flow(&generators), model(), init)?;
+    let mut ordinary = MovingSteps3::new(sim, MeshMotion3::Prescribed, dt, dt, 100_000)?
+        .with_cell_step_caps(caps.clone())?;
+    let (mut routed, _) = MovingSteps3::from_checkpoint(&ordinary.checkpoint_bytes(b"")?)?;
+    while !ordinary.is_finished() {
+        let expected = ordinary.advance()?;
+        let MovingAdvance3::Tick(actual) = routed.advance_resolving_events(
+            limits,
+            |_, _, _| panic!("smooth event record"),
+            |_, _| panic!("smooth review"),
+        )?
+        else {
+            panic!("unexpected topology route")
+        };
+        assert_eq!(expected, *actual);
+        assert_eq!(
+            ordinary.checkpoint_bytes(b"")?,
+            routed.checkpoint_bytes(b"")?
+        );
+    }
+    generators[13].position[0] -= dt / 16.;
+    let mut speed: BTreeMap<_, _> = generators.iter().map(|g| (g.id, [0.; 3])).collect();
+    speed.get_mut(&generators[13].id).unwrap()[0] = 0.125;
+    let sim = PeriodicMhd3::new(domain(), &generators, speed, model(), init)?;
+    let mut crossing = MovingSteps3::new(sim, MeshMotion3::Prescribed, dt, dt, 100_000)?
+        .with_cell_step_caps(caps)?;
+    let initial = crossing.checkpoint_bytes(b"original")?;
+    let e = crossing
+        .advance_resolving_events(
+            limits,
+            |_, _, _| panic!("unplanned record"),
+            |_, _| panic!("unplanned review"),
+        )
+        .unwrap_err();
+    assert!(
+        matches!(
+            e.downcast_ref::<GeometryError3>(),
+            Some(GeometryError3::ResourceLimit("materialized event clouds"))
+        ),
+        "{e:?}"
+    );
+    assert_eq!(initial, crossing.checkpoint_bytes(b"original")?);
+    Ok(())
+}

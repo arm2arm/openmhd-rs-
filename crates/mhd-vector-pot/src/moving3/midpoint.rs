@@ -247,6 +247,7 @@ impl PeriodicMhd3 {
             dt,
             &bg,
             StageUpdate {
+                clocks: None,
                 next: None,
                 sweep: &sweep,
                 increment: Some(&increment),

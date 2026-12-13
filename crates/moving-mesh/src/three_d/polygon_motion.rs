@@ -268,7 +268,7 @@ impl PrescribedPolygonRates3 {
         Ok((rates, faces))
     }
 
-    /// Convert the positive rectangles' raw moment derivatives to the
+    /// Convert the positive polygons' raw moment derivatives to the
     /// normalized quantities used in the ordinary moving-curl construction.
     pub fn from_cartesian_departure<const N: usize>(
         support: &SupportedGeometry3,

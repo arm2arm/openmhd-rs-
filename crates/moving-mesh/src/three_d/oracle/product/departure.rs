@@ -1,4 +1,5 @@
 //! Analytic face rates at a Cartesian epoch, with exact comparisons of active bounds.
+mod polygon;
 use super::{Product, Result, key, separation};
 use crate::three_d::{
     FaceKey3, GeometryError3, Image3, MotionRates3, SupportedGeometry3, Vec3,
