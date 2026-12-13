@@ -45,6 +45,14 @@ maximum potential jump at an edit from 2.75e−5 to 3.15e−14. Keeping
 the correction fixed while translating the matter by a grid spacing
 changed a force component by 0.0306. Keep the method experimental.
 
+The [moving correction](../benchmarks/m4/adaptation/volume/transport/README.md)
+preserved the small edit jump. A whole-spacing shift then changed
+accelerations by at most 4.00e−15 in the replay. A smaller fractional
+shift during evolution still changed particle acceleration by 9.08e−5.
+The uncorrected PM force showed the same effect. Test both species on
+a translating grid and resolve the remaining gravity work error before
+qualifying bulk motion.
+
 The [local event solver](../benchmarks/m4/topology-clocks/RESULTS.md#combined-result)
 passed **24 of 24 cases on both platforms** with the same final code.
 It retains pending gas transfers by cell ID through changing contacts.
@@ -743,9 +751,11 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   have now been compared through four shared gravity intervals.
   At 8³ the respective gas acceleration RMS differences from the
   uncorrected integral were 1.464 and 0.006211. Both differences grew
-  with finer PM sampling. Resolve motion of the correction, measure
-  long-time errors and bound storage at larger cell counts before
-  repeating with expansion and short forces.
+  with finer PM sampling. The [centroid transport test](../benchmarks/m4/adaptation/volume/transport/README.md)
+  now covers periodic translation, shear and mass changes. It leaves
+  grid dependence and energy drift in the short two-species runs.
+  Measure long-time errors and bound storage at larger cell counts
+  before repeating with expansion and short forces.
 
 The first target for joint collapse is non-radiative gas plus dark
 matter. Star formation is a later C3 question. A regularized mesh

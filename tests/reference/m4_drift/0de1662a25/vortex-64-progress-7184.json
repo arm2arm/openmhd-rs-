@@ -1,0 +1,58 @@
+{
+  "source": "0de1662a253e1eb9ddb235d657f79f85f7836ca9",
+  "date": "2026-12-13",
+  "target_time": 1,
+  "endpoint_review": "pending",
+  "charts": {
+    "fixed": {
+      "first": 6672,
+      "last": 7184,
+      "time": 0.7060139969649685,
+      "metrics": {
+        "through_event": 7184,
+        "synchronized_time": 0.7060139969649685,
+        "min_density": 0.028775847801409727,
+        "min_pressure": 0.004475572554090829,
+        "budget": 6.948671136424824e-12,
+        "projection": 9.59080998366718e-13,
+        "cells": 772474592,
+        "posts": 2345009136,
+        "mixed_posts": 110341440,
+        "samples": 2345009136,
+        "solves": 5649727488,
+        "projections": 7184,
+        "intervals": 1796,
+        "mixed_intervals": 1796,
+        "pending_peak": 28980
+      },
+      "trace": "208cd0fadba314ca4c046314a2246e51bd39fc2c3b67d2d73ca146af884b3346",
+      "checkpoint": "2a51719346e35933358feb0f9a26284a8ab6be82af9e95eaffdb8c946b3bb189",
+      "parent": "5692b8439d0d682fb2a1e51c6c26571b0c27cd7e78e800887f2b8c6f1043eb4e"
+    },
+    "rigid-rest": {
+      "first": 6672,
+      "last": 7184,
+      "time": 0.6908715293606731,
+      "metrics": {
+        "through_event": 7184,
+        "synchronized_time": 0.6908715293606731,
+        "min_density": 0.029281287518789115,
+        "min_pressure": 0.004531407760740636,
+        "budget": 6.944527548649218e-12,
+        "projection": 1.026379329267704e-12,
+        "cells": 789068743,
+        "posts": 2399553559,
+        "mixed_posts": 129389320,
+        "samples": 2399553559,
+        "solves": 5649727488,
+        "projections": 7184,
+        "intervals": 1796,
+        "mixed_intervals": 1796,
+        "pending_peak": 36530
+      },
+      "trace": "f9deb6585ccc331fb58b647ac9a8e453e9aaf80942187ed4d6b93ef158e16e5a",
+      "checkpoint": "99cb987ad190ab869bf6aaa23a95ee2f0bed9da6544a974c5282be7b426ddb00",
+      "parent": "5dec4617635fdbdd4231fe4bafa72b70192f02c310b60b17807c7b7db78788f9"
+    }
+  }
+}

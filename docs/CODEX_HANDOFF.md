@@ -2,6 +2,24 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Moving gravity correction, 13 December 2026 UTC
+
+The [transport runs and phase replay](../benchmarks/m4/adaptation/volume/transport/README.md)
+at `46fb6a0b41` keep the correction from the last successful edit
+and evaluate it using current gas masses and unwrapped centroid
+motion. This is an optional approximation on a stationary PM grid.
+Both builds reproduced restart traces. Whole-grid shifts passed,
+but the 8³ fractional boosts exposed a change of about 9e−5 in a
+particle acceleration component. Independently sampling gas volumes
+and particles at a common grid offset removed the effect on saved
+states. The short unboosted 8³ run still had ΔE = −5.78e−8.
+
+Next test a prescribed translating PM grid at both kicks and at
+each edit. Include grid motion since the fit in the displacement
+and bind the frame at restart. Keep the laboratory controls.
+Check the work discrepancy, local heating and the changing-contact
+case independently. No production default or gate changed.
+
 ## Adaptive PM remap, 13 December 2026 UTC
 
 The [remap comparison](../benchmarks/m4/adaptation/volume/remap/README.md)

@@ -1,0 +1,111 @@
+{
+  "source": "46fb6a0b4171771a4133b1bb610bd6c0bc58d442",
+  "motion": {
+    "log": "42b36edab931a2c066d617f9d1dfe6afb15287e8bae0dfd84ddb04cc4c215aa0",
+    "elapsed": 30.707380739000655
+  },
+  "restart": {
+    "log": "892c4818f2f81c76b93cce045716726d2f2a713db4a176056bce6373cb000fd7",
+    "elapsed": 145.73232760999963
+  },
+  "geometry": {
+    "bounded_h1024": "8844da271227f1c39813127bdbdf24f276b3b78a0ed3407750814576a635a531",
+    "bounded_h128": "997392a2a9f346255459f14161f4ab67c4f54132e8bd464ccfe3c57a32acff0e",
+    "bounded_h256": "98f0e4c42156dbaa048e7a1cecbc83610ab3fd9549164bbfb0765b62c379705b",
+    "bounded_h512": "6a8c6b47a5973d1fdd28b7a8572085045bf667bb719fb825c94c477e1affa392",
+    "periodic_h1024": "9ae47fcfd3714c5700153ceea066ab547b83214471f499504856df3a4e5c8cae",
+    "periodic_h128": "3bf06001bcd4201e9ff729fa3af33fb82a344b4e57e1dbe8b03e7885b70113e6",
+    "periodic_h256": "46ca2230d42913b18929862151d741c770dc25967d3156332d03fd63448edc34",
+    "periodic_h512": "9e809c45206204070b92ad9cd2aa9a0299d1796dfa27649eeea223530eddbf75",
+    "rigid_4_cubed_multiple_wraps": "325b51843bb1432fc44bb368a439622d4df7bde451349db2990e47a5d2b5d806",
+    "rigid_8_cubed_multiple_wraps": "dfe205c36346ee218d4330371187e310e4abd1b5df28abf32f7cf283a81fdf75"
+  },
+  "binary": "ed3ec91ce0c099b49a76eaec6e19f3e68c8c845d670b201b8b06bdf7ffafc612",
+  "workspace": {
+    "suite_count": 70,
+    "passed": 889,
+    "ignored_run_separately": 10,
+    "log": "9af005d7fc0230c8b37045fa5b75c1f8600ce585997f9524616353e970006471",
+    "inventory_sha256": "17f4a332797d695c49f5a040a326f025ecfb7ad9b2cd342b3d7d2b2e5a128cce"
+  },
+  "mpi": {
+    "workflow": "636dcb66-7942-49f6-a8ef-00cb91efc7df",
+    "command": [
+      "cargo",
+      "test",
+      "--manifest-path",
+      "apps/openmhd-mpi/Cargo.toml",
+      "--all-targets",
+      "--all-features",
+      "--locked",
+      "--no-fail-fast"
+    ],
+    "status": 0,
+    "passed": 25,
+    "log": "91f942f14669c2a6327e4746accfcf9280a3af485985b02d26b36ed1ddaa076b",
+    "tests": [
+      "coupled::budget::tests::bad_work_rejects_the_whole_kick",
+      "coupled::budget::tests::face_work_replaces_both_kicks_and_seals_the_choice",
+      "coupled::budget::tests::two_face_orientations_share_the_same_periodic_layer_value",
+      "coupled::crossing::tests::crossing_has_a_distinct_clock_and_restart",
+      "coupled::crossing::tests::exact_sheet_starts_ordered_with_uniform_gas_entropy",
+      "coupled::restart::tests::resume_between_scheduled_outputs_matches_the_uninterrupted_run",
+      "coupled::restart::tests::stop_is_absolute_and_cadence_does_not_change_the_clock",
+      "coupled::tests::changing_the_face_policy_requires_a_matching_native_state",
+      "coupled::tests::grid_size_respects_compiled_geometry_capacity",
+      "coupled::tests::opened_tree_matches_bucket_force_on_the_joint_catalogue",
+      "coupled::tests::sealing_binds_both_clocks_and_all_particles",
+      "coupled::tests::softening_is_explicit_and_bound_to_the_native_restart",
+      "coupled::tests::uniform_expansion_keeps_comoving_pressure_and_centroids",
+      "initial::tests::both_live_profiles_match_their_mass_quantiles",
+      "joint::tests::deposit_and_gather_are_transposes_across_two_edits",
+      "joint::tests::opening_drifts_once_and_both_impulses_do_work",
+      "planar_gas::refine::tests::seam_and_interior_insertions_retain_every_integral",
+      "planar_gas::tests::lloyd_drifts_preserve_uniform_states_and_improve_centering",
+      "planar_gas::tests::packet_and_direct_drift_agree_through_lloyd_correction",
+      "planar_gas::tests::reciprocal_gas_and_dark_matter_kick_preserves_heat_and_total_momentum",
+      "reference::local_steps::tests::drift_mixed_clock_restart_preserves_all_events_and_cached_solution",
+      "reference::local_steps::tests::restart_schema_distinguishes_clock_law_and_selected_flux",
+      "reference::tests::mass_frame_matches_independent_box_integrals_in_each_chart",
+      "rejects_partial_or_corrupt_continuation",
+      "voronoi::tests::bounded_area_and_reciprocal_compression"
+    ]
+  },
+  "active": {
+    "workflow": "590eb467-dff1-464d-b79a-9d1673338fc5",
+    "slurm": "9a65580e8e0972df9de3d42799cec0788287c9ea54131e4d53c7896851a3d2fc",
+    "reana": "349188ee2ac9d990a0230022adfa58b74a4852babd22de2d91362d681235f100",
+    "workers": 10,
+    "replay_abs": 1e-12,
+    "replay_rel": 1e-10,
+    "platform_error": 1.1310397063368782e-15,
+    "archive_index": "07fac89641de785e3d2ff65d6f70cc35470d8b29c766814eaf74c8db7f94f6b5",
+    "review": "38c1fd6a6650789a8f73d77addd4fcc43fb95983b178eb888d3a7ab5647e88ab"
+  },
+  "translation": {
+    "n": [
+      8,
+      16,
+      32
+    ],
+    "rms": [
+      0.013456324687089703,
+      0.003396714631368366,
+      0.000851228105838991
+    ],
+    "order": [
+      1.986072498760069,
+      1.9965223263555973
+    ]
+  },
+  "phase": {
+    "workflow": "6664a5a5-568b-4319-af70-3fac27c7ea50",
+    "slurm": "56bcf290ad1021f22166841ce5753d8ab8c3262c27787bb0602485bce1e7577e",
+    "reana": "f41ba8ee262df9bdb2a2f1f2a8ca40f6ace4dc0c515d5ec015380bb378a23540",
+    "workers": 10,
+    "replay_abs": 1e-12,
+    "replay_rel": 1e-10,
+    "review": "4b3622e7b217e148245f406a46cfaa128600b7f66b7d63e30c9e1cd56242e61e",
+    "archive_index": "07fac89641de785e3d2ff65d6f70cc35470d8b29c766814eaf74c8db7f94f6b5"
+  }
+}

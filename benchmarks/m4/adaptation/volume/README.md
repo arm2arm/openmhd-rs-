@@ -7,6 +7,9 @@ The [adaptive remap comparison](remap/README.md) follows two
 assignments under actual forces. Constraining the gas mass at PM
 nodes suppressed the jump during an edit. A displacement control
 exposed sensitivity to motion relative to the stored correction.
+The [motion experiment](transport/README.md) updates the correction
+at both gravity kicks. Its signed boosts separate the effect of this
+update from that of the matter's position on the gravity grid.
 
 The optional Rust [volume assignment](../../../../crates/cosmology/src/mesh/volume.rs)
 integrates cloud-in-cell (CIC) weights over the actual periodic

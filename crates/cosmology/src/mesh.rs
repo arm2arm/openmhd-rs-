@@ -12,7 +12,9 @@ pub use energy::MeshEnergy;
 use rayon::prelude::*;
 use rustfft::{Fft, FftPlanner, num_complex::Complex64};
 use std::{f64::consts::PI, sync::Arc};
-pub use volume::{CicBalance, RemapReport, VolumeCic, VolumeEnergy, VolumeForces};
+pub use volume::{
+    CicAnchor, CicBalance, CicOrigin, RemapReport, VolumeCic, VolumeEnergy, VolumeForces,
+};
 
 // Transpose eight neighbouring lines at a time for contiguous grid access.
 const FFT_BATCH: usize = 8;
