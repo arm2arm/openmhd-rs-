@@ -2,6 +2,21 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Work on accepted face transfers, 13 December 2026 UTC
+
+The [optional gravity work audit](../benchmarks/m4/adaptation/volume/work/README.md)
+at `8d3cca55dc` reproduced the gas integrals and volume at roundoff
+across mixed and equal clocks. Keep the original energy and momentum
+updates. Both diagnostic gas allocations increased the worst local
+drop in P/ρ^γ. Compare entropy flux on stationary, fluid-driven and
+regularized moving meshes before attributing this to heating or cooling.
+
+For the volume-based changing-contact control, the difference between
+the applied spectral force and the gradient along the particle drift
+accounts for +4.27e−4 of work. Replacing only the particle force would
+change one component of the net impulse by up to 9.77e−5 per interval.
+Compare forces that retain reciprocity. M4 and C2 remain open.
+
 ## Translating gravity grid, 13 December 2026 UTC
 
 The [two-species grid test](../benchmarks/m4/adaptation/volume/grid/README.md)
@@ -83,6 +98,17 @@ change in neighbors. Keep both definitions of the mesh potential in the
 work audit. They give a different sign for the particle residual.
 Vary force resolution separately from the kick interval for each
 new assignment before considering any change to the energy update.
+
+## 64³ local vortex endpoints, 13 December 2026 UTC
+
+The [registered local runs](../benchmarks/m4/drift-steps/scale/RESULTS.md)
+at `0de1662a25` reached t = 1 in both charts. The 78 accuracy checks
+passed, including 26 repeated synchronized-to-CT128 comparisons.
+nnewl2 and REANA replayed all 21,582 events and rejected 14 altered
+records. The original pressure-blended failures under #105 stand.
+Keep this result scoped to regular fixed and rigid-rest meshes. Next
+measure cost at matched accuracy and preserve a common magnetic time
+when reducing the number of face solves.
 
 ## Changing contacts and gas clocks, 13 December 2026 UTC
 

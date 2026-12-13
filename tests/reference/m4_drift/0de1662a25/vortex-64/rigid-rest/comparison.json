@@ -1,0 +1,332 @@
+{
+  "frame": "rigid-rest",
+  "freeze": "9f39fc1d5c6feaaa4d70553b8cf847058976fbd7079389fc56c56525203d8771",
+  "local_evaluated": true,
+  "ct": {
+    "n": 128,
+    "cycle": 1467,
+    "min_density": 0.05994771544314948,
+    "min_pressure": 0.02094983594116066,
+    "max_abs_staggered_divergence": 1.5005635622955538e-12,
+    "staggered_divergence_rms": 1.556641662876078e-13
+  },
+  "global_coverage": {
+    "source_cells": 262144,
+    "target_cells": 4096,
+    "positive_intersections": 262144,
+    "exact_source_and_target_volume": true,
+    "max_native_volume_error": 0.0,
+    "frame_velocity": [
+      0.5,
+      -0.25,
+      0.125
+    ],
+    "frame_translation": [
+      "1/2",
+      "-1/4",
+      "1/8"
+    ],
+    "input_conserved": [
+      0.2210485320720769,
+      1.1180040810368714e-18,
+      -1.2318903077731722e-18,
+      -2.443309549746882e-19,
+      0.3535978436974571
+    ],
+    "projected_conserved": [
+      0.2210485320720769,
+      1.1132130509289642e-18,
+      -1.2245780311582034e-18,
+      -2.572184289182644e-19,
+      0.3535978436974571
+    ],
+    "normalized_conserved_error": [
+      0.0,
+      1.2117562841943685e-20,
+      1.8494346602690292e-20,
+      3.2595239826913437e-20,
+      0.0
+    ],
+    "snapshot_sha256": "e905c492d2e5ed33960e9603d788635bf636003e7a6a94193fd293cdc30df0c7"
+  },
+  "global_ct": {
+    "Bcc1": {
+      "value": 0.029028374404480622,
+      "limit": 0.03228523196418396,
+      "passed": true
+    },
+    "Bcc2": {
+      "value": 0.027536344134673388,
+      "limit": 0.03224199433352685,
+      "passed": true
+    },
+    "Bcc3": {
+      "value": 0.011420109440035688,
+      "limit": 0.013500462013939993,
+      "passed": true
+    },
+    "Etot": {
+      "value": 0.016132628427752926,
+      "limit": 0.0180414319907839,
+      "passed": true
+    },
+    "dens": {
+      "value": 0.009517175762115974,
+      "limit": 0.012258099429967471,
+      "passed": true
+    },
+    "gas_energy": {
+      "value": 0.01652481151337215,
+      "limit": 0.01995100153159258,
+      "passed": true
+    },
+    "magnetic_energy": {
+      "value": 0.006710318681085811,
+      "limit": 0.009661286281459541,
+      "passed": true
+    },
+    "magnetic_vector": {
+      "value": 0.04743782555989797,
+      "limit": 0.05387457531279516,
+      "passed": true
+    },
+    "mom1": {
+      "value": 0.014683713077455742,
+      "limit": 0.014968906661992082,
+      "passed": true
+    },
+    "mom2": {
+      "value": 0.0133694594950823,
+      "limit": 0.016906394480023554,
+      "passed": true
+    },
+    "mom3": {
+      "value": 0.005600442331000799,
+      "limit": 0.007675575902956388,
+      "passed": true
+    },
+    "press": {
+      "value": 0.010524733283863184,
+      "limit": 0.014438357444550205,
+      "passed": true
+    },
+    "spectrum": {
+      "value": 0.0030593748429633156,
+      "limit": 0.0033339510934849597,
+      "passed": true
+    }
+  },
+  "final_checkpoint": "559a784cce4ca84800dc4ccba24aacc580068f4e5c4b8131ca40a056cf2dc677",
+  "events_sha256": "78fb12d4478229b733bcf287418dbacd5d1415a742e87b3071023a0b687f90c0",
+  "local_coverage": {
+    "source_cells": 262144,
+    "target_cells": 4096,
+    "positive_intersections": 262144,
+    "exact_source_and_target_volume": true,
+    "max_native_volume_error": 0.0,
+    "frame_velocity": [
+      0.5,
+      -0.25,
+      0.125
+    ],
+    "frame_translation": [
+      "1/2",
+      "-1/4",
+      "1/8"
+    ],
+    "input_conserved": [
+      0.2210485320720769,
+      1.4533894234801717e-18,
+      -2.5521367398568086e-18,
+      1.1858626697682715e-19,
+      0.3535978436974571
+    ],
+    "projected_conserved": [
+      0.2210485320720769,
+      1.369705215269407e-18,
+      -2.526904422451491e-18,
+      1.468477197853139e-19,
+      0.3535978436974571
+    ],
+    "normalized_conserved_error": [
+      0.0,
+      2.1165566256798321e-19,
+      6.381804850321998e-20,
+      7.147939434700414e-20,
+      0.0
+    ],
+    "snapshot_sha256": "505748deec27f54ec740fcf174b0809e5004e249c014d076d59d41b28a6d6032"
+  },
+  "diagnostics": {
+    "events": 10941,
+    "worst_budget": 6.944527548649218e-12,
+    "min_density": 0.029281287518789115,
+    "min_pressure": 0.004531407760740636,
+    "max_projection": 1.026379329267704e-12,
+    "divergence": {
+      "cell_ls": 0.02569954412231796,
+      "face_mean": 0.025699544122317966,
+      "face_limited": 0.027012951813555165
+    },
+    "totals": [
+      0.2210485320720769,
+      -0.11052426603603845,
+      0.05526213301801922,
+      -0.02763106650900961,
+      0.38986361849053225
+    ],
+    "scales": [
+      0.2210485320736004,
+      0.4151596815111839,
+      0.4151596815111839,
+      0.4151596815111839,
+      0.38986361849053
+    ],
+    "endpoint": "f6234a35bea62ea3ab4328289a37f9ca2eecfac4381d386ed7d16f7abd73175e",
+    "cell_closes": 1151485477,
+    "posts": 3518624263,
+    "mixed_posts": 256671328,
+    "samples": 3519410695,
+    "riemann_calls": 8605138944,
+    "projections": 10942,
+    "pending_peak": 41740,
+    "mixed_intervals": 2735,
+    "syncs": 2736,
+    "mixed_fraction": 0.9996345029239766
+  },
+  "local_global": {
+    "Bcc1": {
+      "value": 1.1063949775393992e-05,
+      "limit": 0.03228523196418396,
+      "passed": true
+    },
+    "Bcc2": {
+      "value": 1.3837737344409425e-05,
+      "limit": 0.03224199433352685,
+      "passed": true
+    },
+    "Bcc3": {
+      "value": 5.6954563253237095e-06,
+      "limit": 0.013500462013939993,
+      "passed": true
+    },
+    "Etot": {
+      "value": 9.58074524263968e-06,
+      "limit": 0.0180414319907839,
+      "passed": true
+    },
+    "dens": {
+      "value": 4.855000078223259e-06,
+      "limit": 0.012258099429967471,
+      "passed": true
+    },
+    "gas_energy": {
+      "value": 9.157090269049762e-06,
+      "limit": 0.01995100153159258,
+      "passed": true
+    },
+    "magnetic_energy": {
+      "value": 2.9612816260005357e-06,
+      "limit": 0.009661286281459541,
+      "passed": true
+    },
+    "magnetic_vector": {
+      "value": 2.119446053129051e-05,
+      "limit": 0.05387457531279516,
+      "passed": true
+    },
+    "mom1": {
+      "value": 6.471089196417636e-06,
+      "limit": 0.014968906661992082,
+      "passed": true
+    },
+    "mom2": {
+      "value": 6.744147563017745e-06,
+      "limit": 0.016906394480023554,
+      "passed": true
+    },
+    "mom3": {
+      "value": 3.2494432860607757e-06,
+      "limit": 0.007675575902956388,
+      "passed": true
+    },
+    "press": {
+      "value": 5.7393826110034374e-06,
+      "limit": 0.014438357444550205,
+      "passed": true
+    },
+    "spectrum": {
+      "value": 7.444543382950563e-07,
+      "limit": 0.0033339510934849597,
+      "passed": true
+    }
+  },
+  "local_ct": {
+    "Bcc1": {
+      "value": 0.029030117129624722,
+      "limit": 0.03228523196418396,
+      "passed": true
+    },
+    "Bcc2": {
+      "value": 0.02753961222022008,
+      "limit": 0.03224199433352685,
+      "passed": true
+    },
+    "Bcc3": {
+      "value": 0.011420528923497942,
+      "limit": 0.013500462013939993,
+      "passed": true
+    },
+    "Etot": {
+      "value": 0.01613174950307912,
+      "limit": 0.0180414319907839,
+      "passed": true
+    },
+    "dens": {
+      "value": 0.009516669518813862,
+      "limit": 0.012258099429967471,
+      "passed": true
+    },
+    "gas_energy": {
+      "value": 0.01652388782381596,
+      "limit": 0.01995100153159258,
+      "passed": true
+    },
+    "magnetic_energy": {
+      "value": 0.006710563692704775,
+      "limit": 0.009661286281459541,
+      "passed": true
+    },
+    "magnetic_vector": {
+      "value": 0.047441589805791905,
+      "limit": 0.05387457531279516,
+      "passed": true
+    },
+    "mom1": {
+      "value": 0.014685269987409136,
+      "limit": 0.014968906661992082,
+      "passed": true
+    },
+    "mom2": {
+      "value": 0.013369802201210056,
+      "limit": 0.016906394480023554,
+      "passed": true
+    },
+    "mom3": {
+      "value": 0.005600304336481004,
+      "limit": 0.007675575902956388,
+      "passed": true
+    },
+    "press": {
+      "value": 0.010524512871899764,
+      "limit": 0.014438357444550205,
+      "passed": true
+    },
+    "spectrum": {
+      "value": 0.0030592948328839274,
+      "limit": 0.0033339510934849597,
+      "passed": true
+    }
+  },
+  "passed": true
+}

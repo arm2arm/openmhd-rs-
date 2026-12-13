@@ -62,7 +62,7 @@ solver as equal amounts of work.
 | M2a/b · 3D geometry and operators | [Static geometry](galaxy/M2A_FINALIZATION_STATUS.md) and [revision 2 spatial operators](galaxy/M2B_STATIC_OPERATORS.md) accepted in scope. | Keep the failed original O02 result and independent divergence diagnostics. |
 | 🟢 Moving Voronoi mesh · smooth periodic 3D | [Fluid velocities and predictive Lloyd corrections](../benchmarks/m4/moving-bins/RESULTS.md#where-the-mesh-moves) passed the independent 4³ irregular and plane-constrained 8³ tests. [Regular waves](galaxy/M2C_GATE_STATUS.md) and a [69-cell transient face](../benchmarks/m2/events/COUPLED.md) have separate evidence. | Full-period jittered and deforming waves, extra boost windows, repeated nonlinear topology changes and complete stage records. |
 | M2c · shocks and transport | See the six-case recovery below. [Planar motion](../benchmarks/m2/planar-motion/README.md) completed 12 regularized/control comparisons. The [new wave and shock runs](../benchmarks/m4/moving-bins/RESULTS.md#analytical-wave-and-shock) with equal and mixed clocks passed 24/24 checks. | Qualify general fluid-driven deformation separately from periodic Cartesian results. |
-| 🟢 Individual timesteps · gas and MHD | [Four levels, automatic CFL and deferred flux](../benchmarks/m4/moving-bins/RESULTS.md#which-clocks-were-tested) passed on moving volumes. The wave's time orders were 2.01–2.08. Two pending restarts matched serial across 4 → 96 ranks. Both [16³ Drift cases](../benchmarks/m4/drift-steps/README.md#quarter-time-comparison) reached t = 1/4. | Reduce the [35–38% extra face work](../benchmarks/m4/drift-steps/README.md#measured-cost-at-comparable-accuracy) at matched accuracy. Test independent gravity clocks. The original varying-cap ladder passed three of eight. |
+| 🟢 Individual timesteps · gas and MHD | [Four levels, automatic CFL and deferred flux](../benchmarks/m4/moving-bins/RESULTS.md#which-clocks-were-tested) passed on moving volumes. The wave's time orders were 2.01–2.08. Two pending restarts matched serial across 4 → 96 ranks. Both [64³ Drift vortices](../benchmarks/m4/drift-steps/scale/RESULTS.md) passed the frozen field and spectrum checks at t = 1. | Reduce the [35–38% extra face work](../benchmarks/m4/drift-steps/README.md#measured-cost-at-comparable-accuracy) at matched accuracy. Test independent gravity clocks. The original varying-cap ladder passed three of eight. |
 | 🟢 Individual timesteps · certified 3D contacts | [Two local bins and three refinement levels](../benchmarks/m4/topology-clocks/RESULTS.md) passed for off-grid crossing, layer shear and fluid motion on 27 cells. Gas transfers stayed with their owners through face birth and retirement. | [Five short PM cases](../benchmarks/m4/topology-clocks/GRAVITY.md) passed. Test repeated changes on larger nonlinear meshes, MPI ownership and gravity work. All faces still use the common guarded grid. |
 | M3 · MPI and Rayon | [21 families reproduced serial outputs](M3_PARALLEL_RESULTS.md). [Peano–Hilbert weighting](M3_CURVE_COMPARISON.md) and [96-rank solver comparisons](../benchmarks/cosmology/planar-gas/slurm/README.md) passed. The [adaptive 4 → 48 rank restart](../benchmarks/m4/adaptation/RESULTS.md#two-node-restart-on-96-cores) used all 96 cores, with 154–168 face solves per rank in the continuation. | The 64–65 cell direct run was 6.9% slower than serial. Distribute cell data, projection, reconstruction and pending registers. Measure memory and throughput on larger meshes. |
 | 🟢 Adaptive 3D cell splitting and merging · synchronized periodic MHD | [Seven comparisons](../benchmarks/m4/adaptation/RESULTS.md) checked changing the owner count, gas integrals, A and scalar transfer, curl, mean B, boosted motion, smaller spatial errors and exact restart. [Slice and volume shares](images/adaptive-remap-3d.png). | Limit divergence and mixing over longer runs. Replace global rebuilds with local geometry, migrate owners and test coupled collapse. |
@@ -78,6 +78,14 @@ solver as equal amounts of work.
 | M6 · discs | [Gressel papers and Rust code reviewed](galaxy/M6_DISC_METHODS.md). Unscheduled. | Shear boundaries and gauge, sheet and vertical vacuum gravity, cooling, non-ideal transport, dust drag and diffusion. These are independent of the first gas and dark-matter box. |
 
 ### Latest build and physical checks
+
+The [gravity work build](../tests/reference/m4_face_work/8d3cca55dc/checks.json)
+at `8d3cca55dc` passed 895 workspace tests on nnewl2, ten separate
+release geometry tests and a debug restart. REANA passed 25 MPI
+application tests. Both builds passed 40 focused release tests. Each
+ran eight cases with one process, including one exact midpoint restart.
+Both replays verified 47,244 committed face transfers across the two
+archives, excluding duplicate restarts.
 
 The [translating grid build](../tests/reference/m4_pm_grid/2dee1ae974/checks.json)
 at `2dee1ae974` passed 893 workspace tests in 70 suites on nnewl2,
@@ -114,14 +122,14 @@ dependency of cosmology. Revision `5f1dff38` added that entry without
 changing the solver. All 25 MPI application tests passed on REANA.
 The new volume-force experiments ran with one process per case.
 
-The [64³ vortex with local gas timesteps](../benchmarks/m4/drift-steps/scale/README.md)
-passed both pending-flux restart tests. Fixed and rigid-rest
-continuations reached [event 8,720](../tests/reference/m4_drift/0de1662a25/vortex-64-progress-8720.json)
-on nnewl2, at t = 0.83388 and
-0.81388. All 2,180 accepted intervals per run used both timestep
-levels. These are intermediate values. The [13 accuracy comparisons
-per chart](../benchmarks/m4/drift-steps/scale/REGISTRATION.md) require t = 1.
-The successful earlier C03 comparisons used global steps.
+The [64³ vortex with local gas timesteps](../benchmarks/m4/drift-steps/scale/RESULTS.md)
+passed both pending-flux restarts and reached t = 1 on nnewl2.
+Fixed and rigid-rest used mixed clocks in 2,660 of 2,661 and 2,735 of
+2,736 intervals. Both charts passed all 13 comparisons for each of the
+three pairs of local, synchronized and CT128 solutions. The closest result
+was rigid-rest x-momentum at 98.11% of its limit. nnewl2 and REANA
+replayed all 78 comparisons and rejected 14 altered records. Cost at
+matched accuracy and deformation remain separate questions.
 
 The [volume-integrated gravity comparison](../benchmarks/m4/adaptation/volume/README.md)
 uses the measured 3D Voronoi cells to deposit the gas and return
@@ -164,6 +172,15 @@ no-edit control. In the separate 27-cell changing-contact test with
 volume assignment, particles contributed +4.28e−4 of +4.67e−4.
 These are short tests in a fixed-size periodic cube. General motion
 and energy closure remain open.
+
+The [per-face audit](../benchmarks/m4/adaptation/volume/work/README.md)
+at 8³ recovered the same gas residual with equal and mixed clocks.
+Two allocations of work closed the global sum in diagnostic copies
+but increased the worst local decline in P/ρ^γ. On the changing-contact
+control, the gradient of the deposited particle potential differs from
+the applied force. That difference accounts for 99.89% of the particle
+residual with volume assignment. An isolated change in particle force
+would introduce a net impulse. Neither correction was adopted.
 
 The [changing-contact gravity test](../benchmarks/m4/topology-clocks/GRAVITY.md)
 at `6f7901a721` passed five cases on each of Newton and REANA. The same
@@ -443,9 +460,9 @@ eight left margin. Those measurements apply to a = 0.59460–0.60601.
    to clustered forces. Extend the [short contact and PM test](../benchmarks/m4/topology-clocks/GRAVITY.md) to repeated events and fluid-selected motion.
    Track the discrepancy between gas energy gain and face work. Separate
    force, time, softening, particle and gas sampling errors. Keep the 100-cell movie archived and
-   excluded. Compare [deposited mass changes](../benchmarks/m4/adaptation/volume/grid/CONTINUITY.md)
-   with gas face transfers and the momentum used for gravity work.
-   Check particle self energy on the changing-contact control. Compare
+   excluded. Follow the [gravity work test](../benchmarks/m4/adaptation/volume/work/README.md)
+   with stationary and flow-driven controls for entropy transport through
+   faces. Test paired forces for both species on changing contacts. Compare
    transported corrections and retained sources against a force
    reference refined in time and space before adding expansion.
 5. **Resolve the nonlinear timestep error** in

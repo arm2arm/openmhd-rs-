@@ -43,6 +43,32 @@ fn slow_average(start: f64, late: f64) -> f64 {
     start + (2. / 3.) * (late - start)
 }
 
+/// One complete synchronized gravity window on a certified moving mesh.
+/// Each face is keyed by both permanent owners and its trajectory image.
+pub type MovingTransfers3 = BTreeMap<FaceKey3, MovingTransfer3>;
+
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct MovingTransfer3 {
+    /// Number of accepted face intervals, excluding extrapolated predictors.
+    pub posts: usize,
+    /// Mass, momentum and energy from left to right, including mesh corrections.
+    pub conserved: Conservative,
+    /// Signed volume swept outward from the left cell (positive enlarges it).
+    pub swept_volume: f64,
+}
+
+impl MovingTransfer3 {
+    fn post(&mut self, flux: Conservative, volume: f64) -> Result<()> {
+        self.posts = self.posts.checked_add(1).ok_or("face count overflow")?;
+        self.conserved = add(self.conserved, flux);
+        self.swept_volume += volume;
+        if !self.swept_volume.is_finite() || self.conserved.iter().any(|x| !x.is_finite()) {
+            return Err("nonfinite moving face transfer".into());
+        }
+        Ok(())
+    }
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 struct FaceSample {
     flux: [f64; 6],
@@ -344,7 +370,7 @@ impl LocalSteps3 {
                 Some(None) => Err("MHD local subcycle needs a finer bin".into()),
                 Some(Some(schedule)) if !schedule.mixed() => {
                     let dt = width / f64::from(1u32 << schedule.finest);
-                    synchronized_step(sim, dt, path_image_budget, schedule.counts, None)
+                    synchronized_step(sim, dt, path_image_budget, schedule.counts, None, None)
                         .map(|(event, _)| event)
                 }
                 Some(Some(schedule)) => {
@@ -396,10 +422,35 @@ fn synchronized_step(
     path_image_budget: usize,
     counts: [usize; MAX_BIN as usize + 1],
     ranks: Option<&dyn parallel::layout::Exchange>,
+    transfers: Option<&mut MovingTransfers3>,
 ) -> Result<(LocalEvent3, f64)> {
-    let report = sim
-        .step_observing_on::<false, _>(dt, Some(path_image_budget), ranks, |_| {}, |_| Ok(()))?
-        .0;
+    let (report, volumes) = sim.step_observing_on::<false, _>(
+        dt,
+        Some(path_image_budget),
+        ranks,
+        |_| {},
+        |s| {
+            Ok(transfers.is_some().then(|| {
+                s.sweep
+                    .faces()
+                    .iter()
+                    .map(|(&key, row)| (key, row.raw + row.correction))
+                    .collect::<Vec<_>>()
+            }))
+        },
+    )?;
+    if let (Some(book), Some(volumes)) = (transfers, volumes) {
+        for (key, volume) in volumes {
+            let row = report
+                .corrector
+                .exchanges
+                .get(&key)
+                .ok_or("missing Heun exchange")?;
+            book.entry(key)
+                .or_default()
+                .post(std::array::from_fn(|k| row[k]), volume)?;
+        }
+    }
     let injected = sim.dual.as_ref().map_or(0., |d| d.injected);
     let faces = sim.geometry().faces().len();
     Ok((
@@ -485,7 +536,7 @@ impl Hierarchy {
     }
 
     fn advance(&mut self, sim: &mut PeriodicMhd3) -> Result<LocalEvent3> {
-        self.advance_on(sim, None, None)
+        self.advance_on(sim, None, None, None)
     }
 
     fn advance_on(
@@ -493,6 +544,7 @@ impl Hierarchy {
         sim: &mut PeriodicMhd3,
         mut moving: Option<&mut MovingMetric>,
         ranks: Option<&dyn parallel::layout::Exchange>,
+        mut transfers: Option<&mut MovingTransfers3>,
     ) -> Result<LocalEvent3> {
         let ticks = self.clock.ticks();
         let tick = self.tick + (ticks >> (self.schedule.finest + 1));
@@ -532,7 +584,15 @@ impl Hierarchy {
                     &mut self.pending,
                 )?;
                 if let Some(path) = moving.as_deref_mut() {
-                    path.scatter(j, owners, width, &mut self.pending, true);
+                    let (correction, volume) =
+                        path.scatter(j, owners, width, &mut self.pending, true);
+                    if let Some(book) = transfers.as_deref_mut() {
+                        let key = path.epoch.support.geometry().faces()[j].key;
+                        let flux = std::array::from_fn(|k| {
+                            width * self.face_sample[j].flux[k] + correction[k]
+                        });
+                        book.entry(key).or_default().post(flux, volume)?;
+                    }
                 }
                 if let Some(right) = self.face_sample[j].post_shock_right {
                     self.shocked[owners[usize::from(right)]] = true;

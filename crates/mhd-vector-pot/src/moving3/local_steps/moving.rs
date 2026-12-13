@@ -119,7 +119,7 @@ impl MovingSteps3 {
     /// Advance one common tick. When all bins coincide, use the certified
     /// Heun path at that bin width, with a matching Lloyd prediction.
     pub fn advance(&mut self) -> Result<MovingEvent3> {
-        self.advance_on(None)
+        self.advance_on(None, None)
     }
 
     /// Collective face sweeps with replicated gas and geometry. All ranks
@@ -132,12 +132,13 @@ impl MovingSteps3 {
     ) -> Result<MovingEvent3> {
         let state = self.checkpoint_bytes(&[])?;
         layout.agree_bytes(&mhd_io::digest(&[&state]))?;
-        self.advance_on(Some(layout))
+        self.advance_on(Some(layout), None)
     }
 
     fn advance_on(
         &mut self,
         ranks: Option<&dyn parallel::layout::Exchange>,
+        transfers: Option<&mut MovingTransfers3>,
     ) -> Result<MovingEvent3> {
         if self.is_finished() {
             return Err("moving steps reached their endpoint".into());
@@ -177,6 +178,7 @@ impl MovingSteps3 {
                             self.budget,
                             schedule.counts,
                             ranks,
+                            transfers,
                         )?;
                         enforce_budget(&event.budget)?;
                         if !max_gcl.is_finite() || max_gcl > GCL_LIMIT {
@@ -200,9 +202,10 @@ impl MovingSteps3 {
                 }
             }
         };
-        let mut event = trial
-            .h
-            .advance_on(&mut trial.sim, Some(&mut trial.metric), ranks)?;
+        let mut event =
+            trial
+                .h
+                .advance_on(&mut trial.sim, Some(&mut trial.metric), ranks, transfers)?;
         event.projection_residual = event.projection_residual.max(startup);
         event.riemann_solves += restaging_solves;
         let max_gcl = trial.metric.max_gcl;
