@@ -304,7 +304,7 @@ impl Setup {
     pub(super) fn parse(args: &[String]) -> Result<(Self, &[String])> {
         let [name, n, m, s, t, tail @ ..] = args else {
             return Err(
-                "expected CASE SIDE PM STEPS THETA [--softening EPS] [--face-work] [resume CHECKPOINT]".into(),
+                "expected CASE SIDE PM STEPS THETA [--softening EPS] [--face-work] [--checkpoint-steps K] [--stop-at-step J] [resume CHECKPOINT]".into(),
             );
         };
         let case = match name.as_str() {
@@ -467,44 +467,57 @@ impl State {
 }
 
 pub fn run(args: &[String], exec: &impl Execution) -> Result<()> {
-    exec.agree(args.join("\0").as_bytes())?;
-    let (setup, tail) = Setup::parse(args)?;
-    let mesh = setup.mesh()?;
-    let mut state = match tail {
-        [] => State::initial(setup)?,
-        [mode, file] if mode == "resume" => State::restore(setup, &std::fs::read(file)?)?,
-        _ => return Err("invalid resume options".into()),
-    };
-    if !tail.is_empty() {
-        exec.agree(&state.checkpoint(setup)?)?;
-    }
-    let mut sample = state.evaluate(&mesh, exec)?;
     let writer: Box<dyn std::io::Write> = if exec.primary() {
         Box::new(std::io::stdout().lock())
     } else {
         Box::new(std::io::sink())
     };
-    let mut trace = std::io::BufWriter::new(writer);
+    run_in(
+        args,
+        exec,
+        std::path::Path::new("."),
+        std::io::BufWriter::new(writer),
+    )
+}
+
+fn run_in(
+    args: &[String],
+    exec: &impl Execution,
+    output: &std::path::Path,
+    mut trace: impl std::io::Write,
+) -> Result<()> {
+    exec.agree(args.join("\0").as_bytes())?;
+    let (setup, tail) = Setup::parse(args)?;
+    let plan = restart::Plan::parse(tail, setup.steps)?;
+    let mut state = match plan.resume {
+        None => State::initial(setup)?,
+        Some(file) => State::restore(setup, &std::fs::read(file)?)?,
+    };
+    if plan.resume.is_some() {
+        exec.agree(&state.checkpoint(setup)?)?;
+    }
+    let stop = plan.target(state.step, setup.steps)?;
+    let mesh = setup.mesh()?;
+    let mut sample = state.evaluate(&mesh, exec)?;
     sample.write(&mut trace, setup, &state, &budget::Work::default(), true)?;
-    while state.step < setup.steps {
+    while state.step < stop {
         let (next, new, work) = state.advance(setup, &mesh, &sample, exec)?;
         state = next;
         sample = new;
         sample.write(&mut trace, setup, &state, &work, false)?;
-        if state.step == setup.steps / 2 || state.step == setup.steps {
-            let path = if state.step == setup.steps {
-                "end.chk"
-            } else {
-                "middle.chk"
-            };
+        let paths = plan.paths(state.step, setup.steps);
+        if paths.iter().any(Option::is_some) {
             let bytes = state.checkpoint(setup)?;
             exec.agree(&bytes)?;
             if exec.primary() {
-                mhd_io::write_atomic(std::path::Path::new(path), &bytes)?;
+                trace.flush()?;
+                for name in paths.into_iter().flatten() {
+                    mhd_io::write_atomic(&output.join(name), &bytes)?;
+                }
             }
         }
     }
-    std::io::Write::flush(&mut trace)?;
+    trace.flush()?;
     Ok(())
 }
 
