@@ -29,11 +29,11 @@ solver as equal amounts of work.
 | M2a/b · 3D geometry and operators | [Static geometry](galaxy/M2A_FINALIZATION_STATUS.md) and [revision 2 spatial operators](galaxy/M2B_STATIC_OPERATORS.md) accepted in scope. | Keep the failed original O02 result and independent divergence diagnostics. |
 | M2c · moving geometry | [Four regular wave families](galaxy/M2C_GATE_STATUS.md) through 64³ achieved orders 2.61–2.91. A [69-cell nonlinear trajectory](../benchmarks/m2/events/COUPLED.md) crossed a transient face. | Jittered and deforming waves, extra boost windows, nonlinear topology paths, missing stage records. |
 | M2c · shocks and transport | See the six-case recovery below. [Planar motion](../benchmarks/m2/planar-motion/README.md) completed 12 regularized/control comparisons. | Qualify general fluid-driven deformation separately from periodic Cartesian results. |
-| M4 · individual steps | The draft handles dyadic bins, conservative face registers, restart and rollback. Eight of eight prescribed-clock wave families passed. The original varying-cap ladder passed three of eight. | [Drift](../benchmarks/m4/drift-steps/README.md) passed pending restart, 12 short checks and 12 prescribed runs. Both initial fluid-selected cases retried. With a one-eighth reserve both 16³ repeats passed to t = 1/64 and [then to 1/16 and 1/8](../benchmarks/m4/drift-steps/README.md#measured-duration-at-fixed-spatial-resolution). At 1/8 both charts had zero retries and maximum relative error 0.00831%. Extend to moving volumes and measure work at comparable accuracy. |
+| M4 · individual steps | The draft handles dyadic bins, conservative face registers, restart and rollback. Eight of eight prescribed-clock wave families passed. The original varying-cap ladder passed three of eight. | [Drift](../benchmarks/m4/drift-steps/README.md) passed pending restart, 12 short checks and 12 prescribed runs. Both initial fluid-selected cases retried. With a one-eighth reserve both 16³ repeats passed to t = 1/64 and [then to 1/16 and 1/8](../benchmarks/m4/drift-steps/README.md#measured-duration-at-fixed-spatial-resolution). At 1/8 both charts had zero retries and maximum relative error 0.00831%. [Matched accuracy](../benchmarks/m4/drift-steps/README.md#measured-cost-at-comparable-accuracy) cost 35–38% more face solves. Reduce that overhead and extend to moving volumes. |
 | M3 · MPI and Rayon | [21 families reproduced serial outputs](M3_PARALLEL_RESULTS.md). [22 curve comparisons and six weighted-bin cases](M3_CURVE_COMPARISON.md) passed on REANA. [Four solver comparisons and the gas pilot](../benchmarks/cosmology/planar-gas/slurm/README.md) matched serial output on 96 Newton ranks. | [Four small synchronized 3D face tests](../benchmarks/m4/drift-steps/slurm/README.md) restarted across layouts. Distribute cell data, projection, reconstruction and mixed clocks. Measure memory and throughput. |
 | M4 · adaptation | [Conservative insertion](../benchmarks/cosmology/planar-gas/README.md) added 822 gas cells in a planar zero-field run. The older [split/merge visualization](galaxy/ORSZAG_TANG_MESH_MOVIE.md) replays a fixed-grid solution. | Qualify 3D insertion and removal, conserve gas integrals, transport A and the cleaning scalar, rebuild curl and check the mean field. |
 | M4 / G1–G2 · gravity | [63 static gates](galaxy/STATIC_GRAVITY_COMPARISON_RESULTS.md), [seven force-gradient catalogs](galaxy/G1_FORCE_GRADIENT.md) and [22 fixed gas checks](../benchmarks/gravity/gas-blob/MAGNETIC.md). | The [3D two-component pilot](../benchmarks/cosmology/coupled-box/RESULTS.md) now measures reciprocal gravity, potential energy and work of mass transfer. Extend to moving volumes, equilibrium, resolved collapse and scalable force accuracy. |
-| C1 · expanding dark matter | [Particle-mesh, Gaussian split and block stepping](C1_PERIODIC_DARK_MATTER.md) exist. [Mutual TreePM](C1_TREEPM.md) passed small force, particle clock and restart controls. Matched power passed **0/12** bands at 32³ and **6/12** at 64³. The 64³ time-refinement comparison passed **1/12**. | Prioritize [time convergence](C1_PERIODIC_DARK_MATTER.md#what-to-investigate-first) at fixed force settings. Repeat matched power and resolved halo statistics. |
+| C1 · expanding dark matter | [Particle-mesh, Gaussian split and block stepping](C1_PERIODIC_DARK_MATTER.md) exist. [Mutual TreePM](C1_TREEPM.md) passed small force, particle clock and restart controls. [64³ mixed particle clocks](../benchmarks/cosmology/nonlinear-clock/RESULTS.md) passed a short nonlinear restart with eight PM intervals at all three tree openings. Matched power passed **0/12** bands at 32³ and **6/12** at 64³. The 64³ time-refinement comparison passed **1/12**. | Prioritize [time convergence](C1_PERIODIC_DARK_MATTER.md#what-to-investigate-first) at fixed force settings. Repeat matched power and resolved halo statistics. |
 | C2 · 3D gas and dark matter | [17 static and expanding controls](../benchmarks/cosmology/coupled-box/RESULTS.md) passed after shortening warm steps. Two serial builds gave identical CSV histories. Fixed comoving grids reached 32³ per component. Two 8³ two-node jobs passed all layouts and restart comparisons. | First crossing and gas entropy, adaptive moving 64³ + 64³, mixed clocks, distributed storage and FFTs, magnetic expansion and matched 3D boxes. |
 | C3 · galaxy formation | [Scope defined](ROADMAP.md#c3--galaxy-formation-in-large-scale-structure). | Requires validated C2 and the isolated cooling, star formation and feedback models. |
 | Isolated pair · side experiment | [Two disks and live halos](../benchmarks/galaxy/isolated-merger/README.md) with 10,000 gas cells and 10,000 halo particles each. Original centers stayed together through 10 Gyr. The strongest secondary aperture ended at 1.15% of gas. | The isolated gas disk contracted by 72% in radius over 7.70 Gyr. Stabilize the control and check resolution before interpreting central densities. Gas stays in the plane and there are no stars. |
@@ -141,6 +141,14 @@ time integration and the 64³ single-epoch comparison are separate.
 
 ![Measured gravity, block clocks and PM scheduling](images/c1_gas_20261212/gravity.png)
 
+The [nonlinear restart comparison](../benchmarks/cosmology/nonlinear-clock/RESULTS.md)
+used all 262,144 dark-matter particles. Changing the FFT memory access
+pattern preserved all six endpoints exactly. At fixed short-range
+accuracy, two shared PM intervals were too few. Four just passed and
+eight left margin. Those measurements apply to a = 0.59460–0.60601.
+
+![Particle position and velocity errors and gravity timings](images/c1_clock_20261213/clocks.png)
+
 ## Implementation order and decisions
 
 1. **Completed the C03 recovery on one release** ([#9](https://github.com/arm2arm/openmhd-rs-/issues/9),
@@ -154,7 +162,10 @@ time integration and the 64³ single-epoch comparison are separate.
    Compare the unchanged global stream, one-bin equivalence, 2:1 bins,
    mid-interval resume on a different thread count, and rejection of the
    wrong method. Halve actual clocks twice against a refined reference.
-   Record full face solves and projection costs before optimizing.
+   [The first cost measurement](../benchmarks/m4/drift-steps/README.md#measured-cost-at-comparable-accuracy)
+   found full face solves at each projection. Separate the induction
+   defect and CFL work from the conservative rows needed by active faces.
+   Preserve the common-time field and retest the same four errors.
 3. **Move from shared-clock MPI pilots to distributed state**
    ([#10](https://github.com/arm2arm/openmhd-rs-/issues/10)).
    Keep one owner per face, a fixed per-ID summation order and reciprocal
@@ -174,9 +185,10 @@ time integration and the 64³ single-epoch comparison are separate.
    it with local steps.
 5. **Resolve the nonlinear timestep error** in
    [C1](https://github.com/arm2arm/openmhd-rs-/issues/66). In parallel,
-   extend the homogeneous and growing-mode checks. Follow a planar perturbation
-   past the first particle crossing and compare the gas shock and entropy
-   with the dark-matter phase space. Then compare a matched 3D box,
+   test the shorter PM clock later in the nonlinear history. Use the
+   [first crossing](../benchmarks/cosmology/coupled-box/RESULTS.md#first-crossing)
+   to compare gas entropy and the shock with the collisionless sheet
+   under spatial refinement. Then compare a matched 3D box,
    baryon fractions, spectra and halo masses. Cooling and star formation
    enter only after those non-radiative controls.
 6. **Publish the scientific record** under [#16](https://github.com/arm2arm/openmhd-rs-/issues/16)

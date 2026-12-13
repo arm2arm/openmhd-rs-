@@ -27,6 +27,11 @@ The [longer windows](../benchmarks/m4/drift-steps/README.md#measured-duration-at
 passed at t = 1/16 and 1/8. At 1/8 the fixed and rigid-rest cases had
 86 and 88 mixed intervals. The maximum relative field error against
 8,192-step references was 0.00831%.
+[Twelve equal-step controls](../benchmarks/m4/drift-steps/README.md#measured-cost-at-comparable-accuracy)
+showed that the 128-step synchronized solution was more accurate
+in all four fields at that time. The mixed schedule needed 35–38%
+more face solves. Keep the cost target open.
+
 [Rank-owned 3D face sweeps](../benchmarks/m4/drift-steps/slurm/README.md)
 reproduced four synchronized serial continuations on 96 cores, including
 a change of rank layout at restart. Distributed state and mixed-clock
@@ -559,6 +564,17 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   amplitude differs by 0.3155% from theory.
   [Movie](images/c1_planar_20261212/collapse.mp4) · [Resolution check](images/c1_planar_20261212/resolution.png)
 
+- [x] [Compare mixed particle steps on one nonlinear 64³ window](../benchmarks/cosmology/nonlinear-clock/RESULTS.md).
+  On Newton, eight PM intervals with short-force substeps passed
+  position and velocity limits with direct buckets and reciprocal
+  quadrupole TreePM at θ = 0, 0.15 and 0.30. A 122-interval reference
+  retained the decisions. Two PM intervals failed the position limit.
+  Preserve these distinctions when selecting the common step.
+- [ ] Repeat convergence measurements at later times and through the
+  full history. Track halo membership as well as Fourier power. On
+  this short window, the 0.005 shared step passed all four power bands
+  yet changed 6,463 same-group pairs relative to the reference.
+
 The [periodic collisionless reference](C1_PERIODIC_DARK_MATTER.md) supplies
 the comoving particle-mesh and Gaussian-split gravity foundation, including
 block steps. The matched GADGET-4 power checks passed 0/12 bands at 32³ and
@@ -582,8 +598,13 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   grew within 0.032% for gas and 0.041% for dark matter. Smaller ε worsened
   the gas error. Isolate sampling and relative lattice offsets before
   choosing adaptive softening.
-- [ ] Follow the gas shock and collisionless sheet through first crossing,
-  then test mixed clocks, transport on deforming cells and rank migration.
+- [x] [Measure gas compression and collisionless first crossing](../benchmarks/cosmology/coupled-box/RESULTS.md#first-crossing).
+  All four 8³ and 16³ controls passed the registered reversal,
+  time refinement and gas diagnostics. The original source adds
+  too much work during infall.
+- [ ] Resolve the gas shock and quantify heating before the fold.
+  Separate work discretization from spatial sampling, then test
+  mixed clocks, transport on deforming cells and rank migration.
 
 - [x] [Planar pilot with gas and collisionless matter](../benchmarks/cosmology/planar-gas/README.md).
   Six REANA workflows covered uniform expansion, growth and collapse
