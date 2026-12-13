@@ -65,6 +65,16 @@ cut the largest jump in the active mixed-clock run from 8.42e−4
 to 5.56e−17 or smaller. The gas, particle and pair energy still
 drifted by −2.03e−8 over four intervals. The retained sites have
 fixed sampling resolution. The method is experimental.
+The [coupled two-to-four rank restart](../benchmarks/m4/adaptation/GRAVITY.md#collective-comparison-results)
+matched the serial gas, particle and PM checkpoint after all four
+intervals. A missing force on rank 1 caused a collective rollback.
+The MPICH test partitions the hydro faces and replicates the force.
+
+[The combined revision 779654b2bd](../tests/reference/m4_adaptation/779654b2bd/checks.json)
+passed formatting, strict Clippy, 873 workspace tests, all ten separate
+geometry regressions, debug restart, the MPI build and 25 MPI tests.
+The seven serial PM traces reproduced every physical line of the
+earlier release. Checkpoint equality is checked within each build.
 
 [Revision 6737bf0462](../tests/reference/m4_adaptation/6737bf0462/checks.json)
 passed 872 workspace tests, ten standalone geometry regressions and

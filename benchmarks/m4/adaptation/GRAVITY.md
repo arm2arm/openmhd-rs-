@@ -148,3 +148,44 @@ The shared gravity calculation stays on each rank. Only the gas face
 evaluations are partitioned. These restarts are at synchronization.
 The [pending-flux comparison](RESULTS.md#adaptive-mpi-restart) uses
 a different checkpoint inside a hydro window without gravity.
+
+## Collective comparison results
+
+On `779654b2bd`, the [seven serial runs](../../../tests/reference/m4_adaptation/779654b2bd/gravity.json)
+reproduced every physical trace line from `7f11da428d` after the
+serial and parallel drivers began using the same Rust implementation.
+The cross-build comparison excludes just the four checkpoint hash
+lines per run because native checkpoints bind the executable. It
+checks complete traces, including hashes, for each within-build restart.
+
+The [five MPICH runs](../../../tests/reference/m4_adaptation/779654b2bd/mpi.json)
+passed on REANA. Two ranks stopped after the opening split and one
+complete gravity interval. Four ranks resumed that checkpoint, merged,
+split and merged. The first checkpoint matched the serial prefix and
+the two final checkpoints matched the serial endpoint byte for byte.
+All three parallel jobs rejected a deliberately missing force on
+rank 1 without modifying the state. The [in-process comparison](../../../tests/reference/m4_adaptation/779654b2bd/checks.json)
+also exercised rejection of the closing force after the gas substeps.
+
+| Segment | Ranks | Hydro ticks | Gas owners at stop | Faces | Per rank |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| After first gravity interval | 2 | 4 | 65 | 2,180 | 1,088–1,092 |
+| Remaining three intervals | 4 | 12 | 64 | 6,476 | 1,616–1,628 |
+| Direct | 4 | 16 | 64 | 8,656 | 2,160–2,176 |
+
+Use the [shared driver](../../../crates/cosmology/examples/adaptive_gravity/joint.rs)
+with `advance_kdk_with_distributed_faces` on a synchronized parent.
+Force evaluations may fail on individual ranks. All ranks exchange
+their success flag and force digest before applying each kick.
+Hold the other species' updates in a private trial until the gas
+window succeeds. This test partitions the Riemann solves and keeps
+a complete gas and particle copy and PM solve on each rank.
+The [two-node test](RESULTS.md#two-node-restart-on-96-cores) covers
+pending gas flux without gravity.
+
+```sh
+p=benchmarks/m4/adaptation
+r=tests/reference/m4_adaptation
+python3 -B "$p/verify_gravity.py" --compare "$r/7f11da428d" "$r/779654b2bd"
+python3 -B "$p/verify_mpi.py" "$r/779654b2bd"
+```

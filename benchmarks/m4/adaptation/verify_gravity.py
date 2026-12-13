@@ -115,17 +115,35 @@ def replay(dest):
             and report["release"]["source"].startswith(dest.name), "release")
     keys = tuple(report["runs"])
     retained = "centroid_reference" in report["measurements"]
-    require(keys == (MODES+("mixed-rest", "fixed-rest") if retained else MODES), "PM suite")
+    require(keys == (MODES+("mixed-rest", "fixed-rest") if retained else MODES)
+            and len({v["workflow"] for v in report["runs"].values()}) == len(keys), "PM suite")
     traces = {mode:gzip.decompress((dest/(mode+".gz")).read_bytes()) for mode in keys}
     require(all(review.sha(raw) == report["runs"][mode]["sha256"] for mode, raw in traces.items()),
             "trace digests")
     require(same_report(compare(traces, retained), report["measurements"]), "report mismatch")
     print("Verified", len(keys), "joint PM traces")
+    return traces
+
+
+def compare_builds(first, second):
+    def physical(dest):
+        # Check each complete trace and within-build restart before
+        # excluding just the executable-bound checkpoint hash lines.
+        return {key: b"".join(row for row in trace.splitlines(keepends=True)
+                              if not row.startswith(b"HASH "))
+                for key, trace in replay(dest).items()}
+
+    a, b = physical(first), physical(second)
+    require(a == b, "physical trace changed between builds")
+    print("Matched", len(a), "physical traces across builds")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3:
-        extract(Path(sys.argv[1]), Path(sys.argv[2]))
-    elif len(sys.argv) != 2:
-        raise SystemExit("usage: verify_gravity.py [REANA_RESULTS] EVIDENCE")
-    replay(Path(sys.argv[-1]))
+    if len(sys.argv) == 4 and sys.argv[1] == "--compare":
+        compare_builds(Path(sys.argv[2]), Path(sys.argv[3]))
+    else:
+        if len(sys.argv) == 3:
+            extract(Path(sys.argv[1]), Path(sys.argv[2]))
+        elif len(sys.argv) != 2:
+            raise SystemExit("usage: verify_gravity.py [REANA_RESULTS] EVIDENCE or --compare FIRST SECOND")
+        replay(Path(sys.argv[-1]))

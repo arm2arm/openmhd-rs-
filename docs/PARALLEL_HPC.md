@@ -39,6 +39,16 @@ changes. This procedure applies to replicated 3D Riemann sweeps.
 It neither migrates persistent owners nor changes the weighted
 partition of tree and mesh records.
 
+The [adaptive gas comparison](../benchmarks/m4/adaptation/RESULTS.md#two-node-restart-on-96-cores)
+now passes the 4 → 48 rank pending restart on Newton job 1731.
+For the [coupled PM comparison](../benchmarks/m4/adaptation/GRAVITY.md#collective-comparison-results),
+call `advance_kdk_with_distributed_faces` to partition the hydro
+sweeps inside the common gravity window. Each rank computes the force.
+The collective checks the initial state, duration, opening and closing
+forces and the endpoint. Stage external particle changes in temporary
+storage and publish them after success. All ranks must call the same
+entry point, including when a local force computation returns an error.
+
 ## Run a hybrid case
 
 Build the MPI executable against the MPI implementation used by your launcher. The standalone Cargo manifest keeps the serial workspace usable on a machine without MPI. Building it requires a C toolchain, `mpicc`, the corresponding MPI library and libclang for the Rust bindings. The REANA build records Rust 1.85.1 and MPICH 4.3.2. [MPI package](../apps/openmhd-mpi/Cargo.toml) · [Build recipe](../reana/m3/mpi_build.py).

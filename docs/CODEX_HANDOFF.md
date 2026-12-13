@@ -25,7 +25,12 @@ the same release. The transpose gather preserves the total force and
 a short remap no longer produces the jump. Check the motion of the
 sites and the resolution of the force before using this for long
 trajectories. The dense fractions in this control are unsuitable for
-the 64³ target. The two gravity kicks still use a common clock.
+the 64³ target. The two gravity kicks still use a common clock. The
+[2 → 4 MPICH comparison](../benchmarks/m4/adaptation/GRAVITY.md#collective-comparison-results)
+uses the same PM step with distributed gas face sweeps. It restarts
+after the first complete window, with the added owner and source
+fractions still present. The force callback receives a private particle
+trial. Preserve rank agreement on failures at both kicks.
 
 The [adaptive 96-core restart](../benchmarks/m4/adaptation/RESULTS.md#two-node-restart-on-96-cores)
 now passes on Newton job 1731. Preserve jobs 1729 and 1730 as stopped.

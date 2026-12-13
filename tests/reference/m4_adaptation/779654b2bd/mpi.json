@@ -1,0 +1,194 @@
+{
+  "release": {
+    "source": "779654b2bd3af4bd28370a08a3e7250b13cc2b26",
+    "parent": "57998f3f-c754-4bc9-8d01-3e686d668770",
+    "binary": "404b90e4f56a48e90de1fc8b52cf07ca27f952a89d026ad77a9dc4759215c06c",
+    "script": "f259a0c94ef98fdd27a5308b50042d7a3db1eed59d0efdb53379ae3c4268215c"
+  },
+  "build": {
+    "workflow": "57998f3f-c754-4bc9-8d01-3e686d668770",
+    "build_sha256": "32e7131c040552d1f920c6535cd34b580009bdd73aaed612ab880f17216d394d",
+    "source": "779654b2bd3af4bd28370a08a3e7250b13cc2b26",
+    "snapshot": "f4b201157c3817585b529f4f432996fa00fd02ebfa468ac03452efce58a2ce39",
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "fmt",
+          "--manifest-path",
+          "apps/openmhd-mpi/Cargo.toml",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0
+      },
+      {
+        "command": [
+          "mpiexec",
+          "--version"
+        ],
+        "sha256": "0a64e83bf7b04e178aa33c6ba6526c6b39c1829f135b35d3fca9c2bb12a5a1de",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "--manifest-path",
+          "apps/openmhd-mpi/Cargo.toml",
+          "--locked",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "sha256": "fceb758fabaae5e5cb1f96c4058ac433e17ab5d2345467465f6d2d6d6c3a2426",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--manifest-path",
+          "apps/openmhd-mpi/Cargo.toml",
+          "--locked",
+          "--release",
+          "--example",
+          "adaptive-mpi"
+        ],
+        "sha256": "8d8cc8aec3149a11ce10e81171cdff01363cead7fee615fc16452f6a9fd99768",
+        "status": 0
+      },
+      {
+        "command": [
+          "ldd",
+          "adaptive-mpi"
+        ],
+        "sha256": "50b2c528e82271658650254d38ff728357fb259581eca15890708b0ea3c4a612",
+        "status": 0
+      }
+    ],
+    "tests": {
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "test_environment": {}
+  },
+  "segments": {
+    "sp": {
+      "case": {
+        "binary": "404b90e4f56a48e90de1fc8b52cf07ca27f952a89d026ad77a9dc4759215c06c",
+        "parent": "57998f3f-c754-4bc9-8d01-3e686d668770",
+        "ranks": 0,
+        "script": "f259a0c94ef98fdd27a5308b50042d7a3db1eed59d0efdb53379ae3c4268215c",
+        "source": "779654b2bd3af4bd28370a08a3e7250b13cc2b26",
+        "stop": "split"
+      },
+      "seconds": 38.05829246103531,
+      "checkpoint": "2c2de42a530f466d0828d8299992b118fee1231fb6591417af6b8d15bfdf1eef",
+      "rows": [],
+      "stderr": "",
+      "workflow": "8f99fe64-56fd-4a82-a90c-605b26e79226"
+    },
+    "prefix": {
+      "case": {
+        "binary": "404b90e4f56a48e90de1fc8b52cf07ca27f952a89d026ad77a9dc4759215c06c",
+        "parent": "57998f3f-c754-4bc9-8d01-3e686d668770",
+        "ranks": 2,
+        "script": "f259a0c94ef98fdd27a5308b50042d7a3db1eed59d0efdb53379ae3c4268215c",
+        "source": "779654b2bd3af4bd28370a08a3e7250b13cc2b26",
+        "stop": "split"
+      },
+      "seconds": 61.30991829093546,
+      "checkpoint": "2c2de42a530f466d0828d8299992b118fee1231fb6591417af6b8d15bfdf1eef",
+      "rows": [
+        "JOINT 1 2 4 1088 168200 65 0.9978633406046356 0.0000000000000003073306464438446 0.00000000000000043059353648038236 2180 1",
+        "JOINT 0 2 4 1092 167584 65 0.9978633406046356 0.0000000000000003073306464438446 0.00000000000000043059353648038236 2180 1"
+      ],
+      "stderr": "",
+      "workflow": "19aced18-1527-4507-9a84-a81c75a62524"
+    },
+    "serial": {
+      "case": {
+        "binary": "404b90e4f56a48e90de1fc8b52cf07ca27f952a89d026ad77a9dc4759215c06c",
+        "parent": "57998f3f-c754-4bc9-8d01-3e686d668770",
+        "ranks": 0,
+        "script": "f259a0c94ef98fdd27a5308b50042d7a3db1eed59d0efdb53379ae3c4268215c",
+        "source": "779654b2bd3af4bd28370a08a3e7250b13cc2b26",
+        "stop": "joint"
+      },
+      "seconds": 214.74909600103274,
+      "checkpoint": "3a07a92ba8d7923253e61a5e60f90783bab7c47460d43637bb5c74c2ac7cd98d",
+      "rows": [],
+      "stderr": "",
+      "workflow": "52d9597f-d84d-4fdf-82ed-a68408daa5c0"
+    },
+    "direct": {
+      "case": {
+        "binary": "404b90e4f56a48e90de1fc8b52cf07ca27f952a89d026ad77a9dc4759215c06c",
+        "parent": "57998f3f-c754-4bc9-8d01-3e686d668770",
+        "ranks": 4,
+        "script": "f259a0c94ef98fdd27a5308b50042d7a3db1eed59d0efdb53379ae3c4268215c",
+        "source": "779654b2bd3af4bd28370a08a3e7250b13cc2b26",
+        "stop": "joint"
+      },
+      "seconds": 220.05629174085334,
+      "checkpoint": "3a07a92ba8d7923253e61a5e60f90783bab7c47460d43637bb5c74c2ac7cd98d",
+      "rows": [
+        "JOINT 1 4 16 2160 1000768 64 0.9978604976255678 0.0000000000000019464266444692893 0.000000000000000717655992128845 8656 4",
+        "JOINT 3 4 16 2160 1000768 64 0.9978604976255678 0.0000000000000019464266444692893 0.000000000000000717655992128845 8656 4",
+        "JOINT 2 4 16 2160 1000768 64 0.9978604976255678 0.0000000000000019464266444692893 0.000000000000000717655992128845 8656 4",
+        "JOINT 0 4 16 2176 998304 64 0.9978604976255678 0.0000000000000019464266444692893 0.000000000000000717655992128845 8656 4"
+      ],
+      "stderr": "",
+      "workflow": "7a4d1b18-6539-4933-b692-e16e615ffb06"
+    },
+    "restart": {
+      "case": {
+        "binary": "404b90e4f56a48e90de1fc8b52cf07ca27f952a89d026ad77a9dc4759215c06c",
+        "parent": "57998f3f-c754-4bc9-8d01-3e686d668770",
+        "pending": "2c2de42a530f466d0828d8299992b118fee1231fb6591417af6b8d15bfdf1eef",
+        "predecessor": "19aced18-1527-4507-9a84-a81c75a62524",
+        "ranks": 4,
+        "script": "f259a0c94ef98fdd27a5308b50042d7a3db1eed59d0efdb53379ae3c4268215c",
+        "source": "779654b2bd3af4bd28370a08a3e7250b13cc2b26",
+        "stop": "joint"
+      },
+      "seconds": 105.07882331003202,
+      "checkpoint": "3a07a92ba8d7923253e61a5e60f90783bab7c47460d43637bb5c74c2ac7cd98d",
+      "rows": [
+        "JOINT 1 4 12 1616 748728 64 0.9978604976255678 0.0000000000000019464266444692893 0.000000000000000717655992128845 6476 3",
+        "JOINT 2 4 12 1616 748728 64 0.9978604976255678 0.0000000000000019464266444692893 0.000000000000000717655992128845 6476 3",
+        "JOINT 3 4 12 1616 748728 64 0.9978604976255678 0.0000000000000019464266444692893 0.000000000000000717655992128845 6476 3",
+        "JOINT 0 4 12 1628 746880 64 0.9978604976255678 0.0000000000000019464266444692893 0.000000000000000717655992128845 6476 3"
+      ],
+      "stderr": "",
+      "workflow": "f056b801-e228-442c-b764-87764a339735"
+    }
+  },
+  "work": {
+    "prefix": [
+      4,
+      65,
+      2180,
+      1
+    ],
+    "direct": [
+      16,
+      64,
+      8656,
+      4
+    ],
+    "restart": [
+      12,
+      64,
+      6476,
+      3
+    ]
+  },
+  "balanced": true,
+  "gravity": true
+}

@@ -214,7 +214,10 @@ level 1 with overflow and debug checks enabled. The five release checks
 also [passed on the cycling driver revision](../../../tests/reference/m4_adaptation/71d8e975f7/checks.json).
 The [balance revision](../../../tests/reference/m4_adaptation/6737bf0462/checks.json)
 passed 872 workspace and 23 MPI tests with the same checks, including
-the ten separate geometry regressions. The test sets overlap.
+the ten separate geometry regressions. On the [joint MPI revision](../../../tests/reference/m4_adaptation/779654b2bd/checks.json),
+the same checks passed with 873 workspace tests and 25 MPI tests.
+Its [combined restart](GRAVITY.md#collective-comparison-results)
+covers the gas, dark matter and PM sites. The test sets overlap.
 
 ## Limits
 
