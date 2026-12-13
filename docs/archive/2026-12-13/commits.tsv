@@ -61,3 +61,4 @@ Order	UTC date	Series	Local label	Change
 60	2026-12-11	evrard	a34ac772	Freeze the six-hour indexed Evrard execution
 61	2026-12-11	evrard	cf5e6a26	Record the deployed REANA deadline limits
 62	2026-12-11	evrard	b889ecf5	Record the complete indexed Evrard pilot and launch decision
+63	2026-12-13	review	262c3682	Record the owner request to merge PR #107
