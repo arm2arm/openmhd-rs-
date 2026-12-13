@@ -10,7 +10,7 @@ NAMES = {"sp": (0, "pending"), "prefix": (2, "pending"),
          "serial": (0, "end"), "direct": (4, "end"), "restart": (4, "end")}
 
 
-def check(records, base):
+def check(records, base, balanced):
     require(set(records) == set(NAMES) and
             len({v["workflow"] for v in records.values()}) == 5, "distinct runs")
     work = {}
@@ -29,6 +29,7 @@ def check(records, base):
         seen = set()
         shared = set()
         done = 0
+        counts = []
         for line in rec["rows"]:
             parts = line.split()
             require(parts[0] == "ADAPT" and len(parts) == 12, "MPI row")
@@ -40,10 +41,13 @@ def check(records, base):
                     and 0 <= gcl <= 1e-12 and 0 <= budget <= 1e-10, "rank check")
             seen.add(rank)
             done += count
+            counts.append(count)
             shared.add((steps, pending, pressure, gcl, budget, faces, edits))
         require(seen == set(range(ranks)) and len(shared) == 1, "rank agreement")
         steps, pending, _, _, _, faces, edits = shared.pop()
         require(faces == done, "face coverage")
+        if balanced:
+            require(max(counts)-min(counts) <= steps, "unbalanced face work")
         work[name] = [steps, pending, faces, edits]
     p, r, d = (work[k] for k in ("prefix", "restart", "direct"))
     require(p[1] > 0 and r[1] == d[1] == 0 and p[3] == 1 and d[3] == 4 and d[0] == 16
@@ -75,22 +79,57 @@ def extract(root, dest):
         require(review.sha(raw) == row["checkpoint"], "state hash")
         records[name] = dict(row, workflow=workflow)
         states[name] = raw
-    work = check(records, base)
+    balanced = not base["source"].startswith("3616148cd5")
+    work = check(records, base, balanced)
     predecessor = gzip.decompress((root/"admp-restart/stage/prefix.gz").read_bytes())
     require(states["sp"] == states["prefix"] == predecessor and
             states["serial"] == states["direct"] == states["restart"], "actual native bytes")
-    report = dict(release=base, build=receipt, segments=records, work=work)
+    report = dict(release=base, build=receipt, segments=records, work=work, balanced=balanced)
     (dest/"mpi.json").write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
 
 
+def newton(dest):
+    report = review.read(dest/"newton.json")
+    hashes = report["sha256"]
+    key = "ad"+dest.name
+    require(report["revision"].startswith(dest.name) and hashes["driver"] == report["binary"],
+            "Slurm binary")
+    checks = report["hashes"]
+    require(checks[key+".sh"] == review.digest(HERE/"parallel.sh") and
+            checks["adapt-parallel.py"] == review.digest(HERE/"parallel.py") and
+            checks["affinity.py"] == review.digest(HERE.parents[1]/"cosmology/planar-gas/slurm/affinity.py"),
+            "Slurm inputs")
+    case, = report["cases"]
+    for part in ("prefix", "restart", "direct"):
+        rec = case[part]
+        stop = "pending" if part == "prefix" else "end"
+        lo, hi = rec["work_range"]
+        require(rec["same_as_serial"] and rec["ranks"] == (4 if part == "prefix" else 48)
+                and rec["ranks"]*rec["threads"] == 96 and 0 < lo <= hi and hi-lo <= rec["events"]
+                and rec["pressure"] > 0 and rec["budget"] <= 1e-10 and rec["gcl"] <= 1e-12
+                and (rec["pending"] > 0) == (part == "prefix")
+                and rec["checkpoint"] == hashes["adaptive/"+part] == hashes["adaptive/reference-"+stop],
+                "Newton rank and hash checks")
+    for item in ("edits", "events", "work"):
+        require(case["direct"][item] == case["prefix"][item]+case["restart"][item],
+                "Newton segment accounting")
+    require(case["direct"]["edits"] == 4 and case["direct"]["events"] == 16,
+            "Newton run length")
+    print("Verified Newton rank and checkpoint report", report["slurm_job"])
+
+
 def replay(dest):
+    if (dest/"newton.json").is_file():
+        newton(dest)
     report = review.read(dest/"mpi.json")
     release = report["release"]
     require(release["script"] == review.digest(HERE/"mpi_case.py")
             and release["source"] == report["build"]["source"]
             and release["source"].startswith(dest.name)
             and release["parent"] == report["build"]["workflow"], "MPI binding")
-    require(report["work"] == check(report["segments"], release), "MPI accounting")
+    balanced = not release["source"].startswith("3616148cd5")
+    require(report.get("balanced", False) == balanced and
+            report["work"] == check(report["segments"], release, balanced), "MPI accounting")
     print("Verified MPICH restart", report["work"])
 
 
