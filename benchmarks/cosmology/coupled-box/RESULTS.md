@@ -392,3 +392,44 @@ The first command writes the rejected decision and exits with status 1.
 python3 review_face_work.py "$WORK" "$WORK/work.json"
 python3 review_work_spacing.py "$WORK" "$WORK/work-spacing.json"
 ```
+
+## Gravity reconstructed from the recorded states
+
+The [96 independent Newton replays](../../../tests/reference/c2_coupled_box/787eb7e4e3/layers.json.gz)
+passed the [registered checks](slurm/LAYERS.md) in job 1718, using
+48 separate CPU cores on each node. The counts of covered short-range
+pairs matched exactly. Rebuilding the 3D catalogue from the plane means
+reproduced the particle acceleration inferred from the recorded kicks
+to 8.80 × 10⁻¹⁰ in absolute code units. Maximum discrepancies in
+energy, net force and transverse acceleration were 2.83 × 10⁻¹⁵,
+2.75 × 10⁻¹⁷ and 4.23 × 10⁻¹⁶ respectively.
+
+The table shows mass-weighted relative RMS differences for the gas
+on the experimental work histories at a = 0.312116. The first
+comparison replaces the discrete transverse sampling by uniform
+planes. The second integrates gas sources and targets through the
+cell widths starting from those planes. The third compares the
+applied 3D acceleration with a centred difference of its self-excluded
+potential. The first two effects can cancel. The last column compares
+the 3D measurement directly with the volume-averaged layer model.
+
+| Side | ε | 3D to planes | Planes to slabs | 3D to potential difference | 3D to slabs |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 8 | 1/8 | 0.029% | 4.290% | 14.932% | 4.266% |
+| 8 | 1/16 | 0.305% | 7.583% | 24.193% | 7.298% |
+| 8 | 1/32 | 11.544% | 14.575% | 28.117% | 4.564% |
+| 16 | 1/8 | 0.035% | 1.074% | 3.860% | 1.081% |
+| 16 | 1/16 | 0.032% | 1.956% | 6.977% | 1.970% |
+| 16 | 1/32 | 0.136% | 3.611% | 11.907% | 3.480% |
+
+This measures sensitivity to the force model. Replacing the gas
+acceleration alone by a discrete gradient could break reciprocity
+with the particles. Keep that substitution out of the integrator.
+
+The first [preflight](../../../tests/reference/c2_coupled_box/787eb7e4e3/layers-preflight.json)
+stopped job 1717 before any replay. The new reference integral normalized
+the second primitive on the wrong side of the periodic seam. Revision
+`27988fff92` corrected the sign, tested both sides of the seam and
+kept the original tolerance. All 12 Newton tests and the overlapping
+44 REANA release tests passed. Recheck the archive from the repository
+root with `python3 benchmarks/cosmology/coupled-box/slurm/review_layers.py`.
