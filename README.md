@@ -35,7 +35,7 @@ or magnetic evolution. [Static figure, renderer and provenance](docs/MESH_MOTION
 
 ## Results at a glance
 
-**Gas and dark matter in 3D.** The three [early growth tests](benchmarks/cosmology/coupled-box/RESULTS.md#fixed-64³-gas-and-64³-dark-matter)
+**Gas and dark matter in 3D.** The three [early growth tests](benchmarks/cosmology/coupled-box/RESULTS.md#fixed-grid-growth-at-64-cells-per-axis)
 with 64³ gas cells and 64³ particles passed on REANA. The gas sites
 are fixed in comoving coordinates. Both species share the same steps.
 The largest growth error was below 0.039%.

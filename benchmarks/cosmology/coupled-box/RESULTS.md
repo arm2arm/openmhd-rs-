@@ -212,7 +212,15 @@ are stored once per case in each study. Checkpoint hashes and native comparator 
 are retained. Repeating the full-state comparisons requires native files
 or new runs.
 
-## Fixed 64³ gas and 64³ dark matter
+For the subsequent scale, collapse and work comparisons, run
+[`python3 archive_coupled.py`](archive_coupled.py) in the same directory.
+It verifies the release and protocol identities, checks the stored
+histories against their digests, and recomputes growth, crossing,
+work and rejection diagnostics. The expected inventory is 21 complete
+and eight rejected workflows. A clean archive check includes the
+rejections. It does not qualify the experimental work source.
+
+## Fixed-grid growth at 64 cells per axis
 
 [All three growth controls](../../../tests/reference/c2_coupled_box/7e65652123/scale64.json)
 passed on REANA. Each used 262,144 gas cells and 262,144 particles,

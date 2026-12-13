@@ -42,7 +42,7 @@ MPI evolution remain open.
 
 [Gas and dark matter now evolve together in 3D](../benchmarks/cosmology/coupled-box/RESULTS.md).
 After the 17 original controls and three exact 32³ repeats, all three
-[fixed 64³ gas plus 64³ particle tests](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-64³-gas-and-64³-dark-matter)
+[fixed 64³ gas plus 64³ particle tests](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-grid-growth-at-64-cells-per-axis)
 passed on a 128³ particle mesh. Maximum absolute linear growth error
 was 0.03887%. The [8³ first crossing](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing)
 reproduced the serial result on 96 ranks. The separate
@@ -109,7 +109,7 @@ successful cases from different releases to close C03.
 | Individual timesteps, M4 / #14 | [Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100) has fixed-geometry dyadic clocks and deferred face exchanges. The [integrated 16³ comparison](../benchmarks/m4/drift-steps/README.md#quarter-time-comparison) passes through t = 1/4 | Reduce full-stage work and test sustained mixed clocks with moving volumes and gravity |
 | MPI + Rayon, M3 / #10 and #12 | [Weighted Peano–Hilbert ownership](M3_CURVE_COMPARISON.md), time-bin cost estimates, operator checks and [first crossing with a 4-to-96 rank restart](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing) | Move from [replicated state and distributed 3D faces and tree work](../benchmarks/cosmology/coupled-box/RESULTS.md) to distributed state, FFTs, asynchronous updates, migration and scaling |
 | Gravity, M4 / #15 | Direct pairs and [magnetized fixed gas kick](../benchmarks/gravity/gas-blob/MAGNETIC.md) | Extend the [shared gravity and work checks](../benchmarks/cosmology/coupled-box/RESULTS.md) to moving gas, mixed clocks, resolved collapse and scalable force accuracy |
-| C1 and C2, #66 | [64³ nonlinear particle restart](../benchmarks/cosmology/nonlinear-clock/RESULTS.md), [fixed 64³ + 64³ early growth](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-64³-gas-and-64³-dark-matter) | Full matched power and halo checks, gas energy through collapse, moving volumes and independent clocks |
+| C1 and C2, #66 | [64³ nonlinear particle restart](../benchmarks/cosmology/nonlinear-clock/RESULTS.md), [fixed 64³ + 64³ early growth](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-grid-growth-at-64-cells-per-axis) | Full matched power and halo checks, gas energy through collapse, moving volumes and independent clocks |
 | M4 adaptation, M5 and applications | [Staged galaxy plan](GALAXY_MERGER_PLAN.md) and selected benchmark evidence | Conservative remeshing, full validation and scaling, galaxy equilibrium, ISM, star formation and merger. M6 disc and cosmological work have their own gates. |
 
 ### What the moving mesh can demonstrate
@@ -605,7 +605,7 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   grew within 0.032% for gas and 0.041% for dark matter. Smaller ε worsened
   the gas error. Isolate sampling and relative lattice offsets before
   choosing adaptive softening.
-- [x] [Test fixed 64³ growth on PM 128³](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-64³-gas-and-64³-dark-matter).
+- [x] [Test fixed 64³ growth on PM 128³](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-grid-growth-at-64-cells-per-axis).
   At ε = 1/64 the measured errors were −0.01040% for gas and −0.01265%
   for dark matter. At ε = 1/32 halving the step changed both growth
   factors by less than 0.00237%.
