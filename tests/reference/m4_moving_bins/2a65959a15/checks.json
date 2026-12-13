@@ -1,0 +1,85 @@
+{
+  "motion-build": {
+    "workflow": "9822f2d8-0cd0-49c1-9541-071988f2423e",
+    "build_sha256": "4b30b5a0457452770e5bfccf87674b46daf8ff58a2def176ac548b3235125d2e",
+    "source": "2a65959a157b48c5bcbb6c3d472e6e44b05c7eb8",
+    "snapshot": "2ef56272e7927200dd2b3382533dec89270f03ee06e4cdd421a2aa9f2b7957ca",
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "--release",
+          "-p",
+          "mhd-vector-pot",
+          "--example",
+          "m2c-planar-motion",
+          "--features",
+          "moving-mesh/large-geometry-budget",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "sha256": "e73fd58f9bdb2f2e2c99dad363d3a7475815277b26d798fa518927ce5b9dec9f",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "mhd-vector-pot",
+          "--features",
+          "moving-mesh/large-geometry-budget",
+          "--example",
+          "m2c-planar-motion"
+        ],
+        "sha256": "c017ec7da355940cb9a42ef9e613fd135dd4111173c4291fdaf3f54177d0e20a",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "mhd-vector-pot",
+          "--features",
+          "moving-mesh/large-geometry-budget",
+          "--example",
+          "m2c-planar-motion"
+        ],
+        "sha256": "09e06fdc1a3c9db7a43f8b17eac53cec5fd1c6637154173095664c758346566a",
+        "status": 0
+      },
+      {
+        "command": [
+          "objdump",
+          "-T",
+          "moving"
+        ],
+        "sha256": "24f75e26a32bb90e9242dc454275d0f716302182f81264850a22735193469ca2",
+        "status": 0
+      }
+    ],
+    "tests": {
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0
+    },
+    "test_environment": {}
+  }
+}

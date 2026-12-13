@@ -7,15 +7,24 @@ An independent implementation of the ideal-MHD method described by
 with conservative gas dynamics and a magnetic field reconstructed from a
 cell-centred vector potential. The project uses Rust 2024 and `f64`, with
 Rayon thread teams and MPI spatial ownership for geometry, 3D field
-operators, 2.5D evolution and direct gravity. The [synchronized 3D pilot](benchmarks/m4/drift-steps/slurm/README.md)
-distributes face solves and keeps the remaining state on each rank. [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
+operators, 2.5D evolution and direct gravity. Both the [synchronized 3D pilot](benchmarks/m4/drift-steps/slurm/README.md)
+and [moving cells with individual clocks](benchmarks/m4/moving-bins/RESULTS.md#mpi-and-work)
+distribute face solves and keep the remaining state on each rank. [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
 
 **Current scientific status.** The periodic fixed/rigid 2.5D reference and
 selected 3D geometry, operator and wave tests passed within their registered
 scope. The [Drift recovery](tests/reference/m2_c03_recovery/bdeda42e1f/outcome.json)
 passed all six previously failed checks in a single 28-case REANA
 campaign on regular fixed and rigid-rest grids. This remains an
-opt-in method. Deforming 3D validation is open.
+opt-in method.
+
+[Moving Voronoi mesh and individual timesteps](benchmarks/m4/moving-bins/RESULTS.md)
+now work together on smooth periodic 3D paths. The implementation uses
+fluid-driven Lloyd corrections, four dyadic time levels, conservative
+face exchanges and checkpoint restart with pending flux. Time refinement
+of a prescribed moving wave passed. General deformation through repeated
+changes of neighbours and conservative 3D refinement remain open.
+
 [Development status and implementation order](docs/DEVELOPMENT_STATUS.md) ·
 [Current roadmap and case evidence](docs/ROADMAP.md#current-progress-13-december-2026) ·
 [Paper-to-code review and next steps](docs/SOLVER_REVIEW.md) ·
@@ -333,7 +342,7 @@ The jittered and deforming families, the remaining B01 fixtures and the
 stage packets remain open. The subsequent C03 blast and vortex results
 are recorded in the [M2 decision](tests/reference/m2_close/not-passed-20261209/m2-close.json). [Gate status and scoped close](docs/galaxy/M2C_GATE_STATUS.md)
 
-Deforming 3D MHD, cross-node MPI scaling, mesh adaptation, local timesteps,
+Full-period deforming MHD, cross-node scaling, mesh adaptation, independent gravity clocks,
 general Galilean invariance and the full-duration magnetized merger retain separate
 validation gates. M1 acceptance
 also retains the measured 3–10% fixed passive-loop error increase and

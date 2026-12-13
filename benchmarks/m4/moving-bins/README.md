@@ -1,5 +1,7 @@
 # Mixed time bins on moving 3D cells
 
+[Numerical method](METHOD.md) · [Measured results and replay](RESULTS.md)
+
 Prospective controls, 13 December 2026 UTC. This is a new integration
 test of #14. The C02, C03 and B01 registrations remain separate.
 

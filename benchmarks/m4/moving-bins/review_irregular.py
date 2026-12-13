@@ -18,6 +18,18 @@ def measure(job, raw, uid, seconds):
     steps = job["count"]
     review.require(len(rows) == len(ticks)+len(states) and len(states) == (steps+1)*n,
                    "all synchronized frames")
+    remaining = n
+    for row in rows:
+        if remaining:
+            review.require(row.startswith(b"CELL ") and len(row.split()) == 23,
+                           "missing synchronized frame")
+            remaining -= 1
+        else:
+            fields = row.split()
+            review.require(fields[0] == b"TICK" and len(fields) == 21, "unexpected frame")
+            if fields[2] == fields[3]:
+                remaining = n
+    review.require(remaining == 0, "unfinished synchronized frame")
     history = np.array([r.split()[2:] for r in states], float).reshape(steps+1, n, 21)
     ids = np.array([r.split()[1] for r in states]).reshape(steps+1, n)
     review.require(np.all(ids == ids[0]) and np.isfinite(history).all()

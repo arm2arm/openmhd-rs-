@@ -5,7 +5,9 @@
 The immediate target is a conservative 3D vector-potential MHD step that
 gives the same physical answer with different clocks and rank layouts.
 The longer-term target is a validated gas and dark-matter calculation.
-The current solver can evolve waves and shocks in restricted geometries.
+The solver now advances regularized moving cells with individual gas
+timesteps. Green means the linked implementation tests passed within
+their stated boundaries. The last column tracks the larger science goals.
 A production cosmological or galaxy-merger run is premature.
 
 [Detailed roadmap](ROADMAP.md) · [Code review](SOLVER_REVIEW.md) ·
@@ -27,12 +29,12 @@ solver as equal amounts of work.
 | M0 · method | [Equation and stencil map](PAPER_IMPLEMENTATION_SPEC.md) accepted under the labelled AI review. | Keep project choices and unresolved details explicit, including the [comparison in #73](https://github.com/arm2arm/openmhd-rs-/issues/73). |
 | M1 · periodic 2.5D | [214 fresh runs, 58 checks](../tests/reference/m1_final_acceptance/acceptance.json) on the selected fixed/rigid reference. | Preserve these results when integrating shared operators. No general deforming-mesh claim. |
 | M2a/b · 3D geometry and operators | [Static geometry](galaxy/M2A_FINALIZATION_STATUS.md) and [revision 2 spatial operators](galaxy/M2B_STATIC_OPERATORS.md) accepted in scope. | Keep the failed original O02 result and independent divergence diagnostics. |
-| M2c · moving geometry | [Four regular wave families](galaxy/M2C_GATE_STATUS.md) through 64³ achieved orders 2.61–2.91. A [69-cell nonlinear trajectory](../benchmarks/m2/events/COUPLED.md) crossed a transient face. | Jittered and deforming waves, extra boost windows, nonlinear topology paths, missing stage records. |
+| 🟢 Moving Voronoi mesh · smooth periodic 3D | [Fluid velocities and predictive Lloyd corrections](../benchmarks/m4/moving-bins/RESULTS.md#where-the-mesh-moves) passed the independent 4³ irregular and plane-constrained 8³ tests. [Regular waves](galaxy/M2C_GATE_STATUS.md) and a [69-cell transient face](../benchmarks/m2/events/COUPLED.md) have separate evidence. | Full-period jittered and deforming waves, extra boost windows, repeated nonlinear topology changes and complete stage records. |
 | M2c · shocks and transport | See the six-case recovery below. [Planar motion](../benchmarks/m2/planar-motion/README.md) completed 12 regularized/control comparisons. | Qualify general fluid-driven deformation separately from periodic Cartesian results. |
-| M4 · individual steps | Eight prescribed-clock wave families passed. [Drift](../benchmarks/m4/drift-steps/README.md) passed pending restart and 12 short checks. With a one-eighth reserve, both 16³ cases [reached t = 1/4](../benchmarks/m4/drift-steps/README.md#quarter-time-comparison) with 329 mixed intervals in total and no retries. | The original varying-cap ladder passed three of eight. At t = 1/8 [matched accuracy](../benchmarks/m4/drift-steps/README.md#measured-cost-at-comparable-accuracy) cost 35–38% more face solves. Reduce that overhead and extend to moving volumes. |
-| M3 · MPI and Rayon | [21 families reproduced serial outputs](M3_PARALLEL_RESULTS.md). [22 curve comparisons and six weighted-bin cases](M3_CURVE_COMPARISON.md) passed on REANA. [Four solver comparisons and the gas pilot](../benchmarks/cosmology/planar-gas/slurm/README.md) matched serial output on 96 Newton ranks. | [Four small synchronized 3D face tests](../benchmarks/m4/drift-steps/slurm/README.md) restarted across layouts. Distribute cell data, projection, reconstruction and mixed clocks. Measure memory and throughput. |
+| 🟢 Individual timesteps · gas and MHD | [Four levels, automatic CFL and deferred flux](../benchmarks/m4/moving-bins/RESULTS.md#which-clocks-were-tested) passed on moving volumes. The wave's time orders were 2.01–2.08. Two pending restarts matched serial across 4 → 96 ranks. Both [16³ Drift cases](../benchmarks/m4/drift-steps/README.md#quarter-time-comparison) reached t = 1/4. | Reduce the [35–38% extra face work](../benchmarks/m4/drift-steps/README.md#measured-cost-at-comparable-accuracy) at matched accuracy. Test independent gravity clocks and topology events. The original varying-cap ladder passed three of eight. |
+| M3 · MPI and Rayon | [21 families reproduced serial outputs](M3_PARALLEL_RESULTS.md). [22 curve comparisons and six weighted-bin cases](M3_CURVE_COMPARISON.md) passed on REANA. [Four solver comparisons and the gas pilot](../benchmarks/cosmology/planar-gas/slurm/README.md) matched serial output on 96 Newton ranks. | [Four small synchronized 3D face tests](../benchmarks/m4/drift-steps/slurm/README.md) restarted across layouts. [Moving mixed clocks](../benchmarks/m4/moving-bins/RESULTS.md#mpi-and-work) now distribute face solves. Distribute cell data, projection, reconstruction and pending registers. Measure memory and throughput. |
 | M4 · adaptation | [Conservative insertion](../benchmarks/cosmology/planar-gas/README.md) added 822 gas cells in a planar zero-field run. The older [split/merge visualization](galaxy/ORSZAG_TANG_MESH_MOVIE.md) replays a fixed-grid solution. | Qualify 3D insertion and removal, conserve gas integrals, transport A and the cleaning scalar, rebuild curl and check the mean field. |
-| M4 / G1–G2 · gravity | [63 static gates](galaxy/STATIC_GRAVITY_COMPARISON_RESULTS.md), [seven force-gradient catalogs](galaxy/G1_FORCE_GRADIENT.md) and [22 fixed gas checks](../benchmarks/gravity/gas-blob/MAGNETIC.md). | The [3D two-component pilot](../benchmarks/cosmology/coupled-box/RESULTS.md) now measures reciprocal gravity, potential energy and work of mass transfer. Extend to moving volumes, equilibrium, resolved collapse and scalable force accuracy. |
+| M4 / G1–G2 · gravity | [63 static gates](galaxy/STATIC_GRAVITY_COMPARISON_RESULTS.md), [seven force-gradient catalogs](galaxy/G1_FORCE_GRADIENT.md) [22 fixed gas checks](../benchmarks/gravity/gas-blob/MAGNETIC.md) and [seven moving-gas checks](../benchmarks/m4/moving-bins/RESULTS.md#self-gravity). | The [3D two-component pilot](../benchmarks/cosmology/coupled-box/RESULTS.md) now measures reciprocal gravity, potential energy and work of mass transfer. Extend coupled gas and particles to moving volumes, equilibrium, resolved collapse and scalable force accuracy. |
 | C1 · expanding dark matter | [Particle-mesh, Gaussian split and block stepping](C1_PERIODIC_DARK_MATTER.md) exist. [Mutual TreePM](C1_TREEPM.md) passed small force, particle clock and restart controls. [64³ mixed particle clocks](../benchmarks/cosmology/nonlinear-clock/RESULTS.md) passed a short nonlinear restart with eight PM intervals at all three tree openings. Matched power passed **0/12** bands at 32³ and **6/12** at 64³. The 64³ time-refinement comparison passed **1/12**. | Prioritize [time convergence](C1_PERIODIC_DARK_MATTER.md#what-to-investigate-first) at fixed force settings. Repeat matched power and resolved halo statistics. |
 | C2 · fixed 3D gas and dark matter | [17 controls](../benchmarks/cosmology/coupled-box/RESULTS.md) and [3/3 fixed 64³ + 64³ growth tests](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-grid-growth-at-64-cells-per-axis) passed. [All three restarts](../benchmarks/cosmology/coupled-box/RESULTS.md#restart-from-a-saved-large-grid) were byte exact. The [8³ sheet](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing) restarted on 96 ranks. [Rolling saves](../benchmarks/cosmology/coupled-box/RESULTS.md#rolling-mpi-restart) passed across 2 → 4 ranks. | Resolve the default energy error. The [face-work alternative](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity) failed four collapse runs and four additional smoothing diagnostics. |
 | C2 · gas heating during collapse | [Four 32³ plane-symmetric cases](../benchmarks/cosmology/coupled-box/RESULTS.md#spatial-comparison-at-fixed-softening) passed pressure, central heating and time refinement. Both 192-step restarts were exact. | Local entropy loss reached 15%. Both gas reconstructions lost pressure at 8³ and failed central heating at 16³. Resolve the [work and impulse mismatch](../benchmarks/cosmology/coupled-box/RESULTS.md#local-heat-loss-during-first-crossing). Keep 3D TreePM separate. |
@@ -45,7 +47,17 @@ solver as equal amounts of work.
 
 ### Latest build and physical checks
 
-The [REANA record](../tests/reference/c2_coupled_box/27553dae41/checks.json)
+The [moving solver at 330acffa06](../tests/reference/m4_moving_bins/330acffa06/checks.json)
+passed 862 workspace tests, all ten separately run geometry tests and
+23 MPI tests on REANA. Both release and debug restart checks passed.
+The [full comparison](../benchmarks/m4/moving-bins/RESULTS.md) records
+25/25 moving-volume checks, 7/7 irregular checks and 7/7 gravity checks.
+All four [Newton runs](../tests/reference/m4_moving_bins/330acffa06/newton-1728.json)
+reproduced serial checkpoints with 96 ranks. Cell storage is replicated.
+
+![Measured moving gas cell widths and compression](images/moving-bins.png)
+
+The earlier [REANA record](../tests/reference/c2_coupled_box/27553dae41/checks.json)
 for `27553dae41` covers 16 successful workflows. The workspace passed
 851 tests. The ten geometry tests ignored in that invocation each
 passed separately. Strict Clippy, formatting, 23 standalone MPI tests,
@@ -215,12 +227,13 @@ eight left margin. Those measurements apply to a = 0.59460–0.60601.
    12 fields, spectra, divergence, positivity, budgets, symmetry,
    stage history and checkpoint continuity. Preserve the 9 December failures
    and keep the opt-in profile distinct from the original method.
-2. **Prove individual clocks on the same spatial method**
+2. **Extend the measured clock comparisons**
    ([#14](https://github.com/arm2arm/openmhd-rs-/issues/14),
    [#104](https://github.com/arm2arm/openmhd-rs-/issues/104)).
-   Compare the unchanged global stream, one-bin equivalence, 2:1 bins,
-   mid-interval resume on a different thread count, and rejection of the
-   wrong method. Halve actual clocks twice against a refined reference.
+   Keep the [moving tests](../benchmarks/m4/moving-bins/RESULTS.md)
+   for four-level accounting, clock halving and cross-rank resume.
+   Repeat the temporal study with fluid-selected trajectories. Include
+   a synchronized event between two periods of subcycling.
    [The first cost measurement](../benchmarks/m4/drift-steps/README.md#measured-cost-at-comparable-accuracy)
    found full face solves at each projection. Separate the induction
    defect and CFL work from the conservative rows needed by active faces.

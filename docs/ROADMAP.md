@@ -17,7 +17,14 @@ regular periodic grids with fixed or rigid-rest coordinates. The original
 9 December decision and solver defaults stand. Full M2 still requires
 irregular and deforming geometry.
 
-[Individual MHD timesteps](../benchmarks/m4/drift-steps/README.md)
+[Moving cells with individual MHD steps](../benchmarks/m4/moving-bins/RESULTS.md)
+passed all 25 moving-volume checks, including a four-level uniform
+stream, automatic CFL selection and time refinement. The independent
+irregular mesh passed seven checks on 64 cells through t = 2⁻¹⁸.
+Four more gas cases tested a shared gravity clock. Scope is limited to
+periodic total-energy evolution between certified changes of topology.
+
+The earlier [Drift timesteps](../benchmarks/m4/drift-steps/README.md)
 passed the short controls and prescribed two-level refinement.
 Both initial fluid-selected schedules failed the no-retry check.
 With a one-eighth reserve at bin selection,
@@ -37,8 +44,9 @@ largest relative error was 0.01381% or less.
 
 [Rank-owned 3D face sweeps](../benchmarks/m4/drift-steps/slurm/README.md)
 reproduced four synchronized serial continuations on 96 cores, including
-a change of rank layout at restart. Distributed state and mixed-clock
-MPI evolution remain open.
+a change of rank layout at restart. [Mixed-clock MPI](../benchmarks/m4/moving-bins/RESULTS.md#mpi-and-work)
+also reproduced the serial wave and gas checkpoints, including a
+4 → 96 rank restart with pending flux. State distribution remains open.
 
 [Gas and dark matter now evolve together in 3D](../benchmarks/cosmology/coupled-box/RESULTS.md).
 After the 17 original controls and three exact 32³ repeats, all three
@@ -112,9 +120,10 @@ successful cases from different releases to close C03.
 | --- | --- | --- |
 | M0, M1, M2a, M2b | Equation map and scoped 2.5D, static geometry and operator qualifications | Preserve their registered assumptions and historical failures |
 | M2c and C03 | Regular fixed and rigid wave qualification and all six Drift cases above | Qualify jitter, deformation, topology changes, boost windows and missing stage records |
-| Individual timesteps, M4 / #14 | [Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100) has fixed-geometry dyadic clocks and deferred face exchanges. The [integrated 16³ comparison](../benchmarks/m4/drift-steps/README.md#quarter-time-comparison) passes through t = 1/4 | Reduce full-stage work and test sustained mixed clocks with moving volumes and gravity |
+| Moving Voronoi mesh, #9 | [Independent predictive Lloyd velocities](../benchmarks/m4/moving-bins/METHOD.md), space-time face measures and positive moving-cell tests | Repeated neighbour changes, full periods and magnetic split/merge |
+| Individual timesteps, M4 / #14 | [Four levels with conservative exchanges](../benchmarks/m4/moving-bins/RESULTS.md), restart and measured second order on the moving wave. [Drift at 16³](../benchmarks/m4/drift-steps/README.md#quarter-time-comparison) passes through t = 1/4 | Reduce magnetic stage cost and qualify sustained coupled gas and particle clocks |
 | MPI + Rayon, M3 / #10 and #12 | [Weighted Peano–Hilbert ownership](M3_CURVE_COMPARISON.md), time-bin cost estimates, operator checks and [first crossing with a 4-to-96 rank restart](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing) | Move from [replicated state and distributed 3D faces and tree work](../benchmarks/cosmology/coupled-box/RESULTS.md) to distributed state, FFTs, asynchronous updates, migration and scaling |
-| Gravity, M4 / #15 | Direct pairs and [magnetized fixed gas kick](../benchmarks/gravity/gas-blob/MAGNETIC.md) | Extend the [shared gravity and work checks](../benchmarks/cosmology/coupled-box/RESULTS.md) to moving gas, mixed clocks, resolved collapse and scalable force accuracy |
+| Gravity, M4 / #15 | Direct pairs, [fixed gas kick](../benchmarks/gravity/gas-blob/MAGNETIC.md) and [moving gas with PM gravity](../benchmarks/m4/moving-bins/RESULTS.md#self-gravity) | Extend the [shared gravity and work checks](../benchmarks/cosmology/coupled-box/RESULTS.md) to moving gas, mixed clocks, resolved collapse and scalable force accuracy |
 | C1 and C2, #66 | [64³ nonlinear particle restart](../benchmarks/cosmology/nonlinear-clock/RESULTS.md), [fixed 64³ + 64³ early growth](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-grid-growth-at-64-cells-per-axis) | Full matched power and halo checks, gas energy through collapse, moving volumes and independent clocks |
 | M4 adaptation, M5 and applications | [Staged galaxy plan](GALAXY_MERGER_PLAN.md) and selected benchmark evidence | Conservative remeshing, full validation and scaling, galaxy equilibrium, ISM, star formation and merger. M6 disc and cosmological work have their own gates. |
 
@@ -126,6 +135,10 @@ cell centres to control cell shape. **Refinement and coarsening** add
 and remove generators and require a separate transfer of conserved
 quantities and magnetic state.
 
+- [Three-dimensional gas with automatic time bins](images/moving-bins.png).
+  The density on the central two planes rose by 12% while their
+  volumes fell by 7.61%. An independent 4³ irregular cloud also passed
+  [motion, time bin, boost and restart checks](../benchmarks/m4/moving-bins/RESULTS.md#where-the-mesh-moves).
 - [Moving gas in a 50 Mpc/h square](../benchmarks/cosmology/planar-gas/README.md).
   The 64² gas plus 64² particle model inserted 822 generators during
   evolution. [A matched control](images/c1_gas_20261212/refinement.png)
@@ -150,9 +163,11 @@ quantities and magnetic state.
 
 ### Self-gravity and individual timesteps
 
-These results come from separate experiments. The current 3D C03
-campaign uses global time without gravity. The two M4 items stay open
-until the combined methods have their own validation results.
+The older figure below covers two separate experiments. The 3D C03
+campaign uses global time without gravity. A subsequent [combined test](../benchmarks/m4/moving-bins/RESULTS.md#self-gravity)
+passed seven checks with moving 8³ magnetized gas cells, individual
+hydro clocks and synchronized PM gravity. The gas plus particle work
+and independent force clocks remain open.
 
 ![Moving cloud with gravity on and off, and magnetic error under actual clock halving](images/m4_pilots_20261212/gravity-timesteps.png)
 
@@ -200,8 +215,8 @@ stages. The new [16³ cost measurement](../benchmarks/m4/drift-steps/README.md#m
 confirms that these stages cost more solves than a matched global clock.
 
 **Next integration checks.** Keep the equal-clock, mixed-clock, pending
-restart and rollback checks on Drift. Carry time bins and pending fluxes across MPI
-ownership changes. For self-gravity, compare coupled gas and particle
+restart and rollback checks on Drift and the moving-volume solver.
+Migrate time bins and pending fluxes when local state changes MPI owner. For self-gravity, compare coupled gas and particle
 forces against the direct reference, check equal and opposite impulses
 and track gas, particle and potential energy together. Vary force
 resolution and time independently before a magnetized collapse run.
@@ -437,6 +452,7 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
   The local periodic tessellator uses Rayon for owner clipping and cell closure. The combined changes reduced time for the first tessellation from 806.25 to 301.48 seconds in a matched eight-thread C02 trial on a $32^3$ jittered rigid mesh. Reusing the exact plane minors reduced the same measured phase from 191.85 to 185.11 seconds in a separate matched allocation. On $16^3$, the optimized executable took 61.95 seconds at one thread and 11.51 seconds at eight threads, with identical scientific stage records and checkpoint digests. [Certified periodic search](../benchmarks/m2/alfven/README.md#tighter-certified-periodic-search) · [Exact plane intersections and thread scaling](../benchmarks/m2/alfven/README.md#reusing-exact-plane-minors).
 - [x] Forecast time-bin workload from cell caps and canonical faces for one 3D field epoch.
 - [x] [Advance synchronized gas and particle controls across ranks](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-comparison). Two 8³ cases reproduced serial results across layouts and restarted at 2 → 4 and 96 → 8 ranks with the same physical time. Cell state, the tree and particle storage are replicated.
+- [x] [Distribute 3D moving face evaluations](../benchmarks/m4/moving-bins/RESULTS.md#mpi-and-work) across two nodes with individual clocks. Verify serial equality at the pending checkpoint and after 4 → 96 rank resume.
 - [ ] Advance a distributed moving 3D MHD step with local storage. Exchange passive states, rates, timestep metadata and pending registers when stepping asynchronously. Verify ownership migration and restart between rank layouts.
 
 **Gate for this stage.** On the registered layouts, final states, checkpoints and conserved quantities reproduce the serial calculation. The coupled 3D moving-MHD physical gates remain in M2.
@@ -445,7 +461,10 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 
 - [ ] Adaptive cell insertion/removal and conservative remapping.
 - [ ] A transfer and mean-field consistency during topology changes.
-- [ ] Hierarchical local timesteps and deferred flux accounting ([#14](https://github.com/arm2arm/openmhd-rs-/issues/14)). [Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100) has fixed-metric dyadic steps. Retain the original cap-ladder failures under [#104](https://github.com/arm2arm/openmhd-rs-/issues/104) and the separate passing clock-halving runs. Require sustained mixed clocks, moving metrics and restart coverage. The shared and local pressure-blended vortices both miss the independent reference under [#105](https://github.com/arm2arm/openmhd-rs-/issues/105).
+- [x] Advance [3D generator trajectories and shared swept volumes](../benchmarks/m4/moving-bins/METHOD.md) between topology events with a capped fluid-driven Lloyd law.
+- [x] Implement [hierarchical local timesteps and deferred flux accounting](../benchmarks/m4/moving-bins/RESULTS.md#which-clocks-were-tested) under [#14](https://github.com/arm2arm/openmhd-rs-/issues/14). Verify 2:1 neighbours, actual four-level updates, sustained automatic 2:1 steps, restart, rollback and two clock halvings with moving metrics.
+- [x] Check [shared gravity kicks around moving gas subcycles](../benchmarks/m4/moving-bins/RESULTS.md#self-gravity), including the work of the kicks and restart between force intervals.
+- [ ] Qualify adaptive gas clocks through topology changes, local gravity kicks and owner migration. Demonstrate a matched-accuracy speedup for magnetic states. Retain the original cap-ladder failures under [#104](https://github.com/arm2arm/openmhd-rs-/issues/104) and independent pressure-blended vortex failures under [#105](https://github.com/arm2arm/openmhd-rs-/issues/105).
 - [x] Measure gas and particle work and periodic potential energy in a [shared-clock, fixed-grid control](../benchmarks/cosmology/coupled-box/RESULTS.md#static-force-and-gravitational-work).
 - [ ] Qualify self-gravity for combined gas and particles on moving meshes, including work and potential energy. The [fixed periodic prototype](../benchmarks/gravity/gas-blob/README.md) and [magnetized pair](../benchmarks/gravity/gas-blob/MAGNETIC.md) cover a limited source check. Collapse remains gated on core MHD.
 - [ ] MRI and magnetic collapse cases with necessary boundary physics.

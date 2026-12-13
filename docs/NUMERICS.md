@@ -8,6 +8,14 @@ See the [M0 acceptance record](M0_REVIEW.md) for the independent AI review and r
 
 The separately named [bulk-frame-v1 gauge comparator](M1_WAVE_LOOP_RESULTS.md) is an explicit gauge amendment, not a replacement for the default paper-global-v2. Its bounded mean-field and physical comparisons preserve failed and unexecuted gates.
 
+The [moving-volume integrator](../benchmarks/m4/moving-bins/METHOD.md)
+uses periodic, total-energy 3D MHD. It integrates swept volume and
+oriented face area with the same signed transfer for both cells.
+Individual clocks consume deferred contributions on their own
+boundaries. The common-time induction solve, the Lloyd velocity cap
+and the symmetric plane constraint are project choices. See the
+[measured temporal orders and divergence](../benchmarks/m4/moving-bins/RESULTS.md#which-clocks-were-tested).
+
 ## Governing equations
 
 Use ideal MHD in units with magnetic permeability `μ0=1`. For density `ρ`, velocity `v`, pressure `p`, magnetic field `B` and adiabatic index `γ`, the conserved fluid state is:

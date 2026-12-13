@@ -4,43 +4,13 @@ import json
 from math import pi
 from pathlib import Path
 import sys
+from figure import drawing, ink, muted, thin, red, blue
 
 data = json.loads(Path(sys.argv[1]).read_bytes())
 surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, 2100, 1240)
 ctx = cairo.Context(surface)
 ctx.scale(2, 2)
-ink = "142f40"
-muted = "405c6a"
-thin = "dbe4e8"
-blue = "11698a"
-red = "ae4927"
-
-
-def color(c):
-    ctx.set_source_rgb(*(v/255 for v in bytes.fromhex(c)))
-
-
-def box(x, y, w, h, c):
-    color(c)
-    ctx.rectangle(x, y, w, h)
-    ctx.fill()
-
-
-def label(x, y, text, size=16, c=ink, align=0, bold=False):
-    color(c)
-    ctx.select_font_face("Helvetica", cairo.FONT_SLANT_NORMAL, int(bold))
-    ctx.set_font_size(size)
-    ctx.move_to(x-align*ctx.text_extents(text).x_advance, y)
-    ctx.show_text(text)
-
-
-def line(x, y, xx, yy, c, width=1.):
-    color(c)
-    ctx.set_line_width(width)
-    ctx.move_to(x, y)
-    ctx.line_to(xx, yy)
-    ctx.stroke()
-
+color, box, label, line = drawing(ctx)
 
 box(0, 0, 1050, 620, "ffffff")
 label(34, 41, "Gas density rises where moving cells shrink", 29, bold=True)

@@ -10,6 +10,15 @@ when layouts change. Its rank-zero FFT and replicated arrays remain
 scaling limits. The timings below for the main MPI executable cover
 different kernels.
 
+The [moving-bin MPI example](../apps/openmhd-mpi/examples/moving-bins-mpi.rs)
+uses weighted Peano–Hilbert partitions at each common sweep. The
+[Newton comparison](../benchmarks/m4/moving-bins/RESULTS.md#mpi-and-work)
+checks the full serial bytes on both sides of a 4 × 24 to 96 × 1
+restart. Each rank retains all generator and cell state, reconstructs
+the pending ledger and participates in the same ordered face exchange.
+This measurement covers a 512-cell correctness test. Use a larger
+problem and measure peak memory before drawing scaling conclusions.
+
 ## Run a hybrid case
 
 Build the MPI executable against the MPI implementation used by your launcher. The standalone Cargo manifest keeps the serial workspace usable on a machine without MPI. Building it requires a C toolchain, `mpicc`, the corresponding MPI library and libclang for the Rust bindings. The REANA build records Rust 1.85.1 and MPICH 4.3.2. [MPI package](../apps/openmhd-mpi/Cargo.toml) · [Build recipe](../reana/m3/mpi_build.py).

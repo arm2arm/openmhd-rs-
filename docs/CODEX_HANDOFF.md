@@ -2,6 +2,30 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Regularized moving cells with individual gas clocks, 13 December 2026 UTC
+
+On `review/c03-recovery`, start with the [method](../benchmarks/m4/moving-bins/METHOD.md),
+[case decisions and replay](../benchmarks/m4/moving-bins/RESULTS.md)
+and [status table](DEVELOPMENT_STATUS.md). Solver source `330acffa06`
+passed 862 workspace tests plus the ten geometry workflows, strict
+Clippy, 23 MPI tests and the release filters. The later irregular
+example uses the same solver. Preserve the two original physical
+failures and the two omitted-test launcher records.
+
+- [MovingSteps3](../crates/mhd-vector-pot/src/moving3/local_steps/moving.rs)
+  accepts a synchronized periodic total-energy parent. Choose
+  `MeshMotion3::Fluid` for independent generator velocities. Use
+  `Planes` only on a product grid with the stated symmetry. A pending
+  checkpoint replays and verifies the partial window. MPI distributes
+  face work. Newton job 1728 restarted pending flux across 4 → 96 ranks.
+- Gravity uses `advance_kdk` around whole hydro windows. Its two kicks
+  are synchronous. Combined moving gas and particles still need a work
+  audit and controlled force and time convergence.
+- Next connect a reviewed topology transition to two mixed windows
+  while retaining the original independent event review. Require
+  rollback after a failed review and exact restart at synchronization.
+  Keep general M2, magnetic speedup and the adaptive 64³ + 64³ run open.
+
 ## Fixed 64³ + 64³, individual clocks and gas work, 13 December 2026 UTC
 
 The [status table](DEVELOPMENT_STATUS.md) and [roadmap](ROADMAP.md)

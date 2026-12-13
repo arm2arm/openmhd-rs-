@@ -19,7 +19,7 @@ def build_dir(root):
     return root / ("motion-release" if (root/"motion-release").is_dir() else "motion-build")
 
 
-def release(root):
+def release(root, script="run_case.py"):
     folder = build_dir(root)
     out, uid = outputs(folder)
     out = out / "outputs"
@@ -33,15 +33,18 @@ def release(root):
             and sha(gzip.decompress((out/"moving.gz").read_bytes())) == b["binary_sha256"],
             "release executable")
     return dict(parent=uid, source=b["source"], binary_sha256=b["binary_sha256"],
-                math_sha256=b["math_sha256"], script=digest(HERE/"run_case.py"))
+                math_sha256=b["math_sha256"], script=digest(HERE/script))
 
 
-def raw_case(root, job, key):
+def raw_case(root, job, key, args=None):
     folder = root / ("bin-" + key)
     out, uid = outputs(folder)
     r = read(out / "run.json")
     stage = folder / "stage"
+    if args is None:
+        args = [str(job[k]) for k in ("problem", "mode", "n", "end", "count", "chart", "threads")]
     require(r["case"] == job == read(stage/"case.json") and r["status"] == 0
+            and r["args"] == args
             and not r["stderr"] and digest(stage/"case.py") == job["script"]
             and sha(gzip.decompress((stage/"moving.gz").read_bytes())) == job["binary_sha256"]
             and sha(gzip.decompress((stage/"runtime.gz").read_bytes())) == job["math_sha256"],
@@ -52,8 +55,35 @@ def raw_case(root, job, key):
 
 
 def audit(root, job, key):
-    raw, uid, seconds=raw_case(root, job, key)
+    raw, uid, seconds = raw_case(root, job, key)
     return measure(raw, job, uid, seconds)
+
+
+def validate_ticks(t, n, job):
+    """Check individual deadlines, including passive phases between sync rows."""
+    counts = t[:, 1:15]
+    require(np.all(counts == np.floor(counts)) and np.all(counts >= 0)
+            and np.all(t[:, 14] <= n) and np.all(t[:, 9] <= t[:, 8])
+            and np.all(t[:, 17:] >= 0), "invalid counter or residual")
+    start = 0
+    for step, end in enumerate(np.flatnonzero(t[:, 1] == t[:, 2]), 1):
+        block = t[start:end+1]
+        bins = block[0, 3:7].astype(int)
+        require(bins.sum() == n and np.all(block[:, 3:7] == bins), "bins changed mid-window")
+        deepest = np.flatnonzero(bins)[-1]
+        ticks = 1 if deepest == 0 else 2 << int(deepest)
+        indices = np.arange(1, ticks+1)
+        require(len(block) == ticks and np.all(block[:, 2] == block[0, 2])
+                and block[0, 2] > 0 and np.all(block[:, 1]*ticks == indices*block[0, 2]),
+                "missing or repeated half-step")
+        rates = 1 << np.arange(4)
+        due = (indices[:, None]*rates % ticks) == 0
+        require(np.array_equal(due @ bins, block[:, 7]), "cell commits on wrong clock")
+        if job["mode"] != "auto":
+            expected = (step-1+indices/ticks)*(job["end"]/job["count"])
+            require(np.array_equal(block[:, 0], expected), "physical clock mismatch")
+        start = end+1
+    require(start == len(t), "open interval")
 
 
 def measure(raw, job, uid, seconds):
@@ -65,6 +95,7 @@ def measure(raw, job, uid, seconds):
     t = np.array([row[1:] for row in rows[:-n]], float)
     c = np.array([row[2:] for row in rows[-n:]], float)
     require(np.isfinite(t).all() and np.isfinite(c).all() and len(set(ids)) == n, "finite trace")
+    validate_ticks(t, n, job)
     sync = t[:, 1] == t[:, 2]
     bins = t[sync, 3:7]
     mixed = (bins > 0).sum(axis=1) > 1
