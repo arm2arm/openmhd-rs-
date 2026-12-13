@@ -69,6 +69,7 @@ def check():
         require(len(common) == 1, "rank agreement")
         events, pending, pressure, gcl, budget, faces, edits = common.pop()
         require(sum(work) == faces and edits == expected_edits, "face and edit accounting")
+        require(max(work)-min(work) <= events, "unbalanced face counts")
         print(tag, ranks, events, pending, wall, flush=True)
         return dict(ranks=ranks, threads=threads, events=events, pending=pending, seconds=wall,
                     work=sum(work), work_range=[min(work), max(work)], received=sum(traffic),

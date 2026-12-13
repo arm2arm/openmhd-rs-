@@ -160,3 +160,17 @@ closure, mean-field, positivity and budget checks to all 16 edits.
   intermediate insertions. The tolerances are engineering targets
   for cumulative drift. They do not assert exact preservation of
   magnetic energy or impose a magnetic correction to the gas budget.
+
+### Parallel repeat after the idle-rank failure
+
+Retain the [two stopped launches](../../../tests/reference/m4_adaptation/3616148cd5/newton-history.json).
+Job 1730 completed its 48-rank restart with a byte-identical result
+but allocated no faces to three ranks. In a replicated sweep, order
+cells by their producer's curve coordinate with an ID tie-break, then
+order each producer's faces by the original face index. Assign equal
+contiguous intervals of this expanded sequence. For F faces and R
+ranks each rank must receive floor(F/R) or ceil(F/R) tasks per sweep.
+The scatter order must not change. Repeat the same cases with the
+original checks on checkpoints, nonempty ranks and total work.
+Require max minus min work over each segment ≤ its number of sweeps.
+The two-bin fixture evaluates all faces once per common tick.
