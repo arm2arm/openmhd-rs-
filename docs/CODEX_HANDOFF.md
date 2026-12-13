@@ -2,6 +2,19 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Changing contacts and gas clocks, 13 December 2026 UTC
+
+Use the opt-in [topology example](../crates/mhd-vector-pot/examples/topology-clocks.rs)
+for the callbacks on `MovingSteps3` or `AdaptiveSteps3`. A successful
+`advance_resolving_events` returns an ordinary tick or a fully reviewed
+topology window. Record each level separately. Discard external trial
+records on rejection. No open face ledger crosses a cell edit. Preserve
+the parent checkpoint until the window closes. The [registered checks](../benchmarks/m4/topology-clocks/README.md)
+use the periodic metric reconstruction and one-sided Cartesian rates.
+Keep the original topological-curl failures and the shared-clock API.
+These runs use Rayon within a process. The distributed face and gravity
+entry points retain their previous fixed-support requirements.
+
 ## Adaptive 3D cells, 13 December 2026 UTC
 
 [PR #107](https://github.com/arm2arm/openmhd-rs-/pull/107) and

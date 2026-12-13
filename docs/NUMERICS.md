@@ -16,6 +16,38 @@ boundaries. The common-time induction solve, the Lloyd velocity cap
 and the symmetric plane constraint are project choices. See the
 [measured temporal orders and divergence](../benchmarks/m4/moving-bins/RESULTS.md#which-clocks-were-tested).
 
+## Local clocks through a change of neighbours
+
+The [topology experiment](../benchmarks/m4/topology-clocks/README.md)
+starts at a synchronized boundary on a single periodic affine path.
+`advance_resolving_events` selects it when the kinetic proof cannot
+certify fixed vertex supports. Failures such as an image budget overrun
+still propagate. The event solver constructs an independent set of
+owner registers at each of the three refinement levels. It limits the
+requested bins to a 2:1 neighbour ratio on the union of the initial mesh
+and all certified contacts along the trajectory. The shortest nominal
+step at level ℓ is H/2^ℓ. A guard may subdivide that step. Successive
+slower owners close at powers of two times the nominal step.
+
+At any knot the predicted gas integral is the committed integral plus
+all pending exchanges. Each corrector contributes one trapezoidal
+physical flux plus its swept-volume correction, scattered with opposite
+signs to the persistent owners. A missing endpoint supplies zero area
+and rate. The full face key includes the relative periodic image.
+Only the old and predicted endpoint samples enter this quadrature.
+Retiring the face leaves the accumulated cell balances intact.
+
+For slow cells integrate the raw potential and cleaning scalar with
+the owner's opening derivatives. At closure add half the owner step
+times the difference between the closing predictor and opening
+derivatives. Keep the screened induction correction on the common
+geometry grid. This still requires every face evaluation at each guard.
+The periodic metric curl uses distinct incoming and outgoing derivatives
+at a Cartesian split. Other singular configurations can reject a trial.
+Publish the finest solution only after comparison of the nested histories,
+the native sweep gate and the caller's review. Restart and cell edits
+remain at synchronized event boundaries.
+
 ## Single-generator edits
 
 The [adaptive 3D profile](../benchmarks/m4/adaptation/README.md)

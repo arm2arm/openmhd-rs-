@@ -54,8 +54,10 @@ acceptances keep their original geometries, executables and parameter sets.
    from the same gas state and motion rule. It requires the existing
    three refinement branches, their pair and sweep gates, the cell
    ceilings and an independent review callback before committing.
-   A certified transition remains a synchronous operation. No register
-   is carried onto a newly born face.
+   This entry point stays synchronous. The separate
+   [local event solver](../topology-clocks/README.md) retains balances
+   by persistent cell ID during the transition. No register is carried
+   onto a newly born face.
 
 ## Geometric conservation
 
