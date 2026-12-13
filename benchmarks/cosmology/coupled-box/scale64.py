@@ -15,6 +15,10 @@ CASES64 = {
 }
 
 
+REPEATS = {name.replace('-n64','-n32'): (cfg[0], 32, *cfg[2:])
+           for name, cfg in CASES64.items()}
+
+
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -49,7 +53,7 @@ def main():
     exe.chmod(0o700)
     env = dict(os.environ, RAYON_NUM_THREADS='8', OMP_NUM_THREADS='1',
                OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1')
-    args = list(map(str, CASES64[spec['case']]))
+    args = list(map(str, {**REPEATS, **CASES64}[spec['case']]))
     steps = Path('steps.csv')
     start = time.monotonic()
     with steps.open('xb') as data, Path('trace.txt').open('xb') as trace:

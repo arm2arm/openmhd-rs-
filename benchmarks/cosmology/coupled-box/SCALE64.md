@@ -25,3 +25,23 @@ each component. Compare all three histories to their corresponding
 direction of change. Stop on failure. This does not qualify adaptive
 geometry, multilevel gas clocks, shell crossing or matched nonlinear
 cosmology.
+
+## Capacity correction
+
+The three original workflows stopped before producing a state.
+The CLI allowed side 64 but the default geometry build capped product
+grids at 32³. Preserve [those failures](../../../tests/reference/c2_coupled_box/b6d8eb52f5/scale64-rejected.json).
+Rebuild the example at `a6582f0b58` with the existing opt-in capacity.
+
+```sh
+cargo build --locked --release -p cosmology --features large-geometry-budget --example coupled-box
+```
+
+The same feature is exposed on the separate MPI package. The default
+limit stays unchanged. On the rebuilt serial example run the release
+tests with the feature, then repeat all three corresponding 32³ cases.
+Require identical scalar CSV, middle checkpoint and final checkpoint
+SHA-256 hashes against the softening sweep, plus all original per-run
+physical checks. Only then repeat the 64³ tests. Preserve the thresholds,
+cost limits, clock settings and analysis. Record content hashes for the
+separate code and campaign revisions.

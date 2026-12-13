@@ -1,0 +1,53 @@
+{
+  "passed": false,
+  "cases": {
+    "eps32-n64": {
+      "workflow": "a16da230-a1b8-4d9e-9852-ce402624137c",
+      "spec": {
+        "binary": "247bee36ba9e77a04c83da5a413456a1531061669680dab77e5ad09f5101caf2",
+        "case": "eps32-n64",
+        "parent": "01813582-3101-46fe-9a9c-171fea430003",
+        "protocol": "2c199f6c498f2e930ded0bc67bf6408c4e4588e27b79893aca94fda195555a4e",
+        "script": "825ebc3db77633f76720357a255f4d18cbca05159cf339c2771b1e6ed8c47be7",
+        "scriptref": "dcc89c6868f9893bbd8b5f2357de63d7673ab86f",
+        "source": "b6d8eb52f5946063b0fae3ac2bd67f1d2558a5e9",
+        "threads": 8
+      },
+      "steps_csv_bytes": 0,
+      "error": "Error: \"3D geometry rejected: TooManyGenerators { count: 262144, limit: 32768 }\"\n",
+      "trace_sha256": "7dd025743474496395509809e8cf0351554e9c9be09b91536a4f4dfc757c06f9"
+    },
+    "eps32-n64-half": {
+      "workflow": "383cce2b-7874-418a-9986-040b67b6d538",
+      "spec": {
+        "binary": "247bee36ba9e77a04c83da5a413456a1531061669680dab77e5ad09f5101caf2",
+        "case": "eps32-n64-half",
+        "parent": "01813582-3101-46fe-9a9c-171fea430003",
+        "protocol": "2c199f6c498f2e930ded0bc67bf6408c4e4588e27b79893aca94fda195555a4e",
+        "script": "825ebc3db77633f76720357a255f4d18cbca05159cf339c2771b1e6ed8c47be7",
+        "scriptref": "dcc89c6868f9893bbd8b5f2357de63d7673ab86f",
+        "source": "b6d8eb52f5946063b0fae3ac2bd67f1d2558a5e9",
+        "threads": 8
+      },
+      "steps_csv_bytes": 0,
+      "error": "Error: \"3D geometry rejected: TooManyGenerators { count: 262144, limit: 32768 }\"\n",
+      "trace_sha256": "7dd025743474496395509809e8cf0351554e9c9be09b91536a4f4dfc757c06f9"
+    },
+    "eps64-n64": {
+      "workflow": "b3bce0b1-d261-4e7b-82d6-f6d8fbb11ce8",
+      "spec": {
+        "binary": "247bee36ba9e77a04c83da5a413456a1531061669680dab77e5ad09f5101caf2",
+        "case": "eps64-n64",
+        "parent": "01813582-3101-46fe-9a9c-171fea430003",
+        "protocol": "2c199f6c498f2e930ded0bc67bf6408c4e4588e27b79893aca94fda195555a4e",
+        "script": "825ebc3db77633f76720357a255f4d18cbca05159cf339c2771b1e6ed8c47be7",
+        "scriptref": "dcc89c6868f9893bbd8b5f2357de63d7673ab86f",
+        "source": "b6d8eb52f5946063b0fae3ac2bd67f1d2558a5e9",
+        "threads": 8
+      },
+      "steps_csv_bytes": 0,
+      "error": "Error: \"3D geometry rejected: TooManyGenerators { count: 262144, limit: 32768 }\"\n",
+      "trace_sha256": "7dd025743474496395509809e8cf0351554e9c9be09b91536a4f4dfc757c06f9"
+    }
+  }
+}
