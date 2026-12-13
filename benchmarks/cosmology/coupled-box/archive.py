@@ -36,6 +36,25 @@ def pack(path, data):
     path.write_bytes(gzip.compress(raw, mtime=0))
 
 
+def measured_rows(payload, label, run):
+    require(sha(payload.encode()) == run['steps_sha256'], label+' history')
+    rows = [{k: float(v) for k, v in r.items()}
+            for r in csv.DictReader(io.StringIO(payload))]
+    require(len(rows) == int(run['config'][3])+1, label+' length')
+    for i, row in enumerate(rows):
+        require(row['step'] == i and all(map(math.isfinite, row.values())), label)
+    require(max(r['groups'] for r in rows) == run['peak_groups'], label+' groups')
+    require(math.fsum(r['gas_work'] for r in rows) -
+            math.fsum(r['face_work'] for r in rows) == run['face_mismatch'], label+' work')
+    if 'growth' in run:
+        for i, species in enumerate(('gas', 'dm')):
+            def magnitude(row):
+                return math.hypot(row[species+'_cos'], row[species+'_sin'])
+            ratio = magnitude(rows[-1])/magnitude(rows[0])
+            require(abs(ratio-run['growth'][i]) < 2e-14, label+' amplitude')
+    return rows
+
+
 def trajectories(results):
     reports = [(FIRST, name) for name in ('amended', 'spacing', 'refinement')]
     reports.append((SECOND, 'report'))
@@ -54,27 +73,56 @@ def trajectories(results):
                 raw = (results/key/('c2-'+label)/'state/outputs/steps.csv').read_bytes()
                 require(sha(raw) == run['steps_sha256'], label)
                 data.setdefault(label, raw.decode())
-            require(sha(data[label].encode()) == run['steps_sha256'], label+' history')
-            rows = [{k: float(v) for k, v in r.items()}
-                    for r in csv.DictReader(io.StringIO(data[label]))]
-            require(len(rows) == int(run['config'][3])+1, label+' length')
-            for i, row in enumerate(rows):
-                require(row['step'] == i and all(map(math.isfinite, row.values())), label)
-            require(max(r['groups'] for r in rows) == run['peak_groups'], label+' groups')
-            require(math.fsum(r['gas_work'] for r in rows) -
-                    math.fsum(r['face_work'] for r in rows) == run['face_mismatch'], label+' work')
-            if 'growth' in run:
-                for i, species in enumerate(('gas', 'dm')):
-                    def magnitude(row):
-                        return math.hypot(row[species+'_cos'], row[species+'_sin'])
-                    ratio = magnitude(rows[-1])/magnitude(rows[0])
-                    require(abs(ratio-run['growth'][i]) < 2e-14, label+' amplitude')
+            rows = measured_rows(data[label], label, run)
             histories[label] = rows
     require(len(uids) == 46 and len(histories) == 29 and set(histories) == set(data), 'inventory')
     if results:
         pack(path, data)
-    print(len(uids), 'REANA workflows,', len(data), 'distinct histories, 17 identical repeats')
-    return histories
+    print(len(uids), 'REANA workflows,', len(data), 'registered controls, 17 identical repeats')
+    return histories, uids
+
+
+def softening_review(histories, prior):
+    from softening import BASE, EXTRA, RESTARTS, predicted
+
+    folder = ROOT/'b6d8eb52f5'
+    report = read(folder/'softening.json')
+    build = report['build']
+    require(build['source'] == read(folder/'checks.json')['b6d8eb52f5-coupled-build']['source'],
+            'softening release')
+    for key, path in [('softening', 'softening.py'), ('protocol', 'SOFTENING.md'), ('script', 'run_case.py')]:
+        require(build[key] == sha((HERE/path).read_bytes()), path)
+    cases = {**BASE, **EXTRA}
+    samples = json.loads(gzip.decompress((folder/'softening.csv.json.gz').read_bytes()))
+    runs = report['runs']
+    require(runs.keys() == samples.keys() == cases.keys(), 'softening inventory')
+    uids = {v['workflow'] for v in runs.values()}
+    require(len(uids) == len(runs) and uids.isdisjoint(prior), 'reused softening workflow')
+    legacy = {'eps-default':'offset', 'eps16-n16':'cold16-pm128', 'eps16-n32':'cold32-pm128'}
+    for key, cfg in cases.items():
+        run = runs[key]
+        require(run['config'] == list(map(str, cfg)), key+' config')
+        rows = measured_rows(samples[key], key, run)
+        if key in legacy:
+            require(rows == histories[legacy[key]], key+' prior history')
+        if key in RESTARTS:
+            require(run['restart'] == dict(threads=1, end=run['final_sha256'], equal_rows=True,
+                                           count=cfg[3]-cfg[3]//2), key+' restart')
+        if cfg[0] == 'mode':
+            w, value = predicted(cfg[-1])
+            require(abs(w-run['spline_window']) < 1e-14 and
+                    abs(value-run['pressureless_growth']) < 1e-14, key+' prediction')
+            errors = [u/v-1 for u, v in zip(run['growth'], run['target'])]
+            require(all(abs(a-b) < 1e-14 for a, b in zip(errors, run['signed_error'])),
+                    key+' signed growth')
+    improved = all(a < b for a, b in zip(runs['eps32-n32']['relative_errors'],
+                                         runs['eps16-n32']['relative_errors']))
+    require(improved == report['checks']['improved_both'], 'spline sensitivity')
+    change = [u/v-1 for u, v in zip(runs['eps32-n32']['growth'], runs['eps32-n32-half']['growth'])]
+    require(change == report['step_change'] and report['checks']['step'] ==
+            (max(map(abs, change)) < 0.001), 'step comparison')
+    require(all(report['checks'].values()) == report['passed'], 'spline decision')
+    print(len(cases), 'softening comparisons, improvement at 32³:', improved)
 
 
 def mpi(data, case, ref):
@@ -121,7 +169,8 @@ if __name__ == '__main__':
     parser.add_argument('--pack', type=Path, help='local REANA result directory')
     parser.add_argument('--import-mpi', type=Path, nargs='+', help='Slurm measurements.json files')
     args = parser.parse_args()
-    histories = trajectories(args.pack)
+    histories, uids = trajectories(args.pack)
+    softening_review(histories, uids)
     for case in ('offset', 'mode'):
         path = ROOT/SECOND/f'mpi-{case}.json.gz'
         if args.import_mpi:

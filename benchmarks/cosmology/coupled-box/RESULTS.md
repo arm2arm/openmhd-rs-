@@ -30,10 +30,14 @@ units, EOS, tests and failure stops.
 | [Independent repeat](../../../tests/reference/c2_coupled_box/7cb8b2f6f0/report.json) | 17/17 on the shared driver `7cb8b2f6f0` in serial mode. Every CSV hash matched the first build. Three one-thread restarts reproduced the four-thread final checkpoint and subsequent samples on each build. |
 | [Spacing](../../../tests/reference/c2_coupled_box/017de8dcdf/spacing.json) | 4/4 on the first binary at PM 64³. Changed the gas and particle counts together. |
 | [Time, force and opening](../../../tests/reference/c2_coupled_box/017de8dcdf/refinement.json) | 8/8 on the first binary. Tested one more time halving, PM 96³ and 128³, and actual quadrupole grouping. |
+| [Softening](../../../tests/reference/c2_coupled_box/b6d8eb52f5/softening.json) | 8/8 on `b6d8eb52f5`. Three historical CSVs matched. All three midpoint restarts reproduced their checkpoints and later samples. |
 
-The combined archive has 29 distinct successful histories and 17 repeats.
-It also preserves the [failed trace](../../../tests/reference/c2_coupled_box/017de8dcdf/rejected-trace.txt).
-The two-pass amplitude screens do not determine an order of spatial accuracy.
+The five successful sets comprise 54 different REANA workflows. They
+include the 17 repeated controls and three additional baseline repeats.
+Across those workflows the maximum fractional component mass error was
+2.63 × 10⁻¹³ and peak CFL usage was 95.79%. The archive
+also preserves the [failed trace](../../../tests/reference/c2_coupled_box/017de8dcdf/rejected-trace.txt).
+These comparisons do not determine an order of spatial accuracy.
 
 ## Static force and gravitational work
 
@@ -88,8 +92,49 @@ minus 100. Softening stays fixed at 1/16 of the box.
 
 At 32³, doubling the step count or changing PM 96³ to 128³ changes
 growth by less than 0.0023% for either component. These variations
-leave most of the discrepancy in place. Vary gravitational softening
-independently before increasing the gas count.
+leave most of the discrepancy in place, motivating the next comparison.
+
+## How the spline scale affects the result
+
+The [independent estimate](SOFTENING.md) uses the Fourier transform
+of the spline density and the two pressureless Einstein–de Sitter
+growth laws. The simulation includes a small nonzero gas pressure.
+We kept the original unsoftened two-fluid comparison as the accuracy
+test. The [eight workflows](../../../tests/reference/c2_coupled_box/b6d8eb52f5/softening.json)
+passed the registered checks. The pressureless estimate explains one contribution to the error.
+
+![Measured gas and particle growth against the pressureless spline prediction](../../../docs/images/c2_coupled_20261213/softening.png)
+
+| Softening / box side | Pressureless prediction | 16³ gas | 16³ dark matter | 32³ gas | 32³ dark matter |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1/16 | −0.13888% | −0.10533% | −0.14869% | −0.13607% | −0.14339% |
+| 1/32 | −0.03526% | −0.17581% | +0.00361% | −0.03151% | −0.04008% |
+| 1/64 | −0.00885% | −0.88225% | +0.16450% | −0.16418% | +0.02052% |
+
+For each row PM is 128³ and the mode evolves over eight identical log
+intervals. At 32³ with ε = 1/32 and 16 intervals, the errors were
+−0.02915% and −0.03772%. At the coarser 16³ sampling the gas error
+**increased** at the smaller scales. At 32³ the finest force scale also
+worsened the gas result. Spline filtering predicts much of the original
+deficit at 32³. It cannot explain the full change with sampling.
+
+Keep the unchanged default of 1/16 for the original controls.
+The next comparison should vary the relative offset between gas
+sites and particles and their number densities independently, with
+a direct short-force reference. Quantify how much the discrete forces
+of one species alter the other before choosing a rule for adaptive
+softening. These small linear results do not resolve the failures of
+the 50 Mpc/h dark matter comparison.
+
+To set the comoving softening for this example, put the option after
+the opening angle, before any resume directive.
+
+```sh
+coupled-box --threads 8 mode 32 128 8 0 --softening 0.03125 > steps.csv
+coupled-box --threads 1 mode 32 128 8 0 --softening 0.03125 resume middle.chk > resumed.csv
+```
+
+The same scale is checked at restart. Run each case in a fresh directory.
 
 ## Two-node comparison
 
@@ -135,11 +180,15 @@ comparisons cannot establish production scaling.
 Use the [original](../../../tests/reference/c2_coupled_box/017de8dcdf/checks.json)
 and [shared-driver](../../../tests/reference/c2_coupled_box/7cb8b2f6f0/checks.json)
 build receipts for exact commands, test profiles and workflow identifiers.
-Each workspace passed formatting and strict Clippy. Each workspace test
-run passed 850 with ten expensive dynamic geometry tests excluded and
-then passed those ten separately in release mode. The shared driver
-passed 34 release tests and 13 MPI package tests, which overlap those
-suites. The [spacing](SPACING.md) and [time and force](REFINEMENT.md)
+The [scale comparison build](../../../tests/reference/c2_coupled_box/b6d8eb52f5/checks.json)
+adds one new argument and restart test to each applicable package,
+giving 35 release tests and 14 MPI package tests. The Newton evidence
+uses the earlier `7cb8b2f6f0` executable. All three sources passed formatting
+and strict Clippy. At each source the optimized workspace test profile
+retained debug assertions and overflow checks. It passed 850 tests with
+ten expensive dynamic geometry tests ignored. All ten passed separately
+in release mode. The earlier shared driver passed 34 release tests and
+13 MPI package tests. These totals overlap. The [spacing](SPACING.md) and [time and force](REFINEMENT.md)
 checks have their own protocols. Use Python 3, NumPy and SciPy to
 reconcile downloaded workflows, and Matplotlib for the figure.
 
@@ -149,12 +198,15 @@ python3 review.py "$FIRST" "$FIRST/amended.json" --amendment --expanded
 python3 review_spacing.py "$FIRST" "$FIRST/spacing.json"
 python3 review_refinement.py "$FIRST" "$FIRST/refinement.json"
 python3 review.py "$SECOND" "$SECOND/c2-report.json" --expanded
+python3 review_softening.py "$THIRD" "$THIRD/eps-base.json"
+python3 review_softening.py "$THIRD" "$THIRD/softening.json" --complete
 python3 archive.py
 python3 plot.py
 ```
 
-FIRST and SECOND identify the two local workflow directories. The last
+FIRST, SECOND and THIRD identify the three local workflow directories. The last
 two commands use only the committed records. [Scalar histories](../../../tests/reference/c2_coupled_box/trajectories.json.gz)
-are stored once per case. Checkpoint hashes and native comparator errors
+and [softening histories](../../../tests/reference/c2_coupled_box/b6d8eb52f5/softening.csv.json.gz)
+are stored once per case in each study. Checkpoint hashes and native comparator errors
 are retained. Repeating the full-state comparisons requires native files
 or new runs.

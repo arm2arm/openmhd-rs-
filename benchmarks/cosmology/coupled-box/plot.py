@@ -64,3 +64,45 @@ for x0, y0 in zip(xx, y):
 fig.text(.034, .054, 'Counts are per component. Growth uses a = 0.25 to 0.3125. Work compares the gas energy gain with mass crossing faces in the static run.',
          size=10.4, color=muted)
 fig.savefig(out/'controls.png', dpi=165, facecolor='white')
+
+# Compare the measured signed errors at fixed spatial and time sampling
+# to the independent pressureless prediction from the continuum force law.
+soft = json.loads((data.parent/'b6d8eb52f5/softening.json').read_bytes())['runs']
+fig, axes = plt.subplots(1, 2, figsize=(13.2, 5.85))
+fig.subplots_adjust(left=.085, right=.97, bottom=.242, top=.68, wspace=.25)
+fig.text(.032, .902, 'How gravitational softening changes linear growth', weight='bold', size=20)
+fig.text(.032, .835, 'Signed error against the unsoftened reference   /   PM 128³   /   Eight intervals   /   a = 0.25 to 0.3125',
+         color=muted, size=12)
+x = np.arange(3)
+for ax, n in zip(axes, (16, 32)):
+    ax.set_axisbelow(True)
+    ax.grid(axis='y', color=grid, linewidth=.85)
+    ax.spines[:].set_visible(False)
+    ax.tick_params(length=0, pad=7)
+    ax.set_title(f'{n}³ gas cells + {n}³ particles', loc='left', pad=12, size=13, weight='bold')
+    rec = [soft[f'eps{d}-n{n}'] for d in (16, 32, 64)]
+    values = np.array([r['signed_error'] for r in rec])*100
+    estimate = np.array([r['pressureless_growth']/1.25-1 for r in rec])*100
+    ax.axhline(0, color=muted, lw=.9)
+    for i, (color, label) in enumerate([(gas, 'Gas'), (dm, 'Dark matter')]):
+        bars = ax.bar(x+(i-.5)*.352, values[:, i], width=.31, color=color, label=label)
+        ax.bar_label(bars, fmt='%.3f', size=10, padding=9, bbox=dict(facecolor='white', linewidth=0, pad=.3))
+    for i, value in enumerate(estimate):
+        ax.plot([i-.41, i+.41], [value, value], lw=1.8, color=ink, linestyle=(0, (3, 2)),
+                label='Cold spline prediction' if i == 0 else None)
+    ax.set_xticks(x, ['1/16', '1/32', '1/64'])
+    if n == 16:
+        ax.set_ylim(-1.08, .31)
+        ticks = [-1., -.75, -.5, -.25, 0, .25]
+    else:
+        ax.set_ylim(-.205, .073)
+        ticks = [-.2, -.15, -.10, -.05, 0, .05]
+    ax.set_yticks(ticks, [f'{t:+.2f}%'.replace('-', '−') if t else '0' for t in ticks])
+    ax.set_xlabel('Softening length / box size', labelpad=10)
+handles, labels = axes[0].get_legend_handles_labels()
+axes[1].legend([handles[i] for i in [1,2,0]], [labels[i] for i in [1,2,0]],
+               ncol=3, loc='lower right', bbox_to_anchor=(1.03,1.18),
+               frameon=False, handlelength=1.6, columnspacing=1.5)
+fig.text(.036, .045, 'The panels use different vertical scales. Negative values mean slower growth. Dashes show the pressureless spline prediction.',
+         size=10.4, color=muted)
+fig.savefig(out/'softening.png', dpi=165, facecolor='white')

@@ -1,0 +1,337 @@
+{
+  "b6d8eb52f5-suite-opt1": {
+    "workflow": "add80144-2fdb-47cb-b43b-a705db58f205",
+    "build_sha256": "38ad3b37964837e4bedfeaf96b6fe4b5fd342dd93e05db2adf405f11774250e1",
+    "source": "b6d8eb52f5946063b0fae3ac2bd67f1d2558a5e9",
+    "snapshot": "2d1568bad96f3f7454db6491f2686b3fa8c7e74b5da54b581fd4e0e4c6cb2d08",
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "sha256": "f4dcd319f56ab375943348484404ba2633ab658a4c48ae2b3a7c3137b557dcae",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--workspace",
+          "--locked",
+          "--no-fail-fast"
+        ],
+        "sha256": "5f3264edcffd3fb3f63c526f94665f5f8ca2d2af56346c0d785d05caa2b9820e",
+        "status": 0
+      }
+    ],
+    "test_environment": {
+      "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+      "CARGO_PROFILE_TEST_OVERFLOW_CHECKS": "true",
+      "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS": "true"
+    },
+    "tests": {
+      "passed": 850,
+      "failed": 0,
+      "ignored": 10
+    }
+  },
+  "b6d8eb52f5-motion-regressions": {
+    "workflow": "5dc41c2d-106d-4a0e-8393-178fd2f29bf7",
+    "build_sha256": "99e8891dc2fa8f2b892259777addd3e467534efd95cf4a2bd37d24150cf7c0e3",
+    "source": "b6d8eb52f5946063b0fae3ac2bd67f1d2558a5e9",
+    "snapshot": "e12bebfe24c92bfa0424c474b7d11ead8e638ee78212e7419a7d0f91cbc90a48",
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "moving-mesh",
+          "--test",
+          "dynamic_tessellation3",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "sha256": "60329190c7beaf72853e2de38562a86fe5e6ed6e2a74362c44c21652c5183c7d",
+        "status": 0
+      },
+      {
+        "command": [
+          "mesh",
+          "--ignored",
+          "--list",
+          "--format",
+          "terse"
+        ],
+        "sha256": "66242c2235ea8c1f3bf8d5058600a3f0964ed3cbc9474461a0472fb2fecfed7d",
+        "status": 0
+      }
+    ],
+    "test_environment": {},
+    "tests": {
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "binary": "453d2af6b3e0fa749533379886eb88c43e92e25e4933966adaf8712eb5f0e4ed",
+    "release_regressions": {
+      "bounded_h1024": {
+        "workflow": "df8ca0b4-c951-43dc-b332-4db9acc143d7",
+        "log_sha256": "b891b32e0a677a81a98db7fcb6680334564f10895da6140f84a5c6857a169583"
+      },
+      "bounded_h128": {
+        "workflow": "026ef170-bf58-462b-b0ee-8835c8e23a82",
+        "log_sha256": "95910e7f64d1ac4da910919ab9b9f830248efe5ecbb8a799d09cbf82c8ec9425"
+      },
+      "bounded_h256": {
+        "workflow": "184e5205-345b-435e-9dd1-dafce106dbc2",
+        "log_sha256": "06618b92c4b9b75c910b89c0c2e4f6cdd8d398afc0fa2af6475c5cf77e0d8cc7"
+      },
+      "bounded_h512": {
+        "workflow": "ffe47979-726a-4996-a192-bb6b52ae8847",
+        "log_sha256": "9a6c8e101bf5ace925c05b45d718d016adc794052c586bb9a0ea31131ff0a11d"
+      },
+      "periodic_h1024": {
+        "workflow": "f2e04be2-48ba-46b2-af4d-622f700c5280",
+        "log_sha256": "53dc3f534cbfe7215bff4ac8679e159769c79f190c161e3c603e1eb0feed53f7"
+      },
+      "periodic_h128": {
+        "workflow": "e2c98bad-450f-4804-947d-b3ef1c2e8bc7",
+        "log_sha256": "a12b292441b09e729f1089a313b194b836b7e787773e4d95e4e2883b2b45fcdb"
+      },
+      "periodic_h256": {
+        "workflow": "c2cd9331-e063-405d-a47e-e36380271277",
+        "log_sha256": "6e4e151137bc6ac71ca27d244cc211d20b2a76737b50690e801117e30940a663"
+      },
+      "periodic_h512": {
+        "workflow": "418d14cf-fc0f-445f-9585-4f8a351913bf",
+        "log_sha256": "e6bf2bf6454652deac4d048a3360f2fd9a3759e8d261eb43a8c70f28510bd296"
+      },
+      "rigid_4_cubed_multiple_wraps": {
+        "workflow": "bbe0ade7-df9d-4cde-9485-b5bc52948b78",
+        "log_sha256": "3889e4b64f16c838e0e56d56b18b946649ac473cadadc813ec79e79fc2c09bf2"
+      },
+      "rigid_8_cubed_multiple_wraps": {
+        "workflow": "0dfc1c4e-cc7c-4ab5-903c-23f1adb434bc",
+        "log_sha256": "4d205fb9490da5d10e5267ce37d6a6e6110e8ad7017cbf43d226aa141c1ada4f"
+      }
+    }
+  },
+  "b6d8eb52f5-restart-debug": {
+    "workflow": "30dab7af-fd29-4363-85fc-823d5b7a0f6d",
+    "build_sha256": "a535849e963bd6ff8aba65d5e07e68307201b835e378ba120a5122a262733335",
+    "source": "b6d8eb52f5946063b0fae3ac2bd67f1d2558a5e9",
+    "snapshot": "e12bebfe24c92bfa0424c474b7d11ead8e638ee78212e7419a7d0f91cbc90a48",
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "-p",
+          "mhd-vector-pot",
+          "--lib",
+          "moving3::tests::quadratic_cell_average_faces_change_the_shared_flux_and_restart_exactly",
+          "--",
+          "--exact"
+        ],
+        "sha256": "83c6b7b02c725af86ebbb2d87491f6ed562e372082c095f83aa40f7b8497c221",
+        "status": 0
+      }
+    ],
+    "test_environment": {},
+    "tests": {
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "b6d8eb52f5-coupled-build": {
+    "workflow": "01813582-3101-46fe-9a9c-171fea430003",
+    "build_sha256": "0af61a3feaec959c5bba831b9690978c19c0762efc580a5f5df8976ee8cead6e",
+    "source": "b6d8eb52f5946063b0fae3ac2bd67f1d2558a5e9",
+    "snapshot": "465f52aab8ebc30982b91ce8c4603ced644fc60f3f4906fca3c827be41202278",
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "-p",
+          "cosmology",
+          "--all-features",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "sha256": "cbfa94115ffcc7ed3fbadc5b1a760bf97d65c01cb2bddab38b94641f067a1128",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "cosmology",
+          "--lib",
+          "--example",
+          "coupled-box",
+          "--test",
+          "periodic_box",
+          "--no-fail-fast"
+        ],
+        "sha256": "cc9162d811dc567368b34f74ebda65e0c44dbfdbfac14ebe115b96046dfa467b",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "cosmology",
+          "--example",
+          "coupled-box"
+        ],
+        "sha256": "8dceee47bba95ecc9ded4c879754f3691211d1fde20058ddeae30a0b238d01d8",
+        "status": 0
+      }
+    ],
+    "test_environment": {},
+    "tests": {
+      "passed": 35,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "b6d8eb52f5-mpi": {
+    "workflow": "588f1e22-ca4d-4d51-b837-60f89bd3195b",
+    "build_sha256": "0071c8296a02c889df6490dfcc73e1ca1f744f3a3ee2983f23ad2c11903de26a",
+    "source": "b6d8eb52f5946063b0fae3ac2bd67f1d2558a5e9",
+    "snapshot": "961dd47c7dd2eedc3c33cf65fcb12c190f458543db091448f160cc6b0913659e",
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "fmt",
+          "--manifest-path",
+          "apps/openmhd-mpi/Cargo.toml",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0
+      },
+      {
+        "command": [
+          "mpiexec",
+          "--version"
+        ],
+        "sha256": "0a64e83bf7b04e178aa33c6ba6526c6b39c1829f135b35d3fca9c2bb12a5a1de",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "--manifest-path",
+          "apps/openmhd-mpi/Cargo.toml",
+          "--locked",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "sha256": "abec642ace632af4806406e1f7a9480c06f6c5f69694a7c25bf3327e174c7e4e",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--manifest-path",
+          "apps/openmhd-mpi/Cargo.toml",
+          "--locked",
+          "--release"
+        ],
+        "sha256": "e53cc6ac2f3f84662cc8e5bd97b7ef6e4cc065c91ddb73ed9cad6a46dd6ff4ac",
+        "status": 0
+      },
+      {
+        "command": [
+          "ldd",
+          "openmhd-mpi"
+        ],
+        "sha256": "84af4ecdfcd2bae1c2fb67c3419c24e5a7f7077e67cb2750ad3ca382653445ca",
+        "status": 0
+      }
+    ],
+    "test_environment": {},
+    "tests": {
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "b6d8eb52f5-mpi-tests": {
+    "workflow": "be9ccec7-1614-4b33-8e69-96617dc665a8",
+    "build_sha256": "a48100b0f7a1d5726b1c147bf418fd773e1d4af27bbc6c0747b3e92e3c541991",
+    "source": "b6d8eb52f5946063b0fae3ac2bd67f1d2558a5e9",
+    "snapshot": "9235c216e24cd17892e8d719f8599238f9eb89583b28d3862a3b078e0dcc4dee",
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "apps/openmhd-mpi/Cargo.toml",
+          "--all-targets",
+          "--all-features",
+          "--locked",
+          "--no-fail-fast"
+        ],
+        "sha256": "5c32e9be91b7b309656d91e75901282e24ff5257d180cf5c197144f47df86969",
+        "status": 0
+      }
+    ],
+    "test_environment": {},
+    "tests": {
+      "passed": 14,
+      "failed": 0,
+      "ignored": 0
+    }
+  }
+}

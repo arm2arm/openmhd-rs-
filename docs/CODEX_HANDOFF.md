@@ -7,7 +7,11 @@
 Use the [coupled results and replay](../benchmarks/cosmology/coupled-box/RESULTS.md)
 for the small synchronized gas and particle tests. Source `017de8dcdf`
 and the serial driver shared by the MPI build `7cb8b2f6f0` agree on all
-17 amended CSV histories. Preserve the earlier CFL stop. The 32³ runs
+17 amended CSV histories. The [softening comparison](../benchmarks/cosmology/coupled-box/SOFTENING.md)
+on `b6d8eb52f5` passed eight runs and reproduced all three baselines.
+The gas result worsens when softening is too small for this sampling.
+Keep the 1/16 default and test relative particle offsets and sampling
+independently. Preserve the earlier CFL stop. The 32³ runs
 used fixed sites and a common clock. Keep C1 and C2 open. The next
 independent tasks are [nonlinear time refinement](C1_PERIODIC_DARK_MATTER.md#what-to-investigate-first),
 a non-radiative first-crossing comparison and mixed-clock state migration.

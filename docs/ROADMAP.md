@@ -574,6 +574,11 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   source in serial mode. A separate four-case study reached 32³ per
   component. The two work estimates approach one another as both
   species are refined. The growth errors do not decrease monotonically.
+- [x] [Compare softening at fixed resolution](../benchmarks/cosmology/coupled-box/RESULTS.md#how-the-spline-scale-affects-the-result).
+  At 32³ per component, PM 128³ and ε = 1/32, the near-pressureless mode
+  grew within 0.032% for gas and 0.041% for dark matter. Smaller ε worsened
+  the gas error. Isolate sampling and relative lattice offsets before
+  choosing adaptive softening.
 - [ ] Follow the gas shock and collisionless sheet through first crossing,
   then test mixed clocks, transport on deforming cells and rank migration.
 

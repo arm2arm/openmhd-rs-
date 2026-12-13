@@ -93,6 +93,13 @@ from 16³ to 32³. Gas growth error rose from 0.124% to 0.139%. These tests
 span a = 0.25 to 0.3125 for one low-amplitude mode. They cannot establish
 a convergence rate for nonlinear collapse.
 
+In a [separate comparison](../benchmarks/cosmology/coupled-box/RESULTS.md#how-the-spline-scale-affects-the-result)
+we fixed PM at 128³ and changed only the gravitational softening.
+At 32³ per component, ε = 1/32 reduced the absolute errors to 0.032% for
+gas and 0.040% for dark matter. Reducing ε again increased the gas
+error to 0.164%. The eight workflows passed their controls. No default
+has changed. [Softening plot](images/c2_coupled_20261213/softening.png)
+
 ![Gas and dark matter growth and work mismatch](images/c2_coupled_20261213/controls.png)
 
 The [first adaptive joint 3D target](ROADMAP.md#c2--gas-and-magnetic-fields-in-an-expanding-box)
