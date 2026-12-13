@@ -2016,3 +2016,9 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **23:39:40 · Codex (user, in this session, approximate UTC)**
 
 > So how is the full implementation progressing? Have we achieved our goals? if not go ahead with our best  plan
+
+## 2026-12-13
+
+**00:02:21 · Codex (user, in this session, approximate UTC)**
+
+> in parallel  check the plan and roadmap on O. Gressels et al methods and papers implementation on proto planetary disks... or so...

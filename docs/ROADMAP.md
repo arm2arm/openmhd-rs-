@@ -445,6 +445,11 @@ shearing sheet. M6b adds dust and vertical structure in 3D and depends on
 M6a. As for earlier milestones, each gate is registered and frozen before any
 run. [Target papers](REFERENCES.md#future-disc-physics)
 
+The [13 December source and code review](galaxy/M6_DISC_METHODS.md)
+maps the equations to missing Rust operators and proposed checks. Neither
+stage has run. The two first gravity tests isolate a shearing density mode
+and a horizontally uniform layer. They require different zero-mode rules.
+
 ### M6a — 2D magnetised gravitoturbulence in a local shearing sheet
 
 Target: Riols & Latter (2016), *Gravitoturbulence in magnetised protostellar
@@ -483,15 +488,16 @@ Validation outline. Its gates are frozen before runs:
 Targets:
 
 - Rendon Restrepo, Ziegler, Villenave & Gressel (2025), *Gravito-turbulent bi-fluid protoplanetary discs I. An analytical perspective to stratification*, A&A 697, A126, [arXiv:2503.13136](https://arxiv.org/abs/2503.13136). Paper I approximates the vertical hydrostatic equilibrium of a self-gravitating gas and dust disc and defines a bi-fluid Toomre parameter. It also gives exact solutions for benchmarking self-gravity solvers.
-- The announced paper II of the same series. Paper I describes it as 3D hydrodynamical shearing-box simulations. No arXiv identifier for it was found on 10 December 2026.
-- Rendon Restrepo & Gressel (2026), A&A 706, A65, [arXiv:2510.10070](https://arxiv.org/abs/2510.10070): a spectral Poisson solver for the shearing box with vertical vacuum boundaries. This is a methods paper, not paper II.
+- The announced paper II of the same series. Paper I describes it as 3D hydrodynamical shearing-box simulations. The 13 December check still found no verified identifier. [Part 2 of the thin-disc series](https://arxiv.org/abs/2605.13461) concerns a different model.
+- Rendon Restrepo & Gressel (2026), A&A 706, A65, [arXiv:2510.10070](https://arxiv.org/abs/2510.10070): a spectral Poisson solver for the shearing box with vertical vacuum boundaries. Use its mixed-boundary solver tests for the horizontal mean layer and nonzero modes.
 - Background: Riols, Latter & Paardekooper (2017), [arXiv:1706.06537](https://arxiv.org/abs/1706.06537), on 3D stratified gravitoturbulence, and Riols et al. (2020), [arXiv:2003.01167](https://arxiv.org/abs/2003.01167), on dust settling in 3D self-gravitating shearing boxes.
 
 Paper I describes paper II as hydrodynamical, so the first M6b target needs no magnetic field. Magnetised gas and dust discs would follow.
 
 - [ ] A pressureless dust fluid on the moving mesh. Its fluxes are separate from the gas fluxes because dust moves relative to the cells.
 - [ ] Drag coupling with equal and opposite momentum exchange. Small stopping times make it stiff, so the update must be implicit or exponential and stay accurate when the time step exceeds the stopping time.
-- [ ] Self-gravity of gas plus dust: a 3D Poisson solve with shear-periodic horizontal boundaries and vacuum vertical boundaries.
+- [ ] Self-gravity of gas plus dust with shear-periodic horizontal boundaries and vacuum vertical boundaries. Preserve the gravity of the horizontal mean layer. Compare the centred and displaced Gaussian columns and the horizontal cosine product in Eqs. 16 and 20 of the [Poisson paper](https://arxiv.org/html/2510.10070v2).
+- [ ] Specify diffusion of the dust-to-gas ratio and turbulent support for [paper I, Eqs. 4–10](https://arxiv.org/html/2503.13136v1). Test prescribed diffusion before comparing with turbulent settling.
 - [ ] 3D vertically stratified shearing boxes: vertical tidal gravity, vertical boundary conditions and the low-density gas above the disc. In those cells internal energy is a small part of the total energy, the regime of the M2 pressure-robustness follow-up.
 - [ ] The 3D extension of M6a's shear-periodic mesh and vector potential, with M6a's β-cooling as the default thermal model.
 
@@ -499,7 +505,7 @@ Dependencies and blockers:
 
 - Accepted 3D moving-mesh MHD. On 9 December 2026 M2 was closed as executed but not passed. The opt-in dual-energy closure restored positive vortex pressure, with a measured energy adjustment. The 12 December Drift recovery passed in the regular fixed/rigid scope. The deforming C02 families are open, and a shearing box deforms its mesh.
 - M6a, for the shear-periodic boundary, self-gravity coupling and cooling.
-- The open inter-node item in M3. Riols et al. (2017) found results independent of box size only for horizontal sizes above about 40 scale heights.
+- M3 has small two-node comparisons. Distributed storage, sheared halos and padded vertical FFTs for disc runs remain open. Riols et al. (2017) found results independent of box size only for horizontal sizes above about 40 scale heights.
 - Paper I's analytic model also has turbulent dust diffusion and a stopping time that varies with gas density. Paper II will settle which of these the simulations need.
 
 Validation outline. Its gates are frozen before runs:
