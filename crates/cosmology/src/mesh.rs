@@ -12,7 +12,9 @@ use rayon::prelude::*;
 use rustfft::{Fft, FftPlanner, num_complex::Complex64};
 use std::{f64::consts::PI, sync::Arc};
 
-const FFT_TILE_COLUMNS: usize = 128;
+// Transpose eight neighbouring lines at a time for contiguous grid access.
+const FFT_BATCH: usize = 8;
+const FFT_TILE_CELLS: usize = 1 << 21; // 32 MiB for complex f64
 
 #[derive(Clone, Copy)]
 enum Assignment {
@@ -291,12 +293,7 @@ impl ParticleMesh {
             .max(self.inverse.get_inplace_scratch_len());
         let mut scratch = allocate(scratch_len, zero)?;
         let mut line = allocate(self.side, zero)?;
-        let tile_cells = if !self.planar && mhd_parallel::team_size() > 1 && self.side >= 32 {
-            self.side * FFT_TILE_COLUMNS
-        } else {
-            0
-        };
-        let mut tile = allocate(tile_cells, zero)?;
+        let mut tile = self.fft_tile()?;
         transform(
             self.side,
             self.forward.as_ref(),
@@ -442,6 +439,18 @@ impl ParticleMesh {
         })
     }
 
+    fn fft_tile(&self) -> Result<Vec<Complex64>, Error> {
+        let n = self.side;
+        let cells = if self.planar || n < 32 || mhd_parallel::team_size() == 1 {
+            0
+        } else {
+            // Use complete batches. Never allocate a second cube to transpose.
+            let batches = (FFT_TILE_CELLS / n).min(n * n / 2) / FFT_BATCH;
+            batches * FFT_BATCH * n
+        };
+        allocate(cells, Complex64::new(0.0, 0.0))
+    }
+
     fn spectral_force(&self, mass: &[Complex64], field: &mut [Complex64], axis: usize, scale: f64) {
         let n = self.side;
         let fill = |(row, (mass, field)): (usize, (&[Complex64], &mut [Complex64]))| {
@@ -535,36 +544,72 @@ fn transform_parallel(
     let plane_cells = n * n;
     let scratch_len = fft.get_inplace_scratch_len();
     let zero = Complex64::new(0.0, 0.0);
-    // Both horizontal transforms stay within the same disjoint z plane.
+    // Each worker owns a complete horizontal plane. Batch the y lines
+    // to reuse cache lines even at large power-of-two row strides.
     grid.par_chunks_mut(plane_cells).for_each_init(
-        || (vec![zero; n], vec![zero; scratch_len]),
-        |(line, scratch), plane| {
+        || (vec![zero; n * FFT_BATCH], vec![zero; scratch_len]),
+        |(buffer, scratch), plane| {
             fft.process_with_scratch(plane, scratch);
-            for x in 0..n {
-                transform_line(fft, plane, line, scratch, x, n);
+            for start in (0..n).step_by(FFT_BATCH) {
+                let width = FFT_BATCH.min(n - start);
+                let lines = &mut buffer[..width * n];
+                gather_lines(plane, n, start, n, lines);
+                fft.process_with_scratch(lines, scratch);
+                scatter_lines(plane, n, start, n, lines, 0);
             }
         },
     );
 
-    // Gather adjacent columns together so the strided z pass touches each
-    // plane in contiguous blocks. Only this bounded tile is transposed.
+    // In z the gather owns disjoint column batches and the scatter owns
+    // disjoint groups of planes. Finish reading a tile before writing any
+    // of its columns back. No coefficient or reduction changes order.
     let tile_columns = tile.len() / n;
     for start in (0..plane_cells).step_by(tile_columns) {
-        let end = (start + tile_columns).min(plane_cells);
-        let values = &mut tile[..(end - start) * n];
-        for (z, plane) in grid.chunks_exact(plane_cells).enumerate() {
-            for (line, value) in values.chunks_exact_mut(n).zip(&plane[start..end]) {
-                line[z] = *value;
-            }
+        let width = tile_columns.min(plane_cells - start);
+        let values = &mut tile[..width * n];
+        values
+            .par_chunks_mut(n * FFT_BATCH)
+            .enumerate()
+            .for_each_init(
+                || vec![zero; scratch_len],
+                |scratch, (batch, lines)| {
+                    gather_lines(grid, plane_cells, start + batch * FFT_BATCH, n, lines);
+                    fft.process_with_scratch(lines, scratch);
+                },
+            );
+        grid.par_chunks_mut(plane_cells * FFT_BATCH)
+            .enumerate()
+            .for_each(|(batch, planes)| {
+                scatter_lines(planes, plane_cells, start, n, values, batch * FFT_BATCH);
+            });
+    }
+}
+
+fn gather_lines(
+    grid: &[Complex64],
+    stride: usize,
+    start: usize,
+    n: usize,
+    lines: &mut [Complex64],
+) {
+    for (i, row) in grid.chunks_exact(stride).enumerate() {
+        for (line, value) in lines.chunks_exact_mut(n).zip(&row[start..]) {
+            line[i] = *value;
         }
-        values.par_chunks_mut(n * 8).for_each_init(
-            || vec![zero; scratch_len],
-            |scratch, lines| fft.process_with_scratch(lines, scratch),
-        );
-        for (z, plane) in grid.chunks_exact_mut(plane_cells).enumerate() {
-            for (line, value) in values.chunks_exact(n).zip(&mut plane[start..end]) {
-                *value = line[z];
-            }
+    }
+}
+
+fn scatter_lines(
+    grid: &mut [Complex64],
+    stride: usize,
+    start: usize,
+    n: usize,
+    lines: &[Complex64],
+    offset: usize,
+) {
+    for (column, line) in lines.chunks_exact(n).enumerate() {
+        for (row, value) in grid.chunks_exact_mut(stride).zip(&line[offset..]) {
+            row[start + column] = *value;
         }
     }
 }
@@ -734,7 +779,8 @@ mod tests {
                     &mut [],
                 );
                 mhd_parallel::with_threads(2, || {
-                    let mut tile = vec![zero; n * FFT_TILE_COLUMNS];
+                    let mut tile = mesh.fft_tile().unwrap();
+                    assert!(!tile.is_empty() && tile.len() < mesh.cells);
                     transform(
                         n,
                         fft.as_ref(),

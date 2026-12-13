@@ -78,6 +78,7 @@ impl ParticleMesh {
             zero,
         )?;
         let mut line = allocate(n, zero)?;
+        let mut tile = self.fft_tile()?;
         // Both directions use the unnormalized FFT. G already contains 1/L³.
         transform(
             n,
@@ -85,7 +86,7 @@ impl ParticleMesh {
             &mut spectrum,
             &mut line,
             &mut scratch,
-            &mut [],
+            &mut tile,
         );
         let deposited = 0.5
             * spectrum
@@ -102,7 +103,7 @@ impl ParticleMesh {
             &mut spectrum,
             &mut line,
             &mut scratch,
-            &mut [],
+            &mut tile,
         );
         transform(
             n,
@@ -110,7 +111,7 @@ impl ParticleMesh {
             &mut kernel,
             &mut line,
             &mut scratch,
-            &mut [],
+            &mut tile,
         );
         // Remove the position- and mass-dependent self term, including all
         // cross products of a particle's own CIC or TSC weights.
@@ -177,6 +178,32 @@ mod tests {
             let e = mesh.mesh_energy(&points, 1.25).unwrap();
             let expected = -1.25 * PI * amplitude * amplitude / (8. * PI * PI);
             assert!((e.deposited - expected).abs() < 2e-15);
+        }
+    }
+
+    #[test]
+    fn tiled_gravity_preserves_energy_and_gathered_potentials() {
+        let points = [
+            mass(1, 0.25, [-0.001, 0.999, 0.5]),
+            mass(2, 0.375, [0.125, 0.03, 0.4]),
+            mass(3, 0.375, [0.97, 0.08, 0.38]),
+        ];
+        for mesh in [
+            ParticleMesh::new(33, 1.).unwrap(),
+            ParticleMesh::gaussian_split_tsc(32, 1., 0.02).unwrap(),
+        ] {
+            let evaluate = |threads| {
+                mhd_parallel::with_threads(threads, || mesh.mesh_energy(&points, 1.3).unwrap())
+                    .unwrap()
+            };
+            let serial = evaluate(1);
+            let parallel = evaluate(3);
+            assert_eq!(serial.deposited.to_bits(), parallel.deposited.to_bits());
+            assert_eq!(serial.diagonal.to_bits(), parallel.diagonal.to_bits());
+            assert_eq!(serial.potential.len(), parallel.potential.len());
+            for (s, p) in serial.potential.iter().zip(parallel.potential) {
+                assert_eq!(s.to_bits(), p.to_bits());
+            }
         }
     }
 
