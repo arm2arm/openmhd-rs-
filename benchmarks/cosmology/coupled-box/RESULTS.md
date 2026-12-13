@@ -276,3 +276,36 @@ ranks. These comparisons preserve the same physical energy defect.
 The [compressed CSVs](../../../tests/reference/c2_coupled_box/7e65652123/mpi-sheet.csv.json.gz)
 and rank summaries are portable. Repeating the full native state
 comparison needs the checkpoints on Newton.
+
+## Gravitational work and positivity
+
+The [optional face work](FACE_WORK.md) on `787eb7e4e3` **failed**
+its [collapse comparison](../../../tests/reference/c2_coupled_box/787eb7e4e3/work.json).
+The five smooth and static controls passed, including three restarts.
+The two original 192-step histories repeated byte for byte. All four
+face-work crossings failed the primitive-state check. The last accepted
+density stayed positive and the minimum pressure approached zero.
+The [full and partial histories](../../../tests/reference/c2_coupled_box/787eb7e4e3/work.csv.json.gz)
+retain the state before rejection. No fallback or pressure floor was used.
+
+| Per species | Last step, 192 / 384 | Last accepted a | Minimum pressure, 384 | Thermal energy / adiabatic bound, 384 |
+| --- | ---: | ---: | ---: | ---: |
+| 8³ | 96 / 192 | 0.395285 | 8.38 × 10⁻⁹ | 0.3571 |
+| 16³ | 123 / 246 | 0.449646 | 1.66 × 10⁻⁸ | 1.1190 |
+
+The two clocks stop at the same accepted scale factor for each spatial
+resolution. In all four partial histories, summed absolute per-step gas
+work discrepancies stayed below 1.92 × 10⁻¹⁶. Exact agreement of those
+two work estimates cannot ensure positive thermal energy.
+
+The [post-failure diagnostic](review_face_work.py) compares the sum of
+plane pressures with the sum of K₀ times each plane's mean density
+to the power γ. Constant initial entropy and convexity make the latter
+a lower bound on the pressure sum for gas whose entropy never decreases.
+At 8³ even redistribution at fixed density, momentum and total gas
+energy cannot restore that bound at the last accepted state. At 16³
+the aggregate bound holds but the layer next to the central pair falls
+below 0.53% of its initial K. This requires a joint test of the momentum
+source, mass transport and spatial force resolution. Keep the default
+and the experimental source distinct. Neither qualifies a physical
+shock.
