@@ -3,6 +3,11 @@
 Registered 13 December 2026 UTC for #13 and #15. This is a short
 coupling diagnostic. It does not qualify cosmological collapse.
 
+See the follow-up [volume-integrated gravity comparison](volume/README.md)
+for the same adaptive edits with a separate integration over each
+periodic gas cell. It measures the part of the change in PM energy
+due to mixing inside a receiving cell.
+
 Use the [adaptive gravity example](../../../crates/cosmology/examples/adaptive-gravity.rs)
 with the [irregular periodic MHD initial state](README.md), binary64,
 γ = 5/3, G = 1, fixed scale factor 1 and four gravity intervals of

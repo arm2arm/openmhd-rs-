@@ -8,6 +8,11 @@ The table covers the eleven issues open at review time. It compares
 their requested outcomes with evidence on [main at 1106c518](https://github.com/arm2arm/openmhd-rs-/tree/1106c518534c5fc6e62f64f1326b2adba6e3368c).
 The older numbered sections below retain their original scope.
 
+After [#122](https://github.com/arm2arm/openmhd-rs-/pull/122) merged,
+GitHub closed #73. Ten issues remained open at the next check on
+13 December. The [volume and contact comparisons](../benchmarks/m4/adaptation/volume/CONTACT.md)
+extend #13–#15. Gravity work through a change in gas density remains open.
+
 | Issue | What the evidence supports | Recommended disposition or next test |
 |---|---|---|
 | [#73](https://github.com/arm2arm/openmhd-rs-/issues/73) · Two MHD papers | [Formal comparison and code review](MHD_METHOD_COMPARISON.md) traces the evolved variables, gauge, moving faces, discrete divergence, clocks and refinement. | Close with the documentation. Track validation separately. |

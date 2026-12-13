@@ -2788,3 +2788,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **20:30:45 · Codex (user, in this session, approximate UTC)**
 
 > show goal progress
+
+**21:29:24 · Codex (user, in this session, approximate UTC)**
+
+> show full roadmap and goal progress what is done and what is missing or progressing

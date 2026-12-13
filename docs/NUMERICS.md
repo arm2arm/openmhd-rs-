@@ -87,6 +87,24 @@ says nothing about resolving structure finer than the PM sites.
 Between edits the sites move and their masses can change. Test
 mechanical work and total energy drift independently.
 
+The optional [volume assignment](../benchmarks/m4/adaptation/volume/PLAN.md)
+represents cell i by constant density mᵢ/Vᵢ. For each periodic CIC
+basis function Nⱼ, its weight is the integral of Nⱼ over the actual
+cell divided by Vᵢ. Evaluate the x antiderivative on outward faces
+in the owner's periodic chart, cutting each polygon at all grid
+planes. Integrate the resulting polynomial patches with the mapped
+three by three Gauss rule. Bound the total candidate nodes before
+integration. Check normalization and the first moment before folding
+periodic images. Reject weights from an earlier geometry epoch.
+
+With one row per carrier and one column per node, deposit gas and
+particle masses by Wᵀ and gather the common spectral acceleration by
+W. Retain the continuous gas self binding. Record the full mesh
+potential energy and the particle diagonal separately. A uniform
+receiver after remapping can change the deposited mass distribution
+even when gas mass is exactly conserved. The spectral gather need
+not be the position derivative of either mesh energy.
+
 ## Governing equations
 
 Use ideal MHD in units with magnetic permeability `μ0=1`. For density `ρ`, velocity `v`, pressure `p`, magnetic field `B` and adiabatic index `γ`, the conserved fluid state is:
