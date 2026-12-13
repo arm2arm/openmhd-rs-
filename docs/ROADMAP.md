@@ -614,6 +614,9 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   The original executable reproduced every later row and all three
   endpoints exactly. Use [the same binary](../benchmarks/cosmology/coupled-box/RESTART64.md)
   when opening these checkpoints.
+- [x] [Stop between scheduled writes and change MPI layout](../benchmarks/cosmology/coupled-box/RESULTS.md#rolling-mpi-restart).
+  A checkpoint at step 3 of 8 continued from two ranks to four.
+  Midpoint, rolling and final state comparisons all passed.
 - [x] [Repeat first crossing on 96 ranks](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing)
   at 8³ with replicated state and a shared timestep. Both rank-changing
   restarts reproduced the crossing time and central entropy.

@@ -282,6 +282,29 @@ executable, case arguments, three histories, six state files, guide
 and checksums. The [new rolling checkpoint options](SEGMENTS.md)
 require a new build. Retain the original binary for these six files.
 
+## Rolling MPI restart
+
+The [fresh MPI processes](../../../tests/reference/c2_coupled_box/1a34017243/segments.json.gz)
+on REANA used an 8³ smooth mode with eight total steps. On two
+ranks `--checkpoint-steps 2 --stop-at-step 3` stopped one step
+after a scheduled save. A new process resumed that accepted state
+on four ranks, changing the checkpoint interval to three. Every
+force call, pair count and face solve matched the required inventory.
+The [full-state comparisons](review_segments.py) passed at all three
+outputs on this build. The clock and endpoint are independent of
+the output schedule.
+
+| Step | File | Max gas difference per unit mass | Max particle difference |
+| ---: | --- | ---: | ---: |
+| 4 | middle.chk | 4.50 × 10⁻¹⁹ | 2.13 × 10⁻¹⁹ |
+| 6 | restart.chk | 4.50 × 10⁻¹⁹ | 2.66 × 10⁻¹⁹ |
+| 8 | end.chk | 1.82 × 10⁻¹⁶ | 3.04 × 10⁻¹⁹ |
+
+Use `python3 benchmarks/cosmology/coupled-box/review_segments.py`
+to recheck the archived trajectories and comparisons. See the
+[batch guide](SEGMENTS.md) for the new options. Rank changes use
+the same executable, shared files and replicated state.
+
 ## First crossing
 
 ![The particle layers change order as the central gas density and entropy increase](../../../docs/images/c2_coupled_20261213/sheet.png)
@@ -482,6 +505,14 @@ work. All three are evaluated on the same recorded states.
 | 16 | 1/8 | 0.85649 | −0.01678 | −0.12673 | −0.03806 | −0.08867 |
 | 16 | 1/16 | 0.77720 | +0.00550 | −0.22830 | −0.02638 | −0.20192 |
 | 16 | 1/32 | 0.77807 | +0.00652 | −0.22844 | −0.00782 | −0.22063 |
+
+![Recorded thermal histories with the gravity contribution separated from gas transport](../../../docs/images/c2_coupled_20261213/kicks.png)
+
+The [figure](slurm/plot_kicks.py) keeps the selected plane fixed.
+Circles mark a = 0.312116. Squares mark the last accepted states.
+The shaded difference is the accumulated W − T contribution
+on the measured trajectory. The dashed curve is one plus the
+accumulated gas transport term. Neither curve continues past rejection.
 
 At ε = 1/16 the D − T contribution is 99.8% of the early source
 loss at 8³ and 88.4% at 16³. An active update using D would change
