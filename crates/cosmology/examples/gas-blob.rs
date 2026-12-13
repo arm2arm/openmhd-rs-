@@ -1,4 +1,8 @@
 //! Periodic ideal-gas self-gravity controls for issue #15.
+//!
+//! Fixed-mesh cases accept `--frames new-file.csv` to save each cell at the
+//! initial time and after each complete step. In simulation units, g-prefixed
+//! coordinates locate generators and the other coordinates locate centroids.
 #[path = "gas_blob/moving.rs"]
 mod moving;
 use cosmology::{ComovingParticle, EntityId, ParticleId, ParticleMesh, Vec3};
@@ -6,6 +10,8 @@ use galaxy_types::CellId;
 use mhd_core::{Conservative, IdealGas, Primitive, dot};
 use mhd_vector_pot::moving3::{CellState3, Model3, PeriodicMhd3, Result};
 use moving_mesh::three_d::{Boundary3, Domain3, Generator3, Image3};
+use std::fs::OpenOptions;
+use std::io::{BufWriter, Write};
 
 const GUIDE: Vec3 = [0., 0., 0.125];
 const SIDE: usize = 8;
@@ -311,10 +317,39 @@ fn magnetic_endpoint(gas: &PeriodicMhd3, budget: &Budget) -> Result<()> {
     Ok(())
 }
 
-fn run_case(gravity: bool, guide: Vec3) -> Result<()> {
+fn write_frame(out: &mut impl Write, step: usize, gas: &PeriodicMhd3) -> Result<()> {
+    let time = gas.time();
+    for (cell, state) in gas.geometry().cells().iter().zip(gas.cells()) {
+        let id = cell.generator.id.entity();
+        let [gx, gy, gz] = cell.generator.position;
+        let [x, y, z] = centroid(cell);
+        let volume = cell.volume;
+        let mass = state.conserved[0];
+        let density = mass / volume;
+        let face_distance = cell.minimum_generator_face_distance;
+        writeln!(
+            out,
+            "{step},{time},{id},{gx},{gy},{gz},{x},{y},{z},{volume},{mass},{density},{face_distance}"
+        )?;
+    }
+    Ok(())
+}
+
+fn run_case(gravity: bool, guide: Vec3, frames_path: Option<&str>) -> Result<()> {
     let mut gas = gas(guide, [0.; 3])?;
     let mut budget = Budget::new(&gas, guide);
     budget.observe_endpoint(&gas)?;
+    let mut frames = frames_path
+        .map(|path| OpenOptions::new().write(true).create_new(true).open(path))
+        .transpose()?
+        .map(BufWriter::new);
+    if let Some(out) = &mut frames {
+        writeln!(
+            out,
+            "step,time,id,gx,gy,gz,x,y,z,volume,mass,density,face_distance"
+        )?;
+        write_frame(out, 0, &gas)?;
+    }
     let (initial_core_mass, _) = core_average(&gas, [[0.; 3]; SIDE.pow(3)]);
     let mesh = gravity
         .then(|| ParticleMesh::new(SIDE, BOX_LENGTH))
@@ -352,6 +387,12 @@ fn run_case(gravity: bool, guide: Vec3) -> Result<()> {
             Ok(())
         })();
         update.map_err(|e| format!("step {step}: {e}"))?;
+        if let Some(out) = &mut frames {
+            write_frame(out, step, &gas)?;
+        }
+    }
+    if let Some(out) = &mut frames {
+        out.flush()?;
     }
     let (core_mass, core_inward_speed) =
         core_average(&gas, gas.primitives().iter().map(|q| q.velocity));
@@ -366,17 +407,24 @@ fn run_case(gravity: bool, guide: Vec3) -> Result<()> {
     Ok(())
 }
 
+const USAGE: &str = "usage: gas-blob {gravity|control|magnetic-gravity|magnetic-control} [--frames CSV] | moving-{equal,mixed,restart,control} | --registration";
+
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     match args.as_slice() {
-        [arg] if arg.starts_with("moving-")=>moving::run(arg)?,
+        [arg] if arg.starts_with("moving-") => moving::run(arg)?,
         [arg] if arg == "--registration" => print_parameters(),
-        [arg]
+        [arg, options @ ..]
             if matches!(
                 arg.as_str(),
                 "gravity" | "control" | "magnetic-gravity" | "magnetic-control"
             ) =>
         {
+            let frames = match options {
+                [] => None,
+                [flag, path] if flag == "--frames" => Some(path.as_str()),
+                _ => return Err(USAGE.into()),
+            };
             println!("case {arg}");
             print_parameters();
             let guide = if arg.starts_with("magnetic-") {
@@ -384,12 +432,9 @@ fn main() -> Result<()> {
             } else {
                 [0.; 3]
             };
-            run_case(arg.ends_with("gravity"), guide)?;
+            run_case(arg.ends_with("gravity"), guide, frames)?;
         }
-        _ => return Err(
-            "usage: gas-blob {gravity|control|magnetic-gravity|magnetic-control|moving-{equal,mixed,restart,control}|--registration}"
-                .into(),
-        ),
+        _ => return Err(USAGE.into()),
     }
     Ok(())
 }
@@ -397,6 +442,26 @@ fn main() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn initial_frame_records_every_cell_and_its_density() -> Result<()> {
+        let gas = gas([0.; 3], [0.; 3])?;
+        let mut frame = Vec::new();
+        write_frame(&mut frame, 0, &gas)?;
+        let csv = std::str::from_utf8(&frame)?;
+        assert_eq!(csv.lines().count(), SIDE.pow(3));
+        for ((row, cell), state) in csv.lines().zip(gas.geometry().cells()).zip(gas.cells()) {
+            let fields: Vec<_> = row.split(',').collect();
+            assert_eq!(fields.len(), 13);
+            assert_eq!(fields[0], "0");
+            assert_eq!(fields[1].parse::<f64>()?, gas.time());
+            assert_eq!(fields[2], cell.generator.id.entity().to_string());
+            assert_eq!(fields[9].parse::<f64>()?, cell.volume);
+            assert_eq!(fields[10].parse::<f64>()?, state.conserved[0]);
+            assert_eq!(fields[11].parse::<f64>()?, state.conserved[0] / cell.volume);
+        }
+        Ok(())
+    }
 
     #[test]
     #[ignore = "execute the new gas-kick regression on REANA"]
