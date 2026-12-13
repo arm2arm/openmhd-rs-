@@ -183,3 +183,17 @@ Run the registered replay on the index-only and fused builds, then pass the
 PR #92, index-only and fused replay directories to the
 [equivalence checker](../benchmarks/cosmology/check_gravity_kick_fusion.py).
 [Mac timings, endpoint errors and cluster sizing](https://github.com/arm2arm/openmhd-rs-/pull/93).
+
+## 13 December 2026 UTC · nonlinear restart with individual timesteps
+
+[Measured comparisons and receipts](../benchmarks/cosmology/nonlinear-clock/RESULTS.md)
+cover the 64³ nonlinear snapshot from a = 0.59460 to 0.60601.
+Eight PM intervals and individual short kicks reproduced the early
+trajectory with either direct buckets or a reciprocal octree.
+Opening angles 0, 0.15 and 0.30 passed the original position and
+velocity limits even in the sensitivity check against 122 shared steps.
+Two PM intervals still failed the position limit with both tested
+short-range clocks. The full matched power, halo and temporal checks
+remain outstanding.
+
+![Measured costs and particle errors with shared and individual clocks](images/c1_clock_20261213/clocks.png)

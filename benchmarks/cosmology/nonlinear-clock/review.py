@@ -139,6 +139,50 @@ def subcycles():
     return rows
 
 
+
+def tree():
+    report = receipt('treeclock-1714')
+    base = receipt('clock-1711')
+    bucket = receipt('cycle-1713')['cases']['quarter-normal']
+    require(bucket['eligible'] and report['binary'] == base['binary']
+            and report['baseline'] == digest('clock-1711') and report['cycle'] == digest('cycle-1713')
+            and report['source'] == base['source'] and str(report['job']) == '1714'
+            and report['driver'] == pin((HERE/'treeclock.py').read_bytes())
+            and report['protocol'] == pin((HERE/'TREE.md').read_bytes()), 'tree identity')
+    cases, diff = report['cases'], report['comparisons']
+    angles = dict(opened=0., tight=.15, quad=.3, refined=None)
+    require(set(cases) == set(angles) and set(diff) == set(angles) | {'bucket','reference'}
+            and diff['bucket']['reference'] == bucket['metrics'], 'tree control')
+    ids = [i for r in cases.values() for i in r['cpus']]
+    match = diff['opened']['bucket']
+    checks = dict(teams=len(ids) == len(set(ids)) == 40,
+                  inventory=cases['opened']['history'] == bucket['history'],
+                  opened_position=match['position_rms_over_softening'] < 1e-6,
+                  opened_velocity=match['relative_velocity_rms'] < 1e-10)
+    sensitivity = {}
+    for label, against in diff.items():
+        require(set(against) == {'bucket','opened','reference','refined'}
+                and all(math.isfinite(x) and x >= 0 for row in against.values() for x in row.values())
+                and (label not in against or all(x == 0 for x in against[label].values())), label)
+        sensitivity[label] = all(against['refined'][k] <= cap for k, cap in POLICY['limits'].items())
+    for name, angle in angles.items():
+        r = cases[name]
+        refined = name == 'refined'
+        require(r['theta'] == angle and r['steps'] == (122 if refined else 8)
+                and len(r['cpus']) == (16 if refined else 8) and r['wall_seconds'] > 0,
+                'tree schedule')
+        checks[name+'_momentum'] = 0 <= r['momentum_error'] < 1e-10
+        if not refined:
+            checks[name+'_mixed'] = audit_intervals(r, .0025)
+            require([v['end'] for v in r['history']] == [v['end'] for v in bucket['history']],
+                    'tree PM times')
+            for k, limit in POLICY['limits'].items():
+                checks[name+'_'+k] = diff[name]['reference'][k] <= limit
+    require(report['checks'] == checks and all(checks.values()) == report['passed'], 'tree decision')
+    require(report['passed'], 'trajectory failed')
+    return sensitivity
+
+
 if __name__ == '__main__':
     rows, spatial = paired(), structure()
     for key, data in rows.items():
@@ -147,3 +191,4 @@ if __name__ == '__main__':
               data['relative_velocity_rms'], 'changed pairs', g['lost_pairs'] + g['added_pairs'])
     for key, v in subcycles().items():
         print(key, 'eligible', v['eligible'], v['checks'])
+    print('tree passed, also within limits against 122 intervals', tree())

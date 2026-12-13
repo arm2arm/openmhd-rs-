@@ -98,3 +98,32 @@ With four PM intervals and η = 0.0025 the position result has only
 pair kicks barely changed the position error. Further comparisons
 use eight PM intervals and η = 0.0025 to leave margin for force
 errors. This choice applies to this test window only.
+
+## Individual timesteps with reciprocal TreePM
+
+[Newton 1714](../../../tests/reference/c1_nonlinear_clock/bfa848c466/treeclock-1714.json.gz)
+passed the [trajectory comparison](TREE.md) at all three opening angles.
+The open octree and direct buckets used identical time bins and kick
+counts. Their final RMS difference was 1.35 × 10⁻¹³ ε in position
+and 9.95 × 10⁻¹⁵ in relative velocity. All eight PM intervals used
+mixed clocks.
+
+| θ | Position RMS / ε vs open tree | Velocity RMS vs open tree | Velocity RMS vs 61 steps | Velocity RMS vs 122 steps | Elapsed s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 0.017345% | 0.011611% | 271.8 |
+| 0.15 | 1.39 × 10⁻⁸ | 1.82 × 10⁻⁷% | 0.017345% | 0.011611% | 263.7 |
+| 0.30 | 9.54 × 10⁻⁶ | 0.0001665% | 0.017346% | 0.011612% | 271.7 |
+
+The two shared references differ by 0.000485 ε and 0.01332% in
+relative velocity. Reference sensitivity exceeds the effect of
+opening the tree at θ = 0.30 in this window. All three tree cases
+also pass both limits against 122 intervals. Each used eight cores.
+The 122-step comparison took 684.8 s on a separate 16-core team in
+the same job. The 121.1 s direct bucket result in 1713 makes the
+cost of traversing the tree worth profiling. These runs establish
+no tree speed advantage or distributed FFT scaling.
+
+![Individual particle errors and gravity cost over one nonlinear window](../../../docs/images/c1_clock_20261213/clocks.png)
+
+Regenerate the figure from archived measurements with
+`python3 benchmarks/cosmology/nonlinear-clock/plot.py`.
