@@ -72,7 +72,10 @@ remain authoritative for reproducing earlier executions.
 
 13. **[M4] Implement cell refinement/derefinement and A transfer**
     - Conservative remapping and stable potential reconstruction.
-    - Done: adaptive regressions and conservative budgets.
+    - The [synchronized 3D benchmark](../benchmarks/m4/adaptation/RESULTS.md)
+      checks periodic gas budgets, potential transfer, magnetic energy,
+      two spatial resolutions, local clocks and restart.
+    - Continue with sustained nonlinear adaptation and distributed storage.
 14. **[M4] Implement hierarchical local timesteps**
     - Timestep scheduler, deferred flux and stage/mesh consistency.
     - Done: agreement with global-step reference.

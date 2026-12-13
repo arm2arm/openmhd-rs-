@@ -1,0 +1,85 @@
+{
+  "motion-build": {
+    "workflow": "b15d805f-cd38-4c7a-97af-ff5999fa8449",
+    "build_sha256": "0c9a56b8a063eb21188e38534d6a1dc0972bb97b04de4a7589b306a58e769795",
+    "source": "d32b132d951db46a879625c0ea81b55103ca1a9e",
+    "snapshot": "5ea6fbc209822372ab86ede646214ba6cd2974001f3b889e5228d355d52e16e7",
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "--release",
+          "-p",
+          "cosmology",
+          "--example",
+          "adaptive-gravity",
+          "--features",
+          "large-geometry-budget",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "sha256": "e7766f907bddb003ed09a00956fb357c5491a84ae9470b2cda8b825c7f866f2d",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "cosmology",
+          "--features",
+          "large-geometry-budget",
+          "--example",
+          "adaptive-gravity"
+        ],
+        "sha256": "b38464d0f0c66451f92626c17cc6f5d17b56816a9005a215305aaaf151b50ceb",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "cosmology",
+          "--features",
+          "large-geometry-budget",
+          "--example",
+          "adaptive-gravity"
+        ],
+        "sha256": "b9eac7a0a466f5f5bb07ec11a36de352c251fff554c4e190b04205c40c7e9094",
+        "status": 0
+      },
+      {
+        "command": [
+          "objdump",
+          "-T",
+          "moving"
+        ],
+        "sha256": "b4679f6efd3cb65744c4980d7a81729624ef13d4e0b1609c26c97167358b9a8d",
+        "status": 0
+      }
+    ],
+    "tests": {
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    "test_environment": {}
+  }
+}

@@ -17,6 +17,15 @@ weight for Rust files and primary-source records. Dark rings mark
 citations in Rust. Hollow circles identify named methods whose origins
 are included for context. The method paper occupies the central spoke.
 
+## After the snapshot
+
+The [integrated solver](https://github.com/arm2arm/openmhd-rs-/pull/107)
+and [adaptive cells](https://github.com/arm2arm/openmhd-rs-/pull/108)
+are now public review branches. For new evidence, follow the
+[moving timesteps](../benchmarks/m4/moving-bins/RESULTS.md) and
+[3D transfers](../benchmarks/m4/adaptation/RESULTS.md). The historical
+counts and graph below remain pinned to the original snapshot.
+
 ## What changed since 30 November
 
 | Measurement | 30 November | 12 December |

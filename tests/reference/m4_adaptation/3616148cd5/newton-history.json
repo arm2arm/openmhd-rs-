@@ -1,0 +1,18 @@
+{
+  "serial_timeout": {"job": 1729, "source": "3616148cd5034f5a200d17865eb0807739c332ff", "seconds": 180, "stage": "serial end", "mpi_evaluated": false},
+  "idle_ranks": {
+    "job": 1730,
+    "source": "67e9d0b2a5c556bef01b67b48d538868ec9baaab",
+    "serial_end_seconds": 244.00803631800227,
+    "serial_pending_seconds": 55.9299859199964,
+    "prefix_ranks": 4,
+    "prefix_matches_serial": true,
+    "prefix_sha256": "fbbcdbb03cdfed1888214a1b14bde8d69ce5c185b01ab1578a4107b6a99194f9",
+    "restart_ranks": 48,
+    "restart_matches_serial": true,
+    "restart_sha256": "a7de0824024c82799a6e3450f7bf4af7306df7a25bbdbb3a7609e7cd281a39c3",
+    "restart_face_counts": [252,0,154,210,238,154,154,112,168,168,98,176,152,162,154,188,118,154,154,258,112,98,266,0,244,196,154,140,104,198,166,160,168,144,148,150,162,154,150,238,126,120,244,0,196,168,154,182],
+    "failed": "Ranks 1, 23 and 43 received no face work. The direct 48-rank comparison was stopped.",
+    "direct_evaluated": false
+  }
+}

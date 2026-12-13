@@ -16,6 +16,28 @@ boundaries. The common-time induction solve, the Lloyd velocity cap
 and the symmetric plane constraint are project choices. See the
 [measured temporal orders and divergence](../benchmarks/m4/moving-bins/RESULTS.md#which-clocks-were-tested).
 
+## Single-generator edits
+
+The [adaptive 3D profile](../benchmarks/m4/adaptation/README.md)
+implements the [section 5.3 transfer](PAPER_IMPLEMENTATION_SPEC.md)
+at common time boundaries. For a surviving cell i, write V⁺ for its
+volume in the mesh with the extra site and V⁻ in the mesh without it.
+All shared generator coordinates are identical, so V⁺ ≤ V⁻. On
+insertion transfer the fraction (V⁻ − V⁺)/V⁻ of its old conserved
+vector to the new site. On removal divide the retired vector in
+proportion to the same volume differences. Recompute the cells before
+each subsequent edit. A uniform gas state is preserved in exact
+arithmetic. Differences between donor states cause mixing.
+
+Use the new faces' area weights in a linear fit to old centroid
+potentials at the neighbouring sites. The free intercept supplies
+the new value. Shift a survivor by its old gradient applied to the
+centroid displacement. Applying this same rule to the cleaning
+scalar is a project choice. Rebuild curl and recover pressure at
+fixed total gas energy. Reject a failed fit or nonpositive pressure
+without committing any edits. See the [transfer and magnetic
+measurements](../benchmarks/m4/adaptation/RESULTS.md).
+
 ## Governing equations
 
 Use ideal MHD in units with magnetic permeability `μ0=1`. For density `ρ`, velocity `v`, pressure `p`, magnetic field `B` and adiabatic index `γ`, the conserved fluid state is:

@@ -140,6 +140,18 @@ fell by a factor of 19.4 when doubling resolution. This measures
 sensitivity to repeated remapping of the same sampled field. It
 does not measure the total error against an analytic MHD evolution.
 
+## Adaptive MPI restart
+
+The [REANA MPICH comparison](../../../tests/reference/m4_adaptation/3616148cd5/mpi.json)
+distributed the face evaluations with a weighted Peano–Hilbert curve.
+After two half-ticks, 32 cells had pending flux. A two-rank run
+matched the serial checkpoint byte for byte. Four ranks then resumed
+that checkpoint and performed the next three edits. The direct and
+resumed four-rank endpoints both matched serial. The prefix evaluated
+1,090 faces, the continuation 7,566, and the direct run 8,656. Counts
+include repeated evaluations at different times. This comparison
+checks consistency of distributed face work on replicated geometry.
+
 ## Regression coverage
 
 The [locked REANA checks](../../../tests/reference/m4_adaptation/3616148cd5/checks.json)
@@ -161,6 +173,12 @@ outside this path. Tracers, refinement of distributed owner storage,
 magnetic error through long nonlinear collapse and coupled adaptive
 64³ gas plus 64³ dark matter still require dedicated work.
 
+The indexed geometry cap is 512 generators by default. The 8³
+insertion needs the `moving-mesh/large-geometry-budget` feature, which
+allows up to 64³ including new sites. A full 64³ starting catalog has
+no spare slot in this profile. Geometry cost and memory must be
+measured before increasing the cap.
+
 ## Reproduce the comparison
 
 Use Python 3.10+ and NumPy for replay. Pycairo is only needed for the
@@ -173,5 +191,6 @@ p=benchmarks/m4/adaptation
 r=tests/reference/m4_adaptation
 python3 -B "$p/verify.py" "$r/3616148cd5"
 python3 -B "$p/verify.py" "$r/71d8e975f7"
+python3 -B "$p/verify_mpi.py" "$r/3616148cd5"
 python3 -B "$p/plot.py" "$r/3616148cd5" docs/images/adaptive-remap-3d.png
 ```
