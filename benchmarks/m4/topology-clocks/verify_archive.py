@@ -5,9 +5,33 @@ from hashlib import sha256
 from pathlib import Path
 from uuid import UUID
 
-from review import compare, require
+from review import compare, read_trace, require
 
 ROOT = Path(__file__).resolve().parents[3] / "tests/reference/m4_topology_clocks"
+CONTROLS = ("smooth", "birth", "death", "cross", "shear", "offset")
+PROFILES = {
+    # Paths, expected rejections and the number of registered uniform cases.
+    "ff7e80ed0c": ((), CONTROLS[1:5], 5),
+    "c62a5b699c": ((), CONTROLS[1:], 6),
+    "c5ed453313": ((), (), 6),
+    "4b3ecb5ffe": (("offset", "shear", "fluid", "lloyd"), ("lloyd",), 6),
+}
+
+
+def check_platforms(traces, reduced):
+    a, b = reduced["reana"], reduced["newton"]
+    require(a.keys() == b.keys(), "platform coverage")
+    largest = 0.
+    for name in a:
+        for u, v in zip(a[name]["branches"], b[name]["branches"]):
+            require(all(u.get(k) == v.get(k) for k in
+                        ("steps", "births", "deaths", "commits", "mixed", "contacts")),
+                    "different clocks or contacts on " + name)
+        x, y = [read_trace(traces[host + "/" + name].encode())[1]
+                for host in ("reana", "newton")]
+        require(len(x[0]) == len(y[0]), "mismatched state layout")
+        largest = max(largest, max(abs(i - j) for l, r in zip(x, y) for i, j in zip(l, r)))
+    print("Maximum endpoint difference across machines", format(largest, ".6g"))
 
 
 def verify(folder):
@@ -18,6 +42,10 @@ def verify(folder):
     require(sha256(data).hexdigest() == report["traces_sha256"], "packet digest")
     traces = json.loads(gzip.decompress(data))
     expected, workflows, reduced = set(), set(), {}
+    paths, rejected, count = PROFILES[folder.name]
+    required = {p + "-uniform-rest" for p in CONTROLS[:count]}
+    required.update(p + "-wave-" + frame for p in paths for frame in ("rest", "sync", "boost"))
+    require(("newton" in report) == (folder.name != "c62a5b699c"), "Newton coverage")
 
     def workflow(row, status="finished"):
         uid = UUID(row["workflow"])
@@ -33,14 +61,16 @@ def verify(folder):
         workflow(item)
     for platform, cases in [("reana", report["cases"]),
                             ("newton", report.get("newton", {}).get("cases", {}))]:
-        if not cases:
+        if platform == "newton" and "newton" not in report:
             continue
+        require(set(cases) == required, "case inventory")
         successful = []
         for name, row in sorted(cases.items()):
             key = platform + "/" + name
             expected.add(key)
             log = traces[key].encode()
             failed = "error" in row
+            require(failed == (name.split("-")[0] in rejected), "unexpected outcome " + key)
             if platform == "reana":
                 workflow(row, "failed" if failed else "finished")
                 require((row["exit"] != 0) == failed, "exit status")
@@ -55,14 +85,19 @@ def verify(folder):
                 successful.append(log)
         if successful:
             reduced[platform] = compare(successful)
+            for name, result in reduced[platform].items():
+                require(result.get("sync_passed", True) and result.get("boost_passed", True),
+                        "paired comparison failed " + name)
         print(folder.name, platform, len(successful), "completed of", len(cases))
     require(expected == set(traces), "unidentified or missing records")
     require(reduced == report.get("metrics", {}), "reduction mismatch")
+    if "newton" in reduced:
+        check_platforms(traces, reduced)
     return reduced
 
 
 if __name__ == "__main__":
     packets = sorted(ROOT.glob("*/checks.json"))
-    require(packets, "no packets found")
+    require({p.parent.name for p in packets} == PROFILES.keys(), "archive inventory")
     for path in packets:
         verify(path.parent)
