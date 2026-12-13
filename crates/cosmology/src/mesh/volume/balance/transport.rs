@@ -106,11 +106,35 @@ impl<'a> CicBalance<'a> {
         masses: &[f64],
         max_nodes: usize,
     ) -> Result<(Self, VolumeCic<'a>), Error> {
-        let rows = self.mesh.volume_cic(geometry, max_nodes)?;
+        self.transported_at(origin, geometry, masses, self.grid_origin, max_nodes)
+    }
+
+    /// Evaluate on a translating PM grid. Both the current node-zero
+    /// position and the position saved with the factors must be unwrapped.
+    /// A pure bulk displacement of all matter and the grid then leaves
+    /// the factors unchanged, even if they cross different periodic seams.
+    pub fn transported_at(
+        &self,
+        origin: &CicOrigin,
+        geometry: &ValidatedGeometry3,
+        masses: &[f64],
+        grid_origin: Vec3,
+        max_nodes: usize,
+    ) -> Result<(Self, VolumeCic<'a>), Error> {
+        let rows = self.mesh.volume_cic_at(geometry, grid_origin, max_nodes)?;
         rows.validate(geometry, masses)?;
-        let delta = origin.displacements(geometry)?;
+        let mut delta = origin.displacements(geometry)?;
+        for dx in &mut delta {
+            for k in 0..3 {
+                dx[k] -= grid_origin[k] - self.grid_origin[k];
+            }
+        }
         if self.b.iter().all(|&x| x == 1.) || delta.iter().all(|d| *d == [0.; 3]) {
-            return Ok((self.clone(), self.apply(rows)?));
+            let current = Self {
+                grid_origin,
+                ..self.clone()
+            };
+            return Ok((current, self.apply(rows)?));
         }
         let columns = Columns::new(&rows)?;
         let n = self.mesh.side;
@@ -144,7 +168,7 @@ impl<'a> CicBalance<'a> {
         for v in &mut b {
             *v /= max;
         }
-        let moved = Self::from_factors(self.mesh, b)?;
+        let moved = Self::from_factors_at(self.mesh, b, grid_origin)?;
         let assignment = moved.apply(rows)?;
         Ok((moved, assignment))
     }

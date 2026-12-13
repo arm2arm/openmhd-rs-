@@ -2,7 +2,7 @@
 //! The stationary assignment leaves factors in the grid frame. The opt-in
 //! transported assignment samples them relative to the most recent edit.
 mod transport;
-use super::{Error, ParticleMesh, ValidatedGeometry3, VolumeCic, positive};
+use super::{Error, ParticleMesh, ValidatedGeometry3, Vec3, VolumeCic, positive};
 use crate::mesh::allocate;
 use mhd_parallel::fill_indexed;
 use std::num::NonZeroUsize;
@@ -15,6 +15,7 @@ const TOL: f64 = 1.0e-12;
 #[derive(Clone)]
 pub struct CicBalance<'a> {
     mesh: &'a ParticleMesh,
+    grid_origin: Vec3,
     b: Vec<f64>,
 }
 
@@ -59,12 +60,23 @@ impl<'a> CicBalance<'a> {
         }
         Ok(Self {
             mesh,
+            grid_origin: [0.; 3],
             b: allocate(mesh.cells, 1.)?,
         })
     }
 
     /// The caller must bind the restart to its PM dimensions, box and epoch.
     pub fn from_factors(mesh: &'a ParticleMesh, factors: Vec<f64>) -> Result<Self, Error> {
+        Self::from_factors_at(mesh, factors, [0.; 3])
+    }
+
+    /// Restore factors at the unwrapped node-zero position of the fit.
+    pub fn from_factors_at(
+        mesh: &'a ParticleMesh,
+        factors: Vec<f64>,
+        grid_origin: Vec3,
+    ) -> Result<Self, Error> {
+        mesh.grid_offset(grid_origin)?;
         if mesh.planar
             || mesh.split.is_some()
             || factors.len() != mesh.cells
@@ -73,7 +85,15 @@ impl<'a> CicBalance<'a> {
         {
             return Err(Error::Invalid("PM remap factors"));
         }
-        Ok(Self { mesh, b: factors })
+        Ok(Self {
+            mesh,
+            grid_origin,
+            b: factors,
+        })
+    }
+
+    pub fn grid_origin(&self) -> Vec3 {
+        self.grid_origin
     }
 
     pub fn factors(&self) -> &[f64] {
@@ -86,7 +106,10 @@ impl<'a> CicBalance<'a> {
         geometry: &ValidatedGeometry3,
         max_nodes: usize,
     ) -> Result<VolumeCic<'a>, Error> {
-        self.apply(self.mesh.volume_cic(geometry, max_nodes)?)
+        self.apply(
+            self.mesh
+                .volume_cic_at(geometry, self.grid_origin, max_nodes)?,
+        )
     }
 
     fn apply(&self, mut rows: VolumeCic<'a>) -> Result<VolumeCic<'a>, Error> {
@@ -119,7 +142,9 @@ impl<'a> CicBalance<'a> {
         if (mass_sum(masses)? / total - 1.).abs() > TOL {
             return Err(Error::Invalid("remap changed gas mass"));
         }
-        let raw = self.mesh.volume_cic(geometry, max_nodes)?;
+        let raw = self
+            .mesh
+            .volume_cic_at(geometry, self.grid_origin, max_nodes)?;
         raw.validate(geometry, masses)?;
         let columns = Columns::new(&raw)?;
         let mut norm = allocate(masses.len(), 0.)?;
@@ -144,7 +169,7 @@ impl<'a> CicBalance<'a> {
             }
             if residual <= TOL {
                 return Ok((
-                    Self::from_factors(self.mesh, b)?,
+                    Self::from_factors_at(self.mesh, b, self.grid_origin)?,
                     RemapReport {
                         iterations,
                         residual,

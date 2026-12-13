@@ -10,6 +10,7 @@ const TOL: f64 = 1.0e-11;
 type Index = [usize; 3];
 
 pub(super) struct Bounds {
+    generator: Vec3,
     first: [i64; 3],
     dims: Index,
     pub count: usize,
@@ -26,8 +27,13 @@ fn faces(
 }
 
 impl Bounds {
-    pub fn new(geometry: &ValidatedGeometry3, i: usize, h: f64) -> Result<Self, Error> {
-        let x = geometry.cells()[i].generator.position;
+    pub fn new(
+        geometry: &ValidatedGeometry3,
+        i: usize,
+        h: f64,
+        offset: Vec3,
+    ) -> Result<Self, Error> {
+        let x: Vec3 = from_fn(|k| geometry.cells()[i].generator.position[k] - offset[k]);
         let mut first = [i64::MAX; 3];
         let mut last = [i64::MIN; 3];
         for face in faces(geometry, i)? {
@@ -48,7 +54,12 @@ impl Bounds {
             .iter()
             .try_fold(1_usize, |n, &d| n.checked_mul(d))
             .ok_or(Error::Allocation)?;
-        Ok(Self { first, dims, count })
+        Ok(Self {
+            generator: x,
+            first,
+            dims,
+            count,
+        })
     }
 
     pub fn integrate(
@@ -59,7 +70,7 @@ impl Bounds {
     ) -> Result<Vec<(usize, f64)>, Error> {
         let cell = &geometry.cells()[i];
         let h = mesh.cell_width;
-        let x = cell.generator.position;
+        let x = self.generator;
         let mut nodes = allocate(self.count, 0.)?;
         for face in faces(geometry, i)? {
             let polygon = face

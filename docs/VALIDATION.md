@@ -48,6 +48,15 @@ with each potential definition applied to both trajectories. Keep
 the residual sign and initial normalization explicit. The tests
 only cover short nonexpanding intervals with synchronized gravity.
 
+For the [translating PM grid](../benchmarks/m4/adaptation/volume/grid/README.md),
+check both species and laboratory kick work before undoing the
+prescribed boost. Retain the stationary controls and compare complete
+restart traces. At rest reconstruct each species' work and potential
+change with the [continuity identity](../benchmarks/m4/adaptation/volume/grid/CONTINUITY.md).
+The spectral divergence here acts on deposited momentum. Keep it
+separate from the magnetic measurements. Test the size of the energy
+residual independently of the accuracy of this reconstruction.
+
 The [historical HLL completion study](M1_HLL_RESULTS.md) passes the complete loop/shock/vortex packet but fails irregular-wave convergence; the matched profile also fails irregular-wave convergence. The compact derivative experiment also fails wave order (1.64016) and two standing-wave boost pairs.
 
 ## General-component operator/coupling packet (issue #6)

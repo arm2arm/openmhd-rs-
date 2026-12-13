@@ -1,10 +1,14 @@
 //! Matched retained-site and balanced volume controls on each law's own path.
 //! See benchmarks/m4/adaptation/volume/remap/PLAN.md.
 //! The transport and moving-frame controls are in volume/transport/PLAN.md.
+//! The translating grid is specified in volume/grid/PLAN.md.
+#[path = "remap/grid.rs"]
+mod grid;
 #[path = "remap/transport.rs"]
 mod transport;
 use super::{Particle, ParticleMesh, PeriodicMhd3, Result, Sources, fixture, joint, volume};
 use cosmology::{CicBalance, CicOrigin, RemapReport, VolumeCic};
+use grid::Grid;
 use mhd_vector_pot::moving3::local_steps::AdaptiveSteps3;
 use std::borrow::Cow;
 use std::io::{BufWriter, Write};
@@ -37,16 +41,27 @@ fn pack(
     mhd_io::seal(1, &w.finish())
 }
 
+#[cfg(test)]
 fn unpack<'a, 'b>(
     mesh: &'a ParticleMesh,
     balanced: bool,
+    data: &'b [u8],
+) -> Result<(Option<CicBalance<'a>>, &'b [u8])> {
+    unpack_at(mesh, balanced, "mixed", None, data)
+}
+
+fn unpack_at<'a, 'b>(
+    mesh: &'a ParticleMesh,
+    balanced: bool,
+    mode: &str,
+    frame: Option<Grid>,
     data: &'b [u8],
 ) -> Result<(Option<CicBalance<'a>>, &'b [u8])> {
     let mut r = mhd_io::Decoder::new(mhd_io::unseal(data, 1)?);
     if r.bytes()? != b"remap-cic"
         || r.usize()? != mesh.cells_per_axis()
         || r.float()? != mesh.box_length()
-        || r.string()? != "mixed"
+        || r.string()? != mode
         || r.boolean()? != balanced
     {
         return Err("wrong gravity control on restart".into());
@@ -59,7 +74,11 @@ fn unpack<'a, 'b>(
         let b = (0..n)
             .map(|_| r.float())
             .collect::<std::result::Result<Vec<_>, _>>()?;
-        Some(CicBalance::from_factors(mesh, b)?)
+        Some(CicBalance::from_factors_at(
+            mesh,
+            b,
+            frame.map_or([0.; 3], Grid::fit_origin),
+        )?)
     } else {
         None
     };
@@ -92,16 +111,23 @@ struct Model<'a> {
     sites: Option<Sources>,
     balance: Option<CicBalance<'a>>,
     origin: Option<CicOrigin>,
+    frame: Option<Grid>,
 }
 
 fn assignment<'a, 'b>(
     gas: &PeriodicMhd3,
     balance: &'b CicBalance<'a>,
     origin: Option<&CicOrigin>,
+    frame: Option<Grid>,
 ) -> Result<(Cow<'b, CicBalance<'a>>, VolumeCic<'a>)> {
     let g = gas.geometry();
     if let Some(o) = origin {
-        let (current, assignment) = balance.transported(o, g, &masses(gas), NODE_LIMIT)?;
+        if balance.grid_origin() != frame.map_or([0.; 3], Grid::fit_origin) {
+            return Err("PM factors and grid have different fit origins".into());
+        }
+        let offset = frame.map_or([0.; 3], |f| f.at(gas.time()));
+        let (current, assignment) =
+            balance.transported_at(o, g, &masses(gas), offset, NODE_LIMIT)?;
         Ok((Cow::Owned(current), assignment))
     } else {
         Ok((Cow::Borrowed(balance), balance.assignment(g, NODE_LIMIT)?))
@@ -117,13 +143,16 @@ impl Model<'_> {
         let mut report = NO_FIT;
         if let Some(b) = &self.balance {
             let prev = gas.synchronized();
-            let (current, weights) = assignment(prev, b, self.origin.as_ref())?;
+            let (current, weights) = assignment(prev, b, self.origin.as_ref(), self.frame)?;
             let target = weights.gas_nodes(prev.geometry(), &masses(prev))?;
             let next = trial.synchronized();
             let (new, fit) =
                 current.remap(next.geometry(), &masses(next), &target, NODE_LIMIT, 2048)?;
             if self.origin.is_some() {
                 self.origin = Some(CicOrigin::new(next.geometry())?);
+            }
+            if let Some(frame) = &mut self.frame {
+                frame.fit_time = next.time();
             }
             self.balance = Some(new);
             report = fit;
@@ -143,10 +172,15 @@ impl Model<'_> {
     ) -> Result<()> {
         // Record the unbiased volume reference on the actual state, then
         // the field used by this model. Off runs still measure both fields.
-        volume::snapshot(out, label, self.mesh, gas, dm)?;
+        if let Some(grid) = self.frame {
+            grid.record(out, gas.time())?;
+            volume::snapshot_at(out, label, self.mesh, gas, dm, grid.at(gas.time()))?;
+        } else {
+            volume::snapshot(out, label, self.mesh, gas, dm)?;
+        }
         let (mut forces, particles, energy, diagonal) = match (&self.balance, &self.sites) {
             (Some(b), None) => {
-                let (b, v) = assignment(gas, b, self.origin.as_ref())?;
+                let (b, v) = assignment(gas, b, self.origin.as_ref(), self.frame)?;
                 let m = masses(gas);
                 let a = v.forces(gas.geometry(), &m, dm, 1.)?;
                 let e = v.energy(gas.geometry(), &m, dm, 1.)?;
@@ -189,34 +223,54 @@ impl Model<'_> {
     }
 }
 
-pub(super) fn run(mode: &str, side: usize, law: &str) -> Result<()> {
-    let boosted = matches!(mode, "plus" | "minus") && side == 8 && law != "sites";
-    if !(boosted
-        || matches!(
-            (mode, side),
-            ("mixed", 4 | 8 | 16) | ("fixed" | "off" | "equal" | "resume", 8)
-        ))
-        || !matches!(law, "balanced" | "sites" | "transport")
-    {
+pub(super) fn run(case: &str, side: usize, law: &str) -> Result<()> {
+    let translating = law == "grid";
+    let registered = if translating {
+        matches!(
+            (case, side),
+            ("mixed" | "plus" | "minus", 4 | 8 | 16)
+                | (
+                    "equal" | "fixed" | "fast" | "replus" | "reminus" | "refast",
+                    8
+                )
+        )
+    } else {
+        matches!(law, "balanced" | "sites" | "transport")
+            && ((matches!(case, "plus" | "minus") && side == 8 && law != "sites")
+                || matches!(
+                    (case, side),
+                    ("mixed", 4 | 8 | 16) | ("fixed" | "off" | "equal" | "resume", 8)
+                ))
+    };
+    if !registered {
         return Err("unregistered gravity remap".into());
     }
+    let mode = match case {
+        "replus" => "plus",
+        "reminus" => "minus",
+        "refast" => "fast",
+        "resume" => "mixed",
+        _ => case,
+    };
     let mesh = ParticleMesh::new(side, 1.)?;
     let boost = match mode {
         "plus" => [1., -0.5, 0.25],
         "minus" => [-1., 0.5, -0.25],
+        "fast" => [16., -8., 4.],
         _ => [0.; 3],
     };
     let mut gas = fixture::setup(4, mode, boost)?;
     let mut dm = joint::initial()?;
-    if boosted {
+    if boost != [0.; 3] {
         for p in &mut dm {
             *p = Particle::from_canonical_momentum(p.id(), p.mass(), p.position(), boost)?;
         }
     }
     let balanced = law != "sites";
-    let moving = law == "transport";
+    let moving = law == "transport" || translating;
     let mut model = Model {
         mesh: &mesh,
+        frame: translating.then(|| Grid::new(boost)),
         origin: moving
             .then(|| CicOrigin::new(gas.synchronized().geometry()))
             .transpose()?,
@@ -242,7 +296,7 @@ pub(super) fn run(mode: &str, side: usize, law: &str) -> Result<()> {
                     return Ok(vec![[0.; 3]; all.len()]);
                 }
                 if let Some(b) = &model.balance {
-                    let (_, v) = assignment(s, b, model.origin.as_ref())?;
+                    let (_, v) = assignment(s, b, model.origin.as_ref(), model.frame)?;
                     let mut a = v.forces(s.geometry(), &masses(s), &all[s.cells().len()..], 1.)?;
                     a.gas.append(&mut a.particles);
                     Ok(a.gas)
@@ -269,21 +323,30 @@ pub(super) fn run(mode: &str, side: usize, law: &str) -> Result<()> {
         let state = joint::checkpoint(&gas, &dm, model.sites.as_ref(), window + 1)?;
         let saved = pack(&mesh, mode, model.balance.as_ref(), &state);
         let saved = transport::encode(model.origin.as_ref(), saved);
+        let time = gas.synchronized().time();
+        let saved = grid::encode(model.frame, time, saved);
         writeln!(out, "HASH {:02x?}", mhd_io::digest(&[&saved]))?;
-        if mode == "resume" && window == 1 {
-            let (anchors, inner) = transport::decode(moving, &saved)?;
-            let (b, payload) = unpack(&mesh, balanced, inner)?;
+        if mode != case && window == 1 {
+            let (frame, body) = grid::decode(
+                translating.then_some(boost),
+                (window + 1) as f64 * fixture::DT,
+                &saved,
+            )?;
+            let (anchors, inner) = transport::decode(moving, body)?;
+            let (b, payload) = unpack_at(&mesh, balanced, mode, frame, inner)?;
             (gas, dm, model.sites) = joint::resume(payload, window + 1)?;
             model.origin = anchors
                 .map(|a| CicOrigin::restore(gas.synchronized().geometry(), a))
                 .transpose()?;
             let rebuilt = pack(&mesh, mode, b.as_ref(), payload);
+            let rebuilt = transport::encode(model.origin.as_ref(), rebuilt);
             if model.sites.is_some() == balanced
-                || transport::encode(model.origin.as_ref(), rebuilt) != saved
+                || grid::encode(frame, gas.synchronized().time(), rebuilt) != saved
             {
                 return Err("inconsistent remap checkpoint".into());
             }
             model.balance = b;
+            model.frame = frame;
         }
     }
     if !gas.is_finished() {

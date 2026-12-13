@@ -49,9 +49,16 @@ The [moving correction](../benchmarks/m4/adaptation/volume/transport/README.md)
 preserved the small edit jump. A whole-spacing shift then changed
 accelerations by at most 4.00e−15 in the replay. A smaller fractional
 shift during evolution still changed particle acceleration by 9.08e−5.
-The uncorrected PM force showed the same effect. Test both species on
-a translating grid and resolve the remaining gravity work error before
-qualifying bulk motion.
+The uncorrected PM force showed the same effect.
+
+The [translating PM grid](../benchmarks/m4/adaptation/volume/grid/README.md)
+passed both prescribed boosts on 4³, 8³ and 16³ gravity grids during
+evolution. All six midpoint restarts reproduced their full traces.
+**Energy balance remains open.** On the 64-cell adaptive path at rest,
+gas work and the gas share of the potential change left −5.79e−8
+at 8³. The no-edit path gave −5.91e−8. On the separate changing-contact
+volume path the particle contribution dominated. Check the actual gas
+mass fluxes and the particle self energy before changing the kicks.
 
 The [local event solver](../benchmarks/m4/topology-clocks/RESULTS.md#combined-result)
 passed **24 of 24 cases on both platforms** with the same final code.
@@ -84,6 +91,8 @@ largest relative error was 0.01381% or less.
 
 The [64³ local vortex](../benchmarks/m4/drift-steps/scale/README.md)
 restarted exactly on both charts with pending flux at event two.
+At [event 8,720](../tests/reference/m4_drift/0de1662a25/vortex-64-progress-8720.json)
+the fixed and rigid-rest paths reached t = 0.83388 and 0.81388.
 The [endpoint comparison](../benchmarks/m4/drift-steps/scale/REGISTRATION.md)
 requires both runs to reach t = 1. Keep the local verdict separate from
 the earlier global-step result.
@@ -754,6 +763,9 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   with finer PM sampling. The [centroid transport test](../benchmarks/m4/adaptation/volume/transport/README.md)
   now covers periodic translation, shear and mass changes. It leaves
   grid dependence and energy drift in the short two-species runs.
+  The [common translating grid](../benchmarks/m4/adaptation/volume/grid/README.md)
+  removes the measured boost response for prescribed uniform motion.
+  The work audit leaves a gas residual even with edits disabled.
   Measure long-time errors and bound storage at larger cell counts
   before repeating with expansion and short forces.
 

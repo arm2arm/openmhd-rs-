@@ -79,6 +79,15 @@ solver as equal amounts of work.
 
 ### Latest build and physical checks
 
+The [translating grid build](../tests/reference/m4_pm_grid/2dee1ae974/checks.json)
+at `2dee1ae974` passed 893 workspace tests in 70 suites on nnewl2,
+including all 889 previously enabled tests. Ten separate release
+geometry tests and a debug restart also passed. REANA passed 25 MPI
+application tests. Both builds passed 31 library and seven example
+release tests. Each ran 18 one-process cases, including three exact
+midpoint restarts. Both systems replayed the joint archive and the
+[work identity](../benchmarks/m4/adaptation/volume/grid/CONTINUITY.md).
+
 The [motion tests](../tests/reference/m4_pm_transport/46fb6a0b41/checks.json)
 at `46fb6a0b41` passed 889 workspace tests in 70 suites on nnewl2,
 including all 885 previously enabled tests. The ten
@@ -107,9 +116,9 @@ The new volume-force experiments ran with one process per case.
 
 The [64³ vortex with local gas timesteps](../benchmarks/m4/drift-steps/scale/README.md)
 passed both pending-flux restart tests. Fixed and rigid-rest
-continuations reached [event 7,184](../tests/reference/m4_drift/0de1662a25/vortex-64-progress-7184.json)
-on nnewl2, at t = 0.70601 and
-0.69087. All 1,796 accepted intervals per run used both timestep
+continuations reached [event 8,720](../tests/reference/m4_drift/0de1662a25/vortex-64-progress-8720.json)
+on nnewl2, at t = 0.83388 and
+0.81388. All 2,180 accepted intervals per run used both timestep
 levels. These are intermediate values. The [13 accuracy comparisons
 per chart](../benchmarks/m4/drift-steps/scale/REGISTRATION.md) require t = 1.
 The successful earlier C03 comparisons used global steps.
@@ -144,8 +153,17 @@ both kicks. A displacement of one grid spacing passed. Under a small
 bulk boost on a fixed PM grid, particle acceleration still changed by
 9.08e−5. Replaying the saved states with gas and particles both shifted
 back reduced the difference to 1.36e−14 at the finest sampling.
-The unboosted calculation had ΔE = −5.78e−8. The correction stays
-experimental pending longer tests, motion of the grid and energy closure.
+The unboosted calculation had ΔE = −5.78e−8.
+
+With the [gravity grid moving at the imposed velocity](../benchmarks/m4/adaptation/volume/grid/README.md)
+the recorded gas and particle accelerations agreed exactly after both
+unit boosts on three grids. At 16 times the velocity their largest
+difference was 1.34e−15 or less. In the 64-cell rest test at 8³,
+the gas contribution to ΔE was −5.79e−8, with −5.91e−8 in the
+no-edit control. In the separate 27-cell changing-contact test with
+volume assignment, particles contributed +4.28e−4 of +4.67e−4.
+These are short tests in a fixed-size periodic cube. General motion
+and energy closure remain open.
 
 The [changing-contact gravity test](../benchmarks/m4/topology-clocks/GRAVITY.md)
 at `6f7901a721` passed five cases on each of Newton and REANA. The same
@@ -425,8 +443,9 @@ eight left margin. Those measurements apply to a = 0.59460–0.60601.
    to clustered forces. Extend the [short contact and PM test](../benchmarks/m4/topology-clocks/GRAVITY.md) to repeated events and fluid-selected motion.
    Track the discrepancy between gas energy gain and face work. Separate
    force, time, softening, particle and gas sampling errors. Keep the 100-cell movie archived and
-   excluded. Repeat the [four-interval boost comparison](../benchmarks/m4/adaptation/volume/transport/README.md)
-   with the PM grid following the prescribed bulk velocity. Compare
+   excluded. Compare [deposited mass changes](../benchmarks/m4/adaptation/volume/grid/CONTINUITY.md)
+   with gas face transfers and the momentum used for gravity work.
+   Check particle self energy on the changing-contact control. Compare
    transported corrections and retained sources against a force
    reference refined in time and space before adding expansion.
 5. **Resolve the nonlinear timestep error** in

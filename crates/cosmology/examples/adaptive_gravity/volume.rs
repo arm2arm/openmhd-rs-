@@ -63,8 +63,19 @@ pub(super) fn snapshot(
     gas: &PeriodicMhd3,
     dm: &[Particle],
 ) -> Result<()> {
+    snapshot_at(out, label, mesh, gas, dm, [0.; 3])
+}
+
+pub(super) fn snapshot_at(
+    out: &mut impl Write,
+    label: &str,
+    mesh: &ParticleMesh,
+    gas: &PeriodicMhd3,
+    dm: &[Particle],
+    origin: cosmology::Vec3,
+) -> Result<()> {
     let g = gas.geometry();
-    let assignment = mesh.volume_cic(g, NODE_LIMIT)?;
+    let assignment = mesh.volume_cic_at(g, origin, NODE_LIMIT)?;
     let mass = masses(gas);
     let e = assignment.energy(g, &mass, dm, 1.)?;
     let f = assignment.forces(g, &mass, dm, 1.)?;

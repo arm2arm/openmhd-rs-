@@ -2,6 +2,22 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Translating gravity grid, 13 December 2026 UTC
+
+The [two-species grid test](../benchmarks/m4/adaptation/volume/grid/README.md)
+at `2dee1ae974` passed both signs of the prescribed boost at three
+PM resolutions. The optional grid follows the reference velocity at
+both kicks and every edit. Midpoint restarts matched exactly. Keep
+the stationary controls and the existing defaults.
+
+At rest the gas dominates the 64-cell adaptive energy residual,
+including without edits. The particle residual dominates the separate
+27-cell changing-contact test using volume assignment. Both replays
+use deposited energy with only the particle diagonal removed. Compare
+face transfers and moving volume weights with kick momentum on the
+first path. Check self energy and work on the second. Preserve
+reciprocity and local heating checks. No change to acceptance.
+
 ## Moving gravity correction, 13 December 2026 UTC
 
 The [transport runs and phase replay](../benchmarks/m4/adaptation/volume/transport/README.md)

@@ -14,6 +14,8 @@ use std::num::NonZeroUsize;
 /// Node numbers use x as the fastest axis. Images of the same node are summed.
 pub struct VolumeCic<'a> {
     mesh: &'a ParticleMesh,
+    // The same reduced origin is used in clipping and particle stencils.
+    offset: Vec3,
     epoch: GeometryEpoch3,
     rows: Vec<Vec<(usize, f64)>>,
     nodes: usize,
@@ -43,6 +45,31 @@ impl ParticleMesh {
         geometry: &ValidatedGeometry3,
         max_nodes: usize,
     ) -> Result<VolumeCic<'_>, Error> {
+        self.volume_cic_at(geometry, [0.; 3], max_nodes)
+    }
+
+    fn grid_offset(&self, origin: Vec3) -> Result<Vec3, Error> {
+        // Keep sub-cell information when subtracting the origin. As in
+        // clipping, reject coordinates too large to resolve grid planes.
+        if origin
+            .iter()
+            .any(|&v| !v.is_finite() || (v / self.cell_width).abs() > (1_u64 << 50) as f64)
+        {
+            return Err(Error::Nonrepresentable("volume CIC grid origin"));
+        }
+        Ok(origin.map(|v| v % self.box_length))
+    }
+
+    /// Periodic volume and point CIC on the same displaced gravity grid.
+    /// `origin` is the unwrapped position of node zero in physical box
+    /// coordinates. The gas geometry and particle states stay in their
+    /// original coordinates. Rebuild whenever the grid or geometry moves.
+    pub fn volume_cic_at(
+        &self,
+        geometry: &ValidatedGeometry3,
+        origin: Vec3,
+        max_nodes: usize,
+    ) -> Result<VolumeCic<'_>, Error> {
         let domain = geometry.domain();
         if self.planar
             || self.split.is_some()
@@ -55,7 +82,8 @@ impl ParticleMesh {
             ));
         }
         let count = geometry.cells().len();
-        let bounds = |i| integrate::Bounds::new(geometry, i, self.cell_width);
+        let offset = self.grid_offset(origin)?;
+        let bounds = |i| integrate::Bounds::new(geometry, i, self.cell_width, offset);
         let boxes = mhd_parallel::map(count, bounds)
             .into_iter()
             .collect::<Result<Vec<_>, _>>()?;
@@ -71,6 +99,7 @@ impl ParticleMesh {
         .collect::<Result<Vec<_>, _>>()?;
         Ok(VolumeCic {
             mesh: self,
+            offset,
             epoch: geometry.epoch(),
             rows,
             nodes,
@@ -79,6 +108,11 @@ impl ParticleMesh {
 }
 
 impl VolumeCic<'_> {
+    fn point_stencil(&self, x: Vec3) -> [(usize, f64); 8] {
+        self.mesh
+            .stencil(std::array::from_fn(|k| x[k] - self.offset[k]))
+    }
+
     pub fn rows(&self) -> &[Vec<(usize, f64)>] {
         &self.rows
     }
@@ -108,7 +142,7 @@ impl VolumeCic<'_> {
     ) -> Result<VolumeForces, Error> {
         self.validate(geometry, masses)?;
         let points = mhd_parallel::map(particles.len(), |i| {
-            self.mesh.stencil(particles[i].position())
+            self.point_stencil(particles[i].position())
         });
         let rows: Vec<_> = self
             .rows
@@ -141,7 +175,7 @@ impl VolumeCic<'_> {
         let (e, gas_potential) = self.mesh.energy_with(
             particles,
             gravity,
-            |x| self.mesh.stencil(x),
+            |x| self.point_stencil(x),
             &self.rows,
             masses,
         )?;
