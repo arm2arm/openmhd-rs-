@@ -70,6 +70,15 @@ impl AdaptiveSteps3 {
         self.inner.advance()
     }
 
+    pub fn advance_resolving_events(
+        &mut self,
+        limits: CertifiedEventLimits3,
+        record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
+        review: impl FnOnce(&EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
+    ) -> Result<MovingAdvance3> {
+        self.inner.advance_resolving_events(limits, record, review)
+    }
+
     /// Every replicated rank must apply the same edits before this collective.
     pub fn advance_with_distributed_faces(
         &mut self,

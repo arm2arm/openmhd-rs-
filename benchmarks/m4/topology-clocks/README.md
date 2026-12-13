@@ -47,3 +47,26 @@ correctness-first comparison with all faces evaluated at every guard.
 Only a synchronized parent can open an event. No in-flight flux is
 converted to a new face index. Cell insertion and retirement remain
 separate operations between windows.
+
+## Automatic dispatch and off-grid contacts
+
+The second revision uses the ordinary moving integrator first on every
+changing path. A negative fixed-support certificate at the start of a
+window selects the local event solver for exactly that window. Other
+errors propagate. Run the smooth negative control on the ordinary path
+as a Rust test. The smooth example continues to force event quadrature
+for comparison. A zero witness budget must reject a real change and
+preserve the parent.
+
+The offset path moves the central generator through alignment at
+H × (3/8 + 1/2048), between the regular nodes of all three levels.
+For this and the following two paths require a face appearance or
+retirement with a nonzero pending balance on an inactive neighbour in
+each refinement. The fluid case selects that same initial relative
+velocity from the actual gas (pure advection). The Lloyd case adds one
+prediction iteration with a maximum correction of 1% of the local
+sound speed. The latter two use the wave density, pressure and potential,
+with translation plus the central velocity in place of the sinusoidal
+velocity. Recompute the actual trajectory for the whole candidate
+window and require both births and retirements. Keep the error limits
+above and publish only after the history checks pass.

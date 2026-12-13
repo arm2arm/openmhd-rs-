@@ -35,6 +35,26 @@ use std::{
 };
 
 pub type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
+
+/// Only a negative fixed-support certificate selects the event integrator.
+/// A failed geometry proof, invalid state or budget error must still abort.
+#[derive(Debug)]
+struct NeedsEvent {
+    owner: CellId,
+    width: f64,
+}
+
+impl std::fmt::Display for NeedsEvent {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "vertex supports require event resolution for {}",
+            self.owner.entity()
+        )
+    }
+}
+
+impl std::error::Error for NeedsEvent {}
 fn axpy<const N: usize>(a: [f64; N], s: f64, b: [f64; N]) -> [f64; N] {
     std::array::from_fn(|k| a[k] + s * b[k])
 }
@@ -1781,10 +1801,10 @@ impl PeriodicMhd3 {
             |i| index.certifies_fixed_vertex_supports(sites[i].id, max_planes),
             |i, fixed| -> Result<()> {
                 if !fixed? {
-                    return Err(format!(
-                        "vertex supports require event resolution for {}",
-                        sites[i].id.entity()
-                    )
+                    return Err(NeedsEvent {
+                        owner: sites[i].id,
+                        width: dt,
+                    }
                     .into());
                 }
                 Ok(())

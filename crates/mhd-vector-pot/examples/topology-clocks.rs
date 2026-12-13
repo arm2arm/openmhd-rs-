@@ -2,8 +2,8 @@
 use mhd_core::{IdealGas, Primitive};
 use mhd_vector_pot::{
     moving3::{
-        event::{CertifiedEventLimits3, EventStep3},
-        local_steps::MovingSteps3,
+        event::{CertifiedEventLimits3, EventRefinementReport3, EventStep3},
+        local_steps::{MovingAdvance3, MovingSteps3},
         *,
     },
     operators3::independent_divergence,
@@ -41,6 +41,7 @@ fn start(path: &str, field: &str, boost: Vec3) -> Result<MovingSteps3> {
         "birth" => 0.,
         "death" => 1.,
         "cross" | "shear" => 0.375,
+        "offset" | "fluid" | "lloyd" => 0.375 + 1. / 2048.,
         "smooth" => 0.,
         _ => return Err("unknown path".into()),
     };
@@ -70,6 +71,18 @@ fn start(path: &str, field: &str, boost: Vec3) -> Result<MovingSteps3> {
     }
     let eos = IdealGas::new(5. / 3.)?;
     let v = std::array::from_fn(|k| [0.125, -0.0625, 0.25][k] + boost[k]);
+    let motion = if matches!(path, "fluid" | "lloyd") {
+        if field != "wave" {
+            return Err("fluid test requires nonuniform gas".into());
+        }
+        MeshMotion3::Fluid(LloydConfig3 {
+            iterations: usize::from(path == "lloyd"),
+            sound_speed_fraction: Some(0.01),
+        })
+    } else {
+        MeshMotion3::Prescribed
+    };
+    let centre = sites[13].id;
     let sim = PeriodicMhd3::new(
         domain,
         &sites,
@@ -88,7 +101,15 @@ fn start(path: &str, field: &str, boost: Vec3) -> Result<MovingSteps3> {
                 0.
             };
             let gas = Primitive {
-                velocity: [v[0] + 0.01 * a, v[1], v[2]],
+                velocity: if matches!(motion, MeshMotion3::Fluid(_)) {
+                    [
+                        boost[0] + if c.generator.id == centre { SPEED } else { 0. },
+                        boost[1],
+                        boost[2],
+                    ]
+                } else {
+                    [v[0] + 0.01 * a, v[1], v[2]]
+                },
                 density: 1. + 0.03 * a,
                 pressure: 1. + 0.02 * a,
                 magnetic: MEAN,
@@ -100,8 +121,7 @@ fn start(path: &str, field: &str, boost: Vec3) -> Result<MovingSteps3> {
             })
         },
     )?;
-    MovingSteps3::new(sim, MeshMotion3::Prescribed, H, H, LIMITS.max_owner_images)?
-        .with_cell_step_caps(caps)
+    MovingSteps3::new(sim, motion, H, H, LIMITS.max_owner_images)?.with_cell_step_caps(caps)
 }
 
 #[derive(Default)]
@@ -112,6 +132,7 @@ struct Audit {
     commits: usize,
     mixed: usize,
     deferred: usize,
+    deferred_contacts: usize,
     max_error: f64,
     max_uniform: f64,
     prev: Vec<[f64; 5]>,
@@ -149,6 +170,13 @@ impl Audit {
             };
             if lo == hi {
                 continue;
+            }
+            if (r.old.area == 0.) != (r.predictor.area == 0.)
+                && [ids[lo], ids[hi]]
+                    .iter()
+                    .any(|&i| !clocks.committed[i] && clocks.pending[i] != [0.; 5])
+            {
+                self.deferred_contacts += 1;
             }
             // Independently integrate physical face rates and their geometric
             // correction. Never use the solver's cell increment as the oracle.
@@ -229,19 +257,54 @@ fn run(path: &str, field: &str, chart: &str) -> Result<()> {
         pending: vec![[0.; 5]; 27],
         ..Audit::default()
     });
-    let result = solver.advance_reviewed_local_event(
-        H,
-        LIMITS,
-        |level, step, state| {
-            audits[usize::from(level - 8)].observe(step, state, field == "uniform", boost)
-        },
-        |r, s| {
-            if !r.within_candidate_tolerance || s.time() != H {
-                return Err("invalid terminal state".into());
+    let histories = std::cell::RefCell::new(&mut audits);
+    let record = |level: u8, step: &EventStep3, state: &PeriodicMhd3| {
+        histories.borrow_mut()[usize::from(level - 8)].observe(
+            step,
+            state,
+            field == "uniform",
+            boost,
+        )
+    };
+    let review = |r: &EventRefinementReport3, s: &PeriodicMhd3| -> Result<()> {
+        if !r.within_candidate_tolerance || s.time() != H {
+            return Err("invalid terminal state".into());
+        }
+        for (i, a) in histories.borrow().iter().enumerate() {
+            if a.intervals != r.branches[i].intervals
+                || a.max_uniform > 1e-10
+                || a.pending.iter().any(|p| *p != [0.; 5])
+                || a.mixed == 0
+                || a.commits >= a.intervals * 27
+                || (path != "smooth" && a.deferred == 0)
+                || (path != "smooth" && path != "death" && a.births == 0)
+                || (path != "smooth" && path != "birth" && a.deaths == 0)
+                || (matches!(path, "offset" | "fluid" | "lloyd") && a.deferred_contacts == 0)
+            {
+                return Err(format!(
+                    "coverage level {} births={} deaths={} deferred={} contacts={} uniform={}",
+                    i + 8,
+                    a.births,
+                    a.deaths,
+                    a.deferred,
+                    a.deferred_contacts,
+                    a.max_uniform
+                )
+                .into());
             }
-            Ok(())
-        },
-    );
+        }
+        Ok(())
+    };
+    let result = if path == "smooth" {
+        solver.advance_reviewed_local_event(H, LIMITS, record, review)
+    } else {
+        solver
+            .advance_resolving_events(LIMITS, record, review)
+            .and_then(|outcome| match outcome {
+                MovingAdvance3::Topology(report) => Ok(*report),
+                MovingAdvance3::Tick(_) => Err("topology test followed the ordinary path".into()),
+            })
+    };
     if result.is_err() {
         assert_eq!(parent, solver.checkpoint_bytes(TAG)?);
     }
@@ -260,16 +323,7 @@ fn run(path: &str, field: &str, chart: &str) -> Result<()> {
             a.max_uniform,
             report.branches[i].max_gcl_residual
         );
-        if a.max_uniform > 1e-10
-            || a.pending.iter().any(|p| *p != [0.; 5])
-            || a.mixed == 0
-            || a.commits >= a.intervals * 27
-            || (path != "smooth" && a.deferred == 0)
-            || (matches!(path, "cross" | "birth" | "shear") && a.births == 0)
-            || (matches!(path, "cross" | "death" | "shear") && a.deaths == 0)
-        {
-            return Err("event coverage or uniform preservation".into());
-        }
+        println!("CONTACTS {} {}", i + 8, a.deferred_contacts);
     }
     for pair in report.pairs {
         println!(

@@ -180,10 +180,25 @@ impl EventRegisters {
         next: Option<&Rates>,
     ) -> CellState3 {
         let r = &self.rows[i];
+        // Fast cells retain the original Heun arithmetic, including its
+        // rounding order. With a single bin the physical trace is unchanged.
+        if r.stride == self.fine {
+            let (raw, chi) = next.map_or((r.raw, r.chi), |end| {
+                (
+                    add(r.raw, end.raw[i]).map(|v| 0.5 * v),
+                    0.5 * (r.chi + end.chi[i]),
+                )
+            });
+            return CellState3 {
+                conserved: std::array::from_fn(|k| old.conserved[k] + delta[k]),
+                potential: axpy(old.potential, dt, raw),
+                phi: old.phi + dt * chi,
+            };
+        }
         let mut potential = axpy(old.potential, dt, r.raw);
         let mut phi = old.phi + dt * r.chi;
         if let Some(end) = next.filter(|_| self.due(r)) {
-            let half = 0.5 * if r.stride == self.fine { dt } else { r.width };
+            let half = 0.5 * r.width;
             potential = axpy(potential, half, sub(end.raw[i], r.raw));
             phi += half * (end.chi[i] - r.chi);
         }

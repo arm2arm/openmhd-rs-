@@ -2,6 +2,14 @@
 use super::*;
 use crate::moving3::event::{CertifiedEventLimits3, EventRefinementReport3, EventStep3};
 
+/// The ordinary path advances one common tick. An event resolves one
+/// complete candidate window, including all of its internal guard knots.
+#[derive(Debug)]
+pub enum MovingAdvance3 {
+    Tick(Box<MovingEvent3>),
+    Topology(Box<EventRefinementReport3>),
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct MovingKick3 {
     pub impulse: Vec3,
@@ -46,6 +54,29 @@ fn kick(sim: &mut PeriodicMhd3, acceleration: &[Vec3], duration: f64) -> Result<
 }
 
 impl MovingSteps3 {
+    /// Attempt the ordinary moving step first. Only the kinetic certificate
+    /// can select the changing-neighbour path, before the first local tick.
+    /// Keep the exact scheduled duration, including any CFL or depth reduction.
+    pub fn advance_resolving_events(
+        &mut self,
+        limits: CertifiedEventLimits3,
+        record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
+        review: impl FnOnce(&EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
+    ) -> Result<MovingAdvance3> {
+        let fresh = self.active.is_none();
+        match self.advance() {
+            Ok(tick) => Ok(MovingAdvance3::Tick(Box::new(tick))),
+            Err(error) => {
+                let Some(event) = error.downcast_ref::<NeedsEvent>().filter(|_| fresh) else {
+                    return Err(error);
+                };
+                let report =
+                    self.advance_reviewed_local_event(event.width, limits, record, review)?;
+                Ok(MovingAdvance3::Topology(Box::new(report)))
+            }
+        }
+    }
+
     fn check_window(&self, dt: f64) -> Result<()> {
         if self.active.is_some()
             || !dt.is_finite()
