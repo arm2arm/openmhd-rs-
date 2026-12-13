@@ -1,6 +1,29 @@
 # OpenMHD-RS development issue backlog
 
-Use the [GitHub Issues tab](../../issues) to track tasks. This file is a version-controlled map of milestone dependencies and proposed acceptance criteria.
+Use the [GitHub Issues tab](https://github.com/arm2arm/openmhd-rs-/issues) to track tasks. This file is a version-controlled map of milestone dependencies and proposed acceptance criteria.
+
+## Open issue review on 13 December 2026
+
+The table covers the eleven issues open at review time. It compares
+their requested outcomes with evidence on [main at 1106c518](https://github.com/arm2arm/openmhd-rs-/tree/1106c518534c5fc6e62f64f1326b2adba6e3368c).
+The older numbered sections below retain their original scope.
+
+| Issue | What the evidence supports | Recommended disposition or next test |
+|---|---|---|
+| [#73](https://github.com/arm2arm/openmhd-rs-/issues/73) · Two MHD papers | [Formal comparison and code review](MHD_METHOD_COMPARISON.md) traces the evolved variables, gauge, moving faces, discrete divergence, clocks and refinement. | Close with the documentation. Track validation separately. |
+| [#104](https://github.com/arm2arm/openmhd-rs-/issues/104) · Wave step ceilings | [All five reversals persist on matched synchronization times](../benchmarks/m4/mhd_local_steps/ISSUE_104.md). Two disappear against finer global references. [True time refinement](../benchmarks/m4/mhd_local_steps/ISSUE_104_NEWTON.md) passes 8/8. | Ready for owner disposition. Preserve each 3/8 historical result and the cap regression. Report convergence separately. |
+| [#105](https://github.com/arm2arm/openmhd-rs-/issues/105) · 64³ vortex | [Drift, global steps](MHD_METHOD_COMPARISON.md#wave-clocks-and-vortex-accuracy) passes 13/13 frozen comparisons in each chart. Both older local and global runs failed 13/13. | The shared-step recovery is documented. Keep local verification explicit until Drift also passes on both charts at 64³ and t = 1. |
+| [#9](https://github.com/arm2arm/openmhd-rs-/issues/9) · 3D MHD | [All six C03 recoveries](../benchmarks/m2/c03/RECOVERY.md#drift-28-case-review) on regular fixed or rigid-rest charts. | Complete the [irregular transport](../benchmarks/m2/advection/EVOLUTION.md) and [full-period gauge](MHD_METHOD_COMPARISON.md#gauge-and-field-preservation) checks. Compare deforming shocks and boosts. |
+| [#13](https://github.com/arm2arm/openmhd-rs-/issues/13) · Adaptation | [Synchronized split, merge, A transfer and restart](../benchmarks/m4/adaptation/RESULTS.md) pass short controls. | Compare repeated nonlinear edits against fixed-count motion for divergence, magnetic energy and remap mixing. |
+| [#14](https://github.com/arm2arm/openmhd-rs-/issues/14) · Local clocks | [Moving intervals](../benchmarks/m4/moving-bins/RESULTS.md) and [changing contacts](../benchmarks/m4/topology-clocks/RESULTS.md) pass registered comparisons with pending transfers. | Retain #104, measure sustained mixed-bin accuracy and face work, then include independent particle clocks. |
+| [#10](https://github.com/arm2arm/openmhd-rs-/issues/10) · MPI | [Peano–Hilbert weighting](M3_CURVE_COMPARISON.md), [sparse halo controls](M3_SPARSE_HALOS.md) and [adaptive restart across ranks](../benchmarks/m4/adaptation/RESULTS.md#two-node-restart-on-96-cores) work in bounded cases. | Distribute state and the correction solve. Check migration with pending flux at a changing rank boundary against serial. |
+| [#12](https://github.com/arm2arm/openmhd-rs-/issues/12) · Scaling | [Strong and weak scaling](M3_PARALLEL_RESULTS.md) and [thread comparisons](M3_SINGLE_NODE_EXTENSION.md) cover specific kernels. | Run the coupled Slurm matrix with affinity, per-rank phases including I/O, memory, conservation and divergence at every point. |
+| [#15](https://github.com/arm2arm/openmhd-rs-/issues/15) · Self-gravity | [Adaptive moving gas with live particles](../benchmarks/m4/adaptation/GRAVITY.md) passes short periodic checks. | Resolve [two contradictory input values](MHD_METHOD_COMPARISON.md#a-separate-constraint-on-gravity), validate force and gas work, then test isolated gravity with the specified magnetic cloud and equation of state. |
+| [#66](https://github.com/arm2arm/openmhd-rs-/issues/66) · GADGET-4 | [64³ nonlinear clock restart](../benchmarks/cosmology/nonlinear-clock/RESULTS.md) works. [Matched power](C1_PERIODIC_DARK_MATTER.md) passes 6/12 bands and time refinement passes 1/12. | Refine time at fixed force settings before changing the tree opening. Repeat power and resolved halo comparisons. |
+| [#16](https://github.com/arm2arm/openmhd-rs-/issues/16) · Release | [Scoped numerical results](DEVELOPMENT_STATUS.md) and archival references exist. | Publish only after the remaining physics and scaling comparisons have recorded decisions. Include failed cases, provenance and license review. |
+
+[Recheck #104, #105 and the six C03 recoveries](MHD_METHOD_COMPARISON.md#reproduce-this-review)
+from committed results without submitting new evolutions.
 
 ## M0: numerical specification
 
