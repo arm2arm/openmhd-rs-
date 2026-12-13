@@ -133,3 +133,18 @@ After correcting the driver lint and test import, the separate MPI
 manifest passed strict Clippy and nine tests on REANA. The
 [4bb85f41f7 checks](../../../tests/reference/m4_drift/4bb85f41f7/checks.json)
 also record the workspace and release mesh checks.
+
+### Longer CFL-selected vortex tests
+
+On 13 December register two longer windows on the same 0de1662a25
+release after both t = 1/64 rows pass. At t = 1/16 run a new fixed
+and rigid-rest comparison with 4,096 global steps each. Keep the 16³
+initial conditions, 1/128 local ceiling, four worker threads and all
+CFL-selected checks unchanged. Compare the full time histories to their
+own limits and the final primitive fields to the corresponding reference.
+Require both local **and** reference limited-face divergence RMS ≤ 0.1.
+If both comparisons pass, repeat to t = 1/8 with 8,192 global steps.
+One workflow per run on REANA with four CPUs and 5 GiB. Keep an
+unsuccessful result and stop extending this sequence on any failed gate.
+Use the same reference timestep 1/65536 throughout. This measures
+duration sensitivity at fixed spatial resolution.

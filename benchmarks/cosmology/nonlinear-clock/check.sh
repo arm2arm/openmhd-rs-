@@ -21,4 +21,10 @@ cargo test --manifest-path "$pkg" --release -p cosmology --lib --test periodic_b
 cargo build --manifest-path "$pkg" --release -p cosmology --example cosmology-box --locked --offline --jobs 40
 strip -o "$out/cosmology-box" "$CARGO_TARGET_DIR/release/examples/cosmology-box"
 shift
+# Compute nodes can omit the login node's NumPy and BLAS packages.
+export PYTHONPATH="$PWD/clock-py"
+export LD_LIBRARY_PATH="$PYTHONPATH:$LD_LIBRARY_PATH"
+export FLEXIBLAS="$PYTHONPATH/libflexiblas_netlib.so"
+export FLEXIBLAS_LIBRARY_PATH="$PYTHONPATH"
+python3 -B -c 'import numpy as np; print(np.__version__, np.linalg.norm(np.ones(4)))'
 python3 -B run.py all "$@"
