@@ -3,6 +3,14 @@ message: "Please cite OpenMHD-RS and record the tag or full commit used for your
 type: software
 title: OpenMHD-RS
 authors:
+  - family-names: Khalatyan
+    given-names: Arman
+    affiliation: "Leibniz Institute for Astrophysics Potsdam (AIP)"
+    orcid: "https://orcid.org/0000-0002-8913-0690"
+    website: "https://www.aip.de/en/members/arman-khalatyan/"
+    alias: arm2arm
+    # LinkedIn https://www.linkedin.com/in/arm2arm
+    # GitHub https://github.com/arm2arm
   - name: OpenMHD-RS contributors
 repository-code: "https://github.com/arm2arm/openmhd-rs-"
 license: MIT

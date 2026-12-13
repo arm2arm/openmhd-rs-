@@ -362,8 +362,23 @@ also retains the measured 3–10% fixed passive-loop error increase and
 17–36% rim-undershoot increase of its chosen limiter. Reviews are explicitly
 labelled AI reviews; human peer review and author confirmation are not claimed.
 
+## Citation
+
+Please [cite OpenMHD-RS](CITATION.cff) with the release tag or full commit
+used for your results.
+
+[Dr. Arman Khalatyan](https://www.aip.de/en/members/arman-khalatyan/),
+Leibniz Institute for Astrophysics Potsdam (AIP), and the OpenMHD-RS contributors.
+
+[ORCID](https://orcid.org/0000-0002-8913-0690) ·
+[Google Scholar](https://scholar.google.com/citations?user=KF1-gjwAAAAJ) ·
+[GitHub](https://github.com/arm2arm) ·
+[LinkedIn](https://www.linkedin.com/in/arm2arm)
+
+## Project resources
+
 [Roadmap](docs/ROADMAP.md) · [Validation requirements](docs/VALIDATION.md) ·
 [Architecture](docs/ARCHITECTURE.md) · [Current handoff](docs/CODEX_HANDOFF.md) ·
 [Earlier results and reproduction commands](HISTORY.md) ·
-[Contributing and scientific review](CONTRIBUTING.md) · [Cite the software](CITATION.cff) ·
+[Contributing and scientific review](CONTRIBUTING.md) ·
 [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY.md)
