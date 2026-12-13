@@ -99,3 +99,42 @@ Check the recorded potential energy, face work, transported mass,
 symmetry, recombined K and the work split to 10⁻¹⁰ in their recorded
 units. Require a change below 10⁻⁷ in every cumulative contribution
 under mode doubling. These are consistency checks on saved data only.
+
+## First-update work allocation
+
+Use `python3 benchmarks/cosmology/coupled-box/slurm/review_shares.py --verify-lp`
+with NumPy and SciPy to recheck the [first-step constraints](review_shares.py).
+All twelve histories start at uniform K. Freeze the first step's mass
+fluxes, new masses, impulses and total work. The original force, fluid
+flux and gas state remain untouched. This comparison only asks whether
+a different split of that work could preserve the initial lower bound
+on **every** plane at that step.
+
+At face i let Wᵢ be signed mass flux times the drop in volume-averaged
+potential between cells i and i+1, including the endpoint scale factors.
+Let xᵢ be work deposited in i. Then i+1 receives Wᵢ − xᵢ. For each
+fixed cell the minimum required work bᵢ is the recorded work plus
+(1 − 10⁻¹⁰) times its minimum adiabatic thermal energy less its measured
+thermal energy. Each cell needs
+
+$$
+x_i + W_{i-1} - x_{i-1} \ge b_i.
+$$
+
+Test a single interpolation between equal sharing and the measured face
+potential. Separately test a common fraction sent to the donor, with
+donor determined from the mass-flux sign. Intersect all inequalities
+with [0, 1] in each case.
+
+For independent shares restrict xᵢ to the interval between zero and Wᵢ.
+Each half starts and ends at a zero-flux symmetry face. Sweep from left
+to right choosing the smallest permitted xᵢ. A smaller previous x can
+only relax the next inequality, so exceeding the upper bound proves
+infeasibility. Recheck the computed work distribution against every
+constraint. Find the smallest possible maximum change from the original
+face shares by intersecting with intervals of radius r |Wᵢ| around the
+recorded allocations and bisecting r. Check feasibility at both mode
+counts. At 512 modes independently solve all inequalities together
+using SciPy HiGHS and require the same feasibility decision and a
+difference in r below 10⁻⁸. A feasible allocation gives no prediction
+of the pressure, fluxes or forces on later steps.

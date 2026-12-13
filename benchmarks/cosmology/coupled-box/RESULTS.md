@@ -744,3 +744,30 @@ account for either 32³ minimum. The next controlled comparison must
 test the impulse and the measured face mass flux together, preserve
 reciprocal momentum and potential energy, and track the minimum K
 on every step. A pressure floor would obscure the effect.
+
+## Can sharing work alone prevent the first loss?
+
+[All twelve first updates](../../../tests/reference/c2_coupled_box/27553dae41/shares.json)
+were checked at fixed mass transfer, momentum and work. A forward
+sweep and an [independent linear program](slurm/HEAT.md#first-update-work-allocation)
+agreed on all twelve feasibility decisions. The following numbers
+are for the 384-step clock. The last column gives the smallest possible
+maximum change of a face share, in percentage points of total face work.
+
+| Side | Reconstruction | Planes below K₀ after one update | Thermal / minimum adiabatic energy | Minimum change using independent shares |
+| ---: | --- | ---: | ---: | ---: |
+| 8 | Drift | 2 | 0.99991444 | Infeasible |
+| 8 | Limited linear | 2 | 0.99966569 | Infeasible |
+| 16 | Drift | 4 | 1.00025253 | 12.18 |
+| 16 | Limited linear | 0 | 1.00046459 | 0 |
+| 32 | Drift | 8 | 1.00007641 | 21.79 |
+| 32 | Limited linear | 6 | 1.00007377 | 4.14 |
+
+Both clocks gave the same decisions. No constant donor fraction
+worked in any case. A common blend of equal sharing and the measured
+face potential worked only for 16³ limited linear, where the measured
+allocation already passes step one. At 8³ there is too little total
+heat even on the first step. Adjusting the distribution of work
+cannot fix all three grids. Investigate how the impulse and fluid
+transport set the kinetic energy, then repeat the same cold comparison.
+The analysis does not modify the solver or qualify a new work model.
