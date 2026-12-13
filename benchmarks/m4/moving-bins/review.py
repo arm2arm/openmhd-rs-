@@ -15,8 +15,12 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def build_dir(root):
+    return root / ("motion-release" if (root/"motion-release").is_dir() else "motion-build")
+
+
 def release(root):
-    folder = root / "motion-build"
+    folder = build_dir(root)
     out, uid = outputs(folder)
     out = out / "outputs"
     b = read(out / "build.json")
@@ -44,6 +48,10 @@ def audit(root, job, key):
             "bound evolution")
     raw = gzip.decompress((out/"trace.gz").read_bytes())
     require(sha(raw) == r["trace"] and digest(out/"trace.gz") == r["compressed"], "trace")
+    return measure(raw, job, uid, r["seconds"])
+
+
+def measure(raw, job, uid, seconds):
     rows = [line.split() for line in raw.splitlines()]
     n = job["n"]**3
     require(all(x[0] == b"TICK" and len(x) == 21 for x in rows[:-n]) and len(rows) > n
@@ -81,7 +89,7 @@ def audit(root, job, key):
             checks["depth"] = bool(np.all(bins > 0))
         else:
             checks["split"] = bool(np.all(bins[:, :2] == n//2))
-    result = dict(workflow=uid, trace=r["trace"], seconds=r["seconds"], ticks=len(t),
+    result = dict(workflow=uid, trace=sha(raw), seconds=seconds, ticks=len(t),
                   intervals=len(bins), mixed=int(mixed.sum()), bins=bins.astype(int).tolist(),
                   min_density=float(t[:, 15].min()), min_pressure=float(t[:, 16].min()),
                   max_budget=float(t[:, 17].max()), max_projection=float(t[:, 18].max()),
@@ -99,8 +107,7 @@ def audit(root, job, key):
     return result, ids, c
 
 
-def main(root, phase):
-    release_id = release(root)
+def evaluate(phase, release_id, load_case):
     cases = {}
     tests = {}
     pairs = {}
@@ -110,7 +117,7 @@ def main(root, phase):
         job = dict(**release_id, problem=problem, mode=mode, n=8, chart=chart,
                    end=end, count=count, threads=2)
         key = f"{problem}-{mode}-{chart}-{count}"
-        record, ids, c = audit(root, job, key)
+        record, ids, c = load_case(job, key)
         if not catalog:
             catalog.extend(ids)
         require(catalog == ids, "owner order")
@@ -148,7 +155,13 @@ def main(root, phase):
                                      and max(errors[-1]) <= 0.005)
             pairs["temporal"] = dict(errors=errors.tolist(), orders=orders.tolist())
     case("cfl", "auto", count=1, end=1/16)
-    report = dict(**release_id, passed=all(tests.values()), tests=tests, pairs=pairs, cases=cases)
+    return dict(**release_id, passed=all(tests.values()), tests=tests, pairs=pairs, cases=cases)
+
+
+def main(root, phase):
+    report=evaluate(phase, release(root), lambda job,key:audit(root,job,key))
+    tests=report["tests"]
+    pairs=report["pairs"]
     (root/(phase+".json")).write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
     print("passed", sum(tests.values()), "/", len(tests), "failed", [k for k, v in tests.items() if not v])
     print(pairs)

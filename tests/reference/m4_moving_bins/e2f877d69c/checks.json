@@ -1,0 +1,152 @@
+{
+  "moving-tests": {
+    "workflow": "79ca75a4-6ee4-4d6b-8bb1-3b0b1683cd05",
+    "build_sha256": "6e929f0916233b3af47dafab1f9a49ef6e471a34c531c473156d64714c5c02c9",
+    "source": "e2f877d69cd85eca953dbef33efa53e726c98213",
+    "snapshot": "b47bc9f9e01a77aba4295392c8d54205e2889e3bcf033e83728f72feb62dcce4",
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "--workspace",
+          "--locked",
+          "--all-features",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "sha256": "528d4a9464cb346edda4281b09526fdfed25b7b6f388e701d70d1b738d9648f0",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "mhd-vector-pot",
+          "--lib",
+          "moving3::local_steps::"
+        ],
+        "sha256": "3cb8ee50ec7c3dcbe7e3861038c7440a427f5385ba6c5fdb7d5819cfc29828d0",
+        "status": 0
+      }
+    ],
+    "tests": {
+      "passed": 13,
+      "failed": 0,
+      "ignored": 0
+    },
+    "test_environment": {}
+  },
+  "mpi": {
+    "workflow": "eecd67c4-7769-4f8d-86ff-8acceb0e9a91",
+    "build_sha256": "27209b57ac12475bac1d0f185b61fb36d3d12a308a2b1a819ddf936a849d61f0",
+    "source": "e2f877d69cd85eca953dbef33efa53e726c98213",
+    "snapshot": "2543bb3afba98ecbb654082a17667ea9955ab7d4db7da429ee65a7f862bd7784",
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "fmt",
+          "--manifest-path",
+          "apps/openmhd-mpi/Cargo.toml",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0
+      },
+      {
+        "command": [
+          "mpiexec",
+          "--version"
+        ],
+        "sha256": "0a64e83bf7b04e178aa33c6ba6526c6b39c1829f135b35d3fca9c2bb12a5a1de",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "--manifest-path",
+          "apps/openmhd-mpi/Cargo.toml",
+          "--locked",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "sha256": "00a41eb3063f0a4476c8759774f9cdf82f5f143559d2e164ef1646783c87892d",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--manifest-path",
+          "apps/openmhd-mpi/Cargo.toml",
+          "--locked",
+          "--release"
+        ],
+        "sha256": "7838895c9b685d3f4329c1404d782df8fdadbcf3c4ce97f6b213e151d8ff1e28",
+        "status": 0
+      },
+      {
+        "command": [
+          "ldd",
+          "openmhd-mpi"
+        ],
+        "sha256": "ddc4d19d141596609ba004d1bc16da9dd4eca1fe8386dbc1163a62b119818fb9",
+        "status": 0
+      }
+    ],
+    "tests": {
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "test_environment": {}
+  },
+  "mpi-tests": {
+    "workflow": "f7bdc10f-c288-4397-a9d2-6cb8437fee8a",
+    "build_sha256": "9a3ae10a6eb8ffe6e82497e77b8eaac34cceca37e88ee4c1ce237a6d7797f2ac",
+    "source": "e2f877d69cd85eca953dbef33efa53e726c98213",
+    "snapshot": "5da347a6b675cb16a02167562afe6350a334fd2ebf041fd798d67ef3758956f4",
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "apps/openmhd-mpi/Cargo.toml",
+          "--all-targets",
+          "--all-features",
+          "--locked",
+          "--no-fail-fast"
+        ],
+        "sha256": "3704f8ba42e4808b5a4a8f303c8c12daf2d08aa7b00b5484b6beb6cfef24717f",
+        "status": 0
+      }
+    ],
+    "tests": {
+      "passed": 23,
+      "failed": 0,
+      "ignored": 0
+    },
+    "test_environment": {}
+  }
+}

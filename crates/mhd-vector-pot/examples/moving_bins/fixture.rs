@@ -15,9 +15,19 @@ fn initial(problem: &str, n: usize, boost: Vec3) -> Result<(PeriodicMhd3, MeshMo
         width: [1.; 3],
         boundary: Boundary3::Periodic,
     };
+    let irregular = problem == "irregular";
+    if irregular && n != 4 {
+        return Err("the irregular control requires 4 cells per axis".into());
+    }
     let sites = (0..n.pow(3))
         .map(|i| {
-            let position = [i % n, (i / n) % n, i / (n * n)].map(|j| (j as f64 + 0.5) / n as f64);
+            let mut position =
+                [i % n, (i / n) % n, i / (n * n)].map(|j| (j as f64 + 0.5) / n as f64);
+            if irregular {
+                for (k, x) in position.iter_mut().enumerate() {
+                    *x += 0.027 * (123.456 * (i as f64 + 1.) + 34.567 * k as f64).sin();
+                }
+            }
             Generator3 {
                 id: SampleKey3::from_words(40, i as u64, Image3::ZERO).owner,
                 position,
@@ -31,7 +41,7 @@ fn initial(problem: &str, n: usize, boost: Vec3) -> Result<(PeriodicMhd3, MeshMo
             let w = std::array::from_fn(|k| {
                 boost[k] + (0.06 - 0.01 * k as f64) * (TAU * g.position[k]).sin()
             });
-            (g.id, w)
+            (g.id, if irregular { [0.; 3] } else { w })
         })
         .collect();
     if problem == "wave" {
@@ -60,11 +70,15 @@ fn initial(problem: &str, n: usize, boost: Vec3) -> Result<(PeriodicMhd3, MeshMo
             iterations: 1,
             sound_speed_fraction: Some(0.1),
         }),
+        "irregular" => MeshMotion3::Fluid(LloydConfig3 {
+            iterations: 1,
+            sound_speed_fraction: Some(0.1),
+        }),
         "free" => MeshMotion3::Prescribed,
-        _ => return Err("expected wave, gas, cfl or free".into()),
+        _ => return Err("expected wave, gas, cfl, irregular or free".into()),
     };
     let eos = IdealGas::new(5. / 3.)?;
-    let mean_field = if problem == "free" {
+    let mean_field = if problem == "free" || irregular {
         [0.125, -0.0625, 0.25]
     } else {
         [0.125, 0., 0.]
@@ -78,7 +92,12 @@ fn initial(problem: &str, n: usize, boost: Vec3) -> Result<(PeriodicMhd3, MeshMo
     let sim = PeriodicMhd3::new(domain, &sites, velocity, model, |c| {
         let x = TAU * c.generator.position[0];
         let mut velocity = boost;
-        if problem != "free" {
+        if irregular {
+            let p = c.generator.position;
+            for k in 0..3 {
+                velocity[k] += 0.08 * (TAU * p[(k + 1) % 3]).sin() + 0.04 * (TAU * p[k]).sin();
+            }
+        } else if problem != "free" {
             velocity[0] += 0.12 * x.sin();
         }
         let pressure = if problem == "cfl" {

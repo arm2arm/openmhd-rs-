@@ -45,6 +45,9 @@ fn snapshot(out: &mut impl Write, s: &PeriodicMhd3, boost: Vec3) -> Result<()> {
 fn execute(problem: &str, mode: &str, n: usize, end: f64, count: usize, boost: Vec3) -> Result<()> {
     let mut run = fixture::start(problem, mode, n, end, count, boost)?;
     let mut out = BufWriter::new(std::io::stdout().lock());
+    if problem == "irregular" {
+        snapshot(&mut out, run.synchronized(), boost)?;
+    }
     let mut resumed = false;
     let mut events = 0;
     while !run.is_finished() {
@@ -77,6 +80,9 @@ fn execute(problem: &str, mode: &str, n: usize, end: f64, count: usize, boost: V
             e.projection_residual,
             r.max_gcl
         )?;
+        if problem == "irregular" && e.synchronized && !run.is_finished() {
+            snapshot(&mut out, run.synchronized(), boost)?;
+        }
         if mode == "resume" && !resumed && pending > 0 {
             let bytes = run.checkpoint_bytes(b"moving-test")?;
             let (recovered, tag) = MovingSteps3::from_checkpoint(&bytes)?;

@@ -132,3 +132,25 @@ solves after velocity restaging. Require identical pending restart and
 all clock, projection-residual and physical diagnostics, with only the
 work counters exempt. Include the same restaging work in overall costs.
 These are operation counts on a specific fixture.
+
+## Independent 3D generator motion
+
+For the additional `irregular` fixture use 64 sites with
+coordinates perturbed by 0.027 sin(123.456 (i+1) + 34.567 k), where i
+is the zero-based site number and k the axis. At each generator set
+v[k] = 0.08 sin(2 pi x[k+1]) + 0.04 sin(2 pi x[k]) cyclically. Start
+at unit density and pressure, B = (1/8, −1/16, 1/4) and zero A and phi.
+Use the affine velocity from the accepted gas plus one independent Lloyd
+correction capped at 0.1 times each cell's sound speed. Use the indexed
+vertex-support proof, limited linear traces and total energy.
+
+Run equal, mixed, resume and boosted mixed with four 2^-20 macro intervals
+and eight threads each. Apply the same positivity, residual, budget, 2:1,
+pending restart, boost and equal/mixed tests as above. Independently
+check generator displacement against each accepted velocity within
+1e-12, and the Lloyd cap with an absolute 1e-11 roundoff allowance.
+Require volume, density and field variation above 1e-10 from the
+initial state and relative volume-weighted mean-field error ≤ 1e-9.
+Check every synchronized state and compare the two charts in the
+unboosted coordinates. These short intervals test the full 3D control
+path within one topology. They cannot establish accuracy over a crossing.
