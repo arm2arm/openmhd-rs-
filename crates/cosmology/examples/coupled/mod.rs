@@ -516,6 +516,7 @@ mod tests {
                             result
                                 .err()
                                 .unwrap()
+                                .to_string()
                                 .contains("--features large-geometry-budget")
                         );
                     }

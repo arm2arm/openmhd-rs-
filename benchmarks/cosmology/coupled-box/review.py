@@ -71,8 +71,9 @@ def reduction(root, name, pins, threads=4):
     require(len(rows) == steps+1 and all(set(x) == set(rows[0]) for x in rows), 'time series')
     y = {k: np.array([float(x[k]) for x in rows]) for k in rows[0]}
     require(all(np.isfinite(v).all() for v in y.values()), 'nonfinite CSV')
-    expanding = case in ("expansion", "mode", "warm")
-    a = 0.25*1.25**(np.arange(steps+1)/steps) if expanding else np.ones(steps+1)
+    expanding = case in ("expansion", "mode", "warm", "crossing")
+    ratio = 2.5 if case == "crossing" else 1.25
+    a = 0.25*ratio**(np.arange(steps+1)/steps) if expanding else np.ones(steps+1)
     tau = 2*(2-1/np.sqrt(a)) if expanding else 0.04*np.arange(steps+1)/steps
     require(np.array_equal(y['step'], np.arange(steps+1)) and
             np.max(abs(a-y['a'])) < 1e-14 and np.max(abs(tau-y['tau'])) < 1e-13, 'clock')
@@ -121,6 +122,10 @@ def reduction(root, name, pins, threads=4):
         if case == 'offset':
             checks.update(cross_component=result['gas_force_start'] > 1e-7,
                           active=result['transported'] > 0, static_energy=energy < 1e-3)
+        elif case == "crossing":
+            from crossing import profile
+            result['sheet'], sheet_checks = profile(y, n)
+            checks.update(sheet_checks)
         else:
             ratio = amp[:, -1]/amp[:, 0]
             target = linear(0.002 if case == 'mode' else 0.12)
