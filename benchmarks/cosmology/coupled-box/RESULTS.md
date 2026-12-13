@@ -349,3 +349,38 @@ below 0.53% of its initial K. This requires a joint test of the momentum
 source, mass transport and spatial force resolution. Keep the default
 and the experimental source distinct. Neither qualifies a physical
 shock.
+
+### Force smoothing did not repair the pressure failure
+
+Eight [paired diagnostics](WORK_SPACING.md) changed only the length ε
+at 192 steps. The [measured comparison](../../../tests/reference/c2_coupled_box/787eb7e4e3/work-spacing.json)
+also includes the two ε = 1/16 pairs above. The default completed all
+six 192-step cases and passed their original crossing diagnostics.
+Every face-source run stopped at the primitive-state check.
+The table reports the last accepted a and the smallest plane K
+at a = 0.312116 relative to the initial value for this source.
+
+| ε | 8³ last a | 8³ early K | 16³ last a | 16³ early K |
+| --- | ---: | ---: | ---: | ---: |
+| 1/8 | 0.367977 | 0.573 | 0.526340 | 0.856 |
+| 1/16 | 0.395285 | 0.543 | 0.449646 | 0.777 |
+| 1/32 | 0.362746 | 0.389 | 0.568104 | 0.778 |
+
+The baseline velocity source had a minimum early plane K between
+0.967 and 0.977 times its initial value. Even at ε = 1/8, its peak
+energy discrepancy reached 1.388 and 0.322 times the initial gas
+energy at 8³ and 16³. Do not select softening by the time of failure.
+The [new histories](../../../tests/reference/c2_coupled_box/787eb7e4e3/work-spacing.csv.json.gz)
+and [release checks](../../../tests/reference/c2_coupled_box/787eb7e4e3/checks.json)
+belong to `787eb7e4e3`. Strict Clippy, 851 workspace tests with
+overflow checks and assertions, ten separate geometry cases, a debug
+restart, 41 release tests and 19 MPI-package tests passed. These sets
+overlap. The numerical work-source verdict is failed.
+
+Reconcile the downloaded release in a directory named by WORK.
+The first command writes the rejected decision and exits with status 1.
+
+```sh
+python3 review_face_work.py "$WORK" "$WORK/work.json"
+python3 review_work_spacing.py "$WORK" "$WORK/work-spacing.json"
+```

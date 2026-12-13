@@ -9,7 +9,7 @@ from face_work import WORK, RESUME
 from review import build, CASES, RESTART, digest, HERE, outputs, read, reduction, require
 
 
-def stopped(folder, key, pins):
+def stopped(folder, key, pins, cases=WORK):
     """Preserve the accepted prefix of each rejected trial, without guessing a cause."""
     state = folder/'state'
     terminal = read(state/'terminal.json')
@@ -26,11 +26,11 @@ def stopped(folder, key, pins):
             'failed binary or script')
     msg = (folder/'trace.txt').read_text().strip()
     require('primitive state requires finite values, positive density and pressure' in msg
-            and key.startswith('face-sheet-'), 'unrecognized failure')
+            and '-sheet-' in key and cases[key][0] == 'crossing', 'unrecognized failure')
     csv_file = folder/'steps.csv'
     text = csv_file.read_text()
     rows = [{k: float(v) for k,v in r.items()} for r in csv.DictReader(text.splitlines())]
-    _, n, _, steps, *_ = WORK[key]
+    _, n, _, steps, *_ = cases[key]
     require(1 < len(rows) <= steps and all(i == r['step'] and
             abs(r['a']-.25*2.5**(i/steps)) < 1e-14 and min(r['min_p'],r['min_rho']) > 0
             and 0 <= r['cfl'] <= 1 and all(math.isfinite(x) for x in r.values())
@@ -43,7 +43,7 @@ def stopped(folder, key, pins):
     pressure = math.fsum(last[f'pressure_{i}'] for i in range(n))
     bound = k0*math.fsum(last[f'rho_{i}']**(5/3) for i in range(n))
     minimum = min(range(n//2), key=lambda i: last[f'entropy_{i}'])
-    return dict(workflow=terminal['id'], config=list(map(str,WORK[key])), status='failed',
+    return dict(workflow=terminal['id'], config=list(map(str,cases[key])), status='failed',
                 error=msg, trace_sha256=digest(folder/'trace.txt'), steps_sha256=digest(csv_file),
                 last_step=len(rows)-1, last_a=last['a'], min_pressure=last['min_p'],
                 min_entropy_column_left=minimum, min_entropy_ratio=last[f'entropy_{minimum}']/k0,
