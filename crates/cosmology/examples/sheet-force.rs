@@ -38,7 +38,9 @@ impl Layer {
             mean_primitive: 0.,
         };
         // Choose a zero-mean first primitive so its integral is periodic.
-        layer.mean_primitive = 2. * layer.primitives(0.5)[2];
+        // Use the positive endpoint of the unwrapped integral. At +1/2
+        // nearest-image wrapping would instead evaluate the negative end.
+        layer.mean_primitive = 2. * layer.inside(0.5)[2];
         layer
     }
 
@@ -46,7 +48,10 @@ impl Layer {
     /// background, followed by its first and second spatial primitives.
     /// The unscaled primitive of order 2 is defined up to a linear term.
     fn primitives(&self, x: f64) -> [f64; 3] {
-        let x = x - x.round();
+        self.inside(x - x.round())
+    }
+
+    fn inside(&self, x: f64) -> [f64; 3] {
         let r = self.radius;
         let t = x.abs() / r;
         let u = t.min(1.);
@@ -210,6 +215,13 @@ mod tests {
         let m = 1024;
         for eps in [1. / 8., 1. / 16., 1. / 32.] {
             let layer = Layer::new(eps, 8);
+            for edge in [-0.5, 0.5] {
+                assert!(layer.inside(edge)[2].abs() < 1e-14);
+                let delta = 1e-7;
+                let slope = (layer.primitives(edge + delta)[2] - layer.primitives(edge - delta)[2])
+                    / (2. * delta);
+                assert!((slope - (layer.inside(edge)[1] - layer.mean_primitive)).abs() < 1e-8);
+            }
             for d in [0.015, 0.044, 0.083, 0.11, 0.35, 0.495] {
                 for k in [1, 2] {
                     let direct = (0..m)
@@ -219,7 +231,11 @@ mod tests {
                         })
                         .sum::<f64>()
                         / m as f64;
-                    assert!((layer.force(d, k) - direct).abs() < 3e-6);
+                    assert!(
+                        (layer.force(d, k) - direct).abs() < 3e-6,
+                        "eps={eps} offset={d} averages={k} exact={} reference={direct}",
+                        layer.force(d, k)
+                    );
                 }
             }
         }
