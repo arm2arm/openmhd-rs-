@@ -1,10 +1,12 @@
 //! Constrain the gas masses at PM nodes during a zero-duration cell edit.
-//! Between edits the factors remain fixed in the grid frame. The volume
-//! integrals and row normalization still follow the moving geometry.
+//! The stationary assignment leaves factors in the grid frame. The opt-in
+//! transported assignment samples them relative to the most recent edit.
+mod transport;
 use super::{Error, ParticleMesh, ValidatedGeometry3, VolumeCic, positive};
 use crate::mesh::allocate;
 use mhd_parallel::fill_indexed;
 use std::num::NonZeroUsize;
+pub use transport::{CicAnchor, CicOrigin};
 
 const TOL: f64 = 1.0e-12;
 
@@ -84,7 +86,10 @@ impl<'a> CicBalance<'a> {
         geometry: &ValidatedGeometry3,
         max_nodes: usize,
     ) -> Result<VolumeCic<'a>, Error> {
-        let mut rows = self.mesh.volume_cic(geometry, max_nodes)?;
+        self.apply(self.mesh.volume_cic(geometry, max_nodes)?)
+    }
+
+    fn apply(&self, mut rows: VolumeCic<'a>) -> Result<VolumeCic<'a>, Error> {
         if self.b.iter().all(|&x| x == 1.) {
             return Ok(rows);
         }

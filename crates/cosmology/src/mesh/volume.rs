@@ -4,7 +4,7 @@
 mod balance;
 mod integrate;
 
-pub use balance::{CicBalance, RemapReport};
+pub use balance::{CicAnchor, CicBalance, CicOrigin, RemapReport};
 
 use super::{ComovingParticle, Error, ParticleMesh, Vec3, positive};
 use moving_mesh::three_d::{Boundary3, GeometryEpoch3, ValidatedGeometry3};

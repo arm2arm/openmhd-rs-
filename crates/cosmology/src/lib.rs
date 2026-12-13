@@ -10,7 +10,8 @@ pub use background::FlatLambdaCdm;
 pub use block::BlockStepReport;
 pub use galaxy_types::{EntityId, ParticleId};
 pub use mesh::{
-    CicBalance, MeshEnergy, ParticleMesh, RemapReport, VolumeCic, VolumeEnergy, VolumeForces,
+    CicAnchor, CicBalance, CicOrigin, MeshEnergy, ParticleMesh, RemapReport, VolumeCic,
+    VolumeEnergy, VolumeForces,
 };
 pub use mhd_core::Vec3;
 pub use split::tree::{Multipole, ShortForces, isolated_share, isolated_share_with_lanes};
