@@ -105,6 +105,15 @@ receiver after remapping can change the deposited mass distribution
 even when gas mass is exactly conserved. The spectral gather need
 not be the position derivative of either mesh energy.
 
+In the experimental [uniformly translating frame](../benchmarks/m4/adaptation/volume/grid/PLAN.md),
+use the same origin s(t) = ut for every row of W. Integrate gas
+weights and evaluate particle weights at x − s. For the post-edit
+gas correction, subtract s(t) − s(t_fit) from the unwrapped centroid
+displacement before interpolating the factors. Carry the original fit
+until the next successful edit. Use laboratory momentum for kick work.
+For constant u the frame adds no acceleration. This construction
+requires a supplied velocity and a common gravity time.
+
 ## Governing equations
 
 Use ideal MHD in units with magnetic permeability `μ0=1`. For density `ρ`, velocity `v`, pressure `p`, magnetic field `B` and adiabatic index `γ`, the conserved fluid state is:

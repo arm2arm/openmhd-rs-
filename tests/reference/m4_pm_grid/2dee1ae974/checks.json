@@ -1,0 +1,119 @@
+{
+  "source": "2dee1ae9741b8bd6cb49fe8cf1bc0f18948ce3b5",
+  "motion": {
+    "log": "e69d2da10e3b792a716270ac93c3347b927f0384c3a4cb857f3e97f9a179617f",
+    "elapsed": 30.41573421099929
+  },
+  "restart": {
+    "log": "a3be0e78f7b0027f7bab15cd5fc50209d8daaa4bd3bc010b62b5707fe32490b5",
+    "elapsed": 152.63423712300028
+  },
+  "geometry": {
+    "bounded_h1024": "b58cfeaccdfb9fb72986f4c424c6eba83d0cdb3f9318cfc86e7b8883c6242980",
+    "bounded_h128": "3937f3ed6cf3325da0c1640af5df61b00772dbac8bf39e550b9f3d386aa26680",
+    "bounded_h256": "2423a8d22035342cd4590485591306e4149137797d0bb546bc4962e28057b448",
+    "bounded_h512": "92e100fbf04b7acc31d787730903c0542aa2e57350640fdd71c9aa6b20e4873f",
+    "periodic_h1024": "6051c5ce35b0f5694413a7bd908d6a2251e56317c911df5505de862ec152cb9b",
+    "periodic_h128": "590924e92d444884c08bacc30bc8edc290aee96888dfed6193cb1b420d26fbac",
+    "periodic_h256": "96bd963fe2c9f93e4189e52be5616baf37a8a2602010e384948cdb61c7d2ff6d",
+    "periodic_h512": "8b324df40e7a5cc4d17881c376e4d48e5130b17b9f6e1ce9c3e45e0f5a86a18e",
+    "rigid_4_cubed_multiple_wraps": "0265eb5661c7c2cb3ccd4e5edf931021b504fdaa70a986f8362592e0f31a5c5e",
+    "rigid_8_cubed_multiple_wraps": "fef742ca061825ee1c2c3fbad0563271d1851a888aaf42df2292de8a22202cc7"
+  },
+  "binary": "65312d2444fcf38415cba91fb500fe0272003336975fd461859074aafecdfaad",
+  "workspace": {
+    "suite_count": 70,
+    "passed": 893,
+    "ignored_run_separately": 10,
+    "log": "8e2e1065cecf9d55b61f159a793184d2c516df9128983787794feda7a3bd4ab8",
+    "inventory_sha256": "f6d60225c526495f28d2d49d2e97bca9b106debb5ca7fc367f353a85b0be8196"
+  },
+  "mpi": {
+    "workflow": "52e5da47-87ee-4479-bae8-b018f482a8cc",
+    "command": [
+      "cargo",
+      "test",
+      "--manifest-path",
+      "apps/openmhd-mpi/Cargo.toml",
+      "--all-targets",
+      "--all-features",
+      "--locked",
+      "--no-fail-fast"
+    ],
+    "status": 0,
+    "passed": 25,
+    "log": "491e9a58cabfcf13ff69166a27b6e515e170359f58b3e2e123610b059bf191ea",
+    "tests": [
+      "coupled::budget::tests::bad_work_rejects_the_whole_kick",
+      "coupled::budget::tests::face_work_replaces_both_kicks_and_seals_the_choice",
+      "coupled::budget::tests::two_face_orientations_share_the_same_periodic_layer_value",
+      "coupled::crossing::tests::crossing_has_a_distinct_clock_and_restart",
+      "coupled::crossing::tests::exact_sheet_starts_ordered_with_uniform_gas_entropy",
+      "coupled::restart::tests::resume_between_scheduled_outputs_matches_the_uninterrupted_run",
+      "coupled::restart::tests::stop_is_absolute_and_cadence_does_not_change_the_clock",
+      "coupled::tests::changing_the_face_policy_requires_a_matching_native_state",
+      "coupled::tests::grid_size_respects_compiled_geometry_capacity",
+      "coupled::tests::opened_tree_matches_bucket_force_on_the_joint_catalogue",
+      "coupled::tests::sealing_binds_both_clocks_and_all_particles",
+      "coupled::tests::softening_is_explicit_and_bound_to_the_native_restart",
+      "coupled::tests::uniform_expansion_keeps_comoving_pressure_and_centroids",
+      "initial::tests::both_live_profiles_match_their_mass_quantiles",
+      "joint::tests::deposit_and_gather_are_transposes_across_two_edits",
+      "joint::tests::opening_drifts_once_and_both_impulses_do_work",
+      "planar_gas::refine::tests::seam_and_interior_insertions_retain_every_integral",
+      "planar_gas::tests::lloyd_drifts_preserve_uniform_states_and_improve_centering",
+      "planar_gas::tests::packet_and_direct_drift_agree_through_lloyd_correction",
+      "planar_gas::tests::reciprocal_gas_and_dark_matter_kick_preserves_heat_and_total_momentum",
+      "reference::local_steps::tests::drift_mixed_clock_restart_preserves_all_events_and_cached_solution",
+      "reference::local_steps::tests::restart_schema_distinguishes_clock_law_and_selected_flux",
+      "reference::tests::mass_frame_matches_independent_box_integrals_in_each_chart",
+      "rejects_partial_or_corrupt_continuation",
+      "voronoi::tests::bounded_area_and_reciprocal_compression"
+    ]
+  },
+  "active": {
+    "workflow": "fcee86c5-0035-431b-87b6-bfd80c10309c",
+    "slurm": "38d081a3cffb68673c0476aeaea2d15e761de7d329027673319dc825227f1144",
+    "reana": "9e4512c28faab2293cc507e400aef709dc2e0ffd837f6c9cd6c98e854f18c8da",
+    "workers": 10,
+    "replay_abs": 1e-12,
+    "replay_rel": 1e-10,
+    "platform_error": 1.1310397063368782e-15,
+    "archive_index": "52f174b9c88a08f72705035531f4f4e2d8e9bb66abe14239bdcde98d80fc3c29",
+    "review": "43a4e96020c7e495a7934608b6f790257e8b7e43058ca000f61b18613d2b3918"
+  },
+  "translation": {
+    "n": [
+      8,
+      16,
+      32
+    ],
+    "rms": [
+      0.013456324687089703,
+      0.003396714631368366,
+      0.000851228105838991
+    ],
+    "order": [
+      1.986072498760069,
+      1.9965223263555973
+    ]
+  },
+  "continuity": {
+    "workflow": "d6504073-56ff-4ed5-b3ea-b59e201e411f",
+    "slurm": "28355c60deaf220518882fdf7f1e078d171dd434457d806528a709dda29bb123",
+    "reana": "0d708558fec23c19654c2bc50bc6a586360d5846630091baed3e61cbf60ab67a",
+    "workers": 6,
+    "replay_abs": 1e-12,
+    "replay_rel": 1e-10,
+    "review": "5fc084a9b942eaee474ca8de33741aed53ec19325c5496b6d710d6f03697905e",
+    "archive_index": "52f174b9c88a08f72705035531f4f4e2d8e9bb66abe14239bdcde98d80fc3c29",
+    "contact_index": "9ca3a420afa86a3d2c8c5afd5a91adf975e39defeb4331e4796ac644d0d68209"
+  },
+  "preflight": {
+    "source": "b918f63182d230e5f28e29f6f350dc3dcfb3deb9",
+    "workflow": "ebf97b64-598e-48e3-8f29-7a44058f3012",
+    "slurm": "16102b00751d987c437f3cb4ecfc70ebe9279405907d1059d6cb0a137943926c",
+    "reana": "35245ed5b571213e1d4893c04d6cfea5a52c31f527f5b21d0f5d724e31fd0a21",
+    "library": 31
+  }
+}

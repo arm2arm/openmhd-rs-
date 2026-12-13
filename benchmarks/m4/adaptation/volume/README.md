@@ -10,6 +10,10 @@ exposed sensitivity to motion relative to the stored correction.
 The [motion experiment](transport/README.md) updates the correction
 at both gravity kicks. Its signed boosts separate the effect of this
 update from that of the matter's position on the gravity grid.
+The [translating grid](grid/README.md) applies that same displacement
+to the gravity grid throughout each trajectory. It passes the prescribed
+boost test. The separate work audit finds different dominant errors on
+the adaptive and changing-contact tests.
 
 The optional Rust [volume assignment](../../../../crates/cosmology/src/mesh/volume.rs)
 integrates cloud-in-cell (CIC) weights over the actual periodic
