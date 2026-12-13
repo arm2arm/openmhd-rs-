@@ -1,0 +1,55 @@
+{
+  "motion-build": {
+    "workflow": "a9f59e35-06f8-4301-b639-2993ea6c8e75",
+    "build_sha256": "45609f6364aa94161bc61ef83ec46f9325a5879ae97216899293f3f6e4667119",
+    "source": "e34edc3cd54d9f7986328fc563b628d04ae93f87",
+    "snapshot": "f8f29b7a9f85905aa6b0aa242628bb1929ccebd270f0b412fc3aa9fc213419c6",
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "-p",
+          "moving-mesh",
+          "--locked",
+          "--all-features",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "sha256": "74789d83d1104c531f5a795f4d6264f00e69d4ced36fac2221465c41ee6b1e72",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "moving-mesh",
+          "--lib",
+          "three_d::remap::"
+        ],
+        "sha256": "fbff7453dbf41910663869cb25c98b3a2a3afc15c1989b799f6620be4d20147b",
+        "status": 0
+      }
+    ],
+    "tests": {
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0
+    },
+    "test_environment": {}
+  }
+}

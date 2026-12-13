@@ -2,7 +2,9 @@
 //! certificate or a failed substep drops the complete trial, including
 //! generator winding, samples and the partial flux ledger.
 use super::*;
+mod adaptive;
 mod coupling;
+pub use adaptive::AdaptiveSteps3;
 pub use coupling::{MovingKdk3, MovingKick3};
 use mhd_io::{Decoder, Encoder, seal, unseal};
 

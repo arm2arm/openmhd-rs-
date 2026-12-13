@@ -2,7 +2,7 @@
 mod metric;
 mod moving;
 mod restart;
-pub use moving::{MovingEvent3, MovingKdk3, MovingKick3, MovingSteps3};
+pub use moving::{AdaptiveSteps3, MovingEvent3, MovingKdk3, MovingKick3, MovingSteps3};
 #[cfg(test)]
 mod moving_tests;
 use metric::MovingMetric;
