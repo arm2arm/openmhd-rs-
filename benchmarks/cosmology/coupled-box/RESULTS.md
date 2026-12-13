@@ -433,3 +433,40 @@ the second primitive on the wrong side of the periodic seam. Revision
 kept the original tolerance. All 12 Newton tests and the overlapping
 44 REANA release tests passed. Recheck the archive from the repository
 root with `python3 benchmarks/cosmology/coupled-box/slurm/review_layers.py`.
+
+## Where the thermal energy went
+
+[Newton 1719](../../../tests/reference/c2_coupled_box/787eb7e4e3/kicks-summary.json)
+replayed 1,424 accepted states on 96 cores, including all 96 earlier
+measurements byte for byte. Across the 1,412 intervals, the inferred
+face work agreed with the simulation to 4.46 × 10⁻¹⁸. The measured
+energy source agreed to 1.04 × 10⁻¹⁷. The minimum reconstructed gas
+pressure after transport and before the last kick was positive at
+2.66 × 10⁻⁸. This covers the accepted intervals only.
+
+The [local energy calculation](slurm/KICKS.md) follows the fixed
+plane with the lowest K at a = 0.312116 in each face-work experiment.
+Every entry is in units of that plane's initial K. Adding the first
+two changes to one recovers K/K₀. The last two columns decompose the
+source using the kinetic work D inferred from a centred potential
+difference. T uses the two actual impulses. W is the allocated face
+work. All three are evaluated on the same recorded states.
+
+| Side | ε | K/K₀ | Gas transport | Source W − T | W − D | D − T |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 8 | 1/8 | 0.57287 | +0.06135 | −0.48848 | −0.07119 | −0.41729 |
+| 8 | 1/16 | 0.54333 | +0.05760 | −0.51427 | −0.00107 | −0.51320 |
+| 8 | 1/32 | 0.38945 | +0.05791 | −0.66846 | +0.01796 | −0.68642 |
+| 16 | 1/8 | 0.85649 | −0.01678 | −0.12673 | −0.03806 | −0.08867 |
+| 16 | 1/16 | 0.77720 | +0.00550 | −0.22830 | −0.02638 | −0.20192 |
+| 16 | 1/32 | 0.77807 | +0.00652 | −0.22844 | −0.00782 | −0.22063 |
+
+At ε = 1/16 the D − T contribution is 99.8% of the early source
+loss at 8³ and 88.4% at 16³. An active update using D would change
+the mass fluxes and impulses. At 16³ and ε = 1/32 even W − D
+reaches −1.84 K₀ on the last accepted minimum plane. A correction
+must preserve reciprocal impulses, account for the potential energy
+of transported mass and control local thermal loss together.
+
+Reproduce the decomposition from the [stored fields](../../../tests/reference/c2_coupled_box/787eb7e4e3/kicks.json.gz)
+with `python3 benchmarks/cosmology/coupled-box/slurm/review_kicks.py`.
