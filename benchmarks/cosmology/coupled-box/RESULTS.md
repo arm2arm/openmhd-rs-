@@ -214,6 +214,10 @@ or new runs.
 
 ## First crossing
 
+![The particle layers change order as the central gas density and entropy increase](../../../docs/images/c2_coupled_20261213/sheet.png)
+
+[Replot the sheet](plot_crossing.py) with Python, Matplotlib and NumPy.
+
 [All four REANA runs](../../../tests/reference/c2_coupled_box/7e65652123/crossing.json)
 passed their [registered diagnostics](CROSSING.md) between a = 0.25
 and 0.625. Both 192-step cases reproduced the subsequent samples and
