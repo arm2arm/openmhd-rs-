@@ -212,6 +212,46 @@ are stored once per case in each study. Checkpoint hashes and native comparator 
 are retained. Repeating the full-state comparisons requires native files
 or new runs.
 
+## Fixed 64³ gas and 64³ dark matter
+
+[All three growth controls](../../../tests/reference/c2_coupled_box/7e65652123/scale64.json)
+passed on REANA. Each used 262,144 gas cells and 262,144 particles,
+a periodic 128³ TSC mesh, individual short-range pairs in a reciprocal
+octree, and a common clock from a = 0.25 to 0.3125. Fields stayed zero.
+The gas sites were fixed. Errors below are signed relative to independent
+unsmoothed two-fluid growth. The left panel uses the simpler cold law.
+
+![Growth histories and errors against theory](../../../docs/images/c2_coupled_20261213/scale64.png)
+
+| ε | Steps | Gas error | Dark matter error | Elapsed s | Peak RSS GiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1/32 | 8 | −0.03768% | −0.03886% | 586.3 | 8.93 |
+| 1/32 | 16 | −0.03532% | −0.03650% | 1,318.8 | 8.94 |
+| 1/64 | 8 | −0.01040% | −0.01265% | 1,088.6 | 9.05 |
+
+At ε = 1/32, halving the step changed both amplitudes by less than
+0.00237%. The maximum component mass discrepancy was 5.96 × 10⁻¹²
+relative, with total momentum below 1.30 × 10⁻²¹ in code units. The
+peak energy defect was below 1.32 × 10⁻⁶ of initial gas energy. It
+increased with time refinement. The phase and energy accounting
+checks passed. The busiest force evaluation covered 475,189,248
+short-range pairs. Timings are separate eight-core jobs on shared
+hardware. These runs test early growth only.
+
+At ε = 1/64 the absolute gas error fell from 0.16418% at 32³ to
+0.01040% at 64³. At ε = 1/32 the eight-step gas error instead rose
+from 0.03151% to 0.03768%. Against the pressureless spline prediction
+the last row differs by −0.00276% and −0.00380%, respectively.
+Keep the softening choice explicit. The setting with the smallest
+error here need not work at another mass resolution.
+
+The [capacity correction](SCALE64.md) uses the existing opt-in geometry
+budget. The [three 32³ repeats](../../../tests/reference/c2_coupled_box/7e65652123/repeats32.json)
+matched the original scalar histories and all six sealed state payloads
+after [binary identity verification](CHECKPOINTS.md). The default size
+limit stays at 32³. To reproduce the plot from the [stored histories](../../../tests/reference/c2_coupled_box/7e65652123/scale64.csv.json.gz),
+run `python3 benchmarks/cosmology/coupled-box/plot_scale64.py`.
+
 ## First crossing
 
 ![The particle layers change order as the central gas density and entropy increase](../../../docs/images/c2_coupled_20261213/sheet.png)
