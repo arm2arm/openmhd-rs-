@@ -13,6 +13,45 @@ independent tasks are [nonlinear time refinement](C1_PERIODIC_DARK_MATTER.md#wha
 a non-radiative first-crossing comparison and mixed-clock state migration.
 The [disc method review](galaxy/M6_DISC_METHODS.md) leaves M6 unscheduled.
 
+### Integrating the individual timestep work
+
+On 13 December, [draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100)
+still pointed at `aaf0eafd`, with base `4b28fa13`. At the review snapshot
+`6c5b6390`, the local recovery branch already had 125 commits after the
+same base. The 491 changed files included 57 Rust files. Both branches
+touch all **11** Rust files in the draft. The local branch already
+integrates its clock logic in `cd0f049e` and changes the schedule in
+`0de1662a`.
+
+A read-only check compared both heads with their common ancestor using
+`git merge-file -p` on temporary copies, with an empty ancestor for
+joint additions. Two Rust files were identical, two combined into the
+existing recovery version, and seven produced overlapping edits. The
+prompt log also overlaps. This check predicts file-level overlaps.
+Neither ref was changed.
+
+| Path under `crates/mhd-vector-pot` | Reconciliation |
+| --- | --- |
+| `src/moving3.rs`, `src/moving3/stage.rs` | Retain the recovered Drift operators, staged rates and distributed face interfaces. Check one-bin equivalence. |
+| `src/moving3/local_steps.rs` and its `tests.rs` | Verify both sets of controls. Preserve pending fluxes, the one-eighth scheduling reserve and the unchanged stage CFL check. |
+| `src/moving3/local_steps/restart.rs` | Draft format ends in 0001, current format in 0002. Reject incompatible restarts. The separate C2 synchronized checkpoint is a different protocol. |
+| `examples/m2c-c03-initial.rs`, `examples/m2c_c03/local_steps.rs` | Keep explicit method flags, clock selection and wrong-method rejection. |
+
+Recommended order for review
+
+1. Preserve the [draft benchmark archive](https://github.com/arm2arm/openmhd-rs-/tree/aaf0eafd9b8858b0ded8b13259aaf112583e0744/benchmarks/m4/mhd_local_steps)
+   with its original source pins. Its 50 files are unique to the draft.
+   Keep the historical failures. Reconcile prompt entries by source and time.
+2. Review one integrated clock implementation. Recheck the
+   [Drift short, restart, refinement and fluid-selected cases](../benchmarks/m4/drift-steps/README.md)
+   against that source. Confirm the working profile in the native restart
+   before adding another schedule. Preserve the independent 28-case C03
+   decision and repeat changed numerical paths.
+3. Review distributed face work, gravity and the new cosmology controls
+   separately. Repeat cross-layout restarts on the integrated revision
+   before mixing clocks across ranks. A successful synchronized restart
+   does not test a pending flux register.
+
 ## C03 recovery, 12 December 2026 UTC
 
 Use the [recovery record](../benchmarks/m2/c03/RECOVERY.md) for the new experiments.

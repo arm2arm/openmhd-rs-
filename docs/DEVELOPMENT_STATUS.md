@@ -13,9 +13,11 @@ A production cosmological or galaxy-merger run is premature.
 
 ## What is actually available
 
-At the 11 December review [GitHub main](https://github.com/arm2arm/openmhd-rs-/tree/4b28fa13ce6e40949d78d58c4911cbbcb298ae51)
+At the 13 December review the [GitHub base of draft #100](https://github.com/arm2arm/openmhd-rs-/tree/4b28fa13ce6e40949d78d58c4911cbbcb298ae51)
 was `4b28fa13`. The recovery, parallel and new 3D gas and particle controls below are local. [PR #100](https://github.com/arm2arm/openmhd-rs-/pull/100)
-is a separate draft. The evidence column distinguishes accepted scopes
+is a separate draft. The [integration review](CODEX_HANDOFF.md#integrating-the-individual-timestep-work)
+identifies seven overlapping Rust files requiring manual reconciliation.
+The evidence column distinguishes accepted scopes
 from experiments. Counts refer to their own test sets. Adding them into
 one percentage would treat a static geometry test and a whole coupled
 solver as equal amounts of work.
