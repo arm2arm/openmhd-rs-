@@ -1,0 +1,276 @@
+{
+  "passed": true,
+  "build": {
+    "parent": "ffbd1907-1b52-41b1-8435-39c51466b798",
+    "source": "7e6565212345fbe6c11233923de7786a6f9c75ad",
+    "binary": "1573bd63198a05d6c67ed621c21bd3e44db9c709b40e686de933961463274d81",
+    "script": "9ccb70b9dc0af6236023cf9f4732b79595023f4f04803b5c1768c39e95add331",
+    "protocol": "9c0cf276924973ef1b5ecc2ac02c2f04b45f5f7404d20c2e9f8c2148e5950e5b",
+    "scriptref": "2c18065fa2cad40d7969767ff1a18c86fe8794ef"
+  },
+  "runs": {
+    "eps32-n32": {
+      "workflow": "0c83225a-6fef-4d51-8f65-044a3e14c12c",
+      "config": [
+        "mode",
+        "32",
+        "128",
+        "8",
+        "0",
+        "--softening",
+        "0.03125"
+      ],
+      "seconds": 40.248853193130344,
+      "steps_sha256": "7b4da85bb0f4cb9f75aa46419de47f877fdb5a9c2b2658bd9b045033bc86f3af",
+      "midpoint_sha256": "847ede35ed9e8f2441518ab8b98d8bdb234203ebd163b470a2f91fe092a25443",
+      "final_sha256": "05056c636be7752f3866caa5df56bfb6f43e999d8b375fdc13cf6ee62c55c028",
+      "restart": null,
+      "max_mass_error": 2.3381296898605797e-13,
+      "max_force": 3.628549976799693e-20,
+      "max_momentum": 1.6108618927468105e-21,
+      "max_cfl": 0.12704966550676777,
+      "peak_groups": 0,
+      "peak_pairs": 7692288,
+      "max_potential_identity_error": 1.322049024074512e-16,
+      "face_error": 7.65012648146265e-18,
+      "kick_error": 4.859954178398199e-23,
+      "raw_energy_fraction": 7.492186931567171e-06,
+      "raw_energy_end": -5.15350776740463e-13,
+      "expansion_work": 1.1280515886823795e-06,
+      "energy_sum_error": 8.350937583348338e-22,
+      "gas_work": 2.8418948522052274e-11,
+      "face_work": 2.8374405595993924e-11,
+      "face_mismatch": 4.454292605835033e-14,
+      "gas_force_start": 4.296062470203406e-20,
+      "transported": 1.540572001164644e-05,
+      "amplitude": [
+        0.0012475845719814996,
+        0.0012494988694620286
+      ],
+      "final_cos": [
+        0.0012475845719814996,
+        0.0012494988694620286
+      ],
+      "growth": [
+        1.2495909238714347,
+        1.2494990256498568
+      ],
+      "target": [
+        1.2499848279147443,
+        1.2499999849817107
+      ],
+      "relative_errors": [
+        0.0003151270595553868,
+        0.00040076747029815785
+      ],
+      "phases": [
+        9.098336638088054e-14,
+        -3.87458650995513e-13
+      ],
+      "checks": {
+        "positive": true,
+        "cfl": true,
+        "mass": true,
+        "impulse": true,
+        "momentum": true,
+        "potential": true,
+        "face_mass": true,
+        "work": true,
+        "energy_accounting": true,
+        "growth": true,
+        "phase": true,
+        "steps_sha256": true,
+        "middle_state": true,
+        "end_state": true
+      },
+      "middle_proof": {
+        "compared_bytes": 7602686,
+        "state_sha256": "68416bd49b39c7d028e98d378bf12eee0af2f628a9c37bf7ff64513409ca0f13",
+        "original_file": "c857170f30b1fc71fd947d68fd2dc2456cb169f46baba0af95d02a5889ce582e",
+        "original_state_sha256": "68416bd49b39c7d028e98d378bf12eee0af2f628a9c37bf7ff64513409ca0f13"
+      },
+      "end_proof": {
+        "compared_bytes": 7602686,
+        "state_sha256": "2d159fb2ad3f744486a358bcca32825a144db57a8933f37289cf89009f239620",
+        "original_file": "de9c816f66c202b0a2981598d4bcca761ff442c6f1332ce6aadda1b436418e76",
+        "original_state_sha256": "2d159fb2ad3f744486a358bcca32825a144db57a8933f37289cf89009f239620"
+      }
+    },
+    "eps64-n32": {
+      "workflow": "bdcb71db-0382-423a-a8cb-91dc81d1cb8d",
+      "config": [
+        "mode",
+        "32",
+        "128",
+        "8",
+        "0",
+        "--softening",
+        "0.015625"
+      ],
+      "seconds": 19.933593704015948,
+      "steps_sha256": "c4175206bae38d0383d1bb3fde1ecd268c66aad40db8fb5c6144fabdd003ea9f",
+      "midpoint_sha256": "6ce4b5e641a920b97f221773859f53f706d7fc343c81189c0d5b0807b0732e43",
+      "final_sha256": "b7c30c02dc2c82f58ee74bb0981b4122f9a72c135e3319d92eef690f0ef21850",
+      "restart": null,
+      "max_mass_error": 2.3381296898605797e-13,
+      "max_force": 1.9028659233540704e-20,
+      "max_momentum": 7.269544603834458e-22,
+      "max_cfl": 0.12704966550676777,
+      "peak_groups": 0,
+      "peak_pairs": 7692288,
+      "max_potential_identity_error": 3.014759665867506e-17,
+      "face_error": 7.084788468481018e-18,
+      "kick_error": 5.980861603097896e-23,
+      "raw_energy_fraction": 2.869206716659445e-05,
+      "raw_energy_end": -1.9735865156131438e-12,
+      "expansion_work": 2.2962328811830017e-07,
+      "energy_sum_error": 1.3005799545262468e-22,
+      "gas_work": 2.7002311828057327e-11,
+      "face_work": 2.841594124501137e-11,
+      "face_mismatch": -1.413629416954042e-12,
+      "gas_force_start": 3.114487541795708e-20,
+      "transported": 1.530335735729097e-05,
+      "amplitude": [
+        0.001245928871703587,
+        0.0012502563147378887
+      ],
+      "final_cos": [
+        0.001245928871703587,
+        0.0012502563147378887
+      ],
+      "growth": [
+        1.2479325609144087,
+        1.250256471020398
+      ],
+      "target": [
+        1.2499848279147443,
+        1.2499999849817107
+      ],
+      "relative_errors": [
+        0.0016418335282990526,
+        0.0002051888334151375
+      ],
+      "phases": [
+        2.367278013236645e-13,
+        -3.8749461454930163e-13
+      ],
+      "checks": {
+        "positive": true,
+        "cfl": true,
+        "mass": true,
+        "impulse": true,
+        "momentum": true,
+        "potential": true,
+        "face_mass": true,
+        "work": true,
+        "energy_accounting": true,
+        "growth": true,
+        "phase": true,
+        "steps_sha256": true,
+        "middle_state": true,
+        "end_state": true
+      },
+      "middle_proof": {
+        "compared_bytes": 7602686,
+        "state_sha256": "260c19ae2312880b83242fcf9ff545443f1af86fc600dd1051737f6458b0c0fa",
+        "original_file": "1b9126fbd8bfa554e4afef03ed583381d5795832915cdd873d5a468c8543293c",
+        "original_state_sha256": "260c19ae2312880b83242fcf9ff545443f1af86fc600dd1051737f6458b0c0fa"
+      },
+      "end_proof": {
+        "compared_bytes": 7602686,
+        "state_sha256": "2c436b72ee024d7c544708840cb45ea8cb4e4d2b9a4f91f930184b269d2e99e6",
+        "original_file": "d39c7f89178085a8685e7489109afc940aa126cc778482eb94efceb87835cb8e",
+        "original_state_sha256": "2c436b72ee024d7c544708840cb45ea8cb4e4d2b9a4f91f930184b269d2e99e6"
+      }
+    },
+    "eps32-n32-half": {
+      "workflow": "101f8eea-14d2-46c7-b735-2f62ea53cd6e",
+      "config": [
+        "mode",
+        "32",
+        "128",
+        "16",
+        "0",
+        "--softening",
+        "0.03125"
+      ],
+      "seconds": 69.59247450670227,
+      "steps_sha256": "552b616e79259f862160f3d026622f5de257cd607ab9ecfdc01be3114ec18c51",
+      "midpoint_sha256": "e569c6bc2cb2fdfac6539e53073db49978c551b55a0fdc72f9120029e65ca1e6",
+      "final_sha256": "9903713f691c15e54c7a2cf0394aa0cbf2c8bb9ade722a63833439e977004de7",
+      "restart": null,
+      "max_mass_error": 2.6068036618198676e-13,
+      "max_force": 3.687239950679441e-20,
+      "max_momentum": 1.0831295564436398e-21,
+      "max_cfl": 0.06374631868053059,
+      "peak_groups": 0,
+      "peak_pairs": 7692288,
+      "max_potential_identity_error": 9.355648309013198e-17,
+      "face_error": 1.3106820680399345e-17,
+      "kick_error": 1.085983987754145e-22,
+      "raw_energy_fraction": 8.097557781422955e-06,
+      "raw_energy_end": -5.569912670991246e-13,
+      "expansion_work": 1.1280515947382462e-06,
+      "energy_sum_error": 9.383071579706985e-22,
+      "gas_work": 2.841740170440502e-11,
+      "face_work": 2.8375378795471598e-11,
+      "face_mismatch": 4.20229089334233e-14,
+      "gas_force_start": 4.296062470203406e-20,
+      "transported": 1.5407545354361347e-05,
+      "amplitude": [
+        0.0012476140971822306,
+        0.0012495283726295537
+      ],
+      "final_cos": [
+        0.0012476140971822306,
+        0.0012495283726295537
+      ],
+      "growth": [
+        1.249620496554271,
+        1.24952852882107
+      ],
+      "target": [
+        1.2499848279147443,
+        1.2499999849817107
+      ],
+      "relative_errors": [
+        0.00029146862612816626,
+        0.00037716493304407184
+      ],
+      "phases": [
+        9.089116095307789e-14,
+        -3.874847698404409e-13
+      ],
+      "checks": {
+        "positive": true,
+        "cfl": true,
+        "mass": true,
+        "impulse": true,
+        "momentum": true,
+        "potential": true,
+        "face_mass": true,
+        "work": true,
+        "energy_accounting": true,
+        "growth": true,
+        "phase": true,
+        "steps_sha256": true,
+        "middle_state": true,
+        "end_state": true
+      },
+      "middle_proof": {
+        "compared_bytes": 7602686,
+        "state_sha256": "f3f672ab208ed6e878f24101a562a5704dc5ca1dc4e05ead3b9b13adeed97911",
+        "original_file": "d321fdebc01c28b0c1ea7c449e1e287052b086c6363dd5a2f99e3b1ba46ca1c4",
+        "original_state_sha256": "f3f672ab208ed6e878f24101a562a5704dc5ca1dc4e05ead3b9b13adeed97911"
+      },
+      "end_proof": {
+        "compared_bytes": 7602686,
+        "state_sha256": "5c14fc180da662dff133180fa4556b32334c9404dc20050c5f43637d0f60d825",
+        "original_file": "c048fab05fe38226aa71a3a9fd064abfe91eba67c680d7c97837f14ae41dbaa0",
+        "original_state_sha256": "5c14fc180da662dff133180fa4556b32334c9404dc20050c5f43637d0f60d825"
+      }
+    }
+  },
+  "original_binary": "247bee36ba9e77a04c83da5a413456a1531061669680dab77e5ad09f5101caf2",
+  "comparison": "25ab7166aeb7309cbd44d24258ec6cbe1735a10bc409bbf2a66f13ebf1b66b4c"
+}

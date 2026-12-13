@@ -2,11 +2,25 @@
 import gzip
 import json
 from pathlib import Path
+import struct
 import sys
 
 from review import build, CASES, digest, HERE, outputs, read, reduction, require
-from scale64 import CASES64, REPEATS
+from scale64 import CASES64, REPEATS, sha
 from softening import predicted
+
+
+def sealed_state(path, expected, binary):
+    data = path.read_bytes()
+    require(len(data) > 168 and data[:16] == b'OPENMHD-RESTART\0'
+            and sha(data) == expected and sha(data[:-32]) == data[-32:].hex(),
+            'native envelope identity')
+    require(struct.unpack_from('<6Q', data, 16) == (
+            0x4d3243330000000b, len(data)-64, 0x4d32433300000016,
+            0x4d32433300000001, 0, 32)
+            and struct.unpack_from('<Q', data, 96) == (32,)
+            and data[104:136].hex() == binary, 'format and executable fingerprint')
+    return data[:104] + data[136:-32]
 
 
 def review(root, preflight):
@@ -23,12 +37,21 @@ def review(root, preflight):
     for key in REPEATS:
         row = reduction(root, key, pins, 8)
         prior = gate['runs'][key]
-        for field in ('steps_sha256', 'midpoint_sha256', 'final_sha256'):
-            row['checks'][field] = row[field] == prior[field]
+        row['checks']['steps_sha256'] = row['steps_sha256'] == prior['steps_sha256']
+        require(pins['binary'] != gate['build']['binary'], 'independent releases')
+        for part, field in [('middle', 'midpoint_sha256'), ('end', 'final_sha256')]:
+            path = Path('c2-'+key)/(part+'.chk')
+            current = sealed_state(root/path, row[field], pins['binary'])
+            original = sealed_state(root.parent/'b6d8eb52f5'/path, prior[field], gate['build']['binary'])
+            row['checks'][part+'_state'] = current == original
+            row[part+'_proof'] = dict(compared_bytes=len(current), state_sha256=sha(current),
+                                       original_file=prior[field], original_state_sha256=sha(original))
         repeat[key] = row
     ok = all(all(v['checks'].values()) for v in repeat.values())
     require(len({v['workflow'] for v in repeat.values()}) == len(repeat), 'duplicate control')
-    controls = dict(passed=ok, build=pins, runs=repeat)
+    controls = dict(passed=ok, build=pins, runs=repeat,
+                    original_binary=gate['build']['binary'],
+                    comparison=digest(HERE/'CHECKPOINTS.md'))
     if preflight:
         return controls, {}
     require(ok and controls == read(root/'repeats32.json'), 'preflight changed')
