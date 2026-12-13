@@ -22,9 +22,11 @@ def read_trace(data):
     tag, path, field, frame = lines[-1].split()
     require(tag == "PASS" and frame in ("rest", "boost", "sync"), "incomplete run")
     require(field in ("uniform", "wave"), "field")
-    require(path in ("smooth", "birth", "death", "cross", "shear", "offset", "fluid", "lloyd", "jitter"),
+    require(path in ("smooth", "birth", "death", "cross", "shear", "offset",
+                     "fluid", "lloyd", "jitter", "chain"),
             "path")
     branches, pairs, cells = [], [], []
+    extra = {}
     for line in lines[:-1]:
         tag, *x = line.split()
         if tag == "at":
@@ -59,6 +61,14 @@ def read_trace(data):
             values = numbers(x, 3)
             require(min(values) >= 0 and max(values) <= 1e-4, "refinement")
             pairs.append(dict(zip(("signed", "gas", "field"), values)))
+        elif tag == "EDIT":
+            require(path == "chain" and not extra and len(pairs) == 2, "unexpected edits")
+            pending = int(x[0])
+            split, merge, before, after = numbers(x[1:], 4)
+            require(0 < pending <= 28 and 0 <= min(split, merge) <= max(split, merge) <= 1e-10,
+                    "edit budget or pending count")
+            extra["edits"] = dict(pending=pending, split=split, merge=merge,
+                                  split_energy=before, merge_energy=after)
         elif tag == "CELL":
             require(int(x[0]) == len(cells), "cell order")
             # The first diagnostic revision recorded the primitives and
@@ -70,13 +80,14 @@ def read_trace(data):
         else:
             raise ValueError("unexpected record " + tag)
     require(len(cells) == 27 and len(branches) == 3 and len(pairs) == 2, "missing evidence")
-    if path in ("offset", "fluid", "lloyd", "jitter") and frame != "sync":
+    require((path == "chain") == bool(extra), "edit coverage")
+    if path in ("offset", "fluid", "lloyd", "jitter", "chain") and frame != "sync":
         require(all(b.get("contacts", 0) > 0 for b in branches), "no pending contact")
     if any("contacts" in b for b in branches):
         require(all("contacts" in b for b in branches), "missing contact level")
     div = [max(abs(c[k]) for c in cells) for k in range(8, 11)]
     return dict(case="-".join((path, field, frame)), branches=branches, pairs=pairs,
-                divergence_max=div, sha256=hashlib.sha256(data).hexdigest()), cells
+                divergence_max=div, sha256=hashlib.sha256(data).hexdigest(), **extra), cells
 
 
 def compare(traces):

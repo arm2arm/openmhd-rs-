@@ -3,7 +3,7 @@ use mhd_core::{IdealGas, Primitive};
 use mhd_vector_pot::{
     moving3::{
         event::{CertifiedEventLimits3, EventRefinementReport3, EventStep3},
-        local_steps::{MovingAdvance3, MovingSteps3},
+        local_steps::{AdaptiveSteps3, MovingAdvance3, MovingSteps3},
         *,
     },
     operators3::independent_divergence,
@@ -41,7 +41,7 @@ fn start(path: &str, field: &str, boost: Vec3) -> Result<MovingSteps3> {
         "birth" => 0.,
         "death" => 1.,
         "cross" | "shear" => 0.375,
-        "offset" | "fluid" | "lloyd" | "jitter" => 0.375 + 1. / 2048.,
+        "offset" | "fluid" | "lloyd" | "jitter" | "chain" => 0.375 + 1. / 2048.,
         "smooth" => 0.,
         _ => return Err("unknown path".into()),
     };
@@ -133,7 +133,8 @@ fn start(path: &str, field: &str, boost: Vec3) -> Result<MovingSteps3> {
             })
         },
     )?;
-    MovingSteps3::new(sim, motion, H, H, LIMITS.max_owner_images)?.with_cell_step_caps(caps)
+    let end = if path == "chain" { 2. * H } else { H };
+    MovingSteps3::new(sim, motion, end, H, LIMITS.max_owner_images)?.with_cell_step_caps(caps)
 }
 
 #[derive(Default)]
@@ -250,6 +251,74 @@ impl Audit {
     }
 }
 
+/// At the event boundary insert one child. Resume a second copy from an
+/// actual pending checkpoint and require equal edits and final native bytes.
+fn follow_event(solver: MovingSteps3) -> Result<AdaptiveSteps3> {
+    let mut run = AdaptiveSteps3::new(solver, 8, 17)?;
+    let target = run.synchronized().geometry().cells()[13].generator.id;
+    let split = run.adapt_with(1, |c, _, _| {
+        if c.generator.id == target {
+            CellAction3::Split
+        } else {
+            CellAction3::Keep
+        }
+    })?;
+    let [insert] = split.as_slice() else {
+        return Err("missing child".into());
+    };
+    if run.synchronized().cells().len() != 28 || insert.action != CellAction3::Split {
+        return Err("incorrect insertion".into());
+    }
+    run.advance()?;
+    let pending = run.pending_cells();
+    if pending == 0 || run.is_synchronized() {
+        return Err("no pending gas after insertion".into());
+    }
+    let checkpoint = run.checkpoint_bytes(TAG)?;
+    let (mut restart, tag) = AdaptiveSteps3::from_checkpoint(&checkpoint)?;
+    if tag != TAG || restart.checkpoint_bytes(TAG)? != checkpoint {
+        return Err("pending checkpoint mismatch".into());
+    }
+    while !run.is_finished() {
+        if run.advance()? != restart.advance()? {
+            return Err("pending continuation mismatch".into());
+        }
+    }
+    let retire = |trial: &mut AdaptiveSteps3| {
+        trial.adapt_with(1, |c, _, _| {
+            if c.generator.id == insert.site.id {
+                CellAction3::Merge
+            } else {
+                CellAction3::Keep
+            }
+        })
+    };
+    let merge = retire(&mut run)?;
+    let [remove] = merge.as_slice() else {
+        return Err("missing retirement".into());
+    };
+    if !restart.is_finished()
+        || !run.is_synchronized()
+        || run.synchronized().time() != 2. * H
+        || run.synchronized().cells().len() != 27
+        || remove.action != CellAction3::Merge
+        || remove.site.id != insert.site.id
+        || merge != retire(&mut restart)?
+        || run.checkpoint_bytes(TAG)? != restart.checkpoint_bytes(TAG)?
+    {
+        return Err("adaptive event continuation failed".into());
+    }
+    let worst = |edit: &CellEdit3| edit.budget.map(f64::abs).into_iter().fold(0., f64::max);
+    println!(
+        "EDIT {pending} {:.12e} {:.12e} {:.12e} {:.12e}",
+        worst(insert),
+        worst(remove),
+        insert.magnetic_energy_change,
+        remove.magnetic_energy_change
+    );
+    Ok(run)
+}
+
 fn run(path: &str, field: &str, chart: &str) -> Result<()> {
     let boost = match chart {
         "rest" | "sync" => [0.; 3],
@@ -300,7 +369,7 @@ fn run(path: &str, field: &str, chart: &str) -> Result<()> {
                 || (path != "smooth" && path != "death" && a.births == 0)
                 || (path != "smooth" && path != "birth" && a.deaths == 0)
                 || (!sync
-                    && matches!(path, "offset" | "fluid" | "lloyd" | "jitter")
+                    && matches!(path, "offset" | "fluid" | "lloyd" | "jitter" | "chain")
                     && a.deferred_contacts == 0)
             {
                 return Err(format!(
@@ -359,14 +428,20 @@ fn run(path: &str, field: &str, chart: &str) -> Result<()> {
     }
     let bytes = solver.checkpoint_bytes(TAG)?;
     let (resume, tag) = MovingSteps3::from_checkpoint(&bytes)?;
-    if !solver.is_finished()
-        || !resume.is_finished()
+    if solver.is_finished() != (path != "chain")
+        || resume.is_finished() != solver.is_finished()
         || tag != TAG
         || resume.checkpoint_bytes(TAG)? != bytes
     {
         return Err("synchronized event restart differs".into());
     }
-    let s = solver.synchronized();
+    let continued;
+    let s = if path == "chain" {
+        continued = follow_event(solver)?;
+        continued.synchronized()
+    } else {
+        solver.synchronized()
+    };
     let mesh = OperatorMesh3::from_validated(s.geometry())?;
     let fits = (0..27)
         .map(|i| mesh.fit(i, FitOrder3::Linear))

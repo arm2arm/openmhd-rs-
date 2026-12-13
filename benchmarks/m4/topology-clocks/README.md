@@ -115,3 +115,16 @@ coincidence. Require both a birth and a retirement in each trajectory
 and at least one changing contact with an inactive owner carrying
 deferred gas in each local branch. Run this as a separate test of
 generic positions after the uniform controls.
+
+## Adaptive continuation
+
+The `chain wave` triplet follows the same first window as `offset wave`.
+Split the moving central cell at the common boundary. Take one ordinary
+moving tick and require a nonempty pending register. Restart and advance
+both copies on the 28-cell mesh to 2H with the same individual timesteps.
+Require identical ticks, retire exactly the inserted child, compare the
+two edit reports and require byte-identical adaptive checkpoints at 2H.
+Check both edits against the 1e−10 gas budget and report the change in
+integrated magnetic energy for each. Compare the final 27 cell states
+across the three frames using the same 1e−8 bounds. The shared-clock
+control uses shared steps during the first window only.
