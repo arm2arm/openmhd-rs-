@@ -82,3 +82,42 @@ Commit `d21be0ac` constructs both states independently and checks both
 original velocities. The same 31 core tests passed in each of the debug,
 level-1, level-3 and release runs. No solver expression or tolerance changed
 to address either failure. [Recorded arguments, commands and results](../tests/reference/face_covariance/magnetic_reversal.json)
+
+## Hosted serial profile comparison, 13 December 2026 UTC
+
+The [optimized job](https://github.com/arm2arm/openmhd-rs-/actions/runs/49145949780/job/151181520713)
+checked out the screened [#119 source](https://github.com/arm2arm/openmhd-rs-/commit/3bb09eb5486a2e870440a7256e310b05a3ad53c5)
+on a fresh four-vCPU hosted Linux runner. Rust 1.85.1 compiled the test
+profile in 8m 48s. Cargo reported a further 5m 18s across the 70 targets.
+The second invocation used the existing target directory. The
+[matched default job](https://github.com/arm2arm/openmhd-rs-/actions/runs/49148626459/job/151190093176)
+uses the same checkout, toolchain, commands and cold and warm sequence.
+Compare both inventories before merging a profile change.
+
+| Hosted run | Start through last Python check | First Cargo test step | Repeat test step |
+| --- | ---: | ---: | ---: |
+| [#115, default](https://github.com/arm2arm/openmhd-rs-/actions/runs/49132791577/job/151139594299) | 60m 03s | 55m 58s | — |
+| [#119, default](https://github.com/arm2arm/openmhd-rs-/actions/runs/49142010965/job/151168976040) | 66m 03s | 61m 57s | — |
+| [#116, default](https://github.com/arm2arm/openmhd-rs-/actions/runs/49144834138/job/151178036667) | 42m 53s | 36m 52s | — |
+| [#119 source, level 1](https://github.com/arm2arm/openmhd-rs-/actions/runs/49145949780/job/151181520713) | 17m 37s | 14m 08s | 5m 02s |
+
+Times exclude queueing. The three PRs carry the same Rust sources and
+Cargo inputs. The first optimized pass saved 48m 26s compared with #119.
+The spread between default runs shows why one timing cannot predict a
+future runner's speed. Each of these five Cargo invocations and the
+separate REANA level-1 run matched by target, test name, result and
+ignored-test explanation. All 61 executables and nine doc-test targets
+ran, with 877 passes, zero failures and the same ten separately scheduled
+geometry tests ignored.
+
+The proposed setting is local to the serial Cargo test step. It sets
+optimization level 1 and explicitly enables debug assertions and overflow
+checks. Retain the locked command, routing tests, exact main baseline
+requirement, Python gates, build, Clippy, compiler pin and MPI workflow.
+To revert the profile change, remove the three environment variables
+and their enclosing `env` key. Keep the two historical optimized test
+failures above for comparison.
+
+Six pushes superseded previous checks on #119. Four pushes updated only
+the request log. Batch new owner entries on a separate local branch during
+a pending review. Push the batch with the next change that needs CI.
