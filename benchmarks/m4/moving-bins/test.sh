@@ -14,5 +14,5 @@ export RUST_TEST_THREADS=8 RAYON_NUM_THREADS=1
 cat "$1-revision"
 rustc --version
 cargo --version
-cargo test --manifest-path "$1-source/Cargo.toml" --release -p mhd-vector-pot --lib --locked --offline --jobs 40 moving3::local_steps:: --nocapture
+cargo test --manifest-path "$1-source/Cargo.toml" --release -p mhd-vector-pot --lib --locked --offline --jobs 40 moving3::local_steps:: -- --nocapture
 echo COMPLETE "$SLURM_JOB_ID"

@@ -130,11 +130,18 @@ impl MovingSteps3 {
             let mut reduced = 0;
             loop {
                 let mut sim = self.parent.motion_trial(self.motion, width)?;
-                restaging_solves += sim.staged.riemann_solves;
+                if self.motion != MeshMotion3::Prescribed {
+                    restaging_solves += sim.staged.riemann_solves;
+                }
                 let schedule = Schedule::new(&sim, &self.cell_caps, width);
                 if let Some(schedule) = schedule {
                     if schedule.mixed() {
-                        let metric = MovingMetric::new(&sim, width, self.budget)?;
+                        let metric = MovingMetric::new(
+                            &sim,
+                            width,
+                            self.budget,
+                            matches!(self.motion, MeshMotion3::Planes(_)),
+                        )?;
                         let (h, residual) = Hierarchy::new(&sim, width, schedule)?;
                         startup = residual;
                         break Trial { sim, h, metric };

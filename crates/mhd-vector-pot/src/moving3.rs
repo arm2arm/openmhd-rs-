@@ -619,6 +619,7 @@ struct StageUpdate<'a> {
     origin: AuxiliaryOrigin3,
 }
 
+#[derive(Clone)]
 struct Rates {
     raw: Vec<Vec3>,
     chi: Vec<f64>,
@@ -638,6 +639,7 @@ struct Rates {
 }
 
 /// Rates of the advected entropy ∫ρA dV and the stage's shock flags.
+#[derive(Clone)]
 struct DualRates {
     /// Mass flux times the upwind face value of A, with face area.
     entropy_flux: BTreeMap<FaceKey3, [f64; 1]>,

@@ -1,0 +1,67 @@
+# Mixed time bins on moving 3D cells
+
+Prospective controls, 13 December 2026 UTC. This is a new integration
+test of #14. The C02, C03 and B01 registrations remain separate.
+
+Test the release library filter `moving3::local_steps::` before using its
+example [moving-bins](../../../crates/mhd-vector-pot/examples/moving-bins.rs).
+The periodic unit cube uses f64, mu0 = 1, gamma = 5/3 and no gravity.
+The independent diagnostics are the linear least-squares trace, divergence
+of arithmetic face means and divergence of limited face values of the
+reconstructed B, all divided by their actual cell volume where applicable.
+Report their volume-weighted RMS in code units. No zero-divergence claim.
+
+## Initial tests
+
+Source `a0a4da8027` on Newton passed 11 of 12. The two-bin compressive
+plane test split clocks at z = 1/2, transverse to x. It failed the 1e-11
+transverse velocity check. Keep its original IC, cap, bins and tolerance.
+Plane-constrained motion now integrates pressure and the other conserved
+fluxes on the common fine face clock. The transverse test remains mandatory.
+This costs additional postings. Independent and prescribed motion use the
+faster of each pair of neighbouring clocks. Record actual work in all cases.
+
+## First comparison
+
+Run one case per REANA workflow with two CPU threads, 5 GiB and scalar
+BLAS. Use 8³ cells, t = 1/128. Where specified use eight equal intervals
+or eight macro intervals with the x < 1/2 cells twice as fast. Restart
+the mixed runs at the first event with outstanding flux. Require bitwise
+identical direct and resumed traces. The boosted chart adds (1, -1/2, 1/4)
+to gas, mesh and reference, with the corresponding origin and gauge.
+Subtract the boost velocity and translation before comparing.
+
+* `free` uses uniform gas and B = (1/8, -1/16, 1/4) on prescribed
+  sinusoidal plane velocities of amplitude 0.06, 0.05 and 0.04. Run
+  mixed, resume, boosted mixed, and four requested levels (`deep`).
+  Require a nonzero volume range and all gas and field errors below 1e-11.
+* `gas` starts with rho = P = 1, B = (1/8,0,0) and
+  vx = 0.12 sin(2 pi x). Use projected fluid velocities, one Lloyd iteration
+  and a vector cap of 0.1 times the minimum sound speed. Run equal, mixed,
+  resume, boosted mixed. Require density contrast > 1e-3 and relative
+  volume spread > 1e-3.
+* `wave` uses the travelling oblique C02 initial integrals, compact
+  cell averages, projected initial B and mesh-scaled residual on the same
+  prescribed path as `free`. Run equal, mixed, resume, boosted mixed.
+* `cfl` uses the gas setup with pressure 1 + 0.85 cos(2 pi x).
+  Use automatic cell CFL bins through 1/16 with cap 1/16. Require at
+  least two mixed intervals. Report the actual bin populations.
+
+Require all ticks finite and ordered, positive density and pressure,
+normalized periodic budgets ≤ 1e-10, corrected volume residual ≤ 1e-12,
+solve residual ≤ 1e-9, exact endpoint, no pending flux at synchronization,
+and actual mixed face postings on each forced mixed interval. Compare
+rest and boost using maximum absolute differences ≤ 1e-8 for density,
+pressure and velocities, 1e-9 for B. Require equal/mixed maximum differences
+≤ 0.005 in all these variables. Report work separately from accuracy.
+
+## Time refinement
+
+After the first comparison passes, repeat the prescribed wave without
+boost for 16 and 32 mixed intervals against a 128-interval synchronous
+reference. Keep end time, mesh path and bin ratios fixed. Compare
+volume-weighted mean absolute errors of density, pressure and vector
+norms of velocity and B against the reference by owner. Require both
+successive orders ≥ 1.8 above a 1e-11 absolute floor and all finest
+errors ≤ 0.005. This estimates temporal error only. A complete period,
+spatial convergence and topology changes are additional tests.

@@ -728,6 +728,7 @@ pub(super) fn resolved_gas_faces(mesh: &OperatorMesh3) -> Vec<bool> {
         .collect()
 }
 
+#[derive(Clone)]
 pub(super) struct Closure {
     pub b: Vec<Vec3>,
     pub gas: Vec<Primitive>,

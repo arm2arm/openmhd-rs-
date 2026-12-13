@@ -79,13 +79,19 @@ impl Sample {
 pub(super) struct MovingMetric {
     pub(super) epoch: Arc<Epoch>,
     indexed: bool,
+    pub(super) synchronous_planes: bool,
     integrals: Vec<Measure>,
     samples: Vec<Sample>,
     pub(super) max_gcl: f64,
 }
 
 impl MovingMetric {
-    pub(super) fn new(sim: &PeriodicMhd3, width: f64, budget: usize) -> Result<Self> {
+    pub(super) fn new(
+        sim: &PeriodicMhd3,
+        width: f64,
+        budget: usize,
+        synchronous_planes: bool,
+    ) -> Result<Self> {
         let indexed = sim.check_smooth_interval(width, Some(budget))?;
         let n = sim.geometry().faces().len();
         let samples = (0..n)
@@ -94,6 +100,7 @@ impl MovingMetric {
         Ok(Self {
             epoch: Arc::clone(&sim.epoch),
             indexed,
+            synchronous_planes,
             integrals: vec![Measure::default(); n],
             samples,
             max_gcl: 0.,

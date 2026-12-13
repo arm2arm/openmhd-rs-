@@ -442,7 +442,17 @@ impl Hierarchy {
         let mut sample_faces = Vec::new();
         let mut shadow_shocks = self.shocked.clone();
         for (j, &owners) in self.schedule.faces.iter().enumerate() {
-            let stride = cell_stride(owners[0]).min(cell_stride(owners[1]));
+            // Plane-constrained motion shares each axial displacement across
+            // an entire sheet. Opposing pressure forces on a uniform transverse
+            // line must have the same temporal quadrature even where its cell
+            // bins differ. Use the already computed fine midpoint fluxes in
+            // that chart only. Cells still consume their registers on their
+            // own clocks. Independent trajectories use the faster neighbour.
+            let stride = if moving.as_ref().is_some_and(|p| p.synchronous_planes) {
+                ticks >> self.schedule.finest
+            } else {
+                cell_stride(owners[0]).min(cell_stride(owners[1]))
+            };
             if tick % stride == 0 {
                 let width = self.elapsed(stride)?;
                 self.face_sample[j].post(

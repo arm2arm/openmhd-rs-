@@ -60,10 +60,27 @@ impl PeriodicMhd3 {
             return Err("moving intervals require total energy and an unsplit chart".into());
         }
         let g = self.geometry();
-        let sites = g.cells().iter().map(|c| c.generator).collect::<Vec<_>>();
+
         let config = match motion {
             MeshMotion3::Prescribed => {
-                return self.rebuild_for_velocity(&sites, self.velocity.clone());
+                // No Riemann or geometry work is needed to fork an unchanged
+                // path. Share the immutable geometry and copy the live rates.
+                return Ok(Self {
+                    model: self.model,
+                    methods: self.methods,
+                    epoch: Arc::clone(&self.epoch),
+                    velocity: self.velocity.clone(),
+                    state: self.state.clone(),
+                    closure: self.closure.clone(),
+                    staged: self.staged.clone(),
+                    initial_totals: self.initial_totals,
+                    budget_scales: self.budget_scales,
+                    time: self.time,
+                    origin: self.origin,
+                    gauge_offset: self.gauge_offset,
+                    dual: None,
+                    stationary_sweeps: None,
+                });
             }
             MeshMotion3::Fluid(config) | MeshMotion3::Planes(config) => config,
         };
@@ -128,6 +145,7 @@ impl PeriodicMhd3 {
         } else {
             predict_lloyd_with(g, &gas, duration, config, rebuild)?.velocities
         };
+        let sites = g.cells().iter().map(|c| c.generator).collect::<Vec<_>>();
         self.rebuild_for_velocity(&sites, velocity)
     }
 
