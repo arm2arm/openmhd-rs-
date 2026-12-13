@@ -2,6 +2,10 @@
 //! fluxes, across MPI layouts. Use the same executable for the serial run.
 #[path = "../../../crates/mhd-vector-pot/examples/adaptive_mesh/fixture.rs"]
 mod fixture;
+#[path = "adaptive/gravity.rs"]
+mod gravity;
+#[path = "../../../crates/cosmology/examples/adaptive_gravity/joint.rs"]
+mod joint;
 use mhd_parallel::{RankTeam, layout::Layout, partition::Curve};
 use mhd_vector_pot::moving3::{Result, local_steps::AdaptiveSteps3};
 use mpi::{Threading, traits::*};
@@ -15,6 +19,9 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     let [source, stop, destination] = args else {
         return Err("expected new|PATH pending|end PATH".into());
     };
+    if matches!(stop.as_str(), "split" | "joint") {
+        return gravity::run(layout, source, stop, destination);
+    }
     if !matches!(stop.as_str(), "pending" | "end") {
         return Err("unknown adaptive stop".into());
     }

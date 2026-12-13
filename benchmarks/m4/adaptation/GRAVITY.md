@@ -117,3 +117,34 @@ r=tests/reference/m4_adaptation
 python3 -B "$p/verify_gravity.py" "$r/d32b132d95"
 python3 -B "$p/verify_gravity.py" "$r/7f11da428d"
 ```
+
+## Collective gravity windows
+
+Register a replicated, distributed-face extension of the mixed retained
+run. Use the same serial step and particle callback in both drivers.
+Repeat the seven serial cases after extracting the shared code. Require
+the same physical traces and checkpoint payloads on a given build.
+In the MPI build use the [adaptive driver](../../../apps/openmhd-mpi/examples/adaptive/gravity.rs)
+with the existing [launcher](mpi_case.py). Run the following segments
+as independent REANA jobs after the unit and build checks. Use 5 GiB
+and one CPU per rank, with one CPU for serial and one thread per BLAS
+and Rayon team.
+
+* Run serial to `split` and `joint`, after one and four gravity windows.
+* Stop two ranks after the first window at 65 owners. Restart the
+  complete gas, PM source and collisionless state on four ranks.
+* Compare to four ranks from the initial state. Every parallel
+  checkpoint must match its serial counterpart exactly. Keep the
+  previous positive workload, per-sweep balance, geometric closure,
+  projection, pressure, budget and PM continuity checks. Require
+  four hydro ticks per gravity window and strictly positive work
+  on the initially stationary dark matter for each window.
+* Before each parallel segment, have rank 1 withhold the opening
+  force. Require collective rejection without starting a face sweep
+  or modifying the checkpoint. Separately test a failing closing
+  force with the in-process layout.
+
+The shared gravity calculation stays on each rank. Only the gas face
+evaluations are partitioned. These restarts are at synchronization.
+The [pending-flux comparison](RESULTS.md#adaptive-mpi-restart) uses
+a different checkpoint inside a hydro window without gravity.

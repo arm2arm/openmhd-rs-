@@ -87,6 +87,19 @@ impl AdaptiveSteps3 {
         self.inner.advance_kdk(dt, force)
     }
 
+    /// As in MovingSteps3, with additional agreement on the adaptive
+    /// allocator, selection seed and edit epoch before the opening kick.
+    pub fn advance_kdk_with_distributed_faces(
+        &mut self,
+        dt: f64,
+        layout: &dyn parallel::layout::Exchange,
+        force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
+    ) -> Result<MovingKdk3> {
+        layout.agree_bytes(&mhd_io::digest(&[&self.allocator_bytes()]))?;
+        self.inner
+            .advance_kdk_with_distributed_faces(dt, layout, force)
+    }
+
     pub fn advance_reviewed_event(
         &mut self,
         dt: f64,
