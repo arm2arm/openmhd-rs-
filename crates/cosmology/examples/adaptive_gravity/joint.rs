@@ -7,7 +7,7 @@ use crate::fixture::{self, DT};
 use cosmology::{ComovingParticle as Particle, EntityId, ParticleId, ParticleMesh, Vec3};
 use mhd_core::dot;
 use mhd_io::{Decoder, Encoder};
-use mhd_vector_pot::moving3::local_steps::MovingKdk3;
+use mhd_vector_pot::moving3::local_steps::{MovingKdk3, MovingTransfers3};
 use mhd_vector_pot::moving3::{PeriodicMhd3, Result, local_steps::AdaptiveSteps3};
 use moving_mesh::parallel::layout::Exchange;
 use std::f64::consts::TAU;
@@ -164,7 +164,7 @@ pub fn advance(
     disabled: bool,
     layout: Option<&dyn Exchange>,
 ) -> Result<(MovingKdk3, f64)> {
-    advance_using(gas, dm, sources, layout, |_, all| {
+    advance_using(gas, dm, sources, layout, None, |_, all| {
         if disabled {
             Ok(vec![[0.; 3]; all.len()])
         } else {
@@ -179,6 +179,7 @@ pub fn advance_using(
     dm: &mut Vec<Particle>,
     sources: &mut Option<Sources>,
     layout: Option<&dyn Exchange>,
+    transfers: Option<&mut MovingTransfers3>,
     evaluate: impl Fn(&PeriodicMhd3, &[Particle]) -> Result<Vec<Vec3>>,
 ) -> Result<(MovingKdk3, f64)> {
     if dm.len() != N {
@@ -205,17 +206,26 @@ pub fn advance_using(
             work += w;
             *p = next;
         }
+        if !work.is_finite() {
+            return Err("nonfinite particle work".into());
+        }
         calls += 1;
         match &next {
             Some(s) => s.gather(sim, &field),
             None => Ok(field),
         }
     };
-    let report = match layout {
-        Some(l) => gas.advance_kdk_with_distributed_faces(DT, l, force)?,
-        None => gas.advance_kdk(DT, force)?,
+    let report = match (layout, transfers) {
+        (Some(_), Some(_)) => return Err("diagnostic requires serial face ownership".into()),
+        (Some(l), None) => gas.advance_kdk_with_distributed_faces(DT, l, force)?,
+        (None, None) => gas.advance_kdk(DT, force)?,
+        (None, Some(out)) => {
+            let (report, book) = gas.advance_kdk_with_transfers(DT, force)?;
+            *out = book;
+            report
+        }
     };
-    if calls != 2 || !work.is_finite() {
+    if calls != 2 {
         return Err("invalid gravity stages".into());
     }
     *sources = next;

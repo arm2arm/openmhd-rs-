@@ -79,6 +79,14 @@ solver as equal amounts of work.
 
 ### Latest build and physical checks
 
+The [gravity work build](../tests/reference/m4_face_work/8d3cca55dc/checks.json)
+at `8d3cca55dc` passed 895 workspace tests on nnewl2, ten separate
+release geometry tests and a debug restart. REANA passed 25 MPI
+application tests. Both builds passed 40 focused release tests. Each
+ran eight cases with one process, including one exact midpoint restart.
+Both replays verified 47,244 committed face transfers across the two
+archives, excluding duplicate restarts.
+
 The [translating grid build](../tests/reference/m4_pm_grid/2dee1ae974/checks.json)
 at `2dee1ae974` passed 893 workspace tests in 70 suites on nnewl2,
 including all 889 previously enabled tests. Ten separate release
@@ -164,6 +172,15 @@ no-edit control. In the separate 27-cell changing-contact test with
 volume assignment, particles contributed +4.28e−4 of +4.67e−4.
 These are short tests in a fixed-size periodic cube. General motion
 and energy closure remain open.
+
+The [per-face audit](../benchmarks/m4/adaptation/volume/work/README.md)
+at 8³ recovered the same gas residual with equal and mixed clocks.
+Two allocations of work closed the global sum in diagnostic copies
+but increased the worst local decline in P/ρ^γ. On the changing-contact
+control, the gradient of the deposited particle potential differs from
+the applied force. That difference accounts for 99.89% of the particle
+residual with volume assignment. An isolated change in particle force
+would introduce a net impulse. Neither correction was adopted.
 
 The [changing-contact gravity test](../benchmarks/m4/topology-clocks/GRAVITY.md)
 at `6f7901a721` passed five cases on each of Newton and REANA. The same
@@ -443,9 +460,9 @@ eight left margin. Those measurements apply to a = 0.59460–0.60601.
    to clustered forces. Extend the [short contact and PM test](../benchmarks/m4/topology-clocks/GRAVITY.md) to repeated events and fluid-selected motion.
    Track the discrepancy between gas energy gain and face work. Separate
    force, time, softening, particle and gas sampling errors. Keep the 100-cell movie archived and
-   excluded. Compare [deposited mass changes](../benchmarks/m4/adaptation/volume/grid/CONTINUITY.md)
-   with gas face transfers and the momentum used for gravity work.
-   Check particle self energy on the changing-contact control. Compare
+   excluded. Follow the [gravity work test](../benchmarks/m4/adaptation/volume/work/README.md)
+   with stationary and flow-driven controls for entropy transport through
+   faces. Test paired forces for both species on changing contacts. Compare
    transported corrections and retained sources against a force
    reference refined in time and space before adding expansion.
 5. **Resolve the nonlinear timestep error** in

@@ -2,6 +2,21 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Work on accepted face transfers, 13 December 2026 UTC
+
+The [optional gravity work audit](../benchmarks/m4/adaptation/volume/work/README.md)
+at `8d3cca55dc` reproduced the gas integrals and volume at roundoff
+across mixed and equal clocks. Keep the original energy and momentum
+updates. Both diagnostic gas allocations increased the worst local
+drop in P/ρ^γ. Compare entropy flux on stationary, fluid-driven and
+regularized moving meshes before attributing this to heating or cooling.
+
+For the volume-based changing-contact control, the difference between
+the applied spectral force and the gradient along the particle drift
+accounts for +4.27e−4 of work. Replacing only the particle force would
+change one component of the net impulse by up to 9.77e−5 per interval.
+Compare forces that retain reciprocity. M4 and C2 remain open.
+
 ## Translating gravity grid, 13 December 2026 UTC
 
 The [two-species grid test](../benchmarks/m4/adaptation/volume/grid/README.md)

@@ -102,6 +102,21 @@ impl MovingSteps3 {
         self.advance_kdk_on(dt, force, None, Self::advance)
     }
 
+    /// Capture the actual corrected transfers, keyed by periodic image.
+    /// Only accepted posts count, including those deferred to a slower cell.
+    /// A rejected hydro step or closing force discards the entire record.
+    pub fn advance_kdk_with_transfers(
+        &mut self,
+        dt: f64,
+        force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
+    ) -> Result<(MovingKdk3, MovingTransfers3)> {
+        let mut book = MovingTransfers3::new();
+        let report = self.advance_kdk_on(dt, force, None, |inner| {
+            inner.advance_on(None, Some(&mut book))
+        })?;
+        Ok((report, book))
+    }
+
     /// Apply two synchronized kicks around local gas steps, allowing
     /// certified contact changes inside the hydro interval. Each event
     /// has three recorded levels and a separate review before continuation.

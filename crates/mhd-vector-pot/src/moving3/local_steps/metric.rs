@@ -162,19 +162,22 @@ impl MovingMetric {
         dt: f64,
         registers: &mut [[f64; 6]],
         close: bool,
-    ) {
+    ) -> (Conservative, f64) {
         let integral = if close {
             std::mem::take(&mut self.integrals[j])
         } else {
             self.integrals[j]
         };
+        // A periodic self image has no cell update. Preserve its face
+        // quadrature in the diagnostic just as in the synchronized solver.
+        let delta = self.samples[j].correction(integral, dt);
         if l != r {
-            let delta = self.samples[j].correction(integral, dt);
             for (k, v) in delta.into_iter().enumerate() {
                 registers[l][k] -= v;
                 registers[r][k] += v;
             }
         }
+        (delta, integral.volume)
     }
 }
 impl MovingMetric {

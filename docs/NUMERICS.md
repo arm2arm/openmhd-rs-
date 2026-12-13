@@ -114,6 +114,15 @@ until the next successful edit. Use laboratory momentum for kick work.
 For constant u the frame adds no acceleration. This construction
 requires a supplied velocity and a common gravity time.
 
+The optional [work diagnostic](../benchmarks/m4/adaptation/volume/work/PLAN.md)
+accumulates only committed transfers over each shared gravity interval.
+Positive mass moves from the lower to the higher owner key. Positive
+swept volume enlarges the lower owner. Retain the trajectory image of
+each periodic contact. Evaluate both endpoint assignments on the same
+mean nodal potential to separate work from mass transport and changes
+of shape. Subtract each particle's own contribution before taking the
+path derivative. The diagnostic makes no change to the kicks.
+
 ## Governing equations
 
 Use ideal MHD in units with magnetic permeability `μ0=1`. For density `ρ`, velocity `v`, pressure `p`, magnetic field `B` and adiabatic index `γ`, the conserved fluid state is:

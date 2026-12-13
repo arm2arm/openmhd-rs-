@@ -57,6 +57,14 @@ The spectral divergence here acts on deposited momentum. Keep it
 separate from the magnetic measurements. Test the size of the energy
 residual independently of the accuracy of this reconstruction.
 
+The [face work replay](../benchmarks/m4/adaptation/volume/work/README.md)
+must recover the volume and five gas integrals of every cell after both
+kicks. Match each periodic face to both owner geometries. Require exact
+same-build restart records, verify rollback on a failed closing kick
+and compare the particle line integral with the potential change after
+removing the self term. Report pressure, entropy ratios and unmatched
+impulse separately. Global closure alone cannot qualify an update.
+
 The [historical HLL completion study](M1_HLL_RESULTS.md) passes the complete loop/shock/vortex packet but fails irregular-wave convergence; the matched profile also fails irregular-wave convergence. The compact derivative experiment also fails wave order (1.64016) and two standing-wave boost pairs.
 
 ## General-component operator/coupling packet (issue #6)

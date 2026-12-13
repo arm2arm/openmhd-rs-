@@ -117,7 +117,10 @@ fn main() -> Result<()> {
         let side = n.parse()?;
         return moving_mesh::parallel::with_threads(threads.parse()?, || volume::run(mode, side))?;
     }
-    if matches!(frame.as_str(), "sites" | "balanced" | "transport" | "grid") {
+    if matches!(
+        frame.as_str(),
+        "sites" | "balanced" | "transport" | "grid" | "work"
+    ) {
         let side = n.parse()?;
         return moving_mesh::parallel::with_threads(threads.parse()?, || {
             remap::run(mode, side, frame)

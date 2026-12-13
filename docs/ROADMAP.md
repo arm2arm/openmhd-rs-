@@ -767,6 +767,11 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   The [common translating grid](../benchmarks/m4/adaptation/volume/grid/README.md)
   removes the measured boost response for prescribed uniform motion.
   The work audit leaves a gas residual even with edits disabled.
+  The [face transfer replay](../benchmarks/m4/adaptation/volume/work/README.md)
+  reproduces that residual on equal and mixed clocks. Both candidate
+  energy allocations worsen the minimum local entropy ratio. Changing
+  just the particle gather would leave a net impulse. Measure entropy
+  flux through moving faces and compare reciprocal force updates.
   Measure long-time errors and bound storage at larger cell counts
   before repeating with expansion and short forces.
 

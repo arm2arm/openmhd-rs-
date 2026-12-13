@@ -338,6 +338,91 @@ fn moving_collectives_reproduce_pending_serial_bytes_and_reject_a_bad_exchange()
 }
 
 #[test]
+fn committed_transfers_close_mixed_and_equal_cells_without_changing_the_step() -> Result<()> {
+    for local in [true, false] {
+        let sim = cloud(false, false)?;
+        let make = if local {
+            mixed(sim, MeshMotion3::Prescribed, DT)?
+        } else {
+            MovingSteps3::new(sim, MeshMotion3::Prescribed, DT, DT, LIMIT)?
+        };
+        let mut run = AdaptiveSteps3::new(make, 77, 1326)?;
+        let parent = run.checkpoint_bytes(&[])?;
+        let (mut original, _) = AdaptiveSteps3::from_checkpoint(&parent)?;
+        let force = |s: &PeriodicMhd3| Ok(vec![[0.; 3]; s.cells().len()]);
+        let initial = run.synchronized();
+        let mut u: Vec<_> = initial.cells().iter().map(|c| c.conserved).collect();
+        let mut v: Vec<_> = initial
+            .geometry()
+            .cells()
+            .iter()
+            .map(|c| c.volume)
+            .collect();
+        let (report, book) = run.advance_kdk_with_transfers(DT, force)?;
+        assert_eq!(report, original.advance_kdk(DT, force)?);
+        assert_eq!(run.checkpoint_bytes(&[])?, original.checkpoint_bytes(&[])?);
+        let end = run.synchronized();
+        assert_eq!(book.len(), end.geometry().faces().len());
+        assert_eq!(
+            book.values().map(|t| t.posts).sum::<usize>(),
+            if local { 304 } else { 192 }
+        );
+        assert!(book.values().any(|t| t.swept_volume.abs() > 1e-7));
+        for f in end.geometry().faces() {
+            let t = &book[&f.key];
+            let (i, j) = (f.left as usize, f.right.unwrap() as usize);
+            u[i] = sub(u[i], t.conserved);
+            u[j] = add(u[j], t.conserved);
+            v[i] += t.swept_volume;
+            v[j] -= t.swept_volume;
+        }
+        for (i, c) in end.cells().iter().enumerate() {
+            assert!(sub(u[i], c.conserved).iter().all(|x| x.abs() < 1e-13));
+            assert!((v[i] - end.geometry().cells()[i].volume).abs() < 1e-13);
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn committed_transfers_are_atomic_over_multiple_hydro_windows() -> Result<()> {
+    let mut run = mixed(cloud(false, false)?, MeshMotion3::Prescribed, DT)?;
+    run.set_step_cap(DT / 2.)?;
+    let start = run.checkpoint_bytes(&[])?;
+    let mut evaluations = 0;
+    let bad = run.advance_kdk_with_transfers(DT, |s| {
+        evaluations += 1;
+        if s.time() == DT {
+            return Err("closing force failed".into());
+        }
+        Ok(vec![[0.; 3]; s.cells().len()])
+    });
+    assert!(bad.is_err());
+    assert_eq!(evaluations, 2);
+    assert_eq!(start, run.checkpoint_bytes(&[])?);
+    let (report, book) =
+        run.advance_kdk_with_transfers(DT, |s| Ok(vec![[0.; 3]; s.cells().len()]))?;
+    assert_eq!(
+        report
+            .events
+            .iter()
+            .filter(|e| e.event.synchronized)
+            .count(),
+        2
+    );
+    assert!(book.values().all(|v| v.posts == 2));
+    assert_eq!(
+        book.values().map(|t| t.posts).sum::<usize>(),
+        report
+            .events
+            .iter()
+            .map(|e| e.event.committed_faces)
+            .sum::<usize>()
+    );
+    Ok(())
+}
+
+#[test]
 fn moving_kick_drift_kick_recomputes_acceleration_and_rolls_back_late_failure() -> Result<()> {
     let mut run = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;
     let parent = run.checkpoint_bytes(b"gas")?;
