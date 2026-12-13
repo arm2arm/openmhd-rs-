@@ -1,0 +1,65 @@
+Order	UTC date	Series	Local label	Change
+01	2026-11-28	requests	4bce811d	Track project prompts and owner decisions in UTC
+02	2026-11-28	requests	48a37f16	Record owner approval to publish the redacted project tracker
+03	2026-12-10	sweeps	adac694c	Reuse stationary geometric sweeps in opt-in dual-energy steps
+04	2026-12-10	sweeps	01ff8abe	Pass cached sweep references directly to accepted stages
+05	2026-12-11	vortex	690fc68e	Freeze matched C03 vortex isolation controls for issue 105
+06	2026-12-11	vortex	b2b48d41	Pin original-source vortex selectors and observer patches
+07	2026-12-11	vortex	bab26f2e	Build the pinned vortex executable on Newton
+08	2026-12-11	vortex	c7245dde	Qualify the native stage audits and matched Newton prefixes
+09	2026-12-11	vortex	317c4f95	Use the archived explicit Rayon API for Newton allocations
+10	2026-12-11	vortex	b2cb4bf8	Verify the archived endpoint in an isolated diagnostic replay
+11	2026-12-11	vortex	b8ddb1dd	Record matched vortex endpoints and checksummed evidence on Newton
+12	2026-12-11	vortex	df41a8da	Let the fixed vortex drivers reach the exact requested endpoint
+13	2026-12-11	vortex	d4716c93	Compare both vortex controls with all 13 original C03 criteria
+14	2026-12-11	vortex	71ba57f7	Decode face branches and the archived induction decision ledger
+15	2026-12-11	vortex	6831070e	Use the existing streaming archive digest for the vortex review
+16	2026-12-11	vortex	bf1c0510	Retrieve, authenticate and reduce completed Newton controls
+17	2026-12-11	vortex	fbc37cb9	Match the archived topological checkpoint envelope exactly
+18	2026-12-11	vortex	14e763be	Preserve valid stage measurements if a control stops early
+19	2026-12-11	vortex	1692d3dc	Record Newton prefix parity and hold the conditional induction control
+20	2026-12-11	vortex	525fd272	Recover checksummed partial evidence from a terminal Slurm job
+21	2026-12-11	vortex	5afb9c09	Freeze PR 97 backport and exact vortex parity requirements
+22	2026-12-11	vortex	c66efbc2	Pin PR 97 arithmetic backport and guarded evolved-state replay
+23	2026-12-11	vortex	5be7c6cc	Pin explicit read-only replay on both arithmetic paths
+24	2026-12-11	vortex	35087f2d	Build paired replay binaries on spare Newton cores
+25	2026-12-11	vortex	04f2f484	Require exact fresh, evolved and native face audit parity
+26	2026-12-11	vortex	fe31a790	Prepare the owner-authorized parity-gated replacement without touching live runs
+27	2026-12-11	vortex	7080482e	Limit the authorized Slurm cancellation to two explicit job IDs
+28	2026-12-11	vortex	151b8084	Document the stationary cache, canonical accumulation and parity scope
+29	2026-12-11	vortex	4931e292	Verify cycle-zero fields before either optimized evolution starts
+30	2026-12-11	vortex	8d53a584	Record exact PR 97 parity and the authorized held-job switch
+31	2026-12-11	vortex	373a256c	Match every complete pre-switch stage pair to the optimized live runs
+32	2026-12-11	vortex	febbbe5a	Verify terminal checkpoint seals against the solver receipt
+33	2026-12-11	vortex	bce7329c	Report both authenticated vortex endpoints against the 13 frozen gates
+34	2026-12-11	cloud	6334fbe0	Freeze the 100-cell moving gas collapse benchmark
+35	2026-12-11	cloud	c4ec25ec	Evolve and verify the registered moving molecular cloud
+36	2026-12-11	cloud	0157a144	Render matched cloud snapshots on a shared density scale
+37	2026-12-11	cloud	8d290dec	Collect REANA outputs by exact file and resume the existing preflight
+38	2026-12-11	cloud	519ebc17	Archive the moving cloud REANA pair and its failed density gate
+39	2026-12-11	cloud	5c0891ed	Freeze the unmagnetized HLLD cloud comparator
+40	2026-12-11	cloud	5218506b	Select and count guarded HLLD cloud face fluxes
+41	2026-12-11	cloud	9a728467	Compare cloud snapshots on moving cohorts and fixed cubes
+42	2026-12-11	cloud	3ae70ca3	Archive the matched HLLD cloud results and unchanged density failure
+43	2026-12-11	cloud	7af9790b	Freeze the one-free-fall-time HLLD cloud extension
+44	2026-12-11	cloud	50533b35	Extend the selected HLLD clock through one free-fall time
+45	2026-12-11	cloud	b59dee95	Verify byte-identical half-time histories before gating the extension
+46	2026-12-11	cloud	d7887f03	Require the exactly registered one-free-fall-time endpoint
+47	2026-12-11	cloud	cef1e942	Archive the passing one-free-fall-time cloud pair
+48	2026-12-11	evrard	de00a36c	Freeze the unstructured Evrard-style gas collapse pilot
+49	2026-12-11	evrard	fde9f0e8	Add the periodic Voronoi slice renderer and timing report
+50	2026-12-11	evrard	bd863926	Stage bounded REANA workspace regression checks
+51	2026-12-11	evrard	0b1e3fb8	Enter the declared Rayon team explicitly before the collapse pilot
+52	2026-12-11	evrard	f7335394	Archive the measured unstructured Evrard initial geometry
+53	2026-12-11	evrard	de6796d4	Freeze a resource-only 16-thread Evrard runtime calibration
+54	2026-12-11	evrard	4b9900e7	Cover the guarded Evrard gravity source hook and pin the threaded build
+55	2026-12-11	evrard	64031992	Archive the verified Evrard prefix and blocked long-run gate
+56	2026-12-11	evrard	ed9ba824	Freeze a bounded replay of the Evrard event bottleneck
+57	2026-12-11	evrard	e0ac7ee3	Qualify indexed clipping on the recorded first Evrard event
+58	2026-12-11	evrard	d747a63c	Support full-duration REANA collection and an optimized debug test mode
+59	2026-12-11	evrard	141aa3f0	Record full workspace verification and reject the alternate test profile
+60	2026-12-11	evrard	a34ac772	Freeze the six-hour indexed Evrard execution
+61	2026-12-11	evrard	cf5e6a26	Record the deployed REANA deadline limits
+62	2026-12-11	evrard	b889ecf5	Record the complete indexed Evrard pilot and launch decision
+63	2026-12-13	review	262c3682	Record the owner request to merge PR #107
+64	2026-12-13	review	e0b22c8d	Record the conflict review request for draft #100

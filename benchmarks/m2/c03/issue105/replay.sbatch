@@ -5,7 +5,7 @@ archive=$2
 cd "$campaign"
 sha256sum --strict -c binary.sha256
 sha256sum --strict -c replay-inputs.sha256
-py=/opt/ohpc/pub/apps/python-viz/3.12/bin/python3
+py=${OPENMHD_PYTHON:-python3}
 driver="$campaign/source/target/release/examples/m2c-c03-initial"
 export LC_ALL=C OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export OPENMHD_ISSUE105_VARIANT=baseline OPENMHD_ISSUE105_AUDIT=1 RAYON_NUM_THREADS="$SLURM_CPUS_PER_TASK"

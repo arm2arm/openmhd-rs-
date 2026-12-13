@@ -1391,7 +1391,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 **14:15:06 · Orca**
 
-> from this laptop you can access kubernetes  over: ssh [administration login host redacted] then  ssh [private IP redacted] ([management host redacted])
+> from this laptop you can access kubernetes  [private access instructions redacted]
 
 **14:34:10 · Orca**
 
@@ -1404,7 +1404,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 **14:41:32 · Orca**
 
-> can u add dns properly  to our aip internal so no problems later?
+> can u add dns properly  to our [internal network] so no problems later?
 
 **14:55:35 · Orca**
 
@@ -1416,7 +1416,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 **15:18:20 · Orca**
 
-> check why this workflow doesn't work: [private REANA workflow URL redacted; workflow UUID 3a8e9613-40e2-4b2e-bb5c-30b37afc6849]
+> check why this workflow doesn't work: [private REANA workflow URL redacted; workflow UUID run-ref-048]
 
 **15:29:08 · Orca**
 
@@ -1476,11 +1476,11 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 **22:27:37 · Orca**
 
-> what is status  of this: [private REANA workflow URL redacted; workflow UUID 9cc43706-5e72-4c38-9e39-e411bc66f0bf]
+> what is status  of this: [private REANA workflow URL redacted; workflow UUID run-ref-049]
 
 **22:31:14 · Orca**
 
-> check this: [private REANA workflow URL redacted; workflow UUID ba14fe6f-cdeb-4975-9392-8ba6346a524d]
+> check this: [private REANA workflow URL redacted; workflow UUID run-ref-050]
 
 **23:00:41 · Orca**
 
@@ -1582,7 +1582,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 **12:08:06 · Orca**
 
-> can u try accessing [internal Newton login] over: ssh [AIP SSH gateway], ssh -l root [internal management host] then ssh -l arm2arm [internal Newton login FQDN]
+> can u try accessing [internal Newton login] [private access instructions redacted]
 
 **12:17:44 · Orca (recorded after approval)**
 
@@ -1638,7 +1638,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 **18:46:01 · Orca**
 
-> if /lustre not stable,  use /lnnew26 folder
+> if [shared storage] not stable,  use [scratch directory]
 
 **18:52:17 · Orca**
 
@@ -1993,7 +1993,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > 3. [Internal compute cluster] jobs 464 and 467 are cancelled (I did it; the queue for [account redacted] is empty). The older 64³ global acceleration-clock study is retired.
 >
 > What to do:
-> - Start a fresh branch from current origin/main (for example arm2arm/gravity-time-bins). Bring over only what the time bins need. That means the minimal PM and Gaussian-split gravity prerequisites, then the opt-in dyadic time bins (e0ba3f31, 80a1ac19, f1f8dfb0, 3dc41ea7 and whatever they depend on). If the prerequisites are large, open them as a first PR and stack the bins PR on it. Say which you did.
+> - Start a fresh branch from current origin/main (for example [branch prefix]/gravity-time-bins). Bring over only what the time bins need. That means the minimal PM and Gaussian-split gravity prerequisites, then the opt-in dyadic time bins (e0ba3f31, 80a1ac19, f1f8dfb0, 3dc41ea7 and whatever they depend on). If the prerequisites are large, open them as a first PR and stack the bins PR on it. Say which you did.
 > - Keep the bins opt-in, so the default behaviour on main does not change.
 > - Before you rerun anything, write the comparison tolerances into the PR (description or a checked-in json). Write where each number comes from. Take position RMS ≤ 0.00207873 softening lengths and relative peculiar-velocity RMS ≤ 0.05504%: if they are values you measured in the late 128³ probe, say so plainly. Do not loosen them later.
 > - Rerun on main the Rust checks and pinned comparisons that fit on this Mac. That is the 20 controls, the short 64³ nonlinear comparison and the late 128³ accuracy probe. Report the numbers against the frozen tolerances.
@@ -2309,7 +2309,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 **23:23:39 · Codex (user request, time recorded when filed)**
 
-> can u generate 2xdisk galaxy merger,  mimics andromeda and Milky Way merger, use known profiles for dark matter,  gas and stable stelkar disk , total number of particles  25K in each gakaxy. make metger simulation  using  parallel multiple cores as much as possible. run tgem on newton  nnewl2 cluster.
+> can u generate 2xdisk galaxy merger,  mimics andromeda and Milky Way merger, use known profiles for dark matter,  gas and stable stelkar disk , total number of particles  25K in each gakaxy. make metger simulation  using  parallel multiple cores as much as possible. run tgem on newton  [compute cluster].
 
 **23:31:33 · Codex (owner solver clarification, recorded when filed)**
 
@@ -2462,7 +2462,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > The owner now explicitly says to run all the pending jobs on Newton. Execute the previously proposed #105 matched 64^3 vortex controls from your archive report for this continuation. Work in your existing isolated workspace and use the exact archived original fixed C03 endpoint/initial state from dea3a7c4 as the baseline. Do not edit draft PR #100 or GitHub issues. Pin each solver variant, the frozen original 13 C03 criteria, source/fixture hashes and the diagnostic isolation rule in a commit before measuring. Current plan is two matched fixed-mesh controls at t=1 with the same cap 1/6144, global Heun and dual energy off. First, set the pressure blend weight to one while preserving the original field convention, reconstruction and admissibility fallback. Second, vary only the gas reconstruction to the proposed directional Cartesian van Leer PLM while preserving the other solver pieces. Use the conditional induction variant only if the pre-registered stage ledger supports that choice and freeze the exact variant before launch.
 >
-> Use Newton through the existing access route as arm2arm, partition pilot. The live queue check showed [compute node 1] and [compute node 2] idle with 48 cores each. Use a short stage audit and matched prefix to confirm instrumentation and numerical parity, then promptly submit the two independent controls in parallel where the nodes are available. Calibrate threads and request CPUs/memory matching actual use. Archived global endpoint jobs used 32 threads and about 4.75–4.94 h; the proposed controls were estimated at 5–7 h each at comparable throughput. Use available cores where your reproducibility and scaling checks support it. Avoid duplicating an existing complete baseline. Separate stage diagnostic changes from the experiment flags and do not silently substitute different comparators or fields. A separate worker is preparing a short common-clock #104 run, so coordinate scarce capacity with that lane.
+> Use Newton through the existing access route as [operator], partition pilot. The live queue check showed [compute node 1] and [compute node 2] idle with 48 cores each. Use a short stage audit and matched prefix to confirm instrumentation and numerical parity, then promptly submit the two independent controls in parallel where the nodes are available. Calibrate threads and request CPUs/memory matching actual use. Archived global endpoint jobs used 32 threads and about 4.75–4.94 h; the proposed controls were estimated at 5–7 h each at comparable throughput. Use available cores where your reproducibility and scaling checks support it. Avoid duplicating an existing complete baseline. Separate stage diagnostic changes from the experiment flags and do not silently substitute different comparators or fields. A separate worker is preparing a short common-clock #104 run, so coordinate scarce capacity with that lane.
 >
 > Return Slurm submission IDs, exact source/configuration pins, resources and current status as soon as the jobs are accepted, and verify solver progress rather than interpreting build time as evolution. Own those jobs through checksummed retrieval and comparison against the archived baseline and CT128. Preserve all frozen original outcomes and include the stage measurements that support or rule out each cause. Do not cancel jobs or merge or launch unplanned day-scale campaigns. If a necessary run cannot be submitted or the baseline fails, report the concrete blocker and continue independent work. Use worker_done once both outcomes and the status of the conditional control are verified.
 
@@ -2484,7 +2484,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > The owner explicitly approved the switch: if both exact vortex variants pass the registered PR #97 bit-for-bit scientific parity checks, stop both old Newton jobs and restart them with the optimized solver on Newton. This replaces the earlier instruction to wait for approval after validation. If either variant fails or parity remains unverified, keep both original jobs running and report the evidence.
 >
-> When both pass, preserve the receipts and traces, verify that Slurm jobs 1655 (pressure-blend) and 1656 (reconstruction) are still the intended arm2arm jobs, and prepare both full replacement scripts using the verified binary. Stage both jobs on hold first if practical, so submission is proven before the old runs are stopped. Cancel only 1655 and 1656, then start the matching optimized jobs from t=0 using the original hashed initial states and the frozen C03 setup. Keep the restart fingerprint guard. Record the old and new IDs, exact build, settings, and measured timing. Confirm actual solver progress on both replacement jobs and notify Codi promptly. Continue monitoring until you can report all 13 frozen checks separately for each endpoint.
+> When both pass, preserve the receipts and traces, verify that Slurm jobs 1655 (pressure-blend) and 1656 (reconstruction) are still the intended [operator] jobs, and prepare both full replacement scripts using the verified binary. Stage both jobs on hold first if practical, so submission is proven before the old runs are stopped. Cancel only 1655 and 1656, then start the matching optimized jobs from t=0 using the original hashed initial states and the frozen C03 setup. Keep the restart fingerprint guard. Record the old and new IDs, exact build, settings, and measured timing. Confirm actual solver progress on both replacement jobs and notify Codi promptly. Continue monitoring until you can report all 13 frozen checks separately for each endpoint.
 
 **18:46:48 · Orca (owner chat relayed through the coordinator, UTC time recorded when filed)**
 
@@ -2728,3 +2728,23 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **15:56:24 · Codex (user, approval in this session, approximate UTC)**
 
 > Merge #110 and open separate PRs for the remaining changes
+
+**16:25:27 · Codex (user, in this session, UTC)**
+
+> on "One limitation:" note can u anonymise the prjvate dara then pr and mr
+
+**16:38:29 · Codex (user, in this session, UTC)**
+
+> we see you show  31 files changed,  can u  commit all and pr, mr?
+
+**16:52:52 · Codex (owner approval in this session, UTC)**
+
+> Yes, merge #112, #115 and #119 when green and close the five duplicates
+
+**17:00:55 · Codex (user, in this session, UTC)**
+
+> can i merge: https://github.com/arm2arm/openmhd-rs-/pull/114
+
+**17:39:43 · Codex (user, in this session, UTC)**
+
+> can u merge it: https://github.com/arm2arm/openmhd-rs-/pull/116

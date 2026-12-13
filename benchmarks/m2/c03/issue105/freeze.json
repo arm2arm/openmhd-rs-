@@ -33,7 +33,7 @@
       "cycle": 1405,
       "material_budget": 6.90660744233913e-12,
       "n": 64,
-      "workflow": "389b7fa7-7ddd-4c17-9c2e-b99372c95cf5"
+      "workflow": "run-ref-001"
     },
     "half_cfl_l1": {
       "Bcc1": 0.0005081664920620469,
@@ -65,7 +65,7 @@
         "cycle": 333,
         "material_budget": 2.130808622803883e-13,
         "n": 32,
-        "workflow": "2f54a828-2146-4bd2-b747-4692579020f4"
+        "workflow": "run-ref-002"
       },
       {
         "compressed_table": {
@@ -75,7 +75,7 @@
         "cycle": 702,
         "material_budget": 6.891539850427837e-12,
         "n": 64,
-        "workflow": "3d417967-e013-4dd1-9f47-fa150a48da72"
+        "workflow": "run-ref-003"
       },
       {
         "compressed_table": {

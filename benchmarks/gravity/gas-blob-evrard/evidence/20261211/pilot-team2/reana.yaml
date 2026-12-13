@@ -1,0 +1,37 @@
+{
+  "version": "0.9.0",
+  "inputs": {
+    "files": [
+      "case.json",
+      "evrard.py",
+      "program.part000",
+      "program.part001"
+    ]
+  },
+  "workflow": {
+    "type": "serial",
+    "specification": {
+      "steps": [
+        {
+          "name": "pilot",
+          "environment": "registry.invalid/project/runtime:5005/p4nreana/reana-env@sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+          "compute_backend": "kubernetes",
+          "kubernetes_cpu_request": "2",
+          "kubernetes_cpu_limit": "2",
+          "kubernetes_memory_limit": "4Gi",
+          "commands": [
+            "python3 evrard.py run"
+          ]
+        }
+      ]
+    }
+  },
+  "outputs": {
+    "files": [
+      "outputs/start.json",
+      "outputs/run.json",
+      "outputs/stdout.txt",
+      "outputs/stderr.txt"
+    ]
+  }
+}

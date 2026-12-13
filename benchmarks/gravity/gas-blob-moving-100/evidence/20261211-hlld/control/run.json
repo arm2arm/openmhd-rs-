@@ -1,0 +1,30 @@
+{
+  "case": "control",
+  "source_revision": "5218506bb4f0ded2b7b4a64d77796869d56197cc",
+  "build_sha256": "ef08b7589820adfc73376380116cb05980f7aff9d170ea51fbdc54b2db296efe",
+  "registration_sha256": "d1d367fde6d74de162c310a776ead5bc724f3830a39b2ee054141a8cb4ba5102",
+  "binary_sha256": "47a0e9213086bbc0060e794ff095293aa6ff31b01bea8a9e33b235e4494d16a2",
+  "gzip_sha256": "f26c313ddcbd95797d3ac12c270f6e91b3e125caf0c422c46421332ab8fbceb9",
+  "arguments": [
+    "--unmagnetized-hlld",
+    "control"
+  ],
+  "parts": [
+    "program.part000",
+    "program.part001"
+  ],
+  "comparator_registration_sha256": "be2f4610d3375efe56bac6fbae46d81181472efd33517108bcd3e1c5ed17e67e",
+  "command": [
+    "./program",
+    "--unmagnetized-hlld",
+    "control"
+  ],
+  "returncode": 0,
+  "started_utc": "2026-12-11T20:25:54.090561+00:00",
+  "ended_utc": "2026-12-11T20:25:56.714346+00:00",
+  "platform": "Linux-5.14.0-687.61.1.el9_8.x86_64-x86_64-with-glibc2.35",
+  "stdout_sha256": "acf470fb372e05ad72ca34e9e205bea9008c16a64cb63fb2927c991c5798fee3",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "cpu.max": "max 100000",
+  "memory.max": "2147483648"
+}

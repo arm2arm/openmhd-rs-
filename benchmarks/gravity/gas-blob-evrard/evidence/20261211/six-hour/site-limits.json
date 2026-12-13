@@ -1,0 +1,33 @@
+{
+  "command": "reana-client info --json",
+  "checked_utc": "2026-12-11T22:37:00.049232+00:00",
+  "limits": {
+    "compute_backends": {
+      "title": "List of supported compute backends",
+      "value": [
+        "kubernetes",
+        "compute4punch"
+      ]
+    },
+    "default_kubernetes_jobs_timeout": {
+      "title": "Default timeout for Kubernetes jobs",
+      "value": "604800"
+    },
+    "maximum_kubernetes_jobs_timeout": {
+      "title": "Maximum timeout for Kubernetes jobs",
+      "value": "1209600"
+    },
+    "default_kubernetes_memory_limit": {
+      "title": "Default memory limit for Kubernetes jobs",
+      "value": "4Gi"
+    },
+    "kubernetes_max_memory_limit": {
+      "title": "Maximum allowed memory limit for Kubernetes jobs",
+      "value": null
+    },
+    "default_kubernetes_cpu_limit": null,
+    "default_kubernetes_cpu_request": null,
+    "kubernetes_max_cpu_limit": null,
+    "kubernetes_max_cpu_request": null
+  }
+}

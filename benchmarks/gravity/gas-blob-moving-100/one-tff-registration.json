@@ -1,0 +1,39 @@
+{
+  "id": "gas-blob-moving-100-unmagnetized-hlld-one-tff-v1",
+  "baseline_revision": "3ae70ca356da71943d0be21775e5216669bfdd84",
+  "physical_registration_sha256": "d1d367fde6d74de162c310a776ead5bc724f3830a39b2ee054141a8cb4ba5102",
+  "hlld_registration_sha256": "be2f4610d3375efe56bac6fbae46d81181472efd33517108bcd3e1c5ed17e67e",
+  "half_tff_hlld_verdict_sha256": "8ca321af941b2a15eaeb4da4f5cbb6fcd2a8a00b1c1d9f803871ca88af013b2c",
+  "selector": [
+    "--unmagnetized-hlld",
+    "--one-free-fall-time"
+  ],
+  "end_free_fall_fraction": 1,
+  "output_intervals": 24,
+  "first_half_output_intervals": 12,
+  "matched_cases": [
+    "gravity",
+    "control"
+  ],
+  "case_cpu": 1,
+  "case_memory": "2Gi",
+  "acceptance": {
+    "inherit_all_limits": "registration.json",
+    "pair_endpoint": "1 initial mean-density free-fall time",
+    "identical_first_half_streams": true,
+    "exact_original_half_time_verdict": true,
+    "default_half_time_stream_replays": [
+      "pressure_blend",
+      "hlld"
+    ]
+  },
+  "diagnostics": {
+    "core_first_sampled_density_above_initial": true,
+    "fixed_centered_cube_half_widths_in_cloud_radii": [
+      0.25,
+      0.5,
+      0.75,
+      1
+    ]
+  }
+}

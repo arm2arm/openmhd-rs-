@@ -11,7 +11,10 @@ remain unchanged.
 Node labels and run roots are anonymized in the preflight, parity, execution
 and resource records. Checksums in the original manifests refer to the raw
 files before redaction. The comparison tables, numerical ledgers and patches
-are preserved byte for byte. The one-time queue replacement script is omitted.
+are preserved byte for byte. The [historical queue replacement](pr97/switch.sh.txt)
+is preserved as disabled text. The archived batch examples require the
+expected scheduler account in `OPENMHD_JOB_USER` and use `OPENMHD_PYTHON`
+or the local `python3`.
 To use the optional collector, set `OPENMHD_CLUSTER_HOST` to an SSH config
 alias and supply the campaign directory with `--campaign`.
 

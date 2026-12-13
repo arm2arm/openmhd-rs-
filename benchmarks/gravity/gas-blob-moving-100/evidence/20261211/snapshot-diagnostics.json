@@ -1,0 +1,350 @@
+{
+  "gravity": {
+    "min_dt": 0.007702683029002566,
+    "max_dt": 0.019289731658281125,
+    "core_ids": [
+      32,
+      36,
+      37,
+      38,
+      42,
+      57,
+      61,
+      62,
+      63,
+      67
+    ],
+    "frames": [
+      {
+        "time": 0.0,
+        "step": 0,
+        "core_mass": 0.6833919557572962,
+        "maximum_density": 0.8862964528100167,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999998985435424,
+          0.9999999968672413
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.046280030605816314,
+        "step": 3,
+        "core_mass": 0.6616809475506857,
+        "maximum_density": 0.846471410272457,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999994949452936,
+          0.9999999286259148
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.09256006121163263,
+        "step": 6,
+        "core_mass": 0.6406999444630185,
+        "maximum_density": 0.8120016664334541,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999986522825243,
+          0.9999996857323239
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.13884009181744894,
+        "step": 9,
+        "core_mass": 0.6207784774426771,
+        "maximum_density": 0.782810627311847,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999972856229161,
+          0.9999992298482613
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.18512012242326525,
+        "step": 12,
+        "core_mass": 0.6018380824974958,
+        "maximum_density": 0.7582714122643788,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.99999534425182,
+          0.9999984669931002
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.23140015302908157,
+        "step": 15,
+        "core_mass": 0.583780036335582,
+        "maximum_density": 0.7377329853992526,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999928133722651,
+          0.9999973223431413
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.2776801836348979,
+        "step": 18,
+        "core_mass": 0.5665232894532314,
+        "maximum_density": 0.7206326642461397,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999897267664302,
+          0.9999957284052227
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.3239602142407142,
+        "step": 21,
+        "core_mass": 0.5500058869407554,
+        "maximum_density": 0.7064893008510104,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999861643197752,
+          0.9999936281641041
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.3702402448465305,
+        "step": 24,
+        "core_mass": 0.5341622944614166,
+        "maximum_density": 0.6948507710102093,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.999982208588219,
+          0.9999909814161486
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.41652027545234677,
+        "step": 27,
+        "core_mass": 0.5188686099253936,
+        "maximum_density": 0.6853159620043028,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.999977944891178,
+          0.9999878655318403
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.46280030605816314,
+        "step": 30,
+        "core_mass": 0.5040532320554724,
+        "maximum_density": 0.6775261264856435,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999734509459913,
+          0.999985150316785
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.5090803366639794,
+        "step": 33,
+        "core_mass": 0.4896602001687057,
+        "maximum_density": 0.6711608785332436,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999687903760085,
+          0.9999823041789854
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.5553603672697958,
+        "step": 36,
+        "core_mass": 0.4756387755616426,
+        "maximum_density": 0.6659314556273235,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999640088901858,
+          0.9999793832149985
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      }
+    ]
+  },
+  "control": {
+    "min_dt": 0.0044569924873888445,
+    "max_dt": 0.020972258096445658,
+    "core_ids": [
+      32,
+      36,
+      37,
+      38,
+      42,
+      57,
+      61,
+      62,
+      63,
+      67
+    ],
+    "frames": [
+      {
+        "time": 0.0,
+        "step": 0,
+        "core_mass": 0.6833919557572962,
+        "maximum_density": 0.8862964528100167,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999998985435424,
+          0.9999999968672413
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.046280030605816314,
+        "step": 3,
+        "core_mass": 0.6613047758712164,
+        "maximum_density": 0.8434923211113671,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999994745424626,
+          0.9999999267491511
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.09256006121163263,
+        "step": 6,
+        "core_mass": 0.6399471563905414,
+        "maximum_density": 0.8004330360391999,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999985282148955,
+          0.9999996649021698
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.13884009181744894,
+        "step": 9,
+        "core_mass": 0.6197120970080932,
+        "maximum_density": 0.7582832092966888,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999968675187514,
+          0.9999991507282912
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.18512012242326525,
+        "step": 12,
+        "core_mass": 0.6005732667759961,
+        "maximum_density": 0.7174719906271297,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999942825663924,
+          0.9999982479695606
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.23140015302908157,
+        "step": 15,
+        "core_mass": 0.5824115130635257,
+        "maximum_density": 0.6781610602332124,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999905405695501,
+          0.999996827469543
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.2776801836348979,
+        "step": 18,
+        "core_mass": 0.5651356599640442,
+        "maximum_density": 0.6402134312615885,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999853600236573,
+          0.9999947574265774
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.3239602142407142,
+        "step": 21,
+        "core_mass": 0.5487011078085312,
+        "maximum_density": 0.603687869346872,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999784197409252,
+          0.9999918902526186
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.3702402448465305,
+        "step": 24,
+        "core_mass": 0.5330794942741789,
+        "maximum_density": 0.5686700149951215,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999693542881284,
+          0.9999880658835624
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.41652027545234677,
+        "step": 27,
+        "core_mass": 0.5182340957216061,
+        "maximum_density": 0.5352224606064659,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999577506378875,
+          0.9999831074961442
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.46280030605816314,
+        "step": 30,
+        "core_mass": 0.5040991302375878,
+        "maximum_density": 0.5033889771855422,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.999943178233175,
+          0.9999768256528246
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.5090803366639794,
+        "step": 33,
+        "core_mass": 0.49062471356216086,
+        "maximum_density": 0.4731453197359124,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999251985878507,
+          0.999969012811796
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      },
+      {
+        "time": 0.5553603672697958,
+        "step": 36,
+        "core_mass": 0.47778189969805207,
+        "maximum_density": 0.44444612332441924,
+        "core_boundary_faces": 34,
+        "core_boundary_nominal_hll_weight": [
+          0.9999032632730903,
+          0.9999594350869175
+        ],
+        "core_boundary_nominal_hll_weight_over_09": 34
+      }
+    ]
+  }
+}

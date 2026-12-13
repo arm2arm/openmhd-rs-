@@ -5,7 +5,7 @@ archive=$2
 variant=$3
 expected_binary=$4
 cd "$campaign"
-test "$(id -un)" = arm2arm
+test "$(id -un)" = "${OPENMHD_JOB_USER:?set the expected job account}"
 case "$variant" in weight-one|gas-van-leer) ;; *) exit 2 ;; esac
 threads=$SLURM_CPUS_PER_TASK
 test "$threads" = 32 || test "$threads" = 48
@@ -15,7 +15,7 @@ test "$(cut -d ' ' -f1 binary.sha256)" = "$expected_binary"
 test -s qualified/baseline/archive-parity.json
 test -f "qualified/$variant/PASS"
 driver="$campaign/source/target/release/examples/m2c-c03-initial"
-py=/opt/ohpc/pub/apps/python-viz/3.12/bin/python3
+py=${OPENMHD_PYTHON:-python3}
 initial="$archive/initial.txt"
 printf '%s  %s\n' 68ce07bf06d4854eef9ea0739aa693d7258d73ca3db9f09595b97634f0f47696 "$initial" | sha256sum --strict -c
 result="$campaign/endpoint-$variant-$SLURM_JOB_ID"

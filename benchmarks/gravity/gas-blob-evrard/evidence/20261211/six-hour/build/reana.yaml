@@ -1,0 +1,55 @@
+{
+  "version": "0.9.0",
+  "inputs": {
+    "files": [
+      "snapshot.json",
+      "evrard.py",
+      "remote.py",
+      "source.bundle.part000",
+      "source.tar.gz.part000"
+    ]
+  },
+  "workflow": {
+    "type": "serial",
+    "specification": {
+      "steps": [
+        {
+          "name": "prepare",
+          "environment": "registry.invalid/project/runtime:5005/p4nreana/reana-env@sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+          "compute_backend": "kubernetes",
+          "kubernetes_cpu_request": "2",
+          "kubernetes_cpu_limit": "2",
+          "kubernetes_memory_limit": "4Gi",
+          "commands": [
+            "python3 remote.py prepare"
+          ],
+          "kubernetes_job_timeout": 240
+        },
+        {
+          "name": "six-hour-build",
+          "environment": "registry.invalid/project/runtime:5005/p4nreana/reana-env@sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+          "compute_backend": "kubernetes",
+          "kubernetes_cpu_request": "4",
+          "kubernetes_cpu_limit": "4",
+          "kubernetes_memory_limit": "8Gi",
+          "commands": [
+            "python3 evrard.py six-hour-build"
+          ],
+          "kubernetes_job_timeout": 660
+        }
+      ]
+    }
+  },
+  "outputs": {
+    "files": [
+      "outputs/runtime.json",
+      "outputs/build.json",
+      "outputs/gas-blob-evrard.gz",
+      "outputs/fmt.log",
+      "outputs/compile.log",
+      "outputs/clippy.log",
+      "outputs/initial.txt",
+      "outputs/initial.json"
+    ]
+  }
+}

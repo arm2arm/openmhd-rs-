@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$1"
-test "$(id -un)" = arm2arm
+test "$(id -un)" = "${OPENMHD_JOB_USER:?set the expected job account}"
 sha256sum --strict -c inputs.sha256
 test "$(gzip -dc original-source.tar.gz | git get-tar-commit-id)" = dea3a7c4c3fc00e6823184422c6573a63faa9703
 export PATH="$2/toolchain/rust/bin:$PATH"

@@ -7,7 +7,7 @@
   "experiment_freeze_sha256": "1fc3c85886a4e442374ac058f87b6fbf2f69649a99e93eec9a2fdd5d9251b1e5",
   "binary_sha256": "640a690b10dcb2ff26b2ae93d1a1f1558d6e2d6e794be3d2e9b6cdc620563b66",
   "partition": "pilot",
-  "user": "arm2arm",
+  "user": "operator",
   "endpoints": [
     {
       "job": 1655,

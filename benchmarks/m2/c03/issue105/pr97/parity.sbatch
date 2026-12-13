@@ -5,11 +5,11 @@ native=$2
 archive=$3
 variant=$4
 cd "$campaign"
-test "$(id -un)" = arm2arm
+test "$(id -un)" = "${OPENMHD_JOB_USER:?set the expected job account}"
 test "$SLURM_CPUS_PER_TASK" = 16
 sha256sum --strict -c binaries.sha256
 sha256sum --strict -c parity-inputs.sha256
-py=/opt/ohpc/pub/apps/python-viz/3.12/bin/python3
+py=${OPENMHD_PYTHON:-python3}
 fixture=periodic-orszag-tang-v1
 threads=$SLURM_CPUS_PER_TASK
 export LC_ALL=C OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1

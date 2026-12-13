@@ -1,6 +1,6 @@
 {
   "argv": [
-    "<run-root>/c03-issue105-pr97-20261211/bin/pr97",
+    "/cluster-storage/c03-issue105-pr97-20261211/bin/pr97",
     "--projected-initial-v1",
     "segment",
     "periodic-orszag-tang-v1",

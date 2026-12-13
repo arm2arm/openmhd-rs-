@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$1"
-test "$(id -un)" = arm2arm
+test "$(id -un)" = "${OPENMHD_JOB_USER:?set the expected job account}"
 sha256sum --strict -c team-inputs.sha256
 sha256sum --strict -c binary.sha256
 cp -p binary.sha256 original-team-ceiling-binary.sha256

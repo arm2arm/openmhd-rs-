@@ -313,7 +313,7 @@
   ],
   "replacement_resources": {
     "partition": "pilot",
-    "user": "arm2arm",
+    "user": "operator",
     "cpus": 16,
     "memory_gib": 20,
     "wall_limit": "07:00:00"

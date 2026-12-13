@@ -5,10 +5,10 @@ archive=$2
 mode=$3
 results=${4:-.}
 cd "$campaign"
-test "$(id -un)" = arm2arm
+test "$(id -un)" = "${OPENMHD_JOB_USER:?set the expected job account}"
 sha256sum --strict -c binary.sha256
 sha256sum --strict -c preflight-inputs.sha256
-py=/opt/ohpc/pub/apps/python-viz/3.12/bin/python3
+py=${OPENMHD_PYTHON:-python3}
 export LC_ALL=C OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 unset OPENMHD_ISSUE105_VARIANT OPENMHD_ISSUE105_AUDIT OPENMHD_ISSUE105_DIAGNOSTICS OPENMHD_ISSUE105_REPLAY OPENMHD_ISSUE105_INITIAL_WORDS
 driver="$campaign/source/target/release/examples/m2c-c03-initial"
