@@ -96,6 +96,15 @@ impl AdaptiveSteps3 {
         self.inner.advance_kdk(dt, force)
     }
 
+    /// As in MovingSteps3. Edit only before or after this complete window.
+    pub fn advance_kdk_with_transfers(
+        &mut self,
+        dt: f64,
+        force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
+    ) -> Result<(MovingKdk3, MovingTransfers3)> {
+        self.inner.advance_kdk_with_transfers(dt, force)
+    }
+
     /// Keep the owner set and allocator fixed during the force window.
     /// Changes to face connectivity are certified and reviewed inside it.
     pub fn advance_kdk_resolving_events(

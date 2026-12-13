@@ -9,7 +9,8 @@ mod transport;
 use super::{Particle, ParticleMesh, PeriodicMhd3, Result, Sources, fixture, joint, volume};
 use cosmology::{CicBalance, CicOrigin, RemapReport, VolumeCic};
 use grid::Grid;
-use mhd_vector_pot::moving3::local_steps::AdaptiveSteps3;
+use mhd_vector_pot::moving3::local_steps::{AdaptiveSteps3, MovingTransfers3};
+use moving_mesh::three_d::FaceKey3;
 use std::borrow::Cow;
 use std::io::{BufWriter, Write};
 use volume::{NODE_LIMIT, masses};
@@ -223,9 +224,46 @@ impl Model<'_> {
     }
 }
 
+fn transfers(
+    out: &mut impl Write,
+    window: usize,
+    book: &MovingTransfers3,
+    count: usize,
+) -> Result<()> {
+    if book.is_empty() || book.values().map(|t| t.posts).sum::<usize>() != count {
+        return Err("missing committed transfers".into());
+    }
+    writeln!(out, "TRANSFERS {window} {} {count}", book.len())?;
+    for (key, t) in book {
+        let FaceKey3::Interior { lo, hi, hi_image } = key else {
+            return Err("nonperiodic transfer".into());
+        };
+        let [x, y, z] = hi_image.0;
+        write!(
+            out,
+            "FLOW {} {} {x} {y} {z} {} {}",
+            lo.entity(),
+            hi.entity(),
+            t.posts,
+            t.swept_volume
+        )?;
+        for value in t.conserved {
+            write!(out, " {value}")?;
+        }
+        writeln!(out)?;
+    }
+    Ok(())
+}
+
 pub(super) fn run(case: &str, side: usize, law: &str) -> Result<()> {
-    let translating = law == "grid";
-    let registered = if translating {
+    let audit = law == "work";
+    let translating = law == "grid" || audit;
+    let registered = if audit {
+        matches!(
+            (case, side),
+            ("mixed", 4 | 8 | 16) | ("equal" | "fixed" | "plus" | "minus" | "replus", 8)
+        )
+    } else if translating {
         matches!(
             (case, side),
             ("mixed" | "plus" | "minus", 4 | 8 | 16)
@@ -290,8 +328,14 @@ pub(super) fn run(case: &str, side: usize, law: &str) -> Result<()> {
             model.edit(&mut gas, window)?
         };
         model.snapshot(&mut out, "EDIT", gas.synchronized(), &dm, fit)?;
-        let (r, work) =
-            joint::advance_using(&mut gas, &mut dm, &mut model.sites, None, |s, all| {
+        let mut book = audit.then(MovingTransfers3::new);
+        let (r, work) = joint::advance_using(
+            &mut gas,
+            &mut dm,
+            &mut model.sites,
+            None,
+            book.as_mut(),
+            |s, all| {
                 if mode == "off" {
                     return Ok(vec![[0.; 3]; all.len()]);
                 }
@@ -303,7 +347,8 @@ pub(super) fn run(case: &str, side: usize, law: &str) -> Result<()> {
                 } else {
                     Ok(mesh.forces(all, 1.)?)
                 }
-            })?;
+            },
+        )?;
         let mut mixed = 0;
         let mut gcl = 0.0_f64;
         let mut projection = 0.0_f64;
@@ -311,6 +356,14 @@ pub(super) fn run(case: &str, side: usize, law: &str) -> Result<()> {
             mixed += event.event.committed_mixed_faces;
             gcl = gcl.max(event.max_gcl);
             projection = projection.max(event.event.projection_residual);
+        }
+        if let Some(book) = book {
+            transfers(
+                &mut out,
+                window,
+                &book,
+                r.events.iter().map(|e| e.event.committed_faces).sum(),
+            )?;
         }
         writeln!(
             out,

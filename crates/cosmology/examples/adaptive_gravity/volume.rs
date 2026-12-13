@@ -174,12 +174,13 @@ pub(super) fn run(mode: &str, side: usize) -> Result<()> {
             joint::edit(&mut gas, &mut None, window)?;
         }
         snapshot(&mut out, "EDIT", &mesh, gas.synchronized(), &dm)?;
-        let (report, work) = joint::advance_using(&mut gas, &mut dm, &mut None, None, |s, all| {
-            if mode == "off" {
-                return Ok(vec![[0.; 3]; all.len()]);
-            }
-            accelerations(&mesh, s, all)
-        })?;
+        let (report, work) =
+            joint::advance_using(&mut gas, &mut dm, &mut None, None, None, |s, all| {
+                if mode == "off" {
+                    return Ok(vec![[0.; 3]; all.len()]);
+                }
+                accelerations(&mesh, s, all)
+            })?;
         let mut mixed = 0;
         let mut gcl = 0_f64;
         let mut projection = 0_f64;
