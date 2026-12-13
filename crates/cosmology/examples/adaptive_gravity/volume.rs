@@ -5,7 +5,7 @@ use mhd_vector_pot::operators3::independent_divergence;
 use moving_mesh::three_d::{fit::FitOrder3, operator_mesh::OperatorMesh3};
 use std::io::{BufWriter, Write};
 
-const NODE_LIMIT: usize = 1_000_000;
+pub(super) const NODE_LIMIT: usize = 1_000_000;
 
 fn pack(side: usize, mode: &str, state: &[u8]) -> Vec<u8> {
     let mut w = mhd_io::Encoder::new();
@@ -36,7 +36,7 @@ fn restart_checks_the_grid_and_source_law() {
     assert!(unpack(&saved, 8).is_err());
 }
 
-fn masses(s: &PeriodicMhd3) -> Vec<f64> {
+pub(super) fn masses(s: &PeriodicMhd3) -> Vec<f64> {
     s.cells().iter().map(|u| u.conserved[0]).collect()
 }
 
