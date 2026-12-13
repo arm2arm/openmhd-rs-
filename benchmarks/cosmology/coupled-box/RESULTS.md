@@ -639,3 +639,77 @@ checks and 23 standalone MPI package checks. Both builds passed formatting
 and strict Clippy. The release sets repeat common driver tests across
 executables. The workspace runs used optimization level one with debug
 assertions and overflow checks.
+
+## Spatial comparison at fixed softening
+
+[Newton 1723](../../../tests/reference/c2_coupled_box/27553dae41/spatial-summary.json)
+reached a = 0.625 in all four 32³ cases. The
+[registered comparisons](slurm/SPATIAL.md) passed for pressure,
+compression, particle reversal, central heating, balance, time
+refinement and restart. **The separate local entropy warning remains
+in every run.** Two reconstructions, two clocks and a single smoothing
+length ε = 1/16 isolate the effect of increasing both gas and particle
+sampling relative to the 16³ cases. Gravity is plane symmetric. The
+fixed gas cells evolve in 3D without magnetic fields.
+
+| Reconstruction | Steps | First reversal a | Peak / mean density at end | Early central K/K₀ | Final central K/K₀ | Minimum K/K₀ anywhere in the history |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Drift | 192 | 0.4368125 | 8.68152 | 1.08341 | 1.77650 | 0.85053 |
+| Drift | 384 | 0.4368128 | 8.68152 | 1.08405 | 1.77547 | 0.85095 |
+| Limited linear | 192 | 0.4367869 | 8.64944 | 1.03783 | 1.75406 | 0.87700 |
+| Limited linear | 384 | 0.4367872 | 8.64944 | 1.03816 | 1.75296 | 0.88026 |
+
+All 64 release checks passed on Newton. Four teams with 24 cores
+each advanced to a = 0.46050 and passed the early controls before
+resuming from their own stopped states. Both 192-step cases reproduced
+every subsequent sample and the final bytes when restarted at step 96
+on 12 threads. The largest relative mass error was 3.17 × 10⁻¹³.
+The summed absolute gas work discrepancy stayed below 2.83 × 10⁻¹⁵.
+Peak expansion-corrected energy error fell from 0.02136% or less to
+0.00534% or less of initial gas energy with the finer clock.
+
+Halving the step changed peak gas density by less than 0.000062%.
+Doubling the side count at fixed clock changed it by **83%**.
+The total thermal energy now satisfies the adiabatic lower bound at
+all recorded steps. Locally, Drift lost about 15% of initial K before
+first crossing. Limited linear lost up to 12.3% over the full history.
+Time refinement and central heating alone cannot establish a
+resolved gas shock.
+
+![Drift gas density, entropy, infall velocity and multistream particle velocities at 16³ and 32³](../../../docs/images/c2_coupled_20261213/spatial.png)
+
+[Replot](slurm/plot_spatial.py) from the [stored trajectories](../../../tests/reference/c2_coupled_box/27553dae41/spatial.json.gz).
+The dark matter panel shows the central region. The gas panels show
+the full periodic box. Recheck with
+`python3 benchmarks/cosmology/coupled-box/slurm/review_spatial.py`.
+Exit 1 retains the local entropy warning even with all endpoint checks
+passing.
+
+## Energy at matched spatial resolution
+
+The [reduction](slurm/HEAT.md) reconstructed gas energy from the plane
+means across 12 full or partial histories to 2.09 × 10⁻¹² of initial
+gas energy. At 16³ and 384 steps, the thermal deficit at a = 0.625 was
+2,544 times the peak total energy residual for Drift and 2,907 times
+for limited linear. Assigning the entire signed error to gas heat
+would leave the gas at 78.15% and 75.00% of the adiabatic bound.
+At those densities and fixed particle state, another 2.32% and 2.65%
+of gas kinetic energy above bulk motion would be needed as heat.
+No correction was applied.
+
+The [matched comparisons](../../../tests/reference/c2_coupled_box/27553dae41/heat.json)
+below use the 384-step endpoints. Adjacent pairs of 32³ planes are
+combined to compare the same physical volumes at 16³. The density
+column sums absolute mass differences over all planes and divides by
+total coarse gas mass. Heat ratios use the original 16³ heat as
+denominator.
+
+| Reconstruction | Density difference | Native 32³ heat ratio | Heat ratio after combining cells | Share of combined heat from velocity variance |
+| --- | ---: | ---: | ---: | ---: |
+| Drift | 0.6184% | 2.950 | 3.584 | 17.70% |
+| Limited linear | 0.3874% | 3.004 | 3.671 | 18.18% |
+
+Even at matched resolution the close density profiles conceal a large
+difference in thermal energy. Combining cells transfers unresolved
+kinetic energy into the inferred heat. Compare mass, momentum, energy
+and entropy separately when changing the mesh.

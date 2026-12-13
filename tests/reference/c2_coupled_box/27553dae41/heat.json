@@ -1,0 +1,435 @@
+{
+  "archives": {
+    "infall": {
+      "job": "1721",
+      "sha256": "92c2c7a4fba5ca16dfe3aece6bbe6e59e42f3263489f4a97bb3dc1315e4903ed",
+      "source": "7718215439d62a7ee25849dfefcfcec568106b02"
+    },
+    "linear": {
+      "job": "1722",
+      "sha256": "9d33acebea2fefee491c992b55c07ba1cee6523725a8dfe1dec91a5b296a5cde",
+      "source": "a211a392c739f567c58012a912a3280388ab5a8d"
+    },
+    "spatial": {
+      "job": "1723",
+      "sha256": "dcca9d3760192576d78ff770706163ece162db6c1c2ad897e57645c10132e89a",
+      "source": "27553dae41691cc6c7e764b65883f9a9c3df7f43"
+    }
+  },
+  "matched": {
+    "drift-16-32-192": {
+      "early": {
+        "a": 0.3113721765031461,
+        "closure": 1.2256411466936294e-16,
+        "density_l1": 0.0029317391219680577,
+        "kinetic_change": -0.0019125105922418127,
+        "native_heat_ratio": 0.9739818162402409,
+        "restricted_heat_ratio": 1.074953098892973,
+        "step": 46,
+        "unresolved_fraction": 0.09393087266478485,
+        "velocity_rms": 0.0006211241743229142
+      },
+      "initial": {
+        "a": 0.25,
+        "closure": 1.8743032715721147e-16,
+        "density_l1": 9.605262855844078e-15,
+        "kinetic_change": -8.199106616088434e-15,
+        "native_heat_ratio": 1.0050954349336159,
+        "restricted_heat_ratio": 1.0484979743402663,
+        "step": 0,
+        "unresolved_fraction": 0.04139496734265097,
+        "velocity_rms": 2.318889414839979e-16
+      },
+      "last_common": {
+        "a": 0.625,
+        "closure": 1.168575963150856e-16,
+        "density_l1": 0.006180860396114455,
+        "kinetic_change": -0.1529659845711963,
+        "native_heat_ratio": 2.9353277515553002,
+        "restricted_heat_ratio": 3.566484111944483,
+        "step": 192,
+        "unresolved_fraction": 0.17696878510558425,
+        "velocity_rms": 0.012012363243653498
+      }
+    },
+    "drift-16-32-384": {
+      "early": {
+        "a": 0.31211605178171165,
+        "closure": 1.2195897104948896e-16,
+        "density_l1": 0.002994806402016068,
+        "kinetic_change": -0.0019468797993902809,
+        "native_heat_ratio": 0.9735259845702708,
+        "restricted_heat_ratio": 1.075419579705747,
+        "step": 93,
+        "unresolved_fraction": 0.09474775897548436,
+        "velocity_rms": 0.0006368775037931061
+      },
+      "initial": {
+        "a": 0.25,
+        "closure": 1.8743032715721147e-16,
+        "density_l1": 9.605262855844078e-15,
+        "kinetic_change": -8.199106616088434e-15,
+        "native_heat_ratio": 1.0050954349336159,
+        "restricted_heat_ratio": 1.0484979743402663,
+        "step": 0,
+        "unresolved_fraction": 0.04139496734265097,
+        "velocity_rms": 2.318889414839979e-16
+      },
+      "last_common": {
+        "a": 0.625,
+        "closure": 1.816598176046172e-16,
+        "density_l1": 0.006184011049725416,
+        "kinetic_change": -0.15322603731499598,
+        "native_heat_ratio": 2.9498279530059217,
+        "restricted_heat_ratio": 3.584308249796603,
+        "step": 384,
+        "unresolved_fraction": 0.1770161081504877,
+        "velocity_rms": 0.012032278904517284
+      }
+    },
+    "drift-8-16-192": {
+      "early": {
+        "a": 0.3113721765031461,
+        "closure": 1.2486126994391592e-16,
+        "density_l1": 0.004670581773855299,
+        "kinetic_change": -0.009396185371219834,
+        "native_heat_ratio": 1.1978761201185844,
+        "restricted_heat_ratio": 1.4181494396910275,
+        "step": 46,
+        "unresolved_fraction": 0.15532447667887136,
+        "velocity_rms": 0.0004417671167601064
+      },
+      "initial": {
+        "a": 0.25,
+        "closure": 1.9067175705209573e-16,
+        "density_l1": 2.9406182974747252e-15,
+        "kinetic_change": -7.638166510706553e-16,
+        "native_heat_ratio": 1.0203427114771086,
+        "restricted_heat_ratio": 1.1309688909763367,
+        "step": 0,
+        "unresolved_fraction": 0.09781540445708183,
+        "velocity_rms": 8.06246369191304e-17
+      },
+      "last_common": {
+        "a": 0.5018110537516869,
+        "closure": 1.8165981760461625e-16,
+        "density_l1": 0.018128568427538076,
+        "kinetic_change": -0.0057989379876931995,
+        "native_heat_ratio": 4.617522254407715,
+        "restricted_heat_ratio": 6.246803336224576,
+        "step": 146,
+        "unresolved_fraction": 0.2608183728738228,
+        "velocity_rms": 0.002400554533196317
+      }
+    },
+    "drift-8-16-384": {
+      "early": {
+        "a": 0.31211605178171165,
+        "closure": 1.242496864666825e-16,
+        "density_l1": 0.004731531871400044,
+        "kinetic_change": -0.009513359857091853,
+        "native_heat_ratio": 1.2015371666068781,
+        "restricted_heat_ratio": 1.4233120698988921,
+        "step": 93,
+        "unresolved_fraction": 0.15581607715008602,
+        "velocity_rms": 0.00044785597472532865
+      },
+      "initial": {
+        "a": 0.25,
+        "closure": 1.9067175705209573e-16,
+        "density_l1": 2.9406182974747252e-15,
+        "kinetic_change": -7.638166510706553e-16,
+        "native_heat_ratio": 1.0203427114771086,
+        "restricted_heat_ratio": 1.1309688909763367,
+        "step": 0,
+        "unresolved_fraction": 0.09781540445708183,
+        "velocity_rms": 8.06246369191304e-17
+      },
+      "last_common": {
+        "a": 0.5042115940608272,
+        "closure": 1.850610038075659e-16,
+        "density_l1": 0.01827606570044283,
+        "kinetic_change": -0.00490824089213238,
+        "native_heat_ratio": 4.723935831106094,
+        "restricted_heat_ratio": 6.406127843872651,
+        "step": 294,
+        "unresolved_fraction": 0.26259107744400395,
+        "velocity_rms": 0.002448321455120922
+      }
+    },
+    "linear-16-32-192": {
+      "early": {
+        "a": 0.3113721765031461,
+        "closure": 1.219639888702867e-19,
+        "density_l1": 0.0045473202092829335,
+        "kinetic_change": 0.0016380772542737064,
+        "native_heat_ratio": 0.9709253286320451,
+        "restricted_heat_ratio": 1.0656037396854219,
+        "step": 46,
+        "unresolved_fraction": 0.08884954840842338,
+        "velocity_rms": 0.0005700885811693861
+      },
+      "initial": {
+        "a": 0.25,
+        "closure": 1.8743032715721147e-16,
+        "density_l1": 9.605262855844078e-15,
+        "kinetic_change": -8.199106616088434e-15,
+        "native_heat_ratio": 1.0050954349336159,
+        "restricted_heat_ratio": 1.0484979743402663,
+        "step": 0,
+        "unresolved_fraction": 0.04139496734265097,
+        "velocity_rms": 2.318889414839979e-16
+      },
+      "last_common": {
+        "a": 0.625,
+        "closure": 1.9625114572764442e-18,
+        "density_l1": 0.003868771162822363,
+        "kinetic_change": -0.14984390646969586,
+        "native_heat_ratio": 2.988082476100793,
+        "restricted_heat_ratio": 3.651627309329822,
+        "step": 192,
+        "unresolved_fraction": 0.18171209080775777,
+        "velocity_rms": 0.012142257059154345
+      }
+    },
+    "linear-16-32-384": {
+      "early": {
+        "a": 0.31211605178171165,
+        "closure": 4.435054140737682e-19,
+        "density_l1": 0.004553410268200509,
+        "kinetic_change": 0.0016189373994563282,
+        "native_heat_ratio": 0.9706756146221975,
+        "restricted_heat_ratio": 1.0662031471066165,
+        "step": 93,
+        "unresolved_fraction": 0.08959599560707959,
+        "velocity_rms": 0.0005789011509388772
+      },
+      "initial": {
+        "a": 0.25,
+        "closure": 1.8743032715721147e-16,
+        "density_l1": 9.605262855844078e-15,
+        "kinetic_change": -8.199106616088434e-15,
+        "native_heat_ratio": 1.0050954349336159,
+        "restricted_heat_ratio": 1.0484979743402663,
+        "step": 0,
+        "unresolved_fraction": 0.04139496734265097,
+        "velocity_rms": 2.318889414839979e-16
+      },
+      "last_common": {
+        "a": 0.625,
+        "closure": 1.1702949266753285e-16,
+        "density_l1": 0.003873629130930711,
+        "kinetic_change": -0.15010786290653702,
+        "native_heat_ratio": 3.0037108707350875,
+        "restricted_heat_ratio": 3.670995275838848,
+        "step": 384,
+        "unresolved_fraction": 0.18177206859828496,
+        "velocity_rms": 0.0121626609618802
+      }
+    },
+    "linear-8-16-192": {
+      "early": {
+        "a": 0.3113721765031461,
+        "closure": 8.870108281475393e-20,
+        "density_l1": 0.005440765329181021,
+        "kinetic_change": -0.00961865516051271,
+        "native_heat_ratio": 1.2293029624825815,
+        "restricted_heat_ratio": 1.4410550428678432,
+        "step": 46,
+        "unresolved_fraction": 0.14694239573517873,
+        "velocity_rms": 0.0004203379690731284
+      },
+      "initial": {
+        "a": 0.25,
+        "closure": 1.9067175705209573e-16,
+        "density_l1": 2.9406182974747252e-15,
+        "kinetic_change": -7.638166510706553e-16,
+        "native_heat_ratio": 1.0203427114771086,
+        "restricted_heat_ratio": 1.1309688909763367,
+        "step": 0,
+        "unresolved_fraction": 0.09781540445708183,
+        "velocity_rms": 8.06246369191304e-17
+      },
+      "last_common": {
+        "a": 0.43074167131582763,
+        "closure": 1.271592874621839e-16,
+        "density_l1": 0.013206390227268317,
+        "kinetic_change": -0.058384632824433895,
+        "native_heat_ratio": 5.1708593809693975,
+        "restricted_heat_ratio": 6.644896692185987,
+        "step": 114,
+        "unresolved_fraction": 0.2218299816383856,
+        "velocity_rms": 0.0024314348453523178
+      }
+    },
+    "linear-8-16-384": {
+      "early": {
+        "a": 0.31211605178171165,
+        "closure": 1.240832505098142e-16,
+        "density_l1": 0.0055023343726700955,
+        "kinetic_change": -0.009871498010639634,
+        "native_heat_ratio": 1.2335336302214301,
+        "restricted_heat_ratio": 1.4469588731267273,
+        "step": 93,
+        "unresolved_fraction": 0.1474991769766802,
+        "velocity_rms": 0.00042698459274447437
+      },
+      "initial": {
+        "a": 0.25,
+        "closure": 1.9067175705209573e-16,
+        "density_l1": 2.9406182974747252e-15,
+        "kinetic_change": -7.638166510706553e-16,
+        "native_heat_ratio": 1.0203427114771086,
+        "restricted_heat_ratio": 1.1309688909763367,
+        "step": 0,
+        "unresolved_fraction": 0.09781540445708183,
+        "velocity_rms": 8.06246369191304e-17
+      },
+      "last_common": {
+        "a": 0.43177072305814546,
+        "closure": 1.1087635351844237e-18,
+        "density_l1": 0.013254559593815598,
+        "kinetic_change": -0.05918511219066024,
+        "native_heat_ratio": 5.423305022791694,
+        "restricted_heat_ratio": 6.974441174911889,
+        "step": 229,
+        "unresolved_fraction": 0.2224029299580109,
+        "velocity_rms": 0.0024689835857498116
+      }
+    }
+  },
+  "runs": {
+    "drift-16-192": {
+      "closure": 2.600762766190487e-13,
+      "corrected_ratio": 0.7860415663015048,
+      "deficit_over_initial": 0.12886199283077915,
+      "deficit_over_peak_error": 623.3312873120531,
+      "last_a": 0.625,
+      "last_step": 192,
+      "peak_error_over_initial": 0.00020673114835364917,
+      "required_kinetic_fraction": 0.02269733251910987,
+      "thermal_ratio": 0.7856977647956819
+    },
+    "drift-16-384": {
+      "closure": 2.5550015444979857e-13,
+      "corrected_ratio": 0.7814508225154914,
+      "deficit_over_initial": 0.13146737723225888,
+      "deficit_over_peak_error": 2543.708409716704,
+      "last_a": 0.625,
+      "last_step": 384,
+      "peak_error_over_initial": 5.168335204226516e-05,
+      "required_kinetic_fraction": 0.023173691085666314,
+      "thermal_ratio": 0.7813648711823974
+    },
+    "drift-32-192": {
+      "closure": 1.2827731590641012e-12,
+      "corrected_ratio": 1.7123828239654086,
+      "deficit_over_initial": 0.0,
+      "deficit_over_peak_error": 0.0,
+      "last_a": 0.625,
+      "last_step": 192,
+      "peak_error_over_initial": 0.00021353810022197863,
+      "required_kinetic_fraction": 0.0,
+      "thermal_ratio": 1.7121146328056516
+    },
+    "drift-32-384": {
+      "closure": 2.089473287148831e-12,
+      "corrected_ratio": 1.7111513789402715,
+      "deficit_over_initial": 0.0,
+      "deficit_over_peak_error": 0.0,
+      "last_a": 0.625,
+      "last_step": 384,
+      "peak_error_over_initial": 5.338499466922263e-05,
+      "required_kinetic_fraction": 0.0,
+      "thermal_ratio": 1.711084330527978
+    },
+    "drift-8-192": {
+      "closure": 2.1979948752161595e-14,
+      "corrected_ratio": 0.2949282218065771,
+      "deficit_over_initial": 0.3168392370428352,
+      "deficit_over_peak_error": 5250.11211597695,
+      "last_a": 0.5018110537516869,
+      "last_step": 146,
+      "peak_error_over_initial": 6.034904208590928e-05,
+      "required_kinetic_fraction": 0.09123171503247492,
+      "thermal_ratio": 0.2947938997035975
+    },
+    "drift-8-384": {
+      "closure": 2.8773751093738814e-14,
+      "corrected_ratio": 0.28745715358506985,
+      "deficit_over_initial": 0.32071963617568366,
+      "deficit_over_peak_error": 19872.325431173584,
+      "last_a": 0.5042115940608272,
+      "last_step": 294,
+      "peak_error_over_initial": 1.6139008858649876e-05,
+      "required_kinetic_fraction": 0.09142195412118531,
+      "thermal_ratio": 0.2874212957431316
+    },
+    "linear-16-192": {
+      "closure": 2.486359711959234e-13,
+      "corrected_ratio": 0.7546570575994214,
+      "deficit_over_initial": 0.14765967865090598,
+      "deficit_over_peak_error": 713.9202274715244,
+      "last_a": 0.625,
+      "last_step": 192,
+      "peak_error_over_initial": 0.0002068293808873703,
+      "required_kinetic_fraction": 0.025990160290928873,
+      "thermal_ratio": 0.7543129195977958
+    },
+    "linear-16-384": {
+      "closure": 2.6617777284471554e-13,
+      "corrected_ratio": 0.7499935554023811,
+      "deficit_over_initial": 0.15030749389163928,
+      "deficit_over_peak_error": 2906.857408053651,
+      "last_a": 0.625,
+      "last_step": 384,
+      "peak_error_over_initial": 5.170790059230353e-05,
+      "required_kinetic_fraction": 0.026471813369889307,
+      "thermal_ratio": 0.7499075200573897
+    },
+    "linear-32-192": {
+      "closure": 1.6921209935754974e-12,
+      "corrected_ratio": 1.6800852357200255,
+      "deficit_over_initial": 0.0,
+      "deficit_over_peak_error": 0.0,
+      "last_a": 0.625,
+      "last_step": 192,
+      "peak_error_over_initial": 0.00021356073624721771,
+      "required_kinetic_fraction": 0.0,
+      "thermal_ratio": 1.6798158305918913
+    },
+    "linear-32-384": {
+      "closure": 1.348748634223447e-12,
+      "corrected_ratio": 1.6788080442309754,
+      "deficit_over_initial": 0.0,
+      "deficit_over_peak_error": 0.0,
+      "last_a": 0.625,
+      "last_step": 384,
+      "peak_error_over_initial": 5.339064224691842e-05,
+      "required_kinetic_fraction": 0.0,
+      "thermal_ratio": 1.6787406923959762
+    },
+    "linear-8-192": {
+      "closure": 1.4786510978726892e-14,
+      "corrected_ratio": 0.2561399234978605,
+      "deficit_over_initial": 0.3164486044852646,
+      "deficit_over_peak_error": 11476.087982083272,
+      "last_a": 0.43074167131582763,
+      "last_step": 114,
+      "peak_error_over_initial": 2.7574605996338763e-05,
+      "required_kinetic_fraction": 0.1231922840521606,
+      "thermal_ratio": 0.25617810459686624
+    },
+    "linear-8-384": {
+      "closure": 1.918250072915921e-14,
+      "corrected_ratio": 0.24435052508701524,
+      "deficit_over_initial": 0.3217354355448305,
+      "deficit_over_peak_error": 46671.68515421592,
+      "last_a": 0.43177072305814546,
+      "last_step": 229,
+      "peak_error_over_initial": 6.8935894318306545e-06,
+      "required_kinetic_fraction": 0.12442229216467171,
+      "thermal_ratio": 0.2443597550942803
+    }
+  }
+}
