@@ -305,6 +305,13 @@ to recheck the archived trajectories and comparisons. See the
 [batch guide](SEGMENTS.md) for the new options. Rank changes use
 the same executable, shared files and replicated state.
 
+The [test receipts](../../../tests/reference/c2_coupled_box/1a34017243/checks.json)
+for `1a34017243` cover formatting, strict Clippy, 851 passing
+workspace tests with overflow checks and debug assertions and ten
+geometry tests run separately in release mode. All ten passed.
+The 46 release tests, 21 MPI-package tests, the MPI example's
+11-test preflight and the debug restart also passed. Counts overlap.
+
 ## First crossing
 
 ![The particle layers change order as the central gas density and entropy increase](../../../docs/images/c2_coupled_20261213/sheet.png)
@@ -523,3 +530,32 @@ of transported mass and control local thermal loss together.
 
 Reproduce the decomposition from the [stored fields](../../../tests/reference/c2_coupled_box/787eb7e4e3/kicks.json.gz)
 with `python3 benchmarks/cosmology/coupled-box/slurm/review_kicks.py`.
+
+## Force and work from a common layer potential
+
+[Newton 1720](../../../tests/reference/c2_coupled_box/787eb7e4e3/volumes-summary.json)
+passed 48 release tests and [reconstructed](slurm/VOLUMES.md)
+the 1,424 states with the same input hash as job 1719. The Rust
+[potential integrals](../../../crates/cosmology/examples/sheet_force/volumes.rs)
+include the finite width of the gas and its binding energy. Gas
+acceleration agreed with the drop across each cell divided by
+the cell width to 4.52 × 10⁻¹⁵. The total impulse residual per
+unit kick was below 2.00 × 10⁻¹⁸. Both ways to distribute energy
+reproduced the total work to 1.82 × 10⁻¹⁸.
+
+At ε = 1/16 the largest absolute cumulative source change across
+all planes at a = 0.312116, in units of initial K, was as follows.
+
+| Side | Original experiment | Layer force, equal shares | Layer force, shared face potential |
+| ---: | ---: | ---: | ---: |
+| 8 | 0.51427 | 0.41832 | 0.36458 |
+| 16 | 0.22830 | 0.20779 | 0.04273 |
+
+With the recorded fluxes and velocities held fixed, the equal division
+predicted nonpositive K at 16³ and ε = 1/32. The division at the face
+kept the inferred K positive in every accepted interval across the six
+histories. The smallest inferred value was 0.173 K₀. Only the latter
+qualified for a short live test. This changes the force model to a
+uniform transverse layer. Any result must remain separate from 3D
+TreePM. To check the [raw output](../../../tests/reference/c2_coupled_box/787eb7e4e3/volumes.json.gz)
+run `python3 benchmarks/cosmology/coupled-box/slurm/review_volumes.py`.
