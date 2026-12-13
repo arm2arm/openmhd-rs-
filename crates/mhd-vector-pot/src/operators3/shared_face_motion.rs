@@ -69,7 +69,7 @@ impl MovingSharedFaceCurl3 {
         Self::assemble_with(s, motion, None, SharedFaceCurl3::from_validated_metric)
     }
 
-    /// Full metric-supported derivative at the specified Cartesian side.
+    /// Full metric-supported derivative at the specified one-sided limit.
     /// The new line contacts enter via their unnormalized oriented moments.
     pub fn assemble_cartesian_departure(
         support: &SupportedGeometry3,
