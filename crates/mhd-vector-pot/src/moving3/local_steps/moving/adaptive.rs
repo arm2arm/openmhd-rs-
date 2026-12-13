@@ -96,6 +96,20 @@ impl AdaptiveSteps3 {
         self.inner.advance_kdk(dt, force)
     }
 
+    /// Keep the owner set and allocator fixed during the force window.
+    /// Changes to face connectivity are certified and reviewed inside it.
+    pub fn advance_kdk_resolving_events(
+        &mut self,
+        dt: f64,
+        limits: CertifiedEventLimits3,
+        force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
+        record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
+        review: impl FnMut(&EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
+    ) -> Result<MovingKdk3<MovingAdvance3>> {
+        self.inner
+            .advance_kdk_resolving_events(dt, limits, force, record, review)
+    }
+
     /// As in MovingSteps3, with additional agreement on the adaptive
     /// allocator, selection seed and edit epoch before the opening kick.
     pub fn advance_kdk_with_distributed_faces(
