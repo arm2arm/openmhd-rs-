@@ -1,0 +1,242 @@
+{
+  "source": "7718215439d62a7ee25849dfefcfcec568106b02",
+  "binary": "d870961b3788865a0bb23e55293f3f61da00b1b4f9381e0895d901361362ef65",
+  "job": "1721",
+  "preflight": [
+    16,
+    16,
+    12,
+    18
+  ],
+  "runs": {
+    "8-192": {
+      "thermal_bound": {
+        "last_step": 146,
+        "last_a": 0.5018110537516869,
+        "last_plane": 3,
+        "last_min_k": 0.026238846258328327,
+        "minimum": 0.294793899703597,
+        "last_ratio": 0.294793899703597,
+        "first_deficit": 0.2511959383373448,
+        "deficit_count": 146
+      },
+      "stop": {
+        "mass": 1.1324274851176597e-14,
+        "balance": 6.288372600415926e-18,
+        "face": 7.870565294926935e-17,
+        "kick": 2.6584128850575418e-18,
+        "account": 4.1081097941833566e-20,
+        "peak": 2.763037055109824e-05,
+        "residual": 8.637565540066524e-18,
+        "early_dm": 0.0031385455633964492,
+        "early_gas": 0.005869049162526521,
+        "minimum_k": 0.43784923805085785,
+        "early_k": 0.8717728188386343,
+        "last_k": 0.43784923805085785,
+        "min_pressure": 1.519018761040739e-06,
+        "last_a": 0.3971756520646097,
+        "passed": true,
+        "seconds": 1.5792487220023759
+      },
+      "finish": {
+        "passed": false,
+        "errors": {
+          "finish": "Error: \"primitive state requires finite values, positive density and pressure\""
+        },
+        "last": 146,
+        "last_a": 0.5018110537516869
+      }
+    },
+    "16-192": {
+      "thermal_bound": {
+        "last_step": 192,
+        "last_a": 0.625,
+        "last_plane": 7,
+        "last_min_k": 0.6809988481884981,
+        "minimum": 0.7856977647956812,
+        "last_ratio": 0.7856977647956812,
+        "first_deficit": 0.5627075272525638,
+        "deficit_count": 23
+      },
+      "stop": {
+        "mass": 9.048317650695026e-14,
+        "balance": 4.8138576458356397e-17,
+        "face": 9.27293777510147e-17,
+        "kick": 3.983789258350044e-18,
+        "account": 8.618560238312506e-20,
+        "peak": 2.6378430279941557e-05,
+        "residual": 8.232734083860212e-17,
+        "early_dm": 0.005693249285660145,
+        "early_gas": 0.0036138000186138886,
+        "minimum_k": 0.9419001072047186,
+        "early_k": 0.9759451245392868,
+        "last_k": 0.9815001596491825,
+        "min_pressure": 1.1540547022429364e-06,
+        "last_a": 0.4517965715273841,
+        "passed": true,
+        "seconds": 7.040235995984403
+      },
+      "finish": {
+        "mass": 9.048317650695026e-14,
+        "balance": 9.974659986866641e-17,
+        "face": 1.4913844842644986e-16,
+        "kick": 1.0130212978277339e-17,
+        "account": 1.607245017415035e-19,
+        "peak": 0.0002067311483514922,
+        "residual": 1.9954187766202034e-16,
+        "early_dm": 0.005693249285660145,
+        "early_gas": 0.0036138000186138886,
+        "minimum_k": 0.6809988481884981,
+        "early_k": 0.9759451245392868,
+        "last_k": 0.6809988481884981,
+        "min_pressure": 9.403571809746209e-07,
+        "last_a": 0.625,
+        "passed": false,
+        "sheet": {
+          "early_a": 0.3113721765031461,
+          "early_position_rms_cells": 0.005693249285660145,
+          "early_density_l1": 0.003613800018497537,
+          "initial_peak": 2.217162479823808,
+          "final_peak": 4.7341601729955896,
+          "initial_gap": 0.04886755012464816,
+          "minimum_gap": -0.023970129695272124,
+          "first_reversal": 0.4464368142164657,
+          "early_entropy_ratio": 1.0982962615695728,
+          "final_entropy_ratio": 0.680998848188529,
+          "initial_entropy_spread": 0.0,
+          "gas_plane_mass_error": 3.552713678800501e-15
+        },
+        "tests": {
+          "planes": true,
+          "initial_entropy": true,
+          "early_dm": true,
+          "early_gas": true,
+          "reversal": true,
+          "compression": true,
+          "heating": false,
+          "resume": true
+        },
+        "relative_to_old": 0.00018250141477722044,
+        "seconds": 4.223654755012831
+      }
+    },
+    "8-384": {
+      "thermal_bound": {
+        "last_step": 294,
+        "last_a": 0.5042115940608272,
+        "last_plane": 3,
+        "last_min_k": 0.016724038782649726,
+        "minimum": 0.2874212957431312,
+        "last_ratio": 0.2874212957431312,
+        "first_deficit": 0.2505972557398349,
+        "deficit_count": 294
+      },
+      "stop": {
+        "mass": 1.1324274851176597e-14,
+        "balance": 6.830473686658678e-18,
+        "face": 1.551073233424478e-16,
+        "kick": 5.171491630891342e-18,
+        "account": 4.468098796766434e-20,
+        "peak": 6.907649941499134e-06,
+        "residual": 1.8254102643812007e-17,
+        "early_dm": 0.003214986548195098,
+        "early_gas": 0.005956020507643892,
+        "minimum_k": 0.44591543057087624,
+        "early_k": 0.8693273863052535,
+        "last_k": 0.44591543057087624,
+        "min_pressure": 1.5194947729622967e-06,
+        "last_a": 0.39622905176279105,
+        "passed": true,
+        "seconds": 2.769569837982999
+      },
+      "finish": {
+        "passed": false,
+        "errors": {
+          "finish": "Error: \"primitive state requires finite values, positive density and pressure\""
+        },
+        "last": 294,
+        "last_a": 0.5042115940608272
+      }
+    },
+    "16-384": {
+      "thermal_bound": {
+        "last_step": 384,
+        "last_a": 0.625,
+        "last_plane": 7,
+        "last_min_k": 0.676243725542099,
+        "minimum": 0.7813648711823965,
+        "last_ratio": 0.7813648711823965,
+        "first_deficit": 0.5627075272525638,
+        "deficit_count": 45
+      },
+      "stop": {
+        "mass": 9.048317650695026e-14,
+        "balance": 6.559423143537302e-17,
+        "face": 1.8582163053776967e-16,
+        "kick": 8.132022273286083e-18,
+        "account": 1.3584290891590842e-19,
+        "peak": 6.594538003776172e-06,
+        "residual": 1.7818989759741354e-16,
+        "early_dm": 0.005831544600124134,
+        "early_gas": 0.003644365533729141,
+        "minimum_k": 0.9419591695062643,
+        "early_k": 0.9774110816311022,
+        "last_k": 0.9838602952629016,
+        "min_pressure": 1.1556981058773082e-06,
+        "last_a": 0.45071979159703013,
+        "passed": true,
+        "seconds": 13.542884408001555
+      },
+      "finish": {
+        "mass": 9.048317650695026e-14,
+        "balance": 9.77950359581925e-17,
+        "face": 2.8886414768717556e-16,
+        "kick": 2.088749930734933e-17,
+        "account": 2.0360554469625244e-19,
+        "peak": 5.1683352050577255e-05,
+        "residual": 4.169916729553319e-16,
+        "early_dm": 0.005831544600124134,
+        "early_gas": 0.003644365533729141,
+        "minimum_k": 0.676243725542099,
+        "early_k": 0.9774110816311022,
+        "last_k": 0.676243725542099,
+        "min_pressure": 9.401179134123572e-07,
+        "last_a": 0.625,
+        "passed": false,
+        "sheet": {
+          "early_a": 0.31211605178171165,
+          "early_position_rms_cells": 0.005831544600124134,
+          "early_density_l1": 0.0036443655335832575,
+          "initial_peak": 2.217162479823808,
+          "final_peak": 4.734158910578418,
+          "initial_gap": 0.04886755012464816,
+          "minimum_gap": -0.023969894245716772,
+          "first_reversal": 0.4464355080287646,
+          "early_entropy_ratio": 1.099135670576152,
+          "final_entropy_ratio": 0.6762437255421108,
+          "initial_entropy_spread": 0.0,
+          "gas_plane_mass_error": 4.440892098500626e-15
+        },
+        "tests": {
+          "planes": true,
+          "initial_entropy": true,
+          "early_dm": true,
+          "early_gas": true,
+          "reversal": true,
+          "compression": true,
+          "heating": false
+        },
+        "relative_to_old": 4.5619084972565115e-05,
+        "seconds": 7.981657481985167
+      }
+    }
+  },
+  "time_refinement": {
+    "16": {
+      "peak_change": 2.666613427848574e-07,
+      "shift": 1.3061877011111278e-06,
+      "passed": true
+    }
+  },
+  "passed": false
+}

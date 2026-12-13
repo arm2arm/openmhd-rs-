@@ -1,0 +1,143 @@
+{
+  "flat-build": {
+    "build": {
+      "source": "877f9ecfa5d585e9a5c934a8b2e35585b285f837",
+      "snapshot": "ef20da7d6f13e9cbda09e91c0c44bca76ec71b0d09dddd8a4a8d437aff1e0a63",
+      "runtime": "c54dba0830fbb4e5d5967a477c8b6a65be9ff70182c3f6a599cc611337b3a0d4",
+      "commands": [
+        {
+          "cmd": [
+            "cargo",
+            "fmt",
+            "--check"
+          ],
+          "status": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "status": 0,
+          "sha": "f8273bf2b64f0cb5a4e8a94d430187d949b3a7a2934cac2efaabc27094700273"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "test",
+            "--locked",
+            "--release",
+            "-p",
+            "cosmology",
+            "--lib",
+            "--example",
+            "cosmology-box"
+          ],
+          "status": 0,
+          "sha": "3f71c6ddac23f7b6828ab682d72262d5051c6f6b3f137ad3fd4128e6071dc49b"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "build",
+            "--locked",
+            "--release",
+            "-p",
+            "cosmology",
+            "--example",
+            "cosmology-box"
+          ],
+          "status": 0,
+          "sha": "09ed63d95c3b611732bb3e886a71c8f1a4157f8b4c86230f9a8877b0059820d8"
+        }
+      ],
+      "binary_sha256": "1d42744359ce62eaafbb52f128ccc3a151b399a78ed16c3d74ebb0d024eb84fa",
+      "compressed": "32835b2f29b7936c7d17ab61b16a97e22cae693cb59d3fc8604d0722a3077af9",
+      "bytes": 1149432,
+      "passed": true
+    },
+    "workflow": "3ebe7571-e364-4985-834d-3d05b82e19f1",
+    "totals": {
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0
+    },
+    "ignored": []
+  },
+  "suite-opt1": {
+    "build": {
+      "source": "877f9ecfa5d585e9a5c934a8b2e35585b285f837",
+      "snapshot": "e5bf2729ad351fe1a2e589bcdbd8ba81433e0e3862a9881add301d4a72456e8c",
+      "runtime": "23fdabca36f3ca379cba0d21db6c8a40acc84223481e90ccb93d7db242b450a8",
+      "commands": [
+        {
+          "cmd": [
+            "cargo",
+            "fmt",
+            "--check"
+          ],
+          "status": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "status": 0,
+          "sha": "8b2b683478f60a8d661e9dcf9c86ed968c1ec2ff5f7d385349d43dc778b973cb"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "test",
+            "--workspace",
+            "--locked",
+            "--no-fail-fast"
+          ],
+          "status": 0,
+          "sha": "4ce072cbfa3966ad84d73009dd0dc72e0ab1bb523a1711ecd164ad4ccafbe81e"
+        }
+      ],
+      "test_env": {
+        "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+        "CARGO_PROFILE_TEST_OVERFLOW_CHECKS": "true",
+        "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS": "true"
+      },
+      "passed": true
+    },
+    "workflow": "ffd77a3e-c6c8-4f90-a374-9f574edae77a",
+    "totals": {
+      "passed": 830,
+      "failed": 0,
+      "ignored": 10
+    },
+    "ignored": [
+      "bounded_h1024",
+      "bounded_h128",
+      "bounded_h256",
+      "bounded_h512",
+      "periodic_h1024",
+      "periodic_h128",
+      "periodic_h256",
+      "periodic_h512",
+      "rigid_4_cubed_multiple_wraps",
+      "rigid_8_cubed_multiple_wraps"
+    ]
+  }
+}

@@ -1,0 +1,776 @@
+{
+  "builds": {
+    "ef293a94-0a50-4a7e-840f-b87cbffa89dd": {
+      "label": "hl-new",
+      "workflow": "omh-ph-90a45ad6-hl-new.1",
+      "spec": "382f05af390069e955acb47d30da470def36298aaa3dcfc0f51415af8e1d8a1b",
+      "inputs": "8d573854d179e8b12af4ef25e47bb5312bff779082592c766c6d1162e90c4665",
+      "raw_build_sha256": "b06822dc4388f272ab251ab62f026d6fb47c2b6f20ae99c704b555943a5aa111",
+      "source": "90a45ad6d243e637609b0d02da24d29adafc2002",
+      "snapshot": "58fa3cb5baf26c4a0ae95236c3236d58e1904b625cab8d78db644c468a597073",
+      "runtime": "a6938db60f742f59756688df9306cb8b5a81a70ce98d582ebccd295f6734eb5c",
+      "commands": [
+        {
+          "cmd": [
+            "cargo",
+            "fmt",
+            "--check"
+          ],
+          "status": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "status": 0,
+          "sha": "ffbd7fbba073803a3e2bee1bfe18487adb8a6b812eb1f731a9f28aea03edb76a"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "build",
+            "--locked",
+            "--release",
+            "-p",
+            "mhd-vector-pot",
+            "--example",
+            "m2c-c03-initial"
+          ],
+          "status": 0,
+          "sha": "fa8ee616a304b3022210acb5c41ac3cc113eebc7e57af821b66b2b4b7910014d"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "test",
+            "--locked",
+            "--release",
+            "-p",
+            "mhd-vector-pot",
+            "--lib",
+            "moving3::tests::quadratic_cell_average_faces_change_the_shared_flux_and_restart_exactly",
+            "--",
+            "--exact"
+          ],
+          "status": 0,
+          "sha": "c3bc4b15077bbee9b57b9e24a4e1b1430c78340f38f51f8738896d38348481d7"
+        }
+      ],
+      "binary_sha256": "18b281e1692b7e22c22ee65d4ed4dd633d9c48d7fb5cee8491f2f4f507c3be97",
+      "compressed": "2c7a9ce3d8309c5e47e69e37b175c4fa2ba8b94da12c5984064df5cdfbd2d495",
+      "bytes": 5560832,
+      "passed": true
+    },
+    "8e08f1a8-7723-461c-a991-15310b1f3a44": {
+      "label": "hl-literal",
+      "workflow": "omh-ph-560e6189-hl-literal.1",
+      "spec": "5a157440b28b6c2a212b773144b9190608858086ec0e6d9bef7df03cb3a110db",
+      "inputs": "0bd4266d2dd7725660cebfa49bb3743a8e14d30ae9780cdb715848ae38ffd5fd",
+      "raw_build_sha256": "0a9dfe91b379b8c3476a58a717437985c6770421eb2c91970cd738e82b298e48",
+      "source": "560e6189c37c11568801bb2edf79c190d4007b95",
+      "snapshot": "09bf4cbaaa06d34ef8afb8422d4945e3b86a0371b69b51a41e98415cdb97d18a",
+      "runtime": "108610da57d70de5846c5860e4f8c1aa56bf1882234ccde22d58b5a916723c6b",
+      "commands": [
+        {
+          "cmd": [
+            "cargo",
+            "build",
+            "--locked",
+            "--release",
+            "-p",
+            "mhd-vector-pot",
+            "--example",
+            "m2c-c03-initial"
+          ],
+          "status": 0,
+          "sha": "b5d2e74ff0552ddcf3ffb3dbe7f45b4d960607835fd5eab94adef640ddf4a510"
+        }
+      ],
+      "literal_source": "1358c0de6c3d1ba7779062f570f3f981ddd90e95834a841dc1636a5e6878fb75",
+      "binary_sha256": "a25fe269ca0e5cd5f44819a0a646bb691897c61351556bad36815e2f789b8952",
+      "compressed": "60bd540acf9189eff55bef8a1d8a3d3efe3cd32dd8224e169f1c7511fefd5106",
+      "bytes": 5515776,
+      "passed": true
+    },
+    "6165d803-889a-46cf-ac80-d35ded138f67": {
+      "label": "hl-old",
+      "workflow": "omh-ph-560e6189-hl-old.1",
+      "spec": "29d6eb9286b8b081c7fda4e37fc4655b9f08ea2e1b1f3f1c901337821396406e",
+      "inputs": "5b71bf763e0f601bdf293e2335f50a96a2e110a31ce44ff8469dfe9a365850c4",
+      "raw_build_sha256": "1f61a2ec8ab71883e59ee11d9a8f3919d1c3d533bc5053d62c07d244354a4491",
+      "source": "560e6189c37c11568801bb2edf79c190d4007b95",
+      "snapshot": "09bf4cbaaa06d34ef8afb8422d4945e3b86a0371b69b51a41e98415cdb97d18a",
+      "runtime": "8aaa1036cf5b70152976f806dcced21ec8c3872e3d499d655f34e399428335be",
+      "commands": [
+        {
+          "cmd": [
+            "cargo",
+            "build",
+            "--locked",
+            "--release",
+            "-p",
+            "mhd-vector-pot",
+            "--example",
+            "m2c-c03-initial"
+          ],
+          "status": 0,
+          "sha": "984fc80a18ac06bc7b48f2e246213bf8a986adcadbe0ce17d974f13949700d0f"
+        }
+      ],
+      "binary_sha256": "fb771f6472ca6189fab94bd3360b2e5d5217b9fa69cea1c227856e2f0541d92e",
+      "compressed": "e83c2532a53c5d8eae40eb6fd122f153cc577d257299844992447891968ea8f3",
+      "bytes": 5552640,
+      "passed": true
+    }
+  },
+  "cases": {
+    "check-blast-fixed-baseline": {
+      "workflow": "omh-ph-90a45ad6-check-blast-fixed-baseline.1",
+      "uuid": "16c9ccfd-7085-4c36-9c48-838073a437d3",
+      "spec": "1319ec6392f1afbe2a4c1137c21781c7dbb3b0f3a3fb913d646fc0a319d5878c",
+      "inputs": "9ecd3b26b77fa909b21714b8d50eb11f9417d579da83739e56d849b4b8ee0217",
+      "file": "cee8a05b0a03199405dd499d9a1a19c8cd1ba1528d26a913a055ab3c4654d63a.txt.gz",
+      "binary_sha256": "18b281e1692b7e22c22ee65d4ed4dd633d9c48d7fb5cee8491f2f4f507c3be97",
+      "fixture": "periodic-blast-v1",
+      "motion": "fixed",
+      "name": "check-blast-fixed-baseline",
+      "parent": "ef293a94-0a50-4a7e-840f-b87cbffa89dd",
+      "restart": false,
+      "source": "90a45ad6d243e637609b0d02da24d29adafc2002",
+      "variant": "baseline",
+      "commands": [
+        {
+          "args": [
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-blast-v1",
+            "8",
+            "1",
+            "fixed",
+            "0.000244140625",
+            "2"
+          ],
+          "code": 0,
+          "stdout": "cee8a05b0a03199405dd499d9a1a19c8cd1ba1528d26a913a055ab3c4654d63a",
+          "stderr": ""
+        }
+      ],
+      "stdout": "cee8a05b0a03199405dd499d9a1a19c8cd1ba1528d26a913a055ab3c4654d63a",
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "check-blast-fixed-literal": {
+      "workflow": "omh-ph-90a45ad6-check-blast-fixed-literal.1",
+      "uuid": "f0e2fcc9-f301-4e14-b115-b1df63c2b2ed",
+      "spec": "1319ec6392f1afbe2a4c1137c21781c7dbb3b0f3a3fb913d646fc0a319d5878c",
+      "inputs": "1df90c781b315e90b0b3706e73615b6224b9b8ece36404dea862cf659c371e6b",
+      "file": "7d362a8aea71c2c489501b2f527bc04debe7a949cfc315b4c82b00152be773ef.txt.gz",
+      "binary_sha256": "a25fe269ca0e5cd5f44819a0a646bb691897c61351556bad36815e2f789b8952",
+      "fixture": "periodic-blast-v1",
+      "motion": "fixed",
+      "name": "check-blast-fixed-literal",
+      "parent": "8e08f1a8-7723-461c-a991-15310b1f3a44",
+      "restart": false,
+      "source": "560e6189c37c11568801bb2edf79c190d4007b95",
+      "variant": "literal",
+      "commands": [
+        {
+          "args": [
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-blast-v1",
+            "8",
+            "1",
+            "fixed",
+            "0.000244140625",
+            "2"
+          ],
+          "code": 0,
+          "stdout": "7d362a8aea71c2c489501b2f527bc04debe7a949cfc315b4c82b00152be773ef",
+          "stderr": ""
+        }
+      ],
+      "stdout": "7d362a8aea71c2c489501b2f527bc04debe7a949cfc315b4c82b00152be773ef",
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "check-blast-fixed-new": {
+      "workflow": "omh-ph-90a45ad6-check-blast-fixed-new.1",
+      "uuid": "87418918-0b79-4cc2-9f7d-830cb7b092a1",
+      "spec": "1319ec6392f1afbe2a4c1137c21781c7dbb3b0f3a3fb913d646fc0a319d5878c",
+      "inputs": "ea1dce5efdf8bfe55feb0cb6c2a60f9d00ad63206ec1f82468dfe8ff608514c4",
+      "file": "a1a8781b4fc1cc1e24820be73c70169e0d5fb7fb5638b847a51a907151b8d442.txt.gz",
+      "binary_sha256": "18b281e1692b7e22c22ee65d4ed4dd633d9c48d7fb5cee8491f2f4f507c3be97",
+      "fixture": "periodic-blast-v1",
+      "motion": "fixed",
+      "name": "check-blast-fixed-new",
+      "parent": "ef293a94-0a50-4a7e-840f-b87cbffa89dd",
+      "restart": false,
+      "source": "90a45ad6d243e637609b0d02da24d29adafc2002",
+      "variant": "new",
+      "commands": [
+        {
+          "args": [
+            "--projected-initial-v1",
+            "--hlld-weight-one-v1",
+            "evolve",
+            "periodic-blast-v1",
+            "8",
+            "1",
+            "fixed",
+            "0.000244140625",
+            "2"
+          ],
+          "code": 0,
+          "stdout": "a1a8781b4fc1cc1e24820be73c70169e0d5fb7fb5638b847a51a907151b8d442",
+          "stderr": ""
+        }
+      ],
+      "stdout": "a1a8781b4fc1cc1e24820be73c70169e0d5fb7fb5638b847a51a907151b8d442",
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "check-blast-fixed-old": {
+      "workflow": "omh-ph-90a45ad6-check-blast-fixed-old.1",
+      "uuid": "3c686cd8-c8c2-41b7-801b-ad38f22ded74",
+      "spec": "1319ec6392f1afbe2a4c1137c21781c7dbb3b0f3a3fb913d646fc0a319d5878c",
+      "inputs": "97c07cc1975a5b472ee401de3107f46febc76e4b638398f2dc0f2dbc90567f07",
+      "file": "cee8a05b0a03199405dd499d9a1a19c8cd1ba1528d26a913a055ab3c4654d63a.txt.gz",
+      "binary_sha256": "fb771f6472ca6189fab94bd3360b2e5d5217b9fa69cea1c227856e2f0541d92e",
+      "fixture": "periodic-blast-v1",
+      "motion": "fixed",
+      "name": "check-blast-fixed-old",
+      "parent": "6165d803-889a-46cf-ac80-d35ded138f67",
+      "restart": false,
+      "source": "560e6189c37c11568801bb2edf79c190d4007b95",
+      "variant": "old",
+      "commands": [
+        {
+          "args": [
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-blast-v1",
+            "8",
+            "1",
+            "fixed",
+            "0.000244140625",
+            "2"
+          ],
+          "code": 0,
+          "stdout": "cee8a05b0a03199405dd499d9a1a19c8cd1ba1528d26a913a055ab3c4654d63a",
+          "stderr": ""
+        }
+      ],
+      "stdout": "cee8a05b0a03199405dd499d9a1a19c8cd1ba1528d26a913a055ab3c4654d63a",
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "check-blast-rigid-rest-baseline": {
+      "workflow": "omh-ph-90a45ad6-check-blast-rigid-rest-baseline.1",
+      "uuid": "46414b9e-1add-48a3-b33a-778f3ce10f9f",
+      "spec": "1319ec6392f1afbe2a4c1137c21781c7dbb3b0f3a3fb913d646fc0a319d5878c",
+      "inputs": "b7ffd0cc74a6a684b9971a52ddaa9c4a3363a283a784775e327d49e0a31a2abe",
+      "file": "31f3ed211ec89bad0ac690955b9e883aa4bb603b5610d64e99ad16681364c9c7.txt.gz",
+      "binary_sha256": "18b281e1692b7e22c22ee65d4ed4dd633d9c48d7fb5cee8491f2f4f507c3be97",
+      "fixture": "periodic-blast-v1",
+      "motion": "rigid-rest",
+      "name": "check-blast-rigid-rest-baseline",
+      "parent": "ef293a94-0a50-4a7e-840f-b87cbffa89dd",
+      "restart": false,
+      "source": "90a45ad6d243e637609b0d02da24d29adafc2002",
+      "variant": "baseline",
+      "commands": [
+        {
+          "args": [
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-blast-v1",
+            "8",
+            "1",
+            "rigid-rest",
+            "0.000244140625",
+            "2"
+          ],
+          "code": 0,
+          "stdout": "31f3ed211ec89bad0ac690955b9e883aa4bb603b5610d64e99ad16681364c9c7",
+          "stderr": ""
+        }
+      ],
+      "stdout": "31f3ed211ec89bad0ac690955b9e883aa4bb603b5610d64e99ad16681364c9c7",
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "check-blast-rigid-rest-literal": {
+      "workflow": "omh-ph-90a45ad6-check-blast-rigid-rest-literal.1",
+      "uuid": "79a05453-81c2-4964-8a80-047625e6d557",
+      "spec": "1319ec6392f1afbe2a4c1137c21781c7dbb3b0f3a3fb913d646fc0a319d5878c",
+      "inputs": "9daa44e771d32966cba345e5cd89338038cae31e78f70347983e0365d3f17ae8",
+      "file": "dd4f9be710325152b0bed4844b3f8e2298e600c4c9938f64d686a012bc01db81.txt.gz",
+      "binary_sha256": "a25fe269ca0e5cd5f44819a0a646bb691897c61351556bad36815e2f789b8952",
+      "fixture": "periodic-blast-v1",
+      "motion": "rigid-rest",
+      "name": "check-blast-rigid-rest-literal",
+      "parent": "8e08f1a8-7723-461c-a991-15310b1f3a44",
+      "restart": false,
+      "source": "560e6189c37c11568801bb2edf79c190d4007b95",
+      "variant": "literal",
+      "commands": [
+        {
+          "args": [
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-blast-v1",
+            "8",
+            "1",
+            "rigid-rest",
+            "0.000244140625",
+            "2"
+          ],
+          "code": 0,
+          "stdout": "dd4f9be710325152b0bed4844b3f8e2298e600c4c9938f64d686a012bc01db81",
+          "stderr": ""
+        }
+      ],
+      "stdout": "dd4f9be710325152b0bed4844b3f8e2298e600c4c9938f64d686a012bc01db81",
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "check-blast-rigid-rest-new": {
+      "workflow": "omh-ph-90a45ad6-check-blast-rigid-rest-new.1",
+      "uuid": "7a6f0fdf-6aec-4f94-88ff-18d1b0b782a0",
+      "spec": "1319ec6392f1afbe2a4c1137c21781c7dbb3b0f3a3fb913d646fc0a319d5878c",
+      "inputs": "64ca6c4fa3068b9681f989ac5c621e896f58352f97486747a1e829040fae2f43",
+      "file": "845af5370a1a8488075b1083a2d85339411ddeda7a4a104cceec8fff2f81973a.txt.gz",
+      "binary_sha256": "18b281e1692b7e22c22ee65d4ed4dd633d9c48d7fb5cee8491f2f4f507c3be97",
+      "fixture": "periodic-blast-v1",
+      "motion": "rigid-rest",
+      "name": "check-blast-rigid-rest-new",
+      "parent": "ef293a94-0a50-4a7e-840f-b87cbffa89dd",
+      "restart": false,
+      "source": "90a45ad6d243e637609b0d02da24d29adafc2002",
+      "variant": "new",
+      "commands": [
+        {
+          "args": [
+            "--projected-initial-v1",
+            "--hlld-weight-one-v1",
+            "evolve",
+            "periodic-blast-v1",
+            "8",
+            "1",
+            "rigid-rest",
+            "0.000244140625",
+            "2"
+          ],
+          "code": 0,
+          "stdout": "845af5370a1a8488075b1083a2d85339411ddeda7a4a104cceec8fff2f81973a",
+          "stderr": ""
+        }
+      ],
+      "stdout": "845af5370a1a8488075b1083a2d85339411ddeda7a4a104cceec8fff2f81973a",
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "check-blast-rigid-rest-old": {
+      "workflow": "omh-ph-90a45ad6-check-blast-rigid-rest-old.1",
+      "uuid": "f77bbdc9-7479-41cd-94f0-ff4ec9ca3677",
+      "spec": "1319ec6392f1afbe2a4c1137c21781c7dbb3b0f3a3fb913d646fc0a319d5878c",
+      "inputs": "4b4ee7289c8a1acc42b6f3e1a68f42462f119d6a5a84a502645f2ab1211b2f2d",
+      "file": "31f3ed211ec89bad0ac690955b9e883aa4bb603b5610d64e99ad16681364c9c7.txt.gz",
+      "binary_sha256": "fb771f6472ca6189fab94bd3360b2e5d5217b9fa69cea1c227856e2f0541d92e",
+      "fixture": "periodic-blast-v1",
+      "motion": "rigid-rest",
+      "name": "check-blast-rigid-rest-old",
+      "parent": "6165d803-889a-46cf-ac80-d35ded138f67",
+      "restart": false,
+      "source": "560e6189c37c11568801bb2edf79c190d4007b95",
+      "variant": "old",
+      "commands": [
+        {
+          "args": [
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-blast-v1",
+            "8",
+            "1",
+            "rigid-rest",
+            "0.000244140625",
+            "2"
+          ],
+          "code": 0,
+          "stdout": "31f3ed211ec89bad0ac690955b9e883aa4bb603b5610d64e99ad16681364c9c7",
+          "stderr": ""
+        }
+      ],
+      "stdout": "31f3ed211ec89bad0ac690955b9e883aa4bb603b5610d64e99ad16681364c9c7",
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "check-vortex-fixed-baseline": {
+      "workflow": "omh-ph-90a45ad6-check-vortex-fixed-baseline.1",
+      "uuid": "01286b99-b441-412d-8c21-47240c59dca8",
+      "spec": "1319ec6392f1afbe2a4c1137c21781c7dbb3b0f3a3fb913d646fc0a319d5878c",
+      "inputs": "2eea0246fcca4e7ea1f10a6426a8641c341ce40856c6f5dbdf0ed1fc349d002d",
+      "file": "5173ec7816366c5f0087e5380e0f952c0f1901b7cc94e3563b7cfd6a992fca48.txt.gz",
+      "binary_sha256": "18b281e1692b7e22c22ee65d4ed4dd633d9c48d7fb5cee8491f2f4f507c3be97",
+      "fixture": "periodic-orszag-tang-v1",
+      "motion": "fixed",
+      "name": "check-vortex-fixed-baseline",
+      "parent": "ef293a94-0a50-4a7e-840f-b87cbffa89dd",
+      "restart": false,
+      "source": "90a45ad6d243e637609b0d02da24d29adafc2002",
+      "variant": "baseline",
+      "commands": [
+        {
+          "args": [
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "1",
+            "fixed",
+            "0.000244140625",
+            "2"
+          ],
+          "code": 0,
+          "stdout": "5173ec7816366c5f0087e5380e0f952c0f1901b7cc94e3563b7cfd6a992fca48",
+          "stderr": ""
+        }
+      ],
+      "stdout": "5173ec7816366c5f0087e5380e0f952c0f1901b7cc94e3563b7cfd6a992fca48",
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "check-vortex-fixed-literal": {
+      "workflow": "omh-ph-90a45ad6-check-vortex-fixed-literal.1",
+      "uuid": "ce083e66-828a-4b8f-bcd4-d9f2df61c7a2",
+      "spec": "1319ec6392f1afbe2a4c1137c21781c7dbb3b0f3a3fb913d646fc0a319d5878c",
+      "inputs": "b0710d9cc6f5b9809c519d2fcc41838550b7137e773eca37103f22afefb5ff06",
+      "file": "99de2bfa2bb5cb33823570ff00d3163dc30d539931b2866f6e124d597f9360dd.txt.gz",
+      "binary_sha256": "a25fe269ca0e5cd5f44819a0a646bb691897c61351556bad36815e2f789b8952",
+      "fixture": "periodic-orszag-tang-v1",
+      "motion": "fixed",
+      "name": "check-vortex-fixed-literal",
+      "parent": "8e08f1a8-7723-461c-a991-15310b1f3a44",
+      "restart": false,
+      "source": "560e6189c37c11568801bb2edf79c190d4007b95",
+      "variant": "literal",
+      "commands": [
+        {
+          "args": [
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "1",
+            "fixed",
+            "0.000244140625",
+            "2"
+          ],
+          "code": 0,
+          "stdout": "99de2bfa2bb5cb33823570ff00d3163dc30d539931b2866f6e124d597f9360dd",
+          "stderr": ""
+        }
+      ],
+      "stdout": "99de2bfa2bb5cb33823570ff00d3163dc30d539931b2866f6e124d597f9360dd",
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "check-vortex-fixed-new": {
+      "workflow": "omh-ph-90a45ad6-check-vortex-fixed-new.1",
+      "uuid": "89f1f199-5ec8-408a-bb08-74a68cdfbb2f",
+      "spec": "1319ec6392f1afbe2a4c1137c21781c7dbb3b0f3a3fb913d646fc0a319d5878c",
+      "inputs": "1b54131c579478ac6b77fe620a826a2f2619a5501666f8cf5f1ec8c47dff7c96",
+      "file": "e1835facf74ac3e8b3095a978d20833412d5aa176d40145d20ea15ab23054920.txt.gz",
+      "binary_sha256": "18b281e1692b7e22c22ee65d4ed4dd633d9c48d7fb5cee8491f2f4f507c3be97",
+      "fixture": "periodic-orszag-tang-v1",
+      "motion": "fixed",
+      "name": "check-vortex-fixed-new",
+      "parent": "ef293a94-0a50-4a7e-840f-b87cbffa89dd",
+      "restart": false,
+      "source": "90a45ad6d243e637609b0d02da24d29adafc2002",
+      "variant": "new",
+      "commands": [
+        {
+          "args": [
+            "--projected-initial-v1",
+            "--hlld-weight-one-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "1",
+            "fixed",
+            "0.000244140625",
+            "2"
+          ],
+          "code": 0,
+          "stdout": "e1835facf74ac3e8b3095a978d20833412d5aa176d40145d20ea15ab23054920",
+          "stderr": ""
+        }
+      ],
+      "stdout": "e1835facf74ac3e8b3095a978d20833412d5aa176d40145d20ea15ab23054920",
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "check-vortex-fixed-old": {
+      "workflow": "omh-ph-90a45ad6-check-vortex-fixed-old.1",
+      "uuid": "9f8a26c9-7776-4070-ab92-09c892b609ea",
+      "spec": "1319ec6392f1afbe2a4c1137c21781c7dbb3b0f3a3fb913d646fc0a319d5878c",
+      "inputs": "abb7fe33dfce06a3979408426703b62d29509a7cfb859a89006c27cfdf156d3e",
+      "file": "5173ec7816366c5f0087e5380e0f952c0f1901b7cc94e3563b7cfd6a992fca48.txt.gz",
+      "binary_sha256": "fb771f6472ca6189fab94bd3360b2e5d5217b9fa69cea1c227856e2f0541d92e",
+      "fixture": "periodic-orszag-tang-v1",
+      "motion": "fixed",
+      "name": "check-vortex-fixed-old",
+      "parent": "6165d803-889a-46cf-ac80-d35ded138f67",
+      "restart": false,
+      "source": "560e6189c37c11568801bb2edf79c190d4007b95",
+      "variant": "old",
+      "commands": [
+        {
+          "args": [
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "1",
+            "fixed",
+            "0.000244140625",
+            "2"
+          ],
+          "code": 0,
+          "stdout": "5173ec7816366c5f0087e5380e0f952c0f1901b7cc94e3563b7cfd6a992fca48",
+          "stderr": ""
+        }
+      ],
+      "stdout": "5173ec7816366c5f0087e5380e0f952c0f1901b7cc94e3563b7cfd6a992fca48",
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "check-vortex-fixed-restart": {
+      "workflow": "omh-ph-90a45ad6-check-vortex-fixed-restart.1",
+      "uuid": "463f2b24-1bad-4712-bd69-f3faed77a352",
+      "spec": "1319ec6392f1afbe2a4c1137c21781c7dbb3b0f3a3fb913d646fc0a319d5878c",
+      "inputs": "2842537ce49d5451e45c637b092e0ba91c97d0af1239bf2d17d24384769f5b76",
+      "file": "e1835facf74ac3e8b3095a978d20833412d5aa176d40145d20ea15ab23054920.txt.gz",
+      "binary_sha256": "18b281e1692b7e22c22ee65d4ed4dd633d9c48d7fb5cee8491f2f4f507c3be97",
+      "fixture": "periodic-orszag-tang-v1",
+      "motion": "fixed",
+      "name": "check-vortex-fixed-restart",
+      "parent": "ef293a94-0a50-4a7e-840f-b87cbffa89dd",
+      "restart": true,
+      "source": "90a45ad6d243e637609b0d02da24d29adafc2002",
+      "variant": "new",
+      "commands": [
+        {
+          "args": [
+            "--projected-initial-v1",
+            "--hlld-weight-one-v1",
+            "segment",
+            "periodic-orszag-tang-v1",
+            "8",
+            "1",
+            "fixed",
+            "0.000244140625",
+            "2",
+            "1",
+            "half.bin"
+          ],
+          "code": 0,
+          "stdout": "27a4f788d20c040bd9dd448ef064998b822de4094c43fa31bfe009bffeaec892",
+          "stderr": "C03_CHECKPOINT 0 1 0 3f20000000000000 82496 c7f68818f315ac9d3bbbf039f4dfd38c62a75d5931b4bbda5bcf104346d5c50f -\n"
+        },
+        {
+          "args": [
+            "--projected-initial-v1",
+            "resume",
+            "periodic-orszag-tang-v1",
+            "8",
+            "1",
+            "fixed",
+            "0.000244140625",
+            "2",
+            "1",
+            "half.bin",
+            "wrong.bin"
+          ],
+          "code": 1,
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "Error: \"checkpoint belongs to a different C03 evolution case\"\n"
+        },
+        {
+          "args": [
+            "--projected-initial-v1",
+            "--hlld-weight-one-v1",
+            "resume",
+            "periodic-orszag-tang-v1",
+            "8",
+            "1",
+            "fixed",
+            "0.000244140625",
+            "2",
+            "1",
+            "half.bin",
+            "end.bin"
+          ],
+          "code": 0,
+          "stdout": "6d023ca107c6e2389bdac547b8f80c833c1beb3fee5f7b7129a669104d401911",
+          "stderr": "C03_CHECKPOINT 1 2 1 3f30000000000000 82496 c8ec000bf10dc899a8020e6d7610f91421f4fc09a014eaad3ea22d37a51fd31c c7f68818f315ac9d3bbbf039f4dfd38c62a75d5931b4bbda5bcf104346d5c50f\n"
+        }
+      ],
+      "stdout": "e1835facf74ac3e8b3095a978d20833412d5aa176d40145d20ea15ab23054920",
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "check-vortex-rigid-rest-baseline": {
+      "workflow": "omh-ph-90a45ad6-check-vortex-rigid-rest-baseline.1",
+      "uuid": "b60fc795-5ddb-45b3-bd51-2ae581bc6e0b",
+      "spec": "1319ec6392f1afbe2a4c1137c21781c7dbb3b0f3a3fb913d646fc0a319d5878c",
+      "inputs": "a66a9589ed33d85c870412a72974b5f5902ce7746d1b6d6067c999d70a1aaaa6",
+      "file": "e7cce364ea6a5a1d4f3c9d20497050b9f4f7eb9de016ad8c5e6477e3347b49ba.txt.gz",
+      "binary_sha256": "18b281e1692b7e22c22ee65d4ed4dd633d9c48d7fb5cee8491f2f4f507c3be97",
+      "fixture": "periodic-orszag-tang-v1",
+      "motion": "rigid-rest",
+      "name": "check-vortex-rigid-rest-baseline",
+      "parent": "ef293a94-0a50-4a7e-840f-b87cbffa89dd",
+      "restart": false,
+      "source": "90a45ad6d243e637609b0d02da24d29adafc2002",
+      "variant": "baseline",
+      "commands": [
+        {
+          "args": [
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "1",
+            "rigid-rest",
+            "0.000244140625",
+            "2"
+          ],
+          "code": 0,
+          "stdout": "e7cce364ea6a5a1d4f3c9d20497050b9f4f7eb9de016ad8c5e6477e3347b49ba",
+          "stderr": ""
+        }
+      ],
+      "stdout": "e7cce364ea6a5a1d4f3c9d20497050b9f4f7eb9de016ad8c5e6477e3347b49ba",
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "check-vortex-rigid-rest-literal": {
+      "workflow": "omh-ph-90a45ad6-check-vortex-rigid-rest-literal.1",
+      "uuid": "f6867e2f-fa7c-49ea-8969-3f88fa73e923",
+      "spec": "1319ec6392f1afbe2a4c1137c21781c7dbb3b0f3a3fb913d646fc0a319d5878c",
+      "inputs": "408ae92d235001075854593f9af83803b9b197d879928ab1fff962e4ba08a4ba",
+      "file": "21c61345b3374f86620c455b2316fcce197e16a0e883349d71c42ea5927f7885.txt.gz",
+      "binary_sha256": "a25fe269ca0e5cd5f44819a0a646bb691897c61351556bad36815e2f789b8952",
+      "fixture": "periodic-orszag-tang-v1",
+      "motion": "rigid-rest",
+      "name": "check-vortex-rigid-rest-literal",
+      "parent": "8e08f1a8-7723-461c-a991-15310b1f3a44",
+      "restart": false,
+      "source": "560e6189c37c11568801bb2edf79c190d4007b95",
+      "variant": "literal",
+      "commands": [
+        {
+          "args": [
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "1",
+            "rigid-rest",
+            "0.000244140625",
+            "2"
+          ],
+          "code": 0,
+          "stdout": "21c61345b3374f86620c455b2316fcce197e16a0e883349d71c42ea5927f7885",
+          "stderr": ""
+        }
+      ],
+      "stdout": "21c61345b3374f86620c455b2316fcce197e16a0e883349d71c42ea5927f7885",
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "check-vortex-rigid-rest-new": {
+      "workflow": "omh-ph-90a45ad6-check-vortex-rigid-rest-new.1",
+      "uuid": "00bc8cb6-7e8f-46cc-9684-c27c2dbd09f6",
+      "spec": "1319ec6392f1afbe2a4c1137c21781c7dbb3b0f3a3fb913d646fc0a319d5878c",
+      "inputs": "51868aaf43902611bf5be403ccb4c8539ea252f1070b4224f047ea417f31179b",
+      "file": "709a5af33fed7c2195164887e586867fd16f77e41b1dfc07efcf5a4ddd704b05.txt.gz",
+      "binary_sha256": "18b281e1692b7e22c22ee65d4ed4dd633d9c48d7fb5cee8491f2f4f507c3be97",
+      "fixture": "periodic-orszag-tang-v1",
+      "motion": "rigid-rest",
+      "name": "check-vortex-rigid-rest-new",
+      "parent": "ef293a94-0a50-4a7e-840f-b87cbffa89dd",
+      "restart": false,
+      "source": "90a45ad6d243e637609b0d02da24d29adafc2002",
+      "variant": "new",
+      "commands": [
+        {
+          "args": [
+            "--projected-initial-v1",
+            "--hlld-weight-one-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "1",
+            "rigid-rest",
+            "0.000244140625",
+            "2"
+          ],
+          "code": 0,
+          "stdout": "709a5af33fed7c2195164887e586867fd16f77e41b1dfc07efcf5a4ddd704b05",
+          "stderr": ""
+        }
+      ],
+      "stdout": "709a5af33fed7c2195164887e586867fd16f77e41b1dfc07efcf5a4ddd704b05",
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    },
+    "check-vortex-rigid-rest-old": {
+      "workflow": "omh-ph-90a45ad6-check-vortex-rigid-rest-old.1",
+      "uuid": "6453a47f-6c59-46b2-9333-87d8f4426a3c",
+      "spec": "1319ec6392f1afbe2a4c1137c21781c7dbb3b0f3a3fb913d646fc0a319d5878c",
+      "inputs": "65a80b36e98fec6ad437162306dd3fdf90f6c4f5224380961136fd276b3e39d3",
+      "file": "e7cce364ea6a5a1d4f3c9d20497050b9f4f7eb9de016ad8c5e6477e3347b49ba.txt.gz",
+      "binary_sha256": "fb771f6472ca6189fab94bd3360b2e5d5217b9fa69cea1c227856e2f0541d92e",
+      "fixture": "periodic-orszag-tang-v1",
+      "motion": "rigid-rest",
+      "name": "check-vortex-rigid-rest-old",
+      "parent": "6165d803-889a-46cf-ac80-d35ded138f67",
+      "restart": false,
+      "source": "560e6189c37c11568801bb2edf79c190d4007b95",
+      "variant": "old",
+      "commands": [
+        {
+          "args": [
+            "--projected-initial-v1",
+            "evolve",
+            "periodic-orszag-tang-v1",
+            "8",
+            "1",
+            "rigid-rest",
+            "0.000244140625",
+            "2"
+          ],
+          "code": 0,
+          "stdout": "e7cce364ea6a5a1d4f3c9d20497050b9f4f7eb9de016ad8c5e6477e3347b49ba",
+          "stderr": ""
+        }
+      ],
+      "stdout": "e7cce364ea6a5a1d4f3c9d20497050b9f4f7eb9de016ad8c5e6477e3347b49ba",
+      "cpu_max": "max 100000",
+      "memory_max": "2147483648"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "motion-build": {
+    "workflow": "134d0a5c-15ab-4667-bd58-d5a1040d34d6",
+    "build_sha256": "2e78d04b667b18b40f79e96d0269ce4423aa83a3743e5c1628e966eb5be4a347",
+    "source": "f5168c3f6d83cd12ebae29f3d6f908d573d47aab",
+    "snapshot": "3ab8e539fa4be1b84d3126845d1e8afb4bc7cd1aa12fa0557669bd434a40414b",
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "--workspace",
+          "--locked",
+          "--all-features",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "sha256": "2593bf5676a382f07b2035ef6520aa3debd479dff15f78d22880e7b6bc955003",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "mhd-vector-pot",
+          "--test",
+          "m2c_coupled",
+          "event::mixed_clocks_bracket_a_reviewed_synchronous_interval",
+          "--",
+          "--exact"
+        ],
+        "sha256": "721107d32022cac6b61d0eb3e8d0f873813b2d15c0c0fab692606132aacf0b17",
+        "status": 0
+      }
+    ],
+    "tests": {
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    "test_environment": {}
+  }
+}

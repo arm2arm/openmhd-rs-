@@ -2,6 +2,175 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Regularized moving cells with individual gas clocks, 13 December 2026 UTC
+
+On `review/c03-recovery`, start with the [method](../benchmarks/m4/moving-bins/METHOD.md),
+[case decisions and replay](../benchmarks/m4/moving-bins/RESULTS.md)
+and [status table](DEVELOPMENT_STATUS.md). Solver source `330acffa06`
+passed 862 workspace tests plus the ten geometry workflows, strict
+Clippy, 23 MPI tests and the release filters. The later irregular
+example uses the same solver. Preserve the two original physical
+failures and the two omitted-test launcher records.
+
+- [MovingSteps3](../crates/mhd-vector-pot/src/moving3/local_steps/moving.rs)
+  accepts a synchronized periodic total-energy parent. Choose
+  `MeshMotion3::Fluid` for independent generator velocities. Use
+  `Planes` only on a product grid with the stated symmetry. A pending
+  checkpoint replays and verifies the partial window. MPI distributes
+  face work. Newton job 1728 restarted pending flux across 4 → 96 ranks.
+- Gravity uses `advance_kdk` around whole hydro windows. Its two kicks
+  are synchronous. Combined moving gas and particles still need a work
+  audit and controlled force and time convergence.
+- The [analytical profiles](../benchmarks/m4/moving-bins/RESULTS.md#analytical-wave-and-shock)
+  passed all 24 checks in 14 workflows at `2a65959a15`. A separate
+  [reviewed clock switch](../tests/reference/m4_moving_bins/f5168c3f6d/checks.json)
+  passed the decline, rollback, acceptance and restart comparison on
+  27 smooth cells. Extend this to a verified face birth and death.
+  Keep general M2, magnetic speedup and the adaptive 64³ + 64³ run open.
+
+## Fixed 64³ + 64³, individual clocks and gas work, 13 December 2026 UTC
+
+The [status table](DEVELOPMENT_STATUS.md) and [roadmap](ROADMAP.md)
+separate the three new fixed 64³ + 64³ controls from the adaptive target.
+These commits are on `review/c03-recovery`. Keep the older default
+settings and original failures in their archives.
+
+- [Mixed MHD steps](../benchmarks/m4/drift-steps/README.md#quarter-time-comparison)
+  passed to t = 1/4 on the frozen `0de1662a25` build. The 1/8 work
+  comparison found 35–38% extra Riemann solves. Keep the induction
+  defect and common-time CFL calculation consistent during optimization.
+- [C1](../benchmarks/cosmology/nonlinear-clock/RESULTS.md) on `bfa848c466`
+  retained all six snapshot hashes after the FFT change. At the nonlinear
+  restart the eight-PM-interval block schedule passed with direct buckets
+  and reciprocal TreePM. The two-interval position test failed. The full
+  power, halo and timestep comparisons have no revised verdict.
+- [C2](../benchmarks/cosmology/coupled-box/RESULTS.md) on `7e65652123`
+  uses `--features large-geometry-budget` at 64³. Keep state comparison
+  distinct from whole-file identity across executables. The 96-rank
+  Newton sheet uses 8³ of each species. State and geometry remain
+  replicated. Do not extrapolate its timings to the larger box.
+- [All three 64³ restarts](../benchmarks/cosmology/coupled-box/RESULTS.md#restart-from-a-saved-large-grid)
+  used the original Linux executable. Keep the six checkpoints with that
+  executable. New builds support [short allocations](../benchmarks/cosmology/coupled-box/SEGMENTS.md)
+  with the same full timeline and optional rolling saves.
+- The [work-source experiment](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity)
+  on `787eb7e4e3` failed positivity under refinement of time and changes
+  of force smoothing. Keep `--face-work` experimental. The default has
+  a substantial energy defect. [Newton 1718 and 1719](../benchmarks/cosmology/coupled-box/RESULTS.md#where-the-thermal-energy-went)
+  separated contributions to K for 1,412 accepted intervals. A pressure
+  floor would conceal the discrepancy. Do not start a long adaptive
+  collapse on these results.
+- [Newton 1720–1722](../benchmarks/cosmology/coupled-box/RESULTS.md#force-and-work-from-a-common-layer-potential)
+  used a separate integrated layer force and the potential at each face.
+  Both gas reconstructions lost pressure at 8³ and ended below the
+  adiabatic thermal bound at 16³. Recheck the two archived histories with
+  `slurm/review_infall.py` and its `--linear` option from the coupled-box
+  benchmark directory. Each currently reports a verified failure.
+  Keep these diagnostics separate from the 3D TreePM force tests.
+- [Newton 1723](../benchmarks/cosmology/coupled-box/RESULTS.md#spatial-comparison-at-fixed-softening)
+  on `27553dae41` finished all four 32³ trajectories. Both 192-step
+  midpoint replays matched on 12 threads. The pressure, balance,
+  reversal and central heating checks passed. The separate local
+  entropy warning still makes `slurm/review_spatial.py` return 1.
+  Use `slurm/review_heat.py` for the aligned volumes and
+  `slurm/review_local.py` for the independent Fourier decomposition.
+  At step 175 of 384 in Drift, plane 17 lost 0.14905 K₀. Of that,
+  0.13193 came from gravitational work minus kinetic kicks. Test the
+  face mass flux and impulse together before a larger collapse.
+
+## Joint 3D controls and disc review, 13 December 2026 UTC
+
+Use the [coupled results and replay](../benchmarks/cosmology/coupled-box/RESULTS.md)
+for the small synchronized gas and particle tests. Source `017de8dcdf`
+and the serial driver shared by the MPI build `7cb8b2f6f0` agree on all
+17 amended CSV histories. The [softening comparison](../benchmarks/cosmology/coupled-box/SOFTENING.md)
+on `b6d8eb52f5` passed eight runs and reproduced all three baselines.
+The gas result worsens when softening is too small for this sampling.
+Keep the 1/16 default and test relative particle offsets and sampling
+independently. Preserve the earlier CFL stop. The 32³ runs
+used fixed sites and a common clock. Keep C1 and C2 open. The next
+independent tasks are [nonlinear time refinement](C1_PERIODIC_DARK_MATTER.md#what-to-investigate-first),
+a non-radiative first-crossing comparison and mixed-clock state migration.
+The [disc method review](galaxy/M6_DISC_METHODS.md) leaves M6 unscheduled.
+
+### Integrating the individual timestep work
+
+On 13 December, [draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100)
+still pointed at `aaf0eafd`, with base `4b28fa13`. At the review snapshot
+`6c5b6390`, the local recovery branch already had 125 commits after the
+same base. The 491 changed files included 57 Rust files. Both branches
+touch all **11** Rust files in the draft. The local branch already
+integrates its clock logic in `cd0f049e` and changes the schedule in
+`0de1662a`.
+
+A read-only check compared both heads with their common ancestor using
+`git merge-file -p` on temporary copies, with an empty ancestor for
+joint additions. Two Rust files were identical, two combined into the
+existing recovery version, and seven produced overlapping edits. The
+prompt log also overlaps. This check predicts file-level overlaps.
+Neither ref was changed.
+
+| Path under `crates/mhd-vector-pot` | Reconciliation |
+| --- | --- |
+| `src/moving3.rs`, `src/moving3/stage.rs` | Retain the recovered Drift operators, staged rates and distributed face interfaces. Check one-bin equivalence. |
+| `src/moving3/local_steps.rs` and its `tests.rs` | Verify both sets of controls. Preserve pending fluxes, the one-eighth scheduling reserve and the unchanged stage CFL check. |
+| `src/moving3/local_steps/restart.rs` | Draft format ends in 0001, current format in 0002. Reject incompatible restarts. The separate C2 synchronized checkpoint is a different protocol. |
+| `examples/m2c-c03-initial.rs`, `examples/m2c_c03/local_steps.rs` | Keep explicit method flags, clock selection and wrong-method rejection. |
+
+Recommended order for review
+
+1. Preserve the [draft benchmark archive](https://github.com/arm2arm/openmhd-rs-/tree/aaf0eafd9b8858b0ded8b13259aaf112583e0744/benchmarks/m4/mhd_local_steps)
+   with its original source pins. Its 50 files are unique to the draft.
+   Keep the historical failures. Reconcile prompt entries by source and time.
+2. Review one integrated clock implementation. Recheck the
+   [Drift short, restart, refinement and fluid-selected cases](../benchmarks/m4/drift-steps/README.md)
+   against that source. Confirm the working profile in the native restart
+   before adding another schedule. Preserve the independent 28-case C03
+   decision and repeat changed numerical paths.
+3. Review distributed face work, gravity and the new cosmology controls
+   separately. Repeat cross-layout restarts on the integrated revision
+   before mixing clocks across ranks. A successful synchronized restart
+   does not test a pending flux register.
+
+## C03 recovery, 12 December 2026 UTC
+
+Use the [recovery record](../benchmarks/m2/c03/RECOVERY.md) for the new experiments.
+The [first selection](../benchmarks/m2/c03/recovery/selection.json) is
+`ae975aa17c` with the opt-in projected-initial and distinct-stencil options.
+All wave and restart controls passed on the pinned REANA arithmetic environment.
+The [24 staging rows](../benchmarks/m2/c03/RECOVERY.md#selected-staging-results)
+passed, including all boost comparisons and both sphere orders. Its 64³
+blasts passed the magnetic comparisons and missed five gas fields each.
+The [guide-field release](../benchmarks/m2/c03/recovery/selection-guide.json)
+at `f9395b2ddf` passed the 24 staging rows, both 64³ blasts and the fixed
+64³ vortex. The [rigid vortex](../tests/reference/m2_c03_recovery/f9395b2ddf/vortex-n64-rigid.json.gz)
+reached the endpoint and failed the same three field limits and
+spectrum as Resolved. The slip release `fbe4515eb7` and centered
+release `cb0f4e90f5` each passed all 24 staging cases and both blasts.
+Drift `bdeda42e1f` passed [all 28 registered cases](../tests/reference/m2_c03_recovery/bdeda42e1f/outcome.json)
+on REANA, including the six earlier misses. All 13 rigid-vortex checkpoints
+matched Newton. The optimized build and thresholds are pinned
+in [selection five](../benchmarks/m2/c03/recovery/selection-drift.json).
+Follow the
+[current six-case table and implementation sequence](ROADMAP.md#current-progress-13-december-2026). The earlier mass-frame
+tube pair failed already at 16³ and has a [stop record](../tests/reference/m2_c03_recovery/bfb699b518/tube-stop.json).
+These experiments leave the December 9 decision and solver defaults unchanged.
+
+## Solver review, 11 December 2026 UTC
+
+Start with the [solver review](SOLVER_REVIEW.md) and [roadmap](ROADMAP.md).
+The [M2 close](../tests/reference/m2_close/not-passed-20261209/m2-close.json)
+supersedes the December 8 chronology below. The failed C03 decision still
+stands. Keep the 2.5D accepted profile and the 3D pressure blend unchanged
+by default. The separate [full HLLD weight profile](../benchmarks/m2/c03/HLLD_CONTROL.md)
+needs a new physical campaign before adoption. Preserve the local #105 controls
+and the draft [#100](https://github.com/arm2arm/openmhd-rs-/pull/100) work.
+
+[Rank ownership](M3_CURVE_COMPARISON.md) now supports Peano–Hilbert and a
+single-epoch forecast from local step bounds. The [magnetic source check](../benchmarks/gravity/gas-blob/MAGNETIC.md)
+is a fixed, periodic, globally synchronized experiment. General 3D MPI time
+evolution, mesh adaptation and magnetic collapse remain unqualified.
+
 ## M2c checkpoint (2026-12-08, scoped close)
 
 On 8 December 2026 the owner closed M2c with a scoped qualification, as was

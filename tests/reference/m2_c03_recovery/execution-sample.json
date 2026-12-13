@@ -1,0 +1,236 @@
+{
+  "schema": "openmhd-c03-runtime-observations-v1",
+  "timestamp_utc": "2026-12-12T11:56:49+00:00",
+  "clock": "REANA submission intent and local receipt times. Native durations are elapsed seconds reported by each job.",
+  "releases": {
+    "ae975aa17c": {
+      "source": "ae975aa17c85e17119390a38c1e5e036e5eab5a6",
+      "phases": {
+        "build": {
+          "workflows": 1,
+          "started_utc": "2026-12-12T01:14:01.004698+00:00",
+          "received_utc": "2026-12-12T01:19:07.546691+00:00",
+          "seconds": 306.541993
+        },
+        "workspace": {
+          "workflows": 1,
+          "started_utc": "2026-12-12T01:19:22.207580+00:00",
+          "received_utc": "2026-12-12T01:28:08.463620+00:00",
+          "seconds": 526.25604
+        },
+        "staging": {
+          "workflows": 24,
+          "started_utc": "2026-12-12T01:24:51.694677+00:00",
+          "received_utc": "2026-12-12T02:15:55.853464+00:00",
+          "seconds": 3064.158787
+        },
+        "timing": {
+          "workflows": 4,
+          "started_utc": "2026-12-12T02:19:00.793829+00:00",
+          "received_utc": "2026-12-12T02:22:56.388664+00:00",
+          "seconds": 235.594835
+        }
+      },
+      "accuracy": {
+        "blast-n64-fixed": {
+          "uuid": "e7d14de4-b525-4b66-8138-a4b43339a1e0",
+          "receipt_sha256": "dff4080aa161de2b23d4fce20b0a81612c46c01d6b4e2d0b6183427009a5c61d",
+          "submission_utc": "2026-12-12T02:23:16.841427+00:00",
+          "initial_and_evolution": 5722.520534403622,
+          "other_until_terminal": 36.10354259637825,
+          "collect": 11.934972,
+          "endpoint_review": 38.821271,
+          "solver_subprocesses": 5693.962880908977
+        },
+        "blast-n64-rigid": {
+          "uuid": "6bd89f9a-0345-47db-bad3-7c52024e124b",
+          "receipt_sha256": "1f0c872fe1aec180cbdf732ff0737c42fa998acd1b2e7d87256cad063ad373d7",
+          "submission_utc": "2026-12-12T02:21:34.218825+00:00",
+          "initial_and_evolution": 2292.060122093011,
+          "other_until_terminal": 24.45343890698905,
+          "collect": 4.856828,
+          "endpoint_review": 42.0146,
+          "solver_subprocesses": 2282.5991879280773
+        },
+        "vortex-n64-fixed": {
+          "uuid": "f3f12550-ea64-4942-848a-9c99e786ab5e",
+          "receipt_sha256": "b7e5091695d02dfd21565c8665f00e670d8d98aa42a98d081581e753806c48f6",
+          "submission_utc": "2026-12-12T02:23:16.414737+00:00",
+          "initial_and_evolution": 31247.306581898127,
+          "other_until_terminal": 38.01294710187358,
+          "collect": 6.807475,
+          "endpoint_review": 35.675473,
+          "solver_subprocesses": 31213.74480288569
+        },
+        "vortex-n64-rigid": {
+          "uuid": "950a1c7c-2d63-42a0-85eb-402b5f6384f3",
+          "receipt_sha256": "c730c455323223504a9315eaa85506787f391d4d044a32b08769588e5edb315c",
+          "submission_utc": "2026-12-12T02:21:34.846793+00:00",
+          "initial_and_evolution": 22882.23199262604,
+          "other_until_terminal": 25.950075373959407,
+          "collect": 6.167757,
+          "endpoint_review": 38.81972,
+          "solver_subprocesses": 22869.791658635775
+        }
+      }
+    },
+    "f9395b2ddf": {
+      "source": "f9395b2ddf4b64c59413ce260247de421482d951",
+      "phases": {
+        "build": {
+          "workflows": 1,
+          "started_utc": "2026-12-12T03:04:54.971227+00:00",
+          "received_utc": "2026-12-12T03:14:19.182505+00:00",
+          "seconds": 564.211278
+        },
+        "workspace": {
+          "workflows": 1,
+          "started_utc": "2026-12-12T03:05:25.778000+00:00",
+          "received_utc": "2026-12-12T03:15:51.692447+00:00",
+          "seconds": 625.914447
+        },
+        "staging": {
+          "workflows": 24,
+          "started_utc": "2026-12-12T03:20:28.956940+00:00",
+          "received_utc": "2026-12-12T04:12:10.965190+00:00",
+          "seconds": 3102.00825
+        },
+        "timing": {
+          "workflows": 4,
+          "started_utc": "2026-12-12T04:15:19.329187+00:00",
+          "received_utc": "2026-12-12T04:19:27.272094+00:00",
+          "seconds": 247.942907
+        }
+      },
+      "accuracy": {
+        "blast-n64-fixed": {
+          "uuid": "88fc19aa-e087-4442-b5ba-415dd01e8b45",
+          "receipt_sha256": "685a40a997b4d69657464678a28f5ab7603dfdb7586b7beda9dba6bddf053ab6",
+          "submission_utc": "2026-12-12T04:20:03.260353+00:00",
+          "initial_and_evolution": 5719.2735742250225,
+          "other_until_terminal": 31.10013377497762,
+          "collect": 4.165193,
+          "endpoint_review": 37.298546,
+          "solver_subprocesses": 5702.915493923007
+        },
+        "blast-n64-rigid": {
+          "uuid": "f52b0097-9666-44f8-9534-2d6e420fa88f",
+          "receipt_sha256": "f52bf08ba7a3a3fc458ffec57de65e6b7e28770ef414f97d56cf9589cf6a5171",
+          "submission_utc": "2026-12-12T04:20:02.699328+00:00",
+          "initial_and_evolution": 5603.223125810269,
+          "other_until_terminal": 31.08555318973049,
+          "collect": 7.069018,
+          "endpoint_review": 38.808984,
+          "solver_subprocesses": 5571.399034454953
+        },
+        "vortex-n64-fixed": {
+          "uuid": "06ebad0f-f698-49f5-8a7b-fab847d7419b",
+          "receipt_sha256": "d7f49b188c34bd990ab6076ea55a925652c322e40cea75ec5089a2736fcfcc52",
+          "submission_utc": "2026-12-12T04:19:51.115817+00:00",
+          "initial_and_evolution": 12032.85180029599,
+          "other_until_terminal": 25.344790704009938,
+          "collect": 6.324253,
+          "endpoint_review": 35.240121,
+          "solver_subprocesses": 12021.058251455892
+        }
+      }
+    },
+    "fbe4515eb7": {
+      "source": "fbe4515eb7b359de823ec45d5f96b88f9db118dd",
+      "phases": {
+        "build": {
+          "workflows": 1,
+          "started_utc": "2026-12-12T09:27:59.140176+00:00",
+          "received_utc": "2026-12-12T09:33:47.280013+00:00",
+          "seconds": 348.139837
+        },
+        "workspace": {
+          "workflows": 1,
+          "started_utc": "2026-12-12T09:28:15.553512+00:00",
+          "received_utc": "2026-12-12T09:36:16.902926+00:00",
+          "seconds": 481.349414
+        },
+        "staging": {
+          "workflows": 24,
+          "started_utc": "2026-12-12T09:39:31.228784+00:00",
+          "received_utc": "2026-12-12T10:22:59.585490+00:00",
+          "seconds": 2608.356706
+        },
+        "timing": {
+          "workflows": 4,
+          "started_utc": "2026-12-12T10:26:05.261782+00:00",
+          "received_utc": "2026-12-12T10:31:29.882935+00:00",
+          "seconds": 324.621153
+        }
+      },
+      "accuracy": {
+        "blast-n64-fixed": {
+          "uuid": "1a01809b-1fb3-454e-9b23-6ea68b703f2b",
+          "receipt_sha256": "94b72ae6e36c9aea847dd70adf7b3160975887679048b8125aac44f4257c3041",
+          "submission_utc": "2026-12-12T10:31:57.434677+00:00",
+          "initial_and_evolution": 2493.026660019008,
+          "other_until_terminal": 28.70945998099205,
+          "collect": 5.652765,
+          "endpoint_review": 33.70374,
+          "solver_subprocesses": 2482.5699598988867
+        }
+      }
+    },
+    "cb0f4e90f5": {
+      "source": "cb0f4e90f5dbb4f7d24cfdff833d3bb5a6e26127",
+      "phases": {
+        "build": {
+          "workflows": 1,
+          "started_utc": "2026-12-12T09:55:59.607926+00:00",
+          "received_utc": "2026-12-12T10:04:31.611697+00:00",
+          "seconds": 512.003771
+        },
+        "workspace": {
+          "workflows": 1,
+          "started_utc": "2026-12-12T09:56:17.866009+00:00",
+          "received_utc": "2026-12-12T10:04:52.494247+00:00",
+          "seconds": 514.628238
+        },
+        "staging": {
+          "workflows": 24,
+          "started_utc": "2026-12-12T10:27:18.604706+00:00",
+          "received_utc": "2026-12-12T11:14:04.734014+00:00",
+          "seconds": 2806.129308
+        },
+        "timing": {
+          "workflows": 4,
+          "started_utc": "2026-12-12T11:17:21.934422+00:00",
+          "received_utc": "2026-12-12T11:22:30.894868+00:00",
+          "seconds": 308.960446
+        }
+      },
+      "accuracy": {}
+    }
+  },
+  "paired": {
+    "fbe4515eb7": {
+      "node": "nnew001",
+      "job": 1670,
+      "threads": 32,
+      "newton": 1300.0824613869918,
+      "reana": 2774.3632765570073,
+      "reana_threads": 8,
+      "steps": 512,
+      "checkpoint_sha256": "94e834fcbb3395080661f50d68a4297b325476c90c828dc6258ad30f733b4142",
+      "workflow": "a7337026-c390-4969-9c18-04ba847dc6be",
+      "speedup": 2.133990234432653
+    },
+    "cb0f4e90f5": {
+      "node": "nnew002",
+      "job": 1671,
+      "threads": 32,
+      "newton": 1332.0681208559981,
+      "reana": 1153.914057809976,
+      "reana_threads": 8,
+      "steps": 512,
+      "checkpoint_sha256": "4176c250041615b6ac7b9db255a7e93e934804754b279c5ebe383b63a1de53f6",
+      "workflow": "7fc3a771-53fe-432b-90ca-082dcadea67e",
+      "speedup": 0.866257543246708
+    }
+  }
+}

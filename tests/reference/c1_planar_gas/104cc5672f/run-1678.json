@@ -1,0 +1,2938 @@
+{
+  "job": "1678",
+  "hosts": "nnew[001-002]",
+  "binary": "b3e23e094db25c190732f71a9ee12cedee5a24596e814c6e090140dfb7f1983a",
+  "revision": "940690b03e6a6ac0ef876a6d3c6129a7765a6171",
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-4.el9_9)",
+  "mpi": "mpicc: Open MPI 5.0.10 (Language: C)",
+  "launcher": "srun --mpi=pmix_v4 --cpu-bind=cores",
+  "curve": "peano-hilbert",
+  "cases": {
+    "kdk": {
+      "one": {
+        "ranks": 1,
+        "stats": [
+          {
+            "rank": 0,
+            "work": 1,
+            "bytes": 0,
+            "exchange": 2.6082e-05,
+            "seconds": 1.211666066
+          }
+        ],
+        "diagnostics": {
+          "particles": 1024,
+          "samples": 3,
+          "energy_drift": 2.333688797762079e-13,
+          "momentum_drift": 4.870439446712227e-21
+        },
+        "wall": 3.3184393940027803,
+        "inputs": {
+          "input.txt": "7acf6a7b006b98b9a2571ee78a2f21ce151aa9cce8d20a51d487cd793aacb481"
+        },
+        "outputs": {
+          "conservation.csv": "5c755cc87751469db13970d9ab0f50fa260ff8515436d413df304a254358351b",
+          "particles.csv": "50f39fb756f6996ad9070497a2824d0b8bef427f5c9bdc04bb35f8f9ead6ce02",
+          "checkpoint.bin": "d573fd441818f3491eddf36ee317e1bb9be1de8c33dc22d4cb204dd387dec932"
+        },
+        "active": 1,
+        "bytes": 0
+      },
+      "multi": {
+        "ranks": 96,
+        "stats": [
+          {
+            "rank": 0,
+            "work": 45838,
+            "bytes": 303868075,
+            "exchange": 2.620366605,
+            "seconds": 5.877736622
+          },
+          {
+            "rank": 1,
+            "work": 51174,
+            "bytes": 303581261,
+            "exchange": 2.604619432,
+            "seconds": 5.682773633
+          },
+          {
+            "rank": 2,
+            "work": 47988,
+            "bytes": 303788351,
+            "exchange": 2.560288727,
+            "seconds": 5.682551575
+          },
+          {
+            "rank": 3,
+            "work": 54873,
+            "bytes": 303340826,
+            "exchange": 2.531040985,
+            "seconds": 5.682754974
+          },
+          {
+            "rank": 4,
+            "work": 44901,
+            "bytes": 303989006,
+            "exchange": 2.511309308,
+            "seconds": 5.682574445
+          },
+          {
+            "rank": 5,
+            "work": 53748,
+            "bytes": 303413951,
+            "exchange": 2.468526536,
+            "seconds": 5.682595262
+          },
+          {
+            "rank": 6,
+            "work": 44127,
+            "bytes": 304039316,
+            "exchange": 2.460341889,
+            "seconds": 5.682600176
+          },
+          {
+            "rank": 7,
+            "work": 52326,
+            "bytes": 303506381,
+            "exchange": 2.435786482,
+            "seconds": 5.68253157
+          },
+          {
+            "rank": 8,
+            "work": 45432,
+            "bytes": 303954491,
+            "exchange": 2.41246486,
+            "seconds": 5.682807846
+          },
+          {
+            "rank": 9,
+            "work": 53883,
+            "bytes": 303405176,
+            "exchange": 2.388894408,
+            "seconds": 5.682795587
+          },
+          {
+            "rank": 10,
+            "work": 45576,
+            "bytes": 303945131,
+            "exchange": 2.38831464,
+            "seconds": 5.682566606
+          },
+          {
+            "rank": 11,
+            "work": 50904,
+            "bytes": 303598811,
+            "exchange": 2.386366255,
+            "seconds": 5.682776359
+          },
+          {
+            "rank": 12,
+            "work": 45117,
+            "bytes": 303974966,
+            "exchange": 2.400943143,
+            "seconds": 5.682496427
+          },
+          {
+            "rank": 13,
+            "work": 49707,
+            "bytes": 303676616,
+            "exchange": 2.39330883,
+            "seconds": 5.682783021
+          },
+          {
+            "rank": 14,
+            "work": 49059,
+            "bytes": 303718736,
+            "exchange": 2.390454453,
+            "seconds": 5.682517487
+          },
+          {
+            "rank": 15,
+            "work": 53109,
+            "bytes": 303455486,
+            "exchange": 2.380785111,
+            "seconds": 5.682486281
+          },
+          {
+            "rank": 16,
+            "work": 47403,
+            "bytes": 303826376,
+            "exchange": 2.400828545,
+            "seconds": 5.682732081
+          },
+          {
+            "rank": 17,
+            "work": 46557,
+            "bytes": 303881366,
+            "exchange": 2.396586809,
+            "seconds": 5.682498513
+          },
+          {
+            "rank": 18,
+            "work": 53622,
+            "bytes": 303422141,
+            "exchange": 2.332459219,
+            "seconds": 5.682760395
+          },
+          {
+            "rank": 19,
+            "work": 48861,
+            "bytes": 303731606,
+            "exchange": 2.314013552,
+            "seconds": 5.68254178
+          },
+          {
+            "rank": 20,
+            "work": 48132,
+            "bytes": 303778991,
+            "exchange": 2.327411681,
+            "seconds": 5.682715442
+          },
+          {
+            "rank": 21,
+            "work": 47727,
+            "bytes": 303805316,
+            "exchange": 2.360515401,
+            "seconds": 5.682525885
+          },
+          {
+            "rank": 22,
+            "work": 49158,
+            "bytes": 303712301,
+            "exchange": 2.355565514,
+            "seconds": 5.682468295
+          },
+          {
+            "rank": 23,
+            "work": 47934,
+            "bytes": 303791861,
+            "exchange": 2.356835815,
+            "seconds": 5.68271175
+          },
+          {
+            "rank": 24,
+            "work": 51489,
+            "bytes": 303560786,
+            "exchange": 2.367648721,
+            "seconds": 5.682658063
+          },
+          {
+            "rank": 25,
+            "work": 48600,
+            "bytes": 303748571,
+            "exchange": 2.383199958,
+            "seconds": 5.682810895
+          },
+          {
+            "rank": 26,
+            "work": 48978,
+            "bytes": 303724001,
+            "exchange": 2.394277626,
+            "seconds": 5.682573522
+          },
+          {
+            "rank": 27,
+            "work": 48825,
+            "bytes": 303733946,
+            "exchange": 2.406258735,
+            "seconds": 5.682704003
+          },
+          {
+            "rank": 28,
+            "work": 49707,
+            "bytes": 303676616,
+            "exchange": 2.411643091,
+            "seconds": 5.682558528
+          },
+          {
+            "rank": 29,
+            "work": 46791,
+            "bytes": 303866156,
+            "exchange": 2.431706695,
+            "seconds": 5.682740765
+          },
+          {
+            "rank": 30,
+            "work": 49995,
+            "bytes": 303657896,
+            "exchange": 2.435013541,
+            "seconds": 5.682816835
+          },
+          {
+            "rank": 31,
+            "work": 49491,
+            "bytes": 303690656,
+            "exchange": 2.465879209,
+            "seconds": 5.682625629
+          },
+          {
+            "rank": 32,
+            "work": 49644,
+            "bytes": 303680711,
+            "exchange": 2.489454019,
+            "seconds": 5.682591176
+          },
+          {
+            "rank": 33,
+            "work": 50517,
+            "bytes": 303623966,
+            "exchange": 2.50151926,
+            "seconds": 5.682585005
+          },
+          {
+            "rank": 34,
+            "work": 48852,
+            "bytes": 303732191,
+            "exchange": 2.520834774,
+            "seconds": 5.682632823
+          },
+          {
+            "rank": 35,
+            "work": 47124,
+            "bytes": 303844511,
+            "exchange": 2.551897686,
+            "seconds": 5.682531294
+          },
+          {
+            "rank": 36,
+            "work": 46656,
+            "bytes": 303874931,
+            "exchange": 2.589823322,
+            "seconds": 5.682607062
+          },
+          {
+            "rank": 37,
+            "work": 54873,
+            "bytes": 303340826,
+            "exchange": 2.608158011,
+            "seconds": 5.682563206
+          },
+          {
+            "rank": 38,
+            "work": 42768,
+            "bytes": 304127651,
+            "exchange": 2.622386732,
+            "seconds": 5.682671348
+          },
+          {
+            "rank": 39,
+            "work": 49113,
+            "bytes": 303715226,
+            "exchange": 2.653357466,
+            "seconds": 5.682788258
+          },
+          {
+            "rank": 40,
+            "work": 54495,
+            "bytes": 303365396,
+            "exchange": 2.667796717,
+            "seconds": 5.682571596
+          },
+          {
+            "rank": 41,
+            "work": 49302,
+            "bytes": 303702941,
+            "exchange": 2.69530035,
+            "seconds": 5.682553742
+          },
+          {
+            "rank": 42,
+            "work": 49842,
+            "bytes": 303667841,
+            "exchange": 2.700367204,
+            "seconds": 5.682536595
+          },
+          {
+            "rank": 43,
+            "work": 42147,
+            "bytes": 304168016,
+            "exchange": 2.734629856,
+            "seconds": 5.682656931
+          },
+          {
+            "rank": 44,
+            "work": 53271,
+            "bytes": 303444956,
+            "exchange": 2.767236858,
+            "seconds": 5.682708111
+          },
+          {
+            "rank": 45,
+            "work": 51309,
+            "bytes": 303572486,
+            "exchange": 2.794528588,
+            "seconds": 5.682479186
+          },
+          {
+            "rank": 46,
+            "work": 46872,
+            "bytes": 303860891,
+            "exchange": 2.829863865,
+            "seconds": 5.682647605
+          },
+          {
+            "rank": 47,
+            "work": 51480,
+            "bytes": 303561371,
+            "exchange": 2.8627062,
+            "seconds": 5.682697332
+          },
+          {
+            "rank": 48,
+            "work": 42714,
+            "bytes": 304131161,
+            "exchange": 2.868498792,
+            "seconds": 5.671991077
+          },
+          {
+            "rank": 49,
+            "work": 55242,
+            "bytes": 303316841,
+            "exchange": 2.859305316,
+            "seconds": 5.671774919
+          },
+          {
+            "rank": 50,
+            "work": 44352,
+            "bytes": 304024691,
+            "exchange": 2.85177403,
+            "seconds": 5.672032444
+          },
+          {
+            "rank": 51,
+            "work": 51930,
+            "bytes": 303532121,
+            "exchange": 2.807501437,
+            "seconds": 5.671946317
+          },
+          {
+            "rank": 52,
+            "work": 50436,
+            "bytes": 303629231,
+            "exchange": 2.783148186,
+            "seconds": 5.671725613
+          },
+          {
+            "rank": 53,
+            "work": 49752,
+            "bytes": 303673691,
+            "exchange": 2.791393367,
+            "seconds": 5.671859732
+          },
+          {
+            "rank": 54,
+            "work": 49140,
+            "bytes": 303713471,
+            "exchange": 2.773416774,
+            "seconds": 5.671946439
+          },
+          {
+            "rank": 55,
+            "work": 47808,
+            "bytes": 303800051,
+            "exchange": 2.747511211,
+            "seconds": 5.672076425
+          },
+          {
+            "rank": 56,
+            "work": 48762,
+            "bytes": 303738041,
+            "exchange": 2.670743117,
+            "seconds": 5.671888802
+          },
+          {
+            "rank": 57,
+            "work": 49770,
+            "bytes": 303672521,
+            "exchange": 2.637342098,
+            "seconds": 5.672099222
+          },
+          {
+            "rank": 58,
+            "work": 48906,
+            "bytes": 303728681,
+            "exchange": 2.630337611,
+            "seconds": 5.671791574
+          },
+          {
+            "rank": 59,
+            "work": 46710,
+            "bytes": 303871421,
+            "exchange": 2.572291358,
+            "seconds": 5.672045119
+          },
+          {
+            "rank": 60,
+            "work": 52848,
+            "bytes": 303472451,
+            "exchange": 2.522050257,
+            "seconds": 5.671932608
+          },
+          {
+            "rank": 61,
+            "work": 48690,
+            "bytes": 303742721,
+            "exchange": 2.524668994,
+            "seconds": 5.671806503
+          },
+          {
+            "rank": 62,
+            "work": 50346,
+            "bytes": 303635081,
+            "exchange": 2.509592455,
+            "seconds": 5.671907531
+          },
+          {
+            "rank": 63,
+            "work": 43398,
+            "bytes": 304086701,
+            "exchange": 2.517202566,
+            "seconds": 5.671885219
+          },
+          {
+            "rank": 64,
+            "work": 50472,
+            "bytes": 303626891,
+            "exchange": 2.490367103,
+            "seconds": 5.67186089
+          },
+          {
+            "rank": 65,
+            "work": 51840,
+            "bytes": 303537971,
+            "exchange": 2.517617118,
+            "seconds": 5.671850246
+          },
+          {
+            "rank": 66,
+            "work": 47610,
+            "bytes": 303812921,
+            "exchange": 2.500268699,
+            "seconds": 5.672088891
+          },
+          {
+            "rank": 67,
+            "work": 48492,
+            "bytes": 303755591,
+            "exchange": 2.502390987,
+            "seconds": 5.671768045
+          },
+          {
+            "rank": 68,
+            "work": 48708,
+            "bytes": 303741551,
+            "exchange": 2.524463501,
+            "seconds": 5.671795762
+          },
+          {
+            "rank": 69,
+            "work": 48096,
+            "bytes": 303781331,
+            "exchange": 2.545384291,
+            "seconds": 5.672066545
+          },
+          {
+            "rank": 70,
+            "work": 52056,
+            "bytes": 303523931,
+            "exchange": 2.52931541,
+            "seconds": 5.671846457
+          },
+          {
+            "rank": 71,
+            "work": 48276,
+            "bytes": 303769631,
+            "exchange": 2.529067921,
+            "seconds": 5.671966662
+          },
+          {
+            "rank": 72,
+            "work": 49410,
+            "bytes": 303695921,
+            "exchange": 2.539323383,
+            "seconds": 5.671738061
+          },
+          {
+            "rank": 73,
+            "work": 48672,
+            "bytes": 303743891,
+            "exchange": 2.559907978,
+            "seconds": 5.671855809
+          },
+          {
+            "rank": 74,
+            "work": 49032,
+            "bytes": 303720491,
+            "exchange": 2.558794264,
+            "seconds": 5.672053219
+          },
+          {
+            "rank": 75,
+            "work": 48222,
+            "bytes": 303773141,
+            "exchange": 2.561595036,
+            "seconds": 5.671719658
+          },
+          {
+            "rank": 76,
+            "work": 49104,
+            "bytes": 303715811,
+            "exchange": 2.56907175,
+            "seconds": 5.671916699
+          },
+          {
+            "rank": 77,
+            "work": 47412,
+            "bytes": 303825791,
+            "exchange": 2.600910123,
+            "seconds": 5.671977277
+          },
+          {
+            "rank": 78,
+            "work": 52560,
+            "bytes": 303491171,
+            "exchange": 2.605442613,
+            "seconds": 5.671902072
+          },
+          {
+            "rank": 79,
+            "work": 46854,
+            "bytes": 303862061,
+            "exchange": 2.606387,
+            "seconds": 5.672011727
+          },
+          {
+            "rank": 80,
+            "work": 48006,
+            "bytes": 303787181,
+            "exchange": 2.604031043,
+            "seconds": 5.672108944
+          },
+          {
+            "rank": 81,
+            "work": 48726,
+            "bytes": 303740381,
+            "exchange": 2.608190399,
+            "seconds": 5.671994774
+          },
+          {
+            "rank": 82,
+            "work": 48474,
+            "bytes": 303756761,
+            "exchange": 2.621030494,
+            "seconds": 5.671733932
+          },
+          {
+            "rank": 83,
+            "work": 51480,
+            "bytes": 303561371,
+            "exchange": 2.63761902,
+            "seconds": 5.671934234
+          },
+          {
+            "rank": 84,
+            "work": 50976,
+            "bytes": 303594131,
+            "exchange": 2.65547817,
+            "seconds": 5.671921613
+          },
+          {
+            "rank": 85,
+            "work": 46242,
+            "bytes": 303901841,
+            "exchange": 2.693268424,
+            "seconds": 5.671872075
+          },
+          {
+            "rank": 86,
+            "work": 53622,
+            "bytes": 303422141,
+            "exchange": 2.697905216,
+            "seconds": 5.672004332
+          },
+          {
+            "rank": 87,
+            "work": 45234,
+            "bytes": 303967361,
+            "exchange": 2.700413773,
+            "seconds": 5.672008738
+          },
+          {
+            "rank": 88,
+            "work": 52164,
+            "bytes": 303516911,
+            "exchange": 2.707435863,
+            "seconds": 5.671917794
+          },
+          {
+            "rank": 89,
+            "work": 44100,
+            "bytes": 304041071,
+            "exchange": 2.74021827,
+            "seconds": 5.671824165
+          },
+          {
+            "rank": 90,
+            "work": 53334,
+            "bytes": 303440861,
+            "exchange": 2.754454149,
+            "seconds": 5.671871164
+          },
+          {
+            "rank": 91,
+            "work": 45054,
+            "bytes": 303979061,
+            "exchange": 2.760110932,
+            "seconds": 5.671721691
+          },
+          {
+            "rank": 92,
+            "work": 54936,
+            "bytes": 303336731,
+            "exchange": 2.7256214,
+            "seconds": 5.671844288
+          },
+          {
+            "rank": 93,
+            "work": 47574,
+            "bytes": 303815261,
+            "exchange": 2.738162825,
+            "seconds": 5.671789701
+          },
+          {
+            "rank": 94,
+            "work": 51588,
+            "bytes": 303554351,
+            "exchange": 2.769234433,
+            "seconds": 5.671755189
+          },
+          {
+            "rank": 95,
+            "work": 45558,
+            "bytes": 303946301,
+            "exchange": 2.736203594,
+            "seconds": 5.672090918
+          }
+        ],
+        "diagnostics": {
+          "particles": 1024,
+          "samples": 3,
+          "energy_drift": 2.333688797762079e-13,
+          "momentum_drift": 4.870439446712227e-21
+        },
+        "wall": 11.437889307999285,
+        "inputs": {
+          "input.txt": "7acf6a7b006b98b9a2571ee78a2f21ce151aa9cce8d20a51d487cd793aacb481"
+        },
+        "outputs": {
+          "conservation.csv": "5c755cc87751469db13970d9ab0f50fa260ff8515436d413df304a254358351b",
+          "checkpoint.bin": "d573fd441818f3491eddf36ee317e1bb9be1de8c33dc22d4cb204dd387dec932",
+          "particles.csv": "50f39fb756f6996ad9070497a2824d0b8bef427f5c9bdc04bb35f8f9ead6ce02"
+        },
+        "active": 96,
+        "bytes": 29156657765
+      },
+      "passed": true
+    },
+    "lloyd": {
+      "one": {
+        "ranks": 1,
+        "stats": [
+          {
+            "rank": 0,
+            "work": 1,
+            "bytes": 0,
+            "exchange": 5.297e-06,
+            "seconds": 130.251420996
+          }
+        ],
+        "diagnostics": {
+          "epochs": 2,
+          "cells": 125,
+          "reciprocal_faces": 1876,
+          "max_volume_residual": 0.0
+        },
+        "wall": 132.3241229680134,
+        "inputs": {
+          "fields.txt": "55b29c993c86ae2981b5205cf8f5eb80269d4a2defd25443664e344cb3c64d72",
+          "input.txt": "9b00778c5fa89569b214439143c507656e748eb769f2f5d9308fd29c88f4968e"
+        },
+        "outputs": {
+          "mesh.csv": "1c0e79a1a47d71f112f9b74ddec63f1823678c9dd07384990f6dd6386c8d8fda"
+        },
+        "active": 1,
+        "bytes": 0
+      },
+      "multi": {
+        "ranks": 96,
+        "stats": [
+          {
+            "rank": 0,
+            "work": 15,
+            "bytes": 1921309,
+            "exchange": 1.226379989,
+            "seconds": 38.274343018
+          },
+          {
+            "rank": 1,
+            "work": 19,
+            "bytes": 1921911,
+            "exchange": 0.83366366,
+            "seconds": 38.088997901
+          },
+          {
+            "rank": 2,
+            "work": 13,
+            "bytes": 1937565,
+            "exchange": 1.11416955,
+            "seconds": 38.093722644
+          },
+          {
+            "rank": 3,
+            "work": 13,
+            "bytes": 1934525,
+            "exchange": 0.833817639,
+            "seconds": 38.082235603
+          },
+          {
+            "rank": 4,
+            "work": 8,
+            "bytes": 1952770,
+            "exchange": 1.416618486,
+            "seconds": 38.106142028
+          },
+          {
+            "rank": 5,
+            "work": 13,
+            "bytes": 1941405,
+            "exchange": 0.836015427,
+            "seconds": 38.062127856
+          },
+          {
+            "rank": 6,
+            "work": 7,
+            "bytes": 1955459,
+            "exchange": 1.155802134,
+            "seconds": 38.091333537
+          },
+          {
+            "rank": 7,
+            "work": 7,
+            "bytes": 1952579,
+            "exchange": 0.973398564,
+            "seconds": 38.438436284
+          },
+          {
+            "rank": 8,
+            "work": 10,
+            "bytes": 1948032,
+            "exchange": 0.843597991,
+            "seconds": 38.088623815
+          },
+          {
+            "rank": 9,
+            "work": 10,
+            "bytes": 1948512,
+            "exchange": 0.68841125,
+            "seconds": 38.069744942
+          },
+          {
+            "rank": 10,
+            "work": 8,
+            "bytes": 1951010,
+            "exchange": 0.967238681,
+            "seconds": 38.120739074
+          },
+          {
+            "rank": 11,
+            "work": 8,
+            "bytes": 1950850,
+            "exchange": 0.999823438,
+            "seconds": 38.074028473
+          },
+          {
+            "rank": 12,
+            "work": 7,
+            "bytes": 1953859,
+            "exchange": 1.072438273,
+            "seconds": 38.088732742
+          },
+          {
+            "rank": 13,
+            "work": 7,
+            "bytes": 1951299,
+            "exchange": 1.053441295,
+            "seconds": 38.115660911
+          },
+          {
+            "rank": 14,
+            "work": 8,
+            "bytes": 1951970,
+            "exchange": 0.805097542,
+            "seconds": 38.086779115
+          },
+          {
+            "rank": 15,
+            "work": 7,
+            "bytes": 1954659,
+            "exchange": 1.021280814,
+            "seconds": 38.273078283
+          },
+          {
+            "rank": 16,
+            "work": 7,
+            "bytes": 1953859,
+            "exchange": 1.144661136,
+            "seconds": 38.096884111
+          },
+          {
+            "rank": 17,
+            "work": 7,
+            "bytes": 1953219,
+            "exchange": 1.063091454,
+            "seconds": 38.068193357
+          },
+          {
+            "rank": 18,
+            "work": 10,
+            "bytes": 1947072,
+            "exchange": 0.755385897,
+            "seconds": 38.091038849
+          },
+          {
+            "rank": 19,
+            "work": 7,
+            "bytes": 1950979,
+            "exchange": 1.007113227,
+            "seconds": 38.080172718
+          },
+          {
+            "rank": 20,
+            "work": 5,
+            "bytes": 1954917,
+            "exchange": 1.23973562,
+            "seconds": 38.102814823
+          },
+          {
+            "rank": 21,
+            "work": 13,
+            "bytes": 1938205,
+            "exchange": 0.243950299,
+            "seconds": 38.07152803
+          },
+          {
+            "rank": 22,
+            "work": 8,
+            "bytes": 1951330,
+            "exchange": 0.846971792,
+            "seconds": 38.08405415
+          },
+          {
+            "rank": 23,
+            "work": 7,
+            "bytes": 1951779,
+            "exchange": 0.993287099,
+            "seconds": 38.070612309
+          },
+          {
+            "rank": 24,
+            "work": 8,
+            "bytes": 1949250,
+            "exchange": 0.774836557,
+            "seconds": 38.097900512
+          },
+          {
+            "rank": 25,
+            "work": 7,
+            "bytes": 1954179,
+            "exchange": 1.03302456,
+            "seconds": 38.074809183
+          },
+          {
+            "rank": 26,
+            "work": 7,
+            "bytes": 1954499,
+            "exchange": 1.101827247,
+            "seconds": 38.152977089
+          },
+          {
+            "rank": 27,
+            "work": 7,
+            "bytes": 1950019,
+            "exchange": 0.905491561,
+            "seconds": 38.074466099
+          },
+          {
+            "rank": 28,
+            "work": 8,
+            "bytes": 1950690,
+            "exchange": 0.902874063,
+            "seconds": 38.119381581
+          },
+          {
+            "rank": 29,
+            "work": 7,
+            "bytes": 1954499,
+            "exchange": 1.025891175,
+            "seconds": 38.076620409
+          },
+          {
+            "rank": 30,
+            "work": 7,
+            "bytes": 1952419,
+            "exchange": 0.936989552,
+            "seconds": 38.082135232
+          },
+          {
+            "rank": 31,
+            "work": 8,
+            "bytes": 1951010,
+            "exchange": 0.939378017,
+            "seconds": 38.068904985
+          },
+          {
+            "rank": 32,
+            "work": 7,
+            "bytes": 1951779,
+            "exchange": 1.033611403,
+            "seconds": 38.09534916
+          },
+          {
+            "rank": 33,
+            "work": 7,
+            "bytes": 1954179,
+            "exchange": 0.926086952,
+            "seconds": 38.061316812
+          },
+          {
+            "rank": 34,
+            "work": 8,
+            "bytes": 1951810,
+            "exchange": 0.912940239,
+            "seconds": 38.091002185
+          },
+          {
+            "rank": 35,
+            "work": 12,
+            "bytes": 1942334,
+            "exchange": 0.821274294,
+            "seconds": 38.078380579
+          },
+          {
+            "rank": 36,
+            "work": 7,
+            "bytes": 1953699,
+            "exchange": 1.268913069,
+            "seconds": 38.095303468
+          },
+          {
+            "rank": 37,
+            "work": 13,
+            "bytes": 1939485,
+            "exchange": 0.926909601,
+            "seconds": 38.149925413
+          },
+          {
+            "rank": 38,
+            "work": 15,
+            "bytes": 1933787,
+            "exchange": 0.844827848,
+            "seconds": 38.106405343
+          },
+          {
+            "rank": 39,
+            "work": 16,
+            "bytes": 1934778,
+            "exchange": 0.848775659,
+            "seconds": 38.058336429
+          },
+          {
+            "rank": 40,
+            "work": 14,
+            "bytes": 1935836,
+            "exchange": 0.992120544,
+            "seconds": 38.178389584
+          },
+          {
+            "rank": 41,
+            "work": 14,
+            "bytes": 1938716,
+            "exchange": 1.081567304,
+            "seconds": 38.080034308
+          },
+          {
+            "rank": 42,
+            "work": 13,
+            "bytes": 1940125,
+            "exchange": 0.863756361,
+            "seconds": 38.08972318
+          },
+          {
+            "rank": 43,
+            "work": 8,
+            "bytes": 1949890,
+            "exchange": 1.29990319,
+            "seconds": 38.103441274
+          },
+          {
+            "rank": 44,
+            "work": 14,
+            "bytes": 1934716,
+            "exchange": 0.703581809,
+            "seconds": 38.081295656
+          },
+          {
+            "rank": 45,
+            "work": 8,
+            "bytes": 1949890,
+            "exchange": 1.276076392,
+            "seconds": 38.102151176
+          },
+          {
+            "rank": 46,
+            "work": 7,
+            "bytes": 1952099,
+            "exchange": 1.176136369,
+            "seconds": 38.08571189
+          },
+          {
+            "rank": 47,
+            "work": 7,
+            "bytes": 1955779,
+            "exchange": 1.166412712,
+            "seconds": 38.066392016
+          },
+          {
+            "rank": 48,
+            "work": 8,
+            "bytes": 1949570,
+            "exchange": 0.951743947,
+            "seconds": 38.08347737
+          },
+          {
+            "rank": 49,
+            "work": 7,
+            "bytes": 1954179,
+            "exchange": 0.989983842,
+            "seconds": 38.071787339
+          },
+          {
+            "rank": 50,
+            "work": 8,
+            "bytes": 1951170,
+            "exchange": 0.963861733,
+            "seconds": 38.080974757
+          },
+          {
+            "rank": 51,
+            "work": 13,
+            "bytes": 1937725,
+            "exchange": 0.370925782,
+            "seconds": 38.113840301
+          },
+          {
+            "rank": 52,
+            "work": 7,
+            "bytes": 1956099,
+            "exchange": 1.120307311,
+            "seconds": 38.075924407
+          },
+          {
+            "rank": 53,
+            "work": 7,
+            "bytes": 1955779,
+            "exchange": 1.005116755,
+            "seconds": 38.101822206
+          },
+          {
+            "rank": 54,
+            "work": 8,
+            "bytes": 1951170,
+            "exchange": 0.844873812,
+            "seconds": 38.067282806
+          },
+          {
+            "rank": 55,
+            "work": 7,
+            "bytes": 1953059,
+            "exchange": 1.090217767,
+            "seconds": 38.065343399
+          },
+          {
+            "rank": 56,
+            "work": 7,
+            "bytes": 1950819,
+            "exchange": 1.068879084,
+            "seconds": 38.064998335
+          },
+          {
+            "rank": 57,
+            "work": 8,
+            "bytes": 1950370,
+            "exchange": 0.937341301,
+            "seconds": 38.07450388
+          },
+          {
+            "rank": 58,
+            "work": 7,
+            "bytes": 1955299,
+            "exchange": 0.984034136,
+            "seconds": 38.125671911
+          },
+          {
+            "rank": 59,
+            "work": 7,
+            "bytes": 1950179,
+            "exchange": 1.066994108,
+            "seconds": 38.070416226
+          },
+          {
+            "rank": 60,
+            "work": 7,
+            "bytes": 1954499,
+            "exchange": 1.081359829,
+            "seconds": 38.078617237
+          },
+          {
+            "rank": 61,
+            "work": 8,
+            "bytes": 1952930,
+            "exchange": 0.841192285,
+            "seconds": 38.07522854
+          },
+          {
+            "rank": 62,
+            "work": 7,
+            "bytes": 1950659,
+            "exchange": 0.983466719,
+            "seconds": 38.064352336
+          },
+          {
+            "rank": 63,
+            "work": 7,
+            "bytes": 1951299,
+            "exchange": 0.98693006,
+            "seconds": 38.074495616
+          },
+          {
+            "rank": 64,
+            "work": 8,
+            "bytes": 1950050,
+            "exchange": 0.936984781,
+            "seconds": 38.056463318
+          },
+          {
+            "rank": 65,
+            "work": 7,
+            "bytes": 1957859,
+            "exchange": 1.045795509,
+            "seconds": 38.081259664
+          },
+          {
+            "rank": 66,
+            "work": 7,
+            "bytes": 1956739,
+            "exchange": 0.93500538,
+            "seconds": 38.098570317
+          },
+          {
+            "rank": 67,
+            "work": 8,
+            "bytes": 1950370,
+            "exchange": 0.918374398,
+            "seconds": 38.068448125
+          },
+          {
+            "rank": 68,
+            "work": 7,
+            "bytes": 1950499,
+            "exchange": 1.112639801,
+            "seconds": 38.141341723
+          },
+          {
+            "rank": 69,
+            "work": 7,
+            "bytes": 1953059,
+            "exchange": 1.03905668,
+            "seconds": 38.057137691
+          },
+          {
+            "rank": 70,
+            "work": 11,
+            "bytes": 1946143,
+            "exchange": 0.602307472,
+            "seconds": 38.061893949
+          },
+          {
+            "rank": 71,
+            "work": 8,
+            "bytes": 1951330,
+            "exchange": 1.009849353,
+            "seconds": 38.108425057
+          },
+          {
+            "rank": 72,
+            "work": 7,
+            "bytes": 1953859,
+            "exchange": 1.043711711,
+            "seconds": 38.070100826
+          },
+          {
+            "rank": 73,
+            "work": 7,
+            "bytes": 1953379,
+            "exchange": 0.939344619,
+            "seconds": 38.0593416
+          },
+          {
+            "rank": 74,
+            "work": 8,
+            "bytes": 1949090,
+            "exchange": 0.766239487,
+            "seconds": 38.070294235
+          },
+          {
+            "rank": 75,
+            "work": 7,
+            "bytes": 1952419,
+            "exchange": 0.980361891,
+            "seconds": 38.118306262
+          },
+          {
+            "rank": 76,
+            "work": 7,
+            "bytes": 1952099,
+            "exchange": 1.068009068,
+            "seconds": 38.076370233
+          },
+          {
+            "rank": 77,
+            "work": 8,
+            "bytes": 1952610,
+            "exchange": 0.955007534,
+            "seconds": 38.052705548
+          },
+          {
+            "rank": 78,
+            "work": 9,
+            "bytes": 1953601,
+            "exchange": 0.887924888,
+            "seconds": 38.334017803
+          },
+          {
+            "rank": 79,
+            "work": 7,
+            "bytes": 1953059,
+            "exchange": 1.063909392,
+            "seconds": 38.071754392
+          },
+          {
+            "rank": 80,
+            "work": 7,
+            "bytes": 1951619,
+            "exchange": 1.067916422,
+            "seconds": 38.072209441
+          },
+          {
+            "rank": 81,
+            "work": 8,
+            "bytes": 1948930,
+            "exchange": 0.884467636,
+            "seconds": 38.060082663
+          },
+          {
+            "rank": 82,
+            "work": 7,
+            "bytes": 1952099,
+            "exchange": 0.965114188,
+            "seconds": 38.068869308
+          },
+          {
+            "rank": 83,
+            "work": 11,
+            "bytes": 1945983,
+            "exchange": 0.692010787,
+            "seconds": 38.101583507
+          },
+          {
+            "rank": 84,
+            "work": 8,
+            "bytes": 1949570,
+            "exchange": 1.039346787,
+            "seconds": 38.058797696
+          },
+          {
+            "rank": 85,
+            "work": 9,
+            "bytes": 1946881,
+            "exchange": 0.758494722,
+            "seconds": 38.119969077
+          },
+          {
+            "rank": 86,
+            "work": 7,
+            "bytes": 1951139,
+            "exchange": 1.057007908,
+            "seconds": 38.071474664
+          },
+          {
+            "rank": 87,
+            "work": 12,
+            "bytes": 1941854,
+            "exchange": 0.933985942,
+            "seconds": 38.076979284
+          },
+          {
+            "rank": 88,
+            "work": 9,
+            "bytes": 1944801,
+            "exchange": 1.134278748,
+            "seconds": 38.172940628
+          },
+          {
+            "rank": 89,
+            "work": 13,
+            "bytes": 1944285,
+            "exchange": 0.917195864,
+            "seconds": 38.053020608
+          },
+          {
+            "rank": 90,
+            "work": 7,
+            "bytes": 1951939,
+            "exchange": 1.344789221,
+            "seconds": 38.063337405
+          },
+          {
+            "rank": 91,
+            "work": 14,
+            "bytes": 1939996,
+            "exchange": 0.754162095,
+            "seconds": 38.070401867
+          },
+          {
+            "rank": 92,
+            "work": 13,
+            "bytes": 1939325,
+            "exchange": 1.015883905,
+            "seconds": 38.117284536
+          },
+          {
+            "rank": 93,
+            "work": 17,
+            "bytes": 1926969,
+            "exchange": 1.008783991,
+            "seconds": 38.065593937
+          },
+          {
+            "rank": 94,
+            "work": 16,
+            "bytes": 1933178,
+            "exchange": 1.004866703,
+            "seconds": 38.065886366
+          },
+          {
+            "rank": 95,
+            "work": 19,
+            "bytes": 1936791,
+            "exchange": 1.028142985,
+            "seconds": 38.060561064
+          }
+        ],
+        "diagnostics": {
+          "epochs": 2,
+          "cells": 125,
+          "reciprocal_faces": 1876,
+          "max_volume_residual": 0.0
+        },
+        "wall": 44.045448709017364,
+        "inputs": {
+          "input.txt": "9b00778c5fa89569b214439143c507656e748eb769f2f5d9308fd29c88f4968e",
+          "fields.txt": "55b29c993c86ae2981b5205cf8f5eb80269d4a2defd25443664e344cb3c64d72"
+        },
+        "outputs": {
+          "mesh.csv": "1c0e79a1a47d71f112f9b74ddec63f1823678c9dd07384990f6dd6386c8d8fda"
+        },
+        "active": 96,
+        "bytes": 187030870
+      },
+      "passed": true
+    },
+    "curl-flux3": {
+      "one": {
+        "ranks": 1,
+        "stats": [
+          {
+            "rank": 0,
+            "work": 2,
+            "bytes": 0,
+            "exchange": 9.412e-06,
+            "seconds": 18.379796728
+          }
+        ],
+        "diagnostics": {
+          "cells": 125,
+          "intensive_mean": [
+            0.5,
+            -0.25,
+            0.125
+          ],
+          "global_extensive_rates": {
+            "dm": -6.733911930671688e-19,
+            "dpx": -3.508410467527312e-18,
+            "dpy": -1.6967763999398144e-17,
+            "dpz": 5.2787093272888e-18,
+            "de": 1.8804131429045468e-17
+          },
+          "adjoint_residual": 3.3306690738754696e-16
+        },
+        "wall": 20.442364388989517,
+        "inputs": {
+          "fields.txt": "90c6249589a06fbdf467d07c103e8b49e9a1273ac1719443677925c6414b89dc",
+          "input.txt": "9b00778c5fa89569b214439143c507656e748eb769f2f5d9308fd29c88f4968e"
+        },
+        "outputs": {
+          "rates.csv": "8affdf8326532da421a195f9e2e9c702daa525a13ee3b9df691e8fde7ec9f6e3",
+          "field-operators.csv": "a1bf347b1a207890e570010ed2da2e6eabb44e1bf0d6d03b0eb8e4a2486e99a7"
+        },
+        "active": 1,
+        "bytes": 0
+      },
+      "multi": {
+        "ranks": 96,
+        "stats": [
+          {
+            "rank": 0,
+            "work": 3,
+            "bytes": 3775111,
+            "exchange": 0.324299556,
+            "seconds": 6.156197893
+          },
+          {
+            "rank": 1,
+            "work": 57,
+            "bytes": 3756056,
+            "exchange": 0.609123745,
+            "seconds": 6.036598809
+          },
+          {
+            "rank": 2,
+            "work": 1,
+            "bytes": 3806221,
+            "exchange": 0.318030256,
+            "seconds": 6.035989618
+          },
+          {
+            "rank": 3,
+            "work": 1,
+            "bytes": 3806541,
+            "exchange": 0.324921064,
+            "seconds": 6.036104121
+          },
+          {
+            "rank": 4,
+            "work": 51,
+            "bytes": 3762554,
+            "exchange": 0.584539772,
+            "seconds": 6.036349767
+          },
+          {
+            "rank": 5,
+            "work": 1,
+            "bytes": 3805901,
+            "exchange": 0.291460397,
+            "seconds": 6.036768607
+          },
+          {
+            "rank": 6,
+            "work": 1,
+            "bytes": 3807181,
+            "exchange": 0.302971734,
+            "seconds": 6.036589798
+          },
+          {
+            "rank": 7,
+            "work": 47,
+            "bytes": 3766436,
+            "exchange": 0.596235902,
+            "seconds": 6.037318292
+          },
+          {
+            "rank": 8,
+            "work": 2,
+            "bytes": 3804332,
+            "exchange": 0.168375135,
+            "seconds": 6.036029692
+          },
+          {
+            "rank": 9,
+            "work": 1,
+            "bytes": 3806061,
+            "exchange": 0.230973851,
+            "seconds": 6.035379834
+          },
+          {
+            "rank": 10,
+            "work": 50,
+            "bytes": 3761563,
+            "exchange": 0.604092191,
+            "seconds": 6.037107385
+          },
+          {
+            "rank": 11,
+            "work": 51,
+            "bytes": 3763874,
+            "exchange": 0.474585192,
+            "seconds": 6.037321588
+          },
+          {
+            "rank": 12,
+            "work": 1,
+            "bytes": 3806221,
+            "exchange": 0.232067993,
+            "seconds": 6.036679635
+          },
+          {
+            "rank": 13,
+            "work": 1,
+            "bytes": 3806221,
+            "exchange": 0.245727355,
+            "seconds": 6.036280505
+          },
+          {
+            "rank": 14,
+            "work": 51,
+            "bytes": 3761010,
+            "exchange": 0.438102873,
+            "seconds": 6.035983982
+          },
+          {
+            "rank": 15,
+            "work": 1,
+            "bytes": 3806861,
+            "exchange": 0.23667276,
+            "seconds": 6.036624264
+          },
+          {
+            "rank": 16,
+            "work": 41,
+            "bytes": 3770390,
+            "exchange": 0.598468389,
+            "seconds": 6.035779622
+          },
+          {
+            "rank": 17,
+            "work": 1,
+            "bytes": 3806861,
+            "exchange": 0.262691008,
+            "seconds": 6.036559992
+          },
+          {
+            "rank": 18,
+            "work": 2,
+            "bytes": 3803692,
+            "exchange": 0.070801751,
+            "seconds": 6.035864506
+          },
+          {
+            "rank": 19,
+            "work": 38,
+            "bytes": 3773311,
+            "exchange": 0.563966021,
+            "seconds": 6.036294473
+          },
+          {
+            "rank": 20,
+            "work": 1,
+            "bytes": 3806541,
+            "exchange": 0.241092351,
+            "seconds": 6.036054187
+          },
+          {
+            "rank": 21,
+            "work": 30,
+            "bytes": 3783721,
+            "exchange": 0.458163561,
+            "seconds": 6.036525846
+          },
+          {
+            "rank": 22,
+            "work": 29,
+            "bytes": 3783642,
+            "exchange": 0.565171464,
+            "seconds": 6.036488799
+          },
+          {
+            "rank": 23,
+            "work": 1,
+            "bytes": 3805901,
+            "exchange": 0.234158704,
+            "seconds": 6.035668749
+          },
+          {
+            "rank": 24,
+            "work": 48,
+            "bytes": 3764747,
+            "exchange": 0.424181978,
+            "seconds": 6.036171913
+          },
+          {
+            "rank": 25,
+            "work": 1,
+            "bytes": 3807341,
+            "exchange": 0.230714077,
+            "seconds": 6.03632048
+          },
+          {
+            "rank": 26,
+            "work": 41,
+            "bytes": 3770670,
+            "exchange": 0.593321562,
+            "seconds": 6.035956896
+          },
+          {
+            "rank": 27,
+            "work": 44,
+            "bytes": 3770133,
+            "exchange": 0.5775743,
+            "seconds": 6.036175648
+          },
+          {
+            "rank": 28,
+            "work": 52,
+            "bytes": 3765520,
+            "exchange": 0.420898952,
+            "seconds": 6.03695338
+          },
+          {
+            "rank": 29,
+            "work": 29,
+            "bytes": 3786594,
+            "exchange": 0.561403945,
+            "seconds": 6.035984459
+          },
+          {
+            "rank": 30,
+            "work": 47,
+            "bytes": 3767676,
+            "exchange": 0.556348253,
+            "seconds": 6.03620997
+          },
+          {
+            "rank": 31,
+            "work": 45,
+            "bytes": 3767900,
+            "exchange": 0.445730098,
+            "seconds": 6.036219094
+          },
+          {
+            "rank": 32,
+            "work": 38,
+            "bytes": 3774751,
+            "exchange": 0.57254136,
+            "seconds": 6.035743019
+          },
+          {
+            "rank": 33,
+            "work": 57,
+            "bytes": 3760335,
+            "exchange": 0.570400549,
+            "seconds": 6.036549631
+          },
+          {
+            "rank": 34,
+            "work": 40,
+            "bytes": 3776372,
+            "exchange": 0.475051048,
+            "seconds": 6.035686948
+          },
+          {
+            "rank": 35,
+            "work": 41,
+            "bytes": 3772678,
+            "exchange": 0.608797649,
+            "seconds": 6.037071058
+          },
+          {
+            "rank": 36,
+            "work": 41,
+            "bytes": 3773158,
+            "exchange": 0.566795238,
+            "seconds": 6.036160578
+          },
+          {
+            "rank": 37,
+            "work": 51,
+            "bytes": 3767465,
+            "exchange": 0.623733035,
+            "seconds": 6.036894707
+          },
+          {
+            "rank": 38,
+            "work": 34,
+            "bytes": 3782558,
+            "exchange": 0.479932521,
+            "seconds": 6.036437263
+          },
+          {
+            "rank": 39,
+            "work": 72,
+            "bytes": 3744410,
+            "exchange": 0.571290483,
+            "seconds": 6.036693798
+          },
+          {
+            "rank": 40,
+            "work": 58,
+            "bytes": 3763773,
+            "exchange": 0.618273274,
+            "seconds": 6.035614996
+          },
+          {
+            "rank": 41,
+            "work": 47,
+            "bytes": 3772144,
+            "exchange": 0.540244156,
+            "seconds": 6.03674587
+          },
+          {
+            "rank": 42,
+            "work": 63,
+            "bytes": 3754837,
+            "exchange": 0.635931822,
+            "seconds": 6.037225308
+          },
+          {
+            "rank": 43,
+            "work": 45,
+            "bytes": 3773843,
+            "exchange": 0.639778321,
+            "seconds": 6.035868446
+          },
+          {
+            "rank": 44,
+            "work": 55,
+            "bytes": 3762495,
+            "exchange": 0.577076965,
+            "seconds": 6.036823029
+          },
+          {
+            "rank": 45,
+            "work": 38,
+            "bytes": 3773775,
+            "exchange": 0.636666595,
+            "seconds": 6.036566967
+          },
+          {
+            "rank": 46,
+            "work": 57,
+            "bytes": 3762015,
+            "exchange": 0.650529224,
+            "seconds": 6.037186973
+          },
+          {
+            "rank": 47,
+            "work": 41,
+            "bytes": 3773782,
+            "exchange": 0.64391219,
+            "seconds": 6.036247415
+          },
+          {
+            "rank": 48,
+            "work": 24,
+            "bytes": 3787611,
+            "exchange": 0.575561007,
+            "seconds": 6.023567469
+          },
+          {
+            "rank": 49,
+            "work": 51,
+            "bytes": 3770305,
+            "exchange": 0.67246053,
+            "seconds": 6.02284407
+          },
+          {
+            "rank": 50,
+            "work": 57,
+            "bytes": 3758983,
+            "exchange": 0.647417043,
+            "seconds": 6.023557995
+          },
+          {
+            "rank": 51,
+            "work": 21,
+            "bytes": 3790212,
+            "exchange": 0.585672583,
+            "seconds": 6.01072115
+          },
+          {
+            "rank": 52,
+            "work": 32,
+            "bytes": 3780809,
+            "exchange": 0.672427119,
+            "seconds": 6.023417024
+          },
+          {
+            "rank": 53,
+            "work": 35,
+            "bytes": 3778616,
+            "exchange": 0.626220101,
+            "seconds": 6.010526245
+          },
+          {
+            "rank": 54,
+            "work": 45,
+            "bytes": 3767156,
+            "exchange": 0.492382456,
+            "seconds": 6.023228
+          },
+          {
+            "rank": 55,
+            "work": 47,
+            "bytes": 3765940,
+            "exchange": 0.62371418,
+            "seconds": 6.023344076
+          },
+          {
+            "rank": 56,
+            "work": 1,
+            "bytes": 3806221,
+            "exchange": 0.279628994,
+            "seconds": 6.022957287
+          },
+          {
+            "rank": 57,
+            "work": 48,
+            "bytes": 3767003,
+            "exchange": 0.499949484,
+            "seconds": 6.011051415
+          },
+          {
+            "rank": 58,
+            "work": 38,
+            "bytes": 3776551,
+            "exchange": 0.624819333,
+            "seconds": 6.022850738
+          },
+          {
+            "rank": 59,
+            "work": 50,
+            "bytes": 3762067,
+            "exchange": 0.621489688,
+            "seconds": 6.024066858
+          },
+          {
+            "rank": 60,
+            "work": 32,
+            "bytes": 3784409,
+            "exchange": 0.635215078,
+            "seconds": 6.023309772
+          },
+          {
+            "rank": 61,
+            "work": 45,
+            "bytes": 3769316,
+            "exchange": 0.499948505,
+            "seconds": 6.023353256
+          },
+          {
+            "rank": 62,
+            "work": 96,
+            "bytes": 3720026,
+            "exchange": 0.56203376,
+            "seconds": 6.023773893
+          },
+          {
+            "rank": 63,
+            "work": 26,
+            "bytes": 3788307,
+            "exchange": 0.567991812,
+            "seconds": 6.011245898
+          },
+          {
+            "rank": 64,
+            "work": 42,
+            "bytes": 3769725,
+            "exchange": 0.444469425,
+            "seconds": 6.023743252
+          },
+          {
+            "rank": 65,
+            "work": 35,
+            "bytes": 3778528,
+            "exchange": 0.587687636,
+            "seconds": 6.023240731
+          },
+          {
+            "rank": 66,
+            "work": 44,
+            "bytes": 3769685,
+            "exchange": 0.581419859,
+            "seconds": 6.022946549
+          },
+          {
+            "rank": 67,
+            "work": 49,
+            "bytes": 3769033,
+            "exchange": 0.451366575,
+            "seconds": 6.023214902
+          },
+          {
+            "rank": 68,
+            "work": 61,
+            "bytes": 3756876,
+            "exchange": 0.565083603,
+            "seconds": 6.024249911
+          },
+          {
+            "rank": 69,
+            "work": 51,
+            "bytes": 3764801,
+            "exchange": 0.57976651,
+            "seconds": 6.023489984
+          },
+          {
+            "rank": 70,
+            "work": 57,
+            "bytes": 3758895,
+            "exchange": 0.565640722,
+            "seconds": 6.023138191
+          },
+          {
+            "rank": 71,
+            "work": 39,
+            "bytes": 3770638,
+            "exchange": 0.437741631,
+            "seconds": 6.022973241
+          },
+          {
+            "rank": 72,
+            "work": 70,
+            "bytes": 3750785,
+            "exchange": 0.581199084,
+            "seconds": 6.023304338
+          },
+          {
+            "rank": 73,
+            "work": 66,
+            "bytes": 3751284,
+            "exchange": 0.566326014,
+            "seconds": 6.023658392
+          },
+          {
+            "rank": 74,
+            "work": 69,
+            "bytes": 3754135,
+            "exchange": 0.409716718,
+            "seconds": 6.024261629
+          },
+          {
+            "rank": 75,
+            "work": 65,
+            "bytes": 3757729,
+            "exchange": 0.580681672,
+            "seconds": 6.023545735
+          },
+          {
+            "rank": 76,
+            "work": 50,
+            "bytes": 3774102,
+            "exchange": 0.589253,
+            "seconds": 6.024155337
+          },
+          {
+            "rank": 77,
+            "work": 80,
+            "bytes": 3737829,
+            "exchange": 0.462246638,
+            "seconds": 6.023338632
+          },
+          {
+            "rank": 78,
+            "work": 63,
+            "bytes": 3755253,
+            "exchange": 0.60200261,
+            "seconds": 6.024206437
+          },
+          {
+            "rank": 79,
+            "work": 46,
+            "bytes": 3778321,
+            "exchange": 0.598038938,
+            "seconds": 6.024162486
+          },
+          {
+            "rank": 80,
+            "work": 64,
+            "bytes": 3758275,
+            "exchange": 0.567492729,
+            "seconds": 6.023149269
+          },
+          {
+            "rank": 81,
+            "work": 79,
+            "bytes": 3738295,
+            "exchange": 0.474080648,
+            "seconds": 6.024283868
+          },
+          {
+            "rank": 82,
+            "work": 23,
+            "bytes": 3790988,
+            "exchange": 0.568165884,
+            "seconds": 6.023814383
+          },
+          {
+            "rank": 83,
+            "work": 45,
+            "bytes": 3772163,
+            "exchange": 0.597570582,
+            "seconds": 6.022902192
+          },
+          {
+            "rank": 84,
+            "work": 36,
+            "bytes": 3776503,
+            "exchange": 0.477897971,
+            "seconds": 6.023998923
+          },
+          {
+            "rank": 85,
+            "work": 57,
+            "bytes": 3761111,
+            "exchange": 0.573980485,
+            "seconds": 6.023534618
+          },
+          {
+            "rank": 86,
+            "work": 29,
+            "bytes": 3783410,
+            "exchange": 0.582109756,
+            "seconds": 6.023923712
+          },
+          {
+            "rank": 87,
+            "work": 30,
+            "bytes": 3782033,
+            "exchange": 0.547267741,
+            "seconds": 6.023235967
+          },
+          {
+            "rank": 88,
+            "work": 60,
+            "bytes": 3756750,
+            "exchange": 0.58429825,
+            "seconds": 6.023955677
+          },
+          {
+            "rank": 89,
+            "work": 29,
+            "bytes": 3786194,
+            "exchange": 0.644232944,
+            "seconds": 6.023144355
+          },
+          {
+            "rank": 90,
+            "work": 44,
+            "bytes": 3768389,
+            "exchange": 0.623754926,
+            "seconds": 6.023446734
+          },
+          {
+            "rank": 91,
+            "work": 45,
+            "bytes": 3769500,
+            "exchange": 0.51165048,
+            "seconds": 6.023752712
+          },
+          {
+            "rank": 92,
+            "work": 53,
+            "bytes": 3761442,
+            "exchange": 0.626507388,
+            "seconds": 6.023592091
+          },
+          {
+            "rank": 93,
+            "work": 41,
+            "bytes": 3772366,
+            "exchange": 0.660700104,
+            "seconds": 6.023017057
+          },
+          {
+            "rank": 94,
+            "work": 30,
+            "bytes": 3785121,
+            "exchange": 0.608738832,
+            "seconds": 6.023753847
+          },
+          {
+            "rank": 95,
+            "work": 35,
+            "bytes": 3780896,
+            "exchange": 0.677340182,
+            "seconds": 6.023002766
+          }
+        ],
+        "diagnostics": {
+          "cells": 125,
+          "intensive_mean": [
+            0.5,
+            -0.25,
+            0.125
+          ],
+          "global_extensive_rates": {
+            "dm": -6.733911930671688e-19,
+            "dpx": -3.508410467527312e-18,
+            "dpy": -1.6967763999398144e-17,
+            "dpz": 5.2787093272888e-18,
+            "de": 1.8804131429045468e-17
+          },
+          "adjoint_residual": 3.3306690738754696e-16
+        },
+        "wall": 12.185592549998546,
+        "inputs": {
+          "input.txt": "9b00778c5fa89569b214439143c507656e748eb769f2f5d9308fd29c88f4968e",
+          "fields.txt": "90c6249589a06fbdf467d07c103e8b49e9a1273ac1719443677925c6414b89dc"
+        },
+        "outputs": {
+          "rates.csv": "8affdf8326532da421a195f9e2e9c702daa525a13ee3b9df691e8fde7ec9f6e3",
+          "field-operators.csv": "a1bf347b1a207890e570010ed2da2e6eabb44e1bf0d6d03b0eb8e4a2486e99a7"
+        },
+        "active": 96,
+        "bytes": 362339762
+      },
+      "passed": true
+    },
+    "alfven": {
+      "one": {
+        "ranks": 1,
+        "stats": [
+          {
+            "rank": 0,
+            "work": 0,
+            "bytes": 0,
+            "exchange": 0.0,
+            "seconds": 2.545095398
+          }
+        ],
+        "diagnostics": {
+          "cells": 4096,
+          "volume": 1.0,
+          "conserved": {
+            "mass": 1.0,
+            "px": 1.0751904537690511e-19,
+            "py": -2.1048768739269363e-19,
+            "pz": -1.3692287592365765e-18,
+            "energy": 0.6599622334174796
+          }
+        },
+        "wall": 4.6230584339937195,
+        "inputs": {},
+        "outputs": {
+          "cells.csv": "3f1d2488b6189e10e082e6ec76371fece5b31f2e283e11797977154d1be9a4c4",
+          "checkpoint.bin": "b1084d748a7ceaf1e0a73265dee2f30f56883cb5ccb765bca81b4bfaf2694f90"
+        },
+        "active": 0,
+        "bytes": 0
+      },
+      "multi": {
+        "ranks": 96,
+        "stats": [
+          {
+            "rank": 0,
+            "work": 11068,
+            "bytes": 50898362,
+            "exchange": 0.300724001,
+            "seconds": 1.355938475
+          },
+          {
+            "rank": 1,
+            "work": 10807,
+            "bytes": 50911846,
+            "exchange": 0.298679477,
+            "seconds": 1.100165986
+          },
+          {
+            "rank": 2,
+            "work": 11013,
+            "bytes": 50909032,
+            "exchange": 0.308218357,
+            "seconds": 1.100581885
+          },
+          {
+            "rank": 3,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.305247586,
+            "seconds": 1.101342334
+          },
+          {
+            "rank": 4,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.332769711,
+            "seconds": 1.100833219
+          },
+          {
+            "rank": 5,
+            "work": 11048,
+            "bytes": 50902242,
+            "exchange": 0.325888996,
+            "seconds": 1.10089056
+          },
+          {
+            "rank": 6,
+            "work": 11028,
+            "bytes": 50906122,
+            "exchange": 0.329137913,
+            "seconds": 1.10163521
+          },
+          {
+            "rank": 7,
+            "work": 10807,
+            "bytes": 50911846,
+            "exchange": 0.325505096,
+            "seconds": 1.100659841
+          },
+          {
+            "rank": 8,
+            "work": 11013,
+            "bytes": 50909032,
+            "exchange": 0.360043974,
+            "seconds": 1.100993358
+          },
+          {
+            "rank": 9,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.359377474,
+            "seconds": 1.100238366
+          },
+          {
+            "rank": 10,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.362035749,
+            "seconds": 1.10026473
+          },
+          {
+            "rank": 11,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.349183209,
+            "seconds": 1.100911378
+          },
+          {
+            "rank": 12,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.349566983,
+            "seconds": 1.100627169
+          },
+          {
+            "rank": 13,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.346481095,
+            "seconds": 1.101032488
+          },
+          {
+            "rank": 14,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.348361987,
+            "seconds": 1.101241127
+          },
+          {
+            "rank": 15,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.343776079,
+            "seconds": 1.100486191
+          },
+          {
+            "rank": 16,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.245687514,
+            "seconds": 1.100816481
+          },
+          {
+            "rank": 17,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.236737798,
+            "seconds": 1.100401098
+          },
+          {
+            "rank": 18,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.246784611,
+            "seconds": 1.100504802
+          },
+          {
+            "rank": 19,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.24893933,
+            "seconds": 1.101859359
+          },
+          {
+            "rank": 20,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.263313576,
+            "seconds": 1.101781263
+          },
+          {
+            "rank": 21,
+            "work": 11013,
+            "bytes": 50909032,
+            "exchange": 0.257083989,
+            "seconds": 1.100916292
+          },
+          {
+            "rank": 22,
+            "work": 10807,
+            "bytes": 50911846,
+            "exchange": 0.260110363,
+            "seconds": 1.101807137
+          },
+          {
+            "rank": 23,
+            "work": 11028,
+            "bytes": 50906122,
+            "exchange": 0.253620302,
+            "seconds": 1.100891417
+          },
+          {
+            "rank": 24,
+            "work": 11048,
+            "bytes": 50902242,
+            "exchange": 0.259799822,
+            "seconds": 1.101400152
+          },
+          {
+            "rank": 25,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.26927411,
+            "seconds": 1.101223002
+          },
+          {
+            "rank": 26,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.263544471,
+            "seconds": 1.100935147
+          },
+          {
+            "rank": 27,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.263527023,
+            "seconds": 1.101200599
+          },
+          {
+            "rank": 28,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.279361373,
+            "seconds": 1.101889725
+          },
+          {
+            "rank": 29,
+            "work": 11048,
+            "bytes": 50902242,
+            "exchange": 0.280669972,
+            "seconds": 1.100663845
+          },
+          {
+            "rank": 30,
+            "work": 11028,
+            "bytes": 50906122,
+            "exchange": 0.296526742,
+            "seconds": 1.100127763
+          },
+          {
+            "rank": 31,
+            "work": 10807,
+            "bytes": 50911846,
+            "exchange": 0.287110333,
+            "seconds": 1.101274576
+          },
+          {
+            "rank": 32,
+            "work": 10973,
+            "bytes": 50916792,
+            "exchange": 0.163426661,
+            "seconds": 1.1008823
+          },
+          {
+            "rank": 33,
+            "work": 10968,
+            "bytes": 50917762,
+            "exchange": 0.17337541,
+            "seconds": 1.100762234
+          },
+          {
+            "rank": 34,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.162536275,
+            "seconds": 1.100123086
+          },
+          {
+            "rank": 35,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.161017879,
+            "seconds": 1.101531106
+          },
+          {
+            "rank": 36,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.170634983,
+            "seconds": 1.100999028
+          },
+          {
+            "rank": 37,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.168858314,
+            "seconds": 1.100723485
+          },
+          {
+            "rank": 38,
+            "work": 10968,
+            "bytes": 50917762,
+            "exchange": 0.174545582,
+            "seconds": 1.100507209
+          },
+          {
+            "rank": 39,
+            "work": 10968,
+            "bytes": 50917762,
+            "exchange": 0.178656829,
+            "seconds": 1.100167313
+          },
+          {
+            "rank": 40,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.188847787,
+            "seconds": 1.100400911
+          },
+          {
+            "rank": 41,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.197230176,
+            "seconds": 1.100421175
+          },
+          {
+            "rank": 42,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.197269187,
+            "seconds": 1.101610973
+          },
+          {
+            "rank": 43,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.18164363,
+            "seconds": 1.101357309
+          },
+          {
+            "rank": 44,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.217222636,
+            "seconds": 1.10118872
+          },
+          {
+            "rank": 45,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.222897388,
+            "seconds": 1.100687633
+          },
+          {
+            "rank": 46,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.222410955,
+            "seconds": 1.100584593
+          },
+          {
+            "rank": 47,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.215175721,
+            "seconds": 1.100937171
+          },
+          {
+            "rank": 48,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.273726098,
+            "seconds": 1.10083208
+          },
+          {
+            "rank": 49,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.278841853,
+            "seconds": 1.100494928
+          },
+          {
+            "rank": 50,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.283558467,
+            "seconds": 1.100277803
+          },
+          {
+            "rank": 51,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.282471781,
+            "seconds": 1.101646555
+          },
+          {
+            "rank": 52,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.296908171,
+            "seconds": 1.100452246
+          },
+          {
+            "rank": 53,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.296189897,
+            "seconds": 1.101406289
+          },
+          {
+            "rank": 54,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.302559278,
+            "seconds": 1.100582282
+          },
+          {
+            "rank": 55,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.305012701,
+            "seconds": 1.101818201
+          },
+          {
+            "rank": 56,
+            "work": 10968,
+            "bytes": 50917762,
+            "exchange": 0.337408512,
+            "seconds": 1.101717787
+          },
+          {
+            "rank": 57,
+            "work": 10968,
+            "bytes": 50917762,
+            "exchange": 0.349394966,
+            "seconds": 1.101029371
+          },
+          {
+            "rank": 58,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.333457005,
+            "seconds": 1.101215911
+          },
+          {
+            "rank": 59,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.327372424,
+            "seconds": 1.101757403
+          },
+          {
+            "rank": 60,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.324710015,
+            "seconds": 1.100388557
+          },
+          {
+            "rank": 61,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.336173713,
+            "seconds": 1.10065999
+          },
+          {
+            "rank": 62,
+            "work": 10968,
+            "bytes": 50917762,
+            "exchange": 0.343364693,
+            "seconds": 1.101913201
+          },
+          {
+            "rank": 63,
+            "work": 10963,
+            "bytes": 50918732,
+            "exchange": 0.33824719,
+            "seconds": 1.100929611
+          },
+          {
+            "rank": 64,
+            "work": 10697,
+            "bytes": 50933186,
+            "exchange": 0.232924539,
+            "seconds": 1.100889083
+          },
+          {
+            "rank": 65,
+            "work": 10988,
+            "bytes": 50913882,
+            "exchange": 0.237246464,
+            "seconds": 1.101789237
+          },
+          {
+            "rank": 66,
+            "work": 10968,
+            "bytes": 50917762,
+            "exchange": 0.231063823,
+            "seconds": 1.101810121
+          },
+          {
+            "rank": 67,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.237560481,
+            "seconds": 1.100561252
+          },
+          {
+            "rank": 68,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.250227545,
+            "seconds": 1.101417498
+          },
+          {
+            "rank": 69,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.239078012,
+            "seconds": 1.101541117
+          },
+          {
+            "rank": 70,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.242220945,
+            "seconds": 1.101095249
+          },
+          {
+            "rank": 71,
+            "work": 10968,
+            "bytes": 50917762,
+            "exchange": 0.244131865,
+            "seconds": 1.101392987
+          },
+          {
+            "rank": 72,
+            "work": 10988,
+            "bytes": 50913882,
+            "exchange": 0.288349935,
+            "seconds": 1.100767646
+          },
+          {
+            "rank": 73,
+            "work": 10697,
+            "bytes": 50933186,
+            "exchange": 0.298795922,
+            "seconds": 1.101015424
+          },
+          {
+            "rank": 74,
+            "work": 11003,
+            "bytes": 50910972,
+            "exchange": 0.300391643,
+            "seconds": 1.100625683
+          },
+          {
+            "rank": 75,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.284124942,
+            "seconds": 1.100529264
+          },
+          {
+            "rank": 76,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.307860156,
+            "seconds": 1.100522748
+          },
+          {
+            "rank": 77,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.310241953,
+            "seconds": 1.100464797
+          },
+          {
+            "rank": 78,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.302458747,
+            "seconds": 1.100473308
+          },
+          {
+            "rank": 79,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.29715388,
+            "seconds": 1.101196519
+          },
+          {
+            "rank": 80,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.16466066,
+            "seconds": 1.101253803
+          },
+          {
+            "rank": 81,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.172125817,
+            "seconds": 1.100373778
+          },
+          {
+            "rank": 82,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.173333306,
+            "seconds": 1.100202489
+          },
+          {
+            "rank": 83,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.173081658,
+            "seconds": 1.100764174
+          },
+          {
+            "rank": 84,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.187226728,
+            "seconds": 1.101620793
+          },
+          {
+            "rank": 85,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.193098585,
+            "seconds": 1.100457595
+          },
+          {
+            "rank": 86,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.186619564,
+            "seconds": 1.100567478
+          },
+          {
+            "rank": 87,
+            "work": 11013,
+            "bytes": 50909032,
+            "exchange": 0.199739579,
+            "seconds": 1.100418837
+          },
+          {
+            "rank": 88,
+            "work": 10807,
+            "bytes": 50911846,
+            "exchange": 0.207638882,
+            "seconds": 1.100528897
+          },
+          {
+            "rank": 89,
+            "work": 11028,
+            "bytes": 50906122,
+            "exchange": 0.215906701,
+            "seconds": 1.101721396
+          },
+          {
+            "rank": 90,
+            "work": 11048,
+            "bytes": 50902242,
+            "exchange": 0.212677315,
+            "seconds": 1.100995563
+          },
+          {
+            "rank": 91,
+            "work": 10752,
+            "bytes": 50922516,
+            "exchange": 0.210699625,
+            "seconds": 1.100985242
+          },
+          {
+            "rank": 92,
+            "work": 11008,
+            "bytes": 50910002,
+            "exchange": 0.235466409,
+            "seconds": 1.101667308
+          },
+          {
+            "rank": 93,
+            "work": 11003,
+            "bytes": 50910972,
+            "exchange": 0.233629065,
+            "seconds": 1.101464733
+          },
+          {
+            "rank": 94,
+            "work": 10697,
+            "bytes": 50933186,
+            "exchange": 0.255347084,
+            "seconds": 1.100886707
+          },
+          {
+            "rank": 95,
+            "work": 11028,
+            "bytes": 50906122,
+            "exchange": 0.241658739,
+            "seconds": 1.100541338
+          }
+        ],
+        "diagnostics": {
+          "cells": 4096,
+          "volume": 1.0,
+          "conserved": {
+            "mass": 1.0,
+            "px": 1.0751904537690511e-19,
+            "py": -2.1048768739269363e-19,
+            "pz": -1.3692287592365765e-18,
+            "energy": 0.6599622334174796
+          }
+        },
+        "wall": 7.0778509590018075,
+        "inputs": {},
+        "outputs": {
+          "cells.csv": "3f1d2488b6189e10e082e6ec76371fece5b31f2e283e11797977154d1be9a4c4",
+          "checkpoint.bin": "b1084d748a7ceaf1e0a73265dee2f30f56883cb5ccb765bca81b4bfaf2694f90"
+        },
+        "active": 96,
+        "bytes": 4887760640
+      },
+      "passed": true
+    }
+  }
+}

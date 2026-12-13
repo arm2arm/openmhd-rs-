@@ -30,6 +30,11 @@ triangular-shaped-cloud assignment and comoving spline softening. Its
 smoothing length is 1.5 force cells and the direct correction extends to
 the larger of eight smoothing lengths and the spline radius.
 
+The experimental [mutual TreePM solver](C1_TREEPM.md) uses
+`--treepm-quadrupole EPS THETA` with the same TSC mesh and an octree
+for the short-range term. [Force and block-clock comparisons](../benchmarks/cosmology/treepm/README.md)
+measure opening and timestep errors separately.
+
 The controls cover periodic Poisson modes, analytic expansion and drift,
 linear growth and refinement, softened pairs, coincident particles,
 synchronized restart and the parallel force gather. The periodic
@@ -37,6 +42,26 @@ collisionless reference and the existing isolated-gravity and MHD drivers
 have separate entry points and validation gates.
 
 [Frozen C1 foundation source](https://github.com/arm2arm/openmhd-rs-/tree/5dafe52c39136caa2e362016ea2b46c51964e300/crates/cosmology)
+
+## Planar collapse at 50 Mpc/h
+
+Use `--planar-pm` after the optional thread count to integrate a
+z-invariant density in the same expanding background. Supply one row per
+column with its integrated mass and zero z and z momentum. The total
+mass normalization stays unchanged. The solver uses only x and y FFTs
+and retains the original spectral gradient, CIC and shared step.
+The [six-case experiment](../benchmarks/cosmology/planar/README.md)
+checks 64² particle collapse, uniform expansion, linear growth and
+sensitivity to timesteps and resolution. It does not enter the matched
+3D verdicts below.
+
+[![Simulated particles and measured density](images/c1_planar_20261212/collapse.png)](images/c1_planar_20261212/collapse.mp4)
+
+The [planar gas extension](../benchmarks/cosmology/planar-gas/README.md)
+couples a moving Voronoi gas to the same 64² realization, with 84% of
+the mass left in collisionless matter. This pilot uses synchronized time
+and PM alone. Its cell insertions change gas resolution while the
+gravitational spacing stays fixed.
 
 ## Replay the matched GADGET-4 verdicts
 
@@ -74,6 +99,30 @@ timestep comparisons passed all registered power bands, while the OpenMHD-RS
 timestep comparison passed one of twelve. Issue #66 remains open.
 [32³ verification](https://github.com/arm2arm/openmhd-rs-/blob/3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af/tests/reference/c1_periodic_dark_matter/3ebd072099/matched-box32/verification.json) ·
 [64³ verification](https://github.com/arm2arm/openmhd-rs-/blob/3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af/tests/reference/c1_periodic_dark_matter/6542b4e3b/matched-box64-slurm/verification.json)
+
+### What to investigate first
+
+The 13 December replay of the archived 64³ campaign isolates the largest
+sensitivity in the time integration. At $a=1$ the 12–16 mode band gives
+the following signed differences, computed as $100(P_1/P_2-1)$.
+[Resolved protocol](https://github.com/arm2arm/openmhd-rs-/blob/3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af/tests/reference/c1_periodic_dark_matter/6542b4e3b/matched-box64-slurm/resolved-protocol.json)
+· [Epoch measurements](https://github.com/arm2arm/openmhd-rs-/blob/3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af/tests/reference/c1_periodic_dark_matter/6542b4e3b/matched-box64-slurm/epoch-3.json)
+
+| First run | Reference | Final high band | Passing bands across epochs |
+| --- | --- | ---: | ---: |
+| PM 256³, max Δ ln a = 0.01 | PM 512³, 0.01 | −0.46% | 12/12 |
+| PM 512³, 0.01 | PM 512³, 0.005 | −15.70% | 1/12 |
+| PM 512³, 0.005 | GADGET-4 force reference | −14.22% | 6/12 |
+
+Keep initial phases, assignment, PM grid and softening fixed. Compare
+short nonlinear restart windows with another halving of the common
+interval, then test short-range subcycling with identical PM endpoints.
+Measure phase coherence, velocities, power and halo membership. These
+ratios demonstrate sensitivity. They cannot assign all of the matched
+error to the clock or establish that a smaller step alone will pass.
+The [new two-component tests](../benchmarks/cosmology/coupled-box/RESULTS.md)
+use small perturbations and different softening. They leave this verdict
+unchanged.
 
 To remeasure a prepared epoch from its particle snapshots, use
 `python3 benchmarks/cosmology/review_matched_box.py INPUT_DIRECTORY OUTPUT.json`
@@ -134,3 +183,17 @@ Run the registered replay on the index-only and fused builds, then pass the
 PR #92, index-only and fused replay directories to the
 [equivalence checker](../benchmarks/cosmology/check_gravity_kick_fusion.py).
 [Mac timings, endpoint errors and cluster sizing](https://github.com/arm2arm/openmhd-rs-/pull/93).
+
+## 13 December 2026 UTC · nonlinear restart with individual timesteps
+
+[Measured comparisons and receipts](../benchmarks/cosmology/nonlinear-clock/RESULTS.md)
+cover the 64³ nonlinear snapshot from a = 0.59460 to 0.60601.
+Eight PM intervals and individual short kicks reproduced the early
+trajectory with either direct buckets or a reciprocal octree.
+Opening angles 0, 0.15 and 0.30 passed the original position and
+velocity limits even in the sensitivity check against 122 shared steps.
+Two PM intervals still failed the position limit with both tested
+short-range clocks. The full matched power, halo and temporal checks
+remain outstanding.
+
+![Measured costs and particle errors with shared and individual clocks](images/c1_clock_20261213/clocks.png)

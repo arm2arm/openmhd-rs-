@@ -1,5 +1,5 @@
 <title>OpenMHD-RS Knowledge Graph</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Explore the literature, implementation map and measured progress of OpenMHD-RS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
@@ -155,8 +155,9 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   <header class="top">
     <p class="eyebrow">OpenMHD-RS · literature and development record</p>
     <h1>What OpenMHD-RS is built on</h1>
-    <p class="lede">Every paper, note and standard the repository cites, linked to the Rust code by how often it is referenced, and replayed over the four weeks in which the code was written. Drag the time slider or press Play to watch the literature arrive with the code.</p>
+    <p class="lede">Explore the sources behind the Rust code from 3 November to __SNAP_DATE__. Drag the time slider or press Play to watch the literature arrive with the code.</p>
     <div class="facts" id="facts"></div>
+    <nav aria-label="Record sections"><a href="#results">Recent results</a> · <a href="#map-h">Implementation map</a> · <a href="#table-h">Bibliography</a> · <a href="#media-h">Figures and movie</a></nav>
   </header>
 
   <section class="panel" id="explorer" aria-labelledby="explorer-h">
@@ -186,12 +187,27 @@ figcaption { font-size: 13px; color: var(--ink-2); }
     <div class="legend" id="legend"></div>
   </section>
 
+  <section class="panel" id="results" aria-labelledby="results-h">
+    <div class="panel-head">
+      <h2 id="results-h">Results from 12–13 December</h2>
+      <p class="sub">The source snapshot closes on 12 December. The measurements also include later runs, with their own source revisions in the report.</p>
+    </div>
+    <div class="method">
+      <p><b>3D magnetohydrodynamics.</b> One 28-case REANA campaign recovered all six failed checks with an opt-in method for regular fixed and rigidly translating grids. Deforming grids remain open.</p>
+      <p><b>Time integration.</b> Prescribed two-level clocks showed magnetic orders of 2.01–2.02. Both initial fluid-selected schedules retried steps. After reserving ⅛ of each starting CFL limit, both 16³ repeats passed without retries to t = 1/64.</p>
+      <p><b>Parallel execution.</b> Four small synchronized 3D restarts matched serial bytes after a switch from 96 MPI ranks to 8 ranks with 12 threads each. The cell state remains replicated.</p>
+      <p><b><a href="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html#encounter">Galaxy merger movie and results</a>.</b> Two 10,000-cell disks in live halos met the sampled coalescence criterion at 7.70 Gyr. By 10 Gyr the strongest off-center gas concentration held 1.15% of the gas in a 2 kpc aperture. The isolated disk also contracted substantially. This experiment uses planar isothermal gas and no stars.</p>
+      <p><b>Self-gravity.</b> The planar 50 Mpc/h box reached redshift zero with 4,918 moving gas cells and 4,096 dark matter particles. A separate 64³ particle test compared TreePM forces across ranks. A 3D gas and dark matter evolution remains a target.</p>
+    </div>
+    <a href="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html#december-2026">Read the progress report and see the simulations →</a>
+  </section>
+
   <section class="panel" aria-labelledby="growth-h">
     <div class="panel-head">
       <h2 id="growth-h">How the code grew</h2>
-      <p class="sub">Lines of Rust by subsystem, rebuilt from every commit merged into main. Numbered markers are milestones from the repository; hover for values and click a date to move the graph there.</p>
+      <p class="sub">Lines of Rust by subsystem, rebuilt from the development history. Hover over the numbered milestones for details and click a date to move the graph there.</p>
     </div>
-    <div class="chart-scroll"><svg id="loc" role="img" aria-label="Stacked area chart of lines of Rust by subsystem over November 2026"></svg></div>
+    <div class="chart-scroll"><svg id="loc" role="img" aria-label="Stacked area chart of lines of Rust by subsystem over the project history"></svg></div>
     <div class="legend" id="loc-legend"></div>
   </section>
 
@@ -219,7 +235,7 @@ figcaption { font-size: 13px; color: var(--ink-2); }
     <div class="media">
       <figure>
         <video src="knowledge_graph_evolution.mp4" controls muted loop playsinline preload="metadata"></video>
-        <figcaption>The graph and the code growing together, one frame per six hours from 3 to 30 November 2026.</figcaption>
+        <figcaption>The graph and the code growing together, one frame per six hours from 3 November to __SNAP_DATE__.</figcaption>
       </figure>
       <figure>
         <img src="knowledge_graph.png" alt="Static radial knowledge graph of the works cited by OpenMHD-RS" loading="lazy">
@@ -244,7 +260,7 @@ figcaption { font-size: 13px; color: var(--ink-2); }
 (() => {
   "use strict";
   const D = JSON.parse(document.getElementById("kg-data").textContent);
-  const REPO = "https://github.com/arm2arm/openmhd-rs-/blob/" + D.snapshot + "/";
+  const REPO = "https://github.com/arm2arm/openmhd-rs-/blob/" + D.public + "/";
   const N = D.steps.length;
   const W = Object.fromEntries(D.works.map(w => [w.id, w]));
   const AREA = Object.fromEntries(D.areas.map(a => [a.id, a]));
@@ -272,11 +288,11 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   const nNamed = D.works.length - nCited;
   const nAccepted = D.events.filter(e => e[1] === "accept").length;
   const facts = document.getElementById("facts");
-  [[nCited, "cited works"], [nNamed, "named classic methods"], [fmt(locNow), "lines of Rust"], [fmt(D.nCommits), "commits on main"], [nAccepted, "accepted milestones"]]
+  [[nCited, "cited works"], [nNamed, "named classic methods"], [fmt(locNow), "lines of Rust"], [fmt(D.nCommits), "commits"], [nAccepted, "accepted milestones"]]
     .forEach(([v, l]) => { const s = document.createElement("span"); const b = document.createElement("b"); b.textContent = v; s.append(b, " " + l); facts.append(s); });
   const snap = document.createElement("span");
   snap.className = "mono";
-  snap.textContent = "main @ " + D.snapshot.slice(0, 7) + " · " + fmtDate(Date.parse(D.snapshotTime));
+  snap.textContent = "Development snapshot " + D.snapshot.slice(0, 7) + " · " + fmtDate(Date.parse(D.snapshotTime));
   facts.append(snap);
 
   // ------------------------------------------------------------------ geometry helpers
@@ -313,6 +329,12 @@ figcaption { font-size: 13px; color: var(--ink-2); }
     .attr("stroke-width", d => d.kind === "named" ? 2.2 : 2);
   nodeSel.append("circle").attr("class", "ring-focus").attr("fill", "none").attr("stroke", "none");
   nodeSel.append("circle").attr("class", "hit").attr("r", 13).attr("fill", "transparent");
+  // Keep the inner labels away from dense adjacent spokes, with a guide
+  // connecting each displaced caption to its own marker.
+  const guides = gE.selectAll("line.guide").data(nodesData.filter(d => d.r * RU < 192)).join("line")
+    .attr("class", "guide").attr("x1", px).attr("y1", py)
+    .attr("x2", d => 206 * Math.cos(d.a)).attr("y2", d => -206 * Math.sin(d.a))
+    .attr("stroke", d => col(d.area)).attr("stroke-opacity", .56);
   const labelSel = gL.selectAll("text").data(nodesData, d => d.id).join("text")
     .attr("class", d => "halo" + (d.kind === "named" ? " t2" : ""))
     .attr("font-size", d => d.kind === "named" ? 11.5 : 12.5).attr("font-style", d => d.kind === "named" ? "italic" : null)
@@ -327,8 +349,8 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   gP.append("circle").attr("r", 12).attr("fill", "var(--surface)").attr("stroke", "var(--ink)").attr("stroke-width", 2.6);
   gP.append("circle").attr("r", 6).attr("fill", "var(--ink)");
   gP.append("circle").attr("class", "ring-focus").attr("r", 17).attr("fill", "none").attr("stroke", "none");
-  gP.append("text").attr("y", -42).attr("text-anchor", "middle").attr("font-size", 15).attr("font-weight", 600).attr("class", "halo").text(P.label);
-  gP.append("text").attr("y", -24).attr("text-anchor", "middle").attr("font-size", 12).attr("class", "halo t2").text("the method being implemented");
+  gP.append("text").attr("y", -42).attr("text-anchor", "middle").attr("font-size", 15).attr("font-weight", 600).attr("class", "halo").text("Springel et al.");
+  gP.append("text").attr("y", -24).attr("text-anchor", "middle").attr("font-size", 12).attr("class", "halo t2").text("2026 · primary method");
   gC.append("circle").attr("r", CODE_R).attr("fill", "var(--ink)").attr("stroke", "var(--surface)").attr("stroke-width", 2.5);
   gC.append("text").attr("y", -4).attr("text-anchor", "middle").attr("font-size", 13.5).attr("font-weight", 600).style("fill", "var(--surface)").text("OpenMHD-RS");
   const codeLoc = gC.append("text").attr("y", 14).attr("text-anchor", "middle").attr("font-size", 11).style("fill", "var(--surface)");
@@ -419,8 +441,10 @@ figcaption { font-size: 13px; color: var(--ink-2); }
       details.append(el("h4", null, d.files.length < d.n ? `Top ${d.files.length} of ${d.n} files` : "Files"));
       const ol = el("ol", "files");
       d.files.forEach(([path, n]) => {
-        const li = el("li"); const a = el("a", null, path);
-        a.href = REPO + path; a.target = "_blank"; a.rel = "noopener noreferrer";
+        const li = el("li");
+        const local = D.unlinked.includes(path);
+        const a = el(local ? "span" : "a", null, path + (local ? " (development copy)" : ""));
+        if (!local) { a.href = REPO + path; a.target = "_blank"; a.rel = "noopener noreferrer"; }
         li.append(a, document.createTextNode(" "), el("span", null, `×${n}`)); ol.append(li);
       });
       details.append(ol);
@@ -447,8 +471,9 @@ figcaption { font-size: 13px; color: var(--ink-2); }
     nodeSel.select("circle.ring-focus").attr("r", d => nodeR(d.str[i], d.kind) / 2 + 7)
       .attr("stroke", d => d.id === state.selected ? "var(--ink)" : "none").attr("stroke-width", 1.6);
     gP.select("circle.ring-focus").attr("stroke", state.selected === "P26" ? "var(--ink)" : "none").attr("stroke-width", 1.6);
+    guides.attr("display", d => visible(d) ? null : "none").classed("dimmed", d => !matches(d));
     labelSel.attr("display", d => visible(d) ? null : "none").classed("dimmed", d => !matches(d))
-      .attr("dx", d => { const off = nodeR(d.str[i], d.kind) / 2 + ((d.kind !== "named" && (d.bt.rust || 0) > 0) ? 8 : 5); return Math.cos(d.a) >= -1e-9 ? off : -off; })
+      .attr("dx", d => { const off = Math.max(212 - d.r * RU, nodeR(d.str[i], d.kind) / 2 + ((d.kind !== "named" && (d.bt.rust || 0) > 0) ? 8 : 5)); return Math.cos(d.a) >= -1e-9 ? off : -off; })
       .attr("font-weight", d => d.id === state.selected ? 600 : null);
     const loc = D.loc[i].reduce((a, b) => a + b, 0);
     codeLoc.text(fmt(loc) + " lines");
@@ -526,15 +551,16 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   const LW = 1160, LH = 360, lm = { l: 58, r: 200, t: 52, b: 30 };
   const lsvg = d3.select("#loc").attr("viewBox", `0 0 ${LW} ${LH}`);
   const lx = d3.scaleTime().domain([X0, X1]).range([lm.l, LW - lm.r]);
-  const ly = d3.scaleLinear().domain([0, 62000]).range([LH - lm.b, lm.t]);
+  const peak = d3.max(D.loc, r => d3.sum(r));
+  const ly = d3.scaleLinear().domain([0, peak * 1.06]).nice(5).range([LH - lm.b, lm.t]);
   const stepDates = D.steps.map(s => Date.parse(s));
   const rowsLoc = D.loc.map((r, i) => Object.assign({ t: stepDates[i] }, Object.fromEntries(D.codeOrder.map((k, j) => [k, r[j]]))));
   const stacked = d3.stack().keys(D.codeOrder)(rowsLoc);
-  [0, 20000, 40000, 60000].forEach(v => {
+  ly.ticks(5).forEach(v => {
     lsvg.append("line").attr("class", "gridline").attr("x1", lm.l).attr("x2", LW - lm.r).attr("y1", ly(v)).attr("y2", ly(v));
     lsvg.append("text").attr("class", "t2").attr("x", lm.l - 8).attr("y", ly(v)).attr("dy", "0.32em").attr("text-anchor", "end").attr("font-size", 12).text(v ? (v / 1000) + "k" : "0");
   });
-  const dayTicks = d3.range(X0, X1, 2 * 86400000);
+  const dayTicks = d3.range(X0, X1, 4 * 86400000);
   function xAxis(g, x, y) {
     g.append("line").attr("class", "axisline").attr("x1", x.range()[0]).attr("x2", x.range()[1]).attr("y1", y).attr("y2", y);
     dayTicks.forEach(t => g.append("text").attr("class", "t2").attr("x", x(t)).attr("y", y + 18).attr("text-anchor", "middle").attr("font-size", 12).text(dayFmt.format(new Date(t))));
@@ -625,8 +651,8 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   locLegend.append(el("span", null, "Accepted milestones: " + acc.join(" · ")));
 
   // ------------------------------------------------------------------ implementation map
-  const GROUP_TITLE = { M0: "M0 · specification", M1: "M1 · 2.5D reference", Infra: "Reproducibility", M2: "M2 · 3D moving mesh", M3: "M3 · parallel", G: "G · gravity & galaxies", C: "C · cosmology" };
-  const GROUP_COL = { M0: "var(--ink)", M1: "var(--a-fv)", Infra: "var(--a-std)", M2: "var(--a-geom)", M3: "var(--a-std)", G: "var(--a-grav)", C: "var(--ink-3)" };
+  const GROUP_TITLE = { M0: "M0 · specification", M1: "M1 · 2.5D reference", Infra: "Reproducibility", M2: "M2 · 3D moving mesh", M3: "M3 · parallel", M4: "M4 · individual steps", M6: "M6 · disc physics", G: "G · gravity & galaxies", C: "C · cosmology" };
+  const GROUP_COL = { M0: "var(--ink)", M1: "var(--a-fv)", Infra: "var(--a-std)", M2: "var(--a-geom)", M3: "var(--a-std)", M4: "var(--a-fv)", M6: "var(--ink-3)", G: "var(--a-grav)", C: "var(--ink-3)" };
   const GW = 1160, gm = { l: 300, r: 130, t: 30, b: 34 }, ROW = 23, GAP = 30;
   let yy = gm.t;
   const rows = [];
@@ -737,11 +763,11 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   // ------------------------------------------------------------------ method notes
   const method = document.getElementById("method");
   [
-    ["Snapshot. ", `All counts come from main at ${D.snapshot.slice(0, 7)} (${fmtDate(Date.parse(D.snapshotTime))}), ${D.nCommits} commits since 3 November 2026. Frozen evidence copies of source files, third-party licence texts and the prompt log are left out, so each file is counted once.`],
+    ["Snapshot. ", `The development snapshot is ${D.snapshot.slice(0, 7)} (${fmtDate(Date.parse(D.snapshotTime))}), ${D.nCommits} commits since 3 November 2026. File links point to identical copies at public revision ${D.public.slice(0, 8)}. Other paths are labelled as development copies. Frozen copies, third-party licences and the prompt log are excluded.`],
     ["Which works. ", "A work is included when the repository cites it: by arXiv identifier, DOI, ADS bibcode, a link to its text, an author–year citation, or a short source ID the specifications define (P26, TY13, SH03 and so on). Mentions that only say a method is not used (for example Dedner cleaning, Powell source terms) are not counted. Metadata for the arXiv papers was checked against the arXiv API."],
     ["Named methods. ", "Ten classic methods and benchmarks are named in the code and documents without a citation: Voronoi, Heun, HLL, Rusanov, Brio–Wu, Orszag–Tang, Lloyd, Plummer, Morton order and Neumaier summation. Their original papers are added for context and drawn hollow."],
     ["Strength. ", `The number of files that reference a work, weighted Rust source ×${D.weights.rust}, primary-source records ×${D.weights.source} (inventories of PDFs that were downloaded, hashed and read page by page) and docs, scripts and configs ×1. A method name that exists only because of one paper counts toward it (HLLD for Miyoshi & Kusano, Athena++ for Stone et al., GalIC for Yurin & Springel). The paper-* profile names count toward Springel, Mayer & Pakmor.`],
-    ["History. ", "Development ran on parallel branches merged later, so main's first-parent chain skips most of November. The history is rebuilt by replaying every commit merged into main, with merges as first-parent diffs, in topological order and cut at six-hour steps of author time. The rebuilt final state matches the snapshot in 1,489 of 1,497 text files; the last point is the snapshot itself."],
+    ["History. ", `Each six-hour sample includes commits through that author time, replayed in topological order. Merge resolutions are taken against each parent. Replay reproduces ${fmt(D.replay.identical)} of ${fmt(D.replay.total)} text files. The last sample reads the actual Git tree.`],
     ["Implementation map. ", "Each component is a set of path patterns over the repository. A tick is a commit touching one of its files; status and acceptance dates come from the roadmap and the acceptance records. Cited works per row are those cited in the component's files at the snapshot."],
   ].forEach(([b, t]) => { const p = el("p"); p.append(el("b", null, b), document.createTextNode(t)); method.append(p); });
 

@@ -1,0 +1,272 @@
+{
+  "source": "a211a392c739f567c58012a912a3280388ab5a8d",
+  "binary": "370fefa06cf6b82df9fb23f5edac13a77d39d52404906aa890a2ceb0747056dd",
+  "job": "1722",
+  "preflight": [
+    16,
+    16,
+    13,
+    19
+  ],
+  "runs": {
+    "8-192": {
+      "thermal_bound": {
+        "last_step": 114,
+        "last_a": 0.43074167131582763,
+        "last_plane": 3,
+        "last_min_k": 0.01794146873930667,
+        "minimum": 0.2561781045968663,
+        "last_ratio": 0.2561781045968663,
+        "first_deficit": 0.2511959383373448,
+        "deficit_count": 114
+      },
+      "entropy_warnings": {
+        "minimum_k": 0.017941468739306667,
+        "step": 114,
+        "plane": 3,
+        "local_loss": true,
+        "thermal_deficit": true
+      },
+      "stop": {
+        "mass": 1.1324274851176597e-14,
+        "balance": 7.806255641895632e-18,
+        "face": 7.96611061137722e-17,
+        "kick": 2.693507536465438e-18,
+        "account": 4.870439446712227e-20,
+        "peak": 2.7574605996813328e-05,
+        "residual": 1.041188780632747e-17,
+        "early_dm": 0.003138529722601922,
+        "early_gas": 0.006651573042112849,
+        "minimum_k": 0.34487267614811046,
+        "early_k": 0.8513763251432629,
+        "last_k": 0.34487267614811046,
+        "min_pressure": 1.4622707254975338e-06,
+        "last_a": 0.3971756520646097,
+        "passed": true,
+        "seconds": 1.422867451008642
+      },
+      "finish": {
+        "passed": false,
+        "errors": {
+          "finish": "Error: \"primitive state requires finite values, positive density and pressure\""
+        },
+        "last": 114,
+        "last_a": 0.43074167131582763
+      }
+    },
+    "16-192": {
+      "thermal_bound": {
+        "last_step": 192,
+        "last_a": 0.625,
+        "last_plane": 8,
+        "last_min_k": 0.6598948939854042,
+        "minimum": 0.754312919597796,
+        "last_ratio": 0.754312919597796,
+        "first_deficit": 0.5547086165709841,
+        "deficit_count": 26
+      },
+      "entropy_warnings": {
+        "minimum_k": 0.6598948939854042,
+        "step": 192,
+        "plane": 8,
+        "local_loss": true,
+        "thermal_deficit": true
+      },
+      "stop": {
+        "mass": 9.048317650695026e-14,
+        "balance": 5.312590645178972e-17,
+        "face": 9.462908984479072e-17,
+        "kick": 4.1758937390207085e-18,
+        "account": 9.444417361885449e-20,
+        "peak": 2.6343749245738072e-05,
+        "residual": 9.305334551946293e-17,
+        "early_dm": 0.005680255473557265,
+        "early_gas": 0.0013528472877321757,
+        "minimum_k": 0.948482233374497,
+        "early_k": 1.0143148257115493,
+        "last_k": 0.948482233374497,
+        "min_pressure": 1.1266826211319676e-06,
+        "last_a": 0.4517965715273841,
+        "passed": true,
+        "seconds": 6.027251152991084
+      },
+      "finish": {
+        "mass": 9.048317650695026e-14,
+        "balance": 9.194034422677078e-17,
+        "face": 1.4932112630164852e-16,
+        "kick": 1.0387518276781178e-17,
+        "account": 2.1514636860259229e-19,
+        "peak": 0.0002068293808909454,
+        "residual": 1.9856082822064264e-16,
+        "early_dm": 0.005680255473557265,
+        "early_gas": 0.0013528472877321757,
+        "minimum_k": 0.6598948939854042,
+        "early_k": 1.0143148257115493,
+        "last_k": 0.6598948939854042,
+        "min_pressure": 8.860017589719602e-07,
+        "last_a": 0.625,
+        "passed": false,
+        "sheet": {
+          "early_a": 0.3113721765031461,
+          "early_position_rms_cells": 0.005680255473557265,
+          "early_density_l1": 0.001352847286487574,
+          "initial_peak": 2.217162479823808,
+          "final_peak": 4.732233458979991,
+          "initial_gap": 0.04886755012464816,
+          "minimum_gap": -0.02397928446026798,
+          "first_reversal": 0.44639875201352697,
+          "early_entropy_ratio": 1.0812771028022463,
+          "final_entropy_ratio": 0.6598948939854257,
+          "initial_entropy_spread": 0.0,
+          "gas_plane_mass_error": 3.552713678800501e-15
+        },
+        "tests": {
+          "planes": true,
+          "initial_entropy": true,
+          "early_dm": true,
+          "early_gas": true,
+          "reversal": true,
+          "compression": true,
+          "heating": false,
+          "resume": true
+        },
+        "relative_to_old": 0.00018258813406248696,
+        "seconds": 3.573086233023787
+      }
+    },
+    "8-384": {
+      "thermal_bound": {
+        "last_step": 229,
+        "last_a": 0.43177072305814546,
+        "last_plane": 3,
+        "last_min_k": 0.003489006118979554,
+        "minimum": 0.24435975509427998,
+        "last_ratio": 0.24435975509427998,
+        "first_deficit": 0.2505972557398349,
+        "deficit_count": 229
+      },
+      "entropy_warnings": {
+        "minimum_k": 0.003489006118979553,
+        "step": 229,
+        "plane": 3,
+        "local_loss": true,
+        "thermal_deficit": true
+      },
+      "stop": {
+        "mass": 1.1324274851176597e-14,
+        "balance": 8.023096076392733e-18,
+        "face": 1.56127614232085e-16,
+        "kick": 5.099526908500674e-18,
+        "account": 5.050433948003766e-20,
+        "peak": 6.8935894322240454e-06,
+        "residual": 1.8696452365625765e-17,
+        "early_dm": 0.0032149699784763354,
+        "early_gas": 0.006742461684430726,
+        "minimum_k": 0.35165274064711166,
+        "early_k": 0.8484050011324633,
+        "last_k": 0.35165274064711166,
+        "min_pressure": 1.4629068638723357e-06,
+        "last_a": 0.39622905176279105,
+        "passed": true,
+        "seconds": 2.569082697998965
+      },
+      "finish": {
+        "passed": false,
+        "errors": {
+          "finish": "Error: \"primitive state requires finite values, positive density and pressure\""
+        },
+        "last": 229,
+        "last_a": 0.43177072305814546
+      }
+    },
+    "16-384": {
+      "thermal_bound": {
+        "last_step": 384,
+        "last_a": 0.625,
+        "last_plane": 8,
+        "last_min_k": 0.6550282040847355,
+        "minimum": 0.7499075200573896,
+        "last_ratio": 0.7499075200573896,
+        "first_deficit": 0.5520676610483601,
+        "deficit_count": 53
+      },
+      "entropy_warnings": {
+        "minimum_k": 0.6550282040847355,
+        "step": 384,
+        "plane": 8,
+        "local_loss": true,
+        "thermal_deficit": true
+      },
+      "stop": {
+        "mass": 9.048317650695026e-14,
+        "balance": 5.887217796596289e-17,
+        "face": 1.7894076500819426e-16,
+        "kick": 8.005323363019672e-18,
+        "account": 7.55976905424463e-20,
+        "peak": 6.585856979516554e-06,
+        "residual": 1.734145773037e-16,
+        "early_dm": 0.005818230239277217,
+        "early_gas": 0.0013846357893994368,
+        "minimum_k": 0.9514127365012501,
+        "early_k": 1.01448811309866,
+        "last_k": 0.9514127365012501,
+        "min_pressure": 1.1285062096485986e-06,
+        "last_a": 0.45071979159703013,
+        "passed": true,
+        "seconds": 11.739464189013233
+      },
+      "finish": {
+        "mass": 9.048317650695026e-14,
+        "balance": 7.871307772244762e-17,
+        "face": 2.9540364901284013e-16,
+        "kick": 2.0697923015695695e-17,
+        "account": 2.80579663777987e-19,
+        "peak": 5.1707900603040736e-05,
+        "residual": 4.494458859131682e-16,
+        "early_dm": 0.005818230239277217,
+        "early_gas": 0.0013846357893994368,
+        "minimum_k": 0.6550282040847355,
+        "early_k": 1.01448811309866,
+        "last_k": 0.6550282040847355,
+        "min_pressure": 8.857741711276348e-07,
+        "last_a": 0.625,
+        "passed": false,
+        "sheet": {
+          "early_a": 0.31211605178171165,
+          "early_position_rms_cells": 0.005818230239277217,
+          "early_density_l1": 0.0013846357881781776,
+          "initial_peak": 2.217162479823808,
+          "final_peak": 4.732236915131766,
+          "initial_gap": 0.04886755012464816,
+          "minimum_gap": -0.02397904639705073,
+          "first_reversal": 0.44639752249970105,
+          "early_entropy_ratio": 1.0821599798753654,
+          "final_entropy_ratio": 0.6550282040847372,
+          "initial_entropy_spread": 0.0,
+          "gas_plane_mass_error": 3.9968028886505635e-15
+        },
+        "tests": {
+          "planes": true,
+          "initial_entropy": true,
+          "early_dm": true,
+          "early_gas": true,
+          "reversal": true,
+          "compression": true,
+          "heating": false
+        },
+        "relative_to_old": 4.564075312016686e-05,
+        "seconds": 6.779017783002928
+      }
+    }
+  },
+  "time_refinement": {
+    "16": {
+      "peak_change": -7.303420850313103e-07,
+      "shift": 1.2295138259177385e-06,
+      "passed": true
+    }
+  },
+  "repeated_histories": 4,
+  "wrong_profile_rejections": 4,
+  "passed": false
+}

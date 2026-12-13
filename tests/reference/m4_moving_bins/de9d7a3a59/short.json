@@ -1,0 +1,1331 @@
+{
+  "parent": "a13cf1b3-ab4c-464a-95b0-2478d63bbc29",
+  "source": "de9d7a3a598e079ce127f2b8fbccab66cbe38828",
+  "binary_sha256": "734f88e287c04582fc69fe21a2fa121cfea7fd9df8de4dae209f4d8a0ef020c5",
+  "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+  "script": "c30d7fa06e232795b7788b40b1b07356d3b14f20e7650925683caa5b19d2fdd3",
+  "passed": false,
+  "tests": {
+    "free-mixed-rest-8": true,
+    "free-resume-rest-8": true,
+    "free-mixed-boost-8": true,
+    "free-restart": true,
+    "free-boost": true,
+    "free-deep-rest-8": false,
+    "gas-mixed-rest-8": true,
+    "gas-resume-rest-8": true,
+    "gas-mixed-boost-8": true,
+    "gas-restart": true,
+    "gas-boost": true,
+    "gas-equal-rest-8": true,
+    "gas-equal": true,
+    "wave-mixed-rest-8": true,
+    "wave-resume-rest-8": true,
+    "wave-mixed-boost-8": true,
+    "wave-restart": true,
+    "wave-boost": true,
+    "wave-equal-rest-8": true,
+    "wave-equal": true,
+    "cfl-auto-rest-1": true
+  },
+  "pairs": {
+    "free-boost": [
+      2.220446049250313e-16,
+      1.1102230246251565e-15,
+      7.343770126777883e-17,
+      6.071378881877249e-17,
+      1.0465911842577294e-16,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gas-boost": [
+      7.327471962526033e-15,
+      7.438494264988549e-15,
+      5.273559366969494e-16,
+      1.118620872746233e-16,
+      8.073200074873273e-17,
+      0.0,
+      1.1758058063542296e-18,
+      1.2524741006391394e-18
+    ],
+    "gas-equal": 8.022287895093072e-08,
+    "wave-boost": [
+      4.440892098500626e-16,
+      9.575673587391975e-16,
+      9.922618282587337e-16,
+      4.787836793695988e-16,
+      2.42861286636753e-16,
+      3.885780586188048e-16,
+      4.440892098500626e-16,
+      3.3306690738754696e-16
+    ],
+    "wave-equal": 6.160674229718777e-07
+  },
+  "cases": {
+    "free-mixed-rest-8": {
+      "workflow": "047649fa-c0a6-4981-a35f-088a8e663a99",
+      "trace": "fea3bb46b459f86f0ca0178b2742cb873b8ca66f19b0423b0d1a9290a3496588",
+      "seconds": 1.5488068609847687,
+      "ticks": 32,
+      "intervals": 8,
+      "mixed": 8,
+      "bins": [
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ]
+      ],
+      "min_density": 0.9999999999999661,
+      "min_pressure": 0.9999999999999649,
+      "max_budget": 2.017256943095849e-15,
+      "max_projection": 8.752818826143677e-12,
+      "max_gcl": 6.378989328836356e-14,
+      "pending_max": 128,
+      "density_range": 2.886579864025407e-15,
+      "volume_spread": 0.012249044131967035,
+      "work": {
+        "cells": 6144,
+        "faces": 18944,
+        "mixed_faces": 2048,
+        "samples": 18944,
+        "solves": 49152,
+        "restaging": 0,
+        "projections": 32
+      },
+      "div_rms": [
+        0.0,
+        1.2472395447959015e-16,
+        1.2472395447959015e-16
+      ],
+      "checks": {
+        "clock": true,
+        "positive": true,
+        "volume": true,
+        "budget": true,
+        "projection": true,
+        "gcl": true,
+        "commits": true,
+        "mixed": true,
+        "split": true,
+        "stream": true
+      },
+      "uniform_error": 2.886579864025407e-15
+    },
+    "free-resume-rest-8": {
+      "workflow": "27c21f74-29cd-4f90-8da5-125711d9741a",
+      "trace": "fea3bb46b459f86f0ca0178b2742cb873b8ca66f19b0423b0d1a9290a3496588",
+      "seconds": 1.7826240920112468,
+      "ticks": 32,
+      "intervals": 8,
+      "mixed": 8,
+      "bins": [
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ]
+      ],
+      "min_density": 0.9999999999999661,
+      "min_pressure": 0.9999999999999649,
+      "max_budget": 2.017256943095849e-15,
+      "max_projection": 8.752818826143677e-12,
+      "max_gcl": 6.378989328836356e-14,
+      "pending_max": 128,
+      "density_range": 2.886579864025407e-15,
+      "volume_spread": 0.012249044131967035,
+      "work": {
+        "cells": 6144,
+        "faces": 18944,
+        "mixed_faces": 2048,
+        "samples": 18944,
+        "solves": 49152,
+        "restaging": 0,
+        "projections": 32
+      },
+      "div_rms": [
+        0.0,
+        1.2472395447959015e-16,
+        1.2472395447959015e-16
+      ],
+      "checks": {
+        "clock": true,
+        "positive": true,
+        "volume": true,
+        "budget": true,
+        "projection": true,
+        "gcl": true,
+        "commits": true,
+        "mixed": true,
+        "split": true,
+        "stream": true
+      },
+      "uniform_error": 2.886579864025407e-15
+    },
+    "free-mixed-boost-8": {
+      "workflow": "7ab54af8-0cdc-47a2-a701-61a87d93ef37",
+      "trace": "0d61e75c8f11d1868fd9ba15bdd4308437503cd88af5f89f58727570d719fdc1",
+      "seconds": 1.693048371002078,
+      "ticks": 32,
+      "intervals": 8,
+      "mixed": 8,
+      "bins": [
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ]
+      ],
+      "min_density": 0.9999999999999664,
+      "min_pressure": 0.9999999999999651,
+      "max_budget": 2.021099337273174e-15,
+      "max_projection": 8.67615333702325e-12,
+      "max_gcl": 6.378989328836356e-14,
+      "pending_max": 128,
+      "density_range": 3.1086244689504383e-15,
+      "volume_spread": 0.012249044131967035,
+      "work": {
+        "cells": 6144,
+        "faces": 18944,
+        "mixed_faces": 2048,
+        "samples": 18944,
+        "solves": 49152,
+        "restaging": 0,
+        "projections": 32
+      },
+      "div_rms": [
+        0.0,
+        1.6138482665469799e-16,
+        1.6138482665469799e-16
+      ],
+      "checks": {
+        "clock": true,
+        "positive": true,
+        "volume": true,
+        "budget": true,
+        "projection": true,
+        "gcl": true,
+        "commits": true,
+        "mixed": true,
+        "split": true,
+        "stream": true
+      },
+      "uniform_error": 3.1086244689504383e-15
+    },
+    "free-deep-rest-8": {
+      "workflow": "36875b45-cec5-43eb-b214-c6ef84e1d316",
+      "trace": "e2d02a19381de0a27b290083d1cbd625d6af4cd26f14201aeb9cb786790b2611",
+      "seconds": 5.941577374993358,
+      "ticks": 128,
+      "intervals": 8,
+      "mixed": 8,
+      "bins": [
+        [
+          0,
+          192,
+          192,
+          128
+        ],
+        [
+          0,
+          192,
+          192,
+          128
+        ],
+        [
+          0,
+          192,
+          192,
+          128
+        ],
+        [
+          0,
+          192,
+          192,
+          128
+        ],
+        [
+          0,
+          192,
+          192,
+          128
+        ],
+        [
+          0,
+          192,
+          192,
+          128
+        ],
+        [
+          0,
+          192,
+          192,
+          128
+        ],
+        [
+          0,
+          192,
+          192,
+          128
+        ]
+      ],
+      "min_density": 0.9999999999999538,
+      "min_pressure": 0.9999999999999526,
+      "max_budget": 3.0258854146437733e-15,
+      "max_projection": 9.592267639625694e-12,
+      "max_gcl": 6.209227280797755e-14,
+      "pending_max": 256,
+      "density_range": 2.4424906541753444e-15,
+      "volume_spread": 0.012249044131967035,
+      "work": {
+        "cells": 17408,
+        "faces": 55296,
+        "mixed_faces": 12288,
+        "samples": 55296,
+        "solves": 184320,
+        "restaging": 0,
+        "projections": 120
+      },
+      "div_rms": [
+        0.0,
+        1.2472395447959015e-16,
+        1.2472395447959015e-16
+      ],
+      "checks": {
+        "clock": true,
+        "positive": true,
+        "volume": true,
+        "budget": true,
+        "projection": true,
+        "gcl": true,
+        "commits": true,
+        "mixed": true,
+        "depth": false,
+        "stream": true
+      },
+      "uniform_error": 2.4424906541753444e-15
+    },
+    "gas-mixed-rest-8": {
+      "workflow": "a3053c96-bcbf-4041-a20a-7abda26184da",
+      "trace": "2e8ef26486f9abc651dee130da878dd3b807a83efbbd89985f3f1c5092d06d5e",
+      "seconds": 1.7430588569841348,
+      "ticks": 32,
+      "intervals": 8,
+      "mixed": 8,
+      "bins": [
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ]
+      ],
+      "min_density": 0.9940200768718003,
+      "min_pressure": 0.9900982535861074,
+      "max_budget": 8.770761894538737e-15,
+      "max_projection": 9.218251247542624e-12,
+      "max_gcl": 4.254468941746645e-14,
+      "pending_max": 256,
+      "density_range": 0.01207823257910945,
+      "volume_spread": 0.005142922236494485,
+      "work": {
+        "cells": 6144,
+        "faces": 24576,
+        "mixed_faces": 2048,
+        "samples": 24576,
+        "solves": 61440,
+        "restaging": 12288,
+        "projections": 32
+      },
+      "div_rms": [
+        2.40030505745982e-18,
+        1.9527253621520213e-18,
+        2.8062657607807565e-18
+      ],
+      "checks": {
+        "clock": true,
+        "positive": true,
+        "volume": true,
+        "budget": true,
+        "projection": true,
+        "gcl": true,
+        "commits": true,
+        "mixed": true,
+        "split": true,
+        "compression": true
+      }
+    },
+    "gas-resume-rest-8": {
+      "workflow": "a7cb02e5-798d-4429-a32a-c3d0f99faa83",
+      "trace": "2e8ef26486f9abc651dee130da878dd3b807a83efbbd89985f3f1c5092d06d5e",
+      "seconds": 2.0072936600190587,
+      "ticks": 32,
+      "intervals": 8,
+      "mixed": 8,
+      "bins": [
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ]
+      ],
+      "min_density": 0.9940200768718003,
+      "min_pressure": 0.9900982535861074,
+      "max_budget": 8.770761894538737e-15,
+      "max_projection": 9.218251247542624e-12,
+      "max_gcl": 4.254468941746645e-14,
+      "pending_max": 256,
+      "density_range": 0.01207823257910945,
+      "volume_spread": 0.005142922236494485,
+      "work": {
+        "cells": 6144,
+        "faces": 24576,
+        "mixed_faces": 2048,
+        "samples": 24576,
+        "solves": 61440,
+        "restaging": 12288,
+        "projections": 32
+      },
+      "div_rms": [
+        2.40030505745982e-18,
+        1.9527253621520213e-18,
+        2.8062657607807565e-18
+      ],
+      "checks": {
+        "clock": true,
+        "positive": true,
+        "volume": true,
+        "budget": true,
+        "projection": true,
+        "gcl": true,
+        "commits": true,
+        "mixed": true,
+        "split": true,
+        "compression": true
+      }
+    },
+    "gas-mixed-boost-8": {
+      "workflow": "d3dd0022-af96-4d3a-9c97-8c180edbb0df",
+      "trace": "73075f6897afae350b40ba875bfb6432a4def0eb448a04474daf5daabdeebc97",
+      "seconds": 1.8192188880057074,
+      "ticks": 32,
+      "intervals": 8,
+      "mixed": 8,
+      "bins": [
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ]
+      ],
+      "min_density": 0.9940200768718002,
+      "min_pressure": 0.9900982535861074,
+      "max_budget": 8.770761894538737e-15,
+      "max_projection": 7.877895909527805e-12,
+      "max_gcl": 2.8410570498873898e-14,
+      "pending_max": 256,
+      "density_range": 0.01207823257910956,
+      "volume_spread": 0.005142922236494707,
+      "work": {
+        "cells": 6144,
+        "faces": 24576,
+        "mixed_faces": 2048,
+        "samples": 24576,
+        "solves": 61440,
+        "restaging": 12288,
+        "projections": 32
+      },
+      "div_rms": [
+        9.86775481802285e-19,
+        9.425758889209565e-19,
+        1.2246394976060192e-18
+      ],
+      "checks": {
+        "clock": true,
+        "positive": true,
+        "volume": true,
+        "budget": true,
+        "projection": true,
+        "gcl": true,
+        "commits": true,
+        "mixed": true,
+        "split": true,
+        "compression": true
+      }
+    },
+    "gas-equal-rest-8": {
+      "workflow": "53732197-bce7-4516-b1f7-fd59f1d35773",
+      "trace": "085c813d308659205188ad6fa1882ab730dcfb631a468e6ed51f6ec2b5d0fc1b",
+      "seconds": 0.9298864650190808,
+      "ticks": 8,
+      "intervals": 8,
+      "mixed": 0,
+      "bins": [
+        [
+          512,
+          0,
+          0,
+          0
+        ],
+        [
+          512,
+          0,
+          0,
+          0
+        ],
+        [
+          512,
+          0,
+          0,
+          0
+        ],
+        [
+          512,
+          0,
+          0,
+          0
+        ],
+        [
+          512,
+          0,
+          0,
+          0
+        ],
+        [
+          512,
+          0,
+          0,
+          0
+        ],
+        [
+          512,
+          0,
+          0,
+          0
+        ],
+        [
+          512,
+          0,
+          0,
+          0
+        ]
+      ],
+      "min_density": 0.9940185246289344,
+      "min_pressure": 0.9900954336308458,
+      "max_budget": 1.1606046522096069e-14,
+      "max_projection": 7.312807145990796e-12,
+      "max_gcl": 2.1305144596259136e-14,
+      "pending_max": 0,
+      "density_range": 0.012078228344110542,
+      "volume_spread": 0.0051429223786751965,
+      "work": {
+        "cells": 4096,
+        "faces": 12288,
+        "mixed_faces": 0,
+        "samples": 24576,
+        "solves": 36864,
+        "restaging": 12288,
+        "projections": 16
+      },
+      "div_rms": [
+        4.832535395407305e-18,
+        4.324740252261964e-18,
+        6.3513646286255875e-18
+      ],
+      "checks": {
+        "clock": true,
+        "positive": true,
+        "volume": true,
+        "budget": true,
+        "projection": true,
+        "gcl": true,
+        "commits": true,
+        "equal": true,
+        "compression": true
+      }
+    },
+    "wave-mixed-rest-8": {
+      "workflow": "ada179fa-631f-442a-b800-85464a1b86d0",
+      "trace": "c86ebbd6fde589ca1279dac400587a0d23189d6300854f2e28ee507e464043b7",
+      "seconds": 2.2188007319928147,
+      "ticks": 32,
+      "intervals": 8,
+      "mixed": 8,
+      "bins": [
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ]
+      ],
+      "min_density": 0.9976253914848314,
+      "min_pressure": 0.08922890385026369,
+      "max_budget": 7.0650556112509556e-15,
+      "max_projection": 9.937198829211562e-12,
+      "max_gcl": 6.378989328836356e-14,
+      "pending_max": 128,
+      "density_range": 0.004726833365119587,
+      "volume_spread": 0.012249044131967035,
+      "work": {
+        "cells": 6144,
+        "faces": 18944,
+        "mixed_faces": 2048,
+        "samples": 18944,
+        "solves": 49152,
+        "restaging": 0,
+        "projections": 32
+      },
+      "div_rms": [
+        0.04556359273773883,
+        0.045562916004401176,
+        0.09741365343731533
+      ],
+      "checks": {
+        "clock": true,
+        "positive": true,
+        "volume": true,
+        "budget": true,
+        "projection": true,
+        "gcl": true,
+        "commits": true,
+        "mixed": true,
+        "split": true
+      }
+    },
+    "wave-resume-rest-8": {
+      "workflow": "8a182c8c-4205-44ec-bfb1-d3391d3e2ad4",
+      "trace": "c86ebbd6fde589ca1279dac400587a0d23189d6300854f2e28ee507e464043b7",
+      "seconds": 2.286389807006344,
+      "ticks": 32,
+      "intervals": 8,
+      "mixed": 8,
+      "bins": [
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ]
+      ],
+      "min_density": 0.9976253914848314,
+      "min_pressure": 0.08922890385026369,
+      "max_budget": 7.0650556112509556e-15,
+      "max_projection": 9.937198829211562e-12,
+      "max_gcl": 6.378989328836356e-14,
+      "pending_max": 128,
+      "density_range": 0.004726833365119587,
+      "volume_spread": 0.012249044131967035,
+      "work": {
+        "cells": 6144,
+        "faces": 18944,
+        "mixed_faces": 2048,
+        "samples": 18944,
+        "solves": 49152,
+        "restaging": 0,
+        "projections": 32
+      },
+      "div_rms": [
+        0.04556359273773883,
+        0.045562916004401176,
+        0.09741365343731533
+      ],
+      "checks": {
+        "clock": true,
+        "positive": true,
+        "volume": true,
+        "budget": true,
+        "projection": true,
+        "gcl": true,
+        "commits": true,
+        "mixed": true,
+        "split": true
+      }
+    },
+    "wave-mixed-boost-8": {
+      "workflow": "cc7280ed-5e89-44f7-ae51-55e69d4625e9",
+      "trace": "77e993ad913c10417dadb6b30ffdd5ded94aa14075cf762bf73e619b6a559edc",
+      "seconds": 2.348435763036832,
+      "ticks": 32,
+      "intervals": 8,
+      "mixed": 8,
+      "bins": [
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ],
+        [
+          256,
+          256,
+          0,
+          0
+        ]
+      ],
+      "min_density": 0.9976253914848314,
+      "min_pressure": 0.08922890385026369,
+      "max_budget": 2.8678125612349687e-15,
+      "max_projection": 9.937065635365013e-12,
+      "max_gcl": 6.378989328836356e-14,
+      "pending_max": 128,
+      "density_range": 0.004726833365119587,
+      "volume_spread": 0.012249044131967035,
+      "work": {
+        "cells": 6144,
+        "faces": 18944,
+        "mixed_faces": 2048,
+        "samples": 18944,
+        "solves": 49152,
+        "restaging": 0,
+        "projections": 32
+      },
+      "div_rms": [
+        0.045563592737738856,
+        0.04556291600440131,
+        0.09741365343731542
+      ],
+      "checks": {
+        "clock": true,
+        "positive": true,
+        "volume": true,
+        "budget": true,
+        "projection": true,
+        "gcl": true,
+        "commits": true,
+        "mixed": true,
+        "split": true
+      }
+    },
+    "wave-equal-rest-8": {
+      "workflow": "7a5045b6-2f0d-4895-a4ba-64a4f992f52c",
+      "trace": "4e2076daa029587d451b5b7bce83c458c9200a8e689dbe86504a6cab6e66fea3",
+      "seconds": 0.9629459169809707,
+      "ticks": 8,
+      "intervals": 8,
+      "mixed": 0,
+      "bins": [
+        [
+          512,
+          0,
+          0,
+          0
+        ],
+        [
+          512,
+          0,
+          0,
+          0
+        ],
+        [
+          512,
+          0,
+          0,
+          0
+        ],
+        [
+          512,
+          0,
+          0,
+          0
+        ],
+        [
+          512,
+          0,
+          0,
+          0
+        ],
+        [
+          512,
+          0,
+          0,
+          0
+        ],
+        [
+          512,
+          0,
+          0,
+          0
+        ],
+        [
+          512,
+          0,
+          0,
+          0
+        ]
+      ],
+      "min_density": 0.99762293102699,
+      "min_pressure": 0.08947894298506628,
+      "max_budget": 6.5604087818758874e-15,
+      "max_projection": 9.83257564466563e-12,
+      "max_gcl": 3.2762282345807405e-14,
+      "pending_max": 0,
+      "density_range": 0.004726908762534898,
+      "volume_spread": 0.012249044131967035,
+      "work": {
+        "cells": 4096,
+        "faces": 12288,
+        "mixed_faces": 0,
+        "samples": 24576,
+        "solves": 24576,
+        "restaging": 0,
+        "projections": 16
+      },
+      "div_rms": [
+        0.04556349374834209,
+        0.045562816540540854,
+        0.09741329838315625
+      ],
+      "checks": {
+        "clock": true,
+        "positive": true,
+        "volume": true,
+        "budget": true,
+        "projection": true,
+        "gcl": true,
+        "commits": true,
+        "equal": true
+      }
+    },
+    "cfl-auto-rest-1": {
+      "workflow": "cf5a7972-2b7f-4160-8cd7-c7aa7b38d83d",
+      "trace": "268876e9ad2eec56262b72520a7ac6f4e41931a53467838e146d1fd9e3ace0f7",
+      "seconds": 4.666133757971693,
+      "ticks": 77,
+      "intervals": 20,
+      "mixed": 19,
+      "bins": [
+        [
+          128,
+          384,
+          0,
+          0
+        ],
+        [
+          128,
+          384,
+          0,
+          0
+        ],
+        [
+          128,
+          384,
+          0,
+          0
+        ],
+        [
+          128,
+          384,
+          0,
+          0
+        ],
+        [
+          128,
+          384,
+          0,
+          0
+        ],
+        [
+          128,
+          384,
+          0,
+          0
+        ],
+        [
+          128,
+          384,
+          0,
+          0
+        ],
+        [
+          128,
+          384,
+          0,
+          0
+        ],
+        [
+          128,
+          384,
+          0,
+          0
+        ],
+        [
+          128,
+          384,
+          0,
+          0
+        ],
+        [
+          128,
+          384,
+          0,
+          0
+        ],
+        [
+          128,
+          384,
+          0,
+          0
+        ],
+        [
+          128,
+          384,
+          0,
+          0
+        ],
+        [
+          128,
+          384,
+          0,
+          0
+        ],
+        [
+          128,
+          384,
+          0,
+          0
+        ],
+        [
+          128,
+          384,
+          0,
+          0
+        ],
+        [
+          128,
+          384,
+          0,
+          0
+        ],
+        [
+          128,
+          384,
+          0,
+          0
+        ],
+        [
+          128,
+          384,
+          0,
+          0
+        ],
+        [
+          512,
+          0,
+          0,
+          0
+        ]
+      ],
+      "min_density": 0.9121471469652654,
+      "min_pressure": 0.21551878870435554,
+      "max_budget": 1.2340606428557889e-14,
+      "max_projection": 9.940676975786556e-12,
+      "max_gcl": 2.8382543473590323e-14,
+      "pending_max": 128,
+      "density_range": 0.20785348632804446,
+      "volume_spread": 0.14628874612056442,
+      "work": {
+        "cells": 17536,
+        "faces": 59904,
+        "mixed_faces": 4864,
+        "samples": 61440,
+        "solves": 150528,
+        "restaging": 30720,
+        "projections": 78
+      },
+      "div_rms": [
+        1.0580023447112174e-17,
+        1.5539328473080366e-17,
+        1.960277189094803e-17
+      ],
+      "checks": {
+        "clock": true,
+        "positive": true,
+        "volume": true,
+        "budget": true,
+        "projection": true,
+        "gcl": true,
+        "commits": true,
+        "mixed": true
+      }
+    }
+  }
+}

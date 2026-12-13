@@ -1,4 +1,18 @@
-# Serial checkpoint and restart
+# Checkpoint and restart
+
+## Joint 3D gas and dark matter
+
+Use the [coupled 64³ restart guide](../benchmarks/cosmology/coupled-box/RESTART64.md)
+for the early growth cases. The native checkpoint contains the gas
+and particles in one file. Use the original executable and total
+step count. The [coupled driver](../benchmarks/cosmology/coupled-box/SEGMENTS.md)
+also supports rolling saves and an absolute stop step in newer builds.
+The serial and MPI examples share the options. Save the original
+executable with the checkpoint. Each build has its own identity.
+The [two-node test](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing)
+resumed a shared-clock sheet on a different MPI layout within one build.
+
+## Other drivers
 
 The smooth periodic 3D MHD driver has an accepted-step checkpoint format that rebuilds its geometry and magnetic operators. Four independent split runs reproduced the uninterrupted cell and stage outputs across changes in thread count. [3D commands, format and measured replay](galaxy/M2C_SMOOTH_RESTART.md).
 

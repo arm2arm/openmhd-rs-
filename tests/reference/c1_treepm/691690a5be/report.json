@@ -1,0 +1,5778 @@
+{
+  "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+  "build": {
+    "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004",
+    "snapshot": "5fb421651ea12b658fca2122b0c871d05cd6851052d50df3b4fda748ad0783ff",
+    "runtime": "39988d490ad14b85fb9e5ce08aa88c14d97902769b3b3848b0f744c46c5fff8a",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "status": 0,
+        "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "status": 0,
+        "sha": "b1c364b8483740f312e6b5b371eba8a625c9e7618bd226b0251932409f4a5af9"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "cosmology",
+          "--lib",
+          "--test",
+          "periodic_box",
+          "--example",
+          "cosmology-box",
+          "--no-fail-fast",
+          "--",
+          "--nocapture"
+        ],
+        "status": 0,
+        "sha": "746b81c897928f097998d155c43d0d1e37aefdf219767650f849001f09b05779"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "cosmology",
+          "--example",
+          "treepm-audit",
+          "--example",
+          "cosmology-box"
+        ],
+        "status": 0,
+        "sha": "22ae78e589bd270df6b86756b5a38f438c0a402cf42571f2fc8a458dbad25897"
+      }
+    ],
+    "bins": {
+      "treepm-audit": {
+        "binary_sha256": "7b57e1e7f3ddc2a6f453cef38fe50bd33252e93562fbfa8f40ad4872ba416302",
+        "compressed": "9ac3c5f90c623136802dd929a58427c77398b4e1892a054ebeedf2beaae341fb",
+        "bytes": 1030648
+      },
+      "cosmology-box": {
+        "binary_sha256": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+        "compressed": "db32179c69f5d85f41e5d94880fe0d32a5bf1b75820ca806e086eb3dd963f8f7",
+        "bytes": 1198584
+      }
+    },
+    "passed": true
+  },
+  "static": {
+    "uniform": {
+      "workflow": "11e19284-1f2b-43ac-8631-fcea446b9a4a",
+      "config": {
+        "binary": "7b57e1e7f3ddc2a6f453cef38fe50bd33252e93562fbfa8f40ad4872ba416302",
+        "case": "uniform",
+        "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+        "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+      },
+      "script": "2fa6f1a69e0e6c347da0a3f9ecbe51401d2335caaaf3e6ca3c26af70b5f6c1a1",
+      "direct": {
+        "bucket_seconds": 0.370632344,
+        "opened_error": 9.067937470799578e-16,
+        "net": 6.73402225142661e-17,
+        "closure": 2.1094237467877974e-14,
+        "full_energy": -0.013925390542217716,
+        "full_pairs": 1853191.0
+      },
+      "table_sha256": "aa05a5d886b848d196a4d4dbc40937d0f702551500913fea1b83ec2d8a2758da"
+    },
+    "clouds": {
+      "workflow": "27d64485-449b-44ee-a83d-54a47a709430",
+      "config": {
+        "binary": "7b57e1e7f3ddc2a6f453cef38fe50bd33252e93562fbfa8f40ad4872ba416302",
+        "case": "clouds",
+        "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+        "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+      },
+      "script": "2fa6f1a69e0e6c347da0a3f9ecbe51401d2335caaaf3e6ca3c26af70b5f6c1a1",
+      "direct": {
+        "bucket_seconds": 0.676659965,
+        "opened_error": 1.440194034083615e-15,
+        "net": 2.806661362138433e-17,
+        "closure": 8.43769498715119e-15,
+        "full_energy": -1.2589474481791374,
+        "full_pairs": 8384952.0
+      },
+      "table_sha256": "668dbcbf212d4b5fd769d61cf67c4239799dccfcdf89aeca6708adfe5bdbdf6d"
+    },
+    "seams": {
+      "workflow": "676a6355-2351-417d-af1c-ef79ec665e3a",
+      "config": {
+        "binary": "7b57e1e7f3ddc2a6f453cef38fe50bd33252e93562fbfa8f40ad4872ba416302",
+        "case": "seams",
+        "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+        "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+      },
+      "script": "2fa6f1a69e0e6c347da0a3f9ecbe51401d2335caaaf3e6ca3c26af70b5f6c1a1",
+      "direct": {
+        "bucket_seconds": 0.715855393,
+        "opened_error": 2.4487933894733942e-15,
+        "net": 3.442769786600164e-17,
+        "closure": 1.1479706074624119e-13,
+        "full_energy": -1.2589474481792713,
+        "full_pairs": 8384952.0
+      },
+      "table_sha256": "4ece3da06f51d90823bd0a6add99559d5b20021429287c0549a58525055a1420"
+    }
+  },
+  "clocks": {
+    "reference": {
+      "workflow": "b80f7970-2846-4a12-972c-6522cb9ea57a",
+      "config": {
+        "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+        "case": "reference",
+        "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+        "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+      },
+      "script": "93b7329e62805a99c14e3d300104bd863f518d54257801a3e8cf6db06c7fe398",
+      "steps": 62,
+      "levels": [],
+      "momentum": 2.1626456551923723e-17,
+      "record": {
+        "inputs": {
+          "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+          "case": "reference",
+          "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+          "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+        },
+        "runs": [
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--gaussian-split-tsc",
+              "0.0015",
+              "initial.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5",
+              "0.000125",
+              "epochs.txt",
+              "run"
+            ],
+            "seconds": 0.6652416940196417,
+            "epochs": [
+              0.5019,
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.00000000000000000e-1",
+                "redshift": "1.00000000000000000e0",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "31"
+              },
+              {
+                "snapshot": "2",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "62"
+              }
+            ],
+            "files": {
+              "particles-0001.csv": "ce15aa3da7acb63cb0e5cebf63e309563d77670809ebc20b10d0a7d6fdc46dcb",
+              "particles-0000.csv": "d3ba8e75b0748379c9a9727a101c72408f2d7dd950f3a24d03cfdc48625a0d54",
+              "snapshots.csv": "0867131f2f1bb4f3007eba34cb107627698a74a5971b2019f8221c47623c2deb",
+              "particles-0002.csv": "f604b158bc98ca6ad8a0ac506cb7f3e05e1b30549edf8d57dc7b57baa4f5d438",
+              "configuration.txt": "3f5f7cfd547334e136bee6bef045f61736c042ac1571c91b447b336b14641cab"
+            }
+          },
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--gaussian-split-tsc",
+              "0.0015",
+              "run/particles-0001.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5019",
+              "0.000125",
+              "epochs.txt",
+              "restart"
+            ],
+            "seconds": 0.3142136430251412,
+            "epochs": [
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "31"
+              }
+            ],
+            "files": {
+              "particles-0000.csv": "ce15aa3da7acb63cb0e5cebf63e309563d77670809ebc20b10d0a7d6fdc46dcb",
+              "configuration.txt": "3f5f7cfd547334e136bee6bef045f61736c042ac1571c91b447b336b14641cab",
+              "snapshots.csv": "5968135abd8648c4197f6256615c2ac58ffa776fdaa7f63551bb2e6f82a7c9ee",
+              "particles-0001.csv": "f604b158bc98ca6ad8a0ac506cb7f3e05e1b30549edf8d57dc7b57baa4f5d438"
+            }
+          }
+        ],
+        "initial": "72980294feb05b9272f69570f32554d893396146c2e3f50a5f42901b83abf8a6",
+        "bins": []
+      },
+      "final_sha256": "15ec1e54dd94ba47cfbdc566398763e1780d5347685a1a6c805d5f6ca1dba143",
+      "comparisons": {
+        "reference": {
+          "position_rms": 0.0,
+          "momentum_l2": 0.0
+        },
+        "buckets": {
+          "position_rms": 4.78954000827964e-08,
+          "momentum_l2": 0.0003477877246728052
+        },
+        "quad": {
+          "position_rms": 4.869311121448719e-08,
+          "momentum_l2": 0.0003501427587759232
+        },
+        "finer": {
+          "position_rms": 1.3248687979104283e-09,
+          "momentum_l2": 1.3836562043867079e-05
+        },
+        "bucket-half": {
+          "position_rms": 5.785449374967771e-08,
+          "momentum_l2": 0.00042786385150558805
+        },
+        "bucket-scaled": {
+          "position_rms": 1.3349800158704003e-08,
+          "momentum_l2": 9.465360545248837e-05
+        },
+        "bucket-quarter": {
+          "position_rms": 1.5103561276931493e-09,
+          "momentum_l2": 1.1132635165247202e-05
+        }
+      }
+    },
+    "buckets": {
+      "workflow": "5517ef32-24d6-4696-b1cb-5f93686d5dec",
+      "config": {
+        "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+        "case": "buckets",
+        "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+        "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+      },
+      "script": "93b7329e62805a99c14e3d300104bd863f518d54257801a3e8cf6db06c7fe398",
+      "steps": 4,
+      "levels": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "momentum": 8.479260752135412e-17,
+      "record": {
+        "inputs": {
+          "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+          "case": "buckets",
+          "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+          "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+        },
+        "runs": [
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--gaussian-split-tsc",
+              "0.0015",
+              "--block-step",
+              "0.005",
+              "8",
+              "initial.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5",
+              "0.002",
+              "epochs.txt",
+              "run"
+            ],
+            "seconds": 0.2649712669663131,
+            "epochs": [
+              0.5019,
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.00000000000000000e-1",
+                "redshift": "1.00000000000000000e0",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "2"
+              },
+              {
+                "snapshot": "2",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "4"
+              }
+            ],
+            "files": {
+              "snapshots.csv": "0427ae66869b19372561e70235e4e237a0d88e3516f6a8d60ccc12a2053e1530",
+              "particles-0002.csv": "23d238c8d064980181745c248c6bff1c5a0e4e211b95dacc10b7558349a0bbbf",
+              "configuration.txt": "5f0bc4e6d7a571009515ea6b559cc98f75432e32ef11db97342030eabae4edd4",
+              "particles-0001.csv": "f8231d2016ae728a50320403c9ba199ee301f6586f7fd125a4e4fceb07d36dff",
+              "block_timesteps.csv": "fc9c03af922114c663f6b0d6ff174813854dcdd7d1b231a84510fcce7bb7c171",
+              "particles-0000.csv": "d3ba8e75b0748379c9a9727a101c72408f2d7dd950f3a24d03cfdc48625a0d54"
+            }
+          },
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--gaussian-split-tsc",
+              "0.0015",
+              "--block-step",
+              "0.005",
+              "8",
+              "run/particles-0001.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5019",
+              "0.002",
+              "epochs.txt",
+              "restart"
+            ],
+            "seconds": 0.2141280280193314,
+            "epochs": [
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "2"
+              }
+            ],
+            "files": {
+              "block_timesteps.csv": "31d0d9e5a46e7bdd72ef3536ef86eaf03d714fbbcc1114b7ad70817d94531878",
+              "snapshots.csv": "f00b6e5fcf0733740d9974496e49a0807472d426a5fd70f8acc924dd9b6ab8d0",
+              "particles-0001.csv": "23d238c8d064980181745c248c6bff1c5a0e4e211b95dacc10b7558349a0bbbf",
+              "configuration.txt": "5f0bc4e6d7a571009515ea6b559cc98f75432e32ef11db97342030eabae4edd4",
+              "particles-0000.csv": "f8231d2016ae728a50320403c9ba199ee301f6586f7fd125a4e4fceb07d36dff"
+            }
+          }
+        ],
+        "initial": "72980294feb05b9272f69570f32554d893396146c2e3f50a5f42901b83abf8a6",
+        "bins": [
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "0",
+            "particles": "307",
+            "pair_kicks": "65512",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "1",
+            "particles": "254",
+            "pair_kicks": "387536",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "2",
+            "particles": "15",
+            "pair_kicks": "61960",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "0",
+            "particles": "195",
+            "pair_kicks": "21004",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "470459",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74151",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "0",
+            "particles": "318",
+            "pair_kicks": "71232",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "1",
+            "particles": "241",
+            "pair_kicks": "372028",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "2",
+            "particles": "17",
+            "pair_kicks": "70096",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          }
+        ]
+      },
+      "final_sha256": "d240c0925ca9764304348eba20124435f66e519106cb9f042de1d638eb26d980",
+      "comparisons": {
+        "reference": {
+          "position_rms": 4.78954000827964e-08,
+          "momentum_l2": 0.0003477905404319608
+        },
+        "buckets": {
+          "position_rms": 0.0,
+          "momentum_l2": 0.0
+        },
+        "quad": {
+          "position_rms": 8.214542915576229e-09,
+          "momentum_l2": 4.040381148183136e-05
+        },
+        "finer": {
+          "position_rms": 4.897533347304024e-08,
+          "momentum_l2": 0.00035919286538092077
+        },
+        "bucket-half": {
+          "position_rms": 3.017024146846771e-08,
+          "momentum_l2": 0.0001477543165149644
+        },
+        "bucket-scaled": {
+          "position_rms": 3.703880947764628e-08,
+          "momentum_l2": 0.00025877613349327926
+        },
+        "bucket-quarter": {
+          "position_rms": 4.675114709646776e-08,
+          "momentum_l2": 0.0003395688803969182
+        }
+      }
+    },
+    "opened": {
+      "workflow": "6ec06c1e-ba72-4c5e-ad21-5dc4bfb49c47",
+      "config": {
+        "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+        "case": "opened",
+        "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+        "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+      },
+      "script": "93b7329e62805a99c14e3d300104bd863f518d54257801a3e8cf6db06c7fe398",
+      "steps": 4,
+      "levels": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "momentum": 5.157262390145406e-18,
+      "record": {
+        "inputs": {
+          "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+          "case": "opened",
+          "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+          "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+        },
+        "runs": [
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--treepm-quadrupole",
+              "0.0015",
+              "0.0",
+              "--block-step",
+              "0.005",
+              "8",
+              "initial.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5",
+              "0.002",
+              "epochs.txt",
+              "run"
+            ],
+            "seconds": 0.4151782779954374,
+            "epochs": [
+              0.5019,
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.00000000000000000e-1",
+                "redshift": "1.00000000000000000e0",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "2"
+              },
+              {
+                "snapshot": "2",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "4"
+              }
+            ],
+            "files": {
+              "snapshots.csv": "0427ae66869b19372561e70235e4e237a0d88e3516f6a8d60ccc12a2053e1530",
+              "block_timesteps.csv": "fc9c03af922114c663f6b0d6ff174813854dcdd7d1b231a84510fcce7bb7c171",
+              "particles-0002.csv": "65ef1a3d14fa45ede0b28ed7dddd19b3c56d631b0359584bf8b5a5981aeedeec",
+              "particles-0001.csv": "f3957813a915881e1f925694bde43883d3a838b145401fa5bb1920dc0bb4d475",
+              "configuration.txt": "d70922e00091a5946432a26ee1397e5f6f3b2cfd2cedbf66126ee6ab6df64e5f",
+              "particles-0000.csv": "d3ba8e75b0748379c9a9727a101c72408f2d7dd950f3a24d03cfdc48625a0d54"
+            }
+          },
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--treepm-quadrupole",
+              "0.0015",
+              "0.0",
+              "--block-step",
+              "0.005",
+              "8",
+              "run/particles-0001.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5019",
+              "0.002",
+              "epochs.txt",
+              "restart"
+            ],
+            "seconds": 0.3645121099543758,
+            "epochs": [
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "2"
+              }
+            ],
+            "files": {
+              "particles-0001.csv": "65ef1a3d14fa45ede0b28ed7dddd19b3c56d631b0359584bf8b5a5981aeedeec",
+              "snapshots.csv": "f00b6e5fcf0733740d9974496e49a0807472d426a5fd70f8acc924dd9b6ab8d0",
+              "particles-0000.csv": "f3957813a915881e1f925694bde43883d3a838b145401fa5bb1920dc0bb4d475",
+              "configuration.txt": "d70922e00091a5946432a26ee1397e5f6f3b2cfd2cedbf66126ee6ab6df64e5f",
+              "block_timesteps.csv": "31d0d9e5a46e7bdd72ef3536ef86eaf03d714fbbcc1114b7ad70817d94531878"
+            }
+          }
+        ],
+        "initial": "72980294feb05b9272f69570f32554d893396146c2e3f50a5f42901b83abf8a6",
+        "bins": [
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "0",
+            "particles": "307",
+            "pair_kicks": "65512",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "1",
+            "particles": "254",
+            "pair_kicks": "387536",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "2",
+            "particles": "15",
+            "pair_kicks": "61960",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "0",
+            "particles": "195",
+            "pair_kicks": "21004",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "470459",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74151",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "0",
+            "particles": "318",
+            "pair_kicks": "71232",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "1",
+            "particles": "241",
+            "pair_kicks": "372028",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "2",
+            "particles": "17",
+            "pair_kicks": "70096",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          }
+        ]
+      },
+      "final_sha256": "ef970d45a61d34a5c242d9088f72ff206783709166c76ee7c51d51f1e01ddf65",
+      "comparisons": {
+        "reference": {
+          "position_rms": 4.789540008274569e-08,
+          "momentum_l2": 0.00034779054043195933
+        },
+        "buckets": {
+          "position_rms": 4.785797151296234e-18,
+          "momentum_l2": 2.2005460718998103e-15
+        },
+        "quad": {
+          "position_rms": 8.214542915603036e-09,
+          "momentum_l2": 4.0403811481857865e-05
+        },
+        "finer": {
+          "position_rms": 4.8975333472990196e-08,
+          "momentum_l2": 0.00035919286538092
+        },
+        "bucket-half": {
+          "position_rms": 3.017024146845007e-08,
+          "momentum_l2": 0.0001477543165150081
+        },
+        "bucket-scaled": {
+          "position_rms": 3.703880947759558e-08,
+          "momentum_l2": 0.00025877613349328495
+        },
+        "bucket-quarter": {
+          "position_rms": 4.6751147096418684e-08,
+          "momentum_l2": 0.0003395688803969166
+        }
+      }
+    },
+    "quad": {
+      "workflow": "5ff83b19-4bfa-4c0c-be86-20eff2490edb",
+      "config": {
+        "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+        "case": "quad",
+        "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+        "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+      },
+      "script": "93b7329e62805a99c14e3d300104bd863f518d54257801a3e8cf6db06c7fe398",
+      "steps": 4,
+      "levels": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "momentum": 3.9974644595884155e-17,
+      "record": {
+        "inputs": {
+          "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+          "case": "quad",
+          "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+          "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+        },
+        "runs": [
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--treepm-quadrupole",
+              "0.0015",
+              "0.3",
+              "--block-step",
+              "0.005",
+              "8",
+              "initial.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5",
+              "0.002",
+              "epochs.txt",
+              "run"
+            ],
+            "seconds": 0.31493684696033597,
+            "epochs": [
+              0.5019,
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.00000000000000000e-1",
+                "redshift": "1.00000000000000000e0",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "2"
+              },
+              {
+                "snapshot": "2",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "4"
+              }
+            ],
+            "files": {
+              "particles-0001.csv": "65d5c462ad69d103e15e2b78b707b0ec5a05282a2c5128f37abf221a22370320",
+              "snapshots.csv": "0427ae66869b19372561e70235e4e237a0d88e3516f6a8d60ccc12a2053e1530",
+              "block_timesteps.csv": "fc9c03af922114c663f6b0d6ff174813854dcdd7d1b231a84510fcce7bb7c171",
+              "particles-0000.csv": "d3ba8e75b0748379c9a9727a101c72408f2d7dd950f3a24d03cfdc48625a0d54",
+              "configuration.txt": "430a9f38c57d94fdae4f9c3e2ebf93d33bd5ad22f0f9e66a4e03ed5ddedf1594",
+              "particles-0002.csv": "88add2ff5636ff6267127eb552a32cd6c0558e3654ae9830451bbdfa131ced88"
+            }
+          },
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--treepm-quadrupole",
+              "0.0015",
+              "0.3",
+              "--block-step",
+              "0.005",
+              "8",
+              "run/particles-0001.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5019",
+              "0.002",
+              "epochs.txt",
+              "restart"
+            ],
+            "seconds": 0.2643112080404535,
+            "epochs": [
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "2"
+              }
+            ],
+            "files": {
+              "particles-0000.csv": "65d5c462ad69d103e15e2b78b707b0ec5a05282a2c5128f37abf221a22370320",
+              "snapshots.csv": "f00b6e5fcf0733740d9974496e49a0807472d426a5fd70f8acc924dd9b6ab8d0",
+              "configuration.txt": "430a9f38c57d94fdae4f9c3e2ebf93d33bd5ad22f0f9e66a4e03ed5ddedf1594",
+              "particles-0001.csv": "88add2ff5636ff6267127eb552a32cd6c0558e3654ae9830451bbdfa131ced88",
+              "block_timesteps.csv": "31d0d9e5a46e7bdd72ef3536ef86eaf03d714fbbcc1114b7ad70817d94531878"
+            }
+          }
+        ],
+        "initial": "72980294feb05b9272f69570f32554d893396146c2e3f50a5f42901b83abf8a6",
+        "bins": [
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "0",
+            "particles": "307",
+            "pair_kicks": "65512",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "1",
+            "particles": "254",
+            "pair_kicks": "387536",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "2",
+            "particles": "15",
+            "pair_kicks": "61960",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "0",
+            "particles": "195",
+            "pair_kicks": "21004",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "470459",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74151",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "0",
+            "particles": "318",
+            "pair_kicks": "71232",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "1",
+            "particles": "241",
+            "pair_kicks": "372028",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "2",
+            "particles": "17",
+            "pair_kicks": "70096",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          }
+        ]
+      },
+      "final_sha256": "ee0e41547e3e431636eab3f428475d7bf97665446f779d48d7ce328beca399a8",
+      "comparisons": {
+        "reference": {
+          "position_rms": 4.869311121448719e-08,
+          "momentum_l2": 0.0003501459436032288
+        },
+        "buckets": {
+          "position_rms": 8.214542915576229e-09,
+          "momentum_l2": 4.040385186899511e-05
+        },
+        "quad": {
+          "position_rms": 0.0,
+          "momentum_l2": 0.0
+        },
+        "finer": {
+          "position_rms": 4.9756802195899295e-08,
+          "momentum_l2": 0.0003614705038154909
+        },
+        "bucket-half": {
+          "position_rms": 3.129764359112431e-08,
+          "momentum_l2": 0.00015388313120136377
+        },
+        "bucket-scaled": {
+          "position_rms": 3.8032737353758446e-08,
+          "momentum_l2": 0.0002619478282275196
+        },
+        "bucket-quarter": {
+          "position_rms": 4.7560950186189054e-08,
+          "momentum_l2": 0.00034198433290502276
+        }
+      }
+    },
+    "half": {
+      "workflow": "8c0ef475-17eb-4a9f-8438-346b65d05921",
+      "config": {
+        "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+        "case": "half",
+        "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+        "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+      },
+      "script": "93b7329e62805a99c14e3d300104bd863f518d54257801a3e8cf6db06c7fe398",
+      "steps": 8,
+      "levels": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "momentum": 1.3435745703778968e-17,
+      "record": {
+        "inputs": {
+          "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+          "case": "half",
+          "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+          "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+        },
+        "runs": [
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--treepm-quadrupole",
+              "0.0015",
+              "0.3",
+              "--block-step",
+              "0.005",
+              "8",
+              "initial.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5",
+              "0.001",
+              "epochs.txt",
+              "run"
+            ],
+            "seconds": 0.46538384002633393,
+            "epochs": [
+              0.5019,
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.00000000000000000e-1",
+                "redshift": "1.00000000000000000e0",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "4"
+              },
+              {
+                "snapshot": "2",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "8"
+              }
+            ],
+            "files": {
+              "particles-0001.csv": "fae13e18134eab8dcf51167c414891975331277b6272c7b5a40b90a439165fac",
+              "particles-0000.csv": "d3ba8e75b0748379c9a9727a101c72408f2d7dd950f3a24d03cfdc48625a0d54",
+              "configuration.txt": "35143e20f27128f61df71537c223bda3eaab20b3dbfeccbdd13e1d4b2e2bbab2",
+              "snapshots.csv": "7f9e7923453464091d564ade1e23aa3aadf7fdacb4e0ee4d947f76b82c1850d9",
+              "block_timesteps.csv": "777928d43f203185d069fa76a2680a52882875d61743859cae27cfb7dd8cd21a",
+              "particles-0002.csv": "45226ab3619663e7009f3d032d0a5a36192f552e0832df8a1b8ae5715cc1ca56"
+            }
+          },
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--treepm-quadrupole",
+              "0.0015",
+              "0.3",
+              "--block-step",
+              "0.005",
+              "8",
+              "run/particles-0001.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5019",
+              "0.001",
+              "epochs.txt",
+              "restart"
+            ],
+            "seconds": 0.2643396229832433,
+            "epochs": [
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "4"
+              }
+            ],
+            "files": {
+              "particles-0001.csv": "45226ab3619663e7009f3d032d0a5a36192f552e0832df8a1b8ae5715cc1ca56",
+              "particles-0000.csv": "fae13e18134eab8dcf51167c414891975331277b6272c7b5a40b90a439165fac",
+              "configuration.txt": "35143e20f27128f61df71537c223bda3eaab20b3dbfeccbdd13e1d4b2e2bbab2",
+              "snapshots.csv": "9de680d4266791a2bf6abef7bcf7e84c3e2325f91dc969a2e52f1a2ef66d64d7",
+              "block_timesteps.csv": "717680d56d1c29370f53a97a3c6ce0ffb9a11a56731a7b2ec894eba3257d6866"
+            }
+          }
+        ],
+        "initial": "72980294feb05b9272f69570f32554d893396146c2e3f50a5f42901b83abf8a6",
+        "bins": [
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00500250083354192e-1",
+            "bin": "0",
+            "particles": "558",
+            "pair_kicks": "256232",
+            "finest_intervals": "2",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00500250083354192e-1",
+            "bin": "1",
+            "particles": "18",
+            "pair_kicks": "37076",
+            "finest_intervals": "2",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00500250083354192e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "0",
+            "particles": "558",
+            "pair_kicks": "256232",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00500250083354192e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "1",
+            "particles": "18",
+            "pair_kicks": "37076",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01502252251688541e-1",
+            "bin": "0",
+            "particles": "558",
+            "pair_kicks": "256232",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01502252251688541e-1",
+            "bin": "1",
+            "particles": "18",
+            "pair_kicks": "37076",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.01502252251688541e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "0",
+            "particles": "571",
+            "pair_kicks": "269558",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.01502252251688541e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "1",
+            "particles": "5",
+            "pair_kicks": "10424",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "0",
+            "particles": "558",
+            "pair_kicks": "256233",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "1",
+            "particles": "18",
+            "pair_kicks": "37076",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "0",
+            "particles": "557",
+            "pair_kicks": "255216",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "1",
+            "particles": "19",
+            "pair_kicks": "39111",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03407960810244970e-1",
+            "bin": "0",
+            "particles": "555",
+            "pair_kicks": "253204",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03407960810244970e-1",
+            "bin": "1",
+            "particles": "21",
+            "pair_kicks": "43132",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "8",
+            "scale_start": "5.03407960810244970e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "0",
+            "particles": "570",
+            "pair_kicks": "268516",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "8",
+            "scale_start": "5.03407960810244970e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "1",
+            "particles": "6",
+            "pair_kicks": "12508",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          }
+        ]
+      },
+      "final_sha256": "d701711f7e8a228c970efb494d29488a1ba8feea36a57e3fd2cc49640bb8bde2",
+      "comparisons": {
+        "reference": {
+          "position_rms": 6.083302792430906e-08,
+          "momentum_l2": 0.0004381421699021395
+        },
+        "buckets": {
+          "position_rms": 3.5269434231683895e-08,
+          "momentum_l2": 0.00017522241492410332
+        },
+        "quad": {
+          "position_rms": 3.37354033583192e-08,
+          "momentum_l2": 0.00016751590730742762
+        },
+        "finer": {
+          "position_rms": 6.203823130510006e-08,
+          "momentum_l2": 0.00045047568113853114
+        },
+        "bucket-half": {
+          "position_rms": 1.8257515516163427e-08,
+          "momentum_l2": 9.731317081175822e-05
+        },
+        "bucket-scaled": {
+          "position_rms": 4.836418602898813e-08,
+          "momentum_l2": 0.0003467984698125007
+        },
+        "bucket-quarter": {
+          "position_rms": 5.990254228466818e-08,
+          "momentum_l2": 0.00043183355238390274
+        }
+      }
+    },
+    "tight": {
+      "workflow": "946ce3a5-6746-4bc7-8711-ecb85b17cd7a",
+      "config": {
+        "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+        "case": "tight",
+        "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+        "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+      },
+      "script": "93b7329e62805a99c14e3d300104bd863f518d54257801a3e8cf6db06c7fe398",
+      "steps": 4,
+      "levels": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "momentum": 3.732213933452519e-17,
+      "record": {
+        "inputs": {
+          "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+          "case": "tight",
+          "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+          "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+        },
+        "runs": [
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--treepm-quadrupole",
+              "0.0015",
+              "0.15",
+              "--block-step",
+              "0.005",
+              "8",
+              "initial.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5",
+              "0.002",
+              "epochs.txt",
+              "run"
+            ],
+            "seconds": 0.3647178909741342,
+            "epochs": [
+              0.5019,
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.00000000000000000e-1",
+                "redshift": "1.00000000000000000e0",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "2"
+              },
+              {
+                "snapshot": "2",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "4"
+              }
+            ],
+            "files": {
+              "configuration.txt": "2afc511273838a5bc4725b4d7f698be42d2871145ea520c3069e36f40697fa1c",
+              "particles-0002.csv": "0f3d242814979ad4d3dfe4b203c3936cb8747ebd2acd482ea1760205fbc3ae61",
+              "block_timesteps.csv": "fc9c03af922114c663f6b0d6ff174813854dcdd7d1b231a84510fcce7bb7c171",
+              "particles-0000.csv": "d3ba8e75b0748379c9a9727a101c72408f2d7dd950f3a24d03cfdc48625a0d54",
+              "particles-0001.csv": "8736abaf40d141201107dff42eb528d642f6644ad4029e89a08aac1dfb0ccc56",
+              "snapshots.csv": "0427ae66869b19372561e70235e4e237a0d88e3516f6a8d60ccc12a2053e1530"
+            }
+          },
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--treepm-quadrupole",
+              "0.0015",
+              "0.15",
+              "--block-step",
+              "0.005",
+              "8",
+              "run/particles-0001.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5019",
+              "0.002",
+              "epochs.txt",
+              "restart"
+            ],
+            "seconds": 0.21400536800501868,
+            "epochs": [
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "2"
+              }
+            ],
+            "files": {
+              "particles-0000.csv": "8736abaf40d141201107dff42eb528d642f6644ad4029e89a08aac1dfb0ccc56",
+              "particles-0001.csv": "0f3d242814979ad4d3dfe4b203c3936cb8747ebd2acd482ea1760205fbc3ae61",
+              "configuration.txt": "2afc511273838a5bc4725b4d7f698be42d2871145ea520c3069e36f40697fa1c",
+              "snapshots.csv": "f00b6e5fcf0733740d9974496e49a0807472d426a5fd70f8acc924dd9b6ab8d0",
+              "block_timesteps.csv": "31d0d9e5a46e7bdd72ef3536ef86eaf03d714fbbcc1114b7ad70817d94531878"
+            }
+          }
+        ],
+        "initial": "72980294feb05b9272f69570f32554d893396146c2e3f50a5f42901b83abf8a6",
+        "bins": [
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "0",
+            "particles": "307",
+            "pair_kicks": "65512",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "1",
+            "particles": "254",
+            "pair_kicks": "387536",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "2",
+            "particles": "15",
+            "pair_kicks": "61960",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "0",
+            "particles": "195",
+            "pair_kicks": "21004",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "470459",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74151",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "0",
+            "particles": "318",
+            "pair_kicks": "71232",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "1",
+            "particles": "241",
+            "pair_kicks": "372028",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "2",
+            "particles": "17",
+            "pair_kicks": "70096",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          }
+        ]
+      },
+      "final_sha256": "efa244a4f13e977fa625643bebe3fa839e7b2cecea7c25835d1eeb95f05e14b6",
+      "comparisons": {
+        "reference": {
+          "position_rms": 4.789536976768185e-08,
+          "momentum_l2": 0.000347790639096335
+        },
+        "buckets": {
+          "position_rms": 2.097188905144486e-12,
+          "momentum_l2": 9.257930272417218e-09
+        },
+        "quad": {
+          "position_rms": 8.214532665645951e-09,
+          "momentum_l2": 4.040381853442803e-05
+        },
+        "finer": {
+          "position_rms": 4.8975303122242916e-08,
+          "momentum_l2": 0.00035919296335519335
+        },
+        "bucket-half": {
+          "position_rms": 3.0170238737709384e-08,
+          "momentum_l2": 0.00014775435775058767
+        },
+        "bucket-scaled": {
+          "position_rms": 3.703878175407473e-08,
+          "momentum_l2": 0.0002587762392444595
+        },
+        "bucket-quarter": {
+          "position_rms": 4.67511167336925e-08,
+          "momentum_l2": 0.0003395689801799213
+        }
+      }
+    },
+    "finer": {
+      "workflow": "74bcc240-1d83-4edb-b20d-c194827ce03c",
+      "config": {
+        "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+        "case": "finer",
+        "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+        "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+      },
+      "script": "ab4a716849fb35171935f88097c7164714f24040e82b2f0a9f6f308f964a7c34",
+      "steps": 122,
+      "levels": [],
+      "momentum": 5.223688040928619e-17,
+      "record": {
+        "inputs": {
+          "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+          "case": "finer",
+          "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+          "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+        },
+        "runs": [
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--gaussian-split-tsc",
+              "0.0015",
+              "initial.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5",
+              "6.25e-05",
+              "epochs.txt",
+              "run"
+            ],
+            "seconds": 1.015820927976165,
+            "epochs": [
+              0.5019,
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.00000000000000000e-1",
+                "redshift": "1.00000000000000000e0",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "61"
+              },
+              {
+                "snapshot": "2",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "122"
+              }
+            ],
+            "files": {
+              "particles-0001.csv": "17ecbedb5411c65812cdd694cc7c90a3f10a492f97bf5e11df2a6323195c933d",
+              "particles-0000.csv": "d3ba8e75b0748379c9a9727a101c72408f2d7dd950f3a24d03cfdc48625a0d54",
+              "configuration.txt": "57c58be9d1cbd859d707eb681731789361b0ed52c3c96ec5cdd0f2f6b8d86abd",
+              "snapshots.csv": "11ac51b93caf1829f3231cc15b32cd1f210c077d9c65ed18e0a084b6a2dede4a",
+              "particles-0002.csv": "c04b12745591b51e1b0b4fac4bbe67f46ea3da62c27e694c82f426b6caeb5c6a"
+            }
+          },
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--gaussian-split-tsc",
+              "0.0015",
+              "run/particles-0001.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5019",
+              "6.25e-05",
+              "epochs.txt",
+              "restart"
+            ],
+            "seconds": 0.6150630439515226,
+            "epochs": [
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "61"
+              }
+            ],
+            "files": {
+              "particles-0001.csv": "c04b12745591b51e1b0b4fac4bbe67f46ea3da62c27e694c82f426b6caeb5c6a",
+              "snapshots.csv": "93ca50b9d69dd7574b8f513db7e7af548ed881d1365abdfab35d895cfe117ec8",
+              "particles-0000.csv": "17ecbedb5411c65812cdd694cc7c90a3f10a492f97bf5e11df2a6323195c933d",
+              "configuration.txt": "57c58be9d1cbd859d707eb681731789361b0ed52c3c96ec5cdd0f2f6b8d86abd"
+            }
+          }
+        ],
+        "initial": "72980294feb05b9272f69570f32554d893396146c2e3f50a5f42901b83abf8a6",
+        "bins": []
+      },
+      "final_sha256": "4319d6ada4285a5be0bfb447736c23fd4949752bc18113fc25d78aa1aeb41ec7",
+      "comparisons": {
+        "reference": {
+          "position_rms": 1.3248687979104283e-09,
+          "momentum_l2": 1.3836617001865067e-05
+        },
+        "buckets": {
+          "position_rms": 4.897533347304024e-08,
+          "momentum_l2": 0.0003591913839880597
+        },
+        "quad": {
+          "position_rms": 4.9756802195899295e-08,
+          "momentum_l2": 0.00036146865170941787
+        },
+        "finer": {
+          "position_rms": 0.0,
+          "momentum_l2": 0.0
+        },
+        "bucket-half": {
+          "position_rms": 5.9118229278206195e-08,
+          "momentum_l2": 0.0004404940100404825
+        },
+        "bucket-scaled": {
+          "position_rms": 1.459440412355274e-08,
+          "momentum_l2": 0.00010706538178393311
+        },
+        "bucket-quarter": {
+          "position_rms": 2.467312685922987e-09,
+          "momentum_l2": 1.9965042362411775e-05
+        }
+      }
+    },
+    "bucket-half": {
+      "workflow": "4c574190-70ac-40fb-bc43-4dbd38d16562",
+      "config": {
+        "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+        "case": "bucket-half",
+        "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+        "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+      },
+      "script": "ab4a716849fb35171935f88097c7164714f24040e82b2f0a9f6f308f964a7c34",
+      "steps": 8,
+      "levels": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "momentum": 1.0870493055178195e-16,
+      "record": {
+        "inputs": {
+          "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+          "case": "bucket-half",
+          "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+          "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+        },
+        "runs": [
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--gaussian-split-tsc",
+              "0.0015",
+              "--block-step",
+              "0.005",
+              "8",
+              "initial.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5",
+              "0.001",
+              "epochs.txt",
+              "run"
+            ],
+            "seconds": 0.26475120399845764,
+            "epochs": [
+              0.5019,
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.00000000000000000e-1",
+                "redshift": "1.00000000000000000e0",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "4"
+              },
+              {
+                "snapshot": "2",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "8"
+              }
+            ],
+            "files": {
+              "particles-0001.csv": "b5971c27504391be28045a94db009c76615b109dd381982ceeb7ac6077aab384",
+              "snapshots.csv": "7f9e7923453464091d564ade1e23aa3aadf7fdacb4e0ee4d947f76b82c1850d9",
+              "particles-0000.csv": "d3ba8e75b0748379c9a9727a101c72408f2d7dd950f3a24d03cfdc48625a0d54",
+              "block_timesteps.csv": "777928d43f203185d069fa76a2680a52882875d61743859cae27cfb7dd8cd21a",
+              "configuration.txt": "4b10c053e322911e8e2f5dd8b49ae49900362542f10ecd398f91c727f23dc236",
+              "particles-0002.csv": "c8567a69c385ee2558bdadd072541b172f52d1f704c0ab4d88ba4db5d88797c2"
+            }
+          },
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--gaussian-split-tsc",
+              "0.0015",
+              "--block-step",
+              "0.005",
+              "8",
+              "run/particles-0001.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5019",
+              "0.001",
+              "epochs.txt",
+              "restart"
+            ],
+            "seconds": 0.16402398800710216,
+            "epochs": [
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "4"
+              }
+            ],
+            "files": {
+              "particles-0000.csv": "b5971c27504391be28045a94db009c76615b109dd381982ceeb7ac6077aab384",
+              "particles-0001.csv": "c8567a69c385ee2558bdadd072541b172f52d1f704c0ab4d88ba4db5d88797c2",
+              "snapshots.csv": "9de680d4266791a2bf6abef7bcf7e84c3e2325f91dc969a2e52f1a2ef66d64d7",
+              "configuration.txt": "4b10c053e322911e8e2f5dd8b49ae49900362542f10ecd398f91c727f23dc236",
+              "block_timesteps.csv": "717680d56d1c29370f53a97a3c6ce0ffb9a11a56731a7b2ec894eba3257d6866"
+            }
+          }
+        ],
+        "initial": "72980294feb05b9272f69570f32554d893396146c2e3f50a5f42901b83abf8a6",
+        "bins": [
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00500250083354192e-1",
+            "bin": "0",
+            "particles": "558",
+            "pair_kicks": "256232",
+            "finest_intervals": "2",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00500250083354192e-1",
+            "bin": "1",
+            "particles": "18",
+            "pair_kicks": "37076",
+            "finest_intervals": "2",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00500250083354192e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "0",
+            "particles": "558",
+            "pair_kicks": "256232",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00500250083354192e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "1",
+            "particles": "18",
+            "pair_kicks": "37076",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01502252251688541e-1",
+            "bin": "0",
+            "particles": "558",
+            "pair_kicks": "256232",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01502252251688541e-1",
+            "bin": "1",
+            "particles": "18",
+            "pair_kicks": "37076",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.01502252251688541e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "0",
+            "particles": "571",
+            "pair_kicks": "269558",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.01502252251688541e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "1",
+            "particles": "5",
+            "pair_kicks": "10424",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "0",
+            "particles": "558",
+            "pair_kicks": "256233",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "1",
+            "particles": "18",
+            "pair_kicks": "37076",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "0",
+            "particles": "557",
+            "pair_kicks": "255216",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "1",
+            "particles": "19",
+            "pair_kicks": "39111",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03407960810244970e-1",
+            "bin": "0",
+            "particles": "555",
+            "pair_kicks": "253204",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03407960810244970e-1",
+            "bin": "1",
+            "particles": "21",
+            "pair_kicks": "43132",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "8",
+            "scale_start": "5.03407960810244970e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "0",
+            "particles": "570",
+            "pair_kicks": "268516",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "8",
+            "scale_start": "5.03407960810244970e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "1",
+            "particles": "6",
+            "pair_kicks": "12508",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          }
+        ]
+      },
+      "final_sha256": "896d447a152b4aa85449b2c7dc3e6cc75324786d338ee93449ad38cb34dd4b3d",
+      "comparisons": {
+        "reference": {
+          "position_rms": 5.785449374967771e-08,
+          "momentum_l2": 0.0004278470300572478
+        },
+        "buckets": {
+          "position_rms": 3.017024146846771e-08,
+          "momentum_l2": 0.0001477473113687072
+        },
+        "quad": {
+          "position_rms": 3.129764359112431e-08,
+          "momentum_l2": 0.00015387568167098928
+        },
+        "finer": {
+          "position_rms": 5.9118229278206195e-08,
+          "momentum_l2": 0.0004404749424978574
+        },
+        "bucket-half": {
+          "position_rms": 0.0,
+          "momentum_l2": 0.0
+        },
+        "bucket-scaled": {
+          "position_rms": 4.4615403544432e-08,
+          "momentum_l2": 0.00033365856723813377
+        },
+        "bucket-quarter": {
+          "position_rms": 5.688866214383148e-08,
+          "momentum_l2": 0.0004213744521495096
+        }
+      }
+    },
+    "bucket-scaled": {
+      "workflow": "ed370935-dbb1-4773-9e15-0351498946b9",
+      "config": {
+        "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+        "case": "bucket-scaled",
+        "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+        "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+      },
+      "script": "ab4a716849fb35171935f88097c7164714f24040e82b2f0a9f6f308f964a7c34",
+      "steps": 8,
+      "levels": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "momentum": 1.9529748233547006e-16,
+      "record": {
+        "inputs": {
+          "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+          "case": "bucket-scaled",
+          "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+          "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+        },
+        "runs": [
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--gaussian-split-tsc",
+              "0.0015",
+              "--block-step",
+              "0.00125",
+              "8",
+              "initial.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5",
+              "0.001",
+              "epochs.txt",
+              "run"
+            ],
+            "seconds": 0.4150485920254141,
+            "epochs": [
+              0.5019,
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.00000000000000000e-1",
+                "redshift": "1.00000000000000000e0",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "4"
+              },
+              {
+                "snapshot": "2",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "8"
+              }
+            ],
+            "files": {
+              "particles-0002.csv": "ac3cd2183c5d2bd77900e9e6a0f7efcfb605e5041c956c161c2009c5dd22fc09",
+              "snapshots.csv": "7f9e7923453464091d564ade1e23aa3aadf7fdacb4e0ee4d947f76b82c1850d9",
+              "particles-0001.csv": "118155478e3eb11665212c430cef0b9f08b07a60755164572ace3b363fbba946",
+              "block_timesteps.csv": "6e3f087d68bfab31b3eab81ae4a87838538957ee274c2702a5cd576973c01889",
+              "configuration.txt": "eca9994874d80dfaba6fa5f854b122a675d90e701490e0085ea040b58297e054",
+              "particles-0000.csv": "d3ba8e75b0748379c9a9727a101c72408f2d7dd950f3a24d03cfdc48625a0d54"
+            }
+          },
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--gaussian-split-tsc",
+              "0.0015",
+              "--block-step",
+              "0.00125",
+              "8",
+              "run/particles-0001.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5019",
+              "0.001",
+              "epochs.txt",
+              "restart"
+            ],
+            "seconds": 0.2641350259655155,
+            "epochs": [
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "4"
+              }
+            ],
+            "files": {
+              "snapshots.csv": "9de680d4266791a2bf6abef7bcf7e84c3e2325f91dc969a2e52f1a2ef66d64d7",
+              "block_timesteps.csv": "1c7b6f6912fdde1dd41eaf687a956609eaed2d3b3b222b577ab3a770329c54a8",
+              "configuration.txt": "eca9994874d80dfaba6fa5f854b122a675d90e701490e0085ea040b58297e054",
+              "particles-0001.csv": "ac3cd2183c5d2bd77900e9e6a0f7efcfb605e5041c956c161c2009c5dd22fc09",
+              "particles-0000.csv": "118155478e3eb11665212c430cef0b9f08b07a60755164572ace3b363fbba946"
+            }
+          }
+        ],
+        "initial": "72980294feb05b9272f69570f32554d893396146c2e3f50a5f42901b83abf8a6",
+        "bins": [
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00500250083354192e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00500250083354192e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00500250083354192e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00500250083354192e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00500250083354192e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00500250083354192e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01502252251688541e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01502252251688541e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01502252251688541e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.01502252251688541e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "0",
+            "particles": "444",
+            "pair_kicks": "154002",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.01502252251688541e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "1",
+            "particles": "127",
+            "pair_kicks": "231112",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.01502252251688541e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "2",
+            "particles": "5",
+            "pair_kicks": "20848",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "0",
+            "particles": "195",
+            "pair_kicks": "21004",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "470459",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "0",
+            "particles": "194",
+            "pair_kicks": "20718",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "468996",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "2",
+            "particles": "19",
+            "pair_kicks": "78223",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03407960810244970e-1",
+            "bin": "0",
+            "particles": "194",
+            "pair_kicks": "20718",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03407960810244970e-1",
+            "bin": "1",
+            "particles": "361",
+            "pair_kicks": "464974",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03407960810244970e-1",
+            "bin": "2",
+            "particles": "21",
+            "pair_kicks": "86264",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "8",
+            "scale_start": "5.03407960810244970e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "0",
+            "particles": "456",
+            "pair_kicks": "163562",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "8",
+            "scale_start": "5.03407960810244970e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "1",
+            "particles": "114",
+            "pair_kicks": "209908",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "8",
+            "scale_start": "5.03407960810244970e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "2",
+            "particles": "6",
+            "pair_kicks": "25016",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          }
+        ]
+      },
+      "final_sha256": "a9ec57d34d23cb3867f5d5db7dee51a4661c2a6a5e44b08a18bc90f8ddc6b251",
+      "comparisons": {
+        "reference": {
+          "position_rms": 1.3349800158704003e-08,
+          "momentum_l2": 9.465312617288902e-05
+        },
+        "buckets": {
+          "position_rms": 3.703880947764628e-08,
+          "momentum_l2": 0.0002587727281015126
+        },
+        "quad": {
+          "position_rms": 3.8032737353758446e-08,
+          "momentum_l2": 0.0002619441192613128
+        },
+        "finer": {
+          "position_rms": 1.459440412355274e-08,
+          "momentum_l2": 0.00010706441440370512
+        },
+        "bucket-half": {
+          "position_rms": 4.4615403544432e-08,
+          "momentum_l2": 0.00033366999597530216
+        },
+        "bucket-scaled": {
+          "position_rms": 0.0,
+          "momentum_l2": 0.0
+        },
+        "bucket-quarter": {
+          "position_rms": 1.2372760023966555e-08,
+          "momentum_l2": 8.804811370952494e-05
+        }
+      }
+    },
+    "bucket-quarter": {
+      "workflow": "ecaca2b5-c069-4c5c-a488-6d449c79fcca",
+      "config": {
+        "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+        "case": "bucket-quarter",
+        "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+        "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+      },
+      "script": "ab4a716849fb35171935f88097c7164714f24040e82b2f0a9f6f308f964a7c34",
+      "steps": 16,
+      "levels": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "momentum": 2.871647753673718e-16,
+      "record": {
+        "inputs": {
+          "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+          "case": "bucket-quarter",
+          "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+          "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+        },
+        "runs": [
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--gaussian-split-tsc",
+              "0.0015",
+              "--block-step",
+              "0.0003125",
+              "8",
+              "initial.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5",
+              "0.0005",
+              "epochs.txt",
+              "run"
+            ],
+            "seconds": 0.715187837020494,
+            "epochs": [
+              0.5019,
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.00000000000000000e-1",
+                "redshift": "1.00000000000000000e0",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "8"
+              },
+              {
+                "snapshot": "2",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "16"
+              }
+            ],
+            "files": {
+              "particles-0000.csv": "d3ba8e75b0748379c9a9727a101c72408f2d7dd950f3a24d03cfdc48625a0d54",
+              "particles-0001.csv": "d0706905b529e1968403d0c3fb89c2499149228ea70c100a18e68410e3663d92",
+              "particles-0002.csv": "f0d6becd3e836fdca156bbcc971754ca8589cffd55a00e718396edf1f7907ad5",
+              "configuration.txt": "7ffbdf97a33f6d58be60e0841542974cd9fc92d114dd2205e4ebae2afdaccc04",
+              "snapshots.csv": "aa77c33d4ecbadb0a28742b62753e879735650fd6c8138a78e81d3c2e42bcbba",
+              "block_timesteps.csv": "afd1ed5cd15e8ceb472104337a2bc8fefd500662d04ab26e6257ad4b413d835b"
+            }
+          },
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--gaussian-split-tsc",
+              "0.0015",
+              "--block-step",
+              "0.0003125",
+              "8",
+              "run/particles-0001.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5019",
+              "0.0005",
+              "epochs.txt",
+              "restart"
+            ],
+            "seconds": 0.41429903596872464,
+            "epochs": [
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "8"
+              }
+            ],
+            "files": {
+              "particles-0000.csv": "d0706905b529e1968403d0c3fb89c2499149228ea70c100a18e68410e3663d92",
+              "particles-0001.csv": "f0d6becd3e836fdca156bbcc971754ca8589cffd55a00e718396edf1f7907ad5",
+              "configuration.txt": "7ffbdf97a33f6d58be60e0841542974cd9fc92d114dd2205e4ebae2afdaccc04",
+              "snapshots.csv": "d0dfb28b072d1317a1c96f94c17a35ac79b79e820a2c8ec69b9ebd6a12d102bd",
+              "block_timesteps.csv": "a4f4ce14cb3bfcfe3fd111e6f2cff83c373b5f3b353f03fb6eff36ac92a12c4d"
+            }
+          }
+        ],
+        "initial": "72980294feb05b9272f69570f32554d893396146c2e3f50a5f42901b83abf8a6",
+        "bins": [
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00250062510417925e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00250062510417925e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00250062510417925e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00250062510417925e-1",
+            "scale_end": "5.00500250083354081e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00250062510417925e-1",
+            "scale_end": "5.00500250083354081e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00250062510417925e-1",
+            "scale_end": "5.00500250083354081e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.00500250083354081e-1",
+            "scale_end": "5.00750562781355324e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.00500250083354081e-1",
+            "scale_end": "5.00750562781355324e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.00500250083354081e-1",
+            "scale_end": "5.00750562781355324e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.00750562781355324e-1",
+            "scale_end": "5.01001000666999929e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.00750562781355324e-1",
+            "scale_end": "5.01001000666999929e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.00750562781355324e-1",
+            "scale_end": "5.01001000666999929e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01001000666999929e-1",
+            "scale_end": "5.01251563802897260e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01001000666999929e-1",
+            "scale_end": "5.01251563802897260e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01001000666999929e-1",
+            "scale_end": "5.01251563802897260e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.01251563802897260e-1",
+            "scale_end": "5.01502252251688208e-1",
+            "bin": "0",
+            "particles": "195",
+            "pair_kicks": "21004",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.01251563802897260e-1",
+            "scale_end": "5.01502252251688208e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "470456",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.01251563802897260e-1",
+            "scale_end": "5.01502252251688208e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.01502252251688208e-1",
+            "scale_end": "5.01753066076044862e-1",
+            "bin": "0",
+            "particles": "195",
+            "pair_kicks": "21004",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.01502252251688208e-1",
+            "scale_end": "5.01753066076044862e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "470456",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.01502252251688208e-1",
+            "scale_end": "5.01753066076044862e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "8",
+            "scale_start": "5.01753066076044862e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "0",
+            "particles": "541",
+            "pair_kicks": "239348",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "8",
+            "scale_start": "5.01753066076044862e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "1",
+            "particles": "35",
+            "pair_kicks": "70844",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "9",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02151012747957592e-1",
+            "bin": "0",
+            "particles": "195",
+            "pair_kicks": "21004",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "9",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02151012747957592e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "470457",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "9",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02151012747957592e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "10",
+            "scale_start": "5.02151012747957592e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "0",
+            "particles": "195",
+            "pair_kicks": "21004",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "10",
+            "scale_start": "5.02151012747957592e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "470460",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "10",
+            "scale_start": "5.02151012747957592e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "11",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02653414919924657e-1",
+            "bin": "0",
+            "particles": "194",
+            "pair_kicks": "20718",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "11",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02653414919924657e-1",
+            "bin": "1",
+            "particles": "364",
+            "pair_kicks": "471032",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "11",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02653414919924657e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "12",
+            "scale_start": "5.02653414919924657e-1",
+            "scale_end": "5.02904804469534672e-1",
+            "bin": "0",
+            "particles": "194",
+            "pair_kicks": "20718",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "12",
+            "scale_start": "5.02653414919924657e-1",
+            "scale_end": "5.02904804469534672e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "466988",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "12",
+            "scale_start": "5.02653414919924657e-1",
+            "scale_end": "5.02904804469534672e-1",
+            "bin": "2",
+            "particles": "20",
+            "pair_kicks": "82239",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "13",
+            "scale_start": "5.02904804469534672e-1",
+            "scale_end": "5.03156319745348468e-1",
+            "bin": "0",
+            "particles": "194",
+            "pair_kicks": "20718",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "13",
+            "scale_start": "5.02904804469534672e-1",
+            "scale_end": "5.03156319745348468e-1",
+            "bin": "1",
+            "particles": "361",
+            "pair_kicks": "464975",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "13",
+            "scale_start": "5.02904804469534672e-1",
+            "scale_end": "5.03156319745348468e-1",
+            "bin": "2",
+            "particles": "21",
+            "pair_kicks": "86264",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "14",
+            "scale_start": "5.03156319745348468e-1",
+            "scale_end": "5.03407960810244748e-1",
+            "bin": "0",
+            "particles": "194",
+            "pair_kicks": "20718",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "14",
+            "scale_start": "5.03156319745348468e-1",
+            "scale_end": "5.03407960810244748e-1",
+            "bin": "1",
+            "particles": "360",
+            "pair_kicks": "462971",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "14",
+            "scale_start": "5.03156319745348468e-1",
+            "scale_end": "5.03407960810244748e-1",
+            "bin": "2",
+            "particles": "22",
+            "pair_kicks": "90272",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "15",
+            "scale_start": "5.03407960810244748e-1",
+            "scale_end": "5.03659727727133855e-1",
+            "bin": "0",
+            "particles": "193",
+            "pair_kicks": "20438",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "15",
+            "scale_start": "5.03407960810244748e-1",
+            "scale_end": "5.03659727727133855e-1",
+            "bin": "1",
+            "particles": "359",
+            "pair_kicks": "459532",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "15",
+            "scale_start": "5.03407960810244748e-1",
+            "scale_end": "5.03659727727133855e-1",
+            "bin": "2",
+            "particles": "24",
+            "pair_kicks": "98264",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "16",
+            "scale_start": "5.03659727727133855e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "0",
+            "particles": "543",
+            "pair_kicks": "241308",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "16",
+            "scale_start": "5.03659727727133855e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "1",
+            "particles": "33",
+            "pair_kicks": "66924",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          }
+        ]
+      },
+      "final_sha256": "f1460f2232ef22644896024df80f62c0d390cc4144aae5195652368115b6fd43",
+      "comparisons": {
+        "reference": {
+          "position_rms": 1.5103561276931493e-09,
+          "momentum_l2": 1.113267140781249e-05
+        },
+        "buckets": {
+          "position_rms": 4.675114709646776e-08,
+          "momentum_l2": 0.00033956723666725354
+        },
+        "quad": {
+          "position_rms": 4.7560950186189054e-08,
+          "momentum_l2": 0.0003419823356416021
+        },
+        "finer": {
+          "position_rms": 2.467312685922987e-09,
+          "momentum_l2": 1.996502805919515e-05
+        },
+        "bucket-half": {
+          "position_rms": 5.688866214383148e-08,
+          "momentum_l2": 0.00042139239096747154
+        },
+        "bucket-scaled": {
+          "position_rms": 1.2372760023966555e-08,
+          "momentum_l2": 8.804884618863276e-05
+        },
+        "bucket-quarter": {
+          "position_rms": 0.0,
+          "momentum_l2": 0.0
+        }
+      }
+    },
+    "quad-scaled": {
+      "workflow": "c4955db2-8cf5-4ab7-8542-c1914d6058cf",
+      "config": {
+        "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+        "case": "quad-scaled",
+        "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+        "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+      },
+      "script": "ab4a716849fb35171935f88097c7164714f24040e82b2f0a9f6f308f964a7c34",
+      "steps": 8,
+      "levels": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "momentum": 3.851454650400855e-17,
+      "record": {
+        "inputs": {
+          "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+          "case": "quad-scaled",
+          "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+          "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+        },
+        "runs": [
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--treepm-quadrupole",
+              "0.0015",
+              "0.3",
+              "--block-step",
+              "0.00125",
+              "8",
+              "initial.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5",
+              "0.001",
+              "epochs.txt",
+              "run"
+            ],
+            "seconds": 0.5651000119978562,
+            "epochs": [
+              0.5019,
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.00000000000000000e-1",
+                "redshift": "1.00000000000000000e0",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "4"
+              },
+              {
+                "snapshot": "2",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "8"
+              }
+            ],
+            "files": {
+              "snapshots.csv": "7f9e7923453464091d564ade1e23aa3aadf7fdacb4e0ee4d947f76b82c1850d9",
+              "block_timesteps.csv": "6e3f087d68bfab31b3eab81ae4a87838538957ee274c2702a5cd576973c01889",
+              "configuration.txt": "7e3b3228f8db5272a604ceecddacc4d2d2baa38d68b74ccf9ddd3574d55b4516",
+              "particles-0002.csv": "3dd4c7ff51f80bf0207aae4a975b0faf88bfd1bf9341341ae67d9efccb88f989",
+              "particles-0001.csv": "4d2fdae9bf34c93cea43e69d498bdff85c14f2bb7564a3d83a3dd938b7d89316",
+              "particles-0000.csv": "d3ba8e75b0748379c9a9727a101c72408f2d7dd950f3a24d03cfdc48625a0d54"
+            }
+          },
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--treepm-quadrupole",
+              "0.0015",
+              "0.3",
+              "--block-step",
+              "0.00125",
+              "8",
+              "run/particles-0001.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5019",
+              "0.001",
+              "epochs.txt",
+              "restart"
+            ],
+            "seconds": 0.3648234059801325,
+            "epochs": [
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "4"
+              }
+            ],
+            "files": {
+              "particles-0000.csv": "4d2fdae9bf34c93cea43e69d498bdff85c14f2bb7564a3d83a3dd938b7d89316",
+              "snapshots.csv": "9de680d4266791a2bf6abef7bcf7e84c3e2325f91dc969a2e52f1a2ef66d64d7",
+              "particles-0001.csv": "3dd4c7ff51f80bf0207aae4a975b0faf88bfd1bf9341341ae67d9efccb88f989",
+              "configuration.txt": "7e3b3228f8db5272a604ceecddacc4d2d2baa38d68b74ccf9ddd3574d55b4516",
+              "block_timesteps.csv": "1c7b6f6912fdde1dd41eaf687a956609eaed2d3b3b222b577ab3a770329c54a8"
+            }
+          }
+        ],
+        "initial": "72980294feb05b9272f69570f32554d893396146c2e3f50a5f42901b83abf8a6",
+        "bins": [
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00500250083354192e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00500250083354192e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00500250083354192e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00500250083354192e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00500250083354192e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00500250083354192e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01502252251688541e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01502252251688541e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01502252251688541e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.01502252251688541e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "0",
+            "particles": "444",
+            "pair_kicks": "154002",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.01502252251688541e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "1",
+            "particles": "127",
+            "pair_kicks": "231112",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.01502252251688541e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "2",
+            "particles": "5",
+            "pair_kicks": "20848",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "0",
+            "particles": "195",
+            "pair_kicks": "21004",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "470459",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "0",
+            "particles": "194",
+            "pair_kicks": "20718",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "468996",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "2",
+            "particles": "19",
+            "pair_kicks": "78223",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03407960810244970e-1",
+            "bin": "0",
+            "particles": "194",
+            "pair_kicks": "20718",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03407960810244970e-1",
+            "bin": "1",
+            "particles": "361",
+            "pair_kicks": "464974",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03407960810244970e-1",
+            "bin": "2",
+            "particles": "21",
+            "pair_kicks": "86264",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "8",
+            "scale_start": "5.03407960810244970e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "0",
+            "particles": "456",
+            "pair_kicks": "163562",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "8",
+            "scale_start": "5.03407960810244970e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "1",
+            "particles": "114",
+            "pair_kicks": "209908",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "8",
+            "scale_start": "5.03407960810244970e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "2",
+            "particles": "6",
+            "pair_kicks": "25016",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          }
+        ]
+      },
+      "final_sha256": "f7d981c52ae4fc9bdf12f343c88c30241c9d46655915e63b51dd57641d71651a",
+      "comparisons": {
+        "reference": {
+          "position_rms": 1.6211989241320226e-08,
+          "momentum_l2": 0.00010418977337230896
+        },
+        "buckets": {
+          "position_rms": 3.8000033434317755e-08,
+          "momentum_l2": 0.00026253748603931467
+        },
+        "quad": {
+          "position_rms": 3.705001382725409e-08,
+          "momentum_l2": 0.0002591287496375466
+        },
+        "finer": {
+          "position_rms": 1.7255888650528285e-08,
+          "momentum_l2": 0.00011556357405886422
+        },
+        "bucket-half": {
+          "position_rms": 4.5432167464863834e-08,
+          "momentum_l2": 0.0003369660147843145
+        },
+        "bucket-scaled": {
+          "position_rms": 9.02293993918909e-09,
+          "momentum_l2": 4.386612215637598e-05
+        },
+        "bucket-quarter": {
+          "position_rms": 1.5389427647295925e-08,
+          "momentum_l2": 9.826340019228829e-05
+        }
+      }
+    },
+    "quad-quarter": {
+      "workflow": "8a6c208a-a18e-4ab3-8dcf-0317ca04d3b3",
+      "config": {
+        "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+        "case": "quad-quarter",
+        "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+        "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+      },
+      "script": "ab4a716849fb35171935f88097c7164714f24040e82b2f0a9f6f308f964a7c34",
+      "steps": 16,
+      "levels": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "momentum": 9.884247548024868e-18,
+      "record": {
+        "inputs": {
+          "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+          "case": "quad-quarter",
+          "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+          "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+        },
+        "runs": [
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--treepm-quadrupole",
+              "0.0015",
+              "0.3",
+              "--block-step",
+              "0.0003125",
+              "8",
+              "initial.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5",
+              "0.0005",
+              "epochs.txt",
+              "run"
+            ],
+            "seconds": 0.9655023410450667,
+            "epochs": [
+              0.5019,
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.00000000000000000e-1",
+                "redshift": "1.00000000000000000e0",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "8"
+              },
+              {
+                "snapshot": "2",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "16"
+              }
+            ],
+            "files": {
+              "particles-0001.csv": "c78120423d20633531ffa3ea708553b194b0a042d79e83866799f64f0cb78169",
+              "configuration.txt": "70cb2efa0144c0d5a48873830dbfa52834ebf6fdcb3b658c5f765e41a4b44224",
+              "particles-0000.csv": "d3ba8e75b0748379c9a9727a101c72408f2d7dd950f3a24d03cfdc48625a0d54",
+              "block_timesteps.csv": "afd1ed5cd15e8ceb472104337a2bc8fefd500662d04ab26e6257ad4b413d835b",
+              "snapshots.csv": "aa77c33d4ecbadb0a28742b62753e879735650fd6c8138a78e81d3c2e42bcbba",
+              "particles-0002.csv": "215857134d8e3086eddadddc544a91d2eef08d74e54aa27c653ba78127b20872"
+            }
+          },
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--treepm-quadrupole",
+              "0.0015",
+              "0.3",
+              "--block-step",
+              "0.0003125",
+              "8",
+              "run/particles-0001.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5019",
+              "0.0005",
+              "epochs.txt",
+              "restart"
+            ],
+            "seconds": 0.5663410710403696,
+            "epochs": [
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "8"
+              }
+            ],
+            "files": {
+              "particles-0001.csv": "215857134d8e3086eddadddc544a91d2eef08d74e54aa27c653ba78127b20872",
+              "particles-0000.csv": "c78120423d20633531ffa3ea708553b194b0a042d79e83866799f64f0cb78169",
+              "snapshots.csv": "d0dfb28b072d1317a1c96f94c17a35ac79b79e820a2c8ec69b9ebd6a12d102bd",
+              "block_timesteps.csv": "a4f4ce14cb3bfcfe3fd111e6f2cff83c373b5f3b353f03fb6eff36ac92a12c4d",
+              "configuration.txt": "70cb2efa0144c0d5a48873830dbfa52834ebf6fdcb3b658c5f765e41a4b44224"
+            }
+          }
+        ],
+        "initial": "72980294feb05b9272f69570f32554d893396146c2e3f50a5f42901b83abf8a6",
+        "bins": [
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00250062510417925e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00250062510417925e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00250062510417925e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00250062510417925e-1",
+            "scale_end": "5.00500250083354081e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00250062510417925e-1",
+            "scale_end": "5.00500250083354081e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00250062510417925e-1",
+            "scale_end": "5.00500250083354081e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.00500250083354081e-1",
+            "scale_end": "5.00750562781355324e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.00500250083354081e-1",
+            "scale_end": "5.00750562781355324e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.00500250083354081e-1",
+            "scale_end": "5.00750562781355324e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.00750562781355324e-1",
+            "scale_end": "5.01001000666999929e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.00750562781355324e-1",
+            "scale_end": "5.01001000666999929e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.00750562781355324e-1",
+            "scale_end": "5.01001000666999929e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01001000666999929e-1",
+            "scale_end": "5.01251563802897260e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01001000666999929e-1",
+            "scale_end": "5.01251563802897260e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01001000666999929e-1",
+            "scale_end": "5.01251563802897260e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.01251563802897260e-1",
+            "scale_end": "5.01502252251688208e-1",
+            "bin": "0",
+            "particles": "195",
+            "pair_kicks": "21004",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.01251563802897260e-1",
+            "scale_end": "5.01502252251688208e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "470456",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.01251563802897260e-1",
+            "scale_end": "5.01502252251688208e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.01502252251688208e-1",
+            "scale_end": "5.01753066076044862e-1",
+            "bin": "0",
+            "particles": "195",
+            "pair_kicks": "21004",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.01502252251688208e-1",
+            "scale_end": "5.01753066076044862e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "470456",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.01502252251688208e-1",
+            "scale_end": "5.01753066076044862e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "8",
+            "scale_start": "5.01753066076044862e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "0",
+            "particles": "541",
+            "pair_kicks": "239348",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "8",
+            "scale_start": "5.01753066076044862e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "1",
+            "particles": "35",
+            "pair_kicks": "70844",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "9",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02151012747957592e-1",
+            "bin": "0",
+            "particles": "195",
+            "pair_kicks": "21004",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "9",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02151012747957592e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "470457",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "9",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02151012747957592e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "10",
+            "scale_start": "5.02151012747957592e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "0",
+            "particles": "195",
+            "pair_kicks": "21004",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "10",
+            "scale_start": "5.02151012747957592e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "470460",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "10",
+            "scale_start": "5.02151012747957592e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "11",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02653414919924657e-1",
+            "bin": "0",
+            "particles": "194",
+            "pair_kicks": "20718",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "11",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02653414919924657e-1",
+            "bin": "1",
+            "particles": "364",
+            "pair_kicks": "471032",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "11",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02653414919924657e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "12",
+            "scale_start": "5.02653414919924657e-1",
+            "scale_end": "5.02904804469534672e-1",
+            "bin": "0",
+            "particles": "194",
+            "pair_kicks": "20718",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "12",
+            "scale_start": "5.02653414919924657e-1",
+            "scale_end": "5.02904804469534672e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "466988",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "12",
+            "scale_start": "5.02653414919924657e-1",
+            "scale_end": "5.02904804469534672e-1",
+            "bin": "2",
+            "particles": "20",
+            "pair_kicks": "82239",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "13",
+            "scale_start": "5.02904804469534672e-1",
+            "scale_end": "5.03156319745348468e-1",
+            "bin": "0",
+            "particles": "194",
+            "pair_kicks": "20718",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "13",
+            "scale_start": "5.02904804469534672e-1",
+            "scale_end": "5.03156319745348468e-1",
+            "bin": "1",
+            "particles": "361",
+            "pair_kicks": "464975",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "13",
+            "scale_start": "5.02904804469534672e-1",
+            "scale_end": "5.03156319745348468e-1",
+            "bin": "2",
+            "particles": "21",
+            "pair_kicks": "86264",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "14",
+            "scale_start": "5.03156319745348468e-1",
+            "scale_end": "5.03407960810244748e-1",
+            "bin": "0",
+            "particles": "194",
+            "pair_kicks": "20718",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "14",
+            "scale_start": "5.03156319745348468e-1",
+            "scale_end": "5.03407960810244748e-1",
+            "bin": "1",
+            "particles": "360",
+            "pair_kicks": "462971",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "14",
+            "scale_start": "5.03156319745348468e-1",
+            "scale_end": "5.03407960810244748e-1",
+            "bin": "2",
+            "particles": "22",
+            "pair_kicks": "90272",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "15",
+            "scale_start": "5.03407960810244748e-1",
+            "scale_end": "5.03659727727133855e-1",
+            "bin": "0",
+            "particles": "193",
+            "pair_kicks": "20438",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "15",
+            "scale_start": "5.03407960810244748e-1",
+            "scale_end": "5.03659727727133855e-1",
+            "bin": "1",
+            "particles": "359",
+            "pair_kicks": "459532",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "15",
+            "scale_start": "5.03407960810244748e-1",
+            "scale_end": "5.03659727727133855e-1",
+            "bin": "2",
+            "particles": "24",
+            "pair_kicks": "98264",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "16",
+            "scale_start": "5.03659727727133855e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "0",
+            "particles": "543",
+            "pair_kicks": "241308",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "16",
+            "scale_start": "5.03659727727133855e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "1",
+            "particles": "33",
+            "pair_kicks": "66924",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          }
+        ]
+      },
+      "final_sha256": "4ec7f5b6c487b6e30fbac86f079041f10799a3a3bbc81eda3ff0253b0555e9bf",
+      "comparisons": {
+        "reference": {
+          "position_rms": 9.961886169568848e-09,
+          "momentum_l2": 5.0517791864454255e-05
+        },
+        "buckets": {
+          "position_rms": 4.76208667729198e-08,
+          "momentum_l2": 0.00034333777980585653
+        },
+        "quad": {
+          "position_rms": 4.676143507430061e-08,
+          "momentum_l2": 0.0003402331685336585
+        },
+        "finer": {
+          "position_rms": 1.0160427551975232e-08,
+          "momentum_l2": 5.311280578570051e-05
+        },
+        "bucket-half": {
+          "position_rms": 5.7619187526515394e-08,
+          "momentum_l2": 0.00042478140564943006
+        },
+        "bucket-scaled": {
+          "position_rms": 1.569212535521725e-08,
+          "momentum_l2": 0.00010114993408826964
+        },
+        "bucket-quarter": {
+          "position_rms": 9.794466640884862e-09,
+          "momentum_l2": 4.94018833282568e-05
+        }
+      }
+    },
+    "tight-scaled": {
+      "workflow": "4a5ddfd0-d5d5-4d47-8856-23adbf388729",
+      "config": {
+        "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+        "case": "tight-scaled",
+        "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+        "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+      },
+      "script": "ab4a716849fb35171935f88097c7164714f24040e82b2f0a9f6f308f964a7c34",
+      "steps": 8,
+      "levels": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "momentum": 1.9094320289341017e-17,
+      "record": {
+        "inputs": {
+          "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+          "case": "tight-scaled",
+          "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+          "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+        },
+        "runs": [
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--treepm-quadrupole",
+              "0.0015",
+              "0.15",
+              "--block-step",
+              "0.00125",
+              "8",
+              "initial.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5",
+              "0.001",
+              "epochs.txt",
+              "run"
+            ],
+            "seconds": 0.6153339789598249,
+            "epochs": [
+              0.5019,
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.00000000000000000e-1",
+                "redshift": "1.00000000000000000e0",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "4"
+              },
+              {
+                "snapshot": "2",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "8"
+              }
+            ],
+            "files": {
+              "configuration.txt": "a0b654124ddb3f39e1dcd150b9563b41f58feddfb8395528a317623810712178",
+              "particles-0000.csv": "d3ba8e75b0748379c9a9727a101c72408f2d7dd950f3a24d03cfdc48625a0d54",
+              "particles-0001.csv": "a41b129f293e3e185047efee7c20757fa57e959a44a4ab5333d2e9686db44034",
+              "particles-0002.csv": "3e5ce92fbf68c3785ca40c7068e84a02d851e6b07a778066c55474e559650a9f",
+              "snapshots.csv": "7f9e7923453464091d564ade1e23aa3aadf7fdacb4e0ee4d947f76b82c1850d9",
+              "block_timesteps.csv": "6e3f087d68bfab31b3eab81ae4a87838538957ee274c2702a5cd576973c01889"
+            }
+          },
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--treepm-quadrupole",
+              "0.0015",
+              "0.15",
+              "--block-step",
+              "0.00125",
+              "8",
+              "run/particles-0001.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5019",
+              "0.001",
+              "epochs.txt",
+              "restart"
+            ],
+            "seconds": 0.36438172101043165,
+            "epochs": [
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "4"
+              }
+            ],
+            "files": {
+              "particles-0001.csv": "3e5ce92fbf68c3785ca40c7068e84a02d851e6b07a778066c55474e559650a9f",
+              "snapshots.csv": "9de680d4266791a2bf6abef7bcf7e84c3e2325f91dc969a2e52f1a2ef66d64d7",
+              "particles-0000.csv": "a41b129f293e3e185047efee7c20757fa57e959a44a4ab5333d2e9686db44034",
+              "block_timesteps.csv": "1c7b6f6912fdde1dd41eaf687a956609eaed2d3b3b222b577ab3a770329c54a8",
+              "configuration.txt": "a0b654124ddb3f39e1dcd150b9563b41f58feddfb8395528a317623810712178"
+            }
+          }
+        ],
+        "initial": "72980294feb05b9272f69570f32554d893396146c2e3f50a5f42901b83abf8a6",
+        "bins": [
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00500250083354192e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00500250083354192e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00500250083354192e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00500250083354192e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00500250083354192e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00500250083354192e-1",
+            "scale_end": "5.01001000667000151e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01502252251688541e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01502252251688541e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.01001000667000151e-1",
+            "scale_end": "5.01502252251688541e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.01502252251688541e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "0",
+            "particles": "444",
+            "pair_kicks": "154002",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.01502252251688541e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "1",
+            "particles": "127",
+            "pair_kicks": "231112",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.01502252251688541e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "2",
+            "particles": "5",
+            "pair_kicks": "20848",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "0",
+            "particles": "195",
+            "pair_kicks": "21004",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "470459",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "0",
+            "particles": "194",
+            "pair_kicks": "20718",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "468996",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02904804469534783e-1",
+            "bin": "2",
+            "particles": "19",
+            "pair_kicks": "78223",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03407960810244970e-1",
+            "bin": "0",
+            "particles": "194",
+            "pair_kicks": "20718",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03407960810244970e-1",
+            "bin": "1",
+            "particles": "361",
+            "pair_kicks": "464974",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.02904804469534783e-1",
+            "scale_end": "5.03407960810244970e-1",
+            "bin": "2",
+            "particles": "21",
+            "pair_kicks": "86264",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "8",
+            "scale_start": "5.03407960810244970e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "0",
+            "particles": "456",
+            "pair_kicks": "163562",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "8",
+            "scale_start": "5.03407960810244970e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "1",
+            "particles": "114",
+            "pair_kicks": "209908",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "8",
+            "scale_start": "5.03407960810244970e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "2",
+            "particles": "6",
+            "pair_kicks": "25016",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          }
+        ]
+      },
+      "final_sha256": "6af1ba5b91e3c71026afcfe2ce9e1f58372e537dffaa88d023f1bee6ae15061e",
+      "comparisons": {
+        "reference": {
+          "position_rms": 1.3349792828020415e-08,
+          "momentum_l2": 9.465315724230761e-05
+        },
+        "buckets": {
+          "position_rms": 3.703881758122119e-08,
+          "momentum_l2": 0.0002587726902696649
+        },
+        "quad": {
+          "position_rms": 3.803273298006213e-08,
+          "momentum_l2": 0.000261944046772161
+        },
+        "finer": {
+          "position_rms": 1.4594397137676336e-08,
+          "momentum_l2": 0.0001070644432570252
+        },
+        "bucket-half": {
+          "position_rms": 4.461540793947682e-08,
+          "momentum_l2": 0.0003336699715800367
+        },
+        "bucket-scaled": {
+          "position_rms": 6.230373141346011e-13,
+          "momentum_l2": 2.934139297644735e-09
+        },
+        "bucket-quarter": {
+          "position_rms": 1.2372753727031075e-08,
+          "momentum_l2": 8.804814060725129e-05
+        }
+      }
+    },
+    "tight-quarter": {
+      "workflow": "1f75546b-b3bb-476f-9e8a-ff896fff9689",
+      "config": {
+        "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+        "case": "tight-quarter",
+        "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+        "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+      },
+      "script": "ab4a716849fb35171935f88097c7164714f24040e82b2f0a9f6f308f964a7c34",
+      "steps": 16,
+      "levels": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "momentum": 5.2911425139570345e-17,
+      "record": {
+        "inputs": {
+          "binary": "e0c6591f183d26d16b279d94beb850ab7c2f7d3b6af25c21a2af314a7dcb7b5d",
+          "case": "tight-quarter",
+          "parent": "4034e067-39d8-4b5e-80d4-9ee3d2e5ab38",
+          "source": "691690a5bed6a70fa3d6a3eba22d083347e6e004"
+        },
+        "runs": [
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--treepm-quadrupole",
+              "0.0015",
+              "0.15",
+              "--block-step",
+              "0.0003125",
+              "8",
+              "initial.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5",
+              "0.0005",
+              "epochs.txt",
+              "run"
+            ],
+            "seconds": 1.0156430889619514,
+            "epochs": [
+              0.5019,
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.00000000000000000e-1",
+                "redshift": "1.00000000000000000e0",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "8"
+              },
+              {
+                "snapshot": "2",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "16"
+              }
+            ],
+            "files": {
+              "particles-0000.csv": "d3ba8e75b0748379c9a9727a101c72408f2d7dd950f3a24d03cfdc48625a0d54",
+              "block_timesteps.csv": "afd1ed5cd15e8ceb472104337a2bc8fefd500662d04ab26e6257ad4b413d835b",
+              "particles-0001.csv": "3574b7a8f5363398c9efcb9862088dc0991fb19df806857dc5baf1e37349e034",
+              "configuration.txt": "b40a3516a8ba023b6a94e41f38c98a5282ba8e649b6610f0d8b029a73d601504",
+              "snapshots.csv": "aa77c33d4ecbadb0a28742b62753e879735650fd6c8138a78e81d3c2e42bcbba",
+              "particles-0002.csv": "3d3f267777d0116ebcdc8996fb33c44173024a9f4056bd8441c68181ba26ef68"
+            }
+          },
+          {
+            "command": [
+              "./box",
+              "--threads",
+              "2",
+              "--treepm-quadrupole",
+              "0.0015",
+              "0.15",
+              "--block-step",
+              "0.0003125",
+              "8",
+              "run/particles-0001.csv",
+              "1",
+              "32",
+              "0.3",
+              "1",
+              "1",
+              "0.5019",
+              "0.0005",
+              "epochs.txt",
+              "restart"
+            ],
+            "seconds": 0.6648568350356072,
+            "epochs": [
+              0.5038
+            ],
+            "snapshots": [
+              {
+                "snapshot": "0",
+                "scale_factor": "5.01900000000000013e-1",
+                "redshift": "9.92428770671448524e-1",
+                "step": "0"
+              },
+              {
+                "snapshot": "1",
+                "scale_factor": "5.03800000000000026e-1",
+                "redshift": "9.84914648670107029e-1",
+                "step": "8"
+              }
+            ],
+            "files": {
+              "configuration.txt": "b40a3516a8ba023b6a94e41f38c98a5282ba8e649b6610f0d8b029a73d601504",
+              "snapshots.csv": "d0dfb28b072d1317a1c96f94c17a35ac79b79e820a2c8ec69b9ebd6a12d102bd",
+              "block_timesteps.csv": "a4f4ce14cb3bfcfe3fd111e6f2cff83c373b5f3b353f03fb6eff36ac92a12c4d",
+              "particles-0001.csv": "3d3f267777d0116ebcdc8996fb33c44173024a9f4056bd8441c68181ba26ef68",
+              "particles-0000.csv": "3574b7a8f5363398c9efcb9862088dc0991fb19df806857dc5baf1e37349e034"
+            }
+          }
+        ],
+        "initial": "72980294feb05b9272f69570f32554d893396146c2e3f50a5f42901b83abf8a6",
+        "bins": [
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00250062510417925e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00250062510417925e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "1",
+            "scale_start": "5.00000000000000000e-1",
+            "scale_end": "5.00250062510417925e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "2"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00250062510417925e-1",
+            "scale_end": "5.00500250083354081e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00250062510417925e-1",
+            "scale_end": "5.00500250083354081e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "2",
+            "scale_start": "5.00250062510417925e-1",
+            "scale_end": "5.00500250083354081e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.00500250083354081e-1",
+            "scale_end": "5.00750562781355324e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.00500250083354081e-1",
+            "scale_end": "5.00750562781355324e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "3",
+            "scale_start": "5.00500250083354081e-1",
+            "scale_end": "5.00750562781355324e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.00750562781355324e-1",
+            "scale_end": "5.01001000666999929e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.00750562781355324e-1",
+            "scale_end": "5.01001000666999929e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "4",
+            "scale_start": "5.00750562781355324e-1",
+            "scale_end": "5.01001000666999929e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01001000666999929e-1",
+            "scale_end": "5.01251563802897260e-1",
+            "bin": "0",
+            "particles": "196",
+            "pair_kicks": "21282",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01001000666999929e-1",
+            "scale_end": "5.01251563802897260e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "469900",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "5",
+            "scale_start": "5.01001000666999929e-1",
+            "scale_end": "5.01251563802897260e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.01251563802897260e-1",
+            "scale_end": "5.01502252251688208e-1",
+            "bin": "0",
+            "particles": "195",
+            "pair_kicks": "21004",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.01251563802897260e-1",
+            "scale_end": "5.01502252251688208e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "470456",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "6",
+            "scale_start": "5.01251563802897260e-1",
+            "scale_end": "5.01502252251688208e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.01502252251688208e-1",
+            "scale_end": "5.01753066076044862e-1",
+            "bin": "0",
+            "particles": "195",
+            "pair_kicks": "21004",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.01502252251688208e-1",
+            "scale_end": "5.01753066076044862e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "470456",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "7",
+            "scale_start": "5.01502252251688208e-1",
+            "scale_end": "5.01753066076044862e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "8",
+            "scale_start": "5.01753066076044862e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "0",
+            "particles": "541",
+            "pair_kicks": "239348",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "8",
+            "scale_start": "5.01753066076044862e-1",
+            "scale_end": "5.01900000000000013e-1",
+            "bin": "1",
+            "particles": "35",
+            "pair_kicks": "70844",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "9",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02151012747957592e-1",
+            "bin": "0",
+            "particles": "195",
+            "pair_kicks": "21004",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "9",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02151012747957592e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "470457",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "9",
+            "scale_start": "5.01900000000000013e-1",
+            "scale_end": "5.02151012747957592e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "10",
+            "scale_start": "5.02151012747957592e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "0",
+            "particles": "195",
+            "pair_kicks": "21004",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "10",
+            "scale_start": "5.02151012747957592e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "1",
+            "particles": "363",
+            "pair_kicks": "470460",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "10",
+            "scale_start": "5.02151012747957592e-1",
+            "scale_end": "5.02402151033670918e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "11",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02653414919924657e-1",
+            "bin": "0",
+            "particles": "194",
+            "pair_kicks": "20718",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "11",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02653414919924657e-1",
+            "bin": "1",
+            "particles": "364",
+            "pair_kicks": "471032",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "11",
+            "scale_start": "5.02402151033670918e-1",
+            "scale_end": "5.02653414919924657e-1",
+            "bin": "2",
+            "particles": "18",
+            "pair_kicks": "74152",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "12",
+            "scale_start": "5.02653414919924657e-1",
+            "scale_end": "5.02904804469534672e-1",
+            "bin": "0",
+            "particles": "194",
+            "pair_kicks": "20718",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "12",
+            "scale_start": "5.02653414919924657e-1",
+            "scale_end": "5.02904804469534672e-1",
+            "bin": "1",
+            "particles": "362",
+            "pair_kicks": "466988",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "12",
+            "scale_start": "5.02653414919924657e-1",
+            "scale_end": "5.02904804469534672e-1",
+            "bin": "2",
+            "particles": "20",
+            "pair_kicks": "82239",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "13",
+            "scale_start": "5.02904804469534672e-1",
+            "scale_end": "5.03156319745348468e-1",
+            "bin": "0",
+            "particles": "194",
+            "pair_kicks": "20718",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "13",
+            "scale_start": "5.02904804469534672e-1",
+            "scale_end": "5.03156319745348468e-1",
+            "bin": "1",
+            "particles": "361",
+            "pair_kicks": "464975",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "13",
+            "scale_start": "5.02904804469534672e-1",
+            "scale_end": "5.03156319745348468e-1",
+            "bin": "2",
+            "particles": "21",
+            "pair_kicks": "86264",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "14",
+            "scale_start": "5.03156319745348468e-1",
+            "scale_end": "5.03407960810244748e-1",
+            "bin": "0",
+            "particles": "194",
+            "pair_kicks": "20718",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "14",
+            "scale_start": "5.03156319745348468e-1",
+            "scale_end": "5.03407960810244748e-1",
+            "bin": "1",
+            "particles": "360",
+            "pair_kicks": "462971",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "14",
+            "scale_start": "5.03156319745348468e-1",
+            "scale_end": "5.03407960810244748e-1",
+            "bin": "2",
+            "particles": "22",
+            "pair_kicks": "90272",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "15",
+            "scale_start": "5.03407960810244748e-1",
+            "scale_end": "5.03659727727133855e-1",
+            "bin": "0",
+            "particles": "193",
+            "pair_kicks": "20438",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "15",
+            "scale_start": "5.03407960810244748e-1",
+            "scale_end": "5.03659727727133855e-1",
+            "bin": "1",
+            "particles": "359",
+            "pair_kicks": "459532",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "15",
+            "scale_start": "5.03407960810244748e-1",
+            "scale_end": "5.03659727727133855e-1",
+            "bin": "2",
+            "particles": "24",
+            "pair_kicks": "98264",
+            "finest_intervals": "4",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "16",
+            "scale_start": "5.03659727727133855e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "0",
+            "particles": "543",
+            "pair_kicks": "241308",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          },
+          {
+            "step": "16",
+            "scale_start": "5.03659727727133855e-1",
+            "scale_end": "5.03800000000000026e-1",
+            "bin": "1",
+            "particles": "33",
+            "pair_kicks": "66924",
+            "finest_intervals": "2",
+            "mesh_evaluations": "1"
+          }
+        ]
+      },
+      "final_sha256": "22619fdbd7af8856516ca39d763c7fe2980bd6bad5bbf1bffcfb320d08091212",
+      "comparisons": {
+        "reference": {
+          "position_rms": 1.510353388919556e-09,
+          "momentum_l2": 1.11326740239687e-05
+        },
+        "buckets": {
+          "position_rms": 4.6751147532992786e-08,
+          "momentum_l2": 0.0003395672367436558
+        },
+        "quad": {
+          "position_rms": 4.756094349587661e-08,
+          "momentum_l2": 0.00034198231851383066
+        },
+        "finer": {
+          "position_rms": 2.4673110450709517e-09,
+          "momentum_l2": 1.9965029938640244e-05
+        },
+        "bucket-half": {
+          "position_rms": 5.6888662152332733e-08,
+          "momentum_l2": 0.00042139238954981274
+        },
+        "bucket-scaled": {
+          "position_rms": 1.2372760934318758e-08,
+          "momentum_l2": 8.804884495912478e-05
+        },
+        "bucket-quarter": {
+          "position_rms": 3.920782373364613e-13,
+          "momentum_l2": 1.623690901494843e-09
+        }
+      }
+    }
+  }
+}

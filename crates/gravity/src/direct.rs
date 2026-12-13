@@ -377,8 +377,8 @@ pub fn evaluate_on<L: mhd_parallel::layout::Layout>(
             high[k] - low[k]
         }
     });
-    let part =
-        Partition::new(&sites, low, width, layout.ranks()).map_err(GravityError::Parallel)?;
+    let part = Partition::with_curve(&sites, low, width, layout.ranks(), layout.partition_curve())
+        .map_err(GravityError::Parallel)?;
     let ranks = sites
         .iter()
         .map(|s| part.owner(s.id))

@@ -11,6 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import FancyBboxPatch
 
+from viz_common import loc_ticks
 from viz_common import (AREA_LIGHT, AREA_ORDER, CODE_AREA, CODE_ORDER, LIGHT, TZ, code_series, events, load, parse_t,
                         setup_fonts, time_range)
 
@@ -36,15 +37,15 @@ EVENTS = [(e["time"], e["kind"], e["label"], e["level"]) for e in events()]
 ACCEPT_AT = {e["key"]: e["time"] for e in events() if e.get("key")}
 
 ROW_COLOR = {"M0": INK, "M1": AREA_LIGHT["fv"], "Infra": AREA_LIGHT["std"], "M2": AREA_LIGHT["geom"],
-             "M3": AREA_LIGHT["std"], "G": AREA_LIGHT["grav"], "C": INK2}
+             "M3": AREA_LIGHT["std"], "M4": AREA_LIGHT["fv"], "M6": INK2, "G": AREA_LIGHT["grav"], "C": INK2}
 GROUP_TITLE = {"M0": "M0 · specification", "M1": "M1 · 2.5D reference", "Infra": "Reproducibility",
-               "M2": "M2 · 3D moving mesh", "M3": "M3 · parallel", "G": "G · gravity & galaxies", "C": "C · cosmology"}
+               "M2": "M2 · 3D moving mesh", "M3": "M3 · parallel", "M4": "M4 · individual steps", "M6": "M6 · disc physics", "G": "G · gravity & galaxies", "C": "C · cosmology"}
 works = {w["id"]: w for w in data["works"]}
 
-W, H = 18.0, 24.9
+W, H = 18.0, 30.7
 fig = plt.figure(figsize=(W, H), dpi=140, facecolor=SURF)
 L, R = 0.205, 0.672
-heights = [("E", 2.05), ("A", 2.7), ("B", 1.1), ("C", 9.3), ("D", 3.0)]
+heights = [("E", 3.9), ("A", 2.7), ("B", 1.1), ("C", 13.25), ("D", 3.0)]
 TITLE_IN, GAP_IN, TOP_IN = 0.62, 0.30, 1.25
 y = H - TOP_IN
 axes = {}
@@ -60,7 +61,7 @@ for ax in axes.values():
         ax.spines[s].set_visible(False)
     ax.spines["bottom"].set_color(AXIS)
     ax.tick_params(colors=INK2, labelsize=9.5, length=0)
-    ax.xaxis.set_major_locator(mdates.DayLocator(interval=2, tz=TZ))
+    ax.xaxis.set_major_locator(mdates.DayLocator(interval=4, tz=TZ))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%-d %b", tz=TZ))
     if ax is not axD:
         ax.tick_params(labelbottom=False)
@@ -85,7 +86,7 @@ def badge(ax, x, y, n, kind, size=230, fs=8.2, transform=None):
 
 
 # ---------------------------------------------------------------- E: milestones strip + key
-axE.set_ylim(-0.35, 3.1)
+axE.set_ylim(-0.35, 1.25 + 0.95 * max(e[3] for e in EVENTS))
 axE.set_yticks([])
 axE.spines["bottom"].set_visible(False)
 axE.axhline(0, color=AXIS, lw=1.0)
@@ -111,6 +112,7 @@ series = sorted(data["series"], key=lambda s: s["t"])
 ts = [parse_t(s["t"]) for s in series]
 vals = np.array([[code_series(s)[c] for s in series] for c in CODE_ORDER], dtype=float)
 cum = np.cumsum(vals, axis=0)
+ticks = loc_ticks(cum)
 zero = np.zeros(len(ts))
 for i, c in enumerate(CODE_ORDER):
     lo = cum[i - 1] if i else zero
@@ -128,13 +130,13 @@ for i, c in enumerate(CODE_ORDER):
     axA.text(X1 + dt.timedelta(hours=16), lab_y[i], f"{c}  {vals[i][-1] / 1000:.1f}k", va="center", ha="left",
              fontsize=9.4, color=INK, clip_on=False)
 total = cum[-1][-1]
-axA.set_ylim(0, 62000)
-axA.set_yticks([0, 20000, 40000, 60000])
-axA.set_yticklabels(["0", "20k", "40k", "60k"])
+axA.set_ylim(0, 1.03 * ticks[-1])
+axA.set_yticks(ticks)
+axA.set_yticklabels(["0"] + [f"{n // 1000}k" for n in ticks[1:]])
 axA.grid(axis="y", color=GRID, lw=0.8)
 axA.set_axisbelow(True)
 panel_title(axA, "Lines of Rust written",
-            f"{total / 1000:.1f}k lines on 30 Nov, stacked by subsystem; colours match the research areas of the knowledge graph")
+            f"{total / 1000:.1f}k lines on {SNAP_T:%-d %b} by subsystem. Colours match the research areas.")
 
 # ---------------------------------------------------------------- B: commits per day
 days = collections.Counter(dt.datetime.fromtimestamp(c["at"], TZ).date() for c in data["commits"])
@@ -245,25 +247,31 @@ for i in range(len(rows_d)):
 cut = T(11, 22, 0)
 n_before = sum(1 for t in first.values() if t < cut)
 n_day = sum(1 for t in first.values() if cut <= t < cut + dt.timedelta(days=1))
-axD.text(T(11, 10, 12), 3.55,
-         f"{n_day} works enter on 22 Nov, the day the galaxy-merger\ngoal is set: gravity, galaxy models, ISM physics,\n"
-         "3D geometry and boundary conditions", fontsize=9.4, color=INK, ha="left", va="center", linespacing=1.3)
-axD.annotate("", (T(11, 21, 14), 4.5), xytext=(T(11, 19, 10), 4.0),
-             arrowprops=dict(arrowstyle="-|>", color=INK2, lw=0.9, shrinkA=0, shrinkB=2, mutation_scale=9))
-axD.text(T(11, 10, 12), 0.5, f"{n_before} works cited before 22 Nov, mostly for the 2.5D MHD solver", fontsize=9.4, color=INK2,
-         ha="left", va="center")
+after = len(first) - n_before - n_day
+axD.text(1.02, 1, f"{n_before} works before 22 November", transform=axD.get_yaxis_transform(),
+         fontsize=10, fontweight="bold", color=INK)
+axD.text(1.02, 1.65, "Most concern the 2.5D MHD solver.", transform=axD.get_yaxis_transform(),
+         fontsize=9.4, color=INK2)
+axD.text(1.02, 3.25, f"{n_day} more on 22 November", transform=axD.get_yaxis_transform(),
+         fontsize=10, fontweight="bold", color=INK)
+axD.text(1.02, 3.9, "The merger goal adds galaxy models, gravity and gas physics.", transform=axD.get_yaxis_transform(),
+         fontsize=9.4, color=INK2)
+axD.text(1.02, 5.5, f"{after} more since then", transform=axD.get_yaxis_transform(),
+         fontsize=10, fontweight="bold", color=INK)
+axD.text(1.02, 6.15, "Recent work includes TreePM, cosmology and disc dynamics.", transform=axD.get_yaxis_transform(),
+         fontsize=9.4, color=INK2)
 panel_title(axD, "When each work entered the project",
             "First appearance in the repository's text; dot size follows the knowledge-graph strength; hollow = named, not cited")
 
 fig.text(0.03, 1 - 0.40 / H, f"How OpenMHD-RS was built, {X0:%-d %B} to {SNAP_T:%-d %B %Y}", fontsize=22, fontweight="bold", color=INK,
          va="top")
 fig.text(0.03, 1 - 0.80 / H,
-         f"{data['n_commits_main']} commits on main ({data['n_nonmerge']} authored, {data['n_merges']} merges) · "
-         f"{total / 1000:.0f}k lines of Rust · {len(works)} works in the knowledge graph · main @ {data['snapshot'][:7]}",
+         f"{data['n_commits_main']} commits ({data['n_nonmerge']} authored, {data['n_merges']} merges) · "
+         f"{total / 1000:.0f}k lines of Rust · {len(works)} works in the knowledge graph · snapshot {data['snapshot'][:7]}",
          fontsize=11.5, color=INK2, va="top")
 fig.text(0.03, 0.25 / H,
-         "History rebuilt by replaying every commit merged into main (merges as first-parent diffs) in topological order, "
-         "cut at 6-hour author-time steps; the final point is the snapshot tree. Times are Europe/Berlin.",
+         "Commits replayed in topological order with merge resolutions against each parent. "
+         "The series uses six-hour author-time steps and the final snapshot tree. Times are Europe/Berlin.",
          fontsize=8.6, color=INK2, va="bottom")
 fig.savefig(os.path.join(outdir, "development_timeline.png"), facecolor=SURF)
 if os.environ.get("KG_SVG"):

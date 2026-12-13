@@ -1,0 +1,86 @@
+{
+  "reana": {
+    "workflow": "426c31fa-c0a5-44a6-b831-72c0fa44631a",
+    "build_sha256": "767406b84f613efd14ef49593d6ae68f5e4729b2375c756b136ef6e263ccee6a",
+    "source": "27988fff9231a9519d2c9819aa61d3ca9146e87d",
+    "snapshot": "3a7449eafab71d0349c1a65615e76495f6e0283ed67278df2d647886df31a6d3",
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "--workspace",
+          "--locked",
+          "--all-features",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "sha256": "3221a5615d5f229a0d1744d1da475dfa03d2d44f5ab076756d15d86ae99eb65e",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "cosmology",
+          "--features",
+          "large-geometry-budget",
+          "--lib",
+          "--example",
+          "coupled-box",
+          "--example",
+          "sheet-force",
+          "--test",
+          "periodic_box",
+          "--no-fail-fast"
+        ],
+        "sha256": "e062288bdead397a9de2f00154ac2f7480231d323988fdacfb227958dc7e378e",
+        "status": 0
+      }
+    ],
+    "test_environment": {},
+    "tests": {
+      "passed": 44,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "test": "tests::slab_integrals_match_direct_averaging_across_joins_and_seam",
+  "absolute_tolerance": 3e-06,
+  "newton": [
+    {
+      "job": 1717,
+      "source": "0379b1b2e839dec26230661c28e1c5c09b589aed",
+      "log_sha256": "164a540be9b20f8e902d01e47beedb1e89c9cd115bdb32266ecb064136b1b998",
+      "coupled_passed": 9,
+      "reference_passed": 2,
+      "reference_failed": 1,
+      "replays": 0,
+      "reason": "Normalizing at the wrapped negative endpoint reversed the sign. Preflight stopped before the first replay."
+    },
+    {
+      "job": 1718,
+      "source": "27988fff9231a9519d2c9819aa61d3ca9146e87d",
+      "log_sha256": "f383effcbcdad9263bf100007a69cc19e106febfe3e49b1d8011c7f89e41df85",
+      "coupled_passed": 9,
+      "reference_passed": 3,
+      "reference_failed": 0,
+      "replays": 96,
+      "correction": "Normalize at the unwrapped positive half-box and verify continuity and slopes on both sides of the periodic seam."
+    }
+  ]
+}

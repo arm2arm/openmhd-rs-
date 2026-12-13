@@ -1,0 +1,124 @@
+{
+  "compatible": {
+    "workflow": "ab204676-ad06-4310-9db3-019790b1575f",
+    "source": "d05a3c254054a760417dd4492d3e965b9ecbced6",
+    "summary": null,
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "status": 0,
+        "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "status": 0,
+        "sha": "eae0c8bcfa141e719ebc7123162575a1564bd19709a6e3f2e0b94b453199b9b1"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "mhd-vector-pot",
+          "--features",
+          "moving-mesh/large-geometry-budget",
+          "--example",
+          "m2c-alfven",
+          "--example",
+          "m2c-c03-initial"
+        ],
+        "status": 0,
+        "sha": "a49a0a6ec2d8e841189e2dfbb1f6766bbec2ea19f9c6ad102a949e06bd7fd1c2"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "mhd-vector-pot",
+          "--features",
+          "moving-mesh/large-geometry-budget",
+          "--lib",
+          "moving3::tests::quadratic_cell_average_faces_change_the_shared_flux_and_restart_exactly",
+          "--",
+          "--exact"
+        ],
+        "status": 0,
+        "sha": "62c34550e93652a38df2cd682aea7eebebb17f2ede5fabdb54c3c3f1f8dbce4e"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "mhd-vector-pot",
+          "--features",
+          "moving-mesh/large-geometry-budget",
+          "--lib",
+          "moving3::cartesian::tests"
+        ],
+        "status": 0,
+        "sha": "0fa03771822c1c1fd2f9baf450848850ff964c1798c74152741c53fca25187dc"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "mhd-vector-pot",
+          "--features",
+          "moving-mesh/large-geometry-budget",
+          "--example",
+          "m2c-c03-initial",
+          "mass_frame_matches_independent_box_integrals_in_each_chart"
+        ],
+        "status": 0,
+        "sha": "b6b394d40ebef5d35b25194a669f3563f109b2f34b0c6bd1b33835a91ecc5692"
+      },
+      {
+        "cmd": [
+          "objdump",
+          "-T",
+          "/var/reana/users/d94d6259-190f-4665-bb05-96e420944ff2/workflows/ab204676-ad06-4310-9db3-019790b1575f/outputs/wave"
+        ],
+        "status": 0,
+        "sha": "37ecdc52729d4151473bf06d7639d73b432623679dacca86df4e0214900a3ee4"
+      },
+      {
+        "cmd": [
+          "objdump",
+          "-T",
+          "/var/reana/users/d94d6259-190f-4665-bb05-96e420944ff2/workflows/ab204676-ad06-4310-9db3-019790b1575f/outputs/vortex"
+        ],
+        "status": 0,
+        "sha": "0c1bc4e38fd15fb7c364290c6d4578b45a4856e501020e87c74e072c524be3bb"
+      }
+    ],
+    "test_env": null,
+    "inputs": "8398ac210949505cc34537ef097213bee209eb990737caf0fc172b1da0e49184",
+    "result": "be7bf55a4386879cb575f315fe7f984479a4589f7bef6226c3b3fc28af72af54",
+    "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7"
+  }
+}

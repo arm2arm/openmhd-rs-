@@ -1,4 +1,5 @@
 //! Spatial reconstruction and the two reevaluated right-hand sides (S1–S10).
+mod distributed;
 use super::*;
 use crate::auxiliary3::{SmoothVelocity3, VelocitySample3};
 use mhd_core::{FaceCompletion, Primitive, cross, riemann_with_pressure_blend};
@@ -120,6 +121,14 @@ impl CellAverageFaceFits {
         let compact_covariances = matches!(
             reconstruction,
             FaceReconstruction3::CompactCellAverages
+                | FaceReconstruction3::CompactCellAveragesHlld
+                | FaceReconstruction3::CartesianAdaptiveHlld
+                | FaceReconstruction3::CartesianColdHlld
+                | FaceReconstruction3::CartesianResolvedHlld
+                | FaceReconstruction3::CartesianGuideHlld
+                | FaceReconstruction3::CartesianSlipHlld
+                | FaceReconstruction3::CartesianCenteredHlld
+                | FaceReconstruction3::CartesianDriftHlld
                 | FaceReconstruction3::BlendedCellAverages
                 | FaceReconstruction3::WideCenterCompactJump
         )
@@ -629,6 +638,29 @@ pub(super) fn limited_on_faces<const N: usize>(
     std::array::from_fn(|k| grad[i][k].map(|v| v * scale[k]))
 }
 
+/// The non-smooth gas limiter uses only the owner's raw slope and the
+/// neighboring cell values. A high-order face only needs this calculation
+/// when it blends towards a linear trace or rejects a reconstructed state.
+fn fallback_slope<const N: usize>(
+    mesh: &OperatorMesh3,
+    owner: usize,
+    fit: &MeshFit3,
+    values: &[[f64; N]],
+    resolved: Option<&[bool]>,
+) -> Result<[Vec3; N]> {
+    let gradient = gradients(fit, values)?;
+    let scale = limiter_scale(
+        mesh,
+        owner,
+        values,
+        |_, k| gradient[k],
+        false,
+        resolved,
+        |_, k, d, _| dot(gradient[k], d),
+    );
+    Ok(std::array::from_fn(|k| gradient[k].map(|v| v * scale[k])))
+}
+
 fn limiter_scale<const N: usize>(
     mesh: &OperatorMesh3,
     i: usize,
@@ -696,6 +728,7 @@ pub(super) fn resolved_gas_faces(mesh: &OperatorMesh3) -> Vec<bool> {
         .collect()
 }
 
+#[derive(Clone)]
 pub(super) struct Closure {
     pub b: Vec<Vec3>,
     pub gas: Vec<Primitive>,
@@ -778,6 +811,26 @@ impl Epoch {
     }
 }
 
+/// For a uniform generator velocity every face has the same arithmetic
+/// mean and all relative generator speeds vanish. Check the owners in
+/// order before bypassing keyed lookups. A different order is harmless
+/// and uses the general path.
+fn uniform_generator_mean(
+    owners: impl ExactSizeIterator<Item = CellId>,
+    velocity: &BTreeMap<CellId, Vec3>,
+) -> Option<Vec3> {
+    let v = *velocity.values().next()?;
+    if owners.len() != velocity.len()
+        || !v.iter().all(|x| x.is_finite())
+        || !owners
+            .zip(velocity)
+            .all(|(id, (&key, w))| key == id && w.map(f64::to_bits) == v.map(f64::to_bits))
+    {
+        return None;
+    }
+    Some(axpy([0.; 3], 0.5, add(v, v)))
+}
+
 impl StageGeometry<'_> {
     pub(super) fn rates(
         &self,
@@ -788,7 +841,7 @@ impl StageGeometry<'_> {
         induction_transport: InductionTransport3,
         entropy: Option<(&[f64], crate::dual_energy::DualEnergy)>,
     ) -> Result<Rates> {
-        self.rates_observing(
+        self.rates_observing::<true>(
             state,
             closed,
             model,
@@ -800,7 +853,7 @@ impl StageGeometry<'_> {
     }
 
     #[allow(clippy::too_many_arguments)]
-    pub(super) fn rates_observing(
+    pub(super) fn rates_observing<const KEYED: bool>(
         &self,
         state: &[CellState3],
         closed: &Closure,
@@ -808,6 +861,32 @@ impl StageGeometry<'_> {
         velocity: &BTreeMap<CellId, Vec3>,
         induction_transport: InductionTransport3,
         dual_energy: Option<(&[f64], crate::dual_energy::DualEnergy)>,
+        observe: impl FnMut(RawPotentialRate3, Vec3),
+    ) -> Result<Rates> {
+        self.rates_scheduled::<KEYED>(
+            state,
+            closed,
+            model,
+            velocity,
+            induction_transport,
+            dual_energy,
+            None,
+            None,
+            observe,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn rates_scheduled<const KEYED: bool>(
+        &self,
+        state: &[CellState3],
+        closed: &Closure,
+        model: &Model3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        induction_transport: InductionTransport3,
+        dual_energy: Option<(&[f64], crate::dual_energy::DualEnergy)>,
+        ranks: Option<&dyn parallel::layout::Exchange>,
+        active_faces: Option<&[usize]>,
         mut observe: impl FnMut(RawPotentialRate3, Vec3),
     ) -> Result<Rates> {
         let g = self.epoch.support.geometry();
@@ -838,19 +917,23 @@ impl StageGeometry<'_> {
             .transpose()?;
         let a: Vec<_> = state.iter().map(|s| s.potential).collect();
         let phi: Vec<_> = state.iter().map(|s| [s.phi]).collect();
-        let q_grad: Vec<_> = parallel::map(n, |i| gradients(&self.epoch.fits[i].linear, &q))
-            .into_iter()
-            .collect::<Result<_>>()?;
+        let limiter_faces = self.epoch.gas_limiter_faces.as_deref();
+        let q_lim = if self.epoch.lines.is_some() && face_traces.is_some() {
+            None
+        } else {
+            let q_grad: Vec<_> = parallel::map(n, |i| gradients(&self.epoch.fits[i].linear, &q))
+                .into_iter()
+                .collect::<Result<_>>()?;
+            Some(parallel::map(n, |i| {
+                limited_on_faces(mesh, i, &q, &q_grad, false, limiter_faces)
+            }))
+        };
         let a_grad: Vec<_> = parallel::map(n, |i| gradients(&op.fits[i], &a))
             .into_iter()
             .collect::<Result<_>>()?;
         let phi_grad: Vec<_> = parallel::map(n, |i| gradients(&op.fits[i], &phi).map(|v| v[0]))
             .into_iter()
             .collect::<Result<_>>()?;
-        let limiter_faces = self.epoch.gas_limiter_faces.as_deref();
-        let q_lim = parallel::map(n, |i| {
-            limited_on_faces(mesh, i, &q, &q_grad, false, limiter_faces)
-        });
         // Dual energy: the entropy function A = (∫ρA dV)/m of each cell and its
         // gradient, limited like the gas primitives on the same faces.
         let entropy = dual_energy.map(|(s, _)| s);
@@ -903,58 +986,259 @@ impl StageGeometry<'_> {
             }
         };
         let mut ratios = vec![1.0_f64; n];
-        for (face, f) in mesh.faces().iter().enumerate() {
-            if limiter_faces.is_some_and(|faces| !faces[face]) {
-                continue;
+        // A unit ratio removes only the pressure blending term. Keep the
+        // signal-weighted face completion, upwinding and HLL admissibility fallback.
+        let full_hlld = self.epoch.face_fits.as_ref().is_some_and(|fits| {
+            fits.reconstruction == FaceReconstruction3::CompactCellAveragesHlld
+        });
+        if !full_hlld {
+            for (face, f) in mesh.faces().iter().enumerate() {
+                if limiter_faces.is_some_and(|faces| !faces[face]) {
+                    continue;
+                }
+                let l = f.left;
+                let r = f.right.unwrap();
+                let ratio = q[l][4].min(q[r][4]) / q[l][4].max(q[r][4]);
+                ratios[l] = ratios[l].min(ratio);
+                ratios[r] = ratios[r].min(ratio);
             }
-            let l = f.left;
-            let r = f.right.unwrap();
-            let ratio = q[l][4].min(q[r][4]) / q[l][4].max(q[r][4]);
-            ratios[l] = ratios[l].min(ratio);
-            ratios[r] = ratios[r].min(ratio);
         }
+        let cold_control = self.epoch.face_fits.as_ref().is_some_and(|fits| {
+            matches!(
+                fits.reconstruction,
+                FaceReconstruction3::CartesianColdHlld
+                    | FaceReconstruction3::CartesianResolvedHlld
+                    | FaceReconstruction3::CartesianGuideHlld
+                    | FaceReconstruction3::CartesianSlipHlld
+                    | FaceReconstruction3::CartesianCenteredHlld
+                    | FaceReconstruction3::CartesianDriftHlld
+            )
+        });
+        let guide_squared = if self.epoch.face_fits.as_ref().is_some_and(|fits| {
+            matches!(
+                fits.reconstruction,
+                FaceReconstruction3::CartesianGuideHlld
+                    | FaceReconstruction3::CartesianSlipHlld
+                    | FaceReconstruction3::CartesianCenteredHlld
+                    | FaceReconstruction3::CartesianDriftHlld
+            )
+        }) {
+            dot(model.mean_field, model.mean_field)
+        } else {
+            0.
+        };
+        let resolve_slip = self.epoch.face_fits.as_ref().is_some_and(|fits| {
+            matches!(
+                fits.reconstruction,
+                FaceReconstruction3::CartesianSlipHlld
+                    | FaceReconstruction3::CartesianCenteredHlld
+                    | FaceReconstruction3::CartesianDriftHlld
+            )
+        });
+        let centered =
+            self.epoch.face_fits.as_ref().is_some_and(|fits| {
+                fits.reconstruction == FaceReconstruction3::CartesianCenteredHlld
+            });
+        let drift = self
+            .epoch
+            .face_fits
+            .as_ref()
+            .is_some_and(|fits| fits.reconstruction == FaceReconstruction3::CartesianDriftHlld);
+        let common_velocity =
+            uniform_generator_mean(mesh.cells().iter().map(|cell| cell.id), velocity);
+        // A non-keyed midpoint is never published. In strictly
+        // unmagnetized total-energy gas, induction and its projection
+        // vanish identically. Passive faces then supply only their CFL
+        // speed. Guard the whole state, not just the two adjacent cells.
+        let active = active_faces
+            .map(|indices| -> Result<Vec<bool>> {
+                if KEYED
+                    || ranks.is_some()
+                    || dual_energy.is_some()
+                    || drift
+                    || model.mean_field != [0.; 3]
+                    || state.iter().any(|c| c.phi != 0. || c.potential != [0.; 3])
+                    || closed.b.iter().any(|&b| b != [0.; 3])
+                {
+                    return Err("invalid sparse hydro midpoint".into());
+                }
+                let mut mask = vec![false; mesh.faces().len()];
+                for &j in indices {
+                    let use_face = mask
+                        .get_mut(j)
+                        .ok_or("face index outside sparse midpoint")?;
+                    if *use_face {
+                        return Err("duplicate sparse midpoint face".into());
+                    }
+                    *use_face = true;
+                }
+                Ok(mask)
+            })
+            .transpose()?;
         let solve_face = |j: usize| -> Result<_> {
             let f = &mesh.faces()[j];
             let l = f.left;
             let (r, dl, dr) = side(mesh, l, j, true);
-            let linear = |i: usize, d: Vec3| {
+            let linear = |i: usize, d: Vec3| -> Result<Primitive> {
                 if limiter_faces.is_some_and(|faces| !faces[j]) {
-                    return primitive(q[i]);
+                    return Ok(primitive(q[i]));
                 }
-                primitive(std::array::from_fn(|k| q[i][k] + dot(q_lim[i][k], d)))
+                let slope = match &q_lim {
+                    Some(limited) => limited[i],
+                    None => fallback_slope(mesh, i, &self.epoch.fits[i].linear, &q, limiter_faces)?,
+                };
+                Ok(primitive(std::array::from_fn(|k| {
+                    q[i][k] + dot(slope[k], d)
+                })))
+            };
+            let wn = motion.face(g.face_ref(j)?)?.normal_speed;
+            let slip = if resolve_slip {
+                cartesian::slip_weight(
+                    dot(model.reference_velocity, f.normal),
+                    wn,
+                    gamma,
+                    q[l],
+                    q[r],
+                )
+            } else {
+                0.
+            };
+            let ratio = ratios[l].min(ratios[r]);
+            let (trace_weight, hlld_weight) = if self.epoch.lines.is_some() {
+                cartesian::shock_weights(ratio)
+            } else {
+                (1., ratio.powi(3))
             };
             let (left, right, fallback) = if let Some(traces) = &face_traces {
-                let [left, right] = traces.pair([l, r], [dl, dr], g.faces()[j].covariance)?;
+                let pair = traces.pair([l, r], [dl, dr], g.faces()[j].covariance)?;
+                let [left, right] = match &self.epoch.lines {
+                    Some(lines) => {
+                        let center = if centered {
+                            cartesian::center_fraction(slip, ratio)
+                        } else {
+                            0.
+                        };
+                        lines.traces(j, &q, &averages, pair, slip, center)
+                    }
+                    None => pair,
+                };
                 let recover = |[rho, x, y, z, energy, bx, by, bz]: [f64; 8]| {
                     model.eos.recover([rho, x, y, z, energy], [bx, by, bz])
                 };
                 match (recover(left), recover(right)) {
-                    (Ok(left), Ok(right)) => (left, right, 0),
-                    _ => (linear(l, dl), linear(r, dr), 1),
+                    (Ok(left), Ok(right)) if trace_weight == 1. => (left, right, 0),
+                    (Ok(left), Ok(right)) if trace_weight > 0. => {
+                        let blend = |base, high| {
+                            let (a, b) = (pack(base), pack(high));
+                            primitive(std::array::from_fn(|k| a[k] + trace_weight * (b[k] - a[k])))
+                        };
+                        (blend(linear(l, dl)?, left), blend(linear(r, dr)?, right), 1)
+                    }
+                    _ => (linear(l, dl)?, linear(r, dr)?, 1),
                 }
             } else {
-                (linear(l, dl), linear(r, dr), 0)
+                (linear(l, dl)?, linear(r, dr)?, 0)
             };
-            let w = axpy(
-                [0.; 3],
-                0.5,
-                add(velocity[&mesh.cells()[l].id], velocity[&mesh.cells()[r].id]),
-            );
+            let cold = if cold_control {
+                cartesian::cold_weight(q[l], q[r], ratio, model.eos.gamma())
+            } else {
+                0.
+            };
+            let flatten = |high, cell: [f64; 8]| {
+                if cold == 0. {
+                    return high;
+                }
+                let trace = pack(high);
+                primitive(std::array::from_fn(|k| {
+                    (1. - cold) * trace[k] + cold * cell[k]
+                }))
+            };
+            let (left, right) = (flatten(left, q[l]), flatten(right, q[r]));
+            let hlld_weight = (1. - cold) * hlld_weight;
+            let w = common_velocity.unwrap_or_else(|| {
+                axpy(
+                    [0.; 3],
+                    0.5,
+                    add(velocity[&mesh.cells()[l].id], velocity[&mesh.cells()[r].id]),
+                )
+            });
             let w = match self.epoch.translation {
                 Some(translation) => add(w, translation),
                 None => w,
             };
-            let wn = motion.face(g.face_ref(j)?)?.normal_speed;
             let face_velocity = axpy(w, wn - dot(w, f.normal), f.normal);
-            let flux = riemann_with_pressure_blend(
-                model.eos,
-                left,
-                right,
-                f.normal,
-                face_velocity,
-                FaceCompletion::SignalWeighted,
-                ratios[l].min(ratios[r]).powi(3),
-            )?;
+            if active.as_ref().is_some_and(|mask| !mask[j]) {
+                if left.magnetic != [0.; 3] || right.magnetic != [0.; 3] {
+                    return Err("unexpected magnetic trace on a hydro face".into());
+                }
+                let max_speed = mhd_core::riemann_signal_speed(
+                    model.eos,
+                    left,
+                    right,
+                    f.normal,
+                    face_velocity,
+                )?;
+                let sample = FaceRateSample {
+                    electromotive: [0.; 3],
+                    magnetic: [0.; 3],
+                    max_speed,
+                };
+                return Ok(([0.; 8], [0.; 3], sample, fallback, None, false));
+            }
+            let delta = if drift {
+                cartesian::drift_speed(
+                    dot(model.reference_velocity, f.normal) - wn,
+                    gamma,
+                    [q[l], q[r]],
+                    ratio,
+                    cold,
+                )
+            } else {
+                0.
+            };
+            let mut flux = if delta != 0. {
+                cartesian::drift_flux(
+                    model.eos,
+                    [left, right],
+                    f.normal,
+                    face_velocity,
+                    delta,
+                    hlld_weight,
+                )?
+            } else {
+                riemann_with_pressure_blend(
+                    model.eos,
+                    left,
+                    right,
+                    f.normal,
+                    face_velocity,
+                    FaceCompletion::SignalWeighted,
+                    hlld_weight,
+                )?
+            };
+            let donor_weight =
+                cartesian::guide_weight(guide_squared, gamma, [q[l][4], q[r][4]], ratio, cold);
+            if donor_weight > 0. {
+                let low = riemann_with_pressure_blend(
+                    model.eos,
+                    primitive(q[l]),
+                    primitive(q[r]),
+                    f.normal,
+                    face_velocity,
+                    FaceCompletion::SignalWeighted,
+                    0.,
+                )?;
+                // Combine every quantity used below on the same oriented face.
+                // Keep the larger speed bound for the timestep estimate.
+                fn mix<const N: usize>(a: [f64; N], b: [f64; N], w: f64) -> [f64; N] {
+                    std::array::from_fn(|k| a[k] + w * (b[k] - a[k]))
+                }
+                flux.fluid = mix(flux.fluid, low.fluid, donor_weight);
+                flux.induction = mix(flux.induction, low.induction, donor_weight);
+                flux.magnetic = mix(flux.magnetic, low.magnetic, donor_weight);
+                flux.electromotive = mix(flux.electromotive, low.electromotive, donor_weight);
+                flux.max_speed = flux.max_speed.max(low.max_speed);
+            }
             let target = axpy(
                 flux.induction,
                 dot(f.normal, flux.magnetic),
@@ -994,7 +1278,7 @@ impl StageGeometry<'_> {
                     crate::dual_energy::shock_side(gamma, shock_mach, cell(l), cell(r), f.normal);
                 (f.area * mass * face_entropy, side)
             });
-            Ok((entry, target, sample, fallback, dual))
+            Ok((entry, target, sample, fallback, dual, donor_weight > 0.))
         };
         // Face rows in face order; the maps are built once after the commit.
         let mut face_rows = Vec::with_capacity(mesh.faces().len());
@@ -1002,6 +1286,7 @@ impl StageGeometry<'_> {
         let mut solutions = Vec::with_capacity(mesh.faces().len());
         let mut db = vec![[0.; 3]; n];
         let mut face_reconstruction_fallbacks = 0;
+        let mut riemann_solves = 0;
         let mut dual = entropy.map(|_| DualRates {
             entropy_flux: BTreeMap::new(),
             entropy_averages: BTreeMap::new(),
@@ -1010,38 +1295,48 @@ impl StageGeometry<'_> {
             shocked: vec![false; n],
             pre_shock: vec![false; n],
             shock_faces: 0,
+            face_shock_sides: Vec::with_capacity(mesh.faces().len()),
         });
-        // One solve per canonical face. Scatter the two incidences in
+        // One shared flux per canonical face. Scatter the two incidences in
         // their original order to preserve each cell's floating-point sum.
-        parallel::visit_ordered(
-            mesh.faces().len(),
-            STAGE_BATCH,
-            STAGE_GRAIN,
-            solve_face,
-            |j, result| -> Result<()> {
-                let (entry, target, sample, fallback, face_dual) = result?;
-                let f = &mesh.faces()[j];
-                let l = f.left;
-                let r = f.right.expect("periodic operator");
-                if l != r {
-                    db[l] = sub(db[l], target);
-                    db[r] = add(db[r], target);
+        let scatter = |j: usize, result: Result<distributed::Solution>| -> Result<()> {
+            let (entry, target, sample, fallback, face_dual, donor) = result?;
+            if active.as_ref().is_none_or(|mask| mask[j]) {
+                riemann_solves += 1 + usize::from(donor);
+            }
+            let f = &mesh.faces()[j];
+            let l = f.left;
+            let r = f.right.expect("periodic operator");
+            if l != r {
+                db[l] = sub(db[l], target);
+                db[r] = add(db[r], target);
+            }
+            if let (Some(rates), Some((flux, side))) = (dual.as_mut(), face_dual) {
+                entropy_rows.push([flux]);
+                rates.face_shock_sides.push(side);
+                if let Some(right_high) = side {
+                    let (high, low) = if right_high { (r, l) } else { (l, r) };
+                    rates.shocked[high] = true;
+                    rates.pre_shock[low] = true;
+                    rates.shock_faces += 1;
                 }
-                if let (Some(rates), Some((flux, side))) = (dual.as_mut(), face_dual) {
-                    entropy_rows.push([flux]);
-                    if let Some(right_high) = side {
-                        let (high, low) = if right_high { (r, l) } else { (l, r) };
-                        rates.shocked[high] = true;
-                        rates.pre_shock[low] = true;
-                        rates.shock_faces += 1;
-                    }
-                }
-                face_rows.push(entry);
-                solutions.push(sample);
-                face_reconstruction_fallbacks += fallback;
-                Ok(())
-            },
-        )?;
+            }
+            face_rows.push(entry);
+            solutions.push(sample);
+            face_reconstruction_fallbacks += fallback;
+            Ok(())
+        };
+        if let Some(layout) = ranks {
+            distributed::visit(mesh, layout, solve_face, scatter)?;
+        } else {
+            parallel::visit_ordered(
+                mesh.faces().len(),
+                STAGE_BATCH,
+                STAGE_GRAIN,
+                solve_face,
+                scatter,
+            )?;
+        }
         if entropy.is_some() && !entropy_rows.iter().all(|x| x[0].is_finite()) {
             return Err("nonfinite entropy flux".into());
         }
@@ -1055,6 +1350,11 @@ impl StageGeometry<'_> {
         });
         let (maps, cells) = parallel::overlap(
             || {
+                if !KEYED {
+                    // A fixed-metric local sample uses its canonical rows
+                    // directly. Only the synchronized state needs keyed maps.
+                    return (BTreeMap::new(), BTreeMap::new(), None, BTreeMap::new());
+                }
                 let keyed = |rows: &[[f64; 8]]| -> BTreeMap<_, _> {
                     g.faces()
                         .iter()
@@ -1151,10 +1451,13 @@ impl StageGeometry<'_> {
                         bound =
                             bound.min(1. / u.jacobian.iter().map(|row| row[k].abs()).sum::<f64>());
                     }
-                    for &(j, forward) in &fit.samples {
-                        let (peer, _, _) = side(mesh, i, j, forward);
-                        let dw = sub(velocity[&c.id], velocity[&mesh.cells()[peer].id]);
-                        bound = bound.min(radius / dot(dw, dw).sqrt());
+                    // For a common velocity this term is +infinity on every face.
+                    if common_velocity.is_none() {
+                        for &(j, forward) in &fit.samples {
+                            let (peer, _, _) = side(mesh, i, j, forward);
+                            let dw = sub(velocity[&c.id], velocity[&mesh.cells()[peer].id]);
+                            bound = bound.min(radius / dot(dw, dw).sqrt());
+                        }
                     }
                     let div_a: f64 = (0..3).map(|k| a_grad[i][k][k]).sum();
                     let cleaning_rate = crate::gauge::Cleaning::default().rate(
@@ -1171,6 +1474,7 @@ impl StageGeometry<'_> {
                 let mut raw = Vec::with_capacity(n);
                 let mut chi = Vec::with_capacity(n);
                 let mut target = Vec::with_capacity(n);
+                let mut cell_timestep_limits = Vec::with_capacity(n);
                 let mut timestep_limit = f64::INFINITY;
                 parallel::visit_ordered(
                     n,
@@ -1180,6 +1484,7 @@ impl StageGeometry<'_> {
                     |_, result| -> Result<()> {
                         let (rate, cleaning_rate, physical, bound) = result?;
                         timestep_limit = timestep_limit.min(bound);
+                        cell_timestep_limits.push(bound);
                         chi.push(cleaning_rate);
                         raw.push(rate.combine(rate.transport));
                         target.push(physical);
@@ -1191,15 +1496,15 @@ impl StageGeometry<'_> {
                 let defect: Vec<_> = (0..n)
                     .map(|i| sub(sub(target[i], geom_rate[i]), raw_curl[i]))
                     .collect();
-                Ok((raw, chi, defect, timestep_limit))
+                Ok((raw, chi, defect, timestep_limit, cell_timestep_limits))
             },
         );
         let averages_rows = averages;
         let (face_flux, entropy_flux, entropy_averages, averages) = maps;
-        let (raw, chi, defect, timestep_limit) = cells?;
-        if let (Some(rates), Some(entropy_averages)) = (dual.as_mut(), entropy_averages) {
+        let (raw, chi, defect, timestep_limit, cell_timestep_limits) = cells?;
+        if let Some(rates) = dual.as_mut() {
             rates.entropy_flux = entropy_flux;
-            rates.entropy_averages = entropy_averages;
+            rates.entropy_averages = entropy_averages.unwrap_or_default();
             rates.entropy_rows = entropy_rows;
             rates.entropy_average_rows = entropy_average_rows;
         }
@@ -1208,6 +1513,8 @@ impl StageGeometry<'_> {
         }
         Ok(Rates {
             timestep_limit,
+            cell_timestep_limits,
+            riemann_solves,
             raw,
             chi,
             defect,
@@ -1225,6 +1532,65 @@ impl StageGeometry<'_> {
 #[cfg(test)]
 mod compact_donor_tests {
     use super::*;
+
+    #[test]
+    fn uniform_motion_requires_matching_owners_and_exact_velocities() {
+        use moving_mesh::parallel::partition::EntityId;
+        let ids = [1, 2, 3].map(|i| CellId::new(EntityId::new(1, i)));
+        let v = [0.5, -0.25, 0.125];
+        let mut velocity: BTreeMap<_, _> = ids.iter().map(|&id| (id, v)).collect();
+        assert_eq!(uniform_generator_mean(ids.into_iter(), &velocity), Some(v));
+        assert_eq!(
+            uniform_generator_mean(ids.into_iter().rev(), &velocity),
+            None
+        );
+        assert_eq!(
+            uniform_generator_mean(ids[1..].iter().copied(), &velocity),
+            None
+        );
+        velocity.insert(ids[1], [0.5, -0.25, 0.125 + f64::EPSILON]);
+        assert_eq!(uniform_generator_mean(ids.into_iter(), &velocity), None);
+        velocity.values_mut().for_each(|w| *w = [0.; 3]);
+        assert_eq!(
+            uniform_generator_mean(ids.into_iter(), &velocity),
+            Some([0.; 3])
+        );
+        velocity.insert(ids[2], [0., -0., 0.]);
+        assert_eq!(uniform_generator_mean(ids.into_iter(), &velocity), None);
+    }
+
+    #[test]
+    fn fallback_slope_reproduces_the_full_gas_limiter_bitwise() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites = super::super::tests::cubic_jitter_sites();
+        let g = HalfSpaceOracle3::build_supported_periodic(domain, &sites).unwrap();
+        let mesh = OperatorMesh3::from_validated(g.geometry()).unwrap();
+        let values: Vec<[f64; 8]> = (0..sites.len())
+            .map(|i| std::array::from_fn(|k| ((i * (k + 1)) % 17) as f64 - 8.))
+            .collect();
+        let fits: Vec<_> = (0..sites.len())
+            .map(|i| mesh.fit(i, FitOrder3::Linear).unwrap())
+            .collect();
+        let slopes: Vec<_> = fits
+            .iter()
+            .map(|fit| gradients(fit, &values).unwrap())
+            .collect();
+        let mask: Vec<_> = (0..mesh.faces().len()).map(|j| j % 4 != 0).collect();
+        for resolved in [None, Some(mask.as_slice())] {
+            for (i, fit) in fits.iter().enumerate() {
+                let full = limited_on_faces(&mesh, i, &values, &slopes, false, resolved);
+                let fallback = fallback_slope(&mesh, i, fit, &values, resolved).unwrap();
+                assert_eq!(
+                    full.map(|v| v.map(f64::to_bits)),
+                    fallback.map(|v| v.map(f64::to_bits))
+                );
+            }
+        }
+    }
 
     #[test]
     fn roundoff_area_policy_excludes_only_selected_limiter_constraints() {

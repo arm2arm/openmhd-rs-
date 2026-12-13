@@ -1,0 +1,26 @@
+{
+  "source": "dd981fad888395b6847e1b102d17f6651be2ca5e",
+  "snapshot": "5222817fa18684eaa8df04dd1192b0879596854700a3a5145cf873666fffd0b5",
+  "build_sha256": "4b03025f15feb2a07bc29938d242d4da4bfd9fc27c688c0a96e95331180dacdc",
+  "workflow": "b409b6d3-c4a7-4677-8094-6cb45e742ff3",
+  "status": "failed",
+  "command": [
+    "cargo",
+    "test",
+    "--release",
+    "--locked",
+    "-p",
+    "cosmology",
+    "--features",
+    "large-geometry-budget",
+    "--example",
+    "gas-blob"
+  ],
+  "command_status": 0,
+  "log_sha256": "ce17a96583ad7abaca2be85ea8230ad117189cb7bdf49c65f6c92d41d31b9a77",
+  "output": [
+    "test tests::gas_kick_is_atomic_and_preserves_thermal_state ... ignored, execute the new gas-kick regression on REANA",
+    "test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.28s"
+  ],
+  "reason": "The launcher expected two gas kick tests but omitted the flag to execute the explicitly ignored regression."
+}

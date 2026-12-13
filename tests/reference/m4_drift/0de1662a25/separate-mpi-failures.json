@@ -1,0 +1,14 @@
+{
+  "mpi": {
+    "workflow": "b64b6a8a-add6-462a-9699-de638a05c28f",
+    "status": "failed",
+    "error": "Clippy nonminimal_bool in the isolated encounter argument check",
+    "fix": "4b2fc594"
+  },
+  "mpi-tests": {
+    "workflow": "d95f2644-4c70-40c6-9c2b-1c857027611d",
+    "status": "failed",
+    "error": "Drift test imports failed in the MPI example module",
+    "fix": "4b2fc594"
+  }
+}

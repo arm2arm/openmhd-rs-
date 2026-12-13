@@ -24,6 +24,8 @@ use std::time::{Duration, Instant};
 
 #[path = "m2c_oblique/cubic_affine.rs"]
 mod cubic_affine;
+#[path = "m2c_oblique/local_steps.rs"]
+mod local_steps;
 
 const PATH_IMAGE_BUDGET: usize = 100_000;
 const METRIC_WINDOW_CHECKPOINT: &str = "m2c-oblique-metric-window-v1";
@@ -141,6 +143,7 @@ enum Selection<'a> {
     Initial,
     Evolve(u32, CoupledMethods3),
     ProjectedInitial(u32),
+    LocalComparison(local_steps::Comparison),
     Boost(u32, Vec3),
     CalibrateCompact(u32, usize, InductionCorrection3),
     Rates(FaceReconstruction3),
@@ -463,6 +466,16 @@ fn induction_rates(
                 }
                 FaceReconstruction3::QuadraticCellAverages => {
                     "m2c-oblique-induction-quadratic-cell-averages-v1"
+                }
+                FaceReconstruction3::CartesianAdaptiveHlld
+                | FaceReconstruction3::CartesianColdHlld
+                | FaceReconstruction3::CartesianResolvedHlld
+                | FaceReconstruction3::CartesianGuideHlld
+                | FaceReconstruction3::CartesianSlipHlld
+                | FaceReconstruction3::CartesianCenteredHlld
+                | FaceReconstruction3::CartesianDriftHlld
+                | FaceReconstruction3::CompactCellAveragesHlld => {
+                    return Err("unregistered full-HLLD Alfvén rate profile".into());
                 }
                 FaceReconstruction3::CompactCellAverages => match sim.induction_correction() {
                     InductionCorrection3::Screened => {
@@ -1102,8 +1115,10 @@ fn run(
         );
     }
     let boost = if rigid_rest_frame {
-        let supported = matches!(selection, Selection::ProjectedInitial(_))
-            || matches!(selection, Selection::Evolve(_, methods)
+        let supported = matches!(
+            selection,
+            Selection::ProjectedInitial(_) | Selection::LocalComparison(_)
+        ) || matches!(selection, Selection::Evolve(_, methods)
                 if methods.face == FaceReconstruction3::CompactCellAverages
                     && methods.correction == InductionCorrection3::MeshScaledResidual)
             || matches!(selection, Selection::ResidualSegment(request)
@@ -1216,7 +1231,7 @@ fn run(
     }
     let methods = match selection {
         Selection::Evolve(_, methods) => methods,
-        Selection::ProjectedInitial(_) => CoupledMethods3 {
+        Selection::ProjectedInitial(_) | Selection::LocalComparison(_) => CoupledMethods3 {
             face: FaceReconstruction3::CompactCellAverages,
             correction: InductionCorrection3::MeshScaledResidual,
             ..CoupledMethods3::default()
@@ -1267,6 +1282,7 @@ fn run(
     let projected_initial = matches!(
         selection,
         Selection::ProjectedInitial(_)
+            | Selection::LocalComparison(_)
             | Selection::ResidualSegment(ResidualSegment {
                 profile: ResidualSegmentProfile::ProjectedInitial,
                 ..
@@ -1387,6 +1403,9 @@ fn run(
         words(out, [initialization.as_secs_f64()])?;
     }
     let caps = match selection {
+        Selection::LocalComparison(comparison) => {
+            return local_steps::run(&mut out, sim, wave, boost, comparison);
+        }
         Selection::Initial => None,
         Selection::Evolve(count, _)
         | Selection::ProjectedInitial(count)
@@ -1437,6 +1456,19 @@ fn run(
     };
     let end = ObliqueWave3::end_time();
     let header = match (sim.face_reconstruction(), sim.induction_transport()) {
+        (
+            FaceReconstruction3::CartesianAdaptiveHlld
+            | FaceReconstruction3::CartesianColdHlld
+            | FaceReconstruction3::CartesianResolvedHlld
+            | FaceReconstruction3::CartesianGuideHlld
+            | FaceReconstruction3::CartesianSlipHlld
+            | FaceReconstruction3::CartesianCenteredHlld
+            | FaceReconstruction3::CartesianDriftHlld
+            | FaceReconstruction3::CompactCellAveragesHlld,
+            _,
+        ) => {
+            return Err("unregistered full-HLLD Alfvén evolution profile".into());
+        }
         (FaceReconstruction3::CompactCellAverages, _) if projected_initial => {
             "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1"
         }
@@ -1698,6 +1730,9 @@ fn main() -> Result<()> {
     let args = &args[usize::from(sample_phase || time_stages)..];
     let (wave, catalog, threads, selection) =
         match args {
+            [mode, wave, catalog, threads, comparison] if mode == "compare-local-steps-v1" => {
+                (wave, catalog, threads, Selection::LocalComparison(local_steps::Comparison::parse(comparison)?))
+            }
             [mode, wave, catalog, threads] if mode == "initial" => {
                 (wave, catalog, threads, Selection::Initial)
             }

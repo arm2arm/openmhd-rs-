@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from graph_draw import draw_graph
+from viz_common import loc_ticks
 from viz_common import AREA_LIGHT, CODE_AREA, CODE_ORDER, LIGHT, TZ, code_series, events, layout, load, parse_t, setup_fonts, time_range
 
 data = load(sys.argv[1])
@@ -25,11 +26,12 @@ works = {w["id"]: w for w in data["works"]}
 series = sorted(data["series"], key=lambda s: s["t"])
 ts = [parse_t(s["t"]) for s in series]
 first = {wid: parse_t(t) for wid, t in data["first_seen"].items()}
-commit_times = sorted(c["at"] for c in data["commits"])
+commit_times = sorted(c["at"] for c in data["commits"] + data["merges"])
 X0, X1 = time_range(data)
 EVENTS = [(e["time"], e["kind"], e["label"]) for e in events()]
 vals = np.array([[code_series(s)[c] for s in series] for c in CODE_ORDER], dtype=float)
 cum = np.cumsum(vals, axis=0)
+ticks = loc_ticks(cum)
 
 HOLD = 26  # extra frames on the final state
 frames = list(range(len(series))) + [len(series) - 1] * HOLD
@@ -77,9 +79,9 @@ for fi, k in enumerate(frames):
         axm.fill_between(ts[:m], lo, cum[i][:m], color=col, alpha=0.30, lw=0, step="post")
         axm.step(ts[:m], cum[i][:m], where="post", color=col, lw=1.4)
     axm.set_xlim(X0, X1)
-    axm.set_ylim(0, 62000)
-    axm.set_yticks([0, 20000, 40000, 60000])
-    axm.set_yticklabels(["0", "20k", "40k", "60k"])
+    axm.set_ylim(0, 1.03 * ticks[-1])
+    axm.set_yticks(ticks)
+    axm.set_yticklabels(["0"] + [f"{n // 1000}k" for n in ticks[1:]])
     axm.xaxis.set_major_locator(mdates.DayLocator(interval=7, tz=TZ))
     axm.xaxis.set_major_formatter(mdates.DateFormatter("%-d %b", tz=TZ))
     for sp in ("top", "right", "left"):
@@ -91,7 +93,7 @@ for fi, k in enumerate(frames):
     axm.axvline(t, color=INK2, lw=1.0)
     for et, kind, _ in EVENTS:
         if et <= t:
-            axm.scatter([et], [61000], marker="*" if kind == "accept" else ("D" if kind == "goal" else "o"),
+            axm.scatter([et], [ticks[-1]], marker="*" if kind == "accept" else ("D" if kind == "goal" else "o"),
                         s=60 if kind == "accept" else 22, facecolor=INK if kind != "goal" else SURF,
                         edgecolor=INK if kind == "goal" else SURF, linewidths=1.0, zorder=5, clip_on=False)
     fig.text(0.60, 0.515, "Lines of Rust by subsystem", fontsize=10, fontweight="bold", color=INK, va="bottom")
@@ -109,7 +111,7 @@ for fi, k in enumerate(frames):
         fig.text(0.585, 0.600, "Latest milestone", fontsize=9, color=INK2, va="top")
         fig.text(0.585, 0.570, f"{et:%-d %b}  \u2013  {label}", fontsize=11, color=INK,
                  fontweight="bold" if kind == "accept" else "normal", va="top")
-    fig.text(0.585, 0.035, f"Graph colours: research areas · chart: the code implementing them · main @ {data['snapshot'][:7]}",
+    fig.text(0.585, 0.035, f"Graph colours: research areas · chart: the code implementing them · snapshot {data['snapshot'][:7]}",
              fontsize=8.0, color=INK2, va="bottom")
     fig.savefig(os.path.join(fdir, f"f{fi:04d}.png"), facecolor=SURF)
     plt.close(fig)

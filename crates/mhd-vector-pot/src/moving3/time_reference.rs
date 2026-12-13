@@ -96,6 +96,7 @@ impl PeriodicMhd3 {
                 cross(self.model.reference_velocity, self.model.mean_field),
             ),
             initial_totals: self.initial_totals,
+            injected_energy: 0.,
         };
         // The epoch certificate binds the persistent owner order at this stage.
         // Only the geometry operators are shared. Each state gets its own closure and rates.

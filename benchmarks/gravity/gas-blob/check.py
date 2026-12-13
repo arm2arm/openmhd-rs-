@@ -32,7 +32,7 @@ def verify_parameters(record, parameters):
             raise ValueError(f"{name}: got {record[name]}, registered {value}")
 
 
-def compare(gravity, control, registration):
+def compare(gravity, control, registration, magnetic=None):
     parameters, limits = registration["parameters"], registration["limits"]
     checks = {}
 
@@ -49,8 +49,9 @@ def compare(gravity, control, registration):
     gate("initial_core_inward_acceleration", gravity["initial_core_inward_acceleration"],
          limits["initial_core_inward_acceleration_min"], ">=")
     for name, record in (("gravity", gravity), ("control", control)):
-        if record["case"] != name:
-            raise ValueError(f"expected {name}, got {record['case']}")
+        expected = "magnetic-" + name if magnetic else name
+        if record["case"] != expected:
+            raise ValueError(f"expected {expected}, got {record['case']}")
         verify_parameters(record, parameters)
         if record["time"] != parameters["dt"] * parameters["steps"]:
             raise ValueError(f"{name} did not reach the registered endpoint")
@@ -71,24 +72,45 @@ def compare(gravity, control, registration):
     gate("core_inward_speed_gain_over_control",
          gravity["core_inward_speed"] - control["core_inward_speed"],
          limits["core_inward_speed_gain_over_control_min"], ">=")
+    result = {"id": registration["id"]}
+    if magnetic:
+        if magnetic["base_registration"] != registration["id"]:
+            raise ValueError("unexpected base registration")
+        result["id"] = magnetic["id"]
+        result["divergence"] = {}
+        for name, record in (("gravity", gravity), ("control", control)):
+            verify_parameters(record, {"guide_bz": magnetic["guide_bz"]})
+            gate(f"{name}.relative_mean_drift", record["relative_mean_drift"],
+                 magnetic["max_relative_mean_drift"], "<=")
+            metrics = {k: record[k] for k in ("div_cell_ls_rms", "div_face_mean_rms",
+                                              "div_face_limited_rms")}
+            if min(*metrics.values(), record["relative_field_rms"], record["relative_mean_drift"]) < 0:
+                raise ValueError("negative magnetic norm")
+            result["divergence"][name] = metrics
+        gate("control.relative_field_rms", control["relative_field_rms"],
+             magnetic["max_control_relative_field_rms"], "<=")
+        gate("gravity.relative_field_rms", gravity["relative_field_rms"],
+             magnetic["min_gravity_relative_field_rms"], ">=")
     passed = all(check["pass"] for check in checks.values())
-    print(json.dumps({"id": registration["id"], "pass": passed, "checks": checks}, indent=2))
+    print(json.dumps({**result, "pass": passed, "checks": checks}, indent=2))
     return 0 if passed else 1
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--magnetic", action="store_true")
     parser.add_argument("outputs", nargs="*", type=Path)
     args = parser.parse_args()
     registration = json.loads(REGISTRATION.read_text())
-    if not args.outputs:
+    if not args.outputs and not args.magnetic:
         verify_parameters(read_record(sys.stdin), registration["parameters"])
         print(f"{registration['id']} compiled parameters match the registration")
         return 0
     if len(args.outputs) != 2:
         parser.error("provide gravity and control outputs, in that order")
     gravity, control = (read_record(path.read_text().splitlines()) for path in args.outputs)
-    return compare(gravity, control, registration)
+    magnetic = json.loads(REGISTRATION.with_name("magnetic.json").read_text()) if args.magnetic else None
+    return compare(gravity, control, registration, magnetic)
 
 
 if __name__ == "__main__":

@@ -2,6 +2,23 @@
 
 OpenMHD-RS can run a simulation on MPI ranks, with one Rayon thread pool per rank. The original Rust entry points default to one thread. Independent REANA workflows exercise separate cases. Each MPI case launches real ranks working on the **same** physical problem. [Measurement protocol](../reana/m3/mpi_matrix.py) · [REANA execution policy](REANA.md).
 
+The [3D gas and particle example](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-comparison)
+now has two Newton comparisons on 96 cores. The small synchronized
+tests exercise Peano–Hilbert face ownership, reciprocal tree work and
+cross-layout restart. The gravity reduction can change the last bits
+when layouts change. Its rank-zero FFT and replicated arrays remain
+scaling limits. The timings below for the main MPI executable cover
+different kernels.
+
+The [moving-bin MPI example](../apps/openmhd-mpi/examples/moving-bins-mpi.rs)
+uses weighted Peano–Hilbert partitions at each common sweep. The
+[Newton comparison](../benchmarks/m4/moving-bins/RESULTS.md#mpi-and-work)
+checks the full serial bytes on both sides of a 4 × 24 to 96 × 1
+restart. Each rank retains all generator and cell state, reconstructs
+the pending ledger and participates in the same ordered face exchange.
+This measurement covers a 512-cell correctness test. Use a larger
+problem and measure peak memory before drawing scaling conclusions.
+
 ## Run a hybrid case
 
 Build the MPI executable against the MPI implementation used by your launcher. The standalone Cargo manifest keeps the serial workspace usable on a machine without MPI. Building it requires a C toolchain, `mpicc`, the corresponding MPI library and libclang for the Rust bindings. The REANA build records Rust 1.85.1 and MPICH 4.3.2. [MPI package](../apps/openmhd-mpi/Cargo.toml) · [Build recipe](../reana/m3/mpi_build.py).
@@ -23,6 +40,35 @@ Use the same executable when resuming a 2.5D MHD checkpoint. The checkpoint reco
 
 Supply a new output directory for each run. Rank zero reads shared inputs, broadcasts the bytes and writes the scientific files. Every rank verifies the command arguments. The mesh example writes vertices, volumes, oriented face incidences and an ownership history. The MHD example writes the full numerical state and a versioned checkpoint. The Slurm example passes the requested CPUs per task to the Rayon team and reserves distinct cores for each rank. [Slurm script](../examples/slurm/hybrid.sbatch) · [Driver dispatch](../apps/openmhd-mpi/src/main.rs).
 
+## Spatial ownership and time bins
+
+Pass `--curve peano-hilbert` or `--curve morton` after the thread count,
+before the mode. Either can be combined with `--halo full` or `--halo sparse`.
+Morton remains the default. The [partitioner](../crates/mhd-parallel/src/partition.rs)
+uses 21 bits per axis and breaks ties by permanent ID. The Hilbert key uses
+two dimensions in the plane and three for volumes and particles. Assign each
+site to the rank containing the midpoint of its cumulative work interval.
+The smaller persistent ID determines the writer for each shared face.
+
+```bash
+mpiexec -n 4 "$exe" 1 --curve peano-hilbert mesh \
+  docs/galaxy/fixtures/m2c_tessellation_flip.txt hilbert-output 0.5 0.5
+mpiexec -n 4 "$exe" 1 --curve peano-hilbert --halo sparse field3-bins \
+  0.0078125 input.txt fields.txt 1.6666666666666667 0.5 -0.25 0.125 bins-output
+```
+
+The second command takes a periodic generator catalogue and a field file with
+rows `ID density vx vy vz pressure Ax Ay Az phi local_dt`. The first number
+after the mode is the synchronization interval, followed by the two files,
+gamma, mean B and output directory. The [fixture generator](../reana/m3/mpi_case.py)
+uses these inputs for [the time-bin comparison](M3_CURVE_COMPARISON.md).
+Geometry starts with unit costs. Once the face catalogue is known,
+`field3-bins` recomputes rank ownership using the local step bounds and
+predicted face counts. It rejects a bound finer than one eighth of the
+interval. The extra `ownership.csv` gives the bin, cell count, combined
+work estimate and the two rank assignments for each ID. Both `field3` modes
+return a single instantaneous evaluation. Neither advances the 3D solver.
+
 ## Run with Rayon on one machine
 
 The positional geometry and gravity examples accept a leading `--threads N`. The following command follows five generators through a 3D Voronoi face flip using four worker threads and writes the mesh at its initial and two later epochs.
@@ -38,7 +84,7 @@ For the accepted 2.5D vector-potential profile, the ordinary `vector-potential` 
 
 | Path | Parallel work and ordering |
 | --- | --- |
-| Periodic 2D and bounded or periodic 3D Voronoi geometry | Ranks own generators in weighted Morton order. 3D owners compute exact clipping and send the supporting plane triples. Each rank reconstructs identical oriented polygons and validates shared faces. The next 3D rebuild uses measured clipping work, including the inner rebuilds of Lloyd prediction. |
+| Periodic 2D and bounded or periodic 3D Voronoi geometry | Ranks own generators in weighted Morton or Peano–Hilbert order. 3D owners compute exact clipping and send the supporting plane triples. Each rank reconstructs identical oriented polygons and validates shared faces. The next 3D rebuild uses measured clipping work, including the inner rebuilds of Lloyd prediction. |
 | Geometry and motion | Independent per-face geometry, centroid and motion kernels use Rayon. Generator trajectories retain persistent IDs through position updates, periodic crossings and changes in adjacency. Euler and Heun swept-volume quadrature and face corrections have rank owners. Their small grounded graph solve retains the original Cholesky order. |
 | Gas and vector potential in 2.5D | Owners exchange cell positions, conserved integrals, vector potential and cleaning scalar. One owner computes the Riemann solution for each shared face at each stage. The accepted solver updates both cells in the original face order and keeps its global timestep. The iterative projection distributes curl applications and their transposes. |
 | 3D field and fluid operators | Shared-face reconstruction, curl, its transpose and Gram diagonal, moving-curl derivatives and ALE fluxes expose rank-aware entry points. Magnetic and fluid flux contributions retain their original signs and summation order. |

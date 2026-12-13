@@ -2,6 +2,18 @@
 
 Successful execution is not equivalent to a correct physical solution. All results must be compared to analytical, converged, or published reference calculations and archived with configurations and code revision.
 
+The [solver review](SOLVER_REVIEW.md) maps current gates to the implementation.
+The [M2 decision](../tests/reference/m2_close/not-passed-20261209/m2-close.json)
+retains six failures. Keep fixed and moving geometry, shared and individual
+clocks, and raw and injection-corrected budgets separate in every comparison.
+
+The [moving-volume registration](../benchmarks/m4/moving-bins/README.md)
+covers uniform gas, compression, automatic CFL bins, a moving oblique
+wave, irregular 3D motion, gravity kicks and rank-changing restart.
+The [replay commands](../benchmarks/m4/moving-bins/RESULTS.md#build-history-and-replay)
+include the original four-level failure. Preserve the thresholds and
+measure the time and spatial errors separately.
+
 The [historical HLL completion study](M1_HLL_RESULTS.md) passes the complete loop/shock/vortex packet but fails irregular-wave convergence; the matched profile also fails irregular-wave convergence. The compact derivative experiment also fails wave order (1.64016) and two standing-wave boost pairs.
 
 ## General-component operator/coupling packet (issue #6)

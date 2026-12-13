@@ -1,0 +1,346 @@
+{
+  "job": "1720",
+  "binary": "ccb35ec95a271be9c6fbb84165c0ad1d40b16c6e846a955a90bcc94fea085876",
+  "source": "7a33fecf5e184cf1775f7f8a6ca4707ff5a3d042",
+  "states": 1424,
+  "maxima": {
+    "gas_and_dm": 0.0,
+    "net_force": 1.9929003269575504e-18,
+    "face_force": 4.517219931443606e-15,
+    "equal_balance": 1.8131799027162367e-18,
+    "face_balance": 1.8131799027162367e-18,
+    "history": 2.446931546273845e-13
+  },
+  "tests": [
+    16,
+    16,
+    11,
+    5
+  ],
+  "decision": {
+    "equal": {
+      "early": true,
+      "positive": false,
+      "eligible": false
+    },
+    "face": {
+      "early": true,
+      "positive": true,
+      "eligible": true
+    }
+  },
+  "runs": {
+    "face-sheet-16-192": {
+      "actual": {
+        "minimum": 0.002996136709736641,
+        "step": 123,
+        "plane": 9,
+        "nonpositive": 0,
+        "early": 0.22829927689193708,
+        "last": 1.217032714453597
+      },
+      "equal": {
+        "minimum": 0.12792206653454308,
+        "step": 123,
+        "plane": 6,
+        "nonpositive": 0,
+        "early": 0.20778862547399676,
+        "last": 1.0921067846287935
+      },
+      "face": {
+        "minimum": 0.9556242149940104,
+        "step": 20,
+        "plane": 9,
+        "nonpositive": 0,
+        "early": 0.042726612917841016,
+        "last": 0.6557060292712008
+      }
+    },
+    "face-sheet-16-eps32": {
+      "actual": {
+        "minimum": 0.00821778464648304,
+        "step": 170,
+        "plane": 7,
+        "nonpositive": 0,
+        "early": 0.22844274705197473,
+        "last": 4.14283454191026
+      },
+      "equal": {
+        "minimum": -0.10642472529279057,
+        "step": 172,
+        "plane": 9,
+        "nonpositive": 8,
+        "early": 0.2088729019525226,
+        "last": 3.478664101651965
+      },
+      "face": {
+        "minimum": 0.1726473778700841,
+        "step": 149,
+        "plane": 7,
+        "nonpositive": 0,
+        "early": 0.06734566333684852,
+        "last": 3.816401653420881
+      }
+    },
+    "face-sheet-16-eps8": {
+      "actual": {
+        "minimum": 0.004442431083169884,
+        "step": 156,
+        "plane": 9,
+        "nonpositive": 0,
+        "early": 0.1267326501329003,
+        "last": 1.230344215893477
+      },
+      "equal": {
+        "minimum": 0.09418492916875532,
+        "step": 156,
+        "plane": 6,
+        "nonpositive": 0,
+        "early": 0.1188003048537242,
+        "last": 1.2053265217994429
+      },
+      "face": {
+        "minimum": 0.9541725917826416,
+        "step": 26,
+        "plane": 9,
+        "nonpositive": 0,
+        "early": 0.027687562533452087,
+        "last": 0.4807709208661184
+      }
+    },
+    "face-sheet-8-192": {
+      "actual": {
+        "minimum": 0.002781293885166125,
+        "step": 96,
+        "plane": 5,
+        "nonpositive": 0,
+        "early": 0.5142682145093813,
+        "last": 1.4910167288852423
+      },
+      "equal": {
+        "minimum": 0.0403396292707785,
+        "step": 96,
+        "plane": 2,
+        "nonpositive": 0,
+        "early": 0.4183167567389511,
+        "last": 1.2477794819525316
+      },
+      "face": {
+        "minimum": 0.3070154451392131,
+        "step": 96,
+        "plane": 3,
+        "nonpositive": 0,
+        "early": 0.36458379195255863,
+        "last": 1.399512969418398
+      }
+    },
+    "face-sheet-8-eps32": {
+      "actual": {
+        "minimum": 0.0008314440679013657,
+        "step": 78,
+        "plane": 2,
+        "nonpositive": 0,
+        "early": 0.6684554929874292,
+        "last": 1.1256657086154027
+      },
+      "equal": {
+        "minimum": 0.33483855643160676,
+        "step": 78,
+        "plane": 2,
+        "nonpositive": 0,
+        "early": 0.45800562998867306,
+        "last": 0.9999722882610232
+      },
+      "face": {
+        "minimum": 0.3682614191106559,
+        "step": 78,
+        "plane": 3,
+        "nonpositive": 0,
+        "early": 0.4423337085076439,
+        "last": 1.137555731767125
+      }
+    },
+    "face-sheet-8-eps8": {
+      "actual": {
+        "minimum": 0.007627543724048058,
+        "step": 81,
+        "plane": 2,
+        "nonpositive": 0,
+        "early": 0.4884796799254538,
+        "last": 1.1579276041911821
+      },
+      "equal": {
+        "minimum": 0.08538653158353338,
+        "step": 81,
+        "plane": 2,
+        "nonpositive": 0,
+        "early": 0.4540703128713936,
+        "last": 1.0801686163316935
+      },
+      "face": {
+        "minimum": 0.7587067837403232,
+        "step": 81,
+        "plane": 4,
+        "nonpositive": 0,
+        "early": 0.2220057782467686,
+        "last": 0.5427832071763314
+      }
+    },
+    "old-sheet-16-192": {
+      "actual": {
+        "minimum": 0.966206490880299,
+        "step": 34,
+        "plane": 6,
+        "nonpositive": 0,
+        "early": 0.0,
+        "last": 0.0
+      },
+      "equal": {
+        "minimum": -0.08689784458663619,
+        "step": 123,
+        "plane": 6,
+        "nonpositive": 10,
+        "early": 0.22401765327224002,
+        "last": 1.1033565378796897
+      },
+      "face": {
+        "minimum": 0.8560965611926374,
+        "step": 123,
+        "plane": 5,
+        "nonpositive": 0,
+        "early": 0.043617263859803294,
+        "last": 0.6510941151504338
+      }
+    },
+    "old-sheet-16-eps32": {
+      "actual": {
+        "minimum": 0.6500596540744847,
+        "step": 172,
+        "plane": 2,
+        "nonpositive": 0,
+        "early": 0.0,
+        "last": 0.0
+      },
+      "equal": {
+        "minimum": -0.5729005820423703,
+        "step": 172,
+        "plane": 6,
+        "nonpositive": 52,
+        "early": 0.22732497275134106,
+        "last": 3.300364971837861
+      },
+      "face": {
+        "minimum": 0.058451728515589885,
+        "step": 172,
+        "plane": 8,
+        "nonpositive": 0,
+        "early": 0.06803724910815477,
+        "last": 3.6377633105419256
+      }
+    },
+    "old-sheet-16-eps8": {
+      "actual": {
+        "minimum": 0.9612461322303668,
+        "step": 156,
+        "plane": 0,
+        "nonpositive": 0,
+        "early": 0.0,
+        "last": 0.0
+      },
+      "equal": {
+        "minimum": -0.18774022713328042,
+        "step": 156,
+        "plane": 5,
+        "nonpositive": 20,
+        "early": 0.12734823466500061,
+        "last": 1.1782032326911336
+      },
+      "face": {
+        "minimum": 0.94148749214188,
+        "step": 33,
+        "plane": 9,
+        "nonpositive": 0,
+        "early": 0.02764586080435892,
+        "last": 0.4810497986719715
+      }
+    },
+    "old-sheet-8-192": {
+      "actual": {
+        "minimum": 0.867581850798707,
+        "step": 96,
+        "plane": 0,
+        "nonpositive": 0,
+        "early": 0.0,
+        "last": 0.0
+      },
+      "equal": {
+        "minimum": -0.06118059842993806,
+        "step": 96,
+        "plane": 5,
+        "nonpositive": 8,
+        "early": 0.4171480070278624,
+        "last": 1.2291170706875658
+      },
+      "face": {
+        "minimum": 0.3932326805681736,
+        "step": 96,
+        "plane": 4,
+        "nonpositive": 0,
+        "early": 0.36379762011664457,
+        "last": 1.3804245506398751
+      }
+    },
+    "old-sheet-8-eps32": {
+      "actual": {
+        "minimum": 0.9028636742223546,
+        "step": 78,
+        "plane": 0,
+        "nonpositive": 0,
+        "early": 0.0,
+        "last": 0.0
+      },
+      "equal": {
+        "minimum": 0.27296123028899455,
+        "step": 78,
+        "plane": 2,
+        "nonpositive": 0,
+        "early": 0.45732524446277056,
+        "last": 0.9896445830587558
+      },
+      "face": {
+        "minimum": 0.43890656050448373,
+        "step": 78,
+        "plane": 3,
+        "nonpositive": 0,
+        "early": 0.4411444990971735,
+        "last": 1.126880030657864
+      }
+    },
+    "old-sheet-8-eps8": {
+      "actual": {
+        "minimum": 0.9403305974268601,
+        "step": 81,
+        "plane": 6,
+        "nonpositive": 0,
+        "early": 0.0,
+        "last": 0.0
+      },
+      "equal": {
+        "minimum": -0.0383076861509728,
+        "step": 81,
+        "plane": 2,
+        "nonpositive": 4,
+        "early": 0.4523545274850178,
+        "last": 1.0690137635751324
+      },
+      "face": {
+        "minimum": 0.816579901189817,
+        "step": 81,
+        "plane": 3,
+        "nonpositive": 0,
+        "early": 0.22193630342586745,
+        "last": 0.5423703485644679
+      }
+    }
+  }
+}

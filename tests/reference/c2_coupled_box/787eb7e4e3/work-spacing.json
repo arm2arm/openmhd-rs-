@@ -1,0 +1,818 @@
+{
+  "build": {
+    "parent": "77f1c97e-7318-4265-9eb0-fa5b13cf4537",
+    "source": "787eb7e4e3304384329fe5673d10552bbfa347c2",
+    "binary": "d2e32149f7ca1792ae6e403d11da2136d2d2cc0be1b430c3d91e9bd5a0e761d4",
+    "script": "aded3a4e2b9c943287033dacfb549cb59266bed97af58fed0d0152406656f942",
+    "protocol": "2e308984e7c036e6e8e41c1767b4107236a50b4b764cf684d53799783fc13022",
+    "scriptref": "14a86cd293b72f5f1de5ae95683527a3a94a6e11",
+    "crossing": "39c6e51b9f764dfa9017b5de4c7702b09a7dae308452148ac5896600171357d5",
+    "experiment": "6799088cab618dade9f7c25e0fbb18a2c4baf1b7b50ca9df9f255e286d487845"
+  },
+  "baseline": "0796749b387502cb7a1972ea223c256360676bf4c54660a338df8bbb4b63ea60",
+  "runs": {
+    "face-sheet-8-eps8": {
+      "workflow": "a886a616-877a-47d6-9da6-876d2e76759d",
+      "config": [
+        "crossing",
+        "8",
+        "64",
+        "192",
+        "0",
+        "--softening",
+        "0.125",
+        "--face-work"
+      ],
+      "status": "failed",
+      "error": "Error: \"primitive state requires finite values, positive density and pressure\"",
+      "trace_sha256": "c361a4ef0903f5bc1a0bcba314a9f5d1034b5c409d132bd4cf70094d7fca1374",
+      "steps_sha256": "1dd8b1dab14c9981b2bcf3701d9e55dcc72b6b65f08b9cab90818a28ec68a89a",
+      "last_step": 81,
+      "last_a": 0.36797723335487104,
+      "min_pressure": 1.787586287010659e-08,
+      "min_entropy_column_left": 2,
+      "min_entropy_ratio": 0.007627543724068993,
+      "thermal_over_bound": 0.8478285405826886,
+      "work_l1": 5.517149101940885e-18,
+      "normalized_end_defect": 0.0014317086851957602,
+      "checks": {
+        "complete": false
+      }
+    },
+    "old-sheet-8-eps8": {
+      "workflow": "c2484724-164c-45e4-8313-0da4d3c0641f",
+      "config": [
+        "crossing",
+        "8",
+        "64",
+        "192",
+        "0",
+        "--softening",
+        "0.125"
+      ],
+      "seconds": 15.304197777062654,
+      "steps_sha256": "f6ec7d411c650e2fd484cb03e32eadf2248afe3b24915bd9100ee940f4b3c845",
+      "midpoint_sha256": "c00f014145e7b0951721b6efa8d143be1f4e1d089bb7c9a71ad5d4a5ebecc48b",
+      "final_sha256": "269cd2c3d9fa7d8d752f8ee86974b075e2538be6d4ac7c84cc7bf587c21618e7",
+      "restart": null,
+      "max_mass_error": 1.1324274851176597e-14,
+      "max_force": 4.49184520548122e-18,
+      "max_momentum": 2.7613276504967555e-18,
+      "max_cfl": 0.07259303931538227,
+      "peak_groups": 0,
+      "peak_pairs": 98176,
+      "max_potential_identity_error": 2.0513105103425744e-16,
+      "face_error": 1.5131412451618582e-16,
+      "kick_error": 8.25570534266641e-18,
+      "raw_energy_fraction": 1.3884763837114946,
+      "raw_energy_end": 2.354316258739643e-05,
+      "expansion_work": -0.0001638238504997504,
+      "energy_sum_error": 9.147955830346444e-20,
+      "gas_work": 8.250457233790973e-05,
+      "face_work": 5.899575229298916e-05,
+      "face_mismatch": 2.3508820044920565e-05,
+      "gas_force_start": 2.7504360010981177e-20,
+      "transported": 0.007540648070883197,
+      "amplitude": [
+        1.058347529015943,
+        1.136018543791447
+      ],
+      "final_cos": [
+        -1.058347529015943,
+        -1.136018543791447
+      ],
+      "sheet": {
+        "early_a": 0.3113721765031461,
+        "early_position_rms_cells": 0.006818506891572902,
+        "early_density_l1": 0.00709715304804108,
+        "initial_peak": 1.7843924183321596,
+        "final_peak": 2.6420292813651183,
+        "initial_gap": 0.10932557560045142,
+        "minimum_gap": -0.0231029977822102,
+        "first_reversal": 0.5252920398614773,
+        "early_entropy_ratio": 1.1740395512784498,
+        "final_entropy_ratio": 2.8647262689639246,
+        "initial_entropy_spread": 6.375803351752154e-16,
+        "gas_plane_mass_error": 1.3322676295501878e-15
+      },
+      "checks": {
+        "positive": true,
+        "cfl": true,
+        "mass": true,
+        "impulse": true,
+        "momentum": true,
+        "potential": true,
+        "face_mass": true,
+        "work": true,
+        "energy_accounting": true,
+        "planes": true,
+        "initial_entropy": true,
+        "early_dm": true,
+        "early_gas": true,
+        "reversal": true,
+        "compression": true,
+        "heating": true
+      }
+    },
+    "face-sheet-8-eps32": {
+      "workflow": "8341a7bb-2eba-4eb1-bc1d-4eb6c18279aa",
+      "config": [
+        "crossing",
+        "8",
+        "64",
+        "192",
+        "0",
+        "--softening",
+        "0.03125",
+        "--face-work"
+      ],
+      "status": "failed",
+      "error": "Error: \"primitive state requires finite values, positive density and pressure\"",
+      "trace_sha256": "c361a4ef0903f5bc1a0bcba314a9f5d1034b5c409d132bd4cf70094d7fca1374",
+      "steps_sha256": "4af1a6145830a0485c70905ab35914e00581cd94785510ce6ac8484cf2f9115a",
+      "last_step": 78,
+      "last_a": 0.36274642182328964,
+      "min_pressure": 1.9370696355755865e-09,
+      "min_entropy_column_left": 2,
+      "min_entropy_ratio": 0.0008314440678893361,
+      "thermal_over_bound": 0.45587882091825105,
+      "work_l1": 7.650057472466019e-18,
+      "normalized_end_defect": -0.0007074436617860965,
+      "checks": {
+        "complete": false
+      }
+    },
+    "old-sheet-8-eps32": {
+      "workflow": "34e2e7e0-99fd-4417-950e-8604378e0f5f",
+      "config": [
+        "crossing",
+        "8",
+        "64",
+        "192",
+        "0",
+        "--softening",
+        "0.03125"
+      ],
+      "seconds": 14.548284632968716,
+      "steps_sha256": "3068cde7582dbb9ee3f06034f44820df93fc19e65ee4220a231a5c0b41a50434",
+      "midpoint_sha256": "76771a4ab1e9d09ed52216d9ab5d8d650fccb98aa1048512ea0ee86b5e8f17cb",
+      "final_sha256": "c5b44ad30de3315f9727e5922d8dd9a67639f05c2359f510e6e3ae3e0fa2083d",
+      "restart": null,
+      "max_mass_error": 1.1324274851176597e-14,
+      "max_force": 4.709518158913128e-18,
+      "max_momentum": 1.94139957650273e-18,
+      "max_cfl": 0.11621055082859283,
+      "peak_groups": 0,
+      "peak_pairs": 18048,
+      "max_potential_identity_error": 4.0766001685454967e-17,
+      "face_error": 1.4525149943110297e-16,
+      "kick_error": 1.328758989208567e-17,
+      "raw_energy_fraction": 4.1229337052879735,
+      "raw_energy_end": 6.990893017653273e-05,
+      "expansion_work": -0.00040976385285274063,
+      "energy_sum_error": 2.574980159653073e-19,
+      "gas_work": 0.00014498219201117333,
+      "face_work": 7.508202866310359e-05,
+      "face_mismatch": 6.990016334806975e-05,
+      "gas_force_start": 6.076550228846689e-22,
+      "transported": 0.007648272813875262,
+      "amplitude": [
+        1.065373760868855,
+        1.1477933810667864
+      ],
+      "final_cos": [
+        -1.065373760868855,
+        -1.1477933810667864
+      ],
+      "sheet": {
+        "early_a": 0.3113721765031461,
+        "early_position_rms_cells": 0.0009821809260117194,
+        "early_density_l1": 0.005834118474595404,
+        "initial_peak": 1.7843924183321596,
+        "final_peak": 2.6841653686101523,
+        "initial_gap": 0.10932557560045142,
+        "minimum_gap": -0.0579130803556841,
+        "first_reversal": 0.4433378379011897,
+        "early_entropy_ratio": 1.2329545082151412,
+        "final_entropy_ratio": 7.306273728420341,
+        "initial_entropy_spread": 6.375803351752154e-16,
+        "gas_plane_mass_error": 1.3322676295501878e-15
+      },
+      "checks": {
+        "positive": true,
+        "cfl": true,
+        "mass": true,
+        "impulse": true,
+        "momentum": true,
+        "potential": true,
+        "face_mass": true,
+        "work": true,
+        "energy_accounting": true,
+        "planes": true,
+        "initial_entropy": true,
+        "early_dm": true,
+        "early_gas": true,
+        "reversal": true,
+        "compression": true,
+        "heating": true
+      }
+    },
+    "face-sheet-16-eps8": {
+      "workflow": "5c1ec915-d37c-4b76-9497-908f1b33c472",
+      "config": [
+        "crossing",
+        "16",
+        "64",
+        "192",
+        "0",
+        "--softening",
+        "0.125",
+        "--face-work"
+      ],
+      "status": "failed",
+      "error": "Error: \"primitive state requires finite values, positive density and pressure\"",
+      "trace_sha256": "c361a4ef0903f5bc1a0bcba314a9f5d1034b5c409d132bd4cf70094d7fca1374",
+      "steps_sha256": "70d14e82edec1f036cf393eaee40b91a64474395740987fe686ccee4705ee86b",
+      "last_step": 156,
+      "last_a": 0.5263398661823999,
+      "min_pressure": 1.3313229052492293e-08,
+      "min_entropy_column_left": 6,
+      "min_entropy_ratio": 0.004442431083049872,
+      "thermal_over_bound": 1.2482158989300842,
+      "work_l1": 1.1934122479573695e-16,
+      "normalized_end_defect": -0.0008668466192646814,
+      "checks": {
+        "complete": false
+      }
+    },
+    "old-sheet-16-eps8": {
+      "workflow": "ad9a87e3-ff30-4231-a55d-88c92947d2c4",
+      "config": [
+        "crossing",
+        "16",
+        "64",
+        "192",
+        "0",
+        "--softening",
+        "0.125"
+      ],
+      "seconds": 172.66090839001117,
+      "steps_sha256": "c868aed40859961abc64096f0dad96638a6699d18646dda83377b2d24f10100a",
+      "midpoint_sha256": "3cfb399585ae27749adb9b2f088af7cd3ab5dff9aa3ed16cc14ccfa85cc7e561",
+      "final_sha256": "422f04253e625c3a6251eaedcf08106a57efdb470f749c3aafbe783ff6073fba",
+      "restart": null,
+      "max_mass_error": 9.048317650695026e-14,
+      "max_force": 7.200905705675585e-18,
+      "max_momentum": 8.48890519125526e-19,
+      "max_cfl": 0.15122837612680556,
+      "peak_groups": 0,
+      "peak_pairs": 6533632,
+      "max_potential_identity_error": 3.748954272020377e-15,
+      "face_error": 1.4762293194870267e-16,
+      "kick_error": 8.492486340114507e-18,
+      "raw_energy_fraction": 0.32247039590729454,
+      "raw_energy_end": 5.73012079126115e-06,
+      "expansion_work": -0.00018826491673488516,
+      "energy_sum_error": 1.2451384324638215e-19,
+      "gas_work": 7.371271939115673e-05,
+      "face_work": 6.800792301237034e-05,
+      "face_mismatch": 5.704796378786387e-06,
+      "gas_force_start": 4.875648998333062e-19,
+      "transported": 0.018603965736833487,
+      "amplitude": [
+        1.1184772316304874,
+        1.1354827680977206
+      ],
+      "final_cos": [
+        -1.1184772316304874,
+        -1.1354827680977206
+      ],
+      "sheet": {
+        "early_a": 0.3113721765031461,
+        "early_position_rms_cells": 0.013456331829609805,
+        "early_density_l1": 0.010198405966086115,
+        "initial_peak": 2.217162479823808,
+        "final_peak": 4.562228581823824,
+        "initial_gap": 0.04886755012464816,
+        "minimum_gap": -0.018297543887058676,
+        "first_reversal": 0.4725920184973108,
+        "early_entropy_ratio": 1.121844181007445,
+        "final_entropy_ratio": 2.1574090917446633,
+        "initial_entropy_spread": 0.0,
+        "gas_plane_mass_error": 3.552713678800501e-15
+      },
+      "checks": {
+        "positive": true,
+        "cfl": true,
+        "mass": true,
+        "impulse": true,
+        "momentum": true,
+        "potential": true,
+        "face_mass": true,
+        "work": true,
+        "energy_accounting": true,
+        "planes": true,
+        "initial_entropy": true,
+        "early_dm": true,
+        "early_gas": true,
+        "reversal": true,
+        "compression": true,
+        "heating": true
+      }
+    },
+    "face-sheet-16-eps32": {
+      "workflow": "02bb5e12-3403-44a6-b895-f1f7416705a7",
+      "config": [
+        "crossing",
+        "16",
+        "64",
+        "192",
+        "0",
+        "--softening",
+        "0.03125",
+        "--face-work"
+      ],
+      "status": "failed",
+      "error": "Error: \"primitive state requires finite values, positive density and pressure\"",
+      "trace_sha256": "c361a4ef0903f5bc1a0bcba314a9f5d1034b5c409d132bd4cf70094d7fca1374",
+      "steps_sha256": "2c30f521838ba687837543b4707f8e91a9d59ac8eb31af6976766ccf4d831adc",
+      "last_step": 172,
+      "last_a": 0.5681041124546703,
+      "min_pressure": 2.797746695064055e-07,
+      "min_entropy_column_left": 7,
+      "min_entropy_ratio": 0.018103767608821774,
+      "thermal_over_bound": 0.2050445995239773,
+      "work_l1": 1.7794889025414009e-16,
+      "normalized_end_defect": 0.0013170497631703165,
+      "checks": {
+        "complete": false
+      }
+    },
+    "old-sheet-16-eps32": {
+      "workflow": "a1fdf9d5-9930-4c39-9307-8d09a8524345",
+      "config": [
+        "crossing",
+        "16",
+        "64",
+        "192",
+        "0",
+        "--softening",
+        "0.03125"
+      ],
+      "seconds": 84.75535340979695,
+      "steps_sha256": "6fbc2a338c250538542327046905f1d601bd494b443212ec53bd71ffbd303656",
+      "midpoint_sha256": "2a6a8d00c1d3bc9eeb6e114006b260e2a7e9c17c149f981d4ac725ad4a8d770b",
+      "final_sha256": "1c53c42705c27db7049a8de02d284c8587972803a14db4e5a23263d00a8fbccf",
+      "restart": null,
+      "max_mass_error": 9.048317650695026e-14,
+      "max_force": 4.3970217497481634e-18,
+      "max_momentum": 2.914431433153944e-18,
+      "max_cfl": 0.23019129309294303,
+      "peak_groups": 0,
+      "peak_pairs": 1083136,
+      "max_potential_identity_error": 1.452830911130576e-16,
+      "face_error": 1.4670792708897305e-16,
+      "kick_error": 1.1951367712645858e-17,
+      "raw_energy_fraction": 2.446952933664699,
+      "raw_energy_end": 4.348100184818355e-05,
+      "expansion_work": -0.00045722425926631306,
+      "energy_sum_error": 1.9651164376299768e-19,
+      "gas_work": 0.00014488446140146772,
+      "face_work": 0.00010143065609719103,
+      "face_mismatch": 4.345380530427669e-05,
+      "gas_force_start": 2.169758441132094e-19,
+      "transported": 0.01942403535560145,
+      "amplitude": [
+        1.137135385334891,
+        1.1511756772597879
+      ],
+      "final_cos": [
+        -1.137135385334891,
+        -1.1511756772597879
+      ],
+      "sheet": {
+        "early_a": 0.3113721765031461,
+        "early_position_rms_cells": 0.0020373922496605564,
+        "early_density_l1": 0.0018157596105680684,
+        "initial_peak": 2.217162479823808,
+        "final_peak": 4.7818024547570674,
+        "initial_gap": 0.04886755012464816,
+        "minimum_gap": -0.026651664460194735,
+        "first_reversal": 0.4298824900591202,
+        "early_entropy_ratio": 1.157663263354653,
+        "final_entropy_ratio": 4.876962936490879,
+        "initial_entropy_spread": 0.0,
+        "gas_plane_mass_error": 3.3306690738754696e-15
+      },
+      "checks": {
+        "positive": true,
+        "cfl": true,
+        "mass": true,
+        "impulse": true,
+        "momentum": true,
+        "potential": true,
+        "face_mass": true,
+        "work": true,
+        "energy_accounting": true,
+        "planes": true,
+        "initial_entropy": true,
+        "early_dm": true,
+        "early_gas": true,
+        "reversal": true,
+        "compression": true,
+        "heating": true
+      }
+    }
+  },
+  "samples": {
+    "old-sheet-8-eps8": {
+      "early": {
+        "a": 0.3113721765031461,
+        "step": 46,
+        "entropy_min": 0.9762612203789757,
+        "thermal_over_bound": 1.1143137529135385,
+        "pressure_min": 1.4342428996246995e-06,
+        "density_peak": 1.9771129736910762,
+        "peak_defect": 0.05392474040090217,
+        "work_difference": 9.17125463513521e-07
+      },
+      "common": {
+        "a": 0.36797723335487104,
+        "step": 81,
+        "entropy_min": 0.9403305974268442,
+        "thermal_over_bound": 1.2544110712583543,
+        "pressure_min": 1.2326727879383612e-06,
+        "density_peak": 2.1318182160264056,
+        "peak_defect": 0.14876053448479537,
+        "work_difference": 2.4981238436451274e-06
+      },
+      "last": {
+        "a": 0.625,
+        "step": 192,
+        "entropy_min": 0.5678716951618894,
+        "thermal_over_bound": 2.588251203337885,
+        "pressure_min": 4.832578672666933e-07,
+        "density_peak": 2.6420292813651183,
+        "peak_defect": 1.3884763837114968,
+        "work_difference": 2.350882004492057e-05
+      }
+    },
+    "face-sheet-8-eps8": {
+      "early": {
+        "a": 0.3113721765031461,
+        "step": 46,
+        "entropy_min": 0.5728723972598108,
+        "thermal_over_bound": 0.9628844381652776,
+        "pressure_min": 1.5371856167333916e-06,
+        "density_peak": 1.9773566745000157,
+        "peak_defect": 0.0005856848628162942,
+        "work_difference": -4.155755397466411e-20
+      },
+      "common": {
+        "a": 0.36797723335487104,
+        "step": 81,
+        "entropy_min": 0.007627543724068993,
+        "thermal_over_bound": 0.8478285405826886,
+        "pressure_min": 1.787586287010659e-08,
+        "density_peak": 2.1328833322220375,
+        "peak_defect": 0.0014552799886691488,
+        "work_difference": -1.8171503696564912e-19
+      },
+      "last": {
+        "a": 0.36797723335487104,
+        "step": 81,
+        "entropy_min": 0.007627543724068993,
+        "thermal_over_bound": 0.8478285405826886,
+        "pressure_min": 1.787586287010659e-08,
+        "density_peak": 2.1328833322220375,
+        "peak_defect": 0.0014552799886691488,
+        "work_difference": -1.8171503696564912e-19
+      }
+    },
+    "old-sheet-16-eps8": {
+      "early": {
+        "a": 0.3113721765031461,
+        "step": 46,
+        "entropy_min": 0.9713753798795861,
+        "thermal_over_bound": 1.0598041710100026,
+        "pressure_min": 1.425330767848898e-06,
+        "density_peak": 2.7063525151570733,
+        "peak_defect": 0.0031928384353377007,
+        "work_difference": 5.573763494144765e-08
+      },
+      "common": {
+        "a": 0.5263398661823999,
+        "step": 156,
+        "entropy_min": 0.9612461322303376,
+        "thermal_over_bound": 1.5641604640492572,
+        "pressure_min": 8.915089827373719e-07,
+        "density_peak": 4.101918911946795,
+        "peak_defect": 0.13723517701708035,
+        "work_difference": 2.4539995886649568e-06
+      },
+      "last": {
+        "a": 0.625,
+        "step": 192,
+        "entropy_min": 0.9343345425013668,
+        "thermal_over_bound": 1.984048122990825,
+        "pressure_min": 7.337531277063811e-07,
+        "density_peak": 4.562228581823824,
+        "peak_defect": 0.32247039590729454,
+        "work_difference": 5.704796378786386e-06
+      }
+    },
+    "face-sheet-16-eps8": {
+      "early": {
+        "a": 0.3113721765031461,
+        "step": 46,
+        "entropy_min": 0.856488469287309,
+        "thermal_over_bound": 1.0511293009078624,
+        "pressure_min": 1.5266935449622582e-06,
+        "density_peak": 2.710567760479848,
+        "peak_defect": 0.00015317009711951276,
+        "work_difference": -8.147662859198318e-19
+      },
+      "common": {
+        "a": 0.5263398661823999,
+        "step": 156,
+        "entropy_min": 0.004442431083049872,
+        "thermal_over_bound": 1.2482158989300842,
+        "pressure_min": 1.3313229052492293e-08,
+        "density_peak": 4.106866925316637,
+        "peak_defect": 0.0012172448728199128,
+        "work_difference": -1.5372589201481483e-18
+      },
+      "last": {
+        "a": 0.5263398661823999,
+        "step": 156,
+        "entropy_min": 0.004442431083049872,
+        "thermal_over_bound": 1.2482158989300842,
+        "pressure_min": 1.3313229052492293e-08,
+        "density_peak": 4.106866925316637,
+        "peak_defect": 0.0012172448728199128,
+        "work_difference": -1.5372589201481483e-18
+      }
+    },
+    "old-sheet-8-192": {
+      "early": {
+        "a": 0.3113721765031461,
+        "step": 46,
+        "entropy_min": 0.9729852604385373,
+        "thermal_over_bound": 1.1448241077130816,
+        "pressure_min": 1.4226810681393972e-06,
+        "density_peak": 1.9815941772718704,
+        "peak_defect": 0.10296094458871383,
+        "work_difference": 1.7517729453171729e-06
+      },
+      "common": {
+        "a": 0.39528470752104744,
+        "step": 96,
+        "entropy_min": 0.8675818507986897,
+        "thermal_over_bound": 1.5706399492979561,
+        "pressure_min": 1.0691558944237839e-06,
+        "density_peak": 2.2159735105269887,
+        "peak_defect": 0.4422022439995064,
+        "work_difference": 7.515448795471549e-06
+      },
+      "last": {
+        "a": 0.625,
+        "step": 192,
+        "entropy_min": 0.149644244469934,
+        "thermal_over_bound": 5.462071595769189,
+        "pressure_min": 1.3042456739877585e-07,
+        "density_peak": 2.6764758028752755,
+        "peak_defect": 3.509605942616306,
+        "work_difference": 5.9535180534409896e-05
+      }
+    },
+    "face-sheet-8-192": {
+      "early": {
+        "a": 0.3113721765031461,
+        "step": 46,
+        "entropy_min": 0.5433297239034933,
+        "thermal_over_bound": 0.8591863720406638,
+        "pressure_min": 1.4510878279221192e-06,
+        "density_peak": 1.9818297990043485,
+        "peak_defect": 0.0005876417926595137,
+        "work_difference": -6.54862347345981e-20
+      },
+      "common": {
+        "a": 0.39528470752104744,
+        "step": 96,
+        "entropy_min": 0.002781293885143141,
+        "thermal_over_bound": 0.3584114931203463,
+        "pressure_min": 5.97698093714295e-09,
+        "density_peak": 2.217398279966142,
+        "peak_defect": 0.0016161602960275097,
+        "work_difference": -8.562973701148942e-20
+      },
+      "last": {
+        "a": 0.39528470752104744,
+        "step": 96,
+        "entropy_min": 0.002781293885143141,
+        "thermal_over_bound": 0.3584114931203463,
+        "pressure_min": 5.97698093714295e-09,
+        "density_peak": 2.217398279966142,
+        "peak_defect": 0.0016161602960275097,
+        "work_difference": -8.562973701148942e-20
+      }
+    },
+    "old-sheet-16-192": {
+      "early": {
+        "a": 0.3113721765031461,
+        "step": 46,
+        "entropy_min": 0.9727683844983385,
+        "thermal_over_bound": 1.0735526212251483,
+        "pressure_min": 1.424099121897798e-06,
+        "density_peak": 2.7340493771507646,
+        "peak_defect": 0.00714416457340548,
+        "work_difference": 1.2684041326745503e-07
+      },
+      "common": {
+        "a": 0.4496455779876521,
+        "step": 123,
+        "entropy_min": 0.9743693820852948,
+        "thermal_over_bound": 1.5652716835357479,
+        "pressure_min": 1.038241495260086e-06,
+        "density_peak": 3.803936037306514,
+        "peak_defect": 0.1854117627347575,
+        "work_difference": 3.278175904015022e-06
+      },
+      "last": {
+        "a": 0.625,
+        "step": 192,
+        "entropy_min": 0.8480691924108492,
+        "thermal_over_bound": 3.0931344660734,
+        "pressure_min": 7.182868745730484e-07,
+        "density_peak": 4.747784076684848,
+        "peak_defect": 1.1327646342021347,
+        "work_difference": 2.0155923885528038e-05
+      }
+    },
+    "face-sheet-16-192": {
+      "early": {
+        "a": 0.3113721765031461,
+        "step": 46,
+        "entropy_min": 0.7771964969442621,
+        "thermal_over_bound": 1.054082841663043,
+        "pressure_min": 1.5304161200505162e-06,
+        "density_peak": 2.7395301160604086,
+        "peak_defect": 0.00014695330361064386,
+        "work_difference": -8.70035185728175e-19
+      },
+      "common": {
+        "a": 0.4496455779876521,
+        "step": 123,
+        "entropy_min": 0.0029961367097349123,
+        "thermal_over_bound": 1.1196099367913233,
+        "pressure_min": 9.549587413336334e-09,
+        "density_peak": 3.8094490038454207,
+        "peak_defect": 0.0010920290531952427,
+        "work_difference": 1.7292707013788575e-19
+      },
+      "last": {
+        "a": 0.4496455779876521,
+        "step": 123,
+        "entropy_min": 0.0029961367097349123,
+        "thermal_over_bound": 1.1196099367913233,
+        "pressure_min": 9.549587413336334e-09,
+        "density_peak": 3.8094490038454207,
+        "peak_defect": 0.0010920290531952427,
+        "work_difference": 1.7292707013788575e-19
+      }
+    },
+    "old-sheet-8-eps32": {
+      "early": {
+        "a": 0.3113721765031461,
+        "step": 46,
+        "entropy_min": 0.9677702807272404,
+        "thermal_over_bound": 1.1535473980396835,
+        "pressure_min": 1.417730165236807e-06,
+        "density_peak": 1.9832265588304159,
+        "peak_defect": 0.13459489455500492,
+        "work_difference": 2.291159524242045e-06
+      },
+      "common": {
+        "a": 0.36274642182328964,
+        "step": 78,
+        "entropy_min": 0.9028636742223768,
+        "thermal_over_bound": 1.4020950960422494,
+        "pressure_min": 1.1908718487947978e-06,
+        "density_peak": 2.1337359705362062,
+        "peak_defect": 0.3441482422763232,
+        "work_difference": 5.847413401317882e-06
+      },
+      "last": {
+        "a": 0.625,
+        "step": 192,
+        "entropy_min": 0.08494212309815106,
+        "thermal_over_bound": 6.45932419679132,
+        "pressure_min": 7.634212885469233e-08,
+        "density_peak": 2.6841653686101523,
+        "peak_defect": 4.122933705287984,
+        "work_difference": 6.990016334806974e-05
+      }
+    },
+    "face-sheet-8-eps32": {
+      "early": {
+        "a": 0.3113721765031461,
+        "step": 46,
+        "entropy_min": 0.38945103777446244,
+        "thermal_over_bound": 0.7812136480838124,
+        "pressure_min": 1.0384643850946726e-06,
+        "density_peak": 1.9835092092469675,
+        "peak_defect": 0.0005925402651278816,
+        "work_difference": 1.0492620634112645e-19
+      },
+      "common": {
+        "a": 0.36274642182328964,
+        "step": 78,
+        "entropy_min": 0.0008314440678893361,
+        "thermal_over_bound": 0.45587882091825105,
+        "pressure_min": 1.9370696355755865e-09,
+        "density_peak": 2.134752570652347,
+        "peak_defect": 0.001238651968503806,
+        "work_difference": -4.640152364177464e-20
+      },
+      "last": {
+        "a": 0.36274642182328964,
+        "step": 78,
+        "entropy_min": 0.0008314440678893361,
+        "thermal_over_bound": 0.45587882091825105,
+        "pressure_min": 1.9370696355755865e-09,
+        "density_peak": 2.134752570652347,
+        "peak_defect": 0.001238651968503806,
+        "work_difference": -4.640152364177464e-20
+      }
+    },
+    "old-sheet-16-eps32": {
+      "early": {
+        "a": 0.3113721765031461,
+        "step": 46,
+        "entropy_min": 0.9736923492314496,
+        "thermal_over_bound": 1.0809216015904393,
+        "pressure_min": 1.4253529624859851e-06,
+        "density_peak": 2.7441022568933775,
+        "peak_defect": 0.014757210634308404,
+        "work_difference": 2.625902993554216e-07
+      },
+      "common": {
+        "a": 0.5681041124546703,
+        "step": 172,
+        "entropy_min": 0.6500596540743798,
+        "thermal_over_bound": 3.28186659973862,
+        "pressure_min": 6.328890590508339e-07,
+        "density_peak": 4.521469856729099,
+        "peak_defect": 1.5925877232465429,
+        "work_difference": 2.8275899692147872e-05
+      },
+      "last": {
+        "a": 0.625,
+        "step": 192,
+        "entropy_min": 0.5764025247408254,
+        "thermal_over_bound": 4.385613330158545,
+        "pressure_min": 5.05720293026647e-07,
+        "density_peak": 4.7818024547570674,
+        "peak_defect": 2.4469529336647047,
+        "work_difference": 4.3453805304276685e-05
+      }
+    },
+    "face-sheet-16-eps32": {
+      "early": {
+        "a": 0.3113721765031461,
+        "step": 46,
+        "entropy_min": 0.7780723423936483,
+        "thermal_over_bound": 1.0408759379852854,
+        "pressure_min": 1.4619883287782885e-06,
+        "density_peak": 2.7494444583707964,
+        "peak_defect": 0.0001418454156254423,
+        "work_difference": -9.435152939024855e-19
+      },
+      "common": {
+        "a": 0.5681041124546703,
+        "step": 172,
+        "entropy_min": 0.018103767608821774,
+        "thermal_over_bound": 0.2050445995239773,
+        "pressure_min": 2.797746695064055e-07,
+        "density_peak": 4.528583539782295,
+        "peak_defect": 0.002227851079762907,
+        "work_difference": -2.6546806660337824e-18
+      },
+      "last": {
+        "a": 0.5681041124546703,
+        "step": 172,
+        "entropy_min": 0.018103767608821774,
+        "thermal_over_bound": 0.2050445995239773,
+        "pressure_min": 2.797746695064055e-07,
+        "density_peak": 4.528583539782295,
+        "peak_defect": 0.002227851079762907,
+        "work_difference": -2.6546806660337824e-18
+      }
+    }
+  },
+  "completed_both_sizes_and_sources": {
+    "8": false,
+    "16": false,
+    "32": false
+  }
+}

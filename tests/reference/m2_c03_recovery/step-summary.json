@@ -1,0 +1,214 @@
+{
+  "schema": "openmhd-c03-step-time-v1",
+  "build": {
+    "parent": "cdcf1ab1-22aa-45db-a204-ac5774df2c4d",
+    "source": "444130898a5a3610c8d478950597a8ec2cb5ec76",
+    "binary_sha256": "1fd18f219f1544e81bdc11152aeabd93a853a0e629f432fe5f8a2e2be254fee3"
+  },
+  "reports": [
+    {
+      "workflow": "f4c3a00b-3456-4cda-aa93-dda76bfa56fe",
+      "receipt": {
+        "case": {
+          "binary_sha256": "1fd18f219f1544e81bdc11152aeabd93a853a0e629f432fe5f8a2e2be254fee3",
+          "flag": "--cartesian-centered-hlld-v1",
+          "libm": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "parent": "cdcf1ab1-22aa-45db-a204-ac5774df2c4d",
+          "reference": "cb0f4e90f5dbb4f7d24cfdff833d3bb5a6e26127",
+          "source": "444130898a5a3610c8d478950597a8ec2cb5ec76",
+          "threads": 16
+        },
+        "reference_trace": "2e57bbaac76dcd08f0587bc774866b237be41d414132d24719f8bed638531158",
+        "records": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-centered-hlld-v1",
+              "segment",
+              "periodic-orszag-tang-v1",
+              "64",
+              "16",
+              "rigid-rest",
+              "1.0",
+              "6144",
+              "32",
+              "plain.bin"
+            ],
+            "seconds": 423.6815214729868,
+            "stdout": "93c6ac41177066768be3106ffb50468fa36e3e7890913dbc791bb34f70a68ec6",
+            "receipt": "C03_CHECKPOINT 0 32 0 3f75555555555556 41943624 7b4c506fe8d31df0d7f8db4dcdb2f2bd4c7a89a40c0d05dc2521f8e7d54175a7 -\n",
+            "checkpoint": "7b4c506fe8d31df0d7f8db4dcdb2f2bd4c7a89a40c0d05dc2521f8e7d54175a7"
+          },
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-centered-hlld-v1",
+              "segment",
+              "periodic-orszag-tang-v1",
+              "64",
+              "16",
+              "rigid-rest",
+              "1.0",
+              "6144",
+              "32",
+              "timed.bin"
+            ],
+            "seconds": 399.3744359356351,
+            "stdout": "93c6ac41177066768be3106ffb50468fa36e3e7890913dbc791bb34f70a68ec6",
+            "receipt": "C03_CHECKPOINT 0 32 0 3f75555555555556 41943624 7b4c506fe8d31df0d7f8db4dcdb2f2bd4c7a89a40c0d05dc2521f8e7d54175a7 -\n",
+            "checkpoint": "7b4c506fe8d31df0d7f8db4dcdb2f2bd4c7a89a40c0d05dc2521f8e7d54175a7"
+          }
+        ],
+        "timings_sha256": "f4a172265a5ffa7f99a0590071074e161c246c3d0f2132ffc42120a09744e00d",
+        "reference_match_except_team_size": true,
+        "checkpoint_match_within_build": true
+      },
+      "first_seconds": 19.960135223,
+      "mean_seconds": 9.579852958096774,
+      "median_seconds": 9.689967584,
+      "percent": {
+        "rates": 62.24726665550996,
+        "screening": 17.024520098164654,
+        "geometry": 0.697577240102485,
+        "other_heun": 19.28073035165291,
+        "driver_and_cleanup": 0.7499056545699889
+      }
+    },
+    {
+      "workflow": "f041cab5-e517-4ab3-a09a-9cb0ff57f794",
+      "receipt": {
+        "case": {
+          "binary_sha256": "1fd18f219f1544e81bdc11152aeabd93a853a0e629f432fe5f8a2e2be254fee3",
+          "flag": "--cartesian-centered-hlld-v1",
+          "libm": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "parent": "cdcf1ab1-22aa-45db-a204-ac5774df2c4d",
+          "reference": "cb0f4e90f5dbb4f7d24cfdff833d3bb5a6e26127",
+          "source": "444130898a5a3610c8d478950597a8ec2cb5ec76",
+          "threads": 4
+        },
+        "reference_trace": "2e57bbaac76dcd08f0587bc774866b237be41d414132d24719f8bed638531158",
+        "records": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-centered-hlld-v1",
+              "segment",
+              "periodic-orszag-tang-v1",
+              "64",
+              "4",
+              "rigid-rest",
+              "1.0",
+              "6144",
+              "32",
+              "plain.bin"
+            ],
+            "seconds": 503.0696939959889,
+            "stdout": "c919d25d0a2963e9a1b4a87e1615f81884647c5baf78e0dad7bffaa8b93a7141",
+            "receipt": "C03_CHECKPOINT 0 32 0 3f75555555555556 41943624 7b4c506fe8d31df0d7f8db4dcdb2f2bd4c7a89a40c0d05dc2521f8e7d54175a7 -\n",
+            "checkpoint": "7b4c506fe8d31df0d7f8db4dcdb2f2bd4c7a89a40c0d05dc2521f8e7d54175a7"
+          },
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-centered-hlld-v1",
+              "segment",
+              "periodic-orszag-tang-v1",
+              "64",
+              "4",
+              "rigid-rest",
+              "1.0",
+              "6144",
+              "32",
+              "timed.bin"
+            ],
+            "seconds": 499.98492037301185,
+            "stdout": "c919d25d0a2963e9a1b4a87e1615f81884647c5baf78e0dad7bffaa8b93a7141",
+            "receipt": "C03_CHECKPOINT 0 32 0 3f75555555555556 41943624 7b4c506fe8d31df0d7f8db4dcdb2f2bd4c7a89a40c0d05dc2521f8e7d54175a7 -\n",
+            "checkpoint": "7b4c506fe8d31df0d7f8db4dcdb2f2bd4c7a89a40c0d05dc2521f8e7d54175a7"
+          }
+        ],
+        "timings_sha256": "0b6fda97e1d69a1228b691df911bb7e5ef19ffa4aa217a0fdcad84578874c9ae",
+        "reference_match_except_team_size": true,
+        "checkpoint_match_within_build": true
+      },
+      "first_seconds": 33.705271247,
+      "mean_seconds": 11.472996737225808,
+      "median_seconds": 12.005079511,
+      "percent": {
+        "rates": 69.11987338772578,
+        "screening": 7.553430927027339,
+        "geometry": 0.3997834729406746,
+        "other_heun": 22.513188373879068,
+        "driver_and_cleanup": 0.4137238384271385
+      }
+    },
+    {
+      "workflow": "245228fe-61d2-48ed-8cbe-da5566a2d1dd",
+      "receipt": {
+        "case": {
+          "binary_sha256": "1fd18f219f1544e81bdc11152aeabd93a853a0e629f432fe5f8a2e2be254fee3",
+          "flag": "--cartesian-centered-hlld-v1",
+          "libm": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "parent": "cdcf1ab1-22aa-45db-a204-ac5774df2c4d",
+          "reference": "cb0f4e90f5dbb4f7d24cfdff833d3bb5a6e26127",
+          "source": "444130898a5a3610c8d478950597a8ec2cb5ec76",
+          "threads": 8
+        },
+        "reference_trace": "2e57bbaac76dcd08f0587bc774866b237be41d414132d24719f8bed638531158",
+        "records": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-centered-hlld-v1",
+              "segment",
+              "periodic-orszag-tang-v1",
+              "64",
+              "8",
+              "rigid-rest",
+              "1.0",
+              "6144",
+              "32",
+              "plain.bin"
+            ],
+            "seconds": 399.86129246884957,
+            "stdout": "2e57bbaac76dcd08f0587bc774866b237be41d414132d24719f8bed638531158",
+            "receipt": "C03_CHECKPOINT 0 32 0 3f75555555555556 41943624 7b4c506fe8d31df0d7f8db4dcdb2f2bd4c7a89a40c0d05dc2521f8e7d54175a7 -\n",
+            "checkpoint": "7b4c506fe8d31df0d7f8db4dcdb2f2bd4c7a89a40c0d05dc2521f8e7d54175a7"
+          },
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-centered-hlld-v1",
+              "segment",
+              "periodic-orszag-tang-v1",
+              "64",
+              "8",
+              "rigid-rest",
+              "1.0",
+              "6144",
+              "32",
+              "timed.bin"
+            ],
+            "seconds": 384.3156937691383,
+            "stdout": "2e57bbaac76dcd08f0587bc774866b237be41d414132d24719f8bed638531158",
+            "receipt": "C03_CHECKPOINT 0 32 0 3f75555555555556 41943624 7b4c506fe8d31df0d7f8db4dcdb2f2bd4c7a89a40c0d05dc2521f8e7d54175a7 -\n",
+            "checkpoint": "7b4c506fe8d31df0d7f8db4dcdb2f2bd4c7a89a40c0d05dc2521f8e7d54175a7"
+          }
+        ],
+        "timings_sha256": "f1e30ec7009908173837102a63ad69cc9e524bab295e78ff99ee4c913a5f0297",
+        "reference_match_except_team_size": true,
+        "checkpoint_match_within_build": true
+      },
+      "first_seconds": 16.467447217,
+      "mean_seconds": 9.22843794303226,
+      "median_seconds": 9.149667843,
+      "percent": {
+        "rates": 65.21109423502548,
+        "screening": 13.104961003617511,
+        "geometry": 0.6689867160248625,
+        "other_heun": 20.243001866233907,
+        "driver_and_cleanup": 0.7719561790982382
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+pub(crate) mod tree;
 use crate::{ComovingParticle, Error, Vec3, positive, wrap};
 use std::f64::consts::FRAC_2_SQRT_PI;
 

@@ -1,0 +1,1614 @@
+{
+  "job": "1685",
+  "hosts": "nnew[001-002]",
+  "side": 64,
+  "binary": "70dcd2a08037b2e3220527d84797a6e1d4b37e0335233237a9bfd1b7a3661525",
+  "revision": "65e260a4fecf7e695981ee702c53ebac73182c6f",
+  "curve": "peano-hilbert",
+  "theta": 0.3,
+  "epsilon": 0.02,
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-4.el9_9)",
+  "mpi": "mpicc: Open MPI 5.0.10 (Language: C)",
+  "runner": "409ca78f9148fde0afb7ed2b4b3b82b5bf5fc53686e24a1fb5cc13993ce757c6",
+  "one": {
+    "ranks": 1,
+    "wall": 51.0985788719845,
+    "diag": {
+      "side": "64",
+      "mesh": "128",
+      "particles": "262144",
+      "ranks": "1",
+      "input": "d1aec52fdf2d3acc336873d14f5876a5fdb240a3cf18dd3df397548c98acb511",
+      "exact": "268225932",
+      "pairs": "297015468",
+      "groups": "253352",
+      "energy": "-987.9001735131113",
+      "momentum": "0.00000000000000029681970884567326",
+      "closure": "0.000000000004447775481253302",
+      "fft": "0.548582384"
+    },
+    "stats": [
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            0
+          ]
+        },
+        "tree": {
+          "rank": "0",
+          "exact": "268225932",
+          "pairs": "297015468",
+          "groups": "253352",
+          "short": "48.355098283",
+          "exchange": "0.000826782"
+        }
+      }
+    ],
+    "sha256": "0e8f76c59319418ed3d41d11bbbb3de6cec2d5260ae54fcc7b94d54d33d80ba6"
+  },
+  "multi": {
+    "ranks": 96,
+    "wall": 41.21294935501646,
+    "diag": {
+      "side": "64",
+      "mesh": "128",
+      "particles": "262144",
+      "ranks": "96",
+      "input": "d1aec52fdf2d3acc336873d14f5876a5fdb240a3cf18dd3df397548c98acb511",
+      "exact": "268225932",
+      "pairs": "297015468",
+      "groups": "253352",
+      "energy": "-987.9001735086601",
+      "momentum": "0.00000000000000029168295121303284",
+      "closure": "0.0000000000000581756864903582",
+      "fft": "0.565869361"
+    },
+    "stats": [
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            0
+          ]
+        },
+        "tree": {
+          "rank": "0",
+          "exact": "3071043",
+          "pairs": "6733413",
+          "groups": "33982",
+          "short": "0.763570448",
+          "exchange": "0.681360843"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            24
+          ]
+        },
+        "tree": {
+          "rank": "1",
+          "exact": "5076312",
+          "pairs": "6090416",
+          "groups": "9314",
+          "short": "1.127421773",
+          "exchange": "0.31767008"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            1
+          ]
+        },
+        "tree": {
+          "rank": "2",
+          "exact": "4589319",
+          "pairs": "5041187",
+          "groups": "4287",
+          "short": "1.026245172",
+          "exchange": "0.418762997"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            25
+          ]
+        },
+        "tree": {
+          "rank": "3",
+          "exact": "5834713",
+          "pairs": "6281625",
+          "groups": "4169",
+          "short": "1.250647397",
+          "exchange": "0.194491194"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            2
+          ]
+        },
+        "tree": {
+          "rank": "4",
+          "exact": "3204766",
+          "pairs": "3210094",
+          "groups": "115",
+          "short": "0.799245422",
+          "exchange": "0.645551659"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            26
+          ]
+        },
+        "tree": {
+          "rank": "5",
+          "exact": "3469862",
+          "pairs": "3471434",
+          "groups": "33",
+          "short": "0.843566021",
+          "exchange": "0.601669587"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            3
+          ]
+        },
+        "tree": {
+          "rank": "6",
+          "exact": "4388624",
+          "pairs": "4392218",
+          "groups": "77",
+          "short": "0.993239183",
+          "exchange": "0.451814086"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            27
+          ]
+        },
+        "tree": {
+          "rank": "7",
+          "exact": "3127724",
+          "pairs": "3129968",
+          "groups": "54",
+          "short": "0.786375796",
+          "exchange": "0.658637939"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            4
+          ]
+        },
+        "tree": {
+          "rank": "8",
+          "exact": "1892277",
+          "pairs": "1892565",
+          "groups": "6",
+          "short": "0.576419855",
+          "exchange": "0.868373434"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            28
+          ]
+        },
+        "tree": {
+          "rank": "9",
+          "exact": "1729254",
+          "pairs": "1729416",
+          "groups": "3",
+          "short": "0.560278748",
+          "exchange": "0.884364293"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            5
+          ]
+        },
+        "tree": {
+          "rank": "10",
+          "exact": "3211239",
+          "pairs": "3213507",
+          "groups": "54",
+          "short": "0.788355906",
+          "exchange": "0.656759865"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            29
+          ]
+        },
+        "tree": {
+          "rank": "11",
+          "exact": "1629605",
+          "pairs": "1629803",
+          "groups": "5",
+          "short": "0.542834906",
+          "exchange": "0.901660126"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            6
+          ]
+        },
+        "tree": {
+          "rank": "12",
+          "exact": "2009628",
+          "pairs": "2010174",
+          "groups": "13",
+          "short": "0.594827716",
+          "exchange": "0.850457243"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            30
+          ]
+        },
+        "tree": {
+          "rank": "13",
+          "exact": "2313110",
+          "pairs": "2314376",
+          "groups": "31",
+          "short": "0.648762672",
+          "exchange": "0.796003195"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            7
+          ]
+        },
+        "tree": {
+          "rank": "14",
+          "exact": "3309154",
+          "pairs": "3310930",
+          "groups": "40",
+          "short": "0.80512341",
+          "exchange": "0.639776232"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            31
+          ]
+        },
+        "tree": {
+          "rank": "15",
+          "exact": "1817946",
+          "pairs": "1818306",
+          "groups": "8",
+          "short": "0.574361447",
+          "exchange": "0.870301532"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            8
+          ]
+        },
+        "tree": {
+          "rank": "16",
+          "exact": "3683597",
+          "pairs": "3686429",
+          "groups": "64",
+          "short": "0.869073865",
+          "exchange": "0.576260869"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            32
+          ]
+        },
+        "tree": {
+          "rank": "17",
+          "exact": "5588690",
+          "pairs": "6060037",
+          "groups": "4372",
+          "short": "1.21077097",
+          "exchange": "0.234640406"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            9
+          ]
+        },
+        "tree": {
+          "rank": "18",
+          "exact": "3816370",
+          "pairs": "6704155",
+          "groups": "24950",
+          "short": "0.902463285",
+          "exchange": "0.54252544"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            33
+          ]
+        },
+        "tree": {
+          "rank": "19",
+          "exact": "4392359",
+          "pairs": "4977009",
+          "groups": "5574",
+          "short": "0.999484874",
+          "exchange": "0.445937004"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            10
+          ]
+        },
+        "tree": {
+          "rank": "20",
+          "exact": "3817826",
+          "pairs": "3846938",
+          "groups": "307",
+          "short": "0.897276827",
+          "exchange": "0.547762256"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            34
+          ]
+        },
+        "tree": {
+          "rank": "21",
+          "exact": "2894714",
+          "pairs": "2897024",
+          "groups": "51",
+          "short": "0.751710986",
+          "exchange": "0.693250915"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            11
+          ]
+        },
+        "tree": {
+          "rank": "22",
+          "exact": "1972016",
+          "pairs": "1972898",
+          "groups": "21",
+          "short": "0.576490064",
+          "exchange": "0.868512279"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            35
+          ]
+        },
+        "tree": {
+          "rank": "23",
+          "exact": "1995487",
+          "pairs": "1996273",
+          "groups": "17",
+          "short": "0.596067867",
+          "exchange": "0.848785921"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            12
+          ]
+        },
+        "tree": {
+          "rank": "24",
+          "exact": "1380861",
+          "pairs": "1380915",
+          "groups": "1",
+          "short": "0.485275474",
+          "exchange": "0.959498169"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            36
+          ]
+        },
+        "tree": {
+          "rank": "25",
+          "exact": "2323458",
+          "pairs": "2324658",
+          "groups": "28",
+          "short": "0.651978318",
+          "exchange": "0.792676956"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            13
+          ]
+        },
+        "tree": {
+          "rank": "26",
+          "exact": "1523930",
+          "pairs": "1524344",
+          "groups": "9",
+          "short": "0.501718723",
+          "exchange": "0.943168148"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            37
+          ]
+        },
+        "tree": {
+          "rank": "27",
+          "exact": "1604527",
+          "pairs": "1604653",
+          "groups": "3",
+          "short": "0.531843304",
+          "exchange": "0.912951878"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            14
+          ]
+        },
+        "tree": {
+          "rank": "28",
+          "exact": "1489888",
+          "pairs": "1490602",
+          "groups": "15",
+          "short": "0.491018661",
+          "exchange": "0.953870092"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            38
+          ]
+        },
+        "tree": {
+          "rank": "29",
+          "exact": "2771771",
+          "pairs": "2772851",
+          "groups": "26",
+          "short": "0.729653983",
+          "exchange": "0.715059589"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            15
+          ]
+        },
+        "tree": {
+          "rank": "30",
+          "exact": "4479387",
+          "pairs": "4873817",
+          "groups": "3589",
+          "short": "1.008237054",
+          "exchange": "0.436567558"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            39
+          ]
+        },
+        "tree": {
+          "rank": "31",
+          "exact": "4060238",
+          "pairs": "6334888",
+          "groups": "18742",
+          "short": "0.945145734",
+          "exchange": "0.499666033"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            16
+          ]
+        },
+        "tree": {
+          "rank": "32",
+          "exact": "4254281",
+          "pairs": "4544767",
+          "groups": "2738",
+          "short": "0.971176164",
+          "exchange": "0.473757536"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            40
+          ]
+        },
+        "tree": {
+          "rank": "33",
+          "exact": "2883618",
+          "pairs": "2885436",
+          "groups": "43",
+          "short": "0.744789517",
+          "exchange": "0.700125857"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            17
+          ]
+        },
+        "tree": {
+          "rank": "34",
+          "exact": "1941307",
+          "pairs": "1942189",
+          "groups": "21",
+          "short": "0.576815471",
+          "exchange": "0.868008152"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            41
+          ]
+        },
+        "tree": {
+          "rank": "35",
+          "exact": "2102729",
+          "pairs": "2103515",
+          "groups": "17",
+          "short": "0.614424501",
+          "exchange": "0.830375453"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            18
+          ]
+        },
+        "tree": {
+          "rank": "36",
+          "exact": "1587884",
+          "pairs": "1588142",
+          "groups": "5",
+          "short": "0.514974066",
+          "exchange": "0.929741833"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            42
+          ]
+        },
+        "tree": {
+          "rank": "37",
+          "exact": "1566111",
+          "pairs": "1566561",
+          "groups": "9",
+          "short": "0.519061387",
+          "exchange": "0.926024264"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            19
+          ]
+        },
+        "tree": {
+          "rank": "38",
+          "exact": "1450073",
+          "pairs": "1450127",
+          "groups": "1",
+          "short": "0.5012817",
+          "exchange": "0.943615698"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            43
+          ]
+        },
+        "tree": {
+          "rank": "39",
+          "exact": "2232090",
+          "pairs": "2233410",
+          "groups": "30",
+          "short": "0.633302687",
+          "exchange": "0.811337629"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            20
+          ]
+        },
+        "tree": {
+          "rank": "40",
+          "exact": "1690820",
+          "pairs": "1691168",
+          "groups": "8",
+          "short": "0.53344999",
+          "exchange": "0.91182571"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            44
+          ]
+        },
+        "tree": {
+          "rank": "41",
+          "exact": "2443121",
+          "pairs": "2444537",
+          "groups": "32",
+          "short": "0.66950874",
+          "exchange": "0.775467633"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            21
+          ]
+        },
+        "tree": {
+          "rank": "42",
+          "exact": "2096715",
+          "pairs": "2097165",
+          "groups": "11",
+          "short": "0.604980117",
+          "exchange": "0.840174414"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            45
+          ]
+        },
+        "tree": {
+          "rank": "43",
+          "exact": "3732051",
+          "pairs": "3734829",
+          "groups": "62",
+          "short": "0.889666055",
+          "exchange": "0.555519926"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            22
+          ]
+        },
+        "tree": {
+          "rank": "44",
+          "exact": "4212327",
+          "pairs": "4555253",
+          "groups": "3248",
+          "short": "0.966582187",
+          "exchange": "0.478204665"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            46
+          ]
+        },
+        "tree": {
+          "rank": "45",
+          "exact": "4132343",
+          "pairs": "6891139",
+          "groups": "23646",
+          "short": "0.958549077",
+          "exchange": "0.486374798"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            23
+          ]
+        },
+        "tree": {
+          "rank": "46",
+          "exact": "4856598",
+          "pairs": "5725922",
+          "groups": "8263",
+          "short": "1.077337975",
+          "exchange": "0.368064974"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew001",
+          "cpus": [
+            47
+          ]
+        },
+        "tree": {
+          "rank": "47",
+          "exact": "4155764",
+          "pairs": "4158470",
+          "groups": "61",
+          "short": "0.966768713",
+          "exchange": "0.478141847"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            0
+          ]
+        },
+        "tree": {
+          "rank": "48",
+          "exact": "2604700",
+          "pairs": "2606206",
+          "groups": "37",
+          "short": "0.704004606",
+          "exchange": "0.741132689"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            24
+          ]
+        },
+        "tree": {
+          "rank": "49",
+          "exact": "2225393",
+          "pairs": "2226389",
+          "groups": "22",
+          "short": "0.639676623",
+          "exchange": "0.805817065"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            1
+          ]
+        },
+        "tree": {
+          "rank": "50",
+          "exact": "1813589",
+          "pairs": "1813715",
+          "groups": "3",
+          "short": "0.569245048",
+          "exchange": "0.875228921"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            25
+          ]
+        },
+        "tree": {
+          "rank": "51",
+          "exact": "2001144",
+          "pairs": "2001822",
+          "groups": "15",
+          "short": "0.598951703",
+          "exchange": "0.846047409"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            2
+          ]
+        },
+        "tree": {
+          "rank": "52",
+          "exact": "1152318",
+          "pairs": "1152870",
+          "groups": "13",
+          "short": "0.44377872",
+          "exchange": "1.000901217"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            26
+          ]
+        },
+        "tree": {
+          "rank": "53",
+          "exact": "2822614",
+          "pairs": "2823694",
+          "groups": "24",
+          "short": "0.733177958",
+          "exchange": "0.712026635"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            3
+          ]
+        },
+        "tree": {
+          "rank": "54",
+          "exact": "4537694",
+          "pairs": "5126926",
+          "groups": "5105",
+          "short": "1.036640742",
+          "exchange": "0.40813971"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            27
+          ]
+        },
+        "tree": {
+          "rank": "55",
+          "exact": "4266190",
+          "pairs": "6373512",
+          "groups": "17436",
+          "short": "0.993172436",
+          "exchange": "0.451823831"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            4
+          ]
+        },
+        "tree": {
+          "rank": "56",
+          "exact": "4091891",
+          "pairs": "4354993",
+          "groups": "2531",
+          "short": "0.976214252",
+          "exchange": "0.46843951"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            28
+          ]
+        },
+        "tree": {
+          "rank": "57",
+          "exact": "2576632",
+          "pairs": "2577970",
+          "groups": "32",
+          "short": "0.695069331",
+          "exchange": "0.749913699"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            5
+          ]
+        },
+        "tree": {
+          "rank": "58",
+          "exact": "2142553",
+          "pairs": "2143489",
+          "groups": "22",
+          "short": "0.624416334",
+          "exchange": "0.8205674"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            29
+          ]
+        },
+        "tree": {
+          "rank": "59",
+          "exact": "1931936",
+          "pairs": "1932668",
+          "groups": "16",
+          "short": "0.586735878",
+          "exchange": "0.858199292"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            6
+          ]
+        },
+        "tree": {
+          "rank": "60",
+          "exact": "1518873",
+          "pairs": "1519131",
+          "groups": "5",
+          "short": "0.513446231",
+          "exchange": "0.931078579"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            30
+          ]
+        },
+        "tree": {
+          "rank": "61",
+          "exact": "1627311",
+          "pairs": "1627761",
+          "groups": "9",
+          "short": "0.530584094",
+          "exchange": "0.91441524"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            7
+          ]
+        },
+        "tree": {
+          "rank": "62",
+          "exact": "1534216",
+          "pairs": "1534462",
+          "groups": "5",
+          "short": "0.516574048",
+          "exchange": "0.92799884"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            31
+          ]
+        },
+        "tree": {
+          "rank": "63",
+          "exact": "1568732",
+          "pairs": "1569140",
+          "groups": "8",
+          "short": "0.512569473",
+          "exchange": "0.932599747"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            8
+          ]
+        },
+        "tree": {
+          "rank": "64",
+          "exact": "1618365",
+          "pairs": "1618665",
+          "groups": "6",
+          "short": "0.537856602",
+          "exchange": "0.906828394"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            32
+          ]
+        },
+        "tree": {
+          "rank": "65",
+          "exact": "1559650",
+          "pairs": "1560058",
+          "groups": "8",
+          "short": "0.502765265",
+          "exchange": "0.942146029"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            9
+          ]
+        },
+        "tree": {
+          "rank": "66",
+          "exact": "2344896",
+          "pairs": "2346072",
+          "groups": "28",
+          "short": "0.65879265",
+          "exchange": "0.786399402"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            33
+          ]
+        },
+        "tree": {
+          "rank": "67",
+          "exact": "3462376",
+          "pairs": "3722838",
+          "groups": "2487",
+          "short": "0.849628984",
+          "exchange": "0.595189767"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            10
+          ]
+        },
+        "tree": {
+          "rank": "68",
+          "exact": "4017406",
+          "pairs": "5779452",
+          "groups": "13802",
+          "short": "0.948593074",
+          "exchange": "0.496487638"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            34
+          ]
+        },
+        "tree": {
+          "rank": "69",
+          "exact": "3547212",
+          "pairs": "3872234",
+          "groups": "2937",
+          "short": "0.866048491",
+          "exchange": "0.57920997"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            11
+          ]
+        },
+        "tree": {
+          "rank": "70",
+          "exact": "1692003",
+          "pairs": "1692369",
+          "groups": "7",
+          "short": "0.545294587",
+          "exchange": "0.899401197"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            35
+          ]
+        },
+        "tree": {
+          "rank": "71",
+          "exact": "1421857",
+          "pairs": "1422199",
+          "groups": "7",
+          "short": "0.492099243",
+          "exchange": "0.952436789"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            12
+          ]
+        },
+        "tree": {
+          "rank": "72",
+          "exact": "1824073",
+          "pairs": "1824565",
+          "groups": "10",
+          "short": "0.566825504",
+          "exchange": "0.878037061"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            36
+          ]
+        },
+        "tree": {
+          "rank": "73",
+          "exact": "1386437",
+          "pairs": "1386653",
+          "groups": "4",
+          "short": "0.491202868",
+          "exchange": "0.953698776"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            13
+          ]
+        },
+        "tree": {
+          "rank": "74",
+          "exact": "1353595",
+          "pairs": "1353649",
+          "groups": "1",
+          "short": "0.495224495",
+          "exchange": "0.949599202"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            37
+          ]
+        },
+        "tree": {
+          "rank": "75",
+          "exact": "1929969",
+          "pairs": "1930701",
+          "groups": "16",
+          "short": "0.58420255",
+          "exchange": "0.860525233"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            14
+          ]
+        },
+        "tree": {
+          "rank": "76",
+          "exact": "1969791",
+          "pairs": "1970673",
+          "groups": "21",
+          "short": "0.588322364",
+          "exchange": "0.856605023"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            38
+          ]
+        },
+        "tree": {
+          "rank": "77",
+          "exact": "2868989",
+          "pairs": "2871299",
+          "groups": "51",
+          "short": "0.750887429",
+          "exchange": "0.69405241"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            15
+          ]
+        },
+        "tree": {
+          "rank": "78",
+          "exact": "3530521",
+          "pairs": "3791583",
+          "groups": "2488",
+          "short": "0.874254173",
+          "exchange": "0.570793236"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            39
+          ]
+        },
+        "tree": {
+          "rank": "79",
+          "exact": "4217979",
+          "pairs": "5031395",
+          "groups": "6999",
+          "short": "0.993538249",
+          "exchange": "0.451186016"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            16
+          ]
+        },
+        "tree": {
+          "rank": "80",
+          "exact": "4575964",
+          "pairs": "6458502",
+          "groups": "15529",
+          "short": "1.030374099",
+          "exchange": "0.414577681"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            40
+          ]
+        },
+        "tree": {
+          "rank": "81",
+          "exact": "3055914",
+          "pairs": "3059106",
+          "groups": "72",
+          "short": "0.772365161",
+          "exchange": "0.672656864"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            17
+          ]
+        },
+        "tree": {
+          "rank": "82",
+          "exact": "1466608",
+          "pairs": "1466842",
+          "groups": "5",
+          "short": "0.513283968",
+          "exchange": "0.93124102"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            41
+          ]
+        },
+        "tree": {
+          "rank": "83",
+          "exact": "2490387",
+          "pairs": "2491617",
+          "groups": "27",
+          "short": "0.681590855",
+          "exchange": "0.763215312"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            18
+          ]
+        },
+        "tree": {
+          "rank": "84",
+          "exact": "2005425",
+          "pairs": "2006415",
+          "groups": "23",
+          "short": "0.596784801",
+          "exchange": "0.847780628"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            42
+          ]
+        },
+        "tree": {
+          "rank": "85",
+          "exact": "1282715",
+          "pairs": "1282715",
+          "groups": "0",
+          "short": "0.474590797",
+          "exchange": "0.970262935"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            19
+          ]
+        },
+        "tree": {
+          "rank": "86",
+          "exact": "3564613",
+          "pairs": "3566671",
+          "groups": "49",
+          "short": "0.876522857",
+          "exchange": "0.568251912"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            43
+          ]
+        },
+        "tree": {
+          "rank": "87",
+          "exact": "1666971",
+          "pairs": "1667487",
+          "groups": "12",
+          "short": "0.543730777",
+          "exchange": "0.901214633"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            20
+          ]
+        },
+        "tree": {
+          "rank": "88",
+          "exact": "1669774",
+          "pairs": "1669882",
+          "groups": "2",
+          "short": "0.550496532",
+          "exchange": "0.894056036"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            44
+          ]
+        },
+        "tree": {
+          "rank": "89",
+          "exact": "2449320",
+          "pairs": "2450352",
+          "groups": "22",
+          "short": "0.679640579",
+          "exchange": "0.765172999"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            21
+          ]
+        },
+        "tree": {
+          "rank": "90",
+          "exact": "2965244",
+          "pairs": "2968136",
+          "groups": "66",
+          "short": "0.768831023",
+          "exchange": "0.676647584"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            45
+          ]
+        },
+        "tree": {
+          "rank": "91",
+          "exact": "2891633",
+          "pairs": "2892965",
+          "groups": "32",
+          "short": "0.75484235",
+          "exchange": "0.689989797"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            22
+          ]
+        },
+        "tree": {
+          "rank": "92",
+          "exact": "3670331",
+          "pairs": "3674807",
+          "groups": "94",
+          "short": "0.893066744",
+          "exchange": "0.552121902"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            46
+          ]
+        },
+        "tree": {
+          "rank": "93",
+          "exact": "5036160",
+          "pairs": "5486480",
+          "groups": "4252",
+          "short": "1.1272239960000001",
+          "exchange": "0.318043488"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            23
+          ]
+        },
+        "tree": {
+          "rank": "94",
+          "exact": "4650301",
+          "pairs": "5176037",
+          "groups": "4949",
+          "short": "1.044314456",
+          "exchange": "0.400506427"
+        }
+      },
+      {
+        "binding": {
+          "node": "nnew002",
+          "cpus": [
+            47
+          ]
+        },
+        "tree": {
+          "rank": "95",
+          "exact": "3816140",
+          "pairs": "6808748",
+          "groups": "25908",
+          "short": "0.921785986",
+          "exchange": "0.523507436"
+        }
+      }
+    ],
+    "sha256": "1c5f6c996a88744fb732515495b504874aba1c0534c488169ce5ca89df26287a"
+  },
+  "relative": {
+    "short": 3.7585145922432e-15,
+    "potential": 2.002893076165247e-15,
+    "total": 2.1801073279082559e-16,
+    "energy": 4.505729123138735e-12
+  },
+  "passed": true
+}

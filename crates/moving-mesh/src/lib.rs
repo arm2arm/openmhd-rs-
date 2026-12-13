@@ -238,7 +238,39 @@ impl RangeTree {
         }
     }
 }
+// Optional spatial order for repeatedly rebuilt, deforming meshes. Leaf
+// indices still refer to the caller's original, persistent generator IDs.
+struct SpatialOrder {
+    ids: Vec<usize>,
+    rank: Vec<usize>,
+}
+
+impl SpatialOrder {
+    fn new(points: &[Vec2]) -> Self {
+        fn partition(ids: &mut [usize], points: &[Vec2], axis: usize) {
+            if ids.len() <= 8 {
+                return;
+            }
+            let middle = ids.len() / 2;
+            ids.select_nth_unstable_by(middle, |&i, &j| {
+                points[i][axis].total_cmp(&points[j][axis]).then(i.cmp(&j))
+            });
+            let (left, right) = ids.split_at_mut(middle);
+            partition(left, points, 1 - axis);
+            partition(right, points, 1 - axis);
+        }
+        let mut ids: Vec<_> = (0..points.len()).collect();
+        partition(&mut ids, points, 0);
+        let mut rank = vec![0; ids.len()];
+        for (k, &i) in ids.iter().enumerate() {
+            rank[i] = k;
+        }
+        Self { ids, rank }
+    }
+}
+
 struct PlaneWalk<'a> {
+    order: Option<&'a SpatialOrder>,
     points: &'a [Vec2],
     lengths: Vec2,
     scale: f64,
@@ -304,11 +336,15 @@ impl PlaneWalk<'_> {
             return Ok(());
         }
         if let Some(children) = &node.children {
-            self.visit(&children[0], polygon)?;
-            self.visit(&children[1], polygon)?;
+            let first = usize::from(
+                self.order
+                    .is_some_and(|o| o.rank[self.i] >= children[1].start),
+            );
+            self.visit(&children[first], polygon)?;
+            self.visit(&children[1 - first], polygon)?;
         } else {
             for j in node.start..node.end {
-                self.one(j, polygon)?;
+                self.one(self.order.map_or(j, |o| o.ids[j]), polygon)?;
             }
         }
         Ok(())
@@ -379,12 +415,27 @@ impl Mesh {
     }
 
     pub fn build(generators: Vec<Vec2>, lengths: Vec2) -> Result<Self, String> {
-        Self::build_impl(generators, lengths, true, None)
+        Self::build_impl(generators, lengths, true, false, None)
+    }
+
+    /// Same periodic half-planes, visited in a spatially localized order.
+    /// Preserves the generator indexing. Rounding can differ from `build`.
+    pub fn build_spatial(generators: Vec<Vec2>, lengths: Vec2) -> Result<Self, String> {
+        Self::build_impl(generators, lengths, true, true, None)
+    }
+
+    /// Rank-owned version of `build_spatial`, with the same per-cell clipping order.
+    pub fn build_spatial_on(
+        generators: Vec<Vec2>,
+        lengths: Vec2,
+        layout: &dyn parallel::layout::Exchange,
+    ) -> Result<Self, String> {
+        Self::build_impl(generators, lengths, true, true, Some(layout))
     }
 
     /// Original exhaustive clipping order, retained for numerical equivalence checks.
     pub fn build_all_pairs(generators: Vec<Vec2>, lengths: Vec2) -> Result<Self, String> {
-        Self::build_impl(generators, lengths, false, None)
+        Self::build_impl(generators, lengths, false, false, None)
     }
 
     pub fn build_on(
@@ -392,7 +443,7 @@ impl Mesh {
         lengths: Vec2,
         layout: &dyn parallel::layout::Exchange,
     ) -> Result<Self, String> {
-        Self::build_impl(generators, lengths, true, Some(layout))
+        Self::build_impl(generators, lengths, true, false, Some(layout))
     }
     pub fn lattice_on(
         nx: usize,
@@ -411,6 +462,7 @@ impl Mesh {
         mut generators: Vec<Vec2>,
         lengths: Vec2,
         prune: bool,
+        spatial: bool,
         layout: Option<&dyn parallel::layout::Exchange>,
     ) -> Result<Self, String> {
         let _timer = timing::scope("mesh/build");
@@ -426,7 +478,13 @@ impl Mesh {
             }
         }
         let scale = lengths[0].max(lengths[1]);
-        let tree = prune.then(|| RangeTree::new(&generators, 0, generators.len()));
+        let order = spatial.then(|| SpatialOrder::new(&generators));
+        let tree = if let Some(o) = &order {
+            let sorted: Vec<_> = o.ids.iter().map(|&i| generators[i]).collect();
+            Some(RangeTree::new(&sorted, 0, sorted.len()))
+        } else {
+            prune.then(|| RangeTree::new(&generators, 0, generators.len()))
+        };
         let compute = |i: usize| {
             let ri = &generators[i];
             let mut edges = BTreeMap::new();
@@ -449,9 +507,10 @@ impl Mesh {
                     incoming: (i, 0, 1),
                 },
             ]);
-            // Exactly the original pass/j/sx/sy order, including periodic ties.
+            // Preserve the original pass/j/sx/sy order unless spatial was requested.
             for pass in 0..2 {
                 let walk = PlaneWalk {
+                    order: order.as_ref(),
                     points: &generators,
                     lengths,
                     scale,
@@ -508,11 +567,12 @@ impl Mesh {
             Ok((cell, edges))
         };
         let built = if let Some(context) = layout {
-            let owners = rank::cell_ranks(
+            let owners = rank::cell_ranks_with_curve(
                 &generators,
                 lengths,
                 std::iter::repeat_n(1, generators.len()),
                 context.rank_count(),
+                context.rank_curve(),
             )?;
             rank::clips(context, &owners, compute)?
         } else {
@@ -1269,6 +1329,25 @@ fn fit_derivatives(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn spatial_clipping_preserves_the_original_cells_and_periodic_faces() {
+        let reference = Mesh::lattice(15, 13, [1.5, 1.0], 0.21).unwrap();
+        let other = Mesh::build_spatial(reference.generators.clone(), reference.lengths).unwrap();
+        assert_eq!(other.generators, reference.generators);
+        assert_eq!(other.faces.len(), reference.faces.len());
+        for (a, b) in reference.cells.iter().zip(&other.cells) {
+            assert_eq!(a.faces, b.faces);
+            assert!((a.volume / b.volume - 1.).abs() < 1e-12);
+            for (x, y) in a.centroid.iter().zip(b.centroid) {
+                assert!((x - y).abs() < 1e-12);
+            }
+        }
+        for (a, b) in reference.faces.iter().zip(&other.faces) {
+            assert_eq!((a.left, a.right, a.image), (b.left, b.right, b.image));
+            assert!((a.area - b.area).abs() < 1e-12);
+        }
+    }
 
     #[test]
     fn incremental_polygon_repeats_the_reference_clip_bit_for_bit() {

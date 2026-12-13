@@ -22,15 +22,16 @@ pub fn partition(
             weight: weights.get(&s.id).copied().unwrap_or(1),
         })
         .collect::<Vec<_>>();
-    Ok(Partition::new(
+    Ok(Partition::with_curve(
         &points,
         domain.anchor,
         domain.width,
         layout.ranks(),
+        layout.partition_curve(),
     )?)
 }
 /// Execute each rebuild once. Clipping counts from the previous rebuild weight the
-/// next Morton partition, including each successive Lloyd predictor.
+/// next spatial partition, including each successive Lloyd predictor.
 struct Builder<'a, 'world> {
     layout: &'a MpiLayout<'world>,
     reference: bool,

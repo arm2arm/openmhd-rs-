@@ -1,0 +1,479 @@
+use super::*;
+use mhd_core::Primitive;
+use moving_mesh::three_d::fit::SampleKey3;
+
+const DT: f64 = 1. / 512.;
+const LIMIT: usize = 100_000;
+const LLOYD: LloydConfig3 = LloydConfig3 {
+    iterations: 1,
+    sound_speed_fraction: Some(0.1),
+};
+
+fn cloud(irregular: bool, compression: bool) -> Result<PeriodicMhd3> {
+    let mean_field = if compression {
+        [0.125, 0., 0.]
+    } else {
+        [0.125, -0.0625, 0.25]
+    };
+    cloud_with_field(irregular, compression, mean_field)
+}
+
+fn cloud_with_field(irregular: bool, compression: bool, mean_field: Vec3) -> Result<PeriodicMhd3> {
+    let domain = Domain3 {
+        anchor: [0.; 3],
+        width: [1.; 3],
+        boundary: Boundary3::Periodic,
+    };
+    let n = 4;
+    let sites = (0..n * n * n)
+        .map(|i| {
+            let mut p =
+                [i % n, (i / n) % n, i / (n * n)].map(|j| (f64::from(j) + 0.5) / f64::from(n));
+            if irregular {
+                for (k, x) in p.iter_mut().enumerate() {
+                    *x += 0.027 * (123.456 * (f64::from(i) + 1.) + 34.567 * k as f64).sin();
+                }
+            }
+            Generator3 {
+                id: SampleKey3::from_words(40, i as u64, Image3::ZERO).owner,
+                position: p,
+                winding: Image3::ZERO,
+            }
+        })
+        .collect::<Vec<_>>();
+    let velocity = sites
+        .iter()
+        .map(|g| {
+            (
+                g.id,
+                g.position.map(|x| 0.08 * (std::f64::consts::TAU * x).sin()),
+            )
+        })
+        .collect();
+    let eos = IdealGas::new(5. / 3.)?;
+    let v = if compression {
+        [0.; 3]
+    } else {
+        [0.25, -0.125, 0.0625]
+    };
+    PeriodicMhd3::new(
+        domain,
+        &sites,
+        velocity,
+        Model3 {
+            eos,
+            mean_field,
+            reference_velocity: v,
+            field_scale: 1.,
+        },
+        |c| {
+            let velocity = if compression {
+                [
+                    0.07 * (std::f64::consts::TAU * c.generator.position[0]).sin(),
+                    0.,
+                    0.,
+                ]
+            } else {
+                v
+            };
+            let gas = Primitive {
+                velocity,
+                density: 1.,
+                pressure: 1.,
+                magnetic: mean_field,
+            };
+            Ok(CellState3 {
+                conserved: eos.conservative(gas)?.map(|x| x * c.volume),
+                potential: [0.; 3],
+                phi: 0.,
+            })
+        },
+    )
+}
+
+fn mixed(sim: PeriodicMhd3, motion: MeshMotion3, dt: f64) -> Result<MovingSteps3> {
+    let caps = sim
+        .geometry()
+        .cells()
+        .iter()
+        .map(|c| {
+            if c.generator.position[0] < 0.5 {
+                0.5 * dt
+            } else {
+                dt
+            }
+        })
+        .collect();
+    MovingSteps3::new(sim, motion, dt, dt, LIMIT)?.with_cell_step_caps(caps)
+}
+
+fn free_stream(sim: &PeriodicMhd3) {
+    for q in sim.primitives() {
+        assert!(
+            (q.density - 1.).abs() < 1e-11 && (q.pressure - 1.).abs() < 1e-11,
+            "{q:?}"
+        );
+        for v in sub(q.velocity, sim.model.reference_velocity)
+            .into_iter()
+            .chain(sub(q.magnetic, sim.model.mean_field))
+        {
+            assert!(v.abs() < 1e-11, "{q:?}");
+        }
+    }
+}
+
+#[test]
+fn deformation_preserves_uniform_mhd_and_restarts_pending_exchanges() -> Result<()> {
+    let mut run = mixed(cloud(false, false)?, MeshMotion3::Prescribed, DT)?;
+    let parent = run.synchronized().checkpoint_bytes(b"pending")?;
+    let mut cells = 0;
+    let mut faces = 0;
+    let mut mixed_faces = 0;
+    for _ in 0..2 {
+        let r = run.advance()?;
+        assert!(r.max_gcl < 1e-12);
+        let e = r.event;
+        assert_eq!(e.cells_per_bin, [32, 32, 0, 0]);
+        assert!(!e.synchronized);
+        cells += e.committed_cells;
+        faces += e.committed_faces;
+        mixed_faces += e.committed_mixed_faces;
+    }
+    assert!(run.pending_cells() > 0);
+    assert!(run.set_step_cap(0.5 * DT).is_err());
+    assert_eq!(parent, run.synchronized().checkpoint_bytes(b"pending")?);
+    let bytes = run.checkpoint_bytes(b"moving")?;
+    let (mut resumed, meta) = MovingSteps3::from_checkpoint(&bytes)?;
+    assert_eq!(meta, b"moving");
+    assert_eq!(resumed.pending_cells(), run.pending_cells());
+    assert!(MovingSteps3::from_checkpoint(&bytes[..bytes.len() - 1]).is_err());
+    let mut broken = bytes.clone();
+    broken[42] ^= 1;
+    assert!(MovingSteps3::from_checkpoint(&broken).is_err());
+    // A valid envelope with an altered geometric witness must fail replay.
+    let mut body = mhd_io::unseal(&bytes, moving::FORMAT)?.to_vec();
+    *body.last_mut().unwrap() ^= 1;
+    let forged = mhd_io::seal(moving::FORMAT, &body);
+    assert!(MovingSteps3::from_checkpoint(&forged).is_err());
+    while !run.is_finished() {
+        let r = run.advance()?;
+        assert_eq!(r, resumed.advance()?);
+        assert!(r.max_gcl < 1e-12);
+        cells += r.event.committed_cells;
+        faces += r.event.committed_faces;
+        mixed_faces += r.event.committed_mixed_faces;
+    }
+    assert_eq!((cells, faces, mixed_faces), (96, 304, 64));
+    assert_eq!(run.pending_cells(), 0);
+    assert_eq!(run.checkpoint_bytes(b"x")?, resumed.checkpoint_bytes(b"x")?);
+    let s = run.synchronized();
+    free_stream(s);
+    assert!(
+        s.geometry()
+            .cells()
+            .iter()
+            .any(|c| (c.volume - 1. / 64.).abs() > 1e-6)
+    );
+    Ok(())
+}
+
+#[test]
+fn one_clock_matches_the_synchronized_lloyd_step() -> Result<()> {
+    let mut expected = cloud(false, true)?;
+    let motion = MeshMotion3::Planes(LLOYD);
+    let mut run = MovingSteps3::new(cloud(false, true)?, motion, DT, DT, LIMIT)?;
+    expected.step_with_motion(motion, DT, LIMIT)?;
+    let e = run.advance()?;
+    assert_eq!(e.event.cells_per_bin, [64, 0, 0, 0]);
+    assert!(run.is_finished());
+    assert_eq!(
+        run.synchronized().checkpoint_bytes(b"")?,
+        expected.checkpoint_bytes(b"")?
+    );
+    Ok(())
+}
+
+#[test]
+fn mixed_lloyd_motion_uses_the_accepted_flow_and_reselects_velocities() -> Result<()> {
+    let motion = MeshMotion3::Planes(LLOYD);
+    let s = cloud(false, true)?;
+    let mut run = MovingSteps3::new(s, motion, 2. * DT, DT, LIMIT)?.with_cell_step_caps(
+        (0..64)
+            .map(|i| if i < 32 { DT } else { DT * 0.5 })
+            .collect(),
+    )?;
+    let mut first = None;
+    let mut n = 0;
+    while !run.is_finished() {
+        let r = run.advance()?;
+        assert_eq!(r.event.cells_per_bin, [32, 32, 0, 0]);
+        if r.event.synchronized {
+            n += 1;
+            let s = run.synchronized();
+            assert!(s.primitives().iter().any(|q| (q.density - 1.).abs() > 1e-5));
+            let w = s.generator_velocities();
+            assert!(w.values().any(|v| v[0].abs() > 1e-3));
+            assert!(w.values().all(|v| v[1].abs() < 1e-11 && v[2].abs() < 1e-11));
+            if let Some(old) = first.take() {
+                assert_ne!(w, &old);
+            } else {
+                first = Some(w.clone());
+            }
+        }
+    }
+    assert_eq!(n, 2);
+    Ok(())
+}
+
+#[test]
+fn irregular_lloyd_cloud_moves_in_three_dimensions() -> Result<()> {
+    let s = cloud(true, false)?;
+    let start = s
+        .geometry()
+        .cells()
+        .iter()
+        .map(|c| c.volume)
+        .collect::<Vec<_>>();
+    let mut run = mixed(s, MeshMotion3::Fluid(LLOYD), 2_f64.powi(-20))?;
+    while !run.is_finished() {
+        let r = run.advance()?;
+        assert_eq!(r.event.cells_per_bin, [32, 32, 0, 0]);
+        assert!(r.max_gcl < 1e-11);
+    }
+    let s = run.synchronized();
+    free_stream(s);
+    assert!(
+        s.geometry()
+            .cells()
+            .iter()
+            .zip(start)
+            .any(|(c, v)| (c.volume - v).abs() > 1e-12)
+    );
+    for v in s.generator_velocities().values() {
+        let dw = sub(*v, s.model.reference_velocity);
+        assert!(dot(dw, dw).sqrt() <= 0.1 * (5_f64 / 3.).sqrt() + 1e-12);
+    }
+    Ok(())
+}
+
+#[test]
+fn moving_rejection_does_not_modify_the_parent() -> Result<()> {
+    let sim = cloud(true, true)?;
+    let parent = sim.checkpoint_bytes(b"keep")?;
+    let mut run = mixed(sim, MeshMotion3::Planes(LLOYD), DT)?;
+    assert!(run.advance().is_err());
+    assert_eq!(run.pending_cells(), 0);
+    assert_eq!(parent, run.synchronized().checkpoint_bytes(b"keep")?);
+    assert!(run.set_step_cap(f64::NAN).is_err());
+    assert!(run.with_cell_step_caps(vec![DT; 63]).is_err());
+    Ok(())
+}
+
+#[test]
+fn moving_collectives_reproduce_pending_serial_bytes_and_reject_a_bad_exchange() -> Result<()> {
+    use parallel::{
+        layout::{Exchange, LocalLayout},
+        partition::Curve,
+    };
+    struct Corrupt;
+    impl Exchange for Corrupt {
+        fn rank_count(&self) -> NonZeroUsize {
+            NonZeroUsize::new(4).unwrap()
+        }
+        fn rank_curve(&self) -> Curve {
+            Curve::PeanoHilbert
+        }
+        fn agree_bytes(&self, state: &[u8]) -> std::result::Result<(), String> {
+            assert_eq!(state.len(), 32);
+            Ok(())
+        }
+        fn exchange(
+            &self,
+            owners: &[usize],
+            compute: &(dyn Fn(usize) -> std::result::Result<Vec<u8>, String> + Send + Sync),
+        ) -> std::result::Result<Vec<Vec<u8>>, String> {
+            let mut rows = vec![vec![]; owners.len()];
+            for rank in (0..4).rev() {
+                assert!(owners.contains(&rank));
+                for (j, &r) in owners.iter().enumerate() {
+                    if r == rank {
+                        rows[j] = compute(j)?;
+                    }
+                }
+            }
+            rows.swap(0, 1);
+            Ok(rows)
+        }
+    }
+    let mut serial = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;
+    let parent = serial.checkpoint_bytes(b"rank")?;
+    let (mut distributed, _) = MovingSteps3::from_checkpoint(&parent)?;
+    let l = LocalLayout(NonZeroUsize::new(2).unwrap());
+    for _ in 0..2 {
+        assert_eq!(
+            serial.advance()?,
+            distributed.advance_with_distributed_faces(&l)?
+        );
+        assert_eq!(
+            serial.checkpoint_bytes(b"rank")?,
+            distributed.checkpoint_bytes(b"rank")?
+        );
+    }
+    assert!(distributed.pending_cells() > 0);
+    let late = distributed.checkpoint_bytes(b"rank")?;
+    let error = distributed
+        .advance_with_distributed_faces(&Corrupt)
+        .unwrap_err();
+    assert!(error.to_string().contains("face index mismatch"), "{error}");
+    assert_eq!(parent, distributed.checkpoint_bytes(b"rank")?);
+    let (mut next, _) = MovingSteps3::from_checkpoint(&late)?;
+    while !serial.is_finished() {
+        assert_eq!(serial.advance()?, next.advance_with_distributed_faces(&l)?);
+    }
+    assert_eq!(
+        serial.checkpoint_bytes(b"rank")?,
+        next.checkpoint_bytes(b"rank")?
+    );
+    Ok(())
+}
+
+#[test]
+fn moving_kick_drift_kick_recomputes_acceleration_and_rolls_back_late_failure() -> Result<()> {
+    let mut run = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;
+    let parent = run.checkpoint_bytes(b"gas")?;
+    let mut times = vec![];
+    let result = run.advance_kdk(DT, |s| {
+        times.push(s.time());
+        let mut a = vec![[0.25, 0., 0.]; 64];
+        if s.time() > 0. {
+            a[63][2] = f64::NAN;
+        }
+        Ok(a)
+    });
+    assert!(result.is_err());
+    assert_eq!(times, [0., DT]);
+    assert_eq!(parent, run.checkpoint_bytes(b"gas")?);
+    let initial = totals(run.synchronized().cells());
+    let mut samples = vec![];
+    let r = run.advance_kdk(DT, |s| {
+        samples.push(s.geometry().cells()[0].volume);
+        Ok(vec![[0.25, 0., 0.]; 64])
+    })?;
+    assert_eq!(samples.len(), 2);
+    assert_ne!(samples[0], samples[1]);
+    assert_eq!(r.events.len(), 4);
+    let after = totals(run.synchronized().cells());
+    assert!((after[1] - initial[1] - DT * 0.25).abs() < 1e-12);
+    assert!((after[4] - initial[4] - r.opening.work - r.closing.work).abs() < 1e-12);
+    assert!(run.is_finished());
+    let bytes = run.checkpoint_bytes(b"gas")?;
+    assert_eq!(
+        bytes,
+        MovingSteps3::from_checkpoint(&bytes)?
+            .0
+            .checkpoint_bytes(b"gas")?
+    );
+    Ok(())
+}
+
+#[test]
+fn source_and_topology_do_not_interrupt_inflight_faces() -> Result<()> {
+    use crate::moving3::event::CertifiedEventLimits3;
+    use moving_mesh::three_d::kinetic::contact::topology::FaceTopologyLimits3;
+    let mut run = mixed(cloud(false, false)?, MeshMotion3::Prescribed, DT)?;
+    run.advance()?;
+    run.advance()?;
+    let bytes = run.checkpoint_bytes(&[])?;
+    assert!(run.pending_cells() > 0);
+    assert!(run.advance_kdk(DT, |_| panic!("unexpected force")).is_err());
+    let limits = CertifiedEventLimits3 {
+        max_owner_images: LIMIT,
+        topology: FaceTopologyLimits3 {
+            fraction_bits: 60,
+            max_minors: 120_000,
+            max_root_occurrences: 100_000,
+            max_basis_checks: 50_000_000,
+        },
+        max_candidate_clouds: 64,
+    };
+    assert!(
+        run.advance_reviewed_event(
+            DT,
+            limits,
+            |_, _, _| panic!("unexpected step"),
+            |_, _| panic!("unexpected review")
+        )
+        .is_err()
+    );
+    assert_eq!(bytes, run.checkpoint_bytes(&[])?);
+    Ok(())
+}
+
+#[test]
+fn irregular_compressive_flow_changes_the_lloyd_path_and_stays_conservative() -> Result<()> {
+    let sim = cloud(true, true)?;
+    let dt = 2_f64.powi(-20);
+    let initial = sim.primitives().to_vec();
+    let mut run = mixed(sim, MeshMotion3::Fluid(LLOYD), dt)?;
+    let mut commits = 0;
+    while !run.is_finished() {
+        let r = run.advance()?;
+        commits += r.event.committed_cells;
+        assert!(r.max_gcl <= 1e-12 && r.event.budget.into_iter().all(|e| e.abs() <= 1e-10));
+        assert!(r.event.min_density > 0. && r.event.min_pressure > 0.);
+    }
+    assert_eq!(commits, 96);
+    let end = run.synchronized();
+    let mut corrected = 0;
+    for ((c, q), gas) in end
+        .geometry()
+        .cells()
+        .iter()
+        .zip(initial)
+        .zip(end.primitives())
+    {
+        let w = end.generator_velocities()[&c.generator.id];
+        let dv = sub(w, q.velocity);
+        let speed = dot(dv, dv).sqrt();
+        assert!(speed <= 0.1 * (5. * q.pressure / (3. * q.density)).sqrt() + 1e-12);
+        if speed > 1e-4 && (gas.density - q.density).abs() > 1e-10 {
+            corrected += 1;
+        }
+    }
+    assert!(corrected > 32);
+    Ok(())
+}
+
+#[test]
+fn hydro_midpoints_skip_only_unsampled_faces_and_match_every_full_checkpoint() -> Result<()> {
+    use parallel::layout::LocalLayout;
+    let layout = LocalLayout(NonZeroUsize::new(2).unwrap());
+    for (motion, expected) in [
+        (MeshMotion3::Prescribed, 304),
+        (MeshMotion3::Planes(LLOYD), 384),
+    ] {
+        let mut sparse = mixed(cloud_with_field(false, true, [0.; 3])?, motion, DT)?;
+        let bytes = sparse.checkpoint_bytes(b"hydro")?;
+        let (mut full, _) = MovingSteps3::from_checkpoint(&bytes)?;
+        let mut recorded = [0; 4];
+        while !sparse.is_finished() {
+            let mut a = sparse.advance()?;
+            let b = full.advance_with_distributed_faces(&layout)?;
+            recorded[0] += a.event.riemann_solves - a.restaging_solves;
+            recorded[1] += b.event.riemann_solves - b.restaging_solves;
+            recorded[2] += a.event.projections;
+            recorded[3] += b.event.projections;
+            a.event.riemann_solves = b.event.riemann_solves;
+            a.event.projections = b.event.projections;
+            assert_eq!(a, b);
+            let checkpoint = sparse.checkpoint_bytes(b"hydro")?;
+            assert_eq!(checkpoint, full.checkpoint_bytes(b"hydro")?);
+            if sparse.pending_cells() > 0 {
+                sparse = MovingSteps3::from_checkpoint(&checkpoint)?.0;
+            }
+        }
+        // Three midpoint evaluations plus the full synchronized stage.
+        assert_eq!(recorded, [expected + 192, 4 * 192, 1, 4]);
+    }
+    Ok(())
+}

@@ -1,0 +1,59 @@
+{
+  "build": {
+    "parent": "94e079d2-62cc-4298-a6d3-07a4db0986ec",
+    "source": "bdeda42e1fe3b927bb801c13f9463e585b6014a8",
+    "binary_sha256": "63e9d56a7dbf096a6d861732912e1fdd1ec0e801035b128f0f86d9c4b3e6e126"
+  },
+  "flag": "--cartesian-drift-hlld-v1",
+  "endpoints": 0,
+  "cases": {
+    "blast-n64-fixed": {
+      "workflow": "5fc017df-80b2-4ca6-af90-24d4513051ac",
+      "trace": "1904423c18ab92b16922508a83569a32435ce0cb45bef81bb4d6ac30972d10dd",
+      "seconds_including_startup": 78.98253223096253,
+      "peak_rss_kib": 9796304,
+      "checkpoint": "f896a08e2bb40548b6b672fcfe1f46a9580e323f8d7829c9eb3bf059a1d5cba1",
+      "checkpoint_bytes": 41943621,
+      "steps": 32,
+      "end_time": 0.0006250000000000002,
+      "matching_four_step_workflow": "4808b198-5359-44d1-97db-2f14d2fe78f7",
+      "estimated_hours": 0.7020669531641114
+    },
+    "blast-n64-rigid": {
+      "workflow": "49564740-326b-4245-855a-35a5bed6114a",
+      "trace": "2bba23b4e3574a0152abb3e9125ab92f7c16b36058e20815343b58c5a73a8b07",
+      "seconds_including_startup": 248.44215381145477,
+      "peak_rss_kib": 10150644,
+      "checkpoint": "00f2b972a0f2618bd029ea12e69f0bdd0f243a277077e1af811baa224c02e31d",
+      "checkpoint_bytes": 41943621,
+      "steps": 32,
+      "end_time": 0.0006250000000000002,
+      "matching_four_step_workflow": "72213957-2ce9-48b6-b85c-b1f7829067f4",
+      "estimated_hours": 2.2083747005462646
+    },
+    "vortex-n64-fixed": {
+      "workflow": "b3a6498e-0ad5-4742-b6b0-42776f2c934a",
+      "trace": "b56ddd85bb5d18328b2020782a1d6a463515789010da78cf176e22259f406df4",
+      "seconds_including_startup": 236.88868979085237,
+      "peak_rss_kib": 10276308,
+      "checkpoint": "68ff85b6a1c84665c295b62a4336c444e9f47820258ef79142b1f1991b476fcb",
+      "checkpoint_bytes": 41943621,
+      "steps": 32,
+      "end_time": 0.005208333333333334,
+      "matching_four_step_workflow": "37dcf442-0b5d-435e-81bd-14efa3aca150",
+      "estimated_hours": 12.634063455512127
+    },
+    "vortex-n64-rigid": {
+      "workflow": "afd1ffa0-cd84-4e68-84c6-f4cadb686d92",
+      "trace": "86cdc6c2b5a003970726545d9f25c34f6ed535025c6dd1ddaad45b32942f910e",
+      "seconds_including_startup": 240.74665760342032,
+      "peak_rss_kib": 10207644,
+      "checkpoint": "6113dd52c0838a44f58c83f4eacc2d1ae54b881cf0caa6052b6fc07307eb8bcf",
+      "checkpoint_bytes": 41943621,
+      "steps": 32,
+      "end_time": 0.005208333333333334,
+      "matching_four_step_workflow": "56dd5772-b1b8-4938-989b-aaab84629233",
+      "estimated_hours": 12.839821738849084
+    }
+  }
+}

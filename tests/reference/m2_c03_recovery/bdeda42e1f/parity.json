@@ -1,0 +1,101 @@
+{
+  "schema": "openmhd-c03-optimization-native-parity-v1",
+  "cases": {
+    "blast-n16-fixed": {
+      "original": {
+        "workflow": "c1c70d1a-faf4-41cb-bbce-fe947fdd0e88",
+        "build": {
+          "parent": "e6f7385b-31fd-40b8-895f-91a11bb7e0f1",
+          "source": "cb0f4e90f5dbb4f7d24cfdff833d3bb5a6e26127",
+          "binary_sha256": "9d96bcc18a46ce53eb46280c6de55fbf6dc57e9b0d4d7012ee49841cdbdf8eef"
+        }
+      },
+      "stages": 514,
+      "sha256": {
+        "initial": "6b53f9b72e273811ae76d957f761a7235ae3a2258acf658ed7e136bdccb7ca9d",
+        "trace": "b3564f470a719c94b382d8da09d17f150ac9f51f7e51e915d8cd54ffa3648e7b"
+      },
+      "flag": "--cartesian-centered-hlld-v1",
+      "optimized": {
+        "workflow": "6ac504c1-222d-43d1-afa2-f5f443a13d5b",
+        "build": {
+          "parent": "94e079d2-62cc-4298-a6d3-07a4db0986ec",
+          "source": "bdeda42e1fe3b927bb801c13f9463e585b6014a8",
+          "binary_sha256": "63e9d56a7dbf096a6d861732912e1fdd1ec0e801035b128f0f86d9c4b3e6e126"
+        }
+      }
+    },
+    "vortex-n16-fixed": {
+      "original": {
+        "workflow": "ca92d216-c260-40ba-98d3-7537e7d53106",
+        "build": {
+          "parent": "e6f7385b-31fd-40b8-895f-91a11bb7e0f1",
+          "source": "cb0f4e90f5dbb4f7d24cfdff833d3bb5a6e26127",
+          "binary_sha256": "9d96bcc18a46ce53eb46280c6de55fbf6dc57e9b0d4d7012ee49841cdbdf8eef"
+        }
+      },
+      "stages": 3074,
+      "sha256": {
+        "initial": "50d3a5bb4203346f22962a91c5c27dd468dadb18b3101ae33447d30423286012",
+        "trace": "b2b3da663b649545beb8225e91b0bb1d73f025fdbfa0057ac84914ddf8dface8"
+      },
+      "flag": "--cartesian-centered-hlld-v1",
+      "optimized": {
+        "workflow": "cc666e42-aa0a-45ca-a3ca-7af8c94343af",
+        "build": {
+          "parent": "94e079d2-62cc-4298-a6d3-07a4db0986ec",
+          "source": "bdeda42e1fe3b927bb801c13f9463e585b6014a8",
+          "binary_sha256": "63e9d56a7dbf096a6d861732912e1fdd1ec0e801035b128f0f86d9c4b3e6e126"
+        }
+      }
+    },
+    "blast-n32-rigid-rest": {
+      "original": {
+        "workflow": "6b768d9b-8a01-4b2c-a689-2fb67f8cee07",
+        "build": {
+          "parent": "1cd17e7c-758d-4dc9-a12e-89353eabb804",
+          "source": "c91fe98cb9792c8950061c2ebed6df7feae3923b",
+          "binary_sha256": "71901d2770cc2c2a05b7d79c1ab42460094a4ae1293ce29f8e04fdbd27f7d6ad"
+        }
+      },
+      "stages": 1026,
+      "sha256": {
+        "initial": "086bf821c52eb50f39721b0a77b159ea1ef0fa9aff719a0dd8b6ea512f724bf7",
+        "trace": "bb081f81e8f31764cbaeea138876e6fa2ed02d883471150737a88a5a8b4fa5d9"
+      },
+      "flag": "--cartesian-drift-hlld-v1",
+      "optimized": {
+        "workflow": "91f85a8e-8a58-4f21-b3cf-6c678d853e60",
+        "build": {
+          "parent": "94e079d2-62cc-4298-a6d3-07a4db0986ec",
+          "source": "bdeda42e1fe3b927bb801c13f9463e585b6014a8",
+          "binary_sha256": "63e9d56a7dbf096a6d861732912e1fdd1ec0e801035b128f0f86d9c4b3e6e126"
+        }
+      }
+    },
+    "vortex-n32-rigid-rest": {
+      "original": {
+        "workflow": "ba5a0d3e-e750-4aa7-9a0e-99355fd4aa90",
+        "build": {
+          "parent": "1cd17e7c-758d-4dc9-a12e-89353eabb804",
+          "source": "c91fe98cb9792c8950061c2ebed6df7feae3923b",
+          "binary_sha256": "71901d2770cc2c2a05b7d79c1ab42460094a4ae1293ce29f8e04fdbd27f7d6ad"
+        }
+      },
+      "stages": 6144,
+      "sha256": {
+        "initial": "fed61b1f8b96094eabce92b6794fe101abc7dded016427bdfbde9a09aaf3b2f1",
+        "trace": "a469d1e1e04a5a7c17b211c189f79377a05dcc2bc388a3984c6f884a0ca0866b"
+      },
+      "flag": "--cartesian-drift-hlld-v1",
+      "optimized": {
+        "workflow": "491d5e72-47bd-4de5-b369-93c651af1efc",
+        "build": {
+          "parent": "94e079d2-62cc-4298-a6d3-07a4db0986ec",
+          "source": "bdeda42e1fe3b927bb801c13f9463e585b6014a8",
+          "binary_sha256": "63e9d56a7dbf096a6d861732912e1fdd1ec0e801035b128f0f86d9c4b3e6e126"
+        }
+      }
+    }
+  }
+}

@@ -62,6 +62,7 @@ dependencies = [
  "galaxy-types",
  "libm",
  "mhd-core",
+ "mhd-io",
  "mhd-parallel",
  "mhd-vector-pot",
  "moving-mesh",

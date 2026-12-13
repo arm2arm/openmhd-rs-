@@ -1,0 +1,27 @@
+{
+  "workflow": "ee331b23-d627-4bae-944f-a9d21de2a02b",
+  "status": "failed",
+  "report": {
+    "case": {
+      "binary_sha256": "93d8a53fb79fdb5cd212ec3831f2b128cd699263b5b75e3d3dcce72d5b835217",
+      "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+      "motion": "centroid",
+      "n": 32,
+      "parent": "87f94b82-2a94-434a-b587-0431694144a9",
+      "problem": "sod",
+      "source": "184ffe86d012e90172600665f0ebacda6b6c348f",
+      "threads": 4
+    },
+    "elapsed": 271.05939121503616,
+    "rows": 1038,
+    "status": 1,
+    "stderr": "Error: PeriodicFitDecisionUnresolved\n",
+    "raw": "f7a91a525b9be336ffe79072dcbc70511f32b926e88c1052bd17ec6f89ab9755",
+    "compressed": "24c758684602677d397dfa70b319ee3812849db4a85deee3c64b16dbe917e841"
+  },
+  "last_accepted_step": 206,
+  "last_accepted_time": 0.05029296875,
+  "last_saved_frame": 200,
+  "min_width_in_h": 0.5216632762690665,
+  "radius_in_h": 2.0125040523934534
+}

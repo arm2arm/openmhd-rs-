@@ -1901,3 +1901,146 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **19:00:38 · Orca (owner answer to item 15, events e377/e378, UTC time recorded when filed)**
 
 > Run on REANA
+
+**23:20:31 · Codex (user, in this session)**
+
+> go over project,  look the goal and roadmap if tge main code implementation is done right and the goals are not diverged, we wanted to develop openmhd-rs in rust the arepo like recent Springers paper version , we are almost  done but gravity, multi timestepping and mpi parallelization hsing piano-hylbert filling  curves for workloadbala cing in laraljel mode. project: https://github.com/arm2arm/openmhd-rs-  review and how we want forward and implement all futures what we planned.
+
+## 2026-12-12
+
+**00:26:36 · Codex (user, in this session)**
+
+> go ahead with your recommended plan, first fix all 6 failed 3D MHD validation cases and test on REANA, then continue with individual timesteps, MPI parallelization and gravity until we finish the roadmap.
+
+**09:20:26 · Codex (user, in this session)**
+
+> you can also use for runs nnewl2 cluster with 2 nodes in idle. the reana nodes are slower than nnewl2 nodes: nnew001-nnew002
+
+**10:29:34 · Codex (user, in this session, approximate UTC)**
+
+> what stage are we developing? is roadmap completness updated?
+
+**10:30:03 · Codex (user, in this session, approximate UTC)**
+
+> hood keep going
+
+**10:30:22 · Codex (user, in this session, approximate UTC)**
+
+> hood==good(was a mistake)
+
+**10:47:15 · Codex (owner reply to the question on 64³ vortex runs forecast above 24 hours after staging)**
+
+> Approve the longer runs with checkpoints and the existing failure stops
+
+**11:40:52 · Codex (user, in this session, approximate UTC)**
+
+> any progress?
+
+**11:52:50 · Codex (user, in this session, approximate UTC)**
+
+> can u analyze development process and progress,  looks things are going slow, where we can speed up?
+
+**12:34:14 · Codex (user, in this session, approximate UTC)**
+
+> can u show any plots of progress?
+
+**14:20:35 · Codex (user, in this session, approximate UTC)**
+
+> how is progress in Self-gravity and Individual timesteps
+
+**14:36:09 · Codex (user, in this session, approximate UTC)**
+
+> can u show that regulirized adaptive moving mesh simulations are working and captioring the density waves, shocks etc.  or do we need still to develop further to simulate gravity collapse of large scale structures with gas and dm?
+
+**20:07:42 · Codex (user, in this session, approximate UTC)**
+
+> I recovered the [3D self-gravitating gas movie]([local project path]/docs/images/m4_pilots_20261212/evrard-pilot-indexed-six-hour.mp4)  is wrong, hopefully lather you can implement it right
+
+**20:19:55 · Codex (user, in this session, approximate UTC)**
+
+> concentrate on your plan do not spend rtime on correcting 100 cloud stars test
+
+**20:28:36 · Codex (user, in this session, approximate UTC)**
+
+> review and how we want forward and implement all futures what we planned. show all developments progress and status and plans
+
+**20:33:33 · Codex (user, in this session, approximate UTC)**
+
+> can u estimate when we can  be able to run fully large scale cosmological simulation with gas and dm  with multilevel timestepping
+
+**20:39:14 · Codex (user, in this session, approximate UTC)**
+
+> with adaptive cells initially probably you should start with 64^3 particles, then it should follow collapse, like in SPH like but with refined moving cells like in arepo.  the gavity must be calculated by BHTree(octree) large scales with multipole expansion PM methods.
+
+**20:43:07 · Codex (user, in this session, approximate UTC)**
+
+> I am worried that you are developing project right, as a test can you show 64^2 2d simulation for collapting 50Mpc/h cosmological box structures.
+
+**20:56:01 · Codex (user, in this session, approximate UTC)**
+
+> add gas particles and in plots show gas refined grids with moving mesh voronoi lloyd regularised meshes
+
+**21:08:37 · Codex (user, in this session, approximate UTC)**
+
+> run tests on nnewl2 cluster in mpi parallel  we have 96 cores free
+
+**22:16:00 · Codex (user, in this session, approximate UTC)**
+
+> if any changes in "Current implementation status" show table again if not keep implementing
+
+**22:27:20 · Codex (user, in this session, approximate UTC)**
+
+> Current implementation status
+
+**22:28:18 · Codex (user, in this session, approximate UTC)**
+
+> are u going to implement this as well soon: 64³ gas + 64³ dark matter
+> Open
+
+**22:34:00 · Codex (user, in this session, approximate UTC)**
+
+> just side project similar to 2d gas+dm simulation, run 2 disk galaxies merget each 10kgas 10k dm , nfw profile and mw like  disks are separated like mw and andromeda, merge them till they fully  merged run fully on 48 or 96 cores , render similarly like on gas+dm case.
+
+**22:39:27 · Codex (user, in this session, approximate UTC)**
+
+> ok separate work: update the knowledge graph information on our code, add recent developments reports and progress there, once ready,  pu/update  it on our  arm2arm blogpost on GitHub
+
+**23:23:50 · Codex (user, in this session, approximate UTC)**
+
+> put  galaxy merger movie and results on blog in arm2arm github
+
+**23:26:07 · Codex (user, in this session, approximate UTC)**
+
+> the blogpost is not updated , can u check
+
+**23:39:40 · Codex (user, in this session, approximate UTC)**
+
+> So how is the full implementation progressing? Have we achieved our goals? if not go ahead with our best  plan
+
+## 2026-12-13
+
+**00:02:21 · Codex (user, in this session, approximate UTC)**
+
+> in parallel  check the plan and roadmap on O. Gressels et al methods and papers implementation on proto planetary disks... or so...
+
+**00:42:35 · Codex (user, in this session, approximate UTC)**
+
+> "Current implementation status" looks good,  keep implting until all is green
+
+**01:52:50 · Codex (user, in this session, approximate UTC)**
+
+> usually you can use nnewl2 cluster we have  96 cores free
+
+**02:09:10 · Codex (user, in this session, approximate UTC)**
+
+> is code has restart files?
+
+**02:12:00 · Codex (user, in this session, approximate UTC)**
+
+> keep going until all green
+
+**07:24:43 · Codex (user, in this session, approximate UTC)**
+
+> Current implementation status shows Moving Voronoi mesh
+> 🟡 and Individual timesteps
+> 🟡 implement them till green

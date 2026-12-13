@@ -1,0 +1,51 @@
+{
+  "build": {
+    "parent": "dab9dc3e-b862-408f-b5fb-07f181432e2e",
+    "source": "bfb699b5186480eaeefe52b3917f46c760f6154f",
+    "binary_sha256": "a7833e2444f1fc6ede7ba6108d9c03d8477162779cf18d111e57cbe1df660f53"
+  },
+  "flag": "--cartesian-mass-frame-v1",
+  "endpoints": 0,
+  "cases": {
+    "blast-n64-fixed": {
+      "workflow": "89fc25ae-3c86-491a-ad3e-f76893de4950",
+      "trace": "599f2461e8ec4d76a95a1a718261aff205ce6d9a011ff5a881b4ca55d12998a2",
+      "seconds_including_startup": 73.76538079301827,
+      "peak_rss_kib": 9700280,
+      "checkpoint": "264984df04420a93030255bd027852d2575dc0d3bb705b0966c3471816c0b9bf",
+      "checkpoint_bytes": 41943621,
+      "steps": 4,
+      "end_time": 7.8125e-05
+    },
+    "blast-n64-rigid": {
+      "workflow": "685818df-11fc-4a07-b91e-844aba283ce1",
+      "trace": "3f23dbd64eda7ce6838c9344f042f0482696abb812ad5372d53e1ba789c9cb35",
+      "seconds_including_startup": 167.04939004778862,
+      "peak_rss_kib": 9807608,
+      "checkpoint": "d2b9e71bc6f15e09741fec6771d9f1c648288f6c763e12c9e5e585c199149bdb",
+      "checkpoint_bytes": 41943621,
+      "steps": 4,
+      "end_time": 7.8125e-05
+    },
+    "vortex-n64-fixed": {
+      "workflow": "e701c1af-d430-47b4-af51-d73c813c17b6",
+      "trace": "60b3f5864ae198a0301cf4ae0368c07eb1f9ef446691bd2623b8c55ffc6a709d",
+      "seconds_including_startup": 168.43536291038617,
+      "peak_rss_kib": 9584644,
+      "checkpoint": "0a7ce325af04dc5bab2ab3d2906198ff789c1bc5e60514f34ea4b28606dfa3ee",
+      "checkpoint_bytes": 41943621,
+      "steps": 4,
+      "end_time": 0.0006510416666666666
+    },
+    "vortex-n64-rigid": {
+      "workflow": "10bfd1aa-22cb-48ec-a992-c28e88884a09",
+      "trace": "a7ff0f31e71be2b107e1c71dd5bb881800237ea9ebaf53145c5888f51e08bb2b",
+      "seconds_including_startup": 34.69708232599078,
+      "peak_rss_kib": 10188728,
+      "checkpoint": "96e2ba7311e310424d6f65c6dd6621aea627d60471cd86022505b3070d79de4e",
+      "checkpoint_bytes": 41943621,
+      "steps": 4,
+      "end_time": 0.0006510416666666666
+    }
+  }
+}

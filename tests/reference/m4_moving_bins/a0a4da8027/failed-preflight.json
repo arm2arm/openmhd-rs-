@@ -1,0 +1,25 @@
+{
+  "source": "a0a4da80276709b708a24db87a2ec597a7f1a1a8",
+  "snapshot": "833cb04facb6dc81057de88695475e9415616b3fceb813d97c9eb74c0d6f6e7e",
+  "build_sha256": "649595eec8fc5a2027e23e7e45dc6cbce49d253d506222bf983a8885c9669b7b",
+  "workflow": "fd6eef3d-0881-41c0-bd50-f3ad5a1f572d",
+  "status": "failed",
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--release",
+    "-p",
+    "mhd-vector-pot",
+    "--lib",
+    "moving3::local_steps::"
+  ],
+  "command_status": 101,
+  "log_sha256": "b5fd678d69b5a7a83b62c9dce2535495fce3c69cf2d5ae71026c8119fa90eee6",
+  "output": [
+    "test moving3::local_steps::moving_tests::mixed_lloyd_motion_uses_the_accepted_flow_and_reselects_velocities ... FAILED",
+    "assertion failed: w.values().all(|v| v[1].abs() < 1e-11 && v[2].abs() < 1e-11)",
+    "test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 120 filtered out; finished in 29.05s"
+  ],
+  "reason": "Mixed transverse pressure quadrature failed on the second interval."
+}

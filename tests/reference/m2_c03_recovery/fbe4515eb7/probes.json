@@ -1,0 +1,51 @@
+{
+  "build": {
+    "parent": "b58aff25-7cf9-483e-87d6-5fcf35e3735d",
+    "source": "fbe4515eb7b359de823ec45d5f96b88f9db118dd",
+    "binary_sha256": "78cf5982d069da780f4d8373a2fc4fbe032b23f68f5e362758f20a09dfe843c3"
+  },
+  "flag": "--cartesian-slip-hlld-v1",
+  "endpoints": 0,
+  "cases": {
+    "blast-n64-fixed": {
+      "workflow": "63848363-2b9c-4eeb-a396-135b3537fcaf",
+      "trace": "a82cea1a2f7e7085b91df33c0c8df802992dd30c07a2d6abcd34d6726f421cc8",
+      "seconds_including_startup": 32.1531489569461,
+      "peak_rss_kib": 9343788,
+      "checkpoint": "2319d7901635896ec350a204c47e752f04cfeae530b16b78f8e5afcb1848b348",
+      "checkpoint_bytes": 41943620,
+      "steps": 4,
+      "end_time": 7.8125e-05
+    },
+    "blast-n64-rigid": {
+      "workflow": "61f81b2b-cd56-413e-ac9e-49298eac2f57",
+      "trace": "b9bc6feae63b025f1ea6f3efccc0351c4c01836a7f49bd860a296a02750bb0d6",
+      "seconds_including_startup": 33.32921788201202,
+      "peak_rss_kib": 9344132,
+      "checkpoint": "a0665ee1f140837e05f8c405ae72f2b2e651bf5eda931b599ca739be36c23085",
+      "checkpoint_bytes": 41943620,
+      "steps": 4,
+      "end_time": 7.8125e-05
+    },
+    "vortex-n64-fixed": {
+      "workflow": "5f7a91d2-fb73-481b-af27-8f281014c5e0",
+      "trace": "5ca36f642767f3fc1a0e9c7e02b5cfaf5e3f7f6b012b815a125ccf07fb3e467a",
+      "seconds_including_startup": 76.04907545913011,
+      "peak_rss_kib": 9449860,
+      "checkpoint": "8c33ecb37adb314abe89be05b532530ef17312cd5be76fd7c45f6907592750a6",
+      "checkpoint_bytes": 41943620,
+      "steps": 4,
+      "end_time": 0.0006510416666666666
+    },
+    "vortex-n64-rigid": {
+      "workflow": "1171f063-3986-462c-97ec-0f484c999dba",
+      "trace": "9ad7d5a455d5c19df9219a4094732460b22b6a74d2dab887c61470ef99c6847d",
+      "seconds_including_startup": 31.562447206990328,
+      "peak_rss_kib": 9454268,
+      "checkpoint": "cf6c25455293bbb1ba3a21caf2a42a13d029e1c00d68964b5feea3ebf685b137",
+      "checkpoint_bytes": 41943620,
+      "steps": 4,
+      "end_time": 0.0006510416666666666
+    }
+  }
+}

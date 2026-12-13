@@ -1,0 +1,327 @@
+{
+  "65e260a4fe": {
+    "tests": {
+      "workflow": "c4dab9a0-339b-4c64-9445-96e264f13fdc",
+      "build_sha256": "b1fbaa82eb94cbd913de102865d075d62ec0a9fec97eba5d99f9ecce849ffec4",
+      "source": "65e260a4fecf7e695981ee702c53ebac73182c6f",
+      "snapshot": "8175070c0bd0438466ec96fde5c1bd5e5513954345143ffc5a2f55d52a7afba1",
+      "commands": [
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--manifest-path",
+            "apps/openmhd-mpi/Cargo.toml",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--no-fail-fast"
+          ],
+          "sha256": "a5db5c1ce4401f019fe25ee1c063184c03e5c2735b95939d7adbec382838a44b",
+          "status": 0
+        }
+      ],
+      "test_environment": {},
+      "tests": {
+        "passed": 4,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "strict_build": {
+      "workflow": "2378e51f-b888-4210-8a30-cb45184e1fb4",
+      "build_sha256": "16115e992994ead98b657106b7876a214acda48377d2f06ae63e389657d94869",
+      "source": "65e260a4fecf7e695981ee702c53ebac73182c6f",
+      "snapshot": "91eba3367c65a8c79cbcfc9510f1ad5349f35979ed73ca071d3170b444b3045e",
+      "commands": [
+        {
+          "command": [
+            "cargo",
+            "fmt",
+            "--manifest-path",
+            "apps/openmhd-mpi/Cargo.toml",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0
+        },
+        {
+          "command": [
+            "mpiexec",
+            "--version"
+          ],
+          "sha256": "0a64e83bf7b04e178aa33c6ba6526c6b39c1829f135b35d3fca9c2bb12a5a1de",
+          "status": 0
+        },
+        {
+          "command": [
+            "cargo",
+            "clippy",
+            "--manifest-path",
+            "apps/openmhd-mpi/Cargo.toml",
+            "--locked",
+            "--all-targets",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "sha256": "ad25f8c7514a2e8fdf127fbe1a7ce3e29d0ef35dd55e6b5ee796da2702c3787e",
+          "status": 101
+        }
+      ],
+      "failed_lint": "clippy::format_collect"
+    }
+  },
+  "175e816f04": {
+    "tests": {
+      "workflow": "421f654b-0fdf-4202-a37a-07580092d016",
+      "build_sha256": "e05dfa862d8da5d3d90cebd9397398a1a92ad38ed4b39d875391adb90f38bec2",
+      "source": "175e816f041620ef767c89f58e7755fdeb2fc4ee",
+      "snapshot": "8013e599a8ea60965e628c5761fc6582e6a1a972b5ca718422e9e839e6c0accc",
+      "commands": [
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--manifest-path",
+            "apps/openmhd-mpi/Cargo.toml",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--no-fail-fast"
+          ],
+          "sha256": "f41747a8ad4324139b8e0f873a5a81ed73fd707584533c5ba8d2c4970f2f05d5",
+          "status": 0
+        }
+      ],
+      "test_environment": {},
+      "tests": {
+        "passed": 4,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "strict_build": {
+      "workflow": "3c2c316f-bc24-4998-bcd6-146680f53c78",
+      "build_sha256": "666c6002e2bac3e716c895c6481987de6e3374d405ab9e10c615cdce83404850",
+      "source": "175e816f041620ef767c89f58e7755fdeb2fc4ee",
+      "snapshot": "1596e3fbf2330d997cdca2c65e7df38a48d7e65e74a48a01a993e3c89899fba5",
+      "commands": [
+        {
+          "command": [
+            "cargo",
+            "fmt",
+            "--manifest-path",
+            "apps/openmhd-mpi/Cargo.toml",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0
+        },
+        {
+          "command": [
+            "mpiexec",
+            "--version"
+          ],
+          "sha256": "0a64e83bf7b04e178aa33c6ba6526c6b39c1829f135b35d3fca9c2bb12a5a1de",
+          "status": 0
+        },
+        {
+          "command": [
+            "cargo",
+            "clippy",
+            "--manifest-path",
+            "apps/openmhd-mpi/Cargo.toml",
+            "--locked",
+            "--all-targets",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "sha256": "4bbce45563c36bd241760800528b79a00fec132e5a68afaa934d706eef332a1d",
+          "status": 101
+        }
+      ],
+      "failed_lint": "clippy::format_collect"
+    }
+  },
+  "042b43b51e": {
+    "tests": {
+      "workflow": "791e83f5-5da8-4119-bf22-c088f3675542",
+      "build_sha256": "397698362e903ea2fb94a279e5a02f586c8e1444fde7e88583862bced0f76afc",
+      "source": "042b43b51e81e8506bad414e9616333e70bb3f8c",
+      "snapshot": "ad166439261aa4dc92556e31e64a2bf8f98371aa73ae4ecadefe4e15f56a339a",
+      "commands": [
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--manifest-path",
+            "apps/openmhd-mpi/Cargo.toml",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--no-fail-fast"
+          ],
+          "sha256": "55e02f61493a9216a496b2fbc85e6b51909cf8caa22b120a88bfd4f26dd667da",
+          "status": 0
+        }
+      ],
+      "test_environment": {},
+      "tests": {
+        "passed": 4,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "strict_build": {
+      "workflow": "7269f302-9bc8-402c-a68b-186b40c8811a",
+      "build_sha256": "37fdb56b88fe696723cf506cfe212977a424e2ceca92fcac1b5e132aee1d9c95",
+      "source": "042b43b51e81e8506bad414e9616333e70bb3f8c",
+      "snapshot": "2a957d0ee6308fcfc7bff65106cc6ba2932461d84f0b33b791fdd7c6a88c8563",
+      "commands": [
+        {
+          "command": [
+            "cargo",
+            "fmt",
+            "--manifest-path",
+            "apps/openmhd-mpi/Cargo.toml",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0
+        },
+        {
+          "command": [
+            "mpiexec",
+            "--version"
+          ],
+          "sha256": "0a64e83bf7b04e178aa33c6ba6526c6b39c1829f135b35d3fca9c2bb12a5a1de",
+          "status": 0
+        },
+        {
+          "command": [
+            "cargo",
+            "clippy",
+            "--manifest-path",
+            "apps/openmhd-mpi/Cargo.toml",
+            "--locked",
+            "--all-targets",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "sha256": "536419aec6bcc08427975d58990b865ec289bb115d22069ee34ba84c1dd9e8bb",
+          "status": 101
+        }
+      ],
+      "failed_lint": "clippy::format_collect"
+    }
+  },
+  "3884ed1340": {
+    "tests": {
+      "workflow": "43015a1e-18d4-47ad-b7c1-18f0bd1b6d0e",
+      "build_sha256": "88ad6c3c7c28c5cf666707a7cd51604cfb9546b1ea28bba57d59d85a83e78183",
+      "source": "3884ed134096e32a557f28a735b946738e60c733",
+      "snapshot": "e3f4eb6f0bbf39c38be84a736a17e72bf5d49b30bc4210dd64d8b5568e1afefa",
+      "commands": [
+        {
+          "command": [
+            "cargo",
+            "test",
+            "--manifest-path",
+            "apps/openmhd-mpi/Cargo.toml",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--no-fail-fast"
+          ],
+          "sha256": "6ffecfd015004befd5e0053e48cef3b53089c849f27dfe2c6efbf3356c4f13b4",
+          "status": 0
+        }
+      ],
+      "test_environment": {},
+      "tests": {
+        "passed": 4,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "strict_build": {
+      "workflow": "b3890038-d586-4500-8b16-97732b44022e",
+      "build_sha256": "cd014c9956dea0394b019e17db865579580f7ed7d4b96858403955c031d7b390",
+      "source": "3884ed134096e32a557f28a735b946738e60c733",
+      "snapshot": "ca77f52251937fbc2dca83bd2562651cff5e55c7038597b8603a006ad512b044",
+      "commands": [
+        {
+          "command": [
+            "cargo",
+            "fmt",
+            "--manifest-path",
+            "apps/openmhd-mpi/Cargo.toml",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0
+        },
+        {
+          "command": [
+            "mpiexec",
+            "--version"
+          ],
+          "sha256": "0a64e83bf7b04e178aa33c6ba6526c6b39c1829f135b35d3fca9c2bb12a5a1de",
+          "status": 0
+        },
+        {
+          "command": [
+            "cargo",
+            "clippy",
+            "--manifest-path",
+            "apps/openmhd-mpi/Cargo.toml",
+            "--locked",
+            "--all-targets",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "sha256": "b47657813fea4c2197cc02357de6510fddc97960fe74446d2deae93a478eb30b",
+          "status": 0
+        },
+        {
+          "command": [
+            "cargo",
+            "build",
+            "--manifest-path",
+            "apps/openmhd-mpi/Cargo.toml",
+            "--locked",
+            "--release"
+          ],
+          "sha256": "3f8be6ccff495a4cd68ecc3af6d0073eb3a1c80b7a1f831bb817d187a4a0f552",
+          "status": 0
+        },
+        {
+          "command": [
+            "ldd",
+            "openmhd-mpi"
+          ],
+          "sha256": "582c43730eb1239363607df2740060d8504555c1d0edb31801abaea325a9e8cc",
+          "status": 0
+        }
+      ],
+      "test_environment": {},
+      "tests": {
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0
+      }
+    }
+  }
+}

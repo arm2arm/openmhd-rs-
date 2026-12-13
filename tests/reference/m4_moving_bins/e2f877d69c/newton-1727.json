@@ -1,0 +1,185 @@
+{
+  "revision": "e2f877d69cd85eca953dbef33efa53e726c98213",
+  "toolchain": [
+    "rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-4.el9_9)",
+    "cargo 1.97.1 (c980f4866 2026-06-30) (Red Hat 1.97.1-4.el9_9)",
+    "mpirun (Open MPI) 5.0.10"
+  ],
+  "hashes": {
+    "mve2f877d69c.sh": "7f56c3cd53626518c7f0073fdaa32862f733c7e0b4820869dc4e2c5a6f5b1e8e",
+    "mve2f877d69c-source.tar.gz": "2eb4a53264bbeace81f8f0f7da9cf0f6f520aef06f8d6da08d9494d9bd1694c7",
+    "move-parallel.py": "7bf3919e0dbe7b03bbe9eb3ab71aec8f9198d5b5ce8f4db5212a460f23c82dce",
+    "affinity.py": "4708009147c30a053045527737d739bced9e4e5d3f850135b691572b2e59b8de"
+  },
+  "binary": "ff4bde5bd7c1b3d8c687ae4aac76e75ef33c646b9952578ef51818a77d396727",
+  "cases": [
+    {
+      "problem": "wave",
+      "mode": "equal",
+      "direct": {
+        "ranks": 96,
+        "threads": 1,
+        "events": 2,
+        "pending": 0,
+        "seconds": 7.025487710983725,
+        "work": 6144,
+        "work_range": [
+          56,
+          76
+        ],
+        "received": 90178560,
+        "pressure": 0.08947894298506621,
+        "gcl": 1.77370475386696e-14,
+        "budget": 6.055761952500819e-15,
+        "solves": 6144,
+        "same_as_serial": true,
+        "checkpoint": "aa1830659f6f18a1085caf7ce29194d7ccece9d2c8e9e8b19015c52966cec463"
+      }
+    },
+    {
+      "problem": "wave",
+      "mode": "mixed",
+      "prefix": {
+        "ranks": 4,
+        "threads": 24,
+        "events": 2,
+        "pending": 128,
+        "seconds": 3.368480658013141,
+        "work": 3072,
+        "work_range": [
+          766,
+          770
+        ],
+        "received": 1419456,
+        "pressure": 0.08922890385026347,
+        "gcl": 1.1544136977471584e-14,
+        "budget": 5.046468293750682e-15,
+        "solves": 3072,
+        "same_as_serial": true,
+        "checkpoint": "691391c180db54a7b4442a2f803e23b5432690766ce7ee63dc69dbfd1ac3c626"
+      },
+      "restart": {
+        "ranks": 96,
+        "threads": 1,
+        "events": 6,
+        "pending": 0,
+        "seconds": 9.32938522400218,
+        "work": 9216,
+        "work_range": [
+          84,
+          114
+        ],
+        "received": 135267840,
+        "pressure": 0.08939602065708127,
+        "gcl": 3.992214002083692e-14,
+        "budget": 6.5604087818758874e-15,
+        "solves": 9216,
+        "same_as_serial": true,
+        "checkpoint": "d09a7e6727b68bf55eb4d5ffd1f7b64a97df57cbac107b9771880fe45a58a001"
+      },
+      "direct": {
+        "ranks": 96,
+        "threads": 1,
+        "events": 8,
+        "pending": 0,
+        "seconds": 9.329595126997447,
+        "work": 12288,
+        "work_range": [
+          112,
+          152
+        ],
+        "received": 180357120,
+        "pressure": 0.08922890385026347,
+        "gcl": 3.992214002083692e-14,
+        "budget": 6.5604087818758874e-15,
+        "solves": 12288,
+        "same_as_serial": true,
+        "checkpoint": "d09a7e6727b68bf55eb4d5ffd1f7b64a97df57cbac107b9771880fe45a58a001"
+      }
+    },
+    {
+      "problem": "gas",
+      "mode": "equal",
+      "direct": {
+        "ranks": 96,
+        "threads": 1,
+        "events": 2,
+        "pending": 0,
+        "seconds": 7.125310534989694,
+        "work": 6144,
+        "work_range": [
+          56,
+          76
+        ],
+        "received": 90178560,
+        "pressure": 0.9974801831518532,
+        "gcl": 2.1305144596259136e-14,
+        "budget": 5.288831326524791e-15,
+        "solves": 9216,
+        "same_as_serial": true,
+        "checkpoint": "bdafecba3d2fe1d17af2ca78835fbaadcca39e2ddb1582f260d5b6fef254fc89"
+      }
+    },
+    {
+      "problem": "gas",
+      "mode": "mixed",
+      "prefix": {
+        "ranks": 4,
+        "threads": 24,
+        "events": 2,
+        "pending": 256,
+        "seconds": 3.1183387780038174,
+        "work": 3072,
+        "work_range": [
+          766,
+          770
+        ],
+        "received": 1419456,
+        "pressure": 0.9993680093861161,
+        "gcl": 2.1310684781383286e-14,
+        "budget": 8.520894914956608e-15,
+        "solves": 4608,
+        "same_as_serial": true,
+        "checkpoint": "271345e74e78c4fcc0e4067006379880641ac94045d9a01a74491dc7a90de284"
+      },
+      "restart": {
+        "ranks": 96,
+        "threads": 1,
+        "events": 6,
+        "pending": 0,
+        "seconds": 8.327778762002708,
+        "work": 9216,
+        "work_range": [
+          84,
+          114
+        ],
+        "received": 135267840,
+        "pressure": 0.9974827840967705,
+        "gcl": 2.8410570498873898e-14,
+        "budget": 8.770761894538737e-15,
+        "solves": 10752,
+        "same_as_serial": true,
+        "checkpoint": "f0b4c345ce7cae97d7e3b7c24cee67ce627a0ab28b990a6288f90be2dc405a89"
+      },
+      "direct": {
+        "ranks": 96,
+        "threads": 1,
+        "events": 8,
+        "pending": 0,
+        "seconds": 8.428135088994168,
+        "work": 12288,
+        "work_range": [
+          112,
+          152
+        ],
+        "received": 180357120,
+        "pressure": 0.9974827840967705,
+        "gcl": 2.8410570498873898e-14,
+        "budget": 8.770761894538737e-15,
+        "solves": 15360,
+        "same_as_serial": true,
+        "checkpoint": "f0b4c345ce7cae97d7e3b7c24cee67ce627a0ab28b990a6288f90be2dc405a89"
+      }
+    }
+  ]
+}

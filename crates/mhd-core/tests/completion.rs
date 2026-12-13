@@ -19,6 +19,7 @@ fn source(f: FaceFlux, u: Vec3) -> Vec3 {
     let ub = cross(u, f.magnetic);
     std::array::from_fn(|k| f.electromotive[k] - ub[k])
 }
+#[track_caller]
 fn close(a: Vec3, b: Vec3) {
     for k in 0..3 {
         assert!((a[k] - b[k]).abs() <= 1e-11, "{a:?} != {b:?}");
@@ -75,9 +76,12 @@ fn completion_is_continuous_covariant_and_preserves_conservative_fluxes() {
                 for k in 0..5 {
                     assert!((f.fluid[k] + reversed.fluid[k]).abs() < 1e-11);
                 }
-                let boosted = |mut q: Primitive| {
-                    q.velocity = std::array::from_fn(|k| q.velocity[k] + boost[k]);
-                    q
+                // Keep the boost and rotation independent. In optimized test
+                // builds the in-place closure left the left state boosted for
+                // the subsequent rotation (see docs/CI_SPEEDUP.md).
+                let boosted = |q: Primitive| Primitive {
+                    velocity: std::array::from_fn(|k| q.velocity[k] + boost[k]),
+                    ..q
                 };
                 close(
                     s,
@@ -91,10 +95,12 @@ fn completion_is_continuous_covariant_and_preserves_conservative_fluxes() {
                         std::array::from_fn(|k| aux[k] + boost[k]),
                     ),
                 );
-                let rotated = |mut q: Primitive| {
-                    q.velocity = rotate(q.velocity);
-                    q.magnetic = rotate(q.magnetic);
-                    q
+                assert_eq!(l.velocity, [0.20168128073437985, -0.1 + vn, 0.04]);
+                assert_eq!(r.velocity, [0.19831871926562015, -0.1 + vn, 0.04]);
+                let rotated = |q: Primitive| Primitive {
+                    velocity: rotate(q.velocity),
+                    magnetic: rotate(q.magnetic),
+                    ..q
                 };
                 close(
                     rotate(s),

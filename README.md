@@ -6,9 +6,33 @@ An independent implementation of the ideal-MHD method described by
 [Springel, Mayer & Pakmor (2026)](https://arxiv.org/abs/2609.35989),
 with conservative gas dynamics and a magnetic field reconstructed from a
 cell-centred vector potential. The project uses Rust 2024 and `f64`, with
-MPI spatial ownership and Rayon thread teams for the mesh, magnetic operators,
-conservative evolution and direct gravity. [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
-It is independently written, rather than an AREPO fork.
+Rayon thread teams and MPI spatial ownership for geometry, 3D field
+operators, 2.5D evolution and direct gravity. Both the [synchronized 3D pilot](benchmarks/m4/drift-steps/slurm/README.md)
+and [moving cells with individual clocks](benchmarks/m4/moving-bins/RESULTS.md#mpi-and-work)
+distribute face solves and keep the remaining state on each rank. [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
+
+**Current scientific status.** The periodic fixed/rigid 2.5D reference and
+selected 3D geometry, operator and wave tests passed within their registered
+scope. The [Drift recovery](tests/reference/m2_c03_recovery/bdeda42e1f/outcome.json)
+passed all six previously failed checks in a single 28-case REANA
+campaign on regular fixed and rigid-rest grids. This remains an
+opt-in method.
+
+[Moving Voronoi mesh and individual timesteps](benchmarks/m4/moving-bins/RESULTS.md)
+now work together on smooth periodic 3D paths. The implementation uses
+fluid-driven Lloyd corrections, four dyadic time levels, conservative
+face exchanges and checkpoint restart with pending flux. Time refinement
+of a prescribed moving wave passed. The [wave and shock profiles](docs/images/moving-clocks-profiles.png)
+show actual generator trajectories and analytical gas solutions.
+General deformation through repeated
+changes of neighbours and conservative 3D refinement remain open.
+
+[Development status and implementation order](docs/DEVELOPMENT_STATUS.md) ·
+[Current roadmap and case evidence](docs/ROADMAP.md#current-progress-13-december-2026) ·
+[Paper-to-code review and next steps](docs/SOLVER_REVIEW.md) ·
+[C03 results](benchmarks/m2/c03/RESULTS.md) ·
+[REANA recovery experiments](benchmarks/m2/c03/RECOVERY.md). This is an independent solver,
+developed without AREPO source.
 
 [Illustrated overview](docs/OVERVIEW.md) · [Results](#results-at-a-glance) · [The formalism](#the-formalism) ·
 [Code and execution](#code-and-execution) · [Roadmap](docs/ROADMAP.md) ·
@@ -21,6 +45,55 @@ one cell highlighted. This independent kinematic illustration has no fluid
 or magnetic evolution. [Static figure, renderer and provenance](docs/MESH_MOTION_3D_PREVIEW.md).*
 
 ## Results at a glance
+
+**Gas and dark matter in 3D.** The three [early growth tests](benchmarks/cosmology/coupled-box/RESULTS.md#fixed-grid-growth-at-64-cells-per-axis)
+with 64³ gas cells and 64³ particles passed on REANA. The gas sites
+are fixed in comoving coordinates. Both species share the same steps.
+The largest growth error was below 0.039%. All three
+[midpoint restarts](benchmarks/cosmology/coupled-box/RESULTS.md#restart-from-a-saved-large-grid)
+reproduced the final files byte for byte. [Checkpoint and restart guide](docs/CHECKPOINT_RESTART.md).
+
+[![64³ gas and particle growth against two-fluid theory](docs/images/c2_coupled_20261213/scale64.png)](benchmarks/cosmology/coupled-box/RESULTS.md)
+
+The [8³ sheet](benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing)
+reproduced its first particle crossing across 96 MPI ranks and a
+change of layout at restart. [Energy and pressure](benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity)
+remain unresolved in collapse. A separate [plane-symmetric comparison](benchmarks/cosmology/coupled-box/RESULTS.md#gas-reconstruction-on-the-same-layer-force)
+found similar gas compression with two reconstructions. Both failed the
+16³ heating check. All four [32³ runs](benchmarks/cosmology/coupled-box/RESULTS.md#spatial-comparison-at-fixed-softening)
+kept positive pressure and showed central heating. Some cells lost
+entropy, and the heat changed substantially with spatial resolution.
+Adaptive 3D cosmology is open.
+
+[![Gas compression, entropy and dark matter streams at two resolutions](docs/images/c2_coupled_20261213/spatial.png)](benchmarks/cosmology/coupled-box/RESULTS.md#spatial-comparison-at-fixed-softening)
+
+**Adaptive gas and dark matter.** Starting with 64² moving gas cells
+and 64² dark-matter particles, a 50 Mpc/h planar model reached 4,918
+gas cells at redshift zero. Gas and dark matter share periodic PM
+gravity. The experiment uses one global clock.
+[Movie](docs/images/c1_gas_20261212/gas.mp4) ·
+[Insertion control](docs/images/c1_gas_20261212/refinement.png) ·
+[Method and measurements](benchmarks/cosmology/planar-gas/README.md) ·
+[96-core MPI comparisons](benchmarks/cosmology/planar-gas/slurm/README.md).
+
+[![Dark matter and the measured gas Voronoi mesh](docs/images/c1_gas_20261212/evolution.png)](benchmarks/cosmology/planar-gas/README.md)
+
+**Planar gravitational collapse.** The collisionless 64² test follows a
+periodic 50 Mpc/h square from redshift 49 to 0. Six REANA runs check
+growth, conservation, time integration and resolution.
+[Movie](docs/images/c1_planar_20261212/collapse.mp4) ·
+[Snapshots and limitations](benchmarks/cosmology/planar/README.md) ·
+[64² and 128² comparison](docs/images/c1_planar_20261212/resolution.png).
+
+**Three-dimensional gravity.** On a single 64³ particle snapshot
+the mutual octree plus PM field agreed between one and 96 ranks
+to 2.18 × 10⁻¹⁶ relative L2. Short mixed-clock integrations used
+576 collisionless particles. A [separate nonlinear restart](benchmarks/cosmology/nonlinear-clock/RESULTS.md)
+tested individual steps with 64³ particles. Eight PM intervals passed
+the trajectory checks with direct pairs and three tree openings.
+The matched full-history power, halo and temporal checks remain open.
+[Results and limitations](benchmarks/cosmology/treepm/README.md) ·
+[Accuracy and timing](docs/images/c1_gas_20261212/gravity.png).
 
 **Moving 3D MHD.** On a smooth periodic deformation, the evolved magnetic helix reached
 0.216% relative L1 field error at 32³ cells, down from 7.66% at 8³. The measured spatial
@@ -214,13 +287,24 @@ option is a separate choice. [Full configuration and campaign plan](docs/M1_FULL
 | Component | Code | Guide |
 | --- | --- | --- |
 | States, EOS and face fluxes | [`mhd-core`](crates/mhd-core) | [Conservative flux validation](docs/CORE_FLUX_VALIDATION.md) |
-| Vector potential and 2.5D evolution | [`mhd-vector-pot`](crates/mhd-vector-pot) | [Method and discrete operators](docs/VECTOR_POTENTIAL_REFERENCE.md) |
+| Vector potential, 2.5D and coupled 3D evolution | [`mhd-vector-pot`](crates/mhd-vector-pot) | [Method and discrete operators](docs/VECTOR_POTENTIAL_REFERENCE.md) |
 | Voronoi geometry and reconstruction | [`moving-mesh`](crates/moving-mesh) | [Static 3D implementation](docs/galaxy/M2A_IMPLEMENTATION.md) · [Predictive Lloyd mesh motion](docs/galaxy/LLOYD_REGULARISATION.md) |
 | Persistent entity identity | [`galaxy-types`](crates/galaxy-types) | [Identity implementation](docs/galaxy/IDENTITY_IMPLEMENTATION.md) |
 | Direct gravity and collisionless KDK | [`gravity`](crates/gravity) | [Gravity implementation](docs/galaxy/G1_IMPLEMENTATION.md) · [Force–energy gradient results](docs/galaxy/G1_FORCE_GRADIENT.md#measured-reana-results) |
+| Periodic particle-mesh gravity and time bins | [`cosmology`](crates/cosmology) | [Cosmology results](docs/C1_PERIODIC_DARK_MATTER.md) · [Fixed magnetized gas](benchmarks/gravity/gas-blob/MAGNETIC.md) |
+| MPI ownership and Rayon kernels | [`mhd-parallel`](crates/mhd-parallel), [`openmhd-mpi`](apps/openmhd-mpi) | [Morton and Peano–Hilbert comparison](docs/M3_CURVE_COMPARISON.md) |
 | Checkpoints and command-line drivers | [`mhd-io`](crates/mhd-io), [`openmhd`](apps/openmhd) | [Restart contract](docs/CHECKPOINT_RESTART.md) |
 
 ## What comes next
+
+Keep the six recovered C03 cases as controls while testing deformation.
+[Individual MHD timesteps](benchmarks/m4/drift-steps/README.md#quarter-time-comparison)
+now pass two 16³ tests through t = 1/4. The mixed schedule requires
+more face solves at comparable accuracy at t = 1/8. Address this
+overhead, resolve gas work in the collapse test and move the MPI
+solver beyond replicated storage. [Implementation order](docs/DEVELOPMENT_STATUS.md#implementation-order-and-decisions)
+
+### Evidence behind the current scope
 
 The [galaxy-merger plan](docs/GALAXY_MERGER_PLAN.md) separates static geometry,
 moving geometry, gravity, gas/MHD, equilibrium components and published
@@ -256,11 +340,11 @@ The regular fixed waves passed the same refinement with the same executable,
 at 0.169% (standing) and 0.991% (travelling) on $64^3$. On 8 December 2026
 the owner closed M2c with a scoped qualification covering these four regular
 fixed and rigid families. B01 is scoped to its fixed and rigid wave pairs.
-The jittered and deforming families, the remaining B01 fixtures, the 3D blast
-and vortex benchmarks and the stage packets are carried forward as open
-work. [Gate status and scoped close](docs/galaxy/M2C_GATE_STATUS.md)
+The jittered and deforming families, the remaining B01 fixtures and the
+stage packets remain open. The subsequent C03 blast and vortex results
+are recorded in the [M2 decision](tests/reference/m2_close/not-passed-20261209/m2-close.json). [Gate status and scoped close](docs/galaxy/M2C_GATE_STATUS.md)
 
-Deforming 3D MHD, cross-node MPI scaling, mesh adaptation, local timesteps,
+Full-period deforming MHD, cross-node scaling, mesh adaptation, independent gravity clocks,
 general Galilean invariance and the full-duration magnetized merger retain separate
 validation gates. M1 acceptance
 also retains the measured 3–10% fixed passive-loop error increase and

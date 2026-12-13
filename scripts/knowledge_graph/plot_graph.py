@@ -38,7 +38,7 @@ fig.text(0.035, 0.951,
          "Closer to the centre and larger means referenced by more files.",
          fontsize=10.8, color=theme["ink2"], va="top")
 fig.text(0.035, 0.931,
-         f"main @ {data['snapshot'][:7]} ({data['snapshot_time'][:10]}) · {data['n_commits_main']} commits since 3 Nov 2026",
+         f"Development snapshot {data['snapshot'][:7]} ({data['snapshot_time'][:10]}) · {data['n_commits_main']} commits since 3 Nov 2026",
          fontsize=9.3, color=theme["ink2"], va="top")
 
 grey = "#9a9a9a"

@@ -1,0 +1,35 @@
+{
+  "job": "1671",
+  "uuid": "7fc3a771-53fe-432b-90ca-082dcadea67e",
+  "build": "9d96bcc18a46ce53eb46280c6de55fbf6dc57e9b0d4d7012ee49841cdbdf8eef",
+  "streams": {
+    "initial": {
+      "reana": "d2f73212c9be7f969e76984227dd83e2d83077d6b6ead37318451c7d14030f8c",
+      "newton": "d2f73212c9be7f969e76984227dd83e2d83077d6b6ead37318451c7d14030f8c",
+      "identical": true
+    },
+    "trace": {
+      "reana": "8000ad91986b03ba1adaf0570f89b5b4ccb57eee3d1132424858c0e566e099fe",
+      "newton": "8000ad91986b03ba1adaf0570f89b5b4ccb57eee3d1132424858c0e566e099fe",
+      "identical": true
+    }
+  },
+  "checkpoint_matches": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "checkpoint_count_equal": true,
+  "accuracy_equal": true,
+  "stage_diagnostics_equal": true
+}

@@ -1,0 +1,161 @@
+{
+  "schema": "openmhd-c03-recovery-outcome-v1",
+  "selection": "selection-guide.json",
+  "build": {
+    "parent": "98bd16e4-f60d-4785-b5b0-9cb478dbb1d9",
+    "source": "f9395b2ddf4b64c59413ce260247de421482d951",
+    "binary_sha256": "154a628825ebd69fab251b4fe0388461ef9111af91263d3851bd4125fbae3b3d"
+  },
+  "flag": "--cartesian-guide-hlld-v1",
+  "evidence_sha256": {
+    "diagnostics.json.gz": "5cad24f518174261ab4208bf466315bd07a109e45743ebae0ae9b57fe61fd8cc",
+    "prerequisites.json": "1a0b0ef1d5a56ebdf804057fe1c815c4ae1415d5c70bf6474285a24be2f9e0f0",
+    "timing.json": "ab0625d413b0181dd61d4567601ad801e1b5ea35433052bdb7d9b5111bca2a18",
+    "restarts.json": "fb146c65a90a95bbf236fba3c55c9790487372569c052e9c511a92c721c74804",
+    "blast-n64-fixed.json.gz": "d01391c7a27ef608a3bfb62b668995cc6b88f602f5da223007258cee8e64fbd4",
+    "blast-n64-rigid.json.gz": "ec0fe9016e5b7603ae8521ed2737de02d9284190efab6cbd47728006027e0dcd",
+    "vortex-n64-fixed.json.gz": "529f50ce298d3c3dc2ccd85ed9a693414879f9e98e53a0ea266c08131eb0eb36",
+    "vortex-n64-rigid.json.gz": "468abf6d3d528edf89deb4aed2b394e072025403c7dd11b8ee8ce8493337eb9a"
+  },
+  "matrix_rows": 28,
+  "staging_passed": true,
+  "boost_pairs": 8,
+  "ladder_count": 4,
+  "six": {
+    "sphere-fixed": true,
+    "sphere-rigid-rest": true,
+    "blast-n64-fixed": true,
+    "blast-n64-rigid": true,
+    "vortex-n64-fixed": true,
+    "vortex-n64-rigid": false
+  },
+  "endpoints": {
+    "blast-n64-fixed": {
+      "workflow": "88fc19aa-e087-4442-b5ba-415dd01e8b45",
+      "passed": true,
+      "failed_fields": [],
+      "spectrum": {
+        "error": 0.00867075704829721,
+        "limit": 0.02469374472286464,
+        "passed": true
+      },
+      "stages": {
+        "count": 2050,
+        "minimum_density": 0.24751249420427868,
+        "minimum_pressure": 0.7578844321674486,
+        "maximum_budget_error": 1.1008611150894446e-13,
+        "maximum_mean_error": 6.008459722669625e-14,
+        "maximum_gcl_error": 0.0,
+        "maximum_projection_residual": 4.309323229541804e-13,
+        "maximum_relative_sweep_correction": 0.0,
+        "minimum_cfl_to_dt": 1.722348543858803,
+        "capped_steps": 1024,
+        "final_shorter_step": true
+      },
+      "divergence_rms": {
+        "cell_ls": 3.7082590688065696e-05,
+        "face_mean": 3.708259068806577e-05,
+        "face_limited": 3.902503531253618e-05
+      },
+      "checkpoints": 3,
+      "endpoint_sha256": "21189e7447b26b620e1c5c98e2c6358db63e6a9c43fcb76a1118f2b2c1d854b2",
+      "inversion_passed": true
+    },
+    "blast-n64-rigid": {
+      "workflow": "f52b0097-9666-44f8-9534-2d6e420fa88f",
+      "passed": true,
+      "failed_fields": [],
+      "spectrum": {
+        "error": 0.0074050618470294545,
+        "limit": 0.02469374472286464,
+        "passed": true
+      },
+      "stages": {
+        "count": 2050,
+        "minimum_density": 0.24393124610924102,
+        "minimum_pressure": 0.7519868187073561,
+        "maximum_budget_error": 4.463096558993129e-14,
+        "maximum_mean_error": 3.783452419943505e-14,
+        "maximum_gcl_error": 0.0,
+        "maximum_projection_residual": 4.2481186666580965e-13,
+        "maximum_relative_sweep_correction": 0.0,
+        "minimum_cfl_to_dt": 1.721791674455242,
+        "capped_steps": 1024,
+        "final_shorter_step": true
+      },
+      "divergence_rms": {
+        "cell_ls": 3.714588161827785e-05,
+        "face_mean": 3.714588161827778e-05,
+        "face_limited": 3.839073917903329e-05
+      },
+      "checkpoints": 3,
+      "endpoint_sha256": "d23ddfba225e2400c22e58615818114a7d03cd17a5ea653a8aca8aa369c39a15",
+      "inversion_passed": true
+    },
+    "vortex-n64-fixed": {
+      "workflow": "06ebad0f-f698-49f5-8a7b-fab847d7419b",
+      "passed": true,
+      "failed_fields": [],
+      "spectrum": {
+        "error": 0.0014233169056897246,
+        "limit": 0.0033339510934849597,
+        "passed": true
+      },
+      "stages": {
+        "count": 12290,
+        "minimum_density": 0.02878103634974579,
+        "minimum_pressure": 0.0044769380688979895,
+        "maximum_budget_error": 8.19485227616646e-14,
+        "maximum_mean_error": 9.267353821323037e-17,
+        "maximum_gcl_error": 0.0,
+        "maximum_projection_residual": 9.918310799733728e-13,
+        "maximum_relative_sweep_correction": 0.0,
+        "minimum_cfl_to_dt": 1.401613013133,
+        "capped_steps": 6144,
+        "final_shorter_step": true
+      },
+      "divergence_rms": {
+        "cell_ls": 0.021924599174279167,
+        "face_mean": 0.021924599174279174,
+        "face_limited": 0.02568357726858248
+      },
+      "checkpoints": 13,
+      "endpoint_sha256": "07a87fad85b464ce035ab74c3af6765f5d0a3c5c51cc2be221e7766047c6ea86"
+    },
+    "vortex-n64-rigid": {
+      "workflow": "a2d36bdc-c0af-4823-91e1-4d7fbd30e729",
+      "passed": false,
+      "failed_fields": [
+        "Bcc1",
+        "Etot",
+        "mom1"
+      ],
+      "spectrum": {
+        "error": 0.0034336780869667523,
+        "limit": 0.0033339510934849597,
+        "passed": false
+      },
+      "stages": {
+        "count": 12290,
+        "minimum_density": 0.029031054607484057,
+        "minimum_pressure": 0.00446719162212198,
+        "maximum_budget_error": 6.350419037559472e-14,
+        "maximum_mean_error": 2.571676349018221e-16,
+        "maximum_gcl_error": 0.0,
+        "maximum_projection_residual": 1.0052263659023668e-12,
+        "maximum_relative_sweep_correction": 0.0,
+        "minimum_cfl_to_dt": 1.3618347439250846,
+        "capped_steps": 6144,
+        "final_shorter_step": true
+      },
+      "divergence_rms": {
+        "cell_ls": 0.018963439967771112,
+        "face_mean": 0.018963439967771115,
+        "face_limited": 0.022646976541190765
+      },
+      "checkpoints": 13,
+      "endpoint_sha256": "531e51284958b5c99fae6763d5590215b6b5f5ccf971cc7530a12da316d93d28"
+    }
+  },
+  "passed": false
+}

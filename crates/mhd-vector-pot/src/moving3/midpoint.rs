@@ -134,6 +134,30 @@ fn velocities(
         .collect()
 }
 
+/// In a planar problem, a tiny transverse speed or a one-ulp difference
+/// between copies of an x plane would spuriously split the product topology.
+/// Retain the first owner's axial speed only after checking all copies.
+/// This constraint applies to mesh velocities only, never to the gas or field.
+fn constrain_x_planes(
+    geometry: &ValidatedGeometry3,
+    speeds: &mut BTreeMap<CellId, Vec3>,
+) -> Result<()> {
+    let mut planes = BTreeMap::new();
+    for cell in geometry.cells() {
+        let v = speeds
+            .get_mut(&cell.generator.id)
+            .ok_or("missing generator velocity")?;
+        let x = cell.generator.position[0];
+        let u = *planes.entry(x.to_bits()).or_insert(v[0]);
+        let tol = 4096. * f64::EPSILON * u.abs().max(1.);
+        if (v[0] - u).abs().max(v[1].abs()).max(v[2].abs()) > tol {
+            return Err("nonplanar generator velocity in x-plane motion".into());
+        }
+        *v = [u, 0., 0.];
+    }
+    Ok(())
+}
+
 impl PeriodicMhd3 {
     fn rebuild_midpoint_base(&self, velocity: BTreeMap<CellId, Vec3>) -> Result<Self> {
         let sites: Vec<_> = self
@@ -161,6 +185,33 @@ impl PeriodicMhd3 {
         clock: DyadicClock3,
         law: MeshMotionLaw3,
     ) -> Result<MidpointPrediction3> {
+        self.predict_motion(clock, law, false)
+    }
+
+    /// One product-mesh step for a periodic, x-directed planar flow in code units.
+    /// Both the discarded half step and the frozen full step must have a
+    /// certified smooth path. Reject nonplanar motion without committing a trial.
+    pub fn step_planar_midpoint(
+        &mut self,
+        clock: DyadicClock3,
+        law: MeshMotionLaw3,
+    ) -> Result<(MidpointPrediction3, super::StepReport3)> {
+        if !self.epoch.support.is_cartesian_product() {
+            return Err("planar midpoint requires a periodic Cartesian product".into());
+        }
+        let prediction = self.predict_motion(clock, law, true)?;
+        let mut trial = self.rebuild_midpoint_base(prediction.frozen_velocity.clone())?;
+        let report = trial.step(clock.interval(0, clock.ticks())?.step_arg)?;
+        *self = trial;
+        Ok((prediction, report))
+    }
+
+    fn predict_motion(
+        &self,
+        clock: DyadicClock3,
+        law: MeshMotionLaw3,
+        planar: bool,
+    ) -> Result<MidpointPrediction3> {
         if self.epoch.translation.is_some() {
             return Err("split translation requires a prescribed event trajectory".into());
         }
@@ -169,7 +220,11 @@ impl PeriodicMhd3 {
         }
         let interval = clock.interval(0, clock.ticks() / 2)?;
         let dt = interval.step_arg;
-        let w0 = velocities(self.geometry(), self.primitives(), self.model, law)?;
+        let mut w0 = velocities(self.geometry(), self.primitives(), self.model, law)?;
+        if planar {
+            constrain_x_planes(self.geometry(), &mut w0)?;
+            super::smooth_path(self.geometry(), &w0, dt)?;
+        }
         let base = self.rebuild_midpoint_base(w0)?;
         base.check_interval(dt, interval.end.time_arg)?;
         let old_geometry = base.geometry();
@@ -208,7 +263,10 @@ impl PeriodicMhd3 {
         {
             return Err("midpoint configured magnetic mean exceeded".into());
         }
-        let frozen_velocity = velocities(midpoint_geometry, &closure.gas, base.model, law)?;
+        let mut frozen_velocity = velocities(midpoint_geometry, &closure.gas, base.model, law)?;
+        if planar {
+            constrain_x_planes(midpoint_geometry, &mut frozen_velocity)?;
+        }
         Ok(MidpointPrediction3 {
             law,
             clock,
@@ -382,6 +440,29 @@ mod tests {
         )
         .unwrap();
         (sim, sites)
+    }
+
+    #[test]
+    fn planar_midpoint_preserves_constant_state_and_rejects_transverse_motion_atomically() {
+        let (mut sim, sites) = fixture(false);
+        let law = MeshMotionLaw3::CentroidRegularized;
+        let dt = 1. / 1024.;
+        sim.step_planar_midpoint(DyadicClock3::new(0., dt, 1.).unwrap(), law)
+            .unwrap();
+        assert_eq!(sim.time(), dt);
+        assert!(
+            sim.primitives()
+                .iter()
+                .all(|q| (q.density - 1.).abs() < 1e-13 && (q.pressure - 1.).abs() < 1e-13)
+        );
+        sim.kick_fixed_mhd(&vec![[0., 1., 0.]; sites.len()], dt)
+            .unwrap();
+        let before = sim.checkpoint_bytes(b"planar").unwrap();
+        let error = sim
+            .step_planar_midpoint(DyadicClock3::new(dt, dt, 1.).unwrap(), law)
+            .unwrap_err();
+        assert!(error.to_string().contains("nonplanar"));
+        assert_eq!(before, sim.checkpoint_bytes(b"planar").unwrap());
     }
 
     #[test]

@@ -1,13 +1,20 @@
+mod energy;
 use crate::{
-    ComovingParticle, Error, Vec3, finite_vector, positive,
-    split::{GaussianSplit, ShortRange},
+    ComovingParticle, Error, Multipole, ShortForces, Vec3, finite_vector, positive,
+    split::{
+        GaussianSplit, ShortRange,
+        tree::{self, Opening},
+    },
     wrap,
 };
+pub use energy::MeshEnergy;
 use rayon::prelude::*;
 use rustfft::{Fft, FftPlanner, num_complex::Complex64};
 use std::{f64::consts::PI, sync::Arc};
 
-const FFT_TILE_COLUMNS: usize = 128;
+// Transpose eight neighbouring lines at a time for contiguous grid access.
+const FFT_BATCH: usize = 8;
+const FFT_TILE_CELLS: usize = 1 << 21; // 32 MiB for complex f64
 
 #[derive(Clone, Copy)]
 enum Assignment {
@@ -15,27 +22,43 @@ enum Assignment {
     Tsc,
 }
 
-/// A cubic periodic mesh with matched mass assignment and force gather.
+/// Periodic mesh with matched mass assignment and force gather.
+/// The planar reduction retains only modes with k_z = 0.
 pub struct ParticleMesh {
     side: usize,
     cells: usize,
+    planar: bool,
     box_length: f64,
     cell_width: f64,
     wave_numbers: Vec<f64>,
     forward: Arc<dyn Fft<f64>>,
     inverse: Arc<dyn Fft<f64>>,
     split: Option<GaussianSplit>,
+    pub(crate) opening: Option<Opening>,
     assignment: Assignment,
 }
 
 impl ParticleMesh {
     pub fn new(side: usize, box_length: f64) -> Result<Self, Error> {
+        Self::build(side, box_length, false)
+    }
+
+    /// A z-invariant density in a periodic cube. Each 2D particle is one
+    /// column of length L carrying the full column mass. Supply z = q_z = 0.
+    /// The expansion law, box mass and Poisson scale remain three-dimensional.
+    pub fn planar(side: usize, box_length: f64) -> Result<Self, Error> {
+        Self::build(side, box_length, true)
+    }
+
+    fn build(side: usize, box_length: f64, planar: bool) -> Result<Self, Error> {
         if side < 3 {
             return Err(Error::Invalid(
                 "mesh dimension with no resolved gradient modes",
             ));
         }
-        let cells = side.checked_pow(3).ok_or(Error::Allocation)?;
+        let cells = side
+            .checked_pow(if planar { 2 } else { 3 })
+            .ok_or(Error::Allocation)?;
         // Check the largest individual buffer before planning the transforms.
         std::alloc::Layout::array::<Complex64>(cells).map_err(|_| Error::Allocation)?;
         positive(box_length, "periodic comoving box length")?;
@@ -61,12 +84,14 @@ impl ParticleMesh {
         Ok(Self {
             side,
             cells,
+            planar,
             box_length,
             cell_width,
             wave_numbers,
             forward: planner.plan_fft_forward(side),
             inverse: planner.plan_fft_inverse(side),
             split: None,
+            opening: None,
             assignment: Assignment::Cic,
         })
     }
@@ -104,6 +129,91 @@ impl ParticleMesh {
         Ok(mesh)
     }
 
+    /// Select a mutual octree for just the local part of a 3D Gaussian split.
+    /// Theta is the sum of bounding radii divided by center separation at
+    /// opening. Zero opens every pair. The direct bucket solver is the default.
+    pub fn with_octree(mut self, theta: f64, order: Multipole) -> Result<Self, Error> {
+        if self.split.is_none() {
+            return Err(Error::Invalid("octree requires Gaussian split"));
+        }
+        self.opening = Some(Opening::new(theta, order)?);
+        Ok(self)
+    }
+
+    /// Diagnostic for the screened short-range correction, excluding PM.
+    pub fn tree_short(
+        &self,
+        particles: &[ComovingParticle],
+        gravity: f64,
+    ) -> Result<ShortForces, Error> {
+        self.tree_bin(particles, gravity, None)
+    }
+
+    pub(crate) fn tree_bin(
+        &self,
+        particles: &[ComovingParticle],
+        gravity: f64,
+        bins: Option<(&[u8], u8)>,
+    ) -> Result<ShortForces, Error> {
+        let opening = self
+            .opening
+            .ok_or(Error::Invalid("missing octree opening"))?;
+        let split = self
+            .split
+            .as_ref()
+            .ok_or(Error::Invalid("missing Gaussian split"))?;
+        tree::calculate(
+            split,
+            self.box_length,
+            particles,
+            gravity,
+            opening,
+            bins,
+            None,
+        )
+    }
+
+    /// One Peano–Hilbert share of the reciprocal short force. Sum the
+    /// acceleration, potential, energy and interaction counts of all ranks.
+    /// The caller must pass the same particle order and configuration on
+    /// every rank. Each rank rebuilds the same tree. No MPI calls here.
+    pub fn tree_share(
+        &self,
+        particles: &[ComovingParticle],
+        gravity: f64,
+        rank: usize,
+        ranks: std::num::NonZeroUsize,
+    ) -> Result<ShortForces, Error> {
+        let opening = self
+            .opening
+            .ok_or(Error::Invalid("missing octree opening"))?;
+        let split = self
+            .split
+            .as_ref()
+            .ok_or(Error::Invalid("missing Gaussian split"))?;
+        tree::calculate(
+            split,
+            self.box_length,
+            particles,
+            gravity,
+            opening,
+            None,
+            Some((rank, ranks)),
+        )
+    }
+
+    /// Long force to add exactly once to the summed tree shares.
+    pub fn tree_long(
+        &self,
+        particles: &[ComovingParticle],
+        gravity: f64,
+    ) -> Result<Vec<Vec3>, Error> {
+        if self.opening.is_none() {
+            return Err(Error::Invalid("missing octree opening"));
+        }
+        self.mesh_forces(particles, gravity)
+    }
+
     pub fn box_length(&self) -> f64 {
         self.box_length
     }
@@ -131,6 +241,19 @@ impl ParticleMesh {
         particles: &[ComovingParticle],
         gravitational_constant: f64,
     ) -> Result<Vec<Vec3>, Error> {
+        if self.planar {
+            if particles
+                .iter()
+                .any(|p| p.position()[2] != 0.0 || p.canonical_momentum()[2] != 0.0)
+            {
+                return Err(Error::Invalid("planar columns require z = q_z = 0"));
+            }
+            return self.mesh_forces_with(particles, gravitational_constant, |x| {
+                // With z=0 the lower four CIC weights carry all the mass.
+                let corners = self.stencil(x);
+                std::array::from_fn::<_, 4, _>(|i| corners[i])
+            });
+        }
         match self.assignment {
             Assignment::Cic => {
                 self.mesh_forces_with(particles, gravitational_constant, |x| self.stencil(x))
@@ -170,12 +293,7 @@ impl ParticleMesh {
             .max(self.inverse.get_inplace_scratch_len());
         let mut scratch = allocate(scratch_len, zero)?;
         let mut line = allocate(self.side, zero)?;
-        let tile_cells = if mhd_parallel::team_size() > 1 && self.side >= 32 {
-            self.side * FFT_TILE_COLUMNS
-        } else {
-            0
-        };
-        let mut tile = allocate(tile_cells, zero)?;
+        let mut tile = self.fft_tile()?;
         transform(
             self.side,
             self.forward.as_ref(),
@@ -194,7 +312,8 @@ impl ParticleMesh {
 
         let mut work = allocate(self.cells, zero)?;
         let mut long_range = allocate(particles.len(), [0.0; 3])?;
-        for axis in 0..3 {
+        let dimensions = if self.planar { 2 } else { 3 };
+        for axis in 0..dimensions {
             self.spectral_force(&mass, &mut work, axis, coefficient);
             transform(
                 self.side,
@@ -237,6 +356,17 @@ impl ParticleMesh {
         gravitational_constant: f64,
         long_range: &[Vec3],
     ) -> Result<Vec<Vec3>, Error> {
+        if self.opening.is_some() {
+            let short = self.tree_short(particles, gravitational_constant)?;
+            return short
+                .acceleration
+                .into_iter()
+                .zip(long_range)
+                .map(|(a, b)| {
+                    finite_vector(std::array::from_fn(|k| a[k] + b[k]), "TreePM acceleration")
+                })
+                .collect();
+        }
         let short = self.short_range(particles)?;
         Self::complete_forces_with_index(
             particles,
@@ -309,6 +439,18 @@ impl ParticleMesh {
         })
     }
 
+    fn fft_tile(&self) -> Result<Vec<Complex64>, Error> {
+        let n = self.side;
+        let cells = if self.planar || n < 32 || mhd_parallel::team_size() == 1 {
+            0
+        } else {
+            // Use complete batches. Never allocate a second cube to transpose.
+            let batches = (FFT_TILE_CELLS / n).min(n * n / 2) / FFT_BATCH;
+            batches * FFT_BATCH * n
+        };
+        allocate(cells, Complex64::new(0.0, 0.0))
+    }
+
     fn spectral_force(&self, mass: &[Complex64], field: &mut [Complex64], axis: usize, scale: f64) {
         let n = self.side;
         let fill = |(row, (mass, field)): (usize, (&[Complex64], &mut [Complex64]))| {
@@ -379,10 +521,14 @@ fn transform(
     }
     // Consecutive x-lines can be transformed as a batch.
     fft.process_with_scratch(grid, scratch);
-    for z in 0..n {
+    let planes = grid.len() / (n * n);
+    for z in 0..planes {
         for x in 0..n {
             transform_line(fft, grid, line, scratch, z * n * n + x, n);
         }
+    }
+    if planes == 1 {
+        return;
     }
     for base in 0..n * n {
         transform_line(fft, grid, line, scratch, base, n * n);
@@ -398,36 +544,72 @@ fn transform_parallel(
     let plane_cells = n * n;
     let scratch_len = fft.get_inplace_scratch_len();
     let zero = Complex64::new(0.0, 0.0);
-    // Both horizontal transforms stay within the same disjoint z plane.
+    // Each worker owns a complete horizontal plane. Batch the y lines
+    // to reuse cache lines even at large power-of-two row strides.
     grid.par_chunks_mut(plane_cells).for_each_init(
-        || (vec![zero; n], vec![zero; scratch_len]),
-        |(line, scratch), plane| {
+        || (vec![zero; n * FFT_BATCH], vec![zero; scratch_len]),
+        |(buffer, scratch), plane| {
             fft.process_with_scratch(plane, scratch);
-            for x in 0..n {
-                transform_line(fft, plane, line, scratch, x, n);
+            for start in (0..n).step_by(FFT_BATCH) {
+                let width = FFT_BATCH.min(n - start);
+                let lines = &mut buffer[..width * n];
+                gather_lines(plane, n, start, n, lines);
+                fft.process_with_scratch(lines, scratch);
+                scatter_lines(plane, n, start, n, lines, 0);
             }
         },
     );
 
-    // Gather adjacent columns together so the strided z pass touches each
-    // plane in contiguous blocks. Only this bounded tile is transposed.
+    // In z the gather owns disjoint column batches and the scatter owns
+    // disjoint groups of planes. Finish reading a tile before writing any
+    // of its columns back. No coefficient or reduction changes order.
     let tile_columns = tile.len() / n;
     for start in (0..plane_cells).step_by(tile_columns) {
-        let end = (start + tile_columns).min(plane_cells);
-        let values = &mut tile[..(end - start) * n];
-        for (z, plane) in grid.chunks_exact(plane_cells).enumerate() {
-            for (line, value) in values.chunks_exact_mut(n).zip(&plane[start..end]) {
-                line[z] = *value;
-            }
+        let width = tile_columns.min(plane_cells - start);
+        let values = &mut tile[..width * n];
+        values
+            .par_chunks_mut(n * FFT_BATCH)
+            .enumerate()
+            .for_each_init(
+                || vec![zero; scratch_len],
+                |scratch, (batch, lines)| {
+                    gather_lines(grid, plane_cells, start + batch * FFT_BATCH, n, lines);
+                    fft.process_with_scratch(lines, scratch);
+                },
+            );
+        grid.par_chunks_mut(plane_cells * FFT_BATCH)
+            .enumerate()
+            .for_each(|(batch, planes)| {
+                scatter_lines(planes, plane_cells, start, n, values, batch * FFT_BATCH);
+            });
+    }
+}
+
+fn gather_lines(
+    grid: &[Complex64],
+    stride: usize,
+    start: usize,
+    n: usize,
+    lines: &mut [Complex64],
+) {
+    for (i, row) in grid.chunks_exact(stride).enumerate() {
+        for (line, value) in lines.chunks_exact_mut(n).zip(&row[start..]) {
+            line[i] = *value;
         }
-        values.par_chunks_mut(n * 8).for_each_init(
-            || vec![zero; scratch_len],
-            |scratch, lines| fft.process_with_scratch(lines, scratch),
-        );
-        for (z, plane) in grid.chunks_exact_mut(plane_cells).enumerate() {
-            for (line, value) in values.chunks_exact(n).zip(&mut plane[start..end]) {
-                *value = line[z];
-            }
+    }
+}
+
+fn scatter_lines(
+    grid: &mut [Complex64],
+    stride: usize,
+    start: usize,
+    n: usize,
+    lines: &[Complex64],
+    offset: usize,
+) {
+    for (column, line) in lines.chunks_exact(n).enumerate() {
+        for (row, value) in grid.chunks_exact_mut(stride).zip(&line[offset..]) {
+            row[start + column] = *value;
         }
     }
 }
@@ -452,6 +634,65 @@ fn transform_line(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn column(id: usize, mass: f64, x: Vec3, qz: f64) -> ComovingParticle {
+        let id = crate::ParticleId::new(crate::EntityId::new(1, id as u64));
+        ComovingParticle::from_canonical_momentum(id, mass, x, [0.0, 0.0, qz]).unwrap()
+    }
+
+    #[test]
+    fn planar_matches_a_uniform_stack_in_three_dimensions() {
+        for side in [7, 8, 32] {
+            let square = ParticleMesh::planar(side, 1.0).unwrap();
+            let cube = ParticleMesh::new(side, 1.0).unwrap();
+            let points = [
+                column(1, 0.3, [-0.03, 0.68, 0.0], 0.0),
+                column(2, 0.5, [0.08, 0.76, 0.0], 0.0),
+                column(3, 0.2, [0.44, 1.41, 0.0], 0.0),
+            ];
+            let mut layers = Vec::new();
+            for z in 0..side {
+                for p in points {
+                    let [x, y, _] = p.position();
+                    layers.push(column(
+                        layers.len() + 1,
+                        p.mass() / side as f64,
+                        [x, y, z as f64 / side as f64],
+                        0.0,
+                    ));
+                }
+            }
+            let reduced = square.forces(&points, 1.0).unwrap();
+            let full = cube.forces(&layers, 1.0).unwrap();
+            assert!(reduced[0][0].abs() > 0.1);
+            for (g, reference) in reduced.iter().cycle().zip(full) {
+                assert_eq!(g[2], 0.0);
+                for (value, target) in g.iter().zip(reference) {
+                    assert!((value - target).abs() < 2e-12);
+                }
+            }
+            for axis in 0..2 {
+                let net = points
+                    .iter()
+                    .zip(&reduced)
+                    .map(|(p, g)| p.mass() * g[axis])
+                    .sum::<f64>();
+                assert!(net.abs() < 1e-13);
+            }
+        }
+    }
+
+    #[test]
+    fn planar_rejects_out_of_plane_states_and_unresolved_meshes() {
+        assert!(ParticleMesh::planar(2, 1.0).is_err());
+        let mesh = ParticleMesh::planar(8, 1.0).unwrap();
+        for p in [
+            column(1, 1.0, [0.0, 0.0, 0.1], 0.0),
+            column(2, 1.0, [0.0; 3], 0.2),
+        ] {
+            assert!(mesh.forces(&[p], 1.0).is_err());
+        }
+    }
 
     #[test]
     fn periodic_tsc_stencil_preserves_weight_and_first_moment() {
@@ -538,7 +779,8 @@ mod tests {
                     &mut [],
                 );
                 mhd_parallel::with_threads(2, || {
-                    let mut tile = vec![zero; n * FFT_TILE_COLUMNS];
+                    let mut tile = mesh.fft_tile().unwrap();
+                    assert!(!tile.is_empty() && tile.len() < mesh.cells);
                     transform(
                         n,
                         fft.as_ref(),

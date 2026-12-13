@@ -1,0 +1,536 @@
+{
+  "builds": {
+    "plane-build": {
+      "workflow": "87f94b82-2a94-434a-b587-0431694144a9",
+      "source": "184ffe86d012e90172600665f0ebacda6b6c348f",
+      "summary": null,
+      "commands": [
+        {
+          "cmd": [
+            "cargo",
+            "fmt",
+            "--check"
+          ],
+          "status": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "status": 0,
+          "sha": "1623c213875abcb017d4d46faea288494d8aba0ca84c0663cae838c4ba8ed545"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "build",
+            "--locked",
+            "--release",
+            "-p",
+            "mhd-vector-pot",
+            "--features",
+            "moving-mesh/large-geometry-budget",
+            "--example",
+            "m2c-planar-motion"
+          ],
+          "status": 0,
+          "sha": "1ad34566bf26acd12a5b97487ceaf03c1e72c6c87d922e97ccbe533050157f36"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "test",
+            "--locked",
+            "--release",
+            "-p",
+            "mhd-vector-pot",
+            "--features",
+            "moving-mesh/large-geometry-budget",
+            "--lib",
+            "moving3::midpoint::tests::planar_midpoint_preserves"
+          ],
+          "status": 0,
+          "sha": "cdebda2ba2e06bf95011ad0b809c2f42e810efb891c2e2e200db76f4f5db6398"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "test",
+            "--locked",
+            "--release",
+            "-p",
+            "mhd-vector-pot",
+            "--features",
+            "moving-mesh/large-geometry-budget",
+            "--example",
+            "m2c-planar-motion"
+          ],
+          "status": 0,
+          "sha": "7c45fbe2b6a5080f7e5336a34483507c273d3c0ddc543320f11d59d176aff96b"
+        },
+        {
+          "cmd": [
+            "objdump",
+            "-T",
+            "/var/reana/users/d94d6259-190f-4665-bb05-96e420944ff2/workflows/87f94b82-2a94-434a-b587-0431694144a9/outputs/planes"
+          ],
+          "status": 0,
+          "sha": "4101a883185ab1d49338c562250100127dc836372c8f184ec4ec3a0c38c05776"
+        }
+      ],
+      "test_env": null,
+      "inputs": "c8feae72670fee2ee96160855681496176d979404638ba2142636c5cd9d4561d",
+      "result": "ee0f64bd2033fe34e2dc3aa9b0ee2d06f8f721ecec59d069121ab9a2f63276b3",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7"
+    },
+    "suite-opt1": {
+      "workflow": "0d095274-d285-441f-9833-f59f2abf42ee",
+      "source": "184ffe86d012e90172600665f0ebacda6b6c348f",
+      "summary": {
+        "passed": 828,
+        "failed": 0,
+        "ignored": 10
+      },
+      "commands": [
+        {
+          "cmd": [
+            "cargo",
+            "fmt",
+            "--check"
+          ],
+          "status": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "status": 0,
+          "sha": "00e18152355070138149b9b7de73ca4646d195375ec9949940decaa092726a76"
+        },
+        {
+          "cmd": [
+            "cargo",
+            "test",
+            "--workspace",
+            "--locked",
+            "--no-fail-fast"
+          ],
+          "status": 0,
+          "sha": "64c06b90ffed4f93ad32b86b1a55e89836ed7cba16149973942a238ed3e71e10"
+        }
+      ],
+      "test_env": {
+        "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+        "CARGO_PROFILE_TEST_OVERFLOW_CHECKS": "true",
+        "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS": "true"
+      },
+      "inputs": "770edb60cc61ecc2e4ca025b32ad2b9ced09b63885ef05dce6331553e5a2d3c7",
+      "result": "a8ee33325819211732351859775b7955e691ae443b46abebda9ab4e122ec48c4",
+      "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7"
+    }
+  },
+  "cases": {
+    "p-sod-centroid-16": {
+      "workflow": "dd7cd7f7-4430-4925-95dd-dfe364dc865d",
+      "run": {
+        "case": {
+          "binary_sha256": "93d8a53fb79fdb5cd212ec3831f2b128cd699263b5b75e3d3dcce72d5b835217",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "motion": "centroid",
+          "n": 16,
+          "parent": "87f94b82-2a94-434a-b587-0431694144a9",
+          "problem": "sod",
+          "source": "184ffe86d012e90172600665f0ebacda6b6c348f",
+          "threads": 4
+        },
+        "elapsed": 143.33838268299587,
+        "rows": 656,
+        "status": 0,
+        "stderr": "",
+        "raw": "d2c83e4306ee893b9508aa2cba054602242db77fa78a06ab78b6ba61696588e1",
+        "compressed": "40b31558a2ca0d21eb85a56c2f3417188c2e7c5aa38ae8f10daae3132e4a7c7b"
+      },
+      "result": "d50011d3ac81f63a3056677cc8e1168413ad4c904c4daeb956a1b2330b03dd5b",
+      "inputs": "20f9af38ddd7fce22baa72f6970ef44544d0622f2217f32bc1e66da52a8a45ef",
+      "metrics": {
+        "n": 16,
+        "time": 0.0625,
+        "steps": 128,
+        "l1": 0.024891536521943605,
+        "relative_l1": 0.044251620483455295,
+        "min_density": 0.12499999999999978,
+        "min_pressure": 0.09999999999999978,
+        "max_gcl": 3.560556454975095e-15,
+        "max_solve": 9.971770107355799e-12,
+        "mass_drift": 2.7632217501781674e-15,
+        "momentum_drift": 2.4900523231944172e-17,
+        "energy_drift": 2.4086194432545764e-15,
+        "max_field_error": 1.79674971610033e-18,
+        "max_displacement": 0.03722227482742435,
+        "final_width_in_h": [
+          0.6995156375061106,
+          1.2909308190857063
+        ],
+        "final_rms_offset_in_h": 0.10787356959809898,
+        "shock": 0.8383007896194729,
+        "exact_shock": 0.8595097332518862,
+        "shock_error_in_h": -0.3393430981186132,
+        "exact_contact": 0.8079657887530594
+      }
+    },
+    "p-sod-fluid-16": {
+      "workflow": "b7a2c325-4f55-4cef-bc65-8f648e4a8b0c",
+      "run": {
+        "case": {
+          "binary_sha256": "93d8a53fb79fdb5cd212ec3831f2b128cd699263b5b75e3d3dcce72d5b835217",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "motion": "fluid",
+          "n": 16,
+          "parent": "87f94b82-2a94-434a-b587-0431694144a9",
+          "problem": "sod",
+          "source": "184ffe86d012e90172600665f0ebacda6b6c348f",
+          "threads": 4
+        },
+        "elapsed": 136.68834745907225,
+        "rows": 656,
+        "status": 0,
+        "stderr": "",
+        "raw": "43a0abd02f046a959308a00cb18b6e7d4bb3e42f51e44429317e1bf9d367db68",
+        "compressed": "1ee9096bd32ec6a1593905f680f77a4b660d9d8f03596be4765ad17aced219cc"
+      },
+      "result": "924396c97b3db028af18a661b3b5b8a355fb6ba2eeb90a24a9f2b7ad3acca003",
+      "inputs": "072c31333e41d059d9f58721234ede304a74d0bcfb2b0de25c32aa83dcf8e943",
+      "metrics": {
+        "n": 16,
+        "time": 0.0625,
+        "steps": 128,
+        "l1": 0.02493770857542591,
+        "relative_l1": 0.04433370413409048,
+        "min_density": 0.12499999999999978,
+        "min_pressure": 0.0999999999999998,
+        "max_gcl": 1.7861532295757323e-15,
+        "max_solve": 9.942230289405152e-12,
+        "mass_drift": 1.7763568394002505e-15,
+        "momentum_drift": 1.9697010345213304e-17,
+        "energy_drift": 2.2480448137042716e-15,
+        "max_field_error": 2.7755575615628914e-17,
+        "max_displacement": 0.03994406086769406,
+        "final_width_in_h": [
+          0.6857712491607718,
+          1.3054546134504141
+        ],
+        "final_rms_offset_in_h": 0.12997530441371571,
+        "shock": 0.8386945515008617,
+        "exact_shock": 0.8595097332518862,
+        "shock_error_in_h": -0.3330429080163917,
+        "exact_contact": 0.8079657887530594
+      }
+    },
+    "p-wave-centroid-16": {
+      "workflow": "c7c28b06-0b5b-4363-b630-862f6dd15742",
+      "run": {
+        "case": {
+          "binary_sha256": "93d8a53fb79fdb5cd212ec3831f2b128cd699263b5b75e3d3dcce72d5b835217",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "motion": "centroid",
+          "n": 16,
+          "parent": "87f94b82-2a94-434a-b587-0431694144a9",
+          "problem": "wave",
+          "source": "184ffe86d012e90172600665f0ebacda6b6c348f",
+          "threads": 4
+        },
+        "elapsed": 151.32941272697644,
+        "rows": 656,
+        "status": 0,
+        "stderr": "",
+        "raw": "399061ee03ad1d5628dc1747a92bef3b4e8d467853d94df5f9a1bcc872464ae1",
+        "compressed": "b40f30829b83a12b6863e14bd718ab3bbedd806374911190d480302651a756e0"
+      },
+      "result": "6373872f23686c6e6d59e0cc13429447c598c4c0ec3d66e045d1244d96df055c",
+      "inputs": "7e62788da608de932241620708362582dae6bca699a28cf9cebbece73e347fde",
+      "metrics": {
+        "n": 16,
+        "time": 0.125,
+        "steps": 128,
+        "l1": 0.0014962024304632175,
+        "relative_l1": 0.0014932155513957602,
+        "min_density": 0.9062559738769451,
+        "min_pressure": 0.6223347509321476,
+        "max_gcl": 1.0092606270574528e-14,
+        "max_solve": 9.990559836643692e-12,
+        "mass_drift": 4.653628051234782e-15,
+        "momentum_drift": 1.8178234575135868e-17,
+        "energy_drift": 2.954786873490032e-15,
+        "max_field_error": 2.7755575615628914e-17,
+        "max_displacement": 0.013746584272800733,
+        "final_width_in_h": [
+          0.927526199159515,
+          1.072051856974309
+        ],
+        "final_rms_offset_in_h": 0.04863004610437447,
+        "peak": 0.37843686951356065,
+        "exact_peak": 0.39,
+        "peak_rho": 1.1003528539931795,
+        "exact_peak_rho": 1.1040808032
+      }
+    },
+    "p-wave-centroid-32": {
+      "workflow": "abddb891-c26e-47dc-8c3c-2bb829ccbce6",
+      "run": {
+        "case": {
+          "binary_sha256": "93d8a53fb79fdb5cd212ec3831f2b128cd699263b5b75e3d3dcce72d5b835217",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "motion": "centroid",
+          "n": 32,
+          "parent": "87f94b82-2a94-434a-b587-0431694144a9",
+          "problem": "wave",
+          "source": "184ffe86d012e90172600665f0ebacda6b6c348f",
+          "threads": 4
+        },
+        "elapsed": 335.1738573919283,
+        "rows": 1312,
+        "status": 0,
+        "stderr": "",
+        "raw": "fe9d85e4c0a66531ba73b93900acf89442e71088ec9339735c50e3a6277436e9",
+        "compressed": "84f6d25064687fb851eb1b3d51230427786bc814f8fd231475aad304b562d825"
+      },
+      "result": "0ba100e97e096cb4d2c8e2ac71dfdd92de54a04715837ff74de926fa366c2b51",
+      "inputs": "822eb2948ca3a8124f9dd9120063b876bc6faa8093cbfa2d623f357f9b53837e",
+      "metrics": {
+        "n": 32,
+        "time": 0.125,
+        "steps": 256,
+        "l1": 0.0004165378920681929,
+        "relative_l1": 0.00041570635464699255,
+        "min_density": 0.9045110817141067,
+        "min_pressure": 0.6206567559462373,
+        "max_gcl": 1.3286609059176373e-14,
+        "max_solve": 9.997032316464916e-12,
+        "mass_drift": 3.988824043915516e-15,
+        "momentum_drift": 3.202831806095358e-17,
+        "energy_drift": 4.309064190506301e-15,
+        "max_field_error": 5.551115123125783e-17,
+        "max_displacement": 0.013648018479062163,
+        "final_width_in_h": [
+          0.924129251970891,
+          1.0747692510676528
+        ],
+        "final_rms_offset_in_h": 0.029360558774738726,
+        "peak": 0.381965090173568,
+        "exact_peak": 0.39,
+        "peak_rho": 1.1026029827927144,
+        "exact_peak_rho": 1.1040808032
+      }
+    },
+    "p-wave-centroid-64": {
+      "workflow": "a4605933-c243-4cca-b28d-77a37312e297",
+      "run": {
+        "case": {
+          "binary_sha256": "93d8a53fb79fdb5cd212ec3831f2b128cd699263b5b75e3d3dcce72d5b835217",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "motion": "centroid",
+          "n": 64,
+          "parent": "87f94b82-2a94-434a-b587-0431694144a9",
+          "problem": "wave",
+          "source": "184ffe86d012e90172600665f0ebacda6b6c348f",
+          "threads": 4
+        },
+        "elapsed": 1026.0074835809646,
+        "rows": 2624,
+        "status": 0,
+        "stderr": "",
+        "raw": "04ad0e1058e17b8ee2648db85ff21cb446c1326f1f061d62eee6478ef41e2885",
+        "compressed": "c392eea399893e44f584f50050792d21a1590743f3982ba9455b32b338454e6c"
+      },
+      "result": "6c02c0c6824d3603c40fd49c775aaac96942e4d2620a5a437254f2530ed0dba5",
+      "inputs": "845677bc31658adc756f3234ec50b90d1846a21791f48095272d177a2a0ca5c9",
+      "metrics": {
+        "n": 64,
+        "time": 0.125,
+        "steps": 512,
+        "l1": 0.00010047331520029327,
+        "relative_l1": 0.00010027273963919298,
+        "min_density": 0.9040688150349145,
+        "min_pressure": 0.6202318352146636,
+        "max_gcl": 1.0632832782801415e-14,
+        "max_solve": 9.992946616348928e-12,
+        "mass_drift": 1.0636864117108106e-14,
+        "momentum_drift": 3.808772958599908e-17,
+        "energy_drift": 7.633199423182597e-15,
+        "max_field_error": 1.1102230246251565e-16,
+        "max_displacement": 0.01321849847348866,
+        "final_width_in_h": [
+          0.9233710202760683,
+          1.0757170423600058
+        ],
+        "final_rms_offset_in_h": 0.010762993531703112,
+        "peak": 0.3845685049097203,
+        "exact_peak": 0.39,
+        "peak_rho": 1.1035353886119232,
+        "exact_peak_rho": 1.1040808032
+      }
+    },
+    "p-wave-fluid-16": {
+      "workflow": "945cbddf-2b00-41e0-ac82-e3deb5f12518",
+      "run": {
+        "case": {
+          "binary_sha256": "93d8a53fb79fdb5cd212ec3831f2b128cd699263b5b75e3d3dcce72d5b835217",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "motion": "fluid",
+          "n": 16,
+          "parent": "87f94b82-2a94-434a-b587-0431694144a9",
+          "problem": "wave",
+          "source": "184ffe86d012e90172600665f0ebacda6b6c348f",
+          "threads": 4
+        },
+        "elapsed": 145.38265847798903,
+        "rows": 656,
+        "status": 0,
+        "stderr": "",
+        "raw": "f0ba352e394e0504906346898e1fc41bb55b2152842e2fad994727d8dcaa26ff",
+        "compressed": "e5939fd28df528351dbb3e3e864a91bba3a66bc0bee1ab4b7755f11dd3609d73"
+      },
+      "result": "80b9fca7e559b30db1352eb59763bd5ad2392992adc9ee37d6e3eda1ce73aefc",
+      "inputs": "22739db5624f6660b43abe91bff9219cd8faa9efd0418098a1bcc7699ccb7cdb",
+      "metrics": {
+        "n": 16,
+        "time": 0.125,
+        "steps": 128,
+        "l1": 0.0014958231576972453,
+        "relative_l1": 0.0014928370357745854,
+        "min_density": 0.9062559794098491,
+        "min_pressure": 0.6223347583322993,
+        "max_gcl": 1.055069802314458e-14,
+        "max_solve": 9.8679602833471e-12,
+        "mass_drift": 4.210425379688612e-15,
+        "momentum_drift": 2.250638566445393e-17,
+        "energy_drift": 2.831670753761281e-15,
+        "max_field_error": 2.7755575615628914e-17,
+        "max_displacement": 0.011904525583643744,
+        "final_width_in_h": [
+          0.9267121070972966,
+          1.072607485519659
+        ],
+        "final_rms_offset_in_h": 0.08015092668610994,
+        "peak": 0.3784861904336329,
+        "exact_peak": 0.39,
+        "peak_rho": 1.1003490206764321,
+        "exact_peak_rho": 1.1040808032
+      }
+    },
+    "p-wave-fluid-32": {
+      "workflow": "90a8d16f-ef5d-4816-a8d6-4b5d2d02c29a",
+      "run": {
+        "case": {
+          "binary_sha256": "93d8a53fb79fdb5cd212ec3831f2b128cd699263b5b75e3d3dcce72d5b835217",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "motion": "fluid",
+          "n": 32,
+          "parent": "87f94b82-2a94-434a-b587-0431694144a9",
+          "problem": "wave",
+          "source": "184ffe86d012e90172600665f0ebacda6b6c348f",
+          "threads": 4
+        },
+        "elapsed": 335.41155346197775,
+        "rows": 1312,
+        "status": 0,
+        "stderr": "",
+        "raw": "eacd506b72b331c921c1561b41e5d9e49fdf17c5971424c3d9b75723573629c1",
+        "compressed": "6ff55dc9c9672f962b95eba0e7ebdeb96421b432e0ef36d7d975aeb3fbfab4c7"
+      },
+      "result": "848a28dbd48b2d24f7e293e94b20edba2f9d6ca4ffaaf618dc4495d1e3e69429",
+      "inputs": "adb7da61430c4620b897c8b644305f3e53297d336419699055aff2722dc19bcb",
+      "metrics": {
+        "n": 32,
+        "time": 0.125,
+        "steps": 256,
+        "l1": 0.00041664266164851376,
+        "relative_l1": 0.00041581091507508896,
+        "min_density": 0.9045110817398591,
+        "min_pressure": 0.6206567560015901,
+        "max_gcl": 7.10005019144372e-15,
+        "max_solve": 9.997847284543973e-12,
+        "mass_drift": 4.653628051234769e-15,
+        "momentum_drift": 2.6834536753771917e-17,
+        "energy_drift": 4.6784125496925554e-15,
+        "max_field_error": 5.551115123125783e-17,
+        "max_displacement": 0.012133504950827878,
+        "final_width_in_h": [
+          0.923889455683538,
+          1.0752405178615667
+        ],
+        "final_rms_offset_in_h": 0.08004627918648846,
+        "peak": 0.38198938523023346,
+        "exact_peak": 0.39,
+        "peak_rho": 1.1026014957730732,
+        "exact_peak_rho": 1.1040808032
+      }
+    },
+    "p-wave-fluid-64": {
+      "workflow": "61a0eba9-9baf-4e93-b060-952c719f7475",
+      "run": {
+        "case": {
+          "binary_sha256": "93d8a53fb79fdb5cd212ec3831f2b128cd699263b5b75e3d3dcce72d5b835217",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "motion": "fluid",
+          "n": 64,
+          "parent": "87f94b82-2a94-434a-b587-0431694144a9",
+          "problem": "wave",
+          "source": "184ffe86d012e90172600665f0ebacda6b6c348f",
+          "threads": 4
+        },
+        "elapsed": 1373.7038887980161,
+        "rows": 2624,
+        "status": 0,
+        "stderr": "",
+        "raw": "8f8c52a69f351805eb077759d477be657ce83948053d884377f08510ea7fd7e9",
+        "compressed": "4e770d619e81d541a0e887332390dff61d0f9170e472f958289dd1be0d54c899"
+      },
+      "result": "6763529439d1adb9f8a77ad88258ba41e53b4175dd24e774ea17ec73e58e8591",
+      "inputs": "e516ff958157c03df4ee4c8c3ccd823b60df4def2ddd9d2a81bdb88bd2f4d4e8",
+      "metrics": {
+        "n": 64,
+        "time": 0.125,
+        "steps": 512,
+        "l1": 0.00010048724617556172,
+        "relative_l1": 0.00010028664280396095,
+        "min_density": 0.9040688150353099,
+        "min_pressure": 0.6202318352155184,
+        "max_gcl": 1.3322831106789803e-14,
+        "max_solve": 9.99862050619551e-12,
+        "mass_drift": 1.0636864117108106e-14,
+        "momentum_drift": 4.068462023958992e-17,
+        "energy_drift": 6.27892210616633e-15,
+        "max_field_error": 8.326672684688674e-17,
+        "max_displacement": 0.012177372617022564,
+        "final_width_in_h": [
+          0.9232289232237036,
+          1.0759424407806752
+        ],
+        "final_rms_offset_in_h": 0.08001146760834262,
+        "peak": 0.38458208002344796,
+        "exact_peak": 0.39,
+        "peak_rho": 1.1035350187560733,
+        "exact_peak_rho": 1.1040808032
+      }
+    }
+  }
+}

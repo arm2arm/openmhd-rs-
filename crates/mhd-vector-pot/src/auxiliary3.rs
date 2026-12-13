@@ -86,14 +86,14 @@ pub struct VelocitySample3 {
     pub volume: f64,
     pub velocity: Vec3,
 }
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Deposition3 {
     pub intervals: usize,
     pub counts: Vec<usize>,
     pub normalizers: Vec<f64>,
     pub max_cell_volumes: Vec<f64>,
 }
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct SmoothVelocity3 {
     lengths: Vec3,
     origin: Vec3,

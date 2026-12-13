@@ -41,3 +41,44 @@ Run router regression tests and workflow syntax linting. Check the visible requi
 - The [opt-level 1 job](https://github.com/arm2arm/openmhd-rs-/actions/runs/48786599420/job/149988467253) compiled the test profile in 9m 26s on four hosted Linux vCPUs, then failed `mhd-core`'s `completion_is_continuous_covariant_and_preserves_conservative_fluxes` with debug assertions and overflow checks enabled. The observed comparison exceeded the existing `1e-11` tolerance, with the largest component discrepancy about `6.50e-3`. Cargo reported 91 passes and one failure before failing fast. The workflow skipped the warm repetition for the failed profile, so there is no comparable complete optimized duration or test inventory. The PR keeps the default profile and existing test command. [The default cold and warm control](https://github.com/arm2arm/openmhd-rs-/actions/runs/48786599420/job/149988467764) is separate from the required check. The original main run completed 809 cases, kept the same 10 release-scale M01 cases ignored, and reached all nine doc-test targets.
 - The original main job spent 7m 34s reaching the first test executable and 28m 58s in the reported suite durations. Keeping all 61 Rust test binaries and nine doc-test targets as units, a largest-first split puts 15m 04s on one shard and 13m 55s on the other. With duplicated setup and compilation, this estimates 22m 38s to finish and 44m 06s of combined runner time before per-job rounding, versus the observed 36m 38s on one runner. Three or four shards cannot shorten the 15m 04s executable. The midpoint frozen-path uniform-MHD test alone took about 14m 40s, estimated from its 60-second timeout notice and completion timestamp. This PR keeps a single Cargo invocation. Any later shard trial should derive the executables from a single locked workspace Cargo build and verify that every target and doc-test run is represented before aggregating statuses.
 - Main's registry index and downloads occupied less than a second in the Clippy log. Compiled dependency reuse could only save compilation, and the dominant time is in workspace executable tests. The evidence supports leaving both caches and sharding out of the first PR.
+
+## Face covariance investigation, 11 December 2026 UTC
+
+At `85c82313` on REANA, the unmodified completion target reproduced the
+failure with test optimization levels 1 and 3. A release-profile copy
+passed. In the instrumented level-1 run the very first rotation call saw
+left x velocity 0.84 and right x velocity 0.04. Rotation maps the original
+z component to x. Both z components started at 0.04 and the previous boost
+added 0.8. The left input arrived at the solver already transformed twice.
+The in-place mutation of the closure parameter was on a by-value copy.
+This observation does not identify a particular compiler pass or prove a
+general toolchain defect.
+
+A scratch control using an immutable struct update for the boost passed,
+while a caller annotation alone and explicit component additions alone
+still failed. Commit `560e6189` uses independent immutable states for
+both transformations and checks that both source velocities remain intact.
+It preserves the original 1e−11 comparison and the production solver.
+All four completion tests passed in each of the debug, level-1, level-3
+and release runs. [Workflow identities, raw log hashes and traced inputs](../tests/reference/face_covariance/workflows.json)
+The `flux-opt1` and `flux-opt3` keys designate the unaltered test target.
+The `opt1-*` keys designate instrumented or control copies, and
+`covariance-*` the revised test target. CI defaults have not changed.
+
+## Rotation followed by magnetic reversal, 12 December 2026 UTC
+
+With the first change in place, the optimized workspace check at `90a45ad6`
+passed the completion target and stopped at a second test in `flux.rs`.
+In the failing instrumented copy, the original inputs printed correctly
+between calls. Tracing the solver arguments instead showed that the reversal
+received the left velocity [0.2, 0.6, −0.3] from the preceding rotation,
+along with its reversed rotated magnetic field. The right state used the
+correct laboratory frame. Negating the magnetic field should have left the
+left velocity at [0.6, −0.3, 0.2]. The mass fluxes consequently differed by
+about 0.529. The original source uses by-value copies. The underlying
+code-generation cause remains unresolved.
+
+Commit `d21be0ac` constructs both states independently and checks both
+original velocities. The same 31 core tests passed in each of the debug,
+level-1, level-3 and release runs. No solver expression or tolerance changed
+to address either failure. [Recorded arguments, commands and results](../tests/reference/face_covariance/magnetic_reversal.json)

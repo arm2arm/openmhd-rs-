@@ -65,3 +65,31 @@ def weak():
         n=round((1+(1+4*r*128*127)**0.5)/2)
         out.append(fixed("kdk",r,1,n=n,steps=4,stride=4,scaling="weak"))
     return out
+
+
+def curve_cases():
+    """Short ownership and rank-invariance controls, one workflow per entry."""
+    cases = {}
+    for family in ("jitter-mesh", "periodic-self", "swept-flip", "curl-flux3", "alfven", "kdk"):
+        base = fixed(family, 1, 1, True, repeats=1)
+        cases[family + "-serial"] = base
+        for curve in ("morton", "peano-hilbert"):
+            cases[family + "-" + curve] = dict(base, reference=False, ranks=4, curve=curve)
+    cases["jitter-mesh-reverse"] = dict(cases["jitter-mesh-peano-hilbert"], reverse=True)
+    cases["curl-flux3-full"] = dict(cases["curl-flux3-peano-hilbert"], halo="full")
+    cases["alfven-hybrid"] = dict(cases["alfven-peano-hilbert"], ranks=2, threads=2)
+    cases["kdk-hybrid"] = dict(cases["kdk-peano-hilbert"], ranks=2, threads=2, reverse=True)
+    return cases
+
+
+def time_bin_cases():
+    """Single-epoch field operators with a deliberately clustered short-step region."""
+    cases = {}
+    base = fixed("curl-flux3", 1, 1, True, clustered_dt=True)
+    cases["bin-serial"] = base
+    for curve in ("morton", "peano-hilbert"):
+        c = dict(base, reference=False, ranks=4, curve=curve)
+        cases["bin-" + curve] = c
+        cases["bin-weighted-" + curve] = dict(c, interval="0.0078125")
+    cases["bin-reverse"] = dict(cases["bin-weighted-peano-hilbert"], reverse=True)
+    return cases

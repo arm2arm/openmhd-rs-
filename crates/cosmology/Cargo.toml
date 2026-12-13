@@ -7,6 +7,9 @@ license.workspace = true
 repository.workspace = true
 description = "Periodic particle-mesh gravity for a flat Lambda-CDM reference box"
 
+[features]
+large-geometry-budget = ["moving-mesh/large-geometry-budget"]
+
 [dependencies]
 galaxy-types = { path = "../galaxy-types" }
 libm = "=0.2.16"
@@ -16,6 +19,7 @@ rayon = "=1.10.0"
 rustfft = { version = "=6.4.1", default-features = false }
 
 [dev-dependencies]
+mhd-io = { path = "../mhd-io" }
 mhd-vector-pot = { path = "../mhd-vector-pot" }
 moving-mesh = { path = "../moving-mesh" }
 

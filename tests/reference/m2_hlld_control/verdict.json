@@ -1,0 +1,154 @@
+{
+  "passed": true,
+  "workflows": 17,
+  "measurements": {
+    "check-vortex-fixed": {
+      "baseline": {
+        "min_density": 0.22097815864835185,
+        "min_pressure": 0.13336639626022825,
+        "max_projection_residual": 4.255291921672337e-15,
+        "max_absolute_integral_change": [
+          4.163336342344337e-16,
+          2.656295322589486e-18,
+          1.4907779871675686e-18,
+          4.14029704617902e-17,
+          2.220446049250313e-16
+        ],
+        "divergence_rms": {
+          "cell_ls": 0.0003038970819621757,
+          "face_mean": 0.00030389708196219145,
+          "face_limited": 0.0004923978403123924
+        }
+      },
+      "full_hlld": {
+        "min_density": 0.22097753127040162,
+        "min_pressure": 0.13336595107969174,
+        "max_projection_residual": 4.5268657953150924e-15,
+        "max_absolute_integral_change": [
+          3.608224830031759e-16,
+          7.83336069620777e-18,
+          3.0357660829594124e-18,
+          1.2935887170467675e-17,
+          4.996003610813204e-16
+        ],
+        "divergence_rms": {
+          "cell_ls": 0.00030389845481206814,
+          "face_mean": 0.00030389845481208695,
+          "face_limited": 0.0004927370612207295
+        }
+      },
+      "changes_solution": true
+    },
+    "check-vortex-rigid-rest": {
+      "baseline": {
+        "min_density": 0.22097233639218355,
+        "min_pressure": 0.13334444817664554,
+        "max_projection_residual": 8.523214431137036e-15,
+        "max_absolute_integral_change": [
+          1.942890293094024e-16,
+          6.938893903907228e-17,
+          6.938893903907228e-17,
+          2.0816681711721685e-17,
+          4.440892098500626e-16
+        ],
+        "divergence_rms": {
+          "cell_ls": 0.00030606000953476505,
+          "face_mean": 0.0003060600095347849,
+          "face_limited": 0.0004959748397981263
+        }
+      },
+      "full_hlld": {
+        "min_density": 0.22097132162372857,
+        "min_pressure": 0.13334428920649968,
+        "max_projection_residual": 9.078261675949123e-15,
+        "max_absolute_integral_change": [
+          2.7755575615628914e-17,
+          2.3592239273284576e-16,
+          4.85722573273506e-17,
+          1.0408340855860843e-17,
+          2.220446049250313e-16
+        ],
+        "divergence_rms": {
+          "cell_ls": 0.00030627406726128225,
+          "face_mean": 0.00030627406726129857,
+          "face_limited": 0.0004966366857098983
+        }
+      },
+      "changes_solution": true
+    },
+    "check-blast-fixed": {
+      "baseline": {
+        "min_density": 0.9995585501622705,
+        "min_pressure": 0.9912291772931592,
+        "max_projection_residual": 2.1075987747726842e-14,
+        "max_absolute_integral_change": [
+          1.1102230246251565e-15,
+          4.629585131852099e-20,
+          1.4257347076509926e-19,
+          2.873740090072239e-19,
+          5.684341886080802e-14
+        ],
+        "divergence_rms": {
+          "cell_ls": 0.0003989435393815142,
+          "face_mean": 0.0003989435393817765,
+          "face_limited": 0.000411495861962363
+        }
+      },
+      "full_hlld": {
+        "min_density": 0.991850649950885,
+        "min_pressure": 0.9458560418630149,
+        "max_projection_residual": 1.9980054385611436e-14,
+        "max_absolute_integral_change": [
+          1.1102230246251565e-15,
+          1.2964567176666113e-19,
+          1.5403922803084992e-19,
+          3.1887978050041727e-19,
+          2.842170943040401e-14
+        ],
+        "divergence_rms": {
+          "cell_ls": 0.005856703268653253,
+          "face_mean": 0.005856703268654512,
+          "face_limited": 0.007022585834943706
+        }
+      },
+      "changes_solution": true
+    },
+    "check-blast-rigid-rest": {
+      "baseline": {
+        "min_density": 0.9995491425590576,
+        "min_pressure": 0.9907473965060756,
+        "max_projection_residual": 2.1373281394858587e-14,
+        "max_absolute_integral_change": [
+          6.661338147750939e-16,
+          1.1102230246251565e-16,
+          1.942890293094024e-16,
+          9.71445146547012e-17,
+          4.263256414560601e-14
+        ],
+        "divergence_rms": {
+          "cell_ls": 0.00039891323459942055,
+          "face_mean": 0.00039891323459970753,
+          "face_limited": 0.00040983819762172377
+        }
+      },
+      "full_hlld": {
+        "min_density": 0.9917065207361881,
+        "min_pressure": 0.9450723583648114,
+        "max_projection_residual": 1.9959822024597757e-14,
+        "max_absolute_integral_change": [
+          6.661338147750939e-16,
+          5.551115123125783e-16,
+          2.498001805406602e-16,
+          0.0,
+          5.684341886080802e-14
+        ],
+        "divergence_rms": {
+          "cell_ls": 0.005855349798998791,
+          "face_mean": 0.005855349798998528,
+          "face_limited": 0.007009558159802546
+        }
+      },
+      "changes_solution": true
+    }
+  }
+}

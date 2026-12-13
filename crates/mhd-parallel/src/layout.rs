@@ -1,11 +1,15 @@
 //! Rank-owned independent kernels, plus a serial/explicit-Rayon implementation.
 //! MPI implementations perform communication on the calling thread, outside the compute team.
 use crate::halo::{HaloPlan, HaloRows};
+use crate::partition::Curve;
 use std::num::NonZeroUsize;
 
 /// The owner vector is in canonical work order. The return vector has the same ordering,
 /// including zero-length inputs and ranks which own no work. Errors must reach all ranks.
 pub trait Layout {
+    fn partition_curve(&self) -> Curve {
+        Curve::Morton
+    }
     fn agree(&self, _generation: &[u8]) -> Result<(), String> {
         Ok(())
     }
@@ -103,6 +107,9 @@ impl Layout for LocalLayout {
 /// Borrowed object-safe view for existing solver entry points. The concrete MPI
 /// communicator stays outside the scientific crates and outside worker threads.
 pub trait Exchange {
+    fn rank_curve(&self) -> Curve {
+        Curve::Morton
+    }
     fn rank_count(&self) -> NonZeroUsize;
     fn agree_bytes(&self, bytes: &[u8]) -> Result<(), String>;
     fn exchange(
@@ -112,6 +119,9 @@ pub trait Exchange {
     ) -> Result<Vec<Vec<u8>>, String>;
 }
 impl<L: Layout> Exchange for L {
+    fn rank_curve(&self) -> Curve {
+        self.partition_curve()
+    }
     fn rank_count(&self) -> NonZeroUsize {
         self.ranks()
     }

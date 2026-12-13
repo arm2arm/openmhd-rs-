@@ -1,0 +1,964 @@
+{
+  "phase": "refine",
+  "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+  "build": {
+    "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+    "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+    "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19"
+  },
+  "cases": {
+    "time-vortex-fixed-global-32": {
+      "workflow": "cae4abe6-a7fb-4621-b4a5-9e9c111c5cce",
+      "inputs": "ea2259266189065704b7b00d63d7232a20c02676e2e6fb6531af08270661ee81",
+      "result": "04055c6d7aba4360242baffa85103fe4c0ea6ddf593a627c3e31a9a989c86a95",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 32,
+          "end": 0.015625,
+          "fixture": "periodic-orszag-tang-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "global",
+          "motion": "fixed",
+          "n": 16,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 4
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "evolve",
+              "periodic-orszag-tang-v1",
+              "16",
+              "4",
+              "fixed",
+              "0.015625",
+              "32"
+            ],
+            "seconds": 4.1529473550617695,
+            "status": 0,
+            "stdout": "0e367eb95e8363cd9fcca6b31fabca0bd613d65cdfcc1adbfed1a579f8c420d4",
+            "stderr": "M4_TIMING 3.068738405\n"
+          }
+        ],
+        "trace": "0e367eb95e8363cd9fcca6b31fabca0bd613d65cdfcc1adbfed1a579f8c420d4",
+        "compressed": "28f16e0038b0724b9e66ce1781f28fc35d0377f0f490508d6d65ded52f4daff6"
+      },
+      "diagnostics": {
+        "events": 32,
+        "worst_budget": 1.3058579656542964e-14,
+        "min_density": 0.2136808266058889,
+        "min_pressure": 0.12598207882725038,
+        "max_projection": 6.360966361095567e-15,
+        "divergence": {
+          "cell_ls": 0.002648741562045897,
+          "face_mean": 0.002648741562045894,
+          "face_limited": 0.0016422998700660763
+        },
+        "totals": [
+          0.2210485320720769,
+          -1.3658406274475593e-18,
+          1.2940545851677573e-18,
+          8.216219588366713e-19,
+          0.3524214420322424
+        ],
+        "scales": [
+          0.22104853207209976,
+          0.39472076821966373,
+          0.39472076821966373,
+          0.39472076821966373,
+          0.3524214420322468
+        ],
+        "endpoint": "50978e51f83a4bd516cce76f7a4ee597fa016466692238efd6c77f7829ab340e"
+      }
+    },
+    "time-vortex-fixed-equal-32": {
+      "workflow": "1d1fa9a8-4fbb-477e-b699-e3359a04a063",
+      "inputs": "6d323d6066e0a5d6754db8de4dafe15c5aae88830d2c65ddeae20ae140e9b24c",
+      "result": "7f4b8284e6ec5ec07485e0a5c2dd3836a489f4595002250550db2de887dfb67c",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 32,
+          "end": 0.015625,
+          "fixture": "periodic-orszag-tang-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "equal",
+          "motion": "fixed",
+          "n": 16,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 4
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "evolve",
+              "periodic-orszag-tang-v1",
+              "16",
+              "4",
+              "fixed",
+              "0.015625",
+              "32"
+            ],
+            "seconds": 2.2170398849993944,
+            "status": 0,
+            "stdout": "568b6e98baae4368515cf46e51a52b0df94a1c0115d8f5e6e42dd2d106a08289",
+            "stderr": "M4_TIMING 1.781559232\n"
+          }
+        ],
+        "trace": "568b6e98baae4368515cf46e51a52b0df94a1c0115d8f5e6e42dd2d106a08289",
+        "compressed": "a86ee91ae11901e4bf676cfa9b2f957dca76ab6da0a678ebb4c0f751f65c8cb5"
+      },
+      "diagnostics": {
+        "events": 32,
+        "worst_budget": 1.0635208624126818e-13,
+        "min_density": 0.2136808266058889,
+        "min_pressure": 0.12598207882725038,
+        "max_projection": 6.360966361095567e-15,
+        "divergence": {
+          "cell_ls": 0.002648741562045897,
+          "face_mean": 0.002648741562045894,
+          "face_limited": 0.0016422998700660763
+        },
+        "totals": [
+          0.2210485320720769,
+          -1.3658406274475593e-18,
+          1.2940545851677573e-18,
+          8.216219588366713e-19,
+          0.3524214420322424
+        ],
+        "scales": [
+          0.22104853207209976,
+          0.39472076821966373,
+          0.39472076821966373,
+          0.39472076821966373,
+          0.3524214420322468
+        ],
+        "endpoint": "50978e51f83a4bd516cce76f7a4ee597fa016466692238efd6c77f7829ab340e",
+        "cell_closes": 131072,
+        "posts": 393216,
+        "mixed_posts": 0,
+        "samples": 786432,
+        "riemann_calls": 786432,
+        "projections": 64
+      }
+    },
+    "time-vortex-fixed-ref-1024": {
+      "workflow": "912ea493-24b2-4d18-ad30-f04bea6c4bb5",
+      "inputs": "8cd163a404c028a537d1066e3f35433ae658d442bd9c5374f219ef187239ae68",
+      "result": "a0d48c9a309ccb44ebedbb09813410c11b8cc1aa0db5aeb9c38e01c9821bef68",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 1024,
+          "end": 0.015625,
+          "fixture": "periodic-orszag-tang-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "ref",
+          "motion": "fixed",
+          "n": 16,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 4
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "evolve",
+              "periodic-orszag-tang-v1",
+              "16",
+              "4",
+              "fixed",
+              "0.015625",
+              "1024"
+            ],
+            "seconds": 55.313101335952524,
+            "status": 0,
+            "stdout": "b25623da5fbe9069580e2499df119f52e11532eaaccd0b64e43992bb3302347f",
+            "stderr": "M4_TIMING 54.903008644\n"
+          }
+        ],
+        "trace": "b25623da5fbe9069580e2499df119f52e11532eaaccd0b64e43992bb3302347f",
+        "compressed": "9ec56b1198ffa94ef80eaea67d63a7390cecace2bed4a04973e69e0c8979aa0f"
+      },
+      "diagnostics": {
+        "events": 1024,
+        "worst_budget": 1.330970618839956e-14,
+        "min_density": 0.21368107317687474,
+        "min_pressure": 0.12598237017046385,
+        "max_projection": 6.972572455550096e-15,
+        "divergence": {
+          "cell_ls": 0.0026486921075599256,
+          "face_mean": 0.0026486921075599234,
+          "face_limited": 0.0016422679912103059
+        },
+        "totals": [
+          0.2210485320720769,
+          -1.2180333781516839e-18,
+          1.0611205246728247e-18,
+          1.4399560103323106e-20,
+          0.3524214420322424
+        ],
+        "scales": [
+          0.22104853207209976,
+          0.39472076821966373,
+          0.39472076821966373,
+          0.39472076821966373,
+          0.3524214420322468
+        ],
+        "endpoint": "9ef91222fa96b26a8e3413a782170c6d9bf52efa2afab9ba3cb902db8583acf8"
+      }
+    },
+    "time-vortex-fixed-mixed-32": {
+      "workflow": "fb224957-6899-482d-a6ce-e6a5d1f2c624",
+      "inputs": "e08b9e1fa5ffc3468d7e3fd8ae7e829712bbff494527c1a6766aa888ab52702b",
+      "result": "ecdff7f05b6ddec6549f6d11280cdaae584ea421db5f59cfb9a16b96891acfe3",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 32,
+          "end": 0.015625,
+          "fixture": "periodic-orszag-tang-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "mixed",
+          "motion": "fixed",
+          "n": 16,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 4
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "--half-box-clocks-v1",
+              "evolve",
+              "periodic-orszag-tang-v1",
+              "16",
+              "4",
+              "fixed",
+              "0.015625",
+              "32"
+            ],
+            "seconds": 2.768552645982709,
+            "status": 0,
+            "stdout": "8011bb93d7553bdc85fd1448414511532fb9193ebdcc567db691f2c47791723f",
+            "stderr": "M4_TIMING 2.372305242\n"
+          }
+        ],
+        "trace": "8011bb93d7553bdc85fd1448414511532fb9193ebdcc567db691f2c47791723f",
+        "compressed": "f5e89daf059592cd9aec766b86e3e843920558b2bf004676719117ac3fecb536"
+      },
+      "diagnostics": {
+        "events": 128,
+        "worst_budget": 1.0723102910276627e-13,
+        "min_density": 0.213680813691319,
+        "min_pressure": 0.1259821039996152,
+        "max_projection": 6.357132289640737e-15,
+        "divergence": {
+          "cell_ls": 0.002648715559771338,
+          "face_mean": 0.0026487155597713346,
+          "face_limited": 0.0016422925401981816
+        },
+        "totals": [
+          0.2210485320720769,
+          -1.739805673660333e-18,
+          5.355365809015314e-19,
+          5.234663614031576e-19,
+          0.3524214420322424
+        ],
+        "scales": [
+          0.22104853207209976,
+          0.39472076821966373,
+          0.39472076821966373,
+          0.39472076821966373,
+          0.3524214420322468
+        ],
+        "endpoint": "af74893d49578a4447569074146b81f23c61e5821bca5605793323472b1185f8",
+        "cell_closes": 196608,
+        "posts": 598016,
+        "mixed_posts": 32768,
+        "samples": 598016,
+        "riemann_calls": 1572864,
+        "projections": 128
+      }
+    },
+    "time-vortex-fixed-mixed-64": {
+      "workflow": "7d50b9b2-a09d-4108-8e47-f158d51001e8",
+      "inputs": "e825698b33f223609f93fd0af19dc77126a0ab3b82c022e98033225ec072d123",
+      "result": "bac9cda427cd919dbd9d4efdaddc9e98a05eeec81790221f1c46467a32ab0a29",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 64,
+          "end": 0.015625,
+          "fixture": "periodic-orszag-tang-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "mixed",
+          "motion": "fixed",
+          "n": 16,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 4
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "--half-box-clocks-v1",
+              "evolve",
+              "periodic-orszag-tang-v1",
+              "16",
+              "4",
+              "fixed",
+              "0.015625",
+              "64"
+            ],
+            "seconds": 5.568830268981401,
+            "status": 0,
+            "stdout": "ce84980598b6aa3d6d91a8e009cf61f171e8bf5086e1077d63c2f49353f12945",
+            "stderr": "M4_TIMING 5.159700708\n"
+          }
+        ],
+        "trace": "ce84980598b6aa3d6d91a8e009cf61f171e8bf5086e1077d63c2f49353f12945",
+        "compressed": "1196b240df85a5c8417d7d24213afa2699f12200da1eac3e9eb041bd1bb82c73"
+      },
+      "diagnostics": {
+        "events": 256,
+        "worst_budget": 1.0748215563462287e-13,
+        "min_density": 0.2136810084999463,
+        "min_pressure": 0.12598230371222388,
+        "max_projection": 6.605830618595718e-15,
+        "divergence": {
+          "cell_ls": 0.002648697997769432,
+          "face_mean": 0.002648697997769429,
+          "face_limited": 0.0016422740697387206
+        },
+        "totals": [
+          0.2210485320720769,
+          -2.2090619264392153e-18,
+          2.4360667563033678e-18,
+          1.026603932072212e-18,
+          0.3524214420322424
+        ],
+        "scales": [
+          0.22104853207209976,
+          0.39472076821966373,
+          0.39472076821966373,
+          0.39472076821966373,
+          0.3524214420322468
+        ],
+        "endpoint": "131778c63dda993ffda8a13f401adb4b3dcbfd2a98b6f43014897435de966f15",
+        "cell_closes": 393216,
+        "posts": 1196032,
+        "mixed_posts": 65536,
+        "samples": 1196032,
+        "riemann_calls": 3145728,
+        "projections": 256
+      }
+    },
+    "time-vortex-fixed-mixed-128": {
+      "workflow": "f114b88b-30dc-4b6a-8a2b-f55ffe330553",
+      "inputs": "611e217f6ea93adb87c1ef1ccbe24aeb0de435d9635ac8f1c97003e9f38bfa76",
+      "result": "0ffb77270d7d1ec45460969d04869067bb3c6e5d199e0fcdf9138008eb670b41",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 128,
+          "end": 0.015625,
+          "fixture": "periodic-orszag-tang-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "mixed",
+          "motion": "fixed",
+          "n": 16,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 4
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "--half-box-clocks-v1",
+              "evolve",
+              "periodic-orszag-tang-v1",
+              "16",
+              "4",
+              "fixed",
+              "0.015625",
+              "128"
+            ],
+            "seconds": 19.725276029203087,
+            "status": 0,
+            "stdout": "1bf9602ecbdb7cbd01189e54d4be5e8fa9ea237b85aab4857e1546b68f2bd906",
+            "stderr": "M4_TIMING 18.663787626\n"
+          }
+        ],
+        "trace": "1bf9602ecbdb7cbd01189e54d4be5e8fa9ea237b85aab4857e1546b68f2bd906",
+        "compressed": "71d039cf9a27c0b898653c913600ff19f49d273c543793f0185a089e47990a41"
+      },
+      "diagnostics": {
+        "events": 512,
+        "worst_budget": 1.0785884543240775e-13,
+        "min_density": 0.2136810571899779,
+        "min_pressure": 0.12598235375466454,
+        "max_projection": 6.814516796107712e-15,
+        "divergence": {
+          "cell_ls": 0.0026486935514458505,
+          "face_mean": 0.002648693551445847,
+          "face_limited": 0.0016422694833236626
+        },
+        "totals": [
+          0.2210485320720769,
+          -2.6105555434377536e-18,
+          2.640836971302095e-18,
+          -6.945670167485263e-20,
+          0.3524214420322424
+        ],
+        "scales": [
+          0.22104853207209976,
+          0.39472076821966373,
+          0.39472076821966373,
+          0.39472076821966373,
+          0.3524214420322468
+        ],
+        "endpoint": "7e61e4ccc7bcdde50d4d2c7bd9548bae7b2d6992f4a7cd963869a5ffc778dbf4",
+        "cell_closes": 786432,
+        "posts": 2392064,
+        "mixed_posts": 131072,
+        "samples": 2392064,
+        "riemann_calls": 6291456,
+        "projections": 512
+      }
+    },
+    "time-vortex-rigid-rest-global-32": {
+      "workflow": "3b3cc8a4-10b2-4f9e-92a4-0bcc6b63659e",
+      "inputs": "9ea364ca2132529b7c88e50c5c2d655e42a9facdf46c653fccd8086cc95ce512",
+      "result": "2df34157663eb6df2a40e5f5b2d1056e0fc57922df4234aa56b8ae5b784c09bd",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 32,
+          "end": 0.015625,
+          "fixture": "periodic-orszag-tang-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "global",
+          "motion": "rigid-rest",
+          "n": 16,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 4
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "evolve",
+              "periodic-orszag-tang-v1",
+              "16",
+              "4",
+              "rigid-rest",
+              "0.015625",
+              "32"
+            ],
+            "seconds": 1.939102124015335,
+            "status": 0,
+            "stdout": "370e093361be759c93c47c62c5b0ce2e445c00efc62595f88991ac29a4cb05db",
+            "stderr": "M4_TIMING 1.518659750\n"
+          }
+        ],
+        "trace": "370e093361be759c93c47c62c5b0ce2e445c00efc62595f88991ac29a4cb05db",
+        "compressed": "6847609e91cb53a970d1e6aa1d167b1c4f07c676842df27a0687c81ce1ba46da"
+      },
+      "diagnostics": {
+        "events": 32,
+        "worst_budget": 8.997472456473746e-15,
+        "min_density": 0.21366426730442736,
+        "min_pressure": 0.12595403735184588,
+        "max_projection": 6.2423464244876664e-15,
+        "divergence": {
+          "cell_ls": 0.0028097437358822154,
+          "face_mean": 0.002809743735882213,
+          "face_limited": 0.0016782221871861147
+        },
+        "totals": [
+          0.2210485320720769,
+          -0.11052426603603845,
+          0.05526213301801922,
+          -0.02763106650900961,
+          0.38868721682531754
+        ],
+        "scales": [
+          0.22104853207209976,
+          0.41453284240075994,
+          0.41453284240075994,
+          0.41453284240075994,
+          0.3886872168253186
+        ],
+        "endpoint": "0b0cdf17425dad9e9f0d40d71afd88d04bdeef799e6d21bd2063a9d349dc0db2"
+      }
+    },
+    "time-vortex-rigid-rest-equal-32": {
+      "workflow": "1971e268-60db-4c3e-9d7d-0695dcffe558",
+      "inputs": "1d8f2fabbdfa9e2ae73f3eb0723b83ee04b46442a95314858465fda75edd28b7",
+      "result": "3de9908a2f01e7f0f98b92103ac9d7ed186acb6150e8d3b23d31b4ba3dab2b9e",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 32,
+          "end": 0.015625,
+          "fixture": "periodic-orszag-tang-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "equal",
+          "motion": "rigid-rest",
+          "n": 16,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 4
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "evolve",
+              "periodic-orszag-tang-v1",
+              "16",
+              "4",
+              "rigid-rest",
+              "0.015625",
+              "32"
+            ],
+            "seconds": 1.7201703959726728,
+            "status": 0,
+            "stdout": "552629dd53b4a7a66dc4f4060baedd4b9faf3a423913b09d91f1347b05b8d712",
+            "stderr": "M4_TIMING 1.321656387\n"
+          }
+        ],
+        "trace": "552629dd53b4a7a66dc4f4060baedd4b9faf3a423913b09d91f1347b05b8d712",
+        "compressed": "24f76ac9d99ef30adbec7c0b9719b05154a23383699f80abcf4258b63f321217"
+      },
+      "diagnostics": {
+        "events": 32,
+        "worst_budget": 1.0710546583683797e-13,
+        "min_density": 0.21366426730442736,
+        "min_pressure": 0.12595403735184588,
+        "max_projection": 6.2423464244876664e-15,
+        "divergence": {
+          "cell_ls": 0.0028097437358822154,
+          "face_mean": 0.002809743735882213,
+          "face_limited": 0.0016782221871861147
+        },
+        "totals": [
+          0.2210485320720769,
+          -0.11052426603603845,
+          0.05526213301801922,
+          -0.02763106650900961,
+          0.38868721682531754
+        ],
+        "scales": [
+          0.22104853207209976,
+          0.41453284240075994,
+          0.41453284240075994,
+          0.41453284240075994,
+          0.3886872168253186
+        ],
+        "endpoint": "0b0cdf17425dad9e9f0d40d71afd88d04bdeef799e6d21bd2063a9d349dc0db2",
+        "cell_closes": 131072,
+        "posts": 393216,
+        "mixed_posts": 0,
+        "samples": 786432,
+        "riemann_calls": 786432,
+        "projections": 64
+      }
+    },
+    "time-vortex-rigid-rest-ref-1024": {
+      "workflow": "b478c8ac-3478-4093-9a70-7803ade3fbe6",
+      "inputs": "0e2a5c281bc2489c0544b56a9179df2de3aed85df70425c4374b215ebafb4285",
+      "result": "0ae58eb5e0aec325f99403c45d7a69c709def2c10251d4eb40d21ac7a5b6fbf8",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 1024,
+          "end": 0.015625,
+          "fixture": "periodic-orszag-tang-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "ref",
+          "motion": "rigid-rest",
+          "n": 16,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 4
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "evolve",
+              "periodic-orszag-tang-v1",
+              "16",
+              "4",
+              "rigid-rest",
+              "0.015625",
+              "1024"
+            ],
+            "seconds": 47.899152914003935,
+            "status": 0,
+            "stdout": "70370c02322a8c35c7f043fcab2dc52a84f928a4d85470d33ed6c33c2630c57b",
+            "stderr": "M4_TIMING 47.535417817\n"
+          }
+        ],
+        "trace": "70370c02322a8c35c7f043fcab2dc52a84f928a4d85470d33ed6c33c2630c57b",
+        "compressed": "b00c47e23d7e939115998fc6f352f83ddd2440939e39a828309c6c6a3e346d9c"
+      },
+      "diagnostics": {
+        "events": 1024,
+        "worst_budget": 7.659359221626162e-15,
+        "min_density": 0.2136646923662683,
+        "min_pressure": 0.12595526991231581,
+        "max_projection": 6.765703461603278e-15,
+        "divergence": {
+          "cell_ls": 0.002809682450369743,
+          "face_mean": 0.00280968245036974,
+          "face_limited": 0.0016781782789740578
+        },
+        "totals": [
+          0.2210485320720769,
+          -0.11052426603603845,
+          0.05526213301801922,
+          -0.02763106650900961,
+          0.3886872168253175
+        ],
+        "scales": [
+          0.22104853207209976,
+          0.41453284240075994,
+          0.41453284240075994,
+          0.41453284240075994,
+          0.3886872168253186
+        ],
+        "endpoint": "18ca2009769d15d81373fd48b0832eab60f98e887cac16c2f5e6b46b2f80f021"
+      }
+    },
+    "time-vortex-rigid-rest-mixed-32": {
+      "workflow": "335d30aa-ef2a-44fc-813d-73982cb7d531",
+      "inputs": "f053ad402b0aaebe6aaa82edda3ba68534b7c0481fa53eaa633f9fec8ceaebb9",
+      "result": "e7d8d4a49968b54496217e9c79072609b0b75bc0b4cbadde19e3d0bc9e3c0d5a",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 32,
+          "end": 0.015625,
+          "fixture": "periodic-orszag-tang-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "mixed",
+          "motion": "rigid-rest",
+          "n": 16,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 4
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "--half-box-clocks-v1",
+              "evolve",
+              "periodic-orszag-tang-v1",
+              "16",
+              "4",
+              "rigid-rest",
+              "0.015625",
+              "32"
+            ],
+            "seconds": 3.762559416005388,
+            "status": 0,
+            "stdout": "fce6567d6416cd1c8e40607283f8675a556ae3ef54d53becd9ef43aacd210876",
+            "stderr": "M4_TIMING 3.198040470\n"
+          }
+        ],
+        "trace": "fce6567d6416cd1c8e40607283f8675a556ae3ef54d53becd9ef43aacd210876",
+        "compressed": "2af439c41c912684bc69c8f5ea26aa1bb6c5d26eb1291b8c8d05ba7163e42cf1"
+      },
+      "diagnostics": {
+        "events": 128,
+        "worst_budget": 1.0697990257090968e-13,
+        "min_density": 0.21366425084416008,
+        "min_pressure": 0.125954728775916,
+        "max_projection": 6.271747569562365e-15,
+        "divergence": {
+          "cell_ls": 0.0028097022258976915,
+          "face_mean": 0.0028097022258976897,
+          "face_limited": 0.0016782101632372994
+        },
+        "totals": [
+          0.2210485320720769,
+          -0.11052426603603845,
+          0.05526213301801922,
+          -0.02763106650900961,
+          0.38868721682531754
+        ],
+        "scales": [
+          0.22104853207209976,
+          0.41453284240075994,
+          0.41453284240075994,
+          0.41453284240075994,
+          0.3886872168253186
+        ],
+        "endpoint": "15d2dc2b377cf191776f38aa63c9736f7b226a1849d79746999795ab6f518a30",
+        "cell_closes": 196608,
+        "posts": 598016,
+        "mixed_posts": 32768,
+        "samples": 598016,
+        "riemann_calls": 1572864,
+        "projections": 128
+      }
+    },
+    "time-vortex-rigid-rest-mixed-64": {
+      "workflow": "e140f57f-5b53-4037-85e1-8b854a8ae565",
+      "inputs": "9af3216cd6c11214e7d571ca850ea71c5bc1b074b0a4f8b6c41adf42487d88e6",
+      "result": "0a12dedc72c9940254e1a337c72d4b805ebb1febf5cd952c1f21b760fa1927bc",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 64,
+          "end": 0.015625,
+          "fixture": "periodic-orszag-tang-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "mixed",
+          "motion": "rigid-rest",
+          "n": 16,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 4
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "--half-box-clocks-v1",
+              "evolve",
+              "periodic-orszag-tang-v1",
+              "16",
+              "4",
+              "rigid-rest",
+              "0.015625",
+              "64"
+            ],
+            "seconds": 5.937184915004764,
+            "status": 0,
+            "stdout": "f14b5bbb81f53614b738005032156717542f65ce2c8fbc588f76c80826d93806",
+            "stderr": "M4_TIMING 5.465301000\n"
+          }
+        ],
+        "trace": "f14b5bbb81f53614b738005032156717542f65ce2c8fbc588f76c80826d93806",
+        "compressed": "30c614dc33e6a3ec2843cdeb84de6dc2ea0e25bdc9ad99399f422d09f7c562cd"
+      },
+      "diagnostics": {
+        "events": 256,
+        "worst_budget": 1.0672877603905308e-13,
+        "min_density": 0.21366458224543614,
+        "min_pressure": 0.1259551337799884,
+        "max_projection": 6.273266128985694e-15,
+        "divergence": {
+          "cell_ls": 0.0028096874789070173,
+          "face_mean": 0.0028096874789070173,
+          "face_limited": 0.0016781861635077773
+        },
+        "totals": [
+          0.2210485320720769,
+          -0.11052426603603845,
+          0.05526213301801922,
+          -0.02763106650900961,
+          0.38868721682531754
+        ],
+        "scales": [
+          0.22104853207209976,
+          0.41453284240075994,
+          0.41453284240075994,
+          0.41453284240075994,
+          0.3886872168253186
+        ],
+        "endpoint": "ec8f0da439ac36273ad5ea2b1f103aa5d913afa1e045aab511ae7433de9d1d82",
+        "cell_closes": 393216,
+        "posts": 1196032,
+        "mixed_posts": 65536,
+        "samples": 1196032,
+        "riemann_calls": 3145728,
+        "projections": 256
+      }
+    },
+    "time-vortex-rigid-rest-mixed-128": {
+      "workflow": "97d02d64-18c4-4442-92fd-180abf2b0b7e",
+      "inputs": "26830d3438513c6bc5c75b7d24b14e73fa25fa2806113ce023dbcd8b25777fda",
+      "result": "997fbdd78e4c94500db458667e14c6af5b5ad1243815c2c249e65bb957c627d2",
+      "report": {
+        "case": {
+          "binary_sha256": "b8e9094cfdbb628db9d41ff40f0766f3dcbfe49dc732c3b9c4f0fdf6c10dca19",
+          "count": 128,
+          "end": 0.015625,
+          "fixture": "periodic-orszag-tang-v1",
+          "math_sha256": "b5970fa979ca23d5ec0a8020b8e9dd28673e86efc0b8e7d1e3929dc28495a0fa",
+          "mode": "mixed",
+          "motion": "rigid-rest",
+          "n": 16,
+          "parent": "cc701dd3-9642-4014-ad19-fd259f2b08dc",
+          "source": "6258cfa6a46720e1a49581e4b50461da02dc774e",
+          "threads": 4
+        },
+        "commands": [
+          {
+            "args": [
+              "--projected-initial-v1",
+              "--cartesian-drift-hlld-v1",
+              "--mhd-local-steps-v1",
+              "--half-box-clocks-v1",
+              "evolve",
+              "periodic-orszag-tang-v1",
+              "16",
+              "4",
+              "rigid-rest",
+              "0.015625",
+              "128"
+            ],
+            "seconds": 11.18747230997542,
+            "status": 0,
+            "stdout": "81dedbefef378dc46baa0a816247438ddd0a25840d4a56ab287bc69a2a5f8cce",
+            "stderr": "M4_TIMING 10.774511591\n"
+          }
+        ],
+        "trace": "81dedbefef378dc46baa0a816247438ddd0a25840d4a56ab287bc69a2a5f8cce",
+        "compressed": "76122d380d282183705cb38ab6e2350cfa6a09f2e98731bb50e802da5ddaf788"
+      },
+      "diagnostics": {
+        "events": 512,
+        "worst_budget": 1.0823553523019265e-13,
+        "min_density": 0.21366466512508103,
+        "min_pressure": 0.12595523665248823,
+        "max_projection": 6.4545689063072455e-15,
+        "divergence": {
+          "cell_ls": 0.0028096836787618075,
+          "face_mean": 0.0028096836787618053,
+          "face_limited": 0.001678180211341489
+        },
+        "totals": [
+          0.2210485320720769,
+          -0.11052426603603845,
+          0.05526213301801922,
+          -0.02763106650900961,
+          0.38868721682531754
+        ],
+        "scales": [
+          0.22104853207209976,
+          0.41453284240075994,
+          0.41453284240075994,
+          0.41453284240075994,
+          0.3886872168253186
+        ],
+        "endpoint": "d7d7365da99e13c65a749752d215deee57368a9e1d40cf63721329c5edc97123",
+        "cell_closes": 786432,
+        "posts": 2392064,
+        "mixed_posts": 131072,
+        "samples": 2392064,
+        "riemann_calls": 6291456,
+        "projections": 512
+      }
+    }
+  },
+  "groups": {
+    "vortex-fixed": {
+      "checks": {
+        "one_bin": true,
+        "mixed32": true,
+        "mixed64": true,
+        "mixed128": true,
+        "order": true,
+        "divergence": true,
+        "budgets": true
+      },
+      "errors": [
+        {
+          "density": 6.69946493457261e-07,
+          "pressure": 1.3607451541868703e-06,
+          "velocity": 1.2621416293929135e-06,
+          "magnetic": 1.5890883278857996e-06
+        },
+        {
+          "density": 1.6659478686711772e-07,
+          "pressure": 3.3837015336942877e-07,
+          "velocity": 3.140546806837452e-07,
+          "magnetic": 3.9573646770998526e-07
+        },
+        {
+          "density": 4.094347109166485e-08,
+          "pressure": 8.32305768059696e-08,
+          "velocity": 7.737149990316382e-08,
+          "magnetic": 9.770780330859123e-08
+        }
+      ],
+      "magnetic_order": [
+        2.0055873946119838,
+        2.017994327052428
+      ],
+      "passed": true
+    },
+    "vortex-rigid-rest": {
+      "checks": {
+        "one_bin": true,
+        "mixed32": true,
+        "mixed64": true,
+        "mixed128": true,
+        "order": true,
+        "divergence": true,
+        "budgets": true
+      },
+      "errors": [
+        {
+          "density": 7.505160610561139e-07,
+          "pressure": 1.544512949894064e-06,
+          "velocity": 1.253596603984795e-06,
+          "magnetic": 1.853205796881381e-06
+        },
+        {
+          "density": 1.8663170097125705e-07,
+          "pressure": 3.842014423166132e-07,
+          "velocity": 3.117624913480235e-07,
+          "magnetic": 4.613927407199894e-07
+        },
+        {
+          "density": 4.587672577487903e-08,
+          "pressure": 9.452992383975475e-08,
+          "velocity": 7.667825117764067e-08,
+          "magnetic": 1.1370382454311957e-07
+        }
+      ],
+      "magnetic_order": [
+        2.005955889479625,
+        2.02071452413757
+      ],
+      "passed": true
+    }
+  },
+  "passed": true
+}

@@ -462,3 +462,114 @@ fn event_commit_preserves_the_original_on_failure_and_selects_only_the_reviewed_
         accepted
     );
 }
+
+/// Exercise the synchronous event protocol on a smooth compression with
+/// known exact material state. A real face birth or death needs its own
+/// independently certified exposure history.
+#[test]
+fn mixed_clocks_bracket_a_reviewed_synchronous_interval() -> Result<()> {
+    use mhd_vector_pot::moving3::local_steps::MovingSteps3;
+    const H: f64 = 1. / 256.;
+    const TAG: &[u8] = b"reviewed clock switch";
+
+    fn mixed_interval(run: &mut MovingSteps3) -> Result<()> {
+        let mut pending = false;
+        let mut commits = 0;
+        loop {
+            let r = run.advance()?;
+            assert_eq!(r.event.cells_per_bin, [18, 9, 0, 0]);
+            commits += r.event.committed_cells;
+            pending |= run.pending_cells() > 0;
+            if r.event.synchronized {
+                break;
+            }
+        }
+        assert!(pending);
+        assert_eq!(commits, 36);
+        assert_eq!(run.pending_cells(), 0);
+        Ok(())
+    }
+
+    fn check_material(sim: &PeriodicMhd3) {
+        let expected = model();
+        for gas in sim.primitives() {
+            assert!((gas.density - 1.).abs() < 1e-10 && (gas.pressure - 1.).abs() < 1e-10);
+            for (actual, reference) in gas
+                .velocity
+                .into_iter()
+                .zip(expected.reference_velocity)
+                .chain(gas.magnetic.into_iter().zip(expected.mean_field))
+            {
+                assert!((actual - reference).abs() < 1e-10);
+            }
+        }
+    }
+
+    let generators = sites();
+    let gas = PeriodicMhd3::new(domain(), &generators, flow(&generators), model(), init)?;
+    let caps = (0..27)
+        .map(|i| if i % 3 == 1 { H / 2. } else { H })
+        .collect();
+    let mut run = MovingSteps3::new(gas, MeshMotion3::Prescribed, 3. * H, H, 100_000)?
+        .with_cell_step_caps(caps)?;
+    mixed_interval(&mut run)?;
+    assert_eq!(run.synchronized().time(), H);
+    check_material(run.synchronized());
+    let before = run.checkpoint_bytes(TAG)?;
+    let limits = CertifiedEventLimits3 {
+        max_owner_images: 100_000,
+        topology: FaceTopologyLimits3 {
+            fraction_bits: 52,
+            max_minors: 80_000,
+            max_root_occurrences: 16_000,
+            max_basis_checks: 20_000_000,
+        },
+        max_candidate_clouds: 1,
+    };
+    let failed = run
+        .advance_reviewed_event(
+            H,
+            limits,
+            |_, _, _| Ok(()),
+            |_, _| Err("withheld mixed review".into()),
+        )
+        .unwrap_err();
+    assert_eq!(failed.to_string(), "withheld mixed review");
+    assert_eq!(run.checkpoint_bytes(TAG)?, before);
+    let mut counts = [0usize; 3];
+    let mut reviewed = None;
+    let report = run.advance_reviewed_event(
+        H,
+        limits,
+        |level, step, trial| {
+            counts[usize::from(level - 8)] += 1;
+            assert!(step.interval.step_arg <= H / 2.);
+            assert_eq!(trial.time(), step.interval.end.time_arg);
+            assert!(
+                step.report.predictor.max_gcl_residual <= 1e-12
+                    && step.report.corrector.max_gcl_residual <= 1e-12
+            );
+            check_material(trial);
+            Ok(())
+        },
+        |r, fine| {
+            assert!(r.within_candidate_tolerance);
+            assert_eq!(fine.time(), 2. * H);
+            reviewed = Some(fine.checkpoint_bytes(TAG)?);
+            Ok(())
+        },
+    )?;
+    assert_eq!(counts, [256, 512, 1024]);
+    assert_eq!(counts, report.branches.map(|b| b.intervals));
+    assert_eq!(reviewed, Some(run.synchronized().checkpoint_bytes(TAG)?));
+    let checkpoint = run.checkpoint_bytes(TAG)?;
+    let (mut restart, tag) = MovingSteps3::from_checkpoint(&checkpoint)?;
+    assert_eq!(tag, TAG);
+    assert_eq!(restart.checkpoint_bytes(TAG)?, checkpoint);
+    mixed_interval(&mut run)?;
+    mixed_interval(&mut restart)?;
+    assert!(run.is_finished() && restart.is_finished());
+    check_material(run.synchronized());
+    assert_eq!(run.checkpoint_bytes(TAG)?, restart.checkpoint_bytes(TAG)?);
+    Ok(())
+}

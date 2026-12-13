@@ -1,0 +1,617 @@
+{
+  "passed": false,
+  "checks": {
+    "cases": false,
+    "time_8": false,
+    "time_16": false
+  },
+  "build": {
+    "parent": "77f1c97e-7318-4265-9eb0-fa5b13cf4537",
+    "source": "787eb7e4e3304384329fe5673d10552bbfa347c2",
+    "binary": "d2e32149f7ca1792ae6e403d11da2136d2d2cc0be1b430c3d91e9bd5a0e761d4",
+    "script": "aded3a4e2b9c943287033dacfb549cb59266bed97af58fed0d0152406656f942",
+    "protocol": "877a34e84af67bc0ba57206b66f88c9ab3ead1ba2bdce8026b247ce437932099",
+    "scriptref": "eb43ba7aa488d74b8d5f440e7f35b6c23164a3c1",
+    "crossing": "39c6e51b9f764dfa9017b5de4c7702b09a7dae308452148ac5896600171357d5",
+    "experiment": "077cb2e7f1e11b1fc28b043daee158c8eb144109694b0c877c75125d315d263f"
+  },
+  "baseline": "4fc642c1d4b7bb464793a3b0b94795606e8f3f8ff0413b2c2467b5ab9008109e",
+  "runs": {
+    "face-uniform": {
+      "workflow": "d8992bfa-4d91-45c6-ab28-7d4230b9f5ed",
+      "config": [
+        "uniform",
+        "8",
+        "32",
+        "4",
+        "0",
+        "--face-work"
+      ],
+      "seconds": 0.4288202720344998,
+      "steps_sha256": "5086891904701eaf0a46a1dd6b6d3736f675765c81b817cb418572f334cb073b",
+      "midpoint_sha256": "fcd05c5ad4fd737e1000f09c73e293137cd7832ead4fcf6f6d89d65ab26a83b6",
+      "final_sha256": "1fc00ab7a25679350aece7f7e04b098156d80c5867b756862f58d80021bc9b46",
+      "restart": null,
+      "max_mass_error": 1.2656542480726785e-14,
+      "max_force": 7.584226419035545e-18,
+      "max_momentum": 3.033690567614102e-19,
+      "max_cfl": 0.7164408684517644,
+      "peak_groups": 0,
+      "peak_pairs": 116736,
+      "max_potential_identity_error": 8.929489092590615e-16,
+      "face_error": 3.059434091151596e-20,
+      "kick_error": 1.5040351670269727e-37,
+      "raw_energy_fraction": 0.0,
+      "raw_energy_end": 0.0,
+      "expansion_work": 0.0,
+      "energy_sum_error": 5.468384595047878e-37,
+      "gas_work": 0.0,
+      "face_work": 8.953638339004924e-39,
+      "face_mismatch": -8.953638339004924e-39,
+      "gas_force_start": 7.08944665272726e-19,
+      "transported": 4.1950303888055283e-20,
+      "drift": 0.0,
+      "max_speed": 4.5630982833685864e-18,
+      "max_acc": 1.1407745708421467e-16,
+      "physical_pressure_ratio": 1.0,
+      "checks": {
+        "positive": true,
+        "cfl": true,
+        "mass": true,
+        "impulse": true,
+        "momentum": true,
+        "potential": true,
+        "face_mass": true,
+        "work": true,
+        "energy_accounting": true,
+        "uniform": true,
+        "face_source": true
+      },
+      "work_l1": 8.953638339004924e-39
+    },
+    "face-expansion": {
+      "workflow": "220fe8f6-e931-4e9f-9d0c-d500d5ca5e2f",
+      "config": [
+        "expansion",
+        "8",
+        "32",
+        "8",
+        "0",
+        "--face-work"
+      ],
+      "seconds": 1.68402248097118,
+      "steps_sha256": "641948604dc43126145357b39be11bacb1a43df8391f06673be3ea622acd5f70",
+      "midpoint_sha256": "edf03653f0ece92066fc0d58847ab73792ed390a7b4714582b1a14d0c28a8777",
+      "final_sha256": "f5b966832f38fbd6ef74c364cded441b87bd1b9463cae894b61b2652c64188d5",
+      "restart": null,
+      "max_mass_error": 1.1324274851176597e-14,
+      "max_force": 2.3736047259991234e-20,
+      "max_momentum": 2.801660335252394e-21,
+      "max_cfl": 0.03175190376629373,
+      "peak_groups": 0,
+      "peak_pairs": 116736,
+      "max_potential_identity_error": 1.5138172833328856e-17,
+      "face_error": 1.3495766948324445e-20,
+      "kick_error": 2.541000292424637e-39,
+      "raw_energy_fraction": 1.2319594835382509e-14,
+      "raw_energy_end": 4.235164736271502e-22,
+      "expansion_work": 2.339563459563796e-06,
+      "energy_sum_error": 8.470329472543003e-22,
+      "gas_work": 0.0,
+      "face_work": -1.0728358390773683e-39,
+      "face_mismatch": 1.0728358390773683e-39,
+      "gas_force_start": 1.1595317990244302e-20,
+      "transported": 1.7887884856590047e-20,
+      "drift": 0.0,
+      "max_speed": 1.4426671841309158e-18,
+      "max_acc": 1.2234197455253125e-17,
+      "physical_pressure_ratio": 0.3276800000000001,
+      "checks": {
+        "positive": true,
+        "cfl": true,
+        "mass": true,
+        "impulse": true,
+        "momentum": true,
+        "potential": true,
+        "face_mass": true,
+        "work": true,
+        "energy_accounting": true,
+        "uniform": true,
+        "face_source": true
+      },
+      "work_l1": 1.0728358390773683e-39
+    },
+    "face-offset": {
+      "workflow": "03dc4b13-879f-42ee-a2f9-8b66c034aa11",
+      "config": [
+        "offset",
+        "8",
+        "32",
+        "8",
+        "0",
+        "--face-work"
+      ],
+      "seconds": 0.735290634969715,
+      "steps_sha256": "321b72dd1ea113f2bf29a59d1c477b4f2e48d4e1d1e8dab7903fc4b557bdfd83",
+      "midpoint_sha256": "db68e782d048b87326bf1d41dab3c388ad1ae5331a65d66dfd966475b3d135b7",
+      "final_sha256": "10fa732f30118a8ec48d9a376aad2fdbba84ffd3e819e2a2f74c9cc782f41594",
+      "restart": {
+        "threads": 1,
+        "end": "10fa732f30118a8ec48d9a376aad2fdbba84ffd3e819e2a2f74c9cc782f41594",
+        "equal_rows": true,
+        "count": 4
+      },
+      "max_mass_error": 9.880984919163893e-15,
+      "max_force": 7.959153551087096e-18,
+      "max_momentum": 2.2236954166697086e-19,
+      "max_cfl": 0.37272697742635363,
+      "peak_groups": 0,
+      "peak_pairs": 116964,
+      "max_potential_identity_error": 5.984795992119984e-17,
+      "face_error": 5.580462110901517e-17,
+      "kick_error": 6.6141393113830364e-18,
+      "raw_energy_fraction": 1.7992438027464244e-06,
+      "raw_energy_end": -1.6229086591962316e-08,
+      "expansion_work": 0.0,
+      "energy_sum_error": 1.556330396351171e-18,
+      "gas_work": 5.803870696645397e-07,
+      "face_work": 5.803870696628893e-07,
+      "face_mismatch": 1.6503378186065974e-18,
+      "gas_force_start": 0.00046872426957665734,
+      "transported": 9.516156840835506e-05,
+      "amplitude": [
+        0.07797628256741916,
+        0.06054180543588953
+      ],
+      "final_cos": [
+        0.07797541011196113,
+        0.03279660010530267
+      ],
+      "checks": {
+        "positive": true,
+        "cfl": true,
+        "mass": true,
+        "impulse": true,
+        "momentum": true,
+        "potential": true,
+        "face_mass": true,
+        "work": true,
+        "energy_accounting": true,
+        "restart": true,
+        "cross_component": true,
+        "active": true,
+        "static_energy": true,
+        "face_source": true
+      },
+      "work_l1": 5.277508922783863e-17
+    },
+    "face-mode": {
+      "workflow": "3532d543-90e7-417a-b4a9-4ae3c643a4a3",
+      "config": [
+        "mode",
+        "8",
+        "32",
+        "8",
+        "0",
+        "--face-work"
+      ],
+      "seconds": 1.1434489381499588,
+      "steps_sha256": "ffde1f6c3f0732912f25d4653a0b835ddf4948efe07b1d56a23452d34895a09c",
+      "midpoint_sha256": "63c54e1392bd506dd630db08f3660cfd0f433e2e85d1f88d98d4b81c17fdbb14",
+      "final_sha256": "c10027fb3924c19be0f091801d55113e10332e5f0b361c6c6377f76d7302c33f",
+      "restart": {
+        "threads": 1,
+        "end": "c10027fb3924c19be0f091801d55113e10332e5f0b361c6c6377f76d7302c33f",
+        "equal_rows": true,
+        "count": 4
+      },
+      "max_mass_error": 1.1324274851176597e-14,
+      "max_force": 9.929608218756152e-20,
+      "max_momentum": 1.955492755376517e-21,
+      "max_cfl": 0.03176142982705274,
+      "peak_groups": 0,
+      "peak_pairs": 120576,
+      "max_potential_identity_error": 1.7320129705455933e-17,
+      "face_error": 5.926729236607742e-18,
+      "kick_error": 5.30545331884045e-23,
+      "raw_energy_fraction": 4.200311125341365e-06,
+      "raw_energy_end": -2.8891280059461263e-13,
+      "expansion_work": 2.3394755920542255e-06,
+      "energy_sum_error": 1.2461540551596718e-21,
+      "gas_work": 2.5994175623660182e-11,
+      "face_work": 2.5994175623846627e-11,
+      "face_mismatch": -1.8644521759974532e-22,
+      "gas_force_start": 2.0845236442001017e-19,
+      "transported": 3.5976490027122825e-06,
+      "amplitude": [
+        0.001213370597023445,
+        0.0012493556843979246
+      ],
+      "final_cos": [
+        0.001213370597023445,
+        0.0012493556843979246
+      ],
+      "growth": [
+        1.2451271179066752,
+        1.249355840567447
+      ],
+      "target": [
+        1.2499848279147443,
+        1.2499999849817107
+      ],
+      "relative_errors": [
+        0.003886215176045704,
+        0.0005153155376023122
+      ],
+      "phases": [
+        -7.394729012423127e-14,
+        -2.2243166783321233e-13
+      ],
+      "checks": {
+        "positive": true,
+        "cfl": true,
+        "mass": true,
+        "impulse": true,
+        "momentum": true,
+        "potential": true,
+        "face_mass": true,
+        "work": true,
+        "energy_accounting": true,
+        "restart": true,
+        "growth": true,
+        "phase": true,
+        "face_source": true
+      },
+      "work_l1": 1.8780138182961315e-21
+    },
+    "face-warm": {
+      "workflow": "acf0aa8c-af2d-420e-8b42-10e88d9e2477",
+      "config": [
+        "warm",
+        "8",
+        "32",
+        "16",
+        "0",
+        "--face-work"
+      ],
+      "seconds": 1.3573610189487226,
+      "steps_sha256": "eed036f1339f541e5e7c3b91ee57701ba972aa6828dc6b793a318ab9d928771e",
+      "midpoint_sha256": "2ef3ae81c93b09f94c7084026c4cae4a97ac3a975d56de2659cadb42fbef43a8",
+      "final_sha256": "66fef4b943b4a1f27316d81a8142e6564f8fa31cf4ec52d37c3e292721436cee",
+      "restart": {
+        "threads": 1,
+        "end": "66fef4b943b4a1f27316d81a8142e6564f8fa31cf4ec52d37c3e292721436cee",
+        "equal_rows": true,
+        "count": 8
+      },
+      "max_mass_error": 1.1324274851176597e-14,
+      "max_force": 1.0073055427798634e-19,
+      "max_momentum": 3.225481208565737e-21,
+      "max_cfl": 0.9561650805275491,
+      "peak_groups": 0,
+      "peak_pairs": 120576,
+      "max_potential_identity_error": 1.7320129705455933e-17,
+      "face_error": 1.35231722738881e-17,
+      "kick_error": 4.3209586004875936e-19,
+      "raw_energy_fraction": 1.3277046203078565e-09,
+      "raw_energy_end": -3.286306083252028e-13,
+      "expansion_work": 2.3394760693718624e-06,
+      "energy_sum_error": 5.176387382784023e-20,
+      "gas_work": 1.991939247011562e-11,
+      "face_work": 1.991938941413802e-11,
+      "face_mismatch": 3.0559776014546406e-18,
+      "gas_force_start": 2.0845236442001017e-19,
+      "transported": 2.8140944381759603e-06,
+      "amplitude": [
+        0.0011613445595723445,
+        0.0012493354442298457
+      ],
+      "final_cos": [
+        0.0011613445595723445,
+        0.0012493354442298457
+      ],
+      "growth": [
+        1.1917394470446114,
+        1.249335600396838
+      ],
+      "target": [
+        1.1958265705419329,
+        1.2499461185739973
+      ],
+      "relative_errors": [
+        0.003417822950253724,
+        0.0004884355958124642
+      ],
+      "phases": [
+        1.0629816528724509e-15,
+        1.0991937535738309e-13
+      ],
+      "checks": {
+        "positive": true,
+        "cfl": true,
+        "mass": true,
+        "impulse": true,
+        "momentum": true,
+        "potential": true,
+        "face_mass": true,
+        "work": true,
+        "energy_accounting": true,
+        "restart": true,
+        "growth": true,
+        "phase": true,
+        "face_source": true
+      },
+      "work_l1": 2.030805172802435e-17
+    },
+    "face-sheet-8-192": {
+      "workflow": "2a1e79bc-4df2-4d80-b039-7df39324a746",
+      "config": [
+        "crossing",
+        "8",
+        "64",
+        "192",
+        "0",
+        "--face-work"
+      ],
+      "status": "failed",
+      "error": "Error: \"primitive state requires finite values, positive density and pressure\"",
+      "trace_sha256": "c361a4ef0903f5bc1a0bcba314a9f5d1034b5c409d132bd4cf70094d7fca1374",
+      "steps_sha256": "74202eb96f6882e92737ee838ef5d3e5a093be6248f9d5f543a336b243cc7456",
+      "last_step": 96,
+      "last_a": 0.39528470752104744,
+      "min_pressure": 5.97698093714295e-09,
+      "min_entropy_column_left": 2,
+      "min_entropy_ratio": 0.002781293885162422,
+      "thermal_over_bound": 0.3584114931203463,
+      "work_l1": 8.752841430231914e-18,
+      "normalized_end_defect": -0.0010269550288421983,
+      "checks": {
+        "complete": false
+      }
+    },
+    "face-sheet-8-384": {
+      "workflow": "7e9dbcf4-4595-4023-bf5e-e771a5c02b54",
+      "config": [
+        "crossing",
+        "8",
+        "64",
+        "384",
+        "0",
+        "--face-work"
+      ],
+      "status": "failed",
+      "error": "Error: \"primitive state requires finite values, positive density and pressure\"",
+      "trace_sha256": "c361a4ef0903f5bc1a0bcba314a9f5d1034b5c409d132bd4cf70094d7fca1374",
+      "steps_sha256": "c2d5fe99437c3b74217190eff1b75f8d88b4bc97418ac6655f3cf1b2cce84300",
+      "last_step": 192,
+      "last_a": 0.39528470752104744,
+      "min_pressure": 8.38175423503924e-09,
+      "min_entropy_column_left": 2,
+      "min_entropy_ratio": 0.0039003857090341354,
+      "thermal_over_bound": 0.35712992120936304,
+      "work_l1": 1.8482854479129872e-17,
+      "normalized_end_defect": -0.0010475352492553209,
+      "checks": {
+        "complete": false
+      }
+    },
+    "face-sheet-16-192": {
+      "workflow": "2d48b742-9a61-4182-acde-cfa02bcb3882",
+      "config": [
+        "crossing",
+        "16",
+        "64",
+        "192",
+        "0",
+        "--face-work"
+      ],
+      "status": "failed",
+      "error": "Error: \"primitive state requires finite values, positive density and pressure\"",
+      "trace_sha256": "c361a4ef0903f5bc1a0bcba314a9f5d1034b5c409d132bd4cf70094d7fca1374",
+      "steps_sha256": "99f851c3247663176152daf542839eda41afb177e4a80aa5bfca0a7d1fa8c287",
+      "last_step": 123,
+      "last_a": 0.4496455779876521,
+      "min_pressure": 9.549587413336334e-09,
+      "min_entropy_column_left": 6,
+      "min_entropy_ratio": 0.0029961367097349123,
+      "thermal_over_bound": 1.1196099367913233,
+      "work_l1": 8.648600791182472e-17,
+      "normalized_end_defect": 0.0009283592038657699,
+      "checks": {
+        "complete": false
+      }
+    },
+    "face-sheet-16-384": {
+      "workflow": "dec0bd06-6780-4828-9e69-0c0916a68d36",
+      "config": [
+        "crossing",
+        "16",
+        "64",
+        "384",
+        "0",
+        "--face-work"
+      ],
+      "status": "failed",
+      "error": "Error: \"primitive state requires finite values, positive density and pressure\"",
+      "trace_sha256": "c361a4ef0903f5bc1a0bcba314a9f5d1034b5c409d132bd4cf70094d7fca1374",
+      "steps_sha256": "62e726bcb535b9d7429598563c7095d39645f38f4e2f7af72ea8433fc49286cb",
+      "last_step": 246,
+      "last_a": 0.4496455779876521,
+      "min_pressure": 1.6644932916541235e-08,
+      "min_entropy_column_left": 6,
+      "min_entropy_ratio": 0.005222487864440252,
+      "thermal_over_bound": 1.1189914076957463,
+      "work_l1": 1.9111499833269352e-16,
+      "normalized_end_defect": 0.0009266600946220439,
+      "checks": {
+        "complete": false
+      }
+    },
+    "old-sheet-16-192": {
+      "workflow": "674224bd-94f3-4303-b156-d88a7877a6b6",
+      "config": [
+        "crossing",
+        "16",
+        "64",
+        "192",
+        "0"
+      ],
+      "seconds": 46.318277150043286,
+      "steps_sha256": "a191a6c79a774b9c37fbb5510f5ccb66409532937878b344b49f67a932d73835",
+      "midpoint_sha256": "b317fd3b55c363bd3696b1faf2553467df3dfdbf878a812411994a814280c01b",
+      "final_sha256": "e2cb05d53d021a0396c95baf803e80c58e3702f94454a9ad619d95a3be5c04ff",
+      "restart": {
+        "threads": 1,
+        "end": "e2cb05d53d021a0396c95baf803e80c58e3702f94454a9ad619d95a3be5c04ff",
+        "equal_rows": true,
+        "count": 96
+      },
+      "max_mass_error": 9.048317650695026e-14,
+      "max_force": 4.11157436213668e-18,
+      "max_momentum": 1.4437677984783063e-18,
+      "max_cfl": 0.19220547235066787,
+      "peak_groups": 0,
+      "peak_pairs": 1077760,
+      "max_potential_identity_error": 2.5305278705811673e-16,
+      "face_error": 1.455299275981077e-16,
+      "kick_error": 1.0844105834540233e-17,
+      "raw_energy_fraction": 1.1327646342021458,
+      "raw_energy_end": 2.0128601770666346e-05,
+      "expansion_work": -0.0003957319715445275,
+      "energy_sum_error": 1.9651164376299768e-19,
+      "gas_work": 0.00011285229504403007,
+      "face_work": 9.269637115850203e-05,
+      "face_mismatch": 2.0155923885528044e-05,
+      "gas_force_start": 8.761666756018562e-20,
+      "transported": 0.019349982958905717,
+      "amplitude": [
+        1.135180724967764,
+        1.1511964672334338
+      ],
+      "final_cos": [
+        -1.135180724967764,
+        -1.1511964672334338
+      ],
+      "sheet": {
+        "early_a": 0.3113721765031461,
+        "early_position_rms_cells": 0.005615339307425836,
+        "early_density_l1": 0.0032741904676645978,
+        "initial_peak": 2.217162479823808,
+        "final_peak": 4.747784076684848,
+        "initial_gap": 0.04886755012464816,
+        "minimum_gap": -0.024034842559785663,
+        "first_reversal": 0.44615282108274884,
+        "early_entropy_ratio": 1.145078606121519,
+        "final_entropy_ratio": 3.4063564395083192,
+        "initial_entropy_spread": 0.0,
+        "gas_plane_mass_error": 3.9968028886505635e-15
+      },
+      "checks": {
+        "positive": true,
+        "cfl": true,
+        "mass": true,
+        "impulse": true,
+        "momentum": true,
+        "potential": true,
+        "face_mass": true,
+        "work": true,
+        "energy_accounting": true,
+        "restart": true,
+        "planes": true,
+        "initial_entropy": true,
+        "early_dm": true,
+        "early_gas": true,
+        "reversal": true,
+        "compression": true,
+        "heating": true,
+        "legacy": true
+      },
+      "work_l1": 2.0155923885528038e-05
+    },
+    "old-sheet-8-192": {
+      "workflow": "0f5485df-257f-4a49-97f1-2f4e09be302a",
+      "config": [
+        "crossing",
+        "8",
+        "64",
+        "192",
+        "0"
+      ],
+      "seconds": 9.30933663196629,
+      "steps_sha256": "fec638892d434614257550f96ccc995c8e41fbf3a5d9321ea728661f4caa09c9",
+      "midpoint_sha256": "03b92e426aea391e716ef91852a924b16066e864a59763dfbc2787be488daade",
+      "final_sha256": "6fb3d8a3126c00d331381c86eb70e430d694ef76f873acfe7d3c2903492011bb",
+      "restart": {
+        "threads": 1,
+        "end": "6fb3d8a3126c00d331381c86eb70e430d694ef76f873acfe7d3c2903492011bb",
+        "equal_rows": true,
+        "count": 96
+      },
+      "max_mass_error": 1.1324274851176597e-14,
+      "max_force": 5.698839512085731e-18,
+      "max_momentum": 1.8702489285982645e-18,
+      "max_cfl": 0.10670058781937955,
+      "peak_groups": 0,
+      "peak_pairs": 17664,
+      "max_potential_identity_error": 4.92227786308419e-17,
+      "face_error": 1.5640275435615484e-16,
+      "kick_error": 1.1323217517241335e-17,
+      "raw_energy_fraction": 3.509605942616305,
+      "raw_energy_end": 5.950927527037948e-05,
+      "expansion_work": -0.0003467628470057586,
+      "energy_sum_error": 1.6940658945086007e-19,
+      "gas_work": 0.00013306908789974194,
+      "face_work": 7.353390736533203e-05,
+      "face_mismatch": 5.953518053440991e-05,
+      "gas_force_start": 6.504169483970089e-19,
+      "transported": 0.0076358969504027605,
+      "amplitude": [
+        1.0643697603130657,
+        1.1518012356220626
+      ],
+      "final_cos": [
+        -1.0643697603130657,
+        -1.1518012356220626
+      ],
+      "sheet": {
+        "early_a": 0.3113721765031461,
+        "early_position_rms_cells": 0.0030846831883421613,
+        "early_density_l1": 0.005892618675285649,
+        "initial_peak": 1.7843924183321596,
+        "final_peak": 2.6764758028752755,
+        "initial_gap": 0.10932557560045142,
+        "minimum_gap": -0.03725001999918437,
+        "first_reversal": 0.4878873934121913,
+        "early_entropy_ratio": 1.219817189488731,
+        "final_entropy_ratio": 6.167793695986991,
+        "initial_entropy_spread": 6.375803351752154e-16,
+        "gas_plane_mass_error": 1.1102230246251565e-15
+      },
+      "checks": {
+        "positive": true,
+        "cfl": true,
+        "mass": true,
+        "impulse": true,
+        "momentum": true,
+        "potential": true,
+        "face_mass": true,
+        "work": true,
+        "energy_accounting": true,
+        "restart": true,
+        "planes": true,
+        "initial_entropy": true,
+        "early_dm": true,
+        "early_gas": true,
+        "reversal": true,
+        "compression": true,
+        "heating": true,
+        "legacy": true
+      },
+      "work_l1": 5.9535180534409896e-05
+    }
+  },
+  "refinement": {
+    "8": null,
+    "16": null
+  }
+}

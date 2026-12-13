@@ -1,0 +1,265 @@
+{
+  "passed": true,
+  "improved": true,
+  "runs": {
+    "static16": {
+      "workflow": "9f60bff1-aa6e-419c-b86b-3b1af3d50a6a",
+      "config": [
+        "offset",
+        "16",
+        "64",
+        "16",
+        "0"
+      ],
+      "seconds": 8.366838781163096,
+      "steps_sha256": "d2fb4c31346e096323071045ab74857e530379fbce3ef0f21ccaa274586e8bb2",
+      "midpoint_sha256": "a2622fe6d2025da9fe4d49664a981598ef80d5497342bed430c2922bcf6f2bcf",
+      "final_sha256": "44f32abad9b46e1144f10f675963cfd661d29878e3f1636313ebec84b0fbc89c",
+      "restart": null,
+      "max_mass_error": 4.4853010194856324e-14,
+      "max_force": 3.4878985458486584e-17,
+      "max_momentum": 1.540215105442519e-18,
+      "max_cfl": 0.3738955359841742,
+      "peak_groups": 0,
+      "peak_pairs": 904088,
+      "max_potential_identity_error": 1.465841337200402e-16,
+      "face_error": 1.1132370501890715e-16,
+      "kick_error": 1.3016502779531798e-17,
+      "raw_energy_fraction": 1.2068168763278838e-06,
+      "raw_energy_end": 1.0886379006591618e-08,
+      "expansion_work": 0.0,
+      "energy_sum_error": 1.7106492114290638e-18,
+      "gas_work": 8.889448754479529e-07,
+      "face_work": 8.701915539029856e-07,
+      "face_mismatch": 1.8753321544967243e-08,
+      "gas_force_start": 0.0005249263136033708,
+      "transported": 0.00021971460797904507,
+      "amplitude": [
+        0.07969776983420414,
+        0.06052343055622243
+      ],
+      "final_cos": [
+        0.07969672408808615,
+        0.032787667105203235
+      ],
+      "checks": {
+        "positive": true,
+        "cfl": true,
+        "mass": true,
+        "impulse": true,
+        "momentum": true,
+        "potential": true,
+        "face_mass": true,
+        "work": true,
+        "energy_accounting": true,
+        "cross_component": true,
+        "active": true,
+        "static_energy": true
+      }
+    },
+    "static32": {
+      "workflow": "fb5a0c0f-f7aa-4520-ae8b-f56ab4d8ac32",
+      "config": [
+        "offset",
+        "32",
+        "64",
+        "16",
+        "0"
+      ],
+      "seconds": 238.79823892377317,
+      "steps_sha256": "b7b04307d23d1b3d252a3c0ab31e0b53b96fae125810763ca6de4063446e6494",
+      "midpoint_sha256": "43599b1881f40c72d5cba7fb7091a57cc181bb6712b07ccf7fd7a70d38feea91",
+      "final_sha256": "6bb5a75cbe8b1f140838e09bf1183947cee1f34ce09767e9cfc83c2cddac5d12",
+      "restart": null,
+      "max_mass_error": 1.5720758028692217e-13,
+      "max_force": 1.0612250136993297e-16,
+      "max_momentum": 4.169665149774899e-18,
+      "max_cfl": 0.7483669005558561,
+      "peak_groups": 0,
+      "peak_pairs": 59497700,
+      "max_potential_identity_error": 3.0127809969027197e-15,
+      "face_error": 1.1096691798784467e-16,
+      "kick_error": 1.3016766708452807e-17,
+      "raw_energy_fraction": 2.531557711386746e-07,
+      "raw_energy_end": -2.283702860497727e-09,
+      "expansion_work": 0.0,
+      "energy_sum_error": 1.5365078401519502e-18,
+      "gas_work": 8.883187164500372e-07,
+      "face_work": 8.88176268361022e-07,
+      "face_mismatch": 1.4244808901526095e-10,
+      "gas_force_start": 0.0005272787244614119,
+      "transported": 0.00044217796263798433,
+      "amplitude": [
+        0.08009958156968654,
+        0.06052376933967931
+      ],
+      "final_cos": [
+        0.08009854077707769,
+        0.032788279346804
+      ],
+      "checks": {
+        "positive": true,
+        "cfl": true,
+        "mass": true,
+        "impulse": true,
+        "momentum": true,
+        "potential": true,
+        "face_mass": true,
+        "work": true,
+        "energy_accounting": true,
+        "cross_component": true,
+        "active": true,
+        "static_energy": true
+      }
+    },
+    "cold16": {
+      "workflow": "c276351b-98ce-44c7-9830-22bddcd778a3",
+      "config": [
+        "mode",
+        "16",
+        "64",
+        "8",
+        "0"
+      ],
+      "seconds": 4.951158284209669,
+      "steps_sha256": "fb3e690f5223e4310cc310b3d10167edc2af50e5ad9bb8ccf645953112dccf4d",
+      "midpoint_sha256": "42679e20e1af49fc9f56b7f5a57a08063c619833d7d2fea06d6d3fc7b4e38a28",
+      "final_sha256": "1fcb196afbb2c73176cfb40b3a517c4d4b1464e1a8642774bb43fdbbcb9f78af",
+      "restart": null,
+      "max_mass_error": 9.048317650695026e-14,
+      "max_force": 9.954868390209208e-20,
+      "max_momentum": 3.2076689593591013e-21,
+      "max_cfl": 0.06352442889079188,
+      "peak_groups": 0,
+      "peak_pairs": 962560,
+      "max_potential_identity_error": 4.046784608802145e-17,
+      "face_error": 7.262424252138958e-18,
+      "kick_error": 5.465925896572638e-23,
+      "raw_energy_fraction": 6.156519600314619e-06,
+      "raw_energy_end": -4.2347499103559134e-13,
+      "expansion_work": 4.400195190236742e-06,
+      "energy_sum_error": 3.735218066514159e-21,
+      "gas_work": 2.716276285324747e-11,
+      "face_work": 2.7082385414764908e-11,
+      "face_mismatch": 8.037743848256116e-14,
+      "gas_force_start": 6.473161984644166e-20,
+      "transported": 7.592956912228776e-06,
+      "amplitude": [
+        0.0012404333823446277,
+        0.0012481654687328373
+      ],
+      "final_cos": [
+        0.0012404333823446277,
+        0.0012481654687328373
+      ],
+      "growth": [
+        1.2484398127012155,
+        1.24816562475363
+      ],
+      "target": [
+        1.2499848279147443,
+        1.2499999849817107
+      ],
+      "relative_errors": [
+        0.0012360271733107275,
+        0.001467488200096012
+      ],
+      "phases": [
+        2.7386367925631958e-11,
+        2.7931485952035303e-09
+      ],
+      "checks": {
+        "positive": true,
+        "cfl": true,
+        "mass": true,
+        "impulse": true,
+        "momentum": true,
+        "potential": true,
+        "face_mass": true,
+        "work": true,
+        "energy_accounting": true,
+        "growth": true,
+        "phase": true
+      }
+    },
+    "cold32": {
+      "workflow": "9d75e72a-9ed6-4421-94c0-0775e7d0dbb2",
+      "config": [
+        "mode",
+        "32",
+        "64",
+        "8",
+        "0"
+      ],
+      "seconds": 137.98066302156076,
+      "steps_sha256": "ddb5361ea3ac34c735acbb593768f2ac1d9fc3893fe0c82179342a279cf83533",
+      "midpoint_sha256": "334669dd3f8ac38a6f8c1b5bf3e594ee0ee09c7cba0ea3a95fa6fe1cbb2680c9",
+      "final_sha256": "619c37bed8e8f65cecc20f8ef6b7aa00cb3b5113d1884eb28168867944c3a42a",
+      "restart": null,
+      "max_mass_error": 2.6290081223123707e-13,
+      "max_force": 1.0880992195828262e-19,
+      "max_momentum": 4.6156896985189256e-21,
+      "max_cfl": 0.12704966550676777,
+      "peak_groups": 0,
+      "peak_pairs": 59405312,
+      "max_potential_identity_error": 2.1549060279235643e-15,
+      "face_error": 6.761652801319853e-18,
+      "kick_error": 5.226731787734959e-23,
+      "raw_energy_fraction": 6.502341781626304e-08,
+      "raw_energy_end": -4.472641857979033e-15,
+      "expansion_work": 3.48318450674413e-06,
+      "energy_sum_error": 1.6882433184780516e-21,
+      "gas_work": 2.726225926619888e-11,
+      "face_work": 2.72541137184367e-11,
+      "face_mismatch": 8.145547762181575e-15,
+      "gas_force_start": 3.072884224062788e-20,
+      "transported": 1.532279265646113e-05,
+      "amplitude": [
+        0.0012462432142790216,
+        0.0012482037336556508
+      ],
+      "final_cos": [
+        0.0012462432142790216,
+        0.0012482037336556508
+      ],
+      "growth": [
+        1.2482474090121418,
+        1.2482038896815866
+      ],
+      "target": [
+        1.2499848279147443,
+        1.2499999849817107
+      ],
+      "relative_errors": [
+        0.001389951992858074,
+        0.0014368762573628846
+      ],
+      "phases": [
+        1.9857433232418905e-12,
+        1.7403494715832716e-10
+      ],
+      "checks": {
+        "positive": true,
+        "cfl": true,
+        "mass": true,
+        "impulse": true,
+        "momentum": true,
+        "potential": true,
+        "face_mass": true,
+        "work": true,
+        "energy_accounting": true,
+        "growth": true,
+        "phase": true
+      }
+    }
+  },
+  "build": {
+    "parent": "5f079578-5517-4db6-944b-7e6a49f4400c",
+    "source": "017de8dcdf19ed02f8e038e93e464cdef0a8ce9c",
+    "binary": "354623b2b1b589cf544b660d94494d291b6fe257b44c7c0cabb85bac0862e89c",
+    "script": "aded3a4e2b9c943287033dacfb549cb59266bed97af58fed0d0152406656f942",
+    "protocol": "df4c66a8d7bcc1bdad4fa6f4cd29a9b7f0ec19346070a3dee0452df620e43126",
+    "scriptref": "68678d70891066f05b5aca04b741ca97e8f1cd55",
+    "spacing": "8e11c4cdd9fc2edfb16ce0b07070de26a40e27b87f4df411a9edff083423d9a1"
+  }
+}

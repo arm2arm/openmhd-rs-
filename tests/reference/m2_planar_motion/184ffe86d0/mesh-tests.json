@@ -1,0 +1,63 @@
+{
+  "source": "184ffe86d012e90172600665f0ebacda6b6c348f",
+  "build": "88cc5a3c-3da0-4a9a-baaa-c344f724dc46",
+  "binary": "e90418bd0afd4ec50c4b832602fed489bca68536e3e9472e75d00943620b5c44",
+  "cases": {
+    "bounded_h1024": {
+      "workflow": "8222f1a8-bc35-4446-a1cb-36ddea79f8fc",
+      "stdout": "908d1cf57beb2d1070e21b2b61c7cbf93e58366fa916210c6623742c1196a62e"
+    },
+    "bounded_h128": {
+      "workflow": "6b0ee74c-d546-48fc-abba-bfdf34d09d86",
+      "stdout": "b1dd5a07e7430360f21509a401bd8871c24132291b9106a610b87132d868678b"
+    },
+    "bounded_h256": {
+      "workflow": "a0e50838-9960-4e27-8cba-30537e0103ea",
+      "stdout": "646357aa3977cced08b27478877b2c42f90f93b9e164e032637c47f20a357c5e"
+    },
+    "bounded_h512": {
+      "workflow": "70a80c8e-7dcb-4e60-bc30-4b6202f7ff23",
+      "stdout": "9a7d4f9d43772e6e2bbe0c3d477d42ba53761de075e871421d6eac88edd4f59f"
+    },
+    "periodic_h1024": {
+      "workflow": "52539de4-5c13-4089-acd5-a66546fa4143",
+      "stdout": "53dc3f534cbfe7215bff4ac8679e159769c79f190c161e3c603e1eb0feed53f7"
+    },
+    "periodic_h128": {
+      "workflow": "69ec5b44-f9d8-4278-80d7-19bc84b038c6",
+      "stdout": "09b5b92dbd902be0013c8a2ef4bc599e7fab0e3d2870d0e933cfe52d667174e3"
+    },
+    "periodic_h256": {
+      "workflow": "96e7c211-28ed-475e-b4b4-abd7396335cb",
+      "stdout": "cda26b469ae0ada0c77768cd1f9d7d8cd55d7797c0b6ff4d32b9611ea10fd7ae"
+    },
+    "periodic_h512": {
+      "workflow": "124297f0-6f0a-450a-ab11-c8ccd496cfec",
+      "stdout": "31841f12af859081767cf292da224456fb7d80b6ac8b26c168a20813608a652b"
+    },
+    "rigid_4_cubed_multiple_wraps": {
+      "workflow": "88865b66-a720-4a6a-aba3-1b279cc1a16b",
+      "stdout": "9c446586fdc422eaece13fd3424e6e550317e07e774368897a1fe60241be7361"
+    },
+    "rigid_8_cubed_multiple_wraps": {
+      "workflow": "236fc4c3-3090-48f0-b3d5-5358d148864c",
+      "stdout": "05d7285b313383e49d7bc4cb4f7e24db80a0826a5dc22d35d743edc82e400f05"
+    }
+  },
+  "debug": {
+    "workflow": "188f2cd2-5d9a-44de-8ba5-d621b44d85da",
+    "command": {
+      "cmd": [
+        "cargo",
+        "test",
+        "--locked",
+        "-p",
+        "mhd-vector-pot",
+        "--example",
+        "m2c-planar-motion"
+      ],
+      "status": 0,
+      "sha": "394ed1225091efbd42c83ac7d2b9e3cc08fb047fc5d0c25415ec3dc24808d706"
+    }
+  }
+}

@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import catalog  # noqa: E402
 
 REPO, SNAP, OUT = sys.argv[1:4]
-TZ = dt.timezone(dt.timedelta(hours=1))  # Europe/Berlin in November (CET)
+TZ = dt.timezone(dt.timedelta(hours=1))  # Europe/Berlin in November and December (CET)
 
 
 def git(*args):
@@ -45,8 +45,9 @@ def ftype(path):
 
 PROJ_RULES = [
     ("M0 specification", r"^(docs/(PAPER_IMPLEMENTATION_SPEC|M0_|NUMERICS)|benchmarks/m0/|scripts/check_m0)"),
+    ("M4 local timesteps", r"local_steps|^benchmarks/m4/|^tests/reference/m4_"),
     ("M3 parallel", r"^(crates/mhd-parallel/|apps/openmhd-mpi/|docs/(M3_|PARALLEL_HPC|THREADING)|reana/m3/|benchmarks/m3/)"),
-    ("Gravity & galaxies", r"^(crates/(gravity|galaxy-types)/|docs/galaxy/(G1_|GRAVITY|SPHERICAL|EQUILIBRIUM|COMPOUND|AXISYMMETRIC|NBODY|RANDOM_SAMPLING|STATIC_GRAVITY|g1_|gravity|spherical|equilibrium|compound|axisymmetric|random_sampling)|docs/GALAXY_MERGER_PLAN|tools/galaxy)"),
+    ("Gravity & galaxies", r"^(crates/(gravity|galaxy-types|cosmology)/|benchmarks/(cosmology|galaxy|gravity)/|docs/C[123]_|docs/galaxy/(G1_|GRAVITY|SPHERICAL|EQUILIBRIUM|COMPOUND|AXISYMMETRIC|NBODY|RANDOM_SAMPLING|STATIC_GRAVITY|g1_|gravity|spherical|equilibrium|compound|axisymmetric|random_sampling)|docs/GALAXY_MERGER_PLAN|tools/galaxy)"),
     ("ISM physics", r"^docs/galaxy/(COOLING|ISM_|cooling|ism_)"),
     ("M2 3D mesh & MHD", r"^(crates/moving-mesh/(src/three_d|examples/(geometry3|kinetic|lloyd3|moving-voronoi3)|tests/.*3)|crates/mhd-vector-pot/(src/(moving3|auxiliary3|operators3)|examples/m2|tests/m2)|docs/galaxy/|benchmarks/m2/|tests/reference/m2|docs/MESH_MOTION_3D)"),
     ("M1 2.5D MHD", r"^(crates/(mhd-core|mhd-planar|mhd-vector-pot|moving-mesh|mhd-io)/|apps/(openmhd|field-loop)/|docs/(M1_|CORE_FLUX|COUPLED_2D|VECTOR_POTENTIAL|KINEMATIC_2D|MESH_|CHECKPOINT|DEGENERATE)|tests/reference/m1|benchmarks/m1/)"),
@@ -70,7 +71,7 @@ CODE_CATS = ["2.5D MHD solver", "2D Voronoi mesh", "3D mesh & MHD", "Gravity & g
 def code_cat(path):
     if not (path.startswith("crates/") or path.startswith("apps/")):
         return None
-    if re.match(r"crates/(gravity|galaxy-types)/", path):
+    if re.match(r"crates/(gravity|galaxy-types|cosmology)/|apps/openmhd-mpi/examples/(isolated-merger|merger/)", path):
         return "Gravity & galaxies"
     if re.match(r"crates/mhd-parallel/|apps/openmhd-mpi/", path):
         return "MPI & parallel"
@@ -178,11 +179,10 @@ for wid, f in final.items():
     f["by_area"] = dict(f["by_area"])
 
 # ---------------------------------------------------------------- reconstructed project state over time
-# Development ran on many parallel branches that were merged into main later,
-# so main's first-parent chain skips most of November.  Instead, replay every
-# non-merge commit reachable from the snapshot in author-time order and keep
-# the latest version of each text file: the state "as written by time t".
-raw = git("log", SNAP, "--diff-merges=first-parent", "--no-renames", "--topo-order", "--reverse", "--raw", "--no-abbrev",
+# Replay each reachable commit in topological order, using author times for
+# the six-hour cuts. A merge may keep a first-parent file over a conflicting
+# edit. Replay its resolution against *each* parent so those choices also win.
+raw = git("log", SNAP, "--diff-merges=separate", "--no-renames", "--topo-order", "--reverse", "--raw", "--no-abbrev",
           "--format=@@%H%x09%at").decode("utf-8", "replace")
 changes = []  # in topological (parent-before-child) order: (author_time, [(status, path, newsha)])
 cur = None
@@ -230,7 +230,7 @@ def aggregate(items):
 
 
 def state_at(limit):
-    # Every commit authored by `limit` (merges as their first-parent diff, which
+    # Every commit authored by `limit` (each merge diff against a parent
     # carries conflict resolutions and ports done in the merge itself), applied
     # in topological order so later rebased edits win as in the merged history.
     st = {}
@@ -261,7 +261,7 @@ same = sum(1 for p, s in actual.items() if recon.get(p) == s)
 print(f"reconstruction check: {same}/{len(actual)} snapshot text files identical; {len(set(recon) - set(actual))} extra paths",
       file=sys.stderr)
 recon_check = dict(identical=same, total=len(actual), extra=len(set(recon) - set(actual)),
-                   recon_loc=sum(series[-2]["loc"].values()), actual_loc=sum(final_agg["loc"].values()))
+                   recon_loc=sum(aggregate(recon.items())["loc"].values()), actual_loc=sum(final_agg["loc"].values()))
 
 first_seen = {}
 for s in series:
@@ -289,14 +289,24 @@ COMPONENTS = [
     ("M2", "Certified kinetic face events", r"three_d/kinetic|kinetic-|CERTIFIED_LINEAR|^benchmarks/m2/events", "in progress", None),
     ("M2", "Lloyd mesh regularisation", r"(?i)lloyd", "implemented", None),
     ("M2", "Moving 3D MHD", r"moving3|m2c|M2C_(?!CENTROID)|oblique3|^benchmarks/m2/alfven", "in progress", None),
+    ("M2", "Periodic Drift blast, sphere & vortex", r"cartesian|^benchmarks/m2/c03|^tests/reference/m2_c03|C03_", "implemented", None),
     ("M2", "Bounded-domain MHD", r"BOUNDARY_MHD|WALL_RIEMANN|boundary_mhd|wall_riemann", "specification", None),
-    ("M3", "MPI ownership, halos & scaling", r"^crates/mhd-parallel/|^apps/openmhd-mpi/|^docs/M3_|^reana/m3|^benchmarks/m3", "accepted", "M3"),
+    ("M3", "MPI reference on 1, 2 and 4 ranks", r"^tests/reference/m3_parallel|^docs/M3_PARALLEL|^reana/m3/", "implemented", None),
+    ("M3", "Weighted Peano–Hilbert ownership", r"mhd-parallel/src/(partition|layout|time_bins)|m3_peano_hilbert|M3_CURVE|mpi_matrix", "implemented", None),
+    ("M3", "Halo exchange & rank migration", r"mhd-parallel/src/halo|halo_contract|m3_sparse_halo|M3_SPARSE", "in progress", None),
+    ("M3", "MPI 3D face sweeps & restart", r"drift-mpi|^benchmarks/m4/drift-steps/slurm|^tests/reference/m4_drift/.*/face-", "implemented", None),
+    ("M4", "Dyadic MHD clocks & flux registers", r"moving3/local_steps|^benchmarks/m4/|mhd-parallel/src/time_bins|^tests/reference/m4_drift", "in progress", None),
     ("G", "Direct gravity & KDK integration", r"^crates/gravity/|^docs/galaxy/(G1_|GRAVITY_|STATIC_GRAVITY)", "implemented", None),
     ("G", "Persistent particle identities", r"^crates/galaxy-types/", "implemented", None),
     ("G", "Equilibrium galaxy models", r"^docs/galaxy/(SPHERICAL|EQUILIBRIUM|COMPOUND|AXISYMMETRIC|RANDOM_SAMPLING)|spherical_equilibrium|equilibrium_sampling|compound_disk|axisymmetric_jeans|random_sampling", "specification", None),
     ("G", "Collisionless 100 + 100 merger", r"(?i)nbody", "implemented", None),
+    ("G", "Isolated disk pair with live halos", r"isolated-merger|examples/merger/|tree/isolated", "in progress", None),
     ("G", "ISM cooling & star formation", r"^docs/galaxy/(COOLING|ISM_)|cooling_rates|/ism_", "specification", None),
-    ("C", "Cosmological box (C1–C3)", r"cosmological-galaxy-formation", "planned", None),
+    ("C", "Periodic expansion & particle mesh", r"cosmology/src/(background|mesh)|cosmology-box|C1_PERIODIC|matched_box", "implemented", None),
+    ("C", "Mutual TreePM & particle time bins", r"cosmology/src/(block|split)|treepm|C1_TREEPM", "implemented", None),
+    ("C", "Planar gas, dark matter & refinement", r"planar[-_]gas|cosmology/planar/", "implemented", None),
+    ("C", "3D expanding gas and dark matter", r"coupled-box|cosmological-galaxy-formation", "planned", None),
+    ("M6", "Self-gravitating disc benchmarks", r"^docs/.*SHEARING|^benchmarks/m6/", "planned", None),
 ]
 comp_rx = [re.compile(c[2]) for c in COMPONENTS]
 
@@ -347,7 +357,13 @@ for path, sha in entries:
 for ident, paths in sorted(uncatalogued.items()):
     print(f"uncatalogued identifier {ident}: {', '.join(sorted(paths)[:3])}", file=sys.stderr)
 
+# Only link files that are byte-identical on the specified public revision.
+# The list of citations and the science counts always use the requested snapshot.
+public = git("rev-parse", "--verify", os.environ.get("KG_PUBLIC_REF", SNAP) + "^{commit}").decode().strip()
+public_blobs = dict(tree_entries(public))
+unlinked = sorted({path for f in final.values() for path, _ in f["files"] if public_blobs.get(path) != actual[path]})
 data = dict(
+    public=public, unlinked=unlinked,
     snapshot=SNAP, snapshot_time=dt.datetime.fromtimestamp(snap_ct, TZ).isoformat(), recon_check=recon_check,
     n_commits_main=len(git("rev-list", SNAP).split()), n_nonmerge=len(commits), n_merges=len(merges),
     areas=catalog.AREAS, works=WORKS, final=final, final_loc=dict(final_loc), first_seen=first_seen,

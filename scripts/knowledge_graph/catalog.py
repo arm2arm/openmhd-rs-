@@ -201,7 +201,7 @@ work("LLOYD", "named", "geom", "Lloyd 1982", "S. P. Lloyd", 1982,
 work("D00", "paper", "grav", "Dehnen 2000", "W. Dehnen", 2000,
      "A very fast and momentum-conserving tree code", "ApJ 536, L39 (astro-ph/0003209)", A + "astro-ph/0003209",
      [r"astro-ph/0003209", r"\bD00\b", r"(?i)very fast and momentum-conserving"],
-     "Symmetric mutual-pair interactions for the planned tree gravity.")
+     "Reciprocal tree interactions in the periodic and isolated gravity pilots.")
 work("D01", "paper", "grav", "Dehnen 2001", "W. Dehnen", 2001,
      "Towards optimal softening in 3D N-body codes: I. Minimizing the force error", "MNRAS 324, 273 (astro-ph/0011568)",
      A + "astro-ph/0011568",
@@ -307,3 +307,70 @@ work("NEU74", "named", "std", "Neumaier 1974", "A. Neumaier", 1974,
      "Rundungsfehleranalyse einiger Verfahren zur Summation endlicher Summen", "Z. Angew. Math. Mech. 54, 39", "",
      [r"Neumaier"],
      "Compensated summation for deterministic, layout-independent reductions (named, not cited).")
+
+# --- moving gas, gravity, validation and future disc experiments ---------------
+def article(id, area, label, authors, year, title, aid, role, doi=None):
+    """Use one work for a preprint and its journal DOI."""
+    import re
+    patterns = [re.escape(aid)]
+    if doi:
+        patterns.append(re.escape(doi))
+    work(id, "paper", area, label, authors, year, title, "arXiv:" + aid, A + aid, patterns, role)
+
+
+work("LPP19", "paper", "geom", "Li et al. 2019", "W. Li, G. O. Passmore, L. C. Paulson", 2019,
+     "Deciding Univariate Polynomial Problems Using Untrusted Certificates in Isabelle/HOL",
+     "J. Autom. Reasoning 62, 69–91", "https://doi.org/10.1007/s10817-017-9424-6",
+     [r"10\.1007/s10817-017-9424-6"],
+     "Sturm–Tarski background for certifying the timing of mesh topology changes.")
+article("GS08", "bench", "Gardiner & Stone 2008", "T. A. Gardiner, J. M. Stone", 2008,
+        "An Unsplit Godunov Method for Ideal MHD via Constrained Transport in Three Dimensions",
+        "0712.2634", "Reference for the three-dimensional magnetic benchmark.")
+article("G2", "bench", "Springel 2005", "V. Springel", 2005,
+        "The cosmological simulation code GADGET-2", "astro-ph/0505010",
+        "Evrard collapse initial conditions and radial profile comparison.")
+article("G4", "grav", "Springel et al. 2021", "V. Springel, R. Pakmor, O. Zier, M. Reinecke", 2021,
+        "Simulating cosmic structure formation with the GADGET-4 code", "2010.03567",
+        "Reference for the Gaussian separation of mesh and short-range tree forces.")
+article("BEP97", "grav", "Bagla et al. 1997", "J. S. Bagla, S. Engineer, T. Padmanabhan", 1997,
+        "Scaling Relations for Gravitational Collapse in Two Dimensions", "astro-ph/9707330",
+        "Physical interpretation of a planar, translation-invariant cosmological box.")
+article("MS98", "grav", "Martel & Shapiro 1998", "H. Martel, P. R. Shapiro", 1998,
+        "A Convenient Set of Comoving Cosmological Variables and Their Application", "astro-ph/9710119",
+        "Supercomoving gas and particle variables in the planar expanding calculation.")
+article("NFW97", "grav", "Navarro et al. 1997", "J. F. Navarro, C. S. Frenk, S. D. M. White", 1997,
+        "A Universal Density Profile from Hierarchical Clustering", "astro-ph/9611107",
+        "Initial radial density profile of the truncated live dark halos.", "10.1086/304888")
+article("VM12", "grav", "van der Marel et al. 2012", "R. P. van der Marel et al.", 2012,
+        "The M31 Velocity Vector. II. Radial Orbit Towards the Milky Way and Implied Local Group Mass",
+        "1205.6864", "Distance and orbital velocity scales for an idealized isolated pair.")
+article("SAW24", "grav", "Sawala et al. 2024", "T. Sawala et al.", 2024,
+        "Apocalypse When? No Certainty of a Milky Way – Andromeda Collision", "2408.00064",
+        "Uncertainties in the future orbit of the actual Local Group.")
+article("HS10", "movmesh", "Heß & Springel 2010", "S. Heß, V. Springel", 2010,
+        "Particle hydrodynamics with tessellation techniques", "0912.0629",
+        "Voronoi pressure force used as the starting point for the isolated disk pilot.")
+article("RL16", "grav", "Riols & Latter 2016", "A. Riols, H. Latter", 2016,
+        "Gravitoturbulence in magnetised protostellar discs", "1605.01873",
+        "Proposed magnetised disc benchmark for M6a.")
+article("RLP17", "grav", "Riols et al. 2017", "A. Riols, H. Latter, S.-J. Paardekooper", 2017,
+        "Gravito-turbulence and the excitation of small-scale parametric instability in astrophysical discs",
+        "1706.06537", "Future disc stability comparison.", "10.1093/mnras/stx1548")
+article("RRLL20", "grav", "Riols et al. 2020", "A. Riols, B. Roux, H. Latter, G. Lesur", 2020,
+        "Dust dynamics and vertical settling in gravitoturbulent protoplanetary discs", "2003.01167",
+        "Future tests of vertical dust settling.", "10.1093/mnras/staa567")
+article("RZVG25", "grav", "Rendon Restrepo et al. 2025", "S. Rendon Restrepo, U. Ziegler, M. Villenave, O. Gressel", 2025,
+        "Gravito-turbulent bi-fluid protoplanetary discs I. An analytical perspective to stratification",
+        "2503.13136", "Target vertical stratification in the M6b design.", "10.1051/0004-6361/202453434")
+article("RG26", "grav", "Rendon Restrepo & Gressel 2026", "S. Rendon Restrepo, O. Gressel", 2026,
+        "An efficient spectral Poisson solver for the nirvana-III code: the shearing-box case with vertical vacuum boundary conditions",
+        "2510.10070", "Candidate boundary conditions for the future shearing-box Poisson solve.")
+article("ZS22a", "movmesh", "Zier & Springel 2022a", "O. Zier, V. Springel", 2022,
+        "Simulating cold shear flows on a moving mesh", "2205.07916",
+        "Moving-mesh shear flow control for M6.", "10.1093/mnras/stac1783")
+article("ZS22b", "movmesh", "Zier & Springel 2022b", "O. Zier, V. Springel", 2022,
+        "Simulating the magnetorotational instability on a moving mesh with the shearing box approximation",
+        "2208.01065", "Future shearing-box MHD comparison.", "10.1093/mnras/stac2831")
+article("ZS23", "movmesh", "Zier & Springel 2023", "O. Zier, V. Springel", 2023,
+        "Gravito-turbulence in local disk simulations with an adaptive moving mesh", "2212.02526",
+        "Adaptive disc comparison in the M6 plan.", "10.1093/mnras/stad319")

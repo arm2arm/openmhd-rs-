@@ -1,11 +1,15 @@
 //! Coupled ideal MHD on smooth prescribed periodic 3D Voronoi trajectories.
 //! The finite-step reference supports a rigid translation or a non-crossing
 //! product of moving planes. General deforming topology needs an event controller.
+mod cartesian;
 pub mod characteristic;
 mod checkpoint;
 pub mod event;
+mod fluid_motion;
+pub use fluid_motion::MeshMotion3;
 pub mod kinematic;
 pub mod ledger;
+pub mod local_steps;
 mod magnetic;
 pub mod midpoint;
 mod projection;
@@ -146,6 +150,8 @@ pub enum MagneticReconstruction3 {
     PeriodicMetric,
     /// Two-and-a-half-width cubic Stokes reconstruction on the same periodic stages.
     PeriodicMetricCubic,
+    /// Four-width cubic Stokes reconstruction for anisotropic compressed cells.
+    PeriodicMetricCubicWide,
 }
 
 /// Spatial traces and limiter policies for the coupled update.
@@ -161,6 +167,23 @@ pub enum FaceReconstruction3 {
     QuadraticCellAverages,
     /// Refit the gradient on the face neighbours using the wide quadratic curvature.
     CompactCellAverages,
+    /// Identical compact traces with full HLLD weight and the usual HLL fallback.
+    /// This experimental 3D face profile is separate from the C03 baseline.
+    CompactCellAveragesHlld,
+    /// Sensor-selected line averages and compact HLLD on regular periodic cubes.
+    CartesianAdaptiveHlld,
+    /// As above, with extra flattening at magnetically dominated pressure jumps.
+    CartesianColdHlld,
+    /// Use distinct periodic owners, increasing the stencil order where possible.
+    CartesianResolvedHlld,
+    /// Add a bounded donor-cell HLL flux at shocks with a coherent guide field.
+    CartesianGuideHlld,
+    /// Restore a local fifth-order face trace for resolved bulk transport.
+    CartesianSlipHlld,
+    /// Limit the upwind jump correction to pressure-resolved bulk transport.
+    CartesianCenteredHlld,
+    /// Isolate the normal bulk speed in a conservative ALE transport term.
+    CartesianDriftHlld,
     /// Average the wide quadratic and compact refitted gradients.
     BlendedCellAverages,
     /// Combine the wide face-pair mean with the compact conserved jump.
@@ -262,6 +285,9 @@ pub struct StepReport3 {
     pub cartesian_departure_sides: [Option<DepartureSide3>; 2],
     /// Whole-face fallbacks at the old state and endpoint predictor.
     pub face_reconstruction_fallbacks: [usize; 2],
+    /// Face Riemann calls to evaluate the predictor and accepted endpoint
+    /// rates, including extra donor fluxes. The old rates were already cached.
+    pub riemann_solves: usize,
 }
 
 /// Actual first-stage state on the same endpoint cells as the accepted step.
@@ -391,6 +417,7 @@ struct Epoch {
     screen: ScreenedCurl,
     fits: Vec<CellFits>,
     face_fits: Option<CellAverageFaceFits>,
+    lines: Option<cartesian::Lines>,
     gas_limiter_faces: Option<Vec<bool>>,
     limit_potential_on_resolved_faces: bool,
 }
@@ -525,6 +552,30 @@ impl Epoch {
         let face_fits = uses_cell_averages
             .then(|| CellAverageFaceFits::build(support.geometry(), &sampler.fits, methods.face))
             .transpose()?;
+        let lines = matches!(
+            methods.face,
+            FaceReconstruction3::CartesianAdaptiveHlld
+                | FaceReconstruction3::CartesianColdHlld
+                | FaceReconstruction3::CartesianResolvedHlld
+                | FaceReconstruction3::CartesianGuideHlld
+                | FaceReconstruction3::CartesianSlipHlld
+                | FaceReconstruction3::CartesianCenteredHlld
+                | FaceReconstruction3::CartesianDriftHlld
+        )
+        .then(|| {
+            cartesian::Lines::build(
+                mesh,
+                matches!(
+                    methods.face,
+                    FaceReconstruction3::CartesianResolvedHlld
+                        | FaceReconstruction3::CartesianGuideHlld
+                        | FaceReconstruction3::CartesianSlipHlld
+                        | FaceReconstruction3::CartesianCenteredHlld
+                        | FaceReconstruction3::CartesianDriftHlld
+                ),
+            )
+        })
+        .transpose()?;
         let gas_limiter_faces = use_resolved_faces.then(|| stage::resolved_gas_faces(mesh));
         Ok(Self {
             support,
@@ -534,6 +585,7 @@ impl Epoch {
             screen,
             fits,
             face_fits,
+            lines,
             gas_limiter_faces,
             limit_potential_on_resolved_faces: methods.face
                 == FaceReconstruction3::LimitedLinearResolvedLimiters,
@@ -567,6 +619,7 @@ struct StageUpdate<'a> {
     origin: AuxiliaryOrigin3,
 }
 
+#[derive(Clone)]
 struct Rates {
     raw: Vec<Vec3>,
     chi: Vec<f64>,
@@ -578,12 +631,15 @@ struct Rates {
     face_rows: Vec<[f64; 8]>,
     average_rows: Vec<[f64; 8]>,
     timestep_limit: f64,
+    cell_timestep_limits: Vec<f64>,
+    riemann_solves: usize,
     face_reconstruction_fallbacks: usize,
     /// Entropy fluxes and shock flags; present only with the dual-energy closure.
     dual: Option<DualRates>,
 }
 
 /// Rates of the advected entropy ∫ρA dV and the stage's shock flags.
+#[derive(Clone)]
 struct DualRates {
     /// Mass flux times the upwind face value of A, with face area.
     entropy_flux: BTreeMap<FaceKey3, [f64; 1]>,
@@ -597,6 +653,7 @@ struct DualRates {
     /// Pre-shock side of a detected shock face (reported only).
     pre_shock: Vec<bool>,
     shock_faces: usize,
+    face_shock_sides: Vec<Option<bool>>,
 }
 
 /// Accepted entropy of the opt-in dual-energy closure.
@@ -759,6 +816,7 @@ struct Continuation {
     origin: AuxiliaryOrigin3,
     gauge_offset: Vec3,
     initial_totals: Conservative,
+    injected_energy: f64,
 }
 
 impl PeriodicMhd3 {
@@ -1068,6 +1126,7 @@ impl PeriodicMhd3 {
             origin,
             gauge_offset,
             initial_totals,
+            injected_energy,
         } = saved.unwrap_or(Continuation {
             time: 0.,
             origin: AuxiliaryOrigin3 {
@@ -1076,6 +1135,7 @@ impl PeriodicMhd3 {
             },
             gauge_offset: [0.; 3],
             initial_totals: current,
+            injected_energy: 0.,
         });
         if !time.is_finite()
             || time < 0.
@@ -1100,11 +1160,14 @@ impl PeriodicMhd3 {
             None,
         )?;
         let budget_scales = conservation_scales(initial_totals)?;
-        if current
-            .iter()
-            .zip(initial_totals)
-            .zip(budget_scales)
-            .any(|((&q, b), s)| !q.is_finite() || (q - b).abs() > 1e-10 * s)
+        let mut expected = initial_totals;
+        expected[4] += injected_energy;
+        if !injected_energy.is_finite()
+            || current
+                .iter()
+                .zip(expected)
+                .zip(budget_scales)
+                .any(|((&q, b), s)| !q.is_finite() || (q - b).abs() > 1e-10 * s)
         {
             return Err("accepted total disagrees with the initial conservation budget".into());
         }
@@ -1153,8 +1216,23 @@ impl PeriodicMhd3 {
                 c.volume * crate::dual_energy::entropy_density(gamma, q.density, q.pressure)
             })
             .collect();
-        if !entropy.iter().all(|s| s.is_finite() && *s > 0.) {
-            return Err("initial entropy must be finite and positive".into());
+        self.install_dual_energy(DualState3 {
+            params,
+            entropy,
+            injected: 0.,
+        })?;
+        Ok(self)
+    }
+
+    fn install_dual_energy(&mut self, dual: DualState3) -> Result<()> {
+        dual.params.validate()?;
+        if dual.entropy.len() != self.state.len()
+            || !dual.injected.is_finite()
+            || !dual.entropy.iter().all(|s| s.is_finite() && *s > 0.)
+        {
+            return Err(
+                "accepted dual energy needs finite injection and positive entropy per cell".into(),
+            );
         }
         self.staged = self.epoch.stage_geometry(DepartureSide3::Future).rates(
             &self.state,
@@ -1162,14 +1240,10 @@ impl PeriodicMhd3 {
             &self.model,
             &self.velocity,
             self.methods.induction,
-            Some((&entropy, params)),
+            Some((&dual.entropy, dual.params)),
         )?;
-        self.dual = Some(DualState3 {
-            params,
-            entropy,
-            injected: 0.,
-        });
-        Ok(self)
+        self.dual = Some(dual);
+        Ok(())
     }
 
     /// The dual-energy parameters, when the closure is enabled.
@@ -1276,7 +1350,7 @@ impl PeriodicMhd3 {
         let stage = epoch.stage_geometry(DepartureSide3::Future);
         let evaluate = |state: &[CellState3], closure: &Closure| -> Result<_> {
             let mut target = Vec::with_capacity(state.len());
-            let rates = stage.rates_observing(
+            let rates = stage.rates_observing::<true>(
                 state,
                 closure,
                 &self.model,
@@ -1372,7 +1446,7 @@ impl PeriodicMhd3 {
         let mut finite_volume = Vec::with_capacity(potential.len());
         let replay = epoch
             .stage_geometry(DepartureSide3::Future)
-            .rates_observing(
+            .rates_observing::<true>(
                 &self.state,
                 &self.closure,
                 &self.model,
@@ -1456,13 +1530,29 @@ impl PeriodicMhd3 {
         acceleration: &[Vec3],
         duration: f64,
     ) -> Result<()> {
-        if !duration.is_finite() || duration <= 0. || acceleration.len() != self.state.len() {
-            return Err("invalid gas kick duration or acceleration count".into());
+        self.require_unmagnetized_kick()?;
+        self.kick_fixed_mhd(acceleration, duration)
+    }
+
+    /// Apply a synchronized fixed-grid impulse with supplied total-energy
+    /// increments in cell order. These are integrated work (not a rate or
+    /// a correction to kinetic work). Negative thermal energy rejects the
+    /// entire trial before any state, budget or staged rates are committed.
+    pub fn kick_fixed_unmagnetized_gas_with_work(
+        &mut self,
+        acceleration: &[Vec3],
+        duration: f64,
+        work: &[f64],
+    ) -> Result<()> {
+        self.require_unmagnetized_kick()?;
+        if work.len() != self.state.len() || work.iter().any(|w| !w.is_finite()) {
+            return Err("invalid gas work or count".into());
         }
-        if self.dual.is_some()
-            || self.epoch.translation.is_some()
-            || self.velocity.values().any(|w| *w != [0.; 3])
-            || self.model.mean_field != [0.; 3]
+        self.kick_fixed_sources(acceleration, duration, Some(work))
+    }
+
+    fn require_unmagnetized_kick(&self) -> Result<()> {
+        if self.model.mean_field != [0.; 3]
             || self
                 .state
                 .iter()
@@ -1470,16 +1560,65 @@ impl PeriodicMhd3 {
         {
             return Err("gas kick requires fixed-mesh unmagnetized total-energy gas".into());
         }
+        Ok(())
+    }
+
+    /// Synchronized source substep at fixed cell volumes, in geometry cell order.
+    /// The impulse changes only momentum and kinetic energy. A, phi and the
+    /// guide field stay fixed, so the existing reconstructed B is still valid.
+    /// Recompute velocity-dependent rates and CFL before committing the trial.
+    pub fn kick_fixed_mhd(&mut self, acceleration: &[Vec3], duration: f64) -> Result<()> {
+        self.kick_fixed_sources(acceleration, duration, None)
+    }
+
+    fn kick_fixed_sources(
+        &mut self,
+        acceleration: &[Vec3],
+        duration: f64,
+        supplied_work: Option<&[f64]>,
+    ) -> Result<()> {
+        if !duration.is_finite() || duration <= 0. || acceleration.len() != self.state.len() {
+            return Err("invalid gas kick duration or acceleration count".into());
+        }
+        if self.dual.is_some()
+            || self.epoch.translation.is_some()
+            || self.velocity.values().any(|w| *w != [0.; 3])
+        {
+            return Err("body force requires fixed-mesh total-energy MHD".into());
+        }
+        self.kick_instantaneous(acceleration, duration, supplied_work)
+    }
+
+    /// The geometry is held fixed during this source impulse. A moving
+    /// integrator may call it only between complete synchronized windows.
+    fn kick_instantaneous(
+        &mut self,
+        acceleration: &[Vec3],
+        duration: f64,
+        supplied_work: Option<&[f64]>,
+    ) -> Result<()> {
+        if self.dual.is_some()
+            || self.epoch.translation.is_some()
+            || !duration.is_finite()
+            || duration <= 0.
+            || acceleration.len() != self.state.len()
+            || acceleration.iter().flatten().any(|v| !v.is_finite())
+        {
+            return Err("invalid synchronized MHD source".into());
+        }
         let mut trial = self.state.clone();
         let mut source = [0.; 5];
-        for (cell, &g) in trial.iter_mut().zip(acceleration) {
+        for (i, (cell, &g)) in trial.iter_mut().zip(acceleration).enumerate() {
             let q = &mut cell.conserved;
             let before = [q[1], q[2], q[3]];
             let impulse = g.map(|a| q[0] * (a * duration));
             let after = add(before, impulse);
             let mass = q[0];
-            let work =
-                0.5 * (dot(after, after.map(|p| p / mass)) - dot(before, before.map(|p| p / mass)));
+            let work = if let Some(w) = supplied_work {
+                w[i]
+            } else {
+                0.5 * (dot(after, after.map(|p| p / mass)) - dot(before, before.map(|p| p / mass)))
+            };
             q[1..4].copy_from_slice(&after);
             q[4] += work;
             source = add(source, [0., impulse[0], impulse[1], impulse[2], work]);
@@ -1662,6 +1801,17 @@ impl PeriodicMhd3 {
         &mut self,
         dt: f64,
         path_image_budget: Option<usize>,
+        observe: impl FnMut(StepPhase),
+        capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
+    ) -> Result<(StepReport3, T)> {
+        self.step_observing_on::<FINITE_ENDPOINT, T>(dt, path_image_budget, None, observe, capture)
+    }
+
+    fn step_observing_on<const FINITE_ENDPOINT: bool, T>(
+        &mut self,
+        dt: f64,
+        path_image_budget: Option<usize>,
+        ranks: Option<&dyn parallel::layout::Exchange>,
         mut observe: impl FnMut(StepPhase),
         capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
     ) -> Result<(StepReport3, T)> {
@@ -1694,8 +1844,14 @@ impl PeriodicMhd3 {
             None
         };
         observe(StepPhase::GeometryOperators);
-        let accepted =
-            self.advance_to::<FINITE_ENDPOINT, T>(dt, end_time, rebuilt, &mut observe, capture)?;
+        let accepted = self.advance_on::<FINITE_ENDPOINT, T>(
+            dt,
+            end_time,
+            rebuilt,
+            ranks,
+            &mut observe,
+            capture,
+        )?;
         observe(StepPhase::HeunAdvance);
         Ok(accepted)
     }
@@ -1724,6 +1880,7 @@ impl PeriodicMhd3 {
             origin: self.origin,
             gauge_offset: self.gauge_offset,
             initial_totals: self.initial_totals,
+            injected_energy: 0.,
         };
         Self::assemble_integrals(
             original.domain(),
@@ -2033,6 +2190,44 @@ impl PeriodicMhd3 {
         dt: f64,
         end_time: f64,
         rebuilt: Option<Arc<Epoch>>,
+        observe: impl FnMut(StepPhase),
+        capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
+    ) -> Result<(StepReport3, T)> {
+        self.advance_on::<FINITE_ENDPOINT, T>(dt, end_time, rebuilt, None, observe, capture)
+    }
+
+    /// Take a synchronized Drift step in a stationary simulation chart.
+    /// Call collectively on the communication thread. Every rank holds a
+    /// checkpoint-equivalent state. Only the two new face sweeps are shared.
+    pub fn step_with_distributed_faces(
+        &mut self,
+        dt: f64,
+        layout: &dyn parallel::layout::Exchange,
+    ) -> Result<StepReport3> {
+        let eligible = self.face_reconstruction() == FaceReconstruction3::CartesianDriftHlld
+            && self.induction_correction() == InductionCorrection3::MeshScaledResidual
+            && self.dual.is_none()
+            && self.velocity.values().all(|w| *w == [0.; 3])
+            && self.epoch.translation.is_none();
+        layout.agree_bytes(&[u8::from(eligible)])?;
+        if !eligible {
+            return Err("rank-owned faces require stationary total-energy Drift with mesh-scaled correction".into());
+        }
+        layout.agree_bytes(&self.checkpoint_bytes(&dt.to_le_bytes())?)?;
+        let end = self.time + dt;
+        self.check_interval(dt, end)?;
+        self.check_smooth_interval(dt, None)?;
+        Ok(self
+            .advance_on::<false, _>(dt, end, None, Some(layout), |_| {}, |_| Ok(()))?
+            .0)
+    }
+
+    fn advance_on<const FINITE_ENDPOINT: bool, T>(
+        &mut self,
+        dt: f64,
+        end_time: f64,
+        rebuilt: Option<Arc<Epoch>>,
+        ranks: Option<&dyn parallel::layout::Exchange>,
         mut observe: impl FnMut(StepPhase),
         capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
     ) -> Result<(StepReport3, T)> {
@@ -2075,7 +2270,7 @@ impl PeriodicMhd3 {
         // The Heun quadrature approaches the endpoint from this interval.
         let arrival = end.stage_geometry(DepartureSide3::Past);
         observe(StepPhase::HeunPhaseStart);
-        let predicted = arrival.rates(
+        let predicted = arrival.rates_scheduled::<true>(
             &trial,
             &closure_p,
             &self.model,
@@ -2085,6 +2280,9 @@ impl PeriodicMhd3 {
                 .as_ref()
                 .zip(predictor.dual.as_ref())
                 .map(|(d, p)| (p.entropy.as_slice(), d.params)),
+            ranks,
+            None,
+            |_, _| {},
         )?;
         observe(StepPhase::PredictorRates);
         let face_reconstruction_fallbacks = [
@@ -2148,18 +2346,24 @@ impl PeriodicMhd3 {
         let offset = self.gauge_offset_after(dt)?;
         // Recompute the accepted right-hand side for the next interval.
         observe(StepPhase::HeunPhaseStart);
-        let staged = end.stage_geometry(DepartureSide3::Future).rates(
-            &state,
-            &closure,
-            &self.model,
-            &self.velocity,
-            self.methods.induction,
-            self.dual
-                .as_ref()
-                .zip(corrector.dual.as_ref())
-                .map(|(d, c)| (c.entropy.as_slice(), d.params)),
-        )?;
+        let staged = end
+            .stage_geometry(DepartureSide3::Future)
+            .rates_scheduled::<true>(
+                &state,
+                &closure,
+                &self.model,
+                &self.velocity,
+                self.methods.induction,
+                self.dual
+                    .as_ref()
+                    .zip(corrector.dual.as_ref())
+                    .map(|(d, c)| (c.entropy.as_slice(), d.params)),
+                ranks,
+                None,
+                |_, _| {},
+            )?;
         observe(StepPhase::AcceptedRates);
+        let riemann_solves = predicted.riemann_solves + staged.riemann_solves;
         if dt > staged.timestep_limit {
             return Err("corrector CFL exceeded".into());
         }
@@ -2176,6 +2380,25 @@ impl PeriodicMhd3 {
             dt,
             end_time,
         })?;
+        if let Some(layout) = ranks {
+            // Compare integrals, potential, cleaning scalar, magnetic field
+            // and next CFL before any rank publishes the corrected state.
+            let mut out = mhd_io::Encoder::new();
+            out.float(end_time);
+            out.float(staged.timestep_limit);
+            out.floats(&origin.position);
+            for winding in origin.winding.0 {
+                out.u64(winding as u64);
+            }
+            out.floats(&offset);
+            for (cell, field) in state.iter().zip(&closure.b) {
+                out.floats(&cell.conserved);
+                out.floats(&cell.potential);
+                out.float(cell.phi);
+                out.floats(field);
+            }
+            layout.agree_bytes(&out.finish())?;
+        }
         if let (Some(accepted), Some(stage)) = (self.dual.as_mut(), corrector.dual.as_ref()) {
             accepted.entropy.clone_from(&stage.entropy);
             accepted.injected += stage.injected;
@@ -2205,6 +2428,7 @@ impl PeriodicMhd3 {
                 corrector,
                 cartesian_departure_sides,
                 face_reconstruction_fallbacks,
+                riemann_solves,
             },
             observed,
         ))
@@ -2689,6 +2913,100 @@ mod tests {
     }
 
     #[test]
+    fn distributed_drift_matches_serial_and_rejects_reordered_packets_before_commit() {
+        use moving_mesh::parallel::{layout::Exchange, partition::Curve};
+        use std::cell::Cell;
+        struct Split {
+            sweeps: Cell<usize>,
+            corrupt: bool,
+        }
+        impl Exchange for Split {
+            fn rank_count(&self) -> NonZeroUsize {
+                NonZeroUsize::new(7).unwrap()
+            }
+            fn rank_curve(&self) -> Curve {
+                Curve::PeanoHilbert
+            }
+            fn agree_bytes(&self, _: &[u8]) -> std::result::Result<(), String> {
+                Ok(())
+            }
+            fn exchange(
+                &self,
+                owners: &[usize],
+                compute: &(dyn Fn(usize) -> std::result::Result<Vec<u8>, String> + Send + Sync),
+            ) -> std::result::Result<Vec<Vec<u8>>, String> {
+                self.sweeps.set(self.sweeps.get() + 1);
+                let mut packets = vec![vec![]; owners.len()];
+                for rank in (0..7).rev() {
+                    assert!(owners.contains(&rank));
+                    for (j, &owner) in owners.iter().enumerate() {
+                        if owner == rank {
+                            packets[j] = compute(j)?;
+                        }
+                    }
+                }
+                if self.corrupt && self.sweeps.get() == 2 {
+                    packets.swap(0, 1);
+                }
+                Ok(packets)
+            }
+        }
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites: Vec<_> = (0..64)
+            .map(|i| Generator3 {
+                id: CellId::new(EntityId::new(1, i + 1)),
+                position: [i % 4, (i / 4) % 4, i / 16].map(|x| (x as f64 + 0.5) / 4.),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let wave = ObliqueWave3::Standing;
+        let mut serial = PeriodicMhd3::from_conserved_integrals_with_methods(
+            domain,
+            &sites,
+            sites.iter().map(|g| (g.id, [0.; 3])).collect(),
+            wave.model().unwrap(),
+            CoupledMethods3 {
+                face: FaceReconstruction3::CartesianDriftHlld,
+                correction: InductionCorrection3::MeshScaledResidual,
+                ..CoupledMethods3::default()
+            },
+            |g, i| Ok(wave.sample(g, i, 0.)?.state),
+        )
+        .unwrap();
+        let dt = serial.timestep_limit() / 16.;
+        let before = serial.checkpoint_bytes(&[]).unwrap();
+        let (mut distributed, _) = PeriodicMhd3::from_checkpoint(&before).unwrap();
+        let broken = Split {
+            sweeps: Cell::new(0),
+            corrupt: true,
+        };
+        let err = distributed
+            .step_with_distributed_faces(dt, &broken)
+            .err()
+            .unwrap();
+        assert!(err.to_string().contains("face index mismatch"));
+        assert_eq!(before, distributed.checkpoint_bytes(&[]).unwrap());
+        let plan = Split {
+            sweeps: Cell::new(0),
+            corrupt: false,
+        };
+        for _ in 0..2 {
+            let reference = serial.step(dt).unwrap();
+            let candidate = distributed.step_with_distributed_faces(dt, &plan).unwrap();
+            assert_eq!(candidate.riemann_solves, reference.riemann_solves);
+            assert_eq!(
+                distributed.checkpoint_bytes(&[]).unwrap(),
+                serial.checkpoint_bytes(&[]).unwrap()
+            );
+        }
+        assert_eq!(plan.sweeps.get(), 4);
+    }
+
+    #[test]
     fn quadratic_cell_average_faces_change_the_shared_flux_and_restart_exactly() {
         let domain = Domain3 {
             anchor: [0.; 3],
@@ -2720,6 +3038,14 @@ mod tests {
             FaceReconstruction3::CompactCellAverages,
             FaceReconstruction3::BlendedCellAverages,
             FaceReconstruction3::WideCenterCompactJump,
+            FaceReconstruction3::CompactCellAveragesHlld,
+            FaceReconstruction3::CartesianAdaptiveHlld,
+            FaceReconstruction3::CartesianColdHlld,
+            FaceReconstruction3::CartesianResolvedHlld,
+            FaceReconstruction3::CartesianGuideHlld,
+            FaceReconstruction3::CartesianSlipHlld,
+            FaceReconstruction3::CartesianCenteredHlld,
+            FaceReconstruction3::CartesianDriftHlld,
         ]
         .map(|face| {
             PeriodicMhd3::from_conserved_integrals_with_methods(

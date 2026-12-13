@@ -476,17 +476,27 @@ pub fn riemann_with_pressure_blend(
     )
 }
 
-/// `selection` is (solver, shock sensor, HLLD weight, Rusanov comparator).
-fn riemann_selected(
+struct FaceSignals {
+    frame: [Vec3; 3],
+    bn: f64,
+    lq: Primitive,
+    rq: Primitive,
+    l: State,
+    r: State,
+    cf: f64,
+    sl: f64,
+    sr: f64,
+}
+
+/// Common ALE frame, normal-field closure, state validation and outer
+/// signal estimates for full solves and CFL-only evaluation.
+fn face_signals(
     eos: IdealGas,
     left: Primitive,
     right: Primitive,
     normal: Vec3,
     face_velocity: Vec3,
-    completion: FaceCompletion,
-    selection: (RiemannSolver, Option<ShockSensor>, f64, bool),
-) -> Result<FaceFlux, String> {
-    let (solver, sensor, omega, rusanov) = selection;
+) -> Result<FaceSignals, String> {
     left.validate()?;
     right.validate()?;
     if !normal
@@ -507,7 +517,6 @@ fn riemann_selected(
     tangent.iter_mut().for_each(|x| *x /= norm);
     let frame = [normal, tangent, cross(normal, tangent)];
     let project = |v: Vec3| frame.map(|e| dot(e, v));
-    let rotate = |v: Vec3| std::array::from_fn(|k| (0..3).map(|j| frame[j][k] * v[j]).sum());
     let bn = 0.5 * (dot(left.magnetic, normal) + dot(right.magnetic, normal));
     let local = |mut q: Primitive| {
         q.velocity = project(std::array::from_fn(|k| q.velocity[k] - face_velocity[k]));
@@ -527,6 +536,55 @@ fn riemann_selected(
     if !cf.is_finite() || cf <= 0.0 || !sl.is_finite() || !sr.is_finite() {
         return Err("nonfinite or unrepresentable Riemann wave speeds".into());
     }
+    Ok(FaceSignals {
+        frame,
+        bn,
+        lq,
+        rq,
+        l,
+        r,
+        cf,
+        sl,
+        sr,
+    })
+}
+
+/// Evaluate exactly the outer wave bound used by the face solver, without
+/// constructing a Riemann fan or flux. Suitable for a CFL-only face visit.
+pub fn riemann_signal_speed(
+    eos: IdealGas,
+    left: Primitive,
+    right: Primitive,
+    normal: Vec3,
+    face_velocity: Vec3,
+) -> Result<f64, String> {
+    let s = face_signals(eos, left, right, normal, face_velocity)?;
+    Ok(s.sl.abs().max(s.sr.abs()))
+}
+
+/// `selection` is (solver, shock sensor, HLLD weight, Rusanov comparator).
+fn riemann_selected(
+    eos: IdealGas,
+    left: Primitive,
+    right: Primitive,
+    normal: Vec3,
+    face_velocity: Vec3,
+    completion: FaceCompletion,
+    selection: (RiemannSolver, Option<ShockSensor>, f64, bool),
+) -> Result<FaceFlux, String> {
+    let (solver, sensor, omega, rusanov) = selection;
+    let FaceSignals {
+        frame,
+        bn,
+        lq,
+        rq,
+        l,
+        r,
+        cf,
+        sl,
+        sr,
+    } = face_signals(eos, left, right, normal, face_velocity)?;
+    let rotate = |v: Vec3| std::array::from_fn(|k| (0..3).map(|j| frame[j][k] * v[j]).sum());
     let theta = match sensor {
         Some(s) => s.factor(cf)?,
         None => 1.,
@@ -655,4 +713,29 @@ fn riemann_selected(
         return Err("laboratory flux conversion overflow".into());
     }
     Ok(result)
+}
+
+#[test]
+fn cfl_only_face_speed_matches_full_ale_solver_bits() {
+    let eos = IdealGas::new(5. / 3.).unwrap();
+    let normal = [0.6, 0.8, 0.];
+    let w = [-0.125, 0.25, 1.];
+    for magnetic in [[0.; 3], [0.2, -0.3, 1.2]] {
+        let left = Primitive {
+            velocity: [-1., 2., 0.5],
+            magnetic,
+            density: 1.,
+            pressure: 1.,
+        };
+        let right = Primitive {
+            velocity: [0.5, -1., 0.],
+            magnetic: magnetic.map(|v| -v),
+            density: 0.2,
+            pressure: 0.1,
+        };
+        let bound = riemann_signal_speed(eos, left, right, normal, w).unwrap();
+        let flux = riemann(eos, left, right, normal, w).unwrap();
+        assert_eq!(bound.to_bits(), flux.max_speed.to_bits());
+        assert!(riemann_signal_speed(eos, left, right, [0.; 3], w).is_err());
+    }
 }

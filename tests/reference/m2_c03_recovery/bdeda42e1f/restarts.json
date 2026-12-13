@@ -1,0 +1,103 @@
+{
+  "build": {
+    "parent": "94e079d2-62cc-4298-a6d3-07a4db0986ec",
+    "source": "bdeda42e1fe3b927bb801c13f9463e585b6014a8",
+    "binary_sha256": "63e9d56a7dbf096a6d861732912e1fdd1ec0e801035b128f0f86d9c4b3e6e126"
+  },
+  "flag": "--cartesian-drift-hlld-v1",
+  "passed": true,
+  "cases": {
+    "periodic-blast-v1-fixed": {
+      "workflow": "f11ea3c3-730c-4842-b91c-8a5dedddd0be",
+      "direct_workflow": "bfa3ec43-ef07-4236-867d-e46050bfb8ee",
+      "initial": "77d7f3c58d189f0c3f0df4e5b7f678d699a7fe3d68316f5fef74e179d4569ed7",
+      "trace": "ac79736b549e79643ef9fc594a5fb176bf00cb6d9131c0c95b0305c400dea1b8",
+      "checkpoints": [
+        "f13656e20c28136ece9dbf1da383f1bc00c616c9d126787ce50ca41b66d06f16",
+        "f7f290be3d1215191bbe01e68e85447a9e87b6dcc64dc1a96b6292b9cc3e94b3"
+      ],
+      "stages": {
+        "count": 8,
+        "minimum_density": 0.9999306767323685,
+        "minimum_pressure": 0.9995464406942414,
+        "maximum_budget_error": 2.9044684916540026e-15,
+        "maximum_mean_error": 1.1580429779916288e-15,
+        "maximum_gcl_error": 0.0,
+        "maximum_projection_residual": 2.2150505293438447e-14,
+        "maximum_relative_sweep_correction": 0.0,
+        "minimum_cfl_to_dt": 8.856970887407511,
+        "capped_steps": 4,
+        "final_shorter_step": false
+      }
+    },
+    "periodic-blast-v1-rigid-rest": {
+      "workflow": "462f15c1-331e-42f8-b8bc-165aca1f4ac4",
+      "direct_workflow": "bdb4250f-7a4f-4f2d-98ce-8e70f19fad13",
+      "initial": "de4d6be9c678c0d4d357b3d84520b4f746f4792c9407a48146eb8dc82b14681b",
+      "trace": "7c867c6ecbbfee63a32cfa7bcf555491343cc7aa58cbe050f46db2a6c6c8f550",
+      "checkpoints": [
+        "7d946ad96a2295697f947c0403bb7f5b2797caf7085be8d8893a78c28d247159",
+        "323b3e67a1817a03e7e972dd79cf02ea7c686489c22de1b3d5c7479dd3afc739"
+      ],
+      "stages": {
+        "count": 8,
+        "minimum_density": 0.9999262649086897,
+        "minimum_pressure": 0.9994910565387349,
+        "maximum_budget_error": 9.213405083083211e-16,
+        "maximum_mean_error": 8.379058453350834e-16,
+        "maximum_gcl_error": 0.0,
+        "maximum_projection_residual": 2.2771262337075052e-14,
+        "maximum_relative_sweep_correction": 0.0,
+        "minimum_cfl_to_dt": 8.856970887407511,
+        "capped_steps": 4,
+        "final_shorter_step": false
+      }
+    },
+    "periodic-orszag-tang-v1-fixed": {
+      "workflow": "edc80c79-278a-43e4-b7c3-3b582d3e4042",
+      "direct_workflow": "561758aa-0567-4e39-8a1d-95428b56d38d",
+      "initial": "485c9bd2bf205c3e3ef9a0ee6c514c36ead8306df1d337916ff23720997f2242",
+      "trace": "4e2efdfa7c59b16d73db554246b22f049845cab699cd139d76bf18a1ea26c1c3",
+      "checkpoints": [
+        "b653c1c4de97f3273443ad0b7e1b3556c75571c0cecb7440329a968cf308dc8c",
+        "49b78faaacfd03e32607821665cc092481f07ccb785e92b2a5e2933fa84cf0d9"
+      ],
+      "stages": {
+        "count": 8,
+        "minimum_density": 0.22046456949466273,
+        "minimum_pressure": 0.13273898891070274,
+        "maximum_budget_error": 1.43190042897945e-15,
+        "maximum_mean_error": 3.7952568743997014e-17,
+        "maximum_gcl_error": 0.0,
+        "maximum_projection_residual": 4.8505044666090934e-15,
+        "maximum_relative_sweep_correction": 0.0,
+        "minimum_cfl_to_dt": 6.664862777230452,
+        "capped_steps": 4,
+        "final_shorter_step": false
+      }
+    },
+    "periodic-orszag-tang-v1-rigid-rest": {
+      "workflow": "0913b2bf-a86a-4846-ba33-43387a3df6ea",
+      "direct_workflow": "339ae0ce-cc08-40ae-92d2-d7d8d1f060ba",
+      "initial": "4dd32936a75106d07f5e80a5c3671086211e227e60164a0066bda60ac355c356",
+      "trace": "5901a5e8c6cd17130e6452cff1208a972b46a5356ebfc68e295cfd6327d9aef3",
+      "checkpoints": [
+        "77ec4e2ff569fc189f05ee0c5f4166481e1e7d5d508d6638564cbdd2b0d3ef14",
+        "7c3124a51e7e5c861f601eddd958923b33c1adf68c68df069b72a206ef846b57"
+      ],
+      "stages": {
+        "count": 8,
+        "minimum_density": 0.22046304377139214,
+        "minimum_pressure": 0.132523315150244,
+        "maximum_budget_error": 1.6323224570680395e-15,
+        "maximum_mean_error": 3.200550901149545e-17,
+        "maximum_gcl_error": 0.0,
+        "maximum_projection_residual": 3.4262001797127453e-15,
+        "maximum_relative_sweep_correction": 0.0,
+        "minimum_cfl_to_dt": 5.895157572113143,
+        "capped_steps": 4,
+        "final_shorter_step": false
+      }
+    }
+  }
+}

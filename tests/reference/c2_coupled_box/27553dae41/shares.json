@@ -1,0 +1,245 @@
+{
+  "archives": {
+    "infall": "92c2c7a4fba5ca16dfe3aece6bbe6e59e42f3263489f4a97bb3dc1315e4903ed",
+    "linear": "9d33acebea2fefee491c992b55c07ba1cee6523725a8dfe1dec91a5b296a5cde",
+    "spatial": "dcca9d3760192576d78ff770706163ece162db6c1c2ad897e57645c10132e89a"
+  },
+  "runs": {
+    "drift-16-192": {
+      "a": 0.2511959383373448,
+      "donor_share": {
+        "feasible": false,
+        "lower": 0.7478592014596702,
+        "upper": -0.08760384142144054
+      },
+      "equal_to_face": {
+        "feasible": false,
+        "lower": 2.3976141833833013,
+        "upper": 1.0
+      },
+      "independent": {
+        "feasible": true,
+        "minimum_max_change": 0.12059860179729398
+      },
+      "min_k": 0.9965377987480664,
+      "planes_below": 4,
+      "thermal_ratio": 1.000510875719776
+    },
+    "drift-16-384": {
+      "a": 0.2505972557398349,
+      "donor_share": {
+        "feasible": false,
+        "lower": 0.7498614050252214,
+        "upper": -0.08611570224253633
+      },
+      "equal_to_face": {
+        "feasible": false,
+        "lower": 2.4089716930044665,
+        "upper": 1.0
+      },
+      "independent": {
+        "feasible": true,
+        "minimum_max_change": 0.12180596316912418
+      },
+      "min_k": 0.9982665498089821,
+      "planes_below": 4,
+      "thermal_ratio": 1.0002525318553706
+    },
+    "drift-32-192": {
+      "a": 0.2511959383373448,
+      "donor_share": {
+        "feasible": false,
+        "lower": 0.671119623124017,
+        "upper": -0.6571469238073687
+      },
+      "equal_to_face": {
+        "feasible": false,
+        "lower": 11.858872320924492,
+        "upper": 1.0
+      },
+      "independent": {
+        "feasible": true,
+        "minimum_max_change": 0.21827981011110165
+      },
+      "min_k": 0.9989146311911014,
+      "planes_below": 8,
+      "thermal_ratio": 1.0001540836620044
+    },
+    "drift-32-384": {
+      "a": 0.2505972557398349,
+      "donor_share": {
+        "feasible": false,
+        "lower": 0.6723225298591585,
+        "upper": -0.6369528159905145
+      },
+      "equal_to_face": {
+        "feasible": false,
+        "lower": 11.9844916529826,
+        "upper": 1.0
+      },
+      "independent": {
+        "feasible": true,
+        "minimum_max_change": 0.21788356975512535
+      },
+      "min_k": 0.9994606142504115,
+      "planes_below": 8,
+      "thermal_ratio": 1.0000764093741825
+    },
+    "drift-8-192": {
+      "a": 0.2511959383373448,
+      "donor_share": {
+        "feasible": false,
+        "lower": 0.7670086926824127,
+        "upper": 0.5312005656380326
+      },
+      "equal_to_face": {
+        "feasible": false,
+        "lower": 0.9674472090434848,
+        "upper": 0.4099669454541877
+      },
+      "independent": {
+        "feasible": false
+      },
+      "min_k": 0.9990935955772137,
+      "planes_below": 2,
+      "thermal_ratio": 0.9998185701473123
+    },
+    "drift-8-384": {
+      "a": 0.2505972557398349,
+      "donor_share": {
+        "feasible": false,
+        "lower": 0.7675164850382266,
+        "upper": 0.5320735393979381
+      },
+      "equal_to_face": {
+        "feasible": false,
+        "lower": 0.9674469539298874,
+        "upper": 0.42093799593487335
+      },
+      "independent": {
+        "feasible": false
+      },
+      "min_k": 0.9995552452555786,
+      "planes_below": 2,
+      "thermal_ratio": 0.9999144408289599
+    },
+    "linear-16-192": {
+      "a": 0.2511959383373448,
+      "donor_share": {
+        "feasible": false,
+        "lower": 0.6424774707232327,
+        "upper": 0.13873861861425762
+      },
+      "equal_to_face": {
+        "feasible": true,
+        "lower": 0.9797339956095479,
+        "upper": 1.0
+      },
+      "independent": {
+        "feasible": true,
+        "minimum_max_change": 0.0
+      },
+      "min_k": 1.000057970117232,
+      "planes_below": 0,
+      "thermal_ratio": 1.0009336377291964
+    },
+    "linear-16-384": {
+      "a": 0.2505972557398349,
+      "donor_share": {
+        "feasible": false,
+        "lower": 0.6429015561830396,
+        "upper": 0.13965665527794255
+      },
+      "equal_to_face": {
+        "feasible": true,
+        "lower": 0.9845007878642247,
+        "upper": 1.0
+      },
+      "independent": {
+        "feasible": true,
+        "minimum_max_change": 0.0
+      },
+      "min_k": 1.0000220267283007,
+      "planes_below": 0,
+      "thermal_ratio": 1.0004645933770826
+    },
+    "linear-32-192": {
+      "a": 0.2511959383373448,
+      "donor_share": {
+        "feasible": false,
+        "lower": 0.5961197013203656,
+        "upper": -0.03065087159880916
+      },
+      "equal_to_face": {
+        "feasible": false,
+        "lower": 4.481654397086172,
+        "upper": 1.0
+      },
+      "independent": {
+        "feasible": true,
+        "minimum_max_change": 0.041677247341679546
+      },
+      "min_k": 0.9996382655812001,
+      "planes_below": 6,
+      "thermal_ratio": 1.000147973932935
+    },
+    "linear-32-384": {
+      "a": 0.2505972557398349,
+      "donor_share": {
+        "feasible": false,
+        "lower": 0.596777958562204,
+        "upper": -0.01600629529985218
+      },
+      "equal_to_face": {
+        "feasible": false,
+        "lower": 4.528540626539051,
+        "upper": 1.0
+      },
+      "independent": {
+        "feasible": true,
+        "minimum_max_change": 0.041379486825067424
+      },
+      "min_k": 0.9998192226229443,
+      "planes_below": 6,
+      "thermal_ratio": 1.0000737733633558
+    },
+    "linear-8-192": {
+      "a": 0.2511959383373448,
+      "donor_share": {
+        "feasible": false,
+        "lower": 0.7650331175138044,
+        "upper": 0.49798766760618185
+      },
+      "equal_to_face": {
+        "feasible": false,
+        "lower": 0.959518456024919,
+        "upper": -0.026441504007884108
+      },
+      "independent": {
+        "feasible": false
+      },
+      "min_k": 0.9984231311316704,
+      "planes_below": 2,
+      "thermal_ratio": 0.9993236255889774
+    },
+    "linear-8-384": {
+      "a": 0.2505972557398349,
+      "donor_share": {
+        "feasible": false,
+        "lower": 0.765520213665349,
+        "upper": 0.4985198220515101
+      },
+      "equal_to_face": {
+        "feasible": false,
+        "lower": 0.9592931609060307,
+        "upper": -0.01942608105896262
+      },
+      "independent": {
+        "feasible": false
+      },
+      "min_k": 0.9992170048397895,
+      "planes_below": 2,
+      "thermal_ratio": 0.9996656948296491
+    }
+  }
+}
