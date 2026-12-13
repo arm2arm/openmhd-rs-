@@ -9,7 +9,7 @@ use mhd_vector_pot::moving3::{
     CellState3, CoupledMethods3, FaceReconstruction3, InductionCorrection3, Model3, PeriodicMhd3,
     Result,
 };
-use moving_mesh::three_d::{Boundary3, Domain3, Generator3, Image3};
+use moving_mesh::three_d::{Boundary3, Domain3, Generator3, HalfSpaceOracle3, Image3};
 use std::f64::consts::{PI, TAU};
 mod budget;
 mod restart;
@@ -313,6 +313,13 @@ impl Setup {
         {
             return Err("unsupported coupled controls".into());
         }
+        // Match the capacity used for both initial geometry and checkpoint restore.
+        // Validate the side first so this product cannot overflow.
+        if setup.side.pow(3) > HalfSpaceOracle3::MAX_PRODUCT_GENERATORS {
+            return Err(
+                "this gas grid requires a build with --features large-geometry-budget".into(),
+            );
+        }
         if !(softening > 0. && 2.8 * softening < 0.5) {
             return Err("spline radius must lie inside the periodic half box".into());
         }
@@ -475,6 +482,30 @@ mod tests {
         assert!(norm(impulse(&p[..n], &v[..n])) > 1e-8);
         assert!(norm(impulse(&p, &v)) < 2e-13);
         Ok(())
+    }
+
+    #[test]
+    fn grid_size_respects_compiled_geometry_capacity() {
+        for side in [32, 64, 128, usize::MAX] {
+            let args = ["mode", &side.to_string(), "128", "8", "0"].map(str::to_owned);
+            let result = Setup::parse(&args);
+            match side {
+                32 => assert!(result.is_ok()),
+                64 => {
+                    let available = HalfSpaceOracle3::MAX_PRODUCT_GENERATORS >= 64 * 64 * 64;
+                    assert_eq!(result.is_ok(), available);
+                    if !available {
+                        assert!(
+                            result
+                                .err()
+                                .unwrap()
+                                .contains("--features large-geometry-budget")
+                        );
+                    }
+                }
+                _ => assert!(result.is_err()),
+            }
+        }
     }
 
     #[test]

@@ -10,6 +10,9 @@ description = "MPI rank ownership and hybrid numerical drivers for OpenMHD"
 [workspace]
 resolver = "3"
 
+[features]
+large-geometry-budget = ["moving-mesh/large-geometry-budget"]
+
 [dependencies]
 mpi = { version = "=0.8.0", default-features = false }
 mhd-parallel = { path = "../../crates/mhd-parallel" }
