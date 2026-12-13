@@ -1,0 +1,176 @@
+{
+  "schema": "openmhd-c03-issue105-matched-v1",
+  "base_source": "dea3a7c4c3fc00e6823184422c6573a63faa9703",
+  "freeze_sha256": "9f39fc1d5c6feaaa4d70553b8cf847058976fbd7079389fc56c56525203d8771",
+  "reference_sha256": "4639fffc682d0820a60d9fdf04ac27a49d1907129b0552ae79d9d6dcba2ac7f5",
+  "case": {
+    "fixture": "periodic-orszag-tang-v1",
+    "grid": 64,
+    "motion": "fixed",
+    "end": 1,
+    "cap_count": 6144,
+    "integrator": "global Heun",
+    "dual_energy": false,
+    "profile": "compact-cell-averages-projected-initial-v1"
+  },
+  "archive": {
+    "initial_sha256": "68ce07bf06d4854eef9ea0739aa693d7258d73ca3db9f09595b97634f0f47696",
+    "snapshot_sha256": "ffabb4408519c212e8d2f57813cafee41c45948014e3cd22cb4624ccfba4ce45",
+    "stitched_sha256": "a65dc66039b66f939132408dc104bd54dbc8f447851012d5796cb7827d7b59c3",
+    "jobs": [
+      1546,
+      1557,
+      1558
+    ],
+    "endpoint_checkpoint_sha256": "9b5173704c3cce6a5db2620751e860ed2ba6d13da95a577a8cca19de1cdae2d5"
+  },
+  "reference_tables": {
+    "half_cfl": {
+      "compressed_table": {
+        "bytes": 28936278,
+        "sha256": "f601114057df1e783e85f2b7887c3b46dadeec9c7cecff64f36a53fb1e1a104f"
+      },
+      "cycle": 1405,
+      "material_budget": 6.90660744233913e-12,
+      "n": 64,
+      "workflow": "389b7fa7-7ddd-4c17-9c2e-b99372c95cf5"
+    },
+    "half_cfl_l1": {
+      "Bcc1": 0.0005081664920620469,
+      "Bcc2": 0.0005069967932982605,
+      "Bcc3": 0.00024552586372542356,
+      "Etot": 0.0007709622980259819,
+      "dens": 0.0003383145533905975,
+      "gas_energy": 0.0007299158610053787,
+      "magnetic_energy": 0.00015215838198402127,
+      "magnetic_vector": 0.0008583251164329745,
+      "mom1": 0.0003438610242406659,
+      "mom2": 0.0003446539085075421,
+      "mom3": 0.00019296809143999461,
+      "press": 0.000455434258698844
+    },
+    "half_cfl_spectral_l1": 3.503375103157255e-05,
+    "reference": {
+      "tests/reference/m2c_c03_initial/ct-vortex-common-grid-ladder-20261206/verification.json": {
+        "bytes": 53778,
+        "sha256": "e781eefae8a317147572ad5f8b30b1bd77c6ad12c873a72cdc63554b79e9f320"
+      }
+    },
+    "spatial": [
+      {
+        "compressed_table": {
+          "bytes": 3534778,
+          "sha256": "13cfb4554244908b678a3549e39e490b753dd6d09b67f36ad1f9f948ac0c5bb7"
+        },
+        "cycle": 333,
+        "material_budget": 2.130808622803883e-13,
+        "n": 32,
+        "workflow": "2f54a828-2146-4bd2-b747-4692579020f4"
+      },
+      {
+        "compressed_table": {
+          "bytes": 28815073,
+          "sha256": "12ba920bceb83971aad324d4f7bedca3edc736560561e050e8b15200927accfe"
+        },
+        "cycle": 702,
+        "material_budget": 6.891539850427837e-12,
+        "n": 64,
+        "workflow": "3d417967-e013-4dd1-9f47-fa150a48da72"
+      },
+      {
+        "compressed_table": {
+          "bytes": 236834132,
+          "sha256": "c960f3a67b4b7b695e56ee662b92e02a9d629c95c34ee9e7dddee1bb38703485"
+        },
+        "cycle": 1467,
+        "material_budget": 2.316453911532238e-11,
+        "n": 128,
+        "workflow": "slurm/575"
+      }
+    ],
+    "spatial_l1": {
+      "32_to_64": {
+        "Bcc1": 0.06309420895691437,
+        "Bcc2": 0.07499092768730134,
+        "Bcc3": 0.021538154913925106,
+        "Etot": 0.03264592770700415,
+        "dens": 0.025508586891607326,
+        "gas_energy": 0.03952885296740029,
+        "magnetic_energy": 0.018168669930723618,
+        "magnetic_vector": 0.11133404766476257,
+        "mom1": 0.033286238290680926,
+        "mom2": 0.036600467939731166,
+        "mom3": 0.012073008727521968,
+        "press": 0.029134490939085326
+      },
+      "64_to_128": {
+        "Bcc1": 0.03177706547212191,
+        "Bcc2": 0.031734997540228585,
+        "Bcc3": 0.013254936150214568,
+        "Etot": 0.017270469692757917,
+        "dens": 0.011919784876576873,
+        "gas_energy": 0.0192210856705872,
+        "magnetic_energy": 0.00950912789947552,
+        "magnetic_vector": 0.053016250196362184,
+        "mom1": 0.014625045637751416,
+        "mom2": 0.01656174057151601,
+        "mom3": 0.007482607811516394,
+        "press": 0.01398292318585136
+      }
+    },
+    "spatial_spectral_l1": 0.003298917342453387,
+    "time": 1.0
+  },
+  "criteria": {
+    "time": 1.0,
+    "candidate_n": 64,
+    "comparison_n": 16,
+    "ct_levels": [
+      32,
+      64,
+      128
+    ],
+    "rule": "Voronoi 64^3 to CT 128^3 absolute volume-weighted L1 on the common 16^3 grid <= (CT 64^3 to 128^3 spatial difference) + (CT 64^3 half-CFL difference), per field",
+    "field_limits": {
+      "Bcc1": 0.03228523196418396,
+      "Bcc2": 0.03224199433352685,
+      "Bcc3": 0.013500462013939993,
+      "Etot": 0.0180414319907839,
+      "dens": 0.012258099429967471,
+      "gas_energy": 0.01995100153159258,
+      "magnetic_energy": 0.009661286281459541,
+      "magnetic_vector": 0.05387457531279516,
+      "mom1": 0.014968906661992082,
+      "mom2": 0.016906394480023554,
+      "mom3": 0.007675575902956388,
+      "press": 0.014438357444550205
+    },
+    "magnetic_spectrum_limit": 0.0033339510934849597
+  },
+  "selectors": {
+    "baseline": "original solver",
+    "weight-one": "set omega=1 in the original riemann_with_pressure_blend call",
+    "gas-van-leer": "directional periodic Cartesian primitive density, velocity and pressure PLM with harmonic van Leer slope, C03 magnetic traces and original whole-face admissibility fallback"
+  },
+  "diagnostic_steps": [
+    1,
+    2,
+    3,
+    4,
+    384,
+    768,
+    1536,
+    2304,
+    3072,
+    3840,
+    4608,
+    5376,
+    6144,
+    6145
+  ],
+  "conditional_gate": {
+    "raw_donor": "At both archived states, the low-dissipation donor must reduce RMS B-rate mismatch to the identical finite-volume target by at least 25% after the same screened correction, and raw baseline RMS mismatch must exceed twice the post-correction RMS mismatch. Use the existing LowDissipationPoint transport only, pin exact selector in a new commit before submission.",
+    "correction": "At both archived states, the post-correction RMS mismatch must be at least half the raw RMS mismatch and exceed the RMS effect of the measured donor substitution after screening. Independently audit a stronger evolution-only correction, then freeze the exact correction and its short screen before any submission.",
+    "otherwise": "Do not launch, record observed magnitudes and any missing archived state."
+  }
+}

@@ -1,0 +1,49 @@
+diff --git a/crates/mhd-vector-pot/examples/m2c-c03-initial.rs b/crates/mhd-vector-pot/examples/m2c-c03-initial.rs
+index a695123..5f6e42b 100644
+--- a/crates/mhd-vector-pot/examples/m2c-c03-initial.rs
++++ b/crates/mhd-vector-pot/examples/m2c-c03-initial.rs
+@@ -953,11 +953,25 @@ fn evolve(
+     Ok(())
+ }
+ 
++// Use the original explicit Rayon entry point for the two Newton resource sizes.
++fn with_job_threads<T: Send>(
++    threads: usize,
++    work: impl FnOnce() -> T + Send,
++) -> std::result::Result<T, String> {
++    if matches!(threads, 32 | 48)
++        && std::env::var("SLURM_CPUS_PER_TASK").is_ok_and(|value| value.parse() == Ok(threads))
++    {
++        moving_mesh::parallel::with_team(std::num::NonZeroUsize::new(threads).unwrap(), work)
++    } else {
++        moving_mesh::parallel::with_threads(threads, work)
++    }
++}
++
+ fn main() -> Result<()> {
+     let args: Vec<_> = std::env::args().skip(1).collect();
+     if let [command, threads, path] = args.as_slice() {
+         if command == "issue105-replay" {
+-            return moving_mesh::parallel::with_threads(threads.parse()?, || -> Result<()> {
++            return with_job_threads(threads.parse()?, || -> Result<()> {
+                 let (sim, _) = PeriodicMhd3::from_checkpoint(&fs::read(path)?)?;
+                 let mut out = io::stdout().lock();
+                 write_induction_replay(&mut out, &sim)
+@@ -986,7 +1000,7 @@ fn main() -> Result<()> {
+             );
+         }
+         let n = cartesian_side(side)?;
+-        return moving_mesh::parallel::with_threads(threads.parse()?, || -> Result<()> {
++        return with_job_threads(threads.parse()?, || -> Result<()> {
+             let mut output = io::BufWriter::new(io::stdout().lock());
+             prepare_projected(&mut output, name, n, motion, targets.as_ref())?;
+             output.flush()?;
+@@ -1027,7 +1041,7 @@ fn main() -> Result<()> {
+         ),
+     };
+     let n = cartesian_side(side)?;
+-    moving_mesh::parallel::with_threads(threads.parse()?, || -> Result<()> {
++    with_job_threads(threads.parse()?, || -> Result<()> {
+         let mut output = io::BufWriter::new(io::stdout().lock());
+         if let Some((motion, end, cap_count, audit)) = evolution {
+             let case = EvolutionCase {

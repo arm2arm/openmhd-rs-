@@ -1,0 +1,365 @@
+diff --git a/crates/mhd-vector-pot/examples/m2c-c03-initial.rs b/crates/mhd-vector-pot/examples/m2c-c03-initial.rs
+index 2a09a24..e1b6ce8 100644
+--- a/crates/mhd-vector-pot/examples/m2c-c03-initial.rs
++++ b/crates/mhd-vector-pot/examples/m2c-c03-initial.rs
+@@ -7,7 +7,7 @@
+ use mhd_core::{Conservative, IdealGas, dot};
+ use mhd_vector_pot::moving3::{
+     CellMaterial3, CellState3, CoupledMethods3, FaceReconstruction3, InductionCorrection3, Model3,
+-    PeriodicMhd3, Result, StageReport3,
++    PeriodicMhd3, Result, StageReport3, VortexFaceAudit3,
+ };
+ use mhd_vector_pot::operators3::independent_divergence;
+ use moving_mesh::three_d::{
+@@ -664,6 +664,99 @@ fn checkpoint_digest(bytes: &[u8]) -> String {
+     text
+ }
+ 
++fn write_face_summary(
++    out: &mut impl Write,
++    audit: VortexFaceAudit3,
++    fallbacks: usize,
++) -> Result<()> {
++    for value in audit
++        .branches
++        .into_iter()
++        .chain(audit.weight_below)
++        .chain([fallbacks])
++    {
++        write!(out, " {value}")?;
++    }
++    let faces = audit.branches.into_iter().sum::<usize>() as f64;
++    words(
++        out,
++        [audit.weight_min, audit.weight_sum / faces]
++            .into_iter()
++            .chain(audit.jump_squared.map(|v| (v / faces).sqrt())),
++    )?;
++    Ok(())
++}
++
++fn write_stage_summary(out: &mut impl Write, stage: &StageReport3, field: &[Vec3]) -> Result<()> {
++    let mut signed = [0.; 3];
++    let mut absolute = [0.; 3];
++    let mut sum = 0.;
++    let mut max = 0.0_f64;
++    for ((b, target), transfer) in field
++        .iter()
++        .zip(&stage.target_field)
++        .zip(&stage.magnetic_transfers)
++    {
++        let error = std::array::from_fn(|k| b[k] - target[k]);
++        let squared = dot(error, error);
++        sum += squared;
++        max = max.max(squared);
++        for k in 0..3 {
++            signed[k] += transfer[k];
++            absolute[k] += transfer[k].abs();
++        }
++    }
++    words(
++        out,
++        [(sum / field.len() as f64).sqrt(), max.sqrt()]
++            .into_iter()
++            .chain(signed)
++            .chain(absolute),
++    )?;
++    Ok(())
++}
++
++fn write_induction_replay(out: &mut impl Write, sim: &PeriodicMhd3) -> Result<()> {
++    let audit = sim.induction_donor_diagnostics()?;
++    let diff = |a: Vec3, b: Vec3| -> Vec3 { std::array::from_fn(|k| a[k] - b[k]) };
++    let mut squared = [0.; 5];
++    for i in 0..sim.cells().len() {
++        let target = diff(audit.finite_volume[i], audit.baseline.geometry[i]);
++        let raw_error = diff(audit.baseline.raw[i], target);
++        let new_raw_error = diff(audit.low_dissipation_raw[i], target);
++        let closed_error = diff(raw_error, audit.baseline.correction[i].map(|x| -x));
++        let new_closed_error = diff(
++            new_raw_error,
++            audit.low_dissipation_correction[i].map(|x| -x),
++        );
++        for (sum, v) in squared.iter_mut().zip([
++            raw_error,
++            closed_error,
++            new_raw_error,
++            new_closed_error,
++            diff(new_closed_error, closed_error),
++        ]) {
++            *sum += dot(v, v);
++        }
++    }
++    write!(out, "INDUCTION_REPLAY")?;
++    words(
++        out,
++        [sim.time()]
++            .into_iter()
++            .chain(squared.map(|s| (s / sim.cells().len() as f64).sqrt()))
++            .chain([
++                audit.baseline.solve.true_residual,
++                audit.low_dissipation_solve.true_residual,
++            ]),
++    )?;
++    if let Some((audit, fallbacks)) = sim.vortex_face_audit() {
++        write!(out, "FACE_REPLAY")?;
++        write_face_summary(out, audit, fallbacks)?;
++    }
++    Ok(())
++}
++
+ fn evolve(
+     out: &mut impl Write,
+     case: &EvolutionCase<'_>,
+@@ -729,17 +822,37 @@ fn evolve(
+                 .chain(sim.conservation_scales()),
+         )?;
+     }
++    let mut diagnostics = std::env::var_os("OPENMHD_ISSUE105_DIAGNOSTICS")
++        .map(fs::File::create_new)
++        .transpose()?
++        .map(io::BufWriter::new);
++    if first == 0 {
++        if let Some(path) = std::env::var_os("OPENMHD_ISSUE105_INITIAL_WORDS") {
++            let mut initial = io::BufWriter::new(fs::File::create_new(path)?);
++            write_initial_cells(&mut initial, &sim, n.pow(3))?;
++            initial.flush()?;
++        }
++        if std::env::var_os("OPENMHD_ISSUE105_REPLAY").is_some() {
++            let diagnostic = diagnostics
++                .as_mut()
++                .ok_or("replay requires diagnostics output")?;
++            write_induction_replay(diagnostic, &sim)?;
++            diagnostic.flush()?;
++        }
++    }
+     let mut step = first;
+     let steps = segment.map_or(usize::MAX, |spec| spec.steps);
+     while sim.time() < end && step - first < steps {
++        let wall_start = diagnostics.as_ref().map(|_| std::time::Instant::now());
+         let start = sim.time();
+         let limit = sim.timestep_limit();
+         let dt = cap.min(limit).min(end - start);
+         let (report, predictor) = sim.step_with_certified_predictor(dt, PATH_IMAGE_BUDGET)?;
++        let wall_seconds = wall_start.map(|clock| clock.elapsed().as_secs_f64());
+         step = step
+             .checked_add(1)
+             .ok_or("C03 accepted step counter overflow")?;
+-        for (label, stage, cells, field) in [
++        for (index, (label, stage, cells, field)) in [
+             (
+                 "predictor",
+                 &report.predictor,
+@@ -747,7 +860,10 @@ fn evolve(
+                 predictor.field.as_slice(),
+             ),
+             ("corrector", &report.corrector, sim.cells(), sim.field()),
+-        ] {
++        ]
++        .into_iter()
++        .enumerate()
++        {
+             let totals: [f64; 5] =
+                 std::array::from_fn(|k| cells.iter().map(|cell| cell.conserved[k]).sum());
+             write!(
+@@ -774,6 +890,21 @@ fn evolve(
+                 .chain(totals)
+                 .chain(stage.mean_field),
+             )?;
++            if let Some(diag) = diagnostics
++                .as_mut()
++                .filter(|_| step <= 4 || step == 384 || step % 768 == 0 || sim.time() == end)
++            {
++                if index == 0 {
++                    writeln!(diag, "STEP_WALL {step} {}", wall_seconds.unwrap())?;
++                }
++                let faces =
++                    report.vortex_face_audit[index].ok_or("diagnostics require face audit")?;
++                write!(diag, "FACE {step} {label}")?;
++                write_face_summary(diag, faces, report.face_reconstruction_fallbacks[index])?;
++                write!(diag, "LEDGER {step} {label}")?;
++                write_stage_summary(diag, stage, field)?;
++                diag.flush()?;
++            }
+             if audit {
+                 write_stage_audit(out, stage, sim.geometry(), cells, field)?;
+             }
+@@ -808,6 +939,15 @@ fn evolve(
+ 
+ fn main() -> Result<()> {
+     let args: Vec<_> = std::env::args().skip(1).collect();
++    if let [command, threads, path] = args.as_slice() {
++        if command == "issue105-replay" {
++            return moving_mesh::parallel::with_threads(threads.parse()?, || -> Result<()> {
++                let (sim, _) = PeriodicMhd3::from_checkpoint(&fs::read(path)?)?;
++                let mut out = io::stdout().lock();
++                write_induction_replay(&mut out, &sim)
++            })?;
++        }
++    }
+     let profile = if args.first().is_some_and(|arg| arg == PROJECTED_OPTION) {
+         Profile::ProjectedInitial
+     } else {
+diff --git a/crates/mhd-vector-pot/src/moving3.rs b/crates/mhd-vector-pot/src/moving3.rs
+index c78c863..731a799 100644
+--- a/crates/mhd-vector-pot/src/moving3.rs
++++ b/crates/mhd-vector-pot/src/moving3.rs
+@@ -147,6 +147,16 @@ pub struct StageReport3 {
+     /// Corrected, time-integrated gas (5) and completed induction (3) exchanges.
+     pub exchanges: BTreeMap<FaceKey3, [f64; 8]>,
+ }
++/// Ordered face-rate statistics for the isolated C03 vortex experiment.
++#[derive(Clone, Copy, Debug, Default)]
++pub struct VortexFaceAudit3 {
++    pub branches: [usize; 7],
++    pub weight_below: [usize; 2],
++    pub weight_sum: f64,
++    pub weight_min: f64,
++    pub jump_squared: [f64; 8],
++}
++
+ #[derive(Debug)]
+ pub struct StepReport3 {
+     pub predictor: StageReport3,
+@@ -155,6 +165,7 @@ pub struct StepReport3 {
+     pub cartesian_departure_sides: [Option<DepartureSide3>; 2],
+     /// Whole-face fallbacks at the old state and endpoint predictor.
+     pub face_reconstruction_fallbacks: [usize; 2],
++    pub vortex_face_audit: [Option<VortexFaceAudit3>; 2],
+ }
+ 
+ /// Actual first-stage state on the same endpoint cells as the accepted step.
+@@ -458,6 +469,7 @@ struct Rates {
+     averages: BTreeMap<CellId, [f64; 8]>,
+     timestep_limit: f64,
+     face_reconstruction_fallbacks: usize,
++    vortex_face_audit: Option<VortexFaceAudit3>,
+ }
+ 
+ /// If the sites are a Cartesian product and each plane has one axial speed,
+@@ -1008,6 +1020,12 @@ impl PeriodicMhd3 {
+         self.gauge_offset
+     }
+ 
++    pub fn vortex_face_audit(&self) -> Option<(VortexFaceAudit3, usize)> {
++        self.staged
++            .vortex_face_audit
++            .map(|audit| (audit, self.staged.face_reconstruction_fallbacks))
++    }
++
+     /// Inspect the current tangent update without advancing gas or geometry.
+     pub fn induction_rate_diagnostics(&self) -> Result<InductionRateDiagnostics3> {
+         let epoch = &self.epoch;
+@@ -1641,6 +1659,7 @@ impl PeriodicMhd3 {
+             old.face_reconstruction_fallbacks,
+             predicted.face_reconstruction_fallbacks,
+         ];
++        let vortex_face_audit = [old.vortex_face_audit, predicted.vortex_face_audit];
+         let cartesian_departure_sides = [
+             self.epoch.magnetic.rates.departure_side(),
+             arrival.magnetic.rates.departure_side(),
+@@ -1724,6 +1743,7 @@ impl PeriodicMhd3 {
+                 corrector,
+                 cartesian_departure_sides,
+                 face_reconstruction_fallbacks,
++                vortex_face_audit,
+             },
+             observed,
+         ))
+diff --git a/crates/mhd-vector-pot/src/moving3/stage.rs b/crates/mhd-vector-pot/src/moving3/stage.rs
+index 50f7d75..b236690 100644
+--- a/crates/mhd-vector-pot/src/moving3/stage.rs
++++ b/crates/mhd-vector-pot/src/moving3/stage.rs
+@@ -1,12 +1,13 @@
+ //! Spatial reconstruction and the two reevaluated right-hand sides (S1–S10).
+ use super::*;
+ use crate::auxiliary3::{SmoothVelocity3, VelocitySample3};
+-use mhd_core::{FaceCompletion, Primitive, cross, riemann_with_pressure_blend};
++use mhd_core::{FaceCompletion, FluxMethod, Primitive, cross, riemann_with_pressure_blend};
+ use moving_mesh::parallel;
+ use moving_mesh::three_d::fit::{
+     CellAverageFit3, CellAveragePolynomial3, FitOrder3, PointFit3, SampleKey3, StencilSample3,
+ };
+ use moving_mesh::three_d::operator_mesh::{MeshFit3, OperatorMesh3};
++use std::sync::OnceLock;
+ 
+ const STAGE_BATCH: NonZeroUsize = NonZeroUsize::new(4096).unwrap();
+ const STAGE_GRAIN: NonZeroUsize = NonZeroUsize::new(32).unwrap();
+@@ -879,6 +880,12 @@ impl StageGeometry<'_> {
+             ratios[l] = ratios[l].min(ratio);
+             ratios[r] = ratios[r].min(ratio);
+         }
++        static AUDIT: OnceLock<bool> = OnceLock::new();
++        let audit = *AUDIT.get_or_init(|| std::env::var_os("OPENMHD_ISSUE105_AUDIT").is_some());
++        let mut vortex_face_audit = audit.then(|| VortexFaceAudit3 {
++            weight_min: 1.,
++            ..VortexFaceAudit3::default()
++        });
+         let solve_face = |j: usize| -> Result<_> {
+             let f = &mesh.faces()[j];
+             let l = f.left;
+@@ -912,6 +919,7 @@ impl StageGeometry<'_> {
+             };
+             let wn = motion.face(g.face_ref(j)?)?.normal_speed;
+             let face_velocity = axpy(w, wn - dot(w, f.normal), f.normal);
++            let weight = ratios[l].min(ratios[r]).powi(3);
+             let flux = riemann_with_pressure_blend(
+                 model.eos,
+                 left,
+@@ -919,7 +927,7 @@ impl StageGeometry<'_> {
+                 f.normal,
+                 face_velocity,
+                 FaceCompletion::SignalWeighted,
+-                ratios[l].min(ratios[r]).powi(3),
++                weight,
+             )?;
+             let target = axpy(
+                 flux.induction,
+@@ -939,7 +947,8 @@ impl StageGeometry<'_> {
+                 magnetic: flux.magnetic,
+                 max_speed: flux.max_speed,
+             };
+-            Ok((entry, target, sample, fallback))
++            let measured = audit.then(|| (weight, flux.method, sub(pack(right), pack(left))));
++            Ok((entry, target, sample, fallback, measured))
+         };
+         let mut face_flux = BTreeMap::new();
+         let mut solutions = Vec::with_capacity(mesh.faces().len());
+@@ -953,7 +962,28 @@ impl StageGeometry<'_> {
+             STAGE_GRAIN,
+             solve_face,
+             |j, result| -> Result<()> {
+-                let (entry, target, sample, fallback) = result?;
++                let (entry, target, sample, fallback, measured) = result?;
++                if let (Some(audit), Some((weight, branch, jump))) =
++                    (&mut vortex_face_audit, measured)
++                {
++                    let index = match branch {
++                        FluxMethod::Upwind => 0,
++                        FluxMethod::Hlld => 1,
++                        FluxMethod::HllFallback => 2,
++                        FluxMethod::Hll => 3,
++                        FluxMethod::HlldShock => 4,
++                        FluxMethod::HlldPressure => 5,
++                        FluxMethod::Rusanov => 6,
++                    };
++                    audit.branches[index] += 1;
++                    audit.weight_below[0] += usize::from(weight < 0.5);
++                    audit.weight_below[1] += usize::from(weight < 0.9);
++                    audit.weight_sum += weight;
++                    audit.weight_min = audit.weight_min.min(weight);
++                    for (sum, jump) in audit.jump_squared.iter_mut().zip(jump) {
++                        *sum += jump * jump;
++                    }
++                }
+                 let f = &mesh.faces()[j];
+                 let l = f.left;
+                 let r = f.right.expect("periodic operator");
+@@ -1083,6 +1113,7 @@ impl StageGeometry<'_> {
+             face_flux,
+             averages,
+             face_reconstruction_fallbacks,
++            vortex_face_audit,
+         })
+     }
+ }

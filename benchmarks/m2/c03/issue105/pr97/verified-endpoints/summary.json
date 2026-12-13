@@ -1,0 +1,261 @@
+[
+  {
+    "job": 1662,
+    "variant": "weight-one",
+    "complete": true,
+    "passes": 13,
+    "failures": {},
+    "physical": {
+      "schema": "openmhd-c03-cartesian-stage-budget-review-v1",
+      "passed": true,
+      "initial": {
+        "bytes": 90177840,
+        "sha256": "68ce07bf06d4854eef9ea0739aa693d7258d73ca3db9f09595b97634f0f47696",
+        "totals": [
+          0.2210485320720769,
+          4.1250504531284427e-19,
+          -4.1250504531284427e-19,
+          2.642742795433417e-19,
+          0.3535978436974571
+        ],
+        "scales": [
+          0.2210485320720769,
+          0.3953790189000286,
+          0.3953790189000286,
+          0.3953790189000286,
+          0.3535978436974571
+        ],
+        "cells": 262144,
+        "motion": "fixed",
+        "frame_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frame_shift": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_field": [
+          4.914643978647061e-19,
+          9.816450114187299e-19,
+          4.789992542806969e-35
+        ],
+        "mean_pressure": 0.13269183038128396,
+        "minimum_pressure": 0.132629332019258,
+        "max_material_error": 3.3306690738754696e-16,
+        "max_pressure_error": 1.1102230246251565e-16,
+        "max_gas_pressure_deviation": 1.1102230246251565e-15,
+        "max_target_deviation_over_scale": 1.9714397333735017e-14,
+        "target_l1_over_scale": 9.732782979009106e-15
+      },
+      "thresholds": {
+        "budget": 1e-10,
+        "normalized_mean": 1e-09,
+        "gcl": 1e-12,
+        "projection": 1e-09
+      },
+      "stages": {
+        "count": 12290,
+        "minimum_density": 0.027866952050844596,
+        "minimum_pressure": 0.00032866011867658623,
+        "maximum_budget_error": 8.97979981219773e-14,
+        "maximum_mean_error": 1.1049081332401086e-16,
+        "maximum_gcl_error": 0.0,
+        "maximum_projection_residual": 1.0139282976109785e-12,
+        "maximum_relative_sweep_correction": 0.0,
+        "minimum_cfl_to_dt": 1.3645465718692928,
+        "capped_steps": 6144,
+        "final_shorter_step": true
+      },
+      "endpoint": {
+        "volume": 1.0,
+        "totals": [
+          0.2210485320720769,
+          8.689142655252861e-20,
+          7.78102665259981e-19,
+          -1.039787214365449e-20,
+          0.3535978436974571
+        ],
+        "mean_field": [
+          -2.2250083142880126e-19,
+          9.607206506435885e-20,
+          2.1540196741187117e-20
+        ],
+        "budget_error": 3.0113072612835585e-18,
+        "normalized_mean_error": 8.625164876903704e-19,
+        "reported_divergence_rms": {
+          "cell_ls": 0.24369210755428025,
+          "face_mean": 0.2436921075542803,
+          "face_limited": 0.32811587264342484
+        },
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.022104923466437464,
+          "face_mean": 0.022104923466437467,
+          "face_limited": 0.027674317210915667
+        }
+      },
+      "time": 1.0,
+      "limited_face_divergence_passed": true
+    },
+    "original_job": 1655,
+    "transfer_manifest_sha256": "5b166a0f95619cd6f2708870b6aa77c842cab20f59b77d66c00e321c7824f8d4"
+  },
+  {
+    "job": 1663,
+    "variant": "gas-van-leer",
+    "complete": true,
+    "passes": 0,
+    "failures": {
+      "dens": [
+        0.017065299083027997,
+        0.012258099429967471
+      ],
+      "mom1": [
+        0.02126323150598075,
+        0.014968906661992082
+      ],
+      "mom2": [
+        0.02317315650640215,
+        0.016906394480023554
+      ],
+      "mom3": [
+        0.010402893987418635,
+        0.007675575902956388
+      ],
+      "Etot": [
+        0.02502493187347683,
+        0.0180414319907839
+      ],
+      "press": [
+        0.01972630884829538,
+        0.014438357444550205
+      ],
+      "Bcc1": [
+        0.05022906385736714,
+        0.03228523196418396
+      ],
+      "Bcc2": [
+        0.04780179606067955,
+        0.03224199433352685
+      ],
+      "Bcc3": [
+        0.019011540451835382,
+        0.013500462013939993
+      ],
+      "magnetic_energy": [
+        0.013225066173310202,
+        0.009661286281459541
+      ],
+      "gas_energy": [
+        0.02852780840220215,
+        0.01995100153159258
+      ],
+      "magnetic_vector": [
+        0.0811453112348271,
+        0.05387457531279516
+      ],
+      "spectrum": [
+        0.0072663708552195274,
+        0.0033339510934849597
+      ]
+    },
+    "physical": {
+      "schema": "openmhd-c03-cartesian-stage-budget-review-v1",
+      "passed": true,
+      "initial": {
+        "bytes": 90177840,
+        "sha256": "68ce07bf06d4854eef9ea0739aa693d7258d73ca3db9f09595b97634f0f47696",
+        "totals": [
+          0.2210485320720769,
+          4.1250504531284427e-19,
+          -4.1250504531284427e-19,
+          2.642742795433417e-19,
+          0.3535978436974571
+        ],
+        "scales": [
+          0.2210485320720769,
+          0.3953790189000286,
+          0.3953790189000286,
+          0.3953790189000286,
+          0.3535978436974571
+        ],
+        "cells": 262144,
+        "motion": "fixed",
+        "frame_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frame_shift": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_field": [
+          4.914643978647061e-19,
+          9.816450114187299e-19,
+          4.789992542806969e-35
+        ],
+        "mean_pressure": 0.13269183038128396,
+        "minimum_pressure": 0.132629332019258,
+        "max_material_error": 3.3306690738754696e-16,
+        "max_pressure_error": 1.1102230246251565e-16,
+        "max_gas_pressure_deviation": 1.1102230246251565e-15,
+        "max_target_deviation_over_scale": 1.9714397333735017e-14,
+        "target_l1_over_scale": 9.732782979009106e-15
+      },
+      "thresholds": {
+        "budget": 1e-10,
+        "normalized_mean": 1e-09,
+        "gcl": 1e-12,
+        "projection": 1e-09
+      },
+      "stages": {
+        "count": 12290,
+        "minimum_density": 0.03355006501836373,
+        "minimum_pressure": 0.005712340276123639,
+        "maximum_budget_error": 8.320443881931463e-14,
+        "maximum_mean_error": 6.764579129228692e-17,
+        "maximum_gcl_error": 0.0,
+        "maximum_projection_residual": 9.657930174153921e-13,
+        "maximum_relative_sweep_correction": 0.0,
+        "minimum_cfl_to_dt": 1.6493880830544816,
+        "capped_steps": 6144,
+        "final_shorter_step": true
+      },
+      "endpoint": {
+        "volume": 1.0,
+        "totals": [
+          0.2210485320720769,
+          9.13644780932127e-19,
+          -8.188695605848409e-19,
+          -5.685645812104983e-20,
+          0.3535978436974571
+        ],
+        "mean_field": [
+          -1.5422244853653042e-19,
+          6.929705581662989e-20,
+          -1.516883807299742e-20
+        ],
+        "budget_error": 1.2674919802610865e-18,
+        "normalized_mean_error": 6.017655897527813e-19,
+        "reported_divergence_rms": {
+          "cell_ls": 0.10731069526881666,
+          "face_mean": 0.10731069526881669,
+          "face_limited": 0.15051438284954005
+        },
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.01111844166082427,
+          "face_mean": 0.011118441660824275,
+          "face_limited": 0.014101533601904245
+        }
+      },
+      "time": 1.0,
+      "limited_face_divergence_passed": true
+    },
+    "original_job": 1656,
+    "transfer_manifest_sha256": "0021a7c3e06acb663b5cad2fd18a57c600602d6eaf050366d69a0f5d4f2fae99"
+  }
+]

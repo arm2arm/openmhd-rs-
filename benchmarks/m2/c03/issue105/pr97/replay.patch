@@ -1,0 +1,168 @@
+diff --git a/crates/mhd-vector-pot/examples/m2c-c03-initial.rs b/crates/mhd-vector-pot/examples/m2c-c03-initial.rs
+index 5f6e42b..fbfaed2 100644
+--- a/crates/mhd-vector-pot/examples/m2c-c03-initial.rs
++++ b/crates/mhd-vector-pot/examples/m2c-c03-initial.rs
+@@ -566,6 +566,10 @@ impl EvolutionCase<'_> {
+     }
+ 
+     fn checkpoint_identity(&self) -> [u8; 32] {
++        self.checkpoint_identity_for(std::env::var("OPENMHD_ISSUE105_VARIANT").ok().as_deref())
++    }
++
++    fn checkpoint_identity_for(&self, variant: Option<&str>) -> [u8; 32] {
+         let mut key = mhd_io::Encoder::new();
+         key.string(self.checkpoint_tag());
+         key.string(self.name);
+@@ -577,20 +581,26 @@ impl EvolutionCase<'_> {
+         if self.profile == Profile::ProjectedInitial {
+             key.bytes(self.targets.map_or(&[][..], |t| &t.digest[..]));
+         }
+-        if let Ok(variant) = std::env::var("OPENMHD_ISSUE105_VARIANT") {
+-            if !matches!(variant.as_str(), "" | "baseline") {
+-                key.string(&variant);
+-            }
++        if let Some(variant) = variant.filter(|v| !matches!(*v, "" | "baseline")) {
++            key.string(variant);
+         }
+         mhd_io::digest(&[&key.finish()])
+     }
+ 
+     fn restore(&self, bytes: &[u8]) -> Result<(PeriodicMhd3, usize)> {
+-        let (sim, metadata) = PeriodicMhd3::from_checkpoint(bytes)?;
++        let replay = std::env::var_os("OPENMHD_ISSUE105_PARITY_REPLAY").is_some();
++        let (sim, metadata) = if replay {
++            PeriodicMhd3::issue105_replay_from_archive(bytes)?
++        } else {
++            PeriodicMhd3::from_checkpoint(bytes)?
++        };
++        let identity = if replay {
++            self.checkpoint_identity_for(None)
++        } else {
++            self.checkpoint_identity()
++        };
+         let mut reader = mhd_io::Decoder::new(&metadata);
+-        if reader.string()? != self.checkpoint_tag()
+-            || reader.bytes()? != self.checkpoint_identity()
+-        {
++        if reader.string()? != self.checkpoint_tag() || reader.bytes()? != identity {
+             return Err("checkpoint belongs to a different C03 evolution case".into());
+         }
+         if self.profile == Profile::ProjectedInitial
+@@ -602,6 +612,17 @@ impl EvolutionCase<'_> {
+         let step = reader.usize()?;
+         let time = reader.float()?;
+         reader.finish()?;
++        if replay
++            && (step != 4098
++                || self.n != 64
++                || self.name != "periodic-orszag-tang-v1"
++                || self.motion != "fixed"
++                || self.end != 1.
++                || self.cap_count != 6144
++                || self.audit)
++        {
++            return Err("replay requires the frozen evolved fixed-vortex checkpoint".into());
++        }
+         if step == 0
+             || !(0. < time && time < self.end)
+             || sim.time().to_bits() != time.to_bits()
+@@ -799,6 +820,12 @@ fn evolve(
+     if cap == 0. {
+         return Err("timestep cap underflow".into());
+     }
++    let archive_replay = std::env::var_os("OPENMHD_ISSUE105_PARITY_REPLAY").is_some();
++    if archive_replay && !segment.is_some_and(|s| s.parent.is_some() && s.steps == 8) {
++        return Err(
++            "archive replay requires exactly eight steps from its supplied checkpoint".into(),
++        );
++    }
+     let output = segment.map(Segment::destination).transpose()?;
+     let (mut sim, first, parent) = if let Some(path) = segment.and_then(|spec| spec.parent) {
+         let bytes = fs::read(path)?;
+@@ -906,10 +933,9 @@ fn evolve(
+                 .chain(totals)
+                 .chain(stage.mean_field),
+             )?;
+-            if let Some(diag) = diagnostics
+-                .as_mut()
+-                .filter(|_| step <= 4 || step == 384 || step % 768 == 0 || sim.time() == end)
+-            {
++            if let Some(diag) = diagnostics.as_mut().filter(|_| {
++                archive_replay || step <= 4 || step == 384 || step % 768 == 0 || sim.time() == end
++            }) {
+                 if index == 0 {
+                     writeln!(diag, "STEP_WALL {step} {}", wall_seconds.unwrap())?;
+                 }
+@@ -926,6 +952,11 @@ fn evolve(
+             }
+         }
+     }
++    if let Some(path) = std::env::var_os("OPENMHD_ISSUE105_PARITY_STATE") {
++        let mut state = io::BufWriter::new(fs::File::create_new(path)?);
++        write_initial_cells(&mut state, &sim, n.pow(3))?;
++        state.flush()?;
++    }
+     let finished = sim.time().to_bits() == end.to_bits();
+     if finished {
+         write_endpoint(out, &sim, step)?;
+diff --git a/crates/mhd-vector-pot/src/moving3.rs b/crates/mhd-vector-pot/src/moving3.rs
+index 731a799..a360e09 100644
+--- a/crates/mhd-vector-pot/src/moving3.rs
++++ b/crates/mhd-vector-pot/src/moving3.rs
+@@ -1020,6 +1020,25 @@ impl PeriodicMhd3 {
+         self.gauge_offset
+     }
+ 
++    /// Diagnostic-only replay of a vetted original baseline checkpoint. Rebuild
++    /// its witness under the original selector before changing only face rates.
++    pub fn issue105_replay_from_archive(bytes: &[u8]) -> Result<(Self, Vec<u8>)> {
++        let (mut sim, metadata) = stage::ARCHIVE_REPLAY_LOAD.with(|flag| {
++            flag.set(true);
++            let restored = Self::from_checkpoint(bytes);
++            flag.set(false);
++            restored
++        })?;
++        sim.staged = sim.epoch.stage_geometry(DepartureSide3::Future).rates(
++            &sim.state,
++            &sim.closure,
++            &sim.model,
++            &sim.velocity,
++            sim.methods.induction,
++        )?;
++        Ok((sim, metadata))
++    }
++
+     pub fn vortex_face_audit(&self) -> Option<(VortexFaceAudit3, usize)> {
+         self.staged
+             .vortex_face_audit
+diff --git a/crates/mhd-vector-pot/src/moving3/stage.rs b/crates/mhd-vector-pot/src/moving3/stage.rs
+index 67fe8f2..758586f 100644
+--- a/crates/mhd-vector-pot/src/moving3/stage.rs
++++ b/crates/mhd-vector-pot/src/moving3/stage.rs
+@@ -12,6 +12,10 @@ use std::sync::OnceLock;
+ const STAGE_BATCH: NonZeroUsize = NonZeroUsize::new(4096).unwrap();
+ const STAGE_GRAIN: NonZeroUsize = NonZeroUsize::new(32).unwrap();
+ 
++thread_local! {
++    pub(super) static ARCHIVE_REPLAY_LOAD: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
++}
++
+ struct FaceRateSample {
+     electromotive: Vec3,
+     magnetic: Vec3,
+@@ -937,9 +941,12 @@ impl StageGeometry<'_> {
+         static AUDIT: OnceLock<bool> = OnceLock::new();
+         let audit = *AUDIT.get_or_init(|| std::env::var_os("OPENMHD_ISSUE105_AUDIT").is_some());
+         static VARIANT: OnceLock<String> = OnceLock::new();
+-        let variant =
+-            VARIANT.get_or_init(|| std::env::var("OPENMHD_ISSUE105_VARIANT").unwrap_or_default());
+-        let gas_slopes = match variant.as_str() {
++        let variant: &str = if ARCHIVE_REPLAY_LOAD.with(std::cell::Cell::get) {
++            "baseline"
++        } else {
++            VARIANT.get_or_init(|| std::env::var("OPENMHD_ISSUE105_VARIANT").unwrap_or_default())
++        };
++        let gas_slopes = match variant {
+             "" | "baseline" | "weight-one" => None,
+             "gas-van-leer" => Some(directional_gas_slopes(mesh, &self.epoch.fits, &q)?),
+             _ => return Err("unknown issue 105 solver variant".into()),
