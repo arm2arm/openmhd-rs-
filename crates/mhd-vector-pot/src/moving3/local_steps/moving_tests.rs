@@ -397,6 +397,16 @@ fn source_and_topology_do_not_interrupt_inflight_faces() -> Result<()> {
         max_candidate_clouds: 64,
     };
     assert!(
+        run.advance_kdk_resolving_events(
+            DT,
+            limits,
+            |_| panic!("unexpected opening force"),
+            |_, _, _| panic!("unexpected event record"),
+            |_, _| panic!("unexpected review")
+        )
+        .is_err()
+    );
+    assert!(
         run.advance_reviewed_local_event(
             DT,
             limits,

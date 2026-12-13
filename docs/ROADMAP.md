@@ -24,6 +24,14 @@ irregular mesh passed seven checks on 64 cells through t = 2⁻¹⁸.
 Four more gas cases tested a shared gravity clock. Scope is limited to
 periodic total-energy evolution between certified changes of topology.
 
+The [gravity and changing-contact comparison](../benchmarks/m4/topology-clocks/GRAVITY.md)
+passed all five cases on both Newton and REANA. It advanced 27 moving
+gas cells and 64 live particles with two gas bins and synchronized
+particle-mesh gravity. Each platform reproduced its second window from
+the first checkpoint. **Gravity work remains open.** Gas plus particle
+kinetic and PM pair energy drifted by 0.07583% over the two windows.
+Vary the force resolution and gravity step independently before scaling.
+
 The [local event solver](../benchmarks/m4/topology-clocks/RESULTS.md#combined-result)
 passed **24 of 24 cases on both platforms** with the same final code.
 It retains pending gas transfers by cell ID through changing contacts.

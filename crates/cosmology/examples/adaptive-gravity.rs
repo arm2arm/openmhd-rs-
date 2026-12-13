@@ -1,5 +1,7 @@
 //! Nonexpanding periodic PM diagnostic on changing 3D gas cells and live
 //! collisionless sources. See benchmarks/m4/adaptation/GRAVITY.md.
+#[path = "adaptive_gravity/contacts.rs"]
+mod contacts;
 #[path = "../../mhd-vector-pot/examples/adaptive_mesh/fixture.rs"]
 mod fixture;
 #[path = "adaptive_gravity/joint.rs"]
@@ -101,6 +103,11 @@ fn execute(mode: &str, retain: bool) -> Result<()> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if let [case, mode, threads] = args.as_slice() {
+        if case == "contact" {
+            return moving_mesh::parallel::with_threads(threads.parse()?, || contacts::run(mode))?;
+        }
+    }
     let [mode, n, frame, threads] = args.as_slice() else {
         return Err("expected mode 4 rest|retained threads or mode PM_SIDE volume threads".into());
     };

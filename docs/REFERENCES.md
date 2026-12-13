@@ -8,6 +8,10 @@ Springel, V., Mayer, A. C. & Pakmor, R. (2026), *Divergence-free magnetohydrodyn
 
 ## Earlier moving-mesh MHD literature
 
+The [implementation review for #73](MHD_METHOD_COMPARISON.md) compares
+the 2011 GLM system with the 2026 vector-potential equations, follows
+one Rust timestep and identifies which benchmarks distinguish the methods.
+
 - Pakmor, R., Bauer, A. & Springel, V. (2011), *Magnetohydrodynamics on an unstructured moving grid*, [arXiv:1108.1792](https://arxiv.org/abs/1108.1792).
 - Mocz, P. et al. (2016), *A moving mesh unstaggered constrained transport scheme for magnetohydrodynamics*, [arXiv:1606.02310](https://arxiv.org/abs/1606.02310). **Do not assume it is numerically equivalent to the 2026 gauge.**
 

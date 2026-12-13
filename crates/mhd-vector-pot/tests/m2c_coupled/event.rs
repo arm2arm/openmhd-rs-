@@ -629,12 +629,8 @@ fn local_event_registers_close_by_owner_and_roll_back_on_record_error() -> Resul
     Ok(())
 }
 
-#[test]
-fn automatic_event_routing_preserves_smooth_ticks_and_budget_errors() -> Result<()> {
-    use local_steps::{MovingAdvance3, MovingSteps3};
-    let mut generators = sites();
-    let dt = 1. / 256.;
-    let limits = CertifiedEventLimits3 {
+fn contact_budget() -> CertifiedEventLimits3 {
+    CertifiedEventLimits3 {
         max_owner_images: 100_000,
         topology: FaceTopologyLimits3 {
             fraction_bits: 52,
@@ -643,13 +639,35 @@ fn automatic_event_routing_preserves_smooth_ticks_and_budget_errors() -> Result<
             max_basis_checks: 20_000_000,
         },
         max_candidate_clouds: 0,
+    }
+}
+
+const ROUTING_DT: f64 = 1. / 256.;
+
+fn routing_case(crossing: bool) -> Result<local_steps::MovingSteps3> {
+    let dt = ROUTING_DT;
+    let mut generators = sites();
+    let speed = if crossing {
+        generators[13].position[0] -= dt / 16.;
+        let mut speed: BTreeMap<_, _> = generators.iter().map(|g| (g.id, [0.; 3])).collect();
+        speed.get_mut(&generators[13].id).unwrap()[0] = 0.125;
+        speed
+    } else {
+        flow(&generators)
     };
     let caps: Vec<_> = (0..27)
         .map(|i| if i % 3 == 1 { dt / 2. } else { dt })
         .collect();
-    let sim = PeriodicMhd3::new(domain(), &generators, flow(&generators), model(), init)?;
-    let mut ordinary = MovingSteps3::new(sim, MeshMotion3::Prescribed, dt, dt, 100_000)?
-        .with_cell_step_caps(caps.clone())?;
+    let sim = PeriodicMhd3::new(domain(), &generators, speed, model(), init)?;
+    local_steps::MovingSteps3::new(sim, MeshMotion3::Prescribed, dt, dt, 100_000)?
+        .with_cell_step_caps(caps)
+}
+
+#[test]
+fn automatic_event_routing_preserves_smooth_ticks_and_budget_errors() -> Result<()> {
+    use local_steps::{MovingAdvance3, MovingSteps3};
+    let limits = contact_budget();
+    let mut ordinary = routing_case(false)?;
     let (mut routed, _) = MovingSteps3::from_checkpoint(&ordinary.checkpoint_bytes(b"")?)?;
     while !ordinary.is_finished() {
         let expected = ordinary.advance()?;
@@ -667,12 +685,7 @@ fn automatic_event_routing_preserves_smooth_ticks_and_budget_errors() -> Result<
             routed.checkpoint_bytes(b"")?
         );
     }
-    generators[13].position[0] -= dt / 16.;
-    let mut speed: BTreeMap<_, _> = generators.iter().map(|g| (g.id, [0.; 3])).collect();
-    speed.get_mut(&generators[13].id).unwrap()[0] = 0.125;
-    let sim = PeriodicMhd3::new(domain(), &generators, speed, model(), init)?;
-    let mut crossing = MovingSteps3::new(sim, MeshMotion3::Prescribed, dt, dt, 100_000)?
-        .with_cell_step_caps(caps)?;
+    let mut crossing = routing_case(true)?;
     let initial = crossing.checkpoint_bytes(b"original")?;
     let e = crossing
         .advance_resolving_events(
@@ -689,5 +702,56 @@ fn automatic_event_routing_preserves_smooth_ticks_and_budget_errors() -> Result<
         "{e:?}"
     );
     assert_eq!(initial, crossing.checkpoint_bytes(b"original")?);
+    Ok(())
+}
+
+#[test]
+fn kick_event_windows_preserve_ordinary_hydro_and_roll_back_contact_failure() -> Result<()> {
+    use local_steps::{MovingAdvance3, MovingSteps3};
+    let limits = contact_budget();
+    let dt = ROUTING_DT;
+    let mut plain = routing_case(false)?;
+    let (mut routed, _) = MovingSteps3::from_checkpoint(&plain.checkpoint_bytes(b"")?)?;
+    let force = |s: &PeriodicMhd3| Ok(vec![[0.125, -s.time(), 0.]; s.cells().len()]);
+    let expected = plain.advance_kdk(dt, force)?;
+    let actual = routed.advance_kdk_resolving_events(
+        dt,
+        limits,
+        force,
+        |_, _, _| panic!("unexpected event"),
+        |_, _| panic!("unexpected review"),
+    )?;
+    assert_eq!(expected.opening, actual.opening);
+    assert_eq!(expected.closing, actual.closing);
+    assert_eq!(expected.events.len(), actual.events.len());
+    for (tick, next) in expected.events.into_iter().zip(actual.events) {
+        let MovingAdvance3::Tick(got) = next else {
+            panic!("smooth step changed support")
+        };
+        assert_eq!(tick, *got);
+    }
+    assert_eq!(plain.checkpoint_bytes(b"")?, routed.checkpoint_bytes(b"")?);
+
+    let mut crossing = routing_case(true)?;
+    let parent = crossing.checkpoint_bytes(b"original")?;
+    let mut calls = 0;
+    let err = crossing
+        .advance_kdk_resolving_events(
+            dt,
+            limits,
+            |s| {
+                calls += 1;
+                force(s)
+            },
+            |_, _, _| panic!("unplanned record"),
+            |_, _| panic!("unplanned review"),
+        )
+        .unwrap_err();
+    assert!(matches!(
+        err.downcast_ref::<GeometryError3>(),
+        Some(GeometryError3::ResourceLimit("materialized event clouds"))
+    ));
+    assert_eq!(calls, 1);
+    assert_eq!(parent, crossing.checkpoint_bytes(b"original")?);
     Ok(())
 }

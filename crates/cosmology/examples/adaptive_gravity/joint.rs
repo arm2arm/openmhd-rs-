@@ -55,17 +55,17 @@ pub fn catalog(
     Ok(list)
 }
 
-fn kick(p: Particle, g: Vec3, drift: bool) -> Result<(Particle, f64)> {
+pub(super) fn kick(p: Particle, g: Vec3, drift: bool, dt: f64) -> Result<(Particle, f64)> {
     let mut x = p.position();
     let v = p.canonical_momentum();
-    let u = std::array::from_fn(|k| v[k] + 0.5 * DT * g[k]);
+    let u = std::array::from_fn(|k| v[k] + 0.5 * dt * g[k]);
     if drift {
         for k in 0..3 {
-            x[k] = (x[k] + DT * u[k]).rem_euclid(1.);
+            x[k] = (x[k] + dt * u[k]).rem_euclid(1.);
         }
     }
     let mean = std::array::from_fn(|k| 0.5 * (v[k] + u[k]));
-    let work = p.mass() * 0.5 * DT * dot(g, mean);
+    let work = p.mass() * 0.5 * dt * dot(g, mean);
     Ok((
         Particle::from_canonical_momentum(p.id(), p.mass(), x, u)?,
         work,
@@ -100,13 +100,21 @@ pub fn resume(
     data: &[u8],
     window: usize,
 ) -> Result<(AdaptiveSteps3, Vec<Particle>, Option<Sources>)> {
+    resume_at(data, window, window as f64 * DT)
+}
+
+pub(super) fn resume_at(
+    data: &[u8],
+    window: usize,
+    time: f64,
+) -> Result<(AdaptiveSteps3, Vec<Particle>, Option<Sources>)> {
     let (gas, bytes) = AdaptiveSteps3::from_checkpoint(data)?;
     let mut r = Decoder::new(&bytes);
     if r.bytes()? != b"joint-pm-v2"
         || r.usize()? != window
         || r.usize()? != N
         || !gas.is_synchronized()
-        || gas.synchronized().time() != window as f64 * DT
+        || gas.synchronized().time() != time
     {
         return Err("wrong joint epoch".into());
     }
@@ -193,7 +201,7 @@ pub fn advance_using(
             return Err("incomplete joint force".into());
         }
         for (p, g) in trial.iter_mut().zip(field.drain(all.len() - N..)) {
-            let (next, w) = kick(*p, g, calls == 0)?;
+            let (next, w) = kick(*p, g, calls == 0, DT)?;
             work += w;
             *p = next;
         }
@@ -265,8 +273,8 @@ mod tests {
     #[test]
     fn opening_drifts_once_and_both_impulses_do_work() -> Result<()> {
         let p = initial()?[0];
-        let (q, w) = kick(p, [0.25, -0.5, 1.], true)?;
-        let (r, v) = kick(q, [0.25, -0.5, 1.], false)?;
+        let (q, w) = kick(p, [0.25, -0.5, 1.], true, DT)?;
+        let (r, v) = kick(q, [0.25, -0.5, 1.], false, DT)?;
         assert_eq!(r.position(), q.position());
         assert_ne!(p.position(), q.position());
         let u = r.canonical_momentum();
