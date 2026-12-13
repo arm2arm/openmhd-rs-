@@ -79,3 +79,41 @@ each carrier mass to change by at most 1e−13 at each edit and both PM
 energy jumps to stay below 1e−12. Require the no-edit controls to
 agree to 1e−12 in the physical state diagnostics. Compare total
 energy drift over time separately. No thermal compensation is applied.
+
+## Measurements at fixed scale factor
+
+The [initial five runs](../../../tests/reference/m4_adaptation/d32b132d95/gravity.json)
+and all [seven runs with the second build](../../../tests/reference/m4_adaptation/7f11da428d/gravity.json)
+passed their respective checks on REANA. The second release also
+[passed both unit tests](../../../tests/reference/m4_adaptation/7f11da428d/checks.json).
+The following comparisons use that single release and the same two
+hydro clocks. Each jump is the largest absolute change at an edit.
+ΔE is the signed change from initial to final time in gas total energy
+plus particle kinetic energy plus the PM pair estimate, in code units.
+
+| Gas deposition | Max jump in deposited energy | Max jump in pair estimate | ΔE |
+| --- | ---: | ---: | ---: |
+| Centroid per cell | 8.4181e−4 | 4.5699e−4 | −9.5597e−5 |
+| Retained sources | 5.5511e−17 | 0 | −2.0300e−8 |
+| No edits, either method | 0 | 0 | −1.3970e−8 |
+
+The mixed retained run restarted with identical output, including
+the hashes of the combined checkpoints. The largest mass, momentum
+or mechanical work residual was 9.16e−16 or smaller. Changing only
+the hydro clocks changed the integrated state by at most 2.23e−16.
+With no edits, the recorded physical states agreed exactly. With
+the kicks off and sites retained, the maximum pair jump was 1.12e−16
+or smaller. Removing the discontinuity leaves a measurable energy
+drift across the four intervals. Compare the time and spatial errors
+separately before interpreting it. The PM force is obtained from
+a spectral gradient and CIC gather. Its work can differ from the
+change in the deposited quadratic energy.
+
+Replay the compressed traces and the independent budgets with NumPy.
+
+```sh
+p=benchmarks/m4/adaptation
+r=tests/reference/m4_adaptation
+python3 -B "$p/verify_gravity.py" "$r/d32b132d95"
+python3 -B "$p/verify_gravity.py" "$r/7f11da428d"
+```

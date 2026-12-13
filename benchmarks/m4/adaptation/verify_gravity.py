@@ -68,29 +68,43 @@ def reduce_run(mode, raw):
                 pair_plus_gas_and_kinetic_change=float((prev-start)[[7, 12, 14]].sum())), states
 
 
-def compare(raw):
+def compare(raw, retained=False):
     reports, states = {}, {}
     for mode in MODES:
         reports[mode], states[mode] = reduce_run(mode, raw[mode])
     require(raw["mixed"] == raw["resume"], "combined restart")
     equal = maximum((states["mixed"]-states["equal"])[:, :15])
     require(equal <= 1e-9, "matched gravity and gas clocks")
-    return dict(cases=reports, same_restart=True, equal_clock_max=equal)
+    result = dict(cases=reports, same_restart=True, equal_clock_max=equal)
+    if retained:
+        for report in reports.values():
+            require(maximum(report["pm_jumps"]) <= 1e-12, "PM discontinuity")
+        standard, unedited = {}, {}
+        for mode in ("mixed", "fixed"):
+            standard[mode], unedited[mode] = reduce_run(mode, raw[mode+"-rest"])
+        deviation = maximum(states["fixed"]-unedited["fixed"])
+        require(deviation <= 1e-12, "changed no-edit physics")
+        result.update(centroid_reference=standard, unchanged_catalog_max=deviation)
+    return result
 
 
 def extract(root, dest):
     release = review.release(root, "../adaptation/run_case.py")
     require(root.name == dest.name and release["source"].startswith(root.name), "release identity")
     traces, runs = {}, {}
-    for mode in MODES:
-        job = dict(release, mode=mode, n=4, chart="rest", threads=4)
-        raw, uid, seconds = review.raw_case(root, job, mode+"-4-rest", [mode, "4", "rest", "4"])
-        runs[mode] = dict(workflow=uid, sha256=review.sha(raw), seconds=seconds)
-        traces[mode] = raw
-    require(len({r["workflow"] for r in runs.values()}) == len(MODES), "separate workflows")
-    report = dict(release=release, runs=runs, measurements=compare(traces))
+    retained = (root/"bin-mixed-4-retained").is_dir()
+    keys = MODES+("mixed-rest", "fixed-rest") if retained else MODES
+    for key in keys:
+        mode = key.split("-")[0]
+        chart = "retained" if retained and key in MODES else "rest"
+        job = dict(release, mode=mode, n=4, chart=chart, threads=4)
+        raw, uid, seconds = review.raw_case(root, job, mode+"-4-"+chart, [mode, "4", chart, "4"])
+        runs[key] = dict(workflow=uid, sha256=review.sha(raw), seconds=seconds)
+        traces[key] = raw
+    require(len({r["workflow"] for r in runs.values()}) == len(keys), "separate workflows")
+    report = dict(release=release, runs=runs, measurements=compare(traces, retained))
     dest.mkdir(exist_ok=True, parents=True)
-    for mode in MODES:
+    for mode in keys:
         (dest/(mode+".gz")).write_bytes(gzip.compress(traces[mode], mtime=0))
     (dest/"gravity.json").write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
 
@@ -99,11 +113,14 @@ def replay(dest):
     report = review.read(dest/"gravity.json")
     require(report["release"]["script"] == review.digest(HERE/"run_case.py")
             and report["release"]["source"].startswith(dest.name), "release")
-    traces = {mode:gzip.decompress((dest/(mode+".gz")).read_bytes()) for mode in MODES}
+    keys = tuple(report["runs"])
+    retained = "centroid_reference" in report["measurements"]
+    require(keys == (MODES+("mixed-rest", "fixed-rest") if retained else MODES), "PM suite")
+    traces = {mode:gzip.decompress((dest/(mode+".gz")).read_bytes()) for mode in keys}
     require(all(review.sha(raw) == report["runs"][mode]["sha256"] for mode, raw in traces.items()),
             "trace digests")
-    require(same_report(compare(traces), report["measurements"]), "report mismatch")
-    print("Verified",len(MODES),"joint PM traces")
+    require(same_report(compare(traces, retained), report["measurements"]), "report mismatch")
+    print("Verified", len(keys), "joint PM traces")
 
 
 if __name__ == "__main__":
