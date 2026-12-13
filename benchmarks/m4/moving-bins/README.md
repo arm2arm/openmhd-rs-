@@ -154,3 +154,33 @@ initial state and relative volume-weighted mean-field error ≤ 1e-9.
 Check every synchronized state and compare the two charts in the
 unboosted coordinates. These short intervals test the full 3D control
 path within one topology. They cannot establish accuracy over a crossing.
+
+## Analytical wave and shock with mixed clocks
+
+Reuse the [displaced planes, EOS, guide field, initial cell quadrature
+and exact solutions](../../m2/planar-motion/README.md) with the
+[local scheduler](../../../crates/mhd-vector-pot/examples/planar_motion/bins.rs).
+Use the moving-bin solver's limited linear traces and topological magnetic
+stencil, one plane-constrained Lloyd iteration capped at 0.1 and the
+original 8N macro intervals. The old cubic midpoint example stays
+available as a separate experiment. Run the four example tests before
+evolving the new cases.
+
+At each of N = 16, 32, 64 use N × 4 × 4 cells with four threads and
+5 GiB per workflow. Compare equal clocks with mixed clocks whose central
+half of the initial owners close twice per interval. Thus both Sod
+discontinuities start at a clock boundary. Repeat the two mixed N = 16
+cases from a pending checkpoint during interval 64. Require identical
+numerical streams. At every synchronization require the exact clock,
+all 16 transverse copies in agreement within 1e-10, the original
+planar budgets and positivity gates, GCL ≤ 1e-12, maximum guide-field
+error ≤ 1e-10 and actual exchange on all 32 cross-bin faces twice in
+each mixed interval. Record solves and the largest pending population.
+
+Apply the original [analytical comparison](../../m2/planar-motion/compare.py)
+to all 33 frames, with actual Voronoi widths. Require density L1 relative
+to the exact integrated mass to decrease on each refinement, reaching
+less than 0.1% for the wave and 5% for Sod at N = 64. For both schedules
+require the finest wave peak and outward shock within one initial width
+of their exact positions. These are planar gas tests. The axial magnetic
+field is constant in the analytical solution.

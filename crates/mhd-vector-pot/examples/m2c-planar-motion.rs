@@ -197,31 +197,7 @@ fn run(problem: Problem, n: usize, law: MeshMotionLaw3) -> Result<()> {
             gcl = gcl.max(stage.max_gcl_residual);
             solve = solve.max(stage.solve.true_residual);
         }
-        let current = totals(&sim);
-        let budget: [f64; 5] = std::array::from_fn(|i| {
-            (current[i] - start[i]).abs() / start[if i == 4 { 4 } else { 0 }]
-        });
-        let momentum = budget[1].max(budget[2]).max(budget[3]);
-        if budget.iter().any(|e| !e.is_finite() || *e > TOL)
-            || rho <= 0.
-            || pressure <= 0.
-            || gcl > TOL
-        {
-            return Err("planar budget, positivity or geometry violation".into());
-        }
-        let field = sim
-            .primitives()
-            .iter()
-            .flat_map(|q| q.magnetic.into_iter().zip(GUIDE))
-            .map(|(b, b0)| (b - b0).abs())
-            .fold(0., f64::max);
-        println!(
-            "audit {step} {} {rho} {pressure} {gcl} {solve} {} {momentum} {} {field}",
-            sim.time(),
-            budget[0],
-            budget[4]
-        );
-        sample(&sim, n, step, step % (steps / 32) == 0)?;
+        audit(&sim, n, step, start, [rho, pressure, gcl, solve])?;
     }
     if sim.time() != problem.duration() {
         return Err("incorrect end time".into());
@@ -229,10 +205,44 @@ fn run(problem: Problem, n: usize, law: MeshMotionLaw3) -> Result<()> {
     Ok(())
 }
 
+fn audit(
+    sim: &PeriodicMhd3,
+    n: usize,
+    step: usize,
+    start: Conservative,
+    [rho, pressure, gcl, solve]: [f64; 4],
+) -> Result<()> {
+    let steps = 8 * n;
+    let current = totals(sim);
+    let budget: [f64; 5] =
+        std::array::from_fn(|i| (current[i] - start[i]).abs() / start[if i == 4 { 4 } else { 0 }]);
+    let momentum = budget[1].max(budget[2]).max(budget[3]);
+    if budget.iter().any(|e| !e.is_finite() || *e > TOL) || rho <= 0. || pressure <= 0. || gcl > TOL
+    {
+        return Err("planar budget, positivity or geometry violation".into());
+    }
+    let field = sim
+        .primitives()
+        .iter()
+        .flat_map(|q| q.magnetic.into_iter().zip(GUIDE))
+        .map(|(b, b0)| (b - b0).abs())
+        .fold(0., f64::max);
+    println!(
+        "audit {step} {} {rho} {pressure} {gcl} {solve} {} {momentum} {} {field}",
+        sim.time(),
+        budget[0],
+        budget[4]
+    );
+    sample(sim, n, step, step % (steps / 32) == 0)
+}
+
+#[path = "planar_motion/bins.rs"]
+mod bins;
+
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     if args.len() != 4 {
-        return Err("usage: m2c-planar-motion wave|sod N centroid|fluid THREADS".into());
+        return Err("usage: m2c-planar-motion wave|sod N centroid|fluid|lloyd-equal|lloyd-mixed|lloyd-resume THREADS".into());
     }
     let problem = match args[0].as_str() {
         "wave" => Problem::Wave,
@@ -242,6 +252,11 @@ fn main() -> Result<()> {
     let n: usize = args[1].parse()?;
     if !matches!(n, 8 | 16 | 32 | 64 | 128) {
         return Err("unsupported axial size".into());
+    }
+    if let Some(mode) = args[2].strip_prefix("lloyd-") {
+        return moving_mesh::parallel::with_threads(args[3].parse()?, || {
+            bins::run(problem, n, mode)
+        })?;
     }
     let law = match args[2].as_str() {
         "centroid" => MeshMotionLaw3::CentroidRegularized,
