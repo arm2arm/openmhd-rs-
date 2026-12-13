@@ -1,8 +1,12 @@
 //! Matched retained-site and balanced volume controls on each law's own path.
 //! See benchmarks/m4/adaptation/volume/remap/PLAN.md.
+//! The transport and moving-frame controls are in volume/transport/PLAN.md.
+#[path = "remap/transport.rs"]
+mod transport;
 use super::{Particle, ParticleMesh, PeriodicMhd3, Result, Sources, fixture, joint, volume};
-use cosmology::{CicBalance, RemapReport};
+use cosmology::{CicBalance, CicOrigin, RemapReport, VolumeCic};
 use mhd_vector_pot::moving3::local_steps::AdaptiveSteps3;
+use std::borrow::Cow;
 use std::io::{BufWriter, Write};
 use volume::{NODE_LIMIT, masses};
 
@@ -87,6 +91,21 @@ struct Model<'a> {
     mesh: &'a ParticleMesh,
     sites: Option<Sources>,
     balance: Option<CicBalance<'a>>,
+    origin: Option<CicOrigin>,
+}
+
+fn assignment<'a, 'b>(
+    gas: &PeriodicMhd3,
+    balance: &'b CicBalance<'a>,
+    origin: Option<&CicOrigin>,
+) -> Result<(Cow<'b, CicBalance<'a>>, VolumeCic<'a>)> {
+    let g = gas.geometry();
+    if let Some(o) = origin {
+        let (current, assignment) = balance.transported(o, g, &masses(gas), NODE_LIMIT)?;
+        Ok((Cow::Owned(current), assignment))
+    } else {
+        Ok((Cow::Borrowed(balance), balance.assignment(g, NODE_LIMIT)?))
+    }
 }
 
 impl Model<'_> {
@@ -98,11 +117,14 @@ impl Model<'_> {
         let mut report = NO_FIT;
         if let Some(b) = &self.balance {
             let prev = gas.synchronized();
-            let target = b
-                .assignment(prev.geometry(), NODE_LIMIT)?
-                .gas_nodes(prev.geometry(), &masses(prev))?;
+            let (current, weights) = assignment(prev, b, self.origin.as_ref())?;
+            let target = weights.gas_nodes(prev.geometry(), &masses(prev))?;
             let next = trial.synchronized();
-            let (new, fit) = b.remap(next.geometry(), &masses(next), &target, NODE_LIMIT, 2048)?;
+            let (new, fit) =
+                current.remap(next.geometry(), &masses(next), &target, NODE_LIMIT, 2048)?;
+            if self.origin.is_some() {
+                self.origin = Some(CicOrigin::new(next.geometry())?);
+            }
             self.balance = Some(new);
             report = fit;
         }
@@ -124,7 +146,7 @@ impl Model<'_> {
         volume::snapshot(out, label, self.mesh, gas, dm)?;
         let (mut forces, particles, energy, diagonal) = match (&self.balance, &self.sites) {
             (Some(b), None) => {
-                let v = b.assignment(gas.geometry(), NODE_LIMIT)?;
+                let (b, v) = assignment(gas, b, self.origin.as_ref())?;
                 let m = masses(gas);
                 let a = v.forces(gas.geometry(), &m, dm, 1.)?;
                 let e = v.energy(gas.geometry(), &m, dm, 1.)?;
@@ -168,19 +190,36 @@ impl Model<'_> {
 }
 
 pub(super) fn run(mode: &str, side: usize, law: &str) -> Result<()> {
-    if !matches!(
-        (mode, side),
-        ("mixed", 4 | 8 | 16) | ("fixed" | "off" | "equal" | "resume", 8)
-    ) || !matches!(law, "balanced" | "sites")
+    let boosted = matches!(mode, "plus" | "minus") && side == 8 && law != "sites";
+    if !(boosted
+        || matches!(
+            (mode, side),
+            ("mixed", 4 | 8 | 16) | ("fixed" | "off" | "equal" | "resume", 8)
+        ))
+        || !matches!(law, "balanced" | "sites" | "transport")
     {
         return Err("unregistered gravity remap".into());
     }
     let mesh = ParticleMesh::new(side, 1.)?;
-    let mut gas = fixture::setup(4, mode, [0.; 3])?;
+    let boost = match mode {
+        "plus" => [1., -0.5, 0.25],
+        "minus" => [-1., 0.5, -0.25],
+        _ => [0.; 3],
+    };
+    let mut gas = fixture::setup(4, mode, boost)?;
     let mut dm = joint::initial()?;
-    let balanced = law == "balanced";
+    if boosted {
+        for p in &mut dm {
+            *p = Particle::from_canonical_momentum(p.id(), p.mass(), p.position(), boost)?;
+        }
+    }
+    let balanced = law != "sites";
+    let moving = law == "transport";
     let mut model = Model {
         mesh: &mesh,
+        origin: moving
+            .then(|| CicOrigin::new(gas.synchronized().geometry()))
+            .transpose()?,
         balance: balanced
             .then(|| CicBalance::new(&mesh, NODE_LIMIT))
             .transpose()?,
@@ -203,7 +242,7 @@ pub(super) fn run(mode: &str, side: usize, law: &str) -> Result<()> {
                     return Ok(vec![[0.; 3]; all.len()]);
                 }
                 if let Some(b) = &model.balance {
-                    let v = b.assignment(s.geometry(), NODE_LIMIT)?;
+                    let (_, v) = assignment(s, b, model.origin.as_ref())?;
                     let mut a = v.forces(s.geometry(), &masses(s), &all[s.cells().len()..], 1.)?;
                     a.gas.append(&mut a.particles);
                     Ok(a.gas)
@@ -229,11 +268,18 @@ pub(super) fn run(mode: &str, side: usize, law: &str) -> Result<()> {
         model.snapshot(&mut out, "END", gas.synchronized(), &dm, NO_FIT)?;
         let state = joint::checkpoint(&gas, &dm, model.sites.as_ref(), window + 1)?;
         let saved = pack(&mesh, mode, model.balance.as_ref(), &state);
+        let saved = transport::encode(model.origin.as_ref(), saved);
         writeln!(out, "HASH {:02x?}", mhd_io::digest(&[&saved]))?;
         if mode == "resume" && window == 1 {
-            let (b, payload) = unpack(&mesh, balanced, &saved)?;
+            let (anchors, inner) = transport::decode(moving, &saved)?;
+            let (b, payload) = unpack(&mesh, balanced, inner)?;
             (gas, dm, model.sites) = joint::resume(payload, window + 1)?;
-            if model.sites.is_some() == balanced || pack(&mesh, mode, b.as_ref(), payload) != saved
+            model.origin = anchors
+                .map(|a| CicOrigin::restore(gas.synchronized().geometry(), a))
+                .transpose()?;
+            let rebuilt = pack(&mesh, mode, b.as_ref(), payload);
+            if model.sites.is_some() == balanced
+                || transport::encode(model.origin.as_ref(), rebuilt) != saved
             {
                 return Err("inconsistent remap checkpoint".into());
             }

@@ -79,3 +79,21 @@ transport itself. Check a rigidly translated shear independently of
 the integration controls. These are short local comparisons. They
 cannot qualify long nonlinear transport, energy closure in a
 collapse, independent gravity clocks, tree forces or expansion.
+
+## Additional moving-frame controls
+
+Before any active run, add the [adaptive gas comparison's](../../README.md)
+boost u = (1, −1/2, 1/4) and its negative at 8³. Add u to both
+species and set the MHD reference velocity to u. Leave the PM grid
+in the laboratory frame. Use both transported and stationary factors
+on the mixed schedule, four extra cases per platform. Require starting
+positions, masses, velocities, magnetic fields and gas energy to agree
+with the rest case after undoing the boost to 1e−10. Apply every
+single-run budget and motion check above. At all nine frames compare
+the restored generator and particle coordinates modulo the box, both
+velocities, gas density, pressure, magnetic field and the accelerations.
+Record the maximum discrepancies. Compare the effect of reversing u.
+The total translation is less than 0.00004 of a PM cell. These runs
+probe a local response to a fractional phase. The PM discretization
+need not commute with an arbitrary translation. Do not equate this
+comparison to a full-period boost qualification.
