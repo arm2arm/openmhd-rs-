@@ -83,7 +83,7 @@ fn start(path: &str, field: &str, boost: Vec3) -> Result<MovingSteps3> {
         MeshMotion3::Prescribed
     };
     let centre = sites[13].id;
-    let sim = PeriodicMhd3::new(
+    let sim = PeriodicMhd3::from_conserved_integrals_with_methods(
         domain,
         &sites,
         speeds,
@@ -93,7 +93,12 @@ fn start(path: &str, field: &str, boost: Vec3) -> Result<MovingSteps3> {
             reference_velocity: v,
             field_scale: 1.,
         },
-        |c| {
+        CoupledMethods3 {
+            magnetic: MagneticReconstruction3::PeriodicMetric,
+            ..CoupledMethods3::default()
+        },
+        |geometry, owner| {
+            let c = geometry.cell(owner)?;
             let p = c.generator.position;
             let a = if field == "wave" {
                 (std::f64::consts::TAU * p[1]).sin()

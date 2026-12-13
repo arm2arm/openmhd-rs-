@@ -70,3 +70,14 @@ with translation plus the central velocity in place of the sinusoidal
 velocity. Recompute the actual trajectory for the whole candidate
 window and require both births and retirements. Keep the error limits
 above and publish only after the history checks pass.
+
+## One-sided magnetic reconstruction
+
+The original topological curl rejected a non-simple moving vertex at
+Cartesian alignment in the birth and crossing cases. Retain the failed
+controls. Use the existing periodic metric curl throughout each new run,
+including initialization and restart. At an exact Cartesian split its
+incoming and outgoing analytic derivatives differ. The arriving Heun
+predictor uses the past side and the next step departs on the future
+side. Keep the same generators, velocities, trajectories and gates.
+Other magnetic profiles and the solver defaults remain unchanged.
