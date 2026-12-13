@@ -43,3 +43,15 @@ face work on the small smooth mode and change cadence upon restoring.
 Require identical traces after the restored row and byte-for-byte
 agreement of the midpoint and endpoint. Reject duplicate switches,
 zero intervals and stops outside the remaining timeline.
+
+Also run [a fresh-process MPI comparison](check_segments.py) for the
+8³ smooth cold mode, PM 32³ and eight common steps with velocity work.
+After building and testing the standalone MPI example, use the same
+executable for the serial reference, two ranks to step 3 and four
+ranks to step 8. Give each rank one thread. Use the same cadences as
+in the command example and a cadence of three for the reference.
+Require a full-state comparison at steps 4, 6 and 8 within the
+[existing limits](slurm/SHEET.md) of 10⁻¹⁰ in gas conserved differences
+per unit gas mass and particle coordinates and momenta. Require
+consistent clocks, positive density and pressure, the correct number
+of force calls, and all short pairs counted exactly once globally.
