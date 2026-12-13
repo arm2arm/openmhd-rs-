@@ -17,7 +17,7 @@ sys.path.insert(0, str(HERE.parents[1] / 'm2/c03/recovery'))
 from reduce import digest, outputs, read, require
 
 
-def build(root):
+def build(root, first_case="uniform"):
     folder = root / 'coupled-build'
     out, uid = outputs(folder)
     out = out / 'outputs'
@@ -33,7 +33,7 @@ def build(root):
             sha(gzip.decompress(exe.read_bytes())) == m['binary_sha256'], 'binary')
     return dict(parent=uid, source=m['source'], binary=m['binary_sha256'],
                 script=digest(HERE/'run_case.py'), protocol=digest(HERE/'README.md'),
-                scriptref=read(root/'c2-uniform/stage/case.json')['scriptref'])
+                scriptref=read(root/f'c2-{first_case}/stage/case.json')['scriptref'])
 
 
 def linear(sound):

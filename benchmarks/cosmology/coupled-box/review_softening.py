@@ -9,9 +9,8 @@ from softening import BASE, EXTRA, RESTARTS, predicted
 
 
 def review(root, completed):
-    pins = build(root)
-    pins.update(scriptref=read(root/'c2-eps-default/stage/case.json')['scriptref'],
-                softening=digest(HERE/'softening.py'), protocol=digest(HERE/'SOFTENING.md'))
+    pins = build(root, 'eps-default')
+    pins.update(softening=digest(HERE/'softening.py'), protocol=digest(HERE/'SOFTENING.md'))
     archive = HERE.parents[2]/'tests/reference/c2_coupled_box/017de8dcdf'
     old = {k: v for key in ('amended', 'refinement')
            for k, v in read(archive/(key+'.json'))['runs'].items()}
