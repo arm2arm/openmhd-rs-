@@ -1,5 +1,11 @@
-//! Conservative dyadic midpoint subcycling on a common stationary metric.
+//! Conservative dyadic midpoint subcycling on stationary or certified moving metrics.
+mod metric;
+mod moving;
 mod restart;
+pub use moving::{MovingEvent3, MovingSteps3};
+#[cfg(test)]
+mod moving_tests;
+use metric::MovingMetric;
 #[cfg(test)]
 mod tests;
 
@@ -274,6 +280,7 @@ impl LocalSteps3 {
                 Some(Some(schedule)) if !schedule.mixed() => {
                     let dt = width / f64::from(1u32 << schedule.finest);
                     synchronized_step(sim, dt, path_image_budget, schedule.counts)
+                        .map(|(event, _)| event)
                 }
                 Some(Some(schedule)) => {
                     Hierarchy::new(sim, width, schedule).and_then(|(h, startup)| {
@@ -323,40 +330,46 @@ fn synchronized_step(
     dt: f64,
     path_image_budget: usize,
     counts: [usize; MAX_BIN as usize + 1],
-) -> Result<LocalEvent3> {
+) -> Result<(LocalEvent3, f64)> {
     let report = sim.step_with_certified_predictor(dt, path_image_budget)?.0;
     let injected = sim.dual.as_ref().map_or(0., |d| d.injected);
     let faces = sim.geometry().faces().len();
-    Ok(LocalEvent3 {
-        time: sim.time,
-        synchronized: true,
-        tick: 1,
-        ticks: 1,
-        cells_per_bin: counts,
-        committed_cells: sim.state.len(),
-        committed_faces: faces,
-        committed_mixed_faces: 0,
-        sampled_faces: 2 * faces,
-        riemann_solves: report.riemann_solves,
-        projections: 2,
-        rejected_trials: 0,
-        min_density: report
+    Ok((
+        LocalEvent3 {
+            time: sim.time,
+            synchronized: true,
+            tick: 1,
+            ticks: 1,
+            cells_per_bin: counts,
+            committed_cells: sim.state.len(),
+            committed_faces: faces,
+            committed_mixed_faces: 0,
+            sampled_faces: 2 * faces,
+            riemann_solves: report.riemann_solves,
+            projections: 2,
+            rejected_trials: 0,
+            min_density: report
+                .predictor
+                .min_density
+                .min(report.corrector.min_density),
+            min_pressure: report
+                .predictor
+                .min_pressure
+                .min(report.corrector.min_pressure),
+            budget: normalized_budget(sim, totals(&sim.state), injected),
+            entropy_budget: 0.,
+            injected,
+            projection_residual: report
+                .predictor
+                .solve
+                .true_residual
+                .max(report.corrector.solve.true_residual),
+        },
+        report
             .predictor
-            .min_density
-            .min(report.corrector.min_density),
-        min_pressure: report
-            .predictor
-            .min_pressure
-            .min(report.corrector.min_pressure),
-        budget: normalized_budget(sim, totals(&sim.state), injected),
-        entropy_budget: 0.,
-        injected,
-        projection_residual: report
-            .predictor
-            .solve
-            .true_residual
-            .max(report.corrector.solve.true_residual),
-    })
+            .max_gcl_residual
+            .max(report.corrector.max_gcl_residual),
+    ))
 }
 
 impl Hierarchy {
@@ -404,11 +417,23 @@ impl Hierarchy {
     }
 
     fn advance(&mut self, sim: &mut PeriodicMhd3) -> Result<LocalEvent3> {
+        self.advance_on(sim, None)
+    }
+
+    fn advance_on(
+        &mut self,
+        sim: &mut PeriodicMhd3,
+        mut moving: Option<&mut MovingMetric>,
+    ) -> Result<LocalEvent3> {
         let ticks = self.clock.ticks();
         let tick = self.tick + (ticks >> (self.schedule.finest + 1));
         let synchronized = tick == ticks;
         let time = self.clock.stage(tick)?.time_arg;
         let dt = self.clock.interval(self.tick, tick)?.step_arg;
+        if let Some(path) = moving.as_deref_mut() {
+            path.drift(sim, self.elapsed(tick)?, dt)?;
+        }
+        let epoch = Arc::clone(moving.as_deref().map_or(&sim.epoch, |path| &path.epoch));
         let cell_stride = |i: usize| ticks >> self.schedule.bins[i];
         let due = |i| tick % cell_stride(i) == 0;
         let midpoint = |stride| tick % stride == stride / 2;
@@ -426,6 +451,9 @@ impl Hierarchy {
                     &mut self.face_cursor[j],
                     &mut self.pending,
                 )?;
+                if let Some(path) = moving.as_deref_mut() {
+                    path.scatter(j, owners, width, &mut self.pending, true);
+                }
                 if let Some(right) = self.face_sample[j].post_shock_right {
                     self.shocked[owners[usize::from(right)]] = true;
                     shadow_shocks[owners[usize::from(right)]] = true;
@@ -445,6 +473,15 @@ impl Hierarchy {
             let elapsed = tick - self.face_cursor[j];
             if elapsed != 0 {
                 self.face_sample[j].scatter(owners, self.elapsed(elapsed)?, &mut shadow_pending);
+                if let Some(path) = moving.as_deref_mut() {
+                    path.scatter(
+                        j,
+                        owners,
+                        self.elapsed(elapsed)?,
+                        &mut shadow_pending,
+                        false,
+                    );
+                }
             }
         }
         let conserved: Conservative = std::array::from_fn(|k| {
@@ -468,10 +505,9 @@ impl Hierarchy {
             })
         });
         let mut shadow: Vec<_> = cells.into_iter().collect::<Result<_>>()?;
-        let field = sim
-            .epoch
-            .magnetic_field(sim.model.mean_field, shadow.iter().map(|c| c.potential))?;
-        let g = sim.geometry();
+        let field =
+            epoch.magnetic_field(sim.model.mean_field, shadow.iter().map(|c| c.potential))?;
+        let g = epoch.support.geometry();
         let gamma = sim.model.eos.gamma();
         let mut shadow_entropy = Vec::with_capacity(self.entropy.len());
         let mut committed_cells = 0;
@@ -527,9 +563,7 @@ impl Hierarchy {
         let origin = self
             .origin
             .shifted(g.domain(), add(self.bulk, bulk).map(|x| 0.5 * x), dt)?;
-        let closed = sim
-            .epoch
-            .close_with_field(&sim.model, &shadow, origin.position, field)?;
+        let closed = epoch.close_with_field(&sim.model, &shadow, origin.position, field)?;
         if closed.auxiliary.intervals() != sim.closure.auxiliary.intervals() {
             return Err("auxiliary root changed on local MHD step".into());
         }
@@ -540,7 +574,7 @@ impl Hierarchy {
             .enumerate()
             .any(|(bin, &count)| count > 0 && midpoint(ticks >> bin));
         let rates = if projection_due || synchronized {
-            let stage = sim.epoch.stage_geometry(DepartureSide3::Future);
+            let stage = epoch.stage_geometry(DepartureSide3::Future);
             let entropy = sim
                 .dual
                 .as_ref()
@@ -578,9 +612,12 @@ impl Hierarchy {
             }
             for &j in &sample_faces {
                 self.face_sample[j] = FaceSample::at(rates, j, tick);
+                if let Some(path) = moving.as_deref_mut() {
+                    path.sample(rates, &closed, j)?;
+                }
             }
             if projection_due {
-                let (corrected, solve) = sim.epoch.screen.correction(&rates.defect, 1.)?;
+                let (corrected, solve) = epoch.screen.correction(&rates.defect, 1.)?;
                 projection_residual = solve.true_residual;
                 for (i, p) in corrected.into_iter().enumerate() {
                     if midpoint(cell_stride(i)) {
@@ -647,6 +684,10 @@ impl Hierarchy {
             let gauge_offset = sim.gauge_offset_after(self.width)?;
             sim.state = std::mem::take(&mut self.cells);
             sim.closure = closed;
+            if moving.is_some() {
+                sim.epoch = epoch;
+                sim.stationary_sweeps = None;
+            }
             parallel::discard(std::mem::replace(
                 &mut sim.staged,
                 rates.expect("synchronized rates"),

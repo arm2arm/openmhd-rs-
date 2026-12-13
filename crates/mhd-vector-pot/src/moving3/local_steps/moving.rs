@@ -1,0 +1,268 @@
+//! Moving subcycles are private until the common clock closes. A failed
+//! certificate or a failed substep drops the complete trial, including
+//! generator winding, samples and the partial flux ledger.
+use super::*;
+use mhd_io::{Decoder, Encoder, seal, unseal};
+
+const FORMAT: u64 = 0x4d34_4d56_0000_0001;
+
+struct Trial {
+    sim: PeriodicMhd3,
+    h: Hierarchy,
+    metric: MovingMetric,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MovingEvent3 {
+    pub event: LocalEvent3,
+    /// Maximum relative volume closure defect since the last synchronization.
+    pub max_gcl: f64,
+    /// Number of Riemann solves for the refreshed mesh velocities, included
+    /// in event.riemann_solves.
+    pub restaging_solves: usize,
+}
+
+/// Dyadic subcycling of a periodic total-energy state on a certified affine
+/// path. Velocities and CFL bins are reselected at every synchronization.
+/// A topology change requires a separate event decision at the parent.
+pub struct MovingSteps3 {
+    parent: PeriodicMhd3,
+    active: Option<Trial>,
+    motion: MeshMotion3,
+    end: f64,
+    cap: f64,
+    budget: usize,
+    cell_caps: Vec<f64>,
+}
+
+impl MovingSteps3 {
+    pub fn new(
+        parent: PeriodicMhd3,
+        motion: MeshMotion3,
+        end: f64,
+        cap: f64,
+        max_owner_images: usize,
+    ) -> Result<Self> {
+        motion.check()?;
+        if parent.dual.is_some() || parent.epoch.translation.is_some() {
+            return Err("moving local steps require total energy and an unsplit chart".into());
+        }
+        if !(end.is_finite()
+            && end >= parent.time
+            && cap.is_finite()
+            && cap > 0.
+            && max_owner_images > 0)
+        {
+            return Err("invalid moving endpoint, duration or image budget".into());
+        }
+        let cell_caps = vec![f64::INFINITY; parent.state.len()];
+        Ok(Self {
+            parent,
+            active: None,
+            motion,
+            end,
+            cap,
+            budget: max_owner_images,
+            cell_caps,
+        })
+    }
+
+    pub fn with_cell_step_caps(mut self, caps: Vec<f64>) -> Result<Self> {
+        if self.active.is_some()
+            || caps.len() != self.cell_caps.len()
+            || caps.iter().any(|&v| v.is_nan() || v <= 0.)
+        {
+            return Err("moving ceilings require one positive value per synchronized owner".into());
+        }
+        self.cell_caps = caps;
+        Ok(self)
+    }
+
+    pub fn synchronized(&self) -> &PeriodicMhd3 {
+        &self.parent
+    }
+
+    pub fn into_synchronized(self) -> Result<PeriodicMhd3> {
+        if self.active.is_some() {
+            return Err("cannot release a parent during subcycling".into());
+        }
+        Ok(self.parent)
+    }
+
+    pub fn is_finished(&self) -> bool {
+        self.active.is_none() && self.parent.time == self.end
+    }
+
+    pub fn pending_cells(&self) -> usize {
+        self.active.as_ref().map_or(0, |t| {
+            t.h.pending
+                .iter()
+                .filter(|row| row.iter().any(|&v| v != 0.))
+                .count()
+        })
+    }
+
+    /// The caller can shorten the next attempt after an explicit rejection.
+    /// No in-flight ledger is ever retimed.
+    pub fn set_step_cap(&mut self, cap: f64) -> Result<()> {
+        if self.active.is_some() || !cap.is_finite() || cap <= 0. {
+            return Err("a positive moving cap can only be set at synchronization".into());
+        }
+        self.cap = cap;
+        Ok(())
+    }
+
+    /// Advance one common tick. When all bins coincide, use the certified
+    /// Heun path at that bin width, with a matching Lloyd prediction.
+    pub fn advance(&mut self) -> Result<MovingEvent3> {
+        if self.is_finished() {
+            return Err("moving steps reached their endpoint".into());
+        }
+        let mut restaging_solves = 0;
+        let mut startup = 0.;
+        let mut trial = if let Some(t) = self.active.take() {
+            t
+        } else {
+            let mut width =
+                macro_cfl_limit(self.parent.staged.cell_timestep_limits.iter().copied())
+                    .min(self.cap)
+                    .min(self.end - self.parent.time);
+            let mut reduced = 0;
+            loop {
+                let mut sim = self.parent.motion_trial(self.motion, width)?;
+                restaging_solves += sim.staged.riemann_solves;
+                let schedule = Schedule::new(&sim, &self.cell_caps, width);
+                if let Some(schedule) = schedule {
+                    if schedule.mixed() {
+                        let metric = MovingMetric::new(&sim, width, self.budget)?;
+                        let (h, residual) = Hierarchy::new(&sim, width, schedule)?;
+                        startup = residual;
+                        break Trial { sim, h, metric };
+                    }
+                    if schedule.finest == 0 {
+                        let (mut event, max_gcl) =
+                            synchronized_step(&mut sim, width, self.budget, schedule.counts)?;
+                        enforce_budget(&event.budget)?;
+                        enforce_budget(&[max_gcl])?;
+                        event.riemann_solves += restaging_solves;
+                        self.parent = sim;
+                        return Ok(MovingEvent3 {
+                            event,
+                            max_gcl,
+                            restaging_solves,
+                        });
+                    }
+                    width /= f64::from(1u32 << schedule.finest);
+                } else {
+                    width *= 0.5;
+                }
+                reduced += 1;
+                if reduced > MAX_RETRIES {
+                    return Err("moving bin depth exhausted".into());
+                }
+            }
+        };
+        let mut event = trial
+            .h
+            .advance_on(&mut trial.sim, Some(&mut trial.metric))?;
+        event.projection_residual = event.projection_residual.max(startup);
+        event.riemann_solves += restaging_solves;
+        let max_gcl = trial.metric.max_gcl;
+        if event.synchronized {
+            self.parent = trial.sim;
+        } else {
+            self.active = Some(trial);
+        }
+        Ok(MovingEvent3 {
+            event,
+            max_gcl,
+            restaging_solves,
+        })
+    }
+
+    /// Store the exact native parent plus the pending ledger and geometric
+    /// quadrature witness. No triangulations or solver caches are serialized.
+    pub fn checkpoint_bytes(&self, metadata: &[u8]) -> Result<Vec<u8>> {
+        let mut w = Encoder::new();
+        w.bytes(&self.parent.checkpoint_bytes(metadata)?);
+        w.float(self.end);
+        w.float(self.cap);
+        w.usize(self.budget);
+        w.u64(match self.motion {
+            MeshMotion3::Prescribed => 0,
+            MeshMotion3::Fluid(_) => 1,
+            MeshMotion3::Planes(_) => 2,
+        });
+        if let MeshMotion3::Fluid(c) | MeshMotion3::Planes(c) = self.motion {
+            w.usize(c.iterations);
+            w.boolean(c.sound_speed_fraction.is_some());
+            if let Some(f) = c.sound_speed_fraction {
+                w.float(f);
+            }
+        }
+        for &cap in &self.cell_caps {
+            w.float(cap);
+        }
+        w.boolean(self.active.is_some());
+        if let Some(t) = &self.active {
+            w.u64(u64::from(
+                t.h.tick / (t.h.clock.ticks() >> (t.h.schedule.finest + 1)),
+            ));
+            let mut witness = Encoder::new();
+            t.h.encode(&mut witness);
+            t.metric.encode(&mut witness);
+            w.bytes(&witness.finish());
+        }
+        Ok(seal(FORMAT, &w.finish()))
+    }
+
+    /// At most 15 ticks are replayed. Compare every stored register and
+    /// measure before exposing an in-flight state, even for a resealed file.
+    pub fn from_checkpoint(bytes: &[u8]) -> Result<(Self, Vec<u8>)> {
+        let mut r = Decoder::new(unseal(bytes, FORMAT)?);
+        let (sim, metadata) = PeriodicMhd3::from_checkpoint(r.bytes()?)?;
+        let end = r.float()?;
+        let cap = r.float()?;
+        let budget = r.usize()?;
+        let motion = match r.u64()? {
+            0 => MeshMotion3::Prescribed,
+            tag @ (1 | 2) => {
+                let config = LloydConfig3 {
+                    iterations: r.usize()?,
+                    sound_speed_fraction: if r.boolean()? { Some(r.float()?) } else { None },
+                };
+                if tag == 1 {
+                    MeshMotion3::Fluid(config)
+                } else {
+                    MeshMotion3::Planes(config)
+                }
+            }
+            _ => return Err("unknown moving checkpoint rule".into()),
+        };
+        let mut local = Self::new(sim, motion, end, cap, budget)?;
+        let caps = (0..local.cell_caps.len())
+            .map(|_| r.float())
+            .collect::<std::result::Result<_, _>>()?;
+        local = local.with_cell_step_caps(caps)?;
+        let ticks = if r.boolean()? {
+            let count = r.u64()?;
+            if !(1..(1 << (MAX_BIN + 1))).contains(&count) {
+                return Err("invalid moving checkpoint tick".into());
+            }
+            r.bytes()?;
+            count
+        } else {
+            0
+        };
+        r.finish()?;
+        for _ in 0..ticks {
+            if local.advance()?.event.synchronized {
+                return Err("moving replay crossed synchronization".into());
+            }
+        }
+        if local.checkpoint_bytes(&metadata)? != bytes {
+            return Err("moving checkpoint disagrees with replay".into());
+        }
+        Ok((local, metadata))
+    }
+}

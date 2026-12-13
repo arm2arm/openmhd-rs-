@@ -68,7 +68,7 @@ impl LocalSteps3 {
 }
 
 impl Hierarchy {
-    fn encode(&self, w: &mut Encoder) {
+    pub(super) fn encode(&self, w: &mut Encoder) {
         w.float(self.width);
         w.u64(u64::from(self.tick));
         w.float(self.injected);

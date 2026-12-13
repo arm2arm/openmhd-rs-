@@ -5,6 +5,8 @@ mod cartesian;
 pub mod characteristic;
 mod checkpoint;
 pub mod event;
+mod fluid_motion;
+pub use fluid_motion::MeshMotion3;
 pub mod kinematic;
 pub mod ledger;
 pub mod local_steps;
