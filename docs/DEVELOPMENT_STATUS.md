@@ -242,8 +242,10 @@ eight left margin. Those measurements apply to a = 0.59460–0.60601.
    [#104](https://github.com/arm2arm/openmhd-rs-/issues/104)).
    Keep the [moving tests](../benchmarks/m4/moving-bins/RESULTS.md)
    for four-level accounting, clock halving and cross-rank resume.
-   Repeat the temporal study with fluid-selected trajectories. Include
-   a synchronized event between two periods of subcycling.
+   Repeat the temporal study with fluid-selected trajectories. Extend
+   the [reviewed synchronous interval](../benchmarks/m4/moving-bins/RESULTS.md#returning-to-individual-clocks-after-synchronous-review)
+   between two mixed windows to a trajectory with a verified face birth
+   and death.
    [The first cost measurement](../benchmarks/m4/drift-steps/README.md#measured-cost-at-comparable-accuracy)
    found full face solves at each projection. Separate the induction
    defect and CFL work from the conservative rows needed by active faces.

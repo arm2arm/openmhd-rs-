@@ -80,6 +80,12 @@ def main():
     review_irregular.replay(irregular)
     bound(gas, "planar.json", "motion-build")
     review_planar.replay(gas)
+    bridge = read(ROOT/"f5168c3f6d/checks.json")["motion-build"]
+    selector = "event::mixed_clocks_bracket_a_reviewed_synchronous_interval"
+    require(bridge["source"].startswith("f5168c3f6d")
+            and bridge["tests"] == dict(passed=1, failed=0, ignored=0)
+            and all(c["status"] == 0 for c in bridge["commands"])
+            and any(selector in c["command"] for c in bridge["commands"]), "clock switch receipt")
     print("All current replay checks passed. The earlier failed test is preserved.")
 
 

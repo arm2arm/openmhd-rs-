@@ -143,8 +143,10 @@ A one-bin window takes the synchronous path. The [four-level, boost,
 time-refinement and restart controls](../benchmarks/m4/moving-bins/RESULTS.md)
 pass. The irregular fluid law has short 3D evidence. A transition that
 changes face incidence must synchronize and pass a separate event
-review. Its new entry point has a pending-register rejection test.
-A complete event between two mixed windows still needs validation.
+review. The [smooth 27-cell trial](../benchmarks/m4/moving-bins/RESULTS.md#returning-to-individual-clocks-after-synchronous-review)
+verified a withheld review, accepted state and return to individual
+clocks with exact restart. A face birth and death between two mixed
+windows still need validation.
 
 The following observations about the earlier fixed chart and its
 computational cost remain relevant.

@@ -21,9 +21,11 @@ failures and the two omitted-test launcher records.
 - Gravity uses `advance_kdk` around whole hydro windows. Its two kicks
   are synchronous. Combined moving gas and particles still need a work
   audit and controlled force and time convergence.
-- Next connect a reviewed topology transition to two mixed windows
-  while retaining the original independent event review. Require
-  rollback after a failed review and exact restart at synchronization.
+- The [analytical profiles](../benchmarks/m4/moving-bins/RESULTS.md#analytical-wave-and-shock)
+  passed all 24 checks in 14 workflows at `2a65959a15`. A separate
+  [reviewed clock switch](../tests/reference/m4_moving_bins/f5168c3f6d/checks.json)
+  passed the decline, rollback, acceptance and restart comparison on
+  27 smooth cells. Extend this to a verified face birth and death.
   Keep general M2, magnetic speedup and the adaptive 64³ + 64³ run open.
 
 ## Fixed 64³ + 64³, individual clocks and gas work, 13 December 2026 UTC

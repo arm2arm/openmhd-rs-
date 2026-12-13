@@ -137,6 +137,21 @@ The coarse wave has appreciable discrete divergence. Time refinement
 against the same spatial stencil cannot establish spatial convergence
 or an exactly divergence-free magnetic field.
 
+## Returning to individual clocks after synchronous review
+
+The [27-cell integration test](../../../crates/mhd-vector-pot/tests/m2c_coupled/event.rs)
+passed on [REANA at f5168c3f6d](../../../tests/reference/m4_moving_bins/f5168c3f6d/checks.json).
+It used the same solver with another test added. A mixed window
+closed 18 owners once and nine twice. A deliberately declined
+synchronous update left the checkpoint unchanged. The accepted
+trial then checked all 1,792 physical intervals across the 256,
+512 and 1,024 interval branches, including uniform material state,
+geometric conservation, time endpoints and step ceilings. The
+committed bytes matched the reviewed finest branch. A second mixed
+window finished identically from the committed state and from disk
+format. These faces stayed connected. A new face arising between
+two mixed windows still requires an independent exposure comparison.
+
 ## Self-gravity
 
 The 8³ magnetized gas blob used four kick-drift-kick intervals with
@@ -215,6 +230,12 @@ driver. Full per-rank dumps and build logs stay in the run directories.
 p=benchmarks/m4/moving-bins
 python3 -B "$p/replay.py"
 ```
+
+The minimal replay needs this benchmark directory, the
+[analytical reader](../../m2/planar-motion/compare.py) and the
+[archived records](../../../tests/reference/m4_moving_bins/).
+A clean extraction of those paths reproduced both figures byte for
+byte with the original Python, NumPy, Pycairo and fonts.
 
 With Pycairo, reproduce the two figures from the verified data.
 
