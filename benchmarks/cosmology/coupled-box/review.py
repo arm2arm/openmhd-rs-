@@ -10,7 +10,7 @@ import sys
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from run_case import STATIC, EXPANDING, CASES, RESTART, sha
+from run_case import STATIC, CASES, RESTART, sha
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / 'm2/c03/recovery'))
@@ -55,13 +55,13 @@ def linear(sound):
     return ref.y[[0, 2], -1]
 
 
-def reduction(root, name, pins):
+def reduction(root, name, pins, threads=4):
     case, n, pm, steps, theta = CASES[name]
     folder = root / ('c2-' + name)
     out, uid = outputs(folder)
     r = read(out/'run.json')
     spec = r['spec']
-    require(spec == read(folder/'stage/case.json') == dict(pins, case=name, threads=4)
+    require(spec == read(folder/'stage/case.json') == dict(pins, case=name, threads=threads)
             and r['args'] == list(map(str, CASES[name]))
             and digest(folder/'stage/case.py') == pins['script']
             and sha(gzip.decompress((folder/'stage/coupled.gz').read_bytes())) == pins['binary']
@@ -71,7 +71,7 @@ def reduction(root, name, pins):
     require(len(rows) == steps+1 and all(set(x) == set(rows[0]) for x in rows), 'time series')
     y = {k: np.array([float(x[k]) for x in rows]) for k in rows[0]}
     require(all(np.isfinite(v).all() for v in y.values()), 'nonfinite CSV')
-    expanding = name in EXPANDING
+    expanding = case in ("expansion", "mode", "warm")
     a = 0.25*1.25**(np.arange(steps+1)/steps) if expanding else np.ones(steps+1)
     tau = 2*(2-1/np.sqrt(a)) if expanding else 0.04*np.arange(steps+1)/steps
     require(np.array_equal(y['step'], np.arange(steps+1)) and
@@ -133,10 +133,28 @@ def reduction(root, name, pins):
     return result
 
 
-def review(root, expanded):
+def review(root, expanded, amendment=False):
     pins = build(root)
     cases = CASES if expanded else STATIC
-    runs = {name: reduction(root, name, pins) for name in cases}
+    # The first twelve successful workflows predate the change of schedule.
+    # Reconcile them against their own frozen script and protocol.
+    earlier = {}
+    if amendment:
+        archive = HERE.parents[2] / 'tests/reference/c2_coupled_box/017de8dcdf/original.json'
+        original = read(archive)
+        keys = original['build']
+        require(all(pins[k] == keys[k] for k in ('binary','source','parent')) and
+                original['static_passed'] and not original['passed'], 'unexpected original run')
+        earlier = original['runs']
+        pins['scriptref'] = read(root/'c2-offset-spatial/stage/case.json')['scriptref']
+    runs = {}
+    for name in cases:
+        runs[name] = reduction(root, name, keys if name in earlier else pins)
+        if name in earlier:
+            require(runs[name] == earlier[name], 'original result changed')
+    if amendment:
+        pins['original'] = keys
+        pins['retained_cases'] = sorted(earlier)
     require(len({v['workflow'] for v in runs.values()}) == len(runs), 'reused case')
     comparisons = {}
     def compare(key, coarse, fine, item):
@@ -165,8 +183,10 @@ def main():
     parser.add_argument('root', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--expanded', action='store_true')
+    parser.add_argument('--amendment', action='store_true',
+                        help='combine the original twelve runs with their five follow-ups')
     args = parser.parse_args()
-    result = review(args.root, args.expanded)
+    result = review(args.root, args.expanded, args.amendment)
     args.output.parent.mkdir(exist_ok=True, parents=True)
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')
     for k, r in result['runs'].items():
