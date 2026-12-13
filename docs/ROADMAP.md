@@ -120,12 +120,13 @@ successful cases from different releases to close C03.
 | --- | --- | --- |
 | M0, M1, M2a, M2b | Equation map and scoped 2.5D, static geometry and operator qualifications | Preserve their registered assumptions and historical failures |
 | M2c and C03 | Regular fixed and rigid wave qualification and all six Drift cases above | Qualify jitter, deformation, topology changes, boost windows and missing stage records |
-| Moving Voronoi mesh, #9 | [Independent predictive Lloyd velocities](../benchmarks/m4/moving-bins/METHOD.md), space-time face measures and positive moving-cell tests | Repeated neighbour changes, full periods and magnetic split/merge |
+| Moving Voronoi mesh, #9 | [Independent predictive Lloyd velocities](../benchmarks/m4/moving-bins/METHOD.md), space-time face measures and positive moving-cell tests | Repeated neighbour changes during hydro steps, full periods and local remeshing |
 | Individual timesteps, M4 / #14 | [Four levels with conservative exchanges](../benchmarks/m4/moving-bins/RESULTS.md), restart and measured second order on the moving wave. [Drift at 16³](../benchmarks/m4/drift-steps/README.md#quarter-time-comparison) passes through t = 1/4 | Reduce magnetic stage cost and qualify sustained coupled gas and particle clocks |
 | MPI + Rayon, M3 / #10 and #12 | [Weighted Peano–Hilbert ownership](M3_CURVE_COMPARISON.md), time-bin cost estimates, operator checks and [first crossing with a 4-to-96 rank restart](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing) | Move from [replicated state and distributed 3D faces and tree work](../benchmarks/cosmology/coupled-box/RESULTS.md) to distributed state, FFTs, asynchronous updates, migration and scaling |
-| Gravity, M4 / #15 | Direct pairs, [fixed gas kick](../benchmarks/gravity/gas-blob/MAGNETIC.md) and [moving gas with PM gravity](../benchmarks/m4/moving-bins/RESULTS.md#self-gravity) | Extend the [shared gravity and work checks](../benchmarks/cosmology/coupled-box/RESULTS.md) to moving gas, mixed clocks, resolved collapse and scalable force accuracy |
+| Gravity, M4 / #15 | Direct pairs, [moving gas with PM gravity](../benchmarks/m4/moving-bins/RESULTS.md#self-gravity) and [adaptive gas with live particles](../benchmarks/m4/adaptation/GRAVITY.md) on a shared gravity clock | Test spatial and temporal convergence, [gas work](../benchmarks/cosmology/coupled-box/RESULTS.md), local gravity clocks and scalable TreePM |
 | C1 and C2, #66 | [64³ nonlinear particle restart](../benchmarks/cosmology/nonlinear-clock/RESULTS.md), [fixed 64³ + 64³ early growth](../benchmarks/cosmology/coupled-box/RESULTS.md#fixed-grid-growth-at-64-cells-per-axis) | Full matched power and halo checks, gas energy through collapse, moving volumes and independent clocks |
-| M4 adaptation, M5 and applications | [Staged galaxy plan](GALAXY_MERGER_PLAN.md) and selected benchmark evidence | Conservative remeshing, full validation and scaling, galaxy equilibrium, ISM, star formation and merger. M6 disc and cosmological work have their own gates. |
+| Adaptive 3D cells, M4 / #13 | [Periodic MHD insertion and removal](../benchmarks/m4/adaptation/RESULTS.md) at synchronization, two gas clocks, conservative overlap, potential transfer, smaller density error and exact restart | Long nonlinear trials, gravitational force resolution, distributed local remeshing and cost |
+| M5 and applications | [Staged galaxy plan](GALAXY_MERGER_PLAN.md) and selected benchmark evidence | Full validation and scaling, galaxy equilibrium, ISM, star formation and merger. M6 disc and cosmological work have their own gates. |
 
 ### What the moving mesh can demonstrate
 
@@ -162,8 +163,11 @@ quantities and magnetic state.
   shock failures remain in the archive. This is separate from C03.
 - [Orszag–Tang refinement movie](galaxy/ORSZAG_TANG_MESH_MOVIE.md).
   The polygons split and merge in a passive replay. The MHD evolution
-  stays on the underlying fixed grid. Conservative split and merge during
-  coupled MHD evolution is still open under #13.
+  stays on the underlying fixed grid.
+- [Adaptive 3D MHD slice](images/adaptive-remap-3d.png). The solver
+  inserted and retired two real generators while alternating gas clocks.
+  [Independent replay](../benchmarks/m4/adaptation/RESULTS.md) checks
+  every volume transfer, the conserved state and the mean field.
 
 ### Self-gravity and individual timesteps
 
@@ -457,14 +461,18 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - [x] Forecast time-bin workload from cell caps and canonical faces for one 3D field epoch.
 - [x] [Advance synchronized gas and particle controls across ranks](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-comparison). Two 8³ cases reproduced serial results across layouts and restarted at 2 → 4 and 96 → 8 ranks with the same physical time. Cell state, the tree and particle storage are replicated.
 - [x] [Distribute 3D moving face evaluations](../benchmarks/m4/moving-bins/RESULTS.md#mpi-and-work) across two nodes with individual clocks. Verify serial equality at the pending checkpoint and after 4 → 96 rank resume.
+- [x] [Balance adaptive face sweeps](../benchmarks/m4/adaptation/RESULTS.md#balancing-face-work) within one face per sweep on MPICH and [96 Newton cores](../benchmarks/m4/adaptation/RESULTS.md#two-node-restart-on-96-cores). Verify a 4 → 48 rank pending restart, nonempty ranks and the direct 48-rank result against serial.
+- [x] [Restart adaptive gas and live particles across 2 → 4 MPICH ranks](../benchmarks/m4/adaptation/GRAVITY.md#collective-comparison-results). Reject a missing force on one rank. Verify both species and PM sites against serial. Only the gas face sweeps are distributed.
 - [ ] Advance a distributed moving 3D MHD step with local storage. Exchange passive states, rates, timestep metadata and pending registers when stepping asynchronously. Verify ownership migration and restart between rank layouts.
 
 **Gate for this stage.** On the registered layouts, final states, checkpoints and conserved quantities reproduce the serial calculation. The coupled 3D moving-MHD physical gates remain in M2.
 
 ## M4 — Mesh adaptation and physical extensions (4–8 weeks)
 
-- [ ] Adaptive cell insertion/removal and conservative remapping.
-- [ ] A transfer and mean-field consistency during topology changes.
+- [x] [Insert and remove 3D generators](../benchmarks/m4/adaptation/README.md) at periodic MHD synchronization. Verify all five gas integrals, volume overlap, persistent IDs and rejection without partial edits.
+- [x] [Transfer A and the cleaning scalar](../benchmarks/m4/adaptation/RESULTS.md) at these edits and rebuild curl. Check mean field and report three independent divergence operators.
+- [x] [Compare two PM source choices on 64 moving cells and 64 live particles](../benchmarks/m4/adaptation/GRAVITY.md#measurements-at-fixed-scale-factor) at fixed scale factor. Check force reciprocity through mass assignment, both species’ kick work, energy across cell edits and combined restart.
+- [ ] Qualify sustained nonlinear refinement and coarsening under self-gravity, including local mesh and distributed owner updates.
 - [x] Advance [3D generator trajectories and shared swept volumes](../benchmarks/m4/moving-bins/METHOD.md) between topology events with a capped fluid-driven Lloyd law.
 - [x] Implement [hierarchical local timesteps and deferred flux accounting](../benchmarks/m4/moving-bins/RESULTS.md#which-clocks-were-tested) under [#14](https://github.com/arm2arm/openmhd-rs-/issues/14). Verify 2:1 neighbours, actual four-level updates, sustained automatic 2:1 steps, restart, rollback and two clock halvings with moving metrics.
 - [x] Compare [regularized moving wave and shock profiles](../benchmarks/m4/moving-bins/RESULTS.md#analytical-wave-and-shock) to exact cell averages with equal and mixed clocks over three axial resolutions.
@@ -684,6 +692,9 @@ bands. Both matched campaigns remain failed under [#66](https://github.com/arm2a
   Six REANA workflows covered uniform expansion, growth and collapse
   with a shared PM field, predictive Lloyd motion, conservative insertion
   and synchronized time. The 3D and magnetic tests below remain separate.
+
+- [x] [Test regularized 3D gas with live dark matter](../benchmarks/m4/adaptation/GRAVITY.md) over four short PM intervals without expansion, including two splits, two merges and local gas steps.
+- [ ] Check the evolution of the gas quadrature sites against a refined force reference. Bound sampling error and memory as the mesh changes. Repeat with expansion and reciprocal short-range forces.
 
 The first target for joint collapse is non-radiative gas plus dark
 matter. Star formation is a later C3 question. A regularized mesh

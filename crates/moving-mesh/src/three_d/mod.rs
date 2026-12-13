@@ -19,6 +19,7 @@ mod oracle;
 mod oriented;
 mod persistent_vertex;
 mod polygon_motion;
+mod remap;
 pub mod sweeps;
 mod types;
 
@@ -39,4 +40,5 @@ pub use oriented::OrientedFace3;
 pub use polygon_motion::{
     CubicPolygonMotion3, PolygonMotion3, PrescribedCubicPolygonRates3, PrescribedPolygonRates3,
 };
+pub use remap::{SiteOverlap3, SiteOverlaps3};
 pub use types::*;

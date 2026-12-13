@@ -66,22 +66,67 @@ impl MovingSteps3 {
     pub fn advance_kdk(
         &mut self,
         dt: f64,
+        force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
+    ) -> Result<MovingKdk3> {
+        self.advance_kdk_on(dt, force, None)
+    }
+
+    /// Collective KDK over replicated gas. Distribute the hydro face work.
+    /// Each rank evaluates both forces in owner order. Disagreement or a
+    /// failed evaluation rejects the entire window before publication.
+    /// Keep any external particle updates private until this call succeeds.
+    pub fn advance_kdk_with_distributed_faces(
+        &mut self,
+        dt: f64,
+        layout: &dyn parallel::layout::Exchange,
+        force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
+    ) -> Result<MovingKdk3> {
+        let start = self.checkpoint_bytes(&dt.to_le_bytes())?;
+        layout.agree_bytes(&mhd_io::digest(&[&start]))?;
+        self.advance_kdk_on(dt, force, Some(layout))
+    }
+
+    fn advance_kdk_on(
+        &mut self,
+        dt: f64,
         mut force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
+        layout: Option<&dyn parallel::layout::Exchange>,
     ) -> Result<MovingKdk3> {
         self.check_window(dt)?;
+        let mut evaluate = |sim: &PeriodicMhd3| -> Result<Vec<Vec3>> {
+            let result = force(sim);
+            if let Some(l) = layout {
+                // Reach the same collective even on a rank-local error.
+                let mut packet = Encoder::new();
+                packet.boolean(result.is_ok());
+                if let Ok(rows) = &result {
+                    for row in rows {
+                        packet.floats(row);
+                    }
+                }
+                l.agree_bytes(&mhd_io::digest(&[&packet.finish()]))?;
+            }
+            result
+        };
         let mut sim = self.parent.motion_trial(MeshMotion3::Prescribed, dt)?;
         let end = sim.time + dt;
-        let g = force(&sim)?;
+        let g = evaluate(&sim)?;
         let opening = kick(&mut sim, &g, 0.5 * dt)?;
         let mut inner = Self::new(sim, self.motion, end, self.cap, self.budget)?
             .with_cell_step_caps(self.cell_caps.clone())?;
         let mut events = Vec::new();
         while !inner.is_finished() {
-            events.push(inner.advance()?);
+            events.push(match layout {
+                Some(l) => inner.advance_with_distributed_faces(l)?,
+                None => inner.advance()?,
+            });
         }
         let mut sim = inner.into_synchronized()?;
-        let g = force(&sim)?;
+        let g = evaluate(&sim)?;
         let closing = kick(&mut sim, &g, 0.5 * dt)?;
+        if let Some(l) = layout {
+            l.agree_bytes(&mhd_io::digest(&[&sim.checkpoint_bytes(&[])?]))?;
+        }
         self.parent = sim;
         Ok(MovingKdk3 {
             opening,

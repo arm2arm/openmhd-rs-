@@ -1,0 +1,262 @@
+use super::*;
+use mhd_core::Primitive;
+
+const DT: f64 = 1. / 1024.;
+const MEAN: Vec3 = [0.125, -0.0625, 0.25];
+const BULK: Vec3 = [0.25, -0.125, 0.0625];
+
+fn id(i: u64) -> CellId {
+    CellId::new(EntityId::new(40, i))
+}
+
+fn potentials(p: Vec3) -> [f64; 4] {
+    let [x, y, z] = p;
+    [
+        0.02 * y - 0.01 * z,
+        0.013 * z + 0.002 * x,
+        0.011 * x - 0.009 * y,
+        0.017 * (x + y - z),
+    ]
+}
+
+fn fixture(n: u64, affine: bool, reverse: bool) -> Result<MovingSteps3> {
+    let d = Domain3 {
+        anchor: [0.; 3],
+        width: [n as f64 / 4.; 3],
+        boundary: Boundary3::Periodic,
+    };
+    let mut sites = (0..n.pow(3))
+        .map(|i| Generator3 {
+            id: id(i),
+            position: [i % n, (i / n) % n, i / (n * n)].map(|j| (j as f64 + 0.5) / 4.),
+            winding: Image3::ZERO,
+        })
+        .collect::<Vec<_>>();
+    if reverse {
+        sites.reverse();
+    }
+    let velocity = sites.iter().map(|g| (g.id, BULK)).collect();
+    let eos = IdealGas::new(5. / 3.)?;
+    let sim = PeriodicMhd3::new(
+        d,
+        &sites,
+        velocity,
+        Model3 {
+            eos,
+            mean_field: MEAN,
+            reference_velocity: BULK,
+            field_scale: 1.,
+        },
+        |c| {
+            let p = add(c.generator.position, c.centroid_offset);
+            let q = if affine {
+                potentials(p)
+            } else {
+                [0.125, -0.0625, 0.25, 0.]
+            };
+            let gas = Primitive {
+                density: if affine {
+                    1. + 0.2 * p[0] + 0.3 * p[1]
+                } else {
+                    1.
+                },
+                pressure: 1.,
+                velocity: BULK,
+                magnetic: MEAN,
+            };
+            Ok(CellState3 {
+                conserved: eos.conservative(gas)?.map(|x| x * c.volume),
+                potential: [q[0], q[1], q[2]],
+                phi: q[3],
+            })
+        },
+    )?;
+    let caps = sim
+        .geometry()
+        .cells()
+        .iter()
+        .map(|c| if c.generator.id == id(0) { DT / 2. } else { DT })
+        .collect();
+    MovingSteps3::new(sim, MeshMotion3::Prescribed, DT, DT, 100_000)?.with_cell_step_caps(caps)
+}
+
+fn split(target: u64) -> impl Fn(&CellGeometry3, &CellState3, &Primitive) -> CellAction3 {
+    move |c, _, _| {
+        if c.generator.id == id(target) {
+            CellAction3::Split
+        } else {
+            CellAction3::Keep
+        }
+    }
+}
+
+fn near<const N: usize>(a: [f64; N], b: [f64; N]) {
+    for (x, y) in a.into_iter().zip(b) {
+        assert!((x - y).abs() < 2e-12, "{x} vs {y}");
+    }
+}
+
+fn free_stream(sim: &PeriodicMhd3) {
+    for p in sim.primitives() {
+        near([p.density, p.pressure], [1.; 2]);
+        near(p.velocity, BULK);
+        near(p.magnetic, MEAN);
+    }
+}
+
+#[test]
+fn corner_split_mass_merge_restart_and_no_id_reuse() -> Result<()> {
+    let mut run = AdaptiveSteps3::new(fixture(4, false, false)?, 12, 7)?;
+    let first = run.adapt_with(1, split(63))?.remove(0);
+    assert_eq!(first.site.position, [0.; 3]);
+    assert_eq!(first.site.winding, Image3([1; 3]));
+    assert_eq!(first.site.id, CellId::new(EntityId::new(12, 0)));
+    assert_eq!(first.overlaps.transfers.len(), 8);
+    near(first.budget, [0.; 5]);
+    near(first.mean_field, MEAN);
+    free_stream(run.synchronized());
+    assert_eq!(run.inner.cell_caps[0], DT / 2.);
+    assert_eq!(run.inner.cell_caps[1], DT / 2.);
+    let merge = run.adapt_mass(0.01, f64::INFINITY, 2)?;
+    assert_eq!(merge.len(), 1);
+    assert_eq!(merge[0].action, CellAction3::Merge);
+    assert_eq!(merge[0].site, first.site);
+    assert_eq!(merge[0].overlaps, first.overlaps);
+    assert_eq!(run.synchronized().cells().len(), 64);
+    free_stream(run.synchronized());
+    let bytes = run.checkpoint_bytes(b"retired")?;
+    let (mut resumed, m) = AdaptiveSteps3::from_checkpoint(&bytes)?;
+    assert_eq!(m, b"retired");
+    let second = resumed.adapt_with(1, split(63))?.remove(0);
+    assert_eq!(second.site.id, CellId::new(EntityId::new(12, 1)));
+    assert_eq!(run.adapt_with(1, split(63))?, [second]);
+    assert_eq!(run.checkpoint_bytes(&[])?, resumed.checkpoint_bytes(&[])?);
+    Ok(())
+}
+
+#[test]
+fn affine_centroids_and_distinct_conserved_donors() -> Result<()> {
+    // At the centre of six cells per side the old two-ring stencil stays
+    // inside one periodic chart. Only the interior is affine.
+    let mut run = AdaptiveSteps3::new(fixture(6, true, false)?, 87, 12)?;
+    let total = run.synchronized().initial_totals;
+    let edit = run.adapt_with(1, split(86))?.remove(0);
+    assert_eq!(edit.site.position, [0.75; 3]);
+    let sim = run.synchronized();
+    let mut expected = 0.;
+    let increment = (3_f64 / 16.).powi(3) / 6.;
+    for row in &edit.overlaps.transfers {
+        let r = sim.geometry().cell_by_id(row.owner).unwrap();
+        let c = sim.geometry().cell(r)?;
+        let p = c.generator.position;
+        let rho = 1. + 0.2 * p[0] + 0.3 * p[1];
+        expected += rho * increment;
+        near(
+            [sim.state[r.index() as usize].conserved[0]],
+            [rho * (1. / 64. - increment)],
+        );
+    }
+    near([sim.state.last().unwrap().conserved[0]], [expected]);
+    near(total, totals(sim.cells()));
+    for (c, s) in sim.geometry().cells().iter().zip(sim.cells()) {
+        if c.generator
+            .position
+            .iter()
+            .all(|x| (x - 0.75).abs() <= 0.125)
+        {
+            let [x, y, z] = s.potential;
+            near(
+                [x, y, z, s.phi],
+                potentials(add(c.generator.position, c.centroid_offset)),
+            );
+        }
+    }
+    assert!(edit.magnetic_energy_change.is_finite() && edit.min_pressure > 0.);
+    let merge = run.adapt_with(1, |c, _, _| {
+        if c.generator.id == edit.site.id {
+            CellAction3::Merge
+        } else {
+            CellAction3::Keep
+        }
+    })?;
+    assert_eq!(merge.len(), 1);
+    near(total, totals(run.synchronized().cells()));
+    for row in &merge[0].overlaps.transfers {
+        let sim = run.synchronized();
+        let r = sim.geometry().cell_by_id(row.owner).unwrap();
+        let p = sim.geometry().cell(r)?.generator.position;
+        let rho = 1. + 0.2 * p[0] + 0.3 * p[1];
+        near(
+            [sim.state[r.index() as usize].conserved[0]],
+            [rho * (1. / 64. - increment) + expected / 8.],
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn seeded_neighbour_conflict_and_removal_priority() -> Result<()> {
+    let mut a = AdaptiveSteps3::new(fixture(4, false, false)?, 50, 321)?;
+    let mut b = AdaptiveSteps3::new(fixture(4, false, true)?, 50, 321)?;
+    let adjacent = |c: &CellGeometry3, _: &CellState3, _: &Primitive| {
+        if c.generator.id.entity().counter() < 2 {
+            CellAction3::Split
+        } else {
+            CellAction3::Keep
+        }
+    };
+    let edits = a.adapt_with(8, adjacent)?;
+    assert_eq!(edits.len(), 1);
+    assert_eq!(edits, b.adapt_with(8, adjacent)?);
+    let merge = a.adapt_mass(0.01, 0.014, 1)?;
+    assert_eq!(merge[0].action, CellAction3::Merge);
+    assert_eq!(merge[0].target, edits[0].site.id);
+    assert_eq!(a.adapt_mass(0., 0.015, 1)?[0].action, CellAction3::Split);
+    Ok(())
+}
+
+#[test]
+fn mixed_ticks_reject_adaptation_and_replay_after_edit() -> Result<()> {
+    let mut run = AdaptiveSteps3::new(fixture(4, false, false)?, 93, 7)?;
+    run.adapt_with(1, split(63))?;
+    run.advance()?;
+    assert!(!run.is_synchronized());
+    let mut bytes = run.checkpoint_bytes(b"mixed")?;
+    assert!(run.adapt_mass(0., 0.01, 1).is_err());
+    assert_eq!(run.checkpoint_bytes(b"mixed")?, bytes);
+    let (mut copy, metadata) = AdaptiveSteps3::from_checkpoint(&bytes)?;
+    assert_eq!(metadata, b"mixed");
+    bytes[10] ^= 1;
+    assert!(AdaptiveSteps3::from_checkpoint(&bytes).is_err());
+    while !run.is_finished() {
+        assert_eq!(run.advance()?, copy.advance()?);
+    }
+    free_stream(run.synchronized());
+    assert_eq!(run.adapt_mass(0.01, 1., 1)?, copy.adapt_mass(0.01, 1., 1)?);
+    assert_eq!(run.checkpoint_bytes(&[])?, copy.checkpoint_bytes(&[])?);
+    assert_eq!(run.synchronized().cells().len(), 64);
+    assert_eq!(run.synchronized().time(), DT);
+    free_stream(run.synchronized());
+    Ok(())
+}
+
+#[test]
+fn second_failure_rolls_back_first_edit_and_id_reservation() -> Result<()> {
+    assert!(AdaptiveSteps3::new(fixture(4, false, false)?, 40, 0).is_err());
+    let mut run = AdaptiveSteps3::new(fixture(4, false, false)?, 42, 0)?;
+    run.next = u64::MAX - 1;
+    let before = run.checkpoint_bytes(&[])?;
+    assert!(run.adapt_mass(f64::NAN, 0.01, 1).is_err());
+    assert!(run.adapt_mass(1., 1., 1).is_err());
+    assert!(run.adapt_mass(0., 0.01, 0)?.is_empty());
+    let err = run.adapt_mass(0., 0.01, 2).unwrap_err();
+    assert_eq!(err.to_string(), "adaptive ID range exhausted");
+    assert_eq!(run.checkpoint_bytes(&[])?, before);
+    assert_eq!(
+        run.adapt_mass(0., 0.01, 1)?[0].site.id.entity().counter(),
+        u64::MAX - 1
+    );
+    run.next = 0;
+    assert!(AdaptiveSteps3::from_checkpoint(&run.checkpoint_bytes(&[])?).is_err());
+    Ok(())
+}

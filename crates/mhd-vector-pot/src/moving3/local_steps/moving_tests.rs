@@ -477,3 +477,36 @@ fn hydro_midpoints_skip_only_unsampled_faces_and_match_every_full_checkpoint() -
     }
     Ok(())
 }
+
+#[test]
+fn distributed_kdk_agrees_with_serial_and_discards_a_failed_closing_force() -> Result<()> {
+    use parallel::layout::LocalLayout;
+    let layout = LocalLayout(NonZeroUsize::new(4).unwrap());
+    let mut run = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;
+    let parent = run.checkpoint_bytes(b"joint")?;
+    let (mut serial, _) = MovingSteps3::from_checkpoint(&parent)?;
+    let gravity = |s: &PeriodicMhd3| -> Result<Vec<Vec3>> {
+        Ok(s.geometry()
+            .cells()
+            .iter()
+            .map(|c| [c.volume, -s.time(), 0.25])
+            .collect())
+    };
+    let failed = run.advance_kdk_with_distributed_faces(DT, &layout, |s| {
+        if s.time() > 0. {
+            return Err("unavailable closing force".into());
+        }
+        gravity(s)
+    });
+    assert!(failed.unwrap_err().to_string().contains("closing force"));
+    assert_eq!(parent, run.checkpoint_bytes(b"joint")?);
+    assert_eq!(
+        serial.advance_kdk(DT, gravity)?,
+        run.advance_kdk_with_distributed_faces(DT, &layout, gravity)?
+    );
+    assert_eq!(
+        serial.checkpoint_bytes(b"joint")?,
+        run.checkpoint_bytes(b"joint")?
+    );
+    Ok(())
+}

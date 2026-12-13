@@ -13,6 +13,8 @@ pub mod local_steps;
 mod magnetic;
 pub mod midpoint;
 mod projection;
+mod remap;
+pub use remap::{CellAction3, CellEdit3};
 mod stage;
 mod time_reference;
 use crate::operators3::SharedFaceCurl3;

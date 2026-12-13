@@ -1,0 +1,55 @@
+{
+  "motion-build": {
+    "workflow": "3aba88c8-02c6-43c0-bf18-08317556574e",
+    "build_sha256": "ef68056e5c474903bf6ef04f0c31f8c3fec81593919b2545358cd552b9b8ce13",
+    "source": "bb0ca53f7e788498b9317979abe316861e530241",
+    "snapshot": "61d5fbfdd8d0df5445428b8a3ca4f0d517716df45c84e0b58eea30767eaa8e62",
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "-p",
+          "mhd-vector-pot",
+          "--locked",
+          "--all-features",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "sha256": "f5b1fe5c1eeb38330040ab33fd9caf1a15507ad8afe7cc37e6836f7acbc494be",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "mhd-vector-pot",
+          "--lib",
+          "moving3::local_steps::moving::adaptive::tests::"
+        ],
+        "sha256": "773166635a93dd73e57a56a0577086140948fa37cf8d2ec93c1e8324933df338",
+        "status": 0
+      }
+    ],
+    "tests": {
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0
+    },
+    "test_environment": {}
+  }
+}

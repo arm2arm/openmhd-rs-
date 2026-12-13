@@ -2,6 +2,43 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Adaptive 3D cells, 13 December 2026 UTC
+
+[PR #108](https://github.com/arm2arm/openmhd-rs-/pull/108) targets
+[PR #107](https://github.com/arm2arm/openmhd-rs-/pull/107). Retain
+the separate #100 archive during integration. See the [API, evidence
+and replay commands](../benchmarks/m4/adaptation/RESULTS.md).
+
+Use `AdaptiveSteps3` on a synchronized periodic total-energy parent.
+Store the outer restart, reserve a distinct namespace and resolve all
+handles again after an edit. Call the mass or user policy at the start
+of synchronized windows only. The test deliberately alternates the
+largest and smallest mass selections. Do not copy those thresholds
+into a collapse model. New geometry is global and the motion needs
+a fresh certificate after each edit. Track donor mixing and magnetic
+errors versus a matched fixed-count control before scaling.
+
+The [gas and live-particle example](../benchmarks/m4/adaptation/GRAVITY.md)
+exposes a jump in the mesh energy when one PM source follows each
+changing Voronoi centroid. Compare with the retained-site method in
+the same release. The transpose gather preserves the total force and
+a short remap no longer produces the jump. Check the motion of the
+sites and the resolution of the force before using this for long
+trajectories. The dense fractions in this control are unsuitable for
+the 64³ target. The two gravity kicks still use a common clock. The
+[2 → 4 MPICH comparison](../benchmarks/m4/adaptation/GRAVITY.md#collective-comparison-results)
+uses the same PM step with distributed gas face sweeps. It restarts
+after the first complete window, with the added owner and source
+fractions still present. The force callback receives a private particle
+trial. Preserve rank agreement on failures at both kicks.
+
+The [adaptive 96-core restart](../benchmarks/m4/adaptation/RESULTS.md#two-node-restart-on-96-cores)
+now passes on Newton job 1731. Preserve jobs 1729 and 1730 as stopped.
+The Peano–Hilbert cut may now pass through a producer's ordered face
+list. Every rank participates in this test. The next performance step
+is distributed state and geometry. Do not extrapolate the throughput
+of the 64–65 cell control to larger meshes.
+
 ## Regularized moving cells with individual gas clocks, 13 December 2026 UTC
 
 On `review/c03-recovery`, start with the [method](../benchmarks/m4/moving-bins/METHOD.md),

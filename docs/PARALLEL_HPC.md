@@ -19,6 +19,36 @@ the pending ledger and participates in the same ordered face exchange.
 This measurement covers a 512-cell correctness test. Use a larger
 problem and measure peak memory before drawing scaling conclusions.
 
+## Balancing replicated periodic MHD face work
+
+The [adaptive MPI driver](../apps/openmhd-mpi/examples/adaptive-mpi.rs)
+uses the same moving face sweeps. In the initial 48-rank restart
+[three ranks received no faces](../tests/reference/m4_adaptation/3616148cd5/newton-history.json).
+A cell with many faces could cover an entire rank's worth of work
+without assigning a single face to that rank.
+
+In the [revised assignment](../crates/mhd-vector-pot/src/moving3/stage/distributed.rs),
+use the smaller persistent ID of the incident pair as the producer
+for ordering. Sort the producers by their centroids on the selected
+curve and break ties by ID. Count faces per producer and use a prefix
+sum to locate each producer's first face. For F independent jobs and
+R ranks, job j in this sequence belongs to floor(jR/F). The plan can
+cut within a producer's list. Results still enter the solver in the
+original canonical face order. Only the producer of a computation
+changes. This procedure applies to replicated 3D Riemann sweeps.
+It neither migrates persistent owners nor changes the weighted
+partition of tree and mesh records.
+
+The [adaptive gas comparison](../benchmarks/m4/adaptation/RESULTS.md#two-node-restart-on-96-cores)
+now passes the 4 → 48 rank pending restart on Newton job 1731.
+For the [coupled PM comparison](../benchmarks/m4/adaptation/GRAVITY.md#collective-comparison-results),
+call `advance_kdk_with_distributed_faces` to partition the hydro
+sweeps inside the common gravity window. Each rank computes the force.
+The collective checks the initial state, duration, opening and closing
+forces and the endpoint. Stage external particle changes in temporary
+storage and publish them after success. All ranks must call the same
+entry point, including when a local force computation returns an error.
+
 ## Run a hybrid case
 
 Build the MPI executable against the MPI implementation used by your launcher. The standalone Cargo manifest keeps the serial workspace usable on a machine without MPI. Building it requires a C toolchain, `mpicc`, the corresponding MPI library and libclang for the Rust bindings. The REANA build records Rust 1.85.1 and MPICH 4.3.2. [MPI package](../apps/openmhd-mpi/Cargo.toml) · [Build recipe](../reana/m3/mpi_build.py).

@@ -1,0 +1,113 @@
+//! Nonexpanding periodic PM diagnostic on changing 3D gas cells and live
+//! collisionless sources. See benchmarks/m4/adaptation/GRAVITY.md.
+#[path = "../../mhd-vector-pot/examples/adaptive_mesh/fixture.rs"]
+mod fixture;
+#[path = "adaptive_gravity/joint.rs"]
+mod joint;
+use cosmology::{ComovingParticle as Particle, ParticleMesh};
+use joint::{Sources, catalog, checkpoint, initial, resume};
+use mhd_core::dot;
+use mhd_vector_pot::moving3::{PeriodicMhd3, Result};
+
+fn snapshot(
+    label: &str,
+    mesh: &ParticleMesh,
+    gas: &PeriodicMhd3,
+    dm: &[Particle],
+    sources: Option<&Sources>,
+) -> Result<()> {
+    let energy = mesh.mesh_energy(&catalog(gas, dm, sources)?, 1.)?;
+    let mut hydro = [0.; 5];
+    let mut dark = [0.; 5];
+    let mut mean = [0.; 3];
+    let mut pressure = f64::INFINITY;
+    for (i, c) in gas.cells().iter().enumerate() {
+        for (total, u) in hydro.iter_mut().zip(c.conserved) {
+            *total += u;
+        }
+        let q = gas.primitives()[i];
+        for (a, b) in mean.iter_mut().zip(q.magnetic) {
+            *a += b * gas.geometry().cells()[i].volume;
+        }
+        pressure = pressure.min(q.pressure);
+    }
+    for p in dm {
+        let v = p.canonical_momentum();
+        dark[0] += p.mass();
+        for (a, b) in dark[1..4].iter_mut().zip(v) {
+            *a += p.mass() * b;
+        }
+        dark[4] += 0.5 * p.mass() * dot(v, v);
+    }
+    print!("{label} {} {} {}", gas.time(), gas.cells().len(), dm.len());
+    for x in hydro
+        .into_iter()
+        .chain(dark)
+        .chain([energy.deposited, energy.pairs(), pressure])
+        .chain(mean)
+    {
+        if !x.is_finite() {
+            return Err("nonfinite joint diagnostic".into());
+        }
+        print!(" {x:.17e}");
+    }
+    println!();
+    Ok(())
+}
+
+fn execute(mode: &str, retain: bool) -> Result<()> {
+    let mesh = ParticleMesh::new(8, 1.)?;
+    let mut gas = fixture::setup(4, mode, [0.; 3])?;
+    let mut dm = initial()?;
+    let mut sources = retain
+        .then(|| Sources::new(gas.synchronized()))
+        .transpose()?;
+    snapshot("START", &mesh, gas.synchronized(), &dm, sources.as_ref())?;
+    for window in 0..4 {
+        if mode != "fixed" {
+            joint::edit(&mut gas, &mut sources, window)?;
+        }
+        snapshot("EDIT", &mesh, gas.synchronized(), &dm, sources.as_ref())?;
+        let (report, work) =
+            joint::advance(&mut gas, &mut dm, &mut sources, &mesh, mode == "off", None)?;
+        let mut mixed = 0;
+        let mut gcl = 0_f64;
+        let mut projection = 0_f64;
+        for r in &report.events {
+            mixed += r.event.committed_mixed_faces;
+            gcl = gcl.max(r.max_gcl);
+            projection = projection.max(r.event.projection_residual);
+        }
+        let hydro = report.opening.work + report.closing.work;
+        let residual = report.opening.work_residual + report.closing.work_residual;
+        println!(
+            "KDK 2 {mixed} {gcl:.17e} {projection:.17e} {hydro:.17e} {work:.17e} {residual:.17e}"
+        );
+        snapshot("END", &mesh, gas.synchronized(), &dm, sources.as_ref())?;
+        let saved = checkpoint(&gas, &dm, sources.as_ref(), window + 1)?;
+        println!("HASH {:02x?}", mhd_io::digest(&[&saved]));
+        if mode == "resume" && window == 1 {
+            (gas, dm, sources) = resume(&saved, window + 1)?;
+        }
+    }
+    if !gas.is_finished() {
+        return Err("incomplete joint run".into());
+    }
+    Ok(())
+}
+
+fn main() -> Result<()> {
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    let [mode, n, frame, threads] = args.as_slice() else {
+        return Err("expected mode 4 rest|retained threads".into());
+    };
+    if !matches!(
+        mode.as_str(),
+        "fixed" | "mixed" | "resume" | "equal" | "off"
+    ) || n != "4"
+        || !matches!(frame.as_str(), "rest" | "retained")
+    {
+        return Err("unregistered joint run".into());
+    }
+    moving_mesh::parallel::with_threads(threads.parse()?, || execute(mode, frame == "retained"))?
+}

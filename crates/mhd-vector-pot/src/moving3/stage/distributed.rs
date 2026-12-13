@@ -6,6 +6,7 @@ use moving_mesh::parallel::{
     layout::Exchange,
     partition::{Partition, Site},
 };
+use std::num::NonZeroUsize;
 
 pub(super) type Solution = (
     [f64; 8],
@@ -18,7 +19,7 @@ pub(super) type Solution = (
 
 fn owners(mesh: &OperatorMesh3, layout: &dyn Exchange) -> Result<Vec<usize>> {
     let domain = mesh.domain();
-    let mut sites: Vec<_> = mesh
+    let sites: Vec<_> = mesh
         .cells()
         .iter()
         .map(|c| Site {
@@ -35,11 +36,11 @@ fn owners(mesh: &OperatorMesh3, layout: &dyn Exchange) -> Result<Vec<usize>> {
                     lo + (x - lo).rem_euclid(w)
                 }
             }),
-            weight: 0,
+            weight: 1,
         })
         .collect();
-    // Use the canonical low ID also across the periodic seam. Charge the
-    // producer once per represented face, with a floor for isolated owners.
+    // Use the low ID also across the periodic seam. This fixes ordering,
+    // not the rank on which the Riemann problem has to be solved.
     let mut producers = Vec::with_capacity(mesh.faces().len());
     for face in mesh.faces() {
         let left = face.left;
@@ -51,23 +52,49 @@ fn owners(mesh: &OperatorMesh3, layout: &dyn Exchange) -> Result<Vec<usize>> {
         } else {
             right
         };
-        sites[i].weight += 1;
-        producers.push(sites[i].id);
+        producers.push(i);
     }
-    for site in &mut sites {
-        site.weight = site.weight.max(1);
-    }
-    let part = Partition::with_curve(
+    // A unit-weight partition with one slot per site gives the exact
+    // curve ordinal (with ID tie-break) independently of the MPI size.
+    let count = NonZeroUsize::new(sites.len()).ok_or("missing MHD producers")?;
+    let order = Partition::with_curve(
         &sites,
         domain.anchor,
         domain.width,
-        layout.rank_count(),
+        count,
         layout.rank_curve(),
     )?;
-    Ok(producers
-        .into_iter()
-        .map(|id| part.owner(id))
-        .collect::<std::result::Result<_, _>>()?)
+    let positions = sites
+        .iter()
+        .map(|s| order.owner(s.id))
+        .collect::<std::result::Result<Vec<_>, _>>()?;
+    Ok(face_ranks(&positions, &producers, layout.rank_count()))
+}
+
+/// Expand the curve-ordered cells into unit face jobs. A rank boundary
+/// may bisect a large cell's face list. The jobs still return in the
+/// original global face order so scatter never depends on partitioning.
+fn face_ranks(positions: &[usize], producers: &[usize], ranks: NonZeroUsize) -> Vec<usize> {
+    let mut offsets = vec![0usize; positions.len()];
+    for &i in producers {
+        offsets[positions[i]] += 1;
+    }
+    let mut prefix = 0;
+    for offset in &mut offsets {
+        let n = *offset;
+        *offset = prefix;
+        prefix += n;
+    }
+    producers
+        .iter()
+        .map(|&i| {
+            let slot = &mut offsets[positions[i]];
+            // Both factors fit usize on all supported (<=64-bit) platforms.
+            let rank = (*slot as u128 * ranks.get() as u128 / producers.len() as u128) as usize;
+            *slot += 1;
+            rank
+        })
+        .collect()
 }
 
 fn encode(j: usize, row: Solution) -> std::result::Result<Vec<u8>, String> {
@@ -133,4 +160,40 @@ pub(super) fn visit(
         scatter(j, decode(j, row))?;
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn split_heavy_producers_and_skip_empty_cells_in_curve_order() {
+        let positions = [2, 0, 3, 1];
+        let jobs = [0, 1, 1, 3, 1, 1, 1, 0];
+        let ranks = NonZeroUsize::new(4).unwrap();
+        assert_eq!(
+            face_ranks(&positions, &jobs, ranks),
+            [3, 0, 0, 2, 1, 1, 2, 3]
+        );
+        assert!(face_ranks(&positions, &[], ranks).is_empty());
+    }
+    #[test]
+    fn every_representable_rank_gets_work_even_for_a_single_producer() {
+        for n in [1, 2, 14, 48, 64, 96, 545] {
+            for size in [1, 2, 4, 48, 96] {
+                let jobs = vec![0; n];
+                let plan = face_ranks(&[0], &jobs, NonZeroUsize::new(size).unwrap());
+                let mut counts = vec![0; size];
+                for rank in plan {
+                    counts[rank] += 1;
+                }
+                assert_eq!(counts.iter().sum::<usize>(), n);
+                assert_eq!(counts.iter().filter(|&&c| c > 0).count(), n.min(size));
+                assert!(
+                    counts
+                        .into_iter()
+                        .all(|c| c == n / size || c == n.div_ceil(size))
+                );
+            }
+        }
+    }
 }

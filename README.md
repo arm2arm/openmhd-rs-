@@ -24,8 +24,16 @@ fluid-driven Lloyd corrections, four dyadic time levels, conservative
 face exchanges and checkpoint restart with pending flux. Time refinement
 of a prescribed moving wave passed. The [wave and shock profiles](docs/images/moving-clocks-profiles.png)
 show actual generator trajectories and analytical gas solutions.
-General deformation through repeated
-changes of neighbours and conservative 3D refinement remain open.
+
+[Adaptive splitting and merging](benchmarks/m4/adaptation/RESULTS.md)
+now transfer gas and magnetic state on a periodic 3D mesh at common
+clock boundaries. In the first split, [ten neighbours supplied one
+new cell](docs/images/adaptive-remap-3d.png). A [small 3D gravity
+test](benchmarks/m4/adaptation/GRAVITY.md#measurements-at-fixed-scale-factor)
+now advances 64 live dark-matter particles with this adaptive gas.
+It uses a shared PM clock at fixed scale factor. Sustained nonlinear
+deformation, local mesh rebuilds and cosmological collapse with
+adaptive gas and dark matter are still open.
 
 [Development status and implementation order](docs/DEVELOPMENT_STATUS.md) ·
 [Current roadmap and case evidence](docs/ROADMAP.md#current-progress-13-december-2026) ·
@@ -344,7 +352,7 @@ The jittered and deforming families, the remaining B01 fixtures and the
 stage packets remain open. The subsequent C03 blast and vortex results
 are recorded in the [M2 decision](tests/reference/m2_close/not-passed-20261209/m2-close.json). [Gate status and scoped close](docs/galaxy/M2C_GATE_STATUS.md)
 
-Full-period deforming MHD, cross-node scaling, mesh adaptation, independent gravity clocks,
+Full-period deforming MHD, cross-node scaling, sustained refinement, independent gravity clocks,
 general Galilean invariance and the full-duration magnetized merger retain separate
 validation gates. M1 acceptance
 also retains the measured 3–10% fixed passive-loop error increase and

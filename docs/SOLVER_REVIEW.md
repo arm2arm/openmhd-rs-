@@ -122,7 +122,7 @@ the corrected one.
 | Section 5.1 centroid least-squares curl and endpoint prediction | [Static point operators](../crates/mhd-vector-pot/src/operators3.rs) and [coupled 3D magnetic stage](../crates/mhd-vector-pot/src/moving3/magnetic.rs) are distinct. The coupled path builds a shared-face cell-average curl plus mean field, and [screens the curl-rate defect](../crates/mhd-vector-pot/src/moving3/projection.rs) against a finite-volume induction target. Compact conserved traces, projected initialization, re-evaluated Heun slopes and the screened correction are project choices. |
 | One oriented moving-face solve, opposite extensive updates | [Face reconstruction and flux scatter](../crates/mhd-vector-pot/src/moving3/stage.rs) and [physical face ledger](galaxy/M2C_PHYSICAL_FACE_LEDGER.md). A common normal field and signal-weighted face completion are explicit choices. Density and pressure recovery can switch compact traces back to limited linear. A stage budget can close even when the solution is too diffusive. |
 | Moving mesh, changing neighbours | [M2c scope](galaxy/M2C_GATE_STATUS.md) includes prescribed motion, transient faces, kinematic F01/F02, a coupled uniform state, four regular wave families and 16 boost pairs. Jittered and deforming waves, further boosts and general state-dependent topology changes still need qualification. |
-| Section 5.3 refinement and derefinement | [#13](https://github.com/arm2arm/openmhd-rs-/issues/13) remains open. The [subsequent planar pilot](../benchmarks/cosmology/planar-gas/README.md) exercises conservative insertion in unmagnetized gas. Deletion and magnetic transfer are still open. Test active-cell eligibility, farthest-vertex insertion, conservative overlap transfer, a fitted A at the new centroid and Jacobian shifts at surviving centroids. Specify the transfer of the cleaning scalar explicitly. |
+| Section 5.3 refinement and derefinement | [Synchronized 3D implementation](../benchmarks/m4/adaptation/RESULTS.md) uses seeded conflict resolution, farthest vertices, conservative single-site overlap, a free intercept at the new centroid and Jacobian shifts for survivors. The project transfers the cleaning scalar with the same rule as A. [#13](https://github.com/arm2arm/openmhd-rs-/issues/13) still needs longer nonlinear comparisons. |
 
 The independent [divergence measurements](../crates/mhd-vector-pot/src/operators3.rs)
 are the trace of the unrestricted linear least-squares gradient of cell B,
@@ -194,6 +194,10 @@ face and short-range work with replicated state and rank-zero PM.
 passed up to 96 ranks. The [moving solver](../benchmarks/m4/moving-bins/RESULTS.md#mpi-and-work)
 has since matched pending and endpoint serial checkpoints on both nodes.
 Each rank still holds every cell, so distributed storage remains open.
+The [adaptive comparison](../benchmarks/m4/adaptation/RESULTS.md#balancing-face-work)
+found three idle ranks on the 48-rank restart. The current replicated
+Riemann sweep can now divide a single producer's face list at a rank
+boundary. Unique IDs fix the order even when the work moves.
 
 This review adds [Peano–Hilbert ownership and time-bin work estimates](M3_CURVE_COMPARISON.md).
 Stable IDs determine face ownership, the curve determines which rank holds the
@@ -208,6 +212,7 @@ remove the draft's full-stage work or migrate partially synchronized state.
 | [Direct gravity](../crates/gravity/src/direct.rs) and [KDK](../crates/gravity/src/kdk.rs) | Isolated collisionless pair reference, symmetric impulses, global clock, restart and MPI ownership | A scalable force tree or equivalent, force error versus direct, joint gas and particle source bookkeeping |
 | [Cosmological PM](../crates/cosmology/src/mesh.rs) and [block stepping](../crates/cosmology/src/block.rs) | Periodic mesh force, Gaussian split, finer pair kicks in logarithmic scale factor | [C1](C1_PERIODIC_DARK_MATTER.md) matched GADGET-4 power at 0/12 bands at 32³ and 6/12 at 64³. The project's 64³ timestep comparison passed 1/12. [Short-window clocks](../benchmarks/cosmology/nonlinear-clock/RESULTS.md) improve the nonlinear restart. Resolve full force and time convergence before a matched two-species campaign. |
 | [Coupled gas and particles](../crates/cosmology/examples/coupled/mod.rs) | Fixed comoving sites and one synchronized clock. The three 64³ + 64³ early growth tests passed. | [First crossing](../benchmarks/cosmology/coupled-box/RESULTS.md#gravitational-work-and-positivity) exposes excess work with velocity kicks and lost pressure with face work. [Plane-symmetric gravity](../benchmarks/cosmology/coupled-box/RESULTS.md#spatial-comparison-at-fixed-softening) reduces the energy error. Central heating fails at 16³ and passes at 32³ with local entropy loss. Test the [measured mass flux and impulse](../benchmarks/cosmology/coupled-box/RESULTS.md#local-heat-loss-during-first-crossing) together. |
+| [Adaptive 3D gas and live particles](../benchmarks/m4/adaptation/GRAVITY.md) | Mixed hydro clocks, a shared periodic PM field at fixed scale factor and a restart of both species. Keeping the original quadrature sites suppressed the energy jump at edits. | Fixed sampling limits force resolution. The dense assignment is for small tests. Check spatial error, combined energy drift, independent gravity clocks and reciprocal short-range forces. |
 | [Gas blob](../benchmarks/gravity/gas-blob/README.md) and [magnetic extension in this review](../benchmarks/gravity/gas-blob/MAGNETIC.md) | Fixed and [moving periodic 8³ cells](../benchmarks/m4/moving-bins/RESULTS.md#self-gravity), with synchronized particle-mesh half-kicks on either side of the hydro interval. No collisionless matter in the box. | Refine force resolution and dt independently. Check potential energy, frame and mesh dependence, then the coupled collapse problem with its specified boundaries. |
 
 Preserve two further unmerged local experiments. At `cef1e942`,
@@ -232,9 +237,9 @@ does not determine the project's force boundary, softening or domain split.
 2. **Finish the single-rank clock and adaptation contracts** under
    [#14](https://github.com/arm2arm/openmhd-rs-/issues/14) and #13. Compare actual
    equal-clock and mixed-clock steps on longer fluid-driven paths. Keep the
-   pending restart and rejected predictor regressions. Test insertion
-   and removal at synchronization first. Preserve total gas integrals, periodic
-   mean field and the measured curl of an affine potential under remapping.
+   pending restart and rejected predictor regressions. Extend the synchronized
+   split and merge checks to sustained adaptation. Preserve total gas
+   integrals, periodic mean field and smooth magnetic accuracy.
 3. **Distribute state across ranks** under
    [#10](https://github.com/arm2arm/openmhd-rs-/issues/10). Retain the
    synchronized fixed-grid comparisons. Compare every stage to one rank

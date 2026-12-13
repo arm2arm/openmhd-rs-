@@ -1,0 +1,193 @@
+{
+  "release": {
+    "source": "6737bf0462f351d8bbd3927ac2a05eb7c5d93ff4",
+    "parent": "c54bc251-feb9-425e-b09d-75c40743b1df",
+    "binary": "ed3f07b7638fc5240a5fc7ed383337fbb5deae629f8d8c340e404e5adf0d0c55",
+    "script": "f259a0c94ef98fdd27a5308b50042d7a3db1eed59d0efdb53379ae3c4268215c"
+  },
+  "build": {
+    "workflow": "c54bc251-feb9-425e-b09d-75c40743b1df",
+    "build_sha256": "878466d993e4c4a2626dfa8dea6b4f2113d7e46ea57dc33e2e021d6ab6a855eb",
+    "source": "6737bf0462f351d8bbd3927ac2a05eb7c5d93ff4",
+    "snapshot": "94b8a1d946da921832a5dc6a5bed6406681174f947318839764bd392ef318e0f",
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "fmt",
+          "--manifest-path",
+          "apps/openmhd-mpi/Cargo.toml",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0
+      },
+      {
+        "command": [
+          "mpiexec",
+          "--version"
+        ],
+        "sha256": "0a64e83bf7b04e178aa33c6ba6526c6b39c1829f135b35d3fca9c2bb12a5a1de",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "--manifest-path",
+          "apps/openmhd-mpi/Cargo.toml",
+          "--locked",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "sha256": "3e556649791bfd82bbe93087c9a9134c177a6556672d88d1e0c9d79301851e3e",
+        "status": 0
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--manifest-path",
+          "apps/openmhd-mpi/Cargo.toml",
+          "--locked",
+          "--release",
+          "--example",
+          "adaptive-mpi"
+        ],
+        "sha256": "c12786f1be3f2e3ab695257b02a33d50f3012de3c6413373aeafd583f7145eda",
+        "status": 0
+      },
+      {
+        "command": [
+          "ldd",
+          "adaptive-mpi"
+        ],
+        "sha256": "b07d3a0a4cd8256e88fce21486f922903935ff51f0de1263706f6b2f8511765f",
+        "status": 0
+      }
+    ],
+    "tests": {
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    "test_environment": {}
+  },
+  "segments": {
+    "sp": {
+      "case": {
+        "binary": "ed3f07b7638fc5240a5fc7ed383337fbb5deae629f8d8c340e404e5adf0d0c55",
+        "parent": "c54bc251-feb9-425e-b09d-75c40743b1df",
+        "ranks": 0,
+        "script": "f259a0c94ef98fdd27a5308b50042d7a3db1eed59d0efdb53379ae3c4268215c",
+        "source": "6737bf0462f351d8bbd3927ac2a05eb7c5d93ff4",
+        "stop": "pending"
+      },
+      "seconds": 32.461937142012175,
+      "checkpoint": "a3269215a83086bbb3ed729cfcd22e6141e57ef26128da4c031ef581c7dbd3a5",
+      "rows": [],
+      "stderr": "",
+      "workflow": "38e42095-4c00-4fc1-b87b-04fd7073f59c"
+    },
+    "prefix": {
+      "case": {
+        "binary": "ed3f07b7638fc5240a5fc7ed383337fbb5deae629f8d8c340e404e5adf0d0c55",
+        "parent": "c54bc251-feb9-425e-b09d-75c40743b1df",
+        "ranks": 2,
+        "script": "f259a0c94ef98fdd27a5308b50042d7a3db1eed59d0efdb53379ae3c4268215c",
+        "source": "6737bf0462f351d8bbd3927ac2a05eb7c5d93ff4",
+        "stop": "pending"
+      },
+      "seconds": 32.14817605202552,
+      "checkpoint": "a3269215a83086bbb3ed729cfcd22e6141e57ef26128da4c031ef581c7dbd3a5",
+      "rows": [
+        "ADAPT 1 2 2 544 84100 32 0.9978634205950245 0.000000000000000512217898274506 0.00000000000000043059352167489 1090 1",
+        "ADAPT 0 2 2 546 83792 32 0.9978634205950245 0.000000000000000512217898274506 0.00000000000000043059352167489 1090 1"
+      ],
+      "stderr": "",
+      "workflow": "da8a5fdf-afb0-43b8-b7c4-9b5fc4a80aa9"
+    },
+    "serial": {
+      "case": {
+        "binary": "ed3f07b7638fc5240a5fc7ed383337fbb5deae629f8d8c340e404e5adf0d0c55",
+        "parent": "c54bc251-feb9-425e-b09d-75c40743b1df",
+        "ranks": 0,
+        "script": "f259a0c94ef98fdd27a5308b50042d7a3db1eed59d0efdb53379ae3c4268215c",
+        "source": "6737bf0462f351d8bbd3927ac2a05eb7c5d93ff4",
+        "stop": "end"
+      },
+      "seconds": 133.76335923100123,
+      "checkpoint": "83b7120e01e7509f59f0d726d132d0f432f8cc6c4512b4de18cc644a8e3c6f23",
+      "rows": [],
+      "stderr": "",
+      "workflow": "3b5274f3-33a7-4907-91b2-fc1bf77683c0"
+    },
+    "direct": {
+      "case": {
+        "binary": "ed3f07b7638fc5240a5fc7ed383337fbb5deae629f8d8c340e404e5adf0d0c55",
+        "parent": "c54bc251-feb9-425e-b09d-75c40743b1df",
+        "ranks": 4,
+        "script": "f259a0c94ef98fdd27a5308b50042d7a3db1eed59d0efdb53379ae3c4268215c",
+        "source": "6737bf0462f351d8bbd3927ac2a05eb7c5d93ff4",
+        "stop": "end"
+      },
+      "seconds": 133.1436751689762,
+      "checkpoint": "83b7120e01e7509f59f0d726d132d0f432f8cc6c4512b4de18cc644a8e3c6f23",
+      "rows": [
+        "ADAPT 1 4 16 2160 1000768 0 0.9978604975566158 0.000000000000001639096712868648 0.00000000000000044406563239861223 8656 4",
+        "ADAPT 2 4 16 2160 1000768 0 0.9978604975566158 0.000000000000001639096712868648 0.00000000000000044406563239861223 8656 4",
+        "ADAPT 3 4 16 2160 1000768 0 0.9978604975566158 0.000000000000001639096712868648 0.00000000000000044406563239861223 8656 4",
+        "ADAPT 0 4 16 2176 998304 0 0.9978604975566158 0.000000000000001639096712868648 0.00000000000000044406563239861223 8656 4"
+      ],
+      "stderr": "",
+      "workflow": "2c79b19e-096b-45a7-b606-7da01bed9968"
+    },
+    "restart": {
+      "case": {
+        "binary": "ed3f07b7638fc5240a5fc7ed383337fbb5deae629f8d8c340e404e5adf0d0c55",
+        "parent": "c54bc251-feb9-425e-b09d-75c40743b1df",
+        "pending": "a3269215a83086bbb3ed729cfcd22e6141e57ef26128da4c031ef581c7dbd3a5",
+        "predecessor": "da8a5fdf-afb0-43b8-b7c4-9b5fc4a80aa9",
+        "ranks": 4,
+        "script": "f259a0c94ef98fdd27a5308b50042d7a3db1eed59d0efdb53379ae3c4268215c",
+        "source": "6737bf0462f351d8bbd3927ac2a05eb7c5d93ff4",
+        "stop": "end"
+      },
+      "seconds": 224.43125553801656,
+      "checkpoint": "83b7120e01e7509f59f0d726d132d0f432f8cc6c4512b4de18cc644a8e3c6f23",
+      "rows": [
+        "ADAPT 1 4 14 1888 874748 0 0.9978604975566158 0.000000000000001639096712868648 0.00000000000000044406563239861223 7566 3",
+        "ADAPT 2 4 14 1888 874748 0 0.9978604975566158 0.000000000000001639096712868648 0.00000000000000044406563239861223 7566 3",
+        "ADAPT 3 4 14 1888 874748 0 0.9978604975566158 0.000000000000001639096712868648 0.00000000000000044406563239861223 7566 3",
+        "ADAPT 0 4 14 1902 872592 0 0.9978604975566158 0.000000000000001639096712868648 0.00000000000000044406563239861223 7566 3"
+      ],
+      "stderr": "",
+      "workflow": "69a94dd5-2fc3-485b-b7d2-69c62cc6a1b1"
+    }
+  },
+  "work": {
+    "prefix": [
+      2,
+      32,
+      1090,
+      1
+    ],
+    "direct": [
+      16,
+      0,
+      8656,
+      4
+    ],
+    "restart": [
+      14,
+      0,
+      7566,
+      3
+    ]
+  },
+  "balanced": true
+}
