@@ -415,7 +415,8 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - [ ] Distribute the geometry catalogue and the remaining globally gathered stages, and measure inter-node performance on Slurm.
   The local periodic tessellator uses Rayon for owner clipping and cell closure. The combined changes reduced time for the first tessellation from 806.25 to 301.48 seconds in a matched eight-thread C02 trial on a $32^3$ jittered rigid mesh. Reusing the exact plane minors reduced the same measured phase from 191.85 to 185.11 seconds in a separate matched allocation. On $16^3$, the optimized executable took 61.95 seconds at one thread and 11.51 seconds at eight threads, with identical scientific stage records and checkpoint digests. [Certified periodic search](../benchmarks/m2/alfven/README.md#tighter-certified-periodic-search) · [Exact plane intersections and thread scaling](../benchmarks/m2/alfven/README.md#reusing-exact-plane-minors).
 - [x] Forecast time-bin workload from cell caps and canonical faces for one 3D field epoch.
-- [ ] Advance a coupled 3D step across ranks. Exchange passive states, rates, timestep metadata and pending registers when stepping asynchronously. Verify ownership migration and restart between rank layouts.
+- [x] [Advance synchronized gas and particle controls across ranks](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-comparison). Two 8³ cases reproduced serial results across layouts and restarted at 2 → 4 and 96 → 8 ranks with the same physical time. Cell state, the tree and particle storage are replicated.
+- [ ] Advance a distributed moving 3D MHD step with local storage. Exchange passive states, rates, timestep metadata and pending registers when stepping asynchronously. Verify ownership migration and restart between rank layouts.
 
 **Gate for this stage.** On the registered layouts, final states, checkpoints and conserved quantities reproduce the serial calculation. The coupled 3D moving-MHD physical gates remain in M2.
 
@@ -424,7 +425,8 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - [ ] Adaptive cell insertion/removal and conservative remapping.
 - [ ] A transfer and mean-field consistency during topology changes.
 - [ ] Hierarchical local timesteps and deferred flux accounting ([#14](https://github.com/arm2arm/openmhd-rs-/issues/14)). [Draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100) has fixed-metric dyadic steps. Retain the original cap-ladder failures under [#104](https://github.com/arm2arm/openmhd-rs-/issues/104) and the separate passing clock-halving runs. Require sustained mixed clocks, moving metrics and restart coverage. The shared and local pressure-blended vortices both miss the independent reference under [#105](https://github.com/arm2arm/openmhd-rs-/issues/105).
-- [ ] Qualify self-gravity for combined gas and particles, including work and potential energy. The [fixed periodic prototype](../benchmarks/gravity/gas-blob/README.md) and [magnetized pair](../benchmarks/gravity/gas-blob/MAGNETIC.md) cover a limited source check. Collapse remains gated on core MHD.
+- [x] Measure gas and particle work and periodic potential energy in a [shared-clock, fixed-grid control](../benchmarks/cosmology/coupled-box/RESULTS.md#static-force-and-gravitational-work).
+- [ ] Qualify self-gravity for combined gas and particles on moving meshes, including work and potential energy. The [fixed periodic prototype](../benchmarks/gravity/gas-blob/README.md) and [magnetized pair](../benchmarks/gravity/gas-blob/MAGNETIC.md) cover a limited source check. Collapse remains gated on core MHD.
 - [ ] MRI and magnetic collapse cases with necessary boundary physics.
 
 **Gate:** adaptive and global-step comparisons show controlled error and budget consistency.
@@ -594,7 +596,7 @@ curl, mean magnetic field, energy and independent divergence operators.
 For gravity, compute long-range modes with periodic PM and the complementary
 short-range force with a Barnes–Hut octree, including a quadrupole
 comparison. Check reciprocal impulses, potential derivatives and mixed
-clocks against exact short-range sums before coupling gas and dark matter.
+clocks against exact short-range sums before attempting adaptive collapse.
 
 The intermediate comparisons below have separate gates. The [first
 protocol](../benchmarks/cosmology/coupled-box/README.md) covers the fixed,

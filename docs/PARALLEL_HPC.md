@@ -2,6 +2,14 @@
 
 OpenMHD-RS can run a simulation on MPI ranks, with one Rayon thread pool per rank. The original Rust entry points default to one thread. Independent REANA workflows exercise separate cases. Each MPI case launches real ranks working on the **same** physical problem. [Measurement protocol](../reana/m3/mpi_matrix.py) · [REANA execution policy](REANA.md).
 
+The [3D gas and particle example](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-comparison)
+now has two Newton comparisons on 96 cores. The small synchronized
+tests exercise Peano–Hilbert face ownership, reciprocal tree work and
+cross-layout restart. The gravity reduction can change the last bits
+when layouts change. Its rank-zero FFT and replicated arrays remain
+scaling limits. The timings below for the main MPI executable cover
+different kernels.
+
 ## Run a hybrid case
 
 Build the MPI executable against the MPI implementation used by your launcher. The standalone Cargo manifest keeps the serial workspace usable on a machine without MPI. Building it requires a C toolchain, `mpicc`, the corresponding MPI library and libclang for the Rust bindings. The REANA build records Rust 1.85.1 and MPICH 4.3.2. [MPI package](../apps/openmhd-mpi/Cargo.toml) · [Build recipe](../reana/m3/mpi_build.py).

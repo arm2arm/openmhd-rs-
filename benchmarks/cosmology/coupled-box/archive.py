@@ -122,7 +122,7 @@ if __name__ == '__main__':
     parser.add_argument('--import-mpi', type=Path, nargs='+', help='Slurm measurements.json files')
     args = parser.parse_args()
     histories = trajectories(args.pack)
-    for case in ('offset',):
+    for case in ('offset', 'mode'):
         path = ROOT/SECOND/f'mpi-{case}.json.gz'
         if args.import_mpi:
             (data,) = [d for d in map(read, args.import_mpi) if d['case'][0] == case]

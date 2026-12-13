@@ -102,14 +102,33 @@ with twelve threads each, and 2 → 4 and 96 → 8 rank restarts at step four.
 It checks every conserved gas integral divided by its reference cell mass
 and each periodic particle position and canonical momentum component.
 
-The [static offset comparison](../../../tests/reference/c2_coupled_box/7cb8b2f6f0/mpi-offset.json.gz)
-passed on both nodes. The largest differences were 3.59 × 10⁻¹⁶ for
-gas and 2.61 × 10⁻¹⁸ for particles. The 96 × 1 and 8 × 12 runs received
-360.7 MB and 26.5 MB of aggregate recorded face traffic, respectively.
-The largest measured rank times were 1.60 and 1.14 seconds. Launch
-and teardown made the corresponding job steps 7.18 and 37.51 seconds.
-These 8³ comparisons measure reproducibility. They cannot establish
-a production scaling curve.
+Both two-node jobs passed all seven layouts or continuations. The
+maxima below include the intermediate and final comparisons and both
+layout changes. The independent archive check also compares every
+recorded scalar to the REANA history, resetting interval diagnostics
+at the initial sample of a restart.
+
+| Case on `7cb8b2f6f0` | Gas maximum | Particle maximum | Maximum scalar difference vs REANA |
+| --- | ---: | ---: | ---: |
+| [Static offset](../../../tests/reference/c2_coupled_box/7cb8b2f6f0/mpi-offset.json.gz) | 3.59 × 10⁻¹⁶ | 2.60 × 10⁻¹⁸ | 1.55 × 10⁻¹⁶ |
+| [Growing mode](../../../tests/reference/c2_coupled_box/7cb8b2f6f0/mpi-mode.json.gz) | 9.60 × 10⁻¹⁹ | 5.01 × 10⁻¹⁹ | 1.79 × 10⁻¹⁷ |
+
+| Case | Ranks × threads | Max rank time | Slurm step | Peak/mean face work | Peak/mean covered pairs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Static offset | 96 × 1 | 1.60 s | 7.18 s | 1.188 | 1.539 |
+| Static offset | 8 × 12 | 1.14 s | 37.51 s | 1.010 | 1.394 |
+| Growing mode | 96 × 1 | 1.55 s | 7.18 s | 1.188 | 1.487 |
+| Growing mode | 8 × 12 | 1.10 s | 37.36 s | 1.010 | 1.015 |
+
+The 96 × 1 and 8 × 12 runs received 360.7 MB and 26.5 MB of aggregate
+recorded face traffic respectively in each case. This counter excludes
+the force reductions and MPI overhead. The hybrid runs spent less time
+inside the measured solver. Slurm launch and teardown dominated the
+short steps. Slurm also warned about the 12-thread steps within a
+single-CPU-per-task allocation. The driver verified disjoint 12-core
+bindings and 48 active cores on each node. Measure sustained workloads
+and separate allocations before selecting a default. These 8³
+comparisons cannot establish production scaling.
 
 ## Reproduce the review
 
