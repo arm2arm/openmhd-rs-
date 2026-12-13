@@ -43,3 +43,39 @@ edit using both the deposited energy and the estimate with the
 assignment diagonal removed. These jumps are measured separately
 from mechanical work. No tolerance for a physical collapse or
 gravitational energy qualification is inferred from this diagnostic.
+
+## Retained PM sources
+
+The first five controls at `d32b132d95` passed the dynamical and
+restart checks. The largest absolute deposited PM energy jump was
+8.42e−4 at a remap. It also occurred with the kicks disabled. Removing
+the self terms still gave a 4.57e−4 pair energy jump. The fixed-count
+control had zero discontinuity. Merely relocating the mass carriers
+during a change of cell count changes the discretized force problem.
+
+Register a second comparison as a project experiment. Keep the
+original 64 gas quadrature sites and give every cell a row of
+nonnegative mass fractions W with unit sum. Initially W is the
+identity. For an edit, carry fractions with each actual mass transfer.
+Mix the contributions by mass at each receiver. Keep quadrature
+positions fixed throughout the edit. The deposited mass at site j
+is Σᵢ Wᵢⱼ mᵢ. Return accelerations by the transpose of that map,
+gᵢ = Σⱼ Wᵢⱼ gⱼ. Then the gas impulse computed on either representation
+is the same. A carrier keeps its own self term across edits.
+
+Between edits, hold W fixed through the hydro window. Drift each site
+with the mean displacement of contributing cell centroids, weighted by
+the opening contributions Wᵢⱼ mᵢ, using unwrapped positions. Deposit
+the new hydro masses at the closing positions before both closing
+kicks. Include all rows and site locations in the combined checkpoint.
+This dense reference with 64 sites tests consistency for short
+intervals. It cannot provide additional force resolution by splitting
+a cell. Resampling and long-term quadrature error are open.
+
+After the two release tests, repeat all five controls in the
+`retained` profile and repeat the original `mixed` and `fixed` with
+`rest` on the same release. Apply all previous diagnostics. Require
+each carrier mass to change by at most 1e−13 at each edit and both PM
+energy jumps to stay below 1e−12. Require the no-edit controls to
+agree to 1e−12 in the physical state diagnostics. Compare total
+energy drift over time separately. No thermal compensation is applied.

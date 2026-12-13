@@ -2,6 +2,9 @@
 //! collisionless sources. See benchmarks/m4/adaptation/GRAVITY.md.
 #[path = "../../mhd-vector-pot/examples/adaptive_mesh/fixture.rs"]
 mod fixture;
+#[path = "adaptive_gravity/sources.rs"]
+mod sources;
+use sources::Sources;
 
 use cosmology::{ComovingParticle as Particle, EntityId, ParticleId, ParticleMesh, Vec3};
 use fixture::DT;
@@ -27,7 +30,16 @@ fn initial() -> Result<Vec<Particle>> {
         .collect()
 }
 
-fn catalog(gas: &PeriodicMhd3, dm: &[Particle]) -> Result<Vec<Particle>> {
+fn catalog(
+    gas: &PeriodicMhd3,
+    dm: &[Particle],
+    sources: Option<&Sources>,
+) -> Result<Vec<Particle>> {
+    if let Some(map) = sources {
+        let mut list = map.particles(gas)?;
+        list.extend_from_slice(dm);
+        return Ok(list);
+    }
     let mut list = Vec::with_capacity(gas.cells().len() + dm.len());
     for (c, s) in gas.geometry().cells().iter().zip(gas.cells()) {
         let x = std::array::from_fn(|k| {
@@ -61,9 +73,14 @@ fn kick(p: Particle, g: Vec3, drift: bool) -> Result<(Particle, f64)> {
     ))
 }
 
-fn checkpoint(gas: &AdaptiveSteps3, dm: &[Particle], window: usize) -> Result<Vec<u8>> {
+fn checkpoint(
+    gas: &AdaptiveSteps3,
+    dm: &[Particle],
+    sources: Option<&Sources>,
+    window: usize,
+) -> Result<Vec<u8>> {
     let mut w = Encoder::new();
-    w.bytes(b"joint-pm-v1");
+    w.bytes(b"joint-pm-v2");
     w.usize(window);
     w.usize(dm.len());
     for p in dm {
@@ -73,13 +90,17 @@ fn checkpoint(gas: &AdaptiveSteps3, dm: &[Particle], window: usize) -> Result<Ve
         w.floats(&p.position());
         w.floats(&p.canonical_momentum());
     }
+    w.boolean(sources.is_some());
+    if let Some(s) = sources {
+        s.encode(&mut w);
+    }
     gas.checkpoint_bytes(&w.finish())
 }
 
-fn resume(data: &[u8], window: usize) -> Result<(AdaptiveSteps3, Vec<Particle>)> {
+fn resume(data: &[u8], window: usize) -> Result<(AdaptiveSteps3, Vec<Particle>, Option<Sources>)> {
     let (gas, bytes) = AdaptiveSteps3::from_checkpoint(data)?;
     let mut r = Decoder::new(&bytes);
-    if r.bytes()? != b"joint-pm-v1"
+    if r.bytes()? != b"joint-pm-v2"
         || r.usize()? != window
         || r.usize()? != N
         || !gas.is_synchronized()
@@ -100,15 +121,26 @@ fn resume(data: &[u8], window: usize) -> Result<(AdaptiveSteps3, Vec<Particle>)>
             r.floats()?,
         )?);
     }
+    let sources = if r.boolean()? {
+        Some(Sources::decode(&mut r, gas.synchronized())?)
+    } else {
+        None
+    };
     r.finish()?;
-    if checkpoint(&gas, &dm, window)? != data {
+    if checkpoint(&gas, &dm, sources.as_ref(), window)? != data {
         return Err("joint restart differs".into());
     }
-    Ok((gas, dm))
+    Ok((gas, dm, sources))
 }
 
-fn snapshot(label: &str, mesh: &ParticleMesh, gas: &PeriodicMhd3, dm: &[Particle]) -> Result<()> {
-    let energy = mesh.mesh_energy(&catalog(gas, dm)?, 1.)?;
+fn snapshot(
+    label: &str,
+    mesh: &ParticleMesh,
+    gas: &PeriodicMhd3,
+    dm: &[Particle],
+    sources: Option<&Sources>,
+) -> Result<()> {
+    let energy = mesh.mesh_energy(&catalog(gas, dm, sources)?, 1.)?;
     let mut hydro = [0.; 5];
     let mut dark = [0.; 5];
     let mut mean = [0.; 3];
@@ -147,34 +179,55 @@ fn snapshot(label: &str, mesh: &ParticleMesh, gas: &PeriodicMhd3, dm: &[Particle
     Ok(())
 }
 
-fn execute(mode: &str) -> Result<()> {
+fn execute(mode: &str, retain: bool) -> Result<()> {
     let mesh = ParticleMesh::new(8, 1.)?;
     let mut gas = fixture::setup(4, mode, [0.; 3])?;
     let mut dm = initial()?;
-    snapshot("START", &mesh, gas.synchronized(), &dm)?;
+    let mut sources = retain
+        .then(|| Sources::new(gas.synchronized()))
+        .transpose()?;
+    snapshot("START", &mesh, gas.synchronized(), &dm, sources.as_ref())?;
     for window in 0..4 {
-        if mode != "fixed" && fixture::edit(&mut gas, window)?.len() != 1 {
-            return Err("expected one gas edit".into());
+        if mode != "fixed" {
+            let old = sources::before(gas.synchronized());
+            let edits = fixture::edit(&mut gas, window)?;
+            let [edit] = edits.as_slice() else {
+                return Err("expected one gas edit".into());
+            };
+            if let Some(s) = &mut sources {
+                s.update(&old, gas.synchronized(), edit)?;
+            }
         }
-        snapshot("EDIT", &mesh, gas.synchronized(), &dm)?;
+        snapshot("EDIT", &mesh, gas.synchronized(), &dm, sources.as_ref())?;
+        let mut next = sources.clone();
+        let initial = sources::before(gas.synchronized());
         let mut trial = dm.clone();
         let mut calls = 0;
         let mut work = 0.;
         let report = gas.advance_kdk(DT, |sim| {
-            let all = catalog(sim, &trial)?;
+            if calls == 1 {
+                if let Some(s) = &mut next {
+                    s.drift(&initial, sim)?;
+                }
+            }
+            let all = catalog(sim, &trial, next.as_ref())?;
             let mut field = if mode == "off" {
                 vec![[0.; 3]; all.len()]
             } else {
                 mesh.forces(&all, 1.)?
             };
-            for (p, g) in trial.iter_mut().zip(field.drain(sim.cells().len()..)) {
+            for (p, g) in trial.iter_mut().zip(field.drain(all.len() - N..)) {
                 let (next, w) = kick(*p, g, calls == 0)?;
                 work += w;
                 *p = next;
             }
             calls += 1;
-            Ok(field)
+            match &next {
+                Some(s) => s.gather(sim, &field),
+                None => Ok(field),
+            }
         })?;
+        sources = next;
         dm = trial;
         let mut mixed = 0;
         let mut gcl = 0_f64;
@@ -189,11 +242,11 @@ fn execute(mode: &str) -> Result<()> {
         println!(
             "KDK {calls} {mixed} {gcl:.17e} {projection:.17e} {hydro:.17e} {work:.17e} {residual:.17e}"
         );
-        snapshot("END", &mesh, gas.synchronized(), &dm)?;
-        let saved = checkpoint(&gas, &dm, window + 1)?;
+        snapshot("END", &mesh, gas.synchronized(), &dm, sources.as_ref())?;
+        let saved = checkpoint(&gas, &dm, sources.as_ref(), window + 1)?;
         println!("HASH {:02x?}", mhd_io::digest(&[&saved]));
         if mode == "resume" && window == 1 {
-            (gas, dm) = resume(&saved, window + 1)?;
+            (gas, dm, sources) = resume(&saved, window + 1)?;
         }
     }
     if !gas.is_finished() {
@@ -205,22 +258,66 @@ fn execute(mode: &str) -> Result<()> {
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let [mode, n, frame, threads] = args.as_slice() else {
-        return Err("expected mode 4 rest threads".into());
+        return Err("expected mode 4 rest|retained threads".into());
     };
     if !matches!(
         mode.as_str(),
         "fixed" | "mixed" | "resume" | "equal" | "off"
     ) || n != "4"
-        || frame != "rest"
+        || !matches!(frame.as_str(), "rest" | "retained")
     {
         return Err("unregistered joint run".into());
     }
-    moving_mesh::parallel::with_threads(threads.parse()?, || execute(mode))?
+    moving_mesh::parallel::with_threads(threads.parse()?, || execute(mode, frame == "retained"))?
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn deposit_and_gather_are_transposes_across_two_edits() -> Result<()> {
+        let mut gas = fixture::setup(4, "mixed", [0.; 3])?;
+        let mut map = Sources::new(gas.synchronized())?;
+        let initial = map.particles(gas.synchronized())?;
+        let force = (0..N)
+            .map(|i| [i as f64 / 31., -0.5, (i as f64).cos()])
+            .collect::<Vec<_>>();
+        for i in 0..2 {
+            let old = sources::before(gas.synchronized());
+            let edits = fixture::edit(&mut gas, i)?;
+            let s = gas.synchronized();
+            map.update(&old, s, &edits[0])?;
+            let particles = map.particles(s)?;
+            let field = map.gather(s, &force)?;
+            for (p, q) in initial.iter().zip(&particles) {
+                assert_eq!(p.position(), q.position());
+                assert!((p.mass() - q.mass()).abs() < 1e-14);
+            }
+            for k in 0..3 {
+                let a = particles
+                    .iter()
+                    .zip(&force)
+                    .map(|(p, g)| p.mass() * g[k])
+                    .sum::<f64>();
+                let b = s
+                    .cells()
+                    .iter()
+                    .zip(&field)
+                    .map(|(p, g)| p.conserved[0] * g[k])
+                    .sum::<f64>();
+                assert!((a - b).abs() < 1e-13);
+            }
+            let mut w = Encoder::new();
+            map.encode(&mut w);
+            let bytes = w.finish();
+            let mut r = Decoder::new(&bytes);
+            map = Sources::decode(&mut r, s)?;
+            r.finish()?;
+            assert_eq!(particles, map.particles(s)?);
+        }
+        Ok(())
+    }
+
     #[test]
     fn opening_drifts_once_and_both_impulses_do_work() -> Result<()> {
         let p = initial()?[0];
