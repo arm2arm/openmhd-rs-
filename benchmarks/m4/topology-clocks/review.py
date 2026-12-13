@@ -20,7 +20,7 @@ def numbers(fields, count):
 def read_trace(data):
     lines = data.decode().splitlines()
     tag, path, field, frame = lines[-1].split()
-    require(tag == "PASS" and frame in ("rest", "boost"), "incomplete run")
+    require(tag == "PASS" and frame in ("rest", "boost", "sync"), "incomplete run")
     require(field in ("uniform", "wave"), "field")
     require(path in ("smooth", "birth", "death", "cross", "shear", "offset", "fluid", "lloyd"),
             "path")
@@ -33,14 +33,17 @@ def read_trace(data):
             level, steps, births, deaths, commits, mixed, deferred = map(int, x[:7])
             residual, uniform, gcl = numbers(x[7:], 3)
             require(level == len(branches) + 8 and steps >= 2**level, "clock coverage")
-            require(mixed > 0 and 0 < commits < 27 * steps, "inactive cells")
+            if frame == "sync":
+                require(mixed == deferred == 0 and commits == 27 * steps, "shared clock")
+            else:
+                require(mixed > 0 and 0 < commits < 27 * steps, "inactive cells")
             require(0 <= deferred <= steps * 27 - commits, "deferred count")
             require(0 <= residual <= 1e-10 and 0 <= uniform <= 1e-10 and 0 <= gcl <= 1e-12,
                     "budget, free stream or geometry")
             if path == "smooth":
                 require(births == deaths == 0, "smooth topology")
             else:
-                require(deferred > 0, "empty deferred register")
+                require(frame == "sync" or deferred > 0, "empty deferred register")
                 require(path == "birth" or deaths > 0, "missing retirement")
                 require(path == "death" or births > 0, "missing insertion")
             branches.append(dict(level=level, steps=steps, births=births, deaths=deaths,
@@ -58,13 +61,16 @@ def read_trace(data):
             pairs.append(dict(zip(("signed", "gas", "field"), values)))
         elif tag == "CELL":
             require(int(x[0]) == len(cells), "cell order")
-            values = numbers(x[1:], 11)
+            # The first diagnostic revision recorded the primitives and
+            # divergence only. Paired clock comparisons also need A and phi.
+            values = numbers(x[1:], 11 if len(x) == 12 else 15)
+            require(not cells or len(cells[0]) == len(values), "mixed state format")
             require(min(values[:2]) > 0, "cell positivity")
             cells.append(values)
         else:
             raise ValueError("unexpected record " + tag)
     require(len(cells) == 27 and len(branches) == 3 and len(pairs) == 2, "missing evidence")
-    if path in ("offset", "fluid", "lloyd"):
+    if path in ("offset", "fluid", "lloyd") and frame != "sync":
         require(all(b.get("contacts", 0) > 0 for b in branches), "no pending contact")
     if any("contacts" in b for b in branches):
         require(all("contacts" in b for b in branches), "missing contact level")
@@ -82,19 +88,30 @@ def compare(traces):
         results[name], rows[name] = case, cells
     require(bool(results), "empty result")
     for name in sorted(rows):
-        if not name.endswith("-boost"):
+        stem, kind = name.rsplit("-", 1)
+        if kind == "rest":
             continue
-        rest = name[:-5] + "rest"
+        rest = stem + "-rest"
         require(rest in rows, "missing rest frame")
         delta = max(abs(a - b) for r, s in zip(rows[rest], rows[name])
                     for a, b in zip(r[:8], s[:8]))
-        results[name]["boost_max"] = delta
-        results[name]["boost_passed"] = delta <= 1e-8
+        if kind == "sync":
+            require(len(rows[rest][0]) == len(rows[name][0]) == 15, "missing A or phi")
+            for a, b in zip(results[rest]["branches"], results[name]["branches"]):
+                require(all(a[k] == b[k] for k in ("steps", "births", "deaths")),
+                        "different contact histories")
+            gauge = max(abs(a-b) for r, s in zip(rows[rest], rows[name])
+                        for a, b in zip(r[11:], s[11:]))
+            results[name]["potential_and_cleaning_max"] = gauge
+            delta = max(delta, gauge)
+        results[name][kind + "_max"] = delta
+        results[name][kind + "_passed"] = delta <= 1e-8
     return results
 
 
 if __name__ == "__main__":
     result = compare(Path(name).read_bytes() for name in sys.argv[1:])
     print(json.dumps(result, indent=2, allow_nan=False, sort_keys=True))
-    if any(not entry.get("boost_passed", True) for entry in result.values()):
+    if any(not entry.get(k, True) for entry in result.values()
+           for k in ("boost_passed", "sync_passed")):
         raise SystemExit(1)

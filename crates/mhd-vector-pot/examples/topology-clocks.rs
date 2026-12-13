@@ -153,15 +153,15 @@ impl Audit {
         uniform: bool,
         boost: Vec3,
     ) -> Result<()> {
-        let clocks = step.clocks.as_ref().ok_or("missing local clock trace")?;
+        let clocks = step.clocks.as_ref();
         if self.tick != step.interval.begin.tick {
             return Err("history gap".into());
         }
         self.tick = step.interval.end.tick;
         self.intervals += 1;
-        self.births += clocks.births;
-        self.deaths += clocks.deaths;
-        self.mixed += clocks.mixed_faces;
+        if let Some(clocks) = clocks {
+            self.mixed += clocks.mixed_faces;
+        }
         let ids: BTreeMap<_, _> = state
             .geometry()
             .cells()
@@ -173,13 +173,17 @@ impl Audit {
             let FaceKey3::Interior { lo, hi, .. } = face else {
                 return Err("wall".into());
             };
+            self.births += usize::from(r.old.area == 0. && r.predictor.area > 0.);
+            self.deaths += usize::from(r.old.area > 0. && r.predictor.area == 0.);
             if lo == hi {
                 continue;
             }
             if (r.old.area == 0.) != (r.predictor.area == 0.)
-                && [ids[lo], ids[hi]]
-                    .iter()
-                    .any(|&i| !clocks.committed[i] && clocks.pending[i] != [0.; 5])
+                && clocks.is_some_and(|clocks| {
+                    [ids[lo], ids[hi]]
+                        .iter()
+                        .any(|&i| !clocks.committed[i] && clocks.pending[i] != [0.; 5])
+                })
             {
                 self.deferred_contacts += 1;
             }
@@ -194,6 +198,8 @@ impl Audit {
         }
         let scales = state.conservation_scales();
         for (i, c) in state.cells().iter().enumerate() {
+            let committed = clocks.is_none_or(|c| c.committed[i]);
+            let pending = clocks.map_or([0.; 5], |c| c.pending[i]);
             for (k, scale) in scales.into_iter().enumerate() {
                 let expected = self.prev[i][k] + self.pending[i][k];
                 let error = (expected - c.conserved[k]).abs() / scale;
@@ -201,20 +207,16 @@ impl Audit {
                     return Err("face replay differs from gas".into());
                 }
                 self.max_error = self.max_error.max(error);
-                let wanted = if clocks.committed[i] {
-                    0.
-                } else {
-                    self.pending[i][k]
-                };
-                if (clocks.pending[i][k] - wanted).abs() > 1e-10 * scale {
+                let wanted = if committed { 0. } else { self.pending[i][k] };
+                if (pending[k] - wanted).abs() > 1e-10 * scale {
                     return Err("pending replay".into());
                 }
             }
-            if clocks.committed[i] {
+            if committed {
                 self.commits += 1;
                 self.prev[i] = c.conserved;
                 self.pending[i] = [0.; 5];
-            } else if clocks.pending[i] != [0.; 5] {
+            } else if pending != [0.; 5] {
                 self.deferred += 1;
             }
             if uniform {
@@ -243,13 +245,14 @@ impl Audit {
 
 fn run(path: &str, field: &str, chart: &str) -> Result<()> {
     let boost = match chart {
-        "rest" => [0.; 3],
+        "rest" | "sync" => [0.; 3],
         "boost" => [0.25, -0.125, 0.0625],
         _ => return Err("unknown frame".into()),
     };
     if !matches!(field, "uniform" | "wave") {
         return Err("unknown field".into());
     }
+    let sync = chart == "sync";
     let mut solver = start(path, field, boost)?;
     let parent = solver.checkpoint_bytes(TAG)?;
     let mut audits: [Audit; 3] = std::array::from_fn(|_| Audit {
@@ -264,6 +267,9 @@ fn run(path: &str, field: &str, chart: &str) -> Result<()> {
     });
     let histories = std::cell::RefCell::new(&mut audits);
     let record = |level: u8, step: &EventStep3, state: &PeriodicMhd3| {
+        if step.clocks.is_none() != sync {
+            return Err("unexpected time integrator".into());
+        }
         histories.borrow_mut()[usize::from(level - 8)].observe(
             step,
             state,
@@ -279,12 +285,16 @@ fn run(path: &str, field: &str, chart: &str) -> Result<()> {
             if a.intervals != r.branches[i].intervals
                 || a.max_uniform > 1e-10
                 || a.pending.iter().any(|p| *p != [0.; 5])
-                || a.mixed == 0
-                || a.commits >= a.intervals * 27
-                || (path != "smooth" && a.deferred == 0)
+                || (sync && (a.mixed != 0 || a.commits != a.intervals * 27 || a.deferred != 0))
+                || (!sync
+                    && (a.mixed == 0
+                        || a.commits >= a.intervals * 27
+                        || (path != "smooth" && a.deferred == 0)))
                 || (path != "smooth" && path != "death" && a.births == 0)
                 || (path != "smooth" && path != "birth" && a.deaths == 0)
-                || (matches!(path, "offset" | "fluid" | "lloyd") && a.deferred_contacts == 0)
+                || (!sync
+                    && matches!(path, "offset" | "fluid" | "lloyd")
+                    && a.deferred_contacts == 0)
             {
                 return Err(format!(
                     "coverage level {} births={} deaths={} deferred={} contacts={} uniform={}",
@@ -300,7 +310,9 @@ fn run(path: &str, field: &str, chart: &str) -> Result<()> {
         }
         Ok(())
     };
-    let result = if path == "smooth" {
+    let result = if sync {
+        solver.advance_reviewed_event(H, LIMITS, record, review)
+    } else if path == "smooth" {
         solver.advance_reviewed_local_event(H, LIMITS, record, review)
     } else {
         solver
@@ -360,6 +372,8 @@ fn run(path: &str, field: &str, chart: &str) -> Result<()> {
             .chain((0..3).map(|k| q.velocity[k] - boost[k]))
             .chain(q.magnetic)
             .chain([div.cell_ls[i], div.face_mean[i], div.face_limited[i]])
+            .chain(s.cells()[i].potential)
+            .chain([s.cells()[i].phi])
         {
             if !v.is_finite() {
                 return Err("nonfinite endpoint".into());

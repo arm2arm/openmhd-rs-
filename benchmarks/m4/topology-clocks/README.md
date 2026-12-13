@@ -81,3 +81,23 @@ incoming and outgoing analytic derivatives differ. The arriving Heun
 predictor uses the past side and the next step departs on the future
 side. Keep the same generators, velocities, trajectories and gates.
 Other magnetic profiles and the solver defaults remain unchanged.
+
+## Shared-clock comparison
+
+After the uniform controls, run `wave` with `rest`, `sync` and `boost` in
+separate jobs. The `sync` control uses the existing synchronized event
+solver and commits every owner at every guard. Compare on matching
+branches and require identical interval, birth and retirement counts.
+Require maximum absolute errors of at most 1e−8 between the local and
+shared endpoints for each gas primitive, magnetic component, vector
+potential component and cleaning scalar. The boost comparison uses
+the physical primitives alone, since the gauge is frame dependent.
+The last four numbers of the extended cell record are A and phi.
+
+```sh
+cargo build --locked --release -p mhd-vector-pot --example topology-clocks
+target/release/examples/topology-clocks offset wave rest 8 > rest.log
+target/release/examples/topology-clocks offset wave sync 8 > sync.log
+target/release/examples/topology-clocks offset wave boost 8 > boost.log
+python3 -B benchmarks/m4/topology-clocks/review.py rest.log sync.log boost.log
+```
