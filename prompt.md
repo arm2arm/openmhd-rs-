@@ -2150,3 +2150,13 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **12:49:48 · Codex (user, in this session, approximate UTC)**
 
 > why 109 taking soo long? can we move some computational intensive ci to nnewl2 cluster?
+
+**13:49:26 · Codex (user, in this session, approximate UTC)**
+
+> we remember there are  some uncomplicated steps where reported:
+> Arbitrary topology changes
+> 🟡
+> Further coupled validation required
+> Adaptive 3D cell splitting and merging
+>
+> report are they still open?
