@@ -4,10 +4,20 @@ use super::{
 };
 use mhd_io::{Decoder, Encoder};
 
+impl Setup {
+    fn protocol(self) -> &'static str {
+        if self.face_work {
+            "c2-fixed-face-work-v1"
+        } else {
+            "c2-fixed-treepm-v1"
+        }
+    }
+}
+
 impl State {
     pub(super) fn checkpoint(&self, setup: Setup) -> Result<Vec<u8>> {
         let mut data = Encoder::new();
-        data.string("c2-fixed-treepm-v1");
+        data.string(setup.protocol());
         data.string(&format!("{:?}", setup.case));
         data.usize(setup.side);
         data.usize(setup.pm);
@@ -29,7 +39,7 @@ impl State {
     pub(crate) fn restore(setup: Setup, bytes: &[u8]) -> Result<Self> {
         let (gas, data) = PeriodicMhd3::from_checkpoint(bytes)?;
         let mut d = Decoder::new(&data);
-        if d.string()? != "c2-fixed-treepm-v1"
+        if d.string()? != setup.protocol()
             || d.string()? != format!("{:?}", setup.case)
             || d.usize()? != setup.side
             || d.usize()? != setup.pm

@@ -224,7 +224,13 @@ fn impulse(list: &[Point], v: &[Vec3]) -> Vec3 {
         .fold([0.; 3], |p, (i, &a)| add(p, mul(a, i.mass())))
 }
 
-fn kick(gas: &mut PeriodicMhd3, dm: &mut [Point], force: &[Vec3], dt: f64) -> Result<f64> {
+fn kick(
+    gas: &mut PeriodicMhd3,
+    dm: &mut [Point],
+    force: &[Vec3],
+    dt: f64,
+    work: Option<&[f64]>,
+) -> Result<f64> {
     let n = gas.cells().len();
     if force.len() != n + dm.len() {
         return Err("force inventory".into());
@@ -235,13 +241,17 @@ fn kick(gas: &mut PeriodicMhd3, dm: &mut [Point], force: &[Vec3], dt: f64) -> Re
         let v = [x / m, y / m, z / m];
         previous.push((m, e, dt * m * dot(g, add(v, mul(g, 0.5 * dt)))));
     }
-    gas.kick_fixed_unmagnetized_gas(&force[..n], dt)?;
+    if let Some(w) = work {
+        gas.kick_fixed_unmagnetized_gas_with_work(&force[..n], dt, w)?;
+    } else {
+        gas.kick_fixed_unmagnetized_gas(&force[..n], dt)?;
+    }
     let mut residual = 0.;
-    for (c, (m, e, w)) in gas.cells().iter().zip(previous) {
+    for (i, (c, (m, e, w))) in gas.cells().iter().zip(previous).enumerate() {
         if c.conserved[0] != m {
             return Err("kick changed gas mass".into());
         }
-        residual += ((c.conserved[4] - e) - w).abs();
+        residual += ((c.conserved[4] - e) - work.map_or(w, |supplied| supplied[i])).abs();
     }
     for (p, &g) in dm.iter_mut().zip(&force[n..]) {
         let v = p.canonical_momentum();
@@ -287,13 +297,14 @@ pub(super) struct Setup {
     steps: usize,
     theta: f64,
     softening: f64,
+    face_work: bool,
 }
 
 impl Setup {
     pub(super) fn parse(args: &[String]) -> Result<(Self, &[String])> {
         let [name, n, m, s, t, tail @ ..] = args else {
             return Err(
-                "expected CASE SIDE PM STEPS THETA [--softening EPS] [resume CHECKPOINT]".into(),
+                "expected CASE SIDE PM STEPS THETA [--softening EPS] [--face-work] [resume CHECKPOINT]".into(),
             );
         };
         let case = match name.as_str() {
@@ -310,7 +321,12 @@ impl Setup {
             [flag] if flag == "--softening" => return Err("missing comoving softening".into()),
             _ => (DEFAULT_SOFTENING, tail),
         };
+        let (face_work, tail) = match tail {
+            [flag, rest @ ..] if flag == "--face-work" => (true, rest),
+            _ => (false, tail),
+        };
         let setup = Self {
+            face_work,
             case,
             side: n.parse()?,
             pm: m.parse()?,
@@ -399,7 +415,27 @@ impl State {
         exec: &impl Execution,
     ) -> Result<(Self, budget::Sample, budget::Work)> {
         let (before, dt, after) = setup.factors(self.step)?;
-        let mut residual = kick(&mut self.gas, &mut self.dm, &old.gravity.force, before)?;
+        // The first impulse predicts the velocity for the Riemann problem.
+        // Debit only its actual energy increment from the subsequent face work.
+        let mut pending = setup.face_work.then(|| {
+            self.gas
+                .cells()
+                .iter()
+                .map(|c| c.conserved[4])
+                .collect::<Vec<_>>()
+        });
+        let mut residual = kick(
+            &mut self.gas,
+            &mut self.dm,
+            &old.gravity.force,
+            before,
+            None,
+        )?;
+        if let Some(remaining) = pending.as_mut() {
+            for (w, c) in remaining.iter_mut().zip(self.gas.cells()) {
+                *w -= c.conserved[4];
+            }
+        }
         let fraction = dt / self.gas.timestep_limit();
         if !fraction.is_finite() || fraction > 1. {
             return Err("hydro clock exceeds CFL".into());
@@ -409,16 +445,20 @@ impl State {
         // Both components now have their endpoint masses and coordinates.
         // Velocity does not enter the force or the potential.
         let gravity = exec.field(mesh, &catalogue(&self.gas, &self.dm)?)?;
-        residual += kick(&mut self.gas, &mut self.dm, &gravity.force, after)?;
+        let a = setup.a(self.step);
+        let b = setup.a(self.step + 1);
+        let transport =
+            budget::Transport::from_faces(&report, old, &gravity, a, b, pending.as_deref_mut())?;
+        residual += kick(
+            &mut self.gas,
+            &mut self.dm,
+            &gravity.force,
+            after,
+            pending.as_deref(),
+        )?;
         let list = catalogue(&self.gas, &self.dm)?;
         let new = budget::Sample::new(&self.gas, list, gravity)?;
-        let mut work = budget::Work::measure(
-            &report,
-            old,
-            &new,
-            setup.a(self.step),
-            setup.a(self.step + 1),
-        )?;
+        let mut work = budget::Work::measure(transport, old, &new, a, b);
         work.kick_error = residual;
         work.cfl = fraction;
         self.step += 1;
@@ -479,6 +519,7 @@ mod tests {
             steps: 4,
             theta: 0.,
             softening: DEFAULT_SOFTENING,
+            face_work: false,
         }
     }
 

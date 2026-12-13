@@ -1526,6 +1526,28 @@ impl PeriodicMhd3 {
         acceleration: &[Vec3],
         duration: f64,
     ) -> Result<()> {
+        self.require_unmagnetized_kick()?;
+        self.kick_fixed_mhd(acceleration, duration)
+    }
+
+    /// Apply a synchronized fixed-grid impulse with supplied total-energy
+    /// increments in cell order. These are integrated work (not a rate or
+    /// a correction to kinetic work). Negative thermal energy rejects the
+    /// entire trial before any state, budget or staged rates are committed.
+    pub fn kick_fixed_unmagnetized_gas_with_work(
+        &mut self,
+        acceleration: &[Vec3],
+        duration: f64,
+        work: &[f64],
+    ) -> Result<()> {
+        self.require_unmagnetized_kick()?;
+        if work.len() != self.state.len() || work.iter().any(|w| !w.is_finite()) {
+            return Err("invalid gas work or count".into());
+        }
+        self.kick_fixed_sources(acceleration, duration, Some(work))
+    }
+
+    fn require_unmagnetized_kick(&self) -> Result<()> {
         if self.model.mean_field != [0.; 3]
             || self
                 .state
@@ -1534,7 +1556,7 @@ impl PeriodicMhd3 {
         {
             return Err("gas kick requires fixed-mesh unmagnetized total-energy gas".into());
         }
-        self.kick_fixed_mhd(acceleration, duration)
+        Ok(())
     }
 
     /// Synchronized source substep at fixed cell volumes, in geometry cell order.
@@ -1542,6 +1564,15 @@ impl PeriodicMhd3 {
     /// guide field stay fixed, so the existing reconstructed B is still valid.
     /// Recompute velocity-dependent rates and CFL before committing the trial.
     pub fn kick_fixed_mhd(&mut self, acceleration: &[Vec3], duration: f64) -> Result<()> {
+        self.kick_fixed_sources(acceleration, duration, None)
+    }
+
+    fn kick_fixed_sources(
+        &mut self,
+        acceleration: &[Vec3],
+        duration: f64,
+        supplied_work: Option<&[f64]>,
+    ) -> Result<()> {
         if !duration.is_finite() || duration <= 0. || acceleration.len() != self.state.len() {
             return Err("invalid gas kick duration or acceleration count".into());
         }
@@ -1553,14 +1584,17 @@ impl PeriodicMhd3 {
         }
         let mut trial = self.state.clone();
         let mut source = [0.; 5];
-        for (cell, &g) in trial.iter_mut().zip(acceleration) {
+        for (i, (cell, &g)) in trial.iter_mut().zip(acceleration).enumerate() {
             let q = &mut cell.conserved;
             let before = [q[1], q[2], q[3]];
             let impulse = g.map(|a| q[0] * (a * duration));
             let after = add(before, impulse);
             let mass = q[0];
-            let work =
-                0.5 * (dot(after, after.map(|p| p / mass)) - dot(before, before.map(|p| p / mass)));
+            let work = if let Some(w) = supplied_work {
+                w[i]
+            } else {
+                0.5 * (dot(after, after.map(|p| p / mass)) - dot(before, before.map(|p| p / mass)))
+            };
             q[1..4].copy_from_slice(&after);
             q[4] += work;
             source = add(source, [0., impulse[0], impulse[1], impulse[2], work]);

@@ -159,17 +159,29 @@ pub(super) struct Work {
     defect: f64,
 }
 
-impl Work {
-    pub fn measure(
+pub(super) struct Transport {
+    delta: Vec<f64>,
+    faces: f64,
+    transported: f64,
+}
+
+impl Transport {
+    /// Positive mass travels from lo to hi. Both neighbours get half the
+    /// downhill work. The hydro flux itself stays exactly antisymmetric.
+    pub fn from_faces(
         report: &StepReport3,
         old: &Sample,
-        new: &Sample,
+        new: &Field,
         a: f64,
         b: f64,
+        mut pending: Option<&mut [f64]>,
     ) -> Result<Self> {
         let n = old.list.len() / 2;
+        if new.potential.len() != old.list.len() || pending.as_ref().is_some_and(|p| p.len() != n) {
+            return Err("invalid face work inventory".into());
+        }
         let mut delta = vec![0.; n];
-        let phi = |i: usize| 0.5 * (a * old.gravity.potential[i] + b * new.gravity.potential[i]);
+        let phi = |i: usize| 0.5 * (a * old.gravity.potential[i] + b * new.potential[i]);
         let mut faces = 0.;
         let mut transported = 0.;
         for (key, row) in &report.corrector.exchanges {
@@ -187,10 +199,30 @@ impl Work {
             if l != r {
                 delta[l] -= row[0];
                 delta[r] += row[0];
-                faces += row[0] * (phi(l) - phi(r));
+                let work = row[0] * (phi(l) - phi(r));
+                faces += work;
+                if let Some(w) = pending.as_deref_mut() {
+                    w[l] += 0.5 * work;
+                    w[r] += 0.5 * work;
+                }
                 transported += row[0].abs();
             }
         }
+        Ok(Self {
+            delta,
+            faces,
+            transported,
+        })
+    }
+}
+
+impl Work {
+    pub fn measure(transport: Transport, old: &Sample, new: &Sample, a: f64, b: f64) -> Self {
+        let Transport {
+            delta,
+            faces,
+            transported,
+        } = transport;
         let face_error = delta
             .iter()
             .enumerate()
@@ -203,7 +235,7 @@ impl Work {
         let defect = gas
             + (new.dm_energy - old.dm_energy)
             + 0.5 * (a + b) * (new.potential_energy() - old.potential_energy());
-        Ok(Self {
+        Self {
             gas,
             faces,
             transported,
@@ -211,6 +243,94 @@ impl Work {
             expansion,
             defect,
             ..Self::default()
-        })
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::coupled::{Case, Serial};
+
+    #[test]
+    fn face_work_replaces_both_kicks_and_seals_the_choice() -> Result<()> {
+        let args = [
+            "offset",
+            "4",
+            "32",
+            "8",
+            "0",
+            "--softening",
+            "0.0625",
+            "--face-work",
+        ]
+        .map(str::to_owned);
+        let (opt, tail) = Setup::parse(&args)?;
+        assert!(opt.face_work && tail.is_empty());
+        let ordinary = Setup {
+            face_work: false,
+            ..opt
+        };
+        let m = opt.mesh()?;
+        let initial = State::initial(opt)?;
+        let first = initial.evaluate(&m, &Serial)?;
+        let bytes = initial.checkpoint(opt)?;
+        assert!(State::restore(ordinary, &bytes).is_err());
+        assert!(State::restore(opt, &initial.checkpoint(ordinary)?).is_err());
+        let (state, second, w) = initial.advance(opt, &m, &first, &Serial)?;
+        let (unchanged, _, base) =
+            State::initial(ordinary)?.advance(ordinary, &m, &first, &Serial)?;
+        // A shared pre-kick and hydro solve give identical masses and momenta.
+        // Cell energy must be the only state component that can differ.
+        assert_eq!(w.faces, base.faces);
+        assert!(w.transported > 0. && w.faces.abs() > 1e-14);
+        assert!((w.faces - w.gas).abs() < 1e-14 && w.kick_error < 1e-14);
+        assert!((base.gas - w.gas).abs() > 1e-14);
+        let mut independent = 0.;
+        for (i, (a, b)) in state
+            .gas
+            .cells()
+            .iter()
+            .zip(unchanged.gas.cells())
+            .enumerate()
+        {
+            assert_eq!(a.conserved[..4], b.conserved[..4]);
+            independent += (first.list[i].mass() - second.list[i].mass())
+                * 0.5
+                * (first.gravity.potential[i] + second.gravity.potential[i]);
+        }
+        assert!((independent - w.gas).abs() < 1e-14);
+        let resumed = State::restore(opt, &state.checkpoint(opt)?)?;
+        let sample = resumed.evaluate(&m, &Serial)?;
+        let (next, _, _) = state.advance(opt, &m, &second, &Serial)?;
+        let (replay, _, _) = resumed.advance(opt, &m, &sample, &Serial)?;
+        assert_eq!(next.checkpoint(opt)?, replay.checkpoint(opt)?);
+        Ok(())
+    }
+
+    #[test]
+    fn bad_work_rejects_the_whole_kick() -> Result<()> {
+        let (mut gas, _) = Case::Uniform.make(4)?;
+        let n = gas.cells().len();
+        let forces = vec![[0.01, 0., 0.]; n];
+        let before = gas.checkpoint_bytes(&[])?;
+        for w in [vec![0.; n - 1], vec![f64::NAN; n], {
+            let mut v = vec![0.; n];
+            v[n - 1] = -1.;
+            v
+        }] {
+            assert!(
+                gas.kick_fixed_unmagnetized_gas_with_work(&forces, 0.01, &w)
+                    .is_err()
+            );
+            assert_eq!(before, gas.checkpoint_bytes(&[])?);
+        }
+        let energy = gas.cells()[0].conserved[4];
+        let mut work = vec![0.; n];
+        work[0] = 0.5 * energy;
+        gas.kick_fixed_unmagnetized_gas_with_work(&forces, 0.01, &work)?;
+        assert_eq!(gas.cells()[0].conserved[4], energy + work[0]);
+        assert_eq!(gas.cells()[1].conserved[4], energy);
+        Ok(())
     }
 }
