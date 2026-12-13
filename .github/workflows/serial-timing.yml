@@ -1,4 +1,4 @@
-name: Measure optimized serial tests for PR 119
+name: Measure default serial tests for PR 119
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
 jobs:
   timing:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,9 +33,6 @@ jobs:
       - name: Cold test
         env:
           CARGO_TERM_COLOR: never
-          CARGO_PROFILE_TEST_OPT_LEVEL: '1'
-          CARGO_PROFILE_TEST_DEBUG_ASSERTIONS: 'true'
-          CARGO_PROFILE_TEST_OVERFLOW_CHECKS: 'true'
         run: cargo test --workspace --locked
       - run: python3 scripts/check_m0_spec.py
       - run: python3 scripts/check_reference_packet.py
@@ -43,7 +40,4 @@ jobs:
       - name: Warm test
         env:
           CARGO_TERM_COLOR: never
-          CARGO_PROFILE_TEST_OPT_LEVEL: '1'
-          CARGO_PROFILE_TEST_DEBUG_ASSERTIONS: 'true'
-          CARGO_PROFILE_TEST_OVERFLOW_CHECKS: 'true'
         run: cargo test --workspace --locked
