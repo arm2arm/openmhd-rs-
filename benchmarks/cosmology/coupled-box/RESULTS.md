@@ -559,3 +559,39 @@ qualified for a short live test. This changes the force model to a
 uniform transverse layer. Any result must remain separate from 3D
 TreePM. To check the [raw output](../../../tests/reference/c2_coupled_box/787eb7e4e3/volumes.json.gz)
 run `python3 benchmarks/cosmology/coupled-box/slurm/review_volumes.py`.
+
+## Active infall with the integrated layer model
+
+[Newton 1721](../../../tests/reference/c2_coupled_box/7718215439/infall-summary.json)
+**failed the physical comparison**. Each of four independent CPU
+teams advanced one case. The live calculation used the same
+[3D fluid update](../../../crates/cosmology/examples/coupled/mod.rs)
+and a [separate plane-symmetric gravity model](../../../crates/cosmology/examples/sheet_force/infall.rs).
+The 62 release checks include repeated tests of the common driver.
+All four cases passed [the early stop](slurm/INFALL.md) one update
+beyond the previously rejected state. Each resumed from that
+checkpoint. There was no pressure floor or change to the clock.
+
+| Side | Steps | Last accepted step | Last a | Thermal / minimum adiabatic energy | Minimum final plane K/K₀ | Verdict |
+| ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 8 | 192 | 146 | 0.501811 | 0.29479 | 0.02624 | Next primitive rejected |
+| 8 | 384 | 294 | 0.504212 | 0.28742 | 0.01672 | Next primitive rejected |
+| 16 | 192 | 192 | 0.625000 | 0.78570 | 0.68100 | Central heating failed |
+| 16 | 384 | 384 | 0.625000 | 0.78136 | 0.67624 | Central heating failed |
+
+The 16³ cases agree on peak density to 0.000027% and on first
+reversal to Δa = 1.31 × 10⁻⁶. Halving the step reduced peak
+expansion-adjusted energy error from 0.02067% to 0.00517% of
+initial gas energy. The 192-step replay from step 96 on one
+thread reproduced the subsequent rows and endpoint. Both final
+central K ratios fell below the required 1.05. At both clocks
+the summed pressure first fell below the minimum adiabatic bound
+at a = 0.562708. Holding mass, momentum and energy fixed, even an
+arbitrary redistribution of thermal energy cannot restore the bound.
+Spatial mass and momentum transport require a separate check.
+
+Run `python3 benchmarks/cosmology/coupled-box/slurm/review_infall.py`
+with NumPy and SciPy to verify the [complete and partial traces](../../../tests/reference/c2_coupled_box/7718215439/infall.json.gz).
+Exit 1 retains the failed result. The 16³ endpoints demonstrate why
+a successful restart, pressure positivity and energy accounting are
+insufficient for scientific acceptance.
