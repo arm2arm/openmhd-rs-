@@ -24,6 +24,8 @@ Targets for the unscheduled [M6 milestones](ROADMAP.md#m6--self-gravitating-disc
 
 Related science outside the registered targets
 
+- Gressel, O., Turner, N. J., Nelson, R. P. & McNally, C. P. (2015), *Global simulations of protoplanetary disks with ohmic resistivity and ambipolar diffusion*, [doi:10.1088/0004-637X/801/2/84](https://doi.org/10.1088/0004-637X/801/2/84), [arXiv:1501.05431](https://arxiv.org/abs/1501.05431).
+- Gressel, O., Ramsey, J. P., Brinch, C., Nelson, R. P., Turner, N. J. & Bruderer, S. (2020), *Global Hydromagnetic Simulations of Protoplanetary Disks with Stellar Irradiation and Simplified Thermochemistry*, [arXiv:2005.03431](https://arxiv.org/abs/2005.03431).
 - Rendon Restrepo, S., Rometsch, T., Ziegler, U. & Gressel, O., *Self-gravity in thin protoplanetary discs. I. The smoothing-length approximation versus the exact self-gravity kernel*, [doi:10.1051/0004-6361/202555989](https://doi.org/10.1051/0004-6361/202555989), [arXiv:2506.10812](https://arxiv.org/abs/2506.10812). Finite vertical thickness in a reduced model.
 - Rendon Restrepo, S. (2026), [*Self-gravity in thin protoplanetary discs*, part 2](https://arxiv.org/abs/2605.13461). Convergence and the effect of softening on planet masses. This sequel belongs to the thin-disc series.
 - Van den Bossche, M. & Gressel, O. (2026), *Formation of spirals in early stage protoplanetary discs*, [arXiv:2603.23317](https://arxiv.org/abs/2603.23317).

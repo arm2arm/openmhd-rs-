@@ -25,6 +25,24 @@ identifier for that follow-up in arXiv or the [AIP publication list](https://www
 Leave the comparison open. The 2026 Poisson paper supplies a method.
 The numbered thin-disc sequel is a different series.
 
+## What about Gressel’s magnetised disc winds?
+
+There is another plausible interpretation of the disc goal. The
+[Gressel et al. 2015 global wind models](https://arxiv.org/abs/1501.05431)
+include Ohmic and ambipolar diffusion. Their global geometry matters
+for the wind. [Gressel et al. 2020](https://arxiv.org/abs/2005.03431)
+also model stellar irradiation, radiation transport and thermochemistry
+in axisymmetry.
+
+These are outside the current local self-gravity milestones. No global
+wind driver or ambipolar, irradiation or thermochemical model was found
+in the Rust workspace. If this direction is chosen later, qualify
+ambipolar and Ohmic decay with heat recovery first. Then test vertical
+flux transport and angular momentum loss through the disc surface,
+vary the radial and vertical boundaries and measure the mass flux on
+both sides. A local stress or dust scale height comparison alone cannot
+validate a global wind. No new milestone is implied here.
+
 ## Where the Rust code stops
 
 | Code reviewed | Reusable part | Missing for M6 |
