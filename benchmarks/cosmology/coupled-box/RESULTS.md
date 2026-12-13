@@ -252,3 +252,27 @@ separate MPI package. Counts overlap. Two earlier revisions each had
 a [compilation failure](../../../tests/reference/c2_coupled_box/7e65652123/failed-builds.json)
 in a test of the geometry limit. The corrected test formats the boxed
 error before checking the hint.
+
+## Two-node first crossing
+
+[Slurm 1716](../../../tests/reference/c2_coupled_box/7e65652123/mpi-sheet.json.gz)
+repeated the 8³ + 8³, 192-step, velocity-work control with the
+[separate MPI build](slurm/SHEET.md) after the seven example tests
+passed on the compute node. Serial, 2, 4 and 96 ranks and restarts from
+2 to 4 and 4 to 96 ranks reproduced the same reversal at a = 0.4878873934
+and central entropy ratio 6.167793696. The largest absolute differences
+in the native middle and final checks were 1.31 × 10⁻¹⁵ for gas in
+units of the reference cell mass and 5.56 × 10⁻¹⁷ for particles.
+All 3,014,784 covered pairs and 589,824 conservative face evaluations
+were accounted for in the full 96-rank run. Peak/mean work was 1.1875
+for face rows and 1.6912 for covered pairs.
+
+The serial execution took 33.2 s, two ranks 46.8 s, four ranks 64.0 s
+and 96 ranks 71.1 s. The mesh and particles remain replicated and the
+PM calculation runs on rank zero. This tiny problem slows down across
+ranks. These comparisons preserve the same physical energy defect.
+[Recheck the histories](slurm/review_sheet.py) with
+`python3 benchmarks/cosmology/coupled-box/slurm/review_sheet.py`.
+The [compressed CSVs](../../../tests/reference/c2_coupled_box/7e65652123/mpi-sheet.csv.json.gz)
+and rank summaries are portable. Repeating the full native state
+comparison needs the checkpoints on Newton.
