@@ -219,3 +219,18 @@ interface. Keep the synchronized baseline for this workload.
 
 Run `python3 review_cost.py "$RUNS"` to verify the native traces,
 endpoint errors and counts. Keep timing separate from correctness.
+
+[Both 1/4 comparisons passed](../../../tests/reference/m4_drift/0de1662a25/cfl-4.json)
+on REANA. Both references and both local trajectories met the
+divergence bound of 0.1. All local events completed without a retry.
+The maximum normalized budget error stayed below 1.10 × 10⁻¹³.
+
+| Chart | Events | Mixed intervals | Largest relative error | Relative B error | Local limited-face RMS | Reference RMS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fixed | 656 | 164 | 0.01380% | 0.00962% | 0.043194 | 0.043194 |
+| Rigid rest | 660 | 165 | 0.01274% | 0.01114% | 0.051317 | 0.051310 |
+
+Velocity had the largest error on both charts. The smallest measured
+local pressure was 0.00982. The agreement with the global solutions
+does not determine the continuum accuracy or remove the work overhead
+measured at 1/8.
