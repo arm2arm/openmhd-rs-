@@ -2,9 +2,10 @@
 //! but replace gravity in both kicks with the exact layer model.
 use super::{Catalogue, Layer, MEAN, ParticleMesh, Point, coupled};
 use coupled::{Execution, Field};
-use mhd_vector_pot::moving3::Result;
+use mhd_vector_pot::moving3::{FaceReconstruction3, Result};
 
 struct Slabs {
+    face: FaceReconstruction3,
     n: usize,
     eps: f64,
 }
@@ -51,6 +52,10 @@ impl Slabs {
 }
 
 impl Execution for Slabs {
+    fn reconstruction(&self) -> FaceReconstruction3 {
+        self.face
+    }
+
     fn field(&self, _mesh: &ParticleMesh, list: &[Point]) -> Result<Field> {
         let c = self.catalogue(list)?;
         let n = self.n;
@@ -91,8 +96,17 @@ impl Execution for Slabs {
 /// Only this executable can read these checkpoints. Its CLI always
 /// uses the same fixed-grid hydro, layer work and initial conditions.
 pub(super) fn run(args: &[String]) -> Result<()> {
+    let (face, args) = match args {
+        [flag, rest @ ..] if flag == "--limited-linear" => {
+            (FaceReconstruction3::LimitedLinear, rest)
+        }
+        _ => (FaceReconstruction3::CartesianDriftHlld, args),
+    };
     let [side, steps, length, tail @ ..] = args else {
-        return Err("expected SIDE STEPS EPS and optional segment or resume flags".into());
+        return Err(
+            "expected [--limited-linear] SIDE STEPS EPS and optional segment or resume flags"
+                .into(),
+        );
     };
     let n: usize = side.parse()?;
     let count: usize = steps.parse()?;
@@ -118,7 +132,7 @@ pub(super) fn run(args: &[String]) -> Result<()> {
     .map(str::to_owned)
     .to_vec();
     input.extend_from_slice(tail);
-    coupled::run(&input, &Slabs { n, eps })
+    coupled::run(&input, &Slabs { n, eps, face })
 }
 
 #[cfg(test)]
@@ -129,6 +143,7 @@ mod tests {
     #[test]
     fn only_a_transversely_uniform_catalogue_can_use_layer_gravity() -> Result<()> {
         let model = Slabs {
+            face: FaceReconstruction3::CartesianDriftHlld,
             n: 8,
             eps: 1. / 16.,
         };

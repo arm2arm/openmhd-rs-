@@ -69,7 +69,7 @@ impl Case {
         }
     }
 
-    fn make(self, n: usize) -> Result<(PeriodicMhd3, Vec<Point>)> {
+    fn make(self, n: usize, face: FaceReconstruction3) -> Result<(PeriodicMhd3, Vec<Point>)> {
         let mass = self.background()?.map_or(1., |bg| bg.mean_density_today());
         let cells = n.pow(3);
         let mut dm = Vec::with_capacity(cells);
@@ -120,7 +120,7 @@ impl Case {
                 field_scale: 1.,
             },
             CoupledMethods3 {
-                face: FaceReconstruction3::CartesianDriftHlld,
+                face,
                 correction: InductionCorrection3::MeshScaledResidual,
                 ..CoupledMethods3::default()
             },
@@ -177,9 +177,12 @@ pub struct Field {
     pub pair_count: u64,
 }
 
-/// Only the force decomposition, face ownership and output authority
-/// differ between the serial example and the standalone MPI workspace.
+/// The serial and MPI examples share the same face policy. The isolated
+/// layer experiment can also compare the existing limited-linear policy.
 pub trait Execution {
+    fn reconstruction(&self) -> FaceReconstruction3 {
+        FaceReconstruction3::CartesianDriftHlld
+    }
     fn primary(&self) -> bool {
         true
     }
@@ -302,6 +305,7 @@ pub(super) struct Setup {
     theta: f64,
     softening: f64,
     face_work: bool,
+    face: FaceReconstruction3,
 }
 
 impl Setup {
@@ -331,6 +335,7 @@ impl Setup {
         };
         let setup = Self {
             face_work,
+            face: FaceReconstruction3::CartesianDriftHlld,
             case,
             side: n.parse()?,
             pm: m.parse()?,
@@ -401,7 +406,7 @@ pub(super) struct State {
 
 impl State {
     fn initial(setup: Setup) -> Result<Self> {
-        let (gas, dm) = setup.case.make(setup.side)?;
+        let (gas, dm) = setup.case.make(setup.side, setup.face)?;
         Ok(Self { gas, dm, step: 0 })
     }
 
@@ -491,7 +496,8 @@ fn run_in(
     mut trace: impl std::io::Write,
 ) -> Result<()> {
     exec.agree(args.join("\0").as_bytes())?;
-    let (setup, tail) = Setup::parse(args)?;
+    let (mut setup, tail) = Setup::parse(args)?;
+    setup.face = exec.reconstruction();
     let plan = restart::Plan::parse(tail, setup.steps)?;
     let mut state = match plan.resume {
         None => State::initial(setup)?,
@@ -537,6 +543,7 @@ mod tests {
             theta: 0.,
             softening: DEFAULT_SOFTENING,
             face_work: false,
+            face: FaceReconstruction3::CartesianDriftHlld,
         }
     }
 
@@ -609,6 +616,35 @@ mod tests {
         assert!(State::restore(fine, &bytes).is_err());
         let bytes = initial.checkpoint(fine)?;
         assert_eq!(State::restore(fine, &bytes)?.checkpoint(fine)?, bytes);
+        Ok(())
+    }
+
+    #[test]
+    fn changing_the_face_policy_requires_a_matching_native_state() -> Result<()> {
+        let drift = small(Case::Crossing);
+        let linear = Setup {
+            face: FaceReconstruction3::LimitedLinear,
+            ..drift
+        };
+        let a = State::initial(drift)?;
+        let b = State::initial(linear)?;
+        assert_eq!(a.gas.cells().len(), b.gas.cells().len());
+        for (u, v) in a.gas.cells().iter().zip(b.gas.cells()) {
+            assert_eq!(u.conserved, v.conserved);
+            assert_eq!(u.potential, v.potential);
+            assert_eq!(u.phi, v.phi);
+        }
+        for (u, v) in a.dm.iter().zip(&b.dm) {
+            assert_eq!(u.id(), v.id());
+            assert_eq!(u.mass(), v.mass());
+            assert_eq!(u.position(), v.position());
+            assert_eq!(u.canonical_momentum(), v.canonical_momentum());
+        }
+        let ordinary = a.checkpoint(drift)?;
+        let other = b.checkpoint(linear)?;
+        assert!(State::restore(linear, &ordinary).is_err());
+        assert!(State::restore(drift, &other).is_err());
+        assert_eq!(State::restore(linear, &other)?.checkpoint(linear)?, other);
         Ok(())
     }
 

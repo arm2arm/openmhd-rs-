@@ -368,7 +368,8 @@ mod tests {
 
     #[test]
     fn bad_work_rejects_the_whole_kick() -> Result<()> {
-        let (mut gas, _) = Case::Uniform.make(4)?;
+        let (mut gas, _) =
+            Case::Uniform.make(4, crate::coupled::FaceReconstruction3::CartesianDriftHlld)?;
         let n = gas.cells().len();
         let forces = vec![[0.01, 0., 0.]; n];
         let before = gas.checkpoint_bytes(&[])?;

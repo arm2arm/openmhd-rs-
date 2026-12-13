@@ -1,7 +1,5 @@
 //! The native gas checkpoint seals both payloads in the same digest.
-use super::{
-    EntityId, FB, FaceReconstruction3, GAMMA, ParticleId, PeriodicMhd3, Point, Result, Setup, State,
-};
+use super::{EntityId, FB, GAMMA, ParticleId, PeriodicMhd3, Point, Result, Setup, State};
 use mhd_io::{Decoder, Encoder};
 
 impl Setup {
@@ -51,7 +49,7 @@ impl State {
         let step = d.usize()?;
         if step > setup.steps
             || d.float()? != setup.a(step)
-            || gas.face_reconstruction() != FaceReconstruction3::CartesianDriftHlld
+            || gas.face_reconstruction() != setup.face
         {
             return Err("wrong coupled clock or reconstruction".into());
         }
