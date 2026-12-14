@@ -263,6 +263,38 @@ fn compact_gas_stencil_matches_lloyd_with_pending_restart() -> Result<()> {
 }
 
 #[test]
+fn clipped_drifts_preserve_the_cartesian_product_and_pending_clock() -> Result<()> {
+    let layout = LocalLayout(NonZeroUsize::new(2).unwrap());
+    let mut serial = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;
+    let policy = Some(BalancePolicy3 {
+        imbalance_percent: 15,
+        change_cost: 0,
+    });
+    let enter = |data: &[u8]| {
+        MovingSteps3::from_checkpoint(data)?
+            .0
+            .distribute_clipped(&layout, policy)
+    };
+    let mut run = enter(&serial.checkpoint_bytes(&[])?)?;
+    let mut resumed = false;
+    while !serial.is_finished() {
+        let (report, profile) = run.advance_profiled(None)?;
+        assert_eq!(report, serial.advance()?);
+        assert!(profile.tessellation <= profile.geometry);
+        assert_eq!(profile.clipping, ClipCensus3::default());
+        assert_eq!(profile.local_clips, 0);
+        let bytes = serial.checkpoint_bytes(&[])?;
+        assert_eq!(run.checkpoint_bytes(&[])?, bytes);
+        if !resumed && serial.pending_cells() > 0 {
+            run = enter(&bytes)?;
+            resumed = true;
+        }
+    }
+    assert!(resumed && run.is_finished());
+    Ok(())
+}
+
+#[test]
 fn assembled_projection_rolls_back_bad_peak_and_retries_with_the_same_owners() -> Result<()> {
     let layout = Fault(Cell::new(""));
     let mut serial = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;

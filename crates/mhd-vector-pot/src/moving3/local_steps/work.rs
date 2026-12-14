@@ -9,6 +9,13 @@ pub struct MovingProfile3 {
     pub opening: Duration,
     /// Rebuild the moving geometry, operators and swept measures.
     pub geometry: Duration,
+    /// Portion of geometry spent materializing sites and constructing
+    /// validated geometry and vertex supports, including packet traffic.
+    pub tessellation: Duration,
+    /// Global counts for an owner-clipped drift. Zero on other paths.
+    pub clipping: ClipCensus3,
+    /// Number of exact clipping tasks assigned to this rank.
+    pub local_clips: usize,
     /// Predictor, exchange, magnetic field and gas closure.
     pub prediction: Duration,
     /// Projection setup and rate evaluation including face exchanges.

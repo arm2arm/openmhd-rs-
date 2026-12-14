@@ -387,6 +387,18 @@ impl MovingSteps3 {
         self.enter(layout, policy, true, Delivery::Metric)
     }
 
+    /// In addition to distributed assembly, certify each irregular
+    /// periodic cell on its current ledger owner at every mixed drift.
+    /// The exact supports, common geometry and rollback parent remain
+    /// available on every rank. Cartesian products retain their fast path.
+    pub fn distribute_clipped<L: Layout>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter(layout, policy, true, Delivery::Clipped)
+    }
+
     /// Also restrict intermediate gas reconstruction to local face
     /// endpoints and quadratic matrix assembly to owned rows and
     /// columns. A spectral candidate keeps the complete matrix.
@@ -437,6 +449,7 @@ impl MovingSteps3 {
         let mut setup = Encoder::new();
         setup.boolean(routed);
         setup.boolean(delivery != Delivery::Faces);
+        setup.boolean(delivery == Delivery::Clipped);
         setup.boolean(delivery == Delivery::Projection);
         setup.boolean(delivery == Delivery::Metric);
         setup.boolean(delivery == Delivery::Assembly);

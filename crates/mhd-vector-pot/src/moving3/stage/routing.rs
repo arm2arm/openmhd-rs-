@@ -142,6 +142,7 @@ pub(in super::super) enum Delivery {
     Projection,
     Metric,
     Assembly,
+    Clipped,
 }
 
 #[derive(Clone, Copy)]

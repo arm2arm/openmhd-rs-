@@ -31,7 +31,7 @@ These counts give no estimate of the remaining computing time.
 | M0 · method | 7/7 | 0 | Preserve the distinction between the equations and project choices. |
 | M1 · serial reference | 9/9 | 0 | Acceptance covers the named periodic fixed and rigid 2.5D variant. |
 | M2 · 3D moving MHD | 34/39 | 5 | Shared-face curl, evolving gauge, one-box advection, full-period waves and repeated nonlinear neighbour changes. |
-| M3 · MPI and Rayon | 15/16 | 1 | Distribute the geometry catalogue and remaining global stages. Measure scaling and peak memory per rank. |
+| M3 · MPI and Rayon | 15/16 | 1 | [Moving owner clipping](../benchmarks/m4/moving-bins/owners/geometry/README.md) matched serial across two nodes. Distribute the full geometry catalogue and remaining global stages. Measure scaling and peak memory per rank. |
 | M4 · refinement, clocks and gravity | 11/15 | 4 | Sustained adaptive collapse, local gravity kicks, work and potential balance, MRI and magnetic collapse. |
 | M5 · release | 2/6 | 4 | Consolidate archives, schedule large runs, report scaling and verify release notices. |
 | M6a · razor-thin discs | 0/10 | 10 | Shearing sheet, gauge boundaries, gravity, cooling, transport and comparisons. |

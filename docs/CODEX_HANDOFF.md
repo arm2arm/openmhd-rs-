@@ -2,6 +2,20 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## MPI clipping on the moving mesh, 14 December 2026 UTC
+
+Use [owner clipping](../benchmarks/m4/moving-bins/owners/geometry/README.md) for the
+next irregular comparison. The four-rank run matched serial through
+16 ticks and a 2 → 4 rank restart. The 15% commit policy retained
+all owners in the irregular gas, with 24 commits per rank per window
+but 12 to 24 clips per rank per tick. The switching wave reassigned
+320 cells only at tick 9. Keep the forecast and clip counts separate.
+Geometry and operator time fell from 41.52 to 17.06 s on the irregular
+fixture. Opening the four windows took 74.79 s of the 91.98 s advance.
+Time the Lloyd prediction, smooth-path validation and restaging
+separately. Preserve the native checkpoint and one-rank failure checks
+as the remaining replicated stages move to the owners.
+
 ## MPI moving windows, 14 December 2026 UTC
 
 The [retained owner comparison](../benchmarks/m4/moving-bins/owners/balance/README.md)
