@@ -177,6 +177,25 @@ impl Gravity {
             }
             println!();
         }
+        if self.smooth.is_some_and(smooth::Smooth::planes) {
+            // With two affine windows the last velocity and endpoint also
+            // identify the intermediate generator positions exactly in R.
+            for (i, c) in g.cells().iter().enumerate() {
+                let site = &c.generator;
+                if site.winding != moving_mesh::three_d::Image3::ZERO {
+                    return Err("unplanned wrap in smooth plane control".into());
+                }
+                print!("SITE {i}");
+                for v in site
+                    .position
+                    .into_iter()
+                    .chain(s.generator_velocities()[&site.id])
+                {
+                    print!(" {v:.17e}");
+                }
+                println!();
+            }
+        }
         f.gas.append(&mut f.particles);
         Ok(f.gas)
     }
@@ -340,7 +359,17 @@ mod tests {
         }
         let dense = law("drift-linear-g8p16d16-sub2", 1)?.pack(b"dense");
         assert!(law("drift-linear-g8p16-sub2", 1)?.unpack(&dense).is_err());
+        let planes = law("fluid-spectral-g8p16-sub2", 1)?.pack(b"fluid");
+        assert!(
+            law("drift-spectral-g8p16-sub2", 1)?
+                .unpack(&planes)
+                .is_err()
+        );
         for m in [
+            "fluid-spectral",
+            "fluid-spectral-g8p16",
+            "fluid-linear-g8p16-sub2",
+            "fluid-constant-g4p8-sub2",
             "fixed-linear-g8p16d16",
             "fixed-linear-g4p16d16-sub2",
             "fixed-linear-g8p16d32-sub2",
@@ -372,6 +401,31 @@ mod tests {
         window(&mut gas, &mut dm, &mesh, "live", 0, Some(&law))?;
         assert_eq!(gas.synchronized().time(), H);
         Ok(())
+    }
+
+    #[test]
+    fn kicked_wave_deforms_the_mesh_and_restarts() -> Result<()> {
+        let method = "fluid-spectral-g8p16-sub2";
+        let case = smooth::Smooth::parse(method)?;
+        let law = Gravity {
+            method: method.into(),
+            refinement: 1,
+            tree: None,
+            flows: true,
+            smooth: Some(case),
+        };
+        let (mut gas, mut dm) = case.initial(H)?;
+        let mesh = ParticleMesh::new(case.force_side, 1.)?;
+        window(&mut gas, &mut dm, &mesh, "live", 0, Some(&law))?;
+        let state = gas.synchronized();
+        let cells = state.geometry().cells();
+        let volume = 1. / 512.;
+        assert!(cells.iter().any(|c| c.volume > 1.0001 * volume));
+        assert!(cells.iter().any(|c| c.volume < 0.9999 * volume));
+        let speeds = state.generator_velocities();
+        assert!(speeds.values().any(|w| w[0] > 0.13));
+        assert!(speeds.values().any(|w| w[0] < 0.12));
+        run_smooth("fluid-spectral-g4p8-sub2", 1)
     }
 
     #[test]

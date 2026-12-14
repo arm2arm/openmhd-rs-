@@ -210,6 +210,9 @@ fn window(
                 let n = case.gas_side.pow(3);
                 let phase = j % 4 + 1;
                 let counts = match phase {
+                    // Plane motion samples both transverse faces at
+                    // the finest cadence, even between two slow cells.
+                    2 if case.planes() => (n / 2, 3 * n, n),
                     2 => (n / 2, 2 * n, n),
                     4 => (n, 3 * n, n),
                     _ => (0, 0, 0),

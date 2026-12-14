@@ -23,6 +23,8 @@ pub struct AdaptiveSteps3 {
 
 impl AdaptiveSteps3 {
     /// Reserve a fresh namespace for the run, including any external species.
+    /// Plane motion can share the joint checkpoint and gravity clocks with
+    /// a fixed inventory. Single-site edits remain disabled for that motion.
     pub fn new(inner: MovingSteps3, namespace: u64, seed: u64) -> Result<Self> {
         if inner.active.is_some() {
             return Err("start adaptation at synchronization".into());
@@ -39,8 +41,12 @@ impl AdaptiveSteps3 {
     }
 
     fn check_allocator(&self) -> Result<()> {
-        if matches!(self.inner.motion, MeshMotion3::Planes(_)) {
-            return Err("single-site adaptation cannot preserve a product of planes".into());
+        if matches!(self.inner.motion, MeshMotion3::Planes(_))
+            && (self.round != 0
+                || self.next != 0
+                || !self.synchronized().epoch.support.is_cartesian_product())
+        {
+            return Err("plane motion requires an unedited product grid".into());
         }
         for c in self.synchronized().geometry().cells() {
             let id = c.generator.id.entity();
@@ -205,6 +211,9 @@ impl AdaptiveSteps3 {
     ) -> Result<Vec<CellEdit3>> {
         if !self.is_synchronized() {
             return Err("cannot edit the mesh while a timestep is open".into());
+        }
+        if matches!(self.inner.motion, MeshMotion3::Planes(_)) {
+            return Err("single-site adaptation cannot preserve a product of planes".into());
         }
         if limit == 0 {
             return Ok(Vec::new());

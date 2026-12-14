@@ -90,6 +90,44 @@ fn split(target: u64) -> impl Fn(&CellGeometry3, &CellState3, &Primitive) -> Cel
     }
 }
 
+#[test]
+fn planes_checkpoint_without_allowing_single_site_edits() -> Result<()> {
+    let motion = MeshMotion3::Planes(LloydConfig3 {
+        iterations: 1,
+        sound_speed_fraction: Some(0.1),
+    });
+    let mut solver = fixture(4, false, false)?;
+    solver.motion = motion;
+    let mut run = AdaptiveSteps3::new(solver, 12, 7)?;
+    let start = run.checkpoint_bytes(b"planes")?;
+    assert!(run.adapt_with(1, split(0)).is_err());
+    assert!(run.adapt_mass(1., 2., 1).is_err());
+    assert_eq!(start, run.checkpoint_bytes(b"planes")?);
+    run.advance()?;
+    let pending = run.checkpoint_bytes(b"planes")?;
+    let (mut restart, metadata) = AdaptiveSteps3::from_checkpoint(&pending)?;
+    assert_eq!(metadata, b"planes");
+    while !run.is_finished() {
+        run.advance()?;
+        restart.advance()?;
+    }
+    assert!(restart.is_finished());
+    assert_eq!(run.checkpoint_bytes(&[])?, restart.checkpoint_bytes(&[])?);
+    assert!(restart.adapt_with(1, split(1)).is_err());
+
+    // Even a valid seal cannot authorize a fictitious plane edit history.
+    for (round, next) in [(0, 1), (1, 0)] {
+        restart.round = round;
+        restart.next = next;
+        assert!(AdaptiveSteps3::from_checkpoint(&restart.checkpoint_bytes(&[])?).is_err());
+    }
+    let mut edited = AdaptiveSteps3::new(fixture(4, false, false)?, 12, 7)?;
+    assert_eq!(edited.adapt_with(1, split(0))?.len(), 1);
+    edited.inner.motion = motion;
+    assert!(AdaptiveSteps3::new(edited.inner, 13, 7).is_err());
+    Ok(())
+}
+
 fn near<const N: usize>(a: [f64; N], b: [f64; N]) {
     for (x, y) in a.into_iter().zip(b) {
         assert!((x - y).abs() < 2e-12, "{x} vs {y}");
