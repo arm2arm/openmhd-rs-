@@ -1,0 +1,104 @@
+{
+  "jobs": {
+    "16-centroid": {
+      "first": 2087,
+      "repeat": 2099,
+      "sha256": "ac826f299f2f5a4e598e6dfb3eb7202612c117e83caa284bb7347d2e02c76851"
+    },
+    "16-pairs": {
+      "first": 2086,
+      "repeat": 2098,
+      "sha256": "4b3de60c1764002293cf7a9392765d0c6ad4d97b5a2ad0c5049f3bf25171a3b6"
+    },
+    "16-volume": {
+      "first": 2088,
+      "repeat": 2100,
+      "sha256": "f8562772d9ff60868382c1d689c2263907b52a6f4e3df0cc366b7b1e09292912"
+    },
+    "32-centroid": {
+      "first": 2090,
+      "repeat": 2102,
+      "sha256": "95e1d6414f1499e0eaacfbe1e7b8864facb832ecddb27b0e0f98982cd09af3c7"
+    },
+    "32-pairs": {
+      "first": 2089,
+      "repeat": 2101,
+      "sha256": "04caffa050a3665830bdc24dde707a6a05e1db2e8a568f9378d2390051576d45"
+    },
+    "32-volume": {
+      "first": 2091,
+      "repeat": 2103,
+      "sha256": "3d245c29ae20132580898af60104e1cffc29dff27041d1d28873423daf52888d"
+    },
+    "64-centroid": {
+      "first": 2093,
+      "repeat": 2105,
+      "sha256": "68b3faf97b740c8d0315d99b5c94ebb9a5f4c9f325c9c6e123ca39d9d4e7e369"
+    },
+    "64-pairs": {
+      "first": 2092,
+      "repeat": 2104,
+      "sha256": "7e23d090c470d28e38949bfcc33eb160c74df766b99c3f25e213f00dfacfe079"
+    },
+    "64-volume": {
+      "first": 2094,
+      "repeat": 2106,
+      "sha256": "c66e11c3daf234ebf26253fdba95454d06d052d1a3703e4e998f0a9cc3f3a86c"
+    },
+    "8-centroid": {
+      "first": 2084,
+      "repeat": 2096,
+      "sha256": "ec3e41ada0f8db5f039921645b019654ed50bed278e4c01b497bb53a883153a4"
+    },
+    "8-pairs": {
+      "first": 2083,
+      "repeat": 2095,
+      "sha256": "cd758a5e2e7759ec8bf9ce9be3f5bf6d170f1aa5448d1d319c4801f4b89265b3"
+    },
+    "8-volume": {
+      "first": 2085,
+      "repeat": 2097,
+      "sha256": "e8a3067332bdaf1d1ffbef94321ee909de3dbd4dc6467735e2216329000d8e5b"
+    }
+  },
+  "memory_mib": 4096,
+  "plan": "f88ca617d554e8a8ff603b785fa339e7777fb437",
+  "platform": "nnewl2",
+  "ranks": 1,
+  "repeat": "opposite node, identical output bytes",
+  "revision": "4ccf1cf75659d5d28afc44cd28615ea72cb3805f",
+  "sha256": "374f60a3b827307850dfbf2bd7b422e259ed107887ab3baf5674203b16030286",
+  "staging_sha256": "cfef1d3b5d5e34cc02349c8fae2c7db73a0f0ce2e8c0e91f891598b389d30959",
+  "tests": {
+    "binary": "6a6b37e55a6ebdac40e1748454a970fc920663bd5eb2cdb7f7c98c65b3944b96",
+    "cosmology": {
+      "example_clippy": "c97727ce895cf48dd36d77c9c9773c551fc004c9e310cf2212aaabeba78cac49",
+      "failed": 0,
+      "ignored": 1,
+      "job": 2081,
+      "passed": 97,
+      "profile": "release, all targets and features",
+      "sha256": "62c993394f70309aced76fc338d7963889d74db0dd8301be57d2e462eeabcc42",
+      "tools": [
+        "rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-4.el9_9)",
+        "cargo 1.97.1 (c980f4866 2026-06-30) (Red Hat 1.97.1-4.el9_9)",
+        "mpirun (Open MPI) 5.0.10"
+      ]
+    },
+    "source": "28bfc8e29be7a2e1ac268efb13901151ae107aa4",
+    "source_tar_gz": "39bb68cfd49cdfb0a22111091f2602e519f2c9fecc6ddd1bf942e05e9c030598",
+    "workspace": {
+      "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+      "failed": 0,
+      "ignored": 10,
+      "job": 2082,
+      "passed": 901,
+      "profiles": "test opt-level=1 with debug assertions and overflow checks",
+      "rust": "rustc 1.85.1 (4eb161250 2025-03-15)",
+      "sha256": "332de3dade51c0ebae3923c6ab781263169b5f3801ce5a283db79ec716a4cb61",
+      "source": "28bfc8e29be7a2e1ac268efb13901151ae107aa4",
+      "source_tar_gz": "39bb68cfd49cdfb0a22111091f2602e519f2c9fecc6ddd1bf942e05e9c030598"
+    }
+  },
+  "threads": 1
+}
