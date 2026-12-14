@@ -927,7 +927,7 @@ impl StageGeometry<'_> {
                     if m < 5 {
                         cell.conserved[m] / c.volume
                     } else {
-                        closed.b[i][m - 5]
+                        closed.b[k][m - 5]
                     }
                 })
             })
@@ -1487,7 +1487,8 @@ impl StageGeometry<'_> {
             let cleaning_rate =
                 crate::gauge::Cleaning::default().rate(phi[i][0], div_a, cs2.sqrt(), radius)?;
             let physical = std::array::from_fn(|k| {
-                (db[i][k] - kinematics.volume_rate * closed.b[i][k]) / c.volume
+                (db[i][k] - kinematics.volume_rate * closed.b[stencil::slot(subset, i)][k])
+                    / c.volume
             });
             Ok((rate, cleaning_rate, physical, 0.3 * bound))
         };
@@ -1501,12 +1502,14 @@ impl StageGeometry<'_> {
             }
             let (rows, timestep_limit) = r.partial(system.indices, &local_counts, cell_rate)?;
             let raw_curl = system.physical(self, &rows.raw)?;
-            let geom_rate = self.magnetic.rate(&self.epoch.support, a)?;
-            let defect = system
-                .indices
-                .iter()
+            let geom_rate = self
+                .magnetic
+                .local_rate(&self.epoch.support, a, system.indices);
+            system.check(geom_rate.is_ok())?;
+            let defect = geom_rate?
+                .into_iter()
                 .enumerate()
-                .map(|(k, &i)| sub(sub(rows.target[k], geom_rate[i]), raw_curl[k]))
+                .map(|(k, rate)| sub(sub(rows.target[k], rate), raw_curl[k]))
                 .collect();
             return Ok(Rates {
                 timestep_limit,

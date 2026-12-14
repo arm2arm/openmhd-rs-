@@ -1,5 +1,5 @@
-//! Mixed-window gas inputs. Only the magnetic channels need a full
-//! prediction on every rank. One rank folds global scalars in ID order.
+//! Mixed-window gas inputs. The vector potential and gauge remain
+//! common. The physical field can follow the compact gas catalogue.
 use super::*;
 use crate::auxiliary3::{SmoothVelocity3, VelocitySample3};
 use mhd_io::{seal, unseal};
@@ -219,6 +219,14 @@ impl Fold<'_> {
     }
 }
 
+struct FieldRequest<'a> {
+    stencil: &'a Stencil,
+    plan: &'a HaloPlan,
+    tick: u32,
+    root: usize,
+    team: Option<&'a parallel::RankTeam>,
+}
+
 impl CellMap {
     pub(in super::super::super) fn publish(
         &self,
@@ -232,6 +240,78 @@ impl CellMap {
             _ => Err("missing synchronized state".into()),
         }
     }
+    /// Evaluate each physical curl row once, in reference face order.
+    /// The rotating fold rank additionally checks the full harmonic mean.
+    fn local_field(
+        &self,
+        layout: &dyn Transport,
+        epoch: &Epoch,
+        model: &Model3,
+        request: FieldRequest<'_>,
+    ) -> Result<Vec<Vec3>> {
+        let FieldRequest {
+            stencil,
+            plan,
+            tick,
+            root,
+            team,
+        } = request;
+        let n = self.owner.len();
+        let indices = &self.global;
+        let predicted = work::on_team(team, || {
+            let slots: Vec<_> = (0..n).collect();
+            epoch
+                .magnetic
+                .partial_field(&epoch.support, indices, &slots, &stencil.a)
+        });
+        let predicted = agreed(layout, predicted)?;
+        let needs = (0..n).flat_map(|i| {
+            plan.receivers(i)
+                .iter()
+                .copied()
+                .chain(std::iter::once(root))
+                .map(move |r| (i, r))
+        });
+        let delivery = HaloPlan::new(self.owner.clone(), needs)?;
+        let rows = layout.predict_field(&delivery, &|i| {
+            let k = self.slot[i].ok_or("magnetic prediction from non-owner")?;
+            let [x, y, z] = add(predicted[k], model.mean_field);
+            Ok([i as f64, f64::from(tick), x, y, z])
+        })?;
+        let fields = (|| -> Result<_> {
+            let review = layout.local_rank() == root;
+            if rows.len() != if review { n } else { stencil.gas.len() } {
+                return Err("wrong magnetic prediction count".into());
+            }
+            let mut field = Vec::with_capacity(stencil.gas.len());
+            let mut all = Vec::new();
+            for (i, r) in rows {
+                if i >= n
+                    || r[0] != i as f64
+                    || r[1] != f64::from(tick)
+                    || !r.iter().all(|x| x.is_finite())
+                {
+                    return Err("invalid moving magnetic predictor".into());
+                }
+                let b = [r[2], r[3], r[4]];
+                if review {
+                    all.push(b);
+                }
+                if plan.wanted(i, layout.local_rank()) {
+                    field.push(b);
+                }
+            }
+            if field.len() != stencil.gas.len() {
+                return Err("missing moving magnetic predictor".into());
+            }
+            if review {
+                epoch.check_mean(model, &all)?;
+            }
+            Ok(field)
+        })();
+        agreed(layout, fields)
+    }
+
     #[allow(clippy::too_many_arguments)]
     pub(in super::super::super) fn predict_stencil(
         &self,
@@ -242,14 +322,36 @@ impl CellMap {
         epoch: &Epoch,
         model: &Model3,
         dt: f64,
+        distributed_field: bool,
+        team: Option<&parallel::RankTeam>,
     ) -> Result<Prediction> {
         let mesh = epoch.magnetic.samples().mesh();
         let Common::Magnetic(a, phi) = common(layout, &self.owner, cells, tick, None)? else {
             return Err("missing magnetic prediction".into());
         };
-        let b = epoch.magnetic_field(model.mean_field, a.iter().copied())?;
-        epoch.check_mean(model, &b)?;
+        let stride = h.clock.ticks() >> (h.schedule.finest + 1);
+        let root = (tick / stride - 1) as usize % layout.rank_count().get();
         let (stencil, plan) = Stencil::build(epoch, &self.owner, layout, a, phi)?;
+        let b = if distributed_field {
+            self.local_field(
+                layout,
+                epoch,
+                model,
+                FieldRequest {
+                    stencil: &stencil,
+                    plan: &plan,
+                    tick,
+                    root,
+                    team,
+                },
+            )?
+        } else {
+            let full = work::on_team(team, || {
+                epoch.magnetic_field(model.mean_field, stencil.a.iter().copied())
+            })?;
+            epoch.check_mean(model, &full)?;
+            stencil.gas.iter().map(|&i| full[i]).collect()
+        };
         let rows = layout.predict_gas(&plan, &|i| {
             let s = self.slot[i].ok_or("gas row requested from non-owner")?;
             let mut r = [0.; 7];
@@ -269,11 +371,10 @@ impl CellMap {
                     return Err("misrouted gas predictor".into());
                 }
                 let conserved: Conservative = row[2..].try_into().unwrap();
-                gas.push(
-                    model
-                        .eos
-                        .recover(conserved.map(|x| x / mesh.cells()[i].volume), b[i])?,
-                );
+                gas.push(model.eos.recover(
+                    conserved.map(|x| x / mesh.cells()[i].volume),
+                    b[shadow.len()],
+                )?);
                 shadow.push(CellState3 {
                     conserved,
                     potential: stencil.a[i],
@@ -285,8 +386,6 @@ impl CellMap {
         let (shadow, gas) = agreed(layout, recovered)?;
         // Exactly reproduce the serial order, including for non-contiguous
         // Hilbert cuts. Rotate the accumulator over the common tick grid.
-        let stride = h.clock.ticks() >> (h.schedule.finest + 1);
-        let root = (tick / stride - 1) as usize % layout.rank_count().get();
         let plan = HaloPlan::new(self.owner.clone(), (0..self.owner.len()).map(|i| (i, root)))?;
         let inputs = layout.fold_input(&plan, &|i| {
             let s = self.slot[i].ok_or("budget requested from non-owner")?;

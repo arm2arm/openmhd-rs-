@@ -25,6 +25,8 @@ enum Fault {
     Field,
     Gas,
     Fold,
+    Magnetic,
+    Mean,
     Moment,
     Summary,
     Row,
@@ -125,7 +127,11 @@ impl Layout for Check<'_> {
         let mut rows = self.real.halo_rows(stage, plan, compute)?;
         if self.rank() == 0 {
             match (self.fault.get(), stage) {
-                (Fault::Gas, "moving-gas")
+                (Fault::Mean, "moving-field") => {
+                    rows.first_entry().expect("mean reviewer").get_mut()[2] += 1.;
+                }
+                (Fault::Magnetic, "moving-field")
+                | (Fault::Gas, "moving-gas")
                 | (Fault::Fold, "moving-fold")
                 | (Fault::Face, "moving-face")
                 | (Fault::Writer, "output-faces") => {
@@ -190,6 +196,27 @@ fn check(layout: &Check<'_>) -> Result<()> {
             return Err("distributed projection retry changed a checkpoint".into());
         }
     }
+    let mut metric = MovingSteps3::from_checkpoint(&parent)?
+        .0
+        .distribute_metric(layout, None)?;
+    for fault in [Fault::Magnetic, Fault::Mean, Fault::Row] {
+        layout.fault.set(fault);
+        let rejected = metric.advance_profiled(Some(&layout.real.team)).is_err();
+        layout.agree(&[u8::from(rejected)])?;
+        if !rejected || metric.checkpoint_bytes(&[])? != parent {
+            return Err("failed to roll back owner metric".into());
+        }
+    }
+    layout.fault.set(Fault::None);
+    let mut expected = MovingSteps3::from_checkpoint(&parent)?.0;
+    for _ in 0..4 {
+        if metric.advance_profiled(Some(&layout.real.team))?.0 != expected.advance()?
+            || metric.checkpoint_bytes(&[])? != expected.checkpoint_bytes(&[])?
+        {
+            return Err("different state after owner metric failure".into());
+        }
+    }
+    println!("METRIC {} field mean action retry", layout.rank());
     let mut run = start.distribute_stencils(layout, None)?;
     for fault in [
         Fault::Gas,

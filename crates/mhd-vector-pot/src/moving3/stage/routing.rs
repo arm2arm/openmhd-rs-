@@ -65,6 +65,11 @@ pub(in super::super) trait Transport: Exchange {
         stage: &'static str,
         plan: HaloPlan,
     ) -> PacketResult<Box<dyn RepeatedRows<1> + '_>>;
+    fn predict_field(
+        &self,
+        plan: &HaloPlan,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 5]> + Send + Sync),
+    ) -> PacketResult<HaloRows<5>>;
     fn predict_gas(
         &self,
         plan: &HaloPlan,
@@ -97,6 +102,13 @@ impl<L: Layout> Transport for L {
     ) -> PacketResult<Box<dyn RepeatedRows<1> + '_>> {
         self.repeat_halo(stage, plan)
     }
+    fn predict_field(
+        &self,
+        plan: &HaloPlan,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 5]> + Send + Sync),
+    ) -> PacketResult<HaloRows<5>> {
+        self.halo_rows("moving-field", plan, compute)
+    }
     fn local_rank(&self) -> usize {
         self.rank()
     }
@@ -128,6 +140,7 @@ pub(in super::super) enum Delivery {
     Faces,
     Stencil,
     Projection,
+    Metric,
 }
 
 #[derive(Clone, Copy)]

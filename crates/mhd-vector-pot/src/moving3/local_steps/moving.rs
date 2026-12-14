@@ -149,7 +149,7 @@ impl MovingSteps3 {
         ranks: Option<&dyn parallel::layout::Exchange>,
         transfers: Option<&mut MovingTransfers3>,
     ) -> Result<MovingEvent3> {
-        self.advance_inner(ranks, transfers, None, None)
+        self.advance_inner(ranks, transfers, None, None, &mut Work::default())
     }
 
     fn advance_inner(
@@ -158,10 +158,12 @@ impl MovingSteps3 {
         transfers: Option<&mut MovingTransfers3>,
         placement: Option<&mut owned::Placement>,
         transport: Option<&dyn stage::routing::Transport>,
+        work: &mut Work<'_>,
     ) -> Result<MovingEvent3> {
         if self.is_finished() {
             return Err("moving steps reached their endpoint".into());
         }
+        let opening = work.start();
         let mut restaging_solves = 0;
         let mut startup = 0.;
         let mut trial = if let Some(t) = self.active.take() {
@@ -173,20 +175,23 @@ impl MovingSteps3 {
                     .min(self.end - self.parent.time);
             let mut reduced = 0;
             loop {
-                let mut sim = self.parent.motion_trial(self.motion, width)?;
+                let mut sim = work.compute(|| self.parent.motion_trial(self.motion, width))?;
                 if self.motion != MeshMotion3::Prescribed {
                     restaging_solves += sim.staged.riemann_solves;
                 }
                 let schedule = Schedule::new(&sim, &self.cell_caps, width);
                 if let Some(schedule) = schedule {
                     if schedule.mixed() {
-                        let metric = MovingMetric::new(
-                            &sim,
-                            width,
-                            self.budget,
-                            matches!(self.motion, MeshMotion3::Planes(_)),
-                        )?;
-                        let (h, residual) = Hierarchy::new(&sim, width, schedule)?;
+                        let metric = work.compute(|| {
+                            MovingMetric::new(
+                                &sim,
+                                width,
+                                self.budget,
+                                matches!(self.motion, MeshMotion3::Planes(_)),
+                            )
+                        })?;
+                        let (h, residual) =
+                            work.compute(|| Hierarchy::new(&sim, width, schedule))?;
                         startup = residual;
                         break Trial {
                             sim,
@@ -231,6 +236,7 @@ impl MovingSteps3 {
                 trial.distribute(state, ranks.ok_or("missing distributed layout")?)?;
             }
         }
+        work.finish(opening, |p, t| p.opening = t);
         let mut event = trial.h.advance_on(
             &mut trial.sim,
             Some(&mut trial.metric),
@@ -245,6 +251,7 @@ impl MovingSteps3 {
                         .map_or(stage::routing::Delivery::Faces, |p| p.delivery),
                 )
             }),
+            work,
         )?;
         if let (Some(state), Some(map)) = (placement, trial.map.as_mut()) {
             state.accept(map, event.synchronized);
