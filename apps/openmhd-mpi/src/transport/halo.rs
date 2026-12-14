@@ -44,6 +44,10 @@ impl MpiLayout<'_> {
         }
         self.traffic.borrow().get(stage).map(|t| t.last)
     }
+    /// Cumulative successful exchanges for one stage, including idle calls.
+    pub fn halo_calls(&self, stage: &str) -> u64 {
+        self.traffic.borrow().get(stage).map_or(0, |t| t.calls)
+    }
     pub fn report_halos(&self) {
         for (stage, t) in self.traffic.borrow().iter() {
             eprintln!(

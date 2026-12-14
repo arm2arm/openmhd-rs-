@@ -39,14 +39,19 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         [leading @ .., v] if leading.len() == 5 => (leading, Some(v.as_str())),
         _ => (args, None),
     };
-    let stencils = matches!(variant, Some("stencil" | "stencil-force"));
-    let one_writer = matches!(variant, Some("writer" | "writer-base" | "stencil"));
+    let projection = matches!(variant, Some("projection" | "projection-force"));
+    let stencils = projection || matches!(variant, Some("stencil" | "stencil-force"));
+    let one_writer = matches!(
+        variant,
+        Some("writer" | "writer-base" | "stencil" | "projection")
+    );
     let routed = stencils || matches!(variant, Some("route" | "route-force" | "writer"));
     let compare = routed || one_writer || variant == Some("baseline");
     let policy = match variant {
-        None | Some("forced" | "route-force" | "stencil-force") => None,
+        None | Some("forced" | "route-force" | "stencil-force" | "projection-force") => None,
         Some(
-            "retain" | "penalty" | "route" | "baseline" | "writer" | "writer-base" | "stencil",
+            "retain" | "penalty" | "route" | "baseline" | "writer" | "writer-base" | "stencil"
+            | "projection",
         ) => Some(BalancePolicy3 {
             imbalance_percent: 15,
             change_cost: if variant == Some("penalty") {
@@ -57,7 +62,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         }),
         _ => {
             return Err(
-                "expected forced|retain|penalty|route|route-force|baseline|writer|writer-base|stencil|stencil-force"
+                "expected forced|retain|penalty|route|route-force|baseline|writer|writer-base|stencil|stencil-force|projection|projection-force"
                     .into(),
             );
         }
@@ -100,6 +105,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             .collect::<Vec<_>>()
     };
     let mut driver = match layout {
+        Some(l) if projection => Driver::Parallel(Box::new(run.distribute_projection(l, policy)?)),
         Some(l) if stencils => Driver::Parallel(Box::new(run.distribute_stencils(l, policy)?)),
         Some(l) if routed => Driver::Parallel(Box::new(run.distribute_routed(l, policy)?)),
         Some(l) => Driver::Parallel(Box::new(match policy {
@@ -157,6 +163,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     let mut window = 0;
     let mut opening = true;
     let mut elapsed = Duration::ZERO;
+    let mut previous = [0; 4];
     for step in 1..=windows * 16 {
         if mode == "switch" && opening && window == 2 {
             driver = match driver {
@@ -267,6 +274,26 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                         let [n, produced, kept, remote, sent] =
                             l.last_sparse_rows(name).ok_or("missing prediction halo")?;
                         eprintln!("{key} {rank} {step} {n} {produced} {kept} {remote} {sent}");
+                    }
+                }
+                if projection && !e.synchronized {
+                    let l = layout.ok_or("no projection layout")?;
+                    for (prev, name) in previous.iter_mut().zip([
+                        "screen-row",
+                        "screen-column",
+                        "screen-products",
+                        "screen-sum",
+                    ]) {
+                        let total = l.halo_calls(name);
+                        let calls = total - *prev;
+                        *prev = total;
+                        if calls > 0 {
+                            let [n, here, kept, remote, sent] =
+                                l.last_sparse_rows(name).ok_or("projection count")?;
+                            eprintln!(
+                                "SCREEN {rank} {step} {name} {calls} {n} {here} {kept} {remote} {sent}"
+                            );
+                        }
                     }
                 }
                 if compare {
