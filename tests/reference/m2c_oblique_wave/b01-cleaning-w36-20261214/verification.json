@@ -1,0 +1,450 @@
+{
+  "absolute_limit": 2e-13,
+  "builds": {
+    "current": [
+      "b8b6fa6eaaa0aff79497945b629c28b523589f01",
+      2445,
+      2464,
+      2481,
+      "7034584e9033399d59ffd414b7f84038d6d1d1c5bfb49a4d79d7b43065af4d6d"
+    ],
+    "reference": [
+      "d956960aac2a017757c75a7fdd41a7df128b7018",
+      2444,
+      2458,
+      2475,
+      "682eedaf4d9b03fe58f56717c39298d78c01ae650632965192ec1706e3e8f499"
+    ]
+  },
+  "cell_stage_checks_per_build": 1576960,
+  "changed_intervals_per_build": 1124,
+  "changed_values": 7,
+  "frames": {
+    "standing-0": {
+      "changed_intervals": 58,
+      "differences": [],
+      "distinguishes": {
+        "freeze_radius": false,
+        "freeze_source": false,
+        "omit_damping": true,
+        "omit_divergence": true
+      },
+      "gained": 174,
+      "intervals": 257,
+      "lost": 174,
+      "maxima": {
+        "corrector": 2.117582368135751e-22,
+        "freeze_radius": 1.6940658945086007e-21,
+        "freeze_source": 1.185336365846495e-14,
+        "omit_damping": 3.4093419505672076e-12,
+        "omit_divergence": 9.235292040802811e-11,
+        "phi_span": 1.7751112475299538e-06,
+        "predictor": 1.1911400820763599e-22,
+        "volume_change": 5.5040531594247044e-12
+      },
+      "runs": {
+        "current": {
+          "hashes": {
+            "binary": "7034584e9033399d59ffd414b7f84038d6d1d1c5bfb49a4d79d7b43065af4d6d",
+            "checkpoint": "3e72ef70a744e9ba8344576b57320424af44d3b6f795eb76cdeae3147b78e830",
+            "comparison_checkpoint": "1589da52ef8e8903bf9990822d6b93ffd0112a07eb89c17723f4cdd01fd916c4",
+            "comparison_native": "6daf536d53bb91ba332850c60891280236490acc353e7ab1e1cb1e597ae147ff",
+            "fingerprint": "2e23a4e4554d736670ad2b363426af73d7560969b8bbf50a395dd386bfbdfe87",
+            "native": "ea296e198ade2ee3b3396a7b6d2d58750dd16cab49124575a215f8c7262c5682",
+            "parent": "c616aa1b22516a74c56f2e83086f048656bc7467647b86afbfe29f53b76fb7a0",
+            "predictors": "b81f60eefed25a9e824e3d15bd3cb452e2dda5b6f557ddfb5e29cacbc96dedd0"
+          },
+          "job": "2464",
+          "matched": true,
+          "name": "standing-0",
+          "review_job": 2481,
+          "seconds": 483.38205582200317,
+          "sha256": "b80c601dd4e15091b08f5c7c3d1f94caf135f1ed98d277a8fd6687570baa457a"
+        },
+        "reference": {
+          "hashes": {
+            "binary": "682eedaf4d9b03fe58f56717c39298d78c01ae650632965192ec1706e3e8f499",
+            "checkpoint": "eb928360e437eebc6a1de32406e5f22de3cff184df4f0b0ad009a70d095c26d8",
+            "comparison_checkpoint": "1589da52ef8e8903bf9990822d6b93ffd0112a07eb89c17723f4cdd01fd916c4",
+            "comparison_native": "6daf536d53bb91ba332850c60891280236490acc353e7ab1e1cb1e597ae147ff",
+            "fingerprint": "f0fa0acceaaf73b3897042c094cba981fc0ce3220d13873b07e44dc57b585b08",
+            "native": "6bbe44bffa715a5e4c509ecb97a0c7e0ffdc7d92afdb6fad03e77c3d195c9826",
+            "parent": "f9c145da0569dffd936b5de1671f793fbb5682f7c1b8629f97fa1ebc1aabc748",
+            "predictors": "b81f60eefed25a9e824e3d15bd3cb452e2dda5b6f557ddfb5e29cacbc96dedd0"
+          },
+          "job": "2458",
+          "matched": true,
+          "name": "standing-0",
+          "review_job": 2475,
+          "seconds": 775.3051479580026,
+          "sha256": "6ed362dc7293ae13b610b66b371f19bca78166c1d482a9c936268d560cc82fd6"
+        }
+      }
+    },
+    "standing-1": {
+      "changed_intervals": 251,
+      "differences": [
+        {
+          "current": 5.293955920339377e-23,
+          "field": "predictor",
+          "reference": 1.0587911840678754e-22,
+          "step": 38
+        }
+      ],
+      "distinguishes": {
+        "freeze_radius": false,
+        "freeze_source": false,
+        "omit_damping": true,
+        "omit_divergence": true
+      },
+      "gained": 646,
+      "intervals": 256,
+      "lost": 646,
+      "maxima": {
+        "corrector": 1.1249656330721176e-22,
+        "freeze_radius": 1.6940658945086007e-21,
+        "freeze_source": 1.185336365846495e-14,
+        "omit_damping": 3.409341950778966e-12,
+        "omit_divergence": 9.235292040781635e-11,
+        "phi_span": 1.7751112475251443e-06,
+        "predictor": 2.117582368135751e-22,
+        "volume_change": 5.5040535931055734e-12
+      },
+      "runs": {
+        "current": {
+          "hashes": {
+            "binary": "7034584e9033399d59ffd414b7f84038d6d1d1c5bfb49a4d79d7b43065af4d6d",
+            "checkpoint": "c485ae47dc9c1f5fc2af0f0d7511456a79df9a0ce2fff443fed9ee457e4a25c6",
+            "comparison_checkpoint": "5ad80141f536b74e7b84f629a45b44ea3217e64d2a356afa25c61d600d414c2c",
+            "comparison_native": "a3272a6f5d97c07e4a0515bdf32dee9ae0a4722dc36da7796a51ee98f1e3e314",
+            "fingerprint": "2e23a4e4554d736670ad2b363426af73d7560969b8bbf50a395dd386bfbdfe87",
+            "native": "6a76427c4e4e7324d2c71f92fd929c2ee070f98dad6fb950034da166970aec7b",
+            "parent": "393d167c91233e1f3bdffd74c63d22faf6c4245ef0882cc6835095cfdafb6378",
+            "predictors": "4b55d494c96383bb0d09243dcaf5c961158ebc115f94041e0c9bf9bc776fe836"
+          },
+          "job": "2466",
+          "matched": true,
+          "name": "standing-1",
+          "review_job": 2483,
+          "seconds": 644.8419134480064,
+          "sha256": "88b5bf0a6805ab1bcf078c1d26d74e1bb136a2902294e177810c09ee2d9df851"
+        },
+        "reference": {
+          "hashes": {
+            "binary": "682eedaf4d9b03fe58f56717c39298d78c01ae650632965192ec1706e3e8f499",
+            "checkpoint": "2726a96c35734216a8d9f7f0449a7ae204dd8d2ede18de8fb3c24c722b98ff9e",
+            "comparison_checkpoint": "5ad80141f536b74e7b84f629a45b44ea3217e64d2a356afa25c61d600d414c2c",
+            "comparison_native": "a3272a6f5d97c07e4a0515bdf32dee9ae0a4722dc36da7796a51ee98f1e3e314",
+            "fingerprint": "f0fa0acceaaf73b3897042c094cba981fc0ce3220d13873b07e44dc57b585b08",
+            "native": "f2955e1be6d95e15b4fcf7247efdf894c248f525456e9146dc8977bb86c0dcee",
+            "parent": "2b839333a103f61ac400558d6ed2bed2156686d7fac0e6c2cb66c4915cea2915",
+            "predictors": "4b55d494c96383bb0d09243dcaf5c961158ebc115f94041e0c9bf9bc776fe836"
+          },
+          "job": "2460",
+          "matched": true,
+          "name": "standing-1",
+          "review_job": 2477,
+          "seconds": 932.9738072259934,
+          "sha256": "db6f83447d78ad911566786dd964406b6f79b43d7755eaa68d4681baf2a5bc44"
+        }
+      }
+    },
+    "standing-2": {
+      "changed_intervals": 253,
+      "differences": [
+        {
+          "current": 1.1551999010536315e-14,
+          "field": "freeze_source",
+          "reference": 1.1551998997301425e-14,
+          "step": 20
+        },
+        {
+          "current": 1.1620307003185793e-14,
+          "field": "freeze_source",
+          "reference": 1.1620306989950903e-14,
+          "step": 74
+        },
+        {
+          "current": 1.1911400820763599e-22,
+          "field": "predictor",
+          "reference": 1.0587911840678754e-22,
+          "step": 94
+        },
+        {
+          "current": 1.1911400820763599e-22,
+          "field": "predictor",
+          "reference": 1.0587911840678754e-22,
+          "step": 195
+        },
+        {
+          "current": 1.1785223788620613e-14,
+          "field": "freeze_source",
+          "reference": 1.1785223801855503e-14,
+          "step": 199
+        },
+        {
+          "current": 1.0587911840678754e-22,
+          "field": "predictor",
+          "reference": 1.1249656330721176e-22,
+          "step": 201
+        }
+      ],
+      "distinguishes": {
+        "freeze_radius": false,
+        "freeze_source": false,
+        "omit_damping": true,
+        "omit_divergence": true
+      },
+      "gained": 885,
+      "intervals": 257,
+      "lost": 885,
+      "maxima": {
+        "corrector": 2.117582368135751e-22,
+        "freeze_radius": 1.6940658945086007e-21,
+        "freeze_source": 1.185336367169984e-14,
+        "omit_damping": 3.409341950778966e-12,
+        "omit_divergence": 9.235292040951042e-11,
+        "phi_span": 1.7751112475337438e-06,
+        "predictor": 2.117582368135751e-22,
+        "volume_change": 5.504054677307746e-12
+      },
+      "runs": {
+        "current": {
+          "hashes": {
+            "binary": "7034584e9033399d59ffd414b7f84038d6d1d1c5bfb49a4d79d7b43065af4d6d",
+            "checkpoint": "bc0f83610ea5a679e472b6f728525ba22465ae63ff88db4ca49d58fba47b550c",
+            "comparison_checkpoint": "6190b7056e5901e8ac28e2c26ec2ccc9235537cd0715f59a1618c4d0117e9dfc",
+            "comparison_native": "9ed212feb2d195d2f9fea01585e3930c6725a55bcf2c9ef45346d38f702cb3b6",
+            "fingerprint": "2e23a4e4554d736670ad2b363426af73d7560969b8bbf50a395dd386bfbdfe87",
+            "native": "f11e0ec42e6778375d6ea16411edd95c5be8bf210c2504ed2c47cc1f832ccf72",
+            "parent": "4e44fb04802cc6672526a0c1ab370399d5dc775c83637a94a293c440b62fe42a",
+            "predictors": "31d3def1ef5ab63d7e5dea55660240b68146d8ad6e8daf773f1929231e776e9e"
+          },
+          "job": "2468",
+          "matched": true,
+          "name": "standing-2",
+          "review_job": 2485,
+          "seconds": 512.9183515309996,
+          "sha256": "1f9891477a5486fc559df98480f0346bac3cc8d6549340dba66af168e8f69f8a"
+        },
+        "reference": {
+          "hashes": {
+            "binary": "682eedaf4d9b03fe58f56717c39298d78c01ae650632965192ec1706e3e8f499",
+            "checkpoint": "448b49e43c333216292140e5869217691da9033b48ca38afa7acd3b144d40b7c",
+            "comparison_checkpoint": "6190b7056e5901e8ac28e2c26ec2ccc9235537cd0715f59a1618c4d0117e9dfc",
+            "comparison_native": "9ed212feb2d195d2f9fea01585e3930c6725a55bcf2c9ef45346d38f702cb3b6",
+            "fingerprint": "f0fa0acceaaf73b3897042c094cba981fc0ce3220d13873b07e44dc57b585b08",
+            "native": "4f9646c62fc811b25a079bcea610600c2c598bab644c61c2574987e6270041d1",
+            "parent": "f6c34a7f6c74131cccc7d8bd5f4cd62276ad3fb0fdd8abd7e319926806ef4008",
+            "predictors": "31d3def1ef5ab63d7e5dea55660240b68146d8ad6e8daf773f1929231e776e9e"
+          },
+          "job": "2462",
+          "matched": true,
+          "name": "standing-2",
+          "review_job": 2479,
+          "seconds": 861.576640018,
+          "sha256": "5ef13a9afbcf801dc04b8ac52f144a4ba7dea08f92ef1d3cc2c0546b3434ac47"
+        }
+      }
+    },
+    "travelling-0": {
+      "changed_intervals": 58,
+      "differences": [],
+      "distinguishes": {
+        "freeze_radius": false,
+        "freeze_source": false,
+        "omit_damping": true,
+        "omit_divergence": true
+      },
+      "gained": 174,
+      "intervals": 257,
+      "lost": 174,
+      "maxima": {
+        "corrector": 3.705769144237564e-22,
+        "freeze_radius": 1.7999450129153882e-21,
+        "freeze_source": 1.0193452197032452e-14,
+        "omit_damping": 2.6356948243323316e-12,
+        "omit_divergence": 9.159542578960403e-11,
+        "phi_span": 1.4870278637118637e-06,
+        "predictor": 4.1028158382630173e-22,
+        "volume_change": 5.5040531594247044e-12
+      },
+      "runs": {
+        "current": {
+          "hashes": {
+            "binary": "7034584e9033399d59ffd414b7f84038d6d1d1c5bfb49a4d79d7b43065af4d6d",
+            "checkpoint": "8327f2ffb0223819b87469d3d0491f08abbc052f7f260fab31479e145d0ef8d5",
+            "comparison_checkpoint": "d3056d34f65e255000412c81f9ca53a5ff93fb1da19a9be9d268dee45ac0f2cc",
+            "comparison_native": "89695dfe18bed1e3dbcc4e6b4e616412d99d1502803d03660064e0316652cdb8",
+            "fingerprint": "2e23a4e4554d736670ad2b363426af73d7560969b8bbf50a395dd386bfbdfe87",
+            "native": "1b0eb3328b487ae4509b7b35a48b1721948fba6312e125ad76cf34d306a3073f",
+            "parent": "8e3afdd3deac0a6663f7cfb69a23f4e8f622e9e8454e14175460403a036b57da",
+            "predictors": "c442954fab463c70f43f6a4a563c580f4ca09f763104e304b4833e59d78bf279"
+          },
+          "job": "2465",
+          "matched": true,
+          "name": "travelling-0",
+          "review_job": 2482,
+          "seconds": 484.53909228199336,
+          "sha256": "3f242433882fac1e289429eb0636705f282ebe915ebc743ab7f78c4c200de5ea"
+        },
+        "reference": {
+          "hashes": {
+            "binary": "682eedaf4d9b03fe58f56717c39298d78c01ae650632965192ec1706e3e8f499",
+            "checkpoint": "ab8906a6df60d2df97c8893b4e7fe2ea90145550d95532bc7c0266fccc3d1d45",
+            "comparison_checkpoint": "d3056d34f65e255000412c81f9ca53a5ff93fb1da19a9be9d268dee45ac0f2cc",
+            "comparison_native": "89695dfe18bed1e3dbcc4e6b4e616412d99d1502803d03660064e0316652cdb8",
+            "fingerprint": "f0fa0acceaaf73b3897042c094cba981fc0ce3220d13873b07e44dc57b585b08",
+            "native": "f66bc47e88e9d1859b18bf57289bbc790f0b158b086f1281b298b5ac907ec1fb",
+            "parent": "c925eec6ad0c7fa02d841423affb0595d4c46183cb87aeee136b4123c5f52d58",
+            "predictors": "c442954fab463c70f43f6a4a563c580f4ca09f763104e304b4833e59d78bf279"
+          },
+          "job": "2459",
+          "matched": true,
+          "name": "travelling-0",
+          "review_job": 2476,
+          "seconds": 773.8606308739982,
+          "sha256": "51ad8e2056b3394779260c84c097ca37a01095d5c4ba35c54d0add7799c85b9d"
+        }
+      }
+    },
+    "travelling-1": {
+      "changed_intervals": 251,
+      "differences": [],
+      "distinguishes": {
+        "freeze_radius": false,
+        "freeze_source": false,
+        "omit_damping": true,
+        "omit_divergence": true
+      },
+      "gained": 646,
+      "intervals": 256,
+      "lost": 646,
+      "maxima": {
+        "corrector": 3.705769144237564e-22,
+        "freeze_radius": 1.7999450129153882e-21,
+        "freeze_source": 1.0193452197032452e-14,
+        "omit_damping": 2.6356948242264524e-12,
+        "omit_divergence": 9.159542579002755e-11,
+        "phi_span": 1.487027863711037e-06,
+        "predictor": 4.235164736271502e-22,
+        "volume_change": 5.5040535931055734e-12
+      },
+      "runs": {
+        "current": {
+          "hashes": {
+            "binary": "7034584e9033399d59ffd414b7f84038d6d1d1c5bfb49a4d79d7b43065af4d6d",
+            "checkpoint": "88a11a615ca0edf7a94d1abf0dc8e4bede367746944dd67e5ed0c175c1ff32ee",
+            "comparison_checkpoint": "4de4ae98eccefacf328c221bae6b9f8468d4e1bcbcf687e66cf69e0fcdbbacc8",
+            "comparison_native": "1845fc4cb52b4056d038cf93f160966587ae9c060b7489448184c23fbf2c5eb0",
+            "fingerprint": "2e23a4e4554d736670ad2b363426af73d7560969b8bbf50a395dd386bfbdfe87",
+            "native": "71bceb5f27a4a3107ca8462fe717e06d23fea854fd322babc62e9136f1ebbc1e",
+            "parent": "e03a1def46dc10e08c34f618e24748980c2746ceb6f85c60bf7630350105ff62",
+            "predictors": "375805f5f4a7b373109a34a1954fea8151e282367746974d855909b7edce7e2a"
+          },
+          "job": "2467",
+          "matched": true,
+          "name": "travelling-1",
+          "review_job": 2484,
+          "seconds": 646.8844495180092,
+          "sha256": "5205797ec782c0095b0c7cc3ac8b34703c73bb96c25f6e9cbb49efeb16a1737f"
+        },
+        "reference": {
+          "hashes": {
+            "binary": "682eedaf4d9b03fe58f56717c39298d78c01ae650632965192ec1706e3e8f499",
+            "checkpoint": "f87813469e86f2a7c9da16efd87fec472806e242b89518578f94a102777fd864",
+            "comparison_checkpoint": "4de4ae98eccefacf328c221bae6b9f8468d4e1bcbcf687e66cf69e0fcdbbacc8",
+            "comparison_native": "1845fc4cb52b4056d038cf93f160966587ae9c060b7489448184c23fbf2c5eb0",
+            "fingerprint": "f0fa0acceaaf73b3897042c094cba981fc0ce3220d13873b07e44dc57b585b08",
+            "native": "0d1232a17402db75b5c62608e4fae7e725bc18ef2b6532eac62b8b2c2f484b3d",
+            "parent": "84a20fd2e64560f4f95d1b0bf515ebb27ff2b67bc4c924ea9338d34ecafb4953",
+            "predictors": "375805f5f4a7b373109a34a1954fea8151e282367746974d855909b7edce7e2a"
+          },
+          "job": "2461",
+          "matched": true,
+          "name": "travelling-1",
+          "review_job": 2478,
+          "seconds": 932.841352657997,
+          "sha256": "29abc5bb51bf53914f8f63eb81adff947a6f4df06e71d4457feb08cc81bb0ba6"
+        }
+      }
+    },
+    "travelling-2": {
+      "changed_intervals": 253,
+      "differences": [],
+      "distinguishes": {
+        "freeze_radius": false,
+        "freeze_source": false,
+        "omit_damping": true,
+        "omit_divergence": true
+      },
+      "gained": 885,
+      "intervals": 257,
+      "lost": 885,
+      "maxima": {
+        "corrector": 3.970466940254533e-22,
+        "freeze_radius": 1.7999450129153882e-21,
+        "freeze_source": 1.0193452197032452e-14,
+        "omit_damping": 2.6356948242264524e-12,
+        "omit_divergence": 9.159542578780409e-11,
+        "phi_span": 1.4870278637248576e-06,
+        "predictor": 4.235164736271502e-22,
+        "volume_change": 5.504054677307746e-12
+      },
+      "runs": {
+        "current": {
+          "hashes": {
+            "binary": "7034584e9033399d59ffd414b7f84038d6d1d1c5bfb49a4d79d7b43065af4d6d",
+            "checkpoint": "4357aba057d4f6ebc4e45e3f2996403f6d13d7e93926395c0c228c7eb30ca188",
+            "comparison_checkpoint": "527beb734407d8109956832ce1461b15f884e983e1f7b5eeb9fa021f378fad8c",
+            "comparison_native": "7b45555777b9ddd76de161589a8ccb0eea74af50889c2c65e3e6cafbebfd5ede",
+            "fingerprint": "2e23a4e4554d736670ad2b363426af73d7560969b8bbf50a395dd386bfbdfe87",
+            "native": "80be6849e62c51288b2fb83b9560dcbe0481da932bea07fc4c4433c016e6eb12",
+            "parent": "56ea4ee4ed53f73a1b840e6e9d2c91e4ecc6c02e5fb2cc069884315c2304418b",
+            "predictors": "93de76a518a051f8414af9297c5a86ec0a43821cad960f57e14a3da7f815c5e6"
+          },
+          "job": "2469",
+          "matched": true,
+          "name": "travelling-2",
+          "review_job": 2486,
+          "seconds": 512.8649266450084,
+          "sha256": "0b776321c434c8b9d132072de43d4c82b30c491336f4c90468220bc7f2dae5b0"
+        },
+        "reference": {
+          "hashes": {
+            "binary": "682eedaf4d9b03fe58f56717c39298d78c01ae650632965192ec1706e3e8f499",
+            "checkpoint": "ef08e86fb6cb58b9b14d7e01a9841de2e07602896c2e55bc451af3d735b7cfe2",
+            "comparison_checkpoint": "527beb734407d8109956832ce1461b15f884e983e1f7b5eeb9fa021f378fad8c",
+            "comparison_native": "7b45555777b9ddd76de161589a8ccb0eea74af50889c2c65e3e6cafbebfd5ede",
+            "fingerprint": "f0fa0acceaaf73b3897042c094cba981fc0ce3220d13873b07e44dc57b585b08",
+            "native": "c4dde4a6442ac00498dd6f701a4b40f96d9368eb5d691cd9570c45518abc9305",
+            "parent": "aa2f9fb7b05f93d8b52876b4e8a4e9897134f54b353ff475ec8554d13f9575cb",
+            "predictors": "93de76a518a051f8414af9297c5a86ec0a43821cad960f57e14a3da7f815c5e6"
+          },
+          "job": "2463",
+          "matched": true,
+          "name": "travelling-2",
+          "review_job": 2480,
+          "seconds": 859.4289685200056,
+          "sha256": "ae0aaa543fb5a6e81bdaf163412ce6e1990c4de89fe0b82bc0909ef548e94e54"
+        }
+      }
+    }
+  },
+  "full_period": false,
+  "identical_fitted_residuals": false,
+  "intervals_per_build": 1540,
+  "maxima": {
+    "corrector": 3.970466940254533e-22,
+    "freeze_radius": 1.7999450129153882e-21,
+    "freeze_source": 1.185336367169984e-14,
+    "omit_damping": 3.409341950778966e-12,
+    "omit_divergence": 9.235292040951042e-11,
+    "phi_span": 1.7751112475337438e-06,
+    "predictor": 4.235164736271502e-22,
+    "volume_change": 5.504054677307746e-12
+  },
+  "peak_difference": 5.293955920339377e-23,
+  "recorder": "dafd11c50fde32d9262c2c1ba9b12f80a0bf29cf",
+  "window": 36
+}
