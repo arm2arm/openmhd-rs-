@@ -15,6 +15,9 @@ comparison](halo/README.md) retains the same ownership decisions and
 measures the cost of collecting native checkpoints on one writer.
 The [moving gas comparison](stencil/README.md) then limits predicted
 gas delivery to the cells needed by the local solves and metric terms.
+The [distributed magnetic comparison](projection/README.md) partitions
+the iterative induction correction and measures the cost of the new
+matrix exchanges at fixed core count.
 
 ## Where the state lives
 

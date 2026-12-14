@@ -108,6 +108,15 @@ One rank folds the posted totals and velocity samples in permanent-ID
 order. Magnetic inputs, cell rates, the projection and the state at
 synchronization are still common to all ranks.
 
+For [distributed magnetic correction](../benchmarks/m4/moving-bins/owners/projection/README.md)
+use `distribute_projection(&layout, Some(policy))` on a sparse layout.
+This keeps owner-sized Krylov vectors during iterative mixed midpoints.
+Each rank exchanges the samples required by its matrix rows and
+transpose columns. One rank folds individual dot products in permanent-ID
+order. The common solve is faster on the measured small cases. Opening
+rates, the synchronized parent, geometry and the uniform-grid Fourier
+candidate still use global data.
+
 For a sparse layout, `checkpoint_on_rank(metadata, writer)` collects
 pending cell and face records on one MPI rank. Call it collectively
 with the same metadata and writer index. Only the writer gets
