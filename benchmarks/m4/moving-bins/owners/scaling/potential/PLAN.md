@@ -60,8 +60,8 @@ direct comparison and use the per-rank logs for the portable replay.
 
 For two-node Open MPI, stage the release binaries as `driver` and
 `faults` in a fresh shared Slurm directory. Use the same
-[environment](../../../../cosmology/planar-gas/slurm/ohpc.sh) and
-[affinity wrapper](../../../../cosmology/planar-gas/slurm/affinity.py)
+[environment](../../../../../cosmology/planar-gas/slurm/ohpc.sh) and
+[affinity wrapper](../../../../../cosmology/planar-gas/slurm/affinity.py)
 as the preceding comparison. Place the solver commit in `revision`,
 and Rust, Cargo and MPI versions on three lines in `toolchain`.
 Track input files in `inputs.sha256`, both binaries in `binary.sha256`
