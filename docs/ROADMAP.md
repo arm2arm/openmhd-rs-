@@ -50,7 +50,12 @@ residual at fixed gas schedule. Changing the PM grid gave nonmonotone
 results. The [volume assignment](../benchmarks/m4/adaptation/volume/CONTACT.md)
 reduced the drift to +0.02581% on the original schedule and diagnostic.
 The sign depends on which self terms enter the potential energy.
-Repeat the clock and grid comparisons with the volume forces.
+The [reciprocal force comparison](../benchmarks/m4/adaptation/volume/work/PAIR_RESULTS.md)
+reduced the absolute particle work residual on the saved volume path by
+29.6% and reversed its sign. Averaging over grid translations reduced
+the pair contribution further but changed particle accelerations.
+Check periodic force accuracy independently and repeat the clock and
+grid comparisons with volume forces before changing the solver.
 
 On a separate [adaptive 64-cell test with 64 live particles](../benchmarks/m4/adaptation/volume/remap/README.md)
 both methods passed their short integration and restart checks on both
