@@ -115,6 +115,13 @@ the gradient on this stored path. A force comparison must include a
 reciprocal response from the other sources. Neither these short tests
 nor the gas replay qualifies expanding collapse or local gravity clocks.
 
+The [reciprocal particle comparison](PAIR_RESULTS.md) separated the
+gas contribution from particle interactions. Enforcing reciprocity on
+the recorded particle paths reduced absolute work errors and reversed
+their sign. A translated pair exposed the remaining grid dependence.
+Averaging over the grid position reduced the particle-pair work error
+but changed accelerations. Force accuracy still needs a separate test.
+
 ## Verification and reproduction
 
 On nnewl2, 895 workspace tests passed across 70 suites, including all

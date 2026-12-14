@@ -16,6 +16,18 @@ for 79.6% of the routed advance payload. Check those dependencies and
 the global geometry before changing the load threshold. Repeat the
 pending restart and fault tests after every change of ownership format.
 
+## Reciprocal particle work, 14 December 2026 UTC
+
+The [pair decomposition](../benchmarks/m4/adaptation/volume/work/PAIR_RESULTS.md)
+at `02dcb5ae18` passed on both archived platforms. On the volume path,
+the absolute particle residual fell by 29.6% in the reciprocal comparison
+and changed sign. A pair with fixed separation changed deposited energy
+under common translation. The [phase average](../benchmarks/m4/adaptation/volume/work/PAIR_RESULTS.md#what-happens-if-we-average-over-the-grid-position)
+at `bb205c996f` reduced the particle-pair defect on the same volume
+path to 1.20 × 10⁻¹¹ or less, but substantially changed accelerations.
+Check periodic force accuracy independently before a live test. The
+live solver and M4 gate are unchanged.
+
 ## Work on accepted face transfers, 13 December 2026 UTC
 
 The [optional gravity work audit](../benchmarks/m4/adaptation/volume/work/README.md)

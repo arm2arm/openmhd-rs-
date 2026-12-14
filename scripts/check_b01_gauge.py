@@ -16,7 +16,7 @@ GUIDE = [k / math.sqrt(14) for k in (1, 2, 3)]
 BOOSTS = [(0., 0., 0.), (2., -1., .5), (10., 7., -3.)]
 WIDTH = 1 / math.sqrt(14) / 128
 TICKS = 1 << 20
-LAST = {"standing": 31, "travelling": 32}
+LAST = {"standing": 32, "travelling": 32}
 LABELS = [f"{wave}-{i}" for wave in LAST for i in range(3)]
 
 
@@ -56,7 +56,52 @@ def load():
                                                            "reference_velocity", "guide", "rounded_rate"))
                     and saved["windows"] == [{k:v for k,v in row.items() if k not in ("clock","intervals")}
                                              for row in data["windows"][:15]], "earlier accepted windows")
+    receipts = []
+    for i in range(3):
+        label = f"standing-{i}"
+        raw = (PACKET / (label + ".quarter.json")).read_bytes()
+        require(digest(raw) == summary["frames"][label]["quarter"], "changed quarter receipt")
+        receipts.append(json.loads(raw))
+    check_quarter(receipts, frames, summary)
     return frames, summary
+
+
+def check_quarter(receipts, frames, summary):
+    """Bind the recovered native endpoint and both original boost pairs."""
+    labels = [f"standing-{i}" for i in range(3)]
+    rows = [frames[label]["windows"] for label in labels]
+    recovery = receipts[0]["recovery"]
+    pairs = receipts[0]["comparisons"]
+    require(len(receipts) == 3 and len(pairs) == 2, "quarter inventory")
+    for i, (label, receipt) in enumerate(zip(labels, receipts)):
+        details = summary["frames"][label]
+        frame = frames[label]
+        window = {k:v for k,v in rows[i][-1].items() if k not in ("clock", "intervals")}
+        require(receipt["standing"] == label and receipt["prefix"] == details["original_review"]
+                and receipt["passed"] is True and receipt["full_period"] is False
+                and receipt["window"] == window and window["job"] == str(1481+i)
+                and receipt["recovery"] == recovery and receipt["comparisons"] == pairs
+                and frame["comparisons"][-1]["comparison"] == summary["frames"][labels[0]]["quarter"],
+                "standing receipt or native job")
+    inputs = recovery["inputs"]
+    require(recovery["native_job"] == "1483" and recovery["review_job"] == "2011"
+            and recovery["native_rerun"] is False and inputs["workflow"] == "slurm/1483"
+            and inputs["passed"] is True and inputs["whole_B01"] is inputs["whole_C02"] is False
+            and inputs["checkpoint"] == rows[2][-1]["checkpoint"]
+            and inputs["review"] == rows[2][-1]["review"], "recovery provenance")
+    for i, pair in enumerate(pairs, 1):
+        group = [rows[0], rows[i]]
+        require(pair["passed"] is True and pair["wave"] == "standing" and pair["window"] == 32
+                and pair["boost"] == list(BOOSTS[i])
+                and pair["native_workflows"] == ["slurm/1481", f"slurm/{1481+i}"]
+                and pair["checkpoint_sha256"] == [r[-1]["checkpoint"]["sha256"] for r in group]
+                and pair["parent_sha256"] == [r[-2]["checkpoint"]["sha256"] for r in group]
+                and pair["intervals"] == [r[-1]["accepted_steps"] for r in group]
+                and pair["raw_sha256"] == [r[-1]["native_sha256"] for r in group]
+                and all(pair[key] == value for key,value in frames[labels[i]]["rounded_family"].items())
+                and [snap["time"] for snap in pair["snapshots"]] == [w["end"] for w in rows[0][-2:]]
+                and all(s["geometry_passed"] and s["state_passed"] and s["owners"] == 512
+                        for s in pair["snapshots"]), "standing boost comparison")
 
 
 def replay(label, data):

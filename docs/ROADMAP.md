@@ -18,7 +18,7 @@ each change. Defer new application work in C1–C3 and M6.
 The [development order](DEVELOPMENT_STATUS.md#implementation-order-and-decisions)
 and [method limits](CORE_SOLVER_LIMITS.md) describe the remaining work.
 The [deforming wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-20261214/README.md)
-checked 97,226 stages. Full-period moving MHD remains open.
+checked 98,768 stages through a quarter period. Full-period moving MHD remains open.
 
 [Validation plots of the 64³ blast and vortex](../benchmarks/m2/c03/RECOVERY.md#rigid-blast-and-vortex-midplanes) · [Measured turnaround and solver performance](C03_PERFORMANCE.md)
 
@@ -50,7 +50,12 @@ residual at fixed gas schedule. Changing the PM grid gave nonmonotone
 results. The [volume assignment](../benchmarks/m4/adaptation/volume/CONTACT.md)
 reduced the drift to +0.02581% on the original schedule and diagnostic.
 The sign depends on which self terms enter the potential energy.
-Repeat the clock and grid comparisons with the volume forces.
+The [reciprocal force comparison](../benchmarks/m4/adaptation/volume/work/PAIR_RESULTS.md)
+reduced the absolute particle work residual on the saved volume path by
+29.6% and reversed its sign. Averaging over grid translations reduced
+the pair contribution further but changed particle accelerations.
+Check periodic force accuracy independently and repeat the clock and
+grid comparisons with volume forces before changing the solver.
 
 On a separate [adaptive 64-cell test with 64 live particles](../benchmarks/m4/adaptation/volume/remap/README.md)
 both methods passed their short integration and restart checks on both
@@ -473,7 +478,7 @@ with its results. [Scoped acceptance](../tests/reference/m2b_static_operators/ac
 - [ ] Validate the evolving advective gauge and preservation of the mean field on moving cells. The constant gauge and harmonic mean passed independent replay on all 768 stages of the jittered rigid standing wave across three frames. Two 27-cell deforming-mesh controls verified the nonconstant cleaning scalar at both Heun stages for the topological and periodic-metric stencils. The deforming standing wave matched all 12 constant-gauge checkpoints across three frames and four windows, with maximum magnetic-mean drift $5.62\times10^{-15}$ over 6,190 stages, and the periodic product-grid S9 checks passed. Full-period gauge validation on irregular deforming waves remains open. [Rigid-wave evidence](../tests/reference/m2c_oblique_wave/c02-rigid-standing-gauge-audit-20261206/verification.json) · [Deforming stage controls](../tests/reference/m2c_oblique_wave/c02-deforming-nonconstant-gauge-20261206/verification.json) · [Deforming replay and provenance](../tests/reference/m2c_oblique_wave/c02-b01-common-resolved-limiters-20261206/verification.json).
   The rounded-chart standing and travelling waves now have exact constant-gauge checkpoint reviews through window twelve in all six frames. The last two windows added 6,168 audited Heun stages with normalized magnetic-mean drift at most $6.20\times10^{-15}$. [Incremental gauge audit](../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-incremental-w12-20261206/verification.json).
   All six constant-gauge checkpoint chains now pass through window fifteen. The latest 3,084 predictor and corrector stages have normalized magnetic-mean drift at most 5.28e-15. [Gauge replays through window fifteen](../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-incremental-w15-20261207/verification.json).
-  [The extended check](../tests/reference/m2c_oblique_wave/b01-gauge-20261214/README.md) verified 50,914 more stages on the original 8³ trajectories. All three standing frames reach window 31 and all three travelling frames reach window 32 of 128. The largest new mean drift was below 6.03e-15. The public checker replays every accepted interval from time zero.
+  [The extended check](../tests/reference/m2c_oblique_wave/b01-gauge-20261214/README.md) verified 52,456 more stages on the original 8³ trajectories. All three standing frames and all three travelling frames reach window 32 of 128. The largest new mean drift was below 6.03e-15. The public checker replays every accepted interval from time zero.
 - [x] Qualify prescribed periodic motion (M02). Six smooth shear trajectories and 54 localized transient-face paths passed their geometric and flux comparisons. [Registered scope and workflow evidence](../tests/reference/m2_prescribed_motion/20261129-m02.json)
 - [ ] Qualify one-box vector-potential transport (F01). On the fixed jittered mesh with seed 2026112701 the magnetic error fell from 0.8051 at 8³ to 0.0400 at 32³. Its dimensional divergence RMS increased on the first refinement. Endpoint replays on the 16³ deforming mesh identify transport of the centroid potential as the largest contribution to the magnetic error. F02 and full coupled crossings depend on F01. [Physical measurements and diagnostic replays](../benchmarks/m2/advection/EVOLUTION.md#why-the-divergence-comparison-fails)
   The compact-slope and quadratic-face variants lowered fixed-mesh field errors at 8³ and 16³. Both variants missed the divergence requirement on this pair. [Compact slope](../benchmarks/m2/advection/COMPACT_DONOR.md#fixed-mesh-comparison) · [Quadratic face](../benchmarks/m2/advection/QUADRATIC_FACE_TRANSPORT.md#measured-fixed-mesh-result)
@@ -564,6 +569,7 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - [ ] Qualify repeated nonlinear events, local gravity kicks and owner migration. Demonstrate a matched-accuracy speedup for magnetic states. Retain the original cap-ladder failures under [#104](https://github.com/arm2arm/openmhd-rs-/issues/104) and independent pressure-blended vortex failures under [#105](https://github.com/arm2arm/openmhd-rs-/issues/105).
 - [x] Measure gas and particle work and periodic potential energy in a [shared-clock, fixed-grid control](../benchmarks/cosmology/coupled-box/RESULTS.md#static-force-and-gravitational-work).
 - [ ] Qualify self-gravity for combined gas and particles on moving meshes, including work and potential energy. The [fixed periodic prototype](../benchmarks/gravity/gas-blob/README.md) and [magnetized pair](../benchmarks/gravity/gas-blob/MAGNETIC.md) cover a limited source check. Collapse remains gated on core MHD.
+  The [periodic point reference](../benchmarks/m4/adaptation/volume/work/force/README.md) measures the force and work of 64 particles on two saved paths through a moving contact. Fully opened TSC TreePM gave the lowest force error on 32³ and 64³ grids. Live gas coupling and clock convergence remain open.
 - [ ] MRI and magnetic collapse cases with necessary boundary physics.
 
 **Gate:** adaptive and global-step comparisons show controlled error and budget consistency.
