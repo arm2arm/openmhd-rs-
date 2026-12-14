@@ -39,24 +39,25 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         [leading @ .., v] if leading.len() == 5 => (leading, Some(v.as_str())),
         _ => (args, None),
     };
-    let one_writer = matches!(variant, Some("writer" | "writer-base"));
-    let routed = matches!(variant, Some("route" | "route-force" | "writer"));
+    let stencils = matches!(variant, Some("stencil" | "stencil-force"));
+    let one_writer = matches!(variant, Some("writer" | "writer-base" | "stencil"));
+    let routed = stencils || matches!(variant, Some("route" | "route-force" | "writer"));
     let compare = routed || one_writer || variant == Some("baseline");
     let policy = match variant {
-        None | Some("forced" | "route-force") => None,
-        Some("retain" | "penalty" | "route" | "baseline" | "writer" | "writer-base") => {
-            Some(BalancePolicy3 {
-                imbalance_percent: 15,
-                change_cost: if variant == Some("penalty") {
-                    u32::MAX
-                } else {
-                    0
-                },
-            })
-        }
+        None | Some("forced" | "route-force" | "stencil-force") => None,
+        Some(
+            "retain" | "penalty" | "route" | "baseline" | "writer" | "writer-base" | "stencil",
+        ) => Some(BalancePolicy3 {
+            imbalance_percent: 15,
+            change_cost: if variant == Some("penalty") {
+                u32::MAX
+            } else {
+                0
+            },
+        }),
         _ => {
             return Err(
-                "expected forced|retain|penalty|route|route-force|baseline|writer|writer-base"
+                "expected forced|retain|penalty|route|route-force|baseline|writer|writer-base|stencil|stencil-force"
                     .into(),
             );
         }
@@ -99,6 +100,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             .collect::<Vec<_>>()
     };
     let mut driver = match layout {
+        Some(l) if stencils => Driver::Parallel(Box::new(run.distribute_stencils(l, policy)?)),
         Some(l) if routed => Driver::Parallel(Box::new(run.distribute_routed(l, policy)?)),
         Some(l) => Driver::Parallel(Box::new(match policy {
             Some(p) => run.distribute_balanced(l, p)?,
@@ -257,6 +259,14 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                             r.candidate_peak_changes,
                             r.changed
                         );
+                    }
+                }
+                if stencils && !e.synchronized {
+                    let l = layout.ok_or("missing stencil layout")?;
+                    for (key, name) in [("GAS", "moving-gas"), ("FOLD", "moving-fold")] {
+                        let [n, produced, kept, remote, sent] =
+                            l.last_sparse_rows(name).ok_or("missing prediction halo")?;
+                        eprintln!("{key} {rank} {step} {n} {produced} {kept} {remote} {sent}");
                     }
                 }
                 if compare {
