@@ -2,7 +2,6 @@
 import argparse
 import gzip
 import json
-import math
 from pathlib import Path
 import re
 
@@ -11,9 +10,11 @@ from check_b01_gauge import BOOSTS, LABELS, LAST, PACKET, ROOT, digest, replay, 
 
 DEFAULT = ROOT / "b01-gauge-w36-20261214"
 THROUGH = 36
+QUARTER = 32
+SERIES = {QUARTER: PACKET, THROUGH: DEFAULT, 40: ROOT / "b01-gauge-w40-20261214"}
 
 
-def packets(folder, through):
+def packets(folder, through, after=QUARTER):
     frames, checks, pins = {}, {}, {}
 
     def read(name):
@@ -23,8 +24,8 @@ def packets(folder, through):
 
     for label in LABELS:
         frames[label] = read(f"{label}.json.gz")
-    for wave, first in LAST.items():
-        for i in range(first+1, through+1):
+    for wave in LAST:
+        for i in range(after+1, through+1):
             checks[wave, i] = read(f"{wave}-{i}.json")
     return frames, checks, pins
 
@@ -51,23 +52,31 @@ def comparison(wave, window, rows, receipt, solver):
                         for s in pair["snapshots"]), "boost limits")
 
 
-def verify(earlier, record, frames, checks, pins, through):
-    require(type(through) is int and max(LAST.values()) < through < 128
-            and set(frames) == set(LABELS) and set(checks) ==
-            {(w, i) for w in LAST for i in range(LAST[w]+1, through+1)}, "bounded coverage")
+def parent_packet(record, label, after):
+    if after == QUARTER:
+        return record["frames"][label]["packet"]
+    return record["files"][label+".json.gz"]
+
+
+def verify(earlier, record, frames, checks, pins, through, after=QUARTER):
+    require(type(through) is int and type(after) is int and QUARTER <= after < through < 128
+            and set(earlier) == set(frames) == set(LABELS)
+            and all(len(f["windows"]) == after for f in earlier.values())
+            and set(checks) == {(w, i) for w in LAST for i in range(after+1, through+1)},
+            "bounded coverage")
     jobs = {r["job"] for frame in earlier.values() for r in frame["windows"]}
-    results = {}
+    results, histories = {}, {}
     for label in LABELS:
         wave, number = label.split("-")
         base, data = earlier[label], frames[label]
         tail = data["windows"]
         require(data["wave"] == wave and data["boost"] == int(number)
-                and data["prefix"] == record["frames"][label]["packet"]
+                and data["prefix"] == parent_packet(record, label, after)
                 and data["solver"] == base["rounded_family"] and data["full_period"] is False
-                and len(tail) == through-LAST[wave], "extension identity")
+                and len(tail) == through-after, "extension identity")
         prior = base["windows"][-1]
         comparisons = list(base["comparisons"])
-        for i, row in enumerate(tail, LAST[wave]+1):
+        for i, row in enumerate(tail, after+1):
             require(row["window"] == i and row["parent_checkpoint"] == prior["checkpoint"]["sha256"]
                     and row["parent_review"] == prior["review"]["sha256"]
                     and row["comparison"] == pins[f"{wave}-{i}.json"], "disconnected checkpoint or review")
@@ -80,6 +89,7 @@ def verify(earlier, record, frames, checks, pins, through):
             prior = row
         joined = dict(base, windows=base["windows"]+tail, comparisons=comparisons)
         actual = replay(label, joined, through=through)
+        histories[label] = joined
         results[label] = dict(stages=actual["stages"], end=actual["end"],
                               added_stages=2*sum(row["accepted_steps"] for row in tail),
                               native_bytes=sum(row["native_bytes"] for row in tail),
@@ -87,21 +97,42 @@ def verify(earlier, record, frames, checks, pins, through):
                               max_new_roundoff=max(r["absolute_offset_roundoff"] for r in tail))
     for (wave, i), receipt in checks.items():
         labels = [f"{wave}-{j}" for j in range(3)]
-        rows = [frames[label]["windows"][i-LAST[wave]-1] for label in labels]
+        rows = [frames[label]["windows"][i-after-1] for label in labels]
         comparison(wave, i, rows, receipt, earlier[labels[0]]["rounded_family"])
     require(len(jobs) == 6*through, "incomplete native inventory")
-    return results
+    return results, histories
 
 
-def analyze(folder, through):
+def extend(folder, through, earlier, record, after):
+    frames, checks, pins = packets(folder, through, after)
+    results, joined = verify(earlier, record, frames, checks, pins, through, after)
+    summary = dict(through=through, full_period=False, files=pins, frames=results,
+                   prefix=digest((SERIES[after]/"verification.json").read_bytes()),
+                   maximum_new_L1=max(s["maximum_normalized_L1"] for c in checks.values()
+                                      for pair in c["pairs"] for s in pair["snapshots"]))
+    if after != QUARTER:
+        summary["after"] = after
+    return joined, summary
+
+
+def verified_prefix(through):
+    """Check all ancestors and replay each joined trajectory from time zero."""
+    require(type(through) is int and through in SERIES, "unregistered prefix")
     earlier, record = prefix.load()
     prefix.check(earlier, record)
-    frames, checks, pins = packets(folder, through)
-    results = verify(earlier, record, frames, checks, pins, through)
-    return dict(through=through, full_period=False, files=pins, frames=results,
-                prefix=digest((PACKET/"verification.json").read_bytes()),
-                maximum_new_L1=max(s["maximum_normalized_L1"] for c in checks.values()
-                                   for pair in c["pairs"] for s in pair["snapshots"]))
+    after = QUARTER
+    for end, folder in sorted(SERIES.items()):
+        if QUARTER < end <= through:
+            earlier, record = extend(folder, end, earlier, record, after)
+            require(record == json.loads((folder/"verification.json").read_bytes()),
+                    "different extension evidence")
+            after = end
+    return earlier, record
+
+
+def analyze(folder, through, after=QUARTER):
+    earlier, record = verified_prefix(after)
+    return extend(folder, through, earlier, record, after)[1]
 
 
 def checked(folder=DEFAULT):
@@ -113,16 +144,19 @@ def checked(folder=DEFAULT):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--collect", type=Path, help="directory with new packets and original comparison files")
-    cli.add_argument("--through", type=int, default=THROUGH)
+    cli.add_argument("--collect", type=Path, help="directory with new packets and original comparisons")
+    cli.add_argument("--through", type=int)
+    cli.add_argument("--after", type=int, choices=sorted(SERIES), help="last archived window for collection")
     args = cli.parse_args()
     if args.collect:
-        result = analyze(args.collect, args.through)
+        result = analyze(args.collect, THROUGH if args.through is None else args.through,
+                         QUARTER if args.after is None else args.after)
         with (args.collect/"verification.json").open("x") as target:
             json.dump(result, target, indent=2, sort_keys=True, allow_nan=False)
             target.write("\n")
     else:
-        require(args.through == THROUGH, "use --collect to extend this archive")
-        result = checked()
+        end = max(SERIES) if args.through is None else args.through
+        require(args.after is None and end > QUARTER, "use --collect to extend this archive")
+        _, result = verified_prefix(end)
     print(sum(r["stages"] for r in result["frames"].values()), "stages through window",
           result["through"], "of 128. Full period remains open.")

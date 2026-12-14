@@ -1,0 +1,403 @@
+{
+  "full_period": false,
+  "jobs": {
+    "travelling-0": "2400",
+    "travelling-1": "2401",
+    "travelling-2": "2402"
+  },
+  "pairs": [
+    {
+      "binary": "0cbf43c2a400208771bce66d53afd7927649a81efd4ef41d02210833beee7e3d",
+      "boost": [
+        2.0,
+        -1.0,
+        0.5
+      ],
+      "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+      "checkpoint_sha256": [
+        "99f2ddea94e15603990d05d3687f49a9f658db85fad000053c7d0a7ac671797c",
+        "3b7805039a4becc6841bd5abe3f31223e242d70b058cf1d1d0b6541b415468e1"
+      ],
+      "intervals": [
+        257,
+        256
+      ],
+      "native_workflows": [
+        "slurm/2400",
+        "slurm/2401"
+      ],
+      "parent_sha256": [
+        "d3056d34f65e255000412c81f9ca53a5ff93fb1da19a9be9d268dee45ac0f2cc",
+        "4de4ae98eccefacf328c221bae6b9f8468d4e1bcbcf687e66cf69e0fcdbbacc8"
+      ],
+      "passed": true,
+      "raw_sha256": [
+        "07cb2b6bf7ab77ffe7fc180c23fb5bcf90980ed97fb11860f26cdae0ffec154a",
+        "cfb922bf0213c9cdd7df65850ac4259c3665171c33d84cd7d62636867d14d7f3"
+      ],
+      "scaled_mean_difference": [
+        0.0,
+        1.657069798394177e-16
+      ],
+      "schema": "m2c-b01-deforming-window-boost-v1",
+      "snapshots": [
+        {
+          "geometry_passed": true,
+          "maximum_geometry": 4.218877933892111e-14,
+          "maximum_normalized_L1": 9.686350718583688e-14,
+          "measures": {
+            "energy_density": {
+              "amplitude_scale": 0.66,
+              "component_L1_over_amplitude": [
+                2.056633348233536e-14
+              ],
+              "component_L1_over_state": [
+                2.056633348233536e-14
+              ],
+              "state_scale": 0.66,
+              "vector_L1_over_amplitude": 2.056633348233536e-14,
+              "vector_L1_over_state": 2.056633348233536e-14
+            },
+            "magnetic": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                1.0263057133922461e-14,
+                9.081277684950119e-15,
+                1.0917915846486742e-14
+              ],
+              "component_L1_over_state": [
+                1.0212123533502791e-15,
+                9.036209031149442e-16,
+                1.0863732306837286e-15
+              ],
+              "state_scale": 1.004987562112089,
+              "vector_L1_over_amplitude": 2.003416023393558e-14,
+              "vector_L1_over_state": 1.993473450739196e-15
+            },
+            "mass_density": {
+              "amplitude_scale": 1.0,
+              "component_L1_over_amplitude": [
+                6.248256807161578e-15
+              ],
+              "component_L1_over_state": [
+                6.248256807161578e-15
+              ],
+              "state_scale": 1.0,
+              "vector_L1_over_amplitude": 6.248256807161578e-15,
+              "vector_L1_over_state": 6.248256807161578e-15
+            },
+            "momentum_density": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                6.890460738251807e-14,
+                4.245696666840645e-14,
+                2.995888347472167e-14
+              ],
+              "component_L1_over_state": [
+                5.99737626884821e-15,
+                3.695404618312695e-15,
+                2.6075861051647202e-15
+              ],
+              "state_scale": 1.1489125293076057,
+              "vector_L1_over_amplitude": 9.686350718583688e-14,
+              "vector_L1_over_state": 8.43088613927919e-15
+            },
+            "pressure": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                9.305302321082642e-14
+              ],
+              "component_L1_over_state": [
+                9.305302321082642e-14
+              ],
+              "state_scale": 0.1,
+              "vector_L1_over_amplitude": 9.305302321082642e-14,
+              "vector_L1_over_state": 9.305302321082642e-14
+            }
+          },
+          "owners": 512,
+          "state_passed": true,
+          "time": 0.07516722428786936
+        },
+        {
+          "geometry_passed": true,
+          "maximum_geometry": 4.352108349481354e-14,
+          "maximum_normalized_L1": 9.884812838886566e-14,
+          "measures": {
+            "energy_density": {
+              "amplitude_scale": 0.66,
+              "component_L1_over_amplitude": [
+                2.125792390128528e-14
+              ],
+              "component_L1_over_state": [
+                2.125792390128528e-14
+              ],
+              "state_scale": 0.66,
+              "vector_L1_over_amplitude": 2.125792390128528e-14,
+              "vector_L1_over_state": 2.125792390128528e-14
+            },
+            "magnetic": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                1.0531939181138291e-14,
+                9.358833578116693e-15,
+                1.1368944049206897e-14
+              ],
+              "component_L1_over_state": [
+                1.047967117026234e-15,
+                9.312387467212134e-16,
+                1.1312522142377409e-15
+              ],
+              "state_scale": 1.004987562112089,
+              "vector_L1_over_amplitude": 2.0717578569488917e-14,
+              "vector_L1_over_state": 2.061476116773894e-15
+            },
+            "mass_density": {
+              "amplitude_scale": 1.0,
+              "component_L1_over_amplitude": [
+                6.3716388902780724e-15
+              ],
+              "component_L1_over_state": [
+                6.3716388902780724e-15
+              ],
+              "state_scale": 1.0,
+              "vector_L1_over_amplitude": 6.3716388902780724e-15,
+              "vector_L1_over_state": 6.3716388902780724e-15
+            },
+            "momentum_density": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                7.070403809032602e-14,
+                4.3143008520126805e-14,
+                3.042392656906551e-14
+              ],
+              "component_L1_over_state": [
+                6.153996608683165e-15,
+                3.755116897030187e-15,
+                2.6480629110556006e-15
+              ],
+              "state_scale": 1.1489125293076057,
+              "vector_L1_over_amplitude": 9.884812838886566e-14,
+              "vector_L1_over_state": 8.603625242770803e-15
+            },
+            "pressure": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                9.651976273309121e-14
+              ],
+              "component_L1_over_state": [
+                9.651976273309121e-14
+              ],
+              "state_scale": 0.1,
+              "vector_L1_over_amplitude": 9.651976273309121e-14,
+              "vector_L1_over_state": 9.651976273309121e-14
+            }
+          },
+          "owners": 512,
+          "state_passed": true,
+          "time": 0.07725520274031017
+        }
+      ],
+      "source": "d956960aac2a017757c75a7fdd41a7df128b7018",
+      "wave": "travelling",
+      "window": 37
+    },
+    {
+      "binary": "0cbf43c2a400208771bce66d53afd7927649a81efd4ef41d02210833beee7e3d",
+      "boost": [
+        10.0,
+        7.0,
+        -3.0
+      ],
+      "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+      "checkpoint_sha256": [
+        "99f2ddea94e15603990d05d3687f49a9f658db85fad000053c7d0a7ac671797c",
+        "7d4971e1b2fcf2e216fd61a831df91c0c383a22bd665d8417ebb7e11e8a57d5a"
+      ],
+      "intervals": [
+        257,
+        259
+      ],
+      "native_workflows": [
+        "slurm/2400",
+        "slurm/2402"
+      ],
+      "parent_sha256": [
+        "d3056d34f65e255000412c81f9ca53a5ff93fb1da19a9be9d268dee45ac0f2cc",
+        "527beb734407d8109956832ce1461b15f884e983e1f7b5eeb9fa021f378fad8c"
+      ],
+      "passed": true,
+      "raw_sha256": [
+        "07cb2b6bf7ab77ffe7fc180c23fb5bcf90980ed97fb11860f26cdae0ffec154a",
+        "62664fc73bdaf9dd48879e09412748bc7bb2aa4d553b69aecdeec48c194bcd14"
+      ],
+      "scaled_mean_difference": [
+        0.0,
+        1.657069798394177e-16
+      ],
+      "schema": "m2c-b01-deforming-window-boost-v1",
+      "snapshots": [
+        {
+          "geometry_passed": true,
+          "maximum_geometry": 2.9976110101575815e-14,
+          "maximum_normalized_L1": 2.630441766286931e-12,
+          "measures": {
+            "energy_density": {
+              "amplitude_scale": 0.66,
+              "component_L1_over_amplitude": [
+                5.86762960410294e-13
+              ],
+              "component_L1_over_state": [
+                5.86762960410294e-13
+              ],
+              "state_scale": 0.66,
+              "vector_L1_over_amplitude": 5.86762960410294e-13,
+              "vector_L1_over_state": 5.86762960410294e-13
+            },
+            "magnetic": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                1.441685149564966e-13,
+                1.6669176991879003e-13,
+                2.1087291928823463e-13
+              ],
+              "component_L1_over_state": [
+                1.434530340390592e-14,
+                1.6586451037112286e-14,
+                2.098263970999428e-14
+              ],
+              "state_scale": 1.004987562112089,
+              "vector_L1_over_amplitude": 3.368311941663058e-13,
+              "vector_L1_over_state": 3.351595650183162e-14
+            },
+            "mass_density": {
+              "amplitude_scale": 1.0,
+              "component_L1_over_amplitude": [
+                1.7658097457108686e-13
+              ],
+              "component_L1_over_state": [
+                1.7658097457108686e-13
+              ],
+              "state_scale": 1.0,
+              "vector_L1_over_amplitude": 1.7658097457108686e-13,
+              "vector_L1_over_state": 1.7658097457108686e-13
+            },
+            "momentum_density": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                7.631333204857067e-13,
+                8.800661710248991e-13,
+                7.175476958032962e-13
+              ],
+              "component_L1_over_state": [
+                6.642222980592008e-14,
+                7.659992806896036e-14,
+                6.245451046092497e-14
+              ],
+              "state_scale": 1.1489125293076057,
+              "vector_L1_over_amplitude": 1.5653460992516226e-12,
+              "vector_L1_over_state": 1.3624588985855883e-13
+            },
+            "pressure": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                2.630441766286931e-12
+              ],
+              "component_L1_over_state": [
+                2.630441766286931e-12
+              ],
+              "state_scale": 0.1,
+              "vector_L1_over_amplitude": 2.630441766286931e-12,
+              "vector_L1_over_state": 2.630441766286931e-12
+            }
+          },
+          "owners": 512,
+          "state_passed": true,
+          "time": 0.07516722428786936
+        },
+        {
+          "geometry_passed": true,
+          "maximum_geometry": 3.086406677224543e-14,
+          "maximum_normalized_L1": 2.6265243458502357e-12,
+          "measures": {
+            "energy_density": {
+              "amplitude_scale": 0.66,
+              "component_L1_over_amplitude": [
+                5.8346666872135e-13
+              ],
+              "component_L1_over_state": [
+                5.8346666872135e-13
+              ],
+              "state_scale": 0.66,
+              "vector_L1_over_amplitude": 5.8346666872135e-13,
+              "vector_L1_over_state": 5.8346666872135e-13
+            },
+            "magnetic": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                1.4981070100683693e-13,
+                1.735851301286038e-13,
+                2.1869868058097422e-13
+              ],
+              "component_L1_over_state": [
+                1.4906721899323182e-14,
+                1.7272366014540128e-14,
+                2.1761332062792454e-14
+              ],
+              "state_scale": 1.004987562112089,
+              "vector_L1_over_amplitude": 3.4989197869852103e-13,
+              "vector_L1_over_state": 3.4815553136118974e-14
+            },
+            "mass_density": {
+              "amplitude_scale": 1.0,
+              "component_L1_over_amplitude": [
+                1.8145533096313983e-13
+              ],
+              "component_L1_over_state": [
+                1.8145533096313983e-13
+              ],
+              "state_scale": 1.0,
+              "vector_L1_over_amplitude": 1.8145533096313983e-13,
+              "vector_L1_over_state": 1.8145533096313983e-13
+            },
+            "momentum_density": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                7.778469798234887e-13,
+                8.987927036069617e-13,
+                7.356433344204825e-13
+              ],
+              "component_L1_over_state": [
+                6.770288946994596e-14,
+                7.82298635169921e-14,
+                6.402953363767557e-14
+              ],
+              "state_scale": 1.1489125293076057,
+              "vector_L1_over_amplitude": 1.5967270493865496e-12,
+              "vector_L1_over_state": 1.389772509791342e-13
+            },
+            "pressure": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                2.6265243458502357e-12
+              ],
+              "component_L1_over_state": [
+                2.6265243458502357e-12
+              ],
+              "state_scale": 0.1,
+              "vector_L1_over_amplitude": 2.6265243458502357e-12,
+              "vector_L1_over_state": 2.6265243458502357e-12
+            }
+          },
+          "owners": 512,
+          "state_passed": true,
+          "time": 0.07725520274031017
+        }
+      ],
+      "source": "d956960aac2a017757c75a7fdd41a7df128b7018",
+      "wave": "travelling",
+      "window": 37
+    }
+  ],
+  "passed": true
+}
