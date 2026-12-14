@@ -15,9 +15,10 @@ A production cosmological or galaxy-merger run is premature.
 
 ## Roadmap at a glance
 
-On 14 December 2026 the [roadmap](ROADMAP.md) has **93 of 141 items
-checked**. M0–M5 have 77 of 92 checked (83.7%) and 15 open (16.3%).
-The latest completed item is the [M5 methods and limitations register](CORE_SOLVER_LIMITS.md).
+On 14 December 2026 the [roadmap](ROADMAP.md) has **94 of 141 items
+checked**. M0–M5 have 78 of 92 checked (84.8%) and 14 open (15.2%).
+The [owner-local moving MHD checks](../benchmarks/m4/moving-bins/owners/README.md)
+extend M3. See also the [M5 methods and limitations register](CORE_SOLVER_LIMITS.md).
 The [new gauge evidence](../tests/reference/m2c_oblique_wave/b01-gauge-20261214/README.md)
 covers 189 frame windows. The M2 full-period requirement stays open.
 The [disc programme](galaxy/M6_DISC_METHODS.md) and cosmology account
@@ -29,7 +30,7 @@ These counts give no estimate of the remaining computing time.
 | M0 · method | 7/7 | 0 | Preserve the distinction between the equations and project choices. |
 | M1 · serial reference | 9/9 | 0 | Acceptance covers the named periodic fixed and rigid 2.5D variant. |
 | M2 · 3D moving MHD | 34/39 | 5 | Shared-face curl, evolving gauge, one-box advection, full-period waves and repeated nonlinear neighbour changes. |
-| M3 · MPI and Rayon | 14/16 | 2 | Replace replicated state, distribute global stages and migrate asynchronous owners between ranks. |
+| M3 · MPI and Rayon | 15/16 | 1 | Distribute the geometry catalogue and remaining global stages. Measure scaling and peak memory per rank. |
 | M4 · refinement, clocks and gravity | 11/15 | 4 | Sustained adaptive collapse, local gravity kicks, work and potential balance, MRI and magnetic collapse. |
 | M5 · release | 2/6 | 4 | Consolidate archives, schedule large runs, report scaling and verify release notices. |
 | M6a · razor-thin discs | 0/10 | 10 | Shearing sheet, gauge boundaries, gravity, cooling, transport and comparisons. |
@@ -67,7 +68,7 @@ solver as equal amounts of work.
 | M2c · shocks and transport | See the six-case recovery below. [Planar motion](../benchmarks/m2/planar-motion/README.md) completed 12 regularized/control comparisons. The [new wave and shock runs](../benchmarks/m4/moving-bins/RESULTS.md#analytical-wave-and-shock) with equal and mixed clocks passed 24/24 checks. | Qualify general fluid-driven deformation separately from periodic Cartesian results. |
 | 🟢 Individual timesteps · gas and MHD | [Four levels, automatic CFL and deferred flux](../benchmarks/m4/moving-bins/RESULTS.md#which-clocks-were-tested) passed on moving volumes. The wave's time orders were 2.01–2.08. Two pending restarts matched serial across 4 → 96 ranks. Both [64³ Drift vortices](../benchmarks/m4/drift-steps/scale/RESULTS.md) passed the frozen field and spectrum checks at t = 1. | Reduce the [35–38% extra face work](../benchmarks/m4/drift-steps/README.md#measured-cost-at-comparable-accuracy) at matched accuracy. Test independent gravity clocks. The original varying-cap ladder passed three of eight. |
 | 🟢 Individual timesteps · certified 3D contacts | [Two local bins and three refinement levels](../benchmarks/m4/topology-clocks/RESULTS.md) passed for off-grid crossing, layer shear and fluid motion on 27 cells. Gas transfers stayed with their owners through face birth and retirement. | [Five short PM cases](../benchmarks/m4/topology-clocks/GRAVITY.md) passed. Test repeated changes on larger nonlinear meshes, MPI ownership and gravity work. All faces still use the common guarded grid. |
-| M3 · MPI and Rayon | [21 families reproduced serial outputs](M3_PARALLEL_RESULTS.md). [Peano–Hilbert weighting](M3_CURVE_COMPARISON.md) and [96-rank solver comparisons](../benchmarks/cosmology/planar-gas/slurm/README.md) passed. The [adaptive 4 → 48 rank restart](../benchmarks/m4/adaptation/RESULTS.md#two-node-restart-on-96-cores) used all 96 cores, with 154–168 face solves per rank in the continuation. | The 64–65 cell direct run was 6.9% slower than serial. Distribute cell data, projection, reconstruction and pending registers. Measure memory and throughput on larger meshes. |
+| M3 · MPI and Rayon | [21 families reproduced serial outputs](M3_PARALLEL_RESULTS.md). [Peano–Hilbert weighting](M3_CURVE_COMPARISON.md) and the [adaptive 4 → 48 rank restart](../benchmarks/m4/adaptation/RESULTS.md#two-node-restart-on-96-cores) passed. The new [owner-local 4 → 96 restart](../benchmarks/m4/moving-bins/owners/README.md) reproduced all ticks with pending cell exchanges. | The 512-cell direct run took 9.68 s on 96 ranks and 3.47 s in serial including checkpoint checks. Distribute geometry, the rollback parent, common-time closure and projection. Measure memory and throughput on larger meshes. |
 | 🟢 Adaptive 3D cell splitting and merging · synchronized periodic MHD | [Seven comparisons](../benchmarks/m4/adaptation/RESULTS.md) checked changing the owner count, gas integrals, A and scalar transfer, curl, mean B, boosted motion, smaller spatial errors and exact restart. [Slice and volume shares](images/adaptive-remap-3d.png). | Limit divergence and mixing over longer runs. Replace global rebuilds with local geometry, migrate owners and test coupled collapse. |
 | M4 / G1–G2 · gravity | [63 static gates](galaxy/STATIC_GRAVITY_COMPARISON_RESULTS.md), [seven force-gradient catalogs](galaxy/G1_FORCE_GRADIENT.md) [22 fixed gas checks](../benchmarks/gravity/gas-blob/MAGNETIC.md) and [seven moving-gas checks](../benchmarks/m4/moving-bins/RESULTS.md#self-gravity). | The [3D two-component pilot](../benchmarks/cosmology/coupled-box/RESULTS.md) now measures reciprocal gravity, potential energy and work of mass transfer. Extend the short moving-volume test to equilibrium, resolved collapse and scalable force accuracy. |
 | C1 · expanding dark matter | [Particle-mesh, Gaussian split and block stepping](C1_PERIODIC_DARK_MATTER.md) exist. [Mutual TreePM](C1_TREEPM.md) passed small force, particle clock and restart controls. [64³ mixed particle clocks](../benchmarks/cosmology/nonlinear-clock/RESULTS.md) passed a short nonlinear restart with eight PM intervals at all three tree openings. Matched power passed **0/12** bands at 32³ and **6/12** at 64³. The 64³ time-refinement comparison passed **1/12**. | Prioritize [time convergence](C1_PERIODIC_DARK_MATTER.md#what-to-investigate-first) at fixed force settings. Repeat matched power and resolved halo statistics. |
@@ -437,7 +438,7 @@ programmes while the following core work is in progress.
 | Priority | Work | Evidence needed before advancing |
 | --- | --- | --- |
 | 1 · M2 with M4 gas clocks | Extend both deforming wave families, reproduce the evolving scalar, test field transport and repeat neighbour changes on irregular cells. | Full periods in each required frame, decreasing spatial errors and independent divergence, conservation and contact exposure checks. |
-| 2 · M3 in parallel | Distribute geometry, cell data and global operations. Transfer clocks, passive states and deposits with each owner. | Match serial endpoints and restart across layouts. Report per-rank memory and communication on both nodes. |
+| 2 · M3 in parallel | Extend owner-local storage to geometry and common-time operations. Preserve local clocks and pending fluxes through neighbour changes. | Match serial endpoints and restart across layouts. Report per-rank memory and communication on both nodes. |
 | 3 · M4 gravity and edits | Test joint gas and particle work on short moving trajectories while M2 continues. Then add local kicks, adaptive collapse, MRI and magnetic collapse with the required boundaries. | Positive states, converged energy, momentum and shock heating, reversible restart and less work at matched magnetic accuracy. |
 | Throughout · M5 | Publish small automatic tests, retain failed cases and build the release archive as results arrive. | Repeat the complete matrix, schedule larger tests, measure scaling and check the eventual tag and notices. |
 
@@ -466,9 +467,10 @@ programmes while the following core work is in progress.
 3. **Move from shared-clock MPI pilots to distributed state**
    ([#10](https://github.com/arm2arm/openmhd-rs-/issues/10)).
    Keep one owner per face, a fixed per-ID summation order and reciprocal
-   updates. Migrate cell state, pending registers, bin clocks, counters
-   and image keys. Repeat the two-node [#12](https://github.com/arm2arm/openmhd-rs-/issues/12)
-   layout and restart tests with local state and mixed events. Time bins reduced forecast peak/mean load
+   updates. The [local cell ledgers](../benchmarks/m4/moving-bins/owners/README.md)
+   now migrate across ranks on smooth windows. Extend this to face
+   counters and image keys. Repeat the two-node [#12](https://github.com/arm2arm/openmhd-rs-/issues/12)
+   layout and restart tests with topology events. Time bins reduced forecast peak/mean load
    from 1.731 to 1.017 in the Peano–Hilbert test. Actual timestep
    throughput and communication must decide the default.
 4. **Couple gravity and finish moving/adaptive validation**

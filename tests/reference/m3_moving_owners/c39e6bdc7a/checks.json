@@ -1,0 +1,234 @@
+{
+  "archives": {
+    "2042": {
+      "sha256": "052a3ed9ce244a99bedb195d32f4a812ce66337ffe659854387350b892ebdd8b",
+      "summary": {
+        "case": "irregular-mixed",
+        "direct": {
+          "full_bytes": 157696,
+          "max_cells": 12,
+          "payload_bytes": 14080,
+          "sent": 80,
+          "sent_pending": 40
+        },
+        "final": "4f85018fdd756aa2c3dc0f1cf37139740ede3c345d588da8378905856b1a1542",
+        "job": 2042,
+        "max_budget": 5.741162621963659e-16,
+        "max_gcl": 1.2293229825226041e-15,
+        "max_residual": 8.207803764149594e-12,
+        "min_density": 0.9999989901983409,
+        "min_pressure": 0.9999983435190707,
+        "pending_at_restart": 32,
+        "prefix": {
+          "full_bytes": 33792,
+          "max_cells": 24,
+          "payload_bytes": 3520,
+          "sent": 20,
+          "sent_pending": 8
+        },
+        "ranks": [
+          4,
+          8
+        ],
+        "ticks": 8
+      }
+    },
+    "2043": {
+      "sha256": "35ff09590cb1cd07cc830f861cb434113a7c249c0ec0b02e855b69f66545f0fc",
+      "summary": {
+        "case": "wave-mixed",
+        "direct": {
+          "full_bytes": 2703360,
+          "max_cells": 48,
+          "payload_bytes": 146432,
+          "sent": 832,
+          "sent_pending": 208
+        },
+        "final": "5fc133ef0c9f0c40558bbe0ba4aafb96e2c75f324f5572b6d61cf4fec0ac0cfc",
+        "job": 2043,
+        "max_budget": 6.5604087818758874e-15,
+        "max_gcl": 3.992214002083692e-14,
+        "max_residual": 8.746049334478955e-12,
+        "min_density": 0.9993758474558074,
+        "min_pressure": 0.08922890385026347,
+        "pending_at_restart": 128,
+        "prefix": {
+          "full_bytes": 270336,
+          "max_cells": 192,
+          "payload_bytes": 28160,
+          "sent": 160,
+          "sent_pending": 32
+        },
+        "ranks": [
+          4,
+          16
+        ],
+        "ticks": 8
+      }
+    },
+    "2044": {
+      "sha256": "3870df28b96c737a03ecbb5ce88c28d92e44a136c8a3e75d29e657265b92b19d",
+      "summary": {
+        "case": "gas-mixed",
+        "direct": {
+          "full_bytes": 1982464,
+          "max_cells": 64,
+          "payload_bytes": 135168,
+          "sent": 768,
+          "sent_pending": 384
+        },
+        "final": "58d9feaf36c83dddb1f6e0c36bb7ff75cc9d19a869d5e06c74d3bd7384e3c039",
+        "job": 2044,
+        "max_budget": 8.770761894538737e-15,
+        "max_gcl": 2.8410570498873898e-14,
+        "max_residual": 9.218279099991058e-12,
+        "min_density": 0.9984815005595039,
+        "min_pressure": 0.9974827840967705,
+        "pending_at_restart": 256,
+        "prefix": {
+          "full_bytes": 270336,
+          "max_cells": 192,
+          "payload_bytes": 28160,
+          "sent": 160,
+          "sent_pending": 64
+        },
+        "ranks": [
+          4,
+          12
+        ],
+        "ticks": 8
+      }
+    },
+    "2045": {
+      "sha256": "5ed5e2a5f55d33c3b7b29a69b49d7c687a6633e755efb7a106b0d04010c05e38",
+      "summary": {
+        "case": "wave-deep",
+        "direct": {
+          "full_bytes": 2342912,
+          "max_cells": 58,
+          "payload_bytes": 27456,
+          "sent": 156,
+          "sent_pending": 20
+        },
+        "final": "5d5054957816874f40be104a94206fcc4a48aba70b356db08fada1f114daa99d",
+        "job": 2045,
+        "max_budget": 6.728624391667576e-15,
+        "max_gcl": 6.209227280797755e-14,
+        "max_residual": 9.982977814540931e-12,
+        "min_density": 0.999375860648495,
+        "min_pressure": 0.08916590836200904,
+        "pending_at_restart": 128,
+        "prefix": {
+          "full_bytes": 450560,
+          "max_cells": 90,
+          "payload_bytes": 4224,
+          "sent": 24,
+          "sent_pending": 10
+        },
+        "ranks": [
+          6,
+          14
+        ],
+        "ticks": 32
+      }
+    },
+    "2046": {
+      "sha256": "e594bd64a8a8f6b8471f6cd54b9440cb0452f7f7de7e649a462e71e9375560c8",
+      "summary": {
+        "case": "wave-deep",
+        "direct": {
+          "full_bytes": 1261568,
+          "max_cells": 64,
+          "payload_bytes": 0,
+          "sent": 0,
+          "sent_pending": 0
+        },
+        "final": "5d5054957816874f40be104a94206fcc4a48aba70b356db08fada1f114daa99d",
+        "job": 2046,
+        "max_budget": 6.728624391667576e-15,
+        "max_gcl": 6.209227280797755e-14,
+        "max_residual": 9.982977814540931e-12,
+        "min_density": 0.999375860648495,
+        "min_pressure": 0.08916590836200904,
+        "pending_at_restart": 128,
+        "prefix": {
+          "full_bytes": 270336,
+          "max_cells": 128,
+          "payload_bytes": 0,
+          "sent": 0,
+          "sent_pending": 0
+        },
+        "ranks": [
+          4,
+          8
+        ],
+        "ticks": 32
+      }
+    },
+    "2049": {
+      "sha256": "2088eb1b388279791f1ae8652c58ea9ca073eb01ff36624705f815cf0946a135",
+      "summary": {
+        "case": "wave-mixed",
+        "direct": {
+          "full_bytes": 17121280,
+          "max_cells": 8,
+          "payload_bytes": 174592,
+          "sent": 992,
+          "sent_pending": 244
+        },
+        "final": "5fc133ef0c9f0c40558bbe0ba4aafb96e2c75f324f5572b6d61cf4fec0ac0cfc",
+        "job": 2049,
+        "max_budget": 6.5604087818758874e-15,
+        "max_gcl": 3.992214002083692e-14,
+        "max_residual": 8.746049334478955e-12,
+        "min_density": 0.9993758474558074,
+        "min_pressure": 0.08922890385026347,
+        "pending_at_restart": 128,
+        "prefix": {
+          "full_bytes": 270336,
+          "max_cells": 192,
+          "payload_bytes": 28160,
+          "sent": 160,
+          "sent_pending": 32
+        },
+        "ranks": [
+          4,
+          96
+        ],
+        "ticks": 8
+      }
+    }
+  },
+  "binary": "1ce1782f10e3422e13650e403871b4f116725a8d088c1ff25795dc0e011b02fc",
+  "mpi": {
+    "example_clippy": "2c6e799a4416ef3910c6ae205c036741954812a7425f993fc3b5e148eb9bb815",
+    "failed": 0,
+    "ignored": 0,
+    "job": 2038,
+    "passed": 25,
+    "profile": "release, all targets and features",
+    "sha256": "2253834fcb2bae3ae4c732218252262504be7cff1ff53dd8c8f00729f7c55dc1",
+    "tools": [
+      "rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-4.el9_9)",
+      "cargo 1.97.1 (c980f4866 2026-06-30) (Red Hat 1.97.1-4.el9_9)",
+      "mpirun (Open MPI) 5.0.10"
+    ]
+  },
+  "source": "c39e6bdc7a69f7b9a94500a9daf6d9840e87fedc",
+  "source_tar_gz": "42c06fef98e34deb4066b1386d66fd9f3571ab101468fe16116ac130319e5420",
+  "sources": {
+    "benchmarks/cosmology/planar-gas/slurm/affinity.py": "4708009147c30a053045527737d739bced9e4e5d3f850135b691572b2e59b8de",
+    "benchmarks/m4/moving-bins/owners/audit.py": "6c0de607df7a07264779d82674226ed00de789c296935c1cbdebad49fd16d061",
+    "benchmarks/m4/moving-bins/owners/run.py": "e51490bc3d0ada80bdd579637696de65bb71c821107aa1b4d121aefd7152c3cc"
+  },
+  "workspace": {
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+    "failed": 0,
+    "ignored": 10,
+    "job": 2037,
+    "passed": 900,
+    "profiles": "test opt-level=1 with debug assertions and overflow checks",
+    "rust": "rustc 1.85.1 (4eb161250 2025-03-15)",
+    "sha256": "33cc5d122f39a93bf67bf3fe3acbaed9b823ec63e2f7d75da4846bb6aa643b6f"
+  }
+}
