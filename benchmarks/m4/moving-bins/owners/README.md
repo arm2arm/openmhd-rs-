@@ -13,6 +13,8 @@ migration stress test and measures a separate policy that reuses the
 previous assignment when work stays balanced. The [incident face
 comparison](halo/README.md) retains the same ownership decisions and
 measures the cost of collecting native checkpoints on one writer.
+The [moving gas comparison](stencil/README.md) then limits predicted
+gas delivery to the cells needed by the local solves and metric terms.
 
 ## Where the state lives
 
