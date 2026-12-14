@@ -2,19 +2,33 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## MPI window opening, 14 December 2026 UTC
+
+The [two-node opening comparison](../benchmarks/m4/moving-bins/owners/geometry/opening/README.md)
+reused the accepted support when updating velocities and assigned
+predictive tessellations and continuous trajectory checks to ranks.
+Four ranks finished the irregular case in 41.12 s, down from 98.85 s
+with owner clipping alone. Advance payload grew by 23.6%. All 16 ticks
+and the native endpoint matched serial, including the 2 → 4 rank
+restart. The temporary uniform cut at opening preserves the weighted
+cell decisions. Keep the two assignments separate in measurements.
+The opt-in driver still stores the full support and rollback parent on
+each rank. Record independent divergence and per-rank communication,
+I/O and compute costs before drawing scaling conclusions.
+
 ## MPI clipping on the moving mesh, 14 December 2026 UTC
 
-Use [owner clipping](../benchmarks/m4/moving-bins/owners/geometry/README.md) for the
-next irregular comparison. The four-rank run matched serial through
+The [owner clipping test](../benchmarks/m4/moving-bins/owners/geometry/README.md) preceded
+the opening comparison. The four-rank run matched serial through
 16 ticks and a 2 → 4 rank restart. The 15% commit policy retained
 all owners in the irregular gas, with 24 commits per rank per window
 but 12 to 24 clips per rank per tick. The switching wave reassigned
 320 cells only at tick 9. Keep the forecast and clip counts separate.
 Geometry and operator time fell from 41.52 to 17.06 s on the irregular
 fixture. Opening the four windows took 74.79 s of the 91.98 s advance.
-Time the Lloyd prediction, smooth-path validation and restaging
-separately. Preserve the native checkpoint and one-rank failure checks
-as the remaining replicated stages move to the owners.
+The opening comparison above separates these costs. Preserve the
+native checkpoint and one-rank failure checks as the remaining
+replicated stages move to the owners.
 
 ## MPI moving windows, 14 December 2026 UTC
 

@@ -167,6 +167,12 @@ ordering. Each solver path determines when to partition.
   tries a new cut only when the old peak exceeds 115% of mean predicted
   work. It adopts the cut only if peak work plus migration cost falls.
   Both threshold and cost are configurable.
+* **Predictive Lloyd motion and trajectory checks** use a temporary
+  [geometry assignment](../benchmarks/m4/moving-bins/owners/geometry/opening/README.md) in the optional
+  `--window` driver. At each synchronized opening, before bins are
+  known, each site receives unit weight. The same cut covers both
+  predictions and the path check. It leaves the retained cell owners
+  unchanged. Plane-constrained motion keeps its separate fast path.
 * **Shared faces** get a separate assignment at each common-time sweep.
   The [owner clipping example](../benchmarks/m4/moving-bins/owners/geometry/README.md)
   uses the retained cell assignments to clip at every drift. It does
