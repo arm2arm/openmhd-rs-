@@ -1,0 +1,128 @@
+"""Replay the B01 gauge and mean field past the quarter-period archive."""
+import argparse
+import gzip
+import json
+import math
+from pathlib import Path
+import re
+
+import check_b01_gauge as prefix
+from check_b01_gauge import BOOSTS, LABELS, LAST, PACKET, ROOT, digest, replay, require
+
+DEFAULT = ROOT / "b01-gauge-w36-20261214"
+THROUGH = 36
+
+
+def packets(folder, through):
+    frames, checks, pins = {}, {}, {}
+
+    def read(name):
+        raw = (folder/name).read_bytes()
+        pins[name] = digest(raw)
+        return json.loads(gzip.decompress(raw) if name.endswith(".gz") else raw)
+
+    for label in LABELS:
+        frames[label] = read(f"{label}.json.gz")
+    for wave, first in LAST.items():
+        for i in range(first+1, through+1):
+            checks[wave, i] = read(f"{wave}-{i}.json")
+    return frames, checks, pins
+
+
+def comparison(wave, window, rows, receipt, solver):
+    jobs = {f"{wave}-{i}": row["job"] for i, row in enumerate(rows)}
+    require(receipt["jobs"] == jobs and receipt["passed"] is True and receipt["full_period"] is False
+            and len(receipt["pairs"]) == 2, "three frames and both boost comparisons")
+    for boost, pair in enumerate(receipt["pairs"], 1):
+        group = [rows[0], rows[boost]]
+        require(pair["passed"] is True and pair["schema"] == "m2c-b01-deforming-window-boost-v1"
+                and pair["wave"] == wave and pair["window"] == window and pair["boost"] == list(BOOSTS[boost])
+                and all(pair[key] == value for key, value in solver.items())
+                and pair["native_workflows"] == ["slurm/"+r["job"] for r in group]
+                and pair["intervals"] == [r["accepted_steps"] for r in group]
+                and pair["parent_sha256"] == [r["parent_checkpoint"] for r in group]
+                and pair["checkpoint_sha256"] == [r["checkpoint"]["sha256"] for r in group]
+                and pair["raw_sha256"] == [r["native_sha256"] for r in group], "boost chain")
+        require(len(pair["scaled_mean_difference"]) == 2
+                and all(0 <= v <= 1e-9 for v in pair["scaled_mean_difference"])
+                and [s["time"] for s in pair["snapshots"]] == [rows[0]["clock"]["start"], rows[0]["end"]]
+                and all(s["owners"] == 512 and s["geometry_passed"] is True and s["state_passed"] is True
+                        and 0 <= s["maximum_geometry"] <= 2e-11 and 0 <= s["maximum_normalized_L1"] <= 1e-8
+                        for s in pair["snapshots"]), "boost limits")
+
+
+def verify(earlier, record, frames, checks, pins, through):
+    require(type(through) is int and max(LAST.values()) < through < 128
+            and set(frames) == set(LABELS) and set(checks) ==
+            {(w, i) for w in LAST for i in range(LAST[w]+1, through+1)}, "bounded coverage")
+    jobs = {r["job"] for frame in earlier.values() for r in frame["windows"]}
+    results = {}
+    for label in LABELS:
+        wave, number = label.split("-")
+        base, data = earlier[label], frames[label]
+        tail = data["windows"]
+        require(data["wave"] == wave and data["boost"] == int(number)
+                and data["prefix"] == record["frames"][label]["packet"]
+                and data["solver"] == base["rounded_family"] and data["full_period"] is False
+                and len(tail) == through-LAST[wave], "extension identity")
+        prior = base["windows"][-1]
+        comparisons = list(base["comparisons"])
+        for i, row in enumerate(tail, LAST[wave]+1):
+            require(row["window"] == i and row["parent_checkpoint"] == prior["checkpoint"]["sha256"]
+                    and row["parent_review"] == prior["review"]["sha256"]
+                    and row["comparison"] == pins[f"{wave}-{i}.json"], "disconnected checkpoint or review")
+            require(re.fullmatch(r"[1-9][0-9]*", row["job"]) and row["job"] not in jobs
+                    and row["native_bytes"] > 0 and re.fullmatch(r"[0-9a-f]{64}", row["native_sha256"])
+                    and all(row[k]["bytes"] > 0 and re.fullmatch(r"[0-9a-f]{64}", row[k]["sha256"])
+                            for k in ("checkpoint", "review")), "duplicate or invalid native record")
+            jobs.add(row["job"])
+            comparisons.append(dict(window=i, end=row["end"], comparison=row["comparison"]))
+            prior = row
+        joined = dict(base, windows=base["windows"]+tail, comparisons=comparisons)
+        actual = replay(label, joined, through=through)
+        results[label] = dict(stages=actual["stages"], end=actual["end"],
+                              added_stages=2*sum(row["accepted_steps"] for row in tail),
+                              native_bytes=sum(row["native_bytes"] for row in tail),
+                              max_new_drift=max(r["max_stage_normalized_mean_drift"] for r in tail),
+                              max_new_roundoff=max(r["absolute_offset_roundoff"] for r in tail))
+    for (wave, i), receipt in checks.items():
+        labels = [f"{wave}-{j}" for j in range(3)]
+        rows = [frames[label]["windows"][i-LAST[wave]-1] for label in labels]
+        comparison(wave, i, rows, receipt, earlier[labels[0]]["rounded_family"])
+    require(len(jobs) == 6*through, "incomplete native inventory")
+    return results
+
+
+def analyze(folder, through):
+    earlier, record = prefix.load()
+    prefix.check(earlier, record)
+    frames, checks, pins = packets(folder, through)
+    results = verify(earlier, record, frames, checks, pins, through)
+    return dict(through=through, full_period=False, files=pins, frames=results,
+                prefix=digest((PACKET/"verification.json").read_bytes()),
+                maximum_new_L1=max(s["maximum_normalized_L1"] for c in checks.values()
+                                   for pair in c["pairs"] for s in pair["snapshots"]))
+
+
+def checked(folder=DEFAULT):
+    saved = json.loads((folder/"verification.json").read_bytes())
+    actual = analyze(folder, THROUGH)
+    require(saved == actual, "different extension evidence")
+    return actual
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--collect", type=Path, help="directory with new packets and original comparison files")
+    cli.add_argument("--through", type=int, default=THROUGH)
+    args = cli.parse_args()
+    if args.collect:
+        result = analyze(args.collect, args.through)
+        with (args.collect/"verification.json").open("x") as target:
+            json.dump(result, target, indent=2, sort_keys=True, allow_nan=False)
+            target.write("\n")
+    else:
+        require(args.through == THROUGH, "use --collect to extend this archive")
+        result = checked()
+    print(sum(r["stages"] for r in result["frames"].values()), "stages through window",
+          result["through"], "of 128. Full period remains open.")

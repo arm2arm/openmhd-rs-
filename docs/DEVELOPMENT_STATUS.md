@@ -26,6 +26,11 @@ The [disc programme](galaxy/M6_DISC_METHODS.md) and cosmology account
 for the other 49 tasks. A completed measurement can record a failure.
 These counts give no estimate of the remaining computing time.
 
+The [next four wave windows](../tests/reference/m2c_oblique_wave/b01-gauge-w36-20261214/README.md)
+bring both families to 36 of 128 windows in all three frames. The
+constant gauge matched at 216 checkpoints. The 111,096 Heun stages
+cover 28.125% of a period in each frame.
+
 | Milestone | Checked | Open | What still determines readiness |
 | --- | ---: | ---: | --- |
 | M0 · method | 7/7 | 0 | Preserve the distinction between the equations and project choices. |
