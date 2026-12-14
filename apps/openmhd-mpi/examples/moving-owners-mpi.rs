@@ -51,7 +51,8 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         [leading @ .., v] if leading.len() == 5 => (leading, Some(v.as_str())),
         _ => (args, None),
     };
-    let assembly = matches!(variant, Some("assembly" | "assembly-force"));
+    let predictions = variant == Some("work");
+    let assembly = predictions || matches!(variant, Some("assembly" | "assembly-force"));
     let metric = assembly || matches!(variant, Some("metric" | "metric-force"));
     let profile = metric || matches!(variant, Some("measured" | "team"));
     let projection = profile
@@ -75,7 +76,8 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         ) => None,
         Some(
             "retain" | "penalty" | "route" | "baseline" | "writer" | "writer-base" | "stencil"
-            | "projection" | "direct" | "relay" | "measured" | "team" | "metric" | "assembly",
+            | "projection" | "direct" | "relay" | "measured" | "team" | "metric" | "assembly"
+            | "work",
         ) => Some(BalancePolicy3 {
             imbalance_percent: 15,
             change_cost: if variant == Some("penalty") {
@@ -86,7 +88,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         }),
         _ => {
             return Err(
-                "expected forced|retain|penalty|route|route-force|baseline|writer|writer-base|stencil|stencil-force|projection|projection-force|direct|relay|measured|team|metric|metric-force|assembly|assembly-force"
+                "expected forced|retain|penalty|route|route-force|baseline|writer|writer-base|stencil|stencil-force|projection|projection-force|direct|relay|measured|team|metric|metric-force|assembly|assembly-force|work"
                     .into(),
             );
         }
@@ -129,6 +131,9 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             .collect::<Vec<_>>()
     };
     let mut driver = match layout {
+        Some(l) if predictions => Driver::Parallel(Box::new(
+            run.distribute_assembly_work(l, policy.ok_or("missing work policy")?)?,
+        )),
         Some(l) if assembly => Driver::Parallel(Box::new(run.distribute_assembly(l, policy)?)),
         Some(l) if metric => Driver::Parallel(Box::new(run.distribute_metric(l, policy)?)),
         Some(l) if projection => Driver::Parallel(Box::new(run.distribute_projection(l, policy)?)),
