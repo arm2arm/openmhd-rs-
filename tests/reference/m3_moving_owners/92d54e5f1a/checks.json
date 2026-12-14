@@ -1,0 +1,1018 @@
+{
+  "binary": "e733a657f37fb5934588f38f4e37c0205e5408fad1a69102cca7b6ae299dc9af",
+  "build": {
+    "job": 2313,
+    "lib_passed": 179,
+    "logs": {
+      "library.log": "52a9dbba5cb6ec00dec917c019c134e3a59502e10d42162b345dd5fa324439fd",
+      "mesh.log": "058556fb0a12b4175d9d88d2f9e6afc0caa5f30ddc05c71106102afac19a54af",
+      "mpi-lint.log": "92a660c73ec673108fa2ea7825f189f5c3ef600dd989fd7fd08d29871728daa1",
+      "mpi-tests.log": "4718102f71fff2edb7ae3eacc7c9efe69107dd44171191e037e40dfe2db00c97"
+    },
+    "mesh_passed": 2,
+    "mpi_passed": 26,
+    "source_archive": "af7aa93f0441e96af4a0443dbfe6c9c97748f066a331e8712d6e69931c9a7f5d"
+  },
+  "dependencies": {
+    "2314": [
+      2312,
+      2313
+    ],
+    "2315": [
+      2312,
+      2313
+    ],
+    "2316": [
+      2314
+    ],
+    "2317": [
+      2314
+    ],
+    "2318": [
+      2314
+    ],
+    "2319": [
+      2315,
+      2316,
+      2317,
+      2318
+    ],
+    "2320": [
+      2315,
+      2316,
+      2317,
+      2318
+    ],
+    "2321": [
+      2315,
+      2316,
+      2317,
+      2318
+    ],
+    "2322": [
+      2315,
+      2316,
+      2317,
+      2318
+    ],
+    "2323": [
+      2322
+    ],
+    "2324": [
+      2319,
+      2320,
+      2321
+    ],
+    "2325": [
+      2323
+    ],
+    "2326": [
+      2324,
+      2325
+    ],
+    "2327": [
+      2326
+    ]
+  },
+  "hashes": {
+    "2314.json.gz": "14efae1d4a70f601d361282420fe258a3105d48fc816496657ad0467c35317d5",
+    "2315.json.gz": "0c5673e1f2bb0f22154a23d076f1e4acc45838045a54d28e05617d222486f3ab",
+    "2316.json.gz": "7167659745ea5abeea318114c70f9daa688807ccce91ad75f562c29a9185aae2",
+    "2317.json.gz": "a7bd2f96a602a9aa4557401a3834ed0922a03fdd687ad9d1186d6df56c73ee34",
+    "2318.json.gz": "cf1e74b127e4943cef8028233d6a386a98bf767a4d6a1e052479467958394a98",
+    "2319.json.gz": "8c6906cd30e18ef9f3d3f1377fdfdfdd5fa6add1b0d9353e5746b0fdc8288d5f",
+    "2320.json.gz": "40575ab613927c38201c6240599b5df1e0dde5002ca0a8ea45d94092cc6f50b5",
+    "2321.json.gz": "0b852a4b0bdaeb8409c372b688c6fefa0dd58587f2e2991f3dfb6fc1c81cc708",
+    "2322.json.gz": "6f75ce568848d0b575837129985c03b74d9156b6df1a25ff0aec6ef3d99b8849",
+    "2323.json.gz": "1c1e0bfc8ee3bbc39d1290bbeee29484a043becdfa8c7ae801e4cf9e1c6063e0",
+    "2324.json.gz": "b0bf24740f247a30c581c9b41512a5eb39532ffe8303ad8c7c3f1faa5fe7f3c1",
+    "2325.json.gz": "bc2d550ba4abc3441e34f0b01b9e17f04799187fdf4a62358d78222895f8de55",
+    "2326.json.gz": "af1c2a149aafc8290e28c06116fbdadc15b33624bd33f6285daaead8d8735299",
+    "2327.json.gz": "7497d6d768c5b12953b4152d8165f6573fcfd4c3297022645a26db4c78fb1059"
+  },
+  "images": {
+    "job": 2328,
+    "sha256": "ab7fe46646ccdd9e6bc2e09114aea57e87c77de18a8e874fdc9472f49975bca0"
+  },
+  "plan": "e65cb1a568e5b4505826ec433cb679b5f0351b5a",
+  "results": {
+    "16-16x1": {
+      "advance_bytes": 4385341492,
+      "advance_range_ns": [
+        34170951730,
+        34362881175
+      ],
+      "checkpoint": "c753166f69de4a64622d321412ba0dcc01108e8f8073aa8d46a3e844e9a36c12",
+      "cpu": "Intel(R) Xeon(R) Gold 6252 CPU @ 2.10GHz",
+      "cuts": [
+        [
+          0,
+          0,
+          384,
+          0
+        ],
+        [
+          384,
+          0,
+          384,
+          0
+        ],
+        [
+          768,
+          384,
+          384,
+          3712
+        ],
+        [
+          384,
+          0,
+          384,
+          0
+        ]
+      ],
+      "job": 2322,
+      "median_ns": {
+        "advance": 34344808446,
+        "checkpoint": 1038074044,
+        "correction": 2030113490,
+        "diagnostics": 424274693,
+        "exchange": 1692129107,
+        "flux": 631848290,
+        "geometry": 26811295281,
+        "induction": 198879676,
+        "opening": 3628291453,
+        "potential": 2228897569,
+        "prediction": 559722239,
+        "rates": 1064756984,
+        "write": 2358888
+      },
+      "peak_kib": 487576,
+      "ranks": 16,
+      "side": 16,
+      "wall_seconds": 41.57631997499993,
+      "workers": 1
+    },
+    "16-1x1": {
+      "advance_bytes": 0,
+      "advance_range_ns": [
+        50514864319,
+        50514864319
+      ],
+      "checkpoint": "c753166f69de4a64622d321412ba0dcc01108e8f8073aa8d46a3e844e9a36c12",
+      "cpu": "Intel(R) Xeon(R) Gold 6252 CPU @ 2.10GHz",
+      "cuts": [],
+      "divergence": [
+        [
+          "4",
+          "4.88281250000000000e-4",
+          "4096",
+          "8.45877225017021006e-2",
+          "5.98964616656511781e-2",
+          "7.45388993583784298e-20",
+          "8.45999426006723287e-2",
+          "5.98964621947857684e-2",
+          "-4.88975179790962500e-17",
+          "2.13388347453848881e-1",
+          "1.47468115940504851e-1",
+          "-2.10335221462187860e-17",
+          "1af6dc736ec864a29b143d1d4ce7d61c77251a4e34d9b995969dfaad0f8faee6"
+        ],
+        [
+          "8",
+          "9.76562500000000000e-4",
+          "4096",
+          "8.44968923697672070e-2",
+          "5.98471872739701621e-2",
+          "9.80525339741578073e-18",
+          "8.45213366889071976e-2",
+          "5.98471893881650160e-2",
+          "-2.16840434497100887e-18",
+          "2.10733749415331989e-1",
+          "1.46315845228176006e-1",
+          "2.64545330086463082e-17",
+          "9db70e0d6523852f03be4f54ef27924abb9338ee0068dc0452c7ed0bc72c719c"
+        ],
+        [
+          "12",
+          "1.46484375000000000e-3",
+          "4096",
+          "8.43952857129998124e-2",
+          "5.97981154319498359e-2",
+          "-1.10114283143059044e-18",
+          "8.44319129181018702e-2",
+          "5.97981201837834916e-2",
+          "-4.55364912443911862e-18",
+          "2.04164230965667159e-1",
+          "1.43379894781414607e-1",
+          "6.46184494801360643e-17",
+          "408bfd49d7e9e1cb6ecf8e9e9c3d2d1d4afef2fc13af2f9903b17b9b71db1533"
+        ],
+        [
+          "16",
+          "1.95312500000000000e-3",
+          "4096",
+          "8.42829142018157729e-2",
+          "5.97492385370909304e-2",
+          "-8.50421079043317540e-19",
+          "8.43317199203072188e-2",
+          "5.97492469755114344e-2",
+          "9.75781955236953991e-18",
+          "1.97585272905204168e-1",
+          "1.40689784989287636e-1",
+          "-9.97465998686664079e-18",
+          "ceb51d41633ebf3baa0b8543929fb53087ba7d3ff3157c46863426d0e84b36d1"
+        ]
+      ],
+      "job": 2315,
+      "max_errors": [
+        3.40574913302631e-13,
+        1.2784386344168628e-14,
+        9.985057242302717e-12
+      ],
+      "median_ns": {
+        "advance": 50514864319,
+        "checkpoint": 910728306,
+        "correction": 0,
+        "diagnostics": 411452701,
+        "exchange": 0,
+        "flux": 0,
+        "geometry": 0,
+        "induction": 0,
+        "opening": 0,
+        "potential": 0,
+        "prediction": 0,
+        "rates": 0,
+        "write": 2441744
+      },
+      "minima": [
+        0.9998368163046116,
+        0.09925237949647327
+      ],
+      "peak_kib": 365268,
+      "ranks": 1,
+      "side": 16,
+      "wall_seconds": 55.14883183100028,
+      "workers": 1
+    },
+    "16-2x1": {
+      "advance_bytes": 976800460,
+      "advance_range_ns": [
+        43960581986,
+        45309013321
+      ],
+      "checkpoint": "c753166f69de4a64622d321412ba0dcc01108e8f8073aa8d46a3e844e9a36c12",
+      "cpu": "Intel(R) Xeon(R) Gold 6252 CPU @ 2.10GHz",
+      "cuts": [
+        [
+          0,
+          0,
+          3072,
+          0
+        ],
+        [
+          3072,
+          0,
+          3072,
+          0
+        ],
+        [
+          4608,
+          3072,
+          3072,
+          1024
+        ],
+        [
+          3072,
+          0,
+          3072,
+          0
+        ]
+      ],
+      "job": 2319,
+      "median_ns": {
+        "advance": 45068099397,
+        "checkpoint": 1098519860,
+        "correction": 6649639398,
+        "diagnostics": 425186586,
+        "exchange": 1805233923,
+        "flux": 890441261,
+        "geometry": 33540719635,
+        "induction": 499110997,
+        "opening": 2415787609,
+        "potential": 7148750395,
+        "prediction": 568171986,
+        "rates": 1537845475,
+        "write": 3372868
+      },
+      "peak_kib": 492576,
+      "ranks": 2,
+      "side": 16,
+      "wall_seconds": 51.921882920003554,
+      "workers": 1
+    },
+    "16-2x16": {
+      "advance_bytes": 976800460,
+      "advance_range_ns": [
+        13026478396,
+        13125240289
+      ],
+      "checkpoint": "c753166f69de4a64622d321412ba0dcc01108e8f8073aa8d46a3e844e9a36c12",
+      "cpu": "Intel(R) Xeon(R) Gold 6252 CPU @ 2.10GHz",
+      "cuts": [
+        [
+          0,
+          0,
+          3072,
+          0
+        ],
+        [
+          3072,
+          0,
+          3072,
+          0
+        ],
+        [
+          4608,
+          3072,
+          3072,
+          1024
+        ],
+        [
+          3072,
+          0,
+          3072,
+          0
+        ]
+      ],
+      "job": 2326,
+      "median_ns": {
+        "advance": 13037523735,
+        "checkpoint": 1030718168,
+        "correction": 5869769416,
+        "diagnostics": 386917808,
+        "exchange": 1517196354,
+        "flux": 680984422,
+        "geometry": 4908372517,
+        "induction": 407509062,
+        "opening": 452409232,
+        "potential": 6277278478,
+        "prediction": 456104147,
+        "rates": 1202679633,
+        "write": 3462671
+      },
+      "peak_kib": 593108,
+      "ranks": 2,
+      "side": 16,
+      "wall_seconds": 19.69052556299721,
+      "workers": 16
+    },
+    "16-2x2": {
+      "advance_bytes": 976800460,
+      "advance_range_ns": [
+        28396613465,
+        29069396200
+      ],
+      "checkpoint": "c753166f69de4a64622d321412ba0dcc01108e8f8073aa8d46a3e844e9a36c12",
+      "cpu": "Intel(R) Xeon(R) Gold 6252 CPU @ 2.10GHz",
+      "cuts": [
+        [
+          0,
+          0,
+          3072,
+          0
+        ],
+        [
+          3072,
+          0,
+          3072,
+          0
+        ],
+        [
+          4608,
+          3072,
+          3072,
+          1024
+        ],
+        [
+          3072,
+          0,
+          3072,
+          0
+        ]
+      ],
+      "job": 2320,
+      "median_ns": {
+        "advance": 28657529605,
+        "checkpoint": 1077932394,
+        "correction": 6615369362,
+        "diagnostics": 397989340,
+        "exchange": 1635871676,
+        "flux": 773146594,
+        "geometry": 18792077000,
+        "induction": 462969584,
+        "opening": 1222161652,
+        "potential": 7077712430,
+        "prediction": 550587866,
+        "rates": 1359036432,
+        "write": 2969854
+      },
+      "peak_kib": 592328,
+      "ranks": 2,
+      "side": 16,
+      "wall_seconds": 35.319107192000956,
+      "workers": 2
+    },
+    "16-2x4": {
+      "advance_bytes": 976800460,
+      "advance_range_ns": [
+        19967082033,
+        20463283739
+      ],
+      "checkpoint": "c753166f69de4a64622d321412ba0dcc01108e8f8073aa8d46a3e844e9a36c12",
+      "cpu": "Intel(R) Xeon(R) Gold 6252 CPU @ 2.10GHz",
+      "cuts": [
+        [
+          0,
+          0,
+          3072,
+          0
+        ],
+        [
+          3072,
+          0,
+          3072,
+          0
+        ],
+        [
+          4608,
+          3072,
+          3072,
+          1024
+        ],
+        [
+          3072,
+          0,
+          3072,
+          0
+        ]
+      ],
+      "job": 2321,
+      "median_ns": {
+        "advance": 20447687593,
+        "checkpoint": 1057202082,
+        "correction": 6798256104,
+        "diagnostics": 395827194,
+        "exchange": 1746031490,
+        "flux": 739132342,
+        "geometry": 10869071187,
+        "induction": 445813772,
+        "opening": 761592183,
+        "potential": 7251810791,
+        "prediction": 501794148,
+        "rates": 1308069340,
+        "write": 2316250
+      },
+      "peak_kib": 591336,
+      "ranks": 2,
+      "side": 16,
+      "wall_seconds": 27.055507010001747,
+      "workers": 4
+    },
+    "16-2x8": {
+      "advance_bytes": 976800460,
+      "advance_range_ns": [
+        15225666349,
+        15437670956
+      ],
+      "checkpoint": "c753166f69de4a64622d321412ba0dcc01108e8f8073aa8d46a3e844e9a36c12",
+      "cpu": "Intel(R) Xeon(R) Gold 6252 CPU @ 2.10GHz",
+      "cuts": [
+        [
+          0,
+          0,
+          3072,
+          0
+        ],
+        [
+          3072,
+          0,
+          3072,
+          0
+        ],
+        [
+          4608,
+          3072,
+          3072,
+          1024
+        ],
+        [
+          3072,
+          0,
+          3072,
+          0
+        ]
+      ],
+      "job": 2323,
+      "median_ns": {
+        "advance": 15297619463,
+        "checkpoint": 1040901253,
+        "correction": 6021730398,
+        "diagnostics": 395202050,
+        "exchange": 1571606086,
+        "flux": 711289105,
+        "geometry": 6843298761,
+        "induction": 427814311,
+        "opening": 542085149,
+        "potential": 6443725613,
+        "prediction": 469813767,
+        "rates": 1257297278,
+        "write": 2345322
+      },
+      "peak_kib": 590460,
+      "ranks": 2,
+      "side": 16,
+      "wall_seconds": 21.898505381002906,
+      "workers": 8
+    },
+    "16-4x4": {
+      "advance_bytes": 1995695076,
+      "advance_range_ns": [
+        16392969886,
+        16990830133
+      ],
+      "checkpoint": "c753166f69de4a64622d321412ba0dcc01108e8f8073aa8d46a3e844e9a36c12",
+      "cpu": "Intel(R) Xeon(R) Gold 6252 CPU @ 2.10GHz",
+      "cuts": [
+        [
+          0,
+          0,
+          1536,
+          0
+        ],
+        [
+          1536,
+          0,
+          1536,
+          0
+        ],
+        [
+          3072,
+          1536,
+          1536,
+          2560
+        ],
+        [
+          1536,
+          0,
+          1536,
+          0
+        ]
+      ],
+      "job": 2324,
+      "median_ns": {
+        "advance": 16493704102,
+        "checkpoint": 1033993141,
+        "correction": 4125511556,
+        "diagnostics": 399107302,
+        "exchange": 2113791675,
+        "flux": 657391270,
+        "geometry": 9721859035,
+        "induction": 318042233,
+        "opening": 903139678,
+        "potential": 4442104136,
+        "prediction": 431989852,
+        "rates": 1127653473,
+        "write": 2651569
+      },
+      "peak_kib": 579340,
+      "ranks": 4,
+      "side": 16,
+      "wall_seconds": 23.248995472000388,
+      "workers": 4
+    },
+    "16-4x8": {
+      "advance_bytes": 1995695076,
+      "advance_range_ns": [
+        12353675243,
+        12386576647
+      ],
+      "checkpoint": "c753166f69de4a64622d321412ba0dcc01108e8f8073aa8d46a3e844e9a36c12",
+      "cpu": "Intel(R) Xeon(R) Gold 6252 CPU @ 2.10GHz",
+      "cuts": [
+        [
+          0,
+          0,
+          1536,
+          0
+        ],
+        [
+          1536,
+          0,
+          1536,
+          0
+        ],
+        [
+          3072,
+          1536,
+          1536,
+          2560
+        ],
+        [
+          1536,
+          0,
+          1536,
+          0
+        ]
+      ],
+      "job": 2327,
+      "median_ns": {
+        "advance": 12363447160,
+        "checkpoint": 1021456329,
+        "correction": 4034857727,
+        "diagnostics": 391506977,
+        "exchange": 2059576725,
+        "flux": 628361306,
+        "geometry": 6088421971,
+        "induction": 304103104,
+        "opening": 581602734,
+        "potential": 4338482933,
+        "prediction": 419619732,
+        "rates": 1074349315,
+        "write": 2427504
+      },
+      "peak_kib": 585708,
+      "ranks": 4,
+      "side": 16,
+      "wall_seconds": 19.141372772995965,
+      "workers": 8
+    },
+    "16-8x2": {
+      "advance_bytes": 3163859412,
+      "advance_range_ns": [
+        21372992116,
+        21668586261
+      ],
+      "checkpoint": "c753166f69de4a64622d321412ba0dcc01108e8f8073aa8d46a3e844e9a36c12",
+      "cpu": "Intel(R) Xeon(R) Gold 6252 CPU @ 2.10GHz",
+      "cuts": [
+        [
+          0,
+          0,
+          768,
+          0
+        ],
+        [
+          768,
+          0,
+          768,
+          0
+        ],
+        [
+          1536,
+          768,
+          768,
+          3328
+        ],
+        [
+          768,
+          0,
+          768,
+          0
+        ]
+      ],
+      "job": 2325,
+      "median_ns": {
+        "advance": 21407654912,
+        "checkpoint": 1024821672,
+        "correction": 2525883460,
+        "diagnostics": 402076860,
+        "exchange": 1681746409,
+        "flux": 615329785,
+        "geometry": 15383663260,
+        "induction": 224571045,
+        "opening": 1868571301,
+        "potential": 2750179357,
+        "prediction": 421260755,
+        "rates": 1019422015,
+        "write": 2381693
+      },
+      "peak_kib": 580268,
+      "ranks": 8,
+      "side": 16,
+      "wall_seconds": 28.307026586000575,
+      "workers": 2
+    },
+    "8-1x1": {
+      "advance_bytes": 0,
+      "advance_range_ns": [
+        5365066194,
+        5365066194
+      ],
+      "checkpoint": "ea6050de22ec4691228c5fb75a08fedd74089a970c4cead981fe51a5f33dd96f",
+      "cpu": "Intel(R) Xeon(R) Gold 6252 CPU @ 2.10GHz",
+      "cuts": [],
+      "divergence": [
+        [
+          "4",
+          "4.88281250000000000e-4",
+          "512",
+          "6.86252172784905246e-2",
+          "4.91228027703078871e-2",
+          "4.16740210049115767e-18",
+          "6.86122281428643288e-2",
+          "4.91228001254495200e-2",
+          "6.54858112181244678e-17",
+          "1.53214409986304978e-1",
+          "8.51205823368375442e-2",
+          "-1.17093834628434479e-17",
+          "26e0d429ba2dea542cfe684f885dff3eacca8290a0d1fcafa91a50ebc2bd79da"
+        ],
+        [
+          "8",
+          "9.76562500000000000e-4",
+          "512",
+          "6.84941269149111909e-2",
+          "4.88671294663224967e-2",
+          "1.07708709572856831e-17",
+          "6.84683583919009492e-2",
+          "4.88671189603027620e-2",
+          "-5.20417042793042128e-18",
+          "1.55665529883691423e-1",
+          "8.59114556710583177e-2",
+          "9.97465998686664079e-18",
+          "91e9d3aef29fe17c462c6149945d731421d422bde12804dbfa9d2bcf6cd7d2a6"
+        ],
+        [
+          "12",
+          "1.46484375000000000e-3",
+          "512",
+          "6.83595649793342364e-2",
+          "4.86142267204228706e-2",
+          "-1.02999206386122921e-18",
+          "6.83212262737416809e-2",
+          "4.86142032426481047e-2",
+          "-3.29597460435593348e-17",
+          "1.58073813571022986e-1",
+          "8.67115440906012780e-2",
+          "-2.25514051876984922e-17",
+          "c7b5b5ad0e3ddc9db6c61c01dc77b70f57ee86c89a87a01b46010db3835de75f"
+        ],
+        [
+          "16",
+          "1.95312500000000000e-3",
+          "512",
+          "6.82215751437067197e-2",
+          "4.83640618816397055e-2",
+          "3.09336432337270484e-18",
+          "6.81708748885021254e-2",
+          "4.83640204280853178e-2",
+          "-1.08386335930660271e-17",
+          "1.60439545892117646e-1",
+          "8.75194588624417374e-2",
+          "7.37257477290143015e-18",
+          "2049799ce1d7461a57995bf641d5a8fa129451b0ea0a16cbc1f593391a8c09eb"
+        ]
+      ],
+      "job": 2314,
+      "max_errors": [
+        4.350821010469772e-14,
+        6.223977562292508e-15,
+        9.983319571724546e-12
+      ],
+      "median_ns": {
+        "advance": 5365066194,
+        "checkpoint": 331532620,
+        "correction": 0,
+        "diagnostics": 49245646,
+        "exchange": 0,
+        "flux": 0,
+        "geometry": 0,
+        "induction": 0,
+        "opening": 0,
+        "potential": 0,
+        "prediction": 0,
+        "rates": 0,
+        "write": 1011905
+      },
+      "minima": [
+        0.9993758462330191,
+        0.08918691225809654
+      ],
+      "peak_kib": 54976,
+      "ranks": 1,
+      "side": 8,
+      "wall_seconds": 6.432110064997687,
+      "workers": 1
+    },
+    "8-2x1": {
+      "advance_bytes": 53405548,
+      "advance_range_ns": [
+        4961503255,
+        4983009696
+      ],
+      "checkpoint": "ea6050de22ec4691228c5fb75a08fedd74089a970c4cead981fe51a5f33dd96f",
+      "cpu": "Intel(R) Xeon(R) Gold 6252 CPU @ 2.10GHz",
+      "cuts": [
+        [
+          0,
+          0,
+          384,
+          0
+        ],
+        [
+          384,
+          0,
+          384,
+          0
+        ],
+        [
+          576,
+          384,
+          384,
+          128
+        ],
+        [
+          384,
+          0,
+          384,
+          0
+        ]
+      ],
+      "job": 2316,
+      "median_ns": {
+        "advance": 4980497019,
+        "checkpoint": 309567335,
+        "correction": 343231386,
+        "diagnostics": 49971798,
+        "exchange": 130444818,
+        "flux": 102209673,
+        "geometry": 4276401259,
+        "induction": 54478672,
+        "opening": 93213947,
+        "potential": 397536572,
+        "prediction": 72829255,
+        "rates": 173865322,
+        "write": 1567837
+      },
+      "peak_kib": 201932,
+      "ranks": 2,
+      "side": 8,
+      "wall_seconds": 7.847464079997735,
+      "workers": 1
+    },
+    "8-2x2": {
+      "advance_bytes": 53405548,
+      "advance_range_ns": [
+        3078607279,
+        3172459670
+      ],
+      "checkpoint": "ea6050de22ec4691228c5fb75a08fedd74089a970c4cead981fe51a5f33dd96f",
+      "cpu": "Intel(R) Xeon(R) Gold 6252 CPU @ 2.10GHz",
+      "cuts": [
+        [
+          0,
+          0,
+          384,
+          0
+        ],
+        [
+          384,
+          0,
+          384,
+          0
+        ],
+        [
+          576,
+          384,
+          384,
+          128
+        ],
+        [
+          384,
+          0,
+          384,
+          0
+        ]
+      ],
+      "job": 2317,
+      "median_ns": {
+        "advance": 3118696187,
+        "checkpoint": 306406342,
+        "correction": 332282698,
+        "diagnostics": 48739732,
+        "exchange": 129017622,
+        "flux": 94234234,
+        "geometry": 2453132894,
+        "induction": 53042787,
+        "opening": 73989907,
+        "potential": 385092076,
+        "prediction": 72573565,
+        "rates": 164300036,
+        "write": 1688471
+      },
+      "peak_kib": 219860,
+      "ranks": 2,
+      "side": 8,
+      "wall_seconds": 5.9732632160012145,
+      "workers": 2
+    },
+    "8-4x1": {
+      "advance_bytes": 134456820,
+      "advance_range_ns": [
+        4457670856,
+        4471178331
+      ],
+      "checkpoint": "ea6050de22ec4691228c5fb75a08fedd74089a970c4cead981fe51a5f33dd96f",
+      "cpu": "Intel(R) Xeon(R) Gold 6252 CPU @ 2.10GHz",
+      "cuts": [
+        [
+          0,
+          0,
+          192,
+          0
+        ],
+        [
+          192,
+          0,
+          192,
+          0
+        ],
+        [
+          384,
+          192,
+          192,
+          320
+        ],
+        [
+          192,
+          0,
+          192,
+          0
+        ]
+      ],
+      "job": 2318,
+      "median_ns": {
+        "advance": 4471007477,
+        "checkpoint": 306739367,
+        "correction": 277659648,
+        "diagnostics": 50530083,
+        "exchange": 211886323,
+        "flux": 90148346,
+        "geometry": 3827543983,
+        "induction": 42765520,
+        "opening": 93656498,
+        "potential": 320095558,
+        "prediction": 90372512,
+        "rates": 155253992,
+        "write": 1320444
+      },
+      "peak_kib": 204392,
+      "ranks": 4,
+      "side": 8,
+      "wall_seconds": 7.535970600001747,
+      "workers": 1
+    }
+  },
+  "runner_commit": "64c8f29247f1aebcf44730a57e94e1c7f88d9696",
+  "source": "92d54e5f1a337f042aeb681260e6aee6bf17b114",
+  "toolchain": [
+    "rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-4.el9_9)",
+    "cargo 1.97.1 (c980f4866 2026-06-30) (Red Hat 1.97.1-4.el9_9)",
+    "mpirun (Open MPI) 5.0.10"
+  ],
+  "tools": {
+    "benchmarks/cosmology/planar-gas/slurm/affinity.py": "4708009147c30a053045527737d739bced9e4e5d3f850135b691572b2e59b8de",
+    "benchmarks/m4/moving-bins/owners/audit.py": "6c0de607df7a07264779d82674226ed00de789c296935c1cbdebad49fd16d061",
+    "benchmarks/m4/moving-bins/owners/geometry/opening/analyze_opening.py": "993ec573e452841a8fd2796ce5c2c1c49632c07a8b53a8fafacf97bd9c14efb1",
+    "benchmarks/m4/moving-bins/owners/geometry/replay.py": "4177ec0b41317033c8a1f93a3b077d0f328726eca6ae7aa62b2aaca6ad833541",
+    "benchmarks/m4/moving-bins/owners/halo/check_images.py": "d18964ea1cd83107c6ed9cdb37027d552c955748f35182f120f38725cbecd2c6",
+    "benchmarks/m4/moving-bins/owners/halo/verify.py": "f1523815fb660f8398e5022da23168c6c483402af5c49c6ca68c9050c335a289",
+    "benchmarks/m4/moving-bins/owners/projection/assembly/analyze.py": "0ee502188da64b01442edcd31980ddb4b64754a9314c32f1983c41b17a2e00fe",
+    "benchmarks/m4/moving-bins/owners/projection/metric/analyze.py": "1aa8c5a4881f6cb89d2ba4b8c6d7e08546c2276e5d37c84f4b3af70d209da547",
+    "benchmarks/m4/moving-bins/owners/projection/metric/images.py": "e51c833baf9d998e0edb1f77a2ee0eede5eb69b5993a3d0d7aa9955fc122ea53",
+    "benchmarks/m4/moving-bins/owners/projection/relay/analyze.py": "2e0fed94ebd21ce55521ca018e8a514cb0269fa2e52b41fe5d9d7bb9df254286",
+    "benchmarks/m4/moving-bins/owners/projection/verify.py": "720bdeb93ae0f7f6b2e3bdf6b7e16b6758ed30c54e982309cc573713123569f4",
+    "benchmarks/m4/moving-bins/owners/scaling/PLAN.md": "475d142e7972641539171d080829de0046810a92eb6ad8d79591f7a5583ec4cd",
+    "benchmarks/m4/moving-bins/owners/scaling/collect.py": "57fee891ebbcc71c31053391c85b1243b3f84c5560733da2cc562b9f468b37bd",
+    "benchmarks/m4/moving-bins/owners/scaling/plot_scaling.py": "52515cc8d24ef33c1f69cbcb7465c2834ed146cceaacbc7498300025c1b21327",
+    "benchmarks/m4/moving-bins/owners/scaling/replay_scaling.py": "c9519f553bfde3886672f7a31d35817ad245202a6cfb46aacdf9458bdb019274",
+    "benchmarks/m4/moving-bins/owners/scaling/run.py": "ce914337c0f7139a65c8851faf4ea9c5613bb63bec8534151bcc1277134a6c0b",
+    "benchmarks/m4/moving-bins/owners/scaling/slurm.sh": "d6330e8b2c91094a286fd979f67fb59c39be69c466c0ef5f75c289f626975419",
+    "benchmarks/m4/moving-bins/owners/scaling/submit.py": "755866b8cac764b9822a9b6e934b0168704d4a4f32affee15f2aa932e491224f",
+    "benchmarks/m4/moving-bins/owners/stencil/verify.py": "e1bf41a35854796be6293332bb04d59872e459192ded2ade7a311ee43d483672"
+  },
+  "workspace": {
+    "archive": "47a9bd086cb69c38ccbb520909848606f376090aef586bb02469510d43f122a0",
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)\n",
+    "cargo_jobs": 16,
+    "elapsed": 483.5573070770042,
+    "ignored": 10,
+    "job": "2312",
+    "kind": "suite",
+    "log": "996cf89ef0ca0c0b11797ccf005d5e28147e770312e359925b7a2c1ba6d753ef",
+    "passed": 933,
+    "rust": "rustc 1.85.1 (4eb161250 2025-03-15)\nbinary: rustc\ncommit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181\ncommit-date: 2025-03-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.85.1\nLLVM version: 19.1.7\n",
+    "source": "52b8f14c1bf57c8ad848aac60b98fc798f00ce40",
+    "test_threads": 16
+  }
+}
