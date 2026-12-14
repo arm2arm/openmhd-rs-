@@ -12,11 +12,11 @@ import tarfile
 from sampling import check_initial
 
 HERE = Path(__file__).resolve().parent
-SOURCE = "d3698ac43ee9398d698c67f56ac51c9bebfad82d"
+SOURCE = "a24a57ec4ea116a5ae59a3ec57b35ed31fcd1ca8"
 DATA = HERE.parents[6]/"tests/reference/m4_face_work"/SOURCE[:10]
-FILES = ("PLAN.md", "sampling.py", "test_sampling.py", "mesh.py", "replay.py", "run_case.py", "test_mesh.py", "test_controls.py",
+FILES = ("PLAN.md", "CLOCKS.md", "sampling.py", "test_sampling.py", "mesh.py", "replay.py", "run_case.py", "test_mesh.py", "test_controls.py",
          "../modes.py", "../audit.py", "../sweep.py", "../test_flux.py", "../../force/live/verify.py")
-CASES = tuple("-".join(key) for key in product(("fixed", "drift"), ("spectral", "constant", "linear"),
+CASES = tuple("-".join(key)+"-sub2" for key in product(("fixed", "drift"), ("spectral", "constant", "linear"),
                                               ("g4p8", "g4p16", "g8p8", "g8p16")))
 
 
@@ -37,7 +37,8 @@ def summary(rows):
     writer.writerow(("motion", "force_rule", "gas_side", "force_side", "level", *errors, *terms,
                      "min_entropy_change", "max_error", "max_slab_error", "max_divergence"))
     for key in sorted(rows):
-        motion, method, grid, n = key.split("-")
+        motion, method, grid, subcycle, n = key.split("-")
+        require(subcycle == "sub2", "clock series")
         ng, nm = grid[1:].split("p")
         r = rows[key]
         values = [r["initial"][k] for k in errors]+[r["totals"][k] for k in terms]

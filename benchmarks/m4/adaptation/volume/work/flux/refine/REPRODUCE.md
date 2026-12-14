@@ -7,23 +7,33 @@ force mesh is stationary in the laboratory frame.
 
 ## Replaying the evidence
 
-At the repository root, the first two commands use Python's standard
+At the repository root, the first three Python commands use Python's standard
 library. The full numerical checks use Python 3.11 and NumPy 1.26.4.
 Matplotlib is needed only for the figure.
 
 ```sh
 d=benchmarks/m4/adaptation/volume/work/flux/refine
+python3 -B "$d/first.py"
 python3 -B "$d/archive.py"
 python3 -B "$d/test_slurm.py" -v
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 python3 -B "$d/test_mesh.py" -v
 python3 -B "$d/test_controls.py" -v
 python3 -B "$d/test_sampling.py" -v
+python3 -B "$d/first.py" --replay
 python3 -B "$d/archive.py" --replay
 python3 -B "$d/plot_refinement.py" refinement.png
 ```
 
-The archive check reads the ordered members without writing out the tar
+[The first series](CLOCKS.md) used the release
+`d3698ac43ee9398d698c67f56ac51c9bebfad82d` and case names without
+`-sub2`. The first check expects 24 passes and 12 failures. It
+rejects an altered restart or tick count. With `--replay` it
+also repeats the 24 measurements and requires the original clock
+error on each of the 12 rejected traces. No 8³ gas case at H/2
+belongs to that series.
+
+The second archive check reads the ordered members without writing out the tar
 contents. It verifies source and data hashes, one common initial particle
 sample, the relative error of the initial particle potential, both
 initial motion rates and the CSV reduction. It checks which cases
@@ -36,7 +46,7 @@ axis convention in the zero derivative at the Nyquist frequency.
 ## Running new trajectories
 
 Build the example from the pinned Rust revision
-`d3698ac43ee9398d698c67f56ac51c9bebfad82d`. Use the later
+`a24a57ec4ea116a5ae59a3ec57b35ed31fcd1ca8`. Use the later
 analysis scripts in this directory. Keep source and build records
 separate. Run the independent controls above before submitting
 evolutions.
@@ -47,10 +57,10 @@ cargo test --locked --release -p cosmology --lib --example adaptive-gravity --no
 cargo clippy --locked --release -p cosmology --example adaptive-gravity -- -D warnings
 ```
 
-The driver accepts `smooth MOTION-FORCE-GRID LEVEL 4`. Choose
+The second-series driver accepts `smooth MOTION-FORCE-GRID-sub2 LEVEL 4`. Choose
 `fixed` or `drift`, `spectral`, `constant` or `linear`, and
 `g4p8`, `g4p16`, `g8p8` or `g8p16`. For example,
-`drift-linear-g8p16` uses eight gas cells and sixteen force
+`drift-linear-g8p16-sub2` uses eight gas cells and sixteen force
 nodes per axis. The first level uses H and the second uses H/2.
 
 For REANA, [run_case.py](run_case.py) takes the binary, a JSON
@@ -59,6 +69,7 @@ configuration and a new output directory. Set `case`, `level`,
 and `previous` (null at level 1, the verified level 1 report for
 the same case at level 2). Use one job for each of the 24 first
 levels. Release each level 2 only after checking its own outputs.
+The two gas windows per step are prescribed in [the clock amendment](CLOCKS.md).
 Each job writes a losslessly compressed trace, the numerical report,
 stderr and a receipt linking the trace, configuration and executable.
 

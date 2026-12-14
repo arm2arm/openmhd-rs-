@@ -56,11 +56,25 @@ class ControlTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, reason):
                 Replay(case, 1, legacy=True).measure(damaged.encode("ascii"))
 
+    def test_clock_series(self):
+        for suffix, count in (("", 1), ("-sub2", 2)):
+            q = Replay("drift-linear-g8p16"+suffix, 1)
+            self.assertEqual(q.windows, count)
+            # Present the opposite series' counts with a plausible GCL.
+            other = 3-count
+            class WrongTicks:
+                @staticmethod
+                def take(tag):
+                    return [0, 4*other, 2*other*8**3, 0.]
+            q.trace = WrongTicks()
+            with self.assertRaisesRegex(ValueError, "two gas clocks"):
+                q.transfers(0)
+
     def test_bounds_and_sample_sizes(self):
         for tag in ("fixed-linear", "fixed-linear-g8p4", "drift-linear-g4p32"):
             with self.assertRaises(ValueError):
                 Replay(tag, 1)
-        for tag in ("fixed-constant-g4p8", "drift-spectral-g8p16"):
+        for tag in ("fixed-constant-g4p8-sub2", "drift-spectral-g8p16-sub2"):
             trial = Replay(tag, 2)
             self.assertEqual(trial.dt, H/2)
             self.assertEqual(trial.p, 8)

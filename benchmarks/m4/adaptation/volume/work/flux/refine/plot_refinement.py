@@ -15,7 +15,7 @@ def plot(path):
     level = 2 if all(case+"-2" in rows for case in CASES) else 1
 
     def get(n, m, method="linear"):
-        return rows[f"drift-{method}-g{n}p{m}-{level}"]
+        return rows[f"drift-{method}-g{n}p{m}-sub2-{level}"]
 
     ink, gray = "#18364b", "#45596c"
     colors = ("#146c81", "#bf552d")

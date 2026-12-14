@@ -47,7 +47,7 @@ def rates(n, m, rule):
 
 
 def check_initial(case, initial):
-    motion, rule, grid = case.split("-")
+    motion, rule, grid = case.removesuffix("-sub2").split("-")
     n, m = map(int, grid[1:].split("p"))
     fundamental, alias = rates(n, m, rule)
     if motion == "fixed":

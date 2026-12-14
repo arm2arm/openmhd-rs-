@@ -13,10 +13,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from audit import H, LEVELS, METHODS, MOTIONS, TOL, Trace, numbers, sha
 
-SOURCE = "d3698ac43ee9398d698c67f56ac51c9bebfad82d"
+SOURCE = "a24a57ec4ea116a5ae59a3ec57b35ed31fcd1ca8"
 DATA = HERE.parents[6]/"tests/reference/m4_face_work"/SOURCE[:10]
 GRIDS = {f"g{n}p{m}": (n, m) for n, m in product((4, 8), (8, 16))}
-CASES = tuple("-".join(key) for key in product(MOTIONS, METHODS, GRIDS))
+FIRST = tuple("-".join(key) for key in product(MOTIONS, METHODS, GRIDS))
+CASES = tuple(key+"-sub2" for key in FIRST)
 
 
 def mean_entropy(gas):
@@ -40,13 +41,14 @@ def kick(frame, dt):
 
 class Replay:
     def __init__(self, case, level, *, legacy=False):
+        self.windows = 1 if legacy or case in FIRST else 2
         if legacy:
             motion, rule = case.split("-")
             require(motion in MOTIONS and rule in METHODS, "legacy method")
             self.n = self.m = self.p = 4
         else:
-            require(case in CASES, "registered grid")
-            motion, rule, grid = case.split("-")
+            require(case in CASES or case in FIRST, "registered grid")
+            motion, rule, grid = case.removesuffix("-sub2").split("-")
             self.n, self.m = GRIDS[grid]
             self.p = 8
         require(level in LEVELS, "registered step")
@@ -132,9 +134,10 @@ class Replay:
     def transfers(self, i):
         n = self.n
         index, ticks, mixed, gcl = numbers(self.trace.take("SMOOTH"), 4)
-        require((index, ticks, mixed) == (i, 4, 2*n**3) and 0 <= gcl <= TOL, "two gas clocks")
+        w = self.windows
+        require((index, ticks, mixed) == (i, 4*w, 2*w*n**3) and 0 <= gcl <= TOL, "two gas clocks")
         row = numbers(self.trace.take("TRANSFERS"), 5)
-        require(row == [i, 0, 3*n**3, 5*n**3, 0.], "transfer count")
+        require(row == [i, 0, 3*n**3, 5*w*n**3, 0.], "transfer count")
         b = self.block("MAGNETIC", n**3, 6)
         self.check("longitudinal field", b-[.25, 0., 0., .25, 0., 0.])
         # Normalize the sorted owner keys into one positive face per cell and axis.
@@ -149,7 +152,7 @@ class Replay:
             k = int(np.argmax(np.abs(direction)))
             sign = direction[k]
             owner = l if sign == 1 else r
-            posts = 2 if l % 2 or r % 2 else 1
+            posts = w*(2 if l % 2 or r % 2 else 1)
             require(list(map(int, values[5:10])) == [posts, 1, 1, 0, 0], "face history")
             require(np.isnan(flux[owner, k, 0]), "duplicate face")
             flux[owner, k] = sign*np.array(numbers(values[10:], 6))
