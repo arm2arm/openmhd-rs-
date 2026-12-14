@@ -20,6 +20,7 @@ enum Fault {
     None,
     Face,
     Rate,
+    Clip,
     History,
     Writer,
     Field,
@@ -109,6 +110,11 @@ impl Layout for Check<'_> {
                 .first_mut()
                 .filter(|p| p.starts_with(b"OPENMHD-RESTART"))
             {
+                if self.fault.get() == Fault::Clip
+                    && first[16..24] == 0x564f_524f_434c_0001_u64.to_le_bytes()
+                {
+                    first[32] ^= 1;
+                }
                 if matches!(
                     (self.fault.get(), first[16]),
                     (Fault::Field, 1) | (Fault::Moment, 2) | (Fault::Summary, 4)
@@ -151,6 +157,30 @@ impl Layout for Check<'_> {
         }
         Ok(rows)
     }
+}
+
+fn check_clipping(layout: &Check<'_>) -> Result<()> {
+    let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
+    let parent = serial.checkpoint_bytes(&[])?;
+    let mut run = MovingSteps3::from_checkpoint(&parent)?
+        .0
+        .distribute_clipped(layout, None)?;
+    layout.fault.set(Fault::Clip);
+    let rejected = run.advance().is_err();
+    layout.fault.set(Fault::None);
+    layout.agree(&[u8::from(rejected)])?;
+    if !rejected || run.checkpoint_bytes(&[])? != parent {
+        return Err("accepted a damaged periodic clipping packet".into());
+    }
+    let (event, profile) = run.advance_profiled(Some(&layout.real.team))?;
+    if profile.clipping.owners != 64
+        || event != serial.advance()?
+        || run.checkpoint_bytes(&[])? != serial.checkpoint_bytes(&[])?
+    {
+        return Err("clipping retry changed the pending checkpoint".into());
+    }
+    println!("CLIPPED {} damaged recipient retry", layout.rank());
+    Ok(())
 }
 
 fn check(layout: &Check<'_>) -> Result<()> {
@@ -334,7 +364,16 @@ fn main() {
         },
         fault: Cell::new(Fault::None),
     };
-    if let Err(e) = check(&layout) {
+    let clip = std::env::args().nth(2).as_deref() == Some("clip");
+    let run = || -> Result<()> {
+        layout.agree(&[u8::from(clip)])?;
+        if clip {
+            check_clipping(&layout)
+        } else {
+            check(&layout)
+        }
+    };
+    if let Err(e) = run() {
         eprintln!("rank {}: {e}", world.rank());
         world.abort(1);
     }

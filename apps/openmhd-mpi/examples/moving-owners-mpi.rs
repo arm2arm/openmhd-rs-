@@ -33,6 +33,15 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     if let Some(l) = layout {
         l.agree(args.join("\0").as_bytes())?;
     }
+    // --clip uses the same commit weights and face assembly as the
+    // comparison run. Only the irregular support construction changes.
+    let (args, clip) = match args {
+        [flag, rest @ ..] if flag == "--clip" => (rest, true),
+        _ => (args, false),
+    };
+    if clip && args.get(5).map(String::as_str) != Some("assembly") {
+        return Err("--clip requires the assembly comparison".into());
+    }
     // The original five arguments still select the two-window forced
     // migration test. A sixth selects the sustained comparison.
     // The optional seventh argument extends the switching wave to 16³.
@@ -129,7 +138,11 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             .collect::<Vec<_>>()
     };
     let mut driver = match layout {
-        Some(l) if assembly => Driver::Parallel(Box::new(run.distribute_assembly(l, policy)?)),
+        Some(l) if assembly => Driver::Parallel(Box::new(if clip {
+            run.distribute_clipped(l, policy)?
+        } else {
+            run.distribute_assembly(l, policy)?
+        })),
         Some(l) if metric => Driver::Parallel(Box::new(run.distribute_metric(l, policy)?)),
         Some(l) if projection => Driver::Parallel(Box::new(run.distribute_projection(l, policy)?)),
         Some(l) if stencils => Driver::Parallel(Box::new(run.distribute_stencils(l, policy)?)),
@@ -219,6 +232,16 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         elapsed += start.elapsed();
         let advanced = received();
         if let Some(p) = phases {
+            let c = p.clipping;
+            eprintln!(
+                "CLIP {rank} {step} {} {} {} {} {} {:.9}",
+                p.local_clips,
+                c.owners,
+                c.candidate_planes,
+                c.retained_planes,
+                c.bytes,
+                p.tessellation.as_secs_f64()
+            );
             eprintln!(
                 "PHASE {rank} {step} {} {} {} {} {:.9} {:.9} {:.9} {:.9} {:.9}",
                 p.workers,
