@@ -602,6 +602,10 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 ## M5 — Scientific release-quality validation (3–5 weeks)
 
 - [ ] Archived configs, reference curves, scripts and repeatable result tables.
+  The [offline transport replay](../benchmarks/m2/advection/ARCHIVE_REPLAY.md)
+  reproduces the F01 decision and the F02 prerequisites byte for byte.
+  It also checks the 144 F02 case reviews and recomputes all 48 refinement
+  comparisons. This covers the prescribed transport profiles only.
 - [ ] Automated small CI tests and scheduled large HPC tests.
 - [x] Time breakdowns, rank/thread scaling, memory/communication accounting. The [Slurm campaign for #12](../benchmarks/m4/moving-bins/owners/scaling/README.md) includes per-rank phases, affinity, peak memory, payload, three weak comparisons and 1–16 workers per rank. Job 2330 reproduced the tables and figure from the original outputs. The measurements cover a short two-bin wave and leave the M3 distribution and M2 accuracy gates open.
 - [x] Document deviations from the paper and explicit limitations. The [core method register](CORE_SOLVER_LIMITS.md) covers the reviewed M0–M5 source at `e0ffb666`. Update it for later changes before tagging.
