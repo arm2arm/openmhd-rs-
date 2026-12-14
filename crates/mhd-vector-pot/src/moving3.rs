@@ -25,7 +25,8 @@ use moving_mesh::three_d::kinetic::contact::KineticPeriodicIndex3;
 use moving_mesh::three_d::{operator_mesh::CellId, sweeps::SharedSweeps3, *};
 use projection::{Normal, ScreenedCurl};
 use stage::{
-    CellAverageFaceFits, CellFits, Closure, FacePotential, PotentialJet, RawPotentialRate3,
+    CellAverageFaceFits, Closure, FacePotential, PotentialJet, RawPotentialRate3,
+    linear::LinearFits,
 };
 use std::{
     collections::BTreeMap,
@@ -462,6 +463,7 @@ struct MetricOwners<'a> {
     ids: &'a [usize],
     assembly: Option<FacePartition>,
     parent: Option<&'a SharedFaceCurl3>,
+    local_linear: bool,
 }
 
 struct Epoch {
@@ -472,7 +474,7 @@ struct Epoch {
     magnetic: MagneticStage,
     incoming: Option<MagneticStage>,
     screen: ScreenedCurl,
-    fits: Vec<CellFits>,
+    fits: LinearFits,
     face_fits: Option<CellAverageFaceFits>,
     lines: Option<cartesian::Lines>,
     gas_limiter_faces: Option<Vec<bool>>,
@@ -649,9 +651,12 @@ impl Epoch {
             methods.face == FaceReconstruction3::LimitedLinearResolvedLimiters;
         let sampler = magnetic.samples();
         let mesh = sampler.mesh();
-        let fits = parallel::map(mesh.cells().len(), |i| CellFits::build(mesh, i))
-            .into_iter()
-            .collect::<Result<_>>()?;
+        // The fit cut is valid only on a stage with local magnetic rows
+        // and known Riemann producers. Preserve the dense fallback.
+        let local = owners
+            .filter(|m| m.local_linear)
+            .and_then(|_| sampler.targets().zip(endpoints.as_deref()));
+        let fits = LinearFits::build(mesh, local)?;
         let uses_cell_averages =
             methods.face != FaceReconstruction3::LimitedLinear && !use_resolved_faces;
         let face_fits = uses_cell_averages
@@ -1543,7 +1548,10 @@ impl PeriodicMhd3 {
                 self.closure.auxiliary.sample(c.centroid)?.value,
             );
             observations.extend(
-                epoch.fits[i].linear_donor_observations(mesh, geometry, i, b, &a, &limited),
+                epoch
+                    .fits
+                    .fit(i)?
+                    .linear_donor_observations(mesh, geometry, i, b, &a, &limited),
             );
         }
         Ok(observations)
@@ -1595,13 +1603,13 @@ impl PeriodicMhd3 {
         let sampling = FacePotential::LOW_DISSIPATION_POINT;
         let jets = PotentialJet::limited_face_jets(
             mesh,
-            &epoch.fits,
+            epoch.fits.full()?,
             op.full_fits()?,
             &potential,
             sampling,
         )?;
         let transport = moving_mesh::parallel::map(potential.len(), |i| {
-            epoch.fits[i].quadratic_potential_transport(
+            epoch.fits.fit(i)?.quadratic_potential_transport(
                 mesh,
                 i,
                 samples[i].relative_velocity,

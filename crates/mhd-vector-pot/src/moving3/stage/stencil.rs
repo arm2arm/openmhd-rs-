@@ -63,11 +63,13 @@ impl Stencil {
                 traces.push(i);
             }
             let mut rows = vec![i];
-            // Shock ratios, limited slopes and possible high-order fallback.
+            // The linear area fit uses exactly the first face ring, even
+            // across periodic images (OperatorMesh3::fit). Derive requests
+            // from incidence on all ranks, including those without a local
+            // fit. This also supplies shock ratios and limiter fallback.
             for &(j, forward) in mesh.incidences(i) {
                 rows.push(side(mesh, i, j, forward).0);
             }
-            rows.extend(&epoch.fits[i].linear.owners);
             if epoch.face_fits.is_some() {
                 // A cell-average fit uses this same owner list, removing
                 // only the central sample. Cell i is already included.

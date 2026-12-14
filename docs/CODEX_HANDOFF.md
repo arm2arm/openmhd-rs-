@@ -2,6 +2,21 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Linear reconstruction on intermediate moving ticks, 14 December 2026 UTC
+
+[Local linear fits](../benchmarks/m4/moving-bins/owners/scaling/linear/README.md) at `7d8078f824`
+kept all 16³ serial wave ticks, synchronized divergence records and
+native endpoints unchanged. The irregular 64-cell Lloyd run also
+matched after restarting from two ranks onto four. Job 2421 reread
+all 33 native files, reproduced the archived traces and passed ten
+tests. Two ranks of eight had the fastest median advance at 14.94 s
+on 16 cores. On 16 single-worker ranks the median fell from 26.40 to
+24.55 s. The irregular pair was 0.04 s slower with local linear fits.
+
+Keep `--linear` opt-in. The Peano–Hilbert cuts and bytes exchanged
+were unchanged. M3 still needs distributed geometry, synchronization
+and rollback storage. Repeat the two-node matrix after those changes.
+
 ## Rank-local fits on intermediate ticks, 14 December 2026 UTC
 
 The [paired two-node campaign](../benchmarks/m4/moving-bins/owners/scaling/fits/README.md)
