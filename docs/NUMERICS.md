@@ -164,6 +164,25 @@ for the actual mass transfer. Separate the potential time weighting,
 sweep and changing assignment weights from the remaining flux difference.
 Closing the force identity alone gives no bound on total energy drift.
 
+### Sampling and subcycling in the periodic wave
+
+In the [two-grid comparison](../benchmarks/m4/adaptation/volume/work/flux/refine/PLAN.md)
+the number of gas cells, force nodes and particles are independent
+inputs to the force calculation. Keep the 8³ particle sample fixed
+when comparing the two force grids. On the 16³ grid the initial
+particle lattice populates only even nodes. The resulting copies of
+the source spectrum affect the force and the work of moving the
+faces. The [initial rate calculation](../benchmarks/m4/adaptation/volume/work/flux/refine/SAMPLING.md)
+separates the fundamental mode from the kₓ = 7 contribution. It
+assumes initial alignment with the nodes. Measure the subsequent
+motion term from actual swept volumes and potentials.
+
+For the opt-in `-sub2` cases the synchronized gravity interval h
+contains two gas windows. Each lasts h/2. Alternate x layers have
+gas caps h/2 and h/4. The CFL check still applies. The trial is
+invalid if an intervening shorter window changes the requested
+clock pattern. Keep both kicks on the original gravity clock.
+
 ## Governing equations
 
 Use ideal MHD in units with magnetic permeability `μ0=1`. For density `ρ`, velocity `v`, pressure `p`, magnetic field `B` and adiabatic index `γ`, the conserved fluid state is:
