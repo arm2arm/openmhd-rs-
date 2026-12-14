@@ -2,8 +2,10 @@
 mod metric;
 mod moving;
 mod restart;
+use moving::CellMap;
 pub use moving::{
-    AdaptiveSteps3, MovingAdvance3, MovingEvent3, MovingKdk3, MovingKick3, MovingSteps3,
+    AdaptiveSteps3, DistributedMovingSteps3, Migration3, MovingAdvance3, MovingEvent3, MovingKdk3,
+    MovingKick3, MovingSteps3,
 };
 #[cfg(test)]
 mod moving_tests;
@@ -92,18 +94,22 @@ impl FaceSample {
         }
     }
 
-    fn scatter(self, owners: [usize; 2], width: f64, registers: &mut [[f64; 6]]) {
+    fn scatter(self, owners: [Option<usize>; 2], width: f64, registers: &mut [[f64; 6]]) {
         let [left, right] = owners;
         if left != right {
             let exchange = self.flux.map(|x| width * x);
-            registers[left] = sub(registers[left], exchange);
-            registers[right] = add(registers[right], exchange);
+            if let Some(i) = left {
+                registers[i] = sub(registers[i], exchange);
+            }
+            if let Some(i) = right {
+                registers[i] = add(registers[i], exchange);
+            }
         }
     }
 
     fn post(
         self,
-        owners: [usize; 2],
+        owners: [Option<usize>; 2],
         interval: (u32, u32, f64),
         cursor: &mut u32,
         registers: &mut [[f64; 6]],
@@ -536,7 +542,7 @@ impl Hierarchy {
     }
 
     fn advance(&mut self, sim: &mut PeriodicMhd3) -> Result<LocalEvent3> {
-        self.advance_on(sim, None, None, None)
+        self.advance_on(sim, None, None, None, None)
     }
 
     fn advance_on(
@@ -545,6 +551,7 @@ impl Hierarchy {
         mut moving: Option<&mut MovingMetric>,
         ranks: Option<&dyn parallel::layout::Exchange>,
         mut transfers: Option<&mut MovingTransfers3>,
+        local: Option<&CellMap>,
     ) -> Result<LocalEvent3> {
         let ticks = self.clock.ticks();
         let tick = self.tick + (ticks >> (self.schedule.finest + 1));
@@ -559,6 +566,10 @@ impl Hierarchy {
         let due = |i| tick % cell_stride(i) == 0;
         let sample_due = |stride| tick % stride == self.schedule.sample_offset(stride, ticks);
         let shared = self.schedule.shared_stages;
+        // The schedule and the face quadratures use global ordinals. Only
+        // the incident local endpoints have an address in the cell ledger.
+        let slot = |i| local.map_or(Some(i), |m| m.slot[i]);
+        let global = |s| local.map_or(s, |m| m.global[s]);
         let mut committed_faces = 0;
         let mut committed_mixed_faces = 0;
         let mut sample_faces = Vec::new();
@@ -578,14 +589,14 @@ impl Hierarchy {
             if tick % stride == 0 {
                 let width = self.elapsed(stride)?;
                 self.face_sample[j].post(
-                    owners,
+                    owners.map(slot),
                     (tick, stride, width),
                     &mut self.face_cursor[j],
                     &mut self.pending,
                 )?;
                 if let Some(path) = moving.as_deref_mut() {
                     let (correction, volume) =
-                        path.scatter(j, owners, width, &mut self.pending, true);
+                        path.scatter(j, owners.map(slot), width, &mut self.pending, true);
                     if let Some(book) = transfers.as_deref_mut() {
                         let key = path.epoch.support.geometry().faces()[j].key;
                         let flux = std::array::from_fn(|k| {
@@ -612,11 +623,15 @@ impl Hierarchy {
         for (j, &owners) in self.schedule.faces.iter().enumerate() {
             let elapsed = tick - self.face_cursor[j];
             if elapsed != 0 {
-                self.face_sample[j].scatter(owners, self.elapsed(elapsed)?, &mut shadow_pending);
+                self.face_sample[j].scatter(
+                    owners.map(slot),
+                    self.elapsed(elapsed)?,
+                    &mut shadow_pending,
+                );
                 if let Some(path) = moving.as_deref_mut() {
                     path.scatter(
                         j,
-                        owners,
+                        owners.map(slot),
                         self.elapsed(elapsed)?,
                         &mut shadow_pending,
                         false,
@@ -624,27 +639,31 @@ impl Hierarchy {
                 }
             }
         }
-        let conserved: Conservative = std::array::from_fn(|k| {
-            self.cells
-                .iter()
-                .zip(&self.pending)
-                .map(|(c, p)| c.conserved[k] + p[k])
-                .sum()
-        });
-        let preclosure_budget = normalized_budget(sim, conserved, self.injected);
-        enforce_budget(&preclosure_budget)?;
-        let cells = parallel::map(self.cells.len(), |i| -> Result<_> {
+        let cells = parallel::map(self.cells.len(), |s| -> Result<_> {
+            let i = global(s);
             let stride = cell_stride(i);
             let elapsed = self.elapsed(if due(i) { stride } else { tick % stride })?;
             Ok(CellState3 {
                 conserved: std::array::from_fn(|k| {
-                    self.cells[i].conserved[k] + shadow_pending[i][k]
+                    self.cells[s].conserved[k] + shadow_pending[s][k]
                 }),
-                potential: axpy(self.cells[i].potential, elapsed, self.potential_rate[i]),
-                phi: self.cells[i].phi + elapsed * self.cleaning_rate[i],
+                potential: axpy(self.cells[s].potential, elapsed, self.potential_rate[s]),
+                phi: self.cells[s].phi + elapsed * self.cleaning_rate[s],
             })
         });
-        let mut shadow: Vec<_> = cells.into_iter().collect::<Result<_>>()?;
+        let cells: Vec<_> = cells.into_iter().collect::<Result<_>>()?;
+        let (mut shadow, conserved) = if let Some(map) = local {
+            map.predict(
+                ranks.ok_or("local ledger requires a layout")?,
+                self,
+                tick,
+                &cells,
+            )?
+        } else {
+            (cells, self.conserved())
+        };
+        let preclosure_budget = normalized_budget(sim, conserved, self.injected);
+        enforce_budget(&preclosure_budget)?;
         let field =
             epoch.magnetic_field(sim.model.mean_field, shadow.iter().map(|c| c.potential))?;
         let g = epoch.support.geometry();
@@ -681,9 +700,11 @@ impl Hierarchy {
             }
             if due(i) {
                 committed_cells += 1;
-                self.cells[i] = *c;
-                self.pending[i] = [0.; 6];
-                self.shocked[i] = false;
+                if let Some(s) = slot(i) {
+                    self.cells[s] = *c;
+                    self.pending[s] = [0.; 6];
+                    self.shocked[s] = false;
+                }
             }
         }
         // The bulk velocity is independent of the thermal switch and of the
@@ -798,29 +819,31 @@ impl Hierarchy {
                 let (corrected, solve) = epoch.screen.correction(&rates.defect, 1.)?;
                 projection_residual = solve.true_residual;
                 for (i, p) in corrected.into_iter().enumerate() {
+                    let Some(s) = slot(i) else { continue };
                     if sample_due(cell_stride(i)) {
                         let rate = add(rates.raw[i], p);
                         if shared && cell_stride(i) == ticks {
-                            let start = self.potential_rate[i];
-                            self.potential_rate[i] =
+                            let start = self.potential_rate[s];
+                            self.potential_rate[s] =
                                 std::array::from_fn(|k| slow_average(start[k], rate[k]));
-                            self.cleaning_rate[i] =
-                                slow_average(self.cleaning_rate[i], rates.chi[i]);
+                            self.cleaning_rate[s] =
+                                slow_average(self.cleaning_rate[s], rates.chi[i]);
                         } else {
-                            self.potential_rate[i] = rate;
-                            self.cleaning_rate[i] = rates.chi[i];
+                            self.potential_rate[s] = rate;
+                            self.cleaning_rate[s] = rates.chi[i];
                         }
                     }
                 }
             }
         }
-        let accepted: Conservative = std::array::from_fn(|k| {
-            self.cells
-                .iter()
-                .zip(&self.pending)
-                .map(|(c, p)| c.conserved[k] + p[k])
-                .sum()
-        });
+        // Total-energy moving steps have no thermal switch. For a due
+        // owner every incident face has closed, so its predictor must be
+        // the posted sum (checked in predict). Passive owners retain it.
+        let accepted = if local.is_some() {
+            conserved
+        } else {
+            self.conserved()
+        };
         let budget = normalized_budget(sim, accepted, self.injected);
         enforce_budget(&budget)?;
         let entropy_budget = sim.dual.as_ref().map_or(0., |d| {
@@ -869,13 +892,22 @@ impl Hierarchy {
             projection_residual,
         };
         if synchronized {
-            if self.pending.iter().flatten().any(|&x| x != 0.)
-                || self.face_cursor.iter().any(|&cursor| cursor != ticks)
-            {
+            let open = self.pending.iter().flatten().any(|&x| x != 0.)
+                || self.face_cursor.iter().any(|&cursor| cursor != ticks);
+            if let Some(layout) = ranks {
+                if local.is_some() {
+                    layout.agree_bytes(&[u8::from(open)])?;
+                }
+            }
+            if open {
                 return Err("MHD local synchronization left a pending exchange".into());
             }
             let gauge_offset = sim.gauge_offset_after(self.width)?;
-            sim.state = std::mem::take(&mut self.cells);
+            sim.state = if local.is_some() {
+                shadow
+            } else {
+                std::mem::take(&mut self.cells)
+            };
             sim.closure = closed;
             if moving.is_some() {
                 sim.epoch = epoch;
@@ -897,6 +929,16 @@ impl Hierarchy {
         self.origin = origin;
         self.bulk = bulk;
         Ok(event)
+    }
+
+    fn conserved(&self) -> Conservative {
+        std::array::from_fn(|k| {
+            self.cells
+                .iter()
+                .zip(&self.pending)
+                .map(|(c, p)| c.conserved[k] + p[k])
+                .sum()
+        })
     }
 }
 

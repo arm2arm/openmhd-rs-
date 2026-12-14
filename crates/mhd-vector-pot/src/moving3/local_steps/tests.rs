@@ -28,7 +28,7 @@ fn reciprocal_posting_includes_periodic_images_and_deferred_entropy() {
                 if tick % stride == 0 {
                     sampled[j]
                         .post(
-                            owners,
+                            owners.map(Some),
                             (tick, stride, f64::from(stride)),
                             &mut cursors[j],
                             &mut pending,
@@ -38,7 +38,7 @@ fn reciprocal_posting_includes_periodic_images_and_deferred_entropy() {
                     assert!(
                         sampled[j]
                             .post(
-                                owners,
+                                owners.map(Some),
                                 (tick, stride, f64::from(stride)),
                                 &mut cursors[j],
                                 &mut pending
