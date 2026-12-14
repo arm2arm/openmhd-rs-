@@ -97,3 +97,14 @@ Retain all failures and verify input, executable and output digests.
   projections than the least costly matched comparator on both charts.
   A reduction relative only to the old mixed method is insufficient.
   A speedup additionally requires repeated timings on matching hardware.
+
+### Cost control selection, before execution
+
+The smallest CFL limits in the 8,192-step reference traces were
+0.0011489492976153614 (fixed) and 0.0012187657536325224 (rigid-rest).
+Exclude caps exceeding these values before measuring errors, namely
+96 on both charts and 104 on the fixed chart. Recheck each selected
+control against its actual limit at each step. For nonbinary caps,
+replay the driver's repeated binary64 addition and charge both stages
+of any final short step needed to reach exactly t = 1/8. Report
+observed step counts separately from the cap labels.

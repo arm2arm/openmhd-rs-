@@ -9,7 +9,8 @@ from pathlib import Path
 import numpy as np
 
 from run import CASES, FRAMES, SOURCE, jobs, require, sha
-from audit import audit, measure, receipt
+from audit import audit, measure, receipt, values
+from selection import MIN_LIMIT, eligible
 
 HERE = Path(__file__).resolve().parent
 ORIGINAL = HERE.parents[3]/"tests/reference/m4_drift/0de1662a25"
@@ -27,6 +28,9 @@ def original(root, phase, frame):
     require(report["passed"] and report["source"][:10] == ORIGINAL.name and
             sha(data) == record["compressed"] and sha(raw) == record["trace"], "reference hashes")
     diag, state = measure(record["case"],raw)
+    if phase == "cost":
+        limits = [values(row.split()[9:10])[0] for row in raw.splitlines() if row.startswith(b"STAGE ")]
+        require(len(limits) == 2*count and min(limits) == MIN_LIMIT[frame], "CFL screen")
     require(diag["endpoint"] == value["diagnostics"]["endpoint"]
             and diag["divergence"]["face_limited"]<=0.1, "reference endpoint")
     return diag,state
@@ -49,7 +53,7 @@ def one(args):
 
 
 def score(folder, phase, workers):
-    cases = jobs(phase)
+    cases = eligible(jobs(phase))
     with ProcessPoolExecutor(workers) as pool:
         results = list(pool.map(one, [(folder,label,job) for label,job in cases.items()]))
     require(len({d["binary"] for _,d,_ in results}) == 1, "one binary per campaign")
@@ -81,6 +85,9 @@ def score(folder, phase, workers):
             group["magnetic_orders"] = order
             checks["order"] = min(order) >= 1.8
         if phase == "cost":
+            group["reference_min_cfl"] = MIN_LIMIT[frame]
+            group["excluded_cap_counts"] = sorted(job["count"] for k,job in jobs(phase).items()
+                                                   if job["frame"] == frame and k not in cases)
             for key in ("mid16","auto16","wide16"):
                 candidate = details[key]
                 matched = [d for name,d in details.items() if name.startswith("global")

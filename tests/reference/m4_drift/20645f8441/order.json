@@ -1,0 +1,479 @@
+{
+  "phase": "order",
+  "source": "20645f84418610c84dcf78b24a42320386aba34c",
+  "groups": {
+    "fixed": {
+      "cases": {
+        "global32": {
+          "divergence": {
+            "cell_ls": 0.002648741562045896,
+            "face_mean": 0.0026487415620458934,
+            "face_limited": 0.001642299870066076
+          },
+          "endpoint": "50978e51f83a4bd516cce76f7a4ee597fa016466692238efd6c77f7829ab340e",
+          "totals": [
+            0.2210485320720769,
+            -1.3658406274475593e-18,
+            1.2940545851677573e-18,
+            8.216219588366713e-19,
+            0.3524214420322424
+          ],
+          "events": 32,
+          "worst_budget": 1.3058579656542964e-14,
+          "min_density": 0.2136808266058889,
+          "min_pressure": 0.12598207882725038,
+          "max_projection": 6.360966361095567e-15,
+          "scales": [
+            0.22104853207209976,
+            0.39472076821966373,
+            0.39472076821966373,
+            0.39472076821966373,
+            0.3524214420322468
+          ],
+          "riemann_calls": 786432,
+          "projections": 64,
+          "cell_closes": 131072,
+          "binary": "c78ef27bcc874b21cce9e30d86401a4a76ca5394629019c1ca36921f7e76e805",
+          "seconds": 2.668380359,
+          "trace": "0e367eb95e8363cd9fcca6b31fabca0bd613d65cdfcc1adbfed1a579f8c420d4",
+          "errors": {
+            "density": 9.751823812650575e-07,
+            "pressure": 1.913666376575752e-06,
+            "velocity": 1.6511341069310362e-06,
+            "magnetic": 1.8511021661704806e-06
+          }
+        },
+        "equal32": {
+          "divergence": {
+            "cell_ls": 0.002648741562045896,
+            "face_mean": 0.0026487415620458934,
+            "face_limited": 0.001642299870066076
+          },
+          "endpoint": "50978e51f83a4bd516cce76f7a4ee597fa016466692238efd6c77f7829ab340e",
+          "totals": [
+            0.2210485320720769,
+            -1.3658406274475593e-18,
+            1.2940545851677573e-18,
+            8.216219588366713e-19,
+            0.3524214420322424
+          ],
+          "cell_closes": 131072,
+          "posts": 393216,
+          "mixed_posts": 0,
+          "samples": 786432,
+          "riemann_calls": 786432,
+          "projections": 64,
+          "events": 32,
+          "syncs": 32,
+          "mixed_intervals": 0,
+          "pending_peak": 0,
+          "min_density": 0.2136808266058889,
+          "min_pressure": 0.12598207882725038,
+          "worst_budget": 1.0635208624126818e-13,
+          "max_projection": 6.360966361095567e-15,
+          "scales": [
+            0.22104853207209976,
+            0.39472076821966373,
+            0.39472076821966373,
+            0.39472076821966373,
+            0.3524214420322468
+          ],
+          "binary": "c78ef27bcc874b21cce9e30d86401a4a76ca5394629019c1ca36921f7e76e805",
+          "seconds": 2.699210812,
+          "trace": "7ca0543cc2d6ef717ca49640087c396fdf1540dcab73d2c7501d8132fb357eec",
+          "errors": {
+            "density": 9.751823812650575e-07,
+            "pressure": 1.913666376575752e-06,
+            "velocity": 1.6511341069310362e-06,
+            "magnetic": 1.8511021661704806e-06
+          }
+        },
+        "split32": {
+          "divergence": {
+            "cell_ls": 0.00264871269356132,
+            "face_mean": 0.0026487126935613174,
+            "face_limited": 0.0016422942995307456
+          },
+          "endpoint": "a77fc30ad4e96386f82c88b29aab6299de936be0c0284d0266462e0b29ba72e0",
+          "totals": [
+            0.2210485320720769,
+            -1.5445645793182167e-18,
+            1.5447763375550302e-18,
+            4.861969117239684e-19,
+            0.3524214420322424
+          ],
+          "cell_closes": 196608,
+          "posts": 598016,
+          "mixed_posts": 32768,
+          "samples": 786432,
+          "riemann_calls": 1179648,
+          "projections": 96,
+          "events": 128,
+          "syncs": 32,
+          "mixed_intervals": 32,
+          "pending_peak": 512,
+          "min_density": 0.21368082213347955,
+          "min_pressure": 0.12598209620358988,
+          "worst_budget": 1.0672877603905308e-13,
+          "max_projection": 6.177848599905499e-15,
+          "scales": [
+            0.22104853207209976,
+            0.39472076821966373,
+            0.39472076821966373,
+            0.39472076821966373,
+            0.3524214420322468
+          ],
+          "binary": "c78ef27bcc874b21cce9e30d86401a4a76ca5394629019c1ca36921f7e76e805",
+          "seconds": 3.366649193,
+          "trace": "eba26763c6ff2f8d0def60de66e97f92797339a933e452f891c38fc6b5fb8cf2",
+          "errors": {
+            "density": 6.951446381413422e-07,
+            "pressure": 1.36123321222567e-06,
+            "velocity": 1.2490065127436758e-06,
+            "magnetic": 1.4496515839547377e-06
+          }
+        },
+        "split64": {
+          "divergence": {
+            "cell_ls": 0.0026486972802322903,
+            "face_mean": 0.002648697280232287,
+            "face_limited": 0.00164227450944239
+          },
+          "endpoint": "f75f807c68861426d0f61032630721b0675d5921ade43345edceebd3f6fc81d8",
+          "totals": [
+            0.2210485320720769,
+            1.1295184351636095e-18,
+            1.1202010727438122e-19,
+            9.317362419797304e-19,
+            0.3524214420322424
+          ],
+          "cell_closes": 393216,
+          "posts": 1196032,
+          "mixed_posts": 65536,
+          "samples": 1572864,
+          "riemann_calls": 2359296,
+          "projections": 192,
+          "events": 256,
+          "syncs": 64,
+          "mixed_intervals": 64,
+          "pending_peak": 512,
+          "min_density": 0.2136810106387478,
+          "min_pressure": 0.12598230176012123,
+          "worst_budget": 1.0697990257090968e-13,
+          "max_projection": 7.053162665037549e-15,
+          "scales": [
+            0.22104853207209976,
+            0.39472076821966373,
+            0.39472076821966373,
+            0.39472076821966373,
+            0.3524214420322468
+          ],
+          "binary": "c78ef27bcc874b21cce9e30d86401a4a76ca5394629019c1ca36921f7e76e805",
+          "seconds": 6.537613168,
+          "trace": "13e9a37eb64cbd46c1a70f173dd9144d5a95ae4e15a56f9b17f9bf0d06074d48",
+          "errors": {
+            "density": 1.7295029306627985e-07,
+            "pressure": 3.386495189302925e-07,
+            "velocity": 3.108010753714206e-07,
+            "magnetic": 3.6087153481622036e-07
+          }
+        },
+        "split128": {
+          "divergence": {
+            "cell_ls": 0.0026486933717288696,
+            "face_mean": 0.0026486933717288666,
+            "face_limited": 0.0016422695931142459
+          },
+          "endpoint": "aca00baf42b9d788644e88d816de57c1d7370acd3d249686ac5ea3c44dd84234",
+          "totals": [
+            0.2210485320720769,
+            -1.3154421670859284e-18,
+            1.0128396466793296e-18,
+            1.0562500852261125e-18,
+            0.3524214420322424
+          ],
+          "cell_closes": 786432,
+          "posts": 2392064,
+          "mixed_posts": 131072,
+          "samples": 3145728,
+          "riemann_calls": 4718592,
+          "projections": 384,
+          "events": 512,
+          "syncs": 128,
+          "mixed_intervals": 128,
+          "pending_peak": 512,
+          "min_density": 0.21368105772798524,
+          "min_pressure": 0.12598235326761617,
+          "worst_budget": 1.0748215563462287e-13,
+          "max_projection": 6.8306157948255905e-15,
+          "scales": [
+            0.22104853207209976,
+            0.39472076821966373,
+            0.39472076821966373,
+            0.39472076821966373,
+            0.3524214420322468
+          ],
+          "binary": "c78ef27bcc874b21cce9e30d86401a4a76ca5394629019c1ca36921f7e76e805",
+          "seconds": 12.605054204,
+          "trace": "17ae0c1587732cdbed8d734226da8396c08bf534a7c80160efd2fa2fec99593b",
+          "errors": {
+            "density": 4.253167170288912e-08,
+            "pressure": 8.328953060166734e-08,
+            "velocity": 7.651734499584825e-08,
+            "magnetic": 8.891569572206849e-08
+          }
+        }
+      },
+      "reference": "9ef91222fa96b26a8e3413a782170c6d9bf52efa2afab9ba3cb902db8583acf8",
+      "magnetic_orders": [
+        2.00614894332381,
+        2.0209753329641504
+      ],
+      "checks": {
+        "one_bin": true,
+        "accuracy": true,
+        "budgets": true,
+        "divergence": true,
+        "order": true
+      },
+      "passed": true
+    },
+    "rigid-rest": {
+      "cases": {
+        "global32": {
+          "divergence": {
+            "cell_ls": 0.0028097437358822145,
+            "face_mean": 0.0028097437358822128,
+            "face_limited": 0.0016782221871861143
+          },
+          "endpoint": "0b0cdf17425dad9e9f0d40d71afd88d04bdeef799e6d21bd2063a9d349dc0db2",
+          "totals": [
+            0.2210485320720769,
+            -0.11052426603603845,
+            0.05526213301801922,
+            -0.02763106650900961,
+            0.38868721682531754
+          ],
+          "events": 32,
+          "worst_budget": 8.997472456473746e-15,
+          "min_density": 0.21366426730442736,
+          "min_pressure": 0.12595403735184588,
+          "max_projection": 6.2423464244876664e-15,
+          "scales": [
+            0.22104853207209976,
+            0.41453284240075994,
+            0.41453284240075994,
+            0.41453284240075994,
+            0.3886872168253186
+          ],
+          "riemann_calls": 786432,
+          "projections": 64,
+          "cell_closes": 131072,
+          "binary": "c78ef27bcc874b21cce9e30d86401a4a76ca5394629019c1ca36921f7e76e805",
+          "seconds": 2.810146021,
+          "trace": "370e093361be759c93c47c62c5b0ce2e445c00efc62595f88991ac29a4cb05db",
+          "errors": {
+            "density": 1.1087453989534675e-06,
+            "pressure": 2.2565311267665538e-06,
+            "velocity": 1.772711855324718e-06,
+            "magnetic": 2.38734518706272e-06
+          }
+        },
+        "equal32": {
+          "divergence": {
+            "cell_ls": 0.0028097437358822145,
+            "face_mean": 0.0028097437358822128,
+            "face_limited": 0.0016782221871861143
+          },
+          "endpoint": "0b0cdf17425dad9e9f0d40d71afd88d04bdeef799e6d21bd2063a9d349dc0db2",
+          "totals": [
+            0.2210485320720769,
+            -0.11052426603603845,
+            0.05526213301801922,
+            -0.02763106650900961,
+            0.38868721682531754
+          ],
+          "cell_closes": 131072,
+          "posts": 393216,
+          "mixed_posts": 0,
+          "samples": 786432,
+          "riemann_calls": 786432,
+          "projections": 64,
+          "events": 32,
+          "syncs": 32,
+          "mixed_intervals": 0,
+          "pending_peak": 0,
+          "min_density": 0.21366426730442736,
+          "min_pressure": 0.12595403735184588,
+          "worst_budget": 1.0710546583683797e-13,
+          "max_projection": 6.2423464244876664e-15,
+          "scales": [
+            0.22104853207209976,
+            0.41453284240075994,
+            0.41453284240075994,
+            0.41453284240075994,
+            0.3886872168253186
+          ],
+          "binary": "c78ef27bcc874b21cce9e30d86401a4a76ca5394629019c1ca36921f7e76e805",
+          "seconds": 2.836372196,
+          "trace": "d94f7ebf2ce47647682fb5a44f31a9e17864b1ff266416a13559b46b9128e461",
+          "errors": {
+            "density": 1.1087453989534675e-06,
+            "pressure": 2.2565311267665538e-06,
+            "velocity": 1.772711855324718e-06,
+            "magnetic": 2.38734518706272e-06
+          }
+        },
+        "split32": {
+          "divergence": {
+            "cell_ls": 0.0028097005425005406,
+            "face_mean": 0.0028097005425005385,
+            "face_limited": 0.0016782147591676802
+          },
+          "endpoint": "4f1093c3a6359da276bbee5da46e4b0635e657c4a14fb6598afb4d4348ef2a26",
+          "totals": [
+            0.2210485320720769,
+            -0.11052426603603845,
+            0.05526213301801922,
+            -0.02763106650900961,
+            0.38868721682531754
+          ],
+          "cell_closes": 196608,
+          "posts": 598016,
+          "mixed_posts": 32768,
+          "samples": 786432,
+          "riemann_calls": 1179648,
+          "projections": 96,
+          "events": 128,
+          "syncs": 32,
+          "mixed_intervals": 32,
+          "pending_peak": 512,
+          "min_density": 0.21366426216656798,
+          "min_pressure": 0.12595460263912014,
+          "worst_budget": 1.0785884543240775e-13,
+          "max_projection": 6.638801335584978e-15,
+          "scales": [
+            0.22104853207209976,
+            0.41453284240075994,
+            0.41453284240075994,
+            0.41453284240075994,
+            0.3886872168253186
+          ],
+          "binary": "c78ef27bcc874b21cce9e30d86401a4a76ca5394629019c1ca36921f7e76e805",
+          "seconds": 3.562409307,
+          "trace": "c30b805b991071954c8945db75a63acf373c17b613f916e794b33dbf7cd72de9",
+          "errors": {
+            "density": 7.804367403844575e-07,
+            "pressure": 1.5396475896692297e-06,
+            "velocity": 1.2714297848149531e-06,
+            "magnetic": 1.751352342150414e-06
+          }
+        },
+        "split64": {
+          "divergence": {
+            "cell_ls": 0.0028096870671330113,
+            "face_mean": 0.00280968706713301,
+            "face_limited": 0.0016781873001372291
+          },
+          "endpoint": "f7edba3030a519dd28c40afc8f29871f87479aae78def8387f59981e9c6b1d28",
+          "totals": [
+            0.2210485320720769,
+            -0.11052426603603845,
+            0.05526213301801922,
+            -0.02763106650900961,
+            0.38868721682531754
+          ],
+          "cell_closes": 393216,
+          "posts": 1196032,
+          "mixed_posts": 65536,
+          "samples": 1572864,
+          "riemann_calls": 2359296,
+          "projections": 192,
+          "events": 256,
+          "syncs": 64,
+          "mixed_intervals": 64,
+          "pending_peak": 512,
+          "min_density": 0.21366458505445257,
+          "min_pressure": 0.12595510264323947,
+          "worst_budget": 1.0672877603905308e-13,
+          "max_projection": 6.293056524869173e-15,
+          "scales": [
+            0.22104853207209976,
+            0.41453284240075994,
+            0.41453284240075994,
+            0.41453284240075994,
+            0.3886872168253186
+          ],
+          "binary": "c78ef27bcc874b21cce9e30d86401a4a76ca5394629019c1ca36921f7e76e805",
+          "seconds": 6.938958401,
+          "trace": "4b1fc5dd46e5879cf54d65be38565e72e6a5ea3faba292290d6db3df614320e6",
+          "errors": {
+            "density": 1.9417446396287906e-07,
+            "pressure": 3.8325541458110906e-07,
+            "velocity": 3.1634285991746573e-07,
+            "magnetic": 4.3589580174610007e-07
+          }
+        },
+        "split128": {
+          "divergence": {
+            "cell_ls": 0.002809683576241431,
+            "face_mean": 0.002809683576241429,
+            "face_limited": 0.0016781804941402602
+          },
+          "endpoint": "003ff0bf679c1da0e04edec8131e7d72db8a73c25222797b10f4db2c047cf455",
+          "totals": [
+            0.2210485320720769,
+            -0.11052426603603845,
+            0.05526213301801922,
+            -0.02763106650900961,
+            0.38868721682531754
+          ],
+          "cell_closes": 786432,
+          "posts": 2392064,
+          "mixed_posts": 131072,
+          "samples": 3145728,
+          "riemann_calls": 4718592,
+          "projections": 384,
+          "events": 512,
+          "syncs": 128,
+          "mixed_intervals": 128,
+          "pending_peak": 512,
+          "min_density": 0.21366466584617272,
+          "min_pressure": 0.12595522884615176,
+          "worst_budget": 1.0723102910276627e-13,
+          "max_projection": 6.559973732420302e-15,
+          "scales": [
+            0.22104853207209976,
+            0.41453284240075994,
+            0.41453284240075994,
+            0.41453284240075994,
+            0.3886872168253186
+          ],
+          "binary": "c78ef27bcc874b21cce9e30d86401a4a76ca5394629019c1ca36921f7e76e805",
+          "seconds": 13.513763158,
+          "trace": "9352a90fb345bbec034dbb164996acd09b46d79df6ce411bdd573eccb1405027",
+          "errors": {
+            "density": 4.774106352386226e-08,
+            "pressure": 9.424577108901619e-08,
+            "velocity": 7.782575651444411e-08,
+            "magnetic": 1.0732268768156078e-07
+          }
+        }
+      },
+      "reference": "18ca2009769d15d81373fd48b0832eab60f98e887cac16c2f5e6b46b2f80f021",
+      "magnetic_orders": [
+        2.0064141447423474,
+        2.0220282191262102
+      ],
+      "checks": {
+        "one_bin": true,
+        "accuracy": true,
+        "budgets": true,
+        "divergence": true,
+        "order": true
+      },
+      "passed": true
+    }
+  },
+  "passed": true
+}

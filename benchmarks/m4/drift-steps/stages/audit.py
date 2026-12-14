@@ -75,17 +75,59 @@ def endpoint(it, n, events, end, scale):
     return report, fields
 
 
+def global_control(job, raw):
+    """Replay the driver's binary64 clock, including a possible final short step."""
+    n, count, end, frame = (job[k] for k in ("n","count","end","frame"))
+    it = iter(raw.splitlines())
+    require(next(it).decode() == "openmhd-c03-projected-initial-cartesian-drift-hlld-evolution-v1 "
+            f"periodic-orszag-tang-v1 {n} 4 {frame} {count} -", "global profile")
+    tag, *bits = next(it).split()
+    model = values(bits)
+    cap, cells, scale = end/count, n**3, 1/math.sqrt(4*math.pi)
+    shift = [0.]*3 if frame == "fixed" else [.5,-.25,.125]
+    require(tag == b"EVOLUTION" and model[:2] == [end, cap] and min(model[-5:]) > 0
+            and math.dist(model[2:-5],[5/3,scale]+shift+[0.]*3)<1e-14, "global model")
+    baseline = None
+    clock = budget = residual = 0.
+    density = pressure = math.inf
+    steps = 0
+    while clock < end:
+        steps += 1
+        h = min(cap, end-clock)
+        require(steps <= count+1 and clock+h > clock, "positive global step")
+        for label in (b"predictor", b"corrector"):
+            row = next(it).split()
+            require(len(row)==23 and row[:3]==[b"STAGE",str(steps).encode(),label]
+                    and int(row[5])==3*cells, "global stage inventory")
+            t,stop,dt,cfl,res,gcl,sweep,rho,p,*fields = values(row[6:])
+            require((t,stop,dt)==(clock,clock+h,h) and cfl>=dt, "global clock and CFL")
+            require(max(abs(gcl),abs(sweep)) <= 1e-12 and math.hypot(*fields[5:])/scale <= 1e-10,
+                    "fixed metric and mean field")
+            if baseline is None:
+                baseline = fields[:5]
+            budget = max(budget, *(abs(a-b)/s for a,b,s in zip(fields[:5],baseline,model[-5:])))
+            density, pressure = min(density,rho),min(pressure,p)
+            residual = max(residual,abs(res))
+        clock += h
+    require(steps>=count and min(density,pressure)>0 and budget<=1e-10 and residual<=1e-9,
+            "global positivity, conservation or projection")
+    result, state = endpoint(it,n,steps,end,scale)
+    result.update(events=steps, worst_budget=budget, min_density=density, min_pressure=pressure,
+                  max_projection=residual, scales=model[-5:], riemann_calls=6*cells*steps,
+                  projections=2*steps, cell_closes=cells*steps)
+    return result, state
+
+
 def audit(job, raw):
     n, count, end, frame, mode = (job[k] for k in ("n","count","end","frame","mode"))
-    if mode in ("global","mid"):
-        spec = dict(job, mode="cfl" if mode == "mid" else mode, threads=4,
+    if mode == "global":
+        return global_control(job,raw)
+    if mode == "mid":
+        spec = dict(job, mode="cfl", threads=4,
                     fixture="periodic-orszag-tang-v1", motion=frame)
         diag, state = measure(spec,raw)
-        if mode == "global":
-            diag.update(riemann_calls=6*n**3*count, projections=2*count, cell_closes=n**3*count)
-        else:
-            require(diag["mixed_intervals"] >= 2 and diag["pending_peak"] > 0, "old mixed clocks")
-            diag.pop("intervals")
+        require(diag["mixed_intervals"] >= 2 and diag["pending_peak"] > 0, "old mixed clocks")
+        diag.pop("intervals")
         return diag, state
     it = iter(raw.splitlines())
     forced = mode in ("restart","split")

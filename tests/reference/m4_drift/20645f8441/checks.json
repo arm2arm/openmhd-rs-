@@ -1,0 +1,93 @@
+{
+  "source": "20645f84418610c84dcf78b24a42320386aba34c",
+  "scripts": {
+    "benchmarks/m4/drift-steps/stages/audit.py": "5c5689596fd2b227dacd05b1d2e7d1f159816fa1d75c8fe0b8de5f284aaaaad9",
+    "benchmarks/m4/drift-steps/stages/cross.py": "dd927f606908d67a0e41f8db9b7227d6e1157fb89015c97bbed7b5b0f6d622b2",
+    "benchmarks/m4/drift-steps/stages/review.py": "a73090bf2d3009140ee21f41354d3cecdd059d6b87092302d31abb45bfe512a4",
+    "benchmarks/m4/drift-steps/stages/run.py": "e241f3a07db1404d30f3397755704a662c2b583ebf6303c5deaf805fd41dcad5",
+    "benchmarks/m4/drift-steps/stages/selection.py": "8532b381b832d4de2ccb3c3a8b9cf7e79f0ee1489596bbad61bb076873c25c78"
+  },
+  "tests": [
+    {
+      "source": "116b5c3bcda0ec694cff57aa9211dabbf7fe3bfa",
+      "suite": "workspace",
+      "archive_sha256": "a85dad91949e9015f034c391429b6203cff53341222ab3b923d0f64baf25217a",
+      "rust": "rustc 1.85.1 (4eb161250 2025-03-15)",
+      "platform": "Slurm",
+      "passed": 896,
+      "failed": 0,
+      "ignored": 10,
+      "log_sha256": "11fd8167f016d31ded3427b0c4faa811c660804477dc286bf298a95a8827d359"
+    },
+    {
+      "source": "20645f84418610c84dcf78b24a42320386aba34c",
+      "suite": "release local and example",
+      "archive_sha256": "7dc6db7337dfb415a4f71b2d58fe255c5f021c8d4d5b098c1566436aa4269900",
+      "rust": "rustc 1.85.1 (4eb161250 2025-03-15)",
+      "platform": "Slurm",
+      "passed": 29,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "c0066497854da9fffdd095467a28d83c163007b4487425d1a1778f90b2822b2c"
+    },
+    {
+      "source": "f4c4845ba751c746777ee4bb3659d12413a47047",
+      "suite": "release local and example",
+      "archive_sha256": "3f0efb6ebacb7df3bde95c23bf86c077fe5482db0ff63cad239228bb8658fd9e",
+      "rust": "rustc 1.85.1 (4eb161250 2025-03-15)",
+      "platform": "Slurm",
+      "passed": 31,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "1f069d3696a4fecb5c3c3c6cac3a9b22047fa24adf28a49e72dff5796d7f9def"
+    },
+    {
+      "source": "f4c4845ba751c746777ee4bb3659d12413a47047",
+      "suite": "workspace",
+      "archive_sha256": "3f0efb6ebacb7df3bde95c23bf86c077fe5482db0ff63cad239228bb8658fd9e",
+      "rust": "rustc 1.85.1 (4eb161250 2025-03-15)",
+      "platform": "Slurm",
+      "passed": 898,
+      "failed": 0,
+      "ignored": 10,
+      "log_sha256": "c753845f3bc576f19946f7f91dd44544eec55a9e94a39fb901c380126f67d43f"
+    },
+    {
+      "source": "20645f84418610c84dcf78b24a42320386aba34c",
+      "suite": "mpi-tests",
+      "platform": "REANA",
+      "passed": 25,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "bc204ac0829cf5f53e1086c11958e533331bc580b4a1aec1ce9b15dce847814a"
+    },
+    {
+      "source": "20645f84418610c84dcf78b24a42320386aba34c",
+      "suite": "stages-release",
+      "platform": "REANA",
+      "passed": 26,
+      "failed": 0,
+      "ignored": 0,
+      "log_sha256": "ad47ea4a6c8b551601551b06e0faa3b43130c7c125e8aec8e01d9a1749912904"
+    }
+  ],
+  "reviews": {
+    "short": {
+      "inputs_sha256": "fcb5e7bc413baec4b4b806c10205ad30d8fac12181ae3ba2f4a4955d90f295a8",
+      "result_sha256": "72216aa1b9e9f4058c9bc63485e7064c60381f87566a5e7407bb886b52e143ad"
+    },
+    "order": {
+      "inputs_sha256": "a7f9cb4c810ea25c4bec5b4d52543eca776643e188f7a68264f65df879d06183",
+      "result_sha256": "9ac9d89475581ab513e3e4c01d48bb9463185e67943d04fbcadc7bef72a9d9d3"
+    },
+    "cost": {
+      "inputs_sha256": "8bdf2f92ecfb46700e182997cc91c57b28c1125e116d9f3ada4537620eff5b05",
+      "result_sha256": "908b7465a22c63bf3c626c9a6d7f0d89e15420363c66f2010756698d5d1ffe60"
+    }
+  },
+  "initial_mpi_example_compile_failure": {
+    "source": "116b5c3bcda0ec694cff57aa9211dabbf7fe3bfa",
+    "log_sha256": "155f609a1d4275e283a745ed2ca109b02feeaf2f315a6a47a16dd5cd3bc04bf9",
+    "diagnostic": "5 x E0061 in drift-mpi test build"
+  }
+}

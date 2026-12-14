@@ -6,6 +6,11 @@ after a restart with pending gas deposits. At t = 1 both passed all
 [field and spectrum comparisons](scale/RESULTS.md) against the shared
 Drift solution and the independent CT128 reference.
 
+The separate [two-bin quadrature experiment](stages/RESULTS.md) kept
+second-order temporal convergence on prescribed splits at 16³.
+Its wider schedule saved 28–29% of the previous mixed face solves.
+More accurate synchronized controls still used fewer solves.
+
 Use the Rust port of [draft #100](https://github.com/arm2arm/openmhd-rs-/pull/100)
 from `aaf0eafd9b8858b0ded8b13259aaf112583e0744`. Its
 [method](https://github.com/arm2arm/openmhd-rs-/blob/aaf0eafd9b8858b0ded8b13259aaf112583e0744/benchmarks/m4/mhd_local_steps/FREEZE.md)

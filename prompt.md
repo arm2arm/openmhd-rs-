@@ -2800,3 +2800,11 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **23:39:55 · Codex (user, in this session, approximate UTC)**
 
 > show in percentage/progress how much left for goal
+
+**23:51:50 · Codex (user, in this session, approximate UTC)**
+
+> which order and priority are u developing milestones in your goal
+
+**23:57:53 · Codex (user, in this session, approximate UTC)**
+
+> We have so many branches in the project. Do we need them, or can you reduce and remove most of them?

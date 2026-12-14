@@ -442,7 +442,9 @@ eight left margin. Those measurements apply to a = 0.59460–0.60601.
    between two mixed windows to a trajectory with a verified face birth
    and death.
    [The first cost measurement](../benchmarks/m4/drift-steps/README.md#measured-cost-at-comparable-accuracy)
-   found full face solves at each projection. Separate the induction
+   found full face solves at each projection. [Sharing stages across two bins](../benchmarks/m4/drift-steps/stages/RESULTS.md)
+   reduced the cost of the old mixed clocks. The synchronized controls
+   still won on accuracy and face count on both charts. Separate the induction
    defect and CFL work from the conservative rows needed by active faces.
    Preserve the common-time field and retest the same four errors.
 3. **Move from shared-clock MPI pilots to distributed state**
