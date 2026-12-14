@@ -565,6 +565,11 @@ impl Hierarchy {
         let tick = self.tick + (ticks >> (self.schedule.finest + 1));
         let synchronized = tick == ticks;
         let incident = local.and_then(|m| m.incident.as_ref());
+        // All other exchanges and the synchronization path are identical
+        // to the distributed window driver.
+        let local_fits = matches!(transport, Some((_, Delivery::Fitted)));
+        let transport =
+            transport.map(|(l, mode)| (l, if local_fits { Delivery::Clipped } else { mode }));
         let planned = transport.is_some_and(|(_, s)| s != Delivery::Faces) && !synchronized;
         let mut route = match (incident, transport, local) {
             (Some(set), Some((layout, _)), Some(m)) if transfers.is_none() => {
@@ -602,6 +607,7 @@ impl Hierarchy {
                 };
                 Some(MetricOwners {
                     ids: &local.ok_or("no moving owners")?.global,
+                    parent: local_fits.then(|| sim.epoch.magnetic.samples()),
                     assembly,
                 })
             } else {
@@ -658,6 +664,9 @@ impl Hierarchy {
                 p.cells = path.epoch.support.geometry().cells().len();
                 p.derivative_rows = path.epoch.magnetic.restricted_rows().unwrap_or(p.cells);
                 p.field_rows = targets.map_or(p.cells, |m| m.ids.len());
+                let field = path.epoch.magnetic.samples();
+                p.quadratic_fits = field.fit_count();
+                p.local_fits = field.targets().is_some();
                 (p.local_matrix, p.matrix_rows, p.matrix_columns) = path.epoch.screen.storage();
                 p.gas_fits = path
                     .epoch

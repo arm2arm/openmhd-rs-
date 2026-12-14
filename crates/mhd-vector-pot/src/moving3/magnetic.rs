@@ -17,6 +17,20 @@ pub(super) struct MagneticStage {
 }
 
 impl MagneticStage {
+    pub(super) fn local(
+        support: &SupportedGeometry3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        ids: &[usize],
+        field: SharedFaceCurl3,
+    ) -> Result<Self> {
+        let rates = PrescribedPolygonRates3::build(support, velocity)?;
+        let op = MovingSharedFaceCurl3::assemble_local(support, &rates, ids, field)?;
+        Ok(Self {
+            curl: Curl::Quadratic(op),
+            rates,
+        })
+    }
+
     pub(super) fn build(
         support: &SupportedGeometry3,
         velocity: &BTreeMap<CellId, Vec3>,

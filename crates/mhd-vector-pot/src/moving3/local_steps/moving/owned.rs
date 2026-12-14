@@ -410,6 +410,16 @@ impl MovingSteps3 {
         self.enter(layout, policy, true, Delivery::Window)
     }
 
+    /// Keep transient quadratic fits only for the local owner and face
+    /// stencils. Uses the window path for all other geometry and operators.
+    pub fn distribute_fits<L: Layout>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter(layout, policy, true, Delivery::Fitted)
+    }
+
     /// Also restrict intermediate gas reconstruction to local face
     /// endpoints and quadratic matrix assembly to owned rows and
     /// columns. A spectral candidate keeps the complete matrix.
@@ -462,6 +472,7 @@ impl MovingSteps3 {
         setup.boolean(delivery != Delivery::Faces);
         setup.boolean(delivery == Delivery::Clipped);
         setup.boolean(delivery == Delivery::Window);
+        setup.boolean(delivery == Delivery::Fitted);
         setup.boolean(delivery == Delivery::Projection);
         setup.boolean(delivery == Delivery::Metric);
         setup.boolean(delivery == Delivery::Assembly);

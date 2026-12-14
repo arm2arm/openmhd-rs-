@@ -440,8 +440,7 @@ struct FacePartition {
 }
 
 impl FacePartition {
-    fn endpoints(self, op: &SharedFaceCurl3) -> Result<Vec<usize>> {
-        let mesh = op.mesh();
+    fn endpoints(self, mesh: &operator_mesh::OperatorMesh3) -> Result<Vec<usize>> {
         let producers = stage::distributed::face_owners(mesh, self.size, self.curve)?;
         let mut selected = vec![false; mesh.cells().len()];
         for (face, owner) in mesh.faces().iter().zip(producers) {
@@ -462,6 +461,7 @@ impl FacePartition {
 struct MetricOwners<'a> {
     ids: &'a [usize],
     assembly: Option<FacePartition>,
+    parent: Option<&'a SharedFaceCurl3>,
 }
 
 struct Epoch {
@@ -515,23 +515,12 @@ impl Epoch {
         {
             return Err("face keys changed on smooth path".into());
         }
-        let a = &self.magnetic.samples().fits;
-        let b = &next.magnetic.samples().fits;
-        if self.magnetic.has_smooth_sample_cutoff() && next.magnetic.has_smooth_sample_cutoff() {
-            if a.len() != b.len() || a.iter().chain(b).any(|fit| fit.rings != 0) {
-                return Err("metric reconstruction changed on smooth path".into());
-            }
-            return Ok(());
-        }
-        if a.len() != b.len()
-            || !a.iter().zip(b).all(|(a, b)| {
-                a.rings == b.rings
-                    && a.fit.samples().iter().map(|s| s.key).eq(b
-                        .fit
-                        .samples()
-                        .iter()
-                        .map(|s| s.key))
-            })
+        let smooth =
+            self.magnetic.has_smooth_sample_cutoff() && next.magnetic.has_smooth_sample_cutoff();
+        if !self
+            .magnetic
+            .samples()
+            .same_stencils(next.magnetic.samples(), smooth)
         {
             return Err("quadratic fit support changed on smooth path".into());
         }
@@ -616,8 +605,36 @@ impl Epoch {
         if translation.is_none() && use_resolved_faces {
             return Err("the resolved-face comparator requires split translation".into());
         }
-        let (magnetic, incoming) =
-            MagneticStage::build(&support, velocity, methods.magnetic, translation, targets)?;
+        // A uniform-volume candidate must retain the unmodified FFT
+        // eligibility check. The compact quadratic donor needs all jets.
+        let g = support.geometry();
+        let scoped = owners
+            .and_then(|m| Some((m.parent?, m.assembly?, m.ids)))
+            .filter(|_| {
+                translation.is_none()
+                    && methods.magnetic == MagneticReconstruction3::Topological
+                    && methods.induction != InductionTransport3::LowDissipationPoint
+                    && ScreenedCurl::can_restrict(
+                        methods.correction,
+                        g.cells().iter().map(|c| c.volume),
+                    )
+            });
+        let mut endpoints = None;
+        let (magnetic, incoming) = if let Some((parent, cut, ids)) = scoped {
+            let mesh = operator_mesh::OperatorMesh3::from_validated(g)?;
+            let traces = cut.endpoints(&mesh)?;
+            let field = SharedFaceCurl3::for_cells(
+                mesh,
+                g.faces().iter().map(|f| f.covariance).collect(),
+                parent,
+                ids,
+                &traces,
+            )?;
+            endpoints = Some(traces);
+            (MagneticStage::local(&support, velocity, ids, field)?, None)
+        } else {
+            MagneticStage::build(&support, velocity, methods.magnetic, translation, targets)?
+        };
         let mut screen = if assembly.is_some() && magnetic.restricted_rows().is_some() {
             ScreenedCurl::assemble(magnetic.samples(), methods.correction, targets)?
         } else {
@@ -639,8 +656,11 @@ impl Epoch {
             methods.face != FaceReconstruction3::LimitedLinear && !use_resolved_faces;
         let face_fits = uses_cell_averages
             .then(|| {
-                let traces = assembly.map(|cut| cut.endpoints(sampler)).transpose()?;
-                CellAverageFaceFits::build(support.geometry(), &sampler.fits, methods.face, traces)
+                let traces = match endpoints {
+                    Some(ids) => Some(ids),
+                    None => assembly.map(|cut| cut.endpoints(mesh)).transpose()?,
+                };
+                CellAverageFaceFits::build(support.geometry(), sampler, methods.face, traces)
             })
             .transpose()?;
         let lines = matches!(
@@ -1502,7 +1522,7 @@ impl PeriodicMhd3 {
         let mesh = op.mesh();
         let rates = epoch.magnetic.rates.cells_and_faces();
         let a: Vec<_> = self.state.iter().map(|state| state.potential).collect();
-        let gradient = parallel::map(a.len(), |i| stage::gradients(&op.fits[i], &a))
+        let gradient = parallel::map(a.len(), |i| stage::gradients(op.fit(i)?, &a))
             .into_iter()
             .collect::<Result<Vec<_>>>()?;
         let limited = parallel::map(a.len(), |i| {
@@ -1573,8 +1593,13 @@ impl PeriodicMhd3 {
             return Err("donor comparison did not reproduce the accepted stage rates".into());
         }
         let sampling = FacePotential::LOW_DISSIPATION_POINT;
-        let jets =
-            PotentialJet::limited_face_jets(mesh, &epoch.fits, &op.fits, &potential, sampling)?;
+        let jets = PotentialJet::limited_face_jets(
+            mesh,
+            &epoch.fits,
+            op.full_fits()?,
+            &potential,
+            sampling,
+        )?;
         let transport = moving_mesh::parallel::map(potential.len(), |i| {
             epoch.fits[i].quadratic_potential_transport(
                 mesh,
@@ -2732,9 +2757,10 @@ mod tests {
         let fits0 = SharedFaceCurl3::from_validated_metric(before.geometry()).unwrap();
         let fits1 = SharedFaceCurl3::from_validated_metric(after.geometry()).unwrap();
         let (owner, key) = fits0
-            .fits
+            .full_fits()
+            .unwrap()
             .iter()
-            .zip(&fits1.fits)
+            .zip(fits1.full_fits().unwrap())
             .enumerate()
             .find_map(|(i, (a, b))| {
                 let u: BTreeSet<_> = a.fit.samples().iter().map(|s| s.key).collect();

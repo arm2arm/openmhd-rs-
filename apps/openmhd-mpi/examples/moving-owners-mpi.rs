@@ -37,14 +37,15 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     }
     let scaling = args.first().is_some_and(|a| a == "--scaling");
     let args = if scaling { &args[1..] } else { args };
-    // Both geometry modes retain the assembly policy's commit weights.
+    // All geometry modes retain the assembly policy's commit weights.
+    let local_fits = args.first().is_some_and(|a| a == "--fits");
     let (args, clip, window_owners) = match args {
         [flag, rest @ ..] if flag == "--clip" => (rest, true, false),
-        [flag, rest @ ..] if flag == "--window" => (rest, true, true),
+        [flag, rest @ ..] if matches!(flag.as_str(), "--window" | "--fits") => (rest, true, true),
         _ => (args, false, false),
     };
     if clip && (layout.is_none() || args.get(5).map(String::as_str) != Some("assembly")) {
-        return Err("--clip and --window require the MPI assembly comparison".into());
+        return Err("--clip, --window and --fits require the MPI assembly comparison".into());
     }
     // The original five arguments still select the two-window forced
     // migration test. A sixth selects the sustained comparison.
@@ -129,7 +130,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             || window_owners != layout.is_some()
             || variant != Some(expected)
         {
-            return Err("scaling requires a fresh switching wave with serial forced or MPI --window assembly".into());
+            return Err("scaling requires a fresh switching wave with serial forced or MPI --window/--fits assembly".into());
         }
         scaling::cpu(layout.map_or(0, Layout::rank))?;
     }
@@ -167,6 +168,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             run.distribute_assembly_work(l, policy.ok_or("missing work policy")?)?,
         )),
         Some(l) if assembly => Driver::Parallel(Box::new(run.distribute_assembly(l, policy)?)),
+        Some(l) if local_fits => Driver::Parallel(Box::new(run.distribute_fits(l, policy)?)),
         Some(l) if window_owners => Driver::Parallel(Box::new(run.distribute_window(l, policy)?)),
         Some(l) if clip => Driver::Parallel(Box::new(run.distribute_clipped(l, policy)?)),
         Some(l) if metric => Driver::Parallel(Box::new(run.distribute_metric(l, policy)?)),
@@ -303,6 +305,11 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                 p.prediction.as_secs_f64(),
                 p.rates.as_secs_f64(),
                 p.correction.as_secs_f64()
+            );
+            eprintln!(
+                "FITS {rank} {step} {} {}",
+                u8::from(p.local_fits),
+                p.quadratic_fits
             );
             eprintln!(
                 "MATRIX {rank} {step} {} {} {} {}",
