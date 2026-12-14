@@ -36,3 +36,21 @@ A control below the limit cannot demonstrate sensitivity to that error.
 Stop on failed input or stage checks. This test covers the implemented
 Heun cleaning equation for this window. It cannot certify full-period
 transport, auxiliary velocities, magnetic convergence or all of B01.
+
+## Amendment after the restart preflight, before evolution
+
+The original checkpoint correctly rejected a different executable before
+the first interval. Raw file digests cannot match across builds. Retain
+that failed comparison. Use the existing rounded-chart migration command
+on a copy of the exact pinned parent. Require the seal, format, length,
+original binary and original checkpoint hash. The reader must rebuild
+the stored witness and reproduce the new checkpoint. Check separately
+that only source and binary fingerprints and the seal may change.
+
+For the comparison only, hash the endpoint using its original build
+identity and recomputed seal. Require the original endpoint digest.
+Hash the entire native stream after substituting just the validated
+parent and endpoint digests on their two prescribed lines. Require the
+original native digest. Keep both raw hashes alongside the comparison.
+No state word, clock, ledger, reference value, tolerances or solver
+code may change. Do not feed any comparison bytes back to the solver.
