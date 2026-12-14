@@ -130,6 +130,18 @@ roundoff. At direct H/4 the gas kick work from particles (+1.22439e-4)
 and the gas mass and shape contributions to their interaction energy
 (−8.40397e-5 and −1.18973e-6) leave +3.72093e-5.
 
+## Mixed gas clocks and two force grids, 14 December 2026 UTC
+
+The [independent refinement](../benchmarks/m4/adaptation/volume/work/flux/refine/README.md)
+holds 512 particles fixed. The original 8³ gas runs took five
+ticks. Preserve all 12 rejections. Never pool them with the second
+series. The [clock amendment](../benchmarks/m4/adaptation/volume/work/flux/refine/CLOCKS.md)
+specifies two mixed gas windows per gravity interval. The release
+at `a24a57ec4e` passed the 52 release tests and independent controls.
+Collect the registered trajectories by their original workflow
+identities and verify all evidence before reporting new results.
+Keep the reference settings and leave coupled self-gravity open.
+
 ## Reciprocal forces on a periodic density wave, 14 December 2026 UTC
 
 The opt-in [smooth control](../benchmarks/m4/adaptation/volume/work/flux/README.md) at

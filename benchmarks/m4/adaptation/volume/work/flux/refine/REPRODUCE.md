@@ -5,6 +5,14 @@ before interpreting the small motion term. A single simulation advances
 both species through 2H and then restarts the second half from H. The
 force mesh is stationary in the laboratory frame.
 
+## First series and independent controls
+
+The first archive is available. While the second series is running,
+use `first.py`, `first.py --replay`, `test_mesh.py`, `test_controls.py`,
+`test_sampling.py` and `test_slurm.py`. The two-archive force comparison,
+second archive checks, damage tests and figure below require the
+completed second series.
+
 ## Replaying the evidence
 
 At the repository root, the first four Python commands use Python's standard

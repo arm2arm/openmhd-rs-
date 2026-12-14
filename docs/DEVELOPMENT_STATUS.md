@@ -180,8 +180,16 @@ The linear alternative left most of the flux discrepancy. Neither
 alternative is adopted. A separate [swept-volume calculation](../benchmarks/m4/adaptation/volume/work/flux/README.md#a-separate-check-on-the-moving-faces)
 reproduced the motion work in all 36 intervals. With eight gas cells
 along the wave the initial linear motion term changed sign when the
-force mesh doubled from eight to sixteen nodes. Vary both spacings
-independently in live comparisons.
+force mesh doubled from eight to sixteen nodes.
+
+The [live grid comparison](../benchmarks/m4/adaptation/volume/work/flux/refine/README.md)
+keeps 512 particles while varying gas and force spacing. On 4³ gas
+cells with translating generators the initial spectral force error
+fell from 5.194% to 0.730% as the force grid doubled. The residual
+gas work increased by 4%. All 12 first levels with 8³ gas cells
+failed the specified gas schedule. Refinement stopped. The new
+two-window schedule passed its live preflight. The combined gravity
+requirement remains open.
 
 On the separate adaptive test with 64 initial gas cells, the largest
 instantaneous potential jump on the 8³ grid was 2.75e−5 in code units.
