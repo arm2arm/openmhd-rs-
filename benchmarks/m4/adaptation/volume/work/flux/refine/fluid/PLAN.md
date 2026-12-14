@@ -50,3 +50,24 @@ failed cases and preserve the spectral reference regardless of sign.
 This experiment restricts a 3D mesh to a product of moving planes.
 No topology changes, cell refinement, expansion, collapse or MPI
 scaling are inferred from it.
+
+## Clock correction before any trajectory series
+
+Job 2746 at `3ca4d5e7ea` stopped at construction because the joint
+checkpoint wrapper excluded plane motion. Job 2748 at `173643aaba`
+accepted the unedited inventory, reached the first closing force at H
+and rejected the face count. Retain both failed release gates.
+
+The [existing plane rule](../../../../../../moving-bins/METHOD.md)
+uses fine midpoints for **all** faces, which keeps opposing pressure
+forces synchronized. The reference to the earlier clock schedule
+above applies to the cell bins, synchronization and mixed faces in
+both arms. For N cells and two hydro windows require exactly 4N
+mixed postings in each arm. At ticks 2 and 4 of each window require
+3N and 3N total face postings for the plane solver, 2N and 3N for
+translation. Thus a plane run has 12N posts with four per face.
+A drift run retains 10N posts, with two on slow pairs and four on
+other pairs. The extra posts are transverse. Check that the signed
+difference of the two transverse transfers in each direction
+vanishes cell by cell within 1e−10 for both arms. Keep every other
+limit, the solver and all the original counts for prescribed motion.

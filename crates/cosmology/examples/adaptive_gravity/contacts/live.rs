@@ -177,9 +177,7 @@ impl Gravity {
             }
             println!();
         }
-        if self.smooth.is_some_and(|case| {
-            matches!(case.motion, mhd_vector_pot::moving3::MeshMotion3::Planes(_))
-        }) {
+        if self.smooth.is_some_and(smooth::Smooth::planes) {
             // With two affine windows the last velocity and endpoint also
             // identify the intermediate generator positions exactly in R.
             for (i, c) in g.cells().iter().enumerate() {

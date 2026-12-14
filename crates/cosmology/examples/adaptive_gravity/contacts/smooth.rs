@@ -13,7 +13,7 @@ pub(super) struct Smooth {
     pub(super) force_side: usize,
     pub(super) dm_side: usize,
     pub(super) subcycle: bool,
-    pub(super) motion: MeshMotion3,
+    motion: MeshMotion3,
     speed: f64,
 }
 
@@ -63,6 +63,10 @@ impl Smooth {
             force_side,
             dm_side,
         })
+    }
+
+    pub(super) fn planes(self) -> bool {
+        matches!(self.motion, MeshMotion3::Planes(_))
     }
 
     pub(super) fn initial(self, h: f64) -> Result<(AdaptiveSteps3, Vec<Particle>)> {
