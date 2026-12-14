@@ -2796,3 +2796,21 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **23:02:24 · Codex (user, in this session, approximate UTC)**
 
 > can u quick add to CITATION.cff  Dr Arman Khalatyan  ( AIP ) or how generally one adds it, add webpage, orcid, linkeid etc
+
+**23:39:55 · Codex (user, in this session, approximate UTC)**
+
+> show in percentage/progress how much left for goal
+
+**23:51:50 · Codex (user, in this session, approximate UTC)**
+
+> which order and priority are u developing milestones in your goal
+
+**23:57:53 · Codex (user, in this session, approximate UTC)**
+
+> We have so many branches in the project. Do we need them, or can you reduce and remove most of them?
+
+## 2026-12-14
+
+**00:03:00 · Codex (user, in this session, approximate UTC)**
+
+> as u mentioned,  can u prioritize to finalize core solver: For the core solver and release milestones M0–M5, 82.6% is checked off, with 17.4% left (16 of 92).

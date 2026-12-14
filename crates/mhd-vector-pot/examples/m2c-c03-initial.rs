@@ -1328,6 +1328,7 @@ pub fn main() -> Result<()> {
         return Err("local HLLD runs require Drift without dual energy".into());
     }
     let args = &args[usize::from(local)..];
+    let (rule, args) = local_steps::quadrature(args, local && face == FluxProfile::Drift)?;
     let split = args.first().is_some_and(|arg| arg == local_steps::SPLIT);
     if split && (!local || face != FluxProfile::Drift) {
         return Err(
@@ -1407,7 +1408,7 @@ pub fn main() -> Result<()> {
                 "expected FIXTURE N THREADS, evolve/audit FIXTURE N THREADS MOTION END_TIME CAP_COUNT, ",
                 "segment/audit-segment FIXTURE N THREADS MOTION END_TIME CAP_COUNT STEPS OUTPUT, or ",
                 "resume/audit-resume FIXTURE N THREADS MOTION END_TIME CAP_COUNT STEPS PARENT OUTPUT. ",
-                "Prefix --projected-initial-v1 [--dual-energy-v1 | --hlld-weight-one-v1 | --cartesian-adaptive-hlld-v1 | --cartesian-mass-frame-v1 | --cartesian-cold-hlld-v1 | --cartesian-resolved-hlld-v1 | --cartesian-guide-hlld-v1 | --cartesian-slip-hlld-v1 | --cartesian-centered-hlld-v1 | --cartesian-drift-hlld-v1] [--mhd-local-steps-v1 [--half-box-clocks-v1]] [--targets F02_TARGETS]. ",
+                "Prefix --projected-initial-v1 [--dual-energy-v1 | --hlld-weight-one-v1 | --cartesian-adaptive-hlld-v1 | --cartesian-mass-frame-v1 | --cartesian-cold-hlld-v1 | --cartesian-resolved-hlld-v1 | --cartesian-guide-hlld-v1 | --cartesian-slip-hlld-v1 | --cartesian-centered-hlld-v1 | --cartesian-drift-hlld-v1] [--mhd-local-steps-v1 [--shared-stages-v1 | --wide-shared-stages-v1] [--half-box-clocks-v1]] [--targets F02_TARGETS]. ",
                 "The full HLLD weight is an experimental projected blast/vortex profile. ",
                 "(--dual-energy-v1 adds the opt-in dual-energy closure to an evolve run), ",
                 "which also takes initial FIXTURE N THREADS MOTION. ",
@@ -1433,7 +1434,7 @@ pub fn main() -> Result<()> {
                 face,
             };
             if local {
-                local_steps::evolve(&mut output, &case, segment, split)?;
+                local_steps::evolve(&mut output, &case, segment, split, rule)?;
             } else {
                 evolve(&mut output, &case, segment)?;
             }

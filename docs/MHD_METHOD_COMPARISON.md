@@ -230,8 +230,9 @@ covers 768 stages in three frames with a constant gauge shift.
 [Two 27-cell deforming tests](../tests/reference/m2c_oblique_wave/c02-deforming-nonconstant-gauge-20261206/verification.json)
 check nonconstant φ over one step for each of the topological and
 periodic-metric stencils. The
-[six longer constant-shift chains](../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-incremental-w15-20261207/verification.json)
-reach 15/128 of a period. These experiments answer three separate
+[six longer constant-shift chains](../tests/reference/m2c_oblique_wave/b01-gauge-20261214/README.md)
+now reach 31/128 of a period for the standing wave and 32/128 for the
+travelling wave. These experiments answer three separate
 questions. The [M2 task](ROADMAP.md) for a full period of irregular
 deformation with evolving gauge and mean remains open.
 
