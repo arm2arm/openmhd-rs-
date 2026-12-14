@@ -39,19 +39,27 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         [leading @ .., v] if leading.len() == 5 => (leading, Some(v.as_str())),
         _ => (args, None),
     };
-    let routed = matches!(variant, Some("route" | "route-force"));
-    let compare = routed || variant == Some("baseline");
+    let one_writer = matches!(variant, Some("writer" | "writer-base"));
+    let routed = matches!(variant, Some("route" | "route-force" | "writer"));
+    let compare = routed || one_writer || variant == Some("baseline");
     let policy = match variant {
         None | Some("forced" | "route-force") => None,
-        Some("retain" | "penalty" | "route" | "baseline") => Some(BalancePolicy3 {
-            imbalance_percent: 15,
-            change_cost: if variant == Some("penalty") {
-                u32::MAX
-            } else {
-                0
-            },
-        }),
-        _ => return Err("expected forced|retain|penalty|route|route-force|baseline".into()),
+        Some("retain" | "penalty" | "route" | "baseline" | "writer" | "writer-base") => {
+            Some(BalancePolicy3 {
+                imbalance_percent: 15,
+                change_cost: if variant == Some("penalty") {
+                    u32::MAX
+                } else {
+                    0
+                },
+            })
+        }
+        _ => {
+            return Err(
+                "expected forced|retain|penalty|route|route-force|baseline|writer|writer-base"
+                    .into(),
+            );
+        }
     };
     let [problem, mode, source, stop, destination] = args else {
         return Err("expected gas|wave|irregular mixed|deep new|PATH pending|end PATH".into());
@@ -115,13 +123,21 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     let mut rebalanced = false;
     if source != "new" {
         if let Driver::Parallel(run) = &mut driver {
-            let b = run.checkpoint_bytes(key)?;
+            let snapshot =
+                |run: &DistributedMovingSteps3<'_, MpiLayout<'_>>| -> Result<Option<Vec<u8>>> {
+                    if one_writer {
+                        run.checkpoint_on_rank(key, 0)
+                    } else {
+                        Ok(Some(run.checkpoint_bytes(key)?))
+                    }
+                };
+            let b = snapshot(run)?;
             let m = if policy.is_some() {
                 Migration3::default()
             } else {
                 run.rebalance()?
             };
-            if b != run.checkpoint_bytes(key)? {
+            if b != snapshot(run)? {
                 return Err("migration changed the restarted ledger".into());
             }
             println!(
@@ -159,11 +175,53 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         };
         elapsed += start.elapsed();
         let advanced = received();
+        let writer = if one_writer && step % 2 == 1 {
+            layout.map_or(0, |l| l.ranks().get() - 1)
+        } else {
+            0
+        };
         let (finished, bytes) = match &driver {
-            Driver::Serial(run) => (run.is_finished(), run.checkpoint_bytes(key)?),
-            Driver::Parallel(run) => (run.is_finished(), run.checkpoint_bytes(key)?),
+            Driver::Serial(run) => (run.is_finished(), Some(run.checkpoint_bytes(key)?)),
+            Driver::Parallel(run) if one_writer => {
+                (run.is_finished(), run.checkpoint_on_rank(key, writer)?)
+            }
+            Driver::Parallel(run) => (run.is_finished(), Some(run.checkpoint_bytes(key)?)),
         };
         let saved = received();
+        // Copy only a digest to the other ranks for the serial trace. This
+        // small packet is part of the validation harness, outside output.
+        let digest = if one_writer {
+            if bytes.is_some() != (rank == writer) {
+                return Err("unexpected checkpoint recipient".into());
+            }
+            let l = layout.ok_or("writer needs MPI")?;
+            let hash = l.packets(&[writer], |_| {
+                let b = bytes.as_ref().ok_or("writer image missing")?;
+                Ok(mhd_io::digest(&[b]).to_vec())
+            })?;
+            let [cells, _, local_cells, remote_cells, _] = if report.event.synchronized {
+                [0; 5]
+            } else {
+                l.last_sparse_rows("output-cells")
+                    .ok_or("missing output cells")?
+            };
+            let [faces, _, local_faces, remote_faces, _] = if report.event.synchronized || !routed {
+                [0; 5]
+            } else {
+                l.last_sparse_rows("output-faces")
+                    .ok_or("missing output faces")?
+            };
+            eprintln!(
+                "WRITE {rank} {step} {writer} {cells} {local_cells} {remote_cells} {faces} {local_faces} {remote_faces} {}",
+                received() - saved
+            );
+            hash[0]
+                .as_slice()
+                .try_into()
+                .map_err(|_| "bad output digest")?
+        } else {
+            mhd_io::digest(&[bytes.as_ref().ok_or("missing checkpoint")?])
+        };
         let e = report.event;
         let budget = e.budget.into_iter().map(f64::abs).fold(0_f64, f64::max);
         if !(e.min_density > 0.
@@ -221,7 +279,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                     m = run.rebalance()?;
                     elapsed += start.elapsed();
                     let migrated = received();
-                    if bytes != run.checkpoint_bytes(key)? {
+                    if bytes.as_deref() != Some(run.checkpoint_bytes(key)?.as_slice()) {
                         return Err("migration changed the pending ledger".into());
                     }
                     if routed {
@@ -236,7 +294,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                 (run.local_cells(), run.local_pending_cells(), m)
             }
         };
-        let sha = mhd_io::digest(&[&bytes]);
+        let sha = digest;
         let mut hash = String::with_capacity(64);
         for byte in sha {
             write!(&mut hash, "{byte:02x}")?;
@@ -261,8 +319,9 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             if finished != (stop == "end") {
                 return Err("did not encounter a pending owner checkpoint".into());
             }
-            if rank == 0 {
-                fs::File::create_new(destination)?.write_all(&bytes)?;
+            if rank == writer {
+                fs::File::create_new(destination)?
+                    .write_all(bytes.as_ref().ok_or("missing output bytes")?)?;
             }
             if let Some(l) = layout {
                 l.report_halos();

@@ -21,6 +21,7 @@ enum Fault {
     Face,
     Rate,
     History,
+    Writer,
 }
 
 struct Check<'a> {
@@ -71,6 +72,9 @@ impl Layout for Check<'_> {
                 (Fault::Face, "moving-face") => {
                     rows.pop_first();
                 }
+                (Fault::Writer, "output-faces") => {
+                    rows.pop_first();
+                }
                 (Fault::History, "moving-history") => {
                     if let Some(row) = rows.values_mut().next() {
                         row[N - 1] = f64::NAN;
@@ -103,6 +107,27 @@ fn check(layout: &Check<'_>) -> Result<()> {
     if serial.pending_cells() == 0 {
         return Err("missing pending flux".into());
     }
+    let rank = layout.rank();
+    let last = layout.ranks().get() - 1;
+    if run.checkpoint_on_rank(&[], rank).is_ok()
+        || run.checkpoint_on_rank(&[u8::from(rank == 0)], last).is_ok()
+        || run.checkpoint_on_rank(&[], last + 1).is_ok()
+    {
+        return Err("writer mismatch accepted".into());
+    }
+    layout.fault.set(Fault::Writer);
+    let rejected = run.checkpoint_on_rank(&[], 0).is_err();
+    layout.agree(&[u8::from(rejected)])?;
+    if !rejected {
+        return Err("missing face accepted on output".into());
+    }
+    layout.fault.set(Fault::None);
+    for writer in [0, last] {
+        let b = run.checkpoint_on_rank(&[], writer)?;
+        if b.as_deref() != (rank == writer).then_some(pending.as_slice()) {
+            return Err("different writer checkpoint after failure".into());
+        }
+    }
     layout.fault.set(Fault::History);
     let rejected = run.rebalance().is_err();
     layout.agree(&[u8::from(rejected)])?;
@@ -118,7 +143,7 @@ fn check(layout: &Check<'_>) -> Result<()> {
             return Err("serial comparison failed after retry".into());
         }
     }
-    println!("PASSED {} face rate history retry", layout.rank());
+    println!("PASSED {} face rate history writer retry", layout.rank());
     Ok(())
 }
 
