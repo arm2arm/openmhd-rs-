@@ -684,6 +684,42 @@ fn record_event_plan(out: &mut impl Write, plan: &CertifiedEventPlan3) -> Result
     Ok(())
 }
 
+// Opt-in companion to the accepted CELL records. Keep the native stream and
+// checkpoint format unchanged so both can be compared byte for byte.
+fn record_predictor(
+    out: &mut impl Write,
+    index: usize,
+    step: &EventStep3,
+    endpoint: &PeriodicMhd3,
+) -> Result<()> {
+    let predictor = &step.predictor;
+    let geometry = endpoint.geometry().cells();
+    if predictor.cells.len() != geometry.len() || predictor.field.len() != geometry.len() {
+        return Err("predictor and endpoint catalogues have different lengths".into());
+    }
+    writeln!(
+        out,
+        "PREDICTOR {index} {} {} {}",
+        step.interval.begin.tick,
+        step.interval.end.tick,
+        geometry.len()
+    )?;
+    for (i, cell) in geometry.iter().enumerate() {
+        let state = &predictor.cells[i];
+        write!(out, "P {}", cell.generator.id.entity())?;
+        words(
+            out,
+            state
+                .conserved
+                .into_iter()
+                .chain(state.potential)
+                .chain([state.phi])
+                .chain(predictor.field[i]),
+        )?;
+    }
+    Ok(())
+}
+
 fn metric_event(
     out: &mut impl Write,
     sim: &PeriodicMhd3,
@@ -761,6 +797,10 @@ fn metric_event(
         words(out, [sim.time(), cfl, cap, duration])?;
         record_event_plan(out, &plan)?;
     }
+    let mut predictors = std::env::var_os("OPENMHD_B01_PREDICTORS")
+        .map(fs::File::create_new)
+        .transpose()?
+        .map(io::BufWriter::new);
     let mut branch = sim.certified_event_branch(level, &plan)?;
     let intervals = plan.refinement_intervals(level)?;
     let steps = if full_window { intervals } else { 1 };
@@ -772,6 +812,13 @@ fn metric_event(
         record_metric_event_step(out, &plan, clock, intervals, [cap, cfl], &step)?;
         last_tick = step.interval.end.tick;
         snapshot(out, branch.state(), wave, index, boost)?;
+        if let Some(writer) = &mut predictors {
+            record_predictor(writer, index, &step, branch.state())?;
+        }
+    }
+    if let Some(mut writer) = predictors {
+        writeln!(writer, "PREDICTORS_END {steps} {last_tick}")?;
+        writer.flush()?;
     }
     if full_window {
         if last_tick != clock.ticks() || branch.advance()?.is_some() {
