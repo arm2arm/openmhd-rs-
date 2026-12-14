@@ -281,6 +281,14 @@ fn clipped_drifts_preserve_the_cartesian_product_and_pending_clock() -> Result<(
         let (report, profile) = run.advance_profiled(None)?;
         assert_eq!(report, serial.advance()?);
         assert!(profile.tessellation <= profile.geometry);
+        assert!(profile.flux + profile.induction <= profile.rates);
+        assert_eq!(run.synchronized().time(), serial.synchronized().time());
+        assert_eq!(run.synchronized().field(), serial.synchronized().field());
+        if report.event.synchronized {
+            assert_eq!(run.synchronized().time(), report.event.time);
+        } else {
+            assert!(run.synchronized().time() < report.event.time);
+        }
         assert_eq!(profile.clipping, ClipCensus3::default());
         assert_eq!(profile.local_clips, 0);
         let bytes = serial.checkpoint_bytes(&[])?;

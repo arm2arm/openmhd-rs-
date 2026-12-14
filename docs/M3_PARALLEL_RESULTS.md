@@ -1,5 +1,22 @@
 # Hybrid parallel validation
 
+## Moving MHD on two nodes
+
+In the [14 December Slurm campaign](../benchmarks/m4/moving-bins/owners/scaling/README.md),
+all 36 MPI trials reproduced their serial wave reference, including
+the ordered divergence diagnostics and final checkpoint. At 16³,
+four ranks with eight workers took 12.36 s to advance versus 50.51 s
+in serial. At fixed cells per core, weak efficiency was 14.5–36.2%.
+The replicated mesh and rollback parent remain scaling limits.
+The [time-zero study](../benchmarks/m4/moving-bins/owners/scaling/initial/README.md)
+also found larger local divergence on 16³ than 8³ before any MPI
+evolution. The measurement supports cross-layout reproducibility.
+A physical convergence test needs longer runs and more resolutions.
+
+![Measured strong scaling, rank layouts and weak scaling](../benchmarks/m4/moving-bins/owners/scaling/scaling.png)
+
+## Earlier single-node validation
+
 The November 28 extension measures the same 21 families through eight MPI ranks and 16 Rayon threads, including larger meshes, waves and gravity inputs. [Single-node measurements](M3_SINGLE_NODE_EXTENSION.md).
 
 The parallel solver reproduced the serial scientific output byte for byte in 21 problem families on REANA. The comparisons covered one, two and four MPI ranks, with one to four Rayon threads per rank. Both a vector-potential Alfvén wave and a collisionless gravity evolution also reproduced their uninterrupted endpoints after restarting a two-rank checkpoint on four ranks. [Registered inputs and layouts](../reana/m3/mpi_matrix.py) · [MPI and Rayon implementation](PARALLEL_HPC.md).

@@ -2,6 +2,16 @@
 
 Use the [GitHub Issues tab](https://github.com/arm2arm/openmhd-rs-/issues) to track tasks. This file is a version-controlled map of milestone dependencies and proposed acceptance criteria.
 
+## Update on 14 December 2026
+
+The [two-node moving MHD campaign](../benchmarks/m4/moving-bins/owners/scaling/README.md)
+supplies the Slurm measurements for [#12](https://github.com/arm2arm/openmhd-rs-/issues/12)
+and M5. It covers conservation, divergence, affinity, per-rank timings,
+memory and traffic for all 36 trials. Job 2330 reproduced the complete
+figure. The separate [#10](https://github.com/arm2arm/openmhd-rs-/issues/10)
+geometry work and [#16](https://github.com/arm2arm/openmhd-rs-/issues/16)
+release matrix remain open.
+
 ## Open issue review on 13 December 2026
 
 The table covers the eleven issues open at review time. It compares
