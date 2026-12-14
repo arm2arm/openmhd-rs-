@@ -4065,7 +4065,13 @@ over 257 intervals and 258 snapshots. Its time fell from 1,610.99 to
 878.02 seconds. The published reader uses the verified translated bins.
 [Paired and complete review records](../../../tests/reference/m2c_oblique_wave/c02-b01-translated-cover-20261207/verification.json)
 
-
+The original B01 continuation kept its frozen reader. At window 36
+all six archived streams reproduced the scientific reports byte for
+byte with the translated reader. The strongest standing and travelling
+boosts took 843 and 850 seconds to review. After the paired checks,
+`advance_b01_slurm.py --translated-cover-proof` can carry this change
+into a new stage. See the [replay, timings and handoff](../../../tests/reference/m2c_oblique_wave/b01-translated-w36-20261214/README.md)
+for the complete command and the inherited checks.
 
 ### Advective-gauge replay across the restart
 
