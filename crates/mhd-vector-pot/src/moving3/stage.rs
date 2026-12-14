@@ -909,6 +909,7 @@ impl StageGeometry<'_> {
             None,
             None,
             None,
+            None,
             observe,
         )
     }
@@ -925,6 +926,7 @@ impl StageGeometry<'_> {
         ranks: Option<&dyn parallel::layout::Exchange>,
         active_faces: Option<&[usize]>,
         route: Option<routing::Route<'_>>,
+        after_flux: Option<&mut Instant>,
         mut observe: impl FnMut(RawPotentialRate3, Vec3),
     ) -> Result<Rates> {
         let g = self.epoch.support.geometry();
@@ -1414,6 +1416,9 @@ impl StageGeometry<'_> {
                 solve_face,
                 scatter,
             )?;
+        }
+        if let Some(stamp) = after_flux {
+            *stamp = Instant::now();
         }
         if entropy.is_some() && !entropy_rows.iter().all(|x| x[0].is_finite()) {
             return Err("nonfinite entropy flux".into());
