@@ -99,9 +99,17 @@ fn uniform_sources_stale_epoch_and_invalid_input() {
 #[test]
 fn exact_volume_average_and_discrete_force_symbol() {
     for n in [4_usize, 8] {
-        let g = geometry(n, 0., [0.; 3]);
+        // Use the same exact product geometry as the live regular wave.
+        // The general all-pairs construction exceeds its cap at 8^3.
+        let (domain, sites) = fixture(n, 0., [0.; 3]);
+        let product = HalfSpaceOracle3::try_supported_product(domain, &sites)
+            .unwrap()
+            .expect("regular lattice");
+        let g = product.geometry();
+        assert_eq!(g.faces().len(), 3 * n.pow(3));
+        assert_eq!(g.cells().len(), n.pow(3));
         let pm = ParticleMesh::new(n, 2.).unwrap();
-        let v = pm.volume_cic(&g, 100_000).unwrap();
+        let v = pm.volume_cic(g, 100_000).unwrap();
         let theta = TAU / n as f64;
         let volume = (2. / n as f64).powi(3);
         let mode = |i: usize| (i % n) as f64 * theta;
@@ -119,7 +127,7 @@ fn exact_volume_average_and_discrete_force_symbol() {
         let m: Vec<_> = (0..n.pow(3))
             .map(|i| volume * (1. + 0.12 * (mode(i) + theta / 2.).sin()))
             .collect();
-        let f = v.interactions(&g, &m, &points, 1.).unwrap();
+        let f = v.interactions(g, &m, &points, 1.).unwrap();
         for method in [
             None,
             Some(FaceMomentum::Constant),
@@ -135,7 +143,7 @@ fn exact_volume_average_and_discrete_force_symbol() {
                     1.,
                 ),
                 Some(r) => (
-                    v.face_cross_forces(&g, &m, &points, 1., r).unwrap(),
+                    v.face_cross_forces(g, &m, &points, 1., r).unwrap(),
                     if r == FaceMomentum::Constant {
                         central
                     } else {
