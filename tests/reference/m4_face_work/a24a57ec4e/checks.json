@@ -1,0 +1,183 @@
+{
+  "archive": "c420b0a74788bc0bf386e0372dab97844b54ed22e930a4ad927b1f7b57d9c4dd",
+  "binary": "1eb47acbc5df090d89233973b59dcf8bd61944d838a84c66167baf9ad75bc42c",
+  "cases": 48,
+  "execution": {
+    "numpy": "1.26.4",
+    "per_case": {
+      "blas_threads": 1,
+      "cpu": 4,
+      "memory": "8GiB",
+      "rayon_workers": 4
+    },
+    "recovery": {
+      "glibc": "2.41",
+      "image_manifest": "98afeb797842e08a6321fb5bb09fcc710ff8bb7a4b6ccd3308ff18d1ae84ca3e",
+      "jobs": {
+        "drift-constant-g8p16-sub2-1": "2687",
+        "drift-constant-g8p16-sub2-2": "2688",
+        "drift-spectral-g8p8-sub2-1": "2690",
+        "drift-spectral-g8p8-sub2-2": "2691",
+        "fixed-constant-g4p16-sub2-1": "2693",
+        "fixed-constant-g4p16-sub2-2": "2694"
+      },
+      "numpy": "1.26.4",
+      "numpy_wheel": "ffa75af20b44f8dba823498024771d5ac50620e6915abac414251bd971b4529f",
+      "parity": {
+        "drift-constant-g8p8-sub2-1": {
+          "job": "2686",
+          "report": "534105e737f8c8fec5ac900f52d9d7553a41be1c070ce5d573d004a1873b91d3",
+          "settings": "2a2d5544d00f2b00566fe0e2e734395ea56186ae83d8ee4b420a0d333c1d6142",
+          "trace": "d7329fbaf5fbf5f5f8f5c9907420e87ac9f3cb55ce5a2b0fdbe08c6178f28a7a"
+        },
+        "drift-spectral-g8p16-sub2-1": {
+          "job": "2689",
+          "report": "95b727cdc96f75e135cd52726fb69d731e3dd513331766bf14c28ce3aa2b6615",
+          "settings": "8ee8971fbd0b98a1a411885b663a0628f1715ee61ae0411910124177c84c68c1",
+          "trace": "025c88c1f15d23e93590a7a164451a9dc7a9292ff558a916f1c10102f058f9b9"
+        },
+        "fixed-constant-g4p8-sub2-1": {
+          "job": "2692",
+          "report": "a8272f85541ce50f920b6d611bc650e7a3f6d8fd479e3543b562d8184088763e",
+          "settings": "f14dbf8c5bac8f3ae9998266c3273959ed3e49e8e9c7d8d75ac7c7224a19502a",
+          "trace": "82af4e46a36d504662ca328b175abbe68a9f037fb79869915261f48518ff623d"
+        }
+      },
+      "python": "3.10.20",
+      "runtime_sif": "fee71ed20574d242902d7c232cbf4b3c6a91c0c8cf03100172c3bbc8213d1e52",
+      "stopped_before_result": [
+        "drift-constant-g8p16-sub2",
+        "drift-spectral-g8p8-sub2",
+        "fixed-constant-g4p16-sub2"
+      ]
+    },
+    "service": "REANA and Slurm",
+    "tests": {
+      "paired": {
+        "commands": [
+          [
+            "cargo",
+            "build",
+            "--locked",
+            "--release",
+            "-p",
+            "cosmology",
+            "--example",
+            "adaptive-gravity"
+          ],
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--release",
+            "-p",
+            "cosmology",
+            "--lib",
+            "--example",
+            "adaptive-gravity",
+            "--no-fail-fast"
+          ],
+          [
+            "cargo",
+            "clippy",
+            "--locked",
+            "--release",
+            "-p",
+            "cosmology",
+            "--example",
+            "adaptive-gravity",
+            "--",
+            "-D",
+            "warnings"
+          ]
+        ],
+        "cpu": 8,
+        "created": "2026-12-14T15:11:36.458675+00:00",
+        "ignored": 0,
+        "log_sha256": "820b489c048915fd6db0f9740c2e4ed9c428e2edef6af7652e5c50d4c530e530",
+        "machine": "x86_64",
+        "memory": "12GiB",
+        "passed": 52,
+        "python": "3.11.6",
+        "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "snapshot_sha256": "524204ee146bf2a116d3ba54292b5de37fe735d8ada180968113486cf766c86f",
+        "test_profile": {}
+      },
+      "preflight": {
+        "log_sha256": "f40d72bf3c7f2f72d7502f2e4bce6711cf3cff7629bd4f576dfdc44fce01868e",
+        "passed": 12
+      },
+      "workspace": {
+        "build_workers": 4,
+        "commands": [
+          [
+            "cargo",
+            "fmt",
+            "--check"
+          ],
+          [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          [
+            "cargo",
+            "test",
+            "--workspace",
+            "--locked",
+            "--no-fail-fast"
+          ]
+        ],
+        "cpu": 8,
+        "created": "2026-12-14T15:32:54.480536+00:00",
+        "ignored": 10,
+        "incremental": false,
+        "log_sha256": "306fe0baf2cd6e2bc7bbdf5c8653a7a1313065ff6be546e113444a593ea7deba",
+        "machine": "x86_64",
+        "memory": "12GiB",
+        "passed": 937,
+        "prior_attempt": {
+          "passed_commands": [
+            "fmt",
+            "clippy"
+          ],
+          "snapshot_sha256": "524204ee146bf2a116d3ba54292b5de37fe735d8ada180968113486cf766c86f",
+          "status": "failed during test compilation",
+          "test_log_sha256": "925348677214b5251057395b71a0a6c2fd7de2b9dde28840658f70e5d97b6a7b"
+        },
+        "python": "3.11.6",
+        "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "snapshot_sha256": "85b012c9786a3fb0360c32973e27b96b4acb596233cf68ce62b1b907a1bd208d",
+        "test_profile": {
+          "CARGO_PROFILE_TEST_DEBUG": "0",
+          "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS": "true",
+          "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+          "CARGO_PROFILE_TEST_OVERFLOW_CHECKS": "true"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "../../force/live/verify.py": "a5caaec0cc9c92a982ddca601f227de3b9ad5bcec4dcf9bd47fe8a8c1cb9245e",
+    "../audit.py": "c1c57ca32be5349a9247f82be2f027b7fb116a1a7b3eb34100b4bdc2d81c70d1",
+    "../modes.py": "e3405ad084d1b54b1bc0e2a405399f0d8a389fcc61dd7cf502102d037c43d576",
+    "../sweep.py": "ea2fd18db7200cdb54794191887aa3b90bcc15aed139d318a4c2a83ace129baa",
+    "../test_flux.py": "7a15c570f10d85266489bf007a7d04fedd7001e885283f14054e84f178411536",
+    "CLOCKS.md": "042257ce3dd2ab8168c0959837b3e344573d0455a18c4637fb2714f5542d76d4",
+    "PLAN.md": "8f93cd8201081283c6b7dea889be7e4005d86a4a680679b52fb3c2a13a2096f3",
+    "mesh.py": "ad233cb659754f8980d165faf10f27ad81f670b37e8f9af711a90f4b36bf0401",
+    "replay.py": "f2f86899784e07a675b22914fdb18001dbf9e78ea842019f4cbec5c82a653560",
+    "run_case.py": "86647669ff9f5062c4ca1587f3b6655574a94229c5c857cce17ec728ce7bda2c",
+    "sampling.py": "f6d850fe260328fd41882258106b6317da99748aa8297d7e827812792ce82241",
+    "test_controls.py": "b56913e753e04b529df03e178fb1b8a44537c4f45d95e9a366b2faf86326c44c",
+    "test_mesh.py": "408cb672988093b24c3a362306b6b81375c339007ff6d1d341cc63bc2d429714",
+    "test_sampling.py": "604a9f7596b6042cde76aa960ad0db8e6f297bbd713355f22a8de0664f6e9a64"
+  },
+  "source": "a24a57ec4ea116a5ae59a3ec57b35ed31fcd1ca8"
+}
