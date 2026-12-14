@@ -4,9 +4,10 @@ import lzma
 import math
 import unittest
 
+from balance import entropy, entropy_trial, partition, replay as balance_replay
 from contact import check_keys, classify
 from geometry import CONTACT, endpoints
-from transfer import DEFAULT, HERE, LEVELS, METHODS, SOURCE, analyze, sha, split
+from transfer import DEFAULT, HERE, LEVELS, METHODS, SOURCE, analyze, budget, sha, split
 
 
 def alter(text, prefix, field, value, *, last=False):
@@ -72,6 +73,37 @@ class TransferTests(unittest.TestCase):
                 self.assertEqual(sum(r["contact"] for r in row["intervals"]), 1)
                 self.assertGreater(row["totals"]["changed_keys"], 0)
                 self.assertLessEqual(max(row["errors"].values()), 1e-10)
+
+    def test_box_balance(self):
+        results = balance_replay()
+        expected = json.loads((DEFAULT/"balance.json").read_bytes())
+        self.compare(expected, results)
+        self.assertEqual(self.seal["results"].keys(), results.keys())
+        for key, row in results.items():
+            n = self.seal["results"][key]["level"]
+            self.assertEqual(len(row["intervals"]), 2*n)
+            self.assertLessEqual(max(row["errors"].values()), 1e-10)
+
+    def test_volume_partition(self):
+        # Both rows are normalized. The grid must also integrate correctly.
+        rows = [{i: 1/256 for i in range(start, start+256)} for start in (0, 256)]
+        cells = [[0.]*8+[.5] for _ in rows]
+        partition(budget.Audit(), rows, cells)
+        cells[0][8] += .001
+        cells[1][8] -= .001
+        with self.assertRaisesRegex(ValueError, "volume partition"):
+            partition(budget.Audit(), rows, cells)
+
+    def test_entropy_pressure(self):
+        gas = [[1., 0., 0., 0., 1.5, 0., 0., 0., 1., 1.]]
+        field = [[0.]*6]
+        self.assertEqual(entropy(gas), 0.)
+        self.assertAlmostEqual(entropy_trial(budget.Audit(), gas, field, [.75], 1.), math.log(.5))
+        with self.assertRaisesRegex(ValueError, "trial pressure"):
+            entropy_trial(budget.Audit(), gas, field, [2.], 1.)
+        gas[0][9] = .9
+        with self.assertRaisesRegex(ValueError, "log pressure increment"):
+            entropy_trial(budget.Audit(), gas, field, [.25], 1.)
 
     def test_dependencies(self):
         prior = [int(self.seal["workspace"]["job"]), self.seal["build"]["job"]]
