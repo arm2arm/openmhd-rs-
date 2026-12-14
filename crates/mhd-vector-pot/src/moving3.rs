@@ -465,7 +465,9 @@ struct MetricOwners<'a> {
 }
 
 struct Epoch {
-    support: SupportedGeometry3,
+    // At a velocity refresh the sites are unchanged. Only the immutable
+    // geometry and exact vertex supports can be shared across the stages.
+    support: Arc<SupportedGeometry3>,
     translation: Option<Vec3>,
     magnetic: MagneticStage,
     incoming: Option<MagneticStage>,
@@ -587,6 +589,16 @@ impl Epoch {
         translation: Option<Vec3>,
         owners: Option<MetricOwners<'_>>,
     ) -> Result<Self> {
+        Self::from_shared_support(Arc::new(support), velocity, methods, translation, owners)
+    }
+
+    fn from_shared_support(
+        support: Arc<SupportedGeometry3>,
+        velocity: &BTreeMap<CellId, Vec3>,
+        methods: CoupledMethods3,
+        translation: Option<Vec3>,
+        owners: Option<MetricOwners<'_>>,
+    ) -> Result<Self> {
         let targets = owners.map(|m| m.ids);
         let assembly = owners.and_then(|m| m.assembly);
         let use_resolved_faces = matches!(
@@ -614,7 +626,7 @@ impl Epoch {
         // A periodic spectral candidate retains the shared global solve.
         // Recreate both one-sided derivatives on the same validated support.
         if magnetic.restricted_rows().is_some() && screen.uses_fourier() {
-            return Self::from_support(support, velocity, methods, translation);
+            return Self::from_shared_support(support, velocity, methods, translation, None);
         }
         screen.require_true_residual =
             methods.face == FaceReconstruction3::LimitedLinearResolvedLimiters;
@@ -1839,27 +1851,39 @@ impl PeriodicMhd3 {
 
     /// Certify the general affine path before any new stage uses its geometry.
     /// The separable and translation paths already have a direct certificate.
-    fn check_smooth_interval(&self, dt: f64, path_image_budget: Option<usize>) -> Result<bool> {
+    fn path_index(
+        &self,
+        dt: f64,
+        path_image_budget: Option<usize>,
+    ) -> Result<Option<(KineticPeriodicIndex3, usize)>> {
         if self.epoch.translation.is_some() {
             return Err("split translation requires the certified event trajectory".into());
         }
         let g = self.geometry();
         let max_planes = match (smooth_path(g, &self.velocity, dt), path_image_budget) {
-            (Ok(()), _) => return Ok(false),
+            (Ok(()), _) => return Ok(None),
             (Err(error), None) => return Err(error),
             (Err(_), Some(max_planes)) => max_planes,
         };
         let sites: Vec<_> = g.cells().iter().map(|c| c.generator).collect();
         let index = KineticPeriodicIndex3::new(g.domain(), &sites, &self.velocity, dt)?;
+        Ok(Some((index, max_planes)))
+    }
+
+    fn check_smooth_interval(&self, dt: f64, path_image_budget: Option<usize>) -> Result<bool> {
+        let Some((index, max_planes)) = self.path_index(dt, path_image_budget)? else {
+            return Ok(false);
+        };
+        let cells = self.geometry().cells();
         parallel::visit_ordered(
-            sites.len(),
+            cells.len(),
             NonZeroUsize::new(parallel::team_size()).unwrap(),
             NonZeroUsize::MIN,
-            |i| index.certifies_fixed_vertex_supports(sites[i].id, max_planes),
+            |i| index.certifies_fixed_vertex_supports(cells[i].generator.id, max_planes),
             |i, fixed| -> Result<()> {
                 if !fixed? {
                     return Err(NeedsEvent {
-                        owner: sites[i].id,
+                        owner: cells[i].generator.id,
                         width: dt,
                     }
                     .into());

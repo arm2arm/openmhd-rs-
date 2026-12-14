@@ -7,6 +7,21 @@ pub struct MovingProfile3 {
     /// From the start of an advance to the first mixed tick, including
     /// mesh velocity selection, first slopes and ownership setup.
     pub opening: Duration,
+    /// Velocity selection, including Lloyd tessellations, excluding restaging.
+    pub motion: Duration,
+    /// Velocity-dependent operators and fluid rates at the unchanged sites.
+    pub restaging: Duration,
+    /// Time proving fixed incidence over the entire interval.
+    pub path_proof: Duration,
+    /// This rank's delegated Lloyd clips and continuous path checks.
+    pub local_predictions: usize,
+    pub local_proofs: usize,
+    /// Global counts for distributed opening only. Byte counts exclude
+    /// the delivery framing and count each body once.
+    pub prediction_clips: usize,
+    pub prediction_bytes: usize,
+    pub path_checks: usize,
+    pub path_bytes: usize,
     /// Rebuild the moving geometry, operators and swept measures.
     pub geometry: Duration,
     /// Portion of geometry spent materializing sites and constructing

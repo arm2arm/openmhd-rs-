@@ -24,6 +24,7 @@ enum Fault {
     Face,
     Rate,
     Clip,
+    Path,
     History,
     Writer,
     Field,
@@ -106,6 +107,9 @@ impl Layout for Check<'_> {
         })?;
         // Simulate one bad recipient, after the collective completed.
         if self.rank() == 1 {
+            if self.fault.get() == Fault::Path && rows.first().is_some_and(|p| p.len() == 33) {
+                rows[0][0] ^= 1;
+            }
             if self.fault.get() == Fault::Peak && rows.first().is_some_and(|p| p.len() == 8) {
                 rows[0] = f64::NAN.to_le_bytes().to_vec();
             }
@@ -183,6 +187,42 @@ fn check_clipping(layout: &Check<'_>) -> Result<()> {
         return Err("clipping retry changed the pending checkpoint".into());
     }
     println!("CLIPPED {} damaged recipient retry", layout.rank());
+    Ok(())
+}
+
+fn check_opening(layout: &Check<'_>) -> Result<()> {
+    let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
+    let parent = serial.checkpoint_bytes(&[])?;
+    let restore = || MovingSteps3::from_checkpoint(&parent).map(|p| p.0);
+    let initial = restore()?;
+    let mismatch = if layout.rank() == 0 {
+        initial.distribute_clipped(layout, None)
+    } else {
+        initial.distribute_window(layout, None)
+    };
+    if mismatch.is_ok() {
+        return Err("accepted inconsistent opening mode".into());
+    }
+    let mut run = restore()?.distribute_window(layout, None)?;
+    for fault in [Fault::Clip, Fault::Path] {
+        layout.fault.set(fault);
+        let rejected = run.advance().is_err();
+        layout.fault.set(Fault::None);
+        layout.agree(&[u8::from(rejected)])?;
+        if !rejected || run.checkpoint_bytes(&[])? != parent {
+            return Err("accepted damaged opening or changed its parent".into());
+        }
+    }
+    let (event, p) = run.advance_profiled(Some(&layout.real.team))?;
+    if p.prediction_clips != 128
+        || p.path_checks != 64
+        || p.clipping.owners != 64
+        || event != serial.advance()?
+        || run.checkpoint_bytes(&[])? != serial.checkpoint_bytes(&[])?
+    {
+        return Err("window retry changed the pending checkpoint".into());
+    }
+    println!("WINDOW {} modes prediction proof retry", layout.rank());
     Ok(())
 }
 
@@ -384,13 +424,14 @@ fn main() {
         },
         fault: Cell::new(Fault::None),
     };
-    let clip = std::env::args().nth(2).as_deref() == Some("clip");
+    let case = std::env::args().nth(2).unwrap_or_default();
     let run = || -> Result<()> {
-        layout.agree(&[u8::from(clip)])?;
-        if clip {
-            check_clipping(&layout)
-        } else {
-            check(&layout)
+        layout.agree(case.as_bytes())?;
+        match case.as_str() {
+            "clip" => check_clipping(&layout),
+            "window" => check_opening(&layout),
+            "" => check(&layout),
+            _ => Err("expected clip or window".into()),
         }
     };
     if let Err(e) = run() {

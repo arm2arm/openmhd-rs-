@@ -399,6 +399,17 @@ impl MovingSteps3 {
         self.enter(layout, policy, true, Delivery::Clipped)
     }
 
+    /// Distribute the fluid Lloyd prediction and continuous path proof
+    /// before the normal clipped subcycle. Opening tasks have their own
+    /// geometric cut since the updated cell bins are not yet available.
+    pub fn distribute_window<L: Layout>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter(layout, policy, true, Delivery::Window)
+    }
+
     /// Also restrict intermediate gas reconstruction to local face
     /// endpoints and quadratic matrix assembly to owned rows and
     /// columns. A spectral candidate keeps the complete matrix.
@@ -450,6 +461,7 @@ impl MovingSteps3 {
         setup.boolean(routed);
         setup.boolean(delivery != Delivery::Faces);
         setup.boolean(delivery == Delivery::Clipped);
+        setup.boolean(delivery == Delivery::Window);
         setup.boolean(delivery == Delivery::Projection);
         setup.boolean(delivery == Delivery::Metric);
         setup.boolean(delivery == Delivery::Assembly);

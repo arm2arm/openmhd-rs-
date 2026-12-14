@@ -4,6 +4,7 @@
 use super::*;
 mod adaptive;
 mod coupling;
+mod opening;
 mod owned;
 pub use adaptive::AdaptiveSteps3;
 pub use coupling::{MovingAdvance3, MovingKdk3, MovingKick3};
@@ -169,24 +170,27 @@ impl MovingSteps3 {
         let mut trial = if let Some(t) = self.active.take() {
             t
         } else {
+            let plan = opening::Plan::new(&self.parent, self.motion, ranks, placement.as_deref())?;
             let mut width =
                 macro_cfl_limit(self.parent.staged.cell_timestep_limits.iter().copied())
                     .min(self.cap)
                     .min(self.end - self.parent.time);
             let mut reduced = 0;
             loop {
-                let mut sim = work.compute(|| self.parent.motion_trial(self.motion, width))?;
+                let mut sim =
+                    opening::trial(&self.parent, self.motion, width, plan.as_ref(), work)?;
                 if self.motion != MeshMotion3::Prescribed {
                     restaging_solves += sim.staged.riemann_solves;
                 }
                 let schedule = Schedule::new(&sim, &self.cell_caps, width);
                 if let Some(schedule) = schedule {
                     if schedule.mixed() {
+                        let indexed =
+                            opening::certify(&sim, width, self.budget, plan.as_ref(), work)?;
                         let metric = work.compute(|| {
                             MovingMetric::new(
                                 &sim,
-                                width,
-                                self.budget,
+                                indexed,
                                 matches!(self.motion, MeshMotion3::Planes(_)),
                             )
                         })?;
@@ -248,7 +252,10 @@ impl MovingSteps3 {
                     layout,
                     placement
                         .as_ref()
-                        .map_or(stage::routing::Delivery::Faces, |p| p.delivery),
+                        .map_or(Delivery::Faces, |p| match p.delivery {
+                            Delivery::Window => Delivery::Clipped,
+                            d => d,
+                        }),
                 )
             }),
             work,

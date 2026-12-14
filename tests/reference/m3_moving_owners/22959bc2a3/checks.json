@@ -1,0 +1,641 @@
+{
+  "binaries": {
+    "driver": "74661ad9d38052974e2c97a9b60f7b889bc1567dfa530d3337d025011a4038c8",
+    "faults": "381d3647e0662dc8f7280d0573f7b98b151611f5c02ca0786d3b7a76c01f7038"
+  },
+  "build": {
+    "job": 2289,
+    "lib_passed": 179,
+    "logs": {
+      "library.log": "3a6943010f857c8e60ce9844beb041811465fb88c22a3c9a0d5916141e62df60",
+      "mesh.log": "bf2d92e20497cfa2520189a0c5e75b3294ed330122e44a472c814e9542894662",
+      "mpi-lint.log": "7d3c0eacf2d936c559cf545d42eb23c28672c6989f11c624b360482ef4e509c9",
+      "mpi-tests.log": "42535e5fcf69e650df20d30aafd172f07c7794c989891c7d459ea1ec48f4dfe2"
+    },
+    "mesh_passed": 2,
+    "mpi_passed": 26
+  },
+  "controls": {
+    "2290": [
+      "direct",
+      "WINDOW 0 modes prediction proof retry",
+      "WINDOW 1 modes prediction proof retry",
+      "WINDOW 2 modes prediction proof retry",
+      "WINDOW 3 modes prediction proof retry",
+      "COMPLETE 2290"
+    ],
+    "2291": [
+      "relay",
+      "WINDOW 0 modes prediction proof retry",
+      "WINDOW 1 modes prediction proof retry",
+      "WINDOW 2 modes prediction proof retry",
+      "WINDOW 3 modes prediction proof retry",
+      "COMPLETE 2291"
+    ]
+  },
+  "images": {
+    "job": 2300,
+    "sha256": "f2224cb993e90f31ff55180d42ca62503c071ef7cb3010472a03c21eafe9aebc"
+  },
+  "native": {
+    "endpoint": "8ad9a15ea9b8b602a1f5ecb5315738c64278f42c4c1fd979469c6fe27f06cf54",
+    "endpoint_bytes": 11342,
+    "job": 2300,
+    "pending": "af6ed42d7129bc452a240baf7b8bb0172a2cb1292a0979a953ca2b1d0d07876e",
+    "pending_bytes": 180726
+  },
+  "plan": "7a0d0a01d12a18678a29359b6f1defbbb53e8995",
+  "results": {
+    "clip": {
+      "clip": {
+        "advance_bytes": 10397700,
+        "advance_seconds": 91.143132471,
+        "candidate_planes": 1768448,
+        "certificate_bytes": 4821120,
+        "cuts": [
+          [
+            0,
+            0,
+            24,
+            0
+          ],
+          [
+            24,
+            0,
+            24,
+            0
+          ],
+          [
+            24,
+            0,
+            24,
+            0
+          ],
+          [
+            24,
+            0,
+            24,
+            0
+          ]
+        ],
+        "geometry_seconds": 17.411647648,
+        "local_tasks": [
+          192,
+          192,
+          256,
+          384
+        ],
+        "motion_seconds": 20.50347955,
+        "opening_seconds": 73.59679388,
+        "opening_tasks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_kib": 194736,
+        "prediction_bytes": 0,
+        "proof_bytes": 0,
+        "proof_seconds": 42.823452049,
+        "restaging_seconds": 10.387180086,
+        "retained_planes": 23328,
+        "seconds": 98.85175023200281,
+        "tessellation_seconds": 16.95037141,
+        "total_bytes": 11847924
+      }
+    },
+    "gas": {
+      "clip": {
+        "advance_bytes": 31723836,
+        "advance_seconds": 2.416010441,
+        "candidate_planes": 0,
+        "certificate_bytes": 0,
+        "cuts": [
+          [
+            0,
+            0,
+            192,
+            0
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ]
+        ],
+        "geometry_seconds": 1.625105317,
+        "local_tasks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "motion_seconds": 0.019062228,
+        "opening_seconds": 0.46589346,
+        "opening_tasks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_kib": 236120,
+        "prediction_bytes": 0,
+        "proof_bytes": 0,
+        "proof_seconds": 0.000543001,
+        "restaging_seconds": 0.42950129,
+        "retained_planes": 0,
+        "seconds": 5.2725670380023075,
+        "tessellation_seconds": 0.058640182,
+        "total_bytes": 36362348
+      },
+      "serial": {
+        "max_advance_seconds": 3.875995602,
+        "peak_kib": 62764,
+        "ranks": 1,
+        "seconds": 4.776645141006156
+      },
+      "window": {
+        "advance_bytes": 31723836,
+        "advance_seconds": 2.426545153,
+        "candidate_planes": 0,
+        "certificate_bytes": 0,
+        "cuts": [
+          [
+            0,
+            0,
+            192,
+            0
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ]
+        ],
+        "geometry_seconds": 1.637316606,
+        "local_tasks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "motion_seconds": 0.019056209,
+        "opening_seconds": 0.46622109,
+        "opening_tasks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_kib": 228488,
+        "prediction_bytes": 0,
+        "proof_bytes": 0,
+        "proof_seconds": 0.000561978,
+        "restaging_seconds": 0.430138018,
+        "retained_planes": 0,
+        "seconds": 5.272542362996319,
+        "tessellation_seconds": 0.05779953,
+        "total_bytes": 36362348
+      }
+    },
+    "prefix": {
+      "prefix": {
+        "advance_bytes": 716046,
+        "advance_seconds": 21.496009571,
+        "candidate_planes": 221056,
+        "certificate_bytes": 200848,
+        "cuts": [
+          [
+            0,
+            0,
+            48,
+            0
+          ]
+        ],
+        "geometry_seconds": 6.213897124,
+        "local_tasks": [
+          48,
+          80
+        ],
+        "motion_seconds": 5.080398042,
+        "opening_seconds": 15.261114758,
+        "opening_tasks": [
+          96,
+          96
+        ],
+        "peak_kib": 172888,
+        "prediction_bytes": 200848,
+        "proof_bytes": 3216,
+        "proof_seconds": 10.124112893,
+        "restaging_seconds": 0.05635333,
+        "retained_planes": 2916,
+        "seconds": 28.65627987300104,
+        "tessellation_seconds": 6.113369858,
+        "total_bytes": 890688
+      }
+    },
+    "restart": {
+      "restart": {
+        "advance_bytes": 10838966,
+        "advance_seconds": 27.187130891,
+        "candidate_planes": 1547392,
+        "certificate_bytes": 4218480,
+        "cuts": [
+          [
+            0,
+            0,
+            24,
+            0
+          ],
+          [
+            24,
+            0,
+            24,
+            0
+          ],
+          [
+            24,
+            0,
+            24,
+            0
+          ],
+          [
+            24,
+            0,
+            24,
+            0
+          ]
+        ],
+        "geometry_seconds": 14.95819263,
+        "local_tasks": [
+          168,
+          168,
+          224,
+          336
+        ],
+        "motion_seconds": 4.02105486,
+        "opening_seconds": 12.116581964,
+        "opening_tasks": [
+          144,
+          144,
+          144,
+          144
+        ],
+        "peak_kib": 197632,
+        "prediction_bytes": 1807920,
+        "proof_bytes": 29088,
+        "proof_seconds": 7.991860013,
+        "restaging_seconds": 0.102034279,
+        "retained_planes": 20412,
+        "seconds": 79.71325871500449,
+        "tessellation_seconds": 14.554312264,
+        "total_bytes": 12301760
+      }
+    },
+    "serial": {
+      "serial": {
+        "max_advance_seconds": 218.077064628,
+        "peak_kib": 31812,
+        "ranks": 1,
+        "seconds": 223.56760881900118
+      }
+    },
+    "wave": {
+      "clip": {
+        "advance_bytes": 134456820,
+        "advance_seconds": 2.719792384,
+        "candidate_planes": 0,
+        "certificate_bytes": 0,
+        "cuts": [
+          [
+            0,
+            0,
+            192,
+            0
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ],
+          [
+            384,
+            192,
+            192,
+            320
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ]
+        ],
+        "geometry_seconds": 2.125097243,
+        "local_tasks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "motion_seconds": 0.001675803,
+        "opening_seconds": 0.060478656,
+        "opening_tasks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_kib": 224188,
+        "prediction_bytes": 0,
+        "proof_bytes": 0,
+        "proof_seconds": 0.000526565,
+        "restaging_seconds": 0.0,
+        "retained_planes": 0,
+        "seconds": 5.673059373999422,
+        "tessellation_seconds": 0.058268329,
+        "total_bytes": 139236132
+      },
+      "serial": {
+        "max_advance_seconds": 5.35389425,
+        "peak_kib": 54968,
+        "ranks": 1,
+        "seconds": 6.322462184005417
+      },
+      "window": {
+        "advance_bytes": 134456820,
+        "advance_seconds": 2.822209072,
+        "candidate_planes": 0,
+        "certificate_bytes": 0,
+        "cuts": [
+          [
+            0,
+            0,
+            192,
+            0
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ],
+          [
+            384,
+            192,
+            192,
+            320
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ]
+        ],
+        "geometry_seconds": 2.214273112,
+        "local_tasks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "motion_seconds": 0.000735661,
+        "opening_seconds": 0.076094072,
+        "opening_tasks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "peak_kib": 224452,
+        "prediction_bytes": 0,
+        "proof_bytes": 0,
+        "proof_seconds": 0.002247128,
+        "restaging_seconds": 0.0,
+        "retained_planes": 0,
+        "seconds": 5.823288160005177,
+        "tessellation_seconds": 0.058815091,
+        "total_bytes": 139236132
+      }
+    },
+    "wide": {
+      "wide": {
+        "advance_bytes": 28920596,
+        "advance_seconds": 19.072386723,
+        "candidate_planes": 1768448,
+        "certificate_bytes": 11252864,
+        "cuts": [
+          [
+            0,
+            0,
+            12,
+            0
+          ],
+          [
+            12,
+            0,
+            12,
+            0
+          ],
+          [
+            12,
+            0,
+            12,
+            0
+          ],
+          [
+            12,
+            0,
+            12,
+            0
+          ]
+        ],
+        "geometry_seconds": 9.879174128,
+        "local_tasks": [
+          96,
+          96,
+          96,
+          96,
+          96,
+          160,
+          192,
+          192
+        ],
+        "motion_seconds": 3.324322444,
+        "opening_seconds": 9.051084389,
+        "opening_tasks": [
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
+          96
+        ],
+        "peak_kib": 196404,
+        "prediction_bytes": 5626432,
+        "proof_bytes": 91392,
+        "proof_seconds": 5.588913153,
+        "restaging_seconds": 0.136313289,
+        "retained_planes": 23328,
+        "seconds": 26.751602426003956,
+        "tessellation_seconds": 9.465832829,
+        "total_bytes": 30615940
+      }
+    },
+    "window": {
+      "window": {
+        "advance_bytes": 12847044,
+        "advance_seconds": 33.677268431,
+        "candidate_planes": 1768448,
+        "certificate_bytes": 4821120,
+        "cuts": [
+          [
+            0,
+            0,
+            24,
+            0
+          ],
+          [
+            24,
+            0,
+            24,
+            0
+          ],
+          [
+            24,
+            0,
+            24,
+            0
+          ],
+          [
+            24,
+            0,
+            24,
+            0
+          ]
+        ],
+        "geometry_seconds": 17.444445727,
+        "local_tasks": [
+          192,
+          192,
+          256,
+          384
+        ],
+        "motion_seconds": 5.339637454,
+        "opening_seconds": 16.101917416,
+        "opening_tasks": [
+          192,
+          192,
+          192,
+          192
+        ],
+        "peak_kib": 193900,
+        "prediction_bytes": 2410560,
+        "proof_bytes": 38784,
+        "proof_seconds": 10.624724365,
+        "restaging_seconds": 0.138026663,
+        "retained_planes": 23328,
+        "seconds": 41.120227730003535,
+        "tessellation_seconds": 16.980847413,
+        "total_bytes": 14297268
+      }
+    }
+  },
+  "runner_commit": "d883e6db7013bee91453534ebe970ac8488833a8",
+  "runs": {
+    "clip": {
+      "job": 2294,
+      "sha256": "2c8c52effaac158be8c511d9aeb60fa505da8398591a793b25453895b6dfbc9d"
+    },
+    "gas": {
+      "job": 2293,
+      "sha256": "559131011cc3d5bd3ffb78959bab96907db0ccd270df374128ca4b4d70a3cbfd"
+    },
+    "prefix": {
+      "job": 2297,
+      "sha256": "959e8f110e3d2007ac8f2d52712ce77f4643d9a1c65772e8a8044e8e91eaa098"
+    },
+    "restart": {
+      "job": 2299,
+      "sha256": "eb97630d58eed48d0e0218c348fa7d47c1d5d1fef16130a952d9296eec119e32"
+    },
+    "serial": {
+      "job": 2296,
+      "sha256": "0e44f3326f2f74bbd1036a73dc72f1818a821370b4ea4f89f34d08c9fdcbbfcc"
+    },
+    "wave": {
+      "job": 2292,
+      "sha256": "005bf0aaaa7770ef1f34871e8edbb64c76a47a928a1a4a34662fd480293901ce"
+    },
+    "wide": {
+      "job": 2298,
+      "sha256": "5d64ec058eaf3037dfbc4d354c0210cd355ae46cf5915b01d47a6bf9fade9ae5"
+    },
+    "window": {
+      "job": 2295,
+      "sha256": "7e880ace84773428a4ec45afd3c5ca8f9a060a012d6e586f3fb7c79c7922bd80"
+    }
+  },
+  "source": "22959bc2a3f6db6d890a6f2a1854e02c6a5d951b",
+  "tools": {
+    "benchmarks/cosmology/planar-gas/slurm/affinity.py": "4708009147c30a053045527737d739bced9e4e5d3f850135b691572b2e59b8de",
+    "benchmarks/m4/moving-bins/owners/audit.py": "6c0de607df7a07264779d82674226ed00de789c296935c1cbdebad49fd16d061",
+    "benchmarks/m4/moving-bins/owners/geometry/PLAN.md": "f5eeb37911a5b4608e26661f0d07729c0dd7eaeae6e2a90abdcab4d3e561b7a0",
+    "benchmarks/m4/moving-bins/owners/geometry/opening/PLAN.md": "75b2d6a4cb1a57a3452b1e504a6c810f8e6e9516e145925d628bfec094521bcf",
+    "benchmarks/m4/moving-bins/owners/geometry/opening/analyze_opening.py": "993ec573e452841a8fd2796ce5c2c1c49632c07a8b53a8fafacf97bd9c14efb1",
+    "benchmarks/m4/moving-bins/owners/geometry/opening/run.py": "8277f24ca6810d184df91afa209dbac17ad50abd7fd8802f39dea83018137ac0",
+    "benchmarks/m4/moving-bins/owners/geometry/replay.py": "4177ec0b41317033c8a1f93a3b077d0f328726eca6ae7aa62b2aaca6ad833541",
+    "benchmarks/m4/moving-bins/owners/halo/check_images.py": "d18964ea1cd83107c6ed9cdb37027d552c955748f35182f120f38725cbecd2c6",
+    "benchmarks/m4/moving-bins/owners/halo/verify.py": "f1523815fb660f8398e5022da23168c6c483402af5c49c6ca68c9050c335a289",
+    "benchmarks/m4/moving-bins/owners/projection/assembly/analyze.py": "0ee502188da64b01442edcd31980ddb4b64754a9314c32f1983c41b17a2e00fe",
+    "benchmarks/m4/moving-bins/owners/projection/metric/analyze.py": "1aa8c5a4881f6cb89d2ba4b8c6d7e08546c2276e5d37c84f4b3af70d209da547",
+    "benchmarks/m4/moving-bins/owners/projection/metric/images.py": "e51c833baf9d998e0edb1f77a2ee0eede5eb69b5993a3d0d7aa9955fc122ea53",
+    "benchmarks/m4/moving-bins/owners/projection/relay/analyze.py": "2e0fed94ebd21ce55521ca018e8a514cb0269fa2e52b41fe5d9d7bb9df254286",
+    "benchmarks/m4/moving-bins/owners/projection/verify.py": "720bdeb93ae0f7f6b2e3bdf6b7e16b6758ed30c54e982309cc573713123569f4",
+    "benchmarks/m4/moving-bins/owners/stencil/verify.py": "e1bf41a35854796be6293332bb04d59872e459192ded2ade7a311ee43d483672"
+  },
+  "workspace": {
+    "archive": "647ad07d874a47d2c28369fd550d4e97a4ff64268136487152b5e2194f603e6f",
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)\n",
+    "cargo_jobs": 16,
+    "elapsed": 478.81446504099586,
+    "ignored": 10,
+    "job": "2288",
+    "kind": "suite",
+    "log": "3334f87e291c8209a3736774b7ec528ae18f4f4ea7f51c59c638dc8b4cab6f57",
+    "passed": 933,
+    "rust": "rustc 1.85.1 (4eb161250 2025-03-15)\nbinary: rustc\ncommit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181\ncommit-date: 2025-03-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.85.1\nLLVM version: 19.1.7\n",
+    "source": "fb2e6bf27e454a3aa9b1b5b387029fa25a7f7527",
+    "test_threads": 16
+  }
+}
