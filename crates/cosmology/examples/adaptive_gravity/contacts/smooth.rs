@@ -3,7 +3,7 @@ use super::{AdaptiveSteps3, H, LIMITS, Particle, PeriodicMhd3, Result};
 use cosmology::{EntityId, FaceMomentum, ParticleId};
 use mhd_core::{IdealGas, Primitive};
 use mhd_vector_pot::moving3::{CellState3, MeshMotion3, Model3, local_steps::MovingSteps3};
-use moving_mesh::three_d::{Boundary3, Domain3, Generator3, Image3, fit::SampleKey3};
+use moving_mesh::three_d::{Boundary3, Domain3, Generator3, Image3, LloydConfig3, fit::SampleKey3};
 use std::f64::consts::{PI, TAU};
 
 #[derive(Clone, Copy)]
@@ -13,6 +13,7 @@ pub(super) struct Smooth {
     pub(super) force_side: usize,
     pub(super) dm_side: usize,
     pub(super) subcycle: bool,
+    pub(super) motion: MeshMotion3,
     speed: f64,
 }
 
@@ -33,9 +34,18 @@ impl Smooth {
             Some((f, "g8p16d16")) if subcycle => (f, 8, 16, 16),
             _ => return Err("unregistered smooth grids".into()),
         };
-        let speed = match motion {
-            "fixed" => 0.,
-            "drift" => 0.125,
+        let (speed, motion) = match motion {
+            "fixed" => (0., MeshMotion3::Prescribed),
+            "drift" => (0.125, MeshMotion3::Prescribed),
+            // Same initial staging as drift. Reselect the plane speeds from
+            // the kicked gas at the opening of each mixed hydro window.
+            "fluid" if subcycle && force == "spectral" => (
+                0.125,
+                MeshMotion3::Planes(LloydConfig3 {
+                    iterations: 1,
+                    sound_speed_fraction: Some(0.1),
+                }),
+            ),
             _ => return Err("unregistered smooth motion".into()),
         };
         let rule = match force {
@@ -46,6 +56,7 @@ impl Smooth {
         };
         Ok(Self {
             speed,
+            motion,
             subcycle,
             rule,
             gas_side,
@@ -118,14 +129,8 @@ impl Smooth {
                 })
             },
         )?;
-        let gas = MovingSteps3::new(
-            state,
-            MeshMotion3::Prescribed,
-            2. * H,
-            h,
-            LIMITS.max_owner_images,
-        )?
-        .with_cell_step_caps(caps)?;
+        let gas = MovingSteps3::new(state, self.motion, 2. * H, h, LIMITS.max_owner_images)?
+            .with_cell_step_caps(caps)?;
         Ok((AdaptiveSteps3::new(gas, 8, 17)?, particles))
     }
 }
