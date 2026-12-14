@@ -1,12 +1,13 @@
-"""Check the frozen pair-work record and an independently repeated analysis."""
+"""Check the frozen pair-work and phase records against independent repeats."""
+import argparse
 import hashlib
 import json
 import math
 from pathlib import Path
-import sys
 
 HERE = Path(__file__).resolve().parent
 REFERENCE = HERE.parents[4]/"tests/reference/m4_face_work/02dcb5ae18/pair.json"
+PHASE = REFERENCE.parents[1]/"bb205c996f/phase.json"
 
 
 def compare(actual, expected):
@@ -29,7 +30,38 @@ def compare(actual, expected):
         raise ValueError("identity or decision")
 
 
+def verify_phase(path, pair):
+    archived = PHASE.read_bytes()
+    if hashlib.sha256(archived).hexdigest() != "8465a135a4f652f5f19a20ec89893622315b0f2e91749bae835bd2984ec5e805":
+        raise ValueError("phase evidence changed")
+    old = json.loads(archived)
+    if old["pair"] != hashlib.sha256(pair).hexdigest():
+        raise ValueError("phase baseline")
+    for name, key in (("PHASE_PLAN.md", "plan"), ("phase.py", "reader")):
+        if hashlib.sha256((HERE/name).read_bytes()).hexdigest() != old[key]:
+            raise ValueError(name)
+    current = json.loads(path.read_bytes())
+    compare(current, old)
+    for law in ("volume", "centroid"):
+        for platform in ("reana", "slurm"):
+            for r, ref in zip(current[law][platform], old[law][platform], strict=True):
+                # The averaged defects are smaller than the absolute tolerance
+                # for the other measurements. Reject even replacing one by zero.
+                for key in ("averaged", "averaged_l1"):
+                    if not math.isclose(r[key], ref[key], abs_tol=1e-14, rel_tol=0.):
+                        raise ValueError("averaged work")
+                if not (abs(r["averaged"]) < abs(r["original"])
+                        and abs(r["averaged"]) <= r["averaged_l1"] < r["original_l1"]
+                        and 0 <= r["path_error"] <= 1e-10):
+                    raise ValueError("phase control")
+    print("All phase and pair-work comparisons passed.")
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("pair", type=Path)
+    parser.add_argument("phase", type=Path, nargs="?")
+    args = parser.parse_args()
     archived = REFERENCE.read_bytes()
     if hashlib.sha256(archived).hexdigest() != "38ef13b45c28afad54a544f05a91ec7d9fab3fa67b9749fcfcfa2545cd0ac254":
         raise ValueError("pair-work evidence changed")
@@ -37,7 +69,7 @@ def main():
     for name, key in (("PAIR_PLAN.md", "plan"), ("pair_work.py", "reader")):
         if hashlib.sha256((HERE/name).read_bytes()).hexdigest() != old[key]:
             raise ValueError(name)
-    current = json.loads(Path(sys.argv[1]).read_bytes())
+    current = json.loads(args.pair.read_bytes())
     compare(current, old)
     for law in ("volume", "centroid"):
         for platform in ("reana", "slurm"):
@@ -52,6 +84,8 @@ def main():
             before = sum(r["original"] for r in rows)
             after = sum(r["projected"] for r in rows)
             print(law, platform, f"{before:+.8g} to {after:+.8g}")
+    if args.phase is not None:
+        verify_phase(args.phase, archived)
 
 
 if __name__ == "__main__":
