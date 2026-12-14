@@ -209,16 +209,32 @@ impl SharedFaceCurl3 {
     /// The real-owner interpolation row H, including both restored intercepts.
     /// This includes self-image polygons, whose curl exchanges cancel.
     pub fn face_weights(&self, face: usize) -> Result<BTreeMap<usize, f64>, FitError3> {
-        if face >= self.mesh.faces().len() {
+        self.weights_for(face, None)
+    }
+
+    /// Keep just the requested input columns. A retained intercept
+    /// needs all terms from its own fit, in their original order.
+    pub(crate) fn weights_for(
+        &self,
+        face: usize,
+        columns: Option<&[bool]>,
+    ) -> Result<BTreeMap<usize, f64>, FitError3> {
+        if face >= self.mesh.faces().len()
+            || columns.is_some_and(|c| c.len() != self.mesh.cells().len())
+        {
             return Err(FitError3::InvalidSample);
         }
         let mut weights = BTreeMap::<usize, f64>::new();
         for (owner, basis) in self.sides(face) {
             let f = &self.fits[owner];
             let base = f.owners[0];
-            *weights.entry(base).or_default() += 0.5;
+            let keep_base = columns.is_none_or(|c| c[base]);
+            if keep_base {
+                *weights.entry(base).or_default() += 0.5;
+            }
             for (j, &source) in f.owners.iter().enumerate() {
-                if source == base {
+                let keep_source = columns.is_none_or(|c| c[source]);
+                if source == base || !(keep_source || keep_base) {
                     continue;
                 }
                 let w: f64 = f
@@ -228,8 +244,12 @@ impl SharedFaceCurl3 {
                     .zip(basis)
                     .map(|(r, b)| r[j] * b)
                     .sum();
-                *weights.entry(source).or_default() += 0.5 * w;
-                *weights.entry(base).or_default() -= 0.5 * w;
+                if keep_source {
+                    *weights.entry(source).or_default() += 0.5 * w;
+                }
+                if keep_base {
+                    *weights.entry(base).or_default() -= 0.5 * w;
+                }
             }
         }
         if weights.values().all(|v| v.is_finite()) {

@@ -20,6 +20,9 @@ impl Layout for Fault {
         F: Fn(usize) -> StdResult<Vec<u8>, String> + Send + Sync,
     {
         let mut rows = LocalLayout(self.ranks()).packets(owners, compute)?;
+        if self.0.get() == "bad peak" && rows.len() == 1 && rows[0].len() == 8 {
+            rows[0] = f64::NAN.to_le_bytes().to_vec();
+        }
         // A non-keyed rate is two indices, eight f64s and two counts.
         if rows.first().is_some_and(|p| p.len() == 96) {
             match self.0.get() {
@@ -255,6 +258,31 @@ fn compact_gas_stencil_matches_lloyd_with_pending_restart() -> Result<()> {
                 .0
                 .distribute_stencils(&layout, None)?;
         }
+    }
+    Ok(())
+}
+
+#[test]
+fn assembled_projection_rolls_back_bad_peak_and_retries_with_the_same_owners() -> Result<()> {
+    let layout = Fault(Cell::new(""));
+    let mut serial = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;
+    let parent = serial.checkpoint_bytes(&[])?;
+    let mut run = MovingSteps3::from_checkpoint(&parent)?
+        .0
+        .distribute_assembly(&layout, None)?;
+    for fault in ["bad peak", "bad transpose", "bad action", "late field"] {
+        layout.0.set(fault);
+        assert!(run.advance().is_err(), "{fault}");
+        assert_eq!(run.checkpoint_bytes(&[])?, parent);
+    }
+    layout.0.set("");
+    while !serial.is_finished() {
+        let (report, profile) = run.advance_profiled(None)?;
+        assert_eq!(report, serial.advance()?);
+        assert_eq!(profile.local_matrix, !report.event.synchronized);
+        assert_eq!(profile.matrix_rows, profile.matrix_columns);
+        assert!(profile.matrix_rows > 0);
+        assert_eq!(run.checkpoint_bytes(&[])?, serial.checkpoint_bytes(&[])?);
     }
     Ok(())
 }

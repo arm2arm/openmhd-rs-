@@ -127,7 +127,7 @@ impl MovingMetric {
         elapsed: f64,
         dt: f64,
         incident: Option<&stage::routing::Incident>,
-        targets: Option<&[usize]>,
+        targets: Option<MetricOwners<'_>>,
     ) -> Result<()> {
         // Always materialize from the same lifted initial cloud, so the
         // endpoint and winding are independent of intermediate tick count.

@@ -583,12 +583,24 @@ impl Hierarchy {
         let face_slot = |j| incident.map_or(Some(j), |set| set.slot(j));
         let time = self.clock.stage(tick)?.time_arg;
         let dt = self.clock.interval(self.tick, tick)?.step_arg;
-        let owned_metric = planned && matches!(transport, Some((_, Delivery::Metric)));
+        let owned_metric =
+            planned && matches!(transport, Some((_, Delivery::Metric | Delivery::Assembly)));
         if let Some(path) = moving.as_deref_mut() {
             let start = work.start();
             let elapsed = self.elapsed(tick)?;
             let targets = if owned_metric {
-                Some(local.ok_or("no moving owners")?.global.as_slice())
+                let assembly = match transport {
+                    Some((layout, Delivery::Assembly)) => Some(FacePartition {
+                        rank: layout.local_rank(),
+                        size: layout.rank_count(),
+                        curve: layout.rank_curve(),
+                    }),
+                    _ => None,
+                };
+                Some(MetricOwners {
+                    ids: &local.ok_or("no moving owners")?.global,
+                    assembly,
+                })
             } else {
                 None
             };
@@ -611,7 +623,13 @@ impl Hierarchy {
                 p.workers = workers;
                 p.cells = path.epoch.support.geometry().cells().len();
                 p.derivative_rows = path.epoch.magnetic.restricted_rows().unwrap_or(p.cells);
-                p.field_rows = targets.map_or(p.cells, <[usize]>::len);
+                p.field_rows = targets.map_or(p.cells, |m| m.ids.len());
+                (p.local_matrix, p.matrix_rows, p.matrix_columns) = path.epoch.screen.storage();
+                p.gas_fits = path
+                    .epoch
+                    .face_fits
+                    .as_ref()
+                    .map_or(0, CellAverageFaceFits::len);
             });
         }
         let epoch = Arc::clone(moving.as_deref().map_or(&sim.epoch, |path| &path.epoch));
@@ -739,8 +757,10 @@ impl Hierarchy {
             prediction = Some((p.stencil, p.closure, p.minima));
             (p.shadow, p.posted)
         } else if let Some(map) = local {
-            if let Some((layout, Delivery::Stencil | Delivery::Projection | Delivery::Metric)) =
-                transport
+            if let Some((
+                layout,
+                Delivery::Stencil | Delivery::Projection | Delivery::Metric | Delivery::Assembly,
+            )) = transport
             {
                 map.publish(layout, self, tick, &cells)?
             } else {
@@ -875,13 +895,15 @@ impl Hierarchy {
             && shadow.iter().all(|c| c.potential == [0.; 3] && c.phi == 0.)
             && closed.b.iter().all(|&b| b == [0.; 3]);
         let system = match (transport, local) {
-            (Some((layout, Delivery::Projection | Delivery::Metric)), Some(m))
-                if projection_due && planned && !epoch.screen.uses_fourier() =>
-            {
+            (
+                Some((layout, Delivery::Projection | Delivery::Metric | Delivery::Assembly)),
+                Some(m),
+            ) if projection_due && planned && !epoch.screen.uses_fourier() => {
                 let root = (tick / (ticks >> (self.schedule.finest + 1)) - 1) as usize
                     % layout.rank_count().get();
                 Some(projection::Partitioned::new(
                     &epoch.screen,
+                    Some(epoch.magnetic.samples()),
                     layout,
                     &m.owner,
                     &m.global,

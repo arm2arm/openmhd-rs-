@@ -5,6 +5,104 @@ use super::*;
 use parallel::halo::{HaloPlan, RepeatedRows};
 use stage::routing::Transport;
 
+/// Each non-self face contributes the union of both fit supports
+/// to both incident rows, even when a coefficient cancels exactly.
+/// Derive the two subscription lists without the missing matrix entries.
+pub(super) fn subscriptions(
+    field: &SharedFaceCurl3,
+    cells: &[usize],
+) -> Result<(HaloPlan, HaloPlan)> {
+    let mesh = field.mesh();
+    if mesh.cells().len() != cells.len() {
+        return Err("unmatched assembly support".into());
+    }
+    let mut row = vec![Vec::new(); cells.len()];
+    let mut column = vec![Vec::new(); cells.len()];
+    let mut outputs = Vec::new();
+    let mut peers = Vec::new();
+    let mut sources = Vec::new();
+    for (i, fit) in field.fits.iter().enumerate() {
+        outputs.clear();
+        for &(j, _) in mesh.incidences(i) {
+            let f = &mesh.faces()[j];
+            let right = f.right.ok_or("incomplete assembly face")?;
+            if f.left != right {
+                outputs.push(if i == right { f.left } else { right });
+            }
+        }
+        if outputs.is_empty() {
+            continue;
+        }
+        outputs.push(i);
+        peers.clear();
+        peers.extend(outputs.iter().map(|&k| cells[k]));
+        peers.sort_unstable();
+        peers.dedup();
+        sources.clear();
+        for &j in &fit.owners {
+            row[j].extend_from_slice(&peers);
+            sources.push(cells[j]);
+        }
+        sources.sort_unstable();
+        sources.dedup();
+        for &k in &outputs {
+            column[k].extend_from_slice(&sources);
+        }
+    }
+    let plan = |lists: Vec<Vec<usize>>| {
+        HaloPlan::new(
+            cells.to_vec(),
+            lists.into_iter().enumerate().flat_map(|(i, mut ranks)| {
+                ranks.sort_unstable();
+                ranks.dedup();
+                ranks.into_iter().map(move |r| (i, r))
+            }),
+        )
+    };
+    Ok((plan(row)?, plan(column)?))
+}
+
+/// Keep the same conditioning cutoff across ranks, including idle ranks.
+/// A local maximum alone can miss a column small relative to another rank.
+fn check_scale(layout: &dyn Transport, diagonal: &[Vec3]) -> Result<()> {
+    let local = diagonal.iter().flatten().copied().fold(0., f64::max);
+    let ranks = layout.rank_count().get();
+    let values = layout.exchange(&(0..ranks).collect::<Vec<_>>(), &|_| {
+        Ok(local.to_le_bytes().to_vec())
+    })?;
+    let parsed = values
+        .iter()
+        .map(|v| {
+            let bytes: [u8; 8] = v
+                .as_slice()
+                .try_into()
+                .map_err(|_| "invalid column scale")?;
+            let x = f64::from_le_bytes(bytes);
+            if x.is_finite() && x >= 0. {
+                Ok(x)
+            } else {
+                Err("nonfinite column scale")
+            }
+        })
+        .collect::<std::result::Result<Vec<_>, _>>();
+    let valid = parsed.as_ref().is_ok_and(|peaks| {
+        let peak = peaks.iter().copied().fold(0., f64::max);
+        peaks.len() == ranks
+            && peaks.get(layout.local_rank()) == Some(&local)
+            && !diagonal
+                .iter()
+                .flatten()
+                .any(|&v| v > 0. && v < 1e-14 * peak)
+    });
+    let mut identity = vec![u8::from(valid)];
+    identity.extend(values.iter().flatten());
+    layout.agree_bytes(&identity)?;
+    if !valid {
+        return Err("invalid or poorly scaled distributed column".into());
+    }
+    Ok(())
+}
+
 struct Action<'a> {
     halo: Box<dyn RepeatedRows<3> + 'a>,
     slots: Vec<usize>,
@@ -23,8 +121,12 @@ impl<'a> Action<'a> {
                 .zip(cells)
                 .flat_map(|(row, &rank)| row.iter().map(move |&(j, _)| (j, rank))),
         )?;
-        let mut slots = vec![usize::MAX; cells.len()];
-        for (k, i) in (0..cells.len())
+        Self::with_plan(layout, name, plan)
+    }
+
+    fn with_plan(layout: &'a dyn Transport, name: &'static str, plan: HaloPlan) -> Result<Self> {
+        let mut slots = vec![usize::MAX; plan.owners().len()];
+        for (k, i) in (0..slots.len())
             .filter(|&j| plan.wanted(j, layout.local_rank()))
             .enumerate()
         {
@@ -51,6 +153,7 @@ pub(in super::super) struct Partitioned<'a> {
 impl<'a> Partitioned<'a> {
     pub(in super::super) fn new(
         operator: &'a ScreenedCurl,
+        field: Option<&SharedFaceCurl3>,
         layout: &'a dyn Transport,
         cells: &[usize],
         indices: &'a [usize],
@@ -60,17 +163,31 @@ impl<'a> Partitioned<'a> {
         let rank = layout.local_rank();
         let valid = !operator.uses_fourier()
             && operator.rows.len() == cells.len()
+            && operator.restricted.as_ref().is_none_or(|ids| {
+                ids == indices && field.is_some_and(|op| op.mesh().cells().len() == cells.len())
+            })
             && root < size
             && indices
                 .iter()
                 .copied()
                 .eq((0..cells.len()).filter(|&i| cells[i] == rank));
-        layout.agree_bytes(&[u8::from(valid)])?;
+        layout.agree_bytes(&[u8::from(valid), u8::from(operator.restricted.is_some())])?;
         if !valid {
             return Err("invalid moving projection ownership or operator".into());
         }
-        let row = Action::new(layout, "screen-row", cells, &operator.rows)?;
-        let column = Action::new(layout, "screen-column", cells, &operator.transpose)?;
+        let (row, column) = if operator.restricted.is_some() {
+            check_scale(layout, &operator.diagonal)?;
+            let (rows, cols) = subscriptions(field.ok_or("missing assembly support")?, cells)?;
+            (
+                Action::with_plan(layout, "screen-row", rows)?,
+                Action::with_plan(layout, "screen-column", cols)?,
+            )
+        } else {
+            (
+                Action::new(layout, "screen-row", cells, &operator.rows)?,
+                Action::new(layout, "screen-column", cells, &operator.transpose)?,
+            )
+        };
         let gather = layout.repeat_scalar(
             "screen-products",
             HaloPlan::new(cells.to_vec(), (0..cells.len()).map(|i| (i, root)))?,

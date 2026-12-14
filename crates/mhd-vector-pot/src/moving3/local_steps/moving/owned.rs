@@ -387,6 +387,17 @@ impl MovingSteps3 {
         self.enter(layout, policy, true, Delivery::Metric)
     }
 
+    /// Also restrict intermediate gas reconstruction to local face
+    /// endpoints and quadratic matrix assembly to owned rows and
+    /// columns. A spectral candidate keeps the complete matrix.
+    pub fn distribute_assembly<L: Layout>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter(layout, policy, true, Delivery::Assembly)
+    }
+
     fn enter<L: Layout>(
         mut self,
         layout: &L,
@@ -399,6 +410,7 @@ impl MovingSteps3 {
         setup.boolean(delivery != Delivery::Faces);
         setup.boolean(delivery == Delivery::Projection);
         setup.boolean(delivery == Delivery::Metric);
+        setup.boolean(delivery == Delivery::Assembly);
         if let Some(p) = policy {
             setup.u64(p.imbalance_percent.into());
             setup.u64(p.change_cost.into());

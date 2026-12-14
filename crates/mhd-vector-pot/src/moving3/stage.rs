@@ -1,5 +1,5 @@
 //! Spatial reconstruction and the two reevaluated right-hand sides (S1–S10).
-mod distributed;
+pub(super) mod distributed;
 pub(super) mod routing;
 pub(super) mod stencil;
 use super::*;
@@ -27,6 +27,7 @@ struct CellAverageFaceFit {
 
 pub(super) struct CellAverageFaceFits {
     fits: Vec<CellAverageFaceFit>,
+    trace_ids: Option<Vec<usize>>,
     compact_covariances: Option<Vec<Tensor3>>,
     reconstruction: FaceReconstruction3,
 }
@@ -87,6 +88,7 @@ impl CellAverageFaceFits {
         g: &ValidatedGeometry3,
         stencils: &[MeshFit3],
         reconstruction: FaceReconstruction3,
+        trace_ids: Option<Vec<usize>>,
     ) -> Result<Self> {
         let covariance: Vec<_> = g
             .cells()
@@ -96,7 +98,14 @@ impl CellAverageFaceFits {
                     .map(|row| row.map(|v| v / cell.volume))
             })
             .collect();
-        let fits = parallel::map(stencils.len(), |i| -> Result<_> {
+        if trace_ids.as_ref().is_some_and(|ids| {
+            ids.windows(2).any(|p| p[0] >= p[1]) || ids.last().is_some_and(|&i| i >= stencils.len())
+        }) {
+            return Err("invalid assembly trace order".into());
+        }
+        let count = trace_ids.as_ref().map_or(stencils.len(), Vec::len);
+        let fits = parallel::map(count, |k| -> Result<_> {
+            let i = trace_ids.as_ref().map_or(k, |ids| ids[k]);
             let stencil = &stencils[i];
             let (owners, rows): (Vec<_>, Vec<_>) = stencil
                 .owners
@@ -137,9 +146,14 @@ impl CellAverageFaceFits {
         .then_some(covariance);
         Ok(Self {
             fits,
+            trace_ids,
             compact_covariances,
             reconstruction,
         })
+    }
+
+    pub(super) fn len(&self) -> usize {
+        self.fits.len()
     }
 
     fn reconstruct(
@@ -148,8 +162,15 @@ impl CellAverageFaceFits {
         averages: &stencil::Rows<'_, [f64; 8]>,
     ) -> Result<CellAverageFaceTraces> {
         let count = stencil::trace_count(averages.1, owner_fits.len());
-        let wide_polynomial = |i: usize| {
-            let wide = &self.fits[i];
+        if self.trace_ids.as_ref().is_some_and(|ids| {
+            !ids.iter()
+                .copied()
+                .eq((0..count).map(|k| stencil::trace_id(averages.1, k)))
+        }) {
+            return Err("gas fit does not match local face endpoints".into());
+        }
+        let wide_polynomial = |i: usize, k: usize| {
+            let wide = &self.fits[if self.trace_ids.is_some() { k } else { i }];
             let values = wide.owners.iter().map(|&j| averages[j]).collect::<Vec<_>>();
             wide.fit.reconstruct(averages[i], &values)
         };
@@ -167,7 +188,7 @@ impl CellAverageFaceFits {
                 .ok_or("missing compact face covariance")?;
             let traces = parallel::map(count, |k| -> Result<_> {
                 let i = stencil::trace_id(averages.1, k);
-                let mut polynomial = wide_polynomial(i)?;
+                let mut polynomial = wide_polynomial(i, k)?;
                 let linear = &owner_fits[i].linear;
                 let samples = refit_samples(linear, covariance);
                 let wide_minus_compact =
@@ -183,7 +204,7 @@ impl CellAverageFaceFits {
         }
         let independent = parallel::map(count, |k| -> Result<_> {
             let i = stencil::trace_id(averages.1, k);
-            let mut poly = wide_polynomial(i)?;
+            let mut poly = wide_polynomial(i, k)?;
             if let Some(covariance) = &self.compact_covariances {
                 let linear = &owner_fits[i].linear;
                 let samples = refit_samples(linear, covariance);
@@ -1644,6 +1665,60 @@ impl StageGeometry<'_> {
 #[cfg(test)]
 mod compact_donor_tests {
     use super::*;
+
+    #[test]
+    fn assigned_face_fits_reproduce_polynomials_across_periodic_images() -> Result<()> {
+        let sites = super::super::tests::cubic_jitter_sites();
+        let geometry = HalfSpaceOracle3::build_supported_periodic(
+            Domain3 {
+                anchor: [0.; 3],
+                width: [1.; 3],
+                boundary: Boundary3::Periodic,
+            },
+            &sites,
+        )?;
+        let g = geometry.geometry();
+        let field = SharedFaceCurl3::from_validated(g)?;
+        let build = |ids| {
+            CellAverageFaceFits::build(
+                g,
+                &field.fits,
+                FaceReconstruction3::CompactCellAverages,
+                ids,
+            )
+        };
+        let full = build(None)?;
+        let sample = |i: usize| [(i as f64 * 0.19).sin()];
+        let evaluate = |fit: &CellAverageFaceFit, i: usize| {
+            let samples = fit.owners.iter().copied().map(sample).collect::<Vec<_>>();
+            fit.fit
+                .reconstruct(sample(i), &samples)
+                .unwrap()
+                .average([0.03, -0.01, 0.07], [[0.; 3]; 3])
+                .unwrap()[0]
+                .to_bits()
+        };
+        let mut coverage = vec![false; sites.len()];
+        for rank in 0..5 {
+            let ids = FacePartition {
+                rank,
+                size: NonZeroUsize::new(5).unwrap(),
+                curve: parallel::partition::Curve::PeanoHilbert,
+            }
+            .endpoints(&field)?;
+            let cut = build(Some(ids.clone()))?;
+            assert_eq!(cut.len(), ids.len());
+            for (&i, entry) in ids.iter().zip(&cut.fits) {
+                coverage[i] = true;
+                assert_eq!(entry.owners, full.fits[i].owners);
+                assert_eq!(evaluate(entry, i), evaluate(&full.fits[i], i));
+            }
+        }
+        assert!(coverage.into_iter().all(|yes| yes));
+        assert_eq!(build(Some(Vec::new()))?.len(), 0);
+        assert!(build(Some(vec![2, 2])).is_err());
+        Ok(())
+    }
 
     #[test]
     fn uniform_motion_requires_matching_owners_and_exact_velocities() {

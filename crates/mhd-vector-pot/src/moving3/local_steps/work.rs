@@ -21,6 +21,14 @@ pub struct MovingProfile3 {
     pub derivative_rows: usize,
     /// Physical field rows computed here, before any delivery.
     pub field_rows: usize,
+    /// True if the quadratic correction matrix has owner-only entries.
+    pub local_matrix: bool,
+    /// Stored nonzero-pattern entries, including exact cancellations.
+    pub matrix_rows: usize,
+    /// Entries held for the transpose action.
+    pub matrix_columns: usize,
+    /// Number of cell-average gas polynomials fitted on this rank.
+    pub gas_fits: usize,
     /// Actual team size observed inside drift.
     pub workers: usize,
 }

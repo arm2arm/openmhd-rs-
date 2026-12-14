@@ -141,6 +141,7 @@ pub(in super::super) enum Delivery {
     Stencil,
     Projection,
     Metric,
+    Assembly,
 }
 
 #[derive(Clone, Copy)]

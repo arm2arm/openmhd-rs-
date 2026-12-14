@@ -68,8 +68,10 @@ impl Stencil {
                 rows.push(side(mesh, i, j, forward).0);
             }
             rows.extend(&epoch.fits[i].linear.owners);
-            if let Some(fits) = &epoch.face_fits {
-                rows.extend(&fits.fits[i].owners);
+            if epoch.face_fits.is_some() {
+                // A cell-average fit uses this same owner list, removing
+                // only the central sample. Cell i is already included.
+                rows.extend(&epoch.magnetic.samples().fits[i].owners);
             }
             rows.sort_unstable();
             rows.dedup();

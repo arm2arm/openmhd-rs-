@@ -21,6 +21,14 @@ pub(super) fn owners(
     mesh: &OperatorMesh3,
     layout: &(impl Exchange + ?Sized),
 ) -> Result<Vec<usize>> {
+    face_owners(mesh, layout.rank_count(), layout.rank_curve())
+}
+
+pub(in super::super) fn face_owners(
+    mesh: &OperatorMesh3,
+    ranks: NonZeroUsize,
+    curve: moving_mesh::parallel::partition::Curve,
+) -> Result<Vec<usize>> {
     let domain = mesh.domain();
     let sites: Vec<_> = mesh
         .cells()
@@ -60,18 +68,12 @@ pub(super) fn owners(
     // A unit-weight partition with one slot per site gives the exact
     // curve ordinal (with ID tie-break) independently of the MPI size.
     let count = NonZeroUsize::new(sites.len()).ok_or("missing MHD producers")?;
-    let order = Partition::with_curve(
-        &sites,
-        domain.anchor,
-        domain.width,
-        count,
-        layout.rank_curve(),
-    )?;
+    let order = Partition::with_curve(&sites, domain.anchor, domain.width, count, curve)?;
     let positions = sites
         .iter()
         .map(|s| order.owner(s.id))
         .collect::<std::result::Result<Vec<_>, _>>()?;
-    Ok(face_ranks(&positions, &producers, layout.rank_count()))
+    Ok(face_ranks(&positions, &producers, ranks))
 }
 
 /// Expand the curve-ordered cells into unit face jobs. A rank boundary
