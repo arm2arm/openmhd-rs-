@@ -68,9 +68,12 @@ jobs:
           grid_pid=$!
           python3 -B "$d/test_forces.py" -v &
           forces_pid=$!
+          python3 -B "$d/fluid/review.py" &
+          planes_pid=$!
           python3 -B "$d/particles/catalogue.py"
           wait "$grid_pid"
           wait "$forces_pid"
+          wait "$planes_pid"
       - run: python3 benchmarks/m2/c03/check_freeze.py
       - run: python3 -B benchmarks/m4/moving-bins/owners/test_owners.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/balance/test_balance.py -v

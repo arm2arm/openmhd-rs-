@@ -178,6 +178,25 @@ roundoff. At direct H/4 the gas kick work from particles (+1.22439e-4)
 and the gas mass and shape contributions to their interaction energy
 (−8.40397e-5 and −1.18973e-6) leave +3.72093e-5.
 
+## Gas-selected plane motion with live gravity, 14 December 2026 UTC
+
+The [plane wave comparison](../benchmarks/m4/adaptation/volume/work/flux/refine/fluid/README.md)
+at `643fc64d52` reproduced 12 fluid and 12 drift trajectories,
+including all restarts. Two preflight builds stopped. Keep the
+[separate face counts](../benchmarks/m4/adaptation/volume/work/flux/refine/fluid/PLAN.md)
+and never edit a single generator under the plane constraint.
+An adaptive checkpoint may wrap that motion only on an unedited
+product grid. Jobs 2822 and 2823 verified the raw archives and
+replayed all 72 intervals. With the MPI changes in #163, the
+combined source passed 949 workspace tests with ten ignored.
+
+At 8³ gas cells and H/2, the absolute gas work discrepancy changed
+by 1.1–2.1% between the two motions. At 16³ force nodes, increasing
+the particle count from 8³ to 16³ changed the sign in both arms.
+Keep the spectral reference. Separate the frequency of Lloyd
+corrections from the force timestep before using a wider cloud.
+This leaves the combined gas, particle and collapse gate open.
+
 ## Mixed gas clocks and two force grids, 14 December 2026 UTC
 
 The [independent refinement](../benchmarks/m4/adaptation/volume/work/flux/refine/README.md)
@@ -191,7 +210,7 @@ verified all 48 trajectories and 144 intervals. The particle release
 at `71de638e05` also passed 48 trajectories, including the 24 common
 512-particle controls. Keep the original cross-build rejections and
 the later exact same-build restart checks. Keep the spectral reference.
-The next gravity comparison needs generators moving with the fluid.
+The subsequent plane study above uses generators moving with the gas.
 
 ## Reciprocal forces on a periodic density wave, 14 December 2026 UTC
 
