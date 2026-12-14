@@ -39,7 +39,7 @@ deformation, local mesh rebuilds and cosmological collapse with
 adaptive gas and dark matter are still open.
 
 [Development status and implementation order](docs/DEVELOPMENT_STATUS.md) ·
-[Current roadmap and case evidence](docs/ROADMAP.md#current-progress-13-december-2026) ·
+[Current roadmap and case evidence](docs/ROADMAP.md#current-progress-14-december-2026) ·
 [Paper-to-code review and next steps](docs/SOLVER_REVIEW.md) ·
 [C03 results](benchmarks/m2/c03/RESULTS.md) ·
 [REANA recovery experiments](benchmarks/m2/c03/RECOVERY.md). This is an independent solver,
