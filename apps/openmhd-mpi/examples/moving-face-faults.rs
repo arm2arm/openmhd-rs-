@@ -226,27 +226,33 @@ fn check_opening(layout: &Check<'_>) -> Result<()> {
     Ok(())
 }
 
-fn check_fits(layout: &Check<'_>) -> Result<()> {
+fn check_fits(layout: &Check<'_>, linear: bool) -> Result<()> {
     let mut serial = fixture::start("wave", "mixed", 8, 1. / 512., 4, [0.; 3])?;
     let parent = serial.checkpoint_bytes(&[])?;
     let restore = || MovingSteps3::from_checkpoint(&parent).map(|p| p.0);
     let initial = restore()?;
-    let mismatch = if layout.rank() == 0 {
+    let mismatch = if layout.rank() == 0 && linear {
+        initial.distribute_linear_fits(layout, None)
+    } else if layout.rank() == 0 || linear {
         initial.distribute_fits(layout, None)
     } else {
         initial.distribute_window(layout, None)
     };
     if mismatch.is_ok() {
-        return Err("accepted inconsistent quadratic fit modes".into());
+        return Err("accepted inconsistent fit modes".into());
     }
-    let mut run = restore()?.distribute_fits(layout, None)?;
+    let mut run = if linear {
+        restore()?.distribute_linear_fits(layout, None)?
+    } else {
+        restore()?.distribute_fits(layout, None)?
+    };
     for fault in [Fault::Magnetic, Fault::Row, Fault::Column] {
         layout.fault.set(fault);
         let rejected = run.advance_profiled(Some(&layout.real.team)).is_err();
         layout.fault.set(Fault::None);
         layout.agree(&[u8::from(rejected)])?;
         if !rejected || run.checkpoint_bytes(&[])? != parent {
-            return Err("failed to roll back a local quadratic fit trial".into());
+            return Err("failed to roll back a local fit trial".into());
         }
     }
     for _ in 0..4 {
@@ -257,13 +263,21 @@ fn check_fits(layout: &Check<'_>) -> Result<()> {
             && report == expected
             && p.local_fits != report.event.synchronized
             && p.quadratic_fits >= p.field_rows
-            && p.quadratic_fits <= p.cells;
+            && p.quadratic_fits <= p.cells
+            && p.local_linear == (linear && !report.event.synchronized)
+            && p.linear_fits >= p.field_rows.max(p.gas_fits)
+            && if p.local_linear {
+                p.linear_fits <= p.quadratic_fits
+            } else {
+                p.linear_fits == p.cells
+            };
         layout.agree(&[u8::from(valid)])?;
         if !valid {
             return Err("different fitted checkpoint on retry".into());
         }
     }
-    println!("FITS {} modes field row column retry", layout.rank());
+    let mode = if linear { "LINEAR" } else { "FITS" };
+    println!("{mode} {} modes field row column retry", layout.rank());
     Ok(())
 }
 
@@ -471,9 +485,10 @@ fn main() {
         match case.as_str() {
             "clip" => check_clipping(&layout),
             "window" => check_opening(&layout),
-            "fits" => check_fits(&layout),
+            "fits" => check_fits(&layout, false),
+            "linear" => check_fits(&layout, true),
             "" => check(&layout),
-            _ => Err("expected clip, window or fits".into()),
+            _ => Err("expected clip, window, fits or linear".into()),
         }
     };
     if let Err(e) = run() {

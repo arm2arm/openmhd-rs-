@@ -125,12 +125,27 @@ fn routed_history_migrates_both_metrics_and_flux_and_restarts() -> Result<()> {
 
 #[test]
 fn fitted_advance_recovers_after_corruption_and_restarts_pending_gas() -> Result<()> {
+    check_fitted_recovery(false)
+}
+
+#[test]
+fn linear_fits_recover_after_corruption_and_restart_pending_gas() -> Result<()> {
+    check_fitted_recovery(true)
+}
+
+fn check_fitted_recovery(linear: bool) -> Result<()> {
     let layout = Fault(Cell::new(""));
     let mut serial = mixed(cloud(false, true)?, MeshMotion3::Prescribed, DT)?;
     let parent = serial.checkpoint_bytes(&[])?;
-    let mut run = MovingSteps3::from_checkpoint(&parent)?
-        .0
-        .distribute_fits(&layout, None)?;
+    let restore = |bytes: &[u8]| {
+        let start = MovingSteps3::from_checkpoint(bytes)?.0;
+        if linear {
+            start.distribute_linear_fits(&layout, None)
+        } else {
+            start.distribute_fits(&layout, None)
+        }
+    };
+    let mut run = restore(&parent)?;
     for fault in ["missing field", "bad transpose", "bad sum"] {
         layout.0.set(fault);
         assert!(run.advance().is_err(), "{fault}");
@@ -143,12 +158,12 @@ fn fitted_advance_recovers_after_corruption_and_restarts_pending_gas() -> Result
         assert_eq!(report, serial.advance()?);
         assert_eq!(profile.local_fits, !report.event.synchronized);
         assert_eq!(profile.quadratic_fits, 64);
+        assert_eq!(profile.local_linear, linear && !report.event.synchronized);
+        assert_eq!(profile.linear_fits, 64);
         let bytes = run.checkpoint_bytes(&[])?;
         assert_eq!(bytes, serial.checkpoint_bytes(&[])?);
         if run.local_pending_cells() > 0 && !resumed {
-            run = MovingSteps3::from_checkpoint(&bytes)?
-                .0
-                .distribute_fits(&layout, None)?;
+            run = restore(&bytes)?;
             resumed = true;
         }
     }

@@ -1,5 +1,6 @@
 //! Spatial reconstruction and the two reevaluated right-hand sides (S1–S10).
 pub(super) mod distributed;
+pub(super) mod linear;
 pub(super) mod routing;
 pub(super) mod stencil;
 use super::*;
@@ -159,7 +160,7 @@ impl CellAverageFaceFits {
 
     fn reconstruct(
         &self,
-        owner_fits: &[CellFits],
+        owner_fits: &LinearFits,
         averages: &stencil::Rows<'_, [f64; 8]>,
     ) -> Result<CellAverageFaceTraces> {
         let count = stencil::trace_count(averages.1, owner_fits.len());
@@ -190,7 +191,7 @@ impl CellAverageFaceFits {
             let traces = parallel::map(count, |k| -> Result<_> {
                 let i = stencil::trace_id(averages.1, k);
                 let mut polynomial = wide_polynomial(i, k)?;
-                let linear = &owner_fits[i].linear;
+                let linear = &owner_fits.fit(i)?.linear;
                 let samples = refit_samples(linear, covariance);
                 let wide_minus_compact =
                     polynomial.refit_gradient_with_difference(&linear.fit, &samples)?;
@@ -207,7 +208,7 @@ impl CellAverageFaceFits {
             let i = stencil::trace_id(averages.1, k);
             let mut poly = wide_polynomial(i, k)?;
             if let Some(covariance) = &self.compact_covariances {
-                let linear = &owner_fits[i].linear;
+                let linear = &owner_fits.fit(i)?.linear;
                 let samples = refit_samples(linear, covariance);
                 if self.reconstruction == FaceReconstruction3::BlendedCellAverages {
                     poly.average_refitted_gradient(&linear.fit, &samples)?;
@@ -939,6 +940,11 @@ impl StageGeometry<'_> {
         if subset.is_some() && (KEYED || dual_energy.is_some() || active_faces.is_some()) {
             return Err("unsupported sparse prediction".into());
         }
+        if self.epoch.fits.restricted()
+            && (subset.is_none() || route.is_none_or(|r| r.screen.is_none()))
+        {
+            return Err("local linear fits require a partitioned stage".into());
+        }
         let q_data: Vec<_> = closed.gas.iter().copied().map(pack).collect();
         let q = stencil::Rows(&q_data, subset);
         let average_data: Vec<[f64; 8]> = state
@@ -983,9 +989,10 @@ impl StageGeometry<'_> {
         let q_lim = if subset.is_some() || (self.epoch.lines.is_some() && face_traces.is_some()) {
             None
         } else {
-            let q_grad: Vec<_> = parallel::map(n, |i| gradients(&self.epoch.fits[i].linear, &q))
-                .into_iter()
-                .collect::<Result<_>>()?;
+            let q_grad: Vec<_> =
+                parallel::map(n, |i| gradients(&self.epoch.fits.fit(i)?.linear, &q))
+                    .into_iter()
+                    .collect::<Result<_>>()?;
             Some(parallel::map(n, |i| {
                 limited_on_faces(mesh, i, &q, &q_grad, false, limiter_faces)
             }))
@@ -1049,7 +1056,7 @@ impl StageGeometry<'_> {
                     return Err("entropy function must be finite and positive".into());
                 }
                 let grad: Vec<_> =
-                    parallel::map(n, |i| gradients(&self.epoch.fits[i].linear, &values))
+                    parallel::map(n, |i| gradients(&self.epoch.fits.fit(i)?.linear, &values))
                         .into_iter()
                         .collect::<Result<_>>()?;
                 let lim = parallel::map(n, |i| {
@@ -1078,7 +1085,7 @@ impl StageGeometry<'_> {
             InductionTransport3::LowDissipationPoint => {
                 Donor::CompactPoint(PotentialJet::limited_face_jets(
                     mesh,
-                    &self.epoch.fits,
+                    self.epoch.fits.full()?,
                     op.full_fits()?,
                     a,
                     FacePotential::LOW_DISSIPATION_POINT,
@@ -1192,7 +1199,9 @@ impl StageGeometry<'_> {
                 }
                 let slope = match &q_lim {
                     Some(limited) => limited[i],
-                    None => fallback_slope(mesh, i, &self.epoch.fits[i].linear, &q, limiter_faces)?,
+                    None => {
+                        fallback_slope(mesh, i, &self.epoch.fits.fit(i)?.linear, &q, limiter_faces)?
+                    }
                 };
                 Ok(primitive(std::array::from_fn(|k| {
                     q[i][k] + dot(slope[k], d)
@@ -1484,7 +1493,7 @@ impl StageGeometry<'_> {
             let kinematics = motion.cell(g.cell_ref(i)?)?;
             let u = closed.auxiliary.sample(c.centroid)?;
             let relative = sub(kinematics.centroid_velocity, u.value);
-            let fit = &self.epoch.fits[i];
+            let fit = self.epoch.fits.fit(i)?;
             let transport = match &donor {
                 Donor::Linear(limited)
                     if induction_transport == InductionTransport3::DirectionalUpwind =>

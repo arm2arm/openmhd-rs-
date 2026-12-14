@@ -145,6 +145,7 @@ pub(in super::super) enum Delivery {
     Clipped,
     Window,
     Fitted,
+    Linear,
 }
 
 #[derive(Clone, Copy)]

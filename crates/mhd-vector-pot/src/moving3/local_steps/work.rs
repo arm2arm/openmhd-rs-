@@ -58,6 +58,10 @@ pub struct MovingProfile3 {
     pub quadratic_fits: usize,
     /// True for a rank-local fit map, including a cut covering every site.
     pub local_fits: bool,
+    /// Cell/face linear fit pairs built for this drift on the rank.
+    pub linear_fits: usize,
+    /// True for the union of owned cells and locally solved face endpoints.
+    pub local_linear: bool,
     /// Number of cell-average gas polynomials fitted on this rank.
     pub gas_fits: usize,
     /// Actual team size observed inside drift.
