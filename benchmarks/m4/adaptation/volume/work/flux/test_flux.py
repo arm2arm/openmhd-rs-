@@ -8,10 +8,10 @@ from audit import DATA, HERE, LEVELS, METHODS, MOTIONS, SOURCE, measure, sha
 from modes import DX, N, V, boxes, derivative, field, xyz
 
 
-def change(text, prefix, index, value, *, last=False):
+def change(text, prefix, index, value, *, occurrence=0):
     lines = text.splitlines()
     indices = [i for i, line in enumerate(lines) if line.startswith(prefix)]
-    k = indices[-1 if last else 0]
+    k = indices[occurrence]
     row = lines[k].split()
     row[index] = value
     lines[k] = " ".join(row)
@@ -105,13 +105,17 @@ class WaveTests(unittest.TestCase):
                 measure(change(self.control, "WAVE ", 1, other), other, 1)
 
     def test_bad_flux_pressure_or_restart(self):
-        for tag, k, reason in (("MAGNETIC 0 ", 2, "gas pressure"), ("GAS 0 ", 11, "gas pressure"),
+        for tag, k, reason in (("MAGNETIC 0 ", 2, "gas pressure"), ("GAS 0 ", 11, "initial gas"),
                                ("FLOW ", 3, "periodic image"), ("FLOW ", 11, "rigid sweep"),
                                ("FLOW ", 12, "gas integrals"), ("FLOW ", 16, "gas integrals")):
             with self.assertRaisesRegex(ValueError, reason):
                 measure(change(self.control, tag, k, "5." if k != 3 else "5"), "drift-linear", 1)
+        # The opening gas is also checked against the analytic state.
+        # Damage the second sample to reach the independent pressure check.
+        with self.assertRaisesRegex(ValueError, "gas pressure"):
+            measure(change(self.control, "GAS 0 ", 11, "5.", occurrence=1), "drift-linear", 1)
         with self.assertRaisesRegex(ValueError, "restarted trajectory"):
-            measure(change(self.control, "FLOW ", 12, "1.", last=True), "drift-linear", 1)
+            measure(change(self.control, "FLOW ", 12, "1.", occurrence=-1), "drift-linear", 1)
 
     def test_incomplete_or_rescheduled_trace(self):
         with self.assertRaisesRegex(ValueError, "joint restart"):
@@ -120,8 +124,9 @@ class WaveTests(unittest.TestCase):
             measure(change(self.control, "ENDPOINT 0 ", -1, "1"), "drift-linear", 1)
         with self.assertRaisesRegex(ValueError, "face history"):
             measure(change(self.control, "FLOW ", 6, "3"), "drift-linear", 1)
-        with self.assertRaisesRegex(ValueError, "two gas clocks"):
-            measure(change(self.control, "SMOOTH ", 3, "0"), "drift-linear", 1)
+        for k, value in ((2, "2"), (3, "0"), (3, "127")):
+            with self.assertRaisesRegex(ValueError, "two gas clocks"):
+                measure(change(self.control, "SMOOTH ", k, value), "drift-linear", 1)
 
 
 if __name__ == "__main__":

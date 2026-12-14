@@ -204,7 +204,9 @@ class Trace:
 
     def transfer(self, audit, index, dt, speed):
         i, count, mixed, gcl = numbers(self.take("SMOOTH"), 4)
-        require((i, count, mixed) == (index, 2, 2*N) and 0 <= gcl <= TOL, "two gas clocks")
+        # With bins 0 and 1, each of two fine intervals has one midpoint
+        # and one closing tick. Each of N mixed x faces commits twice.
+        require((i, count, mixed) == (index, 4, 2*N) and 0 <= gcl <= TOL, "two gas clocks")
         i, event, width, posts, err = numbers(self.take("TRANSFERS"), 5)
         require((i, event, width, err) == (index, 0, 3*N, 0.), "smooth contacts")
         field = self.block("MAGNETIC", 6)
