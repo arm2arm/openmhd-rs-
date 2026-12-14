@@ -1,0 +1,285 @@
+//! Replace only the DM-DM force and energy on an evolving contact trajectory.
+//! The gas and both directions of gas-DM coupling use a single volume CIC solve.
+use super::*;
+use cosmology::Multipole;
+use mhd_io::{Decoder, Encoder};
+#[path = "../point.rs"]
+mod point;
+
+pub(super) struct Gravity {
+    method: String,
+    refinement: usize,
+    tree: Option<ParticleMesh>,
+}
+
+impl Gravity {
+    fn new(method: &str, refinement: usize) -> Result<Self> {
+        if !matches!(refinement, 1 | 2 | 4) {
+            return Err("expected refinement 1, 2 or 4".into());
+        }
+        let tree = match method {
+            "cic" | "direct" => None,
+            "tsc32" | "tsc64" => {
+                let n = if method == "tsc32" { 32 } else { 64 };
+                Some(
+                    ParticleMesh::gaussian_split_tsc(n, 1., point::EPS)?
+                        .with_octree(0., Multipole::Quadrupole)?,
+                )
+            }
+            _ => return Err("expected cic, direct, tsc32 or tsc64".into()),
+        };
+        Ok(Self {
+            method: method.into(),
+            refinement,
+            tree,
+        })
+    }
+
+    pub(super) fn dt(&self) -> f64 {
+        H / self.refinement as f64
+    }
+
+    pub(super) fn contact_index(&self) -> usize {
+        // Selected generator crosses the chain fixture's plane at this phase of H.
+        ((0.375 + 1. / 2048.) * self.refinement as f64).floor() as usize
+    }
+
+    fn pack(&self, bytes: &[u8]) -> Vec<u8> {
+        let mut w = Encoder::new();
+        w.bytes(b"volume8-live-dm-v1");
+        w.string(&self.method);
+        w.usize(self.refinement);
+        w.bytes(bytes);
+        mhd_io::seal(1, &w.finish())
+    }
+
+    fn unpack<'a>(&self, saved: &'a [u8]) -> Result<&'a [u8]> {
+        let mut r = Decoder::new(mhd_io::unseal(saved, 1)?);
+        if r.bytes()? != b"volume8-live-dm-v1"
+            || r.string()? != self.method
+            || r.usize()? != self.refinement
+        {
+            return Err("wrong live gravity method or timestep".into());
+        }
+        let state = r.bytes()?;
+        r.finish()?;
+        Ok(state)
+    }
+
+    fn tree_pairs(mesh: &ParticleMesh, dm: &[Particle]) -> Result<(f64, Vec<Vec3>)> {
+        let short = mesh.tree_short(dm, 1.)?;
+        if short.accepted_groups != 0 {
+            return Err("unexpected tree approximation in point comparison".into());
+        }
+        Ok((
+            mesh.mesh_energy(dm, 1.)?.pairs() + short.energy,
+            mesh.forces(dm, 1.)?,
+        ))
+    }
+
+    pub(super) fn evaluate(
+        &self,
+        mesh: &ParticleMesh,
+        s: &PeriodicMhd3,
+        dm: &[Particle],
+        index: usize,
+        call: usize,
+    ) -> Result<Vec<Vec3>> {
+        let g = s.geometry();
+        let assignment = mesh.volume_cic(g, volume::NODE_LIMIT)?;
+        let mass = volume::masses(s);
+        let mut f = assignment.forces(g, &mass, dm, 1.)?;
+        let e = assignment.energy(g, &mass, dm, 1.)?;
+        let mut total_u = e.deposited - e.particle_diagonal;
+        let old_u = mesh.mesh_energy(dm, 1.)?.pairs();
+        let old = mesh.forces(dm, 1.)?;
+        if old.len() != dm.len() || f.particles.len() != dm.len() || f.gas.len() != mass.len() {
+            return Err("incomplete joint force".into());
+        }
+        let (u, pair) = if self.method == "cic" {
+            // Do not perturb the original acceleration by a subtract/add round trip.
+            (old_u, old)
+        } else {
+            let (new_u, new) = match &self.tree {
+                Some(tree) => Self::tree_pairs(tree, dm)?,
+                None => point::reference(dm)?,
+            };
+            if new.len() != dm.len() {
+                return Err("incomplete pair force".into());
+            }
+            for (i, a) in f.particles.iter_mut().enumerate() {
+                for (k, component) in a.iter_mut().enumerate() {
+                    *component += new[i][k] - old[i][k];
+                }
+            }
+            total_u += new_u - old_u;
+            (new_u, new)
+        };
+        if !total_u.is_finite() || !u.is_finite() || pair.iter().flatten().any(|a| !a.is_finite()) {
+            return Err("invalid live force or potential".into());
+        }
+        for k in 0..3 {
+            let force: f64 = dm.iter().zip(&pair).map(|(p, a)| p.mass() * a[k]).sum();
+            if !force.is_finite() || force.abs() > 1e-10 {
+                return Err("nonreciprocal particle force".into());
+            }
+        }
+        println!(
+            "SAMPLE {index} {call} {:.17e} {u:.17e} {total_u:.17e}",
+            s.time()
+        );
+        for (i, p) in dm.iter().enumerate() {
+            print!("PART {i} {:.17e}", p.mass());
+            for v in p
+                .position()
+                .into_iter()
+                .chain(p.canonical_momentum())
+                .chain(f.particles[i])
+                .chain(pair[i])
+            {
+                print!(" {v:.17e}");
+            }
+            println!();
+        }
+        for (i, c) in s.cells().iter().enumerate() {
+            print!("GAS {i}");
+            for v in c
+                .conserved
+                .into_iter()
+                .chain(f.gas[i])
+                .chain([g.cells()[i].volume, s.primitives()[i].pressure])
+            {
+                print!(" {v:.17e}");
+            }
+            println!();
+        }
+        f.gas.append(&mut f.particles);
+        Ok(f.gas)
+    }
+}
+
+fn endpoint(gas: &AdaptiveSteps3, dm: &[Particle], index: usize) -> Result<()> {
+    let s = gas.synchronized();
+    let geometry = OperatorMesh3::from_validated(s.geometry())?;
+    let fits = (0..s.cells().len())
+        .map(|i| geometry.fit(i, FitOrder3::Linear))
+        .collect::<std::result::Result<Vec<_>, _>>()?;
+    let div = independent_divergence(&geometry, s.field(), &fits)?;
+    print!("ENDPOINT {index} {:.17e}", s.time());
+    for x in totals(s, dm) {
+        print!(" {x:.17e}");
+    }
+    for values in [&div.cell_ls, &div.face_mean, &div.face_limited] {
+        if values.iter().any(|x| !x.is_finite()) {
+            return Err("invalid magnetic diagnostic".into());
+        }
+        print!(
+            " {:.17e}",
+            values.iter().map(|x| x.abs()).fold(0., f64::max)
+        );
+    }
+    println!();
+    for (i, p) in dm.iter().enumerate() {
+        print!("STATE {i}");
+        for v in p.position().into_iter().chain(p.canonical_momentum()) {
+            print!(" {v:.17e}");
+        }
+        println!();
+    }
+    Ok(())
+}
+
+pub(crate) fn run_live(method: &str, refinement: usize) -> Result<()> {
+    let inject = method == "late" && refinement == 1;
+    let law = Gravity::new(if inject { "direct" } else { method }, refinement)?;
+    let dt = law.dt();
+    let mesh = ParticleMesh::new(8, 1.)?;
+    let caps = (0..27)
+        .map(|i| if i % 3 == 1 { dt / 2. } else { dt })
+        .collect();
+    let solver = trajectory::start("chain", "wave", [0.; 3])?.with_cell_step_caps(caps)?;
+    let mut gas = AdaptiveSteps3::new(solver, 8, 17)?;
+    let mut dm = initial()?;
+    println!("LIVE {method} {refinement} {dt:.17e}");
+    if inject {
+        let saved = checkpoint(&gas, &dm, None, 0)?;
+        window(&mut gas, &mut dm, &mesh, "late", 0, Some(&law))?;
+        if saved != checkpoint(&gas, &dm, None, 0)? {
+            return Err("failed live force leaked into the parent".into());
+        }
+        println!("UNCHANGED");
+        return Ok(());
+    }
+    endpoint(&gas, &dm, 0)?;
+    for index in 0..refinement {
+        window(&mut gas, &mut dm, &mesh, "live", index, Some(&law))?;
+    }
+    endpoint(&gas, &dm, refinement)?;
+    let saved = law.pack(&checkpoint(&gas, &dm, None, refinement)?);
+    let (mut restart, mut copy, sources) = joint::resume_at(law.unpack(&saved)?, refinement, H)?;
+    if sources.is_some() {
+        return Err("unexpected remap sites".into());
+    }
+    for index in refinement..2 * refinement {
+        window(&mut gas, &mut dm, &mesh, "live", index, Some(&law))?;
+    }
+    endpoint(&gas, &dm, 2 * refinement)?;
+    println!("RESUME");
+    for index in refinement..2 * refinement {
+        window(&mut restart, &mut copy, &mesh, "live", index, Some(&law))?;
+    }
+    let bytes = checkpoint(&gas, &dm, None, 2 * refinement)?;
+    if !gas.is_finished()
+        || !restart.is_finished()
+        || bytes != checkpoint(&restart, &copy, None, 2 * refinement)?
+    {
+        return Err("live gravity restart differs".into());
+    }
+    println!(
+        "MATCH {}",
+        mhd_io::digest(&[&bytes])
+            .map(|b| format!("{b:02x}"))
+            .join("")
+    );
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn restart_binds_method_and_clock() -> Result<()> {
+        let law = Gravity::new("direct", 2)?;
+        let mut data = law.pack(b"joint");
+        assert_eq!(law.unpack(&data)?, b"joint");
+        assert!(Gravity::new("cic", 2)?.unpack(&data).is_err());
+        assert!(Gravity::new("direct", 4)?.unpack(&data).is_err());
+        data[19] ^= 1;
+        assert!(law.unpack(&data).is_err());
+        assert!(Gravity::new("direct", 3).is_err());
+        assert!(Gravity::new("unknown", 1).is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn cic_control_preserves_every_original_force() -> Result<()> {
+        let run = trajectory::start("chain", "wave", [0.; 3])?;
+        let s = run.synchronized();
+        let dm = initial()?;
+        let mesh = ParticleMesh::new(8, 1.)?;
+        let old = volume::accelerations(&mesh, s, &catalog(s, &dm, None)?)?;
+        let actual = Gravity::new("cic", 1)?.evaluate(&mesh, s, &dm, 0, 0)?;
+        assert_eq!(old, actual);
+        Ok(())
+    }
+
+    #[test]
+    fn reference_rejects_periodic_softened_pairs() -> Result<()> {
+        let dm = initial()?;
+        let a = Particle::from_canonical_momentum(dm[0].id(), 1., [0.999, 0., 0.], [0.; 3])?;
+        let b = Particle::from_canonical_momentum(dm[1].id(), 1., [0.001, 0., 0.], [0.; 3])?;
+        assert!(point::reference(&[a, b]).is_err());
+        Ok(())
+    }
+}
