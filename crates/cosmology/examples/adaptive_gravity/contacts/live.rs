@@ -368,6 +368,11 @@ mod tests {
         for m in [
             "fluid-spectral",
             "fluid-spectral-g8p16",
+            "fluid-spectral-g8p8-sub1",
+            "fluid-constant-g8p16-sub1",
+            "fixed-spectral-g8p16-sub1",
+            "drift-spectral-g4p16-sub1",
+            "fluid-spectral-g8p16-sub2-sub1",
             "fluid-linear-g8p16-sub2",
             "fluid-constant-g4p8-sub2",
             "fixed-linear-g8p16d16",
@@ -380,6 +385,16 @@ mod tests {
         ] {
             assert!(smooth::Smooth::parse(m).is_err());
         }
+        let matched = law("fluid-spectral-g8p16-sub1", 2)?.pack(b"one window");
+        for (case, level) in [
+            ("fluid-spectral-g8p16-sub2", 2),
+            ("fluid-spectral-g8p16-sub1", 1),
+            ("drift-spectral-g8p16-sub1", 2),
+            ("fluid-spectral-g8p16d16-sub1", 2),
+        ] {
+            assert!(law(case, level)?.unpack(&matched).is_err());
+        }
+        assert!(run_smooth("fluid-spectral-g8p16-sub1", 1).is_err());
         assert!(run_smooth("fixed-unknown", 1).is_err());
         assert!(run_smooth("drift-spectral", 4).is_err());
         Ok(())
@@ -401,6 +416,16 @@ mod tests {
         window(&mut gas, &mut dm, &mesh, "live", 0, Some(&law))?;
         assert_eq!(gas.synchronized().time(), H);
         Ok(())
+    }
+
+    #[test]
+    fn one_mixed_window_matches_the_coarse_gas_caps_and_restarts() -> Result<()> {
+        let single = smooth::Smooth::parse("fluid-spectral-g8p16-sub1")?;
+        let double = smooth::Smooth::parse("fluid-spectral-g8p16-sub2")?;
+        let (a, pa) = single.initial(H / 2.)?;
+        let (b, pb) = double.initial(H)?;
+        assert_eq!(checkpoint(&a, &pa, None, 0)?, checkpoint(&b, &pb, None, 0)?);
+        run_smooth("fluid-spectral-g8p16-sub1", 2)
     }
 
     #[test]

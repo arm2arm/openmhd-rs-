@@ -196,8 +196,8 @@ fn window(
         return Err("unexpected hydro or force staging".into());
     }
     if let Some(case) = live.and_then(|law| law.smooth) {
-        if case.subcycle && report.events.len() != 8 {
-            return Err("expected two mixed hydro windows".into());
+        if case.windows.is_some_and(|w| report.events.len() != 4 * w) {
+            return Err("wrong number of mixed hydro windows".into());
         }
         let mut mixed = 0;
         let mut gcl = 0_f64;
@@ -205,7 +205,7 @@ fn window(
             let MovingAdvance3::Tick(tick) = event else {
                 return Err("unplanned transition in smooth control".into());
             };
-            if case.subcycle {
+            if case.windows.is_some() {
                 let e = &tick.event;
                 let n = case.gas_side.pow(3);
                 let phase = j % 4 + 1;

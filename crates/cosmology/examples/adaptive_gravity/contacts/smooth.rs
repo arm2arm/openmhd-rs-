@@ -12,34 +12,48 @@ pub(super) struct Smooth {
     pub(super) gas_side: usize,
     pub(super) force_side: usize,
     pub(super) dm_side: usize,
-    pub(super) subcycle: bool,
+    /// Registered hydro windows per force interval, or the legacy CFL schedule.
+    pub(super) windows: Option<usize>,
     motion: MeshMotion3,
     speed: f64,
 }
 
 impl Smooth {
     pub(super) fn parse(case: &str) -> Result<Self> {
-        let subcycle = case.ends_with("-sub2");
-        let name = case.strip_suffix("-sub2").unwrap_or(case);
+        let (name, windows) = if let Some(name) = case.strip_suffix("-sub2") {
+            (name, Some(2))
+        } else if let Some(name) = case.strip_suffix("-sub1") {
+            (name, Some(1))
+        } else {
+            (case, None)
+        };
         let (motion, force) = name.split_once('-').ok_or("expected motion-force")?;
         // Keep the original names (including their checkpoint bytes) for 4³.
         // Each extended case fixes the particle lattice independently of PM.
         let (force, gas_side, force_side, dm_side) = match force.split_once('-') {
-            None if !subcycle => (force, 4, 4, 4),
+            None if windows.is_none() => (force, 4, 4, 4),
             Some((f, "g4p8")) => (f, 4, 8, 8),
             Some((f, "g4p16")) => (f, 4, 16, 8),
             Some((f, "g8p8")) => (f, 8, 8, 8),
             Some((f, "g8p16")) => (f, 8, 16, 8),
-            Some((f, "g8p8d16")) if subcycle => (f, 8, 8, 16),
-            Some((f, "g8p16d16")) if subcycle => (f, 8, 16, 16),
+            Some((f, "g8p8d16")) if windows.is_some() => (f, 8, 8, 16),
+            Some((f, "g8p16d16")) if windows.is_some() => (f, 8, 16, 16),
             _ => return Err("unregistered smooth grids".into()),
         };
+        if windows == Some(1)
+            && (gas_side != 8
+                || force_side != 16
+                || force != "spectral"
+                || !matches!(motion, "fluid" | "drift"))
+        {
+            return Err("unregistered fixed-cadence comparison".into());
+        }
         let (speed, motion) = match motion {
             "fixed" => (0., MeshMotion3::Prescribed),
             "drift" => (0.125, MeshMotion3::Prescribed),
             // Same initial staging as drift. Reselect the plane speeds from
             // the kicked gas at the opening of each mixed hydro window.
-            "fluid" if subcycle && force == "spectral" => (
+            "fluid" if windows.is_some() && force == "spectral" => (
                 0.125,
                 MeshMotion3::Planes(LloydConfig3 {
                     iterations: 1,
@@ -57,7 +71,7 @@ impl Smooth {
         Ok(Self {
             speed,
             motion,
-            subcycle,
+            windows,
             rule,
             gas_side,
             force_side,
@@ -70,9 +84,12 @@ impl Smooth {
     }
 
     pub(super) fn initial(self, h: f64) -> Result<(AdaptiveSteps3, Vec<Particle>)> {
-        // Keep the gravity interval fixed. Two half-size gas windows
-        // fit under the 8³ CFL ceiling and each carries two gas bins.
-        let h = if self.subcycle { h / 2. } else { h };
+        // Compare H with two gas windows against H/2 with one. Both
+        // keep the gas caps and plane velocity refresh at identical times.
+        if self.windows == Some(1) && h != H / 2. {
+            return Err("one mixed window requires the H/2 force interval".into());
+        }
+        let h = h / self.windows.unwrap_or(1) as f64;
         let domain = Domain3 {
             anchor: [0.; 3],
             width: [1.; 3],
