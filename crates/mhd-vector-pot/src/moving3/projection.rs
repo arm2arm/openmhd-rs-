@@ -2,7 +2,9 @@
 use super::*;
 use mhd_core::cross;
 
+mod distributed;
 mod spectral;
+pub(super) use distributed::Partitioned;
 use spectral::PeriodicScreen;
 
 pub(super) struct ScreenedCurl {
@@ -180,41 +182,84 @@ impl ScreenedCurl {
             std::array::from_fn(|k| y[k] + (scale * self.diagonal[i][k]) * x[i][k])
         });
     }
+
+    pub(super) fn uses_fourier(&self) -> bool {
+        self.periodic.is_some()
+    }
+}
+
+impl Normal for ScreenedCurl {
+    fn screen(&self) -> &ScreenedCurl {
+        self
+    }
+    fn global(&self, i: usize) -> usize {
+        i
+    }
+    fn product(&self, a: &[Vec3], b: &[Vec3]) -> Result<f64> {
+        Ok(inner(a, b))
+    }
+    fn direct(&self, x: &[Vec3]) -> Result<Vec<Vec3>> {
+        Ok(self.curl(x))
+    }
+    fn adjoint(&self, x: &[Vec3]) -> Result<Vec<Vec3>> {
+        Ok(self.dual(x))
+    }
+    fn apply_normal(&self, x: &[Vec3], weighted: &mut [Vec3], out: &mut [Vec3]) -> Result<()> {
+        self.normal_into(x, weighted, out);
+        Ok(())
+    }
+    fn check(&self, valid: bool) -> Result<bool> {
+        Ok(valid)
+    }
+}
+
+/// The local and rank-partitioned operators use the same recurrence,
+/// convergence checks, residual replacement and optional second solve.
+pub(super) trait Normal {
+    fn screen(&self) -> &ScreenedCurl;
+    fn global(&self, i: usize) -> usize;
+    fn product(&self, a: &[Vec3], b: &[Vec3]) -> Result<f64>;
+    fn direct(&self, x: &[Vec3]) -> Result<Vec<Vec3>>;
+    fn adjoint(&self, x: &[Vec3]) -> Result<Vec<Vec3>>;
+    fn apply_normal(&self, x: &[Vec3], weighted: &mut [Vec3], out: &mut [Vec3]) -> Result<()>;
+    fn check(&self, valid: bool) -> Result<bool>;
     fn residual_norm(
         &self,
         x: &[Vec3],
         b: &[Vec3],
         weighted: &mut [Vec3],
         work: &mut [Vec3],
-    ) -> f64 {
-        self.normal_into(x, weighted, work);
+    ) -> Result<f64> {
+        self.apply_normal(x, weighted, work)?;
         for (value, &rhs) in work.iter_mut().zip(b) {
             *value = sub(rhs, *value);
         }
-        inner(work, work).sqrt()
+        Ok(self.product(work, work)?.sqrt())
     }
     fn precondition_into(&self, x: &[Vec3], output: &mut [Vec3]) {
-        for (i, ((slot, r), &column)) in output.iter_mut().zip(x).zip(&self.diagonal).enumerate() {
-            let d = self.screen_scales.as_ref().map_or(column, |scales| {
-                column.map(|value| value + scales[i] * value)
-            });
+        for (k, (slot, r)) in output.iter_mut().zip(x).enumerate() {
+            let i = self.global(k);
+            let column = self.screen().diagonal[i];
+            let d = self
+                .screen()
+                .screen_scales
+                .as_ref()
+                .map_or(column, |scales| {
+                    column.map(|value| value + scales[i] * value)
+                });
             *slot = std::array::from_fn(|k| if d[k] == 0. { 0. } else { r[k] / d[k] });
         }
     }
-    pub(super) fn correction(
-        &self,
-        defect: &[Vec3],
-        interval: f64,
-    ) -> Result<(Vec<Vec3>, SolveReport)> {
+    fn correction(&self, defect: &[Vec3], interval: f64) -> Result<(Vec<Vec3>, SolveReport)> {
         let (mut correction, report) = self.solve(defect, interval)?;
-        if self.method == InductionCorrection3::Screened {
+        if self.screen().method == InductionCorrection3::Screened {
             return Ok((correction, report));
         }
         // Both normal solves use the same SPD operator. The second RHS is
         // the physical target remaining after the first curl increment.
         let remaining: Vec<_> = defect
             .iter()
-            .zip(self.curl(&correction))
+            .zip(self.direct(&correction)?)
             .map(|(&error, actual)| sub(error.map(|x| interval * x), actual))
             .collect();
         let (increment, next) = self.solve(&remaining, 1.)?;
@@ -233,17 +278,17 @@ impl ScreenedCurl {
 
     fn solve(&self, defect: &[Vec3], interval: f64) -> Result<(Vec<Vec3>, SolveReport)> {
         let b: Vec<_> = self
-            .dual(defect)
+            .adjoint(defect)?
             .into_iter()
             .map(|v| v.map(|x| interval * x))
             .collect();
-        let norm = inner(&b, &b).sqrt();
-        if !norm.is_finite()
-            || b.iter()
-                .flatten()
-                .zip(self.diagonal.iter().flatten())
-                .any(|(&x, &d)| d == 0. && x != 0.)
-        {
+        let norm = self.product(&b, &b)?.sqrt();
+        let consistent = b.iter().enumerate().all(|(i, row)| {
+            row.iter()
+                .zip(self.screen().diagonal[self.global(i)])
+                .all(|(&x, d)| d != 0. || x == 0.)
+        });
+        if !norm.is_finite() || !self.check(consistent)? {
             return Err("inconsistent screened induction RHS".into());
         }
         let mut x = vec![[0.; 3]; b.len()];
@@ -259,11 +304,11 @@ impl ScreenedCurl {
         }
         let mut weighted = vec![[0.; 3]; b.len()];
         let mut hp = vec![[0.; 3]; b.len()];
-        if let Some(periodic) = &self.periodic {
+        if let Some(periodic) = &self.screen().periodic {
             periodic.solve(&b, &mut x);
             // Certify the result against the assembled sparse operator.
             // Geometry and reconstruction roundoff can break convolution symmetry.
-            let true_residual = self.residual_norm(&x, &b, &mut weighted, &mut hp) / norm;
+            let true_residual = self.residual_norm(&x, &b, &mut weighted, &mut hp)? / norm;
             if true_residual <= SOLVE_TOLERANCE {
                 return Ok((
                     x,
@@ -280,10 +325,10 @@ impl ScreenedCurl {
         let mut p = vec![[0.; 3]; b.len()];
         let mut z = vec![[0.; 3]; b.len()];
         self.precondition_into(&r, &mut p);
-        let mut rz = inner(&r, &p);
-        for iterations in 1..=24 * b.len() {
-            self.normal_into(&p, &mut weighted, &mut hp);
-            let curvature = inner(&p, &hp);
+        let mut rz = self.product(&r, &p)?;
+        for iterations in 1..=24 * self.screen().rows.len() {
+            self.apply_normal(&p, &mut weighted, &mut hp)?;
+            let curvature = self.product(&p, &hp)?;
             if !(curvature.is_finite() && curvature > 0. && rz.is_finite() && rz > 0.) {
                 return Err("invalid screened induction curvature".into());
             }
@@ -292,17 +337,17 @@ impl ScreenedCurl {
                 x[i] = axpy(x[i], alpha, p[i]);
                 r[i] = axpy(r[i], -alpha, hp[i]);
             }
-            if inner(&r, &r).sqrt() <= SOLVE_TOLERANCE * norm {
-                let true_residual = self.residual_norm(&x, &b, &mut weighted, &mut hp) / norm;
+            if self.product(&r, &r)?.sqrt() <= SOLVE_TOLERANCE * norm {
+                let true_residual = self.residual_norm(&x, &b, &mut weighted, &mut hp)? / norm;
                 if !true_residual.is_finite() || true_residual > 1e-9 {
                     return Err("screened induction true residual exceeds tolerance".into());
                 }
-                if self.require_true_residual && true_residual > SOLVE_TOLERANCE {
+                if self.screen().require_true_residual && true_residual > SOLVE_TOLERANCE {
                     // Recursive CG residuals can round below the target
                     // before the recomputed residual does. Restart from b-Hx.
                     r.copy_from_slice(&hp);
                     self.precondition_into(&r, &mut p);
-                    rz = inner(&r, &p);
+                    rz = self.product(&r, &p)?;
                     continue;
                 }
                 return Ok((
@@ -315,7 +360,7 @@ impl ScreenedCurl {
                 ));
             }
             self.precondition_into(&r, &mut z);
-            let next = inner(&r, &z);
+            let next = self.product(&r, &z)?;
             for (direction, &v) in p.iter_mut().zip(&z) {
                 *direction = axpy(v, next / rz, *direction);
             }
@@ -416,6 +461,40 @@ mod tests {
     }
 
     #[test]
+    fn partitioned_screen_preserves_actions_true_residual_and_second_solve() -> Result<()> {
+        let layout = parallel::layout::LocalLayout(NonZeroUsize::MIN);
+        let (mut screen, defect) = shuffled_uniform_screen();
+        let indices: Vec<_> = (0..defect.len()).collect();
+        let owners = vec![0; indices.len()];
+        assert!(Partitioned::new(&screen, &layout, &owners, &indices, 0).is_err());
+        screen.periodic = None;
+        screen.require_true_residual = true;
+        assert!(Partitioned::new(&screen, &layout, &owners, &indices[1..], 0).is_err());
+        let distributed = Partitioned::new(&screen, &layout, &owners, &indices, 0)?;
+        let words = |v: &[Vec3]| v.iter().flatten().map(|x| x.to_bits()).collect::<Vec<_>>();
+        assert_eq!(
+            words(&distributed.direct(&defect)?),
+            words(&screen.curl(&defect))
+        );
+        assert_eq!(
+            words(&distributed.adjoint(&defect)?),
+            words(&screen.dual(&defect))
+        );
+        for interval in [0., 1. / 32.] {
+            let (expected, check) = screen.correction(&defect, interval)?;
+            let (z, r) = distributed.correction(&defect, interval)?;
+            assert_eq!(words(&z), words(&expected));
+            assert_eq!(r.iterations, check.iterations);
+            assert_eq!(r.rhs_norm.to_bits(), check.rhs_norm.to_bits());
+            assert_eq!(r.true_residual.to_bits(), check.true_residual.to_bits());
+        }
+        let mut bad = defect;
+        bad[3][2] = f64::NAN;
+        assert!(distributed.correction(&bad, 1.).is_err());
+        Ok(())
+    }
+
+    #[test]
     fn periodic_screen_matches_cg_on_shuffled_owners() {
         let (mut screen, defect) = shuffled_uniform_screen();
         let (direct, direct_report) = screen.correction(&defect, 1. / 32.).unwrap();
@@ -500,6 +579,15 @@ mod tests {
             .map(|i| std::array::from_fn(|k| ((7 * i + 11 * k + 1) % 19) as f64 / 16. - 9. / 16.))
             .collect();
         let dt = 1. / 32.;
+        let slots: Vec<_> = (0..sites.len()).collect();
+        let subset = [0, 3, 7, 18, 26];
+        let reference = stage.field(&mesh, &target).unwrap();
+        let local = stage
+            .partial_field(&mesh, &subset, &slots, &target)
+            .unwrap();
+        for (k, i) in subset.into_iter().enumerate() {
+            assert_eq!(local[k].map(f64::to_bits), reference[i].map(f64::to_bits));
+        }
         let (z, solve) = screen.correction(&target, dt).unwrap();
         let physical: Vec<_> = direct
             .apply(&mesh, &motion, &z)

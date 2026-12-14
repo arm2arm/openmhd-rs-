@@ -268,6 +268,56 @@ impl SharedFaceCurl3 {
         let (left, right) = (jet(l), jet(r));
         std::array::from_fn(|k| 0.5 * evaluate(&left[k], &bl) + 0.5 * evaluate(&right[k], &br))
     }
+    /// Evaluate only the requested curl rows from a compact set of
+    /// potential samples. Degrees of freedom are reused across images.
+    pub(crate) fn partial_field(
+        &self,
+        ids: &[usize],
+        slots: &[usize],
+        rows: &[Vec3],
+    ) -> Result<Vec<Vec3>, FitError3> {
+        let mut jets = BTreeMap::new();
+        let mut out = Vec::with_capacity(ids.len());
+        for &i in ids {
+            let mut value = [0.; 3];
+            for &(j, forward) in self.mesh.incidences(i) {
+                let f = &self.mesh.faces()[j];
+                let r = f.right.ok_or(FitError3::UnsupportedBoundary)?;
+                if f.left == r {
+                    continue;
+                }
+                for end in [f.left, r] {
+                    if let std::collections::btree_map::Entry::Vacant(slot) = jets.entry(end) {
+                        if self.fits[end]
+                            .owners
+                            .iter()
+                            .any(|&p| slots[p] >= rows.len())
+                        {
+                            return Err(FitError3::InvalidSample);
+                        }
+                        slot.insert(self.jet(end, |p| rows[slots[p]])?);
+                    }
+                }
+                let flux = cross(
+                    f.normal.map(|n| n * f.area),
+                    self.face_value(j, |p| jets[&p]),
+                );
+                for (v, x) in value.iter_mut().zip(flux) {
+                    if forward {
+                        *v += x;
+                    } else {
+                        *v -= x;
+                    }
+                }
+            }
+            out.push(value.map(|x| x / self.mesh.cells()[i].volume));
+        }
+        if finite(&out) {
+            Ok(out)
+        } else {
+            Err(FitError3::NonFinite)
+        }
+    }
     /// Owner-only jet recovery followed by one area-average A per canonical shared face.
     /// All receivers use exactly the same face value on the two opposite incidences.
     pub fn apply_on<L: parallel::layout::Layout>(

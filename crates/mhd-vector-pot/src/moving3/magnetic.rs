@@ -148,6 +148,19 @@ impl MagneticStage {
         })
     }
 
+    pub(super) fn partial_field(
+        &self,
+        support: &SupportedGeometry3,
+        ids: &[usize],
+        slots: &[usize],
+        rows: &[Vec3],
+    ) -> Result<Vec<Vec3>> {
+        Ok(match &self.curl {
+            Curl::Quadratic(op) => op.field().partial_field(ids, slots, rows)?,
+            Curl::Cubic { op, .. } => op.partial_field(support, &self.rates, ids, slots, rows)?,
+        })
+    }
+
     pub(super) fn rate(&self, support: &SupportedGeometry3, a: &[Vec3]) -> Result<Vec<Vec3>> {
         Ok(match &self.curl {
             Curl::Quadratic(op) => op.apply(support, &self.rates, a)?,

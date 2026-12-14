@@ -313,6 +313,55 @@ impl MovingCubicFaceCurl3 {
         self.evaluate::<true>(geometry, motion.polygon(), samples)
     }
 
+    /// Follow the face order and the interpolation arithmetic of
+    /// evaluate::<false>, restricted to locally requested cells.
+    pub(crate) fn partial_field(
+        &self,
+        geometry: &SupportedGeometry3,
+        motion: &PrescribedPolygonRates3,
+        ids: &[usize],
+        slots: &[usize],
+        rows: &[Vec3],
+    ) -> Result<Vec<Vec3>, FitError3> {
+        self.check_motion(geometry, motion)?;
+        let mut local = vec![None; self.cells.len()];
+        for (k, &i) in ids.iter().enumerate() {
+            local[i] = Some(k);
+        }
+        let mut field = vec![[0.; 3]; ids.len()];
+        for f in &self.faces {
+            if local[f.left].is_none() && local[f.right].is_none() {
+                continue;
+            }
+            let mut flux = [0.; 3];
+            if f.surface != [0.; 3] {
+                let mut a = [0.; 3];
+                for &(j, [w, _]) in &f.weights {
+                    let sample = rows.get(slots[j]).ok_or(FitError3::InvalidSample)?;
+                    for (v, &x) in a.iter_mut().zip(sample) {
+                        *v += w * x;
+                    }
+                }
+                flux = cross(f.surface, a);
+            }
+            for (k, x) in flux.into_iter().enumerate() {
+                if let Some(i) = local[f.left] {
+                    field[i][k] += x;
+                }
+                if let Some(i) = local[f.right] {
+                    field[i][k] -= x;
+                }
+            }
+        }
+        for (v, &i) in field.iter_mut().zip(ids) {
+            *v = v.map(|x| x / self.cells[i].0);
+        }
+        if field.iter().flatten().all(|v| v.is_finite()) {
+            Ok(field)
+        } else {
+            Err(FitError3::NonFinite)
+        }
+    }
     pub(crate) fn apply_field(
         &self,
         geometry: &SupportedGeometry3,

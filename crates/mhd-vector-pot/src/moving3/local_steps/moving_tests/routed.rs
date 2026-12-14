@@ -33,7 +33,10 @@ impl Layout for Fault {
             let code = rows[0][16];
             if matches!(
                 (self.0.get(), code),
-                ("field checksum", 1) | ("fold checksum", 2) | ("parent checksum", 3)
+                ("field checksum", 1)
+                    | ("fold checksum", 2)
+                    | ("parent checksum", 3)
+                    | ("summary checksum", 4)
             ) {
                 rows[0][32] ^= 1;
             }
@@ -51,6 +54,12 @@ impl Layout for Fault {
     {
         let mut rows = LocalLayout(self.ranks()).halo_rows(stage, plan, compute)?;
         match (stage, self.0.get()) {
+            ("screen-row", "bad action") | ("screen-products", "bad product") => {
+                rows.pop_first();
+            }
+            ("screen-column", "bad transpose") | ("screen-sum", "bad sum") => {
+                rows.first_entry().unwrap().get_mut()[0] = f64::NAN;
+            }
             ("moving-gas", "gas clock") => rows.get_mut(&0).unwrap()[1] += 1.,
             ("moving-gas", "gas energy") => rows.get_mut(&0).unwrap()[6] = f64::NAN,
             ("moving-fold", "bad pressure") => rows.get_mut(&0).unwrap()[11] = -1.,
@@ -242,5 +251,55 @@ fn compact_gas_stencil_matches_lloyd_with_pending_restart() -> Result<()> {
                 .distribute_stencils(&layout, None)?;
         }
     }
+    Ok(())
+}
+
+#[test]
+fn partitioned_projection_rejects_bad_actions_and_recovers() -> Result<()> {
+    let layout = Fault(Cell::new(""));
+    let mut serial = mixed(cloud(false, false)?, MeshMotion3::Prescribed, DT)?;
+    let parent = serial.checkpoint_bytes(&[])?;
+    let mut run = MovingSteps3::from_checkpoint(&parent)?
+        .0
+        .distribute_projection(&layout, None)?;
+    for fault in [
+        "summary checksum",
+        "bad action",
+        "bad product",
+        "bad transpose",
+        "bad sum",
+    ] {
+        layout.0.set(fault);
+        assert!(run.advance().is_err(), "{fault}");
+        assert_eq!(run.checkpoint_bytes(&[])?, parent);
+    }
+    layout.0.set("");
+    while !serial.is_finished() {
+        assert_eq!(run.advance()?, serial.advance()?);
+        assert_eq!(run.checkpoint_bytes(&[])?, serial.checkpoint_bytes(&[])?);
+    }
+    Ok(())
+}
+
+#[test]
+fn owner_projection_restarts_with_pending_ledger() -> Result<()> {
+    let layout = LocalLayout(NonZeroUsize::new(2).unwrap());
+    let mut serial = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;
+    let mut run = MovingSteps3::from_checkpoint(&serial.checkpoint_bytes(&[])?)?
+        .0
+        .distribute_projection(&layout, None)?;
+    let mut resumed = false;
+    while !serial.is_finished() {
+        assert_eq!(run.advance()?, serial.advance()?);
+        let bytes = run.checkpoint_on_rank(&[], 0)?.unwrap();
+        assert_eq!(bytes, serial.checkpoint_bytes(&[])?);
+        if run.local_pending_cells() > 0 {
+            run = MovingSteps3::from_checkpoint(&bytes)?
+                .0
+                .distribute_projection(&layout, None)?;
+            resumed = true;
+        }
+    }
+    assert!(resumed);
     Ok(())
 }
