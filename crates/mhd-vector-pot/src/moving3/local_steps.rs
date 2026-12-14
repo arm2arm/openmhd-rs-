@@ -542,7 +542,7 @@ impl Hierarchy {
     }
 
     fn advance(&mut self, sim: &mut PeriodicMhd3) -> Result<LocalEvent3> {
-        self.advance_on(sim, None, None, None, None)
+        self.advance_on(sim, None, None, None, None, None)
     }
 
     fn advance_on(
@@ -552,15 +552,30 @@ impl Hierarchy {
         ranks: Option<&dyn parallel::layout::Exchange>,
         mut transfers: Option<&mut MovingTransfers3>,
         mapping: Option<&mut CellMap>,
+        transport: Option<&dyn stage::routing::Transport>,
     ) -> Result<LocalEvent3> {
         let local = mapping.as_deref();
         let ticks = self.clock.ticks();
         let tick = self.tick + (ticks >> (self.schedule.finest + 1));
         let synchronized = tick == ticks;
+        let incident = local.and_then(|m| m.incident.as_ref());
+        let route = match (incident, transport, local) {
+            (Some(set), Some(layout), Some(m)) if transfers.is_none() => {
+                Some(stage::routing::Route {
+                    transport: layout,
+                    cells: &m.owner,
+                    incident: set,
+                    tick,
+                })
+            }
+            (None, None, _) => None,
+            _ => return Err("inconsistent moving face routing".into()),
+        };
+        let face_slot = |j| incident.map_or(Some(j), |set| set.slot(j));
         let time = self.clock.stage(tick)?.time_arg;
         let dt = self.clock.interval(self.tick, tick)?.step_arg;
         if let Some(path) = moving.as_deref_mut() {
-            path.drift(sim, self.elapsed(tick)?, dt)?;
+            path.drift(sim, self.elapsed(tick)?, dt, incident)?;
         }
         let epoch = Arc::clone(moving.as_deref().map_or(&sim.epoch, |path| &path.epoch));
         let cell_stride = |i: usize| ticks >> self.schedule.bins[i];
@@ -589,31 +604,40 @@ impl Hierarchy {
             };
             if tick % stride == 0 {
                 let width = self.elapsed(stride)?;
-                self.face_sample[j].post(
-                    owners.map(slot),
-                    (tick, stride, width),
-                    &mut self.face_cursor[j],
-                    &mut self.pending,
-                )?;
-                if let Some(path) = moving.as_deref_mut() {
+                if let Some(s) = face_slot(j) {
+                    self.face_sample[s].post(
+                        owners.map(slot),
+                        (tick, stride, width),
+                        &mut self.face_cursor[j],
+                        &mut self.pending,
+                    )?;
+                } else {
+                    // Keep the global timing witness. Both the flux and
+                    // its integrated metric live on the subscribers.
+                    self.face_cursor[j] = tick;
+                }
+                if let (Some(path), Some(s)) = (moving.as_deref_mut(), face_slot(j)) {
                     let (correction, volume) =
-                        path.scatter(j, owners.map(slot), width, &mut self.pending, true);
+                        path.scatter(s, owners.map(slot), width, &mut self.pending, true);
                     if let Some(book) = transfers.as_deref_mut() {
                         let key = path.epoch.support.geometry().faces()[j].key;
                         let flux = std::array::from_fn(|k| {
-                            width * self.face_sample[j].flux[k] + correction[k]
+                            width * self.face_sample[s].flux[k] + correction[k]
                         });
                         book.entry(key).or_default().post(flux, volume)?;
                     }
                 }
-                if let Some(right) = self.face_sample[j].post_shock_right {
+                if let Some(right) = face_slot(j).and_then(|s| self.face_sample[s].post_shock_right)
+                {
                     self.shocked[owners[usize::from(right)]] = true;
                     shadow_shocks[owners[usize::from(right)]] = true;
                 }
                 committed_faces += 1;
                 committed_mixed_faces +=
                     usize::from(self.schedule.bins[owners[0]] != self.schedule.bins[owners[1]]);
-            } else if let Some(right) = self.face_sample[j].post_shock_right {
+            } else if let Some(right) =
+                face_slot(j).and_then(|s| self.face_sample[s].post_shock_right)
+            {
                 shadow_shocks[owners[usize::from(right)]] = true;
             }
             if sample_due(stride) {
@@ -624,14 +648,17 @@ impl Hierarchy {
         for (j, &owners) in self.schedule.faces.iter().enumerate() {
             let elapsed = tick - self.face_cursor[j];
             if elapsed != 0 {
-                self.face_sample[j].scatter(
+                let Some(s) = face_slot(j) else {
+                    continue;
+                };
+                self.face_sample[s].scatter(
                     owners.map(slot),
                     self.elapsed(elapsed)?,
                     &mut shadow_pending,
                 );
                 if let Some(path) = moving.as_deref_mut() {
                     path.scatter(
-                        j,
+                        s,
                         owners.map(slot),
                         self.elapsed(elapsed)?,
                         &mut shadow_pending,
@@ -761,6 +788,7 @@ impl Hierarchy {
                     entropy,
                     ranks,
                     None,
+                    route,
                     |_, _| {},
                 )
             } else {
@@ -773,6 +801,7 @@ impl Hierarchy {
                     entropy,
                     ranks,
                     sparse_hydro.then_some(sample_faces.as_slice()),
+                    route,
                     |_, _| {},
                 )
             };
@@ -789,11 +818,17 @@ impl Hierarchy {
             }
             for &j in &sample_faces {
                 let [l, r] = self.schedule.faces[j];
-                let mut sample = FaceSample::at(rates, j, tick);
+                let Some(s) = face_slot(j) else {
+                    continue;
+                };
+                if let Some(path) = moving.as_deref_mut() {
+                    path.sample(rates, &closed, j, s)?;
+                }
+                let mut sample = FaceSample::at(rates, if synchronized { j } else { s }, tick);
                 if shared && cell_stride(l) == ticks && cell_stride(r) == ticks {
                     // This face retains the initial rate until the second
                     // fine midpoint. Mixed faces always use the faster rule.
-                    let start = self.face_sample[j];
+                    let start = self.face_sample[s];
                     if start.midpoint_tick != 0 || tick != 3 * (ticks / 4) {
                         return Err("invalid slow face quadrature".into());
                     }
@@ -801,10 +836,7 @@ impl Hierarchy {
                         std::array::from_fn(|k| slow_average(start.flux[k], sample.flux[k]));
                     sample.midpoint_tick = ticks / 2;
                 }
-                self.face_sample[j] = sample;
-                if let Some(path) = moving.as_deref_mut() {
-                    path.sample(rates, &closed, j)?;
-                }
+                self.face_sample[s] = sample;
             }
             if projection_due && sparse_hydro {
                 if rates.defect.iter().chain(&rates.raw).any(|&v| v != [0.; 3])

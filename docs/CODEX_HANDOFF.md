@@ -2,6 +2,20 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## MPI moving windows, 14 December 2026 UTC
+
+The [retained owner comparison](../benchmarks/m4/moving-bins/owners/balance/README.md)
+checks cell load at synchronization. The 15% trigger in the example
+charges scheduled commits. Face work is assigned at each sweep.
+The [routed stage and single checkpoint writer](../benchmarks/m4/moving-bins/owners/halo/README.md)
+keep the same policy. On 48 ranks a wave with a change of fast cells
+used 126.3 MiB of nonlocal payload including the checkpoint checks,
+down from 276.8 MiB. Runtime and peak memory did not improve.
+Keep these paths opt-in. The common predictor and cell rates accounted
+for 79.6% of the routed advance payload. Check those dependencies and
+the global geometry before changing the load threshold. Repeat the
+pending restart and fault tests after every change of ownership format.
+
 ## Reciprocal particle work, 14 December 2026 UTC
 
 The [pair decomposition](../benchmarks/m4/adaptation/volume/work/PAIR_RESULTS.md)

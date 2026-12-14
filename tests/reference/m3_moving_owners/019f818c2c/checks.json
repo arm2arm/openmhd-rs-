@@ -1,0 +1,85 @@
+{
+  "archives": {
+    "2120": {
+      "faces": 1536,
+      "max_budget": 6.223977562292508e-15,
+      "max_gcl": 4.350821010469772e-14,
+      "max_projection": 9.983319571724546e-12,
+      "mode": "switch",
+      "problem": "wave",
+      "sha256": "1acf9fa0fa6c2c440e2887c51ae457715f9ce36e4bde9084f0d91c277f0622a4",
+      "summary_sha256": "8012ef4074ba65eda36e4fd2940a56e782b6682f86945660c9480b079e7207ad",
+      "ticks": 16
+    },
+    "2121": {
+      "faces": 1536,
+      "max_budget": 6.223977562292508e-15,
+      "max_gcl": 4.350821010469772e-14,
+      "max_projection": 9.983319571724546e-12,
+      "mode": "switch",
+      "problem": "wave",
+      "sha256": "7b7719719ff123f429258d16ce5eb51e15d2bc8b8fdc382e2e9d12787be521d4",
+      "summary_sha256": "58c70f4be452d91561322def43625a2344be6eb8005c821306ed21297e5f9d59",
+      "ticks": 16
+    }
+  },
+  "binary": "ee0cc03afd10c81c50f5511cd0058372deaadaf2d5096abad77641141093a7c2",
+  "cross_build": {
+    "job": 2122,
+    "sha256": "1f73317fec76e2284418a0f46230e3ce95368346b38831b640c63158aa148b98"
+  },
+  "mpi": {
+    "example_clippy": "e4db32c03bb7a192ac4b97ab116b1454ccf7d8f37100939642413f09499f36f6",
+    "failed": 0,
+    "ignored": 0,
+    "job": 2118,
+    "passed": 25,
+    "profile": "release, all targets and features",
+    "sha256": "47f3f63f558712cd0b872abec8f279db4570210a60370a4dce08866f18edf546",
+    "tools": [
+      "rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-4.el9_9)",
+      "cargo 1.97.1 (c980f4866 2026-06-30) (Red Hat 1.97.1-4.el9_9)",
+      "mpirun (Open MPI) 5.0.10"
+    ]
+  },
+  "retry": {
+    "binary": "271c7ab0cff7c8ebd04abd8e9cc50befa981731074437cae2538bde18a9dc8e1",
+    "build": 2118,
+    "clippy": "e4db32c03bb7a192ac4b97ab116b1454ccf7d8f37100939642413f09499f36f6",
+    "job": 2119,
+    "nodes": 2,
+    "results": [
+      "PASSED 0 face rate history writer retry",
+      "PASSED 1 face rate history writer retry",
+      "PASSED 2 face rate history writer retry",
+      "PASSED 3 face rate history writer retry"
+    ],
+    "source": "019f818c2ccd306e8fa8b714ec7a065e4c0c6220",
+    "source_tar_gz": "3259a449c50bad6a0439725d582405a4493b5220747fdc0a933f014104b28ead"
+  },
+  "runner": "871aa85723862a753803b9dadd6fac4668beca321d56977a61dbc73257fc07cc",
+  "runner_source": "6752223ba8e0a911cae4dcca1e379b78aad89abb",
+  "source": "019f818c2ccd306e8fa8b714ec7a065e4c0c6220",
+  "source_tar_gz": "3259a449c50bad6a0439725d582405a4493b5220747fdc0a933f014104b28ead",
+  "sources": {
+    "benchmarks/cosmology/planar-gas/slurm/affinity.py": "4708009147c30a053045527737d739bced9e4e5d3f850135b691572b2e59b8de",
+    "benchmarks/m4/moving-bins/owners/audit.py": "6c0de607df7a07264779d82674226ed00de789c296935c1cbdebad49fd16d061",
+    "benchmarks/m4/moving-bins/owners/halo/PLAN.md": "8ad3df63dcf56de49988431a76fba7c3da8f8b7aec2ae254623850b049cc6667",
+    "benchmarks/m4/moving-bins/owners/halo/WRITER_PLAN.md": "b2f55f208d8e125978b99b254953815ad30a758e685dfc173346da0706cb886a",
+    "benchmarks/m4/moving-bins/owners/halo/check_images.py": "d18964ea1cd83107c6ed9cdb37027d552c955748f35182f120f38725cbecd2c6",
+    "benchmarks/m4/moving-bins/owners/halo/run.py": "871aa85723862a753803b9dadd6fac4668beca321d56977a61dbc73257fc07cc",
+    "benchmarks/m4/moving-bins/owners/halo/verify.py": "f1523815fb660f8398e5022da23168c6c483402af5c49c6ca68c9050c335a289"
+  },
+  "workspace": {
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+    "failed": 0,
+    "ignored": 10,
+    "job": 2117,
+    "passed": 909,
+    "profiles": "test opt-level=1 with debug assertions and overflow checks",
+    "rust": "rustc 1.85.1 (4eb161250 2025-03-15)",
+    "sha256": "eea6e411a5ddb47a30696d39e68ba0a848df67b2c7ef2459b319b9f64031ea0b",
+    "source": "674a8214e8ccccf4248670485d6f12956baab7ba",
+    "source_tar_gz": "b264305ee6f00f68e55ad0859178e764ff5d5a79de4d7fcdd412d8ac015fc785"
+  }
+}

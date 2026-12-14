@@ -34,6 +34,7 @@ pub struct BalanceReport3 {
 
 pub(in super::super) struct Placement {
     pub rank: usize,
+    pub routed: bool,
     pub policy: Option<BalancePolicy3>,
     /// Only a synchronized mixed window can supply the next placement.
     pub previous: Option<([u8; 32], Vec<usize>)>,
@@ -41,9 +42,10 @@ pub(in super::super) struct Placement {
 }
 
 impl Placement {
-    pub(super) fn initial(rank: usize, policy: Option<BalancePolicy3>) -> Self {
+    pub(super) fn initial(rank: usize, policy: Option<BalancePolicy3>, routed: bool) -> Self {
         Self {
             rank,
+            routed,
             policy,
             previous: None,
             committed: 0,

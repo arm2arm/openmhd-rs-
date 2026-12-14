@@ -1,0 +1,114 @@
+{
+  "archives": {
+    "2110": {
+      "faces": 1536,
+      "max_budget": 6.223977562292508e-15,
+      "max_gcl": 4.350821010469772e-14,
+      "max_projection": 9.983319571724546e-12,
+      "mode": "switch",
+      "problem": "wave",
+      "sha256": "fa3e431f9c75256683c3bd99d192a1a3c86900cad45551d71a994366fbd3010d",
+      "summary_sha256": "d332b490efb18b3c8ea2c605e5976f99afda6ef852dd8f5d5d04ef1dcd737723",
+      "ticks": 16
+    },
+    "2111": {
+      "faces": 1536,
+      "max_budget": 6.0233912329865675e-15,
+      "max_gcl": 3.5520173591303506e-14,
+      "max_projection": 8.875459306435569e-12,
+      "mode": "mixed",
+      "problem": "gas",
+      "sha256": "fa14c494aa6f1c8aae5895d6ad5b7ecdd8328fcdeaa903eab1685e5580b253a8",
+      "summary_sha256": "ad7b236a18c1f5fd9dae55db82db425b1611a4a0dde981714d1c2bebe79efa24",
+      "ticks": 16
+    },
+    "2112": {
+      "faces": 1536,
+      "max_budget": 6.896840001459266e-15,
+      "max_gcl": 7.813540090810107e-14,
+      "max_projection": 9.985103728177294e-12,
+      "mode": "deep",
+      "problem": "wave",
+      "sha256": "dc86395bfbd5fd1a460cbe2cb26c419336a9188c45adb68351910b3db5304147",
+      "summary_sha256": "3cb019b4e2f14472a3566cf211bf8debd0ab8e437d63a3e8689fda1d1482ce7d",
+      "ticks": 64
+    },
+    "2113": {
+      "faces": 537,
+      "max_budget": 4.440892098500626e-16,
+      "max_gcl": 2.5610894838252568e-15,
+      "max_projection": 8.20782227073875e-12,
+      "mode": "mixed",
+      "problem": "irregular",
+      "sha256": "13ef84c7a2d3fd01f6c4387b08f4023cd64fe03849613a7965ff464aef706d73",
+      "summary_sha256": "befc47834a038a337a6a08b95abd7ef6affd928861e859f4be41fc51d0380615",
+      "ticks": 16
+    },
+    "2116": {
+      "faces": 1536,
+      "max_budget": 6.223977562292508e-15,
+      "max_gcl": 4.350821010469772e-14,
+      "max_projection": 9.983319571724546e-12,
+      "mode": "switch",
+      "problem": "wave",
+      "sha256": "b2119345fba01b1c4f16e84d4c55af0728ced1ab911f8388527e22e540e856ee",
+      "summary_sha256": "e58cb7628ce432757d5e30e0caf2e40e1221f9cf0b542310212591fa34756b3b",
+      "ticks": 16
+    }
+  },
+  "binary": "ea97e51a4c234df07b78413111d0c1b6ce9043b561b1262709166a2dd8564cb5",
+  "mpi": {
+    "example_clippy": "3af676b3c4eae42b6bd13d5b11674510c220142533be702d1a4d785c6ff42152",
+    "failed": 0,
+    "ignored": 0,
+    "job": 2109,
+    "passed": 25,
+    "profile": "release, all targets and features",
+    "sha256": "fd67c8ece7f86416bdb2d26ffb3b56ef32035e8e51098f561688a13612adab2a",
+    "tools": [
+      "rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-4.el9_9)",
+      "cargo 1.97.1 (c980f4866 2026-06-30) (Red Hat 1.97.1-4.el9_9)",
+      "mpirun (Open MPI) 5.0.10"
+    ]
+  },
+  "retry": {
+    "binary": "d99fcf5c4f35d2e8df76548b7bca4b0c5358aad9aeb810792df88cd271fac6ca",
+    "build": 2114,
+    "clippy": "8e678a3f5d05b0be091a79e07a35352bae0c0fcc0f7db0a8bda99595b97cbcd1",
+    "job": 2115,
+    "nodes": 2,
+    "results": [
+      "PASSED 0 face rate history retry",
+      "PASSED 1 face rate history retry",
+      "PASSED 2 face rate history retry",
+      "PASSED 3 face rate history retry"
+    ],
+    "source": "ec62e1dc0f90c1e4d88cbe62c9dd9aa471d2373a",
+    "source_tar_gz": "97c4f2ce6c7843b300267365bfeea0bb0884eb934509843c3736e6a0974fe4a0"
+  },
+  "runner": "bda353217932604f69c52817155ed704311d30151b5bee5e40f6a6fac24321b5",
+  "runner_source": "ec62e1dc0f90c1e4d88cbe62c9dd9aa471d2373a",
+  "source": "098c111b35b878e08b4afeec5c6f59a613de35df",
+  "source_tar_gz": "89e7baf9aaf3a5ddc3d17f03db49a73cbf90dbdf1d1cc55432bcec1105b4656c",
+  "sources": {
+    "benchmarks/cosmology/planar-gas/slurm/affinity.py": "4708009147c30a053045527737d739bced9e4e5d3f850135b691572b2e59b8de",
+    "benchmarks/m4/moving-bins/owners/audit.py": "6c0de607df7a07264779d82674226ed00de789c296935c1cbdebad49fd16d061",
+    "benchmarks/m4/moving-bins/owners/halo/PLAN.md": "8ad3df63dcf56de49988431a76fba7c3da8f8b7aec2ae254623850b049cc6667",
+    "benchmarks/m4/moving-bins/owners/halo/WRITER_PLAN.md": "b2f55f208d8e125978b99b254953815ad30a758e685dfc173346da0706cb886a",
+    "benchmarks/m4/moving-bins/owners/halo/check_images.py": "d18964ea1cd83107c6ed9cdb37027d552c955748f35182f120f38725cbecd2c6",
+    "benchmarks/m4/moving-bins/owners/halo/run.py": "871aa85723862a753803b9dadd6fac4668beca321d56977a61dbc73257fc07cc",
+    "benchmarks/m4/moving-bins/owners/halo/verify.py": "f1523815fb660f8398e5022da23168c6c483402af5c49c6ca68c9050c335a289"
+  },
+  "workspace": {
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+    "failed": 0,
+    "ignored": 10,
+    "job": 2108,
+    "passed": 908,
+    "profiles": "test opt-level=1 with debug assertions and overflow checks",
+    "rust": "rustc 1.85.1 (4eb161250 2025-03-15)",
+    "sha256": "1cc7189dbba2c2c0d37d728786f89bc24480ffe5593715a1046d889b6e2ba9cd",
+    "source": "45de8d22f8c20e99d1701c5afd8565545574fb50",
+    "source_tar_gz": "d7e32bc916f0fcdf09140176f6526791d2412698cab585021118fd0d82512417"
+  }
+}
