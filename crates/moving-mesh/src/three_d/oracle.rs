@@ -794,6 +794,8 @@ fn publish_geometry(
 }
 
 mod assembly;
+mod certified;
+pub use certified::ClipCensus3;
 mod distributed;
 pub(super) mod indexed;
 pub use indexed::IndexedPeriodicFaces3;

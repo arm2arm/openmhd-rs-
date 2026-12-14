@@ -602,6 +602,18 @@ pub(crate) struct VertexSigns {
 }
 
 impl VertexSigns {
+    /// All original constraints that touch the finished polyhedron. A plane
+    /// through a vertex or edge is needed even if it never bounds a facet.
+    pub(super) fn contacts(&self) -> Vec<bool> {
+        let mut active = vec![false; self.planes];
+        for signs in self.signs.chunks_exact(self.planes) {
+            for (hit, &side) in active.iter_mut().zip(signs) {
+                *hit |= side == 0;
+            }
+        }
+        active
+    }
+
     /// `planes[plane].side` of copy `k` on `faces[face]`, from the validated
     /// signs. A homogeneous side value is the point's denominator times the
     /// side value of its rational point, so an exactly equal copy differs
