@@ -560,6 +560,7 @@ mod tests {
             &velocity,
             MagneticReconstruction3::PeriodicMetricCubic,
             None,
+            None,
         )
         .unwrap();
         let screen = stage.screen(InductionCorrection3::Screened).unwrap();

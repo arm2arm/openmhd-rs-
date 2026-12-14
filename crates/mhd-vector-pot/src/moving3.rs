@@ -544,6 +544,16 @@ impl Epoch {
         methods: CoupledMethods3,
         translation: Option<Vec3>,
     ) -> Result<Self> {
+        Self::from_support_for(support, velocity, methods, translation, None)
+    }
+
+    fn from_support_for(
+        support: SupportedGeometry3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        methods: CoupledMethods3,
+        translation: Option<Vec3>,
+        targets: Option<&[usize]>,
+    ) -> Result<Self> {
         let use_resolved_faces = matches!(
             methods.face,
             FaceReconstruction3::LimitedLinearResolvedFaces
@@ -560,8 +570,13 @@ impl Epoch {
             return Err("the resolved-face comparator requires split translation".into());
         }
         let (magnetic, incoming) =
-            MagneticStage::build(&support, velocity, methods.magnetic, translation)?;
+            MagneticStage::build(&support, velocity, methods.magnetic, translation, targets)?;
         let mut screen = magnetic.screen(methods.correction)?;
+        // A periodic spectral candidate retains the shared global solve.
+        // Recreate both one-sided derivatives on the same validated support.
+        if magnetic.restricted_rows().is_some() && screen.uses_fourier() {
+            return Self::from_support(support, velocity, methods, translation);
+        }
         screen.require_true_residual =
             methods.face == FaceReconstruction3::LimitedLinearResolvedLimiters;
         let sampler = magnetic.samples();

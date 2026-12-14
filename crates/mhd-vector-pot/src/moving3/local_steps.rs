@@ -2,11 +2,14 @@
 mod metric;
 mod moving;
 mod restart;
+mod work;
 use moving::CellMap;
 pub use moving::{
     AdaptiveSteps3, BalancePolicy3, BalanceReport3, DistributedMovingSteps3, Migration3,
     MovingAdvance3, MovingEvent3, MovingKdk3, MovingKick3, MovingSteps3,
 };
+pub use work::MovingProfile3;
+use work::Work;
 #[cfg(test)]
 mod moving_tests;
 use metric::MovingMetric;
@@ -543,9 +546,10 @@ impl Hierarchy {
     }
 
     fn advance(&mut self, sim: &mut PeriodicMhd3) -> Result<LocalEvent3> {
-        self.advance_on(sim, None, None, None, None, None)
+        self.advance_on(sim, None, None, None, None, None, &mut Work::default())
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn advance_on(
         &mut self,
         sim: &mut PeriodicMhd3,
@@ -554,6 +558,7 @@ impl Hierarchy {
         mut transfers: Option<&mut MovingTransfers3>,
         mapping: Option<&mut CellMap>,
         transport: Option<(&dyn stage::routing::Transport, Delivery)>,
+        work: &mut Work<'_>,
     ) -> Result<LocalEvent3> {
         let local = mapping.as_deref();
         let ticks = self.clock.ticks();
@@ -578,8 +583,36 @@ impl Hierarchy {
         let face_slot = |j| incident.map_or(Some(j), |set| set.slot(j));
         let time = self.clock.stage(tick)?.time_arg;
         let dt = self.clock.interval(self.tick, tick)?.step_arg;
+        let owned_metric = planned && matches!(transport, Some((_, Delivery::Metric)));
         if let Some(path) = moving.as_deref_mut() {
-            path.drift(sim, self.elapsed(tick)?, dt, incident)?;
+            let start = work.start();
+            let elapsed = self.elapsed(tick)?;
+            let targets = if owned_metric {
+                Some(local.ok_or("no moving owners")?.global.as_slice())
+            } else {
+                None
+            };
+            let (workers, result) = work.compute(|| {
+                (
+                    parallel::team_size(),
+                    path.drift(sim, elapsed, dt, incident, targets),
+                )
+            });
+            if owned_metric {
+                // A failed derivative assembly may be visible on just
+                // one owner. Agree before reaching any predictor traffic.
+                ranks
+                    .ok_or("missing derivative layout")?
+                    .agree_bytes(&[u8::from(result.is_ok())])?;
+            }
+            result?;
+            work.finish(start, |p, t| {
+                p.geometry = t;
+                p.workers = workers;
+                p.cells = path.epoch.support.geometry().cells().len();
+                p.derivative_rows = path.epoch.magnetic.restricted_rows().unwrap_or(p.cells);
+                p.field_rows = targets.map_or(p.cells, <[usize]>::len);
+            });
         }
         let epoch = Arc::clone(moving.as_deref().map_or(&sim.epoch, |path| &path.epoch));
         let cell_stride = |i: usize| ticks >> self.schedule.bins[i];
@@ -671,6 +704,7 @@ impl Hierarchy {
                 }
             }
         }
+        let prediction_start = work.start();
         let cells = parallel::map(self.cells.len(), |s| -> Result<_> {
             let i = global(s);
             let stride = cell_stride(i);
@@ -691,11 +725,23 @@ impl Hierarchy {
                 return Err("mixed gas stencils require total energy".into());
             }
             let layout = route.as_ref().ok_or("no gas transport")?.transport;
-            let p = map.predict_stencil(layout, self, tick, &cells, &epoch, &sim.model, dt)?;
+            let p = map.predict_stencil(
+                layout,
+                self,
+                tick,
+                &cells,
+                &epoch,
+                &sim.model,
+                dt,
+                owned_metric,
+                work.team,
+            )?;
             prediction = Some((p.stencil, p.closure, p.minima));
             (p.shadow, p.posted)
         } else if let Some(map) = local {
-            if let Some((layout, Delivery::Stencil | Delivery::Projection)) = transport {
+            if let Some((layout, Delivery::Stencil | Delivery::Projection | Delivery::Metric)) =
+                transport
+            {
                 map.publish(layout, self, tick, &cells)?
             } else {
                 map.predict(
@@ -717,7 +763,9 @@ impl Hierarchy {
         let field = if planned {
             None
         } else {
-            Some(epoch.magnetic_field(sim.model.mean_field, shadow.iter().map(|c| c.potential))?)
+            Some(work.compute(|| {
+                epoch.magnetic_field(sim.model.mean_field, shadow.iter().map(|c| c.potential))
+            })?)
         };
         let g = epoch.support.geometry();
         let gamma = sim.model.eos.gamma();
@@ -810,6 +858,8 @@ impl Hierarchy {
         if closed.auxiliary.intervals() != sim.closure.auxiliary.intervals() {
             return Err("auxiliary root changed on local MHD step".into());
         }
+        work.finish(prediction_start, |p, t| p.prediction = t);
+        let rates_start = work.start();
         let projection_due = self
             .schedule
             .counts
@@ -825,7 +875,7 @@ impl Hierarchy {
             && shadow.iter().all(|c| c.potential == [0.; 3] && c.phi == 0.)
             && closed.b.iter().all(|&b| b == [0.; 3]);
         let system = match (transport, local) {
-            (Some((layout, Delivery::Projection)), Some(m))
+            (Some((layout, Delivery::Projection | Delivery::Metric)), Some(m))
                 if projection_due && planned && !epoch.screen.uses_fourier() =>
             {
                 let root = (tick / (ticks >> (self.schedule.finest + 1)) - 1) as usize
@@ -880,6 +930,7 @@ impl Hierarchy {
         } else {
             None
         };
+        work.finish(rates_start, |p, t| p.rates = t);
         let mut projection_residual = 0.;
         if let Some(rates) = &rates {
             let mut cfl = true;
@@ -928,10 +979,12 @@ impl Hierarchy {
                     }
                 }
             } else if projection_due {
+                let correction_start = work.start();
                 let (corrected, solve) = match &system {
                     Some(p) => p.correction(&rates.defect, 1.)?,
-                    None => epoch.screen.correction(&rates.defect, 1.)?,
+                    None => work.compute(|| epoch.screen.correction(&rates.defect, 1.))?,
                 };
+                work.finish(correction_start, |p, t| p.correction = t);
                 projection_residual = solve.true_residual;
                 for (k, p) in corrected.into_iter().enumerate() {
                     let i = system.as_ref().map_or(k, |op| op.global(k));

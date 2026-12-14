@@ -60,6 +60,11 @@ impl Layout for Fault {
             ("screen-column", "bad transpose") | ("screen-sum", "bad sum") => {
                 rows.first_entry().unwrap().get_mut()[0] = f64::NAN;
             }
+            ("moving-field", "late field") => rows.get_mut(&0).unwrap()[1] += 1.,
+            ("moving-field", "bad mean") => rows.get_mut(&0).unwrap()[2] += 1.,
+            ("moving-field", "missing field") => {
+                rows.pop_first();
+            }
             ("moving-gas", "gas clock") => rows.get_mut(&0).unwrap()[1] += 1.,
             ("moving-gas", "gas energy") => rows.get_mut(&0).unwrap()[6] = f64::NAN,
             ("moving-fold", "bad pressure") => rows.get_mut(&0).unwrap()[11] = -1.,
@@ -301,5 +306,100 @@ fn owner_projection_restarts_with_pending_ledger() -> Result<()> {
         }
     }
     assert!(resumed);
+    Ok(())
+}
+
+#[test]
+fn derivative_cut_rejects_wrong_owner_order_and_matches_both_sides() -> Result<()> {
+    let sim = cloud(false, false)?;
+    let support = &sim.epoch.support;
+    let sites = sim.geometry().cells();
+    let input: Vec<Vec3> = sites
+        .iter()
+        .map(|c| c.generator.position.map(|x| (x * 3.1).cos()))
+        .collect();
+    let stage = |ids: Option<&[usize]>| {
+        MagneticStage::build(
+            support,
+            &sim.velocity,
+            MagneticReconstruction3::PeriodicMetric,
+            None,
+            ids,
+        )
+    };
+    let (full, past) = stage(None)?;
+    for invalid in [&[0, 0][..], &[5, 1], &[64]] {
+        assert!(stage(Some(invalid)).is_err());
+    }
+    for ids in [&[0, 3, 7, 10, 31, 52][..], &[], &[63]] {
+        let (limited, older) = stage(Some(ids))?;
+        assert_eq!(past.is_some(), older.is_some());
+        for (reference, part) in
+            std::iter::once((&full, &limited)).chain(past.iter().zip(older.as_ref()))
+        {
+            let expected = reference.rate(support, &input)?;
+            assert_eq!(part.restricted_rows(), Some(ids.len()));
+            assert!(part.rate(support, &input).is_err());
+            assert!(part.local_rate(support, &input, &[2]).is_err());
+            assert_eq!(
+                part.local_rate(support, &input, ids)?,
+                ids.iter().map(|&i| expected[i]).collect::<Vec<_>>()
+            );
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn owned_metric_uses_rank_team_and_preserves_every_checkpoint() -> Result<()> {
+    let layout = LocalLayout(NonZeroUsize::MIN);
+    let team = parallel::RankTeam::new(NonZeroUsize::new(2).unwrap())?;
+    let mut serial = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;
+    let mut owned = MovingSteps3::from_checkpoint(&serial.checkpoint_bytes(&[])?)?
+        .0
+        .distribute_metric(&layout, None)?;
+    let mut pending = false;
+    while !serial.is_finished() {
+        let (event, profile) = owned.advance_profiled(Some(&team))?;
+        assert_eq!(event, serial.advance()?);
+        assert_eq!(
+            (
+                profile.workers,
+                profile.cells,
+                profile.field_rows,
+                profile.derivative_rows
+            ),
+            (2, 64, 64, 64)
+        );
+        let image = owned.checkpoint_bytes(&[])?;
+        assert_eq!(image, serial.checkpoint_bytes(&[])?);
+        if owned.local_pending_cells() > 0 && !pending {
+            owned.rebalance()?;
+            assert_eq!(owned.checkpoint_bytes(&[])?, image);
+            owned = MovingSteps3::from_checkpoint(&image)?
+                .0
+                .distribute_metric(&layout, None)?;
+            pending = true;
+        }
+    }
+    assert!(pending && owned.is_finished());
+    Ok(())
+}
+
+#[test]
+fn magnetic_prediction_rejects_incomplete_or_wrong_clock_and_mean() -> Result<()> {
+    let layout = Fault(Cell::new(""));
+    let mut serial = mixed(cloud(false, false)?, MeshMotion3::Prescribed, DT)?;
+    let parent = serial.checkpoint_bytes(&[])?;
+    let mut owned = MovingSteps3::from_checkpoint(&parent)?
+        .0
+        .distribute_metric(&layout, None)?;
+    for fault in ["missing field", "late field", "bad mean", "bad transpose"] {
+        layout.0.set(fault);
+        assert!(owned.advance().is_err(), "{fault}");
+        assert_eq!(owned.checkpoint_bytes(&[])?, parent);
+    }
+    layout.0.set("");
+    assert_eq!(owned.advance()?, serial.advance()?);
     Ok(())
 }

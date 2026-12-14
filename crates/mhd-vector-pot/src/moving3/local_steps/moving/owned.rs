@@ -376,6 +376,17 @@ impl MovingSteps3 {
         self.enter(layout, policy, true, Delivery::Projection)
     }
 
+    /// Distribute physical field prediction and quadratic moving-curl
+    /// derivatives as well as the iterative projection. Only the transient
+    /// operators are restricted. Synchronization publishes a full parent.
+    pub fn distribute_metric<L: Layout>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter(layout, policy, true, Delivery::Metric)
+    }
+
     fn enter<L: Layout>(
         mut self,
         layout: &L,
@@ -387,6 +398,7 @@ impl MovingSteps3 {
         setup.boolean(routed);
         setup.boolean(delivery != Delivery::Faces);
         setup.boolean(delivery == Delivery::Projection);
+        setup.boolean(delivery == Delivery::Metric);
         if let Some(p) = policy {
             setup.u64(p.imbalance_percent.into());
             setup.u64(p.change_cost.into());
@@ -433,6 +445,24 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
     }
 
     pub fn advance(&mut self) -> Result<MovingEvent3> {
+        self.advance_using(&mut Work::default())
+    }
+
+    /// Run CPU-only portions of a tick on the caller's existing rank
+    /// team. Use None for the unthreaded comparison on the same layout.
+    pub fn advance_profiled(
+        &mut self,
+        team: Option<&parallel::RankTeam>,
+    ) -> Result<(MovingEvent3, MovingProfile3)> {
+        let mut work = Work {
+            team,
+            profile: Some(MovingProfile3::default()),
+        };
+        let event = self.advance_using(&mut work)?;
+        Ok((event, work.profile.unwrap()))
+    }
+
+    fn advance_using(&mut self, work: &mut Work<'_>) -> Result<MovingEvent3> {
         self.placement.committed = 0;
         let transport = self
             .placement
@@ -443,6 +473,7 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
             None,
             Some(&mut self.placement),
             transport,
+            work,
         )
     }
 
