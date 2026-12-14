@@ -1,0 +1,161 @@
+{
+  "frames": {
+    "standing-0": {
+      "extract_job": "2015",
+      "metrics": {
+        "added": 8224,
+        "added_maximum": 5.3737796752213516e-15,
+        "added_roundoff": 0.0,
+        "end": 0.0647273320256653,
+        "maximum": 5.7072096958948214e-15,
+        "stages": 15938,
+        "windows": 31
+      },
+      "original_review": {
+        "bytes": 28721,
+        "sha256": "468cf538ddc4c1d7351f7911df2d680013e69345b8f256475349eff7b18d7c02"
+      },
+      "packet": {
+        "bytes": 143881,
+        "sha256": "b8d8ed155475991b4446d8480f51f3bbfe4be7de122aa7363e60ed5ab73314aa"
+      },
+      "replay_job": "2003"
+    },
+    "standing-1": {
+      "extract_job": "2016",
+      "metrics": {
+        "added": 8224,
+        "added_maximum": 6.024739563608277e-15,
+        "added_roundoff": 1.2754893629132813e-14,
+        "end": 0.0647273320256653,
+        "maximum": 6.196249574091258e-15,
+        "stages": 15934,
+        "windows": 31
+      },
+      "original_review": {
+        "bytes": 32513,
+        "sha256": "75f89084f3d23569d03122b7f48f72fd891199cbcb3693a4fcb0e1051b16037d"
+      },
+      "packet": {
+        "bytes": 146336,
+        "sha256": "82e85c25edaa881c457965db6a5f474b6d51df4a288836715575a977dc5b0a12"
+      },
+      "replay_job": "2004"
+    },
+    "standing-2": {
+      "extract_job": "2017",
+      "metrics": {
+        "added": 8238,
+        "added_maximum": 5.259003398547403e-15,
+        "added_roundoff": 7.647290670987514e-14,
+        "end": 0.0647273320256653,
+        "maximum": 6.1099728637108305e-15,
+        "stages": 15970,
+        "windows": 31
+      },
+      "original_review": {
+        "bytes": 32301,
+        "sha256": "accb331c147cf21f4686fc305e38eef89861cee5d73e3deb7021d8813551c170"
+      },
+      "packet": {
+        "bytes": 145838,
+        "sha256": "f1bc2c82476dd08af1d195206077c2712accb1ddecf2abc512c9701968a76928"
+      },
+      "replay_job": "2005"
+    },
+    "travelling-0": {
+      "extract_job": "2018",
+      "metrics": {
+        "added": 8738,
+        "added_maximum": 5.233414819266439e-15,
+        "added_roundoff": 0.0,
+        "end": 0.06681531047810611,
+        "maximum": 5.763861626943061e-15,
+        "stages": 16452,
+        "windows": 32
+      },
+      "original_review": {
+        "bytes": 29644,
+        "sha256": "ccd2c36a536e3c3d13a18448ce4d8f0fe05aa7592ec1056d33a2b279e207fb94"
+      },
+      "packet": {
+        "bytes": 148314,
+        "sha256": "3c2fda3cc00b947e5284787fee5bf60b60bf6f3bf9bdbf99a09f896326e0b8c6"
+      },
+      "replay_job": "2006"
+    },
+    "travelling-1": {
+      "extract_job": "2019",
+      "metrics": {
+        "added": 8738,
+        "added_maximum": 5.6397204720052876e-15,
+        "added_roundoff": 1.4269529952607813e-14,
+        "end": 0.06681531047810611,
+        "maximum": 6.080941944488118e-15,
+        "stages": 16448,
+        "windows": 32
+      },
+      "original_review": {
+        "bytes": 33548,
+        "sha256": "ea3cfa02ff7f038a1495632597ba9406f2f22af1c4b977be4eb3a411cb10826b"
+      },
+      "packet": {
+        "bytes": 150783,
+        "sha256": "e92352aa60ef5b58f30fc1d548e6e76bf589927966dc24b9d81c1e0cd3745363"
+      },
+      "replay_job": "2007"
+    },
+    "travelling-2": {
+      "extract_job": "2020",
+      "metrics": {
+        "added": 8752,
+        "added_maximum": 5.281002848303723e-15,
+        "added_roundoff": 8.257997743202615e-14,
+        "end": 0.06681531047810611,
+        "maximum": 5.586452836006938e-15,
+        "stages": 16484,
+        "windows": 32
+      },
+      "original_review": {
+        "bytes": 33329,
+        "sha256": "f064550f91807214bf2af0ed58c832a18c321ddb084734be3115a06cee53a6a6"
+      },
+      "packet": {
+        "bytes": 150414,
+        "sha256": "49d3f1f432eb83e13f06762ba76c8425ff42ee5f6aaefb577714bf927d9fab41"
+      },
+      "replay_job": "2008"
+    }
+  },
+  "full_period": false,
+  "input_hashes": {
+    "extract": {
+      "bytes": 349,
+      "sha256": "b36012234d231681f9ad42e3edaaba6240e2fc3e86e6bceb552ab01147739329"
+    },
+    "replay": {
+      "bytes": 339,
+      "sha256": "aed52e054036786e5e0aae78da3a3f954b987b18b21cd9f00e4df1893ad68146"
+    }
+  },
+  "passed": true,
+  "prefix": {
+    "bytes": 10925,
+    "sha256": "a9fbec983e8c2fa8fd1334f898fe937468ee7d55a6b4818692d76a9e13c0c167"
+  },
+  "schema": "m2-b01-reviewed-checkpoint-series-v1",
+  "sources": {
+    "archive_b01_gauge.py": {
+      "bytes": 4010,
+      "sha256": "6a57aa12005386d2991fa0987495487d55fc90f57beeb396049c99ca2750f20c"
+    },
+    "replay_completed_gauge.py": {
+      "bytes": 4356,
+      "sha256": "2dd68ec0f53eb22c3822a5ea5bc2b4ef2b1d31ca4f799a897a068b9daf797d03"
+    },
+    "review_checkpoint_gauge.py": {
+      "bytes": 10919,
+      "sha256": "5e45b82290c721b1f108f4cf88f4782914d6ff04a67d07a42ace43e62f492cb9"
+    }
+  }
+}
