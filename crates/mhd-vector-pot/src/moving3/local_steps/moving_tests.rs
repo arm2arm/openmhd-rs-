@@ -10,7 +10,7 @@ const LLOYD: LloydConfig3 = LloydConfig3 {
     sound_speed_fraction: Some(0.1),
 };
 
-fn cloud(irregular: bool, compression: bool) -> Result<PeriodicMhd3> {
+pub(super) fn cloud(irregular: bool, compression: bool) -> Result<PeriodicMhd3> {
     let mean_field = if compression {
         [0.125, 0., 0.]
     } else {

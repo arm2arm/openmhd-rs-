@@ -48,6 +48,36 @@ impl PeriodicMhd3 {
     /// integrals, auxiliary origin, mean field and generator IDs are retained.
     /// Use the same duration for prediction and for the ensuing interval.
     pub fn motion_trial(&self, motion: MeshMotion3, duration: f64) -> Result<Self> {
+        self.motion_trial_with(
+            motion,
+            duration,
+            |domain, sites| Ok(Epoch::support_at(domain, sites)?.geometry().clone()),
+            |velocity| self.restage_motion(velocity),
+        )
+    }
+
+    pub(super) fn restage_motion(&self, velocity: BTreeMap<CellId, Vec3>) -> Result<Self> {
+        let sites = self
+            .geometry()
+            .cells()
+            .iter()
+            .map(|c| c.generator)
+            .collect::<Vec<_>>();
+        self.rebuild_for_velocity(&sites, velocity)
+    }
+
+    /// The caller can supply a collective tessellator for Lloyd prediction.
+    /// No MPI handle is passed to the parallel centroid correction.
+    pub(super) fn motion_trial_with(
+        &self,
+        motion: MeshMotion3,
+        duration: f64,
+        rebuild: impl FnMut(
+            Domain3,
+            &[Generator3],
+        ) -> std::result::Result<ValidatedGeometry3, LloydError3>,
+        restage: impl FnOnce(BTreeMap<CellId, Vec3>) -> Result<Self>,
+    ) -> Result<Self> {
         motion.check()?;
         if !duration.is_finite()
             || duration <= 0.
@@ -105,8 +135,6 @@ impl PeriodicMhd3 {
             }
             plane_means(g, &mut gas);
         }
-        let rebuild =
-            |domain, sites: &[Generator3]| Ok(Epoch::support_at(domain, sites)?.geometry().clone());
         let velocity = if planes {
             // Each coordinate in a tensor product has its own 1D Voronoi
             // centroid. Correct entire planes together. A common per-axis
@@ -145,8 +173,7 @@ impl PeriodicMhd3 {
         } else {
             predict_lloyd_with(g, &gas, duration, config, rebuild)?.velocities
         };
-        let sites = g.cells().iter().map(|c| c.generator).collect::<Vec<_>>();
-        self.rebuild_for_velocity(&sites, velocity)
+        restage(velocity)
     }
 
     /// Synchronized fluid-driven ALE. Certify the full path and publish

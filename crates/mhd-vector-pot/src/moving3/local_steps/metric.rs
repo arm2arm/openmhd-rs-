@@ -96,13 +96,7 @@ pub(super) struct MovingMetric {
 }
 
 impl MovingMetric {
-    pub(super) fn new(
-        sim: &PeriodicMhd3,
-        width: f64,
-        budget: usize,
-        synchronous_planes: bool,
-    ) -> Result<Self> {
-        let indexed = sim.check_smooth_interval(width, Some(budget))?;
+    pub(super) fn new(sim: &PeriodicMhd3, indexed: bool, synchronous_planes: bool) -> Result<Self> {
         let n = sim.geometry().faces().len();
         let samples = (0..n)
             .map(|j| Sample::new(&sim.epoch, &sim.staged, &sim.closure, j, None))
