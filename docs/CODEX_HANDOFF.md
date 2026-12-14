@@ -52,6 +52,16 @@ operators still consumed 9.99 s of the 16.84 s advance. Preserve the
 global diagonal check, sparse subscriptions and bitwise row ordering
 when distributing the remaining work.
 
+The [Peano–Hilbert work comparison](../benchmarks/m4/moving-bins/owners/projection/assembly/work/README.md)
+at `d7c327fa87` retained the 15% threshold and checked at each of
+four synchronized window openings. Charging intermediate magnetic
+predictions avoided the switch of owners in window three. With four
+ranks of four workers on the 16³ wave, median wall time went from
+23.38 to 22.12 s. Advance traffic rose by 2.82% and the 8³ controls
+were slower. The `work` option matched serial throughout, including
+a pending four-to-eight rank restart. Preserve the existing defaults
+while checking larger irregular fixtures and the geometry catalogue.
+
 ## Reciprocal particle work, 14 December 2026 UTC
 
 The [pair decomposition](../benchmarks/m4/adaptation/volume/work/PAIR_RESULTS.md)
@@ -61,8 +71,22 @@ and changed sign. A pair with fixed separation changed deposited energy
 under common translation. The [phase average](../benchmarks/m4/adaptation/volume/work/PAIR_RESULTS.md#what-happens-if-we-average-over-the-grid-position)
 at `bb205c996f` reduced the particle-pair defect on the same volume
 path to 1.20 × 10⁻¹¹ or less, but substantially changed accelerations.
-Check periodic force accuracy independently before a live test. The
-live solver and M4 gate are unchanged.
+The [frozen force audit](../benchmarks/m4/adaptation/volume/work/force/README.md)
+favoured fully opened TSC TreePM for force accuracy. The
+[live gas and particle comparison](../benchmarks/m4/adaptation/volume/work/force/live/README.md)
+at `9119760381` passed 12 trajectories over a 27-cell moving gas
+contact with 64 particles. At H/4 the 64³ TSC force mesh gave RMS
+particle position error 4.02e-9 relative to direct periodic gravity
+at the same timestep. Quartering the timestep with direct particle
+forces reduced the pair work defect 14-fold. The full energy change
+fell just 0.79%, to 3.95e-5. Keep the example opt-in. The [energy replay](../benchmarks/m4/adaptation/volume/work/force/live/budget/README.md)
+at `69a4a39255` accounts for the change in all twelve cases to
+roundoff. At direct H/4 the gas kick work from particles (+1.22439e-4)
+and the gas mass and shape contributions to their interaction energy
+(−8.40397e-5 and −1.18973e-6) leave +3.72093e-5. Check the actual
+mass transfer across each moving face in the particle potential.
+Preserve the thermal and momentum checks. Local gravity clocks,
+expansion and M4 remain open.
 
 ## Work on accepted face transfers, 13 December 2026 UTC
 

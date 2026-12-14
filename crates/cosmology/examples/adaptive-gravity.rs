@@ -111,8 +111,14 @@ fn main() -> Result<()> {
         }
     }
     let [mode, n, frame, threads] = args.as_slice() else {
-        return Err("expected mode 4 rest|retained threads or mode PM_SIDE volume threads".into());
+        return Err("expected live method refinement threads or mode 4 rest|retained threads or mode PM_SIDE volume threads".into());
     };
+    if mode == "live" {
+        let refinement = frame.parse()?;
+        return moving_mesh::parallel::with_threads(threads.parse()?, || {
+            contacts::run_live(n, refinement)
+        })?;
+    }
     if frame == "volume" {
         let side = n.parse()?;
         return moving_mesh::parallel::with_threads(threads.parse()?, || volume::run(mode, side))?;

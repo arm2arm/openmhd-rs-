@@ -1,7 +1,10 @@
 //! Two periodic PM windows. The first includes a certified contact and
 //! the second restarts from the accepted gas and particle checkpoint.
+#[path = "contacts/live.rs"]
+mod live;
 #[path = "../../../mhd-vector-pot/examples/topology_clocks/fixture.rs"]
 mod trajectory;
+pub(super) use live::run_live;
 
 use super::{
     Particle, ParticleMesh, PeriodicMhd3, Result, catalog, checkpoint, initial, joint, snapshot,
@@ -18,13 +21,13 @@ use trajectory::{Audit, H, LIMITS};
 
 // Independently predict the opening impulse and its mechanical work
 // before replaying the hydrodynamic face history on each refinement.
-fn kicked(s: &PeriodicMhd3, field: &[Vec3]) -> Vec<[f64; 5]> {
+fn kicked(s: &PeriodicMhd3, field: &[Vec3], dt: f64) -> Vec<[f64; 5]> {
     s.cells()
         .iter()
         .zip(field)
         .map(|(c, g)| {
             let mut u = c.conserved;
-            let dv = g.map(|a| a * H / 2.);
+            let dv = g.map(|a| a * dt / 2.);
             u[4] += dot([u[1], u[2], u[3]], dv) + 0.5 * u[0] * dot(dv, dv);
             for k in 0..3 {
                 u[k + 1] += u[0] * dv[k];
@@ -58,7 +61,10 @@ fn window(
     mesh: &ParticleMesh,
     mode: &str,
     index: usize,
+    live: Option<&live::Gravity>,
 ) -> Result<()> {
+    let dt = live.map_or(H, live::Gravity::dt);
+    let contact = index == live.map_or(0, live::Gravity::contact_index);
     let start = totals(gas.synchronized(), dm);
     let mut trial = dm.clone();
     let mut calls = 0;
@@ -67,14 +73,16 @@ fn window(
     let mut peak = [0_f64; 2];
     let histories = RefCell::new(std::array::from_fn::<_, 3, _>(|_| Audit::default()));
     let out = gas.advance_kdk_resolving_events(
-        H,
+        dt,
         LIMITS,
         |s| {
-            if calls >= 2 || s.time() != (index + calls) as f64 * H {
+            if calls >= 2 || s.time() != (index + calls) as f64 * dt {
                 return Err("wrong gravity clock".into());
             }
             let all = catalog(s, &trial, None)?;
-            let field = if mode == "off" {
+            let field = if let Some(law) = live {
+                law.evaluate(mesh, s, &trial, index, calls)?
+            } else if mode == "off" {
                 vec![[0.; 3]; all.len()]
             } else if mode == "probe-volume" {
                 volume::accelerations(mesh, s, &all)?
@@ -86,13 +94,13 @@ fn window(
                 return Err("incomplete particle force".into());
             }
             for (p, &g) in trial.iter_mut().zip(dark) {
-                let (next, w) = joint::kick(*p, g, calls == 0, H)?;
+                let (next, w) = joint::kick(*p, g, calls == 0, dt)?;
                 work += w;
                 *p = next;
             }
             peak[calls] = fluid.iter().flatten().map(|g| g.abs()).fold(0., f64::max);
-            if calls == 0 && index == 0 {
-                let prev = kicked(s, fluid);
+            if calls == 0 && contact {
+                let prev = kicked(s, fluid, dt);
                 *histories.borrow_mut() = std::array::from_fn(|_| Audit::new(prev.clone()));
             }
             calls += 1;
@@ -102,14 +110,14 @@ fn window(
             Ok(fluid.to_vec())
         },
         |level, step, s| {
-            if index != 0 || step.clocks.is_none() || !(8..=10).contains(&level) {
+            if !contact || step.clocks.is_none() || !(8..=10).contains(&level) {
                 return Err("unexpected event or missing clocks".into());
             }
             histories.borrow_mut()[usize::from(level - 8)].observe(step, s, false, [0.; 3])
         },
         |report, s| {
             reviews += 1;
-            if s.time() != H || !report.within_candidate_tolerance {
+            if s.time() != (index + 1) as f64 * dt || !report.within_candidate_tolerance {
                 return Err("incorrect event endpoint".into());
             }
             for (a, b) in histories.borrow().iter().zip(&report.branches) {
@@ -147,7 +155,7 @@ fn window(
     );
     let report = match out {
         Err(err)
-            if index == 0
+            if contact
                 && reviews == 1
                 && ((mode == "reject"
                     && calls == 1
@@ -164,10 +172,10 @@ fn window(
     if calls != 2
         || (mode != "off" && peak.contains(&0.))
         || !gas.is_synchronized()
-        || gas.synchronized().time() != (index + 1) as f64 * H
-        || (index == 0
+        || gas.synchronized().time() != (index + 1) as f64 * dt
+        || (contact
             && (reviews != 1 || !matches!(report.events.as_slice(), [MovingAdvance3::Topology(_)])))
-        || (index == 1 && (reviews != 0 || report.events.is_empty()))
+        || (!contact && (reviews != 0 || report.events.is_empty()))
     {
         return Err("unexpected hydro or force staging".into());
     }
@@ -212,7 +220,7 @@ pub(super) fn run(mode: &str) -> Result<()> {
     };
     let parent = checkpoint(&gas, &dm, None, 0)?;
     measure("START", gas.synchronized(), &dm)?;
-    window(&mut gas, &mut dm, &mesh, mode, 0)?;
+    window(&mut gas, &mut dm, &mesh, mode, 0, None)?;
     if matches!(mode, "reject" | "late") {
         if checkpoint(&gas, &dm, None, 0)? != parent {
             return Err("failed event leaked into the parent".into());
@@ -226,8 +234,8 @@ pub(super) fn run(mode: &str) -> Result<()> {
     if sources.is_some() {
         return Err("unexpected remap sites".into());
     }
-    window(&mut gas, &mut dm, &mesh, mode, 1)?;
-    window(&mut restart, &mut copy, &mesh, mode, 1)?;
+    window(&mut gas, &mut dm, &mesh, mode, 1, None)?;
+    window(&mut restart, &mut copy, &mesh, mode, 1, None)?;
     let final_bytes = checkpoint(&gas, &dm, None, 2)?;
     if !gas.is_finished()
         || !restart.is_finished()

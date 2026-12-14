@@ -1,22 +1,44 @@
 //! Deterministic owner selection for one complete dyadic schedule.
-//! Only cell clocks are charged here. Face solves have their own partition.
+//! Face solves have their own partition. Cell work may also charge the
+//! scheduled intermediate derivative and physical magnetic predictions.
 use super::*;
 use std::num::NonZeroUsize;
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Charge {
+    Closes,
+    WithPredictions,
+}
+
+impl Charge {
+    pub(super) fn units(self, bin: u8, finest: u8) -> u64 {
+        let closes = 1_u64 << bin;
+        match self {
+            Self::Closes => closes,
+            Self::WithPredictions => {
+                let intermediate = (1_u64 << (finest + 1)) - 1;
+                closes + 2 * intermediate
+            }
+        }
+    }
+}
 
 /// Opt-in policy for mixed moving windows. Values are integer work units.
 /// No decision depends on wall time or the order of parallel reductions.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct BalancePolicy3 {
-    /// Try a new partition only if peak closes exceed mean closes by
+    /// Try a new partition only if peak work exceeds mean work by
     /// strictly more than this percentage.
     pub imbalance_percent: u32,
-    /// Extra close equivalents per owner change on the busiest sender
+    /// Extra work units per owner change on the busiest sender
     /// or receiver. Use zero for a replicated synchronization parent.
     pub change_cost: u32,
 }
 
-/// Cell closes forecast over the full window, including any elapsed
-/// ticks after a restart. Changed owners are logical assignments at a
+/// Work forecast over the full window, including any elapsed ticks
+/// after a restart. The prediction-aware assembly path counts both
+/// intermediate magnetic rows per cell in addition to closes. Other
+/// policies count only closes. Changed owners are logical assignments at a
 /// synchronization boundary, not rows sent by a mid-window migration.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct BalanceReport3 {
@@ -35,6 +57,7 @@ pub struct BalanceReport3 {
 pub(in super::super) struct Placement {
     pub rank: usize,
     pub routed: bool,
+    pub(super) charge: Charge,
     pub delivery: Delivery,
     pub policy: Option<BalancePolicy3>,
     /// Only a synchronized mixed window can supply the next placement.
@@ -47,6 +70,7 @@ impl Placement {
         Self {
             rank,
             routed,
+            charge: Charge::Closes,
             delivery: Delivery::Faces,
             policy,
             previous: None,
@@ -69,7 +93,7 @@ fn loads(sites: &[Site], owners: &[usize], ranks: usize) -> Result<Vec<u64>> {
     let mut load = vec![0_u64; ranks];
     for (site, &rank) in sites.iter().zip(owners) {
         let w = load.get_mut(rank).ok_or("invalid moving rank")?;
-        // At most 2^53 owners of weight <= 2^MAX_BIN.
+        // At most 2^53 owners, each with <= 8 closes and 2*15 rows.
         *w += site.weight;
     }
     Ok(load)
@@ -149,6 +173,49 @@ mod tests {
         imbalance_percent: 15,
         change_cost: 0,
     };
+
+    #[test]
+    fn charge_counts_only_intermediate_rows_in_the_full_schedule() {
+        for finest in 1..=3 {
+            let ticks = 1_u64 << (finest + 1);
+            for b in 0..=finest {
+                let writes = (1..=ticks).filter(|k| k % (ticks >> b) == 0).count() as u64;
+                assert_eq!(Charge::Closes.units(b, finest), writes);
+                assert_eq!(
+                    Charge::WithPredictions.units(b, finest),
+                    writes + 2 * (ticks - 1)
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn stationary_magnetic_work_changes_the_recut_decision() -> Result<()> {
+        // Old cut has 14 fast owners on one rank and 16 slow on the other.
+        // Closes are 28 vs 16. Adding six rows per owner gives 112 vs 112.
+        let old: Vec<_> = (0..30).map(|i| usize::from(i >= 14)).collect();
+        let ranks = NonZeroUsize::new(2).unwrap();
+        let mut rows = sites(30);
+        for (i, s) in rows.iter_mut().enumerate() {
+            s.weight = Charge::Closes.units(u8::from(i < 14), 1);
+        }
+        let (_, decided) = choose(POLICY, 0, ranks, &rows, Some(&old), || {
+            Ok((0..30).map(|i| usize::from(i >= 11)).collect())
+        })?;
+        assert_eq!(
+            (decided.previous_peak, decided.peak, decided.changed),
+            (Some(28), 22, 3)
+        );
+        for (i, s) in rows.iter_mut().enumerate() {
+            s.weight = Charge::WithPredictions.units(u8::from(i < 14), 1);
+        }
+        let (kept, r) = choose(POLICY, 0, ranks, &rows, Some(&old), || {
+            panic!("unnecessary recut")
+        })?;
+        assert_eq!((r.total, r.peak, r.changed), (224, 112, 0));
+        assert_eq!(kept, old);
+        Ok(())
+    }
 
     fn sites(count: usize) -> Vec<Site> {
         (0..count)

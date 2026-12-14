@@ -7,6 +7,7 @@ mod balance;
 mod history;
 mod output;
 mod predict;
+use balance::Charge;
 pub(super) use balance::Placement;
 pub use balance::{BalancePolicy3, BalanceReport3};
 use parallel::{
@@ -99,7 +100,7 @@ impl CellMap {
         t: &Trial,
         rank: usize,
         layout: &dyn Exchange,
-        weighted: bool,
+        charge: Option<Charge>,
         routed: bool,
         placement: Option<&Placement>,
     ) -> Result<Self> {
@@ -124,9 +125,8 @@ impl CellMap {
             sites.push(Site {
                 id: c.generator.id.entity(),
                 position: c.generator.position,
-                // Face solves have a separate partition. Here charge only
-                // the scheduled cell closes in one complete macro interval.
-                weight: if weighted { 1 << bins[i] } else { 1 },
+                // Use the entire window even for a pending restart.
+                weight: charge.map_or(1, |c| c.units(bins[i], t.h.schedule.finest)),
             });
         }
         let ids = mhd_io::digest(&[&ids.finish()]);
@@ -306,7 +306,7 @@ impl Trial {
             self,
             state.rank,
             layout,
-            state.policy.is_some(),
+            state.policy.map(|_| state.charge),
             state.routed,
             Some(state),
         )?;
@@ -410,12 +410,41 @@ impl MovingSteps3 {
         self.enter(layout, policy, true, Delivery::Assembly)
     }
 
+    /// Balance the assembly path by closes plus one derivative and one
+    /// magnetic prediction per cell on each intermediate tick. Face work
+    /// is separate. This counts scheduled rows, not their measured cost.
+    /// No partition decision depends on elapsed time or stored rank state.
+    pub fn distribute_assembly_work<L: Layout>(
+        self,
+        layout: &L,
+        policy: BalancePolicy3,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter_with_charge(
+            layout,
+            Some(policy),
+            true,
+            Delivery::Assembly,
+            Charge::WithPredictions,
+        )
+    }
+
     fn enter<L: Layout>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+        routed: bool,
+        delivery: Delivery,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter_with_charge(layout, policy, routed, delivery, Charge::Closes)
+    }
+
+    fn enter_with_charge<L: Layout>(
         mut self,
         layout: &L,
         policy: Option<BalancePolicy3>,
         routed: bool,
         delivery: Delivery,
+        charge: Charge,
     ) -> Result<DistributedMovingSteps3<'_, L>> {
         let mut setup = Encoder::new();
         setup.boolean(routed);
@@ -424,6 +453,7 @@ impl MovingSteps3 {
         setup.boolean(delivery == Delivery::Projection);
         setup.boolean(delivery == Delivery::Metric);
         setup.boolean(delivery == Delivery::Assembly);
+        setup.boolean(charge == Charge::WithPredictions);
         if let Some(p) = policy {
             setup.u64(p.imbalance_percent.into());
             setup.u64(p.change_cost.into());
@@ -434,6 +464,7 @@ impl MovingSteps3 {
         ]))?;
         let mut placement = Placement::initial(layout.rank(), policy, routed);
         placement.delivery = delivery;
+        placement.charge = charge;
         if let Some(t) = &mut self.active {
             t.distribute(&placement, layout)?;
         }
@@ -526,7 +557,8 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
         self.run.set_cell_step_caps(caps)
     }
 
-    /// Repartition in the current chart by dyadic update frequency. Pack
+    /// Repartition using the session's weights (dyadic closes for an
+    /// initially unweighted session). Pack
     /// the old state and all unresolved updates together. The old ledger
     /// remains authoritative until every recipient accepts its complete set.
     pub fn rebalance(&mut self) -> Result<Migration3> {
@@ -537,7 +569,14 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
             .ok_or("rebalance requires an open moving window")?;
         let old = t.map.as_ref().ok_or("missing moving ledger owners")?;
         let rank = self.layout.rank();
-        let next = CellMap::new(t, rank, self.layout, true, self.placement.routed, None)?;
+        let next = CellMap::new(
+            t,
+            rank,
+            self.layout,
+            Some(self.placement.charge),
+            self.placement.routed,
+            None,
+        )?;
         let plan = HaloPlan::new(old.owner.clone(), next.owner.iter().copied().enumerate())?;
         let incoming = self.layout.halo_rows("moving-ledger", &plan, |i| {
             let s = old.slot[i].ok_or("migration requested from non-owner")?;
