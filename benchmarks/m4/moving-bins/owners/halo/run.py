@@ -13,7 +13,9 @@ def sha(path):
 
 
 def main():
-    problem, mode, small, large = sys.argv[1:]
+    args = sys.argv[1:]
+    writer = args[-1:] == ['--writer']
+    problem, mode, small, large = args[:-1] if writer else args
     small, large = int(small), int(large)
     if problem not in ("wave", "gas", "irregular") or mode not in ("mixed", "deep", "switch"):
         raise ValueError("invalid case")
@@ -35,6 +37,13 @@ def main():
                 ("forced", large, "new", "end", "route-force"),
                 ("baseline", large, "new", "end", "baseline"),
                 ("direct", large, "new", "end", "route")]
+    if writer:
+        schedule[1:4] = [
+            ("prefix", small, "new", "pending", "writer"),
+            ("restart", large, "prefix", "end", "writer"),
+            ("classic", large, "new", "end", "writer-base"),
+            ("writer", large, "new", "end", "writer"),
+        ]
     for tag, count, source, stop, policy in schedule:
         nodes = min(2, count)
         args = [f"--nodes={nodes}", f"--ntasks={count}",
