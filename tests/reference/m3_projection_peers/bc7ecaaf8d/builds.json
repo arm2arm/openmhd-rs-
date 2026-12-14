@@ -1,0 +1,73 @@
+{
+  "source": "bc7ecaaf8d1836d8785d8c7d06f8e39e63ebff92",
+  "release": {
+    "job": 2824,
+    "toolchain": [
+      "rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-4.el9_9)",
+      "cargo 1.97.1 (c980f4866 2026-06-30) (Red Hat 1.97.1-4.el9_9)",
+      "mpirun (Open MPI) 5.0.10"
+    ],
+    "cargo_jobs": 16,
+    "test_threads": 16,
+    "rayon_threads": 1,
+    "archive": "a537d819161ac158e6fc773483f302e6f5b300b39f11c7c63a795b85afafcef4",
+    "driver": "4f67a0df034f9c67098aff7bec13afbfd78c684279ffc09a6f31e58aab6ec0f0",
+    "faults": "dd562a5de2d59fdfd181702cb0719f7e086d7f7f6b9f149efa33be868ce57590",
+    "mpi": {
+      "passed": 28,
+      "failed": 0,
+      "ignored": 0,
+      "log": "19f41383fc55f0624219cbfc54327bf3d185548f84e8bc6469eb3d525aa1eb67"
+    },
+    "mpi_clippy": "a311d89ba288b4a5ea8063ef80fc23de29479a6a3c427acd0e07e4ccaeefeaa5",
+    "parallel_and_vector": {
+      "passed": 195,
+      "failed": 0,
+      "ignored": 0,
+      "log": "40eeb565248c7c811f8a2425076a9883603469c1649e42a3ad53f0fa7820b792"
+    },
+    "certified_mesh": {
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "log": "d4817e09c9f23260b6cd415de89413a001eeb99b57b699be885e22f2b0b12191"
+    }
+  },
+  "workspace": {
+    "job": 2825,
+    "rust": "rustc 1.85.1 (4eb161250 2025-03-15)",
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+    "cargo_jobs": 16,
+    "test_threads": 16,
+    "test_opt_level": 1,
+    "debug_assertions": true,
+    "overflow_checks": true,
+    "archive": "248373e2de5d9ae3980b8582723a7d3d8f1003c6598e31cd4583e9c223a2c30a",
+    "passed": 949,
+    "failed": 0,
+    "ignored": 10,
+    "log": "07140bf81375b564dbaadf0e96c72547830c1269382ab602603c5947f35dafbb"
+  },
+  "validation": {
+    "faults": 2826,
+    "driver_jobs": [
+      2827,
+      2828,
+      2829,
+      2830,
+      2831,
+      2832,
+      2833,
+      2834,
+      2835,
+      2836,
+      2837
+    ],
+    "replay": 2850,
+    "images": 33,
+    "rank_reports": 205,
+    "replay_tests": 8,
+    "results_sha256": "9f556402d9a0166c9968ed219ab6dd689a26c5e6540d375ca318eae77bd2d04f",
+    "summary_sha256": "fc3f060ed7822f3e7254ff1d1740e9037f24fcb2c0c7d68a08341663e37f700e"
+  }
+}

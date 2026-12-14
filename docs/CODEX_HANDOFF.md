@@ -2,6 +2,18 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Row and transpose exchanges, 14 December 2026 UTC
+
+The opt-in [projection exchange](../benchmarks/m4/moving-bins/owners/scaling/peers/README.md)
+at `bc7ecaaf8d` passed the two-node fault and restart
+checks. Slurm 2850 verified 33 images and 205 rank reports. At 16
+ranks local lists saved 189 ms in setup and 153 ms in median
+advance. Repeated payload stayed at 3.913 GiB. Four ranks of four
+workers were fastest on the 16³ fixture. Keep the default. Measure
+replicated geometry and ordered scalar reductions separately in
+the next comparison. Global ownership, geometry, synchronization
+and rollback storage remain open in M3.
+
 ## Predicted potential and gauge on mixed ticks, 14 December 2026 UTC
 
 The opt-in [potential halo](../benchmarks/m4/moving-bins/owners/scaling/potential/README.md)
