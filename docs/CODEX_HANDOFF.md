@@ -25,8 +25,18 @@ and changed sign. A pair with fixed separation changed deposited energy
 under common translation. The [phase average](../benchmarks/m4/adaptation/volume/work/PAIR_RESULTS.md#what-happens-if-we-average-over-the-grid-position)
 at `bb205c996f` reduced the particle-pair defect on the same volume
 path to 1.20 × 10⁻¹¹ or less, but substantially changed accelerations.
-Check periodic force accuracy independently before a live test. The
-live solver and M4 gate are unchanged.
+The [frozen force audit](../benchmarks/m4/adaptation/volume/work/force/README.md)
+favoured fully opened TSC TreePM for force accuracy. The
+[live gas and particle comparison](../benchmarks/m4/adaptation/volume/work/force/live/README.md)
+at `9119760381` passed 12 trajectories over a 27-cell moving gas
+contact with 64 particles. At H/4 the 64³ TSC force mesh gave RMS
+particle position error 4.02e-9 relative to direct periodic gravity
+at the same timestep. Quartering the timestep with direct particle
+forces reduced the pair work defect 14-fold. The full energy change
+fell just 0.79%, to 3.95e-5. Keep the example opt-in. Hold the
+direct particle force fixed and separate the gas self and gas–particle
+energy changes and work on these live orbits before proposing any
+correction. Local gravity clocks, expansion and M4 remain open.
 
 ## Work on accepted face transfers, 13 December 2026 UTC
 

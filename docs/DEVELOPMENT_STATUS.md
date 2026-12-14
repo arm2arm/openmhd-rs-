@@ -145,6 +145,16 @@ energy diagnostic fell from +0.07583% to +0.02581%. All five potential
 definitions still showed a drift. The [centroid clock study](../tests/reference/m4_contact_gravity/6f7901a721/force-clock/README.md)
 found little benefit from shortening the synchronized gravity step.
 
+The [live gas and particle comparison](../benchmarks/m4/adaptation/volume/work/force/live/README.md)
+tested 64 moving particles and 27 gas cells across one contact at three
+gravity timesteps. All 12 trajectories matched their restarts. At the
+finest step the 64³ TSC force mesh reduced the final RMS particle
+position difference from direct periodic gravity to 4.02e-9 box
+lengths, compared with 2.03e-5 for 8³ CIC. Even with direct particle
+forces the full-system energy change remained 3.95e-5 in code units.
+Separating gas self and gas–particle work is the next check. These
+are force mesh sizes for a nonexpanding control.
+
 On the separate adaptive test with 64 initial gas cells, the largest
 instantaneous potential jump on the 8³ grid was 2.75e−5 in code units.
 The recorded density mixing predicts it even with gravity kicks
