@@ -2,7 +2,7 @@
 //! local. Reuse exchanges for the row and adjoint actions throughout
 //! both solves. Scalar products retain the full reference summation order.
 use super::*;
-use parallel::halo::{HaloPlan, RepeatedRows};
+use parallel::halo::{HaloPlan, PeerPlan, RepeatedRows};
 use stage::routing::Transport;
 
 /// Each non-self face contributes the union of both fit supports
@@ -60,6 +60,44 @@ pub(super) fn subscriptions(
         )
     };
     Ok((plan(row)?, plan(column)?))
+}
+
+/// For row i of A we consume each source j. Transpose row i lists
+/// exactly the equations consuming i, so we can also determine all
+/// destinations for our own values. Include structural zeros. Reversing
+/// the two maps gives the adjoint without assuming symmetric stencils.
+pub(super) fn peer_plan<'a>(
+    cells: &'a [usize],
+    size: usize,
+    indices: &[usize],
+    rows: &[Vec<(usize, Vec3)>],
+    transpose: &[Vec<(usize, Vec3)>],
+) -> Result<PeerPlan<'a>> {
+    let mut needed = vec![false; cells.len()];
+    let mut send = vec![Vec::new(); size];
+    for &i in indices {
+        for &(j, _) in &rows[i] {
+            *needed.get_mut(j).ok_or("projection sample out of range")? = true;
+        }
+        for &(j, _) in &transpose[i] {
+            let &rank = cells.get(j).ok_or("projection destination out of range")?;
+            let out = send.get_mut(rank).ok_or("invalid projection peer")?;
+            // Owned equations are traversed in canonical cell order.
+            if out.last() != Some(&i) {
+                out.push(i);
+            }
+        }
+    }
+    let wanted = needed
+        .into_iter()
+        .enumerate()
+        .filter_map(|(i, use_it)| use_it.then_some(i))
+        .collect();
+    Ok(PeerPlan {
+        owners: cells,
+        wanted,
+        send,
+    })
 }
 
 /// Keep the same conditioning cutoff across ranks, including idle ranks.
@@ -124,6 +162,23 @@ impl<'a> Action<'a> {
         Self::with_plan(layout, name, plan)
     }
 
+    fn from_peers(
+        layout: &'a dyn Transport,
+        name: &'static str,
+        plan: Result<PeerPlan<'_>>,
+    ) -> Result<Self> {
+        layout.agree_bytes(&[u8::from(plan.is_ok())])?;
+        let plan = plan?;
+        let mut slots = vec![usize::MAX; plan.owners.len()];
+        for (k, &i) in plan.wanted.iter().enumerate() {
+            slots[i] = k;
+        }
+        Ok(Self {
+            halo: layout.repeat_peers(name, plan)?,
+            slots,
+        })
+    }
+
     fn with_plan(layout: &'a dyn Transport, name: &'static str, plan: HaloPlan) -> Result<Self> {
         let mut slots = vec![usize::MAX; plan.owners().len()];
         for (k, i) in (0..slots.len())
@@ -163,6 +218,7 @@ impl<'a> Partitioned<'a> {
         let rank = layout.local_rank();
         let valid = !operator.uses_fourier()
             && operator.rows.len() == cells.len()
+            && operator.transpose.len() == cells.len()
             && operator.restricted.as_ref().is_none_or(|ids| {
                 ids == indices && field.is_some_and(|op| op.mesh().cells().len() == cells.len())
             })
@@ -171,12 +227,29 @@ impl<'a> Partitioned<'a> {
                 .iter()
                 .copied()
                 .eq((0..cells.len()).filter(|&i| cells[i] == rank));
-        layout.agree_bytes(&[u8::from(valid), u8::from(operator.restricted.is_some())])?;
+        let peers = layout.peer_vectors() && operator.restricted.is_some();
+        layout.agree_bytes(&[
+            u8::from(valid),
+            u8::from(operator.restricted.is_some()),
+            u8::from(peers),
+        ])?;
         if !valid {
             return Err("invalid moving projection ownership or operator".into());
         }
-        let (row, column) = if operator.restricted.is_some() {
+        if operator.restricted.is_some() {
             check_scale(layout, &operator.diagonal)?;
+        }
+        let (row, column) = if peers {
+            let (r, c) = (&operator.rows, &operator.transpose);
+            (
+                Action::from_peers(layout, "screen-row", peer_plan(cells, size, indices, r, c))?,
+                Action::from_peers(
+                    layout,
+                    "screen-column",
+                    peer_plan(cells, size, indices, c, r),
+                )?,
+            )
+        } else if operator.restricted.is_some() {
             let (rows, cols) = subscriptions(field.ok_or("missing assembly support")?, cells)?;
             (
                 Action::with_plan(layout, "screen-row", rows)?,

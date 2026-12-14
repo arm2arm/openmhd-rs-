@@ -38,7 +38,8 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     let scaling = args.first().is_some_and(|a| a == "--scaling");
     let args = if scaling { &args[1..] } else { args };
     // All geometry modes retain the assembly policy's commit weights.
-    let potential = args.first().is_some_and(|a| a == "--potential");
+    let peers = args.first().is_some_and(|a| a == "--peers");
+    let potential = peers || args.first().is_some_and(|a| a == "--potential");
     let local_linear = potential || args.first().is_some_and(|a| a == "--linear");
     let local_fits = args.first().is_some_and(|a| a == "--fits");
     let (args, clip, window_owners) = match args {
@@ -46,7 +47,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         [flag, rest @ ..]
             if matches!(
                 flag.as_str(),
-                "--window" | "--fits" | "--linear" | "--potential"
+                "--window" | "--fits" | "--linear" | "--potential" | "--peers"
             ) =>
         {
             (rest, true, true)
@@ -55,7 +56,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     };
     if clip && (layout.is_none() || args.get(5).map(String::as_str) != Some("assembly")) {
         return Err(
-            "--clip, --window, --fits, --linear and --potential require the MPI assembly comparison".into(),
+            "--clip, --window, --fits, --linear, --potential and --peers require the MPI assembly comparison".into(),
         );
     }
     // The original five arguments still select the two-window forced
@@ -141,7 +142,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             || window_owners != layout.is_some()
             || variant != Some(expected)
         {
-            return Err("scaling requires a fresh switching wave with serial forced or MPI --window/--fits/--linear/--potential assembly".into());
+            return Err("scaling requires a fresh switching wave with serial forced or MPI --window/--fits/--linear/--potential/--peers assembly".into());
         }
         scaling::cpu(layout.map_or(0, Layout::rank))?;
     }
@@ -323,6 +324,14 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                 p.rates.as_secs_f64(),
                 p.correction.as_secs_f64()
             );
+            if potential && scaling {
+                eprintln!(
+                    "SUBSCRIBE {rank} {step} {} {} {}",
+                    u8::from(peers),
+                    p.potential_plan.as_nanos(),
+                    p.projection_setup.as_nanos()
+                );
+            }
             eprintln!(
                 "FITS {rank} {step} {} {}",
                 u8::from(p.local_fits),
@@ -559,6 +568,20 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             }
             if let Some(l) = layout {
                 l.report_halos();
+                if potential && scaling {
+                    for stage in [
+                        "screen-row",
+                        "screen-column",
+                        "screen-products",
+                        "screen-sum",
+                    ] {
+                        let ([plans, entries, validation, calls, bytes], seconds) =
+                            l.halo_profile(stage);
+                        eprintln!(
+                            "REPEATED {rank} {stage} {plans} {entries} {validation} {calls} {bytes} {seconds:.9}"
+                        );
+                    }
+                }
                 if let Some(leader) = l.node_leader() {
                     for stage in ["screen-row", "screen-column"] {
                         let [direct, unique, received, forwarded] =
@@ -608,6 +631,11 @@ fn main() -> Result<()> {
     let team = RankTeam::new(threads).unwrap_or_else(|_| world.abort(2));
     let layout = MpiLayout::new(&world, team, true).with_curve(Curve::PeanoHilbert);
     layout.agree(args.join("\0").as_bytes())?;
+    let layout = if args.iter().take(2).any(|s| s == "--peers") {
+        layout.with_peer_halos()
+    } else {
+        layout
+    };
     let layout = match args.get(5).map(String::as_str) {
         Some(mode @ ("direct" | "relay")) => layout.with_node_relays(mode == "relay")?,
         _ => layout,

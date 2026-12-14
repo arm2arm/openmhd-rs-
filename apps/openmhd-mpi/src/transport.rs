@@ -2,7 +2,7 @@ mod domains;
 mod halo;
 use domains::Domains;
 use mhd_io::{Decoder, Encoder, digest};
-use mhd_parallel::halo::{HaloPlan, HaloRows, RepeatedRows};
+use mhd_parallel::halo::{HaloPlan, HaloRows, PeerPlan, RepeatedRows};
 use mhd_parallel::{RankTeam, layout::Layout, map_indexed, partition::Curve};
 use mpi::{Count, datatype::PartitionMut, topology::SimpleCommunicator, traits::*};
 use std::{cell::Cell, num::NonZeroUsize, time::Instant};
@@ -12,6 +12,7 @@ pub struct MpiLayout<'a> {
     world: &'a SimpleCommunicator,
     pub team: RankTeam,
     sparse: bool,
+    peers: bool,
     curve: Curve,
     domains: Option<Domains>,
     traffic: std::cell::RefCell<std::collections::BTreeMap<String, halo::Traffic>>,
@@ -25,6 +26,7 @@ impl<'a> MpiLayout<'a> {
             world,
             team,
             sparse,
+            peers: false,
             curve: Curve::Morton,
             domains: None,
             traffic: Default::default(),
@@ -32,6 +34,12 @@ impl<'a> MpiLayout<'a> {
             work: Cell::new(0),
             exchange_seconds: Cell::new(0.),
         }
+    }
+    /// Use the local row and transpose maps in restricted projection solves.
+    /// This mode needs direct sparse delivery. Node relay plans stay global.
+    pub fn with_peer_halos(mut self) -> Self {
+        self.peers = true;
+        self
     }
     pub fn with_curve(mut self, curve: Curve) -> Self {
         self.curve = curve;
@@ -100,6 +108,16 @@ impl Layout for MpiLayout<'_> {
         F: FnOnce() -> T + Send,
     {
         Ok(self.team.install(compute))
+    }
+    fn peer_halos(&self) -> bool {
+        self.peers
+    }
+    fn repeat_peer_halo<const N: usize>(
+        &self,
+        stage: &'static str,
+        plan: PeerPlan<'_>,
+    ) -> Result<Box<dyn RepeatedRows<N> + '_>, String> {
+        self.repeated_peers(stage, plan)
     }
     fn repeat_halo<const N: usize>(
         &self,

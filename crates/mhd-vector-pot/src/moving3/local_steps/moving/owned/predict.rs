@@ -16,6 +16,7 @@ pub(in super::super::super) struct Prediction {
     pub posted: Conservative,
     pub closure: Closure,
     pub minima: [f64; 2],
+    pub potential_plan: std::time::Duration,
 }
 
 fn agreed<T>(layout: &dyn Transport, value: Result<T>) -> Result<T> {
@@ -336,7 +337,10 @@ impl CellMap {
     ) -> Result<Prediction> {
         let mesh = epoch.magnetic.samples().mesh();
         let (mut stencil, plan) = Stencil::build(epoch, &self.owner, layout)?;
-        if local_potential && distributed_field && epoch.magnetic.samples().targets().is_some() {
+        let potential_plan = if local_potential
+            && distributed_field
+            && epoch.magnetic.samples().targets().is_some()
+        {
             self.predict_potential(
                 layout,
                 epoch.magnetic.samples(),
@@ -344,14 +348,15 @@ impl CellMap {
                 tick,
                 cells,
                 &mut stencil,
-            )?;
+            )?
         } else {
             let Common::Magnetic(a, phi) = common(layout, &self.owner, cells, tick, None)? else {
                 return Err("missing magnetic prediction".into());
             };
             stencil.a = a;
             stencil.phi = phi;
-        }
+            std::time::Duration::ZERO
+        };
         let stride = h.clock.ticks() >> (h.schedule.finest + 1);
         let root = (tick / stride - 1) as usize % layout.rank_count().get();
         let b = if distributed_field {
@@ -453,6 +458,7 @@ impl CellMap {
                 bulk,
             },
             minima,
+            potential_plan,
         })
     }
 }

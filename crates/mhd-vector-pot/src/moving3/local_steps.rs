@@ -803,6 +803,9 @@ impl Hierarchy {
                 local_potential,
                 work.team,
             )?;
+            if let Some(profile) = &mut work.profile {
+                profile.potential_plan = p.potential_plan;
+            }
             prediction = Some((p.stencil, p.closure, p.minima));
             (p.shadow, p.posted)
         } else if let Some(map) = local {
@@ -960,14 +963,17 @@ impl Hierarchy {
             ) if projection_due && planned && !epoch.screen.uses_fourier() => {
                 let root = (tick / (ticks >> (self.schedule.finest + 1)) - 1) as usize
                     % layout.rank_count().get();
-                Some(projection::Partitioned::new(
+                let start = work.start();
+                let system = projection::Partitioned::new(
                     &epoch.screen,
                     Some(epoch.magnetic.samples()),
                     layout,
                     &m.owner,
                     &m.global,
                     root,
-                )?)
+                )?;
+                work.finish(start, |p, t| p.projection_setup = t);
+                Some(system)
             }
             _ => None,
         };
