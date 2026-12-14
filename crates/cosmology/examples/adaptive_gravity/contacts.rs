@@ -4,9 +4,11 @@
 mod flow;
 #[path = "contacts/live.rs"]
 mod live;
+#[path = "contacts/smooth.rs"]
+mod smooth;
 #[path = "../../../mhd-vector-pot/examples/topology_clocks/fixture.rs"]
 mod trajectory;
-pub(super) use live::run_live;
+pub(super) use live::{run_live, run_smooth};
 
 use super::{
     Particle, ParticleMesh, PeriodicMhd3, Result, catalog, checkpoint, initial, joint, snapshot,
@@ -69,7 +71,7 @@ fn window(
     live: Option<&live::Gravity>,
 ) -> Result<()> {
     let dt = live.map_or(H, live::Gravity::dt);
-    let contact = index == live.map_or(0, live::Gravity::contact_index);
+    let contact = Some(index) == live.map_or(Some(0), live::Gravity::contact_index);
     let start = totals(gas.synchronized(), dm);
     let mut trial = dm.clone();
     let mut calls = 0;
@@ -192,6 +194,24 @@ fn window(
         || (!contact && (reviews != 0 || report.events.is_empty()))
     {
         return Err("unexpected hydro or force staging".into());
+    }
+    if live.is_some_and(|law| law.smooth.is_some()) {
+        let mut mixed = 0;
+        let mut gcl = 0_f64;
+        for event in &report.events {
+            let MovingAdvance3::Tick(tick) = event else {
+                return Err("unplanned transition in smooth control".into());
+            };
+            mixed += tick.event.committed_mixed_faces;
+            if !tick.max_gcl.is_finite() || tick.max_gcl > 1e-10 {
+                return Err("smooth geometric closure".into());
+            }
+            gcl = gcl.max(tick.max_gcl);
+        }
+        if mixed == 0 {
+            return Err("missing mixed clock exchange".into());
+        }
+        println!("SMOOTH {index} {} {mixed} {gcl:.17e}", report.events.len());
     }
     let end = totals(gas.synchronized(), &trial);
     work += report.opening.work + report.closing.work;

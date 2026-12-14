@@ -1,5 +1,5 @@
-//! Replace only the DM-DM force and energy on an evolving contact trajectory.
-//! The gas and both directions of gas-DM coupling use a single volume CIC solve.
+//! Compare particle pairs on a changing contact, or compare reciprocal
+//! gas–particle forces on a separate smooth wave with both self forces fixed.
 use super::*;
 use cosmology::Multipole;
 use mhd_io::{Decoder, Encoder};
@@ -11,6 +11,7 @@ pub(super) struct Gravity {
     refinement: usize,
     tree: Option<ParticleMesh>,
     pub(super) flows: bool,
+    pub(super) smooth: Option<smooth::Smooth>,
 }
 
 impl Gravity {
@@ -34,6 +35,7 @@ impl Gravity {
             refinement,
             tree,
             flows: false,
+            smooth: None,
         })
     }
 
@@ -41,9 +43,11 @@ impl Gravity {
         H / self.refinement as f64
     }
 
-    pub(super) fn contact_index(&self) -> usize {
+    pub(super) fn contact_index(&self) -> Option<usize> {
         // Selected generator crosses the chain fixture's plane at this phase of H.
-        ((0.375 + 1. / 2048.) * self.refinement as f64).floor() as usize
+        self.smooth
+            .is_none()
+            .then(|| ((0.375 + 1. / 2048.) * self.refinement as f64).floor() as usize)
     }
 
     fn pack(&self, bytes: &[u8]) -> Vec<u8> {
@@ -90,7 +94,18 @@ impl Gravity {
         let g = s.geometry();
         let assignment = mesh.volume_cic(g, volume::NODE_LIMIT)?;
         let mass = volume::masses(s);
-        let mut f = assignment.forces(g, &mass, dm, 1.)?;
+        let mut f = if let Some(rule) = self.smooth.and_then(|case| case.rule) {
+            let mut field = assignment.face_cross_forces(g, &mass, dm, 1., rule)?;
+            let gas_self = assignment.forces(g, &mass, &[], 1.)?;
+            for (a, own) in field.gas.iter_mut().zip(gas_self.gas) {
+                for k in 0..3 {
+                    a[k] += own[k];
+                }
+            }
+            field
+        } else {
+            assignment.forces(g, &mass, dm, 1.)?
+        };
         let e = assignment.energy(g, &mass, dm, 1.)?;
         let mut total_u = e.deposited - e.particle_diagonal;
         let old_u = mesh.mesh_energy(dm, 1.)?.pairs();
@@ -98,7 +113,14 @@ impl Gravity {
         if old.len() != dm.len() || f.particles.len() != dm.len() || f.gas.len() != mass.len() {
             return Err("incomplete joint force".into());
         }
-        let (u, pair) = if self.method == "cic" {
+        if self.smooth.is_some_and(|case| case.rule.is_some()) {
+            for (a, own) in f.particles.iter_mut().zip(&old) {
+                for k in 0..3 {
+                    a[k] += own[k];
+                }
+            }
+        }
+        let (u, pair) = if self.method == "cic" || self.smooth.is_some() {
             // Do not perturb the original acceleration by a subtract/add round trip.
             (old_u, old)
         } else {
@@ -213,6 +235,33 @@ pub(crate) fn run_live(method: &str, refinement: usize, flows: bool) -> Result<(
         println!("UNCHANGED");
         return Ok(());
     }
+    compare_restart(law, mesh, gas, dm)
+}
+
+pub(crate) fn run_smooth(method: &str, refinement: usize) -> Result<()> {
+    if !matches!(refinement, 1 | 2) {
+        return Err("expected smooth refinement 1 or 2".into());
+    }
+    let case = smooth::Smooth::parse(method)?;
+    let law = Gravity {
+        method: method.to_owned(),
+        refinement,
+        tree: None,
+        flows: true,
+        smooth: Some(case),
+    };
+    let (gas, dm) = case.initial(law.dt())?;
+    println!("WAVE {method} {refinement} {:.17e}", law.dt());
+    compare_restart(law, ParticleMesh::new(4, 1.)?, gas, dm)
+}
+
+fn compare_restart(
+    law: Gravity,
+    mesh: ParticleMesh,
+    mut gas: AdaptiveSteps3,
+    mut dm: Vec<Particle>,
+) -> Result<()> {
+    let refinement = law.refinement;
     endpoint(&gas, &dm, 0)?;
     for index in 0..refinement {
         window(&mut gas, &mut dm, &mesh, "live", index, Some(&law))?;
@@ -250,6 +299,31 @@ pub(crate) fn run_live(method: &str, refinement: usize, flows: bool) -> Result<(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn smooth_method_and_clock_are_bound_to_restart() -> Result<()> {
+        let law = |method: &str, refinement| -> Result<Gravity> {
+            Ok(Gravity {
+                method: method.to_owned(),
+                refinement,
+                tree: None,
+                flows: true,
+                smooth: Some(smooth::Smooth::parse(method)?),
+            })
+        };
+        let saved = law("fixed-linear", 1)?.pack(b"gas");
+        assert_eq!(law("fixed-linear", 1)?.unpack(&saved)?, b"gas");
+        for (m, n) in [
+            ("drift-linear", 1),
+            ("fixed-constant", 1),
+            ("fixed-linear", 2),
+        ] {
+            assert!(law(m, n)?.unpack(&saved).is_err());
+        }
+        assert!(run_smooth("fixed-unknown", 1).is_err());
+        assert!(run_smooth("drift-spectral", 4).is_err());
+        Ok(())
+    }
 
     #[test]
     fn restart_binds_method_and_clock() -> Result<()> {
