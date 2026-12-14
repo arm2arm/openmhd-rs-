@@ -27,10 +27,11 @@ def average(mesh, d, masses):
     a = abs(t)
     w = np.where(a < 1, 2/3-t*t+0.5*a**3, (2-a)**3/6)
     dw = np.where(a < 1, -2*t+1.5*t*a, -0.5*np.sign(t)*(2-a)**2)
-    check(w.sum(axis=1)-1, "partition of unity")
-    check(dw.sum(axis=1), "zero derivative on constants")
+    basis = w.prod(axis=2)
     grad = dw*np.roll(w, 1, axis=2)*np.roll(w, -1, axis=2)
-    return (np.sum(green*w.prod(axis=2), axis=1),
+    check(basis.sum(axis=1)-1, "partition of unity")
+    check(grad.sum(axis=1), "zero derivative on constants")
+    return (np.sum(green*basis, axis=1),
             -mesh.n*np.einsum("ij,ijk->ik", green, grad))
 
 
