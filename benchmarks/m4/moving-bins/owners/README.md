@@ -8,6 +8,10 @@ the number of MPI ranks and rebalancing between cell updates. The six
 cases cover 96 serial ticks. Each case checks both the uninterrupted MPI
 run and a prefix plus restart against the same serial trace.
 
+The [four-window comparison](balance/README.md) keeps the manual
+migration stress test and measures a separate policy that reuses the
+previous assignment when work stays balanced.
+
 ## Where the state lives
 
 The opt-in [distributed session](../../../../crates/mhd-vector-pot/src/moving3/local_steps/moving/owned.rs)

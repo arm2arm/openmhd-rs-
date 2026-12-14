@@ -80,6 +80,15 @@ two dimensions in the plane and three for volumes and particles. Assign each
 site to the rank containing the midpoint of its cumulative work interval.
 The smaller persistent ID determines the writer for each shared face.
 
+The [moving-cell example](../benchmarks/m4/moving-bins/owners/balance/README.md)
+chooses Peano–Hilbert explicitly. Its optional `distribute_balanced`
+session starts with weights from the timestep bins and checks the old
+owners at the start of each mixed window. Its separate `distribute`
+control starts with equal weights and requests a migration at the first
+fine close. The face partition still assigns work at each distributed
+sweep. The coupled-box pilot partitions short-range tree interactions
+at each force evaluation. These operations have separate schedules.
+
 ```bash
 mpiexec -n 4 "$exe" 1 --curve peano-hilbert mesh \
   docs/galaxy/fixtures/m2c_tessellation_flip.txt hilbert-output 0.5 0.5
