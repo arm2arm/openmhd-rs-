@@ -12,10 +12,11 @@ import tarfile
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from archive import DATA as CONTROL, compare, require, sha
+from repeat import split
 
 SOURCE = "71de638e0501b55238540faae04c80fa9410e867"
 DATA = HERE.parents[7]/"tests/reference/m4_face_work"/SOURCE[:10]
-FILES = ("PLAN.md", "sample.py", "execute.py", "test_sample.py", "../mesh.py",
+FILES = ("PLAN.md", "COMPARISON.md", "repeat.py", "test_repeat.py", "sample.py", "execute.py", "test_sample.py", "../mesh.py",
          "../sampling.py", "../replay.py", "../first.py", "../test_forces.py",
          "../archive.py", "../../modes.py", "../../audit.py", "../../../force/live/verify.py")
 GROUPS = tuple(f"{motion}-p{m}" for motion, m in product(("fixed", "drift"), (8, 16)))
@@ -69,6 +70,16 @@ def verify_record(key, record, meta, previous):
     raw = json.dumps(settings, indent=2, sort_keys=True, allow_nan=False)+"\n"
     require(receipt["control"] == control and receipt["settings"] == sha(raw.encode()),
             "settings or control")
+    if control is None:
+        require(set(record) == {"report", "receipt"}, "unexpected comparison")
+    else:
+        require(set(record) == {"report", "receipt", "comparison", "rejection"}, "control record")
+        comp = record["comparison"]
+        require(comp["repeat"] == comp["current"] == control and comp["current_native"] == row["digest"],
+                "same-build control")
+        require(comp["prior"] != control and comp["prior_native"] != row["digest"], "build identity")
+        expected = dict(status="failed", trace=control, reference=comp["prior"]) if n == 1 else None
+        require(record["rejection"] == expected, "rejected native comparison")
     require(len(row["intervals"]) == 2*n and len(row["divergence"]) == 3, "intervals")
     require(all(len(v) == 3 and all(0 <= z <= 1e-10 for z in v)
                 for v in row["divergence"]), "magnetic diagnostics")
@@ -89,6 +100,22 @@ def verify_record(key, record, meta, previous):
     return row
 
 
+def verify_trace(record, raw, *, parent=False):
+    row = record["report"]
+    require(raw.count(b"\nRESUME\n") == 1 and
+            raw.startswith(f"WAVE {row['case']} {row['level']} ".encode()), "trajectory identity")
+    prefix, native = split(raw)
+    if "d16-sub2" in row["case"]:
+        require(not parent, "no earlier dense release")
+    else:
+        comp = record["comparison"]
+        side = "prior" if parent else "current"
+        require(sha(prefix) == comp["physical"], "physical trace changed")
+        require(native == comp[side+"_native"] and sha(raw) == comp[side], "comparison digest")
+    if not parent:
+        require(sha(raw) == row["trace"] and native == row["digest"], "native restart")
+
+
 def verify_traces(path, digest, records, replay, *, parent=False):
     if replay:
         from sample import SampleReplay
@@ -104,10 +131,8 @@ def verify_traces(path, digest, records, replay, *, parent=False):
             seen.add(key)
             raw = stream.extractfile(member).read()
             row = records[key]["report"]
-            require(sha(raw) == row["trace"] and raw.count(b"\nRESUME\n") == 1 and
-                    raw.startswith(f"WAVE {row['case']} {row['level']} ".encode()) and
-                    raw.endswith(("MATCH "+row["digest"]+"\n").encode()), "native restart")
-            if replay:
+            verify_trace(records[key], raw, parent=parent)
+            if replay and not parent:
                 compare(row, SampleReplay(row["case"], row["level"]).measure(raw), key)
     require(seen == set(records), "trace coverage")
 
@@ -133,10 +158,13 @@ def verify(replay=False):
             samples[8].isdisjoint(samples[16]), "particle samples")
     require(summary(records) == (DATA/"measurements.csv").read_bytes(), "comparison table")
     controls = {k: v for k, v in records.items() if "d16-sub2" not in k}
+    require(meta["controls"] == json.loads((CONTROL/"checks.json").read_bytes())["archive"],
+            "prior release archive")
+    require(set(meta["archives"]) == set(GROUPS), "archive groups")
     verify_traces(CONTROL/"waves.tar.xz", meta["controls"], controls, replay, parent=True)
     for name in GROUPS:
         subset = {k: v for k, v in records.items()
-                  if "d16-sub2" in k and group(v["report"]["case"]) == name}
+                  if group(v["report"]["case"]) == name}
         verify_traces(DATA/(name+".tar.xz"), meta["archives"][name], subset, replay)
     return records
 
