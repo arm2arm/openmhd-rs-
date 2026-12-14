@@ -338,6 +338,100 @@ fn moving_collectives_reproduce_pending_serial_bytes_and_reject_a_bad_exchange()
 }
 
 #[test]
+fn owner_local_moving_clocks_match_serial_at_every_tick_and_after_restart() -> Result<()> {
+    use parallel::layout::LocalLayout;
+    let layout = LocalLayout(NonZeroUsize::new(2).unwrap());
+    let mut serial = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;
+    let start = serial.checkpoint_bytes(b"owners")?;
+    let mut owned = MovingSteps3::from_checkpoint(&start)?
+        .0
+        .distribute(&layout)?;
+    assert!(owned.rebalance().is_err());
+    let mut restarted = false;
+    while !serial.is_finished() {
+        let event = serial.advance()?;
+        assert_eq!(owned.advance()?, event);
+        assert_eq!(
+            owned.local_cells(),
+            if event.event.synchronized { 0 } else { 64 }
+        );
+        assert_eq!(owned.local_pending_cells(), serial.pending_cells());
+        let bytes = serial.checkpoint_bytes(b"owners")?;
+        assert_eq!(owned.checkpoint_bytes(b"owners")?, bytes);
+        if serial.pending_cells() > 0 {
+            assert_eq!(owned.rebalance()?, Migration3::default());
+            assert_eq!(owned.checkpoint_bytes(b"owners")?, bytes);
+            owned = MovingSteps3::from_checkpoint(&bytes)?
+                .0
+                .distribute(&layout)?;
+            restarted = true;
+        }
+    }
+    assert!(restarted && owned.is_finished());
+    Ok(())
+}
+
+#[test]
+fn corrupt_cell_migrations_leave_the_pending_window_unchanged() -> Result<()> {
+    use parallel::{
+        halo::{HaloPlan, HaloRows},
+        layout::{Layout, LocalLayout},
+    };
+    use std::{cell::Cell, result::Result as StdResult};
+    struct Fault(Cell<usize>);
+    impl Layout for Fault {
+        fn rank(&self) -> usize {
+            0
+        }
+        fn ranks(&self) -> NonZeroUsize {
+            NonZeroUsize::MIN
+        }
+        fn packets<F>(&self, owners: &[usize], compute: F) -> StdResult<Vec<Vec<u8>>, String>
+        where
+            F: Fn(usize) -> StdResult<Vec<u8>, String> + Send + Sync,
+        {
+            LocalLayout(self.ranks()).packets(owners, compute)
+        }
+        fn halo_rows<const N: usize, F>(
+            &self,
+            stage: &str,
+            plan: &HaloPlan,
+            compute: F,
+        ) -> StdResult<HaloRows<N>, String>
+        where
+            F: Fn(usize) -> StdResult<[f64; N], String> + Send + Sync,
+        {
+            let mut rows = LocalLayout(self.ranks()).halo_rows(stage, plan, compute)?;
+            match self.0.get() {
+                0 => {
+                    rows.remove(&0);
+                }
+                k @ 1..=3 => rows.get_mut(&0).unwrap()[k - 1] += 1.,
+                k => rows.get_mut(&0).unwrap()[k] = f64::NAN,
+            }
+            Ok(rows)
+        }
+    }
+    let layout = Fault(Cell::new(0));
+    let mut run = mixed(cloud(false, false)?, MeshMotion3::Prescribed, DT)?.distribute(&layout)?;
+    run.advance()?;
+    run.advance()?;
+    assert!(run.local_pending_cells() > 0);
+    let pending = run.checkpoint_bytes(&[])?;
+    for column in [0, 1, 2, 3, 7, 10, 11, 12, 16, 18, 21] {
+        layout.0.set(column);
+        assert!(run.rebalance().is_err());
+        assert_eq!(run.checkpoint_bytes(&[])?, pending);
+    }
+    let mut serial = MovingSteps3::from_checkpoint(&pending)?.0;
+    while !run.is_finished() {
+        assert_eq!(run.advance()?, serial.advance()?);
+    }
+    assert_eq!(run.checkpoint_bytes(&[])?, serial.checkpoint_bytes(&[])?);
+    Ok(())
+}
+
+#[test]
 fn committed_transfers_close_mixed_and_equal_cells_without_changing_the_step() -> Result<()> {
     for local in [true, false] {
         let sim = cloud(false, false)?;

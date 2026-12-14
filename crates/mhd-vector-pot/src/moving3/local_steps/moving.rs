@@ -4,9 +4,12 @@
 use super::*;
 mod adaptive;
 mod coupling;
+mod owned;
 pub use adaptive::AdaptiveSteps3;
 pub use coupling::{MovingAdvance3, MovingKdk3, MovingKick3};
 use mhd_io::{Decoder, Encoder, seal, unseal};
+pub(super) use owned::CellMap;
+pub use owned::{DistributedMovingSteps3, Migration3};
 
 pub(super) const FORMAT: u64 = 0x4d34_4d56_0000_0001;
 
@@ -14,6 +17,7 @@ struct Trial {
     sim: PeriodicMhd3,
     h: Hierarchy,
     metric: MovingMetric,
+    map: Option<CellMap>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -140,6 +144,15 @@ impl MovingSteps3 {
         ranks: Option<&dyn parallel::layout::Exchange>,
         transfers: Option<&mut MovingTransfers3>,
     ) -> Result<MovingEvent3> {
+        self.advance_inner(ranks, transfers, None)
+    }
+
+    fn advance_inner(
+        &mut self,
+        ranks: Option<&dyn parallel::layout::Exchange>,
+        transfers: Option<&mut MovingTransfers3>,
+        rank: Option<usize>,
+    ) -> Result<MovingEvent3> {
         if self.is_finished() {
             return Err("moving steps reached their endpoint".into());
         }
@@ -169,7 +182,12 @@ impl MovingSteps3 {
                         )?;
                         let (h, residual) = Hierarchy::new(&sim, width, schedule)?;
                         startup = residual;
-                        break Trial { sim, h, metric };
+                        break Trial {
+                            sim,
+                            h,
+                            metric,
+                            map: None,
+                        };
                     }
                     if schedule.finest == 0 {
                         let (mut event, max_gcl) = synchronized_step(
@@ -202,10 +220,18 @@ impl MovingSteps3 {
                 }
             }
         };
-        let mut event =
-            trial
-                .h
-                .advance_on(&mut trial.sim, Some(&mut trial.metric), ranks, transfers)?;
+        if let Some(rank) = rank {
+            if trial.map.is_none() {
+                trial.distribute(rank, ranks.ok_or("missing distributed layout")?)?;
+            }
+        }
+        let mut event = trial.h.advance_on(
+            &mut trial.sim,
+            Some(&mut trial.metric),
+            ranks,
+            transfers,
+            trial.map.as_ref(),
+        )?;
         event.projection_residual = event.projection_residual.max(startup);
         event.riemann_solves += restaging_solves;
         let max_gcl = trial.metric.max_gcl;
@@ -224,6 +250,14 @@ impl MovingSteps3 {
     /// Store the exact native parent plus the pending ledger and geometric
     /// quadrature witness. No triangulations or solver caches are serialized.
     pub fn checkpoint_bytes(&self, metadata: &[u8]) -> Result<Vec<u8>> {
+        self.checkpoint_inner(metadata, None)
+    }
+
+    fn checkpoint_inner(
+        &self,
+        metadata: &[u8],
+        ranks: Option<&dyn parallel::layout::Exchange>,
+    ) -> Result<Vec<u8>> {
         let mut w = Encoder::new();
         w.bytes(&self.parent.checkpoint_bytes(metadata)?);
         w.float(self.end);
@@ -250,7 +284,12 @@ impl MovingSteps3 {
                 t.h.tick / (t.h.clock.ticks() >> (t.h.schedule.finest + 1)),
             ));
             let mut witness = Encoder::new();
-            t.h.encode(&mut witness);
+            if let Some(map) = &t.map {
+                map.checkpoint(ranks.ok_or("missing checkpoint layout")?, &t.h)?
+                    .encode(&mut witness);
+            } else {
+                t.h.encode(&mut witness);
+            }
             t.metric.encode(&mut witness);
             w.bytes(&witness.finish());
         }

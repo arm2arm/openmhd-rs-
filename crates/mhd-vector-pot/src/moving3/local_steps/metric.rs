@@ -158,7 +158,7 @@ impl MovingMetric {
     pub(super) fn scatter(
         &mut self,
         j: usize,
-        [l, r]: [usize; 2],
+        [l, r]: [Option<usize>; 2],
         dt: f64,
         registers: &mut [[f64; 6]],
         close: bool,
@@ -173,8 +173,12 @@ impl MovingMetric {
         let delta = self.samples[j].correction(integral, dt);
         if l != r {
             for (k, v) in delta.into_iter().enumerate() {
-                registers[l][k] -= v;
-                registers[r][k] += v;
+                if let Some(i) = l {
+                    registers[i][k] -= v;
+                }
+                if let Some(i) = r {
+                    registers[i][k] += v;
+                }
             }
         }
         (delta, integral.volume)
