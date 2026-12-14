@@ -2,6 +2,21 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Rank-local fits on intermediate ticks, 14 December 2026 UTC
+
+The [paired two-node campaign](../benchmarks/m4/moving-bins/owners/scaling/fits/README.md)
+at `0b1a472c02` matched serial for both waves, irregular Lloyd
+motion and a pending restart from two to four ranks. At a fixed 16
+cores, two ranks of eight had the best 16³ median (14.95 s).
+The largest reduction was 23.4% on 16 ranks. The small irregular
+mesh needed all fits in both modes. Job 2347 reproduced the traces
+and reductions from 33 native files and passed 64 archive checks.
+
+Keep `--fits` opt-in. The synchronized operator, linear fits, mesh
+catalogue and rollback data remain replicated. Measure memory and
+runtime again after distributing them. Keep the M2 wave, topology
+and M4 coupled gravity gates separate from this M3 result.
+
 ## Two-node scaling and initial divergence, 14 December 2026 UTC
 
 The [Slurm campaign](../benchmarks/m4/moving-bins/owners/scaling/README.md)

@@ -106,7 +106,7 @@ fn remap_state(
             let delta = sub(cell.centroid_offset, old.cells()[i].centroid_offset);
             let mut q = values[i];
             if delta != [0.; 3] {
-                let fit = &sim.epoch.magnetic.samples().fits[i];
+                let fit = sim.epoch.magnetic.samples().fit(i)?;
                 let gradient = stage::gradients(fit, &values)?;
                 for (value, g) in q.iter_mut().zip(gradient) {
                     *value += dot(g, delta);

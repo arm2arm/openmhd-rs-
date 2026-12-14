@@ -20,7 +20,9 @@ impl<'a> Plan<'a> {
         ranks: Option<&'a dyn Exchange>,
         placement: Option<&owned::Placement>,
     ) -> Result<Option<Self>> {
-        let Some(state) = placement.filter(|p| p.delivery == Delivery::Window) else {
+        let Some(state) =
+            placement.filter(|p| matches!(p.delivery, Delivery::Window | Delivery::Fitted))
+        else {
             return Ok(None);
         };
         // Plane-constrained motion already has a separable proof. A

@@ -71,7 +71,7 @@ impl Stencil {
             if epoch.face_fits.is_some() {
                 // A cell-average fit uses this same owner list, removing
                 // only the central sample. Cell i is already included.
-                rows.extend(&epoch.magnetic.samples().fits[i].owners);
+                rows.extend(epoch.magnetic.samples().owners(i));
             }
             rows.sort_unstable();
             rows.dedup();

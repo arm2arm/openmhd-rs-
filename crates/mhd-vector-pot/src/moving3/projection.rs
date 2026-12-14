@@ -32,6 +32,16 @@ fn inner(a: &[Vec3], b: &[Vec3]) -> f64 {
 }
 
 impl ScreenedCurl {
+    pub(super) fn can_restrict(
+        method: InductionCorrection3,
+        mut volumes: impl Iterator<Item = f64>,
+    ) -> bool {
+        method != InductionCorrection3::MeshScaledResidual
+            || volumes
+                .next()
+                .is_some_and(|first| volumes.any(|v| (v / first - 1.).abs() > 64. * f64::EPSILON))
+    }
+
     pub(super) fn new(op: &SharedFaceCurl3, method: InductionCorrection3) -> Result<Self> {
         Self::assemble(op, method, None)
     }
@@ -50,12 +60,10 @@ impl ScreenedCurl {
         }
         // A uniform-volume metric can admit an FFT. Keep the complete
         // matrix for its unmodified spectral eligibility check.
-        let indices = indices.filter(|_| {
-            method != InductionCorrection3::MeshScaledResidual
-                || volumes
-                    .iter()
-                    .any(|&v| (v / volumes[0] - 1.).abs() > 64. * f64::EPSILON)
-        });
+        let indices = indices.filter(|_| Self::can_restrict(method, volumes.iter().copied()));
+        if op.targets().is_some_and(|ids| Some(ids) != indices) {
+            return Err("quadratic fits and screen rows disagree".into());
+        }
         let mask = indices.map(|ids| {
             let mut selected = vec![false; volumes.len()];
             for &i in ids {
@@ -64,9 +72,8 @@ impl ScreenedCurl {
             selected
         });
         let relevant = mask.as_ref().map(|selected| {
-            op.fits
-                .iter()
-                .map(|fit| fit.owners.iter().any(|&i| selected[i]))
+            (0..volumes.len())
+                .map(|k| op.owners(k).iter().any(|&i| selected[i]))
                 .collect::<Vec<_>>()
         });
         let mut cell_rows = vec![BTreeMap::<usize, Vec3>::new(); volumes.len()];
@@ -513,7 +520,7 @@ mod tests {
         assert!(scaled < 0.01 * original);
     }
 
-    fn shuffled_operator(n: usize) -> SharedFaceCurl3 {
+    fn shuffled_geometry(n: usize) -> SupportedGeometry3 {
         let cells = n.pow(3);
         let sites: Vec<_> = (0..cells)
             .map(|owner| {
@@ -526,7 +533,7 @@ mod tests {
                 }
             })
             .collect();
-        let geometry = HalfSpaceOracle3::try_supported_product(
+        HalfSpaceOracle3::try_supported_product(
             Domain3 {
                 anchor: [0.; 3],
                 width: [1.; 3],
@@ -535,8 +542,84 @@ mod tests {
             &sites,
         )
         .unwrap()
-        .unwrap();
-        SharedFaceCurl3::from_validated(geometry.geometry()).unwrap()
+        .unwrap()
+    }
+
+    fn shuffled_operator(n: usize) -> SharedFaceCurl3 {
+        SharedFaceCurl3::from_validated(shuffled_geometry(n).geometry()).unwrap()
+    }
+
+    #[test]
+    fn sparse_fits_cover_donors_transpose_columns_and_foreign_face_endpoints() -> Result<()> {
+        let support = shuffled_geometry(5);
+        let g = support.geometry();
+        let full = SharedFaceCurl3::from_validated(g)?;
+        let build = |ids: &[usize], traces: &[usize]| {
+            SharedFaceCurl3::for_cells(
+                full.mesh().clone(),
+                g.faces().iter().map(|f| f.covariance).collect(),
+                &full,
+                ids,
+                traces,
+            )
+        };
+        let n = g.cells().len();
+        for bad in [&[n][..], &[5, 5], &[7, 6]] {
+            assert!(build(bad, &[]).is_err());
+            assert!(build(&[], bad).is_err());
+        }
+        let method = InductionCorrection3::Screened;
+        let reference = ScreenedCurl::new(&full, method)?;
+        let ordinals = (0..n).collect::<Vec<_>>();
+        let a = g
+            .cells()
+            .iter()
+            .map(|c| c.generator.position.map(|x| (x * 8.).sin()))
+            .collect::<Vec<_>>();
+        let expected = full.apply(&a)?;
+        let empty = build(&[], &[])?;
+        assert_eq!(empty.fit_count(), 0);
+        assert!(empty.fit(0).is_err());
+        assert!(empty.apply(&[]).is_err());
+        assert!(empty.gram_diagonal().is_err());
+        assert!(empty.transpose(&[]).is_err());
+        let local = build(&[0], &[])?;
+        assert_eq!(local.fit_count(), 25);
+        let foreign = (0..n).find(|&i| local.local_fit(i).is_none()).unwrap();
+        let extended = build(&[0], &[foreign])?;
+        assert_eq!(extended.fit_count(), 26);
+        assert_eq!(
+            extended.fit(foreign)?.fit.coefficients(),
+            full.fit(foreign)?.fit.coefficients()
+        );
+        for ids in [&[0][..], &[5, 31, 47, 98], &[], ordinals.as_slice()] {
+            let sparse = build(ids, &[])?;
+            assert!(sparse.full_fits().is_err());
+            assert!(sparse.apply(&a).is_err());
+            assert!(ScreenedCurl::new(&sparse, method).is_err());
+            assert!(ScreenedCurl::assemble(&sparse, method, Some(&[2])).is_err());
+            let screen = ScreenedCurl::assemble(&sparse, method, Some(ids))?;
+            let b = sparse.partial_field(ids, &ordinals, &a)?;
+            for (&i, val) in ids.iter().zip(b) {
+                assert_eq!(val.map(f64::to_bits), expected[i].map(f64::to_bits));
+                assert_eq!(screen.rows[i], reference.rows[i]);
+                assert_eq!(screen.transpose[i], reference.transpose[i]);
+                assert_eq!(screen.diagonal[i], reference.diagonal[i]);
+                assert!(sparse.donor(i));
+                for &(j, _) in full.mesh().incidences(i) {
+                    let f = &full.mesh().faces()[j];
+                    for d in [f.left, f.right.unwrap()] {
+                        assert!(sparse.donor(d));
+                        for &(face, _) in full.mesh().incidences(d) {
+                            let peer = &full.mesh().faces()[face];
+                            sparse.fit(peer.left)?;
+                            sparse.fit(peer.right.unwrap())?;
+                        }
+                    }
+                }
+            }
+        }
+        Ok(())
     }
 
     #[test]
