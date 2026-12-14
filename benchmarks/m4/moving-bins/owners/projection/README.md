@@ -10,6 +10,9 @@ and reducing the scalar products required another 659.68 MiB. Wall
 time rose from 10.57 to 11.58 s and peak memory from 213.1 to 228.4 MiB
 per rank. Use the existing common solve for these small problems.
 
+At [16³ on two nodes](relay/README.md) the distributed solve reduced
+the 16-rank MPI median by 18.3%. Serial still finished earlier.
+
 ## The distributed solve
 
 Call `MovingSteps3::distribute_projection(&layout, Some(policy))`

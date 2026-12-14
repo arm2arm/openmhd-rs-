@@ -20,8 +20,13 @@ memory increased in that comparison. The [partitioned correction](../benchmarks/
 now moves iterative mixed-midpoint rates and search vectors to their
 cell owners. It preserves all 128 ticks. Keep the common solve on the
 small fixtures. On 48 ranks repeated sparse actions raised advance
-traffic from 92.53 to 724.42 MiB. Next reduce repeated exchanges and
-measure the mesh-size crossover. Geometry, the operator catalogue,
+traffic from 92.53 to 724.42 MiB. In the [16³ two-node trials](../benchmarks/m4/moving-bins/owners/projection/relay/README.md),
+all 18 runs reproduced serial and the distributed solve reduced
+median MPI wall time. The 16-rank direct case took 56.43 s against
+69.04 s with the common correction. Forwarding vector rows once per
+remote shared-memory domain cut their inter-node payload by 48.0%
+and took 56.44 s. Keep it optional. Measure the mesh and common
+prediction phases next. Geometry, the operator catalogue,
 ordered scalar reductions and synchronized publication still use
 global data. Repeat the pending restart and fault tests after every
 change of ownership format.
