@@ -1,0 +1,688 @@
+{
+  "binaries": {
+    "driver": "6dce44b26455bced373186974a171da78b35bc3cd80f3b7c74ca16a85407ac1a",
+    "faults": "eb2fe823d83e6d819818951c582138f279e57464c8c11968993e57941722f9e3"
+  },
+  "build": {
+    "job": 2254,
+    "library_passed": 175,
+    "logs": {
+      "library.log": "6bc37980bbb5f7dfabcd43b28af8ac73d0dd84f353dbe6a828623b841f39bf97",
+      "mpi-lint.log": "0718f67967ffdcac2f68eb16cbc5325af4d469c789f249682769e6cd8f605bca",
+      "mpi-tests.log": "d85ac28c7c51dbb573cd24541c3b02c2949acdf1620ad32edc5e450be4197eb2"
+    },
+    "passed": 26
+  },
+  "controls": {
+    "2256": [
+      "direct",
+      "ASSEMBLY 0 scale row column retry",
+      "ASSEMBLY 1 scale row column retry",
+      "ASSEMBLY 2 scale row column retry",
+      "ASSEMBLY 3 scale row column retry",
+      "METRIC 0 field mean action retry",
+      "METRIC 1 field mean action retry",
+      "METRIC 2 field mean action retry",
+      "METRIC 3 field mean action retry",
+      "PASSED 0 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 1 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 2 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 3 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "WORK 0 mismatch",
+      "WORK 1 mismatch",
+      "WORK 2 mismatch",
+      "WORK 3 mismatch",
+      "COMPLETE 2256"
+    ],
+    "2257": [
+      "relay",
+      "ASSEMBLY 0 scale row column retry",
+      "ASSEMBLY 1 scale row column retry",
+      "ASSEMBLY 2 scale row column retry",
+      "ASSEMBLY 3 scale row column retry",
+      "METRIC 0 field mean action retry",
+      "METRIC 1 field mean action retry",
+      "METRIC 2 field mean action retry",
+      "METRIC 3 field mean action retry",
+      "PASSED 0 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 1 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 2 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 3 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "WORK 0 mismatch",
+      "WORK 1 mismatch",
+      "WORK 2 mismatch",
+      "WORK 3 mismatch",
+      "COMPLETE 2257"
+    ]
+  },
+  "images": {
+    "job": 2263,
+    "sha256": "509f5ac44aff42adcbcd9733b4b55649bfb55188c64979f2675518a2a5a4ee48"
+  },
+  "jobs": {
+    "2258": {
+      "sha256": "4a35c75c2637afac4bd5426e665586574844ea93644b9fe6027519fb41fc569d",
+      "summary": {
+        "assembly": {
+          "advance_bytes": 251486532,
+          "max_advance_seconds": 2.627615424,
+          "peak_kib": 233752,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            },
+            {
+              "changed": 416,
+              "peak": 96,
+              "previous": 192,
+              "proposed": 96
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            }
+          ],
+          "ranks": 8,
+          "seconds": 5.673530487998505,
+          "total_bytes": 257139252,
+          "trials": 1,
+          "windows": [
+            {
+              "commit_ratio": 1.0,
+              "entry_ratio": 1.5,
+              "peak_commits": 96,
+              "peak_entries": 36288,
+              "peak_work": 672,
+              "work_ratio": 1.4
+            },
+            {
+              "commit_ratio": 1.0,
+              "entry_ratio": 1.5,
+              "peak_commits": 96,
+              "peak_entries": 36288,
+              "peak_work": 672,
+              "work_ratio": 1.4
+            },
+            {
+              "commit_ratio": 1.0,
+              "entry_ratio": 1.5,
+              "peak_commits": 96,
+              "peak_entries": 36288,
+              "peak_work": 672,
+              "work_ratio": 1.4
+            },
+            {
+              "commit_ratio": 1.0,
+              "entry_ratio": 1.5,
+              "peak_commits": 96,
+              "peak_entries": 36288,
+              "peak_work": 672,
+              "work_ratio": 1.4
+            }
+          ]
+        },
+        "serial": {
+          "max_advance_seconds": 5.548886535,
+          "peak_kib": 55064,
+          "ranks": 1,
+          "seconds": 6.522571309003979,
+          "trials": 1
+        },
+        "work": {
+          "advance_bytes": 258183268,
+          "max_advance_seconds": 2.652938083,
+          "peak_kib": 236104,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 483,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 483,
+              "previous": 483,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 552,
+              "previous": 552,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 552,
+              "previous": 552,
+              "proposed": 0
+            }
+          ],
+          "ranks": 8,
+          "seconds": 5.7236024609956075,
+          "total_bytes": 263931348,
+          "trials": 1,
+          "windows": [
+            {
+              "commit_ratio": 1.25,
+              "entry_ratio": 1.078125,
+              "peak_commits": 120,
+              "peak_entries": 26082,
+              "peak_work": 483,
+              "work_ratio": 1.00625
+            },
+            {
+              "commit_ratio": 1.25,
+              "entry_ratio": 1.078125,
+              "peak_commits": 120,
+              "peak_entries": 26082,
+              "peak_work": 483,
+              "work_ratio": 1.00625
+            },
+            {
+              "commit_ratio": 1.4375,
+              "entry_ratio": 1.078125,
+              "peak_commits": 138,
+              "peak_entries": 26082,
+              "peak_work": 552,
+              "work_ratio": 1.15
+            },
+            {
+              "commit_ratio": 1.4375,
+              "entry_ratio": 1.078125,
+              "peak_commits": 138,
+              "peak_entries": 26082,
+              "peak_work": 552,
+              "work_ratio": 1.15
+            }
+          ]
+        }
+      }
+    },
+    "2259": {
+      "sha256": "5b78f9d1a76003a0842dd1d1863fea9040ed8b4a5f775b37a28690f1ca4ba94a",
+      "summary": {
+        "assembly": {
+          "advance_bytes": 60169036,
+          "max_advance_seconds": 2.393123219,
+          "peak_kib": 249276,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            }
+          ],
+          "ranks": 8,
+          "seconds": 5.373303344997112,
+          "total_bytes": 65739196,
+          "trials": 1,
+          "windows": [
+            {
+              "commit_ratio": 1.0,
+              "entry_ratio": 1.5,
+              "peak_commits": 96,
+              "peak_entries": 36288,
+              "peak_work": 672,
+              "work_ratio": 1.4
+            },
+            {
+              "commit_ratio": 1.0,
+              "entry_ratio": 1.5,
+              "peak_commits": 96,
+              "peak_entries": 36288,
+              "peak_work": 672,
+              "work_ratio": 1.4
+            },
+            {
+              "commit_ratio": 1.0,
+              "entry_ratio": 1.5,
+              "peak_commits": 96,
+              "peak_entries": 36288,
+              "peak_work": 672,
+              "work_ratio": 1.4
+            },
+            {
+              "commit_ratio": 1.0,
+              "entry_ratio": 1.5,
+              "peak_commits": 96,
+              "peak_entries": 36288,
+              "peak_work": 672,
+              "work_ratio": 1.4
+            }
+          ]
+        },
+        "serial": {
+          "max_advance_seconds": 3.997119709,
+          "peak_kib": 62684,
+          "ranks": 1,
+          "seconds": 4.8207295929969405,
+          "trials": 1
+        },
+        "work": {
+          "advance_bytes": 60273884,
+          "max_advance_seconds": 2.568179725,
+          "peak_kib": 245740,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 483,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 483,
+              "previous": 483,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 483,
+              "previous": 483,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 483,
+              "previous": 483,
+              "proposed": 0
+            }
+          ],
+          "ranks": 8,
+          "seconds": 5.523684075000347,
+          "total_bytes": 66021964,
+          "trials": 1,
+          "windows": [
+            {
+              "commit_ratio": 1.25,
+              "entry_ratio": 1.078125,
+              "peak_commits": 120,
+              "peak_entries": 26082,
+              "peak_work": 483,
+              "work_ratio": 1.00625
+            },
+            {
+              "commit_ratio": 1.25,
+              "entry_ratio": 1.078125,
+              "peak_commits": 120,
+              "peak_entries": 26082,
+              "peak_work": 483,
+              "work_ratio": 1.00625
+            },
+            {
+              "commit_ratio": 1.25,
+              "entry_ratio": 1.078125,
+              "peak_commits": 120,
+              "peak_entries": 26082,
+              "peak_work": 483,
+              "work_ratio": 1.00625
+            },
+            {
+              "commit_ratio": 1.25,
+              "entry_ratio": 1.078125,
+              "peak_commits": 120,
+              "peak_entries": 26082,
+              "peak_work": 483,
+              "work_ratio": 1.00625
+            }
+          ]
+        }
+      }
+    },
+    "2260": {
+      "sha256": "679158110fab45667bfba0ad81c88a53dcb60f368f1d0fa1daeb83fc5b43c7e4",
+      "summary": {
+        "serial": {
+          "max_advance_seconds": 50.399804517,
+          "peak_kib": 365412,
+          "ranks": 1,
+          "seconds": 54.63922435900167,
+          "trials": 1
+        }
+      }
+    },
+    "2261": {
+      "sha256": "99764cdf816a45bf4a1e7abc1b902af1191605d33493b3c5cda00b414ac8f706",
+      "summary": {
+        "assembly": {
+          "advance_bytes": 1995695076,
+          "max_advance_seconds": 16.838051412,
+          "peak_kib": 614968,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 1536,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 1536,
+              "previous": 1536,
+              "proposed": 0
+            },
+            {
+              "changed": 2560,
+              "peak": 1536,
+              "previous": 3072,
+              "proposed": 1536
+            },
+            {
+              "changed": 0,
+              "peak": 1536,
+              "previous": 1536,
+              "proposed": 0
+            }
+          ],
+          "ranks": 4,
+          "seconds": 23.378605596502894,
+          "total_bytes": 2034019092,
+          "trials": 4,
+          "windows": [
+            {
+              "commit_ratio": 1.0,
+              "entry_ratio": 1.5,
+              "peak_commits": 1536,
+              "peak_entries": 580608,
+              "peak_work": 10752,
+              "work_ratio": 1.4
+            },
+            {
+              "commit_ratio": 1.0,
+              "entry_ratio": 1.5,
+              "peak_commits": 1536,
+              "peak_entries": 580608,
+              "peak_work": 10752,
+              "work_ratio": 1.4
+            },
+            {
+              "commit_ratio": 1.0,
+              "entry_ratio": 1.5,
+              "peak_commits": 1536,
+              "peak_entries": 580608,
+              "peak_work": 10752,
+              "work_ratio": 1.4
+            },
+            {
+              "commit_ratio": 1.0,
+              "entry_ratio": 1.5,
+              "peak_commits": 1536,
+              "peak_entries": 580608,
+              "peak_work": 10752,
+              "work_ratio": 1.4
+            }
+          ]
+        },
+        "work": {
+          "advance_bytes": 2051982668,
+          "max_advance_seconds": 15.683759911,
+          "peak_kib": 611748,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 7681,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 7681,
+              "previous": 7681,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 8776,
+              "previous": 8776,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 8776,
+              "previous": 8776,
+              "proposed": 0
+            }
+          ],
+          "ranks": 4,
+          "seconds": 22.123933713999577,
+          "total_bytes": 2091496956,
+          "trials": 4,
+          "windows": [
+            {
+              "commit_ratio": 1.25,
+              "entry_ratio": 1.0712890625,
+              "peak_commits": 1920,
+              "peak_entries": 414666,
+              "peak_work": 7681,
+              "work_ratio": 1.0001302083333334
+            },
+            {
+              "commit_ratio": 1.25,
+              "entry_ratio": 1.0712890625,
+              "peak_commits": 1920,
+              "peak_entries": 414666,
+              "peak_work": 7681,
+              "work_ratio": 1.0001302083333334
+            },
+            {
+              "commit_ratio": 1.4283854166666667,
+              "entry_ratio": 1.0712890625,
+              "peak_commits": 2194,
+              "peak_entries": 414666,
+              "peak_work": 8776,
+              "work_ratio": 1.1427083333333334
+            },
+            {
+              "commit_ratio": 1.4283854166666667,
+              "entry_ratio": 1.0712890625,
+              "peak_commits": 2194,
+              "peak_entries": 414666,
+              "peak_work": 8776,
+              "work_ratio": 1.1427083333333334
+            }
+          ]
+        }
+      }
+    },
+    "2262": {
+      "sha256": "18d0facd32da93c2d85051a65c058de60d6caf93fdbcc875a718d99cbbfd3632",
+      "summary": {
+        "assembly": {
+          "advance_bytes": 3163859412,
+          "max_advance_seconds": 22.1894472515,
+          "peak_kib": 611256,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 768,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 768,
+              "previous": 768,
+              "proposed": 0
+            },
+            {
+              "changed": 3328,
+              "peak": 768,
+              "previous": 1536,
+              "proposed": 768
+            },
+            {
+              "changed": 0,
+              "peak": 768,
+              "previous": 768,
+              "proposed": 0
+            }
+          ],
+          "ranks": 8,
+          "seconds": 28.836083531496115,
+          "total_bytes": 3209410884,
+          "trials": 4,
+          "windows": [
+            {
+              "commit_ratio": 1.0,
+              "entry_ratio": 1.5,
+              "peak_commits": 768,
+              "peak_entries": 290304,
+              "peak_work": 5376,
+              "work_ratio": 1.4
+            },
+            {
+              "commit_ratio": 1.0,
+              "entry_ratio": 1.5,
+              "peak_commits": 768,
+              "peak_entries": 290304,
+              "peak_work": 5376,
+              "work_ratio": 1.4
+            },
+            {
+              "commit_ratio": 1.0,
+              "entry_ratio": 1.5,
+              "peak_commits": 768,
+              "peak_entries": 290304,
+              "peak_work": 5376,
+              "work_ratio": 1.4
+            },
+            {
+              "commit_ratio": 1.0,
+              "entry_ratio": 1.5,
+              "peak_commits": 768,
+              "peak_entries": 290304,
+              "peak_work": 5376,
+              "work_ratio": 1.4
+            }
+          ]
+        },
+        "work": {
+          "advance_bytes": 3308881108,
+          "max_advance_seconds": 21.606186497499998,
+          "peak_kib": 609876,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 3843,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 3843,
+              "previous": 3843,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 4392,
+              "previous": 4392,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 4392,
+              "previous": 4392,
+              "proposed": 0
+            }
+          ],
+          "ranks": 8,
+          "seconds": 28.160006844002055,
+          "total_bytes": 3355153476,
+          "trials": 4,
+          "windows": [
+            {
+              "commit_ratio": 1.25,
+              "entry_ratio": 1.072265625,
+              "peak_commits": 960,
+              "peak_entries": 207522,
+              "peak_work": 3843,
+              "work_ratio": 1.00078125
+            },
+            {
+              "commit_ratio": 1.25,
+              "entry_ratio": 1.072265625,
+              "peak_commits": 960,
+              "peak_entries": 207522,
+              "peak_work": 3843,
+              "work_ratio": 1.00078125
+            },
+            {
+              "commit_ratio": 1.4296875,
+              "entry_ratio": 1.072265625,
+              "peak_commits": 1098,
+              "peak_entries": 207522,
+              "peak_work": 4392,
+              "work_ratio": 1.14375
+            },
+            {
+              "commit_ratio": 1.4296875,
+              "entry_ratio": 1.072265625,
+              "peak_commits": 1098,
+              "peak_entries": 207522,
+              "peak_work": 4392,
+              "work_ratio": 1.14375
+            }
+          ]
+        }
+      }
+    }
+  },
+  "plan": "3f58a9e9d1119378e18ff2abd6ffef690fbcab3e",
+  "runner_commit": "a62f48ab15bab1f8b54c02c8b0d507308ecbacf8",
+  "source": "d7c327fa87331fea1ead95eddc852338755db625",
+  "tools": {
+    "benchmarks/cosmology/planar-gas/slurm/affinity.py": "4708009147c30a053045527737d739bced9e4e5d3f850135b691572b2e59b8de",
+    "benchmarks/m4/moving-bins/owners/projection/assembly/analyze.py": "0ee502188da64b01442edcd31980ddb4b64754a9314c32f1983c41b17a2e00fe",
+    "benchmarks/m4/moving-bins/owners/projection/assembly/work/PLAN.md": "cea70b443d73f6d77bf88b81dbac8e7c08b43f1214a73a668014ca1e4ef45932",
+    "benchmarks/m4/moving-bins/owners/projection/assembly/work/replay.py": "18e2bb6f654deae4445955689919cd86ad7aa9a4f62dbae9453c81bc4e6caae9",
+    "benchmarks/m4/moving-bins/owners/projection/assembly/work/run.py": "e675875827075ff317430d2d063c7bf9929c728a33e94a4a9fbc801509eb52f4",
+    "benchmarks/m4/moving-bins/owners/projection/metric/analyze.py": "1aa8c5a4881f6cb89d2ba4b8c6d7e08546c2276e5d37c84f4b3af70d209da547",
+    "benchmarks/m4/moving-bins/owners/projection/metric/images.py": "e51c833baf9d998e0edb1f77a2ee0eede5eb69b5993a3d0d7aa9955fc122ea53"
+  },
+  "workspace": {
+    "archive": "ccbb4f784b2ee7341409c1e7e49c984e4a9559730c567f8ce9453be23ccde065",
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)\n",
+    "cargo_jobs": 16,
+    "elapsed": 481.0617924649996,
+    "ignored": 10,
+    "job": "2253",
+    "kind": "suite",
+    "log": "582b5b704c7ddcda574eff01701d7fe803a1f7fb52e8ccab501293c610ce8f18",
+    "passed": 926,
+    "rust": "rustc 1.85.1 (4eb161250 2025-03-15)\nbinary: rustc\ncommit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181\ncommit-date: 2025-03-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.85.1\nLLVM version: 19.1.7\n",
+    "source": "3e87305a695cdea2ac1bc97afc42b840bb964fc9",
+    "test_threads": 16
+  }
+}

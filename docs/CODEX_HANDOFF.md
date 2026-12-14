@@ -52,6 +52,16 @@ operators still consumed 9.99 s of the 16.84 s advance. Preserve the
 global diagonal check, sparse subscriptions and bitwise row ordering
 when distributing the remaining work.
 
+The [Peano–Hilbert work comparison](../benchmarks/m4/moving-bins/owners/projection/assembly/work/README.md)
+at `d7c327fa87` retained the 15% threshold and checked at each of
+four synchronized window openings. Charging intermediate magnetic
+predictions avoided the switch of owners in window three. With four
+ranks of four workers on the 16³ wave, median wall time went from
+23.38 to 22.12 s. Advance traffic rose by 2.82% and the 8³ controls
+were slower. The `work` option matched serial throughout, including
+a pending four-to-eight rank restart. Preserve the existing defaults
+while checking larger irregular fixtures and the geometry catalogue.
+
 ## Reciprocal particle work, 14 December 2026 UTC
 
 The [pair decomposition](../benchmarks/m4/adaptation/volume/work/PAIR_RESULTS.md)
