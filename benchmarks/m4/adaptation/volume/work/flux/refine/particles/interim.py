@@ -29,6 +29,10 @@ def audit():
     require(intervals == meta["intervals"] == 132, "interim interval count")
     table = (root/"progress.csv").read_bytes()
     require(sha(table) == meta["csv"] and summary(records) == table, "table")
+    # Reconstruct the original header to prove that all reported rows and
+    # their ordering still match the sealed REANA export.
+    require(table.startswith(b"mesh_motion,") and
+            sha(table.removeprefix(b"mesh_")) == meta["original_export"]["csv"], "changed measurements")
     require(sha((root/"summary.txt").read_bytes()) == meta["summary"], "replay summary")
     print("Interim only, 44 of 48 trajectories,", intervals, "intervals")
 

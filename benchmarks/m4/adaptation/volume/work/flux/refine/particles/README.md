@@ -38,6 +38,13 @@ cannot establish spatial convergence or select a production force rule.
 
 ## Coverage and checks
 
+The grid and particle CSV exports use `mesh_motion` for the
+`fixed` or `drift` label and `motion` for signed mesh work. The
+[original export](https://github.com/arm2arm/openmhd-rs-/blob/3243bf9823cd980893298de1c3fbbaebfd490fab/tests/reference/m4_face_work/71de638e05/interim/progress.csv)
+used `motion` twice, so a reader keyed by column name could discard
+the label. The verifier restores the old header in memory and checks
+the original SHA-256 to confirm that all measurements are unchanged.
+
 The [interim measurements](../../../../../../../../tests/reference/m4_face_work/71de638e05/interim/progress.csv)
 and [four-group replay](../../../../../../../../tests/reference/m4_face_work/71de638e05/interim/summary.txt)
 cover 44 of 48 trajectories. Only the reports and reduced data are

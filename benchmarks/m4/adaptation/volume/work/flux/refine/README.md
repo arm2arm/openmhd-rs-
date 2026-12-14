@@ -6,6 +6,9 @@
 spectral reference. The second series has passed its prerequisites.
 Results of its live trajectories are pending.
 
+The CSV column `mesh_motion` labels the generators as `fixed` or
+`drift`. The separate `motion` column gives signed mesh work.
+
 ## What changed
 
 The [earlier wave](../README.md) tied all three grids together at

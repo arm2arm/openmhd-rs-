@@ -36,7 +36,7 @@ def summary(records):
     errors = ("gas", "particles", "potential", "sampled_rate", "analytic_rate")
     terms = ("gd", "force", "temporal", "motion", "flux", "gg", "dg",
              "dd_kick", "dd_deposited", "dd_diagonal", "dd", "total", "entropy")
-    csvfile.writerow(("motion", "rule", "force_side", "particle_side", "level",
+    csvfile.writerow(("mesh_motion", "rule", "force_side", "particle_side", "level",
                       *errors, *terms, "min_entropy_change", "max_error"))
     for key in sorted(records):
         row = records[key]["report"]
