@@ -3,6 +3,7 @@
 14 December 2026 UTC · [Plan](PAIR_PLAN.md) · [Calculation](pair_work.py)
 · [Measured intervals](../../../../../tests/reference/m4_face_work/02dcb5ae18/pair.json)
 · [Original trajectories](../CONTACT.md)
+· [Direct periodic force and energy comparison](force/README.md)
 
 Enforcing equal and opposite particle forces reduced the magnitude
 of the particle work residual on both stored trajectories. **It also

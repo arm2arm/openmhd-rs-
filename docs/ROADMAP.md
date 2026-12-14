@@ -566,6 +566,7 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - [ ] Qualify repeated nonlinear events, local gravity kicks and owner migration. Demonstrate a matched-accuracy speedup for magnetic states. Retain the original cap-ladder failures under [#104](https://github.com/arm2arm/openmhd-rs-/issues/104) and independent pressure-blended vortex failures under [#105](https://github.com/arm2arm/openmhd-rs-/issues/105).
 - [x] Measure gas and particle work and periodic potential energy in a [shared-clock, fixed-grid control](../benchmarks/cosmology/coupled-box/RESULTS.md#static-force-and-gravitational-work).
 - [ ] Qualify self-gravity for combined gas and particles on moving meshes, including work and potential energy. The [fixed periodic prototype](../benchmarks/gravity/gas-blob/README.md) and [magnetized pair](../benchmarks/gravity/gas-blob/MAGNETIC.md) cover a limited source check. Collapse remains gated on core MHD.
+  The [periodic point reference](../benchmarks/m4/adaptation/volume/work/force/README.md) measures the force and work of 64 particles on two saved paths through a moving contact. Fully opened TSC TreePM gave the lowest force error on 32³ and 64³ grids. Live gas coupling and clock convergence remain open.
 - [ ] MRI and magnetic collapse cases with necessary boundary physics.
 
 **Gate:** adaptive and global-step comparisons show controlled error and budget consistency.
