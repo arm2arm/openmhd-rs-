@@ -2,6 +2,7 @@
 
 14 December 2026 UTC · [Measurement and provenance](verification.json) ·
 [Prior 15-window audit](../c02-b01-rounded-gauge-incremental-w15-20261207/verification.json)
+· [Continuation through window 36](../b01-gauge-w36-20261214/README.md)
 · [M2 gate](../../../../docs/ROADMAP.md)
 
 **All 192 checkpoint offsets agreed bit for bit with the integrated

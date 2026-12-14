@@ -104,14 +104,17 @@ def check_quarter(receipts, frames, summary):
                         for s in pair["snapshots"]), "standing boost comparison")
 
 
-def replay(label, data):
+def replay(label, data, *, through=None):
     wave, number = label.split("-")
+    if through is None:
+        through = LAST[wave]
+    require(type(through) is int and LAST[wave] <= through < 128, "partial window limit")
     velocity = [x + (g if wave == "standing" else 0.) for x,g in zip(BOOSTS[int(number)], GUIDE)]
     require(data["wave"] == wave and data["boost"] == int(number)
             and data["passed"] is True and data["full_period"] is False
             and data["guide"] == GUIDE and data["reference_velocity"] == velocity
-            and len(data["windows"]) == LAST[wave] and data["reviewed_prefix"]["windows"] == 15
-            and len(data["comparisons"]) == LAST[wave]-15, "wave, frame and coverage")
+            and len(data["windows"]) == through and data["reviewed_prefix"]["windows"] == 15
+            and len(data["comparisons"]) == through-15, "wave, frame and coverage")
     # Use separate binary64 operations as in the actual integrator. Also
     # retain the exact rate from the binary64 inputs for a roundoff check.
     rates, exact = [], []

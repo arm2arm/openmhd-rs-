@@ -17,8 +17,9 @@ each change. Defer new application work in C1–C3 and M6.
 
 The [development order](DEVELOPMENT_STATUS.md#implementation-order-and-decisions)
 and [method limits](CORE_SOLVER_LIMITS.md) describe the remaining work.
-The [deforming wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-20261214/README.md)
-checked 98,768 stages through a quarter period. Full-period moving MHD remains open.
+The [deforming wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w36-20261214/README.md)
+checked 111,096 stages across six frames through window 36 of 128
+(28.125% of one period). Full-period moving MHD remains open.
 
 [Validation plots of the 64³ blast and vortex](../benchmarks/m2/c03/RECOVERY.md#rigid-blast-and-vortex-midplanes) · [Measured turnaround and solver performance](C03_PERFORMANCE.md)
 
@@ -479,6 +480,7 @@ with its results. [Scoped acceptance](../tests/reference/m2b_static_operators/ac
   The rounded-chart standing and travelling waves now have exact constant-gauge checkpoint reviews through window twelve in all six frames. The last two windows added 6,168 audited Heun stages with normalized magnetic-mean drift at most $6.20\times10^{-15}$. [Incremental gauge audit](../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-incremental-w12-20261206/verification.json).
   All six constant-gauge checkpoint chains now pass through window fifteen. The latest 3,084 predictor and corrector stages have normalized magnetic-mean drift at most 5.28e-15. [Gauge replays through window fifteen](../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-incremental-w15-20261207/verification.json).
   [The extended check](../tests/reference/m2c_oblique_wave/b01-gauge-20261214/README.md) verified 52,456 more stages on the original 8³ trajectories. All three standing frames and all three travelling frames reach window 32 of 128. The largest new mean drift was below 6.03e-15. The public checker replays every accepted interval from time zero.
+  [Windows 33–36](../tests/reference/m2c_oblique_wave/b01-gauge-w36-20261214/README.md) added 12,328 stages and 24 checkpoints. Every constant-gauge word matched. The largest new normalized mean drift was below 5.48e-15. The nonconstant scalar and full-period checks remain open.
 - [x] Qualify prescribed periodic motion (M02). Six smooth shear trajectories and 54 localized transient-face paths passed their geometric and flux comparisons. [Registered scope and workflow evidence](../tests/reference/m2_prescribed_motion/20261129-m02.json)
 - [ ] Qualify one-box vector-potential transport (F01). On the fixed jittered mesh with seed 2026112701 the magnetic error fell from 0.8051 at 8³ to 0.0400 at 32³. Its dimensional divergence RMS increased on the first refinement. Endpoint replays on the 16³ deforming mesh identify transport of the centroid potential as the largest contribution to the magnetic error. F02 and full coupled crossings depend on F01. [Physical measurements and diagnostic replays](../benchmarks/m2/advection/EVOLUTION.md#why-the-divergence-comparison-fails)
   The compact-slope and quadratic-face variants lowered fixed-mesh field errors at 8³ and 16³. Both variants missed the divergence requirement on this pair. [Compact slope](../benchmarks/m2/advection/COMPACT_DONOR.md#fixed-mesh-comparison) · [Quadratic face](../benchmarks/m2/advection/QUADRATIC_FACE_TRANSPORT.md#measured-fixed-mesh-result)
