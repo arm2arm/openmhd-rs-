@@ -264,8 +264,19 @@ fn main() {
         world.abort(2);
     }
     let team = RankTeam::new(NonZeroUsize::MIN).unwrap_or_else(|_| world.abort(2));
+    let direct = MpiLayout::new(&world, team, true).with_curve(Curve::PeanoHilbert);
+    let relays = std::env::args().nth(1).as_deref() == Some("relay");
+    direct
+        .agree(&[u8::from(relays)])
+        .unwrap_or_else(|_| world.abort(2));
     let layout = Check {
-        real: MpiLayout::new(&world, team, true).with_curve(Curve::PeanoHilbert),
+        real: if relays {
+            direct
+                .with_node_relays(true)
+                .unwrap_or_else(|_| world.abort(2))
+        } else {
+            direct
+        },
         fault: Cell::new(Fault::None),
     };
     if let Err(e) = check(&layout) {
