@@ -13,6 +13,19 @@ the existing default. For the next performance trial, measure the
 cost of rebuilding subscriptions and the repeated projection traffic
 separately. The mesh, synchronized operators and rollback state remain global.
 
+## Synchronized derivative rows, 14 December 2026 UTC
+
+The [two-node replay](../benchmarks/m4/moving-bins/owners/scaling/synchronized/README.md) at
+`a3dd25d1e5` matched serial for 16³ and 8³ switching waves and
+the irregular two-to-four rank restart. Job 2894 verified 33 native
+images and 205 rank reports. The `--potential --sync-rows` option
+moves the first subtraction in the induction defect to the cell
+owner. It saves 0.62 s on the 16-rank median, adds 24.375 MiB in
+validation fields and costs 0.53 s in the single irregular comparison.
+Four ranks of four workers had the shortest 16³ median. Keep the
+default and profile the remaining full field reconstruction, projection
+and replicated rollback state before the next change.
+
 ## Linear reconstruction on intermediate moving ticks, 14 December 2026 UTC
 
 [Local linear fits](../benchmarks/m4/moving-bins/owners/scaling/linear/README.md) at `7d8078f824`

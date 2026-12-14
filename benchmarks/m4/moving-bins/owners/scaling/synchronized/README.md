@@ -2,9 +2,8 @@
 
 [Rank logs](../../../../../../tests/reference/m3_synchronized_rows/a3dd25d1e5/slurm.json.gz) · [Timings and ranges](../../../../../../tests/reference/m3_synchronized_rows/a3dd25d1e5/slurm-summary.json) · [Builds](../../../../../../tests/reference/m3_synchronized_rows/a3dd25d1e5/builds.json) · [Protocol](PLAN.md)
 
-At 16 MPI ranks, assigning the work to cell owners reduced the number of
-closing-tick derivative rows assembled across the job from 262,144
-to 16,384. Median advance time changed from 23.971 to 23.352 s
+At 16 MPI ranks, cell owners assembled 16,384 derivative rows across
+the four synchronization points. The reference assembled 262,144. Median advance time changed from 23.971 to 23.352 s
 (−2.58%). The shortest candidate median was 14.570 s with 4 ranks
 and 4 Rayon workers per rank. Keep the candidate opt-in.
 
@@ -28,7 +27,7 @@ and network bandwidth. The timing ranges overlap at two and four ranks.
 These ranges describe the measured allocations only.
 
 The four-rank controls each ran once per mode. On the 8³ switching
-wave, advance took 2.598 s with the full map and 2.557 s with the cut.
+wave, advance took 2.598 s with the full map and 2.557 s with local rows.
 On the 64-cell irregular Lloyd cloud the respective times were
 33.078 and 33.611 s. Both modes use the same placement and
 potential halos. Added incoming bytes on synchronized
@@ -38,8 +37,8 @@ ticks cover only the validation fields.
 
 Job 2880 built the Open MPI examples and ran strict Clippy. It passed
 27 MPI package tests, 197 vector and parallel library tests and two
-certified geometry tests. Job 2881 passed 951 workspace tests with 10 ignored on the pinned
-toolchain. The test sets overlap. Job 2882 rejected mismatched modes,
+certified geometry tests. With the pinned toolchain, job 2881
+passed 951 workspace tests with 10 ignored. The test sets overlap. Job 2882 rejected mismatched modes,
 a corrupted checksum and an incorrect generation with a valid checksum.
 All four ranks rolled back and reproduced serial after recovery.
 
@@ -50,8 +49,8 @@ two-rank pending image continued on four ranks and reproduced all
 remaining irregular ticks. The wave comparison retained the scalar
 clock, minima, conservation, geometric closure, projection residual,
 native digests and three independent divergence traces. These use
-the trace of a separate linear least-squares field fit and the finite-
-volume divergences of the face mean and limited face extrapolation.
+the trace of a separate linear least-squares field fit and two
+finite-volume divergences from the face mean and limited extrapolation.
 
 ## Method and scope
 

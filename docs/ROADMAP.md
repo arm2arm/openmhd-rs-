@@ -17,9 +17,10 @@ each change. Defer new application work in C1–C3 and M6.
 
 The [development order](DEVELOPMENT_STATUS.md#implementation-order-and-decisions)
 and [method limits](CORE_SOLVER_LIMITS.md) describe the remaining work.
-The [deforming wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w36-20261214/README.md)
-checked 111,096 stages across six frames through window 36 of 128
-(28.125% of one period). Full-period moving MHD remains open.
+The [deforming wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w40-20261214/README.md)
+checked 123,428 stages and 240 checkpoint offsets through window 40
+of 128. Each wave in each frame reached 31.25% of a period. Full-period
+moving MHD remains open.
 
 [Validation plots of the 64³ blast and vortex](../benchmarks/m2/c03/RECOVERY.md#rigid-blast-and-vortex-midplanes) · [Measured turnaround and solver performance](C03_PERFORMANCE.md)
 
@@ -565,6 +566,7 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
   [Routing intermediate gas predictions](../benchmarks/m4/moving-bins/owners/stencil/README.md) kept the same four ownership decisions and reproduced 128 serial ticks in five comparisons. On 48 ranks maximum gas rows per rank fell from 512 to 223 and total measured traffic from 126.3 to 99.0 MiB. Wall time rose from 10.72 to 11.01 s. The common rate and synchronized flux exchange still used 66.6% of the advance payload.
   The opt-in [distributed magnetic correction](../benchmarks/m4/moving-bins/owners/projection/README.md) reproduces all 128 serial ticks with owner-local Krylov vectors and distributed matrix actions. On 48 ranks the largest local vector held 16 of 512 cells. Advance payload increased from 92.53 to 724.42 MiB. The geometry, coefficient catalogue, synchronized state and scalar fold still need work.
   The [two-node 16³ comparison](../benchmarks/m4/moving-bins/owners/projection/relay/README.md) reproduced all 16 serial ticks in 18 runs. On 16 ranks the distributed solve cut median wall time from 69.04 to 56.43 s. Forwarding each repeated vector once per remote node saved 48.0% of its inter-node payload with little timing change. Serial took 54.69 s.
+  The [synchronized moving curl](../benchmarks/m4/moving-bins/owners/scaling/synchronized/README.md) evaluated 16,384 derivative rows across four closing ticks on 16 ranks, down from 262,144. The 16³ median advance fell from 23.971 to 23.352 s with 24.375 MiB of extra validation traffic. The short irregular trial slowed by 0.53 s. Keep the opt-in path and qualify the remaining global operators and rollback storage.
   The [rank-team and magnetic ownership study](../benchmarks/m4/moving-bins/owners/projection/metric/README.md) repeated the 16³ wave with the same four Peano–Hilbert decisions. Only the switch in window three required a new cut. All 18 MPI runs matched serial. Four ranks of four workers reduced median wall time from 56.94 to 25.70 s against a 55.00 s serial run. Geometry and operator construction still took 12.36 s of the 19.22 s spent advancing the four windows. The mesh catalogue, static fits, synchronized state and ordered reductions remain global.
   The [distributed matrix and gas-fit comparison](../benchmarks/m4/moving-bins/owners/projection/assembly/README.md) reduced the four-rank median from 25.68 to 23.33 s in a separate matched run. All 16 timed MPI runs matched every serial tick and final byte. The Peano–Hilbert check still ran at each of the four synchronized window openings. Only the swap in window three changed owners. The common geometry catalogue and synchronized state still limit scaling.
   The [Peano–Hilbert comparison with magnetic predictions](../benchmarks/m4/moving-bins/owners/projection/assembly/work/README.md) checked the load at each synchronized window opening. Counting intermediate magnetic rows avoided the change of owners at window three and reduced the 16³ four-rank median from 23.38 to 22.12 s. Both 8³ controls were slower and advance traffic increased. Leave the model opt-in and measure larger irregular meshes.
