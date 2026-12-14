@@ -206,6 +206,14 @@ complete parent for rollback. The 16-rank advance time improved on the
 16³ wave, while the 64-cell Lloyd control needed the full support on
 every rank. Size MPI memory for the complete synchronized state.
 
+The [linear reconstruction comparison](../benchmarks/m4/moving-bins/owners/scaling/linear/README.md)
+uses `--linear` in place of `--fits`. It builds the two linear fits
+only for owners and endpoints of locally assigned face solves on
+eligible intermediate ticks. The 16³ wave was fastest on two ranks
+with eight workers each at a fixed 16 cores across two nodes. This
+change left the amount of data exchanged unchanged. Recheck both
+layout and memory for larger or irregular meshes.
+
 ## Where the work runs
 
 | Path | Parallel work and ordering |
