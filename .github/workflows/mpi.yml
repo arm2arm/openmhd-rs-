@@ -46,4 +46,5 @@ jobs:
           manifest = ["--manifest-path", "apps/openmhd-mpi/Cargo.toml", "--locked"]
           subprocess.run(["cargo", "clippy", *manifest, "--all-targets", "--", "-D", "warnings"], env=env, check=True)
           subprocess.run(["cargo", "build", *manifest, "--release"], env=env, check=True)
+          subprocess.run(["cargo", "test", *manifest, "--release", "--lib"], env=env, check=True)
           PY

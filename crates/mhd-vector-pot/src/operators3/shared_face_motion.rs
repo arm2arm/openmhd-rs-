@@ -46,19 +46,27 @@ fn centered_moment_rates(raw: &[Vec3; 10], c: Vec3) -> [Vec3; 10] {
     ]
 }
 
+fn slot(targets: Option<&[usize]>, i: usize) -> Option<usize> {
+    match targets {
+        Some(ids) => ids.binary_search(&i).ok(),
+        None => Some(i),
+    }
+}
+
 pub struct MovingSharedFaceCurl3 {
     epoch: GeometryEpoch3,
     trajectory: [u8; 32],
     field: SharedFaceCurl3,
     rows: Vec<BTreeMap<usize, Vec3>>,
     departure_side: Option<DepartureSide3>,
+    targets: Option<Vec<usize>>,
 }
 impl MovingSharedFaceCurl3 {
     pub fn assemble(
         s: &SupportedGeometry3,
         motion: &PrescribedPolygonRates3,
     ) -> Result<Self, FitError3> {
-        Self::assemble_with(s, motion, None, SharedFaceCurl3::from_validated)
+        Self::assemble_with(s, motion, None, SharedFaceCurl3::from_validated, None)
     }
 
     /// Differentiate the metric-supported face map through its smooth weight.
@@ -66,7 +74,13 @@ impl MovingSharedFaceCurl3 {
         s: &SupportedGeometry3,
         motion: &PrescribedPolygonRates3,
     ) -> Result<Self, FitError3> {
-        Self::assemble_with(s, motion, None, SharedFaceCurl3::from_validated_metric)
+        Self::assemble_with(
+            s,
+            motion,
+            None,
+            SharedFaceCurl3::from_validated_metric,
+            None,
+        )
     }
 
     /// Full metric-supported derivative at the specified one-sided limit.
@@ -76,8 +90,30 @@ impl MovingSharedFaceCurl3 {
         motion: &PrescribedPolygonRates3,
         departure: &CartesianDeparture3,
     ) -> Result<Self, FitError3> {
+        Self::assemble_for(support, motion, true, Some(departure), None)
+    }
+
+    /// The field fit remains common. Restrict only the geometric derivative
+    /// on a transient mixed-clock epoch. A restricted map cannot be applied
+    /// as a full operator, even for an empty or accidentally complete cut.
+    pub(crate) fn assemble_for(
+        support: &SupportedGeometry3,
+        motion: &PrescribedPolygonRates3,
+        metric: bool,
+        departure: Option<&CartesianDeparture3>,
+        targets: Option<&[usize]>,
+    ) -> Result<Self, FitError3> {
+        let Some(departure) = departure else {
+            let build = if metric {
+                SharedFaceCurl3::from_validated_metric
+            } else {
+                SharedFaceCurl3::from_validated
+            };
+            return Self::assemble_with(support, motion, None, build, targets);
+        };
         let g = support.geometry();
-        if departure.motion().epoch() != g.epoch()
+        if !metric
+            || departure.motion().epoch() != g.epoch()
             || departure.motion().trajectory_digest()
                 != motion.cells_and_faces().trajectory_digest()
         {
@@ -88,6 +124,7 @@ impl MovingSharedFaceCurl3 {
             motion,
             Some(departure.side()),
             SharedFaceCurl3::from_validated_metric,
+            targets,
         )?;
         for birth in departure
             .faces()
@@ -96,6 +133,9 @@ impl MovingSharedFaceCurl3 {
         {
             let l = birth.left;
             let r = birth.right;
+            if slot(targets, l).is_none() && slot(targets, r).is_none() {
+                continue;
+            }
             let c_left = g.cells()[l].centroid_offset;
             let c_right = std::array::from_fn(|k| {
                 birth.generator_displacement[k] + g.cells()[r].centroid_offset[k]
@@ -131,9 +171,17 @@ impl MovingSharedFaceCurl3 {
                 }
             }
             for (i, sign) in [(l, 1.), (r, -1.)] {
+                let Some(local) = slot(targets, i) else {
+                    continue;
+                };
                 let inverse = sign / g.cells()[i].volume;
                 for (&owner, weight) in &weights {
-                    for (v, w) in map.rows[i].entry(owner).or_default().iter_mut().zip(weight) {
+                    for (v, w) in map.rows[local]
+                        .entry(owner)
+                        .or_default()
+                        .iter_mut()
+                        .zip(weight)
+                    {
                         *v += inverse * w;
                     }
                 }
@@ -155,11 +203,18 @@ impl MovingSharedFaceCurl3 {
         motion: &PrescribedPolygonRates3,
         departure_side: Option<DepartureSide3>,
         field_at: impl FnOnce(&ValidatedGeometry3) -> Result<SharedFaceCurl3, FitError3>,
+        targets: Option<&[usize]>,
     ) -> Result<Self, FitError3> {
         let g = s.geometry();
         let rates = motion.cells_and_faces();
         if motion.epoch() != g.epoch() || motion.departure_side() != departure_side {
             return Err(FitError3::MotionMismatch);
+        }
+        if targets.is_some_and(|ids| {
+            ids.windows(2).any(|p| p[0] >= p[1])
+                || ids.last().is_some_and(|&i| i >= g.cells().len())
+        }) {
+            return Err(FitError3::InvalidSample);
         }
         let field = field_at(g)?;
         let mesh = field.mesh();
@@ -172,7 +227,8 @@ impl MovingSharedFaceCurl3 {
                     .map_err(|_| FitError3::MotionMismatch)
             })
             .collect::<Result<Vec<_>, _>>()?;
-        let mut rows = vec![BTreeMap::<usize, Vec3>::new(); cells.len()];
+        let mut rows =
+            vec![BTreeMap::<usize, Vec3>::new(); targets.map_or(cells.len(), <[usize]>::len)];
         let relative: Vec<Vec<Vec3>> = field
             .fits
             .iter()
@@ -195,7 +251,7 @@ impl MovingSharedFaceCurl3 {
                 let f = &mesh.faces()[j];
                 let l = f.left;
                 let r = f.right.ok_or(FitError3::UnsupportedBoundary)?;
-                if l == r {
+                if l == r || (slot(targets, l).is_none() && slot(targets, r).is_none()) {
                     return Ok(None);
                 }
                 let h = g.face_ref(j).map_err(|_| FitError3::InvalidSample)?;
@@ -236,12 +292,14 @@ impl MovingSharedFaceCurl3 {
                 let f = &mesh.faces()[j];
                 let l = f.left;
                 let r = f.right.expect("validated periodic face");
+                let ends = [(l, slot(targets, l), 1.), (r, slot(targets, r), -1.)];
                 for (&owner, w) in &weights {
                     let dw = wdot.get(&owner).copied().unwrap_or(0.);
-                    for (target, sign) in [(l, 1.), (r, -1.)] {
+                    for (target, local, sign) in ends {
+                        let Some(local) = local else { continue };
                         let vol = mesh.cells()[target].volume;
                         let dilation = cells[target].volume_rate / vol;
-                        let row = rows[target].entry(owner).or_default();
+                        let row = rows[local].entry(owner).or_default();
                         for (k, b) in row.iter_mut().enumerate() {
                             *b += sign / vol
                                 * (area_vector_rate[k] * w
@@ -265,6 +323,7 @@ impl MovingSharedFaceCurl3 {
             field,
             rows,
             departure_side,
+            targets: targets.map(<[usize]>::to_vec),
         })
     }
     fn check(&self, g: &SupportedGeometry3, m: &PrescribedPolygonRates3) -> Result<(), FitError3> {
@@ -298,8 +357,33 @@ impl MovingSharedFaceCurl3 {
         self.check(g, m)?;
         self.map(b, true)
     }
+    pub(crate) fn restricted_rows(&self) -> Option<usize> {
+        self.targets.as_ref().map(Vec::len)
+    }
+
+    pub(crate) fn apply_for(
+        &self,
+        g: &SupportedGeometry3,
+        m: &PrescribedPolygonRates3,
+        input: &[Vec3],
+        ids: &[usize],
+    ) -> Result<Vec<Vec3>, FitError3> {
+        self.check(g, m)?;
+        if self.targets.as_deref() != Some(ids)
+            || input.len() != self.field.mesh().cells().len()
+            || input.iter().flatten().any(|x| !x.is_finite())
+        {
+            return Err(FitError3::InvalidSample);
+        }
+        moving_mesh::parallel::map(ids.len(), |i| self.apply_row(i, input))
+            .into_iter()
+            .collect()
+    }
     fn check_values(&self, input: &[Vec3]) -> Result<(), FitError3> {
-        if input.len() != self.rows.len() || input.iter().flatten().any(|x| !x.is_finite()) {
+        if self.targets.is_some()
+            || input.len() != self.rows.len()
+            || input.iter().flatten().any(|x| !x.is_finite())
+        {
             Err(FitError3::InvalidSample)
         } else {
             Ok(())

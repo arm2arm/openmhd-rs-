@@ -3,7 +3,7 @@
 use super::{FaceRateSample, OperatorMesh3, RawPotentialRate3, Result, Vec3, distributed};
 use mhd_io::{Decoder, Encoder};
 use moving_mesh::parallel::{
-    halo::{HaloPlan, HaloRows},
+    halo::{HaloPlan, HaloRows, RepeatedRows},
     layout::{Exchange, Layout},
 };
 use std::collections::BTreeMap;
@@ -48,12 +48,28 @@ impl Incident {
 
 // Ordinal, dyadic tick, flux (8), EMF (3), B (3), signal speed and flags.
 type Row = [f64; 19];
+const SUMMARY: u64 = 0x4d33414700000004;
 type PacketResult<T> = std::result::Result<T, String>;
 
 /// Object-safe view, confined to this solver. No communicator enters
 /// a Rayon closure. Layout's local fallback follows the same routing.
 pub(in super::super) trait Transport: Exchange {
     fn local_rank(&self) -> usize;
+    fn repeat_vector(
+        &self,
+        stage: &'static str,
+        plan: HaloPlan,
+    ) -> PacketResult<Box<dyn RepeatedRows<3> + '_>>;
+    fn repeat_scalar(
+        &self,
+        stage: &'static str,
+        plan: HaloPlan,
+    ) -> PacketResult<Box<dyn RepeatedRows<1> + '_>>;
+    fn predict_field(
+        &self,
+        plan: &HaloPlan,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 5]> + Send + Sync),
+    ) -> PacketResult<HaloRows<5>>;
     fn predict_gas(
         &self,
         plan: &HaloPlan,
@@ -72,6 +88,27 @@ pub(in super::super) trait Transport: Exchange {
 }
 
 impl<L: Layout> Transport for L {
+    fn repeat_vector(
+        &self,
+        stage: &'static str,
+        plan: HaloPlan,
+    ) -> PacketResult<Box<dyn RepeatedRows<3> + '_>> {
+        self.repeat_halo(stage, plan)
+    }
+    fn repeat_scalar(
+        &self,
+        stage: &'static str,
+        plan: HaloPlan,
+    ) -> PacketResult<Box<dyn RepeatedRows<1> + '_>> {
+        self.repeat_halo(stage, plan)
+    }
+    fn predict_field(
+        &self,
+        plan: &HaloPlan,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 5]> + Send + Sync),
+    ) -> PacketResult<HaloRows<5>> {
+        self.halo_rows("moving-field", plan, compute)
+    }
     fn local_rank(&self) -> usize {
         self.rank()
     }
@@ -98,6 +135,15 @@ impl<L: Layout> Transport for L {
     }
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(in super::super) enum Delivery {
+    Faces,
+    Stencil,
+    Projection,
+    Metric,
+    Assembly,
+}
+
 #[derive(Clone, Copy)]
 pub(in super::super) struct Route<'a> {
     pub transport: &'a dyn Transport,
@@ -105,6 +151,7 @@ pub(in super::super) struct Route<'a> {
     pub incident: &'a Incident,
     pub tick: u32,
     pub stencil: Option<&'a super::stencil::Stencil>,
+    pub screen: Option<&'a super::super::projection::Partitioned<'a>>,
 }
 
 fn pack(j: usize, tick: u32, solution: distributed::Solution) -> PacketResult<Row> {
@@ -211,6 +258,99 @@ impl Route<'_> {
         // A bad local payload must stop peers before their next collective.
         self.transport.agree_bytes(&[u8::from(checked.is_ok())])?;
         checked
+    }
+
+    /// One clock and diagnostics record per rank. Neither the per-cell
+    /// target nor the cleaning rate is needed by a non-owner.
+    pub(super) fn partial(
+        self,
+        ids: &[usize],
+        counts: &[Counts],
+        evaluate: impl Fn(usize) -> Result<(RawPotentialRate3, f64, Vec3, f64)> + Send + Sync,
+    ) -> Result<(CellRates, f64)> {
+        let local = (|| -> Result<_> {
+            let mut rows = CellRates {
+                raw: Vec::with_capacity(ids.len()),
+                chi: Vec::with_capacity(ids.len()),
+                limits: Vec::with_capacity(ids.len()),
+                target: Vec::with_capacity(ids.len()),
+                counts: Counts::default(),
+                published: Vec::new(),
+            };
+            for &i in ids {
+                let (rate, chi, target, bound) = evaluate(i)?;
+                let a = rate.combine(rate.transport);
+                let left = self.incident.left(i).len();
+                if !a
+                    .iter()
+                    .chain(&target)
+                    .chain([&chi, &bound])
+                    .all(|x| x.is_finite())
+                    || bound <= 0.
+                    || !(left..=2 * left).contains(&counts[i].solves)
+                    || counts[i].fallback > left
+                {
+                    return Err("invalid moving owner rate".into());
+                }
+                rows.raw.push(a);
+                rows.chi.push(chi);
+                rows.limits.push(bound);
+                rows.target.push(target);
+                rows.counts.solves += counts[i].solves;
+                rows.counts.fallback += counts[i].fallback;
+            }
+            Ok(rows)
+        })();
+        self.transport.agree_bytes(&[u8::from(local.is_ok())])?;
+        let mut rows = local?;
+        let tick = self.tick;
+        let ranks: Vec<_> = (0..self.transport.rank_count().get()).collect();
+        let data = self.transport.exchange(&ranks, &|rank| {
+            let mut w = Encoder::new();
+            w.usize(rank);
+            w.u64(u64::from(tick));
+            w.usize(rows.limits.len());
+            w.usize(rows.counts.solves);
+            w.usize(rows.counts.fallback);
+            w.float(rows.limits.iter().copied().fold(f64::MAX, f64::min));
+            Ok(mhd_io::seal(SUMMARY, &w.finish()))
+        })?;
+        let checked = (|| -> Result<_> {
+            if data.len() != ranks.len() {
+                return Err("missing moving rate summary".into());
+            }
+            let mut bound = f64::MAX;
+            let mut counts = Counts::default();
+            let mut size = vec![0; ranks.len()];
+            for &r in self.cells {
+                size[r] += 1;
+            }
+            for (i, p) in data.iter().enumerate() {
+                let mut r = Decoder::new(mhd_io::unseal(p, SUMMARY)?);
+                if r.usize()? != i || r.u64()? != u64::from(tick) || r.usize()? != size[i] {
+                    return Err("bad rate summary identity".into());
+                }
+                counts.solves = counts
+                    .solves
+                    .checked_add(r.usize()?)
+                    .ok_or("solve count overflow")?;
+                counts.fallback = counts
+                    .fallback
+                    .checked_add(r.usize()?)
+                    .ok_or("fallback count overflow")?;
+                let dt = r.float()?;
+                if !dt.is_finite() || dt <= 0. || (size[i] == 0 && dt != f64::MAX) {
+                    return Err("invalid moving timestep summary".into());
+                }
+                bound = bound.min(dt);
+                r.finish()?;
+            }
+            Ok((counts, bound))
+        })();
+        self.transport.agree_bytes(&[u8::from(checked.is_ok())])?;
+        let (totals, limit) = checked?;
+        rows.counts = totals;
+        Ok((rows, limit))
     }
 
     /// The common magnetic projection needs one combined raw rate and one

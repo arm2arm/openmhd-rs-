@@ -6,7 +6,7 @@ mod fixture;
 
 use mhd_parallel::{
     RankTeam,
-    halo::{HaloPlan, HaloRows},
+    halo::{HaloPlan, HaloRows, RepeatedRows},
     layout::Layout,
     partition::Curve,
 };
@@ -25,12 +25,32 @@ enum Fault {
     Field,
     Gas,
     Fold,
+    Magnetic,
+    Mean,
+    Peak,
     Moment,
+    Summary,
+    Row,
+    Column,
+    Product,
+    Sum,
 }
 
 struct Check<'a> {
     real: MpiLayout<'a>,
     fault: Cell<Fault>,
+}
+
+struct Damaged<'a, const N: usize>(Box<dyn RepeatedRows<N> + 'a>, Fault);
+impl<const N: usize> RepeatedRows<N> for Damaged<'_, N> {
+    fn apply(&self, local: &[[f64; N]]) -> StdResult<Vec<[f64; N]>, String> {
+        if self.1 == Fault::Row {
+            return self.0.apply(&[]);
+        }
+        let mut bad = local.to_vec();
+        bad[0][0] = f64::NAN;
+        self.0.apply(&bad)
+    }
 }
 
 impl Layout for Check<'_> {
@@ -45,6 +65,26 @@ impl Layout for Check<'_> {
     }
     fn agree(&self, bytes: &[u8]) -> StdResult<(), String> {
         self.real.agree(bytes)
+    }
+    fn repeat_halo<const N: usize>(
+        &self,
+        stage: &'static str,
+        plan: HaloPlan,
+    ) -> StdResult<Box<dyn RepeatedRows<N> + '_>, String> {
+        let halo = self.real.repeat_halo(stage, plan)?;
+        let fault = self.fault.get();
+        if self.rank() == 0
+            && matches!(
+                (fault, stage),
+                (Fault::Row, "screen-row")
+                    | (Fault::Column, "screen-column")
+                    | (Fault::Product, "screen-products")
+                    | (Fault::Sum, "screen-sum")
+            )
+        {
+            return Ok(Box::new(Damaged(halo, fault)));
+        }
+        Ok(halo)
     }
     fn packets<F>(&self, owners: &[usize], compute: F) -> StdResult<Vec<Vec<u8>>, String>
     where
@@ -62,13 +102,16 @@ impl Layout for Check<'_> {
         })?;
         // Simulate one bad recipient, after the collective completed.
         if self.rank() == 1 {
+            if self.fault.get() == Fault::Peak && rows.first().is_some_and(|p| p.len() == 8) {
+                rows[0] = f64::NAN.to_le_bytes().to_vec();
+            }
             if let Some(first) = rows
                 .first_mut()
                 .filter(|p| p.starts_with(b"OPENMHD-RESTART"))
             {
                 if matches!(
                     (self.fault.get(), first[16]),
-                    (Fault::Field, 1) | (Fault::Moment, 2)
+                    (Fault::Field, 1) | (Fault::Moment, 2) | (Fault::Summary, 4)
                 ) {
                     first[32] ^= 1;
                 }
@@ -88,7 +131,11 @@ impl Layout for Check<'_> {
         let mut rows = self.real.halo_rows(stage, plan, compute)?;
         if self.rank() == 0 {
             match (self.fault.get(), stage) {
-                (Fault::Gas, "moving-gas")
+                (Fault::Mean, "moving-field") => {
+                    rows.first_entry().expect("mean reviewer").get_mut()[2] += 1.;
+                }
+                (Fault::Magnetic, "moving-field")
+                | (Fault::Gas, "moving-gas")
                 | (Fault::Fold, "moving-fold")
                 | (Fault::Face, "moving-face")
                 | (Fault::Writer, "output-faces") => {
@@ -107,8 +154,97 @@ impl Layout for Check<'_> {
 }
 
 fn check(layout: &Check<'_>) -> Result<()> {
+    // Rank one only receives. All remaining ranks participate without
+    // sending or receiving a value. A rejected payload must be reusable.
+    let idle = layout
+        .real
+        .repeat_halo::<3>("idle", HaloPlan::new(vec![0], [(0, 1)])?)?;
+    let row = [[2., -3., 5.]];
+    let input = if layout.rank() == 0 { &row[..] } else { &[] };
+    if idle.apply(&[]).is_ok() {
+        return Err("empty producer accepted".into());
+    }
+    for _ in 0..2 {
+        let out = idle.apply(input)?;
+        let expected = if layout.rank() == 1 { &row[..] } else { &[] };
+        layout.agree(&[u8::from(out == expected)])?;
+        if out != expected {
+            return Err("idle projection plan".into());
+        }
+    }
     let start = fixture::start("wave", "mixed", 8, 1. / 512., 4, [0.; 3])?;
     let parent = start.checkpoint_bytes(&[])?;
+    let mut projected = MovingSteps3::from_checkpoint(&parent)?
+        .0
+        .distribute_projection(layout, None)?;
+    for fault in [
+        Fault::Summary,
+        Fault::Row,
+        Fault::Column,
+        Fault::Product,
+        Fault::Sum,
+    ] {
+        layout.fault.set(fault);
+        let rejected = projected.advance().is_err();
+        layout.agree(&[u8::from(rejected)])?;
+        if !rejected || projected.checkpoint_bytes(&[])? != parent {
+            return Err("failed to roll back a distributed projection".into());
+        }
+    }
+    layout.fault.set(Fault::None);
+    let mut reference = MovingSteps3::from_checkpoint(&parent)?.0;
+    for _ in 0..4 {
+        if projected.advance()? != reference.advance()?
+            || projected.checkpoint_bytes(&[])? != reference.checkpoint_bytes(&[])?
+        {
+            return Err("distributed projection retry changed a checkpoint".into());
+        }
+    }
+    let mut metric = MovingSteps3::from_checkpoint(&parent)?
+        .0
+        .distribute_metric(layout, None)?;
+    for fault in [Fault::Magnetic, Fault::Mean, Fault::Row] {
+        layout.fault.set(fault);
+        let rejected = metric.advance_profiled(Some(&layout.real.team)).is_err();
+        layout.agree(&[u8::from(rejected)])?;
+        if !rejected || metric.checkpoint_bytes(&[])? != parent {
+            return Err("failed to roll back owner metric".into());
+        }
+    }
+    layout.fault.set(Fault::None);
+    let mut expected = MovingSteps3::from_checkpoint(&parent)?.0;
+    for _ in 0..4 {
+        if metric.advance_profiled(Some(&layout.real.team))?.0 != expected.advance()?
+            || metric.checkpoint_bytes(&[])? != expected.checkpoint_bytes(&[])?
+        {
+            return Err("different state after owner metric failure".into());
+        }
+    }
+    println!("METRIC {} field mean action retry", layout.rank());
+    let mut assembled = MovingSteps3::from_checkpoint(&parent)?
+        .0
+        .distribute_assembly(layout, None)?;
+    for fault in [Fault::Peak, Fault::Row, Fault::Column] {
+        layout.fault.set(fault);
+        let rejected = assembled.advance_profiled(Some(&layout.real.team)).is_err();
+        layout.agree(&[u8::from(rejected)])?;
+        if !rejected || assembled.checkpoint_bytes(&[])? != parent {
+            return Err("failed to roll back partial moving matrix".into());
+        }
+    }
+    layout.fault.set(Fault::None);
+    let mut reference = MovingSteps3::from_checkpoint(&parent)?.0;
+    for _ in 0..4 {
+        let (report, p) = assembled.advance_profiled(Some(&layout.real.team))?;
+        let expected = reference.advance()?;
+        let same = assembled.checkpoint_bytes(&[])? == reference.checkpoint_bytes(&[])?;
+        let valid = same && report == expected && p.local_matrix != report.event.synchronized;
+        layout.agree(&[u8::from(valid)])?;
+        if !valid {
+            return Err("different checkpoint after matrix failure".into());
+        }
+    }
+    println!("ASSEMBLY {} scale row column retry", layout.rank());
     let mut run = start.distribute_stencils(layout, None)?;
     for fault in [
         Fault::Gas,
@@ -170,7 +306,7 @@ fn check(layout: &Check<'_>) -> Result<()> {
         }
     }
     println!(
-        "PASSED {} gas fold field moment face rate history writer retry",
+        "PASSED {} idle summary row column product sum gas fold field moment face rate history writer retry",
         layout.rank()
     );
     Ok(())
@@ -183,8 +319,19 @@ fn main() {
         world.abort(2);
     }
     let team = RankTeam::new(NonZeroUsize::MIN).unwrap_or_else(|_| world.abort(2));
+    let direct = MpiLayout::new(&world, team, true).with_curve(Curve::PeanoHilbert);
+    let relays = std::env::args().nth(1).as_deref() == Some("relay");
+    direct
+        .agree(&[u8::from(relays)])
+        .unwrap_or_else(|_| world.abort(2));
     let layout = Check {
-        real: MpiLayout::new(&world, team, true).with_curve(Curve::PeanoHilbert),
+        real: if relays {
+            direct
+                .with_node_relays(true)
+                .unwrap_or_else(|_| world.abort(2))
+        } else {
+            direct
+        },
         fault: Cell::new(Fault::None),
     };
     if let Err(e) = check(&layout) {

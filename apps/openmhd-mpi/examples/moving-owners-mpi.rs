@@ -35,18 +35,47 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     }
     // The original five arguments still select the two-window forced
     // migration test. A sixth selects the sustained comparison.
+    // The optional seventh argument extends the switching wave to 16³.
+    let (args, large) = match args {
+        [leading @ .., side]
+            if leading.len() == 6
+                && side == "16"
+                && leading[0] == "wave"
+                && leading[1] == "switch" =>
+        {
+            (leading, true)
+        }
+        _ => (args, false),
+    };
     let (args, variant) = match args {
         [leading @ .., v] if leading.len() == 5 => (leading, Some(v.as_str())),
         _ => (args, None),
     };
-    let stencils = matches!(variant, Some("stencil" | "stencil-force"));
-    let one_writer = matches!(variant, Some("writer" | "writer-base" | "stencil"));
+    let assembly = matches!(variant, Some("assembly" | "assembly-force"));
+    let metric = assembly || matches!(variant, Some("metric" | "metric-force"));
+    let profile = metric || matches!(variant, Some("measured" | "team"));
+    let projection = profile
+        || matches!(
+            variant,
+            Some("projection" | "projection-force" | "direct" | "relay")
+        );
+    let stencils = projection || matches!(variant, Some("stencil" | "stencil-force"));
+    let one_writer = (profile && !matches!(variant, Some("metric-force" | "assembly-force")))
+        || matches!(
+            variant,
+            Some("writer" | "writer-base" | "stencil" | "projection" | "direct" | "relay")
+        );
     let routed = stencils || matches!(variant, Some("route" | "route-force" | "writer"));
     let compare = routed || one_writer || variant == Some("baseline");
     let policy = match variant {
-        None | Some("forced" | "route-force" | "stencil-force") => None,
+        None
+        | Some(
+            "forced" | "route-force" | "stencil-force" | "projection-force" | "metric-force"
+            | "assembly-force",
+        ) => None,
         Some(
-            "retain" | "penalty" | "route" | "baseline" | "writer" | "writer-base" | "stencil",
+            "retain" | "penalty" | "route" | "baseline" | "writer" | "writer-base" | "stencil"
+            | "projection" | "direct" | "relay" | "measured" | "team" | "metric" | "assembly",
         ) => Some(BalancePolicy3 {
             imbalance_percent: 15,
             change_cost: if variant == Some("penalty") {
@@ -57,7 +86,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         }),
         _ => {
             return Err(
-                "expected forced|retain|penalty|route|route-force|baseline|writer|writer-base|stencil|stencil-force"
+                "expected forced|retain|penalty|route|route-force|baseline|writer|writer-base|stencil|stencil-force|projection|projection-force|direct|relay|measured|team|metric|metric-force|assembly|assembly-force"
                     .into(),
             );
         }
@@ -75,7 +104,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     let (n, end) = if problem == "irregular" {
         (4, 2_f64.powi(-19))
     } else {
-        (8, 1. / 512.)
+        (if large { 16 } else { 8 }, 1. / 512.)
     };
     let windows = if variant.is_some() { 4 } else { 2 };
     let key = format!("moving-owners-v1/{problem}/{mode}/{n}/{windows}");
@@ -100,6 +129,9 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             .collect::<Vec<_>>()
     };
     let mut driver = match layout {
+        Some(l) if assembly => Driver::Parallel(Box::new(run.distribute_assembly(l, policy)?)),
+        Some(l) if metric => Driver::Parallel(Box::new(run.distribute_metric(l, policy)?)),
+        Some(l) if projection => Driver::Parallel(Box::new(run.distribute_projection(l, policy)?)),
         Some(l) if stencils => Driver::Parallel(Box::new(run.distribute_stencils(l, policy)?)),
         Some(l) if routed => Driver::Parallel(Box::new(run.distribute_routed(l, policy)?)),
         Some(l) => Driver::Parallel(Box::new(match policy {
@@ -157,6 +189,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     let mut window = 0;
     let mut opening = true;
     let mut elapsed = Duration::ZERO;
+    let mut previous = [0; 4];
     for step in 1..=windows * 16 {
         if mode == "switch" && opening && window == 2 {
             driver = match driver {
@@ -171,12 +204,47 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         }
         let before = received();
         let start = Instant::now();
+        let mut phases = None;
         let report = match &mut driver {
             Driver::Serial(run) => run.advance()?,
+            Driver::Parallel(run) if profile => {
+                let l = layout.ok_or("no team layout")?;
+                let team = (variant != Some("measured")).then_some(&l.team);
+                let (event, times) = run.advance_profiled(team)?;
+                phases = Some(times);
+                event
+            }
             Driver::Parallel(run) => run.advance()?,
         };
         elapsed += start.elapsed();
         let advanced = received();
+        if let Some(p) = phases {
+            eprintln!(
+                "PHASE {rank} {step} {} {} {} {} {:.9} {:.9} {:.9} {:.9} {:.9}",
+                p.workers,
+                p.cells,
+                p.derivative_rows,
+                p.field_rows,
+                p.opening.as_secs_f64(),
+                p.geometry.as_secs_f64(),
+                p.prediction.as_secs_f64(),
+                p.rates.as_secs_f64(),
+                p.correction.as_secs_f64()
+            );
+            eprintln!(
+                "MATRIX {rank} {step} {} {} {} {}",
+                u8::from(p.local_matrix),
+                p.matrix_rows,
+                p.matrix_columns,
+                p.gas_fits
+            );
+            if metric && !report.event.synchronized {
+                let [n, here, kept, remote, sent] = layout
+                    .and_then(|l| l.last_sparse_rows("moving-field"))
+                    .ok_or("missing field delivery")?;
+                eprintln!("FIELD {rank} {step} {n} {here} {kept} {remote} {sent}");
+            }
+        }
         let writer = if one_writer && step % 2 == 1 {
             layout.map_or(0, |l| l.ranks().get() - 1)
         } else {
@@ -269,6 +337,26 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                         eprintln!("{key} {rank} {step} {n} {produced} {kept} {remote} {sent}");
                     }
                 }
+                if projection && !e.synchronized {
+                    let l = layout.ok_or("no projection layout")?;
+                    for (prev, name) in previous.iter_mut().zip([
+                        "screen-row",
+                        "screen-column",
+                        "screen-products",
+                        "screen-sum",
+                    ]) {
+                        let total = l.halo_calls(name);
+                        let calls = total - *prev;
+                        *prev = total;
+                        if calls > 0 {
+                            let [n, here, kept, remote, sent] =
+                                l.last_sparse_rows(name).ok_or("projection count")?;
+                            eprintln!(
+                                "SCREEN {rank} {step} {name} {calls} {n} {here} {kept} {remote} {sent}"
+                            );
+                        }
+                    }
+                }
                 if compare {
                     let [faces, produced, kept, remote, sent] = if routed {
                         layout
@@ -335,6 +423,15 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             }
             if let Some(l) = layout {
                 l.report_halos();
+                if let Some(leader) = l.node_leader() {
+                    for stage in ["screen-row", "screen-column"] {
+                        let [direct, unique, received, forwarded] =
+                            l.vector_bytes(stage).ok_or("missing vector traffic")?;
+                        eprintln!(
+                            "VECTORS {rank} {leader} {stage} {direct} {unique} {received} {forwarded}"
+                        );
+                    }
+                }
                 if compare {
                     eprintln!("OPEN {rank} {initial_bytes}");
                 }
@@ -374,6 +471,11 @@ fn main() -> Result<()> {
         .unwrap_or_else(|_| world.abort(2));
     let team = RankTeam::new(threads).unwrap_or_else(|_| world.abort(2));
     let layout = MpiLayout::new(&world, team, true).with_curve(Curve::PeanoHilbert);
+    layout.agree(args.join("\0").as_bytes())?;
+    let layout = match args.get(5).map(String::as_str) {
+        Some(mode @ ("direct" | "relay")) => layout.with_node_relays(mode == "relay")?,
+        _ => layout,
+    };
     if let Err(e) = segment(Some(&layout), &args) {
         eprintln!("rank {}: {e}", world.rank());
         world.abort(1);

@@ -1,3 +1,4 @@
+mod relay;
 use super::*;
 use mhd_parallel::halo::{HaloPlan, HaloRows};
 use mpi::{collective::SystemOperation, datatype::Partition};
@@ -9,6 +10,7 @@ pub(super) struct Traffic {
     full: u64,
     seconds: f64,
     last: [usize; 5],
+    domains: Option<[u64; 4]>,
 }
 
 /// MPI counts and displacements are in doubles. Check the entire displacement span.
@@ -18,7 +20,7 @@ struct Counts {
     total: usize,
 }
 impl Counts {
-    fn new<const N: usize>(rows: &[Vec<usize>]) -> Option<Self> {
+    fn new<const N: usize, T>(rows: &[Vec<T>]) -> Option<Self> {
         let mut end: Count = 0;
         let mut sizes = Vec::with_capacity(rows.len());
         let mut offsets = Vec::with_capacity(rows.len());
@@ -44,6 +46,15 @@ impl MpiLayout<'_> {
         }
         self.traffic.borrow().get(stage).map(|t| t.last)
     }
+    /// Cumulative successful exchanges for one stage, including idle calls.
+    pub fn halo_calls(&self, stage: &str) -> u64 {
+        self.traffic.borrow().get(stage).map_or(0, |t| t.calls)
+    }
+    /// Cumulative successful repeated-vector bytes. Direct and unique
+    /// cross-domain sends, actual cross-domain receives, forwarded receives.
+    pub fn vector_bytes(&self, stage: &str) -> Option<[u64; 4]> {
+        self.traffic.borrow().get(stage)?.domains
+    }
     pub fn report_halos(&self) {
         for (stage, t) in self.traffic.borrow().iter() {
             eprintln!(
@@ -58,20 +69,15 @@ impl MpiLayout<'_> {
         }
     }
 
-    pub(super) fn fixed_halo<const N: usize, F>(
-        &self,
-        stage: &str,
-        plan: &HaloPlan,
-        compute: F,
-    ) -> Result<HaloRows<N>, String>
-    where
-        F: Fn(usize) -> Result<[f64; N], String> + Sync + Send,
-    {
-        let rank = self.rank();
+    fn check_plan<const N: usize>(&self, stage: &str, plan: &HaloPlan) -> Result<(), String> {
         let ranks = self.ranks().get();
         let mut identity = Encoder::new();
         identity.string(stage);
         identity.boolean(self.sparse);
+        identity.boolean(self.domains.is_some());
+        if let Some(d) = &self.domains {
+            identity.boolean(d.forward);
+        }
         identity.usize(N);
         identity.usize(plan.owners().len());
         for (i, &owner) in plan.owners().iter().enumerate() {
@@ -86,6 +92,21 @@ impl MpiLayout<'_> {
         if N == 0 {
             return Err("halo row width must be positive".into());
         }
+        Ok(())
+    }
+
+    pub(super) fn fixed_halo<const N: usize, F>(
+        &self,
+        stage: &str,
+        plan: &HaloPlan,
+        compute: F,
+    ) -> Result<HaloRows<N>, String>
+    where
+        F: Fn(usize) -> Result<[f64; N], String> + Sync + Send,
+    {
+        let rank = self.rank();
+        let ranks = self.ranks().get();
+        self.check_plan::<N>(stage, plan)?;
         let local: Vec<_> = plan
             .owners()
             .iter()
@@ -135,8 +156,8 @@ impl MpiLayout<'_> {
                 recv[owner].push(i);
             }
         }
-        let outgoing = Counts::new::<N>(&send);
-        let incoming = Counts::new::<N>(&recv);
+        let outgoing = Counts::new::<N, _>(&send);
+        let incoming = Counts::new::<N, _>(&recv);
         let valid = i32::from(outgoing.is_some() && incoming.is_some());
         let mut all_valid = 0;
         self.world
@@ -205,5 +226,206 @@ impl MpiLayout<'_> {
             ];
         }
         Ok(result)
+    }
+}
+
+// Krylov iterations reuse these compact slots and displacements.
+// Each process holds only its producers and destinations. No global
+// indices, receiver lists or ownership hashes cross MPI per iteration.
+struct Pass {
+    outgoing: Counts,
+    incoming: Counts,
+    send: Vec<usize>,
+    receive: Vec<(usize, usize)>,
+}
+
+impl Pass {
+    fn new<const N: usize>(lists: relay::Lists) -> Option<Self> {
+        let outgoing = Counts::new::<N, _>(&lists.send)?;
+        let incoming = Counts::new::<N, _>(&lists.recv)?;
+        let receive = lists
+            .recv
+            .into_iter()
+            .flatten()
+            .enumerate()
+            .filter_map(|(i, j)| j.map(|dest| (i, dest)))
+            .collect();
+        Some(Self {
+            outgoing,
+            incoming,
+            send: lists.send.into_iter().flatten().collect(),
+            receive,
+        })
+    }
+
+    fn pack<const N: usize>(&self, source: &[[f64; N]], valid: bool) -> Vec<f64> {
+        let mut packed = vec![0.; self.outgoing.total.max(1)];
+        if valid {
+            for (&i, slot) in self.send.iter().zip(packed.chunks_exact_mut(N)) {
+                slot.copy_from_slice(&source[i]);
+            }
+        }
+        packed
+    }
+
+    fn exchange<const N: usize>(
+        &self,
+        world: &SimpleCommunicator,
+        packed: &[f64],
+        values: &mut [[f64; N]],
+        elapsed: &mut f64,
+    ) -> bool {
+        let mut received = vec![0_f64; self.incoming.total.max(1)];
+        let source = Partition::new(packed, &self.outgoing.sizes[..], &self.outgoing.offsets[..]);
+        let mut target = PartitionMut::new(
+            &mut received[..],
+            &self.incoming.sizes[..],
+            &self.incoming.offsets[..],
+        );
+        let start = Instant::now();
+        world.all_to_all_varcount_into(&source, &mut target);
+        *elapsed += start.elapsed().as_secs_f64();
+        for &(i, j) in &self.receive {
+            values[j].copy_from_slice(&received[N * i..N * (i + 1)]);
+        }
+        received.iter().all(|v| v.is_finite())
+    }
+}
+
+struct Repeat<'m, 'w> {
+    layout: &'m MpiLayout<'w>,
+    stage: &'static str,
+    cells: usize,
+    local: usize,
+    destinations: usize,
+    keep: Vec<(usize, usize)>,
+    first: Pass,
+    next: Option<Pass>,
+    node_rows: [usize; 3],
+}
+
+impl MpiLayout<'_> {
+    pub(super) fn repeated<const N: usize>(
+        &self,
+        stage: &'static str,
+        plan: HaloPlan,
+    ) -> Result<Box<dyn RepeatedRows<N> + '_>, String> {
+        self.check_plan::<N>(stage, &plan)?;
+        let rank = self.rank();
+        let size = self.ranks().get();
+        let domains = self.domains.as_ref().filter(|_| N == 3);
+        let mut routing = match domains {
+            Some(d) => relay::Routing::vectors(&plan, rank, &d.group, d.forward),
+            None => relay::Routing::new(size),
+        };
+        let mut keep = Vec::new();
+        let mut local = 0;
+        let mut dest = 0;
+        for (i, &owner) in plan.owners().iter().enumerate() {
+            let wanted = plan.wanted(i, rank);
+            if owner == rank {
+                if wanted {
+                    keep.push((local, dest));
+                }
+                if !self.sparse {
+                    for (peer, rows) in routing.first.send.iter_mut().enumerate() {
+                        if peer != rank {
+                            rows.push(local);
+                        }
+                    }
+                } else if domains.is_none() {
+                    for &peer in plan.receivers(i) {
+                        if peer != rank {
+                            routing.first.send[peer].push(local);
+                        }
+                    }
+                }
+                local += 1;
+            } else if domains.is_none() && (wanted || !self.sparse) {
+                routing.first.recv[owner].push(wanted.then_some(dest));
+            }
+            dest += usize::from(wanted);
+        }
+        let first = Pass::new::<N>(routing.first);
+        let forward = routing.next.is_some();
+        let next = routing.next.and_then(Pass::new::<N>);
+        let valid = first.is_some() && (!forward || next.is_some());
+        self.agree_bytes(&[u8::from(valid)])?;
+        if !valid {
+            return Err("repeated MPI halo exceeds count range".into());
+        }
+        Ok(Box::new(Repeat {
+            layout: self,
+            stage,
+            cells: plan.owners().len(),
+            local,
+            destinations: dest,
+            first: first.unwrap(),
+            next,
+            keep,
+            node_rows: [routing.direct, routing.unique, routing.incoming],
+        }))
+    }
+}
+
+impl<const N: usize> RepeatedRows<N> for Repeat<'_, '_> {
+    fn apply(&self, local: &[[f64; N]]) -> Result<Vec<[f64; N]>, String> {
+        let layout = self.layout;
+        // An invalid peer still enters both payload collectives with
+        // padded buffers. One reduction checks input and both outputs.
+        let mut valid = local.len() == self.local && local.iter().flatten().all(|v| v.is_finite());
+        let mut values = vec![[0.; N]; self.destinations];
+        let mut elapsed = 0.;
+        let packed = self.first.pack(local, valid);
+        valid &= self
+            .first
+            .exchange(layout.world, &packed, &mut values, &mut elapsed);
+        if let Some(next) = &self.next {
+            let local_comm = &layout.domains.as_ref().expect("relay group").local;
+            let packed = next.pack(&values, valid);
+            valid &= next.exchange(local_comm, &packed, &mut values, &mut elapsed);
+        }
+        let mut all_valid = 0;
+        let start = Instant::now();
+        layout
+            .world
+            .all_reduce_into(&i32::from(valid), &mut all_valid, SystemOperation::min());
+        elapsed += start.elapsed().as_secs_f64();
+        if all_valid == 0 {
+            return Err(format!("invalid {} input or result", self.stage));
+        }
+        for &(i, j) in &self.keep {
+            values[j] = local[i];
+        }
+        let forwarded = self.next.as_ref().map_or(0, |p| p.incoming.total);
+        let bytes = (self.first.incoming.total + forwarded) as u64 * 8;
+        layout
+            .bytes_received
+            .set(layout.bytes_received.get() + bytes);
+        layout
+            .exchange_seconds
+            .set(layout.exchange_seconds.get() + elapsed);
+        layout.work.set(layout.work.get() + self.local as u64);
+        let mut traffic = layout.traffic.borrow_mut();
+        let t = traffic.entry(self.stage.to_owned()).or_default();
+        t.calls += 1;
+        t.full += ((self.cells - self.local) * N) as u64 * 8;
+        t.received += bytes;
+        t.seconds += elapsed;
+        if layout.domains.is_some() && N == 3 {
+            let totals = t.domains.get_or_insert([0; 4]);
+            for (counter, rows) in totals.iter_mut().zip(self.node_rows) {
+                *counter += (rows * N) as u64 * 8;
+            }
+            totals[3] += forwarded as u64 * 8;
+        }
+        t.last = [
+            self.cells,
+            self.local,
+            self.keep.len(),
+            (self.first.incoming.total + forwarded) / N,
+            self.first.send.len() + self.next.as_ref().map_or(0, |p| p.send.len()),
+        ];
+        Ok(values)
     }
 }

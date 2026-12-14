@@ -16,11 +16,41 @@ limits intermediate predictions to the actual gas stencil. It cut total
 traffic to 99.0 MiB on the same wave with the same four owner decisions.
 It passed all 128 serial ticks, changed-rank pending restarts, forced
 migration and one-rank failures. Keep it opt-in. Runtime and peak
-memory increased in that comparison. Next address the common rate and
-synchronized flux exchange (66.6% of advance traffic on 48 ranks).
-The magnetic solve, synchronized parent and geometry still require
-global data. Repeat the pending restart and fault tests after every
-change of ownership format.
+memory increased in that comparison. The [partitioned correction](../benchmarks/m4/moving-bins/owners/projection/README.md)
+now moves iterative mixed-midpoint rates and search vectors to their
+cell owners. It preserves all 128 ticks. Keep the common solve on the
+small fixtures. On 48 ranks repeated sparse actions raised advance
+traffic from 92.53 to 724.42 MiB. In the [16³ two-node trials](../benchmarks/m4/moving-bins/owners/projection/relay/README.md),
+all 18 runs reproduced serial and the distributed solve reduced
+median MPI wall time. The 16-rank direct case took 56.43 s against
+69.04 s with the common correction. Forwarding vector rows once per
+remote shared-memory domain cut their inter-node payload by 48.0%
+and took 56.44 s. Keep it optional.
+
+The [next 16³ wave](../benchmarks/m4/moving-bins/owners/projection/metric/README.md)
+used four ranks of four workers on two nodes. Running geometry and
+the opening phase on the rank team cut wall time from 56.94 to
+26.45 s. Restricting the quadratic moving derivative and magnetic
+prediction to owners lowered it to 25.70 s. All 18 MPI traces
+matched the 55.00 s serial reference, including its endpoint bytes.
+The switch in window three was the only repartition. The two
+smaller gas cases retained their original cuts. Keep the four-rank
+layout for matched repeats. Peak memory still reached 617 MiB per
+rank. Distribute the geometry catalogue and static fits next.
+Profile opening checks separately on the irregular Lloyd mesh.
+Retain pending restart, rollback, mean-field and serial comparisons
+as the remaining common state and ordered reductions move to owners.
+
+The [distributed matrix and gas-fit comparison](../benchmarks/m4/moving-bins/owners/projection/assembly/README.md)
+at `741ad71e35` passed the 16 paired MPI trials with identical serial
+checkpoints and the same repartition in window three. With four
+ranks of four workers, constructing the intermediate curl on owned
+rows and transpose columns and fitting just the assigned gas traces
+cut median time from 25.68 to 23.33 s. Peak per-rank memory fell from
+659 to 601 MiB. Keep `assembly` opt-in. The common geometry and
+operators still consumed 9.99 s of the 16.84 s advance. Preserve the
+global diagonal check, sparse subscriptions and bitwise row ordering
+when distributing the remaining work.
 
 ## Reciprocal particle work, 14 December 2026 UTC
 

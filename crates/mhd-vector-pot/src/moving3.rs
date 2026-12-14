@@ -23,7 +23,7 @@ use mhd_core::{Conservative, IdealGas, cross, dot};
 use moving_mesh::parallel;
 use moving_mesh::three_d::kinetic::contact::KineticPeriodicIndex3;
 use moving_mesh::three_d::{operator_mesh::CellId, sweeps::SharedSweeps3, *};
-use projection::ScreenedCurl;
+use projection::{Normal, ScreenedCurl};
 use stage::{
     CellAverageFaceFits, CellFits, Closure, FacePotential, PotentialJet, RawPotentialRate3,
 };
@@ -431,6 +431,39 @@ enum StepPhase {
     HeunAdvance,
 }
 
+/// Metadata copied out of the transport before entering a rank team.
+#[derive(Clone, Copy)]
+struct FacePartition {
+    rank: usize,
+    size: NonZeroUsize,
+    curve: parallel::partition::Curve,
+}
+
+impl FacePartition {
+    fn endpoints(self, op: &SharedFaceCurl3) -> Result<Vec<usize>> {
+        let mesh = op.mesh();
+        let producers = stage::distributed::face_owners(mesh, self.size, self.curve)?;
+        let mut selected = vec![false; mesh.cells().len()];
+        for (face, owner) in mesh.faces().iter().zip(producers) {
+            if owner == self.rank {
+                selected[face.left] = true;
+                selected[face.right.ok_or("incomplete assembly face")?] = true;
+            }
+        }
+        Ok(selected
+            .into_iter()
+            .enumerate()
+            .filter_map(|(i, yes)| yes.then_some(i))
+            .collect())
+    }
+}
+
+#[derive(Clone, Copy)]
+struct MetricOwners<'a> {
+    ids: &'a [usize],
+    assembly: Option<FacePartition>,
+}
+
 struct Epoch {
     support: SupportedGeometry3,
     translation: Option<Vec3>,
@@ -544,6 +577,18 @@ impl Epoch {
         methods: CoupledMethods3,
         translation: Option<Vec3>,
     ) -> Result<Self> {
+        Self::from_support_for(support, velocity, methods, translation, None)
+    }
+
+    fn from_support_for(
+        support: SupportedGeometry3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        methods: CoupledMethods3,
+        translation: Option<Vec3>,
+        owners: Option<MetricOwners<'_>>,
+    ) -> Result<Self> {
+        let targets = owners.map(|m| m.ids);
+        let assembly = owners.and_then(|m| m.assembly);
         let use_resolved_faces = matches!(
             methods.face,
             FaceReconstruction3::LimitedLinearResolvedFaces
@@ -560,8 +605,17 @@ impl Epoch {
             return Err("the resolved-face comparator requires split translation".into());
         }
         let (magnetic, incoming) =
-            MagneticStage::build(&support, velocity, methods.magnetic, translation)?;
-        let mut screen = magnetic.screen(methods.correction)?;
+            MagneticStage::build(&support, velocity, methods.magnetic, translation, targets)?;
+        let mut screen = if assembly.is_some() && magnetic.restricted_rows().is_some() {
+            ScreenedCurl::assemble(magnetic.samples(), methods.correction, targets)?
+        } else {
+            magnetic.screen(methods.correction)?
+        };
+        // A periodic spectral candidate retains the shared global solve.
+        // Recreate both one-sided derivatives on the same validated support.
+        if magnetic.restricted_rows().is_some() && screen.uses_fourier() {
+            return Self::from_support(support, velocity, methods, translation);
+        }
         screen.require_true_residual =
             methods.face == FaceReconstruction3::LimitedLinearResolvedLimiters;
         let sampler = magnetic.samples();
@@ -572,7 +626,10 @@ impl Epoch {
         let uses_cell_averages =
             methods.face != FaceReconstruction3::LimitedLinear && !use_resolved_faces;
         let face_fits = uses_cell_averages
-            .then(|| CellAverageFaceFits::build(support.geometry(), &sampler.fits, methods.face))
+            .then(|| {
+                let traces = assembly.map(|cut| cut.endpoints(sampler)).transpose()?;
+                CellAverageFaceFits::build(support.geometry(), &sampler.fits, methods.face, traces)
+            })
             .transpose()?;
         let lines = matches!(
             methods.face,

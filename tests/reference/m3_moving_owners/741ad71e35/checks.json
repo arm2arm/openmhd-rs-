@@ -1,0 +1,647 @@
+{
+  "binaries": {
+    "driver": "2a80aaa6b387acafa73b03af824720f398e924f9c85d330afcf035143598d424",
+    "faults": "8df0036b0bedd9ee9a3d85d681e1322dff1d3b32b3a0964d7af36726e4a0ae16"
+  },
+  "build": {
+    "job": 2195,
+    "library_passed": 172,
+    "logs": {
+      "library.log": "aae2aa5c67182d956d9f429bafa3261add26e50768a75435f445409f24386384",
+      "mpi-lint.log": "7c97d7301b0a8f089bf01857fc04a6b9d8a1bdf726396583314c81298014ce69",
+      "mpi-tests.log": "9c9f26b207161dd07170f8064e5feeccb54c947023563476bcbc0c6c58acff66"
+    },
+    "passed": 26
+  },
+  "controls": {
+    "2196": [
+      "direct",
+      "ASSEMBLY 0 scale row column retry",
+      "ASSEMBLY 1 scale row column retry",
+      "ASSEMBLY 2 scale row column retry",
+      "ASSEMBLY 3 scale row column retry",
+      "METRIC 0 field mean action retry",
+      "METRIC 1 field mean action retry",
+      "METRIC 2 field mean action retry",
+      "METRIC 3 field mean action retry",
+      "PASSED 0 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 1 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 2 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 3 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "COMPLETE 2196"
+    ],
+    "2197": [
+      "relay",
+      "ASSEMBLY 0 scale row column retry",
+      "ASSEMBLY 1 scale row column retry",
+      "ASSEMBLY 2 scale row column retry",
+      "ASSEMBLY 3 scale row column retry",
+      "METRIC 0 field mean action retry",
+      "METRIC 1 field mean action retry",
+      "METRIC 2 field mean action retry",
+      "METRIC 3 field mean action retry",
+      "PASSED 0 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 1 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 2 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 3 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "COMPLETE 2197"
+    ]
+  },
+  "images": {
+    "job": 2204,
+    "sha256": "24f1060ebc297dccb247278d485c44367f6d728de89dcd4df867715613912707"
+  },
+  "jobs": {
+    "2198": {
+      "sha256": "1f618411611782f0d7dd18d931b430fa644f25b907fb879e43870b4d17cebb06",
+      "summary": {
+        "assembly": {
+          "actions": 1678,
+          "advance_bytes": 251486532,
+          "corner_count": 64,
+          "correction": 0.24055785,
+          "field_bytes": 1349360,
+          "gas_fits": 11352,
+          "geometry": 2.034104973,
+          "intermediate_rows": 6144,
+          "matrix_entries": 774144,
+          "max_advance_seconds": 2.601911457,
+          "opening": 0.061831576,
+          "peak_kib": 232400,
+          "peak_local_entries": 12096,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            },
+            {
+              "changed": 416,
+              "peak": 96,
+              "previous": 192,
+              "proposed": 96
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.101959525,
+          "prediction_bytes": 6339732,
+          "products": 4938,
+          "ranks": 8,
+          "rates": 0.147664907,
+          "scale_bytes": 22176,
+          "seconds": 5.6734428929994465,
+          "total_bytes": 257139252,
+          "trials": 1,
+          "vector_bytes": 219724032
+        },
+        "assembly-force": {
+          "actions": 1678,
+          "advance_bytes": 252319860,
+          "corner_count": 64,
+          "correction": 0.240129162,
+          "field_bytes": 1335200,
+          "gas_fits": 11352,
+          "geometry": 2.151267559,
+          "intermediate_rows": 6144,
+          "matrix_entries": 774144,
+          "max_advance_seconds": 2.782250699,
+          "opening": 0.060877632,
+          "peak_kib": 233932,
+          "peak_local_entries": 12096,
+          "prediction": 0.231133928,
+          "prediction_bytes": 6309540,
+          "products": 4938,
+          "ranks": 8,
+          "rates": 0.145520302,
+          "scale_bytes": 22176,
+          "seconds": 5.923542641001404,
+          "total_bytes": 317240436,
+          "trials": 1,
+          "vector_bytes": 221001600
+        },
+        "metric": {
+          "actions": 1678,
+          "advance_bytes": 251464356,
+          "corner_count": 64,
+          "correction": 0.243471254,
+          "field_bytes": 1349360,
+          "gas_fits": 49152,
+          "geometry": 2.671931128,
+          "intermediate_rows": 6144,
+          "matrix_entries": 6193152,
+          "max_advance_seconds": 3.258421311,
+          "opening": 0.069301172,
+          "peak_kib": 239272,
+          "peak_local_entries": 64512,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            },
+            {
+              "changed": 416,
+              "peak": 96,
+              "previous": 192,
+              "proposed": 96
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.11009851,
+          "prediction_bytes": 6339732,
+          "products": 4938,
+          "ranks": 8,
+          "rates": 0.147242601,
+          "scale_bytes": 0,
+          "seconds": 6.324748843006091,
+          "total_bytes": 257117076,
+          "trials": 1,
+          "vector_bytes": 219724032
+        },
+        "serial": {
+          "max_advance_seconds": 5.551774686,
+          "peak_kib": 55148,
+          "ranks": 1,
+          "seconds": 6.527137092998601,
+          "trials": 1
+        }
+      }
+    },
+    "2199": {
+      "sha256": "856c3492be25bc8c4ab0a6c6dc7ec71e46f2e7e0a8ae984813c473cb0e7847c7",
+      "summary": {
+        "assembly": {
+          "actions": 335,
+          "advance_bytes": 60169036,
+          "corner_count": 64,
+          "correction": 0.056114373,
+          "field_bytes": 948960,
+          "gas_fits": 0,
+          "geometry": 1.577282466,
+          "intermediate_rows": 6144,
+          "matrix_entries": 774144,
+          "max_advance_seconds": 2.381819345,
+          "opening": 0.487332621,
+          "peak_kib": 255088,
+          "peak_local_entries": 12096,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.087988501,
+          "prediction_bytes": 5313076,
+          "products": 957,
+          "ranks": 8,
+          "rates": 0.137603528,
+          "scale_bytes": 22176,
+          "seconds": 5.222713603005104,
+          "total_bytes": 65739196,
+          "trials": 1,
+          "vector_bytes": 43866240
+        },
+        "assembly-force": {
+          "actions": 335,
+          "advance_bytes": 59717228,
+          "corner_count": 64,
+          "correction": 0.058166427,
+          "field_bytes": 901440,
+          "gas_fits": 0,
+          "geometry": 1.590540005,
+          "intermediate_rows": 6144,
+          "matrix_entries": 774144,
+          "max_advance_seconds": 2.400767343,
+          "opening": 0.485117028,
+          "peak_kib": 239264,
+          "peak_local_entries": 12096,
+          "prediction": 0.084883167,
+          "prediction_bytes": 5190548,
+          "products": 957,
+          "ranks": 8,
+          "rates": 0.139379477,
+          "scale_bytes": 22176,
+          "seconds": 5.423344185001042,
+          "total_bytes": 124637804,
+          "trials": 1,
+          "vector_bytes": 44123136
+        },
+        "metric": {
+          "actions": 335,
+          "advance_bytes": 60146860,
+          "corner_count": 64,
+          "correction": 0.057524362,
+          "field_bytes": 948960,
+          "gas_fits": 0,
+          "geometry": 1.650170755,
+          "intermediate_rows": 6144,
+          "matrix_entries": 6193152,
+          "max_advance_seconds": 2.472388476,
+          "opening": 0.484278572,
+          "peak_kib": 244768,
+          "peak_local_entries": 64512,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.096529151,
+          "prediction_bytes": 5313076,
+          "products": 957,
+          "ranks": 8,
+          "rates": 0.148316242,
+          "scale_bytes": 0,
+          "seconds": 5.423267151003529,
+          "total_bytes": 65717020,
+          "trials": 1,
+          "vector_bytes": 43866240
+        },
+        "serial": {
+          "max_advance_seconds": 4.007147453,
+          "peak_kib": 62584,
+          "ranks": 1,
+          "seconds": 4.87339375600277,
+          "trials": 1
+        }
+      }
+    },
+    "2200": {
+      "sha256": "a4b031391ce85f884c574d8dfbbba4cd64b63cbeb9ce0ba0d9ab535b47b2a717",
+      "summary": {
+        "assembly": {
+          "actions": 348,
+          "advance_bytes": 5576580,
+          "corner_count": 64,
+          "correction": 0.028334068,
+          "field_bytes": 92160,
+          "gas_fits": 0,
+          "geometry": 41.434235897,
+          "intermediate_rows": 768,
+          "matrix_entries": 98304,
+          "max_advance_seconds": 116.009539559,
+          "opening": 74.420139406,
+          "peak_kib": 197412,
+          "peak_local_entries": 3072,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 24,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 24,
+              "previous": 24,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 24,
+              "previous": 24,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 24,
+              "previous": 24,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.351818288,
+          "prediction_bytes": 493092,
+          "products": 996,
+          "ranks": 4,
+          "rates": 0.066946741,
+          "scale_bytes": 4752,
+          "seconds": 123.5625038069993,
+          "total_bytes": 7026804,
+          "trials": 1,
+          "vector_bytes": 3207168
+        },
+        "serial": {
+          "max_advance_seconds": 220.076609588,
+          "peak_kib": 31528,
+          "ranks": 1,
+          "seconds": 225.54528474700055,
+          "trials": 1
+        }
+      }
+    },
+    "2201": {
+      "sha256": "8c3289f8fd80dabf7364e4e5004c75d79235f7095e863e2be1485d8b8932f317",
+      "summary": {
+        "serial": {
+          "max_advance_seconds": 50.29818441,
+          "peak_kib": 365876,
+          "ranks": 1,
+          "seconds": 54.539062162002665,
+          "trials": 1
+        }
+      }
+    },
+    "2202": {
+      "sha256": "766ea2ad41c25265c9e90415393fbeaead09888bd638baf1c2f558973ed0f738",
+      "summary": {
+        "assembly": {
+          "actions": 4788,
+          "advance_bytes": 1995695076,
+          "corner_count": 64,
+          "correction": 4.2067077205,
+          "field_bytes": 3911680,
+          "gas_fits": 62844,
+          "geometry": 9.990483875999999,
+          "intermediate_rows": 49152,
+          "matrix_entries": 6193152,
+          "max_advance_seconds": 16.8354824965,
+          "opening": 0.889056259,
+          "peak_kib": 615520,
+          "peak_local_entries": 193536,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 1536,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 1536,
+              "previous": 1536,
+              "proposed": 0
+            },
+            {
+              "changed": 2560,
+              "peak": 1536,
+              "previous": 3072,
+              "proposed": 1536
+            },
+            {
+              "changed": 0,
+              "peak": 1536,
+              "previous": 1536,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.4866626355,
+          "prediction_bytes": 20427556,
+          "products": 14268,
+          "ranks": 4,
+          "rates": 1.1170095145,
+          "scale_bytes": 4752,
+          "seconds": 23.32500124550279,
+          "total_bytes": 2034019092,
+          "trials": 4,
+          "vector_bytes": 1592220672
+        },
+        "metric": {
+          "actions": 4788,
+          "advance_bytes": 1995690324,
+          "corner_count": 64,
+          "correction": 4.1680110245,
+          "field_bytes": 3911680,
+          "gas_fits": 196608,
+          "geometry": 12.3283170805,
+          "intermediate_rows": 49152,
+          "matrix_entries": 24772608,
+          "max_advance_seconds": 19.191000469000002,
+          "opening": 0.914979948,
+          "peak_kib": 674648,
+          "peak_local_entries": 516096,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 1536,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 1536,
+              "previous": 1536,
+              "proposed": 0
+            },
+            {
+              "changed": 2560,
+              "peak": 1536,
+              "previous": 3072,
+              "proposed": 1536
+            },
+            {
+              "changed": 0,
+              "peak": 1536,
+              "previous": 1536,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.498380092,
+          "prediction_bytes": 20427556,
+          "products": 14268,
+          "ranks": 4,
+          "rates": 1.1371823595000001,
+          "scale_bytes": 0,
+          "seconds": 25.678438475002622,
+          "total_bytes": 2034014340,
+          "trials": 4,
+          "vector_bytes": 1592220672
+        }
+      }
+    },
+    "2203": {
+      "sha256": "2a18d8fd0079a9588d8f0a6f58cb9ed499e6cbc75b9b6c05bc5b0cd9954c4c17",
+      "summary": {
+        "assembly": {
+          "actions": 4788,
+          "advance_bytes": 3163859412,
+          "corner_count": 64,
+          "correction": 2.542300418,
+          "field_bytes": 6767440,
+          "gas_fits": 69960,
+          "geometry": 16.100215416,
+          "intermediate_rows": 49152,
+          "matrix_entries": 6193152,
+          "max_advance_seconds": 22.139425981000002,
+          "opening": 1.8789394975,
+          "peak_kib": 611360,
+          "peak_local_entries": 96768,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 768,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 768,
+              "previous": 768,
+              "proposed": 0
+            },
+            {
+              "changed": 3328,
+              "peak": 768,
+              "previous": 1536,
+              "proposed": 768
+            },
+            {
+              "changed": 0,
+              "peak": 768,
+              "previous": 768,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.5116488484999999,
+          "prediction_bytes": 38499380,
+          "products": 14268,
+          "ranks": 8,
+          "rates": 1.025197516,
+          "scale_bytes": 22176,
+          "seconds": 28.71026688299753,
+          "total_bytes": 3209410884,
+          "trials": 4,
+          "vector_bytes": 2662281216
+        },
+        "metric": {
+          "actions": 4788,
+          "advance_bytes": 3163837236,
+          "corner_count": 64,
+          "correction": 2.5138962735,
+          "field_bytes": 6767440,
+          "gas_fits": 393216,
+          "geometry": 21.493263601499997,
+          "intermediate_rows": 49152,
+          "matrix_entries": 49545216,
+          "max_advance_seconds": 27.584917714,
+          "opening": 1.8861404099999999,
+          "peak_kib": 632656,
+          "peak_local_entries": 516096,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 768,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 768,
+              "previous": 768,
+              "proposed": 0
+            },
+            {
+              "changed": 3328,
+              "peak": 768,
+              "previous": 1536,
+              "proposed": 768
+            },
+            {
+              "changed": 0,
+              "peak": 768,
+              "previous": 768,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.5259743434999999,
+          "prediction_bytes": 38499380,
+          "products": 14268,
+          "ranks": 8,
+          "rates": 1.0317248415,
+          "scale_bytes": 0,
+          "seconds": 34.168441957499454,
+          "total_bytes": 3209388708,
+          "trials": 4,
+          "vector_bytes": 2662281216
+        }
+      }
+    }
+  },
+  "plan": "4b58a3f4a6041896e655a432fdf3e7589ff059bb",
+  "runner_commit": "c9d04d4840327f6669421327f5006a7b77c431cd",
+  "source": "741ad71e350d5fe59f52fa99e0960f61dfa55e3b",
+  "tools": {
+    "benchmarks/cosmology/planar-gas/slurm/affinity.py": "4708009147c30a053045527737d739bced9e4e5d3f850135b691572b2e59b8de",
+    "benchmarks/m4/moving-bins/owners/projection/assembly/analyze.py": "0ee502188da64b01442edcd31980ddb4b64754a9314c32f1983c41b17a2e00fe",
+    "benchmarks/m4/moving-bins/owners/projection/assembly/run.py": "c57f6cdebd51b8c4ca75dad3f31cf8529bc1bd7559a32a752472fed342aab9db",
+    "benchmarks/m4/moving-bins/owners/projection/metric/analyze.py": "1aa8c5a4881f6cb89d2ba4b8c6d7e08546c2276e5d37c84f4b3af70d209da547",
+    "benchmarks/m4/moving-bins/owners/projection/metric/images.py": "e51c833baf9d998e0edb1f77a2ee0eede5eb69b5993a3d0d7aa9955fc122ea53"
+  },
+  "workspace": {
+    "archive": "a39d7361027e3ce668aaf70fb898f889f8a3966cd60b7f37eb3010111934a647",
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)\n",
+    "cargo_jobs": 16,
+    "elapsed": 479.8244350249952,
+    "ignored": 10,
+    "job": "2194",
+    "kind": "suite",
+    "log": "d478af5233a74d69cb837919977594350df8d65cff2336382ac091c383500b33",
+    "passed": 923,
+    "rust": "rustc 1.85.1 (4eb161250 2025-03-15)\nbinary: rustc\ncommit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181\ncommit-date: 2025-03-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.85.1\nLLVM version: 19.1.7\n",
+    "source": "5f4111a2315fdbc5d06d75e067c9a578b1aeb876",
+    "test_threads": 16
+  }
+}

@@ -127,11 +127,13 @@ impl MovingMetric {
         elapsed: f64,
         dt: f64,
         incident: Option<&stage::routing::Incident>,
+        targets: Option<MetricOwners<'_>>,
     ) -> Result<()> {
         // Always materialize from the same lifted initial cloud, so the
         // endpoint and winding are independent of intermediate tick count.
         let sites = generator_endpoints3(sim.geometry(), &sim.velocity, elapsed)?;
-        let end = Epoch::new(sim.geometry().domain(), &sites, &sim.velocity, sim.methods)?;
+        let support = Epoch::support_at(sim.geometry().domain(), &sites)?;
+        let end = Epoch::from_support_for(support, &sim.velocity, sim.methods, None, targets)?;
         sim.check_smooth_epoch(&end, self.indexed)?;
         let a = self.epoch.support.geometry();
         let b = end.support.geometry();

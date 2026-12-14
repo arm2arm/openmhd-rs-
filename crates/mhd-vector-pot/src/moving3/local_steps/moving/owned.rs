@@ -1,6 +1,6 @@
 //! Rank-local cell clocks on a fixed-incidence moving window. The rollback
-//! parent, geometry, and common-time magnetic solve remain
-//! replicated. Only the owner predicts and closes a cell. In particular a
+//! parent and geometry remain replicated. The mixed magnetic solve
+//! can use the same local ownership as the cell ledger. Only the owner predicts and closes a cell. In particular a
 //! passive cell is never overwritten by the instantaneous predictor.
 use super::*;
 mod balance;
@@ -14,7 +14,7 @@ use parallel::{
     layout::{Exchange, Layout},
     partition::{Partition, Site},
 };
-use stage::routing::{Incident, Transport};
+use stage::routing::{Delivery, Incident, Transport};
 
 /// A collective session. All ranks call the same methods in the same order.
 /// The layout is borrowed so a pending ledger cannot be accidentally used
@@ -329,7 +329,7 @@ impl MovingSteps3 {
     /// Enter owner-local subcycling from a synchronized state or a verified
     /// native pending restart. Every rank must supply the same initial bytes.
     pub fn distribute<L: Layout>(self, layout: &L) -> Result<DistributedMovingSteps3<'_, L>> {
-        self.enter(layout, None, false, false)
+        self.enter(layout, None, false, Delivery::Faces)
     }
 
     /// Begin weighted and retain the accepted owners across mixed windows.
@@ -340,7 +340,7 @@ impl MovingSteps3 {
         layout: &L,
         policy: BalancePolicy3,
     ) -> Result<DistributedMovingSteps3<'_, L>> {
-        self.enter(layout, Some(policy), false, false)
+        self.enter(layout, Some(policy), false, Delivery::Faces)
     }
 
     /// Route each mixed-window face solution to the two incident owners.
@@ -351,7 +351,7 @@ impl MovingSteps3 {
         layout: &L,
         policy: Option<BalancePolicy3>,
     ) -> Result<DistributedMovingSteps3<'_, L>> {
-        self.enter(layout, policy, true, false)
+        self.enter(layout, policy, true, Delivery::Faces)
     }
 
     /// During mixed subcycling exchange gas predictors only to incident
@@ -362,7 +362,40 @@ impl MovingSteps3 {
         layout: &L,
         policy: Option<BalancePolicy3>,
     ) -> Result<DistributedMovingSteps3<'_, L>> {
-        self.enter(layout, policy, true, true)
+        self.enter(layout, policy, true, Delivery::Stencil)
+    }
+
+    /// Use owner-local Krylov vectors and distributed sparse actions at
+    /// intermediate stages. A Fourier candidate and the synchronized
+    /// rates still use the common parent layout. Use a sparse transport.
+    pub fn distribute_projection<L: Layout>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter(layout, policy, true, Delivery::Projection)
+    }
+
+    /// Distribute physical field prediction and quadratic moving-curl
+    /// derivatives as well as the iterative projection. Only the transient
+    /// operators are restricted. Synchronization publishes a full parent.
+    pub fn distribute_metric<L: Layout>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter(layout, policy, true, Delivery::Metric)
+    }
+
+    /// Also restrict intermediate gas reconstruction to local face
+    /// endpoints and quadratic matrix assembly to owned rows and
+    /// columns. A spectral candidate keeps the complete matrix.
+    pub fn distribute_assembly<L: Layout>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter(layout, policy, true, Delivery::Assembly)
     }
 
     fn enter<L: Layout>(
@@ -370,11 +403,14 @@ impl MovingSteps3 {
         layout: &L,
         policy: Option<BalancePolicy3>,
         routed: bool,
-        stencils: bool,
+        delivery: Delivery,
     ) -> Result<DistributedMovingSteps3<'_, L>> {
         let mut setup = Encoder::new();
         setup.boolean(routed);
-        setup.boolean(stencils);
+        setup.boolean(delivery != Delivery::Faces);
+        setup.boolean(delivery == Delivery::Projection);
+        setup.boolean(delivery == Delivery::Metric);
+        setup.boolean(delivery == Delivery::Assembly);
         if let Some(p) = policy {
             setup.u64(p.imbalance_percent.into());
             setup.u64(p.change_cost.into());
@@ -384,7 +420,7 @@ impl MovingSteps3 {
             &setup.finish(),
         ]))?;
         let mut placement = Placement::initial(layout.rank(), policy, routed);
-        placement.stencils = stencils;
+        placement.delivery = delivery;
         if let Some(t) = &mut self.active {
             t.distribute(&placement, layout)?;
         }
@@ -421,6 +457,24 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
     }
 
     pub fn advance(&mut self) -> Result<MovingEvent3> {
+        self.advance_using(&mut Work::default())
+    }
+
+    /// Run CPU-only portions of a tick on the caller's existing rank
+    /// team. Use None for the unthreaded comparison on the same layout.
+    pub fn advance_profiled(
+        &mut self,
+        team: Option<&parallel::RankTeam>,
+    ) -> Result<(MovingEvent3, MovingProfile3)> {
+        let mut work = Work {
+            team,
+            profile: Some(MovingProfile3::default()),
+        };
+        let event = self.advance_using(&mut work)?;
+        Ok((event, work.profile.unwrap()))
+    }
+
+    fn advance_using(&mut self, work: &mut Work<'_>) -> Result<MovingEvent3> {
         self.placement.committed = 0;
         let transport = self
             .placement
@@ -431,6 +485,7 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
             None,
             Some(&mut self.placement),
             transport,
+            work,
         )
     }
 

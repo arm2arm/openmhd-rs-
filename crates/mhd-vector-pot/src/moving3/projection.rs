@@ -2,10 +2,15 @@
 use super::*;
 use mhd_core::cross;
 
+mod distributed;
 mod spectral;
+pub(super) use distributed::Partitioned;
 use spectral::PeriodicScreen;
 
 pub(super) struct ScreenedCurl {
+    // Full cell ordinals remain valid. Foreign row and column vectors
+    // are empty on an intermediate owner-local operator.
+    restricted: Option<Vec<usize>>,
     rows: Vec<Vec<(usize, Vec3)>>,
     // Keep the copied coefficients next to their source row indices so each
     // transpose action can read a column sequentially in scatter order.
@@ -28,8 +33,42 @@ fn inner(a: &[Vec3], b: &[Vec3]) -> f64 {
 
 impl ScreenedCurl {
     pub(super) fn new(op: &SharedFaceCurl3, method: InductionCorrection3) -> Result<Self> {
+        Self::assemble(op, method, None)
+    }
+
+    pub(super) fn assemble(
+        op: &SharedFaceCurl3,
+        method: InductionCorrection3,
+        indices: Option<&[usize]>,
+    ) -> Result<Self> {
         let mesh = op.mesh();
         let volumes: Vec<_> = mesh.cells().iter().map(|c| c.volume).collect();
+        if indices.is_some_and(|ids| {
+            ids.windows(2).any(|p| p[0] >= p[1]) || ids.last().is_some_and(|&i| i >= volumes.len())
+        }) {
+            return Err("invalid moving matrix owner order".into());
+        }
+        // A uniform-volume metric can admit an FFT. Keep the complete
+        // matrix for its unmodified spectral eligibility check.
+        let indices = indices.filter(|_| {
+            method != InductionCorrection3::MeshScaledResidual
+                || volumes
+                    .iter()
+                    .any(|&v| (v / volumes[0] - 1.).abs() > 64. * f64::EPSILON)
+        });
+        let mask = indices.map(|ids| {
+            let mut selected = vec![false; volumes.len()];
+            for &i in ids {
+                selected[i] = true;
+            }
+            selected
+        });
+        let relevant = mask.as_ref().map(|selected| {
+            op.fits
+                .iter()
+                .map(|fit| fit.owners.iter().any(|&i| selected[i]))
+                .collect::<Vec<_>>()
+        });
         let mut cell_rows = vec![BTreeMap::<usize, Vec3>::new(); volumes.len()];
         // Evaluate each shared-face row once. Accumulate its two oriented
         // contributions in face order, including across batch boundaries.
@@ -43,6 +82,14 @@ impl ScreenedCurl {
                 if f.left == right {
                     return Ok(None);
                 }
+                if let (Some(keep), Some(touches)) = (&mask, &relevant) {
+                    if !keep[f.left] && !keep[right] {
+                        if !touches[f.left] && !touches[right] {
+                            return Ok(None);
+                        }
+                        return Ok(Some((right, op.weights_for(j, Some(keep))?)));
+                    }
+                }
                 Ok(Some((right, op.face_weights(j)?)))
             },
             |j, computed| -> Result<()> {
@@ -52,6 +99,9 @@ impl ScreenedCurl {
                 let f = &mesh.faces()[j];
                 for (i, oriented_area) in [(f.left, f.area), (right, -f.area)] {
                     for (&source, &weight) in &weights {
+                        if mask.as_ref().is_some_and(|keep| !keep[i] && !keep[source]) {
+                            continue;
+                        }
                         let g = cell_rows[i].entry(source).or_default();
                         for (x, n) in g.iter_mut().zip(f.normal) {
                             *x += oriented_area * n * weight;
@@ -61,7 +111,11 @@ impl ScreenedCurl {
                 Ok(())
             },
         )?;
-        let mut operator = Self::from_rows(volumes, cell_rows, method)?;
+        let mut operator = Self::finish(volumes, cell_rows, method, mask.as_deref())?;
+        if let Some(ids) = indices {
+            operator.restricted = Some(ids.to_vec());
+            return Ok(operator);
+        }
         if let Some(scales) = &operator.screen_scales {
             operator.periodic = PeriodicScreen::build(
                 mesh,
@@ -78,15 +132,27 @@ impl ScreenedCurl {
         cell_rows: Vec<BTreeMap<usize, Vec3>>,
         method: InductionCorrection3,
     ) -> Result<Self> {
+        Self::finish(volumes, cell_rows, method, None)
+    }
+
+    fn finish(
+        volumes: Vec<f64>,
+        cell_rows: Vec<BTreeMap<usize, Vec3>>,
+        method: InductionCorrection3,
+        keep: Option<&[bool]>,
+    ) -> Result<Self> {
         let mut diagonal = vec![[0.; 3]; volumes.len()];
         let mut incoming = vec![0; volumes.len()];
-        let rows: Vec<Vec<_>> = cell_rows
+        let mut rows: Vec<Vec<_>> = cell_rows
             .into_iter()
             .zip(&volumes)
             .map(|(row, &v)| {
                 row.into_iter()
                     .map(|(j, w)| {
                         let g = w.map(|x| x / v);
+                        if keep.is_some_and(|mask| !mask[j]) {
+                            return (j, g);
+                        }
                         incoming[j] += 1;
                         for (k, d) in diagonal[j].iter_mut().enumerate() {
                             *d += v * (g[(k + 1) % 3].powi(2) + g[(k + 2) % 3].powi(2));
@@ -131,12 +197,18 @@ impl ScreenedCurl {
             None
         };
         let mut transpose: Vec<_> = incoming.into_iter().map(Vec::with_capacity).collect();
-        for (i, row) in rows.iter().enumerate() {
-            for &(j, gradient) in row {
-                transpose[j].push((i, gradient));
+        for (i, row) in rows.iter_mut().enumerate() {
+            for &(j, gradient) in row.iter() {
+                if keep.is_none_or(|mask| mask[j]) {
+                    transpose[j].push((i, gradient));
+                }
+            }
+            if keep.is_some_and(|mask| !mask[i]) {
+                *row = Vec::new();
             }
         }
         Ok(Self {
+            restricted: None,
             rows,
             transpose,
             volumes,
@@ -146,6 +218,19 @@ impl ScreenedCurl {
             method,
             require_true_residual: false,
         })
+    }
+    pub(super) fn storage(&self) -> (bool, usize, usize) {
+        (
+            self.restricted.is_some(),
+            self.rows.iter().map(Vec::len).sum(),
+            self.transpose.iter().map(Vec::len).sum(),
+        )
+    }
+    fn complete(&self) -> Result<()> {
+        if self.restricted.is_some() {
+            return Err("incomplete matrix requires partitioned actions".into());
+        }
+        Ok(())
     }
     fn curl_row(&self, x: &[Vec3], i: usize) -> Vec3 {
         self.rows[i]
@@ -180,41 +265,87 @@ impl ScreenedCurl {
             std::array::from_fn(|k| y[k] + (scale * self.diagonal[i][k]) * x[i][k])
         });
     }
+
+    pub(super) fn uses_fourier(&self) -> bool {
+        self.periodic.is_some()
+    }
+}
+
+impl Normal for ScreenedCurl {
+    fn screen(&self) -> &ScreenedCurl {
+        self
+    }
+    fn global(&self, i: usize) -> usize {
+        i
+    }
+    fn product(&self, a: &[Vec3], b: &[Vec3]) -> Result<f64> {
+        Ok(inner(a, b))
+    }
+    fn direct(&self, x: &[Vec3]) -> Result<Vec<Vec3>> {
+        self.complete()?;
+        Ok(self.curl(x))
+    }
+    fn adjoint(&self, x: &[Vec3]) -> Result<Vec<Vec3>> {
+        self.complete()?;
+        Ok(self.dual(x))
+    }
+    fn apply_normal(&self, x: &[Vec3], weighted: &mut [Vec3], out: &mut [Vec3]) -> Result<()> {
+        self.complete()?;
+        self.normal_into(x, weighted, out);
+        Ok(())
+    }
+    fn check(&self, valid: bool) -> Result<bool> {
+        Ok(valid)
+    }
+}
+
+/// The local and rank-partitioned operators use the same recurrence,
+/// convergence checks, residual replacement and optional second solve.
+pub(super) trait Normal {
+    fn screen(&self) -> &ScreenedCurl;
+    fn global(&self, i: usize) -> usize;
+    fn product(&self, a: &[Vec3], b: &[Vec3]) -> Result<f64>;
+    fn direct(&self, x: &[Vec3]) -> Result<Vec<Vec3>>;
+    fn adjoint(&self, x: &[Vec3]) -> Result<Vec<Vec3>>;
+    fn apply_normal(&self, x: &[Vec3], weighted: &mut [Vec3], out: &mut [Vec3]) -> Result<()>;
+    fn check(&self, valid: bool) -> Result<bool>;
     fn residual_norm(
         &self,
         x: &[Vec3],
         b: &[Vec3],
         weighted: &mut [Vec3],
         work: &mut [Vec3],
-    ) -> f64 {
-        self.normal_into(x, weighted, work);
+    ) -> Result<f64> {
+        self.apply_normal(x, weighted, work)?;
         for (value, &rhs) in work.iter_mut().zip(b) {
             *value = sub(rhs, *value);
         }
-        inner(work, work).sqrt()
+        Ok(self.product(work, work)?.sqrt())
     }
     fn precondition_into(&self, x: &[Vec3], output: &mut [Vec3]) {
-        for (i, ((slot, r), &column)) in output.iter_mut().zip(x).zip(&self.diagonal).enumerate() {
-            let d = self.screen_scales.as_ref().map_or(column, |scales| {
-                column.map(|value| value + scales[i] * value)
-            });
+        for (k, (slot, r)) in output.iter_mut().zip(x).enumerate() {
+            let i = self.global(k);
+            let column = self.screen().diagonal[i];
+            let d = self
+                .screen()
+                .screen_scales
+                .as_ref()
+                .map_or(column, |scales| {
+                    column.map(|value| value + scales[i] * value)
+                });
             *slot = std::array::from_fn(|k| if d[k] == 0. { 0. } else { r[k] / d[k] });
         }
     }
-    pub(super) fn correction(
-        &self,
-        defect: &[Vec3],
-        interval: f64,
-    ) -> Result<(Vec<Vec3>, SolveReport)> {
+    fn correction(&self, defect: &[Vec3], interval: f64) -> Result<(Vec<Vec3>, SolveReport)> {
         let (mut correction, report) = self.solve(defect, interval)?;
-        if self.method == InductionCorrection3::Screened {
+        if self.screen().method == InductionCorrection3::Screened {
             return Ok((correction, report));
         }
         // Both normal solves use the same SPD operator. The second RHS is
         // the physical target remaining after the first curl increment.
         let remaining: Vec<_> = defect
             .iter()
-            .zip(self.curl(&correction))
+            .zip(self.direct(&correction)?)
             .map(|(&error, actual)| sub(error.map(|x| interval * x), actual))
             .collect();
         let (increment, next) = self.solve(&remaining, 1.)?;
@@ -233,17 +364,17 @@ impl ScreenedCurl {
 
     fn solve(&self, defect: &[Vec3], interval: f64) -> Result<(Vec<Vec3>, SolveReport)> {
         let b: Vec<_> = self
-            .dual(defect)
+            .adjoint(defect)?
             .into_iter()
             .map(|v| v.map(|x| interval * x))
             .collect();
-        let norm = inner(&b, &b).sqrt();
-        if !norm.is_finite()
-            || b.iter()
-                .flatten()
-                .zip(self.diagonal.iter().flatten())
-                .any(|(&x, &d)| d == 0. && x != 0.)
-        {
+        let norm = self.product(&b, &b)?.sqrt();
+        let consistent = b.iter().enumerate().all(|(i, row)| {
+            row.iter()
+                .zip(self.screen().diagonal[self.global(i)])
+                .all(|(&x, d)| d != 0. || x == 0.)
+        });
+        if !norm.is_finite() || !self.check(consistent)? {
             return Err("inconsistent screened induction RHS".into());
         }
         let mut x = vec![[0.; 3]; b.len()];
@@ -259,11 +390,11 @@ impl ScreenedCurl {
         }
         let mut weighted = vec![[0.; 3]; b.len()];
         let mut hp = vec![[0.; 3]; b.len()];
-        if let Some(periodic) = &self.periodic {
+        if let Some(periodic) = &self.screen().periodic {
             periodic.solve(&b, &mut x);
             // Certify the result against the assembled sparse operator.
             // Geometry and reconstruction roundoff can break convolution symmetry.
-            let true_residual = self.residual_norm(&x, &b, &mut weighted, &mut hp) / norm;
+            let true_residual = self.residual_norm(&x, &b, &mut weighted, &mut hp)? / norm;
             if true_residual <= SOLVE_TOLERANCE {
                 return Ok((
                     x,
@@ -280,10 +411,10 @@ impl ScreenedCurl {
         let mut p = vec![[0.; 3]; b.len()];
         let mut z = vec![[0.; 3]; b.len()];
         self.precondition_into(&r, &mut p);
-        let mut rz = inner(&r, &p);
-        for iterations in 1..=24 * b.len() {
-            self.normal_into(&p, &mut weighted, &mut hp);
-            let curvature = inner(&p, &hp);
+        let mut rz = self.product(&r, &p)?;
+        for iterations in 1..=24 * self.screen().rows.len() {
+            self.apply_normal(&p, &mut weighted, &mut hp)?;
+            let curvature = self.product(&p, &hp)?;
             if !(curvature.is_finite() && curvature > 0. && rz.is_finite() && rz > 0.) {
                 return Err("invalid screened induction curvature".into());
             }
@@ -292,17 +423,17 @@ impl ScreenedCurl {
                 x[i] = axpy(x[i], alpha, p[i]);
                 r[i] = axpy(r[i], -alpha, hp[i]);
             }
-            if inner(&r, &r).sqrt() <= SOLVE_TOLERANCE * norm {
-                let true_residual = self.residual_norm(&x, &b, &mut weighted, &mut hp) / norm;
+            if self.product(&r, &r)?.sqrt() <= SOLVE_TOLERANCE * norm {
+                let true_residual = self.residual_norm(&x, &b, &mut weighted, &mut hp)? / norm;
                 if !true_residual.is_finite() || true_residual > 1e-9 {
                     return Err("screened induction true residual exceeds tolerance".into());
                 }
-                if self.require_true_residual && true_residual > SOLVE_TOLERANCE {
+                if self.screen().require_true_residual && true_residual > SOLVE_TOLERANCE {
                     // Recursive CG residuals can round below the target
                     // before the recomputed residual does. Restart from b-Hx.
                     r.copy_from_slice(&hp);
                     self.precondition_into(&r, &mut p);
-                    rz = inner(&r, &p);
+                    rz = self.product(&r, &p)?;
                     continue;
                 }
                 return Ok((
@@ -315,7 +446,7 @@ impl ScreenedCurl {
                 ));
             }
             self.precondition_into(&r, &mut z);
-            let next = inner(&r, &z);
+            let next = self.product(&r, &z)?;
             for (direction, &v) in p.iter_mut().zip(&z) {
                 *direction = axpy(v, next / rz, *direction);
             }
@@ -382,8 +513,7 @@ mod tests {
         assert!(scaled < 0.01 * original);
     }
 
-    fn shuffled_uniform_screen() -> (ScreenedCurl, Vec<Vec3>) {
-        let n = 8_usize;
+    fn shuffled_operator(n: usize) -> SharedFaceCurl3 {
         let cells = n.pow(3);
         let sites: Vec<_> = (0..cells)
             .map(|owner| {
@@ -406,13 +536,115 @@ mod tests {
         )
         .unwrap()
         .unwrap();
-        let op = SharedFaceCurl3::from_validated(geometry.geometry()).unwrap();
+        SharedFaceCurl3::from_validated(geometry.geometry()).unwrap()
+    }
+
+    #[test]
+    fn restricted_matrix_matches_complete_entries_and_communication_graphs() -> Result<()> {
+        let field = shuffled_operator(5);
+        let method = InductionCorrection3::Screened;
+        let full = ScreenedCurl::new(&field, method)?;
+        let n = full.rows.len();
+        let owners: Vec<_> = (0..n).map(|i| (i / 20) % 3).collect();
+        let (row, column) = distributed::subscriptions(&field, &owners)?;
+        for (plan, entries) in [(row, &full.rows), (column, &full.transpose)] {
+            let expected = parallel::halo::HaloPlan::new(
+                owners.clone(),
+                entries
+                    .iter()
+                    .zip(&owners)
+                    .flat_map(|(v, &rank)| v.iter().map(move |&(i, _)| (i, rank))),
+            )?;
+            for i in 0..n {
+                assert_eq!(plan.receivers(i), expected.receivers(i));
+            }
+        }
+        let mut stored = (0, 0);
+        for rank in 0..4 {
+            let ids = (0..n).filter(|&i| owners[i] == rank).collect::<Vec<_>>();
+            let local = ScreenedCurl::assemble(&field, method, Some(&ids))?;
+            assert!(local.correction(&vec![[1.; 3]; n], 1.).is_err());
+            let (limited, rows, columns) = local.storage();
+            assert!(limited);
+            stored.0 += rows;
+            stored.1 += columns;
+            for (i, &owner) in owners.iter().enumerate() {
+                if owner == rank {
+                    assert_eq!(
+                        full.diagonal[i].map(f64::to_bits),
+                        local.diagonal[i].map(f64::to_bits)
+                    );
+                    for (reference, actual) in [
+                        (&full.rows[i], &local.rows[i]),
+                        (&full.transpose[i], &local.transpose[i]),
+                    ] {
+                        assert_eq!(actual.len(), reference.len());
+                        for (&(j, a), &(k, b)) in reference.iter().zip(actual) {
+                            assert_eq!((j, a.map(f64::to_bits)), (k, b.map(f64::to_bits)));
+                        }
+                    }
+                } else {
+                    assert_eq!(local.diagonal[i], [0.; 3]);
+                    assert!(local.rows[i].is_empty() && local.transpose[i].is_empty());
+                }
+            }
+        }
+        assert_eq!(full.storage(), (false, stored.0, stored.1));
+        for ids in [&[1, 0][..], &[0, 0], &[n]] {
+            assert!(ScreenedCurl::assemble(&field, method, Some(ids)).is_err());
+        }
+        let fft = ScreenedCurl::assemble(
+            &shuffled_operator(8),
+            InductionCorrection3::MeshScaledResidual,
+            Some(&[0]),
+        )?;
+        assert!(fft.uses_fourier() && fft.restricted.is_none());
+        Ok(())
+    }
+
+    fn shuffled_uniform_screen() -> (ScreenedCurl, Vec<Vec3>) {
+        let op = shuffled_operator(8);
+        let cells = op.mesh().cells().len();
         let defect = (0..cells)
             .map(|i| std::array::from_fn(|k| ((13 * i * (k + 1) + 37 * k) % 97) as f64 / 64.))
             .collect();
         let screen = ScreenedCurl::new(&op, InductionCorrection3::MeshScaledResidual).unwrap();
         assert!(screen.periodic.is_some());
         (screen, defect)
+    }
+
+    #[test]
+    fn partitioned_screen_preserves_actions_true_residual_and_second_solve() -> Result<()> {
+        let layout = parallel::layout::LocalLayout(NonZeroUsize::MIN);
+        let (mut screen, defect) = shuffled_uniform_screen();
+        let indices: Vec<_> = (0..defect.len()).collect();
+        let owners = vec![0; indices.len()];
+        assert!(Partitioned::new(&screen, None, &layout, &owners, &indices, 0).is_err());
+        screen.periodic = None;
+        screen.require_true_residual = true;
+        assert!(Partitioned::new(&screen, None, &layout, &owners, &indices[1..], 0).is_err());
+        let distributed = Partitioned::new(&screen, None, &layout, &owners, &indices, 0)?;
+        let words = |v: &[Vec3]| v.iter().flatten().map(|x| x.to_bits()).collect::<Vec<_>>();
+        assert_eq!(
+            words(&distributed.direct(&defect)?),
+            words(&screen.curl(&defect))
+        );
+        assert_eq!(
+            words(&distributed.adjoint(&defect)?),
+            words(&screen.dual(&defect))
+        );
+        for interval in [0., 1. / 32.] {
+            let (expected, check) = screen.correction(&defect, interval)?;
+            let (z, r) = distributed.correction(&defect, interval)?;
+            assert_eq!(words(&z), words(&expected));
+            assert_eq!(r.iterations, check.iterations);
+            assert_eq!(r.rhs_norm.to_bits(), check.rhs_norm.to_bits());
+            assert_eq!(r.true_residual.to_bits(), check.true_residual.to_bits());
+        }
+        let mut bad = defect;
+        bad[3][2] = f64::NAN;
+        assert!(distributed.correction(&bad, 1.).is_err());
+        Ok(())
     }
 
     #[test]
@@ -481,6 +713,7 @@ mod tests {
             &velocity,
             MagneticReconstruction3::PeriodicMetricCubic,
             None,
+            None,
         )
         .unwrap();
         let screen = stage.screen(InductionCorrection3::Screened).unwrap();
@@ -500,6 +733,15 @@ mod tests {
             .map(|i| std::array::from_fn(|k| ((7 * i + 11 * k + 1) % 19) as f64 / 16. - 9. / 16.))
             .collect();
         let dt = 1. / 32.;
+        let slots: Vec<_> = (0..sites.len()).collect();
+        let subset = [0, 3, 7, 18, 26];
+        let reference = stage.field(&mesh, &target).unwrap();
+        let local = stage
+            .partial_field(&mesh, &subset, &slots, &target)
+            .unwrap();
+        for (k, i) in subset.into_iter().enumerate() {
+            assert_eq!(local[k].map(f64::to_bits), reference[i].map(f64::to_bits));
+        }
         let (z, solve) = screen.correction(&target, dt).unwrap();
         let physical: Vec<_> = direct
             .apply(&mesh, &motion, &z)

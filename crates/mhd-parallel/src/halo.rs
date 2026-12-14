@@ -48,6 +48,14 @@ impl HaloPlan {
 }
 pub type HaloRows<const N: usize> = BTreeMap<usize, [f64; N]>;
 
+/// Persistent sparse graph for a repeated fixed-width matrix action.
+/// Producers supply rows in increasing global index on this rank.
+/// Consumers receive the same ordering over this rank's subscriptions.
+/// Fail length and finite-value checks collectively, even on empty ranks.
+pub trait RepeatedRows<const N: usize> {
+    fn apply(&self, local: &[[f64; N]]) -> Result<Vec<[f64; N]>, String>;
+}
+
 /// Each face ordinal, in canonical order, appears on its physical incidences.
 /// A self-image contributes no net exchange; each image face still has a producer.
 pub struct FaceHalo {

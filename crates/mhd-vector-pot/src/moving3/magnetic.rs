@@ -22,6 +22,7 @@ impl MagneticStage {
         velocity: &BTreeMap<CellId, Vec3>,
         method: MagneticReconstruction3,
         translation: Option<Vec3>,
+        targets: Option<&[usize]>,
     ) -> Result<(Self, Option<Self>)> {
         let metric = match method {
             MagneticReconstruction3::PeriodicMetricCubic => {
@@ -39,11 +40,8 @@ impl MagneticStage {
                     Some(shift) => rates.with_periodic_translation(support, shift)?,
                     None => rates,
                 };
-                let op = if metric {
-                    MovingSharedFaceCurl3::assemble_metric(support, &rates)?
-                } else {
-                    MovingSharedFaceCurl3::assemble(support, &rates)?
-                };
+                let op =
+                    MovingSharedFaceCurl3::assemble_for(support, &rates, metric, None, targets)?;
                 Ok((
                     Self {
                         curl: Curl::Quadratic(op),
@@ -69,8 +67,12 @@ impl MagneticStage {
                         ),
                         None => (rates, departure),
                     };
-                    let op = MovingSharedFaceCurl3::assemble_cartesian_departure(
-                        support, &rates, &departure,
+                    let op = MovingSharedFaceCurl3::assemble_for(
+                        support,
+                        &rates,
+                        true,
+                        Some(&departure),
+                        targets,
                     )?;
                     Ok(Self {
                         curl: Curl::Quadratic(op),
@@ -148,11 +150,46 @@ impl MagneticStage {
         })
     }
 
+    pub(super) fn partial_field(
+        &self,
+        support: &SupportedGeometry3,
+        ids: &[usize],
+        slots: &[usize],
+        rows: &[Vec3],
+    ) -> Result<Vec<Vec3>> {
+        Ok(match &self.curl {
+            Curl::Quadratic(op) => op.field().partial_field(ids, slots, rows)?,
+            Curl::Cubic { op, .. } => op.partial_field(support, &self.rates, ids, slots, rows)?,
+        })
+    }
+
     pub(super) fn rate(&self, support: &SupportedGeometry3, a: &[Vec3]) -> Result<Vec<Vec3>> {
         Ok(match &self.curl {
             Curl::Quadratic(op) => op.apply(support, &self.rates, a)?,
             Curl::Cubic { op, .. } => op.apply_rate(support, &self.rates, a)?,
         })
+    }
+
+    pub(super) fn restricted_rows(&self) -> Option<usize> {
+        match &self.curl {
+            Curl::Quadratic(op) => op.restricted_rows(),
+            Curl::Cubic { .. } => None,
+        }
+    }
+
+    pub(super) fn local_rate(
+        &self,
+        support: &SupportedGeometry3,
+        a: &[Vec3],
+        ids: &[usize],
+    ) -> Result<Vec<Vec3>> {
+        if let Curl::Quadratic(op) = &self.curl {
+            if op.restricted_rows().is_some() {
+                return Ok(op.apply_for(support, &self.rates, a, ids)?);
+            }
+        }
+        let dense = self.rate(support, a)?;
+        Ok(ids.iter().map(|&i| dense[i]).collect())
     }
 
     pub(super) fn screen(&self, method: InductionCorrection3) -> Result<ScreenedCurl> {
