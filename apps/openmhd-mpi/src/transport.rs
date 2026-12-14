@@ -1,6 +1,6 @@
 mod halo;
 use mhd_io::{Decoder, Encoder, digest};
-use mhd_parallel::halo::{HaloPlan, HaloRows};
+use mhd_parallel::halo::{HaloPlan, HaloRows, RepeatedRows};
 use mhd_parallel::{RankTeam, layout::Layout, map_indexed, partition::Curve};
 use mpi::{Count, datatype::PartitionMut, topology::SimpleCommunicator, traits::*};
 use std::{cell::Cell, num::NonZeroUsize, time::Instant};
@@ -96,6 +96,13 @@ impl Layout for MpiLayout<'_> {
         F: FnOnce() -> T + Send,
     {
         Ok(self.team.install(compute))
+    }
+    fn repeat_halo<const N: usize>(
+        &self,
+        stage: &'static str,
+        plan: HaloPlan,
+    ) -> Result<Box<dyn RepeatedRows<N> + '_>, String> {
+        self.repeated(stage, plan)
     }
     fn halo_rows<const N: usize, F>(
         &self,

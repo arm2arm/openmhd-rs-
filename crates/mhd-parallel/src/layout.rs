@@ -1,6 +1,6 @@
 //! Rank-owned independent kernels, plus a serial/explicit-Rayon implementation.
 //! MPI implementations perform communication on the calling thread, outside the compute team.
-use crate::halo::{HaloPlan, HaloRows};
+use crate::halo::{HaloPlan, HaloRows, RepeatedRows};
 use crate::partition::Curve;
 use std::num::NonZeroUsize;
 
@@ -29,6 +29,33 @@ pub trait Layout {
     fn packets<F>(&self, owners: &[usize], compute: F) -> Result<Vec<Vec<u8>>, String>
     where
         F: Fn(usize) -> Result<Vec<u8>, String> + Send + Sync;
+
+    /// Reuse a graph during a solve. MPI can precompute the displacements.
+    fn repeat_halo<const N: usize>(
+        &self,
+        stage: &'static str,
+        plan: HaloPlan,
+    ) -> Result<Box<dyn RepeatedRows<N> + '_>, String>
+    where
+        Self: Sized,
+    {
+        plan.validate(self.ranks().get())?;
+        let mut slot = vec![usize::MAX; plan.owners().len()];
+        let mut count = 0;
+        for (i, &r) in plan.owners().iter().enumerate() {
+            if r == self.rank() {
+                slot[i] = count;
+                count += 1;
+            }
+        }
+        Ok(Box::new(Repeated {
+            layout: self,
+            plan,
+            slot,
+            count,
+            stage,
+        }))
+    }
 
     /// Compute on producers and return only rows subscribed to by this rank.
     fn halo_rows<const N: usize, F>(
@@ -70,6 +97,39 @@ pub trait Layout {
             }))
         })
         .collect()
+    }
+}
+
+struct Repeated<'a, L> {
+    layout: &'a L,
+    plan: HaloPlan,
+    slot: Vec<usize>,
+    count: usize,
+    stage: &'static str,
+}
+
+impl<L: Layout, const N: usize> RepeatedRows<N> for Repeated<'_, L> {
+    fn apply(&self, local: &[[f64; N]]) -> Result<Vec<[f64; N]>, String> {
+        let valid = local.len() == self.count && local.iter().flatten().all(|v| v.is_finite());
+        self.layout.agree(&[u8::from(valid)])?;
+        if !valid {
+            return Err("invalid repeated halo input".into());
+        }
+        let slots = &self.slot;
+        let rows = self.layout.halo_rows(self.stage, &self.plan, |i| {
+            local
+                .get(slots[i])
+                .copied()
+                .ok_or_else(|| "wrong repeated halo producer".into())
+        })?;
+        let expected = (0..self.slot.len()).filter(|&i| self.plan.wanted(i, self.layout.rank()));
+        let valid =
+            rows.keys().copied().eq(expected) && rows.values().flatten().all(|x| x.is_finite());
+        self.layout.agree(&[u8::from(valid)])?;
+        if !valid {
+            return Err("invalid repeated halo output".into());
+        }
+        Ok(rows.into_values().collect())
     }
 }
 
