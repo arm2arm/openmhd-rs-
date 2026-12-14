@@ -493,6 +493,76 @@ fn owner_projection_restarts_with_pending_ledger() -> Result<()> {
 }
 
 #[test]
+fn synchronized_owner_rows_have_an_independent_dense_action() -> Result<()> {
+    let sim = cloud(true, false)?;
+    let support = &sim.epoch.support;
+    let sites = sim.geometry().cells();
+    let a: Vec<Vec3> = sites
+        .iter()
+        .map(|c| c.generator.position.map(|x| (4.1 * x).sin()))
+        .collect();
+    let expected = sim.epoch.magnetic.rate(support, &a)?;
+    let words = |v: Vec3| v.map(f64::to_bits);
+    assert!(expected.iter().flatten().any(|v| v.abs() > 1e-8));
+    for ids in [&[0, 3, 5, 28, 63][..], &[], &[1]] {
+        let stage = MagneticStage::synchronized(support, &sim.velocity, ids)?;
+        let op = stage.synchronized_rows().unwrap();
+        assert_eq!(stage.restricted_rows(), Some(ids.len()));
+        assert!(stage.samples().targets().is_none());
+        for &i in ids {
+            assert_eq!(
+                words(op.apply_owned_row(support, &stage.rates, &a, i)?),
+                words(expected[i])
+            );
+        }
+        assert!(op.apply_owned_row(support, &stage.rates, &a, 4).is_err());
+        assert!(
+            op.apply_owned_row(support, &stage.rates, &a[1..], 0)
+                .is_err()
+        );
+        let reverse: Vec<_> = a.iter().rev().copied().collect();
+        assert_eq!(
+            stage
+                .rate(support, &reverse)?
+                .into_iter()
+                .map(words)
+                .collect::<Vec<_>>(),
+            sim.epoch
+                .magnetic
+                .rate(support, &reverse)?
+                .into_iter()
+                .map(words)
+                .collect::<Vec<_>>()
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn synchronized_owner_routing_keeps_complete_parent_and_restart() -> Result<()> {
+    let layout = Fault(Cell::new(""));
+    let mut serial = mixed(cloud(false, true)?, MeshMotion3::Prescribed, DT)?;
+    let mut run = MovingSteps3::from_checkpoint(&serial.checkpoint_bytes(&[])?)?
+        .0
+        .distribute_synchronized_rows(&layout, None)?;
+    let mut synchronized = 0;
+    while !serial.is_finished() {
+        let (report, profile) = run.advance_profiled(None)?;
+        assert_eq!(report, serial.advance()?);
+        assert_eq!(profile.synchronized_rows, report.event.synchronized);
+        if report.event.synchronized {
+            synchronized += 1;
+            assert_eq!(profile.field_rows, 64);
+            assert_eq!(profile.derivative_rows, 64);
+            assert!(!profile.local_fits && !profile.local_linear && !profile.local_matrix);
+        }
+        assert_eq!(run.checkpoint_bytes(&[])?, serial.checkpoint_bytes(&[])?);
+    }
+    assert!(synchronized > 0);
+    Ok(())
+}
+
+#[test]
 fn derivative_cut_rejects_wrong_owner_order_and_matches_both_sides() -> Result<()> {
     let sim = cloud(false, false)?;
     let support = &sim.epoch.support;

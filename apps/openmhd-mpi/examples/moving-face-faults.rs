@@ -23,6 +23,8 @@ enum Fault {
     None,
     Face,
     Rate,
+    SyncChecksum,
+    SyncGeneration,
     Clip,
     Path,
     History,
@@ -118,6 +120,18 @@ impl Layout for Check<'_> {
                 .first_mut()
                 .filter(|p| p.starts_with(b"OPENMHD-RESTART"))
             {
+                const SYNC: u64 = 0x4d33414700000005;
+                if first[16..24] == SYNC.to_le_bytes() {
+                    match self.fault.get() {
+                        Fault::SyncChecksum => *first.last_mut().unwrap() ^= 1,
+                        Fault::SyncGeneration => {
+                            let mut body = mhd_io::unseal(first, SYNC)?.to_vec();
+                            body[8] ^= 1;
+                            *first = mhd_io::seal(SYNC, &body);
+                        }
+                        _ => (),
+                    }
+                }
                 if self.fault.get() == Fault::Clip
                     && first[16..24] == 0x564f_524f_434c_0001_u64.to_le_bytes()
                 {
@@ -294,6 +308,61 @@ fn check_fits(layout: &Check<'_>, linear: bool, potential: bool) -> Result<()> {
         "FITS"
     };
     println!("{mode} {} modes field row column retry", layout.rank());
+    Ok(())
+}
+
+fn check_synchronized(layout: &Check<'_>) -> Result<()> {
+    let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
+    let parent = serial.checkpoint_bytes(&[])?;
+    let initial = MovingSteps3::from_checkpoint(&parent)?.0;
+    let mismatch = if layout.rank() == 0 {
+        initial.distribute_synchronized_rows(layout, None)
+    } else {
+        initial.distribute_potential_halo(layout, None)
+    };
+    if mismatch.is_ok() {
+        return Err("accepted inconsistent synchronization modes".into());
+    }
+    let restore = |image: &[u8]| {
+        MovingSteps3::from_checkpoint(image)?
+            .0
+            .distribute_synchronized_rows(layout, None)
+    };
+    let mut run = restore(&parent)?;
+    for _ in 0..3 {
+        let event = run.advance()?;
+        if event != serial.advance()? || event.event.synchronized {
+            return Err("unexpected synchronization clock".into());
+        }
+    }
+    let pending = run.checkpoint_bytes(&[])?;
+    if pending != serial.checkpoint_bytes(&[])? || serial.pending_cells() == 0 {
+        return Err("wrong pending checkpoint".into());
+    }
+    for fault in [Fault::SyncChecksum, Fault::SyncGeneration] {
+        layout.fault.set(fault);
+        let rejected = run.advance_profiled(Some(&layout.real.team)).is_err();
+        layout.fault.set(Fault::None);
+        layout.agree(&[u8::from(rejected)])?;
+        if !rejected || run.checkpoint_bytes(&[])? != parent {
+            return Err("failed to roll back the synchronized window".into());
+        }
+        run = restore(&pending)?;
+    }
+    let (report, p) = run.advance_profiled(Some(&layout.real.team))?;
+    let valid = report == serial.advance()?
+        && report.event.synchronized
+        && p.synchronized_rows
+        && p.derivative_rows < p.cells
+        && p.field_rows == p.cells;
+    layout.agree(&[u8::from(valid)])?;
+    if !valid || run.checkpoint_bytes(&[])? != serial.checkpoint_bytes(&[])? {
+        return Err("different synchronized checkpoint on retry".into());
+    }
+    println!(
+        "SYNCROWS {} mismatch checksum generation rollback restart retry",
+        layout.rank()
+    );
     Ok(())
 }
 
@@ -499,6 +568,7 @@ fn main() {
     let run = || -> Result<()> {
         layout.agree(case.as_bytes())?;
         match case.as_str() {
+            "sync-rows" => check_synchronized(&layout),
             "clip" => check_clipping(&layout),
             "window" => check_opening(&layout),
             "fits" => check_fits(&layout, false, false),

@@ -49,6 +49,7 @@ impl Incident {
 // Ordinal, dyadic tick, flux (8), EMF (3), B (3), signal speed and flags.
 type Row = [f64; 19];
 const SUMMARY: u64 = 0x4d33414700000004;
+const SYNCHRONIZED: u64 = 0x4d33414700000005;
 type PacketResult<T> = std::result::Result<T, String>;
 
 /// Object-safe view, confined to this solver. No communicator enters
@@ -159,6 +160,7 @@ pub(in super::super) enum Delivery {
     Fitted,
     Linear,
     Potential,
+    Synchronized,
 }
 
 #[derive(Clone, Copy)]
@@ -376,6 +378,7 @@ impl Route<'_> {
         self,
         mesh: &OperatorMesh3,
         faces: &[[f64; 8]],
+        generation: Option<[u8; 32]>,
         counts: &[Counts],
         evaluate: impl Fn(usize) -> Result<(RawPotentialRate3, f64, Vec3, f64)> + Send + Sync,
     ) -> Result<CellRates> {
@@ -384,6 +387,9 @@ impl Route<'_> {
         let packets = self.transport.exchange(self.cells, &|i| {
             let (rate, chi, target, bound) = evaluate(i).map_err(|e| e.to_string())?;
             let mut w = Encoder::new();
+            if let Some(key) = generation {
+                w.bytes(&key);
+            }
             w.usize(i);
             w.u64(u64::from(tick));
             w.floats(&rate.combine(rate.transport));
@@ -398,7 +404,12 @@ impl Route<'_> {
                     w.floats(&faces[incident.slot(j).ok_or("missing outgoing face")?]);
                 }
             }
-            Ok(w.finish())
+            let body = w.finish();
+            Ok(if generation.is_some() {
+                mhd_io::seal(SYNCHRONIZED, &body)
+            } else {
+                body
+            })
         })?;
         let n = self.cells.len();
         if packets.len() != n {
@@ -421,7 +432,15 @@ impl Route<'_> {
             },
         };
         for (i, p) in packets.iter().enumerate() {
-            let mut r = Decoder::new(p);
+            let mut r = if let Some(key) = generation {
+                let mut r = Decoder::new(mhd_io::unseal(p, SYNCHRONIZED)?);
+                if r.bytes()? != key {
+                    return Err("wrong synchronized rate generation".into());
+                }
+                r
+            } else {
+                Decoder::new(p)
+            };
             if r.usize()? != i || r.u64()? != u64::from(tick) {
                 return Err("moving rate identity or clock".into());
             }

@@ -23,7 +23,11 @@ impl<'a> Plan<'a> {
         let Some(state) = placement.filter(|p| {
             matches!(
                 p.delivery,
-                Delivery::Window | Delivery::Fitted | Delivery::Linear | Delivery::Potential
+                Delivery::Window
+                    | Delivery::Fitted
+                    | Delivery::Linear
+                    | Delivery::Potential
+                    | Delivery::Synchronized
             )
         }) else {
             return Ok(None);

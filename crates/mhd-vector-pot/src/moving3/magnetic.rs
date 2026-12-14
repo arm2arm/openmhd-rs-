@@ -5,6 +5,9 @@ use moving_mesh::three_d::operator_mesh::MetricRadius3;
 
 enum Curl {
     Quadratic(MovingSharedFaceCurl3),
+    // A synchronized topological stage has the complete field stencil
+    // and only the geometric derivatives needed by the local producers.
+    Synchronized(MovingSharedFaceCurl3),
     Cubic {
         op: MovingCubicFaceCurl3,
         samples: Arc<SharedFaceCurl3>,
@@ -29,6 +32,26 @@ impl MagneticStage {
             curl: Curl::Quadratic(op),
             rates,
         })
+    }
+
+    pub(super) fn synchronized(
+        support: &SupportedGeometry3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        ids: &[usize],
+    ) -> Result<Self> {
+        let rates = PrescribedPolygonRates3::build(support, velocity)?;
+        let op = MovingSharedFaceCurl3::assemble_for(support, &rates, false, None, Some(ids))?;
+        Ok(Self {
+            curl: Curl::Synchronized(op),
+            rates,
+        })
+    }
+
+    pub(super) fn synchronized_rows(&self) -> Option<&MovingSharedFaceCurl3> {
+        match &self.curl {
+            Curl::Synchronized(op) => Some(op),
+            _ => None,
+        }
     }
 
     pub(super) fn build(
@@ -145,7 +168,7 @@ impl MagneticStage {
 
     pub(super) fn samples(&self) -> &SharedFaceCurl3 {
         match &self.curl {
-            Curl::Quadratic(op) => op.field(),
+            Curl::Quadratic(op) | Curl::Synchronized(op) => op.field(),
             Curl::Cubic { samples, .. } => samples,
         }
     }
@@ -159,7 +182,7 @@ impl MagneticStage {
 
     pub(super) fn field(&self, support: &SupportedGeometry3, a: &[Vec3]) -> Result<Vec<Vec3>> {
         Ok(match &self.curl {
-            Curl::Quadratic(op) => op.field().apply(a)?,
+            Curl::Quadratic(op) | Curl::Synchronized(op) => op.field().apply(a)?,
             Curl::Cubic { op, .. } => op.apply_field(support, &self.rates, a)?,
         })
     }
@@ -172,7 +195,9 @@ impl MagneticStage {
         rows: &[Vec3],
     ) -> Result<Vec<Vec3>> {
         Ok(match &self.curl {
-            Curl::Quadratic(op) => op.field().partial_field(ids, slots, rows)?,
+            Curl::Quadratic(op) | Curl::Synchronized(op) => {
+                op.field().partial_field(ids, slots, rows)?
+            }
             Curl::Cubic { op, .. } => op.partial_field(support, &self.rates, ids, slots, rows)?,
         })
     }
@@ -180,13 +205,20 @@ impl MagneticStage {
     pub(super) fn rate(&self, support: &SupportedGeometry3, a: &[Vec3]) -> Result<Vec<Vec3>> {
         Ok(match &self.curl {
             Curl::Quadratic(op) => op.apply(support, &self.rates, a)?,
+            // A standalone diagnostic or serial continuation must be able
+            // to apply this parent to a different input without MPI.
+            Curl::Synchronized(_) => MovingSharedFaceCurl3::assemble(support, &self.rates)?.apply(
+                support,
+                &self.rates,
+                a,
+            )?,
             Curl::Cubic { op, .. } => op.apply_rate(support, &self.rates, a)?,
         })
     }
 
     pub(super) fn restricted_rows(&self) -> Option<usize> {
         match &self.curl {
-            Curl::Quadratic(op) => op.restricted_rows(),
+            Curl::Quadratic(op) | Curl::Synchronized(op) => op.restricted_rows(),
             Curl::Cubic { .. } => None,
         }
     }
@@ -212,7 +244,7 @@ impl MagneticStage {
 
     pub(super) fn screen(&self, method: InductionCorrection3) -> Result<ScreenedCurl> {
         match &self.curl {
-            Curl::Quadratic(op) => ScreenedCurl::new(op.field(), method),
+            Curl::Quadratic(op) | Curl::Synchronized(op) => ScreenedCurl::new(op.field(), method),
             Curl::Cubic { op, samples } => {
                 let volumes = samples.mesh().cells().iter().map(|c| c.volume).collect();
                 ScreenedCurl::from_rows(volumes, op.static_rows(), method)

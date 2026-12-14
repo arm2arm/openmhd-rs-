@@ -46,6 +46,8 @@ pub struct MovingProfile3 {
     pub cells: usize,
     /// Geometric derivative rows on this rank for the future side.
     pub derivative_rows: usize,
+    /// The cell owner applied the derivative before publishing the synchronized rate.
+    pub synchronized_rows: bool,
     /// Physical field rows computed here, before any delivery.
     pub field_rows: usize,
     /// True if the quadratic correction matrix has owner-only entries.

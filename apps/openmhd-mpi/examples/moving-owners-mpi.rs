@@ -53,6 +53,11 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         }
         _ => (args, false, false),
     };
+    let sync_rows = args.first().is_some_and(|s| s == "--sync-rows");
+    if sync_rows && !potential {
+        return Err("--sync-rows requires --potential".into());
+    }
+    let args = if sync_rows { &args[1..] } else { args };
     if clip && (layout.is_none() || args.get(5).map(String::as_str) != Some("assembly")) {
         return Err(
             "--clip, --window, --fits, --linear and --potential require the MPI assembly comparison".into(),
@@ -179,6 +184,9 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             run.distribute_assembly_work(l, policy.ok_or("missing work policy")?)?,
         )),
         Some(l) if assembly => Driver::Parallel(Box::new(run.distribute_assembly(l, policy)?)),
+        Some(l) if sync_rows => {
+            Driver::Parallel(Box::new(run.distribute_synchronized_rows(l, policy)?))
+        }
         Some(l) if potential => {
             Driver::Parallel(Box::new(run.distribute_potential_halo(l, policy)?))
         }
@@ -301,6 +309,14 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                 p.restaging.as_secs_f64(),
                 p.path_proof.as_secs_f64()
             );
+            if sync_rows && report.event.synchronized {
+                eprintln!(
+                    "SYNCROWS {rank} {step} {} {} {}",
+                    u8::from(p.synchronized_rows),
+                    p.derivative_rows,
+                    p.cells
+                );
+            }
             let c = p.clipping;
             eprintln!(
                 "CLIP {rank} {step} {} {} {} {} {} {:.9}",

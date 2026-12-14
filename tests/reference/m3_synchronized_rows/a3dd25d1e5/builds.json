@@ -1,0 +1,51 @@
+{
+  "source": "a3dd25d1e5aa10ef30cfc43bb2246318f9cd45fd",
+  "release": {
+    "job": 2880,
+    "toolchain": [
+      "rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-4.el9_9)",
+      "cargo 1.97.1 (c980f4866 2026-06-30) (Red Hat 1.97.1-4.el9_9)",
+      "mpirun (Open MPI) 5.0.10"
+    ],
+    "cargo_jobs": 16,
+    "test_threads": 16,
+    "rayon_threads": 1,
+    "archive": "113a40ba4bf9289d7e006d89efbc59450952b205a36978d7bb57135bd022e451",
+    "driver": "cd03cf0af982c14c6ff5fe51d00b7a93ed3dd8ec2d24c704b97014b8bbc0a777",
+    "faults": "3571678149425d5d34e08cfd9e14da1771de1472c896991f7815f95d6b124905",
+    "mpi": {
+      "passed": 27,
+      "failed": 0,
+      "ignored": 0,
+      "log": "1d15391479547e97c41def3dc72b267980114c39e0b92e5e5018d74277ddd4a7"
+    },
+    "mpi_clippy": "202be1defe6cbc3b8b696348475251af055aa0af097fdd4216e2c92a5c6e4729",
+    "parallel_and_vector": {
+      "passed": 197,
+      "failed": 0,
+      "ignored": 0,
+      "log": "08ad3f8c4cdd9dd06d8d94519ac10864a116af8d4208bd7a2bb452cdeaa38ddd"
+    },
+    "certified_mesh": {
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "log": "cd3a016750dc43b7d00a02919faaa7831436378f6e48b44be9cafc5cfcee8329"
+    }
+  },
+  "workspace": {
+    "job": 2881,
+    "rust": "rustc 1.85.1 (4eb161250 2025-03-15)",
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+    "cargo_jobs": 16,
+    "test_threads": 16,
+    "test_opt_level": 1,
+    "debug_assertions": true,
+    "overflow_checks": true,
+    "archive": "9fda00a320e316b9058f4b9a90d0db31e71b936934279e7733c089cd49155519",
+    "passed": 951,
+    "failed": 0,
+    "ignored": 10,
+    "log": "9dd7680db2dba37b592fc27ac053f32a17ed69a6dfe960f30cc9b5886b304710"
+  }
+}
