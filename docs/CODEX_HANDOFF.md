@@ -111,10 +111,27 @@ fell just 0.79%, to 3.95e-5. Keep the example opt-in. The [energy replay](../ben
 at `69a4a39255` accounts for the change in all twelve cases to
 roundoff. At direct H/4 the gas kick work from particles (+1.22439e-4)
 and the gas mass and shape contributions to their interaction energy
-(−8.40397e-5 and −1.18973e-6) leave +3.72093e-5. Check the actual
-mass transfer across each moving face in the particle potential.
-Preserve the thermal and momentum checks. Local gravity clocks,
-expansion and M4 remain open.
+(−8.40397e-5 and −1.18973e-6) leave +3.72093e-5.
+
+## Work through a moving contact, 14 December 2026 UTC
+
+The opt-in [event transfers](../benchmarks/m4/adaptation/volume/work/force/live/transfer/README.md)
+at `d72920bcbf` recover both kicks and all five gas integrals. The
+12 nnewl2 runs matched the same-build controls including restart.
+Exact clipping gave 81 persistent face keys, 12 lost, 12 new and
+eight returning. The changing keys contributed just +3.303e-10
+to the gas mass term at direct H/4. The uniform gas sweep cancels
+the corresponding changing weights. Most of the residual persists
+over smooth intervals.
+
+Keep the kick work unchanged. A shared face potential at fixed
+impulses reduced the residual to +5.184e-7 in a direct H/4 endpoint
+replay but lowered the periodic mean entropy in 52 of 56 intervals
+over all cases. REANA verified the expanded 13-test suite. Compare
+the gas momentum force and the mass-flux work for smooth flows
+with stationary and moving generators. Check entropy transport and
+joint momentum before testing repeated contacts. Local gravity
+clocks, expansion and M4 remain open.
 
 ## Work on accepted face transfers, 13 December 2026 UTC
 

@@ -123,6 +123,19 @@ mean nodal potential to separate work from mass transport and changes
 of shape. Subtract each particle's own contribution before taking the
 path derivative. The diagnostic makes no change to the kicks.
 
+The [event transfer record](../benchmarks/m4/adaptation/volume/work/force/live/transfer/README.md)
+uses only the accepted finest Heun correctors and their corrected
+sweeps. At a certified contact a vanishing face can later return with
+the same periodic key. Accumulate the two pieces and count both
+transitions. Discard the private record if review or either force
+fails. For mass F moving from i to j, the mass part of the potential
+change is F (ψⱼ − ψᵢ), where ψ is the mean of the two assignment
+rows applied to the mean nodal potential. The corresponding shape
+part for cell i is its mean mass times the change of its assignment
+row dotted with that same mean potential. A uniform gas of density ρ
+moves mass −ρ S for oriented sweep S. Its summed shape term cancels
+the swept mass term on a periodic box with exact volume integration.
+
 ## Governing equations
 
 Use ideal MHD in units with magnetic permeability `μ0=1`. For density `ρ`, velocity `v`, pressure `p`, magnetic field `B` and adiabatic index `γ`, the conserved fluid state is:
