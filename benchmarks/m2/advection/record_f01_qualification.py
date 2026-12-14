@@ -10,9 +10,9 @@ file is hashed. Archive hashes recorded inside the decision files are recomputed
 from the archive bytes. The script stops on any mismatch. With --check it
 regenerates both records in memory and fails if the committed files differ.
 """
+import gzip
 import hashlib
 import json
-import subprocess
 import sys
 from pathlib import Path
 
@@ -34,16 +34,34 @@ def fail(message):
     raise SystemExit("record check failed: " + message)
 
 
+# Design texts at the 1 December decision and the exact native transport
+# implementation under review. Documentation and solver development continue.
+HISTORICAL = {
+    "docs/galaxy/MOVING_MHD_STAGE_SPEC.md": (
+        "f60ba90b878e2c895cfed53ae8f90d4385257c35",
+        "081a64b41617cbb683e14fb39d7607e7ca0f57dce8e75d849f30b1a2d64ac2b4",
+    ),
+    "docs/galaxy/MESH_3D_SPEC.md": (
+        "f60ba90b878e2c895cfed53ae8f90d4385257c35",
+        "32e5ed2af3097c8106896fcb262a751ee37fe06dbf927f510e03952b5826b4ac",
+    ),
+    "crates/mhd-vector-pot/src/moving3/kinematic.rs": (
+        NATIVE,
+        "66b861fd958baf31047483fd8b9ca5561b339668272cd398da0de91c228ea587",
+    ),
+}
+
+
 def blob(path):
-    """Bytes of a repository path: working tree first, else origin/main."""
-    p = ROOT / path
-    if p.exists():
-        return p.read_bytes()
-    out = subprocess.run(["git", "-C", str(ROOT), "show", "HEAD:" + path],
-                         capture_output=True, check=False)
-    if out.returncode != 0:
-        fail("missing " + path)
-    return out.stdout
+    if path in HISTORICAL:
+        revision, digest = HISTORICAL[path]
+        fixture = ROOT / LD / "qualification-inputs" / (Path(path).name + ".gz")
+        data = gzip.decompress(fixture.read_bytes())
+        if hashlib.sha256(data).hexdigest() != digest:
+            fail(f"historical input mismatch for {revision}:{path}")
+        return data
+    # Evidence must be present in the checkout, including in a source tarball.
+    return (ROOT / path).read_bytes()
 
 
 def ident(path):
@@ -364,8 +382,7 @@ if lineage["source"] != NATIVE or lineage["binary_sha256"] != BINARY or lineage[
     fail("F02 candidate plan does not match the qualified profile")
 if not prep["passed"] or prep["physical_crossings_executed"] != 0:
     fail("F02 preparation record unexpected")
-kin = subprocess.run(["git", "-C", str(ROOT), "show", NATIVE + ":crates/mhd-vector-pot/src/moving3/kinematic.rs"],
-                     capture_output=True, text=True, check=True).stdout
+kin = blob("crates/mhd-vector-pot/src/moving3/kinematic.rs").decode("utf-8")
 low = kin.lower()
 if any(word in low for word in ("sweep", "gcl", "swept", "ledger", "conserv")) \
         or low.count("volume") != low.count("volume centroid"):
