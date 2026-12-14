@@ -9,12 +9,25 @@ use std::f64::consts::{PI, TAU};
 #[derive(Clone, Copy)]
 pub(super) struct Smooth {
     pub(super) rule: Option<FaceMomentum>,
+    pub(super) gas_side: usize,
+    pub(super) force_side: usize,
+    pub(super) dm_side: usize,
     speed: f64,
 }
 
 impl Smooth {
     pub(super) fn parse(case: &str) -> Result<Self> {
         let (motion, force) = case.split_once('-').ok_or("expected motion-force")?;
+        // Keep the original names (including their checkpoint bytes) for 4³.
+        // Each extended case fixes the particle lattice independently of PM.
+        let (force, gas_side, force_side, dm_side) = match force.split_once('-') {
+            None => (force, 4, 4, 4),
+            Some((f, "g4p8")) => (f, 4, 8, 8),
+            Some((f, "g4p16")) => (f, 4, 16, 8),
+            Some((f, "g8p8")) => (f, 8, 8, 8),
+            Some((f, "g8p16")) => (f, 8, 16, 8),
+            _ => return Err("unregistered smooth grids".into()),
+        };
         let speed = match motion {
             "fixed" => 0.,
             "drift" => 0.125,
@@ -26,7 +39,13 @@ impl Smooth {
             "linear" => Some(FaceMomentum::Linear),
             _ => return Err("unregistered smooth force".into()),
         };
-        Ok(Self { speed, rule })
+        Ok(Self {
+            speed,
+            rule,
+            gas_side,
+            force_side,
+            dm_side,
+        })
     }
 
     pub(super) fn initial(self, h: f64) -> Result<(AdaptiveSteps3, Vec<Particle>)> {
@@ -40,17 +59,25 @@ impl Smooth {
         let mut sites = Vec::new();
         let mut particles = Vec::new();
         let mut caps = Vec::new();
-        for i in 0..64 {
-            let node = [i % 4, i / 4 % 4, i / 16].map(|x| x as f64 / 4.);
+        let node =
+            |i: usize, n: usize| [i % n, i / n % n, i / (n * n)].map(|x| x as f64 / n as f64);
+        let count = self.dm_side.pow(3);
+        for i in 0..count {
+            let node = node(i, self.dm_side);
             particles.push(Particle::from_canonical_momentum(
-                ParticleId::new(EntityId::new(98, i)),
-                (1. + 0.25 * (TAU * node[0]).cos()) / 64.,
+                ParticleId::new(EntityId::new(98, i as u64)),
+                (1. + 0.25 * (TAU * node[0]).cos()) / count as f64,
                 node,
                 [0.; 3],
             )?);
+        }
+        let n = self.gas_side;
+        let half = 0.5 / n as f64;
+        let phase = PI / n as f64;
+        for i in 0..n.pow(3) {
             sites.push(Generator3 {
-                id: SampleKey3::from_words(7, i, Image3::ZERO).owner,
-                position: node.map(|x| x + 0.125),
+                id: SampleKey3::from_words(7, i as u64, Image3::ZERO).owner,
+                position: node(i, n).map(|x| x + half),
                 winding: Image3::ZERO,
             });
             caps.push(if i % 2 == 0 { h } else { 0.5 * h });
@@ -68,7 +95,7 @@ impl Smooth {
             },
             |c| {
                 let x = c.generator.position[0] + c.centroid_offset[0];
-                let wave = (TAU * x).sin() * (PI / 4.).sin() / (PI / 4.);
+                let wave = (TAU * x).sin() * phase.sin() / phase;
                 let gas = Primitive {
                     density: 1. + 0.12 * wave,
                     pressure: 1.,

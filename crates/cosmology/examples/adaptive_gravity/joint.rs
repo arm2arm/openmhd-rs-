@@ -129,18 +129,29 @@ pub(super) fn resume_at(
     window: usize,
     time: f64,
 ) -> Result<(AdaptiveSteps3, Vec<Particle>, Option<Sources>)> {
+    resume_with_count(data, window, time, N)
+}
+
+/// The caller supplies the particle count from the registered initial state.
+/// A potentially corrupt checkpoint must never set its own allocation limit.
+pub(super) fn resume_with_count(
+    data: &[u8],
+    window: usize,
+    time: f64,
+    count: usize,
+) -> Result<(AdaptiveSteps3, Vec<Particle>, Option<Sources>)> {
     let (gas, bytes) = AdaptiveSteps3::from_checkpoint(data)?;
     let mut r = Decoder::new(&bytes);
     if r.bytes()? != b"joint-pm-v2"
         || r.usize()? != window
-        || r.usize()? != N
+        || r.usize()? != count
         || !gas.is_synchronized()
         || gas.synchronized().time() != time
     {
         return Err("wrong joint epoch".into());
     }
-    let mut dm = Vec::with_capacity(N);
-    for i in 0..N {
+    let mut dm = Vec::with_capacity(count);
+    for i in 0..count {
         let id = EntityId::new(r.u64()?, r.u64()?);
         if id != EntityId::new(98, i as u64) {
             return Err("unexpected particle identity".into());

@@ -252,7 +252,7 @@ pub(crate) fn run_smooth(method: &str, refinement: usize) -> Result<()> {
     };
     let (gas, dm) = case.initial(law.dt())?;
     println!("WAVE {method} {refinement} {:.17e}", law.dt());
-    compare_restart(law, ParticleMesh::new(4, 1.)?, gas, dm)
+    compare_restart(law, ParticleMesh::new(case.force_side, 1.)?, gas, dm)
 }
 
 fn compare_restart(
@@ -268,7 +268,16 @@ fn compare_restart(
     }
     endpoint(&gas, &dm, refinement)?;
     let saved = law.pack(&checkpoint(&gas, &dm, None, refinement)?);
-    let (mut restart, mut copy, sources) = joint::resume_at(law.unpack(&saved)?, refinement, H)?;
+    let bytes = law.unpack(&saved)?;
+    let (mut restart, mut copy, sources) = if let Some(case) = law.smooth {
+        let state = joint::resume_with_count(bytes, refinement, H, case.dm_side.pow(3))?;
+        if state.0.synchronized().cells().len() != case.gas_side.pow(3) {
+            return Err("wrong smooth gas resolution".into());
+        }
+        state
+    } else {
+        joint::resume_at(bytes, refinement, H)?
+    };
     if sources.is_some() {
         return Err("unexpected remap sites".into());
     }
@@ -320,8 +329,39 @@ mod tests {
         ] {
             assert!(law(m, n)?.unpack(&saved).is_err());
         }
+        let fine = law("drift-linear-g8p16", 1)?.pack(b"fine");
+        for m in ["drift-linear", "drift-linear-g4p16", "drift-linear-g8p8"] {
+            assert!(law(m, 1)?.unpack(&fine).is_err());
+        }
+        for m in [
+            "fixed-constant-g8p4",
+            "fixed-linear-g16p16",
+            "fixed-linear-g8p8-x",
+        ] {
+            assert!(smooth::Smooth::parse(m).is_err());
+        }
         assert!(run_smooth("fixed-unknown", 1).is_err());
         assert!(run_smooth("drift-spectral", 4).is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn refined_grids_bind_particle_sample_and_restart() -> Result<()> {
+        let case = smooth::Smooth::parse("fixed-spectral-g8p16")?;
+        assert_eq!((case.gas_side, case.force_side, case.dm_side), (8, 16, 8));
+        let (gas, dm) = case.initial(H)?;
+        assert_eq!((gas.synchronized().cells().len(), dm.len()), (512, 512));
+        let data = checkpoint(&gas, &dm, None, 0)?;
+        assert!(joint::resume_at(&data, 0, 0.).is_err());
+        let (copy, particles, _) = joint::resume_with_count(&data, 0, 0., 512)?;
+        assert_eq!(checkpoint(&copy, &particles, None, 0)?, data);
+        let other = smooth::Smooth::parse("drift-linear-g4p8")?;
+        let (coarse, points) = other.initial(H)?;
+        assert_eq!(coarse.synchronized().cells().len(), 64);
+        assert_eq!(
+            checkpoint(&coarse, &points, None, 0)?,
+            checkpoint(&coarse, &dm, None, 0)?
+        );
         Ok(())
     }
 
