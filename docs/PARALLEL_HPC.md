@@ -82,12 +82,28 @@ The smaller persistent ID determines the writer for each shared face.
 
 The [moving-cell example](../benchmarks/m4/moving-bins/owners/balance/README.md)
 chooses Peano–Hilbert explicitly. Its optional `distribute_balanced`
-session starts with weights from the timestep bins and checks the old
-owners at the start of each mixed window. Its separate `distribute`
-control starts with equal weights and requests a migration at the first
-fine close. The face partition still assigns work at each distributed
-sweep. The coupled-box pilot partitions short-range tree interactions
-at each force evaluation. These operations have separate schedules.
+session charges each cell 2ᵇ updates in bin b. It checks the current
+owners **once per mixed window at synchronization**. After the initial
+assignment, the example tries a new cut only when the peak exceeds
+115% of the mean. It accepts a cut only if the new peak plus the
+configured cost of changing owners is lower. The example uses zero
+change cost because the synchronized state is still replicated. Restart
+or a changed ID catalogue needs a fresh assignment. The separate
+`distribute` control starts with equal weights and explicitly requests
+migration at the first fine close.
+
+The [routed example](../benchmarks/m4/moving-bins/owners/halo/README.md)
+uses the same schedule with `distribute_routed(&layout, Some(policy))`.
+Its 48-rank wave changed cell owners once in four windows. The face
+partition assigns Riemann work at **each distributed sweep**. The gas
+and particle pilot partitions short-range tree work **at each force
+evaluation**. Neither operation automatically changes cell ownership.
+
+For a sparse layout, `checkpoint_on_rank(metadata, writer)` collects
+pending cell and face records on one MPI rank. Call it collectively
+with the same metadata and writer index. Only the writer gets
+`Some(bytes)`. The caller handles filesystem output and any write
+failure. `checkpoint_bytes` still assembles the image on every rank.
 
 ```bash
 mpiexec -n 4 "$exe" 1 --curve peano-hilbert mesh \

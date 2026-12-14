@@ -10,7 +10,9 @@ run and a prefix plus restart against the same serial trace.
 
 The [four-window comparison](balance/README.md) keeps the manual
 migration stress test and measures a separate policy that reuses the
-previous assignment when work stays balanced.
+previous assignment when work stays balanced. The [incident face
+comparison](halo/README.md) retains the same ownership decisions and
+measures the cost of collecting native checkpoints on one writer.
 
 ## Where the state lives
 
