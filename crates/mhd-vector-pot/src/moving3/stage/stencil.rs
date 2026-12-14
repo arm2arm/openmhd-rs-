@@ -1,0 +1,125 @@
+//! Cell ordinals for an intermediate moving-mesh gas reconstruction.
+//! Transfers are deduplicated. Numerical incidences and fits are not.
+use super::*;
+use parallel::halo::HaloPlan;
+use std::ops::Index;
+
+pub(in super::super) struct Stencil {
+    pub producers: Vec<usize>,
+    /// Gas state, in increasing global ordinal, including all ghost rows.
+    pub gas: Vec<usize>,
+    slots: Vec<usize>,
+    /// Only endpoints of locally assigned solves need face reconstructions.
+    traces: Vec<usize>,
+    trace_slots: Vec<usize>,
+    /// Common inputs to the moving curl, gauge and normal solve.
+    pub a: Vec<Vec3>,
+    pub phi: Vec<[f64; 1]>,
+}
+
+fn index(n: usize, ids: &[usize]) -> Vec<usize> {
+    let mut slot = vec![usize::MAX; n];
+    for (s, &i) in ids.iter().enumerate() {
+        slot[i] = s;
+    }
+    slot
+}
+
+impl Stencil {
+    pub fn build(
+        epoch: &Epoch,
+        owners: &[usize],
+        layout: &dyn routing::Transport,
+        a: Vec<Vec3>,
+        phi: Vec<[f64; 1]>,
+    ) -> Result<(Self, HaloPlan)> {
+        let mesh = epoch.magnetic.samples().mesh();
+        let n = mesh.cells().len();
+        if n != owners.len() || a.len() != n || phi.len() != n {
+            return Err("predictor catalogue size mismatch".into());
+        }
+        let rank = layout.local_rank();
+        let producers = distributed::owners(mesh, layout)?;
+        let mut endpoints = vec![Vec::<usize>::new(); n];
+        let mut needs = Vec::new();
+        for (j, f) in mesh.faces().iter().enumerate() {
+            let l = f.left;
+            let r = f.right.ok_or("incomplete periodic prediction face")?;
+            let producer = producers[j];
+            endpoints[l].push(producer);
+            endpoints[r].push(producer);
+            // The moving area and volume corrections use both adjacent states.
+            needs.extend([(l, owners[r]), (r, owners[l])]);
+            if let Some(lines) = &epoch.lines {
+                needs.extend(lines.stencil(j).iter().map(|&i| (i, producer)));
+            }
+        }
+        let mut traces = Vec::new();
+        for (i, peers) in endpoints.iter_mut().enumerate() {
+            needs.push((i, owners[i]));
+            peers.sort_unstable();
+            peers.dedup();
+            if peers.binary_search(&rank).is_ok() {
+                traces.push(i);
+            }
+            let mut rows = vec![i];
+            // Shock ratios, limited slopes and possible high-order fallback.
+            for &(j, forward) in mesh.incidences(i) {
+                rows.push(side(mesh, i, j, forward).0);
+            }
+            rows.extend(&epoch.fits[i].linear.owners);
+            if let Some(fits) = &epoch.face_fits {
+                rows.extend(&fits.fits[i].owners);
+            }
+            rows.sort_unstable();
+            rows.dedup();
+            for &r in peers.iter() {
+                needs.extend(rows.iter().map(|&k| (k, r)));
+            }
+        }
+        let plan = HaloPlan::new(owners.to_vec(), needs)?;
+        let gas: Vec<_> = (0..n).filter(|&i| plan.wanted(i, rank)).collect();
+        Ok((
+            Self {
+                producers,
+                slots: index(n, &gas),
+                gas,
+                trace_slots: index(n, &traces),
+                traces,
+                a,
+                phi,
+            },
+            plan,
+        ))
+    }
+
+    pub fn slot(&self, i: usize) -> usize {
+        self.slots[i]
+    }
+}
+
+pub(in super::super) fn slot(stencil: Option<&Stencil>, i: usize) -> usize {
+    stencil.map_or(i, |s| s.slot(i))
+}
+
+pub(super) fn global(stencil: Option<&Stencil>, k: usize) -> usize {
+    stencil.map_or(k, |s| s.gas[k])
+}
+
+pub(super) fn trace_slot(stencil: Option<&Stencil>, i: usize) -> usize {
+    stencil.map_or(i, |s| s.trace_slots[i])
+}
+pub(super) fn trace_id(stencil: Option<&Stencil>, k: usize) -> usize {
+    stencil.map_or(k, |s| s.traces[k])
+}
+pub(super) fn trace_count(stencil: Option<&Stencil>, n: usize) -> usize {
+    stencil.map_or(n, |s| s.traces.len())
+}
+
+pub(super) struct Rows<'a, T>(pub &'a [T], pub Option<&'a Stencil>);
+impl<T> Index<usize> for Rows<'_, T> {
+    type Output = T;
+    fn index(&self, i: usize) -> &T {
+        &self.0[slot(self.1, i)]
+    }
+}

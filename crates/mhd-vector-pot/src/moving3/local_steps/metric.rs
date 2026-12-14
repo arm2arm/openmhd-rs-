@@ -31,7 +31,13 @@ fn physical_flux(u: Conservative, q: mhd_core::Primitive, k: usize) -> Conservat
 }
 
 impl Sample {
-    fn new(epoch: &Epoch, rates: &Rates, closure: &Closure, j: usize) -> Result<Self> {
+    fn new(
+        epoch: &Epoch,
+        rates: &Rates,
+        closure: &Closure,
+        j: usize,
+        stencil: Option<&stage::stencil::Stencil>,
+    ) -> Result<Self> {
         let g = epoch.support.geometry();
         let f = &g.faces()[j];
         let volume = epoch
@@ -40,8 +46,11 @@ impl Sample {
             .cells_and_faces()
             .face(g.face_ref(j)?)?
             .volume_flux;
-        let l = f.left as usize;
-        let r = f.right.ok_or("moving face lacks periodic neighbour")? as usize;
+        let l = stage::stencil::slot(stencil, f.left as usize);
+        let r = stage::stencil::slot(
+            stencil,
+            f.right.ok_or("moving face lacks periodic neighbour")? as usize,
+        );
         let values =
             |i: usize| -> Conservative { std::array::from_fn(|k| rates.average_rows[i][k]) };
         let mean = |a, b| add(a, b).map(|v| 0.5 * v);
@@ -96,7 +105,7 @@ impl MovingMetric {
         let indexed = sim.check_smooth_interval(width, Some(budget))?;
         let n = sim.geometry().faces().len();
         let samples = (0..n)
-            .map(|j| Sample::new(&sim.epoch, &sim.staged, &sim.closure, j))
+            .map(|j| Sample::new(&sim.epoch, &sim.staged, &sim.closure, j, None))
             .collect::<Result<_>>()?;
         Ok(Self {
             epoch: Arc::clone(&sim.epoch),
@@ -174,8 +183,9 @@ impl MovingMetric {
         closure: &Closure,
         j: usize,
         s: usize,
+        stencil: Option<&stage::stencil::Stencil>,
     ) -> Result<()> {
-        self.samples[s] = Sample::new(&self.epoch, rates, closure, j)?;
+        self.samples[s] = Sample::new(&self.epoch, rates, closure, j, stencil)?;
         Ok(())
     }
 

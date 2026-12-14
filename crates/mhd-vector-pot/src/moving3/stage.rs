@@ -1,6 +1,7 @@
 //! Spatial reconstruction and the two reevaluated right-hand sides (S1–S10).
 mod distributed;
 pub(super) mod routing;
+pub(super) mod stencil;
 use super::*;
 use crate::auxiliary3::{SmoothVelocity3, VelocitySample3};
 use mhd_core::{FaceCompletion, Primitive, cross, riemann_with_pressure_blend};
@@ -144,8 +145,9 @@ impl CellAverageFaceFits {
     fn reconstruct(
         &self,
         owner_fits: &[CellFits],
-        averages: &[[f64; 8]],
+        averages: &stencil::Rows<'_, [f64; 8]>,
     ) -> Result<CellAverageFaceTraces> {
+        let count = stencil::trace_count(averages.1, owner_fits.len());
         let wide_polynomial = |i: usize| {
             let wide = &self.fits[i];
             let values = wide.owners.iter().map(|&j| averages[j]).collect::<Vec<_>>();
@@ -163,7 +165,8 @@ impl CellAverageFaceFits {
                 .compact_covariances
                 .as_deref()
                 .ok_or("missing compact face covariance")?;
-            let traces = parallel::map(averages.len(), |i| -> Result<_> {
+            let traces = parallel::map(count, |k| -> Result<_> {
+                let i = stencil::trace_id(averages.1, k);
                 let mut polynomial = wide_polynomial(i)?;
                 let linear = &owner_fits[i].linear;
                 let samples = refit_samples(linear, covariance);
@@ -178,7 +181,8 @@ impl CellAverageFaceFits {
             .collect::<Result<_>>()?;
             return Ok(CellAverageFaceTraces::WideCenter(traces));
         }
-        let independent = parallel::map(averages.len(), |i| -> Result<_> {
+        let independent = parallel::map(count, |k| -> Result<_> {
+            let i = stencil::trace_id(averages.1, k);
             let mut poly = wide_polynomial(i)?;
             if let Some(covariance) = &self.compact_covariances {
                 let linear = &owner_fits[i].linear;
@@ -599,7 +603,10 @@ fn primitive([density, x, y, z, pressure, bx, by, bz]: [f64; 8]) -> Primitive {
         magnetic: [bx, by, bz],
     }
 }
-pub(super) fn gradients<const N: usize>(fit: &MeshFit3, values: &[[f64; N]]) -> Result<[Vec3; N]> {
+pub(super) fn gradients<const N: usize>(
+    fit: &MeshFit3,
+    values: &(impl std::ops::Index<usize, Output = [f64; N]> + ?Sized),
+) -> Result<[Vec3; N]> {
     let mut rows = [[0.; 3]; N];
     for (k, row) in rows.iter_mut().enumerate() {
         *row = fit
@@ -622,7 +629,7 @@ pub(super) fn limited<const N: usize>(
 pub(super) fn limited_on_faces<const N: usize>(
     mesh: &OperatorMesh3,
     i: usize,
-    values: &[[f64; N]],
+    values: &(impl std::ops::Index<usize, Output = [f64; N]> + ?Sized),
     grad: &[[Vec3; N]],
     smooth: bool,
     resolved: Option<&[bool]>,
@@ -646,7 +653,7 @@ fn fallback_slope<const N: usize>(
     mesh: &OperatorMesh3,
     owner: usize,
     fit: &MeshFit3,
-    values: &[[f64; N]],
+    values: &(impl std::ops::Index<usize, Output = [f64; N]> + ?Sized),
     resolved: Option<&[bool]>,
 ) -> Result<[Vec3; N]> {
     let gradient = gradients(fit, values)?;
@@ -665,7 +672,7 @@ fn fallback_slope<const N: usize>(
 fn limiter_scale<const N: usize>(
     mesh: &OperatorMesh3,
     i: usize,
-    values: &[[f64; N]],
+    values: &(impl std::ops::Index<usize, Output = [f64; N]> + ?Sized),
     gradient: impl Fn(usize, usize) -> Vec3,
     smooth: bool,
     resolved: Option<&[bool]>,
@@ -760,6 +767,25 @@ impl Epoch {
         self.close_with_field(model, state, origin, b)
     }
 
+    pub(super) fn check_mean(&self, model: &Model3, b: &[Vec3]) -> Result<()> {
+        let mesh = self.magnetic.samples().mesh();
+        let total: f64 = mesh.cells().iter().fold(0., |sum, c| sum + c.volume);
+        let mean = mesh
+            .cells()
+            .iter()
+            .zip(b)
+            .fold([0.; 3], |sum, (c, &field)| axpy(sum, c.volume, field))
+            .map(|x| x / total);
+        if mean
+            .into_iter()
+            .zip(model.mean_field)
+            .any(|(v, h)| !v.is_finite() || (v - h).abs() > 1e-9 * model.field_scale)
+        {
+            return Err("configured periodic mean exceeded".into());
+        }
+        Ok(())
+    }
+
     pub(super) fn close_with_field(
         &self,
         model: &Model3,
@@ -789,19 +815,7 @@ impl Epoch {
             });
             gas.push(q);
         }
-        let mean = mesh
-            .cells()
-            .iter()
-            .zip(&b)
-            .fold([0.; 3], |sum, (c, &field)| axpy(sum, c.volume, field))
-            .map(|x| x / total);
-        if mean
-            .into_iter()
-            .zip(model.mean_field)
-            .any(|(v, h)| !v.is_finite() || (v - h).abs() > 1e-9 * model.field_scale)
-        {
-            return Err("configured periodic mean exceeded".into());
-        }
+        self.check_mean(model, &b)?;
         let auxiliary = SmoothVelocity3::deposit(mesh.domain().width, origin, &samples, 4)?;
         Ok(Closure {
             b,
@@ -896,32 +910,53 @@ impl StageGeometry<'_> {
         let motion = self.magnetic.rates.cells_and_faces();
         let op = self.magnetic.samples();
         let mesh = op.mesh();
-        let n = state.len();
-        let q: Vec<_> = closed.gas.iter().copied().map(pack).collect();
-        let averages: Vec<[f64; 8]> = mesh
-            .cells()
+        let n = mesh.cells().len();
+        let subset = route.and_then(|r| r.stencil);
+        if subset.is_some() && (KEYED || dual_energy.is_some() || active_faces.is_some()) {
+            return Err("unsupported sparse prediction".into());
+        }
+        let q_data: Vec<_> = closed.gas.iter().copied().map(pack).collect();
+        let q = stencil::Rows(&q_data, subset);
+        let average_data: Vec<[f64; 8]> = state
             .iter()
             .enumerate()
-            .map(|(i, c)| {
-                std::array::from_fn(|k| {
-                    if k < 5 {
-                        state[i].conserved[k] / c.volume
+            .map(|(k, cell)| {
+                let i = stencil::global(subset, k);
+                let c = &mesh.cells()[i];
+                std::array::from_fn(|m| {
+                    if m < 5 {
+                        cell.conserved[m] / c.volume
                     } else {
-                        closed.b[i][k - 5]
+                        closed.b[i][m - 5]
                     }
                 })
             })
             .collect();
+        let averages = stencil::Rows(&average_data, subset);
         let face_traces = self
             .epoch
             .face_fits
             .as_ref()
             .map(|fits| fits.reconstruct(&self.epoch.fits, &averages))
-            .transpose()?;
-        let a: Vec<_> = state.iter().map(|s| s.potential).collect();
-        let phi: Vec<_> = state.iter().map(|s| [s.phi]).collect();
+            .transpose();
+        // The fit can fail on just one producer. Agree before any rank
+        // enters the face exchange. All other magnetic fits remain common.
+        if let Some(route) = route.filter(|_| subset.is_some()) {
+            route
+                .transport
+                .agree_bytes(&[u8::from(face_traces.is_ok())])?;
+        }
+        let face_traces = face_traces?;
+        let (dense_a, dense_phi);
+        let (a, phi) = if let Some(s) = subset {
+            (&s.a, &s.phi)
+        } else {
+            dense_a = state.iter().map(|s| s.potential).collect::<Vec<_>>();
+            dense_phi = state.iter().map(|s| [s.phi]).collect::<Vec<_>>();
+            (&dense_a, &dense_phi)
+        };
         let limiter_faces = self.epoch.gas_limiter_faces.as_deref();
-        let q_lim = if self.epoch.lines.is_some() && face_traces.is_some() {
+        let q_lim = if subset.is_some() || (self.epoch.lines.is_some() && face_traces.is_some()) {
             None
         } else {
             let q_grad: Vec<_> = parallel::map(n, |i| gradients(&self.epoch.fits[i].linear, &q))
@@ -931,10 +966,10 @@ impl StageGeometry<'_> {
                 limited_on_faces(mesh, i, &q, &q_grad, false, limiter_faces)
             }))
         };
-        let a_grad: Vec<_> = parallel::map(n, |i| gradients(&op.fits[i], &a))
+        let a_grad: Vec<_> = parallel::map(n, |i| gradients(&op.fits[i], a))
             .into_iter()
             .collect::<Result<_>>()?;
-        let phi_grad: Vec<_> = parallel::map(n, |i| gradients(&op.fits[i], &phi).map(|v| v[0]))
+        let phi_grad: Vec<_> = parallel::map(n, |i| gradients(&op.fits[i], phi).map(|v| v[0]))
             .into_iter()
             .collect::<Result<_>>()?;
         // Dual energy: the entropy function A = (∫ρA dV)/m of each cell and its
@@ -975,7 +1010,7 @@ impl StageGeometry<'_> {
             InductionTransport3::LinearUpwind | InductionTransport3::DirectionalUpwind => {
                 let resolved = self.epoch.potential_limiter_faces();
                 Donor::Linear(parallel::map(n, |i| {
-                    limited_on_faces(mesh, i, &a, &a_grad, true, resolved)
+                    limited_on_faces(mesh, i, a, &a_grad, true, resolved)
                 }))
             }
             InductionTransport3::LowDissipationPoint => {
@@ -983,7 +1018,7 @@ impl StageGeometry<'_> {
                     mesh,
                     &self.epoch.fits,
                     &op.fits,
-                    &a,
+                    a,
                     FacePotential::LOW_DISSIPATION_POINT,
                 )?)
             }
@@ -1001,6 +1036,13 @@ impl StageGeometry<'_> {
                 }
                 let l = f.left;
                 let r = f.right.unwrap();
+                if let Some(s) = subset {
+                    if stencil::trace_slot(Some(s), l) == usize::MAX
+                        && stencil::trace_slot(Some(s), r) == usize::MAX
+                    {
+                        continue;
+                    }
+                }
                 let ratio = q[l][4].min(q[r][4]) / q[l][4].max(q[r][4]);
                 ratios[l] = ratios[l].min(ratio);
                 ratios[r] = ratios[r].min(ratio);
@@ -1113,7 +1155,11 @@ impl StageGeometry<'_> {
                 (1., ratio.powi(3))
             };
             let (left, right, fallback) = if let Some(traces) = &face_traces {
-                let pair = traces.pair([l, r], [dl, dr], g.faces()[j].covariance)?;
+                let pair = traces.pair(
+                    [l, r].map(|i| stencil::trace_slot(subset, i)),
+                    [dl, dr],
+                    g.faces()[j].covariance,
+                )?;
                 let [left, right] = match &self.epoch.lines {
                     Some(lines) => {
                         let center = if centered {
@@ -1378,16 +1424,14 @@ impl StageGeometry<'_> {
                 Donor::Linear(limited)
                     if induction_transport == InductionTransport3::DirectionalUpwind =>
                 {
-                    fit.directional_potential_transport(mesh, i, relative, &a, limited)?
+                    fit.directional_potential_transport(mesh, i, relative, a, limited)?
                 }
-                Donor::Linear(limited) => {
-                    fit.potential_transport(mesh, i, relative, &a, limited)?
-                }
+                Donor::Linear(limited) => fit.potential_transport(mesh, i, relative, a, limited)?,
                 Donor::CompactPoint(jets) => fit.quadratic_potential_transport(
                     mesh,
                     i,
                     relative,
-                    &a,
+                    a,
                     jets,
                     FacePotential::LOW_DISSIPATION_POINT,
                 )?,
@@ -1441,7 +1485,7 @@ impl StageGeometry<'_> {
             }
             let div_a: f64 = (0..3).map(|k| a_grad[i][k][k]).sum();
             let cleaning_rate =
-                crate::gauge::Cleaning::default().rate(state[i].phi, div_a, cs2.sqrt(), radius)?;
+                crate::gauge::Cleaning::default().rate(phi[i][0], div_a, cs2.sqrt(), radius)?;
             let physical = std::array::from_fn(|k| {
                 (db[i][k] - kinematics.volume_rate * closed.b[i][k]) / c.volume
             });
@@ -1491,12 +1535,12 @@ impl StageGeometry<'_> {
                     .cells()
                     .iter()
                     .map(|cell| cell.id)
-                    .zip(averages.iter().copied())
+                    .zip(average_data.iter().copied())
                     .collect();
                 (face_flux, entropy_flux, entropy_averages, averages)
             },
             || -> Result<_> {
-                let geom_rate = self.magnetic.rate(&self.epoch.support, &a)?;
+                let geom_rate = self.magnetic.rate(&self.epoch.support, a)?;
                 let (raw, chi, target, timestep_limit, cell_timestep_limits) =
                     if let Some(rows) = collected {
                         let bound = rows.limits.iter().copied().fold(f64::INFINITY, f64::min);
@@ -1532,7 +1576,7 @@ impl StageGeometry<'_> {
                 Ok((raw, chi, defect, timestep_limit, cell_timestep_limits))
             },
         );
-        let averages_rows = averages;
+        let averages_rows = average_data;
         let (face_flux, entropy_flux, entropy_averages, averages) = maps;
         let (raw, chi, defect, timestep_limit, cell_timestep_limits) = cells?;
         if let Some(rates) = dual.as_mut() {

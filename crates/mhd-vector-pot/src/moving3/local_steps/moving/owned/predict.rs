@@ -1,0 +1,337 @@
+//! Mixed-window gas inputs. Only the magnetic channels need a full
+//! prediction on every rank. One rank folds global scalars in ID order.
+use super::*;
+use crate::auxiliary3::{SmoothVelocity3, VelocitySample3};
+use mhd_io::{seal, unseal};
+use stage::stencil::Stencil;
+
+const FIELD: u64 = 0x4d33414700000001;
+const PARENT: u64 = 0x4d33414700000003;
+const MOMENTS: u64 = 0x4d33414700000002;
+
+pub(in super::super::super) struct Prediction {
+    pub stencil: Stencil,
+    pub shadow: Vec<CellState3>,
+    pub posted: Conservative,
+    pub closure: Closure,
+    pub minima: [f64; 2],
+}
+
+fn agreed<T>(layout: &dyn Transport, value: Result<T>) -> Result<T> {
+    layout.agree_bytes(&[u8::from(value.is_ok())])?;
+    value
+}
+
+/// One sealed block per producer. The cell catalogue
+/// fixes the order inside each block, even for an empty rank.
+fn common(
+    layout: &dyn Transport,
+    owners: &[usize],
+    local: &[CellState3],
+    tick: u32,
+    synchronized: Option<&Hierarchy>,
+) -> Result<Common> {
+    let tag = if synchronized.is_some() {
+        PARENT
+    } else {
+        FIELD
+    };
+    let ranks: Vec<_> = (0..layout.rank_count().get()).collect();
+    let packets = layout.exchange(&ranks, &|rank| {
+        let mut w = Encoder::new();
+        w.usize(rank);
+        w.u64(u64::from(tick));
+        w.usize(local.len());
+        for (s, c) in local.iter().enumerate() {
+            if let Some(h) = synchronized {
+                let posted: Conservative =
+                    std::array::from_fn(|k| h.cells[s].conserved[k] + h.pending[s][k]);
+                if posted != c.conserved {
+                    return Err("open face at synchronization".into());
+                }
+                w.floats(&c.conserved);
+            }
+            w.floats(&c.potential);
+            w.float(c.phi);
+        }
+        Ok(seal(tag, &w.finish()))
+    })?;
+    let result = (|| -> Result<_> {
+        if packets.len() != ranks.len() {
+            return Err("missing predictor block".into());
+        }
+        let mut counts = vec![0usize; ranks.len()];
+        for &r in owners {
+            counts[r] += 1;
+        }
+        let mut blocks = Vec::with_capacity(ranks.len());
+        for (i, p) in packets.iter().enumerate() {
+            let mut r = Decoder::new(unseal(p, tag)?);
+            if r.usize()? != i || r.u64()? != u64::from(tick) || r.usize()? != counts[i] {
+                return Err("moving field owner or clock".into());
+            }
+            blocks.push(r);
+        }
+        let channels = if synchronized.is_some() {
+            0
+        } else {
+            owners.len()
+        };
+        let mut a = Vec::with_capacity(channels);
+        let mut phi = Vec::with_capacity(channels);
+        let mut shadow = Vec::with_capacity(owners.len() - channels);
+        let mut total = [0.; 5];
+        for &rank in owners {
+            let conserved = if synchronized.is_some() {
+                let u: Conservative = blocks[rank].floats()?;
+                if !u.iter().all(|v| v.is_finite()) || u[0] <= 0. {
+                    return Err("invalid synchronized gas".into());
+                }
+                Some(u)
+            } else {
+                None
+            };
+            let value: Vec3 = blocks[rank].floats()?;
+            let scalar = blocks[rank].float()?;
+            if !value.iter().all(|v| v.is_finite()) || !scalar.is_finite() {
+                return Err("nonfinite moving field prediction".into());
+            }
+            if let Some(conserved) = conserved {
+                total = add(total, conserved);
+                shadow.push(CellState3 {
+                    conserved,
+                    potential: value,
+                    phi: scalar,
+                });
+            } else {
+                a.push(value);
+                phi.push([scalar]);
+            }
+        }
+        for r in blocks {
+            r.finish()?;
+        }
+        Ok(if synchronized.is_some() {
+            Common::Parent(shadow, total)
+        } else {
+            Common::Magnetic(a, phi)
+        })
+    })();
+    agreed(layout, result)
+}
+
+enum Common {
+    Magnetic(Vec<Vec3>, Vec<[f64; 1]>),
+    Parent(Vec<CellState3>, Conservative),
+}
+
+struct Fold<'a> {
+    epoch: &'a Epoch,
+    origin: AuxiliaryOrigin3,
+    previous: Vec3,
+    dt: f64,
+    tick: u32,
+}
+
+impl Fold<'_> {
+    fn shifted(&self, bulk: Vec3) -> Result<AuxiliaryOrigin3> {
+        self.origin.shifted(
+            self.epoch.support.geometry().domain(),
+            add(self.previous, bulk).map(|x| 0.5 * x),
+            self.dt,
+        )
+    }
+    fn reduce(&self, rows: &parallel::halo::HaloRows<12>) -> Result<Vec<u8>> {
+        let mesh = self.epoch.magnetic.samples().mesh();
+        if rows.len() != mesh.cells().len() {
+            return Err("incomplete moving reductions".into());
+        }
+        let mut total = [0.; 5];
+        let mut weighted = [0.; 3];
+        let mut volume = 0.;
+        let mut minimum = [f64::INFINITY; 2];
+        let mut samples = Vec::with_capacity(rows.len());
+        for (i, (&key, row)) in rows.iter().enumerate() {
+            if i != key
+                || row[0] != i as f64
+                || row[1] != f64::from(self.tick)
+                || !row.iter().all(|x| x.is_finite())
+                || row[10] <= 0.
+                || row[11] <= 0.
+            {
+                return Err("invalid moving reduction row".into());
+            }
+            let c = &mesh.cells()[i];
+            let velocity = row[7..10].try_into().unwrap();
+            total = add(total, row[2..7].try_into().unwrap());
+            weighted = axpy(weighted, c.volume, velocity);
+            volume += c.volume;
+            minimum[0] = minimum[0].min(row[10]);
+            minimum[1] = minimum[1].min(row[11]);
+            samples.push(VelocitySample3 {
+                id: c.id,
+                position: c.centroid,
+                volume: c.volume,
+                velocity,
+            });
+        }
+        let bulk = weighted.map(|x| x / volume);
+        let origin = self.shifted(bulk)?;
+        let aux = SmoothVelocity3::deposit(mesh.domain().width, origin.position, &samples, 4)?;
+        let mut w = Encoder::new();
+        w.u64(u64::from(self.tick));
+        w.floats(&total);
+        w.floats(&bulk);
+        w.floats(&minimum);
+        w.usize(aux.intervals());
+        for value in aux.values() {
+            w.floats(&value);
+        }
+        Ok(seal(MOMENTS, &w.finish()))
+    }
+    fn decode(&self, packet: &[u8]) -> Result<(Conservative, Vec3, [f64; 2], SmoothVelocity3)> {
+        let mut r = Decoder::new(unseal(packet, MOMENTS)?);
+        if r.u64()? != u64::from(self.tick) {
+            return Err("moving reduction clock mismatch".into());
+        }
+        let posted: Conservative = r.floats()?;
+        let bulk: Vec3 = r.floats()?;
+        let minimum: [f64; 2] = r.floats()?;
+        let n = r.usize()?;
+        if !matches!(n, 1 | 2 | 4)
+            || !posted.iter().chain(&bulk).all(|x| x.is_finite())
+            || !minimum.iter().all(|&x| x.is_finite() && x > 0.)
+        {
+            return Err("invalid moving reduction".into());
+        }
+        let values = (0..n.pow(3))
+            .map(|_| r.floats())
+            .collect::<std::result::Result<Vec<Vec3>, _>>()?;
+        r.finish()?;
+        let origin = self.shifted(bulk)?;
+        let aux = SmoothVelocity3::from_deposit(
+            self.epoch.magnetic.samples().mesh().domain().width,
+            origin.position,
+            n,
+            &values,
+        )?;
+        Ok((posted, bulk, minimum, aux))
+    }
+}
+
+impl CellMap {
+    pub(in super::super::super) fn publish(
+        &self,
+        layout: &dyn Transport,
+        h: &Hierarchy,
+        tick: u32,
+        cells: &[CellState3],
+    ) -> Result<(Vec<CellState3>, Conservative)> {
+        match common(layout, &self.owner, cells, tick, Some(h))? {
+            Common::Parent(state, totals) => Ok((state, totals)),
+            _ => Err("missing synchronized state".into()),
+        }
+    }
+    #[allow(clippy::too_many_arguments)]
+    pub(in super::super::super) fn predict_stencil(
+        &self,
+        layout: &dyn Transport,
+        h: &Hierarchy,
+        tick: u32,
+        cells: &[CellState3],
+        epoch: &Epoch,
+        model: &Model3,
+        dt: f64,
+    ) -> Result<Prediction> {
+        let mesh = epoch.magnetic.samples().mesh();
+        let Common::Magnetic(a, phi) = common(layout, &self.owner, cells, tick, None)? else {
+            return Err("missing magnetic prediction".into());
+        };
+        let b = epoch.magnetic_field(model.mean_field, a.iter().copied())?;
+        epoch.check_mean(model, &b)?;
+        let (stencil, plan) = Stencil::build(epoch, &self.owner, layout, a, phi)?;
+        let rows = layout.predict_gas(&plan, &|i| {
+            let s = self.slot[i].ok_or("gas row requested from non-owner")?;
+            let mut r = [0.; 7];
+            r[0] = i as f64;
+            r[1] = f64::from(tick);
+            r[2..].copy_from_slice(&cells[s].conserved);
+            Ok(r)
+        })?;
+        let recovered = (|| -> Result<_> {
+            if rows.len() != stencil.gas.len() {
+                return Err("missing gas predictor".into());
+            }
+            let mut shadow = Vec::with_capacity(rows.len());
+            let mut gas = Vec::with_capacity(rows.len());
+            for ((key, row), &i) in rows.into_iter().zip(&stencil.gas) {
+                if key != i || row[0] != i as f64 || row[1] != f64::from(tick) {
+                    return Err("misrouted gas predictor".into());
+                }
+                let conserved: Conservative = row[2..].try_into().unwrap();
+                gas.push(
+                    model
+                        .eos
+                        .recover(conserved.map(|x| x / mesh.cells()[i].volume), b[i])?,
+                );
+                shadow.push(CellState3 {
+                    conserved,
+                    potential: stencil.a[i],
+                    phi: stencil.phi[i][0],
+                });
+            }
+            Ok((shadow, gas))
+        })();
+        let (shadow, gas) = agreed(layout, recovered)?;
+        // Exactly reproduce the serial order, including for non-contiguous
+        // Hilbert cuts. Rotate the accumulator over the common tick grid.
+        let stride = h.clock.ticks() >> (h.schedule.finest + 1);
+        let root = (tick / stride - 1) as usize % layout.rank_count().get();
+        let plan = HaloPlan::new(self.owner.clone(), (0..self.owner.len()).map(|i| (i, root)))?;
+        let inputs = layout.fold_input(&plan, &|i| {
+            let s = self.slot[i].ok_or("budget requested from non-owner")?;
+            let posted: Conservative =
+                std::array::from_fn(|k| h.cells[s].conserved[k] + h.pending[s][k]);
+            if tick % (h.clock.ticks() >> h.schedule.bins[i]) == 0 && posted != cells[s].conserved {
+                return Err("due moving owner still has an open face".into());
+            }
+            let q = gas[stencil.slot(i)];
+            let mut row = [0.; 12];
+            row[0] = i as f64;
+            row[1] = f64::from(tick);
+            row[2..7].copy_from_slice(&posted);
+            row[7..10].copy_from_slice(&q.velocity);
+            row[10] = q.density;
+            row[11] = q.pressure;
+            Ok(row)
+        })?;
+        let fold = Fold {
+            epoch,
+            origin: h.origin,
+            previous: h.bulk,
+            dt,
+            tick,
+        };
+        let packet = layout.exchange(&[root], &|_| {
+            fold.reduce(&inputs).map_err(|e| e.to_string())
+        })?;
+        let reduced = if packet.len() != 1 || (layout.local_rank() != root && !inputs.is_empty()) {
+            Err("invalid moving reduction recipients".into())
+        } else {
+            fold.decode(&packet[0])
+        };
+        let (posted, bulk, minima, auxiliary) = agreed(layout, reduced)?;
+        Ok(Prediction {
+            stencil,
+            shadow,
+            posted,
+            closure: Closure {
+                b,
+                gas,
+                auxiliary,
+                bulk,
+            },
+            minima,
+        })
+    }
+}

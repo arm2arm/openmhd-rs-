@@ -80,11 +80,16 @@ impl Lines {
         Ok(Self(lines))
     }
 
+    pub(super) fn stencil(&self, j: usize) -> &[usize] {
+        let line = &self.0[j];
+        &line.owners[8 - line.width / 2..8 + line.width / 2]
+    }
+
     pub(super) fn traces(
         &self,
         face: usize,
-        gas: &[[f64; 8]],
-        averages: &[[f64; 8]],
+        gas: &(impl std::ops::Index<usize, Output = [f64; 8]> + ?Sized),
+        averages: &(impl std::ops::Index<usize, Output = [f64; 8]> + ?Sized),
         compact: [[f64; 8]; 2],
         slip: f64,
         center: f64,
@@ -132,7 +137,7 @@ fn center_pair([a, b]: [[f64; 8]; 2], fraction: f64) -> [[f64; 8]; 2] {
 
 fn blend_line(
     line: &[usize],
-    averages: &[[f64; 8]],
+    averages: &(impl std::ops::Index<usize, Output = [f64; 8]> + ?Sized),
     base: [[f64; 8]; 2],
     weight: f64,
 ) -> [[f64; 8]; 2] {

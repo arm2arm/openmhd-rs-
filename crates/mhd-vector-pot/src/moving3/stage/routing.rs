@@ -53,6 +53,17 @@ type PacketResult<T> = std::result::Result<T, String>;
 /// Object-safe view, confined to this solver. No communicator enters
 /// a Rayon closure. Layout's local fallback follows the same routing.
 pub(in super::super) trait Transport: Exchange {
+    fn local_rank(&self) -> usize;
+    fn predict_gas(
+        &self,
+        plan: &HaloPlan,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 7]> + Send + Sync),
+    ) -> PacketResult<HaloRows<7>>;
+    fn fold_input(
+        &self,
+        plan: &HaloPlan,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 12]> + Send + Sync),
+    ) -> PacketResult<HaloRows<12>>;
     fn deliver(
         &self,
         plan: &HaloPlan,
@@ -61,6 +72,23 @@ pub(in super::super) trait Transport: Exchange {
 }
 
 impl<L: Layout> Transport for L {
+    fn local_rank(&self) -> usize {
+        self.rank()
+    }
+    fn predict_gas(
+        &self,
+        plan: &HaloPlan,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 7]> + Send + Sync),
+    ) -> PacketResult<HaloRows<7>> {
+        self.halo_rows("moving-gas", plan, compute)
+    }
+    fn fold_input(
+        &self,
+        plan: &HaloPlan,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 12]> + Send + Sync),
+    ) -> PacketResult<HaloRows<12>> {
+        self.halo_rows("moving-fold", plan, compute)
+    }
     fn deliver(
         &self,
         plan: &HaloPlan,
@@ -76,6 +104,7 @@ pub(in super::super) struct Route<'a> {
     pub cells: &'a [usize],
     pub incident: &'a Incident,
     pub tick: u32,
+    pub stencil: Option<&'a super::stencil::Stencil>,
 }
 
 fn pack(j: usize, tick: u32, solution: distributed::Solution) -> PacketResult<Row> {
@@ -145,7 +174,10 @@ impl Route<'_> {
         if self.cells.len() != mesh.cells().len() || mesh.faces().len() as u64 > 1 << 53 {
             return Err("incompatible moving face catalogue".into());
         }
-        let producers = distributed::owners(mesh, self.transport)?;
+        let producers = match self.stencil {
+            Some(s) => s.producers.clone(),
+            None => distributed::owners(mesh, self.transport)?,
+        };
         let plan = HaloPlan::new(
             producers,
             mesh.faces().iter().enumerate().flat_map(|(j, f)| {

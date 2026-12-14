@@ -236,6 +236,42 @@ impl SmoothVelocity3 {
         }
         Err(AuxiliaryError3::AuxiliaryTransitionUnresolved)
     }
+    /// Communicate only deposited values. The finite differences are
+    /// deterministic and use precisely the same order on every rank.
+    pub(crate) fn values(&self) -> impl Iterator<Item = Vec3> + '_ {
+        self.corners.iter().map(|j| j.derivatives[0])
+    }
+    /// A temporary field for stage sampling, never a published closure.
+    pub(crate) fn from_deposit(
+        lengths: Vec3,
+        origin: Vec3,
+        intervals: usize,
+        values: &[Vec3],
+    ) -> Result<Self, AuxiliaryError3> {
+        if ![1, 2, 4].contains(&intervals)
+            || values.len() != intervals.pow(3)
+            || !values.iter().flatten().all(|v| v.is_finite())
+            || !origin.iter().all(|x| x.is_finite())
+            || !lengths.iter().all(|&x| x.is_finite() && x > 0.)
+        {
+            return Err(AuxiliaryError3::InvalidInput);
+        }
+        let corners = differences(values, intervals, lengths.map(|l| l / intervals as f64));
+        if !corners
+            .iter()
+            .flat_map(|j| j.derivatives.iter().flatten())
+            .all(|v| v.is_finite())
+        {
+            return Err(AuxiliaryError3::NonFinite);
+        }
+        Ok(Self {
+            lengths,
+            origin,
+            intervals,
+            corners,
+            attempts: Vec::new(),
+        })
+    }
     pub fn intervals(&self) -> usize {
         self.intervals
     }
