@@ -338,7 +338,12 @@ mod tests {
         ] {
             assert!(law(m, 1)?.unpack(&fine).is_err());
         }
+        let dense = law("drift-linear-g8p16d16-sub2", 1)?.pack(b"dense");
+        assert!(law("drift-linear-g8p16-sub2", 1)?.unpack(&dense).is_err());
         for m in [
+            "fixed-linear-g8p16d16",
+            "fixed-linear-g4p16d16-sub2",
+            "fixed-linear-g8p16d32-sub2",
             "fixed-constant-g8p4",
             "fixed-linear-g16p16",
             "fixed-linear-g8p8-x",
@@ -367,6 +372,40 @@ mod tests {
         window(&mut gas, &mut dm, &mesh, "live", 0, Some(&law))?;
         assert_eq!(gas.synchronized().time(), H);
         Ok(())
+    }
+
+    #[test]
+    fn denser_particle_lattice_leaves_the_gas_unchanged() -> Result<()> {
+        let control = smooth::Smooth::parse("fixed-spectral-g8p8-sub2")?;
+        let (gas, points) = control.initial(H)?;
+        let mut first = None;
+        for (method, force_side) in [
+            ("fixed-spectral-g8p8d16-sub2", 8),
+            ("fixed-spectral-g8p16d16-sub2", 16),
+        ] {
+            let case = smooth::Smooth::parse(method)?;
+            assert_eq!(case.force_side, force_side);
+            let (copy, dense) = case.initial(H)?;
+            assert_eq!(dense.len(), 4096);
+            assert!((dense.iter().map(Particle::mass).sum::<f64>() - 1.).abs() < 1e-12);
+            let bytes = checkpoint(&copy, &dense, None, 0)?;
+            assert_eq!(bytes, checkpoint(&gas, &dense, None, 0)?);
+            assert!(joint::resume_with_count(&bytes, 0, 0., points.len()).is_err());
+            let wrong = checkpoint(&copy, &points, None, 0)?;
+            assert!(joint::resume_with_count(&wrong, 0, 0., dense.len()).is_err());
+            if let Some(previous) = &first {
+                assert_eq!(&bytes, previous);
+            } else {
+                first = Some(bytes);
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn particle_refinement_runs_both_pm_resolutions_through_restart() -> Result<()> {
+        run_smooth("fixed-spectral-g8p8d16-sub2", 1)?;
+        run_smooth("drift-linear-g8p16d16-sub2", 1)
     }
 
     #[test]
