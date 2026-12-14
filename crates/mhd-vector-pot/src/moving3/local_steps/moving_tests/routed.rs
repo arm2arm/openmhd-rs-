@@ -42,7 +42,12 @@ impl Layout for Fault {
     {
         let mut rows = LocalLayout(self.ranks()).halo_rows(stage, plan, compute)?;
         match (stage, self.0.get()) {
-            ("moving-face", "missing") | ("moving-history", "lost") => {
+            ("output-cells", "writer mass") => rows.get_mut(&0).unwrap()[3] = 0.,
+            ("output-faces", "writer tensor") => rows.get_mut(&0).unwrap()[N - 1] = f64::NAN,
+            ("output-cells", "writer cell")
+            | ("output-faces", "writer face")
+            | ("moving-face", "missing")
+            | ("moving-history", "lost") => {
                 rows.remove(&0);
             }
             ("moving-face", "clock") | ("moving-history", "late") => {
@@ -118,5 +123,46 @@ fn bad_routed_advance_and_history_preserve_the_right_checkpoint() -> Result<()> 
         assert_eq!(run.advance()?, serial.advance()?);
     }
     assert_eq!(run.checkpoint_bytes(&[])?, serial.checkpoint_bytes(&[])?);
+    Ok(())
+}
+
+#[test]
+fn single_writer_rejects_bad_rows_and_matches_the_native_image() -> Result<()> {
+    let layout = Fault(Cell::new(""));
+    for routed in [false, true] {
+        let mut serial = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;
+        let start = serial.checkpoint_bytes(b"output")?;
+        let source = MovingSteps3::from_checkpoint(&start)?.0;
+        let mut run = if routed {
+            source.distribute_routed(&layout, None)?
+        } else {
+            source.distribute(&layout)?
+        };
+        assert_eq!(run.checkpoint_on_rank(b"output", 0)?.unwrap(), start);
+        assert!(run.checkpoint_on_rank(b"output", 1).is_err());
+        while !serial.is_finished() {
+            let event = serial.advance()?;
+            assert_eq!(event, run.advance()?);
+            if !event.event.synchronized {
+                let errors = if routed {
+                    &["writer cell", "writer mass", "writer face", "writer tensor"][..]
+                } else {
+                    &["writer cell", "writer mass"][..]
+                };
+                for &bad in errors {
+                    layout.0.set(bad);
+                    assert!(run.checkpoint_on_rank(b"output", 0).is_err(), "{bad}");
+                }
+                layout.0.set("");
+                run.rebalance()?;
+            }
+            let bytes = serial.checkpoint_bytes(b"changed metadata")?;
+            assert_eq!(
+                run.checkpoint_on_rank(b"changed metadata", 0)?.unwrap(),
+                bytes
+            );
+            assert_eq!(run.checkpoint_bytes(b"changed metadata")?, bytes);
+        }
+    }
     Ok(())
 }

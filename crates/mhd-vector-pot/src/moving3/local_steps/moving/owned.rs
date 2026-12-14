@@ -5,6 +5,7 @@
 use super::*;
 mod balance;
 mod history;
+mod output;
 pub(super) use balance::Placement;
 pub use balance::{BalancePolicy3, BalanceReport3};
 use parallel::{
@@ -263,28 +264,38 @@ impl CellMap {
             check(h, i, &row)?;
             rows.push(row);
         }
-        let mut full = h.clone();
-        let measures = if self.incident.is_some() {
-            let (samples, measures) = self.restore_faces(h, metric, &mut readers)?;
-            full.face_sample = samples;
-            Some(measures)
+        let records = if self.incident.is_some() {
+            Some(self.restore_faces(h, metric, &mut readers)?)
         } else {
             None
         };
         for r in readers {
             r.finish()?;
         }
-        install(&mut full, &rows);
-        full.encode(witness);
-        if let Some(rows) = measures {
-            witness.float(metric.max_gcl);
-            for r in rows {
-                witness.floats(&r);
-            }
-        } else {
-            metric.encode(witness);
-        }
+        encode_witness(h, metric, &rows, records, witness);
         Ok(())
+    }
+}
+
+fn encode_witness(
+    h: &Hierarchy,
+    metric: &MovingMetric,
+    rows: &[Row],
+    records: Option<history::Records>,
+    witness: &mut Encoder,
+) {
+    let mut full = h.clone();
+    install(&mut full, rows);
+    if let Some((samples, rows)) = records {
+        full.face_sample = samples;
+        full.encode(witness);
+        witness.float(metric.max_gcl);
+        for r in rows {
+            witness.floats(&r);
+        }
+    } else {
+        full.encode(witness);
+        metric.encode(witness);
     }
 }
 

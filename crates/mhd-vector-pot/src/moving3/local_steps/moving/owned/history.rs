@@ -4,10 +4,10 @@ use super::*;
 use stage::routing::Incident;
 
 // One left-cell writer per face for native output or changing subscribers.
-type History = [f64; 38];
+pub(super) type History = [f64; 38];
 pub(super) type Records = (Vec<FaceSample>, Vec<metric::MetricRow>);
 
-fn encode(
+pub(super) fn encode(
     h: &Hierarchy,
     metric: &MovingMetric,
     incident: &Incident,
@@ -28,7 +28,7 @@ fn encode(
     Ok(row)
 }
 
-fn decode(
+pub(super) fn decode(
     h: &Hierarchy,
     metric: &MovingMetric,
     j: usize,

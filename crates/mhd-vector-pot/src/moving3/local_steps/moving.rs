@@ -268,6 +268,28 @@ impl MovingSteps3 {
         metadata: &[u8],
         ranks: Option<&dyn parallel::layout::Exchange>,
     ) -> Result<Vec<u8>> {
+        self.encode_checkpoint(metadata, |t, witness| {
+            if let Some(map) = &t.map {
+                map.checkpoint(
+                    ranks.ok_or("missing checkpoint layout")?,
+                    &t.h,
+                    &t.metric,
+                    witness,
+                )?;
+            } else {
+                t.h.encode(witness);
+                t.metric.encode(witness);
+            }
+
+            Ok(())
+        })
+    }
+
+    fn encode_checkpoint(
+        &self,
+        metadata: &[u8],
+        write_pending: impl FnOnce(&Trial, &mut Encoder) -> Result<()>,
+    ) -> Result<Vec<u8>> {
         let mut w = Encoder::new();
         w.bytes(&self.parent.checkpoint_bytes(metadata)?);
         w.float(self.end);
@@ -294,17 +316,7 @@ impl MovingSteps3 {
                 t.h.tick / (t.h.clock.ticks() >> (t.h.schedule.finest + 1)),
             ));
             let mut witness = Encoder::new();
-            if let Some(map) = &t.map {
-                map.checkpoint(
-                    ranks.ok_or("missing checkpoint layout")?,
-                    &t.h,
-                    &t.metric,
-                    &mut witness,
-                )?;
-            } else {
-                t.h.encode(&mut witness);
-                t.metric.encode(&mut witness);
-            }
+            write_pending(t, &mut witness)?;
             w.bytes(&witness.finish());
         }
         Ok(seal(FORMAT, &w.finish()))
