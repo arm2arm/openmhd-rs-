@@ -119,6 +119,20 @@ impl AdaptiveSteps3 {
             .advance_kdk_resolving_events(dt, limits, force, record, review)
     }
 
+    /// Retain the accepted face history through certified changes of
+    /// neighbours. The allocator and cell ownership stay fixed until sync.
+    pub fn advance_kdk_with_event_transfers(
+        &mut self,
+        dt: f64,
+        limits: CertifiedEventLimits3,
+        force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
+        record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
+        review: impl FnMut(&EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
+    ) -> Result<(MovingKdk3<MovingAdvance3>, MovingTransfers3)> {
+        self.inner
+            .advance_kdk_with_event_transfers(dt, limits, force, record, review)
+    }
+
     /// As in MovingSteps3, with additional agreement on the adaptive
     /// allocator, selection seed and edit epoch before the opening kick.
     pub fn advance_kdk_with_distributed_faces(
