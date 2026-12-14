@@ -1,0 +1,107 @@
+{
+  "first": {
+    "archive_verification_sha256": "6c1847f28437731325ab4133d1088ec3d502db5831ec04ed1da2a4dcf51e7819",
+    "source": "d3698ac43ee9398d698c67f56ac51c9bebfad82d",
+    "workspace": {
+      "commands": [
+        [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        [
+          "cargo",
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        [
+          "cargo",
+          "test",
+          "--workspace",
+          "--locked",
+          "--no-fail-fast"
+        ]
+      ],
+      "cpu": 8,
+      "created": "2026-12-14T14:50:50.168995+00:00",
+      "ignored": 10,
+      "log_sha256": "1b70fca95205be8d293a293c7cd35bae8790b60cfccb5ac9a90c5b7b9473e51c",
+      "machine": "x86_64",
+      "memory": "12GiB",
+      "passed": 937,
+      "python": "3.11.6",
+      "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)",
+      "snapshot_sha256": "d48a05c6605967cd7a546dfcdd5eb4f45b35836733249d691380d6c064ff2e83",
+      "test_profile": {
+        "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS": "true",
+        "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+        "CARGO_PROFILE_TEST_OVERFLOW_CHECKS": "true"
+      }
+    }
+  },
+  "second": {
+    "binary": "1eb47acbc5df090d89233973b59dcf8bd61944d838a84c66167baf9ad75bc42c",
+    "independent_controls": {
+      "log_sha256": "f40d72bf3c7f2f72d7502f2e4bce6711cf3cff7629bd4f576dfdc44fce01868e",
+      "tests": 12
+    },
+    "paired": {
+      "commands": [
+        [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "cosmology",
+          "--example",
+          "adaptive-gravity"
+        ],
+        [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "cosmology",
+          "--lib",
+          "--example",
+          "adaptive-gravity",
+          "--no-fail-fast"
+        ],
+        [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--release",
+          "-p",
+          "cosmology",
+          "--example",
+          "adaptive-gravity",
+          "--",
+          "-D",
+          "warnings"
+        ]
+      ],
+      "cpu": 8,
+      "created": "2026-12-14T15:11:36.458675+00:00",
+      "ignored": 0,
+      "log_sha256": "820b489c048915fd6db0f9740c2e4ed9c428e2edef6af7652e5c50d4c530e530",
+      "machine": "x86_64",
+      "memory": "12GiB",
+      "passed": 52,
+      "python": "3.11.6",
+      "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)",
+      "snapshot_sha256": "524204ee146bf2a116d3ba54292b5de37fe735d8ada180968113486cf766c86f",
+      "test_profile": {}
+    },
+    "source": "a24a57ec4ea116a5ae59a3ec57b35ed31fcd1ca8"
+  },
+  "service": "REANA"
+}

@@ -85,6 +85,19 @@ continuum mode separately. Stop refinement of a case if its periodic
 mass-weighted mean log(P/ρ^γ) falls by more than 1e-10 in any step.
 This experiment does not qualify adaptive collapse or local gravity.
 
+Use the [clock amendment](../benchmarks/m4/adaptation/volume/work/flux/refine/CLOCKS.md)
+for the comparison with 8³ live particles. Preserve the 12 original
+8³ gas failures. Replay them with the original four-tick requirement.
+For the second series use the same particle sample across both gas
+resolutions, force grids, motions, timesteps and all three force
+rules. Require two complete mixed windows for N gas cells per
+gravity interval, eight ticks, 10N transfers and 4N transfers between
+different clocks. Verify the count on each periodic face. Require
+slab integration and the change in volume weights to agree within
+1e−12 absolute. Check both the sampled and smooth initial potentials
+against the independent Fourier prediction. Retain the entropy stop
+for each case and repeat the joint restart at the same physical time.
+
 The [historical HLL completion study](M1_HLL_RESULTS.md) passes the complete loop/shock/vortex packet but fails irregular-wave convergence; the matched profile also fails irregular-wave convergence. The compact derivative experiment also fails wave order (1.64016) and two standing-wave boost pairs.
 
 ## General-component operator/coupling packet (issue #6)

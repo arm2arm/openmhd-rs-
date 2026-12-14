@@ -1,0 +1,242 @@
+{
+  "archive": "bb0b5070e2d415e465fe8255517f69a89ec76bc6bce732facd804f3094237ffb",
+  "binary": "940033c461406bb15f9972858ffcab4f35c10f1e92f83e836796a4b6db41ac6b",
+  "cases": {
+    "drift-constant-g4p16-1": {
+      "report": "aed18e2cc835e162cb403eb130af5f689d3bfe82c48abca5d9f5cd28d843a7de",
+      "status": "passed",
+      "trace": "093a665487208034a33c13003370c890bc61064c93200b0caefd9363f84131a8"
+    },
+    "drift-constant-g4p16-2": {
+      "report": "152fcb2f8f742168f34f27341f23d0b4f1e85d20841453f2d56cbd74d7ce9370",
+      "status": "passed",
+      "trace": "76e5bc366dd1936084b45f5a8e25f466b81a3355913e4c8a2377e03c3462328d"
+    },
+    "drift-constant-g4p8-1": {
+      "report": "216a019e43c338b289b55efe75bcc1795c85036707cb1e215482d73b5df5b8ff",
+      "status": "passed",
+      "trace": "cf1dbad959e3fc641aab632e13735debb68fd7443c5097127cf07da2ccb00a60"
+    },
+    "drift-constant-g4p8-2": {
+      "report": "50d09fa64ce81c33512441362bbd22ea2c7a1183ad1df28c9e213de0d059b851",
+      "status": "passed",
+      "trace": "a40472ede94d831ab71c8b5f7b3fcdec5769622990510488504b4478ce411417"
+    },
+    "drift-constant-g8p16-1": {
+      "reason": "two gas clocks",
+      "status": "failed",
+      "trace": "eed42678938a573ae52e368c40266e5e6b8c8b2ae0e46d7426397a54e497ec62"
+    },
+    "drift-constant-g8p8-1": {
+      "reason": "two gas clocks",
+      "status": "failed",
+      "trace": "d00dabb31883072a3c8dd787090ffb9c236f34978960fd5304cd4af43f7d56a9"
+    },
+    "drift-linear-g4p16-1": {
+      "report": "2ea1df175d664966f148c8df89e6240b868b1cb4a6893c27226d9446ffd6163e",
+      "status": "passed",
+      "trace": "50085756802e2baa5f7ce7d358f73644d58b7165390bb67ad64f2408a40a56a7"
+    },
+    "drift-linear-g4p16-2": {
+      "report": "380ee541c032096029f13a19b82569acf1f39c48f4843317dca521ef2462d92a",
+      "status": "passed",
+      "trace": "2c4481fa9ef48db9d650d16b4add7097d1721d4df003081d4d00d5d715613016"
+    },
+    "drift-linear-g4p8-1": {
+      "report": "56c5dd0c236f876fc340efae603385a8aa6d28a64e7d16ec26029ae4d45da043",
+      "status": "passed",
+      "trace": "e9cf984e8ddf2a21b2d7a860d8579c53447c2bfaae69a2e99fb48dd6dbf1903c"
+    },
+    "drift-linear-g4p8-2": {
+      "report": "60909ab2ffa5d494e3dcdbe63f2615fce2de26943b05f7ba27126492e71cb6ae",
+      "status": "passed",
+      "trace": "d29f628eccbce744f6d43a2abfc0ee53ded03bcf9f6b9fe95fbef1f216bd63ed"
+    },
+    "drift-linear-g8p16-1": {
+      "reason": "two gas clocks",
+      "status": "failed",
+      "trace": "7174698473c0fbd388e00931175737e67acac4064053ddcd810a2df4955c7a02"
+    },
+    "drift-linear-g8p8-1": {
+      "reason": "two gas clocks",
+      "status": "failed",
+      "trace": "b780b7aa489b29787ff380e52513dcc839d3f385a838d3c82c96ed1abb8b6eb4"
+    },
+    "drift-spectral-g4p16-1": {
+      "report": "00def94c8d5114e3b9aa0d4a1668d9f45a6eaadc9804dd987fddc71060738b39",
+      "status": "passed",
+      "trace": "0d66dd42495ab8af6fe4353fbb5b2675e1b8a7c47c61ded9aed6157ac9b51ab1"
+    },
+    "drift-spectral-g4p16-2": {
+      "report": "6a5a4ba185e1c7b34205167e7143f27db7a6b4a59a9c9e84d4c32c837beef105",
+      "status": "passed",
+      "trace": "76fcb6cba7dedef86224b5ca406f2baf37bbdbaf522267af9dd393798af9c452"
+    },
+    "drift-spectral-g4p8-1": {
+      "report": "01886d8b28fb16bf732c76a85fd772dfdf70e81ca2c4523984ee5646652f4cfb",
+      "status": "passed",
+      "trace": "40e2bf34042acbfb91f6bf074ee6ce9581f2bb790c7e152d5b86b8d48b37d3ba"
+    },
+    "drift-spectral-g4p8-2": {
+      "report": "c0f3a0b1213d99454fd0b40d76d827ea584631933d76cf36cb1715c937dfc587",
+      "status": "passed",
+      "trace": "13563e99fd81d85c3893c172c7bd7f44080a3c78e75f0dbda46dd4ac4f91cc02"
+    },
+    "drift-spectral-g8p16-1": {
+      "reason": "two gas clocks",
+      "status": "failed",
+      "trace": "e3c764eec73d610db4987fef04dd8ecb31676bc3e2846f41cd5f6a46ff7bd7c4"
+    },
+    "drift-spectral-g8p8-1": {
+      "reason": "two gas clocks",
+      "status": "failed",
+      "trace": "4c042e21397ec6083a2ee0767f63bfa6908d80ba79805ff88f720c420f1a977c"
+    },
+    "fixed-constant-g4p16-1": {
+      "report": "8941d3d245963933a219a923487f44ce15f2afe9de947e213b4e250454cc9321",
+      "status": "passed",
+      "trace": "451c575583d296e6fff13df0ddfcf6a91e276833f858ce8271b5f99740d07ea7"
+    },
+    "fixed-constant-g4p16-2": {
+      "report": "7ce3631a29b085fcc7bfb6ff44d4185127822404fb83f158558909eb00ff532c",
+      "status": "passed",
+      "trace": "d492e775b4090ea520ca7589ffc00a272ee658ddff31af65d9aa7a9e31fee9c1"
+    },
+    "fixed-constant-g4p8-1": {
+      "report": "77b51946989cf2c3f177f7e816d2cdfe585a39001132cf1f0e341f3c56e6a5df",
+      "status": "passed",
+      "trace": "441328de2d2836160a44c9060b33d0113a6b192ec2b67dcf09e5ba86d239cd58"
+    },
+    "fixed-constant-g4p8-2": {
+      "report": "f5c5dfdb69f88468e5a8d91655ea3e195f5509a54f102bb216d46048aa4eadda",
+      "status": "passed",
+      "trace": "69147889c077b1f2d0fbd1ac672793b72de98ba207bb836b926a920d3ca4b86e"
+    },
+    "fixed-constant-g8p16-1": {
+      "reason": "two gas clocks",
+      "status": "failed",
+      "trace": "38d22ef3b88ac4d8e95164c4df073668aba997f2344f6cdb3c07c83e5d3d3359"
+    },
+    "fixed-constant-g8p8-1": {
+      "reason": "two gas clocks",
+      "status": "failed",
+      "trace": "f98c9eb2c7e83f6840f63301cb2143f9b1d1c2bce2d4ba2fa07cda20d1168f1b"
+    },
+    "fixed-linear-g4p16-1": {
+      "report": "925d498ae05c99464c16e08438d75502189525210d01e26dada1ac3e16f6e785",
+      "status": "passed",
+      "trace": "559cd24cd7be6e3ac01b26213a8ae4096dcdd006dee77e7da7315168ee6ac4b1"
+    },
+    "fixed-linear-g4p16-2": {
+      "report": "85652f577d7b055d215a47e834a73ed3233199e47c03e6790c57cdf8d9c86e1c",
+      "status": "passed",
+      "trace": "2151302b60b91e88a7d8586050b8381be644c3d77faa11adc9e43c92fd9e2e7d"
+    },
+    "fixed-linear-g4p8-1": {
+      "report": "d1b95fce8f66e40f1de449d7bd00119f35f6a5c641d823d1d24d6847ab3f9d0f",
+      "status": "passed",
+      "trace": "245b3cf2ffd4b0fe73ee9ff1713723616a044d48e2ceebf018f014b07921cdf1"
+    },
+    "fixed-linear-g4p8-2": {
+      "report": "c9f9d0204c0f4c1308e968ae453e9f4fa8ab2d608d8dc68d18fb782331901cc5",
+      "status": "passed",
+      "trace": "3ddc561d8863b89a89be13330ef8ab31c709f8a6bdfcb1b382ead0ae75c98778"
+    },
+    "fixed-linear-g8p16-1": {
+      "reason": "two gas clocks",
+      "status": "failed",
+      "trace": "0cea5beedc09895f65cc676fcbad4dd75d7a64ceb5d2b11a6165a81802e5dbca"
+    },
+    "fixed-linear-g8p8-1": {
+      "reason": "two gas clocks",
+      "status": "failed",
+      "trace": "b1b5edda533ba1c8235c4c44dadd40fd21662220d50131a34b279bcf57ddfa8b"
+    },
+    "fixed-spectral-g4p16-1": {
+      "report": "c76f9ca3f1bbe5001219ec99944bf6d46ad68f7aa2be72e3fc545bdc185df25c",
+      "status": "passed",
+      "trace": "daef320558402cd29b2b3b0782574b0a4f01788edad0473baed22f6c8081c367"
+    },
+    "fixed-spectral-g4p16-2": {
+      "report": "e2e8ff14d7fb36756f4dc321aff7eb8b20a5ff32bd31a514df0814f61944574c",
+      "status": "passed",
+      "trace": "3587dcaf384b284185ae2d92fe0f783e30324618ed9f280caca37a6a80aafb8d"
+    },
+    "fixed-spectral-g4p8-1": {
+      "report": "1800e21003792d53df2eedd5db8bc8dd77dfd175c6a336e75563e8c45bd51ab5",
+      "status": "passed",
+      "trace": "3e410569ef6f83d7bf512cee596d91def78c53667aeac61df75ca03260ad738c"
+    },
+    "fixed-spectral-g4p8-2": {
+      "report": "38c2ab5c890dae59dde23dad355a94b69569b54757872dafa5bf722f156f1d00",
+      "status": "passed",
+      "trace": "5e186d867165faf34a741e860da3e3198d1de75a5c2be646b824fcf1b5e5f945"
+    },
+    "fixed-spectral-g8p16-1": {
+      "reason": "two gas clocks",
+      "status": "failed",
+      "trace": "bffd4e10845eeba2abd0556ad57c2d8cc50c35ad8b78ebc495292ccee37ec1f3"
+    },
+    "fixed-spectral-g8p8-1": {
+      "reason": "two gas clocks",
+      "status": "failed",
+      "trace": "619e95eb77ac48ff0360587c4cdf6b1339e6527d01fb2a4f370450f29cb9cf65"
+    }
+  },
+  "checker": "1115e4c1e07ccfc27472e588a35cecf13b0c81be",
+  "protocol": "4cee08cc67af49564025ec070e752b6b67d5b065",
+  "service": "REANA",
+  "source": "d3698ac43ee9398d698c67f56ac51c9bebfad82d",
+  "tests": {
+    "paired": {
+      "commands": [
+        [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "cosmology",
+          "--example",
+          "adaptive-gravity"
+        ],
+        [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "cosmology",
+          "--lib",
+          "--example",
+          "adaptive-gravity",
+          "--no-fail-fast"
+        ],
+        [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--release",
+          "-p",
+          "cosmology",
+          "--example",
+          "adaptive-gravity",
+          "--",
+          "-D",
+          "warnings"
+        ]
+      ],
+      "cpu": 8,
+      "created": "2026-12-14T14:50:30.486748+00:00",
+      "ignored": 0,
+      "log_sha256": "8a3e7d6b0f4241b1530eff48c6e82e32e6c1bff469f27cb18c0eba8ee1731959",
+      "machine": "x86_64",
+      "memory": "12GiB",
+      "passed": 51,
+      "python": "3.11.6",
+      "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)",
+      "snapshot_sha256": "d48a05c6605967cd7a546dfcdd5eb4f45b35836733249d691380d6c064ff2e83",
+      "test_profile": {}
+    }
+  }
+}

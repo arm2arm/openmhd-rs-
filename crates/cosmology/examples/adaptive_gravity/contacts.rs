@@ -195,13 +195,37 @@ fn window(
     {
         return Err("unexpected hydro or force staging".into());
     }
-    if live.is_some_and(|law| law.smooth.is_some()) {
+    if let Some(case) = live.and_then(|law| law.smooth) {
+        if case.subcycle && report.events.len() != 8 {
+            return Err("expected two mixed hydro windows".into());
+        }
         let mut mixed = 0;
         let mut gcl = 0_f64;
-        for event in &report.events {
+        for (j, event) in report.events.iter().enumerate() {
             let MovingAdvance3::Tick(tick) = event else {
                 return Err("unplanned transition in smooth control".into());
             };
+            if case.subcycle {
+                let e = &tick.event;
+                let n = case.gas_side.pow(3);
+                let phase = j % 4 + 1;
+                let counts = match phase {
+                    2 => (n / 2, 2 * n, n),
+                    4 => (n, 3 * n, n),
+                    _ => (0, 0, 0),
+                };
+                if e.synchronized != (phase == 4)
+                    || e.cells_per_bin != [n / 2, n / 2, 0, 0]
+                    || e.tick * 4 != e.ticks * phase as u32
+                    || (
+                        e.committed_cells,
+                        e.committed_faces,
+                        e.committed_mixed_faces,
+                    ) != counts
+                {
+                    return Err("unexpected subcycled cell or face clocks".into());
+                }
+            }
             mixed += tick.event.committed_mixed_faces;
             if !tick.max_gcl.is_finite() || tick.max_gcl > 1e-10 {
                 return Err("smooth geometric closure".into());
