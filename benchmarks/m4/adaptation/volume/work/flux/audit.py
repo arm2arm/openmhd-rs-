@@ -15,7 +15,7 @@ from verify import H, TOL, apply, delta, dot, numbers, require, rms, sha, totals
 METHODS = ("spectral", "constant", "linear")
 MOTIONS = ("fixed", "drift")
 LEVELS = (1, 2)
-SOURCE = "07a77757fd4913b70397106012ec3108a4ca89c5"
+SOURCE = "90b15e9ce7bdc9d6a082b684c65207e043595f8c"
 DATA = HERE.parents[5]/"tests/reference/m4_face_work"/SOURCE[:10]
 
 
@@ -67,9 +67,21 @@ class Audit:
             self.check("gas acceleration" if own == "gg" else "particle acceleration",
                        [x[field+k]-a[own][i][k]-a[cross][i][k] for i, x in enumerate(rows) for k in AXES])
         self.check("pair acceleration", [p[10+k]-a["dd"][i][k] for i, p in enumerate(dm) for k in AXES])
+        def net(tag, rows, k):
+            return fsum(x[0]*v[k] for x, v in zip(rows, a[tag], strict=True))
+
         for k in AXES:
-            net = lambda tag, rows: fsum(x[0]*v[k] for x, v in zip(rows, a[tag], strict=True))
-            self.check("reciprocal force", [net("gg", gas), net("dd", dm), net("gd", gas)+net("dg", dm)])
+            self.check("reciprocal force", [net("gg", gas, k), net("dd", dm, k),
+                                            net("gd", gas, k)+net("dg", dm, k)])
+            self.check("measured momentum", [fsum(x[0]*x[5+k] for x in gas)+fsum(x[0]*x[7+k] for x in dm)])
+        if method != "spectral":
+            phi = [gather(row, frame["pd"]) for row in frame["w"]]
+            for k in AXES:
+                density = [row[k+1]/V for row in gas]
+                transferred = fsum(interp(density, i, k, method)*(phi[shift(i, k, 1)]-phi[i])*DX**2
+                                   for i in range(N))
+                self.check("sample adjoint", [transferred+fsum(row[k+1]*v[k]
+                                                for row, v in zip(gas, a["gd"], strict=True))])
         return frame
 
     def heat(self, gas, field):
@@ -192,7 +204,7 @@ class Trace:
 
     def transfer(self, audit, index, dt, speed):
         i, count, mixed, gcl = numbers(self.take("SMOOTH"), 4)
-        require(i == index and count == 2 and mixed > 0 and 0 <= gcl <= TOL, "two gas clocks")
+        require((i, count, mixed) == (index, 2, 2*N) and 0 <= gcl <= TOL, "two gas clocks")
         i, event, width, posts, err = numbers(self.take("TRANSFERS"), 5)
         require((i, event, width, err) == (index, 0, 3*N, 0.), "smooth contacts")
         field = self.block("MAGNETIC", 6)
@@ -228,6 +240,7 @@ def measure(text, case, n):
     header = trace.take("WAVE")
     require(header[:2] == [case, str(n)] and numbers(header[2:], 1) == [dt], "case or step")
     start, particles, div = trace.endpoint(0, dt)
+    audit.check("constant field divergence", div)
     frames = [div]
     intervals = []
     previous = None
@@ -263,6 +276,7 @@ def measure(text, case, n):
             end, particles, div = trace.endpoint(i+1, dt)
             audit.check("endpoint", delta(end, after)+[x-y for p, q in zip(particles, final)
                                                        for x, y in zip(p, q[1:7])])
+            audit.check("constant field divergence", div)
             frames.append(div)
     require(next(trace.rows, None) is None, "trailing records")
     sums = {k: fsum(row[k] for row in intervals) for k in intervals[0]}

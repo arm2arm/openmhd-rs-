@@ -19,7 +19,7 @@ key="$case_name-$level"
 sha256sum --strict --quiet -c records.sha256
 cd "$build"
 sha256sum --strict --quiet -c inputs.sha256 binary.sha256 controls.sha256
-test "$(cat revision)" = "07a77757fd4913b70397106012ec3108a4ca89c5"
+test "$(cat revision)" = "90b15e9ce7bdc9d6a082b684c65207e043595f8c"
 cd ..
 source "$build/ohpc.sh"
 cd "$here"
