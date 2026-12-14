@@ -1,0 +1,29 @@
+{
+  "native_executed": false,
+  "original": {
+    "window36": {
+      "bytes": 571,
+      "sha256": "589e6d20ff743b01a6a6cc1787ae2a9d28f4929b321699bb03261eb850475807"
+    },
+    "window37": {
+      "bytes": 571,
+      "sha256": "0245bb0030ffbca660681e8d44c8174f330c394fba2b5c8ff498f6c240925744"
+    }
+  },
+  "passed": true,
+  "translated": {
+    "standing-0": {
+      "bytes": 3197,
+      "sha256": "c7fe96494bb1cdcbe0cff7df344a2104efbc252042f666aa1affeb9004f5ab75"
+    },
+    "standing-1": {
+      "bytes": 3197,
+      "sha256": "bf745ae7689a29812002cccbd693f41ec46c55bc97c2f9ee2daa51a1979e2f4e"
+    },
+    "standing-2": {
+      "bytes": 3197,
+      "sha256": "12d3d1bbaebead15a18682ed0374e446e9793038c7abfe34a58273ca241a2c48"
+    }
+  },
+  "wave": "standing"
+}

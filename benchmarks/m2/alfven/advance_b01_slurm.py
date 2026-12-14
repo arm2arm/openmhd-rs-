@@ -180,7 +180,8 @@ def rounded_chart_candidate(root):
 
 def prepare(previous, wave, destination, *, exact_rounding=False, review_workers=None,
             case_directories=None, reuse_vertex_supports=False, rounded_chart=None, reviewer_source=None,
-            integer_moment_reader=None, stdout_compression_proof=None, strong_boost_review=None):
+            integer_moment_reader=None, stdout_compression_proof=None, strong_boost_review=None,
+            translated_cover_proof=None):
     submitted = read(previous / "submissions.json")
     require(submitted["plan"] == file_pin(previous / "prepared.json"), "original prepared B01 window")
     jobs = submitted["jobs"]
@@ -204,6 +205,18 @@ def prepare(previous, wave, destination, *, exact_rounding=False, review_workers
     comparisons = [deforming_pair(reports[0], reports[boost]) for boost in (1, 2)]
     end = reports[0]["final"]["time"]
     passed = all(pair["passed"] is True for pair in comparisons)
+    cover = None
+    if passed and end != END:
+        plans = [read(frame[0] / "inputs/review-plan.json") for frame in frames]
+        if translated_cover_proof is not None or any("translated_cover" in plan for plan in plans):
+            from adopt_translated_cover import select_cover
+
+            require(not exact_rounding and not reuse_vertex_supports
+                    and all(option is None for option in (review_workers, rounded_chart, reviewer_source,
+                                                         integer_moment_reader, stdout_compression_proof,
+                                                         strong_boost_review)),
+                    "translate the cover separately from other B01 changes")
+            cover = select_cover(translated_cover_proof, frames, plans, wave, window)
     if rounded_chart is not None:
         require(re.fullmatch(r"[0-9a-f]{40}", reviewer_source or "")
                 and first_mode == RESOLVED_LIMITERS_CHECKPOINT_MODE and window == ROUNDED_CHART_FIRST_WINDOW - 1
@@ -259,12 +272,14 @@ def prepare(previous, wave, destination, *, exact_rounding=False, review_workers
         decision["stdout_packer"] = packer
     if strong is not None:
         decision["strong_boost_review"] = strong
+    if cover is not None:
+        decision["translated_cover"] = cover.receipt
     write(destination / "parent-window.json", decision)
     if not passed or end == END:
         return decision
 
     cases = {}
-    for label, (old, output, report, verified, _) in zip(labels, frames):
+    for label, (old, output, report, verified, _), old_plan in zip(labels, frames, plans):
         case = dict(report["case"], parent_sha256=verified["checkpoint"]["sha256"], window=window+1)
         boost = case["boost"]
         case["args"] = [RESOLVED_WINDOW_MODES[first_mode], wave, "catalog.txt", "4", "128", "8",
@@ -281,7 +296,7 @@ def prepare(previous, wave, destination, *, exact_rounding=False, review_workers
         shutil.copyfile(output / "review.json", inputs / "parent-review.json")
         parent = dict(checkpoint=verified["checkpoint"], review=verified["review"])
         parent_file = inputs / "parent.bin"
-        plan = dict(read(old / "inputs/review-plan.json"), parent=parent)
+        plan = dict(old_plan, parent=parent)
         if rounded_chart is None:
             shutil.copyfile(output / "checkpoint.bin", parent_file)
         else:
@@ -335,6 +350,8 @@ def prepare(previous, wave, destination, *, exact_rounding=False, review_workers
         for name in sorted(reader_updates):
             shutil.copyfile(source / name, inputs / name)
             plan["readers"][name] = file_pin(inputs / name)
+        if cover is not None:
+            cover.stage(inputs, plan)
         write(inputs / "review-plan.json", plan)
         checked = subprocess.run(["python3", "-B", "slurm_b01_window.py", "--preflight"],
                                  cwd=inputs, check=True, capture_output=True, text=True)
@@ -405,11 +422,14 @@ def main():
     parser.add_argument("--integer-moment-reader", type=Path)
     parser.add_argument("--stdout-compression-proof", type=Path)
     parser.add_argument("--strong-boost-review", type=Path)
+    parser.add_argument("--translated-cover-proof", type=Path,
+                        help="adopt the qualified translated search once after a reviewed B01 window")
     args = parser.parse_args()
     decision = prepare(args.previous.resolve(), args.wave, args.destination.resolve(),
                        exact_rounding=args.exact_rounding, review_workers=args.review_workers,
                        reuse_vertex_supports=args.reuse_vertex_supports, integer_moment_reader=args.integer_moment_reader,
-                       stdout_compression_proof=args.stdout_compression_proof, strong_boost_review=args.strong_boost_review)
+                       stdout_compression_proof=args.stdout_compression_proof, strong_boost_review=args.strong_boost_review,
+                       translated_cover_proof=args.translated_cover_proof)
     if not decision["passed"]:
         return 1
     if not decision["complete"]:
