@@ -103,6 +103,12 @@ more face solves. Keep the cost target open.
 passed against 16,384 steps with 164 and 165 mixed intervals. The
 largest relative error was 0.01381% or less.
 
+The [two-bin stage comparison](../benchmarks/m4/drift-steps/stages/RESULTS.md)
+at 16³ passed temporal refinement with orders 2.006–2.022. At t = 1/8
+the wider automatic schedule still needed 9.7% and 3.7% more face solves
+than synchronized controls that improved all four field errors. The
+performance target stays open.
+
 The [64³ local vortex](../benchmarks/m4/drift-steps/scale/README.md)
 restarted exactly on both charts with pending flux at event two.
 At [t = 1](../benchmarks/m4/drift-steps/scale/RESULTS.md) both charts

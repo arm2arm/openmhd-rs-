@@ -24,6 +24,25 @@ const MAX_RETRIES: u8 = 16;
 const BUDGET_LIMIT: f64 = 1e-10;
 const GCL_LIMIT: f64 = 1e-12;
 
+/// Time quadrature for stationary-metric, total-energy subcycles.
+/// The experimental rules apply only to mixed bins 0 and 1. Deeper
+/// hierarchies retain midpoint sampling, and equal bins use Heun.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum LocalQuadrature3 {
+    #[default]
+    Midpoint,
+    /// Evaluate slow rows at the start and the second fine midpoint.
+    SharedStages,
+    /// As above, proposing a wider macro interval before bin assignment.
+    SharedStagesWide,
+}
+
+/// Linear-exact quadrature at relative times 0 and 3/4. The time
+/// centroid is 1/2, just as for one ordinary midpoint sample.
+fn slow_average(start: f64, late: f64) -> f64 {
+    start + (2. / 3.) * (late - start)
+}
+
 /// One complete synchronized gravity window on a certified moving mesh.
 /// Each face is keyed by both permanent owners and its trajectory image.
 pub type MovingTransfers3 = BTreeMap<FaceKey3, MovingTransfer3>;
@@ -54,6 +73,7 @@ impl MovingTransfer3 {
 struct FaceSample {
     flux: [f64; 6],
     post_shock_right: Option<bool>,
+    /// Time centroid of the completed quadrature, or zero at startup.
     midpoint_tick: u32,
 }
 
@@ -104,6 +124,7 @@ struct Schedule {
     faces: Vec<[usize; 2]>,
     counts: [usize; MAX_BIN as usize + 1],
     finest: u8,
+    shared_stages: bool,
 }
 
 impl Schedule {
@@ -144,7 +165,22 @@ impl Schedule {
             faces,
             counts,
             finest,
+            shared_stages: false,
         })
+    }
+
+    fn with_quadrature(mut self, rule: LocalQuadrature3) -> Self {
+        self.shared_stages =
+            rule != LocalQuadrature3::Midpoint && self.finest == 1 && self.counts[0] != 0;
+        self
+    }
+
+    fn sample_offset(&self, stride: u32, ticks: u32) -> u32 {
+        if self.shared_stages && stride == ticks {
+            3 * (ticks / 4)
+        } else {
+            stride / 2
+        }
     }
 
     fn mixed(&self) -> bool {
@@ -156,10 +192,14 @@ impl Schedule {
 /// allows a split across differing CFL limits, and the depth bound ensures
 /// the smallest bin can accommodate the fastest cell.
 fn macro_cfl_limit(bounds: impl Iterator<Item = f64>) -> f64 {
+    macro_limit(bounds, 0.5)
+}
+
+fn macro_limit(bounds: impl Iterator<Item = f64>, fraction: f64) -> f64 {
     let (low, high) = bounds.fold((f64::INFINITY, 0_f64), |(low, high), limit| {
         (low.min(limit), high.max(limit))
     });
-    CFL_RESERVE_FACTOR * (low + 0.5 * (high - low)).min(f64::from(1u32 << MAX_BIN) * low)
+    CFL_RESERVE_FACTOR * (low + fraction * (high - low)).min(f64::from(1u32 << MAX_BIN) * low)
 }
 
 #[derive(Clone, Debug)]
@@ -211,6 +251,7 @@ pub struct LocalEvent3 {
 pub struct LocalSteps3 {
     synchronized: PeriodicMhd3,
     hierarchy: Option<Hierarchy>,
+    quadrature: LocalQuadrature3,
     end: f64,
     cap: f64,
     cell_caps: Vec<f64>,
@@ -232,10 +273,27 @@ impl LocalSteps3 {
         Ok(Self {
             synchronized: sim,
             hierarchy: None,
+            quadrature: LocalQuadrature3::Midpoint,
             end,
             cap,
             cell_caps,
         })
+    }
+
+    /// Change the fixed-metric integration rule only at synchronization.
+    /// Entropy and shock flags require a separate quadrature prescription.
+    pub fn with_quadrature(mut self, rule: LocalQuadrature3) -> Result<Self> {
+        if self.hierarchy.is_some()
+            || (rule != LocalQuadrature3::Midpoint && self.synchronized.dual.is_some())
+        {
+            return Err("unsupported local quadrature for pending or dual-energy state".into());
+        }
+        self.quadrature = rule;
+        Ok(self)
+    }
+
+    pub fn quadrature(&self) -> LocalQuadrature3 {
+        self.quadrature
     }
 
     /// A fixed, owner-ordered ceiling can force different time resolutions in
@@ -292,18 +350,22 @@ impl LocalSteps3 {
         let sim = &mut self.synchronized;
         let mut width = self.hierarchy.as_ref().map_or_else(
             || {
-                macro_cfl_limit(sim.staged.cell_timestep_limits.iter().copied())
-                    .min(self.cap)
-                    .min(self.end - sim.time)
+                let limits = sim.staged.cell_timestep_limits.iter().copied();
+                let proposal = if self.quadrature == LocalQuadrature3::SharedStagesWide {
+                    macro_limit(limits, 2. / 3.)
+                } else {
+                    macro_cfl_limit(limits)
+                };
+                proposal.min(self.cap).min(self.end - sim.time)
             },
             |h| h.width,
         );
         let mut last_error = None;
         for rejected in 0..=MAX_RETRIES {
-            let schedule = self
-                .hierarchy
-                .is_none()
-                .then(|| Schedule::new(sim, &self.cell_caps, width));
+            let schedule = self.hierarchy.is_none().then(|| {
+                Schedule::new(sim, &self.cell_caps, width)
+                    .map(|s| s.with_quadrature(self.quadrature))
+            });
             let result = match schedule {
                 Some(None) => Err("MHD local subcycle needs a finer bin".into()),
                 Some(Some(schedule)) if !schedule.mixed() => {
@@ -495,7 +557,8 @@ impl Hierarchy {
         let epoch = Arc::clone(moving.as_deref().map_or(&sim.epoch, |path| &path.epoch));
         let cell_stride = |i: usize| ticks >> self.schedule.bins[i];
         let due = |i| tick % cell_stride(i) == 0;
-        let midpoint = |stride| tick % stride == stride / 2;
+        let sample_due = |stride| tick % stride == self.schedule.sample_offset(stride, ticks);
+        let shared = self.schedule.shared_stages;
         let mut committed_faces = 0;
         let mut committed_mixed_faces = 0;
         let mut sample_faces = Vec::new();
@@ -541,7 +604,7 @@ impl Hierarchy {
             } else if let Some(right) = self.face_sample[j].post_shock_right {
                 shadow_shocks[owners[usize::from(right)]] = true;
             }
-            if midpoint(stride) {
+            if sample_due(stride) {
                 sample_faces.push(j);
             }
         }
@@ -649,7 +712,7 @@ impl Hierarchy {
             .counts
             .iter()
             .enumerate()
-            .any(|(bin, &count)| count > 0 && midpoint(ticks >> bin));
+            .any(|(bin, &count)| count > 0 && sample_due(ticks >> bin));
         let sparse_hydro = moving.is_some()
             && ranks.is_none()
             && !synchronized
@@ -701,7 +764,20 @@ impl Hierarchy {
                 }
             }
             for &j in &sample_faces {
-                self.face_sample[j] = FaceSample::at(rates, j, tick);
+                let [l, r] = self.schedule.faces[j];
+                let mut sample = FaceSample::at(rates, j, tick);
+                if shared && cell_stride(l) == ticks && cell_stride(r) == ticks {
+                    // This face retains the initial rate until the second
+                    // fine midpoint. Mixed faces always use the faster rule.
+                    let start = self.face_sample[j];
+                    if start.midpoint_tick != 0 || tick != 3 * (ticks / 4) {
+                        return Err("invalid slow face quadrature".into());
+                    }
+                    sample.flux =
+                        std::array::from_fn(|k| slow_average(start.flux[k], sample.flux[k]));
+                    sample.midpoint_tick = ticks / 2;
+                }
+                self.face_sample[j] = sample;
                 if let Some(path) = moving.as_deref_mut() {
                     path.sample(rates, &closed, j)?;
                 }
@@ -713,7 +789,7 @@ impl Hierarchy {
                     return Err("zero-field midpoint generated induction".into());
                 }
                 for i in 0..shadow.len() {
-                    if midpoint(cell_stride(i)) {
+                    if sample_due(cell_stride(i)) {
                         self.potential_rate[i] = add(rates.raw[i], [0.; 3]);
                         self.cleaning_rate[i] = rates.chi[i];
                     }
@@ -722,9 +798,18 @@ impl Hierarchy {
                 let (corrected, solve) = epoch.screen.correction(&rates.defect, 1.)?;
                 projection_residual = solve.true_residual;
                 for (i, p) in corrected.into_iter().enumerate() {
-                    if midpoint(cell_stride(i)) {
-                        self.potential_rate[i] = add(rates.raw[i], p);
-                        self.cleaning_rate[i] = rates.chi[i];
+                    if sample_due(cell_stride(i)) {
+                        let rate = add(rates.raw[i], p);
+                        if shared && cell_stride(i) == ticks {
+                            let start = self.potential_rate[i];
+                            self.potential_rate[i] =
+                                std::array::from_fn(|k| slow_average(start[k], rate[k]));
+                            self.cleaning_rate[i] =
+                                slow_average(self.cleaning_rate[i], rates.chi[i]);
+                        } else {
+                            self.potential_rate[i] = rate;
+                            self.cleaning_rate[i] = rates.chi[i];
+                        }
                     }
                 }
             }
@@ -758,7 +843,13 @@ impl Hierarchy {
             committed_cells,
             committed_faces,
             committed_mixed_faces,
-            sampled_faces: sample_faces.len(),
+            // Count the initial slow-face samples alongside the first
+            // fast samples. All are used in the committed quadrature.
+            sampled_faces: if shared && self.tick == 0 {
+                self.schedule.faces.len()
+            } else {
+                sample_faces.len()
+            },
             riemann_solves: rates.as_ref().map_or(0, |r| r.riemann_solves),
             projections: usize::from(projection_due && !sparse_hydro) + usize::from(self.tick == 0),
             rejected_trials: 0,

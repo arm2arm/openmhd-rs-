@@ -1,0 +1,556 @@
+{
+  "first": {
+    "phase": "short",
+    "source": "20645f84418610c84dcf78b24a42320386aba34c",
+    "groups": {
+      "fixed": {
+        "cases": {
+          "global4": {
+            "divergence": {
+              "cell_ls": 0.000865426747695834,
+              "face_mean": 0.0008654267476958397,
+              "face_limited": 0.0014186879368489097
+            },
+            "endpoint": "ad972246b6c4c8494e9282baae139dff2bea15eede6ffdb642a0d1cfb8ff58cf",
+            "totals": [
+              0.2210485320720769,
+              3.604972223514302e-18,
+              -3.4423418976414766e-18,
+              -6.708500942254059e-19,
+              0.3489071942225743
+            ],
+            "events": 4,
+            "worst_budget": 1.909200571972606e-15,
+            "min_density": 0.22046456949466273,
+            "min_pressure": 0.13273898891070274,
+            "max_projection": 4.8505044666090934e-15,
+            "scales": [
+              0.22104853207207573,
+              0.3927478150474842,
+              0.3927478150474842,
+              0.3927478150474842,
+              0.3489071942225732
+            ],
+            "riemann_calls": 12288,
+            "projections": 8,
+            "cell_closes": 2048,
+            "binary": "c78ef27bcc874b21cce9e30d86401a4a76ca5394629019c1ca36921f7e76e805",
+            "seconds": 0.038862118,
+            "trace": "f6469b7e84ef338bb12eb1009fac8915e03eb450350bf2d8065e1bfac8f80381"
+          },
+          "equal4": {
+            "divergence": {
+              "cell_ls": 0.000865426747695834,
+              "face_mean": 0.0008654267476958397,
+              "face_limited": 0.0014186879368489097
+            },
+            "endpoint": "ad972246b6c4c8494e9282baae139dff2bea15eede6ffdb642a0d1cfb8ff58cf",
+            "totals": [
+              0.2210485320720769,
+              3.604972223514302e-18,
+              -3.4423418976414766e-18,
+              -6.708500942254059e-19,
+              0.3489071942225743
+            ],
+            "cell_closes": 2048,
+            "posts": 6144,
+            "mixed_posts": 0,
+            "samples": 12288,
+            "riemann_calls": 12288,
+            "projections": 8,
+            "events": 4,
+            "syncs": 4,
+            "mixed_intervals": 0,
+            "pending_peak": 0,
+            "min_density": 0.22046456949466273,
+            "min_pressure": 0.13273898891070274,
+            "worst_budget": 5.39922043491739e-15,
+            "max_projection": 4.8505044666090934e-15,
+            "scales": [
+              0.22104853207207573,
+              0.3927478150474842,
+              0.3927478150474842,
+              0.3927478150474842,
+              0.3489071942225732
+            ],
+            "binary": "c78ef27bcc874b21cce9e30d86401a4a76ca5394629019c1ca36921f7e76e805",
+            "seconds": 0.038833278,
+            "trace": "57d4fdcee4de5482bd208dd8cd75b755f3837fbc381f36ec2cbec35c99ad26bb"
+          },
+          "restart4": {
+            "divergence": {
+              "cell_ls": 0.000865423858350031,
+              "face_mean": 0.0008654238583500334,
+              "face_limited": 0.0014186862353941438
+            },
+            "endpoint": "1fb73424dcd40408dacbf22be6336fb05c09341fa897b8b71e25fb9a07e23611",
+            "totals": [
+              0.2210485320720769,
+              4.391018798566293e-18,
+              -4.4181238528784306e-18,
+              -1.1655173354219173e-18,
+              0.3489071942225743
+            ],
+            "cell_closes": 3072,
+            "posts": 9472,
+            "mixed_posts": 1024,
+            "samples": 12288,
+            "riemann_calls": 18432,
+            "projections": 12,
+            "events": 16,
+            "syncs": 4,
+            "mixed_intervals": 4,
+            "pending_peak": 128,
+            "min_density": 0.2204645779863279,
+            "min_pressure": 0.13273946831477856,
+            "worst_budget": 5.9014734986306355e-15,
+            "max_projection": 5.0630827950730995e-15,
+            "scales": [
+              0.22104853207207573,
+              0.3927478150474842,
+              0.3927478150474842,
+              0.3927478150474842,
+              0.3489071942225732
+            ],
+            "binary": "c78ef27bcc874b21cce9e30d86401a4a76ca5394629019c1ca36921f7e76e805",
+            "seconds": 0.042796752,
+            "trace": "8ae4800df2736cdb77637c903849a916621f1f78a6d09de0f069f93260c5b91e"
+          }
+        },
+        "checks": {
+          "one_bin": true,
+          "budgets": true,
+          "divergence": true
+        },
+        "passed": true
+      },
+      "rigid-rest": {
+        "cases": {
+          "global4": {
+            "divergence": {
+              "cell_ls": 0.0008656887407092342,
+              "face_mean": 0.0008656887407092411,
+              "face_limited": 0.0014079780737091244
+            },
+            "endpoint": "92835c2d8b3b75bf575e8d41df8189ff16f44694a7f3eaf7b2a5f1a04ac81306",
+            "totals": [
+              0.2210485320720769,
+              -0.11052426603603845,
+              0.055262133018019216,
+              -0.02763106650900961,
+              0.38517296901564946
+            ],
+            "events": 4,
+            "worst_budget": 2.511265318566228e-15,
+            "min_density": 0.22046304377139214,
+            "min_pressure": 0.132523315150244,
+            "max_projection": 3.4262001797127453e-15,
+            "scales": [
+              0.22104853207207573,
+              0.412654624098053,
+              0.412654624098053,
+              0.412654624098053,
+              0.38517296901565073
+            ],
+            "riemann_calls": 12288,
+            "projections": 8,
+            "cell_closes": 2048,
+            "binary": "c78ef27bcc874b21cce9e30d86401a4a76ca5394629019c1ca36921f7e76e805",
+            "seconds": 0.041739862,
+            "trace": "a08a4d8a55422de485b1b0dd2e1fc7bfc6e36c1d5bd9ae4163dcf316f37dc768"
+          },
+          "equal4": {
+            "divergence": {
+              "cell_ls": 0.0008656887407092342,
+              "face_mean": 0.0008656887407092411,
+              "face_limited": 0.0014079780737091244
+            },
+            "endpoint": "92835c2d8b3b75bf575e8d41df8189ff16f44694a7f3eaf7b2a5f1a04ac81306",
+            "totals": [
+              0.2210485320720769,
+              -0.11052426603603845,
+              0.055262133018019216,
+              -0.02763106650900961,
+              0.38517296901564946
+            ],
+            "cell_closes": 2048,
+            "posts": 6144,
+            "mixed_posts": 0,
+            "samples": 12288,
+            "riemann_calls": 12288,
+            "projections": 8,
+            "events": 4,
+            "syncs": 4,
+            "mixed_intervals": 0,
+            "pending_peak": 0,
+            "min_density": 0.22046304377139214,
+            "min_pressure": 0.132523315150244,
+            "worst_budget": 6.027036764558947e-15,
+            "max_projection": 3.4262001797127453e-15,
+            "scales": [
+              0.22104853207207573,
+              0.412654624098053,
+              0.412654624098053,
+              0.412654624098053,
+              0.38517296901565073
+            ],
+            "binary": "c78ef27bcc874b21cce9e30d86401a4a76ca5394629019c1ca36921f7e76e805",
+            "seconds": 0.042271598,
+            "trace": "1ed9e5d4d647c1b779b576340d82cd23d23dbe285284f47feeb7ffd5c5588b6a"
+          },
+          "restart4": {
+            "divergence": {
+              "cell_ls": 0.0008656846623366901,
+              "face_mean": 0.0008656846623366952,
+              "face_limited": 0.0014079737075854712
+            },
+            "endpoint": "ba20c2a828470887d5df4630c42f2ede158c6ef33e4a42bace177a2714470933",
+            "totals": [
+              0.2210485320720769,
+              -0.11052426603603845,
+              0.05526213301801922,
+              -0.02763106650900961,
+              0.38517296901564946
+            ],
+            "cell_closes": 3072,
+            "posts": 9472,
+            "mixed_posts": 1024,
+            "samples": 12288,
+            "riemann_calls": 18432,
+            "projections": 12,
+            "events": 16,
+            "syncs": 4,
+            "mixed_intervals": 4,
+            "pending_peak": 128,
+            "min_density": 0.22046304880597523,
+            "min_pressure": 0.132524433319749,
+            "worst_budget": 6.152600030487258e-15,
+            "max_projection": 3.3270665955841027e-15,
+            "scales": [
+              0.22104853207207573,
+              0.412654624098053,
+              0.412654624098053,
+              0.412654624098053,
+              0.38517296901565073
+            ],
+            "binary": "c78ef27bcc874b21cce9e30d86401a4a76ca5394629019c1ca36921f7e76e805",
+            "seconds": 0.046828362,
+            "trace": "fe339e1065957dbeda9983986d0cbbe1e76b74a8a37801dcc11990f54bcccc69"
+          }
+        },
+        "checks": {
+          "one_bin": true,
+          "budgets": true,
+          "divergence": true
+        },
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "second": {
+    "phase": "short",
+    "source": "20645f84418610c84dcf78b24a42320386aba34c",
+    "groups": {
+      "fixed": {
+        "cases": {
+          "global4": {
+            "divergence": {
+              "cell_ls": 0.0008654267476958376,
+              "face_mean": 0.0008654267476958463,
+              "face_limited": 0.0014186879368489082
+            },
+            "endpoint": "f569998f9c905d340d6a1cdd030344dde8e68cae1645e318c9a2a94a34a05367",
+            "totals": [
+              0.2210485320720769,
+              3.686287386450715e-18,
+              -3.5236570605778894e-18,
+              -5.759824041329242e-19,
+              0.3489071942225743
+            ],
+            "events": 4,
+            "worst_budget": 1.909200571972606e-15,
+            "min_density": 0.22046456949466273,
+            "min_pressure": 0.13273898891070274,
+            "max_projection": 4.837532358869373e-15,
+            "scales": [
+              0.22104853207207573,
+              0.3927478150474842,
+              0.3927478150474842,
+              0.3927478150474842,
+              0.3489071942225732
+            ],
+            "riemann_calls": 12288,
+            "projections": 8,
+            "cell_closes": 2048,
+            "binary": "03243e4b28ce5d1e99ac2f9b791bc20ab6bb87df612d3f8c059544d629245ef1",
+            "seconds": 0.049632725,
+            "trace": "aafd570a573a2d966d0e182604c9d4d44c5228d66e3fd1190f2eb30bab163271"
+          },
+          "equal4": {
+            "divergence": {
+              "cell_ls": 0.0008654267476958376,
+              "face_mean": 0.0008654267476958463,
+              "face_limited": 0.0014186879368489082
+            },
+            "endpoint": "f569998f9c905d340d6a1cdd030344dde8e68cae1645e318c9a2a94a34a05367",
+            "totals": [
+              0.2210485320720769,
+              3.686287386450715e-18,
+              -3.5236570605778894e-18,
+              -5.759824041329242e-19,
+              0.3489071942225743
+            ],
+            "cell_closes": 2048,
+            "posts": 6144,
+            "mixed_posts": 0,
+            "samples": 12288,
+            "riemann_calls": 12288,
+            "projections": 8,
+            "events": 4,
+            "syncs": 4,
+            "mixed_intervals": 0,
+            "pending_peak": 0,
+            "min_density": 0.22046456949466273,
+            "min_pressure": 0.13273898891070274,
+            "worst_budget": 5.39922043491739e-15,
+            "max_projection": 4.837532358869373e-15,
+            "scales": [
+              0.22104853207207573,
+              0.3927478150474842,
+              0.3927478150474842,
+              0.3927478150474842,
+              0.3489071942225732
+            ],
+            "binary": "03243e4b28ce5d1e99ac2f9b791bc20ab6bb87df612d3f8c059544d629245ef1",
+            "seconds": 0.044500944,
+            "trace": "d106a2e7f7021a3b0c77217d8e877e06f1f3ea3861c9dee8b4c4481914f7062d"
+          },
+          "restart4": {
+            "divergence": {
+              "cell_ls": 0.0008654238583500333,
+              "face_mean": 0.0008654238583500356,
+              "face_limited": 0.0014186862353941338
+            },
+            "endpoint": "1d13520cde7b38c9a9193581e99fecb9bc15c903c1357b1e4f3e83fecfb91f2f",
+            "totals": [
+              0.2210485320720769,
+              4.4994390158148434e-18,
+              -4.716279450311944e-18,
+              -1.179069862577986e-18,
+              0.3489071942225743
+            ],
+            "cell_closes": 3072,
+            "posts": 9472,
+            "mixed_posts": 1024,
+            "samples": 12288,
+            "riemann_calls": 18432,
+            "projections": 12,
+            "events": 16,
+            "syncs": 4,
+            "mixed_intervals": 4,
+            "pending_peak": 128,
+            "min_density": 0.2204645779863279,
+            "min_pressure": 0.13273946831477856,
+            "worst_budget": 5.9014734986306355e-15,
+            "max_projection": 4.817602619987999e-15,
+            "scales": [
+              0.22104853207207573,
+              0.3927478150474842,
+              0.3927478150474842,
+              0.3927478150474842,
+              0.3489071942225732
+            ],
+            "binary": "03243e4b28ce5d1e99ac2f9b791bc20ab6bb87df612d3f8c059544d629245ef1",
+            "seconds": 0.054426203,
+            "trace": "e6d36af45a13285211a3c7b8378cf6086037f84e6e0b25bf766f906b82a475d2"
+          }
+        },
+        "checks": {
+          "one_bin": true,
+          "budgets": true,
+          "divergence": true
+        },
+        "passed": true
+      },
+      "rigid-rest": {
+        "cases": {
+          "global4": {
+            "divergence": {
+              "cell_ls": 0.0008656887407092351,
+              "face_mean": 0.0008656887407092415,
+              "face_limited": 0.001407978073709116
+            },
+            "endpoint": "0dd1d701064cdf2903cea8a70658d987ce27ea70b8c52164f99122d33f1cdc28",
+            "totals": [
+              0.2210485320720769,
+              -0.11052426603603845,
+              0.055262133018019216,
+              -0.02763106650900961,
+              0.38517296901564946
+            ],
+            "events": 4,
+            "worst_budget": 2.511265318566228e-15,
+            "min_density": 0.22046304377139214,
+            "min_pressure": 0.132523315150244,
+            "max_projection": 3.425850873519339e-15,
+            "scales": [
+              0.22104853207207573,
+              0.412654624098053,
+              0.412654624098053,
+              0.412654624098053,
+              0.38517296901565073
+            ],
+            "riemann_calls": 12288,
+            "projections": 8,
+            "cell_closes": 2048,
+            "binary": "03243e4b28ce5d1e99ac2f9b791bc20ab6bb87df612d3f8c059544d629245ef1",
+            "seconds": 0.040144593,
+            "trace": "3d51c41758ae09ab3fb0d1b36fdfd31d12571ecedd8eae0ad9584022bf6fb95c"
+          },
+          "equal4": {
+            "divergence": {
+              "cell_ls": 0.0008656887407092351,
+              "face_mean": 0.0008656887407092415,
+              "face_limited": 0.001407978073709116
+            },
+            "endpoint": "0dd1d701064cdf2903cea8a70658d987ce27ea70b8c52164f99122d33f1cdc28",
+            "totals": [
+              0.2210485320720769,
+              -0.11052426603603845,
+              0.055262133018019216,
+              -0.02763106650900961,
+              0.38517296901564946
+            ],
+            "cell_closes": 2048,
+            "posts": 6144,
+            "mixed_posts": 0,
+            "samples": 12288,
+            "riemann_calls": 12288,
+            "projections": 8,
+            "events": 4,
+            "syncs": 4,
+            "mixed_intervals": 0,
+            "pending_peak": 0,
+            "min_density": 0.22046304377139214,
+            "min_pressure": 0.132523315150244,
+            "worst_budget": 6.027036764558947e-15,
+            "max_projection": 3.425850873519339e-15,
+            "scales": [
+              0.22104853207207573,
+              0.412654624098053,
+              0.412654624098053,
+              0.412654624098053,
+              0.38517296901565073
+            ],
+            "binary": "03243e4b28ce5d1e99ac2f9b791bc20ab6bb87df612d3f8c059544d629245ef1",
+            "seconds": 0.038377878,
+            "trace": "8e0ad6c89cf2028302998c0b4f22399c931c6a0fbdd835ac89de2c919a8a86fa"
+          },
+          "restart4": {
+            "divergence": {
+              "cell_ls": 0.0008656846623366838,
+              "face_mean": 0.0008656846623366856,
+              "face_limited": 0.0014079737075854807
+            },
+            "endpoint": "351314dea701f2f36903fc0fd020dadb75c5fd422abe295a3cee6e5749b17d97",
+            "totals": [
+              0.2210485320720769,
+              -0.11052426603603845,
+              0.05526213301801922,
+              -0.02763106650900961,
+              0.38517296901564946
+            ],
+            "cell_closes": 3072,
+            "posts": 9472,
+            "mixed_posts": 1024,
+            "samples": 12288,
+            "riemann_calls": 18432,
+            "projections": 12,
+            "events": 16,
+            "syncs": 4,
+            "mixed_intervals": 4,
+            "pending_peak": 128,
+            "min_density": 0.22046304880597523,
+            "min_pressure": 0.132524433319749,
+            "worst_budget": 6.152600030487258e-15,
+            "max_projection": 3.349838734514707e-15,
+            "scales": [
+              0.22104853207207573,
+              0.412654624098053,
+              0.412654624098053,
+              0.412654624098053,
+              0.38517296901565073
+            ],
+            "binary": "03243e4b28ce5d1e99ac2f9b791bc20ab6bb87df612d3f8c059544d629245ef1",
+            "seconds": 0.025902138,
+            "trace": "5a2b8c081d4dfecb7861021efc4059485af6aa2a01a246db8d381be9be85dea3"
+          }
+        },
+        "checks": {
+          "one_bin": true,
+          "budgets": true,
+          "divergence": true
+        },
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "differences": {
+    "short-fixed-global-4": {
+      "identical_trace": false,
+      "max_absolute": {
+        "density": 2.7755575615628914e-17,
+        "pressure": 8.326672684688674e-17,
+        "velocity": 2.220446049250313e-16,
+        "magnetic": 2.220446049250313e-16
+      }
+    },
+    "short-rigid-rest-global-4": {
+      "identical_trace": false,
+      "max_absolute": {
+        "density": 2.7755575615628914e-17,
+        "pressure": 1.1102230246251565e-16,
+        "velocity": 4.440892098500626e-16,
+        "magnetic": 2.7755575615628914e-16
+      }
+    },
+    "short-fixed-equal-4": {
+      "identical_trace": false,
+      "max_absolute": {
+        "density": 2.7755575615628914e-17,
+        "pressure": 8.326672684688674e-17,
+        "velocity": 2.220446049250313e-16,
+        "magnetic": 2.220446049250313e-16
+      }
+    },
+    "short-rigid-rest-equal-4": {
+      "identical_trace": false,
+      "max_absolute": {
+        "density": 2.7755575615628914e-17,
+        "pressure": 1.1102230246251565e-16,
+        "velocity": 4.440892098500626e-16,
+        "magnetic": 2.7755575615628914e-16
+      }
+    },
+    "short-fixed-restart-4": {
+      "identical_trace": false,
+      "max_absolute": {
+        "density": 2.7755575615628914e-17,
+        "pressure": 5.551115123125783e-17,
+        "velocity": 2.220446049250313e-16,
+        "magnetic": 1.6653345369377348e-16
+      }
+    },
+    "short-rigid-rest-restart-4": {
+      "identical_trace": false,
+      "max_absolute": {
+        "density": 2.7755575615628914e-17,
+        "pressure": 1.1102230246251565e-16,
+        "velocity": 4.440892098500626e-16,
+        "magnetic": 3.0531133177191805e-16
+      }
+    }
+  }
+}

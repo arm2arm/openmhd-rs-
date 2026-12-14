@@ -1,14 +1,24 @@
-use super::{AuxiliaryOrigin3, FaceSample, Hierarchy, LocalSteps3, Result, Schedule};
+use super::{
+    AuxiliaryOrigin3, FaceSample, Hierarchy, LocalQuadrature3, LocalSteps3, Result, Schedule,
+};
 use crate::dual_energy::DualEnergy;
 use crate::moving3::{CellState3, DualState3, PeriodicMhd3};
 use mhd_io::{Decoder, Encoder, seal, unseal};
 use moving_mesh::three_d::{Image3, kinetic::clock::DyadicClock3};
 
 const FORMAT: u64 = 0x4d34_4c53_0000_0002;
+const SHARED_FORMAT: u64 = 0x4d34_4c53_0000_0003;
 
 impl LocalSteps3 {
     pub fn checkpoint_bytes(&self, metadata: &[u8]) -> Result<Vec<u8>> {
         let mut writer = Encoder::new();
+        // Preserve the original wire format when using the default rule.
+        let format = if self.quadrature == LocalQuadrature3::Midpoint {
+            FORMAT
+        } else {
+            writer.boolean(self.quadrature == LocalQuadrature3::SharedStagesWide);
+            SHARED_FORMAT
+        };
         writer.bytes(&self.synchronized.local_parent_checkpoint(metadata)?);
         writer.boolean(self.synchronized.dual.is_some());
         if let Some(dual) = &self.synchronized.dual {
@@ -29,11 +39,22 @@ impl LocalSteps3 {
         if let Some(h) = &self.hierarchy {
             h.encode(&mut writer);
         }
-        Ok(seal(FORMAT, &writer.finish()))
+        Ok(seal(format, &writer.finish()))
     }
 
     pub fn from_checkpoint(bytes: &[u8]) -> Result<(Self, Vec<u8>)> {
-        let mut reader = Decoder::new(unseal(bytes, FORMAT)?);
+        let (payload, shared) = match unseal(bytes, FORMAT) {
+            Ok(data) => (data, false),
+            Err(_) => (unseal(bytes, SHARED_FORMAT)?, true),
+        };
+        let mut reader = Decoder::new(payload);
+        let rule = if !shared {
+            LocalQuadrature3::Midpoint
+        } else if reader.boolean()? {
+            LocalQuadrature3::SharedStagesWide
+        } else {
+            LocalQuadrature3::SharedStages
+        };
         let parent = reader.bytes()?;
         let dual = if reader.boolean()? {
             let params = DualEnergy {
@@ -54,7 +75,7 @@ impl LocalSteps3 {
             None
         };
         let (sim, metadata) = PeriodicMhd3::from_local_parent_checkpoint(parent, dual)?;
-        let local = Self::new(sim, reader.float()?, reader.float()?)?;
+        let local = Self::new(sim, reader.float()?, reader.float()?)?.with_quadrature(rule)?;
         let caps = (0..local.cell_caps.len())
             .map(|_| reader.float())
             .collect::<std::result::Result<_, _>>()?;
@@ -113,6 +134,7 @@ impl Hierarchy {
         let ticks = clock.ticks();
         let tick = u32::try_from(r.u64()?)?;
         let schedule = Schedule::new(sim, &local.cell_caps, width)
+            .map(|s| s.with_quadrature(local.quadrature))
             .filter(Schedule::mixed)
             .ok_or("invalid in-progress MHD bin assignment")?;
         if tick == 0 || tick >= ticks || tick % (ticks >> (schedule.finest + 1)) != 0 {
@@ -180,9 +202,9 @@ impl Hierarchy {
             let stride = ticks >> h.schedule.bins[left].max(h.schedule.bins[right]);
             let cursor = u32::try_from(r.u64()?)?;
             let midpoint_tick = u32::try_from(r.u64()?)?;
-            let expected_midpoint = tick.saturating_sub(stride / 2) / stride * stride + stride / 2;
-            let expected_midpoint = if tick >= stride / 2 {
-                expected_midpoint
+            let offset = h.schedule.sample_offset(stride, ticks);
+            let expected_midpoint = if tick >= offset {
+                (tick - offset) / stride * stride + stride / 2
             } else {
                 0
             };
