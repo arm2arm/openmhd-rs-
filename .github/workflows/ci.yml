@@ -60,6 +60,16 @@ jobs:
       - run: python3 -B benchmarks/m4/adaptation/volume/work/flux/refine/particles/test_repeat.py -v
       - run: python3 -B benchmarks/m4/adaptation/volume/work/flux/refine/particles/test_catalogue.py -v
       - run: python3 -B benchmarks/m4/adaptation/volume/work/flux/refine/particles/interim.py
+      - name: Verify the gas and particle gravity archives
+        run: |
+          d=benchmarks/m4/adaptation/volume/work/flux/refine
+          python3 -B "$d/archive.py" &
+          grid_pid=$!
+          python3 -B "$d/test_forces.py" -v &
+          forces_pid=$!
+          python3 -B "$d/particles/catalogue.py"
+          wait "$grid_pid"
+          wait "$forces_pid"
       - run: python3 benchmarks/m2/c03/check_freeze.py
       - run: python3 -B benchmarks/m4/moving-bins/owners/test_owners.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/balance/test_balance.py -v
