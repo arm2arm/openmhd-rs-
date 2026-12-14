@@ -1,0 +1,173 @@
+{
+  "full": {
+    "compiler": "rustc 1.85.1 (4eb161250 2025-03-15)",
+    "source": "68c99279c2eea5dc38b988904be72df2f4f527ff",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "status": 0,
+        "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "status": 0,
+        "sha": "98510249c4bf2ca5577f47a1fba0c6dc5fe0300afe9f9e4f4e6cd0787142a6d2"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--workspace",
+          "--locked",
+          "--no-fail-fast"
+        ],
+        "status": 0,
+        "sha": "4bfbbe5c206634fdab3a4c868f4185541013068dc68204893459aed1941781bb"
+      }
+    ],
+    "test_profiles": {
+      "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+      "CARGO_PROFILE_TEST_OVERFLOW_CHECKS": "true",
+      "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS": "true"
+    },
+    "passed": 948,
+    "failed": 0,
+    "ignored": 10
+  },
+  "lib": {
+    "compiler": "rustc 1.85.1 (4eb161250 2025-03-15)",
+    "source": "68c99279c2eea5dc38b988904be72df2f4f527ff",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "mhd-vector-pot",
+          "--lib",
+          "--no-fail-fast"
+        ],
+        "status": 0,
+        "sha": "9a7f209f06e94adaee4c0675df5a1f4791b3426567c804309e08270fd20ea364"
+      }
+    ],
+    "test_profiles": {},
+    "passed": 188,
+    "failed": 0,
+    "ignored": 0
+  },
+  "mpi": {
+    "compiler": "rustc 1.85.1 (4eb161250 2025-03-15)",
+    "source": "68c99279c2eea5dc38b988904be72df2f4f527ff",
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "fmt",
+          "--manifest-path",
+          "apps/openmhd-mpi/Cargo.toml",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "status": 0,
+        "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "cmd": [
+          "mpiexec",
+          "--version"
+        ],
+        "status": 0,
+        "sha": "0a64e83bf7b04e178aa33c6ba6526c6b39c1829f135b35d3fca9c2bb12a5a1de"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "clippy",
+          "--manifest-path",
+          "apps/openmhd-mpi/Cargo.toml",
+          "--locked",
+          "--all-targets",
+          "--all-features",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "status": 0,
+        "sha": "43584974543d1c709907c182b6ddf7657fc944045d8476f6f9b5e9e2a89d814d"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "build",
+          "--manifest-path",
+          "apps/openmhd-mpi/Cargo.toml",
+          "--locked",
+          "--release",
+          "--example",
+          "moving-owners-mpi",
+          "--example",
+          "moving-face-faults"
+        ],
+        "status": 0,
+        "sha": "492647aabaac0b8dd3d32476134a034b107ab8dca99807f4217aeb8f2e406c40"
+      },
+      {
+        "cmd": [
+          "ldd",
+          "moving-owners-mpi"
+        ],
+        "status": 0,
+        "sha": "03aedb4891e80cf5aab391afe7eeb1f9f7dde4103030e0c3df365f948071793e"
+      },
+      {
+        "cmd": [
+          "ldd",
+          "moving-face-faults"
+        ],
+        "status": 0,
+        "sha": "359f901f5bfa0fc7c17ccd39b8b6c7474e264d2a12e0ec96c2d1b716866ee4a1"
+      },
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "apps/openmhd-mpi/Cargo.toml",
+          "--locked",
+          "--release",
+          "--all-targets",
+          "--all-features",
+          "--no-fail-fast"
+        ],
+        "status": 0,
+        "sha": "f858f913812a50084e15d520f225eaa0c3f3c5918db8e9b805321e5f4dd47e4a"
+      }
+    ],
+    "test_profiles": {},
+    "passed": 27,
+    "failed": 0,
+    "ignored": 0,
+    "binaries": {
+      "moving-face-faults": "1373cc4420bb451a06c4ecf89272ef70a2eb8221e0e778487303410b4e353460",
+      "moving-owners-mpi": "1775613378774e987581840f8df951cbb4274d96d54e2b96e098ec756d0ea696"
+    }
+  }
+}

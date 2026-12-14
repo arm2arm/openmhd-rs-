@@ -195,12 +195,16 @@ impl MagneticStage {
         &self,
         support: &SupportedGeometry3,
         a: &[Vec3],
+        slots: Option<&[usize]>,
         ids: &[usize],
     ) -> Result<Vec<Vec3>> {
         if let Curl::Quadratic(op) = &self.curl {
             if op.restricted_rows().is_some() {
-                return Ok(op.apply_for(support, &self.rates, a, ids)?);
+                return Ok(op.apply_for(support, &self.rates, a, slots, ids)?);
             }
+        }
+        if slots.is_some() {
+            return Err("compact prediction requires a local curl derivative".into());
         }
         let dense = self.rate(support, a)?;
         Ok(ids.iter().map(|&i| dense[i]).collect())

@@ -63,6 +63,13 @@ impl Layout for Fault {
             ("screen-column", "bad transpose") | ("screen-sum", "bad sum") => {
                 rows.first_entry().unwrap().get_mut()[0] = f64::NAN;
             }
+            ("moving-potential", "potential clock") => rows.get_mut(&0).unwrap()[1] += 1.,
+            ("moving-potential", "potential id") => rows.get_mut(&0).unwrap()[0] += 1.,
+            ("moving-potential", "potential nan") => rows.get_mut(&0).unwrap()[2] = f64::NAN,
+            ("moving-potential", "scalar nan") => rows.get_mut(&0).unwrap()[5] = f64::NAN,
+            ("moving-potential", "potential missing") => {
+                rows.pop_first();
+            }
             ("moving-field", "late field") => rows.get_mut(&0).unwrap()[1] += 1.,
             ("moving-field", "bad mean") => rows.get_mut(&0).unwrap()[2] += 1.,
             ("moving-field", "missing field") => {
@@ -125,28 +132,45 @@ fn routed_history_migrates_both_metrics_and_flux_and_restarts() -> Result<()> {
 
 #[test]
 fn fitted_advance_recovers_after_corruption_and_restarts_pending_gas() -> Result<()> {
-    check_fitted_recovery(false)
+    check_fitted_recovery(false, false)
 }
 
 #[test]
 fn linear_fits_recover_after_corruption_and_restart_pending_gas() -> Result<()> {
-    check_fitted_recovery(true)
+    check_fitted_recovery(true, false)
 }
 
-fn check_fitted_recovery(linear: bool) -> Result<()> {
+#[test]
+fn potential_halo_rolls_back_bad_predictions_and_restarts_pending_gas() -> Result<()> {
+    check_fitted_recovery(true, true)
+}
+
+fn check_fitted_recovery(linear: bool, potential: bool) -> Result<()> {
     let layout = Fault(Cell::new(""));
     let mut serial = mixed(cloud(false, true)?, MeshMotion3::Prescribed, DT)?;
     let parent = serial.checkpoint_bytes(&[])?;
     let restore = |bytes: &[u8]| {
         let start = MovingSteps3::from_checkpoint(bytes)?.0;
-        if linear {
+        if potential {
+            start.distribute_potential_halo(&layout, None)
+        } else if linear {
             start.distribute_linear_fits(&layout, None)
         } else {
             start.distribute_fits(&layout, None)
         }
     };
     let mut run = restore(&parent)?;
-    for fault in ["missing field", "bad transpose", "bad sum"] {
+    let mut faults = vec!["missing field", "bad transpose", "bad sum"];
+    if potential {
+        faults.extend([
+            "potential clock",
+            "potential id",
+            "potential nan",
+            "scalar nan",
+            "potential missing",
+        ]);
+    }
+    for fault in faults {
         layout.0.set(fault);
         assert!(run.advance().is_err(), "{fault}");
         assert_eq!(run.checkpoint_bytes(&[])?, parent);
@@ -499,9 +523,19 @@ fn derivative_cut_rejects_wrong_owner_order_and_matches_both_sides() -> Result<(
             let expected = reference.rate(support, &input)?;
             assert_eq!(part.restricted_rows(), Some(ids.len()));
             assert!(part.rate(support, &input).is_err());
-            assert!(part.local_rate(support, &input, &[2]).is_err());
+            assert!(part.local_rate(support, &input, None, &[2]).is_err());
+            let reversed: Vec<_> = input.iter().rev().copied().collect();
+            let slots: Vec<_> = (0..input.len()).rev().collect();
             assert_eq!(
-                part.local_rate(support, &input, ids)?,
+                part.local_rate(support, &reversed, Some(&slots), ids)?,
+                ids.iter().map(|&i| expected[i]).collect::<Vec<_>>()
+            );
+            assert!(
+                part.local_rate(support, &reversed, Some(&slots[1..]), ids)
+                    .is_err()
+            );
+            assert_eq!(
+                part.local_rate(support, &input, None, ids)?,
                 ids.iter().map(|&i| expected[i]).collect::<Vec<_>>()
             );
         }

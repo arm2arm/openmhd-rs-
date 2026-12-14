@@ -379,16 +379,17 @@ impl MovingSharedFaceCurl3 {
         g: &SupportedGeometry3,
         m: &PrescribedPolygonRates3,
         input: &[Vec3],
+        slots: Option<&[usize]>,
         ids: &[usize],
     ) -> Result<Vec<Vec3>, FitError3> {
         self.check(g, m)?;
         if self.targets.as_deref() != Some(ids)
-            || input.len() != self.field.mesh().cells().len()
+            || slots.map_or(input.len(), <[usize]>::len) != self.field.mesh().cells().len()
             || input.iter().flatten().any(|x| !x.is_finite())
         {
             return Err(FitError3::InvalidSample);
         }
-        moving_mesh::parallel::map(ids.len(), |i| self.apply_row(i, input))
+        moving_mesh::parallel::map(ids.len(), |i| self.apply_row(i, input, slots))
             .into_iter()
             .collect()
     }
@@ -402,10 +403,17 @@ impl MovingSharedFaceCurl3 {
             Ok(())
         }
     }
-    fn apply_row(&self, i: usize, input: &[Vec3]) -> Result<Vec3, FitError3> {
+    fn apply_row(
+        &self,
+        i: usize,
+        input: &[Vec3],
+        slots: Option<&[usize]>,
+    ) -> Result<Vec3, FitError3> {
         let mut value = [0.; 3];
         for (&j, &g) in &self.rows[i] {
-            for (sum, term) in value.iter_mut().zip(cross(g, input[j])) {
+            let slot = slots.map_or(j, |s| s[j]);
+            let sample = *input.get(slot).ok_or(FitError3::InvalidSample)?;
+            for (sum, term) in value.iter_mut().zip(cross(g, sample)) {
                 *sum += term;
             }
         }
@@ -428,7 +436,7 @@ impl MovingSharedFaceCurl3 {
                 Ok(self.transpose_row(i, input))
             })
         } else {
-            moving_mesh::parallel::map(input.len(), |i| self.apply_row(i, input))
+            moving_mesh::parallel::map(input.len(), |i| self.apply_row(i, input, None))
                 .into_iter()
                 .collect()
         }
@@ -449,7 +457,7 @@ impl MovingSharedFaceCurl3 {
         }
         let owners = self.field.cell_owners(partition)?;
         layout.rows(&owners, |i| {
-            self.apply_row(i, input).map_err(|e| e.to_string())
+            self.apply_row(i, input, None).map_err(|e| e.to_string())
         })
     }
     pub fn transpose_on<L: moving_mesh::parallel::layout::Layout>(

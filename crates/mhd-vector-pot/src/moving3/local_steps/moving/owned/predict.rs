@@ -1,5 +1,6 @@
-//! Mixed-window gas inputs. The vector potential and gauge remain
-//! common. The physical field can follow the compact gas catalogue.
+//! Mixed-window gas and magnetic predictors. Only the synchronized parent
+//! requires every field on every rank in the potential halo mode.
+mod potential;
 use super::*;
 use crate::auxiliary3::{SmoothVelocity3, VelocitySample3};
 use mhd_io::{seal, unseal};
@@ -259,10 +260,17 @@ impl CellMap {
         let n = self.owner.len();
         let indices = &self.global;
         let predicted = work::on_team(team, || {
-            let slots: Vec<_> = (0..n).collect();
+            let identity;
+            let slots = match &stencil.potential_slots {
+                Some(slots) => slots,
+                None => {
+                    identity = (0..n).collect::<Vec<_>>();
+                    &identity
+                }
+            };
             epoch
                 .magnetic
-                .partial_field(&epoch.support, indices, &slots, &stencil.a)
+                .partial_field(&epoch.support, indices, slots, &stencil.a)
         });
         let predicted = agreed(layout, predicted)?;
         let needs = (0..n).flat_map(|i| {
@@ -323,15 +331,29 @@ impl CellMap {
         model: &Model3,
         dt: f64,
         distributed_field: bool,
+        local_potential: bool,
         team: Option<&parallel::RankTeam>,
     ) -> Result<Prediction> {
         let mesh = epoch.magnetic.samples().mesh();
-        let Common::Magnetic(a, phi) = common(layout, &self.owner, cells, tick, None)? else {
-            return Err("missing magnetic prediction".into());
-        };
+        let (mut stencil, plan) = Stencil::build(epoch, &self.owner, layout)?;
+        if local_potential && distributed_field && epoch.magnetic.samples().targets().is_some() {
+            self.predict_potential(
+                layout,
+                epoch.magnetic.samples(),
+                &plan,
+                tick,
+                cells,
+                &mut stencil,
+            )?;
+        } else {
+            let Common::Magnetic(a, phi) = common(layout, &self.owner, cells, tick, None)? else {
+                return Err("missing magnetic prediction".into());
+            };
+            stencil.a = a;
+            stencil.phi = phi;
+        }
         let stride = h.clock.ticks() >> (h.schedule.finest + 1);
         let root = (tick / stride - 1) as usize % layout.rank_count().get();
-        let (stencil, plan) = Stencil::build(epoch, &self.owner, layout, a, phi)?;
         let b = if distributed_field {
             self.local_field(
                 layout,
@@ -377,8 +399,8 @@ impl CellMap {
                 )?);
                 shadow.push(CellState3 {
                     conserved,
-                    potential: stencil.a[i],
-                    phi: stencil.phi[i][0],
+                    potential: stencil.a[stencil.potential_slot(i)],
+                    phi: stencil.phi[stencil.potential_slot(i)][0],
                 });
             }
             Ok((shadow, gas))

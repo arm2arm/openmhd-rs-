@@ -12,7 +12,8 @@ pub(in super::super) struct Stencil {
     /// Only endpoints of locally assigned solves need face reconstructions.
     traces: Vec<usize>,
     trace_slots: Vec<usize>,
-    /// Common inputs to the moving curl, gauge and normal solve.
+    /// Compact on the potential halo path, otherwise indexed globally.
+    pub potential_slots: Option<Vec<usize>>,
     pub a: Vec<Vec3>,
     pub phi: Vec<[f64; 1]>,
 }
@@ -30,12 +31,10 @@ impl Stencil {
         epoch: &Epoch,
         owners: &[usize],
         layout: &dyn routing::Transport,
-        a: Vec<Vec3>,
-        phi: Vec<[f64; 1]>,
     ) -> Result<(Self, HaloPlan)> {
         let mesh = epoch.magnetic.samples().mesh();
         let n = mesh.cells().len();
-        if n != owners.len() || a.len() != n || phi.len() != n {
+        if n != owners.len() {
             return Err("predictor catalogue size mismatch".into());
         }
         let rank = layout.local_rank();
@@ -90,11 +89,16 @@ impl Stencil {
                 gas,
                 trace_slots: index(n, &traces),
                 traces,
-                a,
-                phi,
+                potential_slots: None,
+                a: Vec::new(),
+                phi: Vec::new(),
             },
             plan,
         ))
+    }
+
+    pub fn potential_slot(&self, i: usize) -> usize {
+        self.potential_slots.as_ref().map_or(i, |s| s[i])
     }
 
     pub fn slot(&self, i: usize) -> usize {
@@ -118,6 +122,15 @@ pub(super) fn trace_id(stencil: Option<&Stencil>, k: usize) -> usize {
 }
 pub(super) fn trace_count(stencil: Option<&Stencil>, n: usize) -> usize {
     stencil.map_or(n, |s| s.traces.len())
+}
+
+pub(super) struct MagneticRows<'a, T>(pub &'a [T], pub Option<&'a [usize]>);
+
+impl<T> Index<usize> for MagneticRows<'_, T> {
+    type Output = T;
+    fn index(&self, i: usize) -> &T {
+        &self.0[self.1.map_or(i, |slots| slots[i])]
+    }
 }
 
 pub(super) struct Rows<'a, T>(pub &'a [T], pub Option<&'a Stencil>);

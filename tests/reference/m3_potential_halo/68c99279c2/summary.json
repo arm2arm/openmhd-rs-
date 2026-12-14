@@ -1,0 +1,85 @@
+{
+  "fault": {
+    "rollback_ranks": 4
+  },
+  "gas": {
+    "advance_s": 107.936917638,
+    "checkpoint": "37a642fda373ed1c7b9c703a37ca0546201bfb8471e8169dff8fa416d85da8a5",
+    "received_bytes": 0,
+    "ticks": 16
+  },
+  "irr": {
+    "advance_s": 19.262715979,
+    "checkpoint": "37a642fda373ed1c7b9c703a37ca0546201bfb8471e8169dff8fa416d85da8a5",
+    "dense_value_bytes": 73728,
+    "max_rows": 64,
+    "potential_bytes": 110592,
+    "received_bytes": 14317860,
+    "remote_rows": 2304,
+    "ticks": 16
+  },
+  "lin16": {
+    "advance_s": 8.084609883,
+    "checkpoint": "81cb4acb8336db26e4e21379ada656cb1df0bd6ae58cffc89e070e4585d5e41c",
+    "received_bytes": 3206184444,
+    "ticks": 16
+  },
+  "lin8": {
+    "advance_s": 1.001125968,
+    "checkpoint": "14f483cbf89968cc83645de40f8bdf7ecb866a2dd72bc3fd622b5ec63aab50ca",
+    "received_bytes": 139236132,
+    "ticks": 16
+  },
+  "pot16": {
+    "advance_s": 26.827994681,
+    "checkpoint": "81cb4acb8336db26e4e21379ada656cb1df0bd6ae58cffc89e070e4585d5e41c",
+    "dense_value_bytes": 11010048,
+    "max_rows": 3378,
+    "potential_bytes": 10952640,
+    "received_bytes": 3206051100,
+    "remote_rows": 228180,
+    "ticks": 16
+  },
+  "pot8": {
+    "advance_s": 2.646842119,
+    "checkpoint": "14f483cbf89968cc83645de40f8bdf7ecb866a2dd72bc3fd622b5ec63aab50ca",
+    "dense_value_bytes": 589824,
+    "max_rows": 512,
+    "potential_bytes": 876384,
+    "received_bytes": 139506420,
+    "remote_rows": 18258,
+    "ticks": 16
+  },
+  "prefix": {
+    "advance_s": 10.733567352,
+    "checkpoint": "528a3fc53da30417d80441e1bec0c44810a7470232fbf262ae0ce57a22a9a6be",
+    "dense_value_bytes": 4096,
+    "max_rows": 64,
+    "potential_bytes": 6144,
+    "received_bytes": 892284,
+    "remote_rows": 128,
+    "ticks": 2
+  },
+  "restart": {
+    "advance_s": 13.978032651,
+    "checkpoint": "37a642fda373ed1c7b9c703a37ca0546201bfb8471e8169dff8fa416d85da8a5",
+    "dense_value_bytes": 61440,
+    "max_rows": 64,
+    "potential_bytes": 92160,
+    "received_bytes": 12318920,
+    "remote_rows": 1920,
+    "ticks": 14
+  },
+  "s16": {
+    "advance_s": 48.041126522,
+    "checkpoint": "81cb4acb8336db26e4e21379ada656cb1df0bd6ae58cffc89e070e4585d5e41c",
+    "received_bytes": 0,
+    "ticks": 16
+  },
+  "s8": {
+    "advance_s": 4.976102466,
+    "checkpoint": "14f483cbf89968cc83645de40f8bdf7ecb866a2dd72bc3fd622b5ec63aab50ca",
+    "received_bytes": 0,
+    "ticks": 16
+  }
+}

@@ -2,6 +2,17 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Predicted potential and gauge on mixed ticks, 14 December 2026 UTC
+
+The opt-in [potential halo](../benchmarks/m4/moving-bins/owners/scaling/potential/README.md)
+at `68c99279c2` matched serial on MPICH and two-node Open MPI, including
+the irregular Lloyd restart from two ranks to four. Slurm job 2745
+reread 33 native files. The 16-rank peak fell to 2,826 of 4,096
+predicted field rows. No layout improved median advance time. Keep
+the existing default. For the next performance trial, measure the
+cost of rebuilding subscriptions and the repeated projection traffic
+separately. The mesh, synchronized operators and rollback state remain global.
+
 ## Linear reconstruction on intermediate moving ticks, 14 December 2026 UTC
 
 [Local linear fits](../benchmarks/m4/moving-bins/owners/scaling/linear/README.md) at `7d8078f824`
