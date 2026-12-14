@@ -46,8 +46,10 @@ impl CellMap {
         tick: u32,
         cells: &[CellState3],
         stencil: &mut Stencil,
-    ) -> Result<()> {
+    ) -> Result<std::time::Duration> {
+        let start = std::time::Instant::now();
         let plan = subscriptions(op, gas)?;
+        let elapsed = start.elapsed();
         let rows = layout.predict_potential(&plan, &|i| {
             let s = self.slot[i].ok_or("potential requested from non-owner")?;
             let c = cells[s];
@@ -98,7 +100,8 @@ impl CellMap {
             stencil.phi = phi;
             Ok(())
         })();
-        agreed(layout, unpack)
+        agreed(layout, unpack)?;
+        Ok(elapsed)
     }
 }
 #[cfg(test)]

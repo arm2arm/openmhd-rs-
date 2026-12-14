@@ -6,7 +6,7 @@ mod fixture;
 
 use mhd_parallel::{
     RankTeam,
-    halo::{HaloPlan, HaloRows, RepeatedRows},
+    halo::{HaloPlan, HaloRows, PeerPlan, RepeatedRows},
     layout::Layout,
     partition::Curve,
 };
@@ -38,6 +38,7 @@ enum Fault {
     Peak,
     Moment,
     Summary,
+    Plan,
     Row,
     Column,
     Product,
@@ -74,6 +75,34 @@ impl Layout for Check<'_> {
     fn agree(&self, bytes: &[u8]) -> StdResult<(), String> {
         self.real.agree(bytes)
     }
+    fn peer_halos(&self) -> bool {
+        self.real.peer_halos()
+    }
+
+    fn repeat_peer_halo<const N: usize>(
+        &self,
+        stage: &'static str,
+        mut plan: PeerPlan<'_>,
+    ) -> StdResult<Box<dyn RepeatedRows<N> + '_>, String> {
+        let fault = self.fault.get();
+        if self.rank() == 0 && fault == Fault::Plan && stage == "screen-row" {
+            // Damage a remote subscription without changing the owner map.
+            if let Some(sent) = plan.send.iter_mut().skip(1).find(|v| !v.is_empty()) {
+                sent.pop();
+            }
+        }
+        let halo = self.real.repeat_peer_halo(stage, plan)?;
+        if self.rank() == 0
+            && matches!(
+                (fault, stage),
+                (Fault::Row, "screen-row") | (Fault::Column, "screen-column")
+            )
+        {
+            return Ok(Box::new(Damaged(halo, fault)));
+        }
+        Ok(halo)
+    }
+
     fn repeat_halo<const N: usize>(
         &self,
         stage: &'static str,
@@ -242,6 +271,41 @@ fn check_opening(layout: &Check<'_>) -> Result<()> {
     Ok(())
 }
 
+fn check_peer_keys(layout: &Check<'_>) -> Result<()> {
+    // At least two ranks. All other ranks are idle in this exchange.
+    let rank = layout.rank();
+    let plan = |row| {
+        let mut send = vec![vec![]; layout.ranks().get()];
+        if rank == 0 {
+            send[1].push(row);
+        }
+        PeerPlan {
+            owners: &[0, 0],
+            wanted: if rank == 1 { vec![0] } else { Vec::new() },
+            send,
+        }
+    };
+    for bad in [1, 2] {
+        let rejected = layout
+            .real
+            .repeat_peer_halo::<3>("peer-keys", plan(bad))
+            .is_err();
+        layout.agree(&[u8::from(rejected)])?;
+        if !rejected {
+            return Err("accepted a different projection ordinal".into());
+        }
+    }
+    let h = layout.real.repeat_peer_halo("peer-keys", plan(0))?;
+    let input = [[3.; 3], [4.; 3]];
+    let output = h.apply(if rank == 0 { &input } else { &[] })?;
+    let expected = if rank == 1 { &input[..1] } else { &[] };
+    layout.agree(&[u8::from(output == expected)])?;
+    if output != expected {
+        return Err("wrong projection value on retry".into());
+    }
+    check_fits(layout, true, true)
+}
+
 fn check_fits(layout: &Check<'_>, linear: bool, potential: bool) -> Result<()> {
     let mut serial = fixture::start("wave", "mixed", 8, 1. / 512., 4, [0.; 3])?;
     let parent = serial.checkpoint_bytes(&[])?;
@@ -267,6 +331,9 @@ fn check_fits(layout: &Check<'_>, linear: bool, potential: bool) -> Result<()> {
         restore()?.distribute_fits(layout, None)?
     };
     let mut faults = vec![Fault::Magnetic, Fault::Row, Fault::Column];
+    if layout.peer_halos() {
+        faults.push(Fault::Plan);
+    }
     if potential {
         faults.push(Fault::Potential);
     }
@@ -300,7 +367,9 @@ fn check_fits(layout: &Check<'_>, linear: bool, potential: bool) -> Result<()> {
             return Err("different fitted checkpoint on retry".into());
         }
     }
-    let mode = if potential {
+    let mode = if layout.peer_halos() {
+        "PEERS"
+    } else if potential {
         "POTENTIAL"
     } else if linear {
         "LINEAR"
@@ -550,6 +619,15 @@ fn main() {
     }
     let team = RankTeam::new(NonZeroUsize::MIN).unwrap_or_else(|_| world.abort(2));
     let direct = MpiLayout::new(&world, team, true).with_curve(Curve::PeanoHilbert);
+    let case = std::env::args().nth(2).unwrap_or_default();
+    direct
+        .agree(case.as_bytes())
+        .unwrap_or_else(|_| world.abort(2));
+    let direct = if case == "peers" {
+        direct.with_peer_halos()
+    } else {
+        direct
+    };
     let relays = std::env::args().nth(1).as_deref() == Some("relay");
     direct
         .agree(&[u8::from(relays)])
@@ -564,7 +642,6 @@ fn main() {
         },
         fault: Cell::new(Fault::None),
     };
-    let case = std::env::args().nth(2).unwrap_or_default();
     let run = || -> Result<()> {
         layout.agree(case.as_bytes())?;
         match case.as_str() {
@@ -574,8 +651,9 @@ fn main() {
             "fits" => check_fits(&layout, false, false),
             "linear" => check_fits(&layout, true, false),
             "potential" => check_fits(&layout, true, true),
+            "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear or potential".into()),
+            _ => Err("expected clip, window, fits, linear, potential or direct peers".into()),
         }
     };
     if let Err(e) = run() {

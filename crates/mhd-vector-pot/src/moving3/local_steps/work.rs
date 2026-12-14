@@ -33,6 +33,11 @@ pub struct MovingProfile3 {
     pub local_clips: usize,
     /// Predictor, exchange, magnetic field and gas closure.
     pub prediction: Duration,
+    /// Portion of prediction building potential and cleaning subscriptions.
+    pub potential_plan: Duration,
+    /// Portion of rates spent constructing the partitioned correction,
+    /// including scale checks and all repeated exchange plans.
+    pub projection_setup: Duration,
     /// Projection setup and rate evaluation including face exchanges.
     pub rates: Duration,
     /// Within rates, reconstruction through flux scatter, including face exchange.

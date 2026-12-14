@@ -1,3 +1,4 @@
+mod peers;
 mod relay;
 use super::*;
 use mhd_parallel::halo::{HaloPlan, HaloRows};
@@ -6,6 +7,9 @@ use mpi::{collective::SystemOperation, datatype::Partition};
 #[derive(Default)]
 pub(super) struct Traffic {
     calls: u64,
+    plans: u64,
+    subscriptions: u64,
+    validation: u64,
     received: u64,
     full: u64,
     seconds: f64,
@@ -38,6 +42,25 @@ impl Counts {
     }
 }
 impl MpiLayout<'_> {
+    fn record_plan(&self, stage: &str, subscriptions: usize, validation: u64) {
+        let mut log = self.traffic.borrow_mut();
+        let t = log.entry(stage.to_owned()).or_default();
+        t.plans += 1;
+        t.subscriptions += subscriptions as u64;
+        t.validation += validation;
+    }
+
+    /// Plans, directed subscriptions processed, extra peer validation
+    /// bytes, successful payload calls, received payload bytes and MPI time.
+    pub fn halo_profile(&self, stage: &str) -> ([u64; 5], f64) {
+        self.traffic.borrow().get(stage).map_or(([0; 5], 0.), |t| {
+            (
+                [t.plans, t.subscriptions, t.validation, t.calls, t.received],
+                t.seconds,
+            )
+        })
+    }
+
     /// Last sparse exchange: catalogue, locally produced, kept on producer,
     /// received from peers and sent to peers, all in rows.
     pub fn last_sparse_rows(&self, stage: &str) -> Option<[usize; 5]> {
@@ -321,7 +344,9 @@ impl MpiLayout<'_> {
         let mut keep = Vec::new();
         let mut local = 0;
         let mut dest = 0;
+        let mut subscriptions = 0;
         for (i, &owner) in plan.owners().iter().enumerate() {
+            subscriptions += plan.receivers(i).len();
             let wanted = plan.wanted(i, rank);
             if owner == rank {
                 if wanted {
@@ -354,6 +379,7 @@ impl MpiLayout<'_> {
         if !valid {
             return Err("repeated MPI halo exceeds count range".into());
         }
+        self.record_plan(stage, subscriptions, 0);
         Ok(Box::new(Repeat {
             layout: self,
             stage,

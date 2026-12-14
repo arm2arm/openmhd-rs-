@@ -1,6 +1,6 @@
 //! Rank-owned independent kernels, plus a serial/explicit-Rayon implementation.
 //! MPI implementations perform communication on the calling thread, outside the compute team.
-use crate::halo::{HaloPlan, HaloRows, RepeatedRows};
+use crate::halo::{HaloPlan, HaloRows, PeerPlan, RepeatedRows};
 use crate::partition::Curve;
 use std::num::NonZeroUsize;
 
@@ -29,6 +29,20 @@ pub trait Layout {
     fn packets<F>(&self, owners: &[usize], compute: F) -> Result<Vec<Vec<u8>>, String>
     where
         F: Fn(usize) -> Result<Vec<u8>, String> + Send + Sync;
+
+    /// Opt in only when the transport validates pairwise row identities
+    /// and supports sparse repeated exchange without a global receiver list.
+    fn peer_halos(&self) -> bool {
+        false
+    }
+
+    fn repeat_peer_halo<const N: usize>(
+        &self,
+        _stage: &'static str,
+        _plan: PeerPlan<'_>,
+    ) -> Result<Box<dyn RepeatedRows<N> + '_>, String> {
+        Err("layout does not implement peer halo plans".into())
+    }
 
     /// Reuse a graph during a solve. MPI can precompute the displacements.
     fn repeat_halo<const N: usize>(

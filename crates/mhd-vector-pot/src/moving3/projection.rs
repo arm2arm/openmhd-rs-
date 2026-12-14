@@ -647,6 +647,37 @@ mod tests {
             let ids = (0..n).filter(|&i| owners[i] == rank).collect::<Vec<_>>();
             let local = ScreenedCurl::assemble(&field, method, Some(&ids))?;
             assert!(local.correction(&vec![[1.; 3]; n], 1.).is_err());
+            // The local operator has no entries for remote outputs. Its
+            // two actions must still reproduce every directed subscription,
+            // including the fourth rank with no cells.
+            for (direct, adjoint, reference) in [
+                (&local.rows, &local.transpose, &full.rows),
+                (&local.transpose, &local.rows, &full.transpose),
+            ] {
+                let plan = distributed::peer_plan(&owners, 4, &ids, direct, adjoint)?;
+                assert!(plan.valid(rank, 4));
+                let global = parallel::halo::HaloPlan::new(
+                    owners.clone(),
+                    reference
+                        .iter()
+                        .zip(&owners)
+                        .flat_map(|(row, &r)| row.iter().map(move |&(j, _)| (j, r))),
+                )?;
+                assert!(
+                    plan.wanted
+                        .iter()
+                        .copied()
+                        .eq((0..n).filter(|&j| global.wanted(j, rank)))
+                );
+                for peer in 0..4 {
+                    assert!(
+                        plan.send[peer]
+                            .iter()
+                            .copied()
+                            .eq(ids.iter().copied().filter(|&j| global.wanted(j, peer)))
+                    );
+                }
+            }
             let (limited, rows, columns) = local.storage();
             assert!(limited);
             stored.0 += rows;

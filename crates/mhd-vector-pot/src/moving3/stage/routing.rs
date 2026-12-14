@@ -3,7 +3,7 @@
 use super::{FaceRateSample, OperatorMesh3, RawPotentialRate3, Result, Vec3, distributed};
 use mhd_io::{Decoder, Encoder};
 use moving_mesh::parallel::{
-    halo::{HaloPlan, HaloRows, RepeatedRows},
+    halo::{HaloPlan, HaloRows, PeerPlan, RepeatedRows},
     layout::{Exchange, Layout},
 };
 use std::collections::BTreeMap;
@@ -56,6 +56,12 @@ type PacketResult<T> = std::result::Result<T, String>;
 /// a Rayon closure. Layout's local fallback follows the same routing.
 pub(in super::super) trait Transport: Exchange {
     fn local_rank(&self) -> usize;
+    fn peer_vectors(&self) -> bool;
+    fn repeat_peers(
+        &self,
+        stage: &'static str,
+        plan: PeerPlan<'_>,
+    ) -> PacketResult<Box<dyn RepeatedRows<3> + '_>>;
     fn repeat_vector(
         &self,
         stage: &'static str,
@@ -94,6 +100,16 @@ pub(in super::super) trait Transport: Exchange {
 }
 
 impl<L: Layout> Transport for L {
+    fn peer_vectors(&self) -> bool {
+        self.peer_halos()
+    }
+    fn repeat_peers(
+        &self,
+        stage: &'static str,
+        plan: PeerPlan<'_>,
+    ) -> PacketResult<Box<dyn RepeatedRows<3> + '_>> {
+        self.repeat_peer_halo(stage, plan)
+    }
     fn repeat_vector(
         &self,
         stage: &'static str,
