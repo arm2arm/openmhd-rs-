@@ -9,7 +9,7 @@ pub use adaptive::AdaptiveSteps3;
 pub use coupling::{MovingAdvance3, MovingKdk3, MovingKick3};
 use mhd_io::{Decoder, Encoder, seal, unseal};
 pub(super) use owned::CellMap;
-pub use owned::{DistributedMovingSteps3, Migration3};
+pub use owned::{BalancePolicy3, BalanceReport3, DistributedMovingSteps3, Migration3};
 
 pub(super) const FORMAT: u64 = 0x4d34_4d56_0000_0001;
 
@@ -76,6 +76,11 @@ impl MovingSteps3 {
     }
 
     pub fn with_cell_step_caps(mut self, caps: Vec<f64>) -> Result<Self> {
+        self.set_cell_step_caps(caps)?;
+        Ok(self)
+    }
+
+    fn set_cell_step_caps(&mut self, caps: Vec<f64>) -> Result<()> {
         if self.active.is_some()
             || caps.len() != self.cell_caps.len()
             || caps.iter().any(|&v| v.is_nan() || v <= 0.)
@@ -83,7 +88,7 @@ impl MovingSteps3 {
             return Err("moving ceilings require one positive value per synchronized owner".into());
         }
         self.cell_caps = caps;
-        Ok(self)
+        Ok(())
     }
 
     pub fn synchronized(&self) -> &PeriodicMhd3 {
@@ -151,7 +156,7 @@ impl MovingSteps3 {
         &mut self,
         ranks: Option<&dyn parallel::layout::Exchange>,
         transfers: Option<&mut MovingTransfers3>,
-        rank: Option<usize>,
+        placement: Option<&mut owned::Placement>,
     ) -> Result<MovingEvent3> {
         if self.is_finished() {
             return Err("moving steps reached their endpoint".into());
@@ -220,9 +225,9 @@ impl MovingSteps3 {
                 }
             }
         };
-        if let Some(rank) = rank {
+        if let Some(state) = placement.as_deref() {
             if trial.map.is_none() {
-                trial.distribute(rank, ranks.ok_or("missing distributed layout")?)?;
+                trial.distribute(state, ranks.ok_or("missing distributed layout")?)?;
             }
         }
         let mut event = trial.h.advance_on(
@@ -230,8 +235,11 @@ impl MovingSteps3 {
             Some(&mut trial.metric),
             ranks,
             transfers,
-            trial.map.as_ref(),
+            trial.map.as_mut(),
         )?;
+        if let (Some(state), Some(map)) = (placement, trial.map.as_mut()) {
+            state.accept(map, event.synchronized);
+        }
         event.projection_residual = event.projection_residual.max(startup);
         event.riemann_solves += restaging_solves;
         let max_gcl = trial.metric.max_gcl;

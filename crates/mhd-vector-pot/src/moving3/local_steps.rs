@@ -4,8 +4,8 @@ mod moving;
 mod restart;
 use moving::CellMap;
 pub use moving::{
-    AdaptiveSteps3, DistributedMovingSteps3, Migration3, MovingAdvance3, MovingEvent3, MovingKdk3,
-    MovingKick3, MovingSteps3,
+    AdaptiveSteps3, BalancePolicy3, BalanceReport3, DistributedMovingSteps3, Migration3,
+    MovingAdvance3, MovingEvent3, MovingKdk3, MovingKick3, MovingSteps3,
 };
 #[cfg(test)]
 mod moving_tests;
@@ -551,8 +551,9 @@ impl Hierarchy {
         mut moving: Option<&mut MovingMetric>,
         ranks: Option<&dyn parallel::layout::Exchange>,
         mut transfers: Option<&mut MovingTransfers3>,
-        local: Option<&CellMap>,
+        mapping: Option<&mut CellMap>,
     ) -> Result<LocalEvent3> {
+        let local = mapping.as_deref();
         let ticks = self.clock.ticks();
         let tick = self.tick + (ticks >> (self.schedule.finest + 1));
         let synchronized = tick == ticks;
@@ -670,6 +671,7 @@ impl Hierarchy {
         let gamma = sim.model.eos.gamma();
         let mut shadow_entropy = Vec::with_capacity(self.entropy.len());
         let mut committed_cells = 0;
+        let mut local_commits = 0;
         for (i, c) in shadow.iter_mut().enumerate() {
             if let Some(dual) = &sim.dual {
                 let volume = g.cells()[i].volume;
@@ -701,6 +703,7 @@ impl Hierarchy {
             if due(i) {
                 committed_cells += 1;
                 if let Some(s) = slot(i) {
+                    local_commits += 1;
                     self.cells[s] = *c;
                     self.pending[s] = [0.; 6];
                     self.shocked[s] = false;
@@ -928,6 +931,9 @@ impl Hierarchy {
         self.tick = tick;
         self.origin = origin;
         self.bulk = bulk;
+        if let Some(map) = mapping {
+            map.committed = local_commits;
+        }
         Ok(event)
     }
 
