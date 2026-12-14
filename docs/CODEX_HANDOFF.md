@@ -69,10 +69,14 @@ contact with 64 particles. At H/4 the 64³ TSC force mesh gave RMS
 particle position error 4.02e-9 relative to direct periodic gravity
 at the same timestep. Quartering the timestep with direct particle
 forces reduced the pair work defect 14-fold. The full energy change
-fell just 0.79%, to 3.95e-5. Keep the example opt-in. Hold the
-direct particle force fixed and separate the gas self and gas–particle
-energy changes and work on these live orbits before proposing any
-correction. Local gravity clocks, expansion and M4 remain open.
+fell just 0.79%, to 3.95e-5. Keep the example opt-in. The [energy replay](../benchmarks/m4/adaptation/volume/work/force/live/budget/README.md)
+at `69a4a39255` accounts for the change in all twelve cases to
+roundoff. At direct H/4 the gas kick work from particles (+1.22439e-4)
+and the gas mass and shape contributions to their interaction energy
+(−8.40397e-5 and −1.18973e-6) leave +3.72093e-5. Check the actual
+mass transfer across each moving face in the particle potential.
+Preserve the thermal and momentum checks. Local gravity clocks,
+expansion and M4 remain open.
 
 ## Work on accepted face transfers, 13 December 2026 UTC
 

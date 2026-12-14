@@ -300,3 +300,59 @@ fn failed_remaps_leave_the_input_balance_unchanged() {
     assert!(CicBalance::from_factors(&mesh, vec![0.5; 64]).is_err());
     assert_eq!(f.factors(), &[1.; 64]);
 }
+
+#[test]
+fn separate_sources_sum_to_the_joint_field_at_a_shifted_origin() {
+    let g = geometry(2, 0.02, [0.76, 0.1, 0.4]);
+    let mesh = ParticleMesh::new(8, 2.).unwrap();
+    let rows = mesh
+        .volume_cic_at(&g, [0.17, -0.07, 0.27], 100_000)
+        .unwrap();
+    let mass: Vec<_> = (0..8).map(|i| (i + 1) as f64 / 17.).collect();
+    let dm = dm();
+    let energy = rows.energy(&g, &mass, &dm, 0.7).unwrap();
+    let field = rows.forces(&g, &mass, &dm, 0.7).unwrap();
+    let q = rows.interactions(&g, &mass, &dm, 0.7).unwrap();
+    let error = energy.deposited
+        - energy.particle_diagonal
+        - q.gas_self
+        - q.gas_particle
+        - q.particle_pairs;
+    assert!(error.abs() < 1e-12);
+    assert!(q.gas_particle.abs() > 1e-9);
+    for k in 0..3 {
+        let mut gas_self = 0.;
+        let mut pairs = 0.;
+        let mut cross = 0.;
+        for (i, &m) in mass.iter().enumerate() {
+            let a = q.from_gas.gas[i][k];
+            let b = q.from_particles.gas[i][k];
+            gas_self += m * a;
+            cross += m * b;
+            assert!((field.gas[i][k] - a - b).abs() < 1e-12);
+        }
+        for (i, p) in dm.iter().enumerate() {
+            let a = q.from_gas.particles[i][k];
+            let b = q.from_particles.particles[i][k];
+            cross += p.mass() * a;
+            pairs += p.mass() * b;
+            assert!((field.particles[i][k] - a - b).abs() < 1e-12);
+        }
+        for f in [gas_self, pairs, cross] {
+            assert!(f.abs() < 1e-12);
+        }
+    }
+    let gas = rows.interactions(&g, &mass, &[], 0.7).unwrap();
+    assert_eq!(gas.gas_self, q.gas_self);
+    assert_eq!(gas.gas_particle, 0.);
+    assert_eq!(gas.particle_pairs, 0.);
+    assert_eq!(gas.from_gas.gas, q.from_gas.gas);
+    assert_eq!(gas.from_particles.gas, vec![[0.; 3]; mass.len()]);
+    let other = geometry(2, 0., [0.; 3]);
+    assert!(rows.interactions(&other, &mass, &dm, 0.7).is_err());
+    assert!(rows.interactions(&g, &mass[1..], &dm, 0.7).is_err());
+    let mut invalid = mass;
+    assert!(rows.interactions(&g, &invalid, &dm, f64::NAN).is_err());
+    invalid[3] = 0.;
+    assert!(rows.interactions(&g, &invalid, &dm, 0.7).is_err());
+}

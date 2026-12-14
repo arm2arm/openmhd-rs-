@@ -27,6 +27,19 @@ pub struct VolumeForces {
     pub particles: Vec<Vec3>,
 }
 
+/// Contributions of the two sources on one common volume-CIC grid.
+/// Both fields are accelerations, in the same target order as `forces`.
+/// The three energies sum to deposited energy less the particle diagonal.
+#[derive(Debug, PartialEq)]
+pub struct VolumeInteractions {
+    pub from_gas: VolumeForces,
+    pub from_particles: VolumeForces,
+    pub gas_self: f64,
+    /// Full cross energy, counted once.
+    pub gas_particle: f64,
+    pub particle_pairs: f64,
+}
+
 #[derive(Debug, PartialEq)]
 pub struct VolumeEnergy {
     pub deposited: f64,
@@ -141,6 +154,21 @@ impl VolumeCic<'_> {
         gravity: f64,
     ) -> Result<VolumeForces, Error> {
         self.validate(geometry, masses)?;
+        self.gather(
+            masses,
+            particles,
+            particles.iter().map(ComovingParticle::mass),
+            gravity,
+        )
+    }
+
+    fn gather(
+        &self,
+        masses: &[f64],
+        particles: &[ComovingParticle],
+        point_masses: impl Iterator<Item = f64>,
+        gravity: f64,
+    ) -> Result<VolumeForces, Error> {
         let points = mhd_parallel::map(particles.len(), |i| {
             self.point_stencil(particles[i].position())
         });
@@ -150,16 +178,54 @@ impl VolumeCic<'_> {
             .map(Vec::as_slice)
             .chain(points.iter().map(|p| p.as_slice()))
             .collect();
-        let m = masses
-            .iter()
-            .copied()
-            .chain(particles.iter().map(ComovingParticle::mass));
+        let m = masses.iter().copied().chain(point_masses);
         let mut gas = self.mesh.assigned_forces(&rows, m, gravity)?;
         if gas.iter().flatten().any(|g| !g.is_finite()) {
             return Err(Error::Nonrepresentable("volume CIC acceleration"));
         }
         let particles = gas.split_off(masses.len());
         Ok(VolumeForces { gas, particles })
+    }
+
+    /// Resolve gas and point sources before gathering, retaining both target
+    /// catalogues. This diagnostic costs two field and two energy solves.
+    /// It uses the same periodic origin and geometry epoch as the joint solve.
+    pub fn interactions(
+        &self,
+        geometry: &ValidatedGeometry3,
+        masses: &[f64],
+        particles: &[ComovingParticle],
+        gravity: f64,
+    ) -> Result<VolumeInteractions, Error> {
+        self.validate(geometry, masses)?;
+        // A zero source still has a nonzero row for the transpose gather.
+        let zero = vec![0.; masses.len()];
+        let from_gas = self.gather(masses, particles, particles.iter().map(|_| 0.), gravity)?;
+        let from_particles = self.gather(
+            &zero,
+            particles,
+            particles.iter().map(ComovingParticle::mass),
+            gravity,
+        )?;
+        let gas_self = self.energy(geometry, masses, &[], gravity)?.deposited;
+        let (points, on_gas) = self.mesh.energy_with(
+            particles,
+            gravity,
+            |x| self.point_stencil(x),
+            &self.rows,
+            &zero,
+        )?;
+        let gas_particle: f64 = masses.iter().zip(on_gas).map(|(m, phi)| m * phi).sum();
+        if !gas_particle.is_finite() {
+            return Err(Error::Nonrepresentable("volume CIC cross energy"));
+        }
+        Ok(VolumeInteractions {
+            from_gas,
+            from_particles,
+            gas_self,
+            gas_particle,
+            particle_pairs: points.pairs(),
+        })
     }
 
     /// The gas self binding is retained. The spectral acceleration need not
