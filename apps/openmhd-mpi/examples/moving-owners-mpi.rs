@@ -10,7 +10,7 @@ use mhd_vector_pot::moving3::{
 };
 use mpi::{Threading, traits::*};
 use openmhd_mpi::transport::MpiLayout;
-use std::{fs, io::Write, num::NonZeroUsize};
+use std::{fmt::Write as _, fs, io::Write, num::NonZeroUsize};
 
 enum Driver<'a> {
     Serial(MovingSteps3),
@@ -114,7 +114,10 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             }
         };
         let sha = mhd_io::digest(&[&bytes]);
-        let hash = sha.iter().map(|b| format!("{b:02x}")).collect::<String>();
+        let mut hash = String::with_capacity(64);
+        for byte in sha {
+            write!(&mut hash, "{byte:02x}")?;
+        }
         println!(
             "TICK {rank} {step} {count} {pending} {} {} {} {} {} {} {} {} {} {} {} {} {budget} {} {hash}",
             migration.sent,
