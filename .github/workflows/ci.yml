@@ -73,6 +73,8 @@ jobs:
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/evolved/test_archive.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/fits/test_fits.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/linear/test_linear.py -v
+      - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/potential/test_potential.py -v
+      - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/potential/test_slurm.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/projection/test_projection.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/projection/relay/test_relay.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/projection/metric/test_metric.py -v

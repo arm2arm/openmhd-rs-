@@ -1,0 +1,211 @@
+{
+  "s8": {
+    "serial": {
+      "trials": 1,
+      "advance_s": 5.392759146,
+      "range_s": [
+        5.392759146,
+        5.392759146
+      ],
+      "received_bytes": 0,
+      "max_rows": 512,
+      "halo_bytes": 0
+    }
+  },
+  "s16": {
+    "serial": {
+      "trials": 1,
+      "advance_s": 49.09643903,
+      "range_s": [
+        49.09643903,
+        49.09643903
+      ],
+      "received_bytes": 0,
+      "max_rows": 4096,
+      "halo_bytes": 0
+    }
+  },
+  "gas": {
+    "serial": {
+      "trials": 1,
+      "advance_s": 220.161855743,
+      "range_s": [
+        220.161855743,
+        220.161855743
+      ],
+      "received_bytes": 0,
+      "max_rows": 64,
+      "halo_bytes": 0
+    }
+  },
+  "small": {
+    "linear": {
+      "trials": 1,
+      "advance_s": 2.577512924,
+      "range_s": [
+        2.577512924,
+        2.577512924
+      ],
+      "received_bytes": 139236132,
+      "max_rows": 512,
+      "halo_bytes": 0
+    },
+    "potential": {
+      "trials": 1,
+      "advance_s": 2.589316277,
+      "range_s": [
+        2.589316277,
+        2.589316277
+      ],
+      "received_bytes": 139506420,
+      "max_rows": 512,
+      "halo_bytes": 876384
+    }
+  },
+  "irregular": {
+    "linear": {
+      "trials": 1,
+      "advance_s": 33.511855056,
+      "range_s": [
+        33.511855056,
+        33.511855056
+      ],
+      "received_bytes": 14297268,
+      "max_rows": 64,
+      "halo_bytes": 0
+    },
+    "potential": {
+      "trials": 1,
+      "advance_s": 33.619602899,
+      "range_s": [
+        33.619602899,
+        33.619602899
+      ],
+      "received_bytes": 14317860,
+      "max_rows": 64,
+      "halo_bytes": 110592
+    }
+  },
+  "prefix": {
+    "potential": {
+      "trials": 1,
+      "advance_s": 21.602517528,
+      "range_s": [
+        21.602517528,
+        21.602517528
+      ],
+      "received_bytes": 892284,
+      "max_rows": 64,
+      "halo_bytes": 6144
+    }
+  },
+  "restart": {
+    "potential": {
+      "trials": 1,
+      "advance_s": 27.504038763,
+      "range_s": [
+        27.504038763,
+        27.504038763
+      ],
+      "received_bytes": 12318920,
+      "max_rows": 64,
+      "halo_bytes": 92160
+    }
+  },
+  "r2": {
+    "potential": {
+      "trials": 3,
+      "advance_s": 18.577582679,
+      "range_s": [
+        18.335572163,
+        18.615929797
+      ],
+      "received_bytes": 1003169172,
+      "max_rows": 4096,
+      "halo_bytes": 2296800
+    },
+    "linear": {
+      "trials": 3,
+      "advance_s": 17.958818625,
+      "range_s": [
+        17.686715264,
+        18.584164413
+      ],
+      "received_bytes": 1002447948,
+      "max_rows": 4096,
+      "halo_bytes": 0
+    }
+  },
+  "r4": {
+    "linear": {
+      "trials": 3,
+      "advance_s": 19.8748569,
+      "range_s": [
+        19.80972982,
+        20.161501791
+      ],
+      "received_bytes": 2031568740,
+      "max_rows": 4096,
+      "halo_bytes": 0
+    },
+    "potential": {
+      "trials": 3,
+      "advance_s": 19.922471684,
+      "range_s": [
+        19.743676667,
+        20.477669953
+      ],
+      "received_bytes": 2032683444,
+      "max_rows": 3856,
+      "halo_bytes": 5849568
+    }
+  },
+  "r8": {
+    "potential": {
+      "trials": 3,
+      "advance_s": 17.600933177,
+      "range_s": [
+        17.554066567,
+        17.611744583
+      ],
+      "received_bytes": 3205393524,
+      "max_rows": 3378,
+      "halo_bytes": 10952640
+    },
+    "linear": {
+      "trials": 3,
+      "advance_s": 17.413342401,
+      "range_s": [
+        17.406541327,
+        17.415839687
+      ],
+      "received_bytes": 3205526868,
+      "max_rows": 4096,
+      "halo_bytes": 0
+    }
+  },
+  "r16": {
+    "linear": {
+      "trials": 3,
+      "advance_s": 24.771696096,
+      "range_s": [
+        24.476495134,
+        24.925166889
+      ],
+      "received_bytes": 4429520052,
+      "max_rows": 4096,
+      "halo_bytes": 0
+    },
+    "potential": {
+      "trials": 3,
+      "advance_s": 24.850345233,
+      "range_s": [
+        24.32140682,
+        25.539289728
+      ],
+      "received_bytes": 4423508340,
+      "max_rows": 2826,
+      "halo_bytes": 17906688
+    }
+  }
+}
