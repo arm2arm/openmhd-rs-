@@ -144,7 +144,9 @@ expansion, galaxy physics and non-ideal disc work remain separate programmes.
 
 This completes the method and limitations register for the source above.
 Before a tag, compare any numerical changes since that revision against
-these entries. [M5](ROADMAP.md) still requires a complete repeatable
-benchmark archive, scheduled large tests, hardware and scaling results,
-and a check of the actual distribution and notices. No production release,
+these entries. The later [two-node performance report](../benchmarks/m4/moving-bins/owners/scaling/README.md)
+measured the moving-wave driver at `92d54e5f1a`. Revisit those
+measurements when the remaining replicated stages change. [M5](ROADMAP.md)
+still requires a complete repeatable benchmark archive, scheduled large
+tests and a check of the actual distribution and notices. No production release,
 paper equivalence or fully coupled adaptive cosmology is claimed.

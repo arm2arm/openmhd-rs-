@@ -2,6 +2,23 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Two-node scaling and initial divergence, 14 December 2026 UTC
+
+The [Slurm campaign](../benchmarks/m4/moving-bins/owners/scaling/README.md)
+at `92d54e5f1a` compared 12 MPI layouts with two serial controls.
+All 36 trials matched every serial tick, the four synchronized
+divergence traces and the final bytes. Job 2330 regenerated the same
+plot and measurements from the original outputs. The fastest 16³
+advance took 12.36 s on four ranks of eight workers. Weak efficiency
+was only 14.5–36.2%. Keep M3 open for replicated geometry, static fits
+and rollback state. Repeat the matrix after those changes.
+
+[Four REANA initial grids](../benchmarks/m4/moving-bins/owners/scaling/initial/README.md)
+show that the higher local divergence at 16³ than at 8³ precedes
+the first drift. Compare with exact magnetic averages on the moved
+cells over a common physical interval before inferring convergence.
+No solver defaults or physical thresholds changed.
+
 ## MPI window opening, 14 December 2026 UTC
 
 The [two-node opening comparison](../benchmarks/m4/moving-bins/owners/geometry/opening/README.md)

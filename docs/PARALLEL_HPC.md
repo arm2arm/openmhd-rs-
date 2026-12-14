@@ -188,6 +188,16 @@ model that also charges intermediate magnetic predictions kept its
 owners throughout. Neither result fixes a cadence for gravity or a
 future combined cosmological run.
 
+## Repeat the two-node moving-wave measurements
+
+The [Slurm instructions and archived results](../benchmarks/m4/moving-bins/owners/scaling/README.md)
+cover a separate MPI example, `moving-owners-mpi`, using
+`--scaling --window` with the assembly policy. The tests include
+per-rank timers, bindings, I/O, communication, native checkpoints
+and three independent divergence operators at every synchronization.
+The [collector](../benchmarks/m4/moving-bins/owners/scaling/collect.py)
+requires the entire matrix before writing the new archive.
+
 ## Where the work runs
 
 | Path | Parallel work and ordering |
