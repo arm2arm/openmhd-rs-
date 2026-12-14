@@ -168,6 +168,21 @@ periodic mean gas entropy in 52 of 56 intervals across the twelve
 runs. The existing update had zero such decreases. We rejected the
 trial and retained the original solver.
 
+The [smooth density wave](../benchmarks/m4/adaptation/volume/work/flux/README.md)
+compares two reciprocal gas and particle forces with the spectral
+reference on 64 gas cells and 64 particles. Both alternatives balance
+the impulse and the work of interpolated momentum. All 12 restarts
+matched and the mean gas entropy rose in all 36 gravity intervals.
+Constant reconstruction reduced the gas work residual 56-fold on the
+fixed mesh but only 2.66-fold on the translating mesh. Its initial
+gas force error was 50%, compared with 21.46% for the reference.
+The linear alternative left most of the flux discrepancy. Neither
+alternative is adopted. A separate [swept-volume calculation](../benchmarks/m4/adaptation/volume/work/flux/README.md#a-separate-check-on-the-moving-faces)
+reproduced the motion work in all 36 intervals. With eight gas cells
+along the wave the initial linear motion term changed sign when the
+force mesh doubled from eight to sixteen nodes. Vary both spacings
+independently in live comparisons.
+
 On the separate adaptive test with 64 initial gas cells, the largest
 instantaneous potential jump on the 8³ grid was 2.75e−5 in code units.
 The recorded density mixing predicts it even with gravity kicks
@@ -506,8 +521,10 @@ programmes while the following core work is in progress.
    faces in smooth stationary and moving controls. Separate
    force, time, softening, particle and gas sampling errors. Keep the 100-cell movie archived and
    excluded. Follow the [gravity work test](../benchmarks/m4/adaptation/volume/work/README.md)
-   with stationary and flow-driven controls for entropy transport through
-   faces. Test paired forces for both species on changing contacts. Compare
+   and the [smooth periodic comparison](../benchmarks/m4/adaptation/volume/work/flux/README.md)
+   with separate force and gas mesh refinement. Check swept mass,
+   changing weights and entropy with fluid-selected motion. Test paired
+   forces for both species on changing contacts. Compare
    transported corrections and retained sources against a force
    reference refined in time and space before adding expansion.
 5. **Publish the scientific record** under [#16](https://github.com/arm2arm/openmhd-rs-/issues/16)

@@ -136,6 +136,34 @@ row dotted with that same mean potential. A uniform gas of density ρ
 moves mass −ρ S for oriented sweep S. Its summed shape term cancels
 the swept mass term on a periodic box with exact volume integration.
 
+### Reciprocal gas and particle forces on periodic cells
+
+The opt-in [smooth-flow experiment](../benchmarks/m4/adaptation/volume/work/flux/README.md)
+retains the spectral self forces and the ordinary kinetic energy change
+in each kick. Let φᵢ be the cell average of the CIC-interpolated potential
+due to the particles, S the area vector pointing from i to j and R the
+mean of either the two cell values or two unlimited linear reconstructions
+at the face centroid. Use the periodic image of the right cell in both
+the fit and its evaluation. Define the gas acceleration by the identity
+
+    Σ pᵢ · aᵢ = −Σ (R(p/V) · S) (φⱼ − φᵢ)
+
+for arbitrary cell momenta p. Apply the transpose of R, including the
+neighbors in each linear fit. For the particle reaction accumulate
+−S R(m/V) on i and +S R(m/V) on j. Deposit these three signed cell
+fields with the same volume weights, apply the symmetric scalar Poisson
+kernel and gather at particle positions. Setting pᵢ = mᵢ times an
+arbitrary common velocity proves cancellation of the cross impulse.
+The implementation applies no bulk correction.
+
+This identity concerns the interpolated laboratory momentum. The
+mass flux accepted by the moving-face Riemann solver generally differs.
+Use the midpoint momentum of each half kick for work, the endpoint
+potential at that kick for the identity and the time-centered potential
+for the actual mass transfer. Separate the potential time weighting,
+sweep and changing assignment weights from the remaining flux difference.
+Closing the force identity alone gives no bound on total energy drift.
+
 ## Governing equations
 
 Use ideal MHD in units with magnetic permeability `μ0=1`. For density `ρ`, velocity `v`, pressure `p`, magnetic field `B` and adiabatic index `γ`, the conserved fluid state is:

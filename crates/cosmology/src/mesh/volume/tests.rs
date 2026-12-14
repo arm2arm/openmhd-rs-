@@ -1,10 +1,11 @@
+mod adjoint;
 mod transport;
 
 use super::*;
 use crate::{EntityId, ParticleId};
 use moving_mesh::three_d::{Domain3, Generator3, HalfSpaceOracle3, Image3, fit::SampleKey3};
 
-fn geometry(n: usize, jitter: f64, offset: Vec3) -> ValidatedGeometry3 {
+fn fixture(n: usize, jitter: f64, offset: Vec3) -> (Domain3, Vec<Generator3>) {
     let domain = Domain3 {
         anchor: [0.; 3],
         width: [2.; 3],
@@ -24,6 +25,11 @@ fn geometry(n: usize, jitter: f64, offset: Vec3) -> ValidatedGeometry3 {
             }
         })
         .collect::<Vec<_>>();
+    (domain, sites)
+}
+
+fn geometry(n: usize, jitter: f64, offset: Vec3) -> ValidatedGeometry3 {
+    let (domain, sites) = fixture(n, jitter, offset);
     HalfSpaceOracle3::build(domain, &sites).unwrap()
 }
 
