@@ -29,6 +29,8 @@ impl Smooth {
             Some((f, "g4p16")) => (f, 4, 16, 8),
             Some((f, "g8p8")) => (f, 8, 8, 8),
             Some((f, "g8p16")) => (f, 8, 16, 8),
+            Some((f, "g8p8d16")) if subcycle => (f, 8, 8, 16),
+            Some((f, "g8p16d16")) if subcycle => (f, 8, 16, 16),
             _ => return Err("unregistered smooth grids".into()),
         };
         let speed = match motion {

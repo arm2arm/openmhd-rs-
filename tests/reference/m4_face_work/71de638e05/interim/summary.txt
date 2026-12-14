@@ -1,0 +1,6 @@
+INTERIM only, excludes ['drift-constant-g8p16-sub2', 'drift-spectral-g8p8-sub2']
+fixed-p8 12 36
+fixed-p16 12 36
+drift-p8 10 30
+drift-p16 10 30
+REPLAYED 44 of 48 trajectories, 132 intervals

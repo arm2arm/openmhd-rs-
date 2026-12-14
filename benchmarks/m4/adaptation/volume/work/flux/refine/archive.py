@@ -34,7 +34,7 @@ def summary(rows):
     writer = csv.writer(out, lineterminator="\n")
     errors = ("gas", "particles", "potential", "sampled_rate", "analytic_rate")
     terms = ("gd", "force", "flux", "temporal", "motion", "gg", "dg", "dd", "total", "entropy")
-    writer.writerow(("motion", "force_rule", "gas_side", "force_side", "level", *errors, *terms,
+    writer.writerow(("mesh_motion", "force_rule", "gas_side", "force_side", "level", *errors, *terms,
                      "min_entropy_change", "max_error", "max_slab_error", "max_divergence"))
     for key in sorted(rows):
         motion, method, grid, subcycle, n = key.split("-")
