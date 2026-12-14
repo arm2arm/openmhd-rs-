@@ -6,6 +6,7 @@ use super::*;
 mod balance;
 mod history;
 mod output;
+mod predict;
 pub(super) use balance::Placement;
 pub use balance::{BalancePolicy3, BalanceReport3};
 use parallel::{
@@ -328,7 +329,7 @@ impl MovingSteps3 {
     /// Enter owner-local subcycling from a synchronized state or a verified
     /// native pending restart. Every rank must supply the same initial bytes.
     pub fn distribute<L: Layout>(self, layout: &L) -> Result<DistributedMovingSteps3<'_, L>> {
-        self.enter(layout, None, false)
+        self.enter(layout, None, false, false)
     }
 
     /// Begin weighted and retain the accepted owners across mixed windows.
@@ -339,7 +340,7 @@ impl MovingSteps3 {
         layout: &L,
         policy: BalancePolicy3,
     ) -> Result<DistributedMovingSteps3<'_, L>> {
-        self.enter(layout, Some(policy), false)
+        self.enter(layout, Some(policy), false, false)
     }
 
     /// Route each mixed-window face solution to the two incident owners.
@@ -350,7 +351,18 @@ impl MovingSteps3 {
         layout: &L,
         policy: Option<BalancePolicy3>,
     ) -> Result<DistributedMovingSteps3<'_, L>> {
-        self.enter(layout, policy, true)
+        self.enter(layout, policy, true, false)
+    }
+
+    /// During mixed subcycling exchange gas predictors only to incident
+    /// and reconstruction ranks. Use with a sparse layout. The magnetic
+    /// field, projection and synchronization parent remain common.
+    pub fn distribute_stencils<L: Layout>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter(layout, policy, true, true)
     }
 
     fn enter<L: Layout>(
@@ -358,9 +370,11 @@ impl MovingSteps3 {
         layout: &L,
         policy: Option<BalancePolicy3>,
         routed: bool,
+        stencils: bool,
     ) -> Result<DistributedMovingSteps3<'_, L>> {
         let mut setup = Encoder::new();
         setup.boolean(routed);
+        setup.boolean(stencils);
         if let Some(p) = policy {
             setup.u64(p.imbalance_percent.into());
             setup.u64(p.change_cost.into());
@@ -369,7 +383,8 @@ impl MovingSteps3 {
             &self.checkpoint_bytes(&[])?,
             &setup.finish(),
         ]))?;
-        let placement = Placement::initial(layout.rank(), policy, routed);
+        let mut placement = Placement::initial(layout.rank(), policy, routed);
+        placement.stencils = stencils;
         if let Some(t) = &mut self.active {
             t.distribute(&placement, layout)?;
         }

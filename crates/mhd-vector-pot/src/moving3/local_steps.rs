@@ -552,20 +552,22 @@ impl Hierarchy {
         ranks: Option<&dyn parallel::layout::Exchange>,
         mut transfers: Option<&mut MovingTransfers3>,
         mapping: Option<&mut CellMap>,
-        transport: Option<&dyn stage::routing::Transport>,
+        transport: Option<(&dyn stage::routing::Transport, bool)>,
     ) -> Result<LocalEvent3> {
         let local = mapping.as_deref();
         let ticks = self.clock.ticks();
         let tick = self.tick + (ticks >> (self.schedule.finest + 1));
         let synchronized = tick == ticks;
         let incident = local.and_then(|m| m.incident.as_ref());
-        let route = match (incident, transport, local) {
-            (Some(set), Some(layout), Some(m)) if transfers.is_none() => {
+        let planned = transport.is_some_and(|(_, s)| s) && !synchronized;
+        let mut route = match (incident, transport, local) {
+            (Some(set), Some((layout, _)), Some(m)) if transfers.is_none() => {
                 Some(stage::routing::Route {
                     transport: layout,
                     cells: &m.owner,
                     incident: set,
                     tick,
+                    stencil: None,
                 })
             }
             (None, None, _) => None,
@@ -680,26 +682,54 @@ impl Hierarchy {
             })
         });
         let cells: Vec<_> = cells.into_iter().collect::<Result<_>>()?;
-        let (mut shadow, conserved) = if let Some(map) = local {
-            map.predict(
-                ranks.ok_or("local ledger requires a layout")?,
-                self,
-                tick,
-                &cells,
-            )?
+        let mut prediction = None;
+        let (mut shadow, conserved) = if planned {
+            let map = local.ok_or("no gas owners")?;
+            if sim.dual.is_some() {
+                return Err("mixed gas stencils require total energy".into());
+            }
+            let layout = route.as_ref().ok_or("no gas transport")?.transport;
+            let p = map.predict_stencil(layout, self, tick, &cells, &epoch, &sim.model, dt)?;
+            prediction = Some((p.stencil, p.closure, p.minima));
+            (p.shadow, p.posted)
+        } else if let Some(map) = local {
+            if let Some((layout, true)) = transport {
+                map.publish(layout, self, tick, &cells)?
+            } else {
+                map.predict(
+                    ranks.ok_or("local ledger requires a layout")?,
+                    self,
+                    tick,
+                    &cells,
+                )?
+            }
         } else {
             (cells, self.conserved())
         };
         let preclosure_budget = normalized_budget(sim, conserved, self.injected);
         enforce_budget(&preclosure_budget)?;
-        let field =
-            epoch.magnetic_field(sim.model.mean_field, shadow.iter().map(|c| c.potential))?;
+        let stencil = prediction.as_ref().map(|(s, _, _)| s);
+        if let Some(r) = &mut route {
+            r.stencil = stencil;
+        }
+        let field = if planned {
+            None
+        } else {
+            Some(epoch.magnetic_field(sim.model.mean_field, shadow.iter().map(|c| c.potential))?)
+        };
         let g = epoch.support.geometry();
         let gamma = sim.model.eos.gamma();
         let mut shadow_entropy = Vec::with_capacity(self.entropy.len());
         let mut committed_cells = 0;
         let mut local_commits = 0;
-        for (i, c) in shadow.iter_mut().enumerate() {
+        // In the stencil path every owner has its own row. Remote gas
+        // samples never count as local commits. Each rank knows all bins.
+        for i in 0..self.schedule.bins.len() {
+            if stencil.is_some() && slot(i).is_none() {
+                committed_cells += usize::from(due(i));
+                continue;
+            }
+            let c = &mut shadow[stage::stencil::slot(stencil, i)];
             if let Some(dual) = &sim.dual {
                 let volume = g.cells()[i].volume;
                 let advected = self.entropy[i] + shadow_pending[i][5];
@@ -707,7 +737,7 @@ impl Hierarchy {
                     dual.params,
                     gamma,
                     c.conserved.map(|x| x / volume),
-                    field[i],
+                    field.as_ref().ok_or("missing entropy field")?[i],
                     advected / volume,
                     [0.; 3],
                     shadow_shocks[i],
@@ -739,22 +769,42 @@ impl Hierarchy {
         }
         // The bulk velocity is independent of the thermal switch and of the
         // auxiliary origin. Integrate it before depositing on the new origin.
-        let (weighted, volume) = shadow.iter().zip(g.cells()).try_fold(
-            ([0.; 3], 0.),
-            |(sum, volume), (c, geo)| -> Result<_> {
-                let u = c.conserved.map(|x| x / geo.volume);
-                if !u.iter().all(|x| x.is_finite()) || u[0] <= 0. {
-                    return Err("MHD local predictor has nonpositive density".into());
-                }
-                let v = [u[1] / u[0], u[2] / u[0], u[3] / u[0]];
-                Ok((axpy(sum, geo.volume, v), volume + geo.volume))
-            },
-        )?;
-        let bulk = weighted.map(|x| x / volume);
+        let bulk = if let Some((_, closure, _)) = &prediction {
+            closure.bulk
+        } else {
+            let (weighted, volume) = shadow.iter().zip(g.cells()).try_fold(
+                ([0.; 3], 0.),
+                |(sum, volume), (c, geo)| -> Result<_> {
+                    let u = c.conserved.map(|x| x / geo.volume);
+                    if !u.iter().all(|x| x.is_finite()) || u[0] <= 0. {
+                        return Err("MHD local predictor has nonpositive density".into());
+                    }
+                    let v = [u[1] / u[0], u[2] / u[0], u[3] / u[0]];
+                    Ok((axpy(sum, geo.volume, v), volume + geo.volume))
+                },
+            )?;
+            weighted.map(|x| x / volume)
+        };
         let origin = self
             .origin
             .shifted(g.domain(), add(self.bulk, bulk).map(|x| 0.5 * x), dt)?;
-        let closed = epoch.close_with_field(&sim.model, &shadow, origin.position, field)?;
+        let dense;
+        let (closed, minima) = if let Some((_, closed, minima)) = &prediction {
+            dense = None;
+            (closed, *minima)
+        } else {
+            let full = epoch.close_with_field(
+                &sim.model,
+                &shadow,
+                origin.position,
+                field.ok_or("missing closure field")?,
+            )?;
+            let minima = full.gas.iter().fold([f64::INFINITY; 2], |m, q| {
+                [m[0].min(q.density), m[1].min(q.pressure)]
+            });
+            dense = Some(full);
+            (dense.as_ref().unwrap(), minima)
+        };
         if closed.auxiliary.intervals() != sim.closure.auxiliary.intervals() {
             return Err("auxiliary root changed on local MHD step".into());
         }
@@ -781,7 +831,7 @@ impl Hierarchy {
             let rates = if synchronized {
                 stage.rates_scheduled::<true>(
                     &shadow,
-                    &closed,
+                    closed,
                     &sim.model,
                     &sim.velocity,
                     sim.methods.induction,
@@ -794,7 +844,7 @@ impl Hierarchy {
             } else {
                 stage.rates_scheduled::<false>(
                     &shadow,
-                    &closed,
+                    closed,
                     &sim.model,
                     &sim.velocity,
                     sim.methods.induction,
@@ -822,7 +872,7 @@ impl Hierarchy {
                     continue;
                 };
                 if let Some(path) = moving.as_deref_mut() {
-                    path.sample(rates, &closed, j, s)?;
+                    path.sample(rates, closed, j, s, stencil)?;
                 }
                 let mut sample = FaceSample::at(rates, if synchronized { j } else { s }, tick);
                 if shared && cell_stride(l) == ticks && cell_stride(r) == ticks {
@@ -911,16 +961,8 @@ impl Hierarchy {
             riemann_solves: rates.as_ref().map_or(0, |r| r.riemann_solves),
             projections: usize::from(projection_due && !sparse_hydro) + usize::from(self.tick == 0),
             rejected_trials: 0,
-            min_density: closed
-                .gas
-                .iter()
-                .map(|q| q.density)
-                .fold(f64::INFINITY, f64::min),
-            min_pressure: closed
-                .gas
-                .iter()
-                .map(|q| q.pressure)
-                .fold(f64::INFINITY, f64::min),
+            min_density: minima[0],
+            min_pressure: minima[1],
             budget,
             entropy_budget,
             injected: self.injected,
@@ -943,7 +985,7 @@ impl Hierarchy {
             } else {
                 std::mem::take(&mut self.cells)
             };
-            sim.closure = closed;
+            sim.closure = dense.ok_or("cannot synchronize partial closure")?;
             if moving.is_some() {
                 sim.epoch = epoch;
                 sim.stationary_sweeps = None;

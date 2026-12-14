@@ -11,10 +11,16 @@ The [routed stage and single checkpoint writer](../benchmarks/m4/moving-bins/own
 keep the same policy. On 48 ranks a wave with a change of fast cells
 used 126.3 MiB of nonlocal payload including the checkpoint checks,
 down from 276.8 MiB. Runtime and peak memory did not improve.
-Keep these paths opt-in. The common predictor and cell rates accounted
-for 79.6% of the routed advance payload. Check those dependencies and
-the global geometry before changing the load threshold. Repeat the
-pending restart and fault tests after every change of ownership format.
+The [moving gas predictor](../benchmarks/m4/moving-bins/owners/stencil/README.md)
+limits intermediate predictions to the actual gas stencil. It cut total
+traffic to 99.0 MiB on the same wave with the same four owner decisions.
+It passed all 128 serial ticks, changed-rank pending restarts, forced
+migration and one-rank failures. Keep it opt-in. Runtime and peak
+memory increased in that comparison. Next address the common rate and
+synchronized flux exchange (66.6% of advance traffic on 48 ranks).
+The magnetic solve, synchronized parent and geometry still require
+global data. Repeat the pending restart and fault tests after every
+change of ownership format.
 
 ## Reciprocal particle work, 14 December 2026 UTC
 

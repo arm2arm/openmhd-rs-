@@ -99,6 +99,15 @@ partition assigns Riemann work at **each distributed sweep**. The gas
 and particle pilot partitions short-range tree work **at each force
 evaluation**. Neither operation automatically changes cell ownership.
 
+The [gas stencil example](../benchmarks/m4/moving-bins/owners/stencil/README.md)
+uses `distribute_stencils(&layout, Some(policy))` on a sparse layout.
+It checks cell ownership on that same schedule. At each intermediate
+tick it updates gas subscriptions for the current face geometry and
+the assigned solves. A change to this list leaves cell owners intact.
+One rank folds the posted totals and velocity samples in permanent-ID
+order. Magnetic inputs, cell rates, the projection and the state at
+synchronization are still common to all ranks.
+
 For a sparse layout, `checkpoint_on_rank(metadata, writer)` collects
 pending cell and face records on one MPI rank. Call it collectively
 with the same metadata and writer index. Only the writer gets

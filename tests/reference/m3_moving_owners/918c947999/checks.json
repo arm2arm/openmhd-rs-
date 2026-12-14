@@ -1,0 +1,136 @@
+{
+  "archives": {
+    "2129": {
+      "cells": 64,
+      "faces": 537,
+      "max_budget": 4.440892098500626e-16,
+      "max_gcl": 2.5610894838252568e-15,
+      "max_projection": 8.20782227073875e-12,
+      "mode": "mixed",
+      "parallel": true,
+      "problem": "irregular",
+      "sha256": "65acccebac7e3787f4fc6c09cd334b88467b7786a639cb34e3f491134e4c933c",
+      "summary_sha256": "00c9bf6ae2f5445e0e1620258d1a254aeb9f3cdc3d9fd43855d33595147bf9dd",
+      "ticks": 16
+    },
+    "2130": {
+      "cells": 512,
+      "faces": 1536,
+      "max_budget": 6.223977562292508e-15,
+      "max_gcl": 4.350821010469772e-14,
+      "max_projection": 9.983319571724546e-12,
+      "mode": "switch",
+      "parallel": false,
+      "problem": "wave",
+      "sha256": "4da6f90342a650f882ff55082ed1d9245e3708ec6f6d4166761cbe763f350915",
+      "summary_sha256": "b0d9e9ed9a14e5f1f5bb82ec10a28c176c8769e9c30e8a67a778b00238220d00",
+      "ticks": 16
+    },
+    "2131": {
+      "cells": 512,
+      "faces": 1536,
+      "max_budget": 6.0233912329865675e-15,
+      "max_gcl": 3.5520173591303506e-14,
+      "max_projection": 8.875459306435569e-12,
+      "mode": "mixed",
+      "parallel": false,
+      "problem": "gas",
+      "sha256": "fd84ec8abd4976ddffa131407ec9d2fcef94603fd391bfd578f46137227c906b",
+      "summary_sha256": "116e376652f9df0c73f3e18be249620ff8de1372ba05336b1139e87156dca470",
+      "ticks": 16
+    },
+    "2132": {
+      "cells": 512,
+      "faces": 1536,
+      "max_budget": 6.896840001459266e-15,
+      "max_gcl": 7.813540090810107e-14,
+      "max_projection": 9.985103728177294e-12,
+      "mode": "deep",
+      "parallel": false,
+      "problem": "wave",
+      "sha256": "b954a96abe0227ca0cf041b400d7877e5e010f86c820a7f5d9054cd070c5272b",
+      "summary_sha256": "0d2506b1889224e3a7fabad5ebb4851a8a6e35df006ea7605f3c7317a5fe3ebd",
+      "ticks": 64
+    },
+    "2133": {
+      "cells": 512,
+      "faces": 1536,
+      "max_budget": 6.223977562292508e-15,
+      "max_gcl": 4.350821010469772e-14,
+      "max_projection": 9.983319571724546e-12,
+      "mode": "switch",
+      "parallel": false,
+      "problem": "wave",
+      "sha256": "6ce33fdf8896a7d3d163f3edd27c3f4e51d40de3beddab57ce9f94f1413e0cdf",
+      "summary_sha256": "cdfd3cf3b12ea4fc2535d0bcd5a195fed3310526bb3912196222f770da232e63",
+      "ticks": 16
+    }
+  },
+  "binary": "939a244b04214c9d1113cdf8f92dc445194b83def7999f1b993691b012a9946b",
+  "cross_build": {
+    "job": 2134,
+    "sha256": "250c25ac4878437acd665c370fb509b0d1bbac9342d68d0675f47614fa5ec748"
+  },
+  "mpi": {
+    "example_clippy": "c760ca22e053ab5da47c4355f1da45cc6c93fe9797ddae751ad25727d43c3dc5",
+    "failed": 0,
+    "ignored": 0,
+    "job": 2126,
+    "passed": 25,
+    "profile": "release, all targets and features",
+    "sha256": "87309bf01199370492032f6c0af1c73c9c0691a97bd7545c5ec57840f2ed40ed",
+    "tools": [
+      "rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-4.el9_9)",
+      "cargo 1.97.1 (c980f4866 2026-06-30) (Red Hat 1.97.1-4.el9_9)",
+      "mpirun (Open MPI) 5.0.10"
+    ]
+  },
+  "release": {
+    "failed": 0,
+    "ignored": 0,
+    "job": 2128,
+    "passed": 163,
+    "profile": "release, mhd-vector-pot library",
+    "sha256": "f5b9f9e98c6bd890979c64b25821063f053920a6f8104e25e1abb7cc10d3c6f5"
+  },
+  "retry": {
+    "binary": "c899c5e5757863fe9e16137229f6f5110959025f8bebb587e5503ea4f3280770",
+    "build": 2126,
+    "clippy": "c760ca22e053ab5da47c4355f1da45cc6c93fe9797ddae751ad25727d43c3dc5",
+    "job": 2127,
+    "nodes": 2,
+    "results": [
+      "PASSED 0 gas fold field moment face rate history writer retry",
+      "PASSED 1 gas fold field moment face rate history writer retry",
+      "PASSED 2 gas fold field moment face rate history writer retry",
+      "PASSED 3 gas fold field moment face rate history writer retry"
+    ],
+    "source": "918c947999b91f40280aa0a6af8529bc40da0fa3",
+    "source_tar_gz": "2e60bef9a8d24619faa18b40fb49e0e3d927704c5969842561f91c033d14097c"
+  },
+  "runner": "8e21819265027cc813e9d60582f5fab00d0fe428c6cd29576a6de47a7eba75d2",
+  "runner_source": "b89c200f80f2f806f8fbe6a7e1c83c9c86efe990",
+  "source": "918c947999b91f40280aa0a6af8529bc40da0fa3",
+  "source_tar_gz": "2e60bef9a8d24619faa18b40fb49e0e3d927704c5969842561f91c033d14097c",
+  "sources": {
+    "benchmarks/cosmology/planar-gas/slurm/affinity.py": "4708009147c30a053045527737d739bced9e4e5d3f850135b691572b2e59b8de",
+    "benchmarks/m4/moving-bins/owners/audit.py": "6c0de607df7a07264779d82674226ed00de789c296935c1cbdebad49fd16d061",
+    "benchmarks/m4/moving-bins/owners/halo/check_images.py": "d18964ea1cd83107c6ed9cdb37027d552c955748f35182f120f38725cbecd2c6",
+    "benchmarks/m4/moving-bins/owners/halo/verify.py": "f1523815fb660f8398e5022da23168c6c483402af5c49c6ca68c9050c335a289",
+    "benchmarks/m4/moving-bins/owners/stencil/PLAN.md": "bdd8019bc6f812c8c86e93414d6be2c282d75e02da80f92cdbc57fd288b0a8bf",
+    "benchmarks/m4/moving-bins/owners/stencil/run.py": "8e21819265027cc813e9d60582f5fab00d0fe428c6cd29576a6de47a7eba75d2",
+    "benchmarks/m4/moving-bins/owners/stencil/verify.py": "e1bf41a35854796be6293332bb04d59872e459192ded2ade7a311ee43d483672"
+  },
+  "workspace": {
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+    "failed": 0,
+    "ignored": 10,
+    "job": 2125,
+    "passed": 914,
+    "profiles": "test opt-level=1 with debug assertions and overflow checks",
+    "rust": "rustc 1.85.1 (4eb161250 2025-03-15)",
+    "sha256": "47673648518aded883a6038b0e8d6eee383acea4837f3dcd7200954beeb81386",
+    "source": "e52e05f712f83a663185775a720c3acfb3b61d86",
+    "source_tar_gz": "ddedcbb18f3cd9ef42530b075a8196a703868a3961be44c43904bb3c42ab85b5"
+  }
+}

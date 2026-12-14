@@ -29,6 +29,15 @@ impl Layout for Fault {
                 _ => (),
             }
         }
+        if owners.len() == 1 && rows[0].starts_with(b"OPENMHD-RESTART") {
+            let code = rows[0][16];
+            if matches!(
+                (self.0.get(), code),
+                ("field checksum", 1) | ("fold checksum", 2) | ("parent checksum", 3)
+            ) {
+                rows[0][32] ^= 1;
+            }
+        }
         Ok(rows)
     }
     fn halo_rows<const N: usize, F>(
@@ -42,6 +51,13 @@ impl Layout for Fault {
     {
         let mut rows = LocalLayout(self.ranks()).halo_rows(stage, plan, compute)?;
         match (stage, self.0.get()) {
+            ("moving-gas", "gas clock") => rows.get_mut(&0).unwrap()[1] += 1.,
+            ("moving-gas", "gas energy") => rows.get_mut(&0).unwrap()[6] = f64::NAN,
+            ("moving-fold", "bad pressure") => rows.get_mut(&0).unwrap()[11] = -1.,
+            ("moving-fold", "bad order") => rows.get_mut(&0).unwrap()[0] = 2.,
+            ("moving-fold", "missing reduction") | ("moving-gas", "missing gas") => {
+                rows.remove(&0);
+            }
             ("output-cells", "writer mass") => rows.get_mut(&0).unwrap()[3] = 0.,
             ("output-faces", "writer tensor") => rows.get_mut(&0).unwrap()[N - 1] = f64::NAN,
             ("output-cells", "writer cell")
@@ -162,6 +178,68 @@ fn single_writer_rejects_bad_rows_and_matches_the_native_image() -> Result<()> {
                 bytes
             );
             assert_eq!(run.checkpoint_bytes(b"changed metadata")?, bytes);
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn stencil_predictor_validates_received_rows_and_rolls_back() -> Result<()> {
+    let layout = Fault(Cell::new(""));
+    let source = mixed(cloud(false, false)?, MeshMotion3::Prescribed, DT)?;
+    let parent = source.checkpoint_bytes(&[])?;
+    let mut run = source.distribute_stencils(&layout, None)?;
+    for fault in [
+        "missing gas",
+        "gas clock",
+        "gas energy",
+        "missing reduction",
+        "bad pressure",
+        "bad order",
+        "field checksum",
+        "fold checksum",
+    ] {
+        layout.0.set(fault);
+        assert!(run.advance().is_err(), "{fault}");
+        assert_eq!(run.checkpoint_bytes(&[])?, parent);
+    }
+    layout.0.set("parent checksum");
+    run.advance()?;
+    run.advance()?;
+    run.advance()?;
+    assert!(run.advance().is_err());
+    assert_eq!(run.checkpoint_bytes(&[])?, parent);
+    layout.0.set("");
+    let mut serial = MovingSteps3::from_checkpoint(&parent)?.0;
+    while !serial.is_finished() {
+        assert_eq!(run.advance()?, serial.advance()?);
+        assert_eq!(
+            run.checkpoint_on_rank(&[], 0)?.unwrap(),
+            serial.checkpoint_bytes(&[])?
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn compact_gas_stencil_matches_lloyd_with_pending_restart() -> Result<()> {
+    let layout = LocalLayout(NonZeroUsize::new(2).unwrap());
+    let mut serial = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;
+    let mut run = MovingSteps3::from_checkpoint(&serial.checkpoint_bytes(&[])?)?
+        .0
+        .distribute_stencils(&layout, None)?;
+    while !serial.is_finished() {
+        let event = serial.advance()?;
+        assert_eq!(run.advance()?, event);
+        if !event.event.synchronized {
+            run.rebalance()?;
+        }
+        let data = run.checkpoint_bytes(&[])?;
+        assert_eq!(data, serial.checkpoint_bytes(&[])?);
+        if run.local_pending_cells() > 0 {
+            run = MovingSteps3::from_checkpoint(&data)?
+                .0
+                .distribute_stencils(&layout, None)?;
         }
     }
     Ok(())

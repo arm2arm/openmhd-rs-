@@ -22,6 +22,10 @@ enum Fault {
     Rate,
     History,
     Writer,
+    Field,
+    Gas,
+    Fold,
+    Moment,
 }
 
 struct Check<'a> {
@@ -47,7 +51,7 @@ impl Layout for Check<'_> {
         F: Fn(usize) -> StdResult<Vec<u8>, String> + Send + Sync,
     {
         let change = self.fault.get() == Fault::Rate;
-        self.real.packets(owners, |i| {
+        let mut rows = self.real.packets(owners, |i| {
             let mut row = compute(i)?;
             // Non-keyed rate packets are 96 bytes. Damage the clock
             // of cell zero only, on its unique producer.
@@ -55,7 +59,22 @@ impl Layout for Check<'_> {
                 row[8] ^= 1;
             }
             Ok(row)
-        })
+        })?;
+        // Simulate one bad recipient, after the collective completed.
+        if self.rank() == 1 {
+            if let Some(first) = rows
+                .first_mut()
+                .filter(|p| p.starts_with(b"OPENMHD-RESTART"))
+            {
+                if matches!(
+                    (self.fault.get(), first[16]),
+                    (Fault::Field, 1) | (Fault::Moment, 2)
+                ) {
+                    first[32] ^= 1;
+                }
+            }
+        }
+        Ok(rows)
     }
     fn halo_rows<const N: usize, F>(
         &self,
@@ -69,10 +88,10 @@ impl Layout for Check<'_> {
         let mut rows = self.real.halo_rows(stage, plan, compute)?;
         if self.rank() == 0 {
             match (self.fault.get(), stage) {
-                (Fault::Face, "moving-face") => {
-                    rows.pop_first();
-                }
-                (Fault::Writer, "output-faces") => {
+                (Fault::Gas, "moving-gas")
+                | (Fault::Fold, "moving-fold")
+                | (Fault::Face, "moving-face")
+                | (Fault::Writer, "output-faces") => {
                     rows.pop_first();
                 }
                 (Fault::History, "moving-history") => {
@@ -90,8 +109,15 @@ impl Layout for Check<'_> {
 fn check(layout: &Check<'_>) -> Result<()> {
     let start = fixture::start("wave", "mixed", 8, 1. / 512., 4, [0.; 3])?;
     let parent = start.checkpoint_bytes(&[])?;
-    let mut run = start.distribute_routed(layout, None)?;
-    for fault in [Fault::Face, Fault::Rate] {
+    let mut run = start.distribute_stencils(layout, None)?;
+    for fault in [
+        Fault::Gas,
+        Fault::Fold,
+        Fault::Field,
+        Fault::Moment,
+        Fault::Face,
+        Fault::Rate,
+    ] {
         layout.fault.set(fault);
         let rejected = run.advance().is_err();
         layout.agree(&[u8::from(rejected)])?;
@@ -143,7 +169,10 @@ fn check(layout: &Check<'_>) -> Result<()> {
             return Err("serial comparison failed after retry".into());
         }
     }
-    println!("PASSED {} face rate history writer retry", layout.rank());
+    println!(
+        "PASSED {} gas fold field moment face rate history writer retry",
+        layout.rank()
+    );
     Ok(())
 }
 
