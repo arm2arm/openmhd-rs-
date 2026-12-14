@@ -2,7 +2,8 @@
 from copy import deepcopy
 import unittest
 
-from check_b01_gauge import check, load, replay
+from check_b01_gauge import PACKET, check, check_quarter, load, replay
+import json
 
 
 class GaugeArchiveTests(unittest.TestCase):
@@ -11,7 +12,24 @@ class GaugeArchiveTests(unittest.TestCase):
         cls.frames, cls.record = load()
 
     def test_all_checkpoints(self):
-        self.assertEqual(check(self.frames, self.record), 189)
+        self.assertEqual(check(self.frames, self.record), 192)
+
+    def test_quarter_links_to_original_capture_and_both_boosts(self):
+        original = [json.loads((PACKET / f"standing-{i}.quarter.json").read_bytes()) for i in range(3)]
+        for fault in ("rerun", "job", "parent", "second boost"):
+            with self.subTest(fault=fault):
+                reports = deepcopy(original)
+                for report in reports:
+                    if fault == "rerun":
+                        report["recovery"]["native_rerun"] = True
+                    elif fault == "job":
+                        report["recovery"]["review_job"] = "1483"
+                    elif fault == "parent":
+                        report["comparisons"][0]["parent_sha256"].reverse()
+                    else:
+                        report["comparisons"][1]["passed"] = False
+                with self.assertRaises(ValueError):
+                    check_quarter(reports, self.frames, self.record)
 
     def test_reject_partial_or_invalid_series(self):
         label = "standing-1"
