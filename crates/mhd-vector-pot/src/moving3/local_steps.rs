@@ -583,14 +583,17 @@ impl Hierarchy {
         let face_slot = |j| incident.map_or(Some(j), |set| set.slot(j));
         let time = self.clock.stage(tick)?.time_arg;
         let dt = self.clock.interval(self.tick, tick)?.step_arg;
-        let owned_metric =
-            planned && matches!(transport, Some((_, Delivery::Metric | Delivery::Assembly)));
+        let owned_metric = planned
+            && matches!(
+                transport,
+                Some((_, Delivery::Metric | Delivery::Assembly | Delivery::Clipped))
+            );
         if let Some(path) = moving.as_deref_mut() {
             let start = work.start();
             let elapsed = self.elapsed(tick)?;
             let targets = if owned_metric {
                 let assembly = match transport {
-                    Some((layout, Delivery::Assembly)) => Some(FacePartition {
+                    Some((layout, Delivery::Assembly | Delivery::Clipped)) => Some(FacePartition {
                         rank: layout.local_rank(),
                         size: layout.rank_count(),
                         curve: layout.rank_curve(),
@@ -604,13 +607,44 @@ impl Hierarchy {
             } else {
                 None
             };
+            // The common path is lifted from the original cloud at every
+            // tick. The MPI transport must remain on the caller's thread.
+            let clipped = matches!(transport, Some((_, Delivery::Clipped)));
+            let geometry_start = work.start();
+            let domain = sim.geometry().domain();
+            let sites =
+                work.compute(|| generator_endpoints3(sim.geometry(), &sim.velocity, elapsed));
+            let (support, clipping) = if clipped {
+                let layout = ranks.ok_or("missing clipping layout")?;
+                layout.agree_bytes(&[u8::from(sites.is_ok())])?;
+                HalfSpaceOracle3::build_supported_owned_periodic(
+                    domain,
+                    &sites?,
+                    &local.ok_or("missing clipping owners")?.owner,
+                    layout,
+                    work.team,
+                )?
+            } else {
+                let sites = sites?;
+                (
+                    work.compute(|| Epoch::support_at(domain, &sites))?,
+                    ClipCensus3::default(),
+                )
+            };
+            work.finish(geometry_start, |p, t| {
+                p.tessellation = t;
+                p.clipping = clipping;
+                if clipping.owners > 0 {
+                    p.local_clips = local.map_or(0, |m| m.global.len());
+                }
+            });
             let (workers, result) = work.compute(|| {
                 (
                     parallel::team_size(),
-                    path.drift(sim, elapsed, dt, incident, targets),
+                    path.drift(sim, support, dt, incident, targets),
                 )
             });
-            if owned_metric {
+            if owned_metric || clipped {
                 // A failed derivative assembly may be visible on just
                 // one owner. Agree before reaching any predictor traffic.
                 ranks
@@ -759,7 +793,11 @@ impl Hierarchy {
         } else if let Some(map) = local {
             if let Some((
                 layout,
-                Delivery::Stencil | Delivery::Projection | Delivery::Metric | Delivery::Assembly,
+                Delivery::Stencil
+                | Delivery::Projection
+                | Delivery::Metric
+                | Delivery::Assembly
+                | Delivery::Clipped,
             )) = transport
             {
                 map.publish(layout, self, tick, &cells)?
@@ -896,7 +934,13 @@ impl Hierarchy {
             && closed.b.iter().all(|&b| b == [0.; 3]);
         let system = match (transport, local) {
             (
-                Some((layout, Delivery::Projection | Delivery::Metric | Delivery::Assembly)),
+                Some((
+                    layout,
+                    Delivery::Projection
+                    | Delivery::Metric
+                    | Delivery::Assembly
+                    | Delivery::Clipped,
+                )),
                 Some(m),
             ) if projection_due && planned && !epoch.screen.uses_fourier() => {
                 let root = (tick / (ticks >> (self.schedule.finest + 1)) - 1) as usize
