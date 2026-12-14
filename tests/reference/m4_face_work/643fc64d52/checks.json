@@ -1,0 +1,162 @@
+{
+  "source": "643fc64d52b16e081565f96c172ff1a9d4d8c427",
+  "binary": "1ab1f822e99c105bbeab0c8cdef6fbe3b73b2f27bb62c56da23d3a9341c535ce",
+  "cases": 24,
+  "intervals": 72,
+  "service": "Slurm",
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "python": "3.10.20",
+  "numpy": "1.26.4",
+  "threads_per_case": 4,
+  "blas_threads": 1,
+  "memory_gib_per_case": 8,
+  "release": 2753,
+  "release_tests": {
+    "cosmology": 38,
+    "driver": 17,
+    "adaptation": 6
+  },
+  "earlier_release_stops": [
+    {
+      "source": "3ca4d5e7eacb2d169155b5819f239b2843772013",
+      "job": 2746,
+      "stop": "constructor rejected an unedited plane grid"
+    },
+    {
+      "source": "173643aaba30a9b1ca49cf98b182696157892fad",
+      "job": 2748,
+      "stop": "transverse clock count disagreed with the prescribed trajectory rule"
+    }
+  ],
+  "independent_checks": [
+    2791,
+    2792,
+    2793
+  ],
+  "archive_jobs": {
+    "fluid-d8": 2818,
+    "fluid-d16": 2819,
+    "drift-d8": 2820,
+    "drift-d16": 2821
+  },
+  "source_archive": "2650425d1b46b48e32f8ebd55640e8103f0f58838ffe09b469ceb18fc647cae3",
+  "runtime_image": "fee71ed20574d242902d7c232cbf4b3c6a91c0c8cf03100172c3bbc8213d1e52",
+  "original_and_repeat": {
+    "drift-spectral-g4p16-sub2-1": [
+      2788,
+      2812
+    ],
+    "drift-spectral-g4p16-sub2-2": [
+      2789,
+      2813
+    ],
+    "drift-spectral-g4p8-sub2-1": [
+      2768,
+      2816
+    ],
+    "drift-spectral-g4p8-sub2-2": [
+      2769,
+      2817
+    ],
+    "drift-spectral-g8p16-sub2-1": [
+      2780,
+      2804
+    ],
+    "drift-spectral-g8p16-sub2-2": [
+      2781,
+      2805
+    ],
+    "drift-spectral-g8p16d16-sub2-1": [
+      2772,
+      2796
+    ],
+    "drift-spectral-g8p16d16-sub2-2": [
+      2773,
+      2797
+    ],
+    "drift-spectral-g8p8-sub2-1": [
+      2784,
+      2808
+    ],
+    "drift-spectral-g8p8-sub2-2": [
+      2785,
+      2809
+    ],
+    "drift-spectral-g8p8d16-sub2-1": [
+      2776,
+      2800
+    ],
+    "drift-spectral-g8p8d16-sub2-2": [
+      2777,
+      2801
+    ],
+    "fluid-spectral-g4p16-sub2-1": [
+      2786,
+      2810
+    ],
+    "fluid-spectral-g4p16-sub2-2": [
+      2787,
+      2811
+    ],
+    "fluid-spectral-g4p8-sub2-1": [
+      2766,
+      2814
+    ],
+    "fluid-spectral-g4p8-sub2-2": [
+      2767,
+      2815
+    ],
+    "fluid-spectral-g8p16-sub2-1": [
+      2778,
+      2802
+    ],
+    "fluid-spectral-g8p16-sub2-2": [
+      2779,
+      2803
+    ],
+    "fluid-spectral-g8p16d16-sub2-1": [
+      2770,
+      2794
+    ],
+    "fluid-spectral-g8p16d16-sub2-2": [
+      2771,
+      2795
+    ],
+    "fluid-spectral-g8p8-sub2-1": [
+      2782,
+      2806
+    ],
+    "fluid-spectral-g8p8-sub2-2": [
+      2783,
+      2807
+    ],
+    "fluid-spectral-g8p8d16-sub2-1": [
+      2774,
+      2798
+    ],
+    "fluid-spectral-g8p8d16-sub2-2": [
+      2775,
+      2799
+    ]
+  },
+  "scripts": {
+    "PLAN.md": "f878ee021df4969c99f550878d99f42bc46927d0bac4afca4438425e8d0d7412",
+    "moving.py": "cb2c61196e4da2120638aa0c2c55042190ec5c80b60df58edaffab0c6ed26fbe",
+    "test_moving.py": "d00dc958043852fc1a0680640ce90f86a7328fcd62cf7213ebe5263585fec3d5",
+    "campaign.py": "e8da85edf1575561cde1aac94c5fbf36a08e898fa7484baa3df43b8433b1b4f6",
+    "pack.py": "8c379ef46ce1ed49c848097a45841493116b841eb597f2240ed23fdca8dba9f8",
+    "../mesh.py": "ad233cb659754f8980d165faf10f27ad81f670b37e8f9af711a90f4b36bf0401",
+    "../replay.py": "f2f86899784e07a675b22914fdb18001dbf9e78ea842019f4cbec5c82a653560",
+    "../archive.py": "8b1a16fe33d9062b18f1760e1d8b0d04ec8c9502f75c7dcdaf24ca1d516ee76e",
+    "../../audit.py": "c1c57ca32be5349a9247f82be2f027b7fb116a1a7b3eb34100b4bdc2d81c70d1",
+    "../../modes.py": "e3405ad084d1b54b1bc0e2a405399f0d8a389fcc61dd7cf502102d037c43d576",
+    "../../../force/live/verify.py": "a5caaec0cc9c92a982ddca601f227de3b9ad5bcec4dcf9bd47fe8a8c1cb9245e"
+  },
+  "csv": "3f5380a9112cfc2e1ca017675e346ceb91598c0bd35ca33c9c1f9871433d2b54",
+  "archives": {
+    "drift-d16": "4bd871471036ce269037c63d2b7dc0f12ebb89cbeb8f0c9ebb73d813bf427edc",
+    "drift-d8": "ef1874ad253cd979204ed8e5388df8cc81c83f1b25d05bb7a266461e64716677",
+    "fluid-d16": "88f4ccf4616066c182c5bcf96bbc2822d969a5664bd775588c6952c9ef63e04d",
+    "fluid-d8": "196af5f8cbae14cba34c60fe419279f169f6a2e722167edbee16f92548844615"
+  }
+}
