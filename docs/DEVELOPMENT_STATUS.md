@@ -196,8 +196,11 @@ cells with translating generators the initial spectral force error
 fell from 5.194% to 0.730% as the force grid doubled. The residual
 gas work increased by 4%. All 12 first levels with 8³ gas cells
 failed the specified gas schedule. Refinement stopped. The new
-two-window schedule passed its live preflight. The combined gravity
-requirement remains open.
+two-window schedule passed all 48 trajectories and 144 intervals.
+The [particle comparison](../benchmarks/m4/adaptation/volume/work/flux/refine/particles/README.md)
+also passed 48 trajectories, including 24 shared controls. A smaller
+initial force error did not consistently improve the total energy
+balance. Coupled self-gravity remains open on deforming cells.
 
 On the separate adaptive test with 64 initial gas cells, the largest
 instantaneous potential jump on the 8³ grid was 2.75e−5 in code units.

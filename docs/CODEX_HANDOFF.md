@@ -186,9 +186,12 @@ ticks. Preserve all 12 rejections. Never pool them with the second
 series. The [clock amendment](../benchmarks/m4/adaptation/volume/work/flux/refine/CLOCKS.md)
 specifies two mixed gas windows per gravity interval. The release
 at `a24a57ec4e` passed the 52 release tests and independent controls.
-Collect the registered trajectories by their original workflow
-identities and verify all evidence before reporting new results.
-Keep the reference settings and leave coupled self-gravity open.
+The [completed replay](../benchmarks/m4/adaptation/volume/work/flux/refine/REPRODUCE.md#recovery-on-slurm)
+verified all 48 trajectories and 144 intervals. The particle release
+at `71de638e05` also passed 48 trajectories, including the 24 common
+512-particle controls. Keep the original cross-build rejections and
+the later exact same-build restart checks. Keep the spectral reference.
+The next gravity comparison needs generators moving with the fluid.
 
 ## Reciprocal forces on a periodic density wave, 14 December 2026 UTC
 

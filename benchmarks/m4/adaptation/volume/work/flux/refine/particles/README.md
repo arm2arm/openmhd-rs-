@@ -2,7 +2,7 @@
 
 14 December 2026 UTC · [Plan and units](PLAN.md) · [Restart comparison](COMPARISON.md) · [Earlier gas and force meshes](../README.md)
 
-**Interim result.** With a translating mesh, linear cross forces and
+**Both timestep levels passed in all 24 cases.** With a translating mesh, linear cross forces and
 16³ force nodes, increasing the particle count from 512 to 4096
 restores the predicted sign of the initial mesh work. The initial
 rate changes from +8.422e−6 to −6.718e−5. The relative RMS nodal
@@ -45,26 +45,50 @@ used `motion` twice, so a reader keyed by column name could discard
 the label. The verifier restores the old header in memory and checks
 the original SHA-256 to confirm that all measurements are unchanged.
 
+## Completed comparison
+
+The [48 measurements](../../../../../../../../tests/reference/m4_face_work/71de638e05/measurements.csv)
+include 24 controls with 512 particles and 24 runs with 4,096.
+The [full replay](../../../../../../../../tests/reference/m4_face_work/71de638e05/checks.json)
+verified 144 gravity intervals, all restarts and the common particle
+sample at each resolution. All 24 cross-build controls matched every
+physical trace byte. Runs on the same build matched the entire output
+including the final digest. Keep all 12 original full-digest rejections
+in the record. See [the comparison rule](COMPARISON.md).
+
+For translating generators with spectral forces on an 8³ force grid
+at H/2, raising the particle count from 512 to 4,096 reduced the gas
+work residual from +0.3791 to +0.3658 in 10⁻⁶ energy units. The particle
+pair term crossed zero from −1.3204 to +0.1137 and the total change
+went from −0.5144 to +0.8636. At fixed 16³ force resolution with constant
+reconstruction the same increase in particle count moved the total
+from −11.6005 to −9.6153. The direction of change depends on the force
+grid and reconstruction.
+
+## Earlier partial result
+
 The [interim measurements](../../../../../../../../tests/reference/m4_face_work/71de638e05/interim/progress.csv)
 and [four-group replay](../../../../../../../../tests/reference/m4_face_work/71de638e05/interim/summary.txt)
-cover 44 of 48 trajectories. Only the reports and reduced data are
-included here. Run `python3 -B benchmarks/m4/adaptation/volume/work/flux/refine/particles/interim.py`
+cover 44 of 48 trajectories. That interim directory contains the reports
+and reduced data. The parent directory now holds the full archives. Run `python3 -B benchmarks/m4/adaptation/volume/work/flux/refine/particles/interim.py`
 from the repository root to verify their integrity and reconstruct
 the table of measurements. The separate REANA replay read the full
 traces and recomputed the force and energy checks with four workers.
 
 The REANA build used `71de638e0501b55238540faae04c80fa9410e867`.
 Formatting, strict Clippy and 54 release tests passed. The workspace
-passed 937 tests with 10 ignored. The 44 available trajectories use
-one executable. They include all 24 runs with 4096 particles and 20
-of the 24 controls with 512 particles. Still missing are both levels
-of the translating 512-particle spectral case at m = 8 and constant
+passed 937 tests with 10 ignored. The first 44 trajectories used
+one executable. They included all 24 runs with 4096 particles and 20
+of the 24 controls with 512 particles. The four later Slurm runs
+cover both levels of the translating 512-particle spectral case at m = 8 and constant
 case at m = 16. The [first ten control rejections](COMPARISON.md)
-remain recorded separately. All 20 completed repeat comparisons
+remain recorded separately. The first 20 repeat comparisons
 matched every physical trace byte between releases and every output
 byte within the same build.
 
-The 132 available intervals have positive changes in the mass-weighted
+## Full replay diagnostics
+
+All 144 intervals increased the mass-weighted
 mean of log(P/ρ^γ). The minimum change is 2.38e−6. The maximum absolute
 discrepancy among the replay checks is 2.46e−13, in conservation.
 The independently reconstructed particle self budget closes within
@@ -77,8 +101,7 @@ least-squares fit, 9.45e−18 using the arithmetic face mean and
 1.24e−17 using the mean of neighbor-limited reconstructions. The
 last two operators sum oriented face fluxes and divide by cell volume.
 
-The comparison remains open. The complete [archive verifier](catalogue.py)
-needs both full datasets. The independent lattice controls in
-`test_sample.py` require NumPy. The restart tests in `test_repeat.py`
-and archive checks in `test_catalogue.py` use the Python standard
-library and can run before the last trajectories arrive.
+Run the [complete archive verifier](catalogue.py) on both releases.
+The [reproduction guide](../REPRODUCE.md#recovery-on-slurm) gives
+the commands and the retained failures. Fluid-driven deformation
+and collapse remain open.
