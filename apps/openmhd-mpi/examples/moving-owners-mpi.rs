@@ -35,15 +35,30 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     }
     // The original five arguments still select the two-window forced
     // migration test. A sixth selects the sustained comparison.
+    // The optional seventh argument extends the switching wave to 16³.
+    let (args, large) = match args {
+        [leading @ .., side]
+            if leading.len() == 6
+                && side == "16"
+                && leading[0] == "wave"
+                && leading[1] == "switch" =>
+        {
+            (leading, true)
+        }
+        _ => (args, false),
+    };
     let (args, variant) = match args {
         [leading @ .., v] if leading.len() == 5 => (leading, Some(v.as_str())),
         _ => (args, None),
     };
-    let projection = matches!(variant, Some("projection" | "projection-force"));
+    let projection = matches!(
+        variant,
+        Some("projection" | "projection-force" | "direct" | "relay")
+    );
     let stencils = projection || matches!(variant, Some("stencil" | "stencil-force"));
     let one_writer = matches!(
         variant,
-        Some("writer" | "writer-base" | "stencil" | "projection")
+        Some("writer" | "writer-base" | "stencil" | "projection" | "direct" | "relay")
     );
     let routed = stencils || matches!(variant, Some("route" | "route-force" | "writer"));
     let compare = routed || one_writer || variant == Some("baseline");
@@ -51,7 +66,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         None | Some("forced" | "route-force" | "stencil-force" | "projection-force") => None,
         Some(
             "retain" | "penalty" | "route" | "baseline" | "writer" | "writer-base" | "stencil"
-            | "projection",
+            | "projection" | "direct" | "relay",
         ) => Some(BalancePolicy3 {
             imbalance_percent: 15,
             change_cost: if variant == Some("penalty") {
@@ -62,7 +77,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         }),
         _ => {
             return Err(
-                "expected forced|retain|penalty|route|route-force|baseline|writer|writer-base|stencil|stencil-force|projection|projection-force"
+                "expected forced|retain|penalty|route|route-force|baseline|writer|writer-base|stencil|stencil-force|projection|projection-force|direct|relay"
                     .into(),
             );
         }
@@ -80,7 +95,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     let (n, end) = if problem == "irregular" {
         (4, 2_f64.powi(-19))
     } else {
-        (8, 1. / 512.)
+        (if large { 16 } else { 8 }, 1. / 512.)
     };
     let windows = if variant.is_some() { 4 } else { 2 };
     let key = format!("moving-owners-v1/{problem}/{mode}/{n}/{windows}");
@@ -362,6 +377,15 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             }
             if let Some(l) = layout {
                 l.report_halos();
+                if let Some(leader) = l.node_leader() {
+                    for stage in ["screen-row", "screen-column"] {
+                        let [direct, unique, received, forwarded] =
+                            l.vector_bytes(stage).ok_or("missing vector traffic")?;
+                        eprintln!(
+                            "VECTORS {rank} {leader} {stage} {direct} {unique} {received} {forwarded}"
+                        );
+                    }
+                }
                 if compare {
                     eprintln!("OPEN {rank} {initial_bytes}");
                 }
@@ -401,6 +425,11 @@ fn main() -> Result<()> {
         .unwrap_or_else(|_| world.abort(2));
     let team = RankTeam::new(threads).unwrap_or_else(|_| world.abort(2));
     let layout = MpiLayout::new(&world, team, true).with_curve(Curve::PeanoHilbert);
+    layout.agree(args.join("\0").as_bytes())?;
+    let layout = match args.get(5).map(String::as_str) {
+        Some(mode @ ("direct" | "relay")) => layout.with_node_relays(mode == "relay")?,
+        _ => layout,
+    };
     if let Err(e) = segment(Some(&layout), &args) {
         eprintln!("rank {}: {e}", world.rank());
         world.abort(1);
