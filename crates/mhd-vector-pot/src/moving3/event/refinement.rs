@@ -62,6 +62,11 @@ pub struct EventRefinementReport3 {
     pub within_candidate_tolerance: bool,
 }
 
+impl EventRefinementReport3 {
+    /// Only this branch can supply committed face transfers after review.
+    pub const FINEST_LEVEL: u8 = LEVELS[2];
+}
+
 /// Completed native trials that failed a gate before independent review.
 #[derive(Debug)]
 pub struct EventRefinementRejection3 {

@@ -1,5 +1,7 @@
 //! Two periodic PM windows. The first includes a certified contact and
 //! the second restarts from the accepted gas and particle checkpoint.
+#[path = "contacts/flow.rs"]
+mod flow;
 #[path = "contacts/live.rs"]
 mod live;
 #[path = "../../../mhd-vector-pot/examples/topology_clocks/fixture.rs"]
@@ -12,7 +14,10 @@ use super::{
 };
 use mhd_core::dot;
 use mhd_vector_pot::{
-    moving3::local_steps::{AdaptiveSteps3, MovingAdvance3},
+    moving3::{
+        event::{EventRefinementReport3, EventStep3},
+        local_steps::{AdaptiveSteps3, MovingAdvance3},
+    },
     operators3::independent_divergence,
 };
 use moving_mesh::three_d::{Vec3, fit::FitOrder3, operator_mesh::OperatorMesh3};
@@ -72,88 +77,97 @@ fn window(
     let mut work = 0.;
     let mut peak = [0_f64; 2];
     let histories = RefCell::new(std::array::from_fn::<_, 3, _>(|_| Audit::default()));
-    let out = gas.advance_kdk_resolving_events(
-        dt,
-        LIMITS,
-        |s| {
-            if calls >= 2 || s.time() != (index + calls) as f64 * dt {
-                return Err("wrong gravity clock".into());
-            }
-            let all = catalog(s, &trial, None)?;
-            let field = if let Some(law) = live {
-                law.evaluate(mesh, s, &trial, index, calls)?
-            } else if mode == "off" {
-                vec![[0.; 3]; all.len()]
-            } else if mode == "probe-volume" {
-                volume::accelerations(mesh, s, &all)?
+    let mut flows = live
+        .filter(|law| law.flows)
+        .map(|_| flow::Record::new(gas.synchronized()));
+    let force = |s: &PeriodicMhd3| -> Result<Vec<Vec3>> {
+        if calls >= 2 || s.time() != (index + calls) as f64 * dt {
+            return Err("wrong gravity clock".into());
+        }
+        let all = catalog(s, &trial, None)?;
+        let field = if let Some(law) = live {
+            law.evaluate(mesh, s, &trial, index, calls)?
+        } else if mode == "off" {
+            vec![[0.; 3]; all.len()]
+        } else if mode == "probe-volume" {
+            volume::accelerations(mesh, s, &all)?
+        } else {
+            mesh.forces(&all, 1.)?
+        };
+        let (fluid, dark) = field.split_at(s.cells().len());
+        if dark.len() != trial.len() {
+            return Err("incomplete particle force".into());
+        }
+        for (p, &g) in trial.iter_mut().zip(dark) {
+            let (next, w) = joint::kick(*p, g, calls == 0, dt)?;
+            work += w;
+            *p = next;
+        }
+        peak[calls] = fluid.iter().flatten().map(|g| g.abs()).fold(0., f64::max);
+        if calls == 0 && contact {
+            let prev = kicked(s, fluid, dt);
+            *histories.borrow_mut() = std::array::from_fn(|_| Audit::new(prev.clone()));
+        }
+        calls += 1;
+        if calls == 2 && mode == "late" {
+            return Err("injected closing force failure".into());
+        }
+        Ok(fluid.to_vec())
+    };
+    let record = |level: u8, step: &EventStep3, s: &PeriodicMhd3| -> Result<()> {
+        if !contact || step.clocks.is_none() || !(8..=10).contains(&level) {
+            return Err("unexpected event or missing clocks".into());
+        }
+        if let Some(trace) = &mut flows {
+            trace.observe(level, step);
+        }
+        histories.borrow_mut()[usize::from(level - 8)].observe(step, s, false, [0.; 3])
+    };
+    let review = |report: &EventRefinementReport3, s: &PeriodicMhd3| -> Result<()> {
+        reviews += 1;
+        if s.time() != (index + 1) as f64 * dt || !report.within_candidate_tolerance {
+            return Err("incorrect event endpoint".into());
+        }
+        for (a, b) in histories.borrow().iter().zip(&report.branches) {
+            let matched = if mode == "equal" {
+                a.mixed == 0 && a.deferred == 0 && a.commits == 27 * a.intervals
             } else {
-                mesh.forces(&all, 1.)?
+                a.mixed > 0 && a.deferred_contacts > 0 && a.commits < 27 * a.intervals
             };
-            let (fluid, dark) = field.split_at(s.cells().len());
-            if dark.len() != trial.len() {
-                return Err("incomplete particle force".into());
+            if !matched
+                || a.births == 0
+                || a.deaths == 0
+                || a.intervals != b.intervals
+                || a.pending.iter().any(|r| *r != [0.; 5])
+            {
+                return Err("incomplete changing-contact history".into());
             }
-            for (p, &g) in trial.iter_mut().zip(dark) {
-                let (next, w) = joint::kick(*p, g, calls == 0, dt)?;
-                work += w;
-                *p = next;
-            }
-            peak[calls] = fluid.iter().flatten().map(|g| g.abs()).fold(0., f64::max);
-            if calls == 0 && contact {
-                let prev = kicked(s, fluid, dt);
-                *histories.borrow_mut() = std::array::from_fn(|_| Audit::new(prev.clone()));
-            }
-            calls += 1;
-            if calls == 2 && mode == "late" {
-                return Err("injected closing force failure".into());
-            }
-            Ok(fluid.to_vec())
-        },
-        |level, step, s| {
-            if !contact || step.clocks.is_none() || !(8..=10).contains(&level) {
-                return Err("unexpected event or missing clocks".into());
-            }
-            histories.borrow_mut()[usize::from(level - 8)].observe(step, s, false, [0.; 3])
-        },
-        |report, s| {
-            reviews += 1;
-            if s.time() != (index + 1) as f64 * dt || !report.within_candidate_tolerance {
-                return Err("incorrect event endpoint".into());
-            }
-            for (a, b) in histories.borrow().iter().zip(&report.branches) {
-                let matched = if mode == "equal" {
-                    a.mixed == 0 && a.deferred == 0 && a.commits == 27 * a.intervals
-                } else {
-                    a.mixed > 0 && a.deferred_contacts > 0 && a.commits < 27 * a.intervals
-                };
-                if !matched
-                    || a.births == 0
-                    || a.deaths == 0
-                    || a.intervals != b.intervals
-                    || a.pending.iter().any(|r| *r != [0.; 5])
-                {
-                    return Err("incomplete changing-contact history".into());
-                }
-                println!(
-                    "HISTORY {} {} {} {} {} {} {} {:.17e} {:.17e}",
-                    b.level,
-                    a.intervals,
-                    a.births,
-                    a.deaths,
-                    a.mixed,
-                    a.deferred_contacts,
-                    a.commits,
-                    a.max_error,
-                    b.max_gcl_residual
-                );
-            }
-            if mode == "reject" {
-                return Err("injected contact rejection".into());
-            }
-            Ok(())
-        },
-    );
-    let report = match out {
+            println!(
+                "HISTORY {} {} {} {} {} {} {} {:.17e} {:.17e}",
+                b.level,
+                a.intervals,
+                a.births,
+                a.deaths,
+                a.mixed,
+                a.deferred_contacts,
+                a.commits,
+                a.max_error,
+                b.max_gcl_residual
+            );
+        }
+        if mode == "reject" {
+            return Err("injected contact rejection".into());
+        }
+        Ok(())
+    };
+    let out = if live.is_some_and(|law| law.flows) {
+        gas.advance_kdk_with_event_transfers(dt, LIMITS, force, record, review)
+            .map(|(r, book)| (r, Some(book)))
+    } else {
+        gas.advance_kdk_resolving_events(dt, LIMITS, force, record, review)
+            .map(|r| (r, None))
+    };
+    let (report, book) = match out {
         Err(err)
             if contact
                 && reviews == 1
@@ -185,6 +199,14 @@ fn window(
         std::array::from_fn(|k| end[k] - start[k] - if k == 4 { work } else { 0. });
     if residual.iter().any(|x| !x.is_finite() || x.abs() > 1e-10) {
         return Err("joint mass, momentum or applied-work imbalance".into());
+    }
+    if let Some(trace) = flows {
+        trace.publish(
+            index,
+            gas.synchronized(),
+            &report.events,
+            book.ok_or("lost transfer record")?,
+        )?;
     }
     println!(
         "WINDOW {index} {calls} {reviews} {:.17e} {:.17e} {work:.17e} {residual:?}",

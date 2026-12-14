@@ -1,0 +1,1473 @@
+{
+  "cic-1": {
+    "errors": {
+      "CIC control": 3.885780586188048e-16,
+      "cross symmetry": 1.8214596497756474e-17,
+      "entropy continuity": 4.7704895589362195e-18,
+      "gas acceleration": 2.220446049250313e-15,
+      "gas integrals": 1.8041124150158794e-16,
+      "gd mass, shape and work": 8.822695178600792e-18,
+      "gg mass, shape and work": 1.2295742020580237e-18,
+      "live potential": 9.43689570931383e-16,
+      "log pressure increment": 2.7430314963883262e-17,
+      "mass": 4.440892098500626e-16,
+      "net force": 3.95516952522712e-16,
+      "particle acceleration": 1.7763568394002505e-15,
+      "potential terms": 3.885780586188048e-16,
+      "pressure": 4.440892098500626e-16,
+      "source acceleration": 1.3322676295501878e-15,
+      "swept volume": 2.0816681711721685e-17,
+      "telescoping": 4.7704895589362195e-18,
+      "uniform background": 4.714574796505595e-17,
+      "volume": 0.0,
+      "volume partition": 1.4432899320127035e-15
+    },
+    "intervals": [
+      {
+        "adjusted": -4.549434927610813e-06,
+        "contact": true,
+        "gd": {
+          "remaining_mass": -2.4925292125067615e-05,
+          "remaining_shape": 1.859946932666659e-08,
+          "sweep": 5.984872402275793e-07,
+          "uniform_shape": -5.98487240274725e-07
+        },
+        "gg": {
+          "remaining_mass": 8.877698141949651e-07,
+          "remaining_shape": 5.970489398112054e-11,
+          "sweep": -1.4904442643350807e-08,
+          "uniform_shape": 1.4904442643362834e-08
+        },
+        "original": 2.6373379674808194e-06
+      },
+      {
+        "adjusted": -1.641728619020317e-05,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -6.0107488945020355e-05,
+          "remaining_shape": 1.790181520202911e-08,
+          "sweep": 6.278530488430551e-07,
+          "uniform_shape": -6.278530488264657e-07
+        },
+        "gg": {
+          "remaining_mass": 9.153292153387498e-07,
+          "remaining_shape": 6.12170374138783e-11,
+          "sweep": -1.4598846615864169e-08,
+          "uniform_shape": 1.4598846615783794e-08
+        },
+        "original": 4.0825136039177295e-06
+      }
+    ],
+    "totals": {
+      "adjusted": -2.0966721117813983e-05,
+      "adjusted_decreases": 2,
+      "gd": {
+        "remaining_mass": -8.503278107008797e-05,
+        "remaining_shape": 3.6501284528695706e-08,
+        "sweep": 1.2263402890706344e-06,
+        "uniform_shape": -1.2263402891011907e-06
+      },
+      "gg": {
+        "remaining_mass": 1.803099029533715e-06,
+        "remaining_shape": 1.2092193139499884e-10,
+        "sweep": -2.9503289259214977e-08,
+        "uniform_shape": 2.9503289259146626e-08
+      },
+      "original": 6.719851571398549e-06,
+      "original_decreases": 0
+    }
+  },
+  "cic-2": {
+    "errors": {
+      "CIC control": 5.551115123125783e-16,
+      "cross symmetry": 1.8214596497756474e-17,
+      "entropy continuity": 4.92227786308419e-17,
+      "gas acceleration": 3.552713678800501e-15,
+      "gas integrals": 3.608224830031759e-16,
+      "gd mass, shape and work": 9.226729894441094e-17,
+      "gg mass, shape and work": 1.1831462086366474e-18,
+      "live potential": 9.43689570931383e-16,
+      "log pressure increment": 3.939634940974476e-17,
+      "mass": 2.220446049250313e-16,
+      "net force": 4.787836793695988e-16,
+      "particle acceleration": 1.7763568394002505e-15,
+      "potential terms": 5.551115123125783e-16,
+      "pressure": 4.440892098500626e-16,
+      "source acceleration": 1.5543122344752192e-15,
+      "swept volume": 2.0816681711721685e-17,
+      "telescoping": 7.068998164605489e-17,
+      "uniform background": 2.814859890315491e-17,
+      "volume": 0.0,
+      "volume partition": 1.4432899320127035e-15
+    },
+    "intervals": [
+      {
+        "adjusted": -7.104932301961724e-07,
+        "contact": true,
+        "gd": {
+          "remaining_mass": -7.950486079049195e-06,
+          "remaining_shape": 9.385921955135231e-09,
+          "sweep": 2.9557472893895205e-07,
+          "uniform_shape": -2.9557472896525264e-07
+        },
+        "gg": {
+          "remaining_mass": 4.3956762512176456e-07,
+          "remaining_shape": 2.965353778929991e-11,
+          "sweep": -7.490438066922982e-09,
+          "uniform_shape": 7.490438067215047e-09
+        },
+        "original": 1.2489598046317406e-06
+      },
+      {
+        "adjusted": -3.7252102615197794e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.7041921291812477e-05,
+          "remaining_shape": 9.21532473156853e-09,
+          "sweep": 3.028874095070249e-07,
+          "uniform_shape": -3.0288740953238965e-07
+        },
+        "gg": {
+          "remaining_mass": 4.4881221801553157e-07,
+          "remaining_shape": 2.9966321205713023e-11,
+          "sweep": -7.407990508759382e-09,
+          "uniform_shape": 7.4079905085334495e-09
+        },
+        "original": 1.43675817868851e-06
+      },
+      {
+        "adjusted": -6.709148533077906e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -2.580371031575053e-05,
+          "remaining_shape": 9.040848822187776e-09,
+          "sweep": 3.1022680685560614e-07,
+          "uniform_shape": -3.102268068274631e-07
+        },
+        "gg": {
+          "remaining_mass": 4.557767085089573e-07,
+          "remaining_shape": 3.0342422227847046e-11,
+          "sweep": -7.331613404540922e-09,
+          "uniform_shape": 7.331613404635874e-09
+        },
+        "original": 1.7995921499449914e-06
+      },
+      {
+        "adjusted": -9.567041264133642e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -3.4403001086602084e-05,
+          "remaining_shape": 8.861229757533348e-09,
+          "sweep": 3.176008191176274e-07,
+          "uniform_shape": -3.176008191290281e-07
+        },
+        "gg": {
+          "remaining_mass": 4.6009435041332973e-07,
+          "remaining_shape": 3.077704759165992e-11,
+          "sweep": -7.2598076136133605e-09,
+          "uniform_shape": 7.259807613474425e-09
+        },
+        "original": 2.3303745158159694e-06
+      }
+    ],
+    "totals": {
+      "adjusted": -2.07118932889275e-05,
+      "adjusted_decreases": 4,
+      "gd": {
+        "remaining_mass": -8.519911877321428e-05,
+        "remaining_shape": 3.6503325266424883e-08,
+        "sweep": 1.2262897644192105e-06,
+        "uniform_shape": -1.2262897644541335e-06
+      },
+      "gg": {
+        "remaining_mass": 1.804250902059583e-06,
+        "remaining_shape": 1.207393288145199e-10,
+        "sweep": -2.9489849593836647e-08,
+        "uniform_shape": 2.9489849593858796e-08
+      },
+      "original": 6.815684649081211e-06,
+      "original_decreases": 0
+    }
+  },
+  "cic-4": {
+    "errors": {
+      "CIC control": 4.996003610813204e-16,
+      "cross symmetry": 2.2876665839444144e-17,
+      "entropy continuity": 4.358492733391728e-17,
+      "gas acceleration": 3.3306690738754696e-15,
+      "gas integrals": 1.249000902703301e-16,
+      "gd mass, shape and work": 7.554559801619017e-17,
+      "gg mass, shape and work": 5.349542457502941e-19,
+      "live potential": 9.43689570931383e-16,
+      "log pressure increment": 3.9393808310903e-17,
+      "mass": 2.220446049250313e-16,
+      "net force": 4.2327252813834093e-16,
+      "particle acceleration": 2.6645352591003757e-15,
+      "potential terms": 4.996003610813204e-16,
+      "pressure": 4.440892098500626e-16,
+      "source acceleration": 1.5543122344752192e-15,
+      "swept volume": 3.122502256758253e-17,
+      "telescoping": 7.502679033599691e-17,
+      "uniform background": 3.1199399820928085e-17,
+      "volume": 0.0,
+      "volume partition": 1.4432899320127035e-15
+    },
+    "intervals": [
+      {
+        "adjusted": 6.233405908388952e-08,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -2.8634655085791893e-06,
+          "remaining_shape": 4.714802654034901e-09,
+          "sweep": 1.4687299934465412e-07,
+          "uniform_shape": -1.468729993518153e-07
+        },
+        "gg": {
+          "remaining_mass": 2.1854587865748618e-07,
+          "remaining_shape": 1.4786234023269934e-11,
+          "sweep": -3.755861584251042e-09,
+          "uniform_shape": 3.755861584579719e-09
+        },
+        "original": 6.152422789645028e-07
+      },
+      {
+        "adjusted": -7.247076802964318e-07,
+        "contact": true,
+        "gd": {
+          "remaining_mass": -5.135196496449624e-06,
+          "remaining_shape": 4.67205570482269e-09,
+          "sweep": 1.4869868161958693e-07,
+          "uniform_shape": -1.4869868163565617e-07
+        },
+        "gg": {
+          "remaining_mass": 2.211085278249137e-07,
+          "remaining_shape": 1.486349361876001e-11,
+          "sweep": -3.734411549328431e-09,
+          "uniform_shape": 3.734411549372035e-09
+        },
+        "original": 6.396999912305391e-07
+      },
+      {
+        "adjusted": -1.4692529265755531e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -7.4214001884284395e-06,
+          "remaining_shape": 4.629643113310189e-09,
+          "sweep": 1.505266511238913e-07,
+          "uniform_shape": -1.5052665115500715e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2341857371093607e-07,
+          "remaining_shape": 1.493968878548543e-11,
+          "sweep": -3.713909687848106e-09,
+          "uniform_shape": 3.7139096874001214e-09
+        },
+        "original": 6.865850006136653e-07
+      },
+      {
+        "adjusted": -2.2315559987527885e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -9.632639565169803e-06,
+          "remaining_shape": 4.5868122859323615e-09,
+          "sweep": 1.52357577547478e-07,
+          "uniform_shape": -1.523575775428698e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2545367604309782e-07,
+          "remaining_shape": 1.5025383922546507e-11,
+          "sweep": -3.69422376365252e-09,
+          "uniform_shape": 3.6942237639913564e-09
+        },
+        "original": 7.560200222813361e-07
+      },
+      {
+        "adjusted": -2.977207658290881e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.1823024119044175e-05,
+          "remaining_shape": 4.5431725485776564e-09,
+          "sweep": 1.5419234631723773e-07,
+          "uniform_shape": -1.541923463109105e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2720316723788534e-07,
+          "remaining_shape": 1.5119397100847304e-11,
+          "sweep": -3.6751226157053545e-09,
+          "uniform_shape": 3.6751226157821623e-09
+        },
+        "original": 8.468004340956171e-07
+      },
+      {
+        "adjusted": -3.7069521553307304e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.3992691077550548e-05,
+          "remaining_shape": 4.498812339313649e-09,
+          "sweep": 1.5603128097534741e-07,
+          "uniform_shape": -1.5603128095421924e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2863203032453605e-07,
+          "remaining_shape": 1.522110610505637e-11,
+          "sweep": -3.6565942526878016e-09,
+          "uniform_shape": 3.6565942527678466e-09
+        },
+        "original": 9.586954739736718e-07
+      },
+      {
+        "adjusted": -4.4210806144774455e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.6142497877745933e-05,
+          "remaining_shape": 4.453884209592082e-09,
+          "sweep": 1.5787470403484833e-07,
+          "uniform_shape": -1.5787470406604773e-07
+        },
+        "gg": {
+          "remaining_mass": 2.297160653106055e-07,
+          "remaining_shape": 1.532994221024714e-11,
+          "sweep": -3.6386434435409776e-09,
+          "uniform_shape": 3.6386434436945598e-09
+        },
+        "original": 1.0914495706818364e-06
+      },
+      {
+        "adjusted": -5.120273217537521e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.8272592358619662e-05,
+          "remaining_shape": 4.408488736516688e-09,
+          "sweep": 1.597229372560524e-07,
+          "uniform_shape": -1.5972293723972275e-07
+        },
+        "gg": {
+          "remaining_mass": 2.3043742245790554e-07,
+          "remaining_shape": 1.544482010754269e-11,
+          "sweep": -3.621250127213619e-09,
+          "uniform_shape": 3.6212501268452854e-09
+        },
+        "original": 1.2448866819677207e-06
+      }
+    ],
+    "totals": {
+      "adjusted": -2.058869619217746e-05,
+      "adjusted_decreases": 7,
+      "gd": {
+        "remaining_mass": -8.528350719158737e-05,
+        "remaining_shape": 3.650767159210022e-08,
+        "sweep": 1.2262771782190961e-06,
+        "uniform_shape": -1.2262771782562487e-06
+      },
+      "gg": {
+        "remaining_mass": 1.8045153415673663e-06,
+        "remaining_shape": 1.207300658737554e-10,
+        "sweep": -2.9490017024227852e-08,
+        "uniform_shape": 2.9490017024433086e-08
+      },
+      "original": 6.839379453808889e-06,
+      "original_decreases": 0
+    }
+  },
+  "direct-1": {
+    "errors": {
+      "cross symmetry": 2.1304572689340162e-17,
+      "entropy continuity": 2.168404344971009e-19,
+      "gas acceleration": 1.7763568394002505e-15,
+      "gas integrals": 1.8041124150158794e-16,
+      "gd mass, shape and work": 5.834362940687621e-18,
+      "gg mass, shape and work": 1.2295742020580237e-18,
+      "live potential": 9.992007221626409e-16,
+      "log pressure increment": 2.6261409496672328e-17,
+      "mass": 4.440892098500626e-16,
+      "net force": 2.636779683484747e-16,
+      "particle acceleration": 2.6645352591003757e-15,
+      "potential terms": 7.216449660063518e-16,
+      "pressure": 4.440892098500626e-16,
+      "source acceleration": 1.3322676295501878e-15,
+      "swept volume": 2.0816681711721685e-17,
+      "telescoping": 2.168404344971009e-19,
+      "uniform background": 5.031545113279995e-17,
+      "volume": 0.0,
+      "volume partition": 1.4432899320127035e-15
+    },
+    "intervals": [
+      {
+        "adjusted": -4.547632536869815e-06,
+        "contact": true,
+        "gd": {
+          "remaining_mass": -2.492437126021253e-05,
+          "remaining_shape": 1.859875432749197e-08,
+          "sweep": 5.984795114918112e-07,
+          "uniform_shape": -5.984795115421199e-07
+        },
+        "gg": {
+          "remaining_mass": 8.877698141949651e-07,
+          "remaining_shape": 5.970489398112054e-11,
+          "sweep": -1.4904442643350807e-08,
+          "uniform_shape": 1.4904442643362834e-08
+        },
+        "original": 2.6373379674808194e-06
+      },
+      {
+        "adjusted": -1.640312362859121e-05,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -6.0092015752608284e-05,
+          "remaining_shape": 1.7898375869961073e-08,
+          "sweep": 6.278088360599034e-07,
+          "uniform_shape": -6.278088360346832e-07
+        },
+        "gg": {
+          "remaining_mass": 9.153243437726815e-07,
+          "remaining_shape": 6.121702701738414e-11,
+          "sweep": -1.4598846115998657e-08,
+          "uniform_shape": 1.4598846115862417e-08
+        },
+        "original": 4.082256716706357e-06
+      }
+    ],
+    "totals": {
+      "adjusted": -2.0950756165461024e-05,
+      "adjusted_decreases": 2,
+      "gd": {
+        "remaining_mass": -8.501638701282081e-05,
+        "remaining_shape": 3.649713019745304e-08,
+        "sweep": 1.2262883475517147e-06,
+        "uniform_shape": -1.226288347576803e-06
+      },
+      "gg": {
+        "remaining_mass": 1.8030941579676467e-06,
+        "remaining_shape": 1.2092192099850466e-10,
+        "sweep": -2.9503288759349462e-08,
+        "uniform_shape": 2.9503288759225252e-08
+      },
+      "original": 6.719594684187176e-06,
+      "original_decreases": 0
+    }
+  },
+  "direct-2": {
+    "errors": {
+      "cross symmetry": 1.8214596497756474e-17,
+      "entropy continuity": 1.2576745200831851e-17,
+      "gas acceleration": 1.9984014443252818e-15,
+      "gas integrals": 3.608224830031759e-16,
+      "gd mass, shape and work": 9.226391081262192e-17,
+      "gg mass, shape and work": 1.1831991481958508e-18,
+      "live potential": 9.992007221626409e-16,
+      "log pressure increment": 6.310691918576077e-17,
+      "mass": 2.220446049250313e-16,
+      "net force": 5.689893001203927e-16,
+      "particle acceleration": 1.9984014443252818e-15,
+      "potential terms": 8.326672684688674e-16,
+      "pressure": 4.440892098500626e-16,
+      "source acceleration": 1.3322676295501878e-15,
+      "swept volume": 2.0816681711721685e-17,
+      "telescoping": 3.2526065174565133e-18,
+      "uniform background": 3.040001247695684e-17,
+      "volume": 0.0,
+      "volume partition": 1.4432899320127035e-15
+    },
+    "intervals": [
+      {
+        "adjusted": -7.103732631650716e-07,
+        "contact": true,
+        "gd": {
+          "remaining_mass": -7.950413368857326e-06,
+          "remaining_shape": 9.385831783448493e-09,
+          "sweep": 2.9557379765382177e-07,
+          "uniform_shape": -2.9557379768038393e-07
+        },
+        "gg": {
+          "remaining_mass": 4.3956762512176456e-07,
+          "remaining_shape": 2.965353778929991e-11,
+          "sweep": -7.490438066922982e-09,
+          "uniform_shape": 7.490438067215047e-09
+        },
+        "original": 1.2489598046317406e-06
+      },
+      {
+        "adjusted": -3.724284789356465e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.704086118541195e-05,
+          "remaining_shape": 9.214881236153676e-09,
+          "sweep": 3.028824050018871e-07,
+          "uniform_shape": -3.0288240502325837e-07
+        },
+        "gg": {
+          "remaining_mass": 4.488118555056202e-07,
+          "remaining_shape": 2.9966320986191574e-11,
+          "sweep": -7.407990502808926e-09,
+          "uniform_shape": 7.4079905025891675e-09
+        },
+        "original": 1.4367496613770878e-06
+      },
+      {
+        "adjusted": -6.705758788805305e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -2.579924384108514e-05,
+          "remaining_shape": 9.039717797548795e-09,
+          "sweep": 3.102128912182904e-07,
+          "uniform_shape": -3.1021289118789735e-07
+        },
+        "gg": {
+          "remaining_mass": 4.557750390886275e-07,
+          "remaining_shape": 3.034242001597905e-11,
+          "sweep": -7.331613307474798e-09,
+          "uniform_shape": 7.331613307628147e-09
+        },
+        "original": 1.7995241120578181e-06
+      },
+      {
+        "adjusted": -9.558500361164183e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -3.4391240230721387e-05,
+          "remaining_shape": 8.859102888661385e-09,
+          "sweep": 3.175723200688632e-07,
+          "uniform_shape": -3.175723200770172e-07
+        },
+        "gg": {
+          "remaining_mass": 4.6009018880698076e-07,
+          "remaining_shape": 3.077704045182656e-11,
+          "sweep": -7.2598072860385395e-09,
+          "uniform_shape": 7.259807285795661e-09
+        },
+        "original": 2.330113581208498e-06
+      }
+    ],
+    "totals": {
+      "adjusted": -2.0698917202491025e-05,
+      "adjusted_decreases": 4,
+      "gd": {
+        "remaining_mass": -8.51817586260758e-05,
+        "remaining_shape": 3.649953370581235e-08,
+        "sweep": 1.2262414139428624e-06,
+        "uniform_shape": -1.2262414139685568e-06
+      },
+      "gg": {
+        "remaining_mass": 1.804244708522993e-06,
+        "remaining_shape": 1.207393192432971e-10,
+        "sweep": -2.9489849163245245e-08,
+        "uniform_shape": 2.9489849163228023e-08
+      },
+      "original": 6.8153471592751445e-06,
+      "original_decreases": 0
+    }
+  },
+  "direct-4": {
+    "errors": {
+      "cross symmetry": 1.8214596497756474e-17,
+      "entropy continuity": 5.572799166575493e-17,
+      "gas acceleration": 1.7763568394002505e-15,
+      "gas integrals": 2.636779683484747e-16,
+      "gd mass, shape and work": 9.254893739937299e-18,
+      "gg mass, shape and work": 1.2030514828971235e-18,
+      "live potential": 1.1102230246251565e-15,
+      "log pressure increment": 4.567053420829418e-17,
+      "mass": 0.0,
+      "net force": 4.2327252813834093e-16,
+      "particle acceleration": 2.220446049250313e-15,
+      "potential terms": 9.992007221626409e-16,
+      "pressure": 4.440892098500626e-16,
+      "source acceleration": 1.3322676295501878e-15,
+      "swept volume": 3.122502256758253e-17,
+      "telescoping": 5.963111948670274e-17,
+      "uniform background": 3.1967023429377295e-17,
+      "volume": 0.0,
+      "volume partition": 1.4432899320127035e-15
+    },
+    "intervals": [
+      {
+        "adjusted": 6.234239179319506e-08,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -2.8634590344498025e-06,
+          "remaining_shape": 4.714791337531356e-09,
+          "sweep": 1.468728851111555e-07,
+          "uniform_shape": -1.468728851240857e-07
+        },
+        "gg": {
+          "remaining_mass": 2.1854587865748618e-07,
+          "remaining_shape": 1.4786234023269934e-11,
+          "sweep": -3.755861584251042e-09,
+          "uniform_shape": 3.755861584579719e-09
+        },
+        "original": 6.152422789645028e-07
+      },
+      {
+        "adjusted": -7.246454538862093e-07,
+        "contact": true,
+        "gd": {
+          "remaining_mass": -5.135120148605969e-06,
+          "remaining_shape": 4.671999541315696e-09,
+          "sweep": 1.4869808868166933e-07,
+          "uniform_shape": -1.4869808869778879e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2110850381374187e-07,
+          "remaining_shape": 1.4863493576017877e-11,
+          "sweep": -3.734411546213025e-09,
+          "uniform_shape": 3.73441154622165e-09
+        },
+        "original": 6.39699705741242e-07
+      },
+      {
+        "adjusted": -1.4690289078589987e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -7.421092311839044e-06,
+          "remaining_shape": 4.629498284245443e-09,
+          "sweep": 1.5052505296002382e-07,
+          "uniform_shape": -1.5052505298532223e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2341845718623442e-07,
+          "remaining_shape": 1.4939688654057203e-11,
+          "sweep": -3.7139096797734157e-09,
+          "uniform_shape": 3.7139096793009814e-09
+        },
+        "original": 6.865827301965211e-07
+      },
+      {
+        "adjusted": -2.230995482560517e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -9.631844080320682e-06,
+          "remaining_shape": 4.586536253132857e-09,
+          "sweep": 1.523543955096668e-07,
+          "uniform_shape": -1.5235439550909154e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2545336048228683e-07,
+          "remaining_shape": 1.5025383696473238e-11,
+          "sweep": -3.6942237545687725e-09,
+          "uniform_shape": 3.6942237547654765e-09
+        },
+        "original": 7.560114416416651e-07
+      },
+      {
+        "adjusted": -2.9760707783183394e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.1821391465246604e-05,
+          "remaining_shape": 4.542724257072778e-09,
+          "sweep": 1.541869496125968e-07,
+          "uniform_shape": -1.54186949602449e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2720251946144288e-07,
+          "remaining_shape": 1.511939668225868e-11,
+          "sweep": -3.675122605311648e-09,
+          "uniform_shape": 3.675122605370742e-09
+        },
+        "original": 8.467772648873117e-07
+      },
+      {
+        "adjusted": -3.704935014622575e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.3989779581891027e-05,
+          "remaining_shape": 4.498152304636183e-09,
+          "sweep": 1.5602298666892815e-07,
+          "uniform_shape": -1.560229866429199e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2863090130773159e-07,
+          "remaining_shape": 1.5221105001467804e-11,
+          "sweep": -3.656594214693748e-09,
+          "uniform_shape": 3.6565942147931543e-09
+        },
+        "original": 9.586443101329296e-07
+      },
+      {
+        "adjusted": -4.417815885268033e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.6137775927228514e-05,
+          "remaining_shape": 4.452974693959679e-09,
+          "sweep": 1.5786277703503657e-07,
+          "uniform_shape": -1.5786277706700118e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2971430328454304e-07,
+          "remaining_shape": 1.532993986699344e-11,
+          "sweep": -3.6386433470887358e-09,
+          "uniform_shape": 3.638643347251747e-09
+        },
+        "original": 1.0913506244766575e-06
+      },
+      {
+        "adjusted": -5.115330533267837e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.8265440830459673e-05,
+          "remaining_shape": 4.407293986036074e-09,
+          "sweep": 1.5970659029006e-07,
+          "uniform_shape": -1.597065902688311e-07
+        },
+        "gg": {
+          "remaining_mass": 2.3043488876015109e-07,
+          "remaining_shape": 1.5444816279890802e-11,
+          "sweep": -3.6212499605939913e-09,
+          "uniform_shape": 3.621249960223522e-09
+        },
+        "original": 1.244712495560886e-06
+      }
+    ],
+    "totals": {
+      "adjusted": -2.0576479663989315e-05,
+      "adjusted_decreases": 7,
+      "gd": {
+        "remaining_mass": -8.526590338004131e-05,
+        "remaining_shape": 3.6503970657930067e-08,
+        "sweep": 1.226229725869137e-06,
+        "uniform_shape": -1.2262297258974894e-06
+      },
+      "gg": {
+        "remaining_mass": 1.8045088129536179e-06,
+        "remaining_shape": 1.2073005778042897e-10,
+        "sweep": -2.949001669249438e-08,
+        "uniform_shape": 2.9490016692506993e-08
+      },
+      "original": 6.839020851601716e-06,
+      "original_decreases": 0
+    }
+  },
+  "tsc32-1": {
+    "errors": {
+      "cross symmetry": 1.8214596497756474e-17,
+      "entropy continuity": 6.071532165918825e-18,
+      "gas acceleration": 1.7763568394002505e-15,
+      "gas integrals": 1.8041124150158794e-16,
+      "gd mass, shape and work": 5.993605134771429e-18,
+      "gg mass, shape and work": 1.2295742020580237e-18,
+      "live potential": 9.992007221626409e-16,
+      "log pressure increment": 2.113855423167832e-17,
+      "mass": 4.440892098500626e-16,
+      "net force": 6.175615574477433e-16,
+      "particle acceleration": 2.220446049250313e-15,
+      "potential terms": 3.3306690738754696e-16,
+      "pressure": 4.440892098500626e-16,
+      "source acceleration": 1.3322676295501878e-15,
+      "swept volume": 2.0816681711721685e-17,
+      "telescoping": 6.071532165918825e-18,
+      "uniform background": 5.069566304699872e-17,
+      "volume": 0.0,
+      "volume partition": 1.4432899320127035e-15
+    },
+    "intervals": [
+      {
+        "adjusted": -4.547632543268993e-06,
+        "contact": true,
+        "gd": {
+          "remaining_mass": -2.4924370939017984e-05,
+          "remaining_shape": 1.8598755184062722e-08,
+          "sweep": 5.984793971332186e-07,
+          "uniform_shape": -5.984793971839142e-07
+        },
+        "gg": {
+          "remaining_mass": 8.877698141949651e-07,
+          "remaining_shape": 5.970489398112054e-11,
+          "sweep": -1.4904442643350807e-08,
+          "uniform_shape": 1.4904442643362834e-08
+        },
+        "original": 2.6373379674808194e-06
+      },
+      {
+        "adjusted": -1.6403122896977654e-05,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -6.009201370584681e-05,
+          "remaining_shape": 1.7898380015256107e-08,
+          "sweep": 6.278082630780373e-07,
+          "uniform_shape": -6.278082630535563e-07
+        },
+        "gg": {
+          "remaining_mass": 9.153243389723589e-07,
+          "remaining_shape": 6.121702716185104e-11,
+          "sweep": -1.45988461250014e-08,
+          "uniform_shape": 1.4598846124767656e-08
+        },
+        "original": 4.0822567045795555e-06
+      }
+    ],
+    "totals": {
+      "adjusted": -2.0950755440246648e-05,
+      "adjusted_decreases": 2,
+      "gd": {
+        "remaining_mass": -8.501638464486479e-05,
+        "remaining_shape": 3.649713519931883e-08,
+        "sweep": 1.2262876602112559e-06,
+        "uniform_shape": -1.2262876602374705e-06
+      },
+      "gg": {
+        "remaining_mass": 1.8030941531673242e-06,
+        "remaining_shape": 1.2092192114297158e-10,
+        "sweep": -2.9503288768352204e-08,
+        "uniform_shape": 2.950328876813049e-08
+      },
+      "original": 6.719594672060375e-06,
+      "original_decreases": 0
+    }
+  },
+  "tsc32-2": {
+    "errors": {
+      "cross symmetry": 1.8214596497756474e-17,
+      "entropy continuity": 4.92227786308419e-17,
+      "gas acceleration": 1.9984014443252818e-15,
+      "gas integrals": 3.608224830031759e-16,
+      "gd mass, shape and work": 9.228296905393514e-17,
+      "gg mass, shape and work": 1.183093269077444e-18,
+      "live potential": 9.992007221626409e-16,
+      "log pressure increment": 2.49756134827403e-17,
+      "mass": 2.220446049250313e-16,
+      "net force": 5.412337245047638e-16,
+      "particle acceleration": 2.3314683517128287e-15,
+      "potential terms": 3.885780586188048e-16,
+      "pressure": 4.440892098500626e-16,
+      "source acceleration": 1.7763568394002505e-15,
+      "swept volume": 2.0816681711721685e-17,
+      "telescoping": 4.618701254788249e-17,
+      "uniform background": 2.996124941027911e-17,
+      "volume": 0.0,
+      "volume partition": 1.4432899320127035e-15
+    },
+    "intervals": [
+      {
+        "adjusted": -7.103732770411247e-07,
+        "contact": true,
+        "gd": {
+          "remaining_mass": -7.950413326124068e-06,
+          "remaining_shape": 9.38583189136286e-09,
+          "sweep": 2.9557378336147724e-07,
+          "uniform_shape": -2.9557378338716256e-07
+        },
+        "gg": {
+          "remaining_mass": 4.3956762512176456e-07,
+          "remaining_shape": 2.965353778929991e-11,
+          "sweep": -7.490438066922982e-09,
+          "uniform_shape": 7.490438067215047e-09
+        },
+        "original": 1.2489598046317406e-06
+      },
+      {
+        "adjusted": -3.724284809897326e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.7040860944429903e-05,
+          "remaining_shape": 9.214881770097769e-09,
+          "sweep": 3.028823334848388e-07,
+          "uniform_shape": -3.028823335087732e-07
+        },
+        "gg": {
+          "remaining_mass": 4.4881185519258047e-07,
+          "remaining_shape": 2.9966320992522394e-11,
+          "sweep": -7.407990503085571e-09,
+          "uniform_shape": 7.40799050291324e-09
+        },
+        "original": 1.4367496610477072e-06
+      },
+      {
+        "adjusted": -6.705758701672964e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -2.5799243153000184e-05,
+          "remaining_shape": 9.039719162634913e-09,
+          "sweep": 3.102127050896743e-07,
+          "uniform_shape": -3.102127050597141e-07
+        },
+        "gg": {
+          "remaining_mass": 4.55775037554668e-07,
+          "remaining_shape": 3.0342420048431945e-11,
+          "sweep": -7.331613309442183e-09,
+          "uniform_shape": 7.331613309620033e-09
+        },
+        "original": 1.799524109005789e-06
+      },
+      {
+        "adjusted": -9.558499947795408e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -3.439123874257332e-05,
+          "remaining_shape": 8.859105454026917e-09,
+          "sweep": 3.175719617134184e-07,
+          "uniform_shape": -3.175719617231423e-07
+        },
+        "gg": {
+          "remaining_mass": 4.600901846312551e-07,
+          "remaining_shape": 3.077704057063299e-11,
+          "sweep": -7.259807293332002e-09,
+          "uniform_shape": 7.259807293118271e-09
+        },
+        "original": 2.3301135700960762e-06
+      }
+    ],
+    "totals": {
+      "adjusted": -2.0698916736406822e-05,
+      "adjusted_decreases": 4,
+      "gd": {
+        "remaining_mass": -8.518175616612747e-05,
+        "remaining_shape": 3.6499538278122455e-08,
+        "sweep": 1.2262407836494088e-06,
+        "uniform_shape": -1.2262407836787921e-06
+      },
+      "gg": {
+        "remaining_mass": 1.804244702500268e-06,
+        "remaining_shape": 1.2073931940088723e-10,
+        "sweep": -2.9489849172782737e-08,
+        "uniform_shape": 2.948984917286659e-08
+      },
+      "original": 6.815347144781313e-06,
+      "original_decreases": 0
+    }
+  },
+  "tsc32-4": {
+    "errors": {
+      "cross symmetry": 1.8214596497756474e-17,
+      "entropy continuity": 3.2742905609062234e-17,
+      "gas acceleration": 1.7763568394002505e-15,
+      "gas integrals": 2.220446049250313e-16,
+      "gd mass, shape and work": 1.2881931171727576e-16,
+      "gg mass, shape and work": 2.753465883507315e-18,
+      "live potential": 1.3322676295501878e-15,
+      "log pressure increment": 3.175822980787911e-17,
+      "mass": 2.220446049250313e-16,
+      "net force": 3.122502256758253e-16,
+      "particle acceleration": 2.4424906541753444e-15,
+      "potential terms": 1.3322676295501878e-15,
+      "pressure": 4.440892098500626e-16,
+      "source acceleration": 1.3322676295501878e-15,
+      "swept volume": 3.122502256758253e-17,
+      "telescoping": 1.0820337681405334e-16,
+      "uniform background": 3.2974569120136285e-17,
+      "volume": 0.0,
+      "volume partition": 1.4432899320127035e-15
+    },
+    "intervals": [
+      {
+        "adjusted": 6.234238926657032e-08,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -2.8634590289490054e-06,
+          "remaining_shape": 4.714791351110553e-09,
+          "sweep": 1.468728833247486e-07,
+          "uniform_shape": -1.4687288333897347e-07
+        },
+        "gg": {
+          "remaining_mass": 2.1854587865748618e-07,
+          "remaining_shape": 1.4786234023269934e-11,
+          "sweep": -3.755861584251042e-09,
+          "uniform_shape": 3.755861584579719e-09
+        },
+        "original": 6.152422789645028e-07
+      },
+      {
+        "adjusted": -7.246454640577604e-07,
+        "contact": true,
+        "gd": {
+          "remaining_mass": -5.1351201193924e-06,
+          "remaining_shape": 4.671999608469576e-09,
+          "sweep": 1.4869807974732427e-07,
+          "uniform_shape": -1.4869807976231824e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2110850379388734e-07,
+          "remaining_shape": 1.4863493579079667e-11,
+          "sweep": -3.73441154622099e-09,
+          "uniform_shape": 3.734411546209726e-09
+        },
+        "original": 6.396997053697943e-07
+      },
+      {
+        "adjusted": -1.4690289240832169e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -7.42109223215595e-06,
+          "remaining_shape": 4.629498458365287e-09,
+          "sweep": 1.5052502972165572e-07,
+          "uniform_shape": -1.505250297546303e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2341845708757504e-07,
+          "remaining_shape": 1.49396886534327e-11,
+          "sweep": -3.7139096798326348e-09,
+          "uniform_shape": 3.713909679275323e-09
+        },
+        "original": 6.865827301108691e-07
+      },
+      {
+        "adjusted": -2.230995495775207e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -9.63184392040546e-06,
+          "remaining_shape": 4.586536585784793e-09,
+          "sweep": 1.5235435080041534e-07,
+          "uniform_shape": -1.5235435079797657e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2545336020859484e-07,
+          "remaining_shape": 1.5025383698606078e-11,
+          "sweep": -3.6942237547926444e-09,
+          "uniform_shape": 3.6942237550264317e-09
+        },
+        "original": 7.560114411522562e-07
+      },
+      {
+        "adjusted": -2.976070769356758e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.1821391192558987e-05,
+          "remaining_shape": 4.54272479804999e-09,
+          "sweep": 1.5418687625328e-07,
+          "uniform_shape": -1.5418687624779494e-07
+        },
+        "gg": {
+          "remaining_mass": 2.272025188812042e-07,
+          "remaining_shape": 1.5119396694554042e-11,
+          "sweep": -3.675122605920097e-09,
+          "uniform_shape": 3.675122606036109e-09
+        },
+        "original": 8.467772638777026e-07
+      },
+      {
+        "adjusted": -3.7049349559659366e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.3989779161301592e-05,
+          "remaining_shape": 4.498153101593715e-09,
+          "sweep": 1.5602287746602352e-07,
+          "uniform_shape": -1.5602287744142524e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2863090025680815e-07,
+          "remaining_shape": 1.5221105024275074e-11,
+          "sweep": -3.656594216051723e-09,
+          "uniform_shape": 3.6565942160817148e-09
+        },
+        "original": 9.58644307639915e-07
+      },
+      {
+        "adjusted": -4.417815745472089e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.6137775312552953e-05,
+          "remaining_shape": 4.4529757917278654e-09,
+          "sweep": 1.5786262477880534e-07,
+          "uniform_shape": -1.5786262480709717e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2971430156953576e-07,
+          "remaining_shape": 1.5329939911360044e-11,
+          "sweep": -3.63864334973388e-09,
+          "uniform_shape": 3.6386433497497522e-09
+        },
+        "original": 1.09135061985427e-06
+      },
+      {
+        "adjusted": -5.1153302884636605e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.8265439947244293e-05,
+          "remaining_shape": 4.4072954264953255e-09,
+          "sweep": 1.597063877526937e-07,
+          "uniform_shape": -1.5970638773247326e-07
+        },
+        "gg": {
+          "remaining_mass": 2.304348861660173e-07,
+          "remaining_shape": 1.544481635072977e-11,
+          "sweep": -3.621249965260172e-09,
+          "uniform_shape": 3.6212499649023404e-09
+        },
+        "original": 1.244712488420981e-06
+      }
+    ],
+    "totals": {
+      "adjusted": -2.0576479253908058e-05,
+      "adjusted_decreases": 7,
+      "gd": {
+        "remaining_mass": -8.526590091456064e-05,
+        "remaining_shape": 3.650397512159711e-08,
+        "sweep": 1.2262291098449465e-06,
+        "uniform_shape": -1.2262291098826893e-06
+      },
+      "gg": {
+        "remaining_mass": 1.8045088066211087e-06,
+        "remaining_shape": 1.2073005793530732e-10,
+        "sweep": -2.9490016702063182e-08,
+        "uniform_shape": 2.9490016701861115e-08
+      },
+      "original": 6.839020835390291e-06,
+      "original_decreases": 0
+    }
+  },
+  "tsc64-1": {
+    "errors": {
+      "cross symmetry": 2.1738253558334364e-17,
+      "entropy continuity": 0.0,
+      "gas acceleration": 2.220446049250313e-15,
+      "gas integrals": 1.8041124150158794e-16,
+      "gd mass, shape and work": 6.8172387968578295e-18,
+      "gg mass, shape and work": 1.2295742020580237e-18,
+      "live potential": 9.992007221626409e-16,
+      "log pressure increment": 3.0433046761899757e-17,
+      "mass": 4.440892098500626e-16,
+      "net force": 4.0245584642661925e-16,
+      "particle acceleration": 2.6645352591003757e-15,
+      "potential terms": 3.885780586188048e-16,
+      "pressure": 4.440892098500626e-16,
+      "source acceleration": 1.5543122344752192e-15,
+      "swept volume": 2.0816681711721685e-17,
+      "telescoping": 0.0,
+      "uniform background": 4.8675912984270844e-17,
+      "volume": 0.0,
+      "volume partition": 1.4432899320127035e-15
+    },
+    "intervals": [
+      {
+        "adjusted": -4.547632917612562e-06,
+        "contact": true,
+        "gd": {
+          "remaining_mass": -2.4924371412439734e-05,
+          "remaining_shape": 1.859875480809756e-08,
+          "sweep": 5.984795034658911e-07,
+          "uniform_shape": -5.984795035145671e-07
+        },
+        "gg": {
+          "remaining_mass": 8.877698141949651e-07,
+          "remaining_shape": 5.970489398112054e-11,
+          "sweep": -1.4904442643350807e-08,
+          "uniform_shape": 1.4904442643362834e-08
+        },
+        "original": 2.6373379674808194e-06
+      },
+      {
+        "adjusted": -1.6403126541978622e-05,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -6.009201869202902e-05,
+          "remaining_shape": 1.7898378186346825e-08,
+          "sweep": 6.278087974330339e-07,
+          "uniform_shape": -6.278087974157425e-07
+        },
+        "gg": {
+          "remaining_mass": 9.153243442874813e-07,
+          "remaining_shape": 6.121702704407934e-11,
+          "sweep": -1.459884611756525e-08,
+          "uniform_shape": 1.4598846117504301e-08
+        },
+        "original": 4.082256768764324e-06
+      }
+    ],
+    "totals": {
+      "adjusted": -2.0950759459591184e-05,
+      "adjusted_decreases": 2,
+      "gd": {
+        "remaining_mass": -8.501639010446875e-05,
+        "remaining_shape": 3.649713299444438e-08,
+        "sweep": 1.226288300898925e-06,
+        "uniform_shape": -1.2262883009303096e-06
+      },
+      "gg": {
+        "remaining_mass": 1.8030941584824466e-06,
+        "remaining_shape": 1.2092192102519987e-10,
+        "sweep": -2.9503288760916056e-08,
+        "uniform_shape": 2.9503288760867133e-08
+      },
+      "original": 6.719594736245144e-06,
+      "original_decreases": 0
+    }
+  },
+  "tsc64-2": {
+    "errors": {
+      "cross symmetry": 1.8214596497756474e-17,
+      "entropy continuity": 4.7921736023859296e-17,
+      "gas acceleration": 1.7763568394002505e-15,
+      "gas integrals": 3.608224830031759e-16,
+      "gd mass, shape and work": 9.226729894441094e-17,
+      "gg mass, shape and work": 1.1831462086366474e-18,
+      "live potential": 1.4432899320127035e-15,
+      "log pressure increment": 2.630884334171857e-17,
+      "mass": 2.220446049250313e-16,
+      "net force": 3.7470027081099033e-16,
+      "particle acceleration": 2.220446049250313e-15,
+      "potential terms": 1.1102230246251565e-15,
+      "pressure": 4.440892098500626e-16,
+      "source acceleration": 1.3322676295501878e-15,
+      "swept volume": 2.0816681711721685e-17,
+      "telescoping": 2.7755575615628914e-17,
+      "uniform background": 3.228391963076881e-17,
+      "volume": 0.0,
+      "volume partition": 1.4432899320127035e-15
+    },
+    "intervals": [
+      {
+        "adjusted": -7.103732899739219e-07,
+        "contact": true,
+        "gd": {
+          "remaining_mass": -7.950413379029087e-06,
+          "remaining_shape": 9.38583184390474e-09,
+          "sweep": 2.9557379664295296e-07,
+          "uniform_shape": -2.9557379666980517e-07
+        },
+        "gg": {
+          "remaining_mass": 4.3956762512176456e-07,
+          "remaining_shape": 2.965353778929991e-11,
+          "sweep": -7.490438066922982e-09,
+          "uniform_shape": 7.490438067215047e-09
+        },
+        "original": 1.2489598046317406e-06
+      },
+      {
+        "adjusted": -3.72428498777457e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.704086137606194e-05,
+          "remaining_shape": 9.214881534873232e-09,
+          "sweep": 3.0288240003327357e-07,
+          "uniform_shape": -3.028824000559012e-07
+        },
+        "gg": {
+          "remaining_mass": 4.488118555483388e-07,
+          "remaining_shape": 2.9966320987294115e-11,
+          "sweep": -7.40799050285657e-09,
+          "uniform_shape": 7.4079905026502084e-09
+        },
+        "original": 1.4367496631057398e-06
+      },
+      {
+        "adjusted": -6.7057594978997635e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -2.5799244680097237e-05,
+          "remaining_shape": 9.039718559960498e-09,
+          "sweep": 3.102128785364223e-07,
+          "uniform_shape": -3.102128785041384e-07
+        },
+        "gg": {
+          "remaining_mass": 4.5577503927616183e-07,
+          "remaining_shape": 3.0342420023503584e-11,
+          "sweep": -7.331613307816298e-09,
+          "uniform_shape": 7.331613307955594e-09
+        },
+        "original": 1.7995241259230292e-06
+      },
+      {
+        "adjusted": -9.558502122970812e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -3.4391242477012715e-05,
+          "remaining_shape": 8.85910432087484e-09,
+          "sweep": 3.1757229617052046e-07,
+          "uniform_shape": -3.175722961802526e-07
+        },
+        "gg": {
+          "remaining_mass": 4.600901892391879e-07,
+          "remaining_shape": 3.07770404728516e-11,
+          "sweep": -7.259807287296909e-09,
+          "uniform_shape": 7.2598072870770565e-09
+        },
+        "original": 2.3301136340503435e-06
+      }
+    ],
+    "totals": {
+      "adjusted": -2.0698919898619068e-05,
+      "adjusted_decreases": 4,
+      "gd": {
+        "remaining_mass": -8.518176191220098e-05,
+        "remaining_shape": 3.649953625961331e-08,
+        "sweep": 1.2262413713831694e-06,
+        "uniform_shape": -1.2262413714100974e-06
+      },
+      "gg": {
+        "remaining_mass": 1.804244709185453e-06,
+        "remaining_shape": 1.207393192729492e-10,
+        "sweep": -2.948984916489276e-08,
+        "uniform_shape": 2.9489849164897905e-08
+      },
+      "original": 6.815347227710853e-06,
+      "original_decreases": 0
+    }
+  },
+  "tsc64-4": {
+    "errors": {
+      "cross symmetry": 1.8214596497756474e-17,
+      "entropy continuity": 5.204170427930421e-17,
+      "gas acceleration": 2.4424906541753444e-15,
+      "gas integrals": 2.914335439641036e-16,
+      "gd mass, shape and work": 3.1634139481106355e-17,
+      "gg mass, shape and work": 1.4637258724146344e-18,
+      "live potential": 9.992007221626409e-16,
+      "log pressure increment": 4.3026732621676694e-17,
+      "mass": 4.440892098500626e-16,
+      "net force": 4.718447854656915e-16,
+      "particle acceleration": 1.7763568394002505e-15,
+      "potential terms": 9.992007221626409e-16,
+      "pressure": 4.440892098500626e-16,
+      "source acceleration": 1.5543122344752192e-15,
+      "swept volume": 3.122502256758253e-17,
+      "telescoping": 3.426078865054194e-17,
+      "uniform background": 3.594971940780781e-17,
+      "volume": 0.0,
+      "volume partition": 1.4432899320127035e-15
+    },
+    "intervals": [
+      {
+        "adjusted": 6.234238977874743e-08,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -2.863459035175454e-06,
+          "remaining_shape": 4.714791345171404e-09,
+          "sweep": 1.468728849843102e-07,
+          "uniform_shape": -1.4687288499140373e-07
+        },
+        "gg": {
+          "remaining_mass": 2.1854587865748618e-07,
+          "remaining_shape": 1.4786234023269934e-11,
+          "sweep": -3.755861584251042e-09,
+          "uniform_shape": 3.755861584579719e-09
+        },
+        "original": 6.152422789645028e-07
+      },
+      {
+        "adjusted": -7.246454690327305e-07,
+        "contact": true,
+        "gd": {
+          "remaining_mass": -5.135120161059071e-06,
+          "remaining_shape": 4.671999578865932e-09,
+          "sweep": 1.4869808805261366e-07,
+          "uniform_shape": -1.4869808807522823e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2110850381665392e-07,
+          "remaining_shape": 1.4863493579516967e-11,
+          "sweep": -3.734411546215838e-09,
+          "uniform_shape": 3.7344115462431e-09
+        },
+        "original": 6.396997049881552e-07
+      },
+      {
+        "adjusted": -1.4690289572268436e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -7.421092366212711e-06,
+          "remaining_shape": 4.629498381658996e-09,
+          "sweep": 1.5052505133811962e-07,
+          "uniform_shape": -1.5052505137406934e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2341845720015572e-07,
+          "remaining_shape": 1.4939688653292513e-11,
+          "sweep": -3.7139096797866137e-09,
+          "uniform_shape": 3.7139096793477783e-09
+        },
+        "original": 6.865827306490671e-07
+      },
+      {
+        "adjusted": -2.2309956032014275e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -9.631844225790354e-06,
+          "remaining_shape": 4.586536439181537e-09,
+          "sweep": 1.5235439241786058e-07,
+          "uniform_shape": -1.5235439241445532e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2545336051934945e-07,
+          "remaining_shape": 1.5025383700299575e-11,
+          "sweep": -3.694223754609938e-09,
+          "uniform_shape": 3.6942237548701045e-09
+        },
+        "original": 7.560114433414773e-07
+      },
+      {
+        "adjusted": -2.9760710186801063e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.1821391769794681e-05,
+          "remaining_shape": 4.542724559345292e-09,
+          "sweep": 1.5418694458854534e-07,
+          "uniform_shape": -1.541869445768312e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2720251953569998e-07,
+          "remaining_shape": 1.511939668299894e-11,
+          "sweep": -3.67512260541735e-09,
+          "uniform_shape": 3.675122605613343e-09
+        },
+        "original": 8.467772697122282e-07
+      },
+      {
+        "adjusted": -3.7049354362688e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.3989780131943269e-05,
+          "remaining_shape": 4.498152749558942e-09,
+          "sweep": 1.5602297926605384e-07,
+          "uniform_shape": -1.5602297924056593e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2863090143322582e-07,
+          "remaining_shape": 1.522110500781404e-11,
+          "sweep": -3.6565942149275588e-09,
+          "uniform_shape": 3.6565942148254826e-09
+        },
+        "original": 9.586443205000707e-07
+      },
+      {
+        "adjusted": -4.417816561992334e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.6137776826760187e-05,
+          "remaining_shape": 4.452975306757744e-09,
+          "sweep": 1.578627668235896e-07,
+          "uniform_shape": -1.578627668481252e-07
+        },
+        "gg": {
+          "remaining_mass": 2.2971430347293108e-07,
+          "remaining_shape": 1.5329939875807876e-11,
+          "sweep": -3.6386433475435966e-09,
+          "uniform_shape": 3.6386433476403763e-09
+        },
+        "original": 1.0913506444845244e-06
+      },
+      {
+        "adjusted": -5.115331552163092e-06,
+        "contact": false,
+        "gd": {
+          "remaining_mass": -1.8265442199257936e-05,
+          "remaining_shape": 4.407294790363246e-09,
+          "sweep": 1.5970657685817367e-07,
+          "uniform_shape": -1.5970657684589918e-07
+        },
+        "gg": {
+          "remaining_mass": 2.3043488901810642e-07,
+          "remaining_shape": 1.544481628869253e-11,
+          "sweep": -3.6212499613938695e-09,
+          "uniform_shape": 3.6212499610888086e-09
+        },
+        "original": 1.2447125308601235e-06
+      }
+    ],
+    "totals": {
+      "adjusted": -2.0576482208786587e-05,
+      "adjusted_decreases": 7,
+      "gd": {
+        "remaining_mass": -8.526590671599366e-05,
+        "remaining_shape": 3.650397315090309e-08,
+        "sweep": 1.2262296843292666e-06,
+        "uniform_shape": -1.2262296843665782e-06
+      },
+      "gg": {
+        "remaining_mass": 1.8045088136536087e-06,
+        "remaining_shape": 1.2073005781169239e-10,
+        "sweep": -2.9490016694145806e-08,
+        "uniform_shape": 2.9490016694208712e-08
+      },
+      "original": 6.839020923500149e-06,
+      "original_decreases": 0
+    }
+  }
+}

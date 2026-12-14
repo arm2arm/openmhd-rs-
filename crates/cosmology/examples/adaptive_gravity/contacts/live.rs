@@ -10,6 +10,7 @@ pub(super) struct Gravity {
     method: String,
     refinement: usize,
     tree: Option<ParticleMesh>,
+    pub(super) flows: bool,
 }
 
 impl Gravity {
@@ -32,6 +33,7 @@ impl Gravity {
             method: method.into(),
             refinement,
             tree,
+            flows: false,
         })
     }
 
@@ -189,9 +191,10 @@ fn endpoint(gas: &AdaptiveSteps3, dm: &[Particle], index: usize) -> Result<()> {
     Ok(())
 }
 
-pub(crate) fn run_live(method: &str, refinement: usize) -> Result<()> {
-    let inject = method == "late" && refinement == 1;
-    let law = Gravity::new(if inject { "direct" } else { method }, refinement)?;
+pub(crate) fn run_live(method: &str, refinement: usize, flows: bool) -> Result<()> {
+    let inject = (method == "late" || (flows && method == "reject")) && refinement == 1;
+    let mut law = Gravity::new(if inject { "direct" } else { method }, refinement)?;
+    law.flows = flows;
     let dt = law.dt();
     let mesh = ParticleMesh::new(8, 1.)?;
     let caps = (0..27)
@@ -203,7 +206,7 @@ pub(crate) fn run_live(method: &str, refinement: usize) -> Result<()> {
     println!("LIVE {method} {refinement} {dt:.17e}");
     if inject {
         let saved = checkpoint(&gas, &dm, None, 0)?;
-        window(&mut gas, &mut dm, &mesh, "late", 0, Some(&law))?;
+        window(&mut gas, &mut dm, &mesh, method, 0, Some(&law))?;
         if saved != checkpoint(&gas, &dm, None, 0)? {
             return Err("failed live force leaked into the parent".into());
         }

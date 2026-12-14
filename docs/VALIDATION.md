@@ -65,6 +65,15 @@ and compare the particle line integral with the potential change after
 removing the self term. Report pressure, entropy ratios and unmatched
 impulse separately. Global closure alone cannot qualify an update.
 
+For the [changing contact](../benchmarks/m4/adaptation/volume/work/force/live/transfer/README.md), also
+verify all periodic face keys at exact alignment. Count contacts
+which disappear and return between force samples. Check that the
+volume weights fill every force node equally and that a uniform
+gas contributes zero net redistribution work. Track the periodic
+mass-weighted mean of log(P/ρ^γ) in fixed units alongside local
+ratios. Report changes from independent endpoint trials separately
+from changes along the actual trajectory.
+
 The [historical HLL completion study](M1_HLL_RESULTS.md) passes the complete loop/shock/vortex packet but fails irregular-wave convergence; the matched profile also fails irregular-wave convergence. The compact derivative experiment also fails wave order (1.64016) and two standing-wave boost pairs.
 
 ## General-component operator/coupling packet (issue #6)

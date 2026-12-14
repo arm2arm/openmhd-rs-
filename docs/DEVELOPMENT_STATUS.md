@@ -155,9 +155,18 @@ forces the full-system energy change remained 3.95e-5 in code units.
 The [energy replay](../benchmarks/m4/adaptation/volume/work/force/live/budget/README.md)
 traced 94.27% of this change to gas responding to particles. The
 independent Fourier calculation recovered the applied accelerations
-and the budget closed to roundoff on all 12 trajectories. Check the
-work associated with mass crossing the moving faces next. These are
+and the budget closed to roundoff on all 12 trajectories. These are
 force mesh sizes for a nonexpanding control.
+
+The [changing contact audit](../benchmarks/m4/adaptation/volume/work/force/live/transfer/README.md)
+verified 1,250,016 face updates with both gravity kicks and a restart.
+At the finest direct step, 95.9% of the signed residual from gas
+responding to particles accumulated outside the contact interval.
+An independent trial using a common face potential cut the total
+energy discrepancy 76-fold at this step. It also decreased the
+periodic mean gas entropy in 52 of 56 intervals across the twelve
+runs. The existing update had zero such decreases. We rejected the
+trial and retained the original solver.
 
 On the separate adaptive test with 64 initial gas cells, the largest
 instantaneous potential jump on the 8³ grid was 2.75e−5 in code units.
@@ -493,7 +502,8 @@ programmes while the following core work is in progress.
    [#13](https://github.com/arm2arm/openmhd-rs-/issues/13)).
    Extend the [fixed grid checks](../benchmarks/cosmology/coupled-box/RESULTS.md)
    to clustered forces. Extend the [short contact and PM test](../benchmarks/m4/topology-clocks/GRAVITY.md) to repeated events and fluid-selected motion.
-   Track the discrepancy between gas energy gain and face work. Separate
+   Compare gas acceleration and mass transport across persistent
+   faces in smooth stationary and moving controls. Separate
    force, time, softening, particle and gas sampling errors. Keep the 100-cell movie archived and
    excluded. Follow the [gravity work test](../benchmarks/m4/adaptation/volume/work/README.md)
    with stationary and flow-driven controls for entropy transport through

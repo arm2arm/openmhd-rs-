@@ -53,6 +53,23 @@ fn kick(sim: &mut PeriodicMhd3, acceleration: &[Vec3], duration: f64) -> Result<
     Ok(result)
 }
 
+fn post_event(book: &mut MovingTransfers3, step: &EventStep3) -> Result<()> {
+    // A born or retired face can be absent at either endpoint. Walk
+    // the sweep union, using the exact flux applied to the cell ledger.
+    let rows = &step.report.corrector.exchanges;
+    if rows.len() != step.ledger.faces().len() {
+        return Err("event corrector and sweep inventory differ".into());
+    }
+    for (&key, face) in step.ledger.faces() {
+        let row = rows.get(&key).ok_or("missing event corrector transfer")?;
+        book.entry(key).or_default().post(
+            std::array::from_fn(|k| row[k]),
+            face.raw_swept_volume + face.swept_volume_correction,
+        )?;
+    }
+    Ok(())
+}
+
 impl MovingSteps3 {
     /// Attempt the ordinary moving step first. Only the kinetic certificate
     /// can select the changing-neighbour path, before the first local tick.
@@ -63,15 +80,38 @@ impl MovingSteps3 {
         record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
         review: impl FnOnce(&EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
     ) -> Result<MovingAdvance3> {
+        self.resolve_on(limits, record, review, None)
+    }
+
+    fn resolve_on(
+        &mut self,
+        limits: CertifiedEventLimits3,
+        mut record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
+        review: impl FnOnce(&EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
+        mut transfers: Option<&mut MovingTransfers3>,
+    ) -> Result<MovingAdvance3> {
         let fresh = self.active.is_none();
-        match self.advance() {
+        match self.advance_on(None, transfers.as_deref_mut()) {
             Ok(tick) => Ok(MovingAdvance3::Tick(Box::new(tick))),
             Err(error) => {
                 let Some(event) = error.downcast_ref::<NeedsEvent>().filter(|_| fresh) else {
                     return Err(error);
                 };
-                let report =
-                    self.advance_reviewed_local_event(event.width, limits, record, review)?;
+                // The opening certificate fails before any ordinary face
+                // is posted. The book is private to the outer KDK trial.
+                let report = self.advance_reviewed_local_event(
+                    event.width,
+                    limits,
+                    |level, step, state| {
+                        if level == EventRefinementReport3::FINEST_LEVEL {
+                            if let Some(book) = transfers.as_deref_mut() {
+                                post_event(book, step)?;
+                            }
+                        }
+                        record(level, step, state)
+                    },
+                    review,
+                )?;
                 Ok(MovingAdvance3::Topology(Box::new(report)))
             }
         }
@@ -134,6 +174,26 @@ impl MovingSteps3 {
         self.advance_kdk_on(dt, force, None, |inner| {
             inner.advance_resolving_events(limits, &mut record, &mut review)
         })
+    }
+
+    /// As in [Self::advance_kdk_resolving_events], including an accepted
+    /// transfer record for the entire force window. Count every corrected
+    /// face once, including exchanges deferred on the slower owner's clock.
+    /// Predictors and the two coarser event trials never enter the book.
+    /// No state or book is published on review or closing kick failure.
+    pub fn advance_kdk_with_event_transfers(
+        &mut self,
+        dt: f64,
+        limits: CertifiedEventLimits3,
+        force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
+        mut record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
+        mut review: impl FnMut(&EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
+    ) -> Result<(MovingKdk3<MovingAdvance3>, MovingTransfers3)> {
+        let mut book = MovingTransfers3::new();
+        let report = self.advance_kdk_on(dt, force, None, |inner| {
+            inner.resolve_on(limits, &mut record, &mut review, Some(&mut book))
+        })?;
+        Ok((report, book))
     }
 
     /// Collective KDK over replicated gas. Distribute the hydro face work.

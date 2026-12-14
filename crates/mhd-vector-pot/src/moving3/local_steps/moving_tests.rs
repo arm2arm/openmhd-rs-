@@ -628,17 +628,10 @@ fn moving_kick_drift_kick_recomputes_acceleration_and_rolls_back_late_failure() 
     Ok(())
 }
 
-#[test]
-fn source_and_topology_do_not_interrupt_inflight_faces() -> Result<()> {
+fn transfer_limits() -> crate::moving3::event::CertifiedEventLimits3 {
     use crate::moving3::event::CertifiedEventLimits3;
     use moving_mesh::three_d::kinetic::contact::topology::FaceTopologyLimits3;
-    let mut run = mixed(cloud(false, false)?, MeshMotion3::Prescribed, DT)?;
-    run.advance()?;
-    run.advance()?;
-    let bytes = run.checkpoint_bytes(&[])?;
-    assert!(run.pending_cells() > 0);
-    assert!(run.advance_kdk(DT, |_| panic!("unexpected force")).is_err());
-    let limits = CertifiedEventLimits3 {
+    CertifiedEventLimits3 {
         max_owner_images: LIMIT,
         topology: FaceTopologyLimits3 {
             fraction_bits: 60,
@@ -647,7 +640,62 @@ fn source_and_topology_do_not_interrupt_inflight_faces() -> Result<()> {
             max_basis_checks: 50_000_000,
         },
         max_candidate_clouds: 64,
-    };
+    }
+}
+
+#[test]
+fn event_transfers_preserve_multiple_smooth_windows_and_reject_a_late_kick() -> Result<()> {
+    let mut run = mixed(cloud(false, false)?, MeshMotion3::Prescribed, DT)?;
+    run.set_step_cap(DT / 2.)?;
+    let mut gas = AdaptiveSteps3::new(run, 77, 1326)?;
+    let parent = gas.checkpoint_bytes(&[])?;
+    let (mut original, _) = AdaptiveSteps3::from_checkpoint(&parent)?;
+    let force = |s: &PeriodicMhd3| Ok(vec![[0.25, 0., -0.5]; s.cells().len()]);
+    let mut calls = 0;
+    let failed = gas.advance_kdk_with_event_transfers(
+        DT,
+        transfer_limits(),
+        |s| {
+            calls += 1;
+            if calls == 2 {
+                return Err("failed closing kick".into());
+            }
+            force(s)
+        },
+        |_, _, _| panic!("unexpected event"),
+        |_, _| panic!("unexpected review"),
+    );
+    assert_eq!(failed.unwrap_err().to_string(), "failed closing kick");
+    assert_eq!(calls, 2);
+    assert_eq!(parent, gas.checkpoint_bytes(&[])?);
+    let (report, book) = gas.advance_kdk_with_event_transfers(
+        DT,
+        transfer_limits(),
+        force,
+        |_, _, _| panic!("unexpected event"),
+        |_, _| panic!("unexpected review"),
+    )?;
+    let (other, smooth) = original.advance_kdk_with_transfers(DT, force)?;
+    assert_eq!(report.opening, other.opening);
+    assert_eq!(report.closing, other.closing);
+    assert_eq!(report.events.len(), other.events.len());
+    for (event, tick) in report.events.iter().zip(&other.events) {
+        assert!(matches!(event, MovingAdvance3::Tick(actual) if **actual == *tick));
+    }
+    assert_eq!(book, smooth);
+    assert_eq!(gas.checkpoint_bytes(&[])?, original.checkpoint_bytes(&[])?);
+    Ok(())
+}
+
+#[test]
+fn source_and_topology_do_not_interrupt_inflight_faces() -> Result<()> {
+    let mut run = mixed(cloud(false, false)?, MeshMotion3::Prescribed, DT)?;
+    run.advance()?;
+    run.advance()?;
+    let bytes = run.checkpoint_bytes(&[])?;
+    assert!(run.pending_cells() > 0);
+    assert!(run.advance_kdk(DT, |_| panic!("unexpected force")).is_err());
+    let limits = transfer_limits();
     assert!(
         run.advance_kdk_resolving_events(
             DT,
@@ -655,6 +703,16 @@ fn source_and_topology_do_not_interrupt_inflight_faces() -> Result<()> {
             |_| panic!("unexpected opening force"),
             |_, _, _| panic!("unexpected event record"),
             |_, _| panic!("unexpected review")
+        )
+        .is_err()
+    );
+    assert!(
+        run.advance_kdk_with_event_transfers(
+            DT,
+            limits,
+            |_| panic!("unexpected opening force"),
+            |_, _, _| panic!("unexpected event record"),
+            |_, _| panic!("unexpected review"),
         )
         .is_err()
     );
