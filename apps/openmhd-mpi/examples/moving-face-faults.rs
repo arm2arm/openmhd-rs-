@@ -27,6 +27,7 @@ enum Fault {
     Fold,
     Magnetic,
     Mean,
+    Peak,
     Moment,
     Summary,
     Row,
@@ -101,6 +102,9 @@ impl Layout for Check<'_> {
         })?;
         // Simulate one bad recipient, after the collective completed.
         if self.rank() == 1 {
+            if self.fault.get() == Fault::Peak && rows.first().is_some_and(|p| p.len() == 8) {
+                rows[0] = f64::NAN.to_le_bytes().to_vec();
+            }
             if let Some(first) = rows
                 .first_mut()
                 .filter(|p| p.starts_with(b"OPENMHD-RESTART"))
@@ -217,6 +221,30 @@ fn check(layout: &Check<'_>) -> Result<()> {
         }
     }
     println!("METRIC {} field mean action retry", layout.rank());
+    let mut assembled = MovingSteps3::from_checkpoint(&parent)?
+        .0
+        .distribute_assembly(layout, None)?;
+    for fault in [Fault::Peak, Fault::Row, Fault::Column] {
+        layout.fault.set(fault);
+        let rejected = assembled.advance_profiled(Some(&layout.real.team)).is_err();
+        layout.agree(&[u8::from(rejected)])?;
+        if !rejected || assembled.checkpoint_bytes(&[])? != parent {
+            return Err("failed to roll back partial moving matrix".into());
+        }
+    }
+    layout.fault.set(Fault::None);
+    let mut reference = MovingSteps3::from_checkpoint(&parent)?.0;
+    for _ in 0..4 {
+        let (report, p) = assembled.advance_profiled(Some(&layout.real.team))?;
+        let expected = reference.advance()?;
+        let same = assembled.checkpoint_bytes(&[])? == reference.checkpoint_bytes(&[])?;
+        let valid = same && report == expected && p.local_matrix != report.event.synchronized;
+        layout.agree(&[u8::from(valid)])?;
+        if !valid {
+            return Err("different checkpoint after matrix failure".into());
+        }
+    }
+    println!("ASSEMBLY {} scale row column retry", layout.rank());
     let mut run = start.distribute_stencils(layout, None)?;
     for fault in [
         Fault::Gas,

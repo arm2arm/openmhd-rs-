@@ -51,7 +51,8 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         [leading @ .., v] if leading.len() == 5 => (leading, Some(v.as_str())),
         _ => (args, None),
     };
-    let metric = matches!(variant, Some("metric" | "metric-force"));
+    let assembly = matches!(variant, Some("assembly" | "assembly-force"));
+    let metric = assembly || matches!(variant, Some("metric" | "metric-force"));
     let profile = metric || matches!(variant, Some("measured" | "team"));
     let projection = profile
         || matches!(
@@ -59,7 +60,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             Some("projection" | "projection-force" | "direct" | "relay")
         );
     let stencils = projection || matches!(variant, Some("stencil" | "stencil-force"));
-    let one_writer = (profile && variant != Some("metric-force"))
+    let one_writer = (profile && !matches!(variant, Some("metric-force" | "assembly-force")))
         || matches!(
             variant,
             Some("writer" | "writer-base" | "stencil" | "projection" | "direct" | "relay")
@@ -68,12 +69,13 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     let compare = routed || one_writer || variant == Some("baseline");
     let policy = match variant {
         None
-        | Some("forced" | "route-force" | "stencil-force" | "projection-force" | "metric-force") => {
-            None
-        }
+        | Some(
+            "forced" | "route-force" | "stencil-force" | "projection-force" | "metric-force"
+            | "assembly-force",
+        ) => None,
         Some(
             "retain" | "penalty" | "route" | "baseline" | "writer" | "writer-base" | "stencil"
-            | "projection" | "direct" | "relay" | "measured" | "team" | "metric",
+            | "projection" | "direct" | "relay" | "measured" | "team" | "metric" | "assembly",
         ) => Some(BalancePolicy3 {
             imbalance_percent: 15,
             change_cost: if variant == Some("penalty") {
@@ -84,7 +86,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         }),
         _ => {
             return Err(
-                "expected forced|retain|penalty|route|route-force|baseline|writer|writer-base|stencil|stencil-force|projection|projection-force|direct|relay|measured|team|metric|metric-force"
+                "expected forced|retain|penalty|route|route-force|baseline|writer|writer-base|stencil|stencil-force|projection|projection-force|direct|relay|measured|team|metric|metric-force|assembly|assembly-force"
                     .into(),
             );
         }
@@ -127,6 +129,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             .collect::<Vec<_>>()
     };
     let mut driver = match layout {
+        Some(l) if assembly => Driver::Parallel(Box::new(run.distribute_assembly(l, policy)?)),
         Some(l) if metric => Driver::Parallel(Box::new(run.distribute_metric(l, policy)?)),
         Some(l) if projection => Driver::Parallel(Box::new(run.distribute_projection(l, policy)?)),
         Some(l) if stencils => Driver::Parallel(Box::new(run.distribute_stencils(l, policy)?)),
@@ -227,6 +230,13 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                 p.prediction.as_secs_f64(),
                 p.rates.as_secs_f64(),
                 p.correction.as_secs_f64()
+            );
+            eprintln!(
+                "MATRIX {rank} {step} {} {} {} {}",
+                u8::from(p.local_matrix),
+                p.matrix_rows,
+                p.matrix_columns,
+                p.gas_fits
             );
             if metric && !report.event.synchronized {
                 let [n, here, kept, remote, sent] = layout
