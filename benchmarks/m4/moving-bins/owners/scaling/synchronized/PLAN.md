@@ -30,7 +30,7 @@ support and motion. Metric, cubic and Fourier fallbacks retain full maps.
    advance time and maximum rank sum of closing-tick geometry time. No
    timing outcome changes the default.
 
-All comparisons retain the [potential halo checks](../potential/).
+All comparisons retain the [potential halo checks](../potential/PLAN.md).
 Require equal serial tick records and checkpoint digests, byte-identical
 endpoint files, physical diagnostics, independent wave divergence traces,
 unchanged cuts, fit counts, closure counts, halo payload and rank bindings.
@@ -45,3 +45,36 @@ a boundary face can contribute to two different rank cuts.
 These comparisons cover fixed incidence during a mixed window. They cannot
 qualify topology changes, convergence, global memory scaling or a production
 cosmology run.
+
+## Reproduction
+
+Use solver `a3dd25d1e5aa10ef30cfc43bb2246318f9cd45fd` and the scripts in
+this directory. Use the same [locked build and cluster setup](../potential/PLAN.md#reproduction)
+as for the prediction halos, including `driver`, `faults`, `revision`,
+`toolchain`, `ohpc.sh`, `affinity.py`, `inputs.sha256` and
+`binary.sha256`. Use a fresh shared directory. Copy the following
+scripts there by basename, with `scale` pointing to the parent
+directory of this study.
+
+```sh
+cp "$scale"/run.py "$scale"/fits/fit_run.py "$scale"/linear/linear_run.py .
+cp "$scale"/potential/{potential_run,verify,review_slurm}.py .
+cp "$scale"/synchronized/{sync_run.py,submit_sync.py,sync.sh} .
+sha256sum run.py fit_run.py linear_run.py potential_run.py verify.py review_slurm.py \
+  sync_run.py submit_sync.py sync.sh > sync.sha256
+python3 -B submit_sync.py NODE1 NODE2 --afterok BUILD_JOB --suite WORKSPACE_JOB
+```
+
+Replace the node and job names with local values. The prerequisite
+jobs must pass the native release build, tests and Clippy, and the
+pinned workspace tests. The 16³ pairs run at most two layouts at
+a time. Immediately compare traces and files against serial. After
+all jobs complete, run `python3 -B "$scale/synchronized/review_sync.py" "$work"`
+from a fresh output directory with `work` pointing to the shared run.
+This step checks the original files again. The repository replay
+runs without Slurm and uses the anonymized rank logs and digests.
+
+```sh
+python3 -B benchmarks/m4/moving-bins/owners/scaling/synchronized/test_sync.py -v
+python3 -B benchmarks/m4/moving-bins/owners/scaling/synchronized/review_sync.py
+```
