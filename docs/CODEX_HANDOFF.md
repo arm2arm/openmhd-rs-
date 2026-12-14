@@ -145,6 +145,29 @@ roundoff. At direct H/4 the gas kick work from particles (+1.22439e-4)
 and the gas mass and shape contributions to their interaction energy
 (−8.40397e-5 and −1.18973e-6) leave +3.72093e-5.
 
+## Reciprocal forces on a periodic density wave, 14 December 2026 UTC
+
+The opt-in [smooth control](../benchmarks/m4/adaptation/volume/work/flux/README.md) at
+`90b15e9ce7` keeps the kinetic work of both kicks. It compares the
+spectral reference with constant and linear face interpolation.
+All 12 trajectories matched their restarts. Two gas bins give four
+scheduler ticks, 128 mixed-clock commits and 320 total transfers per
+gravity interval. The six first-level records were replayed unchanged
+after correcting the expected tick count. Retain the 1e−10 checks.
+
+Neither alternative qualifies. Constant interpolation has 50% initial
+gas force error and leaves a +1.230e−5 gas work residual at H/2 with
+translating generators. The sweep and changing weights account for
+96.2% of it. Linear interpolation leaves +3.018e−5, mostly a mismatch
+with the actual face flux. Keep the spectral reference. Direct slab
+integration reproduced the change in weights at every interval.
+The [initial rate matrix](../tests/reference/m4_face_work/90b15e9ce7/sweep.json)
+shows a sign reversal when only the force spacing changes. Compare
+8³ gas with both 8³ and 16³ force grids on live trajectories, holding
+particle sampling fixed within the pair. Then test flow-driven motion.
+Gravity kicks are still synchronized. This control does not validate
+collapse.
+
 ## Work through a moving contact, 14 December 2026 UTC
 
 The opt-in [event transfers](../benchmarks/m4/adaptation/volume/work/force/live/transfer/README.md)

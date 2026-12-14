@@ -74,6 +74,17 @@ mass-weighted mean of log(P/ρ^γ) in fixed units alongside local
 ratios. Report changes from independent endpoint trials separately
 from changes along the actual trajectory.
 
+For the [smooth periodic controls](../benchmarks/m4/adaptation/volume/work/flux/PLAN.md),
+verify reciprocal gas and particle acceleration on a shifted irregular
+mesh and the discrete force amplitudes on regular 4³ and 8³ meshes.
+Reconstruct the live 4³ fields from the three-dimensional Fourier sum
+and integrated CIC weights. Check the original and restarted traces,
+the two gas clocks, face histories, thermodynamics, magnetic divergence
+and work at both force samples. Measure the error relative to the
+continuum mode separately. Stop refinement of a case if its periodic
+mass-weighted mean log(P/ρ^γ) falls by more than 1e-10 in any step.
+This experiment does not qualify adaptive collapse or local gravity.
+
 The [historical HLL completion study](M1_HLL_RESULTS.md) passes the complete loop/shock/vortex packet but fails irregular-wave convergence; the matched profile also fails irregular-wave convergence. The compact derivative experiment also fails wave order (1.64016) and two standing-wave boost pairs.
 
 ## General-component operator/coupling packet (issue #6)

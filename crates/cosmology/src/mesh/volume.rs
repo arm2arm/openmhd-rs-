@@ -1,9 +1,11 @@
 //! Cell averages of cloud-in-cell shape functions on a periodic Voronoi mesh.
 //! Each gas density is constant on one validated polyhedron. This opt-in
 //! project discretization leaves the particle-only and TreePM paths separate.
+mod adjoint;
 mod balance;
 mod integrate;
 
+pub use adjoint::FaceMomentum;
 pub use balance::{CicAnchor, CicBalance, CicOrigin, RemapReport};
 
 use super::{ComovingParticle, Error, ParticleMesh, Vec3, positive};
