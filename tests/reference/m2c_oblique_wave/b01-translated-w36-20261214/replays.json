@@ -1,0 +1,296 @@
+{
+  "standing-0": {
+    "archived_job": "2383",
+    "candidate": {
+      "bytes": 12671,
+      "sha256": "630d9a6a72ad479036eaffb1dfea26b249eb26e7eeada646e74697d8a753cdc9"
+    },
+    "intervals": 257,
+    "label": "standing-0",
+    "native": "6daf536d53bb91ba332850c60891280236490acc353e7ab1e1cb1e597ae147ff",
+    "native_executed": false,
+    "original": {
+      "capture": {
+        "bytes": 426,
+        "sha256": "7297eb962d3d6a11f8f48f4dc3906cd5b4306d2d2aac3305a6f5ffe59974d987"
+      },
+      "checkpoint": {
+        "bytes": 82500,
+        "sha256": "1589da52ef8e8903bf9990822d6b93ffd0112a07eb89c17723f4cdd01fd916c4"
+      },
+      "native": {
+        "bytes": 112523,
+        "sha256": "ae293f655ca3560252999fbdc9e2579811b1a5253065c9ad124381198fa2415f"
+      },
+      "passed": true,
+      "plan": {
+        "bytes": 6455,
+        "sha256": "10b9d1c336e279054fde683ce85450830f0d1bb113cdf769a7bbb94b88e6870f"
+      },
+      "review": {
+        "bytes": 1034205,
+        "sha256": "8b10d394b8503a6bec491e9514b293ef3eedd1f1c8082c447cae4df651d1a504"
+      },
+      "whole_B01": false,
+      "whole_C02": false,
+      "workflow": "slurm/2383"
+    },
+    "original_seconds": 840.4278823299974,
+    "previous": {
+      "bytes": 12408,
+      "sha256": "7ad6f32f1462df3fc001a2ac6e4c474741076f11f8ca3bbef6fb10510a3522f0"
+    },
+    "replay_seconds": 845.291063896002,
+    "review_job": "2645",
+    "science": {
+      "bytes": 1032593,
+      "sha256": "bb48cd9d4242ef83bfe3c403cbd5583e317577ed9207c85c9e65c52ef101da16"
+    },
+    "workers": 8
+  },
+  "standing-1": {
+    "archived_job": "2384",
+    "candidate": {
+      "bytes": 12671,
+      "sha256": "630d9a6a72ad479036eaffb1dfea26b249eb26e7eeada646e74697d8a753cdc9"
+    },
+    "intervals": 256,
+    "label": "standing-1",
+    "native": "a3272a6f5d97c07e4a0515bdf32dee9ae0a4722dc36da7796a51ee98f1e3e314",
+    "native_executed": false,
+    "original": {
+      "capture": {
+        "bytes": 426,
+        "sha256": "e56b1fb3c59ec8bf254768cb1a796bd681d785a17dbdf3fa176faedfff95a517"
+      },
+      "checkpoint": {
+        "bytes": 82500,
+        "sha256": "5ad80141f536b74e7b84f629a45b44ea3217e64d2a356afa25c61d600d414c2c"
+      },
+      "native": {
+        "bytes": 113627,
+        "sha256": "77338950adbea26a6a1ec7c691f91aef881de9db702f1e59a26d35222e904772"
+      },
+      "passed": true,
+      "plan": {
+        "bytes": 6455,
+        "sha256": "a130c7287c2a7e19b8739d15c3d31bbc6ccfdf8711ac1c73b06afb00d887b563"
+      },
+      "review": {
+        "bytes": 1032780,
+        "sha256": "7cdb73b140b94dfddb1693cd9c8ba76b95fc49c50a1dd9eb5491b5e2d5879c05"
+      },
+      "whole_B01": false,
+      "whole_C02": false,
+      "workflow": "slurm/2384"
+    },
+    "original_seconds": 1061.5298640919937,
+    "previous": {
+      "bytes": 12408,
+      "sha256": "7ad6f32f1462df3fc001a2ac6e4c474741076f11f8ca3bbef6fb10510a3522f0"
+    },
+    "replay_seconds": 891.4773325810093,
+    "review_job": "2646",
+    "science": {
+      "bytes": 1031167,
+      "sha256": "3f5e722c2b1ef6194214cef929b97de9997d767b1b317249a21e9fb21eadcbe9"
+    },
+    "workers": 8
+  },
+  "standing-2": {
+    "archived_job": "2385",
+    "candidate": {
+      "bytes": 12671,
+      "sha256": "630d9a6a72ad479036eaffb1dfea26b249eb26e7eeada646e74697d8a753cdc9"
+    },
+    "intervals": 257,
+    "label": "standing-2",
+    "native": "9ed212feb2d195d2f9fea01585e3930c6725a55bcf2c9ef45346d38f702cb3b6",
+    "native_executed": false,
+    "original": {
+      "capture": {
+        "bytes": 426,
+        "sha256": "0cd07f3ada51b5d50bebdd7b6c052381aaacee36ce4f91cef360bdd8b7e8b7fd"
+      },
+      "checkpoint": {
+        "bytes": 82500,
+        "sha256": "6190b7056e5901e8ac28e2c26ec2ccc9235537cd0715f59a1618c4d0117e9dfc"
+      },
+      "native": {
+        "bytes": 114317,
+        "sha256": "b255564862ce44c2fd37269003a584847c72b0302eed8557189118f4782ea066"
+      },
+      "passed": true,
+      "plan": {
+        "bytes": 6456,
+        "sha256": "32729b753b829084ed066e5384544bfc3c325fdd19fe9d189e2fccca7040d9c6"
+      },
+      "review": {
+        "bytes": 1034367,
+        "sha256": "a88f21777650beca4023ea3cd1f3b2030f3d079348916c52d9304f4ea81e0ad5"
+      },
+      "whole_B01": false,
+      "whole_C02": false,
+      "workflow": "slurm/2385"
+    },
+    "original_seconds": 9296.530661665995,
+    "previous": {
+      "bytes": 12408,
+      "sha256": "7ad6f32f1462df3fc001a2ac6e4c474741076f11f8ca3bbef6fb10510a3522f0"
+    },
+    "replay_seconds": 843.0664633800043,
+    "review_job": "2647",
+    "science": {
+      "bytes": 1032755,
+      "sha256": "066cc8b768b5dd9e3564e53ee0b5550294e327f141ef195127bae70af204cf7a"
+    },
+    "workers": 12
+  },
+  "travelling-0": {
+    "archived_job": "2387",
+    "candidate": {
+      "bytes": 12671,
+      "sha256": "630d9a6a72ad479036eaffb1dfea26b249eb26e7eeada646e74697d8a753cdc9"
+    },
+    "intervals": 257,
+    "label": "travelling-0",
+    "native": "89695dfe18bed1e3dbcc4e6b4e616412d99d1502803d03660064e0316652cdb8",
+    "native_executed": false,
+    "original": {
+      "capture": {
+        "bytes": 426,
+        "sha256": "95642019d198759db70ee0326aea131f561927cad68b59eea9dd101cadc24267"
+      },
+      "checkpoint": {
+        "bytes": 82500,
+        "sha256": "d3056d34f65e255000412c81f9ca53a5ff93fb1da19a9be9d268dee45ac0f2cc"
+      },
+      "native": {
+        "bytes": 113079,
+        "sha256": "f7fe4195617aeaad37ecef9d37620314878282667f608b8d1d1e72a186b29ff9"
+      },
+      "passed": true,
+      "plan": {
+        "bytes": 6455,
+        "sha256": "addeb6b5099593f6eb7d1267eeac72e53c6062226af47e9bdc47c5243b73b0bd"
+      },
+      "review": {
+        "bytes": 1034158,
+        "sha256": "7203df6ae5c89363b193681ac324fca0a85355b2a73a92e027ae7953a73eca02"
+      },
+      "whole_B01": false,
+      "whole_C02": false,
+      "workflow": "slurm/2387"
+    },
+    "original_seconds": 846.6978898079979,
+    "previous": {
+      "bytes": 12408,
+      "sha256": "7ad6f32f1462df3fc001a2ac6e4c474741076f11f8ca3bbef6fb10510a3522f0"
+    },
+    "replay_seconds": 846.4252542989998,
+    "review_job": "2648",
+    "science": {
+      "bytes": 1032542,
+      "sha256": "31ab7b84cb46a3edd87b2119886cc7aea7f53092df09a83398f00af4715411f4"
+    },
+    "workers": 8
+  },
+  "travelling-1": {
+    "archived_job": "2388",
+    "candidate": {
+      "bytes": 12671,
+      "sha256": "630d9a6a72ad479036eaffb1dfea26b249eb26e7eeada646e74697d8a753cdc9"
+    },
+    "intervals": 256,
+    "label": "travelling-1",
+    "native": "1845fc4cb52b4056d038cf93f160966587ae9c060b7489448184c23fbf2c5eb0",
+    "native_executed": false,
+    "original": {
+      "capture": {
+        "bytes": 426,
+        "sha256": "60ee8a5f7654b1e31b969843991fcf208d1adc04f05ec7388dea38fc816942dc"
+      },
+      "checkpoint": {
+        "bytes": 82500,
+        "sha256": "4de4ae98eccefacf328c221bae6b9f8468d4e1bcbcf687e66cf69e0fcdbbacc8"
+      },
+      "native": {
+        "bytes": 113769,
+        "sha256": "be14990316397ea60bc8e2dccda8fd1a027c05533a6d5715501eed38999e68a0"
+      },
+      "passed": true,
+      "plan": {
+        "bytes": 6455,
+        "sha256": "100daa6117c4c5f2c5249b64b0ab92c0114a5b04f93e67b4df25907c5b938501"
+      },
+      "review": {
+        "bytes": 1032567,
+        "sha256": "8fc63de2f2966f0613de2522940821a36c867f2f2cfb7a764569cfcd5fe53054"
+      },
+      "whole_B01": false,
+      "whole_C02": false,
+      "workflow": "slurm/2388"
+    },
+    "original_seconds": 1062.6055723090103,
+    "previous": {
+      "bytes": 12408,
+      "sha256": "7ad6f32f1462df3fc001a2ac6e4c474741076f11f8ca3bbef6fb10510a3522f0"
+    },
+    "replay_seconds": 886.8222060620028,
+    "review_job": "2649",
+    "science": {
+      "bytes": 1030950,
+      "sha256": "e9f85e047927df8b018b63c4c7bd55627eae83a087596890d16b94d093007a4b"
+    },
+    "workers": 8
+  },
+  "travelling-2": {
+    "archived_job": "2389",
+    "candidate": {
+      "bytes": 12671,
+      "sha256": "630d9a6a72ad479036eaffb1dfea26b249eb26e7eeada646e74697d8a753cdc9"
+    },
+    "intervals": 257,
+    "label": "travelling-2",
+    "native": "7b45555777b9ddd76de161589a8ccb0eea74af50889c2c65e3e6cafbebfd5ede",
+    "native_executed": false,
+    "original": {
+      "capture": {
+        "bytes": 426,
+        "sha256": "c17128fce44227294ac5c607706ae7408474ed2d128899bc0452550ddf6677c3"
+      },
+      "checkpoint": {
+        "bytes": 82500,
+        "sha256": "527beb734407d8109956832ce1461b15f884e983e1f7b5eeb9fa021f378fad8c"
+      },
+      "native": {
+        "bytes": 114735,
+        "sha256": "586c06b115372dc2a282c914b51e6ca15a53cadd86cfc115242016dacbe0fd58"
+      },
+      "passed": true,
+      "plan": {
+        "bytes": 6456,
+        "sha256": "97bc2bafcf0510ecde87b96e38fe83c6b90b70f48f24457f86d505e66462f6ae"
+      },
+      "review": {
+        "bytes": 1034259,
+        "sha256": "8f8070330d766939a1f0e5f8a2b81a677db094fcca77126015fb72318a2a41c1"
+      },
+      "whole_B01": false,
+      "whole_C02": false,
+      "workflow": "slurm/2389"
+    },
+    "original_seconds": 9342.592972093,
+    "previous": {
+      "bytes": 12408,
+      "sha256": "7ad6f32f1462df3fc001a2ac6e4c474741076f11f8ca3bbef6fb10510a3522f0"
+    },
+    "replay_seconds": 850.3831762110058,
+    "review_job": "2650",
+    "science": {
+      "bytes": 1032646,
+      "sha256": "4acb5e218573db2bcac80c15b74bc8cf703dc37fff904d7356dced3297c98869"
+    },
+    "workers": 12
+  }
+}
