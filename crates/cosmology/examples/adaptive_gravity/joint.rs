@@ -14,6 +14,13 @@ use std::f64::consts::TAU;
 
 const N: usize = 64;
 
+fn wrap_unit(x: f64) -> f64 {
+    // At a periodic node a negative roundoff displacement can produce
+    // exactly one. Use the same half-open box as the PM interpolation.
+    let y = x.rem_euclid(1.);
+    if y == 1. { 0. } else { y }
+}
+
 pub fn initial() -> Result<Vec<Particle>> {
     (0..N)
         .map(|i| {
@@ -41,9 +48,7 @@ pub fn catalog(
     }
     let mut list = Vec::with_capacity(gas.cells().len() + dm.len());
     for (c, s) in gas.geometry().cells().iter().zip(gas.cells()) {
-        let x = std::array::from_fn(|k| {
-            (c.generator.position[k] + c.centroid_offset[k]).rem_euclid(1.)
-        });
+        let x = std::array::from_fn(|k| wrap_unit(c.generator.position[k] + c.centroid_offset[k]));
         list.push(Particle::from_canonical_momentum(
             ParticleId::new(c.generator.id.entity()),
             s.conserved[0],
@@ -61,7 +66,7 @@ pub(super) fn kick(p: Particle, g: Vec3, drift: bool, dt: f64) -> Result<(Partic
     let u = std::array::from_fn(|k| v[k] + 0.5 * dt * g[k]);
     if drift {
         for k in 0..3 {
-            x[k] = (x[k] + dt * u[k]).rem_euclid(1.);
+            x[k] = wrap_unit(x[k] + dt * u[k]);
         }
     }
     let mean = std::array::from_fn(|k| 0.5 * (v[k] + u[k]));
@@ -70,6 +75,22 @@ pub(super) fn kick(p: Particle, g: Vec3, drift: bool, dt: f64) -> Result<(Partic
         Particle::from_canonical_momentum(p.id(), p.mass(), x, u)?,
         work,
     ))
+}
+
+#[test]
+fn kick_keeps_roundoff_drifts_inside_the_periodic_box() -> Result<()> {
+    let v = [-f64::EPSILON / 8., -0.125, 0.25];
+    let p = Particle::from_canonical_momentum(
+        ParticleId::new(EntityId::new(98, 0)),
+        1.,
+        [0., 0., 0.875],
+        v,
+    )?;
+    let (after, work) = kick(p, [0.; 3], true, 1.)?;
+    assert_eq!(after.position(), [0., 0.875, 0.125]);
+    assert_eq!(after.canonical_momentum(), v);
+    assert_eq!(work, 0.);
+    Ok(())
 }
 
 pub fn checkpoint(
