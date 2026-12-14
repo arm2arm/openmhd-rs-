@@ -1601,9 +1601,44 @@ impl StageGeometry<'_> {
                 dual: None,
             });
         }
+        // In the keyed owner path the producer computes target - dC/dt A.
+        // Preserve the original subtraction order. Only that vector enters
+        // the existing rate exchange, never a table of derivative coefficients.
+        let sync = if KEYED && route.is_some() {
+            self.magnetic.synchronized_rows()
+        } else {
+            None
+        };
         let mut collected = None;
         if let Some(route) = route {
-            let mut rows = route.collect::<KEYED>(mesh, &face_rows, &local_counts, cell_rate)?;
+            let generation = sync.map(|_| {
+                let mut w = mhd_io::Encoder::new();
+                w.bytes(&motion.trajectory_digest());
+                w.floats(&g.domain().anchor);
+                w.floats(&g.domain().width);
+                for (cell, state) in g.cells().iter().zip(state) {
+                    w.floats(&cell.generator.position);
+                    w.floats(&state.potential);
+                    w.floats(&state.conserved);
+                    w.float(state.phi);
+                }
+                mhd_io::digest(&[&w.finish()])
+            });
+            let rows = route.collect::<KEYED>(mesh, &face_rows, generation, &local_counts, |i| {
+                let (raw, chi, mut target, bound) = cell_rate(i)?;
+                if let Some(op) = sync {
+                    target = sub(
+                        target,
+                        op.apply_owned_row(&self.epoch.support, &self.magnetic.rates, a, i)?,
+                    );
+                }
+                Ok((raw, chi, target, bound))
+            });
+            if sync.is_some() {
+                // A single bad recipient must reject before any peer commits.
+                route.transport.agree_bytes(&[u8::from(rows.is_ok())])?;
+            }
+            let mut rows = rows?;
             if KEYED {
                 face_rows = std::mem::take(&mut rows.published);
             }
@@ -1649,7 +1684,11 @@ impl StageGeometry<'_> {
                 (face_flux, entropy_flux, entropy_averages, averages)
             },
             || -> Result<_> {
-                let geom_rate = self.magnetic.rate(&self.epoch.support, a)?;
+                let geom_rate = if sync.is_some() {
+                    None
+                } else {
+                    Some(self.magnetic.rate(&self.epoch.support, a)?)
+                };
                 let (raw, chi, target, timestep_limit, cell_timestep_limits) =
                     if let Some(rows) = collected {
                         let bound = rows.limits.iter().copied().fold(f64::INFINITY, f64::min);
@@ -1680,7 +1719,12 @@ impl StageGeometry<'_> {
                     };
                 let raw_curl = self.magnetic.field(&self.epoch.support, &raw)?;
                 let defect: Vec<_> = (0..n)
-                    .map(|i| sub(sub(target[i], geom_rate[i]), raw_curl[i]))
+                    .map(|i| {
+                        let source = geom_rate
+                            .as_ref()
+                            .map_or(target[i], |r| sub(target[i], r[i]));
+                        sub(source, raw_curl[i])
+                    })
                     .collect();
                 Ok((raw, chi, defect, timestep_limit, cell_timestep_limits))
             },

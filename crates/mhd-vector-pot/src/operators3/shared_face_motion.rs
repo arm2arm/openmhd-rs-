@@ -374,6 +374,25 @@ impl MovingSharedFaceCurl3 {
         self.targets.as_ref().map(Vec::len)
     }
 
+    /// One owned row against the complete synchronized potential. The
+    /// caller has already checked the full state once, outside the row loop.
+    pub(crate) fn apply_owned_row(
+        &self,
+        g: &SupportedGeometry3,
+        m: &PrescribedPolygonRates3,
+        input: &[Vec3],
+        i: usize,
+    ) -> Result<Vec3, FitError3> {
+        self.check(g, m)?;
+        if self.field.targets().is_some() || input.len() != self.field.mesh().cells().len() {
+            return Err(FitError3::InvalidSample);
+        }
+        let row = slot(self.targets.as_deref(), i)
+            .filter(|&j| j < self.rows.len())
+            .ok_or(FitError3::InvalidSample)?;
+        self.apply_row(row, input, None)
+    }
+
     pub(crate) fn apply_for(
         &self,
         g: &SupportedGeometry3,

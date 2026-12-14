@@ -565,9 +565,13 @@ impl Hierarchy {
         let tick = self.tick + (ticks >> (self.schedule.finest + 1));
         let synchronized = tick == ticks;
         let incident = local.and_then(|m| m.incident.as_ref());
-        // All other exchanges and the synchronization path are identical
-        // to the distributed window driver.
-        let local_potential = matches!(transport, Some((_, Delivery::Potential)));
+        let sync_rows = synchronized
+            && matches!(transport, Some((_, Delivery::Synchronized)))
+            && sim.methods.magnetic == MagneticReconstruction3::Topological;
+        let local_potential = matches!(
+            transport,
+            Some((_, Delivery::Potential | Delivery::Synchronized))
+        );
         let local_linear = local_potential || matches!(transport, Some((_, Delivery::Linear)));
         let local_fits = local_linear || matches!(transport, Some((_, Delivery::Fitted)));
         let transport =
@@ -612,6 +616,15 @@ impl Hierarchy {
                     parent: local_fits.then(|| sim.epoch.magnetic.samples()),
                     local_linear,
                     assembly,
+                    synchronized: false,
+                })
+            } else if sync_rows {
+                Some(MetricOwners {
+                    ids: &local.ok_or("no synchronized owners")?.global,
+                    parent: None,
+                    local_linear: false,
+                    assembly: None,
+                    synchronized: true,
                 })
             } else {
                 None
@@ -666,7 +679,10 @@ impl Hierarchy {
                 p.workers = workers;
                 p.cells = path.epoch.support.geometry().cells().len();
                 p.derivative_rows = path.epoch.magnetic.restricted_rows().unwrap_or(p.cells);
-                p.field_rows = targets.map_or(p.cells, |m| m.ids.len());
+                p.synchronized_rows = path.epoch.magnetic.synchronized_rows().is_some();
+                p.field_rows = targets
+                    .filter(|m| !m.synchronized)
+                    .map_or(p.cells, |m| m.ids.len());
                 let field = path.epoch.magnetic.samples();
                 p.quadratic_fits = field.fit_count();
                 p.linear_fits = path.epoch.fits.len();

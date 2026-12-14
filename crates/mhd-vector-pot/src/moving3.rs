@@ -464,6 +464,7 @@ struct MetricOwners<'a> {
     assembly: Option<FacePartition>,
     parent: Option<&'a SharedFaceCurl3>,
     local_linear: bool,
+    synchronized: bool,
 }
 
 struct Epoch {
@@ -622,7 +623,20 @@ impl Epoch {
                     )
             });
         let mut endpoints = None;
-        let (magnetic, incoming) = if let Some((parent, cut, ids)) = scoped {
+        let (magnetic, incoming) = if let Some(owners) = owners.filter(|m| m.synchronized) {
+            if methods.magnetic != MagneticReconstruction3::Topological
+                || translation.is_some()
+                || assembly.is_some()
+                || owners.parent.is_some()
+                || owners.local_linear
+            {
+                return Err("unsupported synchronized derivative cut".into());
+            }
+            (
+                MagneticStage::synchronized(&support, velocity, owners.ids)?,
+                None,
+            )
+        } else if let Some((parent, cut, ids)) = scoped {
             let mesh = operator_mesh::OperatorMesh3::from_validated(g)?;
             let traces = cut.endpoints(&mesh)?;
             let field = SharedFaceCurl3::for_cells(
