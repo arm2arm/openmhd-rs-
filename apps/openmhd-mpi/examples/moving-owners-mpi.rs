@@ -137,12 +137,12 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             })
             .collect::<Vec<_>>()
     };
+    // Both use the assembly protocol, but only the control uses its
+    // replicated tessellation.
+    let assembly = assembly && !clip;
     let mut driver = match layout {
-        Some(l) if assembly => Driver::Parallel(Box::new(if clip {
-            run.distribute_clipped(l, policy)?
-        } else {
-            run.distribute_assembly(l, policy)?
-        })),
+        Some(l) if assembly => Driver::Parallel(Box::new(run.distribute_assembly(l, policy)?)),
+        Some(l) if clip => Driver::Parallel(Box::new(run.distribute_clipped(l, policy)?)),
         Some(l) if metric => Driver::Parallel(Box::new(run.distribute_metric(l, policy)?)),
         Some(l) if projection => Driver::Parallel(Box::new(run.distribute_projection(l, policy)?)),
         Some(l) if stencils => Driver::Parallel(Box::new(run.distribute_stencils(l, policy)?)),
