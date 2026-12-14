@@ -217,6 +217,18 @@ Five movies follow Voronoi cells through disk rotation, central heating and
 outward-propagating ripples, up to 15,000 cells. The ideal gas evolves in a
 prescribed radial gravitational field. [Watch the rotating disk movies](docs/galaxy/ROTATING_VORONOI_DISK_MOVIES.md).
 
+### Two gas disks in live dark matter halos
+
+[Watch the isolated encounter](docs/images/isolated_merger_20261213/merger.mp4) ·
+[Reproduce the 501 frames](benchmarks/galaxy/isolated-merger/README.md#reproduce-the-movie-from-a-clean-checkout)
+
+Each galaxy has 10,000 isothermal moving Voronoi gas cells in a plane
+and 10,000 collisionless halo particles in 3D. This separate experiment
+uses two fixed gas substeps per gravity interval. The
+[3D moving MHD tests](benchmarks/m4/moving-bins/RESULTS.md) exercise
+individual gas timesteps. The isolated control disk contracts strongly,
+which limits physical interpretation of the remnant.
+
 ### A collisionless galaxy merger in 3D
 
 [![One frame from the collisionless merger showing particle motion, projected density and the 3D Voronoi mesh](docs/images/nbody_merger_100/particles-density-voronoi.png)](docs/images/nbody_merger_100/particles-density-voronoi.mp4)
