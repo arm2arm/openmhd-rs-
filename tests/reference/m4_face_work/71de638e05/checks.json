@@ -1,0 +1,161 @@
+{
+  "archives": {
+    "drift-p16": "9a8cd563c078e8b19fc410c3624c2929fa8fb8ccfc1d272576f022dd56523465",
+    "drift-p8": "7a872cdb5e3d97325b15776c64537234d51c2f65267f4375c50ef598a486b3b2",
+    "fixed-p16": "e89ccf6ed708883c0001d9f31a188ec9dff3a5e6556201bc515fe3f3396d472b",
+    "fixed-p8": "39f19eb1e06d854badc5b7a7d184fe538b08e4fe7d3d65681fd588961f66a3e2"
+  },
+  "binary": "c18bf96134dba572244d70005023c8679814d6f0b977aeca14d2312303d623a9",
+  "cases": 48,
+  "controls": "c420b0a74788bc0bf386e0372dab97844b54ed22e930a4ad927b1f7b57d9c4dd",
+  "execution": {
+    "per_case": {
+      "blas_threads": 1,
+      "cpu": 4,
+      "memory": "8GiB",
+      "rayon_workers": 4
+    },
+    "recovery": {
+      "glibc": "2.41",
+      "image_manifest": "98afeb797842e08a6321fb5bb09fcc710ff8bb7a4b6ccd3308ff18d1ae84ca3e",
+      "jobs": {
+        "drift-constant-g8p16-sub2-1": "2695",
+        "drift-constant-g8p16-sub2-2": "2696",
+        "drift-spectral-g8p8-sub2-1": "2697",
+        "drift-spectral-g8p8-sub2-2": "2698"
+      },
+      "numpy": "1.26.4",
+      "numpy_wheel": "ffa75af20b44f8dba823498024771d5ac50620e6915abac414251bd971b4529f",
+      "python": "3.10.20",
+      "runtime_sif": "fee71ed20574d242902d7c232cbf4b3c6a91c0c8cf03100172c3bbc8213d1e52"
+    },
+    "service": "REANA and Slurm",
+    "tests": {
+      "archive": {
+        "log_sha256": "a9ad1a8cdcc5164e871f4d2528af7fa8affe8e3e9e2ab0a59809608ebb92e88f",
+        "passed": 5
+      },
+      "comparison": {
+        "log_sha256": "f1b05569b3a3bdb2e69062952798f40c4f09360cfe1099e2a61cac2550853fd9",
+        "passed": 4
+      },
+      "paired": {
+        "commands": [
+          [
+            "cargo",
+            "build",
+            "--locked",
+            "--release",
+            "-p",
+            "cosmology",
+            "--example",
+            "adaptive-gravity"
+          ],
+          [
+            "cargo",
+            "test",
+            "--locked",
+            "--release",
+            "-p",
+            "cosmology",
+            "--lib",
+            "--example",
+            "adaptive-gravity",
+            "--no-fail-fast"
+          ],
+          [
+            "cargo",
+            "clippy",
+            "--locked",
+            "--release",
+            "-p",
+            "cosmology",
+            "--example",
+            "adaptive-gravity",
+            "--",
+            "-D",
+            "warnings"
+          ]
+        ],
+        "cpu": 8,
+        "created": "2026-12-14T15:38:48.698108+00:00",
+        "ignored": 0,
+        "log_sha256": "fff15f8ddb7a99014a9b9b16794d89644702a01aa05f0d0b06aba5a1f52a526f",
+        "machine": "x86_64",
+        "memory": "12GiB",
+        "passed": 54,
+        "python": "3.11.6",
+        "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "snapshot_sha256": "530527403cac3134383cce93dbce173a34706f393f43dc860eb429c2ccdf1c67",
+        "test_profile": {}
+      },
+      "preflight": {
+        "log_sha256": "9c47ec1a1232a5649ce3ce116e01b8d342b9b3f33f547193d5beae66c177a57e",
+        "passed": 5
+      },
+      "workspace": {
+        "commands": [
+          [
+            "cargo",
+            "fmt",
+            "--check"
+          ],
+          [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          [
+            "cargo",
+            "test",
+            "--workspace",
+            "--locked",
+            "--no-fail-fast"
+          ]
+        ],
+        "cpu": 8,
+        "created": "2026-12-14T15:38:34.174213+00:00",
+        "ignored": 10,
+        "log_sha256": "1f4de22d417b11f13a4bc60e12c4dc1411a022510550aa7121fb33ce7bf39b0e",
+        "machine": "x86_64",
+        "memory": "12GiB",
+        "passed": 937,
+        "python": "3.11.6",
+        "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "snapshot_sha256": "665bb0a593656801c198723fec8e5f5b138ee95e06ac8fb7ca8cdcab25041414",
+        "test_profile": {
+          "CARGO_PROFILE_TEST_DEBUG": "0",
+          "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS": "true",
+          "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+          "CARGO_PROFILE_TEST_OVERFLOW_CHECKS": "true"
+        }
+      }
+    }
+  },
+  "reports": "36605ef6d2a3323d6152634d41fda21e41ce57c738d5795ed3d9fb029f24703c",
+  "scripts": {
+    "../../../force/live/verify.py": "a5caaec0cc9c92a982ddca601f227de3b9ad5bcec4dcf9bd47fe8a8c1cb9245e",
+    "../../audit.py": "c1c57ca32be5349a9247f82be2f027b7fb116a1a7b3eb34100b4bdc2d81c70d1",
+    "../../modes.py": "e3405ad084d1b54b1bc0e2a405399f0d8a389fcc61dd7cf502102d037c43d576",
+    "../archive.py": "8b1a16fe33d9062b18f1760e1d8b0d04ec8c9502f75c7dcdaf24ca1d516ee76e",
+    "../first.py": "064f88aabecbf3fa4aa83d3f6e1fa0826f6dc4e3db8c50fb714a7f5153d87220",
+    "../mesh.py": "ad233cb659754f8980d165faf10f27ad81f670b37e8f9af711a90f4b36bf0401",
+    "../replay.py": "f2f86899784e07a675b22914fdb18001dbf9e78ea842019f4cbec5c82a653560",
+    "../sampling.py": "f6d850fe260328fd41882258106b6317da99748aa8297d7e827812792ce82241",
+    "../test_forces.py": "596e35ed4b899eea50fed5c45859a43ab1b70d9f391cddcc5cfcb4ad09836413",
+    "COMPARISON.md": "9a81d7e516214092c54ff79dab3ebc3e08289a9b765d2088d754b7b30366f2ab",
+    "PLAN.md": "bd5f020f288279ab4dd2c2a15374f7590c5144f31e125c66ef4200e546807fa2",
+    "execute.py": "308b68c07ddb0eac90a65fd8ebbca2a9f3e7d16031f74a20a9fb8fd6a94ae106",
+    "repeat.py": "bb6be756af2b19404907278093824f26b40dff55356d937ba7709d05079d10cc",
+    "sample.py": "1aeaf2d14eb74218eaa61210703f502eef40834cc597b885324f6c22e8385f43",
+    "test_repeat.py": "d02c20d2e57d6efd3218e56f9a56b536ced38ec4f18e749fe1c85cb8639f368b",
+    "test_sample.py": "57b6ffb35e5999cafcdb4e62f8d9c7ee0d29b4b37923ec9438adb2e0189ef87b"
+  },
+  "source": "71de638e0501b55238540faae04c80fa9410e867"
+}

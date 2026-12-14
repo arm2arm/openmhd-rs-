@@ -2,9 +2,10 @@
 
 14 December 2026 UTC · [Design](PLAN.md) · [Clock amendment](CLOCKS.md) · [Reproduction](REPRODUCE.md)
 
-**The first series failed the 8³ gas clock requirement.** Keep the
-spectral reference. The second series has passed its prerequisites.
-Results of its live trajectories are pending.
+**All 48 trajectories passed the revised two-window schedule and restart
+checks.** The independent replay covered 144 gravity intervals. Keep
+the spectral reference. The original 12 failures of the 8³ gas schedule
+remain in the first archive.
 
 The CSV column `mesh_motion` labels the generators as `fixed` or
 `drift`. The separate `motion` column gives signed mesh work.
@@ -37,6 +38,38 @@ account for 10N face transfers, including 4N between different
 clocks. Restart at H and finish at 2H = 1/128. We checked the
 native state and the continuation trace. The stability limit and
 the physical stop criteria are unchanged.
+
+## Revised schedule with 512 particles
+
+![Motion rates and gas work residuals on the two force grids](gravity-grid.png)
+
+At H/2 with 8³ translating gas cells, doubling the force resolution
+reduced the initial spectral gas force error from 5.194% to 0.730%.
+The signed gas work residual increased from +0.3791 to +0.3927 in
+10⁻⁶ energy units. The corresponding change in total energy went
+from −0.5144 to −2.5499 in the same units. The smaller force error
+alone gives no guarantee of better energy balance.
+
+For linear reconstruction on the 16³ force grid, the smooth density
+predicts an initial mesh work rate of −67.18 in 10⁻⁶ energy units per
+unit time. The 512-particle sample gives +8.422. Increasing the sample
+to 4,096 particles restores the predicted sign in the
+[separate particle comparison](particles/README.md).
+
+The maximum absolute discrepancy in the independent replay was
+4.42e−14. The swept-volume check differed by at most 5.32e−18.
+The minimum change in mass-weighted mean log(P/ρ^γ) was +2.38e−6.
+The independent linear-fit, arithmetic face-mean and limited
+face-reconstruction divergence maxima were 8.48e−18, 8.20e−18
+and 1.23e−17. The last two use oriented face fluxes divided by
+cell volume. The field was uniform and parallel to the motion.
+
+[All measurements](../../../../../../../tests/reference/m4_face_work/a24a57ec4e/measurements.csv)
+and [provenance](../../../../../../../tests/reference/m4_face_work/a24a57ec4e/checks.json)
+include 42 trajectories from REANA and six from Slurm. Three additional
+Slurm controls reproduced the original traces and reports byte for byte.
+See [recovery and replay](REPRODUCE.md#recovery-on-slurm) for the
+execution order. The next comparison needs motion selected by the gas.
 
 ## First control and scope
 

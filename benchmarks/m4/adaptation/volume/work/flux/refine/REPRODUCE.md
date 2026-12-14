@@ -7,16 +7,14 @@ force mesh is stationary in the laboratory frame.
 
 ## First series and independent controls
 
-The first archive is available. While the second series is running,
-use `first.py`, `first.py --replay`, `test_mesh.py`, `test_controls.py`,
-`test_sampling.py` and `test_slurm.py`. The two-archive force comparison,
-second archive checks, damage tests and figure below require the
-completed second series.
+Keep the first and second series separate. Both sets of traces and
+the later particle comparison are included. The initial series retains
+the original twelve rejected schedules.
 
 ## Replaying the evidence
 
 At the repository root, the first four Python commands use Python's standard
-library. The full numerical checks use Python 3.11 and NumPy 1.26.4.
+library. The full numerical checks used Python 3.10.20 and NumPy 1.26.4.
 Matplotlib is needed only for the figure.
 
 ```sh
@@ -101,3 +99,49 @@ and one independent after-success dependency per finer case.
 The second job reads its predecessor's report, binary identity,
 raw trace and receipt before advancing. Scheduler tests use a
 recording stub and leave the cluster queue untouched.
+
+## Recovery on Slurm
+
+Three 512-particle REANA jobs stopped without a trajectory. The
+original executable and staged inputs were retained. On 14 December
+2026 the following jobs used four physical CPUs, 8 GiB and one BLAS
+thread per case. The cluster runtime used a private Python container.
+The two execution records include the image and NumPy wheel hashes.
+
+| Stopped case | Matching control on other force grid | Control job | H | H/2 |
+| --- | --- | ---: | ---: | ---: |
+| `drift-constant-g8p16-sub2` | `drift-constant-g8p8-sub2` | 2686 | 2687 | 2688 |
+| `drift-spectral-g8p8-sub2` | `drift-spectral-g8p16-sub2` | 2689 | 2690 | 2691 |
+| `fixed-constant-g4p16-sub2` | `fixed-constant-g4p8-sub2` | 2692 | 2693 | 2694 |
+
+Each control reproduced the native output and report hashes from
+REANA. The six recovered runs complete the 42 original trajectories
+in the [grid archive](../../../../../../../tests/reference/m4_face_work/a24a57ec4e/checks.json).
+The four dependent [particle controls](../../../../../../../tests/reference/m4_face_work/71de638e05/checks.json)
+used jobs 2695–2698. The original comparison rejected two additional
+cross-build digests at H. The recorded physical prefixes were identical.
+The [revised comparison](particles/COMPARISON.md) required a second
+same-build trajectory at H and two identical same-build trajectories
+at H/2. All restart checks remained active.
+
+Jobs 2699–2704 assembled the two archives. Jobs 2705 and 2706 each
+replayed 48 trajectories and 144 intervals. Neither had an entropy
+decrease beyond the registered tolerance. The 24 common 512-particle
+controls appear in both datasets. Count each physical trajectory once
+when pooling results across releases.
+
+```sh
+d=benchmarks/m4/adaptation/volume/work/flux/refine
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -B "$d/archive.py" --replay
+python3 -B "$d/particles/catalogue.py" --replay
+python3 -B "$d/particles/test_sample.py" -v
+python3 -B "$d/particles/test_repeat.py" -v
+python3 -B "$d/particles/test_catalogue.py" -v
+```
+
+Omit `--replay` for standard-library integrity checks. The archived
+traces, receipts and comparison tables use the same hashes as the
+numerical replay. Two follow-up REANA workflows passed 17 grid tests
+and 15 particle tests. They included the original schedule rejections,
+checks of altered traces and the earlier 44-trajectory inventory.
