@@ -69,7 +69,12 @@ def verify_group(group, meta, replay):
                         and 0 <= s["max_error"] <= 1e-10 and s["max_slab_error"] <= 1e-12
                         and 0 <= s["max_divergence"] <= 1e-10, "physical checks")
                 for name, value in row["totals"].items():
-                    require(isfinite(value) and value == sum(r[name] for r in row["intervals"]), name)
+                    # The archived Python 3.10 run accumulated binary64 values
+                    # in interval order. Newer sum() can round differently.
+                    total = 0.0
+                    for interval in row["intervals"]:
+                        total += interval[name]
+                    require(isfinite(value) and value == total, name)
                 if replay:
                     compare(row, Wave(case, n).measure(raw), key)
                 records[key] = row
