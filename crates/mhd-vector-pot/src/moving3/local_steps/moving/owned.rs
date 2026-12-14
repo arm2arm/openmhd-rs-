@@ -493,6 +493,12 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
         self.run.is_finished()
     }
 
+    /// Most recent accepted common-time state on this rank. During a mixed
+    /// window this is the rollback parent, without any pending updates.
+    pub fn synchronized(&self) -> &PeriodicMhd3 {
+        self.run.synchronized()
+    }
+
     /// Number of cell records in the local, in-flight ledger. Zero at
     /// synchronization and on ranks without cell work.
     pub fn local_cells(&self) -> usize {

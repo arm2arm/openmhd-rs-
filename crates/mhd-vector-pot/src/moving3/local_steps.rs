@@ -965,6 +965,8 @@ impl Hierarchy {
                 .dual
                 .as_ref()
                 .map(|d| (shadow_entropy.as_slice(), d.params));
+            let start = work.start();
+            let mut after_flux = start;
             let rates = if synchronized {
                 stage.rates_scheduled::<true>(
                     &shadow,
@@ -976,6 +978,7 @@ impl Hierarchy {
                     ranks,
                     None,
                     route,
+                    after_flux.as_mut(),
                     |_, _| {},
                 )
             } else {
@@ -989,9 +992,14 @@ impl Hierarchy {
                     ranks,
                     sparse_hydro.then_some(sample_faces.as_slice()),
                     route,
+                    after_flux.as_mut(),
                     |_, _| {},
                 )
             };
+            if let (Some(p), Some(begin), Some(split)) = (&mut work.profile, start, after_flux) {
+                p.flux = split - begin;
+                p.induction = split.elapsed();
+            }
             Some(rates?)
         } else {
             None

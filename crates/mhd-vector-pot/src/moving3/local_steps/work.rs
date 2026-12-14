@@ -35,6 +35,11 @@ pub struct MovingProfile3 {
     pub prediction: Duration,
     /// Projection setup and rate evaluation including face exchanges.
     pub rates: Duration,
+    /// Within rates, reconstruction through flux scatter, including face exchange.
+    pub flux: Duration,
+    /// Within rates, cell potential, gauge and defect evaluation after scatter,
+    /// including the timestep bound and completion of the keyed maps.
+    pub induction: Duration,
     /// Intermediate correction including sparse actions and reductions.
     pub correction: Duration,
     /// Number of cells in this metric, zero on a common Heun step.

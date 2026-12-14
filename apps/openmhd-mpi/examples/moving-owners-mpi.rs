@@ -2,6 +2,8 @@
 //! a weighted redistribution while slower cells have outstanding flux.
 #[path = "../../../crates/mhd-vector-pot/examples/moving_bins/fixture.rs"]
 mod fixture;
+#[path = "moving_owners/scaling.rs"]
+mod scaling;
 
 use mhd_parallel::{RankTeam, layout::Layout, partition::Curve};
 use mhd_vector_pot::moving3::{
@@ -33,6 +35,8 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     if let Some(l) = layout {
         l.agree(args.join("\0").as_bytes())?;
     }
+    let scaling = args.first().is_some_and(|a| a == "--scaling");
+    let args = if scaling { &args[1..] } else { args };
     // Both geometry modes retain the assembly policy's commit weights.
     let (args, clip, window_owners) = match args {
         [flag, rest @ ..] if flag == "--clip" => (rest, true, false),
@@ -111,6 +115,23 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         || (source != "new" && stop != "end")
     {
         return Err("invalid moving owner case".into());
+    }
+    if scaling {
+        let expected = if layout.is_some() {
+            "assembly"
+        } else {
+            "forced"
+        };
+        if problem != "wave"
+            || mode != "switch"
+            || source != "new"
+            || stop != "end"
+            || window_owners != layout.is_some()
+            || variant != Some(expected)
+        {
+            return Err("scaling requires a fresh switching wave with serial forced or MPI --window assembly".into());
+        }
+        scaling::cpu(layout.map_or(0, Layout::rank))?;
     }
     let (n, end) = if problem == "irregular" {
         (4, 2_f64.powi(-19))
@@ -220,6 +241,8 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                 }
             };
         }
+        let exchange = || layout.map_or(0., |l| l.exchange_seconds.get());
+        let exchange_before = scaling.then(exchange);
         let before = received();
         let start = Instant::now();
         let mut phases = None;
@@ -234,8 +257,18 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             }
             Driver::Parallel(run) => run.advance()?,
         };
-        elapsed += start.elapsed();
+        let advance = start.elapsed();
+        elapsed += advance;
         let advanced = received();
+        if let Some(before) = exchange_before {
+            let (flux, induction) =
+                phases.map_or((0, 0), |p| (p.flux.as_nanos(), p.induction.as_nanos()));
+            let comm = exchange() - before;
+            eprintln!(
+                "SCALE {rank} {step} {} {flux} {induction} {comm:.9}",
+                advance.as_nanos()
+            );
+        }
         if let Some(p) = phases {
             eprintln!(
                 "WINDOW {rank} {step} {} {} {} {} {} {} {:.9} {:.9} {:.9}",
@@ -290,6 +323,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         } else {
             0
         };
+        let output_start = scaling.then(Instant::now);
         let (finished, bytes) = match &driver {
             Driver::Serial(run) => (run.is_finished(), Some(run.checkpoint_bytes(key)?)),
             Driver::Parallel(run) if one_writer => {
@@ -297,6 +331,25 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             }
             Driver::Parallel(run) => (run.is_finished(), Some(run.checkpoint_bytes(key)?)),
         };
+        if let Some(stamp) = output_start {
+            let prep = stamp.elapsed();
+            let diagnostic = if report.event.synchronized {
+                let stamp = Instant::now();
+                let sim = match &driver {
+                    Driver::Serial(run) => run.synchronized(),
+                    Driver::Parallel(run) => run.synchronized(),
+                };
+                scaling::divergence(sim, rank, step, report.event.time)?;
+                stamp.elapsed()
+            } else {
+                Duration::ZERO
+            };
+            eprintln!(
+                "OUTPUT {rank} {step} {} {}",
+                prep.as_nanos(),
+                diagnostic.as_nanos()
+            );
+        }
         let saved = received();
         // Copy only a digest to the other ranks for the serial trace. This
         // small packet is part of the validation harness, outside output.
@@ -457,9 +510,15 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             if finished != (stop == "end") {
                 return Err("did not encounter a pending owner checkpoint".into());
             }
+            let mut write_time = Duration::ZERO;
             if rank == writer {
+                let stamp = Instant::now();
                 fs::File::create_new(destination)?
                     .write_all(bytes.as_ref().ok_or("missing output bytes")?)?;
+                write_time = stamp.elapsed();
+            }
+            if scaling {
+                eprintln!("FILE {rank} {writer} {}", write_time.as_nanos());
             }
             if let Some(l) = layout {
                 l.report_halos();

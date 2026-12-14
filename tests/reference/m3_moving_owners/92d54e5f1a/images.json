@@ -1,0 +1,34 @@
+{
+  "2260": {
+    "serial": {
+      "compared_bytes": 688594,
+      "file": "c0ed66cf7b316c7a960d076b593ddcc17ef2a2bcae6f23d5ae71f1ad7e4a3b6a",
+      "sha256": "173bc3500cace457535b442c9ed7aa55c757466d7ee02ef3401aa8c4ff13484c"
+    },
+    "source_id": "95735672c210d9c48487c35e5473145fdea8cb77ad3344b244745b17c10e3b9a"
+  },
+  "2292": {
+    "serial": {
+      "compared_bytes": 86481,
+      "file": "04c83d48848c84cb078a086c44d64c9b0abc688d729e14537cec271ad6a87521",
+      "sha256": "607ff4224120bd73a3769aabba1921ad1a7a55c3f0c684f5544f2acf3b5c0ae3"
+    },
+    "source_id": "28343bf83186d6dbdcf42be0901e135e520696e187facc1c6aca03d63e48d040"
+  },
+  "2314": {
+    "serial": {
+      "compared_bytes": 86481,
+      "file": "ea6050de22ec4691228c5fb75a08fedd74089a970c4cead981fe51a5f33dd96f",
+      "sha256": "607ff4224120bd73a3769aabba1921ad1a7a55c3f0c684f5544f2acf3b5c0ae3"
+    },
+    "source_id": "0be307751490cf4e8376d95c0015b3e36a0eb86f3e57b49a30258b128e904986"
+  },
+  "2315": {
+    "serial": {
+      "compared_bytes": 688594,
+      "file": "c753166f69de4a64622d321412ba0dcc01108e8f8073aa8d46a3e844e9a36c12",
+      "sha256": "173bc3500cace457535b442c9ed7aa55c757466d7ee02ef3401aa8c4ff13484c"
+    },
+    "source_id": "0be307751490cf4e8376d95c0015b3e36a0eb86f3e57b49a30258b128e904986"
+  }
+}
