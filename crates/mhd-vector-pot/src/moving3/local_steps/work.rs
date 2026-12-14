@@ -54,6 +54,10 @@ pub struct MovingProfile3 {
     pub matrix_rows: usize,
     /// Entries held for the transpose action.
     pub matrix_columns: usize,
+    /// Number of quadratic field fits actually built for the future side.
+    pub quadratic_fits: usize,
+    /// True for a rank-local fit map, including a cut covering every site.
+    pub local_fits: bool,
     /// Number of cell-average gas polynomials fitted on this rank.
     pub gas_fits: usize,
     /// Actual team size observed inside drift.
