@@ -1,19 +1,18 @@
-# Gauge and mean field through 189 deforming Alfvén wave windows
+# Gauge and mean field through a quarter period of deforming Alfvén waves
 
 14 December 2026 UTC · [Measurement and provenance](verification.json) ·
 [Prior 15-window audit](../c02-b01-rounded-gauge-incremental-w15-20261207/verification.json)
 · [M2 gate](../../../../docs/ROADMAP.md)
 
-**All 189 checkpoint offsets agreed bit for bit with the integrated
+**All 192 checkpoint offsets agreed bit for bit with the integrated
 constant-gauge rate.** Across both wave families the largest normalized
-magnetic-mean drift was 6.20 × 10⁻¹⁵ or less. This is a partial-period
-test. The standing wave covers 31/128 of its period in three frames and
-the travelling wave covers 32/128 in three frames. The 189 windows count
-each frame separately.
+magnetic-mean drift was 6.20 × 10⁻¹⁵ or less. The standing and travelling
+waves each cover 32 of 128 windows in three frames. Each window lasts
+T/128. We count the six frames separately.
 
 | Wave | Windows per frame | Stages, all frames | New stages after window 15 | Largest new normalized drift | Largest new absolute gauge roundoff |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Standing | 31 | 47,842 | 24,686 | 6.025 × 10⁻¹⁵ | 7.648 × 10⁻¹⁴ |
+| Standing | 32 | 49,384 | 26,228 | 6.025 × 10⁻¹⁵ | 8.257 × 10⁻¹⁴ |
 | Travelling | 32 | 49,384 | 26,228 | 5.640 × 10⁻¹⁵ | 8.258 × 10⁻¹⁴ |
 
 ## Repeat from a checkout
@@ -27,11 +26,13 @@ python3 -B scripts/test_b01_gauge.py -v
 
 The [checker](../../../../scripts/check_b01_gauge.py) binds each gzip file to
 its SHA-256, verifies the 15-window prefix against the earlier archive,
-checks the two wave families and three boosts, and advances 48,613
-accepted intervals. All 97,226 stage means enter the calculation.
+checks the two wave families and three boosts, and advances 49,384
+accepted intervals. All 98,768 stage means enter the calculation.
 The [tests](../../../../scripts/test_b01_gauge.py) also alter clock edges,
 a restart sign bit, a saved offset, a mean field and the coverage claim.
-The two Slurm checks ran on one core each with 2 GiB and passed.
+They reject a substituted recovery job, a false claim of a native rerun,
+swapped parents and a failed second boost. Slurm jobs 2047 and 2048
+passed the replay and all four tests on one core each with 2 GiB.
 
 Each file contains a single JSON object. The first 15 windows and later
 windows have the same records. The interval columns are opening tick,
@@ -66,8 +67,27 @@ checkpoint parentage before reading the 99 new full traces. The
 the review and checkpoint hashes for every window. Those larger
 inputs remain external.
 
-No later evolution is inferred. The interrupted standing-wave comparison
-at window 32 is excluded. No result here establishes the nonconstant
+## Recovery of standing window 32
+
+The original native jobs were 1481, 1482 and 1483. Job 1483 finished
+the native calculation. Its independent review was interrupted. In a
+fresh directory, [review allocation 2011](../../../../benchmarks/m2/alfven/recover_b01_review.py)
+verified the original stream, plan and checkpoint and used the pinned
+reader on 12 cores. No solver rerun or change to the original files was
+needed. The recovery receipt and native hashes are in the
+[third-frame record](standing-2.quarter.json).
+
+The initial staging checks stopped on a premature checkpoint copy, a
+replaced time allocation and a stale directory reference. They supplied
+no scientific results. After the path correction, [jobs 2034–2036](../../../../benchmarks/m2/alfven/review_standing_quarter.py)
+rechecked the three parents, both boost pairs, and the next 257 accepted
+intervals in each frame. At the two comparison times the largest normalized
+L1 state difference was 2.43 × 10⁻¹² or less. Jobs 2039–2041 extracted
+the standing archives. The travelling archives are unchanged. The public
+checker ties each quarter-window receipt to the native SHA-256 digests,
+both entering and exiting checkpoints and both comparison verdicts.
+
+No later evolution is inferred. No result here establishes the nonconstant
 cleaning scalar over a period, general boost invariance or full C02
 spatial convergence. The [previous stop record](../../../../docs/galaxy/M2C_GATE_STATUS.md#stopped-newton-chains-8-december-2026)
 and the [one-step nonconstant tests](../c02-deforming-nonconstant-gauge-20261206/verification.json)

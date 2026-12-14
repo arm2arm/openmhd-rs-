@@ -1,66 +1,81 @@
 {
   "frames": {
     "standing-0": {
-      "extract_job": "2015",
+      "extract_job": "2039",
       "metrics": {
-        "added": 8224,
+        "added": 8738,
         "added_maximum": 5.3737796752213516e-15,
         "added_roundoff": 0.0,
-        "end": 0.0647273320256653,
+        "end": 0.06681531047810611,
         "maximum": 5.7072096958948214e-15,
-        "stages": 15938,
-        "windows": 31
+        "stages": 16452,
+        "windows": 32
       },
       "original_review": {
         "bytes": 28721,
         "sha256": "468cf538ddc4c1d7351f7911df2d680013e69345b8f256475349eff7b18d7c02"
       },
       "packet": {
-        "bytes": 143881,
-        "sha256": "b8d8ed155475991b4446d8480f51f3bbfe4be7de122aa7363e60ed5ab73314aa"
+        "bytes": 148471,
+        "sha256": "4be1cd7e500595173f7cf17cbd91a8a77c114045db05ae90a9f37343f835afa5"
       },
+      "quarter": {
+        "bytes": 16049,
+        "sha256": "cffb3126fd371b7a851abb475874083ffd971de10a6c01bfb4fd58ccdd6afc6f"
+      },
+      "quarter_job": "2034",
       "replay_job": "2003"
     },
     "standing-1": {
-      "extract_job": "2016",
+      "extract_job": "2040",
       "metrics": {
-        "added": 8224,
+        "added": 8738,
         "added_maximum": 6.024739563608277e-15,
-        "added_roundoff": 1.2754893629132813e-14,
-        "end": 0.0647273320256653,
+        "added_roundoff": 1.4277460117069423e-14,
+        "end": 0.06681531047810611,
         "maximum": 6.196249574091258e-15,
-        "stages": 15934,
-        "windows": 31
+        "stages": 16448,
+        "windows": 32
       },
       "original_review": {
         "bytes": 32513,
         "sha256": "75f89084f3d23569d03122b7f48f72fd891199cbcb3693a4fcb0e1051b16037d"
       },
       "packet": {
-        "bytes": 146336,
-        "sha256": "82e85c25edaa881c457965db6a5f474b6d51df4a288836715575a977dc5b0a12"
+        "bytes": 151028,
+        "sha256": "154aae5a0c7f13db397247cb90cd0f4a87c4fae71bbcaa9bab962ad5295e5722"
       },
+      "quarter": {
+        "bytes": 16168,
+        "sha256": "62d555c6fd1258776eda4050290886f30951c288bf919ba6a3720d95c8cc35fa"
+      },
+      "quarter_job": "2035",
       "replay_job": "2004"
     },
     "standing-2": {
-      "extract_job": "2017",
+      "extract_job": "2041",
       "metrics": {
-        "added": 8238,
+        "added": 8752,
         "added_maximum": 5.259003398547403e-15,
-        "added_roundoff": 7.647290670987514e-14,
-        "end": 0.0647273320256653,
+        "added_roundoff": 8.256411710310293e-14,
+        "end": 0.06681531047810611,
         "maximum": 6.1099728637108305e-15,
-        "stages": 15970,
-        "windows": 31
+        "stages": 16484,
+        "windows": 32
       },
       "original_review": {
         "bytes": 32301,
         "sha256": "accb331c147cf21f4686fc305e38eef89861cee5d73e3deb7021d8813551c170"
       },
       "packet": {
-        "bytes": 145838,
-        "sha256": "f1bc2c82476dd08af1d195206077c2712accb1ddecf2abc512c9701968a76928"
+        "bytes": 150517,
+        "sha256": "899a5b8c8f5a58e41665b44be9dd5afd0762709f8534aaf129693a1c92841c1f"
       },
+      "quarter": {
+        "bytes": 16162,
+        "sha256": "590a92f3690a870405b14556b7e1253ae1b588944135d7974d361149ffff385c"
+      },
+      "quarter_job": "2036",
       "replay_job": "2005"
     },
     "travelling-0": {
@@ -133,6 +148,18 @@
       "bytes": 349,
       "sha256": "b36012234d231681f9ad42e3edaaba6240e2fc3e86e6bceb552ab01147739329"
     },
+    "extract_standing": {
+      "bytes": 349,
+      "sha256": "07aadde6ecef771ed9ce51d36a919f03d70067e2cf525addf75b09661241f130"
+    },
+    "quarter": {
+      "bytes": 431,
+      "sha256": "eb58867b9b0d8ba283b99a578c826a16f722f76b2f5f18f60aa343bb4abdb040"
+    },
+    "recovery": {
+      "bytes": 166,
+      "sha256": "ffc42e0e6b8ca32e4c92b4f5b508f670050f9220f6e284c4e064c73fae8eeed5"
+    },
     "replay": {
       "bytes": 339,
       "sha256": "aed52e054036786e5e0aae78da3a3f954b987b18b21cd9f00e4df1893ad68146"
@@ -149,6 +176,10 @@
       "bytes": 4010,
       "sha256": "6a57aa12005386d2991fa0987495487d55fc90f57beeb396049c99ca2750f20c"
     },
+    "recover_b01_review.py": {
+      "bytes": 4220,
+      "sha256": "e9b15fa48a25734efc7c73b65de6b546445183576af9f44f04a8e6ade36f5bf1"
+    },
     "replay_completed_gauge.py": {
       "bytes": 4356,
       "sha256": "2dd68ec0f53eb22c3822a5ea5bc2b4ef2b1d31ca4f799a897a068b9daf797d03"
@@ -156,6 +187,10 @@
     "review_checkpoint_gauge.py": {
       "bytes": 10919,
       "sha256": "5e45b82290c721b1f108f4cf88f4782914d6ff04a67d07a42ace43e62f492cb9"
+    },
+    "review_standing_quarter.py": {
+      "bytes": 4952,
+      "sha256": "d24692156aebce7bda1aff376b6543a3e06fb4bd639b31dad8364b73a02b810f"
     }
   }
 }
