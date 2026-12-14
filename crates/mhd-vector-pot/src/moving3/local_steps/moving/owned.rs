@@ -3,6 +3,9 @@
 //! replicated. Only the owner predicts and closes a cell. In particular a
 //! passive cell is never overwritten by the instantaneous predictor.
 use super::*;
+mod balance;
+pub(super) use balance::Placement;
+pub use balance::{BalancePolicy3, BalanceReport3};
 use parallel::{
     halo::HaloPlan,
     layout::{Exchange, Layout},
@@ -15,6 +18,7 @@ use parallel::{
 pub struct DistributedMovingSteps3<'a, L> {
     run: MovingSteps3,
     layout: &'a L,
+    placement: Placement,
 }
 
 /// Migration counts on the sending rank. A cell can carry accepted flux
@@ -29,6 +33,9 @@ pub struct Migration3 {
 #[derive(Debug)]
 pub(in super::super) struct CellMap {
     owner: Vec<usize>,
+    ids: [u8; 32],
+    decision: Option<BalanceReport3>,
+    pub(in super::super) committed: usize,
     pub(in super::super) global: Vec<usize>,
     pub(in super::super) slot: Vec<Option<usize>>,
 }
@@ -83,7 +90,13 @@ fn install(h: &mut Hierarchy, rows: &[Row]) {
 }
 
 impl CellMap {
-    fn new(t: &Trial, rank: usize, layout: &dyn Exchange, weighted: bool) -> Result<Self> {
+    fn new(
+        t: &Trial,
+        rank: usize,
+        layout: &dyn Exchange,
+        weighted: bool,
+        placement: Option<&Placement>,
+    ) -> Result<Self> {
         let mesh = t.metric.epoch.support.geometry();
         let domain = mesh.domain();
         let bins = &t.h.schedule.bins;
@@ -95,10 +108,13 @@ impl CellMap {
             return Err("unsupported moving cell layout".into());
         }
         let mut sites = Vec::with_capacity(bins.len());
+        let mut ids = Encoder::new();
         for (i, c) in mesh.cells().iter().enumerate() {
             if c.generator.id != t.sim.geometry().cells()[i].generator.id {
                 return Err("moving ledger lost its permanent cell order".into());
             }
+            ids.u64(c.generator.id.entity().namespace());
+            ids.u64(c.generator.id.entity().counter());
             sites.push(Site {
                 id: c.generator.id.entity(),
                 position: c.generator.position,
@@ -107,23 +123,38 @@ impl CellMap {
                 weight: if weighted { 1 << bins[i] } else { 1 },
             });
         }
-        let parts = Partition::with_curve(
-            &sites,
-            domain.anchor,
-            domain.width,
-            layout.rank_count(),
-            layout.rank_curve(),
-        )?;
-        let owner = sites
-            .iter()
-            .map(|s| parts.owner(s.id))
-            .collect::<std::result::Result<Vec<_>, _>>()?;
+        let ids = mhd_io::digest(&[&ids.finish()]);
+        let propose = || -> Result<Vec<usize>> {
+            let parts = Partition::with_curve(
+                &sites,
+                domain.anchor,
+                domain.width,
+                layout.rank_count(),
+                layout.rank_curve(),
+            )?;
+            Ok(sites
+                .iter()
+                .map(|s| parts.owner(s.id))
+                .collect::<std::result::Result<Vec<_>, _>>()?)
+        };
+        let (owner, decision) =
+            if let Some((state, policy)) = placement.and_then(|s| s.policy.map(|p| (s, p))) {
+                let previous = state
+                    .previous
+                    .as_ref()
+                    .filter(|(signature, _)| *signature == ids)
+                    .map(|(_, owners)| owners.as_slice());
+                let (owners, report) =
+                    balance::choose(policy, rank, layout.rank_count(), &sites, previous, propose)?;
+                (owners, Some(report))
+            } else {
+                (propose()?, None)
+            };
         let mut global = Vec::new();
         let mut slot = vec![None; owner.len()];
         let mut catalogue = Encoder::new();
+        catalogue.bytes(&ids);
         for (i, &r) in owner.iter().enumerate() {
-            catalogue.u64(sites[i].id.namespace());
-            catalogue.u64(sites[i].id.counter());
             catalogue.usize(r);
             catalogue.u64(u64::from(bins[i]));
             if r == rank {
@@ -134,6 +165,9 @@ impl CellMap {
         layout.agree_bytes(&mhd_io::digest(&[&catalogue.finish()]))?;
         Ok(Self {
             owner,
+            ids,
+            decision,
+            committed: 0,
             global,
             slot,
         })
@@ -224,8 +258,14 @@ impl CellMap {
 }
 
 impl Trial {
-    pub(super) fn distribute(&mut self, rank: usize, layout: &dyn Exchange) -> Result<()> {
-        let map = CellMap::new(self, rank, layout, false)?;
+    pub(super) fn distribute(&mut self, state: &Placement, layout: &dyn Exchange) -> Result<()> {
+        let map = CellMap::new(
+            self,
+            state.rank,
+            layout,
+            state.policy.is_some(),
+            Some(state),
+        )?;
         let rows: Vec<_> = map.global.iter().map(|&i| pack(&self.h, i, i)).collect();
         install(&mut self.h, &rows);
         self.map = Some(map);
@@ -236,12 +276,44 @@ impl Trial {
 impl MovingSteps3 {
     /// Enter owner-local subcycling from a synchronized state or a verified
     /// native pending restart. Every rank must supply the same initial bytes.
-    pub fn distribute<L: Layout>(mut self, layout: &L) -> Result<DistributedMovingSteps3<'_, L>> {
-        layout.agree(&mhd_io::digest(&[&self.checkpoint_bytes(&[])?]))?;
-        if let Some(t) = &mut self.active {
-            t.distribute(layout.rank(), layout)?;
+    pub fn distribute<L: Layout>(self, layout: &L) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter(layout, None)
+    }
+
+    /// Begin weighted and retain the accepted owners across mixed windows.
+    /// The first pending restart is weighted directly on its new layout.
+    /// Ownership is session-local and never enters a scientific checkpoint.
+    pub fn distribute_balanced<L: Layout>(
+        self,
+        layout: &L,
+        policy: BalancePolicy3,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter(layout, Some(policy))
+    }
+
+    fn enter<L: Layout>(
+        mut self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        let mut setup = Encoder::new();
+        if let Some(p) = policy {
+            setup.u64(p.imbalance_percent.into());
+            setup.u64(p.change_cost.into());
         }
-        Ok(DistributedMovingSteps3 { run: self, layout })
+        layout.agree(&mhd_io::digest(&[
+            &self.checkpoint_bytes(&[])?,
+            &setup.finish(),
+        ]))?;
+        let placement = Placement::initial(layout.rank(), policy);
+        if let Some(t) = &mut self.active {
+            t.distribute(&placement, layout)?;
+        }
+        Ok(DistributedMovingSteps3 {
+            run: self,
+            layout,
+            placement,
+        })
     }
 }
 
@@ -261,8 +333,33 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
     }
 
     pub fn advance(&mut self) -> Result<MovingEvent3> {
+        self.placement.committed = 0;
         self.run
-            .advance_inner(Some(self.layout), None, Some(self.layout.rank()))
+            .advance_inner(Some(self.layout), None, Some(&mut self.placement))
+    }
+
+    /// Counts actual writes at the local mixed-clock close. Fully
+    /// synchronized, replicated Heun steps have no owner ledger.
+    pub fn local_commits(&self) -> usize {
+        self.placement.committed
+    }
+
+    /// Forecast for the currently open mixed window. An explicit manual
+    /// migration supersedes the policy for the rest of that window.
+    pub fn balance_report(&self) -> Option<BalanceReport3> {
+        self.run.active.as_ref()?.map.as_ref()?.decision
+    }
+
+    /// Collectively replace the next cell ceilings in permanent ID order.
+    /// A disagreement or a pending register leaves every clock untouched.
+    pub fn set_cell_step_caps(&mut self, caps: Vec<f64>) -> Result<()> {
+        let mut w = Encoder::new();
+        w.boolean(self.run.active.is_some());
+        for &cap in &caps {
+            w.float(cap);
+        }
+        self.layout.agree(&mhd_io::digest(&[&w.finish()]))?;
+        self.run.set_cell_step_caps(caps)
     }
 
     /// Repartition in the current chart by dyadic update frequency. Pack
@@ -276,7 +373,7 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
             .ok_or("rebalance requires an open moving window")?;
         let old = t.map.as_ref().ok_or("missing moving ledger owners")?;
         let rank = self.layout.rank();
-        let next = CellMap::new(t, rank, self.layout, true)?;
+        let next = CellMap::new(t, rank, self.layout, true, None)?;
         let plan = HaloPlan::new(old.owner.clone(), next.owner.iter().copied().enumerate())?;
         let incoming = self.layout.halo_rows("moving-ledger", &plan, |i| {
             let s = old.slot[i].ok_or("migration requested from non-owner")?;

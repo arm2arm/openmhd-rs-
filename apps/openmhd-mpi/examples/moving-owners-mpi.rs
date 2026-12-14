@@ -6,26 +6,56 @@ mod fixture;
 use mhd_parallel::{RankTeam, layout::Layout, partition::Curve};
 use mhd_vector_pot::moving3::{
     Result,
-    local_steps::{DistributedMovingSteps3, Migration3, MovingSteps3},
+    local_steps::{BalancePolicy3, DistributedMovingSteps3, Migration3, MovingSteps3},
 };
 use mpi::{Threading, traits::*};
 use openmhd_mpi::transport::MpiLayout;
-use std::{fmt::Write as _, fs, io::Write, num::NonZeroUsize};
+use std::{
+    fmt::Write as _,
+    fs,
+    io::Write,
+    num::NonZeroUsize,
+    time::{Duration, Instant},
+};
 
 enum Driver<'a> {
-    Serial(MovingSteps3),
-    Parallel(DistributedMovingSteps3<'a, MpiLayout<'a>>),
+    Serial(Box<MovingSteps3>),
+    Parallel(Box<DistributedMovingSteps3<'a, MpiLayout<'a>>>),
+}
+
+fn peak_kib() -> Option<u64> {
+    let status = fs::read_to_string("/proc/self/status").ok()?;
+    let line = status.lines().find(|line| line.starts_with("VmHWM:"))?;
+    line.split_whitespace().nth(1)?.parse().ok()
 }
 
 fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     if let Some(l) = layout {
         l.agree(args.join("\0").as_bytes())?;
     }
+    // The original five arguments still select the two-window forced
+    // migration test. A sixth selects the sustained comparison.
+    let (args, variant) = match args {
+        [leading @ .., v] if leading.len() == 5 => (leading, Some(v.as_str())),
+        _ => (args, None),
+    };
+    let policy = match variant {
+        None | Some("forced") => None,
+        Some("retain" | "penalty") => Some(BalancePolicy3 {
+            imbalance_percent: 15,
+            change_cost: if variant == Some("penalty") {
+                u32::MAX
+            } else {
+                0
+            },
+        }),
+        _ => return Err("expected forced|retain|penalty".into()),
+    };
     let [problem, mode, source, stop, destination] = args else {
         return Err("expected gas|wave|irregular mixed|deep new|PATH pending|end PATH".into());
     };
     if !matches!(problem.as_str(), "gas" | "wave" | "irregular")
-        || !matches!(mode.as_str(), "mixed" | "deep")
+        || !(matches!(mode.as_str(), "mixed" | "deep") || (mode == "switch" && variant.is_some()))
         || !matches!(stop.as_str(), "pending" | "end")
         || (source != "new" && stop != "end")
     {
@@ -36,10 +66,12 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     } else {
         (8, 1. / 512.)
     };
-    let key = format!("moving-owners-v1/{problem}/{mode}/{n}/2");
+    let windows = if variant.is_some() { 4 } else { 2 };
+    let key = format!("moving-owners-v1/{problem}/{mode}/{n}/{windows}");
     let key = key.as_bytes();
     let run = if source == "new" {
-        fixture::start(problem, mode, n, end, 2, [0.; 3])?
+        let initial = if mode == "switch" { "mixed" } else { mode };
+        fixture::start(problem, initial, n, end, windows, [0.; 3])?
     } else {
         let (run, meta) = MovingSteps3::from_checkpoint(&fs::read(source)?)?;
         if meta != key || run.pending_cells() == 0 {
@@ -48,15 +80,43 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         run
     };
     let rank = layout.map_or(0, Layout::rank);
-    let mut driver = match layout {
-        Some(l) => Driver::Parallel(run.distribute(l)?),
-        None => Driver::Serial(run),
+    let next_caps = || {
+        (0..n.pow(3))
+            .map(|i| {
+                let cap = end / windows as f64;
+                if i % n < n / 2 { cap } else { cap / 2. }
+            })
+            .collect::<Vec<_>>()
     };
+    let mut driver = match layout {
+        Some(l) => Driver::Parallel(Box::new(match policy {
+            Some(p) => run.distribute_balanced(l, p)?,
+            None => run.distribute(l)?,
+        })),
+        None => Driver::Serial(Box::new(run)),
+    };
+    if mode == "switch" && variant == Some("retain") && source == "new" && stop == "end" {
+        if let Driver::Parallel(run) = &mut driver {
+            let before = run.checkpoint_bytes(key)?;
+            let mut caps = next_caps();
+            if rank == 0 {
+                caps[0] /= 2.;
+            }
+            if run.set_cell_step_caps(caps).is_ok() || run.checkpoint_bytes(key)? != before {
+                return Err("inconsistent caps accepted or modified the state".into());
+            }
+            eprintln!("REJECT {rank} caps");
+        }
+    }
     let mut rebalanced = false;
     if source != "new" {
         if let Driver::Parallel(run) = &mut driver {
             let b = run.checkpoint_bytes(key)?;
-            let m = run.rebalance()?;
+            let m = if policy.is_some() {
+                Migration3::default()
+            } else {
+                run.rebalance()?
+            };
             if b != run.checkpoint_bytes(key)? {
                 return Err("migration changed the restarted ledger".into());
             }
@@ -71,18 +131,30 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         }
         rebalanced = true;
     }
-    for step in 1..=32 {
-        let (report, finished, bytes) = match &mut driver {
-            Driver::Serial(run) => (
-                run.advance()?,
-                run.is_finished(),
-                run.checkpoint_bytes(key)?,
-            ),
-            Driver::Parallel(run) => (
-                run.advance()?,
-                run.is_finished(),
-                run.checkpoint_bytes(key)?,
-            ),
+    let mut window = 0;
+    let mut opening = true;
+    let mut elapsed = Duration::ZERO;
+    for step in 1..=windows * 16 {
+        if mode == "switch" && opening && window == 2 {
+            driver = match driver {
+                Driver::Serial(run) => {
+                    Driver::Serial(Box::new(run.with_cell_step_caps(next_caps())?))
+                }
+                Driver::Parallel(mut run) => {
+                    run.set_cell_step_caps(next_caps())?;
+                    Driver::Parallel(run)
+                }
+            };
+        }
+        let start = Instant::now();
+        let report = match &mut driver {
+            Driver::Serial(run) => run.advance()?,
+            Driver::Parallel(run) => run.advance()?,
+        };
+        elapsed += start.elapsed();
+        let (finished, bytes) = match &driver {
+            Driver::Serial(run) => (run.is_finished(), run.checkpoint_bytes(key)?),
+            Driver::Parallel(run) => (run.is_finished(), run.checkpoint_bytes(key)?),
         };
         let e = report.event;
         let budget = e.budget.into_iter().map(f64::abs).fold(0_f64, f64::max);
@@ -104,8 +176,27 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             ),
             Driver::Parallel(run) => {
                 let mut m = Migration3::default();
-                if first {
+                if variant.is_some() {
+                    eprintln!("CLOSE {rank} {step} {window} {}", run.local_commits());
+                    if opening && policy.is_some() {
+                        let r = run.balance_report().ok_or("missing balance forecast")?;
+                        eprintln!(
+                            "PLAN {rank} {window} {} {} {} {} {} {} {} {}",
+                            r.total,
+                            r.local,
+                            r.peak,
+                            r.previous_peak.unwrap_or(0),
+                            r.candidate_peak.unwrap_or(0),
+                            r.candidate_changes,
+                            r.candidate_peak_changes,
+                            r.changed
+                        );
+                    }
+                }
+                if first && policy.is_none() {
+                    let start = Instant::now();
                     m = run.rebalance()?;
+                    elapsed += start.elapsed();
                     if bytes != run.checkpoint_bytes(key)? {
                         return Err("migration changed the pending ledger".into());
                     }
@@ -144,8 +235,19 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             if let Some(l) = layout {
                 l.report_halos();
             }
+            if variant.is_some() {
+                eprintln!(
+                    "COST {rank} {:.9} {} {} {}",
+                    elapsed.as_secs_f64(),
+                    peak_kib().unwrap_or(0),
+                    layout.map_or(0, |l| l.work.get()),
+                    layout.map_or(0, |l| l.bytes_received.get())
+                );
+            }
             return Ok(());
         }
+        opening = e.synchronized;
+        window += usize::from(opening);
         rebalanced = (rebalanced || first) && !e.synchronized;
     }
     Err("moving owner event limit".into())

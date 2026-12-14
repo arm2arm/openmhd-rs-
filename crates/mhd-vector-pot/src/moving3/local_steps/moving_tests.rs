@@ -372,6 +372,78 @@ fn owner_local_moving_clocks_match_serial_at_every_tick_and_after_restart() -> R
 }
 
 #[test]
+fn retained_cuts_follow_complete_windows_and_restart_without_rank_state() -> Result<()> {
+    use parallel::layout::LocalLayout;
+    let layout = LocalLayout(NonZeroUsize::new(2).unwrap());
+    let policy = BalancePolicy3 {
+        imbalance_percent: 15,
+        change_cost: 0,
+    };
+    let sim = cloud(false, true)?;
+    let caps: Vec<_> = (0..64)
+        .map(|i| if i % 4 < 2 { DT / 2. } else { DT })
+        .collect();
+    let mut serial = MovingSteps3::new(sim, MeshMotion3::Planes(LLOYD), 2. * DT, DT, LIMIT)?
+        .with_cell_step_caps(caps.clone())?;
+    let initial = serial.checkpoint_bytes(b"cuts")?;
+    let mut run = MovingSteps3::from_checkpoint(&initial)?
+        .0
+        .distribute_balanced(&layout, policy)?;
+    assert!(run.balance_report().is_none());
+    assert!(run.set_cell_step_caps(vec![DT; 63]).is_err());
+    assert!(run.set_cell_step_caps(vec![f64::NAN; 64]).is_err());
+    assert_eq!(run.checkpoint_bytes(b"cuts")?, initial);
+    for window in 0..2 {
+        if window == 1 {
+            let mut other = caps.clone();
+            other.reverse();
+            run.set_cell_step_caps(other.clone())?;
+            serial = serial.with_cell_step_caps(other)?;
+        }
+        let mut closed = 0;
+        for tick in 1..=4 {
+            let e = serial.advance()?;
+            assert_eq!(run.advance()?, e);
+            assert_eq!(run.local_commits(), e.event.committed_cells);
+            closed += run.local_commits();
+            let bytes = serial.checkpoint_bytes(b"cuts")?;
+            assert_eq!(run.checkpoint_bytes(b"cuts")?, bytes);
+            if tick < 4 {
+                let r = run.balance_report().unwrap();
+                assert_eq!((r.total, r.peak, r.local), (96, 96, 96));
+                assert_eq!(r.previous_peak, (window == 1).then_some(96));
+                assert_eq!((r.candidate_peak, r.changed), (None, 0));
+            } else {
+                assert!(e.event.synchronized && run.balance_report().is_none());
+            }
+            if tick == 2 {
+                assert!(run.set_cell_step_caps(caps.clone()).is_err());
+                assert_eq!(run.checkpoint_bytes(b"cuts")?, bytes);
+                let mut resume = MovingSteps3::from_checkpoint(&bytes)?
+                    .0
+                    .distribute_balanced(&layout, policy)?;
+                assert_eq!(resume.balance_report().unwrap().previous_peak, None);
+                assert!(resume.local_pending_cells() > 0);
+                assert_eq!(resume.checkpoint_bytes(b"cuts")?, bytes);
+                for _ in 0..2 {
+                    resume.advance()?;
+                }
+                let mut check = MovingSteps3::from_checkpoint(&bytes)?.0;
+                check.advance()?;
+                check.advance()?;
+                assert_eq!(
+                    resume.checkpoint_bytes(b"cuts")?,
+                    check.checkpoint_bytes(b"cuts")?
+                );
+            }
+        }
+        assert_eq!(closed, 96);
+    }
+    assert!(run.is_finished());
+    Ok(())
+}
+
+#[test]
 fn corrupt_cell_migrations_leave_the_pending_window_unchanged() -> Result<()> {
     use parallel::{
         halo::{HaloPlan, HaloRows},

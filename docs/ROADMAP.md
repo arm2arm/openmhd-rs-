@@ -548,6 +548,7 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - [x] [Restart adaptive gas and live particles across 2 → 4 MPICH ranks](../benchmarks/m4/adaptation/GRAVITY.md#collective-comparison-results). Reject a missing force on one rank. Verify both species and PM sites against serial. Only the gas face sweeps are distributed.
 - [x] Advance a distributed moving 3D MHD step with local storage. Exchange passive states, rates, timestep metadata and pending registers when stepping asynchronously. Verify ownership migration and restart between rank layouts.
   [Six two-node comparisons](../benchmarks/m4/moving-bins/owners/README.md) reproduced every serial tick, including four levels, an irregular Lloyd trajectory and a 4 → 96 rank pending restart. This qualifies the in-flight cell ledger on fixed-incidence windows. The rollback parent, geometry, face samples, magnetic projection and checkpoint assembly still use global storage.
+  The opt-in [persistent Peano–Hilbert policy](../benchmarks/m4/moving-bins/owners/balance/README.md) reuses the cell assignment and checks the new time bins at each mixed window. Switching the fast half on 16 ranks reduced the peak from 96 to 48 actual cell closes. A wall-time advantage remains unproven.
 
 **Gate for this stage.** On the registered layouts, final states, checkpoints and conserved quantities reproduce the serial calculation. The coupled 3D moving-MHD physical gates remain in M2.
 

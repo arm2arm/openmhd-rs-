@@ -1,0 +1,777 @@
+{
+  "archives": {
+    "2073": {
+      "sha256": "23058cc000925f6517f1cd8049d88062ed57de54b47411c46ba84b88cc544aef",
+      "summary": {
+        "job": 2073,
+        "max_budget": 6.223977562292508e-15,
+        "max_gcl": 4.350821010469772e-14,
+        "max_projection": 9.983319571724546e-12,
+        "mode": "switch",
+        "problem": "wave",
+        "segments": {
+          "direct": {
+            "cuts": [
+              [
+                0,
+                0,
+                48,
+                0
+              ],
+              [
+                48,
+                0,
+                48,
+                0
+              ],
+              [
+                96,
+                48,
+                48,
+                464
+              ],
+              [
+                48,
+                0,
+                48,
+                0
+              ]
+            ],
+            "max_advance_seconds": 5.944621819,
+            "migration_bytes": 0,
+            "packet_bytes": 92459520,
+            "peak_closes": [
+              48,
+              48,
+              48,
+              48
+            ],
+            "peak_kib": 210448,
+            "ranks": 16,
+            "seconds": 9.30083901299804,
+            "sent": 0
+          },
+          "forced": {
+            "max_advance_seconds": 5.950699237,
+            "migration_bytes": 292864,
+            "packet_bytes": 98689024,
+            "peak_closes": [
+              56,
+              56,
+              56,
+              56
+            ],
+            "peak_kib": 212876,
+            "ranks": 16,
+            "seconds": 9.37016090600082,
+            "sent": 1664
+          },
+          "penalty": {
+            "cuts": [
+              [
+                0,
+                0,
+                48,
+                0
+              ],
+              [
+                48,
+                0,
+                48,
+                0
+              ],
+              [
+                96,
+                48,
+                96,
+                0
+              ],
+              [
+                96,
+                48,
+                96,
+                0
+              ]
+            ],
+            "max_advance_seconds": 5.955104429,
+            "migration_bytes": 0,
+            "packet_bytes": 92459520,
+            "peak_closes": [
+              48,
+              48,
+              96,
+              96
+            ],
+            "peak_kib": 210692,
+            "ranks": 16,
+            "seconds": 9.245609938996495,
+            "sent": 0
+          },
+          "prefix": {
+            "cuts": [
+              [
+                0,
+                0,
+                192,
+                0
+              ]
+            ],
+            "max_advance_seconds": 0.748341577,
+            "migration_bytes": 0,
+            "packet_bytes": 2458176,
+            "peak_kib": 203836,
+            "ranks": 4,
+            "seconds": 3.4688069809999433,
+            "sent": 0
+          },
+          "restart": {
+            "cuts": [
+              [
+                0,
+                0,
+                48,
+                0
+              ],
+              [
+                48,
+                0,
+                48,
+                0
+              ],
+              [
+                96,
+                48,
+                48,
+                464
+              ],
+              [
+                48,
+                0,
+                48,
+                0
+              ]
+            ],
+            "max_advance_seconds": 5.160683192,
+            "migration_bytes": 0,
+            "packet_bytes": 83128320,
+            "peak_kib": 209720,
+            "ranks": 16,
+            "seconds": 9.398658547004743,
+            "sent": 0
+          },
+          "serial": {
+            "max_advance_seconds": 5.568724561,
+            "migration_bytes": 0,
+            "packet_bytes": 0,
+            "peak_kib": 54556,
+            "ranks": 1,
+            "seconds": 6.5226180410027155,
+            "sent": 0
+          }
+        },
+        "ticks": 16
+      }
+    },
+    "2074": {
+      "sha256": "95b1922c6c09368d5efdacbbdb7ce4d87b13232ca2fe83b682fd5c869dc21568",
+      "summary": {
+        "job": 2074,
+        "max_budget": 6.0233912329865675e-15,
+        "max_gcl": 3.5520173591303506e-14,
+        "max_projection": 8.875459306435569e-12,
+        "mode": "mixed",
+        "problem": "gas",
+        "segments": {
+          "direct": {
+            "cuts": [
+              [
+                0,
+                0,
+                64,
+                0
+              ],
+              [
+                64,
+                0,
+                64,
+                0
+              ],
+              [
+                64,
+                0,
+                64,
+                0
+              ],
+              [
+                64,
+                0,
+                64,
+                0
+              ]
+            ],
+            "max_advance_seconds": 4.28364812,
+            "migration_bytes": 0,
+            "packet_bytes": 67788160,
+            "peak_closes": [
+              64,
+              64,
+              64,
+              64
+            ],
+            "peak_kib": 218228,
+            "ranks": 12,
+            "seconds": 7.512490788998548,
+            "sent": 0
+          },
+          "forced": {
+            "max_advance_seconds": 4.270865079,
+            "migration_bytes": 270336,
+            "packet_bytes": 72410624,
+            "peak_closes": [
+              75,
+              75,
+              75,
+              75
+            ],
+            "peak_kib": 218724,
+            "ranks": 12,
+            "seconds": 7.524739795997448,
+            "sent": 1536
+          },
+          "prefix": {
+            "cuts": [
+              [
+                0,
+                0,
+                192,
+                0
+              ]
+            ],
+            "max_advance_seconds": 0.616068377,
+            "migration_bytes": 0,
+            "packet_bytes": 2458176,
+            "peak_kib": 212148,
+            "ranks": 4,
+            "seconds": 3.318777468004555,
+            "sent": 0
+          },
+          "restart": {
+            "cuts": [
+              [
+                0,
+                0,
+                64,
+                0
+              ],
+              [
+                64,
+                0,
+                64,
+                0
+              ],
+              [
+                64,
+                0,
+                64,
+                0
+              ],
+              [
+                64,
+                0,
+                64,
+                0
+              ]
+            ],
+            "max_advance_seconds": 3.641747935,
+            "migration_bytes": 0,
+            "packet_bytes": 60946688,
+            "peak_kib": 218432,
+            "ranks": 12,
+            "seconds": 7.521539269000641,
+            "sent": 0
+          },
+          "serial": {
+            "max_advance_seconds": 3.987254666,
+            "migration_bytes": 0,
+            "packet_bytes": 0,
+            "peak_kib": 62416,
+            "ranks": 1,
+            "seconds": 4.8776726690048235,
+            "sent": 0
+          }
+        },
+        "ticks": 16
+      }
+    },
+    "2075": {
+      "sha256": "d5c1a70c128c07ac688a71bced9c51aa88130e4c907941bb47a5bba495cc8398",
+      "summary": {
+        "job": 2075,
+        "max_budget": 6.896840001459266e-15,
+        "max_gcl": 7.813540090810107e-14,
+        "max_projection": 9.985103728177294e-12,
+        "mode": "deep",
+        "problem": "wave",
+        "segments": {
+          "direct": {
+            "cuts": [
+              [
+                0,
+                0,
+                140,
+                0
+              ],
+              [
+                140,
+                0,
+                140,
+                0
+              ],
+              [
+                140,
+                0,
+                140,
+                0
+              ],
+              [
+                140,
+                0,
+                140,
+                0
+              ]
+            ],
+            "max_advance_seconds": 23.923085252,
+            "migration_bytes": 0,
+            "packet_bytes": 335922496,
+            "peak_closes": [
+              140,
+              140,
+              140,
+              140
+            ],
+            "peak_kib": 213880,
+            "ranks": 14,
+            "seconds": 28.621574309996504,
+            "sent": 0
+          },
+          "forced": {
+            "max_advance_seconds": 23.922480564,
+            "migration_bytes": 54912,
+            "packet_bytes": 341121664,
+            "peak_closes": [
+              144,
+              144,
+              144,
+              144
+            ],
+            "peak_kib": 214452,
+            "ranks": 14,
+            "seconds": 28.652516566995473,
+            "sent": 312
+          },
+          "prefix": {
+            "cuts": [
+              [
+                0,
+                0,
+                320,
+                0
+              ]
+            ],
+            "max_advance_seconds": 0.734131867,
+            "migration_bytes": 0,
+            "packet_bytes": 4097440,
+            "peak_kib": 204848,
+            "ranks": 6,
+            "seconds": 3.519422580000537,
+            "sent": 0
+          },
+          "restart": {
+            "cuts": [
+              [
+                0,
+                0,
+                140,
+                0
+              ],
+              [
+                140,
+                0,
+                140,
+                0
+              ],
+              [
+                140,
+                0,
+                140,
+                0
+              ],
+              [
+                140,
+                0,
+                140,
+                0
+              ]
+            ],
+            "max_advance_seconds": 23.270455822,
+            "migration_bytes": 0,
+            "packet_bytes": 327836288,
+            "peak_kib": 213960,
+            "ranks": 14,
+            "seconds": 28.78865950999898,
+            "sent": 0
+          },
+          "serial": {
+            "max_advance_seconds": 22.65611936,
+            "migration_bytes": 0,
+            "packet_bytes": 0,
+            "peak_kib": 56072,
+            "ranks": 1,
+            "seconds": 24.699700909994135,
+            "sent": 0
+          }
+        },
+        "ticks": 64
+      }
+    },
+    "2076": {
+      "sha256": "d84f2c6aec92d254c935823a6c694c628f3708ee7798823b42e5c42fadd14814",
+      "summary": {
+        "job": 2076,
+        "max_budget": 6.896840001459266e-15,
+        "max_gcl": 4.350821010469772e-14,
+        "max_projection": 9.985339633273135e-12,
+        "mode": "mixed",
+        "problem": "wave",
+        "segments": {
+          "direct": {
+            "cuts": [
+              [
+                0,
+                0,
+                96,
+                0
+              ],
+              [
+                96,
+                0,
+                96,
+                0
+              ],
+              [
+                96,
+                0,
+                96,
+                0
+              ],
+              [
+                96,
+                0,
+                96,
+                0
+              ]
+            ],
+            "max_advance_seconds": 5.901639772,
+            "migration_bytes": 0,
+            "packet_bytes": 43128064,
+            "peak_closes": [
+              96,
+              96,
+              96,
+              96
+            ],
+            "peak_kib": 207580,
+            "ranks": 8,
+            "seconds": 9.190797206996649,
+            "sent": 0
+          },
+          "forced": {
+            "max_advance_seconds": 5.887136722,
+            "migration_bytes": 225280,
+            "packet_bytes": 46121984,
+            "peak_closes": [
+              112,
+              112,
+              112,
+              112
+            ],
+            "peak_kib": 209144,
+            "ranks": 8,
+            "seconds": 9.042198739000014,
+            "sent": 1280
+          },
+          "prefix": {
+            "cuts": [
+              [
+                0,
+                0,
+                192,
+                0
+              ]
+            ],
+            "max_advance_seconds": 0.750327381,
+            "migration_bytes": 0,
+            "packet_bytes": 2458176,
+            "peak_kib": 203640,
+            "ranks": 4,
+            "seconds": 3.4689053730035084,
+            "sent": 0
+          },
+          "restart": {
+            "cuts": [
+              [
+                0,
+                0,
+                96,
+                0
+              ],
+              [
+                96,
+                0,
+                96,
+                0
+              ],
+              [
+                96,
+                0,
+                96,
+                0
+              ],
+              [
+                96,
+                0,
+                96,
+                0
+              ]
+            ],
+            "max_advance_seconds": 5.155200218,
+            "migration_bytes": 0,
+            "packet_bytes": 38775296,
+            "peak_kib": 208504,
+            "ranks": 8,
+            "seconds": 9.272049812992918,
+            "sent": 0
+          },
+          "serial": {
+            "max_advance_seconds": 5.557366751,
+            "migration_bytes": 0,
+            "packet_bytes": 0,
+            "peak_kib": 54584,
+            "ranks": 1,
+            "seconds": 6.5225788059979095,
+            "sent": 0
+          }
+        },
+        "ticks": 16
+      }
+    },
+    "2079": {
+      "sha256": "4307015318a81b9a5fda70d2a420db90d5dc0f4f02c021816eeddbcc7218e171",
+      "summary": {
+        "job": 2079,
+        "max_budget": 6.223977562292508e-15,
+        "max_gcl": 4.350821010469772e-14,
+        "max_projection": 9.983319571724546e-12,
+        "mode": "switch",
+        "problem": "wave",
+        "segments": {
+          "direct": {
+            "cuts": [
+              [
+                0,
+                0,
+                16,
+                0
+              ],
+              [
+                16,
+                0,
+                16,
+                0
+              ],
+              [
+                32,
+                16,
+                16,
+                496
+              ],
+              [
+                16,
+                0,
+                16,
+                0
+              ]
+            ],
+            "max_advance_seconds": 6.198957544,
+            "migration_bytes": 0,
+            "packet_bytes": 290235904,
+            "peak_closes": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "peak_kib": 215272,
+            "ranks": 48,
+            "seconds": 10.647327241997118,
+            "sent": 0
+          },
+          "forced": {
+            "max_advance_seconds": 6.232622524,
+            "migration_bytes": 337920,
+            "packet_bytes": 309223424,
+            "peak_closes": [
+              19,
+              19,
+              19,
+              19
+            ],
+            "peak_kib": 216556,
+            "ranks": 48,
+            "seconds": 10.68925994700112,
+            "sent": 1920
+          },
+          "penalty": {
+            "cuts": [
+              [
+                0,
+                0,
+                16,
+                0
+              ],
+              [
+                16,
+                0,
+                16,
+                0
+              ],
+              [
+                32,
+                16,
+                32,
+                0
+              ],
+              [
+                32,
+                16,
+                32,
+                0
+              ]
+            ],
+            "max_advance_seconds": 6.288606122,
+            "migration_bytes": 0,
+            "packet_bytes": 290235904,
+            "peak_closes": [
+              16,
+              16,
+              32,
+              32
+            ],
+            "peak_kib": 215688,
+            "ranks": 48,
+            "seconds": 10.900687761000881,
+            "sent": 0
+          },
+          "prefix": {
+            "cuts": [
+              [
+                0,
+                0,
+                192,
+                0
+              ]
+            ],
+            "max_advance_seconds": 0.739779222,
+            "migration_bytes": 0,
+            "packet_bytes": 2458176,
+            "peak_kib": 204184,
+            "ranks": 4,
+            "seconds": 3.4685077159956563,
+            "sent": 0
+          },
+          "restart": {
+            "cuts": [
+              [
+                0,
+                0,
+                16,
+                0
+              ],
+              [
+                16,
+                0,
+                16,
+                0
+              ],
+              [
+                32,
+                16,
+                16,
+                496
+              ],
+              [
+                16,
+                0,
+                16,
+                0
+              ]
+            ],
+            "max_advance_seconds": 5.433444129,
+            "migration_bytes": 0,
+            "packet_bytes": 260950016,
+            "peak_kib": 214676,
+            "ranks": 48,
+            "seconds": 10.637773276001099,
+            "sent": 0
+          },
+          "serial": {
+            "max_advance_seconds": 5.472682547,
+            "migration_bytes": 0,
+            "packet_bytes": 0,
+            "peak_kib": 54764,
+            "ranks": 1,
+            "seconds": 6.477176001004409,
+            "sent": 0
+          }
+        },
+        "ticks": 16
+      }
+    }
+  },
+  "binary": "42c0b5876abfe7b2693c0bb933d299a53ad6f721b74102c4906e51087de12f62",
+  "mpi": {
+    "example_clippy": "230b04b6994a6178506f37a5e6feb7edaf23cf2f6aefb06b22dbc1e759c008b9",
+    "failed": 0,
+    "ignored": 0,
+    "job": 2072,
+    "passed": 25,
+    "profile": "release, all targets and features",
+    "sha256": "141c4a87cf99de9f0e3c12f3a9adea33f6eb8527e2b339862aa00b47eb33f03a",
+    "tools": [
+      "rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-4.el9_9)",
+      "cargo 1.97.1 (c980f4866 2026-06-30) (Red Hat 1.97.1-4.el9_9)",
+      "mpirun (Open MPI) 5.0.10"
+    ]
+  },
+  "source": "d283611f1ad5bf74ed7487daa843e4720af88e77",
+  "source_tar_gz": "013deb8a57d7de05800f8185f67cf20b9076520d128579c4247f74066e4037ec",
+  "sources": {
+    "benchmarks/cosmology/planar-gas/slurm/affinity.py": "4708009147c30a053045527737d739bced9e4e5d3f850135b691572b2e59b8de",
+    "benchmarks/m4/moving-bins/owners/audit.py": "6c0de607df7a07264779d82674226ed00de789c296935c1cbdebad49fd16d061",
+    "benchmarks/m4/moving-bins/owners/balance/PLAN.md": "9416a964ea881ff0d4bd3942785cd23270cf733d74b7b25831dde1cd0309a96b",
+    "benchmarks/m4/moving-bins/owners/balance/run.py": "7b8a028c0202a150d4f08d9670d782693619558b6566c8f889e57a04e37144a9",
+    "benchmarks/m4/moving-bins/owners/balance/verify.py": "14e40e001397fbd4e1c0f95b7b354cba4cf579b7e3a403e41e051642ed209b14"
+  },
+  "workspace": {
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+    "failed": 0,
+    "ignored": 10,
+    "job": 2071,
+    "passed": 904,
+    "profiles": "test opt-level=1 with debug assertions and overflow checks",
+    "rust": "rustc 1.85.1 (4eb161250 2025-03-15)",
+    "sha256": "cf631ee047dab575977b67b8c4a81252474da9801166ab7ecf3f95741da7c319",
+    "source": "205acb1274ac224a2ca00c2a2002f483723a2a7f",
+    "source_tar_gz": "010d4501c47cee921e97d791700d71a952854645bf251d9b42c0db5fd6ee1607"
+  }
+}
