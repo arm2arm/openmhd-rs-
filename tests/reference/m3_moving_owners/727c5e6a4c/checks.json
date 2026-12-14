@@ -1,0 +1,400 @@
+{
+  "archives": {
+    "2143": {
+      "cells": 64,
+      "faces": 537,
+      "max_budget": 4.440892098500626e-16,
+      "max_gcl": 2.5610894838252568e-15,
+      "max_projection": 8.20782227073875e-12,
+      "mode": "mixed",
+      "parallel": true,
+      "problem": "irregular",
+      "sha256": "a4bba08fe0e40c2c8887479da5fb39e6da8455f032f9f9e00cebe1d11c5c9c12",
+      "summary_sha256": "ddc1b3f47ac41e6d82e2ef8cf3d1fe57c463296eaae885a274885c94b8745285",
+      "ticks": 16
+    },
+    "2144": {
+      "cells": 512,
+      "faces": 1536,
+      "max_budget": 6.223977562292508e-15,
+      "max_gcl": 4.350821010469772e-14,
+      "max_projection": 9.983319571724546e-12,
+      "mode": "switch",
+      "parallel": false,
+      "problem": "wave",
+      "sha256": "4ff0370b1ad87a96db46df9ccca95707bdb7072a03b53ea3b959be32ac95ad68",
+      "summary_sha256": "26a69ae552050ff620b7ff6d10142a74451a559cc59b46c3530ba3662e3d75d0",
+      "ticks": 16
+    },
+    "2145": {
+      "cells": 512,
+      "faces": 1536,
+      "max_budget": 6.0233912329865675e-15,
+      "max_gcl": 3.5520173591303506e-14,
+      "max_projection": 8.875459306435569e-12,
+      "mode": "mixed",
+      "parallel": false,
+      "problem": "gas",
+      "sha256": "166a3af9f0c61fe4f935215aa0d49b11ee558b81a368c793f4a2ffaff130ca64",
+      "summary_sha256": "1cacd1e96b0994c99146dacb2e5eb640011f1ec6d1df5ca6e986d9d0efd021bd",
+      "ticks": 16
+    },
+    "2146": {
+      "cells": 512,
+      "faces": 1536,
+      "max_budget": 6.896840001459266e-15,
+      "max_gcl": 7.813540090810107e-14,
+      "max_projection": 9.985103728177294e-12,
+      "mode": "deep",
+      "parallel": false,
+      "problem": "wave",
+      "sha256": "028be4413e91eb97d667c2fbab01f4330a7716172dfdc894d6e75a3702ec6021",
+      "summary_sha256": "47a748e2eb53c986446267a08f2e3dbb9204eda292d8a0741e85acc781b83417",
+      "ticks": 64
+    },
+    "2147": {
+      "cells": 512,
+      "faces": 1536,
+      "max_budget": 6.223977562292508e-15,
+      "max_gcl": 4.350821010469772e-14,
+      "max_projection": 9.983319571724546e-12,
+      "mode": "switch",
+      "parallel": false,
+      "problem": "wave",
+      "sha256": "759540b670c0c289834113f67955f777dc01985bc95120abbcf9edc15ad76a07",
+      "summary_sha256": "9e45cdd2469a149c29e391ecb77abd1da9d47a44a65fd3070f8dd6db3159fdf7",
+      "ticks": 16
+    }
+  },
+  "binary": "c8c6773fb3e2234c7bdfacdfb01ab0f6d6698ba6cd5ba84dfeac0f4e13732518",
+  "cross_build": {
+    "job": 2148,
+    "sha256": "26af5b682a88db51f757fe430d9808c98fb94433e8b5e347e6f9bf7f871bd435"
+  },
+  "hybrid": {
+    "2149": {
+      "sha256": "ff247e6a0b6582a5f3ceeff55324795d1beb36144d09ad5f93d51cf7777864b4",
+      "summary": {
+        "job": 2149,
+        "projection": {
+          "advance_bytes": 53158996,
+          "median_advance": 5.851671924,
+          "median_wall": 8.675367053998343,
+          "peak_kib": 205156,
+          "seconds": [
+            8.625554259997443,
+            8.725476958003128,
+            8.675367053998343
+          ],
+          "total_bytes": 56560740
+        },
+        "ranks": 2,
+        "stencil": {
+          "advance_bytes": 3164908,
+          "median_advance": 5.736078221,
+          "median_wall": 8.588009263003187,
+          "peak_kib": 205176,
+          "seconds": [
+            8.588009263003187,
+            8.77565064800001,
+            8.52546656299819
+          ],
+          "total_bytes": 6566652
+        },
+        "threads": 8
+      }
+    },
+    "2150": {
+      "sha256": "9e035c3d6ad9fae43808cd30b207d1707f330aea11b133e43d8d05d49b960274",
+      "summary": {
+        "job": 2150,
+        "projection": {
+          "advance_bytes": 133768548,
+          "median_advance": 5.684716472,
+          "median_wall": 8.626235960000486,
+          "peak_kib": 208584,
+          "seconds": [
+            8.626198136000312,
+            8.626235960000486,
+            8.626258782001969
+          ],
+          "total_bytes": 138547860
+        },
+        "ranks": 4,
+        "stencil": {
+          "advance_bytes": 8265700,
+          "median_advance": 5.688138948,
+          "median_wall": 8.676177278000978,
+          "peak_kib": 207544,
+          "seconds": [
+            8.881213665998075,
+            8.676177278000978,
+            8.576540731999557
+          ],
+          "total_bytes": 13045012
+        },
+        "threads": 4
+      }
+    },
+    "2151": {
+      "sha256": "06339a42f5016fc864803e13f51d14809aa2b5b52ed02be85eddc2581a5533ce",
+      "summary": {
+        "job": 2151,
+        "projection": {
+          "advance_bytes": 250114996,
+          "median_advance": 10.286537643,
+          "median_wall": 15.851060562003113,
+          "peak_kib": 211992,
+          "seconds": [
+            16.85537733599631,
+            15.851060562003113,
+            8.72525941600179
+          ],
+          "total_bytes": 255767716
+        },
+        "ranks": 8,
+        "stencil": {
+          "advance_bytes": 17459556,
+          "median_advance": 8.541844251,
+          "median_wall": 14.426151728002878,
+          "peak_kib": 208284,
+          "seconds": [
+            14.572236446001625,
+            14.426151728002878,
+            11.167743519996293
+          ],
+          "total_bytes": 23112276
+        },
+        "threads": 2
+      }
+    },
+    "2152": {
+      "sha256": "b2ed779e2bca166f2c63199cb940410e8a34933200b6a942fe3875729697d20a",
+      "summary": {
+        "job": 2152,
+        "projection": {
+          "advance_bytes": 406487508,
+          "median_advance": 6.033070294,
+          "median_wall": 9.408072094003728,
+          "peak_kib": 215724,
+          "seconds": [
+            129.1699769629995,
+            9.280765000999963,
+            9.408072094003728
+          ],
+          "total_bytes": 412674116
+        },
+        "ranks": 16,
+        "stencil": {
+          "advance_bytes": 33913572,
+          "median_advance": 5.918472395,
+          "median_wall": 9.324674766998214,
+          "peak_kib": 211600,
+          "seconds": [
+            28.08923505200073,
+            9.24744133400236,
+            9.324674766998214
+          ],
+          "total_bytes": 40100180
+        },
+        "threads": 1
+      }
+    },
+    "2153": {
+      "sha256": "3c854a72d5907ec5066b76d325f25f07811b7efb27ea162b4fdec0e1b5ab9abf",
+      "summary": {
+        "job": 2153,
+        "projection": {
+          "advance_bytes": 53158996,
+          "median_advance": 5.678579425,
+          "median_wall": 8.575477633996343,
+          "peak_kib": 205168,
+          "seconds": [
+            8.575490986993827,
+            8.57545319700148,
+            8.575477633996343
+          ],
+          "total_bytes": 56560740
+        },
+        "ranks": 2,
+        "stencil": {
+          "advance_bytes": 3164908,
+          "median_advance": 5.651678978,
+          "median_wall": 8.525526154000545,
+          "peak_kib": 205660,
+          "seconds": [
+            8.47892734999914,
+            8.525715176998347,
+            8.525526154000545
+          ],
+          "total_bytes": 6566652
+        },
+        "threads": 8
+      }
+    },
+    "2154": {
+      "sha256": "eb250f434e5815009be3bfc9853be814fd4d9a4fd47afa0bdabd6e8c5394ffde",
+      "summary": {
+        "job": 2154,
+        "projection": {
+          "advance_bytes": 133768548,
+          "median_advance": 5.623652091,
+          "median_wall": 8.57502266800293,
+          "peak_kib": 208720,
+          "seconds": [
+            8.575074408996443,
+            8.57502266800293,
+            8.525120776997937
+          ],
+          "total_bytes": 138547860
+        },
+        "ranks": 4,
+        "stencil": {
+          "advance_bytes": 8265700,
+          "median_advance": 5.664167917,
+          "median_wall": 8.575111134006875,
+          "peak_kib": 207588,
+          "seconds": [
+            8.675203434999275,
+            8.574996536000981,
+            8.575111134006875
+          ],
+          "total_bytes": 13045012
+        },
+        "threads": 4
+      }
+    },
+    "2155": {
+      "sha256": "3a59b45bfaa4fde5c50eef03237b0a2c781185dae247a5b64ab7ce17c88c128d",
+      "summary": {
+        "job": 2155,
+        "projection": {
+          "advance_bytes": 250114996,
+          "median_advance": 5.655951807,
+          "median_wall": 8.676319354002771,
+          "peak_kib": 211308,
+          "seconds": [
+            8.676319354002771,
+            8.726143037994916,
+            8.675912790997245
+          ],
+          "total_bytes": 255767716
+        },
+        "ranks": 8,
+        "stencil": {
+          "advance_bytes": 17459556,
+          "median_advance": 5.723955826,
+          "median_wall": 8.776651801003027,
+          "peak_kib": 219836,
+          "seconds": [
+            9.079991954000434,
+            8.776651801003027,
+            8.726391591997526
+          ],
+          "total_bytes": 23112276
+        },
+        "threads": 2
+      }
+    },
+    "2156": {
+      "sha256": "85677c896c20f828cd75aed91773dd0525cc84f9e31a9125cd9f3ced6cc05b31",
+      "summary": {
+        "job": 2156,
+        "projection": {
+          "advance_bytes": 406487508,
+          "median_advance": 5.870314732,
+          "median_wall": 9.156191742993542,
+          "peak_kib": 215956,
+          "seconds": [
+            9.156191742993542,
+            9.195222507994913,
+            9.12133018500026
+          ],
+          "total_bytes": 412674116
+        },
+        "ranks": 16,
+        "stencil": {
+          "advance_bytes": 33913572,
+          "median_advance": 5.823533242,
+          "median_wall": 9.131575706000149,
+          "peak_kib": 211324,
+          "seconds": [
+            9.14881507899554,
+            9.079610665998189,
+            9.131575706000149
+          ],
+          "total_bytes": 40100180
+        },
+        "threads": 1
+      }
+    }
+  },
+  "hybrid_source": "0127375989f0651ec2fbb097d9a1c85bb08c5539",
+  "mpi": {
+    "example_clippy": "5e7a4b3e034921ad4a3827f3bfd354825f1ee3f4978e7a8a9c5ec5278b78a242",
+    "failed": 0,
+    "ignored": 0,
+    "job": 2140,
+    "passed": 25,
+    "profile": "release, all targets and features",
+    "sha256": "cb0688e37f5b94921179329fccd4848a14addc8c0b2bbc9f3ac8af09909223c3",
+    "tools": [
+      "rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-4.el9_9)",
+      "cargo 1.97.1 (c980f4866 2026-06-30) (Red Hat 1.97.1-4.el9_9)",
+      "mpirun (Open MPI) 5.0.10"
+    ]
+  },
+  "release": {
+    "failed": 0,
+    "ignored": 0,
+    "job": 2142,
+    "passed": 166,
+    "profile": "release, mhd-vector-pot library",
+    "sha256": "fac8c7c588202c81c1ffd3d83bc2c216a7fc86a4f1b646726a94b643efc0f8f9"
+  },
+  "retry": {
+    "binary": "5b73b9faf8b29f7cbb114cac68d70efd77a862ebf3ddca7b5413750ab7b42b73",
+    "build": 2140,
+    "clippy": "5e7a4b3e034921ad4a3827f3bfd354825f1ee3f4978e7a8a9c5ec5278b78a242",
+    "job": 2141,
+    "nodes": 2,
+    "results": [
+      "PASSED 0 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 1 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 2 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 3 idle summary row column product sum gas fold field moment face rate history writer retry"
+    ],
+    "source": "727c5e6a4c71dcc269f000e62145323b4742313d",
+    "source_tar_gz": "514a33d174042b556b249692060c2f432e677198fedbe14546765122d53baa47"
+  },
+  "runner": "43682493c26b086e646b56a547c11adc0479e07bf9db74b564e08a224562ddfe",
+  "runner_source": "6b687080fe62c4d3a83ec9802c0322a4b37f5fbc",
+  "source": "727c5e6a4c71dcc269f000e62145323b4742313d",
+  "source_tar_gz": "514a33d174042b556b249692060c2f432e677198fedbe14546765122d53baa47",
+  "sources": {
+    "benchmarks/cosmology/planar-gas/slurm/affinity.py": "4708009147c30a053045527737d739bced9e4e5d3f850135b691572b2e59b8de",
+    "benchmarks/m4/moving-bins/owners/audit.py": "6c0de607df7a07264779d82674226ed00de789c296935c1cbdebad49fd16d061",
+    "benchmarks/m4/moving-bins/owners/halo/check_images.py": "d18964ea1cd83107c6ed9cdb37027d552c955748f35182f120f38725cbecd2c6",
+    "benchmarks/m4/moving-bins/owners/halo/verify.py": "f1523815fb660f8398e5022da23168c6c483402af5c49c6ca68c9050c335a289",
+    "benchmarks/m4/moving-bins/owners/projection/PLAN.md": "7442eaf2c8173292ea63622e7e0f89ceba31f008b6ce1b3a1136eb3971e4c1d4",
+    "benchmarks/m4/moving-bins/owners/projection/hybrid.py": "85be9c9f102cf746fde3822e0ed0c88773e3fc6b6def1a2c81b9ea5a10b13330",
+    "benchmarks/m4/moving-bins/owners/projection/hybrid_check.py": "e88c9903e24c28c7356f41c1115029879b669975145ae90b08a2449518580586",
+    "benchmarks/m4/moving-bins/owners/projection/run.py": "43682493c26b086e646b56a547c11adc0479e07bf9db74b564e08a224562ddfe",
+    "benchmarks/m4/moving-bins/owners/projection/verify.py": "720bdeb93ae0f7f6b2e3bdf6b7e16b6758ed30c54e982309cc573713123569f4",
+    "benchmarks/m4/moving-bins/owners/stencil/verify.py": "e1bf41a35854796be6293332bb04d59872e459192ded2ade7a311ee43d483672"
+  },
+  "workspace": {
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+    "cargo_jobs": 16,
+    "failed": 0,
+    "ignored": 10,
+    "job": 2136,
+    "passed": 917,
+    "profiles": "test opt-level=1 with debug assertions and overflow checks",
+    "rust": "rustc 1.85.1 (4eb161250 2025-03-15)",
+    "sha256": "5eedec92049702671e3c20d84a61c87a6d274a1ed46a6378eea4f626705f8683",
+    "source": "c204de2f955607f0482d7c5db19376e8c15182c5",
+    "source_tar_gz": "c6438b425ef279980bcd06c04d29ed414533729d98ece4caaae0a6ecefd3e1af",
+    "test_threads": 16
+  }
+}
