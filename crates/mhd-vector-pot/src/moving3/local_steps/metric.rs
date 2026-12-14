@@ -10,6 +10,7 @@ struct Measure {
     volume: f64,
 }
 
+#[derive(Clone, Copy)]
 struct Sample {
     geometry: Measure,
     average: Conservative,
@@ -107,7 +108,17 @@ impl MovingMetric {
         })
     }
 
-    pub(super) fn drift(&mut self, sim: &PeriodicMhd3, elapsed: f64, dt: f64) -> Result<()> {
+    pub(super) fn retain(&mut self, ordinals: &[usize]) {
+        self.integrals = ordinals.iter().map(|&j| self.integrals[j]).collect();
+        self.samples = ordinals.iter().map(|&j| self.samples[j]).collect();
+    }
+    pub(super) fn drift(
+        &mut self,
+        sim: &PeriodicMhd3,
+        elapsed: f64,
+        dt: f64,
+        incident: Option<&stage::routing::Incident>,
+    ) -> Result<()> {
         // Always materialize from the same lifted initial cloud, so the
         // endpoint and winding are independent of intermediate tick count.
         let sites = generator_endpoints3(sim.geometry(), &sim.velocity, elapsed)?;
@@ -131,7 +142,10 @@ impl MovingMetric {
             return Err("moving local geometric conservation failure".into());
         }
         self.max_gcl = self.max_gcl.max(sweep.max_corrected_relative_defect);
-        for ((x, y), measure) in a.faces().iter().zip(b.faces()).zip(&mut self.integrals) {
+        if a.faces().len() != b.faces().len() {
+            return Err("moving face count changed inside a bin".into());
+        }
+        for (j, (x, y)) in a.faces().iter().zip(b.faces()).enumerate() {
             if x.key != y.key || x.left != y.left || x.right != y.right {
                 return Err("moving face incidence changed inside a bin".into());
             }
@@ -139,6 +153,10 @@ impl MovingMetric {
                 .faces()
                 .get(&x.key)
                 .ok_or("missing local face sweep")?;
+            let Some(s) = incident.map_or(Some(j), |faces| faces.slot(j)) else {
+                continue;
+            };
+            let measure = &mut self.integrals[s];
             measure.volume += face.raw + face.correction;
             measure.area = axpy(
                 axpy(measure.area, 0.5 * dt * x.area, x.normal),
@@ -150,8 +168,14 @@ impl MovingMetric {
         Ok(())
     }
 
-    pub(super) fn sample(&mut self, rates: &Rates, closure: &Closure, j: usize) -> Result<()> {
-        self.samples[j] = Sample::new(&self.epoch, rates, closure, j)?;
+    pub(super) fn sample(
+        &mut self,
+        rates: &Rates,
+        closure: &Closure,
+        j: usize,
+        s: usize,
+    ) -> Result<()> {
+        self.samples[s] = Sample::new(&self.epoch, rates, closure, j)?;
         Ok(())
     }
 
@@ -184,18 +208,50 @@ impl MovingMetric {
         (delta, integral.volume)
     }
 }
+// The same ordered 28 doubles serve the native witness and the owner
+// migration. Preserve signed zero and the exact operation order.
+pub(super) type MetricRow = [f64; 28];
+
 impl MovingMetric {
+    pub(super) fn row(&self, i: usize) -> MetricRow {
+        let (m, s) = (&self.integrals[i], &self.samples[i]);
+        let mut v = [0.; 28];
+        v[..3].copy_from_slice(&m.area);
+        v[3] = m.volume;
+        v[4..7].copy_from_slice(&s.geometry.area);
+        v[7] = s.geometry.volume;
+        v[8..13].copy_from_slice(&s.average);
+        for k in 0..3 {
+            v[13 + 5 * k..18 + 5 * k].copy_from_slice(&s.tensor[k]);
+        }
+        v
+    }
+
+    pub(super) fn replace(&mut self, rows: Vec<MetricRow>) {
+        self.integrals = rows
+            .iter()
+            .map(|v| Measure {
+                area: v[..3].try_into().unwrap(),
+                volume: v[3],
+            })
+            .collect();
+        self.samples = rows
+            .iter()
+            .map(|v| Sample {
+                geometry: Measure {
+                    area: v[4..7].try_into().unwrap(),
+                    volume: v[7],
+                },
+                average: v[8..13].try_into().unwrap(),
+                tensor: std::array::from_fn(|k| v[13 + 5 * k..18 + 5 * k].try_into().unwrap()),
+            })
+            .collect();
+    }
+
     pub(super) fn encode(&self, w: &mut mhd_io::Encoder) {
         w.float(self.max_gcl);
-        for (m, s) in self.integrals.iter().zip(&self.samples) {
-            w.floats(&m.area);
-            w.float(m.volume);
-            w.floats(&s.geometry.area);
-            w.float(s.geometry.volume);
-            w.floats(&s.average);
-            for row in &s.tensor {
-                w.floats(row);
-            }
+        for i in 0..self.samples.len() {
+            w.floats(&self.row(i));
         }
     }
 }

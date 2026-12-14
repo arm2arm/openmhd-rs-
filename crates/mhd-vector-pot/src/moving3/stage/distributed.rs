@@ -17,7 +17,10 @@ pub(super) type Solution = (
     bool,
 );
 
-fn owners(mesh: &OperatorMesh3, layout: &dyn Exchange) -> Result<Vec<usize>> {
+pub(super) fn owners(
+    mesh: &OperatorMesh3,
+    layout: &(impl Exchange + ?Sized),
+) -> Result<Vec<usize>> {
     let domain = mesh.domain();
     let sites: Vec<_> = mesh
         .cells()

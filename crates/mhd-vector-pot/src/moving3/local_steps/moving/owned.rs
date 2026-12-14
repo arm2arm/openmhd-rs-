@@ -1,9 +1,10 @@
 //! Rank-local cell clocks on a fixed-incidence moving window. The rollback
-//! parent, geometry, face quadratures, and common-time magnetic solve remain
+//! parent, geometry, and common-time magnetic solve remain
 //! replicated. Only the owner predicts and closes a cell. In particular a
 //! passive cell is never overwritten by the instantaneous predictor.
 use super::*;
 mod balance;
+mod history;
 pub(super) use balance::Placement;
 pub use balance::{BalancePolicy3, BalanceReport3};
 use parallel::{
@@ -11,6 +12,7 @@ use parallel::{
     layout::{Exchange, Layout},
     partition::{Partition, Site},
 };
+use stage::routing::{Incident, Transport};
 
 /// A collective session. All ranks call the same methods in the same order.
 /// The layout is borrowed so a pending ledger cannot be accidentally used
@@ -32,7 +34,8 @@ pub struct Migration3 {
 
 #[derive(Debug)]
 pub(in super::super) struct CellMap {
-    owner: Vec<usize>,
+    pub(in super::super) owner: Vec<usize>,
+    pub(in super::super) incident: Option<Incident>,
     ids: [u8; 32],
     decision: Option<BalanceReport3>,
     pub(in super::super) committed: usize,
@@ -95,6 +98,7 @@ impl CellMap {
         rank: usize,
         layout: &dyn Exchange,
         weighted: bool,
+        routed: bool,
         placement: Option<&Placement>,
     ) -> Result<Self> {
         let mesh = t.metric.epoch.support.geometry();
@@ -163,8 +167,10 @@ impl CellMap {
             }
         }
         layout.agree_bytes(&mhd_io::digest(&[&catalogue.finish()]))?;
+        let incident = routed.then(|| Incident::new(&t.h.schedule.faces, &owner, rank));
         Ok(Self {
             owner,
+            incident,
             ids,
             decision,
             committed: 0,
@@ -233,27 +239,52 @@ impl CellMap {
         Ok((shadow, total))
     }
 
-    pub(super) fn checkpoint(&self, layout: &dyn Exchange, h: &Hierarchy) -> Result<Hierarchy> {
+    pub(super) fn checkpoint(
+        &self,
+        layout: &dyn Exchange,
+        h: &Hierarchy,
+        metric: &MovingMetric,
+        witness: &mut Encoder,
+    ) -> Result<()> {
         let packets = layout.exchange(&self.owner, &|i| {
             let s = self.slot[i].ok_or("checkpoint requested from non-owner")?;
             let mut w = Encoder::new();
             w.floats(&pack(h, i, s));
+            self.write_left(h, metric, i, &mut w)?;
             Ok(w.finish())
         })?;
         if packets.len() != self.owner.len() {
             return Err("incomplete moving checkpoint".into());
         }
         let mut rows = Vec::with_capacity(packets.len());
-        for (i, bytes) in packets.iter().enumerate() {
-            let mut r = Decoder::new(bytes);
+        let mut readers: Vec<_> = packets.iter().map(|b| Decoder::new(b)).collect();
+        for (i, r) in readers.iter_mut().enumerate() {
             let row = r.floats()?;
-            r.finish()?;
             check(h, i, &row)?;
             rows.push(row);
         }
         let mut full = h.clone();
+        let measures = if self.incident.is_some() {
+            let (samples, measures) = self.restore_faces(h, metric, &mut readers)?;
+            full.face_sample = samples;
+            Some(measures)
+        } else {
+            None
+        };
+        for r in readers {
+            r.finish()?;
+        }
         install(&mut full, &rows);
-        Ok(full)
+        full.encode(witness);
+        if let Some(rows) = measures {
+            witness.float(metric.max_gcl);
+            for r in rows {
+                witness.floats(&r);
+            }
+        } else {
+            metric.encode(witness);
+        }
+        Ok(())
     }
 }
 
@@ -264,10 +295,19 @@ impl Trial {
             state.rank,
             layout,
             state.policy.is_some(),
+            state.routed,
             Some(state),
         )?;
         let rows: Vec<_> = map.global.iter().map(|&i| pack(&self.h, i, i)).collect();
         install(&mut self.h, &rows);
+        if let Some(set) = &map.incident {
+            self.metric.retain(&set.ordinals);
+            self.h.face_sample = set
+                .ordinals
+                .iter()
+                .map(|&j| self.h.face_sample[j])
+                .collect();
+        }
         self.map = Some(map);
         Ok(())
     }
@@ -277,7 +317,7 @@ impl MovingSteps3 {
     /// Enter owner-local subcycling from a synchronized state or a verified
     /// native pending restart. Every rank must supply the same initial bytes.
     pub fn distribute<L: Layout>(self, layout: &L) -> Result<DistributedMovingSteps3<'_, L>> {
-        self.enter(layout, None)
+        self.enter(layout, None, false)
     }
 
     /// Begin weighted and retain the accepted owners across mixed windows.
@@ -288,15 +328,28 @@ impl MovingSteps3 {
         layout: &L,
         policy: BalancePolicy3,
     ) -> Result<DistributedMovingSteps3<'_, L>> {
-        self.enter(layout, Some(policy))
+        self.enter(layout, Some(policy), false)
+    }
+
+    /// Route each mixed-window face solution to the two incident owners.
+    /// Use a sparse layout for point-to-point payloads. A missing policy
+    /// starts with equal weights and permits manual redistribution.
+    pub fn distribute_routed<L: Layout>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter(layout, policy, true)
     }
 
     fn enter<L: Layout>(
         mut self,
         layout: &L,
         policy: Option<BalancePolicy3>,
+        routed: bool,
     ) -> Result<DistributedMovingSteps3<'_, L>> {
         let mut setup = Encoder::new();
+        setup.boolean(routed);
         if let Some(p) = policy {
             setup.u64(p.imbalance_percent.into());
             setup.u64(p.change_cost.into());
@@ -305,7 +358,7 @@ impl MovingSteps3 {
             &self.checkpoint_bytes(&[])?,
             &setup.finish(),
         ]))?;
-        let placement = Placement::initial(layout.rank(), policy);
+        let placement = Placement::initial(layout.rank(), policy, routed);
         if let Some(t) = &mut self.active {
             t.distribute(&placement, layout)?;
         }
@@ -332,10 +385,27 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
         self.run.pending_cells()
     }
 
+    /// Pending canonical face samples retained on this rank. Repeated
+    /// incidences of the same periodic face require only one sample.
+    pub fn local_face_samples(&self) -> usize {
+        self.run
+            .active
+            .as_ref()
+            .map_or(0, |t| t.h.face_sample.len())
+    }
+
     pub fn advance(&mut self) -> Result<MovingEvent3> {
         self.placement.committed = 0;
-        self.run
-            .advance_inner(Some(self.layout), None, Some(&mut self.placement))
+        let transport = self
+            .placement
+            .routed
+            .then_some(self.layout as &dyn Transport);
+        self.run.advance_inner(
+            Some(self.layout),
+            None,
+            Some(&mut self.placement),
+            transport,
+        )
     }
 
     /// Counts actual writes at the local mixed-clock close. Fully
@@ -373,7 +443,7 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
             .ok_or("rebalance requires an open moving window")?;
         let old = t.map.as_ref().ok_or("missing moving ledger owners")?;
         let rank = self.layout.rank();
-        let next = CellMap::new(t, rank, self.layout, true, None)?;
+        let next = CellMap::new(t, rank, self.layout, true, self.placement.routed, None)?;
         let plan = HaloPlan::new(old.owner.clone(), next.owner.iter().copied().enumerate())?;
         let incoming = self.layout.halo_rows("moving-ledger", &plan, |i| {
             let s = old.slot[i].ok_or("migration requested from non-owner")?;
@@ -406,6 +476,11 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
             .iter()
             .filter(|&&i| old.owner[i] != rank)
             .count();
+        // All recipients validate both ledgers before either is installed.
+        if let Some((samples, measures)) = old.migrate_faces(self.layout, &t.h, &t.metric, &next)? {
+            t.h.face_sample = samples;
+            t.metric.replace(measures);
+        }
         install(&mut t.h, &rows);
         t.map = Some(next);
         Ok(report)

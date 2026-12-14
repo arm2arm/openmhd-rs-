@@ -1,5 +1,6 @@
 //! Spatial reconstruction and the two reevaluated right-hand sides (S1–S10).
 mod distributed;
+pub(super) mod routing;
 use super::*;
 use crate::auxiliary3::{SmoothVelocity3, VelocitySample3};
 use mhd_core::{FaceCompletion, Primitive, cross, riemann_with_pressure_blend};
@@ -872,6 +873,7 @@ impl StageGeometry<'_> {
             dual_energy,
             None,
             None,
+            None,
             observe,
         )
     }
@@ -887,6 +889,7 @@ impl StageGeometry<'_> {
         dual_energy: Option<(&[f64], crate::dual_energy::DualEnergy)>,
         ranks: Option<&dyn parallel::layout::Exchange>,
         active_faces: Option<&[usize]>,
+        route: Option<routing::Route<'_>>,
         mut observe: impl FnMut(RawPotentialRate3, Vec3),
     ) -> Result<Rates> {
         let g = self.epoch.support.geometry();
@@ -1281,9 +1284,11 @@ impl StageGeometry<'_> {
             Ok((entry, target, sample, fallback, dual, donor_weight > 0.))
         };
         // Face rows in face order; the maps are built once after the commit.
-        let mut face_rows = Vec::with_capacity(mesh.faces().len());
+        let incident = route.map(|r| r.incident);
+        let capacity = incident.map_or(mesh.faces().len(), |x| x.ordinals.len());
+        let mut face_rows = Vec::with_capacity(capacity);
         let mut entropy_rows = Vec::with_capacity(entropy.map_or(0, |_| mesh.faces().len()));
-        let mut solutions = Vec::with_capacity(mesh.faces().len());
+        let mut solutions = Vec::with_capacity(capacity);
         let mut db = vec![[0.; 3]; n];
         let mut face_reconstruction_fallbacks = 0;
         let mut riemann_solves = 0;
@@ -1326,7 +1331,13 @@ impl StageGeometry<'_> {
             face_reconstruction_fallbacks += fallback;
             Ok(())
         };
-        if let Some(layout) = ranks {
+        let mut local_counts = Vec::new();
+        if let Some(route) = route {
+            if entropy.is_some() || active.is_some() || ranks.is_none() {
+                return Err("unsupported routed MHD stage".into());
+            }
+            local_counts = route.visit(mesh, solve_face, scatter)?;
+        } else if let Some(layout) = ranks {
             distributed::visit(mesh, layout, solve_face, scatter)?;
         } else {
             parallel::visit_ordered(
@@ -1348,6 +1359,105 @@ impl StageGeometry<'_> {
                 .map(|(c, &s)| [s / c.volume])
                 .collect()
         });
+        // Rank-local callbacks use only the incidences delivered by the halo.
+        // Keep all MPI calls outside overlap and its Rayon team.
+        let solution = |j: usize| -> Result<&FaceRateSample> {
+            let slot = match incident {
+                Some(set) => set.slot(j).ok_or("missing incident MHD sample")?,
+                None => j,
+            };
+            Ok(&solutions[slot])
+        };
+        let cell_rate = |i: usize| -> Result<_> {
+            let c = &mesh.cells()[i];
+            let kinematics = motion.cell(g.cell_ref(i)?)?;
+            let u = closed.auxiliary.sample(c.centroid)?;
+            let relative = sub(kinematics.centroid_velocity, u.value);
+            let fit = &self.epoch.fits[i];
+            let transport = match &donor {
+                Donor::Linear(limited)
+                    if induction_transport == InductionTransport3::DirectionalUpwind =>
+                {
+                    fit.directional_potential_transport(mesh, i, relative, &a, limited)?
+                }
+                Donor::Linear(limited) => {
+                    fit.potential_transport(mesh, i, relative, &a, limited)?
+                }
+                Donor::CompactPoint(jets) => fit.quadratic_potential_transport(
+                    mesh,
+                    i,
+                    relative,
+                    &a,
+                    jets,
+                    FacePotential::LOW_DISSIPATION_POINT,
+                )?,
+            };
+            let mut emf = [0.; 3];
+            let mut area = 0.;
+            for &(j, _) in &fit.samples {
+                let f = &mesh.faces()[j];
+                let sol = solution(j)?;
+                emf = axpy(
+                    emf,
+                    f.area,
+                    sub(sol.electromotive, cross(u.value, sol.magnetic)),
+                );
+                area += f.area;
+            }
+            let mean_source = cross(sub(u.value, model.reference_velocity), model.mean_field);
+            let rate = RawPotentialRate3 {
+                guide_cleaning: add(phi_grad[i], mean_source),
+                electromotive: emf.map(|x| x / area),
+                distortion: std::array::from_fn(|k| {
+                    (0..3).map(|j| u.jacobian[j][k] * a[i][j]).sum()
+                }),
+                relative_velocity: relative,
+                transport,
+            };
+            let cs2 = model.eos.gamma() * q[i][4] / q[i][0];
+            let radius = (3. * c.volume / (4. * std::f64::consts::PI)).cbrt();
+            let cleaning = crate::gauge::Cleaning::default().bounds(cs2.sqrt(), radius)?;
+            let wave_sum: f64 = fit
+                .samples
+                .iter()
+                .try_fold(0., |sum, &(j, _)| -> Result<_> {
+                    Ok(sum + mesh.faces()[j].area * solution(j)?.max_speed)
+                })?;
+            let mut bound = cleaning
+                .hyperbolic
+                .min(cleaning.diffusive)
+                .min(c.volume / wave_sum);
+            bound = bound.min(fit.transport_time(relative));
+            for k in 0..3 {
+                bound = bound.min(1. / u.jacobian.iter().map(|row| row[k].abs()).sum::<f64>());
+            }
+            // For a common velocity this term is +infinity on every face.
+            if common_velocity.is_none() {
+                for &(j, forward) in &fit.samples {
+                    let (peer, _, _) = side(mesh, i, j, forward);
+                    let dw = sub(velocity[&c.id], velocity[&mesh.cells()[peer].id]);
+                    bound = bound.min(radius / dot(dw, dw).sqrt());
+                }
+            }
+            let div_a: f64 = (0..3).map(|k| a_grad[i][k][k]).sum();
+            let cleaning_rate =
+                crate::gauge::Cleaning::default().rate(state[i].phi, div_a, cs2.sqrt(), radius)?;
+            let physical = std::array::from_fn(|k| {
+                (db[i][k] - kinematics.volume_rate * closed.b[i][k]) / c.volume
+            });
+            Ok((rate, cleaning_rate, physical, 0.3 * bound))
+        };
+
+        let mut collected = None;
+        if let Some(route) = route {
+            let mut rows = route.collect::<KEYED>(mesh, &face_rows, &local_counts, cell_rate)?;
+            if KEYED {
+                face_rows = std::mem::take(&mut rows.published);
+            }
+            riemann_solves = rows.counts.solves;
+            face_reconstruction_fallbacks = rows.counts.fallback;
+            collected = Some(rows);
+        }
         let (maps, cells) = parallel::overlap(
             || {
                 if !KEYED {
@@ -1387,111 +1497,34 @@ impl StageGeometry<'_> {
             },
             || -> Result<_> {
                 let geom_rate = self.magnetic.rate(&self.epoch.support, &a)?;
-                let cell_rate = |i: usize| -> Result<_> {
-                    let c = &mesh.cells()[i];
-                    let kinematics = motion.cell(g.cell_ref(i)?)?;
-                    let u = closed.auxiliary.sample(c.centroid)?;
-                    let relative = sub(kinematics.centroid_velocity, u.value);
-                    let fit = &self.epoch.fits[i];
-                    let transport = match &donor {
-                        Donor::Linear(limited)
-                            if induction_transport == InductionTransport3::DirectionalUpwind =>
-                        {
-                            fit.directional_potential_transport(mesh, i, relative, &a, limited)?
-                        }
-                        Donor::Linear(limited) => {
-                            fit.potential_transport(mesh, i, relative, &a, limited)?
-                        }
-                        Donor::CompactPoint(jets) => fit.quadratic_potential_transport(
-                            mesh,
-                            i,
-                            relative,
-                            &a,
-                            jets,
-                            FacePotential::LOW_DISSIPATION_POINT,
-                        )?,
+                let (raw, chi, target, timestep_limit, cell_timestep_limits) =
+                    if let Some(rows) = collected {
+                        let bound = rows.limits.iter().copied().fold(f64::INFINITY, f64::min);
+                        (rows.raw, rows.chi, rows.target, bound, rows.limits)
+                    } else {
+                        let mut raw = Vec::with_capacity(n);
+                        let mut chi = Vec::with_capacity(n);
+                        let mut target = Vec::with_capacity(n);
+                        let mut cell_timestep_limits = Vec::with_capacity(n);
+                        let mut timestep_limit = f64::INFINITY;
+                        parallel::visit_ordered(
+                            n,
+                            STAGE_BATCH,
+                            STAGE_GRAIN,
+                            cell_rate,
+                            |_, result| -> Result<()> {
+                                let (rate, cleaning_rate, physical, bound) = result?;
+                                timestep_limit = timestep_limit.min(bound);
+                                cell_timestep_limits.push(bound);
+                                chi.push(cleaning_rate);
+                                raw.push(rate.combine(rate.transport));
+                                target.push(physical);
+                                observe(rate, physical);
+                                Ok(())
+                            },
+                        )?;
+                        (raw, chi, target, timestep_limit, cell_timestep_limits)
                     };
-                    let mut emf = [0.; 3];
-                    let mut area = 0.;
-                    for &(j, _) in &fit.samples {
-                        let f = &mesh.faces()[j];
-                        let sol = &solutions[j];
-                        emf = axpy(
-                            emf,
-                            f.area,
-                            sub(sol.electromotive, cross(u.value, sol.magnetic)),
-                        );
-                        area += f.area;
-                    }
-                    let mean_source =
-                        cross(sub(u.value, model.reference_velocity), model.mean_field);
-                    let rate = RawPotentialRate3 {
-                        guide_cleaning: add(phi_grad[i], mean_source),
-                        electromotive: emf.map(|x| x / area),
-                        distortion: std::array::from_fn(|k| {
-                            (0..3).map(|j| u.jacobian[j][k] * a[i][j]).sum()
-                        }),
-                        relative_velocity: relative,
-                        transport,
-                    };
-                    let cs2 = model.eos.gamma() * q[i][4] / q[i][0];
-                    let radius = (3. * c.volume / (4. * std::f64::consts::PI)).cbrt();
-                    let cleaning = crate::gauge::Cleaning::default().bounds(cs2.sqrt(), radius)?;
-                    let wave_sum: f64 = fit
-                        .samples
-                        .iter()
-                        .map(|&(j, _)| mesh.faces()[j].area * solutions[j].max_speed)
-                        .sum();
-                    let mut bound = cleaning
-                        .hyperbolic
-                        .min(cleaning.diffusive)
-                        .min(c.volume / wave_sum);
-                    bound = bound.min(fit.transport_time(relative));
-                    for k in 0..3 {
-                        bound =
-                            bound.min(1. / u.jacobian.iter().map(|row| row[k].abs()).sum::<f64>());
-                    }
-                    // For a common velocity this term is +infinity on every face.
-                    if common_velocity.is_none() {
-                        for &(j, forward) in &fit.samples {
-                            let (peer, _, _) = side(mesh, i, j, forward);
-                            let dw = sub(velocity[&c.id], velocity[&mesh.cells()[peer].id]);
-                            bound = bound.min(radius / dot(dw, dw).sqrt());
-                        }
-                    }
-                    let div_a: f64 = (0..3).map(|k| a_grad[i][k][k]).sum();
-                    let cleaning_rate = crate::gauge::Cleaning::default().rate(
-                        state[i].phi,
-                        div_a,
-                        cs2.sqrt(),
-                        radius,
-                    )?;
-                    let physical = std::array::from_fn(|k| {
-                        (db[i][k] - kinematics.volume_rate * closed.b[i][k]) / c.volume
-                    });
-                    Ok((rate, cleaning_rate, physical, 0.3 * bound))
-                };
-                let mut raw = Vec::with_capacity(n);
-                let mut chi = Vec::with_capacity(n);
-                let mut target = Vec::with_capacity(n);
-                let mut cell_timestep_limits = Vec::with_capacity(n);
-                let mut timestep_limit = f64::INFINITY;
-                parallel::visit_ordered(
-                    n,
-                    STAGE_BATCH,
-                    STAGE_GRAIN,
-                    cell_rate,
-                    |_, result| -> Result<()> {
-                        let (rate, cleaning_rate, physical, bound) = result?;
-                        timestep_limit = timestep_limit.min(bound);
-                        cell_timestep_limits.push(bound);
-                        chi.push(cleaning_rate);
-                        raw.push(rate.combine(rate.transport));
-                        target.push(physical);
-                        observe(rate, physical);
-                        Ok(())
-                    },
-                )?;
                 let raw_curl = self.magnetic.field(&self.epoch.support, &raw)?;
                 let defect: Vec<_> = (0..n)
                     .map(|i| sub(sub(target[i], geom_rate[i]), raw_curl[i]))

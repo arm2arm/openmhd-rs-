@@ -149,7 +149,7 @@ impl MovingSteps3 {
         ranks: Option<&dyn parallel::layout::Exchange>,
         transfers: Option<&mut MovingTransfers3>,
     ) -> Result<MovingEvent3> {
-        self.advance_inner(ranks, transfers, None)
+        self.advance_inner(ranks, transfers, None, None)
     }
 
     fn advance_inner(
@@ -157,6 +157,7 @@ impl MovingSteps3 {
         ranks: Option<&dyn parallel::layout::Exchange>,
         transfers: Option<&mut MovingTransfers3>,
         placement: Option<&mut owned::Placement>,
+        transport: Option<&dyn stage::routing::Transport>,
     ) -> Result<MovingEvent3> {
         if self.is_finished() {
             return Err("moving steps reached their endpoint".into());
@@ -236,6 +237,7 @@ impl MovingSteps3 {
             ranks,
             transfers,
             trial.map.as_mut(),
+            transport,
         )?;
         if let (Some(state), Some(map)) = (placement, trial.map.as_mut()) {
             state.accept(map, event.synchronized);
@@ -293,12 +295,16 @@ impl MovingSteps3 {
             ));
             let mut witness = Encoder::new();
             if let Some(map) = &t.map {
-                map.checkpoint(ranks.ok_or("missing checkpoint layout")?, &t.h)?
-                    .encode(&mut witness);
+                map.checkpoint(
+                    ranks.ok_or("missing checkpoint layout")?,
+                    &t.h,
+                    &t.metric,
+                    &mut witness,
+                )?;
             } else {
                 t.h.encode(&mut witness);
+                t.metric.encode(&mut witness);
             }
-            t.metric.encode(&mut witness);
             w.bytes(&witness.finish());
         }
         Ok(seal(FORMAT, &w.finish()))

@@ -1,0 +1,323 @@
+//! The producer of a Riemann problem need not own either adjacent cell.
+//! Deliver one result per distinct recipient, yet preserve both incidences.
+use super::{FaceRateSample, OperatorMesh3, RawPotentialRate3, Result, Vec3, distributed};
+use mhd_io::{Decoder, Encoder};
+use moving_mesh::parallel::{
+    halo::{HaloPlan, HaloRows},
+    layout::{Exchange, Layout},
+};
+use std::collections::BTreeMap;
+
+/// Canonical face ordinals in this rank's compact sample array. The rank
+/// owning the left endpoint is responsible for serializing a shared sample.
+#[derive(Debug)]
+pub(in super::super) struct Incident {
+    pub ordinals: Vec<usize>,
+    slots: Vec<usize>,
+    left: BTreeMap<usize, Vec<usize>>,
+}
+
+impl Incident {
+    pub fn new(ends: &[[usize; 2]], owner: &[usize], rank: usize) -> Self {
+        let mut ordinals = Vec::new();
+        let mut slots = vec![usize::MAX; ends.len()];
+        let mut left = BTreeMap::<usize, Vec<usize>>::new();
+        for (j, &[l, r]) in ends.iter().enumerate() {
+            if owner[l] == rank {
+                left.entry(l).or_default().push(j);
+            }
+            if owner[l] == rank || owner[r] == rank {
+                slots[j] = ordinals.len();
+                ordinals.push(j);
+            }
+        }
+        Self {
+            ordinals,
+            slots,
+            left,
+        }
+    }
+
+    pub fn left(&self, i: usize) -> &[usize] {
+        self.left.get(&i).map_or(&[], Vec::as_slice)
+    }
+    pub fn slot(&self, j: usize) -> Option<usize> {
+        self.slots.get(j).copied().filter(|&s| s != usize::MAX)
+    }
+}
+
+// Ordinal, dyadic tick, flux (8), EMF (3), B (3), signal speed and flags.
+type Row = [f64; 19];
+type PacketResult<T> = std::result::Result<T, String>;
+
+/// Object-safe view, confined to this solver. No communicator enters
+/// a Rayon closure. Layout's local fallback follows the same routing.
+pub(in super::super) trait Transport: Exchange {
+    fn deliver(
+        &self,
+        plan: &HaloPlan,
+        solve: &(dyn Fn(usize) -> PacketResult<Row> + Send + Sync),
+    ) -> PacketResult<HaloRows<19>>;
+}
+
+impl<L: Layout> Transport for L {
+    fn deliver(
+        &self,
+        plan: &HaloPlan,
+        solve: &(dyn Fn(usize) -> PacketResult<Row> + Send + Sync),
+    ) -> PacketResult<HaloRows<19>> {
+        self.halo_rows("moving-face", plan, solve)
+    }
+}
+
+#[derive(Clone, Copy)]
+pub(in super::super) struct Route<'a> {
+    pub transport: &'a dyn Transport,
+    pub cells: &'a [usize],
+    pub incident: &'a Incident,
+    pub tick: u32,
+}
+
+fn pack(j: usize, tick: u32, solution: distributed::Solution) -> PacketResult<Row> {
+    let (flux, target, sample, fallback, dual, donor) = solution;
+    if dual.is_some() || flux[5..] != target || fallback > 1 {
+        return Err("unsupported routed face solution".into());
+    }
+    let mut row = [0.; 19];
+    row[0] = j as f64;
+    row[1] = f64::from(tick);
+    row[2..10].copy_from_slice(&flux);
+    row[10..13].copy_from_slice(&sample.electromotive);
+    row[13..16].copy_from_slice(&sample.magnetic);
+    row[16] = sample.max_speed;
+    row[17] = fallback as f64;
+    row[18] = f64::from(u8::from(donor));
+    Ok(row)
+}
+
+fn unpack(j: usize, tick: u32, r: Row) -> Result<distributed::Solution> {
+    if r[0] != j as f64
+        || r[1] != f64::from(tick)
+        || !r.iter().all(|v| v.is_finite())
+        || r[16] < 0.
+        || !r[17..].iter().all(|&x| x == 0. || x == 1.)
+    {
+        return Err("invalid moving face halo".into());
+    }
+    Ok((
+        r[2..10].try_into().unwrap(),
+        r[7..10].try_into().unwrap(),
+        FaceRateSample {
+            electromotive: r[10..13].try_into().unwrap(),
+            magnetic: r[13..16].try_into().unwrap(),
+            max_speed: r[16],
+        },
+        r[17] as usize,
+        None,
+        r[18] == 1.,
+    ))
+}
+
+/// These counts are local to the left cell until the cell-rate exchange.
+/// A shared face is counted only once irrespective of where it was solved.
+#[derive(Clone, Copy, Default)]
+pub(super) struct Counts {
+    pub solves: usize,
+    pub fallback: usize,
+}
+
+pub(super) struct CellRates {
+    pub raw: Vec<Vec3>,
+    pub chi: Vec<f64>,
+    pub target: Vec<Vec3>,
+    pub limits: Vec<f64>,
+    pub counts: Counts,
+    pub published: Vec<[f64; 8]>,
+}
+
+impl Route<'_> {
+    pub(super) fn visit(
+        self,
+        mesh: &OperatorMesh3,
+        solve: impl Fn(usize) -> Result<distributed::Solution> + Send + Sync,
+        mut scatter: impl FnMut(usize, Result<distributed::Solution>) -> Result<()>,
+    ) -> Result<Vec<Counts>> {
+        if self.cells.len() != mesh.cells().len() || mesh.faces().len() as u64 > 1 << 53 {
+            return Err("incompatible moving face catalogue".into());
+        }
+        let producers = distributed::owners(mesh, self.transport)?;
+        let plan = HaloPlan::new(
+            producers,
+            mesh.faces().iter().enumerate().flat_map(|(j, f)| {
+                [
+                    (j, self.cells[f.left]),
+                    (j, self.cells[f.right.expect("periodic operator")]),
+                ]
+            }),
+        )?;
+        let tick = self.tick;
+        let rows = self.transport.deliver(&plan, &|j| {
+            pack(j, tick, solve(j).map_err(|e| e.to_string())?)
+        })?;
+        let checked = (|| -> Result<_> {
+            if rows.len() != self.incident.ordinals.len() {
+                return Err("incomplete moving face halo".into());
+            }
+            let mut counts = vec![Counts::default(); self.cells.len()];
+            for ((j, row), &expected) in rows.into_iter().zip(&self.incident.ordinals) {
+                if j != expected {
+                    return Err("misrouted moving face halo".into());
+                }
+                let solution = unpack(j, tick, row)?;
+                let c = &mut counts[mesh.faces()[j].left];
+                c.solves += 1 + usize::from(solution.5);
+                c.fallback += solution.3;
+                scatter(j, Ok(solution))?;
+            }
+            Ok(counts)
+        })();
+        // A bad local payload must stop peers before their next collective.
+        self.transport.agree_bytes(&[u8::from(checked.is_ok())])?;
+        checked
+    }
+
+    /// The common magnetic projection needs one combined raw rate and one
+    /// target per cell. Only a synchronized parent needs the full flux map.
+    pub(super) fn collect<const KEYED: bool>(
+        self,
+        mesh: &OperatorMesh3,
+        faces: &[[f64; 8]],
+        counts: &[Counts],
+        evaluate: impl Fn(usize) -> Result<(RawPotentialRate3, f64, Vec3, f64)> + Send + Sync,
+    ) -> Result<CellRates> {
+        let incident = self.incident;
+        let tick = self.tick;
+        let packets = self.transport.exchange(self.cells, &|i| {
+            let (rate, chi, target, bound) = evaluate(i).map_err(|e| e.to_string())?;
+            let mut w = Encoder::new();
+            w.usize(i);
+            w.u64(u64::from(tick));
+            w.floats(&rate.combine(rate.transport));
+            w.float(chi);
+            w.floats(&target);
+            w.float(bound);
+            w.usize(counts[i].solves);
+            w.usize(counts[i].fallback);
+            if KEYED {
+                for &j in incident.left(i) {
+                    w.usize(j);
+                    w.floats(&faces[incident.slot(j).ok_or("missing outgoing face")?]);
+                }
+            }
+            Ok(w.finish())
+        })?;
+        let n = self.cells.len();
+        if packets.len() != n {
+            return Err("missing moving rate packet".into());
+        }
+        let mut left = vec![0usize; n];
+        for f in mesh.faces() {
+            left[f.left] += 1;
+        }
+        let mut out = CellRates {
+            raw: Vec::with_capacity(n),
+            chi: Vec::with_capacity(n),
+            target: Vec::with_capacity(n),
+            limits: Vec::with_capacity(n),
+            counts: Counts::default(),
+            published: if KEYED {
+                vec![[f64::NAN; 8]; mesh.faces().len()]
+            } else {
+                Vec::new()
+            },
+        };
+        for (i, p) in packets.iter().enumerate() {
+            let mut r = Decoder::new(p);
+            if r.usize()? != i || r.u64()? != u64::from(tick) {
+                return Err("moving rate identity or clock".into());
+            }
+            let a: Vec3 = r.floats()?;
+            let phi = r.float()?;
+            let b: Vec3 = r.floats()?;
+            let limit = r.float()?;
+            let solves = r.usize()?;
+            let fallback = r.usize()?;
+            if !a
+                .iter()
+                .chain(&b)
+                .chain([&phi, &limit])
+                .all(|x| x.is_finite())
+                || limit <= 0.
+                || !(left[i]..=2 * left[i]).contains(&solves)
+                || fallback > left[i]
+            {
+                return Err("invalid moving cell rate".into());
+            }
+            out.raw.push(a);
+            out.chi.push(phi);
+            out.target.push(b);
+            out.limits.push(limit);
+            out.counts.solves += solves;
+            out.counts.fallback += fallback;
+            if KEYED {
+                for _ in 0..left[i] {
+                    let j = r.usize()?;
+                    let row = out
+                        .published
+                        .get_mut(j)
+                        .ok_or("unexpected moving face index")?;
+                    if mesh.faces()[j].left != i || !row[0].is_nan() {
+                        return Err("duplicate or misowned moving flux".into());
+                    }
+                    *row = r.floats()?;
+                    if !row.iter().all(|x| x.is_finite()) {
+                        return Err("nonfinite published moving flux".into());
+                    }
+                }
+            }
+            r.finish()?;
+        }
+        Ok(out)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn incident_slots_deduplicate_endpoints_preserve_images_and_allow_idle_ranks() {
+        let ends = [[1, 1], [0, 2], [0, 2], [1, 2], [3, 0]];
+        let cells = [1, 0, 1, 3];
+        let first = Incident::new(&ends, &cells, 0);
+        assert_eq!(first.ordinals, [0, 3]);
+        assert_eq!(first.left(1), [0, 3]);
+        let second = Incident::new(&ends, &cells, 1);
+        assert_eq!(second.ordinals, [1, 2, 3, 4]);
+        assert_eq!(second.left(0), [1, 2]);
+        assert_eq!(second.slot(0), None);
+        assert_eq!(second.slot(3), Some(2));
+        assert!(Incident::new(&ends, &cells, 2).ordinals.is_empty());
+    }
+    #[test]
+    fn moving_face_payload_rejects_bad_ordinal_clock_flags_and_signal() {
+        let mut row = [0.; 19];
+        row[0] = 27.;
+        row[1] = 128.;
+        row[16] = 0.5;
+        let sol = unpack(27, 128, row).unwrap();
+        assert_eq!(pack(27, 128, sol).unwrap(), row);
+        for (i, x) in [
+            (0, 13.),
+            (1, 127.),
+            (3, f64::INFINITY),
+            (10, f64::NAN),
+            (16, -1.),
+            (17, 2.),
+            (18, 0.5),
+        ] {
+            let mut r = row;
+            r[i] = x;
+            assert!(unpack(27, 128, r).is_err());
+        }
+    }
+}
