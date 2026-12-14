@@ -1,6 +1,6 @@
 # OpenMHD-RS development review
 
-**13 December 2026 UTC · moving MHD, local clocks and gravity**
+**14 December 2026 UTC · M0–M5 first**
 
 The immediate target is a conservative 3D vector-potential MHD step that
 gives the same physical answer with different clocks and rank layouts.
@@ -15,8 +15,11 @@ A production cosmological or galaxy-merger run is premature.
 
 ## Roadmap at a glance
 
-On 13 December 2026 the [roadmap](ROADMAP.md) had **92 of 141 items
-checked**. M0–M5 have 76 checked items out of 92.
+On 14 December 2026 the [roadmap](ROADMAP.md) has **93 of 141 items
+checked**. M0–M5 have 77 of 92 checked (83.7%) and 15 open (16.3%).
+The latest completed item is the [M5 methods and limitations register](CORE_SOLVER_LIMITS.md).
+The [new gauge evidence](../tests/reference/m2c_oblique_wave/b01-gauge-20261214/README.md)
+covers 189 frame windows. The M2 full-period requirement stays open.
 The [disc programme](galaxy/M6_DISC_METHODS.md) and cosmology account
 for the other 49 tasks. A completed measurement can record a failure.
 These counts give no estimate of the remaining computing time.
@@ -28,7 +31,7 @@ These counts give no estimate of the remaining computing time.
 | M2 · 3D moving MHD | 34/39 | 5 | Shared-face curl, evolving gauge, one-box advection, full-period waves and repeated nonlinear neighbour changes. |
 | M3 · MPI and Rayon | 14/16 | 2 | Replace replicated state, distribute global stages and migrate asynchronous owners between ranks. |
 | M4 · refinement, clocks and gravity | 11/15 | 4 | Sustained adaptive collapse, local gravity kicks, work and potential balance, MRI and magnetic collapse. |
-| M5 · release | 1/6 | 5 | Consolidate archives, schedule large runs, report scaling and method limits, verify release notices. |
+| M5 · release | 2/6 | 4 | Consolidate archives, schedule large runs, report scaling and verify release notices. |
 | M6a · razor-thin discs | 0/10 | 10 | Shearing sheet, gauge boundaries, gravity, cooling, transport and comparisons. |
 | M6b · stratified gas and dust | 0/10 | 10 | Stiff drag, dust transport, vertical gravity and settling tests. |
 | C1 · dark matter | 4/10 | 6 | Matched initial conditions, force and time convergence, distributed FFT, power and halo statistics. |
@@ -427,6 +430,19 @@ eight left margin. Those measurements apply to a = 0.59460–0.60601.
 
 ## Implementation order and decisions
 
+The immediate priority is M0–M5. Keep the two accepted references under
+regression tests. Pause expansion of the cosmology, galaxy and disc
+programmes while the following core work is in progress.
+
+| Priority | Work | Evidence needed before advancing |
+| --- | --- | --- |
+| 1 · M2 with M4 gas clocks | Extend both deforming wave families, reproduce the evolving scalar, test field transport and repeat neighbour changes on irregular cells. | Full periods in each required frame, decreasing spatial errors and independent divergence, conservation and contact exposure checks. |
+| 2 · M3 in parallel | Distribute geometry, cell data and global operations. Transfer clocks, passive states and deposits with each owner. | Match serial endpoints and restart across layouts. Report per-rank memory and communication on both nodes. |
+| 3 · M4 gravity and edits | Test joint gas and particle work on short moving trajectories while M2 continues. Then add local kicks, adaptive collapse, MRI and magnetic collapse with the required boundaries. | Positive states, converged energy, momentum and shock heating, reversible restart and less work at matched magnetic accuracy. |
+| Throughout · M5 | Publish small automatic tests, retain failed cases and build the release archive as results arrive. | Repeat the complete matrix, schedule larger tests, measure scaling and check the eventual tag and notices. |
+
+### Measurements and follow-ups
+
 1. **Completed the C03 recovery on one release** ([#9](https://github.com/arm2arm/openmhd-rs-/issues/9),
    [#105](https://github.com/arm2arm/openmhd-rs-/issues/105)). Checked the
    12 fields, spectra, divergence, positivity, budgets, symmetry,
@@ -465,7 +481,11 @@ eight left margin. Those measurements apply to a = 0.59460–0.60601.
    faces. Test paired forces for both species on changing contacts. Compare
    transported corrections and retained sources against a force
    reference refined in time and space before adding expansion.
-5. **Resolve the nonlinear timestep error** in
+5. **Publish the scientific record** under [#16](https://github.com/arm2arm/openmhd-rs-/issues/16)
+   after independent review. Keep numerical changes, validation archives
+   and MPI scaling in separate reviewable changes. Archive closed and
+   failed outcomes together.
+6. **Deferred application work after the core solver.** Resolve the nonlinear timestep error in
    [C1](https://github.com/arm2arm/openmhd-rs-/issues/66). In parallel,
    test the shorter PM clock later in the nonlinear history. Use the
    [first crossing](../benchmarks/cosmology/coupled-box/RESULTS.md#first-crossing)
@@ -473,10 +493,6 @@ eight left margin. Those measurements apply to a = 0.59460–0.60601.
    under spatial refinement. Then compare a matched 3D box,
    baryon fractions, spectra and halo masses. Cooling and star formation
    enter only after those non-radiative controls.
-6. **Publish the scientific record** under [#16](https://github.com/arm2arm/openmhd-rs-/issues/16)
-   after independent review. Keep numerical changes, validation archives
-   and MPI scaling in separate reviewable changes. Archive closed and
-   failed outcomes together.
 
 ## How to shorten the cycle
 
