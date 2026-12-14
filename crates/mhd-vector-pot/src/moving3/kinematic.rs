@@ -204,7 +204,7 @@ impl KinematicStage3 {
         let mesh = self.mesh();
         let n = mesh.cells().len();
         let grad = parallel::map(n, |i| {
-            let fit = &self.curl.fits[i];
+            let fit = self.curl.fit(i)?;
             if self.donor == KinematicDonor3::CompactCurvatureCorrected {
                 self.faces[i].compact_donor_slopes(fit, potential)
             } else {
@@ -231,7 +231,7 @@ impl KinematicStage3 {
         let jets = PotentialJet::limited_face_jets(
             mesh,
             &self.faces,
-            &self.curl.fits,
+            self.curl.full_fits()?,
             potential,
             sampling,
         )?;

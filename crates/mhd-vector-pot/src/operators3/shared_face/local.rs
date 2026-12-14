@@ -1,0 +1,214 @@
+use super::*;
+
+// A mixed-clock rank needs only some current least-squares coefficients.
+// The accepted state already stores the complete ordered topology. Keep
+// its arc solely for ownership and support checks, never for evaluation.
+pub(super) struct Cut {
+    parent: Arc<[MeshFit3]>,
+    slots: Vec<usize>,
+    donors: Vec<bool>,
+    targets: Vec<usize>,
+}
+
+impl SharedFaceCurl3 {
+    pub(crate) fn for_cells(
+        mesh: OperatorMesh3,
+        covariances: Vec<Tensor3>,
+        parent: &Self,
+        ids: &[usize],
+        traces: &[usize],
+    ) -> Result<Self, FitError3> {
+        let n = mesh.cells().len();
+        let bad =
+            |v: &[usize]| v.windows(2).any(|p| p[0] >= p[1]) || v.last().is_some_and(|&i| i >= n);
+        if bad(ids)
+            || bad(traces)
+            || parent.cut.is_some()
+            || parent.fits.len() != n
+            || parent.fits.iter().any(|f| f.rings == 0)
+            || mesh.domain().boundary != Boundary3::Periodic
+            || covariances.len() != mesh.faces().len()
+            || !mesh
+                .cells()
+                .iter()
+                .zip(parent.mesh.cells())
+                .all(|(a, b)| a.id == b.id)
+        {
+            return Err(FitError3::InvalidSample);
+        }
+        for (cov, face) in covariances.iter().zip(mesh.faces()) {
+            validate_face_covariance(cov, face)?;
+        }
+        let mut owned = vec![false; n];
+        for &i in ids {
+            owned[i] = true;
+        }
+        let expand = |selected: &[bool]| -> Result<_, FitError3> {
+            let mut plus = selected.to_vec();
+            for f in mesh.faces() {
+                let r = f.right.ok_or(FitError3::UnsupportedBoundary)?;
+                if selected[f.left] || selected[r] {
+                    plus[f.left] = true;
+                    plus[r] = true;
+                }
+            }
+            Ok(plus)
+        };
+        // Raw transport uses both face donors. Their smooth limiter
+        // also reads the slopes of each donor's own neighbours.
+        let donors = expand(&owned)?;
+        let mut keep = expand(&donors)?;
+        for &i in traces {
+            keep[i] = true;
+        }
+        // A transpose column can be used even if neither endpoint is local.
+        for (i, fit) in parent.fits.iter().enumerate() {
+            if fit.owners.iter().any(|&j| owned[j]) {
+                keep[i] = true;
+            }
+        }
+        let mut slots = vec![usize::MAX; n];
+        let mut selected = Vec::new();
+        for (i, present) in keep.into_iter().enumerate() {
+            if present {
+                slots[i] = selected.len();
+                selected.push(i);
+            }
+        }
+        let fits = parallel::map_indexed(selected.len(), std::num::NonZeroUsize::MIN, |s| {
+            let i = selected[s];
+            let fresh = mesh.fit(i, FitOrder3::Quadratic)?;
+            let old = &parent.fits[i];
+            if old.rings != fresh.rings
+                || old.owners != fresh.owners
+                || !old.fit.samples().iter().map(|s| s.key).eq(fresh
+                    .fit
+                    .samples()
+                    .iter()
+                    .map(|s| s.key))
+            {
+                return Err(FitError3::InvalidSample);
+            }
+            Ok(fresh)
+        })
+        .into_iter()
+        .collect::<Result<_, _>>()?;
+        Ok(Self {
+            mesh,
+            covariances,
+            fits,
+            cut: Some(Box::new(Cut {
+                parent: Arc::clone(&parent.fits),
+                slots,
+                donors,
+                targets: ids.to_vec(),
+            })),
+        })
+    }
+
+    pub(crate) fn fit_count(&self) -> usize {
+        self.fits.len()
+    }
+
+    pub(crate) fn targets(&self) -> Option<&[usize]> {
+        self.cut.as_ref().map(|cut| cut.targets.as_slice())
+    }
+
+    pub(crate) fn donor(&self, i: usize) -> bool {
+        self.cut.as_ref().is_none_or(|cut| cut.donors[i])
+    }
+
+    pub(crate) fn full_fits(&self) -> Result<&[MeshFit3], FitError3> {
+        if self.cut.is_some() {
+            return Err(FitError3::InvalidSample);
+        }
+        Ok(&self.fits)
+    }
+
+    fn topology(&self) -> &[MeshFit3] {
+        self.cut.as_ref().map_or(&self.fits, |cut| &cut.parent)
+    }
+
+    pub(crate) fn owners(&self, i: usize) -> &[usize] {
+        &self.topology()[i].owners
+    }
+
+    pub(crate) fn same_stencils(&self, next: &Self, smooth_cutoff: bool) -> bool {
+        let a = self.topology();
+        let b = next.topology();
+        if smooth_cutoff {
+            return a.len() == b.len() && a.iter().chain(b).all(|fit| fit.rings == 0);
+        }
+        std::ptr::eq(a, b)
+            || (a.len() == b.len()
+                && a.iter().zip(b).all(|(a, b)| {
+                    a.rings == b.rings
+                        && a.fit.samples().iter().map(|s| s.key).eq(b
+                            .fit
+                            .samples()
+                            .iter()
+                            .map(|s| s.key))
+                }))
+    }
+
+    pub(crate) fn local_fit(&self, i: usize) -> Option<&MeshFit3> {
+        self.fits.get(match &self.cut {
+            Some(cut) => *cut.slots.get(i)?,
+            None => i,
+        })
+    }
+
+    pub(crate) fn fit(&self, i: usize) -> Result<&MeshFit3, FitError3> {
+        self.local_fit(i).ok_or(FitError3::InvalidSample)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use moving_mesh::three_d::{Domain3, Generator3, HalfSpaceOracle3, Image3, fit::SampleKey3};
+
+    #[test]
+    fn only_a_matching_complete_parent_can_supply_stencil_keys() -> Result<(), FitError3> {
+        let sites = (0..64)
+            .map(|i| Generator3 {
+                id: SampleKey3::from_words(9, i, Image3::ZERO).owner,
+                position: [i % 4, (i / 4) % 4, i / 16].map(|j| (j as f64 + 0.5) / 4.),
+                winding: Image3::ZERO,
+            })
+            .collect::<Vec<_>>();
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let product = HalfSpaceOracle3::try_supported_product(domain, &sites)
+            .unwrap()
+            .unwrap();
+        let mut op = SharedFaceCurl3::from_validated(product.geometry())?;
+        let cut = |parent: &SharedFaceCurl3| {
+            SharedFaceCurl3::for_cells(
+                parent.mesh.clone(),
+                parent.covariances.clone(),
+                parent,
+                &[0],
+                &[],
+            )
+        };
+        let part = cut(&op)?;
+        assert!(cut(&part).is_err());
+        assert_eq!(part.owners(0), op.owners(0));
+        assert!(op.same_stencils(&part, false));
+        // Change just the parent ring choice, then just the real-owner
+        // mapping. Neither defect may be masked by a successful new fit.
+        let original = op.fits[0].rings;
+        Arc::make_mut(&mut op.fits)[0].rings = original + 1;
+        assert!(cut(&op).is_err());
+        let target = &mut Arc::make_mut(&mut op.fits)[0];
+        target.rings = original;
+        target.owners[0] = (target.owners[0] + 1) % sites.len();
+        assert!(cut(&op).is_err());
+        assert_ne!(op.owners(0), part.owners(0));
+        Ok(())
+    }
+}

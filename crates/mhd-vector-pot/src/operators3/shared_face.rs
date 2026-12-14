@@ -9,14 +9,18 @@ use moving_mesh::three_d::{
     fit::{FitError3, FitOrder3, ScalarJet3},
     operator_mesh::{MeshFit3, MetricRadius3, MetricSupport3, OperatorFace3, OperatorMesh3},
 };
-use std::collections::BTreeMap;
+use std::{collections::BTreeMap, sync::Arc};
+
+mod local;
+use local::Cut;
 
 /// Centroid point samples of A map to volume averages of B. Covariances are
 /// surface-average central second moments in physical coordinates.
 pub struct SharedFaceCurl3 {
     mesh: OperatorMesh3,
     covariances: Vec<Tensor3>,
-    pub(crate) fits: Vec<MeshFit3>,
+    fits: Arc<[MeshFit3]>,
+    cut: Option<Box<Cut>>,
 }
 
 pub(super) fn face_basis(d: Vec3, c: &Tensor3) -> [f64; 10] {
@@ -188,6 +192,7 @@ impl SharedFaceCurl3 {
             mesh,
             covariances,
             fits,
+            cut: None,
         })
     }
 
@@ -226,7 +231,10 @@ impl SharedFaceCurl3 {
         }
         let mut weights = BTreeMap::<usize, f64>::new();
         for (owner, basis) in self.sides(face) {
-            let f = &self.fits[owner];
+            if columns.is_some_and(|c| !self.owners(owner).iter().any(|&j| c[j])) {
+                continue;
+            }
+            let f = self.fit(owner)?;
             let base = f.owners[0];
             let keep_base = columns.is_none_or(|c| c[base]);
             if keep_base {
@@ -260,7 +268,7 @@ impl SharedFaceCurl3 {
     }
 
     pub fn face_values(&self, a: &[Vec3]) -> Result<Vec<Vec3>, FitError3> {
-        if a.len() != self.fits.len() || !finite(a) {
+        if self.cut.is_some() || a.len() != self.fits.len() || !finite(a) {
             return Err(FitError3::InvalidSample);
         }
         let jets = parallel::map(self.fits.len(), |i| self.jet(i, |j| a[j]))
@@ -275,7 +283,7 @@ impl SharedFaceCurl3 {
     }
 
     fn jet(&self, i: usize, value: impl Fn(usize) -> Vec3) -> Result<[[f64; 10]; 3], FitError3> {
-        let f = &self.fits[i];
+        let f = self.fit(i)?;
         let sample = |k: usize| {
             f.fit
                 .apply(&f.owners.iter().map(|&j| value(j)[k]).collect::<Vec<_>>())
@@ -308,7 +316,8 @@ impl SharedFaceCurl3 {
                 }
                 for end in [f.left, r] {
                     if let std::collections::btree_map::Entry::Vacant(slot) = jets.entry(end) {
-                        if self.fits[end]
+                        if self
+                            .fit(end)?
                             .owners
                             .iter()
                             .any(|&p| slots[p] >= rows.len())
@@ -346,7 +355,8 @@ impl SharedFaceCurl3 {
         partition: &parallel::partition::Partition,
         layout: &L,
     ) -> Result<Vec<Vec3>, String> {
-        let compatible = a.len() == self.fits.len() && partition.ranks() == layout.ranks();
+        let compatible =
+            self.cut.is_none() && a.len() == self.fits.len() && partition.ranks() == layout.ranks();
         layout.agree(&[u8::from(compatible)])?;
         if !compatible {
             return Err("invalid distributed curl input".into());
@@ -410,7 +420,7 @@ impl SharedFaceCurl3 {
 
     /// Euclidean transpose. The test vector carries no implicit volume weight.
     pub fn transpose(&self, b: &[Vec3]) -> Result<Vec<Vec3>, FitError3> {
-        if b.len() != self.fits.len() || !finite(b) {
+        if self.cut.is_some() || b.len() != self.fits.len() || !finite(b) {
             return Err(FitError3::InvalidSample);
         }
         super::scatter::local(b.len(), self.mesh.faces().len(), |j| {
@@ -444,7 +454,11 @@ impl SharedFaceCurl3 {
         partition: &parallel::partition::Partition,
         layout: &L,
     ) -> Result<Vec<Vec3>, String> {
-        if b.len() != self.fits.len() || !finite(b) || partition.ranks() != layout.ranks() {
+        if self.cut.is_some()
+            || b.len() != self.fits.len()
+            || !finite(b)
+            || partition.ranks() != layout.ranks()
+        {
             return Err("invalid distributed curl transpose input".into());
         }
         let owners = self.face_owners(partition)?;
@@ -480,6 +494,7 @@ impl SharedFaceCurl3 {
             .collect())
     }
     pub fn gram_diagonal(&self) -> Result<Vec<Vec3>, FitError3> {
+        self.full_fits()?;
         super::scatter::local(self.fits.len(), self.fits.len(), |i| self.gram_cell(i))
     }
     pub fn gram_diagonal_on<L: parallel::layout::Layout>(
@@ -487,7 +502,7 @@ impl SharedFaceCurl3 {
         partition: &parallel::partition::Partition,
         layout: &L,
     ) -> Result<Vec<Vec3>, String> {
-        if partition.ranks() != layout.ranks() {
+        if self.cut.is_some() || partition.ranks() != layout.ranks() {
             return Err("invalid Gram diagonal partition".into());
         }
         let owners = self.cell_owners(partition)?;

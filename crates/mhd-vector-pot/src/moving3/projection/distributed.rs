@@ -21,7 +21,7 @@ pub(super) fn subscriptions(
     let mut outputs = Vec::new();
     let mut peers = Vec::new();
     let mut sources = Vec::new();
-    for (i, fit) in field.fits.iter().enumerate() {
+    for i in 0..cells.len() {
         outputs.clear();
         for &(j, _) in mesh.incidences(i) {
             let f = &mesh.faces()[j];
@@ -39,7 +39,7 @@ pub(super) fn subscriptions(
         peers.sort_unstable();
         peers.dedup();
         sources.clear();
-        for &j in &fit.owners {
+        for &j in field.owners(i) {
             row[j].extend_from_slice(&peers);
             sources.push(cells[j]);
         }

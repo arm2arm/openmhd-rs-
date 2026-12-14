@@ -93,6 +93,19 @@ impl MovingSharedFaceCurl3 {
         Self::assemble_for(support, motion, true, Some(departure), None)
     }
 
+    /// The selected quadratic map is built from this support before entry.
+    pub(crate) fn assemble_local(
+        support: &SupportedGeometry3,
+        motion: &PrescribedPolygonRates3,
+        targets: &[usize],
+        field: SharedFaceCurl3,
+    ) -> Result<Self, FitError3> {
+        if field.targets() != Some(targets) {
+            return Err(FitError3::InvalidSample);
+        }
+        Self::assemble_with(support, motion, None, |_| Ok(field), Some(targets))
+    }
+
     /// The field fit remains common. Restrict only the geometric derivative
     /// on a transient mixed-clock epoch. A restricted map cannot be applied
     /// as a full operator, even for an empty or accidentally complete cut.
@@ -142,7 +155,7 @@ impl MovingSharedFaceCurl3 {
             });
             let mut weights = BTreeMap::<usize, Vec3>::new();
             for (i, center) in [(l, c_left), (r, c_right)] {
-                let fit = &map.field.fits[i];
+                let fit = map.field.fit(i)?;
                 let base = fit.owners[0];
                 let basis = centered_moment_rates(&birth.rates, center);
                 let coefficients = fit.fit.coefficients();
@@ -229,11 +242,11 @@ impl MovingSharedFaceCurl3 {
             .collect::<Result<Vec<_>, _>>()?;
         let mut rows =
             vec![BTreeMap::<usize, Vec3>::new(); targets.map_or(cells.len(), <[usize]>::len)];
-        let relative: Vec<Vec<Vec3>> = field
-            .fits
-            .iter()
-            .enumerate()
-            .map(|(i, f)| {
+        let relative: Vec<Vec<Vec3>> = (0..cells.len())
+            .map(|i| {
+                let Some(f) = field.local_fit(i) else {
+                    return Vec::new();
+                };
                 f.owners
                     .iter()
                     .map(|&owner| sub(cells[owner].centroid_velocity, cells[i].centroid_velocity))
@@ -263,7 +276,7 @@ impl MovingSharedFaceCurl3 {
                     .into_iter()
                     .zip([mesh.cells()[l].centroid, mesh.lifted(r, f.right_image)])
                 {
-                    let fit = &field.fits[i];
+                    let fit = field.fit(i)?;
                     let db = basis_rate(
                         sub(f.centroid, center),
                         sub(rate.centroid_velocity, cells[i].centroid_velocity),
