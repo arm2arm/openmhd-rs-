@@ -7,7 +7,7 @@ force mesh is stationary in the laboratory frame.
 
 ## Replaying the evidence
 
-At the repository root, the first three Python commands use Python's standard
+At the repository root, the first four Python commands use Python's standard
 library. The full numerical checks use Python 3.11 and NumPy 1.26.4.
 Matplotlib is needed only for the figure.
 
@@ -15,6 +15,7 @@ Matplotlib is needed only for the figure.
 d=benchmarks/m4/adaptation/volume/work/flux/refine
 python3 -B "$d/first.py"
 python3 -B "$d/archive.py"
+python3 -B "$d/test_forces.py" -v
 python3 -B "$d/test_slurm.py" -v
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 python3 -B "$d/test_mesh.py" -v
@@ -22,6 +23,7 @@ python3 -B "$d/test_controls.py" -v
 python3 -B "$d/test_sampling.py" -v
 python3 -B "$d/first.py" --replay
 python3 -B "$d/archive.py" --replay
+python3 -B "$d/test_refinement.py" -v
 python3 -B "$d/plot_refinement.py" refinement.png
 ```
 
@@ -42,6 +44,10 @@ records to reconstruct the two kicks, drift, conservative transfers,
 magnetic pressure and energy terms. The 3-D Fourier arrays are indexed
 z, y, x. Components of vectors are ordered x, y, z. Use the same
 axis convention in the zero derivative at the Nyquist frequency.
+[The force test](FORCES.md) predicts the signed accelerations from the
+two lattices at the initial instant. The last test reconstructs each REANA input record, including the
+predecessor report, and verifies its hash. It also tests rejection
+of incorrect face counts, ticks and a damaged continuation.
 
 ## Running new trajectories
 
