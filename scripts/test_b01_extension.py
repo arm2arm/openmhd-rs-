@@ -2,7 +2,8 @@
 from copy import deepcopy
 import unittest
 
-from check_b01_extension import DEFAULT, THROUGH, checked, comparison, packets, prefix, verify
+from check_b01_extension import (DEFAULT, SERIES, THROUGH, checked, comparison, packets,
+                                 prefix, verified_prefix, verify)
 
 
 class ExtensionTests(unittest.TestCase):
@@ -20,6 +21,37 @@ class ExtensionTests(unittest.TestCase):
             self.assertEqual(frame["stages"], old["stages"]+frame["added_stages"])
             self.assertGreaterEqual(frame["added_stages"], 4*256*2)
             self.assertLessEqual(frame["max_new_drift"], 1e-9)
+
+    def test_joined_archive(self):
+        histories, record = verified_prefix(40)
+        self.assertEqual(record["after"], THROUGH)
+        self.assertEqual(len(record["files"]), 14)
+        jobs = {row["job"] for frame in histories.values() for row in frame["windows"]}
+        self.assertEqual(len(jobs), 6 * 40)
+        for label, frame in histories.items():
+            stages = 2*sum(w["accepted_steps"] for w in frame["windows"])
+            self.assertEqual(record["frames"][label]["stages"], stages)
+            self.assertEqual(frame["windows"][-1]["window"], 40)
+
+    def test_reject_broken_join(self):
+        earlier, record = verified_prefix(THROUGH)
+        frames, checks, pins = packets(SERIES[40], 40, after=THROUGH)
+        for fault in ("prefix", "duplicated_job", "checkpoint", "review", "missing_comparison"):
+            with self.subTest(fault=fault):
+                changed, evidence = dict(frames), dict(checks)
+                label = "standing-0"
+                data = changed[label] = deepcopy(frames[label])
+                first = data["windows"][0]
+                if fault == "prefix":
+                    data["prefix"] = self.record["frames"][label]["packet"]
+                elif fault == "duplicated_job":
+                    first["job"] = earlier[label]["windows"][-1]["job"]
+                elif fault == "missing_comparison":
+                    evidence.pop(("standing", THROUGH+1))
+                else:
+                    first["parent_"+fault] = earlier[label]["windows"][-2][fault]["sha256"]
+                with self.assertRaises(ValueError):
+                    verify(earlier, record, changed, evidence, pins, 40, after=THROUGH)
 
     def test_parent_review_job_and_build(self):
         for fault in ("checkpoint", "review", "comparison", "duplicate", "solver", "period", "missing"):
