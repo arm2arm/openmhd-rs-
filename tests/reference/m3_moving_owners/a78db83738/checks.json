@@ -1,0 +1,197 @@
+{
+  "binaries": {
+    "driver": "3a58e70757fa490feaa936d8e0f15c5eef568cb882596254f2716fadc31b7ec3",
+    "faults": "935bd11ae1ea4554e857293e7302680e21a471cecda721f3b52fbbb4b98beb99"
+  },
+  "build": {
+    "job": 2159,
+    "passed": 26
+  },
+  "controls": {
+    "2160": [
+      "direct",
+      "PASSED 0 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 1 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 2 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 3 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "COMPLETE 2160"
+    ],
+    "2161": [
+      "relay",
+      "PASSED 0 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 1 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 2 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 3 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "COMPLETE 2161"
+    ]
+  },
+  "images": {
+    "job": 2175,
+    "sha256": "1a39cd45173858ed087e8398008a388130f88ba75bad6ec36ce7eac2da818bb3"
+  },
+  "jobs": {
+    "2162": {
+      "sha256": "1b0517ca1f35654da6d6136a8bc66c5de4413cd58da43c6c01c98ba2c6b031b0",
+      "summary": {
+        "direct": {
+          "actions": 1678,
+          "advance_bytes": 406487508,
+          "corner_count": 64,
+          "cross_bytes": 160524192,
+          "direct_bytes": 160524192,
+          "forwarded_bytes": 0,
+          "max_advance_seconds": 5.982156105,
+          "max_vector_seconds": 0.206659962,
+          "peak_kib": 215804,
+          "products": 4938,
+          "ranks": 16,
+          "seconds": 9.372336782995262,
+          "trials": 1,
+          "unique_bytes": 40594176,
+          "vector_bytes": 363253440
+        },
+        "forced": {
+          "max_advance_seconds": 5.485597388,
+          "peak_kib": 54780,
+          "ranks": 1,
+          "seconds": 6.472109102003742,
+          "trials": 1
+        },
+        "relay": {
+          "actions": 1678,
+          "advance_bytes": 406487508,
+          "corner_count": 64,
+          "cross_bytes": 40594176,
+          "direct_bytes": 160524192,
+          "forwarded_bytes": 119930016,
+          "max_advance_seconds": 5.94302157,
+          "max_vector_seconds": 0.175562805,
+          "peak_kib": 216140,
+          "products": 4938,
+          "ranks": 16,
+          "seconds": 9.263727967001614,
+          "trials": 1,
+          "unique_bytes": 40594176,
+          "vector_bytes": 363253440
+        }
+      }
+    },
+    "2163": {
+      "sha256": "e3bd8420a63c6782439c634971d7ae5463cb97bf851852d0e3aef41f6f088137",
+      "summary": {
+        "forced": {
+          "max_advance_seconds": 50.457907563,
+          "peak_kib": 360452,
+          "ranks": 1,
+          "seconds": 54.69448968300276,
+          "trials": 1
+        }
+      }
+    },
+    "2164": {
+      "sha256": "6f4bd4ab3e583ad29d9be44a76ac86e333f47920a5e30ee22e0d00a0f3586dc2",
+      "summary": {
+        "direct": {
+          "actions": 4788,
+          "advance_bytes": 1991778644,
+          "corner_count": 64,
+          "cross_bytes": 1013064192,
+          "direct_bytes": 1013064192,
+          "forwarded_bytes": 0,
+          "max_advance_seconds": 49.799047975,
+          "max_vector_seconds": 0.90912244,
+          "peak_kib": 519844,
+          "products": 14268,
+          "ranks": 4,
+          "seconds": 56.23360699100158,
+          "trials": 3,
+          "unique_bytes": 724405248,
+          "vector_bytes": 1592220672
+        },
+        "relay": {
+          "actions": 4788,
+          "advance_bytes": 1991778644,
+          "corner_count": 64,
+          "cross_bytes": 724405248,
+          "direct_bytes": 1013064192,
+          "forwarded_bytes": 288658944,
+          "max_advance_seconds": 49.888804369,
+          "max_vector_seconds": 0.918811761,
+          "peak_kib": 520092,
+          "products": 14268,
+          "ranks": 4,
+          "seconds": 56.33637212400208,
+          "trials": 3,
+          "unique_bytes": 724405248,
+          "vector_bytes": 1592220672
+        },
+        "stencil": {
+          "advance_bytes": 60664612,
+          "corner_count": 64,
+          "max_advance_seconds": 55.806928836,
+          "peak_kib": 519124,
+          "ranks": 4,
+          "seconds": 62.39389510299952,
+          "trials": 3
+        }
+      }
+    },
+    "2165": {
+      "sha256": "7a4f46087a743621e9d214e6a8a6cab04cbb73e3480ff587d6a3dd18d0d030a7",
+      "summary": {
+        "direct": {
+          "actions": 4788,
+          "advance_bytes": 4375015652,
+          "corner_count": 64,
+          "cross_bytes": 1392963264,
+          "direct_bytes": 1392963264,
+          "forwarded_bytes": 0,
+          "max_advance_seconds": 49.505029207,
+          "max_vector_seconds": 0.7751066369999999,
+          "peak_kib": 528596,
+          "products": 14268,
+          "ranks": 16,
+          "seconds": 56.42964820500492,
+          "trials": 3,
+          "unique_bytes": 724405248,
+          "vector_bytes": 3770952192
+        },
+        "relay": {
+          "actions": 4788,
+          "advance_bytes": 4375015652,
+          "corner_count": 64,
+          "cross_bytes": 724405248,
+          "direct_bytes": 1392963264,
+          "forwarded_bytes": 668558016,
+          "max_advance_seconds": 49.529286206,
+          "max_vector_seconds": 0.764386727,
+          "peak_kib": 526748,
+          "products": 14268,
+          "ranks": 16,
+          "seconds": 56.44300410900178,
+          "trials": 3,
+          "unique_bytes": 724405248,
+          "vector_bytes": 3770952192
+        },
+        "stencil": {
+          "advance_bytes": 251083652,
+          "corner_count": 64,
+          "max_advance_seconds": 62.073870258,
+          "peak_kib": 521020,
+          "ranks": 16,
+          "seconds": 69.04227342699596,
+          "trials": 3
+        }
+      }
+    }
+  },
+  "plan": "ff0f12abf49b43194a70a44ae3f0d2dc7ddc2d53",
+  "runner_commit": "19407cda34f7eddf67e7c3e03494a98ff78313c8",
+  "source": "a78db83738284e3f0d3e6e83a006541f032bf67e",
+  "tools": {
+    "benchmarks/cosmology/planar-gas/slurm/affinity.py": "4708009147c30a053045527737d739bced9e4e5d3f850135b691572b2e59b8de",
+    "benchmarks/m4/moving-bins/owners/projection/relay/analyze.py": "2e0fed94ebd21ce55521ca018e8a514cb0269fa2e52b41fe5d9d7bb9df254286",
+    "benchmarks/m4/moving-bins/owners/projection/relay/images.py": "07371847264cc39f5eb88a40b632120ddc36c7f56bfff4eb837cf61fed28de35",
+    "benchmarks/m4/moving-bins/owners/projection/relay/run.py": "7b7ef9a9c70a1597278073712a1a0155c5cb3774cec3eaa28d91f8e94e6353b3"
+  }
+}
