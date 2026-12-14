@@ -1,0 +1,782 @@
+{
+  "binaries": {
+    "driver": "91e10e966af964f91bc2ed4d5eee8f6886cca3f1d50238a91f613cb15f56f76f",
+    "faults": "3d573291bff84ebc940e9d3cc8d8ce1b628439dddde2e6d685cba187eb7cb187"
+  },
+  "build": {
+    "job": 2180,
+    "library_passed": 169,
+    "logs": {
+      "library.log": "c5a574590bad39c14c0942254727190e055c0033feea11bf673b0d3f63f7a231",
+      "mpi-lint.log": "b2bfa0a992d2e86125b7dd0ddd462b2fe88cee60839d0e1f3198325535009dcc",
+      "mpi-tests.log": "6af76a941b9cebefdb06e6ba335d5951f4f8439994d8bc77cd36b1c198f3d0ce"
+    },
+    "passed": 26
+  },
+  "controls": {
+    "2181": [
+      "direct",
+      "METRIC 0 field mean action retry",
+      "METRIC 1 field mean action retry",
+      "METRIC 2 field mean action retry",
+      "METRIC 3 field mean action retry",
+      "PASSED 0 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 1 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 2 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 3 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "COMPLETE 2181"
+    ],
+    "2182": [
+      "relay",
+      "METRIC 0 field mean action retry",
+      "METRIC 1 field mean action retry",
+      "METRIC 2 field mean action retry",
+      "METRIC 3 field mean action retry",
+      "PASSED 0 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 1 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 2 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "PASSED 3 idle summary row column product sum gas fold field moment face rate history writer retry",
+      "COMPLETE 2182"
+    ]
+  },
+  "images": {
+    "job": 2189,
+    "sha256": "f2e6777d2d53ad8151bb6845b227a5639bb5afbb90ad8dd3054a58f51d3a471f"
+  },
+  "jobs": {
+    "2183": {
+      "sha256": "bc4547b967e15d5a307fbb2fd38bfb3b9b2bfe13d61e7b3f6f28f395c6b585b2",
+      "summary": {
+        "measured": {
+          "actions": 1678,
+          "advance_bytes": 250114996,
+          "corner_count": 64,
+          "correction": 0.248763098,
+          "field_bytes": 0,
+          "geometry": 5.190287653,
+          "intermediate_rows": 49152,
+          "max_advance_seconds": 5.806476318,
+          "opening": 0.092567991,
+          "peak_kib": 211572,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            },
+            {
+              "changed": 416,
+              "peak": 96,
+              "previous": 192,
+              "proposed": 96
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.20502378,
+          "prediction_bytes": 4990372,
+          "products": 4938,
+          "ranks": 8,
+          "rates": 0.155272206,
+          "seconds": 8.875854802994581,
+          "total_bytes": 255767716,
+          "trials": 1,
+          "vector_bytes": 219724032
+        },
+        "metric": {
+          "actions": 1678,
+          "advance_bytes": 251464356,
+          "corner_count": 64,
+          "correction": 0.249319054,
+          "field_bytes": 1349360,
+          "geometry": 2.755982278,
+          "intermediate_rows": 6144,
+          "max_advance_seconds": 3.342896027,
+          "opening": 0.062593995,
+          "peak_kib": 238056,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            },
+            {
+              "changed": 416,
+              "peak": 96,
+              "previous": 192,
+              "proposed": 96
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.112253856,
+          "prediction_bytes": 6339732,
+          "products": 4938,
+          "ranks": 8,
+          "rates": 0.149742344,
+          "seconds": 6.424874112999532,
+          "total_bytes": 257117076,
+          "trials": 1,
+          "vector_bytes": 219724032
+        },
+        "metric-force": {
+          "actions": 1678,
+          "advance_bytes": 252297684,
+          "corner_count": 64,
+          "correction": 0.24311168,
+          "field_bytes": 1335200,
+          "geometry": 2.683404165,
+          "intermediate_rows": 6144,
+          "max_advance_seconds": 3.261874132,
+          "opening": 0.062688405,
+          "peak_kib": 231556,
+          "prediction": 0.105287653,
+          "prediction_bytes": 6309540,
+          "products": 4938,
+          "ranks": 8,
+          "rates": 0.147813093,
+          "seconds": 6.524911344997236,
+          "total_bytes": 317218260,
+          "trials": 1,
+          "vector_bytes": 221001600
+        },
+        "serial": {
+          "max_advance_seconds": 5.551093801,
+          "peak_kib": 54812,
+          "ranks": 1,
+          "seconds": 6.578126825996151,
+          "trials": 1
+        },
+        "team": {
+          "actions": 1678,
+          "advance_bytes": 250114996,
+          "corner_count": 64,
+          "correction": 0.243495452,
+          "field_bytes": 0,
+          "geometry": 2.865404136,
+          "intermediate_rows": 49152,
+          "max_advance_seconds": 3.445695579,
+          "opening": 0.062042051,
+          "peak_kib": 237460,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            },
+            {
+              "changed": 416,
+              "peak": 96,
+              "previous": 192,
+              "proposed": 96
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.126807212,
+          "prediction_bytes": 4990372,
+          "products": 4938,
+          "ranks": 8,
+          "rates": 0.157591907,
+          "seconds": 6.4750955589988735,
+          "total_bytes": 255767716,
+          "trials": 1,
+          "vector_bytes": 219724032
+        }
+      }
+    },
+    "2184": {
+      "sha256": "6bca65accece1930671b9af53e42c83c4caa04957ed95737048231f2f928bdef",
+      "summary": {
+        "measured": {
+          "actions": 335,
+          "advance_bytes": 59197900,
+          "corner_count": 64,
+          "correction": 0.06432041,
+          "field_bytes": 0,
+          "geometry": 3.115671847,
+          "intermediate_rows": 49152,
+          "max_advance_seconds": 4.278405,
+          "opening": 0.832586288,
+          "peak_kib": 219476,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.149014347,
+          "prediction_bytes": 4364116,
+          "products": 957,
+          "ranks": 8,
+          "rates": 0.145365973,
+          "seconds": 7.325042358999781,
+          "total_bytes": 64768060,
+          "trials": 1,
+          "vector_bytes": 43866240
+        },
+        "metric": {
+          "actions": 335,
+          "advance_bytes": 60146860,
+          "corner_count": 64,
+          "correction": 0.058938284,
+          "field_bytes": 948960,
+          "geometry": 1.653178237,
+          "intermediate_rows": 6144,
+          "max_advance_seconds": 2.480661629,
+          "opening": 0.489832416,
+          "peak_kib": 251852,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.105962673,
+          "prediction_bytes": 5313076,
+          "products": 957,
+          "ranks": 8,
+          "rates": 0.142088823,
+          "seconds": 5.373519786000543,
+          "total_bytes": 65717020,
+          "trials": 1,
+          "vector_bytes": 43866240
+        },
+        "metric-force": {
+          "actions": 335,
+          "advance_bytes": 59695052,
+          "corner_count": 64,
+          "correction": 0.05939974,
+          "field_bytes": 901440,
+          "geometry": 1.637917355,
+          "intermediate_rows": 6144,
+          "max_advance_seconds": 2.46847935,
+          "opening": 0.500108146,
+          "peak_kib": 238056,
+          "prediction": 0.092786535,
+          "prediction_bytes": 5190548,
+          "products": 957,
+          "ranks": 8,
+          "rates": 0.140116032,
+          "seconds": 5.4738657619964215,
+          "total_bytes": 124615628,
+          "trials": 1,
+          "vector_bytes": 44123136
+        },
+        "serial": {
+          "max_advance_seconds": 4.046928173,
+          "peak_kib": 62576,
+          "ranks": 1,
+          "seconds": 4.925198798002384,
+          "trials": 1
+        },
+        "team": {
+          "actions": 335,
+          "advance_bytes": 59197900,
+          "corner_count": 64,
+          "correction": 0.058783816,
+          "field_bytes": 0,
+          "geometry": 1.832789515,
+          "intermediate_rows": 49152,
+          "max_advance_seconds": 2.666032439,
+          "opening": 0.492722632,
+          "peak_kib": 254340,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 96,
+              "previous": 96,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.129213774,
+          "prediction_bytes": 4364116,
+          "products": 957,
+          "ranks": 8,
+          "rates": 0.149123119,
+          "seconds": 5.573947871998826,
+          "total_bytes": 64768060,
+          "trials": 1,
+          "vector_bytes": 43866240
+        }
+      }
+    },
+    "2185": {
+      "sha256": "c318b65685e9baeafbcb7940e9e34ecf223a823f076ded3ffcdc86ab969a4363",
+      "summary": {
+        "metric": {
+          "actions": 348,
+          "advance_bytes": 5571828,
+          "corner_count": 64,
+          "correction": 0.030295905,
+          "field_bytes": 92160,
+          "geometry": 41.178239308,
+          "intermediate_rows": 768,
+          "max_advance_seconds": 115.341689478,
+          "opening": 74.01417067,
+          "peak_kib": 198020,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 24,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 24,
+              "previous": 24,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 24,
+              "previous": 24,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 24,
+              "previous": 24,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.076368629,
+          "prediction_bytes": 493092,
+          "products": 996,
+          "ranks": 4,
+          "rates": 0.067721784,
+          "seconds": 122.87523912300094,
+          "total_bytes": 7022052,
+          "trials": 1,
+          "vector_bytes": 3207168
+        },
+        "serial": {
+          "max_advance_seconds": 217.356450386,
+          "peak_kib": 31532,
+          "ranks": 1,
+          "seconds": 222.86334512900066,
+          "trials": 1
+        }
+      }
+    },
+    "2186": {
+      "sha256": "8157f61c8228b614925a6641240175060cf8de53f3cbd55243f28099e783574b",
+      "summary": {
+        "serial": {
+          "max_advance_seconds": 50.733409863,
+          "peak_kib": 365648,
+          "ranks": 1,
+          "seconds": 55.0025024639981,
+          "trials": 1
+        }
+      }
+    },
+    "2187": {
+      "sha256": "9e8e77e7230994da686b0cce1984e84fc4d8bdd48ca3c1cb8d6ec789b245978c",
+      "summary": {
+        "measured": {
+          "actions": 4788,
+          "advance_bytes": 1991778644,
+          "corner_count": 64,
+          "correction": 4.150213101,
+          "field_bytes": 0,
+          "geometry": 41.364570805,
+          "intermediate_rows": 196608,
+          "max_advance_seconds": 50.431808369,
+          "opening": 2.762099846,
+          "peak_kib": 520648,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 1536,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 1536,
+              "previous": 1536,
+              "proposed": 0
+            },
+            {
+              "changed": 2560,
+              "peak": 1536,
+              "previous": 3072,
+              "proposed": 1536
+            },
+            {
+              "changed": 0,
+              "peak": 1536,
+              "previous": 1536,
+              "proposed": 0
+            }
+          ],
+          "prediction": 1.217334698,
+          "prediction_bytes": 16515876,
+          "products": 14268,
+          "ranks": 4,
+          "rates": 1.259639421,
+          "seconds": 56.93686264100688,
+          "total_bytes": 2030102660,
+          "trials": 3,
+          "vector_bytes": 1592220672
+        },
+        "metric": {
+          "actions": 4788,
+          "advance_bytes": 1995690324,
+          "corner_count": 64,
+          "correction": 4.105122452,
+          "field_bytes": 3911680,
+          "geometry": 12.360120615,
+          "intermediate_rows": 49152,
+          "max_advance_seconds": 19.215352382,
+          "opening": 0.946834141,
+          "peak_kib": 632172,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 1536,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 1536,
+              "previous": 1536,
+              "proposed": 0
+            },
+            {
+              "changed": 2560,
+              "peak": 1536,
+              "previous": 3072,
+              "proposed": 1536
+            },
+            {
+              "changed": 0,
+              "peak": 1536,
+              "previous": 1536,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.489730536,
+          "prediction_bytes": 20427556,
+          "products": 14268,
+          "ranks": 4,
+          "rates": 1.145756616,
+          "seconds": 25.703050354997686,
+          "total_bytes": 2034014340,
+          "trials": 3,
+          "vector_bytes": 1592220672
+        },
+        "team": {
+          "actions": 4788,
+          "advance_bytes": 1991778644,
+          "corner_count": 64,
+          "correction": 4.108933298,
+          "field_bytes": 0,
+          "geometry": 13.249595427,
+          "intermediate_rows": 196608,
+          "max_advance_seconds": 19.973957797,
+          "opening": 0.895112314,
+          "peak_kib": 644136,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 1536,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 1536,
+              "previous": 1536,
+              "proposed": 0
+            },
+            {
+              "changed": 2560,
+              "peak": 1536,
+              "previous": 3072,
+              "proposed": 1536
+            },
+            {
+              "changed": 0,
+              "peak": 1536,
+              "previous": 1536,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.538021701,
+          "prediction_bytes": 16515876,
+          "products": 14268,
+          "ranks": 4,
+          "rates": 1.173001847,
+          "seconds": 26.45488512999873,
+          "total_bytes": 2030102660,
+          "trials": 3,
+          "vector_bytes": 1592220672
+        }
+      }
+    },
+    "2188": {
+      "sha256": "f88b6385e2e99370daae5ffa1445c7f6cf3346165e582822b7d670c3669e59ad",
+      "summary": {
+        "measured": {
+          "actions": 4788,
+          "advance_bytes": 3157069796,
+          "corner_count": 64,
+          "correction": 2.562737932,
+          "field_bytes": 0,
+          "geometry": 41.532964203,
+          "intermediate_rows": 393216,
+          "max_advance_seconds": 49.358409257,
+          "opening": 3.244362145,
+          "peak_kib": 523312,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 768,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 768,
+              "previous": 768,
+              "proposed": 0
+            },
+            {
+              "changed": 3328,
+              "peak": 768,
+              "previous": 1536,
+              "proposed": 768
+            },
+            {
+              "changed": 0,
+              "peak": 768,
+              "previous": 768,
+              "proposed": 0
+            }
+          ],
+          "prediction": 1.257837012,
+          "prediction_bytes": 31731940,
+          "products": 14268,
+          "ranks": 8,
+          "rates": 1.155826322,
+          "seconds": 55.98769495700253,
+          "total_bytes": 3202621268,
+          "trials": 3,
+          "vector_bytes": 2662281216
+        },
+        "metric": {
+          "actions": 4788,
+          "advance_bytes": 3163837236,
+          "corner_count": 64,
+          "correction": 2.544703609,
+          "field_bytes": 6767440,
+          "geometry": 21.577995632,
+          "intermediate_rows": 49152,
+          "max_advance_seconds": 27.667362148,
+          "opening": 1.873169137,
+          "peak_kib": 632792,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 768,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 768,
+              "previous": 768,
+              "proposed": 0
+            },
+            {
+              "changed": 3328,
+              "peak": 768,
+              "previous": 1536,
+              "proposed": 768
+            },
+            {
+              "changed": 0,
+              "peak": 768,
+              "previous": 768,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.530795724,
+          "prediction_bytes": 38499380,
+          "products": 14268,
+          "ranks": 8,
+          "rates": 1.036068775,
+          "seconds": 34.26896977100114,
+          "total_bytes": 3209388708,
+          "trials": 3,
+          "vector_bytes": 2662281216
+        },
+        "team": {
+          "actions": 4788,
+          "advance_bytes": 3157069796,
+          "corner_count": 64,
+          "correction": 2.591239266,
+          "field_bytes": 0,
+          "geometry": 23.103479551,
+          "intermediate_rows": 393216,
+          "max_advance_seconds": 29.375696053,
+          "opening": 1.882704014,
+          "peak_kib": 646300,
+          "placement": [
+            {
+              "changed": 0,
+              "peak": 768,
+              "previous": 0,
+              "proposed": 0
+            },
+            {
+              "changed": 0,
+              "peak": 768,
+              "previous": 768,
+              "proposed": 0
+            },
+            {
+              "changed": 3328,
+              "peak": 768,
+              "previous": 1536,
+              "proposed": 768
+            },
+            {
+              "changed": 0,
+              "peak": 768,
+              "previous": 768,
+              "proposed": 0
+            }
+          ],
+          "prediction": 0.85427253,
+          "prediction_bytes": 31731940,
+          "products": 14268,
+          "ranks": 8,
+          "rates": 1.094348972,
+          "seconds": 36.02229613799864,
+          "total_bytes": 3202621268,
+          "trials": 3,
+          "vector_bytes": 2662281216
+        }
+      }
+    }
+  },
+  "plan": "ca7c1604a9d4863b88dcb14d391a9e0d2362bf16",
+  "runner_commit": "2a8ff760d955548183f2f3080416021112850077",
+  "source": "7f757efdc67a4dd69c0c3be04ff03f6611d244b4",
+  "tools": {
+    "benchmarks/cosmology/planar-gas/slurm/affinity.py": "4708009147c30a053045527737d739bced9e4e5d3f850135b691572b2e59b8de",
+    "benchmarks/m4/moving-bins/owners/projection/metric/analyze.py": "1aa8c5a4881f6cb89d2ba4b8c6d7e08546c2276e5d37c84f4b3af70d209da547",
+    "benchmarks/m4/moving-bins/owners/projection/metric/images.py": "e51c833baf9d998e0edb1f77a2ee0eede5eb69b5993a3d0d7aa9955fc122ea53",
+    "benchmarks/m4/moving-bins/owners/projection/metric/run.py": "830f8b97ce9d4db1914bd4d9e23f570c41e3abbdacd2bccd303c01460aa4058d"
+  },
+  "workspace": {
+    "archive": "10ad21093e817e3cc77f372cd7443fed67bc9a462691a20feaa42c88fc21c7cd",
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)\n",
+    "cargo_jobs": 16,
+    "elapsed": 487.7137077130028,
+    "ignored": 10,
+    "job": "2179",
+    "kind": "suite",
+    "log": "621c6ccda94eaa1d8db7e7a2e37f7030e8407a171a58eed80129ca3affcd5f53",
+    "passed": 920,
+    "rust": "rustc 1.85.1 (4eb161250 2025-03-15)\nbinary: rustc\ncommit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181\ncommit-date: 2025-03-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.85.1\nLLVM version: 19.1.7\n",
+    "source": "09bcf524a0c521fb36ed8aab1b7e80596316d926",
+    "test_threads": 16
+  }
+}

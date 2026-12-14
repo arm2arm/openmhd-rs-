@@ -25,11 +25,21 @@ all 18 runs reproduced serial and the distributed solve reduced
 median MPI wall time. The 16-rank direct case took 56.43 s against
 69.04 s with the common correction. Forwarding vector rows once per
 remote shared-memory domain cut their inter-node payload by 48.0%
-and took 56.44 s. Keep it optional. Measure the mesh and common
-prediction phases next. Geometry, the operator catalogue,
-ordered scalar reductions and synchronized publication still use
-global data. Repeat the pending restart and fault tests after every
-change of ownership format.
+and took 56.44 s. Keep it optional.
+
+The [next 16³ wave](../benchmarks/m4/moving-bins/owners/projection/metric/README.md)
+used four ranks of four workers on two nodes. Running geometry and
+the opening phase on the rank team cut wall time from 56.94 to
+26.45 s. Restricting the quadratic moving derivative and magnetic
+prediction to owners lowered it to 25.70 s. All 18 MPI traces
+matched the 55.00 s serial reference, including its endpoint bytes.
+The switch in window three was the only repartition. The two
+smaller gas cases retained their original cuts. Keep the four-rank
+layout for matched repeats. Peak memory still reached 617 MiB per
+rank. Distribute the geometry catalogue and static fits next.
+Profile opening checks separately on the irregular Lloyd mesh.
+Retain pending restart, rollback, mean-field and serial comparisons
+as the remaining common state and ordered reductions move to owners.
 
 ## Reciprocal particle work, 14 December 2026 UTC
 
