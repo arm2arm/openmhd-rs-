@@ -118,6 +118,19 @@ impl SharedFaceCurl3 {
         self.cut.as_ref().is_none_or(|cut| cut.donors[i])
     }
 
+    /// A smooth-limited donor also reads its face neighbours' slopes.
+    pub(crate) fn needs_slope(&self, i: usize) -> bool {
+        self.donor(i)
+            || self.mesh.incidences(i).iter().any(|&(j, forward)| {
+                let face = &self.mesh.faces()[j];
+                if forward {
+                    face.right.is_some_and(|r| self.donor(r))
+                } else {
+                    self.donor(face.left)
+                }
+            })
+    }
+
     pub(crate) fn full_fits(&self) -> Result<&[MeshFit3], FitError3> {
         if self.cut.is_some() {
             return Err(FitError3::InvalidSample);

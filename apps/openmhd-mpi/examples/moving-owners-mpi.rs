@@ -38,18 +38,24 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     let scaling = args.first().is_some_and(|a| a == "--scaling");
     let args = if scaling { &args[1..] } else { args };
     // All geometry modes retain the assembly policy's commit weights.
-    let local_linear = args.first().is_some_and(|a| a == "--linear");
+    let potential = args.first().is_some_and(|a| a == "--potential");
+    let local_linear = potential || args.first().is_some_and(|a| a == "--linear");
     let local_fits = args.first().is_some_and(|a| a == "--fits");
     let (args, clip, window_owners) = match args {
         [flag, rest @ ..] if flag == "--clip" => (rest, true, false),
-        [flag, rest @ ..] if matches!(flag.as_str(), "--window" | "--fits" | "--linear") => {
+        [flag, rest @ ..]
+            if matches!(
+                flag.as_str(),
+                "--window" | "--fits" | "--linear" | "--potential"
+            ) =>
+        {
             (rest, true, true)
         }
         _ => (args, false, false),
     };
     if clip && (layout.is_none() || args.get(5).map(String::as_str) != Some("assembly")) {
         return Err(
-            "--clip, --window, --fits and --linear require the MPI assembly comparison".into(),
+            "--clip, --window, --fits, --linear and --potential require the MPI assembly comparison".into(),
         );
     }
     // The original five arguments still select the two-window forced
@@ -135,7 +141,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             || window_owners != layout.is_some()
             || variant != Some(expected)
         {
-            return Err("scaling requires a fresh switching wave with serial forced or MPI --window/--fits/--linear assembly".into());
+            return Err("scaling requires a fresh switching wave with serial forced or MPI --window/--fits/--linear/--potential assembly".into());
         }
         scaling::cpu(layout.map_or(0, Layout::rank))?;
     }
@@ -173,6 +179,9 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             run.distribute_assembly_work(l, policy.ok_or("missing work policy")?)?,
         )),
         Some(l) if assembly => Driver::Parallel(Box::new(run.distribute_assembly(l, policy)?)),
+        Some(l) if potential => {
+            Driver::Parallel(Box::new(run.distribute_potential_halo(l, policy)?))
+        }
         Some(l) if local_linear => {
             Driver::Parallel(Box::new(run.distribute_linear_fits(l, policy)?))
         }
@@ -338,6 +347,12 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                     .and_then(|l| l.last_sparse_rows("moving-field"))
                     .ok_or("missing field delivery")?;
                 eprintln!("FIELD {rank} {step} {n} {here} {kept} {remote} {sent}");
+                if potential && p.local_fits {
+                    let [n, here, kept, remote, sent] = layout
+                        .and_then(|l| l.last_sparse_rows("moving-potential"))
+                        .ok_or("missing potential delivery")?;
+                    eprintln!("POTENTIAL {rank} {step} {n} {here} {kept} {remote} {sent}");
+                }
             }
         }
         let writer = if one_writer && step % 2 == 1 {

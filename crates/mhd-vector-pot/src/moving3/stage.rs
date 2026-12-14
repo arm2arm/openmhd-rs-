@@ -319,7 +319,7 @@ impl CellFits {
         mesh: &OperatorMesh3,
         i: usize,
         relative: Vec3,
-        a: &[Vec3],
+        a: &(impl std::ops::Index<usize, Output = Vec3> + ?Sized),
         a_lim: &[[Vec3; 3]],
     ) -> Result<Vec3> {
         self.fit_face_transport(mesh, i, relative, |donor, _| {
@@ -334,7 +334,7 @@ impl CellFits {
         mesh: &OperatorMesh3,
         i: usize,
         relative: Vec3,
-        a: &[Vec3],
+        a: &(impl std::ops::Index<usize, Output = Vec3> + ?Sized),
         limited: &[[Vec3; 3]],
     ) -> Result<Vec3> {
         let weights = self.directional_weights(relative);
@@ -985,6 +985,9 @@ impl StageGeometry<'_> {
             dense_phi = state.iter().map(|s| [s.phi]).collect::<Vec<_>>();
             (&dense_a, &dense_phi)
         };
+        let slots = subset.and_then(|s| s.potential_slots.as_deref());
+        let av = stencil::MagneticRows(a, slots);
+        let scalar = stencil::MagneticRows(phi, slots);
         let limiter_faces = self.epoch.gas_limiter_faces.as_deref();
         let q_lim = if subset.is_some() || (self.epoch.lines.is_some() && face_traces.is_some()) {
             None
@@ -1006,17 +1009,12 @@ impl StageGeometry<'_> {
                     return Err("unmatched quadratic rates".into());
                 }
                 let rows = parallel::map(n, |i| -> Result<_> {
-                    if let Some(fit) = op.local_fit(i) {
-                        return Ok((gradients(fit, a)?, gradients(fit, phi)?[0]));
+                    // A trace or transpose fit alone never needs a magnetic slope.
+                    let required = op.needs_slope(i);
+                    if let Some(fit) = op.local_fit(i).filter(|_| slots.is_none() || required) {
+                        return Ok((gradients(fit, &av)?, gradients(fit, &scalar)?[0]));
                     }
-                    // Dense indexing for the limiter. No missing slot may be
-                    // a donor, or supply a slope to a donor on either side.
-                    if op.donor(i)
-                        || mesh
-                            .incidences(i)
-                            .iter()
-                            .any(|&(j, f)| op.donor(side(mesh, i, j, f).0))
-                    {
+                    if required {
                         return Err("missing quadratic limiter neighbour".into());
                     }
                     Ok(([[0.; 3]; 3], [0.; 3]))
@@ -1076,7 +1074,7 @@ impl StageGeometry<'_> {
                 let resolved = self.epoch.potential_limiter_faces();
                 Donor::Linear(parallel::map(n, |i| {
                     if op.donor(i) {
-                        limited_on_faces(mesh, i, a, &a_grad, true, resolved)
+                        limited_on_faces(mesh, i, &av, &a_grad, true, resolved)
                     } else {
                         [[0.; 3]; 3]
                     }
@@ -1498,9 +1496,11 @@ impl StageGeometry<'_> {
                 Donor::Linear(limited)
                     if induction_transport == InductionTransport3::DirectionalUpwind =>
                 {
-                    fit.directional_potential_transport(mesh, i, relative, a, limited)?
+                    fit.directional_potential_transport(mesh, i, relative, &av, limited)?
                 }
-                Donor::Linear(limited) => fit.potential_transport(mesh, i, relative, a, limited)?,
+                Donor::Linear(limited) => {
+                    fit.potential_transport(mesh, i, relative, &av, limited)?
+                }
                 Donor::CompactPoint(jets) => fit.quadratic_potential_transport(
                     mesh,
                     i,
@@ -1527,7 +1527,7 @@ impl StageGeometry<'_> {
                 guide_cleaning: add(phi_grad[i], mean_source),
                 electromotive: emf.map(|x| x / area),
                 distortion: std::array::from_fn(|k| {
-                    (0..3).map(|j| u.jacobian[j][k] * a[i][j]).sum()
+                    (0..3).map(|j| u.jacobian[j][k] * av[i][j]).sum()
                 }),
                 relative_velocity: relative,
                 transport,
@@ -1559,7 +1559,7 @@ impl StageGeometry<'_> {
             }
             let div_a: f64 = (0..3).map(|k| a_grad[i][k][k]).sum();
             let cleaning_rate =
-                crate::gauge::Cleaning::default().rate(phi[i][0], div_a, cs2.sqrt(), radius)?;
+                crate::gauge::Cleaning::default().rate(scalar[i][0], div_a, cs2.sqrt(), radius)?;
             let physical = std::array::from_fn(|k| {
                 (db[i][k] - kinematics.volume_rate * closed.b[stencil::slot(subset, i)][k])
                     / c.volume
@@ -1578,7 +1578,7 @@ impl StageGeometry<'_> {
             let raw_curl = system.physical(self, &rows.raw)?;
             let geom_rate = self
                 .magnetic
-                .local_rate(&self.epoch.support, a, system.indices);
+                .local_rate(&self.epoch.support, a, slots, system.indices);
             system.check(geom_rate.is_ok())?;
             let defect = geom_rate?
                 .into_iter()

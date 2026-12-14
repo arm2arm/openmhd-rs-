@@ -65,6 +65,11 @@ pub(in super::super) trait Transport: Exchange {
         stage: &'static str,
         plan: HaloPlan,
     ) -> PacketResult<Box<dyn RepeatedRows<1> + '_>>;
+    fn predict_potential(
+        &self,
+        plan: &HaloPlan,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 6]> + Send + Sync),
+    ) -> PacketResult<HaloRows<6>>;
     fn predict_field(
         &self,
         plan: &HaloPlan,
@@ -101,6 +106,13 @@ impl<L: Layout> Transport for L {
         plan: HaloPlan,
     ) -> PacketResult<Box<dyn RepeatedRows<1> + '_>> {
         self.repeat_halo(stage, plan)
+    }
+    fn predict_potential(
+        &self,
+        plan: &HaloPlan,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 6]> + Send + Sync),
+    ) -> PacketResult<HaloRows<6>> {
+        self.halo_rows("moving-potential", plan, compute)
     }
     fn predict_field(
         &self,
@@ -146,6 +158,7 @@ pub(in super::super) enum Delivery {
     Window,
     Fitted,
     Linear,
+    Potential,
 }
 
 #[derive(Clone, Copy)]

@@ -567,7 +567,8 @@ impl Hierarchy {
         let incident = local.and_then(|m| m.incident.as_ref());
         // All other exchanges and the synchronization path are identical
         // to the distributed window driver.
-        let local_linear = matches!(transport, Some((_, Delivery::Linear)));
+        let local_potential = matches!(transport, Some((_, Delivery::Potential)));
+        let local_linear = local_potential || matches!(transport, Some((_, Delivery::Linear)));
         let local_fits = local_linear || matches!(transport, Some((_, Delivery::Fitted)));
         let transport =
             transport.map(|(l, mode)| (l, if local_fits { Delivery::Clipped } else { mode }));
@@ -799,6 +800,7 @@ impl Hierarchy {
                 &sim.model,
                 dt,
                 owned_metric,
+                local_potential,
                 work.team,
             )?;
             prediction = Some((p.stencil, p.closure, p.minima));

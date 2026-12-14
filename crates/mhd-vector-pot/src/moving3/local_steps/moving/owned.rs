@@ -431,6 +431,17 @@ impl MovingSteps3 {
         self.enter(layout, policy, true, Delivery::Linear)
     }
 
+    /// Route predicted vector potentials and cleaning scalars to the ranks
+    /// that need them for the moving curl, limiter and gas shadow. Uses
+    /// local linear and quadratic fits. Synchronization keeps a full parent.
+    pub fn distribute_potential_halo<L: Layout>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter(layout, policy, true, Delivery::Potential)
+    }
+
     /// Also restrict intermediate gas reconstruction to local face
     /// endpoints and quadratic matrix assembly to owned rows and
     /// columns. A spectral candidate keeps the complete matrix.
@@ -485,6 +496,7 @@ impl MovingSteps3 {
         setup.boolean(delivery == Delivery::Window);
         setup.boolean(delivery == Delivery::Fitted);
         setup.boolean(delivery == Delivery::Linear);
+        setup.boolean(delivery == Delivery::Potential);
         setup.boolean(delivery == Delivery::Projection);
         setup.boolean(delivery == Delivery::Metric);
         setup.boolean(delivery == Delivery::Assembly);

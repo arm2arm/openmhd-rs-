@@ -30,6 +30,7 @@ enum Fault {
     Field,
     Gas,
     Fold,
+    Potential,
     Magnetic,
     Mean,
     Peak,
@@ -147,7 +148,8 @@ impl Layout for Check<'_> {
                 (Fault::Mean, "moving-field") => {
                     rows.first_entry().expect("mean reviewer").get_mut()[2] += 1.;
                 }
-                (Fault::Magnetic, "moving-field")
+                (Fault::Potential, "moving-potential")
+                | (Fault::Magnetic, "moving-field")
                 | (Fault::Gas, "moving-gas")
                 | (Fault::Fold, "moving-fold")
                 | (Fault::Face, "moving-face")
@@ -226,12 +228,14 @@ fn check_opening(layout: &Check<'_>) -> Result<()> {
     Ok(())
 }
 
-fn check_fits(layout: &Check<'_>, linear: bool) -> Result<()> {
+fn check_fits(layout: &Check<'_>, linear: bool, potential: bool) -> Result<()> {
     let mut serial = fixture::start("wave", "mixed", 8, 1. / 512., 4, [0.; 3])?;
     let parent = serial.checkpoint_bytes(&[])?;
     let restore = || MovingSteps3::from_checkpoint(&parent).map(|p| p.0);
     let initial = restore()?;
-    let mismatch = if layout.rank() == 0 && linear {
+    let mismatch = if layout.rank() == 0 && potential {
+        initial.distribute_potential_halo(layout, None)
+    } else if (layout.rank() == 0 && linear) || potential {
         initial.distribute_linear_fits(layout, None)
     } else if layout.rank() == 0 || linear {
         initial.distribute_fits(layout, None)
@@ -241,12 +245,18 @@ fn check_fits(layout: &Check<'_>, linear: bool) -> Result<()> {
     if mismatch.is_ok() {
         return Err("accepted inconsistent fit modes".into());
     }
-    let mut run = if linear {
+    let mut run = if potential {
+        restore()?.distribute_potential_halo(layout, None)?
+    } else if linear {
         restore()?.distribute_linear_fits(layout, None)?
     } else {
         restore()?.distribute_fits(layout, None)?
     };
-    for fault in [Fault::Magnetic, Fault::Row, Fault::Column] {
+    let mut faults = vec![Fault::Magnetic, Fault::Row, Fault::Column];
+    if potential {
+        faults.push(Fault::Potential);
+    }
+    for fault in faults {
         layout.fault.set(fault);
         let rejected = run.advance_profiled(Some(&layout.real.team)).is_err();
         layout.fault.set(Fault::None);
@@ -276,7 +286,13 @@ fn check_fits(layout: &Check<'_>, linear: bool) -> Result<()> {
             return Err("different fitted checkpoint on retry".into());
         }
     }
-    let mode = if linear { "LINEAR" } else { "FITS" };
+    let mode = if potential {
+        "POTENTIAL"
+    } else if linear {
+        "LINEAR"
+    } else {
+        "FITS"
+    };
     println!("{mode} {} modes field row column retry", layout.rank());
     Ok(())
 }
@@ -485,10 +501,11 @@ fn main() {
         match case.as_str() {
             "clip" => check_clipping(&layout),
             "window" => check_opening(&layout),
-            "fits" => check_fits(&layout, false),
-            "linear" => check_fits(&layout, true),
+            "fits" => check_fits(&layout, false, false),
+            "linear" => check_fits(&layout, true, false),
+            "potential" => check_fits(&layout, true, true),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits or linear".into()),
+            _ => Err("expected clip, window, fits, linear or potential".into()),
         }
     };
     if let Err(e) = run() {
