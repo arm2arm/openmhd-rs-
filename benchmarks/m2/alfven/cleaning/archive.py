@@ -104,6 +104,34 @@ def measure(root):
                 maxima={k: max(f["maxima"][k] for f in frames.values()) for k in METRICS})
 
 
+def check_ordered(root, summary):
+    """Expand all four receipts per frame from shared fixed-order interval rows."""
+    data = (root / "ordered.json.gz").read_bytes()
+    require(sha(data) == "1f1b4393b28435dacebd315a9391a0badf92a22f52d1593207a9698080ae019d", "ordered packet")
+    frames = json.loads(gzip.decompress(data))
+    require(frames.keys() == summary["frames"].keys(), "ordered cases")
+    for offset, name in enumerate(f"{wave}-{b}" for b in range(3)
+                                  for wave in ("standing", "travelling")):
+        frame = frames[name]
+        old = summary["frames"][name]
+        rows = frame["intervals"]
+        result = reduce_rows(rows, old["intervals"])
+        require(all(result[key] == old[key] for key in
+                    ("lost", "gained", "changed_intervals", "distinguishes")),
+                "different face changes or controls")
+        expected = {}
+        for j, build in enumerate(("reference", "current")):
+            receipt = dict(old["runs"][build])
+            del receipt["sha256"], receipt["review_job"]
+            packet = dict(fit="fixed-order-normal-equations", intervals=rows, record=receipt)
+            digest = sha(json.dumps(packet, sort_keys=True, allow_nan=False).encode())
+            for start in (2618, 2630):
+                expected[str(start + 2 * offset + j)] = digest
+        require(frame["runs"] == expected, "different ordered measurement or run")
+    return max(max(r["predictor"], r["corrector"]) for f in frames.values()
+               for r in f["intervals"])
+
+
 def check(root, record=False):
     data = measure(root)
     body = (json.dumps(data, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
@@ -119,5 +147,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--root", type=Path, default=DEFAULT)
     cli.add_argument("--record", action="store_true")
-    result = check(**vars(cli.parse_args()))
+    args = cli.parse_args()
+    result = check(**vars(args))
+    print("Fixed-order maximum", check_ordered(args.root, result))
     print(result["cell_stage_checks_per_build"], "cell-stage checks per build", result["maxima"])

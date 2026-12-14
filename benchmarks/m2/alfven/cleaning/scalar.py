@@ -11,7 +11,7 @@ PHI = 8
 FIELD = slice(9, 12)
 
 
-def images(points, owner, radius):
+def images(points, owner, radius, *, ordered=False):
     """Enumerate all unit-cube lifts intersecting the support, including ties."""
     require(0 < radius < np.sqrt(0.5), "radius outside the two-image algorithm")
     delta = points - points[owner]
@@ -23,7 +23,11 @@ def images(points, owner, radius):
     extra[np.arange(len(peer)), axis] -= np.sign(extra[np.arange(len(peer)), axis])
     offsets = np.concatenate((delta, extra))
     ids = np.concatenate((np.arange(len(points)), peer))
-    q = np.einsum("ij,ij->i", offsets, offsets) / radius**2
+    if ordered:
+        x, y, z = offsets.T
+        q = (x*x + y*y + z*z) / radius**2
+    else:
+        q = np.einsum("ij,ij->i", offsets, offsets) / radius**2
     keep = q < 1
     return ids[keep], offsets[keep], (1.0 - q[keep]) ** 2
 

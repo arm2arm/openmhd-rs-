@@ -69,11 +69,11 @@ def find(stream, tag):
     raise ValueError(f"missing {tag!r}")
 
 
-def intervals(native, predictors, steps):
+def intervals(native, predictors, steps, fit=fit_divergence):
     native.readline()  # The entire native file must match its registered digest.
     native.readline()
     ids, points, volume, old, faces, start = snapshot(native, 0)
-    opening = source(volume, old, fit_divergence(points, volume, old)[0])
+    opening = source(volume, old, fit(points, volume, old)[0])
     clock = find(native, b"CLOCK ")
     require(len(clock) == 7 and list(map(int, clock[1:3])) == [20, TICKS], "clock")
     t0, _, _, duration = values(clock[3:])
@@ -93,7 +93,7 @@ def intervals(native, predictors, steps):
         owners, points, endpoint, accepted, new_faces, time = snapshot(native, index, header)
         require(owners == ids and time == after, "endpoint identity or time")
         star = prediction(predictors, ids, index, first, last)
-        div_star, div_end = fit_divergence(points, endpoint, star, accepted)
+        div_star, div_end = fit(points, endpoint, star, accepted)
         predicted = source(endpoint, star, div_star)
         result = check_step(dt, old, star, accepted, opening, predicted)
         opening = source(endpoint, accepted, div_end)
@@ -106,7 +106,11 @@ def intervals(native, predictors, steps):
             "incomplete or trailing predictor stream")
 
 
-def review(directory, cases, name, output):
+def review(directory, cases, name, output, ordered=False):
+    fit = fit_divergence
+    if ordered:
+        from ordered import fit_ordered
+        fit = fit_ordered
     case = json.loads(cases.read_text())[name]
     record = json.loads((directory / "receipt.json").read_text())
     hashes = compare(directory, case, record["hashes"]["binary"])
@@ -114,10 +118,13 @@ def review(directory, cases, name, output):
             and hashes["comparison_native"] == case["native"]
             and hashes["comparison_checkpoint"] == case["checkpoint"], "native identity")
     with (directory / "native.raw").open("rb") as native, (directory / "predictors.txt").open("rb") as pred:
-        rows = list(intervals(native, pred, case["intervals"]))
+        rows = list(intervals(native, pred, case["intervals"], fit))
     require(max(r["volume_change"] for r in rows) > 0 and min(r["phi_span"] for r in rows) > 0,
             "stationary cells or constant scalar")
-    body = json.dumps(dict(record=record, intervals=rows), sort_keys=True, allow_nan=False).encode()
+    packet = dict(record=record, intervals=rows)
+    if ordered:
+        packet["fit"] = "fixed-order-normal-equations"
+    body = json.dumps(packet, sort_keys=True, allow_nan=False).encode()
     output.write_bytes(gzip.compress(body, mtime=0))
 
 
@@ -127,4 +134,5 @@ if __name__ == "__main__":
     cli.add_argument("cases", type=Path)
     cli.add_argument("name")
     cli.add_argument("output", type=Path)
+    cli.add_argument("--ordered", action="store_true", help="repeat with a fixed elimination order")
     review(**vars(cli.parse_args()))

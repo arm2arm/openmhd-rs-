@@ -3,7 +3,7 @@ import gzip
 import json
 import unittest
 
-from archive import DEFAULT, check, verify_run
+from archive import DEFAULT, check, check_ordered, verify_run
 
 
 class ArchiveTests(unittest.TestCase):
@@ -22,6 +22,10 @@ class ArchiveTests(unittest.TestCase):
         self.assertFalse(result["full_period"])
         self.assertFalse(result["identical_fitted_residuals"])
         self.assertEqual(result["changed_values"], 7)
+        self.assertEqual(check_ordered(DEFAULT, result), 2**-72)
+        result["frames"]["standing-0"]["runs"]["current"]["job"] = "2458"
+        with self.assertRaises(ValueError):
+            check_ordered(DEFAULT, result)
         self.assertEqual(result["peak_difference"], 2**-74)
         for frame in result["frames"].values():
             self.assertGreater(frame["changed_intervals"], 0)

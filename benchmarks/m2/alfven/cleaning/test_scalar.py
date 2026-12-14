@@ -5,6 +5,7 @@ import unittest
 
 import numpy as np
 
+from ordered import fit_ordered, solve_grams
 from review import prediction
 from scalar import PHI, check_step, fit_divergence, images, source
 
@@ -26,6 +27,9 @@ class ScalarTests(unittest.TestCase):
                         if q < 1:
                             expected.append((j, *d.round(12), round((1 - q)**2, 12)))
                 self.assertEqual(actual, sorted(expected))
+                ordered = images(points, i, radius, ordered=True)
+                np.testing.assert_array_equal(ordered[0], ids)
+                np.testing.assert_allclose(ordered[2], weights, rtol=0, atol=1e-14)
         with self.assertRaises(ValueError):
             images(points, 0, .71)
 
@@ -39,8 +43,23 @@ class ScalarTests(unittest.TestCase):
         a, b = fit_divergence(points, volume, state, -2 * state)
         np.testing.assert_allclose(a, 4*x + 3, rtol=0, atol=1e-12)
         np.testing.assert_allclose(b, -2*a, rtol=0, atol=1e-12)
+        fixed = fit_ordered(points, volume, state, -2 * state)
+        np.testing.assert_allclose(fixed, [a, b], rtol=0, atol=2e-12)
+        for fit in (fit_divergence, fit_ordered):
+            with self.assertRaises(ValueError):
+                fit(np.zeros_like(points), volume, state)
+
+    def test_ordered_solve_and_condition_stop(self):
+        random = np.random.default_rng(42)
+        design = random.standard_normal((7, 40, 10))
+        matrix = design.transpose(0, 2, 1) @ design
+        rhs = random.standard_normal((7, 10, 6))
+        expected = np.linalg.solve(matrix, rhs)
+        np.testing.assert_allclose(solve_grams(matrix.copy(), rhs.copy()), expected,
+                                   rtol=0, atol=1e-14)
+        matrix[0] = np.diag([1e-6] + [1.] * 9)
         with self.assertRaises(ValueError):
-            fit_divergence(np.zeros_like(points), volume, state)
+            solve_grams(matrix, rhs)
 
     def test_heun_and_bad_controls(self):
         old = np.zeros((2, 12))

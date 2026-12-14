@@ -105,6 +105,28 @@ identical predictor streams, extrema, face counts and control decisions.
 Jobs 2615 and 2616 verified this record with Python 3.9 and 3.12. No
 registered scalar tolerance changed.
 
+### Independent repeat with fixed arithmetic order
+
+The [second fit](../../../../benchmarks/m2/alfven/cleaning/ordered.py)
+uses the same periodic quadratic objective. It forms the ten-by-ten
+normal matrices and eliminates one column at a time in a fixed order
+across the 512 owners. Forming normal equations squares the condition
+number. The repeat rejects a matrix with condition number ≥ 10⁴ or a
+nonpositive pivot. This is a bounded cross-check for the supplied wave
+cells. The primary SVD and its original data remain available.
+
+Both nodes processed all six frames with both recorded solver builds.
+The 24 reviews in jobs 2618–2641 agreed exactly on every value in
+each frame's interval table. Their maximum absolute error was
+2.12e−22. The pass decisions and face counts agreed with the SVD.
+Job 2617 ran the seven focused tests. Job 2642 verified the four
+records per frame and stored one copy of each table along with four
+digests in [ordered.json.gz](ordered.json.gz). The archive checker
+reconstructs the four JSON records from the preserved solver receipts
+and checks each digest. This establishes repeatability in the tested
+environment, without promising identical outputs across hardware or
+NumPy versions.
+
 ## Repeat from the repository root
 
 Run the compact checks with standard-library Python 3.9 or later.
@@ -133,6 +155,7 @@ cargo build --release --locked -p mhd-vector-pot --features rounded-unit-periodi
 python3 -B "$bench/test_scalar.py" -v
 python3 -B "$bench/replay.py" target/release/examples/m2c-alfven "$ref/cases.json" "$name" "$work" "$work/run"
 python3 -B "$bench/review.py" "$work/run" "$ref/cases.json" "$name" "$work/review.json.gz"
+python3 -B "$bench/review.py" --ordered "$work/run" "$ref/cases.json" "$name" "$work/ordered.json.gz"
 ```
 
 To build the reference variant, export `d956960aac` into a separate
