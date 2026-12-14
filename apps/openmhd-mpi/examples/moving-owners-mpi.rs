@@ -51,22 +51,29 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         [leading @ .., v] if leading.len() == 5 => (leading, Some(v.as_str())),
         _ => (args, None),
     };
-    let projection = matches!(
-        variant,
-        Some("projection" | "projection-force" | "direct" | "relay")
-    );
+    let metric = matches!(variant, Some("metric" | "metric-force"));
+    let profile = metric || matches!(variant, Some("measured" | "team"));
+    let projection = profile
+        || matches!(
+            variant,
+            Some("projection" | "projection-force" | "direct" | "relay")
+        );
     let stencils = projection || matches!(variant, Some("stencil" | "stencil-force"));
-    let one_writer = matches!(
-        variant,
-        Some("writer" | "writer-base" | "stencil" | "projection" | "direct" | "relay")
-    );
+    let one_writer = (profile && variant != Some("metric-force"))
+        || matches!(
+            variant,
+            Some("writer" | "writer-base" | "stencil" | "projection" | "direct" | "relay")
+        );
     let routed = stencils || matches!(variant, Some("route" | "route-force" | "writer"));
     let compare = routed || one_writer || variant == Some("baseline");
     let policy = match variant {
-        None | Some("forced" | "route-force" | "stencil-force" | "projection-force") => None,
+        None
+        | Some("forced" | "route-force" | "stencil-force" | "projection-force" | "metric-force") => {
+            None
+        }
         Some(
             "retain" | "penalty" | "route" | "baseline" | "writer" | "writer-base" | "stencil"
-            | "projection" | "direct" | "relay",
+            | "projection" | "direct" | "relay" | "measured" | "team" | "metric",
         ) => Some(BalancePolicy3 {
             imbalance_percent: 15,
             change_cost: if variant == Some("penalty") {
@@ -77,7 +84,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         }),
         _ => {
             return Err(
-                "expected forced|retain|penalty|route|route-force|baseline|writer|writer-base|stencil|stencil-force|projection|projection-force|direct|relay"
+                "expected forced|retain|penalty|route|route-force|baseline|writer|writer-base|stencil|stencil-force|projection|projection-force|direct|relay|measured|team|metric|metric-force"
                     .into(),
             );
         }
@@ -120,6 +127,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             .collect::<Vec<_>>()
     };
     let mut driver = match layout {
+        Some(l) if metric => Driver::Parallel(Box::new(run.distribute_metric(l, policy)?)),
         Some(l) if projection => Driver::Parallel(Box::new(run.distribute_projection(l, policy)?)),
         Some(l) if stencils => Driver::Parallel(Box::new(run.distribute_stencils(l, policy)?)),
         Some(l) if routed => Driver::Parallel(Box::new(run.distribute_routed(l, policy)?)),
@@ -193,12 +201,40 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         }
         let before = received();
         let start = Instant::now();
+        let mut phases = None;
         let report = match &mut driver {
             Driver::Serial(run) => run.advance()?,
+            Driver::Parallel(run) if profile => {
+                let l = layout.ok_or("no team layout")?;
+                let team = (variant != Some("measured")).then_some(&l.team);
+                let (event, times) = run.advance_profiled(team)?;
+                phases = Some(times);
+                event
+            }
             Driver::Parallel(run) => run.advance()?,
         };
         elapsed += start.elapsed();
         let advanced = received();
+        if let Some(p) = phases {
+            eprintln!(
+                "PHASE {rank} {step} {} {} {} {} {:.9} {:.9} {:.9} {:.9} {:.9}",
+                p.workers,
+                p.cells,
+                p.derivative_rows,
+                p.field_rows,
+                p.opening.as_secs_f64(),
+                p.geometry.as_secs_f64(),
+                p.prediction.as_secs_f64(),
+                p.rates.as_secs_f64(),
+                p.correction.as_secs_f64()
+            );
+            if metric && !report.event.synchronized {
+                let [n, here, kept, remote, sent] = layout
+                    .and_then(|l| l.last_sparse_rows("moving-field"))
+                    .ok_or("missing field delivery")?;
+                eprintln!("FIELD {rank} {step} {n} {here} {kept} {remote} {sent}");
+            }
+        }
         let writer = if one_writer && step % 2 == 1 {
             layout.map_or(0, |l| l.ranks().get() - 1)
         } else {
