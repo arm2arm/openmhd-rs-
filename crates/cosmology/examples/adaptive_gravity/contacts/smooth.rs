@@ -12,16 +12,19 @@ pub(super) struct Smooth {
     pub(super) gas_side: usize,
     pub(super) force_side: usize,
     pub(super) dm_side: usize,
+    pub(super) subcycle: bool,
     speed: f64,
 }
 
 impl Smooth {
     pub(super) fn parse(case: &str) -> Result<Self> {
-        let (motion, force) = case.split_once('-').ok_or("expected motion-force")?;
+        let subcycle = case.ends_with("-sub2");
+        let name = case.strip_suffix("-sub2").unwrap_or(case);
+        let (motion, force) = name.split_once('-').ok_or("expected motion-force")?;
         // Keep the original names (including their checkpoint bytes) for 4³.
         // Each extended case fixes the particle lattice independently of PM.
         let (force, gas_side, force_side, dm_side) = match force.split_once('-') {
-            None => (force, 4, 4, 4),
+            None if !subcycle => (force, 4, 4, 4),
             Some((f, "g4p8")) => (f, 4, 8, 8),
             Some((f, "g4p16")) => (f, 4, 16, 8),
             Some((f, "g8p8")) => (f, 8, 8, 8),
@@ -41,6 +44,7 @@ impl Smooth {
         };
         Ok(Self {
             speed,
+            subcycle,
             rule,
             gas_side,
             force_side,
@@ -49,6 +53,9 @@ impl Smooth {
     }
 
     pub(super) fn initial(self, h: f64) -> Result<(AdaptiveSteps3, Vec<Particle>)> {
+        // Keep the gravity interval fixed. Two half-size gas windows
+        // fit under the 8³ CFL ceiling and each carries two gas bins.
+        let h = if self.subcycle { h / 2. } else { h };
         let domain = Domain3 {
             anchor: [0.; 3],
             width: [1.; 3],

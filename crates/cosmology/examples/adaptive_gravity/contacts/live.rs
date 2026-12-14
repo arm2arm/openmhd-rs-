@@ -330,18 +330,42 @@ mod tests {
             assert!(law(m, n)?.unpack(&saved).is_err());
         }
         let fine = law("drift-linear-g8p16", 1)?.pack(b"fine");
-        for m in ["drift-linear", "drift-linear-g4p16", "drift-linear-g8p8"] {
+        for m in [
+            "drift-linear",
+            "drift-linear-g4p16",
+            "drift-linear-g8p8",
+            "drift-linear-g8p16-sub2",
+        ] {
             assert!(law(m, 1)?.unpack(&fine).is_err());
         }
         for m in [
             "fixed-constant-g8p4",
             "fixed-linear-g16p16",
             "fixed-linear-g8p8-x",
+            "fixed-linear-sub2",
         ] {
             assert!(smooth::Smooth::parse(m).is_err());
         }
         assert!(run_smooth("fixed-unknown", 1).is_err());
         assert!(run_smooth("drift-spectral", 4).is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn two_mixed_gas_windows_with_live_refined_forces() -> Result<()> {
+        let method = "drift-linear-g8p16-sub2";
+        let case = smooth::Smooth::parse(method)?;
+        let law = Gravity {
+            method: method.into(),
+            refinement: 1,
+            tree: None,
+            flows: true,
+            smooth: Some(case),
+        };
+        let (mut gas, mut dm) = case.initial(H)?;
+        let mesh = ParticleMesh::new(case.force_side, 1.)?;
+        window(&mut gas, &mut dm, &mesh, "live", 0, Some(&law))?;
+        assert_eq!(gas.synchronized().time(), H);
         Ok(())
     }
 
