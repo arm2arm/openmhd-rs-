@@ -1,0 +1,185 @@
+{
+  "release": {
+    "job": 2281,
+    "tests": {
+      "library.log": {
+        "sha256": "e148c96fb9455db88de85327962975999a7da62a2e886186bff57b9428eefbbc",
+        "tests": 176
+      },
+      "mesh.log": {
+        "sha256": "72c88e2bb2199c26e57a35e1aab434a75c408dff5de73efa230f3a80015c8ad3",
+        "tests": 2
+      },
+      "mpi-tests.log": {
+        "sha256": "1eec4e0cfc46694cc88f542e5c33d4cee2af2a5c61be5b5aa544dd778314cfa8",
+        "tests": 26
+      }
+    }
+  },
+  "source": "28cb019d723ab4e36db354fc5b35f249821c9dc6",
+  "wave": {
+    "checkpoint": {
+      "assembly": "41c5624798a99f337fb8d7d6103b4f2c7d0a7b554e0ddb757056a2e7c8bebb7e",
+      "clip": "41c5624798a99f337fb8d7d6103b4f2c7d0a7b554e0ddb757056a2e7c8bebb7e",
+      "serial": "41c5624798a99f337fb8d7d6103b4f2c7d0a7b554e0ddb757056a2e7c8bebb7e",
+      "work": "41c5624798a99f337fb8d7d6103b4f2c7d0a7b554e0ddb757056a2e7c8bebb7e"
+    },
+    "driver": "1f1b92ab357497e1b48e6401057ed2bd78f0ebfb3aca71b4bfc8255c3fcb9789",
+    "job": 2286,
+    "log_sha256": "7fd6ab312b6a0c7f6498f9a692816b60b3be1d5e2a9c77c25f84f1a25d80e016",
+    "rank_zero_plans": {
+      "assembly": [
+        [
+          0,
+          768,
+          192,
+          192,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          768,
+          192,
+          192,
+          192,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          768,
+          192,
+          192,
+          384,
+          192,
+          320,
+          128,
+          320
+        ],
+        [
+          3,
+          768,
+          192,
+          192,
+          192,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "clip": [
+        [
+          0,
+          768,
+          192,
+          192,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          768,
+          192,
+          192,
+          192,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          768,
+          192,
+          192,
+          384,
+          192,
+          320,
+          128,
+          320
+        ],
+        [
+          3,
+          768,
+          192,
+          192,
+          192,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "work": [
+        [
+          0,
+          3840,
+          960,
+          961,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          3840,
+          960,
+          961,
+          961,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          3840,
+          840,
+          1096,
+          1096,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          3840,
+          840,
+          1096,
+          1096,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "workspace": {
+    "archive": "20107221f8e9904f57186919fd9a0dc5271b5304cf9fa7eecbee1e9dc3bab9aa",
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)\n",
+    "cargo_jobs": 16,
+    "elapsed": 480.26417790699634,
+    "ignored": 10,
+    "job": "2282",
+    "kind": "suite",
+    "log": "074a9d5c11bf9525922ec7f97be94282ac4fb79fac6f555512811e0cee964d3a",
+    "passed": 930,
+    "rust": "rustc 1.85.1 (4eb161250 2025-03-15)\nbinary: rustc\ncommit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181\ncommit-date: 2025-03-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.85.1\nLLVM version: 19.1.7\n",
+    "source": "28cb019d723ab4e36db354fc5b35f249821c9dc6",
+    "test_threads": 16
+  }
+}

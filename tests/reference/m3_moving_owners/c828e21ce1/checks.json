@@ -1,0 +1,511 @@
+{
+  "binaries": {
+    "driver": "a4aaf8691b7b374aa40f10d9060117de43d9ad8fd6aa3ce1452719fa22e4298e",
+    "faults": "cf955107939005e50c395705783613b3727cab51d578a009b0934dd3f4cdfef7"
+  },
+  "build": {
+    "job": 2267,
+    "lib_passed": 173,
+    "logs": {
+      "library.log": "ef104912b43d46ce511a6f02360c8b6198c44561bafa1ad7525f07b4d45f50b1",
+      "mesh.log": "a1bab51d3a7b8b583aade6b2ff563e7cd7faa86ebf1e7bd3165069f06dd034cb",
+      "mpi-lint.log": "ef526238d6c4900f56f350975a53625dcaa11c82a41a69f73d406772f11c0c1c",
+      "mpi-tests.log": "1a363797ebf491f66d158cb6e50a4bb1082318555b151aad6bd9af7bc287901f"
+    },
+    "mesh_passed": 2,
+    "mpi_passed": 26
+  },
+  "controls": {
+    "2268": [
+      "direct",
+      "CLIPPED 0 damaged recipient retry",
+      "CLIPPED 1 damaged recipient retry",
+      "CLIPPED 2 damaged recipient retry",
+      "CLIPPED 3 damaged recipient retry",
+      "COMPLETE 2268"
+    ],
+    "2269": [
+      "relay",
+      "CLIPPED 0 damaged recipient retry",
+      "CLIPPED 1 damaged recipient retry",
+      "CLIPPED 2 damaged recipient retry",
+      "CLIPPED 3 damaged recipient retry",
+      "COMPLETE 2269"
+    ]
+  },
+  "images": {
+    "job": 2284,
+    "sha256": "cc9a1a5b0fdf736790e07f6737e93e42c1cef46596cdc25472935e0f37cb4d52"
+  },
+  "indexed": {
+    "comparison": {
+      "mpi": {
+        "candidate_planes": 45822,
+        "payload": 2578176,
+        "retained_planes": 12640,
+        "seconds": 1.415889646,
+        "tasks": [
+          108,
+          108,
+          144,
+          216
+        ]
+      },
+      "serial": {
+        "candidate_planes": 0,
+        "payload": 0,
+        "retained_planes": 0,
+        "seconds": 5.486411529,
+        "tasks": [
+          576
+        ]
+      }
+    },
+    "sha256": "25a33513222942ee62dd312226edb7a0f90567390fb7c778f1bacbcb3ee404db"
+  },
+  "native": {
+    "endpoint": "1146f9635ab9aca6b20f706d44cef0a745fc7fc846abfaaaef98a974f07d14fe",
+    "endpoint_bytes": 11342,
+    "job": 2280,
+    "pending": "66349523003e26a51033a72c6c14b99bbee20f2d6c2a4c07f1c02ee32b7bf468",
+    "pending_bytes": 180726
+  },
+  "plan": "7a7557946dd95791f9d26a81c7396374cc04e51a",
+  "results": {
+    "assembly": {
+      "assembly": {
+        "advance_bytes": 5576580,
+        "advance_seconds": 116.580249345,
+        "candidate_planes": 0,
+        "certificate_bytes": 0,
+        "cuts": [
+          [
+            0,
+            0,
+            24,
+            0
+          ],
+          [
+            24,
+            0,
+            24,
+            0
+          ],
+          [
+            24,
+            0,
+            24,
+            0
+          ],
+          [
+            24,
+            0,
+            24,
+            0
+          ]
+        ],
+        "geometry_seconds": 41.524528059,
+        "local_tasks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "opening_seconds": 74.916629139,
+        "peak_kib": 197664,
+        "retained_planes": 0,
+        "seconds": 124.28463029499835,
+        "tessellation_seconds": 41.079646823,
+        "total_bytes": 7026804
+      }
+    },
+    "clip": {
+      "clip": {
+        "advance_bytes": 10397700,
+        "advance_seconds": 91.977806281,
+        "candidate_planes": 1768448,
+        "certificate_bytes": 4821120,
+        "cuts": [
+          [
+            0,
+            0,
+            24,
+            0
+          ],
+          [
+            24,
+            0,
+            24,
+            0
+          ],
+          [
+            24,
+            0,
+            24,
+            0
+          ],
+          [
+            24,
+            0,
+            24,
+            0
+          ]
+        ],
+        "geometry_seconds": 17.061166319,
+        "local_tasks": [
+          192,
+          192,
+          256,
+          384
+        ],
+        "opening_seconds": 74.785820753,
+        "peak_kib": 195584,
+        "retained_planes": 23328,
+        "seconds": 99.6003457570041,
+        "tessellation_seconds": 16.606125282,
+        "total_bytes": 11847924
+      }
+    },
+    "gas": {
+      "assembly": {
+        "advance_bytes": 31723836,
+        "advance_seconds": 2.759888068,
+        "candidate_planes": 0,
+        "certificate_bytes": 0,
+        "cuts": [
+          [
+            0,
+            0,
+            192,
+            0
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ]
+        ],
+        "geometry_seconds": 1.846293498,
+        "local_tasks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "opening_seconds": 0.460118323,
+        "peak_kib": 240912,
+        "retained_planes": 0,
+        "seconds": 5.572830573000829,
+        "tessellation_seconds": 0.051957943,
+        "total_bytes": 36362348
+      },
+      "clip": {
+        "advance_bytes": 31723836,
+        "advance_seconds": 2.376286963,
+        "candidate_planes": 0,
+        "certificate_bytes": 0,
+        "cuts": [
+          [
+            0,
+            0,
+            192,
+            0
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ]
+        ],
+        "geometry_seconds": 1.59376716,
+        "local_tasks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "opening_seconds": 0.460188844,
+        "peak_kib": 239452,
+        "retained_planes": 0,
+        "seconds": 5.172354079004435,
+        "tessellation_seconds": 0.058704243,
+        "total_bytes": 36362348
+      },
+      "serial": {
+        "max_advance_seconds": 3.845914742,
+        "peak_kib": 62700,
+        "ranks": 1,
+        "seconds": 4.6703423450017
+      }
+    },
+    "prefix": {
+      "prefix": {
+        "advance_bytes": 511982,
+        "advance_seconds": 41.114510539,
+        "candidate_planes": 221056,
+        "certificate_bytes": 200848,
+        "cuts": [
+          [
+            0,
+            0,
+            48,
+            0
+          ]
+        ],
+        "geometry_seconds": 6.327351887,
+        "local_tasks": [
+          48,
+          80
+        ],
+        "opening_seconds": 34.766071461,
+        "peak_kib": 173328,
+        "retained_planes": 2916,
+        "seconds": 48.23857934700209,
+        "tessellation_seconds": 6.227215426,
+        "total_bytes": 686624
+      }
+    },
+    "restart": {
+      "restart": {
+        "advance_bytes": 9001958,
+        "advance_seconds": 71.11804815,
+        "candidate_planes": 1547392,
+        "certificate_bytes": 4218480,
+        "cuts": [
+          [
+            0,
+            0,
+            24,
+            0
+          ],
+          [
+            24,
+            0,
+            24,
+            0
+          ],
+          [
+            24,
+            0,
+            24,
+            0
+          ],
+          [
+            24,
+            0,
+            24,
+            0
+          ]
+        ],
+        "geometry_seconds": 15.151681175,
+        "local_tasks": [
+          168,
+          168,
+          224,
+          336
+        ],
+        "opening_seconds": 55.854607668,
+        "peak_kib": 199372,
+        "retained_planes": 20412,
+        "seconds": 123.92309335599566,
+        "tessellation_seconds": 14.750574388,
+        "total_bytes": 10464752
+      }
+    },
+    "serial": {
+      "serial": {
+        "max_advance_seconds": 217.392105639,
+        "peak_kib": 31604,
+        "ranks": 1,
+        "seconds": 222.92522325300524
+      }
+    },
+    "wave": {
+      "assembly": {
+        "advance_bytes": 134456820,
+        "advance_seconds": 3.251328156,
+        "candidate_planes": 0,
+        "certificate_bytes": 0,
+        "cuts": [
+          [
+            0,
+            0,
+            192,
+            0
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ],
+          [
+            384,
+            192,
+            192,
+            320
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ]
+        ],
+        "geometry_seconds": 2.588591876,
+        "local_tasks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "opening_seconds": 0.065476532,
+        "peak_kib": 231796,
+        "retained_planes": 0,
+        "seconds": 6.223602141995798,
+        "tessellation_seconds": 0.05511525,
+        "total_bytes": 139236132
+      },
+      "clip": {
+        "advance_bytes": 134456820,
+        "advance_seconds": 2.81428946,
+        "candidate_planes": 0,
+        "certificate_bytes": 0,
+        "cuts": [
+          [
+            0,
+            0,
+            192,
+            0
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ],
+          [
+            384,
+            192,
+            192,
+            320
+          ],
+          [
+            192,
+            0,
+            192,
+            0
+          ]
+        ],
+        "geometry_seconds": 2.231681665,
+        "local_tasks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "opening_seconds": 0.061218138,
+        "peak_kib": 220896,
+        "retained_planes": 0,
+        "seconds": 5.7727835640034755,
+        "tessellation_seconds": 0.056703424,
+        "total_bytes": 139236132
+      },
+      "serial": {
+        "max_advance_seconds": 5.322097314,
+        "peak_kib": 55004,
+        "ranks": 1,
+        "seconds": 6.272028195999155
+      }
+    }
+  },
+  "runner_commit": "6538b1c3b0e39d63c9a0f82b53ff02547ed6578e",
+  "runs": {
+    "assembly": {
+      "job": 2272,
+      "sha256": "8c35caae8a619a80de0d172599e8cc273f45d0b5c88afbfda18a27e64d95fca5"
+    },
+    "clip": {
+      "job": 2273,
+      "sha256": "9ce6f63ca07d3a8cbbbd7e25d9989a8320584a4b0de8e005386f0b1d9e652612"
+    },
+    "gas": {
+      "job": 2271,
+      "sha256": "a9969d204198b41762aa1bd362c386cd5edb4175cddee2456bcbbc56d54cb10f"
+    },
+    "prefix": {
+      "job": 2275,
+      "sha256": "851b533f41b6f7725fb665c0863b62fe77ab3114e3ea5d1d007dc0d0c40b74ce"
+    },
+    "restart": {
+      "job": 2276,
+      "sha256": "d0a44766700104b1f56cac277cd0cb7059bb65b91f0fe3a1212e3a582282f201"
+    },
+    "serial": {
+      "job": 2274,
+      "sha256": "196ffa160d55d7601e8d3dbc45d139c8a032cc820cb17848ad603f8fb54873d3"
+    },
+    "wave": {
+      "job": 2270,
+      "sha256": "5276bffb0be2fc936af5ab245fef9a3cf7ab701b97ad56804b7f05ffb646d05f"
+    }
+  },
+  "source": "c828e21ce1faf8c756650984d48cdb7c69931b55",
+  "tools": {
+    "apps/openmhd-mpi/examples/indexed-clip.rs": "6db36d360c4a0064028e3fdfcc6963e5baf1c50aef02d700cab12ced4e474e2e",
+    "benchmarks/cosmology/planar-gas/slurm/affinity.py": "4708009147c30a053045527737d739bced9e4e5d3f850135b691572b2e59b8de",
+    "benchmarks/m4/moving-bins/owners/audit.py": "6c0de607df7a07264779d82674226ed00de789c296935c1cbdebad49fd16d061",
+    "benchmarks/m4/moving-bins/owners/geometry/INDEXED.md": "5e22c15ee76041c3930c2843f936e0381e8bbac4138b5adfed96662ff24f16ac",
+    "benchmarks/m4/moving-bins/owners/geometry/PLAN.md": "f5eeb37911a5b4608e26661f0d07729c0dd7eaeae6e2a90abdcab4d3e561b7a0",
+    "benchmarks/m4/moving-bins/owners/geometry/replay.py": "4177ec0b41317033c8a1f93a3b077d0f328726eca6ae7aa62b2aaca6ad833541",
+    "benchmarks/m4/moving-bins/owners/geometry/run.py": "8bc4dc5a1faec1a74aecc5b9346a1ce91ac14165f9729490f58f0572d46b453b",
+    "benchmarks/m4/moving-bins/owners/halo/check_images.py": "d18964ea1cd83107c6ed9cdb37027d552c955748f35182f120f38725cbecd2c6",
+    "benchmarks/m4/moving-bins/owners/halo/verify.py": "f1523815fb660f8398e5022da23168c6c483402af5c49c6ca68c9050c335a289",
+    "benchmarks/m4/moving-bins/owners/projection/assembly/analyze.py": "0ee502188da64b01442edcd31980ddb4b64754a9314c32f1983c41b17a2e00fe",
+    "benchmarks/m4/moving-bins/owners/projection/metric/analyze.py": "1aa8c5a4881f6cb89d2ba4b8c6d7e08546c2276e5d37c84f4b3af70d209da547",
+    "benchmarks/m4/moving-bins/owners/projection/metric/images.py": "e51c833baf9d998e0edb1f77a2ee0eede5eb69b5993a3d0d7aa9955fc122ea53",
+    "benchmarks/m4/moving-bins/owners/projection/relay/analyze.py": "2e0fed94ebd21ce55521ca018e8a514cb0269fa2e52b41fe5d9d7bb9df254286",
+    "benchmarks/m4/moving-bins/owners/projection/verify.py": "720bdeb93ae0f7f6b2e3bdf6b7e16b6758ed30c54e982309cc573713123569f4",
+    "benchmarks/m4/moving-bins/owners/stencil/verify.py": "e1bf41a35854796be6293332bb04d59872e459192ded2ade7a311ee43d483672"
+  },
+  "workspace": {
+    "archive": "80f7e5ab4af1f3bb167884049a1f3de2118169c75df54105eb55930b2fc848d8",
+    "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)\n",
+    "cargo_jobs": 16,
+    "elapsed": 478.9683063600023,
+    "ignored": 10,
+    "job": "2266",
+    "kind": "suite",
+    "log": "3d0a59c6ef49e5c9eba3fefdf37a6801c1f504cedb8acc9b7511c7ee5433bede",
+    "passed": 926,
+    "rust": "rustc 1.85.1 (4eb161250 2025-03-15)\nbinary: rustc\ncommit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181\ncommit-date: 2025-03-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.85.1\nLLVM version: 19.1.7\n",
+    "source": "166e1e8cbd306c9eeb3879f75faece21ff3d2a67",
+    "test_threads": 16
+  }
+}

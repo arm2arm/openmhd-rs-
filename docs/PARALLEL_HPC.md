@@ -153,6 +153,35 @@ cargo run --release --locked -p moving-mesh --example moving-voronoi3 -- \
 
 For the accepted 2.5D vector-potential profile, the ordinary `vector-potential` binary accepts its existing `--threads N` option. To distribute a single simulation between processes, use the MPI executable above. [Geometry example](../crates/moving-mesh/examples/moving-voronoi3.rs) · [Gravity example](../crates/gravity/examples/gravity-trajectory.rs).
 
+## When Peano–Hilbert owners change
+
+The [moving MPI example](../apps/openmhd-mpi/examples/moving-owners-mpi.rs)
+selects Peano–Hilbert explicitly. The general MPI executable defaults to
+Morton and accepts `--curve peano-hilbert`. The curve sets the spatial
+ordering. Each solver path determines when to partition.
+
+* **Moving gas with the [balance policy](../benchmarks/m4/moving-bins/owners/balance/README.md)** checks
+  once at the start of each synchronized mixed window. There is no
+  wall-clock interval. Startup, restoring into a fresh session or a new
+  set of cell IDs requires a fresh partition. Otherwise the example
+  tries a new cut only when the old peak exceeds 115% of mean predicted
+  work. It adopts the cut only if peak work plus migration cost falls.
+  Both threshold and cost are configurable.
+* **Shared faces** get a separate assignment at each common-time sweep.
+  The [owner clipping example](../benchmarks/m4/moving-bins/owners/geometry/README.md)
+  uses the retained cell assignments to clip at every drift. It does
+  not repartition cells on every drift.
+* **Standalone distributed 3D tessellation** weights the next rebuild
+  by clipping work from the previous geometry epoch. This includes
+  rebuilds within the distributed Lloyd example.
+
+In the [two-bin comparison](../benchmarks/m4/moving-bins/owners/projection/assembly/work/README.md)
+the checks fell at ticks 1, 5, 9 and 13. After startup the commit-based
+model repartitioned once at tick 9 when the fast half switched. The
+model that also charges intermediate magnetic predictions kept its
+owners throughout. Neither result fixes a cadence for gravity or a
+future combined cosmological run.
+
 ## Where the work runs
 
 | Path | Parallel work and ordering |
