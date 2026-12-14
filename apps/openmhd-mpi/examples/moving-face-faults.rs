@@ -10,7 +10,10 @@ use mhd_parallel::{
     layout::Layout,
     partition::Curve,
 };
-use mhd_vector_pot::moving3::{Result, local_steps::MovingSteps3};
+use mhd_vector_pot::moving3::{
+    Result,
+    local_steps::{BalancePolicy3, MovingSteps3},
+};
 use mpi::{Threading, traits::*};
 use openmhd_mpi::transport::MpiLayout;
 use std::{cell::Cell, num::NonZeroUsize, result::Result as StdResult};
@@ -221,6 +224,23 @@ fn check(layout: &Check<'_>) -> Result<()> {
         }
     }
     println!("METRIC {} field mean action retry", layout.rank());
+    if layout.ranks().get() > 1 {
+        let p = BalancePolicy3 {
+            imbalance_percent: 15,
+            change_cost: 0,
+        };
+        let run = MovingSteps3::from_checkpoint(&parent)?.0;
+        let failed = if layout.rank() == 0 {
+            run.distribute_assembly_work(layout, p).is_err()
+        } else {
+            run.distribute_assembly(layout, Some(p)).is_err()
+        };
+        layout.agree(&[u8::from(failed)])?;
+        if !failed {
+            return Err("accepted inconsistent prediction work".into());
+        }
+        println!("WORK {} mismatch", layout.rank());
+    }
     let mut assembled = MovingSteps3::from_checkpoint(&parent)?
         .0
         .distribute_assembly(layout, None)?;
