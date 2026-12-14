@@ -41,6 +41,17 @@ Profile opening checks separately on the irregular Lloyd mesh.
 Retain pending restart, rollback, mean-field and serial comparisons
 as the remaining common state and ordered reductions move to owners.
 
+The [distributed matrix and gas-fit comparison](../benchmarks/m4/moving-bins/owners/projection/assembly/README.md)
+at `741ad71e35` passed the 16 paired MPI trials with identical serial
+checkpoints and the same repartition in window three. With four
+ranks of four workers, constructing the intermediate curl on owned
+rows and transpose columns and fitting just the assigned gas traces
+cut median time from 25.68 to 23.33 s. Peak per-rank memory fell from
+659 to 601 MiB. Keep `assembly` opt-in. The common geometry and
+operators still consumed 9.99 s of the 16.84 s advance. Preserve the
+global diagonal check, sparse subscriptions and bitwise row ordering
+when distributing the remaining work.
+
 ## Reciprocal particle work, 14 December 2026 UTC
 
 The [pair decomposition](../benchmarks/m4/adaptation/volume/work/PAIR_RESULTS.md)
