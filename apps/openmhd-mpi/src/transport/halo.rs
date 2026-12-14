@@ -8,6 +8,7 @@ pub(super) struct Traffic {
     received: u64,
     full: u64,
     seconds: f64,
+    last: [usize; 5],
 }
 
 /// MPI counts and displacements are in doubles. Check the entire displacement span.
@@ -35,6 +36,14 @@ impl Counts {
     }
 }
 impl MpiLayout<'_> {
+    /// Last sparse exchange: catalogue, locally produced, kept on producer,
+    /// received from peers and sent to peers, all in rows.
+    pub fn last_sparse_rows(&self, stage: &str) -> Option<[usize; 5]> {
+        if !self.sparse {
+            return None;
+        }
+        self.traffic.borrow().get(stage).map(|t| t.last)
+    }
     pub fn report_halos(&self) {
         for (stage, t) in self.traffic.borrow().iter() {
             eprintln!(
@@ -185,6 +194,15 @@ impl MpiLayout<'_> {
             if plan.owners()[i] != rank && plan.wanted(i, rank) {
                 result.insert(i, words.try_into().expect("fixed width"));
             }
+        }
+        if self.sparse {
+            t.last = [
+                plan.owners().len(),
+                local.len(),
+                result.len() - incoming.total / N,
+                incoming.total / N,
+                send.iter().map(Vec::len).sum(),
+            ];
         }
         Ok(result)
     }

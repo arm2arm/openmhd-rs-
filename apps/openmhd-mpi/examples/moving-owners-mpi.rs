@@ -39,9 +39,11 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         [leading @ .., v] if leading.len() == 5 => (leading, Some(v.as_str())),
         _ => (args, None),
     };
+    let routed = matches!(variant, Some("route" | "route-force"));
+    let compare = routed || variant == Some("baseline");
     let policy = match variant {
-        None | Some("forced") => None,
-        Some("retain" | "penalty") => Some(BalancePolicy3 {
+        None | Some("forced" | "route-force") => None,
+        Some("retain" | "penalty" | "route" | "baseline") => Some(BalancePolicy3 {
             imbalance_percent: 15,
             change_cost: if variant == Some("penalty") {
                 u32::MAX
@@ -49,7 +51,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                 0
             },
         }),
-        _ => return Err("expected forced|retain|penalty".into()),
+        _ => return Err("expected forced|retain|penalty|route|route-force|baseline".into()),
     };
     let [problem, mode, source, stop, destination] = args else {
         return Err("expected gas|wave|irregular mixed|deep new|PATH pending|end PATH".into());
@@ -89,6 +91,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             .collect::<Vec<_>>()
     };
     let mut driver = match layout {
+        Some(l) if routed => Driver::Parallel(Box::new(run.distribute_routed(l, policy)?)),
         Some(l) => Driver::Parallel(Box::new(match policy {
             Some(p) => run.distribute_balanced(l, p)?,
             None => run.distribute(l)?,
@@ -108,6 +111,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             eprintln!("REJECT {rank} caps");
         }
     }
+    let received = || layout.map_or(0, |l| l.bytes_received.get());
     let mut rebalanced = false;
     if source != "new" {
         if let Driver::Parallel(run) = &mut driver {
@@ -131,6 +135,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         }
         rebalanced = true;
     }
+    let initial_bytes = received();
     let mut window = 0;
     let mut opening = true;
     let mut elapsed = Duration::ZERO;
@@ -146,16 +151,19 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                 }
             };
         }
+        let before = received();
         let start = Instant::now();
         let report = match &mut driver {
             Driver::Serial(run) => run.advance()?,
             Driver::Parallel(run) => run.advance()?,
         };
         elapsed += start.elapsed();
+        let advanced = received();
         let (finished, bytes) = match &driver {
             Driver::Serial(run) => (run.is_finished(), run.checkpoint_bytes(key)?),
             Driver::Parallel(run) => (run.is_finished(), run.checkpoint_bytes(key)?),
         };
+        let saved = received();
         let e = report.event;
         let budget = e.budget.into_iter().map(f64::abs).fold(0_f64, f64::max);
         if !(e.min_density > 0.
@@ -193,12 +201,36 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                         );
                     }
                 }
+                if compare {
+                    let [faces, produced, kept, remote, sent] = if routed {
+                        layout
+                            .and_then(|l| l.last_sparse_rows("moving-face"))
+                            .ok_or("missing routed face statistics")?
+                    } else {
+                        [0; 5]
+                    };
+                    let retained = run.local_face_samples();
+                    eprintln!(
+                        "ROUTE {rank} {step} {retained} {faces} {produced} {kept} {remote} {sent} {} {}",
+                        advanced - before,
+                        saved - advanced
+                    );
+                }
                 if first && policy.is_none() {
                     let start = Instant::now();
                     m = run.rebalance()?;
                     elapsed += start.elapsed();
+                    let migrated = received();
                     if bytes != run.checkpoint_bytes(key)? {
                         return Err("migration changed the pending ledger".into());
+                    }
+                    if routed {
+                        eprintln!(
+                            "MOVE {rank} {step} {} {} {}",
+                            run.local_face_samples(),
+                            migrated - saved,
+                            received() - migrated
+                        );
                     }
                 }
                 (run.local_cells(), run.local_pending_cells(), m)
@@ -234,6 +266,9 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             }
             if let Some(l) = layout {
                 l.report_halos();
+                if compare {
+                    eprintln!("OPEN {rank} {initial_bytes}");
+                }
             }
             if variant.is_some() {
                 eprintln!(
