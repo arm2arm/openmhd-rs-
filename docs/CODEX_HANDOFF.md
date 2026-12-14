@@ -16,9 +16,13 @@ limits intermediate predictions to the actual gas stencil. It cut total
 traffic to 99.0 MiB on the same wave with the same four owner decisions.
 It passed all 128 serial ticks, changed-rank pending restarts, forced
 migration and one-rank failures. Keep it opt-in. Runtime and peak
-memory increased in that comparison. Next address the common rate and
-synchronized flux exchange (66.6% of advance traffic on 48 ranks).
-The magnetic solve, synchronized parent and geometry still require
+memory increased in that comparison. The [partitioned correction](../benchmarks/m4/moving-bins/owners/projection/README.md)
+now moves iterative mixed-midpoint rates and search vectors to their
+cell owners. It preserves all 128 ticks. Keep the common solve on the
+small fixtures. On 48 ranks repeated sparse actions raised advance
+traffic from 92.53 to 724.42 MiB. Next reduce repeated exchanges and
+measure the mesh-size crossover. Geometry, the operator catalogue,
+ordered scalar reductions and synchronized publication still use
 global data. Repeat the pending restart and fault tests after every
 change of ownership format.
 

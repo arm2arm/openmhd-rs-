@@ -237,7 +237,14 @@ impl MovingSteps3 {
             ranks,
             transfers,
             trial.map.as_mut(),
-            transport.map(|layout| (layout, placement.as_ref().is_some_and(|p| p.stencils))),
+            transport.map(|layout| {
+                (
+                    layout,
+                    placement
+                        .as_ref()
+                        .map_or(stage::routing::Delivery::Faces, |p| p.delivery),
+                )
+            }),
         )?;
         if let (Some(state), Some(map)) = (placement, trial.map.as_mut()) {
             state.accept(map, event.synchronized);

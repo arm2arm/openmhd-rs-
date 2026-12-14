@@ -23,7 +23,7 @@ use mhd_core::{Conservative, IdealGas, cross, dot};
 use moving_mesh::parallel;
 use moving_mesh::three_d::kinetic::contact::KineticPeriodicIndex3;
 use moving_mesh::three_d::{operator_mesh::CellId, sweeps::SharedSweeps3, *};
-use projection::ScreenedCurl;
+use projection::{Normal, ScreenedCurl};
 use stage::{
     CellAverageFaceFits, CellFits, Closure, FacePotential, PotentialJet, RawPotentialRate3,
 };

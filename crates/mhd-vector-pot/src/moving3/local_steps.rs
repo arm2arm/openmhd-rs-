@@ -16,6 +16,7 @@ mod tests;
 use super::*;
 use crate::dual_energy::{Branch, select};
 use moving_mesh::three_d::kinetic::clock::DyadicClock3;
+use stage::routing::Delivery;
 
 const MAX_BIN: u8 = 3;
 // A bin stays fixed for a whole macro interval, while its signal speed
@@ -552,14 +553,14 @@ impl Hierarchy {
         ranks: Option<&dyn parallel::layout::Exchange>,
         mut transfers: Option<&mut MovingTransfers3>,
         mapping: Option<&mut CellMap>,
-        transport: Option<(&dyn stage::routing::Transport, bool)>,
+        transport: Option<(&dyn stage::routing::Transport, Delivery)>,
     ) -> Result<LocalEvent3> {
         let local = mapping.as_deref();
         let ticks = self.clock.ticks();
         let tick = self.tick + (ticks >> (self.schedule.finest + 1));
         let synchronized = tick == ticks;
         let incident = local.and_then(|m| m.incident.as_ref());
-        let planned = transport.is_some_and(|(_, s)| s) && !synchronized;
+        let planned = transport.is_some_and(|(_, s)| s != Delivery::Faces) && !synchronized;
         let mut route = match (incident, transport, local) {
             (Some(set), Some((layout, _)), Some(m)) if transfers.is_none() => {
                 Some(stage::routing::Route {
@@ -568,6 +569,7 @@ impl Hierarchy {
                     incident: set,
                     tick,
                     stencil: None,
+                    screen: None,
                 })
             }
             (None, None, _) => None,
@@ -693,7 +695,7 @@ impl Hierarchy {
             prediction = Some((p.stencil, p.closure, p.minima));
             (p.shadow, p.posted)
         } else if let Some(map) = local {
-            if let Some((layout, true)) = transport {
+            if let Some((layout, Delivery::Stencil | Delivery::Projection)) = transport {
                 map.publish(layout, self, tick, &cells)?
             } else {
                 map.predict(
@@ -822,6 +824,25 @@ impl Hierarchy {
             && sim.model.mean_field == [0.; 3]
             && shadow.iter().all(|c| c.potential == [0.; 3] && c.phi == 0.)
             && closed.b.iter().all(|&b| b == [0.; 3]);
+        let system = match (transport, local) {
+            (Some((layout, Delivery::Projection)), Some(m))
+                if projection_due && planned && !epoch.screen.uses_fourier() =>
+            {
+                let root = (tick / (ticks >> (self.schedule.finest + 1)) - 1) as usize
+                    % layout.rank_count().get();
+                Some(projection::Partitioned::new(
+                    &epoch.screen,
+                    layout,
+                    &m.owner,
+                    &m.global,
+                    root,
+                )?)
+            }
+            _ => None,
+        };
+        if let Some(r) = &mut route {
+            r.screen = system.as_ref();
+        }
         let rates = if projection_due || synchronized {
             let stage = epoch.stage_geometry(DepartureSide3::Future);
             let entropy = sim
@@ -861,10 +882,16 @@ impl Hierarchy {
         };
         let mut projection_residual = 0.;
         if let Some(rates) = &rates {
-            for (i, &bound) in rates.cell_timestep_limits.iter().enumerate() {
-                if self.elapsed(cell_stride(i))? > bound {
-                    return Err("MHD local common-time CFL exceeded".into());
-                }
+            let mut cfl = true;
+            for (k, &bound) in rates.cell_timestep_limits.iter().enumerate() {
+                let i = system.as_ref().map_or(k, |p| p.global(k));
+                cfl &= self.elapsed(cell_stride(i))? <= bound;
+            }
+            if let Some(system) = &system {
+                system.check(cfl)?;
+            }
+            if !cfl {
+                return Err("MHD local common-time CFL exceeded".into());
             }
             for &j in &sample_faces {
                 let [l, r] = self.schedule.faces[j];
@@ -901,26 +928,31 @@ impl Hierarchy {
                     }
                 }
             } else if projection_due {
-                let (corrected, solve) = epoch.screen.correction(&rates.defect, 1.)?;
+                let (corrected, solve) = match &system {
+                    Some(p) => p.correction(&rates.defect, 1.)?,
+                    None => epoch.screen.correction(&rates.defect, 1.)?,
+                };
                 projection_residual = solve.true_residual;
-                for (i, p) in corrected.into_iter().enumerate() {
+                for (k, p) in corrected.into_iter().enumerate() {
+                    let i = system.as_ref().map_or(k, |op| op.global(k));
                     let Some(s) = slot(i) else { continue };
                     if sample_due(cell_stride(i)) {
-                        let rate = add(rates.raw[i], p);
+                        let rate = add(rates.raw[k], p);
                         if shared && cell_stride(i) == ticks {
                             let start = self.potential_rate[s];
                             self.potential_rate[s] =
                                 std::array::from_fn(|k| slow_average(start[k], rate[k]));
                             self.cleaning_rate[s] =
-                                slow_average(self.cleaning_rate[s], rates.chi[i]);
+                                slow_average(self.cleaning_rate[s], rates.chi[k]);
                         } else {
                             self.potential_rate[s] = rate;
-                            self.cleaning_rate[s] = rates.chi[i];
+                            self.cleaning_rate[s] = rates.chi[k];
                         }
                     }
                 }
             }
         }
+        drop(system);
         // Total-energy moving steps have no thermal switch. For a due
         // owner every incident face has closed, so its predictor must be
         // the posted sum (checked in predict). Passive owners retain it.

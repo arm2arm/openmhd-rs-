@@ -1492,6 +1492,38 @@ impl StageGeometry<'_> {
             Ok((rate, cleaning_rate, physical, 0.3 * bound))
         };
 
+        // A projected midpoint has only owner-sized raw vectors. Preserve
+        // the reference physical curl order before solving on the sparse
+        // row and transpose stencils. The keyed parent is still complete.
+        if let Some((r, system)) = route.and_then(|r| r.screen.map(|system| (r, system))) {
+            if KEYED || subset.is_none() || dual.is_some() {
+                return Err("unsupported partitioned projection stage".into());
+            }
+            let (rows, timestep_limit) = r.partial(system.indices, &local_counts, cell_rate)?;
+            let raw_curl = system.physical(self, &rows.raw)?;
+            let geom_rate = self.magnetic.rate(&self.epoch.support, a)?;
+            let defect = system
+                .indices
+                .iter()
+                .enumerate()
+                .map(|(k, &i)| sub(sub(rows.target[k], geom_rate[i]), raw_curl[k]))
+                .collect();
+            return Ok(Rates {
+                timestep_limit,
+                cell_timestep_limits: rows.limits,
+                riemann_solves: rows.counts.solves,
+                raw: rows.raw,
+                chi: rows.chi,
+                defect,
+                face_flux: BTreeMap::new(),
+                averages: BTreeMap::new(),
+                epoch: g.epoch(),
+                face_rows,
+                average_rows: average_data,
+                face_reconstruction_fallbacks: rows.counts.fallback,
+                dual: None,
+            });
+        }
         let mut collected = None;
         if let Some(route) = route {
             let mut rows = route.collect::<KEYED>(mesh, &face_rows, &local_counts, cell_rate)?;
