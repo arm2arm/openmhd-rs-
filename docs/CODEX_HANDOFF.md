@@ -30,9 +30,15 @@ and rollback state. Repeat the matrix after those changes.
 
 [Four REANA initial grids](../benchmarks/m4/moving-bins/owners/scaling/initial/README.md)
 show that the higher local divergence at 16³ than at 8³ precedes
-the first drift. Compare with exact magnetic averages on the moved
-cells over a common physical interval before inferring convergence.
-No solver defaults or physical thresholds changed.
+the first drift. The [moving-cell comparison](../benchmarks/m4/moving-bins/owners/scaling/evolved/README.md)
+now measures all four grids through t = 1/512. The 32³ four-window
+run originally stopped on tick five. A single rounding of the exact
+periodic product volumes fixed the stop at the existing tolerance.
+Job 2420 repeated all 18 completed runs from their native arrays and
+verified the frame and step comparisons. The discrepancy from the
+analytic limited divergence decreases with refinement. The measured
+divergence itself rises on the first refinement. Keep the full
+deforming wave and irregular topology gates open.
 
 ## MPI window opening, 14 December 2026 UTC
 

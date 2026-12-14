@@ -21,7 +21,9 @@ The [owner-local moving MHD checks](../benchmarks/m4/moving-bins/owners/README.m
 and [sparse face and checkpoint comparisons](../benchmarks/m4/moving-bins/owners/halo/README.md)
 extend M3. See also the [M5 methods and limitations register](CORE_SOLVER_LIMITS.md).
 The [new gauge evidence](../tests/reference/m2c_oblique_wave/b01-gauge-20261214/README.md)
-covers 192 frame windows through T/4. The M2 full-period requirement stays open.
+covers 192 frame windows through T/4. The [moving-cell comparison](../benchmarks/m4/moving-bins/owners/scaling/evolved/README.md)
+resolves the 32³ geometric stop and compares all ten short wave runs
+against analytic volume means. The M2 full-period requirement stays open.
 The [disc programme](galaxy/M6_DISC_METHODS.md) and cosmology account
 for the other 49 tasks. A completed measurement can record a failure.
 These counts give no estimate of the remaining computing time.

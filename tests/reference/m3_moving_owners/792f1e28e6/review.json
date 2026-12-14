@@ -1,0 +1,31 @@
+{
+  "job": 2420,
+  "outputs": {
+    "pairs.json": "f6fdd1360b0f0c475f6e144b725111fd146e4e1bb9e4dc88266974f57c266e8f",
+    "summary.txt": "f3273e81b1f14ee3df1c0851d672e5863adc5c7a641b9e652ce30989b1b15d75",
+    "wave.png": "36347d413282367d98e088b23a157c3e5f385447ef9a73977566eef5f404c90f"
+  },
+  "python": "3.12.16",
+  "sources": {
+    "archive.py": "a8ae414abc4a070e9de6b5766543bb08d226dcb4092fbbf53b060e644f230bf7",
+    "boxes.py": "6b22a791e0bdab56e9a7d7dc4d6b523e6675724a1b144812c22bb6b92826956c",
+    "pair.py": "e4ae5fb07eebd04f5ca2cba6fda3aa9c58709391971ea0e80c5b726c3be424b3",
+    "plot.py": "8f4e8948c03d548334f9212be94df53378c5f6002bb7ada32aec16d96aa261c8",
+    "replay.py": "4e7b3fd17d8b18ef6d386737a9512d4c49daf0ca9fc99f8375263dc02230edb8",
+    "roundoff.py": "edcec31b156987c4518602f8ad358d5daa20a8d05bcc60f70c7996c6162097c7",
+    "run_case.py": "abb154a87068b40e11dcec8a86107f720b913e2b0adabc467c0cfdfd745acbb5",
+    "test_archive.py": "01665ae9095923f9737947460ed432d4f3d574c5745be9044ca5b89a8f81e283",
+    "test_boxes.py": "020f4e2e3b2503d764b72ce9e2a9afffffa577c1899d0f9e066c52931b6203c0",
+    "test_pair.py": "890c06f97a0ecd600a1fa841eb38d03e0695cb049edacaa03cceeaa7691bd602"
+  },
+  "worker_grids": [
+    8,
+    16,
+    24,
+    32
+  ],
+  "workflows": {
+    "792f1e28e6": "6ad0eb163895ded9bf8c1874bdf61aa5fc75ccf891cb053c177069a95bad54ef",
+    "c7d1683030": "13388d8677126b096e9a1a7237b64eccfc2b2142e4dd2ed2f564b649b858c4e0"
+  }
+}
