@@ -43,6 +43,16 @@ catalogue and rollback data remain replicated. Measure memory and
 runtime again after distributing them. Keep the M2 wave, topology
 and M4 coupled gravity gates separate from this M3 result.
 
+## Deforming Alfvén waves through window 40, 14 December 2026 UTC
+
+The [incremental replay](../tests/reference/m2c_oblique_wave/b01-gauge-w40-20261214/README.md)
+checked 12,332 new Heun stages and all 240 checkpoint offsets from time
+zero. The two waves in three frames reached 31.25% of a period.
+The peak normalized mean drift on windows 37–40 was 5.2599e-15.
+Retain two independent reviews at every window. Use the extraction
+option `--after 40` for the next increment and verify the combined
+archive. The full period and long nonconstant gauge remain open.
+
 ## Deforming Alfvén waves through window 36, 14 December 2026 UTC
 
 The [six-frame continuation](../tests/reference/m2c_oblique_wave/b01-gauge-w36-20261214/README.md)

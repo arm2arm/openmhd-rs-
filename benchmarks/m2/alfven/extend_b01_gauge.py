@@ -7,7 +7,8 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
-from check_b01_gauge import LAST, TICKS, WIDTH, load, replay, words
+from check_b01_gauge import LAST, TICKS, WIDTH, words
+from check_b01_extension import QUARTER, SERIES, parent_packet, verified_prefix
 from advance_b01_slurm import closed_frame
 from checkpoint_pair_data import file_pin
 from evolution_inputs import RESOLVED_RESUME_PARENTS, ROUNDED_CHART
@@ -39,12 +40,11 @@ def locate(roots, wave, window):
     return case, receipt, data
 
 
-def extract(roots, wave, boost, last, output):
+def extract(roots, wave, boost, last, output, after=QUARTER):
     label = f"{wave}-{boost}"
-    frames, record = load()
+    frames, record = verified_prefix(after)
     earlier = frames[label]
-    replay(label, earlier)
-    require(LAST[wave] < last < 128, "bounded continuation")
+    require(after < last < 128, "bounded continuation")
     previous = earlier["windows"][-1]
     offset = tuple(previous["accepted_offset"])
     # Accumulate the accepted binary64 step lengths, including the prefix.
@@ -53,7 +53,7 @@ def extract(roots, wave, boost, last, output):
     velocity, guide = earlier["reference_velocity"], earlier["guide"]
     exact, rate = cross_rates(velocity, guide)
     rows = []
-    for window in range(LAST[wave]+1, last+1):
+    for window in range(after+1, last+1):
         case, receipt, review = locate(roots, wave, window)
         job = review["jobs"][label]
         stage, out, report, verified, parent = closed_frame(case, label, job)
@@ -98,7 +98,7 @@ def extract(roots, wave, boost, last, output):
             with (output / f"{wave}-{window}.json").open("xb") as target:
                 target.write(receipt.read_bytes())
         print(label, window, job, report["intervals"], drift, flush=True)
-    packet = dict(wave=wave, boost=boost, prefix=record["frames"][label]["packet"],
+    packet = dict(wave=wave, boost=boost, prefix=parent_packet(record, label, after),
                   solver=earlier["rounded_family"], windows=rows, full_period=False)
     raw = json.dumps(packet, separators=(",", ":"), sort_keys=True, allow_nan=False).encode()
     with (output / f"{label}.json.gz").open("xb") as target:
@@ -112,5 +112,6 @@ if __name__ == "__main__":
     cli.add_argument("last", type=int)
     cli.add_argument("output", type=Path)
     cli.add_argument("roots", type=Path, nargs="+")
+    cli.add_argument("--after", type=int, default=QUARTER, choices=sorted(SERIES))
     args = cli.parse_args()
-    extract(args.roots, args.wave, args.boost, args.last, args.output)
+    extract(args.roots, args.wave, args.boost, args.last, args.output, args.after)
