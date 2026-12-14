@@ -2838,3 +2838,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **19:23:18 · Codex (user, in this session, approximate UTC)**
 
 > can u merge all green PRs, also show how much in percentage we are close to goal ?
+
+**20:24:10 · Codex (user, in this session, approximate UTC)**
+
+> how to ask hermes agent to run cosmological simulation with gas and dark matter show simple promt for OpenMHD-RS code to run on 96 MPi tasks
