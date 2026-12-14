@@ -1583,6 +1583,48 @@
         "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)",
         "snapshot_sha256": "7c095bab1b1a2ddc08d3c25ac633b661cced25581b79b7ac7cdac7676f994c19",
         "test_profile": {}
+      },
+      "workspace": {
+        "commands": [
+          [
+            "cargo",
+            "fmt",
+            "--check"
+          ],
+          [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          [
+            "cargo",
+            "test",
+            "--workspace",
+            "--locked",
+            "--no-fail-fast"
+          ]
+        ],
+        "cpu": 8,
+        "created": "2026-12-14T14:13:38.014317+00:00",
+        "ignored": 10,
+        "log_sha256": "2806de9fda0608f2967a2ce8d290d64af9063b608eb5d0d71cc8e163cbb6372b",
+        "machine": "x86_64",
+        "memory": "12GiB",
+        "passed": 937,
+        "python": "3.11.6",
+        "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)",
+        "snapshot_sha256": "7c095bab1b1a2ddc08d3c25ac633b661cced25581b79b7ac7cdac7676f994c19",
+        "test_profile": {
+          "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS": "true",
+          "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+          "CARGO_PROFILE_TEST_OVERFLOW_CHECKS": "true"
+        }
       }
     }
   },

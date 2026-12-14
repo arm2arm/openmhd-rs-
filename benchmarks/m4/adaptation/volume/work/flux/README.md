@@ -94,6 +94,51 @@ spatial refinement of the force and gas meshes and a check of the
 swept mass against the changing assignment weights. Include
 fluid-selected motion before returning to repeated contacts.
 
+## A separate check on the moving faces
+
+After the first measurements we [specified a follow-up](SWEEP.md).
+For the positive x face of each cell let S be its signed swept volume,
+ρ the time-mean cell density and Φ the mean nodal particle potential.
+The change in gas weights at fixed mean mass equals the sum over faces of
+
+    S (ρᵢ − ρⱼ) Φslab.
+
+Here Φslab is Φ averaged over the thin box traversed by the face.
+The trilinear interpolant integrates exactly at the slab center because
+each sweep stays in one CIC brick. The periodic wrap uses the same
+field. Subtract the same sum with R of the mean cell potentials in
+place of Φslab to recover the motion term. This rearrangement uses
+the symmetric translation-invariant stencil. The [calculation](sweep.py)
+matched both quantities to within 3.49e−18 at **every one of the 36
+intervals**. A large motion term can coexist with correctly integrated
+weights.
+
+To separate the two spacings we also evaluated the instantaneous
+motion term at the initial state, with the exact particle cosine
+potential sampled at the force nodes. We integrated the linear
+interpolant across all nodal breaks. The table gives **rates** in
+10⁻⁶ code energy units per unit time. The continuum column uses
+analytic gas-cell integrals of the exact potential.
+
+| Gas cells along x | Constant, matched | Constant, continuum | Linear, matched | Linear, continuum |
+| ---: | ---: | ---: | ---: | ---: |
+| 4 | +1519.82 | +1104.54 | +759.91 | +137.00 |
+| 8 | +521.52 | +354.99 | +76.37 | −114.54 |
+| 16 | +140.90 | +94.42 | +5.36 | −42.89 |
+| 32 | +35.91 | +23.97 | +0.35 | −11.71 |
+
+For x = π/n the matched constant factor is cos²(x). The continuum
+factor is cos(x) sin(x)/x. Linear reconstruction multiplies each by
+1 + sin²(x). The rate equals (1/8) × 0.12 × 0.25 × (sin(x)/x)²
+times one minus the corresponding factor. The matched linear
+deficit thus scales as sin⁴(x). Its continuum counterpart changes
+sign and is only second order at large n. For eight gas cells the
+linear rate already flips to −67.18 with sixteen force nodes.
+See [all 20 combinations](../../../../../../tests/reference/m4_face_work/90b15e9ce7/sweep.json).
+The fast decrease on matched grids cannot establish convergence of
+the coupled evolution. Use both matched and independently refined
+force grids in subsequent live runs.
+
 ## Checks and reproducibility
 
 [The independent calculation](modes.py) integrates the CIC basis on
@@ -118,6 +163,11 @@ limited by neighbor extrema. This field is uniform.
 REANA used source `90b15e9ce7bdc9d6a082b684c65207e043595f8c` and
 the locked dependencies. The release suite passed 38 library and 12
 example tests, including the near-zero periodic drift regression.
+The full workspace passed 937 tests with 10 ignored, with optimization
+level 1, debug assertions and overflow checks. Formatting and strict
+Clippy passed. All eight archive tests passed on REANA. A damaged
+opening pressure is rejected by the initial-state check. A separate
+mutation at the next sample exercises pressure reconstruction.
 Each evolution requested four CPU cores and 8 GiB with one Rayon
 team and single-threaded BLAS. Independent cases ran concurrently.
 The raw ASCII records are in the [compressed archive](../../../../../../tests/reference/m4_face_work/90b15e9ce7/waves.json.gz).
@@ -140,6 +190,7 @@ and optionally reproduce the figure with Matplotlib.
 ```sh
 d=benchmarks/m4/adaptation/volume/work/flux
 python3 -B "$d/test_flux.py" -v
+python3 -B "$d/sweep.py" --check
 python3 -B "$d/plot_flux.py" forces.png
 ```
 
