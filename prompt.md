@@ -2834,3 +2834,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **15:46:50 · Codex (user, in this session, approximate UTC)**
 
 > there is a conflict fix it: https://github.com/arm2arm/openmhd-rs-/pull/155
+
+**19:23:18 · Codex (user, in this session, approximate UTC)**
+
+> can u merge all green PRs, also show how much in percentage we are close to goal ?
