@@ -198,6 +198,14 @@ and three independent divergence operators at every synchronization.
 The [collector](../benchmarks/m4/moving-bins/owners/scaling/collect.py)
 requires the entire matrix before writing the new archive.
 
+The [paired fit comparison](../benchmarks/m4/moving-bins/owners/scaling/fits/README.md)
+uses `--fits` in place of `--window` on the same cores. It limits the
+quadratic fits built between synchronizations to the cells required by
+each rank for the supported topological method. The method retains a
+complete parent for rollback. The 16-rank advance time improved on the
+16³ wave, while the 64-cell Lloyd control needed the full support on
+every rank. Size MPI memory for the complete synchronized state.
+
 ## Where the work runs
 
 | Path | Parallel work and ordering |

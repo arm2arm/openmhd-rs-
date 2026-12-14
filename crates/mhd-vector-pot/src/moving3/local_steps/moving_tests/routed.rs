@@ -124,6 +124,39 @@ fn routed_history_migrates_both_metrics_and_flux_and_restarts() -> Result<()> {
 }
 
 #[test]
+fn fitted_advance_recovers_after_corruption_and_restarts_pending_gas() -> Result<()> {
+    let layout = Fault(Cell::new(""));
+    let mut serial = mixed(cloud(false, true)?, MeshMotion3::Prescribed, DT)?;
+    let parent = serial.checkpoint_bytes(&[])?;
+    let mut run = MovingSteps3::from_checkpoint(&parent)?
+        .0
+        .distribute_fits(&layout, None)?;
+    for fault in ["missing field", "bad transpose", "bad sum"] {
+        layout.0.set(fault);
+        assert!(run.advance().is_err(), "{fault}");
+        assert_eq!(run.checkpoint_bytes(&[])?, parent);
+    }
+    layout.0.set("");
+    let mut resumed = false;
+    while !serial.is_finished() {
+        let (report, profile) = run.advance_profiled(None)?;
+        assert_eq!(report, serial.advance()?);
+        assert_eq!(profile.local_fits, !report.event.synchronized);
+        assert_eq!(profile.quadratic_fits, 64);
+        let bytes = run.checkpoint_bytes(&[])?;
+        assert_eq!(bytes, serial.checkpoint_bytes(&[])?);
+        if run.local_pending_cells() > 0 && !resumed {
+            run = MovingSteps3::from_checkpoint(&bytes)?
+                .0
+                .distribute_fits(&layout, None)?;
+            resumed = true;
+        }
+    }
+    assert!(resumed);
+    Ok(())
+}
+
+#[test]
 fn bad_routed_advance_and_history_preserve_the_right_checkpoint() -> Result<()> {
     let layout = Fault(Cell::new(""));
     let make = mixed(cloud(false, false)?, MeshMotion3::Prescribed, DT)?;

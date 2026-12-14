@@ -86,7 +86,7 @@ impl CellAverageFaceTraces {
 impl CellAverageFaceFits {
     pub(super) fn build(
         g: &ValidatedGeometry3,
-        stencils: &[MeshFit3],
+        stencils: &SharedFaceCurl3,
         reconstruction: FaceReconstruction3,
         trace_ids: Option<Vec<usize>>,
     ) -> Result<Self> {
@@ -99,14 +99,15 @@ impl CellAverageFaceFits {
             })
             .collect();
         if trace_ids.as_ref().is_some_and(|ids| {
-            ids.windows(2).any(|p| p[0] >= p[1]) || ids.last().is_some_and(|&i| i >= stencils.len())
+            ids.windows(2).any(|p| p[0] >= p[1])
+                || ids.last().is_some_and(|&i| i >= g.cells().len())
         }) {
             return Err("invalid assembly trace order".into());
         }
-        let count = trace_ids.as_ref().map_or(stencils.len(), Vec::len);
+        let count = trace_ids.as_ref().map_or(g.cells().len(), Vec::len);
         let fits = parallel::map(count, |k| -> Result<_> {
             let i = trace_ids.as_ref().map_or(k, |ids| ids[k]);
-            let stencil = &stencils[i];
+            let stencil = stencils.fit(i)?;
             let (owners, rows): (Vec<_>, Vec<_>) = stencil
                 .owners
                 .iter()
@@ -989,12 +990,46 @@ impl StageGeometry<'_> {
                 limited_on_faces(mesh, i, &q, &q_grad, false, limiter_faces)
             }))
         };
-        let a_grad: Vec<_> = parallel::map(n, |i| gradients(&op.fits[i], a))
-            .into_iter()
-            .collect::<Result<_>>()?;
-        let phi_grad: Vec<_> = parallel::map(n, |i| gradients(&op.fits[i], phi).map(|v| v[0]))
-            .into_iter()
-            .collect::<Result<_>>()?;
+        let (a_grad, phi_grad) = if let Some(ids) = op.targets() {
+            let r = route.ok_or("local fits require routed rates")?;
+            let slopes = (|| -> Result<(Vec<_>, Vec<_>)> {
+                if r.screen.is_none_or(|s| ids != s.indices)
+                    || induction_transport == InductionTransport3::LowDissipationPoint
+                {
+                    return Err("unmatched quadratic rates".into());
+                }
+                let rows = parallel::map(n, |i| -> Result<_> {
+                    if let Some(fit) = op.local_fit(i) {
+                        return Ok((gradients(fit, a)?, gradients(fit, phi)?[0]));
+                    }
+                    // Dense indexing for the limiter. No missing slot may be
+                    // a donor, or supply a slope to a donor on either side.
+                    if op.donor(i)
+                        || mesh
+                            .incidences(i)
+                            .iter()
+                            .any(|&(j, f)| op.donor(side(mesh, i, j, f).0))
+                    {
+                        return Err("missing quadratic limiter neighbour".into());
+                    }
+                    Ok(([[0.; 3]; 3], [0.; 3]))
+                })
+                .into_iter()
+                .collect::<Result<Vec<_>>>()?;
+                Ok(rows.into_iter().unzip())
+            })();
+            r.transport.agree_bytes(&[u8::from(slopes.is_ok())])?;
+            slopes?
+        } else {
+            let fits = op.full_fits()?;
+            let a_grad: Vec<_> = parallel::map(n, |i| gradients(&fits[i], a))
+                .into_iter()
+                .collect::<Result<_>>()?;
+            let phi_grad: Vec<_> = parallel::map(n, |i| gradients(&fits[i], phi).map(|v| v[0]))
+                .into_iter()
+                .collect::<Result<_>>()?;
+            (a_grad, phi_grad)
+        };
         // Dual energy: the entropy function A = (∫ρA dV)/m of each cell and its
         // gradient, limited like the gas primitives on the same faces.
         let entropy = dual_energy.map(|(s, _)| s);
@@ -1033,14 +1068,18 @@ impl StageGeometry<'_> {
             InductionTransport3::LinearUpwind | InductionTransport3::DirectionalUpwind => {
                 let resolved = self.epoch.potential_limiter_faces();
                 Donor::Linear(parallel::map(n, |i| {
-                    limited_on_faces(mesh, i, a, &a_grad, true, resolved)
+                    if op.donor(i) {
+                        limited_on_faces(mesh, i, a, &a_grad, true, resolved)
+                    } else {
+                        [[0.; 3]; 3]
+                    }
                 }))
             }
             InductionTransport3::LowDissipationPoint => {
                 Donor::CompactPoint(PotentialJet::limited_face_jets(
                     mesh,
                     &self.epoch.fits,
-                    &op.fits,
+                    op.full_fits()?,
                     a,
                     FacePotential::LOW_DISSIPATION_POINT,
                 )?)
@@ -1685,12 +1724,7 @@ mod compact_donor_tests {
         let g = geometry.geometry();
         let field = SharedFaceCurl3::from_validated(g)?;
         let build = |ids| {
-            CellAverageFaceFits::build(
-                g,
-                &field.fits,
-                FaceReconstruction3::CompactCellAverages,
-                ids,
-            )
+            CellAverageFaceFits::build(g, &field, FaceReconstruction3::CompactCellAverages, ids)
         };
         let full = build(None)?;
         let sample = |i: usize| [(i as f64 * 0.19).sin()];
@@ -1710,7 +1744,7 @@ mod compact_donor_tests {
                 size: NonZeroUsize::new(5).unwrap(),
                 curve: parallel::partition::Curve::PeanoHilbert,
             }
-            .endpoints(&field)?;
+            .endpoints(field.mesh())?;
             let cut = build(Some(ids.clone()))?;
             assert_eq!(cut.len(), ids.len());
             for (&i, entry) in ids.iter().zip(&cut.fits) {
