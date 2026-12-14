@@ -18,7 +18,7 @@ struct Counts {
     total: usize,
 }
 impl Counts {
-    fn new<const N: usize>(rows: &[Vec<usize>]) -> Option<Self> {
+    fn new<const N: usize, T>(rows: &[Vec<T>]) -> Option<Self> {
         let mut end: Count = 0;
         let mut sizes = Vec::with_capacity(rows.len());
         let mut offsets = Vec::with_capacity(rows.len());
@@ -145,8 +145,8 @@ impl MpiLayout<'_> {
                 recv[owner].push(i);
             }
         }
-        let outgoing = Counts::new::<N>(&send);
-        let incoming = Counts::new::<N>(&recv);
+        let outgoing = Counts::new::<N, _>(&send);
+        let incoming = Counts::new::<N, _>(&recv);
         let valid = i32::from(outgoing.is_some() && incoming.is_some());
         let mut all_valid = 0;
         self.world
@@ -272,8 +272,8 @@ impl MpiLayout<'_> {
             }
             dest += usize::from(wanted);
         }
-        let outgoing = Counts::new::<N>(&send);
-        let incoming = Counts::new::<N>(&recv);
+        let outgoing = Counts::new::<N, _>(&send);
+        let incoming = Counts::new::<N, _>(&recv);
         let valid = outgoing.is_some() && incoming.is_some();
         self.agree_bytes(&[u8::from(valid)])?;
         if !valid {
@@ -311,7 +311,7 @@ impl<const N: usize> RepeatedRows<N> for Repeat<'_, '_> {
                 slot.copy_from_slice(&local[i]);
             }
         }
-        let mut received = vec![0.; self.incoming.total.max(1)];
+        let mut received = vec![0_f64; self.incoming.total.max(1)];
         let source = Partition::new(
             &packed[..],
             &self.outgoing.sizes[..],
