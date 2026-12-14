@@ -75,6 +75,10 @@ jobs:
           wait "$forces_pid"
           wait "$planes_pid"
       - run: python3 benchmarks/m2/c03/check_freeze.py
+      - name: Replay archived F01 and F02 transport decisions
+        run: |
+          python3 -B benchmarks/m2/advection/record_f01_qualification.py --check
+          python3 -B benchmarks/m2/advection/test_transport_replay.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/test_owners.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/balance/test_balance.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/halo/test_halo.py -v
