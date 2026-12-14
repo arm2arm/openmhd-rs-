@@ -9,20 +9,21 @@ pub use departure::{
     CartesianDeparture3, CubicCartesianDeparture3, DepartureSide3, OrientedFaceMomentRate3,
 };
 
-#[derive(Clone, Copy)]
 struct Interval {
     lo: f64,
     hi: f64,
+    // Preserve the sum of the two exact half gaps for the cell volume.
+    width: D,
 }
 
 impl Interval {
-    fn length(self) -> f64 {
+    fn length(&self) -> f64 {
         self.hi - self.lo
     }
-    fn center(self) -> f64 {
+    fn center(&self) -> f64 {
         0.5 * (self.lo + self.hi)
     }
-    fn end(self, side: i8) -> f64 {
+    fn end(&self, side: i8) -> f64 {
         if side > 0 { self.hi } else { self.lo }
     }
 }
@@ -38,14 +39,20 @@ fn intervals(planes: &[f64], width: f64) -> Result<Vec<Interval>> {
         if gap.sign() <= 0 {
             return Err(GeometryError3::InvalidTopology("nonpositive periodic gap"));
         }
-        forward.push(gap.half().rounded_binary64()?);
+        let half = gap.half();
+        forward.push((half.rounded_binary64()?, half));
     }
-    Ok((0..planes.len())
-        .map(|i| Interval {
-            lo: -forward[(i + planes.len() - 1) % planes.len()],
-            hi: forward[i],
+    (0..planes.len())
+        .map(|i| {
+            let left = &forward[(i + planes.len() - 1) % planes.len()];
+            let right = &forward[i];
+            Ok(Interval {
+                lo: -left.0,
+                hi: right.0,
+                width: left.1.add(&right.1)?,
+            })
         })
-        .collect())
+        .collect()
 }
 
 struct Product {
@@ -93,8 +100,8 @@ impl Product {
         }))
     }
 
-    fn bounds(&self, owner: usize) -> [Interval; 3] {
-        array::from_fn(|k| self.intervals[k][self.addresses[owner][k]])
+    fn bounds(&self, owner: usize) -> [&Interval; 3] {
+        array::from_fn(|k| &self.intervals[k][self.addresses[owner][k]])
     }
 
     fn neighbour(&self, owner: usize, shifts: [i8; 3]) -> (usize, Image3) {
@@ -129,7 +136,11 @@ impl Product {
     fn cell(&self, i: usize, generator: Generator3) -> Result<CellGeometry3> {
         let bounds = self.bounds(i);
         let h = bounds.map(Interval::length);
-        let volume = h.iter().product::<f64>();
+        // Rounding the three spans before multiplication can bias the sum
+        // of the endpoint volume changes. This shows up in the pinned
+        // sweep row even when every face has an opposite contribution.
+        let [x, y, z] = bounds;
+        let volume = x.width.mul(&y.width)?.mul(&z.width)?.rounded_binary64()?;
         let diagonal = h.map(|d| volume * d * d / 12.0);
         if !std::iter::once(&volume)
             .chain(diagonal.iter())
@@ -290,6 +301,113 @@ mod tests {
     use crate::three_d::{advance::drift, sweeps::SharedSweeps3};
     use galaxy_types::EntityId;
     use std::collections::BTreeMap;
+
+    #[test]
+    fn product_widths_include_both_periodic_half_gaps() {
+        let single = intervals(&[0.125], 1.).unwrap();
+        assert_eq!(single[0].width.rounded_binary64().unwrap(), 1.);
+        let pair = intervals(&[0.25, 0.875], 1.).unwrap();
+        assert_eq!((pair[0].lo, pair[0].hi), (-0.1875, 0.3125));
+        assert_eq!((pair[1].lo, pair[1].hi), (-0.3125, 0.1875));
+        assert!(
+            pair.iter()
+                .all(|i| i.width.rounded_binary64().unwrap() == 0.5)
+        );
+    }
+
+    #[test]
+    fn product_cell_rounds_only_after_the_third_factor() {
+        let widths = [0.1_f64, 0.2, 0.3];
+        let grid = Product {
+            intervals: widths.map(|h| intervals(&[0., h, 2. * h], 1.).unwrap()),
+            addresses: vec![[1; 3]],
+            owners: Vec::new(),
+        };
+        let site = Generator3 {
+            id: CellId::new(EntityId::new(40, 0)),
+            position: widths,
+            winding: Image3::ZERO,
+        };
+        // The exact product of these three binary64 inputs rounds to
+        // 0.006. An intermediate multiplication rounds up by one ULP.
+        let volume = grid.cell(0, site).unwrap().volume;
+        assert_eq!(volume, 0.006);
+        assert_eq!(
+            widths.iter().product::<f64>().to_bits(),
+            volume.to_bits() + 1
+        );
+    }
+
+    #[test]
+    fn switched_wave_closes_the_fifth_tick_on_32_cubed() {
+        crate::parallel::with_threads(2, check_switched_wave).unwrap();
+    }
+
+    fn check_switched_wave() {
+        const N: usize = 32;
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        // Use the same t=1/2048 synchronization, then lift the first
+        // quarter tick from that parent at fixed generator velocity.
+        let mut velocity = BTreeMap::new();
+        let sites: Vec<_> = (0..N.pow(3))
+            .map(|i| {
+                let position = [i % N, i / N % N, i / (N * N)].map(|j| (j as f64 + 0.5) / N as f64);
+                let initial = Generator3 {
+                    id: CellId::new(EntityId::new(40, i as u64)),
+                    position,
+                    winding: Image3::ZERO,
+                };
+                let v = array::from_fn(|j| {
+                    (0.06 - 0.01 * j as f64) * (std::f64::consts::TAU * position[j]).sin()
+                });
+                velocity.insert(initial.id, v);
+                drift(domain, initial, v, 1. / 2048.).unwrap()
+            })
+            .collect();
+        let dt = 1. / 8192.;
+        let old = HalfSpaceOracle3::try_supported_product(domain, &sites)
+            .unwrap()
+            .unwrap();
+        let start = old.geometry();
+        let next = generator_endpoints3(start, &velocity, dt).unwrap();
+        let new = HalfSpaceOracle3::try_supported_product(domain, &next)
+            .unwrap()
+            .unwrap();
+        let end = new.geometry();
+
+        let legacy = |p: &Product, i| p.bounds(i).map(Interval::length).iter().product::<f64>();
+        let a = Product::identify(domain, &sites).unwrap().unwrap();
+        let b = Product::identify(domain, &next).unwrap().unwrap();
+        let mut rounded = Sum::default();
+        let mut single = Sum::default();
+        for (i, (x, y)) in start.cells().iter().zip(end.cells()).enumerate() {
+            rounded.add(legacy(&b, i) - legacy(&a, i));
+            single.add(y.volume - x.volume);
+        }
+        let scale = start.cells()[0].volume.max(end.cells()[0].volume);
+        let before = rounded.get().abs() / scale;
+        let after = single.get().abs() / scale;
+        assert!(
+            before > 1e-12,
+            "fixture did not reproduce the original stop"
+        );
+        assert!(after <= 1e-12);
+        let first = prescribed_motion_rates3(start, &velocity, [0.; 3]).unwrap();
+        let last = prescribed_motion_rates3(end, &velocity, [0.; 3]).unwrap();
+        let euler = SharedSweeps3::euler(start, &first, end, dt).unwrap();
+        let heun = SharedSweeps3::heun(start, &first, end, &last, dt).unwrap();
+        assert!(euler.max_corrected_relative_defect <= 1e-12);
+        assert!(heun.max_corrected_relative_defect <= 1e-12);
+        println!("wave volume legacy {before:.17e}, exact product {after:.17e}");
+        println!(
+            "wave GCL Euler {:.17e}, Heun {:.17e}",
+            euler.max_corrected_relative_defect, heun.max_corrected_relative_defect
+        );
+    }
 
     #[test]
     fn rounded_product_gaps_close_the_original_32_cubed_rigid_stop() {

@@ -1,0 +1,31 @@
+test_changed_measurement (__main__.ArchiveChecks.test_changed_measurement) ... ok
+test_corrected_grid_coverage_and_provenance (__main__.ArchiveChecks.test_corrected_grid_coverage_and_provenance) ... ok
+test_larger_schedules_are_explicit (__main__.ArchiveChecks.test_larger_schedules_are_explicit) ... ok
+test_stop_cannot_be_upgraded (__main__.ArchiveChecks.test_stop_cannot_be_upgraded) ... ok
+test_swapping_releases_is_rejected (__main__.ArchiveChecks.test_swapping_releases_is_rejected) ... ok
+test_unshuffle_preserves_native_bytes (__main__.ArchiveChecks.test_unshuffle_preserves_native_bytes) ... ok
+test_wrong_grid_or_ticks (__main__.ArchiveChecks.test_wrong_grid_or_ticks) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.243s
+
+OK
+test_return_energy_and_momentum (__main__.PairChecks.test_return_energy_and_momentum) ... ok
+test_step_difference_has_no_field_acceptance_cut (__main__.PairChecks.test_step_difference_has_no_field_acceptance_cut) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.040s
+
+OK
+test_cell_damage_and_boost (__main__.WaveChecks.test_cell_damage_and_boost) ... ok
+test_initial_fourier_symbol (__main__.WaveChecks.test_initial_fourier_symbol) ... ok
+test_rectangular_linear_and_limited_flux (__main__.WaveChecks.test_rectangular_linear_and_limited_flux) ... ok
+test_seam_motion_and_harmonic_against_tensor_quadrature (__main__.WaveChecks.test_seam_motion_and_harmonic_against_tensor_quadrature) ... ok
+test_tick_damage (__main__.WaveChecks.test_tick_damage) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.190s
+
+OK
+3.12.16 (main, Oct 29 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-17)]
+VERIFIED 4 18
