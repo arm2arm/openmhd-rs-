@@ -288,6 +288,49 @@ fn assembled_projection_rolls_back_bad_peak_and_retries_with_the_same_owners() -
 }
 
 #[test]
+fn predicted_owner_work_matches_local_closes_and_rows_across_restart() -> Result<()> {
+    let layout = Fault(Cell::new(""));
+    let policy = BalancePolicy3 {
+        imbalance_percent: 15,
+        change_cost: 0,
+    };
+    let mut serial = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;
+    let parent = serial.checkpoint_bytes(&[])?;
+    let mut run = MovingSteps3::from_checkpoint(&parent)?
+        .0
+        .distribute_assembly_work(&layout, policy)?;
+    let mut forecast = None;
+    let mut counted = 0;
+    let mut resumed = false;
+    while !serial.is_finished() {
+        let (report, profile) = run.advance_profiled(None)?;
+        assert_eq!(report, serial.advance()?);
+        counted += run.local_commits();
+        if !report.event.synchronized {
+            counted += profile.field_rows + profile.derivative_rows;
+            let plan = run.balance_report().unwrap();
+            assert_eq!(plan.total, plan.local);
+            assert_eq!(*forecast.get_or_insert(plan.total), plan.total);
+        }
+        let bytes = serial.checkpoint_bytes(&[])?;
+        assert_eq!(run.checkpoint_bytes(&[])?, bytes);
+        if run.local_pending_cells() > 0 && !resumed {
+            run.rebalance()?;
+            assert_eq!(run.checkpoint_bytes(&[])?, bytes);
+            run = MovingSteps3::from_checkpoint(&bytes)?
+                .0
+                .distribute_assembly_work(&layout, policy)?;
+            assert_eq!(run.balance_report().unwrap().previous_peak, None);
+            assert_eq!(run.balance_report().unwrap().total, forecast.unwrap());
+            resumed = true;
+        }
+    }
+    assert!(resumed);
+    assert_eq!(forecast, Some(counted as u64));
+    Ok(())
+}
+
+#[test]
 fn partitioned_projection_rejects_bad_actions_and_recovers() -> Result<()> {
     let layout = Fault(Cell::new(""));
     let mut serial = mixed(cloud(false, false)?, MeshMotion3::Prescribed, DT)?;
