@@ -202,6 +202,14 @@ also passed 48 trajectories, including 24 shared controls. A smaller
 initial force error did not consistently improve the total energy
 balance. Coupled self-gravity remains open on deforming cells.
 
+The [fixed gas cadence experiment](../benchmarks/m4/adaptation/volume/work/flux/refine/fluid/cadence/README.md)
+compared two and four gravity intervals on the same four gas windows.
+The change in total energy balance was 0.81–1.94e−9 for gas-driven
+motion. Doubling gas and mesh updates at fixed gravity shifted it by
+46.99–51.29e−9. Gas self-gravity accounts for most of that shift.
+The sign of gas work from particles still depends on particle sampling.
+Full self-gravitating collapse remains open.
+
 On the separate adaptive test with 64 initial gas cells, the largest
 instantaneous potential jump on the 8³ grid was 2.75e−5 in code units.
 The recorded density mixing predicts it even with gravity kicks
