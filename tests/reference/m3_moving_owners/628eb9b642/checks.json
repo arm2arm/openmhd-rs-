@@ -1,0 +1,141 @@
+{
+  "binary": "b6c855652903bb0e72ce169c29a329629a174f7588b4eb15f13dce178186de1a",
+  "build": {
+    "inputs": "a39906a688ab993b86bb0fbefe7d4d3c9b50fb9baf133add853aab614eddfd1b",
+    "outputs": {
+      "outputs/build.json": {
+        "bytes": 1547,
+        "sha256": "0530046694172a4bc0a1db4a462994d125662312dd1ee29cdd19c0cf15f841f5"
+      },
+      "outputs/initial.gz": {
+        "bytes": 1261350,
+        "sha256": "025a972291fec8e89fd7c67a5ba4f46756ca7f5650e1e053b7d15fc40d26e49b"
+      },
+      "outputs/log0.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outputs/log1.txt": {
+        "bytes": 5360,
+        "sha256": "206db926b729771e954c4ff94f1af726e29709489482394c7cd5f820537bb12f"
+      },
+      "outputs/log2.txt": {
+        "bytes": 3068,
+        "sha256": "ec77859e4376962340a6f5fa318fbd7b803020d7c36a0aaf6a5eeb08c23287cd"
+      },
+      "outputs/log3.txt": {
+        "bytes": 297,
+        "sha256": "c9df645f2ccd5413e105088e931af8e698f1709217d15ede06ffba8a9447ed35"
+      },
+      "outputs/runtime.json": {
+        "bytes": 2258,
+        "sha256": "2549d19174727676bb957ae5839f6339e3c7bb274b70df8c0b29ee7ff01ff8df"
+      }
+    },
+    "spec": "b3e3f92ddd772ea8f15cb2e1439739f9318302f3031f0c1fd8d8c822b7a5ed3e",
+    "uuid": "7f914ef6-7060-4e24-bf51-b2f8358b2836",
+    "workflow": "omh-ph-628eb9b6-initial-build.1"
+  },
+  "checker": "e466f70852a6b7e69d782ba66ac1700033199784d211761f8ee5037b1066fdca",
+  "commands": [
+    [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    [
+      "cargo",
+      "clippy",
+      "--locked",
+      "-p",
+      "mhd-vector-pot",
+      "--example",
+      "moving-wave-initial",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "mhd-vector-pot",
+      "--example",
+      "moving-wave-initial"
+    ]
+  ],
+  "driver_sha256": "859d4c03f65a1f141e0c177dafe0a5681d0f2222337fc154ec418c0bdd16b86a",
+  "image_digest": "sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+  "machine": "x86_64",
+  "plan": "a18d4e5c14c6b29ee10aa113051f9a3364633f63",
+  "runs": {
+    "16": {
+      "inputs": "5156822c45a6ee2dcaf4d1d621997b69235b6f9a8c13795e1995e801fa1d7340",
+      "outputs": {
+        "summary.json": {
+          "bytes": 1624,
+          "sha256": "25d7cb5446340527d3b9b08ec025f89fb7e7b52e0b7e166b4a9433415e133524"
+        },
+        "trace.txt": {
+          "bytes": 603,
+          "sha256": "6a4a7fe27931502f873847d1509097e45f0c1d847fa74fd23aa32dc94ea04480"
+        }
+      },
+      "spec": "2becdb4fd7e1da452be8e42f212637ba2203a3da567e202a0fd9d4113a296c0b",
+      "uuid": "287c3ae3-2b73-48be-ac8e-2b54ad18f9fa",
+      "workflow": "omh-ph-628eb9b6-init-16.1"
+    },
+    "24": {
+      "inputs": "d4c62eb19c7a0d8cc58932da3ee8ccee0be41da8fd1fa2b10f6b890e99a4036d",
+      "outputs": {
+        "summary.json": {
+          "bytes": 1647,
+          "sha256": "09cd7b67002f8961cd855a0db02e767ba3681b223dec4beec1e896bc986cc40c"
+        },
+        "trace.txt": {
+          "bytes": 607,
+          "sha256": "24dfb8ce39865a44761784e03def0ba490570e81aecd6026f1a2970cfaa553dc"
+        }
+      },
+      "spec": "3a35d4199d3ef3b659654eee5ba951ed060cd575cb241666f0c2a4452b023fce",
+      "uuid": "177477f3-347b-47a2-9e1d-7b7bcbc6aa11",
+      "workflow": "omh-ph-628eb9b6-init-24.1"
+    },
+    "32": {
+      "inputs": "f2ae78233698f6e6148244fa0ec31e708b0baffb31d078e6a5a2d61b48582fc8",
+      "outputs": {
+        "summary.json": {
+          "bytes": 1653,
+          "sha256": "60e2f2b0ad5be666cca02111135ed3363effd01afee1adbe6c74ab0f1226acf5"
+        },
+        "trace.txt": {
+          "bytes": 607,
+          "sha256": "b6358f8ae2fb938a0f53d6aac2454edd0a3a8e5c3021029bbbbf993b8b8be62a"
+        }
+      },
+      "spec": "6a1562ebafb6c62a0b7166bb75ba70e91be980363047714bc85baa48daf712a2",
+      "uuid": "d56a88dc-4177-41d1-84bf-8902562890e4",
+      "workflow": "omh-ph-628eb9b6-init-32.1"
+    },
+    "8": {
+      "inputs": "08280099b0e042112fbd80fbfa8df4f3fa0f57fec17a599bfb74671cb9803a3e",
+      "outputs": {
+        "summary.json": {
+          "bytes": 1642,
+          "sha256": "4ee567d2c1659779a2a26e1ed12f8c0a35177e7e7339737d77380f529c6ad748"
+        },
+        "trace.txt": {
+          "bytes": 605,
+          "sha256": "c5a5e0e1ebdfc6f33928b21eaaa5a7961f5639e6a1f31cb2ee82cf613654e61e"
+        }
+      },
+      "spec": "7bdafbe348c5e6441180977f92af637068bb036f36bb8c8ab43a55d795f013dd",
+      "uuid": "e26d677a-5f44-4897-8ea4-942d1b7f4146",
+      "workflow": "omh-ph-628eb9b6-init-8.1"
+    }
+  },
+  "rust": "rustc 1.85.1 (4eb161250 2025-03-15)",
+  "source": "628eb9b642565abc2589d3b66a99721bca206c59"
+}
