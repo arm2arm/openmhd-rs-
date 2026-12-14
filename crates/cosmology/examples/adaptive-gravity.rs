@@ -113,10 +113,10 @@ fn main() -> Result<()> {
     let [mode, n, frame, threads] = args.as_slice() else {
         return Err("expected live method refinement threads or mode 4 rest|retained threads or mode PM_SIDE volume threads".into());
     };
-    if mode == "live" {
+    if matches!(mode.as_str(), "live" | "live-flow") {
         let refinement = frame.parse()?;
         return moving_mesh::parallel::with_threads(threads.parse()?, || {
-            contacts::run_live(n, refinement)
+            contacts::run_live(n, refinement, mode == "live-flow")
         })?;
     }
     if frame == "volume" {
