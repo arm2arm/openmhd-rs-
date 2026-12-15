@@ -32,13 +32,15 @@ review and boost links for both waves. The last clock is capped at
 T = 1/√14. Only a complete joined replay can establish gauge coverage.
 Review the nonconstant scalar, field transport and accuracy separately.
 
-The [scalar replay through window 48](../tests/reference/m2c_oblique_wave/b01-cleaning-w48-20261215/README.md)
-links the six window 36 endpoints to 72 later runs over 18,492 intervals.
-Read the W37–40 and W41–44 archives in order using `--previous`. Continue from the exact
-recorder and physical parents at W48. Preserve both fit decisions.
+The [scalar replay through window 52](../tests/reference/m2c_oblique_wave/b01-cleaning-w52-20261215/README.md)
+links the six window 36 endpoints to 96 later runs over 24,662 intervals.
+Read W37–40, W41–44 and W45–48 in order using `--previous`. Continue from
+the exact recorder and physical parents at W52. Preserve both fit decisions.
+The [early replay](../tests/reference/m2c_oblique_wave/b01-early-w35-20261215/README.md)
+matched the parents of W36. It leaves the opening sensitivity issue unresolved.
 
-The [auxiliary frame](../tests/reference/m2c_oblique_wave/b01-origins-w48-20261215/README.md)
-matched the original 72 endpoints in those windows. Preserve both
+The [auxiliary frame](../tests/reference/m2c_oblique_wave/b01-origins-w52-20261215/README.md)
+matched the original 96 endpoints over W37–52. Preserve both
 wrapped positions and signed windings. Continue once the next scalar
 histories pass review. The observed window boundaries alone cannot
 certify intermediate origins.
