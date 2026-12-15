@@ -2,6 +2,7 @@
 mod metric;
 mod moving;
 mod restart;
+mod window;
 mod work;
 use moving::CellMap;
 pub use moving::{
@@ -420,9 +421,18 @@ impl LocalSteps3 {
 }
 
 fn normalized_budget(sim: &PeriodicMhd3, totals: Conservative, injected: f64) -> Conservative {
+    budget_errors(sim.initial_totals, sim.budget_scales, totals, injected)
+}
+
+fn budget_errors(
+    initial: Conservative,
+    scales: Conservative,
+    totals: Conservative,
+    injected: f64,
+) -> Conservative {
     std::array::from_fn(|k| {
         let injection = if k == 4 { injected } else { 0. };
-        (totals[k] - (sim.initial_totals[k] + injection)) / sim.budget_scales[k]
+        (totals[k] - (initial[k] + injection)) / scales[k]
     })
 }
 
@@ -546,20 +556,41 @@ impl Hierarchy {
     }
 
     fn advance(&mut self, sim: &mut PeriodicMhd3) -> Result<LocalEvent3> {
-        self.advance_on(sim, None, None, None, None, None, &mut Work::default())
+        let (event, closed) = self.advance_on(
+            &window::Input::from(&*sim),
+            None,
+            None,
+            None,
+            None,
+            None,
+            &mut Work::default(),
+        )?;
+        if let Some(end) = closed {
+            sim.state = end.state;
+            sim.closure = end.closure;
+            parallel::discard(std::mem::replace(&mut sim.staged, end.staged));
+            sim.time = end.time;
+            sim.origin = end.origin;
+            sim.gauge_offset = end.gauge;
+            if let Some(dual) = &mut sim.dual {
+                dual.entropy = std::mem::take(&mut self.entropy);
+                dual.injected = self.injected;
+            }
+        }
+        Ok(event)
     }
 
     #[allow(clippy::too_many_arguments)]
     fn advance_on(
         &mut self,
-        sim: &mut PeriodicMhd3,
+        sim: &window::Input<'_>,
         mut moving: Option<&mut MovingMetric>,
         ranks: Option<&dyn parallel::layout::Exchange>,
         mut transfers: Option<&mut MovingTransfers3>,
         mapping: Option<&mut CellMap>,
         transport: Option<(&dyn stage::routing::Transport, Delivery)>,
         work: &mut Work<'_>,
-    ) -> Result<LocalEvent3> {
+    ) -> Result<(LocalEvent3, Option<window::Close>)> {
         let local = mapping.as_deref();
         let ticks = self.clock.ticks();
         let tick = self.tick + (ticks >> (self.schedule.finest + 1));
@@ -576,7 +607,7 @@ impl Hierarchy {
                         | Delivery::LocalLloyd
                 ))
             )
-            && sim.methods.magnetic == MagneticReconstruction3::Topological;
+            && sim.params.methods.magnetic == MagneticReconstruction3::Topological;
         let local_potential = matches!(
             transport,
             Some((
@@ -651,9 +682,10 @@ impl Hierarchy {
             // tick. The MPI transport must remain on the caller's thread.
             let clipped = matches!(transport, Some((_, Delivery::Clipped)));
             let geometry_start = work.start();
-            let domain = sim.geometry().domain();
-            let sites =
-                work.compute(|| generator_endpoints3(sim.geometry(), &sim.velocity, elapsed));
+            let domain = sim.epoch.support.geometry().domain();
+            let sites = work.compute(|| {
+                generator_endpoints3(sim.epoch.support.geometry(), sim.velocity, elapsed)
+            });
             let (support, clipping) = if clipped {
                 let layout = ranks.ok_or("missing clipping layout")?;
                 layout.agree_bytes(&[u8::from(sites.is_ok())])?;
@@ -667,8 +699,8 @@ impl Hierarchy {
                 if work.incident_supports
                     && owned_metric
                     && local_fits
-                    && sim.methods.magnetic == MagneticReconstruction3::Topological
-                    && sim.methods.induction != InductionTransport3::LowDissipationPoint
+                    && sim.params.methods.magnetic == MagneticReconstruction3::Topological
+                    && sim.params.methods.induction != InductionTransport3::LowDissipationPoint
                 {
                     let candidate = work
                         .sweeps
@@ -677,7 +709,7 @@ impl Hierarchy {
                     // A uniform-volume FFT candidate still needs a complete
                     // derivative catalogue. All ranks take the same fallback.
                     let eligible = ScreenedCurl::can_restrict(
-                        sim.methods.correction,
+                        sim.params.methods.correction,
                         candidate.0.geometry().cells().iter().map(|c| c.volume),
                     );
                     layout.agree_bytes(&[u8::from(eligible)])?;
@@ -793,7 +825,7 @@ impl Hierarchy {
                     .map_or(0, CellAverageFaceFits::len);
             });
         }
-        let epoch = Arc::clone(moving.as_deref().map_or(&sim.epoch, |path| &path.epoch));
+        let epoch = Arc::clone(moving.as_deref().map_or(sim.epoch, |path| &path.epoch));
         let cell_stride = |i: usize| ticks >> self.schedule.bins[i];
         let due = |i| tick % cell_stride(i) == 0;
         let sample_due = |stride| tick % stride == self.schedule.sample_offset(stride, ticks);
@@ -910,7 +942,7 @@ impl Hierarchy {
                 tick,
                 &cells,
                 &epoch,
-                &sim.model,
+                &sim.params.model,
                 dt,
                 owned_metric,
                 local_potential,
@@ -946,7 +978,12 @@ impl Hierarchy {
         } else {
             (cells, self.conserved())
         };
-        let preclosure_budget = normalized_budget(sim, conserved, self.injected);
+        let preclosure_budget = budget_errors(
+            sim.params.initial_totals,
+            sim.params.scales,
+            conserved,
+            self.injected,
+        );
         enforce_budget(&preclosure_budget)?;
         let stencil = prediction.as_ref().map(|(s, _, _)| s);
         if let Some(r) = &mut route {
@@ -956,11 +993,14 @@ impl Hierarchy {
             None
         } else {
             Some(work.compute(|| {
-                epoch.magnetic_field(sim.model.mean_field, shadow.iter().map(|c| c.potential))
+                epoch.magnetic_field(
+                    sim.params.model.mean_field,
+                    shadow.iter().map(|c| c.potential),
+                )
             })?)
         };
         let g = epoch.support.geometry();
-        let gamma = sim.model.eos.gamma();
+        let gamma = sim.params.model.eos.gamma();
         let mut shadow_entropy = Vec::with_capacity(self.entropy.len());
         let mut committed_cells = 0;
         let mut local_commits = 0;
@@ -972,7 +1012,7 @@ impl Hierarchy {
                 continue;
             }
             let c = &mut shadow[stage::stencil::slot(stencil, i)];
-            if let Some(dual) = &sim.dual {
+            if let Some(dual) = sim.dual {
                 let volume = g.cells()[i].volume;
                 let advected = self.entropy[i] + shadow_pending[i][5];
                 let choice = select(
@@ -1036,7 +1076,7 @@ impl Hierarchy {
             (closed, *minima)
         } else {
             let full = epoch.close_with_field(
-                &sim.model,
+                &sim.params.model,
                 &shadow,
                 origin.position,
                 field.ok_or("missing closure field")?,
@@ -1047,7 +1087,7 @@ impl Hierarchy {
             dense = Some(full);
             (dense.as_ref().unwrap(), minima)
         };
-        if closed.auxiliary.intervals() != sim.closure.auxiliary.intervals() {
+        if closed.auxiliary.intervals() != sim.params.intervals {
             return Err("auxiliary root changed on local MHD step".into());
         }
         work.finish(prediction_start, |p, t| p.prediction = t);
@@ -1062,8 +1102,8 @@ impl Hierarchy {
             && ranks.is_none()
             && !synchronized
             && sim.dual.is_none()
-            && sim.methods.face != FaceReconstruction3::CartesianDriftHlld
-            && sim.model.mean_field == [0.; 3]
+            && sim.params.methods.face != FaceReconstruction3::CartesianDriftHlld
+            && sim.params.model.mean_field == [0.; 3]
             && shadow.iter().all(|c| c.potential == [0.; 3] && c.phi == 0.)
             && closed.b.iter().all(|&b| b == [0.; 3]);
         let system = match (transport, local) {
@@ -1108,9 +1148,9 @@ impl Hierarchy {
                 stage.rates_scheduled::<true>(
                     &shadow,
                     closed,
-                    &sim.model,
-                    &sim.velocity,
-                    sim.methods.induction,
+                    &sim.params.model,
+                    sim.velocity,
+                    sim.params.methods.induction,
                     entropy,
                     ranks,
                     None,
@@ -1122,9 +1162,9 @@ impl Hierarchy {
                 stage.rates_scheduled::<false>(
                     &shadow,
                     closed,
-                    &sim.model,
-                    &sim.velocity,
-                    sim.methods.induction,
+                    &sim.params.model,
+                    sim.velocity,
+                    sim.params.methods.induction,
                     entropy,
                     ranks,
                     sparse_hydro.then_some(sample_faces.as_slice()),
@@ -1225,7 +1265,12 @@ impl Hierarchy {
         } else {
             self.conserved()
         };
-        let budget = normalized_budget(sim, accepted, self.injected);
+        let budget = budget_errors(
+            sim.params.initial_totals,
+            sim.params.scales,
+            accepted,
+            self.injected,
+        );
         enforce_budget(&budget)?;
         let entropy_budget = sim.dual.as_ref().map_or(0., |d| {
             let start: f64 = d.entropy.iter().sum();
@@ -1264,7 +1309,7 @@ impl Hierarchy {
             injected: self.injected,
             projection_residual,
         };
-        if synchronized {
+        let end = if synchronized {
             let open = self.pending.iter().flatten().any(|&x| x != 0.)
                 || self.face_cursor.iter().any(|&cursor| cursor != ticks);
             if let Some(layout) = ranks {
@@ -1275,36 +1320,34 @@ impl Hierarchy {
             if open {
                 return Err("MHD local synchronization left a pending exchange".into());
             }
-            let gauge_offset = sim.gauge_offset_after(self.width)?;
-            sim.state = if local.is_some() {
+            let gauge = sim
+                .params
+                .model
+                .advanced_gauge(sim.params.gauge, self.width)?;
+            let state = if local.is_some() {
                 shadow
             } else {
                 std::mem::take(&mut self.cells)
             };
-            sim.closure = dense.ok_or("cannot synchronize partial closure")?;
-            if moving.is_some() {
-                sim.epoch = epoch;
-                sim.stationary_sweeps = None;
-            }
-            parallel::discard(std::mem::replace(
-                &mut sim.staged,
-                rates.expect("synchronized rates"),
-            ));
-            sim.time = time;
-            sim.origin = origin;
-            sim.gauge_offset = gauge_offset;
-            if let Some(dual) = &mut sim.dual {
-                dual.entropy = std::mem::take(&mut self.entropy);
-                dual.injected = self.injected;
-            }
-        }
+            Some(window::Close {
+                state,
+                closure: dense.ok_or("cannot synchronize partial closure")?,
+                epoch,
+                staged: rates.expect("synchronized rates"),
+                time,
+                origin,
+                gauge,
+            })
+        } else {
+            None
+        };
         self.tick = tick;
         self.origin = origin;
         self.bulk = bulk;
         if let Some(map) = mapping {
             map.committed = local_commits;
         }
-        Ok(event)
+        Ok((event, end))
     }
 
     fn conserved(&self) -> Conservative {

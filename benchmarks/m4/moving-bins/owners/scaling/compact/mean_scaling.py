@@ -1,4 +1,4 @@
-"""Paired 16³ mean-field comparison across two Slurm nodes."""
+"""Paired 16³ moving-window comparisons across two Slurm nodes."""
 import json
 import os
 from pathlib import Path
@@ -12,7 +12,8 @@ from run import require, science, sha
 def main():
     path = Path.cwd()
     side = int(sys.argv[1])
-    backup = sys.argv[2:3] == ["--owner-rollback"]
+    window = sys.argv[2:3] == ["--window-inputs"]
+    backup = window or sys.argv[2:3] == ["--owner-rollback"]
     gas = backup or sys.argv[2:3] == ["--split-gas"]
     args_in = sys.argv[3:] if gas else sys.argv[2:]
     if backup:
@@ -36,21 +37,35 @@ def main():
         report["gas_witness"] = sha(path/"gas_rows.py")
     if backup:
         report["backup_witness"] = sha(path/"rollback_rows.py")
+    if window:
+        import compare_checkpoints
+        report["before"] = sha(path/"before")
+        report["before_source"] = (path/"before_revision").read_text().strip()
+        report["comparator"] = sha(path/"compare_checkpoints.py")
+        require(report["before"] != report["binary"] and report["source"] != report["before_source"],
+                "two distinct solver builds required")
+    baselines = ["control0", "trial0"] if window else ["serial"]
     require(len(args_in) == (0 if serial else 1), "reference argument")
     if not serial:
         ref = Path(args_in[0]).resolve()
         proof = json.loads((ref/"run.json").read_bytes())
-        require(list(proof["runs"]) == ["serial"] and all(proof[k] == report[k] for k in
+        require(list(proof["runs"]) == baselines and all(proof[k] == report[k] for k in
                 ("side", "source", "binary", "affinity", "runner", "toolchain")), "wrong reference")
         report["reference"] = proof["job"]
         require(proof.get("gas_witness") == report.get("gas_witness"), "different gas route")
         require(proof.get("backup_witness") == report.get("backup_witness"), "different rollback route")
-        expected = science(ref, "serial", 0, side)
-        require(proof["runs"]["serial"]["checkpoint"] == expected[0][-1][-1] == sha(ref/"serial"),
-                "changed serial checkpoint")
+        if window:
+            require(all(proof[k] == report[k] for k in ("before", "before_source", "comparator")),
+                    "window reference changed")
+        references = {}
+        for tag in baselines:
+            history = science(ref, tag, 0, side)
+            require(proof["runs"][tag]["checkpoint"] == history[0][-1][-1] == sha(ref/tag),
+                    "changed serial checkpoint")
+            references[tag] = history
     report["witness"] = sha(path/"mean_rows.py")
     report["reference_code"] = sha(path/"run.py")
-    order = ["serial"] if serial else []
+    order = baselines.copy() if serial else []
     if not serial:
         require(all(report[k] == proof[k] for k in ("witness", "reference_code")), "checker changed")
         for index in range(3):
@@ -60,11 +75,15 @@ def main():
     placement = None
     for tag in order:
         mode = tag.rstrip("012")
+        original = window and mode == "control"
+        if window:
+            # Both builds use the identical owner rollback path.
+            mode = "serial" if serial else "trial"
         policy = "forced" if serial else "assembly"
         args = ["srun", "--exact", "--mpi=pmix_v4", "--cpu-bind=cores", "--kill-on-bad-exit=1",
                 f"--cpus-per-task={workers}", f"--nodes={nodes}", f"--ntasks={ranks}",
                 f"--ntasks-per-node={ranks//nodes}", f"--error={tag}-%t.log", f"--output={tag}-%t.txt",
-                sys.executable, "-B", str(path/"affinity.py"), str(path/"driver"),
+                sys.executable, "-B", str(path/"affinity.py"), str(path/("before" if original else "driver")),
                 "serial" if serial else str(workers), "--scaling"]
         if not serial:
             args.extend(["--peers", "--sync-rows", "--compact-lloyd", "--owner-proofs",
@@ -85,7 +104,9 @@ def main():
         if serial:
             expected = science(out, tag, 0, side)
         else:
-            require((out/tag).read_bytes() == (ref/"serial").read_bytes(), "native file differs")
+            baseline = baselines[0] if original else baselines[-1]
+            expected = references[baseline]
+            require((out/tag).read_bytes() == (ref/baseline).read_bytes(), "native file differs")
         require(checkpoint == expected[0][-1][-1], "on-disk digest differs")
         pins = set()
         records = []
@@ -119,7 +140,13 @@ def main():
             doc["received"] = sum(int(s.split()[-1]) for r in records
                                   for s in r["diagnostics"] if s.startswith("COST "))
         report["runs"][tag] = doc
-        if not serial and len(report["runs"]) % 2 == 0:
+        if window and len(report["runs"]) % 2 == 0:
+            control, trial = ["control"+tag[-1], "trial"+tag[-1]]
+            compare_checkpoints.histories(report["runs"][control], report["runs"][trial])
+            count = compare_checkpoints.compare(
+                (out/control).read_bytes(), (out/trial).read_bytes(), report["before"], report["binary"])
+            report.setdefault("matched_bytes", []).append(count)
+        elif not serial and len(report["runs"]) % 2 == 0:
             control, trial = [report["runs"][name+tag[-1]] for name in ("control", "trial")]
             review.compare(control["rows"], trial["rows"], ranks, control["received"], trial["received"])
         print(tag, side, ranks, workers, seconds, checkpoint, flush=True)

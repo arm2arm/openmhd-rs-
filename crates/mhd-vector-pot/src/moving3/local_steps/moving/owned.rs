@@ -138,14 +138,13 @@ impl CellMap {
         if rank >= layout.rank_count().get()
             || bins.len() as u64 > 1 << 53
             || mesh.cells().len() != bins.len()
-            || t.sim.dual.is_some()
         {
             return Err("unsupported moving cell layout".into());
         }
         let mut sites = Vec::with_capacity(bins.len());
         let mut ids = Encoder::new();
         for (i, c) in mesh.cells().iter().enumerate() {
-            if c.generator.id != t.sim.geometry().cells()[i].generator.id {
+            if c.generator.id != t.start.epoch.support.geometry().cells()[i].generator.id {
                 return Err("moving ledger lost its permanent cell order".into());
             }
             ids.u64(c.generator.id.entity().namespace());
