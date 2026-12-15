@@ -105,8 +105,9 @@ uses the same serial additions. It moves only the running volume and
 weighted field between consecutive intervals. Preserve the native
 checkpoint and three independent divergence comparisons. Include the
 additional agreement digests when reporting traffic. The field-row peak
-fell for 16³, while the estimated total payload rose. Keep the existing
-route as the control. The gas reduction still has a rotating collector.
+fell for 16³, while the estimated total payload rose. The two-node
+pairs reproduced the reference and showed no clear timing benefit.
+Keep the existing route as the control. The gas reduction still has a rotating collector.
 
 ## Lloyd prediction in the distributed MHD window, 15 December 2026 UTC
 

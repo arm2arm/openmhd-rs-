@@ -70,6 +70,36 @@ additional nonlocal payload over 12 ticks is
 and excludes MPI protocol overhead. Neither column measures wire
 traffic or elapsed time.
 
+## Two-node measurements on Slurm
+
+All 12 MPI runs of the 16³ wave matched the native checkpoint from
+serial job 4852 byte for byte. Jobs 4854 and 4856 ran three pairs
+each, alternating the starting mode and keeping CPU placement fixed
+within each allocation. The cluster was shared with other jobs.
+The [rank records](../../../../../../tests/reference/m3_field_mean/cc16b02bd0/slurm.json.gz)
+reproduce all 16 ticks, including the four divergence reports, with
+the same field counts and receive deltas as on REANA. Job 4857 checked
+the original files and each rank log. Job 4858 passed 135 tests across
+20 suites, including eight checks of this archive.
+
+The entries show medians over three runs, from the owner Lloyd control
+to the split mean. Wall time includes launching the step and producing
+the output. Advance time is the largest accumulated solver time on
+one rank. Peak memory is the highest process VmHWM on any rank in a
+run, including arrays outside the mean calculation.
+
+| Ranks × workers | Wall (s) | Slowest rank advance (s) | Peak (KiB) |
+| --- | ---: | ---: | ---: |
+| 4 × 2 | 28.558 → 28.509 | 21.538 → 21.512 | 527,684 → 527,708 |
+| 8 × 1 | 34.924 → 34.913 | 27.707 → 27.697 | 427,408 → 427,636 |
+
+On both layouts the split mean took longer on one pair and less time
+on two. Every paired advance time changed by less than 0.81% and
+every peak changed by less than 0.33%. The smaller field array gave
+no clear speed or process memory benefit on this fixture. Keep the
+existing control for timing future changes. Both layouts use eight
+CPUs, so these measurements cannot establish scaling with core count.
+
 ## Reproduction
 
 Use the [same build and arguments](OWNER_LLOYD.md#reproduction) at the
@@ -82,12 +112,14 @@ records each case's flags. Run the tests on the current checkout.
 d=benchmarks/m4/moving-bins/owners/scaling/compact
 python3 -B "$d/test_owner_velocity.py" -v
 python3 -B "$d/test_field_mean.py" -v
+python3 -B "$d/test_mean_scaling.py" -v
 ```
 
 [REANA traces](../../../../../../tests/reference/m3_field_mean/cc16b02bd0/reana.json.gz)
 include the original clocks, pending ledger, field subscriptions and
 divergence summaries. Compare serial images only within each build.
-The [two-node runner](mean_scaling.py) compares three alternating pairs
+The [two-node runner](mean_scaling.py) at revision
+`16b6f7455a09cae1df663f72904453837fcdb179` compares three alternating pairs
 against one serial image on the same cores. It checks affinity,
 native image bytes and all mixed field subscriptions.
 

@@ -101,8 +101,10 @@ The [ordered mean](../benchmarks/m4/moving-bins/owners/scaling/compact/FIELD_MEA
 matched the serial trajectories on 17 REANA cases. At 16³ on eight
 ranks, the largest field set fell by 36.4%. The application counter
 omits agreement digests. Including them gives an estimated increase
-of 242,816 received bytes across all ranks. This is a field-storage
-result. A separate gas fold and the synchronized state remain global.
+of 242,816 received bytes across all ranks. The 12 two-node MPI runs
+matched the serial checkpoint. Paired advance times changed by less
+than 0.81% in either direction and peak process memory by less than
+0.33%. A separate gas fold and the synchronized state remain global.
 
 ## Parallel work to complete M3
 
