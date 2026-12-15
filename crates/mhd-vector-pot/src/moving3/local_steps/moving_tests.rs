@@ -373,6 +373,42 @@ fn owner_local_moving_clocks_match_serial_at_every_tick_and_after_restart() -> R
 }
 
 #[test]
+fn incident_sweeps_survive_pending_restart_with_and_without_profiling() -> Result<()> {
+    use parallel::layout::LocalLayout;
+    let layout = LocalLayout(NonZeroUsize::new(1).unwrap());
+    let mut serial = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;
+    let start = serial.checkpoint_bytes(b"sweeps")?;
+    let mut owned = MovingSteps3::from_checkpoint(&start)?
+        .0
+        .distribute_local_sweeps(&layout, None)?;
+    let mut resumed = false;
+    let mut unprofiled = false;
+    while !serial.is_finished() {
+        let expected = serial.advance()?;
+        if resumed {
+            assert_eq!(owned.advance()?, expected);
+            unprofiled = true;
+        } else {
+            let (step, p) = owned.advance_profiled(None)?;
+            assert_eq!(step, expected);
+            assert_eq!(p.sweep_global, 192);
+            assert_eq!(p.sweep_faces, p.sweep_global);
+            assert_eq!(p.sweep_producers, p.sweep_global);
+        }
+        let bytes = serial.checkpoint_bytes(b"sweeps")?;
+        assert_eq!(owned.checkpoint_bytes(b"sweeps")?, bytes);
+        if !resumed && serial.pending_cells() > 0 {
+            owned = MovingSteps3::from_checkpoint(&bytes)?
+                .0
+                .distribute_local_sweeps(&layout, None)?;
+            resumed = true;
+        }
+    }
+    assert!(unprofiled && owned.is_finished());
+    Ok(())
+}
+
+#[test]
 fn retained_cuts_follow_complete_windows_and_restart_without_rank_state() -> Result<()> {
     use parallel::layout::LocalLayout;
     let layout = LocalLayout(NonZeroUsize::new(2).unwrap());
