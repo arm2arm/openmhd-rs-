@@ -568,14 +568,20 @@ impl Hierarchy {
         let sync_rows = synchronized
             && matches!(
                 transport,
-                Some((_, Delivery::Synchronized | Delivery::CompactLloyd))
+                Some((
+                    _,
+                    Delivery::Synchronized | Delivery::CompactLloyd | Delivery::OwnerProofs
+                ))
             )
             && sim.methods.magnetic == MagneticReconstruction3::Topological;
         let local_potential = matches!(
             transport,
             Some((
                 _,
-                Delivery::Potential | Delivery::Synchronized | Delivery::CompactLloyd
+                Delivery::Potential
+                    | Delivery::Synchronized
+                    | Delivery::CompactLloyd
+                    | Delivery::OwnerProofs
             ))
         );
         let local_linear = local_potential || matches!(transport, Some((_, Delivery::Linear)));

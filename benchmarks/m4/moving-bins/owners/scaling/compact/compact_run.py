@@ -13,9 +13,13 @@ from sync_run import CASES, capture as basic, checked, profile, require, sha
 
 
 SOURCE = "0f57653762d9fdbea5b13a9491b7b3251f740e9c"
+PROOF_SOURCE = "dd4d3486988e51ec4950f3558c46c1cee5901783"
 PROBE = "COMPACT {} mismatch checksum generation path drift rollback retry"
 ORDER = {"gas": ["serial"], "s8": ["serial"], "prefix": ["prefix"], "restart": ["restart"],
          "irregular": ["sync", "compact"], "small": ["compact", "sync"]}
+
+PROOF_ORDER = {**ORDER, "irregular": ["compact", "owners"], "small": ["owners", "compact"]}
+PROOF_PROBE = PROBE.replace("COMPACT", "PROOFS")
 
 
 def capture(folder, tag, rank, nodes):
@@ -26,10 +30,10 @@ def capture(folder, tag, rank, nodes):
 
 
 def synced(tag):
-    return "sync" if tag == "compact" else tag
+    return "sync" if tag in ("compact", "owners") else tag
 
 
-def measure(case, tag, part):
+def measure(case, tag, part, *, owner_proofs=False):
     """The actual receive counter includes every remote copy and framing."""
     trace, cuts, item = checked(case, synced(tag), part)
     if tag == "serial":
@@ -38,6 +42,8 @@ def measure(case, tag, part):
     ranks = part["ranks"]
     offset = 2 if tag == "restart" else 0
     count = {"prefix": 2, "restart": 14}.get(tag, 16)
+    reduced = owner_proofs and tag in ("prefix", "restart", "owners")
+    messages = ranks if reduced else 64
     motion = []
     inventories = []
     for rank, record in enumerate(part["reports"]):
@@ -55,7 +61,7 @@ def measure(case, tag, part):
             local, proofs, clips, size, paths, verdicts = map(int, body[3:9])
             if case != "small" and (tick + offset) % 4 == 0:
                 require((local, proofs, clips, paths, verdicts) ==
-                        (128//ranks, 64//ranks, 128, 64, 64*33) and size > 0, "prediction coverage")
+                        (128//ranks, 64//ranks, 128, 64, messages*33) and size > 0, "prediction coverage")
             else:
                 require((local, proofs, clips, size, paths, verdicts) == (0,)*6, "unexpected opening")
             inventory.append((clips, size, paths, verdicts))
@@ -64,18 +70,40 @@ def measure(case, tag, part):
     require(all(v == inventories[0] for v in inventories), "different opening totals")
     wires = sum((size+17*clips+16*ranks)*(ranks-1) for clips, size, _, _ in inventories[0] if clips)
     item.update(prediction_bytes=wires, motion_s=max(motion), wall_s=part["seconds"])
+    if owner_proofs:
+        # MpiLayout::packets charges emitted rows, regardless of how many
+        # exact cell predicates a single summary contains. Coverage above
+        # establishes the same nonempty, evenly split owners at each opening.
+        path_rows = sum(messages//ranks for _, _, paths, _ in inventories[0] if paths)
+        item["path_rows_per_rank"] = path_rows
+        item["transport_rows"] = [row[-1] for row in work]
+        require(all(count >= path_rows for count in item["transport_rows"]), "path row count")
+        work = [(*row[:-1], row[-1]-path_rows) for row in work]
+        item["path_bytes"] = sum((verdicts + 17*messages + 8*ranks)*(ranks-1)
+                                 for _, _, paths, verdicts in inventories[0] if paths)
+        item["path_checks"] = sum(paths for _, _, paths, _ in inventories[0])
     drift = [[s.split()[:8] for s in r["diagnostics"] if s.startswith("CLIP ")]
              for r in part["reports"]]
     return trace, (work, cuts, drift), item
 
 
-def compare(case, results):
-    require(list(results) == ORDER[case], "launch order")
+def compare(case, results, *, owner_proofs=False):
+    order = PROOF_ORDER if owner_proofs else ORDER
+    require(list(results) == order[case], "launch order")
     if case in ("small", "irregular"):
-        (left, old, a), (right, new, b) = results["sync"], results["compact"]
+        tags = ("compact", "owners") if owner_proofs else ("sync", "compact")
+        (left, old, a), (right, new, b) = (results[t] for t in tags)
         require(left == right, "different scientific history")
         require(old == new, "different cuts, allocation, drift work or ownership")
-        saved = a["prediction_bytes"] - b["prediction_bytes"]
+        if owner_proofs:
+            require(a["prediction_bytes"] == b["prediction_bytes"]
+                    and a["path_checks"] == b["path_checks"], "changed prediction or path coverage")
+            expected = 60 if case == "irregular" else 0
+            require(all(x-y == expected for x, y in zip(a["transport_rows"], b["transport_rows"],
+                                                        strict=True)), "transport row delta")
+            saved = a["path_bytes"] - b["path_bytes"]
+        else:
+            saved = a["prediction_bytes"] - b["prediction_bytes"]
         require((saved > 0 if case == "irregular" else saved == 0)
                 and a["received_bytes"]-b["received_bytes"] == saved, "unexplained traffic")
         require(a["halo_bytes"] == b["halo_bytes"] and a["max_rows"] == b["max_rows"], "halo")
@@ -83,7 +111,9 @@ def compare(case, results):
 
 
 def main():
-    case, *parents = sys.argv[1:]
+    proofs = sys.argv[1] == "--owner-proofs"
+    order = PROOF_ORDER if proofs else ORDER
+    case, *parents = sys.argv[2 if proofs else 1:]
     side, ranks, workers = CASES[case]
     job = int(os.environ["SLURM_JOB_ID"])
     serial = ranks == 1
@@ -96,7 +126,7 @@ def main():
     report = dict(job=job, case=case, side=side, source=(base/"revision").read_text().strip(),
                   binary=sha(base/"driver"), toolchain=(base/"toolchain").read_text().splitlines(),
                   runner=sha(Path(__file__)), affinity=sha(base/"affinity.py"), runs={})
-    require(report["source"] == SOURCE, "unexpected solver")
+    require(report["source"] == (PROOF_SOURCE if proofs else SOURCE), "unexpected solver")
 
     def reference(key, tag):
         path = Path(parents.pop(0)).resolve()
@@ -105,7 +135,7 @@ def main():
                 "affinity", "toolchain")) and proof["case"] == key and
                 proof["runs"][tag]["checkpoint"] == sha(path/tag), "reference mismatch")
         report[tag] = proof["job"]
-        return path/tag, measure(key, tag, proof["runs"][tag])[0]
+        return path/tag, measure(key, tag, proof["runs"][tag], owner_proofs=proofs)[0]
 
     seed = "new"
     if not serial:
@@ -120,7 +150,7 @@ def main():
 
     hosts = {}
     results = {}
-    for tag in ORDER[case]:
+    for tag in order[case]:
         args = ["srun", "--exact", "--mpi=pmix_v4", "--cpu-bind=cores", "--kill-on-bad-exit=1",
                 f"--cpus-per-task={workers}", f"--nodes={nodes}", f"--ntasks={ranks}",
                 f"--ntasks-per-node={ranks//nodes}", f"--error={tag}-%t.log", f"--output={tag}-%t.txt",
@@ -132,6 +162,8 @@ def main():
             args.extend(["--potential", "--sync-rows"])
             if tag != "sync":
                 args.append("--compact-lloyd")
+            if proofs and tag != "compact":
+                args.append("--owner-proofs")
         args += ["wave" if side != 4 else "irregular", "switch" if side != 4 else "mixed", seed,
                  "pending" if tag == "prefix" else "end", tag, "forced" if serial else "assembly"]
         start = time.monotonic()
@@ -140,7 +172,7 @@ def main():
         part = dict(ranks=ranks, threads=workers, policy="forced" if serial else "assembly",
                     checkpoint=sha(out/tag), seconds=seconds,
                     reports=[capture(out, tag, i, hosts) for i in range(ranks)])
-        results[tag] = measure(case, tag, part)
+        results[tag] = measure(case, tag, part, owner_proofs=proofs)
         trace = results[tag][0]
         if not serial:
             require(trace == expected, "different serial trace")
@@ -148,7 +180,7 @@ def main():
                 require(image.read_bytes() == (out/tag).read_bytes(), "native image")
         report["runs"][tag] = part
         print(tag, seconds, part["checkpoint"], flush=True)
-    print(compare(case, results), flush=True)
+    print(compare(case, results, owner_proofs=proofs), flush=True)
     (out/"run.json").write_text(json.dumps(report, allow_nan=False)+"\n")
 
 

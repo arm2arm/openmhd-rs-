@@ -5,7 +5,8 @@ from pathlib import Path
 import re
 import sys
 
-from compact_run import CASES, ORDER, PROBE, SOURCE, capture, compare, measure, require, sha
+from compact_run import (CASES, ORDER, PROBE, SOURCE, PROOF_ORDER, PROOF_PROBE, PROOF_SOURCE,
+                         capture, compare, measure, require, sha)
 
 
 HERE = Path(__file__).resolve().parent
@@ -53,19 +54,23 @@ def resumed(part):
     return totals[1]
 
 
-def summarize(jobs):
-    require(set(jobs) == set(ORDER) | {"direct"}, "missing case")
+def summarize(jobs, *, owner_proofs=False, runner="4fd7716e135e1a53e5f1103dc61e342b134174303440904a0d883a31ebec4789"):
+    # The first archive records the runner before the owner comparison was added.
+    order = PROOF_ORDER if owner_proofs else ORDER
+    probe = PROOF_PROBE if owner_proofs else PROBE
+    source = PROOF_SOURCE if owner_proofs else SOURCE
+    require(set(jobs) == set(order) | {"direct"}, "missing case")
     require(len({v["job"] for v in jobs.values()}) == len(jobs), "duplicate job")
-    require(jobs["direct"]["probes"] == [PROBE.format(i) for i in range(4)], "fault controls")
+    require(jobs["direct"]["probes"] == [probe.format(i) for i in range(4)], "fault controls")
     require(all(re.fullmatch("[a-f0-9]{64}", s) for s in
                 (jobs["direct"]["binary"], jobs["gas"]["binary"], jobs["gas"]["affinity"])),
             "binary or affinity hash")
     summary, serial = {}, {}
-    for case, tags in ORDER.items():
+    for case, tags in order.items():
         side, ranks, _ = CASES[case]
         run = jobs[case]
-        require(run["source"] == SOURCE and run["side"] == side and run["case"] == case
-                and run["runner"] == sha(HERE/"compact_run.py") and list(run["runs"]) == tags
+        require(run["source"] == source and run["side"] == side and run["case"] == case
+                and run["runner"] == runner and list(run["runs"]) == tags
                 and all(run[k] == jobs["gas"][k] for k in ("binary", "affinity", "toolchain")),
                 "solver or launch order")
         if ranks > 1:
@@ -74,7 +79,7 @@ def summarize(jobs):
             require(run["prefix"] == jobs["prefix"]["job"], "restart parent")
         results = {}
         for tag, part in run["runs"].items():
-            results[tag] = measure(case, tag, part)
+            results[tag] = measure(case, tag, part, owner_proofs=owner_proofs)
             trace, _, item = results[tag]
             if ranks == 1:
                 serial[side] = trace
@@ -86,7 +91,7 @@ def summarize(jobs):
                 item["pending"] = resumed(part)
                 expected = expected[0][2:], []
             require(trace == expected, "different serial trajectory")
-        summary[case] = compare(case, results)
+        summary[case] = compare(case, results, owner_proofs=owner_proofs)
     return summary
 
 
@@ -120,8 +125,9 @@ if __name__ == "__main__":
         require(result == json.loads((REFERENCE/"slurm-summary.json").read_bytes()), "changed summary")
         print(result["irregular"], result["restart"])
     else:
+        require(len(sys.argv) == 2 or sys.argv[2:] == ["--owner-proofs"], "trial mode")
         results = collect(Path(sys.argv[1]))
-        analysis = summarize(results)
+        analysis = summarize(results, owner_proofs=len(sys.argv) == 3, runner=sha(HERE/"compact_run.py"))
         Path("slurm.json.gz").write_bytes(gzip.compress(
             json.dumps(results, allow_nan=False).encode(), mtime=0))
         Path("slurm-summary.json").write_text(json.dumps(analysis, allow_nan=False, indent=2)+"\n")

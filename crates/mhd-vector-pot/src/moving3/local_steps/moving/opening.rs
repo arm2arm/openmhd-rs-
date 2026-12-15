@@ -1,5 +1,6 @@
 //! Geometry work before the new velocity-dependent timestep bins exist.
 //! Only the invoking thread enters MPI. All ranks retain the same parent.
+mod reduced;
 use super::*;
 use mhd_io::digest;
 use parallel::{
@@ -12,6 +13,7 @@ pub(super) struct Plan<'a> {
     owners: Vec<usize>,
     rank: usize,
     compact: bool,
+    owner_proofs: bool,
 }
 
 impl<'a> Plan<'a> {
@@ -30,6 +32,7 @@ impl<'a> Plan<'a> {
                     | Delivery::Potential
                     | Delivery::Synchronized
                     | Delivery::CompactLloyd
+                    | Delivery::OwnerProofs
             )
         }) else {
             return Ok(None);
@@ -66,7 +69,11 @@ impl<'a> Plan<'a> {
             layout,
             owners,
             rank: state.rank,
-            compact: state.delivery == Delivery::CompactLloyd,
+            compact: matches!(
+                state.delivery,
+                Delivery::CompactLloyd | Delivery::OwnerProofs
+            ),
+            owner_proofs: state.delivery == Delivery::OwnerProofs,
         }))
     }
 
@@ -110,44 +117,62 @@ impl<'a> Plan<'a> {
         const TILE: usize = 4096;
         for (tile, owners) in self.owners.chunks(TILE).enumerate() {
             let start = tile * TILE;
-            let rows = self.layout.exchange(owners, &|j| {
-                let i = start + j;
-                let verdict =
-                    index.certifies_fixed_vertex_supports(cells[i].generator.id, max_planes);
-                Ok(packet(&epoch, i, verdict))
-            });
-            // An error visible on only one receiver must stop *all* ranks
-            // before any rank enters the next tile or predictor exchange.
-            let mut witness = Encoder::new();
-            if let Ok(rows) = &rows {
-                witness.usize(rows.len());
-                for row in rows {
-                    witness.bytes(row);
+            let check =
+                |i: usize| index.certifies_fixed_vertex_supports(cells[i].generator.id, max_planes);
+            let (event, bytes) = if self.owner_proofs {
+                reduced::exchange(self.layout, &epoch, start, owners, check)?
+            } else {
+                let rows = unanimous(
+                    self.layout,
+                    self.layout.exchange(owners, &|j| {
+                        let i = start + j;
+                        Ok(packet(&epoch, i, check(i)))
+                    }),
+                )?;
+                if rows.len() != owners.len() {
+                    return Err("incomplete opening proof".into());
                 }
-            }
-            self.layout.agree_bytes(&digest(&[&witness.finish()]))?;
-            let rows = rows?;
-            if rows.len() != owners.len() {
-                return Err("incomplete opening proof".into());
-            }
-            for (j, row) in rows.iter().enumerate() {
-                let i = start + j;
-                if !verify(&epoch, i, row)? {
-                    return Err(NeedsEvent {
-                        owner: cells[i].generator.id,
-                        width: dt,
+                let mut first = None;
+                for (j, row) in rows.iter().enumerate() {
+                    let i = start + j;
+                    if !verify(&epoch, i, row)? {
+                        first = Some(i);
+                        break;
                     }
-                    .into());
                 }
+                (first, rows.iter().map(Vec::len).sum())
+            };
+            if let Some(i) = event {
+                return Err(NeedsEvent {
+                    owner: cells[i].generator.id,
+                    width: dt,
+                }
+                .into());
             }
             if let Some(p) = &mut work.profile {
                 p.local_proofs += owners.iter().filter(|&&r| r == self.rank).count();
-                p.path_checks += rows.len();
-                p.path_bytes += rows.iter().map(Vec::len).sum::<usize>();
+                p.path_checks += owners.len();
+                p.path_bytes += bytes;
             }
         }
         Ok(true)
     }
+}
+
+// A receiver-local error must stop all ranks before the next exchange.
+fn unanimous(
+    layout: &dyn Exchange,
+    rows: std::result::Result<Vec<Vec<u8>>, String>,
+) -> Result<Vec<Vec<u8>>> {
+    let mut witness = Encoder::new();
+    if let Ok(rows) = &rows {
+        witness.usize(rows.len());
+        for row in rows {
+            witness.bytes(row);
+        }
+    }
+    layout.agree_bytes(&digest(&[&witness.finish()]))?;
+    Ok(rows?)
 }
 
 // Encode geometric errors as data. A later cell's failure must not mask
@@ -170,7 +195,27 @@ fn packet(
     row
 }
 
+enum Verdict {
+    Fixed,
+    Event,
+    Error(String),
+}
+
+impl Verdict {
+    fn fixed(self) -> Result<bool> {
+        match self {
+            Self::Fixed => Ok(true),
+            Self::Event => Ok(false),
+            Self::Error(error) => Err(error.into()),
+        }
+    }
+}
+
 fn verify(epoch: &[u8; 32], i: usize, row: &[u8]) -> Result<bool> {
+    decode(epoch, i, row)?.fixed()
+}
+
+fn decode(epoch: &[u8; 32], i: usize, row: &[u8]) -> Result<Verdict> {
     if row.len() < 33 {
         return Err("truncated path verdict".into());
     }
@@ -179,9 +224,11 @@ fn verify(epoch: &[u8; 32], i: usize, row: &[u8]) -> Result<bool> {
         return Err("incorrect path verdict identity or checksum".into());
     }
     match body {
-        [0] => Ok(false),
-        [1] => Ok(true),
-        [2, error @ ..] if !error.is_empty() => Err(std::str::from_utf8(error)?.to_owned().into()),
+        [0] => Ok(Verdict::Event),
+        [1] => Ok(Verdict::Fixed),
+        [2, error @ ..] if !error.is_empty() => {
+            Ok(Verdict::Error(std::str::from_utf8(error)?.to_owned()))
+        }
         _ => Err("invalid path verdict".into()),
     }
 }
@@ -343,21 +390,24 @@ mod tests {
         sim.velocity.get_mut(&first).unwrap()[0] += 0.125;
         let dt = 2_f64.powi(-20);
         let layout = LocalLayout(NonZeroUsize::new(2).unwrap());
-        let plan = Plan {
-            layout: &layout,
-            owners: vec![0; 64],
-            rank: 0,
-            compact: false,
-        };
-        for budget in [0, 100_000] {
-            let a = sim.check_smooth_interval(dt, Some(budget)).unwrap_err();
-            let b = plan
-                .check(&sim, dt, budget, &mut Work::default())
-                .unwrap_err();
-            assert_eq!(a.to_string(), b.to_string());
-            assert_eq!(b.is::<NeedsEvent>(), budget != 0);
-            if let Some(event) = b.downcast_ref::<NeedsEvent>() {
-                assert_eq!((event.owner, event.width), (first, dt));
+        for owner_proofs in [false, true] {
+            let plan = Plan {
+                layout: &layout,
+                owners: vec![0; 64],
+                rank: 0,
+                compact: false,
+                owner_proofs,
+            };
+            for budget in [0, 100_000] {
+                let a = sim.check_smooth_interval(dt, Some(budget)).unwrap_err();
+                let b = plan
+                    .check(&sim, dt, budget, &mut Work::default())
+                    .unwrap_err();
+                assert_eq!(a.to_string(), b.to_string());
+                assert_eq!(b.is::<NeedsEvent>(), budget != 0);
+                if let Some(event) = b.downcast_ref::<NeedsEvent>() {
+                    assert_eq!((event.owner, event.width), (first, dt));
+                }
             }
         }
         Ok(())

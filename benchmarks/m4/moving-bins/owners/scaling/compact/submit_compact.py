@@ -11,6 +11,7 @@ def main():
     parser.add_argument("first")
     parser.add_argument("second")
     parser.add_argument("--afterok", nargs="+", type=int, required=True)
+    parser.add_argument("--owner-proofs", action="store_true")
     options = parser.parse_args()
     require(options.first != options.second, "distinct hosts")
     pair = options.first + "," + options.second
@@ -25,7 +26,10 @@ def main():
                        f"--cpus-per-task={workers}"]
             if after:
                 command += ["--kill-on-invalid-dep=yes", "--dependency=afterok:"+":".join(map(str, after))]
-            command += ["lloyd.sh", case, *[f"lloyd-{j}" for j in references]]
+            command.append("lloyd.sh")
+            if options.owner_proofs:
+                command.append("--owner-proofs")
+            command += [case, *[f"lloyd-{j}" for j in references]]
             job = int(subprocess.check_output(command, text=True).strip().split(";")[0])
             print(job, case, *after, file=book, flush=True)
             print(case, job, flush=True)
