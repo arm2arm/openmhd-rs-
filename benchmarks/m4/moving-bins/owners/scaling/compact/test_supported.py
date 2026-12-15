@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 
-from supported import SOURCE, sha, summarize, verify
+from supported import DIRECT, SOURCE, compare, sha, summarize, verify
 
 HERE = Path(__file__).resolve().parent
 DATA = (HERE / "../../../../../../tests/reference/m3_supported_geometry").resolve() / SOURCE[:10]
@@ -26,6 +26,30 @@ class SupportedGeometry(unittest.TestCase):
         self.assertEqual({r["job"] for r in self.rows}, set(range(4293, 4303)))
         self.assertEqual(self.raw["summary"], summarize(self.rows))
         self.assertEqual(sum(r["cells"] == 0 for r in self.cases["product 1 4 1"]["rows"]), 3)
+
+    def direct(self):
+        path = DATA.parent / DIRECT[:10] / "matrix.json"
+        self.assertEqual(sha(path), "3bdd62c9121e65dda125cc80e0fb25219c1a453db3a127269b5c37164c0c8357")
+        return json.loads(path.read_bytes())
+
+    def test_direct_and_hybrid_product_catalogues(self):
+        direct = self.direct()
+        self.assertEqual(direct["build"], 4314)
+        self.assertEqual(direct["runner"], "9904190665bd466a780971d2a784aff71df51cc9")
+        self.assertEqual(direct["launch"], sha(HERE/"supported.sh"))
+        self.assertEqual(direct["records"][0]["verifier"], sha(HERE/"supported.py"))
+        for key in ("features", "toolchain", "affinity"):
+            self.assertEqual(direct[key], self.raw[key])
+        self.assertEqual({r["job"] for r in direct["records"]}, set(range(4315, 4327)))
+        self.assertEqual(summarize(direct["records"]), direct["summary"])
+        compare(self.rows, direct["records"])
+
+    def test_changed_counts_across_builds(self):
+        latest = self.direct()["records"]
+        case = next(r for r in latest if r["case"] == "irregular 16 8 1")
+        case["rows"][0]["control"] += 1
+        with self.assertRaisesRegex(ValueError, "changed count or traffic"):
+            compare(self.rows, latest)
 
     def test_wrong_owner_or_extra_byte(self):
         case = self.cases["irregular 16 8 1"]
