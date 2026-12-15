@@ -84,7 +84,8 @@ def traces(faces, volume, state):
     return *np.split(result, 2), omega
 
 
-def audit(faces, volume, state, auxiliary_velocity, reference, observed, target):
+def components(faces, volume, state, auxiliary_velocity, reference):
+    """Compute physical terms before reading either recorded rate."""
     left, right, omega = traces(faces, volume, state)
     flux = solve(left, right, faces.normal, faces.velocity, omega)
     normal = faces.mean(flux.normal_emf)
@@ -95,6 +96,11 @@ def audit(faces, volume, state, auxiliary_velocity, reference, observed, target)
     net = accumulate(faces.right, weighted, len(volume))-accumulate(faces.left, weighted, len(volume))
     changing = times(faces.volume_rate, state[:, FIELD])
     value = (net-changing)/volume[:, None]
+    return emf, value, net, normal, auxiliary_term, flux
+
+
+def audit(faces, volume, state, auxiliary_velocity, reference, observed, target):
+    emf, value, net, normal, auxiliary_term, flux = components(faces, volume, state, auxiliary_velocity, reference)
     return dict(emf=error(emf-observed, "electromotive", EMF),
                 target=error(value-target, "physical induction", TARGET),
                 conservation=error(net.sum(axis=0), "induction conservation", EMF),

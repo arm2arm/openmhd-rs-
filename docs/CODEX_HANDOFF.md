@@ -17,6 +17,12 @@ all six W40 streams. Keep the distinction between an instantaneous
 derivative and a finite change of topology. The latter still needs
 the coupled controls and the full wave needs the remaining windows.
 
+The [direct solve](../tests/reference/m2c_oblique_wave/b01-direct-w40-20261215/README.md) now checks the
+combined predictor and corrector in W40 using the original gas and mesh.
+Run `python3 -B benchmarks/m2/alfven/cleaning/direct_archive.py` for the
+combined archive review. Keep the per-interval reset separate from
+accumulated phase, divergence and amplitude errors.
+
 ## Independent moving-wave and contact checks, 15 December 2026 UTC
 
 The [six-frame wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w44-20261215/README.md)
