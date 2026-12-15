@@ -33,7 +33,10 @@ its block to the writer. Each producer also exchanges an eight-byte
 count with each peer. Extra agreement digests are outside that counter.
 This experiment measures no change in global memory complexity. The
 synchronized parent and accepted periodic geometry remain replicated.
-The paired two-node timing comparison is pending.
+All 12 [two-node runs](slurm.json.gz) matched the serial file and
+history. The [paired measurements](../../../../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_ROLLBACK.md)
+show a modest reduction in peak process memory and slightly longer
+slowest-rank times.
 
 From the repository root, replay the measurements with Python 3.12.
 

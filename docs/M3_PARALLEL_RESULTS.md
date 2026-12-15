@@ -116,6 +116,14 @@ at 16³ and rose by 316,332 bytes at 8³. The timing pairs show no
 repeatable speedup. Both median peak memory changes were below 0.02%.
 The accepted geometry and synchronized state remain replicated.
 
+The [owner-local rollback trial](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_ROLLBACK.md)
+kept 768 of 4,096 backup rows on the busiest of eight ranks.
+Each of 12 two-node runs reproduced the serial wave trajectory.
+Median peak process memory fell by 1.04% on four ranks and 0.67%
+on eight ranks. Slowest-rank time rose by 0.60–0.84% across the
+six pairs. Writing every tick cost 7,449,696 extra application bytes
+at eight ranks. Full images still appear during opening and recovery.
+
 ## Parallel work to complete M3
 
 M3 has one open roadmap item covering several code paths. The current

@@ -109,6 +109,18 @@ fell for 16³, while the estimated total payload rose. The two-node
 pairs reproduced the reference and showed no clear timing benefit.
 Keep this route with its rotating gas collector as the control.
 
+## Owner-local rollback, 15 December 2026 UTC
+
+Add [`--owner-rollback`](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_ROLLBACK.md)
+after `--split-gas` to hold sealed opening blocks on the original
+owners across mixed ticks. The default retains direct access to
+the parent. The optional form supports collective rejection and
+single-writer output. Forced rejection, a two-to-four rank restart,
+and 12 two-node comparisons reproduced the expected states. The
+slowest rank took longer in all six timing pairs. Keep the default.
+Reducing persistent work arrays and the full accepted mesh remains
+necessary before measuring memory scaling.
+
 ## Mixed-tick gas reduction, 15 December 2026 UTC
 
 The opt-in [gas reduction](../benchmarks/m4/moving-bins/owners/scaling/compact/GAS_FOLD.md) adds
