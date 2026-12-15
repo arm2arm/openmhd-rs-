@@ -14,7 +14,9 @@ PREVIOUS = ROOT / "c02-b01-rounded-gauge-incremental-w15-20261207"
 PACKET = ROOT / "b01-gauge-20261214"
 GUIDE = [k / math.sqrt(14) for k in (1, 2, 3)]
 BOOSTS = [(0., 0., 0.), (2., -1., .5), (10., 7., -3.)]
-WIDTH = 1 / math.sqrt(14) / 128
+PERIOD = 1 / math.sqrt(14)
+PERIOD_WINDOWS = 128
+WIDTH = PERIOD / PERIOD_WINDOWS
 TICKS = 1 << 20
 LAST = {"standing": 32, "travelling": 32}
 LABELS = [f"{wave}-{i}" for wave in LAST for i in range(3)]
@@ -108,10 +110,10 @@ def replay(label, data, *, through=None):
     wave, number = label.split("-")
     if through is None:
         through = LAST[wave]
-    require(type(through) is int and LAST[wave] <= through < 128, "partial window limit")
+    require(type(through) is int and LAST[wave] <= through <= PERIOD_WINDOWS, "window limit")
     velocity = [x + (g if wave == "standing" else 0.) for x,g in zip(BOOSTS[int(number)], GUIDE)]
     require(data["wave"] == wave and data["boost"] == int(number)
-            and data["passed"] is True and data["full_period"] is False
+            and data["passed"] is True and data["full_period"] is (through == PERIOD_WINDOWS)
             and data["guide"] == GUIDE and data["reference_velocity"] == velocity
             and len(data["windows"]) == through and data["reviewed_prefix"]["windows"] == 15
             and len(data["comparisons"]) == through-15, "wave, frame and coverage")
@@ -128,8 +130,12 @@ def replay(label, data, *, through=None):
     worst = new_worst = roundoff = 0.
     for index,row in enumerate(data["windows"], 1):
         steps = row["intervals"]
-        require(row["window"] == index and row["clock"] == dict(start=time, duration=WIDTH, ticks=TICKS)
-                and row["end"] == time + WIDTH and 256 <= len(steps) == row["accepted_steps"]
+        # Repeated binary64 additions make the last remainder slightly
+        # shorter than T/128. Match the cap in DyadicClock3::capped.
+        width = min(WIDTH, PERIOD - time)
+        require(0 < width and (index == PERIOD_WINDOWS) == (time + width == PERIOD)
+                and row["window"] == index and row["clock"] == dict(start=time, duration=width, ticks=TICKS)
+                and row["end"] == time + width and 256 <= len(steps) == row["accepted_steps"]
                 and words(offset) == words(row["entering_offset"]), "disconnected restart or clock")
         if index > 15:
             compared = data["comparisons"][index-16]
@@ -138,7 +144,7 @@ def replay(label, data, *, through=None):
         for first,last,predictor,corrector in steps:
             require(type(first) is int and type(last) is int and tick == first < last <= TICKS,
                     "accepted clock boundary")
-            dt = WIDTH * (last-first) / TICKS
+            dt = width * (last-first) / TICKS
             elapsed += Fraction(dt)
             offset = [q + dt*s for q,s in zip(offset,rates)]
             for mean in (predictor, corrector):
