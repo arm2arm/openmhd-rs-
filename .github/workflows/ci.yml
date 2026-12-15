@@ -30,6 +30,8 @@ jobs:
           python3 -B "$d/test_split_boost_step.py" -v
           python3 -B "$d/test_split_projection.py" -v
           python3 -B "$d/test_split_projection_archive.py" -v
+          python3 -B "$d/test_split_symbol.py" -v
+          python3 -B "$d/test_split_symbol_archive.py" -v
       - run: python3 -B benchmarks/m2/alfven/test_translated_cover.py -v
       - name: Verify the two fresh B01 cross-runtime restarts
         run: |
