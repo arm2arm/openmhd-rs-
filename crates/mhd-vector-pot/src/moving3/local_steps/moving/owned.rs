@@ -1,5 +1,5 @@
-//! Rank-local cell clocks on a fixed-incidence moving window. The rollback
-//! parent and geometry remain replicated. The mixed magnetic solve
+//! Rank-local cell clocks on a fixed-incidence moving window. Geometry
+//! remains replicated. Owner-local rollback is optional. The mixed magnetic solve
 //! can use the same local ownership as the cell ledger. Only the owner predicts and closes a cell. In particular a
 //! passive cell is never overwritten by the instantaneous predictor.
 use super::*;
@@ -7,6 +7,7 @@ mod balance;
 mod history;
 mod output;
 mod predict;
+mod rollback;
 use balance::Charge;
 pub(super) use balance::Placement;
 pub use balance::{BalancePolicy3, BalanceReport3};
@@ -15,6 +16,7 @@ use parallel::{
     layout::{Exchange, Layout},
     partition::{Partition, Site},
 };
+pub(super) use rollback::Parent;
 use stage::routing::{Delivery, Incident, Transport};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -45,7 +47,7 @@ type SweepAdapter<L> = (fn(&L) -> &dyn metric::SweepTransport, Sweeps);
 /// A collective session. All ranks call the same methods in the same order.
 /// The layout is borrowed so a pending ledger cannot be accidentally used
 /// on a different communicator. To change rank count use a native checkpoint.
-pub struct DistributedMovingSteps3<'a, L> {
+pub struct DistributedMovingSteps3<'a, L, const LOCAL: bool = false> {
     run: MovingSteps3,
     layout: &'a L,
     placement: Placement,
@@ -720,14 +722,16 @@ impl MovingSteps3 {
 }
 
 impl<'a, L: Layout> DistributedMovingSteps3<'a, L> {
-    pub fn is_finished(&self) -> bool {
-        self.run.is_finished()
-    }
-
     /// Most recent accepted common-time state on this rank. During a mixed
     /// window this is the rollback parent, without any pending updates.
     pub fn synchronized(&self) -> &PeriodicMhd3 {
         self.run.synchronized()
+    }
+}
+
+impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
+    pub fn is_finished(&self) -> bool {
+        self.run.is_finished()
     }
 
     /// Number of cell records in the local, in-flight ledger. Zero at
@@ -787,13 +791,23 @@ impl<'a, L: Layout> DistributedMovingSteps3<'a, L> {
             .placement
             .routed
             .then_some(self.layout as &dyn Transport);
-        self.run.advance_inner(
-            Some(self.layout),
-            None,
-            Some(&mut self.placement),
-            transport,
-            work,
-        )
+        let result = self
+            .run
+            .advance_inner(
+                Some(self.layout),
+                None,
+                Some(&mut self.placement),
+                transport,
+                work,
+            )
+            .and_then(|event| {
+                self.store_parent()?;
+                Ok(event)
+            });
+        if LOCAL && result.is_err() {
+            self.rollback_window()?;
+        }
+        result
     }
 
     /// Counts actual writes at the local mixed-clock close. Fully

@@ -22,9 +22,9 @@ use std::{
     time::{Duration, Instant},
 };
 
-enum Driver<'a> {
+enum Driver<'a, const LOCAL: bool> {
     Serial(Box<MovingSteps3>),
-    Parallel(Box<DistributedMovingSteps3<'a, MpiLayout<'a>>>),
+    Parallel(Box<DistributedMovingSteps3<'a, MpiLayout<'a>, LOCAL>>),
 }
 
 fn peak_kib() -> Option<u64> {
@@ -33,7 +33,23 @@ fn peak_kib() -> Option<u64> {
     line.split_whitespace().nth(1)?.parse().ok()
 }
 
+impl<'a, const LOCAL: bool> Driver<'a, LOCAL> {
+    fn parallel(run: DistributedMovingSteps3<'a, MpiLayout<'a>>) -> Result<Self> {
+        Ok(Self::Parallel(Box::new(
+            run.with_owner_rollback::<LOCAL>()?,
+        )))
+    }
+}
+
 fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
+    if args.iter().any(|a| a == "--owner-rollback") {
+        run_segment::<true>(layout, args)
+    } else {
+        run_segment::<false>(layout, args)
+    }
+}
+
+fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     if let Some(l) = layout {
         l.agree(args.join("\0").as_bytes())?;
     }
@@ -106,6 +122,16 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         return Err("--split-gas requires --split-mean".into());
     }
     let args = if split_gas { &args[1..] } else { args };
+    let local_parent = args.first().is_some_and(|s| s == "--owner-rollback");
+    if LOCAL != local_parent || (local_parent && !split_gas) {
+        return Err("--owner-rollback requires --split-gas".into());
+    }
+    let args = if local_parent { &args[1..] } else { args };
+    let reject = args.first().is_some_and(|s| s == "--reject-window");
+    if reject && !local_parent {
+        return Err("--reject-window needs owner rollback".into());
+    }
+    let args = if reject { &args[1..] } else { args };
     if clip && (layout.is_none() || args.get(5).map(String::as_str) != Some("assembly")) {
         return Err(
             "--clip, --window, --fits, --linear, --potential and --peers require the MPI assembly comparison".into(),
@@ -227,58 +253,36 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     };
     // Only the assembly control uses replicated drift tessellation.
     let assembly = assembly && !clip;
-    let mut driver = match layout {
-        Some(l) if predictions => Driver::Parallel(Box::new(
+    let mut driver: Driver<'_, LOCAL> = match layout {
+        Some(l) if predictions => Driver::parallel(
             run.distribute_assembly_work(l, policy.ok_or("missing work policy")?)?,
-        )),
-        Some(l) if assembly => Driver::Parallel(Box::new(run.distribute_assembly(l, policy)?)),
-        Some(l) if split_gas => {
-            Driver::Parallel(Box::new(run.distribute_partitioned_gas(l, policy)?))
-        }
-        Some(l) if split_mean => {
-            Driver::Parallel(Box::new(run.distribute_partitioned_mean(l, policy)?))
-        }
-        Some(l) if owner_lloyd => {
-            Driver::Parallel(Box::new(run.distribute_owner_lloyd(l, policy)?))
-        }
-        Some(l) if owner_columns => {
-            Driver::Parallel(Box::new(run.distribute_owner_columns(l, policy)?))
-        }
+        )?,
+        Some(l) if assembly => Driver::parallel(run.distribute_assembly(l, policy)?)?,
+        Some(l) if split_gas => Driver::parallel(run.distribute_partitioned_gas(l, policy)?)?,
+        Some(l) if split_mean => Driver::parallel(run.distribute_partitioned_mean(l, policy)?)?,
+        Some(l) if owner_lloyd => Driver::parallel(run.distribute_owner_lloyd(l, policy)?)?,
+        Some(l) if owner_columns => Driver::parallel(run.distribute_owner_columns(l, policy)?)?,
         Some(l) if incident_supports => {
-            Driver::Parallel(Box::new(run.distribute_incident_supports(l, policy)?))
+            Driver::parallel(run.distribute_incident_supports(l, policy)?)?
         }
-        Some(l) if local_sweeps => {
-            Driver::Parallel(Box::new(run.distribute_local_sweeps(l, policy)?))
-        }
-        Some(l) if local_lloyd => {
-            Driver::Parallel(Box::new(run.distribute_local_lloyd(l, policy)?))
-        }
-        Some(l) if owner_proofs => {
-            Driver::Parallel(Box::new(run.distribute_owner_proofs(l, policy)?))
-        }
-        Some(l) if compact_lloyd => {
-            Driver::Parallel(Box::new(run.distribute_compact_lloyd(l, policy)?))
-        }
-        Some(l) if sync_rows => {
-            Driver::Parallel(Box::new(run.distribute_synchronized_rows(l, policy)?))
-        }
-        Some(l) if potential => {
-            Driver::Parallel(Box::new(run.distribute_potential_halo(l, policy)?))
-        }
-        Some(l) if local_linear => {
-            Driver::Parallel(Box::new(run.distribute_linear_fits(l, policy)?))
-        }
-        Some(l) if local_fits => Driver::Parallel(Box::new(run.distribute_fits(l, policy)?)),
-        Some(l) if window_owners => Driver::Parallel(Box::new(run.distribute_window(l, policy)?)),
-        Some(l) if clip => Driver::Parallel(Box::new(run.distribute_clipped(l, policy)?)),
-        Some(l) if metric => Driver::Parallel(Box::new(run.distribute_metric(l, policy)?)),
-        Some(l) if projection => Driver::Parallel(Box::new(run.distribute_projection(l, policy)?)),
-        Some(l) if stencils => Driver::Parallel(Box::new(run.distribute_stencils(l, policy)?)),
-        Some(l) if routed => Driver::Parallel(Box::new(run.distribute_routed(l, policy)?)),
-        Some(l) => Driver::Parallel(Box::new(match policy {
+        Some(l) if local_sweeps => Driver::parallel(run.distribute_local_sweeps(l, policy)?)?,
+        Some(l) if local_lloyd => Driver::parallel(run.distribute_local_lloyd(l, policy)?)?,
+        Some(l) if owner_proofs => Driver::parallel(run.distribute_owner_proofs(l, policy)?)?,
+        Some(l) if compact_lloyd => Driver::parallel(run.distribute_compact_lloyd(l, policy)?)?,
+        Some(l) if sync_rows => Driver::parallel(run.distribute_synchronized_rows(l, policy)?)?,
+        Some(l) if potential => Driver::parallel(run.distribute_potential_halo(l, policy)?)?,
+        Some(l) if local_linear => Driver::parallel(run.distribute_linear_fits(l, policy)?)?,
+        Some(l) if local_fits => Driver::parallel(run.distribute_fits(l, policy)?)?,
+        Some(l) if window_owners => Driver::parallel(run.distribute_window(l, policy)?)?,
+        Some(l) if clip => Driver::parallel(run.distribute_clipped(l, policy)?)?,
+        Some(l) if metric => Driver::parallel(run.distribute_metric(l, policy)?)?,
+        Some(l) if projection => Driver::parallel(run.distribute_projection(l, policy)?)?,
+        Some(l) if stencils => Driver::parallel(run.distribute_stencils(l, policy)?)?,
+        Some(l) if routed => Driver::parallel(run.distribute_routed(l, policy)?)?,
+        Some(l) => Driver::parallel(match policy {
             Some(p) => run.distribute_balanced(l, p)?,
             None => run.distribute(l)?,
-        })),
+        })?,
         None => Driver::Serial(Box::new(run)),
     };
     if mode == "switch" && variant == Some("retain") && source == "new" && stop == "end" {
@@ -299,7 +303,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     if source != "new" {
         if let Driver::Parallel(run) = &mut driver {
             let snapshot =
-                |run: &DistributedMovingSteps3<'_, MpiLayout<'_>>| -> Result<Option<Vec<u8>>> {
+                |run: &DistributedMovingSteps3<'_, MpiLayout<'_>,LOCAL>| -> Result<Option<Vec<u8>>> {
                     if one_writer {
                         run.checkpoint_on_rank(key, 0)
                     } else {
@@ -325,6 +329,44 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             );
         }
         rebalanced = true;
+    }
+    // Exercise explicit rejection before measuring a fresh replay. Both
+    // pending migration and a single-writer image must leave the opening
+    // rollback cut unchanged.
+    if reject {
+        let Driver::Parallel(run) = &mut driver else {
+            return Err("parallel rollback required".into());
+        };
+        if source != "new" || run.resident_parent().is_none() {
+            return Err("rejection test requires a fresh parent".into());
+        }
+        let parent = run.checkpoint_bytes(key)?;
+        for _ in 0..2 {
+            if run.advance()?.event.synchronized {
+                return Err("missing mixed trial".into());
+            }
+        }
+        let wait = run.local_pending_cells();
+        let storage = run.rollback_storage().ok_or("no local rollback records")?;
+        let pre = run.checkpoint_on_rank(key, 0)?;
+        let migration = run.rebalance()?;
+        if run.rollback_storage() != Some(storage) || pre != run.checkpoint_on_rank(key, 0)? {
+            return Err("migration changed the parent or trial".into());
+        }
+        run.rollback_window()?;
+        if run.resident_parent().is_none()
+            || run.rollback_storage().is_some()
+            || run.local_pending_cells() != 0
+            || run.local_cells() != 0
+            || run.local_commits() != 0
+            || run.checkpoint_bytes(key)? != parent
+        {
+            return Err("rollback did not restore the accepted clock".into());
+        }
+        eprintln!(
+            "RESTORED {rank} {wait} {} {} {}",
+            migration.sent, migration.received, migration.sent_pending
+        );
     }
     let initial_bytes = received();
     let mut window = 0;
@@ -529,6 +571,20 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                 }
             }
         }
+        if LOCAL {
+            let Driver::Parallel(run) = &driver else {
+                return Err("no parallel session".into());
+            };
+            let census = run.rollback_storage();
+            if census.is_none() != report.event.synchronized
+                || run.resident_parent().is_some() != report.event.synchronized
+            {
+                return Err("rollback storage clock mismatch".into());
+            }
+            if let Some([global, local, bytes]) = census {
+                eprintln!("BACKUP {rank} {step} {global} {local} {bytes}");
+            }
+        }
         let writer = if one_writer && step % 2 == 1 {
             layout.map_or(0, |l| l.ranks().get() - 1)
         } else {
@@ -548,7 +604,7 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                 let stamp = Instant::now();
                 let sim = match &driver {
                     Driver::Serial(run) => run.synchronized(),
-                    Driver::Parallel(run) => run.synchronized(),
+                    Driver::Parallel(run) => run.resident_parent().ok_or("missing closed state")?,
                 };
                 scaling::divergence(sim, rank, step, report.event.time)?;
                 stamp.elapsed()

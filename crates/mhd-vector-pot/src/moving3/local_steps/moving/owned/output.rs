@@ -72,7 +72,7 @@ impl Output {
     }
 }
 
-impl<L: Layout> DistributedMovingSteps3<'_, L> {
+impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
     /// Collectively return the same native image as `checkpoint_bytes` on
     /// just one writer. Other ranks receive None. Use a sparse layout to
     /// avoid sending the cell and face histories to non-writers.
@@ -89,6 +89,10 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
         if writer >= self.layout.ranks().get() {
             return Err("invalid moving checkpoint writer".into());
         }
+        let parent = match &self.run.parent {
+            Parent::Local(snapshot) => snapshot.on_writer(self.layout, writer, metadata)?,
+            Parent::Resident(_) => None,
+        };
         let output = match &self.run.active {
             Some(t) => Output::gather(self.layout, t, writer)?,
             None => Output::default(),
@@ -96,8 +100,16 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
         // Finish all data collectives before validating the writer's rows.
         // Another rank must never continue if the writer rejected the image.
         let result = if self.layout.rank() == writer {
-            self.run
-                .encode_checkpoint(metadata, |t, w| output.encode(t, w))
+            let bytes = match (&self.run.parent, parent) {
+                (Parent::Resident(sim), None) => sim.checkpoint_bytes(metadata),
+                (Parent::Local(_), Some(b)) => Ok(b),
+                _ => Err("invalid moving writer parent".into()),
+            };
+            bytes
+                .and_then(|image| {
+                    self.run
+                        .encode_checkpoint(&image, |t, w| output.encode(t, w))
+                })
                 .map(Some)
         } else if output.cells.is_empty() && output.faces.is_empty() {
             Ok(None)
