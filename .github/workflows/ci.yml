@@ -28,6 +28,7 @@ jobs:
       - run: python3 -B benchmarks/galaxy/isolated-merger/test_reproduce.py -v
       - run: python3 -B scripts/test_b01_gauge.py -v
       - run: python3 -B scripts/test_b01_extension.py -v
+      - run: python3 -B benchmarks/m2/events/check_guarded_archive.py --check tests/reference/m2c_oblique_wave/p28-census-20261215.json
       - name: Select serial check route
         id: route
         env:
@@ -51,6 +52,7 @@ jobs:
       - run: python3 scripts/check_m0_spec.py
       - run: python3 scripts/check_reference_packet.py
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_replay.py -v
+      - run: python3 -B benchmarks/m2/alfven/cleaning/test_chain.py -v
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_archive.py -v
       - run: python3 -B benchmarks/m4/adaptation/volume/work/force/live/test_live.py -v
       - run: python3 -B benchmarks/m4/adaptation/volume/work/force/live/budget/test_budget.py -v

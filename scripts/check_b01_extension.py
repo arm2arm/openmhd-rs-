@@ -6,12 +6,13 @@ from pathlib import Path
 import re
 
 import check_b01_gauge as prefix
-from check_b01_gauge import BOOSTS, LABELS, LAST, PACKET, ROOT, digest, replay, require
+from check_b01_gauge import BOOSTS, LABELS, LAST, PACKET, PERIOD_WINDOWS, ROOT, digest, replay, require
 
 DEFAULT = ROOT / "b01-gauge-w36-20261214"
 THROUGH = 36
 QUARTER = 32
-SERIES = {QUARTER: PACKET, THROUGH: DEFAULT, 40: ROOT / "b01-gauge-w40-20261214"}
+SERIES = {QUARTER: PACKET, THROUGH: DEFAULT, 40: ROOT / "b01-gauge-w40-20261214",
+          44: ROOT / "b01-gauge-w44-20261215"}
 
 
 def packets(folder, through, after=QUARTER):
@@ -59,7 +60,7 @@ def parent_packet(record, label, after):
 
 
 def verify(earlier, record, frames, checks, pins, through, after=QUARTER):
-    require(type(through) is int and type(after) is int and QUARTER <= after < through < 128
+    require(type(through) is int and type(after) is int and QUARTER <= after < through <= PERIOD_WINDOWS
             and set(earlier) == set(frames) == set(LABELS)
             and all(len(f["windows"]) == after for f in earlier.values())
             and set(checks) == {(w, i) for w in LAST for i in range(after+1, through+1)},
@@ -87,7 +88,10 @@ def verify(earlier, record, frames, checks, pins, through, after=QUARTER):
             jobs.add(row["job"])
             comparisons.append(dict(window=i, end=row["end"], comparison=row["comparison"]))
             prior = row
-        joined = dict(base, windows=base["windows"]+tail, comparisons=comparisons)
+        # A window receipt or tail alone never covers a period. Only
+        # the replay of the joined history can certify gauge coverage.
+        joined = dict(base, windows=base["windows"]+tail, comparisons=comparisons,
+                      full_period=through == PERIOD_WINDOWS)
         actual = replay(label, joined, through=through)
         histories[label] = joined
         results[label] = dict(stages=actual["stages"], end=actual["end"],
@@ -106,7 +110,7 @@ def verify(earlier, record, frames, checks, pins, through, after=QUARTER):
 def extend(folder, through, earlier, record, after):
     frames, checks, pins = packets(folder, through, after)
     results, joined = verify(earlier, record, frames, checks, pins, through, after)
-    summary = dict(through=through, full_period=False, files=pins, frames=results,
+    summary = dict(through=through, full_period=through == PERIOD_WINDOWS, files=pins, frames=results,
                    prefix=digest((SERIES[after]/"verification.json").read_bytes()),
                    maximum_new_L1=max(s["maximum_normalized_L1"] for c in checks.values()
                                       for pair in c["pairs"] for s in pair["snapshots"]))
@@ -159,4 +163,8 @@ if __name__ == "__main__":
         require(args.after is None and end > QUARTER, "use --collect to extend this archive")
         _, result = verified_prefix(end)
     print(sum(r["stages"] for r in result["frames"].values()), "stages through window",
-          result["through"], "of 128. Full period remains open.")
+          result["through"], "of", PERIOD_WINDOWS)
+    if result["full_period"]:
+        print("Full gauge and magnetic mean coverage. Wave accuracy requires separate review.")
+    else:
+        print("Full period remains open.")

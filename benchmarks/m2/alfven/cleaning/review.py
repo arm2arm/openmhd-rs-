@@ -1,4 +1,4 @@
-"""Audit every old and predictor state on the registered window-36 clocks."""
+"""Audit every old and predictor state on the registered B01 clocks."""
 import argparse
 from fractions import Fraction
 import gzip

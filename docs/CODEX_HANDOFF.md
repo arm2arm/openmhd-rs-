@@ -2,6 +2,20 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Independent moving-wave and contact checks, 15 December 2026 UTC
+
+The [six-frame wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w44-20261215/README.md)
+checked all 135,752 stages and all 264 constant-gauge checkpoint offsets.
+Use `--after 44` for the next increment. Preserve the immediate parent,
+review and boost links for both waves. The last clock is capped at
+T = 1/√14. Only a complete joined replay can establish gauge coverage.
+Review the nonconstant scalar, field transport and accuracy separately.
+
+The [P28 census](../benchmarks/m2/events/COUPLED.md#independent-p28-census-and-exposure)
+closes the independent exposure check for this one 69-cell path. Keep
+the three refinement histories and the original decision. Larger
+irregular meshes with repeated changes need new independent witnesses.
+
 ## Row and transpose exchanges, 14 December 2026 UTC
 
 The opt-in [projection exchange](../benchmarks/m4/moving-bins/owners/scaling/peers/README.md)

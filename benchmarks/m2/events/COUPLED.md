@@ -354,7 +354,7 @@ The independent reduction passed both paired comparisons and checked
 all 246 declared face components. The maximum scaled signed or absolute
 exchange difference including the clock bound fell from
 $3.80\times10^{-7}$ to $9.51\times10^{-8}$ against the $10^{-4}$
-limit. The separate exact face census is pending.
+limit. The [later exact census](#independent-p28-census-and-exposure) checked the same clock.
 [Three complete branch receipts and independent paired decisions](../../../tests/reference/m2c_oblique_wave/c02-p28-three-level-review-6373b4b620/verification.json)
 
 The independent P28 face census uses its single moving site and the
@@ -380,3 +380,38 @@ failed recorder, a declined review and a stale plan preserve the
 accepted state, and that successful review commits the finest
 checkpoint byte for byte.
 [Build and control results](../../../tests/reference/m2c_oblique_wave/c02-atomic-event-9e600aa8c8/verification.json)
+
+## Independent P28 census and exposure
+
+15 December 2026 UTC · [Measured result](../../../tests/reference/m2c_oblique_wave/p28-census-20261215.json) · [Reader](check_guarded_archive.py)
+
+The independent rational reconstruction found all **246 faces and 246
+positive-time components** on the periodic 69-cell path `p-28-1-012`.
+Three faces appeared during the interval and one disappeared. Every
+interior witness survived the rounded generator motion. The D–E face
+was present at tick 349525 of 1048576. Its integrated area agreed with
+the independently enclosed geometric integral within the 1% limit.
+
+| Event level | Accepted intervals | Upper bound on relative D–E exposure error |
+| --- | ---: | ---: |
+| 8 | 353 | 1.069e−5 |
+| 9 | 701 | 1.975e−7 |
+| 10 | 1,277 | 1.975e−7 |
+
+The two finer levels share the same D–E area estimate. This check
+establishes exposure on this trajectory. It gives no further order
+estimate or evidence for larger meshes with multiple moving sites.
+The original three-level comparison supplies the paired physical
+flux and endpoint checks. This replay used the saved solver clock
+and stage reductions, with no new evolution.
+
+Slurm jobs 3030 and 3031 exposed an integer versus JSON string mismatch
+in the level keys. After mapping the keys to strings, jobs 3032 and
+3033 at `9408bf8536` reproduced the same receipt on Python 3.9 and 3.12.
+The existing tolerances and the four input archives were unchanged.
+Repeat from the repository root with standard-library Python.
+
+```sh
+python3 -B benchmarks/m2/events/check_guarded_archive.py --check \
+  tests/reference/m2c_oblique_wave/p28-census-20261215.json
+```

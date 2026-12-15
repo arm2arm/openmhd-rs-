@@ -2,7 +2,8 @@
 from copy import deepcopy
 import unittest
 
-from check_b01_gauge import PACKET, check, check_quarter, load, replay
+from fractions import Fraction
+from check_b01_gauge import GUIDE, PACKET, PERIOD, PERIOD_WINDOWS, TICKS, WIDTH, check, check_quarter, load, replay
 import json
 
 
@@ -55,6 +56,46 @@ class GaugeArchiveTests(unittest.TestCase):
                     entry["reference_velocity"][1] = 0.
                 with self.assertRaises(ValueError):
                     replay(label, entry)
+
+    def test_terminal_clock_and_nonzero_gauge(self):
+        # Extend a real boosted prefix with synthetic exact-mean stages.
+        # This checks the reader's clock and carries no physical verdict.
+        label = "travelling-1"
+        frame = deepcopy(self.frames[label])
+        rows = frame["windows"]
+        rate = frame["rounded_rate"]
+        v = list(map(Fraction, frame["reference_velocity"]))
+        g = list(map(Fraction, GUIDE))
+        exact = [v[j]*g[k] - v[k]*g[j] for j, k in ((1, 2), (2, 0), (0, 1))]
+        elapsed = sum(Fraction(WIDTH*(b-a)/TICKS) for row in rows
+                      for a, b, _, _ in row["intervals"])
+        steps = [[i, i+4096, GUIDE, GUIDE] for i in range(0, TICKS, 4096)]
+        for index in range(len(rows)+1, PERIOD_WINDOWS+1):
+            start = rows[-1]["end"]
+            before = after = rows[-1]["accepted_offset"]
+            duration = PERIOD - start if index == PERIOD_WINDOWS else WIDTH
+            dt = duration / len(steps)
+            for _ in steps:
+                after = [q + r*dt for q, r in zip(after, rate)]
+            elapsed += len(steps)*Fraction(dt)
+            error = max(abs(Fraction(q)-elapsed*r) for q, r in zip(after, exact))
+            rows.append(dict(window=index, end=start+duration, accepted_steps=len(steps),
+                             clock=dict(start=start, duration=duration, ticks=TICKS),
+                             entering_offset=before, accepted_offset=after, intervals=steps,
+                             max_stage_normalized_mean_drift=0., absolute_offset_roundoff=float(error)))
+            frame["comparisons"].append(dict(window=index, end=start+duration))
+        self.assertLess(duration, WIDTH)
+        frame["full_period"] = True
+        self.assertEqual(replay(label, frame, through=PERIOD_WINDOWS)["end"], PERIOD)
+        for through in (127, 129, 128., True):
+            with self.assertRaises(ValueError):
+                replay(label, frame, through=through)
+        with self.assertRaises(ValueError):
+            replay(label, dict(frame, full_period=False), through=128)
+        for key, bad in (("end", start+WIDTH), ("clock", dict(rows[-1]["clock"], duration=WIDTH)),
+                         ("accepted_offset", before), ("intervals", steps[:-1])):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                replay(label, dict(frame, windows=rows[:-1]+[dict(rows[-1], **{key: bad})]), through=128)
 
     def test_reject_overclaim_and_duplicate_coverage(self):
         with self.assertRaises(ValueError):

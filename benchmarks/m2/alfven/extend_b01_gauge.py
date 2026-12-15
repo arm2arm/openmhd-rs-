@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
-from check_b01_gauge import LAST, TICKS, WIDTH, words
+from check_b01_gauge import LAST, PERIOD_WINDOWS, TICKS, words
 from check_b01_extension import QUARTER, SERIES, parent_packet, verified_prefix
 from advance_b01_slurm import closed_frame
 from checkpoint_pair_data import file_pin
@@ -44,11 +44,11 @@ def extract(roots, wave, boost, last, output, after=QUARTER):
     label = f"{wave}-{boost}"
     frames, record = verified_prefix(after)
     earlier = frames[label]
-    require(after < last < 128, "bounded continuation")
+    require(type(last) is int and after < last <= PERIOD_WINDOWS, "bounded continuation")
     previous = earlier["windows"][-1]
     offset = tuple(previous["accepted_offset"])
     # Accumulate the accepted binary64 step lengths, including the prefix.
-    elapsed = sum(Fraction(WIDTH * (b-a) / TICKS)
+    elapsed = sum(Fraction(row["clock"]["duration"] * (b-a) / TICKS)
                   for row in earlier["windows"] for a, b, _, _ in row["intervals"])
     velocity, guide = earlier["reference_velocity"], earlier["guide"]
     exact, rate = cross_rates(velocity, guide)

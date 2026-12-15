@@ -40,8 +40,11 @@ def comparison_digest(body, original):
 def stream_hashes(stream, case, parent, endpoint):
     raw = hashlib.sha256()
     comparison = hashlib.sha256()
-    tags = [(b"EVENT_WINDOW_BEGIN 36 ", parent, case["parent"]),
-            (b"EVENT_CHECKPOINT 36 82500 ", endpoint, case["checkpoint"])]
+    # The original window-36 manifest predates explicit window numbers.
+    window = case.get("window", 36)
+    require(type(window) is int and 1 <= window <= 128, "invalid registered window")
+    tags = [(f"EVENT_WINDOW_BEGIN {window} ".encode(), parent, case["parent"]),
+            (f"EVENT_CHECKPOINT {window} 82500 ".encode(), endpoint, case["checkpoint"])]
     seen = 0
     for line in stream:
         raw.update(line)
