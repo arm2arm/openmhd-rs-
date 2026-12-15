@@ -5,7 +5,7 @@ use mhd_vector_pot::operators3::SharedFaceCurl3;
 use moving_mesh::three_d::{
     Vec3,
     fit::FitOrder3,
-    operator_mesh::{MeshFit3, MetricSupport3, OperatorMesh3},
+    operator_mesh::{MeshFit3, MetricRadius3, MetricSupport3, OperatorMesh3},
 };
 use std::f64::consts::{PI, TAU};
 
@@ -44,7 +44,8 @@ fn stencil(
 ) -> MeshFit3 {
     match magnetic {
         MagneticReconstruction3::Topological => mesh.fit(owner, FitOrder3::Quadratic).unwrap(),
-        MagneticReconstruction3::PeriodicMetric => metric.fit(owner).unwrap(),
+        MagneticReconstruction3::PeriodicMetric
+        | MagneticReconstruction3::PeriodicMetricCompact => metric.fit(owner).unwrap(),
         MagneticReconstruction3::PeriodicMetricCubic
         | MagneticReconstruction3::PeriodicMetricCubicWide => unreachable!("quadratic control"),
     }
@@ -88,7 +89,12 @@ fn check(magnetic: MagneticReconstruction3, dt: f64, amplitude: f64) {
     .unwrap();
     let before = evolved.cells().to_vec();
     let start = OperatorMesh3::from_validated(evolved.geometry()).unwrap();
-    let initial_fits = MetricSupport3::new(&start).unwrap();
+    let width = if magnetic == MagneticReconstruction3::PeriodicMetricCompact {
+        MetricRadius3::TwoAndAHalfWidths
+    } else {
+        MetricRadius3::FourWidths
+    };
+    let initial_fits = MetricSupport3::with_radius(&start, width).unwrap();
 
     // The two stages share A, gas and the guide field. The recorded
     // magnetic source difference must equal the face curl of the cleaning
@@ -100,13 +106,17 @@ fn check(magnetic: MagneticReconstruction3, dt: f64, amplitude: f64) {
         MagneticReconstruction3::PeriodicMetric => {
             SharedFaceCurl3::from_validated_metric(evolved.geometry())
         }
+        MagneticReconstruction3::PeriodicMetricCompact => {
+            SharedFaceCurl3::from_validated_metric_radius(evolved.geometry(), width)
+        }
         MagneticReconstruction3::PeriodicMetricCubic
         | MagneticReconstruction3::PeriodicMetricCubicWide => unreachable!("quadratic control"),
     }
     .unwrap();
     let alternate = match magnetic {
         MagneticReconstruction3::Topological => MagneticReconstruction3::PeriodicMetric,
-        MagneticReconstruction3::PeriodicMetric => MagneticReconstruction3::Topological,
+        MagneticReconstruction3::PeriodicMetric
+        | MagneticReconstruction3::PeriodicMetricCompact => MagneticReconstruction3::Topological,
         MagneticReconstruction3::PeriodicMetricCubic
         | MagneticReconstruction3::PeriodicMetricCubicWide => unreachable!("quadratic control"),
     };
@@ -198,7 +208,7 @@ fn check(magnetic: MagneticReconstruction3, dt: f64, amplitude: f64) {
     );
     predicted.field[0] = field;
     let finish = OperatorMesh3::from_validated(evolved.geometry()).unwrap();
-    let endpoint_fits = MetricSupport3::new(&finish).unwrap();
+    let endpoint_fits = MetricSupport3::with_radius(&finish, width).unwrap();
     let mut predictor_error = 0.0_f64;
     let mut corrector_error = 0.0_f64;
     let mut frozen_source_error = 0.0_f64;
@@ -279,4 +289,13 @@ fn nonconstant_cleaning_on_the_periodic_metric_stencil() {
     // The four-width support changes at 1/256 on these cells.
     // Use a shorter deforming interval and a stronger resolved cleaning mode.
     check(MagneticReconstruction3::PeriodicMetric, 1. / 1024., 0.2);
+}
+
+#[test]
+fn nonconstant_cleaning_on_the_compact_metric_stencil() {
+    check(
+        MagneticReconstruction3::PeriodicMetricCompact,
+        1. / 1024.,
+        0.2,
+    );
 }

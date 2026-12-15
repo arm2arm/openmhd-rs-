@@ -3,6 +3,7 @@ use super::{SharedFaceCurl3, cross, sub};
 use moving_mesh::three_d::{
     CartesianDeparture3, DepartureSide3, GeometryEpoch3, PrescribedPolygonRates3,
     SupportedGeometry3, Tensor3, ValidatedGeometry3, Vec3, fit::FitError3,
+    operator_mesh::MetricRadius3,
 };
 use std::collections::BTreeMap;
 
@@ -90,7 +91,13 @@ impl MovingSharedFaceCurl3 {
         motion: &PrescribedPolygonRates3,
         departure: &CartesianDeparture3,
     ) -> Result<Self, FitError3> {
-        Self::assemble_for(support, motion, true, Some(departure), None)
+        Self::assemble_for(
+            support,
+            motion,
+            Some(MetricRadius3::FourWidths),
+            Some(departure),
+            None,
+        )
     }
 
     /// The selected quadratic map is built from this support before entry.
@@ -112,33 +119,26 @@ impl MovingSharedFaceCurl3 {
     pub(crate) fn assemble_for(
         support: &SupportedGeometry3,
         motion: &PrescribedPolygonRates3,
-        metric: bool,
+        radius: Option<MetricRadius3>,
         departure: Option<&CartesianDeparture3>,
         targets: Option<&[usize]>,
     ) -> Result<Self, FitError3> {
+        let build = |g: &ValidatedGeometry3| match radius {
+            Some(r) => SharedFaceCurl3::from_validated_metric_radius(g, r),
+            None => SharedFaceCurl3::from_validated(g),
+        };
         let Some(departure) = departure else {
-            let build = if metric {
-                SharedFaceCurl3::from_validated_metric
-            } else {
-                SharedFaceCurl3::from_validated
-            };
             return Self::assemble_with(support, motion, None, build, targets);
         };
         let g = support.geometry();
-        if !metric
+        if radius.is_none()
             || departure.motion().epoch() != g.epoch()
             || departure.motion().trajectory_digest()
                 != motion.cells_and_faces().trajectory_digest()
         {
             return Err(FitError3::MotionMismatch);
         }
-        let mut map = Self::assemble_with(
-            support,
-            motion,
-            Some(departure.side()),
-            SharedFaceCurl3::from_validated_metric,
-            targets,
-        )?;
+        let mut map = Self::assemble_with(support, motion, Some(departure.side()), build, targets)?;
         for birth in departure
             .faces()
             .values()

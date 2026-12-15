@@ -452,7 +452,13 @@ impl FrozenEventBranch3<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{benchmarks::oblique3::ObliqueWave3, moving3::FaceReconstruction3};
+    use crate::{
+        benchmarks::oblique3::ObliqueWave3,
+        moving3::{
+            CoupledMethods3, SPLIT_COMPACT_METRIC, SPLIT_RESOLVED_FACES_METRIC,
+            SPLIT_RESOLVED_LIMITERS_METRIC, SPLIT_TRANSLATED_METRIC,
+        },
+    };
     use moving_mesh::parallel::partition::EntityId;
     use moving_mesh::three_d::{Boundary3, Image3};
 
@@ -520,20 +526,25 @@ mod tests {
 
     #[test]
     fn split_metric_event_restarts_its_accepted_first_step() {
-        check_split_first_step_restart(FaceReconstruction3::LimitedLinear);
+        check_split_first_step_restart(SPLIT_TRANSLATED_METRIC);
     }
 
     #[test]
     fn split_metric_resolved_faces_restarts_its_accepted_first_step() {
-        check_split_first_step_restart(FaceReconstruction3::LimitedLinearResolvedFaces);
+        check_split_first_step_restart(SPLIT_RESOLVED_FACES_METRIC);
     }
 
     #[test]
     fn split_metric_resolved_limiters_restart_their_accepted_first_step() {
-        check_split_first_step_restart(FaceReconstruction3::LimitedLinearResolvedLimiters);
+        check_split_first_step_restart(SPLIT_RESOLVED_LIMITERS_METRIC);
     }
 
-    fn check_split_first_step_restart(face: FaceReconstruction3) {
+    #[test]
+    fn split_compact_quadratic_restarts_its_accepted_first_step() {
+        check_split_first_step_restart(SPLIT_COMPACT_METRIC);
+    }
+
+    fn check_split_first_step_restart(methods: CoupledMethods3) {
         let domain = Domain3 {
             anchor: [0.; 3],
             width: [1.; 3],
@@ -554,15 +565,30 @@ mod tests {
         let wave = ObliqueWave3::Travelling;
         let mut model = wave.model().unwrap();
         model.reference_velocity = translation;
-        let sim = PeriodicMhd3::from_conserved_integrals_with_split_translation_and_faces(
-            domain,
-            &sites,
-            velocity,
-            translation,
-            model,
-            face,
-            |geometry, owner| Ok(wave.sample_boosted(geometry, owner, 0., translation)?.state),
-        )
+        let sim = if methods == SPLIT_COMPACT_METRIC {
+            PeriodicMhd3::from_projected_integrals_with_split_methods(
+                domain,
+                &sites,
+                velocity,
+                translation,
+                model,
+                methods,
+                |geometry, owner| {
+                    let sample = wave.sample_boosted(geometry, owner, 0., translation)?;
+                    Ok((sample.state, sample.mean_field))
+                },
+            )
+        } else {
+            PeriodicMhd3::from_conserved_integrals_with_split_translation_and_faces(
+                domain,
+                &sites,
+                velocity,
+                translation,
+                model,
+                methods.face,
+                |geometry, owner| Ok(wave.sample_boosted(geometry, owner, 0., translation)?.state),
+            )
+        }
         .unwrap();
         let clock = DyadicClock3::new(0., 1. / 1024., 1.).unwrap();
         assert!(sim.event_branch(clock, 8, &[]).is_err());
@@ -585,7 +611,18 @@ mod tests {
         let (restored, got) = PeriodicMhd3::from_checkpoint(&bytes).unwrap();
         assert_eq!(got, metadata);
         assert_eq!(restored.prescribed_translation(), Some(translation));
-        assert_eq!(restored.face_reconstruction(), face);
+        assert_eq!(restored.face_reconstruction(), methods.face);
+        assert_eq!(restored.magnetic_reconstruction(), methods.magnetic);
+        if methods == SPLIT_COMPACT_METRIC {
+            // A valid envelope with the four-width tag must fail the rebuilt state witness.
+            let payload = mhd_io::unseal(&bytes, 0x4d32_4333_0000_0019).unwrap();
+            let wrong = mhd_io::seal(0x4d32_4333_0000_000e, payload);
+            let error = PeriodicMhd3::from_checkpoint(&wrong).err().unwrap();
+            assert!(
+                error.to_string().contains("derived-state mismatch"),
+                "{error}"
+            );
+        }
         assert_eq!(accepted.velocity, restored.velocity);
         assert_eq!(bytes, restored.checkpoint_bytes(metadata).unwrap());
     }

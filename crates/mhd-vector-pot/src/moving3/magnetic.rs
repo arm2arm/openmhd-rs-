@@ -40,7 +40,7 @@ impl MagneticStage {
         ids: &[usize],
     ) -> Result<Self> {
         let rates = PrescribedPolygonRates3::build(support, velocity)?;
-        let op = MovingSharedFaceCurl3::assemble_for(support, &rates, false, None, Some(ids))?;
+        let op = MovingSharedFaceCurl3::assemble_for(support, &rates, None, None, Some(ids))?;
         Ok(Self {
             curl: Curl::Synchronized(op),
             rates,
@@ -61,15 +61,18 @@ impl MagneticStage {
         translation: Option<Vec3>,
         targets: Option<&[usize]>,
     ) -> Result<(Self, Option<Self>)> {
-        let metric = match method {
+        let radius = match method {
             MagneticReconstruction3::PeriodicMetricCubic => {
                 return Self::build_cubic(support, velocity, MetricRadius3::TwoAndAHalfWidths);
             }
             MagneticReconstruction3::PeriodicMetricCubicWide => {
                 return Self::build_cubic(support, velocity, MetricRadius3::FourWidths);
             }
-            MagneticReconstruction3::Topological => false,
-            MagneticReconstruction3::PeriodicMetric => true,
+            MagneticReconstruction3::Topological => None,
+            MagneticReconstruction3::PeriodicMetric => Some(MetricRadius3::FourWidths),
+            MagneticReconstruction3::PeriodicMetricCompact => {
+                Some(MetricRadius3::TwoAndAHalfWidths)
+            }
         };
         match PrescribedPolygonRates3::build(support, velocity) {
             Ok(rates) => {
@@ -78,7 +81,7 @@ impl MagneticStage {
                     None => rates,
                 };
                 let op =
-                    MovingSharedFaceCurl3::assemble_for(support, &rates, metric, None, targets)?;
+                    MovingSharedFaceCurl3::assemble_for(support, &rates, radius, None, targets)?;
                 Ok((
                     Self {
                         curl: Curl::Quadratic(op),
@@ -87,7 +90,9 @@ impl MagneticStage {
                     None,
                 ))
             }
-            Err(GeometryError3::InvalidTopology("non-simple moving periodic vertex")) if metric => {
+            Err(GeometryError3::InvalidTopology("non-simple moving periodic vertex"))
+                if radius.is_some() =>
+            {
                 let tangent = |side| -> Result<_> {
                     let departure = if support.is_cartesian_product() {
                         CartesianDeparture3::build(support, velocity, side)?
@@ -107,7 +112,7 @@ impl MagneticStage {
                     let op = MovingSharedFaceCurl3::assemble_for(
                         support,
                         &rates,
-                        true,
+                        radius,
                         Some(&departure),
                         targets,
                     )?;
