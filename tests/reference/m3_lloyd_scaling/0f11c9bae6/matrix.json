@@ -1,0 +1,3446 @@
+{
+  "build": 4200,
+  "features": [
+    "large-geometry-budget"
+  ],
+  "records": [
+    {
+      "source": "0f11c9bae6765caad60c37930f25e2a74c43ea93",
+      "job": 4202,
+      "side": 8,
+      "ranks": 1,
+      "binary": "8776572825d333d4cf15cdba65529a3218fa8da2cdb7510eecc0294e27b369d7",
+      "verifier": "a03c5172bf5559d4f9a9c1ba2fa0f246a4207c861988a0652d358aca562f6e21",
+      "pairs": [
+        {
+          "compact": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 1596857514,
+              "kib": 154860,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                16
+              ],
+              "node": 0
+            }
+          ],
+          "local": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 110592,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 1624810724,
+              "kib": 191100,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                16
+              ],
+              "node": 0
+            }
+          ]
+        },
+        {
+          "local": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 110592,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 1617852326,
+              "kib": 190796,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                16
+              ],
+              "node": 0
+            }
+          ],
+          "compact": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 1607055388,
+              "kib": 155124,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                16
+              ],
+              "node": 0
+            }
+          ]
+        },
+        {
+          "compact": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 1603516013,
+              "kib": 155028,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                16
+              ],
+              "node": 0
+            }
+          ],
+          "local": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 110592,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 1631508092,
+              "kib": 191136,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                16
+              ],
+              "node": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "0f11c9bae6765caad60c37930f25e2a74c43ea93",
+      "job": 4203,
+      "side": 8,
+      "ranks": 2,
+      "binary": "8776572825d333d4cf15cdba65529a3218fa8da2cdb7510eecc0294e27b369d7",
+      "verifier": "a03c5172bf5559d4f9a9c1ba2fa0f246a4207c861988a0652d358aca562f6e21",
+      "pairs": [
+        {
+          "compact": [
+            {
+              "owned": 256,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 210328,
+              "ns": 1024254428,
+              "kib": 163804,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                16
+              ],
+              "node": 0
+            },
+            {
+              "owned": 256,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 209976,
+              "ns": 1024211592,
+              "kib": 163564,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                16
+              ],
+              "node": 1
+            }
+          ],
+          "local": [
+            {
+              "owned": 256,
+              "cells": 256,
+              "faces": 2329,
+              "total": 4072,
+              "imported": 128,
+              "body": 110592,
+              "peer": 105488,
+              "bytes": 165144,
+              "ns": 917936276,
+              "kib": 177972,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                16
+              ],
+              "node": 0
+            },
+            {
+              "owned": 256,
+              "cells": 256,
+              "faces": 2333,
+              "total": 4072,
+              "imported": 128,
+              "body": 110592,
+              "peer": 104608,
+              "bytes": 164264,
+              "ns": 917939164,
+              "kib": 177900,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                16
+              ],
+              "node": 1
+            }
+          ]
+        },
+        {
+          "local": [
+            {
+              "owned": 256,
+              "cells": 256,
+              "faces": 2329,
+              "total": 4072,
+              "imported": 128,
+              "body": 110592,
+              "peer": 105488,
+              "bytes": 165144,
+              "ns": 917197431,
+              "kib": 178176,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                16
+              ],
+              "node": 0
+            },
+            {
+              "owned": 256,
+              "cells": 256,
+              "faces": 2333,
+              "total": 4072,
+              "imported": 128,
+              "body": 110592,
+              "peer": 104608,
+              "bytes": 164264,
+              "ns": 917198248,
+              "kib": 178280,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                16
+              ],
+              "node": 1
+            }
+          ],
+          "compact": [
+            {
+              "owned": 256,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 210328,
+              "ns": 1024788075,
+              "kib": 163456,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                16
+              ],
+              "node": 0
+            },
+            {
+              "owned": 256,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 209976,
+              "ns": 1024792645,
+              "kib": 163324,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                16
+              ],
+              "node": 1
+            }
+          ]
+        },
+        {
+          "compact": [
+            {
+              "owned": 256,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 210328,
+              "ns": 1012842171,
+              "kib": 163596,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                16
+              ],
+              "node": 0
+            },
+            {
+              "owned": 256,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 209976,
+              "ns": 1012929977,
+              "kib": 163408,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                16
+              ],
+              "node": 1
+            }
+          ],
+          "local": [
+            {
+              "owned": 256,
+              "cells": 256,
+              "faces": 2329,
+              "total": 4072,
+              "imported": 128,
+              "body": 110592,
+              "peer": 105488,
+              "bytes": 165144,
+              "ns": 914796541,
+              "kib": 178224,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                16
+              ],
+              "node": 0
+            },
+            {
+              "owned": 256,
+              "cells": 256,
+              "faces": 2333,
+              "total": 4072,
+              "imported": 128,
+              "body": 110592,
+              "peer": 104608,
+              "bytes": 164264,
+              "ns": 914795683,
+              "kib": 178288,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                16
+              ],
+              "node": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "0f11c9bae6765caad60c37930f25e2a74c43ea93",
+      "job": 4204,
+      "side": 8,
+      "ranks": 4,
+      "binary": "8776572825d333d4cf15cdba65529a3218fa8da2cdb7510eecc0294e27b369d7",
+      "verifier": "a03c5172bf5559d4f9a9c1ba2fa0f246a4207c861988a0652d358aca562f6e21",
+      "pairs": [
+        {
+          "compact": [
+            {
+              "owned": 128,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 316560,
+              "ns": 705117252,
+              "kib": 164412,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                17
+              ],
+              "node": 0
+            },
+            {
+              "owned": 128,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 314096,
+              "ns": 705057482,
+              "kib": 164336,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                18
+              ],
+              "node": 0
+            },
+            {
+              "owned": 128,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 315020,
+              "ns": 705121355,
+              "kib": 164236,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                17
+              ],
+              "node": 1
+            },
+            {
+              "owned": 128,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 315284,
+              "ns": 705149153,
+              "kib": 164436,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                18
+              ],
+              "node": 1
+            }
+          ],
+          "local": [
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1272,
+              "total": 4072,
+              "imported": 148,
+              "body": 110592,
+              "peer": 122440,
+              "bytes": 211936,
+              "ns": 537420273,
+              "kib": 168232,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                17
+              ],
+              "node": 0
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1310,
+              "total": 4072,
+              "imported": 153,
+              "body": 110592,
+              "peer": 125504,
+              "bytes": 215000,
+              "ns": 537379186,
+              "kib": 168864,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                18
+              ],
+              "node": 0
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1297,
+              "total": 4072,
+              "imported": 148,
+              "body": 110592,
+              "peer": 122220,
+              "bytes": 211716,
+              "ns": 537379681,
+              "kib": 168484,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                17
+              ],
+              "node": 1
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1296,
+              "total": 4072,
+              "imported": 154,
+              "body": 110592,
+              "peer": 126064,
+              "bytes": 215560,
+              "ns": 537435272,
+              "kib": 168664,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                18
+              ],
+              "node": 1
+            }
+          ]
+        },
+        {
+          "local": [
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1272,
+              "total": 4072,
+              "imported": 148,
+              "body": 110592,
+              "peer": 122440,
+              "bytes": 211936,
+              "ns": 543599798,
+              "kib": 168232,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                17
+              ],
+              "node": 0
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1310,
+              "total": 4072,
+              "imported": 153,
+              "body": 110592,
+              "peer": 125504,
+              "bytes": 215000,
+              "ns": 543544441,
+              "kib": 168360,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                18
+              ],
+              "node": 0
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1297,
+              "total": 4072,
+              "imported": 148,
+              "body": 110592,
+              "peer": 122220,
+              "bytes": 211716,
+              "ns": 543545449,
+              "kib": 168264,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                17
+              ],
+              "node": 1
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1296,
+              "total": 4072,
+              "imported": 154,
+              "body": 110592,
+              "peer": 126064,
+              "bytes": 215560,
+              "ns": 543602068,
+              "kib": 168424,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                18
+              ],
+              "node": 1
+            }
+          ],
+          "compact": [
+            {
+              "owned": 128,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 316560,
+              "ns": 716144536,
+              "kib": 164080,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                17
+              ],
+              "node": 0
+            },
+            {
+              "owned": 128,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 314096,
+              "ns": 716091155,
+              "kib": 164628,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                18
+              ],
+              "node": 0
+            },
+            {
+              "owned": 128,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 315020,
+              "ns": 716136109,
+              "kib": 164184,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                17
+              ],
+              "node": 1
+            },
+            {
+              "owned": 128,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 315284,
+              "ns": 716154579,
+              "kib": 164264,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                18
+              ],
+              "node": 1
+            }
+          ]
+        },
+        {
+          "compact": [
+            {
+              "owned": 128,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 316560,
+              "ns": 711472637,
+              "kib": 164324,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                17
+              ],
+              "node": 0
+            },
+            {
+              "owned": 128,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 314096,
+              "ns": 711429701,
+              "kib": 164624,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                18
+              ],
+              "node": 0
+            },
+            {
+              "owned": 128,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 315020,
+              "ns": 711356540,
+              "kib": 164692,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                17
+              ],
+              "node": 1
+            },
+            {
+              "owned": 128,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 315284,
+              "ns": 711429992,
+              "kib": 164264,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                18
+              ],
+              "node": 1
+            }
+          ],
+          "local": [
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1272,
+              "total": 4072,
+              "imported": 148,
+              "body": 110592,
+              "peer": 122440,
+              "bytes": 211936,
+              "ns": 539173634,
+              "kib": 168040,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                17
+              ],
+              "node": 0
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1310,
+              "total": 4072,
+              "imported": 153,
+              "body": 110592,
+              "peer": 125504,
+              "bytes": 215000,
+              "ns": 539146308,
+              "kib": 168328,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                18
+              ],
+              "node": 0
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1297,
+              "total": 4072,
+              "imported": 148,
+              "body": 110592,
+              "peer": 122220,
+              "bytes": 211716,
+              "ns": 539120220,
+              "kib": 168412,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                17
+              ],
+              "node": 1
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1296,
+              "total": 4072,
+              "imported": 154,
+              "body": 110592,
+              "peer": 126064,
+              "bytes": 215560,
+              "ns": 539174723,
+              "kib": 168472,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                18
+              ],
+              "node": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "0f11c9bae6765caad60c37930f25e2a74c43ea93",
+      "job": 4205,
+      "side": 8,
+      "ranks": 8,
+      "binary": "8776572825d333d4cf15cdba65529a3218fa8da2cdb7510eecc0294e27b369d7",
+      "verifier": "a03c5172bf5559d4f9a9c1ba2fa0f246a4207c861988a0652d358aca562f6e21",
+      "pairs": [
+        {
+          "compact": [
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 368116,
+              "ns": 565478909,
+              "kib": 164632,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                19
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 368820,
+              "ns": 565467309,
+              "kib": 164648,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                20
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 367236,
+              "ns": 565427930,
+              "kib": 164832,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                21
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 367236,
+              "ns": 565408874,
+              "kib": 164908,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                22
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 367852,
+              "ns": 565480547,
+              "kib": 164520,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                19
+              ],
+              "node": 1
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 367544,
+              "ns": 565471507,
+              "kib": 164720,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                20
+              ],
+              "node": 1
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 367412,
+              "ns": 565425357,
+              "kib": 164820,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                21
+              ],
+              "node": 1
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 368248,
+              "ns": 565477701,
+              "kib": 164676,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                22
+              ],
+              "node": 1
+            }
+          ],
+          "local": [
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 697,
+              "total": 4072,
+              "imported": 123,
+              "body": 110592,
+              "peer": 101412,
+              "bytes": 205852,
+              "ns": 369120770,
+              "kib": 163528,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                19
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 688,
+              "total": 4072,
+              "imported": 132,
+              "body": 110592,
+              "peer": 108836,
+              "bytes": 213276,
+              "ns": 369103403,
+              "kib": 164008,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                20
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 712,
+              "total": 4072,
+              "imported": 137,
+              "body": 110592,
+              "peer": 112692,
+              "bytes": 217132,
+              "ns": 369111187,
+              "kib": 164276,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                21
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 717,
+              "total": 4072,
+              "imported": 132,
+              "body": 110592,
+              "peer": 109804,
+              "bytes": 214244,
+              "ns": 369113696,
+              "kib": 164004,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                22
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 703,
+              "total": 4072,
+              "imported": 134,
+              "body": 110592,
+              "peer": 110704,
+              "bytes": 215144,
+              "ns": 369135434,
+              "kib": 163452,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                19
+              ],
+              "node": 1
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 708,
+              "total": 4072,
+              "imported": 129,
+              "body": 110592,
+              "peer": 107060,
+              "bytes": 211500,
+              "ns": 369114532,
+              "kib": 164336,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                20
+              ],
+              "node": 1
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 711,
+              "total": 4072,
+              "imported": 135,
+              "body": 110592,
+              "peer": 110472,
+              "bytes": 214912,
+              "ns": 369129650,
+              "kib": 163984,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                21
+              ],
+              "node": 1
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 697,
+              "total": 4072,
+              "imported": 133,
+              "body": 110592,
+              "peer": 109528,
+              "bytes": 213968,
+              "ns": 369124594,
+              "kib": 163492,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                22
+              ],
+              "node": 1
+            }
+          ]
+        },
+        {
+          "local": [
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 697,
+              "total": 4072,
+              "imported": 123,
+              "body": 110592,
+              "peer": 101412,
+              "bytes": 205852,
+              "ns": 351246395,
+              "kib": 163552,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                19
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 688,
+              "total": 4072,
+              "imported": 132,
+              "body": 110592,
+              "peer": 108836,
+              "bytes": 213276,
+              "ns": 351237686,
+              "kib": 163748,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                20
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 712,
+              "total": 4072,
+              "imported": 137,
+              "body": 110592,
+              "peer": 112692,
+              "bytes": 217132,
+              "ns": 351236469,
+              "kib": 164368,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                21
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 717,
+              "total": 4072,
+              "imported": 132,
+              "body": 110592,
+              "peer": 109804,
+              "bytes": 214244,
+              "ns": 351237138,
+              "kib": 164008,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                22
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 703,
+              "total": 4072,
+              "imported": 134,
+              "body": 110592,
+              "peer": 110704,
+              "bytes": 215144,
+              "ns": 351247414,
+              "kib": 163888,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                19
+              ],
+              "node": 1
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 708,
+              "total": 4072,
+              "imported": 129,
+              "body": 110592,
+              "peer": 107060,
+              "bytes": 211500,
+              "ns": 351220549,
+              "kib": 163888,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                20
+              ],
+              "node": 1
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 711,
+              "total": 4072,
+              "imported": 135,
+              "body": 110592,
+              "peer": 110472,
+              "bytes": 214912,
+              "ns": 351213318,
+              "kib": 163616,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                21
+              ],
+              "node": 1
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 697,
+              "total": 4072,
+              "imported": 133,
+              "body": 110592,
+              "peer": 109528,
+              "bytes": 213968,
+              "ns": 351214893,
+              "kib": 163756,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                22
+              ],
+              "node": 1
+            }
+          ],
+          "compact": [
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 368116,
+              "ns": 573098201,
+              "kib": 164740,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                19
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 368820,
+              "ns": 573072268,
+              "kib": 164456,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                20
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 367236,
+              "ns": 573077253,
+              "kib": 164808,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                21
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 367236,
+              "ns": 573060604,
+              "kib": 165156,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                22
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 367852,
+              "ns": 573138143,
+              "kib": 164548,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                19
+              ],
+              "node": 1
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 367544,
+              "ns": 573168758,
+              "kib": 164960,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                20
+              ],
+              "node": 1
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 367412,
+              "ns": 573069240,
+              "kib": 164396,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                21
+              ],
+              "node": 1
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 368248,
+              "ns": 573079904,
+              "kib": 164684,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                22
+              ],
+              "node": 1
+            }
+          ]
+        },
+        {
+          "compact": [
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 368116,
+              "ns": 573097008,
+              "kib": 164680,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                19
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 368820,
+              "ns": 573096484,
+              "kib": 164440,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                20
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 367236,
+              "ns": 573073964,
+              "kib": 165020,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                21
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 367236,
+              "ns": 573057694,
+              "kib": 164776,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                22
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 367852,
+              "ns": 573056532,
+              "kib": 165236,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                19
+              ],
+              "node": 1
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 367544,
+              "ns": 573017637,
+              "kib": 165060,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                20
+              ],
+              "node": 1
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 367412,
+              "ns": 573028917,
+              "kib": 164788,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                21
+              ],
+              "node": 1
+            },
+            {
+              "owned": 64,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 411584,
+              "peer": 0,
+              "bytes": 368248,
+              "ns": 573055911,
+              "kib": 164724,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                22
+              ],
+              "node": 1
+            }
+          ],
+          "local": [
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 697,
+              "total": 4072,
+              "imported": 123,
+              "body": 110592,
+              "peer": 101412,
+              "bytes": 205852,
+              "ns": 363460435,
+              "kib": 163768,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                19
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 688,
+              "total": 4072,
+              "imported": 132,
+              "body": 110592,
+              "peer": 108836,
+              "bytes": 213276,
+              "ns": 363449814,
+              "kib": 163768,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                20
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 712,
+              "total": 4072,
+              "imported": 137,
+              "body": 110592,
+              "peer": 112692,
+              "bytes": 217132,
+              "ns": 363451016,
+              "kib": 163960,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                21
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 717,
+              "total": 4072,
+              "imported": 132,
+              "body": 110592,
+              "peer": 109804,
+              "bytes": 214244,
+              "ns": 363443075,
+              "kib": 163760,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                22
+              ],
+              "node": 0
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 703,
+              "total": 4072,
+              "imported": 134,
+              "body": 110592,
+              "peer": 110704,
+              "bytes": 215144,
+              "ns": 363465404,
+              "kib": 163556,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                19
+              ],
+              "node": 1
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 708,
+              "total": 4072,
+              "imported": 129,
+              "body": 110592,
+              "peer": 107060,
+              "bytes": 211500,
+              "ns": 363449327,
+              "kib": 164384,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                20
+              ],
+              "node": 1
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 711,
+              "total": 4072,
+              "imported": 135,
+              "body": 110592,
+              "peer": 110472,
+              "bytes": 214912,
+              "ns": 363466390,
+              "kib": 163908,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                21
+              ],
+              "node": 1
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 697,
+              "total": 4072,
+              "imported": 133,
+              "body": 110592,
+              "peer": 109528,
+              "bytes": 213968,
+              "ns": 363449124,
+              "kib": 163456,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                22
+              ],
+              "node": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "0f11c9bae6765caad60c37930f25e2a74c43ea93",
+      "job": 4206,
+      "side": 16,
+      "ranks": 1,
+      "binary": "8776572825d333d4cf15cdba65529a3218fa8da2cdb7510eecc0294e27b369d7",
+      "verifier": "a03c5172bf5559d4f9a9c1ba2fa0f246a4207c861988a0652d358aca562f6e21",
+      "pairs": [
+        {
+          "compact": [
+            {
+              "owned": 4096,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 12952126665,
+              "kib": 201216,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                23
+              ],
+              "node": 0
+            }
+          ],
+          "local": [
+            {
+              "owned": 4096,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 884736,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 13370684970,
+              "kib": 239856,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                23
+              ],
+              "node": 0
+            }
+          ]
+        },
+        {
+          "local": [
+            {
+              "owned": 4096,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 884736,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 13332738970,
+              "kib": 239816,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                23
+              ],
+              "node": 0
+            }
+          ],
+          "compact": [
+            {
+              "owned": 4096,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 12944065280,
+              "kib": 201604,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                23
+              ],
+              "node": 0
+            }
+          ]
+        },
+        {
+          "compact": [
+            {
+              "owned": 4096,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 12915853983,
+              "kib": 201584,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                23
+              ],
+              "node": 0
+            }
+          ],
+          "local": [
+            {
+              "owned": 4096,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 884736,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 13331185646,
+              "kib": 239916,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                23
+              ],
+              "node": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "0f11c9bae6765caad60c37930f25e2a74c43ea93",
+      "job": 4207,
+      "side": 16,
+      "ranks": 2,
+      "binary": "8776572825d333d4cf15cdba65529a3218fa8da2cdb7510eecc0294e27b369d7",
+      "verifier": "a03c5172bf5559d4f9a9c1ba2fa0f246a4207c861988a0652d358aca562f6e21",
+      "pairs": [
+        {
+          "compact": [
+            {
+              "owned": 2048,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 1686056,
+              "ns": 8127319747,
+              "kib": 210044,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                23
+              ],
+              "node": 0
+            },
+            {
+              "owned": 2048,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 1691160,
+              "ns": 8130061807,
+              "kib": 210088,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                36
+              ],
+              "node": 1
+            }
+          ],
+          "local": [
+            {
+              "owned": 2048,
+              "cells": 2048,
+              "faces": 17566,
+              "total": 32744,
+              "imported": 512,
+              "body": 884736,
+              "peer": 418672,
+              "bytes": 895920,
+              "ns": 7042791103,
+              "kib": 205024,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                23
+              ],
+              "node": 0
+            },
+            {
+              "owned": 2048,
+              "cells": 2048,
+              "faces": 17508,
+              "total": 32744,
+              "imported": 512,
+              "body": 884736,
+              "peer": 420652,
+              "bytes": 897900,
+              "ns": 7042796951,
+              "kib": 205144,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                36
+              ],
+              "node": 1
+            }
+          ]
+        },
+        {
+          "local": [
+            {
+              "owned": 2048,
+              "cells": 2048,
+              "faces": 17566,
+              "total": 32744,
+              "imported": 512,
+              "body": 884736,
+              "peer": 418672,
+              "bytes": 895920,
+              "ns": 7045898609,
+              "kib": 204964,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                23
+              ],
+              "node": 0
+            },
+            {
+              "owned": 2048,
+              "cells": 2048,
+              "faces": 17508,
+              "total": 32744,
+              "imported": 512,
+              "body": 884736,
+              "peer": 420652,
+              "bytes": 897900,
+              "ns": 7045853621,
+              "kib": 205108,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                36
+              ],
+              "node": 1
+            }
+          ],
+          "compact": [
+            {
+              "owned": 2048,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 1686056,
+              "ns": 8056732874,
+              "kib": 209596,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                23
+              ],
+              "node": 0
+            },
+            {
+              "owned": 2048,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 1691160,
+              "ns": 8056883003,
+              "kib": 209524,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                36
+              ],
+              "node": 1
+            }
+          ]
+        },
+        {
+          "compact": [
+            {
+              "owned": 2048,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 1686056,
+              "ns": 8035864028,
+              "kib": 210020,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                23
+              ],
+              "node": 0
+            },
+            {
+              "owned": 2048,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 1691160,
+              "ns": 8036140960,
+              "kib": 210028,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                36
+              ],
+              "node": 1
+            }
+          ],
+          "local": [
+            {
+              "owned": 2048,
+              "cells": 2048,
+              "faces": 17566,
+              "total": 32744,
+              "imported": 512,
+              "body": 884736,
+              "peer": 418672,
+              "bytes": 895920,
+              "ns": 7066192577,
+              "kib": 205276,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                23
+              ],
+              "node": 0
+            },
+            {
+              "owned": 2048,
+              "cells": 2048,
+              "faces": 17508,
+              "total": 32744,
+              "imported": 512,
+              "body": 884736,
+              "peer": 420652,
+              "bytes": 897900,
+              "ns": 7066181284,
+              "kib": 204996,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                36
+              ],
+              "node": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "0f11c9bae6765caad60c37930f25e2a74c43ea93",
+      "job": 4208,
+      "side": 16,
+      "ranks": 4,
+      "binary": "8776572825d333d4cf15cdba65529a3218fa8da2cdb7510eecc0294e27b369d7",
+      "verifier": "a03c5172bf5559d4f9a9c1ba2fa0f246a4207c861988a0652d358aca562f6e21",
+      "pairs": [
+        {
+          "compact": [
+            {
+              "owned": 1024,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2532172,
+              "ns": 5607188463,
+              "kib": 211212,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                36
+              ],
+              "node": 0
+            },
+            {
+              "owned": 1024,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2531292,
+              "ns": 5607193033,
+              "kib": 212092,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                37
+              ],
+              "node": 0
+            },
+            {
+              "owned": 1024,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2535032,
+              "ns": 5607210028,
+              "kib": 210868,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                37
+              ],
+              "node": 1
+            },
+            {
+              "owned": 1024,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2533536,
+              "ns": 5607195838,
+              "kib": 211828,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                38
+              ],
+              "node": 1
+            }
+          ],
+          "local": [
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9346,
+              "total": 32744,
+              "imported": 555,
+              "body": 884736,
+              "peer": 457440,
+              "bytes": 1173408,
+              "ns": 3735939954,
+              "kib": 184132,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                36
+              ],
+              "node": 0
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9347,
+              "total": 32744,
+              "imported": 561,
+              "body": 884736,
+              "peer": 461724,
+              "bytes": 1177692,
+              "ns": 3735979572,
+              "kib": 184836,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                37
+              ],
+              "node": 0
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9295,
+              "total": 32744,
+              "imported": 555,
+              "body": 884736,
+              "peer": 459288,
+              "bytes": 1175256,
+              "ns": 3736036536,
+              "kib": 184576,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                37
+              ],
+              "node": 1
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9325,
+              "total": 32744,
+              "imported": 558,
+              "body": 884736,
+              "peer": 458988,
+              "bytes": 1174956,
+              "ns": 3736001881,
+              "kib": 184784,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                38
+              ],
+              "node": 1
+            }
+          ]
+        },
+        {
+          "local": [
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9346,
+              "total": 32744,
+              "imported": 555,
+              "body": 884736,
+              "peer": 457440,
+              "bytes": 1173408,
+              "ns": 3734542259,
+              "kib": 183920,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                36
+              ],
+              "node": 0
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9347,
+              "total": 32744,
+              "imported": 561,
+              "body": 884736,
+              "peer": 461724,
+              "bytes": 1177692,
+              "ns": 3734528170,
+              "kib": 184868,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                37
+              ],
+              "node": 0
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9295,
+              "total": 32744,
+              "imported": 555,
+              "body": 884736,
+              "peer": 459288,
+              "bytes": 1175256,
+              "ns": 3734485874,
+              "kib": 184504,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                37
+              ],
+              "node": 1
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9325,
+              "total": 32744,
+              "imported": 558,
+              "body": 884736,
+              "peer": 458988,
+              "bytes": 1174956,
+              "ns": 3734496219,
+              "kib": 184760,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                38
+              ],
+              "node": 1
+            }
+          ],
+          "compact": [
+            {
+              "owned": 1024,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2532172,
+              "ns": 5642918740,
+              "kib": 210952,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                36
+              ],
+              "node": 0
+            },
+            {
+              "owned": 1024,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2531292,
+              "ns": 5643458241,
+              "kib": 211640,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                37
+              ],
+              "node": 0
+            },
+            {
+              "owned": 1024,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2535032,
+              "ns": 5643674629,
+              "kib": 210992,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                37
+              ],
+              "node": 1
+            },
+            {
+              "owned": 1024,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2533536,
+              "ns": 5643674784,
+              "kib": 211492,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                38
+              ],
+              "node": 1
+            }
+          ]
+        },
+        {
+          "compact": [
+            {
+              "owned": 1024,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2532172,
+              "ns": 5634885715,
+              "kib": 211312,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                36
+              ],
+              "node": 0
+            },
+            {
+              "owned": 1024,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2531292,
+              "ns": 5634493769,
+              "kib": 211492,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                37
+              ],
+              "node": 0
+            },
+            {
+              "owned": 1024,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2535032,
+              "ns": 5635716637,
+              "kib": 211148,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                37
+              ],
+              "node": 1
+            },
+            {
+              "owned": 1024,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2533536,
+              "ns": 5635698091,
+              "kib": 211472,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                38
+              ],
+              "node": 1
+            }
+          ],
+          "local": [
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9346,
+              "total": 32744,
+              "imported": 555,
+              "body": 884736,
+              "peer": 457440,
+              "bytes": 1173408,
+              "ns": 3778355120,
+              "kib": 184464,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                36
+              ],
+              "node": 0
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9347,
+              "total": 32744,
+              "imported": 561,
+              "body": 884736,
+              "peer": 461724,
+              "bytes": 1177692,
+              "ns": 3778303176,
+              "kib": 184820,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                37
+              ],
+              "node": 0
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9295,
+              "total": 32744,
+              "imported": 555,
+              "body": 884736,
+              "peer": 459288,
+              "bytes": 1175256,
+              "ns": 3778394237,
+              "kib": 184208,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                37
+              ],
+              "node": 1
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9325,
+              "total": 32744,
+              "imported": 558,
+              "body": 884736,
+              "peer": 458988,
+              "bytes": 1174956,
+              "ns": 3778361006,
+              "kib": 184624,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                38
+              ],
+              "node": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "0f11c9bae6765caad60c37930f25e2a74c43ea93",
+      "job": 4209,
+      "side": 16,
+      "ranks": 8,
+      "binary": "8776572825d333d4cf15cdba65529a3218fa8da2cdb7510eecc0294e27b369d7",
+      "verifier": "a03c5172bf5559d4f9a9c1ba2fa0f246a4207c861988a0652d358aca562f6e21",
+      "pairs": [
+        {
+          "compact": [
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2954476,
+              "ns": 5628893964,
+              "kib": 211964,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                38
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2955488,
+              "ns": 5628937408,
+              "kib": 212372,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                39
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2954344,
+              "ns": 5629035362,
+              "kib": 212900,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                40
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2954740,
+              "ns": 5629356016,
+              "kib": 212720,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                41
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2954916,
+              "ns": 5630848871,
+              "kib": 211688,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                39
+              ],
+              "node": 1
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2957908,
+              "ns": 5630405210,
+              "kib": 212204,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                40
+              ],
+              "node": 1
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2953860,
+              "ns": 5630158518,
+              "kib": 212948,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                41
+              ],
+              "node": 1
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2957468,
+              "ns": 5631011998,
+              "kib": 212564,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                42
+              ],
+              "node": 1
+            }
+          ],
+          "local": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4941,
+              "total": 32744,
+              "imported": 456,
+              "body": 884736,
+              "peer": 376916,
+              "bytes": 1212436,
+              "ns": 3815511687,
+              "kib": 178608,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                38
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4927,
+              "total": 32744,
+              "imported": 454,
+              "body": 884736,
+              "peer": 375444,
+              "bytes": 1210964,
+              "ns": 3815475225,
+              "kib": 178620,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                39
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4945,
+              "total": 32744,
+              "imported": 465,
+              "body": 884736,
+              "peer": 384472,
+              "bytes": 1219992,
+              "ns": 3815519400,
+              "kib": 179476,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                40
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4930,
+              "total": 32744,
+              "imported": 454,
+              "body": 884736,
+              "peer": 376096,
+              "bytes": 1211616,
+              "ns": 3815498748,
+              "kib": 179324,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                41
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4923,
+              "total": 32744,
+              "imported": 457,
+              "body": 884736,
+              "peer": 377740,
+              "bytes": 1213260,
+              "ns": 3815449590,
+              "kib": 179304,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                39
+              ],
+              "node": 1
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4889,
+              "total": 32744,
+              "imported": 453,
+              "body": 884736,
+              "peer": 375852,
+              "bytes": 1211372,
+              "ns": 3815475055,
+              "kib": 179096,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                40
+              ],
+              "node": 1
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4949,
+              "total": 32744,
+              "imported": 460,
+              "body": 884736,
+              "peer": 379368,
+              "bytes": 1214888,
+              "ns": 3815489185,
+              "kib": 179196,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                41
+              ],
+              "node": 1
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4896,
+              "total": 32744,
+              "imported": 452,
+              "body": 884736,
+              "peer": 374816,
+              "bytes": 1210336,
+              "ns": 3815497551,
+              "kib": 178864,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                42
+              ],
+              "node": 1
+            }
+          ]
+        },
+        {
+          "local": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4941,
+              "total": 32744,
+              "imported": 456,
+              "body": 884736,
+              "peer": 376916,
+              "bytes": 1212436,
+              "ns": 3785802336,
+              "kib": 179036,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                38
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4927,
+              "total": 32744,
+              "imported": 454,
+              "body": 884736,
+              "peer": 375444,
+              "bytes": 1210964,
+              "ns": 3785794232,
+              "kib": 178788,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                39
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4945,
+              "total": 32744,
+              "imported": 465,
+              "body": 884736,
+              "peer": 384472,
+              "bytes": 1219992,
+              "ns": 3785788363,
+              "kib": 179428,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                40
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4930,
+              "total": 32744,
+              "imported": 454,
+              "body": 884736,
+              "peer": 376096,
+              "bytes": 1211616,
+              "ns": 3785807470,
+              "kib": 179352,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                41
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4923,
+              "total": 32744,
+              "imported": 457,
+              "body": 884736,
+              "peer": 377740,
+              "bytes": 1213260,
+              "ns": 3785726582,
+              "kib": 179796,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                39
+              ],
+              "node": 1
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4889,
+              "total": 32744,
+              "imported": 453,
+              "body": 884736,
+              "peer": 375852,
+              "bytes": 1211372,
+              "ns": 3785683317,
+              "kib": 179168,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                40
+              ],
+              "node": 1
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4949,
+              "total": 32744,
+              "imported": 460,
+              "body": 884736,
+              "peer": 379368,
+              "bytes": 1214888,
+              "ns": 3785797876,
+              "kib": 179400,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                41
+              ],
+              "node": 1
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4896,
+              "total": 32744,
+              "imported": 452,
+              "body": 884736,
+              "peer": 374816,
+              "bytes": 1210336,
+              "ns": 3785746498,
+              "kib": 178440,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                42
+              ],
+              "node": 1
+            }
+          ],
+          "compact": [
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2954476,
+              "ns": 5606902284,
+              "kib": 211640,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                38
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2955488,
+              "ns": 5607356393,
+              "kib": 211952,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                39
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2954344,
+              "ns": 5607204038,
+              "kib": 212428,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                40
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2954740,
+              "ns": 5606971620,
+              "kib": 212320,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                41
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2954916,
+              "ns": 5607744602,
+              "kib": 211748,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                39
+              ],
+              "node": 1
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2957908,
+              "ns": 5608058388,
+              "kib": 212688,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                40
+              ],
+              "node": 1
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2953860,
+              "ns": 5607463253,
+              "kib": 212372,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                41
+              ],
+              "node": 1
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2957468,
+              "ns": 5607950232,
+              "kib": 211988,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                42
+              ],
+              "node": 1
+            }
+          ]
+        },
+        {
+          "compact": [
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2954476,
+              "ns": 5610379837,
+              "kib": 211948,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                38
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2955488,
+              "ns": 5610138441,
+              "kib": 212432,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                39
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2954344,
+              "ns": 5610033331,
+              "kib": 211984,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                40
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2954740,
+              "ns": 5609895391,
+              "kib": 212092,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                41
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2954916,
+              "ns": 5611343548,
+              "kib": 211932,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                39
+              ],
+              "node": 1
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2957908,
+              "ns": 5610535159,
+              "kib": 212460,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                40
+              ],
+              "node": 1
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2953860,
+              "ns": 5610842049,
+              "kib": 212428,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                41
+              ],
+              "node": 1
+            },
+            {
+              "owned": 512,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 3307456,
+              "peer": 0,
+              "bytes": 2957468,
+              "ns": 5611569203,
+              "kib": 212372,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                42
+              ],
+              "node": 1
+            }
+          ],
+          "local": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4941,
+              "total": 32744,
+              "imported": 456,
+              "body": 884736,
+              "peer": 376916,
+              "bytes": 1212436,
+              "ns": 3815618252,
+              "kib": 178508,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                38
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4927,
+              "total": 32744,
+              "imported": 454,
+              "body": 884736,
+              "peer": 375444,
+              "bytes": 1210964,
+              "ns": 3815580037,
+              "kib": 178456,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                39
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4945,
+              "total": 32744,
+              "imported": 465,
+              "body": 884736,
+              "peer": 384472,
+              "bytes": 1219992,
+              "ns": 3815576153,
+              "kib": 179124,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                40
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4930,
+              "total": 32744,
+              "imported": 454,
+              "body": 884736,
+              "peer": 376096,
+              "bytes": 1211616,
+              "ns": 3815586407,
+              "kib": 179032,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                41
+              ],
+              "node": 0
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4923,
+              "total": 32744,
+              "imported": 457,
+              "body": 884736,
+              "peer": 377740,
+              "bytes": 1213260,
+              "ns": 3815627857,
+              "kib": 179312,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                39
+              ],
+              "node": 1
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4889,
+              "total": 32744,
+              "imported": 453,
+              "body": 884736,
+              "peer": 375852,
+              "bytes": 1211372,
+              "ns": 3815622690,
+              "kib": 178688,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                40
+              ],
+              "node": 1
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4949,
+              "total": 32744,
+              "imported": 460,
+              "body": 884736,
+              "peer": 379368,
+              "bytes": 1214888,
+              "ns": 3815525255,
+              "kib": 178956,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                41
+              ],
+              "node": 1
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4896,
+              "total": 32744,
+              "imported": 452,
+              "body": 884736,
+              "peer": 374816,
+              "bytes": 1210336,
+              "ns": 3815586875,
+              "kib": 178956,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                42
+              ],
+              "node": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "8-1": {
+      "compact": {
+        "seconds": 1.603516013,
+        "peak_kib": 155124,
+        "bytes": 0,
+        "max_cells": 512,
+        "max_faces": 4072,
+        "max_imported": 0
+      },
+      "local": {
+        "seconds": 1.624810724,
+        "peak_kib": 191136,
+        "bytes": 0,
+        "max_cells": 512,
+        "max_faces": 4072,
+        "max_imported": 0
+      }
+    },
+    "8-2": {
+      "compact": {
+        "seconds": 1.024254428,
+        "peak_kib": 163804,
+        "bytes": 420304,
+        "max_cells": 512,
+        "max_faces": 4072,
+        "max_imported": 0
+      },
+      "local": {
+        "seconds": 0.917198248,
+        "peak_kib": 178288,
+        "bytes": 329408,
+        "max_cells": 256,
+        "max_faces": 2333,
+        "max_imported": 128
+      }
+    },
+    "8-4": {
+      "compact": {
+        "seconds": 0.711472637,
+        "peak_kib": 164692,
+        "bytes": 1260960,
+        "max_cells": 512,
+        "max_faces": 4072,
+        "max_imported": 0
+      },
+      "local": {
+        "seconds": 0.539174723,
+        "peak_kib": 168864,
+        "bytes": 854212,
+        "max_cells": 128,
+        "max_faces": 1310,
+        "max_imported": 154
+      }
+    },
+    "8-8": {
+      "compact": {
+        "seconds": 0.573097008,
+        "peak_kib": 165236,
+        "bytes": 2942464,
+        "max_cells": 512,
+        "max_faces": 4072,
+        "max_imported": 0
+      },
+      "local": {
+        "seconds": 0.36346639,
+        "peak_kib": 164384,
+        "bytes": 1706028,
+        "max_cells": 64,
+        "max_faces": 717,
+        "max_imported": 137
+      }
+    },
+    "16-1": {
+      "compact": {
+        "seconds": 12.94406528,
+        "peak_kib": 201604,
+        "bytes": 0,
+        "max_cells": 4096,
+        "max_faces": 32744,
+        "max_imported": 0
+      },
+      "local": {
+        "seconds": 13.33273897,
+        "peak_kib": 239916,
+        "bytes": 0,
+        "max_cells": 4096,
+        "max_faces": 32744,
+        "max_imported": 0
+      }
+    },
+    "16-2": {
+      "compact": {
+        "seconds": 8.056883003,
+        "peak_kib": 210088,
+        "bytes": 3377216,
+        "max_cells": 4096,
+        "max_faces": 32744,
+        "max_imported": 0
+      },
+      "local": {
+        "seconds": 7.045898609,
+        "peak_kib": 205276,
+        "bytes": 1793820,
+        "max_cells": 2048,
+        "max_faces": 17566,
+        "max_imported": 512
+      }
+    },
+    "16-4": {
+      "compact": {
+        "seconds": 5.635716637,
+        "peak_kib": 212092,
+        "bytes": 10132032,
+        "max_cells": 4096,
+        "max_faces": 32744,
+        "max_imported": 0
+      },
+      "local": {
+        "seconds": 3.736036536,
+        "peak_kib": 184868,
+        "bytes": 4701312,
+        "max_cells": 1024,
+        "max_faces": 9347,
+        "max_imported": 561
+      }
+    },
+    "16-8": {
+      "compact": {
+        "seconds": 5.611569203,
+        "peak_kib": 212948,
+        "bytes": 23643200,
+        "max_cells": 4096,
+        "max_faces": 32744,
+        "max_imported": 0
+      },
+      "local": {
+        "seconds": 3.8155194,
+        "peak_kib": 179796,
+        "bytes": 9704864,
+        "max_cells": 512,
+        "max_faces": 4949,
+        "max_imported": 465
+      }
+    }
+  },
+  "toolchain": [
+    "rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-4.el9_9)",
+    "cargo 1.97.1 (c980f4866 2026-06-30) (Red Hat 1.97.1-4.el9_9)",
+    "mpirun (Open MPI) 5.0.10"
+  ],
+  "runner": "68542bffaa518dd8e34789b5ee0c56bd8b97edcb",
+  "launch": "202cb5da1c45beec4287246a96cc3fe6635ada36500b2472f21f4d5d36963c11",
+  "affinity": "4708009147c30a053045527737d739bced9e4e5d3f850135b691572b2e59b8de"
+}
