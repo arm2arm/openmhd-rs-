@@ -58,7 +58,7 @@ impl PrescribedPolygonRates3 {
         if s.support_ordinals().is_some() {
             return Err(GeometryError3::InvalidLocalIndex);
         }
-        Self::build_stored(s, w)
+        Self::build_stored(s, w, s.support_ordinals.clone())
     }
 
     /// Differentiate the exact polygon moments only on the owned cells'
@@ -71,18 +71,46 @@ impl PrescribedPolygonRates3 {
         if s.support_ordinals().is_none() {
             return Err(GeometryError3::InvalidLocalIndex);
         }
-        Self::build_stored(s, w)
+        Self::build_stored(s, w, s.support_ordinals.clone())
+    }
+
+    /// On a complete parent, differentiate only the polygons incident to
+    /// the specified cells. The strictly increasing cell indices belong to
+    /// this geometry. An idle rank still gets the scalar motion catalogue.
+    pub fn build_for_cells(
+        s: &SupportedGeometry3,
+        w: &BTreeMap<CellId, Vec3>,
+        cells: &[usize],
+    ) -> Result<Self, GeometryError3> {
+        let geometry = s.geometry();
+        if s.support_ordinals().is_some()
+            || cells.windows(2).any(|p| p[0] >= p[1])
+            || cells.last().is_some_and(|&i| i >= geometry.cells().len())
+        {
+            return Err(GeometryError3::InvalidLocalIndex);
+        }
+        let mut faces: Vec<_> = cells
+            .iter()
+            .flat_map(|&i| &geometry.cells()[i].incidences)
+            .map(|link| link.face as usize)
+            .collect();
+        // Both ends can be owned, including a periodic self-image.
+        faces.sort_unstable();
+        faces.dedup();
+        Self::build_stored(s, w, Some(faces.into()))
     }
 
     fn build_stored(
         s: &SupportedGeometry3,
         w: &BTreeMap<CellId, Vec3>,
+        ordinals: Option<std::sync::Arc<[usize]>>,
     ) -> Result<Self, GeometryError3> {
-        let (rates, faces) = Self::smooth_face_rates(s, w, |_, face, _| Ok(face))?;
+        let (rates, faces) =
+            Self::smooth_face_rates(s, w, ordinals.as_deref(), |_, face, _| Ok(face))?;
         Ok(Self {
             rates,
             faces,
-            ordinals: s.support_ordinals.clone(),
+            ordinals,
             departure_side: None,
         })
     }
@@ -116,6 +144,7 @@ impl PrescribedPolygonRates3 {
     fn smooth_face_rates<T: Send>(
         s: &SupportedGeometry3,
         w: &BTreeMap<CellId, Vec3>,
+        ordinals: Option<&[usize]>,
         extend: impl Fn(
             &SharedFace3,
             PolygonMotion3,
@@ -138,10 +167,10 @@ impl PrescribedPolygonRates3 {
                 })
             });
         let faces = crate::parallel::map_indexed(
-            s.stored_supports(),
+            ordinals.map_or(s.stored_supports(), <[usize]>::len),
             std::num::NonZeroUsize::MIN,
             |slot| {
-                let i = s.support_ordinals().map_or(slot, |ids| ids[slot]);
+                let i = ordinals.map_or(slot, |ids| ids[slot]);
                 let f = &g.faces()[i];
                 let left = f.left as usize;
                 if rigid {
@@ -166,7 +195,13 @@ impl PrescribedPolygonRates3 {
                 let mut velocities = Vec::with_capacity(f.polygon.len());
                 let mut det_min = 1.0_f64;
                 let mut exact_vertex_velocity_count = 0;
-                let support = &s.support[slot];
+                // An incident mesh stores contacts in selection order.
+                // A complete parent indexes contacts by global face.
+                let support = &s.support[if s.support_ordinals().is_some() {
+                    slot
+                } else {
+                    i
+                }];
                 for (vertex, active) in f.polygon.iter().zip(&support.planes) {
                     // With one axial speed per plane, all eight Cartesian
                     // images remain a product along the linear trajectory.
@@ -409,6 +444,7 @@ impl PrescribedCubicPolygonRates3 {
         let (rates, values) = PrescribedPolygonRates3::smooth_face_rates(
             geometry,
             velocities,
+            None,
             |face, motion, fan| {
                 let (third, third_rate) = third_moments(face, fan)?;
                 Ok((motion, CubicPolygonMotion3 { third, third_rate }))

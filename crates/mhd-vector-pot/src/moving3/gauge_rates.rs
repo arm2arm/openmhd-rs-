@@ -122,7 +122,7 @@ impl PeriodicMhd3 {
         if let Some(output) = screen {
             let magnetic = self.epoch.stage_geometry(side).magnetic;
             let a: Vec<_> = cells.iter().map(|state| state.potential).collect();
-            let geometry = magnetic.rate(&self.epoch.support, &a)?;
+            let geometry = magnetic.rate(&self.epoch.support, &self.velocity, &a)?;
             if geometry.len() != cells.len() {
                 return Err("incomplete moving curl diagnostic".into());
             }

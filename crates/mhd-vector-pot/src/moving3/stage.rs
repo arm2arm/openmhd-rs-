@@ -1580,9 +1580,9 @@ impl StageGeometry<'_> {
             }
             let (rows, timestep_limit) = r.partial(system.indices, &local_counts, cell_rate)?;
             let raw_curl = system.physical(self, &rows.raw)?;
-            let geom_rate = self
-                .magnetic
-                .local_rate(&self.epoch.support, a, slots, system.indices);
+            let geom_rate =
+                self.magnetic
+                    .local_rate(&self.epoch.support, velocity, a, slots, system.indices);
             system.check(geom_rate.is_ok())?;
             let defect = geom_rate?
                 .into_iter()
@@ -1691,7 +1691,7 @@ impl StageGeometry<'_> {
                 let geom_rate = if sync.is_some() {
                     None
                 } else {
-                    Some(self.magnetic.rate(&self.epoch.support, a)?)
+                    Some(self.magnetic.rate(&self.epoch.support, velocity, a)?)
                 };
                 let (raw, chi, target, timestep_limit, cell_timestep_limits) =
                     if let Some(rows) = collected {

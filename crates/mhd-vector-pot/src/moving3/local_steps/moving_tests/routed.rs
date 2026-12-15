@@ -501,7 +501,7 @@ fn synchronized_owner_rows_have_an_independent_dense_action() -> Result<()> {
         .iter()
         .map(|c| c.generator.position.map(|x| (4.1 * x).sin()))
         .collect();
-    let expected = sim.epoch.magnetic.rate(support, &a)?;
+    let expected = sim.epoch.magnetic.rate(support, &sim.velocity, &a)?;
     let words = |v: Vec3| v.map(f64::to_bits);
     assert!(expected.iter().flatten().any(|v| v.abs() > 1e-8));
     for ids in [&[0, 3, 5, 28, 63][..], &[], &[1]] {
@@ -509,6 +509,32 @@ fn synchronized_owner_rows_have_an_independent_dense_action() -> Result<()> {
         let op = stage.synchronized_rows().unwrap();
         assert_eq!(stage.restricted_rows(), Some(ids.len()));
         assert!(stage.samples().targets().is_none());
+        let mut count = 0;
+        for (j, f) in sim.geometry().faces().iter().enumerate() {
+            let face = sim.geometry().face_ref(j)?;
+            let local = stage.rates.face(face);
+            if ids.contains(&(f.left as usize)) || ids.contains(&(f.right.unwrap() as usize)) {
+                let reference = sim.epoch.magnetic.rates.face(face)?;
+                let here = local?;
+                assert_eq!(
+                    words(here.area_vector_rate),
+                    words(reference.area_vector_rate)
+                );
+                assert_eq!(
+                    words(here.centroid_velocity),
+                    words(reference.centroid_velocity)
+                );
+                assert_eq!(
+                    here.covariance_rate.map(words),
+                    reference.covariance_rate.map(words)
+                );
+                count += 1;
+            } else {
+                assert!(matches!(local, Err(GeometryError3::InvalidLocalIndex)));
+            }
+        }
+        assert_eq!(stage.rates.stored_polygon_rates(), count);
+        assert!(count < sim.geometry().faces().len());
         for &i in ids {
             assert_eq!(
                 words(op.apply_owned_row(support, &stage.rates, &a, i)?),
@@ -523,18 +549,38 @@ fn synchronized_owner_rows_have_an_independent_dense_action() -> Result<()> {
         let reverse: Vec<_> = a.iter().rev().copied().collect();
         assert_eq!(
             stage
-                .rate(support, &reverse)?
+                .rate(support, &sim.velocity, &reverse)?
                 .into_iter()
                 .map(words)
                 .collect::<Vec<_>>(),
             sim.epoch
                 .magnetic
-                .rate(support, &reverse)?
+                .rate(support, &sim.velocity, &reverse)?
                 .into_iter()
                 .map(words)
                 .collect::<Vec<_>>()
         );
     }
+    Ok(())
+}
+
+#[test]
+fn synchronized_rates_reject_stale_motion_and_invalid_cuts() -> Result<()> {
+    let sim = cloud(true, false)?;
+    let support = &sim.epoch.support;
+    for ids in [&[0, 0][..], &[3, 1], &[sim.geometry().cells().len()]] {
+        assert!(matches!(
+            PrescribedPolygonRates3::build_for_cells(support, &sim.velocity, ids),
+            Err(GeometryError3::InvalidLocalIndex)
+        ));
+    }
+    let idle = MagneticStage::synchronized(support, &sim.velocity, &[])?;
+    let a = vec![[0.; 3]; sim.geometry().cells().len()];
+    let other = cloud(true, false)?;
+    assert!(idle.rate(&other.epoch.support, &sim.velocity, &a).is_err());
+    let frozen = sim.velocity.keys().map(|&id| (id, [0.; 3])).collect();
+    let err = idle.rate(support, &frozen, &a).unwrap_err();
+    assert_eq!(err.to_string(), "synchronized polygon trajectory mismatch");
     Ok(())
 }
 
@@ -590,22 +636,25 @@ fn derivative_cut_rejects_wrong_owner_order_and_matches_both_sides() -> Result<(
         for (reference, part) in
             std::iter::once((&full, &limited)).chain(past.iter().zip(older.as_ref()))
         {
-            let expected = reference.rate(support, &input)?;
+            let expected = reference.rate(support, &sim.velocity, &input)?;
             assert_eq!(part.restricted_rows(), Some(ids.len()));
-            assert!(part.rate(support, &input).is_err());
-            assert!(part.local_rate(support, &input, None, &[2]).is_err());
+            assert!(part.rate(support, &sim.velocity, &input).is_err());
+            assert!(
+                part.local_rate(support, &sim.velocity, &input, None, &[2])
+                    .is_err()
+            );
             let reversed: Vec<_> = input.iter().rev().copied().collect();
             let slots: Vec<_> = (0..input.len()).rev().collect();
             assert_eq!(
-                part.local_rate(support, &reversed, Some(&slots), ids)?,
+                part.local_rate(support, &sim.velocity, &reversed, Some(&slots), ids)?,
                 ids.iter().map(|&i| expected[i]).collect::<Vec<_>>()
             );
             assert!(
-                part.local_rate(support, &reversed, Some(&slots[1..]), ids)
+                part.local_rate(support, &sim.velocity, &reversed, Some(&slots[1..]), ids)
                     .is_err()
             );
             assert_eq!(
-                part.local_rate(support, &input, None, ids)?,
+                part.local_rate(support, &sim.velocity, &input, None, ids)?,
                 ids.iter().map(|&i| expected[i]).collect::<Vec<_>>()
             );
         }

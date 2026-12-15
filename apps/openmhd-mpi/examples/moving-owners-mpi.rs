@@ -444,9 +444,17 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     } else {
                         p.sweep_global
                     };
+                    // Synchronized magnetic rows use local polygons
+                    // even while the parent retains all vertex supports.
+                    let polygons = if p.synchronized_rows {
+                        p.sweep_faces
+                    } else {
+                        expected
+                    };
                     if (p.incident_supports && report.event.synchronized)
+                        || (p.synchronized_rows && !report.event.synchronized)
                         || p.support_faces != expected
-                        || p.polygon_rates != expected
+                        || p.polygon_rates != polygons
                         || !(expected..=p.sweep_global).contains(&p.moment_faces)
                         || p.support_vertices < 3 * expected
                         || p.support_planes < 3 * p.support_vertices
