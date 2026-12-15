@@ -25,9 +25,9 @@ accumulated phase, divergence and amplitude errors.
 
 ## Independent moving-wave and contact checks, 15 December 2026 UTC
 
-The [six-frame wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w60-20261215/README.md)
-checked all 185,076 stages and all 360 constant-gauge checkpoint offsets.
-Use `--after 60` for the next increment. Preserve the immediate parent,
+The [six-frame wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w64-20261215/README.md)
+checked all 197,404 stages and all 384 constant-gauge checkpoint offsets.
+Use `--after 64` for the next increment. Preserve the immediate parent,
 review and boost links for both waves. The last clock is capped at
 T = 1/√14. Only a complete joined replay can establish gauge coverage.
 Review the nonconstant scalar, field transport and accuracy separately.

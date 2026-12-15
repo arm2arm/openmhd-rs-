@@ -19,9 +19,9 @@ each change. Defer new application work in C1–C3 and M6.
 
 The [development order](DEVELOPMENT_STATUS.md#implementation-order-and-decisions)
 and [method limits](CORE_SOLVER_LIMITS.md) describe the remaining work.
-The [deforming wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w60-20261215/README.md)
-checked 185,076 stages and 360 checkpoint offsets through window 60
-of 128. Each wave in each frame reached 46.875% of a period. Full-period
+The [deforming wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w64-20261215/README.md)
+checked 197,404 stages and 384 checkpoint offsets through window 64
+of 128. Each wave in each frame reached half a period. Full-period
 moving MHD remains open.
 The [compact first-step comparison](../tests/reference/m2c_oblique_wave/compact-split-20261215/README.md)
 reduced the magnetic L1 error by at least 81.2% on both waves in all
@@ -491,8 +491,9 @@ with its results. [Scoped acceptance](../tests/reference/m2b_static_operators/ac
   [Windows 45–48](../tests/reference/m2c_oblique_wave/b01-cleaning-w48-20261215/README.md) extend the scalar replay to 18,492 intervals from W37, with 13,056 changes in face sets. Both fits passed 18,935,808 cell-stage comparisons each. The [S9 origin replay](../tests/reference/m2c_oblique_wave/b01-origins-w48-20261215/README.md) matched all 24 new endpoints, including two positive x crossings with changing signed winding. Full-period acceptance remains open.
   [Windows 49–52](../tests/reference/m2c_oblique_wave/b01-cleaning-w52-20261215/README.md) extend the cleaning comparison from W37 to 24,662 intervals. Both fits passed 25,253,888 cell-stage checks each. The [auxiliary frame](../tests/reference/m2c_oblique_wave/b01-origins-w52-20261215/README.md) matched the 24 new sealed positions and windings.
   [Windows 53–56](../tests/reference/m2c_oblique_wave/b01-cleaning-w56-20261215/README.md) extend the scalar replay from W37 to 30,826 intervals and 31,565,824 cell-stage comparisons per fit. All 24 [auxiliary positions and windings](../tests/reference/m2c_oblique_wave/b01-origins-w56-20261215/README.md) matched the original checkpoints. The full period and opening sensitivity remain open.
-  [Windows 57–60](../tests/reference/m2c_oblique_wave/b01-gauge-w60-20261215/README.md) added 12,328 stages and 24 checkpoints. All 16 new comparisons between frames passed at both ends. The maximum new mean-field drift was below 3.886e−15. Each trajectory still needs 68 windows to reach a full period.
+  [Windows 57–60](../tests/reference/m2c_oblique_wave/b01-gauge-w60-20261215/README.md) added 12,328 stages and 24 checkpoints. All 16 new comparisons between frames passed at both ends. The maximum new mean-field drift was below 3.886e−15.
   [Cleaning through W60](../tests/reference/m2c_oblique_wave/b01-cleaning-w60-20261215/README.md) checked 36,990 intervals starting at W37. Endpoint face sets changed on 25,990 intervals. Both fits passed 37,877,760 cell-stage comparisons each. All 24 [auxiliary frame endpoints](../tests/reference/m2c_oblique_wave/b01-origins-w60-20261215/README.md) for W57–60 matched the sealed states.
+  [Windows 61–64](../tests/reference/m2c_oblique_wave/b01-gauge-w64-20261215/README.md) added 12,328 stages and 24 constant-gauge checkpoints. Both waves reached half a period in all three frames. The maximum new mean-field drift was below 3.765e−15 and all 16 comparisons between frames passed at both ends. Each trajectory needs 64 more windows for the full-period check.
   The [earlier W10–35 review](../tests/reference/m2c_oblique_wave/b01-early-w35-20261215/README.md) matched all six parents of W36. It verified 40,106 intervals, 29,660 changes to endpoint face keys and 156 auxiliary positions. The W1 damping control and full-period requirement remain open.
   The rounded-chart standing and travelling waves now have exact constant-gauge checkpoint reviews through window twelve in all six frames. The last two windows added 6,168 audited Heun stages with normalized magnetic-mean drift at most $6.20\times10^{-15}$. [Incremental gauge audit](../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-incremental-w12-20261206/verification.json).
   All six constant-gauge checkpoint chains now pass through window fifteen. The latest 3,084 predictor and corrector stages have normalized magnetic-mean drift at most 5.28e-15. [Gauge replays through window fifteen](../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-incremental-w15-20261207/verification.json).
