@@ -67,3 +67,26 @@ reconstructions, including repeats at both stages, and repeat **all
 six** extractions. Do not remove faces, insert a floor or change the
 limiter, the comparison bound, the simulation or its archived streams.
 The first extraction remains a failed check of the vertex-only method.
+
+## Revision 3 after checking the vertex encoder
+
+All six revision 2 first pairs passed. Jobs 3234 to 3239 stopped at
+the exact vertex cycle check. The isolated first discrepancies (3240
+to 3245) include snapshots 26, 5 and 4 for boosts 0, 1 and 2. A
+single nearest rounding of a rational point does not reproduce the
+saved vertex words. The unit-box geometry writer uses
+`Point::scaled_f64` and `D::ratio` in
+[exact.rs](../../../../crates/moving-mesh/src/three_d/exact.rs).
+It takes the leading 53 significant bits of each homogeneous
+coordinate and its denominator separately before dividing. Common
+odd factors matter.
+
+For each exact vertex enumerate its independent supporting triples,
+reconstruct the unreduced determinant scale and carry out this
+conversion directly with Python integers. Every coordinate of a
+vertex must match the **same** triple and the polygon must match one
+oriented cyclic shift. No ULP allowance. Use this representation
+check only for the stored coordinates. Keep the area calculation
+independent in rational arithmetic and keep the original transport
+bound. Repeat the controls, all six first pairs and all six full
+trajectories.
