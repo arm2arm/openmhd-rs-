@@ -1,10 +1,10 @@
-"""Exercise the actual coarser reports before admitting a third resolution."""
+"""Exercise the physical decisions on all three original levels."""
 
 from copy import deepcopy
 from fractions import Fraction as F
 import unittest
 
-from check_two_contact_summary import (EARLY, FOLDER, compare, first_pair, inputs,
+from check_two_contact_summary import (DECISION, EARLY, FOLDER, check, compare, first_pair, inputs,
                                        level_result, pinned, verdict)
 
 
@@ -25,6 +25,32 @@ class CompactChecks(unittest.TestCase):
         self.assertLess(max(levels[9]["exposure"]), F(1, 1000000))
         self.assertGreater(max(pair["state"]["gas_l1"]), 0)
         self.assertLess(max(pair["exchanges"].values()), F(1, 1000000))
+
+    def test_three_original_levels(self):
+        result = check()
+        self.assertEqual(result["intervals"], [415, 821, 1392])
+        self.assertLess(max(result["finest_exposure"]), 1.975e-7)
+        for key in ("exchanges", "gas", "field"):
+            self.assertGreater(result[key][0], result[key][1])
+            self.assertGreater(result[key][1], 0.)
+
+    def test_invalid_fine_level(self):
+        raw = pinned(FOLDER/"decision.json", DECISION)
+        raw["origins"]["10"]["stdout"] = "a"*64
+        with self.assertRaisesRegex(ValueError, "different replay"):
+            verdict(raw, self.clock, self.reference)
+
+    def test_fine_exchange_and_endpoint(self):
+        for fault in ("exchange", "trend", "passed"):
+            raw = pinned(FOLDER/"decision.json", DECISION)
+            if fault == "exchange":
+                raw["pairs"][1]["exchanges"]["scaled"]["absolute_net_with_clock_upper"][0] = "0"
+            elif fault == "trend":
+                raw["endpoint"]["decreasing"] = False
+            else:
+                raw["decreasing_and_within_tolerance"] = False
+            with self.subTest(fault=fault), self.assertRaises(ValueError):
+                verdict(raw, self.clock, self.reference)
 
     def test_incomplete(self):
         with self.assertRaisesRegex(ValueError, "three complete levels"):

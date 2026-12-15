@@ -17,7 +17,9 @@ ROOT = Path(__file__).resolve().parents[3]/"tests/reference/m2c_oblique_wave"
 FOLDER = ROOT/"two-contact-physical-20261215"
 CLOCK = ROOT/"two-contact-clock-20261215"/"review.json"
 JOBS = {8: "3069", 9: "3068", 10: "3067"}
+DECISION = "1aabc3e9fc7976b7474f0b5e05a2f781c9189baefaa3a4c11298cc42370c4082"
 EARLY = {
+    "L10.json": "4d4088c5d00f31bc781824710968e12f35855ef78f9e16abe385f471584bf60a",
     "L8.json": "5948c412ebdc9b9e37d70c55bea21b2c81d013c8755d2564348912c83c623c27",
     "L9.json": "4600becc6a13cdd20208a0175b0b50c3b32e03ec4308c3d3b63f6158fae3358d",
     "adjacent89.json": "dbb0137fc87e2fb7d2042930706d9d6a1a1f32287afa2b80eea49b1e9967df0f",
@@ -145,10 +147,11 @@ def verdict(raw, clock, reference):
     pairs = [compare(row) for row in raw["pairs"]]
     early, first = first_pair()
     require(all(levels[i] == early[i] for i in early) and pairs[0] == first, "changed first pair")
-    for n in (8, 9):
+    for n in JOBS:
         name = f"L{n}.json"
         independent = pinned(FOLDER/name, EARLY[name])
-        require(raw["origins"][str(n)] == independent["origin"]
+        require(independent["level"] == n and independent["intervals"] == levels[n]["intervals"]
+                and raw["origins"][str(n)] == independent["origin"]
                 and raw["levels"][str(n)] == independent["metrics"], "different replay")
     prior = pinned(FOLDER/"adjacent89.json", EARLY["adjacent89.json"])
     require(all(prior[k] == raw["pairs"][0][k] for k in ("exchanges", "state")),
@@ -161,3 +164,18 @@ def verdict(raw, clock, reference):
     require(raw["tolerance_passed"] is passed and raw["decreasing_and_within_tolerance"] is
             (passed and endpoint["decreasing"]), "overall verdict")
     return levels, pairs, endpoint
+
+
+def check():
+    raw = pinned(FOLDER/"decision.json", DECISION)
+    levels, pairs, endpoint = verdict(raw, *inputs())
+    require(raw["decreasing_and_within_tolerance"], "registered trajectory")
+    return dict(intervals=[row["intervals"] for row in levels.values()],
+                finest_exposure=list(map(float, levels[10]["exposure"])),
+                exchanges=[float(max(row["exchanges"].values())) for row in pairs],
+                gas=list(map(float, endpoint["max_channel_gas_l1"])),
+                field=[float(row[1]) for row in endpoint["magnetic_vector_l1"]])
+
+
+if __name__ == "__main__":
+    print(json.dumps(check(), sort_keys=True, allow_nan=False))
