@@ -81,3 +81,7 @@ done
 The result qualifies these four steps for a separate fresh checkpoint
 test. It does not establish restart portability, general cross-platform
 identity, numerical convergence or a full wave period.
+
+The [two subsequent fresh restarts](../b01-runtime-restart-20261215/README.md)
+also matched across 519 W2 intervals. That comparison uses the same
+portable executable for the first window and both resumes.
