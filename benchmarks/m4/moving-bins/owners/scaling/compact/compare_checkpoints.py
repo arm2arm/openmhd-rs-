@@ -56,8 +56,9 @@ def histories(old, new):
             "communication changed")
     for a, b in zip(old["ranks"], new["ranks"], strict=True):
         # The last column alone is a digest of a build-specific native file.
-        require([s.split()[:-1] for s in a["trace"]] == [s.split()[:-1] for s in b["trace"]],
-                "physical history changed")
+        def trace(rank):
+            return [s.split()[:-1] if s.startswith("TICK ") else s.split() for s in rank["trace"]]
+        require(trace(a) == trace(b), "physical history changed")
 
         def diagnostics(rank):
             out = []
