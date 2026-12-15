@@ -32,6 +32,6 @@ direct)
         grep -Fxq "COMPACT $rank mismatch checksum generation path drift rollback retry" "fault-$SLURM_JOB_ID-$rank.txt"
     done
     ;;
-*) python3 -B compact_run.py "$@" ;;
+*) "${PYTHON:-python3.12}" -B compact_run.py "$@" ;;
 esac
 echo "COMPLETE $SLURM_JOB_ID"
