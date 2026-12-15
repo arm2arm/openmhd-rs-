@@ -1142,12 +1142,32 @@ impl PeriodicMhd3 {
         model: Model3,
         initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellMaterial3>,
     ) -> Result<Self> {
+        Self::from_material_integrals_with_methods(
+            domain,
+            sites,
+            velocity,
+            model,
+            CoupledMethods3::default(),
+            initial,
+        )
+    }
+
+    /// Initialize gas and magnetic energy with the same reconstruction used
+    /// in subsequent stages. The material energy excludes magnetic energy.
+    pub fn from_material_integrals_with_methods(
+        domain: Domain3,
+        sites: &[Generator3],
+        velocity: BTreeMap<CellId, Vec3>,
+        model: Model3,
+        methods: CoupledMethods3,
+        initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellMaterial3>,
+    ) -> Result<Self> {
         Self::assemble_catalog(
             domain,
             sites,
             (velocity, None),
             model,
-            CoupledMethods3::default(),
+            methods,
             None,
             |epoch| {
                 let geometry = epoch.support.geometry();

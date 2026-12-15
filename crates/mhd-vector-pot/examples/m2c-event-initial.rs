@@ -1,4 +1,4 @@
-//! Initial coupled state for the periodic 69-generator S20 face-event case.
+//! Coupled S20 initial state and separate 128-site two-contact experiment.
 #[path = "support/coupled_trace.rs"]
 mod coupled_trace;
 #[path = "support/event_branch.rs"]
@@ -9,7 +9,10 @@ mod event_material;
 mod event_stage;
 use coupled_trace::words;
 use event_material::InitialFields;
-use mhd_vector_pot::moving3::{PeriodicMhd3, Result, event::CertifiedEventLimits3};
+use mhd_vector_pot::moving3::{
+    CoupledMethods3, FaceReconstruction3, MagneticReconstruction3, PeriodicMhd3, Result,
+    event::CertifiedEventLimits3,
+};
 use moving_mesh::three_d::{
     Boundary3, FaceKey3, Image3,
     kinetic::{clock::DyadicClock3, contact::topology::FaceTopologyLimits3},
@@ -19,6 +22,7 @@ use std::io::{self, Write};
 
 fn main() -> Result<()> {
     let mut args = std::env::args().skip(1).peekable();
+    let two_contacts = args.next_if(|x| x == "--two-contacts").is_some();
     let refine = args.next_if(|x| x == "--refine-events").is_some();
     let level = if args.next_if(|x| x == "--refine-event-level").is_some() {
         let level = args
@@ -112,7 +116,7 @@ fn main() -> Result<()> {
         || catalog.domain.boundary != Boundary3::Periodic
         || catalog.domain.anchor != [0.; 3]
         || catalog.domain.width != [1.; 3]
-        || catalog.generators.len() != 69
+        || catalog.generators.len() != if two_contacts { 128 } else { 69 }
         || catalog.generators.iter().any(|g| g.winding != Image3::ZERO)
         || catalog.flow.values().any(|s| s.sound_speed != 0.)
     {
@@ -124,18 +128,43 @@ fn main() -> Result<()> {
         .map(|(&id, s)| (id, s.velocity))
         .collect();
     let model = fields.model()?;
-    let sim = PeriodicMhd3::from_material_integrals(
+    let (schema, methods) = if two_contacts {
+        if !(windows || level.is_some())
+            || exposure_bins
+            || fields.potential_amplitude == 0.
+            || catalog
+                .flow
+                .values()
+                .filter(|s| s.velocity != [0.; 3])
+                .count()
+                != 2
+        {
+            return Err("two contacts require a guarded clock or level, two moving sites and a nonzero potential".into());
+        }
+        (
+            "m2c-two-contact-initial-v1",
+            CoupledMethods3 {
+                magnetic: MagneticReconstruction3::PeriodicMetric,
+                face: FaceReconstruction3::LimitedLinearResolvedLimiters,
+                ..CoupledMethods3::default()
+            },
+        )
+    } else {
+        ("m2c-s20-initial-v1", CoupledMethods3::default())
+    };
+    let sim = PeriodicMhd3::from_material_integrals_with_methods(
         catalog.domain,
         &catalog.generators,
         velocity.clone(),
         model,
+        methods,
         |g, owner| fields.cell(g, owner),
     )?;
     let mut out = io::BufWriter::new(io::stdout().lock());
     if let Some(tick) = inspect {
         return event_stage::inspect(&mut out, &sim, &velocity, dt, tick);
     }
-    writeln!(out, "m2c-s20-initial-v1 {}", sim.cells().len())?;
+    writeln!(out, "{schema} {}", sim.cells().len())?;
     write!(out, "scales")?;
     words(
         &mut out,
@@ -183,7 +212,11 @@ fn main() -> Result<()> {
     }
     if let Some(limits) = certify {
         let clock = DyadicClock3::new(sim.time(), dt, 1.)?;
-        let plan = sim.plan_certified_event(clock, limits)?;
+        let plan = if two_contacts {
+            sim.plan_certified_event_indexed_witnesses(clock, limits)?
+        } else {
+            sim.plan_certified_event(clock, limits)?
+        };
         writeln!(
             out,
             "CERTIFIED_CLOCK {} {} {}",
