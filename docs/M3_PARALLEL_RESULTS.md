@@ -89,6 +89,14 @@ pending and final files reproduced the control. Common closes keep
 all moments. Transient contacts in a coupled distributed window and
 the full replicated geometry remain separate work.
 
+The [integrated Lloyd predictor](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_LLOYD.md)
+uses the [restricted clipping search](../benchmarks/m4/moving-bins/owners/scaling/compact/NARROW_SITES.md)
+on the gas trajectory. Each owner computes its own drifts and velocity
+corrections. With four ranks on two nodes it matched the 16 serial ticks
+and the pending restart. Eight coordinate searches and four velocity
+publications increased counted traffic by 181,152 bytes on 64 cells.
+The accepted geometry, parent state and final velocity map remain global.
+
 ## Parallel work to complete M3
 
 M3 has one open roadmap item covering several code paths. The current

@@ -98,6 +98,18 @@ Keep M3 open for the coupled updates, rollback, migration and scaling.
 Repeat checks within each build. The two platforms produced different
 floating-point fingerprints on identical inventories.
 
+## Lloyd prediction in the distributed MHD window, 15 December 2026 UTC
+
+The opt-in [owner correction](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_LLOYD.md)
+uses the restricted site search and compact clips on irregular fluid
+windows. Check the original failed job 4816 alongside the corrected
+paired gas run. Both platforms reproduced the serial state and the
+pending restart. The tiny gas case keeps all 64 coordinates on each
+rank. Include the site directory, retry vote and final velocity traffic.
+Prescribed waves retain their motion. Use the existing owner columns as
+the control. Keep the M3 checkbox open for the accepted mesh, global
+reductions, rollback and a larger two-node comparison.
+
 ## Restricted clipping halo, 15 December 2026 UTC
 
 The [2R trial](../benchmarks/m4/moving-bins/owners/scaling/compact/NARROW_SITES.md)
