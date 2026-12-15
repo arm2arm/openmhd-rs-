@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from archive import DEFAULT
-from chain import LABELS, manifest, measure
+from chain import LABELS, manifest, measure, series
 from origin import audit, checkpoint
 from replay import require, sha
 
@@ -44,9 +44,10 @@ def read_series(root, label, count, pins):
     return [raw[i:i+SIZE] for i in range(0, len(raw), SIZE)], rows
 
 
-def review(root, scalar=DEFAULT_SCALAR, after=36, through=40):
+def review(root, scalar=DEFAULT_SCALAR, after=36, through=40, previous=()):
     require(type(after) is type(through) is int and 36 <= after < through <= 128, "coverage")
-    cleaning = measure(scalar, through)
+    cleaning = measure(scalar, through, previous)
+    folders, _ = series(scalar, through, previous)
     require(cleaning == json.loads((scalar/"verification.json").read_bytes()), "original scalar decisions")
     paths = list(manifest(through))[after-36:]
     require([n for n, _, _ in paths] == list(range(after+1, through+1)), "registered windows")
@@ -60,7 +61,7 @@ def review(root, scalar=DEFAULT_SCALAR, after=36, through=40):
             record = records[i]
             require(record["window"] == n and record["label"] == label and record["case"] == case
                     and record["clock"] == original["clock"], "same frame and interval")
-            packet = json.loads(gzip.decompress((scalar/str(n)/(label+"-svd.json.gz")).read_bytes()))
+            packet = json.loads(gzip.decompress((folders[n]/(label+"-svd.json.gz")).read_bytes()))
             require(record["recorder"] == packet["record"]["hashes"], "unchanged accepted and predicted inputs")
             a = checkpoint(bodies[i], label, n-1, case["parent"])
             b = checkpoint(bodies[i+1], label, n, case["checkpoint"])
@@ -84,6 +85,8 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
     cli.add_argument("--scalar", type=Path, default=DEFAULT_SCALAR)
+    cli.add_argument("--previous", action="append", type=Path, default=[],
+                     help="previous cleaning archive, repeat oldest first")
     cli.add_argument("--after", type=int, default=36)
     cli.add_argument("--through", type=int, default=40)
     action = cli.add_mutually_exclusive_group(required=True)
@@ -92,7 +95,7 @@ def main():
     args = cli.parse_args()
     if args.collect:
         collect(args.collect, args.root, args.after, args.through)
-    result = review(args.root, args.scalar, args.after, args.through)
+    result = review(args.root, args.scalar, args.after, args.through, args.previous)
     path = args.root/"verification.json"
     if args.collect:
         with path.open("x") as f:

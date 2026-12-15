@@ -5,7 +5,7 @@ import json
 import unittest
 
 from archive import DEFAULT
-from chain import cases, compare, manifest, measure
+from chain import cases, compare, manifest, measure, series
 
 
 class CleaningChainTests(unittest.TestCase):
@@ -27,6 +27,18 @@ class CleaningChainTests(unittest.TestCase):
         self.assertEqual((result["intervals"], result["changed_intervals"]), (6166, 4480))
         self.assertEqual(result["cell_stage_checks_per_fit"], 2 * 512 * 6166)
         self.assertFalse(result["full_period"])
+
+    def test_explicit_previous_archive(self):
+        old = DEFAULT.parent/"b01-cleaning-w40-20261215"
+        new = DEFAULT.parent/"next"
+        paths, decisions = series(new, 44, [old])
+        self.assertEqual(list(paths), list(range(37, 45)))
+        self.assertEqual(paths[40], old/"40")
+        self.assertEqual(paths[41], new/"41")
+        self.assertEqual(set(decisions), {40})
+        for end, previous in [(40, [old]), (44, [old, old])]:
+            with self.assertRaises(ValueError):
+                series(new, end, previous)
 
     def test_registered_lineage(self):
         previous = self.previous
