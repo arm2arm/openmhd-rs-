@@ -12,9 +12,12 @@ from run import require, science, sha
 def main():
     path = Path.cwd()
     side = int(sys.argv[1])
-    gas = sys.argv[2:3] == ["--split-gas"]
+    backup = sys.argv[2:3] == ["--owner-rollback"]
+    gas = backup or sys.argv[2:3] == ["--split-gas"]
     args_in = sys.argv[3:] if gas else sys.argv[2:]
-    if gas:
+    if backup:
+        import rollback_rows as review
+    elif gas:
         import gas_rows as review
     else:
         import mean_rows as review
@@ -31,6 +34,8 @@ def main():
                   toolchain=(path/"toolchain").read_text().splitlines(), runs={})
     if gas:
         report["gas_witness"] = sha(path/"gas_rows.py")
+    if backup:
+        report["backup_witness"] = sha(path/"rollback_rows.py")
     require(len(args_in) == (0 if serial else 1), "reference argument")
     if not serial:
         ref = Path(args_in[0]).resolve()
@@ -39,6 +44,7 @@ def main():
                 ("side", "source", "binary", "affinity", "runner", "toolchain")), "wrong reference")
         report["reference"] = proof["job"]
         require(proof.get("gas_witness") == report.get("gas_witness"), "different gas route")
+        require(proof.get("backup_witness") == report.get("backup_witness"), "different rollback route")
         expected = science(ref, "serial", 0, side)
         require(proof["runs"]["serial"]["checkpoint"] == expected[0][-1][-1] == sha(ref/"serial"),
                 "changed serial checkpoint")
@@ -66,8 +72,10 @@ def main():
                          "--owner-columns", "--owner-lloyd"])
             if mode == "trial" or gas:
                 args.append("--split-mean")
-            if mode == "trial" and gas:
+            if backup or (mode == "trial" and gas):
                 args.append("--split-gas")
+            if backup and mode == "trial":
+                args.append("--owner-rollback")
         args += ["wave", "switch", "new", "end", tag, policy]
         args.append("16")
         start = time.monotonic()
@@ -91,6 +99,8 @@ def main():
             keep = ("DIVB ", "COST ", "MEAN ", "FIELD ", "GAS ", "PREDICTED ", "PHASE ")
             if gas:
                 keep += ("FOLD ",)
+            if backup:
+                keep += ("BACKUP ", "RESTORED ", "WRITE ")
             records.append(dict(node=hosts.setdefault(binding["node"], len(hosts)),
                                 cpus=binding["cpus"], diagnostics=[v for v in lines if v.startswith(keep)],
                                 trace=(out/f"{tag}-{rank}.txt").read_text().splitlines()))
