@@ -23,15 +23,24 @@ while read -r job; do
     fi
 done < <(squeue --me -h -t R -o '%i') > "$placement"
 grep -Fxq "job=$SLURM_JOB_ID" "$placement"
+mode=compact-lloyd
+probe=COMPACT
+options=()
+if [[ "$1" == "--owner-proofs" ]]; then
+    mode=owner-proofs
+    probe=PROOFS
+    options=("$1")
+    shift
+fi
 case "$1" in
 direct)
     srun --exact --mpi=pmix_v4 --cpu-bind=cores --kill-on-bad-exit=1 \
         --nodes=2 -n 4 --ntasks-per-node=2 --cpus-per-task=1 \
-        --output="fault-$SLURM_JOB_ID-%t.txt" ./faults "$1" compact-lloyd
+        --output="fault-$SLURM_JOB_ID-%t.txt" ./faults "$1" "$mode"
     for rank in 0 1 2 3; do
-        grep -Fxq "COMPACT $rank mismatch checksum generation path drift rollback retry" "fault-$SLURM_JOB_ID-$rank.txt"
+        grep -Fxq "$probe $rank mismatch checksum generation path drift rollback retry" "fault-$SLURM_JOB_ID-$rank.txt"
     done
     ;;
-*) "${PYTHON:-python3.12}" -B compact_run.py "$@" ;;
+*) "${PYTHON:-python3.12}" -B compact_run.py "${options[@]}" "$@" ;;
 esac
 echo "COMPLETE $SLURM_JOB_ID"
