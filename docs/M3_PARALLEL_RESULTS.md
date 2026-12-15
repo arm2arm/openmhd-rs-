@@ -20,12 +20,19 @@ reduced traffic for that check by 92.82% and total traffic by 0.27% on
 the 64-cell fixture. All serial comparisons and restart passed. The
 full catalogue remains on each rank.
 
+The [rank-local Lloyd experiment](../benchmarks/m4/moving-bins/owners/scaling/compact/LOCAL.md)
+kept 16 of 64 prediction cells on each rank and reduced the largest
+per-rank sum of resident face entries by 61.6%. Total traffic increased
+1.96%. Both trajectories and the pending restart matched serial. The
+temporary tessellation can now use exact peer certificates, with global
+sites and moment summaries.
+
 ## Parallel work to complete M3
 
 M3 has one open roadmap item covering several code paths. The current
 solver distributes cell clipping, shared-face work and many field
 operations. On the [irregular Lloyd fixture](../benchmarks/m4/moving-bins/owners/geometry/README.md)
-all ranks still reconstruct the entire periodic geometry. Peak
+all ranks still reconstruct the full accepted periodic geometry. Peak
 storage for that geometry grows with the global cell count even
 when the number of cells advanced by a rank stays constant.
 
