@@ -1,0 +1,178 @@
+{
+  "archives": {
+    "standing-2": "84964045b3c601efe73cf803ebe145a35605541a8c864e56019e57cfc37d8c59",
+    "travelling-0": "8536d756e03bf120242731feaae9e0f52776d423cbcdf3508bf85c2eef651988"
+  },
+  "controls": 3808,
+  "frames": {
+    "standing-2": {
+      "checkpoint_identical": true,
+      "initial": {
+        "args": [
+          "metric-event-split-resolved-limiters-checkpoint",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128",
+          "8",
+          "2",
+          "checkpoint.bin"
+        ],
+        "binary": "1e5e73789044bc4e06916167bbf6d808cfdc85a6e377afbd135963272581817b",
+        "bytes": 1430272624,
+        "catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+        "checkpoint": "b397aa9ebce1a6d62ffa74dfc4b6a463a34f7b0807b3378b9dfc53d54e196072",
+        "fingerprint": "d55e9a9ad086f6eef5fccdff5cd05142decd05d5aec4b51c6c9559604c5a5bad",
+        "intervals": 256,
+        "label": "standing-2",
+        "parent": "-",
+        "raw": "d5f7b468103ab3aba9aea3f35083ea6229311f9b2b7a62458f693526e982a38b",
+        "snapshots": 257,
+        "ticks": 1048576,
+        "window": 1
+      },
+      "jobs": [
+        3810,
+        3820
+      ],
+      "native": {
+        "args": [
+          "metric-event-split-resolved-limiters-resume",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128",
+          "8",
+          "2",
+          "parent.bin",
+          "checkpoint.bin"
+        ],
+        "binary": "1e5e73789044bc4e06916167bbf6d808cfdc85a6e377afbd135963272581817b",
+        "bytes": 1460654063,
+        "catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+        "checkpoint": "5bcc9ac29096e283c4bf9ec31639c8762ac359467a9cf184fce8f2018ac98df7",
+        "fingerprint": "d55e9a9ad086f6eef5fccdff5cd05142decd05d5aec4b51c6c9559604c5a5bad",
+        "intervals": 261,
+        "label": "standing-2",
+        "parent": "b397aa9ebce1a6d62ffa74dfc4b6a463a34f7b0807b3378b9dfc53d54e196072",
+        "raw": "3e535858ac7a65a01323ad5eabc1dae8c8a9470a37b148b6b6c9ec4fe08c03d3",
+        "snapshots": 262,
+        "ticks": 1048576,
+        "window": 2
+      },
+      "remote": {
+        "args": [
+          "metric-event-split-resolved-limiters-resume",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128",
+          "8",
+          "2",
+          "parent.bin",
+          "checkpoint.bin"
+        ],
+        "binary": "1e5e73789044bc4e06916167bbf6d808cfdc85a6e377afbd135963272581817b",
+        "bytes": 1460654063,
+        "catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+        "checkpoint": "5bcc9ac29096e283c4bf9ec31639c8762ac359467a9cf184fce8f2018ac98df7",
+        "fingerprint": "d55e9a9ad086f6eef5fccdff5cd05142decd05d5aec4b51c6c9559604c5a5bad",
+        "intervals": 261,
+        "label": "standing-2",
+        "parent": "b397aa9ebce1a6d62ffa74dfc4b6a463a34f7b0807b3378b9dfc53d54e196072",
+        "raw": "3e535858ac7a65a01323ad5eabc1dae8c8a9470a37b148b6b6c9ec4fe08c03d3",
+        "snapshots": 262,
+        "ticks": 1048576,
+        "window": 2
+      },
+      "stream_identical": true,
+      "workflow": "1b89038f-3341-4c91-922b-51ade54acacd"
+    },
+    "travelling-0": {
+      "checkpoint_identical": true,
+      "initial": {
+        "args": [
+          "metric-event-split-resolved-limiters-checkpoint",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "128",
+          "8",
+          "0",
+          "checkpoint.bin"
+        ],
+        "binary": "1e5e73789044bc4e06916167bbf6d808cfdc85a6e377afbd135963272581817b",
+        "bytes": 1422177219,
+        "catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+        "checkpoint": "90120e8cd25f3006e62a3eee9756d039725897137cc1af32347c4ec80970cd38",
+        "fingerprint": "d55e9a9ad086f6eef5fccdff5cd05142decd05d5aec4b51c6c9559604c5a5bad",
+        "intervals": 256,
+        "label": "travelling-0",
+        "parent": "-",
+        "raw": "537f40a63f559f8c1c73b9b4b3ddb66991ee48ec434a0d7e4a6cbf8fbd5f4777",
+        "snapshots": 257,
+        "ticks": 1048576,
+        "window": 1
+      },
+      "jobs": [
+        3809,
+        3819
+      ],
+      "native": {
+        "args": [
+          "metric-event-split-resolved-limiters-resume",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "128",
+          "8",
+          "0",
+          "parent.bin",
+          "checkpoint.bin"
+        ],
+        "binary": "1e5e73789044bc4e06916167bbf6d808cfdc85a6e377afbd135963272581817b",
+        "bytes": 1430981145,
+        "catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+        "checkpoint": "80f78b3f4ee3c72877be79dcc6601b0a50ad56d7728e20d8ba5a124a018f4f5b",
+        "fingerprint": "d55e9a9ad086f6eef5fccdff5cd05142decd05d5aec4b51c6c9559604c5a5bad",
+        "intervals": 258,
+        "label": "travelling-0",
+        "parent": "90120e8cd25f3006e62a3eee9756d039725897137cc1af32347c4ec80970cd38",
+        "raw": "88ac084ed401898fbb960ab82b889a6146673b2ff5b2beef53ddbec7385340f6",
+        "snapshots": 259,
+        "ticks": 1048576,
+        "window": 2
+      },
+      "remote": {
+        "args": [
+          "metric-event-split-resolved-limiters-resume",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "128",
+          "8",
+          "0",
+          "parent.bin",
+          "checkpoint.bin"
+        ],
+        "binary": "1e5e73789044bc4e06916167bbf6d808cfdc85a6e377afbd135963272581817b",
+        "bytes": 1430981145,
+        "catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+        "checkpoint": "80f78b3f4ee3c72877be79dcc6601b0a50ad56d7728e20d8ba5a124a018f4f5b",
+        "fingerprint": "d55e9a9ad086f6eef5fccdff5cd05142decd05d5aec4b51c6c9559604c5a5bad",
+        "intervals": 258,
+        "label": "travelling-0",
+        "parent": "90120e8cd25f3006e62a3eee9756d039725897137cc1af32347c4ec80970cd38",
+        "raw": "88ac084ed401898fbb960ab82b889a6146673b2ff5b2beef53ddbec7385340f6",
+        "snapshots": 259,
+        "ticks": 1048576,
+        "window": 2
+      },
+      "stream_identical": true,
+      "workflow": "8574c252-0932-475e-8521-0af2e900babc"
+    }
+  },
+  "harness": "e77ad1c5e829127a7dd5f442a3378fd22fa9bd33",
+  "passed": true,
+  "source": "521b4fe7f667763755e0c1a80a1249f7f6ee07a3"
+}
