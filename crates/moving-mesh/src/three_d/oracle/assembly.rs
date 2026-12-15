@@ -82,6 +82,19 @@ impl ClosedFace {
         faces: &mut Vec<SharedFace3>,
         catalog: Option<&mut Vec<FaceSupport3>>,
     ) -> Result<()> {
+        self.publish_to(
+            |owner, row| cells[owner].incidences.push(row),
+            faces,
+            catalog,
+        )
+    }
+
+    fn publish_to(
+        self,
+        mut insert: impl FnMut(usize, FaceIncidence3),
+        faces: &mut Vec<SharedFace3>,
+        catalog: Option<&mut Vec<FaceSupport3>>,
+    ) -> Result<()> {
         let index =
             u32::try_from(faces.len()).map_err(|_| GeometryError3::ResourceLimit("face index"))?;
         let key = self.face.key;
@@ -89,24 +102,28 @@ impl ClosedFace {
             FaceKey3::Interior { hi, hi_image, .. } => Some((hi, hi_image)),
             _ => None,
         };
-        cells[self.face.left as usize]
-            .incidences
-            .push(FaceIncidence3 {
+        insert(
+            self.face.left as usize,
+            FaceIncidence3 {
                 face: index,
                 sign: 1,
                 neighbour,
                 chart_translation: [0.0; 3],
-            });
+            },
+        );
         if let Some(owner) = self.face.right {
             let FaceKey3::Interior { lo, hi_image, .. } = key else {
                 return Err(GeometryError3::FaceMismatch { key });
             };
-            cells[owner as usize].incidences.push(FaceIncidence3 {
-                face: index,
-                sign: -1,
-                neighbour: Some((lo, hi_image.checked_neg()?)),
-                chart_translation: self.right_translation,
-            });
+            insert(
+                owner as usize,
+                FaceIncidence3 {
+                    face: index,
+                    sign: -1,
+                    neighbour: Some((lo, hi_image.checked_neg()?)),
+                    chart_translation: self.right_translation,
+                },
+            );
         }
         if let Some(output) = catalog {
             output.push(self.support);
@@ -190,6 +207,32 @@ impl PeriodicAssembly {
             }
         }
         Ok(())
+    }
+
+    /// All incidences are in global face-key order, including for a
+    /// local high-ID cell whose low-ID neighbour lives on another rank.
+    /// The face indices here never escape this temporary closure test.
+    pub(super) fn check_local(mut self, indices: &[usize], length: f64) -> Result<usize> {
+        if let Some((&key, _)) = self.pending.first_key_value() {
+            return Err(GeometryError3::FaceMismatch { key });
+        }
+        if self.cells.len() != indices.len() {
+            return Err(GeometryError3::InvalidTopology("local Lloyd cell count"));
+        }
+        let mut faces = Vec::with_capacity(self.closed.len());
+        for face in self.closed.into_values() {
+            face.publish_to(
+                |owner, row| {
+                    if let Ok(i) = indices.binary_search(&owner) {
+                        self.cells[i].incidences.push(row)
+                    }
+                },
+                &mut faces,
+                None,
+            )?;
+        }
+        validate_shared(&mut self.cells, &faces, length, &mut self.quality)?;
+        Ok(faces.len())
     }
 
     pub(super) fn finish(

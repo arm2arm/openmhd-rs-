@@ -27,14 +27,15 @@ pub use advance::{
     FaceChange3, MeshStep3, MeshStepError3, advance_generators3, generator_endpoints3,
 };
 pub use lloyd::{
-    GasMotion3, LloydConfig3, LloydError3, LloydStep3, predict_lloyd_step3, predict_lloyd_with,
+    GasMotion3, LloydCentroids3, LloydConfig3, LloydError3, LloydStep3, predict_lloyd_step3,
+    predict_lloyd_velocities3, predict_lloyd_with,
 };
 pub use motion::{
     CellMotionRate3, FaceMotionRate3, MotionRateError3, MotionRates3, prescribed_motion_rates3,
 };
 pub use oracle::{
     CartesianDeparture3, ClipCensus3, CubicCartesianDeparture3, DepartureSide3, HalfSpaceOracle3,
-    IndexedPeriodicFaces3, OrientedFaceMomentRate3,
+    IndexedPeriodicFaces3, LloydCensus3, OrientedFaceMomentRate3,
 };
 pub use oriented::OrientedFace3;
 pub use polygon_motion::{

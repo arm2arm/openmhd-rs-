@@ -1,0 +1,528 @@
+//! The predictive mesh has no downstream face consumers. Assemble
+//! incident faces in canonical order on each participating rank, run
+//! the original paired and shared closure tests, then discard the mesh.
+use super::*;
+use std::collections::BTreeSet;
+use std::sync::OnceLock;
+
+const MOMENT: u64 = 0x564f_524f_434c_0003;
+
+#[derive(Default, Debug, Clone, Copy)]
+pub struct LloydCensus3 {
+    pub global_cells: usize,
+    pub global_faces: usize,
+    /// Sealed global moment bodies, counting each body once.
+    pub moment_bytes: usize,
+    pub local_cells: usize,
+    pub incident_faces: usize,
+    pub imported: usize,
+    /// Incoming certificates, including ordinal, length and size exchange.
+    pub received: usize,
+}
+
+struct Clip {
+    packet: Vec<u8>,
+    piece: OwnerAssembly,
+}
+
+impl Clip {
+    /// The global temporary-mesh limits apply in the original stable cell
+    /// order. A first polygon contributes pending vertices, its opposite
+    /// removes exactly that count. Both sides of a periodic self-pair are
+    /// in the same piece, with the negative side sorted first.
+    fn summary(&self, epoch: &[u8; 32], owner: usize) -> Vec<u8> {
+        let mut e = Encoder::new();
+        e.bytes(epoch);
+        e.usize(owner);
+        e.bytes(&digest(&[&self.packet]));
+        let cell = &self.piece.cells[0];
+        e.float(cell.volume);
+        e.floats(&cell.centroid_offset);
+        e.usize(self.piece.budget.predicates);
+        e.usize(self.piece.retained_vertices);
+        let (mut positive, mut delta, mut peak) = (0, 0, 0);
+        for sides in self.piece.raw.values() {
+            for (i, side) in sides.iter().enumerate() {
+                let n = side.points.len() as i32;
+                let first = if side.plane.neighbour == Some(owner) {
+                    i == 0
+                } else {
+                    side.plane.sign == 1
+                };
+                if first {
+                    positive += 1;
+                    delta += n
+                } else {
+                    delta -= n
+                }
+                peak = peak.max(delta);
+            }
+        }
+        e.usize(positive);
+        e.i32(delta);
+        e.i32(peak);
+        seal(MOMENT, &e.finish())
+    }
+
+    fn destinations(&self, owners: &[usize], rank: usize) -> BTreeSet<usize> {
+        self.piece
+            .raw
+            .values()
+            .flatten()
+            .filter_map(|s| s.plane.neighbour)
+            .map(|j| owners[j])
+            .filter(|&r| r != rank)
+            .collect()
+    }
+}
+
+#[derive(Default)]
+struct Ledger {
+    volume: Sum,
+    vertices: usize,
+    pending: i64,
+    rows: Vec<(Generator3, Vec3)>,
+    cost: LloydCensus3,
+}
+
+impl Ledger {
+    fn tile(
+        &mut self,
+        work: &OwnerClipping<'_>,
+        epoch: &[u8; 32],
+        packets: &[Vec<u8>],
+    ) -> Wire<()> {
+        let mut tile = Budget::default();
+        for bytes in packets {
+            let owner = self.rows.len();
+            let mut d = Decoder::new(unseal(bytes, MOMENT)?);
+            if d.bytes()? != epoch || d.usize()? != owner || d.bytes()?.len() != 32 {
+                return Err("wrong Lloyd moment identity".into());
+            }
+            let volume = d.float()?;
+            let centroid: Vec3 = d.floats()?;
+            let predicates = d.usize()?;
+            let vertices = d.usize()?;
+            let first = d.usize()?;
+            let delta = i64::from(d.i32()?);
+            let peak = i64::from(d.i32()?);
+            d.finish()?;
+            if !volume.is_finite() || volume <= 0. || !centroid.iter().all(|v| v.is_finite()) {
+                return Err("invalid Lloyd moment".into());
+            }
+            let part = Budget {
+                predicates,
+                ..Default::default()
+            };
+            if !tile.can_append(&part) {
+                return Err("indexed tile predicate operations".into());
+            }
+            tile.append(part);
+            if vertices > MAX_RAW_VERTICES
+                || first > clip::MAX_FACES
+                || self.cost.global_faces + first > 4_194_304
+                || (work.bins.is_none() && self.vertices + vertices > MAX_RAW_VERTICES)
+                || peak < delta.max(0)
+                || self.pending + peak > 16 * MAX_RAW_VERTICES as i64
+                || self.pending + delta < 0
+            {
+                return Err("invalid Lloyd vertex or face budget".into());
+            }
+            self.pending += delta;
+            self.vertices += vertices;
+            self.cost.global_faces += first;
+            self.cost.moment_bytes += bytes.len();
+            self.cost.global_cells += 1;
+            self.volume.add(volume);
+            self.rows.push((work.generators[owner], centroid));
+        }
+        Ok(())
+    }
+
+    fn finish(self, domain: Domain3) -> Wire<(LloydCentroids3, LloydCensus3)> {
+        let expected = domain.width[0] * domain.width[1] * domain.width[2];
+        let residual = (self.volume.get() / expected - 1.).abs();
+        if self.pending != 0
+            || expected <= 0.
+            || !expected.is_finite()
+            || !residual.is_finite()
+            || residual > 1e-10
+        {
+            return Err("local Lloyd domain closure".into());
+        }
+        Ok((LloydCentroids3 { rows: self.rows }, self.cost))
+    }
+}
+
+struct Tile<'a> {
+    epoch: &'a [u8; 32],
+    owners: &'a [usize],
+    start: usize,
+    rank: usize,
+    placement: &'a [usize],
+}
+impl Tile<'_> {
+    fn send(&self, ranks: usize, clips: &[OnceLock<Clip>], rows: &[Vec<u8>]) -> Wire<Vec<Vec<u8>>> {
+        if rows.len() != self.placement.len() {
+            return Err("incomplete Lloyd moment tile".into());
+        }
+        let mut to: Vec<Vec<_>> = vec![Vec::new(); ranks];
+        for (i, slot) in clips.iter().enumerate() {
+            if (self.placement[i] == self.rank) != slot.get().is_some() {
+                return Err("misplaced local Lloyd clip".into());
+            }
+            if let Some(c) = slot.get() {
+                let owner = self.start + i;
+                if c.summary(self.epoch, owner) != rows[i] {
+                    return Err("modified owner moment".into());
+                }
+                for r in c.destinations(self.owners, self.rank) {
+                    to[r].push((owner, &c.packet))
+                }
+            }
+        }
+        Ok(to
+            .into_iter()
+            .map(|list| {
+                let mut e = Encoder::new();
+                if !list.is_empty() {
+                    e.usize(list.len());
+                    for (owner, bytes) in list {
+                        e.usize(owner);
+                        e.bytes(bytes)
+                    }
+                }
+                e.finish()
+            })
+            .collect())
+    }
+
+    fn receive<'a>(&self, from: &'a [Vec<u8>]) -> Wire<Vec<Option<&'a [u8]>>> {
+        let mut packets = vec![None; self.placement.len()];
+        for (source, body) in from.iter().enumerate() {
+            if body.is_empty() {
+                continue;
+            }
+            let mut d = Decoder::new(body);
+            let n = d.count(16)?;
+            if source == self.rank || n == 0 || n > self.placement.len() {
+                return Err("invalid Lloyd peer list".into());
+            }
+            for _ in 0..n {
+                let i = d
+                    .usize()?
+                    .checked_sub(self.start)
+                    .ok_or("obsolete Lloyd peer tile")?;
+                if self.placement.get(i) != Some(&source)
+                    || packets[i].replace(d.bytes()?).is_some()
+                {
+                    return Err("duplicate or misrouted Lloyd peer".into());
+                }
+            }
+            d.finish()?;
+        }
+        Ok(packets)
+    }
+
+    fn decode(
+        &self,
+        work: &OwnerClipping<'_>,
+        owner: usize,
+        body: &[u8],
+        summary: &[u8],
+    ) -> Wire<OwnerAssembly> {
+        let (piece, _) = work.decode_certificate(owner, self.epoch, body)?;
+        let mut c = Clip {
+            piece,
+            packet: body.to_vec(),
+        };
+        if c.summary(self.epoch, owner) != summary {
+            return Err("Lloyd peer differs from its producer".into());
+        }
+        c.piece.cells.clear();
+        c.piece.raw.retain(|_, sides| {
+            sides[0]
+                .plane
+                .neighbour
+                .is_some_and(|j| self.owners[j] == self.rank)
+        });
+        if c.piece.raw.is_empty() {
+            return Err("unrelated Lloyd peer".into());
+        }
+        Ok(c.piece)
+    }
+}
+
+impl OwnerClipping<'_> {
+    fn local_prediction(
+        &self,
+        epoch: &[u8; 32],
+        owners: &[usize],
+        rank: usize,
+        layout: &dyn Exchange,
+        team: Option<&RankTeam>,
+    ) -> Wire<(LloydCentroids3, LloydCensus3)> {
+        let ranks = layout.rank_count().get();
+        let mut ledger = Ledger::default();
+        let mut state = assembly::PeriodicAssembly::default();
+        let mut indices = Vec::new();
+        for (k, placement) in owners.chunks(TILE).enumerate() {
+            let start = k * TILE;
+            let tile = Tile {
+                epoch,
+                owners,
+                start,
+                rank,
+                placement,
+            };
+            let slots: Vec<_> = (0..placement.len()).map(|_| OnceLock::new()).collect();
+            let rows = agree(
+                layout,
+                layout.exchange(placement, &|i| {
+                    let owner = start + i;
+                    let packet = self.certificate(owner, epoch)?;
+                    let (piece, _) = self.decode_certificate(owner, epoch, &packet)?;
+                    let clip = Clip { piece, packet };
+                    let summary = clip.summary(epoch, owner);
+                    slots[i].set(clip).map_err(|_| "duplicate Lloyd work")?;
+                    Ok(summary)
+                }),
+            )?;
+            let out = agree(
+                layout,
+                tile.send(ranks, &slots, &rows).and_then(|out| {
+                    ledger.tile(self, epoch, &rows)?;
+                    Ok(out)
+                }),
+            )?;
+            // Every producer verified its own bytes. Check that all consumers
+            // received that identical ordered vector before entering the route.
+            layout.agree_bytes(&digest(&rows.iter().map(Vec::as_slice).collect::<Vec<_>>()))?;
+            let incoming = agree(layout, layout.direct_messages(&out))?;
+            drop(out);
+            let result = on_team(team, || -> Wire<()> {
+                if incoming.len() != ranks {
+                    return Err("missing Lloyd source rank".into());
+                }
+                ledger.cost.received +=
+                    incoming.iter().map(Vec::len).sum::<usize>() + 8 * (ranks - 1);
+                let packets = tile.receive(&incoming)?;
+                let mut local = slots.into_iter();
+                crate::parallel::visit_ordered(
+                    placement.len(),
+                    NonZeroUsize::new(crate::parallel::team_size().saturating_mul(4)).unwrap(),
+                    NonZeroUsize::MIN,
+                    |i| {
+                        packets[i]
+                            .map(|b| tile.decode(self, start + i, b, &rows[i]))
+                            .transpose()
+                    },
+                    |i, part| -> Wire<()> {
+                        let piece = if let Some(c) = local.next().unwrap().into_inner() {
+                            indices.push(start + i);
+                            c.piece
+                        } else if let Some(ghost) = part? {
+                            ledger.cost.imported += 1;
+                            ghost
+                        } else if i == 0 {
+                            // Reset the per-tile predicate counter even if the first
+                            // cell has no incidence on this rank.
+                            OwnerAssembly::default()
+                        } else {
+                            return Ok(());
+                        };
+                        mesh(state.append(
+                            start + i,
+                            piece,
+                            self.generators,
+                            self.width,
+                            self.length,
+                        ))
+                    },
+                )
+            });
+            agree(layout, result)?;
+        }
+        ledger.cost.local_cells = indices.len();
+        ledger.cost.incident_faces = agree(
+            layout,
+            on_team(team, || mesh(state.check_local(&indices, self.length))),
+        )?;
+        agree(layout, ledger.finish(self.domain))
+    }
+}
+
+impl HalfSpaceOracle3 {
+    /// Collective irregular Lloyd rebuild. Only summaries are global.
+    /// An exact certificate is sent once per remote incident rank.
+    pub fn predict_local_periodic(
+        domain: Domain3,
+        sites: &[Generator3],
+        owners: &[usize],
+        rank: usize,
+        layout: &dyn Exchange,
+        team: Option<&RankTeam>,
+    ) -> Wire<(LloydCentroids3, LloydCensus3)> {
+        agree(
+            layout,
+            if rank < layout.rank_count().get() {
+                Ok(())
+            } else {
+                Err("invalid Lloyd rank".into())
+            },
+        )?;
+        match Self::with_clipping(domain, sites, owners, layout, MOMENT, |work, epoch| {
+            work.local_prediction(epoch, owners, rank, layout, team)
+        })? {
+            Prepared::Irregular(prediction) => Ok(prediction),
+            Prepared::Product(regular) => Ok((regular.geometry().into(), LloydCensus3::default())),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::tests::fixture;
+    use super::*;
+    use mhd_parallel::layout::LocalLayout;
+
+    fn compare(full: &ValidatedGeometry3, local: &LloydCentroids3, cost: LloydCensus3) {
+        assert_eq!(local.rows.len(), full.cells().len());
+        for (a, (g, c)) in full.cells().iter().zip(&local.rows) {
+            assert_eq!(&a.generator, g);
+            assert_eq!(a.centroid_offset.map(f64::to_bits), c.map(f64::to_bits));
+        }
+        assert_eq!(cost.local_cells, full.cells().len());
+        assert_eq!(cost.global_cells, cost.local_cells);
+        assert_eq!(cost.incident_faces, full.faces().len());
+        assert_eq!(cost.global_faces, cost.incident_faces);
+        assert_eq!((cost.received, cost.imported), (0, 0));
+    }
+    #[test]
+    fn local_moments_match_both_clippers_and_keep_products() -> Wire<()> {
+        let (domain, sites) = fixture();
+        let layout = LocalLayout(NonZeroUsize::new(2).unwrap());
+        let team = RankTeam::new(layout.0)?;
+        let owners = [0; 8];
+        let (full, _) = HalfSpaceOracle3::predict_owned_periodic(
+            domain,
+            &sites,
+            &owners,
+            &layout,
+            Some(&team),
+        )?;
+        let (local, cost) = HalfSpaceOracle3::predict_local_periodic(
+            domain,
+            &sites,
+            &owners,
+            0,
+            &layout,
+            Some(&team),
+        )?;
+        compare(&full, &local, cost);
+        let epoch = generation(domain, &sites, &owners);
+        let cloud = mesh(IndexedPeriodicFaces3::new(domain, &sites))?;
+        let light = cloud.clipping(false);
+        let (indexed, cost) = light.local_prediction(&epoch, &owners, 0, &layout, None)?;
+        compare(&full, &indexed, cost);
+        let (regular, cost) =
+            HalfSpaceOracle3::predict_local_periodic(domain, &sites[..1], &[0], 0, &layout, None)?;
+        assert_eq!(regular.rows.len(), 1);
+        assert_eq!(cost.global_cells, 0);
+        assert!(
+            HalfSpaceOracle3::predict_local_periodic(domain, &sites, &owners, 1, &layout, None)
+                .is_err()
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn incident_certificates_match_owners_and_exclude_idle_rank() -> Wire<()> {
+        let (domain, sites) = fixture();
+        let owners = [0, 1, 1, 0, 1, 0, 0, 1];
+        let epoch = generation(domain, &sites, &owners);
+        let cloud = mesh(IndexedPeriodicFaces3::new(domain, &sites))?;
+        let work = cloud.clipping(false);
+        let mut slots: Vec<_> = (0..3)
+            .map(|_| (0..8).map(|_| OnceLock::new()).collect::<Vec<_>>())
+            .collect();
+        let mut rows = Vec::new();
+        for (i, &r) in owners.iter().enumerate() {
+            let packet = work.certificate(i, &epoch)?;
+            let (piece, _) = work.decode_certificate(i, &epoch, &packet)?;
+            let c = Clip { packet, piece };
+            rows.push(c.summary(&epoch, i));
+            assert!(slots[r][i].set(c).is_ok());
+        }
+        let tile = |rank| Tile {
+            start: 0,
+            owners: &owners,
+            placement: &owners,
+            epoch: &epoch,
+            rank,
+        };
+        let sent = (0..3)
+            .map(|r| tile(r).send(3, &slots[r], &rows))
+            .collect::<Wire<Vec<_>>>()?;
+        let (full, _) = work.assemble_certificates(
+            &epoch,
+            &[0; 8],
+            &LocalLayout(NonZeroUsize::MIN),
+            None,
+            None,
+        )?;
+        for (r, own) in slots.iter_mut().enumerate() {
+            let t = tile(r);
+            let incoming: Vec<_> = sent.iter().map(|p| p[r].clone()).collect();
+            let received = t.receive(&incoming)?;
+            if r == 2 {
+                assert!(incoming.iter().all(Vec::is_empty))
+            }
+            let mut state = assembly::PeriodicAssembly::default();
+            let mut indices = Vec::new();
+            for (i, slot) in own.iter_mut().enumerate() {
+                let piece = if let Some(c) = slot.take() {
+                    indices.push(i);
+                    assert_eq!(
+                        c.piece.cells[0].volume.to_bits(),
+                        full.cells()[i].volume.to_bits()
+                    );
+                    c.piece
+                } else if let Some(record) = received[i] {
+                    assert!(t.decode(&work, i, record, &rows[(i + 1) % 8]).is_err());
+                    t.decode(&work, i, record, &rows[i])?
+                } else {
+                    continue;
+                };
+                mesh(state.append(i, piece, &sites, work.width, work.length))?;
+            }
+            let count = mesh(state.check_local(&indices, work.length))?;
+            let expected = full
+                .faces()
+                .iter()
+                .filter(|f| owners[f.left as usize] == r || owners[f.right.unwrap() as usize] == r)
+                .count();
+            assert_eq!(count, expected);
+        }
+        let t = tile(0);
+        let mut broken = vec![vec![], sent[1][0].clone(), vec![]];
+        broken.swap(1, 2);
+        assert!(t.receive(&broken).is_err());
+        broken.swap(1, 2);
+        broken[1].pop();
+        assert!(t.receive(&broken).is_err());
+        let mut bad = Encoder::new();
+        bad.usize(2);
+        for _ in 0..2 {
+            bad.usize(1);
+            bad.bytes(b"x")
+        }
+        assert!(t.receive(&[vec![], bad.finish(), vec![]]).is_err());
+        let mut ledger = Ledger::default();
+        let mut stale = rows.clone();
+        stale.swap(0, 1);
+        assert!(ledger.tile(&work, &epoch, &stale).is_err());
+        assert!(Ledger::default().tile(&work, &[1; 32], &rows).is_err());
+        Ok(())
+    }
+}

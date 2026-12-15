@@ -35,6 +35,24 @@ pub struct LloydStep3 {
     pub geometry: ValidatedGeometry3,
 }
 
+/// Only the generator in its lifted chart and the checked centroid
+/// displacement enter a predictive Lloyd iteration.
+#[derive(Debug)]
+pub struct LloydCentroids3 {
+    pub(super) rows: Vec<(Generator3, Vec3)>,
+}
+impl From<&ValidatedGeometry3> for LloydCentroids3 {
+    fn from(g: &ValidatedGeometry3) -> Self {
+        Self {
+            rows: g
+                .cells()
+                .iter()
+                .map(|c| (c.generator, c.centroid_offset))
+                .collect(),
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub enum LloydError3 {
     InvalidTimestep,
@@ -100,8 +118,52 @@ pub fn predict_lloyd_with(
     flow: &BTreeMap<CellId, GasMotion3>,
     dt: f64,
     config: LloydConfig3,
-    mut rebuild: impl FnMut(Domain3, &[Generator3]) -> Result<ValidatedGeometry3, LloydError3>,
+    rebuild: impl FnMut(Domain3, &[Generator3]) -> Result<ValidatedGeometry3, LloydError3>,
 ) -> Result<LloydStep3, LloydError3> {
+    let (velocities, geometry) = iterate(start, flow, dt, config, rebuild, |g, i| {
+        let cell = &g.cells()[i];
+        (cell.generator, cell.centroid_offset)
+    })?;
+    Ok(LloydStep3 {
+        velocities,
+        geometry,
+    })
+}
+
+/// The same correction loop when the temporary mesh has already been
+/// checked by its owners. No complete face catalogue is required here.
+pub fn predict_lloyd_velocities3(
+    start: &ValidatedGeometry3,
+    flow: &BTreeMap<CellId, GasMotion3>,
+    dt: f64,
+    config: LloydConfig3,
+    mut rebuild: impl FnMut(Domain3, &[Generator3]) -> Result<LloydCentroids3, LloydError3>,
+) -> Result<BTreeMap<CellId, Vec3>, LloydError3> {
+    let (velocities, _) = iterate(
+        start,
+        flow,
+        dt,
+        config,
+        |domain, sites| {
+            let centroids = rebuild(domain, sites)?;
+            if !centroids.rows.iter().map(|(site, _)| site).eq(sites) {
+                return Err(LloydError3::FlowCatalogMismatch);
+            }
+            Ok(centroids)
+        },
+        |g, i| g.rows[i],
+    )?;
+    Ok(velocities)
+}
+
+fn iterate<T: Sync>(
+    start: &ValidatedGeometry3,
+    flow: &BTreeMap<CellId, GasMotion3>,
+    dt: f64,
+    config: LloydConfig3,
+    mut rebuild: impl FnMut(Domain3, &[Generator3]) -> Result<T, LloydError3>,
+    centroid: impl Fn(&T, usize) -> (Generator3, Vec3) + Sync + Send,
+) -> Result<(BTreeMap<CellId, Vec3>, T), LloydError3> {
     if !dt.is_finite() || dt <= 0.0 {
         return Err(LloydError3::InvalidTimestep);
     }
@@ -133,20 +195,17 @@ pub fn predict_lloyd_with(
     let mut geometry = rebuild(domain, &advected)?;
     let gas: Vec<_> = flow.values().collect();
     for _ in 0..config.iterations {
-        let next: Vec<_> = crate::parallel::map(geometry.cells().len(), |i| {
-            let cell = &geometry.cells()[i];
+        let next: Vec<_> = crate::parallel::map(advected.len(), |i| {
+            let (site, offset) = centroid(&geometry, i);
             let adv = &advected[i];
             let gas = gas[i];
             let mut velocity = [0.0; 3];
             // Target the predicted centroid in the continuous chart of the
             // *fluid-advected* site. Subtract integer windings before conversion.
             let mut correction: Vec3 = std::array::from_fn(|axis| {
-                let wraps =
-                    i128::from(cell.generator.winding.0[axis]) - i128::from(adv.winding.0[axis]);
-                (wraps as f64).mul_add(
-                    domain.width[axis],
-                    cell.generator.position[axis] - adv.position[axis],
-                ) + cell.centroid_offset[axis]
+                let wraps = i128::from(site.winding.0[axis]) - i128::from(adv.winding.0[axis]);
+                (wraps as f64).mul_add(domain.width[axis], site.position[axis] - adv.position[axis])
+                    + offset[axis]
             });
             let length = norm(correction);
             if !length.is_finite() {
@@ -175,8 +234,5 @@ pub fn predict_lloyd_with(
         let sites = endpoints(start, velocities.iter().copied(), dt)?;
         geometry = rebuild(domain, &sites)?;
     }
-    Ok(LloydStep3 {
-        velocities: flow.keys().copied().zip(velocities).collect(),
-        geometry,
-    })
+    Ok((flow.keys().copied().zip(velocities).collect(), geometry))
 }
