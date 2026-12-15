@@ -19,6 +19,11 @@ FINGERPRINT = "2e23a4e4554d736670ad2b363426af73d7560969b8bbf50a395dd386bfbdfe87"
 def recorder_digest(original, expected):
     """Hash the comparison stream only. No replacement checkpoint is emitted."""
     require(sha(original) == expected and identity(original) == (SOURCE, BINARY), "wrong source state")
+    return recorder_signature(original)
+
+
+def recorder_signature(original):
+    """Hash the recorder fields after the caller has checked the original state and family."""
     digest = hashlib.sha256()
     for part in (original[:64], bytes.fromhex(FINGERPRINT), original[96:104],
                  bytes.fromhex(BUILDS["current"][4]), original[136:-32]):

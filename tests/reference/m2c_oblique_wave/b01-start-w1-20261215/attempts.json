@@ -1,0 +1,66 @@
+{
+  "original": {
+    "standing-0": {
+      "exact_svd": false,
+      "job": 3549,
+      "status": "new local residuals"
+    },
+    "standing-1": {
+      "exact_svd": false,
+      "job": 3551,
+      "status": "new local residuals"
+    },
+    "standing-2": {
+      "exact_svd": false,
+      "job": 3553,
+      "status": "new local residuals"
+    },
+    "travelling-0": {
+      "exact_svd": true,
+      "job": 3550,
+      "status": "complete"
+    },
+    "travelling-1": {
+      "exact_svd": false,
+      "job": 3552,
+      "status": "new local residuals"
+    },
+    "travelling-2": {
+      "exact_svd": false,
+      "job": 3554,
+      "status": "new local residuals"
+    }
+  },
+  "reread": {
+    "standing-0": {
+      "exact_svd": true,
+      "job": 3563,
+      "status": "complete"
+    },
+    "standing-1": {
+      "exact_svd": true,
+      "job": 3565,
+      "status": "complete"
+    },
+    "standing-2": {
+      "exact_svd": true,
+      "job": 3567,
+      "status": "complete"
+    },
+    "travelling-0": {
+      "exact_svd": false,
+      "job": 3564,
+      "status": "new local residuals"
+    },
+    "travelling-1": {
+      "exact_svd": true,
+      "job": 3566,
+      "status": "complete"
+    },
+    "travelling-2": {
+      "exact_svd": true,
+      "job": 3568,
+      "status": "complete"
+    }
+  }
+}

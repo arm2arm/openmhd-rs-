@@ -24,7 +24,17 @@ METRICS = ("predictor", "corrector", "phi_span", "volume_change", *CONTROLS)
 
 
 def reduce_rows(rows, count):
-    require(len(rows) == count, "step count")
+    return _reduce(rows, count, False)
+
+
+def reduce_start(rows, count):
+    """The first old scalar is uniformly zero only at the catalogue start."""
+    require(count == 256, "registered initial step count")
+    return _reduce(rows, count, True)
+
+
+def _reduce(rows, count, start):
+    require(len(rows) == count > 0, "step count")
     tick = 0
     for row in rows:
         require(set(row) == {"first", "last", "lost", "gained", *METRICS}, "interval fields")
@@ -34,8 +44,11 @@ def reduce_rows(rows, count):
         tick = row["last"]
         require(all(type(row[k]) is float and math.isfinite(row[k]) and row[k] >= 0
                     for k in METRICS), "invalid measurement")
-        require(max(row["predictor"], row["corrector"]) <= TOL and row["phi_span"] > 0,
-                "stage residual or constant scalar")
+        require(max(row["predictor"], row["corrector"]) <= TOL, "stage residual")
+        if start and row["first"] == 0:
+            require(row["phi_span"] == 0.0, "nonuniform initial scalar")
+        else:
+            require(row["phi_span"] > 0.0, "constant scalar")
     peaks = {k: max(r[k] for r in rows) for k in METRICS}
     require(tick == 1 << 20 and peaks["volume_change"] > 0, "window coverage or deformation")
     return dict(intervals=len(rows), maxima=peaks,

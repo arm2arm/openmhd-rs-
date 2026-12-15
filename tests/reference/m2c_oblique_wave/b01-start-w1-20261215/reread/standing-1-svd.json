@@ -1,0 +1,53 @@
+{
+  "cumulative": {
+    "distinguishes": {
+      "omit_damping": true,
+      "omit_divergence": true
+    },
+    "full_within_limit": true,
+    "maxima": {
+      "full": 4.3223874583528806e-20,
+      "omit_damping": 2.301968100052757e-12,
+      "omit_divergence": 2.842812872905133e-09
+    }
+  },
+  "diagnostic_only": true,
+  "hashes": {
+    "binary": "7034584e9033399d59ffd414b7f84038d6d1d1c5bfb49a4d79d7b43065af4d6d",
+    "checkpoint": "7ccd1c99b927369949199351d07015bdb2105a26eba50e09b12d6bb4bff56687",
+    "comparison_checkpoint": "fb8a49faa62d1dd6d1c5ff52fe995ae1818aaa0e1257dc3a9e0b50368cdf6ac5",
+    "comparison_native": "e79f0ccb04db43548d63e693bbd7c5882c21f1de3a506a1e3d321e52b7c456fa",
+    "fingerprint": "2e23a4e4554d736670ad2b363426af73d7560969b8bbf50a395dd386bfbdfe87",
+    "native": "f1fb271c4f16e678898e929135c9c34bccf9209535b8299f520655475a956836",
+    "parent": null,
+    "predictors": "b53b6d3ffdcd1665357aa8970993d547f3ce8d7e4f72f109def917844215c6d4"
+  },
+  "job": "3535",
+  "label": "standing-1",
+  "local": {
+    "changed_intervals": 256,
+    "distinguishes": {
+      "freeze_radius": false,
+      "freeze_source": false,
+      "omit_damping": false,
+      "omit_divergence": true
+    },
+    "gained": 10605,
+    "intervals": 256,
+    "lost": 9031,
+    "maxima": {
+      "corrector": 3.9156662246728948e-22,
+      "freeze_radius": 3.9156662246728948e-22,
+      "freeze_source": 1.1959601946177108e-14,
+      "omit_damping": 1.8705179506554364e-14,
+      "omit_divergence": 1.2512531871731356e-11,
+      "phi_span": 1.1155465318268847e-08,
+      "predictor": 4.013893922413567e-22,
+      "volume_change": 4.249421994839686e-15
+    }
+  },
+  "method": "svd",
+  "owners": 512,
+  "steps": 256,
+  "tolerance": 2e-13
+}
