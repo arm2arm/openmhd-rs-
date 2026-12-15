@@ -82,3 +82,34 @@ and the existing independent oblique-wave tests. Keep the identical
 complete-output criterion and every original result. A new successful
 run qualifies only this arithmetic configuration for the subsequent
 checkpoint test.
+
+## Fresh continuation protocol
+
+Register before the second four-way comparison. Proceed only after
+all four complete streams agree. Use the same binary for every
+operation. Select the previously discrepant unboosted travelling
+wave and the fastest translated standing wave. Generate a fresh W1
+checkpoint on nnewl2 for each. Require an exact rebuild including
+the source and executable fields, the stored derived-state witness
+and the envelope. Keep both W1 checkpoints separate from the
+production history. Use each original W1 file, byte for byte,
+as the parent for W2 on nnewl2 and REANA. Require an exact rebuild
+before resuming and at the end of W2 on each host. Compare the
+whole W2 stream by byte count and SHA-256, including every exchange,
+and compare the sealed terminal files directly. Stop at W2 on success
+or at the first discrepancy. No comparison-only digest or historical
+migration is permitted as input.
+
+Use four CPUs, 16 GiB, and one thread per BLAS library for each
+independent run. The two short paths test restart reproducibility
+across these runtimes. They cannot establish accuracy or qualify
+the six-frame wave experiment. Use the same units, profiles, clock
+and catalogue as in the one-step checks.
+
+```sh
+d=benchmarks/m2/alfven/cleaning
+python3 -B "$d/test_runtime_window.py"
+python3 -B "$d/runtime_window.py" "$driver" "$binary" catalog.txt "$label" w1
+python3 -B "$d/runtime_window.py" "$driver" "$binary" catalog.txt "$label" w2 \
+    --parent w1/checkpoint.bin --parent-sha "$parent_sha"
+```
