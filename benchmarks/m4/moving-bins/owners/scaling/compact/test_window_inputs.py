@@ -118,6 +118,44 @@ class WindowState(unittest.TestCase):
 
 
 
+def check_window_pairs(reports, jobs, identity, files):
+    """Check two independent builds with the same rollback and paired placements."""
+    refs = {tag: ({}, {}) for tag in files}
+    require(tuple(r["job"] for r in reports) == jobs, "job inventory")
+    for doc, ranks in zip(reports, (1, 4, 8), strict=True):
+        require(all(doc.get(k) == v for k, v in identity.items()), "runner or build")
+        serial = ranks == 1
+        require(doc.get("reference") == (None if serial else jobs[0]), "reference job")
+        runs = doc["runs"]
+        pairs = 1 if serial else 3
+        expected = []
+        for i in range(pairs):
+            tags = [f"control{i}", f"trial{i}"]
+            expected.extend(tags if serial or (ranks == 4) == (i % 2 == 0) else tags[::-1])
+        require(list(runs) == expected, "pair order")
+        require(doc["matched_bytes"] == [688594]*pairs, "comparison span")
+        case = dict(side=16, mode="serial" if serial else "trial",
+                    ranks=ranks, workers=2 if ranks == 4 else 1)
+        position = None
+        for tag, run in runs.items():
+            build = tag[:-1]
+            require(run["case"] == case and run["checkpoint"] == files[build], "case or image")
+            require(0 < run["seconds"] < math.inf, "timing")
+            check_trajectory(run, 16, not serial, *refs[build])
+            here = scaling.placement(run)
+            require(len(here) == ranks and (position is None or here == position), "rank placement")
+            position = here
+            if serial:
+                continue
+            require(run["rows"] == rollback_rows.census(run), "altered census")
+            require(run["received"] == totals(run["ranks"])[0], "receive count")
+            for record in run["ranks"]:
+                cost, = [s.split() for s in record["diagnostics"] if s.startswith("COST ")]
+                require(0 < float(cost[2]) <= run["seconds"] and int(cost[3]) > 0, "time or peak")
+        for i in range(pairs):
+            images.histories(runs[f"control{i}"], runs[f"trial{i}"])
+
+
 class SlurmWindowInputs(unittest.TestCase):
     def setUp(self):
         path = DATA/"slurm.json.gz"
@@ -142,40 +180,7 @@ class SlurmWindowInputs(unittest.TestCase):
         )
         files = dict(control="6838dbe2e84b734d5c3f8ea7e8d25d71c0181a149b7d5cf5e23bfe40800e9f4e",
                      trial="19700fdbd2960e9656b09fe360a707d4647205e77dd405b25db6fda2b392c3a1")
-        refs = {tag: ({}, {}) for tag in files}
-        require(tuple(r["job"] for r in self.reports) == jobs, "job inventory")
-        for doc, ranks in zip(self.reports, (1, 4, 8), strict=True):
-            require(all(doc.get(k) == v for k, v in identity.items()), "runner or build")
-            serial = ranks == 1
-            require(doc.get("reference") == (None if serial else jobs[0]), "reference job")
-            runs = doc["runs"]
-            pairs = 1 if serial else 3
-            expected = []
-            for i in range(pairs):
-                tags = [f"control{i}", f"trial{i}"]
-                expected.extend(tags if serial or (ranks == 4) == (i % 2 == 0) else tags[::-1])
-            require(list(runs) == expected, "pair order")
-            require(doc["matched_bytes"] == [688594]*pairs, "comparison span")
-            case = dict(side=16, mode="serial" if serial else "trial",
-                        ranks=ranks, workers=2 if ranks == 4 else 1)
-            position = None
-            for tag, run in runs.items():
-                build = tag[:-1]
-                require(run["case"] == case and run["checkpoint"] == files[build], "case or image")
-                require(0 < run["seconds"] < math.inf, "timing")
-                check_trajectory(run, 16, not serial, *refs[build])
-                here = scaling.placement(run)
-                require(len(here) == ranks and (position is None or here == position), "rank placement")
-                position = here
-                if serial:
-                    continue
-                require(run["rows"] == rollback_rows.census(run), "altered census")
-                require(run["received"] == totals(run["ranks"])[0], "receive count")
-                for record in run["ranks"]:
-                    cost, = [s.split() for s in record["diagnostics"] if s.startswith("COST ")]
-                    require(0 < float(cost[2]) <= run["seconds"] and int(cost[3]) > 0, "time or peak")
-            for i in range(pairs):
-                images.histories(runs[f"control{i}"], runs[f"trial{i}"])
+        check_window_pairs(self.reports, jobs, identity, files)
 
     def test_six_pairs(self):
         self.audit_pairs()

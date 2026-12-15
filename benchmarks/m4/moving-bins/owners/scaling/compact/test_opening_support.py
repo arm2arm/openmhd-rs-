@@ -76,5 +76,46 @@ class OpeningSupport(unittest.TestCase):
             replay(self.old, self.new)
 
 
+
+class SlurmOpeningSupport(unittest.TestCase):
+    def setUp(self):
+        path = DATA/"slurm.json.gz"
+        self.assertEqual(sha(path), "c21f07ec0f9a1e460e2dfdb3012adc0628009e45ada43dca6897be1201a37b4f")
+        self.reports = json.loads(gzip.decompress(path.read_bytes()))
+
+    def audit_pairs(self):
+        # The same rollback option is active on both MPI builds. Each
+        # executable uses its own native files and serial history.
+        jobs = (4978, 4989, 4990)
+        identity = dict(
+            side=16, source=SOURCE, before_source=previous.SOURCE,
+            binary="2230478a91e3638ce0d549e20accd501b68d0b422b4f4c0fb6c724a739ed4d92",
+            before="3d838a0619f57d0cc76782716680adab9e97f03c8c59c2537bc7cbd2bda6a885",
+            # Independent driver revision 1b8f9e31ec6e17a07d82d2ae18d804d35becd117.
+            runner="3c80c3df1b16761ef8ddfafcb58aaf7260389a92930af337fc17bc39f00c2f5f",
+            comparator="88e8b0baee6b169b90c783c97200c0b0c77c53f4bf3236b0e3314858de3405c6",
+            backup_witness="7946bf82702b6dc84248e31da60b615ed078a8adcb12aba067a5a5d375d42eb8",
+            gas_witness="b486cdb9fbf1e78f720c1d61fe4f38b6fa1157504e73e2340f920ead62d1ce72",
+            witness=previous.scaling.ROWS, reference_code=previous.scaling.SCIENCE, affinity=previous.scaling.AFFINITY,
+            toolchain=self.reports[0]["toolchain"],
+        )
+        files = dict(control="19700fdbd2960e9656b09fe360a707d4647205e77dd405b25db6fda2b392c3a1",
+                     trial="920612aef730cb51d265e0dd140c0c19d65043c9e02c8e07a6839e68c0963a9c")
+        previous.check_window_pairs(self.reports, jobs, identity, files)
+
+    def test_six_pairs(self):
+        self.audit_pairs()
+
+    def test_wrong_parent_build(self):
+        self.reports[2]["before_source"] = SOURCE
+        with self.assertRaisesRegex(ValueError, "runner or build"):
+            self.audit_pairs()
+
+    def test_wrong_serial_reference(self):
+        self.reports[2]["reference"] = self.reports[1]["job"]
+        with self.assertRaisesRegex(ValueError, "reference job"):
+            self.audit_pairs()
+
+
 if __name__ == "__main__":
     unittest.main()
