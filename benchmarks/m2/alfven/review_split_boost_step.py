@@ -6,7 +6,7 @@ import json
 import math
 from pathlib import Path
 
-from evolution_inputs import BOOSTS, catalog_rows, sha, velocity_words
+from evolution_inputs import BOOSTS, ROUNDED_CHART, catalog_rows, sha, velocity_words
 from oblique_wave import AMPLITUDE
 from review_boost import checkpoint_workflow_id, compare_snapshot
 from review_checkpoint_window import read_interval, read_schedule, schedule_identity
@@ -17,7 +17,9 @@ from review_metric_event_window import measure_snapshot, snapshot_bytes, verify_
 
 
 SCHEMA = "m2c-oblique-metric-split-boost-first-step-review-v1"
+PROJECTED = "metric-event-split-projected-step"
 PROFILES = {
+    PROJECTED: b"m2c-oblique-metric-split-projected-step-v1",
     "metric-event-split-boost-step": b"m2c-oblique-metric-split-boost-step-v1",
     "metric-event-split-resolved-face-step": b"m2c-oblique-metric-split-resolved-face-step-v1",
     "metric-event-split-resolved-limiters-step": b"m2c-oblique-metric-split-resolved-limiters-step-v1",
@@ -34,6 +36,8 @@ def measure(stream, native, catalog, workers):
     case = native["case"]
     wave, boost = case["wave"], translation(case)
     mode = case["args"][0]
+    chart = case.get("periodic_chart")
+    require(chart in (None, ROUNDED_CHART), "known periodic chart")
     require((case["n"], case["mesh"], case["motion"], case["cap_count"], case["event_level"], case["threads"])
             == (8, "regular", "deforming", 128, 8, 4)
             and wave in ("standing", "travelling") and 1 <= workers <= 4 and mode in PROFILES
@@ -65,10 +69,12 @@ def measure(stream, native, catalog, workers):
     parallel = int(wave == "standing")
     initial, old_areas, totals, scales = measure_snapshot(
         before, origin, velocity, 0, 0., parallel, workers, boost=boost, once_rounded=True,
+        round_primary=chart == ROUNDED_CHART, projected_initial=mode == PROJECTED,
     )
     final, new_areas, _, _ = measure_snapshot(
         after, origin, velocity, 1, end, parallel, workers, totals, scales,
         anchor=(origin, None, Fraction(float(elapsed))), boost=boost, once_rounded=True,
+        round_primary=chart == ROUNDED_CHART,
     )
     required = tuple(schedule["required"].get(tick, set()) for tick in (0, last))
     ledger = verify_ledger(rows, before, after, (old_areas, new_areas), dt, scales, stage, final, required)
