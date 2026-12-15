@@ -6,7 +6,7 @@ All 24 endpoints matched the sealed positions and windings. The largest
 displacement error was 9.833529e−16 and the largest fraction of the
 allowed error was 0.42152%. Both the frozen initial-velocity control
 and the mass-weighted substitution were detected in all 24 histories.
-The cumulative signed winding change was one.
+The absolute winding changes sum to one periodic crossing.
 
 The even-numbered jobs from 4888 through 4934 followed their recorder
 jobs. Job 4936 checked 6,160 intervals starting at six W68 checkpoints.
