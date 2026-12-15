@@ -11,6 +11,7 @@ mod drift;
 use drift::Drift;
 mod local;
 mod patch;
+mod publish;
 pub use local::{LloydCensus3, LloydSchedule3};
 pub use patch::LocalSupportedGeometry3;
 enum Prepared<T, P = SupportedGeometry3> {

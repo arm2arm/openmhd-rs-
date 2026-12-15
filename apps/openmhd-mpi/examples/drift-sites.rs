@@ -81,9 +81,16 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     world.barrier();
     let before = layout.bytes_received.get();
     let start = Instant::now();
-    let (trial, cost, stored) = HalfSpaceOracle3::build_drift_supported_periodic(
-        &path, &w, 1., &owners, incident, &layout, team,
-    )?;
+    let (trial, cost, stored, paired) = if incident {
+        let (g, c, a) =
+            HalfSpaceOracle3::build_paired_drift_periodic(&path, &w, 1., &owners, &layout, team)?;
+        (g, c, a.indexed_sites, Some(a))
+    } else {
+        let (g, c, n) = HalfSpaceOracle3::build_drift_supported_periodic(
+            &path, &w, 1., &owners, false, &layout, team,
+        )?;
+        (g, c, n, None)
+    };
     let ns = start.elapsed().as_nanos();
     let bytes = layout.bytes_received.get() - before;
     world.barrier();
@@ -144,6 +151,31 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     layout.agree(b"drift matched")?;
     let faces = a.faces().len();
     let (rows, vertices, planes) = trial.support_counts();
+    if let Some(r) = paired {
+        let produced = a
+            .faces()
+            .iter()
+            .filter(|f| owners[f.left as usize] == rank)
+            .count();
+        if r.owned_cells != owned
+            || r.incident_faces != rows
+            || r.published_faces != produced
+            || r.imported_clips > sites.len() - owned
+            || (owned == 0 && (r.imported_clips > 0 || r.published_bytes > 0))
+        {
+            return Err("wrong local pairing totals".into());
+        }
+        println!(
+            "PAIRED {rank} {} {} {} {} {} {} {}",
+            r.imported_clips,
+            r.certificate_bytes,
+            r.moment_bytes,
+            r.published_faces,
+            r.published_bytes,
+            r.imported_bytes,
+            u8::from(r.wide_retry)
+        );
+    }
     println!(
         "DRIFT {mode} {n} {workers} {rank} {owned} {stored} {faces} {rows} {vertices} {planes} {bytes} {other_bytes} {ns} {other_ns}"
     );
