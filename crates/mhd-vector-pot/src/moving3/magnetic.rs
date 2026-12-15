@@ -43,7 +43,7 @@ impl MagneticStage {
         velocity: &BTreeMap<CellId, Vec3>,
         ids: &[usize],
     ) -> Result<Self> {
-        let rates = PrescribedPolygonRates3::build(support, velocity)?;
+        let rates = PrescribedPolygonRates3::build_for_cells(support, velocity, ids)?;
         let op = MovingSharedFaceCurl3::assemble_for(support, &rates, None, None, Some(ids))?;
         Ok(Self {
             curl: Curl::Synchronized(op),
@@ -215,16 +215,28 @@ impl MagneticStage {
         })
     }
 
-    pub(super) fn rate(&self, support: &SupportedGeometry3, a: &[Vec3]) -> Result<Vec<Vec3>> {
+    pub(super) fn rate(
+        &self,
+        support: &SupportedGeometry3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        a: &[Vec3],
+    ) -> Result<Vec<Vec3>> {
         Ok(match &self.curl {
             Curl::Quadratic(op) => op.apply(support, &self.rates, a)?,
             // A standalone diagnostic or serial continuation must be able
             // to apply this parent to a different input without MPI.
-            Curl::Synchronized(_) => MovingSharedFaceCurl3::assemble(support, &self.rates)?.apply(
-                support,
-                &self.rates,
-                a,
-            )?,
+            Curl::Synchronized(_) => {
+                if support.geometry().epoch() != self.rates.epoch() {
+                    return Err(GeometryError3::EpochMismatch.into());
+                }
+                let dense = PrescribedPolygonRates3::build(support, velocity)?;
+                if dense.cells_and_faces().trajectory_digest()
+                    != self.rates.cells_and_faces().trajectory_digest()
+                {
+                    return Err("synchronized polygon trajectory mismatch".into());
+                }
+                MovingSharedFaceCurl3::assemble(support, &dense)?.apply(support, &dense, a)?
+            }
             Curl::Cubic { op, .. } => op.apply_rate(support, &self.rates, a)?,
         })
     }
@@ -239,6 +251,7 @@ impl MagneticStage {
     pub(super) fn local_rate(
         &self,
         support: &SupportedGeometry3,
+        velocity: &BTreeMap<CellId, Vec3>,
         a: &[Vec3],
         slots: Option<&[usize]>,
         ids: &[usize],
@@ -251,7 +264,7 @@ impl MagneticStage {
         if slots.is_some() {
             return Err("compact prediction requires a local curl derivative".into());
         }
-        let dense = self.rate(support, a)?;
+        let dense = self.rate(support, velocity, a)?;
         Ok(ids.iter().map(|&i| dense[i]).collect())
     }
 

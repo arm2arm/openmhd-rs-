@@ -1588,7 +1588,9 @@ impl PeriodicMhd3 {
     pub fn induction_rate_diagnostics(&self) -> Result<InductionRateDiagnostics3> {
         let epoch = &self.epoch;
         let potential: Vec<_> = self.state.iter().map(|cell| cell.potential).collect();
-        let geometry = epoch.magnetic.rate(&epoch.support, &potential)?;
+        let geometry = epoch
+            .magnetic
+            .rate(&epoch.support, &self.velocity, &potential)?;
         let raw = epoch.magnetic.field(&epoch.support, &self.staged.raw)?;
         let (increment, solve) = epoch.screen.correction(&self.staged.defect, 1.)?;
         let correction = epoch.magnetic.field(&epoch.support, &increment)?;
