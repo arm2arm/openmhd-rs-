@@ -64,8 +64,14 @@ endpoints, with 5,882 new and 6,450 disappearing faces. The maximum
 relative Heun volume defect was 2.352e−15 or less. All producer
 corrections matched the reference bits and all cell increments agreed.
 This operator has a distributed graph solve and one writer per face.
-The physical integrator still needs to use this path and verify
-transient contacts, conservation and cross-layout restart.
+The [individual timestep comparison](../benchmarks/m4/moving-bins/owners/scaling/compact/DYADIC.md)
+now uses the ledger on fixed-incidence windows. Both the [incident
+supports](../benchmarks/m4/moving-bins/owners/scaling/compact/INCIDENT_SUPPORT.md) and [magnetic
+moments](../benchmarks/m4/moving-bins/owners/scaling/compact/MOMENTS.md) reproduced the
+pending checkpoint across rank counts. The magnetic cut still
+requires off-rank transpose columns. The irregular case needed
+every surface moment. Transient contacts in a coupled distributed
+window and the full replicated geometry remain separate work.
 
 ## Parallel work to complete M3
 
