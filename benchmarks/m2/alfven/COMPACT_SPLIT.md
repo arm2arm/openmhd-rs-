@@ -49,3 +49,21 @@ mesh tests. It cannot change the defaults or close the shared-face,
 full-period, transport or topology requirements. Test smooth moving
 geometry, a nonzero translation, checkpoint rejection on a changed
 method and exact resumption independently of the first interval.
+
+## Follow-up after the paired comparison
+
+All 36 raw divergence comparisons increased, including on the opening
+Cartesian mesh. Keep those results fixed. To distinguish the response of
+the arithmetic-face diagnostic to the sampled analytic wave from its
+response to reconstruction and evolution, replay both endpoints of all
+twelve traces using the saved outward polygons. Verify each digest and
+recompute the signed face area vector from a triangle fan. Check paired
+incidences and per-cell closure. Require the arithmetic-face divergence
+of the native field to match every recorded cell to 2e−11 in code units.
+
+Apply the same operator to the analytic magnetic averages and to the
+difference between the two fields. Report the volume-weighted RMS of
+each, the cross term and the squared-norm identity. Require that the
+per-cell linear identity and global squared-norm identity both hold
+within 2e−11. This diagnoses the existing estimator. Keep all raw
+divergences and acceptance criteria unchanged.
