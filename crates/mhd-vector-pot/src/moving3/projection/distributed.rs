@@ -216,7 +216,8 @@ impl<'a> Partitioned<'a> {
     ) -> Result<Self> {
         let size = layout.rank_count().get();
         let rank = layout.local_rank();
-        let valid = !operator.uses_fourier()
+        let valid = operator.pending.is_none()
+            && !operator.uses_fourier()
             && operator.rows.len() == cells.len()
             && operator.transpose.len() == cells.len()
             && operator.restricted.as_ref().is_none_or(|ids| {

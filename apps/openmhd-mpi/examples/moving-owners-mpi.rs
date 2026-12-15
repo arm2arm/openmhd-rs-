@@ -84,6 +84,11 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         return Err("--incident-supports requires --local-sweeps".into());
     }
     let args = if incident_supports { &args[1..] } else { args };
+    let owner_columns = args.first().is_some_and(|s| s == "--owner-columns");
+    if owner_columns && !incident_supports {
+        return Err("--owner-columns requires --incident-supports".into());
+    }
+    let args = if owner_columns { &args[1..] } else { args };
     if clip && (layout.is_none() || args.get(5).map(String::as_str) != Some("assembly")) {
         return Err(
             "--clip, --window, --fits, --linear, --potential and --peers require the MPI assembly comparison".into(),
@@ -210,6 +215,9 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             run.distribute_assembly_work(l, policy.ok_or("missing work policy")?)?,
         )),
         Some(l) if assembly => Driver::Parallel(Box::new(run.distribute_assembly(l, policy)?)),
+        Some(l) if owner_columns => {
+            Driver::Parallel(Box::new(run.distribute_owner_columns(l, policy)?))
+        }
         Some(l) if incident_supports => {
             Driver::Parallel(Box::new(run.distribute_incident_supports(l, policy)?))
         }
@@ -365,6 +373,15 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                         || p.support_planes < 3 * p.support_vertices
                     {
                         return Err("invalid support census".into());
+                    }
+                    if owner_columns {
+                        let [sent, received, bytes] = p.column_exchange;
+                        if p.moment_faces != p.support_faces
+                            || (!p.incident_supports && p.column_exchange != [0; 3])
+                        {
+                            return Err("invalid owner-column census".into());
+                        }
+                        eprintln!("COLUMNS {rank} {step} {sent} {received} {bytes}");
                     }
                     eprintln!(
                         "MOMENTS {rank} {step} {} {} {} {}",

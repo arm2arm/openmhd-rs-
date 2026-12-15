@@ -76,8 +76,13 @@ largest rank retained 22,020 of 24,576 tensors over 16 ticks. Ordinals
 increased the single-tick peak. The small gas problem needed every
 moment. Preserve the dense comparison, independent route and pending
 restart checks. Use `--one-pair` on a shared eight-core allocation.
-Measure smaller indices and address the full geometry, global site
-directory, common state and rollback image before closing M3.
+The [owner-column exchange](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_COLUMNS.md)
+at `086abcb011` passed both serial comparisons and the pending restart.
+Append `--owner-columns` after `--incident-supports`. Use the runner at
+`17a5bc3a74`. Every remote-only tensor was eliminated, at a cost of
+10.59% more counted receive traffic for gas and 4.20% for the wave.
+Keep this path opt-in. Address the full geometry, global site directory,
+common state and rollback image before repeating the scaling study.
 
 ## Mixed-clock volume sweeps, 15 December 2026 UTC
 

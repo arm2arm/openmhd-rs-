@@ -17,7 +17,13 @@ use parallel::{
 };
 use stage::routing::{Delivery, Incident, Transport};
 
-type SweepAdapter<L> = (fn(&L) -> &dyn metric::SweepTransport, bool);
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Sweeps {
+    Volumes,
+    Incident,
+    Columns,
+}
+type SweepAdapter<L> = (fn(&L) -> &dyn metric::SweepTransport, Sweeps);
 
 /// A collective session. All ranks call the same methods in the same order.
 /// The layout is borrowed so a pending ledger cannot be accidentally used
@@ -531,7 +537,7 @@ impl MovingSteps3 {
             true,
             Delivery::LocalLloyd,
             Charge::Closes,
-            Some((|l| l, false)),
+            Some((|l| l, Sweeps::Volumes)),
         )
     }
 
@@ -550,7 +556,24 @@ impl MovingSteps3 {
             true,
             Delivery::LocalLloyd,
             Charge::Closes,
-            Some((|l| l, true)),
+            Some((|l| l, Sweeps::Incident)),
+        )
+    }
+
+    /// Assemble only owned projection rows on mixed topological steps.
+    /// Route the off-rank terms to the owners of the transpose columns.
+    pub fn distribute_owner_columns<L: parallel::reduction::Reductions>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter_with_charge(
+            layout,
+            policy,
+            true,
+            Delivery::LocalLloyd,
+            Charge::Closes,
+            Some((|l| l, Sweeps::Columns)),
         )
     }
 
@@ -576,7 +599,8 @@ impl MovingSteps3 {
         let mut setup = Encoder::new();
         setup.boolean(routed);
         setup.boolean(sweep_transport.is_some());
-        setup.boolean(sweep_transport.is_some_and(|(_, cut)| cut));
+        setup.boolean(sweep_transport.is_some_and(|(_, mode)| mode != Sweeps::Volumes));
+        setup.boolean(sweep_transport.is_some_and(|(_, mode)| mode == Sweeps::Columns));
         if sweep_transport.is_some() {
             setup.boolean(layout.peer_halos());
         }
@@ -653,7 +677,12 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
     pub fn advance(&mut self) -> Result<MovingEvent3> {
         let mut work = Work {
             sweeps: self.sweep_transport.map(|(adapt, _)| adapt(self.layout)),
-            incident_supports: self.sweep_transport.is_some_and(|(_, cut)| cut),
+            incident_supports: self
+                .sweep_transport
+                .is_some_and(|(_, mode)| mode != Sweeps::Volumes),
+            owner_columns: self
+                .sweep_transport
+                .is_some_and(|(_, mode)| mode == Sweeps::Columns),
             ..Work::default()
         };
         self.advance_using(&mut work)
@@ -668,7 +697,12 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
         let mut work = Work {
             team,
             sweeps: self.sweep_transport.map(|(adapt, _)| adapt(self.layout)),
-            incident_supports: self.sweep_transport.is_some_and(|(_, cut)| cut),
+            incident_supports: self
+                .sweep_transport
+                .is_some_and(|(_, mode)| mode != Sweeps::Volumes),
+            owner_columns: self
+                .sweep_transport
+                .is_some_and(|(_, mode)| mode == Sweeps::Columns),
             profile: Some(MovingProfile3::default()),
         };
         let event = self.advance_using(&mut work)?;

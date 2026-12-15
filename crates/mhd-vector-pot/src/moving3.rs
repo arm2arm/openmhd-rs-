@@ -467,6 +467,7 @@ struct MetricOwners<'a> {
     ids: &'a [usize],
     assembly: Option<FacePartition>,
     parent: Option<&'a SharedFaceCurl3>,
+    owner_columns: bool,
     local_linear: bool,
     synchronized: bool,
 }
@@ -651,6 +652,7 @@ impl Epoch {
                 ids,
                 &traces,
                 support.support_ordinals(),
+                support.support_ordinals().is_some() && owners.is_some_and(|m| m.owner_columns),
             )?;
             endpoints = Some(traces);
             (MagneticStage::local(&support, velocity, ids, field)?, None)

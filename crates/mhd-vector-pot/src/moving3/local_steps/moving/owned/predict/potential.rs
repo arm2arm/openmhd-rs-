@@ -130,8 +130,15 @@ mod tests {
         let product = HalfSpaceOracle3::try_supported_product(domain, &sites)?.unwrap();
         let geometry = product.geometry();
         let full = SharedFaceCurl3::from_validated(geometry)?;
-        let cut =
-            SharedFaceCurl3::for_cells(full.mesh().clone(), geometry, &full, &[0], &[9], None)?;
+        let cut = SharedFaceCurl3::for_cells(
+            full.mesh().clone(),
+            geometry,
+            &full,
+            &[0],
+            &[9],
+            None,
+            false,
+        )?;
         let n = sites.len();
         let mut owners = vec![1; n];
         owners[0] = 0;

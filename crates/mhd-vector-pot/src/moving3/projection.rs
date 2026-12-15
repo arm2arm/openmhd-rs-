@@ -2,6 +2,7 @@
 use super::*;
 use mhd_core::cross;
 
+mod columns;
 mod distributed;
 mod spectral;
 pub(super) use distributed::Partitioned;
@@ -11,6 +12,9 @@ pub(super) struct ScreenedCurl {
     // Full cell ordinals remain valid. Foreign row and column vectors
     // are empty on an intermediate owner-local operator.
     restricted: Option<Vec<usize>>,
+    // Before the caller thread exchanges off-rank coefficients, an owned
+    // assembly cannot be used for either a dense or partitioned solve.
+    pending: Option<Vec<BTreeMap<usize, Vec3>>>,
     rows: Vec<Vec<(usize, Vec3)>>,
     // Keep the copied coefficients next to their source row indices so each
     // transpose action can read a column sequentially in scatter order.
@@ -71,11 +75,14 @@ impl ScreenedCurl {
             }
             selected
         });
-        let relevant = mask.as_ref().map(|selected| {
-            (0..volumes.len())
-                .map(|k| op.owners(k).iter().any(|&i| selected[i]))
-                .collect::<Vec<_>>()
-        });
+        let relevant = mask
+            .as_ref()
+            .filter(|_| !op.owner_columns())
+            .map(|selected| {
+                (0..volumes.len())
+                    .map(|k| op.owners(k).iter().any(|&i| selected[i]))
+                    .collect::<Vec<_>>()
+            });
         let mut cell_rows = vec![BTreeMap::<usize, Vec3>::new(); volumes.len()];
         // Evaluate each shared-face row once. Accumulate its two oriented
         // contributions in face order, including across batch boundaries.
@@ -108,7 +115,10 @@ impl ScreenedCurl {
                 let f = &mesh.faces()[j];
                 for (i, oriented_area) in [(f.left, f.area), (right, -f.area)] {
                     for (&source, &weight) in &weights {
-                        if mask.as_ref().is_some_and(|keep| !keep[i] && !keep[source]) {
+                        if mask
+                            .as_ref()
+                            .is_some_and(|keep| !keep[i] && (op.owner_columns() || !keep[source]))
+                        {
                             continue;
                         }
                         let g = cell_rows[i].entry(source).or_default();
@@ -120,6 +130,24 @@ impl ScreenedCurl {
                 Ok(())
             },
         )?;
+        if op.owner_columns() {
+            return Ok(Self {
+                restricted: Some(
+                    indices
+                        .ok_or("owner columns require restricted projection rows")?
+                        .to_vec(),
+                ),
+                pending: Some(cell_rows),
+                volumes,
+                rows: Vec::new(),
+                transpose: Vec::new(),
+                diagonal: Vec::new(),
+                screen_scales: None,
+                periodic: None,
+                method,
+                require_true_residual: false,
+            });
+        }
         let mut operator = Self::finish(volumes, cell_rows, method, mask.as_deref())?;
         if let Some(ids) = indices {
             operator.restricted = Some(ids.to_vec());
@@ -218,6 +246,7 @@ impl ScreenedCurl {
         }
         Ok(Self {
             restricted: None,
+            pending: None,
             rows,
             transpose,
             volumes,
@@ -522,7 +551,7 @@ mod tests {
         assert!(scaled < 0.01 * original);
     }
 
-    fn shuffled_geometry(n: usize) -> SupportedGeometry3 {
+    pub(super) fn shuffled_geometry(n: usize) -> SupportedGeometry3 {
         let cells = n.pow(3);
         let sites: Vec<_> = (0..cells)
             .map(|owner| {
@@ -557,7 +586,7 @@ mod tests {
         let g = support.geometry();
         let full = SharedFaceCurl3::from_validated(g)?;
         let build = |ids: &[usize], traces: &[usize]| {
-            SharedFaceCurl3::for_cells(full.mesh().clone(), g, &full, ids, traces, None)
+            SharedFaceCurl3::for_cells(full.mesh().clone(), g, &full, ids, traces, None, false)
         };
         let n = g.cells().len();
         for bad in [&[n][..], &[5, 5], &[7, 6]] {
@@ -654,6 +683,7 @@ mod tests {
                     ids,
                     &ordinals,
                     Some(route),
+                    false,
                 )
             };
             let sparse = build(&incident)?;
@@ -693,6 +723,7 @@ mod tests {
                 ids,
                 &[],
                 Some(&incident),
+                false,
             )?;
             let screen = ScreenedCurl::assemble(&sparse, method, Some(ids))?;
             let b = sparse.partial_field(ids, &ordinals, &potentials)?;
