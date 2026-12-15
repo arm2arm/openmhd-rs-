@@ -1105,17 +1105,21 @@ fn moving_window_replaces_opening_rows_with_the_new_epoch() -> Result<()> {
     let opening = window::Start::take(old)?;
     assert!(previous.upgrade().is_none());
     assert!(stencils.upgrade().is_none());
-    let keys = Arc::downgrade(opening.origin.keys()?);
+    let keys = Arc::downgrade(&opening.origin.keys);
     assert!(
         opening
             .origin
-            .keys()?
+            .keys
             .matches(reference.epoch.magnetic.samples(), false)
     );
-    assert!(Arc::ptr_eq(
-        &support.upgrade().unwrap(),
-        &opening.origin.support
-    ));
+    assert!(support.upgrade().is_none());
+    assert!(
+        opening.origin.path.sites().iter().copied().eq(reference
+            .geometry()
+            .cells()
+            .iter()
+            .map(|c| c.generator))
+    );
     assert!(opening.input().stage(None).is_err());
     assert!(window::Input::from(&reference).origin().is_err());
     let dt = DT / 4.;
@@ -1129,7 +1133,6 @@ fn moving_window_replaces_opening_rows_with_the_new_epoch() -> Result<()> {
         origin: reference.origin,
         gauge: reference.gauge_offset,
     };
-    assert!(!Arc::ptr_eq(&opening.origin.support, &end.epoch.support));
     assert_ne!(end.gauge, [0.; 3]);
     let mut rebuilt = opening.finish(end);
     assert!(keys.upgrade().is_none());
@@ -1143,6 +1146,43 @@ fn moving_window_replaces_opening_rows_with_the_new_epoch() -> Result<()> {
     assert_eq!(
         rebuilt.checkpoint_bytes(b"next")?,
         reference.checkpoint_bytes(b"next")?
+    );
+    Ok(())
+}
+
+#[test]
+fn opening_sites_keep_the_original_lift_across_multiple_wraps() -> Result<()> {
+    let sim = cloud(false, false)?;
+    let path = GeneratorPath3::new(sim.geometry());
+    let mut velocity: BTreeMap<_, _> = path
+        .sites()
+        .iter()
+        .map(|g| (g.id, [4.25, -5.5, 0.125]))
+        .collect();
+    let team = parallel::RankTeam::new(NonZeroUsize::new(2).unwrap())?;
+    for dt in [0.125, 0.75, 1., 4.] {
+        let expected = generator_endpoints3(sim.geometry(), &velocity, dt)?;
+        let actual = team.install(|| path.endpoints(&velocity, dt))?;
+        assert_eq!(actual, expected);
+        if dt == 4. {
+            assert_eq!(actual[0].winding, Image3([17, -22, 0]));
+            assert_eq!(actual[0].position, [0.125, 0.125, 0.625]);
+        }
+    }
+    assert_eq!(
+        path.endpoints(&velocity, 0.),
+        Err(MeshStepError3::InvalidTimestep)
+    );
+    let first = path.sites()[0].id;
+    velocity.get_mut(&first).unwrap()[2] = f64::NAN;
+    assert_eq!(
+        path.endpoints(&velocity, 1.),
+        Err(MeshStepError3::NonFiniteVelocity(first))
+    );
+    velocity.remove(&first);
+    assert_eq!(
+        path.endpoints(&velocity, 1.),
+        Err(MeshStepError3::VelocityCatalogMismatch)
     );
     Ok(())
 }

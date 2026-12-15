@@ -3,6 +3,7 @@
 //! Faces have their own integration intervals, so correcting the volume alone
 //! would leave a spurious pressure force in a uniform flow on a rotating face.
 use super::*;
+mod support;
 
 /// Only numbers survive the communicator call. The mesh epochs and transport
 /// are borrowed for one tick, including after a change of ownership.
@@ -188,6 +189,8 @@ impl Sample {
 pub(super) struct MovingMetric {
     pub(super) epoch: Arc<Epoch>,
     indexed: bool,
+    // Previous lifted supports for newly subscribed faces only.
+    incoming: BTreeMap<usize, Vec<u8>>,
     pub(super) synchronous_planes: bool,
     integrals: Vec<Measure>,
     samples: Vec<Sample>,
@@ -203,6 +206,7 @@ impl MovingMetric {
         Ok(Self {
             epoch: Arc::clone(&sim.epoch),
             indexed,
+            incoming: BTreeMap::new(),
             synchronous_planes,
             integrals: vec![Measure::default(); n],
             samples,
@@ -224,22 +228,8 @@ impl MovingMetric {
         let end =
             Epoch::from_support_for(support, sim.velocity, sim.params.methods, None, targets)?;
         let origin = sim.origin()?;
-        if let Some(selected) = end.support.support_ordinals() {
-            let faces = &incident.ok_or("no incident support route")?.ordinals;
-            if selected != faces.as_slice() {
-                return Err("support and flux routes disagree".into());
-            }
-            origin.check_smooth_successor(&end)?;
-            if self.indexed
-                && !origin
-                    .support
-                    .same_incident_vertex_supports(&end.support, faces)?
-            {
-                return Err("rounded endpoint changed the certified vertex supports".into());
-            }
-        } else {
-            origin.check_path_successor(&end, self.indexed)?;
-        }
+        self.epoch.check_smooth_successor(&end, Some(origin))?;
+        self.check_supports(&end.support, incident)?;
         let a = self.epoch.support.geometry();
         let b = end.support.geometry();
         if a.faces().len() != b.faces().len() {
@@ -315,6 +305,7 @@ impl MovingMetric {
             }
         }
         self.epoch = Arc::new(end);
+        self.incoming.clear();
         Ok(())
     }
 

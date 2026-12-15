@@ -144,7 +144,7 @@ impl CellMap {
         let mut sites = Vec::with_capacity(bins.len());
         let mut ids = Encoder::new();
         for (i, c) in mesh.cells().iter().enumerate() {
-            if c.generator.id != t.start.origin.support.geometry().cells()[i].generator.id {
+            if c.generator.id != t.start.origin.path.sites()[i].id {
                 return Err("moving ledger lost its permanent cell order".into());
             }
             ids.u64(c.generator.id.entity().namespace());
@@ -885,8 +885,11 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             .iter()
             .filter(|&&i| old.owner[i] != rank)
             .count();
-        // All recipients validate both ledgers before either is installed.
-        if let Some((samples, measures)) = old.migrate_faces(self.layout, &t.h, &t.metric, &next)? {
+        // Stage every transfer before installing any part of the new cut.
+        let history = old.migrate_faces(self.layout, &t.h, &t.metric, &next)?;
+        t.metric
+            .migrate_supports(self.layout, &t.h, &old.owner, &next.owner)?;
+        if let Some((samples, measures)) = history {
             t.h.face_sample = samples;
             t.metric.replace(measures);
         }

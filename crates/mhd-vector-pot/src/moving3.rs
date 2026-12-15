@@ -502,86 +502,63 @@ struct StageGeometry<'a> {
     magnetic: &'a MagneticStage,
 }
 
-/// The path needs the opening geometry and stencils for the whole
-/// window. Its screen, rate rows and reconstruction operators can be
-/// released after the first drift, even when the opening cut changes.
-enum PathSamples {
-    Resident(Arc<SharedFaceCurl3>),
-    Window(Arc<StencilKeys3>),
-}
-
+/// Only the generator path and quadratic sample identities refer to the
+/// opening epoch. The metric already holds the last accepted geometry.
 struct PathStart {
-    support: Arc<SupportedGeometry3>,
-    samples: PathSamples,
+    path: GeneratorPath3,
+    keys: Arc<StencilKeys3>,
     smooth_cutoff: bool,
-}
-
-impl From<&Epoch> for PathStart {
-    fn from(start: &Epoch) -> Self {
-        Self {
-            support: Arc::clone(&start.support),
-            samples: PathSamples::Resident(Arc::clone(start.magnetic.shared_samples())),
-            smooth_cutoff: start.magnetic.has_smooth_sample_cutoff(),
-        }
-    }
 }
 
 impl PathStart {
     fn for_window(start: &Epoch) -> Result<Self> {
         Ok(Self {
-            support: Arc::clone(&start.support),
-            samples: PathSamples::Window(start.magnetic.samples().stencil_keys()?),
+            path: GeneratorPath3::new(start.support.geometry()),
+            keys: start.magnetic.samples().stencil_keys()?,
             smooth_cutoff: start.magnetic.has_smooth_sample_cutoff(),
         })
     }
+}
 
-    fn keys(&self) -> Result<&Arc<StencilKeys3>> {
-        match &self.samples {
-            PathSamples::Window(keys) => Ok(keys),
-            PathSamples::Resident(_) => Err("expected window stencil keys".into()),
-        }
-    }
-
-    fn check_path_successor(&self, end: &Epoch, indexed: bool) -> Result<()> {
-        self.check_smooth_successor(end)?;
-        if indexed && !self.support.same_periodic_vertex_supports(&end.support)? {
-            return Err("rounded endpoint changed the certified vertex supports".into());
-        }
-        Ok(())
-    }
-
-    fn check_smooth_successor(&self, next: &Epoch) -> Result<()> {
+impl Epoch {
+    /// Face keys include the trajectory image. Equality is transitive over
+    /// accepted drifts. Compare the stencil with the original samples even
+    /// when the previous rank stored only selected derivatives.
+    fn check_smooth_successor(&self, next: &Epoch, window: Option<&PathStart>) -> Result<()> {
         let old = self.support.geometry();
         let new = next.support.geometry();
-        if !old
-            .cells()
-            .iter()
-            .map(|c| c.generator.id)
-            .eq(new.cells().iter().map(|c| c.generator.id))
+        if old.domain() != new.domain() || window.is_some_and(|s| s.path.domain() != new.domain()) {
+            return Err("domain changed on smooth path".into());
+        }
+        let ids = || new.cells().iter().map(|c| c.generator.id);
+        if old.cells().iter().map(|c| c.generator.id).ne(ids())
+            || window.is_some_and(|s| s.path.sites().iter().map(|g| g.id).ne(ids()))
         {
             return Err("cell owners changed on smooth path".into());
         }
-        if !old
+        if old
             .faces()
             .iter()
             .map(|f| f.key)
-            .eq(new.faces().iter().map(|f| f.key))
+            .ne(new.faces().iter().map(|f| f.key))
         {
             return Err("face keys changed on smooth path".into());
         }
-        let smooth = self.smooth_cutoff && next.magnetic.has_smooth_sample_cutoff();
-        let same = match &self.samples {
-            PathSamples::Resident(full) => full.same_stencils(next.magnetic.samples(), smooth),
-            PathSamples::Window(keys) => keys.matches(next.magnetic.samples(), smooth),
+        let smooth = next.magnetic.has_smooth_sample_cutoff();
+        let samples = next.magnetic.samples();
+        let same = match window {
+            Some(start) => start.keys.matches(samples, smooth && start.smooth_cutoff),
+            None => self
+                .magnetic
+                .samples()
+                .same_stencils(samples, smooth && self.magnetic.has_smooth_sample_cutoff()),
         };
         if !same {
             return Err("quadratic fit support changed on smooth path".into());
         }
         Ok(())
     }
-}
 
-impl Epoch {
     fn stage_geometry(&self, side: DepartureSide3) -> StageGeometry<'_> {
         let magnetic = match (&self.incoming, side) {
             (Some(incoming), DepartureSide3::Past) => incoming,
@@ -2079,7 +2056,16 @@ impl PeriodicMhd3 {
     }
 
     fn check_smooth_epoch(&self, end: &Epoch, indexed: bool) -> Result<()> {
-        PathStart::from(self.epoch.as_ref()).check_path_successor(end, indexed)
+        self.epoch.check_smooth_successor(end, None)?;
+        if indexed
+            && !self
+                .epoch
+                .support
+                .same_periodic_vertex_supports(&end.support)?
+        {
+            return Err("rounded endpoint changed the certified vertex supports".into());
+        }
+        Ok(())
     }
 
     fn step_observing<const FINITE_ENDPOINT: bool, T>(

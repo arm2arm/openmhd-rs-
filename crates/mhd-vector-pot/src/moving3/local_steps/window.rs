@@ -26,7 +26,7 @@ impl From<&PeriodicMhd3> for Parameters {
     }
 }
 
-/// A moving trial keeps its opening support and velocities. The cell IDs and
+/// A moving trial keeps its opening sites and velocities. The cell IDs and
 /// original coordinates are needed to certify the path at every fine tick.
 pub(super) struct Start {
     params: Parameters,
@@ -64,7 +64,7 @@ impl Input<'_> {
     pub(super) fn origin(&self) -> Result<&PathStart> {
         match self.geometry {
             Geometry::Moving(start) => Ok(start),
-            Geometry::Stationary(_) => Err("moving path requires its opening support".into()),
+            Geometry::Stationary(_) => Err("moving path requires its opening sites".into()),
         }
     }
 
