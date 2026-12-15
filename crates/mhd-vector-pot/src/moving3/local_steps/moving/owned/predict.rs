@@ -1,5 +1,6 @@
 //! Mixed-window gas and magnetic predictors. Only the synchronized parent
 //! requires every field on every rank in the potential halo mode.
+mod mean;
 mod potential;
 use super::*;
 use crate::auxiliary3::{SmoothVelocity3, VelocitySample3};
@@ -17,6 +18,7 @@ pub(in super::super::super) struct Prediction {
     pub closure: Closure,
     pub minima: [f64; 2],
     pub potential_plan: std::time::Duration,
+    pub mean_rows: [usize; 2],
 }
 
 fn agreed<T>(layout: &dyn Transport, value: Result<T>) -> Result<T> {
@@ -226,6 +228,7 @@ struct FieldRequest<'a> {
     plan: &'a HaloPlan,
     tick: u32,
     root: usize,
+    partitioned_time: Option<f64>,
     team: Option<&'a parallel::RankTeam>,
 }
 
@@ -243,19 +246,20 @@ impl CellMap {
         }
     }
     /// Evaluate each physical curl row once, in reference face order.
-    /// The rotating fold rank additionally checks the full harmonic mean.
+    /// The mean check uses a single rotating rank or contiguous intervals.
     fn local_field(
         &self,
         layout: &dyn Transport,
         epoch: &Epoch,
         model: &Model3,
         request: FieldRequest<'_>,
-    ) -> Result<Vec<Vec3>> {
+    ) -> Result<(Vec<Vec3>, [usize; 2])> {
         let FieldRequest {
             stencil,
             plan,
             tick,
             root,
+            partitioned_time,
             team,
         } = request;
         let n = self.owner.len();
@@ -274,11 +278,20 @@ impl CellMap {
                 .partial_field(&epoch.support, indices, slots, &stencil.a)
         });
         let predicted = agreed(layout, predicted)?;
+        let ranks = layout.rank_count().get();
+        let split = if let Some(time) = partitioned_time {
+            plan.validate(ranks)?;
+            Some((mean::Review::new(plan, ranks, root), time))
+        } else {
+            None
+        };
         let needs = (0..n).flat_map(|i| {
             plan.receivers(i)
                 .iter()
                 .copied()
-                .chain(std::iter::once(root))
+                .chain([split
+                    .as_ref()
+                    .map_or(root, |(review, _)| review.receiver(i))])
                 .map(move |r| (i, r))
         });
         let delivery = HaloPlan::new(self.owner.clone(), needs)?;
@@ -288,14 +301,22 @@ impl CellMap {
             Ok([i as f64, f64::from(tick), x, y, z])
         })?;
         let fields = (|| -> Result<_> {
-            let review = layout.local_rank() == root;
-            if rows.len() != if review { n } else { stencil.gas.len() } {
-                return Err("wrong magnetic prediction count".into());
+            let rank = layout.local_rank();
+            let review = split.is_none() && rank == root;
+            let expected = split
+                .as_ref()
+                .map_or(if review { n } else { stencil.gas.len() }, |(s, _)| {
+                    s.count(rank)
+                });
+            let mut checked = 0;
+            if split.is_none() && rows.len() != expected {
+                return Err("wrong magnetic prediction coverage".into());
             }
             let mut field = Vec::with_capacity(stencil.gas.len());
             let mut all = Vec::new();
-            for (i, r) in rows {
+            for (&i, r) in &rows {
                 if i >= n
+                    || (split.is_some() && !delivery.wanted(i, rank))
                     || r[0] != i as f64
                     || r[1] != f64::from(tick)
                     || !r.iter().all(|x| x.is_finite())
@@ -305,6 +326,11 @@ impl CellMap {
                 let b = [r[2], r[3], r[4]];
                 if review {
                     all.push(b);
+                } else if split
+                    .as_ref()
+                    .is_some_and(|(review, _)| review.receiver(i) == rank)
+                {
+                    checked += 1;
                 }
                 if plan.wanted(i, layout.local_rank()) {
                     field.push(b);
@@ -316,9 +342,17 @@ impl CellMap {
             if review {
                 epoch.check_mean(model, &all)?;
             }
-            Ok(field)
+            if split.is_some() && checked != expected {
+                return Err("missing ordered magnetic field row".into());
+            }
+            let counts = [checked + all.len(), rows.len() - field.len()];
+            Ok((field, counts))
         })();
-        agreed(layout, fields)
+        let fields = agreed(layout, fields)?;
+        if let Some((review, time)) = split {
+            review.check(layout, epoch, model, (tick, time), &rows)?;
+        }
+        Ok(fields)
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -333,6 +367,7 @@ impl CellMap {
         dt: f64,
         distributed_field: bool,
         local_potential: bool,
+        partitioned_time: Option<f64>,
         team: Option<&parallel::RankTeam>,
     ) -> Result<Prediction> {
         let mesh = epoch.magnetic.samples().mesh();
@@ -359,7 +394,7 @@ impl CellMap {
         };
         let stride = h.clock.ticks() >> (h.schedule.finest + 1);
         let root = (tick / stride - 1) as usize % layout.rank_count().get();
-        let b = if distributed_field {
+        let (b, mean_rows) = if distributed_field {
             self.local_field(
                 layout,
                 epoch,
@@ -369,6 +404,7 @@ impl CellMap {
                     plan: &plan,
                     tick,
                     root,
+                    partitioned_time,
                     team,
                 },
             )?
@@ -377,7 +413,7 @@ impl CellMap {
                 epoch.magnetic_field(model.mean_field, stencil.a.iter().copied())
             })?;
             epoch.check_mean(model, &full)?;
-            stencil.gas.iter().map(|&i| full[i]).collect()
+            (stencil.gas.iter().map(|&i| full[i]).collect(), [0; 2])
         };
         let rows = layout.predict_gas(&plan, &|i| {
             let s = self.slot[i].ok_or("gas row requested from non-owner")?;
@@ -459,6 +495,7 @@ impl CellMap {
             },
             minima,
             potential_plan,
+            mean_rows,
         })
     }
 }

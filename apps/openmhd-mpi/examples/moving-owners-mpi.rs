@@ -94,6 +94,11 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         return Err("--owner-lloyd requires --owner-columns".into());
     }
     let args = if owner_lloyd { &args[1..] } else { args };
+    let split_mean = args.first().is_some_and(|s| s == "--split-mean");
+    if split_mean && !owner_lloyd {
+        return Err("--split-mean requires --owner-lloyd".into());
+    }
+    let args = if split_mean { &args[1..] } else { args };
     if clip && (layout.is_none() || args.get(5).map(String::as_str) != Some("assembly")) {
         return Err(
             "--clip, --window, --fits, --linear, --potential and --peers require the MPI assembly comparison".into(),
@@ -220,6 +225,9 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             run.distribute_assembly_work(l, policy.ok_or("missing work policy")?)?,
         )),
         Some(l) if assembly => Driver::Parallel(Box::new(run.distribute_assembly(l, policy)?)),
+        Some(l) if split_mean => {
+            Driver::Parallel(Box::new(run.distribute_partitioned_mean(l, policy)?))
+        }
         Some(l) if owner_lloyd => {
             Driver::Parallel(Box::new(run.distribute_owner_lloyd(l, policy)?))
         }
@@ -367,6 +375,8 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                 p.path_proof.as_secs_f64()
             );
             if owner_lloyd {
+                let [checked, extra] = p.mean_rows;
+                eprintln!("MEAN {rank} {step} {checked} {extra}");
                 eprintln!(
                     "PREDICTED {rank} {step} {} {} {}",
                     p.owner_rebuilds, p.peak_prediction_sites, p.prediction_retries

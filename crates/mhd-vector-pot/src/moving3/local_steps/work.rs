@@ -46,6 +46,8 @@ pub struct MovingProfile3 {
     pub prediction: Duration,
     /// Portion of prediction building potential and cleaning subscriptions.
     pub potential_plan: Duration,
+    /// Rows checked for the mean and additional rows beyond the local gas stencil.
+    pub mean_rows: [usize; 2],
     /// Portion of rates spent constructing the partitioned correction,
     /// including scale checks and all repeated exchange plans.
     pub projection_setup: Duration,
@@ -109,6 +111,7 @@ pub struct MovingProfile3 {
 pub(super) struct Work<'a> {
     pub sweeps: Option<&'a dyn metric::SweepTransport>,
     pub owner_lloyd: bool,
+    pub partitioned_mean: bool,
     pub owner_columns: bool,
     pub incident_supports: bool,
     pub team: Option<&'a parallel::RankTeam>,
