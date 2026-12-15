@@ -14,7 +14,7 @@ SOURCE = "5eab34d728b72641e19dcdc281216a27bcf7d9e6"
 SUPPORT_SOURCE = "b67b59d9ca78d0e652088079f446a4f02f618a81"
 MOMENT_SOURCE = "6849bed3884c55826eec441c683dd15043e58b6a"
 COLUMN_SOURCE = "086abcb011bb057d9429e8edc63f80186d03a087"
-LLOYD_SOURCE = "f7c97dbd8b8c19a72f75784ecfc9905aa505ae24"
+LLOYD_SOURCE = "9a033e0c8d5b0440c229c282891ec1686e75a701"
 REVISIONS = (SOURCE, SUPPORT_SOURCE, MOMENT_SOURCE, COLUMN_SOURCE, LLOYD_SOURCE)
 ORDER = {"gas": ["serial"], "s8": ["serial"], "prefix": ["prefix"], "restart": ["restart"],
          "irregular": ["shared", "incident"], "small": ["incident", "shared"]}
