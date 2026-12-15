@@ -145,7 +145,30 @@ fn check(magnetic: MagneticReconstruction3, dt: f64, amplitude: f64) {
         wrong_stencil_error = wrong_stencil_error.max((measured - wrong).abs());
     }
 
-    let (report, predicted) = evolved.step_with_predictor(dt).unwrap();
+    assert!(evolved.gauge_rates(f64::NAN, None).is_err());
+    let first = evolved.gauge_rates(dt, None).unwrap();
+    let (report, mut predicted) = evolved.step_with_predictor(dt).unwrap();
+    let second = evolved.gauge_rates(dt, Some(&predicted)).unwrap();
+    assert_eq!(first.len(), before.len());
+    assert_eq!(second.len(), before.len());
+    for (i, start) in before.iter().enumerate() {
+        for k in 0..3 {
+            let a = first[i];
+            let b = second[i];
+            let euler = start.potential[k] + dt * a.raw[k] + a.correction[k];
+            let heun = start.potential[k]
+                + 0.5 * dt * (a.raw[k] + b.raw[k])
+                + 0.5 * a.correction[k]
+                + b.correction[k];
+            assert!((euler - predicted.cells[i].potential[k]).abs() <= TOLERANCE);
+            assert!((heun - evolved.cells()[i].potential[k]).abs() <= TOLERANCE);
+            assert!((a.guide_cleaning[k] - cleaning_gradient[i][k]).abs() <= TOLERANCE);
+        }
+    }
+    let field = predicted.field[0];
+    predicted.field[0][0] += 1.;
+    assert!(evolved.gauge_rates(dt, Some(&predicted)).is_err());
+    predicted.field[0] = field;
     let finish = OperatorMesh3::from_validated(evolved.geometry()).unwrap();
     let endpoint_fits = MetricSupport3::new(&finish).unwrap();
     let mut predictor_error = 0.0_f64;
