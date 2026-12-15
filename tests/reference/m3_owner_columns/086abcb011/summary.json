@@ -1,0 +1,613 @@
+{
+  "gas": {
+    "serial": {
+      "advance": 129.982908142,
+      "received_bytes": 0,
+      "max_rows": 64,
+      "halo_bytes": 0
+    }
+  },
+  "s8": {
+    "serial": {
+      "advance": 5.484021125,
+      "received_bytes": 0,
+      "max_rows": 512,
+      "halo_bytes": 0
+    }
+  },
+  "prefix": {
+    "prefix": {
+      "advance": 14.018601811,
+      "received_bytes": 989792,
+      "max_rows": 64,
+      "halo_bytes": 6144,
+      "prediction_bytes": 139792,
+      "motion_s": 2.037277781,
+      "wall_s": 18.37412543600658,
+      "global_faces": [
+        1074
+      ],
+      "resident_cells": [
+        64,
+        64
+      ],
+      "incident_faces": [
+        700,
+        674
+      ],
+      "imported": [
+        64,
+        64
+      ],
+      "peer_bytes": [
+        53824,
+        56112
+      ],
+      "path_rows_per_rank": 1,
+      "transport_rows": [
+        8362,
+        13422
+      ],
+      "path_bytes": 116,
+      "path_checks": 64,
+      "swept": 1074,
+      "retained": [
+        584,
+        834
+      ],
+      "sweep_ns": 3791553,
+      "mixed_ticks": 2,
+      "support_faces": [
+        584,
+        834
+      ],
+      "vertices": [
+        3014,
+        4322
+      ],
+      "planes": [
+        9042,
+        12966
+      ],
+      "polygon_rates": [
+        584,
+        834
+      ],
+      "moment_faces": [
+        584,
+        834
+      ],
+      "transpose_only": [
+        0,
+        0
+      ],
+      "sent_entries": [
+        1920,
+        1920
+      ],
+      "received_entries": [
+        1920,
+        1920
+      ],
+      "column_bytes": [
+        77072,
+        77072
+      ]
+    }
+  },
+  "restart": {
+    "restart": {
+      "advance": 15.29542724,
+      "received_bytes": 13094472,
+      "max_rows": 64,
+      "halo_bytes": 92160,
+      "prediction_bytes": 1185432,
+      "motion_s": 1.6867961809999998,
+      "wall_s": 48.483680731005734,
+      "global_faces": [
+        1074,
+        1074,
+        1074
+      ],
+      "resident_cells": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "incident_faces": [
+        1236,
+        1224,
+        1146,
+        1194
+      ],
+      "imported": [
+        264,
+        264,
+        264,
+        264
+      ],
+      "peer_bytes": [
+        227064,
+        228648,
+        231552,
+        229176
+      ],
+      "path_rows_per_rank": 3,
+      "transport_rows": [
+        22408,
+        21511,
+        28687,
+        41006
+      ],
+      "path_bytes": 2088,
+      "path_checks": 192,
+      "swept": 7518,
+      "retained": [
+        2310,
+        2324,
+        2744,
+        3948
+      ],
+      "sweep_ns": 24315558,
+      "mixed_ticks": 10,
+      "support_faces": [
+        3798,
+        3808,
+        4108,
+        4968
+      ],
+      "vertices": [
+        19902,
+        19922,
+        21462,
+        25882
+      ],
+      "planes": [
+        59706,
+        59766,
+        64386,
+        77646
+      ],
+      "polygon_rates": [
+        3798,
+        3808,
+        4108,
+        4968
+      ],
+      "pending": 32,
+      "moment_faces": [
+        3798,
+        3808,
+        4108,
+        4968
+      ],
+      "transpose_only": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sent_entries": [
+        6240,
+        6240,
+        7680,
+        9600
+      ],
+      "received_entries": [
+        6240,
+        6240,
+        7680,
+        9600
+      ],
+      "column_bytes": [
+        253680,
+        253680,
+        311280,
+        388080
+      ]
+    }
+  },
+  "irregular": {
+    "shared": {
+      "advance": 19.242646932,
+      "received_bytes": 13689316,
+      "max_rows": 64,
+      "halo_bytes": 110592,
+      "prediction_bytes": 1580576,
+      "motion_s": 2.286763154,
+      "wall_s": 23.95432325801812,
+      "global_faces": [
+        1074,
+        1074,
+        1074,
+        1074
+      ],
+      "resident_cells": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "incident_faces": [
+        1648,
+        1632,
+        1528,
+        1592
+      ],
+      "imported": [
+        352,
+        352,
+        352,
+        352
+      ],
+      "peer_bytes": [
+        302752,
+        304864,
+        308736,
+        305568
+      ],
+      "path_rows_per_rank": 4,
+      "transport_rows": [
+        26400,
+        25500,
+        33792,
+        48512
+      ],
+      "path_bytes": 2784,
+      "path_checks": 256,
+      "swept": 8592,
+      "retained": [
+        2640,
+        2656,
+        3136,
+        4512
+      ],
+      "sweep_ns": 27570652,
+      "mixed_ticks": 12,
+      "support_faces": [
+        4128,
+        4140,
+        4500,
+        5532
+      ],
+      "vertices": [
+        21612,
+        21636,
+        23484,
+        28788
+      ],
+      "planes": [
+        64836,
+        64908,
+        70452,
+        86364
+      ],
+      "polygon_rates": [
+        4128,
+        4140,
+        4500,
+        5532
+      ],
+      "moment_faces": [
+        8592,
+        8592,
+        8592,
+        8592
+      ],
+      "transpose_only": [
+        4464,
+        4452,
+        4092,
+        3060
+      ]
+    },
+    "incident": {
+      "advance": 19.446966349,
+      "received_bytes": 15138532,
+      "max_rows": 64,
+      "halo_bytes": 110592,
+      "prediction_bytes": 1580576,
+      "motion_s": 2.501975423,
+      "wall_s": 24.101302438997664,
+      "global_faces": [
+        1074,
+        1074,
+        1074,
+        1074
+      ],
+      "resident_cells": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "incident_faces": [
+        1648,
+        1632,
+        1528,
+        1592
+      ],
+      "imported": [
+        352,
+        352,
+        352,
+        352
+      ],
+      "peer_bytes": [
+        302752,
+        304864,
+        308736,
+        305568
+      ],
+      "path_rows_per_rank": 4,
+      "transport_rows": [
+        26400,
+        25500,
+        33792,
+        48512
+      ],
+      "path_bytes": 2784,
+      "path_checks": 256,
+      "swept": 8592,
+      "retained": [
+        2640,
+        2656,
+        3136,
+        4512
+      ],
+      "sweep_ns": 27069288,
+      "mixed_ticks": 12,
+      "support_faces": [
+        4128,
+        4140,
+        4500,
+        5532
+      ],
+      "vertices": [
+        21612,
+        21636,
+        23484,
+        28788
+      ],
+      "planes": [
+        64836,
+        64908,
+        70452,
+        86364
+      ],
+      "polygon_rates": [
+        4128,
+        4140,
+        4500,
+        5532
+      ],
+      "moment_faces": [
+        4128,
+        4140,
+        4500,
+        5532
+      ],
+      "transpose_only": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sent_entries": [
+        7488,
+        7488,
+        9216,
+        11520
+      ],
+      "received_entries": [
+        7488,
+        7488,
+        9216,
+        11520
+      ],
+      "column_bytes": [
+        304416,
+        304416,
+        373536,
+        465696
+      ]
+    }
+  },
+  "small": {
+    "incident": {
+      "advance": 2.721177526,
+      "received_bytes": 152319732,
+      "max_rows": 512,
+      "halo_bytes": 876384,
+      "prediction_bytes": 0,
+      "motion_s": 0.0005591039999999999,
+      "wall_s": 5.876681758003542,
+      "global_faces": [],
+      "resident_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "incident_faces": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "imported": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "peer_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "path_rows_per_rank": 0,
+      "transport_rows": [
+        1453175,
+        1118288,
+        1098379,
+        1391748
+      ],
+      "path_bytes": 0,
+      "path_checks": 0,
+      "swept": 24576,
+      "retained": [
+        8064,
+        6400,
+        6400,
+        8064
+      ],
+      "sweep_ns": 94323782,
+      "mixed_ticks": 12,
+      "support_faces": [
+        12192,
+        10944,
+        10944,
+        12192
+      ],
+      "vertices": [
+        48768,
+        43776,
+        43776,
+        48768
+      ],
+      "planes": [
+        341376,
+        306432,
+        306432,
+        341376
+      ],
+      "polygon_rates": [
+        12192,
+        10944,
+        10944,
+        12192
+      ],
+      "moment_faces": [
+        12192,
+        10944,
+        10944,
+        12192
+      ],
+      "transpose_only": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sent_entries": [
+        40464,
+        36096,
+        36096,
+        40464
+      ],
+      "received_entries": [
+        40464,
+        36096,
+        36096,
+        40464
+      ],
+      "column_bytes": [
+        1623456,
+        1448736,
+        1448736,
+        1623456
+      ]
+    },
+    "shared": {
+      "advance": 2.662571227,
+      "received_bytes": 146174196,
+      "max_rows": 512,
+      "halo_bytes": 876384,
+      "prediction_bytes": 0,
+      "motion_s": 0.000536896,
+      "wall_s": 5.823306173988385,
+      "global_faces": [],
+      "resident_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "incident_faces": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "imported": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "peer_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "path_rows_per_rank": 0,
+      "transport_rows": [
+        1453175,
+        1118288,
+        1098379,
+        1391748
+      ],
+      "path_bytes": 0,
+      "path_checks": 0,
+      "swept": 24576,
+      "retained": [
+        8064,
+        6400,
+        6400,
+        8064
+      ],
+      "sweep_ns": 99300867,
+      "mixed_ticks": 12,
+      "support_faces": [
+        12192,
+        10944,
+        10944,
+        12192
+      ],
+      "vertices": [
+        48768,
+        43776,
+        43776,
+        48768
+      ],
+      "planes": [
+        341376,
+        306432,
+        306432,
+        341376
+      ],
+      "polygon_rates": [
+        12192,
+        10944,
+        10944,
+        12192
+      ],
+      "moment_faces": [
+        22020,
+        21336,
+        21336,
+        22020
+      ],
+      "transpose_only": [
+        9828,
+        10392,
+        10392,
+        9828
+      ]
+    }
+  }
+}
