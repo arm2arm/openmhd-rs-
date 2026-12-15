@@ -73,3 +73,40 @@ accepted geometry and retains a synchronized parent. A complete
 moving step must use distributed site discovery and avoid gathering
 the remaining state. Measuring strong and weak scaling of that
 integrated path on multiple nodes remains part of M3.
+
+## Two-node timings
+
+The 16³ switching wave took longer with the restricted polygon
+derivatives in all six matched pairs. Job 5111 supplied the two
+serial references. Slurm jobs 5113 and 5114 each ran three pairs in
+alternating order on eight unshared physical cores across two nodes.
+The control used `2284f482af` and the trial used `5f8ad5b501` with
+the same local rollback, clock and partition settings.
+
+The table reports separate medians for elapsed time, the slowest
+rank's internal clock, the largest per-rank resident set and total
+received bytes. Times include the complete 16-tick driver run for
+the elapsed column. Both builds reproduced their own native serial
+checkpoints and matched on all 688,594 compared payload bytes.
+
+| MPI × workers | Build | Elapsed s | Rank s | Peak KiB | Bytes received |
+|---|---|---:|---:|---:|---:|
+| 4 × 2 | control | 27.705 | 20.990 | 434,860 | 2,121,866,288 |
+| 4 × 2 | trial | 28.304 | 21.395 | 433,924 | 2,121,866,288 |
+| 8 × 1 | control | 33.898 | 26.969 | 334,836 | 3,341,951,040 |
+| 8 × 1 | trial | 34.744 | 27.716 | 335,356 | 3,341,951,040 |
+
+| MPI × workers | Paired elapsed change | Paired rank change | Paired peak change |
+|---|---|---|---|
+| 4 × 2 | +2.354%, +1.620%, +2.341% | +2.468%, +1.750%, +2.942% | -0.243%, -0.215%, -0.204% |
+| 8 × 1 | +2.704%, +2.239%, +2.847% | +2.978%, +2.558%, +3.040% | +0.289%, -0.043%, +0.166% |
+
+The median elapsed times increased by 2.16% and 2.50%. Traffic was
+unchanged and peak memory differed by less than 0.3% in either
+direction. The savings in derivative count do not establish an
+end-to-end speedup. Profile allocation and lookup costs before
+extending this result to larger meshes. Both layouts used eight
+cores, so this comparison cannot establish strong or weak scaling.
+
+[Recorded runs](../../../../../../tests/reference/m3_synchronized_polygons/5f8ad5b501/README.md#two-node-timings)
+include the rank bindings and polygon counts.
