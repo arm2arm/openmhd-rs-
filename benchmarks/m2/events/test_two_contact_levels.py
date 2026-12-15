@@ -1,13 +1,34 @@
 """Failure controls for the two-contact area and convergence criteria."""
 from fractions import Fraction as F
+import gzip
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
+from check_two_contact_clock import review
 from check_two_contact_levels import check_sample, trends
-from two_contacts import arguments, literal
+from two_contacts import arguments, literal, reference
+from s20_reference import encode
 
 
 class TwoContactLevels(unittest.TestCase):
+    def test_registered_clock_and_rejection_controls(self):
+        archive = Path(__file__).resolve().parents[3] / "tests/reference/m2c_oblique_wave/two-contact-clock-20261215"
+        binary = "ac89908c09c46219dace55cd4e45be706a77e73b483f1c10cd28908fed697f85"
+        params = ["--two-contacts", "--certify-event-windows", "120000", "100000", "50000000", "128"]
+        with TemporaryDirectory() as work:
+            folder = Path(work)
+            (folder/"reference").mkdir()
+            (folder/"native.json").write_bytes((archive/"native.json").read_bytes())
+            (folder/"clock.raw").write_bytes(gzip.decompress((archive/"clock.raw.gz").read_bytes()))
+            data = literal()
+            for name, result in (("literal", data), ("arguments", arguments(data)), ("reference", reference(data))):
+                (folder/"reference"/(name+".json")).write_bytes(encode(result))
+            result = review(folder, binary, params, test=True)
+        self.assertEqual(encode(result), (archive/"review.json").read_bytes())
+        self.assertEqual(result["target_ticks"], [349525, 350549])
+        self.assertEqual(result["rounded_witnesses"], 1066)
+
     def test_tiny_area_presence_and_magnitude(self):
         tiny = F(1, 10**17)
         check_sample(tiny, tiny**2)
