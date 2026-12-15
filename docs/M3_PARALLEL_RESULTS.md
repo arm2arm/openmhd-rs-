@@ -146,6 +146,14 @@ matched. The median peak process memory fell 4.98% with four ranks
 and 7.43% with eight. All three eight-rank pairs ran faster. One
 four-rank pair ran slower.
 
+The [initial generator path](../benchmarks/m4/moving-bins/owners/scaling/compact/WINDOW_GEOMETRY.md) replaces the full opening
+tessellation after the first drift with local rollback. At 16³,
+median peak process memory rose 0.38% on four ranks and fell 1.69%
+on eight. At 4³, moving prior vertex records during a rejected
+attempt and four committed changes added 438,120 bytes on three
+ranks and 1,635,960 on eight. All native endpoints matched serial.
+The active geometry and synchronized state remain global.
+
 ## Parallel work to complete M3
 
 M3 has one open roadmap item covering several code paths. The current

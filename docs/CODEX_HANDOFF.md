@@ -152,6 +152,17 @@ local rollback fell 4.98% and 7.43% on four and eight ranks. A
 resident parent can still hold the complete original coefficients.
 The next target is the lifetime of the initial mesh support.
 
+## Generator paths and changes of ownership, 15 December 2026 UTC
+
+The [moving-geometry comparison](../benchmarks/m4/moving-bins/owners/scaling/compact/WINDOW_GEOMETRY.md) releases the original
+tessellation with local rollback. The current incident owners check
+adjacent vertex supports and transfer missing records on cut changes.
+Job 5025 passed 206 checks including the per-rank cost of rejection
+and retry. The 16³ wave kept traffic constant. The 4³ irregular test
+added 3.20% and 4.36% to application receive totals on three and
+eight ranks. Preserve the rejection and pending restart controls
+when reducing the replicated live mesh.
+
 ## Mixed-tick gas reduction, 15 December 2026 UTC
 
 The opt-in [gas reduction](../benchmarks/m4/moving-bins/owners/scaling/compact/GAS_FOLD.md) adds
