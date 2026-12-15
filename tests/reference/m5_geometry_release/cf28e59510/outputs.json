@@ -1,0 +1,12 @@
+{
+  "bounded_h1024": "\nrunning 1 test\ntest bounded_h1024 ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.14s\n\n",
+  "bounded_h128": "\nrunning 1 test\ntest bounded_h128 ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.14s\n\n",
+  "bounded_h256": "\nrunning 1 test\ntest bounded_h256 ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.14s\n\n",
+  "bounded_h512": "\nrunning 1 test\ntest bounded_h512 ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.14s\n\n",
+  "periodic_h1024": "\nrunning 1 test\ntest periodic_h1024 ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.63s\n\n",
+  "periodic_h128": "\nrunning 1 test\ntest periodic_h128 ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.62s\n\n",
+  "periodic_h256": "\nrunning 1 test\ntest periodic_h256 ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.62s\n\n",
+  "periodic_h512": "\nrunning 1 test\ntest periodic_h512 ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.61s\n\n",
+  "rigid_4_cubed_multiple_wraps": "\nrunning 1 test\ntest rigid_4_cubed_multiple_wraps ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.40s\n\n",
+  "rigid_8_cubed_multiple_wraps": "\nrunning 1 test\ntest rigid_8_cubed_multiple_wraps ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 16.88s\n\n"
+}

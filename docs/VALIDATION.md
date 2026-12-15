@@ -100,6 +100,12 @@ for each case and repeat the joint restart at the same physical time.
 
 The [historical HLL completion study](M1_HLL_RESULTS.md) passes the complete loop/shock/vortex packet but fails irregular-wave convergence; the matched profile also fails irregular-wave convergence. The compact derivative experiment also fails wave order (1.64016) and two standing-wave boost pairs.
 
+## Scheduled mesh regressions
+
+Run the ten ignored M01 cases with the [Slurm release launcher](M5_GEOMETRY_RELEASE.md).
+The small CI replay verifies the test names and output hashes for two
+independent schedules. Keep the physical matrix and release review separate.
+
 ## General-component operator/coupling packet (issue #6)
 
 [paper-global-v2](VECTOR_POTENTIAL_REFERENCE.md) specifies the 2.5D implementation and its preregistered gates. Reproduce the 29-run packet with `python3 scripts/run_vector_potential.py`: 27 acceptance runs plus two observational nonuniform mean-field boost runs added after the AI review. The latter show a discrepancy and are recorded as a limitation, not a successful invariance test. Raw curl convergence, frozen-C1 gauge order and deforming-mesh volume/fluid error are measured separately. Three B-divergence operators, div(A), phi, positivity, normalized periodic budgets and counters accompany each run. This packet does not satisfy the full M1 matrix below.

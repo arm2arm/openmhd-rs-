@@ -647,7 +647,8 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
   reproduces the F01 decision and the F02 prerequisites byte for byte.
   It also checks the 144 F02 case reviews and recomputes all 48 refinement
   comparisons. This covers the prescribed transport profiles only.
-- [ ] Automated small CI tests and scheduled large HPC tests.
+- [x] Automated small CI tests and scheduled large HPC tests.
+  [Slurm release schedule](M5_GEOMETRY_RELEASE.md) and [ordinary CI replay](../.github/scripts/test_geometry_release.py) cover all ten ignored M01 tests. Immediate and delayed job arrays passed 10/10 each with the same executable digest. The complete physics archive and release tag remain open.
 - [x] Time breakdowns, rank/thread scaling, memory/communication accounting. The [Slurm campaign for #12](../benchmarks/m4/moving-bins/owners/scaling/README.md) includes per-rank phases, affinity, peak memory, payload, three weak comparisons and 1–16 workers per rank. Job 2330 reproduced the tables and figure from the original outputs. The measurements cover a short two-bin wave and leave the M3 distribution and M2 accuracy gates open.
 - [x] Document deviations from the paper and explicit limitations. The [core method register](CORE_SOLVER_LIMITS.md) covers the reviewed M0–M5 source at `e0ffb666`. Update it for later changes before tagging.
 - [x] Document the source contribution policy, software citation and current dependency licenses. [Contribution guide](../CONTRIBUTING.md) · [License review](DEPENDENCIES.md)
