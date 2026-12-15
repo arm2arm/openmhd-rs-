@@ -10,8 +10,10 @@ description = "Periodic 2D Voronoi reference geometry with deterministic optiona
 [features]
 large-geometry-budget = []
 rounded-unit-periodic-chart = []
+portable-norm = ["dep:libm"]
 
 [dependencies]
+libm = { version = "=0.2.16", optional = true }
 mhd-parallel = { path = "../mhd-parallel" }
 galaxy-types = { path = "../galaxy-types" }
 mhd-io = { path = "../mhd-io" }

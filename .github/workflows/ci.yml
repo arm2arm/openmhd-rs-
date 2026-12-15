@@ -24,6 +24,13 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover -s .github/scripts
       - run: python3 -B benchmarks/m2/alfven/test_translated_cover.py -v
+      - name: Verify the two fresh B01 cross-runtime restarts
+        run: |
+          d=benchmarks/m2/alfven/cleaning
+          python3 -B "$d/test_runtime_window.py" -v
+          python3 -B "$d/test_runtime_archive.py" -v
+          python3 -B "$d/test_runtime_restart.py" -v
+          python3 -B "$d/runtime_restart.py"
       - run: python3 -B scripts/test_geometry3_exact_polygon.py -v
       - run: python3 -B scripts/test_review_mhd_issues.py -v
       - run: python3 -B benchmarks/galaxy/isolated-merger/test_reproduce.py -v
@@ -72,7 +79,8 @@ jobs:
           python3 -B "$d/test_screen_archive.py" -v
           python3 -B "$d/test_flux_archive.py" -v
           python3 -B "$d/test_moving_archive.py" -v
-          python3 -B "$d/moving_archive.py"
+          python3 -B "$d/test_direct_archive.py" -v
+          python3 -B "$d/direct_archive.py"
       - run: python3 -B benchmarks/m4/adaptation/volume/work/force/live/test_live.py -v
       - run: python3 -B benchmarks/m4/adaptation/volume/work/force/live/budget/test_budget.py -v
       - run: python3 -B benchmarks/m4/adaptation/volume/work/force/live/transfer/test_transfer.py -v

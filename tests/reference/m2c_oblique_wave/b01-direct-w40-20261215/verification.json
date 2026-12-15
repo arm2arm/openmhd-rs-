@@ -1,0 +1,246 @@
+{
+  "cell_stages": 1576960,
+  "controls": {
+    "doubled": {
+      "detected": 1540,
+      "minimum": 9.603201263710948e-12
+    },
+    "omitted": {
+      "detected": 1540,
+      "minimum": 1.9206402852682547e-11
+    }
+  },
+  "faces": 9584748,
+  "files": {
+    "standing-0.json.gz": "b5bce058ce74567e6cb56628bb4fb8f6daf82599177b1da44b28cc501a20bab1",
+    "standing-1.json.gz": "c7ea27b3c9d3bc10b99364fc6f3de15deb2489e2d7108dd5ed9118a1eb023781",
+    "standing-2.json.gz": "04ffa9cba98f09ed6621f53b8f13001cce8e4fd0d8a9c660452cd0cd2e713cbe",
+    "travelling-0.json.gz": "c7f2e2c42bc46f5cfcdcb2d90f8ff30cc5b00389abc026cbf71ffcc93f0c8d62",
+    "travelling-1.json.gz": "8edbe92d29d5a1fe2798feac66808b8a8e3316416fc83c9de3f84608920b263f",
+    "travelling-2.json.gz": "db10f1f98aa8befb96f5843acc02a3d8f73e16bfa894f143151214a0624119b4"
+  },
+  "frames": {
+    "standing-0": {
+      "cell_stages": 263168,
+      "controls": {
+        "doubled": {
+          "detected": 257,
+          "minimum": 1.2606364194721331e-11
+        },
+        "omitted": {
+          "detected": 257,
+          "minimum": 2.521272849786288e-11
+        }
+      },
+      "faces": 1592886,
+      "intervals": 257,
+      "max_normal": 2.443071543841339e-15,
+      "maxima": {
+        "corrector": {
+          "field": 1.1102230246251565e-16,
+          "potential": 1.0842021724855044e-18,
+          "scalar": 2.117582368135751e-22
+        },
+        "predictor": {
+          "field": 1.1102230246251565e-16,
+          "potential": 1.0842021724855044e-18,
+          "scalar": 1.0587911840678754e-22
+        }
+      },
+      "min_rhs": 1.7083440521311605e-12,
+      "opening_field": 1.1102230246251565e-16,
+      "stages": 514
+    },
+    "standing-1": {
+      "cell_stages": 262144,
+      "controls": {
+        "doubled": {
+          "detected": 256,
+          "minimum": 5.0730046984265136e-08
+        },
+        "omitted": {
+          "detected": 256,
+          "minimum": 1.0146734483597146e-07
+        }
+      },
+      "faces": 1596344,
+      "intervals": 256,
+      "max_normal": 2.41429265751914e-15,
+      "maxima": {
+        "corrector": {
+          "field": 1.1102230246251565e-16,
+          "potential": 1.0842021724855044e-18,
+          "scalar": 1.0587911840678754e-22
+        },
+        "predictor": {
+          "field": 1.1102230246251565e-16,
+          "potential": 1.0842021724855044e-18,
+          "scalar": 2.117582368135751e-22
+        }
+      },
+      "min_rhs": 6.886905742601103e-09,
+      "opening_field": 1.1102230246251565e-16,
+      "stages": 512
+    },
+    "standing-2": {
+      "cell_stages": 263168,
+      "controls": {
+        "doubled": {
+          "detected": 257,
+          "minimum": 1.26063646284022e-11
+        },
+        "omitted": {
+          "detected": 257,
+          "minimum": 2.5212729365224618e-11
+        }
+      },
+      "faces": 1603144,
+      "intervals": 257,
+      "max_normal": 2.4192422600606506e-15,
+      "maxima": {
+        "corrector": {
+          "field": 1.1102230246251565e-16,
+          "potential": 1.1926223897340549e-18,
+          "scalar": 2.117582368135751e-22
+        },
+        "predictor": {
+          "field": 1.1102230246251565e-16,
+          "potential": 1.0842021724855044e-18,
+          "scalar": 2.117582368135751e-22
+        }
+      },
+      "min_rhs": 1.7083441042906104e-12,
+      "opening_field": 1.1102230246251565e-16,
+      "stages": 514
+    },
+    "travelling-0": {
+      "cell_stages": 263168,
+      "controls": {
+        "doubled": {
+          "detected": 257,
+          "minimum": 9.603201263710948e-12
+        },
+        "omitted": {
+          "detected": 257,
+          "minimum": 1.9206402852682547e-11
+        }
+      },
+      "faces": 1592886,
+      "intervals": 257,
+      "max_normal": 2.5593406355791566e-15,
+      "maxima": {
+        "corrector": {
+          "field": 2.220446049250313e-16,
+          "potential": 1.3010426069826053e-18,
+          "scalar": 3.1763735522036263e-22
+        },
+        "predictor": {
+          "field": 2.220446049250313e-16,
+          "potential": 1.3010426069826053e-18,
+          "scalar": 3.970466940254533e-22
+        }
+      },
+      "min_rhs": 1.3828327318698933e-12,
+      "opening_field": 2.220446049250313e-16,
+      "stages": 514
+    },
+    "travelling-1": {
+      "cell_stages": 262144,
+      "controls": {
+        "doubled": {
+          "detected": 256,
+          "minimum": 3.866840268492745e-08
+        },
+        "omitted": {
+          "detected": 256,
+          "minimum": 7.734199464399551e-08
+        }
+      },
+      "faces": 1596344,
+      "intervals": 256,
+      "max_normal": 2.601545439551788e-15,
+      "maxima": {
+        "corrector": {
+          "field": 2.220446049250313e-16,
+          "potential": 1.734723475976807e-18,
+          "scalar": 3.1763735522036263e-22
+        },
+        "predictor": {
+          "field": 2.220446049250313e-16,
+          "potential": 1.3010426069826053e-18,
+          "scalar": 4.764560328305439e-22
+        }
+      },
+      "min_rhs": 5.5672581886410035e-09,
+      "opening_field": 2.220446049250313e-16,
+      "stages": 512
+    },
+    "travelling-2": {
+      "cell_stages": 263168,
+      "controls": {
+        "doubled": {
+          "detected": 257,
+          "minimum": 9.6032015889716e-12
+        },
+        "omitted": {
+          "detected": 257,
+          "minimum": 1.920640350320385e-11
+        }
+      },
+      "faces": 1603144,
+      "intervals": 257,
+      "max_normal": 2.540333859790277e-15,
+      "maxima": {
+        "corrector": {
+          "field": 2.220446049250313e-16,
+          "potential": 1.3010426069826053e-18,
+          "scalar": 3.3087224502121107e-22
+        },
+        "predictor": {
+          "field": 2.220446049250313e-16,
+          "potential": 1.734723475976807e-18,
+          "scalar": 4.235164736271502e-22
+        }
+      },
+      "min_rhs": 1.3828327772849175e-12,
+      "opening_field": 2.220446049250313e-16,
+      "stages": 514
+    }
+  },
+  "full_period": false,
+  "intervals": 1540,
+  "jobs": {
+    "standing-0": "3825",
+    "standing-1": "3821",
+    "standing-2": "3823",
+    "travelling-0": "3826",
+    "travelling-1": "3822",
+    "travelling-2": "3824"
+  },
+  "limits": {
+    "field": 2e-12,
+    "potential": 2e-13,
+    "scalar": 2e-13
+  },
+  "max_normal": 2.601545439551788e-15,
+  "maxima": {
+    "corrector": {
+      "field": 2.220446049250313e-16,
+      "potential": 1.734723475976807e-18,
+      "scalar": 3.3087224502121107e-22
+    },
+    "predictor": {
+      "field": 2.220446049250313e-16,
+      "potential": 1.734723475976807e-18,
+      "scalar": 4.764560328305439e-22
+    }
+  },
+  "min_rhs": 1.3828327318698933e-12,
+  "moving": "6769c5b4ab16a1a41d2e6bc070ed0e347c105ce18b374a7b44ec72dc57a348ce",
+  "normal_limit": 2e-11,
+  "opening_field": 2.220446049250313e-16,
+  "reviewer": "c99c47c04219c67c096dacb582de6c9e52a76c76",
+  "schema": "m2c-b01-direct-archive-v1",
+  "stages": 3080,
+  "window": 40
+}

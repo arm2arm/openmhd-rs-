@@ -2,6 +2,16 @@
 use crate::moving3::Result;
 use std::f64::consts::TAU;
 
+/// Common evaluation for the volume integral and centroid potential.
+pub(super) fn phase_sin_cos(turns: f64) -> (f64, f64) {
+    let angle = TAU * turns.rem_euclid(1.);
+    #[cfg(feature = "portable-wave")]
+    let sin_cos = libm::sincos;
+    #[cfg(not(feature = "portable-wave"))]
+    let sin_cos = f64::sin_cos;
+    sin_cos(angle)
+}
+
 /// Tetrahedron-volume means of sin and cos of a single fundamental mode.
 /// For four barycentric coordinates the nth exponential-series term is
 /// i^n 6 h_n(d)/(n+3)!, with h_n the complete homogeneous polynomial.
@@ -40,6 +50,27 @@ pub fn tetra_harmonic(origin: f64, offsets: [f64; 4]) -> Result<[f64; 2]> {
             _ => im -= weight * value,
         }
     }
-    let (s, c) = (TAU * (origin.rem_euclid(1.) + middle).rem_euclid(1.)).sin_cos();
+    let (s, c) = phase_sin_cos(origin.rem_euclid(1.) + middle);
     Ok([s * re + c * im, c * re - s * im])
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn centroid_and_constant_tetrahedral_phases_are_periodic() {
+        let q = std::f64::consts::FRAC_1_SQRT_2;
+        for (turns, expected) in [(0., [0., 1.]), (0.25, [1., 0.]), (-0.125, [-q, q])] {
+            let (s, c) = phase_sin_cos(turns);
+            assert!((s - expected[0]).abs() <= 3. * f64::EPSILON);
+            assert!((c - expected[1]).abs() <= 3. * f64::EPSILON);
+            for shift in [-5., 0., 17.] {
+                assert_eq!(phase_sin_cos(turns + shift), (s, c));
+                assert_eq!(tetra_harmonic(turns + shift, [0.; 4]).unwrap(), [s, c]);
+                assert_eq!(tetra_harmonic(shift, [turns; 4]).unwrap(), [s, c]);
+            }
+        }
+        assert!(tetra_harmonic(f64::NAN, [0.; 4]).is_err());
+    }
 }

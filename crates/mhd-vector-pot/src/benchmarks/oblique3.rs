@@ -1,5 +1,5 @@
 //! C02 circular Alfvén waves in the periodic unit cube, in code units with μ₀=1.
-use crate::benchmarks::harmonic::tetra_harmonic;
+use crate::benchmarks::harmonic::{phase_sin_cos, tetra_harmonic};
 use crate::moving3::{CellState3, Model3, Result};
 use mhd_core::{IdealGas, cross, dot};
 use moving_mesh::three_d::{Boundary3, CellRef3, ValidatedGeometry3, Vec3};
@@ -124,7 +124,7 @@ impl ObliqueWave3 {
         };
         let mean = transverse(sine / volume, cosine / volume);
         let centroid_turns = turns + dot(WAVE, cell.centroid_offset);
-        let (point_s, point_c) = (TAU * centroid_turns.rem_euclid(1.)).sin_cos();
+        let (point_s, point_c) = phase_sin_cos(centroid_turns);
         let potential = transverse(point_s, point_c).map(|x| x / (TAU * wavenumber));
         let velocity: Vec3 = std::array::from_fn(|k| parallel * guide[k] + mean[k]);
         let pressure = match self {
