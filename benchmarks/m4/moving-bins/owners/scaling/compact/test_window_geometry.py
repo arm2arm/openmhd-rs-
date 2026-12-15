@@ -141,6 +141,11 @@ def check_migration(data):
     cases = [(4997, 1, 1), (4998, 3, 2), (4999, 8, 1)]
     files = ("1334dbb7aa02d477a6399efd00b9773fc100d3dfb5ab18ca0ed161327def74e7",
              "a1cb4794ecb8fcd14c7b3f9347e0a699c95c503ce90e43d3cdc9ae51287f253b")
+    audit_migration_runs(data, cases, files, PER_CUT)
+
+
+def audit_migration_runs(data, cases, files, per_cut):
+    """Check both builds against serial and charge each subscription once."""
     for job, spec in zip(data["runs"], cases, strict=True):
         _, n, t = spec
         require((job["job"], job["ranks"], job["workers"]) == spec, "probe layout")
@@ -163,7 +168,7 @@ def check_migration(data):
             if n > 1:
                 backup(dict(case=dict(side=4, ranks=n, mode="trial"), ranks=doc["records"]))
 
-        charges = PER_CUT[f"trial-n4-r{n}-t{t}"] if n > 1 else [0]
+        charges = per_cut[f"trial-n4-r{n}-t{t}"] if n > 1 else [0]
         for rank, (old, new, delta) in enumerate(zip(job["before"]["records"],
                                                       job["driver"]["records"], charges, strict=True)):
             require((old["node"], old["cpus"]) == (new["node"], new["cpus"]), "changed placement")

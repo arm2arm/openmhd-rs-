@@ -154,6 +154,16 @@ attempt and four committed changes added 438,120 bytes on three
 ranks and 1,635,960 on eight. All native endpoints matched serial.
 The active geometry and synchronized state remain global.
 
+## Geometry between mixed ticks
+
+[Retained sweeps](../benchmarks/m4/moving-bins/owners/scaling/compact/RETAINED_SWEEPS.md) replace the previous mesh and operators
+with owned volumes and incident face measurements after mixed ticks.
+All 12 two-node comparisons at 16³ reproduced the serial histories.
+Median wall time fell 0.88% at four ranks and 2.58% at eight. The
+median peak changed by less than 0.4% with owner-local rollback.
+The irregular 4³ migration probe required extra bytes. Each drift
+still constructs a full geometry.
+
 ## Parallel work to complete M3
 
 M3 has one open roadmap item covering several code paths. The current

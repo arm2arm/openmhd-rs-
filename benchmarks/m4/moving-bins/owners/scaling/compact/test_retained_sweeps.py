@@ -9,6 +9,7 @@ from compact_run import require, sha
 from rollback_rows import backup
 from test_opening_support import compare_builds
 import test_window_geometry as previous
+import test_window_inputs as measurements
 
 SOURCE = "2284f482af652273ad3be2f15b66db60154cbe14"
 BINARY = "3ff52b3627e7c4581efbe05fc5bf05c959374e3baca0fd53354465f209a69d77"
@@ -134,6 +135,98 @@ class RetainedSweeps(unittest.TestCase):
         row["diagnostics"][i] = " ".join(fields)
         with self.assertRaisesRegex(ValueError, "work or exchanges changed"):
             replay(self.old, self.new)
+
+
+
+class SlurmRetainedSweeps(unittest.TestCase):
+    def setUp(self):
+        path = DATA/"slurm.json.gz"
+        self.assertEqual(sha(path), "5c385422b20eb5a7ee009d514182de5484bc3f0416f865b3202f1b1754085922")
+        self.reports = json.loads(gzip.decompress(path.read_bytes()))
+
+    def audit_pairs(self):
+        # The same rollback option is active on both MPI builds. Each
+        # executable uses its own native files and serial history.
+        jobs = (5090, 5094, 5095)
+        identity = dict(
+            side=16, source=SOURCE, before_source=previous.SOURCE,
+            binary="2f2953baf7cee95f83ebd2a65934e343a95e4a7ae71beb638cb112bb741224c8",
+            before="45d4cb77d61431ce78cc61e2125a171ad2bbf7b1bcc5335b08feeb341c7950b9",
+            # Independent driver revision 2284f482af652273ad3be2f15b66db60154cbe14.
+            runner="3c80c3df1b16761ef8ddfafcb58aaf7260389a92930af337fc17bc39f00c2f5f",
+            comparator="88e8b0baee6b169b90c783c97200c0b0c77c53f4bf3236b0e3314858de3405c6",
+            backup_witness="7946bf82702b6dc84248e31da60b615ed078a8adcb12aba067a5a5d375d42eb8",
+            gas_witness="b486cdb9fbf1e78f720c1d61fe4f38b6fa1157504e73e2340f920ead62d1ce72",
+            witness=measurements.scaling.ROWS, reference_code=measurements.scaling.SCIENCE, affinity=measurements.scaling.AFFINITY,
+            toolchain=self.reports[0]["toolchain"],
+        )
+        files = dict(control="3bd78d6109cf0730f90e4920fde6e717fcb1cf38229734d8e069be4e436db538",
+                     trial="29b5d0ce6e80caee6a29bbf99cf1ef4946303917860654b998f9c5c4d37db2e2")
+        measurements.check_window_pairs(self.reports, jobs, identity, files)
+
+    def test_six_pairs(self):
+        self.audit_pairs()
+
+    def test_wrong_parent_build(self):
+        self.reports[2]["before_source"] = SOURCE
+        with self.assertRaisesRegex(ValueError, "runner or build"):
+            self.audit_pairs()
+
+    def test_wrong_serial_reference(self):
+        self.reports[2]["reference"] = self.reports[1]["job"]
+        with self.assertRaisesRegex(ValueError, "reference job"):
+            self.audit_pairs()
+
+
+def check_migration(data):
+    require((data["source"], data["previous"]) == (SOURCE, previous.SOURCE), "probe revisions")
+    require((data["before"], data["driver"]) == (
+        "45d4cb77d61431ce78cc61e2125a171ad2bbf7b1bcc5335b08feeb341c7950b9",
+        "2f2953baf7cee95f83ebd2a65934e343a95e4a7ae71beb638cb112bb741224c8"), "probe binaries")
+    require(data["script"] == sha(Path(__file__).with_name("probe.sh"))
+            and data["affinity"] == measurements.scaling.AFFINITY, "probe helpers")
+    cases = [(5091, 1, 1), (5092, 3, 2), (5093, 8, 1)]
+    files = ("a1cb4794ecb8fcd14c7b3f9347e0a699c95c503ce90e43d3cdc9ae51287f253b",
+             "07f2bd3879832bcc75cab7c0d061e31c123b9b999eced8bdbbb9da26fa8321f6")
+    reference = json.loads(gzip.decompress((previous.DATA/"reana.json.gz").read_bytes()))
+    previous.audit_migration_runs(data, cases, files, charges(reference))
+
+
+class MigrationChecks(unittest.TestCase):
+    def setUp(self):
+        path = DATA/"migration.json.gz"
+        self.assertEqual(sha(path), "1dfbcd4f5f3ce4679e98cb147f6326124fbd9e4b36fe9fea518a8a51f0336dbe")
+        self.data = json.loads(gzip.decompress(path.read_bytes()))
+
+    def test_repeat_forced_migrations(self):
+        check_migration(self.data)
+
+    def test_output_routed_as_migration(self):
+        lines = self.data["runs"][1]["driver"]["records"][1]["diagnostics"]
+        i = next(i for i, line in enumerate(lines) if line.startswith("MOVE "))
+        row = lines[i].split()
+        row[4], row[5] = str(int(row[4])-8), str(int(row[5])+8)
+        lines[i] = " ".join(row)
+        with self.assertRaisesRegex(ValueError, "migration bytes"):
+            check_migration(self.data)
+
+    def test_rejected_attempt_missing(self):
+        lines = self.data["runs"][2]["driver"]["records"][7]["diagnostics"]
+        lines.remove(next(s for s in lines if s.startswith("OPEN ")))
+        with self.assertRaisesRegex(ValueError, "record owner"):
+            check_migration(self.data)
+
+    def test_overlapping_workers(self):
+        records = self.data["runs"][1]["driver"]["records"]
+        records[1]["cpus"] = records[0]["cpus"]
+        with self.assertRaisesRegex(ValueError, "CPU placement"):
+            check_migration(self.data)
+
+    def test_serial_checkpoint_substitution(self):
+        run = self.data["runs"][2]
+        run["driver"]["checkpoint"] = run["before"]["checkpoint"]
+        with self.assertRaisesRegex(ValueError, "native file"):
+            check_migration(self.data)
 
 
 if __name__ == "__main__":
