@@ -13,7 +13,8 @@ from review_compact import resumed
 SOURCE = "5eab34d728b72641e19dcdc281216a27bcf7d9e6"
 SUPPORT_SOURCE = "b67b59d9ca78d0e652088079f446a4f02f618a81"
 MOMENT_SOURCE = "6849bed3884c55826eec441c683dd15043e58b6a"
-REVISIONS = (SOURCE, SUPPORT_SOURCE, MOMENT_SOURCE)
+COLUMN_SOURCE = "086abcb011bb057d9429e8edc63f80186d03a087"
+REVISIONS = (SOURCE, SUPPORT_SOURCE, MOMENT_SOURCE, COLUMN_SOURCE)
 ORDER = {"gas": ["serial"], "s8": ["serial"], "prefix": ["prefix"], "restart": ["restart"],
          "irregular": ["shared", "incident"], "small": ["incident", "shared"]}
 
@@ -21,7 +22,7 @@ ORDER = {"gas": ["serial"], "s8": ["serial"], "prefix": ["prefix"], "restart": [
 def capture(folder, tag, rank, nodes):
     report = basic(folder, tag, rank, nodes)
     lines = (folder/f"{tag}-{rank}.log").read_text().splitlines()
-    report["diagnostics"].extend(v for v in lines if v.startswith(("SWEEPS ", "SUPPORTS ", "MOMENTS ")))
+    report["diagnostics"].extend(v for v in lines if v.startswith(("SWEEPS ", "SUPPORTS ", "MOMENTS ", "COLUMNS ")))
     return report
 
 
@@ -108,12 +109,20 @@ def compare(case, results, *, order=None):
         for field in ("global_faces", "path_checks", "path_bytes", "prediction_bytes",
                       "halo_bytes", "resident_cells", "incident_faces", "peer_bytes"):
             require(old[field] == new[field], "changed " + field)
+        if "column_bytes" in new:
+            require(old["support_faces"] == new["support_faces"], "different incident faces")
+            require(max(old["transpose_only"]) > 0, "missing transpose control")
+            ranks = len(new["column_bytes"])
+            # COST counts direct payloads and their all-to-all size words.
+            cost = sum(new["column_bytes"]) + 8*ranks*(ranks-1)*new["mixed_ticks"]
+            require(new["received_bytes"]-old["received_bytes"] == cost,
+                    "unexplained column traffic")
     return {tag: r[2] for tag, r in results.items()}
 
 
 def check_moments(tag, part, item, source):
     """Match the direct and transpose-only surface moments to each validated route."""
-    enabled = source == MOMENT_SOURCE and tag not in ("serial", "shared")
+    enabled = source in (MOMENT_SOURCE, COLUMN_SOURCE) and tag not in ("serial", "shared")
     totals, remote = [], []
     for rank, record in enumerate(part["reports"]):
         rows = [s.split() for s in record["diagnostics"] if s.startswith("MOMENTS ")]
@@ -135,9 +144,46 @@ def check_moments(tag, part, item, source):
         item["transpose_only"] = remote
 
 
+def check_columns(tag, part, item, source):
+    """Match the mixed ticks, directed packets and global transpose census."""
+    enabled = source == COLUMN_SOURCE and tag not in ("serial", "shared")
+    ranks = part["ranks"]
+    history = []
+    for rank, record in enumerate(part["reports"]):
+        rows = [s.split() for s in record["diagnostics"] if s.startswith("COLUMNS ")]
+        supports = [s.split() for s in record["diagnostics"] if s.startswith("SUPPORTS ")]
+        require(len(rows) == (len(supports) if enabled else 0), "column clock")
+        samples = []
+        for t, row in enumerate(rows, 1):
+            require(len(row) == 6 and row[:3] == ["COLUMNS", str(rank), str(t)], "column step")
+            sent, received, size = map(int, row[3:])
+            require(min(sent, received, size) >= 0, "negative column count")
+            if int(supports[t-1][3]):
+                # Two cell indices and three doubles, plus a sealed header per sender.
+                peers, excess = divmod(size-40*received, 136)
+                require(not excess and int(received > 0) <= peers <= min(received, ranks-1),
+                        "column framing")
+            else:
+                require(sent == received == size == 0, "column exchange at common close")
+            samples.append((sent, received, size))
+        history.append(samples)
+    if enabled:
+        require(item["moment_faces"] == item["support_faces"] and not any(item["transpose_only"]),
+                "retained foreign moment")
+        for tick in zip(*history, strict=True):
+            require(sum(r[0] for r in tick) == sum(r[1] for r in tick), "column imbalance")
+        require(sum(any(r[1] for r in tick) for tick in zip(*history)) == item["mixed_ticks"],
+                "missing column exchange")
+        for j, field in enumerate(("sent_entries", "received_entries", "column_bytes")):
+            item[field] = [sum(r[j] for r in rank) for rank in history]
+
+
 def check_run(case, tag, part, source):
-    result = check(case, tag, part, source != SOURCE)
-    check_moments(tag, part, result[2], source)
+    # For the column study both paths retain only incident polygon data.
+    mode = "incident" if source == COLUMN_SOURCE and tag == "shared" else tag
+    result = check(case, mode, part, source != SOURCE)
+    check_moments(mode, part, result[2], source)
+    check_columns(tag, part, result[2], source)
     return result
 
 
@@ -228,8 +274,10 @@ def main():
             args.extend(["--peers", "--sync-rows", "--compact-lloyd", "--owner-proofs", "--local-lloyd"])
             if supports or tag != "shared":
                 args.append("--local-sweeps")
-            if supports and tag != "shared":
+            if supports and (tag != "shared" or source == COLUMN_SOURCE):
                 args.append("--incident-supports")
+            if source == COLUMN_SOURCE and tag != "shared":
+                args.append("--owner-columns")
         args += ["wave" if side != 4 else "irregular", "switch" if side != 4 else "mixed", seed,
                  "pending" if tag == "prefix" else "end", tag, "forced" if serial else "assembly"]
         start = time.monotonic()
