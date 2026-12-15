@@ -661,7 +661,11 @@ impl Hierarchy {
                 };
                 Some(MetricOwners {
                     ids: &local.ok_or("no moving owners")?.global,
-                    parent: local_fits.then_some(origin.samples.as_ref()),
+                    parent: if local_fits {
+                        Some(origin.keys()?)
+                    } else {
+                        None
+                    },
                     owner_columns: work.owner_columns,
                     local_linear,
                     assembly,

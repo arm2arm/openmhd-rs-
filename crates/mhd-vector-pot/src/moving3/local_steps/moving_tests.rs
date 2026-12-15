@@ -1104,10 +1104,14 @@ fn moving_window_replaces_opening_rows_with_the_new_epoch() -> Result<()> {
     let support = Arc::downgrade(&old.epoch.support);
     let opening = window::Start::take(old)?;
     assert!(previous.upgrade().is_none());
-    assert!(Arc::ptr_eq(
-        &stencils.upgrade().unwrap(),
-        &opening.origin.samples
-    ));
+    assert!(stencils.upgrade().is_none());
+    let keys = Arc::downgrade(opening.origin.keys()?);
+    assert!(
+        opening
+            .origin
+            .keys()?
+            .matches(reference.epoch.magnetic.samples(), false)
+    );
     assert!(Arc::ptr_eq(
         &support.upgrade().unwrap(),
         &opening.origin.support
@@ -1128,7 +1132,7 @@ fn moving_window_replaces_opening_rows_with_the_new_epoch() -> Result<()> {
     assert!(!Arc::ptr_eq(&opening.origin.support, &end.epoch.support));
     assert_ne!(end.gauge, [0.; 3]);
     let mut rebuilt = opening.finish(end);
-    assert!(stencils.upgrade().is_none());
+    assert!(keys.upgrade().is_none());
     assert!(support.upgrade().is_none());
     assert_eq!(
         rebuilt.checkpoint_bytes(b"end")?,

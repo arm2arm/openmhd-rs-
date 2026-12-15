@@ -13,6 +13,7 @@ use std::{collections::BTreeMap, sync::Arc};
 
 mod local;
 use local::Cut;
+pub(crate) use local::StencilKeys3;
 
 /// Centroid point samples of A map to volume averages of B. Covariances are
 /// surface-average central second moments in physical coordinates.
