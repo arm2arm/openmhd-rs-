@@ -121,6 +121,17 @@ slowest rank took longer in all six timing pairs. Keep the default.
 Reducing persistent work arrays and the full accepted mesh remains
 necessary before measuring memory scaling.
 
+## Mixed-window inputs, 15 December 2026 UTC
+
+The [mixed-window comparison](../benchmarks/m4/moving-bins/owners/scaling/compact/WINDOW_INPUTS.md)
+releases redundant fluid and rate arrays after sampling. Keep the
+opening positions and stencils for the path checks. At the close,
+construct the new synchronized state from the accepted endpoint.
+All 17 REANA cases and 12 two-node comparisons matched their serial
+controls. Work and application traffic did not change. Measure the
+lifetime of the remaining opening operators separately. All six
+pairs showed a small memory saving and a longer wall time.
+
 ## Mixed-tick gas reduction, 15 December 2026 UTC
 
 The opt-in [gas reduction](../benchmarks/m4/moving-bins/owners/scaling/compact/GAS_FOLD.md) adds

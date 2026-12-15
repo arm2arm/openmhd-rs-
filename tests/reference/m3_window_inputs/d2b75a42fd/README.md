@@ -43,5 +43,8 @@ Run the archive tests with Python 3.12 from the repository root.
 python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_window_inputs.py -v
 ```
 
-The synchronized state and geometry remain replicated. Two-node
-memory and timing measurements are pending.
+All 12 [two-node runs](slurm.json.gz) matched their respective
+serial baselines. Median peak memory fell by 1.04% on four ranks
+and 0.91% on eight. Wall time rose by 0.88% and 1.37% respectively.
+See the [paired measurements](../../../../benchmarks/m4/moving-bins/owners/scaling/compact/WINDOW_INPUTS.md).
+The synchronized state and geometry remain replicated.
