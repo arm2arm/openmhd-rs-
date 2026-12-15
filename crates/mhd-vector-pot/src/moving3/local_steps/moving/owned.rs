@@ -721,7 +721,7 @@ impl MovingSteps3 {
     }
 }
 
-impl<'a, L: Layout> DistributedMovingSteps3<'a, L> {
+impl<L: Layout> DistributedMovingSteps3<'_, L> {
     /// Most recent accepted common-time state on this rank. During a mixed
     /// window this is the rollback parent, without any pending updates.
     pub fn synchronized(&self) -> &PeriodicMhd3 {
