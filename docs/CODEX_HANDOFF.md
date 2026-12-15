@@ -109,6 +109,49 @@ fell for 16³, while the estimated total payload rose. The two-node
 pairs reproduced the reference and showed no clear timing benefit.
 Keep this route with its rotating gas collector as the control.
 
+## Owner-local rollback, 15 December 2026 UTC
+
+Add [`--owner-rollback`](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_ROLLBACK.md)
+after `--split-gas` to hold sealed opening blocks on the original
+owners across mixed ticks. The default retains direct access to
+the parent. The optional form supports collective rejection and
+single-writer output. Forced rejection, a two-to-four rank restart,
+and 12 two-node comparisons reproduced the expected states. The
+slowest rank took longer in all six timing pairs. Keep the default.
+Reducing persistent work arrays and the full accepted mesh remains
+necessary before measuring memory scaling.
+
+## Mixed-window inputs, 15 December 2026 UTC
+
+The [mixed-window comparison](../benchmarks/m4/moving-bins/owners/scaling/compact/WINDOW_INPUTS.md)
+releases redundant fluid and rate arrays after sampling. Keep the
+opening positions and stencils for the path checks. At the close,
+construct the new synchronized state from the accepted endpoint.
+All 17 REANA cases and 12 two-node comparisons matched their serial
+controls. Work and application traffic did not change. Measure the
+lifetime of the remaining opening operators separately. All six
+pairs showed a small memory saving and a longer wall time.
+
+## Opening mesh support, 15 December 2026 UTC
+
+The [two-node study](../benchmarks/m4/moving-bins/owners/scaling/compact/OPENING_SUPPORT.md) checks the lifetime of the initial
+operators. Retain the trajectory inputs and recompute the new metric
+on drift. All six 16³ pairs used less memory and took longer. Work
+and application receive bytes agreed. The control and trial each
+passed 213 release tests for the vector-potential crate. Job 5006
+passed 187 archive checks. Next isolate the storage of the initial
+stencil fits. The full accepted mesh still resides on each rank.
+
+## Ordered stencil identities, 15 December 2026 UTC
+
+The [moving fit](../benchmarks/m4/moving-bins/owners/scaling/compact/STENCIL_KEYS.md) checks each center ID, ordered owner,
+periodic image and ring against the initial sample choices. Refit
+coefficients on the new geometry. All 17 REANA cases matched. Job
+5015 passed 194 archive checks on nnewl2. Median peak memory with
+local rollback fell 4.98% and 7.43% on four and eight ranks. A
+resident parent can still hold the complete original coefficients.
+The next target is the lifetime of the initial mesh support.
+
 ## Mixed-tick gas reduction, 15 December 2026 UTC
 
 The opt-in [gas reduction](../benchmarks/m4/moving-bins/owners/scaling/compact/GAS_FOLD.md) adds
