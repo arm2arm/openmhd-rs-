@@ -1086,6 +1086,16 @@ fn compare_ordered_clock(split_gas: bool) -> Result<()> {
         );
         assert_eq!(p.moment_faces, p.support_faces);
         assert_eq!(p.incident_supports, !step.event.synchronized);
+        assert_eq!(p.local_clips, 0);
+        assert_eq!(p.clipping.owners, 0);
+        assert_eq!(
+            p.motion_rows,
+            (!step.event.synchronized).then_some([64, 0, 0, 192])
+        );
+        if let Some([rows, ..]) = p.motion_rows {
+            assert_eq!(rows, p.field_rows);
+            assert_eq!(rows, p.derivative_rows);
+        }
         assert_eq!(
             owned.retained_sweep_storage(),
             (!step.event.synchronized).then_some([64, 192])

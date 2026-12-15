@@ -431,7 +431,12 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
             );
             if owner_lloyd {
                 if let Some([owned, sent, received, faces]) = p.motion_rows {
-                    if owned != p.local_clips
+                    // A Cartesian product has local derivative rows but
+                    // bypasses the general clipping kernel altogether.
+                    let clips = if p.clipping.owners == 0 { 0 } else { owned };
+                    if owned != p.field_rows
+                        || owned != p.derivative_rows
+                        || clips != p.local_clips
                         || owned + received > p.cells
                         || !(p.sweep_faces..=p.sweep_global).contains(&faces)
                     {
