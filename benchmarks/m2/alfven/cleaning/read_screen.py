@@ -31,7 +31,8 @@ def read_source(stream, owners, index, name, ticks, dt):
     return data
 
 
-def run(directory, label, output, flux=False):
+def run(directory, label, output, flux=False, moving=False):
+    require(not (flux and moving), "one independent calculation per record")
     reference, report, trajectory, initial, original = inputs(directory, label)
     hashes = compare(directory, report["case"], BINARY)
     receipt = json.loads((directory/"receipt.json").read_bytes())
@@ -40,8 +41,7 @@ def run(directory, label, output, flux=False):
             for k in ("predictors", "comparison_native", "comparison_checkpoint")), "replay identity")
     digest = sha((directory/"screen.txt").read_bytes())
     build = assemble
-    if flux:
-        import physical_flux
+    if flux or moving:
         from screen_archive import DEFAULT
         name = label+".json.gz"
         raw = (DEFAULT/name).read_bytes()
@@ -49,11 +49,19 @@ def run(directory, label, output, flux=False):
         require(sha(raw) == json.loads((DEFAULT/"verification.json").read_bytes())["files"][name]
                 and signed["reference"] == reference and signed["hashes"] == hashes
                 and signed["screen"] == digest and signed["recorder"] == JOBS[label], "changed screen input")
-        build = physical_flux.mesh
+        if moving:
+            import moving_rate
+            from surface_rate import motion
+            build = motion
+        else:
+            import physical_flux
+            build = physical_flux.mesh
     with (directory/"native.raw").open("rb") as native, (directory/"predictors.txt").open("rb") as pred, \
             (directory/"gauge.txt").open("rb") as rates, (directory/"screen.txt").open("rb") as sources:
         def audit(owners, index, name, ticks, dt, mesh, state, observed, context):
             source = read_source(sources, owners, index, name, ticks, dt)
+            if moving:
+                return moving_rate.audit(context[1], mesh, state, source)
             if flux:
                 volume, points, origin, boost = context
                 return physical_flux.stage(mesh, volume, points, state, origin, observed, source, label, boost)
@@ -66,19 +74,21 @@ def run(directory, label, output, flux=False):
         rows = list(stream)
         require(sources.readline() == f"SCREEN_END {len(trajectory)} {TICKS}\n".encode() and not sources.read(1),
                 "complete screen stream")
-    schema = "m2c-b01-flux-v1" if flux else "m2c-b01-screen-v1"
+    kind, key = ("moving", "rate") if moving else (("flux", "target") if flux else ("screen", "normal"))
+    schema = f"m2c-b01-{kind}-v1"
     record = dict(schema=schema, label=label, window=40, job=os.environ.get("SLURM_JOB_ID"),
                   recorder=receipt["job"], hashes=hashes, reference=reference, gauge=report["gauge"],
                   screen=digest, rows=rows)
     with output.open("xb") as f:
         f.write(gzip.compress(json.dumps(record, sort_keys=True, allow_nan=False).encode(), mtime=0))
-    print("ALL_PAIRS", label, len(rows), max(row[k]["target" if flux else "normal"] for row in rows for k in ("old", "star")))
+    print("ALL_PAIRS", label, len(rows), max(row[k][key] for row in rows for k in ("old", "star")))
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("directory", type=Path)
     cli.add_argument("label")
+    cli.add_argument("--moving", action="store_true", help="differentiate via the boundary integral")
     cli.add_argument("--flux", action="store_true", help="use the independent physical face solver")
     cli.add_argument("--output", type=Path, help="omit for the first-pair smoke test")
     run(**vars(cli.parse_args()))
