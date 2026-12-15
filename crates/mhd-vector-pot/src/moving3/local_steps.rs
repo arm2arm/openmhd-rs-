@@ -914,10 +914,12 @@ impl Hierarchy {
                 dt,
                 owned_metric,
                 local_potential,
+                work.partitioned_mean.then_some(time),
                 work.team,
             )?;
             if let Some(profile) = &mut work.profile {
                 profile.potential_plan = p.potential_plan;
+                profile.mean_rows = p.mean_rows;
             }
             prediction = Some((p.stencil, p.closure, p.minima));
             (p.shadow, p.posted)

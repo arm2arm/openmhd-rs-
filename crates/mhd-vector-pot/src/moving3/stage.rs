@@ -793,12 +793,16 @@ impl Epoch {
     pub(super) fn check_mean(&self, model: &Model3, b: &[Vec3]) -> Result<()> {
         let mesh = self.magnetic.samples().mesh();
         let total: f64 = mesh.cells().iter().fold(0., |sum, c| sum + c.volume);
-        let mean = mesh
+        let weighted = mesh
             .cells()
             .iter()
             .zip(b)
-            .fold([0.; 3], |sum, (c, &field)| axpy(sum, c.volume, field))
-            .map(|x| x / total);
+            .fold([0.; 3], |sum, (c, &field)| axpy(sum, c.volume, field));
+        Self::check_mean_sum(model, total, weighted)
+    }
+
+    pub(super) fn check_mean_sum(model: &Model3, total: f64, weighted: Vec3) -> Result<()> {
+        let mean = weighted.map(|x| x / total);
         if mean
             .into_iter()
             .zip(model.mean_field)

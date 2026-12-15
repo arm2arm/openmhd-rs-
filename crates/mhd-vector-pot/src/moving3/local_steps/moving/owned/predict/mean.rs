@@ -1,0 +1,270 @@
+//! Ordered mean-field check. A rank receives at most one consecutive
+//! interval of the reference order in addition to its gas stencil. Hand
+//! off the running sum, never a sum rounded independently for each piece.
+use super::*;
+use parallel::halo::HaloRows;
+use std::ops::Range;
+
+const MEAN: u64 = 0x4d33414700000006;
+
+#[derive(Clone, Debug)]
+struct Block {
+    cells: Range<usize>,
+    rank: usize,
+}
+
+pub(super) struct Review {
+    blocks: Vec<Block>,
+    width: usize,
+}
+
+impl Review {
+    pub(super) fn new(plan: &HaloPlan, ranks: usize, root: usize) -> Self {
+        let n = plan.owners().len();
+        let width = n.div_ceil(ranks).max(1);
+        let mut used = vec![false; ranks];
+        let mut hits = vec![0usize; ranks];
+        let mut blocks = Vec::new();
+        // Prefer a rank already using these fields. Break ties in the
+        // same rotating order as the existing gas reduction.
+        for start in (0..n).step_by(width) {
+            let cells = start..(start + width).min(n);
+            hits.fill(0);
+            for i in cells.clone() {
+                for &rank in plan.receivers(i) {
+                    hits[rank] += 1;
+                }
+            }
+            let rank = (0..ranks)
+                .map(|r| (r + root) % ranks)
+                .filter(|&r| !used[r])
+                .min_by_key(|&r| cells.len() - hits[r])
+                .expect("at most one interval per rank");
+            used[rank] = true;
+            blocks.push(Block { cells, rank });
+        }
+        Self { blocks, width }
+    }
+
+    pub(super) fn receiver(&self, i: usize) -> usize {
+        self.blocks[i / self.width].rank
+    }
+
+    pub(super) fn count(&self, rank: usize) -> usize {
+        self.blocks
+            .iter()
+            .find(|block| block.rank == rank)
+            .map_or(0, |block| block.cells.len())
+    }
+
+    pub(super) fn check(
+        &self,
+        layout: &dyn Transport,
+        epoch: &Epoch,
+        model: &Model3,
+        stamp: (u32, f64),
+        rows: &HaloRows<5>,
+    ) -> Result<()> {
+        let rank = layout.local_rank();
+        let ranks = layout.rank_count().get();
+        let mesh = epoch.magnetic.samples().mesh();
+        let mut sum = Sum::default();
+        for (index, block) in self.blocks.iter().enumerate() {
+            if rank == block.rank {
+                // Coverage was agreed before entering the handoffs.
+                for (i, row) in rows.range(block.cells.clone()) {
+                    sum.add(mesh.cells()[*i].volume, [row[2], row[3], row[4]]);
+                }
+            }
+            let Some(next) = self.blocks.get(index + 1) else {
+                return agreed(
+                    layout,
+                    if rank == block.rank {
+                        Epoch::check_mean_sum(model, sum.volume, sum.weighted)
+                    } else {
+                        Ok(())
+                    },
+                );
+            };
+            let handoff = Handoff {
+                stamp,
+                from: block.rank,
+                to: next.rank,
+                cells: block.cells.clone(),
+            };
+            let mut out = vec![Vec::new(); ranks];
+            if rank == block.rank {
+                out[next.rank] = handoff.encode(sum);
+            }
+            let inbox = layout.direct_messages(&out)?;
+            sum = agreed(layout, handoff.receive(rank, ranks, &inbox))?;
+        }
+        Err("empty magnetic mean plan".into())
+    }
+}
+
+#[derive(Clone, Copy, Default, PartialEq, Debug)]
+struct Sum {
+    volume: f64,
+    weighted: Vec3,
+}
+
+impl Sum {
+    fn add(&mut self, volume: f64, field: Vec3) {
+        self.volume += volume;
+        self.weighted = axpy(self.weighted, volume, field);
+    }
+}
+
+#[derive(Clone)]
+struct Handoff {
+    stamp: (u32, f64),
+    from: usize,
+    to: usize,
+    cells: Range<usize>,
+}
+
+impl Handoff {
+    fn encode(&self, sum: Sum) -> Vec<u8> {
+        let mut w = Encoder::new();
+        w.u64(u64::from(self.stamp.0));
+        w.float(self.stamp.1);
+        w.usize(self.from);
+        w.usize(self.to);
+        w.usize(self.cells.start);
+        w.usize(self.cells.end);
+        w.float(sum.volume);
+        w.floats(&sum.weighted);
+        seal(MEAN, &w.finish())
+    }
+
+    fn receive(&self, rank: usize, ranks: usize, inbox: &[Vec<u8>]) -> Result<Sum> {
+        if inbox.len() != ranks
+            || inbox
+                .iter()
+                .enumerate()
+                .any(|(i, packet)| packet.is_empty() == (rank == self.to && i == self.from))
+        {
+            return Err("wrong magnetic mean route".into());
+        }
+        if rank != self.to {
+            return Ok(Sum::default());
+        }
+        let mut r = Decoder::new(unseal(&inbox[self.from], MEAN)?);
+        if r.u64()? != u64::from(self.stamp.0)
+            || r.float()?.to_bits() != self.stamp.1.to_bits()
+            || r.usize()? != self.from
+            || r.usize()? != self.to
+            || r.usize()? != self.cells.start
+            || r.usize()? != self.cells.end
+        {
+            return Err("stale magnetic mean interval".into());
+        }
+        let sum = Sum {
+            volume: r.float()?,
+            weighted: r.floats()?,
+        };
+        r.finish()?;
+        if !sum.volume.is_finite()
+            || sum.volume <= 0.
+            || !sum.weighted.iter().all(|v| v.is_finite())
+        {
+            return Err("invalid magnetic mean accumulator".into());
+        }
+        Ok(sum)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn assigns_disjoint_blocks_to_existing_subscribers() -> Result<()> {
+        let gas = HaloPlan::new(
+            vec![2, 2, 1, 1, 0],
+            [(0, 2), (1, 2), (2, 1), (3, 1), (4, 0)],
+        )?;
+        let p = Review::new(&gas, 3, 0);
+        assert_eq!(
+            (0..5).map(|i| p.receiver(i)).collect::<Vec<_>>(),
+            gas.owners()
+        );
+        for ranks in 3..=8 {
+            let p = Review::new(&gas, ranks, 1);
+            let mut load = vec![0; ranks];
+            for i in 0..5 {
+                load[p.receiver(i)] += 1;
+            }
+            assert!(load.iter().all(|&count| count <= 5usize.div_ceil(ranks)));
+        }
+        let overlap = HaloPlan::new(vec![0, 0, 1, 1], (0..4).flat_map(|i| [(i, 0), (i, 1)]))?;
+        let p = Review::new(&overlap, 2, 1);
+        assert_eq!((p.receiver(0), p.receiver(3)), (1, 0));
+        Ok(())
+    }
+
+    #[test]
+    fn handoff_preserves_rounding_and_rejects_bad_inputs() -> Result<()> {
+        let h = Handoff {
+            stamp: (1, 0.125),
+            from: 1,
+            to: 2,
+            cells: 0..2,
+        };
+        let mut a = Sum::default();
+        for x in [1e20, 0.] {
+            a.add(1., [x; 3]);
+        }
+        let mut inbox = vec![Vec::new(), h.encode(a), Vec::new()];
+        let mut b = h.receive(2, 3, &inbox)?;
+        for x in [-1e20, 1.] {
+            b.add(1., [x; 3]);
+        }
+        assert_eq!(
+            b,
+            Sum {
+                volume: 4.,
+                weighted: [1.; 3]
+            }
+        );
+        assert!(h.receive(0, 3, &inbox).is_err());
+        assert!(h.receive(2, 3, &inbox[..2]).is_err());
+        inbox[0] = inbox[1].clone();
+        assert!(h.receive(2, 3, &inbox).is_err());
+        inbox[0].clear();
+        inbox[1][32] ^= 1;
+        assert!(h.receive(2, 3, &inbox).is_err());
+        for alternate in [
+            Handoff {
+                stamp: (5, 0.125),
+                ..h.clone()
+            },
+            Handoff {
+                stamp: (1, 0.5),
+                ..h.clone()
+            },
+            Handoff {
+                cells: 2..4,
+                ..h.clone()
+            },
+            Handoff { to: 0, ..h.clone() },
+        ] {
+            inbox[1] = alternate.encode(a);
+            assert!(h.receive(2, 3, &inbox).is_err());
+        }
+        for bad in [
+            Sum::default(),
+            Sum {
+                weighted: [f64::NAN; 3],
+                ..a
+            },
+        ] {
+            inbox[1] = h.encode(bad);
+            assert!(h.receive(2, 3, &inbox).is_err());
+        }
+        inbox[1].clear();
+        assert!(h.receive(2, 3, &inbox).is_err());
+        assert_eq!(h.receive(0, 3, &inbox)?, Sum::default());
+        Ok(())
+    }
+}

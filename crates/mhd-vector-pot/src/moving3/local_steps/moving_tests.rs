@@ -1040,3 +1040,42 @@ fn owner_lloyd_checks_cut_and_wrapped_centroid_corrections() -> Result<()> {
     assert_eq!(before, sim.checkpoint_bytes(&[])?);
     Ok(())
 }
+
+#[test]
+fn partitioned_mean_matches_the_serial_clock_and_checkpoint() -> Result<()> {
+    use parallel::layout::LocalLayout;
+    let layout = LocalLayout(NonZeroUsize::MIN);
+    let mut serial = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;
+    let start = serial.checkpoint_bytes(b"ordered-mean")?;
+    let mut owned = MovingSteps3::from_checkpoint(&start)?
+        .0
+        .distribute_partitioned_mean(&layout, None)?;
+    let mut resumed = false;
+    let mut closed = false;
+    while !serial.is_finished() {
+        let expected = serial.advance()?;
+        let (step, p) = owned.advance_profiled(None)?;
+        assert_eq!(step, expected);
+        assert_eq!(
+            p.mean_rows,
+            if step.event.synchronized {
+                [0, 0]
+            } else {
+                [64, 0]
+            }
+        );
+        assert_eq!(p.moment_faces, p.support_faces);
+        assert_eq!(p.incident_supports, !step.event.synchronized);
+        let b = owned.checkpoint_bytes(b"ordered-mean")?;
+        assert_eq!(b, serial.checkpoint_bytes(b"ordered-mean")?);
+        if !resumed && serial.pending_cells() > 0 {
+            owned = MovingSteps3::from_checkpoint(&b)?
+                .0
+                .distribute_partitioned_mean(&layout, None)?;
+            resumed = true;
+        }
+        closed |= step.event.synchronized;
+    }
+    assert!(resumed && closed && owned.is_finished());
+    Ok(())
+}
