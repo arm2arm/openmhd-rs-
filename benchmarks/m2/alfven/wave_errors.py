@@ -111,7 +111,12 @@ def collect(roots, label, trajectory):
     records = []
     for r in trajectory:
         n = r["window"]
-        if n in early:
+        # The standing W32 high-boost review was recovered in a separate
+        # directory, using the original 1483 stream. Its digest is mandatory.
+        if (label, n) == ("standing-2", 32):
+            require(r["job"] == "1483", "wrong recovered native job")
+            case = Path("gauge-recovery-ffc42e0e6b/case")
+        elif n in early:
             case = early[n]
         else:
             group = ("wave-37-047ffd1ad4" if n == 37 else "wave-38-cover-cb0e8bf2d2" if n <= 40 else
