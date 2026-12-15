@@ -11,8 +11,8 @@ mod local;
 mod patch;
 pub use local::{LloydCensus3, LloydSchedule3};
 pub use patch::LocalSupportedGeometry3;
-enum Prepared<T> {
-    Product(Box<SupportedGeometry3>),
+enum Prepared<T, P = SupportedGeometry3> {
+    Product(Box<P>),
     Irregular(T),
 }
 
@@ -337,6 +337,26 @@ impl HalfSpaceOracle3 {
         format: u64,
         compute: impl FnOnce(&OwnerClipping<'_>, &[u8; 32]) -> Wire<T>,
     ) -> Wire<Prepared<T>> {
+        Self::with_product(
+            domain,
+            sites,
+            owners,
+            layout,
+            format,
+            || Self::try_supported_product(domain, sites),
+            compute,
+        )
+    }
+
+    fn with_product<T, P>(
+        domain: Domain3,
+        sites: &[Generator3],
+        owners: &[usize],
+        layout: &dyn Exchange,
+        format: u64,
+        product: impl FnOnce() -> Result<Option<P>>,
+        compute: impl FnOnce(&OwnerClipping<'_>, &[u8; 32]) -> Wire<T>,
+    ) -> Wire<Prepared<T, P>> {
         let supported = matches!(format, FORMAT | LOCAL_SUPPORT);
         let valid = domain.boundary == Boundary3::Periodic
             && sites.len() == owners.len()
@@ -356,7 +376,7 @@ impl HalfSpaceOracle3 {
         if !valid {
             return Err("invalid periodic clip ownership".into());
         }
-        let product = agree(layout, mesh(Self::try_supported_product(domain, sites)))?;
+        let product = agree(layout, mesh(product()))?;
         if let Some(regular) = product {
             return Ok(Prepared::Product(Box::new(regular)));
         }

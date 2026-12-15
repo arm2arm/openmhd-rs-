@@ -8,12 +8,12 @@ use mhd_parallel::layout::Layout;
 /// supporting plane use ordinals in the original global generator slice.
 /// Keep the generator slice and cut fixed for the lifetime of a view.
 pub struct LocalSupportedGeometry3 {
-    domain: Domain3,
-    product: bool,
-    indices: Vec<usize>,
-    cells: Vec<CellGeometry3>,
-    faces: Vec<SharedFace3>,
-    support: Vec<FaceSupport3>,
+    pub(in super::super) domain: Domain3,
+    pub(in super::super) product: bool,
+    pub(in super::super) indices: Vec<usize>,
+    pub(in super::super) cells: Vec<CellGeometry3>,
+    pub(in super::super) faces: Vec<SharedFace3>,
+    pub(in super::super) support: Vec<FaceSupport3>,
 }
 
 impl LocalSupportedGeometry3 {
@@ -37,64 +37,6 @@ impl LocalSupportedGeometry3 {
             .map(|s| s.planes.as_slice())
             .ok_or(GeometryError3::InvalidLocalIndex)
     }
-
-    /// The product shortcut already produced a complete regular catalogue.
-    /// Keep a compact subset, including the two sides of a periodic self-pair.
-    fn project(
-        regular: SupportedGeometry3,
-        owners: &[usize],
-        rank: usize,
-    ) -> Wire<(Self, LloydCensus3)> {
-        let g = regular.geometry;
-        let global_faces = g.faces.len();
-        if g.cells.len() != owners.len() || regular.support.len() != global_faces {
-            return Err("invalid product catalogue size".into());
-        }
-        let mut faces = Vec::new();
-        let mut support = Vec::new();
-        let mut local = BTreeMap::new();
-        for (i, (face, planes)) in g.faces.into_iter().zip(regular.support).enumerate() {
-            if owners[face.left as usize] == rank
-                || face.right.is_some_and(|j| owners[j as usize] == rank)
-            {
-                local.insert(i as u32, faces.len() as u32);
-                faces.push(face);
-                support.push(planes);
-            }
-        }
-        let mut cells = Vec::new();
-        let mut indices = Vec::new();
-        for (i, mut cell) in g.cells.into_iter().enumerate() {
-            if owners[i] != rank {
-                continue;
-            }
-            for row in &mut cell.incidences {
-                row.face = *local
-                    .get(&row.face)
-                    .ok_or("missing periodic product face")?;
-            }
-            indices.push(i);
-            cells.push(cell);
-        }
-        let cost = LloydCensus3 {
-            global_cells: owners.len(),
-            global_faces,
-            local_cells: cells.len(),
-            incident_faces: faces.len(),
-            ..Default::default()
-        };
-        Ok((
-            Self {
-                domain: g.domain,
-                product: true,
-                indices,
-                cells,
-                faces,
-                support,
-            },
-            cost,
-        ))
-    }
 }
 
 impl HalfSpaceOracle3 {
@@ -102,7 +44,7 @@ impl HalfSpaceOracle3 {
     /// Irregular clips use the same direct route and ordered closure
     /// checks as Lloyd, retaining derivative supports on both ranks.
     /// The site list, search index and ordered budget checks are global.
-    /// Products still take the full construction shortcut before projection.
+    /// Products construct the incident polygons directly from grid addresses.
     pub fn build_local_supported_periodic<L: Layout>(
         domain: Domain3,
         sites: &[Generator3],
@@ -119,12 +61,13 @@ impl HalfSpaceOracle3 {
                 Err("invalid geometry rank".into())
             },
         )?;
-        let result = Self::with_clipping(
+        let result = Self::with_product(
             domain,
             sites,
             owners,
             layout,
             LOCAL_SUPPORT,
+            || Self::try_local_product(domain, sites, owners, rank),
             |work, epoch| {
                 let (ledger, indices, state) = work.local_exchange(
                     epoch,
@@ -159,10 +102,7 @@ impl HalfSpaceOracle3 {
         )?;
         match result {
             Prepared::Irregular(local) => Ok(local),
-            Prepared::Product(regular) => agree(
-                layout,
-                LocalSupportedGeometry3::project(*regular, owners, rank),
-            ),
+            Prepared::Product(regular) => Ok(*regular),
         }
     }
 }
@@ -272,12 +212,43 @@ mod tests {
         let owners = [0, 1, 1, 0];
         let reference = mesh(HalfSpaceOracle3::try_supported_product(domain, &sites))?.unwrap();
         for rank in 0..3 {
-            let regular = mesh(HalfSpaceOracle3::try_supported_product(domain, &sites))?.unwrap();
-            let (patch, cost) = LocalSupportedGeometry3::project(regular, &owners, rank)?;
+            let (patch, cost) = mesh(HalfSpaceOracle3::try_local_product(
+                domain, &sites, &owners, rank,
+            ))?
+            .unwrap();
             compare(&patch, &reference, &owners, rank);
             assert_eq!(cost.local_cells, if rank == 2 { 0 } else { 2 });
             assert_eq!(cost.moment_bytes, 0);
             assert_eq!(cost.incident_faces, patch.faces().len());
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn product_patch_handles_permuted_unequal_gaps_and_wrapping() -> Wire<()> {
+        let (domain, mut sites) = fixture();
+        for (i, site) in sites.iter_mut().enumerate() {
+            let code = (3 * i + 5) % 8;
+            site.position = [
+                [0.03, 0.84][code % 2],
+                [0.42, 0.735][(code / 2) % 2],
+                [0.22, 0.58][code / 4],
+            ];
+        }
+        let reference = mesh(HalfSpaceOracle3::try_supported_product(domain, &sites))?.unwrap();
+        for owners in [
+            [0, 0, 1, 1, 1, 2, 2, 0],
+            [1, 1, 1, 1, 1, 1, 1, 1],
+            [2, 1, 2, 1, 0, 0, 2, 1],
+        ] {
+            for rank in 0..3 {
+                let (patch, cost) = mesh(HalfSpaceOracle3::try_local_product(
+                    domain, &sites, &owners, rank,
+                ))?
+                .unwrap();
+                compare(&patch, &reference, &owners, rank);
+                assert_eq!(cost.global_faces, 24);
+            }
         }
         Ok(())
     }

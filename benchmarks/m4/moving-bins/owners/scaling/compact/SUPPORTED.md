@@ -34,3 +34,14 @@ Report resident records and received payload. The comparison retains
 the patch during the full rebuild and uses a fixed order. No timing or
 peak memory conclusion follows from this experiment. Keep the existing
 solver path unchanged while this geometry is evaluated.
+
+## Direct Cartesian construction
+
+The first ten comparisons used a complete product construction followed
+by selection on each rank. Repeat all ten after removing the temporary
+global product mesh. Add a regular 16³ mesh with eight ranks and one
+worker per rank and repeat with four ranks and two workers each. Require
+all common cases to match the first archive per rank for all counts
+and byte volumes. Retain the same controls on every rank and the same
+time and memory exclusions. Test permuted site IDs, unequal gaps and
+winding across three additional decompositions at unit-test scale.

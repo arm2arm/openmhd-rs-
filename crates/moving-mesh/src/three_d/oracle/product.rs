@@ -5,6 +5,7 @@ use super::*;
 use std::array;
 
 mod departure;
+mod local;
 pub use departure::{
     CartesianDeparture3, CubicCartesianDeparture3, DepartureSide3, OrientedFaceMomentRate3,
 };
