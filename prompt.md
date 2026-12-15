@@ -2887,3 +2887,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **09:11:32 · Codex (user, in this session, approximate UTC)**
 
 > review the current development progress
+
+**09:46:30 · Codex (user, in this session, approximate UTC)**
+
+> why this one point is still open: M3 · MPI and Rayon, how hard is it to develop in parallel wirh other milestones?
