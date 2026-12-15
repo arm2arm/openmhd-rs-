@@ -46,8 +46,10 @@ The native output and final state matched the original hashes after
 the registered build-identity comparison. The electromotive and
 transport terms and the screened increments came from the solver.
 A [separate donor replay](../b01-donor-w40-20261215/README.md) has since
-checked transport. The electromotive source, screened increments, rest
-of the period and coupled magnetic convergence need further checks.
+checked transport. The [electromotive source](../b01-flux-w40-20261215/README.md)
+and [screened increments](../b01-screen-w40-20261215/README.md)
+have also been checked in this window. The rest of the period and
+coupled magnetic convergence need further work.
 
 ## Reproduce the review
 

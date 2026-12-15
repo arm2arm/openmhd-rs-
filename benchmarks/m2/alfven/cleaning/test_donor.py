@@ -10,8 +10,7 @@ from certified_fans import certified_fans, encoded_coordinate, encodings, triang
 from donor import limiter, motion, rate
 
 
-def grid():
-    n = 4
+def grid(n=4):
     h = 1./n
     coords = np.indices((n, n, n)).reshape(3, -1).T
     positions = (coords+.5)*h

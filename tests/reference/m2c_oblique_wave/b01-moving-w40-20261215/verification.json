@@ -1,0 +1,192 @@
+{
+  "cell_stages": 1576960,
+  "edges": 46637896,
+  "faces": 9584748,
+  "files": {
+    "standing-0.json.gz": "0e685eb5423ac77cd794523ba6ad522ca9a7df345c623cd45130613b2e4a94a6",
+    "standing-1.json.gz": "8e05ea557bd39ac5187d241cf2551244abcea5bb354fcb7e1481770ff7f33124",
+    "standing-2.json.gz": "d32513140606f6d323cdad85e55b11544f250796673d8b731bdc8f791789bfab",
+    "travelling-0.json.gz": "d7b1f2d640a541c753315054ca5d0a5037d5620f4d018031a37577f3c13de08c",
+    "travelling-1.json.gz": "d01d7ba5ef884a91f9f5d5c5fcfd7889c41e91f4a200aadf861bd674c011c603",
+    "travelling-2.json.gz": "5814f0b19d50f513c74636557f33480bf785ce5018ac7dc987e0e98d62bc4822"
+  },
+  "flux": "79e5c1b2adee2485ec067571b2eeeeed9887bb859c42984758c536fdf2b49cd1",
+  "frames": {
+    "standing-0": {
+      "cell_stages": 263168,
+      "edges": 7722336,
+      "faces": 1592886,
+      "maxima": {
+        "closure": 8.881819959259868e-15,
+        "field": 1.1102230246251565e-16,
+        "fixed_fit": 0.0009750575403792141,
+        "fixed_surface": 0.00017669127875722613,
+        "fixed_volume": 2.0364126480004625e-07,
+        "mean": 8.102824096544404e-21,
+        "miss": 3.372302437298913e-15,
+        "rate": 2.1927988938519327e-17
+      },
+      "multiple": 370080,
+      "sensitive_stages": {
+        "fixed_fit": 514,
+        "fixed_surface": 514,
+        "fixed_volume": 514
+      },
+      "stages": 514,
+      "zero_edges": 1462
+    },
+    "standing-1": {
+      "cell_stages": 262144,
+      "edges": 7781348,
+      "faces": 1596344,
+      "maxima": {
+        "closure": 9.103798431507251e-15,
+        "field": 1.1102230246251565e-16,
+        "fixed_fit": 0.0009750575403802281,
+        "fixed_surface": 0.00017669127875702802,
+        "fixed_volume": 2.0364126480271861e-07,
+        "mean": 9.164517121833505e-21,
+        "miss": 4.454769886308441e-15,
+        "rate": 1.973247953923618e-17
+      },
+      "multiple": 457172,
+      "sensitive_stages": {
+        "fixed_fit": 512,
+        "fixed_surface": 512,
+        "fixed_volume": 512
+      },
+      "stages": 512,
+      "zero_edges": 710
+    },
+    "standing-2": {
+      "cell_stages": 263168,
+      "edges": 7815264,
+      "faces": 1603144,
+      "maxima": {
+        "closure": 9.103816738878877e-15,
+        "field": 1.1102230246251565e-16,
+        "fixed_fit": 0.0009750575403770761,
+        "fixed_surface": 0.00017669127875705583,
+        "fixed_volume": 2.0364126480079498e-07,
+        "mean": 8.268805431489026e-21,
+        "miss": 7.799316747991725e-15,
+        "rate": 3.3176586478056436e-17
+      },
+      "multiple": 463120,
+      "sensitive_stages": {
+        "fixed_fit": 514,
+        "fixed_surface": 514,
+        "fixed_volume": 514
+      },
+      "stages": 514,
+      "zero_edges": 420
+    },
+    "travelling-0": {
+      "cell_stages": 263168,
+      "edges": 7722336,
+      "faces": 1592886,
+      "maxima": {
+        "closure": 8.881819959259868e-15,
+        "field": 2.220446049250313e-16,
+        "fixed_fit": 0.0026891347128692126,
+        "fixed_surface": 0.0002792639844525989,
+        "fixed_volume": 3.816015501633595e-07,
+        "mean": 2.9797339874652107e-20,
+        "miss": 3.372302437298913e-15,
+        "rate": 7.177418381854039e-17
+      },
+      "multiple": 370080,
+      "sensitive_stages": {
+        "fixed_fit": 514,
+        "fixed_surface": 514,
+        "fixed_volume": 514
+      },
+      "stages": 514,
+      "zero_edges": 1462
+    },
+    "travelling-1": {
+      "cell_stages": 262144,
+      "edges": 7781348,
+      "faces": 1596344,
+      "maxima": {
+        "closure": 9.103798431507251e-15,
+        "field": 2.220446049250313e-16,
+        "fixed_fit": 0.002689134712868914,
+        "fixed_surface": 0.0002792639844522666,
+        "fixed_volume": 3.816015501733727e-07,
+        "mean": 3.433947110432337e-20,
+        "miss": 4.454769886308441e-15,
+        "rate": 6.830473686658678e-17
+      },
+      "multiple": 457172,
+      "sensitive_stages": {
+        "fixed_fit": 512,
+        "fixed_surface": 512,
+        "fixed_volume": 512
+      },
+      "stages": 512,
+      "zero_edges": 710
+    },
+    "travelling-2": {
+      "cell_stages": 263168,
+      "edges": 7815264,
+      "faces": 1603144,
+      "maxima": {
+        "closure": 9.103816738878877e-15,
+        "field": 2.220446049250313e-16,
+        "fixed_fit": 0.002689134712873176,
+        "fixed_surface": 0.0002792639844504065,
+        "fixed_volume": 3.816015501336397e-07,
+        "mean": 2.9668176054300886e-20,
+        "miss": 7.799316747991725e-15,
+        "rate": 1.1817803680091998e-16
+      },
+      "multiple": 463120,
+      "sensitive_stages": {
+        "fixed_fit": 514,
+        "fixed_surface": 514,
+        "fixed_volume": 514
+      },
+      "stages": 514,
+      "zero_edges": 420
+    }
+  },
+  "full_period": false,
+  "intervals": 1540,
+  "jobs": {
+    "standing-0": "3346",
+    "standing-1": "3342",
+    "standing-2": "3344",
+    "travelling-0": "3347",
+    "travelling-1": "3343",
+    "travelling-2": "3345"
+  },
+  "limits": {
+    "closure": 2e-12,
+    "field": 2e-12,
+    "mean": 2e-12,
+    "miss": 2e-13,
+    "rate": 2e-12
+  },
+  "maxima": {
+    "closure": 9.103816738878877e-15,
+    "field": 2.220446049250313e-16,
+    "fixed_fit": 0.002689134712873176,
+    "fixed_surface": 0.0002792639844525989,
+    "fixed_volume": 3.816015501733727e-07,
+    "mean": 3.433947110432337e-20,
+    "miss": 7.799316747991725e-15,
+    "rate": 1.1817803680091998e-16
+  },
+  "multiple": 2580744,
+  "reviewer": "fbb4d19767988d587d6e993652f925b5755bbeb7",
+  "schema": "m2c-b01-moving-archive-v1",
+  "sensitive_stages": {
+    "fixed_fit": 3080,
+    "fixed_surface": 3080,
+    "fixed_volume": 3080
+  },
+  "stages": 3080,
+  "window": 40,
+  "zero_edges": 5184
+}

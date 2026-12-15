@@ -16,7 +16,7 @@ from replay import compare, require, sha
 from review import find, prediction, values
 
 
-def geometry(stream, index, owners, lookup, velocities, boost):
+def geometry(stream, index, owners, lookup, velocities, boost, *, assemble=motion):
     row = find(stream, b"SNAPSHOT ")
     n, m = len(owners), int(row[3])
     require(len(row) == 5 and int(row[1]) == index and int(row[2]) == n and m > n, "snapshot identity")
@@ -55,12 +55,12 @@ def geometry(stream, index, owners, lookup, velocities, boost):
     turns = np.asarray(turns)
     left, right = np.asarray(left), np.asarray(right)
     images = np.asarray(images)+turns[right]-turns[left]
-    mesh = motion(cells[:, :3], cells[:, 3:6], cells[:, 6], velocities, boost,
-                  left, right, images, np.asarray(counts), vertices, turns=turns)
+    mesh = assemble(cells[:, :3], cells[:, 3:6], cells[:, 6], velocities, boost,
+                    left, right, images, np.asarray(counts), vertices, turns=turns)
     return cells[:, :3]+cells[:, 3:6], cells[:, 6], cells[:, 7:], mesh
 
 
-def pairs(native, predictors, rates, trajectory, label, initial, catalogue):
+def pairs(native, predictors, rates, trajectory, label, initial, catalogue, *, assemble=motion, audit=None):
     lines = [row.split() for row in catalogue.splitlines()[1:]]
     owners = [row[1] for row in lines]
     require(len(owners) == 512 and owners == sorted(set(owners)), "catalogue owners")
@@ -69,18 +69,20 @@ def pairs(native, predictors, rates, trajectory, label, initial, catalogue):
     boost = np.array(BOOSTS[int(label[-1])])
     sites = velocity + boost
     origin = initial
-    p, v, state, mesh = geometry(native, 0, owners, lookup, velocity, boost)
+    p, v, state, mesh = geometry(native, 0, owners, lookup, velocity, boost, assemble=assemble)
     for index, (first, last, dt, start, predicted) in enumerate(trajectory, 1):
         times = find(native, b"EVENT_STEP ")
         require(list(map(int, times[6:8])) == [first, last] and values(times[14:15])[0] == dt,
                 "same accepted interval")
         incoming = moved(origin, dt, start[0])
         f0 = read_stage(rates, owners, index, "OLD", (first, last), dt, origin)
-        old = check_stage(p, v, state, origin[:3], mesh, sites, f0[:, 21:24])
-        p, v, state, mesh = geometry(native, index, owners, lookup, velocity, boost)
+        old = (check_stage(p, v, state, origin[:3], mesh, sites, f0[:, 21:24]) if audit is None else
+               audit(owners, index, "OLD", (first, last), dt, mesh, state, f0, (v, p, origin[:3], boost)))
+        p, v, state, mesh = geometry(native, index, owners, lookup, velocity, boost, assemble=assemble)
         star = prediction(predictors, owners, index, first, last)
         f1 = read_stage(rates, owners, index, "STAR", (first, last), dt, incoming)
-        new = check_stage(p, v, star, incoming[:3], mesh, sites, f1[:, 21:24])
+        new = (check_stage(p, v, star, incoming[:3], mesh, sites, f1[:, 21:24]) if audit is None else
+               audit(owners, index, "STAR", (first, last), dt, mesh, star, f1, (v, p, incoming[:3], boost)))
         yield dict(first=first, last=last, old=old, star=new)
         origin = moved(origin, dt, [.5*(x+y) for x, y in zip(start[0], predicted[0])])
     for stream, name in [(predictors, "PREDICTORS"), (rates, "GAUGE")]:
@@ -88,7 +90,7 @@ def pairs(native, predictors, rates, trajectory, label, initial, catalogue):
                 "complete stage streams")
 
 
-def run(directory, label, output):
+def inputs(directory, label):
     pins = json.loads((ARCHIVE/"verification.json").read_bytes())
     summary = (ARCHIVE/(label+".json.gz")).read_bytes()
     require(sha(summary) == pins["files"][label+".json.gz"], "rate record")
@@ -99,17 +101,23 @@ def run(directory, label, output):
     case = rate_report["case"]
     _, initial = checkpoint(bodies[-2*SIZE:-SIZE], label, 39, case["parent"])
     original = (directory/"catalog.txt").read_bytes()
-    require(sha(original) == case["catalog"] and compare(directory, case, BINARY) == rate_report["hashes"]
-            and sha((directory/"gauge.txt").read_bytes()) == rate_report["gauge"], "physical inputs")
+    require(sha(original) == case["catalog"] and sha((directory/"gauge.txt").read_bytes()) == rate_report["gauge"],
+            "physical inputs")
+    return sha(summary), rate_report, history["rows"], initial, original
+
+
+def run(directory, label, output):
+    reference, report, trajectory, initial, original = inputs(directory, label)
+    require(compare(directory, report["case"], BINARY) == report["hashes"], "different native input")
     with (directory/"native.raw").open("rb") as native, (directory/"predictors.txt").open("rb") as pred, \
             (directory/"gauge.txt").open("rb") as rates:
-        stream = pairs(native, pred, rates, history["rows"], label, initial, original)
+        stream = pairs(native, pred, rates, trajectory, label, initial, original)
         if output is None:
             print("FIRST_PAIR", label, next(stream))
             return
         rows = list(stream)
     report = dict(schema="m2c-b01-donor-v3", label=label, window=40, job=os.environ.get("SLURM_JOB_ID"),
-                  reference=sha(summary), rows=rows)
+                  reference=reference, rows=rows)
     with output.open("xb") as f:
         f.write(gzip.compress(json.dumps(report, sort_keys=True, allow_nan=False).encode(), mtime=0))
     print("ALL_PAIRS", label, len(rows), max(row[k]["transport"] for row in rows for k in ("old", "star")))
