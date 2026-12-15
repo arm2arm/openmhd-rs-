@@ -2,6 +2,8 @@
 //! a weighted redistribution while slower cells have outstanding flux.
 #[path = "../../../crates/mhd-vector-pot/examples/moving_bins/fixture.rs"]
 mod fixture;
+#[path = "moving_owners/ordered.rs"]
+mod ordered;
 #[path = "moving_owners/scaling.rs"]
 mod scaling;
 
@@ -795,6 +797,9 @@ fn main() -> Result<()> {
         Some(mode @ ("direct" | "relay")) => layout.with_node_relays(mode == "relay")?,
         _ => layout,
     };
+    if args.len() == 1 && args[0] == "--check-ordered-fold" {
+        return ordered::check(&layout);
+    }
     if let Err(e) = segment(Some(&layout), &args) {
         eprintln!("rank {}: {e}", world.rank());
         world.abort(1);

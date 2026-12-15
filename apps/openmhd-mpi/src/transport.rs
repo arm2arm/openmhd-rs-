@@ -1,6 +1,7 @@
 mod direct;
 mod domains;
 mod halo;
+mod ordered;
 mod reduction;
 use domains::Domains;
 use mhd_io::{Decoder, Encoder, digest};
@@ -110,6 +111,14 @@ impl Layout for MpiLayout<'_> {
         F: FnOnce() -> T + Send,
     {
         Ok(self.team.install(compute))
+    }
+    fn ordered_fold(
+        &self,
+        path: &[usize],
+        seed: &[u8],
+        step: &mhd_parallel::layout::FoldStep<'_>,
+    ) -> Result<Vec<u8>, String> {
+        self.fold_path(path, seed, step)
     }
     fn peer_messages(&self, out: &[Vec<u8>]) -> Result<Vec<Vec<u8>>, String> {
         self.exchange_direct(out)
