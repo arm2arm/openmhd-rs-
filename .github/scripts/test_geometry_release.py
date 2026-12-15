@@ -21,23 +21,34 @@ def outcome(name):
 
 
 class RecordedRelease(unittest.TestCase):
-    def test_scheduled_ledger_and_outputs(self):
-        folder = ROOT/"tests/reference/m5_geometry_release/cf28e59510"
-        self.assertEqual(release.digest(folder/"summary.json"),
-                         "cf9ef34ed6a8f3a447103bba114002177832bde49e3b62257e16acc930aa4e8e")
+    def records(self, revision, pin, jobs):
+        folder = ROOT/"tests/reference/m5_geometry_release"/revision[:10]
+        self.assertEqual(release.digest(folder/"summary.json"), pin)
         data = release.read(folder/"summary.json")
         raw = release.read(folder/"outputs.json")
-        self.assertEqual(data["inputs"]["revision"], "cf28e595108bdb08de5835f49ac84e0960f78702")
+        self.assertEqual(data["inputs"]["revision"], revision)
+        manifest = json.dumps(data["inputs"], sort_keys=True, indent=2)+"\n"
+        self.assertEqual(hashlib.sha256(manifest.encode()).hexdigest(), data["build"]["inputs"])
         self.assertEqual(data["inputs"]["cases"], list(release.CASES))
         self.assertEqual([x["case"] for x in data["cases"]], list(release.CASES))
         self.assertEqual(set(raw), set(release.CASES))
-        self.assertEqual([j["job"] for j in data["jobs"]], [4610, 4611, 4612])
-        self.assertEqual(data["build"]["job"], 4610)
+        self.assertEqual([j["job"] for j in data["jobs"]], jobs)
+        self.assertEqual(data["build"]["job"], jobs[0])
         self.assertEqual(len({r["job"] for r in data["cases"]}), len(release.CASES))
         for row in data["cases"]:
             name = row["case"]
             release.passed(name, raw[name])
             self.assertEqual(hashlib.sha256(raw[name].encode()).hexdigest(), row["output"])
+        return data["build"]["binary"]
+
+    def test_scheduled_ledger_and_outputs(self):
+        first = self.records("cf28e595108bdb08de5835f49ac84e0960f78702",
+                             "cf9ef34ed6a8f3a447103bba114002177832bde49e3b62257e16acc930aa4e8e",
+                             [4610, 4611, 4612])
+        repeat = self.records("2e75ddd85632a3f133263795a18d609257944472",
+                              "f0dd8c013e99c1434bcc7c75105803a090e72dbb17bae0e29152ff4a78773e7e",
+                              [4634, 4635, 4636])
+        self.assertEqual(first, repeat)
 
 
 class Release(unittest.TestCase):
