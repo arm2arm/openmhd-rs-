@@ -14,6 +14,29 @@ The remaining sixteen cases use the unequal product in a bounded or periodic cub
 
 Let $l_k$ be a cell's width and $\dot l_k$ the difference of its two bounding face speeds. Its volume is the product of the three widths. Its centroid is the midpoint of each pair of limiting planes. For $h=1/256,1/512,1/1024,1/2048$, the native builder produces fresh geometries at $-h,0,+h$. The signed truncation error of the centered volume derivative is exactly $h^2\dot l_x\dot l_y\dot l_z$ in real arithmetic. The maximum derivative error is normalized by each cell's initial volume and unit reference time. Each successive halving must give order between 1.8 and 2.2, with finest error at most $10^{-7}$. The centroid path is linear on this family. Its measured velocity is compared directly to the analytic velocity. Rotating non-axis-aligned faces have separate measured controls. [Centroid-rate measurements](../../../docs/galaxy/M2C_CENTROID_RATES.md).
 
+### Release tests in the Rust suite
+
+The standard workspace run skips ten tagged M01 tests in
+[dynamic_tessellation3.rs](../../../crates/moving-mesh/tests/dynamic_tessellation3.rs).
+Run them separately from the repository root with
+
+```sh
+cargo test --locked --release -p moving-mesh --test dynamic_tessellation3 -- --ignored --nocapture
+```
+
+On 15 December 2026 the REANA workspace run on `508ca553` passed
+954 tests and ignored these ten. Slurm build 3110 compiled the
+same source with locked dependencies and Rust 1.85.1. Jobs 3111–3120
+ran one exact selection each with one CPU and 4 GiB. [All ten
+passed](../../../tests/reference/m2_prescribed_motion/release-508ca553/verification.json).
+The file hashes cover the uncompressed test output.
+The bounded and periodic 64-cell tests use time offsets 1/128,
+1/256, 1/512 and 1/1024. The volume-rate errors fell by a factor
+of four on every halving and reached 5.961e−8 or less. The rigid
+64- and 512-cell translations matched the expected wrapped positions
+and integer turns and reported zero total-volume error. These are
+prescribed mesh-motion tests. Coupled field accuracy is a separate gate.
+
 ## M02 periodic shear
 
 Six trajectories cover $4^3$ and $8^3$ cells with 10, 20 and 40 intervals through $t=0.1$. Each initially regular generator keeps its original velocity $0.05(\sin 2\pi y_0,\sin 2\pi z_0,\sin 2\pi x_0)$. The native uses the symmetrically rounded sine values of the cell-center planes. Endpoints are formed from the same original positions at $t_j=j/(10\,n_{\rm steps})$. Equal times on different ladders therefore select the same original trajectory. Every endpoint rebuilds the native periodic tessellation.

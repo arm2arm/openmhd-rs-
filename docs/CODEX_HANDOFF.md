@@ -17,6 +17,12 @@ new intervals with the archived reader. Continue from these exact
 recorder and physical parents for 41–44. Keep the earlier scalar coverage
 and the other gauge terms separate.
 
+The [auxiliary frame](../tests/reference/m2c_oblique_wave/b01-origins-w40-20261215/README.md)
+matched the original 24 endpoints in the same windows. Preserve both
+wrapped positions and signed windings. Continue with the released
+41–44 scalar histories once their complete review passes. The observed
+window boundaries cannot certify intermediate origins.
+
 The [P28 census](../benchmarks/m2/events/COUPLED.md#independent-p28-census-and-exposure)
 closes the independent exposure check for this one 69-cell path. Keep
 the three refinement histories and the original decision. Larger
