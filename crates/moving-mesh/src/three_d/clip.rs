@@ -1,4 +1,4 @@
-use super::exact::{D, Point, det_of, dot, plane_intersection};
+use super::exact::{D, Point, bounds, det_of, dot, plane_intersection};
 use super::{FaceKey3, GeometryError3, Image3};
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, HashMap, btree_map::Entry, hash_map};
@@ -56,6 +56,9 @@ pub(super) trait Halfspace {
 
     fn side(&self, point: &Point, budget: &mut Budget) -> Result<i8> {
         budget.tick()?;
+        if let Some(sign) = bounds::side(self.normal(), self.offset(), point) {
+            return Ok(sign);
+        }
         Ok(dot(self.normal(), &point.numerator)?
             .sub(&self.offset().mul(&point.denominator)?)?
             .sign())
@@ -175,6 +178,9 @@ fn orientation(
 
 fn projected_orientation(points: [&Point; 3], axes: [usize; 2]) -> Result<i8> {
     let rows = points.map(|p| [&p.numerator[axes[0]], &p.numerator[axes[1]], &p.denominator]);
+    if let Some(sign) = bounds::orientation(rows) {
+        return Ok(sign);
+    }
     Ok(det_of(rows)?.sign())
 }
 
