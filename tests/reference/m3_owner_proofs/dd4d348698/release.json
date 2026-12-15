@@ -1,0 +1,91 @@
+{
+  "binary": "bbc41d8d1e9137f079583ea3134e852c36261f58bb8b0096f92b62cd87d97dc9",
+  "build": "b577b575-c9f4-4e57-8901-62e3ee5c85ee",
+  "cases": {
+    "bounded_h1024": {
+      "analytic": 5.960464477539063e-08,
+      "inverse_h": 1024,
+      "scaled_fd_error": 5.960464477539063e-08,
+      "sha256": "ea3523687303898450fb5adae517868324a4c2a32935d20e144e3963694bfc07",
+      "workflow": "a7dc3064-4786-4eaa-b051-19da723d4d2e"
+    },
+    "bounded_h128": {
+      "analytic": 3.814697265625e-06,
+      "inverse_h": 128,
+      "scaled_fd_error": 3.814697265625e-06,
+      "sha256": "a0c3b44df48c493174266192546df7db328c15b0fb61db0984ee31df4b98e220",
+      "workflow": "6e3e3c53-a140-40b0-9367-fcd8a5ed7981"
+    },
+    "bounded_h256": {
+      "analytic": 9.5367431640625e-07,
+      "inverse_h": 256,
+      "scaled_fd_error": 9.5367431640625e-07,
+      "sha256": "1e33da08175db113877ae0fdbccac38da947090773e87e48a33175c72424db1b",
+      "workflow": "637fc79c-e24a-4865-b4a1-6436b9647915"
+    },
+    "bounded_h512": {
+      "analytic": 2.384185791015625e-07,
+      "inverse_h": 512,
+      "scaled_fd_error": 2.384185791015625e-07,
+      "sha256": "459c0194175df59535651eb2d0da563be56887f2cebbc5435dbaa439a72cbd9f",
+      "workflow": "0ffedd96-a539-4f5f-9c53-26c543b5b736"
+    },
+    "periodic_h1024": {
+      "analytic": 5.960464477539063e-08,
+      "inverse_h": 1024,
+      "scaled_fd_error": 5.960464477539063e-08,
+      "sha256": "5bac72729540976ddd1f32bb057b0bb58e061d6e257034db883c2ab730e596c6",
+      "workflow": "a624077b-221a-47d1-a6c5-5ce2c8137696"
+    },
+    "periodic_h128": {
+      "analytic": 3.814697265625e-06,
+      "inverse_h": 128,
+      "scaled_fd_error": 3.814697265625e-06,
+      "sha256": "35974f7499485296fee17a96df0c0be129bd45a53554b3035bfe6218a2f22e6f",
+      "workflow": "fce07a32-5dd7-4362-8136-ba08031d45d5"
+    },
+    "periodic_h256": {
+      "analytic": 9.5367431640625e-07,
+      "inverse_h": 256,
+      "scaled_fd_error": 9.5367431640625e-07,
+      "sha256": "ba03711181584bca4700f16f24edf20ff617f5b51e649cfe8b35316311ad7ab7",
+      "workflow": "99862671-3eed-46c2-9838-916520d2e8ef"
+    },
+    "periodic_h512": {
+      "analytic": 2.384185791015625e-07,
+      "inverse_h": 512,
+      "scaled_fd_error": 2.384185791015625e-07,
+      "sha256": "105970303c331f1e4f54681f5452cfefe92573edfdfe25a8c8c4af4dd1b5d028",
+      "workflow": "17b47ed4-85ab-4e72-ae87-163d0dd59c72"
+    },
+    "rigid_4_cubed_multiple_wraps": {
+      "cells": 64,
+      "faces": 192,
+      "sha256": "3553abca6445bcaa92cd729841b747480edc1cd47cab2fec9776af201e90bbd1",
+      "volume_closure": 0.0,
+      "workflow": "94f4dea9-40e9-42d4-8f2f-1526d68b2c67"
+    },
+    "rigid_8_cubed_multiple_wraps": {
+      "cells": 512,
+      "faces": 1536,
+      "sha256": "c75a7527f290f6471c56064b420612dd3a36947906af1efb431eb47ead275126",
+      "volume_closure": 0.0,
+      "workflow": "88cde52a-8a41-4abf-97df-935b63ac5fd2"
+    }
+  },
+  "orders": {
+    "bounded": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "periodic": [
+      2.0,
+      2.0,
+      2.0
+    ]
+  },
+  "passed": true,
+  "previous": "508ca55325a5e8b2761b5d8deb195003d861c06b",
+  "source": "dd4d3486988e51ec4950f3558c46c1cee5901783"
+}

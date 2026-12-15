@@ -15,6 +15,35 @@ A physical convergence test needs longer runs and more resolutions.
 
 ![Measured strong scaling, rank layouts and weak scaling](../benchmarks/m4/moving-bins/owners/scaling/scaling.png)
 
+The [15 December path proof experiment](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_PROOFS.md)
+reduced traffic for that check by 92.82% and total traffic by 0.27% on
+the 64-cell fixture. All serial comparisons and restart passed. The
+full catalogue remains on each rank.
+
+## Parallel work to complete M3
+
+M3 has one open roadmap item covering several code paths. The current
+solver distributes cell clipping, shared-face work and many field
+operations. On the [irregular Lloyd fixture](../benchmarks/m4/moving-bins/owners/geometry/README.md)
+all ranks still reconstruct the entire periodic geometry. Peak
+storage for that geometry grows with the global cell count even
+when the number of cells advanced by a rank stays constant.
+
+| Work that can proceed alongside M2 | Remaining dependency | Evidence needed |
+| --- | --- | --- |
+| Measure the separate costs of site discovery, geometry reconstruction, ordered sums, synchronized state and rollback | Existing irregular and switching-wave fixtures | Record resident cells, support records, halo sizes, peak bytes, bytes received and time per phase for each rank. Separate setup, advance and output. |
+| Build local periodic geometry from owned cells plus the remote generators needed for each clip | Bound the search before dropping any site. Include periodic images, touching bisectors, zero-area contacts and vertex supports. | Compare every owned cell, orientation, paired face, moment and stencil with the complete [geometry oracle](../crates/moving-mesh/src/three_d/oracle/certified.rs). Test incomplete, stale and misrouted records. |
+| Keep the synchronized state and rollback parent on their owners | Rebuild subscriptions at a new cut. Preserve stable IDs, winding, pending registers, timestep bins and magnetic rows. | Reject a corrupt packet collectively before commit, recover the original parent and compare the retry with serial. Exercise an idle rank and migration. |
+| Reduce remaining global gathers | The [synchronized predictor](../crates/mhd-vector-pot/src/moving3/local_steps/moving/owned/predict.rs) still assembles the full parent. The [single-writer route](../crates/mhd-vector-pot/src/moving3/local_steps/moving/owned/output.rs) already isolates native output. | Reproduce ordered totals, face exchanges, gauge and divergence, including restart on a different partition. Keep checkpoint output separate from the timed evolution. |
+| Repeat matched strong and weak scaling across nodes | One integrated executable with the preceding changes | Compare serial, MPI and hybrid layouts on the same fixtures, then increase problem size at fixed cells per worker. Report max-rank memory and repeated timings alongside scientific agreement. |
+
+M2 can continue its physical convergence runs on fixed source revisions
+during this work. M4 can test refinement and gravity against the current
+small serial references. Incorporate changes to the geometry or the
+synchronization contract only after rerunning the corresponding serial
+and distributed cases from the same source. Keep M3 open while any
+rank still needs the full geometry or synchronized state to advance.
+
 ## Earlier single-node validation
 
 The November 28 extension measures the same 21 families through eight MPI ranks and 16 Rayon threads, including larger meshes, waves and gravity inputs. [Single-node measurements](M3_SINGLE_NODE_EXTENSION.md).
