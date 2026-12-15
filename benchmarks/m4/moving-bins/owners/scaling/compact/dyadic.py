@@ -12,6 +12,8 @@ from review_compact import resumed
 
 SOURCE = "5eab34d728b72641e19dcdc281216a27bcf7d9e6"
 SUPPORT_SOURCE = "b67b59d9ca78d0e652088079f446a4f02f618a81"
+MOMENT_SOURCE = "6849bed3884c55826eec441c683dd15043e58b6a"
+REVISIONS = (SOURCE, SUPPORT_SOURCE, MOMENT_SOURCE)
 ORDER = {"gas": ["serial"], "s8": ["serial"], "prefix": ["prefix"], "restart": ["restart"],
          "irregular": ["shared", "incident"], "small": ["incident", "shared"]}
 
@@ -19,7 +21,7 @@ ORDER = {"gas": ["serial"], "s8": ["serial"], "prefix": ["prefix"], "restart": [
 def capture(folder, tag, rank, nodes):
     report = basic(folder, tag, rank, nodes)
     lines = (folder/f"{tag}-{rank}.log").read_text().splitlines()
-    report["diagnostics"].extend(v for v in lines if v.startswith(("SWEEPS ", "SUPPORTS ")))
+    report["diagnostics"].extend(v for v in lines if v.startswith(("SWEEPS ", "SUPPORTS ", "MOMENTS ")))
     return report
 
 
@@ -109,8 +111,38 @@ def compare(case, results):
     return {tag: r[2] for tag, r in results.items()}
 
 
+def check_moments(tag, part, item, source):
+    """Match the direct and transpose-only surface moments to each validated route."""
+    enabled = source == MOMENT_SOURCE and tag not in ("serial", "shared")
+    totals, remote = [], []
+    for rank, record in enumerate(part["reports"]):
+        rows = [s.split() for s in record["diagnostics"] if s.startswith("MOMENTS ")]
+        supports = [s.split() for s in record["diagnostics"] if s.startswith("SUPPORTS ")]
+        require(len(rows) == (len(supports) if enabled else 0), "moment clock")
+        count = halo = 0
+        for t, row in enumerate(rows, 1):
+            require(len(row) == 7 and row[:3] == ["MOMENTS", str(rank), str(t)], "moment step")
+            direct, extra, stored, full = map(int, row[3:])
+            route = supports[t-1]
+            require((direct, full) == (int(route[4]), int(route[9])), "moment route")
+            require(extra >= 0 and direct + extra == stored <= full, "moment inventory")
+            count += stored
+            halo += extra
+        totals.append(count)
+        remote.append(halo)
+    if enabled:
+        item["moment_faces"] = totals
+        item["transpose_only"] = remote
+
+
+def check_run(case, tag, part, source):
+    result = check(case, tag, part, source != SOURCE)
+    check_moments(tag, part, result[2], source)
+    return result
+
+
 def summarize(jobs, runner, source=SOURCE):
-    require(source in (SOURCE, SUPPORT_SOURCE), "unknown study")
+    require(source in REVISIONS, "unknown study")
     require(set(jobs) == set(ORDER) and len({j["job"] for j in jobs.values()}) == len(ORDER),
             "job coverage")
     common = jobs["gas"]
@@ -129,7 +161,7 @@ def summarize(jobs, runner, source=SOURCE):
             require(report["prefix"] == jobs["prefix"]["job"], "restart parent")
         results = {}
         for tag, part in report["runs"].items():
-            results[tag] = check(case, tag, part, source == SUPPORT_SOURCE)
+            results[tag] = check_run(case, tag, part, source)
             trace = results[tag][0]
             if ranks == 1:
                 serial[side] = trace
@@ -158,8 +190,9 @@ def main():
     report = dict(job=job, case=case, side=side, source=(base/"revision").read_text().strip(),
                   binary=sha(base/"driver"), toolchain=(base/"toolchain").read_text().splitlines(),
                   runner=sha(Path(__file__)), affinity=sha(base/"affinity.py"), runs={})
-    require(report["source"] in (SOURCE, SUPPORT_SOURCE), "unexpected solver")
-    supports = report["source"] == SUPPORT_SOURCE
+    source = report["source"]
+    require(source in REVISIONS, "unexpected solver")
+    supports = source != SOURCE
 
     def reference(key, tag):
         path = Path(parents.pop(0)).resolve()
@@ -168,7 +201,7 @@ def main():
                 "affinity", "toolchain")) and proof["case"] == key and
                 proof["runs"][tag]["checkpoint"] == sha(path/tag), "reference mismatch")
         report[tag] = proof["job"]
-        return path/tag, check(key, tag, proof["runs"][tag], supports)[0]
+        return path/tag, check_run(key, tag, proof["runs"][tag], source)[0]
 
     seed = "new"
     if not serial:
@@ -205,7 +238,7 @@ def main():
         part = dict(ranks=ranks, threads=workers, policy="forced" if serial else "assembly",
                     checkpoint=sha(out/tag), seconds=seconds,
                     reports=[capture(out, tag, i, hosts) for i in range(ranks)])
-        results[tag] = check(case, tag, part, supports)
+        results[tag] = check_run(case, tag, part, source)
         trace = results[tag][0]
         if not serial:
             require(trace == expected, "different serial trace")
