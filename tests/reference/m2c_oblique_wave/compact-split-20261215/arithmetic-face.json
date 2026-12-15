@@ -1,0 +1,270 @@
+{
+  "results": {
+    "compact-standing-0": {
+      "final": {
+        "analytic": 0.22518151612477297,
+        "cells": 512,
+        "faces": 3087,
+        "max_cell_error": 5.460909502374989e-15,
+        "native": 0.08725714680376331,
+        "residual": 0.13793348444220255,
+        "square_error": 0.0,
+        "twice_cross": -0.062118551666285216
+      },
+      "initial": {
+        "analytic": 0.2251825445075813,
+        "cells": 512,
+        "faces": 1536,
+        "max_cell_error": 2.3314683517128287e-15,
+        "native": 0.08726162437791422,
+        "residual": 0.13793002267459958,
+        "square_error": 5.551115123125783e-17,
+        "twice_cross": -0.062117278416852245
+      }
+    },
+    "compact-standing-1": {
+      "final": {
+        "analytic": 0.225181516124773,
+        "cells": 512,
+        "faces": 3107,
+        "max_cell_error": 4.884981308350689e-15,
+        "native": 0.08725714680376323,
+        "residual": 0.13793348444220258,
+        "square_error": 2.0816681711721685e-17,
+        "twice_cross": -0.062118551666285236
+      },
+      "initial": {
+        "analytic": 0.2251825445075813,
+        "cells": 512,
+        "faces": 1536,
+        "max_cell_error": 2.3314683517128287e-15,
+        "native": 0.08726162437791422,
+        "residual": 0.13793002267459958,
+        "square_error": 5.551115123125783e-17,
+        "twice_cross": -0.062117278416852245
+      }
+    },
+    "compact-standing-2": {
+      "final": {
+        "analytic": 0.225181516124773,
+        "cells": 512,
+        "faces": 3115,
+        "max_cell_error": 5.384581669432009e-15,
+        "native": 0.08725714680376337,
+        "residual": 0.13793348444220258,
+        "square_error": 6.938893903907228e-18,
+        "twice_cross": -0.06211855166628524
+      },
+      "initial": {
+        "analytic": 0.2251825445075813,
+        "cells": 512,
+        "faces": 1536,
+        "max_cell_error": 2.3314683517128287e-15,
+        "native": 0.08726162437791422,
+        "residual": 0.13793002267459958,
+        "square_error": 5.551115123125783e-17,
+        "twice_cross": -0.062117278416852245
+      }
+    },
+    "compact-travelling-0": {
+      "final": {
+        "analytic": 0.2251815161247729,
+        "cells": 512,
+        "faces": 3087,
+        "max_cell_error": 5.745404152435185e-15,
+        "native": 0.08725669817442092,
+        "residual": 0.13793404778092933,
+        "square_error": 0.0,
+        "twice_cross": -0.062118785365181076
+      },
+      "initial": {
+        "analytic": 0.2251825445075813,
+        "cells": 512,
+        "faces": 1536,
+        "max_cell_error": 2.3314683517128287e-15,
+        "native": 0.08726162437791422,
+        "residual": 0.13793002267459958,
+        "square_error": 5.551115123125783e-17,
+        "twice_cross": -0.062117278416852245
+      }
+    },
+    "compact-travelling-1": {
+      "final": {
+        "analytic": 0.22518151612477294,
+        "cells": 512,
+        "faces": 3107,
+        "max_cell_error": 6.300515664747763e-15,
+        "native": 0.0872566981744209,
+        "residual": 0.13793404778092935,
+        "square_error": 6.938893903907228e-18,
+        "twice_cross": -0.062118785365181096
+      },
+      "initial": {
+        "analytic": 0.2251825445075813,
+        "cells": 512,
+        "faces": 1536,
+        "max_cell_error": 2.3314683517128287e-15,
+        "native": 0.08726162437791422,
+        "residual": 0.13793002267459958,
+        "square_error": 5.551115123125783e-17,
+        "twice_cross": -0.062117278416852245
+      }
+    },
+    "compact-travelling-2": {
+      "final": {
+        "analytic": 0.22518151612477305,
+        "cells": 512,
+        "faces": 3115,
+        "max_cell_error": 4.8433479449272454e-15,
+        "native": 0.08725669817442093,
+        "residual": 0.13793404778092935,
+        "square_error": 6.938893903907228e-18,
+        "twice_cross": -0.062118785365181124
+      },
+      "initial": {
+        "analytic": 0.2251825445075813,
+        "cells": 512,
+        "faces": 1536,
+        "max_cell_error": 2.3314683517128287e-15,
+        "native": 0.08726162437791422,
+        "residual": 0.13793002267459958,
+        "square_error": 5.551115123125783e-17,
+        "twice_cross": -0.062117278416852245
+      }
+    },
+    "projected-standing-0": {
+      "final": {
+        "analytic": 0.22518151612477297,
+        "cells": 512,
+        "faces": 3087,
+        "max_cell_error": 5.478941139756138e-15,
+        "native": 2.0417391237247573e-05,
+        "residual": 0.22520193336376917,
+        "square_error": 1.3877787807814457e-17,
+        "twice_cross": -0.10142262557816105
+      },
+      "initial": {
+        "analytic": 0.2251825445075813,
+        "cells": 512,
+        "faces": 1536,
+        "max_cell_error": 2.6645352591003757e-15,
+        "native": 2.0455814863924075e-05,
+        "residual": 0.2252030002912777,
+        "square_error": 0.0,
+        "twice_cross": -0.10142356927266172
+      }
+    },
+    "projected-standing-1": {
+      "final": {
+        "analytic": 0.225181516124773,
+        "cells": 512,
+        "faces": 3107,
+        "max_cell_error": 4.923263809434794e-15,
+        "native": 2.041739123726167e-05,
+        "residual": 0.2252019333637692,
+        "square_error": 1.3877787807814457e-17,
+        "twice_cross": -0.10142262557816108
+      },
+      "initial": {
+        "analytic": 0.2251825445075813,
+        "cells": 512,
+        "faces": 1536,
+        "max_cell_error": 2.6645352591003757e-15,
+        "native": 2.0455814863924075e-05,
+        "residual": 0.2252030002912777,
+        "square_error": 0.0,
+        "twice_cross": -0.10142356927266172
+      }
+    },
+    "projected-standing-2": {
+      "final": {
+        "analytic": 0.225181516124773,
+        "cells": 512,
+        "faces": 3115,
+        "max_cell_error": 5.8234667088541414e-15,
+        "native": 2.0417391237247793e-05,
+        "residual": 0.2252019333637692,
+        "square_error": 0.0,
+        "twice_cross": -0.10142262557816109
+      },
+      "initial": {
+        "analytic": 0.2251825445075813,
+        "cells": 512,
+        "faces": 1536,
+        "max_cell_error": 2.6645352591003757e-15,
+        "native": 2.0455814863924075e-05,
+        "residual": 0.2252030002912777,
+        "square_error": 0.0,
+        "twice_cross": -0.10142356927266172
+      }
+    },
+    "projected-travelling-0": {
+      "final": {
+        "analytic": 0.2251815161247729,
+        "cells": 512,
+        "faces": 3087,
+        "max_cell_error": 5.389907812604344e-15,
+        "native": 2.045546254650187e-05,
+        "residual": 0.2252019714630153,
+        "square_error": 0.0,
+        "twice_cross": -0.10142264273665418
+      },
+      "initial": {
+        "analytic": 0.2251825445075813,
+        "cells": 512,
+        "faces": 1536,
+        "max_cell_error": 2.6645352591003757e-15,
+        "native": 2.0455814863924075e-05,
+        "residual": 0.2252030002912777,
+        "square_error": 0.0,
+        "twice_cross": -0.10142356927266172
+      }
+    },
+    "projected-travelling-1": {
+      "final": {
+        "analytic": 0.22518151612477294,
+        "cells": 512,
+        "faces": 3107,
+        "max_cell_error": 6.2363241198730435e-15,
+        "native": 2.045546254653882e-05,
+        "residual": 0.22520197146301538,
+        "square_error": 0.0,
+        "twice_cross": -0.10142264273665422
+      },
+      "initial": {
+        "analytic": 0.2251825445075813,
+        "cells": 512,
+        "faces": 1536,
+        "max_cell_error": 2.6645352591003757e-15,
+        "native": 2.0455814863924075e-05,
+        "residual": 0.2252030002912777,
+        "square_error": 0.0,
+        "twice_cross": -0.10142356927266172
+      }
+    },
+    "projected-travelling-2": {
+      "final": {
+        "analytic": 0.22518151612477305,
+        "cells": 512,
+        "faces": 3115,
+        "max_cell_error": 5.481444969148222e-15,
+        "native": 2.045546254652108e-05,
+        "residual": 0.22520197146301538,
+        "square_error": 0.0,
+        "twice_cross": -0.10142264273665427
+      },
+      "initial": {
+        "analytic": 0.2251825445075813,
+        "cells": 512,
+        "faces": 1536,
+        "max_cell_error": 2.6645352591003757e-15,
+        "native": 2.0455814863924075e-05,
+        "residual": 0.2252030002912777,
+        "square_error": 0.0,
+        "twice_cross": -0.10142356927266172
+      }
+    }
+  },
+  "schema": "m2c-compact-arithmetic-face-v1",
+  "summary_sha256": "caa4459cc42eb5c6fb2b7c163ffa950124909dd570421c56d7cec7f7565b5407"
+}

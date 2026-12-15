@@ -23,6 +23,10 @@ The [deforming wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w56-20
 checked 172,748 stages and 336 checkpoint offsets through window 56
 of 128. Each wave in each frame reached 43.75% of a period. Full-period
 moving MHD remains open.
+The [compact first-step comparison](../tests/reference/m2c_oblique_wave/compact-split-20261215/README.md)
+reduced the magnetic L1 error by at least 81.2% on both waves in all
+three frames. All three raw divergence estimators increased at both
+endpoints. The original methods and gates are unchanged.
 
 [Validation plots of the 64³ blast and vortex](../benchmarks/m2/c03/RECOVERY.md#rigid-blast-and-vortex-midplanes) · [Measured turnaround and solver performance](C03_PERFORMANCE.md)
 
