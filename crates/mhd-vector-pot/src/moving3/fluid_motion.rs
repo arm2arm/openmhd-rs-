@@ -51,7 +51,7 @@ impl PeriodicMhd3 {
         self.motion_trial_with(
             motion,
             duration,
-            |domain, sites| Ok(Epoch::support_at(domain, sites)?.geometry().clone()),
+            |domain, sites| Ok(Epoch::support_at(domain, sites)?.geometry().into()),
             |velocity| self.restage_motion(velocity),
         )
     }
@@ -72,10 +72,7 @@ impl PeriodicMhd3 {
         &self,
         motion: MeshMotion3,
         duration: f64,
-        rebuild: impl FnMut(
-            Domain3,
-            &[Generator3],
-        ) -> std::result::Result<ValidatedGeometry3, LloydError3>,
+        rebuild: impl FnMut(Domain3, &[Generator3]) -> std::result::Result<LloydCentroids3, LloydError3>,
         restage: impl FnOnce(BTreeMap<CellId, Vec3>) -> Result<Self>,
     ) -> Result<Self> {
         motion.check()?;
@@ -171,7 +168,7 @@ impl PeriodicMhd3 {
             smooth_path(g, &w, duration)?;
             w
         } else {
-            predict_lloyd_with(g, &gas, duration, config, rebuild)?.velocities
+            predict_lloyd_velocities3(g, &gas, duration, config, rebuild)?
         };
         restage(velocity)
     }

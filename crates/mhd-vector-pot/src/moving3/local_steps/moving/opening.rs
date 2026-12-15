@@ -14,6 +14,7 @@ pub(super) struct Plan<'a> {
     rank: usize,
     compact: bool,
     owner_proofs: bool,
+    local_lloyd: bool,
 }
 
 impl<'a> Plan<'a> {
@@ -33,6 +34,7 @@ impl<'a> Plan<'a> {
                     | Delivery::Synchronized
                     | Delivery::CompactLloyd
                     | Delivery::OwnerProofs
+                    | Delivery::LocalLloyd
             )
         }) else {
             return Ok(None);
@@ -71,9 +73,10 @@ impl<'a> Plan<'a> {
             rank: state.rank,
             compact: matches!(
                 state.delivery,
-                Delivery::CompactLloyd | Delivery::OwnerProofs
+                Delivery::CompactLloyd | Delivery::OwnerProofs | Delivery::LocalLloyd
             ),
-            owner_proofs: state.delivery == Delivery::OwnerProofs,
+            owner_proofs: matches!(state.delivery, Delivery::OwnerProofs | Delivery::LocalLloyd),
+            local_lloyd: state.delivery == Delivery::LocalLloyd,
         }))
     }
 
@@ -282,6 +285,28 @@ pub(super) fn trial(
             motion,
             dt,
             |domain, sites| {
+                if plan.local_lloyd {
+                    let (centroids, cost) = HalfSpaceOracle3::predict_local_periodic(
+                        domain,
+                        sites,
+                        &plan.owners,
+                        plan.rank,
+                        plan.layout,
+                        team,
+                    )
+                    .map_err(LloydError3::Layout)?;
+                    if let Some(p) = profile.as_mut() {
+                        p.local_predictions += cost.local_cells;
+                        p.prediction_clips += cost.global_cells;
+                        p.prediction_bytes += cost.moment_bytes;
+                        p.lloyd_cells += cost.local_cells;
+                        p.lloyd_faces += cost.incident_faces;
+                        p.lloyd_global_faces += cost.global_faces;
+                        p.lloyd_imports += cost.imported;
+                        p.lloyd_received += cost.received;
+                    }
+                    return Ok(centroids);
+                }
                 let (geometry, cost) = if plan.compact {
                     HalfSpaceOracle3::predict_owned_periodic(
                         domain,
@@ -306,9 +331,12 @@ pub(super) fn trial(
                         p.local_predictions += local;
                         p.prediction_clips += cost.owners;
                         p.prediction_bytes += cost.bytes;
+                        p.lloyd_cells += geometry.cells().len();
+                        p.lloyd_faces += geometry.faces().len();
+                        p.lloyd_global_faces += geometry.faces().len();
                     }
                 }
-                Ok(geometry)
+                Ok(LloydCentroids3::from(&geometry))
             },
             |velocity| {
                 let stamp = start.map(|_| Instant::now());
@@ -324,7 +352,7 @@ pub(super) fn trial(
             parent.motion_trial_with(
                 motion,
                 dt,
-                |domain, sites| Ok(Epoch::support_at(domain, sites)?.geometry().clone()),
+                |domain, sites| Ok(Epoch::support_at(domain, sites)?.geometry().into()),
                 |velocity| {
                     let stamp = Instant::now();
                     let state = parent.restage_motion(velocity);
@@ -396,6 +424,7 @@ mod tests {
                 owners: vec![0; 64],
                 rank: 0,
                 compact: false,
+                local_lloyd: false,
                 owner_proofs,
             };
             for budget in [0, 100_000] {

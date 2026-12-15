@@ -1,3 +1,4 @@
+mod direct;
 mod domains;
 mod halo;
 use domains::Domains;
@@ -108,6 +109,9 @@ impl Layout for MpiLayout<'_> {
         F: FnOnce() -> T + Send,
     {
         Ok(self.team.install(compute))
+    }
+    fn peer_messages(&self, out: &[Vec<u8>]) -> Result<Vec<Vec<u8>>, String> {
+        self.exchange_direct(out)
     }
     fn peer_halos(&self) -> bool {
         self.peers

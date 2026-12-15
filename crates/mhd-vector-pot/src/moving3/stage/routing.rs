@@ -179,6 +179,7 @@ pub(in super::super) enum Delivery {
     Synchronized,
     CompactLloyd,
     OwnerProofs,
+    LocalLloyd,
 }
 
 #[derive(Clone, Copy)]

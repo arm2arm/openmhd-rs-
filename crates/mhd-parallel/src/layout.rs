@@ -30,6 +30,16 @@ pub trait Layout {
     where
         F: Fn(usize) -> Result<Vec<u8>, String> + Send + Sync;
 
+    /// One outgoing byte string per destination, returned in source order.
+    /// No local loopback. A distributed layout must supply a direct route.
+    fn peer_messages(&self, out: &[Vec<u8>]) -> Result<Vec<Vec<u8>>, String> {
+        if self.ranks().get() == 1 && out.len() == 1 && out[0].is_empty() {
+            Ok(vec![Vec::new()])
+        } else {
+            Err("direct peer messages unavailable or invalid".into())
+        }
+    }
+
     /// Opt in only when the transport validates pairwise row identities
     /// and supports sparse repeated exchange without a global receiver list.
     fn peer_halos(&self) -> bool {
@@ -185,6 +195,10 @@ pub trait Exchange {
         Curve::Morton
     }
     fn rank_count(&self) -> NonZeroUsize;
+    /// Routes byte packets without replicating them on unrelated ranks.
+    fn direct_messages(&self, _out: &[Vec<u8>]) -> Result<Vec<Vec<u8>>, String> {
+        Err("direct peer messages unavailable".into())
+    }
     fn agree_bytes(&self, bytes: &[u8]) -> Result<(), String>;
     fn exchange(
         &self,
@@ -195,6 +209,9 @@ pub trait Exchange {
 impl<L: Layout> Exchange for L {
     fn rank_curve(&self) -> Curve {
         self.partition_curve()
+    }
+    fn direct_messages(&self, out: &[Vec<u8>]) -> Result<Vec<Vec<u8>>, String> {
+        self.peer_messages(out)
     }
     fn rank_count(&self) -> NonZeroUsize {
         self.ranks()

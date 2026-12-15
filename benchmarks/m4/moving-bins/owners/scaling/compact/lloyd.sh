@@ -26,7 +26,12 @@ grep -Fxq "job=$SLURM_JOB_ID" "$placement"
 mode=compact-lloyd
 probe=COMPACT
 options=()
-if [[ "$1" == "--owner-proofs" ]]; then
+if [[ "$1" == "--local-lloyd" ]]; then
+    mode=local-lloyd
+    probe=LOCAL
+    options=("$1")
+    shift
+elif [[ "$1" == "--owner-proofs" ]]; then
     mode=owner-proofs
     probe=PROOFS
     options=("$1")

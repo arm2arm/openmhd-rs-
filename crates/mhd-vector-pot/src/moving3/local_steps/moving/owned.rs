@@ -503,6 +503,16 @@ impl MovingSteps3 {
         self.enter(layout, policy, true, Delivery::OwnerProofs)
     }
 
+    /// Assemble only incident geometry during compact Lloyd iterations.
+    /// The accepted mesh and the synchronized parent remain replicated.
+    pub fn distribute_local_lloyd<L: Layout>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter(layout, policy, true, Delivery::LocalLloyd)
+    }
+
     fn enter<L: Layout>(
         self,
         layout: &L,
@@ -532,6 +542,7 @@ impl MovingSteps3 {
         setup.boolean(delivery == Delivery::Synchronized);
         setup.boolean(delivery == Delivery::CompactLloyd);
         setup.boolean(delivery == Delivery::OwnerProofs);
+        setup.boolean(delivery == Delivery::LocalLloyd);
         setup.boolean(delivery == Delivery::Projection);
         setup.boolean(delivery == Delivery::Metric);
         setup.boolean(delivery == Delivery::Assembly);

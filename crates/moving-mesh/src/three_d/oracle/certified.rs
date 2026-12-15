@@ -6,6 +6,13 @@ use mhd_io::{Decoder, Encoder, digest, seal, unseal};
 use mhd_parallel::{RankTeam, layout::Exchange};
 use std::num::NonZeroUsize;
 
+mod local;
+pub use local::LloydCensus3;
+enum Prepared<T> {
+    Product(Box<SupportedGeometry3>),
+    Irregular(T),
+}
+
 type Wire<T> = std::result::Result<T, String>;
 const FORMAT: u64 = 0x564f_524f_434c_0001;
 const PREDICTION: u64 = 0x564f_524f_434c_0002;
@@ -295,9 +302,38 @@ impl HalfSpaceOracle3 {
         owners: &[usize],
         layout: &dyn Exchange,
         team: Option<&RankTeam>,
-        catalog: Option<&mut Vec<FaceSupport3>>,
+        mut catalog: Option<&mut Vec<FaceSupport3>>,
     ) -> Wire<(ValidatedGeometry3, bool, ClipCensus3)> {
-        let supported = catalog.is_some();
+        let format = if catalog.is_some() {
+            FORMAT
+        } else {
+            PREDICTION
+        };
+        // A product already has the support catalogue. Only irregular
+        // geometry needs the caller's catalogue during clipping.
+        let result = Self::with_clipping(domain, sites, owners, layout, format, |work, epoch| {
+            work.assemble_certificates(epoch, owners, layout, team, catalog.as_deref_mut())
+        })?;
+        match result {
+            Prepared::Product(regular) => {
+                if let Some(output) = catalog {
+                    *output = regular.support;
+                }
+                Ok((regular.geometry, true, ClipCensus3::default()))
+            }
+            Prepared::Irregular((geometry, report)) => Ok((geometry, false, report)),
+        }
+    }
+
+    fn with_clipping<T>(
+        domain: Domain3,
+        sites: &[Generator3],
+        owners: &[usize],
+        layout: &dyn Exchange,
+        format: u64,
+        compute: impl FnOnce(&OwnerClipping<'_>, &[u8; 32]) -> Wire<T>,
+    ) -> Wire<Prepared<T>> {
+        let supported = format == FORMAT;
         let valid = domain.boundary == Boundary3::Periodic
             && sites.len() == owners.len()
             && sites.windows(2).all(|p| p[0].id < p[1].id)
@@ -306,7 +342,7 @@ impl HalfSpaceOracle3 {
         let epoch = if supported {
             epoch
         } else {
-            digest(&[&PREDICTION.to_le_bytes(), &epoch])
+            digest(&[&format.to_le_bytes(), &epoch])
         };
         layout.agree_bytes(if valid {
             &epoch
@@ -318,10 +354,7 @@ impl HalfSpaceOracle3 {
         }
         let product = agree(layout, mesh(Self::try_supported_product(domain, sites)))?;
         if let Some(regular) = product {
-            if let Some(output) = catalog {
-                *output = regular.support;
-            }
-            return Ok((regular.geometry, true, ClipCensus3::default()));
+            return Ok(Prepared::Product(Box::new(regular)));
         }
         let width = domain.width.map(D::from_f64);
         let cloud = agree(
@@ -342,9 +375,7 @@ impl HalfSpaceOracle3 {
                 supported,
             },
         };
-        let (geometry, report) =
-            work.assemble_certificates(&epoch, owners, layout, team, catalog)?;
-        Ok((geometry, false, report))
+        compute(&work, &epoch).map(Prepared::Irregular)
     }
 }
 
@@ -417,7 +448,7 @@ mod tests {
     use galaxy_types::EntityId;
     use mhd_parallel::layout::LocalLayout;
 
-    fn fixture() -> (Domain3, Vec<Generator3>) {
+    pub(super) fn fixture() -> (Domain3, Vec<Generator3>) {
         let domain = Domain3 {
             anchor: [0.; 3],
             width: [1.; 3],

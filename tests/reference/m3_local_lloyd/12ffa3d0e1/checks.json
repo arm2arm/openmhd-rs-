@@ -1,0 +1,56 @@
+{
+  "commands": [
+    {
+      "cmd": [
+        "cargo",
+        "fmt",
+        "--check"
+      ],
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 0
+    },
+    {
+      "cmd": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "sha": "bf16bedeb4082dd61851e637096eaf722e8b2d73a37e927970ca291a430dce62",
+      "status": 0
+    },
+    {
+      "cmd": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--no-fail-fast"
+      ],
+      "sha": "48a60b700adebc273a0ff04cbe9d96facbcfeccaddf6da854f7ccbd30b1a0463",
+      "status": 0
+    }
+  ],
+  "compiler": "1.85.1",
+  "failed": 0,
+  "ignored": 10,
+  "lint_comparison": 4192,
+  "passed": 970,
+  "pilot": "a755d243ee8a45a5bb97e98ad4a7632b5c9a8f12",
+  "pins": {
+    "slurm-summary.json": "dc09fcaaac79d93c053543cc1edbc0e1346f531808ebaf10d210d3d612c71647",
+    "slurm.json.gz": "6f1ee780537b47b57ffb369457fc9b70a66eb4d862412d750e982dedaae7b7eb",
+    "verified.json": "39c50be4d613ec25e7936de0d14af714ee111580a0c36ddfcbdd27205301550d"
+  },
+  "reader": "a755d243ee8a45a5bb97e98ad4a7632b5c9a8f12",
+  "release": "1c2232125187e51ffd8a278a4d7a15e764b7069bbaa704f336b7ca9f64b67f74",
+  "source": "12ffa3d0e151f10da0e3fc2fc9ed4a7703d141b7",
+  "suites": 70,
+  "verification": 4201,
+  "workflow": "97117ceb-c244-4c67-9265-8b2e785d2869"
+}
