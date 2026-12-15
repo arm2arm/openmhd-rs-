@@ -74,6 +74,11 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         return Err("--local-lloyd requires --owner-proofs".into());
     }
     let args = if local_lloyd { &args[1..] } else { args };
+    let local_sweeps = args.first().is_some_and(|s| s == "--local-sweeps");
+    if local_sweeps && !(peers && local_lloyd) {
+        return Err("--local-sweeps requires --peers and --local-lloyd".into());
+    }
+    let args = if local_sweeps { &args[1..] } else { args };
     if clip && (layout.is_none() || args.get(5).map(String::as_str) != Some("assembly")) {
         return Err(
             "--clip, --window, --fits, --linear, --potential and --peers require the MPI assembly comparison".into(),
@@ -200,6 +205,9 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             run.distribute_assembly_work(l, policy.ok_or("missing work policy")?)?,
         )),
         Some(l) if assembly => Driver::Parallel(Box::new(run.distribute_assembly(l, policy)?)),
+        Some(l) if local_sweeps => {
+            Driver::Parallel(Box::new(run.distribute_local_sweeps(l, policy)?))
+        }
         Some(l) if local_lloyd => {
             Driver::Parallel(Box::new(run.distribute_local_lloyd(l, policy)?))
         }
@@ -334,6 +342,21 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                 p.restaging.as_secs_f64(),
                 p.path_proof.as_secs_f64()
             );
+            if local_sweeps && p.cells > 0 {
+                if p.sweep_producers > p.sweep_faces
+                    || p.sweep_faces > p.sweep_global
+                    || p.sweep_global == 0
+                {
+                    return Err("invalid sweep census".into());
+                }
+                eprintln!(
+                    "SWEEPS {rank} {step} {} {} {} {}",
+                    p.sweep_faces,
+                    p.sweep_producers,
+                    p.sweep_global,
+                    p.sweep_time.as_nanos()
+                );
+            }
             if owner_proofs && p.prediction_clips > 0 {
                 eprintln!(
                     "LLOYD {rank} {step} {} {} {} {} {}",

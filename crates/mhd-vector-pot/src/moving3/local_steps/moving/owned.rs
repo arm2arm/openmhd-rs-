@@ -17,6 +17,8 @@ use parallel::{
 };
 use stage::routing::{Delivery, Incident, Transport};
 
+type SweepAdapter<L> = fn(&L) -> &dyn metric::SweepTransport;
+
 /// A collective session. All ranks call the same methods in the same order.
 /// The layout is borrowed so a pending ledger cannot be accidentally used
 /// on a different communicator. To change rank count use a native checkpoint.
@@ -24,6 +26,7 @@ pub struct DistributedMovingSteps3<'a, L> {
     run: MovingSteps3,
     layout: &'a L,
     placement: Placement,
+    sweep_transport: Option<SweepAdapter<L>>,
 }
 
 /// Migration counts on the sending rank. A cell can carry accepted flux
@@ -468,6 +471,7 @@ impl MovingSteps3 {
             true,
             Delivery::Assembly,
             Charge::WithPredictions,
+            None,
         )
     }
 
@@ -513,6 +517,24 @@ impl MovingSteps3 {
         self.enter(layout, policy, true, Delivery::LocalLloyd)
     }
 
+    /// Keep the local Lloyd path and solve the geometric conservation
+    /// correction on incident faces at every tick in a mixed window.
+    /// The common Heun fallback and native checkpoint format are unchanged.
+    pub fn distribute_local_sweeps<L: parallel::reduction::Reductions>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter_with_charge(
+            layout,
+            policy,
+            true,
+            Delivery::LocalLloyd,
+            Charge::Closes,
+            Some(|l| l),
+        )
+    }
+
     fn enter<L: Layout>(
         self,
         layout: &L,
@@ -520,7 +542,7 @@ impl MovingSteps3 {
         routed: bool,
         delivery: Delivery,
     ) -> Result<DistributedMovingSteps3<'_, L>> {
-        self.enter_with_charge(layout, policy, routed, delivery, Charge::Closes)
+        self.enter_with_charge(layout, policy, routed, delivery, Charge::Closes, None)
     }
 
     fn enter_with_charge<L: Layout>(
@@ -530,9 +552,14 @@ impl MovingSteps3 {
         routed: bool,
         delivery: Delivery,
         charge: Charge,
+        sweep_transport: Option<SweepAdapter<L>>,
     ) -> Result<DistributedMovingSteps3<'_, L>> {
         let mut setup = Encoder::new();
         setup.boolean(routed);
+        setup.boolean(sweep_transport.is_some());
+        if sweep_transport.is_some() {
+            setup.boolean(layout.peer_halos());
+        }
         setup.boolean(delivery != Delivery::Faces);
         setup.boolean(delivery == Delivery::Clipped);
         setup.boolean(delivery == Delivery::Window);
@@ -555,6 +582,9 @@ impl MovingSteps3 {
             &self.checkpoint_bytes(&[])?,
             &setup.finish(),
         ]))?;
+        if sweep_transport.is_some() && layout.ranks().get() > 1 && !layout.peer_halos() {
+            return Err("distributed sweeps require peer halos".into());
+        }
         let mut placement = Placement::initial(layout.rank(), policy, routed);
         placement.delivery = delivery;
         placement.charge = charge;
@@ -564,6 +594,7 @@ impl MovingSteps3 {
         Ok(DistributedMovingSteps3 {
             run: self,
             layout,
+            sweep_transport,
             placement,
         })
     }
@@ -600,7 +631,11 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
     }
 
     pub fn advance(&mut self) -> Result<MovingEvent3> {
-        self.advance_using(&mut Work::default())
+        let mut work = Work {
+            sweeps: self.sweep_transport.map(|adapt| adapt(self.layout)),
+            ..Work::default()
+        };
+        self.advance_using(&mut work)
     }
 
     /// Run CPU-only portions of a tick on the caller's existing rank
@@ -611,6 +646,7 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
     ) -> Result<(MovingEvent3, MovingProfile3)> {
         let mut work = Work {
             team,
+            sweeps: self.sweep_transport.map(|adapt| adapt(self.layout)),
             profile: Some(MovingProfile3::default()),
         };
         let event = self.advance_using(&mut work)?;

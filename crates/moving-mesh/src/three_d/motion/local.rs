@@ -44,7 +44,7 @@ impl LocalSupportedGeometry3 {
     /// The caller validates the cut and supplies every incident pair.
     /// Include self slots, deduplicate periodic images and order by ordinal.
     pub(in crate::three_d) fn subscriptions<'a>(
-        &self,
+        ordinals: impl Iterator<Item = usize>,
         owners: &'a [usize],
         layout: &impl Layout,
         pairs: impl Iterator<Item = [usize; 2]>,
@@ -52,7 +52,7 @@ impl LocalSupportedGeometry3 {
         let rank = layout.rank();
         let mut wanted = BTreeSet::new();
         let mut send = vec![BTreeSet::new(); layout.ranks().get()];
-        for (i, _) in self.owned_cells() {
+        for i in ordinals {
             wanted.insert(i);
             send[rank].insert(i);
         }
@@ -108,7 +108,12 @@ impl LocalSupportedGeometry3 {
                 ]
             })
             .collect();
-        let plan = self.subscriptions(owners, layout, endpoints.iter().copied());
+        let plan = Self::subscriptions(
+            self.owned_cells().map(|(i, _)| i),
+            owners,
+            layout,
+            endpoints.iter().copied(),
+        );
         let required = plan.wanted.len();
         for row in &mut endpoints {
             for id in row {

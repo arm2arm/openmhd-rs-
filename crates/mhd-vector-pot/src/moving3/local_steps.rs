@@ -676,18 +676,43 @@ impl Hierarchy {
                     p.local_clips = local.map_or(0, |m| m.global.len());
                 }
             });
-            let (workers, result) = work.compute(|| {
-                (
-                    parallel::team_size(),
-                    path.drift(sim, support, dt, incident, targets),
-                )
-            });
-            if owned_metric || clipped {
-                // A failed derivative assembly may be visible on just
-                // one owner. Agree before reaching any predictor traffic.
+            let (workers, prepared) =
+                work.compute(|| (parallel::team_size(), path.prepare(sim, support, targets)));
+            let agree = |ok: bool| -> Result<()> {
                 ranks
                     .ok_or("missing derivative layout")?
-                    .agree_bytes(&[u8::from(result.is_ok())])?;
+                    .agree_bytes(&[u8::from(ok)])?;
+                Ok(())
+            };
+            let distributed = if let Some(layout) = work.sweeps {
+                // No MPI calls on the team. A single owner's derivative
+                // failure must stop every rank before the first graph halo.
+                agree(prepared.is_ok())?;
+                let end = prepared.as_ref().map_err(|e| e.to_string())?;
+                let started = work.start();
+                let result = layout.heun(
+                    &path.epoch,
+                    end,
+                    dt,
+                    &local.ok_or("missing sweep owners")?.owner,
+                    incident.ok_or("missing sweep faces")?,
+                );
+                agree(result.is_ok())?;
+                let ledger = result?;
+                work.finish(started, |p, t| {
+                    p.sweep_faces = ledger.volumes.len();
+                    p.sweep_producers = ledger.producers;
+                    p.sweep_global = path.epoch.support.geometry().faces().len();
+                    p.sweep_time = t;
+                });
+                Some(ledger)
+            } else {
+                None
+            };
+            let result = work.compute(|| path.drift(prepared?, dt, incident, distributed.as_ref()));
+            if owned_metric || clipped {
+                // All owners must reach the same predictor or roll back.
+                agree(result.is_ok())?;
             }
             result?;
             work.finish(start, |p, t| {

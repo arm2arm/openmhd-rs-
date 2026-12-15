@@ -1,0 +1,184 @@
+"""Compare incident and shared sweeps on the same cores, including a 2-to-4 restart."""
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+
+from compact_run import CASES, capture as basic, measure, require, sha
+from review_compact import resumed
+
+SOURCE = "5eab34d728b72641e19dcdc281216a27bcf7d9e6"
+ORDER = {"gas": ["serial"], "s8": ["serial"], "prefix": ["prefix"], "restart": ["restart"],
+         "irregular": ["shared", "incident"], "small": ["incident", "shared"]}
+
+
+def capture(folder, tag, rank, nodes):
+    report = basic(folder, tag, rank, nodes)
+    lines = (folder/f"{tag}-{rank}.log").read_text().splitlines()
+    report["diagnostics"].extend(v for v in lines if v.startswith("SWEEPS "))
+    return report
+
+
+def check(case, tag, part):
+    require(tag in ORDER[case], "wrong variant")
+    # Both MPI variants use the exact same cuts, prediction and owner proofs.
+    name = "local" if tag in ("shared", "incident") else tag
+    trace, cuts, item = measure(case, name, part, local=True)
+    enabled = tag not in ("serial", "shared")
+    ticks = len(trace[0])
+    inventory = []
+    for rank, record in enumerate(part["reports"]):
+        rows = [line.split() for line in record["diagnostics"] if line.startswith("SWEEPS ")]
+        require(len(rows) == (ticks if enabled else 0), "sweep clock")
+        values = []
+        for t, row in enumerate(rows, 1):
+            require(len(row) == 7 and row[:3] == ["SWEEPS", str(rank), str(t)], "sweep step")
+            here, produced, full, ns = map(int, row[3:])
+            require(0 < produced <= here <= full and ns > 0, "sweep rank census")
+            values.append((here, produced, full, ns))
+        inventory.append(values)
+    if enabled:
+        totals = []
+        for i, step in enumerate(zip(*inventory, strict=True)):
+            full = step[0][2]
+            require(all(r[2] == full for r in step) and sum(r[1] for r in step) == full,
+                    "sweep producer coverage")
+            require(full < sum(r[0] for r in step) <= 2*full, "sweep multiplicity")
+            # At the common close every face must have committed.
+            row = trace[0][i]
+            require(int(row[4]) <= full and (row[1] != row[2] or int(row[4]) == full),
+                    "sweep close count")
+            totals.append(full)
+        item["swept"] = sum(totals)
+        item["retained"] = [sum(x[0] for x in rank) for rank in inventory]
+        item["sweep_ns"] = max(sum(x[3] for x in rank) for rank in inventory)
+        require(max(item["retained"]) < item["swept"], "no reduction in sweep storage")
+    if case == "restart":
+        item["pending"] = resumed(part)
+        require(item["pending"] == 32, "wrong pending count")
+    return trace, cuts, item
+
+
+def compare(case, results):
+    require(list(results) == ORDER[case], "wrong launch order")
+    if len(results) == 2:
+        (x, a, old), (y, b, new) = [results[t] for t in ("shared", "incident")]
+        require(x == y, "different sweep trajectory")
+        # Extra communications change the row count, not the cut or fits.
+        require(a[1:] == b[1:] and [row[:-1] for row in a[0]] == [row[:-1] for row in b[0]],
+                "different placement, drift or predictor")
+        for field in ("global_faces", "path_checks", "path_bytes", "prediction_bytes",
+                      "halo_bytes", "resident_cells", "incident_faces", "peer_bytes"):
+            require(old[field] == new[field], "changed " + field)
+    return {tag: r[2] for tag, r in results.items()}
+
+
+def summarize(jobs, runner):
+    require(set(jobs) == set(ORDER) and len({j["job"] for j in jobs.values()}) == len(ORDER),
+            "job coverage")
+    common = jobs["gas"]
+    require(all(re.fullmatch("[0-9a-f]{64}", common[key]) for key in ("binary", "affinity", "runner")),
+            "build hashes")
+    serial, result = {}, {}
+    for case in ORDER:
+        report = jobs[case]
+        side, ranks, _ = CASES[case]
+        require(report["source"] == SOURCE and report["case"] == case and report["side"] == side
+                and report["runner"] == runner and all(report[k] == common[k] for k in
+                ("toolchain", "binary", "affinity")), "source, runner or executable")
+        if ranks > 1:
+            require(report["serial"] == jobs["gas" if side == 4 else "s8"]["job"], "serial parent")
+        if case == "restart":
+            require(report["prefix"] == jobs["prefix"]["job"], "restart parent")
+        results = {}
+        for tag, part in report["runs"].items():
+            results[tag] = check(case, tag, part)
+            trace = results[tag][0]
+            if ranks == 1:
+                serial[side] = trace
+            else:
+                expected = serial[side]
+                if case == "prefix":
+                    expected = expected[0][:2], []
+                elif case == "restart":
+                    expected = expected[0][2:], []
+                require(trace == expected, "different serial trace")
+        result[case] = compare(case, results)
+    return result
+
+
+def main():
+    case, *parents = sys.argv[1:]
+    side, ranks, workers = CASES[case]
+    job = int(os.environ["SLURM_JOB_ID"])
+    serial = ranks == 1
+    nodes = min(2, ranks)
+    require((ranks, workers, nodes) == tuple(int(os.environ["SLURM_"+key]) for key in
+            ("NTASKS", "CPUS_PER_TASK", "JOB_NUM_NODES")), "Slurm layout")
+    base = Path.cwd()
+    out = base/f"dyadic-{job}"
+    out.mkdir()
+    report = dict(job=job, case=case, side=side, source=(base/"revision").read_text().strip(),
+                  binary=sha(base/"driver"), toolchain=(base/"toolchain").read_text().splitlines(),
+                  runner=sha(Path(__file__)), affinity=sha(base/"affinity.py"), runs={})
+    require(report["source"] == SOURCE, "unexpected solver")
+
+    def reference(key, tag):
+        path = Path(parents.pop(0)).resolve()
+        proof = json.loads((path/"run.json").read_bytes())
+        require(all(proof[k] == report[k] for k in ("side", "binary", "source", "runner",
+                "affinity", "toolchain")) and proof["case"] == key and
+                proof["runs"][tag]["checkpoint"] == sha(path/tag), "reference mismatch")
+        report[tag] = proof["job"]
+        return path/tag, check(key, tag, proof["runs"][tag])[0]
+
+    seed = "new"
+    if not serial:
+        image, expected = reference(f"s{side}" if side != 4 else "gas", "serial")
+        if case == "prefix":
+            expected = expected[0][:2], []
+        elif case == "restart":
+            prefix, history = reference("prefix", "prefix")
+            require(history == (expected[0][:2], []), "restart prefix")
+            seed, expected = str(prefix), (expected[0][2:], [])
+    require(not parents, "unexpected input")
+
+    hosts = {}
+    results = {}
+    for tag in ORDER[case]:
+        args = ["srun", "--exact", "--mpi=pmix_v4", "--cpu-bind=cores", "--kill-on-bad-exit=1",
+                f"--cpus-per-task={workers}", f"--nodes={nodes}", f"--ntasks={ranks}",
+                f"--ntasks-per-node={ranks//nodes}", f"--error={tag}-%t.log", f"--output={tag}-%t.txt",
+                sys.executable, "-B", str(base/"affinity.py"), str(base/"driver"),
+                "serial" if serial else str(workers)]
+        if side != 4:
+            args.append("--scaling")
+        if not serial:
+            args.extend(["--peers", "--sync-rows", "--compact-lloyd", "--owner-proofs", "--local-lloyd"])
+            if tag != "shared":
+                args.append("--local-sweeps")
+        args += ["wave" if side != 4 else "irregular", "switch" if side != 4 else "mixed", seed,
+                 "pending" if tag == "prefix" else "end", tag, "forced" if serial else "assembly"]
+        start = time.monotonic()
+        subprocess.run(args, cwd=out, check=True, timeout=900)
+        seconds = time.monotonic()-start
+        part = dict(ranks=ranks, threads=workers, policy="forced" if serial else "assembly",
+                    checkpoint=sha(out/tag), seconds=seconds,
+                    reports=[capture(out, tag, i, hosts) for i in range(ranks)])
+        results[tag] = check(case, tag, part)
+        trace = results[tag][0]
+        if not serial:
+            require(trace == expected, "different serial trace")
+            if tag != "prefix":
+                require(image.read_bytes() == (out/tag).read_bytes(), "native image")
+        report["runs"][tag] = part
+        print(tag, seconds, part["checkpoint"], flush=True)
+    print(compare(case, results), flush=True)
+    (out/"run.json").write_text(json.dumps(report, allow_nan=False)+"\n")
+
+
+if __name__ == "__main__":
+    main()
