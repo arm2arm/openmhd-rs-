@@ -78,8 +78,26 @@ def compare(case, label, packets, ticks):
     return dict(job=record["job"], svd=controls[0], ordered=controls[1])
 
 
-def measure(root, through):
+def series(root, through, previous=()):
+    """Map each window to one explicit archive. Never search for a missing packet."""
+    start = 36
+    paths, decisions = {}, {}
+    for folder in previous:
+        decision = json.loads((folder/"verification.json").read_bytes())
+        end = decision["through"]
+        require(type(end) is int and end in SERIES and start < end < through
+                and decision["first"] == 37 and decision["full_period"] is False,
+                "previous archives must be contiguous and in order")
+        paths.update({i: folder/str(i) for i in range(start+1, end+1)})
+        decisions[end] = decision
+        start = end
+    paths.update({i: root/str(i) for i in range(start+1, through+1)})
+    return paths, decisions
+
+
+def measure(root, through, previous=()):
     """Check all six uninterrupted native and instrumented chains from window 36."""
+    paths, decisions = series(root, through, previous)
     before = check(DEFAULT)
     check_ordered(DEFAULT, before)
     parents = {label: row["runs"]["current"]["hashes"]["checkpoint"]
@@ -89,7 +107,7 @@ def measure(root, through):
     for window, data, frames in manifest(through):
         if window == 37:
             jobs.update(row["job"] for frame in frames.values() for row in frame["windows"])
-        folder = root / str(window)
+        folder = paths[window]
         require(json.loads((folder / "cases.json").read_bytes()) == data, "different registered inputs")
         results = windows[str(window)] = {}
         for label in LABELS:
@@ -103,6 +121,12 @@ def measure(root, through):
             jobs.add(result["job"])
             parents[label] = hashes["checkpoint"]
             results[label] = dict(result, native_job=data[label]["job"], packets=list(map(sha, raw)))
+        if window in decisions:
+            require(summary(windows, window) == decisions[window], "changed previous cleaning decision")
+    return summary(windows, through)
+
+
+def summary(windows, through):
     rows = [r for step in windows.values() for r in step.values()]
     require(len(rows) == 6*(through-36) > 0, "missing window")
     intervals = sum(r["svd"]["intervals"] for r in rows)
@@ -117,12 +141,14 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
     cli.add_argument("through", type=int, choices=[k for k in SERIES if k > 36])
+    cli.add_argument("--previous", action="append", type=Path, default=[],
+                     help="earlier archive to replay in full, repeat oldest first")
     action = cli.add_mutually_exclusive_group()
     action.add_argument("--check", action="store_true", help="replay the saved two-fit archive")
     action.add_argument("--record", action="store_true", help="create the archive decision once")
     args = cli.parse_args()
     if args.check or args.record:
-        result = measure(args.root, args.through)
+        result = measure(args.root, args.through, args.previous)
         path = args.root / "verification.json"
         if args.record:
             with path.open("x") as stream:
@@ -131,6 +157,8 @@ def main():
         require(json.loads(path.read_bytes()) == result, "different cleaning replay")
         print(result["intervals"], "intervals,", result["changed_intervals"], "with changed face keys")
         return
+    if args.previous:
+        cli.error("--previous requires --check or --record")
     for window, data, _ in manifest(args.through):
         folder = args.root / str(window)
         folder.mkdir(parents=True, exist_ok=False)

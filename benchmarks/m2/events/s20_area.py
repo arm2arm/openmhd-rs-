@@ -63,9 +63,18 @@ def bounds_text(t):
 
 
 def area_exposure(payload, certificate):
+    return _area_exposure(payload, certificate, oracle)
+
+
+def two_contact_area(payload):
+    from s20_reference import two_contact_oracle
+    return _area_exposure(payload, two_contact_oracle(payload), two_contact_oracle)
+
+
+def _area_exposure(payload, certificate, check_face):
     body_hash=hashlib.sha256(encode(payload)).hexdigest()
     need(body_hash==certificate["payload_sha256"],"original payload digest")
-    need(certificate==oracle(payload),"original clipped face and root certificate")
+    need(certificate==check_face(payload),"original clipped face and root certificate")
     dt=exact(payload["dt"])
     coords=[tuple(map(exact,x["position"])) for x in payload["sites"][:5]]
     a,b,c,d,e=coords

@@ -1,0 +1,16 @@
+{
+  "arguments": "a1e5f2e237fdda5f84364e2af2e148e39e82a7d0c9cfe485e915c1e650371244",
+  "binary": "ac89908c09c46219dace55cd4e45be706a77e73b483f1c10cd28908fed697f85",
+  "clock": "e369232ad48c13d344f0af7e0e40908e7f39aa9f17b4ad85528b9892a9458490",
+  "job": "3062",
+  "params": [
+    "--two-contacts",
+    "--certify-event-windows",
+    "120000",
+    "100000",
+    "50000000",
+    "128"
+  ],
+  "seconds": 79.23906335700303,
+  "status": 0
+}
