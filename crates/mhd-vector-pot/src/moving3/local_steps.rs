@@ -915,6 +915,7 @@ impl Hierarchy {
                 owned_metric,
                 local_potential,
                 work.partitioned_mean.then_some(time),
+                work.partitioned_gas,
                 work.team,
             )?;
             if let Some(profile) = &mut work.profile {

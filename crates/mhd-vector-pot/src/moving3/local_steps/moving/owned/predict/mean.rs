@@ -20,18 +20,45 @@ pub(super) struct Review {
 
 impl Review {
     pub(super) fn new(plan: &HaloPlan, ranks: usize, root: usize) -> Self {
-        let n = plan.owners().len();
+        Self::assign(plan.owners().len(), ranks, root, |i| plan.receivers(i))
+    }
+
+    /// The gas budget is produced by each cell owner. Prefer leaving
+    /// those rows in place when choosing the reviewer of an interval.
+    pub(super) fn gas(owners: &[usize], ranks: usize, root: usize) -> Self {
+        Self::assign(owners.len(), ranks, root, |i| {
+            std::slice::from_ref(&owners[i])
+        })
+    }
+
+    pub(super) fn path(&self) -> Vec<usize> {
+        self.blocks.iter().map(|b| b.rank).collect()
+    }
+
+    pub(super) fn cells(&self, rank: usize) -> Range<usize> {
+        self.blocks
+            .iter()
+            .find(|b| b.rank == rank)
+            .map_or(0..0, |b| b.cells.clone())
+    }
+
+    fn assign<'a>(
+        n: usize,
+        ranks: usize,
+        root: usize,
+        residents: impl Fn(usize) -> &'a [usize],
+    ) -> Self {
         let width = n.div_ceil(ranks).max(1);
         let mut used = vec![false; ranks];
         let mut hits = vec![0usize; ranks];
         let mut blocks = Vec::new();
-        // Prefer a rank already using these fields. Break ties in the
+        // Prefer the rank already holding the most rows. Break ties in the
         // same rotating order as the existing gas reduction.
         for start in (0..n).step_by(width) {
             let cells = start..(start + width).min(n);
             hits.fill(0);
             for i in cells.clone() {
-                for &rank in plan.receivers(i) {
+                for &rank in residents(i) {
                     hits[rank] += 1;
                 }
             }
@@ -51,10 +78,7 @@ impl Review {
     }
 
     pub(super) fn count(&self, rank: usize) -> usize {
-        self.blocks
-            .iter()
-            .find(|block| block.rank == rank)
-            .map_or(0, |block| block.cells.len())
+        self.cells(rank).len()
     }
 
     pub(super) fn check(

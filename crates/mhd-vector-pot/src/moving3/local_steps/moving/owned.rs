@@ -24,6 +24,21 @@ enum Sweeps {
     Columns,
     OwnerLloyd,
     PartitionedMean,
+    PartitionedGas,
+}
+impl Sweeps {
+    fn columns(self) -> bool {
+        !matches!(self, Self::Volumes | Self::Incident)
+    }
+    fn owner_lloyd(self) -> bool {
+        matches!(
+            self,
+            Self::OwnerLloyd | Self::PartitionedMean | Self::PartitionedGas
+        )
+    }
+    fn split_mean(self) -> bool {
+        matches!(self, Self::PartitionedMean | Self::PartitionedGas)
+    }
 }
 type SweepAdapter<L> = (fn(&L) -> &dyn metric::SweepTransport, Sweeps);
 
@@ -616,6 +631,24 @@ impl MovingSteps3 {
         )
     }
 
+    /// Also distribute mixed-tick gas totals and ordered deposition.
+    /// The transport must support a collective ordered fold. The accepted
+    /// common-time parent and native checkpoint format are unchanged.
+    pub fn distribute_partitioned_gas<L: parallel::reduction::Reductions>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter_with_charge(
+            layout,
+            policy,
+            true,
+            Delivery::LocalLloyd,
+            Charge::Closes,
+            Some((|l| l, Sweeps::PartitionedGas)),
+        )
+    }
+
     fn enter<L: Layout>(
         self,
         layout: &L,
@@ -639,18 +672,10 @@ impl MovingSteps3 {
         setup.boolean(routed);
         setup.boolean(sweep_transport.is_some());
         setup.boolean(sweep_transport.is_some_and(|(_, mode)| mode != Sweeps::Volumes));
-        setup.boolean(sweep_transport.is_some_and(|(_, mode)| {
-            matches!(
-                mode,
-                Sweeps::Columns | Sweeps::OwnerLloyd | Sweeps::PartitionedMean
-            )
-        }));
-        setup.boolean(
-            sweep_transport.is_some_and(|(_, mode)| {
-                matches!(mode, Sweeps::OwnerLloyd | Sweeps::PartitionedMean)
-            }),
-        );
-        setup.boolean(sweep_transport.is_some_and(|(_, mode)| mode == Sweeps::PartitionedMean));
+        setup.boolean(sweep_transport.is_some_and(|(_, mode)| mode.columns()));
+        setup.boolean(sweep_transport.is_some_and(|(_, mode)| mode.owner_lloyd()));
+        setup.boolean(sweep_transport.is_some_and(|(_, mode)| mode.split_mean()));
+        setup.boolean(sweep_transport.is_some_and(|(_, mode)| mode == Sweeps::PartitionedGas));
         if sweep_transport.is_some() {
             setup.boolean(layout.peer_halos());
         }
@@ -694,7 +719,7 @@ impl MovingSteps3 {
     }
 }
 
-impl<L: Layout> DistributedMovingSteps3<'_, L> {
+impl<'a, L: Layout> DistributedMovingSteps3<'a, L> {
     pub fn is_finished(&self) -> bool {
         self.run.is_finished()
     }
@@ -725,26 +750,7 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
     }
 
     pub fn advance(&mut self) -> Result<MovingEvent3> {
-        let mut work = Work {
-            sweeps: self.sweep_transport.map(|(adapt, _)| adapt(self.layout)),
-            incident_supports: self
-                .sweep_transport
-                .is_some_and(|(_, mode)| mode != Sweeps::Volumes),
-            owner_columns: self.sweep_transport.is_some_and(|(_, mode)| {
-                matches!(
-                    mode,
-                    Sweeps::Columns | Sweeps::OwnerLloyd | Sweeps::PartitionedMean
-                )
-            }),
-            partitioned_mean: self
-                .sweep_transport
-                .is_some_and(|(_, mode)| mode == Sweeps::PartitionedMean),
-            owner_lloyd: self.sweep_transport.is_some_and(|(_, mode)| {
-                matches!(mode, Sweeps::OwnerLloyd | Sweeps::PartitionedMean)
-            }),
-            ..Work::default()
-        };
-        self.advance_using(&mut work)
+        self.advance_using(&mut self.step_work())
     }
 
     /// Run CPU-only portions of a tick on the caller's existing rank
@@ -755,26 +761,24 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
     ) -> Result<(MovingEvent3, MovingProfile3)> {
         let mut work = Work {
             team,
-            sweeps: self.sweep_transport.map(|(adapt, _)| adapt(self.layout)),
-            incident_supports: self
-                .sweep_transport
-                .is_some_and(|(_, mode)| mode != Sweeps::Volumes),
-            owner_columns: self.sweep_transport.is_some_and(|(_, mode)| {
-                matches!(
-                    mode,
-                    Sweeps::Columns | Sweeps::OwnerLloyd | Sweeps::PartitionedMean
-                )
-            }),
-            partitioned_mean: self
-                .sweep_transport
-                .is_some_and(|(_, mode)| mode == Sweeps::PartitionedMean),
-            owner_lloyd: self.sweep_transport.is_some_and(|(_, mode)| {
-                matches!(mode, Sweeps::OwnerLloyd | Sweeps::PartitionedMean)
-            }),
             profile: Some(MovingProfile3::default()),
+            ..self.step_work()
         };
         let event = self.advance_using(&mut work)?;
         Ok((event, work.profile.unwrap()))
+    }
+
+    fn step_work(&self) -> Work<'a> {
+        let mode = self.sweep_transport.map(|(_, mode)| mode);
+        Work {
+            sweeps: self.sweep_transport.map(|(adapt, _)| adapt(self.layout)),
+            incident_supports: mode.is_some_and(|m| m != Sweeps::Volumes),
+            owner_columns: mode.is_some_and(Sweeps::columns),
+            owner_lloyd: mode.is_some_and(Sweeps::owner_lloyd),
+            partitioned_mean: mode.is_some_and(Sweeps::split_mean),
+            partitioned_gas: mode == Some(Sweeps::PartitionedGas),
+            ..Work::default()
+        }
     }
 
     fn advance_using(&mut self, work: &mut Work<'_>) -> Result<MovingEvent3> {

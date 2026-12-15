@@ -130,6 +130,74 @@ fn differences(values: &[Vec3], n: usize, h: Vec3) -> Vec<CornerJet3> {
     }
     jets
 }
+/// Local weights can be prepared before the prefix from the previous
+/// rank arrives. Every corner then visits its samples in persistent-ID order.
+pub(crate) struct DepositBlock3<'a> {
+    sites: &'a [&'a VelocitySample3],
+    weights: Vec<[[f64; 4]; 3]>,
+    intervals: usize,
+    total: f64,
+}
+
+impl<'a> DepositBlock3<'a> {
+    pub(crate) fn new(
+        sites: &'a [&'a VelocitySample3],
+        lengths: Vec3,
+        origin: Vec3,
+        intervals: usize,
+        total: f64,
+    ) -> Result<Self, AuxiliaryError3> {
+        if !matches!(intervals, 1 | 2 | 4)
+            || !total.is_finite()
+            || total <= 0.
+            || !lengths.into_iter().all(|x| x.is_finite() && x > 0.)
+            || !origin.into_iter().all(f64::is_finite)
+            || sites.windows(2).any(|w| w[0].id >= w[1].id)
+        {
+            return Err(AuxiliaryError3::InvalidInput);
+        }
+        let weights = moving_mesh::parallel::map(sites.len(), |i| {
+            let site = sites[i];
+            if (0..3).any(|k| !(site.position[k] - origin[k]).is_finite()) {
+                return Err(AuxiliaryError3::NonFinite);
+            }
+            Ok(std::array::from_fn(|k| {
+                spline_weights(site.position[k], origin[k], lengths[k], intervals)
+            }))
+        })
+        .into_iter()
+        .collect::<Result<Vec<_>, _>>()?;
+        Ok(Self {
+            sites,
+            weights,
+            intervals,
+            total,
+        })
+    }
+
+    /// The prefix contains the normalizer and the three unnormalized
+    /// velocity components. Counts and volume maxima describe this block.
+    pub(crate) fn corner(&self, i: usize, mut prefix: [f64; 4]) -> (usize, f64, [f64; 4]) {
+        let n = self.intervals;
+        let [x, y, z] = [i % n, i / n % n, i / (n * n)];
+        let mut count = 0;
+        let mut maximum = 0.0_f64;
+        for (&s, w) in self.sites.iter().zip(&self.weights) {
+            let weight = (s.volume / self.total) * w[0][x] * w[1][y] * w[2][z];
+            if weight <= 0. {
+                continue;
+            }
+            count += 1;
+            prefix[0] += weight;
+            maximum = maximum.max(s.volume);
+            for (u, v) in prefix[1..].iter_mut().zip(s.velocity) {
+                *u += weight * v;
+            }
+        }
+        (count, maximum, prefix)
+    }
+}
+
 impl SmoothVelocity3 {
     pub fn deposit(
         lengths: Vec3,
@@ -154,6 +222,9 @@ impl SmoothVelocity3 {
             return Err(AuxiliaryError3::DuplicateOwner);
         }
         let total: f64 = by_id.iter().map(|s| s.volume).sum();
+        if by_id.is_empty() {
+            return Err(AuxiliaryError3::AuxiliaryTransitionUnresolved);
+        }
         if !total.is_finite() {
             return Err(AuxiliaryError3::NonFinite);
         }
@@ -167,45 +238,16 @@ impl SmoothVelocity3 {
                 max_cell_volumes: vec![0.; bins],
             };
             let mut values = vec![[0.; 3]; bins];
-            // A corner owns its accumulator. Visit samples in the original persistent-ID
-            // order at every corner, independent of the team size and the input order.
-            let weights = moving_mesh::parallel::map(by_id.len(), |i| {
-                let site = by_id[i];
-                if (0..3).any(|k| !(site.position[k] - origin[k]).is_finite()) {
-                    return Err(AuxiliaryError3::NonFinite);
-                }
-                Ok(std::array::from_fn::<_, 3, _>(|k| {
-                    spline_weights(site.position[k], origin[k], lengths[k], n)
-                }))
-            })
-            .into_iter()
-            .collect::<Result<Vec<_>, _>>()?;
+            let block = DepositBlock3::new(&by_id, lengths, origin, n, total)?;
             let corners =
                 moving_mesh::parallel::map_indexed(bins, std::num::NonZeroUsize::MIN, |i| {
-                    let [x, y, z] = [i % n, i / n % n, i / (n * n)];
-                    let mut count = 0;
-                    let mut normalizer = 0.;
-                    let mut maximum = 0.0_f64;
-                    let mut value = [0.; 3];
-                    for (&s, w) in by_id.iter().zip(&weights) {
-                        let weight = (s.volume / total) * w[0][x] * w[1][y] * w[2][z];
-                        if weight <= 0. {
-                            continue;
-                        }
-                        count += 1;
-                        normalizer += weight;
-                        maximum = maximum.max(s.volume);
-                        for (u, v) in value.iter_mut().zip(s.velocity) {
-                            *u += weight * v;
-                        }
-                    }
-                    (count, normalizer, maximum, value)
+                    block.corner(i, [0.; 4])
                 });
-            for (i, (count, normalizer, maximum, value)) in corners.into_iter().enumerate() {
+            for (i, (count, maximum, [normalizer, x, y, z])) in corners.into_iter().enumerate() {
                 d.counts[i] = count;
                 d.normalizers[i] = normalizer;
                 d.max_cell_volumes[i] = maximum;
-                values[i] = value;
+                values[i] = [x, y, z];
             }
             let usable = d.normalizers.iter().all(|w| w.is_finite() && *w > 0.);
             if usable {
