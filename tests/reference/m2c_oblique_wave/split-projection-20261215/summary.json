@@ -1,0 +1,786 @@
+{
+  "binary": "8edb38cf05c75ef04934f8fce26ed9ba89c92a867e5b39186cc071327fc2eba8",
+  "boost_limit": 1e-08,
+  "boosts": {
+    "original-standing-1": [
+      {
+        "magnetic_L1": 0.0,
+        "maximum_geometry": 0.0,
+        "maximum_normalized_L1": 2.0469737016526324e-15
+      },
+      {
+        "magnetic_L1": 3.92733742619899e-16,
+        "maximum_geometry": 5.551115123125784e-16,
+        "maximum_normalized_L1": 4.352800671986179e-15
+      }
+    ],
+    "original-standing-2": [
+      {
+        "magnetic_L1": 0.0,
+        "maximum_geometry": 0.0,
+        "maximum_normalized_L1": 5.529729235273506e-14
+      },
+      {
+        "magnetic_L1": 4.1264042046328954e-16,
+        "maximum_geometry": 6.661338147750941e-16,
+        "maximum_normalized_L1": 7.622347848387778e-14
+      }
+    ],
+    "original-travelling-1": [
+      {
+        "magnetic_L1": 0.0,
+        "maximum_geometry": 0.0,
+        "maximum_normalized_L1": 2.204454067206152e-15
+      },
+      {
+        "magnetic_L1": 3.8719663780335155e-16,
+        "maximum_geometry": 5.551115123125784e-16,
+        "maximum_normalized_L1": 3.0251951117776787e-15
+      }
+    ],
+    "original-travelling-2": [
+      {
+        "magnetic_L1": 0.0,
+        "maximum_geometry": 0.0,
+        "maximum_normalized_L1": 5.271689118221956e-14
+      },
+      {
+        "magnetic_L1": 4.081175920892578e-16,
+        "maximum_geometry": 6.661338147750941e-16,
+        "maximum_normalized_L1": 7.48554863927442e-14
+      }
+    ],
+    "projected-standing-1": [
+      {
+        "magnetic_L1": 0.0,
+        "maximum_geometry": 0.0,
+        "maximum_normalized_L1": 2.535406780357352e-15
+      },
+      {
+        "magnetic_L1": 1.5434775828856593e-17,
+        "maximum_geometry": 5.551115123125784e-16,
+        "maximum_normalized_L1": 4.1031631217713915e-15
+      }
+    ],
+    "projected-standing-2": [
+      {
+        "magnetic_L1": 0.0,
+        "maximum_geometry": 0.0,
+        "maximum_normalized_L1": 5.2835882370649845e-14
+      },
+      {
+        "magnetic_L1": 1.76031801738276e-17,
+        "maximum_geometry": 6.661338147750941e-16,
+        "maximum_normalized_L1": 7.768471196184512e-14
+      }
+    ],
+    "projected-travelling-1": [
+      {
+        "magnetic_L1": 0.0,
+        "maximum_geometry": 0.0,
+        "maximum_normalized_L1": 2.1394019368570216e-15
+      },
+      {
+        "magnetic_L1": 2.4936649967166602e-17,
+        "maximum_geometry": 5.551115123125784e-16,
+        "maximum_normalized_L1": 2.963395587946005e-15
+      }
+    ],
+    "projected-travelling-2": [
+      {
+        "magnetic_L1": 0.0,
+        "maximum_geometry": 0.0,
+        "maximum_normalized_L1": 4.851913142089881e-14
+      },
+      {
+        "magnetic_L1": 3.469446951953614e-17,
+        "maximum_geometry": 6.661338147750941e-16,
+        "maximum_normalized_L1": 7.901529907802796e-14
+      }
+    ]
+  },
+  "catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+  "modes": {
+    "original": "metric-event-split-resolved-limiters-step",
+    "projected": "metric-event-split-projected-step"
+  },
+  "pairs": {
+    "standing-0": {
+      "final_change": {
+        "divergence_rms": {
+          "cell_ls": -0.00167171359669355,
+          "face_limited": -0.001800465722273658,
+          "face_mean": -0.0016717165998606455
+        },
+        "fractional_L1_reduction": 0.006480463978724371
+      },
+      "first_tick": 4096,
+      "geometry": "dabd86c2753ded0643d9d70c4cf71e487e700618e11c459fa0454168149bf562",
+      "initial_change": {
+        "divergence_rms": {
+          "cell_ls": -0.0016719414410807643,
+          "face_limited": -0.0018730999640155298,
+          "face_mean": -0.0016719414410807003
+        },
+        "fractional_L1_reduction": 0.006481299603664947
+      },
+      "motion_clock": "c0d6fb8c1727eb6a92d4dd8fecae78e8957ca1c98d8c5a0add23d2f6230bbe13",
+      "original": {
+        "final": {
+          "B_L1_over_amplitude": 0.6925667834303714,
+          "common_cells": "2d432fd8117c550138e6f1fd3a706d62d81438f1abf59d791bc44066c7a365db",
+          "divergence_rms": {
+            "cell_ls": 0.0016921309512431585,
+            "face_limited": 0.001821474556887422,
+            "face_mean": 0.0016921339910978509
+          },
+          "gas": [
+            1.0,
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732,
+            1.16
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 0.9999956403445173,
+          "minimum_pressure": 0.10506860424518207,
+          "scaled_mean_drift": 0.0
+        },
+        "initial": {
+          "B_L1_over_amplitude": 0.6925674753606356,
+          "common_cells": "b60713068b81b0d53c547392fcc84a78efcb1ab39828320994c56d57dc46334f",
+          "divergence_rms": {
+            "cell_ls": 0.001692397255944623,
+            "face_limited": 0.0018949185219189581,
+            "face_mean": 0.001692397255944628
+          },
+          "gas": [
+            1.0,
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732,
+            1.16
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 1.0,
+          "minimum_pressure": 0.10507059028882021,
+          "scaled_mean_drift": 0.0
+        },
+        "native_bytes": 7259788,
+        "raw_sha256": "f3300e526d7a69df9f7310d892423ce333ce05ad129e58b2339879c1c4eb427f",
+        "workflow": "slurm/3971"
+      },
+      "projected": {
+        "final": {
+          "B_L1_over_amplitude": 0.6880786293374899,
+          "common_cells": "2d432fd8117c550138e6f1fd3a706d62d81438f1abf59d791bc44066c7a365db",
+          "divergence_rms": {
+            "cell_ls": 2.0417354549608413e-05,
+            "face_limited": 2.1008834613764042e-05,
+            "face_mean": 2.0417391237205465e-05
+          },
+          "gas": [
+            1.0,
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732,
+            1.16
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 0.9999956408540925,
+          "minimum_pressure": 0.1050854780529463,
+          "scaled_mean_drift": 0.0
+        },
+        "initial": {
+          "B_L1_over_amplitude": 0.6880787380570694,
+          "common_cells": "b60713068b81b0d53c547392fcc84a78efcb1ab39828320994c56d57dc46334f",
+          "divergence_rms": {
+            "cell_ls": 2.045581486385863e-05,
+            "face_limited": 2.181855790342846e-05,
+            "face_mean": 2.0455814863927666e-05
+          },
+          "gas": [
+            1.0,
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732,
+            1.16
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 1.0,
+          "minimum_pressure": 0.10508848507971108,
+          "scaled_mean_drift": 0.0
+        },
+        "native_bytes": 7259780,
+        "raw_sha256": "f39e0e08c0988a3527188ccd9391fcd35e4a5f7a10ae608473023f91aa7bd35f",
+        "workflow": "slurm/3972"
+      },
+      "time": 8.156165829846936e-06
+    },
+    "standing-1": {
+      "final_change": {
+        "divergence_rms": {
+          "cell_ls": -0.0016717135966935563,
+          "face_limited": -0.0017993631728874708,
+          "face_mean": -0.0016717165998605973
+        },
+        "fractional_L1_reduction": 0.006480463978724371
+      },
+      "first_tick": 4096,
+      "geometry": "47050143e6657f96f6d1dfc1cbb39833af81d53d7d40041299075ace2dfdd08f",
+      "initial_change": {
+        "divergence_rms": {
+          "cell_ls": -0.0016719414410807643,
+          "face_limited": -0.0018730999640155298,
+          "face_mean": -0.0016719414410807003
+        },
+        "fractional_L1_reduction": 0.006481299603664947
+      },
+      "motion_clock": "c0d6fb8c1727eb6a92d4dd8fecae78e8957ca1c98d8c5a0add23d2f6230bbe13",
+      "original": {
+        "final": {
+          "B_L1_over_amplitude": 0.6925667834303714,
+          "common_cells": "305bcf3c49cad3d036b50bf49e1f379464946fec2dd0d395bb92e80fe84223f9",
+          "divergence_rms": {
+            "cell_ls": 0.0016921309512431585,
+            "face_limited": 0.0018203611924701845,
+            "face_mean": 0.001692133991097761
+          },
+          "gas": [
+            1.0,
+            2.2672612419124243,
+            -0.4654775161751512,
+            1.301783725737273,
+            4.185891862868637
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 0.9999956403445173,
+          "minimum_pressure": 0.10506860424518236,
+          "scaled_mean_drift": 0.0
+        },
+        "initial": {
+          "B_L1_over_amplitude": 0.6925674753606356,
+          "common_cells": "31a0410b97ac825a23084c35a0c0b9d4373940a632b4f1bc0c1e6218dd517a40",
+          "divergence_rms": {
+            "cell_ls": 0.001692397255944623,
+            "face_limited": 0.0018949185219189581,
+            "face_mean": 0.001692397255944628
+          },
+          "gas": [
+            1.0,
+            2.2672612419124243,
+            -0.4654775161751512,
+            1.301783725737273,
+            4.185891862868637
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 1.0,
+          "minimum_pressure": 0.10507059028881946,
+          "scaled_mean_drift": 0.0
+        },
+        "native_bytes": 7303258,
+        "raw_sha256": "e34f0eef00356906373398bbe0cba3c17fd291e27903a63929ab73a935436468",
+        "workflow": "slurm/3973"
+      },
+      "projected": {
+        "final": {
+          "B_L1_over_amplitude": 0.6880786293374899,
+          "common_cells": "305bcf3c49cad3d036b50bf49e1f379464946fec2dd0d395bb92e80fe84223f9",
+          "divergence_rms": {
+            "cell_ls": 2.041735454960214e-05,
+            "face_limited": 2.099801958271369e-05,
+            "face_mean": 2.0417391237163534e-05
+          },
+          "gas": [
+            1.0,
+            2.2672612419124243,
+            -0.4654775161751512,
+            1.301783725737273,
+            4.185891862868637
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 0.9999956408540925,
+          "minimum_pressure": 0.10508547805294527,
+          "scaled_mean_drift": 0.0
+        },
+        "initial": {
+          "B_L1_over_amplitude": 0.6880787380570694,
+          "common_cells": "31a0410b97ac825a23084c35a0c0b9d4373940a632b4f1bc0c1e6218dd517a40",
+          "divergence_rms": {
+            "cell_ls": 2.045581486385863e-05,
+            "face_limited": 2.181855790342846e-05,
+            "face_mean": 2.0455814863927666e-05
+          },
+          "gas": [
+            1.0,
+            2.2672612419124243,
+            -0.4654775161751512,
+            1.301783725737273,
+            4.185891862868637
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 1.0,
+          "minimum_pressure": 0.10508848507971064,
+          "scaled_mean_drift": 0.0
+        },
+        "native_bytes": 7303250,
+        "raw_sha256": "941f86aeed309f6f0203aeb847ad680281b875f7d64ace29ff1203e75f18a657",
+        "workflow": "slurm/3974"
+      },
+      "time": 8.156165829846936e-06
+    },
+    "standing-2": {
+      "final_change": {
+        "divergence_rms": {
+          "cell_ls": -0.001671713596693549,
+          "face_limited": -0.0017984946058113025,
+          "face_mean": -0.0016717165998606219
+        },
+        "fractional_L1_reduction": 0.006480463978724149
+      },
+      "first_tick": 4096,
+      "geometry": "340bcbf4bebf567638eb89873bbf71ec3d76bc1edc158f20411e6dfe3259ca02",
+      "initial_change": {
+        "divergence_rms": {
+          "cell_ls": -0.0016719414410807643,
+          "face_limited": -0.0018730999640155298,
+          "face_mean": -0.0016719414410807003
+        },
+        "fractional_L1_reduction": 0.006481299603664947
+      },
+      "motion_clock": "c0d6fb8c1727eb6a92d4dd8fecae78e8957ca1c98d8c5a0add23d2f6230bbe13",
+      "original": {
+        "final": {
+          "B_L1_over_amplitude": 0.6925667834303714,
+          "common_cells": "f13b77c236cfeb6c4f57eda8ad0fbc2bb85fc974f1374118ebd3dd33e4a5d5e6",
+          "divergence_rms": {
+            "cell_ls": 0.0016921309512431554,
+            "face_limited": 0.0018195088122949902,
+            "face_mean": 0.0016921339910978112
+          },
+          "gas": [
+            1.0,
+            10.267261241912424,
+            7.534522483824849,
+            -2.1982162742627267,
+            84.16891862868636
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 0.9999956403445173,
+          "minimum_pressure": 0.10506860424518058,
+          "scaled_mean_drift": 0.0
+        },
+        "initial": {
+          "B_L1_over_amplitude": 0.6925674753606356,
+          "common_cells": "04e074bc33f8a1ede251a343f5ab08709d6367434ca66b9adde48142e0cbe9c1",
+          "divergence_rms": {
+            "cell_ls": 0.001692397255944623,
+            "face_limited": 0.0018949185219189581,
+            "face_mean": 0.001692397255944628
+          },
+          "gas": [
+            1.0,
+            10.267261241912424,
+            7.534522483824849,
+            -2.1982162742627267,
+            84.16891862868636
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 1.0,
+          "minimum_pressure": 0.10507059028881828,
+          "scaled_mean_drift": 0.0
+        },
+        "native_bytes": 7320483,
+        "raw_sha256": "19d5e2827f9470689c02dad025628d90eb0ffbbd0a7581284411c0971653a2a2",
+        "workflow": "slurm/3975"
+      },
+      "projected": {
+        "final": {
+          "B_L1_over_amplitude": 0.68807862933749,
+          "common_cells": "f13b77c236cfeb6c4f57eda8ad0fbc2bb85fc974f1374118ebd3dd33e4a5d5e6",
+          "divergence_rms": {
+            "cell_ls": 2.0417354549606455e-05,
+            "face_limited": 2.1014206483687796e-05,
+            "face_mean": 2.041739123718932e-05
+          },
+          "gas": [
+            1.0,
+            10.267261241912424,
+            7.534522483824849,
+            -2.1982162742627267,
+            84.16891862868636
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 0.9999956408540925,
+          "minimum_pressure": 0.1050854780529657,
+          "scaled_mean_drift": 0.0
+        },
+        "initial": {
+          "B_L1_over_amplitude": 0.6880787380570694,
+          "common_cells": "04e074bc33f8a1ede251a343f5ab08709d6367434ca66b9adde48142e0cbe9c1",
+          "divergence_rms": {
+            "cell_ls": 2.045581486385863e-05,
+            "face_limited": 2.181855790342846e-05,
+            "face_mean": 2.0455814863927666e-05
+          },
+          "gas": [
+            1.0,
+            10.267261241912424,
+            7.534522483824849,
+            -2.1982162742627267,
+            84.16891862868636
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 1.0,
+          "minimum_pressure": 0.10508848507970471,
+          "scaled_mean_drift": 0.0
+        },
+        "native_bytes": 7320475,
+        "raw_sha256": "9fb430396506a218c35e4792fe4c0c74f3f8e072f64d8889bdd8128b5e64e384",
+        "workflow": "slurm/3976"
+      },
+      "time": 8.156165829846936e-06
+    },
+    "travelling-0": {
+      "final_change": {
+        "divergence_rms": {
+          "cell_ls": -0.0016719184313945645,
+          "face_limited": -0.001800721153131825,
+          "face_mean": -0.0016719214349379524
+        },
+        "fractional_L1_reduction": 0.006481251628678519
+      },
+      "first_tick": 4096,
+      "geometry": "dabd86c2753ded0643d9d70c4cf71e487e700618e11c459fa0454168149bf562",
+      "initial_change": {
+        "divergence_rms": {
+          "cell_ls": -0.0016719414410807643,
+          "face_limited": -0.0018730999640155298,
+          "face_mean": -0.0016719414410807003
+        },
+        "fractional_L1_reduction": 0.006481299603664947
+      },
+      "motion_clock": "c0d6fb8c1727eb6a92d4dd8fecae78e8957ca1c98d8c5a0add23d2f6230bbe13",
+      "original": {
+        "final": {
+          "B_L1_over_amplitude": 0.6925674411402514,
+          "common_cells": "0361a0eba8823307bc072c0e220101f68c094bbd9a22c3a90c8ea12e841fb402",
+          "divergence_rms": {
+            "cell_ls": 0.001692373857204066,
+            "face_limited": 0.0018217497132870682,
+            "face_mean": 0.0016923768974844195
+          },
+          "gas": [
+            1.0,
+            -2.9070170749767588e-18,
+            -4.421511984667448e-18,
+            3.032447063362654e-18,
+            0.66
+          ],
+          "gas_budget": 8.846970598516491e-20,
+          "minimum_density": 0.9999971769482247,
+          "minimum_pressure": 0.10506994201235244,
+          "scaled_mean_drift": 0.0
+        },
+        "initial": {
+          "B_L1_over_amplitude": 0.6925674753606356,
+          "common_cells": "d85e6f0aad3362f6b3605e1f7f954099f29b68dd48e1cf7de1b868507b0e9aad",
+          "divergence_rms": {
+            "cell_ls": 0.001692397255944623,
+            "face_limited": 0.0018949185219189581,
+            "face_mean": 0.001692397255944628
+          },
+          "gas": [
+            1.0,
+            -2.8053731213062427e-18,
+            -4.4520051707686026e-18,
+            3.036394388219439e-18,
+            0.66
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 1.0,
+          "minimum_pressure": 0.10507059028882028,
+          "scaled_mean_drift": 0.0
+        },
+        "native_bytes": 7259790,
+        "raw_sha256": "851606f96f5c3d49f6fa10001d257fb5d77abf40177632e589402ec683b7fa94",
+        "workflow": "slurm/3977"
+      },
+      "projected": {
+        "final": {
+          "B_L1_over_amplitude": 0.6880787372843914,
+          "common_cells": "0361a0eba8823307bc072c0e220101f68c094bbd9a22c3a90c8ea12e841fb402",
+          "divergence_rms": {
+            "cell_ls": 2.0455425809501557e-05,
+            "face_limited": 2.1028560155243183e-05,
+            "face_mean": 2.0455462546467108e-05
+          },
+          "gas": [
+            1.0,
+            -2.8053731213062427e-18,
+            -4.3334205581530005e-18,
+            2.8947612966122766e-18,
+            0.66
+          ],
+          "gas_budget": 1.2327578296366712e-19,
+          "minimum_density": 0.9999971857352338,
+          "minimum_pressure": 0.10508682325109495,
+          "scaled_mean_drift": 0.0
+        },
+        "initial": {
+          "B_L1_over_amplitude": 0.6880787380570694,
+          "common_cells": "d85e6f0aad3362f6b3605e1f7f954099f29b68dd48e1cf7de1b868507b0e9aad",
+          "divergence_rms": {
+            "cell_ls": 2.045581486385863e-05,
+            "face_limited": 2.181855790342846e-05,
+            "face_mean": 2.0455814863927666e-05
+          },
+          "gas": [
+            1.0,
+            -2.8053731213062427e-18,
+            -4.4520051707686026e-18,
+            3.036394388219439e-18,
+            0.66
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 1.0,
+          "minimum_pressure": 0.10508848507971108,
+          "scaled_mean_drift": 0.0
+        },
+        "native_bytes": 7259782,
+        "raw_sha256": "0480350c9a92dd3fb9d2c71680adc7c9f5c7232f2da8e051ae2d13fb283e1552",
+        "workflow": "slurm/3978"
+      },
+      "time": 8.156165829846936e-06
+    },
+    "travelling-1": {
+      "final_change": {
+        "divergence_rms": {
+          "cell_ls": -0.0016719184313945526,
+          "face_limited": -0.0017996187750543278,
+          "face_mean": -0.0016719214349378818
+        },
+        "fractional_L1_reduction": 0.006481251628678186
+      },
+      "first_tick": 4096,
+      "geometry": "47050143e6657f96f6d1dfc1cbb39833af81d53d7d40041299075ace2dfdd08f",
+      "initial_change": {
+        "divergence_rms": {
+          "cell_ls": -0.0016719414410807643,
+          "face_limited": -0.0018730999640155298,
+          "face_mean": -0.0016719414410807003
+        },
+        "fractional_L1_reduction": 0.006481299603664947
+      },
+      "motion_clock": "c0d6fb8c1727eb6a92d4dd8fecae78e8957ca1c98d8c5a0add23d2f6230bbe13",
+      "original": {
+        "final": {
+          "B_L1_over_amplitude": 0.6925674411402514,
+          "common_cells": "62bf5b0adebf4a58fbb633a246e9b8ead2c7101718287b5ba9e64eb95049eb17",
+          "divergence_rms": {
+            "cell_ls": 0.00169237385720406,
+            "face_limited": 0.001820636354912806,
+            "face_mean": 0.0016923768974844533
+          },
+          "gas": [
+            1.0,
+            2.0,
+            -1.0,
+            0.5,
+            3.285
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 0.9999971769482247,
+          "minimum_pressure": 0.10506994201235229,
+          "scaled_mean_drift": 0.0
+        },
+        "initial": {
+          "B_L1_over_amplitude": 0.6925674753606356,
+          "common_cells": "1a00d9253cf379672920efa5d9933e1b4187cbf7e250ef7cd38306dede718748",
+          "divergence_rms": {
+            "cell_ls": 0.001692397255944623,
+            "face_limited": 0.0018949185219189581,
+            "face_mean": 0.001692397255944628
+          },
+          "gas": [
+            1.0,
+            2.0,
+            -1.0,
+            0.5,
+            3.285
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 1.0,
+          "minimum_pressure": 0.10507059028882035,
+          "scaled_mean_drift": 0.0
+        },
+        "native_bytes": 7303260,
+        "raw_sha256": "fb38e311ca2b0604ab69d69856bca593876a9a7ee083c6cfae0e2bae376aeeda",
+        "workflow": "slurm/3979"
+      },
+      "projected": {
+        "final": {
+          "B_L1_over_amplitude": 0.6880787372843916,
+          "common_cells": "62bf5b0adebf4a58fbb633a246e9b8ead2c7101718287b5ba9e64eb95049eb17",
+          "divergence_rms": {
+            "cell_ls": 2.0455425809507435e-05,
+            "face_limited": 2.1017579858478283e-05,
+            "face_mean": 2.0455462546571554e-05
+          },
+          "gas": [
+            1.0,
+            2.0,
+            -1.0,
+            0.5,
+            3.285
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 0.9999971857352338,
+          "minimum_pressure": 0.10508682325109488,
+          "scaled_mean_drift": 0.0
+        },
+        "initial": {
+          "B_L1_over_amplitude": 0.6880787380570694,
+          "common_cells": "1a00d9253cf379672920efa5d9933e1b4187cbf7e250ef7cd38306dede718748",
+          "divergence_rms": {
+            "cell_ls": 2.045581486385863e-05,
+            "face_limited": 2.181855790342846e-05,
+            "face_mean": 2.0455814863927666e-05
+          },
+          "gas": [
+            1.0,
+            2.0,
+            -1.0,
+            0.5,
+            3.285
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 1.0,
+          "minimum_pressure": 0.10508848507971093,
+          "scaled_mean_drift": 0.0
+        },
+        "native_bytes": 7303252,
+        "raw_sha256": "7e18b1e7c2c2637e6c314358472218880e63ce59aa58ce5047fb256d57ec4c63",
+        "workflow": "slurm/3980"
+      },
+      "time": 8.156165829846936e-06
+    },
+    "travelling-2": {
+      "final_change": {
+        "divergence_rms": {
+          "cell_ls": -0.0016719184313945437,
+          "face_limited": -0.001798750877565206,
+          "face_mean": -0.0016719214349378833
+        },
+        "fractional_L1_reduction": 0.006481251628678519
+      },
+      "first_tick": 4096,
+      "geometry": "340bcbf4bebf567638eb89873bbf71ec3d76bc1edc158f20411e6dfe3259ca02",
+      "initial_change": {
+        "divergence_rms": {
+          "cell_ls": -0.0016719414410807643,
+          "face_limited": -0.0018730999640155298,
+          "face_mean": -0.0016719414410807003
+        },
+        "fractional_L1_reduction": 0.006481299603664947
+      },
+      "motion_clock": "c0d6fb8c1727eb6a92d4dd8fecae78e8957ca1c98d8c5a0add23d2f6230bbe13",
+      "original": {
+        "final": {
+          "B_L1_over_amplitude": 0.6925674411402514,
+          "common_cells": "429effa6292da779436964af9eab1d97952366cc286bf77a0e6c110ad70eaf56",
+          "divergence_rms": {
+            "cell_ls": 0.0016923738572040515,
+            "face_limited": 0.0018197845568411726,
+            "face_mean": 0.001692376897484398
+          },
+          "gas": [
+            1.0,
+            10.0,
+            7.0,
+            -3.0,
+            79.66
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 0.9999971769482247,
+          "minimum_pressure": 0.10506994201235406,
+          "scaled_mean_drift": 0.0
+        },
+        "initial": {
+          "B_L1_over_amplitude": 0.6925674753606356,
+          "common_cells": "620a687f8a394656a8d38112ea9551e36bc72948b04f575e13d6cef7c5963e75",
+          "divergence_rms": {
+            "cell_ls": 0.001692397255944623,
+            "face_limited": 0.0018949185219189581,
+            "face_mean": 0.001692397255944628
+          },
+          "gas": [
+            1.0,
+            10.0,
+            7.0,
+            -3.0,
+            79.66
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 1.0,
+          "minimum_pressure": 0.10507059028881828,
+          "scaled_mean_drift": 0.0
+        },
+        "native_bytes": 7320485,
+        "raw_sha256": "e1412a1580ee64275e6eea6af5af7ef3a8bb7f4ae1779eb01976b706c763e24f",
+        "workflow": "slurm/3981"
+      },
+      "projected": {
+        "final": {
+          "B_L1_over_amplitude": 0.6880787372843914,
+          "common_cells": "429effa6292da779436964af9eab1d97952366cc286bf77a0e6c110ad70eaf56",
+          "divergence_rms": {
+            "cell_ls": 2.045542580950776e-05,
+            "face_limited": 2.1033679275966506e-05,
+            "face_mean": 2.0455462546514792e-05
+          },
+          "gas": [
+            1.0,
+            10.0,
+            7.0,
+            -3.0,
+            79.66
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 0.9999971857352338,
+          "minimum_pressure": 0.1050868232510709,
+          "scaled_mean_drift": 0.0
+        },
+        "initial": {
+          "B_L1_over_amplitude": 0.6880787380570694,
+          "common_cells": "620a687f8a394656a8d38112ea9551e36bc72948b04f575e13d6cef7c5963e75",
+          "divergence_rms": {
+            "cell_ls": 2.045581486385863e-05,
+            "face_limited": 2.181855790342846e-05,
+            "face_mean": 2.0455814863927666e-05
+          },
+          "gas": [
+            1.0,
+            10.0,
+            7.0,
+            -3.0,
+            79.66
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 1.0,
+          "minimum_pressure": 0.10508848507970471,
+          "scaled_mean_drift": 0.0
+        },
+        "native_bytes": 7320477,
+        "raw_sha256": "3c9de83022fb14661ad57d770e87d0fc498c8b6961252eb1a46f5a51f8ce48fc",
+        "workflow": "slurm/3982"
+      },
+      "time": 8.156165829846936e-06
+    }
+  },
+  "passed": true,
+  "schema": "m2c-split-projection-first-step-v1",
+  "source": "0b5f630e7589ea88421a1cde7909000b3ebf71c8",
+  "steps_per_case": 1,
+  "whole_C02": false
+}
