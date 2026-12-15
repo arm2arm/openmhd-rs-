@@ -17,9 +17,14 @@ DATA = (Path(__file__).resolve().parent / "../../../../../../tests/reference/m3_
 
 
 def replay(old, new):
+    compare_builds(old, new, previous, SOURCE, BINARY, DATA)
+
+
+def compare_builds(old, new, control, source, binary, data):
+    """Both builds must reproduce their own serial files and each other's physics."""
     matrix = cases()
-    check_histories(old, matrix, previous.SOURCE, previous.BINARY, previous.baseline.RUNNER)
-    check_histories(new, matrix, SOURCE, BINARY, previous.baseline.RUNNER)
+    check_histories(old, matrix, control.SOURCE, control.BINARY, previous.baseline.RUNNER)
+    check_histories(new, matrix, source, binary, previous.baseline.RUNNER)
     keys = set()
     for name, mode, side, _, _, _ in matrix:
         left, right = old[name], new[name]
@@ -30,15 +35,18 @@ def replay(old, new):
             return dict(doc, case=case)
         images.histories(shape(left), shape(right))
         key = right["checkpoint"]
-        raw = gzip.decompress((DATA/(key+".bin.gz")).read_bytes())
-        require(hashlib.sha256(raw).hexdigest() == key, "image digest")
-        prior = previous.image(left)
-        count = images.compare(prior, raw, previous.BINARY, BINARY)
+        def read(root, digest):
+            payload = gzip.decompress((root/(digest+".bin.gz")).read_bytes())
+            require(hashlib.sha256(payload).hexdigest() == digest, "image digest")
+            return payload
+        raw = read(data, key)
+        prior = read(control.DATA, left["checkpoint"])
+        count = images.compare(prior, raw, control.BINARY, binary)
         require(len(raw) == len(prior) == count+128, "uncompared bytes")
         require(count == (180598 if mode == "prefix" else {4: 11214, 8: 86481, 16: 688594}[side]),
                 "unexpected decoded size")
         keys.add(key)
-    require(len(keys) == 4 and {p.name for p in DATA.glob("*.bin.gz")} ==
+    require(len(keys) == 4 and {p.name for p in data.glob("*.bin.gz")} ==
             {key+".bin.gz" for key in keys}, "checkpoint inventory")
 
 

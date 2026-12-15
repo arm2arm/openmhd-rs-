@@ -19,7 +19,7 @@ mod remap;
 pub use remap::{CellAction3, CellEdit3};
 mod stage;
 mod time_reference;
-use crate::operators3::SharedFaceCurl3;
+use crate::operators3::{SharedFaceCurl3, StencilKeys3};
 use magnetic::MagneticStage;
 use mhd_core::{Conservative, IdealGas, cross, dot};
 use moving_mesh::parallel;
@@ -476,7 +476,7 @@ impl FacePartition {
 struct MetricOwners<'a> {
     ids: &'a [usize],
     assembly: Option<FacePartition>,
-    parent: Option<&'a SharedFaceCurl3>,
+    parent: Option<&'a Arc<StencilKeys3>>,
     owner_columns: bool,
     local_linear: bool,
     synchronized: bool,
@@ -505,9 +505,14 @@ struct StageGeometry<'a> {
 /// The path needs the opening geometry and stencils for the whole
 /// window. Its screen, rate rows and reconstruction operators can be
 /// released after the first drift, even when the opening cut changes.
+enum PathSamples {
+    Resident(Arc<SharedFaceCurl3>),
+    Window(Arc<StencilKeys3>),
+}
+
 struct PathStart {
     support: Arc<SupportedGeometry3>,
-    samples: Arc<SharedFaceCurl3>,
+    samples: PathSamples,
     smooth_cutoff: bool,
 }
 
@@ -515,13 +520,28 @@ impl From<&Epoch> for PathStart {
     fn from(start: &Epoch) -> Self {
         Self {
             support: Arc::clone(&start.support),
-            samples: Arc::clone(start.magnetic.shared_samples()),
+            samples: PathSamples::Resident(Arc::clone(start.magnetic.shared_samples())),
             smooth_cutoff: start.magnetic.has_smooth_sample_cutoff(),
         }
     }
 }
 
 impl PathStart {
+    fn for_window(start: &Epoch) -> Result<Self> {
+        Ok(Self {
+            support: Arc::clone(&start.support),
+            samples: PathSamples::Window(start.magnetic.samples().stencil_keys()?),
+            smooth_cutoff: start.magnetic.has_smooth_sample_cutoff(),
+        })
+    }
+
+    fn keys(&self) -> Result<&Arc<StencilKeys3>> {
+        match &self.samples {
+            PathSamples::Window(keys) => Ok(keys),
+            PathSamples::Resident(_) => Err("expected window stencil keys".into()),
+        }
+    }
+
     fn check_path_successor(&self, end: &Epoch, indexed: bool) -> Result<()> {
         self.check_smooth_successor(end)?;
         if indexed && !self.support.same_periodic_vertex_supports(&end.support)? {
@@ -550,7 +570,11 @@ impl PathStart {
             return Err("face keys changed on smooth path".into());
         }
         let smooth = self.smooth_cutoff && next.magnetic.has_smooth_sample_cutoff();
-        if !self.samples.same_stencils(next.magnetic.samples(), smooth) {
+        let same = match &self.samples {
+            PathSamples::Resident(full) => full.same_stencils(next.magnetic.samples(), smooth),
+            PathSamples::Window(keys) => keys.matches(next.magnetic.samples(), smooth),
+        };
+        if !same {
             return Err("quadratic fit support changed on smooth path".into());
         }
         Ok(())
@@ -679,7 +703,7 @@ impl Epoch {
         } else if let Some((parent, cut, ids)) = scoped {
             let mesh = operator_mesh::OperatorMesh3::from_validated(g)?;
             let traces = cut.endpoints(&mesh)?;
-            let field = SharedFaceCurl3::for_cells(
+            let field = SharedFaceCurl3::for_stencils(
                 mesh,
                 g,
                 parent,

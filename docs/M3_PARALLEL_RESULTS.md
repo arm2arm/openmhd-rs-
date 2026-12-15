@@ -139,6 +139,13 @@ MPI runs matched their controls. With local rollback on 16³ the
 median peak memory fell 12.29% on four ranks and 12.64% on eight.
 Wall time increased 1.57% and 3.21%.
 
+[Ordered stencil identities](../benchmarks/m4/moving-bins/owners/scaling/compact/STENCIL_KEYS.md) replace stored opening
+coefficients during drift. In the 16³ wave all 12 MPI trajectories
+agreed with their native serial runs. Work and application traffic
+matched. The median peak process memory fell 4.98% with four ranks
+and 7.43% with eight. All three eight-rank pairs ran faster. One
+four-rank pair ran slower.
+
 ## Parallel work to complete M3
 
 M3 has one open roadmap item covering several code paths. The current

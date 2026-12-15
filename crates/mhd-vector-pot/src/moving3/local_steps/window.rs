@@ -98,7 +98,7 @@ impl Start {
         drop(sim.staged);
         Ok(Self {
             params,
-            origin: PathStart::from(sim.epoch.as_ref()),
+            origin: PathStart::for_window(&sim.epoch)?,
             velocity: sim.velocity,
         })
     }

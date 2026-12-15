@@ -1,10 +1,100 @@
 use super::*;
 
-// A mixed-clock rank needs only some current least-squares coefficients.
-// The accepted state already stores the complete ordered topology. Keep
-// its arc solely for ownership and support checks, never for evaluation.
+use moving_mesh::three_d::{Image3, operator_mesh::CellId};
+
+/// Discrete data needed after the first drift. Derivatives, quadrature,
+/// distances, areas and least-squares coefficients belong to one stage
+/// only. Real owner ordinals may repeat with different periodic images.
+#[derive(Clone, PartialEq, Eq)]
+struct Row {
+    center: CellId,
+    rings: u8,
+    owners: Box<[usize]>,
+    images: Box<[Image3]>,
+}
+
+impl Row {
+    fn matches(&self, fit: &MeshFit3, mesh: &OperatorMesh3) -> bool {
+        self.rings == fit.rings
+            && self.owners.as_ref() == fit.owners.as_slice()
+            && self.images.len() == self.owners.len()
+            && self.images.len() == fit.fit.samples().len()
+            && fit
+                .fit
+                .samples()
+                .iter()
+                .zip(&self.owners)
+                .zip(&self.images)
+                .all(|((sample, &owner), &image)| {
+                    sample.key.image == image
+                        && mesh
+                            .cells()
+                            .get(owner)
+                            .is_some_and(|c| c.id == sample.key.owner)
+                })
+    }
+}
+
+/// One table per mixed window, shared by every subsequent restricted fit.
+pub(crate) struct StencilKeys3 {
+    rows: Box<[Row]>,
+}
+
+impl StencilKeys3 {
+    pub(crate) fn matches(&self, next: &SharedFaceCurl3, smooth: bool) -> bool {
+        if self.rows.len() != next.mesh.cells().len() {
+            return false;
+        }
+        if let Some(cut) = &next.cut {
+            // Only topological fits admit a restricted cut.
+            return !smooth
+                && (std::ptr::eq(self, cut.parent.as_ref()) || self.rows == cut.parent.rows);
+        }
+        self.rows.len() == next.fits.len()
+            && self
+                .rows
+                .iter()
+                .zip(next.fits.iter())
+                .zip(next.mesh.cells())
+                .all(|((row, fit), cell)| {
+                    row.center == cell.id
+                        && if smooth {
+                            row.rings == 0 && fit.rings == 0
+                        } else {
+                            row.matches(fit, &next.mesh)
+                        }
+                })
+    }
+}
+
+impl SharedFaceCurl3 {
+    pub(crate) fn stencil_keys(&self) -> Result<Arc<StencilKeys3>, FitError3> {
+        let fits = self.full_fits()?;
+        if fits.len() != self.mesh.cells().len() {
+            return Err(FitError3::InvalidSample);
+        }
+        let rows = fits
+            .iter()
+            .zip(self.mesh.cells())
+            .map(|(fit, cell)| {
+                let row = Row {
+                    center: cell.id,
+                    rings: fit.rings,
+                    owners: fit.owners.as_slice().into(),
+                    images: fit.fit.samples().iter().map(|s| s.key.image).collect(),
+                };
+                if !row.matches(fit, &self.mesh) {
+                    return Err(FitError3::InvalidSample);
+                }
+                Ok(row)
+            })
+            .collect::<Result<_, _>>()?;
+        Ok(Arc::new(StencilKeys3 { rows }))
+    }
+}
+
 pub(super) struct Cut {
-    parent: Arc<[MeshFit3]>,
+    parent: Arc<StencilKeys3>,
     slots: Vec<usize>,
     donors: Vec<bool>,
     targets: Vec<usize>,
@@ -15,10 +105,31 @@ pub(super) struct Cut {
 }
 
 impl SharedFaceCurl3 {
+    #[cfg(test)]
     pub(crate) fn for_cells(
         mesh: OperatorMesh3,
         geometry: &ValidatedGeometry3,
         parent: &Self,
+        ids: &[usize],
+        traces: &[usize],
+        incident: Option<&[usize]>,
+        owner_columns: bool,
+    ) -> Result<Self, FitError3> {
+        Self::for_stencils(
+            mesh,
+            geometry,
+            &parent.stencil_keys()?,
+            ids,
+            traces,
+            incident,
+            owner_columns,
+        )
+    }
+
+    pub(crate) fn for_stencils(
+        mesh: OperatorMesh3,
+        geometry: &ValidatedGeometry3,
+        parent: &Arc<StencilKeys3>,
         ids: &[usize],
         traces: &[usize],
         incident: Option<&[usize]>,
@@ -30,16 +141,15 @@ impl SharedFaceCurl3 {
         if bad(ids)
             || bad(traces)
             || (owner_columns && incident.is_none())
-            || parent.cut.is_some()
-            || parent.fits.len() != n
-            || parent.fits.iter().any(|f| f.rings == 0)
+            || parent.rows.len() != n
+            || parent.rows.iter().any(|f| f.rings == 0)
             || mesh.domain().boundary != Boundary3::Periodic
             || geometry.faces().len() != mesh.faces().len()
             || !mesh
                 .cells()
                 .iter()
-                .zip(parent.mesh.cells())
-                .all(|(a, b)| a.id == b.id)
+                .zip(parent.rows.iter())
+                .all(|(a, b)| a.id == b.center)
         {
             return Err(FitError3::InvalidSample);
         }
@@ -67,7 +177,7 @@ impl SharedFaceCurl3 {
         }
         // A transpose column can be used even if neither endpoint is local.
         let columns: Vec<_> = parent
-            .fits
+            .rows
             .iter()
             .map(|fit| !owner_columns && fit.owners.iter().any(|&j| owned[j]))
             .collect();
@@ -119,15 +229,7 @@ impl SharedFaceCurl3 {
         let fits = parallel::map_indexed(selected.len(), std::num::NonZeroUsize::MIN, |s| {
             let i = selected[s];
             let fresh = mesh.fit(i, FitOrder3::Quadratic)?;
-            let old = &parent.fits[i];
-            if old.rings != fresh.rings
-                || old.owners != fresh.owners
-                || !old.fit.samples().iter().map(|s| s.key).eq(fresh
-                    .fit
-                    .samples()
-                    .iter()
-                    .map(|s| s.key))
-            {
+            if !parent.rows[i].matches(&fresh, &mesh) {
                 return Err(FitError3::InvalidSample);
             }
             Ok(fresh)
@@ -139,7 +241,7 @@ impl SharedFaceCurl3 {
             covariances,
             fits,
             cut: Some(Box::new(Cut {
-                parent: Arc::clone(&parent.fits),
+                parent: Arc::clone(parent),
                 slots,
                 donors,
                 targets: ids.to_vec(),
@@ -207,17 +309,22 @@ impl SharedFaceCurl3 {
         Ok(&self.fits)
     }
 
-    fn topology(&self) -> &[MeshFit3] {
-        self.cut.as_ref().map_or(&self.fits, |cut| &cut.parent)
-    }
-
     pub(crate) fn owners(&self, i: usize) -> &[usize] {
-        &self.topology()[i].owners
+        match &self.cut {
+            Some(cut) => &cut.parent.rows[i].owners,
+            None => &self.fits[i].owners,
+        }
     }
 
     pub(crate) fn same_stencils(&self, next: &Self, smooth_cutoff: bool) -> bool {
-        let a = self.topology();
-        let b = next.topology();
+        if let Some(cut) = &self.cut {
+            return cut.parent.matches(next, smooth_cutoff);
+        }
+        if let Some(cut) = &next.cut {
+            return cut.parent.matches(self, smooth_cutoff);
+        }
+        let a = self.fits.as_ref();
+        let b = next.fits.as_ref();
         if smooth_cutoff {
             return a.len() == b.len() && a.iter().chain(b).all(|fit| fit.rings == 0);
         }
@@ -280,6 +387,27 @@ mod tests {
             )
         };
         let part = cut(&op)?;
+        let mut keys = op.stencil_keys()?;
+        assert!(keys.matches(&part, false) && keys.matches(&op, false));
+        // A sparse row cannot identify a periodic donor by ordinal alone.
+        let row = &mut Arc::get_mut(&mut keys).unwrap().rows[0];
+        row.images[0].0[0] += 1;
+        assert!(!keys.matches(&op, false));
+        assert!(
+            SharedFaceCurl3::for_stencils(
+                op.mesh.clone(),
+                product.geometry(),
+                &keys,
+                &[0],
+                &[],
+                None,
+                false
+            )
+            .is_err()
+        );
+        let keys = part.cut.as_ref().unwrap().parent.clone();
+        let fits = Arc::downgrade(&op.fits);
+        assert!(keys.matches(&op, false));
         assert!(cut(&part).is_err());
         assert_eq!(part.owners(0), op.owners(0));
         assert!(op.same_stencils(&part, false));
@@ -293,6 +421,9 @@ mod tests {
         target.owners[0] = (target.owners[0] + 1) % sites.len();
         assert!(cut(&op).is_err());
         assert_ne!(op.owners(0), part.owners(0));
+        drop(op);
+        assert!(fits.upgrade().is_none());
+        assert!(keys.matches(&part, false));
         Ok(())
     }
 }
