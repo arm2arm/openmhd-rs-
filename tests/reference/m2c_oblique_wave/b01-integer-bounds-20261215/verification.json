@@ -1,0 +1,584 @@
+{
+  "changed_live_solver": false,
+  "control": {
+    "native": {
+      "archive": "624afe30f26d1acba9158c882b8570c68971241b1f542b3f55c6fbdf3e5aee7a",
+      "executable": "de99fd75d92c9f468f204f024b916de3cd9ad1b0b04488d659436a2fba903c2f",
+      "features": [
+        "avx",
+        "avx2",
+        "avx512f",
+        "bmi2",
+        "fma"
+      ],
+      "function_hashes": {
+        "cbrt": "522c4fcc6c3a786f82ec41cd47f72fff1421fd5ed8be725e75d5be774919deab",
+        "cos": "48dd1a956ac814e80457169fb77baea79dff277bae47b5d89f290cbe8c4a9fdc",
+        "sin": "a3615d6affcb05891dbc3c56aafad233bdd4c59d968a828722f02ff85f59ffe7",
+        "sqrt": "a4a2ccc5c0607ae9145c05e86f178dc4ed419264301390b05b5570e04af32312"
+      },
+      "job": 3539,
+      "libc": [
+        "glibc",
+        "2.34"
+      ],
+      "raw": "9e37c4ef2c4818924ee087fd0f2968470b9170dd7957140b34023596e6227b4b",
+      "volume_count": 1024,
+      "volumes": "f645689e81454f42ee56aa6f7e3c5513cc51d025ec484a9eaef4eb2ba6eab979"
+    },
+    "reana": {
+      "archive": "7f7244c9df273d780996873ddb6222b68e3291636c065e6850018dddcb546e5c",
+      "executable": "de99fd75d92c9f468f204f024b916de3cd9ad1b0b04488d659436a2fba903c2f",
+      "features": [
+        "avx",
+        "avx2",
+        "avx512f",
+        "bmi2",
+        "fma"
+      ],
+      "function_hashes": {
+        "cbrt": "522c4fcc6c3a786f82ec41cd47f72fff1421fd5ed8be725e75d5be774919deab",
+        "cos": "48dd1a956ac814e80457169fb77baea79dff277bae47b5d89f290cbe8c4a9fdc",
+        "sin": "a3615d6affcb05891dbc3c56aafad233bdd4c59d968a828722f02ff85f59ffe7",
+        "sqrt": "a4a2ccc5c0607ae9145c05e86f178dc4ed419264301390b05b5570e04af32312"
+      },
+      "libc": [
+        "glibc",
+        "2.35"
+      ],
+      "raw": "896847c27e42dfb5275ae872babe94c5727dfbe105c7e7ec20ea218d2bc2cd19",
+      "volume_count": 1024,
+      "volumes": "f645689e81454f42ee56aa6f7e3c5513cc51d025ec484a9eaef4eb2ba6eab979",
+      "workflow": "80eb920b-fb5f-4759-9e0c-8903b26d3c41"
+    }
+  },
+  "control_script": "0c1bcc0ecac38b96a1b02c2356b02cd9f692014303797e83f4607aaab79aff14",
+  "differing_words": [
+    {
+      "count": 2,
+      "maximum": 9.897197192079244e-16,
+      "quantity": "5",
+      "record": "EVENT_STAGE",
+      "snapshot": 0,
+      "ulps": 156827349513955
+    },
+    {
+      "count": 3070,
+      "maximum": 6.008901426488176e-31,
+      "quantity": "11",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 1740796
+    },
+    {
+      "count": 3070,
+      "maximum": 6.008901426488176e-31,
+      "quantity": "36",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 1740798
+    },
+    {
+      "count": 3070,
+      "maximum": 1.4535354402155042e-31,
+      "quantity": "37",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 1386250
+    },
+    {
+      "count": 3070,
+      "maximum": 3.2338771178692174e-31,
+      "quantity": "38",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 1093653
+    },
+    {
+      "count": 3070,
+      "maximum": 4.85406568358498e-31,
+      "quantity": "39",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 1345133
+    },
+    {
+      "count": 3070,
+      "maximum": 6.970421951223503e-31,
+      "quantity": "40",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 1292370
+    },
+    {
+      "count": 3070,
+      "maximum": 1.6069477973481e-31,
+      "quantity": "41",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 1189750
+    },
+    {
+      "count": 3070,
+      "maximum": 3.211728923508764e-31,
+      "quantity": "42",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 1191678
+    },
+    {
+      "count": 3070,
+      "maximum": 4.817473014641622e-31,
+      "quantity": "43",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 1396048
+    },
+    {
+      "count": 261,
+      "maximum": 2.168404344971009e-18,
+      "quantity": "25",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 315
+    },
+    {
+      "count": 245,
+      "maximum": 3.0357660829594124e-18,
+      "quantity": "26",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 253
+    },
+    {
+      "count": 262,
+      "maximum": 4.336808689942018e-18,
+      "quantity": "27",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 410
+    },
+    {
+      "count": 254,
+      "maximum": 1.3234889800848443e-23,
+      "quantity": "57",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 337
+    },
+    {
+      "count": 244,
+      "maximum": 1.6543612251060553e-23,
+      "quantity": "58",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 270
+    },
+    {
+      "count": 274,
+      "maximum": 2.6469779601696886e-23,
+      "quantity": "59",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 219
+    },
+    {
+      "count": 104,
+      "maximum": 1.3234889800848443e-23,
+      "quantity": "7",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 2
+    },
+    {
+      "count": 172,
+      "maximum": 4.336808689942018e-18,
+      "quantity": "20",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 204
+    },
+    {
+      "count": 231,
+      "maximum": 3.469446951953614e-18,
+      "quantity": "22",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 237
+    },
+    {
+      "count": 238,
+      "maximum": 3.0357660829594124e-18,
+      "quantity": "23",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 4096
+    },
+    {
+      "count": 273,
+      "maximum": 8.673617379884035e-18,
+      "quantity": "24",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 47635
+    },
+    {
+      "count": 181,
+      "maximum": 3.970466940254533e-23,
+      "quantity": "52",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 218
+    },
+    {
+      "count": 265,
+      "maximum": 2.6469779601696886e-23,
+      "quantity": "54",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 253
+    },
+    {
+      "count": 269,
+      "maximum": 1.6957202557337067e-23,
+      "quantity": "55",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 607
+    },
+    {
+      "count": 294,
+      "maximum": 3.970466940254533e-23,
+      "quantity": "56",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 50924
+    },
+    {
+      "count": 44,
+      "maximum": 3.469446951953614e-18,
+      "quantity": "12",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 4
+    },
+    {
+      "count": 58,
+      "maximum": 1.734723475976807e-18,
+      "quantity": "13",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 992
+    },
+    {
+      "count": 55,
+      "maximum": 4.1470733097570545e-18,
+      "quantity": "15",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 568
+    },
+    {
+      "count": 56,
+      "maximum": 5.637851296924623e-18,
+      "quantity": "16",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 14
+    },
+    {
+      "count": 46,
+      "maximum": 1.734723475976807e-18,
+      "quantity": "17",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 6
+    },
+    {
+      "count": 50,
+      "maximum": 3.469446951953614e-18,
+      "quantity": "19",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 6
+    },
+    {
+      "count": 234,
+      "maximum": 1.734723475976807e-18,
+      "quantity": "21",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 3044
+    },
+    {
+      "count": 44,
+      "maximum": 2.6469779601696886e-23,
+      "quantity": "44",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 4
+    },
+    {
+      "count": 58,
+      "maximum": 2.6469779601696886e-23,
+      "quantity": "45",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 1060
+    },
+    {
+      "count": 55,
+      "maximum": 3.3811007538105006e-23,
+      "quantity": "47",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 607
+    },
+    {
+      "count": 56,
+      "maximum": 5.293955920339377e-23,
+      "quantity": "48",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 14
+    },
+    {
+      "count": 46,
+      "maximum": 1.3234889800848443e-23,
+      "quantity": "49",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 6
+    },
+    {
+      "count": 49,
+      "maximum": 2.6469779601696886e-23,
+      "quantity": "51",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 4
+    },
+    {
+      "count": 267,
+      "maximum": 1.3234889800848443e-23,
+      "quantity": "53",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 3255
+    },
+    {
+      "count": 73,
+      "maximum": 1.5777218104420236e-30,
+      "quantity": "10",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 4
+    },
+    {
+      "count": 64,
+      "maximum": 1.734723475976807e-18,
+      "quantity": "14",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 672
+    },
+    {
+      "count": 64,
+      "maximum": 2.6469779601696886e-23,
+      "quantity": "46",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 719
+    },
+    {
+      "count": 37,
+      "maximum": 1.734723475976807e-18,
+      "quantity": "18",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 4
+    },
+    {
+      "count": 37,
+      "maximum": 1.6543612251060553e-23,
+      "quantity": "50",
+      "record": "EVENT_EXCHANGE",
+      "snapshot": 0,
+      "ulps": 5
+    },
+    {
+      "count": 124,
+      "maximum": 1.0842021724855044e-19,
+      "quantity": "A",
+      "record": "CELL",
+      "snapshot": 1,
+      "ulps": 36
+    },
+    {
+      "count": 16,
+      "maximum": 6.203854594147708e-25,
+      "quantity": "phi",
+      "record": "CELL",
+      "snapshot": 1,
+      "ulps": 768
+    }
+  ],
+  "failed_migrations": {
+    "standing-0": {
+      "build": "base",
+      "reason": "3D restart derived-state mismatch",
+      "status": "failed",
+      "steps": 0,
+      "workflow": "0f535f4e-19d6-4eed-b977-12ed96fca12d"
+    },
+    "standing-2": {
+      "build": "candidate",
+      "reason": "3D restart derived-state mismatch",
+      "status": "failed",
+      "steps": 0,
+      "workflow": "88b007e9-03c1-4483-805c-a88af3485a86"
+    },
+    "travelling-0": {
+      "build": "base",
+      "reason": "3D restart derived-state mismatch",
+      "status": "failed",
+      "steps": 0,
+      "workflow": "473b4e67-aa5d-45cf-a027-9bcd4725f9d1"
+    },
+    "travelling-2": {
+      "build": "candidate",
+      "reason": "3D restart derived-state mismatch",
+      "status": "failed",
+      "steps": 0,
+      "workflow": "6637e0c9-8d2a-4f7f-996b-fb6e23ce5bca"
+    }
+  },
+  "passed_cross_runtime": false,
+  "portability": {
+    "architecture": "x86_64",
+    "checks": {
+      "base": [
+        {
+          "binary": "3332532b52585df95f80f6c0c73a2ca40c22234fc7fe0812fc1fed17f836bd09",
+          "matched": false,
+          "reason": "derived-state mismatch",
+          "status": 1,
+          "threads": 4
+        },
+        {
+          "binary": "3332532b52585df95f80f6c0c73a2ca40c22234fc7fe0812fc1fed17f836bd09",
+          "matched": false,
+          "reason": "derived-state mismatch",
+          "status": 1,
+          "threads": 1
+        }
+      ],
+      "candidate": [
+        {
+          "binary": "fd30c1bb32e89e7e4d601baf4850ec7bb5846d09a22279a3e4a3c994dd065c4b",
+          "matched": false,
+          "reason": "derived-state mismatch",
+          "status": 1,
+          "threads": 4
+        },
+        {
+          "binary": "fd30c1bb32e89e7e4d601baf4850ec7bb5846d09a22279a3e4a3c994dd065c4b",
+          "matched": false,
+          "reason": "derived-state mismatch",
+          "status": 1,
+          "threads": 1
+        }
+      ],
+      "native-base": [
+        {
+          "binary": "de99fd75d92c9f468f204f024b916de3cd9ad1b0b04488d659436a2fba903c2f",
+          "matched": false,
+          "reason": "derived-state mismatch",
+          "status": 1,
+          "threads": 4
+        },
+        {
+          "binary": "de99fd75d92c9f468f204f024b916de3cd9ad1b0b04488d659436a2fba903c2f",
+          "matched": false,
+          "reason": "derived-state mismatch",
+          "status": 1,
+          "threads": 1
+        }
+      ],
+      "native-candidate": [
+        {
+          "binary": "eb04239f80825a2fdb001934df4bfa1d8d1a64159a42c1c6cfbba539e885f580",
+          "matched": false,
+          "reason": "derived-state mismatch",
+          "status": 1,
+          "threads": 4
+        },
+        {
+          "binary": "eb04239f80825a2fdb001934df4bfa1d8d1a64159a42c1c6cfbba539e885f580",
+          "matched": false,
+          "reason": "derived-state mismatch",
+          "status": 1,
+          "threads": 1
+        }
+      ]
+    },
+    "input": "7539e507ad6136f2fc32dad7f45a86fc86efb52443f1e07d86aadc81d6410856",
+    "label": "standing-0",
+    "libc": [
+      "glibc",
+      "2.35"
+    ],
+    "workflow": "35ede76b-2594-4250-8618-b4403eb95cd9"
+  },
+  "workspace": {
+    "commands": [
+      {
+        "cmd": [
+          "cargo",
+          "fmt",
+          "--check"
+        ],
+        "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": 0
+      },
+      {
+        "cmd": [
+          "cargo",
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "sha": "cf9399862708056b48a174a2c5313c8577c71fea20b238887dc43841b09768a0",
+        "status": 0
+      },
+      {
+        "cmd": [
+          "cargo",
+          "test",
+          "--workspace",
+          "--locked",
+          "--no-fail-fast"
+        ],
+        "sha": "3b194e0ee0e81eb83bcbcf3bb54372c09a03cc3beccdaf9f8d40a2dfba1e1088",
+        "status": 0
+      }
+    ],
+    "counts": [
+      958,
+      0,
+      10
+    ],
+    "revision": "313704144556e3a55f8068c5b3e630fa7da1906f",
+    "test_env": {
+      "CARGO_PROFILE_TEST_DEBUG_ASSERTIONS": "true",
+      "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+      "CARGO_PROFILE_TEST_OVERFLOW_CHECKS": "true"
+    },
+    "workflow": "09375d34-3237-4dd6-9486-1c1fe614fe7f"
+  }
+}

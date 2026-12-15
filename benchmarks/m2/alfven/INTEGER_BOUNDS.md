@@ -72,3 +72,7 @@ python3 -B benchmarks/m2/alfven/integer_bounds.py \
 python3 -B benchmarks/m2/alfven/cleaning/integer_window.py \
     "$BASE" "$CANDIDATE" catalog.txt "$wave" "$boost" window.json
 ```
+
+## Recorded results
+
+[The paired comparison](../../../tests/reference/m2c_oblique_wave/b01-integer-bounds-20261215/README.md) includes all four W44 timings, the slower travelling frame, the earlier migration failures and a compact replay of the original checkpoint hashes.

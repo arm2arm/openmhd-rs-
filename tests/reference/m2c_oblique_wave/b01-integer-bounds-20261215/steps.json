@@ -1,0 +1,518 @@
+{
+  "builds": {
+    "base": {
+      "binary": "3332532b52585df95f80f6c0c73a2ca40c22234fc7fe0812fc1fed17f836bd09",
+      "build": "66edded8-deb0-4974-b1dd-f3ea2187dc4b",
+      "source": "1b0d2733ec5b81f881d4d03d7c879a5015585cd0",
+      "test_output": "1c4020c52a9c70e283ffb699941b4a148b9de55c7cbc0620d681c84be9baff5e"
+    },
+    "candidate": {
+      "binary": "fd30c1bb32e89e7e4d601baf4850ec7bb5846d09a22279a3e4a3c994dd065c4b",
+      "build": "d6aadd08-cd0e-46f6-965d-b011dffc652c",
+      "source": "313704144556e3a55f8068c5b3e630fa7da1906f",
+      "test_output": "e5377e8accc0adc15ad683c592b34702e0762282e4216a2a60ee459a9458b50a"
+    }
+  },
+  "ratio": 0.8844619672841912,
+  "records": [
+    {
+      "label": "standing-0",
+      "record": {
+        "args": [
+          "metric-event-split-resolved-limiters-step",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128",
+          "8",
+          "0"
+        ],
+        "binaries": {
+          "base": "3332532b52585df95f80f6c0c73a2ca40c22234fc7fe0812fc1fed17f836bd09",
+          "candidate": "fd30c1bb32e89e7e4d601baf4850ec7bb5846d09a22279a3e4a3c994dd065c4b"
+        },
+        "catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+        "medians": {
+          "base": 45.2360028075,
+          "candidate": 39.627193968
+        },
+        "passed": true,
+        "ratio": 0.8760100696038936,
+        "trials": [
+          {
+            "build": "base",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 45.394796461000006,
+            "sha256": "896847c27e42dfb5275ae872babe94c5727dfbe105c7e7ec20ea218d2bc2cd19",
+            "size": 7259788,
+            "status": 0
+          },
+          {
+            "build": "candidate",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 39.464479148,
+            "sha256": "896847c27e42dfb5275ae872babe94c5727dfbe105c7e7ec20ea218d2bc2cd19",
+            "size": 7259788,
+            "status": 0
+          },
+          {
+            "build": "candidate",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 39.235448836,
+            "sha256": "896847c27e42dfb5275ae872babe94c5727dfbe105c7e7ec20ea218d2bc2cd19",
+            "size": 7259788,
+            "status": 0
+          },
+          {
+            "build": "base",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 45.379911358,
+            "sha256": "896847c27e42dfb5275ae872babe94c5727dfbe105c7e7ec20ea218d2bc2cd19",
+            "size": 7259788,
+            "status": 0
+          },
+          {
+            "build": "base",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 45.092094257,
+            "sha256": "896847c27e42dfb5275ae872babe94c5727dfbe105c7e7ec20ea218d2bc2cd19",
+            "size": 7259788,
+            "status": 0
+          },
+          {
+            "build": "candidate",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 39.789908788000005,
+            "sha256": "896847c27e42dfb5275ae872babe94c5727dfbe105c7e7ec20ea218d2bc2cd19",
+            "size": 7259788,
+            "status": 0
+          },
+          {
+            "build": "candidate",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 40.452754201000005,
+            "sha256": "896847c27e42dfb5275ae872babe94c5727dfbe105c7e7ec20ea218d2bc2cd19",
+            "size": 7259788,
+            "status": 0
+          },
+          {
+            "build": "base",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 43.709167253000004,
+            "sha256": "896847c27e42dfb5275ae872babe94c5727dfbe105c7e7ec20ea218d2bc2cd19",
+            "size": 7259788,
+            "status": 0
+          }
+        ]
+      },
+      "workflow": "80136be8-69d9-4874-b725-b4abf74589cc"
+    },
+    {
+      "label": "standing-2",
+      "record": {
+        "args": [
+          "metric-event-split-resolved-limiters-step",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128",
+          "8",
+          "2"
+        ],
+        "binaries": {
+          "base": "3332532b52585df95f80f6c0c73a2ca40c22234fc7fe0812fc1fed17f836bd09",
+          "candidate": "fd30c1bb32e89e7e4d601baf4850ec7bb5846d09a22279a3e4a3c994dd065c4b"
+        },
+        "catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+        "medians": {
+          "base": 44.085762791,
+          "candidate": 39.8943589535
+        },
+        "passed": true,
+        "ratio": 0.9049261355106765,
+        "trials": [
+          {
+            "build": "base",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 43.993751306,
+            "sha256": "47d7cbbf4728a8591892439da365aeee5be361d6a4272a25e9accc8b6ae5bd5d",
+            "size": 7320483,
+            "status": 0
+          },
+          {
+            "build": "candidate",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 39.85856904,
+            "sha256": "47d7cbbf4728a8591892439da365aeee5be361d6a4272a25e9accc8b6ae5bd5d",
+            "size": 7320483,
+            "status": 0
+          },
+          {
+            "build": "candidate",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 39.930148867,
+            "sha256": "47d7cbbf4728a8591892439da365aeee5be361d6a4272a25e9accc8b6ae5bd5d",
+            "size": 7320483,
+            "status": 0
+          },
+          {
+            "build": "base",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 44.177774276,
+            "sha256": "47d7cbbf4728a8591892439da365aeee5be361d6a4272a25e9accc8b6ae5bd5d",
+            "size": 7320483,
+            "status": 0
+          },
+          {
+            "build": "base",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 44.691878956000004,
+            "sha256": "47d7cbbf4728a8591892439da365aeee5be361d6a4272a25e9accc8b6ae5bd5d",
+            "size": 7320483,
+            "status": 0
+          },
+          {
+            "build": "candidate",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 39.786411213,
+            "sha256": "47d7cbbf4728a8591892439da365aeee5be361d6a4272a25e9accc8b6ae5bd5d",
+            "size": 7320483,
+            "status": 0
+          },
+          {
+            "build": "candidate",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 40.237689557,
+            "sha256": "47d7cbbf4728a8591892439da365aeee5be361d6a4272a25e9accc8b6ae5bd5d",
+            "size": 7320483,
+            "status": 0
+          },
+          {
+            "build": "base",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 43.048580468000004,
+            "sha256": "47d7cbbf4728a8591892439da365aeee5be361d6a4272a25e9accc8b6ae5bd5d",
+            "size": 7320483,
+            "status": 0
+          }
+        ]
+      },
+      "workflow": "5bfdf694-c637-4b34-a261-4353e5ae2b2f"
+    },
+    {
+      "label": "travelling-0",
+      "record": {
+        "args": [
+          "metric-event-split-resolved-limiters-step",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "128",
+          "8",
+          "0"
+        ],
+        "binaries": {
+          "base": "3332532b52585df95f80f6c0c73a2ca40c22234fc7fe0812fc1fed17f836bd09",
+          "candidate": "fd30c1bb32e89e7e4d601baf4850ec7bb5846d09a22279a3e4a3c994dd065c4b"
+        },
+        "catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+        "medians": {
+          "base": 41.330114262500004,
+          "candidate": 34.984458240500004
+        },
+        "passed": true,
+        "ratio": 0.8464641064939519,
+        "trials": [
+          {
+            "build": "base",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 42.066476277,
+            "sha256": "666a5e7a37994f1a1c3a4fb773593bd4ce6b24c0251d5445de4687bd4d252fbe",
+            "size": 7259790,
+            "status": 0
+          },
+          {
+            "build": "candidate",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 34.481325155,
+            "sha256": "666a5e7a37994f1a1c3a4fb773593bd4ce6b24c0251d5445de4687bd4d252fbe",
+            "size": 7259790,
+            "status": 0
+          },
+          {
+            "build": "candidate",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 39.068527476,
+            "sha256": "666a5e7a37994f1a1c3a4fb773593bd4ce6b24c0251d5445de4687bd4d252fbe",
+            "size": 7259790,
+            "status": 0
+          },
+          {
+            "build": "base",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 41.537801397,
+            "sha256": "666a5e7a37994f1a1c3a4fb773593bd4ce6b24c0251d5445de4687bd4d252fbe",
+            "size": 7259790,
+            "status": 0
+          },
+          {
+            "build": "base",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 39.831830609,
+            "sha256": "666a5e7a37994f1a1c3a4fb773593bd4ce6b24c0251d5445de4687bd4d252fbe",
+            "size": 7259790,
+            "status": 0
+          },
+          {
+            "build": "candidate",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 34.944760275,
+            "sha256": "666a5e7a37994f1a1c3a4fb773593bd4ce6b24c0251d5445de4687bd4d252fbe",
+            "size": 7259790,
+            "status": 0
+          },
+          {
+            "build": "candidate",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 35.024156206,
+            "sha256": "666a5e7a37994f1a1c3a4fb773593bd4ce6b24c0251d5445de4687bd4d252fbe",
+            "size": 7259790,
+            "status": 0
+          },
+          {
+            "build": "base",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 41.122427128000005,
+            "sha256": "666a5e7a37994f1a1c3a4fb773593bd4ce6b24c0251d5445de4687bd4d252fbe",
+            "size": 7259790,
+            "status": 0
+          }
+        ]
+      },
+      "workflow": "502b4f7b-b730-4943-aca7-616970ac639f"
+    },
+    {
+      "label": "travelling-2",
+      "record": {
+        "args": [
+          "metric-event-split-resolved-limiters-step",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "128",
+          "8",
+          "2"
+        ],
+        "binaries": {
+          "base": "3332532b52585df95f80f6c0c73a2ca40c22234fc7fe0812fc1fed17f836bd09",
+          "candidate": "fd30c1bb32e89e7e4d601baf4850ec7bb5846d09a22279a3e4a3c994dd065c4b"
+        },
+        "catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+        "medians": {
+          "base": 40.238476796,
+          "candidate": 36.696733327000004
+        },
+        "passed": true,
+        "ratio": 0.9119811744625465,
+        "trials": [
+          {
+            "build": "base",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 39.43463083,
+            "sha256": "7e845dd69db921a1c5f5d2bc85f16199174b5c58bf90219e68a39f3b272b0c73",
+            "size": 7320485,
+            "status": 0
+          },
+          {
+            "build": "candidate",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 38.879628633,
+            "sha256": "7e845dd69db921a1c5f5d2bc85f16199174b5c58bf90219e68a39f3b272b0c73",
+            "size": 7320485,
+            "status": 0
+          },
+          {
+            "build": "candidate",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 35.892828532,
+            "sha256": "7e845dd69db921a1c5f5d2bc85f16199174b5c58bf90219e68a39f3b272b0c73",
+            "size": 7320485,
+            "status": 0
+          },
+          {
+            "build": "base",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 39.715240627,
+            "sha256": "7e845dd69db921a1c5f5d2bc85f16199174b5c58bf90219e68a39f3b272b0c73",
+            "size": 7320485,
+            "status": 0
+          },
+          {
+            "build": "base",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 41.099623082,
+            "sha256": "7e845dd69db921a1c5f5d2bc85f16199174b5c58bf90219e68a39f3b272b0c73",
+            "size": 7320485,
+            "status": 0
+          },
+          {
+            "build": "candidate",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 37.500638122000005,
+            "sha256": "7e845dd69db921a1c5f5d2bc85f16199174b5c58bf90219e68a39f3b272b0c73",
+            "size": 7320485,
+            "status": 0
+          },
+          {
+            "build": "candidate",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 35.822042338,
+            "sha256": "7e845dd69db921a1c5f5d2bc85f16199174b5c58bf90219e68a39f3b272b0c73",
+            "size": 7320485,
+            "status": 0
+          },
+          {
+            "build": "base",
+            "counts": {
+              "EVENT_STAGE corrector": 1,
+              "EVENT_STAGE predictor": 1,
+              "EVENT_STEP": 1
+            },
+            "seconds": 40.761712965,
+            "sha256": "7e845dd69db921a1c5f5d2bc85f16199174b5c58bf90219e68a39f3b272b0c73",
+            "size": 7320485,
+            "status": 0
+          }
+        ]
+      },
+      "workflow": "574d8a82-5812-4e0f-a620-8c4b3b46b654"
+    }
+  ],
+  "screen_only": true,
+  "script": "e466caf1fdf93eabcee35e835923ca3ff91b331761bc9c1b8b14cdf827433a79",
+  "through": 1
+}
