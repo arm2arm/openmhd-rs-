@@ -10,6 +10,7 @@ pub use adaptive::AdaptiveSteps3;
 pub use coupling::{MovingAdvance3, MovingKdk3, MovingKick3};
 use mhd_io::{Decoder, Encoder, seal, unseal};
 pub(super) use owned::CellMap;
+use owned::Parent;
 pub use owned::{BalancePolicy3, BalanceReport3, DistributedMovingSteps3, Migration3};
 
 pub(super) const FORMAT: u64 = 0x4d34_4d56_0000_0001;
@@ -35,7 +36,7 @@ pub struct MovingEvent3 {
 /// path. Velocities and CFL bins are reselected at every synchronization.
 /// A topology change requires a separate event decision at the parent.
 pub struct MovingSteps3 {
-    parent: PeriodicMhd3,
+    parent: Parent,
     active: Option<Trial>,
     motion: MeshMotion3,
     end: f64,
@@ -66,7 +67,7 @@ impl MovingSteps3 {
         }
         let cell_caps = vec![f64::INFINITY; parent.state.len()];
         Ok(Self {
-            parent,
+            parent: parent.into(),
             active: None,
             motion,
             end,
@@ -83,6 +84,7 @@ impl MovingSteps3 {
 
     fn set_cell_step_caps(&mut self, caps: Vec<f64>) -> Result<()> {
         if self.active.is_some()
+            || self.parent.resident().is_none()
             || caps.len() != self.cell_caps.len()
             || caps.iter().any(|&v| v.is_nan() || v <= 0.)
         {
@@ -93,18 +95,23 @@ impl MovingSteps3 {
     }
 
     pub fn synchronized(&self) -> &PeriodicMhd3 {
-        &self.parent
+        // Only a distributed session with owner rollback can evict
+        // the parent. It owns this run and exposes resident_parent instead.
+        self.parent.resident().expect("serial or replicated parent")
     }
 
     pub fn into_synchronized(self) -> Result<PeriodicMhd3> {
         if self.active.is_some() {
             return Err("cannot release a parent during subcycling".into());
         }
-        Ok(self.parent)
+        match self.parent {
+            Parent::Resident(p) => Ok(*p),
+            Parent::Local(_) => Err("recover the local parent before releasing it".into()),
+        }
     }
 
     pub fn is_finished(&self) -> bool {
-        self.active.is_none() && self.parent.time == self.end
+        self.active.is_none() && self.parent.resident().is_some_and(|p| p.time == self.end)
     }
 
     pub fn pending_cells(&self) -> usize {
@@ -170,15 +177,17 @@ impl MovingSteps3 {
         let mut trial = if let Some(t) = self.active.take() {
             t
         } else {
-            let plan = opening::Plan::new(&self.parent, self.motion, ranks, placement.as_deref())?;
-            let mut width =
-                macro_cfl_limit(self.parent.staged.cell_timestep_limits.iter().copied())
-                    .min(self.cap)
-                    .min(self.end - self.parent.time);
+            let parent = self
+                .parent
+                .resident()
+                .ok_or("retry rollback before opening a window")?;
+            let plan = opening::Plan::new(parent, self.motion, ranks, placement.as_deref())?;
+            let mut width = macro_cfl_limit(parent.staged.cell_timestep_limits.iter().copied())
+                .min(self.cap)
+                .min(self.end - parent.time);
             let mut reduced = 0;
             loop {
-                let mut sim =
-                    opening::trial(&self.parent, self.motion, width, plan.as_ref(), work)?;
+                let mut sim = opening::trial(parent, self.motion, width, plan.as_ref(), work)?;
                 if self.motion != MeshMotion3::Prescribed {
                     restaging_solves += sim.staged.riemann_solves;
                 }
@@ -218,7 +227,7 @@ impl MovingSteps3 {
                             return Err("synchronized moving geometric conservation failure".into());
                         }
                         event.riemann_solves += restaging_solves;
-                        self.parent = sim;
+                        self.parent = sim.into();
                         return Ok(MovingEvent3 {
                             event,
                             max_gcl,
@@ -267,7 +276,7 @@ impl MovingSteps3 {
         event.riemann_solves += restaging_solves;
         let max_gcl = trial.metric.max_gcl;
         if event.synchronized {
-            self.parent = trial.sim;
+            self.parent = trial.sim.into();
         } else {
             self.active = Some(trial);
         }
@@ -289,7 +298,8 @@ impl MovingSteps3 {
         metadata: &[u8],
         ranks: Option<&dyn parallel::layout::Exchange>,
     ) -> Result<Vec<u8>> {
-        self.encode_checkpoint(metadata, |t, witness| {
+        let parent = self.parent.image(metadata, ranks)?;
+        self.encode_checkpoint(&parent, |t, witness| {
             if let Some(map) = &t.map {
                 map.checkpoint(
                     ranks.ok_or("missing checkpoint layout")?,
@@ -308,11 +318,11 @@ impl MovingSteps3 {
 
     fn encode_checkpoint(
         &self,
-        metadata: &[u8],
+        parent: &[u8],
         write_pending: impl FnOnce(&Trial, &mut Encoder) -> Result<()>,
     ) -> Result<Vec<u8>> {
         let mut w = Encoder::new();
-        w.bytes(&self.parent.checkpoint_bytes(metadata)?);
+        w.bytes(parent);
         w.float(self.end);
         w.float(self.cap);
         w.usize(self.budget);

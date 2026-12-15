@@ -121,9 +121,9 @@ impl MovingSteps3 {
         if self.active.is_some()
             || !dt.is_finite()
             || dt <= 0.
-            || dt > self.end - self.parent.time
-            || self.parent.time + dt <= self.parent.time
-            || self.parent.time + dt > self.end
+            || dt > self.end - self.synchronized().time
+            || self.synchronized().time + dt <= self.synchronized().time
+            || self.synchronized().time + dt > self.end
         {
             return Err("window must start at synchronization and fit the remaining time".into());
         }
@@ -236,7 +236,9 @@ impl MovingSteps3 {
             }
             result
         };
-        let mut sim = self.parent.motion_trial(MeshMotion3::Prescribed, dt)?;
+        let mut sim = self
+            .synchronized()
+            .motion_trial(MeshMotion3::Prescribed, dt)?;
         let end = sim.time + dt;
         let g = evaluate(&sim)?;
         let opening = kick(&mut sim, &g, 0.5 * dt)?;
@@ -252,7 +254,7 @@ impl MovingSteps3 {
         if let Some(l) = layout {
             l.agree_bytes(&mhd_io::digest(&[&sim.checkpoint_bytes(&[])?]))?;
         }
-        self.parent = sim;
+        self.parent = sim.into();
         Ok(MovingKdk3 {
             opening,
             events,
@@ -300,7 +302,7 @@ impl MovingSteps3 {
         if dt > self.cap || limits.max_owner_images > self.budget {
             return Err("moving event exceeds duration or image budget".into());
         }
-        let mut sim = self.parent.motion_trial(self.motion, dt)?;
+        let mut sim = self.synchronized().motion_trial(self.motion, dt)?;
         let clock = DyadicClock3::new(sim.time, dt, 1.)?;
         let plan = sim.plan_certified_event_indexed_witnesses(clock, limits)?;
         let cell_limit = self.cell_caps.iter().copied().fold(self.cap, f64::min);
@@ -315,11 +317,11 @@ impl MovingSteps3 {
             },
             review,
         )?;
-        if sim.time != self.parent.time + dt {
+        if sim.time != self.synchronized().time + dt {
             return Err("event solver reached a different endpoint".into());
         }
         enforce_budget(&normalized_budget(&sim, totals(&sim.state), 0.))?;
-        self.parent = sim;
+        self.parent = sim.into();
         Ok(report)
     }
 }

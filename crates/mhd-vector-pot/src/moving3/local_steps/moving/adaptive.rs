@@ -299,7 +299,7 @@ impl AdaptiveSteps3 {
                 .iter()
                 .map(|c| caps[&c.generator.id])
                 .collect();
-            self.inner.parent = state;
+            self.inner.parent = state.into();
         }
         self.next = next;
         self.round = round;
