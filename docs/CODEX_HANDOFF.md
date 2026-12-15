@@ -79,6 +79,17 @@ restart checks. Use `--one-pair` on a shared eight-core allocation.
 Measure smaller indices and address the full geometry, global site
 directory, common state and rollback image before closing M3.
 
+## Periodic site discovery, 15 December 2026 UTC
+
+The [candidate search](../benchmarks/m4/moving-bins/owners/scaling/compact/SITE_COVER.md)
+at `57d6f208fd` passed 12 layouts including a 64³ regular product and
+16³ irregular cloud. The eight-rank 8³ case still imports every site.
+The call takes global IDs and ownership, local positions and windings,
+and a shared epoch. Continue by comparing clipped cells, paired faces,
+moments and vertex supports in global ID order. Keep the original
+clipping and ownership controls. Static discovery does not certify
+a moving trajectory or the samples used by a reconstruction.
+
 ## Mixed-clock volume sweeps, 15 December 2026 UTC
 
 The opt-in [distributed volume solve](../benchmarks/m4/moving-bins/owners/scaling/compact/DYADIC.md)
