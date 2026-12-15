@@ -97,12 +97,31 @@ fn read_triple(d: &mut Decoder<'_>, planes: usize, compact: bool) -> Wire<[usize
 }
 
 impl OwnerClipping<'_> {
+    fn order(&self) -> Option<&indexed::SiteOrder> {
+        self.bins.and_then(|b| b.order.as_ref())
+    }
+
+    fn global(&self, slot: usize) -> usize {
+        self.order().map_or(slot, |o| o.global[slot])
+    }
+
+    fn slot(&self, global: usize) -> Wire<usize> {
+        match self.order() {
+            Some(order) => order
+                .global
+                .binary_search(&global)
+                .map_err(|_| "missing periodic site in clip halo".into()),
+            None if global < self.generators.len() => Ok(global),
+            None => Err("invalid periodic site ordinal".into()),
+        }
+    }
+
     fn format(&self) -> u64 {
         if self.supported { FORMAT } else { PREDICTION }
     }
 
     fn certificate(&self, owner: usize, epoch: &[u8; 32]) -> Wire<Vec<u8>> {
-        let planes = mesh(self.planes(owner))?;
+        let planes = mesh(self.planes(self.slot(owner)?))?;
         let mut budget = Budget::default();
         let mut faces = mesh(self.clip(&planes, &mut budget))?;
         mesh(self.check_cover(&faces))?;
@@ -131,7 +150,8 @@ impl OwnerClipping<'_> {
                 let p = &planes[i];
                 let [x, y, z] = p.wrapped_image.0;
                 let image = (x + 1) * 9 + (y + 1) * 3 + z + 1;
-                e.usize(p.neighbour.ok_or("missing periodic peer")? * 27 + image as usize);
+                let peer = p.neighbour.ok_or("missing periodic peer")?;
+                e.usize(self.global(peer) * 27 + image as usize);
             }
         }
         let index = |i| i32::try_from(slots[i]).map_err(|_| "missing active bisector");
@@ -167,12 +187,15 @@ impl OwnerClipping<'_> {
         if d.bytes()? != epoch || d.usize()? != owner {
             return Err("wrong periodic clip epoch or owner".into());
         }
+        let owner = self.slot(owner)?;
         let original = Budget {
             predicates: d.usize()?,
             planes: d.usize()?,
             contacts: d.usize()?,
         };
-        let maximum = self.generators.len() * 27 - 7;
+        // A remote producer has a different compact view. Its original
+        // cost includes inactive planes, which need not be sent.
+        let maximum = self.order().map_or(self.generators.len(), |o| o.total) * 27 - 7;
         if original.planes > maximum
             || original.contacts > original.planes
             || (self.bins.is_none() && original.planes != maximum)
@@ -188,10 +211,9 @@ impl OwnerClipping<'_> {
         let mut previous = None;
         for _ in 0..count {
             let code = d.usize()?;
-            let peer = code / 27;
+            let peer = self.slot(code / 27)?;
             let image = Image3([9, 3, 1].map(|stride| ((code / stride) % 3) as i64 - 1));
-            if peer >= self.generators.len()
-                || previous.is_some_and(|p| p >= code)
+            if previous.is_some_and(|p| p >= code)
                 || (peer == owner && image.0.iter().filter(|&&v| v != 0).count() <= 1)
             {
                 return Err("invalid periodic bisector order".into());

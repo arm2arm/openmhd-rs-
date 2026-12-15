@@ -71,44 +71,91 @@ impl HalfSpaceOracle3 {
             layout,
             LOCAL_SUPPORT,
             |epoch| Self::try_local_product(domain, sites, owners, rank, epoch),
-            |work, epoch| {
-                let (ledger, indices, state) = work.local_exchange(
-                    epoch,
-                    owners,
-                    rank,
-                    layout,
-                    team,
-                    LloydSchedule3::InOrder,
-                )?;
-                let mut support = LocalSupport3::default();
-                let (cells, faces) = agree(
-                    layout,
-                    on_team(team, || {
-                        mesh(state.finish_local(&indices, work.length, Some(&mut support)))
-                    }),
-                )?;
-                let (_, mut cost) = agree(layout, ledger.finish(domain))?;
-                cost.local_cells = cells.len();
-                cost.incident_faces = faces.len();
-                Ok((
-                    LocalSupportedGeometry3 {
-                        domain,
-                        product: false,
-                        generation: *epoch,
-                        site_count: sites.len(),
-                        indices,
-                        cells,
-                        faces,
-                        support,
-                    },
-                    cost,
-                ))
-            },
+            |work, epoch| work.local_supported(epoch, owners, rank, layout, team),
         )?;
         match result {
             Prepared::Irregular(local) => Ok(local),
             Prepared::Product(regular) => Ok(*regular),
         }
+    }
+
+    /// Build owned periodic cells and paired incident faces using only
+    /// local coordinates, an ID/owner directory, and a fresh epoch key.
+    /// Both inputs must be sorted by persistent ID. All ranks participate,
+    /// including ranks without generators. The final count is the number
+    /// of real sites held for clipping on this rank, including imports.
+    ///
+    /// Uses the indexed half-space path even for products. The global
+    /// per-tile budgets and closure checks still apply. The census counts
+    /// certificate traffic separately from coordinate discovery.
+    pub fn build_distributed_supported_periodic<L: Layout>(
+        domain: Domain3,
+        epoch: [u8; 32],
+        directory: &[(CellId, usize)],
+        local: &[Generator3],
+        layout: &L,
+        team: Option<&RankTeam>,
+    ) -> Wire<(LocalSupportedGeometry3, LloydCensus3, usize)> {
+        let (cloud, generation) = Self::distributed_index(domain, epoch, directory, local, layout)?;
+        let owners: Vec<_> = directory.iter().map(|&(_, r)| r).collect();
+        let work = cloud.clipping(true);
+        let (geometry, cost) =
+            work.local_supported(&generation, &owners, layout.rank(), layout, team)?;
+        Ok((geometry, cost, work.generators.len()))
+    }
+}
+
+impl OwnerClipping<'_> {
+    fn local_supported(
+        &self,
+        epoch: &[u8; 32],
+        owners: &[usize],
+        rank: usize,
+        layout: &dyn Exchange,
+        team: Option<&RankTeam>,
+    ) -> Wire<(LocalSupportedGeometry3, LloydCensus3)> {
+        let domain = self.domain;
+        let (ledger, mut indices, state) =
+            self.local_exchange(epoch, owners, rank, layout, team, LloydSchedule3::InOrder)?;
+        let mut support = LocalSupport3::default();
+        let (cells, mut faces) = agree(
+            layout,
+            on_team(team, || {
+                mesh(state.finish_local(&indices, self.length, Some(&mut support)))
+            }),
+        )?;
+        let (_, mut cost) = agree(layout, ledger.finish(domain))?;
+        // Publish the same global endpoint and support ordinals as
+        // the complete-catalogue API. Local face references do not move.
+        if let Some(order) = self.order() {
+            for i in &mut indices {
+                *i = order.global[*i];
+            }
+            for face in &mut faces {
+                face.left = order.global[face.left as usize] as u32;
+                face.right = face.right.map(|i| order.global[i as usize] as u32);
+            }
+            for face in &mut support.planes {
+                for p in face.planes.iter_mut().flatten() {
+                    p.neighbour = order.global[p.neighbour as usize] as u32;
+                }
+            }
+        }
+        cost.local_cells = cells.len();
+        cost.incident_faces = faces.len();
+        Ok((
+            LocalSupportedGeometry3 {
+                domain,
+                product: false,
+                generation: *epoch,
+                site_count: owners.len(),
+                indices,
+                cells,
+                faces,
+                support,
+            },
+            cost,
+        ))
     }
 }
 
@@ -159,6 +206,78 @@ mod tests {
             }
             assert_eq!(format!("{cell:?}"), format!("{expected:?}"));
         }
+    }
+
+    #[test]
+    fn distributed_clips_preserve_nonsimple_supports_and_windings() -> Wire<()> {
+        let (domain, sites) = fixture();
+        let directory: Vec<_> = sites.iter().map(|g| (g.id, 0)).collect();
+        let layout = LocalLayout(NonZeroUsize::new(2).unwrap());
+        let team = RankTeam::new(layout.0)?;
+        let full = mesh(HalfSpaceOracle3::build_supported_periodic(domain, &sites))?;
+        let (local, cost, stored) = HalfSpaceOracle3::build_distributed_supported_periodic(
+            domain,
+            [17; 32],
+            &directory,
+            &sites,
+            &layout,
+            Some(&team),
+        )?;
+        compare(&local, &full, &[0; 8], 0);
+        assert_eq!((stored, cost.global_cells, cost.local_cells), (8, 8, 8));
+        assert_eq!(cost.global_faces, full.geometry().faces().len());
+        assert_eq!(cost.imported, 0);
+        assert!(
+            HalfSpaceOracle3::build_distributed_supported_periodic(
+                domain,
+                [18; 32],
+                &directory,
+                &sites[1..],
+                &layout,
+                None
+            )
+            .is_err()
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn distributed_certificate_maps_global_slots_and_rejects_missing_bisectors() -> Wire<()> {
+        let (domain, sites) = fixture();
+        let directory: Vec<_> = sites.iter().map(|g| (g.id, 0)).collect();
+        let layout = LocalLayout(NonZeroUsize::MIN);
+        let (mut cloud, key) =
+            HalfSpaceOracle3::distributed_index(domain, [31; 32], &directory, &sites, &layout)?;
+        let work = cloud.clipping(true);
+        let original = work.certificate(0, &key)?;
+        // Emulate a sparse catalogue with global ordinals interleaved
+        // among omitted rows. The compact slot of the owner is still zero.
+        let order = cloud.order_mut();
+        order.total = 16;
+        order.global = (1..16).step_by(2).collect();
+        let work = cloud.clipping(true);
+        let packet = work.certificate(1, &key)?;
+        let (piece, _) = work.decode_certificate(1, &key, &packet)?;
+        assert_eq!(piece.cells[0].generator, sites[0]);
+        assert!(work.certificate(0, &key).is_err());
+        assert!(work.decode_certificate(0, &key, &original).is_err());
+        assert!(work.decode_certificate(1, &[55; 32], &packet).is_err());
+        // Remove one actual active neighbour without shifting the owner.
+        let peer = piece
+            .raw
+            .values()
+            .flatten()
+            .filter_map(|s| s.plane.neighbour)
+            .find(|&j| j != 0)
+            .unwrap();
+        cloud.order_mut().global[peer] -= 1;
+        assert!(
+            cloud
+                .clipping(true)
+                .decode_certificate(1, &key, &packet)
+                .is_err()
+        );
+        Ok(())
     }
 
     #[test]
