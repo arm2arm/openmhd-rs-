@@ -11,6 +11,7 @@ pub(super) struct Cut {
     // Canonical ordinals for the retained surface moments. The limiter
     // needs extra fits but never integrates those neighbours' faces.
     moment_faces: Option<Box<[usize]>>,
+    owner_columns: bool,
 }
 
 impl SharedFaceCurl3 {
@@ -21,12 +22,14 @@ impl SharedFaceCurl3 {
         ids: &[usize],
         traces: &[usize],
         incident: Option<&[usize]>,
+        owner_columns: bool,
     ) -> Result<Self, FitError3> {
         let n = mesh.cells().len();
         let bad =
             |v: &[usize]| v.windows(2).any(|p| p[0] >= p[1]) || v.last().is_some_and(|&i| i >= n);
         if bad(ids)
             || bad(traces)
+            || (owner_columns && incident.is_none())
             || parent.cut.is_some()
             || parent.fits.len() != n
             || parent.fits.iter().any(|f| f.rings == 0)
@@ -66,7 +69,7 @@ impl SharedFaceCurl3 {
         let columns: Vec<_> = parent
             .fits
             .iter()
-            .map(|fit| fit.owners.iter().any(|&j| owned[j]))
+            .map(|fit| !owner_columns && fit.owners.iter().any(|&j| owned[j]))
             .collect();
         for (slot, &column) in keep.iter_mut().zip(&columns) {
             *slot |= column;
@@ -141,8 +144,13 @@ impl SharedFaceCurl3 {
                 donors,
                 targets: ids.to_vec(),
                 moment_faces,
+                owner_columns,
             })),
         })
+    }
+
+    pub(crate) fn owner_columns(&self) -> bool {
+        self.cut.as_ref().is_some_and(|cut| cut.owner_columns)
     }
 
     pub(crate) fn moment_count(&self) -> usize {
@@ -268,6 +276,7 @@ mod tests {
                 &[0],
                 &[],
                 None,
+                false,
             )
         };
         let part = cut(&op)?;
