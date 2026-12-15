@@ -23,6 +23,13 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
       - run: python3 -m unittest discover -s .github/scripts
+      - name: Check both split-translation field initializations
+        run: |
+          export PYTHONPATH="$PWD/scripts:$PWD/benchmarks/m2/events"
+          d=benchmarks/m2/alfven
+          python3 -B "$d/test_split_boost_step.py" -v
+          python3 -B "$d/test_split_projection.py" -v
+          python3 -B "$d/test_split_projection_archive.py" -v
       - run: python3 -B benchmarks/m2/alfven/test_translated_cover.py -v
       - name: Verify the two fresh B01 cross-runtime restarts
         run: |
@@ -41,6 +48,10 @@ jobs:
           python3 -B benchmarks/m2/alfven/test_wave_errors.py -v
           python3 -B benchmarks/m2/alfven/wave_errors.py
       - run: python3 -B benchmarks/m2/events/check_guarded_archive.py --check tests/reference/m2c_oblique_wave/p28-census-20261215.json
+      - name: Check both transient contacts across three temporal levels
+        run: |
+          python3 -B benchmarks/m2/events/test_two_contact_summary.py -v
+          python3 -B benchmarks/m2/events/check_two_contact_summary.py
       - name: Select serial check route
         id: route
         env:
@@ -88,6 +99,8 @@ jobs:
           python3 -B "$d/test_moving_archive.py" -v
           python3 -B "$d/test_direct_archive.py" -v
           python3 -B "$d/direct_archive.py"
+          python3 -B "$d/test_gas_archive.py" -v
+          python3 -B "$d/gas_archive.py"
       - run: python3 -B benchmarks/m4/adaptation/volume/work/force/live/test_live.py -v
       - run: python3 -B benchmarks/m4/adaptation/volume/work/force/live/budget/test_budget.py -v
       - run: python3 -B benchmarks/m4/adaptation/volume/work/force/live/transfer/test_transfer.py -v

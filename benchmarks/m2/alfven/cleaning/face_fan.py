@@ -1,4 +1,4 @@
-"""Induction part of a smooth pressure-blended HLLD fan in vector coordinates."""
+"""States and induction of a smooth pressure-blended HLLD fan in vector coordinates."""
 from dataclasses import dataclass
 
 import numpy as np
@@ -66,10 +66,12 @@ def rotational(l, r, bn):
     sign = np.where(bn >= 0., 1., -1.)
     shared_v = (times(x, l.vt)+times(y, r.vt)+times(sign, r.bt-l.bt))/(x+y)[:, None]
     shared_b = (times(x, r.bt)+times(y, l.bt)+times(sign*x*y, r.vt-l.vt))/(x+y)[:, None]
+    pair = []
     for side, coeff in ((l, -x), (r, y)):
         energy = side.energy+coeff*sign*(dot(side.vt, side.bt)-dot(shared_v, shared_b))
-        State(side.rho, side.vn, shared_v, shared_b, energy).valid(bn)
-    return shared_b
+        pair.append(State(side.rho, side.vn, shared_v, shared_b, energy))
+        pair[-1].valid(bn)
+    return pair
 
 
 @dataclass
@@ -81,7 +83,7 @@ class Flux:
     hll_emf: np.ndarray
 
 
-def solve(left, right, n, w, omega):
+def fan(left, right, n, w, omega):
     """Global tangent vectors avoid the native solver's local coordinate frame."""
     require(np.all(abs(dot(n, n)-1.) <= 1.e-12) and np.isfinite(w).all()
             and np.all((omega > 0.) & (omega <= 1.)), "unsupported face data")
@@ -100,7 +102,14 @@ def solve(left, right, n, w, omega):
     a, b = star(l, sl, pl, middle, total, bn), star(r, sr, pr, middle, total, bn)
     inner_l, inner_r = middle-abs(bn)/np.sqrt(a.rho), middle+abs(bn)/np.sqrt(b.rho)
     require(np.all((sl <= inner_l) & (inner_r <= sr)), "rotational waves outside fan")
-    shared = rotational(a, b, bn)
+    # Each side of the contact keeps its own density and energy.
+    x, y = rotational(a, b, bn)
+    return bn, middle, (l, pl, sl, a, inner_l, x), (r, pr, sr, b, inner_r, y)
+
+
+def solve(left, right, n, w, omega):
+    bn, middle, (l, _, sl, a, inner_l, x), (r, _, sr, b, inner_r, _) = fan(left, right, n, w, omega)
+    shared = x.bt
     fl, fr = l.induction(bn), r.induction(bn)
     hlld_l = fl+times(sl, a.bt-l.bt)+times(np.minimum(inner_l, 0.), shared-a.bt)
     hlld_r = fr+times(sr, b.bt-r.bt)+times(np.maximum(inner_r, 0.), shared-b.bt)

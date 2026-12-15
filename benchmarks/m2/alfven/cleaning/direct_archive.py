@@ -32,16 +32,16 @@ def summarize(rows):
                                          for k in CONTROLS})
 
 
-def check_frame(record, source, digest, label):
+def check_frame(record, source, digest, label, *, schema="m2c-b01-direct-v1", jobs=SLURM, extra=()):
     require(set(record) == {"label", "schema", "window", "source", "job", "recorder", "hashes", "rows"}
-            and record["schema"] == "m2c-b01-direct-v1" and record["label"] == label == source["label"]
-            and record["job"] == SLURM[label] and record["source"] == digest
+            and record["schema"] == schema and record["label"] == label == source["label"]
+            and record["job"] == jobs[label] and record["source"] == digest
             and record["window"] == source["window"] == 40
             and all(record[k] == source[k] for k in ("hashes", "recorder")), "source identity")
     rows = record["rows"]
     require(len(rows) == len(source["rows"]) > 0, "missing interval")
     for row, tick in zip(rows, source["rows"], strict=True):
-        require(set(row) == {"first", "last", "old", "star", "field", "predictor", "corrector", *CONTROLS}
+        require(set(row) == {"first", "last", "old", "star", "field", "predictor", "corrector", *CONTROLS, *extra}
                 and all(type(row[k]) is int and row[k] == tick[k] for k in ("first", "last")), "clock")
         for key in ("old", "star"):
             stage = row[key]

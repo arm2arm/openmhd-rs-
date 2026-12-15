@@ -1097,41 +1097,70 @@ impl PeriodicMhd3 {
         methods: CoupledMethods3,
         initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<(CellState3, Vec3)>,
     ) -> Result<Self> {
-        Self::assemble_catalog(
+        Self::assemble_projected(domain, sites, (velocity, None), model, methods, initial)
+    }
+
+    /// Apply the two initial screened curl corrections to a periodic metric
+    /// mesh while keeping the common translation separate from site motion.
+    /// The caller supplies conservative gas integrals and a magnetic target
+    /// for each cell. Only the potential changes during initialization.
+    pub fn from_projected_integrals_with_split_translation(
+        domain: Domain3,
+        sites: &[Generator3],
+        deformation: BTreeMap<CellId, Vec3>,
+        translation: Vec3,
+        model: Model3,
+        face: FaceReconstruction3,
+        initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<(CellState3, Vec3)>,
+    ) -> Result<Self> {
+        Self::assemble_projected(
             domain,
             sites,
-            (velocity, None),
+            (deformation, Some(translation)),
             model,
-            methods,
-            None,
-            |epoch| {
-                let geometry = epoch.support.geometry();
-                let (mut state, target): (Vec<_>, Vec<_>) = (0..geometry.cells().len())
-                    .map(|i| initial(geometry, geometry.cell_ref(i)?))
-                    .collect::<Result<Vec<_>>>()?
-                    .into_iter()
-                    .unzip();
-                if target.iter().flatten().any(|b| !b.is_finite()) {
-                    return Err("nonfinite initial cell-average magnetic target".into());
-                }
-                let mut field =
-                    epoch.magnetic_field(model.mean_field, state.iter().map(|s| s.potential))?;
-                for _ in 0..2 {
-                    let defect: Vec<_> = target
-                        .iter()
-                        .zip(&field)
-                        .map(|(&want, &actual)| sub(want, actual))
-                        .collect();
-                    let (increment, _) = epoch.screen.correction(&defect, 1.)?;
-                    for (cell, z) in state.iter_mut().zip(increment) {
-                        cell.potential = add(cell.potential, z);
-                    }
-                    field = epoch
-                        .magnetic_field(model.mean_field, state.iter().map(|s| s.potential))?;
-                }
-                Ok((state, field))
+            CoupledMethods3 {
+                face,
+                ..SPLIT_TRANSLATED_METRIC
             },
+            initial,
         )
+    }
+
+    fn assemble_projected(
+        domain: Domain3,
+        sites: &[Generator3],
+        motion: (BTreeMap<CellId, Vec3>, Option<Vec3>),
+        model: Model3,
+        methods: CoupledMethods3,
+        initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<(CellState3, Vec3)>,
+    ) -> Result<Self> {
+        Self::assemble_catalog(domain, sites, motion, model, methods, None, |epoch| {
+            let geometry = epoch.support.geometry();
+            let (mut state, target): (Vec<_>, Vec<_>) = (0..geometry.cells().len())
+                .map(|i| initial(geometry, geometry.cell_ref(i)?))
+                .collect::<Result<Vec<_>>>()?
+                .into_iter()
+                .unzip();
+            if target.iter().flatten().any(|b| !b.is_finite()) {
+                return Err("nonfinite initial cell-average magnetic target".into());
+            }
+            let mut field =
+                epoch.magnetic_field(model.mean_field, state.iter().map(|s| s.potential))?;
+            for _ in 0..2 {
+                let defect: Vec<_> = target
+                    .iter()
+                    .zip(&field)
+                    .map(|(&want, &actual)| sub(want, actual))
+                    .collect();
+                let (increment, _) = epoch.screen.correction(&defect, 1.)?;
+                for (cell, z) in state.iter_mut().zip(increment) {
+                    cell.potential = add(cell.potential, z);
+                }
+                field =
+                    epoch.magnetic_field(model.mean_field, state.iter().map(|s| s.potential))?;
+            }
+            Ok((state, field))
+        })
     }
 
     /// Sample the material and potential on the same tessellation used by the
