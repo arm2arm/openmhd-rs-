@@ -251,3 +251,104 @@ fn material_retains_positive_tetrahedra_on_the_two_contact_mesh() {
     assert!(negative > 0, "exercise the rounded fan orientation failure");
     assert!((mass - f.density).abs() <= 2e-12);
 }
+
+#[test]
+fn split_projection_reduces_magnetic_error_and_preserves_gas_and_restart() {
+    let points = sites();
+    let m = model();
+    let boost = [2., -1., 0.5];
+    let face = FaceReconstruction3::LimitedLinearResolvedLimiters;
+    let original = PeriodicMhd3::from_conserved_integrals_with_split_translation_and_faces(
+        domain(),
+        &points,
+        flow(&points),
+        boost,
+        m,
+        face,
+        |g, r| init(g.cell(r)?),
+    )
+    .unwrap();
+    // A transverse periodic mode. The harmonic part stays fixed.
+    let target = |c: &CellGeometry3| {
+        let mut b = m.mean_field;
+        b[1] += 0.01 * (TAU * c.generator.position[0]).sin();
+        b
+    };
+    let projected = PeriodicMhd3::from_projected_integrals_with_split_translation(
+        domain(),
+        &points,
+        flow(&points),
+        boost,
+        m,
+        face,
+        |g, r| {
+            let c = g.cell(r)?;
+            Ok((init(c)?, target(c)))
+        },
+    )
+    .unwrap();
+    assert_eq!(projected.prescribed_translation(), Some(boost));
+    assert_eq!(projected.face_reconstruction(), face);
+    assert_eq!(
+        projected.magnetic_reconstruction(),
+        MagneticReconstruction3::PeriodicMetric
+    );
+    let mut before = 0.;
+    let mut after = 0.;
+    let mut mean = [0.; 3];
+    for (i, c) in original.geometry().cells().iter().enumerate() {
+        let a = &original.cells()[i];
+        let b = &projected.cells()[i];
+        assert_eq!(a.conserved, b.conserved);
+        assert_eq!(a.phi, b.phi);
+        assert!(projected.primitives()[i].pressure > 0.);
+        for (k, want) in target(c).into_iter().enumerate() {
+            before += c.volume * (original.field()[i][k] - want).powi(2);
+            after += c.volume * (projected.field()[i][k] - want).powi(2);
+            mean[k] += c.volume * projected.field()[i][k];
+        }
+    }
+    assert!(after < before);
+    assert!(
+        mean.into_iter()
+            .zip(m.mean_field)
+            .all(|(a, b)| (a - b).abs() < 1e-12)
+    );
+    let bytes = projected.checkpoint_bytes(b"split projected test").unwrap();
+    let (resumed, tag) = PeriodicMhd3::from_checkpoint(&bytes).unwrap();
+    assert_eq!(resumed.checkpoint_bytes(&tag).unwrap(), bytes);
+    assert_eq!(resumed.field(), projected.field());
+    assert_eq!(resumed.prescribed_translation(), Some(boost));
+}
+
+#[test]
+fn split_projection_rejects_bad_target_and_nonpositive_gas() {
+    let points = sites();
+    let m = model();
+    for invalid_target in [true, false] {
+        let result = PeriodicMhd3::from_projected_integrals_with_split_translation(
+            domain(),
+            &points,
+            flow(&points),
+            [0.; 3],
+            m,
+            FaceReconstruction3::LimitedLinearResolvedLimiters,
+            |g, r| {
+                let mut cell = init(g.cell(r)?)?;
+                let mut field = m.mean_field;
+                if invalid_target {
+                    field[2] = f64::NAN;
+                } else {
+                    cell.conserved[4] = -1.;
+                }
+                Ok((cell, field))
+            },
+        );
+        let needle = if invalid_target {
+            "nonfinite initial"
+        } else {
+            "pressure"
+        };
+        assert!(matches!(result, Err(e) if e.to_string().contains(needle)));
+    }
+}
