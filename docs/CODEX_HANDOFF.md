@@ -172,6 +172,18 @@ layouts reproduced their native serial files. The old mesh can be
 released between mixed ticks. The accepted geometry, synchronized
 state, global schedule and site discovery still require work.
 
+## Mixed-clock motion, 15 December 2026 UTC
+
+The [owner motion test](../benchmarks/m4/moving-bins/owners/scaling/compact/MIXED_MOTION.md)
+replayed the 17 REANA histories, including migration rollback and
+a cross-rank restart. Job 5139 passed 374 Rust tests. Jobs 5141,
+5158 and 5159 checked the serial controls and six two-node pairs.
+The product path bypasses the clipping kernel. Use field and
+derivative rows to count owner integrals on this mesh. Keep
+the synchronized path separate from the 12 mixed ticks. The
+next target is the accepted geometry used by local producers,
+magnetic stencils and sweep checks.
+
 ## Periodic drift search, 15 December 2026 UTC
 
 The opt-in topological owner Lloyd path now uses

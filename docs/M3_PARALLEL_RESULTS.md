@@ -164,6 +164,18 @@ median peak changed by less than 0.4% with owner-local rollback.
 The irregular 4³ migration probe required extra bytes. Each drift
 still constructs a full geometry.
 
+## Local cell and face motion on mixed clocks
+
+The [motion comparison](../benchmarks/m4/moving-bins/owners/scaling/compact/MIXED_MOTION.md) restricts
+the cell integrals to owners and imports the rows needed by the
+magnetic derivative. The 16³ wave required 49,152 cell integrations
+across ranks and 12 mixed ticks. The four-rank run received 2,664,960
+additional bytes and took 2.21% longer. The eight-rank run received
+4,469,760 additional bytes and took 0.71% less time. Both layouts
+used eight CPUs over two nodes. All six pairs reproduced the serial
+results. The accepted mesh and the synchronized parent still need
+distributed storage and repeated scaling measurements.
+
 ## Search for accepted generator positions
 
 [Distributed endpoint search](../benchmarks/m4/moving-bins/owners/scaling/compact/DRIFT_SITES.md)
