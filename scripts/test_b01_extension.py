@@ -42,6 +42,19 @@ class ExtensionTests(unittest.TestCase):
         self.assertEqual(len({r["job"] for f in frames.values() for r in f["windows"]}), 264)
         self.assertLessEqual(record["maximum_new_L1"], 1e-8)
 
+    def test_through_48(self):
+        frames, record = verified_prefix(48)
+        self.assertEqual(record["after"], 44)
+        self.assertFalse(record["full_period"])
+        self.assertEqual(len({r["job"] for f in frames.values() for r in f["windows"]}), 288)
+        for wave in ("standing", "travelling"):
+            group = [r for k, r in record["frames"].items() if k.startswith(wave+"-")]
+            self.assertEqual(len(group), 3)
+            self.assertEqual(sum(r["stages"] for r in group), 74040)
+            self.assertEqual(sum(r["added_stages"] for r in group), 6164)
+            self.assertLessEqual(max(r["max_new_drift"] for r in group), 1e-9)
+        self.assertLessEqual(record["maximum_new_L1"], 1e-8)
+
     def test_reject_broken_join(self):
         earlier, record = verified_prefix(THROUGH)
         frames, checks, pins = packets(SERIES[40], 40, after=THROUGH)

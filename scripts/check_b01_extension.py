@@ -12,7 +12,7 @@ DEFAULT = ROOT / "b01-gauge-w36-20261214"
 THROUGH = 36
 QUARTER = 32
 SERIES = {QUARTER: PACKET, THROUGH: DEFAULT, 40: ROOT / "b01-gauge-w40-20261214",
-          44: ROOT / "b01-gauge-w44-20261215"}
+          44: ROOT / "b01-gauge-w44-20261215", 48: ROOT / "b01-gauge-w48-20261215"}
 
 
 def packets(folder, through, after=QUARTER):
