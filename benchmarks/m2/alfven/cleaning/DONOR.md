@@ -44,3 +44,26 @@ from diagnostic checks for ties and rounding. The native geometry is
 input to this audit. Independent geometric certification remains with
 the original B01 review. A passing donor audit alone cannot qualify
 the Riemann flux, screen or full-period solution.
+
+
+## Revision 2 after the first extraction
+
+The original six first pairs passed. Runs 3214 to 3217 then stopped on
+a polygon with zero area in the **stored vertex coordinates**. Runs
+3218 and 3219 finished. Four isolated reads (3220 to 3223) found the
+first failures at snapshot 26 for the unboosted pair and snapshot 20
+for boost 1. In one case the four reported vertices comprised just two
+distinct points for owners 35 and 476 across the periodic x seam.
+Rounding before taking an edge difference loses the geometry here.
+
+Rebuild a collapsed fan from the exact dyadic generators, retaining
+the original area and transport requirements. Trigger this for a zero
+fan about the average or one with zero cross products about the first
+vertex. Use the independent periodic Voronoi cover and a certified
+closed surface. Require the exact owner, peer and periodic image, a
+positive exact polygon and a matching oriented vertex cycle rounded to
+binary64. Form fan areas before rounding local differences. Record all
+reconstructions, including repeats at both stages, and repeat **all
+six** extractions. Do not remove faces, insert a floor or change the
+limiter, the comparison bound, the simulation or its archived streams.
+The first extraction remains a failed check of the vertex-only method.
