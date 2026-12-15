@@ -1,0 +1,5016 @@
+{
+  "build": 4281,
+  "features": [
+    "large-geometry-budget"
+  ],
+  "records": [
+    {
+      "job": 4282,
+      "side": 8,
+      "ranks": 1,
+      "source": "8096dcedc4d89c453c9ecc995d8be5b1205893b6",
+      "verifier": "51e328ba2787d3ab1ac83a8035c9dfbf5e09eb7ad1e97de1501c564fc6720c11",
+      "binary": "5ae090fd71b3f73b0e663282a026164dbeb444d68d0537118e18689e1ee41799",
+      "pairs": [
+        {
+          "local": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 110592,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 1595991254,
+              "kib": 191056,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                40
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                512
+              ]
+            }
+          ],
+          "prefetch": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 110592,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 1611891018,
+              "kib": 190752,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                40
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                512
+              ]
+            }
+          ]
+        },
+        {
+          "prefetch": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 110592,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 1598206534,
+              "kib": 190784,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                40
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                512
+              ]
+            }
+          ],
+          "local": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 110592,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 1599524518,
+              "kib": 191092,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                40
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                512
+              ]
+            }
+          ]
+        },
+        {
+          "local": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 110592,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 1603567657,
+              "kib": 190828,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                40
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                512
+              ]
+            }
+          ],
+          "prefetch": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4072,
+              "total": 4072,
+              "imported": 0,
+              "body": 110592,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 1603463741,
+              "kib": 190828,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                40
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                512
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job": 4283,
+      "side": 8,
+      "ranks": 2,
+      "source": "8096dcedc4d89c453c9ecc995d8be5b1205893b6",
+      "verifier": "51e328ba2787d3ab1ac83a8035c9dfbf5e09eb7ad1e97de1501c564fc6720c11",
+      "binary": "5ae090fd71b3f73b0e663282a026164dbeb444d68d0537118e18689e1ee41799",
+      "pairs": [
+        {
+          "local": [
+            {
+              "owned": 256,
+              "cells": 256,
+              "faces": 2329,
+              "total": 4072,
+              "imported": 128,
+              "body": 110592,
+              "peer": 105488,
+              "bytes": 165144,
+              "ns": 909290027,
+              "kib": 178356,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                40
+              ],
+              "node": 0,
+              "work": 256,
+              "tiles": [
+                256
+              ]
+            },
+            {
+              "owned": 256,
+              "cells": 256,
+              "faces": 2333,
+              "total": 4072,
+              "imported": 128,
+              "body": 110592,
+              "peer": 104608,
+              "bytes": 164264,
+              "ns": 909297704,
+              "kib": 178148,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                40
+              ],
+              "node": 1,
+              "work": 256,
+              "tiles": [
+                256
+              ]
+            }
+          ],
+          "prefetch": [
+            {
+              "owned": 256,
+              "cells": 256,
+              "faces": 2329,
+              "total": 4072,
+              "imported": 128,
+              "body": 110592,
+              "peer": 105488,
+              "bytes": 165144,
+              "ns": 902732395,
+              "kib": 178076,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                40
+              ],
+              "node": 0,
+              "work": 256,
+              "tiles": [
+                256
+              ]
+            },
+            {
+              "owned": 256,
+              "cells": 256,
+              "faces": 2333,
+              "total": 4072,
+              "imported": 128,
+              "body": 110592,
+              "peer": 104608,
+              "bytes": 164264,
+              "ns": 902730721,
+              "kib": 178300,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                40
+              ],
+              "node": 1,
+              "work": 256,
+              "tiles": [
+                256
+              ]
+            }
+          ]
+        },
+        {
+          "prefetch": [
+            {
+              "owned": 256,
+              "cells": 256,
+              "faces": 2329,
+              "total": 4072,
+              "imported": 128,
+              "body": 110592,
+              "peer": 105488,
+              "bytes": 165144,
+              "ns": 900741839,
+              "kib": 177928,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                40
+              ],
+              "node": 0,
+              "work": 256,
+              "tiles": [
+                256
+              ]
+            },
+            {
+              "owned": 256,
+              "cells": 256,
+              "faces": 2333,
+              "total": 4072,
+              "imported": 128,
+              "body": 110592,
+              "peer": 104608,
+              "bytes": 164264,
+              "ns": 900743094,
+              "kib": 178184,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                40
+              ],
+              "node": 1,
+              "work": 256,
+              "tiles": [
+                256
+              ]
+            }
+          ],
+          "local": [
+            {
+              "owned": 256,
+              "cells": 256,
+              "faces": 2329,
+              "total": 4072,
+              "imported": 128,
+              "body": 110592,
+              "peer": 105488,
+              "bytes": 165144,
+              "ns": 901749851,
+              "kib": 177928,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                40
+              ],
+              "node": 0,
+              "work": 256,
+              "tiles": [
+                256
+              ]
+            },
+            {
+              "owned": 256,
+              "cells": 256,
+              "faces": 2333,
+              "total": 4072,
+              "imported": 128,
+              "body": 110592,
+              "peer": 104608,
+              "bytes": 164264,
+              "ns": 901753460,
+              "kib": 178164,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                40
+              ],
+              "node": 1,
+              "work": 256,
+              "tiles": [
+                256
+              ]
+            }
+          ]
+        },
+        {
+          "local": [
+            {
+              "owned": 256,
+              "cells": 256,
+              "faces": 2329,
+              "total": 4072,
+              "imported": 128,
+              "body": 110592,
+              "peer": 105488,
+              "bytes": 165144,
+              "ns": 900364464,
+              "kib": 178280,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                40
+              ],
+              "node": 0,
+              "work": 256,
+              "tiles": [
+                256
+              ]
+            },
+            {
+              "owned": 256,
+              "cells": 256,
+              "faces": 2333,
+              "total": 4072,
+              "imported": 128,
+              "body": 110592,
+              "peer": 104608,
+              "bytes": 164264,
+              "ns": 900363904,
+              "kib": 178136,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                40
+              ],
+              "node": 1,
+              "work": 256,
+              "tiles": [
+                256
+              ]
+            }
+          ],
+          "prefetch": [
+            {
+              "owned": 256,
+              "cells": 256,
+              "faces": 2329,
+              "total": 4072,
+              "imported": 128,
+              "body": 110592,
+              "peer": 105488,
+              "bytes": 165144,
+              "ns": 906448924,
+              "kib": 177912,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                40
+              ],
+              "node": 0,
+              "work": 256,
+              "tiles": [
+                256
+              ]
+            },
+            {
+              "owned": 256,
+              "cells": 256,
+              "faces": 2333,
+              "total": 4072,
+              "imported": 128,
+              "body": 110592,
+              "peer": 104608,
+              "bytes": 164264,
+              "ns": 906458198,
+              "kib": 178304,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                40
+              ],
+              "node": 1,
+              "work": 256,
+              "tiles": [
+                256
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job": 4284,
+      "side": 8,
+      "ranks": 4,
+      "source": "8096dcedc4d89c453c9ecc995d8be5b1205893b6",
+      "verifier": "51e328ba2787d3ab1ac83a8035c9dfbf5e09eb7ad1e97de1501c564fc6720c11",
+      "binary": "5ae090fd71b3f73b0e663282a026164dbeb444d68d0537118e18689e1ee41799",
+      "pairs": [
+        {
+          "local": [
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1272,
+              "total": 4072,
+              "imported": 148,
+              "body": 110592,
+              "peer": 122440,
+              "bytes": 211936,
+              "ns": 537180277,
+              "kib": 168128,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                41
+              ],
+              "node": 0,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1310,
+              "total": 4072,
+              "imported": 153,
+              "body": 110592,
+              "peer": 125504,
+              "bytes": 215000,
+              "ns": 537180816,
+              "kib": 168468,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                42
+              ],
+              "node": 0,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1297,
+              "total": 4072,
+              "imported": 148,
+              "body": 110592,
+              "peer": 122220,
+              "bytes": 211716,
+              "ns": 537184907,
+              "kib": 168424,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                41
+              ],
+              "node": 1,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1296,
+              "total": 4072,
+              "imported": 154,
+              "body": 110592,
+              "peer": 126064,
+              "bytes": 215560,
+              "ns": 537180569,
+              "kib": 168588,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                42
+              ],
+              "node": 1,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            }
+          ],
+          "prefetch": [
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1272,
+              "total": 4072,
+              "imported": 148,
+              "body": 110592,
+              "peer": 122440,
+              "bytes": 211936,
+              "ns": 538911073,
+              "kib": 167820,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                41
+              ],
+              "node": 0,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1310,
+              "total": 4072,
+              "imported": 153,
+              "body": 110592,
+              "peer": 125504,
+              "bytes": 215000,
+              "ns": 538919376,
+              "kib": 168972,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                42
+              ],
+              "node": 0,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1297,
+              "total": 4072,
+              "imported": 148,
+              "body": 110592,
+              "peer": 122220,
+              "bytes": 211716,
+              "ns": 538926993,
+              "kib": 168272,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                41
+              ],
+              "node": 1,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1296,
+              "total": 4072,
+              "imported": 154,
+              "body": 110592,
+              "peer": 126064,
+              "bytes": 215560,
+              "ns": 538918851,
+              "kib": 168340,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                42
+              ],
+              "node": 1,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            }
+          ]
+        },
+        {
+          "prefetch": [
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1272,
+              "total": 4072,
+              "imported": 148,
+              "body": 110592,
+              "peer": 122440,
+              "bytes": 211936,
+              "ns": 545460750,
+              "kib": 168156,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                41
+              ],
+              "node": 0,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1310,
+              "total": 4072,
+              "imported": 153,
+              "body": 110592,
+              "peer": 125504,
+              "bytes": 215000,
+              "ns": 545479378,
+              "kib": 168784,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                42
+              ],
+              "node": 0,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1297,
+              "total": 4072,
+              "imported": 148,
+              "body": 110592,
+              "peer": 122220,
+              "bytes": 211716,
+              "ns": 545482228,
+              "kib": 168504,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                41
+              ],
+              "node": 1,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1296,
+              "total": 4072,
+              "imported": 154,
+              "body": 110592,
+              "peer": 126064,
+              "bytes": 215560,
+              "ns": 545481715,
+              "kib": 168448,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                42
+              ],
+              "node": 1,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            }
+          ],
+          "local": [
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1272,
+              "total": 4072,
+              "imported": 148,
+              "body": 110592,
+              "peer": 122440,
+              "bytes": 211936,
+              "ns": 532109178,
+              "kib": 168240,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                41
+              ],
+              "node": 0,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1310,
+              "total": 4072,
+              "imported": 153,
+              "body": 110592,
+              "peer": 125504,
+              "bytes": 215000,
+              "ns": 532096541,
+              "kib": 168448,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                42
+              ],
+              "node": 0,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1297,
+              "total": 4072,
+              "imported": 148,
+              "body": 110592,
+              "peer": 122220,
+              "bytes": 211716,
+              "ns": 532083432,
+              "kib": 168404,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                41
+              ],
+              "node": 1,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1296,
+              "total": 4072,
+              "imported": 154,
+              "body": 110592,
+              "peer": 126064,
+              "bytes": 215560,
+              "ns": 532119772,
+              "kib": 168156,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                42
+              ],
+              "node": 1,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            }
+          ]
+        },
+        {
+          "local": [
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1272,
+              "total": 4072,
+              "imported": 148,
+              "body": 110592,
+              "peer": 122440,
+              "bytes": 211936,
+              "ns": 534058338,
+              "kib": 168020,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                41
+              ],
+              "node": 0,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1310,
+              "total": 4072,
+              "imported": 153,
+              "body": 110592,
+              "peer": 125504,
+              "bytes": 215000,
+              "ns": 534061082,
+              "kib": 168696,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                42
+              ],
+              "node": 0,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1297,
+              "total": 4072,
+              "imported": 148,
+              "body": 110592,
+              "peer": 122220,
+              "bytes": 211716,
+              "ns": 534063547,
+              "kib": 168488,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                41
+              ],
+              "node": 1,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1296,
+              "total": 4072,
+              "imported": 154,
+              "body": 110592,
+              "peer": 126064,
+              "bytes": 215560,
+              "ns": 534040021,
+              "kib": 168396,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                42
+              ],
+              "node": 1,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            }
+          ],
+          "prefetch": [
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1272,
+              "total": 4072,
+              "imported": 148,
+              "body": 110592,
+              "peer": 122440,
+              "bytes": 211936,
+              "ns": 531180682,
+              "kib": 168244,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                41
+              ],
+              "node": 0,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1310,
+              "total": 4072,
+              "imported": 153,
+              "body": 110592,
+              "peer": 125504,
+              "bytes": 215000,
+              "ns": 531197498,
+              "kib": 168948,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                42
+              ],
+              "node": 0,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1297,
+              "total": 4072,
+              "imported": 148,
+              "body": 110592,
+              "peer": 122220,
+              "bytes": 211716,
+              "ns": 531209616,
+              "kib": 168556,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                41
+              ],
+              "node": 1,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            },
+            {
+              "owned": 128,
+              "cells": 128,
+              "faces": 1296,
+              "total": 4072,
+              "imported": 154,
+              "body": 110592,
+              "peer": 126064,
+              "bytes": 215560,
+              "ns": 531182688,
+              "kib": 168368,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                42
+              ],
+              "node": 1,
+              "work": 128,
+              "tiles": [
+                128
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job": 4285,
+      "side": 8,
+      "ranks": 8,
+      "source": "8096dcedc4d89c453c9ecc995d8be5b1205893b6",
+      "verifier": "51e328ba2787d3ab1ac83a8035c9dfbf5e09eb7ad1e97de1501c564fc6720c11",
+      "binary": "5ae090fd71b3f73b0e663282a026164dbeb444d68d0537118e18689e1ee41799",
+      "pairs": [
+        {
+          "local": [
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 697,
+              "total": 4072,
+              "imported": 123,
+              "body": 110592,
+              "peer": 101412,
+              "bytes": 205852,
+              "ns": 362442231,
+              "kib": 163660,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                43
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 688,
+              "total": 4072,
+              "imported": 132,
+              "body": 110592,
+              "peer": 108836,
+              "bytes": 213276,
+              "ns": 362451741,
+              "kib": 163644,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                44
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 712,
+              "total": 4072,
+              "imported": 137,
+              "body": 110592,
+              "peer": 112692,
+              "bytes": 217132,
+              "ns": 362450340,
+              "kib": 164196,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                45
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 717,
+              "total": 4072,
+              "imported": 132,
+              "body": 110592,
+              "peer": 109804,
+              "bytes": 214244,
+              "ns": 362442263,
+              "kib": 163960,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                46
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 703,
+              "total": 4072,
+              "imported": 134,
+              "body": 110592,
+              "peer": 110704,
+              "bytes": 215144,
+              "ns": 362456268,
+              "kib": 163980,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                43
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 708,
+              "total": 4072,
+              "imported": 129,
+              "body": 110592,
+              "peer": 107060,
+              "bytes": 211500,
+              "ns": 362423484,
+              "kib": 164024,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                44
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 711,
+              "total": 4072,
+              "imported": 135,
+              "body": 110592,
+              "peer": 110472,
+              "bytes": 214912,
+              "ns": 362434731,
+              "kib": 164276,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                45
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 697,
+              "total": 4072,
+              "imported": 133,
+              "body": 110592,
+              "peer": 109528,
+              "bytes": 213968,
+              "ns": 362421407,
+              "kib": 164000,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                46
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            }
+          ],
+          "prefetch": [
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 697,
+              "total": 4072,
+              "imported": 123,
+              "body": 110592,
+              "peer": 101412,
+              "bytes": 205852,
+              "ns": 359179735,
+              "kib": 163900,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                43
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 688,
+              "total": 4072,
+              "imported": 132,
+              "body": 110592,
+              "peer": 108836,
+              "bytes": 213276,
+              "ns": 359158440,
+              "kib": 163468,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                44
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 712,
+              "total": 4072,
+              "imported": 137,
+              "body": 110592,
+              "peer": 112692,
+              "bytes": 217132,
+              "ns": 359167131,
+              "kib": 164336,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                45
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 717,
+              "total": 4072,
+              "imported": 132,
+              "body": 110592,
+              "peer": 109804,
+              "bytes": 214244,
+              "ns": 359175868,
+              "kib": 163836,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                46
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 703,
+              "total": 4072,
+              "imported": 134,
+              "body": 110592,
+              "peer": 110704,
+              "bytes": 215144,
+              "ns": 359169540,
+              "kib": 164040,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                43
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 708,
+              "total": 4072,
+              "imported": 129,
+              "body": 110592,
+              "peer": 107060,
+              "bytes": 211500,
+              "ns": 359156750,
+              "kib": 164264,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                44
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 711,
+              "total": 4072,
+              "imported": 135,
+              "body": 110592,
+              "peer": 110472,
+              "bytes": 214912,
+              "ns": 359147128,
+              "kib": 164300,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                45
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 697,
+              "total": 4072,
+              "imported": 133,
+              "body": 110592,
+              "peer": 109528,
+              "bytes": 213968,
+              "ns": 359179769,
+              "kib": 163732,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                46
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            }
+          ]
+        },
+        {
+          "prefetch": [
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 697,
+              "total": 4072,
+              "imported": 123,
+              "body": 110592,
+              "peer": 101412,
+              "bytes": 205852,
+              "ns": 353711809,
+              "kib": 163656,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                43
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 688,
+              "total": 4072,
+              "imported": 132,
+              "body": 110592,
+              "peer": 108836,
+              "bytes": 213276,
+              "ns": 353709494,
+              "kib": 163636,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                44
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 712,
+              "total": 4072,
+              "imported": 137,
+              "body": 110592,
+              "peer": 112692,
+              "bytes": 217132,
+              "ns": 353696339,
+              "kib": 164328,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                45
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 717,
+              "total": 4072,
+              "imported": 132,
+              "body": 110592,
+              "peer": 109804,
+              "bytes": 214244,
+              "ns": 353699896,
+              "kib": 164344,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                46
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 703,
+              "total": 4072,
+              "imported": 134,
+              "body": 110592,
+              "peer": 110704,
+              "bytes": 215144,
+              "ns": 353704990,
+              "kib": 163320,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                43
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 708,
+              "total": 4072,
+              "imported": 129,
+              "body": 110592,
+              "peer": 107060,
+              "bytes": 211500,
+              "ns": 353685957,
+              "kib": 164112,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                44
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 711,
+              "total": 4072,
+              "imported": 135,
+              "body": 110592,
+              "peer": 110472,
+              "bytes": 214912,
+              "ns": 353695782,
+              "kib": 164228,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                45
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 697,
+              "total": 4072,
+              "imported": 133,
+              "body": 110592,
+              "peer": 109528,
+              "bytes": 213968,
+              "ns": 353705026,
+              "kib": 163604,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                46
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            }
+          ],
+          "local": [
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 697,
+              "total": 4072,
+              "imported": 123,
+              "body": 110592,
+              "peer": 101412,
+              "bytes": 205852,
+              "ns": 355982467,
+              "kib": 163764,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                43
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 688,
+              "total": 4072,
+              "imported": 132,
+              "body": 110592,
+              "peer": 108836,
+              "bytes": 213276,
+              "ns": 355953969,
+              "kib": 163792,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                44
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 712,
+              "total": 4072,
+              "imported": 137,
+              "body": 110592,
+              "peer": 112692,
+              "bytes": 217132,
+              "ns": 355950925,
+              "kib": 164140,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                45
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 717,
+              "total": 4072,
+              "imported": 132,
+              "body": 110592,
+              "peer": 109804,
+              "bytes": 214244,
+              "ns": 355978954,
+              "kib": 164100,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                46
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 703,
+              "total": 4072,
+              "imported": 134,
+              "body": 110592,
+              "peer": 110704,
+              "bytes": 215144,
+              "ns": 355980766,
+              "kib": 163872,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                43
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 708,
+              "total": 4072,
+              "imported": 129,
+              "body": 110592,
+              "peer": 107060,
+              "bytes": 211500,
+              "ns": 355968801,
+              "kib": 163776,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                44
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 711,
+              "total": 4072,
+              "imported": 135,
+              "body": 110592,
+              "peer": 110472,
+              "bytes": 214912,
+              "ns": 355964377,
+              "kib": 164160,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                45
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 697,
+              "total": 4072,
+              "imported": 133,
+              "body": 110592,
+              "peer": 109528,
+              "bytes": 213968,
+              "ns": 355981347,
+              "kib": 163520,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                46
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            }
+          ]
+        },
+        {
+          "local": [
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 697,
+              "total": 4072,
+              "imported": 123,
+              "body": 110592,
+              "peer": 101412,
+              "bytes": 205852,
+              "ns": 357461961,
+              "kib": 163552,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                43
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 688,
+              "total": 4072,
+              "imported": 132,
+              "body": 110592,
+              "peer": 108836,
+              "bytes": 213276,
+              "ns": 357447337,
+              "kib": 163976,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                44
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 712,
+              "total": 4072,
+              "imported": 137,
+              "body": 110592,
+              "peer": 112692,
+              "bytes": 217132,
+              "ns": 357463317,
+              "kib": 164032,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                45
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 717,
+              "total": 4072,
+              "imported": 132,
+              "body": 110592,
+              "peer": 109804,
+              "bytes": 214244,
+              "ns": 357448659,
+              "kib": 163824,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                46
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 703,
+              "total": 4072,
+              "imported": 134,
+              "body": 110592,
+              "peer": 110704,
+              "bytes": 215144,
+              "ns": 357472231,
+              "kib": 163668,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                43
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 708,
+              "total": 4072,
+              "imported": 129,
+              "body": 110592,
+              "peer": 107060,
+              "bytes": 211500,
+              "ns": 357443457,
+              "kib": 163868,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                44
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 711,
+              "total": 4072,
+              "imported": 135,
+              "body": 110592,
+              "peer": 110472,
+              "bytes": 214912,
+              "ns": 357449484,
+              "kib": 164280,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                45
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 697,
+              "total": 4072,
+              "imported": 133,
+              "body": 110592,
+              "peer": 109528,
+              "bytes": 213968,
+              "ns": 357447502,
+              "kib": 163676,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                46
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            }
+          ],
+          "prefetch": [
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 697,
+              "total": 4072,
+              "imported": 123,
+              "body": 110592,
+              "peer": 101412,
+              "bytes": 205852,
+              "ns": 361937567,
+              "kib": 163524,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                43
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 688,
+              "total": 4072,
+              "imported": 132,
+              "body": 110592,
+              "peer": 108836,
+              "bytes": 213276,
+              "ns": 361937920,
+              "kib": 163660,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                44
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 712,
+              "total": 4072,
+              "imported": 137,
+              "body": 110592,
+              "peer": 112692,
+              "bytes": 217132,
+              "ns": 361918711,
+              "kib": 164260,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                45
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 717,
+              "total": 4072,
+              "imported": 132,
+              "body": 110592,
+              "peer": 109804,
+              "bytes": 214244,
+              "ns": 361926246,
+              "kib": 163980,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                46
+              ],
+              "node": 0,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 703,
+              "total": 4072,
+              "imported": 134,
+              "body": 110592,
+              "peer": 110704,
+              "bytes": 215144,
+              "ns": 361944670,
+              "kib": 163332,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                43
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 708,
+              "total": 4072,
+              "imported": 129,
+              "body": 110592,
+              "peer": 107060,
+              "bytes": 211500,
+              "ns": 361913254,
+              "kib": 164256,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                44
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 711,
+              "total": 4072,
+              "imported": 135,
+              "body": 110592,
+              "peer": 110472,
+              "bytes": 214912,
+              "ns": 361932804,
+              "kib": 164080,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                45
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            },
+            {
+              "owned": 64,
+              "cells": 64,
+              "faces": 697,
+              "total": 4072,
+              "imported": 133,
+              "body": 110592,
+              "peer": 109528,
+              "bytes": 213968,
+              "ns": 361910904,
+              "kib": 163776,
+              "digest": "c133d930b8e979439672df8cb3449f083b864bdbb2a516ab4fb8ac98d7bc0af4",
+              "cpus": [
+                46
+              ],
+              "node": 1,
+              "work": 64,
+              "tiles": [
+                64
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job": 4286,
+      "side": 16,
+      "ranks": 1,
+      "source": "8096dcedc4d89c453c9ecc995d8be5b1205893b6",
+      "verifier": "51e328ba2787d3ab1ac83a8035c9dfbf5e09eb7ad1e97de1501c564fc6720c11",
+      "binary": "5ae090fd71b3f73b0e663282a026164dbeb444d68d0537118e18689e1ee41799",
+      "pairs": [
+        {
+          "local": [
+            {
+              "owned": 4096,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 884736,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 13107464670,
+              "kib": 239440,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                47
+              ],
+              "node": 0,
+              "work": 4096,
+              "tiles": [
+                512,
+                512,
+                512,
+                512,
+                512,
+                512,
+                512,
+                512
+              ]
+            }
+          ],
+          "prefetch": [
+            {
+              "owned": 4096,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 884736,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 13161215812,
+              "kib": 239844,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                47
+              ],
+              "node": 0,
+              "work": 4096,
+              "tiles": [
+                512,
+                512,
+                512,
+                512,
+                512,
+                512,
+                512,
+                512
+              ]
+            }
+          ]
+        },
+        {
+          "prefetch": [
+            {
+              "owned": 4096,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 884736,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 13021894103,
+              "kib": 239740,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                47
+              ],
+              "node": 0,
+              "work": 4096,
+              "tiles": [
+                512,
+                512,
+                512,
+                512,
+                512,
+                512,
+                512,
+                512
+              ]
+            }
+          ],
+          "local": [
+            {
+              "owned": 4096,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 884736,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 13050125310,
+              "kib": 239912,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                47
+              ],
+              "node": 0,
+              "work": 4096,
+              "tiles": [
+                512,
+                512,
+                512,
+                512,
+                512,
+                512,
+                512,
+                512
+              ]
+            }
+          ]
+        },
+        {
+          "local": [
+            {
+              "owned": 4096,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 884736,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 13288965102,
+              "kib": 239780,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                47
+              ],
+              "node": 0,
+              "work": 4096,
+              "tiles": [
+                512,
+                512,
+                512,
+                512,
+                512,
+                512,
+                512,
+                512
+              ]
+            }
+          ],
+          "prefetch": [
+            {
+              "owned": 4096,
+              "cells": 4096,
+              "faces": 32744,
+              "total": 32744,
+              "imported": 0,
+              "body": 884736,
+              "peer": 0,
+              "bytes": 0,
+              "ns": 13267798190,
+              "kib": 239512,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                47
+              ],
+              "node": 0,
+              "work": 4096,
+              "tiles": [
+                512,
+                512,
+                512,
+                512,
+                512,
+                512,
+                512,
+                512
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job": 4287,
+      "side": 16,
+      "ranks": 2,
+      "source": "8096dcedc4d89c453c9ecc995d8be5b1205893b6",
+      "verifier": "51e328ba2787d3ab1ac83a8035c9dfbf5e09eb7ad1e97de1501c564fc6720c11",
+      "binary": "5ae090fd71b3f73b0e663282a026164dbeb444d68d0537118e18689e1ee41799",
+      "pairs": [
+        {
+          "local": [
+            {
+              "owned": 2048,
+              "cells": 2048,
+              "faces": 17566,
+              "total": 32744,
+              "imported": 512,
+              "body": 884736,
+              "peer": 418672,
+              "bytes": 895920,
+              "ns": 7316486046,
+              "kib": 204904,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                0
+              ],
+              "node": 0,
+              "work": 2048,
+              "tiles": [
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256
+              ]
+            },
+            {
+              "owned": 2048,
+              "cells": 2048,
+              "faces": 17508,
+              "total": 32744,
+              "imported": 512,
+              "body": 884736,
+              "peer": 420652,
+              "bytes": 897900,
+              "ns": 7316522778,
+              "kib": 205112,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                0
+              ],
+              "node": 1,
+              "work": 2048,
+              "tiles": [
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256
+              ]
+            }
+          ],
+          "prefetch": [
+            {
+              "owned": 2048,
+              "cells": 2048,
+              "faces": 17566,
+              "total": 32744,
+              "imported": 512,
+              "body": 884736,
+              "peer": 418672,
+              "bytes": 895920,
+              "ns": 7352054537,
+              "kib": 205456,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                0
+              ],
+              "node": 0,
+              "work": 2048,
+              "tiles": [
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256
+              ]
+            },
+            {
+              "owned": 2048,
+              "cells": 2048,
+              "faces": 17508,
+              "total": 32744,
+              "imported": 512,
+              "body": 884736,
+              "peer": 420652,
+              "bytes": 897900,
+              "ns": 7352122311,
+              "kib": 205140,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                0
+              ],
+              "node": 1,
+              "work": 2048,
+              "tiles": [
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256
+              ]
+            }
+          ]
+        },
+        {
+          "prefetch": [
+            {
+              "owned": 2048,
+              "cells": 2048,
+              "faces": 17566,
+              "total": 32744,
+              "imported": 512,
+              "body": 884736,
+              "peer": 418672,
+              "bytes": 895920,
+              "ns": 7423938557,
+              "kib": 205576,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                0
+              ],
+              "node": 0,
+              "work": 2048,
+              "tiles": [
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256
+              ]
+            },
+            {
+              "owned": 2048,
+              "cells": 2048,
+              "faces": 17508,
+              "total": 32744,
+              "imported": 512,
+              "body": 884736,
+              "peer": 420652,
+              "bytes": 897900,
+              "ns": 7423900289,
+              "kib": 205168,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                0
+              ],
+              "node": 1,
+              "work": 2048,
+              "tiles": [
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256
+              ]
+            }
+          ],
+          "local": [
+            {
+              "owned": 2048,
+              "cells": 2048,
+              "faces": 17566,
+              "total": 32744,
+              "imported": 512,
+              "body": 884736,
+              "peer": 418672,
+              "bytes": 895920,
+              "ns": 7265045585,
+              "kib": 205236,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                0
+              ],
+              "node": 0,
+              "work": 2048,
+              "tiles": [
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256
+              ]
+            },
+            {
+              "owned": 2048,
+              "cells": 2048,
+              "faces": 17508,
+              "total": 32744,
+              "imported": 512,
+              "body": 884736,
+              "peer": 420652,
+              "bytes": 897900,
+              "ns": 7265066603,
+              "kib": 204876,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                0
+              ],
+              "node": 1,
+              "work": 2048,
+              "tiles": [
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256
+              ]
+            }
+          ]
+        },
+        {
+          "local": [
+            {
+              "owned": 2048,
+              "cells": 2048,
+              "faces": 17566,
+              "total": 32744,
+              "imported": 512,
+              "body": 884736,
+              "peer": 418672,
+              "bytes": 895920,
+              "ns": 7242794490,
+              "kib": 204932,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                0
+              ],
+              "node": 0,
+              "work": 2048,
+              "tiles": [
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256
+              ]
+            },
+            {
+              "owned": 2048,
+              "cells": 2048,
+              "faces": 17508,
+              "total": 32744,
+              "imported": 512,
+              "body": 884736,
+              "peer": 420652,
+              "bytes": 897900,
+              "ns": 7242746466,
+              "kib": 205276,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                0
+              ],
+              "node": 1,
+              "work": 2048,
+              "tiles": [
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256
+              ]
+            }
+          ],
+          "prefetch": [
+            {
+              "owned": 2048,
+              "cells": 2048,
+              "faces": 17566,
+              "total": 32744,
+              "imported": 512,
+              "body": 884736,
+              "peer": 418672,
+              "bytes": 895920,
+              "ns": 6982090893,
+              "kib": 205332,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                0
+              ],
+              "node": 0,
+              "work": 2048,
+              "tiles": [
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256
+              ]
+            },
+            {
+              "owned": 2048,
+              "cells": 2048,
+              "faces": 17508,
+              "total": 32744,
+              "imported": 512,
+              "body": 884736,
+              "peer": 420652,
+              "bytes": 897900,
+              "ns": 6982134128,
+              "kib": 205392,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                0
+              ],
+              "node": 1,
+              "work": 2048,
+              "tiles": [
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256,
+                256
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job": 4288,
+      "side": 16,
+      "ranks": 4,
+      "source": "8096dcedc4d89c453c9ecc995d8be5b1205893b6",
+      "verifier": "51e328ba2787d3ab1ac83a8035c9dfbf5e09eb7ad1e97de1501c564fc6720c11",
+      "binary": "5ae090fd71b3f73b0e663282a026164dbeb444d68d0537118e18689e1ee41799",
+      "pairs": [
+        {
+          "local": [
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9346,
+              "total": 32744,
+              "imported": 555,
+              "body": 884736,
+              "peer": 457440,
+              "bytes": 1173408,
+              "ns": 4764344006,
+              "kib": 184616,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                1
+              ],
+              "node": 0,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9347,
+              "total": 32744,
+              "imported": 561,
+              "body": 884736,
+              "peer": 461724,
+              "bytes": 1177692,
+              "ns": 4764313365,
+              "kib": 184412,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                2
+              ],
+              "node": 0,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9295,
+              "total": 32744,
+              "imported": 555,
+              "body": 884736,
+              "peer": 459288,
+              "bytes": 1175256,
+              "ns": 4764374038,
+              "kib": 184428,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                1
+              ],
+              "node": 1,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9325,
+              "total": 32744,
+              "imported": 558,
+              "body": 884736,
+              "peer": 458988,
+              "bytes": 1174956,
+              "ns": 4764271786,
+              "kib": 184688,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                2
+              ],
+              "node": 1,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ],
+          "prefetch": [
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9346,
+              "total": 32744,
+              "imported": 555,
+              "body": 884736,
+              "peer": 457440,
+              "bytes": 1173408,
+              "ns": 4580330243,
+              "kib": 184628,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                1
+              ],
+              "node": 0,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9347,
+              "total": 32744,
+              "imported": 561,
+              "body": 884736,
+              "peer": 461724,
+              "bytes": 1177692,
+              "ns": 4580384087,
+              "kib": 184992,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                2
+              ],
+              "node": 0,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9295,
+              "total": 32744,
+              "imported": 555,
+              "body": 884736,
+              "peer": 459288,
+              "bytes": 1175256,
+              "ns": 4580386612,
+              "kib": 184468,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                1
+              ],
+              "node": 1,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9325,
+              "total": 32744,
+              "imported": 558,
+              "body": 884736,
+              "peer": 458988,
+              "bytes": 1174956,
+              "ns": 4580396407,
+              "kib": 184612,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                2
+              ],
+              "node": 1,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        {
+          "prefetch": [
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9346,
+              "total": 32744,
+              "imported": 555,
+              "body": 884736,
+              "peer": 457440,
+              "bytes": 1173408,
+              "ns": 4909025713,
+              "kib": 184296,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                1
+              ],
+              "node": 0,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9347,
+              "total": 32744,
+              "imported": 561,
+              "body": 884736,
+              "peer": 461724,
+              "bytes": 1177692,
+              "ns": 4904756095,
+              "kib": 185100,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                2
+              ],
+              "node": 0,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9295,
+              "total": 32744,
+              "imported": 555,
+              "body": 884736,
+              "peer": 459288,
+              "bytes": 1175256,
+              "ns": 4909048387,
+              "kib": 184432,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                1
+              ],
+              "node": 1,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9325,
+              "total": 32744,
+              "imported": 558,
+              "body": 884736,
+              "peer": 458988,
+              "bytes": 1174956,
+              "ns": 4908970123,
+              "kib": 184680,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                2
+              ],
+              "node": 1,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ],
+          "local": [
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9346,
+              "total": 32744,
+              "imported": 555,
+              "body": 884736,
+              "peer": 457440,
+              "bytes": 1173408,
+              "ns": 4853811630,
+              "kib": 184216,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                1
+              ],
+              "node": 0,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9347,
+              "total": 32744,
+              "imported": 561,
+              "body": 884736,
+              "peer": 461724,
+              "bytes": 1177692,
+              "ns": 4853811310,
+              "kib": 184688,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                2
+              ],
+              "node": 0,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9295,
+              "total": 32744,
+              "imported": 555,
+              "body": 884736,
+              "peer": 459288,
+              "bytes": 1175256,
+              "ns": 4853849633,
+              "kib": 184292,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                1
+              ],
+              "node": 1,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9325,
+              "total": 32744,
+              "imported": 558,
+              "body": 884736,
+              "peer": 458988,
+              "bytes": 1174956,
+              "ns": 4853798124,
+              "kib": 184556,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                2
+              ],
+              "node": 1,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        {
+          "local": [
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9346,
+              "total": 32744,
+              "imported": 555,
+              "body": 884736,
+              "peer": 457440,
+              "bytes": 1173408,
+              "ns": 5220674776,
+              "kib": 184032,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                1
+              ],
+              "node": 0,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9347,
+              "total": 32744,
+              "imported": 561,
+              "body": 884736,
+              "peer": 461724,
+              "bytes": 1177692,
+              "ns": 5220677191,
+              "kib": 185028,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                2
+              ],
+              "node": 0,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9295,
+              "total": 32744,
+              "imported": 555,
+              "body": 884736,
+              "peer": 459288,
+              "bytes": 1175256,
+              "ns": 5220719535,
+              "kib": 184636,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                1
+              ],
+              "node": 1,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9325,
+              "total": 32744,
+              "imported": 558,
+              "body": 884736,
+              "peer": 458988,
+              "bytes": 1174956,
+              "ns": 5220652519,
+              "kib": 184404,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                2
+              ],
+              "node": 1,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ],
+          "prefetch": [
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9346,
+              "total": 32744,
+              "imported": 555,
+              "body": 884736,
+              "peer": 457440,
+              "bytes": 1173408,
+              "ns": 4970929236,
+              "kib": 184008,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                1
+              ],
+              "node": 0,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9347,
+              "total": 32744,
+              "imported": 561,
+              "body": 884736,
+              "peer": 461724,
+              "bytes": 1177692,
+              "ns": 4970976425,
+              "kib": 185012,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                2
+              ],
+              "node": 0,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9295,
+              "total": 32744,
+              "imported": 555,
+              "body": 884736,
+              "peer": 459288,
+              "bytes": 1175256,
+              "ns": 4970989009,
+              "kib": 184508,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                1
+              ],
+              "node": 1,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 1024,
+              "cells": 1024,
+              "faces": 9325,
+              "total": 32744,
+              "imported": 558,
+              "body": 884736,
+              "peer": 458988,
+              "bytes": 1174956,
+              "ns": 4970913086,
+              "kib": 184792,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                2
+              ],
+              "node": 1,
+              "work": 1024,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job": 4289,
+      "side": 16,
+      "ranks": 8,
+      "source": "8096dcedc4d89c453c9ecc995d8be5b1205893b6",
+      "verifier": "51e328ba2787d3ab1ac83a8035c9dfbf5e09eb7ad1e97de1501c564fc6720c11",
+      "binary": "5ae090fd71b3f73b0e663282a026164dbeb444d68d0537118e18689e1ee41799",
+      "pairs": [
+        {
+          "local": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4941,
+              "total": 32744,
+              "imported": 456,
+              "body": 884736,
+              "peer": 376916,
+              "bytes": 1212436,
+              "ns": 7431118157,
+              "kib": 178704,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                3
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4927,
+              "total": 32744,
+              "imported": 454,
+              "body": 884736,
+              "peer": 375444,
+              "bytes": 1210964,
+              "ns": 7431108347,
+              "kib": 178684,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                4
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4945,
+              "total": 32744,
+              "imported": 465,
+              "body": 884736,
+              "peer": 384472,
+              "bytes": 1219992,
+              "ns": 7431095047,
+              "kib": 179564,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                5
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4930,
+              "total": 32744,
+              "imported": 454,
+              "body": 884736,
+              "peer": 376096,
+              "bytes": 1211616,
+              "ns": 7431096519,
+              "kib": 179116,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                6
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4923,
+              "total": 32744,
+              "imported": 457,
+              "body": 884736,
+              "peer": 377740,
+              "bytes": 1213260,
+              "ns": 7431022303,
+              "kib": 179036,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                3
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4889,
+              "total": 32744,
+              "imported": 453,
+              "body": 884736,
+              "peer": 375852,
+              "bytes": 1211372,
+              "ns": 7431114845,
+              "kib": 178924,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                4
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4949,
+              "total": 32744,
+              "imported": 460,
+              "body": 884736,
+              "peer": 379368,
+              "bytes": 1214888,
+              "ns": 7431082758,
+              "kib": 179212,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                5
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4896,
+              "total": 32744,
+              "imported": 452,
+              "body": 884736,
+              "peer": 374816,
+              "bytes": 1210336,
+              "ns": 7431115757,
+              "kib": 178764,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                6
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "prefetch": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4941,
+              "total": 32744,
+              "imported": 456,
+              "body": 884736,
+              "peer": 376916,
+              "bytes": 1212436,
+              "ns": 3329744863,
+              "kib": 179400,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                3
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4927,
+              "total": 32744,
+              "imported": 454,
+              "body": 884736,
+              "peer": 375444,
+              "bytes": 1210964,
+              "ns": 3329789480,
+              "kib": 179428,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                4
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4945,
+              "total": 32744,
+              "imported": 465,
+              "body": 884736,
+              "peer": 384472,
+              "bytes": 1219992,
+              "ns": 3329754658,
+              "kib": 179440,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                5
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4930,
+              "total": 32744,
+              "imported": 454,
+              "body": 884736,
+              "peer": 376096,
+              "bytes": 1211616,
+              "ns": 3329766256,
+              "kib": 179416,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                6
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4923,
+              "total": 32744,
+              "imported": 457,
+              "body": 884736,
+              "peer": 377740,
+              "bytes": 1213260,
+              "ns": 3329829430,
+              "kib": 179536,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                3
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4889,
+              "total": 32744,
+              "imported": 453,
+              "body": 884736,
+              "peer": 375852,
+              "bytes": 1211372,
+              "ns": 3329815466,
+              "kib": 179480,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                4
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4949,
+              "total": 32744,
+              "imported": 460,
+              "body": 884736,
+              "peer": 379368,
+              "bytes": 1214888,
+              "ns": 3329826211,
+              "kib": 179772,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                5
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4896,
+              "total": 32744,
+              "imported": 452,
+              "body": 884736,
+              "peer": 374816,
+              "bytes": 1210336,
+              "ns": 3329814860,
+              "kib": 179128,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                6
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "prefetch": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4941,
+              "total": 32744,
+              "imported": 456,
+              "body": 884736,
+              "peer": 376916,
+              "bytes": 1212436,
+              "ns": 2779209751,
+              "kib": 179496,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                3
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4927,
+              "total": 32744,
+              "imported": 454,
+              "body": 884736,
+              "peer": 375444,
+              "bytes": 1210964,
+              "ns": 2779211489,
+              "kib": 179592,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                4
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4945,
+              "total": 32744,
+              "imported": 465,
+              "body": 884736,
+              "peer": 384472,
+              "bytes": 1219992,
+              "ns": 2779205197,
+              "kib": 179584,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                5
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4930,
+              "total": 32744,
+              "imported": 454,
+              "body": 884736,
+              "peer": 376096,
+              "bytes": 1211616,
+              "ns": 2779206403,
+              "kib": 179552,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                6
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4923,
+              "total": 32744,
+              "imported": 457,
+              "body": 884736,
+              "peer": 377740,
+              "bytes": 1213260,
+              "ns": 2779246820,
+              "kib": 179528,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                3
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4889,
+              "total": 32744,
+              "imported": 453,
+              "body": 884736,
+              "peer": 375852,
+              "bytes": 1211372,
+              "ns": 2779253421,
+              "kib": 179368,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                4
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4949,
+              "total": 32744,
+              "imported": 460,
+              "body": 884736,
+              "peer": 379368,
+              "bytes": 1214888,
+              "ns": 2779242594,
+              "kib": 179760,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                5
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4896,
+              "total": 32744,
+              "imported": 452,
+              "body": 884736,
+              "peer": 374816,
+              "bytes": 1210336,
+              "ns": 2779144747,
+              "kib": 179032,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                6
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "local": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4941,
+              "total": 32744,
+              "imported": 456,
+              "body": 884736,
+              "peer": 376916,
+              "bytes": 1212436,
+              "ns": 6582283312,
+              "kib": 179076,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                3
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4927,
+              "total": 32744,
+              "imported": 454,
+              "body": 884736,
+              "peer": 375444,
+              "bytes": 1210964,
+              "ns": 6582296464,
+              "kib": 179228,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                4
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4945,
+              "total": 32744,
+              "imported": 465,
+              "body": 884736,
+              "peer": 384472,
+              "bytes": 1219992,
+              "ns": 6582301847,
+              "kib": 179376,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                5
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4930,
+              "total": 32744,
+              "imported": 454,
+              "body": 884736,
+              "peer": 376096,
+              "bytes": 1211616,
+              "ns": 6582276873,
+              "kib": 179336,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                6
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4923,
+              "total": 32744,
+              "imported": 457,
+              "body": 884736,
+              "peer": 377740,
+              "bytes": 1213260,
+              "ns": 6582318695,
+              "kib": 179236,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                3
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4889,
+              "total": 32744,
+              "imported": 453,
+              "body": 884736,
+              "peer": 375852,
+              "bytes": 1211372,
+              "ns": 6582291666,
+              "kib": 179108,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                4
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4949,
+              "total": 32744,
+              "imported": 460,
+              "body": 884736,
+              "peer": 379368,
+              "bytes": 1214888,
+              "ns": 6582312762,
+              "kib": 179272,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                5
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4896,
+              "total": 32744,
+              "imported": 452,
+              "body": 884736,
+              "peer": 374816,
+              "bytes": 1210336,
+              "ns": 6582306380,
+              "kib": 178732,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                6
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "local": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4941,
+              "total": 32744,
+              "imported": 456,
+              "body": 884736,
+              "peer": 376916,
+              "bytes": 1212436,
+              "ns": 5420959666,
+              "kib": 178572,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                3
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4927,
+              "total": 32744,
+              "imported": 454,
+              "body": 884736,
+              "peer": 375444,
+              "bytes": 1210964,
+              "ns": 5420944097,
+              "kib": 178672,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                4
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4945,
+              "total": 32744,
+              "imported": 465,
+              "body": 884736,
+              "peer": 384472,
+              "bytes": 1219992,
+              "ns": 5420954805,
+              "kib": 179112,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                5
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4930,
+              "total": 32744,
+              "imported": 454,
+              "body": 884736,
+              "peer": 376096,
+              "bytes": 1211616,
+              "ns": 5420950739,
+              "kib": 178888,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                6
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4923,
+              "total": 32744,
+              "imported": 457,
+              "body": 884736,
+              "peer": 377740,
+              "bytes": 1213260,
+              "ns": 5420956994,
+              "kib": 179188,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                3
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4889,
+              "total": 32744,
+              "imported": 453,
+              "body": 884736,
+              "peer": 375852,
+              "bytes": 1211372,
+              "ns": 5420917740,
+              "kib": 179000,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                4
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4949,
+              "total": 32744,
+              "imported": 460,
+              "body": 884736,
+              "peer": 379368,
+              "bytes": 1214888,
+              "ns": 5420919848,
+              "kib": 178792,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                5
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4896,
+              "total": 32744,
+              "imported": 452,
+              "body": 884736,
+              "peer": 374816,
+              "bytes": 1210336,
+              "ns": 5420936275,
+              "kib": 178836,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                6
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "prefetch": [
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4941,
+              "total": 32744,
+              "imported": 456,
+              "body": 884736,
+              "peer": 376916,
+              "bytes": 1212436,
+              "ns": 3788835236,
+              "kib": 179300,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                3
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4927,
+              "total": 32744,
+              "imported": 454,
+              "body": 884736,
+              "peer": 375444,
+              "bytes": 1210964,
+              "ns": 3788819624,
+              "kib": 179724,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                4
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4945,
+              "total": 32744,
+              "imported": 465,
+              "body": 884736,
+              "peer": 384472,
+              "bytes": 1219992,
+              "ns": 3788830140,
+              "kib": 179380,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                5
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4930,
+              "total": 32744,
+              "imported": 454,
+              "body": 884736,
+              "peer": 376096,
+              "bytes": 1211616,
+              "ns": 3788841092,
+              "kib": 179908,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                6
+              ],
+              "node": 0,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4923,
+              "total": 32744,
+              "imported": 457,
+              "body": 884736,
+              "peer": 377740,
+              "bytes": 1213260,
+              "ns": 3788759921,
+              "kib": 179704,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                3
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4889,
+              "total": 32744,
+              "imported": 453,
+              "body": 884736,
+              "peer": 375852,
+              "bytes": 1211372,
+              "ns": 3788818982,
+              "kib": 179484,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                4
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4949,
+              "total": 32744,
+              "imported": 460,
+              "body": 884736,
+              "peer": 379368,
+              "bytes": 1214888,
+              "ns": 3788860391,
+              "kib": 179572,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                5
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                0,
+                0,
+                0,
+                0,
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            {
+              "owned": 512,
+              "cells": 512,
+              "faces": 4896,
+              "total": 32744,
+              "imported": 452,
+              "body": 884736,
+              "peer": 374816,
+              "bytes": 1210336,
+              "ns": 3788810156,
+              "kib": 179208,
+              "digest": "92c68dafee28c50be3391d23c63abbf4e4bcf5299c3f0ae9bb9c02fda98c6dc0",
+              "cpus": [
+                6
+              ],
+              "node": 1,
+              "work": 512,
+              "tiles": [
+                128,
+                128,
+                128,
+                128,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "8-1": {
+      "tiles": [
+        [
+          512
+        ]
+      ],
+      "active": [
+        1
+      ],
+      "max_work": 512,
+      "local": {
+        "seconds": 1.599524518,
+        "peak_kib": 191092
+      },
+      "prefetch": {
+        "seconds": 1.603463741,
+        "peak_kib": 190828
+      }
+    },
+    "8-2": {
+      "tiles": [
+        [
+          256,
+          256
+        ]
+      ],
+      "active": [
+        2
+      ],
+      "max_work": 256,
+      "local": {
+        "seconds": 0.90175346,
+        "peak_kib": 178356
+      },
+      "prefetch": {
+        "seconds": 0.902732395,
+        "peak_kib": 178304
+      }
+    },
+    "8-4": {
+      "tiles": [
+        [
+          128,
+          128,
+          128,
+          128
+        ]
+      ],
+      "active": [
+        4
+      ],
+      "max_work": 128,
+      "local": {
+        "seconds": 0.534063547,
+        "peak_kib": 168696
+      },
+      "prefetch": {
+        "seconds": 0.538926993,
+        "peak_kib": 168972
+      }
+    },
+    "8-8": {
+      "tiles": [
+        [
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64
+        ]
+      ],
+      "active": [
+        8
+      ],
+      "max_work": 64,
+      "local": {
+        "seconds": 0.357472231,
+        "peak_kib": 164280
+      },
+      "prefetch": {
+        "seconds": 0.359179769,
+        "peak_kib": 164344
+      }
+    },
+    "16-1": {
+      "tiles": [
+        [
+          512
+        ],
+        [
+          512
+        ],
+        [
+          512
+        ],
+        [
+          512
+        ],
+        [
+          512
+        ],
+        [
+          512
+        ],
+        [
+          512
+        ],
+        [
+          512
+        ]
+      ],
+      "active": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "max_work": 4096,
+      "local": {
+        "seconds": 13.10746467,
+        "peak_kib": 239912
+      },
+      "prefetch": {
+        "seconds": 13.161215812,
+        "peak_kib": 239844
+      }
+    },
+    "16-2": {
+      "tiles": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "active": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "max_work": 2048,
+      "local": {
+        "seconds": 7.265066603,
+        "peak_kib": 205276
+      },
+      "prefetch": {
+        "seconds": 7.352122311,
+        "peak_kib": 205576
+      }
+    },
+    "16-4": {
+      "tiles": [
+        [
+          128,
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          128,
+          128,
+          128
+        ]
+      ],
+      "active": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "max_work": 1024,
+      "local": {
+        "seconds": 4.853849633,
+        "peak_kib": 185028
+      },
+      "prefetch": {
+        "seconds": 4.909048387,
+        "peak_kib": 185100
+      }
+    },
+    "16-8": {
+      "tiles": [
+        [
+          128,
+          0,
+          0,
+          128,
+          128,
+          0,
+          0,
+          128
+        ],
+        [
+          128,
+          0,
+          0,
+          128,
+          128,
+          0,
+          0,
+          128
+        ],
+        [
+          128,
+          0,
+          0,
+          128,
+          128,
+          0,
+          0,
+          128
+        ],
+        [
+          128,
+          0,
+          0,
+          128,
+          128,
+          0,
+          0,
+          128
+        ],
+        [
+          0,
+          128,
+          128,
+          0,
+          0,
+          128,
+          128,
+          0
+        ],
+        [
+          0,
+          128,
+          128,
+          0,
+          0,
+          128,
+          128,
+          0
+        ],
+        [
+          0,
+          128,
+          128,
+          0,
+          0,
+          128,
+          128,
+          0
+        ],
+        [
+          0,
+          128,
+          128,
+          0,
+          0,
+          128,
+          128,
+          0
+        ]
+      ],
+      "active": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "max_work": 1024,
+      "local": {
+        "seconds": 6.582318695,
+        "peak_kib": 179564
+      },
+      "prefetch": {
+        "seconds": 3.32982943,
+        "peak_kib": 179908
+      }
+    }
+  },
+  "toolchain": [
+    "rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-4.el9_9)",
+    "cargo 1.97.1 (c980f4866 2026-06-30) (Red Hat 1.97.1-4.el9_9)",
+    "mpirun (Open MPI) 5.0.10"
+  ],
+  "runner": "2d12b5843368f156dcb3c670fac2b3d33e13552a",
+  "launch": "5daef2e0538c499fad194feb1c51f40c2ffd2c48524200f816ea26177db04b80",
+  "affinity": "4708009147c30a053045527737d739bced9e4e5d3f850135b691572b2e59b8de",
+  "reference": "6e89bdfee8f11296ee4a0867841083edf9fa148430b2fca5b26d6273d7828a81"
+}
