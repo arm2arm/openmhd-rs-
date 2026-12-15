@@ -16,6 +16,18 @@ BOOSTS = [(0., 0., 0.), (2., -1., .5), (10., 7., -3.)]
 def checkpoint(raw, label, window, expected):
     """Read the S9 position from an already pinned original checkpoint."""
     require(sha(raw) == expected and identity(raw) == (SOURCE, BINARY), "sealed original checkpoint")
+    return _read_origin(raw, label, window)
+
+
+def strict_checkpoint(raw, label, window, expected):
+    """Read an unmodified checkpoint belonging to the W1–9 strict build."""
+    from early import STRICT
+    require(type(window) is int and 1 <= window <= 9 and sha(raw) == expected
+            and identity(raw) == STRICT, "sealed strict checkpoint")
+    return _read_origin(raw, label, window)
+
+
+def _read_origin(raw, label, window):
     wave, index = label.split("-")
     require(wave in ("standing", "travelling") and index in ("0", "1", "2")
             and struct.unpack_from("<3d", raw, 32) == BOOSTS[int(index)], "registered boost")

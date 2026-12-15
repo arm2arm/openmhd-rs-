@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import sys
 
-from archive import BUILDS, CASES, DEFAULT, check, check_ordered, reduce_rows
+from archive import BUILDS, CASES, DEFAULT, check, check_ordered, reduce_rows, reduce_start
 from replay import require, sha
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts"))
@@ -45,6 +45,16 @@ def manifest(through):
 
 
 def compare(case, label, packets, ticks):
+    return _compare(case, label, packets, ticks, False)
+
+
+def compare_start(case, label, packets, ticks):
+    require(type(case["window"]) is int and case["window"] == 1 and case["parent"] is None,
+            "only W1 starts from the catalogue")
+    return _compare(case, label, packets, ticks, True)
+
+
+def _compare(case, label, packets, ticks, initial):
     left, right = packets
     require(set(left) == {"record", "intervals"} and set(right) == {"record", "intervals", "fit"}
             and right["fit"] == "fixed-order-normal-equations", "two independent fits")
@@ -57,17 +67,19 @@ def compare(case, label, packets, ticks):
                             "predictors", "comparison_native", "comparison_checkpoint"}
             and hashes["binary"] == BUILDS["current"][4]
             and hashes["fingerprint"] == "2e23a4e4554d736670ad2b363426af73d7560969b8bbf50a395dd386bfbdfe87"
-            and all(re.fullmatch("[0-9a-f]{64}", s) for s in hashes.values())
-            and all(hashes[k] != case[k] for k in ("parent", "native", "checkpoint"))
+            and all(re.fullmatch("[0-9a-f]{64}", s) for k, s in hashes.items() if k != "parent")
+            and (hashes["parent"] is None if initial else
+                 isinstance(hashes["parent"], str) and re.fullmatch("[0-9a-f]{64}", hashes["parent"])
+                 and hashes["parent"] != case["parent"])
+            and all(hashes[k] != case[k] for k in ("native", "checkpoint"))
             and all(hashes["comparison_" + k] == case[k] for k in ("native", "checkpoint")),
             "instrumented native stream or endpoint differs")
     controls = []
     for packet in packets:
         rows = packet["intervals"]
-        result = reduce_rows(rows, case["intervals"])
+        result = (reduce_start if initial else reduce_rows)(rows, case["intervals"])
         require([[r["first"], r["last"]] for r in rows] == [r[:2] for r in ticks],
                 "different native ticks")
-        require(min(r["phi_span"] for r in rows) > 0, "constant scalar")
         require(all(result["distinguishes"][k] for k in ("omit_divergence", "omit_damping")),
                 "insensitive to missing divergence or damping")
         controls.append(result)

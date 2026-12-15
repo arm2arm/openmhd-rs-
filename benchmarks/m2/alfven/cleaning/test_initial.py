@@ -1,14 +1,43 @@
 """Negative controls for the original checkpoint-free start and strict W2–9 links."""
+import gzip
 from io import BytesIO
+import json
 import unittest
 
+from archive import DEFAULT, reduce_rows, reduce_start
 from early import STRICT
+from initial_review import opening
+from prefix import measure
 from initial import RECORDER, arguments, check_replay, links
 from replay import BINARY, SOURCE, sha
 from test_replay import envelope, seal
 
 
 class StrictWaves(unittest.TestCase):
+    def test_origin_and_initial_old_scalar(self):
+        case = dict(window=1, parent=None)
+        self.assertEqual(opening(DEFAULT, case, "standing-0"), (0.0, (0.0, 0.0, 0.0, 0, 0, 0)))
+        sample = DEFAULT/"current"/"standing-1.json.gz"
+        rows = json.loads(gzip.decompress(sample.read_bytes()))["intervals"]
+        self.assertEqual(len(rows), 256)
+        with self.assertRaises(ValueError):
+            reduce_start(rows, 256)
+        rows[0]["phi_span"] = 0.0
+        self.assertEqual(reduce_start(rows, 256)["intervals"], 256)
+        with self.assertRaises(ValueError):
+            reduce_rows(rows, 256)
+        rows[1]["phi_span"] = 0.0
+        with self.assertRaises(ValueError):
+            reduce_start(rows, 256)
+
+    def test_w10_after_chart_change(self):
+        folder = DEFAULT.parent/"b01-early-w10-20261215"
+        result = measure(folder/"scalar", folder/"origins", 10)
+        self.assertEqual(result, json.loads((folder/"decision.json").read_bytes()))
+        self.assertEqual(result["scalar"]["intervals"], 1544)
+        self.assertEqual(result["origins"]["endpoints"], 6)
+        self.assertFalse(result["joins_w36"] or result["full_period"])
+
     def test_registered_mode(self):
         for n in range(1, 10):
             case = dict(window=n, parent=None if n == 1 else "a"*64)
