@@ -172,6 +172,16 @@ layouts reproduced their native serial files. The old mesh can be
 released between mixed ticks. The accepted geometry, synchronized
 state, global schedule and site discovery still require work.
 
+## Synchronized polygon motion, 15 December 2026 UTC
+
+[The polygon review](../benchmarks/m4/moving-bins/owners/scaling/compact/SYNCHRONIZED_POLYGONS.md) covers 17 REANA cases and the nnewl2
+release build in job 5097. All 227 archive checks passed in job 5112.
+The largest rank at 16³ with eight ranks retained 2,560 of 12,288
+polygon derivatives at each close. The full vertex supports and
+scalar rates remain available at synchronization. The next steps
+are to distribute site discovery, accepted geometry and synchronized
+input state before the final strong and weak scaling comparison.
+
 ## Mixed-tick gas reduction, 15 December 2026 UTC
 
 The opt-in [gas reduction](../benchmarks/m4/moving-bins/owners/scaling/compact/GAS_FOLD.md) adds

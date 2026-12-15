@@ -164,6 +164,15 @@ median peak changed by less than 0.4% with owner-local rollback.
 The irregular 4³ migration probe required extra bytes. Each drift
 still constructs a full geometry.
 
+## Polygon motion at a common timestep
+
+[Synchronized polygon motion](../benchmarks/m4/moving-bins/owners/scaling/compact/SYNCHRONIZED_POLYGONS.md) restricts shape derivatives
+to the incident faces of each rank's magnetic rows. The largest
+count fell from 12,288 to 2,560 at 16³ on eight ranks. All 17 REANA
+cases matched their previous histories and checkpoint payloads.
+The accepted geometry, scalar rates and synchronized state still
+span the domain.
+
 ## Parallel work to complete M3
 
 M3 has one open roadmap item covering several code paths. The current
