@@ -58,3 +58,89 @@ This is a finite endpoint comparison. It cannot certify contacts that
 appear and disappear inside one interval. Full integration still needs the
 physical exchange controller, distributed site discovery, state, rollback
 and restart, then matched scaling checks. Solver defaults remain unchanged.
+
+## Algorithm
+
+[LocalSweeps3](../../../../../../crates/moving-mesh/src/three_d/sweeps/local.rs)
+checks the cut, ID order, trajectory and generation. It integrates only
+the union of incident faces. An absent endpoint contributes zero.
+The connected periodic graph uses the lowest ID as its anchor. Small
+graphs retain only owned rows of the reference factorization and stream
+pivots. Above 128 cells, a preconditioned conjugate-gradient solve shares
+the serial iteration and convergence checks. A second solve with unit
+right hand side estimates the infinity-norm condition number. The
+partitioned matrix exchanges scalar neighbor values on a reused sparse
+route. Dot products reduce fixed signed integer bins holding the rounded
+products. One final nearest-even rounding removes partition-dependent
+summation order. The serial solver retains its compensated sums.
+
+The canonical left owner computes each correction and each physical
+exchange once. Cut faces use a sealed peer frame bound to the mesh pair,
+step, stage, ordered image keys and local quadrature. The second owner
+applies the opposite sign. Cells accumulate in face-key order. There is
+no global assembly of the matrix, the geometry or the conserved fields in
+this operator. The input site search and ownership vector are still global.
+This first implementation favors reproducibility. The small pivot broadcasts,
+connectivity checks and collective residual tests need profiling.
+
+## Results on nnewl2
+
+All 15 layouts passed both stages. Each listed mesh gave the same fingerprints
+and extrema on every layout tested. All corrections agreed bit for bit with
+the complete reference on these inputs. The largest measured differences in
+exchanges, increments and condition estimates were zero. Integer-bin sums
+and serial compensated sums need not coincide for arbitrary inputs.
+
+The table reports canonical keys across the two endpoints, and maximum
+relative cell volume defects after correction. The last column gives the
+largest Heun face correction divided by the smaller adjacent endpoint volume.
+
+| Mesh | Union | Born | Lost | Euler defect | Heun defect | Heun correction |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| product 1³ | 3 | 0 | 0 | 0 | 0 | 0 |
+| irregular 2³ | 71 | 12 | 9 | 1.403e-16 | 1.814e-16 | 2.933e-4 |
+| product 4³ | 316 | 124 | 0 | 1.298e-15 | 1.242e-15 | 1.181e-4 |
+| irregular 8³ | 4,826 | 754 | 806 | 1.890e-15 | 1.224e-15 | 2.940e-3 |
+| product 16³ | 12,288 | 0 | 0 | 2.082e-15 | 2.637e-16 | 4.938e-5 |
+| irregular 16³ | 38,626 | 5,882 | 6,450 | 6.502e-15 | 2.352e-15 | 4.950e-3 |
+
+On irregular 16³ the raw Euler and Heun defects were 7.040e−2 and 2.052e−2.
+The respective graph condition estimates were 12,388 and 12,447. Maximum
+uniform-state errors were 6.544e−15 and 2.358e−15 or less. This is a closure
+test on one finite drift. The correction size motivates a separate
+time-refinement study before physical adoption.
+
+### Independent geometry comparison
+
+Keep the original failed checks. Job 4370 expected identical raw bits from
+the Cartesian product and all-pairs clippers and found a one-bit difference
+on 6³. Job 4371 tested whether only the area differed. The normal speed
+also differed on 3³ and 6³. In these separable flows the analytic speed is
+the normal component of the two generators' mean velocity. A rounded
+polygon centroid off the bisector leaves a small extra term. Job 4372
+independently recovered that term from the negative incidence and checked
+the product speed against the analytic value. On 6³, 717 raw Euler and
+Heun entries differed between builders. Relative area differences were at
+most 3.930e−16 and absolute normal speed differences at most 2.082e−17.
+The maximum difference in corrected swept volume was 2.957e−16 of a mean
+cell volume. The 3³ bound was 4.488e−16. Both checks are retained in
+[the Rust suite](../../../../../../crates/moving-mesh/tests/local_sweeps3.rs).
+The 6³ independent clip runs under the large-geometry feature. The
+same-builder comparison still requires identical raw flux and weight bits.
+
+## Reproduction
+
+Build [owner-geometry](../../../../../../apps/openmhd-mpi/examples/owner-geometry.rs)
+at `8fe4c3ee1ced69dc244b9f89c272728432f2422f` with the [existing build instructions](SUPPORTED.md#reproduction).
+Append `sweeps` to the positional arguments. Use the [Slurm driver](sweep.sh)
+and [collector](sweep.py) at `6b30ad4d59054945dfcb1b0779e9ad3f3204ee7c` with the
+[prior archive](../../../../../../tests/reference/m3_local_motion/a32ee4bb32/matrix.json)
+as `previous.json`. Build 4372 passed 87 targeted tests and strict MPI
+example Clippy. Five existing range-loop warnings remained in library Clippy.
+Jobs 4382–4396 ran the comparisons. Job 4398 independently reread the rank
+outputs and checked their [combined matrix](../../../../../../tests/reference/m3_local_sweeps/8fe4c3ee1c/matrix.json).
+Replay the matrix and rejection controls with
+
+```sh
+python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_sweep.py -v
+```
