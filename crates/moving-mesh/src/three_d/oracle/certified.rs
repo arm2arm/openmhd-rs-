@@ -443,6 +443,10 @@ mod tests {
         // Epoch handles are intentionally fresh. Debug prints all
         // binary64 fields round-trip, including signed zeros and local fans.
         assert_eq!(format!("{:?}", g.quality()), format!("{:?}", h.quality()));
+        same_cells_and_faces(g, h);
+    }
+
+    fn same_cells_and_faces(g: &ValidatedGeometry3, h: &ValidatedGeometry3) {
         for (x, y) in g.cells().iter().zip(h.cells()) {
             assert_eq!(format!("{x:?}"), format!("{y:?}"));
         }
@@ -541,8 +545,23 @@ mod tests {
         let cloud = mesh(IndexedPeriodicFaces3::new(domain, &sites))?;
         let light = cloud.clipping(false);
         let regular = cloud.clipping(true);
-        let (indexed, _) = light.assemble_certificates(&epoch, &owners, &layout, None, None)?;
-        same_geometry(&prediction, &indexed);
+        // Indexed clipping prunes the candidate set, so its work ledger
+        // must be checked against the indexed supported build.
+        let (indexed, reduced) =
+            light.assemble_certificates(&epoch, &owners, &layout, None, None)?;
+        let mut support = Vec::new();
+        let (supported, original) =
+            regular.assemble_certificates(&epoch, &owners, &layout, None, Some(&mut support))?;
+        same_geometry(&supported, &indexed);
+        assert!(reduced.bytes < original.bytes);
+        assert_eq!(
+            ClipCensus3 {
+                bytes: original.bytes,
+                ..reduced
+            },
+            original
+        );
+        same_cells_and_faces(&prediction, &indexed);
         let packet = light.certificate(0, &epoch)?;
         let (a, _) = light.decode_certificate(0, &epoch, &packet)?;
         let packet_full = regular.certificate(0, &epoch)?;
