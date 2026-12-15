@@ -170,6 +170,15 @@ pub(crate) struct FaceSupport3 {
     pub planes: FaceVertexSupports3,
 }
 
+/// Keep the lifted right-side displacement even on the rank that only
+/// owns the left cell. Reconstructing it from a rounded normal can change
+/// the last bits of the separation used by the face motion law.
+#[derive(Default)]
+pub(super) struct LocalSupport3 {
+    pub(super) planes: Vec<FaceSupport3>,
+    pub(super) translations: Vec<Vec3>,
+}
+
 /// Opt-in retention of exact supporting planes for derivatives on smooth
 /// periodic branches. Ordinary static geometry does not keep this catalog.
 pub struct SupportedGeometry3 {

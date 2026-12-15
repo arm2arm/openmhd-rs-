@@ -343,7 +343,7 @@ impl HalfSpaceOracle3 {
             owners,
             layout,
             format,
-            || Self::try_supported_product(domain, sites),
+            |_| Self::try_supported_product(domain, sites),
             compute,
         )
     }
@@ -354,7 +354,7 @@ impl HalfSpaceOracle3 {
         owners: &[usize],
         layout: &dyn Exchange,
         format: u64,
-        product: impl FnOnce() -> Result<Option<P>>,
+        product: impl FnOnce(&[u8; 32]) -> Result<Option<P>>,
         compute: impl FnOnce(&OwnerClipping<'_>, &[u8; 32]) -> Wire<T>,
     ) -> Wire<Prepared<T, P>> {
         let supported = matches!(format, FORMAT | LOCAL_SUPPORT);
@@ -376,7 +376,7 @@ impl HalfSpaceOracle3 {
         if !valid {
             return Err("invalid periodic clip ownership".into());
         }
-        let product = agree(layout, mesh(product()))?;
+        let product = agree(layout, mesh(product(&epoch)))?;
         if let Some(regular) = product {
             return Ok(Prepared::Product(Box::new(regular)));
         }

@@ -11,9 +11,11 @@ pub struct LocalSupportedGeometry3 {
     pub(in super::super) domain: Domain3,
     pub(in super::super) product: bool,
     pub(in super::super) indices: Vec<usize>,
-    pub(in super::super) cells: Vec<CellGeometry3>,
+    pub(in crate::three_d) cells: Vec<CellGeometry3>,
     pub(in super::super) faces: Vec<SharedFace3>,
-    pub(in super::super) support: Vec<FaceSupport3>,
+    pub(in crate::three_d) support: LocalSupport3,
+    pub(in crate::three_d) generation: [u8; 32],
+    pub(in crate::three_d) site_count: usize,
 }
 
 impl LocalSupportedGeometry3 {
@@ -33,6 +35,7 @@ impl LocalSupportedGeometry3 {
     /// Supporting planes of each vertex of one incident polygon.
     pub fn vertex_supports(&self, face: usize) -> Result<&[Vec<VertexPlane3>]> {
         self.support
+            .planes
             .get(face)
             .map(|s| s.planes.as_slice())
             .ok_or(GeometryError3::InvalidLocalIndex)
@@ -67,7 +70,7 @@ impl HalfSpaceOracle3 {
             owners,
             layout,
             LOCAL_SUPPORT,
-            || Self::try_local_product(domain, sites, owners, rank),
+            |epoch| Self::try_local_product(domain, sites, owners, rank, epoch),
             |work, epoch| {
                 let (ledger, indices, state) = work.local_exchange(
                     epoch,
@@ -77,7 +80,7 @@ impl HalfSpaceOracle3 {
                     team,
                     LloydSchedule3::InOrder,
                 )?;
-                let mut support = Vec::new();
+                let mut support = LocalSupport3::default();
                 let (cells, faces) = agree(
                     layout,
                     on_team(team, || {
@@ -91,6 +94,8 @@ impl HalfSpaceOracle3 {
                     LocalSupportedGeometry3 {
                         domain,
                         product: false,
+                        generation: *epoch,
+                        site_count: sites.len(),
                         indices,
                         cells,
                         faces,
@@ -174,6 +179,7 @@ mod tests {
         assert!(
             local
                 .support
+                .planes
                 .iter()
                 .flat_map(|s| &s.planes)
                 .any(|p| p.len() > 3)
@@ -213,7 +219,7 @@ mod tests {
         let reference = mesh(HalfSpaceOracle3::try_supported_product(domain, &sites))?.unwrap();
         for rank in 0..3 {
             let (patch, cost) = mesh(HalfSpaceOracle3::try_local_product(
-                domain, &sites, &owners, rank,
+                domain, &sites, &owners, rank, &[0; 32],
             ))?
             .unwrap();
             compare(&patch, &reference, &owners, rank);
@@ -243,11 +249,61 @@ mod tests {
         ] {
             for rank in 0..3 {
                 let (patch, cost) = mesh(HalfSpaceOracle3::try_local_product(
-                    domain, &sites, &owners, rank,
+                    domain, &sites, &owners, rank, &[0; 32],
                 ))?
                 .unwrap();
                 compare(&patch, &reference, &owners, rank);
                 assert_eq!(cost.global_faces, 24);
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn local_motion_reuses_curve_and_rejects_mismatched_velocity_ids() -> Wire<()> {
+        let (domain, sites) = fixture();
+        let layout = LocalLayout(NonZeroUsize::new(2).unwrap());
+        let team = RankTeam::new(layout.0)?;
+        let owners = [0; 8];
+        let (patch, _) = HalfSpaceOracle3::build_local_supported_periodic(
+            domain,
+            &sites,
+            &owners,
+            &layout,
+            Some(&team),
+        )?;
+        let reference = mesh(HalfSpaceOracle3::build_supported_periodic(domain, &sites))?;
+        let full = reference.geometry();
+        assert!(patch.motion_plan(&owners[..7], &layout).is_err());
+        let plan = patch.motion_plan(&owners, &layout)?;
+        assert_eq!(plan.imported(), 0);
+        let mut velocities: BTreeMap<_, _> = sites
+            .iter()
+            .enumerate()
+            .map(|(i, s)| (s.id, [i as f64 / 64., 0.125, -0.0625]))
+            .collect();
+        let saved = velocities.remove(&sites[0].id).unwrap();
+        assert!(plan.apply(&velocities, None).is_err());
+        velocities.insert(sites[0].id, [f64::INFINITY; 3]);
+        assert!(plan.apply(&velocities, None).is_err());
+        velocities.insert(sites[0].id, saved);
+        for drift in [0., 1.] {
+            for v in velocities.values_mut() {
+                v[1] += drift;
+            }
+            let local = plan.apply(&velocities, Some(&team))?;
+            let rates =
+                prescribed_motion_rates3(full, &velocities, [0.; 3]).map_err(|e| e.to_string())?;
+            assert_eq!(local.faces().len(), full.faces().len());
+            for (i, (face, actual)) in local.faces().enumerate() {
+                let expected = rates.face(full.face_ref(i).unwrap()).unwrap();
+                assert_eq!(face.key, full.faces()[i].key);
+                assert_eq!(format!("{actual:?}"), format!("{expected:?}"));
+            }
+            assert_eq!(local.cells().len(), sites.len());
+            for (i, actual) in local.cells() {
+                let expected = rates.cell(full.cell_ref(i).unwrap()).unwrap();
+                assert_eq!(format!("{actual:?}"), format!("{expected:?}"));
             }
         }
         Ok(())

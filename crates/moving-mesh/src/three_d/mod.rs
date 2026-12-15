@@ -31,7 +31,8 @@ pub use lloyd::{
     predict_lloyd_velocities3, predict_lloyd_with,
 };
 pub use motion::{
-    CellMotionRate3, FaceMotionRate3, MotionRateError3, MotionRates3, prescribed_motion_rates3,
+    CellMotionRate3, FaceMotionRate3, LocalMotionPlan3, LocalMotionRates3, MotionRateError3,
+    MotionRates3, prescribed_motion_rates3,
 };
 pub use oracle::{
     CartesianDeparture3, ClipCensus3, CubicCartesianDeparture3, DepartureSide3, HalfSpaceOracle3,

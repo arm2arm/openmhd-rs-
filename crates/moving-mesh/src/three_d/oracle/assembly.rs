@@ -217,7 +217,7 @@ impl PeriodicAssembly {
         mut self,
         indices: &[usize],
         length: f64,
-        mut support: Option<&mut Vec<FaceSupport3>>,
+        mut support: Option<&mut LocalSupport3>,
     ) -> Result<(Vec<CellGeometry3>, Vec<SharedFace3>)> {
         if let Some((&key, _)) = self.pending.first_key_value() {
             return Err(GeometryError3::FaceMismatch { key });
@@ -227,6 +227,9 @@ impl PeriodicAssembly {
         }
         let mut faces = Vec::with_capacity(self.closed.len());
         for face in self.closed.into_values() {
+            if let Some(output) = support.as_mut() {
+                output.translations.push(face.right_translation);
+            }
             face.publish_to(
                 |owner, row| {
                     if let Ok(i) = indices.binary_search(&owner) {
@@ -234,7 +237,7 @@ impl PeriodicAssembly {
                     }
                 },
                 &mut faces,
-                support.as_deref_mut(),
+                support.as_mut().map(|s| &mut s.planes),
             )?;
         }
         validate_shared(&mut self.cells, &faces, length, &mut self.quality)?;
