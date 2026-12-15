@@ -18,6 +18,7 @@ CASES = (
     "irregular 16 8 1",
     "product 16 8 1",
     "product 32 8 1",
+    "product 64 8 1",
 )
 FIELDS = ("cells", "resident", "required", "bins", "rounds", "faces", "contacts", "received", "ns")
 
