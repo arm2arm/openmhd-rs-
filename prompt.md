@@ -2842,3 +2842,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **20:24:10 · Codex (user, in this session, approximate UTC)**
 
 > how to ask hermes agent to run cosmological simulation with gas and dark matter show simple promt for OpenMHD-RS code to run on 96 MPi tasks
+
+**23:30:10 · Codex (user, in this session, approximate UTC)**
+
+> why the external agent can't reproduce your galaxy merger test/movie? isvthat multi timestepping and moving mesh is not in the main?

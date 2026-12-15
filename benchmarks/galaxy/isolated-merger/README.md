@@ -31,6 +31,80 @@ updates both neighbors with opposite signs. The pressure and gravity
 approximations make this an exploratory calculation, separate from
 the finite-volume MHD and cosmology qualification campaigns.
 
+## Reproduce the movie from a clean checkout
+
+Use the separate MPI example `isolated-merger` in
+[`apps/openmhd-mpi`](../../../apps/openmhd-mpi/examples/isolated-merger.rs).
+It generates both disks and halos internally. The `coupled-box` example
+evolves a different, periodic cosmological problem. The
+[3D moving MHD driver with individual timesteps](../../m4/moving-bins/RESULTS.md)
+also has a different time integrator. Here the moving gas sites define
+a planar Voronoi tessellation with two **fixed** 1 Myr pressure substeps
+per shared 2 Myr gravity interval. All gas cells participate each time.
+
+### Start with a short check
+
+Run at the repository root with Rust 2024 support, Cargo, Python 3.9+
+and an MPI installation that provides `mpicc`, development headers,
+`mpiexec` and libclang for the Rust MPI bindings. Allow Cargo to fetch
+locked dependencies on the first build. Use a fresh output directory.
+
+```sh
+d=benchmarks/galaxy/isolated-merger
+python3 -B "$d/reproduce.py" merger-smoke --smoke
+```
+
+This tests and builds the release example, launches two MPI ranks
+with one worker each, checks the first three frames through 40 Myr,
+and repeats steps 11–20 from the step 10 snapshot. A run stops at
+the first verification error. Inspect `primary/solver.log` and
+`restart/solver.log` in that output directory. A digest mismatch
+can reflect the compiler, platform math or MPI layout. Keep the
+reference unchanged when investigating differences.
+
+### Evolve through 10 Gyr and render
+
+Install NumPy, SciPy, Pillow, FFmpeg with libx264 and DejaVu Sans
+(regular and bold). Set `PLOT_FONT_DIR` to the directory containing
+`DejaVuSans.ttf` and `DejaVuSans-Bold.ttf` when needed. Reserve
+about 1.1 GB for snapshots plus space for the build and movie.
+
+```sh
+python3 -B "$d/reproduce.py" merger-run --render
+```
+
+The [launcher](reproduce.py) keeps **two MPI ranks** throughout.
+The original 96 cores meant two ranks of 48 Rayon workers. The
+continuation used two ranks of 24. A 96-rank job changes the force
+reduction and the continuation explicitly requires two ranks.
+Inside a Newton allocation with two tasks and 16 CPUs each, use
+`--slurm --workers 16`. To reuse a tested executable, pass
+`--binary /absolute/path/to/isolated-merger`. The output directory must
+be visible to both ranks. Omit `--render` for compute-only nodes.
+
+The primary run uses arguments `THREADS 2 6000 2 10 0.4` and stops
+at step 3850 under the registered coalescence criterion. The helper
+checks all 386 frames and replays the final ten steps before restarting
+at 3850 with `THREADS 2 5000 2 10 0.4 --follow-remnant FRAME`.
+It verifies the 116 continuation frames including the shared endpoint.
+A fresh checkout contains the [published video](../../../docs/images/isolated_merger_20261213/merger.mp4)
+and per-frame digests. The 501 unique binary snapshots are generated
+locally. There is no dependency on historical job numbers, log files,
+a private registry ZIP or a pre-existing simulation directory.
+
+### Render two existing snapshot directories
+
+```sh
+python3 -B "$d/reproduce.py" merger-video --frames merger-run/primary merger-run/continuation --render
+```
+
+This mode needs no Rust build or MPI launcher. It checks every snapshot
+against the two published SHA-256 lists, verifies that both copies of
+step 3850 agree and writes `merger-video/media/merger.mp4`. The
+scientific check compares frame contents before encoding. The 1920 × 922
+master and the scaled 1600 × 768 blog video have different byte streams.
+Font and encoder versions also affect rendered pixels.
+
 ## Checks specified before running
 
 Run the Rust geometry, mass-profile and force tests. Measure the
@@ -120,7 +194,12 @@ The central density cannot be attributed solely to the interaction.
 A stable long-duration isolated disk and resolution study are needed
 before using these runs to interpret galaxy formation.
 
-### Reproduce the measurements
+### Reduce the original Slurm logs and controls
+
+These historical audit scripts expect the original job IDs, run logs,
+snapshot directories and collected `config.json` metadata. The
+[portable launcher](#reproduce-the-movie-from-a-clean-checkout) above
+reproduces the movie separately from this seven-job audit.
 
 The [primary history](../../../tests/reference/isolated_merger/40499f827a/history.csv),
 [continuation](../../../tests/reference/isolated_merger/40499f827a/continuation.csv)
