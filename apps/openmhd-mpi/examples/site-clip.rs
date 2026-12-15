@@ -14,8 +14,9 @@ mod fixture;
 
 fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let [kind, side, threads] = args.as_slice() else {
-        return Err("expected irregular side threads".into());
+    let narrow = args.last().is_some_and(|s| s == "narrow");
+    let [kind, side, threads] = &args[..args.len() - usize::from(narrow)] else {
+        return Err("expected irregular side threads [narrow]".into());
     };
     let workers = threads.parse::<NonZeroUsize>().map_err(|e| e.to_string())?;
     let layout =
@@ -64,14 +65,26 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     world.barrier();
     let before = layout.bytes_received.get();
     let start = Instant::now();
-    let (candidate, cost, stored) = HalfSpaceOracle3::build_distributed_supported_periodic(
-        domain,
-        epoch,
-        &dir,
-        &local,
-        &layout,
-        Some(&layout.team),
-    )?;
+    let (candidate, cost, stored, retried) = if narrow {
+        HalfSpaceOracle3::build_narrow_supported_periodic(
+            domain,
+            epoch,
+            &dir,
+            &local,
+            &layout,
+            Some(&layout.team),
+        )?
+    } else {
+        let (geometry, cost, stored) = HalfSpaceOracle3::build_distributed_supported_periodic(
+            domain,
+            epoch,
+            &dir,
+            &local,
+            &layout,
+            Some(&layout.team),
+        )?;
+        (geometry, cost, stored, false)
+    };
     let ns = start.elapsed().as_nanos();
     let bytes = layout.bytes_received.get() - before;
     world.barrier();
@@ -119,6 +132,9 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
         contacts += planes.iter().map(Vec::len).sum::<usize>();
     }
     layout.agree(b"paired clips matched")?;
+    if narrow {
+        println!("NARROW start {rank} {stored} {} {bytes}", u8::from(retried));
+    }
     println!(
         "CLIPS {kind} {n} {workers} {rank} {} {stored} {} {} {} {contacts} {bytes} {ns} {reference_bytes} {reference_ns}",
         local.len(),

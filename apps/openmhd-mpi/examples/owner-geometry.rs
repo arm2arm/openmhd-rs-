@@ -86,6 +86,7 @@ fn distributed(
     owners: &[usize],
     layout: &MpiLayout<'_>,
     stage: &str,
+    narrow: bool,
 ) -> Result<(LocalSupportedGeometry3, LloydCensus3), String> {
     let rank = layout.rank();
     let mut directory = Vec::with_capacity(sites.len());
@@ -97,14 +98,35 @@ fn distributed(
         }
     }
     let epoch = mhd_io::digest(&[b"local sweep fixture", stage.as_bytes()]);
-    let (patch, cost, stored) = HalfSpaceOracle3::build_distributed_supported_periodic(
-        domain,
-        epoch,
-        &directory,
-        &local,
-        layout,
-        Some(&layout.team),
-    )?;
+    let before = layout.bytes_received.get();
+    let (patch, cost, stored) = if narrow {
+        let (patch, cost, stored, retried) = HalfSpaceOracle3::build_narrow_supported_periodic(
+            domain,
+            epoch,
+            &directory,
+            &local,
+            layout,
+            Some(&layout.team),
+        )?;
+        let bytes = layout.bytes_received.get() - before;
+        println!(
+            "NARROW {stage} {rank} {stored} {} {bytes}",
+            u8::from(retried)
+        );
+        if stage == "start" && retried {
+            return Err("unnecessary retry on jittered grid".into());
+        }
+        (patch, cost, stored)
+    } else {
+        HalfSpaceOracle3::build_distributed_supported_periodic(
+            domain,
+            epoch,
+            &directory,
+            &local,
+            layout,
+            Some(&layout.team),
+        )?
+    };
     if cost.local_cells != local.len()
         || stored > sites.len()
         || stored < local.len() + cost.imported
@@ -118,12 +140,13 @@ fn distributed(
 
 fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let local_sites = args.last().is_some_and(|s| s == "distributed-sweeps");
+    let narrow = args.last().is_some_and(|s| s == "narrow-sweeps");
+    let local_sites = narrow || args.last().is_some_and(|s| s == "distributed-sweeps");
     let sweeps = local_sites || args.last().is_some_and(|s| s == "sweeps");
     let rates = sweeps || args.last().is_some_and(|s| s == "rates");
     let [kind, side, threads] = &args[..args.len() - usize::from(rates)] else {
         return Err(
-            "expected irregular|product side workers [rates|sweeps|distributed-sweeps]".into(),
+            "expected irregular|product side workers [rates|sweeps|distributed-sweeps|narrow-sweeps]".into(),
         );
     };
     let workers = threads.parse::<NonZeroUsize>().map_err(|e| e.to_string())?;
@@ -179,7 +202,7 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     world.barrier();
     let start = Instant::now();
     let (patch, counts) = if local_sites {
-        distributed(domain, &sites, &owners, &layout, "start")?
+        distributed(domain, &sites, &owners, &layout, "start", narrow)?
     } else {
         HalfSpaceOracle3::build_local_supported_periodic(domain, &sites, &owners, &layout, team)?
     };
@@ -203,7 +226,12 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
                 0
             } else {
                 // One directory announcement for the initial jittered grid.
-                counts.local_cells as u64 + u64::from(local_sites)
+                let votes = if narrow && layout.ranks().get() > 1 {
+                    sites.len().div_ceil(HalfSpaceOracle3::MAX_GENERATORS) as u64
+                } else {
+                    0
+                };
+                counts.local_cells as u64 + u64::from(local_sites) + votes
             }
     {
         return Err("work, cell or face count mismatch".into());
@@ -212,7 +240,15 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
         motion::check(&patch, full.geometry(), &owners, &layout)?;
     }
     if sweeps {
-        sweep::check(&patch, full.geometry(), &owners, &layout, n, local_sites)?;
+        sweep::check(
+            &patch,
+            full.geometry(),
+            &owners,
+            &layout,
+            n,
+            local_sites,
+            narrow,
+        )?;
     }
     layout.agree(b"checked local supported geometry")?;
     println!(

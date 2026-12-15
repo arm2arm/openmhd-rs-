@@ -404,6 +404,21 @@ impl HalfSpaceOracle3 {
         Ok((cloud, key))
     }
 
+    pub(in crate::three_d::oracle) fn narrow_index(
+        domain: Domain3,
+        epoch: [u8; 32],
+        directory: &Directory,
+        local: &[Generator3],
+        layout: &impl Layout,
+    ) -> Wire<(IndexedPeriodicFaces3, [u8; 32])> {
+        let key = digest(&[b"narrow-periodic-replay-v1", &epoch]);
+        let patch = Self::discover(domain, key, directory, local, layout, false)?;
+        let generation = patch.generation;
+        let mut cloud = agree(layout, mesh(patch.into_index(domain, directory.len())))?;
+        cloud.bins.order.as_mut().expect("distributed order").probe = true;
+        Ok((cloud, generation))
+    }
+
     fn discover(
         domain: Domain3,
         epoch: [u8; 32],
@@ -505,7 +520,11 @@ impl PeriodicSitePatch3 {
         }
         let limit = self.radius_squared.mul(&D::dyadic(4, 0))?;
         let bins = PeriodicBins {
-            order: Some(SiteOrder { global, total }),
+            order: Some(SiteOrder {
+                global,
+                total,
+                probe: false,
+            }),
             size,
             owners,
             addresses,

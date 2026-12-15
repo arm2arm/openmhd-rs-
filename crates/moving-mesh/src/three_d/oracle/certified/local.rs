@@ -156,6 +156,72 @@ impl Ledger {
     }
 }
 
+type LocalPieces = (Ledger, Vec<usize>, assembly::PeriodicAssembly);
+
+/// Only a missing in-range support in a digest-checked producer packet
+/// can trigger a broader search. A damaged envelope is a hard failure.
+fn needs_sites(
+    order: &indexed::SiteOrder,
+    epoch: &[u8; 32],
+    owner: usize,
+    packet: &[u8],
+    summary: &[u8],
+) -> Wire<bool> {
+    let mut m = Decoder::new(unseal(summary, MOMENT)?);
+    let mut d = Decoder::new(unseal(packet, FORMAT)?);
+    if m.bytes()? != epoch
+        || m.usize()? != owner
+        || m.bytes()? != digest(&[packet])
+        || d.bytes()? != epoch
+        || d.usize()? != owner
+        || order.global.binary_search(&owner).is_err()
+    {
+        return Err("invalid narrow clip or producer".into());
+    }
+    let _predicates = d.usize()?;
+    let planes = d.usize()?;
+    let contacts = d.usize()?;
+    let n = d.count(8)?;
+    if planes > order.total * 27 - 7 || contacts > planes || n > planes {
+        return Err("invalid narrow clip counts".into());
+    }
+    let mut missing = false;
+    let mut previous = None;
+    for _ in 0..n {
+        let code = d.usize()?;
+        if code / 27 >= order.total || previous.is_some_and(|p| p >= code) {
+            return Err("invalid narrow support ordinal".into());
+        }
+        missing |= order.global.binary_search(&(code / 27)).is_err();
+        previous = Some(code);
+    }
+    Ok(missing)
+}
+
+/// No geometric state has been published when a tile requests a retry.
+/// All ranks must make the same decision before they enter the next tile.
+fn retry_tile(layout: &dyn Exchange, rank: usize, missing: bool) -> Wire<bool> {
+    let producers: Vec<_> = (0..layout.rank_count().get()).collect();
+    let votes = agree(
+        layout,
+        layout.exchange(&producers, &|i| {
+            if i != rank {
+                return Err("foreign halo decision".into());
+            }
+            Ok(vec![u8::from(missing)])
+        }),
+    )?;
+    let valid = votes.len() == producers.len()
+        && votes.iter().all(|v| matches!(v.as_slice(), [0] | [1]))
+        && votes[rank] == [u8::from(missing)];
+    let retry = votes.iter().any(|v| v == &[1]);
+    layout.agree_bytes(&[u8::from(valid), u8::from(retry)])?;
+    if !valid {
+        return Err("invalid halo decision".into());
+    }
+    Ok(retry)
+}
+
 struct Tile<'a> {
     epoch: &'a [u8; 32],
     owners: &'a [usize],
@@ -299,8 +365,9 @@ impl OwnerClipping<'_> {
         team: Option<&RankTeam>,
         schedule: LloydSchedule3,
     ) -> Wire<(LloydCentroids3, LloydCensus3)> {
-        let (mut ledger, indices, state) =
-            self.local_exchange(epoch, owners, rank, layout, team, schedule)?;
+        let (mut ledger, indices, state) = self
+            .local_exchange(epoch, owners, rank, layout, team, schedule)?
+            .ok_or("unexpected Lloyd halo retry")?;
         ledger.cost.local_cells = indices.len();
         ledger.cost.incident_faces = agree(
             layout,
@@ -319,7 +386,7 @@ impl OwnerClipping<'_> {
         layout: &dyn Exchange,
         team: Option<&RankTeam>,
         schedule: LloydSchedule3,
-    ) -> Wire<(Ledger, Vec<usize>, assembly::PeriodicAssembly)> {
+    ) -> Wire<Option<LocalPieces>> {
         let ranks = layout.rank_count().get();
         let mut ledger = Ledger::default();
         let mut state = assembly::PeriodicAssembly::default();
@@ -374,6 +441,23 @@ impl OwnerClipping<'_> {
             layout.agree_bytes(&digest(&rows.iter().map(Vec::as_slice).collect::<Vec<_>>()))?;
             let incoming = agree(layout, layout.direct_messages(&out))?;
             drop(out);
+            if let Some(order) = self.order().filter(|o| o.probe && ranks > 1) {
+                let inspect = || -> Wire<bool> {
+                    if incoming.len() != ranks {
+                        return Err("missing narrow clip producer".into());
+                    }
+                    let mut missing = false;
+                    for (i, body) in tile.receive(&incoming)?.into_iter().enumerate() {
+                        if let Some(packet) = body {
+                            missing |= needs_sites(order, epoch, start + i, packet, &rows[i])?;
+                        }
+                    }
+                    Ok(missing)
+                };
+                if retry_tile(layout, rank, agree(layout, inspect())?)? {
+                    return Ok(None);
+                }
+            }
             let result = on_team(team, || -> Wire<()> {
                 if incoming.len() != ranks {
                     return Err("missing Lloyd source rank".into());
@@ -417,7 +501,7 @@ impl OwnerClipping<'_> {
             });
             agree(layout, result)?;
         }
-        Ok((ledger, indices, state))
+        Ok(Some((ledger, indices, state)))
     }
 }
 
@@ -578,6 +662,46 @@ mod tests {
             HalfSpaceOracle3::predict_local_periodic(domain, &sites, &owners, 1, &layout, None)
                 .is_err()
         );
+        Ok(())
+    }
+
+    #[test]
+    fn narrow_retry_requires_a_valid_producer_and_a_missing_active_site() -> Wire<()> {
+        let (domain, sites) = fixture();
+        let cloud = mesh(IndexedPeriodicFaces3::new(domain, &sites))?;
+        let work = cloud.clipping(true);
+        let epoch = [47; 32];
+        let packet = work.certificate(0, &epoch)?;
+        let (piece, _) = work.decode_certificate(0, &epoch, &packet)?;
+        let peer = piece
+            .raw
+            .values()
+            .flatten()
+            .filter_map(|s| s.plane.neighbour)
+            .find(|&j| j != 0)
+            .unwrap();
+        let clip = Clip { packet, piece };
+        let row = clip.summary(&epoch, 0);
+        let mut order = indexed::SiteOrder {
+            global: (0..sites.len()).collect(),
+            total: sites.len(),
+            probe: true,
+        };
+        assert!(!needs_sites(&order, &epoch, 0, &clip.packet, &row)?);
+        order.global.remove(peer);
+        assert!(needs_sites(&order, &epoch, 0, &clip.packet, &row)?);
+        assert!(needs_sites(&order, &[46; 32], 0, &clip.packet, &row).is_err());
+        assert!(needs_sites(&order, &epoch, 1, &clip.packet, &row).is_err());
+        let mut damaged = clip.packet.clone();
+        damaged[55] ^= 1;
+        assert!(needs_sites(&order, &epoch, 0, &damaged, &row).is_err());
+        let other = work.certificate(1, &epoch)?;
+        assert!(needs_sites(&order, &epoch, 0, &other, &row).is_err());
+        order.global.remove(0);
+        assert!(needs_sites(&order, &epoch, 0, &clip.packet, &row).is_err());
+        let layout = LocalLayout(NonZeroUsize::MIN);
+        assert!(retry_tile(&layout, 0, true)?);
+        assert!(!retry_tile(&layout, 0, false)?);
         Ok(())
     }
 
