@@ -31,7 +31,15 @@ These counts give no estimate of the remaining computing time.
 The [extended replay](../tests/reference/m2c_oblique_wave/b01-gauge-w56-20261215/README.md)
 covers both waves through 56 of 128 windows in all three frames.
 The constant gauge matched at 336 checkpoints across 172,748 Heun
-stages. Each frame reached 43.75% of a period. The [8³ field error history](../tests/reference/m2c_oblique_wave/b01-errors-w52-20261215/README.md) shows a 69.26% initial error relative to the perturbation amplitude. At W52 the errors were 68.87% and 68.50%. A [separate projected opening](../tests/reference/m2c_oblique_wave/split-projection-20261215/README.md) reduced the initial error to 68.81% with identical gas and geometry. The first accepted interval showed only a 0.648% relative reduction. The original wave series is unchanged. The [69-cell contact
+stages. Each frame reached 43.75% of a period. The [8³ field error history](../tests/reference/m2c_oblique_wave/b01-errors-w52-20261215/README.md) shows a 69.26% initial error relative to the perturbation amplitude. At W52 the errors were 68.87% and 68.50%. A [separate projected opening](../tests/reference/m2c_oblique_wave/split-projection-20261215/README.md) reduced the initial error to 68.81% with identical gas and geometry. The first accepted interval showed only a 0.648% relative reduction. The original wave series is unchanged.
+
+A [separate compact quadratic projection](../tests/reference/m2c_oblique_wave/compact-split-20261215/README.md)
+reduced first-step magnetic error from 68.81% to 12.93% of the wave
+amplitude in all six pairs. All 36 raw divergence comparisons worsened.
+The arithmetic-face diagnostic on the analytic averages explains
+part of this discrepancy. Keep this method experimental.
+
+The [69-cell contact
 census](../benchmarks/m2/events/COUPLED.md#independent-p28-census-and-exposure)
 verified 246 components. All five broad M2 gates remain open.
 

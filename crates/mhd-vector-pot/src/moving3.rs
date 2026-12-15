@@ -173,6 +173,8 @@ pub enum MagneticReconstruction3 {
     Topological,
     /// Smooth metric support with analytic one-sided tangents at Cartesian splits.
     PeriodicMetric,
+    /// Quadratic shared-face fit with a smooth support radius of 2.5 cell widths.
+    PeriodicMetricCompact,
     /// Two-and-a-half-width cubic Stokes reconstruction on the same periodic stages.
     PeriodicMetricCubic,
     /// Four-width cubic Stokes reconstruction for anisotropic compressed cells.
@@ -604,6 +606,7 @@ impl Epoch {
             && methods != SPLIT_TRANSLATED_METRIC
             && methods != SPLIT_RESOLVED_FACES_METRIC
             && methods != SPLIT_RESOLVED_LIMITERS_METRIC
+            && methods != SPLIT_COMPACT_METRIC
         {
             return Err("split translation requires the registered periodic metric methods".into());
         }
@@ -944,6 +947,10 @@ const SPLIT_RESOLVED_FACES_METRIC: CoupledMethods3 = CoupledMethods3 {
     face: FaceReconstruction3::LimitedLinearResolvedFaces,
     ..SPLIT_TRANSLATED_METRIC
 };
+const SPLIT_COMPACT_METRIC: CoupledMethods3 = CoupledMethods3 {
+    magnetic: MagneticReconstruction3::PeriodicMetricCompact,
+    ..SPLIT_RESOLVED_LIMITERS_METRIC
+};
 const SPLIT_RESOLVED_LIMITERS_METRIC: CoupledMethods3 = CoupledMethods3 {
     face: FaceReconstruction3::LimitedLinearResolvedLimiters,
     ..SPLIT_TRANSLATED_METRIC
@@ -1113,15 +1120,38 @@ impl PeriodicMhd3 {
         face: FaceReconstruction3,
         initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<(CellState3, Vec3)>,
     ) -> Result<Self> {
-        Self::assemble_projected(
+        Self::from_projected_integrals_with_split_methods(
             domain,
             sites,
-            (deformation, Some(translation)),
+            deformation,
+            translation,
             model,
             CoupledMethods3 {
                 face,
                 ..SPLIT_TRANSLATED_METRIC
             },
+            initial,
+        )
+    }
+
+    /// Choose a supported split method for both initial projection and motion.
+    /// The compact quadratic curl uses resolved limiters and linear upwinding.
+    /// Unsupported method combinations fail at the geometry assembly boundary.
+    pub fn from_projected_integrals_with_split_methods(
+        domain: Domain3,
+        sites: &[Generator3],
+        deformation: BTreeMap<CellId, Vec3>,
+        translation: Vec3,
+        model: Model3,
+        methods: CoupledMethods3,
+        initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<(CellState3, Vec3)>,
+    ) -> Result<Self> {
+        Self::assemble_projected(
+            domain,
+            sites,
+            (deformation, Some(translation)),
+            model,
+            methods,
             initial,
         )
     }

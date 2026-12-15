@@ -19,18 +19,24 @@ SUMMARY = "2729996b37bbefe2a7f5d6611545e9b2000c45debd3d645b6fb1b3d2570f3768"
 def opening(raw, arm, record):
     require(hashlib.sha256(raw).hexdigest() == record["raw_sha256"] and len(raw) == record["native_bytes"],
             "registered raw stream")
-    d, _, target, states = modes(8, RADII[0])
+    rows = []
+    for line in raw.splitlines():
+        if line == b"END_SNAPSHOT 0":
+            return opening_errors(rows, arm, RADII[0])
+        if line.startswith(b"CELL "):
+            rows.append(line)
+    raise ValueError("missing opening terminator")
+
+
+def opening_errors(rows, arm, radius):
+    d, _, target, states = modes(8, radius)
     potential = states[arm]
     field = curl(d, potential)
     errors = dict(potential=0., magnetic=0., target=0.)
     centres = set()
-    for line in raw.splitlines():
-        if line == b"END_SNAPSHOT 0":
-            break
-        if not line.startswith(b"CELL "):
-            continue
+    for line in rows:
         row = line.split()
-        require(len(row) == 40 and row[2:5] == [b"0"]*3, "opening row")
+        require(len(row) == 40 and row[0] == b"CELL" and row[2:5] == [b"0"]*3, "opening row")
         z = struct.unpack(">35d", bytes.fromhex(b"".join(row[5:]).decode("ascii")))
         require(all(map(math.isfinite, z)), "finite exported state")
         point = z[:3]
@@ -42,8 +48,6 @@ def opening(raw, arm, record):
             for i, v in enumerate(want):
                 value = v if key == "potential" else GUIDE[i]+v
                 errors[key] = max(errors[key], abs(z[start+i]-value))
-    else:
-        raise ValueError("missing opening terminator")
     require(centres == set(product([i/16 for i in range(1, 16, 2)], repeat=3)), "complete opening grid")
     require(max(errors.values()) <= LIMIT, "symbol and native opening disagree " + repr(errors))
     return errors

@@ -18,7 +18,9 @@ from review_metric_event_window import measure_snapshot, snapshot_bytes, verify_
 
 SCHEMA = "m2c-oblique-metric-split-boost-first-step-review-v1"
 PROJECTED = "metric-event-split-projected-step"
+COMPACT = "metric-event-split-projected-compact-step"
 PROFILES = {
+    COMPACT: b"m2c-oblique-metric-split-projected-compact-step-v1",
     PROJECTED: b"m2c-oblique-metric-split-projected-step-v1",
     "metric-event-split-boost-step": b"m2c-oblique-metric-split-boost-step-v1",
     "metric-event-split-resolved-face-step": b"m2c-oblique-metric-split-resolved-face-step-v1",
@@ -69,7 +71,7 @@ def measure(stream, native, catalog, workers):
     parallel = int(wave == "standing")
     initial, old_areas, totals, scales = measure_snapshot(
         before, origin, velocity, 0, 0., parallel, workers, boost=boost, once_rounded=True,
-        round_primary=chart == ROUNDED_CHART, projected_initial=mode == PROJECTED,
+        round_primary=chart == ROUNDED_CHART, projected_initial=mode in (PROJECTED, COMPACT),
     )
     final, new_areas, _, _ = measure_snapshot(
         after, origin, velocity, 1, end, parallel, workers, totals, scales,

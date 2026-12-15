@@ -29,6 +29,8 @@ const CARTESIAN_SLIP_HLLD_FORMAT: u64 = 0x4d32_4333_0000_0014;
 const CARTESIAN_CENTERED_HLLD_FORMAT: u64 = 0x4d32_4333_0000_0015;
 const CARTESIAN_DRIFT_HLLD_FORMAT: u64 = 0x4d32_4333_0000_0016;
 const PERIODIC_WIDE_CUBIC_FORMAT: u64 = 0x4d32_4333_0000_0017;
+const PERIODIC_COMPACT_METRIC_FORMAT: u64 = 0x4d32_4333_0000_0018;
+const SPLIT_COMPACT_METRIC_FORMAT: u64 = 0x4d32_4333_0000_0019;
 const RECORD_BYTES: usize = 20 * 8;
 
 const CELL_AVERAGE_FORMATS: [(u64, FaceReconstruction3); 12] = [
@@ -120,6 +122,7 @@ fn magnetic_format(method: MagneticReconstruction3) -> u64 {
     match method {
         MagneticReconstruction3::Topological => FORMAT,
         MagneticReconstruction3::PeriodicMetric => PERIODIC_METRIC_FORMAT,
+        MagneticReconstruction3::PeriodicMetricCompact => PERIODIC_COMPACT_METRIC_FORMAT,
         MagneticReconstruction3::PeriodicMetricCubic => PERIODIC_CUBIC_FORMAT,
         MagneticReconstruction3::PeriodicMetricCubicWide => PERIODIC_WIDE_CUBIC_FORMAT,
     }
@@ -129,6 +132,7 @@ fn get_full_magnetic(reader: &mut Decoder<'_>) -> Result<MagneticReconstruction3
     match reader.u64()? {
         FORMAT => Ok(MagneticReconstruction3::Topological),
         PERIODIC_METRIC_FORMAT => Ok(MagneticReconstruction3::PeriodicMetric),
+        PERIODIC_COMPACT_METRIC_FORMAT => Ok(MagneticReconstruction3::PeriodicMetricCompact),
         PERIODIC_CUBIC_FORMAT => Ok(MagneticReconstruction3::PeriodicMetricCubic),
         PERIODIC_WIDE_CUBIC_FORMAT => Ok(MagneticReconstruction3::PeriodicMetricCubicWide),
         _ => Err("invalid checkpoint magnetic reconstruction".into()),
@@ -241,6 +245,7 @@ impl PeriodicMhd3 {
         let format = if let Some(translation) = self.epoch.translation {
             w.floats(&translation);
             match self.methods.face {
+                _ if self.methods == SPLIT_COMPACT_METRIC => SPLIT_COMPACT_METRIC_FORMAT,
                 FaceReconstruction3::LimitedLinearResolvedFaces => {
                     SPLIT_RESOLVED_FACES_METRIC_FORMAT
                 }
@@ -265,7 +270,8 @@ impl PeriodicMhd3 {
             DIRECTIONAL_UPWIND_FORMAT
         } else if matches!(
             self.methods.magnetic,
-            MagneticReconstruction3::PeriodicMetricCubic
+            MagneticReconstruction3::PeriodicMetricCompact
+                | MagneticReconstruction3::PeriodicMetricCubic
                 | MagneticReconstruction3::PeriodicMetricCubicWide
         ) {
             w.u64(face_format.unwrap_or(FORMAT));
@@ -345,6 +351,10 @@ impl PeriodicMhd3 {
             .or_else(|_| {
                 mhd_io::unseal(bytes, SPLIT_RESOLVED_LIMITERS_METRIC_FORMAT)
                     .map(|payload| (payload, SPLIT_RESOLVED_LIMITERS_METRIC))
+            })
+            .or_else(|_| {
+                mhd_io::unseal(bytes, SPLIT_COMPACT_METRIC_FORMAT)
+                    .map(|payload| (payload, SPLIT_COMPACT_METRIC))
             });
         let (mut r, methods) = if let Ok((payload, methods)) = translated {
             let mut reader = Decoder::new(payload);
@@ -384,6 +394,7 @@ impl PeriodicMhd3 {
                 },
             )
         } else if let Some((payload, magnetic)) = [
+            MagneticReconstruction3::PeriodicMetricCompact,
             MagneticReconstruction3::PeriodicMetricCubic,
             MagneticReconstruction3::PeriodicMetricCubicWide,
         ]

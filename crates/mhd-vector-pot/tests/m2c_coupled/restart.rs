@@ -101,3 +101,67 @@ fn valid_outer_checksum_cannot_hide_an_inconsistent_rebuild_witness() {
         "{error}"
     );
 }
+
+#[test]
+fn compact_metric_restart_continues_nonuniform_moving_step() {
+    use mhd_vector_pot::moving3::{CoupledMethods3, MagneticReconstruction3};
+    let points = sites();
+    let methods = CoupledMethods3 {
+        magnetic: MagneticReconstruction3::PeriodicMetricCompact,
+        ..CoupledMethods3::default()
+    };
+    let mut a = PeriodicMhd3::from_conserved_integrals_with_methods(
+        domain(),
+        &points,
+        flow(&points),
+        model(),
+        methods,
+        |geometry, owner| nonuniform(geometry.cell(owner)?),
+    )
+    .unwrap();
+    a.step(1. / 1024.).unwrap();
+    let bytes = a.checkpoint_bytes(b"compact moving curl").unwrap();
+    mhd_io::unseal(&bytes, 0x4d32_4333_0000_0018).unwrap();
+    let (mut b, meta) = PeriodicMhd3::from_checkpoint(&bytes).unwrap();
+    assert_eq!(meta, b"compact moving curl");
+    assert_eq!(b.magnetic_reconstruction(), methods.magnetic);
+    assert_eq!(bytes, b.checkpoint_bytes(&meta).unwrap());
+    for dt in [1. / 1024., 1. / 2048.] {
+        let p = a.step(dt).unwrap();
+        let q = b.step(dt).unwrap();
+        assert_eq!(p.predictor.exchanges, q.predictor.exchanges);
+        assert_eq!(p.corrector.target_field, q.corrector.target_field);
+        assert_eq!(
+            p.corrector.magnetic_transfers,
+            q.corrector.magnetic_transfers
+        );
+        assert_eq!(
+            a.checkpoint_bytes(&meta).unwrap(),
+            b.checkpoint_bytes(&meta).unwrap()
+        );
+    }
+}
+
+#[test]
+fn compact_metric_rejects_unregistered_split_faces() {
+    use mhd_vector_pot::moving3::{CoupledMethods3, MagneticReconstruction3};
+    let points = sites();
+    let methods = CoupledMethods3 {
+        magnetic: MagneticReconstruction3::PeriodicMetricCompact,
+        ..CoupledMethods3::default()
+    };
+    let result = PeriodicMhd3::from_projected_integrals_with_split_methods(
+        domain(),
+        &points,
+        flow(&points),
+        model().reference_velocity,
+        model(),
+        methods,
+        |_, _| unreachable!("reject incompatible methods before projecting"),
+    );
+    let error = result.err().unwrap();
+    assert!(
+        error.to_string().contains("split translation requires"),
+        "{error}"
+    );
+}

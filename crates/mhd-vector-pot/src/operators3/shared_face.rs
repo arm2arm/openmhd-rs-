@@ -133,9 +133,18 @@ impl SharedFaceCurl3 {
 
     /// Use the periodic metric support for both owner fits on every face.
     pub fn from_validated_metric(g: &ValidatedGeometry3) -> Result<Self, FitError3> {
-        Self::from_metrics_with_metric_support(
+        Self::from_validated_metric_radius(g, MetricRadius3::FourWidths)
+    }
+
+    /// Fit both sides of each face with the selected periodic radius.
+    pub fn from_validated_metric_radius(
+        g: &ValidatedGeometry3,
+        radius: MetricRadius3,
+    ) -> Result<Self, FitError3> {
+        Self::from_metrics_with_metric_radius(
             OperatorMesh3::from_validated(g)?,
             g.faces().iter().map(|f| f.covariance).collect(),
+            radius,
         )
     }
 

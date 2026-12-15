@@ -166,7 +166,7 @@ enum Selection<'a> {
     },
     MetricEvent(u32, u8, bool, MagneticReconstruction3),
     MetricSplitBoostStep(u32, u8, Vec3, FaceReconstruction3),
-    ProjectedSplitStep(u32, u8, Vec3),
+    ProjectedSplitStep(u32, u8, Vec3, MagneticReconstruction3),
     CubicAffine(cubic_affine::AffineCase),
     MetricCheckpoint {
         cap: u32,
@@ -807,12 +807,17 @@ fn metric_event(
     let profile = if matches!(span, MetricSpan::ProjectedSplitStep) {
         if checkpoint.is_some()
             || translation.is_none()
-            || sim.magnetic_reconstruction() != MagneticReconstruction3::PeriodicMetric
             || sim.face_reconstruction() != FaceReconstruction3::LimitedLinearResolvedLimiters
         {
             return Err("unsupported projected split trajectory".into());
         }
-        "m2c-oblique-metric-split-projected-step-v1"
+        match sim.magnetic_reconstruction() {
+            MagneticReconstruction3::PeriodicMetric => "m2c-oblique-metric-split-projected-step-v1",
+            MagneticReconstruction3::PeriodicMetricCompact => {
+                "m2c-oblique-metric-split-projected-compact-step-v1"
+            }
+            _ => return Err("unsupported projected split curl".into()),
+        }
     } else if sim.magnetic_reconstruction() == MagneticReconstruction3::PeriodicMetricCubic {
         if full_window {
             "m2c-oblique-shared-face-cubic-event-window-v1"
@@ -1310,7 +1315,7 @@ fn run(
         match selection {
             Selection::Boost(_, boost)
             | Selection::MetricSplitBoostStep(_, _, boost, _)
-            | Selection::ProjectedSplitStep(_, _, boost)
+            | Selection::ProjectedSplitStep(_, _, boost, _)
             | Selection::MetricCheckpoint { boost, .. } => boost,
             Selection::CubicAffine(case) => case.boost(),
             _ => [0.; 3],
@@ -1458,14 +1463,18 @@ fn run(
     );
     let start = Instant::now();
     let initialize = || {
-        if matches!(selection, Selection::ProjectedSplitStep(..)) {
-            return PeriodicMhd3::from_projected_integrals_with_split_translation(
+        if let Selection::ProjectedSplitStep(_, _, _, magnetic) = selection {
+            return PeriodicMhd3::from_projected_integrals_with_split_methods(
                 catalog.domain,
                 &catalog.generators,
                 velocity,
                 boost,
                 model,
-                FaceReconstruction3::LimitedLinearResolvedLimiters,
+                CoupledMethods3 {
+                    magnetic,
+                    face: FaceReconstruction3::LimitedLinearResolvedLimiters,
+                    ..CoupledMethods3::default()
+                },
                 |g, owner| {
                     let sample = wave.sample_boosted(g, owner, 0., boost)?;
                     Ok((sample.state, sample.mean_field))
@@ -1640,7 +1649,7 @@ fn run(
         Selection::MetricSplitBoostStep(cap, level, _, _) => {
             return metric_event(&mut out, &sim, wave, cap, level, MetricSpan::Step, None);
         }
-        Selection::ProjectedSplitStep(cap, level, _) => {
+        Selection::ProjectedSplitStep(cap, level, _, _) => {
             return metric_event(
                 &mut out,
                 &sim,
@@ -2028,9 +2037,15 @@ fn main() -> Result<()> {
                 let (cap, level) = metric_window_args(count, level)?;
                 (wave, catalog, threads, Selection::MetricCheckpoint { cap, level, boost: [0.; 3], split: false, face: FaceReconstruction3::LimitedLinear, from: None, output })
             }
-            [mode, wave, catalog, threads, count, level, boost] if mode == "metric-event-split-projected-step" => {
+            [mode, wave, catalog, threads, count, level, boost] if matches!(mode.as_str(),
+                "metric-event-split-projected-step" | "metric-event-split-projected-compact-step") => {
+                let magnetic = if mode == "metric-event-split-projected-compact-step" {
+                    MagneticReconstruction3::PeriodicMetricCompact
+                } else {
+                    MagneticReconstruction3::PeriodicMetric
+                };
                 let (cap, level) = metric_window_args(count, level)?;
-                (wave, catalog, threads, Selection::ProjectedSplitStep(cap, level, split_boost(boost)?))
+                (wave, catalog, threads, Selection::ProjectedSplitStep(cap, level, split_boost(boost)?, magnetic))
             }
             [mode, wave, catalog, threads, count, level, boost]
                 if matches!(
