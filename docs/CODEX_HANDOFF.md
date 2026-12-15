@@ -51,6 +51,18 @@ closes the independent exposure check for this one 69-cell path. Keep
 the three refinement histories and the original decision. Larger
 irregular meshes with repeated changes need new independent witnesses.
 
+## Mixed-clock measurements at 16³, 15 December 2026 UTC
+
+Use 4 MPI ranks × 4 Rayon workers as the 16-core comparison for
+the [switching wave](../benchmarks/m4/moving-bins/owners/scaling/compact/INCIDENT_SCALING.md).
+All 24 runs reproduced the serial checkpoint and divergence histories.
+The median advance fell from 15.169 to 14.801 seconds on this layout.
+Total received bytes were identical in each pair and increased with
+rank count. Prioritize a smaller remote metric representation for
+the accepted drift and preserve the common parent for rollback.
+Repeat with the allocation checks in place. Slurm can share cores
+between independent jobs even when each rank has the requested CPU mask.
+
 ## Mixed-clock polygon derivatives, 15 December 2026 UTC
 
 The opt-in [incident support path](../benchmarks/m4/moving-bins/owners/scaling/compact/INCIDENT_SUPPORT.md)

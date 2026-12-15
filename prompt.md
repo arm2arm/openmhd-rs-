@@ -2891,3 +2891,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **09:46:30 · Codex (user, in this session, approximate UTC)**
 
 > why this one point is still open: M3 · MPI and Rayon, how hard is it to develop in parallel wirh other milestones?
+
+**13:47:00 · Codex (user decision, in this session, approximate UTC)**
+
+> Yes, merge #212 if the same commit is still green
