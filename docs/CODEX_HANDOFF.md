@@ -25,20 +25,20 @@ accumulated phase, divergence and amplitude errors.
 
 ## Independent moving-wave and contact checks, 15 December 2026 UTC
 
-The [six-frame wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w48-20261215/README.md)
-checked all 148,080 stages and all 288 constant-gauge checkpoint offsets.
-Use `--after 48` for the next increment. Preserve the immediate parent,
+The [six-frame wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w52-20261215/README.md)
+checked all 160,420 stages and all 312 constant-gauge checkpoint offsets.
+Use `--after 52` for the next increment. Preserve the immediate parent,
 review and boost links for both waves. The last clock is capped at
 T = 1/√14. Only a complete joined replay can establish gauge coverage.
 Review the nonconstant scalar, field transport and accuracy separately.
 
-The [scalar replay through window 44](../tests/reference/m2c_oblique_wave/b01-cleaning-w44-20261215/README.md)
-links the six window 36 endpoints to 48 later runs over 12,328 intervals.
-Read the W37–40 archive first using `--previous`. Continue from the exact
-recorder and physical parents at W44. Preserve both fit decisions.
+The [scalar replay through window 48](../tests/reference/m2c_oblique_wave/b01-cleaning-w48-20261215/README.md)
+links the six window 36 endpoints to 72 later runs over 18,492 intervals.
+Read the W37–40 and W41–44 archives in order using `--previous`. Continue from the exact
+recorder and physical parents at W48. Preserve both fit decisions.
 
-The [auxiliary frame](../tests/reference/m2c_oblique_wave/b01-origins-w44-20261215/README.md)
-matched the original 48 endpoints in those windows. Preserve both
+The [auxiliary frame](../tests/reference/m2c_oblique_wave/b01-origins-w48-20261215/README.md)
+matched the original 72 endpoints in those windows. Preserve both
 wrapped positions and signed windings. Continue once the next scalar
 histories pass review. The observed window boundaries alone cannot
 certify intermediate origins.
