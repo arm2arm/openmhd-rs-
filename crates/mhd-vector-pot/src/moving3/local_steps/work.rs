@@ -85,6 +85,13 @@ pub struct MovingProfile3 {
     pub sweep_global: usize,
     /// Elapsed time in the distributed sweep including the rank agreement.
     pub sweep_time: Duration,
+    /// True only when this endpoint stores incident vertex supports.
+    pub incident_supports: bool,
+    /// Exact support and derivative inventory at this endpoint.
+    pub support_faces: usize,
+    pub support_vertices: usize,
+    pub support_planes: usize,
+    pub polygon_rates: usize,
     /// Actual team size observed inside drift.
     pub workers: usize,
 }
@@ -92,6 +99,7 @@ pub struct MovingProfile3 {
 #[derive(Default)]
 pub(super) struct Work<'a> {
     pub sweeps: Option<&'a dyn metric::SweepTransport>,
+    pub incident_supports: bool,
     pub team: Option<&'a parallel::RankTeam>,
     pub profile: Option<MovingProfile3>,
 }

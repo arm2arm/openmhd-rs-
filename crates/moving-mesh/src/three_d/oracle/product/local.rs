@@ -45,12 +45,12 @@ impl HalfSpaceOracle3 {
         let mut rows = Vec::with_capacity(indices.len() * 6);
         for &i in &indices {
             for axis in 0..3 {
-                rows.push(grid.positive_face(i, axis, &sites)?);
+                rows.push(grid.positive_face(i, axis, &sites, None)?);
                 let mut step = [0; 3];
                 step[axis] = -1;
                 let (previous, _) = grid.neighbour(i, step);
                 if owners[previous] != rank {
-                    rows.push(grid.positive_face(previous, axis, &sites)?);
+                    rows.push(grid.positive_face(previous, axis, &sites, None)?);
                 }
             }
         }

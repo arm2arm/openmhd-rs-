@@ -655,13 +655,39 @@ impl Hierarchy {
             let (support, clipping) = if clipped {
                 let layout = ranks.ok_or("missing clipping layout")?;
                 layout.agree_bytes(&[u8::from(sites.is_ok())])?;
-                HalfSpaceOracle3::build_supported_owned_periodic(
-                    domain,
-                    &sites?,
-                    &local.ok_or("missing clipping owners")?.owner,
-                    layout,
-                    work.team,
-                )?
+                let sites = sites?;
+                let owners = &local.ok_or("missing clipping owners")?.owner;
+                let dense = || {
+                    HalfSpaceOracle3::build_supported_owned_periodic(
+                        domain, &sites, owners, layout, work.team,
+                    )
+                };
+                if work.incident_supports
+                    && owned_metric
+                    && local_fits
+                    && sim.methods.magnetic == MagneticReconstruction3::Topological
+                    && sim.methods.induction != InductionTransport3::LowDissipationPoint
+                {
+                    let candidate = work
+                        .sweeps
+                        .ok_or("missing support transport")?
+                        .supports(domain, &sites, owners, work.team)?;
+                    // A uniform-volume FFT candidate still needs a complete
+                    // derivative catalogue. All ranks take the same fallback.
+                    let eligible = ScreenedCurl::can_restrict(
+                        sim.methods.correction,
+                        candidate.0.geometry().cells().iter().map(|c| c.volume),
+                    );
+                    layout.agree_bytes(&[u8::from(eligible)])?;
+                    if eligible {
+                        candidate
+                    } else {
+                        drop(candidate);
+                        dense()?
+                    }
+                } else {
+                    dense()?
+                }
             } else {
                 let sites = sites?;
                 (
@@ -676,8 +702,12 @@ impl Hierarchy {
                     p.local_clips = local.map_or(0, |m| m.global.len());
                 }
             });
-            let (workers, prepared) =
-                work.compute(|| (parallel::team_size(), path.prepare(sim, support, targets)));
+            let (workers, prepared) = work.compute(|| {
+                (
+                    parallel::team_size(),
+                    path.prepare(sim, support, targets, incident),
+                )
+            });
             let agree = |ok: bool| -> Result<()> {
                 ranks
                     .ok_or("missing derivative layout")?
@@ -715,8 +745,15 @@ impl Hierarchy {
                 agree(result.is_ok())?;
             }
             result?;
+            let inventory = work.incident_supports;
             work.finish(start, |p, t| {
                 p.geometry = t;
+                if inventory {
+                    p.incident_supports = path.epoch.support.support_ordinals().is_some();
+                    (p.support_faces, p.support_vertices, p.support_planes) =
+                        path.epoch.support.support_counts();
+                    p.polygon_rates = path.epoch.magnetic.rates.stored_polygon_rates();
+                }
                 p.workers = workers;
                 p.cells = path.epoch.support.geometry().cells().len();
                 p.derivative_rows = path.epoch.magnetic.restricted_rows().unwrap_or(p.cells);

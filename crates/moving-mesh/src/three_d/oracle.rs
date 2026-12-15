@@ -15,6 +15,17 @@ static NEXT_EPOCH: AtomicU64 = AtomicU64::new(1);
 /// Hard bounds are rejections, never a change of the geometry problem.
 pub struct HalfSpaceOracle3;
 
+#[derive(Clone, Copy)]
+struct SupportCut<'a> {
+    owners: &'a [usize],
+    rank: usize,
+}
+impl SupportCut<'_> {
+    fn incident(self, left: usize, right: usize) -> bool {
+        self.owners[left] == self.rank || self.owners[right] == self.rank
+    }
+}
+
 #[derive(Clone)]
 struct RawFace {
     owner: usize,
@@ -551,8 +562,19 @@ impl OwnerClipping<'_> {
         &self,
         owner: usize,
         planes: &[Plane],
+        polygons: Vec<clip::Polygon>,
+        assembled: &mut OwnerAssembly,
+    ) -> Result<()> {
+        self.finish_owner_for(owner, planes, polygons, assembled, None)
+    }
+
+    fn finish_owner_for(
+        &self,
+        owner: usize,
+        planes: &[Plane],
         mut polygons: Vec<clip::Polygon>,
         assembled: &mut OwnerAssembly,
+        cut: Option<SupportCut<'_>>,
     ) -> Result<()> {
         let generator = self.generators[owner];
         polygons.sort_by_key(|p| (planes[p.plane].key, planes[p.plane].sign));
@@ -591,7 +613,26 @@ impl OwnerClipping<'_> {
             let plane = planes[polygon.plane].clone();
             let entry = assembled.raw.entry(plane.key).or_default();
             let mut support = Vec::new();
-            if self.supported && plane.sign == 1 {
+            if self.supported
+                && plane.sign == 1
+                && cut.is_some_and(|c| plane.neighbour.is_some_and(|r| !c.incident(owner, r)))
+            {
+                // Each omitted support query consumes exactly one tick in
+                // VertexSigns::side. Keep the original predicate budget on
+                // every rank, including ranks that own no cells.
+                let extra = Budget {
+                    predicates: polygon
+                        .vertices
+                        .len()
+                        .checked_mul(planes.len())
+                        .ok_or(GeometryError3::ResourceLimit("predicate operations"))?,
+                    ..Budget::default()
+                };
+                if !assembled.budget.can_append(&extra) {
+                    return Err(GeometryError3::ResourceLimit("predicate operations"));
+                }
+                assembled.budget.append(extra);
+            } else if self.supported && plane.sign == 1 {
                 for (k, v) in polygon.vertices.iter().enumerate() {
                     let mut active = Vec::new();
                     for (index, p) in planes.iter().enumerate() {
@@ -652,6 +693,7 @@ impl HalfSpaceOracle3 {
         Ok(SupportedGeometry3 {
             geometry,
             support,
+            support_ordinals: None,
             cartesian_product: false,
         })
     }

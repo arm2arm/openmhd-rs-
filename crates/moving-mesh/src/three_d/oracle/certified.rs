@@ -20,6 +20,7 @@ type Wire<T> = std::result::Result<T, String>;
 const FORMAT: u64 = 0x564f_524f_434c_0001;
 const PREDICTION: u64 = 0x564f_524f_434c_0002;
 const LOCAL_SUPPORT: u64 = 0x564f_524f_434c_0005;
+const INCIDENT_SUPPORT: u64 = 0x564f_524f_434c_0006;
 const COMPACT_LIMIT: usize = 1 << 10;
 const TILE: usize = HalfSpaceOracle3::MAX_GENERATORS;
 
@@ -152,6 +153,16 @@ impl OwnerClipping<'_> {
         epoch: &[u8; 32],
         packet: &[u8],
     ) -> Wire<(OwnerAssembly, usize)> {
+        self.decode_for_cut(owner, epoch, packet, None)
+    }
+
+    fn decode_for_cut(
+        &self,
+        owner: usize,
+        epoch: &[u8; 32],
+        packet: &[u8],
+        cut: Option<SupportCut<'_>>,
+    ) -> Wire<(OwnerAssembly, usize)> {
         let mut d = Decoder::new(unseal(packet, self.format())?);
         if d.bytes()? != epoch || d.usize()? != owner {
             return Err("wrong periodic clip epoch or owner".into());
@@ -229,7 +240,7 @@ impl OwnerClipping<'_> {
         d.finish()?;
         mesh(self.check_cover(&faces))?;
         let mut piece = OwnerAssembly::default();
-        mesh(self.finish_owner(owner, &planes, faces, &mut piece))?;
+        mesh(self.finish_owner_for(owner, &planes, faces, &mut piece, cut))?;
         // validate proved manifold and Euler closure above. The serial
         // predicate ledger visits each distinct vertex once per plane,
         // then each canonical (positive) face vertex once per plane.
@@ -263,6 +274,77 @@ impl OwnerClipping<'_> {
 }
 
 impl HalfSpaceOracle3 {
+    /// Complete face and cell metrics for mixed clocks, with the exact
+    /// vertex catalogue stored only on incident ranks. The full clipping
+    /// and pair checks, budget and order are identical to the dense path.
+    /// The separate generation prevents a mixed full/incident collective.
+    pub fn build_incident_supported_periodic<L: mhd_parallel::layout::Layout>(
+        domain: Domain3,
+        sites: &[Generator3],
+        owners: &[usize],
+        layout: &L,
+        team: Option<&RankTeam>,
+    ) -> Wire<(SupportedGeometry3, ClipCensus3)> {
+        let cut = SupportCut {
+            owners,
+            rank: layout.rank(),
+        };
+        let mut catalog = Vec::new();
+        let assembled = Self::with_product(
+            domain,
+            sites,
+            owners,
+            layout,
+            INCIDENT_SUPPORT,
+            |_| {
+                if cut.rank < layout.ranks().get() {
+                    Self::product_with_support(domain, sites, Some(cut))
+                } else {
+                    Err(GeometryError3::InvalidLocalIndex)
+                }
+            },
+            |work, epoch| {
+                work.assemble_cut(epoch, owners, layout, team, Some(&mut catalog), Some(cut))
+            },
+        )?;
+        let (mut output, counts) = match assembled {
+            Prepared::Product(s) => (*s, ClipCensus3::default()),
+            Prepared::Irregular((geometry, counts)) => (
+                SupportedGeometry3 {
+                    geometry,
+                    support: catalog,
+                    cartesian_product: false,
+                    support_ordinals: None,
+                },
+                counts,
+            ),
+        };
+        let filtered = (|| -> Wire<Vec<usize>> {
+            let faces = output.geometry.faces();
+            if faces.len() != output.support.len() {
+                return Err("incomplete vertex support catalogue".into());
+            }
+            let mut ids = Vec::new();
+            for (j, (f, s)) in faces.iter().zip(&output.support).enumerate() {
+                let right = f.right.ok_or("missing periodic support neighbour")? as usize;
+                if cut.incident(f.left as usize, right) {
+                    if s.planes.len() != f.polygon.len() || s.planes.is_empty() {
+                        return Err("missing incident vertex support".into());
+                    }
+                    ids.push(j);
+                } else if !s.planes.is_empty() {
+                    return Err("unexpected remote vertex support".into());
+                }
+            }
+            Ok(ids)
+        })();
+        let ids = agree(layout, filtered)?;
+        output.support.retain(|f| !f.planes.is_empty());
+        output.support.shrink_to_fit();
+        output.support_ordinals = Some(ids.into());
+        Ok((output, counts))
+    }
+
     /// Build a supported moving epoch in increasing permanent-ID order.
     /// Each entry of owners names the clipping rank for the corresponding
     /// generator. The team runs CPU work only. Exchange is always called
@@ -281,6 +363,7 @@ impl HalfSpaceOracle3 {
             SupportedGeometry3 {
                 geometry,
                 support,
+                support_ordinals: None,
                 cartesian_product,
             },
             report,
@@ -357,7 +440,7 @@ impl HalfSpaceOracle3 {
         product: impl FnOnce(&[u8; 32]) -> Result<Option<P>>,
         compute: impl FnOnce(&OwnerClipping<'_>, &[u8; 32]) -> Wire<T>,
     ) -> Wire<Prepared<T, P>> {
-        let supported = matches!(format, FORMAT | LOCAL_SUPPORT);
+        let supported = matches!(format, FORMAT | LOCAL_SUPPORT | INCIDENT_SUPPORT);
         let valid = domain.boundary == Boundary3::Periodic
             && sites.len() == owners.len()
             && sites.windows(2).all(|p| p[0].id < p[1].id)
@@ -412,6 +495,17 @@ impl OwnerClipping<'_> {
         team: Option<&RankTeam>,
         catalog: Option<&mut Vec<FaceSupport3>>,
     ) -> Wire<(ValidatedGeometry3, ClipCensus3)> {
+        self.assemble_cut(epoch, owners, layout, team, catalog, None)
+    }
+    fn assemble_cut(
+        &self,
+        epoch: &[u8; 32],
+        owners: &[usize],
+        layout: &dyn Exchange,
+        team: Option<&RankTeam>,
+        catalog: Option<&mut Vec<FaceSupport3>>,
+        cut: Option<SupportCut<'_>>,
+    ) -> Wire<(ValidatedGeometry3, ClipCensus3)> {
         let mut state = assembly::PeriodicAssembly::default();
         let mut report = ClipCensus3::default();
         let mut vertices = 0;
@@ -431,7 +525,7 @@ impl OwnerClipping<'_> {
                     packets.len(),
                     batch,
                     NonZeroUsize::MIN,
-                    |i| self.decode_certificate(start + i, epoch, &packets[i]),
+                    |i| self.decode_for_cut(start + i, epoch, &packets[i], cut),
                     |i, value| -> Wire<()> {
                         let (piece, kept) = value?;
                         if self.bins.is_none() {
@@ -528,6 +622,130 @@ mod tests {
         );
     }
 
+    // Model a completed allgather with two owners and an empty third
+    // rank. Real transport and rank changes are exercised by the MPI driver.
+    struct Replay(usize);
+    impl mhd_parallel::layout::Layout for Replay {
+        fn rank(&self) -> usize {
+            self.0
+        }
+        fn ranks(&self) -> NonZeroUsize {
+            NonZeroUsize::new(3).unwrap()
+        }
+        fn packets<F>(&self, owners: &[usize], compute: F) -> Wire<Vec<Vec<u8>>>
+        where
+            F: Fn(usize) -> Wire<Vec<u8>> + Send + Sync,
+        {
+            (0..owners.len()).map(compute).collect()
+        }
+    }
+
+    #[test]
+    fn restricted_supports_match_both_periodic_builders_and_reject_missing_faces() -> Wire<()> {
+        for product in [false, true] {
+            let (domain, mut sites) = fixture();
+            if product {
+                for (i, s) in sites.iter_mut().enumerate() {
+                    s.position[0] = 0.125 + (i % 2) as f64 * 0.5;
+                }
+            }
+            let w: BTreeMap<_, _> = sites
+                .iter()
+                .map(|s| {
+                    (
+                        s.id,
+                        [0.25, -0.5, if product { s.position[2] } else { 0.125 }],
+                    )
+                })
+                .collect();
+            let owners = [0, 0, 0, 0, 1, 1, 1, 1];
+            let (full, total) = HalfSpaceOracle3::build_supported_owned_periodic(
+                domain,
+                &sites,
+                &owners,
+                &Replay(0),
+                None,
+            )?;
+            let baseline = mesh(PrescribedPolygonRates3::build(&full, &w))?;
+            assert!(PrescribedPolygonRates3::build_incident(&full, &w).is_err());
+            for rank in 0..3 {
+                let (local, count) = HalfSpaceOracle3::build_incident_supported_periodic(
+                    domain,
+                    &sites,
+                    &owners,
+                    &Replay(rank),
+                    None,
+                )?;
+                same_geometry(full.geometry(), local.geometry());
+                assert_eq!(total, count);
+                let ids: Vec<_> = full
+                    .geometry()
+                    .faces()
+                    .iter()
+                    .enumerate()
+                    .filter_map(|(j, f)| {
+                        (owners[f.left as usize] == rank
+                            || owners[f.right.unwrap() as usize] == rank)
+                            .then_some(j)
+                    })
+                    .collect();
+                assert_eq!(local.support_ordinals(), Some(ids.as_slice()));
+                assert_eq!(local.stored_supports(), ids.len());
+                assert_eq!(ids.is_empty(), rank == 2);
+                assert!(ids.len() < full.stored_supports());
+                assert!(mesh(full.same_incident_vertex_supports(&local, &ids))?);
+                assert!(
+                    full.same_incident_vertex_supports(&local, &[usize::MAX])
+                        .is_err()
+                );
+                assert!(full.same_periodic_vertex_supports(&local).is_err());
+                assert!(PrescribedPolygonRates3::build(&local, &w).is_err());
+                let rates = mesh(PrescribedPolygonRates3::build_incident(&local, &w))?;
+                assert_eq!(rates.stored_polygon_rates(), ids.len());
+                for j in 0..full.stored_supports() {
+                    let old = mesh(full.geometry().face_ref(j))?;
+                    let here = mesh(local.geometry().face_ref(j))?;
+                    assert!(local.vertex_supports(old).is_err());
+                    assert!(rates.face(old).is_err());
+                    if ids.contains(&j) {
+                        assert_eq!(
+                            mesh(full.vertex_supports(old))?,
+                            mesh(local.vertex_supports(here))?
+                        );
+                        assert_eq!(
+                            format!("{:?}", mesh(baseline.face(old))?),
+                            format!("{:?}", mesh(rates.face(here))?)
+                        );
+                    } else {
+                        assert!(local.vertex_supports(here).is_err());
+                        assert!(rates.face(here).is_err());
+                    }
+                }
+            }
+            assert!(
+                HalfSpaceOracle3::build_incident_supported_periodic(
+                    domain,
+                    &sites,
+                    &owners,
+                    &Replay(3),
+                    None
+                )
+                .is_err()
+            );
+            assert!(
+                HalfSpaceOracle3::build_incident_supported_periodic(
+                    domain,
+                    &sites,
+                    &owners[..7],
+                    &Replay(0),
+                    None
+                )
+                .is_err()
+            );
+        }
+        Ok(())
+    }
+
     #[test]
     fn exact_owner_supports_include_nonfacet_contacts_and_periodic_images() -> Wire<()> {
         let (domain, sites) = fixture();
@@ -561,6 +779,7 @@ mod tests {
         let indexed = SupportedGeometry3 {
             geometry,
             support,
+            support_ordinals: None,
             cartesian_product: false,
         };
         same(&serial, &indexed);

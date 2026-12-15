@@ -184,6 +184,9 @@ pub(super) struct LocalSupport3 {
 pub struct SupportedGeometry3 {
     pub(crate) geometry: ValidatedGeometry3,
     pub(crate) support: Vec<FaceSupport3>,
+    // Sorted global face indices for incident-only support. A complete
+    // geometry still supplies the metric rows used by the global screen.
+    pub(crate) support_ordinals: Option<std::sync::Arc<[usize]>>,
     pub(crate) cartesian_product: bool,
 }
 impl SupportedGeometry3 {
@@ -197,13 +200,71 @@ impl SupportedGeometry3 {
     }
     pub fn vertex_supports(&self, face: FaceRef3) -> Result<&[Vec<VertexPlane3>], GeometryError3> {
         self.geometry.face(face)?;
-        Ok(&self.support[face.index() as usize].planes)
+        let slot = self.support_slot(face.index() as usize)?;
+        Ok(&self.support[slot].planes)
+    }
+
+    /// The exact planes of a restricted epoch exist only on these faces.
+    /// None denotes a complete catalogue. An idle rank has Some(&[]).
+    pub fn support_ordinals(&self) -> Option<&[usize]> {
+        self.support_ordinals.as_deref()
+    }
+
+    pub fn stored_supports(&self) -> usize {
+        self.support.len()
+    }
+
+    /// Counts of stored faces, vertices and incident bisectors, including
+    /// repeated bisectors when two vertices share a supporting plane.
+    pub fn support_counts(&self) -> (usize, usize, usize) {
+        let vertices = self.support.iter().map(|s| s.planes.len()).sum();
+        let planes = self
+            .support
+            .iter()
+            .flat_map(|s| s.planes.iter())
+            .map(Vec::len)
+            .sum();
+        (self.stored_supports(), vertices, planes)
+    }
+
+    fn support_slot(&self, face: usize) -> Result<usize, GeometryError3> {
+        match self.support_ordinals() {
+            None => Ok(face),
+            Some(indices) => indices
+                .binary_search(&face)
+                .map_err(|_| GeometryError3::InvalidLocalIndex),
+        }
     }
 
     /// Compare complete per-vertex supports in each face's continuous lift.
     /// A periodic recenter can change the stored wrapped image and which
     /// polygon corner is first, while the supporting planes keep their IDs.
     pub fn same_periodic_vertex_supports(&self, next: &Self) -> Result<bool, GeometryError3> {
+        if self.support_ordinals.is_some() || next.support_ordinals.is_some() {
+            return Err(GeometryError3::InvalidLocalIndex);
+        }
+        self.matches_supports(next, 0..self.geometry.faces.len())
+    }
+
+    /// Check every local face against a complete parent in its continuous
+    /// periodic lift. The supplied indices must match the independent face
+    /// routing exactly. The caller must agree the result across all ranks.
+    pub fn same_incident_vertex_supports(
+        &self,
+        next: &Self,
+        incident: &[usize],
+    ) -> Result<bool, GeometryError3> {
+        if self.support_ordinals.is_some() || next.support_ordinals() != Some(incident) {
+            return Err(GeometryError3::InvalidLocalIndex);
+        }
+        self.matches_supports(next, incident.iter().copied())
+    }
+
+    fn matches_supports(
+        &self,
+        next: &Self,
+        faces: impl Iterator<Item = usize>,
+    ) -> Result<bool, GeometryError3> {
         let old = &self.geometry;
         let new = &next.geometry;
         if old.domain.boundary != Boundary3::Periodic || old.domain != new.domain {
@@ -222,8 +283,8 @@ impl SupportedGeometry3 {
         {
             return Ok(false);
         }
-        for (i, face) in old.faces.iter().enumerate() {
-            if self.lifted_vertex_supports(i, face)?
+        for i in faces {
+            if self.lifted_vertex_supports(i, &old.faces[i])?
                 != next.lifted_vertex_supports(i, &new.faces[i])?
             {
                 return Ok(false);
@@ -240,7 +301,7 @@ impl SupportedGeometry3 {
         let sites = &self.geometry.cells;
         let left = sites[face.left as usize].generator.winding;
         let mut vertices = Vec::with_capacity(face.polygon.len());
-        for support in &self.support[index].planes {
+        for support in &self.support[self.support_slot(index)?].planes {
             let mut keys = Vec::with_capacity(support.len());
             for plane in support {
                 let other = sites[plane.neighbour as usize].generator;

@@ -13,6 +13,13 @@ pub(super) struct OwnerSweep {
 }
 
 pub(super) trait SweepTransport {
+    fn supports(
+        &self,
+        domain: Domain3,
+        sites: &[Generator3],
+        owners: &[usize],
+        team: Option<&parallel::RankTeam>,
+    ) -> Result<(SupportedGeometry3, ClipCensus3)>;
     fn heun(
         &self,
         start: &Epoch,
@@ -24,6 +31,17 @@ pub(super) trait SweepTransport {
 }
 
 impl<L: parallel::reduction::Reductions> SweepTransport for L {
+    fn supports(
+        &self,
+        domain: Domain3,
+        sites: &[Generator3],
+        owners: &[usize],
+        team: Option<&parallel::RankTeam>,
+    ) -> Result<(SupportedGeometry3, ClipCensus3)> {
+        HalfSpaceOracle3::build_incident_supported_periodic(domain, sites, owners, self, team)
+            .map_err(Into::into)
+    }
+
     fn heun(
         &self,
         start: &Epoch,
@@ -180,9 +198,26 @@ impl MovingMetric {
         sim: &PeriodicMhd3,
         support: SupportedGeometry3,
         targets: Option<MetricOwners<'_>>,
+        incident: Option<&stage::routing::Incident>,
     ) -> Result<Epoch> {
         let end = Epoch::from_support_for(support, &sim.velocity, sim.methods, None, targets)?;
-        sim.check_smooth_epoch(&end, self.indexed)?;
+        if let Some(selected) = end.support.support_ordinals() {
+            let faces = &incident.ok_or("no incident support route")?.ordinals;
+            if selected != faces.as_slice() {
+                return Err("support and flux routes disagree".into());
+            }
+            sim.epoch.check_smooth_successor(&end)?;
+            if self.indexed
+                && !sim
+                    .epoch
+                    .support
+                    .same_incident_vertex_supports(&end.support, faces)?
+            {
+                return Err("rounded endpoint changed the certified vertex supports".into());
+            }
+        } else {
+            sim.check_smooth_epoch(&end, self.indexed)?;
+        }
         let a = self.epoch.support.geometry();
         let b = end.support.geometry();
         if a.faces().len() != b.faces().len() {
