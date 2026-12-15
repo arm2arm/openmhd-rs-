@@ -1,0 +1,390 @@
+{
+  "builds": {
+    "base": {
+      "binary": "de99fd75d92c9f468f204f024b916de3cd9ad1b0b04488d659436a2fba903c2f",
+      "job": 3428,
+      "revision": "1b0d2733ec5b81f881d4d03d7c879a5015585cd0"
+    },
+    "candidate": {
+      "binary": "eb04239f80825a2fdb001934df4bfa1d8d1a64159a42c1c6cfbba539e885f580",
+      "job": 3427,
+      "revision": "313704144556e3a55f8068c5b3e630fa7da1906f"
+    }
+  },
+  "profile": "b01-w44-separate-replay",
+  "ratio": 0.8683831095393867,
+  "records": [
+    {
+      "frame": {
+        "label": "standing-0",
+        "passed": true,
+        "predictors": "9db0299f3e34a945df1b1dba5e00dc19dbd6a118cf1b5728b236a8db06eb20aa",
+        "ratio": 0.8511443162790523,
+        "reference": {
+          "catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+          "checkpoint": "50786f2b15ed22edcc800344399525c0e63d876a1fee271b2df4c4c870a982e1",
+          "intervals": 257,
+          "job": "2979",
+          "native": "412057a6a00450f5f016b8eb083cefe51dbfb1c281dac6276c312d52b5066f84",
+          "parent": "7539e507ad6136f2fc32dad7f45a86fc86efb52443f1e07d86aadc81d6410856",
+          "window": 44
+        },
+        "trials": [
+          {
+            "build": "base",
+            "hashes": {
+              "binary": "de99fd75d92c9f468f204f024b916de3cd9ad1b0b04488d659436a2fba903c2f",
+              "checkpoint": "ca0a78b7f213a5d2c8554bbb1eaca3314ec6109bfbe13a24b806ab7a8e15b041",
+              "comparison_checkpoint": "50786f2b15ed22edcc800344399525c0e63d876a1fee271b2df4c4c870a982e1",
+              "comparison_native": "412057a6a00450f5f016b8eb083cefe51dbfb1c281dac6276c312d52b5066f84",
+              "fingerprint": "402e424fe48e84bd807a17b0321cce2456c027c214993faa06c897f27444af0b",
+              "native": "4cfd32a829d851c61134bf5737e93f059e2364c8ca50db48a6e7b374a3b68e4a",
+              "parent": "b5bd201e768c34f71a582e19f2e8acff81962fb2e6349c1f51566be0e289c1c0",
+              "predictors": "9db0299f3e34a945df1b1dba5e00dc19dbd6a118cf1b5728b236a8db06eb20aa"
+            },
+            "seconds": 445.29423948799376
+          },
+          {
+            "build": "candidate",
+            "hashes": {
+              "binary": "eb04239f80825a2fdb001934df4bfa1d8d1a64159a42c1c6cfbba539e885f580",
+              "checkpoint": "ebcc76c236f2c2c38f5ce82b7754b6d6b98213916bb301003661bea32fc232ab",
+              "comparison_checkpoint": "50786f2b15ed22edcc800344399525c0e63d876a1fee271b2df4c4c870a982e1",
+              "comparison_native": "412057a6a00450f5f016b8eb083cefe51dbfb1c281dac6276c312d52b5066f84",
+              "fingerprint": "ea86ea28dda0d819c9367b0ac94455192d6efb63b1f9c309b2074e4fb6772707",
+              "native": "ece1b6a7f536c71c3abda40bdbfbfc53b863966a5be943064e7d27ba05f5627e",
+              "parent": "08cbe89e84f937adfd9c74e29d9b10f9a7b42c1c3377599305ee30976337d488",
+              "predictors": "9db0299f3e34a945df1b1dba5e00dc19dbd6a118cf1b5728b236a8db06eb20aa"
+            },
+            "seconds": 379.009661012009
+          }
+        ],
+        "window": 44
+      },
+      "job": 3443,
+      "probe": {
+        "builds": {
+          "base": {
+            "binary": "de99fd75d92c9f468f204f024b916de3cd9ad1b0b04488d659436a2fba903c2f",
+            "fingerprint": "402e424fe48e84bd807a17b0321cce2456c027c214993faa06c897f27444af0b",
+            "matched": true,
+            "parent": "b5bd201e768c34f71a582e19f2e8acff81962fb2e6349c1f51566be0e289c1c0",
+            "status": 0
+          },
+          "candidate": {
+            "binary": "eb04239f80825a2fdb001934df4bfa1d8d1a64159a42c1c6cfbba539e885f580",
+            "fingerprint": "ea86ea28dda0d819c9367b0ac94455192d6efb63b1f9c309b2074e4fb6772707",
+            "matched": true,
+            "parent": "08cbe89e84f937adfd9c74e29d9b10f9a7b42c1c3377599305ee30976337d488",
+            "status": 0
+          },
+          "reana-base": {
+            "binary": "3332532b52585df95f80f6c0c73a2ca40c22234fc7fe0812fc1fed17f836bd09",
+            "matched": false,
+            "reason": "runtime library",
+            "status": 1
+          },
+          "reana-candidate": {
+            "binary": "fd30c1bb32e89e7e4d601baf4850ec7bb5846d09a22279a3e4a3c994dd065c4b",
+            "matched": false,
+            "reason": "runtime library",
+            "status": 1
+          },
+          "recorder": {
+            "binary": "7034584e9033399d59ffd414b7f84038d6d1d1c5bfb49a4d79d7b43065af4d6d",
+            "fingerprint": "2e23a4e4554d736670ad2b363426af73d7560969b8bbf50a395dd386bfbdfe87",
+            "matched": true,
+            "parent": "4773118eb3803f660e5a21f66ab93558cd01ee3aad4046b0e3463054ecbc10f4",
+            "status": 0
+          }
+        },
+        "input": "7539e507ad6136f2fc32dad7f45a86fc86efb52443f1e07d86aadc81d6410856",
+        "job": "3429",
+        "label": "standing-0",
+        "platform": [
+          "glibc",
+          "2.34"
+        ]
+      }
+    },
+    {
+      "frame": {
+        "label": "standing-2",
+        "passed": true,
+        "predictors": "9415d5508234fa056abfae7cb2d47da44ab05e7bec4a16430a0d0e92aed6bcaa",
+        "ratio": 0.8631566106190556,
+        "reference": {
+          "catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+          "checkpoint": "fe71a52ec58ee8a1df47ae2fded52230b5d06ae32490fc2120949f237fc11c5c",
+          "intervals": 257,
+          "job": "2981",
+          "native": "995dad5046a2f9de5d913e6083236b02dc746792e975c33582f2a295a424ff05",
+          "parent": "3f940bacb3161f19e329393a3b722f5dc55ad85f51ebbeb6fa73cbb267fa1f7e",
+          "window": 44
+        },
+        "trials": [
+          {
+            "build": "candidate",
+            "hashes": {
+              "binary": "eb04239f80825a2fdb001934df4bfa1d8d1a64159a42c1c6cfbba539e885f580",
+              "checkpoint": "25c3020f48b06a2719bc8d415ae4cf1c721d199bf259a3ff3f6f65710ff1961f",
+              "comparison_checkpoint": "fe71a52ec58ee8a1df47ae2fded52230b5d06ae32490fc2120949f237fc11c5c",
+              "comparison_native": "995dad5046a2f9de5d913e6083236b02dc746792e975c33582f2a295a424ff05",
+              "fingerprint": "ea86ea28dda0d819c9367b0ac94455192d6efb63b1f9c309b2074e4fb6772707",
+              "native": "0bffb41dfa33609273b25c87368c515fa571560cd9d4750e1734bba078605a1e",
+              "parent": "2dd734fcd37a5f45d69d106ea79bb9a06f619ee27b6e7e4c18fd0ef9918301e2",
+              "predictors": "9415d5508234fa056abfae7cb2d47da44ab05e7bec4a16430a0d0e92aed6bcaa"
+            },
+            "seconds": 415.8946745239955
+          },
+          {
+            "build": "base",
+            "hashes": {
+              "binary": "de99fd75d92c9f468f204f024b916de3cd9ad1b0b04488d659436a2fba903c2f",
+              "checkpoint": "bac6b342ffe08ca902bbca18fd1b9e6c75a53019992f6bbcd2772418076a0729",
+              "comparison_checkpoint": "fe71a52ec58ee8a1df47ae2fded52230b5d06ae32490fc2120949f237fc11c5c",
+              "comparison_native": "995dad5046a2f9de5d913e6083236b02dc746792e975c33582f2a295a424ff05",
+              "fingerprint": "402e424fe48e84bd807a17b0321cce2456c027c214993faa06c897f27444af0b",
+              "native": "a0a7a4e237c6eab96702333a720f5091a5397e4010670cfd66ad62e6abea8272",
+              "parent": "f11fe7eb3a7a1880545811e374b3a1efa6ee84d01d376f5b5e9956d72f6f4df4",
+              "predictors": "9415d5508234fa056abfae7cb2d47da44ab05e7bec4a16430a0d0e92aed6bcaa"
+            },
+            "seconds": 481.8299129119987
+          }
+        ],
+        "window": 44
+      },
+      "job": 3444,
+      "probe": {
+        "builds": {
+          "base": {
+            "binary": "de99fd75d92c9f468f204f024b916de3cd9ad1b0b04488d659436a2fba903c2f",
+            "fingerprint": "402e424fe48e84bd807a17b0321cce2456c027c214993faa06c897f27444af0b",
+            "matched": true,
+            "parent": "f11fe7eb3a7a1880545811e374b3a1efa6ee84d01d376f5b5e9956d72f6f4df4",
+            "status": 0
+          },
+          "candidate": {
+            "binary": "eb04239f80825a2fdb001934df4bfa1d8d1a64159a42c1c6cfbba539e885f580",
+            "fingerprint": "ea86ea28dda0d819c9367b0ac94455192d6efb63b1f9c309b2074e4fb6772707",
+            "matched": true,
+            "parent": "2dd734fcd37a5f45d69d106ea79bb9a06f619ee27b6e7e4c18fd0ef9918301e2",
+            "status": 0
+          },
+          "reana-base": {
+            "binary": "3332532b52585df95f80f6c0c73a2ca40c22234fc7fe0812fc1fed17f836bd09",
+            "matched": false,
+            "reason": "runtime library",
+            "status": 1
+          },
+          "reana-candidate": {
+            "binary": "fd30c1bb32e89e7e4d601baf4850ec7bb5846d09a22279a3e4a3c994dd065c4b",
+            "matched": false,
+            "reason": "runtime library",
+            "status": 1
+          },
+          "recorder": {
+            "binary": "7034584e9033399d59ffd414b7f84038d6d1d1c5bfb49a4d79d7b43065af4d6d",
+            "fingerprint": "2e23a4e4554d736670ad2b363426af73d7560969b8bbf50a395dd386bfbdfe87",
+            "matched": true,
+            "parent": "43aab7f011ef22d2f4d4cce020590247f1598c2dcfc12244d509f4e41e096e62",
+            "status": 0
+          }
+        },
+        "input": "3f940bacb3161f19e329393a3b722f5dc55ad85f51ebbeb6fa73cbb267fa1f7e",
+        "job": "3430",
+        "label": "standing-2",
+        "platform": [
+          "glibc",
+          "2.34"
+        ]
+      }
+    },
+    {
+      "frame": {
+        "label": "travelling-0",
+        "passed": true,
+        "predictors": "110fef9e7e67299285e27825bfe73a469f993e6ce2a46700da9cc5753d948b13",
+        "ratio": 0.6953879164343352,
+        "reference": {
+          "catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+          "checkpoint": "246b30c08e5a05250aa73644d2dff19c06eab650878e335a497859c43fd4ac92",
+          "intervals": 257,
+          "job": "2983",
+          "native": "1c3ea7d0e137d0c00be04220fb552b116b218add13bc0639307238f47c313045",
+          "parent": "52cdb25cd04087ae096c9a920019d5abee5e93e06e3aa17d216ae0538b650f5f",
+          "window": 44
+        },
+        "trials": [
+          {
+            "build": "base",
+            "hashes": {
+              "binary": "de99fd75d92c9f468f204f024b916de3cd9ad1b0b04488d659436a2fba903c2f",
+              "checkpoint": "979c22698b278fbabb1731ca0616bd7909a7a4a9b376b9e33a3a0a16c59f4147",
+              "comparison_checkpoint": "246b30c08e5a05250aa73644d2dff19c06eab650878e335a497859c43fd4ac92",
+              "comparison_native": "1c3ea7d0e137d0c00be04220fb552b116b218add13bc0639307238f47c313045",
+              "fingerprint": "402e424fe48e84bd807a17b0321cce2456c027c214993faa06c897f27444af0b",
+              "native": "64a939fd1464e5387f168c0785d7048e1dbacb8102d5fb7a7d4d22df53dfccb4",
+              "parent": "dd1296a3a019fddc0fb9286a8dc50b65b2d4874ae06475665af184d4a512b3ba",
+              "predictors": "110fef9e7e67299285e27825bfe73a469f993e6ce2a46700da9cc5753d948b13"
+            },
+            "seconds": 609.1278686750011
+          },
+          {
+            "build": "candidate",
+            "hashes": {
+              "binary": "eb04239f80825a2fdb001934df4bfa1d8d1a64159a42c1c6cfbba539e885f580",
+              "checkpoint": "689d828f784be0bac906e06a8b7ea926b5aee32c5daa7f3a0377106fd745e4f8",
+              "comparison_checkpoint": "246b30c08e5a05250aa73644d2dff19c06eab650878e335a497859c43fd4ac92",
+              "comparison_native": "1c3ea7d0e137d0c00be04220fb552b116b218add13bc0639307238f47c313045",
+              "fingerprint": "ea86ea28dda0d819c9367b0ac94455192d6efb63b1f9c309b2074e4fb6772707",
+              "native": "13b1c0c53499795af4dcde9dee4ea9c3373be6a623727ba21e4a4579bf3478ec",
+              "parent": "95dab735eca564bc0cb92518dbc0a5688c54cc8a21b3aa0ae59a83ac1ab2dad5",
+              "predictors": "110fef9e7e67299285e27825bfe73a469f993e6ce2a46700da9cc5753d948b13"
+            },
+            "seconds": 423.58015943999635
+          }
+        ],
+        "window": 44
+      },
+      "job": 3445,
+      "probe": {
+        "builds": {
+          "base": {
+            "binary": "de99fd75d92c9f468f204f024b916de3cd9ad1b0b04488d659436a2fba903c2f",
+            "fingerprint": "402e424fe48e84bd807a17b0321cce2456c027c214993faa06c897f27444af0b",
+            "matched": true,
+            "parent": "dd1296a3a019fddc0fb9286a8dc50b65b2d4874ae06475665af184d4a512b3ba",
+            "status": 0
+          },
+          "candidate": {
+            "binary": "eb04239f80825a2fdb001934df4bfa1d8d1a64159a42c1c6cfbba539e885f580",
+            "fingerprint": "ea86ea28dda0d819c9367b0ac94455192d6efb63b1f9c309b2074e4fb6772707",
+            "matched": true,
+            "parent": "95dab735eca564bc0cb92518dbc0a5688c54cc8a21b3aa0ae59a83ac1ab2dad5",
+            "status": 0
+          },
+          "reana-base": {
+            "binary": "3332532b52585df95f80f6c0c73a2ca40c22234fc7fe0812fc1fed17f836bd09",
+            "matched": false,
+            "reason": "runtime library",
+            "status": 1
+          },
+          "reana-candidate": {
+            "binary": "fd30c1bb32e89e7e4d601baf4850ec7bb5846d09a22279a3e4a3c994dd065c4b",
+            "matched": false,
+            "reason": "runtime library",
+            "status": 1
+          },
+          "recorder": {
+            "binary": "7034584e9033399d59ffd414b7f84038d6d1d1c5bfb49a4d79d7b43065af4d6d",
+            "fingerprint": "2e23a4e4554d736670ad2b363426af73d7560969b8bbf50a395dd386bfbdfe87",
+            "matched": true,
+            "parent": "08e8b834a241a2df42a991431b050b4d6c3955736e5ed9b916a1c1d3de50341c",
+            "status": 0
+          }
+        },
+        "input": "52cdb25cd04087ae096c9a920019d5abee5e93e06e3aa17d216ae0538b650f5f",
+        "job": "3431",
+        "label": "travelling-0",
+        "platform": [
+          "glibc",
+          "2.34"
+        ]
+      }
+    },
+    {
+      "frame": {
+        "label": "travelling-2",
+        "passed": true,
+        "predictors": "cfdc014c83d44daed9b79b04cb2c89ea4dfdedb43da4a090509010a85d8da18e",
+        "ratio": 1.113077813802425,
+        "reference": {
+          "catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+          "checkpoint": "01539849e7836443803467ec9e8216797c7c896d25bc28d853ff77283d139e57",
+          "intervals": 257,
+          "job": "2985",
+          "native": "b7e96bc6bc6c8f7b88b5c5a6f71f279c1381f735fb3110813e014b941370afb4",
+          "parent": "fab8a90cefb4ce938e8100d192f609f0a2aea8a2124cd70e01e7362dcee36d10",
+          "window": 44
+        },
+        "trials": [
+          {
+            "build": "candidate",
+            "hashes": {
+              "binary": "eb04239f80825a2fdb001934df4bfa1d8d1a64159a42c1c6cfbba539e885f580",
+              "checkpoint": "7739d3706bc89e3ef7c7b95b3ff9aac73504296d37edeb0ff4d3ced3e6cbccae",
+              "comparison_checkpoint": "01539849e7836443803467ec9e8216797c7c896d25bc28d853ff77283d139e57",
+              "comparison_native": "b7e96bc6bc6c8f7b88b5c5a6f71f279c1381f735fb3110813e014b941370afb4",
+              "fingerprint": "ea86ea28dda0d819c9367b0ac94455192d6efb63b1f9c309b2074e4fb6772707",
+              "native": "ea8e5341f740fc779d2050c4864628cfe1bb3d5be338997bb1608802354e5796",
+              "parent": "986d4ae343110c8a482cb7587fe6c62f14cf10618c813f5591dd4de29ac672d9",
+              "predictors": "cfdc014c83d44daed9b79b04cb2c89ea4dfdedb43da4a090509010a85d8da18e"
+            },
+            "seconds": 540.2025948340015
+          },
+          {
+            "build": "base",
+            "hashes": {
+              "binary": "de99fd75d92c9f468f204f024b916de3cd9ad1b0b04488d659436a2fba903c2f",
+              "checkpoint": "ab74b181d53db6d05567d1a62274d82f8bb634883065d354f006a5d1e19e6d20",
+              "comparison_checkpoint": "01539849e7836443803467ec9e8216797c7c896d25bc28d853ff77283d139e57",
+              "comparison_native": "b7e96bc6bc6c8f7b88b5c5a6f71f279c1381f735fb3110813e014b941370afb4",
+              "fingerprint": "402e424fe48e84bd807a17b0321cce2456c027c214993faa06c897f27444af0b",
+              "native": "48975f4abb5953816d6ed8882890c6c5b50eea647ef3a84e5e76aa8dacd38989",
+              "parent": "c2c2b697e3118f189878ac0070e1286669d51181bc0f2fa76cc464f6eb496a50",
+              "predictors": "cfdc014c83d44daed9b79b04cb2c89ea4dfdedb43da4a090509010a85d8da18e"
+            },
+            "seconds": 485.323297379
+          }
+        ],
+        "window": 44
+      },
+      "job": 3446,
+      "probe": {
+        "builds": {
+          "base": {
+            "binary": "de99fd75d92c9f468f204f024b916de3cd9ad1b0b04488d659436a2fba903c2f",
+            "fingerprint": "402e424fe48e84bd807a17b0321cce2456c027c214993faa06c897f27444af0b",
+            "matched": true,
+            "parent": "c2c2b697e3118f189878ac0070e1286669d51181bc0f2fa76cc464f6eb496a50",
+            "status": 0
+          },
+          "candidate": {
+            "binary": "eb04239f80825a2fdb001934df4bfa1d8d1a64159a42c1c6cfbba539e885f580",
+            "fingerprint": "ea86ea28dda0d819c9367b0ac94455192d6efb63b1f9c309b2074e4fb6772707",
+            "matched": true,
+            "parent": "986d4ae343110c8a482cb7587fe6c62f14cf10618c813f5591dd4de29ac672d9",
+            "status": 0
+          },
+          "reana-base": {
+            "binary": "3332532b52585df95f80f6c0c73a2ca40c22234fc7fe0812fc1fed17f836bd09",
+            "matched": false,
+            "reason": "runtime library",
+            "status": 1
+          },
+          "reana-candidate": {
+            "binary": "fd30c1bb32e89e7e4d601baf4850ec7bb5846d09a22279a3e4a3c994dd065c4b",
+            "matched": false,
+            "reason": "runtime library",
+            "status": 1
+          },
+          "recorder": {
+            "binary": "7034584e9033399d59ffd414b7f84038d6d1d1c5bfb49a4d79d7b43065af4d6d",
+            "fingerprint": "2e23a4e4554d736670ad2b363426af73d7560969b8bbf50a395dd386bfbdfe87",
+            "matched": true,
+            "parent": "2bebcb2b6ca77b69c552bd8b78899a9e1ea60fdf73a72e2a0d5ec0081b482f5a",
+            "status": 0
+          }
+        },
+        "input": "fab8a90cefb4ce938e8100d192f609f0a2aea8a2124cd70e01e7362dcee36d10",
+        "job": "3432",
+        "label": "travelling-2",
+        "platform": [
+          "glibc",
+          "2.34"
+        ]
+      }
+    }
+  ]
+}

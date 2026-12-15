@@ -3,6 +3,7 @@
 //! tolerance, epsilon snapping, random perturbation or third-party code.
 use super::GeometryError3;
 use std::cmp::Ordering;
+pub(super) mod bounds;
 mod limbs;
 use limbs::Limbs;
 
@@ -549,11 +550,7 @@ pub(super) fn plane_intersection([a, b, c]: [&[D; 3]; 3], [ha, hb, hc]: [&D; 3])
 impl Point {
     pub fn same(&self, other: &Self) -> Result<bool> {
         for a in 0..3 {
-            if self.numerator[a]
-                .mul(&other.denominator)?
-                .cmp(&other.numerator[a].mul(&self.denominator)?)?
-                != Ordering::Equal
-            {
+            if self.compare_axis(other, a)? != Ordering::Equal {
                 return Ok(false);
             }
         }
@@ -561,6 +558,9 @@ impl Point {
     }
 
     pub fn compare_axis(&self, other: &Self, axis: usize) -> Result<Ordering> {
+        if let Some(order) = bounds::order(self, other, axis) {
+            return Ok(order);
+        }
         self.numerator[axis]
             .mul(&other.denominator)?
             .cmp(&other.numerator[axis].mul(&self.denominator)?)
