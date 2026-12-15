@@ -44,7 +44,7 @@ impl Clip {
         for sides in self.piece.raw.values() {
             for (i, side) in sides.iter().enumerate() {
                 let n = side.points.len() as i32;
-                let first = if side.plane.neighbour == Some(owner) {
+                let first = if side.plane.neighbour == Some(side.owner) {
                     i == 0
                 } else {
                     side.plane.sign == 1
@@ -325,6 +325,11 @@ impl OwnerClipping<'_> {
         let mut state = assembly::PeriodicAssembly::default();
         let mut indices = Vec::new();
         let group = ranks.min(16);
+        // Certificates, exchange tiles and summaries are globally
+        // numbered. Each decoded face refers to a local generator slot.
+        let local_owners = self
+            .order()
+            .map(|order| order.global.iter().map(|&i| owners[i]).collect::<Vec<_>>());
         let mut prepared = PreparedClips::default();
         for (k, placement) in owners.chunks(TILE).enumerate() {
             let start = k * TILE;
@@ -339,7 +344,7 @@ impl OwnerClipping<'_> {
             }
             let tile = Tile {
                 epoch,
-                owners,
+                owners: local_owners.as_deref().unwrap_or(owners),
                 start,
                 rank,
                 placement,
@@ -388,7 +393,7 @@ impl OwnerClipping<'_> {
                     },
                     |i, part| -> Wire<()> {
                         let piece = if let Some(c) = local.next().unwrap().into_inner() {
-                            indices.push(start + i);
+                            indices.push(self.slot(start + i)?);
                             c.piece
                         } else if let Some(ghost) = part? {
                             ledger.cost.imported += 1;

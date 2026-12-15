@@ -84,6 +84,20 @@ Append `--owner-columns` after `--incident-supports`. Use the runner at
 Keep this path opt-in. Address the full geometry, global site directory,
 common state and rollback image before repeating the scaling study.
 
+## Paired periodic clips and moving endpoints, 15 December 2026 UTC
+
+The [distributed clipper](../benchmarks/m4/moving-bins/owners/scaling/compact/PAIRED_SITES.md)
+builds owned cells and paired incident polygons directly from local
+coordinates. Use `build_distributed_supported_periodic` with a fresh
+epoch for each geometry. The ID and owner directory and ordered
+summaries remain global. Preserve the 2R clip bound and the 4R import
+bound until the opposite clip can be replayed with fewer sites.
+The optional `distributed-sweeps` test reconstructs both endpoints.
+The 16³ moved fixture needed every coordinate on the busiest rank.
+Keep M3 open for the coupled updates, rollback, migration and scaling.
+Repeat checks within each build. The two platforms produced different
+floating-point fingerprints on identical inventories.
+
 ## Periodic site discovery, 15 December 2026 UTC
 
 The [candidate search](../benchmarks/m4/moving-bins/owners/scaling/compact/SITE_COVER.md)

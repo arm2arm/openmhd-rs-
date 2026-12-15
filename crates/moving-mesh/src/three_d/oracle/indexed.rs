@@ -16,7 +16,16 @@ enum CoverPhase {
     Shifted,
 }
 
+/// Sorted mapping for a rank-local catalogue. Only the wire and the
+/// published geometry use global ordinals. All geometric predicates
+/// and exact owner pairing use contiguous slots within this rank.
+pub(super) struct SiteOrder {
+    pub(super) global: Vec<usize>,
+    pub(super) total: usize,
+}
+
 pub(super) struct PeriodicBins {
+    pub(super) order: Option<SiteOrder>,
     size: i64,
     owners: Vec<Vec<usize>>,
     addresses: Vec<[i64; 3]>,
@@ -307,6 +316,7 @@ impl PeriodicBins {
             let twice_radius_squared = radius_squared.add(&radius_squared)?;
             let limit = twice_radius_squared.add(&twice_radius_squared)?;
             return Ok(Self {
+                order: None,
                 size,
                 owners,
                 addresses,
@@ -432,6 +442,11 @@ impl IndexedPeriodicFaces3 {
             bins,
             last_left_owner: None,
         })
+    }
+
+    #[cfg(test)]
+    pub(super) fn order_mut(&mut self) -> &mut SiteOrder {
+        self.bins.order.as_mut().unwrap()
     }
 
     pub(super) fn clipping(&self, supported: bool) -> OwnerClipping<'_> {

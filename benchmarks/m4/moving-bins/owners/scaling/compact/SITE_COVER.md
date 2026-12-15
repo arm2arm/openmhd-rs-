@@ -103,7 +103,7 @@ srun --nodes=2 --ntasks=8 --ntasks-per-node=4 --cpus-per-task=1 --cpu-bind=cores
   apps/openmhd-mpi/target/release/examples/site-cover product 64 1
 ```
 
-Follow with a local clip from these candidates and compare cell
+The [paired comparison](PAIRED_SITES.md) subsequently checked cell
 metrics, paired orientations, moments and ordered supports. Recompute
 the cover for new positions. A static distance certificate does not
 bound intermediate contacts during motion or all the samples for a fit.

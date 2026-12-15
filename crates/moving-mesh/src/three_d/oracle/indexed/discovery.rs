@@ -18,6 +18,8 @@ pub struct PeriodicSitePatch3 {
     sites: Vec<(usize, Generator3)>,
     size: usize,
     rounds: usize,
+    radius_squared: D,
+    generation: [u8; 32],
 }
 
 impl PeriodicSitePatch3 {
@@ -189,6 +191,7 @@ impl Grid {
         // Every point of the torus is within R of a witness in its bin.
         // A bisector farther than R cannot even touch a Voronoi vertex.
         // Keep equality, including periodic images and nonfacet contacts.
+        let radius_squared = mesh(self.diagonal.mul(&D::dyadic(worst, 8)))?;
         let limit = mesh(self.diagonal.mul(&D::dyadic(worst, 6)))?;
         let offsets = mesh(candidate_offsets(
             self.size,
@@ -201,6 +204,7 @@ impl Grid {
             bins,
             tags,
             offsets,
+            radius_squared,
             key,
         }))
     }
@@ -217,6 +221,7 @@ struct Cover {
     bins: Vec<Vec<usize>>,
     tags: Vec<i32>,
     offsets: Vec<[i64; 3]>,
+    radius_squared: D,
     key: [u8; 32],
 }
 
@@ -381,10 +386,39 @@ impl HalfSpaceOracle3 {
         local: &[Generator3],
         layout: &impl Layout,
     ) -> Wire<PeriodicSitePatch3> {
+        Self::discover(domain, epoch, directory, local, layout, false)
+    }
+
+    /// Build the exact index in the original global bins. Empty bins in
+    /// this view must not trigger recomputation of a *local* cover.
+    pub(in crate::three_d::oracle) fn distributed_index(
+        domain: Domain3,
+        epoch: [u8; 32],
+        directory: &Directory,
+        local: &[Generator3],
+        layout: &impl Layout,
+    ) -> Wire<(IndexedPeriodicFaces3, [u8; 32])> {
+        let patch = Self::discover(domain, epoch, directory, local, layout, true)?;
+        let key = patch.generation;
+        let cloud = agree(layout, mesh(patch.into_index(domain, directory.len())))?;
+        Ok((cloud, key))
+    }
+
+    fn discover(
+        domain: Domain3,
+        epoch: [u8; 32],
+        directory: &Directory,
+        local: &[Generator3],
+        layout: &impl Layout,
+        paired: bool,
+    ) -> Wire<PeriodicSitePatch3> {
         let rank = layout.rank();
         let n = layout.ranks().get();
         agree(layout, valid_local(domain, directory, local, rank, n))?;
-        let key = generation(domain, &epoch, directory);
+        let mut key = generation(domain, &epoch, directory);
+        if paired {
+            key = digest(&[b"paired-periodic-clips-v1", &key]);
+        }
         layout.agree(&key)?;
         let mut size = 1_i64;
         while (2 * size).pow(3) <= directory.len() as i64 {
@@ -417,7 +451,7 @@ impl HalfSpaceOracle3 {
                 },
             )?;
             layout.agree(&[u8::from(value.is_some())])?;
-            let Some(cover) = value else {
+            let Some(mut cover) = value else {
                 if size == 1 {
                     return Err("no occupied periodic cover".into());
                 }
@@ -425,6 +459,17 @@ impl HalfSpaceOracle3 {
                 continue;
             };
             layout.agree(&cover.key)?;
+            if paired {
+                // Both owner clips are replayed on an incident rank. The
+                // opposite generator lies within 2R of an owned site, and
+                // its active bisectors within a further 2R. Route out to
+                // 4R, including ties. The clip itself still uses only 2R.
+                let offsets = || {
+                    let limit = cover.radius_squared.mul(&D::dyadic(16, 0))?;
+                    candidate_offsets(size, &grid.width, &limit, MAX_CANDIDATE_IMAGES)
+                };
+                cover.offsets = agree(layout, mesh(offsets()))?;
+            }
             let routes = cover.routes(directory, rank, n, size);
             let send = agree(layout, cover.outgoing(rank, directory, local, &routes))?;
             let received = layout.peer_messages(&send)?;
@@ -434,8 +479,49 @@ impl HalfSpaceOracle3 {
                 sites,
                 size: size as usize,
                 rounds,
+                radius_squared: cover.radius_squared,
+                generation: cover.key,
             });
         }
+    }
+}
+
+impl PeriodicSitePatch3 {
+    fn into_index(self, domain: Domain3, total: usize) -> Result<IndexedPeriodicFaces3> {
+        let size = self.size as i64;
+        let grid = Grid::new(domain, size)?;
+        let (global, sites): (Vec<_>, Vec<_>) = self.sites.into_iter().unzip();
+        let points: Vec<_> = sites.iter().map(|g| g.position.map(D::from_f64)).collect();
+        let mut owners = vec![Vec::new(); self.size.pow(3)];
+        let mut addresses = Vec::with_capacity(points.len());
+        for (i, p) in points.iter().enumerate() {
+            let address = [
+                interval(&grid.edges[0], &p[0])? as i64,
+                interval(&grid.edges[1], &p[1])? as i64,
+                interval(&grid.edges[2], &p[2])? as i64,
+            ];
+            owners[flatten(address, size)].push(i);
+            addresses.push(address);
+        }
+        let limit = self.radius_squared.mul(&D::dyadic(4, 0))?;
+        let bins = PeriodicBins {
+            order: Some(SiteOrder { global, total }),
+            size,
+            owners,
+            addresses,
+            points,
+            offsets: candidate_offsets(size, &grid.width, &limit, MAX_CANDIDATE_IMAGES)?,
+            twice_radius_squared: self.radius_squared.add(&self.radius_squared)?,
+            radius_squared: self.radius_squared,
+        };
+        Ok(IndexedPeriodicFaces3 {
+            sites,
+            domain,
+            width: grid.width,
+            length: domain.width.into_iter().fold(0.0, f64::max),
+            bins,
+            last_left_owner: None,
+        })
     }
 }
 

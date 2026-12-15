@@ -6,7 +6,8 @@ use mhd_parallel::{
     partition::{Curve, Partition, Site},
 };
 use moving_mesh::three_d::{
-    Boundary3, Domain3, HalfSpaceOracle3, Image3, LocalSupportedGeometry3, SupportedGeometry3,
+    Boundary3, Domain3, Generator3, HalfSpaceOracle3, Image3, LloydCensus3,
+    LocalSupportedGeometry3, SupportedGeometry3,
 };
 use mpi::{Threading, traits::*};
 use openmhd_mpi::transport::MpiLayout;
@@ -77,12 +78,53 @@ fn compare(
     Ok(support_count)
 }
 
+// Project a common comparison fixture to the local input. No remote
+// coordinate or winding crosses the builder interface.
+fn distributed(
+    domain: Domain3,
+    sites: &[Generator3],
+    owners: &[usize],
+    layout: &MpiLayout<'_>,
+    stage: &str,
+) -> Result<(LocalSupportedGeometry3, LloydCensus3), String> {
+    let rank = layout.rank();
+    let mut directory = Vec::with_capacity(sites.len());
+    let mut local = Vec::new();
+    for (&g, &r) in sites.iter().zip(owners) {
+        directory.push((g.id, r));
+        if r == rank {
+            local.push(g);
+        }
+    }
+    let epoch = mhd_io::digest(&[b"local sweep fixture", stage.as_bytes()]);
+    let (patch, cost, stored) = HalfSpaceOracle3::build_distributed_supported_periodic(
+        domain,
+        epoch,
+        &directory,
+        &local,
+        layout,
+        Some(&layout.team),
+    )?;
+    if cost.local_cells != local.len()
+        || stored > sites.len()
+        || stored < local.len() + cost.imported
+        || (local.is_empty() && stored != 0)
+    {
+        return Err("wrong local clipping inventory".into());
+    }
+    println!("RESIDENT {stage} {rank} {stored} {}", cost.imported);
+    Ok((patch, cost))
+}
+
 fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let sweeps = args.last().is_some_and(|s| s == "sweeps");
+    let local_sites = args.last().is_some_and(|s| s == "distributed-sweeps");
+    let sweeps = local_sites || args.last().is_some_and(|s| s == "sweeps");
     let rates = sweeps || args.last().is_some_and(|s| s == "rates");
     let [kind, side, threads] = &args[..args.len() - usize::from(rates)] else {
-        return Err("expected irregular|product side workers [rates|sweeps]".into());
+        return Err(
+            "expected irregular|product side workers [rates|sweeps|distributed-sweeps]".into(),
+        );
     };
     let workers = threads.parse::<NonZeroUsize>().map_err(|e| e.to_string())?;
     let layout =
@@ -97,6 +139,7 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     if !matches!(n, 1 | 2 | 4 | 8 | 16)
         || !matches!(kind.as_str(), "irregular" | "product")
         || (kind == "irregular" && n == 1)
+        || (local_sites && kind != "irregular")
     {
         return Err("invalid geometry case".into());
     }
@@ -135,8 +178,11 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     let team = Some(&layout.team);
     world.barrier();
     let start = Instant::now();
-    let (patch, counts) =
-        HalfSpaceOracle3::build_local_supported_periodic(domain, &sites, &owners, &layout, team)?;
+    let (patch, counts) = if local_sites {
+        distributed(domain, &sites, &owners, &layout, "start")?
+    } else {
+        HalfSpaceOracle3::build_local_supported_periodic(domain, &sites, &owners, &layout, team)?
+    };
     let elapsed = start.elapsed().as_nanos();
     let received = layout.bytes_received.get();
     let clips = layout.work.get();
@@ -156,7 +202,8 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
             != if kind == "product" {
                 0
             } else {
-                counts.local_cells as u64
+                // One directory announcement for the initial jittered grid.
+                counts.local_cells as u64 + u64::from(local_sites)
             }
     {
         return Err("work, cell or face count mismatch".into());
@@ -165,7 +212,7 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
         motion::check(&patch, full.geometry(), &owners, &layout)?;
     }
     if sweeps {
-        sweep::check(&patch, full.geometry(), &owners, &layout, n)?;
+        sweep::check(&patch, full.geometry(), &owners, &layout, n, local_sites)?;
     }
     layout.agree(b"checked local supported geometry")?;
     println!(
