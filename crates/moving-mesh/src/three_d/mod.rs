@@ -27,8 +27,9 @@ pub use advance::{
     FaceChange3, MeshStep3, MeshStepError3, advance_generators3, generator_endpoints3,
 };
 pub use lloyd::{
-    GasMotion3, LloydCentroids3, LloydConfig3, LloydError3, LloydStep3, predict_lloyd_step3,
-    predict_lloyd_velocities3, predict_lloyd_with,
+    GasMotion3, LloydCentroids3, LloydConfig3, LloydError3, LloydStep3, OwnerLloyd3,
+    predict_lloyd_step3, predict_lloyd_velocities3, predict_lloyd_with,
+    predict_owner_lloyd_velocities3,
 };
 pub use motion::{
     CellMotionRate3, FaceMotionRate3, LocalMotionPlan3, LocalMotionRates3, MotionRateError3,

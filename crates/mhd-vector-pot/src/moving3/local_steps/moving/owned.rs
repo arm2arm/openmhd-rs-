@@ -17,7 +17,14 @@ use parallel::{
 };
 use stage::routing::{Delivery, Incident, Transport};
 
-type SweepAdapter<L> = (fn(&L) -> &dyn metric::SweepTransport, bool);
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum SweepMode {
+    Local,
+    Incident,
+    OwnerLloyd,
+}
+
+type SweepAdapter<L> = (fn(&L) -> &dyn metric::SweepTransport, SweepMode);
 
 /// A collective session. All ranks call the same methods in the same order.
 /// The layout is borrowed so a pending ledger cannot be accidentally used
@@ -531,7 +538,7 @@ impl MovingSteps3 {
             true,
             Delivery::LocalLloyd,
             Charge::Closes,
-            Some((|l| l, false)),
+            Some((|l| l, SweepMode::Local)),
         )
     }
 
@@ -550,7 +557,26 @@ impl MovingSteps3 {
             true,
             Delivery::LocalLloyd,
             Charge::Closes,
-            Some((|l| l, true)),
+            Some((|l| l, SweepMode::Incident)),
+        )
+    }
+
+    /// Form intermediate Lloyd trial coordinates and velocity corrections
+    /// on the owning ranks of an irregular fluid window. Keep the incident
+    /// support path for its mixed ticks. The synchronized parent and final
+    /// velocity map remain replicated for restaging and native restart.
+    pub fn distribute_owner_lloyd<L: parallel::reduction::Reductions>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter_with_charge(
+            layout,
+            policy,
+            true,
+            Delivery::LocalLloyd,
+            Charge::Closes,
+            Some((|l| l, SweepMode::OwnerLloyd)),
         )
     }
 
@@ -576,7 +602,8 @@ impl MovingSteps3 {
         let mut setup = Encoder::new();
         setup.boolean(routed);
         setup.boolean(sweep_transport.is_some());
-        setup.boolean(sweep_transport.is_some_and(|(_, cut)| cut));
+        setup.boolean(sweep_transport.is_some_and(|(_, mode)| mode != SweepMode::Local));
+        setup.boolean(sweep_transport.is_some_and(|(_, mode)| mode == SweepMode::OwnerLloyd));
         if sweep_transport.is_some() {
             setup.boolean(layout.peer_halos());
         }
@@ -653,7 +680,12 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
     pub fn advance(&mut self) -> Result<MovingEvent3> {
         let mut work = Work {
             sweeps: self.sweep_transport.map(|(adapt, _)| adapt(self.layout)),
-            incident_supports: self.sweep_transport.is_some_and(|(_, cut)| cut),
+            incident_supports: self
+                .sweep_transport
+                .is_some_and(|(_, mode)| mode != SweepMode::Local),
+            owner_lloyd: self
+                .sweep_transport
+                .is_some_and(|(_, mode)| mode == SweepMode::OwnerLloyd),
             ..Work::default()
         };
         self.advance_using(&mut work)
@@ -668,7 +700,12 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
         let mut work = Work {
             team,
             sweeps: self.sweep_transport.map(|(adapt, _)| adapt(self.layout)),
-            incident_supports: self.sweep_transport.is_some_and(|(_, cut)| cut),
+            incident_supports: self
+                .sweep_transport
+                .is_some_and(|(_, mode)| mode != SweepMode::Local),
+            owner_lloyd: self
+                .sweep_transport
+                .is_some_and(|(_, mode)| mode == SweepMode::OwnerLloyd),
             profile: Some(MovingProfile3::default()),
         };
         let event = self.advance_using(&mut work)?;

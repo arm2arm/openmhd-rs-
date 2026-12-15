@@ -919,3 +919,92 @@ fn distributed_kdk_agrees_with_serial_and_discards_a_failed_closing_force() -> R
     );
     Ok(())
 }
+
+#[test]
+fn owner_lloyd_bounds_motion_and_matches_every_serial_checkpoint() -> Result<()> {
+    use parallel::layout::LocalLayout;
+    let layout = LocalLayout(NonZeroUsize::MIN);
+    let mut serial = mixed(
+        cloud(true, true)?,
+        MeshMotion3::Fluid(LLOYD),
+        2_f64.powi(-20),
+    )?;
+    let start = serial.checkpoint_bytes(b"owner-lloyd")?;
+    let mut owned = MovingSteps3::from_checkpoint(&start)?
+        .0
+        .distribute_owner_lloyd(&layout, None)?;
+    let mut resumed = false;
+    let mut builds = 0;
+    while !serial.is_finished() {
+        let reference = serial.advance()?;
+        let (step, p) = owned.advance_profiled(None)?;
+        assert_eq!(step, reference);
+        builds += p.owner_rebuilds;
+        assert_eq!(p.local_predictions, p.owner_rebuilds * 64);
+        assert_eq!(p.prediction_retries, 0);
+        if p.owner_rebuilds > 0 {
+            assert_eq!(p.peak_prediction_sites, 64);
+        }
+        let b = serial.checkpoint_bytes(b"owner-lloyd")?;
+        assert_eq!(owned.checkpoint_bytes(b"owner-lloyd")?, b);
+        if !resumed && serial.pending_cells() > 0 {
+            owned = MovingSteps3::from_checkpoint(&b)?
+                .0
+                .distribute_owner_lloyd(&layout, None)?;
+            resumed = true;
+        }
+    }
+    assert!(owned.is_finished() && resumed);
+    assert_eq!(builds, 2);
+    Ok(())
+}
+
+#[test]
+fn owner_lloyd_checks_cut_and_wrapped_centroid_corrections() -> Result<()> {
+    use parallel::layout::LocalLayout;
+    let layout = LocalLayout(NonZeroUsize::MIN);
+    let sim = cloud(true, false)?;
+    let g = sim.geometry();
+    let flow: BTreeMap<_, _> = g
+        .cells()
+        .iter()
+        .map(|c| {
+            (
+                c.generator.id,
+                GasMotion3 {
+                    velocity: [4., -3., 2.],
+                    sound_speed: 0.25,
+                },
+            )
+        })
+        .collect();
+    let owners = vec![0; flow.len()];
+    let team = parallel::RankTeam::new(NonZeroUsize::new(2).unwrap())?;
+    for (cap, iterations) in [(None, 0), (Some(0.), 4), (Some(0.125), 2), (None, 2)] {
+        let config = LloydConfig3 {
+            iterations,
+            sound_speed_fraction: cap,
+        };
+        let expect = predict_lloyd_velocities3(g, &flow, 1., config, |domain, sites| {
+            Ok(Epoch::support_at(domain, sites)?.geometry().into())
+        })?;
+        let found =
+            predict_owner_lloyd_velocities3(g, &flow, 1., config, &owners, &layout, Some(&team))?;
+        for (id, v) in expect {
+            assert_eq!(found.velocities[&id].map(f64::to_bits), v.map(f64::to_bits));
+        }
+        if iterations == 0 || cap == Some(0.) {
+            assert_eq!(found.rebuilds.len(), 1);
+        }
+        assert_eq!(found.peak_sites, flow.len());
+    }
+    let before = sim.checkpoint_bytes(&[])?;
+    assert!(
+        predict_owner_lloyd_velocities3(g, &flow, 1., LLOYD, &owners[1..], &layout, None).is_err()
+    );
+    let mut wrong = owners;
+    wrong[0] = 1;
+    assert!(predict_owner_lloyd_velocities3(g, &flow, 1., LLOYD, &wrong, &layout, None).is_err());
+    assert_eq!(before, sim.checkpoint_bytes(&[])?);
+    Ok(())
+}

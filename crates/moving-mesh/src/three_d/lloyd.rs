@@ -3,7 +3,9 @@ use super::{
     Domain3, Generator3, GeometryError3, HalfSpaceOracle3, ValidatedGeometry3, Vec3,
     advance::endpoints, moments::norm,
 };
+mod owner;
 use galaxy_types::CellId;
+pub use owner::{OwnerLloyd3, predict_owner_lloyd_velocities3};
 use std::collections::BTreeMap;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -171,6 +173,37 @@ fn iterate<T: Sync>(
     mut rebuild: impl FnMut(Domain3, &[Generator3]) -> Result<T, LloydError3>,
     centroid: impl Fn(&T, usize) -> (Generator3, Vec3) + Sync + Send,
 ) -> Result<(BTreeMap<CellId, Vec3>, T), LloydError3> {
+    check_inputs(start, flow, dt, config)?;
+    let mut velocities: Vec<_> = flow.values().map(|g| g.velocity).collect();
+    let advected = endpoints(start, velocities.iter().copied(), dt)?;
+    let domain = start.domain();
+    let mut geometry = rebuild(domain, &advected)?;
+    let gas: Vec<_> = flow.values().collect();
+    for _ in 0..config.iterations {
+        let next: Vec<_> = crate::parallel::map(advected.len(), |i| {
+            let (site, offset) = centroid(&geometry, i);
+            let adv = &advected[i];
+            let gas = gas[i];
+            correct(domain, site, offset, *adv, *gas, dt, config)
+        })
+        .into_iter()
+        .collect::<Result<_, _>>()?;
+        if velocities == next {
+            break;
+        }
+        velocities = next;
+        let sites = endpoints(start, velocities.iter().copied(), dt)?;
+        geometry = rebuild(domain, &sites)?;
+    }
+    Ok((flow.keys().copied().zip(velocities).collect(), geometry))
+}
+
+fn check_inputs(
+    start: &ValidatedGeometry3,
+    flow: &BTreeMap<CellId, GasMotion3>,
+    dt: f64,
+    config: LloydConfig3,
+) -> Result<(), LloydError3> {
     if !dt.is_finite() || dt <= 0.0 {
         return Err(LloydError3::InvalidTimestep);
     }
@@ -196,50 +229,41 @@ fn iterate<T: Sync>(
             return Err(LloydError3::InvalidFlow(id));
         }
     }
-    let mut velocities: Vec<_> = flow.values().map(|g| g.velocity).collect();
-    let advected = endpoints(start, velocities.iter().copied(), dt)?;
-    let domain = start.domain();
-    let mut geometry = rebuild(domain, &advected)?;
-    let gas: Vec<_> = flow.values().collect();
-    for _ in 0..config.iterations {
-        let next: Vec<_> = crate::parallel::map(advected.len(), |i| {
-            let (site, offset) = centroid(&geometry, i);
-            let adv = &advected[i];
-            let gas = gas[i];
-            let mut velocity = [0.0; 3];
-            // Target the predicted centroid in the continuous chart of the
-            // *fluid-advected* site. Subtract integer windings before conversion.
-            let mut correction: Vec3 = std::array::from_fn(|axis| {
-                let wraps = i128::from(site.winding.0[axis]) - i128::from(adv.winding.0[axis]);
-                (wraps as f64).mul_add(domain.width[axis], site.position[axis] - adv.position[axis])
-                    + offset[axis]
-            });
-            let length = norm(correction);
-            if !length.is_finite() {
-                return Err(GeometryError3::Unrepresentable("Lloyd centroid displacement").into());
-            }
-            if let Some(fraction) = config.sound_speed_fraction {
-                let limit = (fraction * gas.sound_speed) * dt;
-                if length > limit {
-                    correction = correction.map(|c| (c / length) * limit);
-                }
-            }
-            for (axis, c) in correction.into_iter().enumerate() {
-                velocity[axis] = gas.velocity[axis] + c / dt;
-                if !velocity[axis].is_finite() {
-                    return Err(GeometryError3::Unrepresentable("Lloyd mesh velocity").into());
-                }
-            }
-            Ok::<Vec3, LloydError3>(velocity)
-        })
-        .into_iter()
-        .collect::<Result<_, _>>()?;
-        if velocities == next {
-            break;
-        }
-        velocities = next;
-        let sites = endpoints(start, velocities.iter().copied(), dt)?;
-        geometry = rebuild(domain, &sites)?;
+    Ok(())
+}
+
+fn correct(
+    domain: Domain3,
+    site: Generator3,
+    offset: Vec3,
+    adv: Generator3,
+    gas: GasMotion3,
+    dt: f64,
+    config: LloydConfig3,
+) -> Result<Vec3, LloydError3> {
+    let mut velocity = [0.0; 3];
+    // Target the predicted centroid in the continuous chart of the
+    // *fluid-advected* site. Subtract integer windings before conversion.
+    let mut correction: Vec3 = std::array::from_fn(|axis| {
+        let wraps = i128::from(site.winding.0[axis]) - i128::from(adv.winding.0[axis]);
+        (wraps as f64).mul_add(domain.width[axis], site.position[axis] - adv.position[axis])
+            + offset[axis]
+    });
+    let length = norm(correction);
+    if !length.is_finite() {
+        return Err(GeometryError3::Unrepresentable("Lloyd centroid displacement").into());
     }
-    Ok((flow.keys().copied().zip(velocities).collect(), geometry))
+    if let Some(fraction) = config.sound_speed_fraction {
+        let limit = (fraction * gas.sound_speed) * dt;
+        if length > limit {
+            correction = correction.map(|c| (c / length) * limit);
+        }
+    }
+    for (axis, c) in correction.into_iter().enumerate() {
+        velocity[axis] = gas.velocity[axis] + c / dt;
+        if !velocity[axis].is_finite() {
+            return Err(GeometryError3::Unrepresentable("Lloyd mesh velocity").into());
+        }
+    }
+    Ok(velocity)
 }
