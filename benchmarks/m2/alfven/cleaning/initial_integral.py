@@ -50,7 +50,8 @@ class Accumulator:
 
 
 def measure(directory, packets, label, ordered):
-    from review import fit_divergence, intervals
+    from review import fit_divergence, intervals, snapshot
+    from scalar import PHI
 
     method, fit = "svd", fit_divergence
     if ordered:
@@ -64,8 +65,22 @@ def measure(directory, packets, label, ordered):
             and compare(directory, case, label) == receipt["hashes"], "unchanged inputs")
     acc = Accumulator(512)
     with (directory/"native.raw").open("rb") as native, (directory/"predictors.txt").open("rb") as pred:
+        native.readline()
+        native.readline()
+        _, _, _, state, _, t = snapshot(native, 0)
+        require(t == 0.0 and (state[:, PHI] == 0.0).all(), "nonzero initial cleaning scalar")
+        native.seek(0)
         rows = list(intervals(native, pred, 256, fit, observe=acc.observe))
-    require(rows == prior["intervals"] and acc.steps == 256, "new local residuals")
+    require(len(prior["intervals"]) == len(rows) == acc.steps == 256, "incomplete local review")
+    for row, before in zip(rows, prior["intervals"]):
+        require(row.keys() == before.keys(), "changed local schema")
+    changes = [(i, k, row[k], before[k]) for i, (row, before) in enumerate(zip(rows, prior["intervals"]))
+               for k in row if row[k] != before[k]]
+    if changes:
+        fields = sorted({key for _, key, _, _ in changes})
+        print(label, method, "changed", len(changes),
+              {key: max(abs(x-y) for _, k, x, y in changes if k == key) for key in fields}, flush=True)
+        raise ValueError("new local residuals")
     local = reduce_start(rows, 256)
     result = totals(acc.endpoint.tolist(), acc.increments)
     return dict(label=label, method=method, job=receipt["job"], hashes=receipt["hashes"],
