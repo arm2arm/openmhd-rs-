@@ -39,7 +39,7 @@ The 4³ irregular rejection probe on eight ranks increased from
 47,464 to 47,876 KiB. Timings on shared workers varied. These
 observations do not establish an inter-node speedup. The complete
 accepted geometry, magnetic stencils and synchronized state are
-still held on each rank. The [two-node measurements](../../../benchmarks/m4/moving-bins/owners/scaling/compact/OPENING_SUPPORT.md)
+still held on each rank. The [two-node measurements](../../../../benchmarks/m4/moving-bins/owners/scaling/compact/OPENING_SUPPORT.md)
 and [raw records](slurm.json.gz) include three pairs per layout on
 nnewl2. Local rollback reduced the median peak by 12.29% and 12.64%
 with four and eight ranks. Wall time rose 1.57% and 3.21%.

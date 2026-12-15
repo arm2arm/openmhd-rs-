@@ -19,7 +19,7 @@ than with resident rollback. The 4³ eight-rank rejection case used
 
 Both builds use [owner-local rollback](OWNER_ROLLBACK.md) for MPI,
 the [same 16³ periodic switching wave](OWNER_LLOYD.md#matched-trajectories)
-and a checkpoint at every tick. The preceding [change](WINDOW_INPUTS.md)
+and the same output schedule. The preceding [change](WINDOW_INPUTS.md)
 is the control. The test counts below cover the vector-potential
 crate in release mode on nnewl2.
 
