@@ -1,0 +1,72 @@
+"""Analytic periodic controls of the surface moments and the affine face fit."""
+import unittest
+
+import numpy as np
+
+from advective import error
+from donor import limiter, motion, rate
+
+
+def grid():
+    n = 4
+    h = 1./n
+    coords = np.indices((n, n, n)).reshape(3, -1).T
+    positions = (coords+.5)*h
+    ids = np.arange(n**3).reshape((n, n, n))
+    left, right, images, vertices = [], [], [], []
+    for i, index in enumerate(coords):
+        for k in range(3):
+            peer = index.copy()
+            peer[k] += 1
+            left.append(i)
+            right.append(ids[tuple(peer % n)])
+            images.append(peer // n)
+            for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                vertices.append(np.roll(np.array([1., x, y])*.5*h, k))
+    return (positions, np.zeros_like(positions), np.full(n**3, h**3),
+            np.zeros_like(positions), np.array([10., 7., -3.]),
+            np.asarray(left), np.asarray(right), np.asarray(images),
+            np.full(len(left), 4), np.asarray(vertices))
+
+
+class DonorTests(unittest.TestCase):
+    def test_exact_centroid_moment_with_periodic_images(self):
+        args = grid()
+        inputs = args[3]
+        inputs[:, 0] = np.sin(2*np.pi*args[0][:, 0])
+        inputs[:, 1:] = [-.125, .375]
+        faces = motion(*args)
+        expected = inputs.copy()
+        expected[:, 0] *= .5
+        error(faces.velocity-args[4]-expected, "moving centroids")
+        self.assertTrue(faces.resolved.all())
+        self.assertEqual(len(faces.peer), 6*len(inputs))
+
+    def test_linear_face_fit_and_upwind_reversal(self):
+        args = grid()
+        faces = motion(*args)
+        values = np.zeros_like(args[0])
+        values[:, 0] = np.sin(2*np.pi*args[0][:, 0])
+        velocity = np.zeros_like(values)
+        velocity[:, 0] = 1.
+        g = np.zeros((len(values), 3, 3))
+        limited = limiter(faces, values, g)
+        forward = 4.*(np.roll(values, -16, axis=0)-values)
+        backward = 4.*(values-np.roll(values, 16, axis=0))
+        error(rate(faces, values, limited, velocity)-forward, "upwind")
+        error(rate(faces, values, limited, velocity, True)-backward, "downwind")
+        self.assertGreater(float(np.max(abs(forward-backward))), 1.)
+
+    def test_reject_collapsed_faces_and_invalid_volume(self):
+        args = grid()
+        args[-1][:4] = 0.
+        with self.assertRaisesRegex(ValueError, "polygon"):
+            motion(*args)
+        args = grid()
+        args[2][0] = 0.
+        with self.assertRaisesRegex(ValueError, "volumes"):
+            motion(*args)
+
+
+if __name__ == "__main__":
+    unittest.main()
