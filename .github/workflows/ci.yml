@@ -48,6 +48,10 @@ jobs:
           python3 -B benchmarks/m2/alfven/test_wave_errors.py -v
           python3 -B benchmarks/m2/alfven/wave_errors.py
       - run: python3 -B benchmarks/m2/events/check_guarded_archive.py --check tests/reference/m2c_oblique_wave/p28-census-20261215.json
+      - name: Check both transient contacts across three temporal levels
+        run: |
+          python3 -B benchmarks/m2/events/test_two_contact_summary.py -v
+          python3 -B benchmarks/m2/events/check_two_contact_summary.py
       - name: Select serial check route
         id: route
         env:
