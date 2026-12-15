@@ -1,0 +1,1077 @@
+{
+  "records": [
+    {
+      "binary": "d5ce6a593478f369d691cc36ae01b4c7210092bb0b219b22cbdec703b0b68a6c",
+      "case": "irregular 16 4 1",
+      "job": 4688,
+      "rows": [
+        {
+          "bins": 16,
+          "cells": 1024,
+          "contacts": 145908,
+          "cpus": [
+            15
+          ],
+          "faces": 9346,
+          "node": 0,
+          "ns": 35628674,
+          "rank": 0,
+          "received": 84907,
+          "required": 1579,
+          "resident": 2304,
+          "rounds": 1
+        },
+        {
+          "bins": 16,
+          "cells": 1024,
+          "contacts": 145995,
+          "cpus": [
+            16
+          ],
+          "faces": 9347,
+          "node": 0,
+          "ns": 35596224,
+          "rank": 1,
+          "received": 84907,
+          "required": 1585,
+          "resident": 2304,
+          "rounds": 1
+        },
+        {
+          "bins": 16,
+          "cells": 1024,
+          "contacts": 145107,
+          "cpus": [
+            16
+          ],
+          "faces": 9295,
+          "node": 1,
+          "ns": 35630652,
+          "rank": 2,
+          "received": 84907,
+          "required": 1579,
+          "resident": 2304,
+          "rounds": 1
+        },
+        {
+          "bins": 16,
+          "cells": 1024,
+          "contacts": 145569,
+          "cpus": [
+            17
+          ],
+          "faces": 9325,
+          "node": 1,
+          "ns": 35623662,
+          "rank": 3,
+          "received": 84907,
+          "required": 1582,
+          "resident": 2304,
+          "rounds": 1
+        }
+      ],
+      "source": "57d6f208fdaba493ea6103c19289dbc82def6e46",
+      "verifier": "d903e1563c639d334222f38df803262e810cc3cf1016923742bb6ba3b2bca9be"
+    },
+    {
+      "binary": "d5ce6a593478f369d691cc36ae01b4c7210092bb0b219b22cbdec703b0b68a6c",
+      "case": "irregular 16 8 1",
+      "job": 4689,
+      "rows": [
+        {
+          "bins": 16,
+          "cells": 512,
+          "contacts": 76929,
+          "cpus": [
+            15
+          ],
+          "faces": 4941,
+          "node": 0,
+          "ns": 60000845,
+          "rank": 0,
+          "received": 84623,
+          "required": 968,
+          "resident": 1728,
+          "rounds": 1
+        },
+        {
+          "bins": 16,
+          "cells": 512,
+          "contacts": 76695,
+          "cpus": [
+            16
+          ],
+          "faces": 4927,
+          "node": 0,
+          "ns": 59976489,
+          "rank": 1,
+          "received": 84623,
+          "required": 966,
+          "resident": 1728,
+          "rounds": 1
+        },
+        {
+          "bins": 16,
+          "cells": 512,
+          "contacts": 77022,
+          "cpus": [
+            17
+          ],
+          "faces": 4945,
+          "node": 0,
+          "ns": 60000996,
+          "rank": 2,
+          "received": 84623,
+          "required": 977,
+          "resident": 1728,
+          "rounds": 1
+        },
+        {
+          "bins": 16,
+          "cells": 512,
+          "contacts": 76788,
+          "cpus": [
+            18
+          ],
+          "faces": 4930,
+          "node": 0,
+          "ns": 59994966,
+          "rank": 3,
+          "received": 84623,
+          "required": 966,
+          "resident": 1728,
+          "rounds": 1
+        },
+        {
+          "bins": 16,
+          "cells": 512,
+          "contacts": 76701,
+          "cpus": [
+            16
+          ],
+          "faces": 4923,
+          "node": 1,
+          "ns": 59956524,
+          "rank": 4,
+          "received": 84623,
+          "required": 969,
+          "resident": 1728,
+          "rounds": 1
+        },
+        {
+          "bins": 16,
+          "cells": 512,
+          "contacts": 76068,
+          "cpus": [
+            17
+          ],
+          "faces": 4889,
+          "node": 1,
+          "ns": 59944846,
+          "rank": 5,
+          "received": 84623,
+          "required": 965,
+          "resident": 1728,
+          "rounds": 1
+        },
+        {
+          "bins": 16,
+          "cells": 512,
+          "contacts": 77088,
+          "cpus": [
+            18
+          ],
+          "faces": 4949,
+          "node": 1,
+          "ns": 59982966,
+          "rank": 6,
+          "received": 84623,
+          "required": 972,
+          "resident": 1728,
+          "rounds": 1
+        },
+        {
+          "bins": 16,
+          "cells": 512,
+          "contacts": 76188,
+          "cpus": [
+            19
+          ],
+          "faces": 4896,
+          "node": 1,
+          "ns": 59957074,
+          "rank": 7,
+          "received": 84623,
+          "required": 964,
+          "resident": 1728,
+          "rounds": 1
+        }
+      ],
+      "source": "57d6f208fdaba493ea6103c19289dbc82def6e46",
+      "verifier": "d903e1563c639d334222f38df803262e810cc3cf1016923742bb6ba3b2bca9be"
+    },
+    {
+      "binary": "d5ce6a593478f369d691cc36ae01b4c7210092bb0b219b22cbdec703b0b68a6c",
+      "case": "irregular 8 1 1",
+      "job": 4682,
+      "rows": [
+        {
+          "bins": 8,
+          "cells": 512,
+          "contacts": 64080,
+          "cpus": [
+            17
+          ],
+          "faces": 4072,
+          "node": 0,
+          "ns": 3888285,
+          "rank": 0,
+          "received": 0,
+          "required": 512,
+          "resident": 512,
+          "rounds": 1
+        }
+      ],
+      "source": "57d6f208fdaba493ea6103c19289dbc82def6e46",
+      "verifier": "d903e1563c639d334222f38df803262e810cc3cf1016923742bb6ba3b2bca9be"
+    },
+    {
+      "binary": "d5ce6a593478f369d691cc36ae01b4c7210092bb0b219b22cbdec703b0b68a6c",
+      "case": "irregular 8 2 1",
+      "job": 4683,
+      "rows": [
+        {
+          "bins": 8,
+          "cells": 256,
+          "contacts": 36312,
+          "cpus": [
+            18
+          ],
+          "faces": 2329,
+          "node": 0,
+          "ns": 6180851,
+          "rank": 0,
+          "received": 15673,
+          "required": 384,
+          "resident": 512,
+          "rounds": 1
+        },
+        {
+          "bins": 8,
+          "cells": 256,
+          "contacts": 36384,
+          "cpus": [
+            18
+          ],
+          "faces": 2333,
+          "node": 1,
+          "ns": 6180171,
+          "rank": 1,
+          "received": 15673,
+          "required": 384,
+          "resident": 512,
+          "rounds": 1
+        }
+      ],
+      "source": "57d6f208fdaba493ea6103c19289dbc82def6e46",
+      "verifier": "d903e1563c639d334222f38df803262e810cc3cf1016923742bb6ba3b2bca9be"
+    },
+    {
+      "binary": "d5ce6a593478f369d691cc36ae01b4c7210092bb0b219b22cbdec703b0b68a6c",
+      "case": "irregular 8 4 1",
+      "job": 4680,
+      "rows": [
+        {
+          "bins": 8,
+          "cells": 128,
+          "contacts": 19710,
+          "cpus": [
+            17
+          ],
+          "faces": 1272,
+          "node": 0,
+          "ns": 20226174,
+          "rank": 0,
+          "received": 23979,
+          "required": 276,
+          "resident": 512,
+          "rounds": 1
+        },
+        {
+          "bins": 8,
+          "cells": 128,
+          "contacts": 20349,
+          "cpus": [
+            18
+          ],
+          "faces": 1310,
+          "node": 0,
+          "ns": 20202193,
+          "rank": 1,
+          "received": 23979,
+          "required": 281,
+          "resident": 512,
+          "rounds": 1
+        },
+        {
+          "bins": 8,
+          "cells": 128,
+          "contacts": 20118,
+          "cpus": [
+            18
+          ],
+          "faces": 1297,
+          "node": 1,
+          "ns": 20215629,
+          "rank": 2,
+          "received": 23979,
+          "required": 276,
+          "resident": 512,
+          "rounds": 1
+        },
+        {
+          "bins": 8,
+          "cells": 128,
+          "contacts": 20109,
+          "cpus": [
+            19
+          ],
+          "faces": 1296,
+          "node": 1,
+          "ns": 20210561,
+          "rank": 3,
+          "received": 23979,
+          "required": 282,
+          "resident": 512,
+          "rounds": 1
+        }
+      ],
+      "source": "57d6f208fdaba493ea6103c19289dbc82def6e46",
+      "verifier": "d903e1563c639d334222f38df803262e810cc3cf1016923742bb6ba3b2bca9be"
+    },
+    {
+      "binary": "d5ce6a593478f369d691cc36ae01b4c7210092bb0b219b22cbdec703b0b68a6c",
+      "case": "irregular 8 4 2",
+      "job": 4684,
+      "rows": [
+        {
+          "bins": 8,
+          "cells": 128,
+          "contacts": 19710,
+          "cpus": [
+            15,
+            16
+          ],
+          "faces": 1272,
+          "node": 0,
+          "ns": 7387317,
+          "rank": 0,
+          "received": 23979,
+          "required": 276,
+          "resident": 512,
+          "rounds": 1
+        },
+        {
+          "bins": 8,
+          "cells": 128,
+          "contacts": 20349,
+          "cpus": [
+            17,
+            18
+          ],
+          "faces": 1310,
+          "node": 0,
+          "ns": 7388249,
+          "rank": 1,
+          "received": 23979,
+          "required": 281,
+          "resident": 512,
+          "rounds": 1
+        },
+        {
+          "bins": 8,
+          "cells": 128,
+          "contacts": 20118,
+          "cpus": [
+            16,
+            17
+          ],
+          "faces": 1297,
+          "node": 1,
+          "ns": 7379834,
+          "rank": 2,
+          "received": 23979,
+          "required": 276,
+          "resident": 512,
+          "rounds": 1
+        },
+        {
+          "bins": 8,
+          "cells": 128,
+          "contacts": 20109,
+          "cpus": [
+            18,
+            19
+          ],
+          "faces": 1296,
+          "node": 1,
+          "ns": 7379530,
+          "rank": 3,
+          "received": 23979,
+          "required": 282,
+          "resident": 512,
+          "rounds": 1
+        }
+      ],
+      "source": "57d6f208fdaba493ea6103c19289dbc82def6e46",
+      "verifier": "d903e1563c639d334222f38df803262e810cc3cf1016923742bb6ba3b2bca9be"
+    },
+    {
+      "binary": "d5ce6a593478f369d691cc36ae01b4c7210092bb0b219b22cbdec703b0b68a6c",
+      "case": "irregular 8 8 1",
+      "job": 4685,
+      "rows": [
+        {
+          "bins": 8,
+          "cells": 64,
+          "contacts": 10761,
+          "cpus": [
+            15
+          ],
+          "faces": 697,
+          "node": 0,
+          "ns": 54528283,
+          "rank": 0,
+          "received": 29071,
+          "required": 187,
+          "resident": 512,
+          "rounds": 1
+        },
+        {
+          "bins": 8,
+          "cells": 64,
+          "contacts": 10632,
+          "cpus": [
+            16
+          ],
+          "faces": 688,
+          "node": 0,
+          "ns": 54515767,
+          "rank": 1,
+          "received": 29071,
+          "required": 196,
+          "resident": 512,
+          "rounds": 1
+        },
+        {
+          "bins": 8,
+          "cells": 64,
+          "contacts": 11052,
+          "cpus": [
+            17
+          ],
+          "faces": 712,
+          "node": 0,
+          "ns": 54513029,
+          "rank": 2,
+          "received": 29071,
+          "required": 201,
+          "resident": 512,
+          "rounds": 1
+        },
+        {
+          "bins": 8,
+          "cells": 64,
+          "contacts": 11091,
+          "cpus": [
+            18
+          ],
+          "faces": 717,
+          "node": 0,
+          "ns": 54528328,
+          "rank": 3,
+          "received": 29071,
+          "required": 196,
+          "resident": 512,
+          "rounds": 1
+        },
+        {
+          "bins": 8,
+          "cells": 64,
+          "contacts": 10893,
+          "cpus": [
+            16
+          ],
+          "faces": 703,
+          "node": 1,
+          "ns": 54517152,
+          "rank": 4,
+          "received": 29071,
+          "required": 198,
+          "resident": 512,
+          "rounds": 1
+        },
+        {
+          "bins": 8,
+          "cells": 64,
+          "contacts": 10962,
+          "cpus": [
+            17
+          ],
+          "faces": 708,
+          "node": 1,
+          "ns": 54501939,
+          "rank": 5,
+          "received": 29071,
+          "required": 193,
+          "resident": 512,
+          "rounds": 1
+        },
+        {
+          "bins": 8,
+          "cells": 64,
+          "contacts": 11016,
+          "cpus": [
+            18
+          ],
+          "faces": 711,
+          "node": 1,
+          "ns": 54506437,
+          "rank": 6,
+          "received": 29071,
+          "required": 199,
+          "resident": 512,
+          "rounds": 1
+        },
+        {
+          "bins": 8,
+          "cells": 64,
+          "contacts": 10788,
+          "cpus": [
+            19
+          ],
+          "faces": 697,
+          "node": 1,
+          "ns": 54516560,
+          "rank": 7,
+          "received": 29071,
+          "required": 197,
+          "resident": 512,
+          "rounds": 1
+        }
+      ],
+      "source": "57d6f208fdaba493ea6103c19289dbc82def6e46",
+      "verifier": "d903e1563c639d334222f38df803262e810cc3cf1016923742bb6ba3b2bca9be"
+    },
+    {
+      "binary": "d5ce6a593478f369d691cc36ae01b4c7210092bb0b219b22cbdec703b0b68a6c",
+      "case": "product 1 4 1",
+      "job": 4679,
+      "rows": [
+        {
+          "bins": 1,
+          "cells": 0,
+          "contacts": 0,
+          "cpus": [
+            15
+          ],
+          "faces": 0,
+          "node": 0,
+          "ns": 38123131,
+          "rank": 0,
+          "received": 583,
+          "required": 0,
+          "resident": 0,
+          "rounds": 1
+        },
+        {
+          "bins": 1,
+          "cells": 0,
+          "contacts": 0,
+          "cpus": [
+            16
+          ],
+          "faces": 0,
+          "node": 0,
+          "ns": 38100763,
+          "rank": 1,
+          "received": 583,
+          "required": 0,
+          "resident": 0,
+          "rounds": 1
+        },
+        {
+          "bins": 1,
+          "cells": 1,
+          "contacts": 84,
+          "cpus": [
+            16
+          ],
+          "faces": 3,
+          "node": 1,
+          "ns": 38123054,
+          "rank": 2,
+          "received": 579,
+          "required": 1,
+          "resident": 1,
+          "rounds": 1
+        },
+        {
+          "bins": 1,
+          "cells": 0,
+          "contacts": 0,
+          "cpus": [
+            17
+          ],
+          "faces": 0,
+          "node": 1,
+          "ns": 38118058,
+          "rank": 3,
+          "received": 583,
+          "required": 0,
+          "resident": 0,
+          "rounds": 1
+        }
+      ],
+      "source": "57d6f208fdaba493ea6103c19289dbc82def6e46",
+      "verifier": "d903e1563c639d334222f38df803262e810cc3cf1016923742bb6ba3b2bca9be"
+    },
+    {
+      "binary": "d5ce6a593478f369d691cc36ae01b4c7210092bb0b219b22cbdec703b0b68a6c",
+      "case": "product 16 8 1",
+      "job": 4686,
+      "rows": [
+        {
+          "bins": 16,
+          "cells": 512,
+          "contacts": 48384,
+          "cpus": [
+            15
+          ],
+          "faces": 1728,
+          "node": 0,
+          "ns": 70731518,
+          "rank": 0,
+          "received": 84623,
+          "required": 1000,
+          "resident": 1728,
+          "rounds": 1
+        },
+        {
+          "bins": 16,
+          "cells": 512,
+          "contacts": 48384,
+          "cpus": [
+            16
+          ],
+          "faces": 1728,
+          "node": 0,
+          "ns": 70657534,
+          "rank": 1,
+          "received": 84623,
+          "required": 1000,
+          "resident": 1728,
+          "rounds": 1
+        },
+        {
+          "bins": 16,
+          "cells": 512,
+          "contacts": 48384,
+          "cpus": [
+            17
+          ],
+          "faces": 1728,
+          "node": 0,
+          "ns": 70701526,
+          "rank": 2,
+          "received": 84623,
+          "required": 1000,
+          "resident": 1728,
+          "rounds": 1
+        },
+        {
+          "bins": 16,
+          "cells": 512,
+          "contacts": 48384,
+          "cpus": [
+            18
+          ],
+          "faces": 1728,
+          "node": 0,
+          "ns": 70714060,
+          "rank": 3,
+          "received": 84623,
+          "required": 1000,
+          "resident": 1728,
+          "rounds": 1
+        },
+        {
+          "bins": 16,
+          "cells": 512,
+          "contacts": 48384,
+          "cpus": [
+            16
+          ],
+          "faces": 1728,
+          "node": 1,
+          "ns": 70671061,
+          "rank": 4,
+          "received": 84623,
+          "required": 1000,
+          "resident": 1728,
+          "rounds": 1
+        },
+        {
+          "bins": 16,
+          "cells": 512,
+          "contacts": 48384,
+          "cpus": [
+            17
+          ],
+          "faces": 1728,
+          "node": 1,
+          "ns": 70677689,
+          "rank": 5,
+          "received": 84623,
+          "required": 1000,
+          "resident": 1728,
+          "rounds": 1
+        },
+        {
+          "bins": 16,
+          "cells": 512,
+          "contacts": 48384,
+          "cpus": [
+            18
+          ],
+          "faces": 1728,
+          "node": 1,
+          "ns": 70728302,
+          "rank": 6,
+          "received": 84623,
+          "required": 1000,
+          "resident": 1728,
+          "rounds": 1
+        },
+        {
+          "bins": 16,
+          "cells": 512,
+          "contacts": 48384,
+          "cpus": [
+            19
+          ],
+          "faces": 1728,
+          "node": 1,
+          "ns": 70702550,
+          "rank": 7,
+          "received": 84623,
+          "required": 1000,
+          "resident": 1728,
+          "rounds": 1
+        }
+      ],
+      "source": "57d6f208fdaba493ea6103c19289dbc82def6e46",
+      "verifier": "d903e1563c639d334222f38df803262e810cc3cf1016923742bb6ba3b2bca9be"
+    },
+    {
+      "binary": "d5ce6a593478f369d691cc36ae01b4c7210092bb0b219b22cbdec703b0b68a6c",
+      "case": "product 32 8 1",
+      "job": 4687,
+      "rows": [
+        {
+          "bins": 32,
+          "cells": 4096,
+          "contacts": 365568,
+          "cpus": [
+            15
+          ],
+          "faces": 13056,
+          "node": 0,
+          "ns": 109734799,
+          "rank": 0,
+          "received": 335503,
+          "required": 5832,
+          "resident": 8000,
+          "rounds": 1
+        },
+        {
+          "bins": 32,
+          "cells": 4096,
+          "contacts": 365568,
+          "cpus": [
+            16
+          ],
+          "faces": 13056,
+          "node": 0,
+          "ns": 109794574,
+          "rank": 1,
+          "received": 335503,
+          "required": 5832,
+          "resident": 8000,
+          "rounds": 1
+        },
+        {
+          "bins": 32,
+          "cells": 4096,
+          "contacts": 365568,
+          "cpus": [
+            17
+          ],
+          "faces": 13056,
+          "node": 0,
+          "ns": 109790418,
+          "rank": 2,
+          "received": 335503,
+          "required": 5832,
+          "resident": 8000,
+          "rounds": 1
+        },
+        {
+          "bins": 32,
+          "cells": 4096,
+          "contacts": 365568,
+          "cpus": [
+            18
+          ],
+          "faces": 13056,
+          "node": 0,
+          "ns": 109824867,
+          "rank": 3,
+          "received": 335503,
+          "required": 5832,
+          "resident": 8000,
+          "rounds": 1
+        },
+        {
+          "bins": 32,
+          "cells": 4096,
+          "contacts": 365568,
+          "cpus": [
+            16
+          ],
+          "faces": 13056,
+          "node": 1,
+          "ns": 108560228,
+          "rank": 4,
+          "received": 335503,
+          "required": 5832,
+          "resident": 8000,
+          "rounds": 1
+        },
+        {
+          "bins": 32,
+          "cells": 4096,
+          "contacts": 365568,
+          "cpus": [
+            17
+          ],
+          "faces": 13056,
+          "node": 1,
+          "ns": 108526631,
+          "rank": 5,
+          "received": 335503,
+          "required": 5832,
+          "resident": 8000,
+          "rounds": 1
+        },
+        {
+          "bins": 32,
+          "cells": 4096,
+          "contacts": 365568,
+          "cpus": [
+            18
+          ],
+          "faces": 13056,
+          "node": 1,
+          "ns": 108510075,
+          "rank": 6,
+          "received": 335503,
+          "required": 5832,
+          "resident": 8000,
+          "rounds": 1
+        },
+        {
+          "bins": 32,
+          "cells": 4096,
+          "contacts": 365568,
+          "cpus": [
+            19
+          ],
+          "faces": 13056,
+          "node": 1,
+          "ns": 108411465,
+          "rank": 7,
+          "received": 335503,
+          "required": 5832,
+          "resident": 8000,
+          "rounds": 1
+        }
+      ],
+      "source": "57d6f208fdaba493ea6103c19289dbc82def6e46",
+      "verifier": "d903e1563c639d334222f38df803262e810cc3cf1016923742bb6ba3b2bca9be"
+    },
+    {
+      "binary": "d5ce6a593478f369d691cc36ae01b4c7210092bb0b219b22cbdec703b0b68a6c",
+      "case": "product 4 4 1",
+      "job": 4681,
+      "rows": [
+        {
+          "bins": 4,
+          "cells": 16,
+          "contacts": 1792,
+          "cpus": [
+            15
+          ],
+          "faces": 64,
+          "node": 0,
+          "ns": 34935680,
+          "rank": 0,
+          "received": 3819,
+          "required": 64,
+          "resident": 64,
+          "rounds": 1
+        },
+        {
+          "bins": 4,
+          "cells": 16,
+          "contacts": 1792,
+          "cpus": [
+            16
+          ],
+          "faces": 64,
+          "node": 0,
+          "ns": 34928721,
+          "rank": 1,
+          "received": 3819,
+          "required": 64,
+          "resident": 64,
+          "rounds": 1
+        },
+        {
+          "bins": 4,
+          "cells": 16,
+          "contacts": 1792,
+          "cpus": [
+            16
+          ],
+          "faces": 64,
+          "node": 1,
+          "ns": 34936481,
+          "rank": 2,
+          "received": 3819,
+          "required": 64,
+          "resident": 64,
+          "rounds": 1
+        },
+        {
+          "bins": 4,
+          "cells": 16,
+          "contacts": 1792,
+          "cpus": [
+            17
+          ],
+          "faces": 64,
+          "node": 1,
+          "ns": 34927805,
+          "rank": 3,
+          "received": 3819,
+          "required": 64,
+          "resident": 64,
+          "rounds": 1
+        }
+      ],
+      "source": "57d6f208fdaba493ea6103c19289dbc82def6e46",
+      "verifier": "d903e1563c639d334222f38df803262e810cc3cf1016923742bb6ba3b2bca9be"
+    }
+  ],
+  "result": {
+    "irregular 16 4 1": {
+      "contacts": 582579,
+      "full_coordinate_bytes": 589824,
+      "max_ns": 35630652,
+      "max_required": 1585,
+      "max_sites": 2304,
+      "received": 339628
+    },
+    "irregular 16 8 1": {
+      "contacts": 613479,
+      "full_coordinate_bytes": 1376256,
+      "max_ns": 60000996,
+      "max_required": 977,
+      "max_sites": 1728,
+      "received": 676984
+    },
+    "irregular 8 1 1": {
+      "contacts": 64080,
+      "full_coordinate_bytes": 0,
+      "max_ns": 3888285,
+      "max_required": 512,
+      "max_sites": 512,
+      "received": 0
+    },
+    "irregular 8 2 1": {
+      "contacts": 72696,
+      "full_coordinate_bytes": 24576,
+      "max_ns": 6180851,
+      "max_required": 384,
+      "max_sites": 512,
+      "received": 31346
+    },
+    "irregular 8 4 1": {
+      "contacts": 80286,
+      "full_coordinate_bytes": 73728,
+      "max_ns": 20226174,
+      "max_required": 282,
+      "max_sites": 512,
+      "received": 95916
+    },
+    "irregular 8 4 2": {
+      "contacts": 80286,
+      "full_coordinate_bytes": 73728,
+      "max_ns": 7388249,
+      "max_required": 282,
+      "max_sites": 512,
+      "received": 95916
+    },
+    "irregular 8 8 1": {
+      "contacts": 87195,
+      "full_coordinate_bytes": 172032,
+      "max_ns": 54528328,
+      "max_required": 201,
+      "max_sites": 512,
+      "received": 232568
+    },
+    "product 1 4 1": {
+      "contacts": 84,
+      "full_coordinate_bytes": 144,
+      "max_ns": 38123131,
+      "max_required": 1,
+      "max_sites": 1,
+      "received": 2328
+    },
+    "product 16 8 1": {
+      "contacts": 387072,
+      "full_coordinate_bytes": 1376256,
+      "max_ns": 70731518,
+      "max_required": 1000,
+      "max_sites": 1728,
+      "received": 676984
+    },
+    "product 32 8 1": {
+      "contacts": 2924544,
+      "full_coordinate_bytes": 11010048,
+      "max_ns": 109824867,
+      "max_required": 5832,
+      "max_sites": 8000,
+      "received": 2684024
+    },
+    "product 4 4 1": {
+      "contacts": 7168,
+      "full_coordinate_bytes": 9216,
+      "max_ns": 34936481,
+      "max_required": 64,
+      "max_sites": 64,
+      "received": 15276
+    }
+  }
+}

@@ -169,6 +169,7 @@ jobs:
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_local_lloyd.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_geometry_sample.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_prefetch.py -v
+      - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_site_cover.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_supported.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_motion.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_sweep.py -v
