@@ -100,6 +100,19 @@ class CleaningChainTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 cases(data, n, previous)
 
+    def test_fit_lengths_must_match_each_other_and_clock(self):
+        ticks = self.frames[self.label]["windows"][35]["intervals"]
+        for index in (0, 1):
+            for change in ("shorter", "longer"):
+                packets = deepcopy([self.svd, self.ordered])
+                rows = packets[index]["intervals"]
+                if change == "shorter":
+                    rows.pop()
+                else:
+                    rows.append(rows[-1])
+                with self.subTest(index=index, change=change), self.assertRaises(ValueError):
+                    compare(self.previous[self.label], self.label, packets, ticks)
+
     def test_two_methods_and_controls(self):
         case = self.previous[self.label]
         ticks = self.frames[self.label]["windows"][35]["intervals"]
