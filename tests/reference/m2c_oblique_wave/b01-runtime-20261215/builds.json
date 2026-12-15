@@ -1,0 +1,462 @@
+{
+  "portable-norm": {
+    "native": {
+      "archive": "2ffcea20a44f3a3c1101309cb2cd396692df84d6a60675af10d339ced7f379bd",
+      "binary": "b7e7f51f0203d3ca8b3484f8dc1459d663c6c18e7ae610481a93a114a73c9f6d",
+      "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)\n",
+      "cargo_jobs": 4,
+      "job": "3561",
+      "log": "bb5a8a434f8f9b5417e0cc4036a4a12ef1dcaa8d97279c2ff6a9067c57317fbb",
+      "rust": "rustc 1.85.1 (4eb161250 2025-03-15)\nbinary: rustc\ncommit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181\ncommit-date: 2025-03-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.85.1\nLLVM version: 19.1.7\n",
+      "source": "ec1d9217c16924d22144b6d2594388970e9c04b3",
+      "step_jobs": {
+        "standing-0": "3569",
+        "standing-2": "3570",
+        "travelling-0": "3571",
+        "travelling-2": "3572"
+      },
+      "suites_per_mode": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          14,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0
+        ],
+        [
+          129,
+          0,
+          0
+        ],
+        [
+          50,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          10
+        ],
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          0
+        ],
+        [
+          17,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          13,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "test_threads": 4
+    },
+    "release": {
+      "binary": "2110d1b243fcf813e81d74a99e43ce4c6ac23d2c45f15e45948d817e78852095",
+      "build": "4220d9a2-7cca-4343-b5d9-ed2adfda6cef",
+      "cases": {
+        "bounded_h1024": {
+          "analytic": 5.960464477539063e-08,
+          "inverse_h": 1024,
+          "scaled_fd_error": 5.960464477539063e-08,
+          "sha256": "ee95b4b6ced809c89800065c4c64a0e99bd5e8ecf00f0eb8a5752989d744e7e9",
+          "workflow": "7ea8cfd4-da9c-4103-8780-de579638af62"
+        },
+        "bounded_h128": {
+          "analytic": 3.814697265625e-06,
+          "inverse_h": 128,
+          "scaled_fd_error": 3.814697265625e-06,
+          "sha256": "00a90d2efa8cfbc9d45677b01f2db144038a85ff94dbd15093b63b9d0ae7cb92",
+          "workflow": "1351fb80-773e-4574-b445-777cce32591e"
+        },
+        "bounded_h256": {
+          "analytic": 9.5367431640625e-07,
+          "inverse_h": 256,
+          "scaled_fd_error": 9.5367431640625e-07,
+          "sha256": "149b30eb32c0bb5204420bf6c9c38adad8e50945dd5ce725ecfeb04f76d4d2bc",
+          "workflow": "6cbc8293-0af3-434c-88ff-9cf6b4bf7711"
+        },
+        "bounded_h512": {
+          "analytic": 2.384185791015625e-07,
+          "inverse_h": 512,
+          "scaled_fd_error": 2.384185791015625e-07,
+          "sha256": "e8e7c1115d45bc27bcead134ada5eb2807dc4648a6294ebce532c69555c4f1d1",
+          "workflow": "46f9806c-cedb-40f3-9c70-3a0fbaadd312"
+        },
+        "periodic_h1024": {
+          "analytic": 5.960464477539063e-08,
+          "inverse_h": 1024,
+          "scaled_fd_error": 5.960464477539063e-08,
+          "sha256": "47f16b7baecc5f3439a05ae29c2fa133b7d52cab8863adaf6e02e8252a72b36a",
+          "workflow": "35c5999d-67e5-4996-aaed-1eea50839a4e"
+        },
+        "periodic_h128": {
+          "analytic": 3.814697265625e-06,
+          "inverse_h": 128,
+          "scaled_fd_error": 3.814697265625e-06,
+          "sha256": "0fb6fee979c6151aabbdd7867e6020025c569058b7925b66a789531c02ea9fdc",
+          "workflow": "0e600051-42f0-40d1-ba21-d3d737e4d085"
+        },
+        "periodic_h256": {
+          "analytic": 9.5367431640625e-07,
+          "inverse_h": 256,
+          "scaled_fd_error": 9.5367431640625e-07,
+          "sha256": "27280de11aa7f4a015cc818fa049e844b2dc8c874d84e5b67cbbd317c5f5bdc6",
+          "workflow": "4d7a0798-3301-4f20-b8cd-e8f1db1c5bd8"
+        },
+        "periodic_h512": {
+          "analytic": 2.384185791015625e-07,
+          "inverse_h": 512,
+          "scaled_fd_error": 2.384185791015625e-07,
+          "sha256": "dfb1a049e2c80e0f82c6a3d672074251512e8e3fa07f1fb522e4ab0ab04ce7c5",
+          "workflow": "67c72b04-cc15-4430-ac99-b653f50ab77f"
+        },
+        "rigid_4_cubed_multiple_wraps": {
+          "cells": 64,
+          "faces": 192,
+          "sha256": "8123ad22c8dc9acb03a0622a071768ba700c42fbc6e2d1137e67ae08613be2bc",
+          "volume_closure": 0.0,
+          "workflow": "0215c3f5-87ef-454b-9990-6c2d483bb2cb"
+        },
+        "rigid_8_cubed_multiple_wraps": {
+          "cells": 512,
+          "faces": 1536,
+          "sha256": "bfe4828ee94d36b1e1a474ff64cb1897bf60b1812238dfb50550b7893d94b21b",
+          "volume_closure": 0.0,
+          "workflow": "db189869-5109-4bb1-9b45-757dbe267866"
+        }
+      },
+      "orders": {
+        "bounded": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "periodic": [
+          2.0,
+          2.0,
+          2.0
+        ]
+      },
+      "passed": true,
+      "previous": "508ca55325a5e8b2761b5d8deb195003d861c06b",
+      "source": "ec1d9217c16924d22144b6d2594388970e9c04b3"
+    },
+    "workspace": {
+      "commands": [
+        {
+          "cmd": [
+            "cargo",
+            "fmt",
+            "--check"
+          ],
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0
+        },
+        {
+          "cmd": [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "sha": "8cc122ed6c8ccc1b6a787ac5e4f25ee32f114559e4424b1b54dee2aafb167dac",
+          "status": 0
+        },
+        {
+          "cmd": [
+            "cargo",
+            "test",
+            "--workspace",
+            "--locked",
+            "--no-fail-fast",
+            "--features",
+            "mhd-vector-pot/portable-norm"
+          ],
+          "sha": "00c619dc9fb3afab27426628e11842749a21675de389313fa3a46d1ae57ca391",
+          "status": 0
+        }
+      ],
+      "snapshot": "d0cc0a19077722025a05a8964edeb4e2cd2b0eef74c4003582bfd485f6c7628d",
+      "totals": [
+        956,
+        0,
+        10
+      ],
+      "workflow": "e7fba101-1e2e-41a6-b898-d156c034125d"
+    }
+  },
+  "portable-wave": {
+    "native": {
+      "archive": "97039ae3e02eb984c81ba48b4d5ff5bd65e6d8431046b266779e299b4e0e7238",
+      "binary": "1e5e73789044bc4e06916167bbf6d808cfdc85a6e377afbd135963272581817b",
+      "cargo": "cargo 1.85.1 (d73d2caf9 2024-12-31)\n",
+      "cargo_jobs": 4,
+      "job": "3574",
+      "log": "a7c982486573374d1df24346c1d8fcf49e2cfffd51ee4bdbbb397c2717f74c8d",
+      "rust": "rustc 1.85.1 (4eb161250 2025-03-15)\nbinary: rustc\ncommit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181\ncommit-date: 2025-03-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.85.1\nLLVM version: 19.1.7\n",
+      "source": "521b4fe7f667763755e0c1a80a1249f7f6ee07a3",
+      "step_jobs": {
+        "standing-0": "3585",
+        "standing-2": "3586",
+        "travelling-0": "3587",
+        "travelling-2": "3588"
+      },
+      "suites_per_mode": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          192,
+          0,
+          0
+        ],
+        [
+          129,
+          0,
+          0
+        ],
+        [
+          14,
+          0,
+          0
+        ],
+        [
+          14,
+          0,
+          0
+        ]
+      ],
+      "test_threads": 4
+    },
+    "release": {
+      "binary": "816d17a1567e37b2bf8254c9dd44d3bdb68bcaa2664140848a6f94c30fa2dd6b",
+      "build": "bb9f4d94-8777-437d-8de5-051f05ccf8b2",
+      "cases": {
+        "bounded_h1024": {
+          "analytic": 5.960464477539063e-08,
+          "inverse_h": 1024,
+          "scaled_fd_error": 5.960464477539063e-08,
+          "sha256": "908d1cf57beb2d1070e21b2b61c7cbf93e58366fa916210c6623742c1196a62e",
+          "workflow": "f2eb1ae1-7ccc-41e1-8ce1-406ebd78bcd1"
+        },
+        "bounded_h128": {
+          "analytic": 3.814697265625e-06,
+          "inverse_h": 128,
+          "scaled_fd_error": 3.814697265625e-06,
+          "sha256": "b1dd5a07e7430360f21509a401bd8871c24132291b9106a610b87132d868678b",
+          "workflow": "f2a5b123-74ef-4776-bbca-9aeafef41946"
+        },
+        "bounded_h256": {
+          "analytic": 9.5367431640625e-07,
+          "inverse_h": 256,
+          "scaled_fd_error": 9.5367431640625e-07,
+          "sha256": "624ed1839c3bff7374ff2f531c1497b44ff2d7759206e5bd6bd2a2783dfa7c25",
+          "workflow": "541966fe-c32c-4de5-91ac-0f91ecbc1352"
+        },
+        "bounded_h512": {
+          "analytic": 2.384185791015625e-07,
+          "inverse_h": 512,
+          "scaled_fd_error": 2.384185791015625e-07,
+          "sha256": "9a7d4f9d43772e6e2bbe0c3d477d42ba53761de075e871421d6eac88edd4f59f",
+          "workflow": "913cd5f2-64f4-4578-8ad5-aa485a4d44ea"
+        },
+        "periodic_h1024": {
+          "analytic": 5.960464477539063e-08,
+          "inverse_h": 1024,
+          "scaled_fd_error": 5.960464477539063e-08,
+          "sha256": "53dc3f534cbfe7215bff4ac8679e159769c79f190c161e3c603e1eb0feed53f7",
+          "workflow": "10802236-cc67-426c-9149-5df7ad466b39"
+        },
+        "periodic_h128": {
+          "analytic": 3.814697265625e-06,
+          "inverse_h": 128,
+          "scaled_fd_error": 3.814697265625e-06,
+          "sha256": "f62c070d74ee4ad38684d27cb283e773c30e58c29b491da3f062a929d4847ed2",
+          "workflow": "b0e55a53-6cce-49bd-9159-26530e151194"
+        },
+        "periodic_h256": {
+          "analytic": 9.5367431640625e-07,
+          "inverse_h": 256,
+          "scaled_fd_error": 9.5367431640625e-07,
+          "sha256": "6e4e151137bc6ac71ca27d244cc211d20b2a76737b50690e801117e30940a663",
+          "workflow": "6f734b1e-479e-4487-a9d5-aaddfca1f51d"
+        },
+        "periodic_h512": {
+          "analytic": 2.384185791015625e-07,
+          "inverse_h": 512,
+          "scaled_fd_error": 2.384185791015625e-07,
+          "sha256": "74985cbaa19a06ec7c40cec4b43e87b809248c202ea64c368774af736e03b4ee",
+          "workflow": "0905cc7d-5dc7-46b0-9c14-69598f0d5902"
+        },
+        "rigid_4_cubed_multiple_wraps": {
+          "cells": 64,
+          "faces": 192,
+          "sha256": "8123ad22c8dc9acb03a0622a071768ba700c42fbc6e2d1137e67ae08613be2bc",
+          "volume_closure": 0.0,
+          "workflow": "32bd4202-5841-469a-a0f1-74a011ddad80"
+        },
+        "rigid_8_cubed_multiple_wraps": {
+          "cells": 512,
+          "faces": 1536,
+          "sha256": "bafcd4e5d96f12bde36ad359ccc8f9459f6bbec2d8dc50fdd9826285a9f998d2",
+          "volume_closure": 0.0,
+          "workflow": "78fdaffb-fb8e-48ee-b575-244488b7fde9"
+        }
+      },
+      "orders": {
+        "bounded": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "periodic": [
+          2.0,
+          2.0,
+          2.0
+        ]
+      },
+      "passed": true,
+      "previous": "508ca55325a5e8b2761b5d8deb195003d861c06b",
+      "source": "521b4fe7f667763755e0c1a80a1249f7f6ee07a3"
+    },
+    "workspace": {
+      "commands": [
+        {
+          "cmd": [
+            "cargo",
+            "fmt",
+            "--check"
+          ],
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0
+        },
+        {
+          "cmd": [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "sha": "715f5142b203eb186544c5cd8c7f2c40a8385bb609cbee298198b8059b77baaa",
+          "status": 0
+        },
+        {
+          "cmd": [
+            "cargo",
+            "test",
+            "--workspace",
+            "--locked",
+            "--no-fail-fast",
+            "--features",
+            "mhd-vector-pot/portable-wave"
+          ],
+          "sha": "eb301233c475002fce6bb7d52e560a11a4280bd7dd84f8cfadaa56037abbd195",
+          "status": 0
+        }
+      ],
+      "snapshot": "6372b316874b6636d2477b1647f57315101c2e0903919fe954930cdb042d8eb1",
+      "totals": [
+        957,
+        0,
+        10
+      ],
+      "workflow": "6bc2e945-8dc0-49ff-80f4-e34e2ea6f39c"
+    }
+  }
+}

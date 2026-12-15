@@ -39,7 +39,7 @@ impl ValidatedGeometry3 {
         let mut best = None;
         for face in self.oriented_faces(target)? {
             for d in face.vertices() {
-                let r = d[0].hypot(d[1]).hypot(d[2]);
+                let r = super::moments::norm(d);
                 if !r.is_finite() || r <= 0. {
                     return Err(GeometryError3::Unrepresentable("refinement radius"));
                 }

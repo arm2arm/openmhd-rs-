@@ -22,7 +22,11 @@ pub(crate) fn cross(a: Vec3, b: Vec3) -> Vec3 {
     ]
 }
 pub(crate) fn norm(a: Vec3) -> f64 {
-    a[0].hypot(a[1]).hypot(a[2])
+    #[cfg(feature = "portable-norm")]
+    let hypot = libm::hypot;
+    #[cfg(not(feature = "portable-norm"))]
+    let hypot = f64::hypot;
+    hypot(hypot(a[0], a[1]), a[2])
 }
 
 /// Neumaier accumulation in deterministic plane/triangle/component order.
@@ -492,6 +496,18 @@ mod tests {
                 }
             })
             .collect()
+    }
+
+    #[test]
+    fn scaled_norm_avoids_square_overflow_and_underflow() {
+        for scale in [2_f64.powi(-900), 1., 2_f64.powi(900)] {
+            let vector = [3., -4., 12.].map(|x| x * scale);
+            assert_eq!(norm(vector), 13. * scale);
+        }
+        assert_eq!(norm([-0., 0., -0.]).to_bits(), 0);
+        let tiny = f64::from_bits(1);
+        assert_eq!(norm([0., -tiny, 0.]), tiny);
+        assert_eq!(norm([f64::MAX, tiny, 0.]), f64::MAX);
     }
 
     fn near(actual: f64, expected: f64, scale: f64) {

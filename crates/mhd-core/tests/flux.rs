@@ -4,6 +4,25 @@ use mhd_core::{
 };
 
 #[test]
+fn scaled_fast_mode_on_an_oblique_field() {
+    let eos = IdealGas::new(2.).unwrap();
+    // a^2 = v_A^2 = 169 and |B_t| = 5, so c_f^2 = 169 + 65.
+    for scale in [2_f64.powi(-470), 1., 2_f64.powi(470)] {
+        let q = Primitive {
+            density: 1.,
+            velocity: [0.; 3],
+            pressure: 84.5 * scale * scale,
+            magnetic: [3., 4., 12.].map(|x| x * scale),
+        };
+        let expected = 234_f64.sqrt() * scale;
+        for sign in [-1., 1.] {
+            let speed = eos.fast_speed(q, [0., 0., sign]);
+            assert!((speed / expected - 1.).abs() <= 8. * f64::EPSILON);
+        }
+    }
+}
+
+#[test]
 fn rusanov_analytic_diffusion_orientation_and_boost() {
     let eos = IdealGas::new(1.4).unwrap();
     let l = q();

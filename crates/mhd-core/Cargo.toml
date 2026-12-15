@@ -7,5 +7,11 @@ license.workspace = true
 repository.workspace = true
 description = "Ideal-gas states and serial HLLD moving-face MHD fluxes"
 
+[features]
+portable-norm = ["dep:libm"]
+
+[dependencies]
+libm = { version = "=0.2.16", optional = true }
+
 [lints]
 workspace = true
