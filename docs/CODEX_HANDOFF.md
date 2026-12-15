@@ -11,6 +11,12 @@ review and boost links for both waves. The last clock is capped at
 T = 1/√14. Only a complete joined replay can establish gauge coverage.
 Review the nonconstant scalar, field transport and accuracy separately.
 
+The [scalar replay through window 40](../tests/reference/m2c_oblique_wave/b01-cleaning-w40-20261215/README.md)
+links the six window 36 endpoints to 24 later runs. Check all 6,166
+new intervals with the archived reader. Continue from these exact
+recorder and physical parents for 41–44. Keep the earlier scalar coverage
+and the other gauge terms separate.
+
 The [P28 census](../benchmarks/m2/events/COUPLED.md#independent-p28-census-and-exposure)
 closes the independent exposure check for this one 69-cell path. Keep
 the three refinement histories and the original decision. Larger

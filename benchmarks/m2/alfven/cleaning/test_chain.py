@@ -5,7 +5,7 @@ import json
 import unittest
 
 from archive import DEFAULT
-from chain import cases, compare, manifest
+from chain import cases, compare, manifest, measure
 
 
 class CleaningChainTests(unittest.TestCase):
@@ -19,6 +19,14 @@ class CleaningChainTests(unittest.TestCase):
         ordered = json.loads(gzip.decompress((DEFAULT / "ordered.json.gz").read_bytes()))
         cls.ordered = dict(record=deepcopy(cls.svd["record"]), fit="fixed-order-normal-equations",
                            intervals=ordered[cls.label]["intervals"])
+
+    def test_archived_cleaning_chain_through_window_40(self):
+        folder = DEFAULT.parent / "b01-cleaning-w40-20261215"
+        result = measure(folder, 40)
+        self.assertEqual(result, json.loads((folder / "verification.json").read_bytes()))
+        self.assertEqual((result["intervals"], result["changed_intervals"]), (6166, 4480))
+        self.assertEqual(result["cell_stage_checks_per_fit"], 2 * 512 * 6166)
+        self.assertFalse(result["full_period"])
 
     def test_registered_lineage(self):
         previous = self.previous
