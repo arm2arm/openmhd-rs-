@@ -1,6 +1,6 @@
-//! The predictive mesh has no downstream face consumers. Assemble
-//! incident faces in canonical order on each participating rank, run
-//! the original paired and shared closure tests, then discard the mesh.
+//! Assemble incident faces in canonical order on each participating rank.
+//! The temporary Lloyd path keeps only moments. The supported path
+//! retains the local cells and incident faces for downstream operators.
 use super::*;
 use std::collections::BTreeSet;
 use std::sync::OnceLock;
@@ -77,7 +77,7 @@ impl Clip {
 }
 
 #[derive(Default)]
-struct Ledger {
+pub(super) struct Ledger {
     volume: Sum,
     vertices: usize,
     pending: i64,
@@ -94,7 +94,7 @@ impl Ledger {
     ) -> Wire<()> {
         let mut tile = Budget::default();
         for bytes in packets {
-            let owner = self.rows.len();
+            let owner = self.cost.global_cells;
             let mut d = Decoder::new(unseal(bytes, MOMENT)?);
             if d.bytes()? != epoch || d.usize()? != owner || d.bytes()?.len() != 32 {
                 return Err("wrong Lloyd moment identity".into());
@@ -134,12 +134,14 @@ impl Ledger {
             self.cost.moment_bytes += bytes.len();
             self.cost.global_cells += 1;
             self.volume.add(volume);
-            self.rows.push((work.generators[owner], centroid));
+            if !work.supported {
+                self.rows.push((work.generators[owner], centroid));
+            }
         }
         Ok(())
     }
 
-    fn finish(self, domain: Domain3) -> Wire<(LloydCentroids3, LloydCensus3)> {
+    pub(super) fn finish(self, domain: Domain3) -> Wire<(LloydCentroids3, LloydCensus3)> {
         let expected = domain.width[0] * domain.width[1] * domain.width[2];
         let residual = (self.volume.get() / expected - 1.).abs();
         if self.pending != 0
@@ -297,6 +299,27 @@ impl OwnerClipping<'_> {
         team: Option<&RankTeam>,
         schedule: LloydSchedule3,
     ) -> Wire<(LloydCentroids3, LloydCensus3)> {
+        let (mut ledger, indices, state) =
+            self.local_exchange(epoch, owners, rank, layout, team, schedule)?;
+        ledger.cost.local_cells = indices.len();
+        ledger.cost.incident_faces = agree(
+            layout,
+            on_team(team, || {
+                mesh(state.finish_local(&indices, self.length, None)).map(|(_, faces)| faces.len())
+            }),
+        )?;
+        agree(layout, ledger.finish(self.domain))
+    }
+
+    pub(super) fn local_exchange(
+        &self,
+        epoch: &[u8; 32],
+        owners: &[usize],
+        rank: usize,
+        layout: &dyn Exchange,
+        team: Option<&RankTeam>,
+        schedule: LloydSchedule3,
+    ) -> Wire<(Ledger, Vec<usize>, assembly::PeriodicAssembly)> {
         let ranks = layout.rank_count().get();
         let mut ledger = Ledger::default();
         let mut state = assembly::PeriodicAssembly::default();
@@ -389,12 +412,7 @@ impl OwnerClipping<'_> {
             });
             agree(layout, result)?;
         }
-        ledger.cost.local_cells = indices.len();
-        ledger.cost.incident_faces = agree(
-            layout,
-            on_team(team, || mesh(state.check_local(&indices, self.length))),
-        )?;
-        agree(layout, ledger.finish(self.domain))
+        Ok((ledger, indices, state))
     }
 }
 
@@ -618,7 +636,8 @@ mod tests {
                 };
                 mesh(state.append(i, piece, &sites, work.width, work.length))?;
             }
-            let count = mesh(state.check_local(&indices, work.length))?;
+            let (_, faces) = mesh(state.finish_local(&indices, work.length, None))?;
+            let count = faces.len();
             let expected = full
                 .faces()
                 .iter()

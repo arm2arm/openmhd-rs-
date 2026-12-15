@@ -1,33 +1,17 @@
 //! Two-node comparison of the two irregular predictive geometry paths.
-use galaxy_types::{CellId, EntityId};
 use mhd_io::{Encoder, digest};
 use mhd_parallel::{
     RankTeam,
     layout::Layout,
     partition::{Curve, Partition, Site},
 };
-use moving_mesh::three_d::{
-    Boundary3, Domain3, Generator3, HalfSpaceOracle3, Image3, LloydCentroids3,
-};
+use moving_mesh::three_d::{Boundary3, Domain3, Generator3, HalfSpaceOracle3, LloydCentroids3};
 use mpi::{Threading, traits::*};
 use openmhd_mpi::transport::MpiLayout;
 use std::{fmt::Write, num::NonZeroUsize, time::Instant};
 
-fn sites(n: usize) -> Vec<Generator3> {
-    (0..n.pow(3))
-        .map(|i| {
-            let hash = digest(&[&(i as u64).to_le_bytes()]);
-            let grid = [i % n, (i / n) % n, i / (n * n)];
-            Generator3 {
-                id: CellId::new(EntityId::new(73, i as u64)),
-                position: std::array::from_fn(|k| {
-                    (grid[k] as f64 + 0.5 + (f64::from(hash[k]) - 128.) / 2048.) / n as f64
-                }),
-                winding: Image3::ZERO,
-            }
-        })
-        .collect()
-}
+#[path = "geometry/fixture.rs"]
+mod fixture;
 
 fn peak() -> Result<usize, String> {
     let text = std::fs::read_to_string("/proc/self/status").map_err(|e| e.to_string())?;
@@ -71,7 +55,7 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
         "16" => 16,
         _ => return Err("invalid size".into()),
     };
-    let sites = sites(n);
+    let sites = fixture::sites(n);
     let domain = Domain3 {
         anchor: [0.; 3],
         width: [1.; 3],

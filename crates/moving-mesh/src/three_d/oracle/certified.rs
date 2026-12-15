@@ -1,13 +1,16 @@
 //! Prove the full periodic clip on the ledger owner. The rest of the
 //! ranks need only the surviving bisectors and original defining triples.
-//! All ranks still match the exact polygons and publish the same geometry.
+//! In the local builder, only incident ranks match each pair of polygons.
+//! The replicated builder publishes the complete geometry on every rank.
 use super::*;
 use mhd_io::{Decoder, Encoder, digest, seal, unseal};
 use mhd_parallel::{RankTeam, layout::Exchange};
 use std::num::NonZeroUsize;
 
 mod local;
+mod patch;
 pub use local::{LloydCensus3, LloydSchedule3};
+pub use patch::LocalSupportedGeometry3;
 enum Prepared<T> {
     Product(Box<SupportedGeometry3>),
     Irregular(T),
@@ -16,6 +19,7 @@ enum Prepared<T> {
 type Wire<T> = std::result::Result<T, String>;
 const FORMAT: u64 = 0x564f_524f_434c_0001;
 const PREDICTION: u64 = 0x564f_524f_434c_0002;
+const LOCAL_SUPPORT: u64 = 0x564f_524f_434c_0005;
 const COMPACT_LIMIT: usize = 1 << 10;
 const TILE: usize = HalfSpaceOracle3::MAX_GENERATORS;
 
@@ -333,13 +337,13 @@ impl HalfSpaceOracle3 {
         format: u64,
         compute: impl FnOnce(&OwnerClipping<'_>, &[u8; 32]) -> Wire<T>,
     ) -> Wire<Prepared<T>> {
-        let supported = format == FORMAT;
+        let supported = matches!(format, FORMAT | LOCAL_SUPPORT);
         let valid = domain.boundary == Boundary3::Periodic
             && sites.len() == owners.len()
             && sites.windows(2).all(|p| p[0].id < p[1].id)
             && owners.iter().all(|&r| r < layout.rank_count().get());
         let epoch = generation(domain, sites, owners);
-        let epoch = if supported {
+        let epoch = if format == FORMAT {
             epoch
         } else {
             digest(&[&format.to_le_bytes(), &epoch])

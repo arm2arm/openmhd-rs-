@@ -211,8 +211,14 @@ impl PeriodicAssembly {
 
     /// All incidences are in global face-key order, including for a
     /// local high-ID cell whose low-ID neighbour lives on another rank.
-    /// The face indices here never escape this temporary closure test.
-    pub(super) fn check_local(mut self, indices: &[usize], length: f64) -> Result<usize> {
+    /// Incidences index this rank's ordered faces. Endpoint and supporting
+    /// plane indices continue to refer to the global generator order.
+    pub(super) fn finish_local(
+        mut self,
+        indices: &[usize],
+        length: f64,
+        mut support: Option<&mut Vec<FaceSupport3>>,
+    ) -> Result<(Vec<CellGeometry3>, Vec<SharedFace3>)> {
         if let Some((&key, _)) = self.pending.first_key_value() {
             return Err(GeometryError3::FaceMismatch { key });
         }
@@ -228,11 +234,11 @@ impl PeriodicAssembly {
                     }
                 },
                 &mut faces,
-                None,
+                support.as_deref_mut(),
             )?;
         }
         validate_shared(&mut self.cells, &faces, length, &mut self.quality)?;
-        Ok(faces.len())
+        Ok((self.cells, faces))
     }
 
     pub(super) fn finish(
