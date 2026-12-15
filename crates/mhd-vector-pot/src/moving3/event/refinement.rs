@@ -238,7 +238,7 @@ impl EventEndpointDifference3 {
                 result.field_l1[k] += weight * value;
                 result.field_max[k] = result.field_max[k].max(value);
             }
-            let magnitude = difference[0].hypot(difference[1]).hypot(difference[2]);
+            let magnitude = mhd_core::magnitude(difference);
             result.field_vector_l1 += weight * magnitude;
             result.field_vector_max = result.field_vector_max.max(magnitude);
         }

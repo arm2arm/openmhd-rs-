@@ -69,7 +69,7 @@ def find(stream, tag):
     raise ValueError(f"missing {tag!r}")
 
 
-def intervals(native, predictors, steps, fit=fit_divergence):
+def intervals(native, predictors, steps, fit=fit_divergence, *, observe=None):
     native.readline()  # The entire native file must match its registered digest.
     native.readline()
     ids, points, volume, old, faces, start = snapshot(native, 0)
@@ -96,6 +96,8 @@ def intervals(native, predictors, steps, fit=fit_divergence):
         div_star, div_end = fit(points, endpoint, star, accepted)
         predicted = source(endpoint, star, div_star)
         result = check_step(dt, old, star, accepted, opening, predicted)
+        if observe is not None:
+            observe(dt, old, accepted, opening, predicted)
         opening = source(endpoint, accepted, div_end)
         yield dict(result, first=first, last=last, lost=len(faces - new_faces),
                    gained=len(new_faces - faces),

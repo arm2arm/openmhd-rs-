@@ -1,0 +1,53 @@
+{
+  "cumulative": {
+    "distinguishes": {
+      "omit_damping": true,
+      "omit_divergence": true
+    },
+    "full_within_limit": true,
+    "maxima": {
+      "full": 4.306331349519472e-22,
+      "omit_damping": 2.18817941612988e-12,
+      "omit_divergence": 2.6319296548015646e-09
+    }
+  },
+  "diagnostic_only": true,
+  "hashes": {
+    "binary": "7034584e9033399d59ffd414b7f84038d6d1d1c5bfb49a4d79d7b43065af4d6d",
+    "checkpoint": "8aba2d77405bcc509559460e1d69d054183bf2183b1d5f1a81c7bf94eeb80d7b",
+    "comparison_checkpoint": "d6988ccdd2969075554c72f2828e7aeaa99834dbdc585dcc37e8a4b774e7367d",
+    "comparison_native": "22bf82e129835e537342ac87b9ab3419d34a18db94152f4cb559fd4bdf9f8021",
+    "fingerprint": "2e23a4e4554d736670ad2b363426af73d7560969b8bbf50a395dd386bfbdfe87",
+    "native": "18f809a12148a3b581557f39b8220e8f53526e809a5e3e43c3b12a108155af0b",
+    "parent": null,
+    "predictors": "7121e436e48fc237ad1c4e5a0dd384e8c9d7c9fface346cbc1d3b9ca7a501944"
+  },
+  "job": "3538",
+  "label": "travelling-2",
+  "local": {
+    "changed_intervals": 256,
+    "distinguishes": {
+      "freeze_radius": false,
+      "freeze_source": false,
+      "omit_damping": false,
+      "omit_divergence": true
+    },
+    "gained": 12453,
+    "intervals": 256,
+    "lost": 10873,
+    "maxima": {
+      "corrector": 3.763671787116276e-23,
+      "freeze_radius": 3.763671787116276e-23,
+      "freeze_source": 6.233886386968191e-15,
+      "omit_damping": 1.740457785549424e-14,
+      "omit_divergence": 1.0931611859200529e-11,
+      "phi_span": 1.0394200159187307e-08,
+      "predictor": 6.121136532892405e-23,
+      "volume_change": 4.248771473536195e-15
+    }
+  },
+  "method": "ordered",
+  "owners": 512,
+  "steps": 256,
+  "tolerance": 2e-13
+}
