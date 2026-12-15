@@ -272,7 +272,7 @@ impl MovingSharedFaceCurl3 {
                 let weights = field.face_weights(j)?;
                 let mut wdot = BTreeMap::<usize, f64>::new();
                 for ((i, b), center) in field
-                    .sides(j)
+                    .sides(j)?
                     .into_iter()
                     .zip([mesh.cells()[l].centroid, mesh.lifted(r, f.right_image)])
                 {

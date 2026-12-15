@@ -80,10 +80,11 @@ impl ScreenedCurl {
         // Evaluate each shared-face row once. Accumulate its two oriented
         // contributions in face order, including across batch boundaries.
         parallel::visit_ordered(
-            mesh.faces().len(),
+            op.moment_count(),
             FACE_BATCH,
             NonZeroUsize::MIN,
-            |j| -> Result<_> {
+            |slot| -> Result<_> {
+                let j = op.moment_face(slot);
                 let f = &mesh.faces()[j];
                 let right = f.right.ok_or("periodic face without neighbour")?;
                 if f.left == right {
@@ -99,7 +100,8 @@ impl ScreenedCurl {
                 }
                 Ok(Some((right, op.face_weights(j)?)))
             },
-            |j, computed| -> Result<()> {
+            |slot, computed| -> Result<()> {
+                let j = op.moment_face(slot);
                 let Some((right, weights)) = computed? else {
                     return Ok(());
                 };
@@ -555,13 +557,7 @@ mod tests {
         let g = support.geometry();
         let full = SharedFaceCurl3::from_validated(g)?;
         let build = |ids: &[usize], traces: &[usize]| {
-            SharedFaceCurl3::for_cells(
-                full.mesh().clone(),
-                g.faces().iter().map(|f| f.covariance).collect(),
-                &full,
-                ids,
-                traces,
-            )
+            SharedFaceCurl3::for_cells(full.mesh().clone(), g, &full, ids, traces, None)
         };
         let n = g.cells().len();
         for bad in [&[n][..], &[5, 5], &[7, 6]] {
@@ -617,6 +613,94 @@ mod tests {
                         }
                     }
                 }
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn moment_faces_match_full_interpolation_columns_and_reject_wrong_routes() -> Result<()> {
+        let support = shuffled_geometry(6);
+        let g = support.geometry();
+        let full = SharedFaceCurl3::from_validated(g)?;
+        let n = g.cells().len();
+        let ordinals = (0..n).collect::<Vec<_>>();
+        let potentials = g
+            .cells()
+            .iter()
+            .map(|c| c.generator.position.map(|x| (x * 4.2).cos()))
+            .collect::<Vec<_>>();
+        let field = full.apply(&potentials)?;
+        let method = InductionCorrection3::Screened;
+        let reference = ScreenedCurl::new(&full, method)?;
+        let weights = (0..g.faces().len())
+            .map(|j| full.face_weights(j))
+            .collect::<std::result::Result<Vec<_>, _>>()?;
+        for ids in [&[0][..], &[5, 31, 47, 98], &[], ordinals.as_slice()] {
+            let incident = g
+                .faces()
+                .iter()
+                .enumerate()
+                .filter_map(|(j, f)| {
+                    (ids.contains(&(f.left as usize)) || ids.contains(&(f.right.unwrap() as usize)))
+                        .then_some(j)
+                })
+                .collect::<Vec<_>>();
+            let build = |route: &[usize]| {
+                SharedFaceCurl3::for_cells(
+                    full.mesh().clone(),
+                    g,
+                    &full,
+                    ids,
+                    &ordinals,
+                    Some(route),
+                )
+            };
+            let sparse = build(&incident)?;
+            // Read the dense interpolation rows as an independent oracle.
+            // Supplying every trace above forces all endpoint fits to exist,
+            // so an omitted moment cannot hide behind an unavailable fit.
+            let mut selected = Vec::new();
+            for (j, row) in weights.iter().enumerate() {
+                if incident.contains(&j) || ids.iter().any(|i| row.contains_key(i)) {
+                    selected.push(j);
+                    assert_eq!(&sparse.face_weights(j)?, row);
+                } else {
+                    assert!(sparse.face_weights(j).is_err());
+                }
+            }
+            assert_eq!(sparse.moment_count(), selected.len());
+            assert!(
+                (0..selected.len())
+                    .map(|k| sparse.moment_face(k))
+                    .eq(selected)
+            );
+            if ids == [0] {
+                assert!(sparse.moment_count() > incident.len());
+                assert!(sparse.moment_count() < g.faces().len());
+                assert!(build(&incident[1..]).is_err());
+                let mut wrong = incident.clone();
+                wrong.swap(0, 1);
+                assert!(build(&wrong).is_err());
+                let mut extra = incident.clone();
+                extra.push(g.faces().len());
+                assert!(build(&extra).is_err());
+            }
+            let sparse = SharedFaceCurl3::for_cells(
+                full.mesh().clone(),
+                g,
+                &full,
+                ids,
+                &[],
+                Some(&incident),
+            )?;
+            let screen = ScreenedCurl::assemble(&sparse, method, Some(ids))?;
+            let b = sparse.partial_field(ids, &ordinals, &potentials)?;
+            for (&i, val) in ids.iter().zip(b) {
+                assert_eq!(val.map(f64::to_bits), field[i].map(f64::to_bits));
+                assert_eq!(screen.rows[i], reference.rows[i]);
+                assert_eq!(screen.transpose[i], reference.transpose[i]);
+                assert_eq!(screen.diagonal[i], reference.diagonal[i]);
             }
         }
         Ok(())

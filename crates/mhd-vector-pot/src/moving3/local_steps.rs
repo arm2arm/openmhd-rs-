@@ -763,6 +763,7 @@ impl Hierarchy {
                     .map_or(p.cells, |m| m.ids.len());
                 let field = path.epoch.magnetic.samples();
                 p.quadratic_fits = field.fit_count();
+                p.moment_faces = field.moment_count();
                 p.linear_fits = path.epoch.fits.len();
                 p.local_linear = path.epoch.fits.restricted();
                 p.local_fits = field.targets().is_some();

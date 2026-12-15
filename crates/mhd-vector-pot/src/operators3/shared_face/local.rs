@@ -8,15 +8,19 @@ pub(super) struct Cut {
     slots: Vec<usize>,
     donors: Vec<bool>,
     targets: Vec<usize>,
+    // Canonical ordinals for the retained surface moments. The limiter
+    // needs extra fits but never integrates those neighbours' faces.
+    moment_faces: Option<Box<[usize]>>,
 }
 
 impl SharedFaceCurl3 {
     pub(crate) fn for_cells(
         mesh: OperatorMesh3,
-        covariances: Vec<Tensor3>,
+        geometry: &ValidatedGeometry3,
         parent: &Self,
         ids: &[usize],
         traces: &[usize],
+        incident: Option<&[usize]>,
     ) -> Result<Self, FitError3> {
         let n = mesh.cells().len();
         let bad =
@@ -27,7 +31,7 @@ impl SharedFaceCurl3 {
             || parent.fits.len() != n
             || parent.fits.iter().any(|f| f.rings == 0)
             || mesh.domain().boundary != Boundary3::Periodic
-            || covariances.len() != mesh.faces().len()
+            || geometry.faces().len() != mesh.faces().len()
             || !mesh
                 .cells()
                 .iter()
@@ -35,9 +39,6 @@ impl SharedFaceCurl3 {
                 .all(|(a, b)| a.id == b.id)
         {
             return Err(FitError3::InvalidSample);
-        }
-        for (cov, face) in covariances.iter().zip(mesh.faces()) {
-            validate_face_covariance(cov, face)?;
         }
         let mut owned = vec![false; n];
         for &i in ids {
@@ -62,10 +63,47 @@ impl SharedFaceCurl3 {
             keep[i] = true;
         }
         // A transpose column can be used even if neither endpoint is local.
-        for (i, fit) in parent.fits.iter().enumerate() {
-            if fit.owners.iter().any(|&j| owned[j]) {
-                keep[i] = true;
+        let columns: Vec<_> = parent
+            .fits
+            .iter()
+            .map(|fit| fit.owners.iter().any(|&j| owned[j]))
+            .collect();
+        for (slot, &column) in keep.iter_mut().zip(&columns) {
+            *slot |= column;
+        }
+        let mut moment_faces = None;
+        if let Some(incident) = incident {
+            // Validate the independently routed faces, including cancelling
+            // self images. Off-rank transpose contributions need the same
+            // covariance as a direct row but no vertex supports or rates.
+            let mut expected = incident.iter().copied();
+            let mut selected = Vec::new();
+            for (j, f) in mesh.faces().iter().enumerate() {
+                let r = f.right.ok_or(FitError3::UnsupportedBoundary)?;
+                let direct = owned[f.left] || owned[r];
+                if direct && expected.next() != Some(j) {
+                    return Err(FitError3::InvalidSample);
+                }
+                if direct || (r != f.left && (columns[f.left] || columns[r])) {
+                    selected.push(j);
+                }
             }
+            if expected.next().is_some() {
+                return Err(FitError3::InvalidSample);
+            }
+            if selected.len() < mesh.faces().len() {
+                moment_faces = Some(selected.into_boxed_slice());
+            }
+        }
+        let count = moment_faces
+            .as_ref()
+            .map_or(mesh.faces().len(), |v| v.len());
+        let mut covariances = Vec::with_capacity(count);
+        for slot in 0..count {
+            let j = moment_faces.as_ref().map_or(slot, |v| v[slot]);
+            let cov = &geometry.faces()[j].covariance;
+            validate_face_covariance(cov, &mesh.faces()[j])?;
+            covariances.push(*cov);
         }
         let mut slots = vec![usize::MAX; n];
         let mut selected = Vec::new();
@@ -102,8 +140,31 @@ impl SharedFaceCurl3 {
                 slots,
                 donors,
                 targets: ids.to_vec(),
+                moment_faces,
             })),
         })
+    }
+
+    pub(crate) fn moment_count(&self) -> usize {
+        self.covariances.len()
+    }
+
+    fn moment_faces(&self) -> Option<&[usize]> {
+        self.cut.as_ref()?.moment_faces.as_deref()
+    }
+
+    pub(crate) fn moment_face(&self, slot: usize) -> usize {
+        self.moment_faces().map_or(slot, |v| v[slot])
+    }
+
+    pub(super) fn covariance(&self, j: usize) -> Result<&Tensor3, FitError3> {
+        let slot = match self.moment_faces() {
+            Some(faces) => faces
+                .binary_search(&j)
+                .map_err(|_| FitError3::InvalidSample)?,
+            None => j,
+        };
+        self.covariances.get(slot).ok_or(FitError3::InvalidSample)
     }
 
     pub(crate) fn fit_count(&self) -> usize {
@@ -202,10 +263,11 @@ mod tests {
         let cut = |parent: &SharedFaceCurl3| {
             SharedFaceCurl3::for_cells(
                 parent.mesh.clone(),
-                parent.covariances.clone(),
+                product.geometry(),
                 parent,
                 &[0],
                 &[],
+                None,
             )
         };
         let part = cut(&op)?;
