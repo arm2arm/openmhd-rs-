@@ -269,6 +269,14 @@ impl MovingSteps3 {
             }),
             work,
         )?;
+        if work.incident_supports && closed.is_none() {
+            let layout = ranks.ok_or("no retained sweep layout")?;
+            let owners = &trial.map.as_ref().ok_or("no sweep owners")?.owner;
+            let rank = placement.as_ref().ok_or("no sweep placement")?.rank;
+            let saved = work.compute(|| trial.metric.retire(owners, rank));
+            layout.agree_bytes(&[u8::from(saved.is_ok())])?;
+            saved?;
+        }
         if let (Some(state), Some(map)) = (placement, trial.map.as_mut()) {
             state.accept(map, event.synchronized);
         }

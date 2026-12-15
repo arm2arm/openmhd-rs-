@@ -163,6 +163,15 @@ added 3.20% and 4.36% to application receive totals on three and
 eight ranks. Preserve the rejection and pending restart controls
 when reducing the replicated live mesh.
 
+## Retained sweep measurements, 15 December 2026 UTC
+
+[The two-node review](../benchmarks/m4/moving-bins/owners/scaling/compact/RETAINED_SWEEPS.md) covers 17 REANA histories, a pending
+restart and a rejected migration. Jobs 5090–5096 and 5108 validated
+the 16³ wave and the irregular 4³ ownership changes. Both MPI
+layouts reproduced their native serial files. The old mesh can be
+released between mixed ticks. The accepted geometry, synchronized
+state, global schedule and site discovery still require work.
+
 ## Mixed-tick gas reduction, 15 December 2026 UTC
 
 The opt-in [gas reduction](../benchmarks/m4/moving-bins/owners/scaling/compact/GAS_FOLD.md) adds

@@ -770,7 +770,7 @@ impl Hierarchy {
                 }
                 let started = work.start();
                 let result = layout.heun(
-                    &path.epoch,
+                    path,
                     end,
                     dt,
                     &local.ok_or("missing sweep owners")?.owner,
@@ -781,7 +781,7 @@ impl Hierarchy {
                 work.finish(started, |p, t| {
                     p.sweep_faces = ledger.volumes.len();
                     p.sweep_producers = ledger.producers;
-                    p.sweep_global = path.epoch.support.geometry().faces().len();
+                    p.sweep_global = end.support.geometry().faces().len();
                     p.sweep_time = t;
                 });
                 Some(ledger)
@@ -794,31 +794,31 @@ impl Hierarchy {
                 agree(result.is_ok())?;
             }
             result?;
+            let current = path.live()?;
             let inventory = work.incident_supports;
             work.finish(start, |p, t| {
                 p.geometry = t;
                 if inventory {
-                    p.incident_supports = path.epoch.support.support_ordinals().is_some();
+                    p.incident_supports = current.support.support_ordinals().is_some();
                     (p.support_faces, p.support_vertices, p.support_planes) =
-                        path.epoch.support.support_counts();
-                    p.polygon_rates = path.epoch.magnetic.rates.stored_polygon_rates();
+                        current.support.support_counts();
+                    p.polygon_rates = current.magnetic.rates.stored_polygon_rates();
                 }
                 p.workers = workers;
-                p.cells = path.epoch.support.geometry().cells().len();
-                p.derivative_rows = path.epoch.magnetic.restricted_rows().unwrap_or(p.cells);
-                p.synchronized_rows = path.epoch.magnetic.synchronized_rows().is_some();
+                p.cells = current.support.geometry().cells().len();
+                p.derivative_rows = current.magnetic.restricted_rows().unwrap_or(p.cells);
+                p.synchronized_rows = current.magnetic.synchronized_rows().is_some();
                 p.field_rows = targets
                     .filter(|m| !m.synchronized)
                     .map_or(p.cells, |m| m.ids.len());
-                let field = path.epoch.magnetic.samples();
+                let field = current.magnetic.samples();
                 p.quadratic_fits = field.fit_count();
                 p.moment_faces = field.moment_count();
-                p.linear_fits = path.epoch.fits.len();
-                p.local_linear = path.epoch.fits.restricted();
+                p.linear_fits = current.fits.len();
+                p.local_linear = current.fits.restricted();
                 p.local_fits = field.targets().is_some();
-                (p.local_matrix, p.matrix_rows, p.matrix_columns) = path.epoch.screen.storage();
-                p.gas_fits = path
-                    .epoch
+                (p.local_matrix, p.matrix_rows, p.matrix_columns) = current.screen.storage();
+                p.gas_fits = current
                     .face_fits
                     .as_ref()
                     .map_or(0, CellAverageFaceFits::len);
@@ -867,7 +867,7 @@ impl Hierarchy {
                     let (correction, volume) =
                         path.scatter(s, owners.map(slot), width, &mut self.pending, true);
                     if let Some(book) = transfers.as_deref_mut() {
-                        let key = path.epoch.support.geometry().faces()[j].key;
+                        let key = epoch.support.geometry().faces()[j].key;
                         let flux = std::array::from_fn(|k| {
                             width * self.face_sample[s].flux[k] + correction[k]
                         });

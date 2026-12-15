@@ -132,26 +132,35 @@ impl CellMap {
         routed: bool,
         placement: Option<&Placement>,
     ) -> Result<Self> {
-        let mesh = t.metric.epoch.support.geometry();
-        let domain = mesh.domain();
+        // A retained endpoint has no replicated cell geometry. A manual
+        // repartition uses the same lifted drift as the last accepted tick.
+        let path = &t.start.origin.path;
+        let domain = path.domain();
+        let advanced;
+        let cloud = if t.h.tick == 0 {
+            path.sites()
+        } else {
+            advanced = path.endpoints(t.start.input().velocity, t.h.elapsed(t.h.tick)?)?;
+            advanced.as_slice()
+        };
         let bins = &t.h.schedule.bins;
         if rank >= layout.rank_count().get()
             || bins.len() as u64 > 1 << 53
-            || mesh.cells().len() != bins.len()
+            || cloud.len() != bins.len()
         {
             return Err("unsupported moving cell layout".into());
         }
         let mut sites = Vec::with_capacity(bins.len());
         let mut ids = Encoder::new();
-        for (i, c) in mesh.cells().iter().enumerate() {
-            if c.generator.id != t.start.origin.path.sites()[i].id {
+        for (i, c) in cloud.iter().enumerate() {
+            if c.id != t.start.origin.path.sites()[i].id {
                 return Err("moving ledger lost its permanent cell order".into());
             }
-            ids.u64(c.generator.id.entity().namespace());
-            ids.u64(c.generator.id.entity().counter());
+            ids.u64(c.id.entity().namespace());
+            ids.u64(c.id.entity().counter());
             sites.push(Site {
-                id: c.generator.id.entity(),
-                position: c.generator.position,
+                id: c.id.entity(),
+                position: c.position,
                 // Use the entire window even for a pending restart.
                 weight: charge.map_or(1, |c| c.units(bins[i], t.h.schedule.finest)),
             });
@@ -750,6 +759,12 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             .active
             .as_ref()
             .map_or(0, |t| t.h.face_sample.len())
+    }
+
+    /// Cell volumes and face measures left on this rank between ticks.
+    /// A synchronized state or a fresh serial replay has no saved sweep.
+    pub fn retained_sweep_storage(&self) -> Option<[usize; 2]> {
+        self.run.active.as_ref()?.metric.sweep_storage()
     }
 
     pub fn advance(&mut self) -> Result<MovingEvent3> {

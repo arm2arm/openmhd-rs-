@@ -2,23 +2,28 @@
 //! original input. Never clone the polygons, vertex supports or cell stencils.
 use super::*;
 use crate::three_d::{
-    Boundary3, CellGeometry3, Domain3, GeometryError3, MotionRates3, SharedFace3,
-    ValidatedGeometry3,
+    Boundary3, Domain3, GeometryError3, MotionRates3, SharedFace3, ValidatedGeometry3,
 };
 use std::collections::BTreeSet;
+
+// Only the area and flux enter the finite-time quadrature. The reference
+// supplies the validated key and endpoint ordinals. A retained input can
+// borrow these from the next geometry after exact incidence checks.
+pub(super) type FaceRow<'a> = (usize, &'a SharedFace3, Option<(f64, f64)>);
+pub(super) type CellRow = (usize, CellId, f64);
 
 pub(super) struct Endpoint<'a> {
     pub domain: Domain3,
     pub site_count: usize,
     pub generation: [u8; 32],
     pub trajectory: Option<[u8; 32]>,
-    pub cells: Vec<(usize, &'a CellGeometry3)>,
-    pub faces: Vec<(usize, &'a SharedFace3, Option<f64>)>,
+    pub cells: Vec<CellRow>,
+    pub faces: Vec<FaceRow<'a>>,
 }
 
 impl<'a> Endpoint<'a> {
-    pub fn owned_cells(&self) -> impl Iterator<Item = (usize, &CellGeometry3)> {
-        self.cells.iter().copied()
+    pub fn owned_cells(&self) -> impl Iterator<Item = (usize, CellId)> {
+        self.cells.iter().map(|&(i, id, _)| (i, id))
     }
 
     pub fn local(
@@ -33,7 +38,7 @@ impl<'a> Endpoint<'a> {
             .map(|(i, f)| {
                 let value = flux
                     .as_mut()
-                    .map(|it| it.next().expect("paired rate").1.volume_flux);
+                    .map(|it| (f.area, it.next().expect("paired rate").1.volume_flux));
                 (i, f, value)
             })
             .collect();
@@ -42,12 +47,15 @@ impl<'a> Endpoint<'a> {
             site_count: patch.site_count,
             generation: patch.generation,
             trajectory: rates.map(|r| r.trajectory),
-            cells: patch.owned_cells().collect(),
+            cells: patch
+                .owned_cells()
+                .map(|(i, c)| (i, c.generator.id, c.volume))
+                .collect(),
             faces,
         }
     }
 
-    fn from_epoch(
+    pub(super) fn from_epoch(
         mesh: &'a ValidatedGeometry3,
         rates: &MotionRates3,
         owners: &[usize],
@@ -84,7 +92,7 @@ impl<'a> Endpoint<'a> {
                 }
                 input.float(cell.volume);
                 if owners[i] == rank {
-                    cells.push((i, cell));
+                    cells.push((i, cell.generator.id, cell.volume));
                     faces.extend(cell.incidences.iter().map(|r| r.face as usize));
                 }
             }
@@ -94,7 +102,8 @@ impl<'a> Endpoint<'a> {
             .into_iter()
             .map(|j| {
                 let flux = rates.face(mesh.face_ref(j)?)?.volume_flux;
-                Ok((j, &mesh.faces()[j], Some(flux)))
+                let f = &mesh.faces()[j];
+                Ok((j, f, Some((f.area, flux))))
             })
             .collect::<Result<_>>()?;
         Ok(Self {

@@ -154,6 +154,16 @@ attempt and four committed changes added 438,120 bytes on three
 ranks and 1,635,960 on eight. All native endpoints matched serial.
 The active geometry and synchronized state remain global.
 
+## Geometry between mixed ticks
+
+[Retained sweeps](../benchmarks/m4/moving-bins/owners/scaling/compact/RETAINED_SWEEPS.md) replace the previous mesh and operators
+with owned volumes and incident face measurements after mixed ticks.
+All 12 two-node comparisons at 16³ reproduced the serial histories.
+Median wall time fell 0.88% at four ranks and 2.58% at eight. The
+median peak changed by less than 0.4% with owner-local rollback.
+The irregular 4³ migration probe required extra bytes. Each drift
+still constructs a full geometry.
+
 ## Parallel work to complete M3
 
 M3 has one open roadmap item covering several code paths. The current
@@ -166,8 +176,8 @@ when the number of cells advanced by a rank stays constant.
 | Work that can proceed alongside M2 | Remaining dependency | Evidence needed |
 | --- | --- | --- |
 | Measure the separate costs of site discovery, geometry reconstruction, ordered sums, synchronized state and rollback | Existing irregular and switching-wave fixtures | Record resident cells, support records, halo sizes, peak bytes, bytes received and time per phase for each rank. Separate setup, advance and output. |
-| Connect the finite-time ledger to the moving timestep and stencils. Restrict site discovery to owned and required remote sites | Bound the search before dropping any site. Include periodic images, touching bisectors, zero-area contacts and vertex supports. | Compare every owned cell, orientation, paired face, moment and stencil with the complete [geometry oracle](../crates/moving-mesh/src/three_d/oracle/certified.rs). Test incomplete, stale and misrouted records. |
-| Keep the synchronized state and rollback parent on their owners | Rebuild subscriptions at a new cut. Preserve stable IDs, winding, pending registers, timestep bins and magnetic rows. | Reject a corrupt packet collectively before commit, recover the original parent and compare the retry with serial. Exercise an idle rank and migration. |
+| Use [distributed site discovery](../benchmarks/m4/moving-bins/owners/scaling/compact/PAIRED_SITES.md) in the accepted moving step. Build the next operator rows from owned cells, incident faces and stencil neighbours | Bound the search before dropping any site. Include periodic images, touching bisectors, zero-area contacts and vertex supports. | Compare every owned cell, orientation, paired face, moment and stencil with the complete [geometry oracle](../crates/moving-mesh/src/three_d/oracle/certified.rs). Test incomplete, stale and misrouted records. |
+| Keep the synchronized parent and operators on their owners through window closure | [Local rollback](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_ROLLBACK.md) already stores the backup on the opening owners. Rebuild subscriptions for the next accepted cut. Preserve stable IDs, winding, pending registers, timestep bins and magnetic rows. | Reject a corrupt packet collectively before commit, recover the original parent and compare the retry with serial. Exercise an idle rank and migration. |
 | Reduce remaining global gathers | The [synchronized predictor](../crates/mhd-vector-pot/src/moving3/local_steps/moving/owned/predict.rs) still assembles the full parent. The [single-writer route](../crates/mhd-vector-pot/src/moving3/local_steps/moving/owned/output.rs) already isolates native output. | Reproduce ordered totals, face exchanges, gauge and divergence, including restart on a different partition. Keep checkpoint output separate from the timed evolution. |
 | Repeat matched strong and weak scaling across nodes | One integrated executable with the preceding changes | Compare serial, MPI and hybrid layouts on the same fixtures, then increase problem size at fixed cells per worker. Report max-rank memory and repeated timings alongside scientific agreement. |
 
