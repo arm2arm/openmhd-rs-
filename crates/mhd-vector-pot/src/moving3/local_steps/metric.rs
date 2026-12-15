@@ -3,6 +3,7 @@
 //! Faces have their own integration intervals, so correcting the volume alone
 //! would leave a spurious pressure force in a uniform flow on a rotating face.
 use super::*;
+mod owned;
 mod support;
 use support::Endpoint;
 
@@ -15,6 +16,11 @@ pub(super) struct OwnerSweep {
 }
 
 pub(super) trait SweepTransport {
+    fn motion_cells(
+        &self,
+        rates: &mut PrescribedPolygonRates3,
+        plan: parallel::halo::PeerPlan<'_>,
+    ) -> Result<[usize; 2]>;
     fn lloyd(
         &self,
         start: &ValidatedGeometry3,
@@ -51,6 +57,13 @@ pub(super) trait SweepTransport {
 }
 
 impl<L: parallel::reduction::Reductions> SweepTransport for L {
+    fn motion_cells(
+        &self,
+        rates: &mut PrescribedPolygonRates3,
+        plan: parallel::halo::PeerPlan<'_>,
+    ) -> Result<[usize; 2]> {
+        rates.exchange_cells(plan, self).map_err(Into::into)
+    }
     fn lloyd(
         &self,
         start: &ValidatedGeometry3,
@@ -253,9 +266,16 @@ impl MovingMetric {
         support: SupportedGeometry3,
         targets: Option<MetricOwners<'_>>,
         incident: Option<&stage::routing::Incident>,
+        ready: Option<RoutedGeometry>,
     ) -> Result<Epoch> {
-        let end =
-            Epoch::from_support_for(support, sim.velocity, sim.params.methods, None, targets)?;
+        let end = Epoch::from_support_for(
+            support,
+            sim.velocity,
+            sim.params.methods,
+            None,
+            targets,
+            ready,
+        )?;
         let origin = sim.origin()?;
         let b = end.support.geometry();
         if let Some(selected) = end.support.support_ordinals() {

@@ -231,28 +231,29 @@ impl MovingSharedFaceCurl3 {
         }
         let field = field_at(g)?;
         let mesh = field.mesh();
-        let cells = (0..mesh.cells().len())
-            .map(|i| {
-                let h = g.cell_ref(i).map_err(|_| FitError3::InvalidSample)?;
-                rates
-                    .cell(h)
-                    .copied()
-                    .map_err(|_| FitError3::MotionMismatch)
-            })
-            .collect::<Result<Vec<_>, _>>()?;
-        let mut rows =
-            vec![BTreeMap::<usize, Vec3>::new(); targets.map_or(cells.len(), <[usize]>::len)];
-        let relative: Vec<Vec<Vec3>> = (0..cells.len())
-            .map(|i| {
+        let count = mesh.cells().len();
+        let cell = |i: usize| {
+            let h = g.cell_ref(i).map_err(|_| FitError3::InvalidSample)?;
+            rates.cell(h).map_err(|_| FitError3::MotionMismatch)
+        };
+        let mut rows = vec![BTreeMap::<usize, Vec3>::new(); targets.map_or(count, <[usize]>::len)];
+        // Limiter neighbours and remote flux traces can have static fits
+        // without contributing a time derivative on this rank.
+        let relative: Vec<Vec<Vec3>> = (0..count)
+            .map(|i| -> Result<_, FitError3> {
+                if rates.is_restricted() && !field.donor(i) {
+                    return Ok(Vec::new());
+                }
                 let Some(f) = field.local_fit(i) else {
-                    return Vec::new();
+                    return Ok(Vec::new());
                 };
+                let velocity = cell(i)?.centroid_velocity;
                 f.owners
                     .iter()
-                    .map(|&owner| sub(cells[owner].centroid_velocity, cells[i].centroid_velocity))
+                    .map(|&owner| Ok(sub(cell(owner)?.centroid_velocity, velocity)))
                     .collect()
             })
-            .collect();
+            .collect::<Result<_, _>>()?;
         let batch =
             std::num::NonZeroUsize::new(moving_mesh::parallel::team_size().saturating_mul(4))
                 .unwrap();
@@ -279,12 +280,12 @@ impl MovingSharedFaceCurl3 {
                     let fit = field.fit(i)?;
                     let db = basis_rate(
                         sub(f.centroid, center),
-                        sub(rate.centroid_velocity, cells[i].centroid_velocity),
+                        sub(rate.centroid_velocity, cell(i)?.centroid_velocity),
                         &rate.covariance_rate,
                     );
                     let dw = fit.fit.quadratic_evaluation_weight_rate(
                         &relative[i],
-                        cells[i].volume_rate / mesh.cells()[i].volume,
+                        cell(i)?.volume_rate / mesh.cells()[i].volume,
                         b,
                         db,
                     )?;
@@ -311,7 +312,7 @@ impl MovingSharedFaceCurl3 {
                     for (target, local, sign) in ends {
                         let Some(local) = local else { continue };
                         let vol = mesh.cells()[target].volume;
-                        let dilation = cells[target].volume_rate / vol;
+                        let dilation = cell(target)?.volume_rate / vol;
                         let row = rows[local].entry(owner).or_default();
                         for (k, b) in row.iter_mut().enumerate() {
                             *b += sign / vol

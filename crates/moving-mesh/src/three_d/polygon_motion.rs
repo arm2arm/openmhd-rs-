@@ -74,6 +74,38 @@ impl PrescribedPolygonRates3 {
         Self::build_stored(s, w, s.support_ordinals.clone())
     }
 
+    /// Mixed-tick motion on an incident geometry. Retain normal speeds
+    /// on locally produced flux faces too, even if both endpoints are remote.
+    /// Call exchange_cells on the communicator thread before using the curl.
+    pub fn build_owned(
+        s: &SupportedGeometry3,
+        w: &BTreeMap<CellId, Vec3>,
+        cells: &[usize],
+        producers: &[usize],
+    ) -> Result<Self, GeometryError3> {
+        let rates = MotionRates3::for_owned(s, w, cells, producers)?;
+        let ordinals = s.support_ordinals.clone();
+        let (rates, faces) =
+            Self::smooth_face_rates(s, w, ordinals.as_deref(), Some(rates), |_, face, _| {
+                Ok(face)
+            })?;
+        Ok(Self {
+            rates,
+            faces,
+            ordinals,
+            departure_side: None,
+        })
+    }
+
+    /// Import the subscribed cell derivatives once. Counts exclude self copies.
+    pub fn exchange_cells(
+        &mut self,
+        plan: mhd_parallel::halo::PeerPlan<'_>,
+        layout: &impl mhd_parallel::layout::Layout,
+    ) -> Result<[usize; 2], String> {
+        self.rates.exchange_cells(plan, layout)
+    }
+
     /// On a complete parent, differentiate only the polygons incident to
     /// the specified cells. The strictly increasing cell indices belong to
     /// this geometry. An idle rank still gets the scalar motion catalogue.
@@ -106,7 +138,7 @@ impl PrescribedPolygonRates3 {
         ordinals: Option<std::sync::Arc<[usize]>>,
     ) -> Result<Self, GeometryError3> {
         let (rates, faces) =
-            Self::smooth_face_rates(s, w, ordinals.as_deref(), |_, face, _| Ok(face))?;
+            Self::smooth_face_rates(s, w, ordinals.as_deref(), None, |_, face, _| Ok(face))?;
         Ok(Self {
             rates,
             faces,
@@ -145,6 +177,7 @@ impl PrescribedPolygonRates3 {
         s: &SupportedGeometry3,
         w: &BTreeMap<CellId, Vec3>,
         ordinals: Option<&[usize]>,
+        owned: Option<MotionRates3>,
         extend: impl Fn(
             &SharedFace3,
             PolygonMotion3,
@@ -153,8 +186,11 @@ impl PrescribedPolygonRates3 {
         + Sync,
     ) -> Result<(MotionRates3, Vec<T>), GeometryError3> {
         let g = s.geometry();
-        let rates = prescribed_motion_rates3(g, w, [0.; 3])
-            .map_err(|_| GeometryError3::InvalidTopology("prescribed polygon velocities"))?;
+        let rates = match owned {
+            Some(rates) => rates,
+            None => prescribed_motion_rates3(g, w, [0.; 3])
+                .map_err(|_| GeometryError3::InvalidTopology("prescribed polygon velocities"))?,
+        };
         let velocity: Vec<_> = g.cells().iter().map(|c| w[&c.generator.id]).collect();
         let rigid = velocity.iter().all(|v| *v == velocity[0]);
         let separable = s.cartesian_product
@@ -444,6 +480,7 @@ impl PrescribedCubicPolygonRates3 {
         let (rates, values) = PrescribedPolygonRates3::smooth_face_rates(
             geometry,
             velocities,
+            None,
             None,
             |face, motion, fan| {
                 let (third, third_rate) = third_moments(face, fan)?;

@@ -456,19 +456,27 @@ struct FacePartition {
 
 impl FacePartition {
     fn endpoints(self, mesh: &operator_mesh::OperatorMesh3) -> Result<Vec<usize>> {
+        self.jobs(mesh).map(|(cells, _)| cells)
+    }
+    fn jobs(self, mesh: &operator_mesh::OperatorMesh3) -> Result<(Vec<usize>, Vec<usize>)> {
+        let mut assigned = Vec::new();
         let producers = stage::distributed::face_owners(mesh, self.size, self.curve)?;
         let mut selected = vec![false; mesh.cells().len()];
-        for (face, owner) in mesh.faces().iter().zip(producers) {
+        for (j, (face, owner)) in mesh.faces().iter().zip(producers).enumerate() {
             if owner == self.rank {
+                assigned.push(j);
                 selected[face.left] = true;
                 selected[face.right.ok_or("incomplete assembly face")?] = true;
             }
         }
-        Ok(selected
-            .into_iter()
-            .enumerate()
-            .filter_map(|(i, yes)| yes.then_some(i))
-            .collect())
+        Ok((
+            selected
+                .into_iter()
+                .enumerate()
+                .filter_map(|(i, yes)| yes.then_some(i))
+                .collect(),
+            assigned,
+        ))
     }
 }
 
@@ -480,6 +488,35 @@ struct MetricOwners<'a> {
     owner_columns: bool,
     local_linear: bool,
     synchronized: bool,
+}
+
+struct RoutedGeometry {
+    field: SharedFaceCurl3,
+    traces: Vec<usize>,
+    screen: ScreenedCurl,
+    rates: PrescribedPolygonRates3,
+}
+
+fn restricted_field(
+    support: &SupportedGeometry3,
+    ids: &[usize],
+    cut: FacePartition,
+    parent: &Arc<StencilKeys3>,
+    owner_columns: bool,
+) -> Result<(SharedFaceCurl3, Vec<usize>, Vec<usize>)> {
+    let g = support.geometry();
+    let mesh = operator_mesh::OperatorMesh3::from_validated(g)?;
+    let (traces, assigned) = cut.jobs(&mesh)?;
+    let field = SharedFaceCurl3::for_stencils(
+        mesh,
+        g,
+        parent,
+        ids,
+        &traces,
+        support.support_ordinals(),
+        support.support_ordinals().is_some() && owner_columns,
+    )?;
+    Ok((field, traces, assigned))
 }
 
 struct Epoch {
@@ -634,7 +671,7 @@ impl Epoch {
         methods: CoupledMethods3,
         translation: Option<Vec3>,
     ) -> Result<Self> {
-        Self::from_support_for(support, velocity, methods, translation, None)
+        Self::from_support_for(support, velocity, methods, translation, None, None)
     }
 
     fn from_support_for(
@@ -643,8 +680,16 @@ impl Epoch {
         methods: CoupledMethods3,
         translation: Option<Vec3>,
         owners: Option<MetricOwners<'_>>,
+        ready: Option<RoutedGeometry>,
     ) -> Result<Self> {
-        Self::from_shared_support(Arc::new(support), velocity, methods, translation, owners)
+        Self::from_shared_support(
+            Arc::new(support),
+            velocity,
+            methods,
+            translation,
+            owners,
+            ready,
+        )
     }
 
     fn from_shared_support(
@@ -653,6 +698,7 @@ impl Epoch {
         methods: CoupledMethods3,
         translation: Option<Vec3>,
         owners: Option<MetricOwners<'_>>,
+        ready: Option<RoutedGeometry>,
     ) -> Result<Self> {
         let targets = owners.map(|m| m.ids);
         let assembly = owners.and_then(|m| m.assembly);
@@ -687,7 +733,16 @@ impl Epoch {
                     )
             });
         let mut endpoints = None;
-        let (magnetic, incoming) = if let Some(owners) = owners.filter(|m| m.synchronized) {
+        let mut precomputed = None;
+        let (magnetic, incoming) = if let Some(part) = ready {
+            let (_, _, ids) = scoped.ok_or("invalid routed motion scope")?;
+            endpoints = Some(part.traces);
+            precomputed = Some(part.screen);
+            (
+                MagneticStage::from_local_rates(&support, ids, part.field, part.rates)?,
+                None,
+            )
+        } else if let Some(owners) = owners.filter(|m| m.synchronized) {
             if methods.magnetic != MagneticReconstruction3::Topological
                 || translation.is_some()
                 || assembly.is_some()
@@ -701,23 +756,21 @@ impl Epoch {
                 None,
             )
         } else if let Some((parent, cut, ids)) = scoped {
-            let mesh = operator_mesh::OperatorMesh3::from_validated(g)?;
-            let traces = cut.endpoints(&mesh)?;
-            let field = SharedFaceCurl3::for_stencils(
-                mesh,
-                g,
-                parent,
+            let (field, traces, _) = restricted_field(
+                &support,
                 ids,
-                &traces,
-                support.support_ordinals(),
-                support.support_ordinals().is_some() && owners.is_some_and(|m| m.owner_columns),
+                cut,
+                parent,
+                owners.is_some_and(|m| m.owner_columns),
             )?;
             endpoints = Some(traces);
             (MagneticStage::local(&support, velocity, ids, field)?, None)
         } else {
             MagneticStage::build(&support, velocity, methods.magnetic, translation, targets)?
         };
-        let mut screen = if assembly.is_some() && magnetic.restricted_rows().is_some() {
+        let mut screen = if let Some(screen) = precomputed {
+            screen
+        } else if assembly.is_some() && magnetic.restricted_rows().is_some() {
             ScreenedCurl::assemble(magnetic.samples(), methods.correction, targets)?
         } else {
             magnetic.screen(methods.correction)?
@@ -725,7 +778,7 @@ impl Epoch {
         // A periodic spectral candidate retains the shared global solve.
         // Recreate both one-sided derivatives on the same validated support.
         if magnetic.restricted_rows().is_some() && screen.uses_fourier() {
-            return Self::from_shared_support(support, velocity, methods, translation, None);
+            return Self::from_shared_support(support, velocity, methods, translation, None, None);
         }
         screen.require_true_residual =
             methods.face == FaceReconstruction3::LimitedLinearResolvedLimiters;

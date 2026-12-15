@@ -767,10 +767,32 @@ impl Hierarchy {
                     p.local_clips = local.map_or(0, |m| m.global.len());
                 }
             });
+            let ready = if work.owner_columns && work.owner_lloyd {
+                let route = route.as_ref().ok_or("missing motion route")?;
+                let routed = support.support_ordinals().is_some()
+                    && (route.transport.peer_vectors() || route.transport.rank_count().get() == 1);
+                route.transport.agree_bytes(&[u8::from(routed)])?;
+                if routed {
+                    Some(RoutedGeometry::prepare(
+                        work,
+                        &support,
+                        sim.velocity,
+                        sim.params.methods.correction,
+                        targets.ok_or("missing motion owners")?,
+                        route,
+                        time,
+                    )?)
+                } else {
+                    None
+                }
+            } else {
+                None
+            };
+            let exchanged = ready.is_some();
             let (workers, mut prepared) = work.compute(|| {
                 (
                     parallel::team_size(),
-                    path.prepare(sim, support, targets, incident),
+                    path.prepare(sim, support, targets, incident, ready),
                 )
             });
             let agree = |ok: bool| -> Result<()> {
@@ -784,7 +806,7 @@ impl Hierarchy {
                 // failure must stop every rank before the first graph halo.
                 agree(prepared.is_ok())?;
                 let end = prepared.as_mut().map_err(|e| e.to_string())?;
-                if work.owner_columns {
+                if work.owner_columns && !exchanged {
                     let routed = end.support.support_ordinals().is_some();
                     let route = route.as_ref().ok_or("missing column transport")?;
                     route.transport.agree_bytes(&[u8::from(routed)])?;

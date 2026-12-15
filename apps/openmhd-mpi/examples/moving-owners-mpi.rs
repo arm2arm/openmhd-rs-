@@ -430,6 +430,15 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 p.path_proof.as_secs_f64()
             );
             if owner_lloyd {
+                if let Some([owned, sent, received, faces]) = p.motion_rows {
+                    if owned != p.local_clips
+                        || owned + received > p.cells
+                        || !(p.sweep_faces..=p.sweep_global).contains(&faces)
+                    {
+                        return Err("invalid owner motion census".into());
+                    }
+                    eprintln!("SCALAR {rank} {step} {owned} {sent} {received} {faces}");
+                }
                 if let Some(resident) = p.drift_sites {
                     if !(p.local_clips..=p.clipping.owners).contains(&resident) {
                         return Err("invalid periodic drift index size".into());

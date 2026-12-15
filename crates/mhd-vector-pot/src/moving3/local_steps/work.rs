@@ -44,6 +44,9 @@ pub struct MovingProfile3 {
     pub local_clips: usize,
     /// Sites in this rank's clipping index for a distributed irregular drift.
     pub drift_sites: Option<usize>,
+    /// Mixed tick cell rates integrated here, sent and imported, then
+    /// the number of scalar face rates computed for incidences or fluxes.
+    pub motion_rows: Option<[usize; 4]>,
     /// Predictor, exchange, magnetic field and gas closure.
     pub prediction: Duration,
     /// Portion of prediction building potential and cleaning subscriptions.
