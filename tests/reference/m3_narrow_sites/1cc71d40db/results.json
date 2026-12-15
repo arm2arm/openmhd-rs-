@@ -1,0 +1,243 @@
+{
+  "REANA": {
+    "moving 16 8 1": {
+      "contacts": 613479,
+      "end": 4096,
+      "end_bytes": 13938048,
+      "faces": 32744,
+      "peak": 1728,
+      "received": 12855128,
+      "retried": false,
+      "wide_end": 4096,
+      "wide_received": 13814744,
+      "wide_sites": 3896
+    },
+    "moving 4 4 2": {
+      "contacts": 11844,
+      "end": 64,
+      "end_bytes": 327196,
+      "faces": 509,
+      "peak": 64,
+      "received": 324576,
+      "retried": false,
+      "wide_end": 64,
+      "wide_received": 324264,
+      "wide_sites": 64
+    },
+    "moving 8 1 1": {
+      "contacts": 64080,
+      "end": 512,
+      "end_bytes": 0,
+      "faces": 4072,
+      "peak": 512,
+      "received": 0,
+      "retried": false,
+      "wide_end": 512,
+      "wide_received": 0,
+      "wide_sites": 512
+    },
+    "moving 8 2 1": {
+      "contacts": 72696,
+      "end": 512,
+      "end_bytes": 526016,
+      "faces": 4072,
+      "peak": 512,
+      "received": 531878,
+      "retried": false,
+      "wide_end": 512,
+      "wide_received": 531826,
+      "wide_sites": 512
+    },
+    "moving 8 4 1": {
+      "contacts": 80286,
+      "end": 512,
+      "end_bytes": 1345236,
+      "faces": 4072,
+      "peak": 512,
+      "received": 1354744,
+      "retried": false,
+      "wide_end": 512,
+      "wide_received": 1354432,
+      "wide_sites": 512
+    },
+    "moving 8 4 2": {
+      "contacts": 80286,
+      "end": 512,
+      "end_bytes": 1345236,
+      "faces": 4072,
+      "peak": 512,
+      "received": 1354744,
+      "retried": false,
+      "wide_end": 512,
+      "wide_received": 1354432,
+      "wide_sites": 512
+    },
+    "moving 8 8 1": {
+      "contacts": 87195,
+      "end": 512,
+      "end_bytes": 2634708,
+      "faces": 4072,
+      "peak": 512,
+      "received": 2649348,
+      "retried": false,
+      "wide_end": 512,
+      "wide_received": 2647892,
+      "wide_sites": 512
+    },
+    "retry 8 2 1": {
+      "contacts": 44262,
+      "faces": 1708,
+      "peak": 512,
+      "received": 321592,
+      "retried": true
+    },
+    "retry 8 4 1": {
+      "contacts": 44262,
+      "faces": 1708,
+      "peak": 512,
+      "received": 811408,
+      "retried": true
+    },
+    "static 16 8 1": {
+      "contacts": 613479,
+      "faces": 32744,
+      "peak": 1728,
+      "received": 12855128,
+      "retried": false,
+      "wide_received": 13814744,
+      "wide_sites": 3896
+    },
+    "static 2 1 1": {
+      "contacts": 918,
+      "faces": 59,
+      "peak": 8,
+      "received": 0,
+      "retried": false,
+      "wide_received": 0,
+      "wide_sites": 8
+    },
+    "static 32 4 2": {
+      "contacts": 4396803,
+      "faces": 261886,
+      "peak": 12800,
+      "received": 37183088,
+      "retried": false,
+      "wide_received": 38396016,
+      "wide_sites": 18304
+    },
+    "static 32 8 1": {
+      "contacts": 4527453,
+      "faces": 261886,
+      "peak": 8000,
+      "received": 76424728,
+      "retried": false,
+      "wide_received": 78808088,
+      "wide_sites": 13528
+    },
+    "static 4 2 1": {
+      "contacts": 10170,
+      "faces": 509,
+      "peak": 64,
+      "received": 114670,
+      "retried": false,
+      "wide_received": 114618,
+      "wide_sites": 64
+    },
+    "static 8 1 1": {
+      "contacts": 64080,
+      "faces": 4072,
+      "peak": 512,
+      "received": 0,
+      "retried": false,
+      "wide_received": 0,
+      "wide_sites": 512
+    },
+    "static 8 2 1": {
+      "contacts": 72696,
+      "faces": 4072,
+      "peak": 512,
+      "received": 531878,
+      "retried": false,
+      "wide_received": 531826,
+      "wide_sites": 512
+    },
+    "static 8 4 1": {
+      "contacts": 80286,
+      "faces": 4072,
+      "peak": 512,
+      "received": 1354744,
+      "retried": false,
+      "wide_received": 1354432,
+      "wide_sites": 512
+    },
+    "static 8 4 2": {
+      "contacts": 80286,
+      "faces": 4072,
+      "peak": 512,
+      "received": 1354744,
+      "retried": false,
+      "wide_received": 1354432,
+      "wide_sites": 512
+    },
+    "static 8 8 1": {
+      "contacts": 87195,
+      "faces": 4072,
+      "peak": 512,
+      "received": 2649348,
+      "retried": false,
+      "wide_received": 2647892,
+      "wide_sites": 512
+    }
+  },
+  "Slurm": {
+    "moving 16 8 1": {
+      "contacts": 613479,
+      "end": 4096,
+      "end_bytes": 13938048,
+      "faces": 32744,
+      "peak": 1728,
+      "received": 12855128,
+      "retried": false,
+      "wide_end": 4096,
+      "wide_received": 13814744,
+      "wide_sites": 3896
+    },
+    "moving 8 4 2": {
+      "contacts": 80286,
+      "end": 512,
+      "end_bytes": 1345236,
+      "faces": 4072,
+      "peak": 512,
+      "received": 1354744,
+      "retried": false,
+      "wide_end": 512,
+      "wide_received": 1354432,
+      "wide_sites": 512
+    },
+    "retry 8 4 1": {
+      "contacts": 44262,
+      "faces": 1708,
+      "peak": 512,
+      "received": 811408,
+      "retried": true
+    },
+    "static 16 8 1": {
+      "contacts": 613479,
+      "faces": 32744,
+      "peak": 1728,
+      "received": 12855128,
+      "retried": false,
+      "wide_received": 13814744,
+      "wide_sites": 3896
+    },
+    "static 8 4 2": {
+      "contacts": 80286,
+      "faces": 4072,
+      "peak": 512,
+      "received": 1354744,
+      "retried": false,
+      "wide_received": 1354432,
+      "wide_sites": 512
+    }
+  }
+}
