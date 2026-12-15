@@ -2909,3 +2909,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **23:00:00 · Codex (user, in this session, approximate UTC)**
 
 > what is the status of: M3 · MPI and Rayon
+
+**23:17:35 · Codex (user, in this session, approximate UTC)**
+
+> show progress of all devs
