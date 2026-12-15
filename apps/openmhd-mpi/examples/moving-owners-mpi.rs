@@ -197,6 +197,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
             );
         }
     };
+    // The rejection probe must start unweighted. With the normal policy,
+    // a forced close-weighted rebalance would just reproduce the opening cut.
+    let policy = if reject { None } else { policy };
     let [problem, mode, source, stop, destination] = args else {
         return Err("expected gas|wave|irregular mixed|deep new|PATH pending|end PATH".into());
     };
@@ -737,7 +740,16 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     m = run.rebalance()?;
                     elapsed += start.elapsed();
                     let migrated = received();
-                    if bytes.as_deref() != Some(run.checkpoint_bytes(key)?.as_slice()) {
+                    let after = if one_writer {
+                        let after = run.checkpoint_on_rank(key, writer)?;
+                        layout
+                            .ok_or("missing migration layout")?
+                            .agree(&[u8::from(bytes == after)])?;
+                        after
+                    } else {
+                        Some(run.checkpoint_bytes(key)?)
+                    };
+                    if bytes != after {
                         return Err("migration changed the pending ledger".into());
                     }
                     if routed {
