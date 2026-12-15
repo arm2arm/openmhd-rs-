@@ -2856,3 +2856,15 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **00:13:42 · Codex (user, in this session, approximate UTC)**
 
 > can u finilize **M2 · Moving 3D MHD**?  there are 5 open still
+
+**00:57:39 · Codex (user, in this session, approximate UTC)**
+
+> when job b01-gate will start? it has some dependency
+
+**00:59:37 · Codex (user, in this session, approximate UTC)**
+
+> is show stopper just nubber of nodes in cluster? if we add more nodes will be development speed up?
+
+**01:04:33 · Codex (user, in this session, approximate UTC)**
+
+> which jobs are running on reana: **omh-ph-508ca553-twin-workspace.1** [private REANA workflow link redacted]
