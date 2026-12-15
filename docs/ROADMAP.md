@@ -19,9 +19,9 @@ each change. Defer new application work in C1–C3 and M6.
 
 The [development order](DEVELOPMENT_STATUS.md#implementation-order-and-decisions)
 and [method limits](CORE_SOLVER_LIMITS.md) describe the remaining work.
-The [deforming wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w48-20261215/README.md)
-checked 148,080 stages and 288 checkpoint offsets through window 48
-of 128. Each wave in each frame reached 37.5% of a period. Full-period
+The [deforming wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w52-20261215/README.md)
+checked 160,420 stages and 312 checkpoint offsets through window 52
+of 128. Each wave in each frame reached 40.625% of a period. Full-period
 moving MHD remains open.
 
 [Validation plots of the 64³ blast and vortex](../benchmarks/m2/c03/RECOVERY.md#rigid-blast-and-vortex-midplanes) · [Measured turnaround and solver performance](C03_PERFORMANCE.md)
@@ -492,6 +492,7 @@ with its results. [Scoped acceptance](../tests/reference/m2b_static_operators/ac
   [Windows 37–40](../tests/reference/m2c_oblique_wave/b01-gauge-w40-20261214/README.md) added 12,332 stages. Every checkpoint offset matched from time zero through 31.25% of a period. Both boost pairs passed for each wave and window. The peak normalized mean drift over the new stages was 5.2599e-15.
   [Windows 41–44](../tests/reference/m2c_oblique_wave/b01-gauge-w44-20261215/README.md) added 12,324 stages. Both boost pairs passed in each wave and window. The maximum new normalized magnetic-mean drift was below 4.255e-15.
   [Windows 45–48](../tests/reference/m2c_oblique_wave/b01-gauge-w48-20261215/README.md) added another 12,328 stages and 16 boost comparisons. The new normalized magnetic-mean drift was below 4.378e−15. After this review 80 windows per frame remain.
+  [Windows 49–52](../tests/reference/m2c_oblique_wave/b01-gauge-w52-20261215/README.md) added 12,340 stages and 24 checkpoints. All 16 new boost comparisons passed. The largest new normalized mean-field drift was below 3.959e−15. Each trajectory still needs 76 windows for a full period.
   The [advective potential replay in window 40](../tests/reference/m2c_oblique_wave/b01-advective-w40-20261215/README.md) checked both stages on all six paths. The independent velocity, Jacobian, guide and distortion terms gave a maximum corrected potential error below 1.735e−18 over 1,576,960 cell-stage evaluations. Every stage detected omission of the scalar gradient, reversal of the distortion sign and transposition of the Jacobian. The review reuses the physical electromotive source, donor and screened correction.
   A [separate W40 transport replay](../tests/reference/m2c_oblique_wave/b01-donor-w40-20261215/README.md) recovered 300 faces from exact bisectors and matched the linear donor at all 3,080 stages to within 7.425e−16. Reversal, omitted limiting and generator motion each failed the comparison at every stage.
 - [x] Qualify prescribed periodic motion (M02). Six smooth shear trajectories and 54 localized transient-face paths passed their geometric and flux comparisons. [Registered scope and workflow evidence](../tests/reference/m2_prescribed_motion/20261129-m02.json)
