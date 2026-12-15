@@ -146,7 +146,8 @@ This completes the method and limitations register for the source above.
 Before a tag, compare any numerical changes since that revision against
 these entries. The later [two-node performance report](../benchmarks/m4/moving-bins/owners/scaling/README.md)
 measured the moving-wave driver at `92d54e5f1a`. Revisit those
-measurements when the remaining replicated stages change. [M5](ROADMAP.md)
-still requires a complete repeatable benchmark archive, scheduled large
-tests and a check of the actual distribution and notices. No production release,
+measurements when the remaining replicated stages change. Both
+[scheduled geometry arrays](M5_GEOMETRY_RELEASE.md) passed all ten
+release-scale tests. [M5](ROADMAP.md) still requires a complete repeatable
+benchmark archive and a check of the actual distribution and notices. No production release,
 paper equivalence or fully coupled adaptive cosmology is claimed.

@@ -15,8 +15,10 @@ A production cosmological or galaxy-merger run is premature.
 
 ## Roadmap at a glance
 
-On 15 December 2026 the [roadmap](ROADMAP.md) has **95 of 141 items
-checked**. M0–M5 have 79 of 92 checked (85.9%) and 13 open (14.1%).
+On 15 December 2026 the [roadmap](ROADMAP.md) has **96 of 141 items
+checked**. M0–M5 have 80 of 92 checked (87.0%) and 12 open (13.0%).
+The [Slurm schedule](M5_GEOMETRY_RELEASE.md) ran all ten release-scale
+geometry cases twice. Ordinary CI verifies the archived outputs.
 The [owner-local moving MHD checks](../benchmarks/m4/moving-bins/owners/README.md)
 and [sparse face and checkpoint comparisons](../benchmarks/m4/moving-bins/owners/halo/README.md)
 extend M3. See also the [M5 methods and limitations register](CORE_SOLVER_LIMITS.md).
@@ -50,7 +52,7 @@ verified 246 components. All five broad M2 gates remain open.
 | M2 · 3D moving MHD | 34/39 | 5 | Shared-face curl, evolving gauge, one-box advection, full-period waves and repeated nonlinear neighbour changes. |
 | M3 · MPI and Rayon | 15/16 | 1 | [Moving owner clipping](../benchmarks/m4/moving-bins/owners/geometry/README.md) and [distributed window opening](../benchmarks/m4/moving-bins/owners/geometry/opening/README.md) matched serial across two nodes. [Local quadratic fits](../benchmarks/m4/moving-bins/owners/scaling/fits/README.md) reduced the 16-rank advance time by 23.4% on the 16³ wave. [Local linear fits](../benchmarks/m4/moving-bins/owners/scaling/linear/README.md) cut that layout's median by 7.0% in a separate comparison. [Local Lloyd prediction](../benchmarks/m4/moving-bins/owners/scaling/compact/LOCAL.md) retained one quarter of the cells per rank on four ranks. [Local supported geometry](../benchmarks/m4/moving-bins/owners/scaling/compact/SUPPORTED.md) reproduced the complete reference on 12 layouts. Integrate it into the accepted step, distribute site discovery and synchronized state, then remeasure. |
 | M4 · refinement, clocks and gravity | 11/15 | 4 | Sustained adaptive collapse, local gravity kicks, work and potential balance, MRI and magnetic collapse. |
-| M5 · release | 3/6 | 3 | [Two-node scaling and memory](../benchmarks/m4/moving-bins/owners/scaling/README.md) reproduced all 36 MPI trials against serial. Consolidate the full archive, schedule large runs and verify release notices. |
+| M5 · release | 4/6 | 2 | [Two-node scaling and memory](../benchmarks/m4/moving-bins/owners/scaling/README.md) reproduced all 36 MPI trials against serial. [Scheduled geometry tests](M5_GEOMETRY_RELEASE.md) passed twice. Consolidate the full archive and verify release notices at the tag. |
 | M6a · razor-thin discs | 0/10 | 10 | Shearing sheet, gauge boundaries, gravity, cooling, transport and comparisons. |
 | M6b · stratified gas and dust | 0/10 | 10 | Stiff drag, dust transport, vertical gravity and settling tests. |
 | C1 · dark matter | 4/10 | 6 | Matched initial conditions, force and time convergence, distributed FFT, power and halo statistics. |
@@ -103,7 +105,7 @@ solver as equal amounts of work.
 | C3 · galaxy formation | [Scope defined](ROADMAP.md#c3--galaxy-formation-in-large-scale-structure). | Requires validated C2 and the isolated cooling, star formation and feedback models. |
 | Isolated pair · side experiment | [Two disks and live halos](../benchmarks/galaxy/isolated-merger/README.md) with 10,000 gas cells and 10,000 halo particles each. Original centers stayed together through 10 Gyr. The strongest secondary aperture ended at 1.15% of gas. | The isolated gas disk contracted by 72% in radius over 7.70 Gyr. Stabilize the control and check resolution before interpreting central densities. Gas stays in the plane and there are no stars. |
 | G3–G5 · galaxy physics | [Cooling and interstellar-medium design](galaxy/ISM_STAR_FORMATION_SPEC.md) and [galaxy plan](GALAXY_MERGER_PLAN.md). | One-zone controls, star formation and feedback budgets, isolated galaxies, then a resolved merger. |
-| M5 · release | The [two-node wave results](M3_PARALLEL_RESULTS.md#moving-mhd-on-two-nodes) include phases, input hashes, resource use and a reproduced figure. Weak efficiency was 14.5–36.2%. | Unified release matrix, scheduled large runs, reproducible archives, scientific review and tag checks. |
+| M5 · release | The [two-node wave results](M3_PARALLEL_RESULTS.md#moving-mhd-on-two-nodes) include phases, input hashes, resource use and a reproduced figure. Weak efficiency was 14.5–36.2%. | Unified release matrix, reproducible archives, scientific review and tag checks. |
 | M6 · discs | [Gressel papers and Rust code reviewed](galaxy/M6_DISC_METHODS.md). Unscheduled. | Shear boundaries and gauge, sheet and vertical vacuum gravity, cooling, non-ideal transport, dust drag and diffusion. These are independent of the first gas and dark-matter box. |
 
 ### Latest build and physical checks
@@ -522,7 +524,7 @@ programmes while the following core work is in progress.
 | 1 · M2 with M4 gas clocks | Extend both deforming wave families, reproduce the evolving scalar, test field transport and repeat neighbour changes on irregular cells. | Full periods in each required frame, decreasing spatial errors and independent divergence, conservation and contact exposure checks. |
 | 2 · M3 in parallel | Extend owner-local storage to geometry and common-time operations. Preserve local clocks and pending fluxes through neighbour changes. | Match serial endpoints and restart across layouts. Report per-rank memory and communication on both nodes. |
 | 3 · M4 gravity and edits | Test joint gas and particle work on short moving trajectories while M2 continues. Then add local kicks, adaptive collapse, MRI and magnetic collapse with the required boundaries. | Positive states, converged energy, momentum and shock heating, reversible restart and less work at matched magnetic accuracy. |
-| Throughout · M5 | Publish small automatic tests, retain failed cases and build the release archive as results arrive. | Repeat the complete matrix, schedule larger tests, revisit scaling after solver changes and check the eventual tag and notices. |
+| Throughout · M5 | Publish small automatic tests, retain failed cases and build the release archive as results arrive. | Repeat the complete matrix, revisit scaling after solver changes and check the eventual tag and notices. |
 
 ### Measurements and follow-ups
 
