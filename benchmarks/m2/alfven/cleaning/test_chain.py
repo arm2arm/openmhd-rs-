@@ -40,6 +40,15 @@ class CleaningChainTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 series(new, end, previous)
 
+    def test_join_through_44(self):
+        old = DEFAULT.parent/"b01-cleaning-w40-20261215"
+        new = DEFAULT.parent/"b01-cleaning-w44-20261215"
+        result = measure(new, 44, [old])
+        self.assertEqual(result, json.loads((new/"verification.json").read_bytes()))
+        self.assertEqual((result["intervals"], result["changed_intervals"]), (12328, 8738))
+        self.assertEqual(result["cell_stage_checks_per_fit"], 12623872)
+        self.assertFalse(result["full_period"])
+
     def test_registered_lineage(self):
         previous = self.previous
         for n, data, frames in self.chain:
