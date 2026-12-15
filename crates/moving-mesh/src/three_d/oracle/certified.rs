@@ -7,7 +7,7 @@ use mhd_parallel::{RankTeam, layout::Exchange};
 use std::num::NonZeroUsize;
 
 mod local;
-pub use local::LloydCensus3;
+pub use local::{LloydCensus3, LloydSchedule3};
 enum Prepared<T> {
     Product(Box<SupportedGeometry3>),
     Irregular(T),
