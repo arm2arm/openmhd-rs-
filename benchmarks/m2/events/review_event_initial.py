@@ -20,6 +20,15 @@ def number(word):
 
 
 def inspect(literal, raw):
+    return _inspect(literal, raw, 69, "m2c-s20-initial-v1")
+
+
+def inspect_two_contacts(literal, raw):
+    require(literal["schema"] == "m2c-two-contact-v1", "two-contact input schema")
+    return _inspect(literal, raw, 128, "m2c-two-contact-initial-v1")
+
+
+def _inspect(literal, raw, size, schema):
     sites = literal["sites"]
     original = {g["id"]: g for g in sites}
     require(literal["periodic"] is True and number(literal["t0"]) == 0 and
@@ -27,8 +36,8 @@ def inspect(literal, raw):
             list(map(number, literal["anchor"])) == [0.] * 3 and
             all(g["winding"] == [0] * 3 for g in sites), "original periodic domain")
     rows = [line.split() for line in raw.decode("ascii").splitlines()]
-    require(len(sites) == len(original) == 69 and len(rows) == 72 and
-            rows[0] == ["m2c-s20-initial-v1", "69"] and rows[1][0] == "scales" and
+    require(len(sites) == len(original) == size and len(rows) == size + 3 and
+            rows[0] == [schema, str(size)] and rows[1][0] == "scales" and
             len(rows[1]) == 10 and rows[-1][0] == "integrals" and len(rows[-1]) == 4, "initial rows")
     require([r[1] for r in rows[2:-1]] == sorted(original), "exact canonical owner order")
     prm = {k: number(v) for k, v in literal["field_parameters"].items()}
