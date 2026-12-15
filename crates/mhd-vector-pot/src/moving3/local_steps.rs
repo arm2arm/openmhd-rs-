@@ -661,11 +661,7 @@ impl Hierarchy {
                 };
                 Some(MetricOwners {
                     ids: &local.ok_or("no moving owners")?.global,
-                    parent: if local_fits {
-                        Some(origin.keys()?)
-                    } else {
-                        None
-                    },
+                    parent: if local_fits { Some(&origin.keys) } else { None },
                     owner_columns: work.owner_columns,
                     local_linear,
                     assembly,
@@ -687,9 +683,8 @@ impl Hierarchy {
             // tick. The MPI transport must remain on the caller's thread.
             let clipped = matches!(transport, Some((_, Delivery::Clipped)));
             let geometry_start = work.start();
-            let domain = origin.support.geometry().domain();
-            let sites = work
-                .compute(|| generator_endpoints3(origin.support.geometry(), sim.velocity, elapsed));
+            let domain = origin.path.domain();
+            let sites = work.compute(|| origin.path.endpoints(sim.velocity, elapsed));
             let (support, clipping) = if clipped {
                 let layout = ranks.ok_or("missing clipping layout")?;
                 layout.agree_bytes(&[u8::from(sites.is_ok())])?;

@@ -24,7 +24,8 @@ pub mod sweeps;
 mod types;
 
 pub use advance::{
-    FaceChange3, MeshStep3, MeshStepError3, advance_generators3, generator_endpoints3,
+    FaceChange3, GeneratorPath3, MeshStep3, MeshStepError3, advance_generators3,
+    generator_endpoints3,
 };
 pub use lloyd::{
     GasMotion3, LloydCentroids3, LloydConfig3, LloydError3, LloydStep3, OwnerLloyd3,

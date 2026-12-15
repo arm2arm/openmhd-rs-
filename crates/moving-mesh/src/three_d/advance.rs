@@ -87,20 +87,72 @@ pub(super) fn endpoints(
     velocities: impl Iterator<Item = Vec3>,
     dt: f64,
 ) -> Result<Vec<Generator3>, GeometryError3> {
+    drift_rows(
+        start.domain(),
+        start.cells().len(),
+        |i| start.cells()[i].generator,
+        velocities,
+        dt,
+    )
+}
+
+fn drift_rows(
+    domain: Domain3,
+    count: usize,
+    site: impl Fn(usize) -> Generator3 + Send + Sync,
+    velocities: impl Iterator<Item = Vec3>,
+    dt: f64,
+) -> Result<Vec<Generator3>, GeometryError3> {
     if crate::parallel::team_size() == 1 {
-        return start
-            .cells()
-            .iter()
+        return (0..count)
             .zip(velocities)
-            .map(|(c, w)| drift(start.domain(), c.generator, w, dt))
+            .map(|(i, w)| drift(domain, site(i), w, dt))
             .collect();
     }
     let w: Vec<_> = velocities.collect();
-    crate::parallel::map(w.len().min(start.cells().len()), |i| {
-        drift(start.domain(), start.cells()[i].generator, w[i], dt)
-    })
-    .into_iter()
-    .collect()
+    crate::parallel::map(w.len().min(count), |i| drift(domain, site(i), w[i], dt))
+        .into_iter()
+        .collect()
+}
+
+/// Initial generators of a constant-velocity path. Each endpoint is lifted
+/// from the original wrapped position and winding, never the rounded last
+/// endpoint. The original tessellation may be dropped after the first sweep.
+pub struct GeneratorPath3 {
+    domain: Domain3,
+    sites: Box<[Generator3]>,
+}
+
+impl GeneratorPath3 {
+    pub fn new(start: &ValidatedGeometry3) -> Self {
+        Self {
+            domain: start.domain(),
+            sites: start.cells().iter().map(|c| c.generator).collect(),
+        }
+    }
+
+    pub fn domain(&self) -> Domain3 {
+        self.domain
+    }
+
+    pub fn sites(&self) -> &[Generator3] {
+        &self.sites
+    }
+
+    pub fn endpoints(
+        &self,
+        velocities: &BTreeMap<CellId, Vec3>,
+        dt: f64,
+    ) -> Result<Vec<Generator3>, MeshStepError3> {
+        check_velocities(self.sites.iter().map(|g| g.id), velocities, dt)?;
+        Ok(drift_rows(
+            self.domain,
+            self.sites.len(),
+            |i| self.sites[i],
+            velocities.values().copied(),
+            dt,
+        )?)
+    }
 }
 
 /// Endpoint correspondence of a positive-area face. Handles belong to their
@@ -196,15 +248,19 @@ pub fn generator_endpoints3(
     velocities: &BTreeMap<CellId, Vec3>,
     dt: f64,
 ) -> Result<Vec<Generator3>, MeshStepError3> {
+    check_velocities(start.cells().iter().map(|c| c.generator.id), velocities, dt)?;
+    Ok(endpoints(start, velocities.values().copied(), dt)?)
+}
+
+fn check_velocities(
+    ids: impl Iterator<Item = CellId>,
+    velocities: &BTreeMap<CellId, Vec3>,
+    dt: f64,
+) -> Result<(), MeshStepError3> {
     if !dt.is_finite() || dt <= 0.0 {
         return Err(MeshStepError3::InvalidTimestep);
     }
-    if !start
-        .cells()
-        .iter()
-        .map(|c| &c.generator.id)
-        .eq(velocities.keys())
-    {
+    if !ids.eq(velocities.keys().copied()) {
         return Err(MeshStepError3::VelocityCatalogMismatch);
     }
     for (&id, velocity) in velocities {
@@ -212,5 +268,5 @@ pub fn generator_endpoints3(
             return Err(MeshStepError3::NonFiniteVelocity(id));
         }
     }
-    Ok(endpoints(start, velocities.values().copied(), dt)?)
+    Ok(())
 }

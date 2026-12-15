@@ -293,6 +293,20 @@ impl SupportedGeometry3 {
         Ok(true)
     }
 
+    /// Sorted vertices of one periodic face, each represented by the full
+    /// multiset of supporting bisectors in the continuous trajectory chart.
+    /// The reference must belong to this epoch and be resident on this rank.
+    pub fn periodic_vertex_supports(
+        &self,
+        face: FaceRef3,
+    ) -> Result<Vec<LiftedVertexSupport3>, GeometryError3> {
+        if self.geometry.domain.boundary != Boundary3::Periodic {
+            return Err(GeometryError3::InvalidDomain);
+        }
+        let f = self.geometry.face(face)?;
+        self.lifted_vertex_supports(face.index() as usize, f)
+    }
+
     fn lifted_vertex_supports(
         &self,
         index: usize,
@@ -315,7 +329,8 @@ impl SupportedGeometry3 {
     }
 }
 
-type LiftedVertexSupport3 = Vec<(CellId, Image3)>;
+/// Persistent neighbours and trajectory images of one supported vertex.
+pub type LiftedVertexSupport3 = Vec<(CellId, Image3)>;
 
 #[derive(Clone, Debug, Default)]
 pub struct GeometryQuality3 {
