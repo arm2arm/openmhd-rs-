@@ -100,6 +100,9 @@ jobs:
           earlier+=(--previous "$w/b01-cleaning-w52-20261215")
           python3 -B "$d/chain.py" "$w/b01-cleaning-w56-20261215" 56 --check "${earlier[@]}"
           python3 -B "$d/origin_archive.py" "$w/b01-origins-w56-20261215" --scalar "$w/b01-cleaning-w56-20261215" --after 52 --through 56 --check "${earlier[@]}"
+          earlier+=(--previous "$w/b01-cleaning-w56-20261215")
+          python3 -B "$d/chain.py" "$w/b01-cleaning-w60-20261215" 60 --check "${earlier[@]}"
+          python3 -B "$d/origin_archive.py" "$w/b01-origins-w60-20261215" --scalar "$w/b01-cleaning-w60-20261215" --after 56 --through 60 --check "${earlier[@]}"
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_origin.py -v
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_advective_archive.py -v
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_archive.py -v
