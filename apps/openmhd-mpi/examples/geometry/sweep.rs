@@ -217,6 +217,7 @@ pub(super) fn check(
     owners: &[usize],
     layout: &MpiLayout<'_>,
     n: usize,
+    local_sites: bool,
 ) -> Result<(), String> {
     let dt = 1. / n as f64;
     let all = full
@@ -239,13 +240,17 @@ pub(super) fn check(
         .collect::<BTreeMap<_, _>>();
     let sites = generator_endpoints3(full, &all, dt).map_err(|e| e.to_string())?;
     let team = Some(&layout.team);
-    let (end, _) = HalfSpaceOracle3::build_local_supported_periodic(
-        patch.domain(),
-        &sites,
-        owners,
-        layout,
-        team,
-    )?;
+    let (end, _) = if local_sites {
+        super::distributed(patch.domain(), &sites, owners, layout, "end")?
+    } else {
+        HalfSpaceOracle3::build_local_supported_periodic(
+            patch.domain(),
+            &sites,
+            owners,
+            layout,
+            team,
+        )?
+    };
     let v = patch
         .owned_cells()
         .map(|(_, c)| (c.generator.id, all[&c.generator.id]))
@@ -276,6 +281,9 @@ pub(super) fn check(
         layout,
         team,
     )?;
+    if local_sites {
+        super::compare(&end, &control, owners, layout.rank())?;
+    }
     let last = control.geometry();
     let old = prescribed_motion_rates3(full, &all, [0.; 3]).map_err(|e| e.to_string())?;
     let new = prescribed_motion_rates3(last, &all, [0.; 3]).map_err(|e| e.to_string())?;
