@@ -42,63 +42,36 @@ class ExtensionTests(unittest.TestCase):
         self.assertEqual(len({r["job"] for f in frames.values() for r in f["windows"]}), 264)
         self.assertLessEqual(record["maximum_new_L1"], 1e-8)
 
-    def test_through_48(self):
-        frames, record = verified_prefix(48)
-        self.assertEqual(record["after"], 44)
+    def check_increment(self, end, stages, added):
+        frames, record = verified_prefix(end)
+        self.assertEqual(record["after"], end-4)
         self.assertFalse(record["full_period"])
-        self.assertEqual(len({r["job"] for f in frames.values() for r in f["windows"]}), 288)
+        self.assertEqual(len({r["job"] for f in frames.values() for r in f["windows"]}), 6*end)
+        for frame in frames.values():
+            self.assertEqual(frame["windows"][-1]["window"], end)
+            self.assertEqual(len(frame["windows"]), end)
         for wave in ("standing", "travelling"):
             group = [r for k, r in record["frames"].items() if k.startswith(wave+"-")]
             self.assertEqual(len(group), 3)
-            self.assertEqual(sum(r["stages"] for r in group), 74040)
-            self.assertEqual(sum(r["added_stages"] for r in group), 6164)
+            self.assertEqual(sum(r["stages"] for r in group), stages)
+            self.assertEqual(sum(r["added_stages"] for r in group), added)
             self.assertLessEqual(max(r["max_new_drift"] for r in group), 1e-9)
         self.assertLessEqual(record["maximum_new_L1"], 1e-8)
+
+    def test_through_48(self):
+        self.check_increment(48, 74040, 6164)
 
     def test_through_52(self):
-        frames, record = verified_prefix(52)
-        self.assertEqual(record["after"], 48)
-        self.assertFalse(record["full_period"])
-        self.assertEqual(len({r["job"] for f in frames.values() for r in f["windows"]}), 312)
-        for wave in ("standing", "travelling"):
-            group = [r for k, r in record["frames"].items() if k.startswith(wave+"-")]
-            self.assertEqual(len(group), 3)
-            self.assertEqual(sum(r["stages"] for r in group), 80210)
-            self.assertEqual(sum(r["added_stages"] for r in group), 6170)
-            self.assertLessEqual(max(r["max_new_drift"] for r in group), 1e-9)
-        self.assertLessEqual(record["maximum_new_L1"], 1e-8)
+        self.check_increment(52, 80210, 6170)
 
     def test_through_56(self):
-        frames, record = verified_prefix(56)
-        self.assertEqual(record["after"], 52)
-        self.assertFalse(record["full_period"])
-        self.assertEqual(len({r["job"] for f in frames.values() for r in f["windows"]}), 336)
-        for frame in frames.values():
-            self.assertEqual(frame["windows"][-1]["window"], 56)
-            self.assertEqual(len(frame["windows"]), 56)
-        for wave in ("standing", "travelling"):
-            group = [r for k, r in record["frames"].items() if k.startswith(wave+"-")]
-            self.assertEqual(len(group), 3)
-            self.assertEqual(sum(r["stages"] for r in group), 86374)
-            self.assertEqual(sum(r["added_stages"] for r in group), 6164)
-            self.assertLessEqual(max(r["max_new_drift"] for r in group), 1e-9)
-        self.assertLessEqual(record["maximum_new_L1"], 1e-8)
+        self.check_increment(56, 86374, 6164)
 
     def test_through_60(self):
-        frames, record = verified_prefix(60)
-        self.assertEqual(record["after"], 56)
-        self.assertFalse(record["full_period"])
-        self.assertEqual(len({r["job"] for f in frames.values() for r in f["windows"]}), 360)
-        for frame in frames.values():
-            self.assertEqual(frame["windows"][-1]["window"], 60)
-            self.assertEqual(len(frame["windows"]), 60)
-        for wave in ("standing", "travelling"):
-            group = [r for k, r in record["frames"].items() if k.startswith(wave+"-")]
-            self.assertEqual(len(group), 3)
-            self.assertEqual(sum(r["stages"] for r in group), 92538)
-            self.assertEqual(sum(r["added_stages"] for r in group), 6164)
-            self.assertLessEqual(max(r["max_new_drift"] for r in group), 1e-9)
-        self.assertLessEqual(record["maximum_new_L1"], 1e-8)
+        self.check_increment(60, 92538, 6164)
+
+    def test_through_64(self):
+        self.check_increment(64, 98702, 6164)
 
     def test_reject_broken_join(self):
         earlier, record = verified_prefix(THROUGH)
