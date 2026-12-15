@@ -1,0 +1,18 @@
+[
+  {
+    "count": 3,
+    "maximum": 2.710505431213761e-20,
+    "quantity": "ref-gas",
+    "record": "CELL",
+    "snapshot": 1,
+    "ulps": 1468
+  },
+  {
+    "count": 1,
+    "maximum": 2.168404344971009e-19,
+    "quantity": "ref-A",
+    "record": "CELL",
+    "snapshot": 1,
+    "ulps": 1
+  }
+]

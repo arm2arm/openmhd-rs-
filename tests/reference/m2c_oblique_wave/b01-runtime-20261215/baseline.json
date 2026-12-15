@@ -1,0 +1,322 @@
+{
+  "standing-0": {
+    "baseline": {
+      "archive": "7f7244c9df273d780996873ddb6222b68e3291636c065e6850018dddcb546e5c",
+      "args": [
+        "metric-event-split-resolved-limiters-step",
+        "standing",
+        "catalog.txt",
+        "4",
+        "128",
+        "8",
+        "0"
+      ],
+      "binary": "3332532b52585df95f80f6c0c73a2ca40c22234fc7fe0812fc1fed17f836bd09",
+      "bytes": 7259788,
+      "catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+      "label": "standing-0",
+      "libc": [
+        "glibc",
+        "2.35"
+      ],
+      "raw": "896847c27e42dfb5275ae872babe94c5727dfbe105c7e7ec20ea218d2bc2cd19",
+      "source": "1b0d2733ec5b81f881d4d03d7c879a5015585cd0"
+    },
+    "difference": {
+      "norm": {
+        "0/EVENT_EXCHANGE": {
+          "maximum": 7.806255641895632e-18,
+          "words": 33032
+        },
+        "0/EVENT_STAGE": {
+          "maximum": 2.3306189859759308e-15,
+          "words": 2
+        },
+        "1/cleaning": {
+          "maximum": 6.203854594147708e-25,
+          "words": 18
+        },
+        "1/potential": {
+          "maximum": 1.0842021724855044e-19,
+          "words": 127
+        }
+      },
+      "wave": {
+        "0/EVENT_EXCHANGE": {
+          "maximum": 7.806255641895632e-18,
+          "words": 33032
+        },
+        "0/EVENT_STAGE": {
+          "maximum": 2.3306189859759308e-15,
+          "words": 2
+        },
+        "1/cleaning": {
+          "maximum": 6.203854594147708e-25,
+          "words": 18
+        },
+        "1/potential": {
+          "maximum": 1.0842021724855044e-19,
+          "words": 127
+        },
+        "1/ref_gas": {
+          "maximum": 5.421010862427522e-20,
+          "words": 1
+        },
+        "1/ref_magnetic": {
+          "maximum": 2.7755575615628914e-17,
+          "words": 1
+        },
+        "1/ref_potential": {
+          "maximum": 1.3010426069826053e-18,
+          "words": 71
+        }
+      }
+    },
+    "workflow": "929fb6df-c17e-49a8-b94e-cc8b3a718bb2"
+  },
+  "standing-2": {
+    "baseline": {
+      "archive": "884d90163f5440dbf0a635d01f2e35e235ae392539874584ab815d4f955487b3",
+      "args": [
+        "metric-event-split-resolved-limiters-step",
+        "standing",
+        "catalog.txt",
+        "4",
+        "128",
+        "8",
+        "2"
+      ],
+      "binary": "3332532b52585df95f80f6c0c73a2ca40c22234fc7fe0812fc1fed17f836bd09",
+      "bytes": 7320483,
+      "catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+      "label": "standing-2",
+      "libc": [
+        "glibc",
+        "2.35"
+      ],
+      "raw": "47d7cbbf4728a8591892439da365aeee5be361d6a4272a25e9accc8b6ae5bd5d",
+      "source": "1b0d2733ec5b81f881d4d03d7c879a5015585cd0"
+    },
+    "difference": {
+      "norm": {
+        "0/EVENT_EXCHANGE": {
+          "maximum": 5.551115123125783e-16,
+          "words": 33826
+        },
+        "0/EVENT_STAGE": {
+          "maximum": 1.290564442071492e-14,
+          "words": 3
+        },
+        "1/cleaning": {
+          "maximum": 1.2019968276161183e-24,
+          "words": 68
+        },
+        "1/divergence": {
+          "maximum": 8.881784197001252e-16,
+          "words": 6
+        },
+        "1/magnetic": {
+          "maximum": 5.551115123125783e-17,
+          "words": 1
+        },
+        "1/potential": {
+          "maximum": 4.336808689942018e-19,
+          "words": 134
+        }
+      },
+      "wave": {
+        "0/EVENT_EXCHANGE": {
+          "maximum": 5.551115123125783e-16,
+          "words": 33826
+        },
+        "0/EVENT_STAGE": {
+          "maximum": 1.290564442071492e-14,
+          "words": 3
+        },
+        "1/cleaning": {
+          "maximum": 1.2019968276161183e-24,
+          "words": 68
+        },
+        "1/divergence": {
+          "maximum": 8.881784197001252e-16,
+          "words": 6
+        },
+        "1/magnetic": {
+          "maximum": 5.551115123125783e-17,
+          "words": 1
+        },
+        "1/potential": {
+          "maximum": 4.336808689942018e-19,
+          "words": 134
+        },
+        "1/ref_magnetic": {
+          "maximum": 1.1102230246251565e-16,
+          "words": 8
+        },
+        "1/ref_potential": {
+          "maximum": 1.3010426069826053e-18,
+          "words": 67
+        }
+      }
+    },
+    "workflow": "3792ea26-4483-4969-a5f5-2cebc63f3605"
+  },
+  "travelling-0": {
+    "baseline": {
+      "archive": "bad7b7d74bae70aa097f5dbcdba48a38654553e0f8eb0524c605962ce834ae7d",
+      "args": [
+        "metric-event-split-resolved-limiters-step",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "128",
+        "8",
+        "0"
+      ],
+      "binary": "3332532b52585df95f80f6c0c73a2ca40c22234fc7fe0812fc1fed17f836bd09",
+      "bytes": 7259790,
+      "catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+      "label": "travelling-0",
+      "libc": [
+        "glibc",
+        "2.35"
+      ],
+      "raw": "666a5e7a37994f1a1c3a4fb773593bd4ce6b24c0251d5445de4687bd4d252fbe",
+      "source": "1b0d2733ec5b81f881d4d03d7c879a5015585cd0"
+    },
+    "difference": {
+      "norm": {
+        "0/EVENT_EXCHANGE": {
+          "maximum": 6.085084693074894e-18,
+          "words": 32942
+        },
+        "0/EVENT_STAGE": {
+          "maximum": 8.330025586725461e-15,
+          "words": 2
+        },
+        "1/cleaning": {
+          "maximum": 3.0857714257349275e-25,
+          "words": 20
+        },
+        "1/divergence": {
+          "maximum": 4.336808689942018e-19,
+          "words": 1
+        },
+        "1/gas": {
+          "maximum": 1.3234889800848443e-23,
+          "words": 26
+        },
+        "1/potential": {
+          "maximum": 2.168404344971009e-19,
+          "words": 127
+        }
+      },
+      "wave": {
+        "0/EVENT_EXCHANGE": {
+          "maximum": 6.085084693074894e-18,
+          "words": 32942
+        },
+        "0/EVENT_STAGE": {
+          "maximum": 8.330025586725461e-15,
+          "words": 2
+        },
+        "1/cleaning": {
+          "maximum": 3.0857714257349275e-25,
+          "words": 20
+        },
+        "1/divergence": {
+          "maximum": 4.336808689942018e-19,
+          "words": 1
+        },
+        "1/gas": {
+          "maximum": 1.3234889800848443e-23,
+          "words": 26
+        },
+        "1/potential": {
+          "maximum": 2.168404344971009e-19,
+          "words": 127
+        },
+        "1/ref_gas": {
+          "maximum": 5.421010862427522e-20,
+          "words": 102
+        },
+        "1/ref_potential": {
+          "maximum": 1.3010426069826053e-18,
+          "words": 82
+        }
+      }
+    },
+    "workflow": "8b205ecb-d97a-4be8-aa93-624d143ffe5a"
+  },
+  "travelling-2": {
+    "baseline": {
+      "archive": "8d657f1f4225da390b7a8f3d4c48f42fd5f0eb4234bc2d8e659e2e089713dc35",
+      "args": [
+        "metric-event-split-resolved-limiters-step",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "128",
+        "8",
+        "2"
+      ],
+      "binary": "3332532b52585df95f80f6c0c73a2ca40c22234fc7fe0812fc1fed17f836bd09",
+      "bytes": 7320485,
+      "catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+      "label": "travelling-2",
+      "libc": [
+        "glibc",
+        "2.35"
+      ],
+      "raw": "7e845dd69db921a1c5f5d2bc85f16199174b5c58bf90219e68a39f3b272b0c73",
+      "source": "1b0d2733ec5b81f881d4d03d7c879a5015585cd0"
+    },
+    "difference": {
+      "norm": {
+        "0/EVENT_EXCHANGE": {
+          "maximum": 3.191891195797325e-16,
+          "words": 34492
+        },
+        "0/EVENT_STAGE": {
+          "maximum": 3.556528385950999e-15,
+          "words": 3
+        },
+        "1/cleaning": {
+          "maximum": 3.101927297073854e-25,
+          "words": 62
+        },
+        "1/potential": {
+          "maximum": 4.336808689942018e-19,
+          "words": 132
+        }
+      },
+      "wave": {
+        "0/EVENT_EXCHANGE": {
+          "maximum": 3.191891195797325e-16,
+          "words": 34492
+        },
+        "0/EVENT_STAGE": {
+          "maximum": 3.556528385950999e-15,
+          "words": 3
+        },
+        "1/cleaning": {
+          "maximum": 3.101927297073854e-25,
+          "words": 62
+        },
+        "1/potential": {
+          "maximum": 4.336808689942018e-19,
+          "words": 132
+        },
+        "1/ref_magnetic": {
+          "maximum": 5.551115123125783e-17,
+          "words": 3
+        },
+        "1/ref_potential": {
+          "maximum": 1.3010426069826053e-18,
+          "words": 80
+        }
+      }
+    },
+    "workflow": "a17a908b-b664-46f4-b9bb-7a24dda824dd"
+  }
+}
