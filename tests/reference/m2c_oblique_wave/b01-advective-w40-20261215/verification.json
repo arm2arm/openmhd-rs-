@@ -1,0 +1,191 @@
+{
+  "cell_stages": 1576960,
+  "executable": "67e79c8b7c7364d4c0081a2d37360a30d159024ee3992d776aeb9368bb2c4d25",
+  "files": {
+    "standing-0.json.gz": "6fd7ef7fdf622e0f8c2f7de3e10ec97110f50caa9f34e7502d8284b8ac8a7948",
+    "standing-1.json.gz": "38ddbd5b7ee082269e054b0f323208e61c5d4b17381add55c54c388d76b7d710",
+    "standing-2.json.gz": "1ecaf30b613eff14665ca92569ad2c1a47e6aa48e9b17333bcb05e4e1da264e2",
+    "travelling-0.json.gz": "a65e2ed9bbb2216b1bc0514ab78e4afd0130acbf1ad2fbed6685afbef4bca5ba",
+    "travelling-1.json.gz": "e1f5a7ef721d3eb9ac1aa35e20eb1f7f3ce420990652b90817d8426e8cd383f9",
+    "travelling-2.json.gz": "128ec4a8e36bf63eb7b80199e75419cc4d8cc77d47844a111361a1ad4ec97a54"
+  },
+  "frames": {
+    "standing-0": {
+      "cells_per_stage": 512,
+      "intervals": 257,
+      "maxima": {
+        "corrector": 4.336808689942018e-19,
+        "distortion": 8.568221334954979e-18,
+        "guide": 1.1868761182198817e-15,
+        "jacobian": 1.2713788355434019e-14,
+        "omit_gradient": 1.7986174488128143e-06,
+        "omit_reference": 1.1884346588428296e-15,
+        "predictor": 2.168404344971009e-19,
+        "raw": 1.1856834958301476e-15,
+        "reverse_distortion": 1.4787862220313662e-06,
+        "transpose": 7.956026602144159e-07,
+        "velocity": 2.1094237467877974e-15
+      },
+      "sensitive_stages": {
+        "omit_gradient": 514,
+        "omit_reference": 0,
+        "reverse_distortion": 514,
+        "transpose": 514
+      },
+      "stages": 514
+    },
+    "standing-1": {
+      "cells_per_stage": 512,
+      "intervals": 256,
+      "maxima": {
+        "corrector": 4.336808689942018e-19,
+        "distortion": 3.6297320553537295e-17,
+        "guide": 4.569478476157407e-15,
+        "jacobian": 3.749550583215244e-14,
+        "omit_gradient": 1.798617449239082e-06,
+        "omit_reference": 1.4699368305183387,
+        "predictor": 2.168404344971009e-19,
+        "raw": 4.571646880502378e-15,
+        "reverse_distortion": 1.4787862220581445e-06,
+        "transpose": 7.956026602221333e-07,
+        "velocity": 5.773159728050814e-15
+      },
+      "sensitive_stages": {
+        "omit_gradient": 512,
+        "omit_reference": 512,
+        "reverse_distortion": 512,
+        "transpose": 512
+      },
+      "stages": 512
+    },
+    "standing-2": {
+      "cells_per_stage": 512,
+      "intervals": 257,
+      "maxima": {
+        "corrector": 4.336808689942018e-19,
+        "distortion": 1.5478574199006678e-16,
+        "guide": 1.982086912134806e-14,
+        "jacobian": 1.5178339813314012e-13,
+        "omit_gradient": 1.7986174496659188e-06,
+        "omit_reference": 8.819620983110026,
+        "predictor": 2.168404344971009e-19,
+        "raw": 1.9807072648703183e-14,
+        "reverse_distortion": 1.4787862221228765e-06,
+        "transpose": 7.956026602485442e-07,
+        "velocity": 2.4868995751603507e-14
+      },
+      "sensitive_stages": {
+        "omit_gradient": 514,
+        "omit_reference": 514,
+        "reverse_distortion": 514,
+        "transpose": 514
+      },
+      "stages": 514
+    },
+    "travelling-0": {
+      "cells_per_stage": 512,
+      "intervals": 257,
+      "maxima": {
+        "corrector": 8.673617379884035e-19,
+        "distortion": 6.176723070055968e-20,
+        "guide": 2.2158381900172497e-18,
+        "jacobian": 1.4772254600114998e-17,
+        "omit_gradient": 1.1620245841063097e-06,
+        "omit_reference": 2.2158381900172497e-18,
+        "predictor": 4.336808689942018e-19,
+        "raw": 5.204170427930421e-18,
+        "reverse_distortion": 3.082763554368002e-06,
+        "transpose": 1.742670813542324e-06,
+        "velocity": 2.4801124695605914e-18
+      },
+      "sensitive_stages": {
+        "omit_gradient": 514,
+        "omit_reference": 0,
+        "reverse_distortion": 514,
+        "transpose": 514
+      },
+      "stages": 514
+    },
+    "travelling-1": {
+      "cells_per_stage": 512,
+      "intervals": 256,
+      "maxima": {
+        "corrector": 1.734723475976807e-18,
+        "distortion": 8.601833984582194e-17,
+        "guide": 3.0710433111466595e-15,
+        "jacobian": 2.1744731666314965e-14,
+        "omit_gradient": 1.1620245834818194e-06,
+        "omit_reference": 1.4699368305183371,
+        "predictor": 8.673617379884035e-19,
+        "raw": 3.088675148976705e-15,
+        "reverse_distortion": 3.08276355448772e-06,
+        "transpose": 1.7426708136161175e-06,
+        "velocity": 3.9968028886505635e-15
+      },
+      "sensitive_stages": {
+        "omit_gradient": 512,
+        "omit_reference": 512,
+        "reverse_distortion": 512,
+        "transpose": 512
+      },
+      "stages": 512
+    },
+    "travelling-2": {
+      "cells_per_stage": 512,
+      "intervals": 257,
+      "maxima": {
+        "corrector": 1.734723475976807e-18,
+        "distortion": 4.818295039688068e-16,
+        "guide": 1.8159237812455722e-14,
+        "jacobian": 1.278002497665659e-13,
+        "omit_gradient": 1.1620245787380656e-06,
+        "omit_reference": 8.819620983110022,
+        "predictor": 8.673617379884035e-19,
+        "raw": 1.8283985436795547e-14,
+        "reverse_distortion": 3.0827635537184874e-06,
+        "transpose": 1.742670813649369e-06,
+        "velocity": 2.1316282072803006e-14
+      },
+      "sensitive_stages": {
+        "omit_gradient": 514,
+        "omit_reference": 514,
+        "reverse_distortion": 514,
+        "transpose": 514
+      },
+      "stages": 514
+    }
+  },
+  "full_period": false,
+  "intervals": 1540,
+  "jobs": {
+    "standing-0": "3168",
+    "standing-1": "3164",
+    "standing-2": "3166",
+    "travelling-0": "3169",
+    "travelling-1": "3165",
+    "travelling-2": "3167"
+  },
+  "maxima": {
+    "corrector": 1.734723475976807e-18,
+    "distortion": 4.818295039688068e-16,
+    "guide": 1.982086912134806e-14,
+    "jacobian": 1.5178339813314012e-13,
+    "predictor": 8.673617379884035e-19,
+    "raw": 1.9807072648703183e-14,
+    "velocity": 2.4868995751603507e-14
+  },
+  "origins": "0e133ab2b8f4e6f00b4ac2f411dbf76b1460f49e563c65e9ea842d313a4dcf7d",
+  "reviewer": "402ae42fd8a1fdf1d1e65b76ba3b059208147017",
+  "scalar": "adb5a41ba952438f4f889891bb4d4ba2c4da7135cb448fb495422db799176c1a",
+  "schema": "m2c-b01-advective-archive-v1",
+  "sensitive_stages": {
+    "omit_gradient": 3080,
+    "omit_reference": 2052,
+    "reverse_distortion": 3080,
+    "transpose": 3080
+  },
+  "solver": "574a2d7805e4c27ea01bf6b3aaf247f452dfd903",
+  "source": "be97ec4678816ef4d8264563f4b84ce350d52beb572fb36b1a35889ad47f8975",
+  "stages": 3080,
+  "window": 40
+}
