@@ -40,7 +40,7 @@ def check_supports(tag, part, inventory, ticks, item):
             require(cut == int(ticks[t-1][1] != ticks[t-1][2]), "support close")
             require(faces == rates == (here if cut else full), "support coverage")
             require(vertices >= 3*faces and planes >= 3*vertices, "support inventory")
-            if full == 1536:
+            if full in (3*8**3, 3*16**3):
                 require(vertices == 4*faces and planes == 7*vertices, "product vertex contacts")
             for j, value in enumerate((cut, faces, vertices, planes, rates)):
                 count[j] += value
@@ -52,8 +52,8 @@ def check_supports(tag, part, inventory, ticks, item):
         require(max(item["polygon_rates"]) < item["swept"], "no reduction in derivative storage")
 
 
-def check(case, tag, part, supports=False):
-    require(tag in ORDER[case], "wrong variant")
+def check(case, tag, part, supports=False, *, order=None):
+    require(tag in (ORDER[case] if order is None else order), "wrong variant")
     # Both MPI variants use the exact same cuts, prediction and owner proofs.
     name = "local" if tag in ("shared", "incident") else tag
     trace, cuts, item = measure(case, name, part, local=True)
@@ -94,8 +94,8 @@ def check(case, tag, part, supports=False):
     return trace, cuts, item
 
 
-def compare(case, results):
-    require(list(results) == ORDER[case], "wrong launch order")
+def compare(case, results, *, order=None):
+    require(list(results) == (ORDER[case] if order is None else order), "wrong launch order")
     if len(results) == 2:
         (x, a, old), (y, b, new) = [results[t] for t in ("shared", "incident")]
         require(x == y, "different sweep trajectory")

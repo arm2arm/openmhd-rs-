@@ -103,6 +103,9 @@ jobs:
           earlier+=(--previous "$w/b01-cleaning-w56-20261215")
           python3 -B "$d/chain.py" "$w/b01-cleaning-w60-20261215" 60 --check "${earlier[@]}"
           python3 -B "$d/origin_archive.py" "$w/b01-origins-w60-20261215" --scalar "$w/b01-cleaning-w60-20261215" --after 56 --through 60 --check "${earlier[@]}"
+          earlier+=(--previous "$w/b01-cleaning-w60-20261215")
+          python3 -B "$d/chain.py" "$w/b01-cleaning-w64-20261215" 64 --check "${earlier[@]}"
+          python3 -B "$d/origin_archive.py" "$w/b01-origins-w64-20261215" --scalar "$w/b01-cleaning-w64-20261215" --after 60 --through 64 --check "${earlier[@]}"
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_origin.py -v
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_advective_archive.py -v
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_archive.py -v
@@ -172,6 +175,7 @@ jobs:
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_moment_faces.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_dyadic.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_incident_support.py -v
+      - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_incident_scale.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/potential/test_potential.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/potential/test_slurm.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/peers/test_peers.py -v
