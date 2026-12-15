@@ -253,6 +253,40 @@ impl Tile<'_> {
     }
 }
 
+/// Prepare only compact certificates, never complete decoded cells.
+/// The caller consumes both successes and errors at the original ordinal.
+/// Ranks with a skewed cut compute overflow rows on demand.
+#[derive(Default)]
+struct PreparedClips(BTreeMap<usize, Wire<Vec<u8>>>);
+
+impl PreparedClips {
+    fn fill(
+        owners: &[usize],
+        rank: usize,
+        first: usize,
+        team: Option<&RankTeam>,
+        clip: impl Fn(usize) -> Wire<Vec<u8>> + Sync + Send,
+    ) -> Self {
+        let indices: Vec<_> = owners
+            .iter()
+            .enumerate()
+            .filter_map(|(i, &r)| (r == rank).then_some(first + i))
+            .take(TILE)
+            .collect();
+        let packets = on_team(team, || {
+            crate::parallel::map_indexed(indices.len(), NonZeroUsize::MIN, |i| clip(indices[i]))
+        });
+        Self(indices.into_iter().zip(packets).collect())
+    }
+
+    fn packet(&self, owner: usize, clip: impl FnOnce(usize) -> Wire<Vec<u8>>) -> Wire<Vec<u8>> {
+        match self.0.get(&owner) {
+            Some(result) => result.clone(),
+            None => clip(owner),
+        }
+    }
+}
+
 impl OwnerClipping<'_> {
     fn local_prediction(
         &self,
@@ -261,13 +295,25 @@ impl OwnerClipping<'_> {
         rank: usize,
         layout: &dyn Exchange,
         team: Option<&RankTeam>,
+        schedule: LloydSchedule3,
     ) -> Wire<(LloydCentroids3, LloydCensus3)> {
         let ranks = layout.rank_count().get();
         let mut ledger = Ledger::default();
         let mut state = assembly::PeriodicAssembly::default();
         let mut indices = Vec::new();
+        let group = ranks.min(16);
+        let mut prepared = PreparedClips::default();
         for (k, placement) in owners.chunks(TILE).enumerate() {
             let start = k * TILE;
+            if schedule == LloydSchedule3::Prefetch && group > 1 && k % group == 0 {
+                let end = (start + group * TILE).min(owners.len());
+                prepared = PreparedClips::default();
+                if end - start > TILE {
+                    prepared = PreparedClips::fill(&owners[start..end], rank, start, team, |i| {
+                        self.certificate(i, epoch)
+                    });
+                }
+            }
             let tile = Tile {
                 epoch,
                 owners,
@@ -280,7 +326,7 @@ impl OwnerClipping<'_> {
                 layout,
                 layout.exchange(placement, &|i| {
                     let owner = start + i;
-                    let packet = self.certificate(owner, epoch)?;
+                    let packet = prepared.packet(owner, |i| self.certificate(i, epoch))?;
                     let (piece, _) = self.decode_certificate(owner, epoch, &packet)?;
                     let clip = Clip { piece, packet };
                     let summary = clip.summary(epoch, owner);
@@ -352,6 +398,14 @@ impl OwnerClipping<'_> {
     }
 }
 
+/// When a rank prepares its assigned clips. Both paths always
+/// consume them in the same 512-cell global tiles.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LloydSchedule3 {
+    InOrder,
+    Prefetch,
+}
+
 impl HalfSpaceOracle3 {
     /// Collective irregular Lloyd rebuild. Only summaries are global.
     /// An exact certificate is sent once per remote incident rank.
@@ -363,6 +417,28 @@ impl HalfSpaceOracle3 {
         layout: &dyn Exchange,
         team: Option<&RankTeam>,
     ) -> Wire<(LloydCentroids3, LloydCensus3)> {
+        Self::predict_local_scheduled(
+            domain,
+            sites,
+            owners,
+            rank,
+            layout,
+            team,
+            LloydSchedule3::InOrder,
+        )
+    }
+
+    /// The prefetch schedule uses up to one tile of compact packets
+    /// per rank, spanning at most 16 global tiles. No changes to the cut.
+    pub fn predict_local_scheduled(
+        domain: Domain3,
+        sites: &[Generator3],
+        owners: &[usize],
+        rank: usize,
+        layout: &dyn Exchange,
+        team: Option<&RankTeam>,
+        schedule: LloydSchedule3,
+    ) -> Wire<(LloydCentroids3, LloydCensus3)> {
         agree(
             layout,
             if rank < layout.rank_count().get() {
@@ -371,8 +447,12 @@ impl HalfSpaceOracle3 {
                 Err("invalid Lloyd rank".into())
             },
         )?;
-        match Self::with_clipping(domain, sites, owners, layout, MOMENT, |work, epoch| {
-            work.local_prediction(epoch, owners, rank, layout, team)
+        let tag = match schedule {
+            LloydSchedule3::InOrder => MOMENT,
+            LloydSchedule3::Prefetch => 0x564f_524f_434c_0004,
+        };
+        match Self::with_clipping(domain, sites, owners, layout, tag, |work, epoch| {
+            work.local_prediction(epoch, owners, rank, layout, team, schedule)
         })? {
             Prepared::Irregular(prediction) => Ok(prediction),
             Prepared::Product(regular) => Ok((regular.geometry().into(), LloydCensus3::default())),
@@ -399,6 +479,47 @@ mod tests {
         assert_eq!((cost.received, cost.imported), (0, 0));
     }
     #[test]
+    fn prefetch_bounds_work_and_defers_errors_to_their_rows() -> Wire<()> {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        let owners = vec![2; TILE * 2 + 1];
+        let count = AtomicUsize::new(0);
+        let prepare = |i: usize| {
+            count.fetch_add(1, Ordering::Relaxed);
+            if i == 2 * TILE + 1 {
+                Err("second".into())
+            } else if i == 2 * TILE + 12 {
+                Err("later".into())
+            } else {
+                Ok(i.to_le_bytes().to_vec())
+            }
+        };
+        let team = RankTeam::new(NonZeroUsize::new(2).unwrap())?;
+        let cache = PreparedClips::fill(&owners, 2, 2 * TILE, Some(&team), prepare);
+        assert_eq!(cache.0.len(), TILE);
+        assert_eq!(count.load(Ordering::Relaxed), TILE);
+        assert!(
+            PreparedClips::fill(&owners, 1, 2 * TILE, None, prepare)
+                .0
+                .is_empty()
+        );
+        for i in 2 * TILE..2 * TILE + owners.len() {
+            let result = cache.packet(i, prepare);
+            if i == 2 * TILE + 1 {
+                assert_eq!(result.unwrap_err(), "second")
+            } else if i == 2 * TILE + 12 {
+                assert_eq!(result.unwrap_err(), "later")
+            } else {
+                assert_eq!(result?, i.to_le_bytes())
+            }
+        }
+        assert_eq!(count.load(Ordering::Relaxed), owners.len());
+        let alternating: Vec<_> = (0..TILE * 2).map(|i| i % 2).collect();
+        let cache = PreparedClips::fill(&alternating, 1, TILE, None, prepare);
+        assert!(cache.0.keys().copied().eq((TILE + 1..3 * TILE).step_by(2)));
+        Ok(())
+    }
+
+    #[test]
     fn local_moments_match_both_clippers_and_keep_products() -> Wire<()> {
         let (domain, sites) = fixture();
         let layout = LocalLayout(NonZeroUsize::new(2).unwrap());
@@ -423,7 +544,8 @@ mod tests {
         let epoch = generation(domain, &sites, &owners);
         let cloud = mesh(IndexedPeriodicFaces3::new(domain, &sites))?;
         let light = cloud.clipping(false);
-        let (indexed, cost) = light.local_prediction(&epoch, &owners, 0, &layout, None)?;
+        let (indexed, cost) =
+            light.local_prediction(&epoch, &owners, 0, &layout, None, LloydSchedule3::InOrder)?;
         compare(&full, &indexed, cost);
         let (regular, cost) =
             HalfSpaceOracle3::predict_local_periodic(domain, &sites[..1], &[0], 0, &layout, None)?;

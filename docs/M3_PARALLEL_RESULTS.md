@@ -35,6 +35,14 @@ Four ranks measured 3.736 s. Single-rank runs were slower and used
 more memory. These timings isolate one Lloyd rebuild. Full-solver
 scaling with distributed accepted geometry remains open.
 
+The [scheduling comparison](../benchmarks/m4/moving-bins/owners/scaling/compact/PREFETCH.md)
+found an imbalance within each collective even though all eight
+ranks owned the same number of cells. Preparing up to 512 clips
+per rank ahead of the ordered exchange reduced the paired median
+from 6.582 to 3.330 s at 16³ with eight ranks. The other seven
+layouts showed no gain. This option is confined to the geometry
+example. The solver's exchange order and defaults are unchanged.
+
 ## Parallel work to complete M3
 
 M3 has one open roadmap item covering several code paths. The current

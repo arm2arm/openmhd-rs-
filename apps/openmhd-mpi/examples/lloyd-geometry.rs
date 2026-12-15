@@ -64,7 +64,7 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     layout.agree(args.join(" ").as_bytes())?;
     let [mode, side] = args.as_slice() else {
-        return Err("expected compact|local 8|16".into());
+        return Err("expected compact|local|prefetch 8|16".into());
     };
     let n = match side.as_str() {
         "8" => 8,
@@ -115,9 +115,15 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
                 0,
             )
         }
-        "local" => {
-            let (rows, c) = HalfSpaceOracle3::predict_local_periodic(
-                domain, &sites, &owners, rank, &layout, team,
+        "local" | "prefetch" => {
+            use moving_mesh::three_d::LloydSchedule3;
+            let schedule = if mode == "local" {
+                LloydSchedule3::InOrder
+            } else {
+                LloydSchedule3::Prefetch
+            };
+            let (rows, c) = HalfSpaceOracle3::predict_local_scheduled(
+                domain, &sites, &owners, rank, &layout, team, schedule,
             )?;
             (
                 rows,
@@ -140,6 +146,13 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
         write!(&mut key, "{x:02x}").unwrap()
     }
     let bytes = layout.bytes_received.get();
+    let counts = owners
+        .chunks(HalfSpaceOracle3::MAX_GENERATORS)
+        .map(|tile| tile.iter().filter(|&&r| r == rank).count().to_string())
+        .collect::<Vec<_>>()
+        .join(" ");
+    let calculated = layout.work.get();
+    println!("TILES {rank} {calculated} {counts}");
     println!(
         "GEOMETRY {mode} {n} {rank} {owned} {cells} {faces} {total} {imported} {body} {peer} {bytes} {elapsed} {rss} {key}"
     );
