@@ -216,12 +216,13 @@ impl MovingMetric {
     }
     pub(super) fn prepare(
         &self,
-        sim: &PeriodicMhd3,
+        sim: &window::Input<'_>,
         support: SupportedGeometry3,
         targets: Option<MetricOwners<'_>>,
         incident: Option<&stage::routing::Incident>,
     ) -> Result<Epoch> {
-        let end = Epoch::from_support_for(support, &sim.velocity, sim.methods, None, targets)?;
+        let end =
+            Epoch::from_support_for(support, sim.velocity, sim.params.methods, None, targets)?;
         if let Some(selected) = end.support.support_ordinals() {
             let faces = &incident.ok_or("no incident support route")?.ordinals;
             if selected != faces.as_slice() {
@@ -237,7 +238,7 @@ impl MovingMetric {
                 return Err("rounded endpoint changed the certified vertex supports".into());
             }
         } else {
-            sim.check_smooth_epoch(&end, self.indexed)?;
+            sim.epoch.check_path_successor(&end, self.indexed)?;
         }
         let a = self.epoch.support.geometry();
         let b = end.support.geometry();

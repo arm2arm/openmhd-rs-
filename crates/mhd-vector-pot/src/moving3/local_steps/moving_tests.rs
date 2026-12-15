@@ -1092,3 +1092,37 @@ fn compare_ordered_clock(split_gas: bool) -> Result<()> {
     assert!(resumed && closed && owned.is_finished());
     Ok(())
 }
+
+#[test]
+fn moving_window_replaces_opening_rows_with_the_new_epoch() -> Result<()> {
+    // An independent prescribed Heun step provides a different epoch, gauge,
+    // closure and rates. A stale input row can also change the following step.
+    let old = cloud(false, false)?;
+    let (mut reference, _) = PeriodicMhd3::from_checkpoint(&old.checkpoint_bytes(b"before")?)?;
+    let opening = window::Start::take(old)?;
+    let dt = DT / 4.;
+    reference.step(dt)?;
+    let end = window::Close {
+        epoch: Arc::clone(&reference.epoch),
+        state: reference.state.clone(),
+        closure: reference.closure.clone(),
+        staged: reference.staged.clone(),
+        time: reference.time,
+        origin: reference.origin,
+        gauge: reference.gauge_offset,
+    };
+    assert!(!Arc::ptr_eq(&opening.epoch, &end.epoch));
+    assert_ne!(end.gauge, [0.; 3]);
+    let mut rebuilt = opening.finish(end);
+    assert_eq!(
+        rebuilt.checkpoint_bytes(b"end")?,
+        reference.checkpoint_bytes(b"end")?
+    );
+    rebuilt.step(dt)?;
+    reference.step(dt)?;
+    assert_eq!(
+        rebuilt.checkpoint_bytes(b"next")?,
+        reference.checkpoint_bytes(b"next")?
+    );
+    Ok(())
+}

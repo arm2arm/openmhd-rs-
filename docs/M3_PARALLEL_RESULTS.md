@@ -124,6 +124,14 @@ on eight ranks. Slowest-rank time rose by 0.60–0.84% across the
 six pairs. Writing every tick cost 7,449,696 extra application bytes
 at eight ranks. Full images still appear during opening and recovery.
 
+The [mixed-window input comparison](../benchmarks/m4/moving-bins/owners/scaling/compact/WINDOW_INPUTS.md)
+released redundant opening state, rate and closure arrays after
+transferring their samples. With the same local rollback path, all
+17 REANA cases and 12 paired MPI runs agreed in physics, work and
+traffic. Median peak memory fell 1.04% on four ranks and 0.91% on
+eight. Wall time rose 0.88% and 1.37% respectively. The opening
+mesh epoch, accepted geometry and synchronized state remain global.
+
 ## Parallel work to complete M3
 
 M3 has one open roadmap item covering several code paths. The current

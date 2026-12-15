@@ -16,7 +16,7 @@ pub use owned::{BalancePolicy3, BalanceReport3, DistributedMovingSteps3, Migrati
 pub(super) const FORMAT: u64 = 0x4d34_4d56_0000_0001;
 
 struct Trial {
-    sim: PeriodicMhd3,
+    start: window::Start,
     h: Hierarchy,
     metric: MovingMetric,
     map: Option<CellMap>,
@@ -207,7 +207,7 @@ impl MovingSteps3 {
                             work.compute(|| Hierarchy::new(&sim, width, schedule))?;
                         startup = residual;
                         break Trial {
-                            sim,
+                            start: window::Start::take(sim)?,
                             h,
                             metric,
                             map: None,
@@ -250,8 +250,8 @@ impl MovingSteps3 {
             }
         }
         work.finish(opening, |p, t| p.opening = t);
-        let mut event = trial.h.advance_on(
-            &mut trial.sim,
+        let (mut event, closed) = trial.h.advance_on(
+            &trial.start.input(),
             Some(&mut trial.metric),
             ranks,
             transfers,
@@ -275,8 +275,8 @@ impl MovingSteps3 {
         event.projection_residual = event.projection_residual.max(startup);
         event.riemann_solves += restaging_solves;
         let max_gcl = trial.metric.max_gcl;
-        if event.synchronized {
-            self.parent = trial.sim.into();
+        if let Some(end) = closed {
+            self.parent = trial.start.finish(end).into();
         } else {
             self.active = Some(trial);
         }

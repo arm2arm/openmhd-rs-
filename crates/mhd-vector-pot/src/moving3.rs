@@ -155,6 +155,16 @@ pub struct Model3 {
     pub field_scale: f64,
 }
 
+impl Model3 {
+    fn advanced_gauge(&self, start: Vec3, dt: f64) -> Result<Vec3> {
+        let offset = axpy(start, dt, cross(self.reference_velocity, self.mean_field));
+        if !offset.iter().all(|x| x.is_finite()) {
+            return Err("nonfinite constant gauge offset".into());
+        }
+        Ok(offset)
+    }
+}
+
 /// Face donor for the advective part of the centroid potential rate.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum InductionTransport3 {
@@ -493,6 +503,14 @@ struct StageGeometry<'a> {
 }
 
 impl Epoch {
+    fn check_path_successor(&self, end: &Epoch, indexed: bool) -> Result<()> {
+        self.check_smooth_successor(end)?;
+        if indexed && !self.support.same_periodic_vertex_supports(&end.support)? {
+            return Err("rounded endpoint changed the certified vertex supports".into());
+        }
+        Ok(())
+    }
+
     fn stage_geometry(&self, side: DepartureSide3) -> StageGeometry<'_> {
         let magnetic = match (&self.incoming, side) {
             (Some(incoming), DepartureSide3::Past) => incoming,
@@ -2021,16 +2039,7 @@ impl PeriodicMhd3 {
     }
 
     fn check_smooth_epoch(&self, end: &Epoch, indexed: bool) -> Result<()> {
-        self.epoch.check_smooth_successor(end)?;
-        if indexed
-            && !self
-                .epoch
-                .support
-                .same_periodic_vertex_supports(&end.support)?
-        {
-            return Err("rounded endpoint changed the certified vertex supports".into());
-        }
-        Ok(())
+        self.epoch.check_path_successor(end, indexed)
     }
 
     fn step_observing<const FINITE_ENDPOINT: bool, T>(
@@ -2140,15 +2149,7 @@ impl PeriodicMhd3 {
     }
 
     fn gauge_offset_after(&self, dt: f64) -> Result<Vec3> {
-        let offset = axpy(
-            self.gauge_offset,
-            dt,
-            cross(self.model.reference_velocity, self.model.mean_field),
-        );
-        if !offset.iter().all(|x| x.is_finite()) {
-            return Err("nonfinite constant gauge offset".into());
-        }
-        Ok(offset)
+        self.model.advanced_gauge(self.gauge_offset, dt)
     }
 
     fn field_on_epoch(&self, epoch: &Epoch) -> Result<Vec<Vec3>> {
