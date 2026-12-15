@@ -429,6 +429,67 @@ mod tests {
     }
 
     #[test]
+    fn held_path_rejects_mismatched_clocks_and_restarts() -> Result<()> {
+        let hold = "fluid-spectral-g8p16-hold2";
+        for bad in [
+            "fixed-spectral-g8p16-hold2",
+            "advect-spectral-g8p8-sub2",
+            "fluid-linear-g8p16-hold2",
+            "fluid-spectral-g4p16-hold2",
+            "advect-spectral-g8p16",
+            "advect-spectral-g8p16-sub2-hold2",
+        ] {
+            assert!(smooth::Smooth::parse(bad).is_err());
+        }
+        assert!(run_smooth(hold, 1).is_err());
+        assert!(run_smooth("advect-spectral-g8p16-sub2", 1).is_err());
+        let mut law = Gravity::new("cic", 2)?;
+        law.method = hold.into();
+        let saved = law.pack(b"held");
+        for wrong in [
+            "fluid-spectral-g8p16-sub1",
+            "fluid-spectral-g8p16-sub2",
+            "advect-spectral-g8p16-hold2",
+        ] {
+            law.method = wrong.into();
+            assert!(law.unpack(&saved).is_err());
+        }
+        run_smooth(hold, 2)
+    }
+
+    #[test]
+    fn plane_advection_without_lloyd_still_uses_the_kicked_gas() -> Result<()> {
+        let advect = smooth::Smooth::parse("advect-spectral-g8p16-hold2")?;
+        let regular = smooth::Smooth::parse("fluid-spectral-g8p16-hold2")?;
+        let (a, _) = advect.initial(H / 2.)?;
+        let (b, _) = regular.initial(H / 2.)?;
+        let speed = |s: &AdaptiveSteps3| {
+            let state = s.synchronized();
+            let cell = &state.geometry().cells()[0];
+            (
+                state.generator_velocities()[&cell.generator.id][0],
+                state.primitives()[0].velocity[0],
+            )
+        };
+        let trial = |mut gas: AdaptiveSteps3, case: smooth::Smooth, method: &str| -> Result<_> {
+            let mut law = Gravity::new("cic", 2)?;
+            law.smooth = Some(case);
+            law.method = method.into();
+            law.flows = true;
+            let (_, mut dm) = case.initial(law.dt())?;
+            let mesh = ParticleMesh::new(case.force_side, 1.)?;
+            window(&mut gas, &mut dm, &mesh, "live", 0, Some(&law))?;
+            Ok(speed(&gas).0)
+        };
+        let u = speed(&a).1;
+        let v = trial(a, advect, "advect-spectral-g8p16-hold2")?;
+        let corrected = trial(b, regular, "fluid-spectral-g8p16-hold2")?;
+        assert!((v - u).abs() > 1e-8);
+        assert!((v - corrected).abs() > 1e-5);
+        Ok(())
+    }
+
+    #[test]
     fn kicked_wave_deforms_the_mesh_and_restarts() -> Result<()> {
         let method = "fluid-spectral-g8p16-sub2";
         let case = smooth::Smooth::parse(method)?;

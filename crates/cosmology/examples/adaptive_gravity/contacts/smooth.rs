@@ -14,13 +14,18 @@ pub(super) struct Smooth {
     pub(super) dm_side: usize,
     /// Registered hydro windows per force interval, or the legacy CFL schedule.
     pub(super) windows: Option<usize>,
+    /// Halve local caps without reopening the affine path at mid-interval.
+    pub(super) hold: bool,
     motion: MeshMotion3,
     speed: f64,
 }
 
 impl Smooth {
     pub(super) fn parse(case: &str) -> Result<Self> {
-        let (name, windows) = if let Some(name) = case.strip_suffix("-sub2") {
+        let hold = case.ends_with("-hold2");
+        let (name, windows) = if let Some(name) = case.strip_suffix("-hold2") {
+            (name, Some(1))
+        } else if let Some(name) = case.strip_suffix("-sub2") {
             (name, Some(2))
         } else if let Some(name) = case.strip_suffix("-sub1") {
             (name, Some(1))
@@ -40,11 +45,11 @@ impl Smooth {
             Some((f, "g8p16d16")) if windows.is_some() => (f, 8, 16, 16),
             _ => return Err("unregistered smooth grids".into()),
         };
-        if windows == Some(1)
+        if (windows == Some(1) || motion == "advect")
             && (gas_side != 8
                 || force_side != 16
                 || force != "spectral"
-                || !matches!(motion, "fluid" | "drift"))
+                || !matches!(motion, "fluid" | "advect" | "drift"))
         {
             return Err("unregistered fixed-cadence comparison".into());
         }
@@ -53,10 +58,10 @@ impl Smooth {
             "drift" => (0.125, MeshMotion3::Prescribed),
             // Same initial staging as drift. Reselect the plane speeds from
             // the kicked gas at the opening of each mixed hydro window.
-            "fluid" if windows.is_some() && force == "spectral" => (
+            "fluid" | "advect" if windows.is_some() && force == "spectral" => (
                 0.125,
                 MeshMotion3::Planes(LloydConfig3 {
-                    iterations: 1,
+                    iterations: if motion == "fluid" { 1 } else { 0 },
                     sound_speed_fraction: Some(0.1),
                 }),
             ),
@@ -71,6 +76,7 @@ impl Smooth {
         Ok(Self {
             speed,
             motion,
+            hold,
             windows,
             rule,
             gas_side,
@@ -83,13 +89,22 @@ impl Smooth {
         matches!(self.motion, MeshMotion3::Planes(_))
     }
 
+    pub(super) fn ticks_per_path(self) -> usize {
+        if self.hold { 8 } else { 4 }
+    }
+
     pub(super) fn initial(self, h: f64) -> Result<(AdaptiveSteps3, Vec<Particle>)> {
         // Compare H with two gas windows against H/2 with one. Both
         // keep the gas caps and plane velocity refresh at identical times.
-        if self.windows == Some(1) && h != H / 2. {
-            return Err("one mixed window requires the H/2 force interval".into());
+        let uncorrected = matches!(
+            self.motion,
+            MeshMotion3::Planes(LloydConfig3 { iterations: 0, .. })
+        );
+        if (self.windows == Some(1) || uncorrected) && h != H / 2. {
+            return Err("timing control requires the H/2 force interval".into());
         }
-        let h = h / self.windows.unwrap_or(1) as f64;
+        let path = h / self.windows.unwrap_or(1) as f64;
+        let h = if self.hold { 0.5 * path } else { path };
         let domain = Domain3 {
             anchor: [0.; 3],
             width: [1.; 3],
@@ -150,7 +165,7 @@ impl Smooth {
                 })
             },
         )?;
-        let gas = MovingSteps3::new(state, self.motion, 2. * H, h, LIMITS.max_owner_images)?
+        let gas = MovingSteps3::new(state, self.motion, 2. * H, path, LIMITS.max_owner_images)?
             .with_cell_step_caps(caps)?;
         Ok((AdaptiveSteps3::new(gas, 8, 17)?, particles))
     }

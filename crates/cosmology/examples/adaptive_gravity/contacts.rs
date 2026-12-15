@@ -196,7 +196,11 @@ fn window(
         return Err("unexpected hydro or force staging".into());
     }
     if let Some(case) = live.and_then(|law| law.smooth) {
-        if case.windows.is_some_and(|w| report.events.len() != 4 * w) {
+        let ticks = case.ticks_per_path();
+        if case
+            .windows
+            .is_some_and(|w| report.events.len() != ticks * w)
+        {
             return Err("wrong number of mixed hydro windows".into());
         }
         let mut mixed = 0;
@@ -217,9 +221,17 @@ fn window(
                     4 => (n, 3 * n, n),
                     _ => (0, 0, 0),
                 };
-                if e.synchronized != (phase == 4)
-                    || e.cells_per_bin != [n / 2, n / 2, 0, 0]
-                    || e.tick * 4 != e.ticks * phase as u32
+                let path_tick = j % ticks + 1;
+                let bins = if case.hold {
+                    [0, n / 2, n / 2, 0]
+                } else {
+                    [n / 2, n / 2, 0, 0]
+                };
+                if e.synchronized != (path_tick == ticks)
+                    || (tick.restaging_solves != 0) != (case.planes() && path_tick == 1)
+                    || e.cells_per_bin != bins
+                    || e.time != dt * (index as f64 + (j + 1) as f64 / report.events.len() as f64)
+                    || e.tick * ticks as u32 != e.ticks * path_tick as u32
                     || (
                         e.committed_cells,
                         e.committed_faces,
