@@ -1145,7 +1145,7 @@ impl PeriodicMhd3 {
         Self::from_material_integrals_with_methods(
             domain,
             sites,
-            velocity,
+            (velocity, None),
             model,
             CoupledMethods3::default(),
             initial,
@@ -1154,45 +1154,40 @@ impl PeriodicMhd3 {
 
     /// Initialize gas and magnetic energy with the same reconstruction used
     /// in subsequent stages. The material energy excludes magnetic energy.
+    /// Motion specifies the per-site velocities and an optional uniform
+    /// translation added separately. Resolved faces require the split form,
+    /// including an explicit zero for a stationary frame.
     pub fn from_material_integrals_with_methods(
         domain: Domain3,
         sites: &[Generator3],
-        velocity: BTreeMap<CellId, Vec3>,
+        motion: (BTreeMap<CellId, Vec3>, Option<Vec3>),
         model: Model3,
         methods: CoupledMethods3,
         initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellMaterial3>,
     ) -> Result<Self> {
-        Self::assemble_catalog(
-            domain,
-            sites,
-            (velocity, None),
-            model,
-            methods,
-            None,
-            |epoch| {
-                let geometry = epoch.support.geometry();
-                let material = (0..geometry.cells().len())
-                    .map(|i| initial(geometry, geometry.cell_ref(i)?))
-                    .collect::<Result<Vec<_>>>()?;
-                let field =
-                    epoch.magnetic_field(model.mean_field, material.iter().map(|s| s.potential))?;
-                let state = material
-                    .into_iter()
-                    .zip(geometry.cells())
-                    .zip(&field)
-                    .map(|((s, cell), &b)| {
-                        let mut conserved = s.gas_conserved;
-                        conserved[4] += 0.5 * cell.volume * dot(b, b);
-                        CellState3 {
-                            conserved,
-                            potential: s.potential,
-                            phi: s.phi,
-                        }
-                    })
-                    .collect();
-                Ok((state, field))
-            },
-        )
+        Self::assemble_catalog(domain, sites, motion, model, methods, None, |epoch| {
+            let geometry = epoch.support.geometry();
+            let material = (0..geometry.cells().len())
+                .map(|i| initial(geometry, geometry.cell_ref(i)?))
+                .collect::<Result<Vec<_>>>()?;
+            let field =
+                epoch.magnetic_field(model.mean_field, material.iter().map(|s| s.potential))?;
+            let state = material
+                .into_iter()
+                .zip(geometry.cells())
+                .zip(&field)
+                .map(|((s, cell), &b)| {
+                    let mut conserved = s.gas_conserved;
+                    conserved[4] += 0.5 * cell.volume * dot(b, b);
+                    CellState3 {
+                        conserved,
+                        potential: s.potential,
+                        phi: s.phi,
+                    }
+                })
+                .collect();
+            Ok((state, field))
+        })
     }
 
     fn assemble(

@@ -20,7 +20,8 @@ Set the centroid potential amplitude to 0.001, initial φ to zero, gas
 velocity to (0.2, −0.1, 0.05) and imposed B to (0.2, 0.1, −0.3).
 Initialize the total energy with the stored field on each actual
 cell. Use the periodic metric shared-face curl, resolved limiters and
-the default screened induction correction. Fix the two affine motions
+the default screened induction correction. Specify zero uniform mesh
+translation separately from the site deformation velocities. Fix the two affine motions
 over a macro interval of 0.1. Use the existing guarded event clock.
 
 ## Order and failure conditions
@@ -53,3 +54,11 @@ threads and 16 GiB. Allow 30 minutes for the clock and 12 hours per
 physical branch. Keep each release conditional on prior checks. This
 experiment makes no claim about an arbitrary number of moving sites,
 state-dependent motion, the full-period waves or MPI.
+
+## Preflight history
+
+At `75e92216` the material test failed on nnewl2 and REANA because
+resolved limiters require a separate uniform mesh velocity. The dependent
+clock never started. The corrected input passes the zero vector explicitly.
+The unsplit case remains a rejection test. All physical inputs and
+thresholds are unchanged.

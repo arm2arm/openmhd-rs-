@@ -172,18 +172,17 @@ fn material_default_matches_explicit_methods_and_metric_restart() {
         |g, i| f.cell(g, i),
     )
     .unwrap();
-    let build = |methods| {
+    let build = |methods, translation| {
         PeriodicMhd3::from_material_integrals_with_methods(
             domain(),
             &s,
-            flow(&s),
+            (flow(&s), translation),
             f.model().unwrap(),
             methods,
             |g, i| f.cell(g, i),
         )
-        .unwrap()
     };
-    let original = build(CoupledMethods3::default());
+    let original = build(CoupledMethods3::default(), None).unwrap();
     let tag = b"test material";
     assert_eq!(
         base.checkpoint_bytes(tag).unwrap(),
@@ -194,7 +193,10 @@ fn material_default_matches_explicit_methods_and_metric_restart() {
         face: FaceReconstruction3::LimitedLinearResolvedLimiters,
         ..CoupledMethods3::default()
     };
-    let metric = build(methods);
+    assert!(
+        matches!(build(methods, None), Err(e) if e.to_string().contains("requires split translation"))
+    );
+    let metric = build(methods, Some([0.; 3])).unwrap();
     assert_ne!(metric.field(), base.field());
     let mut mean = [0.; 3];
     for (i, c) in metric.geometry().cells().iter().enumerate() {
@@ -213,6 +215,7 @@ fn material_default_matches_explicit_methods_and_metric_restart() {
     let bytes = metric.checkpoint_bytes(tag).unwrap();
     let (resumed, metadata) = PeriodicMhd3::from_checkpoint(&bytes).unwrap();
     assert_eq!(metadata, tag);
+    assert_eq!(resumed.prescribed_translation(), Some([0.; 3]));
     assert_eq!(resumed.magnetic_reconstruction(), methods.magnetic);
     assert_eq!(resumed.face_reconstruction(), methods.face);
     assert_eq!(resumed.checkpoint_bytes(tag).unwrap(), bytes);

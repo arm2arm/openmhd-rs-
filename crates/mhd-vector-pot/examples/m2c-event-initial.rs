@@ -155,7 +155,7 @@ fn main() -> Result<()> {
     let sim = PeriodicMhd3::from_material_integrals_with_methods(
         catalog.domain,
         &catalog.generators,
-        velocity.clone(),
+        (velocity.clone(), two_contacts.then_some([0.; 3])),
         model,
         methods,
         |g, owner| fields.cell(g, owner),
