@@ -134,7 +134,10 @@ impl Ledger {
             self.cost.moment_bytes += bytes.len();
             self.cost.global_cells += 1;
             self.volume.add(volume);
-            if !work.supported {
+            // The complete-coordinate predictor returns all rows. A
+            // distributed trial instead gets its own checked centroids
+            // from finish_local. Global ordinals are not local slots.
+            if !work.supported && work.order().is_none() {
                 self.rows.push((work.generators[owner], centroid));
             }
         }
@@ -161,6 +164,7 @@ type LocalPieces = (Ledger, Vec<usize>, assembly::PeriodicAssembly);
 /// Only a missing in-range support in a digest-checked producer packet
 /// can trigger a broader search. A damaged envelope is a hard failure.
 fn needs_sites(
+    format: u64,
     order: &indexed::SiteOrder,
     epoch: &[u8; 32],
     owner: usize,
@@ -168,7 +172,7 @@ fn needs_sites(
     summary: &[u8],
 ) -> Wire<bool> {
     let mut m = Decoder::new(unseal(summary, MOMENT)?);
-    let mut d = Decoder::new(unseal(packet, FORMAT)?);
+    let mut d = Decoder::new(unseal(packet, format)?);
     if m.bytes()? != epoch
         || m.usize()? != owner
         || m.bytes()? != digest(&[packet])
@@ -449,7 +453,14 @@ impl OwnerClipping<'_> {
                     let mut missing = false;
                     for (i, body) in tile.receive(&incoming)?.into_iter().enumerate() {
                         if let Some(packet) = body {
-                            missing |= needs_sites(order, epoch, start + i, packet, &rows[i])?;
+                            missing |= needs_sites(
+                                self.format(),
+                                order,
+                                epoch,
+                                start + i,
+                                packet,
+                                &rows[i],
+                            )?;
                         }
                     }
                     Ok(missing)
@@ -514,6 +525,56 @@ pub enum LloydSchedule3 {
 }
 
 impl HalfSpaceOracle3 {
+    /// Only the checked cells enter a Lloyd correction. Use the same
+    /// compact defining triples as the complete-coordinate predictor.
+    /// No derivative or vertex support catalogue survives this trial.
+    pub(in crate::three_d) fn predict_narrow_periodic(
+        domain: Domain3,
+        epoch: [u8; 32],
+        directory: &[(CellId, usize)],
+        sites: &[Generator3],
+        layout: &impl mhd_parallel::layout::Layout,
+        team: Option<&RankTeam>,
+    ) -> Wire<(LloydCentroids3, LloydCensus3, usize, bool)> {
+        let owners: Vec<_> = directory.iter().map(|&(_, r)| r).collect();
+        let key = digest(&[b"compact-lloyd-trial-v1", &epoch]);
+        for retry in [false, true] {
+            let (cloud, generation) = if retry {
+                let key = digest(&[b"wide-lloyd-retry-v1", &key]);
+                Self::distributed_index(domain, key, directory, sites, layout)?
+            } else {
+                Self::narrow_index(domain, key, directory, sites, layout)?
+            };
+            let work = cloud.clipping(false);
+            let Some((ledger, indices, state)) = work.local_exchange(
+                &generation,
+                &owners,
+                layout.rank(),
+                layout,
+                team,
+                LloydSchedule3::InOrder,
+            )?
+            else {
+                continue;
+            };
+            let (cells, faces) = agree(
+                layout,
+                on_team(team, || {
+                    mesh(state.finish_local(&indices, work.length, None))
+                }),
+            )?;
+            let (_, mut cost) = agree(layout, ledger.finish(domain))?;
+            cost.local_cells = cells.len();
+            cost.incident_faces = faces.len();
+            let rows = cells
+                .into_iter()
+                .map(|c| (c.generator, c.centroid_offset))
+                .collect();
+            return Ok((LloydCentroids3 { rows }, cost, work.generators.len(), retry));
+        }
+        Err("unexpected wide Lloyd retry".into())
+    }
+
     /// Collective irregular Lloyd rebuild. Only summaries are global.
     /// An exact certificate is sent once per remote incident rank.
     pub fn predict_local_periodic(
@@ -687,18 +748,44 @@ mod tests {
             total: sites.len(),
             probe: true,
         };
-        assert!(!needs_sites(&order, &epoch, 0, &clip.packet, &row)?);
+        assert!(!needs_sites(FORMAT, &order, &epoch, 0, &clip.packet, &row)?);
+        let compact = cloud.clipping(false);
+        let packed = compact.certificate(0, &epoch)?;
+        let (piece, _) = compact.decode_certificate(0, &epoch, &packed)?;
+        let packed = Clip {
+            packet: packed,
+            piece,
+        };
+        let stamp = packed.summary(&epoch, 0);
+        assert!(packed.packet.len() < clip.packet.len());
+        assert!(!needs_sites(
+            PREDICTION,
+            &order,
+            &epoch,
+            0,
+            &packed.packet,
+            &stamp
+        )?);
+        assert!(needs_sites(FORMAT, &order, &epoch, 0, &packed.packet, &stamp).is_err());
         order.global.remove(peer);
-        assert!(needs_sites(&order, &epoch, 0, &clip.packet, &row)?);
-        assert!(needs_sites(&order, &[46; 32], 0, &clip.packet, &row).is_err());
-        assert!(needs_sites(&order, &epoch, 1, &clip.packet, &row).is_err());
+        assert!(needs_sites(
+            PREDICTION,
+            &order,
+            &epoch,
+            0,
+            &packed.packet,
+            &stamp
+        )?);
+        assert!(needs_sites(FORMAT, &order, &epoch, 0, &clip.packet, &row)?);
+        assert!(needs_sites(FORMAT, &order, &[46; 32], 0, &clip.packet, &row).is_err());
+        assert!(needs_sites(FORMAT, &order, &epoch, 1, &clip.packet, &row).is_err());
         let mut damaged = clip.packet.clone();
         damaged[55] ^= 1;
-        assert!(needs_sites(&order, &epoch, 0, &damaged, &row).is_err());
+        assert!(needs_sites(FORMAT, &order, &epoch, 0, &damaged, &row).is_err());
         let other = work.certificate(1, &epoch)?;
-        assert!(needs_sites(&order, &epoch, 0, &other, &row).is_err());
+        assert!(needs_sites(FORMAT, &order, &epoch, 0, &other, &row).is_err());
         order.global.remove(0);
-        assert!(needs_sites(&order, &epoch, 0, &clip.packet, &row).is_err());
+        assert!(needs_sites(FORMAT, &order, &epoch, 0, &clip.packet, &row).is_err());
         let layout = LocalLayout(NonZeroUsize::MIN);
         assert!(retry_tile(&layout, 0, true)?);
         assert!(!retry_tile(&layout, 0, false)?);

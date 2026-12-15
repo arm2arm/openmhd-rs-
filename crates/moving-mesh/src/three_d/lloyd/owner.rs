@@ -131,14 +131,10 @@ pub fn predict_owner_lloyd_velocities3<L: Reductions>(
             &updated
         };
         key = digest(&[&key, &(iteration as u64).to_le_bytes()]);
-        let (geometry, cost, stored, retried) = HalfSpaceOracle3::build_narrow_supported_periodic(
-            domain, key, &directory, sites, layout, team,
-        )
-        .map_err(LloydError3::Layout)?;
-        let same = geometry
-            .owned_cells()
-            .map(|(i, c)| (i, c.generator))
-            .eq(local.iter().copied().zip(sites.iter().copied()));
+        let (geometry, cost, stored, retried) =
+            HalfSpaceOracle3::predict_narrow_periodic(domain, key, &directory, sites, layout, team)
+                .map_err(LloydError3::Layout)?;
+        let same = geometry.rows().iter().map(|(g, _)| g).eq(sites.iter());
         agree(
             layout,
             if same {
@@ -160,7 +156,7 @@ pub fn predict_owner_lloyd_velocities3<L: Reductions>(
                     correct(
                         domain,
                         sites[j],
-                        geometry.cells[j].centroid_offset,
+                        geometry.rows()[j].1,
                         advected[j],
                         gas[j],
                         dt,
