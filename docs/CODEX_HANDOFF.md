@@ -51,6 +51,18 @@ closes the independent exposure check for this one 69-cell path. Keep
 the three refinement histories and the original decision. Larger
 irregular meshes with repeated changes need new independent witnesses.
 
+## Mixed-clock polygon derivatives, 15 December 2026 UTC
+
+The opt-in [incident support path](../benchmarks/m4/moving-bins/owners/scaling/compact/INCIDENT_SUPPORT.md)
+at `b67b59d9ca` passed two 16-tick serial comparisons and the pending
+two-to-four rank restart. Use the corrected runner at `3e522f8209`.
+The four common closes still rebuild a complete support catalogue.
+Keep the defaults. The payload stayed unchanged on both problems.
+Next separate the remote metric samples needed by the magnetic fits
+from the full polygon geometry. Retain the independent route check,
+full parent support check across ranks and byte-exact restart gate.
+The site directory, common state and rollback image remain open in M3.
+
 ## Mixed-clock volume sweeps, 15 December 2026 UTC
 
 The opt-in [distributed volume solve](../benchmarks/m4/moving-bins/owners/scaling/compact/DYADIC.md)
