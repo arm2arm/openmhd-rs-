@@ -2868,3 +2868,14 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **01:04:33 · Codex (user, in this session, approximate UTC)**
 
 > which jobs are running on reana: **omh-ph-508ca553-twin-workspace.1** [private REANA workflow link redacted]
+
+**01:25:02 · Codex (user, in this session, approximate UTC)**
+
+> what rests are skipped:&#x20;
+>
+> | Release-scale tests | ⚪ 10 intentionally skipped |
+> | ------------------- | -------------------------- |
+
+**01:30:07 · Codex (user, in this session, approximate UTC)**
+
+> go ahead untill goal is reached
