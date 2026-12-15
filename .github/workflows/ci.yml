@@ -181,6 +181,7 @@ jobs:
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_moment_faces.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_field_mean.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_mean_scaling.py -v
+      - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_gas_fold.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_dyadic.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_incident_support.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_incident_scale.py -v
