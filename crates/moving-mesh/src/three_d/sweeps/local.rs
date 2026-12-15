@@ -12,6 +12,8 @@ use mhd_parallel::{
 use std::collections::BTreeMap;
 
 mod endpoint;
+mod retained;
+pub use retained::RetainedSweep3;
 mod exchange;
 mod graph;
 use endpoint::Endpoint;
@@ -149,10 +151,7 @@ impl<'a, L: Reductions> LocalSweeps3<'a, L> {
                 .owned_cells()
                 .map(|(i, _)| i)
                 .eq((0..owners.len()).filter(|&i| owners[i] == rank))
-            && start
-                .owned_cells()
-                .map(|(i, c)| (i, c.generator.id))
-                .eq(end.owned_cells().map(|(i, c)| (i, c.generator.id)));
+            && start.owned_cells().eq(end.owned_cells());
         check(layout, valid)?;
         let same = predictor || start.trajectory == end.trajectory;
         layout
@@ -193,15 +192,15 @@ impl<'a, L: Reductions> LocalSweeps3<'a, L> {
                     },
                 });
                 valid &= b.ordinals == pair && b.endpoints[stage].replace(j).is_none();
-                if let Some(flux) = flux {
+                if let Some((area, flux)) = flux {
                     b.row.raw += dt * (fraction * flux);
-                    b.row.weight += fraction * (f.area / area_scale);
+                    b.row.weight += fraction * (area / area_scale);
                     valid &= b.row.raw.is_finite() && b.row.weight.is_finite() && b.row.weight > 0.;
                 }
             }
         }
         check(layout, valid)?;
-        let ordinals: Vec<_> = start.cells.iter().map(|&(i, _)| i).collect();
+        let ordinals: Vec<_> = start.cells.iter().map(|&(i, ..)| i).collect();
         let plan = LocalSupportedGeometry3::subscriptions(
             ordinals.iter().copied(),
             owners,
@@ -221,7 +220,7 @@ impl<'a, L: Reductions> LocalSweeps3<'a, L> {
             .cells
             .iter()
             .zip(&end.cells)
-            .map(|((_, a), (_, b))| [a.volume, b.volume])
+            .map(|(&(_, _, a), &(_, _, b))| [a, b])
             .collect();
         let mut scales: Vec<_> = volumes.iter().map(|[a, b]| a + b).collect();
         for b in bonds.values().filter(|b| b.active()) {
@@ -241,7 +240,7 @@ impl<'a, L: Reductions> LocalSweeps3<'a, L> {
         let bound = 128. * f64::EPSILON * exact::sum(layout, scales.into_iter())?;
         let mut identity = [0i64; 2];
         if rank == owners[0] {
-            let id = start.cells[0].1.generator.id.entity();
+            let id = start.cells[0].1.entity();
             identity = [id.namespace() as i64, id.counter() as i64];
         }
         // Exactly one contributor. Signed words preserve all 64 bits.
@@ -260,7 +259,7 @@ impl<'a, L: Reductions> LocalSweeps3<'a, L> {
             predictor,
             generation,
             bonds,
-            owners: start.cells.iter().map(|(_, c)| c.generator.id).collect(),
+            owners: start.cells.iter().map(|&(_, id, _)| id).collect(),
             component: ComponentSweep3 {
                 anchor,
                 count: owners.len(),

@@ -518,6 +518,28 @@ impl PathStart {
             smooth_cutoff: start.magnetic.has_smooth_sample_cutoff(),
         })
     }
+    fn check(&self, next: &Epoch) -> Result<()> {
+        let mesh = next.support.geometry();
+        if self.path.domain() != mesh.domain() {
+            return Err("domain changed on smooth path".into());
+        }
+        if self
+            .path
+            .sites()
+            .iter()
+            .map(|g| g.id)
+            .ne(mesh.cells().iter().map(|c| c.generator.id))
+        {
+            return Err("cell owners changed on smooth path".into());
+        }
+        if !self.keys.matches(
+            next.magnetic.samples(),
+            self.smooth_cutoff && next.magnetic.has_smooth_sample_cutoff(),
+        ) {
+            return Err("quadratic fit support changed on smooth path".into());
+        }
+        Ok(())
+    }
 }
 
 impl Epoch {
@@ -527,12 +549,14 @@ impl Epoch {
     fn check_smooth_successor(&self, next: &Epoch, window: Option<&PathStart>) -> Result<()> {
         let old = self.support.geometry();
         let new = next.support.geometry();
-        if old.domain() != new.domain() || window.is_some_and(|s| s.path.domain() != new.domain()) {
+        if old.domain() != new.domain() {
             return Err("domain changed on smooth path".into());
         }
-        let ids = || new.cells().iter().map(|c| c.generator.id);
-        if old.cells().iter().map(|c| c.generator.id).ne(ids())
-            || window.is_some_and(|s| s.path.sites().iter().map(|g| g.id).ne(ids()))
+        if old
+            .cells()
+            .iter()
+            .map(|c| c.generator.id)
+            .ne(new.cells().iter().map(|c| c.generator.id))
         {
             return Err("cell owners changed on smooth path".into());
         }
@@ -544,16 +568,13 @@ impl Epoch {
         {
             return Err("face keys changed on smooth path".into());
         }
-        let smooth = next.magnetic.has_smooth_sample_cutoff();
-        let samples = next.magnetic.samples();
-        let same = match window {
-            Some(start) => start.keys.matches(samples, smooth && start.smooth_cutoff),
-            None => self
-                .magnetic
-                .samples()
-                .same_stencils(samples, smooth && self.magnetic.has_smooth_sample_cutoff()),
-        };
-        if !same {
+        if let Some(start) = window {
+            return start.check(next);
+        }
+        if !self.magnetic.samples().same_stencils(
+            next.magnetic.samples(),
+            next.magnetic.has_smooth_sample_cutoff() && self.magnetic.has_smooth_sample_cutoff(),
+        ) {
             return Err("quadratic fit support changed on smooth path".into());
         }
         Ok(())

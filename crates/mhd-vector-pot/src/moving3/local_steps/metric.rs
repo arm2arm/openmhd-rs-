@@ -4,6 +4,7 @@
 //! would leave a spurious pressure force in a uniform flow on a rotating face.
 use super::*;
 mod support;
+use support::Endpoint;
 
 /// Only numbers survive the communicator call. The mesh epochs and transport
 /// are borrowed for one tick, including after a change of ownership.
@@ -32,7 +33,7 @@ pub(super) trait SweepTransport {
     ) -> Result<(SupportedGeometry3, ClipCensus3)>;
     fn heun(
         &self,
-        start: &Epoch,
+        start: &MovingMetric,
         end: &Epoch,
         dt: f64,
         owners: &[usize],
@@ -66,25 +67,32 @@ impl<L: parallel::reduction::Reductions> SweepTransport for L {
 
     fn heun(
         &self,
-        start: &Epoch,
+        start: &MovingMetric,
         end: &Epoch,
         dt: f64,
         owners: &[usize],
         incident: &stage::routing::Incident,
     ) -> Result<OwnerSweep> {
-        let mesh = start.support.geometry();
-        let ledger = sweeps::LocalSweeps3::heun_incident(
-            mesh,
-            start.magnetic.rates.cells_and_faces(),
-            end.support.geometry(),
-            end.stage_geometry(DepartureSide3::Past)
-                .magnetic
-                .rates
-                .cells_and_faces(),
-            dt,
-            owners,
-            self,
-        )?;
+        let mesh = end.support.geometry();
+        let new = end
+            .stage_geometry(DepartureSide3::Past)
+            .magnetic
+            .rates
+            .cells_and_faces();
+        let ledger = match &start.epoch {
+            Endpoint::Live(old) => sweeps::LocalSweeps3::heun_incident(
+                old.support.geometry(),
+                old.magnetic.rates.cells_and_faces(),
+                mesh,
+                new,
+                dt,
+                owners,
+                self,
+            )?,
+            Endpoint::Retained(old) => {
+                sweeps::LocalSweeps3::heun_retained(old, &end.support, new, dt, owners, self)?
+            }
+        };
         let faces = ledger.faces();
         if faces.len() != incident.ordinals.len() {
             return Err("wrong local sweep count".into());
@@ -187,10 +195,8 @@ impl Sample {
 }
 
 pub(super) struct MovingMetric {
-    pub(super) epoch: Arc<Epoch>,
+    epoch: Endpoint,
     indexed: bool,
-    // Previous lifted supports for newly subscribed faces only.
-    incoming: BTreeMap<usize, Vec<u8>>,
     pub(super) synchronous_planes: bool,
     integrals: Vec<Measure>,
     samples: Vec<Sample>,
@@ -204,9 +210,8 @@ impl MovingMetric {
             .map(|j| Sample::new(&sim.epoch, &sim.staged, &sim.closure, j, None))
             .collect::<Result<_>>()?;
         Ok(Self {
-            epoch: Arc::clone(&sim.epoch),
+            epoch: Endpoint::Live(Arc::clone(&sim.epoch)),
             indexed,
-            incoming: BTreeMap::new(),
             synchronous_planes,
             integrals: vec![Measure::default(); n],
             samples,
@@ -228,16 +233,47 @@ impl MovingMetric {
         let end =
             Epoch::from_support_for(support, sim.velocity, sim.params.methods, None, targets)?;
         let origin = sim.origin()?;
-        self.epoch.check_smooth_successor(&end, Some(origin))?;
-        self.check_supports(&end.support, incident)?;
-        let a = self.epoch.support.geometry();
         let b = end.support.geometry();
-        if a.faces().len() != b.faces().len() {
-            return Err("moving face count changed inside a bin".into());
+        if let Some(selected) = end.support.support_ordinals() {
+            if selected
+                != incident
+                    .ok_or("no incident support route")?
+                    .ordinals
+                    .as_slice()
+            {
+                return Err("support and flux routes disagree".into());
+            }
         }
-        for (x, y) in a.faces().iter().zip(b.faces()) {
-            if x.key != y.key || x.left != y.left || x.right != y.right {
-                return Err("moving face incidence changed inside a bin".into());
+        match &self.epoch {
+            Endpoint::Live(previous) => {
+                previous.check_smooth_successor(&end, Some(origin))?;
+                let a = previous.support.geometry();
+                if a.faces().len() != b.faces().len()
+                    || a.faces()
+                        .iter()
+                        .zip(b.faces())
+                        .any(|(x, y)| x.left != y.left || x.right != y.right)
+                {
+                    return Err("moving face incidence changed inside a bin".into());
+                }
+                if self.indexed {
+                    let same = match end.support.support_ordinals() {
+                        Some(ids) => previous
+                            .support
+                            .same_incident_vertex_supports(&end.support, ids)?,
+                        None => previous
+                            .support
+                            .same_periodic_vertex_supports(&end.support)?,
+                    };
+                    if !same {
+                        return Err("rounded endpoint changed the certified vertex supports".into());
+                    }
+                }
+            }
+            Endpoint::Retained(_) => {
+                // The collective Heun ledger checks the previous face keys,
+                // lifted vertices and incidence before using any measure.
+                origin.check(&end)?;
             }
         }
         Ok(end)
@@ -250,16 +286,17 @@ impl MovingMetric {
         incident: Option<&stage::routing::Incident>,
         owned: Option<&OwnerSweep>,
     ) -> Result<()> {
-        let a = self.epoch.support.geometry();
         let b = end.support.geometry();
+        let previous = &self.epoch;
         let shared;
         let defect = if let Some(local) = owned {
             shared = None;
             local.max_gcl
         } else {
+            let epoch = previous.live()?;
             let sweep = SharedSweeps3::heun(
-                a,
-                self.epoch.magnetic.rates.cells_and_faces(),
+                epoch.support.geometry(),
+                epoch.magnetic.rates.cells_and_faces(),
                 b,
                 end.stage_geometry(DepartureSide3::Past)
                     .magnetic
@@ -276,20 +313,26 @@ impl MovingMetric {
         }
         self.max_gcl = self.max_gcl.max(defect);
         let mut apply = |s: usize, j: usize| -> Result<()> {
-            let x = &a.faces()[j];
             let y = &b.faces()[j];
+            let (area, normal) = match previous {
+                Endpoint::Live(old) => {
+                    let x = &old.support.geometry().faces()[j];
+                    (x.area, x.normal)
+                }
+                Endpoint::Retained(old) => old.measure(s, j)?,
+            };
             let measure = &mut self.integrals[s];
             measure.volume += if let Some(local) = owned {
                 local.volumes[s]
             } else {
                 let face = shared
                     .as_ref()
-                    .and_then(|ledger| ledger.faces().get(&x.key))
+                    .and_then(|ledger| ledger.faces().get(&y.key))
                     .ok_or("missing local face sweep")?;
                 face.raw + face.correction
             };
             measure.area = axpy(
-                axpy(measure.area, 0.5 * dt * x.area, x.normal),
+                axpy(measure.area, 0.5 * dt * area, normal),
                 0.5 * dt * y.area,
                 y.normal,
             );
@@ -300,12 +343,11 @@ impl MovingMetric {
                 apply(s, j)?;
             }
         } else {
-            for j in 0..a.faces().len() {
+            for j in 0..b.faces().len() {
                 apply(j, j)?;
             }
         }
-        self.epoch = Arc::new(end);
-        self.incoming.clear();
+        self.epoch = Endpoint::Live(Arc::new(end));
         Ok(())
     }
 
@@ -317,7 +359,8 @@ impl MovingMetric {
         s: usize,
         stencil: Option<&stage::stencil::Stencil>,
     ) -> Result<()> {
-        self.samples[s] = Sample::new(&self.epoch, rates, closure, j, stencil)?;
+        let sample = Sample::new(self.live()?, rates, closure, j, stencil)?;
+        self.samples[s] = sample;
         Ok(())
     }
 

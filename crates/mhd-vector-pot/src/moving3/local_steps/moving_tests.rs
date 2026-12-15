@@ -1081,6 +1081,10 @@ fn compare_ordered_clock(split_gas: bool) -> Result<()> {
         );
         assert_eq!(p.moment_faces, p.support_faces);
         assert_eq!(p.incident_supports, !step.event.synchronized);
+        assert_eq!(
+            owned.retained_sweep_storage(),
+            (!step.event.synchronized).then_some([64, 192])
+        );
         let b = owned.checkpoint_bytes(b"ordered-mean")?;
         assert_eq!(b, serial.checkpoint_bytes(b"ordered-mean")?);
         if !resumed && serial.pending_cells() > 0 {
@@ -1184,5 +1188,25 @@ fn opening_sites_keep_the_original_lift_across_multiple_wraps() -> Result<()> {
         path.endpoints(&velocity, 1.),
         Err(MeshStepError3::VelocityCatalogMismatch)
     );
+    Ok(())
+}
+
+#[test]
+fn retired_sweep_releases_geometry_and_operators() -> Result<()> {
+    let old = cloud(false, true)?;
+    let epoch = Arc::downgrade(&old.epoch);
+    let support = Arc::downgrade(&old.epoch.support);
+    let samples = Arc::downgrade(old.epoch.magnetic.shared_samples());
+    let mut metric = MovingMetric::new(&old, true, false)?;
+    let owners = vec![0; old.geometry().cells().len()];
+    let counts = [owners.len(), old.geometry().faces().len()];
+    drop(old);
+    assert!(support.upgrade().is_some());
+    metric.retire(&owners, 0)?;
+    assert_eq!(metric.sweep_storage(), Some(counts));
+    assert!(metric.live().is_err());
+    assert!(epoch.upgrade().is_none());
+    assert!(samples.upgrade().is_none());
+    assert!(support.upgrade().is_none());
     Ok(())
 }

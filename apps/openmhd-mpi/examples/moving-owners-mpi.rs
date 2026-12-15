@@ -574,6 +574,16 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 }
             }
         }
+        if incident_supports {
+            let Driver::Parallel(run) = &driver else {
+                return Err("no retained sweep session".into());
+            };
+            let expected = (!report.event.synchronized)
+                .then_some([run.local_cells(), run.local_face_samples()]);
+            if run.retained_sweep_storage() != expected {
+                return Err("retained sweep does not match local cell and face counts".into());
+            }
+        }
         if LOCAL {
             let Driver::Parallel(run) = &driver else {
                 return Err("no parallel session".into());

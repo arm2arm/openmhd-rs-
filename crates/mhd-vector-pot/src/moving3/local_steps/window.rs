@@ -71,7 +71,7 @@ impl Input<'_> {
     pub(super) fn stage(&self, moving: Option<&metric::MovingMetric>) -> Result<Arc<Epoch>> {
         match (self.geometry, moving) {
             (Geometry::Stationary(epoch), None) => Ok(Arc::clone(epoch)),
-            (Geometry::Moving(_), Some(path)) => Ok(Arc::clone(&path.epoch)),
+            (Geometry::Moving(_), Some(path)) => Ok(Arc::clone(path.live()?)),
             _ => Err("inconsistent window geometry".into()),
         }
     }
