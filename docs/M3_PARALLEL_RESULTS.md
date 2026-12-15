@@ -132,6 +132,13 @@ traffic. Median peak memory fell 1.04% on four ranks and 0.91% on
 eight. Wall time rose 0.88% and 1.37% respectively. The opening
 mesh epoch, accepted geometry and synchronized state remain global.
 
+After the [first drift](../benchmarks/m4/moving-bins/owners/scaling/compact/OPENING_SUPPORT.md), the trial releases obsolete
+operators while keeping the original mesh support, stencils,
+cutoff rule and velocities. All 17 REANA cases and 12 two-node
+MPI runs matched their controls. With local rollback on 16³ the
+median peak memory fell 12.29% on four ranks and 12.64% on eight.
+Wall time increased 1.57% and 3.21%.
+
 ## Parallel work to complete M3
 
 M3 has one open roadmap item covering several code paths. The current

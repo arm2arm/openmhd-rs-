@@ -14,8 +14,9 @@ support and the original smooth-cutoff rule.
 The [receipts](reana.json.gz) cover the same 17 cases as the previous
 build. All physical histories, work and application traffic agreed.
 The four new compressed files preserve the single-rank endpoints for
-4³, 8³ and 16³ and the pending 4³ state. Each completed trajectory matched the native image from
-its own serial build. The pending file resumed from two ranks to four. Comparisons between builds validate the separate executable
+4³, 8³ and 16³ and the pending 4³ state. Each completed trajectory matched
+the native image from its own serial build. The pending file resumed
+from two ranks to four. Comparisons validate the separate executable
 digests and both file seals. The 16³ file matches in all 688,594
 remaining bytes. No file is rewritten to permit a restart.
 
@@ -38,7 +39,10 @@ The 4³ irregular rejection probe on eight ranks increased from
 47,464 to 47,876 KiB. Timings on shared workers varied. These
 observations do not establish an inter-node speedup. The complete
 accepted geometry, magnetic stencils and synchronized state are
-still held on each rank. Two-node repeats are pending.
+still held on each rank. The [two-node measurements](../../../benchmarks/m4/moving-bins/owners/scaling/compact/OPENING_SUPPORT.md)
+and [raw records](slurm.json.gz) include three pairs per layout on
+nnewl2. Local rollback reduced the median peak by 12.29% and 12.64%
+with four and eight ranks. Wall time rose 1.57% and 3.21%.
 
 Replay the checks from the repository root with Python 3.12.
 
