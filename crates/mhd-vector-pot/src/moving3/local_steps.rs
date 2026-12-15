@@ -570,7 +570,10 @@ impl Hierarchy {
                 transport,
                 Some((
                     _,
-                    Delivery::Synchronized | Delivery::CompactLloyd | Delivery::OwnerProofs
+                    Delivery::Synchronized
+                        | Delivery::CompactLloyd
+                        | Delivery::OwnerProofs
+                        | Delivery::LocalLloyd
                 ))
             )
             && sim.methods.magnetic == MagneticReconstruction3::Topological;
@@ -582,6 +585,7 @@ impl Hierarchy {
                     | Delivery::Synchronized
                     | Delivery::CompactLloyd
                     | Delivery::OwnerProofs
+                    | Delivery::LocalLloyd
             ))
         );
         let local_linear = local_potential || matches!(transport, Some((_, Delivery::Linear)));

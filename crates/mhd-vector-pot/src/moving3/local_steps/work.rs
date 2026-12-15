@@ -20,6 +20,13 @@ pub struct MovingProfile3 {
     /// the delivery framing and count each body once.
     pub prediction_clips: usize,
     pub prediction_bytes: usize,
+    /// Sum over irregular Lloyd builds. Counts describe the finished
+    /// temporary catalogues before disposal, excluding the parent.
+    pub lloyd_cells: usize,
+    pub lloyd_faces: usize,
+    pub lloyd_global_faces: usize,
+    pub lloyd_imports: usize,
+    pub lloyd_received: usize,
     pub path_checks: usize,
     pub path_bytes: usize,
     /// Rebuild the moving geometry, operators and swept measures.

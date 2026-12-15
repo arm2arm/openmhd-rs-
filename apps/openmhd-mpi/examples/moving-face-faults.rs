@@ -27,6 +27,9 @@ enum Fault {
     SyncGeneration,
     Prediction,
     StalePrediction,
+    PeerDamage,
+    PeerMissing,
+    PeerSource,
     Clip,
     Path,
     History,
@@ -76,6 +79,20 @@ impl Layout for Check<'_> {
     }
     fn agree(&self, bytes: &[u8]) -> StdResult<(), String> {
         self.real.agree(bytes)
+    }
+    fn peer_messages(&self, out: &[Vec<u8>]) -> StdResult<Vec<Vec<u8>>, String> {
+        let mut input = self.real.peer_messages(out)?;
+        if self.rank() == 0 {
+            if let Some(i) = input.iter().position(|b| !b.is_empty()) {
+                match self.fault.get() {
+                    Fault::PeerDamage => *input[i].last_mut().unwrap() ^= 1,
+                    Fault::PeerMissing => input[i].clear(),
+                    Fault::PeerSource => input.swap(0, i),
+                    _ => (),
+                }
+            }
+        }
+        Ok(input)
     }
     fn peer_halos(&self) -> bool {
         self.real.peer_halos()
@@ -164,13 +181,15 @@ impl Layout for Check<'_> {
                     }
                 }
                 const PREDICTION: u64 = 0x564f_524f_434c_0002;
-                if first[16..24] == PREDICTION.to_le_bytes() {
+                const LOCAL: u64 = 0x564f_524f_434c_0003;
+                let kind = u64::from_le_bytes(first[16..24].try_into().unwrap());
+                if matches!(kind, PREDICTION | LOCAL) {
                     match self.fault.get() {
                         Fault::Prediction => *first.last_mut().unwrap() ^= 1,
                         Fault::StalePrediction => {
-                            let mut body = mhd_io::unseal(first, PREDICTION)?.to_vec();
+                            let mut body = mhd_io::unseal(first, kind)?.to_vec();
                             body[8] ^= 1;
-                            *first = mhd_io::seal(PREDICTION, &body);
+                            *first = mhd_io::seal(kind, &body);
                         }
                         _ => (),
                     }
@@ -394,12 +413,14 @@ fn check_fits(layout: &Check<'_>, linear: bool, potential: bool) -> Result<()> {
     Ok(())
 }
 
-fn check_compact(layout: &Check<'_>, owner_proofs: bool) -> Result<()> {
+fn check_compact(layout: &Check<'_>, owner_proofs: bool, local: bool) -> Result<()> {
     let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
     let parent = serial.checkpoint_bytes(&[])?;
     let restore = || MovingSteps3::from_checkpoint(&parent).map(|p| p.0);
     let initial = restore()?;
-    let mismatch = if owner_proofs && layout.rank() == 0 {
+    let mismatch = if local && layout.rank() == 0 {
+        initial.distribute_local_lloyd(layout, None)
+    } else if local || (owner_proofs && layout.rank() == 0) {
         initial.distribute_owner_proofs(layout, None)
     } else if owner_proofs || layout.rank() == 0 {
         initial.distribute_compact_lloyd(layout, None)
@@ -409,17 +430,23 @@ fn check_compact(layout: &Check<'_>, owner_proofs: bool) -> Result<()> {
     if mismatch.is_ok() {
         return Err("accepted inconsistent prediction modes".into());
     }
-    let mut run = if owner_proofs {
+    let mut run = if local {
+        restore()?.distribute_local_lloyd(layout, None)?
+    } else if owner_proofs {
         restore()?.distribute_owner_proofs(layout, None)?
     } else {
         restore()?.distribute_compact_lloyd(layout, None)?
     };
-    for fault in [
+    let mut faults = vec![
         Fault::Prediction,
         Fault::StalePrediction,
         Fault::Path,
         Fault::Clip,
-    ] {
+    ];
+    if local {
+        faults.extend([Fault::PeerDamage, Fault::PeerMissing, Fault::PeerSource]);
+    }
+    for fault in faults {
         layout.fault.set(fault);
         let rejected = run.advance_profiled(Some(&layout.real.team)).is_err();
         layout.fault.set(Fault::None);
@@ -431,6 +458,11 @@ fn check_compact(layout: &Check<'_>, owner_proofs: bool) -> Result<()> {
     let (event, p) = run.advance_profiled(Some(&layout.real.team))?;
     if p.prediction_clips != 128
         || p.path_checks != 64
+        || (local
+            && (p.lloyd_cells != p.local_predictions
+                || p.lloyd_faces >= p.lloyd_global_faces
+                || p.lloyd_imports == 0
+                || p.lloyd_received == 0))
         || (owner_proofs && p.path_bytes != 33 * layout.ranks().get())
         || p.clipping.owners != 64
         || event != serial.advance()?
@@ -438,7 +470,13 @@ fn check_compact(layout: &Check<'_>, owner_proofs: bool) -> Result<()> {
     {
         return Err("compact prediction retry changed the pending checkpoint".into());
     }
-    let mode = if owner_proofs { "PROOFS" } else { "COMPACT" };
+    let mode = if local {
+        "LOCAL"
+    } else if owner_proofs {
+        "PROOFS"
+    } else {
+        "COMPACT"
+    };
     println!(
         "{mode} {} mismatch checksum generation path drift rollback retry",
         layout.rank()
@@ -711,8 +749,9 @@ fn main() {
     let run = || -> Result<()> {
         layout.agree(case.as_bytes())?;
         match case.as_str() {
-            "compact-lloyd" => check_compact(&layout,false),
-            "owner-proofs"=>check_compact(&layout,true),
+            "compact-lloyd" => check_compact(&layout,false,false),
+            "owner-proofs"=>check_compact(&layout,true,false),
+            "local-lloyd"=>check_compact(&layout,true,true),
             "sync-rows" => check_synchronized(&layout),
             "clip" => check_clipping(&layout),
             "window" => check_opening(&layout),
@@ -721,7 +760,7 @@ fn main() {
             "potential" => check_fits(&layout, true, true),
             "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs or direct peers".into()),
+            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd or direct peers".into()),
         }
     };
     if let Err(e) = run() {
