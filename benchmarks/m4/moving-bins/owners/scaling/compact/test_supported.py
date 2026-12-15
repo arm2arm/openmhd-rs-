@@ -1,0 +1,63 @@
+"""Replay paired supported geometry measurements and exercise corrupted records."""
+import json
+from pathlib import Path
+import unittest
+
+from supported import SOURCE, sha, summarize, verify
+
+HERE = Path(__file__).resolve().parent
+DATA = (HERE / "../../../../../../tests/reference/m3_supported_geometry").resolve() / SOURCE[:10]
+
+
+class SupportedGeometry(unittest.TestCase):
+    def setUp(self):
+        path = DATA / "matrix.json"
+        self.assertEqual(sha(path), "f81793d43c78006cbf22b9ff148a4e497db38dc768d47b84e4f0b0e58a7a4b4f")
+        self.raw = json.loads(path.read_bytes())
+        self.rows = self.raw["records"]
+        self.cases = {r["case"]: r for r in self.rows}
+
+    def test_paired_results(self):
+        self.assertEqual(self.raw["build"], 4292)
+        self.assertEqual(self.raw["features"], ["large-geometry-budget"])
+        self.assertEqual(self.raw["runner"], "8c2387b9f6f2b40192723f2fbc344a511dac677f")
+        self.assertEqual(self.raw["launch"], sha(HERE/"supported.sh"))
+        self.assertEqual(self.rows[0]["verifier"], sha(HERE/"supported.py"))
+        self.assertEqual({r["job"] for r in self.rows}, set(range(4293, 4303)))
+        self.assertEqual(self.raw["summary"], summarize(self.rows))
+        self.assertEqual(sum(r["cells"] == 0 for r in self.cases["product 1 4 1"]["rows"]), 3)
+
+    def test_wrong_owner_or_extra_byte(self):
+        case = self.cases["irregular 16 8 1"]
+        row = case["rows"][0]
+        for field in ("rank", "cells", "body", "received", "peer"):
+            row[field] += 1
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verify(case)
+            row[field] -= 1
+
+    def test_product_and_idle_supports(self):
+        case = self.cases["product 1 4 1"]
+        for row in case["rows"]:
+            row["supports"] += 1
+            with self.subTest(rank=row["rank"]), self.assertRaises(ValueError):
+                verify(case)
+            row["supports"] -= 1
+
+    def test_hybrid_mismatch(self):
+        case = self.cases["irregular 8 4 2"]
+        case["rows"][1]["supports"] -= 1
+        with self.assertRaisesRegex(ValueError, "hybrid inventory"):
+            summarize(self.rows)
+
+    def test_binding_and_completeness(self):
+        case = self.cases["irregular 8 4 2"]
+        case["rows"][1]["cpus"] = case["rows"][0]["cpus"]
+        with self.assertRaisesRegex(ValueError, "binding"):
+            verify(case)
+        with self.assertRaisesRegex(ValueError, "incomplete matrix"):
+            summarize(self.rows[:-1])
+
+
+if __name__ == "__main__":
+    unittest.main()
