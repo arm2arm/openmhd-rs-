@@ -1,4 +1,5 @@
 """Analytic gas fluxes, geometric conservation, and coupled stage controls."""
+from fractions import Fraction
 import unittest
 
 import numpy as np
@@ -12,13 +13,17 @@ from test_physical_flux import primitive, state, vector
 
 
 def analytic(q, n, w):
+    # Compute the analytic flux on the represented inputs as rationals.
+    # In a large uniform boost the two normal speeds almost cancel.
+    exact = np.vectorize(lambda x: Fraction.from_float(float(x)), otypes=[object])
+    q, n, w = map(exact, (q, n, w))
     rho, v, p, b = q[0, 0], q[0, 1:4], q[0, 4], q[0, 5:]
-    pressure = p+.5*b@b
-    u = p*1.5+.5*(rho*(v@v)+b@b)
+    pressure = p+(b@b)/2
+    u = (3*p+rho*(v@v)+b@b)/2
     vn = v@n[0]
     speed = vn-w[0]@n[0]
     momentum = rho*speed*v+pressure*n[0]-(b@n[0])*b
-    return np.array([[rho*speed, *momentum, u*speed+vn*pressure-(v@b)*(b@n[0])]])
+    return np.array([[rho*speed, *momentum, u*speed+vn*pressure-(v@b)*(b@n[0])]], dtype=float)
 
 
 class GasTests(unittest.TestCase):
