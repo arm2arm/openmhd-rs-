@@ -97,7 +97,7 @@ def measure(case, tag, part, *, owner_proofs=False, local=False):
                     and all(0 <= float(x) < math.inf for x in body[9:]+drift[8:]), "timing")
             total += float(body[9])
             here, proofs, clips, size, paths, verdicts = map(int, body[3:9])
-            if case != "small" and (tick + offset) % 4 == 0:
+            if CASES[case][0] == 4 and (tick + offset) % 4 == 0:
                 require((here, proofs, clips, paths, verdicts) ==
                         (128//ranks, 64//ranks, 128, 64, messages*33) and size > 0, "prediction coverage")
             else:
