@@ -49,6 +49,19 @@ def compare(case, label, packets, ticks):
 
 
 def compare_start(case, label, packets, ticks):
+    result = measure_start(case, label, packets, ticks)
+    for method in ("svd", "ordered"):
+        require_sensitive(result[method])
+    return result
+
+
+def require_sensitive(result):
+    require(all(result["distinguishes"][k] for k in ("omit_divergence", "omit_damping")),
+            "insensitive to missing divergence or damping")
+
+
+def measure_start(case, label, packets, ticks):
+    """Report W1 controls even when the registered sensitivity check fails."""
     require(type(case["window"]) is int and case["window"] == 1 and case["parent"] is None,
             "only W1 starts from the catalogue")
     return _compare(case, label, packets, ticks, True)
@@ -80,8 +93,8 @@ def _compare(case, label, packets, ticks, initial):
         result = (reduce_start if initial else reduce_rows)(rows, case["intervals"])
         require([[r["first"], r["last"]] for r in rows] == [r[:2] for r in ticks],
                 "different native ticks")
-        require(all(result["distinguishes"][k] for k in ("omit_divergence", "omit_damping")),
-                "insensitive to missing divergence or damping")
+        if not initial:
+            require_sensitive(result)
         controls.append(result)
     require(controls[0]["distinguishes"] == controls[1]["distinguishes"], "control disagreement")
     for a, b in zip(left["intervals"], right["intervals"], strict=True):

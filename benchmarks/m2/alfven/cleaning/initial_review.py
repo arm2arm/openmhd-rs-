@@ -75,8 +75,17 @@ def audit_stage(directory, cases, label, mode, output):
 
 
 def verify_frame(output, label, n, case, frame, parent):
+    from chain import require_sensitive
+
+    decision, terminal = measure_frame(output, label, n, case, frame, parent)
+    for method in ("svd", "ordered"):
+        require_sensitive(decision["scalar"][method])
+    return decision, terminal
+
+
+def measure_frame(output, label, n, case, frame, parent):
     """Repeat the two scalar reductions and the lifted-origin calculation from the compact files."""
-    from chain import compare as standard, compare_start
+    from chain import compare as standard, measure_start
     from early import STRICT, check_state
     from prefix import recorder_signature
 
@@ -88,7 +97,7 @@ def verify_frame(output, label, n, case, frame, parent):
     require(original["window"] == n and original["checkpoint"]["sha256"] == case["checkpoint"]
             and original["native_sha256"] == case["native"], "registered native history")
     ticks = original["intervals"]
-    scalar = (compare_start if n == 1 else standard)(case, label, [svd, ordered], ticks)
+    scalar = (measure_start if n == 1 else standard)(case, label, [svd, ordered], ticks)
     hashes = svd["record"]["hashes"]
     require(record["case"] == case and record["label"] == label and record["window"] == n
             and record["recorder"] == hashes and record["clock"] == original["clock"], "origin identity")

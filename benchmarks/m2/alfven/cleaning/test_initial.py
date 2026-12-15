@@ -53,6 +53,16 @@ class StrictWaves(unittest.TestCase):
         with self.assertRaises(ValueError):
             totals([float("nan"), 0.], rows)
 
+    def test_preserve_insensitive_start(self):
+        from chain import require_sensitive
+
+        for missing in ("omit_divergence", "omit_damping"):
+            flags = {"omit_divergence": True, "omit_damping": True}
+            require_sensitive(dict(distinguishes=flags))
+            flags[missing] = False
+            with self.assertRaisesRegex(ValueError, "insensitive"):
+                require_sensitive(dict(distinguishes=flags))
+
     def test_registered_mode(self):
         for n in range(1, 10):
             case = dict(window=n, parent=None if n == 1 else "a"*64)
