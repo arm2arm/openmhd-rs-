@@ -55,21 +55,37 @@ fn compare(n: usize, shear: bool) {
         let w1 = prescribed_motion_rates3(h, &velocity, [0.; 3]).unwrap();
         let mut max_area = 0_f64;
         let mut max_flux = 0_f64;
+        let mut max_speed = 0_f64;
         for (u, w, v, z) in [(a, &r0, g, &w0), (b, &r1, h, &w1)] {
             assert_eq!(u.faces().len(), v.faces().len());
             for (j, (f, k)) in u.faces().iter().zip(v.faces()).enumerate() {
                 let left = w.face(u.face_ref(j).unwrap()).unwrap();
                 let right = z.face(v.face_ref(j).unwrap()).unwrap();
                 assert_eq!(f.key, k.key);
-                assert_eq!(left.normal_speed, right.normal_speed);
-                assert_eq!(
-                    left.volume_flux.to_bits(),
-                    (f.area * right.normal_speed).to_bits()
-                );
-                assert_eq!(
-                    right.volume_flux.to_bits(),
-                    (k.area * left.normal_speed).to_bits()
-                );
+                // The exact face speed is the plane midpoint speed for
+                // separable axis motion. The independent polygon moment
+                // can move its rounded centroid off that plane. Recompute
+                // that term from the negative incidence in the other cell.
+                let axis = f.normal.iter().position(|v| v.abs() == 1.).unwrap();
+                assert_eq!(f.normal, k.normal);
+                let l = velocity[&u.cells()[f.left as usize].generator.id][axis];
+                let neighbor = f.right.unwrap() as usize;
+                let r = velocity[&u.cells()[neighbor].generator.id][axis];
+                let analytic = 0.5 * (l + r) * f.normal[axis];
+                assert_eq!(left.normal_speed, analytic);
+                let shift = v.cells()[neighbor]
+                    .incidences
+                    .iter()
+                    .find(|row| row.face as usize == j && row.sign < 0)
+                    .unwrap()
+                    .chart_translation;
+                let half = -0.5 * shift[axis];
+                let skew = k.centroid_offset[axis] - half;
+                let rederived = analytic + (0.5 * (l - r) / half.abs()) * skew;
+                assert_eq!(right.normal_speed, rederived);
+                max_speed = max_speed.max((right.normal_speed - analytic).abs());
+                assert_eq!(left.volume_flux, f.area * analytic);
+                assert_eq!(right.volume_flux, k.area * rederived);
                 max_area = max_area.max((f.area - k.area).abs() / f.area);
                 max_flux = max_flux
                     .max((left.volume_flux - right.volume_flux).abs() * dt * sites.len() as f64);
@@ -98,8 +114,9 @@ fn compare(n: usize, shear: bool) {
             }
         }
         eprintln!(
-            "independent {n} area {max_area:e} flux {max_flux:e} swept {max_sweep:e} unequal_raw {raw_bits}"
+            "independent {n} area {max_area:e} speed {max_speed:e} flux {max_flux:e} swept {max_sweep:e} unequal_raw {raw_bits}"
         );
+        assert!(max_speed <= 8. * f64::EPSILON * 0.0625);
         assert!(max_area <= 8. * f64::EPSILON && max_flux <= 8. * f64::EPSILON);
         assert!(max_sweep <= 1e-12);
     }
