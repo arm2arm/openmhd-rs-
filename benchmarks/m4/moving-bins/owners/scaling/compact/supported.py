@@ -6,6 +6,7 @@ import sys
 from geometry_sample import require, sha
 
 SOURCE = "6973b5e660a81349a8f37419e72f7506c36f96ee"
+DIRECT = "4435e77a66ebf8e19ca46f32a26f5c1ad2f80388"
 CASES = (
     "irregular 8 1 1",
     "product 1 4 1",
@@ -18,6 +19,7 @@ CASES = (
     "irregular 16 4 1",
     "irregular 16 8 1",
 )
+DIRECT_CASES = CASES + ("product 16 8 1", "product 16 4 2")
 FIELDS = ("cells", "faces", "total", "supports", "imported", "body", "peer",
           "received", "control", "ns", "control_ns")
 
@@ -41,7 +43,8 @@ def scan(folder, kind, side, ranks, workers, job):
 
 
 def verify(case):
-    require(case["source"] == SOURCE and case["case"] in CASES, "campaign")
+    require((case["source"] == SOURCE and case["case"] in CASES) or
+            (case["source"] == DIRECT and case["case"] in DIRECT_CASES), "campaign")
     kind, *dims = case["case"].split()
     side, ranks, workers = map(int, dims)
     n = side**3
@@ -77,8 +80,10 @@ def verify(case):
 
 
 def summarize(records):
-    require(sorted(r["case"] for r in records) == sorted(CASES), "incomplete matrix")
-    require(len({r["job"] for r in records}) == len(CASES) and
+    require(len({r["source"] for r in records}) == 1, "source identity")
+    expected = DIRECT_CASES if records[0]["source"] == DIRECT else CASES
+    require(sorted(r["case"] for r in records) == sorted(expected), "incomplete matrix")
+    require(len({r["job"] for r in records}) == len(expected) and
             len({(r["binary"], r["verifier"]) for r in records}) == 1, "build or job identity")
     result = {r["case"]: verify(r) for r in records}
     previous, faces = {}, {}
@@ -89,6 +94,18 @@ def summarize(records):
         rows = [tuple(r[k] for k in FIELDS if not k.endswith("ns")) for r in record["rows"]]
         require(previous.setdefault((kind, side, ranks), rows) == rows, "hybrid inventory")
     return result
+
+
+def compare(previous, current):
+    """Match both catalogues across builds, excluding timing and placement."""
+    for records, source in ((previous, SOURCE), (current, DIRECT)):
+        require(all(r["source"] == source for r in records), "trial order")
+        summarize(records)
+    now = {r["case"]: r["rows"] for r in current}
+    for record in previous:
+        for old, new in zip(record["rows"], now[record["case"]], strict=True):
+            require(all(old[k] == new[k] for k in FIELDS if not k.endswith("ns")),
+                    "changed count or traffic between builds")
 
 
 if __name__ == "__main__":

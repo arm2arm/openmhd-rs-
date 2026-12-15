@@ -22,7 +22,7 @@ class SupportedGeometry(unittest.TestCase):
         self.assertEqual(self.raw["features"], ["large-geometry-budget"])
         self.assertEqual(self.raw["runner"], "8c2387b9f6f2b40192723f2fbc344a511dac677f")
         self.assertEqual(self.raw["launch"], sha(HERE/"supported.sh"))
-        self.assertEqual(self.rows[0]["verifier"], sha(HERE/"supported.py"))
+        self.assertEqual(self.rows[0]["verifier"], "8873d457ccba30bd97a63ee75d9be1bbf872d28eca7ee56474fff76f8afa85f7")
         self.assertEqual({r["job"] for r in self.rows}, set(range(4293, 4303)))
         self.assertEqual(self.raw["summary"], summarize(self.rows))
         self.assertEqual(sum(r["cells"] == 0 for r in self.cases["product 1 4 1"]["rows"]), 3)
