@@ -50,15 +50,22 @@ def coefficients(owner, arm, area, volume):
     return transposed[owner, slot, 1:] * (weights/h[owner])[:, None]
 
 
-def motion(position, offset, volume, generator, boost, left, right, image, counts, vertices, *, turns=None):
-    """Integrate affine bisector speed times the moment arm using triangle edge midpoints."""
-    n, m = len(volume), len(left)
-    require(np.all(volume > 0) and np.all(counts >= 3) and counts.sum() == len(vertices)
-            and all(np.isfinite(x).all() for x in (position, offset, volume, generator, boost, vertices)),
-            "finite mesh and stage gas volumes")
-    d = position[right] - position[left] + image
-    length = np.linalg.norm(d, axis=1)
-    require(np.all(length > 0), "coincident bisector generators")
+@dataclass
+class Surface:
+    face: np.ndarray
+    v0: np.ndarray
+    v1: np.ndarray
+    v2: np.ndarray
+    tri: np.ndarray
+    area: np.ndarray
+    centroid: np.ndarray
+    recovered: int
+
+
+def surface(position, left, right, image, counts, vertices, turns):
+    m = len(left)
+    require(np.all(counts >= 3) and counts.sum() == len(vertices) and np.isfinite(vertices).all(),
+            "positive polygon inventory")
     face = np.repeat(np.arange(m), counts)
     center = accumulate(face, vertices, m) / counts[:, None]
     v0 = center[face]
@@ -81,6 +88,21 @@ def motion(position, offset, volume, generator, boost, left, right, image, count
         area = accumulate(face, tri, m)
     require(np.all(area > 0) and np.isfinite(area).all(), "lost positive-area polygon")
     centroid = accumulate(face, tri[:, None]*(v0+v1+v2), m)/(3.*area[:, None])
+    return Surface(face, v0, v1, v2, tri, area, centroid, len(missing))
+
+
+def motion(position, offset, volume, generator, boost, left, right, image, counts, vertices, *, turns=None):
+    """Integrate affine bisector speed times the moment arm using triangle edge midpoints."""
+    n, m = len(volume), len(left)
+    require(np.all(volume > 0)
+            and all(np.isfinite(x).all() for x in (position, offset, volume, generator, boost)),
+            "finite mesh and stage gas volumes")
+    d = position[right] - position[left] + image
+    length = np.linalg.norm(d, axis=1)
+    require(np.all(length > 0), "coincident bisector generators")
+    fan = surface(position, left, right, image, counts, vertices, turns)
+    face, tri, area, centroid = fan.face, fan.tri, fan.area, fan.centroid
+    v0, v1, v2 = fan.v0, fan.v1, fan.v2
     relative = generator[left] - generator[right]
     constant = dot(d, generator[right])
     volume_flux = np.zeros(m)
@@ -100,7 +122,7 @@ def motion(position, offset, volume, generator, boost, left, right, image, count
     weight = np.tile(area, 2)
     resolved = weight > 64.*np.finfo(float).eps*np.cbrt(np.minimum(volume[owner], volume[peer]))**2
     return Faces(owner, peer, arm, other, resolved, velocity, coefficients(owner, arm, weight, volume),
-                 len(missing))
+                 fan.recovered)
 
 
 def slopes(points, volume, potential):
