@@ -56,7 +56,7 @@ def geometry(stream, index, owners, lookup, velocities, boost):
     left, right = np.asarray(left), np.asarray(right)
     images = np.asarray(images)+turns[right]-turns[left]
     mesh = motion(cells[:, :3], cells[:, 3:6], cells[:, 6], velocities, boost,
-                  left, right, images, np.asarray(counts), vertices)
+                  left, right, images, np.asarray(counts), vertices, turns=turns)
     return cells[:, :3]+cells[:, 3:6], cells[:, 6], cells[:, 7:], mesh
 
 
@@ -108,7 +108,7 @@ def run(directory, label, output):
             print("FIRST_PAIR", label, next(stream))
             return
         rows = list(stream)
-    report = dict(label=label, window=40, job=os.environ.get("SLURM_JOB_ID"),
+    report = dict(schema="m2c-b01-donor-v2", label=label, window=40, job=os.environ.get("SLURM_JOB_ID"),
                   reference=sha(summary), rows=rows)
     with output.open("xb") as f:
         f.write(gzip.compress(json.dumps(report, sort_keys=True, allow_nan=False).encode(), mtime=0))

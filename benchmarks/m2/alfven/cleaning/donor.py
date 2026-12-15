@@ -28,6 +28,7 @@ class Faces:
     resolved: np.ndarray
     velocity: np.ndarray
     coefficients: np.ndarray
+    recovered: int
 
 
 def coefficients(owner, arm, area, volume):
@@ -49,7 +50,7 @@ def coefficients(owner, arm, area, volume):
     return transposed[owner, slot, 1:] * (weights/h[owner])[:, None]
 
 
-def motion(position, offset, volume, generator, boost, left, right, image, counts, vertices):
+def motion(position, offset, volume, generator, boost, left, right, image, counts, vertices, *, turns=None):
     """Integrate affine bisector speed times the moment arm using triangle edge midpoints."""
     n, m = len(volume), len(left)
     require(np.all(volume > 0) and np.all(counts >= 3) and counts.sum() == len(vertices)
@@ -67,7 +68,18 @@ def motion(position, offset, volume, generator, boost, left, right, image, count
     v2 = vertices[following]
     tri = .5*np.linalg.norm(np.cross(v1-v0, v2-v0), axis=1)
     area = accumulate(face, tri, m)
-    require(np.all(area > 0), "lost positive-area polygon")
+    # A rounded center can also give spurious area to a collapsed
+    # polygon. Check an anchored fan independently of the center.
+    a = vertices - vertices[(np.cumsum(counts)-counts)[face]]
+    anchored = accumulate(face, np.linalg.norm(np.cross(a, a[following]), axis=1), m)
+    missing = np.flatnonzero((area == 0) | (anchored == 0))
+    if len(missing):
+        require(turns is not None, "lost positive-area polygon")
+        from certified_fans import certified_fans
+        for span, weights in certified_fans(position, turns, left, right, image, counts, vertices, missing):
+            tri[span] = weights
+        area = accumulate(face, tri, m)
+    require(np.all(area > 0) and np.isfinite(area).all(), "lost positive-area polygon")
     centroid = accumulate(face, tri[:, None]*(v0+v1+v2), m)/(3.*area[:, None])
     relative = generator[left] - generator[right]
     constant = dot(d, generator[right])
@@ -87,7 +99,8 @@ def motion(position, offset, volume, generator, boost, left, right, image, count
     arm, other = np.vstack((a, b)), np.vstack((b, a))
     weight = np.tile(area, 2)
     resolved = weight > 64.*np.finfo(float).eps*np.cbrt(np.minimum(volume[owner], volume[peer]))**2
-    return Faces(owner, peer, arm, other, resolved, velocity, coefficients(owner, arm, weight, volume))
+    return Faces(owner, peer, arm, other, resolved, velocity, coefficients(owner, arm, weight, volume),
+                 len(missing))
 
 
 def slopes(points, volume, potential):
@@ -149,4 +162,5 @@ def check_stage(points, volume, state, origin, faces, generator, target):
                 unlimited=error(rate(faces, a, raw, velocity)-target, "no limiter", math.inf),
                 generator=error(rate(faces, a, limited, generator-u)-target, "site motion", math.inf),
                 near_ties=int(np.count_nonzero(np.abs(dot(velocity[faces.owner], faces.arm)) < 1.e-13)),
-                incidences=len(faces.owner), unresolved=int(np.count_nonzero(~faces.resolved)))
+                incidences=len(faces.owner), recovered=faces.recovered,
+                unresolved=int(np.count_nonzero(~faces.resolved)))

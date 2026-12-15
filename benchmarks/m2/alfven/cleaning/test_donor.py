@@ -1,9 +1,11 @@
 """Analytic periodic controls of the surface moments and the affine face fit."""
+from fractions import Fraction as F
 import unittest
 
 import numpy as np
 
 from advective import error
+from certified_fans import certified_fans, triangle_areas
 from donor import limiter, motion, rate
 
 
@@ -56,6 +58,30 @@ class DonorTests(unittest.TestCase):
         error(rate(faces, values, limited, velocity)-forward, "upwind")
         error(rate(faces, values, limited, velocity, True)-backward, "downwind")
         self.assertGreater(float(np.max(abs(forward-backward))), 1.)
+
+    def test_exact_fan_retains_sub_ulp_edges(self):
+        h, d = F(1, 16), F(1, 2**70)
+        face = [(h, h+x*d, h+y*d) for x, y in ((0, 0), (1, 0), (1, 1), (0, 1))]
+        rounded = np.asarray(face, dtype=float)
+        self.assertEqual(len(np.unique(rounded, axis=0)), 1)
+        self.assertEqual(sum(triangle_areas(face, rounded)), float(d*d))
+        with self.assertRaisesRegex(ValueError, "degenerate"):
+            triangle_areas([face[0]]*4, rounded)
+        with self.assertRaisesRegex(ValueError, "differs"):
+            triangle_areas(face, rounded+1.)
+
+    def test_cover_identifies_periodic_peer_and_vertex_cycle(self):
+        coords = np.indices((8, 8, 8)).reshape(3, -1).T
+        positions = (coords+.5)/8
+        side = np.array([[-1, -1, 1], [-1, 1, 1], [-1, 1, -1], [-1, -1, -1]])/16.
+        args = (positions, np.zeros_like(coords), [0], [448], [[-1, 0, 0]], np.array([4]))
+        [(span, weights)] = certified_fans(*args, side, [0])
+        self.assertEqual(span, slice(0, 4))
+        self.assertEqual(sum(weights), 1./64)
+        with self.assertRaisesRegex(ValueError, "differs"):
+            list(certified_fans(*args, side[::-1], [0]))
+        with self.assertRaisesRegex(ValueError, "absent exact face"):
+            list(certified_fans(*args[:-2], [[0, 0, 0]], args[-1], side, [0]))
 
     def test_reject_collapsed_faces_and_invalid_volume(self):
         args = grid()
