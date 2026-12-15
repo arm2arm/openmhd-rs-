@@ -78,12 +78,20 @@ pub struct MovingProfile3 {
     pub local_linear: bool,
     /// Number of cell-average gas polynomials fitted on this rank.
     pub gas_fits: usize,
+    /// Incident swept volumes, left producers and global face count for this
+    /// tick. Zero on common Heun steps and on the shared sweep path.
+    pub sweep_faces: usize,
+    pub sweep_producers: usize,
+    pub sweep_global: usize,
+    /// Elapsed time in the distributed sweep including the rank agreement.
+    pub sweep_time: Duration,
     /// Actual team size observed inside drift.
     pub workers: usize,
 }
 
 #[derive(Default)]
 pub(super) struct Work<'a> {
+    pub sweeps: Option<&'a dyn metric::SweepTransport>,
     pub team: Option<&'a parallel::RankTeam>,
     pub profile: Option<MovingProfile3>,
 }

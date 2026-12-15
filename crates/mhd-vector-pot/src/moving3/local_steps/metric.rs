@@ -4,6 +4,66 @@
 //! would leave a spurious pressure force in a uniform flow on a rotating face.
 use super::*;
 
+/// Only numbers survive the communicator call. The mesh epochs and transport
+/// are borrowed for one tick, including after a change of ownership.
+pub(super) struct OwnerSweep {
+    pub volumes: Vec<f64>,
+    pub producers: usize,
+    max_gcl: f64,
+}
+
+pub(super) trait SweepTransport {
+    fn heun(
+        &self,
+        start: &Epoch,
+        end: &Epoch,
+        dt: f64,
+        owners: &[usize],
+        incident: &stage::routing::Incident,
+    ) -> Result<OwnerSweep>;
+}
+
+impl<L: parallel::reduction::Reductions> SweepTransport for L {
+    fn heun(
+        &self,
+        start: &Epoch,
+        end: &Epoch,
+        dt: f64,
+        owners: &[usize],
+        incident: &stage::routing::Incident,
+    ) -> Result<OwnerSweep> {
+        let mesh = start.support.geometry();
+        let ledger = sweeps::LocalSweeps3::heun_incident(
+            mesh,
+            start.magnetic.rates.cells_and_faces(),
+            end.support.geometry(),
+            end.stage_geometry(DepartureSide3::Past)
+                .magnetic
+                .rates
+                .cells_and_faces(),
+            dt,
+            owners,
+            self,
+        )?;
+        let faces = ledger.faces();
+        if faces.len() != incident.ordinals.len() {
+            return Err("wrong local sweep count".into());
+        }
+        let mut volumes = Vec::with_capacity(faces.len());
+        for (&j, (key, face)) in incident.ordinals.iter().zip(faces) {
+            if mesh.faces()[j].key != *key || ledger.endpoint_faces(key) != Some([Some(j); 2]) {
+                return Err("wrong local sweep incidence".into());
+            }
+            volumes.push(face.raw + face.correction);
+        }
+        Ok(OwnerSweep {
+            volumes,
+            producers: ledger.produced().count(),
+            max_gcl: ledger.max_corrected_relative_defect,
+        })
+    }
+}
+
 #[derive(Clone, Copy, Default)]
 struct Measure {
     area: Vec3,
@@ -115,55 +175,87 @@ impl MovingMetric {
         self.integrals = ordinals.iter().map(|&j| self.integrals[j]).collect();
         self.samples = ordinals.iter().map(|&j| self.samples[j]).collect();
     }
-    pub(super) fn drift(
-        &mut self,
+    pub(super) fn prepare(
+        &self,
         sim: &PeriodicMhd3,
         support: SupportedGeometry3,
-        dt: f64,
-        incident: Option<&stage::routing::Incident>,
         targets: Option<MetricOwners<'_>>,
-    ) -> Result<()> {
+    ) -> Result<Epoch> {
         let end = Epoch::from_support_for(support, &sim.velocity, sim.methods, None, targets)?;
         sim.check_smooth_epoch(&end, self.indexed)?;
         let a = self.epoch.support.geometry();
         let b = end.support.geometry();
-        let sweep = SharedSweeps3::heun(
-            a,
-            self.epoch.magnetic.rates.cells_and_faces(),
-            b,
-            end.stage_geometry(DepartureSide3::Past)
-                .magnetic
-                .rates
-                .cells_and_faces(),
-            dt,
-        )?;
-        if !sweep.max_corrected_relative_defect.is_finite()
-            || sweep.max_corrected_relative_defect > GCL_LIMIT
-        {
-            return Err("moving local geometric conservation failure".into());
-        }
-        self.max_gcl = self.max_gcl.max(sweep.max_corrected_relative_defect);
         if a.faces().len() != b.faces().len() {
             return Err("moving face count changed inside a bin".into());
         }
-        for (j, (x, y)) in a.faces().iter().zip(b.faces()).enumerate() {
+        for (x, y) in a.faces().iter().zip(b.faces()) {
             if x.key != y.key || x.left != y.left || x.right != y.right {
                 return Err("moving face incidence changed inside a bin".into());
             }
-            let face = sweep
-                .faces()
-                .get(&x.key)
-                .ok_or("missing local face sweep")?;
-            let Some(s) = incident.map_or(Some(j), |faces| faces.slot(j)) else {
-                continue;
-            };
+        }
+        Ok(end)
+    }
+
+    pub(super) fn drift(
+        &mut self,
+        end: Epoch,
+        dt: f64,
+        incident: Option<&stage::routing::Incident>,
+        owned: Option<&OwnerSweep>,
+    ) -> Result<()> {
+        let a = self.epoch.support.geometry();
+        let b = end.support.geometry();
+        let shared;
+        let defect = if let Some(local) = owned {
+            shared = None;
+            local.max_gcl
+        } else {
+            let sweep = SharedSweeps3::heun(
+                a,
+                self.epoch.magnetic.rates.cells_and_faces(),
+                b,
+                end.stage_geometry(DepartureSide3::Past)
+                    .magnetic
+                    .rates
+                    .cells_and_faces(),
+                dt,
+            )?;
+            let residual = sweep.max_corrected_relative_defect;
+            shared = Some(sweep);
+            residual
+        };
+        if !defect.is_finite() || defect > GCL_LIMIT {
+            return Err("moving local geometric conservation failure".into());
+        }
+        self.max_gcl = self.max_gcl.max(defect);
+        let mut apply = |s: usize, j: usize| -> Result<()> {
+            let x = &a.faces()[j];
+            let y = &b.faces()[j];
             let measure = &mut self.integrals[s];
-            measure.volume += face.raw + face.correction;
+            measure.volume += if let Some(local) = owned {
+                local.volumes[s]
+            } else {
+                let face = shared
+                    .as_ref()
+                    .and_then(|ledger| ledger.faces().get(&x.key))
+                    .ok_or("missing local face sweep")?;
+                face.raw + face.correction
+            };
             measure.area = axpy(
                 axpy(measure.area, 0.5 * dt * x.area, x.normal),
                 0.5 * dt * y.area,
                 y.normal,
             );
+            Ok(())
+        };
+        if let Some(set) = incident {
+            for (s, &j) in set.ordinals.iter().enumerate() {
+                apply(s, j)?;
+            }
+        } else {
+            for j in 0..a.faces().len() {
+                apply(j, j)?;
+            }
         }
         self.epoch = Arc::new(end);
         Ok(())

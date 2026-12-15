@@ -156,6 +156,22 @@ fn compare(n: usize, shear: bool) {
             LocalSweeps3::heun(&v0, &v1, dt, &owners, &layout)
         }
         .unwrap();
+        if !predictor {
+            let borrowed =
+                LocalSweeps3::heun_incident(a, &r0, b, &r1, dt, &owners, &layout).unwrap();
+            assert!(LocalSweeps3::heun_incident(a, &r1, b, &r0, dt, &owners, &layout).is_err());
+            assert!(
+                LocalSweeps3::heun_incident(a, &r0, b, &r1, dt, &owners[1..], &layout).is_err()
+            );
+            assert_eq!(borrowed.faces().len(), actual.faces().len());
+            for ((k, x), (l, y)) in borrowed.faces().zip(actual.faces()) {
+                assert_eq!(k, l);
+                assert_eq!(borrowed.endpoint_faces(k), actual.endpoint_faces(k));
+                assert_eq!(x.raw.to_bits(), y.raw.to_bits());
+                assert_eq!(x.weight.to_bits(), y.weight.to_bits());
+                assert_eq!(x.correction.to_bits(), y.correction.to_bits());
+            }
+        }
         assert_eq!(actual.component.anchor, sites[0].id);
         assert_eq!(actual.component.count, sites.len());
         assert_eq!(actual.faces().len(), control.faces().len());

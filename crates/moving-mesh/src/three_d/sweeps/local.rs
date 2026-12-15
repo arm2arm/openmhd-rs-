@@ -11,8 +11,10 @@ use mhd_parallel::{
 };
 use std::collections::BTreeMap;
 
+mod endpoint;
 mod exchange;
 mod graph;
+use endpoint::Endpoint;
 
 type Result<T> = std::result::Result<T, SweepError3>;
 
@@ -88,7 +90,13 @@ impl<'a, L: Reductions> LocalSweeps3<'a, L> {
         owners: &'a [usize],
         layout: &'a L,
     ) -> Result<Self> {
-        Self::build(old, end, None, dt, owners, layout)
+        Self::build(
+            Endpoint::local(old.patch, Some(old)),
+            Endpoint::local(end, None),
+            dt,
+            owners,
+            layout,
+        )
     }
 
     pub fn heun(
@@ -98,21 +106,25 @@ impl<'a, L: Reductions> LocalSweeps3<'a, L> {
         owners: &'a [usize],
         layout: &'a L,
     ) -> Result<Self> {
-        Self::build(old, new.patch, Some(new), dt, owners, layout)
+        Self::build(
+            Endpoint::local(old.patch, Some(old)),
+            Endpoint::local(new.patch, Some(new)),
+            dt,
+            owners,
+            layout,
+        )
     }
 
     fn build(
-        old: &LocalMotionRates3<'_>,
-        end: &LocalSupportedGeometry3,
-        new: Option<&LocalMotionRates3<'_>>,
+        start: Endpoint<'_>,
+        end: Endpoint<'_>,
         dt: f64,
         owners: &'a [usize],
         layout: &'a L,
     ) -> Result<Self> {
-        let start = old.patch;
         let rank = layout.rank();
         let size = layout.ranks().get();
-        let predictor = new.is_none();
+        let predictor = end.trajectory.is_none();
         let mut stamp = Encoder::new();
         stamp.bytes(&start.generation);
         stamp.bytes(&end.generation);
@@ -131,7 +143,7 @@ impl<'a, L: Reductions> LocalSweeps3<'a, L> {
             && u32::try_from(owners.len()).is_ok()
             && owners.len() == start.site_count
             && owners.len() == end.site_count
-            && start.domain() == end.domain()
+            && start.domain == end.domain
             && owners.iter().all(|&r| r < size)
             && start
                 .owned_cells()
@@ -142,7 +154,7 @@ impl<'a, L: Reductions> LocalSweeps3<'a, L> {
                 .map(|(i, c)| (i, c.generator.id))
                 .eq(end.owned_cells().map(|(i, c)| (i, c.generator.id)));
         check(layout, valid)?;
-        let same = new.is_none_or(|rates| rates.trajectory == old.trajectory);
+        let same = predictor || start.trajectory == end.trajectory;
         layout
             .agree(&[u8::from(same)])
             .map_err(SweepError3::Distribution)?;
@@ -150,22 +162,21 @@ impl<'a, L: Reductions> LocalSweeps3<'a, L> {
             return Err(SweepError3::ChangedTrajectory);
         }
 
-        let length = start.domain().width.into_iter().fold(0., f64::max);
+        let length = start.domain.width.into_iter().fold(0., f64::max);
         let area_scale = length * length;
         if !area_scale.is_finite() || area_scale <= 0. {
             return Err(SweepError3::NonFinite);
         }
         let mut bonds = BTreeMap::new();
         let mut valid = true;
-        for (stage, (patch, rates, fraction)) in [
-            (start, Some(old), if predictor { 1. } else { 0.5 }),
-            (end, new, 0.5),
+        for (stage, (rows, fraction)) in [
+            (start.faces, if predictor { 1. } else { 0.5 }),
+            (end.faces, 0.5),
         ]
         .into_iter()
         .enumerate()
         {
-            let mut rows = rates.map(|r| r.faces());
-            for (j, f) in patch.faces().iter().enumerate() {
+            for (j, f, flux) in rows {
                 let pair = [
                     f.left as usize,
                     f.right.expect("validated periodic face") as usize,
@@ -182,17 +193,21 @@ impl<'a, L: Reductions> LocalSweeps3<'a, L> {
                     },
                 });
                 valid &= b.ordinals == pair && b.endpoints[stage].replace(j).is_none();
-                if let Some(rows) = &mut rows {
-                    let (_, r) = rows.next().expect("paired rate");
-                    b.row.raw += dt * (fraction * r.volume_flux);
+                if let Some(flux) = flux {
+                    b.row.raw += dt * (fraction * flux);
                     b.row.weight += fraction * (f.area / area_scale);
                     valid &= b.row.raw.is_finite() && b.row.weight.is_finite() && b.row.weight > 0.;
                 }
             }
         }
         check(layout, valid)?;
-        let ordinals: Vec<_> = start.owned_cells().map(|(i, _)| i).collect();
-        let plan = start.subscriptions(owners, layout, bonds.values().map(|b| b.ordinals));
+        let ordinals: Vec<_> = start.cells.iter().map(|&(i, _)| i).collect();
+        let plan = LocalSupportedGeometry3::subscriptions(
+            ordinals.iter().copied(),
+            owners,
+            layout,
+            bonds.values().map(|b| b.ordinals),
+        );
         for b in bonds.values_mut() {
             b.local = b.ordinals.map(|i| ordinals.binary_search(&i).ok());
             b.slots = b
@@ -206,7 +221,7 @@ impl<'a, L: Reductions> LocalSweeps3<'a, L> {
             .cells
             .iter()
             .zip(&end.cells)
-            .map(|(a, b)| [a.volume, b.volume])
+            .map(|((_, a), (_, b))| [a.volume, b.volume])
             .collect();
         let mut scales: Vec<_> = volumes.iter().map(|[a, b]| a + b).collect();
         for b in bonds.values().filter(|b| b.active()) {
@@ -226,7 +241,7 @@ impl<'a, L: Reductions> LocalSweeps3<'a, L> {
         let bound = 128. * f64::EPSILON * exact::sum(layout, scales.into_iter())?;
         let mut identity = [0i64; 2];
         if rank == owners[0] {
-            let id = start.cells[0].generator.id.entity();
+            let id = start.cells[0].1.generator.id.entity();
             identity = [id.namespace() as i64, id.counter() as i64];
         }
         // Exactly one contributor. Signed words preserve all 64 bits.
@@ -245,7 +260,7 @@ impl<'a, L: Reductions> LocalSweeps3<'a, L> {
             predictor,
             generation,
             bonds,
-            owners: start.cells.iter().map(|c| c.generator.id).collect(),
+            owners: start.cells.iter().map(|(_, c)| c.generator.id).collect(),
             component: ComponentSweep3 {
                 anchor,
                 count: owners.len(),
