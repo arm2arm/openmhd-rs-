@@ -95,6 +95,15 @@ class WindowState(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "physical history changed"):
             replay(self.old, self.new)
 
+    def test_window_work_must_match_by_rank(self):
+        diag = self.new["trial-n4-r8-t1"]["ranks"][4]["diagnostics"]
+        pos = next(i for i, line in enumerate(diag) if line.startswith("WINDOW "))
+        row = diag[pos].split()
+        row[8] = str(int(row[8])+1)
+        diag[pos] = " ".join(row)
+        with self.assertRaisesRegex(ValueError, "work or exchanges changed"):
+            replay(self.old, self.new)
+
     def test_reject_wrong_traffic(self):
         diag = self.new["trial-n16-r8-t1"]["ranks"][5]["diagnostics"]
         pos = next(i for i, line in enumerate(diag) if line.startswith("COST "))

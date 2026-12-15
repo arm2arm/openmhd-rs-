@@ -4,6 +4,7 @@ For read-only analysis only. Neither reader nor checkpoint bytes are modified.
 The fixed fixtures use the topological or mesh-scaled parent formats below.
 """
 import hashlib
+import math
 from pathlib import Path
 import struct
 import sys
@@ -66,8 +67,12 @@ def histories(old, new):
                 parts = line.split()
                 if parts[0] == "COST":
                     out.append(parts[:2]+parts[4:])  # exclude elapsed time and high-water mark
-                elif parts[0] == "PHASE":
-                    out.append(parts[:7])
+                elif parts[0] in ("PHASE", "WINDOW"):
+                    # The MPI driver emits five and three wall times respectively.
+                    first_time = 7 if parts[0] == "PHASE" else 9
+                    require(len(parts) == 12 and all(0 <= float(v) < math.inf
+                            for v in parts[first_time:]), "per-rank timing")
+                    out.append(parts[:first_time])
                 else:
                     out.append(parts)
             return out
