@@ -70,7 +70,7 @@ local face fan when available, as in the oblique-wave integration.
 Require positive retained weights, the original cell volume tolerance
 and the analytic box mass. Keep the 69-cell integration path unchanged.
 
-## Checked clock and ongoing evolution
+## Checked clock and physical branches
 
 On source `508ca553`, nnewl2 job 3061 and REANA each passed the
 six material tests. The locked REANA workspace check passed formatting,
@@ -92,17 +92,50 @@ respective intervals, at ticks 349525 and 350549 of 1048576.
 | 9 | 821 | 3068 |
 | 10 | 1,392 | 3067 |
 
-Job 3106 replayed the first two intervals of each branch for a
-transport check before the events. Complete traces, both transient area
-integrals and both adjacent flux and state comparisons remain pending.
-Job 3107 depends on successful completion of all three branches.
-The endpoint trend compares the largest normalized gas L1 channel
-and the volume-weighted vector L1 field difference. The upper bound
-on the finer field difference must fall below the lower bound on
-the coarser one. These comparisons concern the registered trajectory
-only. A broad M2 convergence claim requires additional evidence.
+Job 3106 checked the first two intervals of each branch before
+the events. All three native branches completed. Independent jobs
+3224–3226 verified the full streams, clock, transient areas and
+conservation. Job 3411 checked the first adjacent pair. The
+[joint physical decision](../../../tests/reference/m2c_oblique_wave/two-contact-physical-20261215/decision.json)
+from job 3107 matched all three separate reports and the entire
+first comparison. Its largest scaled face exchange inconsistency
+within a branch was below 8.48e−22. The largest relative volume
+residual was below 5.46e−15.
 
-### Reproduce the clock
+## Measured convergence on this trajectory
+
+| Temporal levels | Common face bins | Signed flux | Absolute net flux | Gas L1 | Magnetic vector L1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 8 to 9 | 872,331 | 3.602e−8 | 3.601e−8 | 1.933e−9 | 2.369e−9 |
+| 9 to 10 | 1,478,915 | 9.041e−9 | 9.040e−9 | 5.418e−10 | 8.757e−10 |
+
+Each flux entry bounds the largest of the eight scaled channels,
+including both clock allowances. No face bin was unilateral. Both
+adjacent pairs passed the 1e−4 exchange and state tolerances. The
+largest normalized gas L1 channel decreased, and the upper bound
+on the finer volume-weighted vector L1 field difference fell below
+the lower bound on the coarser one. The number of guarded intervals
+does not double uniformly, so the table reports differences without
+assigning a formal order.
+
+Each transient face's relative integrated-area error was below
+1.069e−5 at level 8 and 1.975e−7 at both finer levels, against 1%.
+The latter two enclosures coincide. The maximum relative corrector
+sweep decreased from 5.461e−8 to 7.059e−9 and 8.974e−10.
+
+This result covers repeated prescribed events on this 128-cell
+trajectory. A common timestep advances the gas on nested guarded
+schedules. Arbitrary state-dependent changes, interactions between
+the moving sites, asynchronous updates, full-period wave accuracy
+and general convergence remain separate questions.
+
+Job 3969 passed the 11 compact controls on Python 3.9 and 3.12,
+then the eight clock, geometry and selection tests. The compact
+check recomputes the original exposure bounds, exchange tolerances,
+state decisions and trend from the archived reports. It does not
+replace the independent readings of the native traces.
+
+## Reproduce the clock and decision
 
 Run from the repository root with Python 3.10 or later. The second test
 regenerates the literal and reference from the registered parameters
@@ -111,6 +144,8 @@ and checks the compressed native output, including rejection controls.
 ```sh
 python3 -B benchmarks/m2/events/test_two_contacts.py -v
 python3 -B benchmarks/m2/events/test_two_contact_levels.py -v
+python3 -B benchmarks/m2/events/test_two_contact_summary.py -v
+python3 -B benchmarks/m2/events/check_two_contact_summary.py
 ```
 
 For a new native run, create the input directory with
