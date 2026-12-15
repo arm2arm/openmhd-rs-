@@ -132,6 +132,16 @@ controls. Work and application traffic did not change. Measure the
 lifetime of the remaining opening operators separately. All six
 pairs showed a small memory saving and a longer wall time.
 
+## Opening mesh support, 15 December 2026 UTC
+
+The [two-node study](../benchmarks/m4/moving-bins/owners/scaling/compact/OPENING_SUPPORT.md) checks the lifetime of the initial
+operators. Retain the trajectory inputs and recompute the new metric
+on drift. All six 16³ pairs used less memory and took longer. Work
+and application receive bytes agreed. The control and trial each
+passed 213 release tests for the vector-potential crate. Job 5006
+passed 187 archive checks. Next isolate the storage of the initial
+stencil fits. The full accepted mesh still resides on each rank.
+
 ## Mixed-tick gas reduction, 15 December 2026 UTC
 
 The opt-in [gas reduction](../benchmarks/m4/moving-bins/owners/scaling/compact/GAS_FOLD.md) adds

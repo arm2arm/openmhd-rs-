@@ -223,22 +223,22 @@ impl MovingMetric {
     ) -> Result<Epoch> {
         let end =
             Epoch::from_support_for(support, sim.velocity, sim.params.methods, None, targets)?;
+        let origin = sim.origin()?;
         if let Some(selected) = end.support.support_ordinals() {
             let faces = &incident.ok_or("no incident support route")?.ordinals;
             if selected != faces.as_slice() {
                 return Err("support and flux routes disagree".into());
             }
-            sim.epoch.check_smooth_successor(&end)?;
+            origin.check_smooth_successor(&end)?;
             if self.indexed
-                && !sim
-                    .epoch
+                && !origin
                     .support
                     .same_incident_vertex_supports(&end.support, faces)?
             {
                 return Err("rounded endpoint changed the certified vertex supports".into());
             }
         } else {
-            sim.epoch.check_path_successor(&end, self.indexed)?;
+            origin.check_path_successor(&end, self.indexed)?;
         }
         let a = self.epoch.support.geometry();
         let b = end.support.geometry();

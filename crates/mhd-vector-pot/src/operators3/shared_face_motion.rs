@@ -5,7 +5,7 @@ use moving_mesh::three_d::{
     SupportedGeometry3, Tensor3, ValidatedGeometry3, Vec3, fit::FitError3,
     operator_mesh::MetricRadius3,
 };
-use std::collections::BTreeMap;
+use std::{collections::BTreeMap, sync::Arc};
 
 pub(super) fn basis_rate(d: Vec3, v: Vec3, c: &Tensor3) -> [f64; 10] {
     let [x, y, z] = d;
@@ -57,7 +57,7 @@ fn slot(targets: Option<&[usize]>, i: usize) -> Option<usize> {
 pub struct MovingSharedFaceCurl3 {
     epoch: GeometryEpoch3,
     trajectory: [u8; 32],
-    field: SharedFaceCurl3,
+    field: Arc<SharedFaceCurl3>,
     rows: Vec<BTreeMap<usize, Vec3>>,
     departure_side: Option<DepartureSide3>,
     targets: Option<Vec<usize>>,
@@ -333,7 +333,7 @@ impl MovingSharedFaceCurl3 {
         Ok(Self {
             epoch: g.epoch(),
             trajectory: rates.trajectory_digest(),
-            field,
+            field: Arc::new(field),
             rows,
             departure_side,
             targets: targets.map(<[usize]>::to_vec),
@@ -349,6 +349,10 @@ impl MovingSharedFaceCurl3 {
         }
         Ok(())
     }
+    pub(crate) fn shared_field(&self) -> &Arc<SharedFaceCurl3> {
+        &self.field
+    }
+
     pub fn field(&self) -> &SharedFaceCurl3 {
         &self.field
     }

@@ -144,7 +144,7 @@ impl CellMap {
         let mut sites = Vec::with_capacity(bins.len());
         let mut ids = Encoder::new();
         for (i, c) in mesh.cells().iter().enumerate() {
-            if c.generator.id != t.start.epoch.support.geometry().cells()[i].generator.id {
+            if c.generator.id != t.start.origin.support.geometry().cells()[i].generator.id {
                 return Err("moving ledger lost its permanent cell order".into());
             }
             ids.u64(c.generator.id.entity().namespace());
