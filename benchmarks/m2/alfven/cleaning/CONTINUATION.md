@@ -32,3 +32,40 @@ Stop each continuation at the first failed comparison. No partial
 batch can establish a full period. The cleaning equation and mean
 field do not by themselves establish convergence of the advective
 potential, magnetic field or topology changes.
+
+## Check a continuation
+
+Use Python 3.10 or later for strict paired iteration in the checker.
+Generate the six case descriptions per window directly from the
+verified constant-gauge archive. Start with an empty output directory.
+
+```sh
+d=benchmarks/m2/alfven/cleaning
+python3 -B "$d/chain.py" "$OUT" 40
+```
+
+For each window and frame, supply the original registered input
+directory as `$INPUTS`. Use a separate four-core allocation, set the
+BLAS thread counts to one and run both fits on the same captured bytes.
+
+```sh
+here="$OUT/$window"
+python3 -B "$d/replay.py" "$DRIVER" "$here/cases.json" "$label" "$INPUTS" "$here/$label"
+python3 -B "$d/review.py" "$here/$label" "$here/cases.json" "$label" "$here/$label-svd.json.gz"
+python3 -B "$d/review.py" "$here/$label" "$here/cases.json" "$label" "$here/$label-ordered.json.gz" --ordered
+```
+
+After all six chains pass, retain both compressed interval sets and
+the cases file per window. Record the reduction once. The second
+command checks it without any native files or NumPy.
+
+```sh
+python3 -B "$d/chain.py" "$OUT" 40 --record
+python3 -B "$d/chain.py" "$OUT" 40 --check
+```
+
+The check binds both native and instrumented checkpoint chains to
+window 36. It recomputes every residual limit and control decision,
+compares each accepted tick with the independent native ledger and
+rejects repeated job identities and changed checkpoint ancestry.
+This comparison cannot establish scalar coverage before window 36.
