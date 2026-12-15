@@ -1,0 +1,221 @@
+{
+  "binary": "f020f574bb56d890d99e60b60c9a622926193f07460083e9fd0933901851129c",
+  "blas_threads": 1,
+  "cases": {
+    "drift-spectral-g8p16-A": {
+      "earlier_digest": "762b6c7e2e9aae25d4109e3c4fd30dccf0d9da40313be53d4b689d9f041afc5f",
+      "earlier_trace": "e511f6747ff148a91807d94397b6ae8b1b11702eff0ba5b3729970b491a01458",
+      "runs": [
+        {
+          "job": 2944,
+          "seconds": 2.078449697000906,
+          "sha256": "bc4b3359d68a463411772f979538453eeff6ed54ad5d9f3a3bf5974d6fd423b9"
+        },
+        {
+          "job": 2956,
+          "seconds": 2.089773731000605,
+          "sha256": "bc4b3359d68a463411772f979538453eeff6ed54ad5d9f3a3bf5974d6fd423b9"
+        }
+      ]
+    },
+    "drift-spectral-g8p16-B": {
+      "packed_sha256": "1dbb4db2f407ac6f323db5f57a2768ecf55bf5a70aba63128a3ca499e97cb54b",
+      "runs": [
+        {
+          "job": 2945,
+          "seconds": 2.146922537998762,
+          "sha256": "38b49ace55a0fbcd7529dde3ef79b987d0e738f242712f6a99ed5cba9f201f6f"
+        },
+        {
+          "job": 2957,
+          "seconds": 2.1505824189953273,
+          "sha256": "38b49ace55a0fbcd7529dde3ef79b987d0e738f242712f6a99ed5cba9f201f6f"
+        }
+      ]
+    },
+    "drift-spectral-g8p16-C": {
+      "earlier_digest": "477f5430ffdc27c6517c3f68837a629a441ce53534300ac6e7bcc7214e8c73c2",
+      "earlier_trace": "d6c4456ebaf7b9459a76fcbce4d5fc472557fb143fc0f000a1ca1657126c8d3b",
+      "runs": [
+        {
+          "job": 2952,
+          "seconds": 3.7698484049906256,
+          "sha256": "61d9e51001b82954feebcd7f016836b5a0a53ba89413c7479a90e17c0d66a5d1"
+        },
+        {
+          "job": 2958,
+          "seconds": 3.747862171003362,
+          "sha256": "61d9e51001b82954feebcd7f016836b5a0a53ba89413c7479a90e17c0d66a5d1"
+        }
+      ]
+    },
+    "drift-spectral-g8p16d16-A": {
+      "earlier_digest": "df1e0c56664382d469dc454b01b7ba31969fa54541c89d9198a5fe80b49f8961",
+      "earlier_trace": "42c12aad638b5f5c8ace3db6f9b726c7c4aacd776fafe28da084244af40ed658",
+      "runs": [
+        {
+          "job": 2946,
+          "seconds": 2.3078735529998085,
+          "sha256": "996a63723630d33cf8e2ad314cdfcee0e1fa96d9b470cfb855d00487480e7c64"
+        },
+        {
+          "job": 2959,
+          "seconds": 2.2921202650031773,
+          "sha256": "996a63723630d33cf8e2ad314cdfcee0e1fa96d9b470cfb855d00487480e7c64"
+        }
+      ]
+    },
+    "drift-spectral-g8p16d16-B": {
+      "packed_sha256": "8ee47112cb5edbb810361534e6ae1e7aafa4aa2edd7650894e28f68824da315f",
+      "runs": [
+        {
+          "job": 2947,
+          "seconds": 2.5304137320053997,
+          "sha256": "c1ca624fb95c27dd8737ed386ad5d737e64851986855bdff358f52a418e83554"
+        },
+        {
+          "job": 2960,
+          "seconds": 2.5462467379984446,
+          "sha256": "c1ca624fb95c27dd8737ed386ad5d737e64851986855bdff358f52a418e83554"
+        }
+      ]
+    },
+    "drift-spectral-g8p16d16-C": {
+      "earlier_digest": "30b45722c94607c494e4987d6e0b33f347adad9013be2388c055c81673e6efff",
+      "earlier_trace": "c3caadae2a452ddda09e0ba03804bf395581b9484253d6c013a60facae254720",
+      "runs": [
+        {
+          "job": 2953,
+          "seconds": 4.160698277002666,
+          "sha256": "da1962932acc607b3933b8a1480f1498acb29af637b9222d18d81a14016d9b40"
+        },
+        {
+          "job": 2961,
+          "seconds": 4.1329799910017755,
+          "sha256": "da1962932acc607b3933b8a1480f1498acb29af637b9222d18d81a14016d9b40"
+        }
+      ]
+    },
+    "fluid-spectral-g8p16-A": {
+      "earlier_digest": "513452e32a1f31d3de16fb75a1d3b23d0ffa631182961c81572d76494d3fcac1",
+      "earlier_trace": "33721f36b47988863a0e225feec3db5b89d9365d0b6042d9959da1010ad11bb9",
+      "runs": [
+        {
+          "job": 2948,
+          "seconds": 2.698989280994283,
+          "sha256": "1c2d63eb2969ba51c6b936989c63267f6776276338d4b604e7718ec395278d47"
+        },
+        {
+          "job": 2962,
+          "seconds": 2.6985932209936436,
+          "sha256": "1c2d63eb2969ba51c6b936989c63267f6776276338d4b604e7718ec395278d47"
+        }
+      ]
+    },
+    "fluid-spectral-g8p16-B": {
+      "packed_sha256": "c433ca3a99e015491f40706f39e3ec9988bc653f4a4585a4835a1f92624c35e9",
+      "runs": [
+        {
+          "job": 2949,
+          "seconds": 2.7774100999959046,
+          "sha256": "8a1c7ab58ffaac48c6ab106a4fe06253714ca63d09a74489a61e256eb393355c"
+        },
+        {
+          "job": 2963,
+          "seconds": 2.7562805699999444,
+          "sha256": "8a1c7ab58ffaac48c6ab106a4fe06253714ca63d09a74489a61e256eb393355c"
+        }
+      ]
+    },
+    "fluid-spectral-g8p16-C": {
+      "earlier_digest": "daa33b479149b72a5f505ed25cc172abc6003e470e09ddedeb5ad25e7b9e24e8",
+      "earlier_trace": "30e02462b4385b51f175dd5f74d89223ebfb781908e090f0d00dc80986723a7e",
+      "runs": [
+        {
+          "job": 2954,
+          "seconds": 5.004007014009403,
+          "sha256": "2b6a45c21ed7130be9d02327a006bc064a41cc56521ab38eb469ad07f9ac9f8c"
+        },
+        {
+          "job": 2964,
+          "seconds": 5.007084955010214,
+          "sha256": "2b6a45c21ed7130be9d02327a006bc064a41cc56521ab38eb469ad07f9ac9f8c"
+        }
+      ]
+    },
+    "fluid-spectral-g8p16d16-A": {
+      "earlier_digest": "5780b6ee54b9b7c6876aad882057eac05da4a95a95fd96496478685ef928a8d7",
+      "earlier_trace": "ebc99822f65a93ef167768832d9da119302c6b4894f52763f04f273e5162443e",
+      "runs": [
+        {
+          "job": 2950,
+          "seconds": 2.9210094700101763,
+          "sha256": "b5f99cfb63c4014b196ff14cdad6af6bf5192c420e34f5c179f07083afac09bb"
+        },
+        {
+          "job": 2965,
+          "seconds": 2.9044427960034227,
+          "sha256": "b5f99cfb63c4014b196ff14cdad6af6bf5192c420e34f5c179f07083afac09bb"
+        }
+      ]
+    },
+    "fluid-spectral-g8p16d16-B": {
+      "packed_sha256": "7c595823738ac113a312ae30b66cc2c8b2e0f7d4b5500ba1db6c10e0523e4d0a",
+      "runs": [
+        {
+          "job": 2951,
+          "seconds": 3.1287222399987513,
+          "sha256": "0baeb01c46226c04c2c411460d30831f82dd8bc30f347d43be79ef70367e3fd9"
+        },
+        {
+          "job": 2966,
+          "seconds": 3.1589493170031346,
+          "sha256": "0baeb01c46226c04c2c411460d30831f82dd8bc30f347d43be79ef70367e3fd9"
+        }
+      ]
+    },
+    "fluid-spectral-g8p16d16-C": {
+      "earlier_digest": "4f865f41d4f111dc0eea4b591a35d0344b02157295152be9e4f73160780e91b8",
+      "earlier_trace": "26ecec6cd8e247d56bf2e0cb537883697b04f0bea6dc519f4024584a69e1ecb9",
+      "runs": [
+        {
+          "job": 2955,
+          "seconds": 5.390404997990117,
+          "sha256": "85b1f8256335c7b2e713115f05986cbbad791c6e0a6e1c3213045a65c8bfeff0"
+        },
+        {
+          "job": 2967,
+          "seconds": 5.306183353997767,
+          "sha256": "85b1f8256335c7b2e713115f05986cbbad791c6e0a6e1c3213045a65c8bfeff0"
+        }
+      ]
+    }
+  },
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "controls": [
+    2940,
+    2941,
+    2942,
+    2943
+  ],
+  "inputs": {
+    "PLAN.md": "f0d09c79b42f8db850f4a0a5d596aff57ba2eada636852e84216e0b2279d000e",
+    "cadence.py": "4cd3c99c0341b8b04d2b32fe646978d701959ad4a47ad295b8db330e028c5563",
+    "run.py": "3eafaed5c5dc2aafd53fe618bfb258036065114e59061c750d8ae8affdc36976",
+    "test_cadence.py": "10652adc83db3650955321d4a7ba1caf1c5b3d90f5f8c7a7369e0bc417fe87dc"
+  },
+  "measurements": "010545327c66d128c0c76bdf235a5d78f026ed49eb546e758261a2143d0b4d22",
+  "memory_gib": 8,
+  "numpy": "1.26.4",
+  "python": "3.10.20",
+  "release": 2929,
+  "release_tests": {
+    "adaptation": 6,
+    "cosmology": 38,
+    "driver": 18
+  },
+  "reports": "431410a3d9399059f96a5a9421363de52ac07e4cded59f5811dca6e94e6ec2d2",
+  "review": "3c9bcfac6c87d38a54bf70dfeeb40294f1bee147",
+  "source": "526debbfc16dd17f9c4b1ab9eb7e4428da96dd75",
+  "threads": 4
+}
