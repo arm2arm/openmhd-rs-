@@ -98,6 +98,16 @@ Keep M3 open for the coupled updates, rollback, migration and scaling.
 Repeat checks within each build. The two platforms produced different
 floating-point fingerprints on identical inventories.
 
+## Mixed-tick field mean, 15 December 2026 UTC
+
+The opt-in [ordered mean](../benchmarks/m4/moving-bins/owners/scaling/compact/FIELD_MEAN.md)
+uses the same serial additions. It moves only the running volume and
+weighted field between consecutive intervals. Preserve the native
+checkpoint and three independent divergence comparisons. Include the
+additional agreement digests when reporting traffic. The field-row peak
+fell for 16³, while the estimated total payload rose. Keep the existing
+route as the control. The gas reduction still has a rotating collector.
+
 ## Lloyd prediction in the distributed MHD window, 15 December 2026 UTC
 
 The opt-in [owner correction](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_LLOYD.md)

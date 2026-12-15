@@ -1,12 +1,11 @@
 """Replay both geometry encodings, serial states and cross-layout restart."""
 import gzip
 import json
-import math
 from pathlib import Path
-import re
 import unittest
 
 from dyadic import LLOYD_SOURCE, require, sha
+from owner_histories import check_histories, totals
 
 HERE = Path(__file__).resolve().parent
 DATA = (HERE / "../../../../../../tests/reference/m3_owner_lloyd").resolve() / LLOYD_SOURCE[:10]
@@ -19,85 +18,11 @@ CASES = (
 )
 
 
-def totals(ranks):
-    received = 0
-    exchanges = []
-    for rank, record in enumerate(ranks):
-        lines = record["diagnostics"]
-        cost, = [v.split() for v in lines if v.startswith("COST ")]
-        require(len(cost) == 6 and cost[1] == str(rank) and int(cost[5]) >= 0, "COST")
-        received += int(cost[5])
-        exchanges.append([v for v in lines if v.startswith("LLOYD ")])
-    return received, exchanges
-
-
 def check(records):
-    require(len(records) == len(CASES), "case matrix")
-    jobs = set()
-    reference = {}
-    endpoints = {}
-    for mode, wave, size, workers in CASES:
-        name = f"{mode}-{'wave' if wave else 'gas'}-r{size}-t{workers}"
-        doc = records[name]
-        case = doc["case"]
-        require((case["mode"], case["wave"], case["ranks"], case["workers"]) ==
-                (mode, wave, size, workers), "shape")
-        require(case["source"] == LLOYD_SOURCE and case["binary"] == BINARY
-                and case["runner"] == RUNNER, "source or executable")
-        require(all(re.fullmatch("[0-9a-f]{64}", doc[key]) for key in
-                    ("workflow", "receipt", "checkpoint")) and doc["workflow"] not in jobs, "ID")
-        jobs.add(doc["workflow"])
-        require(len(doc["ranks"]) == size, "rank inventory")
-        offset = 2 if mode == "restart" else 0
-        count = {"prefix": 2, "restart": 14}.get(mode, 16)
-        active = mode not in ("serial", "control")
-        pending = total = 0
-        counts = [[0] * 5 for _ in range(count)]
-        for rank, record in enumerate(doc["ranks"]):
-            rows = [s.split() for s in record["trace"]]
-            if mode == "restart":
-                resume = rows.pop(0)
-                require(resume[:2] == ["RESUME", str(rank)] and
-                        resume[4:] == ["0"] * 3 and case["parent"] == endpoints["prefix-gas-r2-t1"], "restart parent")
-                total += int(resume[2])
-                pending += int(resume[3])
-            diag = record["diagnostics"]
-            pred = [s.split() for s in diag if s.startswith("PREDICTED ")]
-            div = [s.split() for s in diag if s.startswith("DIVB ")]
-            require(len(rows) == count and len(pred) == (count if active else 0), "tick count")
-            require(len(div) == (4 if wave else 0), "divergence coverage")
-            for j, row in enumerate(rows, 1):
-                require(len(row) == 20 and row[:3] == ["TICK", str(rank), str(j)]
-                        and float(row[8]) == (j/8192 if wave else (j+offset)*2.**-23)
-                        and all(0 < float(v) < math.inf for v in row[14:16])
-                        and 0 <= float(row[16]) <= 1e-12 and 0 <= float(row[17]) <= 1e-10
-                        and 0 <= float(row[18]) <= 1e-9 and re.fullmatch("[0-9a-f]{64}", row[19]),
-                        "invalid state, clock or budget")
-                cells, waiting, sent, received, outbound = map(int, row[3:8])
-                require(0 <= waiting <= cells and 0 <= outbound <= sent and received >= 0,
-                        "ownership counters")
-                for i, value in enumerate((cells, waiting, sent, received, outbound)):
-                    counts[j-1][i] += value
-                if active:
-                    expected = [2, 64, 0] if not wave and (j+offset) % 4 == 1 else [0]*3
-                    require(pred[j-1][:3] == ["PREDICTED", str(rank), str(j)]
-                            and list(map(int, pred[j-1][3:])) == expected, "prediction inventory")
-            for j, row in enumerate(div, 1):
-                require(len(row) == 15 and row[1:3] == [str(rank), str(j*4)]
-                        and float(row[3]) == j/2048 and row[4] == "512"
-                        and all(math.isfinite(float(x)) for x in row[5:14])
-                        and re.fullmatch("[a-f0-9]{64}", row[14]), "divergence report")
-            history = [r[8:] for r in rows], [r[2:] for r in div]
-            if mode == "serial":
-                reference[wave] = history, counts
-            (ticks, baseline), _ = reference[wave]
-            require(history == (ticks[offset:offset+count], baseline), "serial disagreement")
-            require(rows[-1][-1] == doc["checkpoint"], "file disagreement")
-        for row, ref in zip(counts, reference[wave][1][offset:offset+count]):
-            require(row[:2] == ref[:2] and row[2] == row[3], "lost cells or pending registers")
-        if mode == "restart":
-            require((total, pending) == (64, 32), "pending ledger")
-        endpoints[name] = doc["checkpoint"]
+    cases = [(f"{mode}-{'wave' if wave else 'gas'}-r{size}-t{workers}",
+              mode, 8 if wave else 4, size, workers, mode not in ("serial", "control"))
+             for mode, wave, size, workers in CASES]
+    check_histories(records, cases, LLOYD_SOURCE, BINARY, RUNNER)
     full, ordinary = totals(records["control-gas-r4-t2"]["ranks"])
     new, compact = totals(records["trial-gas-r4-t2"]["ranks"])
     require(ordinary == compact and all(len(r) == 4 for r in compact), "changed compact clips")

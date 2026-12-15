@@ -97,6 +97,13 @@ and the pending restart. Eight coordinate searches and four velocity
 publications increased counted traffic by 181,152 bytes on 64 cells.
 The accepted geometry, parent state and final velocity map remain global.
 
+The [ordered mean](../benchmarks/m4/moving-bins/owners/scaling/compact/FIELD_MEAN.md)
+matched the serial trajectories on 17 REANA cases. At 16³ on eight
+ranks, the largest field set fell by 36.4%. The application counter
+omits agreement digests. Including them gives an estimated increase
+of 242,816 received bytes across all ranks. This is a field-storage
+result. A separate gas fold and the synchronized state remain global.
+
 ## Parallel work to complete M3
 
 M3 has one open roadmap item covering several code paths. The current
