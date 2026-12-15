@@ -8,6 +8,8 @@ use std::num::NonZeroUsize;
 
 type Wire<T> = std::result::Result<T, String>;
 const FORMAT: u64 = 0x564f_524f_434c_0001;
+const PREDICTION: u64 = 0x564f_524f_434c_0002;
+const COMPACT_LIMIT: usize = 1 << 10;
 const TILE: usize = HalfSpaceOracle3::MAX_GENERATORS;
 
 /// Global counts for an epoch. Bytes count a single copy of each sealed
@@ -53,7 +55,40 @@ fn generation(domain: Domain3, sites: &[Generator3], owners: &[usize]) -> [u8; 3
     digest(&[&id.finish()])
 }
 
+/// Three defining planes, each indexed within the retained support.
+/// Select the width from the validated plane count on both ends.
+fn write_triple(e: &mut Encoder, triple: [i32; 3], compact: bool) {
+    if compact {
+        let [a, b, c] = triple;
+        e.i32(a | (b << 10) | (c << 20));
+    } else {
+        for index in triple {
+            e.i32(index);
+        }
+    }
+}
+
+fn read_triple(d: &mut Decoder<'_>, planes: usize, compact: bool) -> Wire<[usize; 3]> {
+    let a = d.i32()? as usize;
+    let triple = if compact {
+        if a >> 30 != 0 {
+            return Err("unused bits in predictive vertex".into());
+        }
+        [a & 1023, (a >> 10) & 1023, a >> 20]
+    } else {
+        [a, d.i32()? as usize, d.i32()? as usize]
+    };
+    if triple.iter().any(|&i| i >= planes) {
+        return Err("unavailable vertex plane".into());
+    }
+    Ok(triple)
+}
+
 impl OwnerClipping<'_> {
+    fn format(&self) -> u64 {
+        if self.supported { FORMAT } else { PREDICTION }
+    }
+
     fn certificate(&self, owner: usize, epoch: &[u8; 32]) -> Wire<Vec<u8>> {
         let planes = mesh(self.planes(owner))?;
         let mut budget = Budget::default();
@@ -72,7 +107,9 @@ impl OwnerClipping<'_> {
         let active = signs.contacts();
         // Keep the six normalized self planes at their original indices.
         let mut slots = vec![usize::MAX; planes.len()];
-        e.usize(active[6..].iter().filter(|&&b| b).count());
+        let count = active[6..].iter().filter(|&&b| b).count();
+        e.usize(count);
+        let compact = !self.supported && count + 6 <= COMPACT_LIMIT;
         for (k, i) in (0..planes.len())
             .filter(|&i| i < 6 || active[i])
             .enumerate()
@@ -91,12 +128,11 @@ impl OwnerClipping<'_> {
             e.i32(index(f.plane)?);
             e.usize(f.vertices.len());
             for v in f.vertices {
-                for i in v.defining {
-                    e.i32(index(i)?);
-                }
+                let [a, b, c] = v.defining;
+                write_triple(&mut e, [index(a)?, index(b)?, index(c)?], compact);
             }
         }
-        Ok(seal(FORMAT, &e.finish()))
+        Ok(seal(self.format(), &e.finish()))
     }
 
     fn decode_certificate(
@@ -105,7 +141,7 @@ impl OwnerClipping<'_> {
         epoch: &[u8; 32],
         packet: &[u8],
     ) -> Wire<(OwnerAssembly, usize)> {
-        let mut d = Decoder::new(unseal(packet, FORMAT)?);
+        let mut d = Decoder::new(unseal(packet, self.format())?);
         if d.bytes()? != epoch || d.usize()? != owner {
             return Err("wrong periodic clip epoch or owner".into());
         }
@@ -159,11 +195,12 @@ impl OwnerClipping<'_> {
             }
             Ok(k)
         };
+        let compact = !self.supported && planes.len() <= COMPACT_LIMIT;
         let mut faces = Vec::with_capacity(n);
         let (mut copies, mut left) = (0, 0);
         for _ in 0..n {
             let plane = index(&mut d)?;
-            let size = d.count(12)?;
+            let size = d.count(if compact { 4 } else { 12 })?;
             if !(3..=256).contains(&size) {
                 return Err("invalid polygon vertex count".into());
             }
@@ -173,7 +210,7 @@ impl OwnerClipping<'_> {
             }
             let mut vertices = Vec::with_capacity(size);
             for _ in 0..size {
-                let triple = [index(&mut d)?, index(&mut d)?, index(&mut d)?];
+                let triple = read_triple(&mut d, planes.len(), compact)?;
                 vertices.push(mesh(clip::intersection(triple, &planes, &mut extra))?);
             }
             faces.push(clip::Polygon { plane, vertices });
@@ -187,10 +224,19 @@ impl OwnerClipping<'_> {
         // then each canonical (positive) face vertex once per plane.
         let vertices = copies / 2 + 2 - n;
         let omitted = original.planes - count;
+        // A temporary prediction needs no derivative supports. Preserve
+        // the supported builder's predicate limit, including all six box
+        // planes, even when skipping that last support inventory.
+        let left_planes = if self.supported {
+            omitted
+        } else {
+            original.planes + 6
+        };
         let mut cost = original;
         let missing = Budget {
             predicates: omitted
-                .checked_mul(vertices + left)
+                .checked_mul(vertices)
+                .and_then(|n| n.checked_add(left_planes.checked_mul(left)?))
                 .ok_or("periodic clip work overflow")?,
             ..Default::default()
         };
@@ -217,11 +263,51 @@ impl HalfSpaceOracle3 {
         layout: &dyn Exchange,
         team: Option<&RankTeam>,
     ) -> Wire<(SupportedGeometry3, ClipCensus3)> {
+        let mut support = Vec::new();
+        let (geometry, cartesian_product, report) =
+            Self::build_owned(domain, sites, owners, layout, team, Some(&mut support))?;
+        Ok((
+            SupportedGeometry3 {
+                geometry,
+                support,
+                cartesian_product,
+            },
+            report,
+        ))
+    }
+
+    /// Temporary predictive Lloyd tessellation with full polygon and
+    /// closure checks. No derivative support is exposed or required.
+    pub fn predict_owned_periodic(
+        domain: Domain3,
+        sites: &[Generator3],
+        owners: &[usize],
+        layout: &dyn Exchange,
+        team: Option<&RankTeam>,
+    ) -> Wire<(ValidatedGeometry3, ClipCensus3)> {
+        let (geometry, _, report) = Self::build_owned(domain, sites, owners, layout, team, None)?;
+        Ok((geometry, report))
+    }
+
+    fn build_owned(
+        domain: Domain3,
+        sites: &[Generator3],
+        owners: &[usize],
+        layout: &dyn Exchange,
+        team: Option<&RankTeam>,
+        catalog: Option<&mut Vec<FaceSupport3>>,
+    ) -> Wire<(ValidatedGeometry3, bool, ClipCensus3)> {
+        let supported = catalog.is_some();
         let valid = domain.boundary == Boundary3::Periodic
             && sites.len() == owners.len()
             && sites.windows(2).all(|p| p[0].id < p[1].id)
             && owners.iter().all(|&r| r < layout.rank_count().get());
         let epoch = generation(domain, sites, owners);
+        let epoch = if supported {
+            epoch
+        } else {
+            digest(&[&PREDICTION.to_le_bytes(), &epoch])
+        };
         layout.agree_bytes(if valid {
             &epoch
         } else {
@@ -232,7 +318,10 @@ impl HalfSpaceOracle3 {
         }
         let product = agree(layout, mesh(Self::try_supported_product(domain, sites)))?;
         if let Some(regular) = product {
-            return Ok((regular, ClipCensus3::default()));
+            if let Some(output) = catalog {
+                *output = regular.support;
+            }
+            return Ok((regular.geometry, true, ClipCensus3::default()));
         }
         let width = domain.width.map(D::from_f64);
         let cloud = agree(
@@ -242,7 +331,7 @@ impl HalfSpaceOracle3 {
                 .transpose(),
         )?;
         let work = match &cloud {
-            Some(cloud) => cloud.clipping(true),
+            Some(cloud) => cloud.clipping(supported),
             None => OwnerClipping {
                 generators: sites,
                 domain,
@@ -250,10 +339,12 @@ impl HalfSpaceOracle3 {
                 length: domain.width.into_iter().fold(0.0, f64::max),
                 motion_bounds: false,
                 bins: None,
-                supported: true,
+                supported,
             },
         };
-        work.assemble_certificates(&epoch, owners, layout, team)
+        let (geometry, report) =
+            work.assemble_certificates(&epoch, owners, layout, team, catalog)?;
+        Ok((geometry, false, report))
     }
 }
 
@@ -264,7 +355,8 @@ impl OwnerClipping<'_> {
         owners: &[usize],
         layout: &dyn Exchange,
         team: Option<&RankTeam>,
-    ) -> Wire<(SupportedGeometry3, ClipCensus3)> {
+        catalog: Option<&mut Vec<FaceSupport3>>,
+    ) -> Wire<(ValidatedGeometry3, ClipCensus3)> {
         let mut state = assembly::PeriodicAssembly::default();
         let mut report = ClipCensus3::default();
         let mut vertices = 0;
@@ -309,21 +401,13 @@ impl OwnerClipping<'_> {
             });
             agree(layout, decoded)?;
         }
-        let mut support = Vec::new();
         let geometry = agree(
             layout,
             on_team(team, || {
-                mesh(state.finish(self.domain, self.length, Some(&mut support)))
+                mesh(state.finish(self.domain, self.length, catalog))
             }),
         )?;
-        Ok((
-            SupportedGeometry3 {
-                geometry,
-                support,
-                cartesian_product: false,
-            },
-            report,
-        ))
+        Ok((geometry, report))
     }
 }
 
@@ -355,8 +439,7 @@ mod tests {
         (domain, sites)
     }
 
-    fn same(a: &SupportedGeometry3, b: &SupportedGeometry3) {
-        let (g, h) = (a.geometry(), b.geometry());
+    fn same_geometry(g: &ValidatedGeometry3, h: &ValidatedGeometry3) {
         // Epoch handles are intentionally fresh. Debug prints all
         // binary64 fields round-trip, including signed zeros and local fans.
         assert_eq!(format!("{:?}", g.quality()), format!("{:?}", h.quality()));
@@ -368,6 +451,10 @@ mod tests {
         for (x, y) in g.faces().iter().zip(h.faces()) {
             assert_eq!(format!("{x:?}"), format!("{y:?}"));
         }
+    }
+
+    fn same(a: &SupportedGeometry3, b: &SupportedGeometry3) {
+        same_geometry(a.geometry(), b.geometry());
         assert!(
             a.support
                 .iter()
@@ -404,13 +491,115 @@ mod tests {
         let serial = mesh(HalfSpaceOracle3::build_supported_indexed_periodic(
             domain, &sites,
         ))?;
-        let (indexed, _) = cloud.clipping(true).assemble_certificates(
+        let mut support = Vec::new();
+        let (geometry, _) = cloud.clipping(true).assemble_certificates(
             &generation(domain, &sites, &owners),
             &owners,
             &layout,
             None,
+            Some(&mut support),
         )?;
+        let indexed = SupportedGeometry3 {
+            geometry,
+            support,
+            cartesian_product: false,
+        };
         same(&serial, &indexed);
+        Ok(())
+    }
+
+    #[test]
+    fn prediction_reproduces_contact_geometry_and_cost() -> Wire<()> {
+        let (domain, sites) = fixture();
+        let layout = LocalLayout(NonZeroUsize::new(2).unwrap());
+        let team = RankTeam::new(layout.0)?;
+        let owners = [0; 8];
+        let (full, total) = HalfSpaceOracle3::build_supported_owned_periodic(
+            domain,
+            &sites,
+            &owners,
+            &layout,
+            Some(&team),
+        )?;
+        let (prediction, cost) = HalfSpaceOracle3::predict_owned_periodic(
+            domain,
+            &sites,
+            &owners,
+            &layout,
+            Some(&team),
+        )?;
+        same_geometry(full.geometry(), &prediction);
+        assert!(cost.bytes < total.bytes);
+        assert_eq!(
+            ClipCensus3 {
+                bytes: total.bytes,
+                ..cost
+            },
+            total
+        );
+        let epoch = generation(domain, &sites, &owners);
+        let cloud = mesh(IndexedPeriodicFaces3::new(domain, &sites))?;
+        let light = cloud.clipping(false);
+        let regular = cloud.clipping(true);
+        let (indexed, _) = light.assemble_certificates(&epoch, &owners, &layout, None, None)?;
+        same_geometry(&prediction, &indexed);
+        let packet = light.certificate(0, &epoch)?;
+        let (a, _) = light.decode_certificate(0, &epoch, &packet)?;
+        let packet_full = regular.certificate(0, &epoch)?;
+        let (b, _) = regular.decode_certificate(0, &epoch, &packet_full)?;
+        assert_eq!(a.budget.predicates, b.budget.predicates);
+        assert_eq!(a.budget.planes, b.budget.planes);
+        assert_eq!(a.budget.contacts, b.budget.contacts);
+        assert!(regular.decode_certificate(0, &epoch, &packet).is_err());
+        assert!(light.decode_certificate(0, &epoch, &packet_full).is_err());
+        assert!(light.decode_certificate(1, &epoch, &packet).is_err());
+        assert!(light.decode_certificate(0, &[0; 32], &packet).is_err());
+        assert!(
+            HalfSpaceOracle3::predict_owned_periodic(domain, &sites, &[1; 8], &layout, None)
+                .is_err()
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn prediction_keeps_product_fast_path() -> Wire<()> {
+        let (domain, sites) = fixture();
+        let layout = LocalLayout(NonZeroUsize::MIN);
+        let (full, _) = HalfSpaceOracle3::build_supported_owned_periodic(
+            domain,
+            &sites[..1],
+            &[0],
+            &layout,
+            None,
+        )?;
+        let (prediction, cost) =
+            HalfSpaceOracle3::predict_owned_periodic(domain, &sites[..1], &[0], &layout, None)?;
+        assert!(full.cartesian_product);
+        same_geometry(full.geometry(), &prediction);
+        assert_eq!(cost, ClipCensus3::default());
+        Ok(())
+    }
+
+    #[test]
+    fn prediction_codec_checks_plane_width_and_padding() -> Wire<()> {
+        for (n, width) in [(1024, 4), (1025, 12)] {
+            let triple = [0, 511, n - 1];
+            let compact = n <= COMPACT_LIMIT;
+            let mut e = Encoder::new();
+            write_triple(&mut e, triple.map(|k| i32::try_from(k).unwrap()), compact);
+            let block = e.finish();
+            assert_eq!(block.len(), width);
+            let mut d = Decoder::new(&block);
+            assert_eq!(read_triple(&mut d, n, compact)?, triple);
+            d.finish()?;
+            assert!(read_triple(&mut Decoder::new(&block), n - 1, compact).is_err());
+            assert!(read_triple(&mut Decoder::new(&block[1..]), n, compact).is_err());
+        }
+        for word in [1i32 << 30, i32::MIN] {
+            assert!(
+                read_triple(&mut Decoder::new(&word.to_le_bytes()), COMPACT_LIMIT, true).is_err()
+            );
+        }
         Ok(())
     }
 

@@ -11,6 +11,7 @@ pub(super) struct Plan<'a> {
     layout: &'a dyn Exchange,
     owners: Vec<usize>,
     rank: usize,
+    compact: bool,
 }
 
 impl<'a> Plan<'a> {
@@ -28,6 +29,7 @@ impl<'a> Plan<'a> {
                     | Delivery::Linear
                     | Delivery::Potential
                     | Delivery::Synchronized
+                    | Delivery::CompactLloyd
             )
         }) else {
             return Ok(None);
@@ -64,6 +66,7 @@ impl<'a> Plan<'a> {
             layout,
             owners,
             rank: state.rank,
+            compact: state.delivery == Delivery::CompactLloyd,
         }))
     }
 
@@ -232,13 +235,24 @@ pub(super) fn trial(
             motion,
             dt,
             |domain, sites| {
-                let (support, cost) = HalfSpaceOracle3::build_supported_owned_periodic(
-                    domain,
-                    sites,
-                    &plan.owners,
-                    plan.layout,
-                    team,
-                )
+                let (geometry, cost) = if plan.compact {
+                    HalfSpaceOracle3::predict_owned_periodic(
+                        domain,
+                        sites,
+                        &plan.owners,
+                        plan.layout,
+                        team,
+                    )
+                } else {
+                    HalfSpaceOracle3::build_supported_owned_periodic(
+                        domain,
+                        sites,
+                        &plan.owners,
+                        plan.layout,
+                        team,
+                    )
+                    .map(|(support, cost)| (support.geometry().clone(), cost))
+                }
                 .map_err(LloydError3::Layout)?;
                 if let Some(p) = profile.as_mut() {
                     if cost.owners > 0 {
@@ -247,7 +261,7 @@ pub(super) fn trial(
                         p.prediction_bytes += cost.bytes;
                     }
                 }
-                Ok(support.geometry().clone())
+                Ok(geometry)
             },
             |velocity| {
                 let stamp = start.map(|_| Instant::now());
@@ -333,6 +347,7 @@ mod tests {
             layout: &layout,
             owners: vec![0; 64],
             rank: 0,
+            compact: false,
         };
         for budget in [0, 100_000] {
             let a = sim.check_smooth_interval(dt, Some(budget)).unwrap_err();
