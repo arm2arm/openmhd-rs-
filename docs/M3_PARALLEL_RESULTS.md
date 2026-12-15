@@ -164,6 +164,18 @@ median peak changed by less than 0.4% with owner-local rollback.
 The irregular 4³ migration probe required extra bytes. Each drift
 still constructs a full geometry.
 
+## Search for accepted generator positions
+
+[Distributed endpoint search](../benchmarks/m4/moving-bins/owners/scaling/compact/DRIFT_SITES.md)
+uses the regularization predictor's site directory to clip irregular
+moving cells. At 16³, every rank held 1,728 indexed generators and
+the complete ordered output of 4,096 cells and 32,746 faces. The
+number of sites in the search index fell 57.8% while total received
+bytes increased 1.58%. These are single geometry comparisons. The
+17 coupled controls include a small irregular trajectory and larger
+Cartesian waves. Strong and weak scaling of a distributed accepted
+mesh remain open.
+
 ## Polygon motion at a common timestep
 
 [Synchronized polygon motion](../benchmarks/m4/moving-bins/owners/scaling/compact/SYNCHRONIZED_POLYGONS.md) restricts shape derivatives
