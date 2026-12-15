@@ -95,6 +95,24 @@ def series(root, through, previous=()):
     return paths, decisions
 
 
+def measure_window(folder, window, data, frames, parents, jobs):
+    """Advance the six recorder links only using independently registered inputs."""
+    require(json.loads((folder / "cases.json").read_bytes()) == data, "different registered inputs")
+    results = {}
+    for label in LABELS:
+        raw = [(folder / f"{label}-{method}.json.gz").read_bytes() for method in ("svd", "ordered")]
+        packets = [json.loads(gzip.decompress(payload)) for payload in raw]
+        clock = frames[label]["windows"][window-1]["intervals"]
+        result = compare(data[label], label, packets, clock)
+        hashes = packets[0]["record"]["hashes"]
+        require(result["job"] not in jobs and hashes["parent"] == parents[label],
+                "duplicate run or disconnected recorder checkpoint")
+        jobs.add(result["job"])
+        parents[label] = hashes["checkpoint"]
+        results[label] = dict(result, native_job=data[label]["job"], packets=list(map(sha, raw)))
+    return results
+
+
 def measure(root, through, previous=()):
     """Check all six uninterrupted native and instrumented chains from window 36."""
     paths, decisions = series(root, through, previous)
@@ -108,29 +126,19 @@ def measure(root, through, previous=()):
         if window == 37:
             jobs.update(row["job"] for frame in frames.values() for row in frame["windows"])
         folder = paths[window]
-        require(json.loads((folder / "cases.json").read_bytes()) == data, "different registered inputs")
-        results = windows[str(window)] = {}
-        for label in LABELS:
-            raw = [(folder / f"{label}-{method}.json.gz").read_bytes() for method in ("svd", "ordered")]
-            packets = [json.loads(gzip.decompress(payload)) for payload in raw]
-            clock = frames[label]["windows"][window-1]["intervals"]
-            result = compare(data[label], label, packets, clock)
-            hashes = packets[0]["record"]["hashes"]
-            require(result["job"] not in jobs and hashes["parent"] == parents[label],
-                    "duplicate run or disconnected recorder checkpoint")
-            jobs.add(result["job"])
-            parents[label] = hashes["checkpoint"]
-            results[label] = dict(result, native_job=data[label]["job"], packets=list(map(sha, raw)))
+        windows[str(window)] = measure_window(folder, window, data, frames, parents, jobs)
         if window in decisions:
             require(summary(windows, window) == decisions[window], "changed previous cleaning decision")
     return summary(windows, through)
 
 
-def summary(windows, through):
+def summary(windows, through, first=37):
+    require(list(windows) == [str(i) for i in range(first, through+1)]
+            and all(set(step) == set(LABELS) for step in windows.values()), "noncontiguous coverage")
     rows = [r for step in windows.values() for r in step.values()]
-    require(len(rows) == 6*(through-36) > 0, "missing window")
+    require(len(rows) == 6*(through-first+1) > 0, "missing window")
     intervals = sum(r["svd"]["intervals"] for r in rows)
-    return dict(first=37, through=through, full_period=False, windows=windows,
+    return dict(first=first, through=through, full_period=False, windows=windows,
                 intervals=intervals, cell_stage_checks_per_fit=2*512*intervals,
                 changed_intervals=sum(r["svd"]["changed_intervals"] for r in rows),
                 peak_error={fit: max(r[fit]["maxima"][stage] for r in rows

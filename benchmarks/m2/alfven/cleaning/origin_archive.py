@@ -50,6 +50,11 @@ def review(root, scalar=DEFAULT_SCALAR, after=36, through=40, previous=()):
     folders, _ = series(scalar, through, previous)
     require(cleaning == json.loads((scalar/"verification.json").read_bytes()), "original scalar decisions")
     paths = list(manifest(through))[after-36:]
+    return review_paths(root, folders, paths, after, through)
+
+
+def review_paths(root, folders, paths, after, through):
+    """Reconstruct positions from signed input states and independent stage records."""
     require([n for n, _, _ in paths] == list(range(after+1, through+1)), "registered windows")
     files, frames = {}, {}
     for label in LABELS:

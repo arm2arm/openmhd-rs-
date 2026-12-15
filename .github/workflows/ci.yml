@@ -54,6 +54,7 @@ jobs:
       - run: python3 scripts/check_reference_packet.py
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_replay.py -v
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_chain.py -v
+      - run: python3 -B benchmarks/m2/alfven/cleaning/test_early.py -v
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_origin.py -v
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_advective_archive.py -v
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_archive.py -v
