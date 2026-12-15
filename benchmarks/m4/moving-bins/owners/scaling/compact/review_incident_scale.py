@@ -13,8 +13,15 @@ from incident_scale import (CASES, LAYOUTS, TRIALS, SUPPORT_SOURCE, capture, com
 def collect(base):
     jobs = {}
     build = int((base/"build.job").read_text())
+    lanes = {}
     for line in (base/"scale.jobs").read_text().splitlines():
-        key, case, trial, parent = line.split()
+        key, case, trial, parent, previous = line.split()
+        if case == "s16":
+            require(previous == parent, "serial build")
+        else:
+            lane = (LAYOUTS.index(case)+int(trial)) % 2
+            require(previous == lanes.get(lane, parent), "overlapping launch sequence")
+            lanes[lane] = key
         name = f"{case}-{trial}"
         require(name not in jobs, "duplicate job")
         require((base/f"scale-{key}.log").read_text().splitlines()[-1] == f"COMPLETE {key}",

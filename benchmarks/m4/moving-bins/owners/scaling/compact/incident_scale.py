@@ -21,7 +21,61 @@ def order(case, trial):
     return ["shared", "incident"] if forward else ["incident", "shared"]
 
 
+def placement():
+    """Only record aggregate CPU counts, never host or account names."""
+    partition = os.environ["SLURM_JOB_PARTITION"]
+
+    def demand():
+        rows = subprocess.check_output(["squeue", "-h", "-r", "-p", partition, "-t",
+                                        "RUNNING,COMPLETING", "-o", "%C"], text=True).split()
+        return sum(map(int, rows))
+
+    for _ in range(3):
+        before = demand()
+        rows = subprocess.check_output(["sinfo", "-N", "-h", "-p", partition, "-o", "%C"],
+                                       text=True).split()
+        used = sum(int(s.split("/")[0]) for s in rows)
+        capacity = sum(int(s.split("/")[-1]) for s in rows)
+        after = demand()
+        if before == after:
+            return [after, used, capacity]
+        time.sleep(0.5)
+    raise RuntimeError("unstable Slurm census")
+
+
+def acceptable(sample, cores):
+    requested, used, capacity = sample
+    return cores <= requested == used <= capacity
+
+
+def checked_run(args, out, cores):
+    samples = [placement()]
+    require(acceptable(samples[0], cores), "jobs share cores before launch")
+    start = time.monotonic()
+    with subprocess.Popen(args, cwd=out) as job:
+        try:
+            while True:
+                try:
+                    code = job.wait(timeout=12)
+                    break
+                except subprocess.TimeoutExpired:
+                    if time.monotonic()-start > 600:
+                        raise TimeoutError("wave step timeout")
+                    samples.append(placement())
+            seconds = time.monotonic()-start
+        except BaseException:
+            job.kill()
+            raise
+    require(code == 0, "wave launch failed")
+    samples.append(placement())
+    require(all(acceptable(s, cores) for s in samples), "jobs share cores during run")
+    return seconds, samples
+
+
 def measure(case, trial, tag, part):
+    samples = part["allocation"]
+    require(len(samples) >= 2 and all(acceptable(s, part["ranks"]*part["threads"]) for s in samples),
+            "overlapping or incomplete CPU census")
     trace, cuts, item = check(case, tag, part, True, order=order(case, trial))
     require(len(trace[0]) == 16 and len(trace[1]) == 4, "incomplete wave")
     if case != "s16":
@@ -83,10 +137,8 @@ def main():
             if tag == "incident":
                 args.append("--incident-supports")
         args += ["wave", "switch", "new", "end", tag, "forced" if serial else "assembly", "16"]
-        start = time.monotonic()
-        subprocess.run(args, cwd=out, check=True, timeout=600)
-        seconds = time.monotonic()-start
-        part = dict(ranks=ranks, threads=workers, policy="forced" if serial else "assembly",
+        seconds, samples = checked_run(args, out, ranks*workers)
+        part = dict(allocation=samples, ranks=ranks, threads=workers, policy="forced" if serial else "assembly",
                     checkpoint=sha(out/tag), seconds=seconds,
                     reports=[capture(out, tag, i, hosts) for i in range(ranks)])
         results[tag] = measure(case, trial, tag, part)
