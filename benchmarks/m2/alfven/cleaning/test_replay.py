@@ -45,6 +45,18 @@ class ReplayTests(unittest.TestCase):
         body = stream(parent, end)
         expected = sha(stream(case["parent"], case["checkpoint"]))
         self.assertEqual(stream_hashes(io.BytesIO(body), case, parent, end), (sha(body), expected))
+        for number in (1, 37, 127, 128):
+            expected_stream = body.replace(b" 36 ", f" {number} ".encode())
+            numbered = dict(case, window=number)
+            digest = sha(stream(case["parent"], case["checkpoint"]).replace(
+                b" 36 ", f" {number} ".encode()))
+            self.assertEqual(stream_hashes(io.BytesIO(expected_stream), numbered, parent, end),
+                             (sha(expected_stream), digest))
+            with self.assertRaises(ValueError):
+                stream_hashes(io.BytesIO(body), numbered, parent, end)
+        for value in (0, -1, 129, True, 36., "36"):
+            with self.assertRaises(ValueError):
+                stream_hashes(io.BytesIO(body), dict(case, window=value), parent, end)
         _, changed = stream_hashes(io.BytesIO(body.replace(b"CELL", b"cell")), case, parent, end)
         self.assertNotEqual(changed, expected)
         for bad in (b"", body * 2, stream(end, parent), body.replace(b" 36 ", b" 35 "),

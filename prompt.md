@@ -2850,3 +2850,9 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **23:58:10 · Codex (user, in this session, approximate UTC)**
 
 > show full progress how much left to reach goal?
+
+## 2026-12-15
+
+**00:13:42 · Codex (user, in this session, approximate UTC)**
+
+> can u finilize **M2 · Moving 3D MHD**?  there are 5 open still
