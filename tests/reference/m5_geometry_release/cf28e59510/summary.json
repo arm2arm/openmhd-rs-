@@ -1,0 +1,91 @@
+{
+  "build": {
+    "binary": "0bddddc8fbaa7a42174f3b91b5d3eba2dc55af614504778608be5146d6f138ed",
+    "inputs": "c69a1d5238ad6c86844fb91449a7e3e8c3cc8a1b23236cc828043aa4bd938599",
+    "job": 4610,
+    "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-4.el9_9)"
+  },
+  "cases": [
+    {
+      "case": "rigid_4_cubed_multiple_wraps",
+      "job": 4622,
+      "output": "b7d714b7fb5a29bff9901da40f3dacf8c4735649d5a0304950f3cdc3b0a56651"
+    },
+    {
+      "case": "rigid_8_cubed_multiple_wraps",
+      "job": 4623,
+      "output": "002fd3258a3bda7b99d10558b7ccae5aa3955a058f93db7cfdb0e2f0fbe02a98"
+    },
+    {
+      "case": "bounded_h128",
+      "job": 4624,
+      "output": "d70b8acfd86802b32292cb4e792a6aecb57edb4aa1b12102391459931878f35f"
+    },
+    {
+      "case": "bounded_h256",
+      "job": 4625,
+      "output": "514ec6f9eb8f45b1355f85f5024f75c0a5f360cf2fde83317ae8d26f85cc377c"
+    },
+    {
+      "case": "bounded_h512",
+      "job": 4626,
+      "output": "778189617542836a65cbc88b8bb445349acf46a3f268cd8cb5ed67be437ea245"
+    },
+    {
+      "case": "bounded_h1024",
+      "job": 4627,
+      "output": "f19c9e747eab45f2419c57dbb1889c5f83f31d0fa5db40e5683a23775e829560"
+    },
+    {
+      "case": "periodic_h128",
+      "job": 4628,
+      "output": "2ba8ce6599539a58a894468df1ae7d5bcbb5b88b194557ba10207940f19af41c"
+    },
+    {
+      "case": "periodic_h256",
+      "job": 4629,
+      "output": "efe5c8be928913bd6fc4caabfacc083915a652aaff2d324d1da04a937ff5cd53"
+    },
+    {
+      "case": "periodic_h512",
+      "job": 4630,
+      "output": "86905fd1567a8551135013c6e9f8eecc56c11f46983493ec6ac9fcfec751008e"
+    },
+    {
+      "case": "periodic_h1024",
+      "job": 4611,
+      "output": "d0e03c5046485fd709498066270ab2e6c1bd64d1b33183745f1900b022c3f596"
+    }
+  ],
+  "inputs": {
+    "cases": [
+      "rigid_4_cubed_multiple_wraps",
+      "rigid_8_cubed_multiple_wraps",
+      "bounded_h128",
+      "bounded_h256",
+      "bounded_h512",
+      "bounded_h1024",
+      "periodic_h128",
+      "periodic_h256",
+      "periodic_h512",
+      "periodic_h1024"
+    ],
+    "launcher": "fc487e76a70703981aa924625a0707a2365300d8a93fde40b81a32f6020ddbd1",
+    "revision": "cf28e595108bdb08de5835f49ac84e0960f78702",
+    "source": "cc36cc14de3576e18f5fc2107bd1e59ac5d5f2949195d7a612b5fd3803a8da3c"
+  },
+  "jobs": [
+    {
+      "job": 4610,
+      "stage": "build"
+    },
+    {
+      "job": 4611,
+      "stage": "case"
+    },
+    {
+      "job": 4612,
+      "stage": "review"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 """Exercise release scheduling and fault handling without a running Slurm controller."""
+import hashlib
 import importlib.util
 import io
 import json
@@ -17,6 +18,26 @@ SPEC.loader.exec_module(release)
 
 def outcome(name):
     return f"test {name} ... ok\ntest result: ok. 1 passed; 0 failed; 0 ignored; 4 filtered out\n"
+
+
+class RecordedRelease(unittest.TestCase):
+    def test_scheduled_ledger_and_outputs(self):
+        folder = ROOT/"tests/reference/m5_geometry_release/cf28e59510"
+        self.assertEqual(release.digest(folder/"summary.json"),
+                         "cf9ef34ed6a8f3a447103bba114002177832bde49e3b62257e16acc930aa4e8e")
+        data = release.read(folder/"summary.json")
+        raw = release.read(folder/"outputs.json")
+        self.assertEqual(data["inputs"]["revision"], "cf28e595108bdb08de5835f49ac84e0960f78702")
+        self.assertEqual(data["inputs"]["cases"], list(release.CASES))
+        self.assertEqual([x["case"] for x in data["cases"]], list(release.CASES))
+        self.assertEqual(set(raw), set(release.CASES))
+        self.assertEqual([j["job"] for j in data["jobs"]], [4610, 4611, 4612])
+        self.assertEqual(data["build"]["job"], 4610)
+        self.assertEqual(len({r["job"] for r in data["cases"]}), len(release.CASES))
+        for row in data["cases"]:
+            name = row["case"]
+            release.passed(name, raw[name])
+            self.assertEqual(hashlib.sha256(raw[name].encode()).hexdigest(), row["output"])
 
 
 class Release(unittest.TestCase):
