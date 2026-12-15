@@ -22,10 +22,20 @@ def ledger(doc):
     count = {"prefix": 2, "restart": 14}.get(mode, 16)
     active = mode != "serial" and side == 4
     totals = [0]*count
+    rejected = active and mode == "trial" and ranks in (3, 8)
     charges = []
+    pending = sent = received = 0
     for rank, record in enumerate(doc["ranks"]):
         rows = [r.split() for r in record["diagnostics"] if r.startswith("DRIFT ")]
         require(len(rows) == (count if active else 0), "drift coverage")
+        restored = [s.split() for s in record["diagnostics"] if s.startswith("RESTORED ")]
+        require(len(restored) == int(rejected), "rollback receipt")
+        if rejected:
+            line, = restored
+            require(len(line) == 6 and line[1] == str(rank), "rollback rank")
+            pending += int(line[2])
+            sent += int(line[3])
+            received += int(line[4])
         extra = 0
         for t, fields in enumerate(rows):
             require(fields[:3] == ["DRIFT", str(rank), str(t+1)] and len(fields) == 6,
@@ -39,8 +49,14 @@ def ledger(doc):
             remote = total-owned
             announcement = 185*(ranks-1) + 4*remote
             halo = (120+8)*(ranks-1) + 56*remote
-            extra += announcement + halo
-        charges.append((len(rows), extra))
+            # --reject-window takes two unprofiled advances before
+            # migration and restores the same opening cut. COST counts
+            # both advances as well as their successful replay.
+            visits = 2 if rejected and t < 2 else 1
+            extra += visits*(announcement + halo)
+        charges.append((len(rows)+2*int(rejected), extra))
+    if rejected:
+        require(pending == 32 and sent == received > 0, "rollback cut")
     require(totals == [64 if active else 0]*count, "drift ownership")
     return charges
 
@@ -112,6 +128,12 @@ class DistributedDrift(unittest.TestCase):
 
     def test_duplicate_announcement(self):
         self.wrong_value("COST", 4, 1, "work or exchanges changed")
+
+    def test_missing_rejected_window(self):
+        rows = self.new["trial-n4-r3-t2"]["ranks"][0]["diagnostics"]
+        rows.remove(next(r for r in rows if r.startswith("RESTORED ")))
+        with self.assertRaisesRegex(ValueError, "rollback receipt"):
+            replay(self.old, self.new)
 
     def test_cartesian_bypass(self):
         rows = self.new["trial-n16-r8-t1"]["ranks"][1]["diagnostics"]
