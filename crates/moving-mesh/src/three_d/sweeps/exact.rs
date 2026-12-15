@@ -107,7 +107,7 @@ mod tests {
         );
         for exponent in 0..2047u64 {
             for mantissa in [0, 1, (1 << 52) - 1] {
-                let x = f64::from_bits(exponent << 52 | mantissa);
+                let x = f64::from_bits((exponent << 52) | mantissa);
                 assert_eq!(total(&[x]).unwrap(), x);
                 assert_eq!(total(&[-x]).unwrap(), -x);
                 assert_eq!(total(&[x, -x]).unwrap(), 0.);
