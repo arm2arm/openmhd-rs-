@@ -1,0 +1,516 @@
+{
+  "checks": {
+    "original-standing-0": {
+      "L1_over_amplitude": 0.0,
+      "magnetic": 2.220446049250313e-16,
+      "potential": 1.7997756063259374e-17,
+      "target": 2.7755575615628914e-16
+    },
+    "original-standing-1": {
+      "L1_over_amplitude": 0.0,
+      "magnetic": 2.220446049250313e-16,
+      "potential": 1.7997756063259374e-17,
+      "target": 2.7755575615628914e-16
+    },
+    "original-standing-2": {
+      "L1_over_amplitude": 0.0,
+      "magnetic": 2.220446049250313e-16,
+      "potential": 1.7997756063259374e-17,
+      "target": 2.7755575615628914e-16
+    },
+    "original-travelling-0": {
+      "L1_over_amplitude": 0.0,
+      "magnetic": 2.220446049250313e-16,
+      "potential": 1.7997756063259374e-17,
+      "target": 2.7755575615628914e-16
+    },
+    "original-travelling-1": {
+      "L1_over_amplitude": 0.0,
+      "magnetic": 2.220446049250313e-16,
+      "potential": 1.7997756063259374e-17,
+      "target": 2.7755575615628914e-16
+    },
+    "original-travelling-2": {
+      "L1_over_amplitude": 0.0,
+      "magnetic": 2.220446049250313e-16,
+      "potential": 1.7997756063259374e-17,
+      "target": 2.7755575615628914e-16
+    },
+    "projected-standing-0": {
+      "L1_over_amplitude": 0.0,
+      "magnetic": 1.0547118733938987e-14,
+      "potential": 4.4691220125667175e-15,
+      "target": 2.7755575615628914e-16
+    },
+    "projected-standing-1": {
+      "L1_over_amplitude": 0.0,
+      "magnetic": 1.0547118733938987e-14,
+      "potential": 4.4691220125667175e-15,
+      "target": 2.7755575615628914e-16
+    },
+    "projected-standing-2": {
+      "L1_over_amplitude": 0.0,
+      "magnetic": 1.0547118733938987e-14,
+      "potential": 4.4691220125667175e-15,
+      "target": 2.7755575615628914e-16
+    },
+    "projected-travelling-0": {
+      "L1_over_amplitude": 0.0,
+      "magnetic": 1.0547118733938987e-14,
+      "potential": 4.4691220125667175e-15,
+      "target": 2.7755575615628914e-16
+    },
+    "projected-travelling-1": {
+      "L1_over_amplitude": 0.0,
+      "magnetic": 1.0547118733938987e-14,
+      "potential": 4.4691220125667175e-15,
+      "target": 2.7755575615628914e-16
+    },
+    "projected-travelling-2": {
+      "L1_over_amplitude": 0.0,
+      "magnetic": 1.0547118733938987e-14,
+      "potential": 4.4691220125667175e-15,
+      "target": 2.7755575615628914e-16
+    }
+  },
+  "passed": true,
+  "predictions": [
+    {
+      "angle_degrees": 176.40014391871767,
+      "derivative": [
+        -0.02431462708772552,
+        -0.05336972319284215,
+        -0.08927999187773998
+      ],
+      "diagonal": 3.4970389989235744,
+      "longitudinal_rms_over_amplitude": 0.030547160045612917,
+      "n": 8,
+      "radius": "4",
+      "relative_wavenumber": 0.004543676597333147,
+      "responses": {
+        "mesh_scaled": {
+          "L1_over_amplitude": 0.47447604815555033,
+          "potential_ratio": 47.068168529198914,
+          "rms_over_amplitude": 0.4744761921838106
+        },
+        "minimum_L2": {
+          "L1_over_amplitude": 0.028150600912372453,
+          "potential_ratio": 151.27712132511502,
+          "rms_over_amplitude": 0.030547160045612882
+        },
+        "original": {
+          "L1_over_amplitude": 0.6925674753606356,
+          "potential_ratio": 1.0,
+          "rms_over_amplitude": 0.6925674753606359
+        },
+        "projected": {
+          "L1_over_amplitude": 0.6880787380570694,
+          "potential_ratio": 0.04558204077668099,
+          "rms_over_amplitude": 0.6880787380852526
+        }
+      },
+      "samples": 251
+    },
+    {
+      "angle_degrees": 13.712806888840241,
+      "derivative": [
+        2.44395945660194,
+        3.893669446431881,
+        3.87331527388685
+      ],
+      "diagonal": 24.17256879758238,
+      "longitudinal_rms_over_amplitude": 0.11533039477773979,
+      "n": 8,
+      "radius": "5/2",
+      "relative_wavenumber": 0.2556979103915566,
+      "responses": {
+        "mesh_scaled": {
+          "L1_over_amplitude": 0.10624886516530799,
+          "potential_ratio": 2.657843876013157,
+          "rms_over_amplitude": 0.11533040380115363
+        },
+        "minimum_L2": {
+          "L1_over_amplitude": 0.10624885281155007,
+          "potential_ratio": 2.6580219155024474,
+          "rms_over_amplitude": 0.1153303947777398
+        },
+        "original": {
+          "L1_over_amplitude": 0.44170516744468274,
+          "potential_ratio": 1.0,
+          "rms_over_amplitude": 0.4417076149820439
+        },
+        "projected": {
+          "L1_over_amplitude": 0.12929178843953332,
+          "potential_ratio": 2.3907659392579577,
+          "rms_over_amplitude": 0.13413904093424744
+        }
+      },
+      "samples": 81
+    },
+    {
+      "angle_degrees": 14.924133925780435,
+      "derivative": [
+        3.1671252614715226,
+        5.260084301832938,
+        4.918704405952354
+      ],
+      "diagonal": 33.62998636445585,
+      "longitudinal_rms_over_amplitude": 0.12529637247120679,
+      "n": 8,
+      "radius": "9/4",
+      "relative_wavenumber": 0.33463877156039956,
+      "responses": {
+        "mesh_scaled": {
+          "L1_over_amplitude": 0.1144007635262242,
+          "potential_ratio": 2.0297780039142483,
+          "rms_over_amplitude": 0.12529637489660747
+        },
+        "minimum_L2": {
+          "L1_over_amplitude": 0.11440075981420711,
+          "potential_ratio": 2.029851339728559,
+          "rms_over_amplitude": 0.12529637247120679
+        },
+        "original": {
+          "L1_over_amplitude": 0.3697217366243949,
+          "potential_ratio": 1.0,
+          "rms_over_amplitude": 0.3697387929020588
+        },
+        "projected": {
+          "L1_over_amplitude": 0.12443912538001092,
+          "potential_ratio": 1.9016326608531604,
+          "rms_over_amplitude": 0.13250747486038905
+        }
+      },
+      "samples": 57
+    },
+    {
+      "angle_degrees": 2.4017761379323623,
+      "derivative": [
+        4.011168273313519,
+        7.665660789912178,
+        10.679407101949845
+      ],
+      "diagonal": 13.997470766356944,
+      "longitudinal_rms_over_amplitude": 0.027060831202064695,
+      "n": 16,
+      "radius": "4",
+      "relative_wavenumber": 0.5846202962689874,
+      "responses": {
+        "mesh_scaled": {
+          "L1_over_amplitude": 0.024433568138291582,
+          "potential_ratio": 1.5616617498636043,
+          "rms_over_amplitude": 0.0270608312020787
+        },
+        "minimum_L2": {
+          "L1_over_amplitude": 0.024433568138265978,
+          "potential_ratio": 1.5616617968980304,
+          "rms_over_amplitude": 0.027060831202064737
+        },
+        "original": {
+          "L1_over_amplitude": 0.3295645840167583,
+          "potential_ratio": 1.0,
+          "rms_over_amplitude": 0.32956474127916396
+        },
+        "projected": {
+          "L1_over_amplitude": 0.024515073164884785,
+          "potential_ratio": 1.5589884324490688,
+          "rms_over_amplitude": 0.02710594286843346
+        }
+      },
+      "samples": 251
+    },
+    {
+      "angle_degrees": 1.1096117071521845,
+      "derivative": [
+        5.458549744695708,
+        10.675329496048136,
+        15.47745259595817
+      ],
+      "diagonal": 96.69027519032952,
+      "longitudinal_rms_over_amplitude": 0.01250488454479645,
+      "n": 16,
+      "radius": "5/2",
+      "relative_wavenumber": 0.8327816904044173,
+      "responses": {
+        "mesh_scaled": {
+          "L1_over_amplitude": 0.011282215257328006,
+          "potential_ratio": 1.0965675055599193,
+          "rms_over_amplitude": 0.012504884545039313
+        },
+        "minimum_L2": {
+          "L1_over_amplitude": 0.011282215256868766,
+          "potential_ratio": 1.0965675991359847,
+          "rms_over_amplitude": 0.012504884544796403
+        },
+        "original": {
+          "L1_over_amplitude": 0.08139114549587267,
+          "potential_ratio": 1.0,
+          "rms_over_amplitude": 0.08139310572149488
+        },
+        "projected": {
+          "L1_over_amplitude": 0.011944086188913615,
+          "potential_ratio": 1.0926491217555887,
+          "rms_over_amplitude": 0.012923720636798369
+        }
+      },
+      "samples": 81
+    },
+    {
+      "angle_degrees": 1.0963750224904585,
+      "derivative": [
+        5.580893752095419,
+        10.95648590485185,
+        15.872107157442226
+      ],
+      "diagonal": 134.5199454578234,
+      "longitudinal_rms_over_amplitude": 0.012355730667675438,
+      "n": 16,
+      "radius": "9/4",
+      "relative_wavenumber": 0.854024746767647,
+      "responses": {
+        "mesh_scaled": {
+          "L1_over_amplitude": 0.011184543911547768,
+          "potential_ratio": 1.0692960073947326,
+          "rms_over_amplitude": 0.012355730668082553
+        },
+        "minimum_L2": {
+          "L1_over_amplitude": 0.011184543910866318,
+          "potential_ratio": 1.0692961248347332,
+          "rms_over_amplitude": 0.012355730667675344
+        },
+        "original": {
+          "L1_over_amplitude": 0.06045679660859974,
+          "potential_ratio": 1.0,
+          "rms_over_amplitude": 0.06046183896586342
+        },
+        "projected": {
+          "L1_over_amplitude": 0.011987853275711226,
+          "potential_ratio": 1.0649579193891385,
+          "rms_over_amplitude": 0.01289933817660698
+        }
+      },
+      "samples": 57
+    },
+    {
+      "angle_degrees": 0.22765778094506398,
+      "derivative": [
+        5.967353069734588,
+        11.88263410509066,
+        17.69764746691317
+      ],
+      "diagonal": 55.989883065427776,
+      "longitudinal_rms_over_amplitude": 0.0027469746854119257,
+      "n": 32,
+      "radius": "4",
+      "relative_wavenumber": 0.9415858523245941,
+      "responses": {
+        "mesh_scaled": {
+          "L1_over_amplitude": 0.002476249326651087,
+          "potential_ratio": 1.0383670129365261,
+          "rms_over_amplitude": 0.0027469746854119352
+        },
+        "minimum_L2": {
+          "L1_over_amplitude": 0.00247624932665104,
+          "potential_ratio": 1.038367013414127,
+          "rms_over_amplitude": 0.0027469746854119283
+        },
+        "original": {
+          "L1_over_amplitude": 0.03623019852766887,
+          "potential_ratio": 1.0,
+          "rms_over_amplitude": 0.03623026289760137
+        },
+        "projected": {
+          "L1_over_amplitude": 0.0025232558769211055,
+          "potential_ratio": 1.037963565690783,
+          "rms_over_amplitude": 0.002773117434876075
+        }
+      },
+      "samples": 251
+    },
+    {
+      "angle_degrees": 0.08431521032330297,
+      "derivative": [
+        6.121567639522266,
+        12.222417944921622,
+        18.28580380913131
+      ],
+      "diagonal": 386.76110076131806,
+      "longitudinal_rms_over_amplitude": 0.0010173703408972116,
+      "n": 32,
+      "radius": "5/2",
+      "relative_wavenumber": 0.9711169377924218,
+      "responses": {
+        "mesh_scaled": {
+          "L1_over_amplitude": 0.0009173231208269831,
+          "potential_ratio": 1.0067911706945154,
+          "rms_over_amplitude": 0.0010173703409031112
+        },
+        "minimum_L2": {
+          "L1_over_amplitude": 0.0009173231208155281,
+          "potential_ratio": 1.0067911742552507,
+          "rms_over_amplitude": 0.001017370340897253
+        },
+        "original": {
+          "L1_over_amplitude": 0.006672818679581001,
+          "potential_ratio": 1.0,
+          "rms_over_amplitude": 0.0066730380213957784
+        },
+        "projected": {
+          "L1_over_amplitude": 0.0015525712845709681,
+          "potential_ratio": 1.005559018445098,
+          "rms_over_amplitude": 0.0015706105394283877
+        }
+      },
+      "samples": 81
+    },
+    {
+      "angle_degrees": 0.079452326392642,
+      "derivative": [
+        6.131336230433476,
+        12.24590287328567,
+        18.322310999461752
+      ],
+      "diagonal": 538.0797818312936,
+      "longitudinal_rms_over_amplitude": 0.0009586934948254608,
+      "n": 32,
+      "radius": "9/4",
+      "relative_wavenumber": 0.9730069006601342,
+      "responses": {
+        "mesh_scaled": {
+          "L1_over_amplitude": 0.0008631680291689968,
+          "potential_ratio": 1.004835586823142,
+          "rms_over_amplitude": 0.0009586934948371465
+        },
+        "minimum_L2": {
+          "L1_over_amplitude": 0.0008631680291412027,
+          "potential_ratio": 1.004835591689813,
+          "rms_over_amplitude": 0.0009586934948254367
+        },
+        "original": {
+          "L1_over_amplitude": 0.004801275847394328,
+          "potential_ratio": 1.0,
+          "rms_over_amplitude": 0.0048017437773787
+        },
+        "projected": {
+          "L1_over_amplitude": 0.001528359474182191,
+          "potential_ratio": 1.0035927035672032,
+          "rms_over_amplitude": 0.001543241656092777
+        }
+      },
+      "samples": 57
+    },
+    {
+      "angle_degrees": 0.016692019815095556,
+      "derivative": [
+        6.235523513634866,
+        12.467069317617604,
+        18.690827448493415
+      ],
+      "diagonal": 223.9595322617111,
+      "longitudinal_rms_over_amplitude": 0.0002048463039703419,
+      "n": 64,
+      "radius": "4",
+      "relative_wavenumber": 0.9917870808177764,
+      "responses": {
+        "mesh_scaled": {
+          "L1_over_amplitude": 0.00018446536681806643,
+          "potential_ratio": 1.0026247713426313,
+          "rms_over_amplitude": 0.00020484630397040287
+        },
+        "minimum_L2": {
+          "L1_over_amplitude": 0.00018446536681801181,
+          "potential_ratio": 1.0026247713691758,
+          "rms_over_amplitude": 0.0002048463039703457
+        },
+        "original": {
+          "L1_over_amplitude": 0.002611255487916373,
+          "potential_ratio": 1.0,
+          "rms_over_amplitude": 0.00261126160425457
+        },
+        "projected": {
+          "L1_over_amplitude": 0.00029754780589480006,
+          "potential_ratio": 1.0024013409010875,
+          "rms_over_amplitude": 0.00030177235551919845
+        }
+      },
+      "samples": 251
+    },
+    {
+      "angle_degrees": 0.005612613080946708,
+      "derivative": [
+        6.246516945324089,
+        12.491634592237848,
+        18.734187321362803
+      ],
+      "diagonal": 1547.0444030452722,
+      "longitudinal_rms_over_amplitude": 6.88786055499628e-05,
+      "n": 64,
+      "radius": "5/2",
+      "relative_wavenumber": 0.9939493180027364,
+      "responses": {
+        "mesh_scaled": {
+          "L1_over_amplitude": 6.200671941195865e-05,
+          "potential_ratio": 1.0004436615012575,
+          "rms_over_amplitude": 6.887860555025786e-05
+        },
+        "minimum_L2": {
+          "L1_over_amplitude": 6.200671941102263e-05,
+          "potential_ratio": 1.0004436617132424,
+          "rms_over_amplitude": 6.887860554993107e-05
+        },
+        "original": {
+          "L1_over_amplitude": 0.00044630830654059615,
+          "potential_ratio": 1.0,
+          "rms_over_amplitude": 0.0004463241027715228
+        },
+        "projected": {
+          "L1_over_amplitude": 0.00025047243108962294,
+          "potential_ratio": 1.0002012864420315,
+          "rms_over_amplitude": 0.0002505619313419316
+        }
+      },
+      "samples": 81
+    },
+    {
+      "angle_degrees": 0.005209681737747131,
+      "derivative": [
+        6.247165808265584,
+        12.493211981026814,
+        18.736698229536515
+      ],
+      "diagonal": 2152.3191273251746,
+      "longitudinal_rms_over_amplitude": 6.393378808507441e-05,
+      "n": 64,
+      "radius": "9/4",
+      "relative_wavenumber": 0.9940781915240454,
+      "responses": {
+        "mesh_scaled": {
+          "L1_over_amplitude": 5.7582107135250465e-05,
+          "potential_ratio": 1.0003139626753128,
+          "rms_over_amplitude": 6.393378808574201e-05
+        },
+        "minimum_L2": {
+          "L1_over_amplitude": 5.758210713375027e-05,
+          "potential_ratio": 1.0003139629653668,
+          "rms_over_amplitude": 6.393378808506059e-05
+        },
+        "original": {
+          "L1_over_amplitude": 0.0003185525298701707,
+          "potential_ratio": 1.0,
+          "rms_over_amplitude": 0.0003185847959550439
+        },
+        "projected": {
+          "L1_over_amplitude": 0.00020847466815628962,
+          "potential_ratio": 1.0001142298879842,
+          "rms_over_amplitude": 0.0002085899077378792
+        }
+      },
+      "samples": 57
+    }
+  ],
+  "schema": "m2c-cartesian-opening-symbol-v1",
+  "source": "0b5f630e7589ea88421a1cde7909000b3ebf71c8",
+  "stage": "initial",
+  "summary_sha256": "2729996b37bbefe2a7f5d6611545e9b2000c45debd3d645b6fb1b3d2570f3768",
+  "whole_C02": false
+}
