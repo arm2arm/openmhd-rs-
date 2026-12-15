@@ -27,6 +27,14 @@ per-rank sum of resident face entries by 61.6%. Total traffic increased
 temporary tessellation can now use exact peer certificates, with global
 sites and moment summaries.
 
+The [two-node geometry comparison](../benchmarks/m4/moving-bins/owners/scaling/compact/SCALING.md)
+matched the cell-centroid digest and face counts on every repeat at 8³
+and 16³. At 16³ on eight ranks the median maximum-rank time fell from
+5.612 to 3.816 s and maximum process memory from 208.0 to 175.6 MiB.
+Four ranks measured 3.736 s. Single-rank runs were slower and used
+more memory. These timings isolate one Lloyd rebuild. Full-solver
+scaling with distributed accepted geometry remains open.
+
 ## Parallel work to complete M3
 
 M3 has one open roadmap item covering several code paths. The current
