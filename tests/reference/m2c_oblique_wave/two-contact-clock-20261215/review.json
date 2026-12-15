@@ -1,0 +1,81 @@
+{
+  "clock_verified": true,
+  "components": 1066,
+  "faces": 1066,
+  "guarded": 4,
+  "initial": {
+    "analytic_continuous_magnetic_energy": 0.07002960881320328,
+    "cells": 128,
+    "characteristic_speed": 1.786759991590479,
+    "field_scale": 0.39593133104820477,
+    "initial_time": 0.0,
+    "macro_interval": 0.1,
+    "max_pressure_error": 2.220446049250313e-16,
+    "max_relative_thermal_error": 1.7710649993332838e-16,
+    "mean_field": [
+      0.2,
+      0.1,
+      -0.3
+    ],
+    "stored_magnetic_energy": 0.07000563377420445,
+    "timestep_limit": 0.0028143262324298746,
+    "total_conserved": [
+      1.0,
+      0.2,
+      -0.1,
+      0.05,
+      1.5962556337742042
+    ],
+    "volume": 1.0
+  },
+  "initial_sha256": "2215554d5b1dad1de55c6139c46b08e6f6c58e71ce5b66d1fbb8ca82fc029f99",
+  "inputs": {
+    "arguments": "a1e5f2e237fdda5f84364e2af2e148e39e82a7d0c9cfe485e915c1e650371244",
+    "literal": "edd84b326b0579583e2bdafd2b77e2b1fdd10d2863018769edea1d2ac7cef74c",
+    "reference": "432ba432e2de37995436b513f790f92d95b58600f8dd978a86fddaab4c2f16f3"
+  },
+  "interior_births": 3,
+  "interior_retirements": 3,
+  "native": {
+    "arguments": "a1e5f2e237fdda5f84364e2af2e148e39e82a7d0c9cfe485e915c1e650371244",
+    "binary": "ac89908c09c46219dace55cd4e45be706a77e73b483f1c10cd28908fed697f85",
+    "clock": "e369232ad48c13d344f0af7e0e40908e7f39aa9f17b4ad85528b9892a9458490",
+    "job": "3062",
+    "params": [
+      "--two-contacts",
+      "--certify-event-windows",
+      "120000",
+      "100000",
+      "50000000",
+      "128"
+    ],
+    "seconds": 79.23906335700303,
+    "status": 0
+  },
+  "prefix_sha256": "3f48095a1e62e88f050679b822d4a66ce647d04e33aa93c2af1fb2216eb72749",
+  "rounded_witnesses": 1066,
+  "schedules": {
+    "8": {
+      "intervals": 415,
+      "largest_gap": 4096,
+      "smallest_gap": 1
+    },
+    "9": {
+      "intervals": 821,
+      "largest_gap": 2048,
+      "smallest_gap": 1
+    },
+    "10": {
+      "intervals": 1392,
+      "largest_gap": 1024,
+      "smallest_gap": 1
+    }
+  },
+  "schema": "m2c-two-contact-clock-review-v1",
+  "target_ticks": [
+    349525,
+    350549
+  ],
+  "ticks": 1048576,
+  "transient": 2
+}

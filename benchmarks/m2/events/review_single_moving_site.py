@@ -148,6 +148,16 @@ def reference_components(literal, duration):
     centers = set(product((F(1, 8), F(3, 8), F(5, 8), F(7, 8)), repeat=3))
     require(centers.issubset(generators.values()) and all(0 <= v < 1 for x in (*generators.values(), start) for v in x),
             "stationary quarter-grid cover and primary-chart seeds")
+    paired = clipped_components(generators, {peer: (start, displacement)})
+    return paired, generators, start, motion[peer]
+
+
+def clipped_components(generators, paths):
+    """Intersect each stationary cell with at most one moving image plane.
+
+    The caller must certify the stationary quarter-grid cover, primary
+    chart, travel bound and absence of direct moving-to-moving contacts.
+    """
     denominator = max(v.denominator for point in generators.values() for v in point)
     points = {k: tuple(int(v*denominator) for v in point) for k, point in generators.items()}
     winding = dict.fromkeys(points, (0, 0, 0))
@@ -162,7 +172,16 @@ def reference_components(literal, duration):
         planes = reference.constraints(owner, points, (denominator,) * 3, winding)
         planes = [p for p in planes if p["other"] == owner or 16 * p["h"] <= 3 * denominator**2]
         vertices, faces, _ = reference.certified_surface(planes, denominator, reference.exact_vertices(planes))
-        neighbour = nearby(minus(start, position), displacement)
+        candidates = []
+        for peer, (start, displacement) in paths.items():
+            neighbour = nearby(minus(start, position), displacement)
+            if neighbour:
+                candidates.append((peer, displacement, neighbour))
+        require(len(candidates) <= 1, "overlapping moving-site influence on a stationary cell")
+        if candidates:
+            peer, displacement, neighbour = candidates[0]
+        else:
+            neighbour = None
         for plane, polygon in faces:
             require(plane["other"] != owner, "stationary quarter-grid cover excludes self-image faces")
             facet = [vertices[j] for j in polygon]
@@ -175,9 +194,9 @@ def reference_components(literal, duration):
             add(key, components(slack_polynomials(vertices, initial, displacement), -1),
                 owner, vertices, -1, image)
     for key, records in paired.items():
-        require(len(records) == (1 if peer in key[:2] else 2) and all(r[0] == records[0][0] for r in records),
+        require(len(records) == (1 if any(peer in key[:2] for peer in paths) else 2) and all(r[0] == records[0][0] for r in records),
                 "reciprocal stationary-facet time components")
-    return paired, generators, start, motion[peer]
+    return paired
 
 
 def positive_at_rounded_witness(records, generators, start, velocity, elapsed):

@@ -43,6 +43,25 @@ impl InitialFields {
     }
 
     pub fn cell(self, geometry: &ValidatedGeometry3, owner: CellRef3) -> Result<CellMaterial3> {
+        self.integrate(geometry, owner, false)
+    }
+
+    /// On nearly collapsed faces the validated local fan retains positive
+    /// triangle weights that reconstructed binary64 vertices can lose.
+    pub fn cell_with_local_fan(
+        self,
+        geometry: &ValidatedGeometry3,
+        owner: CellRef3,
+    ) -> Result<CellMaterial3> {
+        self.integrate(geometry, owner, true)
+    }
+
+    fn integrate(
+        self,
+        geometry: &ValidatedGeometry3,
+        owner: CellRef3,
+        use_local_fan: bool,
+    ) -> Result<CellMaterial3> {
         let cell = geometry.cell(owner)?;
         let position = cell.generator.position;
         let mut volume = 0.;
@@ -51,8 +70,13 @@ impl InitialFields {
             let mut vertices = face.vertices();
             let a = vertices.next().ok_or("missing face pivot")?;
             let mut b = vertices.next().ok_or("missing face edge")?;
-            for c in vertices {
-                let dv = dot(a, cross(b, c)) / 6.;
+            for (i, c) in vertices.enumerate() {
+                let rounded = || dot(a, cross(b, c)) / 6.;
+                let dv = if use_local_fan {
+                    face.retained_tetrahedron_volume(i).unwrap_or_else(rounded)
+                } else {
+                    rounded()
+                };
                 if !dv.is_finite() || dv < 0. {
                     return Err("invalid oriented volume in S20 material integral".into());
                 }

@@ -101,6 +101,20 @@ def oracle(p):
     dt=exact(p['dt'])
     motion=[scale(w,dt) for w in velocities]
     need(len(sites)==69 and len(set(sites))==69 and all(v==ZERO for j,v in enumerate(motion) if j!=4),"stationary catalog")
+    return _triangle_certificate(p, sites, motion)
+
+
+def two_contact_oracle(p):
+    """The second moving site participates in the all-image clearance bound."""
+    sites = [tuple(map(exact, r["position"])) for r in p["sites"]]
+    motion = [scale(tuple(map(exact, r["velocity"])), exact(p["dt"])) for r in p["sites"]]
+    need(p["schema"] == "m2c-two-contact-v1" and p["periodic"] is True
+         and len(sites) == len(set(sites)) == 128
+         and [i for i, v in enumerate(motion) if v != ZERO] == [4, 9], "two moving sites")
+    return _triangle_certificate(p, sites, motion)
+
+
+def _triangle_certificate(p, sites, motion):
     a,b,c,d,e=sites[:5];rows=[minus(x,d) for x in (a,b,c)]
     # G*(O-D)=|A_i-D|²/2. Use rows G_i=(A_i-D).
     centre=plus(d,solve(rows,[dot(g,g)/2 for g in rows]))

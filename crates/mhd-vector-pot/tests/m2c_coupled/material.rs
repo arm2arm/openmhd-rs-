@@ -159,3 +159,95 @@ fn material_initialization_preserves_uniform_state_and_rejects_negative_thermal_
     });
     assert!(matches!(rejection,Err(e) if e.to_string().contains("pressure")));
 }
+
+#[test]
+fn material_default_matches_explicit_methods_and_metric_restart() {
+    let f = profile();
+    let s = sites();
+    let base = PeriodicMhd3::from_material_integrals(
+        domain(),
+        &s,
+        flow(&s),
+        f.model().unwrap(),
+        |g, i| f.cell(g, i),
+    )
+    .unwrap();
+    let build = |methods, translation| {
+        PeriodicMhd3::from_material_integrals_with_methods(
+            domain(),
+            &s,
+            (flow(&s), translation),
+            f.model().unwrap(),
+            methods,
+            |g, i| f.cell(g, i),
+        )
+    };
+    let original = build(CoupledMethods3::default(), None).unwrap();
+    let tag = b"test material";
+    assert_eq!(
+        base.checkpoint_bytes(tag).unwrap(),
+        original.checkpoint_bytes(tag).unwrap()
+    );
+    let methods = CoupledMethods3 {
+        magnetic: MagneticReconstruction3::PeriodicMetric,
+        face: FaceReconstruction3::LimitedLinearResolvedLimiters,
+        ..CoupledMethods3::default()
+    };
+    assert!(
+        matches!(build(methods, None), Err(e) if e.to_string().contains("requires split translation"))
+    );
+    let metric = build(methods, Some([0.; 3])).unwrap();
+    assert_ne!(metric.field(), base.field());
+    let mut mean = [0.; 3];
+    for (i, c) in metric.geometry().cells().iter().enumerate() {
+        let q = metric.primitives()[i];
+        assert!((q.pressure - f.pressure).abs() < 2e-13);
+        assert!(q.density > 0.);
+        for (sum, b) in mean.iter_mut().zip(metric.field()[i]) {
+            *sum += c.volume * b;
+        }
+    }
+    assert!(
+        mean.iter()
+            .zip(f.mean_field)
+            .all(|(m, b)| (m - b).abs() < 1e-12)
+    );
+    let bytes = metric.checkpoint_bytes(tag).unwrap();
+    let (resumed, metadata) = PeriodicMhd3::from_checkpoint(&bytes).unwrap();
+    assert_eq!(metadata, tag);
+    assert_eq!(resumed.prescribed_translation(), Some([0.; 3]));
+    assert_eq!(resumed.magnetic_reconstruction(), methods.magnetic);
+    assert_eq!(resumed.face_reconstruction(), methods.face);
+    assert_eq!(resumed.checkpoint_bytes(tag).unwrap(), bytes);
+}
+
+#[test]
+fn material_retains_positive_tetrahedra_on_the_two_contact_mesh() {
+    let c = motion_io::parse_catalog(include_str!("two-contact-sites.txt")).unwrap();
+    let support = HalfSpaceOracle3::build_supported_periodic(c.domain, &c.generators).unwrap();
+    let g = support.geometry();
+    assert_eq!(g.cells().len(), 128);
+    let mut negative = 0;
+    let mut mass = 0.;
+    let f = profile();
+    for i in 0..g.cells().len() {
+        let r = g.cell_ref(i).unwrap();
+        for face in g.oriented_faces(r).unwrap() {
+            let mut vertices = face.vertices();
+            let a = vertices.next().unwrap();
+            let mut b = vertices.next().unwrap();
+            for (k, c) in vertices.enumerate() {
+                if mhd_core::dot(a, mhd_core::cross(b, c)) < 0. {
+                    assert!(face.retained_tetrahedron_volume(k).unwrap() > 0.);
+                    negative += 1;
+                }
+                b = c;
+            }
+        }
+        let material = f.cell_with_local_fan(g, r).unwrap();
+        assert!(material.gas_conserved[0] > 0.);
+        mass += material.gas_conserved[0];
+    }
+    assert!(negative > 0, "exercise the rounded fan orientation failure");
+    assert!((mass - f.density).abs() <= 2e-12);
+}
