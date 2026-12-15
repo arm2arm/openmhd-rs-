@@ -134,7 +134,9 @@ def first_pair():
 
 
 def verdict(raw, clock, reference):
-    require(raw["schema"] == "m2c-two-contact-physical-review-v1"
+    require(set(raw) == {"schema", "origins", "levels", "pairs", "tolerance_passed", "endpoint",
+                         "decreasing_and_within_tolerance"}
+            and raw["schema"] == "m2c-two-contact-physical-review-v1"
             and set(raw["origins"]) == set(raw["levels"]) == {"8", "9", "10"}
             and len(raw["pairs"]) == 2, "three complete levels")
     levels = {n: level_result(n, raw["origins"][str(n)], raw["levels"][str(n)], clock, reference)
