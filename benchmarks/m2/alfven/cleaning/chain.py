@@ -97,7 +97,9 @@ def _compare(case, label, packets, ticks, initial):
             require_sensitive(result)
         controls.append(result)
     require(controls[0]["distinguishes"] == controls[1]["distinguishes"], "control disagreement")
-    for a, b in zip(left["intervals"], right["intervals"], strict=True):
+    # Keep the paired check strict on cluster Python versions before 3.10.
+    require(len(left["intervals"]) == len(right["intervals"]) == len(ticks), "unequal interval counts")
+    for a, b in zip(left["intervals"], right["intervals"]):
         require(all(a[k] == b[k] for k in ("lost", "gained", "volume_change", "phi_span")),
                 "different accepted geometry")
     return dict(job=record["job"], svd=controls[0], ordered=controls[1])
