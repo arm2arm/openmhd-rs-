@@ -63,6 +63,21 @@ class StrictWaves(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "insensitive"):
                 require_sensitive(dict(distinguishes=flags))
 
+    def test_retained_local_failure_cannot_release_the_next_window(self):
+        from initial_archive import ROOT, measure as review_failure
+        from initial_review import verify_frame
+        from early import manifest
+
+        data = review_failure(ROOT)
+        self.assertEqual(data, json.loads((ROOT/"verification.json").read_bytes()))
+        self.assertFalse(data["passed"])
+        self.assertEqual(data["intervals"], 1536)
+        self.assertFalse(any(row["complete"] for row in data["signed_attempts"].values()))
+        cases, frames = manifest()
+        for label in frames:
+            with self.subTest(label=label), self.assertRaisesRegex(ValueError, "insensitive"):
+                verify_frame(ROOT, label, 1, cases[1][label], frames[label], None)
+
     def test_registered_mode(self):
         for n in range(1, 10):
             case = dict(window=n, parent=None if n == 1 else "a"*64)

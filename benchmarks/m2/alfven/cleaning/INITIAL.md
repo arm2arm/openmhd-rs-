@@ -66,3 +66,7 @@ hashes to match before evaluating the diagnostic. Report the two
 local outcomes alongside the cumulative outcomes. The cumulative
 result cannot change the local verdict or authorize a subsequent
 window.
+
+## Results
+
+The [archived W1 decision](../../../../tests/reference/m2c_oblique_wave/b01-start-w1-20261215/README.md) records the six failed local controls and the two incomplete SVD repeat attempts. The separate [W10 replay](../../../../tests/reference/m2c_oblique_wave/b01-early-w10-20261215/README.md) passed after the registered chart change. The two segments remain disconnected in this new observer history.
