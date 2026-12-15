@@ -52,3 +52,53 @@ This isolates advective gauge terms and their assembly in the evolved
 potential. It reuses the physical face fluxes, transport donor and
 screening solve. Independent validation of those quantities, full-period
 coverage and the magnetic accuracy gates remain separate.
+
+## Repeat one trajectory
+
+Build the example from `574a2d7805e4c27ea01bf6b3aaf247f452dfd903` with the locked
+Rust toolchain. The recorder is opt-in. The original executable and
+the replay build have distinct identities. For comparison, the
+[existing migration and verification procedure](PLAN.md) accounts
+for the identities and seals while preserving state and clock words.
+
+Use the current repository for the Python commands and the driver
+from that build. Python 3.10+ and NumPy are required for per-cell
+reconstruction. The reduction of archived maxima needs only the Python
+standard library. Run each trajectory in a separate fresh directory.
+The compressed input contains the five original checkpoints in order,
+from W36 to W40. The fourth checkpoint starts this run.
+
+```bash
+set -euo pipefail
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+d=benchmarks/m2/alfven/cleaning
+p=tests/reference/m2c_oblique_wave
+driver=target/release/examples/m2c-alfven
+label=standing-1
+work=$(mktemp -d)
+mkdir "$work/inputs"
+gzip -dc "$p/b01-cleaning-w36-20261214/catalog.txt.gz" > "$work/inputs/catalog.txt"
+python3 -B - "$p/b01-origins-w40-20261215/$label.bin.gz" "$work" <<'PY'
+import gzip, sys
+from pathlib import Path
+body = gzip.decompress(Path(sys.argv[1]).read_bytes())
+if len(body) != 5*82500:
+    raise ValueError("unexpected restart inventory")
+(Path(sys.argv[2])/"inputs/parent.bin").write_bytes(body[-165000:-82500])
+PY
+python3 -B "$d/test_advective.py" -v
+OPENMHD_B01_GAUGE_RATES=gauge.txt python3 -B "$d/replay.py" "$driver" \
+    "$p/b01-cleaning-w40-20261215/40/cases.json" "$label" "$work/inputs" "$work/run"
+python3 -B "$d/check_advective.py" "$work/run" "$label" "$driver" "$work/report.json.gz"
+```
+
+The build command on the specified revision is
+`cargo build --locked --release -p mhd-vector-pot --features rounded-unit-periodic-chart --example m2c-alfven`.
+Use the same labels with indices 0, 1 and 2 for standing and travelling
+waves. The rate file contains owner-ordered binary64 words in hexadecimal.
+Each row gives three velocity components, nine Jacobian entries in
+component-major order, then six triples for guide plus cleaning, signed
+distortion, electromotive source, transport, total raw rate and screened
+increment. The output path must be unused. Partial traces fail the final
+check. Keep the unmodified native stream, predictor file, digests and
+restart alongside the sidecar until review completes.
