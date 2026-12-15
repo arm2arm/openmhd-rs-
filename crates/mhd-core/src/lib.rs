@@ -72,7 +72,6 @@ impl IdealGas {
         let root_rho = q.density.sqrt();
         let sound = self.gamma.sqrt() * (q.pressure.sqrt() / root_rho);
         let alfven = q.magnetic.map(|b| b / root_rho);
-        let magnitude = |v: Vec3| v[0].hypot(v[1]).hypot(v[2]);
         let scale = sound.max(magnitude(alfven));
         if scale == 0.0 || !scale.is_finite() {
             return scale;
@@ -84,7 +83,7 @@ impl IdealGas {
         let a2 = a * a;
         let b2 = dot(b, b);
         // (a²+b²)²-4a²bn² = (a²-b²)²+4a²bt², evaluated with hypot.
-        let discriminant_root = (a2 - b2).hypot(2.0 * a * magnitude(bt));
+        let discriminant_root = hypot(a2 - b2, 2.0 * a * magnitude(bt));
         scale * (0.5 * (a2 + b2 + discriminant_root)).sqrt()
     }
 }
@@ -105,6 +104,19 @@ impl Primitive {
         }
         Ok(())
     }
+}
+
+#[cfg(feature = "portable-norm")]
+use libm::hypot;
+
+#[cfg(not(feature = "portable-norm"))]
+fn hypot(x: f64, y: f64) -> f64 {
+    x.hypot(y)
+}
+
+/// Euclidean magnitude with the same scaling and norm order as the fast mode.
+pub fn magnitude(v: Vec3) -> f64 {
+    hypot(hypot(v[0], v[1]), v[2])
 }
 
 pub fn dot(a: Vec3, b: Vec3) -> f64 {

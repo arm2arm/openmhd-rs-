@@ -8,6 +8,7 @@ repository.workspace = true
 description = "Serial 2.5D vector-potential reference, kinematic pilot and gauge/cleaning audit"
 
 [features]
+portable-norm = ["moving-mesh/portable-norm", "mhd-core/portable-norm"]
 rounded-unit-periodic-chart = ["moving-mesh/rounded-unit-periodic-chart"]
 
 [dependencies]

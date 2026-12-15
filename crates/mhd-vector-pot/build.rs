@@ -57,6 +57,7 @@ fn main() {
         "CARGO_ENCODED_RUSTFLAGS",
         "CARGO_CFG_TARGET_FEATURE",
         "CARGO_CFG_TARGET_ENDIAN",
+        "CARGO_FEATURE_PORTABLE_NORM",
         "CARGO_CFG_TARGET_POINTER_WIDTH",
     ] {
         println!("cargo:rerun-if-env-changed={key}");

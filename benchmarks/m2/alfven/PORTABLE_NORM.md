@@ -1,0 +1,61 @@
+# Cross-runtime norm experiment for moving 3D MHD
+
+15 December 2026 UTC. Reference source
+`1b0d2733ec5b81f881d4d03d7c879a5015585cd0` and trial based on
+`5f0d6df7ba8851dfa121d7d585b7efa8e6dee111`. The two trees must have
+identical Rust, dependency and manifest inputs before the experiment.
+Keep the default solver and signed B01 campaigns unchanged.
+
+## Observation
+
+One identical native executable started from the same regular 8³
+catalogue and ran one standing-wave step in both environments. Initial
+cells, both polygon snapshots, volumes, endpoint gas and magnetic field
+matched. Face exchanges, stage solve residuals and some potential and
+cleaning values differed. Both endpoints together contained 1,024
+cell volumes, with identical platform cbrt, sqrt, sin and cos samples
+on those particular inputs. This test does not characterize those
+functions on other arguments.
+
+Reconstruct the endpoint generator separations with the recorded
+periodic images and exact rational subtraction. Normalize each triple
+by its largest absolute component. The two implementations of
+`hypot(hypot(x, y), z)` saw the same 3,087 triples, input SHA-256
+`eb1cc8eaae32352caecec53532d34e2421c877730dd5f5adac8f5998db15f105`.
+Their first results differed on 84 faces and the final values differed
+on 123. Of 104 unequal predicted areas, 72 had different sampled norms.
+This is a diagnostic on the exported coordinates. The internal chart
+also uses exact constructed planes. This overlap alone cannot establish
+causation.
+
+## Trial and stopping criteria
+
+Use the already locked MIT-licensed `libm` 0.2.16 hypotenuse function
+as an optional arithmetic path for 3D geometry and the ideal-gas
+magnetosonic speed. Preserve the order of the two norms, scaling and
+special cases. Keep the existing operating-system implementation by
+default. Record the trial selection in the restart build identity.
+Do not rewrite historical state witnesses or skip the bitwise checks.
+
+1. Test the default and optional paths for small and large inputs,
+   signed zero and the analytic fast mode, including all existing
+   geometry and core checks. Use Rust 1.85.1, the release profile
+   and the same locked configuration on the native build host.
+2. Run the exact same trial executable on both systems with four
+   CPU threads, no nested BLAS parallelism, binary64 and the periodic
+   unit cube, γ = 5/3. Use B01 catalogue SHA-256
+   `f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3`.
+   Use the command below for each standing and travelling wave at
+   boost indices 0 and 2. Require the complete raw outputs to match
+   byte for byte per case, including the face ledger, both stages and
+   the final snapshot. Report changes relative to the old executable
+   separately. Stop promotion at any disagreement.
+3. Only if step 2 passes, use an independent fresh checkpoint to test
+   cross-system continuation. The trial does not qualify older
+   checkpoints or authorize changes to an ongoing trajectory.
+
+```sh
+cargo build --locked --release -p mhd-vector-pot --example m2c-alfven \
+    --features rounded-unit-periodic-chart,portable-norm
+./m2c-alfven metric-event-split-resolved-limiters-step "$wave" catalog.txt 4 128 8 "$boost"
+```
