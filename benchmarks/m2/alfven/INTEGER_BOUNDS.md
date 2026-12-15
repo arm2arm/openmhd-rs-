@@ -45,3 +45,30 @@ window must compare the complete stage stream and decoded restart
 with the registered build-identity rules. Do not mix the builds
 in an ongoing trajectory. Keep failures and timings even if the
 optimization is rejected. No physical gate changes with speed.
+
+## Conditional late-window comparison
+
+After the four step checks above pass with geometric mean below one,
+test the same four configurations in window 44 on the pre-existing
+[deforming trajectories](../../../tests/reference/m2c_oblique_wave/b01-gauge-w44-20261215/README.md).
+Use a separate four-CPU workflow per configuration. Run the baseline
+first at zero boost and the candidate first at boost 2. Compare one
+full window per build on the same worker. Report the two times and
+their ratio per case. These are paired observations, with no estimate
+of variance within a window.
+
+Reuse the [registered build-identity comparison](cleaning/PLAN.md)
+on the sealed checkpoint at window 43 for each binary. Require the
+complete native stage stream to agree with the archived stream under
+the two-link comparison. Require the predictor digest to agree exactly
+with the saved scalar replay. Independently compare every byte of the
+endpoint outside the source and binary identities and the trailing
+seal, including both length fields. Never use comparison bytes as
+a restart. Stop each case at its first discrepancy.
+
+```sh
+python3 -B benchmarks/m2/alfven/integer_bounds.py \
+    "$BASE" "$CANDIDATE" catalog.txt "$wave" "$boost" step.json
+python3 -B benchmarks/m2/alfven/cleaning/integer_window.py \
+    "$BASE" "$CANDIDATE" catalog.txt "$wave" "$boost" window.json
+```
