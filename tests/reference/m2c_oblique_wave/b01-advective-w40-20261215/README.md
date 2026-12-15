@@ -45,8 +45,9 @@ and [scalar campaign](../b01-cleaning-w40-20261215/README.md).
 The native output and final state matched the original hashes after
 the registered build-identity comparison. The electromotive and
 transport terms and the screened increments came from the solver.
-Their independent accuracy, the rest of the period and coupled magnetic
-convergence remain open.
+A [separate donor replay](../b01-donor-w40-20261215/README.md) has since
+checked transport. The electromotive source, screened increments, rest
+of the period and coupled magnetic convergence need further checks.
 
 ## Reproduce the review
 

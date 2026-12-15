@@ -1,0 +1,193 @@
+{
+  "affected_snapshots": 184,
+  "cell_stages": 1576960,
+  "files": {
+    "standing-0.json.gz": "03cd62fc8114f1f939550a4da44591c6e345430130af2bb3428bc33b523d1787",
+    "standing-1.json.gz": "d6eb5dcb6707419fc782f57d4282617553c0984a6f0ba351aafc92a85b6a50f1",
+    "standing-2.json.gz": "3d3357b163f63384dfd5d0416c422f5a84cd9d094b65128baab917d2ab322486",
+    "travelling-0.json.gz": "d9729b5ac3af6c682890ce9b58d214805765dabc501fff1d854bea164b26214e",
+    "travelling-1.json.gz": "8a2ca6f3fe5f1ca4118f4fb40a86ec125caabc0b6031b056ccf10f8e8490a4bb",
+    "travelling-2.json.gz": "ea2db664c3834bc223b9922fd1472c6e86a660cfe3d73e355661ebe8398fd0ed"
+  },
+  "frames": {
+    "standing-0": {
+      "affected_snapshots": 44,
+      "cell_stages": 263168,
+      "maxima": {
+        "generator": 7.468354407061395e-05,
+        "reverse": 0.03638407282586956,
+        "transport": 8.153200337090993e-17,
+        "unlimited": 8.461275314982503e-05
+      },
+      "recovered_faces": 99,
+      "sensitive_stages": {
+        "generator": 514,
+        "reverse": 514,
+        "unlimited": 514
+      },
+      "snapshots": 258,
+      "stages": 514,
+      "totals": {
+        "incidences": 3185772,
+        "near_ties": 0,
+        "recovered": 196,
+        "unresolved": 64764
+      }
+    },
+    "standing-1": {
+      "affected_snapshots": 34,
+      "cell_stages": 262144,
+      "maxima": {
+        "generator": 7.468354407061742e-05,
+        "reverse": 0.03638407282586367,
+        "transport": 1.249000902703301e-16,
+        "unlimited": 8.46127531499534e-05
+      },
+      "recovered_faces": 34,
+      "sensitive_stages": {
+        "generator": 512,
+        "reverse": 512,
+        "unlimited": 512
+      },
+      "snapshots": 257,
+      "stages": 512,
+      "totals": {
+        "incidences": 3192688,
+        "near_ties": 0,
+        "recovered": 68,
+        "unresolved": 83824
+      }
+    },
+    "standing-2": {
+      "affected_snapshots": 14,
+      "cell_stages": 263168,
+      "maxima": {
+        "generator": 7.468354407061395e-05,
+        "reverse": 0.03638407282598225,
+        "transport": 2.42861286636753e-16,
+        "unlimited": 8.461275315031769e-05
+      },
+      "recovered_faces": 17,
+      "sensitive_stages": {
+        "generator": 514,
+        "reverse": 514,
+        "unlimited": 514
+      },
+      "snapshots": 258,
+      "stages": 514,
+      "totals": {
+        "incidences": 3206288,
+        "near_ties": 0,
+        "recovered": 34,
+        "unresolved": 85280
+      }
+    },
+    "travelling-0": {
+      "affected_snapshots": 44,
+      "cell_stages": 263168,
+      "maxima": {
+        "generator": 0.00024259062859689762,
+        "reverse": 0.009092090084999926,
+        "transport": 2.42861286636753e-17,
+        "unlimited": 1.0153990248137554e-05
+      },
+      "recovered_faces": 99,
+      "sensitive_stages": {
+        "generator": 514,
+        "reverse": 514,
+        "unlimited": 514
+      },
+      "snapshots": 258,
+      "stages": 514,
+      "totals": {
+        "incidences": 3185772,
+        "near_ties": 0,
+        "recovered": 196,
+        "unresolved": 64764
+      }
+    },
+    "travelling-1": {
+      "affected_snapshots": 34,
+      "cell_stages": 262144,
+      "maxima": {
+        "generator": 0.00024259062859687593,
+        "reverse": 0.009092090084999843,
+        "transport": 9.172350379227368e-17,
+        "unlimited": 1.0153990248123676e-05
+      },
+      "recovered_faces": 34,
+      "sensitive_stages": {
+        "generator": 512,
+        "reverse": 512,
+        "unlimited": 512
+      },
+      "snapshots": 257,
+      "stages": 512,
+      "totals": {
+        "incidences": 3192688,
+        "near_ties": 0,
+        "recovered": 68,
+        "unresolved": 83824
+      }
+    },
+    "travelling-2": {
+      "affected_snapshots": 14,
+      "cell_stages": 263168,
+      "maxima": {
+        "generator": 0.0002425906285964969,
+        "reverse": 0.00909209008498171,
+        "transport": 7.424616477180734e-16,
+        "unlimited": 1.0153990248091584e-05
+      },
+      "recovered_faces": 17,
+      "sensitive_stages": {
+        "generator": 514,
+        "reverse": 514,
+        "unlimited": 514
+      },
+      "snapshots": 258,
+      "stages": 514,
+      "totals": {
+        "incidences": 3206288,
+        "near_ties": 0,
+        "recovered": 34,
+        "unresolved": 85280
+      }
+    }
+  },
+  "full_period": false,
+  "intervals": 1540,
+  "jobs": {
+    "standing-0": "3253",
+    "standing-1": "3255",
+    "standing-2": "3257",
+    "travelling-0": "3254",
+    "travelling-1": "3256",
+    "travelling-2": "3258"
+  },
+  "limit": 2e-13,
+  "maxima": {
+    "generator": 0.00024259062859689762,
+    "reverse": 0.03638407282598225,
+    "transport": 7.424616477180734e-16,
+    "unlimited": 8.461275315031769e-05
+  },
+  "recovered_faces": 300,
+  "reference": "db62ad03bbc6d1985808ceaa30db9ff287c05a8b3c96086786a0843d366d9f8f",
+  "reviewer": "1aba4ee30fabbcc2c4e5ee3b9d1767b7b44955ea",
+  "schema": "m2c-b01-donor-archive-v3",
+  "sensitive_stages": {
+    "generator": 3080,
+    "reverse": 3080,
+    "unlimited": 3080
+  },
+  "snapshots": 1546,
+  "stages": 3080,
+  "totals": {
+    "incidences": 19169496,
+    "near_ties": 0,
+    "recovered": 596,
+    "unresolved": 467736
+  },
+  "window": 40
+}
