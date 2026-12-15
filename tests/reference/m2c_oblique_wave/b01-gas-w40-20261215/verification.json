@@ -1,0 +1,609 @@
+{
+  "cell_stages": 1576960,
+  "controls": {
+    "doubled": {
+      "detected": 1540,
+      "minimum": 9.603201263710948e-12
+    },
+    "omitted": {
+      "detected": 1540,
+      "minimum": 1.9206402852682547e-11
+    }
+  },
+  "direct": "382c89a181d76b89d2028703ef36fa520fd3be69c81bddbe3dfc7c9b7f619fac",
+  "faces": 9584748,
+  "files": {
+    "standing-0.json.gz": "d6429b3c09572251ab5a1e07d70937f47915ba22df0fddf0b755531e33ac3422",
+    "standing-1.json.gz": "fd5887c18145bf6c69424a1f5e7005e09186582798251d4240d9c70a2dc45010",
+    "standing-2.json.gz": "c64045b3e6bfe04b281213d90cf7a659a26a97bcc8f3fad9bf58f98937d0fed4",
+    "travelling-0.json.gz": "3c7cff073133c1c41ff52b49b5ee96df6d83366446309f7ad99911780babf290",
+    "travelling-1.json.gz": "e2acdf56a427c69c39e34b63d7ec80d9bc8cd7200fca39eae1bde0ec56817a84",
+    "travelling-2.json.gz": "d137c1bb309ea18de32afa3eacf7f46581240d9b0fa43eff9b2fa04c7be4c532"
+  },
+  "frames": {
+    "standing-0": {
+      "cell_stages": 263168,
+      "controls": {
+        "doubled": {
+          "detected": 257,
+          "minimum": 1.2606364194721331e-11
+        },
+        "omitted": {
+          "detected": 257,
+          "minimum": 2.521272849786288e-11
+        }
+      },
+      "faces": 1592886,
+      "gas": {
+        "corrector": {
+          "closure": 6.570341189810195e-17,
+          "controls": {
+            "hll": {
+              "detected": 257,
+              "insensitive": 0,
+              "maximum": 1.0890354591426912e-09,
+              "minimum": 2.6408562836532923e-13
+            },
+            "omit_sweep": {
+              "detected": 0,
+              "insensitive": 257,
+              "maximum": 7.676151381197371e-17,
+              "minimum": 8.673617379884035e-19
+            }
+          },
+          "imbalance": 1.4616281423811999e-21,
+          "maxima": {
+            "energy": 7.632783294297951e-17,
+            "mass": 6.591949208711867e-17,
+            "momentum_x": 1.8214596497756474e-17,
+            "momentum_y": 3.5128150388530344e-17,
+            "momentum_z": 5.2475385148298415e-17
+          }
+        },
+        "predictor": {
+          "closure": 6.570339425878991e-17,
+          "controls": {
+            "hll": {
+              "detected": 257,
+              "insensitive": 0,
+              "maximum": 1.0890641094019396e-09,
+              "minimum": 2.6408562836532923e-13
+            },
+            "omit_sweep": {
+              "detected": 0,
+              "insensitive": 257,
+              "maximum": 7.71518265940685e-16,
+              "minimum": 6.158268339717665e-17
+            }
+          },
+          "imbalance": 1.0372844881414967e-21,
+          "maxima": {
+            "energy": 7.632783294297951e-17,
+            "mass": 6.591949208711867e-17,
+            "momentum_x": 1.8214596497756474e-17,
+            "momentum_y": 3.5128150388530344e-17,
+            "momentum_z": 5.2475385148298415e-17
+          }
+        }
+      },
+      "intervals": 257,
+      "max_normal": 2.443071543841339e-15,
+      "maxima": {
+        "corrector": {
+          "field": 1.1102230246251565e-16,
+          "potential": 1.0842021724855044e-18,
+          "scalar": 2.117582368135751e-22
+        },
+        "predictor": {
+          "field": 1.1102230246251565e-16,
+          "potential": 1.0842021724855044e-18,
+          "scalar": 1.0587911840678754e-22
+        }
+      },
+      "min_rhs": 1.708344052131164e-12,
+      "opening_field": 1.1102230246251565e-16,
+      "stages": 514
+    },
+    "standing-1": {
+      "cell_stages": 262144,
+      "controls": {
+        "doubled": {
+          "detected": 256,
+          "minimum": 5.0730046984265136e-08
+        },
+        "omitted": {
+          "detected": 256,
+          "minimum": 1.0146734483597146e-07
+        }
+      },
+      "faces": 1596344,
+      "gas": {
+        "corrector": {
+          "closure": 4.553702390093322e-17,
+          "controls": {
+            "hll": {
+              "detected": 256,
+              "insensitive": 0,
+              "maximum": 3.808238731306535e-09,
+              "minimum": 3.720268419715733e-09
+            },
+            "omit_sweep": {
+              "detected": 0,
+              "insensitive": 256,
+              "maximum": 1.960237527853792e-16,
+              "minimum": 6.938893903907228e-18
+            }
+          },
+          "imbalance": 6.002022524684769e-21,
+          "maxima": {
+            "energy": 1.9255430583342559e-16,
+            "mass": 4.597017211338539e-17,
+            "momentum_x": 1.0408340855860843e-16,
+            "momentum_y": 2.1250362580715887e-17,
+            "momentum_z": 5.898059818321144e-17
+          }
+        },
+        "predictor": {
+          "closure": 4.5537007699360434e-17,
+          "controls": {
+            "hll": {
+              "detected": 256,
+              "insensitive": 0,
+              "maximum": 3.808398374438582e-09,
+              "minimum": 3.7204515076355582e-09
+            },
+            "omit_sweep": {
+              "detected": 0,
+              "insensitive": 256,
+              "maximum": 2.796374243274613e-15,
+              "minimum": 2.7200464103316335e-15
+            }
+          },
+          "imbalance": 5.115284908027923e-21,
+          "maxima": {
+            "energy": 1.9255430583342559e-16,
+            "mass": 4.5536491244391186e-17,
+            "momentum_x": 1.0321604682062002e-16,
+            "momentum_y": 2.1250362580715887e-17,
+            "momentum_z": 5.898059818321144e-17
+          }
+        }
+      },
+      "intervals": 256,
+      "max_normal": 2.4381986270403595e-15,
+      "maxima": {
+        "corrector": {
+          "field": 1.1102230246251565e-16,
+          "potential": 1.0842021724855044e-18,
+          "scalar": 2.117582368135751e-22
+        },
+        "predictor": {
+          "field": 1.1102230246251565e-16,
+          "potential": 1.0842021724855044e-18,
+          "scalar": 2.117582368135751e-22
+        }
+      },
+      "min_rhs": 6.886905742601111e-09,
+      "opening_field": 1.1102230246251565e-16,
+      "stages": 512
+    },
+    "standing-2": {
+      "cell_stages": 263168,
+      "controls": {
+        "doubled": {
+          "detected": 257,
+          "minimum": 1.26063646284022e-11
+        },
+        "omitted": {
+          "detected": 257,
+          "minimum": 2.5212729365224618e-11
+        }
+      },
+      "faces": 1603144,
+      "gas": {
+        "corrector": {
+          "closure": 6.592025367159305e-17,
+          "controls": {
+            "hll": {
+              "detected": 257,
+              "insensitive": 0,
+              "maximum": 2.4644203677759435e-08,
+              "minimum": 5.965311578037813e-12
+            },
+            "omit_sweep": {
+              "detected": 0,
+              "insensitive": 257,
+              "maximum": 5.523359547510154e-15,
+              "minimum": 1.6653345369377348e-16
+            }
+          },
+          "imbalance": 1.3065483211397583e-19,
+          "maxima": {
+            "energy": 5.551115123125783e-15,
+            "mass": 6.591949208711867e-17,
+            "momentum_x": 6.765421556309548e-16,
+            "momentum_y": 4.961309141293668e-16,
+            "momentum_z": 1.448494102440634e-16
+          }
+        },
+        "predictor": {
+          "closure": 6.592024997435427e-17,
+          "controls": {
+            "hll": {
+              "detected": 257,
+              "insensitive": 0,
+              "maximum": 2.4645022272951067e-08,
+              "minimum": 5.965311578037813e-12
+            },
+            "omit_sweep": {
+              "detected": 256,
+              "insensitive": 1,
+              "maximum": 5.601075159233915e-14,
+              "minimum": 4.468647674116255e-15
+            }
+          },
+          "imbalance": 1.1794933790516132e-19,
+          "maxima": {
+            "energy": 5.551115123125783e-15,
+            "mass": 6.591949208711867e-17,
+            "momentum_x": 6.800116025829084e-16,
+            "momentum_y": 4.978656376053436e-16,
+            "momentum_z": 1.448494102440634e-16
+          }
+        }
+      },
+      "intervals": 257,
+      "max_normal": 2.458148293744877e-15,
+      "maxima": {
+        "corrector": {
+          "field": 1.1102230246251565e-16,
+          "potential": 1.1926223897340549e-18,
+          "scalar": 2.117582368135751e-22
+        },
+        "predictor": {
+          "field": 1.1102230246251565e-16,
+          "potential": 1.0842021724855044e-18,
+          "scalar": 2.117582368135751e-22
+        }
+      },
+      "min_rhs": 1.7083441042905159e-12,
+      "opening_field": 1.1102230246251565e-16,
+      "stages": 514
+    },
+    "travelling-0": {
+      "cell_stages": 263168,
+      "controls": {
+        "doubled": {
+          "detected": 257,
+          "minimum": 9.603201263710948e-12
+        },
+        "omitted": {
+          "detected": 257,
+          "minimum": 1.9206402852682547e-11
+        }
+      },
+      "faces": 1592886,
+      "gas": {
+        "corrector": {
+          "closure": 6.570341189810195e-17,
+          "controls": {
+            "hll": {
+              "detected": 257,
+              "insensitive": 0,
+              "maximum": 1.5236128992571901e-09,
+              "minimum": 3.7098904677457245e-13
+            },
+            "omit_sweep": {
+              "detected": 0,
+              "insensitive": 257,
+              "maximum": 6.591949208711867e-17,
+              "minimum": 8.673617379884035e-19
+            }
+          },
+          "imbalance": 6.389970231972139e-22,
+          "maxima": {
+            "energy": 4.358492733391728e-17,
+            "mass": 6.548581121812447e-17,
+            "momentum_x": 2.812149384884277e-19,
+            "momentum_y": 4.2351647362715017e-19,
+            "momentum_z": 2.778268066994105e-19
+          }
+        },
+        "predictor": {
+          "closure": 6.570339425878991e-17,
+          "controls": {
+            "hll": {
+              "detected": 257,
+              "insensitive": 0,
+              "maximum": 1.523628412021874e-09,
+              "minimum": 3.7098904677457245e-13
+            },
+            "omit_sweep": {
+              "detected": 0,
+              "insensitive": 257,
+              "maximum": 6.630980486921345e-16,
+              "minimum": 5.2909066017292616e-17
+            }
+          },
+          "imbalance": 6.538862742231684e-22,
+          "maxima": {
+            "energy": 4.358492733391728e-17,
+            "mass": 6.548581121812447e-17,
+            "momentum_x": 2.812149384884277e-19,
+            "momentum_y": 4.2351647362715017e-19,
+            "momentum_z": 2.778268066994105e-19
+          }
+        }
+      },
+      "intervals": 257,
+      "max_normal": 2.5593406355791566e-15,
+      "maxima": {
+        "corrector": {
+          "field": 2.220446049250313e-16,
+          "potential": 1.3010426069826053e-18,
+          "scalar": 3.1763735522036263e-22
+        },
+        "predictor": {
+          "field": 2.220446049250313e-16,
+          "potential": 1.3010426069826053e-18,
+          "scalar": 3.970466940254533e-22
+        }
+      },
+      "min_rhs": 1.3828327318698968e-12,
+      "opening_field": 2.220446049250313e-16,
+      "stages": 514
+    },
+    "travelling-1": {
+      "cell_stages": 262144,
+      "controls": {
+        "doubled": {
+          "detected": 256,
+          "minimum": 3.866840268492745e-08
+        },
+        "omitted": {
+          "detected": 256,
+          "minimum": 7.734199464399551e-08
+        }
+      },
+      "faces": 1596344,
+      "gas": {
+        "corrector": {
+          "closure": 4.553702390093322e-17,
+          "controls": {
+            "hll": {
+              "detected": 256,
+              "insensitive": 0,
+              "maximum": 3.9269921515983075e-09,
+              "minimum": 3.806973892378496e-09
+            },
+            "omit_sweep": {
+              "detected": 0,
+              "insensitive": 256,
+              "maximum": 1.5265566588595902e-16,
+              "minimum": 5.204170427930421e-18
+            }
+          },
+          "imbalance": 1.1894857208512538e-21,
+          "maxima": {
+            "energy": 1.5005358067199381e-16,
+            "mass": 4.5536491244391186e-17,
+            "momentum_x": 9.194034422677078e-17,
+            "momentum_y": 4.597017211338539e-17,
+            "momentum_z": 2.2768245622195593e-17
+          }
+        },
+        "predictor": {
+          "closure": 4.5537007699360434e-17,
+          "controls": {
+            "hll": {
+              "detected": 256,
+              "insensitive": 0,
+              "maximum": 3.927228955230566e-09,
+              "minimum": 3.80720595761358e-09
+            },
+            "omit_sweep": {
+              "detected": 0,
+              "insensitive": 256,
+              "maximum": 2.192690473634684e-15,
+              "minimum": 2.136311960665438e-15
+            }
+          },
+          "imbalance": 9.347140921849213e-22,
+          "maxima": {
+            "energy": 1.5092094240998222e-16,
+            "mass": 4.5536491244391186e-17,
+            "momentum_x": 9.107298248878237e-17,
+            "momentum_y": 4.597017211338539e-17,
+            "momentum_z": 2.2768245622195593e-17
+          }
+        }
+      },
+      "intervals": 256,
+      "max_normal": 2.5324926302079585e-15,
+      "maxima": {
+        "corrector": {
+          "field": 2.220446049250313e-16,
+          "potential": 1.3010426069826053e-18,
+          "scalar": 3.1763735522036263e-22
+        },
+        "predictor": {
+          "field": 2.220446049250313e-16,
+          "potential": 1.3010426069826053e-18,
+          "scalar": 4.764560328305439e-22
+        }
+      },
+      "min_rhs": 5.567258188641044e-09,
+      "opening_field": 2.220446049250313e-16,
+      "stages": 512
+    },
+    "travelling-2": {
+      "cell_stages": 263168,
+      "controls": {
+        "doubled": {
+          "detected": 257,
+          "minimum": 9.6032015889716e-12
+        },
+        "omitted": {
+          "detected": 257,
+          "minimum": 1.920640350320385e-11
+        }
+      },
+      "faces": 1603144,
+      "gas": {
+        "corrector": {
+          "closure": 6.592025367159305e-17,
+          "controls": {
+            "hll": {
+              "detected": 257,
+              "insensitive": 0,
+              "maximum": 7.970106044585812e-08,
+              "minimum": 1.9113599591946695e-11
+            },
+            "omit_sweep": {
+              "detected": 0,
+              "insensitive": 257,
+              "maximum": 5.218048215738236e-15,
+              "minimum": 1.6653345369377348e-16
+            }
+          },
+          "imbalance": 6.749793798432706e-21,
+          "maxima": {
+            "energy": 5.245803791353865e-15,
+            "mass": 6.591949208711867e-17,
+            "momentum_x": 6.591949208711867e-16,
+            "momentum_y": 4.614364446098307e-16,
+            "momentum_z": 1.97758476261356e-16
+          }
+        },
+        "predictor": {
+          "closure": 6.592024997435427e-17,
+          "controls": {
+            "hll": {
+              "detected": 257,
+              "insensitive": 0,
+              "maximum": 7.969553186826239e-08,
+              "minimum": 1.9113599591946695e-11
+            },
+            "omit_sweep": {
+              "detected": 256,
+              "insensitive": 1,
+              "maximum": 5.284661597215745e-14,
+              "minimum": 4.218847493575595e-15
+            }
+          },
+          "imbalance": 6.776263578034403e-21,
+          "maxima": {
+            "energy": 5.245803791353865e-15,
+            "mass": 6.591949208711867e-17,
+            "momentum_x": 6.591949208711867e-16,
+            "momentum_y": 4.597017211338539e-16,
+            "momentum_z": 1.968911145233676e-16
+          }
+        }
+      },
+      "intervals": 257,
+      "max_normal": 2.540333859790277e-15,
+      "maxima": {
+        "corrector": {
+          "field": 2.220446049250313e-16,
+          "potential": 1.734723475976807e-18,
+          "scalar": 3.3087224502121107e-22
+        },
+        "predictor": {
+          "field": 2.220446049250313e-16,
+          "potential": 1.734723475976807e-18,
+          "scalar": 4.235164736271502e-22
+        }
+      },
+      "min_rhs": 1.3828327772848945e-12,
+      "opening_field": 2.220446049250313e-16,
+      "stages": 514
+    }
+  },
+  "full_period": false,
+  "gas": {
+    "corrector": {
+      "closure": 6.592025367159305e-17,
+      "controls": {
+        "hll": {
+          "detected": 1540,
+          "insensitive": 0,
+          "maximum": 7.970106044585812e-08,
+          "minimum": 2.6408562836532923e-13
+        },
+        "omit_sweep": {
+          "detected": 0,
+          "insensitive": 1540,
+          "maximum": 5.523359547510154e-15,
+          "minimum": 8.673617379884035e-19
+        }
+      },
+      "imbalance": 1.3065483211397583e-19,
+      "maxima": {
+        "energy": 5.551115123125783e-15,
+        "mass": 6.591949208711867e-17,
+        "momentum_x": 6.765421556309548e-16,
+        "momentum_y": 4.961309141293668e-16,
+        "momentum_z": 1.97758476261356e-16
+      }
+    },
+    "predictor": {
+      "closure": 6.592024997435427e-17,
+      "controls": {
+        "hll": {
+          "detected": 1540,
+          "insensitive": 0,
+          "maximum": 7.969553186826239e-08,
+          "minimum": 2.6408562836532923e-13
+        },
+        "omit_sweep": {
+          "detected": 512,
+          "insensitive": 1028,
+          "maximum": 5.601075159233915e-14,
+          "minimum": 5.2909066017292616e-17
+        }
+      },
+      "imbalance": 1.1794933790516132e-19,
+      "maxima": {
+        "energy": 5.551115123125783e-15,
+        "mass": 6.591949208711867e-17,
+        "momentum_x": 6.800116025829084e-16,
+        "momentum_y": 4.978656376053436e-16,
+        "momentum_z": 1.968911145233676e-16
+      }
+    }
+  },
+  "intervals": 1540,
+  "jobs": {
+    "standing-0": "3886",
+    "standing-1": "3882",
+    "standing-2": "3884",
+    "travelling-0": "3887",
+    "travelling-1": "3883",
+    "travelling-2": "3885"
+  },
+  "limits": {
+    "closure": 1e-12,
+    "errors": 5e-14,
+    "imbalance": 2e-12
+  },
+  "max_normal": 2.5593406355791566e-15,
+  "maxima": {
+    "corrector": {
+      "field": 2.220446049250313e-16,
+      "potential": 1.734723475976807e-18,
+      "scalar": 3.3087224502121107e-22
+    },
+    "predictor": {
+      "field": 2.220446049250313e-16,
+      "potential": 1.734723475976807e-18,
+      "scalar": 4.764560328305439e-22
+    }
+  },
+  "min_rhs": 1.3828327318698968e-12,
+  "opening_field": 2.220446049250313e-16,
+  "reviewer": "cc563a8bd3321bca079a712285e1a00f651878bb",
+  "schema": "m2c-b01-coupled-archive-v1",
+  "stages": 3080,
+  "window": 40
+}
