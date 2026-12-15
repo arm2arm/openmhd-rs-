@@ -56,8 +56,16 @@ The [sparse endpoint velocity comparison](../benchmarks/m4/moving-bins/owners/sc
 matched the reference for normal speeds, gradients, volume and moment
 fluxes, volume rates and centroid velocities on all 12 layouts. The
 largest total volume derivative was below 4.554e−18 in code units.
-The next geometry consumer is the finite-time sweep across two
-endpoints, including faces that appear or disappear.
+
+The [finite-time comparison](../benchmarks/m4/moving-bins/owners/scaling/compact/SWEEPS.md)
+matched the reference in 15 layouts including two-node runs through
+32 ranks. On irregular 16³, 38,626 canonical keys spanned the two
+endpoints, with 5,882 new and 6,450 disappearing faces. The maximum
+relative Heun volume defect was 2.352e−15 or less. All producer
+corrections matched the reference bits and all cell increments agreed.
+This operator has a distributed graph solve and one writer per face.
+The physical integrator still needs to use this path and verify
+transient contacts, conservation and cross-layout restart.
 
 ## Parallel work to complete M3
 
@@ -71,7 +79,7 @@ when the number of cells advanced by a rank stays constant.
 | Work that can proceed alongside M2 | Remaining dependency | Evidence needed |
 | --- | --- | --- |
 | Measure the separate costs of site discovery, geometry reconstruction, ordered sums, synchronized state and rollback | Existing irregular and switching-wave fixtures | Record resident cells, support records, halo sizes, peak bytes, bytes received and time per phase for each rank. Separate setup, advance and output. |
-| Connect local motion rates to finite-time sweeps and stencils. Restrict site discovery to owned and required remote sites | Bound the search before dropping any site. Include periodic images, touching bisectors, zero-area contacts and vertex supports. | Compare every owned cell, orientation, paired face, moment and stencil with the complete [geometry oracle](../crates/moving-mesh/src/three_d/oracle/certified.rs). Test incomplete, stale and misrouted records. |
+| Connect the finite-time ledger to the moving timestep and stencils. Restrict site discovery to owned and required remote sites | Bound the search before dropping any site. Include periodic images, touching bisectors, zero-area contacts and vertex supports. | Compare every owned cell, orientation, paired face, moment and stencil with the complete [geometry oracle](../crates/moving-mesh/src/three_d/oracle/certified.rs). Test incomplete, stale and misrouted records. |
 | Keep the synchronized state and rollback parent on their owners | Rebuild subscriptions at a new cut. Preserve stable IDs, winding, pending registers, timestep bins and magnetic rows. | Reject a corrupt packet collectively before commit, recover the original parent and compare the retry with serial. Exercise an idle rank and migration. |
 | Reduce remaining global gathers | The [synchronized predictor](../crates/mhd-vector-pot/src/moving3/local_steps/moving/owned/predict.rs) still assembles the full parent. The [single-writer route](../crates/mhd-vector-pot/src/moving3/local_steps/moving/owned/output.rs) already isolates native output. | Reproduce ordered totals, face exchanges, gauge and divergence, including restart on a different partition. Keep checkpoint output separate from the timed evolution. |
 | Repeat matched strong and weak scaling across nodes | One integrated executable with the preceding changes | Compare serial, MPI and hybrid layouts on the same fixtures, then increase problem size at fixed cells per worker. Report max-rank memory and repeated timings alongside scientific agreement. |

@@ -20,7 +20,8 @@ pub struct LocalMotionPlan3<'a> {
 
 /// Each row remains paired with the object whose ordering produced it.
 pub struct LocalMotionRates3<'a> {
-    patch: &'a LocalSupportedGeometry3,
+    pub(in crate::three_d) trajectory: [u8; 32],
+    pub(in crate::three_d) patch: &'a LocalSupportedGeometry3,
     faces: Vec<FaceMotionRate3>,
     cells: Vec<CellMotionRate3>,
 }
@@ -40,6 +41,37 @@ fn collective<T>(layout: &dyn Exchange, value: Result<T, String>) -> Result<T, S
 }
 
 impl LocalSupportedGeometry3 {
+    /// The caller validates the cut and supplies every incident pair.
+    /// Include self slots, deduplicate periodic images and order by ordinal.
+    pub(in crate::three_d) fn subscriptions<'a>(
+        &self,
+        owners: &'a [usize],
+        layout: &impl Layout,
+        pairs: impl Iterator<Item = [usize; 2]>,
+    ) -> PeerPlan<'a> {
+        let rank = layout.rank();
+        let mut wanted = BTreeSet::new();
+        let mut send = vec![BTreeSet::new(); layout.ranks().get()];
+        for (i, _) in self.owned_cells() {
+            wanted.insert(i);
+            send[rank].insert(i);
+        }
+        for [l, r] in pairs {
+            wanted.extend([l, r]);
+            if owners[l] == rank {
+                send[owners[r]].insert(l);
+            }
+            if owners[r] == rank {
+                send[owners[l]].insert(r);
+            }
+        }
+        PeerPlan {
+            owners,
+            wanted: wanted.into_iter().collect(),
+            send: send.into_iter().map(|s| s.into_iter().collect()).collect(),
+        }
+    }
+
     /// Subscribe once to the other endpoints of owned faces. Repeated images
     /// and edges to the same rank do not duplicate a generator velocity.
     pub fn motion_plan<'a, L: Layout>(
@@ -66,40 +98,26 @@ impl LocalSupportedGeometry3 {
                 Err("stale motion cut or unavailable peer exchange".into())
             },
         )?;
-        let mut wanted = BTreeSet::new();
-        let mut send = vec![BTreeSet::new(); size];
-        for (i, _) in self.owned_cells() {
-            wanted.insert(i);
-            send[rank].insert(i);
-        }
-        let mut endpoints = Vec::with_capacity(self.faces().len());
-        for f in self.faces() {
-            let l = f.left as usize;
-            let r = f.right.expect("validated periodic face") as usize;
-            endpoints.push([l, r]);
-            wanted.extend([l, r]);
-            if owners[l] == rank {
-                send[owners[r]].insert(l);
-            }
-            if owners[r] == rank {
-                send[owners[l]].insert(r);
-            }
-        }
-        let wanted: Vec<_> = wanted.into_iter().collect();
-        let required = wanted.len();
+        let mut endpoints: Vec<_> = self
+            .faces()
+            .iter()
+            .map(|f| {
+                [
+                    f.left as usize,
+                    f.right.expect("validated periodic face") as usize,
+                ]
+            })
+            .collect();
+        let plan = self.subscriptions(owners, layout, endpoints.iter().copied());
+        let required = plan.wanted.len();
         for row in &mut endpoints {
             for id in row {
-                *id = wanted.binary_search(id).expect("subscribed endpoint");
+                *id = plan.wanted.binary_search(id).expect("subscribed endpoint");
             }
         }
         let route = if size == 1 {
             None
         } else {
-            let plan = PeerPlan {
-                owners,
-                wanted,
-                send: send.into_iter().map(|s| s.into_iter().collect()).collect(),
-            };
             Some(layout.repeat_peer_halo::<3>("local-motion-velocities", plan)?)
         };
         Ok(LocalMotionPlan3 {
@@ -139,6 +157,13 @@ impl<'a> LocalMotionPlan3<'a> {
                 Err("invalid local motion velocities".into())
             },
         )?;
+        // Equality at both endpoints is checked on every producer. The
+        // sweep also checks the cut, ordinals and permanent IDs.
+        let mut velocity = mhd_io::Encoder::new();
+        for v in local.values() {
+            velocity.floats(v);
+        }
+        let trajectory = mhd_io::digest(&[&velocity.finish()]);
         let values: Vec<_> = local.values().copied().collect();
         let rows = match &self.route {
             Some(route) => route.apply(&values)?,
@@ -170,6 +195,7 @@ impl<'a> LocalMotionPlan3<'a> {
             .collect::<Result<Vec<_>, _>>()
             .map_err(|e| e.to_string())?;
             Ok(LocalMotionRates3 {
+                trajectory,
                 patch,
                 faces,
                 cells,

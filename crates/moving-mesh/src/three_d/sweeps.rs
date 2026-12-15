@@ -1,10 +1,13 @@
 //! Geometric conservation on one prescribed, fixed-domain substep.
 //! Endpoint area quadrature and its shared graph correction are recorded separately.
 mod distributed;
+mod exact;
+mod local;
 mod sparse;
 use super::moments::Sum;
 use super::{FaceKey3, GeometryEpoch3, GeometryError3, MotionRates3, ValidatedGeometry3};
 use galaxy_types::CellId;
+pub use local::LocalSweeps3;
 use mhd_parallel::{
     layout::{Layout, LocalLayout},
     partition::Partition,

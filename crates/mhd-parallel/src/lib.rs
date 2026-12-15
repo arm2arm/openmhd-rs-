@@ -3,6 +3,7 @@
 pub mod halo;
 pub mod layout;
 pub mod partition;
+pub mod reduction;
 pub mod time_bins;
 
 use rayon::prelude::*;
