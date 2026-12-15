@@ -8,11 +8,9 @@ from advective import GUIDE, error
 from donor import accumulate, surface
 from replay import require
 from scalar import FIELD, POTENTIAL, images
+from screen_limits import ABSOLUTE, FLOOR, NORMAL
 
 
-ABSOLUTE = 2.e-12
-NORMAL = 2.e-11
-FLOOR = 1.e-30
 I, J = (0, 0, 0, 1, 1, 2), (0, 1, 2, 1, 2, 2)
 
 

@@ -13,10 +13,7 @@ from read_donor import inputs, pairs
 from replay import compare, require, sha
 from review import values
 from screen import assemble, verify
-
-BINARY = "38ff541af3ba65587dd3d7b907658655b1a2fb8f7a2d18af6b2c362931816c06"
-JOBS = {"standing-1": "3279", "travelling-1": "3280", "standing-2": "3281",
-        "travelling-2": "3282", "standing-0": "3283", "travelling-0": "3284"}
+from screen_limits import BINARY, JOBS
 
 
 def read_source(stream, owners, index, name, ticks, dt):

@@ -25,9 +25,9 @@ BOUNDS = dict(velocity=LIMIT, jacobian=2.e-12, distortion=LIMIT, guide=LIMIT, ra
 CONTROLS = ("omit_gradient", "reverse_distortion", "transpose", "omit_reference")
 
 
-def rebound(body):
+def rebound(body, source=SOURCE, binary=BINARY):
     """Only for verifying the two identity fields in the saved digests."""
-    data = body[:64] + bytes.fromhex(SOURCE) + body[96:104] + bytes.fromhex(BINARY) + body[136:-32]
+    data = body[:64] + bytes.fromhex(source) + body[96:104] + bytes.fromhex(binary) + body[136:-32]
     return sha(data + bytes.fromhex(sha(data)))
 
 
