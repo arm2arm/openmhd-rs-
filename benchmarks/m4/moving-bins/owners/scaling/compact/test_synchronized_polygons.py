@@ -8,6 +8,7 @@ import unittest
 from compact_run import require, sha
 from test_opening_support import compare_builds
 import test_retained_sweeps as previous
+import test_window_inputs as measurements
 
 SOURCE = "5f8ad5b501ce1b63b8a348946d4e0d175ff5e0a4"
 BINARY = "d05e57c3d1cb5aa03e09022a1a2dd399fbf10b228e056f1b2bc1bbdb59e39887"
@@ -16,7 +17,7 @@ DATA = (Path(__file__).resolve().parent / "../../../../../../tests/reference/m3_
 INVENTORY = ("SUPPORTS ", "SWEEPS ", "SYNCROWS ")
 
 
-def census(doc):
+def census(doc, *, dense_closes=False):
     case = doc["case"]
     n, size, mode = case["side"], case["ranks"], case["mode"]
     require(len(doc["ranks"]) == size, "rank inventory")
@@ -55,7 +56,7 @@ def census(doc):
             require(corners >= 3*faces and planes >= 3*corners, "vertex planes")
             if n > 4:
                 require(corners == 4*faces and planes == 7*corners, "product contacts")
-            require(rates == incident, "polygon routes")
+            require(rates == (faces if dense_closes else incident), "polygon routes")
             if t in closes:
                 active, local, global_rows = sync[t]
                 # The last mixed tick gives the accepted partition after migration.
@@ -66,7 +67,8 @@ def census(doc):
                 totals[t] += rates
                 peak = max(peak, rates)
     require(all(producers[t-1] == full for t in ticks), "unique producers")
-    require(all(owners[t] == n**3 and full <= totals[t] <= 2*full for t in closes),
+    require(all(owners[t] == n**3 and (totals[t] == size*full if dense_closes
+                                         else full <= totals[t] <= 2*full) for t in closes),
             "synchronized coverage")
     return peak, list(totals.values())
 
@@ -132,6 +134,70 @@ class SynchronizedPolygons(unittest.TestCase):
     def test_other_traffic_must_still_match(self):
         self.wrong_value("COST", 5, 1, "work or exchanges changed")
 
+
+
+class SlurmSynchronizedPolygons(unittest.TestCase):
+    def setUp(self):
+        path = DATA/"slurm.json.gz"
+        self.assertEqual(sha(path), "2def00e96499b3e2927ed5e1e9383ff6b6209622db901854e988fe19a2339a7d")
+        self.reports = json.loads(gzip.decompress(path.read_bytes()))
+
+    def audit_pairs(self):
+        # The same rollback option is active on both MPI builds. Each
+        # executable uses its own native files and serial history.
+        jobs = (5111, 5113, 5114)
+        identity = dict(
+            side=16, source=SOURCE, before_source=previous.SOURCE,
+            binary="8c149ac1d7217c6a0c03f05be34055740e1e6094748c1cc45835dfd58bd3d978",
+            before="2f2953baf7cee95f83ebd2a65934e343a95e4a7ae71beb638cb112bb741224c8",
+            # Independent driver revision 5f8ad5b501ce1b63b8a348946d4e0d175ff5e0a4.
+            runner="3c80c3df1b16761ef8ddfafcb58aaf7260389a92930af337fc17bc39f00c2f5f",
+            comparator="88e8b0baee6b169b90c783c97200c0b0c77c53f4bf3236b0e3314858de3405c6",
+            backup_witness="7946bf82702b6dc84248e31da60b615ed078a8adcb12aba067a5a5d375d42eb8",
+            gas_witness="b486cdb9fbf1e78f720c1d61fe4f38b6fa1157504e73e2340f920ead62d1ce72",
+            witness=measurements.scaling.ROWS, reference_code=measurements.scaling.SCIENCE, affinity=measurements.scaling.AFFINITY,
+            toolchain=self.reports[0]["toolchain"],
+        )
+        files = dict(control="29b5d0ce6e80caee6a29bbf99cf1ef4946303917860654b998f9c5c4d37db2e2",
+                     trial="a25dca630a63f69406b8fa38b6a619c71aa59f24ddcf7c91635a2697ad85a2b1")
+        measurements.check_window_pairs(self.reports, jobs, identity, files)
+        for doc, ranks in zip(self.reports[1:], (4, 8), strict=True):
+            for tag, run in doc["runs"].items():
+                rows = [dict(trace=r["trace"], diagnostics=r["polygon_work"]) for r in run["ranks"]]
+                control = tag.startswith("control")
+                measured = census(dict(case=run["case"], ranks=rows), dense_closes=control)
+                peak, combined = (4928, 13376) if ranks == 4 else (2560, 13936)
+                if control:
+                    peak, combined = 12288, ranks*12288
+                self.assertEqual(measured, (peak, [combined]*4))
+
+    def test_control_must_retain_synchronized_derivatives(self):
+        rows = self.reports[1]["runs"]["control0"]["ranks"][0]["polygon_work"]
+        i = next(i for i, line in enumerate(rows) if line.startswith("SUPPORTS 0 4 "))
+        fields = rows[i].split()
+        fields[7] = fields[8]
+        rows[i] = " ".join(fields)
+        with self.assertRaisesRegex(ValueError, "polygon routes"):
+            self.audit_pairs()
+
+    def test_missing_trial_sweep(self):
+        rows = self.reports[2]["runs"]["trial1"]["ranks"][2]["polygon_work"]
+        rows.remove(next(r for r in rows if r.startswith("SWEEPS 2 15 ")))
+        with self.assertRaisesRegex(ValueError, "SWEEPS coverage"):
+            self.audit_pairs()
+
+    def test_six_pairs(self):
+        self.audit_pairs()
+
+    def test_wrong_parent_build(self):
+        self.reports[2]["before_source"] = SOURCE
+        with self.assertRaisesRegex(ValueError, "runner or build"):
+            self.audit_pairs()
+
+    def test_wrong_serial_reference(self):
+        self.reports[2]["reference"] = self.reports[1]["job"]
+        with self.assertRaisesRegex(ValueError, "reference job"):
+            self.audit_pairs()
 
 if __name__ == "__main__":
     unittest.main()
