@@ -38,3 +38,29 @@ path before reducing all stages. Preserve stops. This checks the
 screened solve conditional on the supplied physical and geometric
 rates. Their independent derivation, convergence and the full period
 remain separate requirements.
+## Recording the two stages
+
+Build the example from revision `bbbf38b7c9e76b7fa45d6d82da62c6b0f7ba3264`
+with the same release features as the
+[advective replay](ADVECTIVE.md#repeat-one-trajectory). Use its input
+preparation and set both filenames on the replay command.
+
+```bash
+OPENMHD_B01_GAUGE_RATES=gauge.txt OPENMHD_B01_SCREEN_RATES=screen.txt \
+  python3 -B "$d/replay.py" "$driver" "$p/b01-cleaning-w40-20261215/40/cases.json" \
+  "$label" "$work/inputs" "$work/run"
+```
+
+The example creates both files exclusively in the run directory.
+The screen stream requires the gauge stream. Each `SCREEN` header
+gives the one-based interval index, OLD or STAR, start and stop ticks,
+owner count and full step argument. Each `S` record contains the
+persistent owner ID, then q, G and d as three triples in that order.
+The step and all vector components are hexadecimal binary64 words.
+A successful stream ends with `SCREEN_END`, the interval count and
+the final tick. A partial stream cannot qualify.
+
+The two 27-cell controls exercise both stencils, both stage directions,
+the diagnostic source split, gauge correction identity and rejection of
+a mismatched predictor. Both passed on nnewl2 in job 3277 and on REANA.
+These tests precede the six-trajectory equation check.
