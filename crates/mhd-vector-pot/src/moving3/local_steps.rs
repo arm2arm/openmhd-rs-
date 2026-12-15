@@ -566,11 +566,17 @@ impl Hierarchy {
         let synchronized = tick == ticks;
         let incident = local.and_then(|m| m.incident.as_ref());
         let sync_rows = synchronized
-            && matches!(transport, Some((_, Delivery::Synchronized)))
+            && matches!(
+                transport,
+                Some((_, Delivery::Synchronized | Delivery::CompactLloyd))
+            )
             && sim.methods.magnetic == MagneticReconstruction3::Topological;
         let local_potential = matches!(
             transport,
-            Some((_, Delivery::Potential | Delivery::Synchronized))
+            Some((
+                _,
+                Delivery::Potential | Delivery::Synchronized | Delivery::CompactLloyd
+            ))
         );
         let local_linear = local_potential || matches!(transport, Some((_, Delivery::Linear)));
         let local_fits = local_linear || matches!(transport, Some((_, Delivery::Fitted)));

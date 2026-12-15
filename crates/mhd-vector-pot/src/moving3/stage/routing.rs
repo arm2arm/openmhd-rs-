@@ -177,6 +177,7 @@ pub(in super::super) enum Delivery {
     Linear,
     Potential,
     Synchronized,
+    CompactLloyd,
 }
 
 #[derive(Clone, Copy)]
