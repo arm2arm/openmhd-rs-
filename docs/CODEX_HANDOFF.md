@@ -107,7 +107,18 @@ checkpoint and three independent divergence comparisons. Include the
 additional agreement digests when reporting traffic. The field-row peak
 fell for 16³, while the estimated total payload rose. The two-node
 pairs reproduced the reference and showed no clear timing benefit.
-Keep the existing route as the control. The gas reduction still has a rotating collector.
+Keep this route with its rotating gas collector as the control.
+
+## Mixed-tick gas reduction, 15 December 2026 UTC
+
+The opt-in [gas reduction](../benchmarks/m4/moving-bins/owners/scaling/compact/GAS_FOLD.md) adds
+`--split-gas` after `--split-mean`. Preserve the distinction between the posted
+conserved quantities and the predicted velocity. The two ordered passes
+bound the reduction rows and retain the serial order of additions.
+All 12 two-node runs reproduced the serial file. Keep the existing
+settings as the performance baseline. Test the synchronized parent,
+accepted mesh and rollback separately before claiming distributed memory
+scaling. The new comparison covers fixed incidence inside mixed windows.
 
 ## Lloyd prediction in the distributed MHD window, 15 December 2026 UTC
 

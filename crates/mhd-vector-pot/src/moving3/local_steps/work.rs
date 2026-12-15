@@ -112,6 +112,7 @@ pub(super) struct Work<'a> {
     pub sweeps: Option<&'a dyn metric::SweepTransport>,
     pub owner_lloyd: bool,
     pub partitioned_mean: bool,
+    pub partitioned_gas: bool,
     pub owner_columns: bool,
     pub incident_supports: bool,
     pub team: Option<&'a parallel::RankTeam>,

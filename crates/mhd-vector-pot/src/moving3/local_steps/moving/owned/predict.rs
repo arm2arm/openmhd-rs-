@@ -1,5 +1,6 @@
 //! Mixed-window gas and magnetic predictors. Only the synchronized parent
 //! requires every field on every rank in the potential halo mode.
+mod gas;
 mod mean;
 mod potential;
 use super::*;
@@ -147,39 +148,10 @@ impl Fold<'_> {
     }
     fn reduce(&self, rows: &parallel::halo::HaloRows<12>) -> Result<Vec<u8>> {
         let mesh = self.epoch.magnetic.samples().mesh();
-        if rows.len() != mesh.cells().len() {
-            return Err("incomplete moving reductions".into());
-        }
-        let mut total = [0.; 5];
-        let mut weighted = [0.; 3];
-        let mut volume = 0.;
-        let mut minimum = [f64::INFINITY; 2];
-        let mut samples = Vec::with_capacity(rows.len());
-        for (i, (&key, row)) in rows.iter().enumerate() {
-            if i != key
-                || row[0] != i as f64
-                || row[1] != f64::from(self.tick)
-                || !row.iter().all(|x| x.is_finite())
-                || row[10] <= 0.
-                || row[11] <= 0.
-            {
-                return Err("invalid moving reduction row".into());
-            }
-            let c = &mesh.cells()[i];
-            let velocity = row[7..10].try_into().unwrap();
-            total = add(total, row[2..7].try_into().unwrap());
-            weighted = axpy(weighted, c.volume, velocity);
-            volume += c.volume;
-            minimum[0] = minimum[0].min(row[10]);
-            minimum[1] = minimum[1].min(row[11]);
-            samples.push(VelocitySample3 {
-                id: c.id,
-                position: c.centroid,
-                volume: c.volume,
-                velocity,
-            });
-        }
-        let bulk = weighted.map(|x| x / volume);
+        let samples = self.samples(rows, 0..mesh.cells().len())?;
+        let mut totals = gas::Totals::default();
+        totals.extend(rows, &samples);
+        let (total, bulk, minimum) = totals.finish()?;
         let origin = self.shifted(bulk)?;
         let aux = SmoothVelocity3::deposit(mesh.domain().width, origin.position, &samples, 4)?;
         let mut w = Encoder::new();
@@ -368,6 +340,7 @@ impl CellMap {
         distributed_field: bool,
         local_potential: bool,
         partitioned_time: Option<f64>,
+        partitioned_gas: bool,
         team: Option<&parallel::RankTeam>,
     ) -> Result<Prediction> {
         let mesh = epoch.magnetic.samples().mesh();
@@ -449,7 +422,12 @@ impl CellMap {
         let (shadow, gas) = agreed(layout, recovered)?;
         // Exactly reproduce the serial order, including for non-contiguous
         // Hilbert cuts. Rotate the accumulator over the common tick grid.
-        let plan = HaloPlan::new(self.owner.clone(), (0..self.owner.len()).map(|i| (i, root)))?;
+        let review = partitioned_gas
+            .then(|| mean::Review::gas(&self.owner, layout.rank_count().get(), root));
+        let plan = HaloPlan::new(
+            self.owner.clone(),
+            (0..self.owner.len()).map(|i| (i, review.as_ref().map_or(root, |r| r.receiver(i)))),
+        )?;
         let inputs = layout.fold_input(&plan, &|i| {
             let s = self.slot[i].ok_or("budget requested from non-owner")?;
             let posted: Conservative =
@@ -474,15 +452,21 @@ impl CellMap {
             dt,
             tick,
         };
-        let packet = layout.exchange(&[root], &|_| {
-            fold.reduce(&inputs).map_err(|e| e.to_string())
-        })?;
-        let reduced = if packet.len() != 1 || (layout.local_rank() != root && !inputs.is_empty()) {
-            Err("invalid moving reduction recipients".into())
+        let (posted, bulk, minima, auxiliary) = if let Some(review) = review {
+            let time = partitioned_time.ok_or("partitioned gas needs the ordered mean")?;
+            fold.distribute(layout, &review, &inputs, &self.ids, time, team)?
         } else {
-            fold.decode(&packet[0])
+            let packet = layout.exchange(&[root], &|_| {
+                fold.reduce(&inputs).map_err(|e| e.to_string())
+            })?;
+            let reduced =
+                if packet.len() != 1 || (layout.local_rank() != root && !inputs.is_empty()) {
+                    Err("invalid moving reduction recipients".into())
+                } else {
+                    fold.decode(&packet[0])
+                };
+            agreed(layout, reduced)?
         };
-        let (posted, bulk, minima, auxiliary) = agreed(layout, reduced)?;
         Ok(Prediction {
             stencil,
             shadow,

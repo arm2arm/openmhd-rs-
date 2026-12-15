@@ -87,6 +87,12 @@ pub(in super::super) trait Transport: Exchange {
         plan: &HaloPlan,
         compute: &(dyn Fn(usize) -> PacketResult<[f64; 7]> + Send + Sync),
     ) -> PacketResult<HaloRows<7>>;
+    fn ordered(
+        &self,
+        path: &[usize],
+        seed: &[u8],
+        step: &moving_mesh::parallel::layout::FoldStep<'_>,
+    ) -> PacketResult<Vec<u8>>;
     fn fold_input(
         &self,
         plan: &HaloPlan,
@@ -147,6 +153,14 @@ impl<L: Layout> Transport for L {
         compute: &(dyn Fn(usize) -> PacketResult<[f64; 7]> + Send + Sync),
     ) -> PacketResult<HaloRows<7>> {
         self.halo_rows("moving-gas", plan, compute)
+    }
+    fn ordered(
+        &self,
+        path: &[usize],
+        seed: &[u8],
+        step: &moving_mesh::parallel::layout::FoldStep<'_>,
+    ) -> PacketResult<Vec<u8>> {
+        self.ordered_fold(path, seed, step)
     }
     fn fold_input(
         &self,

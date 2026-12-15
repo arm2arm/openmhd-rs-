@@ -2,6 +2,8 @@
 //! a weighted redistribution while slower cells have outstanding flux.
 #[path = "../../../crates/mhd-vector-pot/examples/moving_bins/fixture.rs"]
 mod fixture;
+#[path = "moving_owners/ordered.rs"]
+mod ordered;
 #[path = "moving_owners/scaling.rs"]
 mod scaling;
 
@@ -99,6 +101,11 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         return Err("--split-mean requires --owner-lloyd".into());
     }
     let args = if split_mean { &args[1..] } else { args };
+    let split_gas = args.first().is_some_and(|s| s == "--split-gas");
+    if split_gas && !split_mean {
+        return Err("--split-gas requires --split-mean".into());
+    }
+    let args = if split_gas { &args[1..] } else { args };
     if clip && (layout.is_none() || args.get(5).map(String::as_str) != Some("assembly")) {
         return Err(
             "--clip, --window, --fits, --linear, --potential and --peers require the MPI assembly comparison".into(),
@@ -225,6 +232,9 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             run.distribute_assembly_work(l, policy.ok_or("missing work policy")?)?,
         )),
         Some(l) if assembly => Driver::Parallel(Box::new(run.distribute_assembly(l, policy)?)),
+        Some(l) if split_gas => {
+            Driver::Parallel(Box::new(run.distribute_partitioned_gas(l, policy)?))
+        }
         Some(l) if split_mean => {
             Driver::Parallel(Box::new(run.distribute_partitioned_mean(l, policy)?))
         }
@@ -795,6 +805,9 @@ fn main() -> Result<()> {
         Some(mode @ ("direct" | "relay")) => layout.with_node_relays(mode == "relay")?,
         _ => layout,
     };
+    if args.len() == 1 && args[0] == "--check-ordered-fold" {
+        return ordered::check(&layout);
+    }
     if let Err(e) = segment(Some(&layout), &args) {
         eprintln!("rank {}: {e}", world.rank());
         world.abort(1);

@@ -1043,13 +1043,28 @@ fn owner_lloyd_checks_cut_and_wrapped_centroid_corrections() -> Result<()> {
 
 #[test]
 fn partitioned_mean_matches_the_serial_clock_and_checkpoint() -> Result<()> {
+    compare_ordered_clock(false)
+}
+
+#[test]
+fn partitioned_gas_matches_the_serial_clock_and_checkpoint() -> Result<()> {
+    compare_ordered_clock(true)
+}
+
+fn compare_ordered_clock(split_gas: bool) -> Result<()> {
     use parallel::layout::LocalLayout;
     let layout = LocalLayout(NonZeroUsize::MIN);
+    let open = |bytes: &[u8]| {
+        let run = MovingSteps3::from_checkpoint(bytes)?.0;
+        if split_gas {
+            run.distribute_partitioned_gas(&layout, None)
+        } else {
+            run.distribute_partitioned_mean(&layout, None)
+        }
+    };
     let mut serial = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;
     let start = serial.checkpoint_bytes(b"ordered-mean")?;
-    let mut owned = MovingSteps3::from_checkpoint(&start)?
-        .0
-        .distribute_partitioned_mean(&layout, None)?;
+    let mut owned = open(&start)?;
     let mut resumed = false;
     let mut closed = false;
     while !serial.is_finished() {
@@ -1069,9 +1084,7 @@ fn partitioned_mean_matches_the_serial_clock_and_checkpoint() -> Result<()> {
         let b = owned.checkpoint_bytes(b"ordered-mean")?;
         assert_eq!(b, serial.checkpoint_bytes(b"ordered-mean")?);
         if !resumed && serial.pending_cells() > 0 {
-            owned = MovingSteps3::from_checkpoint(&b)?
-                .0
-                .distribute_partitioned_mean(&layout, None)?;
+            owned = open(&b)?;
             resumed = true;
         }
         closed |= step.event.synchronized;

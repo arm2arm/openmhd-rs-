@@ -4,6 +4,10 @@ use crate::halo::{HaloPlan, HaloRows, PeerPlan, RepeatedRows};
 use crate::partition::Curve;
 use std::num::NonZeroUsize;
 
+/// Update the running state for a single position in a collective path.
+/// The callback runs on the calling thread, outside any MPI operation.
+pub type FoldStep<'a> = dyn Fn(usize, &[u8]) -> Result<Vec<u8>, String> + 'a;
+
 /// The owner vector is in canonical work order. The return vector has the same ordering,
 /// including zero-length inputs and ranks which own no work. Errors must reach all ranks.
 pub trait Layout {
@@ -29,6 +33,24 @@ pub trait Layout {
     fn packets<F>(&self, owners: &[usize], compute: F) -> Result<Vec<Vec<u8>>, String>
     where
         F: Fn(usize) -> Result<Vec<u8>, String> + Send + Sync;
+
+    /// Visit each listed rank once, preserving order and byte width. All
+    /// ranks receive the final state or all fail, including idle ranks.
+    fn ordered_fold(
+        &self,
+        path: &[usize],
+        seed: &[u8],
+        step: &FoldStep<'_>,
+    ) -> Result<Vec<u8>, String> {
+        if self.ranks().get() != 1 || path != [0] {
+            return Err("ordered fold unavailable or invalid".into());
+        }
+        let value = step(0, seed)?;
+        if value.len() != seed.len() {
+            return Err("ordered fold width changed".into());
+        }
+        Ok(value)
+    }
 
     /// One outgoing byte string per destination, returned in source order.
     /// No local loopback. A distributed layout must supply a direct route.

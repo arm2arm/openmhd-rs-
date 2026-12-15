@@ -6,13 +6,18 @@ import subprocess
 import sys
 import time
 
-from mean_rows import census, compare
 from run import require, science, sha
 
 
 def main():
     path = Path.cwd()
     side = int(sys.argv[1])
+    gas = sys.argv[2:3] == ["--split-gas"]
+    args_in = sys.argv[3:] if gas else sys.argv[2:]
+    if gas:
+        import gas_rows as review
+    else:
+        import mean_rows as review
     job, ranks, workers = (int(os.environ["SLURM_"+key]) for key in
                            ("JOB_ID", "NTASKS", "CPUS_PER_TASK"))
     serial = ranks == 1
@@ -24,12 +29,16 @@ def main():
     report = dict(job=job, side=side, source=(path/"revision").read_text().strip(),
                   binary=sha(path/"driver"), runner=sha(Path(__file__)), affinity=sha(path/"affinity.py"),
                   toolchain=(path/"toolchain").read_text().splitlines(), runs={})
+    if gas:
+        report["gas_witness"] = sha(path/"gas_rows.py")
+    require(len(args_in) == (0 if serial else 1), "reference argument")
     if not serial:
-        ref = Path(sys.argv[2]).resolve()
+        ref = Path(args_in[0]).resolve()
         proof = json.loads((ref/"run.json").read_bytes())
         require(list(proof["runs"]) == ["serial"] and all(proof[k] == report[k] for k in
                 ("side", "source", "binary", "affinity", "runner", "toolchain")), "wrong reference")
         report["reference"] = proof["job"]
+        require(proof.get("gas_witness") == report.get("gas_witness"), "different gas route")
         expected = science(ref, "serial", 0, side)
         require(proof["runs"]["serial"]["checkpoint"] == expected[0][-1][-1] == sha(ref/"serial"),
                 "changed serial checkpoint")
@@ -55,8 +64,10 @@ def main():
             args.extend(["--peers", "--sync-rows", "--compact-lloyd", "--owner-proofs",
                          "--local-lloyd", "--local-sweeps", "--incident-supports",
                          "--owner-columns", "--owner-lloyd"])
-            if mode == "trial":
+            if mode == "trial" or gas:
                 args.append("--split-mean")
+            if mode == "trial" and gas:
+                args.append("--split-gas")
         args += ["wave", "switch", "new", "end", tag, policy]
         args.append("16")
         start = time.monotonic()
@@ -78,6 +89,8 @@ def main():
             require(len(mask) == workers and not pins & mask, "overlapping rank affinity")
             pins.update(mask)
             keep = ("DIVB ", "COST ", "MEAN ", "FIELD ", "GAS ", "PREDICTED ", "PHASE ")
+            if gas:
+                keep += ("FOLD ",)
             records.append(dict(node=hosts.setdefault(binding["node"], len(hosts)),
                                 cpus=binding["cpus"], diagnostics=[v for v in lines if v.startswith(keep)],
                                 trace=(out/f"{tag}-{rank}.txt").read_text().splitlines()))
@@ -92,13 +105,13 @@ def main():
         case = dict(side=side, ranks=ranks, workers=workers, mode=mode)
         doc = dict(case=case, ranks=records, seconds=seconds, checkpoint=checkpoint)
         if not serial:
-            doc["rows"] = census(doc)
+            doc["rows"] = review.census(doc)
             doc["received"] = sum(int(s.split()[-1]) for r in records
                                   for s in r["diagnostics"] if s.startswith("COST "))
         report["runs"][tag] = doc
         if not serial and len(report["runs"]) % 2 == 0:
             control, trial = [report["runs"][name+tag[-1]] for name in ("control", "trial")]
-            compare(control["rows"], trial["rows"], ranks, control["received"], trial["received"])
+            review.compare(control["rows"], trial["rows"], ranks, control["received"], trial["received"])
         print(tag, side, ranks, workers, seconds, checkpoint, flush=True)
     (out/"run.json").write_text(json.dumps(report, allow_nan=False, indent=2)+"\n")
 
