@@ -50,13 +50,13 @@ def matched_trace(raw):
     return dict(geometry=sha(b"".join(geometry)), motion_clock=sha(b"".join(clock)))
 
 
-def replay(directory, workers):
+def replay(directory, workers, *, modes=MODES):
     raw = (directory / "stdout.raw").read_bytes()
     native = json.loads((directory / "native.json").read_bytes())
     catalog = (directory / "catalog.txt").read_bytes()
     case = native["case"]
     require(sha(catalog) == CATALOG and case["periodic_chart"] == ROUNDED_CHART
-            and case["args"][0] in MODES.values(), "registered catalogue, chart and split method")
+            and case["args"][0] in modes.values(), "registered catalogue, chart and split method")
     result = measure(RawLines(io.BytesIO(raw)), native, catalog, workers)
     result.update(matched_trace(raw), workflow=checkpoint_workflow_id(native["workflow"]),
                   native_bytes=len(raw))
@@ -108,16 +108,17 @@ def endpoint(rows, report, parallel, initial, baseline=None):
                 B_L1_over_amplitude=l1, divergence_rms=divergence)
 
 
-def compare_arms(old, new):
-    require(old["case"]["args"][0] == MODES["original"] and new["case"]["args"][0] == PROJECTED
+def compare_arms(old, new, *, modes=MODES, opening_l1=ORIGINAL_L1):
+    first, second = modes
+    require(old["case"]["args"][0] == modes[first] and new["case"]["args"][0] == modes[second]
             and old["case"]["args"][1:] == new["case"]["args"][1:]
             and {k: v for k, v in old["case"].items() if k != "args"}
-            == {k: v for k, v in new["case"].items() if k != "args"}, "one change to the opening method")
+            == {k: v for k, v in new["case"].items() if k != "args"}, "matched method pair")
     require(all(old[k] == new[k] for k in ("geometry", "motion_clock", "first_tick"))
             and old["final"]["time"] == new["final"]["time"] > 0, "matched geometry and clock")
     out = dict(geometry=old["geometry"], motion_clock=old["motion_clock"],
                first_tick=old["first_tick"], time=old["final"]["time"])
-    for arm, result in zip(MODES, (old, new)):
+    for arm, result in zip(modes, (old, new)):
         require(result["schema"] == SCHEMA and result["physical_steps"] == 1 and result["passed"] is True
                 and result["whole_C02"] is False, "reviewed first interval")
         parallel = int(result["case"]["wave"] == "standing")
@@ -126,10 +127,10 @@ def compare_arms(old, new):
         end = endpoint(accepted, result["final"], parallel, False, start["gas"])
         out[arm] = dict(workflow=result["workflow"], raw_sha256=result["raw_sha256"],
                         native_bytes=result["native_bytes"], initial=start, final=end)
-    require(abs(out["original"]["initial"]["B_L1_over_amplitude"] - ORIGINAL_L1) <= LOCAL_LIMIT,
-            "original W1 field error")
+    require(abs(out[first]["initial"]["B_L1_over_amplitude"] - opening_l1) <= LOCAL_LIMIT,
+            "baseline W1 field error")
     for key in ("initial", "final"):
-        a, b = (out[arm][key] for arm in MODES)
+        a, b = (out[arm][key] for arm in modes)
         require(a["common_cells"] == b["common_cells"], "identical geometry, references and initial gas")
         require(0 <= b["B_L1_over_amplitude"] < a["B_L1_over_amplitude"], "smaller projected field error")
         out[key + "_change"] = dict(
@@ -138,12 +139,12 @@ def compare_arms(old, new):
     return out
 
 
-def reduce_cases(cases):
-    expected = {(arm, wave, boost) for arm in MODES for wave in WAVES for boost in range(3)}
+def reduce_cases(cases, *, modes=MODES, opening_l1=ORIGINAL_L1, protocol=PROTOCOL):
+    expected = {(arm, wave, boost) for arm in modes for wave in WAVES for boost in range(3)}
     require(set(cases) == expected, "two methods, both waves, three frames")
     for (arm, wave, boost), r in cases.items():
         case = r["case"]
-        require((case["args"][0], case["wave"], case["boost"]) == (MODES[arm], wave, boost)
+        require((case["args"][0], case["wave"], case["boost"]) == (modes[arm], wave, boost)
                 and case["catalog_sha256"] == CATALOG and case["periodic_chart"] == ROUNDED_CHART,
                 "matched registered case")
     require(len({checkpoint_workflow_id(r["workflow"]) for r in cases.values()}) == 12
@@ -155,8 +156,9 @@ def reduce_cases(cases):
     pairs, frames = {}, {}
     for wave in WAVES:
         for i in range(3):
-            pairs[f"{wave}-{i}"] = compare_arms(*(cases[arm, wave, i] for arm in MODES))
-        for arm in MODES:
+            pairs[f"{wave}-{i}"] = compare_arms(*(cases[arm, wave, i] for arm in modes),
+                                                   modes=modes, opening_l1=opening_l1)
+        for arm in modes:
             for i in (1, 2):
                 result = compare_steps(cases[arm, wave, 0], cases[arm, wave, i])
                 require(result["passed"] is True, "agreement with the rest-frame endpoints")
@@ -164,8 +166,8 @@ def reduce_cases(cases):
                     dict(maximum_geometry=s["maximum_geometry"], maximum_normalized_L1=s["maximum_normalized_L1"],
                          magnetic_L1=s["measures"]["magnetic"]["vector_L1_over_amplitude"])
                     for s in result["snapshots"]]
-    return dict(schema=PROTOCOL, source=source, binary=binary, catalog=CATALOG, passed=True, whole_C02=False,
-                steps_per_case=1, modes=MODES, pairs=pairs, boosts=frames, boost_limit=BOOST_LIMIT)
+    return dict(schema=protocol, source=source, binary=binary, catalog=CATALOG, passed=True, whole_C02=False,
+                steps_per_case=1, modes=modes, pairs=pairs, boosts=frames, boost_limit=BOOST_LIMIT)
 
 
 def main():

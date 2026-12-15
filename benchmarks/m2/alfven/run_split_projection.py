@@ -11,8 +11,10 @@ import subprocess
 from evolution_inputs import ROUNDED_CHART, sha
 from review_boost import checkpoint_workflow_id
 from review_initial import require
+from review_split_boost_step import COMPACT
 from split_projection import CATALOG, MODES, WAVES
 
+OPTIONS = {**MODES, "compact": COMPACT}
 ROOT = Path(__file__).resolve().parents[3]
 OPENING = ROOT / "tests/reference/m2c_oblique_wave/b01-cleaning-w36-20261214/catalog.txt.gz"
 
@@ -22,7 +24,7 @@ def run(driver, source, workflow, output, arm, wave, boost):
     workflow = checkpoint_workflow_id(workflow)
     catalog = gzip.decompress(OPENING.read_bytes())
     require(sha(catalog) == CATALOG, "registered W1 catalogue")
-    args = [MODES[arm], wave, "catalog.txt", "4", "128", "8", str(boost)]
+    args = [OPTIONS[arm], wave, "catalog.txt", "4", "128", "8", str(boost)]
     case = dict(args=args, n=8, mesh="regular", motion="deforming", cap_count=128, event_level=8, threads=4,
                 wave=wave, boost=boost, source=source, binary=sha(driver.read_bytes()),
                 catalog_sha256=CATALOG, periodic_chart=ROUNDED_CHART)
@@ -47,7 +49,7 @@ def main():
     parser.add_argument("source", help="full git revision used to build the driver")
     parser.add_argument("workflow", help="slurm/<job id> or REANA workflow UUID")
     parser.add_argument("output", type=Path)
-    parser.add_argument("arm", choices=MODES)
+    parser.add_argument("arm", choices=OPTIONS)
     parser.add_argument("wave", choices=WAVES)
     parser.add_argument("boost", type=int, choices=range(3))
     args = parser.parse_args()
