@@ -31,7 +31,7 @@ These counts give no estimate of the remaining computing time.
 The [extended replay](../tests/reference/m2c_oblique_wave/b01-gauge-w52-20261215/README.md)
 covers both waves through 52 of 128 windows in all three frames.
 The constant gauge matched at 312 checkpoints across 160,420 Heun
-stages. Each frame reached 40.625% of a period. The [69-cell contact
+stages. Each frame reached 40.625% of a period. The [8³ field error history](../tests/reference/m2c_oblique_wave/b01-errors-w52-20261215/README.md) shows a 69.26% initial error relative to the perturbation amplitude. At W52 the errors were 68.87% and 68.50%. The [69-cell contact
 census](../benchmarks/m2/events/COUPLED.md#independent-p28-census-and-exposure)
 verified 246 components. All five broad M2 gates remain open.
 

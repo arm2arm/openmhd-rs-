@@ -1,0 +1,67 @@
+"""Reject incomplete or altered physical histories before the six-frame extraction."""
+from copy import deepcopy
+import unittest
+
+from wave_errors import GUIDE, check, extract
+
+
+def sample(time, step):
+    return dict(cells=512, step=step, time=time, volume=1., volume_mean_B=GUIDE.copy(),
+                gas=[1., 0., 0., 0., 2.], gas_budget=0., scaled_mean_drift=0.,
+                faces=3000, minimum_density=1., minimum_pressure=.1, A_L1=.01,
+                B_L1_over_amplitude=time+.1,
+                divergence_rms=dict(cell_ls=.2, face_mean=.1, face_limited=.3))
+
+
+class Histories(unittest.TestCase):
+    def setUp(self):
+        self.trajectory, self.records = [], []
+        for n in (1, 2):
+            stamp = dict(bytes=1024, sha256=str(n)*64)
+            self.trajectory.append(dict(window=n, clock=dict(start=(n-1)*.01), end=n*.01,
+                                        accepted_steps=257, review=stamp))
+            self.records.append(dict(window=n, review=stamp.copy(), before=sample((n-1)*.01, 0),
+                                     after=sample(n*.01, 257), baseline=sample(0., 0)["gas"],
+                                     parent="1"*64 if n == 2 else None,
+                                     incoming="a"*64 if n == 2 else None,
+                                     snapshot=("a" if n == 1 else "b")*64))
+
+    def test_includes_initial_and_both_windows(self):
+        data = check(self.records, self.trajectory)
+        self.assertEqual(data["intervals"], 514)
+        self.assertEqual(data["initial"], .1)
+        self.assertAlmostEqual(data["last"], .12)
+        self.assertEqual(data["divergence_max"]["face_limited"], .3)
+
+    def test_bad_review_digest(self):
+        with self.assertRaisesRegex(ValueError, "original review"):
+            extract(b"{}", "travelling-1", self.trajectory[0])
+
+    def test_wrong_predecessor_or_baseline(self):
+        for k, v in (("parent", "2"*64), ("incoming", None), ("baseline", [2.]*5),
+                     ("review", {}), ("window", 1)):
+            rows = deepcopy(self.records)
+            rows[1][k] = v
+            with self.assertRaises(ValueError):
+                check(rows, self.trajectory)
+        with self.assertRaises(ValueError):
+            check(self.records[:-1], self.trajectory)
+
+    def test_bad_gas_or_magnetic_values(self):
+        for k, v in (("gas", [1., 0., 1.e-7, 0., 2.]), ("volume_mean_B", [0.]*3),
+                     ("scaled_mean_drift", .1), ("gas_budget", .1), ("minimum_density", 0.),
+                     ("minimum_pressure", -1.), ("divergence_rms", {}), ("B_L1_over_amplitude", float("nan")),
+                     ("step", 256), ("faces", 234), ("volume", 1.01)):
+            rows = deepcopy(self.records)
+            rows[1]["after"][k] = v
+            with self.subTest(field=k), self.assertRaises(ValueError):
+                check(rows, self.trajectory)
+
+    def test_discontinuous_field_error(self):
+        self.records[1]["before"]["B_L1_over_amplitude"] += 1.e-6
+        with self.assertRaisesRegex(ValueError, "disconnected"):
+            check(self.records, self.trajectory)
+
+
+if __name__ == "__main__":
+    unittest.main()
