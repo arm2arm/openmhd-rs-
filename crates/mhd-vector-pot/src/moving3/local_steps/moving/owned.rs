@@ -493,6 +493,16 @@ impl MovingSteps3 {
         self.enter(layout, policy, true, Delivery::CompactLloyd)
     }
 
+    /// Keep compact Lloyd prediction and communicate the first path
+    /// failure per participating rank and tile. Every cell is still tested.
+    pub fn distribute_owner_proofs<L: Layout>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter(layout, policy, true, Delivery::OwnerProofs)
+    }
+
     fn enter<L: Layout>(
         self,
         layout: &L,
@@ -521,6 +531,7 @@ impl MovingSteps3 {
         setup.boolean(delivery == Delivery::Potential);
         setup.boolean(delivery == Delivery::Synchronized);
         setup.boolean(delivery == Delivery::CompactLloyd);
+        setup.boolean(delivery == Delivery::OwnerProofs);
         setup.boolean(delivery == Delivery::Projection);
         setup.boolean(delivery == Delivery::Metric);
         setup.boolean(delivery == Delivery::Assembly);
