@@ -77,12 +77,12 @@ def pairs(native, predictors, rates, trajectory, label, initial, catalogue, *, a
         incoming = moved(origin, dt, start[0])
         f0 = read_stage(rates, owners, index, "OLD", (first, last), dt, origin)
         old = (check_stage(p, v, state, origin[:3], mesh, sites, f0[:, 21:24]) if audit is None else
-               audit(owners, index, "OLD", (first, last), dt, mesh, state, f0))
+               audit(owners, index, "OLD", (first, last), dt, mesh, state, f0, (v, p, origin[:3], boost)))
         p, v, state, mesh = geometry(native, index, owners, lookup, velocity, boost, assemble=assemble)
         star = prediction(predictors, owners, index, first, last)
         f1 = read_stage(rates, owners, index, "STAR", (first, last), dt, incoming)
         new = (check_stage(p, v, star, incoming[:3], mesh, sites, f1[:, 21:24]) if audit is None else
-               audit(owners, index, "STAR", (first, last), dt, mesh, star, f1))
+               audit(owners, index, "STAR", (first, last), dt, mesh, star, f1, (v, p, incoming[:3], boost)))
         yield dict(first=first, last=last, old=old, star=new)
         origin = moved(origin, dt, [.5*(x+y) for x, y in zip(start[0], predicted[0])])
     for stream, name in [(predictors, "PREDICTORS"), (rates, "GAUGE")]:
