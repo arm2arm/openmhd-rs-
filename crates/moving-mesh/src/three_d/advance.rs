@@ -252,7 +252,7 @@ pub fn generator_endpoints3(
     Ok(endpoints(start, velocities.values().copied(), dt)?)
 }
 
-fn check_velocities(
+pub(super) fn check_velocities(
     ids: impl Iterator<Item = CellId>,
     velocities: &BTreeMap<CellId, Vec3>,
     dt: f64,

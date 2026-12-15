@@ -137,7 +137,15 @@ fn box_planes(
     domain: Domain3,
     width: &[D; 3],
 ) -> Result<Vec<Plane>> {
-    let generator = generators[owner];
+    box_planes_for(owner, generators[owner], domain, width)
+}
+
+fn box_planes_for(
+    owner: usize,
+    generator: Generator3,
+    domain: Domain3,
+    width: &[D; 3],
+) -> Result<Vec<Plane>> {
     let position = generator.position.map(D::from_f64);
     let anchor = domain.anchor.map(D::from_f64);
     let mut planes = Vec::new();
@@ -565,18 +573,25 @@ impl OwnerClipping<'_> {
         polygons: Vec<clip::Polygon>,
         assembled: &mut OwnerAssembly,
     ) -> Result<()> {
-        self.finish_owner_for(owner, planes, polygons, assembled, None)
+        self.finish_owner_for(
+            owner,
+            self.generators[owner],
+            planes,
+            polygons,
+            assembled,
+            None,
+        )
     }
 
     fn finish_owner_for(
         &self,
         owner: usize,
+        generator: Generator3,
         planes: &[Plane],
         mut polygons: Vec<clip::Polygon>,
         assembled: &mut OwnerAssembly,
         cut: Option<SupportCut<'_>>,
     ) -> Result<()> {
-        let generator = self.generators[owner];
         polygons.sort_by_key(|p| (planes[p.plane].key, planes[p.plane].sign));
         let validated = clip::validate(&polygons, planes, &mut assembled.budget)?;
         let integrals = moments::integrate(&polygons, planes, self.length)?;

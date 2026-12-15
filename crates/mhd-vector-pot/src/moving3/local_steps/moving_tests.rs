@@ -971,6 +971,7 @@ fn owner_lloyd_bounds_motion_and_matches_every_serial_checkpoint() -> Result<()>
         let reference = serial.advance()?;
         let (step, p) = owned.advance_profiled(None)?;
         assert_eq!(step, reference);
+        assert_eq!(p.drift_sites, Some(64));
         builds += p.owner_rebuilds;
         assert_eq!(p.local_predictions, p.owner_rebuilds * 64);
         assert_eq!(p.prediction_retries, 0);

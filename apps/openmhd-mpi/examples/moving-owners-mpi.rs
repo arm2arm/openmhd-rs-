@@ -430,6 +430,15 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 p.path_proof.as_secs_f64()
             );
             if owner_lloyd {
+                if let Some(resident) = p.drift_sites {
+                    if !(p.local_clips..=p.clipping.owners).contains(&resident) {
+                        return Err("invalid periodic drift index size".into());
+                    }
+                    eprintln!(
+                        "DRIFT {rank} {step} {} {resident} {}",
+                        p.local_clips, p.clipping.owners
+                    );
+                }
                 let [checked, extra] = p.mean_rows;
                 eprintln!("MEAN {rank} {step} {checked} {extra}");
                 eprintln!(

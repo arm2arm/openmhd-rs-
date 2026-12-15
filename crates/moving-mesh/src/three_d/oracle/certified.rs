@@ -7,6 +7,8 @@ use mhd_io::{Decoder, Encoder, digest, seal, unseal};
 use mhd_parallel::{RankTeam, layout::Exchange};
 use std::num::NonZeroUsize;
 
+mod drift;
+use drift::Drift;
 mod local;
 mod patch;
 pub use local::{LloydCensus3, LloydSchedule3};
@@ -183,11 +185,25 @@ impl OwnerClipping<'_> {
         packet: &[u8],
         cut: Option<SupportCut<'_>>,
     ) -> Wire<(OwnerAssembly, usize)> {
+        self.decode_from(owner, epoch, packet, cut, |i| {
+            let slot = self.slot(i)?;
+            Ok((slot, self.generators[slot]))
+        })
+    }
+
+    fn decode_from(
+        &self,
+        owner: usize,
+        epoch: &[u8; 32],
+        packet: &[u8],
+        cut: Option<SupportCut<'_>>,
+        pick: impl Fn(usize) -> Wire<(usize, Generator3)>,
+    ) -> Wire<(OwnerAssembly, usize)> {
         let mut d = Decoder::new(unseal(packet, self.format())?);
         if d.bytes()? != epoch || d.usize()? != owner {
             return Err("wrong periodic clip epoch or owner".into());
         }
-        let owner = self.slot(owner)?;
+        let (owner, generator) = pick(owner)?;
         let original = Budget {
             predicates: d.usize()?,
             planes: d.usize()?,
@@ -207,11 +223,11 @@ impl OwnerClipping<'_> {
         if count > original.planes {
             return Err("excess periodic planes".into());
         }
-        let mut planes = mesh(box_planes(owner, self.generators, self.domain, self.width))?;
+        let mut planes = mesh(box_planes_for(owner, generator, self.domain, self.width))?;
         let mut previous = None;
         for _ in 0..count {
             let code = d.usize()?;
-            let peer = self.slot(code / 27)?;
+            let (peer, other) = pick(code / 27)?;
             let image = Image3([9, 3, 1].map(|stride| ((code / stride) % 3) as i64 - 1));
             if previous.is_some_and(|p| p >= code)
                 || (peer == owner && image.0.iter().filter(|&&v| v != 0).count() <= 1)
@@ -219,13 +235,7 @@ impl OwnerClipping<'_> {
                 return Err("invalid periodic bisector order".into());
             }
             previous = Some(code);
-            planes.push(mesh(bisector(
-                self.generators[owner],
-                self.generators[peer],
-                peer,
-                image,
-                self.width,
-            ))?);
+            planes.push(mesh(bisector(generator, other, peer, image, self.width))?);
         }
         let mut extra = Budget::default();
         let n = d.count(12)?;
@@ -262,7 +272,7 @@ impl OwnerClipping<'_> {
         d.finish()?;
         mesh(self.check_cover(&faces))?;
         let mut piece = OwnerAssembly::default();
-        mesh(self.finish_owner_for(owner, &planes, faces, &mut piece, cut))?;
+        mesh(self.finish_owner_for(owner, generator, &planes, faces, &mut piece, cut))?;
         // validate proved manifold and Euler closure above. The serial
         // predicate ledger visits each distinct vertex once per plane,
         // then each canonical (positive) face vertex once per plane.
@@ -326,7 +336,17 @@ impl HalfSpaceOracle3 {
                 }
             },
             |work, epoch| {
-                work.assemble_cut(epoch, owners, layout, team, Some(&mut catalog), Some(cut))
+                work.assemble_cut(
+                    epoch,
+                    owners,
+                    layout,
+                    team,
+                    Some(&mut catalog),
+                    ReplaySource {
+                        cut: Some(cut),
+                        drift: None,
+                    },
+                )
             },
         )?;
         let (mut output, counts) = match assembled {
@@ -341,6 +361,15 @@ impl HalfSpaceOracle3 {
                 counts,
             ),
         };
+        Self::retain_incident(&mut output, cut, layout)?;
+        Ok((output, counts))
+    }
+
+    fn retain_incident(
+        output: &mut SupportedGeometry3,
+        cut: SupportCut<'_>,
+        layout: &dyn Exchange,
+    ) -> Wire<()> {
         let filtered = (|| -> Wire<Vec<usize>> {
             let faces = output.geometry.faces();
             if faces.len() != output.support.len() {
@@ -364,7 +393,7 @@ impl HalfSpaceOracle3 {
         output.support.retain(|f| !f.planes.is_empty());
         output.support.shrink_to_fit();
         output.support_ordinals = Some(ids.into());
-        Ok((output, counts))
+        Ok(())
     }
 
     /// Build a supported moving epoch in increasing permanent-ID order.
@@ -508,6 +537,12 @@ impl HalfSpaceOracle3 {
     }
 }
 
+#[derive(Default)]
+struct ReplaySource<'a> {
+    cut: Option<SupportCut<'a>>,
+    drift: Option<&'a Drift<'a>>,
+}
+
 impl OwnerClipping<'_> {
     fn assemble_certificates(
         &self,
@@ -517,7 +552,14 @@ impl OwnerClipping<'_> {
         team: Option<&RankTeam>,
         catalog: Option<&mut Vec<FaceSupport3>>,
     ) -> Wire<(ValidatedGeometry3, ClipCensus3)> {
-        self.assemble_cut(epoch, owners, layout, team, catalog, None)
+        self.assemble_cut(
+            epoch,
+            owners,
+            layout,
+            team,
+            catalog,
+            ReplaySource::default(),
+        )
     }
     fn assemble_cut(
         &self,
@@ -526,7 +568,7 @@ impl OwnerClipping<'_> {
         layout: &dyn Exchange,
         team: Option<&RankTeam>,
         catalog: Option<&mut Vec<FaceSupport3>>,
-        cut: Option<SupportCut<'_>>,
+        source: ReplaySource<'_>,
     ) -> Wire<(ValidatedGeometry3, ClipCensus3)> {
         let mut state = assembly::PeriodicAssembly::default();
         let mut report = ClipCensus3::default();
@@ -547,7 +589,19 @@ impl OwnerClipping<'_> {
                     packets.len(),
                     batch,
                     NonZeroUsize::MIN,
-                    |i| self.decode_for_cut(start + i, epoch, &packets[i], cut),
+                    |i| match source.drift {
+                        Some(path) => {
+                            self.decode_from(start + i, epoch, &packets[i], source.cut, |j| {
+                                let order = self.order().ok_or("missing drift directory")?;
+                                let g = match order.global.binary_search(&j) {
+                                    Ok(i) => self.generators[i],
+                                    Err(_) => path.at(j)?,
+                                };
+                                Ok((j, g))
+                            })
+                        }
+                        None => self.decode_for_cut(start + i, epoch, &packets[i], source.cut),
+                    },
                     |i, value| -> Wire<()> {
                         let (piece, kept) = value?;
                         if self.bins.is_none() {
@@ -560,10 +614,10 @@ impl OwnerClipping<'_> {
                         report.bytes += packets[i].len();
                         report.retained_planes += kept;
                         report.candidate_planes += piece.budget.planes + 6;
-                        mesh(state.append(
+                        mesh(state.append_with_sites(
                             start + i,
                             piece,
-                            self.generators,
+                            source.drift.is_none().then_some(self.generators),
                             self.width,
                             self.length,
                         ))
@@ -617,7 +671,7 @@ mod tests {
         same_cells_and_faces(g, h);
     }
 
-    fn same_cells_and_faces(g: &ValidatedGeometry3, h: &ValidatedGeometry3) {
+    pub(super) fn same_cells_and_faces(g: &ValidatedGeometry3, h: &ValidatedGeometry3) {
         for (x, y) in g.cells().iter().zip(h.cells()) {
             assert_eq!(format!("{x:?}"), format!("{y:?}"));
         }

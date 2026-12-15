@@ -24,6 +24,15 @@ pub(super) trait SweepTransport {
         owners: &[usize],
         team: Option<&parallel::RankTeam>,
     ) -> std::result::Result<OwnerLloyd3, LloydError3>;
+    fn drift_supports(
+        &self,
+        path: &GeneratorPath3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        elapsed: f64,
+        owners: &[usize],
+        incident: bool,
+        team: Option<&parallel::RankTeam>,
+    ) -> Result<(SupportedGeometry3, ClipCensus3, usize)>;
     fn supports(
         &self,
         domain: Domain3,
@@ -52,6 +61,21 @@ impl<L: parallel::reduction::Reductions> SweepTransport for L {
         team: Option<&parallel::RankTeam>,
     ) -> std::result::Result<OwnerLloyd3, LloydError3> {
         predict_owner_lloyd_velocities3(start, flow, dt, config, owners, self, team)
+    }
+
+    fn drift_supports(
+        &self,
+        path: &GeneratorPath3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        elapsed: f64,
+        owners: &[usize],
+        incident: bool,
+        team: Option<&parallel::RankTeam>,
+    ) -> Result<(SupportedGeometry3, ClipCensus3, usize)> {
+        HalfSpaceOracle3::build_drift_supported_periodic(
+            path, velocity, elapsed, owners, incident, self, team,
+        )
+        .map_err(Into::into)
     }
 
     fn supports(

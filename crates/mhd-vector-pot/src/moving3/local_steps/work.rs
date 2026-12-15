@@ -42,6 +42,8 @@ pub struct MovingProfile3 {
     pub clipping: ClipCensus3,
     /// Number of exact clipping tasks assigned to this rank.
     pub local_clips: usize,
+    /// Sites in this rank's clipping index for a distributed irregular drift.
+    pub drift_sites: Option<usize>,
     /// Predictor, exchange, magnetic field and gas closure.
     pub prediction: Duration,
     /// Portion of prediction building potential and cleaning subscriptions.

@@ -684,27 +684,58 @@ impl Hierarchy {
             let clipped = matches!(transport, Some((_, Delivery::Clipped)));
             let geometry_start = work.start();
             let domain = origin.path.domain();
-            let sites = work.compute(|| origin.path.endpoints(sim.velocity, elapsed));
+            let endpoints = || work.compute(|| origin.path.endpoints(sim.velocity, elapsed));
+            let mut drift_sites = None;
             let (support, clipping) = if clipped {
                 let layout = ranks.ok_or("missing clipping layout")?;
-                layout.agree_bytes(&[u8::from(sites.is_ok())])?;
-                let sites = sites?;
                 let owners = &local.ok_or("missing clipping owners")?.owner;
-                let dense = || {
-                    HalfSpaceOracle3::build_supported_owned_periodic(
-                        domain, &sites, owners, layout, work.team,
-                    )
-                };
-                if work.incident_supports
+                let topological =
+                    sim.params.methods.magnetic == MagneticReconstruction3::Topological;
+                let incident_cut = work.incident_supports
                     && owned_metric
                     && local_fits
-                    && sim.params.methods.magnetic == MagneticReconstruction3::Topological
-                    && sim.params.methods.induction != InductionTransport3::LowDissipationPoint
-                {
-                    let candidate = work
-                        .sweeps
-                        .ok_or("missing support transport")?
-                        .supports(domain, &sites, owners, work.team)?;
+                    && topological
+                    && sim.params.methods.induction != InductionTransport3::LowDissipationPoint;
+                // Keep the product shortcut. An irregular Lloyd path can
+                // clip from the same directory as the prediction without
+                // staging the full vector of endpoints on every rank.
+                let distributed = work.owner_lloyd && !origin.cartesian && topological;
+                let sites = (!distributed).then(endpoints).transpose();
+                layout.agree_bytes(&[
+                    u8::from(sites.is_ok()),
+                    u8::from(distributed),
+                    u8::from(incident_cut),
+                ])?;
+                let sites = sites?;
+                let mut build = |cut: bool| -> Result<(SupportedGeometry3, ClipCensus3)> {
+                    let Some(sites) = sites.as_ref() else {
+                        let (geometry, counts, stored) = work
+                            .sweeps
+                            .ok_or("missing drift transport")?
+                            .drift_supports(
+                                &origin.path,
+                                sim.velocity,
+                                elapsed,
+                                owners,
+                                cut,
+                                work.team,
+                            )?;
+                        drift_sites = Some(stored);
+                        return Ok((geometry, counts));
+                    };
+                    if cut {
+                        work.sweeps
+                            .ok_or("missing support transport")?
+                            .supports(domain, sites, owners, work.team)
+                    } else {
+                        HalfSpaceOracle3::build_supported_owned_periodic(
+                            domain, sites, owners, layout, work.team,
+                        )
+                        .map_err(Into::into)
+                    }
+                };
+                let candidate = build(incident_cut)?;
+                if incident_cut {
                     // A uniform-volume FFT candidate still needs a complete
                     // derivative catalogue. All ranks take the same fallback.
                     let eligible = ScreenedCurl::can_restrict(
@@ -716,13 +747,13 @@ impl Hierarchy {
                         candidate
                     } else {
                         drop(candidate);
-                        dense()?
+                        build(false)?
                     }
                 } else {
-                    dense()?
+                    candidate
                 }
             } else {
-                let sites = sites?;
+                let sites = endpoints()?;
                 (
                     work.compute(|| Epoch::support_at(domain, &sites))?,
                     ClipCensus3::default(),
@@ -731,6 +762,7 @@ impl Hierarchy {
             work.finish(geometry_start, |p, t| {
                 p.tessellation = t;
                 p.clipping = clipping;
+                p.drift_sites = drift_sites;
                 if clipping.owners > 0 {
                     p.local_clips = local.map_or(0, |m| m.global.len());
                 }
