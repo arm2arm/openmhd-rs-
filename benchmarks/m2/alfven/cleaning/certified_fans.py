@@ -1,8 +1,9 @@
 """Recover sub-ulp B01 faces from the exact dyadic sites in the saved snapshot."""
 from fractions import Fraction as F
-from itertools import product
+from itertools import combinations, product
 import math
 from pathlib import Path
+import struct
 import sys
 
 import numpy as np
@@ -14,7 +15,29 @@ sys.path.extend([str(HERE.parent), str(HERE.parents[3]/"scripts")])
 from jitter_geometry import PeriodicCover, geometry
 
 
-def triangle_areas(exact, rounded):
+def encoded_coordinate(value, scale):
+    """Match leading-bit division on unreduced homogeneous integers."""
+    numerator = value * scale
+    require(numerator.denominator == 1 and scale > 0, "inconsistent homogeneous scale")
+    a = abs(numerator.numerator)
+    u = max(0, a.bit_length()-53)
+    v = max(0, scale.bit_length()-53)
+    return math.copysign(math.ldexp((a >> u)/(scale >> v), u-v), numerator.numerator)
+
+
+def encodings(point, planes, width):
+    """Include every independent choice of three active bisectors."""
+    d = math.lcm(*(x.denominator for x in point))
+    coordinates = tuple(int(x*d)*width for x in point)
+    active = geometry.active_supports(planes, (coordinates, d))
+    scales = {abs(geometry.det([planes[k]["n"] for k in triple]))*width
+              for triple in combinations(active, 3)}
+    scales.discard(0)
+    require(scales, "vertex without three independent bisectors")
+    return {struct.pack(">3d", *(encoded_coordinate(x, scale) for x in point)) for scale in scales}
+
+
+def triangle_areas(exact, rounded, planes, width):
     """Align the oriented cycle while retaining the exact edge differences."""
     n = len(exact)
     require(n == len(rounded) >= 3, "different exact polygon size")
@@ -26,9 +49,10 @@ def triangle_areas(exact, rounded):
         area = .5*math.hypot(*map(float, normal))
         require(area > 0 and math.isfinite(area), "degenerate exact triangle")
         areas.append(area)
-    points = np.asarray(exact, dtype=float)
+    possible = [encodings(v, planes, width) for v in exact]
+    words = [struct.pack(">3d", *v) for v in rounded]
     for k in range(n):
-        if np.array_equal(np.roll(points, -k, axis=0), rounded):
+        if all(word in possible[(j+k) % n] for j, word in enumerate(words)):
             return np.roll(areas, -k)
     raise ValueError("rounded oriented cycle differs from exact face")
 
@@ -49,7 +73,9 @@ def certified_fans(position, turns, left, right, images, counts, vertices, missi
         owner = int(left[idx])
         key = (int(right[idx]), tuple(map(int, images[idx])))
         if owner not in cache:
-            cache[owner], _ = cover.polygons(owner)
-        require(key in cache[owner], "absent exact face")
+            polygons, _ = cover.polygons(owner)
+            cache[owner] = (polygons, cover.planes(owner))
+        polygons, planes = cache[owner]
+        require(key in polygons, "absent exact face")
         span = slice(ends[idx]-counts[idx], ends[idx])
-        yield span, triangle_areas(cache[owner][key], vertices[span])
+        yield span, triangle_areas(polygons[key], vertices[span], planes, cover.width)

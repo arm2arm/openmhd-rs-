@@ -1,11 +1,12 @@
 """Analytic periodic controls of the surface moments and the affine face fit."""
 from fractions import Fraction as F
+import struct
 import unittest
 
 import numpy as np
 
 from advective import error
-from certified_fans import certified_fans, triangle_areas
+from certified_fans import certified_fans, encoded_coordinate, encodings, triangle_areas
 from donor import limiter, motion, rate
 
 
@@ -62,13 +63,29 @@ class DonorTests(unittest.TestCase):
     def test_exact_fan_retains_sub_ulp_edges(self):
         h, d = F(1, 16), F(1, 2**70)
         face = [(h, h+x*d, h+y*d) for x, y in ((0, 0), (1, 0), (1, 1), (0, 1))]
+        width = 2**70
+        planes = [dict(n=tuple(sign if i == axis else 0 for i in range(3)), h=int(sign*value*width))
+                  for axis in range(3) for sign, value in ((-1, h), (1, h+d))]
         rounded = np.asarray(face, dtype=float)
         self.assertEqual(len(np.unique(rounded, axis=0)), 1)
-        self.assertEqual(sum(triangle_areas(face, rounded)), float(d*d))
+        self.assertEqual(sum(triangle_areas(face, rounded, planes, width)), float(d*d))
         with self.assertRaisesRegex(ValueError, "degenerate"):
-            triangle_areas([face[0]]*4, rounded)
+            triangle_areas([face[0]]*4, rounded, planes, width)
         with self.assertRaisesRegex(ValueError, "differs"):
-            triangle_areas(face, rounded+1.)
+            triangle_areas(face, np.nextafter(rounded, 1.), planes, width)
+
+    def test_unreduced_writer_and_extra_support(self):
+        scale = 2**57
+        v = F(2**53+3, scale)
+        self.assertNotEqual(float(v), encoded_coordinate(v, scale))
+        self.assertEqual(encoded_coordinate(-v, scale), -(2**53+2)/scale)
+        with self.assertRaisesRegex(ValueError, "scale"):
+            encoded_coordinate(v, 1)
+        planes = [dict(n=tuple(int(i == k) for i in range(3)), h=v.numerator) for k in range(3)]
+        planes.append(dict(n=(3, 0, 0), h=3*v.numerator))
+        possible = encodings((v, v, v), planes, scale)
+        self.assertEqual(possible, {struct.pack(">3d", *([encoded_coordinate(v, k*scale)]*3))
+                                    for k in (1, 3)})
 
     def test_cover_identifies_periodic_peer_and_vertex_cycle(self):
         coords = np.indices((8, 8, 8)).reshape(3, -1).T
