@@ -630,6 +630,7 @@ impl Hierarchy {
                 Some(MetricOwners {
                     ids: &local.ok_or("no moving owners")?.global,
                     parent: local_fits.then(|| sim.epoch.magnetic.samples()),
+                    owner_columns: work.owner_columns,
                     local_linear,
                     assembly,
                     synchronized: false,
@@ -638,6 +639,7 @@ impl Hierarchy {
                 Some(MetricOwners {
                     ids: &local.ok_or("no synchronized owners")?.global,
                     parent: None,
+                    owner_columns: false,
                     local_linear: false,
                     assembly: None,
                     synchronized: true,
@@ -702,7 +704,7 @@ impl Hierarchy {
                     p.local_clips = local.map_or(0, |m| m.global.len());
                 }
             });
-            let (workers, prepared) = work.compute(|| {
+            let (workers, mut prepared) = work.compute(|| {
                 (
                     parallel::team_size(),
                     path.prepare(sim, support, targets, incident),
@@ -718,7 +720,23 @@ impl Hierarchy {
                 // No MPI calls on the team. A single owner's derivative
                 // failure must stop every rank before the first graph halo.
                 agree(prepared.is_ok())?;
-                let end = prepared.as_ref().map_err(|e| e.to_string())?;
+                let end = prepared.as_mut().map_err(|e| e.to_string())?;
+                if work.owner_columns {
+                    let routed = end.support.support_ordinals().is_some();
+                    let route = route.as_ref().ok_or("missing column transport")?;
+                    route.transport.agree_bytes(&[u8::from(routed)])?;
+                    if routed {
+                        let stats = end.screen.exchange_columns(
+                            end.magnetic.samples(),
+                            route,
+                            time,
+                            end.magnetic.rates.cells_and_faces().trajectory_digest(),
+                        )?;
+                        if let Some(p) = &mut work.profile {
+                            p.column_exchange = stats;
+                        }
+                    }
+                }
                 let started = work.start();
                 let result = layout.heun(
                     &path.epoch,

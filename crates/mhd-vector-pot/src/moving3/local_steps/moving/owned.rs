@@ -18,13 +18,13 @@ use parallel::{
 use stage::routing::{Delivery, Incident, Transport};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
-enum SweepMode {
-    Local,
+enum Sweeps {
+    Volumes,
     Incident,
+    Columns,
     OwnerLloyd,
 }
-
-type SweepAdapter<L> = (fn(&L) -> &dyn metric::SweepTransport, SweepMode);
+type SweepAdapter<L> = (fn(&L) -> &dyn metric::SweepTransport, Sweeps);
 
 /// A collective session. All ranks call the same methods in the same order.
 /// The layout is borrowed so a pending ledger cannot be accidentally used
@@ -538,7 +538,7 @@ impl MovingSteps3 {
             true,
             Delivery::LocalLloyd,
             Charge::Closes,
-            Some((|l| l, SweepMode::Local)),
+            Some((|l| l, Sweeps::Volumes)),
         )
     }
 
@@ -557,13 +557,30 @@ impl MovingSteps3 {
             true,
             Delivery::LocalLloyd,
             Charge::Closes,
-            Some((|l| l, SweepMode::Incident)),
+            Some((|l| l, Sweeps::Incident)),
+        )
+    }
+
+    /// Assemble only owned projection rows on mixed topological steps.
+    /// Route the off-rank terms to the owners of the transpose columns.
+    pub fn distribute_owner_columns<L: parallel::reduction::Reductions>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter_with_charge(
+            layout,
+            policy,
+            true,
+            Delivery::LocalLloyd,
+            Charge::Closes,
+            Some((|l| l, Sweeps::Columns)),
         )
     }
 
     /// Form intermediate Lloyd trial coordinates and velocity corrections
     /// on the owning ranks of an irregular fluid window. Keep the incident
-    /// support path for its mixed ticks. The synchronized parent and final
+    /// support and routed column path for its mixed ticks. The synchronized parent and final
     /// velocity map remain replicated for restaging and native restart.
     pub fn distribute_owner_lloyd<L: parallel::reduction::Reductions>(
         self,
@@ -576,7 +593,7 @@ impl MovingSteps3 {
             true,
             Delivery::LocalLloyd,
             Charge::Closes,
-            Some((|l| l, SweepMode::OwnerLloyd)),
+            Some((|l| l, Sweeps::OwnerLloyd)),
         )
     }
 
@@ -602,8 +619,12 @@ impl MovingSteps3 {
         let mut setup = Encoder::new();
         setup.boolean(routed);
         setup.boolean(sweep_transport.is_some());
-        setup.boolean(sweep_transport.is_some_and(|(_, mode)| mode != SweepMode::Local));
-        setup.boolean(sweep_transport.is_some_and(|(_, mode)| mode == SweepMode::OwnerLloyd));
+        setup.boolean(sweep_transport.is_some_and(|(_, mode)| mode != Sweeps::Volumes));
+        setup.boolean(
+            sweep_transport
+                .is_some_and(|(_, mode)| matches!(mode, Sweeps::Columns | Sweeps::OwnerLloyd)),
+        );
+        setup.boolean(sweep_transport.is_some_and(|(_, mode)| mode == Sweeps::OwnerLloyd));
         if sweep_transport.is_some() {
             setup.boolean(layout.peer_halos());
         }
@@ -682,10 +703,13 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
             sweeps: self.sweep_transport.map(|(adapt, _)| adapt(self.layout)),
             incident_supports: self
                 .sweep_transport
-                .is_some_and(|(_, mode)| mode != SweepMode::Local),
+                .is_some_and(|(_, mode)| mode != Sweeps::Volumes),
+            owner_columns: self
+                .sweep_transport
+                .is_some_and(|(_, mode)| matches!(mode, Sweeps::Columns | Sweeps::OwnerLloyd)),
             owner_lloyd: self
                 .sweep_transport
-                .is_some_and(|(_, mode)| mode == SweepMode::OwnerLloyd),
+                .is_some_and(|(_, mode)| mode == Sweeps::OwnerLloyd),
             ..Work::default()
         };
         self.advance_using(&mut work)
@@ -702,10 +726,13 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
             sweeps: self.sweep_transport.map(|(adapt, _)| adapt(self.layout)),
             incident_supports: self
                 .sweep_transport
-                .is_some_and(|(_, mode)| mode != SweepMode::Local),
+                .is_some_and(|(_, mode)| mode != Sweeps::Volumes),
+            owner_columns: self
+                .sweep_transport
+                .is_some_and(|(_, mode)| matches!(mode, Sweeps::Columns | Sweeps::OwnerLloyd)),
             owner_lloyd: self
                 .sweep_transport
-                .is_some_and(|(_, mode)| mode == SweepMode::OwnerLloyd),
+                .is_some_and(|(_, mode)| mode == Sweeps::OwnerLloyd),
             profile: Some(MovingProfile3::default()),
         };
         let event = self.advance_using(&mut work)?;

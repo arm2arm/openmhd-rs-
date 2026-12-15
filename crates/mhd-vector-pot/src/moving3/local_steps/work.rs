@@ -96,6 +96,8 @@ pub struct MovingProfile3 {
     /// Surface covariance tensors copied into the quadratic curl operator.
     /// Includes off-rank faces needed only for transpose columns.
     pub moment_faces: usize,
+    /// Off-rank projection entries sent and received, then received packet bytes.
+    pub column_exchange: [usize; 3],
     pub support_vertices: usize,
     pub support_planes: usize,
     pub polygon_rates: usize,
@@ -107,6 +109,7 @@ pub struct MovingProfile3 {
 pub(super) struct Work<'a> {
     pub sweeps: Option<&'a dyn metric::SweepTransport>,
     pub owner_lloyd: bool,
+    pub owner_columns: bool,
     pub incident_supports: bool,
     pub team: Option<&'a parallel::RankTeam>,
     pub profile: Option<MovingProfile3>,

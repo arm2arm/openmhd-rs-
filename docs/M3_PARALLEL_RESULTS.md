@@ -80,8 +80,14 @@ supports](../benchmarks/m4/moving-bins/owners/scaling/compact/INCIDENT_SUPPORT.m
 moments](../benchmarks/m4/moving-bins/owners/scaling/compact/MOMENTS.md) reproduced the
 pending checkpoint across rank counts. The magnetic cut still
 requires off-rank transpose columns. The irregular case needed
-every surface moment. Transient contacts in a coupled distributed
-window and the full replicated geometry remain separate work.
+every surface moment. A second [comparison](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_COLUMNS.md)
+sends the raw projection coefficients from row to column owners instead.
+It removes all transpose-only moments on mixed steps. The largest
+mixed-tick payload fell by 41.65% on gas and 54.95% on the wave.
+Counted receive traffic grew by 10.59% and 4.20% respectively. Both
+pending and final files reproduced the control. Common closes keep
+all moments. Transient contacts in a coupled distributed window and
+the full replicated geometry remain separate work.
 
 ## Parallel work to complete M3
 

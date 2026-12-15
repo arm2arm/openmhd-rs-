@@ -25,9 +25,9 @@ accumulated phase, divergence and amplitude errors.
 
 ## Independent moving-wave and contact checks, 15 December 2026 UTC
 
-The [six-frame wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w64-20261215/README.md)
-checked all 197,404 stages and all 384 constant-gauge checkpoint offsets.
-Use `--after 64` for the next increment. Preserve the immediate parent,
+The [six-frame wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w68-20261215/README.md)
+checked all 209,724 stages and all 408 constant-gauge checkpoint offsets.
+Use `--after 68` for the next increment. Preserve the immediate parent,
 review and boost links for both waves. The last clock is capped at
 T = 1/√14. Only a complete joined replay can establish gauge coverage.
 Review the nonconstant scalar, field transport and accuracy separately.
@@ -76,8 +76,13 @@ largest rank retained 22,020 of 24,576 tensors over 16 ticks. Ordinals
 increased the single-tick peak. The small gas problem needed every
 moment. Preserve the dense comparison, independent route and pending
 restart checks. Use `--one-pair` on a shared eight-core allocation.
-Measure smaller indices and address the full geometry, global site
-directory, common state and rollback image before closing M3.
+The [owner-column exchange](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_COLUMNS.md)
+at `086abcb011` passed both serial comparisons and the pending restart.
+Append `--owner-columns` after `--incident-supports`. Use the runner at
+`17a5bc3a74`. Every remote-only tensor was eliminated, at a cost of
+10.59% more counted receive traffic for gas and 4.20% for the wave.
+Keep this path opt-in. Address the full geometry, global site directory,
+common state and rollback image before repeating the scaling study.
 
 ## Paired periodic clips and moving endpoints, 15 December 2026 UTC
 

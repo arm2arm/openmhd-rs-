@@ -409,6 +409,38 @@ fn incident_sweeps_survive_pending_restart_with_and_without_profiling() -> Resul
 }
 
 #[test]
+fn routed_columns_match_serial_through_close_and_restart() -> Result<()> {
+    use parallel::layout::LocalLayout;
+    let layout = LocalLayout(NonZeroUsize::MIN);
+    let mut serial = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;
+    let start = serial.checkpoint_bytes(b"columns")?;
+    let mut owned = MovingSteps3::from_checkpoint(&start)?
+        .0
+        .distribute_owner_columns(&layout, None)?;
+    let mut resumed = false;
+    let mut closed = false;
+    while !serial.is_finished() {
+        let expected = serial.advance()?;
+        let (step, p) = owned.advance_profiled(None)?;
+        assert_eq!(step, expected);
+        assert_eq!(p.column_exchange, [0; 3]);
+        assert_eq!(p.moment_faces, p.support_faces);
+        assert_eq!(p.incident_supports, !step.event.synchronized);
+        let b = owned.checkpoint_bytes(b"columns")?;
+        assert_eq!(b, serial.checkpoint_bytes(b"columns")?);
+        if !resumed && serial.pending_cells() > 0 {
+            owned = MovingSteps3::from_checkpoint(&b)?
+                .0
+                .distribute_owner_columns(&layout, None)?;
+            resumed = true;
+        }
+        closed |= step.event.synchronized;
+    }
+    assert!(resumed && closed && owned.is_finished());
+    Ok(())
+}
+
+#[test]
 fn incident_supports_match_serial_through_close_and_restart() -> Result<()> {
     use parallel::layout::LocalLayout;
     let layout = LocalLayout(NonZeroUsize::MIN);
