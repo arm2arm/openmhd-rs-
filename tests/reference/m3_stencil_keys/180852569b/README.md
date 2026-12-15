@@ -48,7 +48,11 @@ The resident path still holds its own complete parent. The additional
 table can increase its peak. With owner-local rollback the old dense
 operators can go away after the opening drift. The mesh support,
 ordered stencil keys and synchronized state remain global. The table
-still grows with the global cell count. Two-node repeats are pending.
+still grows with the global cell count. See the
+[two-node comparison](../../../../benchmarks/m4/moving-bins/owners/scaling/compact/STENCIL_KEYS.md)
+and [raw records](slurm.json.gz) for three pairs per layout on nnewl2.
+Median peak process memory fell 4.98% with four ranks and 7.43% with
+eight. The four-rank wall time changes had both signs.
 
 Replay from the repository root with Python 3.12.
 

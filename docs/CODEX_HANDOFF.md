@@ -142,6 +142,16 @@ passed 213 release tests for the vector-potential crate. Job 5006
 passed 187 archive checks. Next isolate the storage of the initial
 stencil fits. The full accepted mesh still resides on each rank.
 
+## Ordered stencil identities, 15 December 2026 UTC
+
+The [moving fit](../benchmarks/m4/moving-bins/owners/scaling/compact/STENCIL_KEYS.md) checks each center ID, ordered owner,
+periodic image and ring against the initial sample choices. Refit
+coefficients on the new geometry. All 17 REANA cases matched. Job
+5015 passed 194 archive checks on nnewl2. Median peak memory with
+local rollback fell 4.98% and 7.43% on four and eight ranks. A
+resident parent can still hold the complete original coefficients.
+The next target is the lifetime of the initial mesh support.
+
 ## Mixed-tick gas reduction, 15 December 2026 UTC
 
 The opt-in [gas reduction](../benchmarks/m4/moving-bins/owners/scaling/compact/GAS_FOLD.md) adds
