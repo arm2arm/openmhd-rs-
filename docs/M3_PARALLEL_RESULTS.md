@@ -116,6 +116,29 @@ at 16³ and rose by 316,332 bytes at 8³. The timing pairs show no
 repeatable speedup. Both median peak memory changes were below 0.02%.
 The accepted geometry and synchronized state remain replicated.
 
+The [owner-local rollback trial](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_ROLLBACK.md)
+kept 768 of 4,096 backup rows on the busiest of eight ranks.
+Each of 12 two-node runs reproduced the serial wave trajectory.
+Median peak process memory fell by 1.04% on four ranks and 0.67%
+on eight ranks. Slowest-rank time rose by 0.60–0.84% across the
+six pairs. Writing every tick cost 7,449,696 extra application bytes
+at eight ranks. Full images still appear during opening and recovery.
+
+The [mixed-window input comparison](../benchmarks/m4/moving-bins/owners/scaling/compact/WINDOW_INPUTS.md)
+released redundant opening state, rate and closure arrays after
+transferring their samples. With the same local rollback path, all
+17 REANA cases and 12 paired MPI runs agreed in physics, work and
+traffic. Median peak memory fell 1.04% on four ranks and 0.91% on
+eight. Wall time rose 0.88% and 1.37% respectively. The opening
+mesh epoch, accepted geometry and synchronized state remain global.
+
+After the [first drift](../benchmarks/m4/moving-bins/owners/scaling/compact/OPENING_SUPPORT.md), the trial releases obsolete
+operators while keeping the original mesh support, stencils,
+cutoff rule and velocities. All 17 REANA cases and 12 two-node
+MPI runs matched their controls. With local rollback on 16³ the
+median peak memory fell 12.29% on four ranks and 12.64% on eight.
+Wall time increased 1.57% and 3.21%.
+
 ## Parallel work to complete M3
 
 M3 has one open roadmap item covering several code paths. The current

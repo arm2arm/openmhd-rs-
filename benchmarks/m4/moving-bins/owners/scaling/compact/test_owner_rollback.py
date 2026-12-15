@@ -6,6 +6,7 @@ import unittest
 
 from compact_run import require, sha
 import rollback_rows
+from scaling_histories import check_pairs
 from owner_histories import check_histories, totals
 from test_field_mean import cases, PAIRS
 from test_gas_fold import same_stencils
@@ -137,6 +138,55 @@ class OpeningOwners(unittest.TestCase):
         self.records["restart-n4-r4-t2"]["case"]["parent"] = "0"*64
         with self.assertRaisesRegex(ValueError, "restart parent"):
             audit(self.records)
+
+
+class TwoNodeBackup(unittest.TestCase):
+    def setUp(self):
+        path = DATA/"slurm.json.gz"
+        self.assertEqual(sha(path), "e640a15452bff70f8ed1faa00af6aee8747adbb354bfb9aca499182fa33d390d")
+        self.runs = json.loads(gzip.decompress(path.read_bytes()))
+
+    def audit_pairs(self):
+        check_pairs(
+            self.runs, (4957, 4958, 4959), SOURCE,
+            "d1d4bcc60dee02271d9954124e7c03d5b1586de51b6d5250f364da6c8b837eff",
+            "6838dbe2e84b734d5c3f8ea7e8d25d71c0181a149b7d5cf5e23bfe40800e9f4e",
+            # mean_scaling.py and rollback_rows.py at 16ea46018948f102df66d5bda4253db3af472d41.
+            "5d26c0cb1b5c2505009ea08583a83ae48962cc1f4e2bf2d34089b36cdf0b81f6",
+            rollback_rows,
+            {"gas_witness": "b486cdb9fbf1e78f720c1d61fe4f38b6fa1157504e73e2340f920ead62d1ce72",
+             "backup_witness": "7946bf82702b6dc84248e31da60b615ed078a8adcb12aba067a5a5d375d42eb8"},
+            same_trial,
+        )
+
+    def test_six_pairs(self):
+        self.audit_pairs()
+
+    def test_missing_backup_review(self):
+        del self.runs[1]["backup_witness"]
+        with self.assertRaisesRegex(ValueError, "extra witnesses"):
+            self.audit_pairs()
+
+    def test_allocation(self):
+        self.runs[1]["runs"]["trial1"]["ranks"][0]["node"] = 1
+        with self.assertRaisesRegex(ValueError, "placement"):
+            self.audit_pairs()
+
+    def test_altered_block(self):
+        self.runs[2]["runs"]["trial0"]["rows"]["max_rows"] += 1
+        with self.assertRaisesRegex(ValueError, "altered census"):
+            self.audit_pairs()
+
+    def test_missing_divergence(self):
+        lines = self.runs[2]["runs"]["trial2"]["ranks"][5]["diagnostics"]
+        lines.remove(next(s for s in lines if s.startswith("DIVB ")))
+        with self.assertRaisesRegex(ValueError, "divergence coverage"):
+            self.audit_pairs()
+
+    def test_changed_checkpoint(self):
+        self.runs[2]["runs"]["control2"]["checkpoint"] = "0"*64
+        with self.assertRaisesRegex(ValueError, "case or image"):
+            self.audit_pairs()
 
 
 if __name__ == "__main__":
