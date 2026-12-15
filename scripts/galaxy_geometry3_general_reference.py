@@ -9,7 +9,7 @@ from collections import Counter, defaultdict
 from fractions import Fraction as Q
 from functools import reduce
 from itertools import combinations, product
-from math import gcd, isqrt
+from math import gcd, isqrt, lcm
 import hashlib
 import json
 
@@ -81,14 +81,31 @@ def constraints(owner, points, widths, winding):
     return planes
 
 
-def polygon(indices, vertices, n):
-    axis = max(range(3), key=lambda a: abs(n[a])); axes = [a for a in range(3) if a != axis]
-    def xy(k):
-        return tuple(vertices[k][a] for a in axes)
-    ordered = sorted(set(indices), key=xy)
+def polygon(indices, vertices, n, homogeneous=None):
+    """Convex projected hull. All orientation decisions use exact integers."""
+    ordered = set(indices)
+    if len(ordered) < 3:
+        return []
+    axis = max(range(3), key=lambda a: abs(n[a]))
+    x, y = [a for a in range(3) if a != axis]
+    ordered = sorted(ordered, key=lambda k: (vertices[k][x], vertices[k][y]))
+    if homogeneous is None:
+        # Standalone callers only have Cartesian fractions. Cell certification
+        # can reuse each intersection's positive denominator on all its faces.
+        homogeneous = {}
+        for k in ordered:
+            point = vertices[k]
+            d = lcm(*(v.denominator for v in point))
+            homogeneous[k] = tuple(v.numerator*(d//v.denominator) for v in point), d
+
     def orientation(a, b, c):
-        u, v, w = xy(a), xy(b), xy(c)
-        return (v[0]-u[0])*(w[1]-u[1])-(v[1]-u[1])*(w[0]-u[0])
+        u, du = homogeneous[a]
+        v, dv = homogeneous[b]
+        w, dw = homogeneous[c]
+        # Multiply the exact 2-D cross product by du² dv dw > 0.
+        return ((v[x]*du - u[x]*dv)*(w[y]*du - u[y]*dw)
+                - (v[y]*du - u[y]*dv)*(w[x]*du - u[x]*dw))
+
     lower, upper = [], []
     for chain, sequence in ((lower, ordered), (upper, reversed(ordered))):
         for k in sequence:
@@ -98,8 +115,15 @@ def polygon(indices, vertices, n):
     loop = lower[:-1] + upper[:-1]
     if len(loop) < 3:
         return []
-    a, b, c = (vertices[k] for k in loop[:3])
-    if dot(cross(sub(b, a), sub(c, a)), n) < 0:
+    # Keep the independent 3-D outward check even for degenerate proposals.
+    a, b, c = loop[:3]
+    u, du = homogeneous[a]
+
+    def edge(k):
+        v, dv = homogeneous[k]
+        return tuple(v[i]*du - u[i]*dv for i in range(3))
+
+    if dot(cross(edge(b), edge(c)), n) < 0:
         loop.reverse()
     return loop
 
@@ -230,12 +254,14 @@ def proposed_vertices(planes, denominator):
 
 
 def certified_surface(planes, denominator, candidates):
-    vertices, supports, certificates = [], [], []
+    vertices, supports, certificates, homogeneous = [], [], [], []
     seen = set()
     for point, indices in candidates:
         if point in seen:
             continue
         seen.add(point); n, d = point
+        need(d > 0 and denominator > 0, 'Positive homogeneous vertex scale')
+        homogeneous.append(point)
         active = active_supports(planes, point)
         need(set(indices) <= set(active), 'Proposed support is exact')
         vertices.append(tuple(Q(x, d*denominator) for x in n))
@@ -243,7 +269,7 @@ def certified_surface(planes, denominator, candidates):
     need(len(vertices) >= 4, 'Full-dimensional reference cell')
     faces = []
     for k, p in enumerate(planes):
-        loop = polygon([i for i, active in enumerate(supports) if k in active], vertices, p['n'])
+        loop = polygon([i for i, active in enumerate(supports) if k in active], vertices, p['n'], homogeneous)
         if loop:
             faces.append((p, loop))
     edges = Counter((loop[i], loop[(i+1) % len(loop)]) for _, loop in faces for i in range(len(loop)))
