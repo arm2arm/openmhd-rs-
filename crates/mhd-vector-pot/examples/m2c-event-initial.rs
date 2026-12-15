@@ -158,7 +158,13 @@ fn main() -> Result<()> {
         (velocity.clone(), two_contacts.then_some([0.; 3])),
         model,
         methods,
-        |g, owner| fields.cell(g, owner),
+        |g, owner| {
+            if two_contacts {
+                fields.cell_with_local_fan(g, owner)
+            } else {
+                fields.cell(g, owner)
+            }
+        },
     )?;
     let mut out = io::BufWriter::new(io::stdout().lock());
     if let Some(tick) = inspect {

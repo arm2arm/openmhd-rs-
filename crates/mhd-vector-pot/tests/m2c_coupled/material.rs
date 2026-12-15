@@ -220,3 +220,34 @@ fn material_default_matches_explicit_methods_and_metric_restart() {
     assert_eq!(resumed.face_reconstruction(), methods.face);
     assert_eq!(resumed.checkpoint_bytes(tag).unwrap(), bytes);
 }
+
+#[test]
+fn material_retains_positive_tetrahedra_on_the_two_contact_mesh() {
+    let c = motion_io::parse_catalog(include_str!("two-contact-sites.txt")).unwrap();
+    let support = HalfSpaceOracle3::build_supported_periodic(c.domain, &c.generators).unwrap();
+    let g = support.geometry();
+    assert_eq!(g.cells().len(), 128);
+    let mut negative = 0;
+    let mut mass = 0.;
+    let f = profile();
+    for i in 0..g.cells().len() {
+        let r = g.cell_ref(i).unwrap();
+        for face in g.oriented_faces(r).unwrap() {
+            let mut vertices = face.vertices();
+            let a = vertices.next().unwrap();
+            let mut b = vertices.next().unwrap();
+            for (k, c) in vertices.enumerate() {
+                if mhd_core::dot(a, mhd_core::cross(b, c)) < 0. {
+                    assert!(face.retained_tetrahedron_volume(k).unwrap() > 0.);
+                    negative += 1;
+                }
+                b = c;
+            }
+        }
+        let material = f.cell_with_local_fan(g, r).unwrap();
+        assert!(material.gas_conserved[0] > 0.);
+        mass += material.gas_conserved[0];
+    }
+    assert!(negative > 0, "exercise the rounded fan orientation failure");
+    assert!((mass - f.density).abs() <= 2e-12);
+}

@@ -62,3 +62,10 @@ resolved limiters require a separate uniform mesh velocity. The dependent
 clock never started. The corrected input passes the zero vector explicitly.
 The unsplit case remains a rejection test. All physical inputs and
 thresholds are unchanged.
+
+At `befd4e31` all five material tests passed on nnewl2. The 128-cell
+initialization stopped before emitting any state. A tetrahedral volume
+computed from the rounded vertices was negative. Use the validated
+local face fan when available, as in the oblique-wave integration.
+Require positive retained weights, the original cell volume tolerance
+and the analytic box mass. Keep the 69-cell integration path unchanged.
