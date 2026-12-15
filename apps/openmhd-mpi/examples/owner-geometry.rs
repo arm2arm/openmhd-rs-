@@ -13,6 +13,8 @@ use openmhd_mpi::transport::MpiLayout;
 use std::{collections::BTreeMap, num::NonZeroUsize, time::Instant};
 #[path = "geometry/fixture.rs"]
 mod fixture;
+#[path = "geometry/motion.rs"]
+mod motion;
 
 fn compare(
     patch: &LocalSupportedGeometry3,
@@ -75,12 +77,18 @@ fn compare(
 
 fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let [kind, side, threads] = args.as_slice() else {
-        return Err("expected irregular|product side workers".into());
+    let rates = args.last().is_some_and(|s| s == "rates");
+    let [kind, side, threads] = &args[..args.len() - usize::from(rates)] else {
+        return Err("expected irregular|product side workers [rates]".into());
     };
     let workers = threads.parse::<NonZeroUsize>().map_err(|e| e.to_string())?;
     let layout =
         MpiLayout::new(world, RankTeam::new(workers)?, true).with_curve(Curve::PeanoHilbert);
+    let layout = if rates {
+        layout.with_peer_halos()
+    } else {
+        layout
+    };
     layout.agree(args.join(" ").as_bytes())?;
     let n = side.parse::<usize>().map_err(|e| e.to_string())?;
     if !matches!(n, 1 | 2 | 4 | 8 | 16)
@@ -149,6 +157,9 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
             }
     {
         return Err("work, cell or face count mismatch".into());
+    }
+    if rates {
+        motion::check(&patch, full.geometry(), &owners, &layout)?;
     }
     layout.agree(b"checked local supported geometry")?;
     println!(

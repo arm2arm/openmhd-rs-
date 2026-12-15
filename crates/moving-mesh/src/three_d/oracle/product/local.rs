@@ -7,6 +7,7 @@ impl HalfSpaceOracle3 {
         input: &[Generator3],
         owners: &[usize],
         rank: usize,
+        epoch: &[u8; 32],
     ) -> Result<Option<(LocalSupportedGeometry3, LloydCensus3)>> {
         // The collective caller verified the input order, cut and periodicity.
         let sites = checked_inputs(domain, input, Self::MAX_PRODUCT_GENERATORS)?;
@@ -55,7 +56,10 @@ impl HalfSpaceOracle3 {
         }
         rows.sort_unstable_by_key(|(f, _)| f.key);
         let mut faces = Vec::<SharedFace3>::with_capacity(rows.len());
-        let mut support = Vec::with_capacity(rows.len());
+        let mut support = LocalSupport3 {
+            planes: Vec::with_capacity(rows.len()),
+            translations: Vec::with_capacity(rows.len()),
+        };
         for (face, planes) in rows {
             if faces.last().is_some_and(|last| last.key == face.key) {
                 return Err(GeometryError3::InvalidTopology(
@@ -89,8 +93,11 @@ impl HalfSpaceOracle3 {
                     chart_translation: face.normal.map(|n| -n * (2. * face.plane_distance)),
                 });
             }
+            support
+                .translations
+                .push(face.normal.map(|n| -n * (2. * face.plane_distance)));
             faces.push(face);
-            support.push(FaceSupport3 { planes });
+            support.planes.push(FaceSupport3 { planes });
         }
         if cells.iter().any(|c| c.incidences.len() != 6) {
             return Err(GeometryError3::InvalidTopology(
@@ -110,6 +117,8 @@ impl HalfSpaceOracle3 {
             LocalSupportedGeometry3 {
                 domain,
                 product: true,
+                generation: *epoch,
+                site_count: sites.len(),
                 indices,
                 cells,
                 faces,

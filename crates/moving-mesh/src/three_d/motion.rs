@@ -4,7 +4,9 @@ use super::{
     Boundary3, CellRef3, FaceRef3, GeometryEpoch3, GeometryError3, SharedFace3, ValidatedGeometry3,
     Vec3,
 };
+mod local;
 use galaxy_types::CellId;
+pub use local::{LocalMotionPlan3, LocalMotionRates3};
 use std::collections::BTreeMap;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -133,13 +135,11 @@ impl std::error::Error for MotionRateError3 {}
 fn face_rate(
     face: &SharedFace3,
     separation: Vec3,
-    velocities: &[Vec3],
+    pair: Option<(Vec3, Vec3)>,
     wall_velocity: Vec3,
 ) -> Result<FaceMotionRate3, MotionRateError3> {
     let normal = face.normal;
-    let (normal_speed, gradient) = if let Some(right) = face.right {
-        let left = velocities[face.left as usize];
-        let right = velocities[right as usize];
+    let (normal_speed, gradient) = if let Some((left, right)) = pair {
         let half_distance = 0.5 * norm(separation);
         let half_difference = sub(scale(left, 0.5), scale(right, 0.5));
         let slope = half_difference.map(|x| x / half_distance);
@@ -216,36 +216,19 @@ pub fn prescribed_motion_rates3(
         face_rate(
             &geometry.faces()[i],
             separations[i],
-            &velocities,
+            geometry.faces()[i].right.map(|r| {
+                (
+                    velocities[geometry.faces()[i].left as usize],
+                    velocities[r as usize],
+                )
+            }),
             wall_velocity,
         )
     })
     .into_iter()
     .collect::<Result<_, _>>()?;
     let cells = crate::parallel::map(geometry.cells().len(), |i| {
-        let cell = &geometry.cells()[i];
-        let mut volume = Sum::default();
-        let mut moment = [Sum::default(); 3];
-        for inc in &cell.incidences {
-            let i = inc.face as usize;
-            let rate = &faces[i];
-            let local_face = add(geometry.faces()[i].centroid_offset, inc.chart_translation);
-            let arm = sub(local_face, cell.centroid_offset);
-            let sign = f64::from(inc.sign);
-            volume.add(sign * rate.volume_flux);
-            for (k, sum) in moment.iter_mut().enumerate() {
-                sum.add(sign * (arm[k] * rate.volume_flux + rate.central_moment_flux[k]));
-            }
-        }
-        let volume_rate = volume.get();
-        let centroid_velocity = moment.map(|s| s.get() / cell.volume);
-        if !volume_rate.is_finite() || !centroid_velocity.into_iter().all(f64::is_finite) {
-            return Err(MotionRateError3::Unrepresentable("cell motion rate"));
-        }
-        Ok(CellMotionRate3 {
-            volume_rate,
-            centroid_velocity,
-        })
+        cell_rate(&geometry.cells()[i], geometry.faces(), &faces)
     })
     .into_iter()
     .collect::<Result<Vec<_>, MotionRateError3>>()?;
@@ -254,5 +237,34 @@ pub fn prescribed_motion_rates3(
         trajectory_digest: mhd_io::digest(&[&trajectory.finish()]),
         faces,
         cells,
+    })
+}
+
+fn cell_rate(
+    cell: &super::CellGeometry3,
+    geometry: &[SharedFace3],
+    faces: &[FaceMotionRate3],
+) -> Result<CellMotionRate3, MotionRateError3> {
+    let mut volume = Sum::default();
+    let mut moment = [Sum::default(); 3];
+    for inc in &cell.incidences {
+        let i = inc.face as usize;
+        let rate = &faces[i];
+        let local_face = add(geometry[i].centroid_offset, inc.chart_translation);
+        let arm = sub(local_face, cell.centroid_offset);
+        let sign = f64::from(inc.sign);
+        volume.add(sign * rate.volume_flux);
+        for (k, sum) in moment.iter_mut().enumerate() {
+            sum.add(sign * (arm[k] * rate.volume_flux + rate.central_moment_flux[k]));
+        }
+    }
+    let volume_rate = volume.get();
+    let centroid_velocity = moment.map(|s| s.get() / cell.volume);
+    if !volume_rate.is_finite() || !centroid_velocity.into_iter().all(f64::is_finite) {
+        return Err(MotionRateError3::Unrepresentable("cell motion rate"));
+    }
+    Ok(CellMotionRate3 {
+        volume_rate,
+        centroid_velocity,
     })
 }
