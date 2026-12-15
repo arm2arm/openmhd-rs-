@@ -20,18 +20,18 @@ checked**. M0–M5 have 79 of 92 checked (85.9%) and 13 open (14.1%).
 The [owner-local moving MHD checks](../benchmarks/m4/moving-bins/owners/README.md)
 and [sparse face and checkpoint comparisons](../benchmarks/m4/moving-bins/owners/halo/README.md)
 extend M3. See also the [M5 methods and limitations register](CORE_SOLVER_LIMITS.md).
-The [constant-gauge and magnetic-mean review](../tests/reference/m2c_oblique_wave/b01-gauge-w44-20261215/README.md)
-covers 264 frame windows through 34.375% of a period. The [moving-cell comparison](../benchmarks/m4/moving-bins/owners/scaling/evolved/README.md)
+The [constant-gauge and magnetic-mean review](../tests/reference/m2c_oblique_wave/b01-gauge-w48-20261215/README.md)
+covers 288 frame windows through 37.5% of a period. The [moving-cell comparison](../benchmarks/m4/moving-bins/owners/scaling/evolved/README.md)
 resolves the 32³ geometric stop and compares all ten short wave runs
 against analytic volume means. The M2 full-period requirement stays open.
 The [disc programme](galaxy/M6_DISC_METHODS.md) and cosmology account
 for the other 49 tasks. A completed measurement can record a failure.
 These counts give no estimate of the remaining computing time.
 
-The [extended replay](../tests/reference/m2c_oblique_wave/b01-gauge-w44-20261215/README.md)
-covers both waves through 44 of 128 windows in all three frames.
-The constant gauge matched at 264 checkpoints across 135,752 Heun
-stages. Each frame reached 34.375% of a period. The [69-cell contact
+The [extended replay](../tests/reference/m2c_oblique_wave/b01-gauge-w48-20261215/README.md)
+covers both waves through 48 of 128 windows in all three frames.
+The constant gauge matched at 288 checkpoints across 148,080 Heun
+stages. Each frame reached 37.5% of a period. The [69-cell contact
 census](../benchmarks/m2/events/COUPLED.md#independent-p28-census-and-exposure)
 verified 246 components. All five broad M2 gates remain open.
 
