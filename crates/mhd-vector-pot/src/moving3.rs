@@ -506,6 +506,7 @@ struct StageGeometry<'a> {
 /// opening epoch. The metric already holds the last accepted geometry.
 struct PathStart {
     path: GeneratorPath3,
+    cartesian: bool,
     keys: Arc<StencilKeys3>,
     smooth_cutoff: bool,
 }
@@ -514,6 +515,7 @@ impl PathStart {
     fn for_window(start: &Epoch) -> Result<Self> {
         Ok(Self {
             path: GeneratorPath3::new(start.support.geometry()),
+            cartesian: start.support.is_cartesian_product(),
             keys: start.magnetic.samples().stencil_keys()?,
             smooth_cutoff: start.magnetic.has_smooth_sample_cutoff(),
         })

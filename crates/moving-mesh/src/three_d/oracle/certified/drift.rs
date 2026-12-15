@@ -1,0 +1,219 @@
+//! Build the clipping index from owned drifts and a certified 2R halo.
+//! The existing field and clock consumers still require a complete ordered
+//! output. Replay surviving bisectors outside the halo from the immutable
+//! path, never from a previous rounded endpoint.
+use super::*;
+use crate::three_d::advance::{check_velocities, drift};
+use mhd_parallel::layout::Layout;
+
+pub(super) struct Drift<'a> {
+    path: &'a GeneratorPath3,
+    velocities: &'a BTreeMap<CellId, Vec3>,
+    dt: f64,
+}
+
+impl Drift<'_> {
+    pub(super) fn at(&self, i: usize) -> Wire<Generator3> {
+        let g = *self
+            .path
+            .sites()
+            .get(i)
+            .ok_or("invalid drift site ordinal")?;
+        let w = *self
+            .velocities
+            .get(&g.id)
+            .ok_or("missing generator velocity")?;
+        mesh(drift(self.path.domain(), g, w, self.dt))
+    }
+
+    fn generation(&self, owners: &[usize], incident: bool) -> Wire<[u8; 32]> {
+        let sites = self.path.sites();
+        if self.path.domain().boundary != Boundary3::Periodic || owners.len() != sites.len() {
+            return Err("invalid periodic drift cut".into());
+        }
+        check_velocities(sites.iter().map(|g| g.id), self.velocities, self.dt)
+            .map_err(|e| e.to_string())?;
+        // Discovery binds domain, persistent IDs and rank directory as
+        // well. Agreement must cover velocities even outside this halo.
+        let mut key = digest(&[
+            b"ordered-periodic-drift-v1",
+            &self.dt.to_bits().to_le_bytes(),
+            &[u8::from(incident)],
+        ]);
+        for tile in sites.chunks(TILE) {
+            let mut stamp = Encoder::new();
+            for g in tile {
+                stamp.floats(&g.position);
+                for w in g.winding.0 {
+                    stamp.u64(w as u64);
+                }
+                stamp.floats(&self.velocities[&g.id]);
+            }
+            key = digest(&[&key, &stamp.finish()]);
+        }
+        Ok(key)
+    }
+
+    fn verify(&self, work: &OwnerClipping<'_>) -> Wire<()> {
+        for (i, g) in work.generators.iter().enumerate() {
+            let h = self.at(work.global(i))?;
+            if g.id != h.id
+                || g.winding != h.winding
+                || g.position.map(f64::to_bits) != h.position.map(f64::to_bits)
+            {
+                return Err("periodic clip site disagrees with generator path".into());
+            }
+        }
+        Ok(())
+    }
+}
+
+impl HalfSpaceOracle3 {
+    /// An irregular periodic endpoint with a rank-local clipping index.
+    /// The last count is the number of resident sites in that index.
+    /// Only owners clip. Ordered certificate replay reconstructs complete
+    /// cell and face metrics, optionally retaining only incident supports.
+    pub fn build_drift_supported_periodic(
+        path: &GeneratorPath3,
+        velocities: &BTreeMap<CellId, Vec3>,
+        dt: f64,
+        owners: &[usize],
+        incident: bool,
+        layout: &impl Layout,
+        team: Option<&RankTeam>,
+    ) -> Wire<(SupportedGeometry3, ClipCensus3, usize)> {
+        let motion = Drift {
+            path,
+            velocities,
+            dt,
+        };
+        let key = agree(layout, motion.generation(owners, incident))?;
+        let rank = layout.rank();
+        let (cloud, epoch) = {
+            let directory: Vec<_> = path
+                .sites()
+                .iter()
+                .zip(owners)
+                .map(|(g, &r)| (g.id, r))
+                .collect();
+            let indices: Vec<_> = owners
+                .iter()
+                .enumerate()
+                .filter_map(|(i, &r)| (r == rank).then_some(i))
+                .collect();
+            let local = agree(
+                layout,
+                on_team(team, || {
+                    crate::parallel::map(indices.len(), |j| motion.at(indices[j]))
+                        .into_iter()
+                        .collect::<Wire<Vec<_>>>()
+                }),
+            )?;
+            Self::narrow_index(path.domain(), key, &directory, &local, layout)?
+        };
+        let work = cloud.clipping(true);
+        agree(layout, on_team(team, || motion.verify(&work)))?;
+        let mut catalog = Vec::new();
+        let cut = incident.then_some(SupportCut { owners, rank });
+        let (geometry, counts) = work.assemble_cut(
+            &epoch,
+            owners,
+            layout,
+            team,
+            Some(&mut catalog),
+            ReplaySource {
+                cut,
+                drift: Some(&motion),
+            },
+        )?;
+        let mut output = SupportedGeometry3 {
+            geometry,
+            support: catalog,
+            cartesian_product: false,
+            support_ordinals: None,
+        };
+        if let Some(cut) = cut {
+            Self::retain_incident(&mut output, cut, layout)?;
+        }
+        Ok((output, counts, work.generators.len()))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::tests::{fixture, same_cells_and_faces};
+    use super::*;
+    use mhd_parallel::layout::LocalLayout;
+
+    #[test]
+    fn drift_replays_wrapped_nonsimple_supports() -> Wire<()> {
+        let (domain, sites) = fixture();
+        let layout = LocalLayout(NonZeroUsize::MIN);
+        let start = mesh(HalfSpaceOracle3::build_supported_periodic(domain, &sites))?;
+        let path = GeneratorPath3::new(start.geometry());
+        let w = sites.iter().map(|g| (g.id, [2.25, -1.5, 0.875])).collect();
+        let end = path.endpoints(&w, 1.).map_err(|e| e.to_string())?;
+        let full = mesh(HalfSpaceOracle3::build_supported_periodic(domain, &end))?;
+        assert!(
+            full.support
+                .iter()
+                .flat_map(|f| &f.planes)
+                .any(|p| p.len() > 3)
+        );
+        for incident in [false, true] {
+            let (got, cost, stored) = HalfSpaceOracle3::build_drift_supported_periodic(
+                &path, &w, 1., &[0; 8], incident, &layout, None,
+            )?;
+            assert_eq!(stored, sites.len());
+            assert_eq!(cost.owners, sites.len());
+            same_cells_and_faces(full.geometry(), got.geometry());
+            assert_eq!(got.support_ordinals().is_some(), incident);
+            assert!(
+                full.support
+                    .iter()
+                    .map(|s| &s.planes)
+                    .eq(got.support.iter().map(|s| &s.planes))
+            );
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn drift_binds_velocity_epoch_and_rejects_bad_inputs() -> Wire<()> {
+        let (domain, sites) = fixture();
+        let layout = LocalLayout(NonZeroUsize::MIN);
+        let start = mesh(HalfSpaceOracle3::build_supported_periodic(domain, &sites))?;
+        let path = GeneratorPath3::new(start.geometry());
+        let mut w: BTreeMap<_, _> = sites.iter().map(|g| (g.id, [0.; 3])).collect();
+        let run = |v: &BTreeMap<_, _>, dt, owners: &[usize]| {
+            HalfSpaceOracle3::build_drift_supported_periodic(
+                &path, v, dt, owners, false, &layout, None,
+            )
+        };
+        let before = Drift {
+            path: &path,
+            velocities: &w,
+            dt: 1.,
+        };
+        let stamp = before.generation(&[0; 8], false)?;
+        assert_ne!(stamp, before.generation(&[0; 8], true)?);
+        assert!(before.at(sites.len()).is_err());
+        assert!(run(&w, 1., &[0; 7]).is_err());
+        assert!(run(&w, 1., &[1; 8]).is_err());
+        assert!(run(&w, 0., &[0; 8]).is_err());
+        w.insert(sites[7].id, [1., 0., 0.]);
+        let changed = Drift {
+            path: &path,
+            velocities: &w,
+            dt: 1.,
+        };
+        assert_ne!(stamp, changed.generation(&[0; 8], false)?);
+        let cloud = mesh(IndexedPeriodicFaces3::new(domain, &sites))?;
+        assert!(changed.verify(&cloud.clipping(true)).is_err());
+        w.insert(sites[7].id, [f64::NAN; 3]);
+        assert!(run(&w, 1., &[0; 8]).is_err());
+        w.remove(&sites[0].id);
+        assert!(run(&w, 1., &[0; 8]).is_err());
+        Ok(())
+    }
+}

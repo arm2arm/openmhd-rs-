@@ -172,6 +172,18 @@ layouts reproduced their native serial files. The old mesh can be
 released between mixed ticks. The accepted geometry, synchronized
 state, global schedule and site discovery still require work.
 
+## Periodic drift search, 15 December 2026 UTC
+
+The opt-in topological owner Lloyd path now uses
+[distributed search for irregular endpoints](../benchmarks/m4/moving-bins/owners/scaling/compact/DRIFT_SITES.md).
+All 17 REANA cases matched the previous physical histories and
+native payloads. Release job 5116 passed 372 Rust tests. Slurm
+jobs 5119–5121 checked full and incident supports and an idle rank.
+The two-node 16³ index held 1,728 sites per rank. Certificate replay
+still produces the complete ordered geometry on every rank.
+The next step is to remove this dependency for a mixed tick while
+preserving the screen, fluxes, migration and restart checks.
+
 ## Synchronized polygon motion, 15 December 2026 UTC
 
 [The polygon review](../benchmarks/m4/moving-bins/owners/scaling/compact/SYNCHRONIZED_POLYGONS.md) covers 17 REANA cases and the nnewl2

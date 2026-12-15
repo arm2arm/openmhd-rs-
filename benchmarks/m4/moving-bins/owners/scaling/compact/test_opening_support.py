@@ -20,10 +20,11 @@ def replay(old, new):
     compare_builds(old, new, previous, SOURCE, BINARY, DATA)
 
 
-def compare_builds(old, new, control, source, binary, data, *, runner=previous.baseline.RUNNER):
+def compare_builds(old, new, control, source, binary, data, *, runner=previous.baseline.RUNNER,
+                   control_runner=previous.baseline.RUNNER):
     """Both builds must reproduce their own serial files and each other's physics."""
     matrix = cases()
-    check_histories(old, matrix, control.SOURCE, control.BINARY, previous.baseline.RUNNER)
+    check_histories(old, matrix, control.SOURCE, control.BINARY, control_runner)
     check_histories(new, matrix, source, binary, runner)
     keys = set()
     for name, mode, side, _, _, _ in matrix:

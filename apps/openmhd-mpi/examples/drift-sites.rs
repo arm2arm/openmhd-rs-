@@ -1,0 +1,163 @@
+//! Compare distributed endpoint search with the complete drift on the
+//! same Peano-Hilbert cut, including idle ranks and periodic windings.
+use mhd_parallel::{
+    RankTeam,
+    layout::Layout,
+    partition::{Curve, Partition, Site},
+};
+use moving_mesh::three_d::{Boundary3, Domain3, GeneratorPath3, HalfSpaceOracle3, Image3};
+use mpi::{Threading, traits::*};
+use openmhd_mpi::transport::MpiLayout;
+use std::{num::NonZeroUsize, time::Instant};
+#[path = "geometry/fixture.rs"]
+mod fixture;
+
+fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    let [side, threads, mode] = args.as_slice() else {
+        return Err("expected side threads full|incident|idle".into());
+    };
+    let incident = match mode.as_str() {
+        "full" => false,
+        "incident" | "idle" => true,
+        _ => return Err("unknown support cut".into()),
+    };
+    let workers = threads.parse::<NonZeroUsize>().map_err(|e| e.to_string())?;
+    let layout =
+        MpiLayout::new(world, RankTeam::new(workers)?, true).with_curve(Curve::PeanoHilbert);
+    layout.agree(args.join(" ").as_bytes())?;
+    let n = side.parse::<usize>().map_err(|e| e.to_string())?;
+    if !matches!(n, 2 | 4 | 8 | 16) {
+        return Err("invalid size".into());
+    }
+    let mut sites = fixture::sites(n);
+    for (i, g) in sites.iter_mut().enumerate() {
+        g.winding = Image3([i as i64 % 3 - 1, -1, (i as i64 / 3) % 2]);
+    }
+    let domain = Domain3 {
+        anchor: [0.; 3],
+        width: [1.; 3],
+        boundary: Boundary3::Periodic,
+    };
+    let load: Vec<_> = sites
+        .iter()
+        .map(|g| Site {
+            id: g.id.entity(),
+            position: g.position,
+            weight: 1,
+        })
+        .collect();
+    let active = NonZeroUsize::new(layout.ranks().get() - usize::from(mode == "idle"))
+        .ok_or("no owner ranks")?;
+    let map = Partition::with_curve(
+        &load,
+        domain.anchor,
+        domain.width,
+        active,
+        layout.partition_curve(),
+    )?;
+    let owners = load
+        .iter()
+        .map(|s| map.owner(s.id))
+        .collect::<Result<Vec<_>, _>>()?;
+    let rank = layout.rank();
+    let owned = owners.iter().filter(|&&r| r == rank).count();
+    let team = Some(&layout.team);
+    let path = {
+        let (initial, _) = HalfSpaceOracle3::build_supported_owned_periodic(
+            domain, &sites, &owners, &layout, team,
+        )?;
+        GeneratorPath3::new(initial.geometry())
+    };
+    // A one-box wrap and alternating shear retain one generator per bin.
+    let w = sites
+        .iter()
+        .enumerate()
+        .map(|(i, g)| {
+            let d = 1. / (128. * n as f64);
+            (g.id, [1. + if i % 2 == 0 { d } else { -d }, -d, 0.])
+        })
+        .collect();
+    world.barrier();
+    let before = layout.bytes_received.get();
+    let start = Instant::now();
+    let (trial, cost, stored) = HalfSpaceOracle3::build_drift_supported_periodic(
+        &path, &w, 1., &owners, incident, &layout, team,
+    )?;
+    let ns = start.elapsed().as_nanos();
+    let bytes = layout.bytes_received.get() - before;
+    world.barrier();
+    let before = layout.bytes_received.get();
+    let start = Instant::now();
+    let end = layout
+        .team
+        .install(|| path.endpoints(&w, 1.))
+        .map_err(|e| e.to_string())?;
+    let (control, full) = if incident {
+        HalfSpaceOracle3::build_incident_supported_periodic(domain, &end, &owners, &layout, team)?
+    } else {
+        HalfSpaceOracle3::build_supported_owned_periodic(domain, &end, &owners, &layout, team)?
+    };
+    let other_ns = start.elapsed().as_nanos();
+    let other_bytes = layout.bytes_received.get() - before;
+    let a = trial.geometry();
+    let b = control.geometry();
+    if cost.owners != sites.len()
+        || cost.owners != full.owners
+        || !(owned..=sites.len()).contains(&stored)
+        || (owned == 0 && stored != 0)
+        || a.cells().len() != sites.len()
+        || b.cells().len() != sites.len()
+        || a.faces().len() != b.faces().len()
+        || trial.support_ordinals() != control.support_ordinals()
+        || trial.support_counts() != control.support_counts()
+        || trial.support_ordinals().is_some() != incident
+    {
+        return Err("wrong periodic drift inventory".into());
+    }
+    for (i, (x, y)) in a.cells().iter().zip(b.cells()).enumerate() {
+        if format!("{x:?}") != format!("{y:?}") {
+            return Err(format!("different cell or incidences at {i}"));
+        }
+    }
+    for (i, (x, y)) in a.faces().iter().zip(b.faces()).enumerate() {
+        if format!("{x:?}") != format!("{y:?}") {
+            return Err(format!("different face at {i}"));
+        }
+        if trial
+            .support_ordinals()
+            .is_none_or(|rows| rows.binary_search(&i).is_ok())
+        {
+            let left = a
+                .face_ref(i)
+                .and_then(|f| trial.vertex_supports(f))
+                .map_err(|e| e.to_string())?;
+            let right = b
+                .face_ref(i)
+                .and_then(|f| control.vertex_supports(f))
+                .map_err(|e| e.to_string())?;
+            if left != right {
+                return Err(format!("different vertex supports at {i}"));
+            }
+        }
+    }
+    layout.agree(b"drift matched")?;
+    let faces = a.faces().len();
+    let (rows, vertices, planes) = trial.support_counts();
+    println!(
+        "DRIFT {mode} {n} {workers} {rank} {owned} {stored} {faces} {rows} {vertices} {planes} {bytes} {other_bytes} {ns} {other_ns}"
+    );
+    Ok(())
+}
+
+fn main() {
+    let (u, support) = mpi::initialize_with_threading(Threading::Funneled).expect("MPI");
+    let world = u.world();
+    if support < Threading::Funneled {
+        world.abort(2)
+    }
+    if let Err(e) = run(&world) {
+        eprintln!("rank {}: {e}", world.rank());
+        world.abort(1)
+    }
+}

@@ -10,8 +10,18 @@ pub(super) struct ClosedFace {
 impl ClosedFace {
     pub(super) fn from_owners(
         key: FaceKey3,
-        mut rows: Vec<RawFace>,
+        rows: Vec<RawFace>,
         generators: &[Generator3],
+        width: &[D; 3],
+        length: f64,
+    ) -> Result<Self> {
+        Self::from_lookup(key, rows, |i| generators.get(i).copied(), width, length)
+    }
+
+    fn from_lookup(
+        key: FaceKey3,
+        mut rows: Vec<RawFace>,
+        site: impl Fn(usize) -> Option<Generator3>,
         width: &[D; 3],
         length: f64,
     ) -> Result<Self> {
@@ -30,20 +40,17 @@ impl ClosedFace {
                     return Err(fail());
                 }
                 let right = &rows[1];
-                if generators[left.owner].id != lo
-                    || generators[right.owner].id != hi
+                let low = site(left.owner).ok_or_else(fail)?;
+                let high = site(right.owner).ok_or_else(fail)?;
+                if low.id != lo
+                    || high.id != hi
                     || left.plane.neighbour != Some(right.owner)
                     || right.plane.neighbour != Some(left.owner)
                     || right.plane.wrapped_image != left.plane.wrapped_image.checked_neg()?
                 {
                     return Err(fail());
                 }
-                let displacement = separation(
-                    generators[left.owner],
-                    generators[right.owner],
-                    left.plane.wrapped_image,
-                    width,
-                )?;
+                let displacement = separation(low, high, left.plane.wrapped_image, width)?;
                 paired(left, right, &displacement, length)?;
                 let translation = Point {
                     numerator: displacement.map(|v| v.neg()),
@@ -154,6 +161,17 @@ impl PeriodicAssembly {
         width: &[D; 3],
         length: f64,
     ) -> Result<()> {
+        self.append_with_sites(owner, piece, Some(sites), width, length)
+    }
+
+    pub(super) fn append_with_sites(
+        &mut self,
+        owner: usize,
+        piece: OwnerAssembly,
+        sites: Option<&[Generator3]>,
+        width: &[D; 3],
+        length: f64,
+    ) -> Result<()> {
         // The fixed all-pairs work limit applies to each 512-owner tile.
         if owner % HalfSpaceOracle3::MAX_GENERATORS == 0 {
             self.tile = Budget::default();
@@ -183,7 +201,16 @@ impl PeriodicAssembly {
         q.maximum_centroid_closure = q
             .maximum_centroid_closure
             .max(piece.quality.maximum_centroid_closure);
+        // A complete ordered replay already has both generators when
+        // a pair closes. Sparse assemblies still use their input index.
+        if sites.is_none() && (self.cells.len() != owner || piece.cells.len() != 1) {
+            return Err(GeometryError3::InvalidLocalIndex);
+        }
         self.cells.extend(piece.cells);
+        let site = |i: usize| match sites {
+            Some(s) => s.get(i).copied(),
+            None => self.cells.get(i).map(|c| c.generator),
+        };
         for (key, sides) in piece.raw {
             for side in sides {
                 if self.closed.contains_key(&key) {
@@ -195,7 +222,7 @@ impl PeriodicAssembly {
                         return Err(GeometryError3::ResourceLimit("indexed shared faces"));
                     }
                     let face =
-                        ClosedFace::from_owners(key, vec![other, side], sites, width, length)?;
+                        ClosedFace::from_lookup(key, vec![other, side], site, width, length)?;
                     self.closed.insert(key, face);
                 } else {
                     self.pending_vertices += side.points.len();
