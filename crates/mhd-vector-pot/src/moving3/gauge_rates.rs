@@ -1,4 +1,5 @@
 //! Read-only replay for checking the two advective gauge stages.
+use super::projection::Normal;
 use super::{DepartureSide3, InductionCorrection3, PeriodicMhd3, PredictorState3, Result, Vec3};
 use crate::auxiliary3::Velocity3;
 
