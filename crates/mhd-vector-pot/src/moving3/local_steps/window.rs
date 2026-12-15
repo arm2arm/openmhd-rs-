@@ -26,19 +26,25 @@ impl From<&PeriodicMhd3> for Parameters {
     }
 }
 
-/// A moving trial owns its opening epoch and velocities. The cell IDs and
+/// A moving trial keeps its opening support and velocities. The cell IDs and
 /// original coordinates are needed to certify the path at every fine tick.
 pub(super) struct Start {
     params: Parameters,
-    pub epoch: Arc<Epoch>,
+    pub origin: PathStart,
     velocity: BTreeMap<CellId, Vec3>,
+}
+
+#[derive(Clone, Copy)]
+enum Geometry<'a> {
+    Stationary(&'a Arc<Epoch>),
+    Moving(&'a PathStart),
 }
 
 /// The stationary hierarchy borrows the same inputs from its accepted
 /// state and may also carry entropy. Moving windows require total energy.
 pub(super) struct Input<'a> {
     pub params: Parameters,
-    pub epoch: &'a Arc<Epoch>,
+    geometry: Geometry<'a>,
     pub velocity: &'a BTreeMap<CellId, Vec3>,
     pub dual: Option<&'a DualState3>,
 }
@@ -47,9 +53,26 @@ impl<'a> From<&'a PeriodicMhd3> for Input<'a> {
     fn from(sim: &'a PeriodicMhd3) -> Self {
         Self {
             params: sim.into(),
-            epoch: &sim.epoch,
+            geometry: Geometry::Stationary(&sim.epoch),
             velocity: &sim.velocity,
             dual: sim.dual.as_ref(),
+        }
+    }
+}
+
+impl Input<'_> {
+    pub(super) fn origin(&self) -> Result<&PathStart> {
+        match self.geometry {
+            Geometry::Moving(start) => Ok(start),
+            Geometry::Stationary(_) => Err("moving path requires its opening support".into()),
+        }
+    }
+
+    pub(super) fn stage(&self, moving: Option<&metric::MovingMetric>) -> Result<Arc<Epoch>> {
+        match (self.geometry, moving) {
+            (Geometry::Stationary(epoch), None) => Ok(Arc::clone(epoch)),
+            (Geometry::Moving(_), Some(path)) => Ok(Arc::clone(&path.epoch)),
+            _ => Err("inconsistent window geometry".into()),
         }
     }
 }
@@ -75,7 +98,7 @@ impl Start {
         drop(sim.staged);
         Ok(Self {
             params,
-            epoch: sim.epoch,
+            origin: PathStart::from(sim.epoch.as_ref()),
             velocity: sim.velocity,
         })
     }
@@ -83,7 +106,7 @@ impl Start {
     pub(super) fn input(&self) -> Input<'_> {
         Input {
             params: self.params,
-            epoch: &self.epoch,
+            geometry: Geometry::Moving(&self.origin),
             velocity: &self.velocity,
             dual: None,
         }

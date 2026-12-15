@@ -1099,7 +1099,21 @@ fn moving_window_replaces_opening_rows_with_the_new_epoch() -> Result<()> {
     // closure and rates. A stale input row can also change the following step.
     let old = cloud(false, false)?;
     let (mut reference, _) = PeriodicMhd3::from_checkpoint(&old.checkpoint_bytes(b"before")?)?;
+    let previous = Arc::downgrade(&old.epoch);
+    let stencils = Arc::downgrade(old.epoch.magnetic.shared_samples());
+    let support = Arc::downgrade(&old.epoch.support);
     let opening = window::Start::take(old)?;
+    assert!(previous.upgrade().is_none());
+    assert!(Arc::ptr_eq(
+        &stencils.upgrade().unwrap(),
+        &opening.origin.samples
+    ));
+    assert!(Arc::ptr_eq(
+        &support.upgrade().unwrap(),
+        &opening.origin.support
+    ));
+    assert!(opening.input().stage(None).is_err());
+    assert!(window::Input::from(&reference).origin().is_err());
     let dt = DT / 4.;
     reference.step(dt)?;
     let end = window::Close {
@@ -1111,9 +1125,11 @@ fn moving_window_replaces_opening_rows_with_the_new_epoch() -> Result<()> {
         origin: reference.origin,
         gauge: reference.gauge_offset,
     };
-    assert!(!Arc::ptr_eq(&opening.epoch, &end.epoch));
+    assert!(!Arc::ptr_eq(&opening.origin.support, &end.epoch.support));
     assert_ne!(end.gauge, [0.; 3]);
     let mut rebuilt = opening.finish(end);
+    assert!(stencils.upgrade().is_none());
+    assert!(support.upgrade().is_none());
     assert_eq!(
         rebuilt.checkpoint_bytes(b"end")?,
         reference.checkpoint_bytes(b"end")?

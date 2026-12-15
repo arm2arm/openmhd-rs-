@@ -649,6 +649,7 @@ impl Hierarchy {
         if let Some(path) = moving.as_deref_mut() {
             let start = work.start();
             let elapsed = self.elapsed(tick)?;
+            let origin = sim.origin()?;
             let targets = if owned_metric {
                 let assembly = match transport {
                     Some((layout, Delivery::Assembly | Delivery::Clipped)) => Some(FacePartition {
@@ -660,7 +661,7 @@ impl Hierarchy {
                 };
                 Some(MetricOwners {
                     ids: &local.ok_or("no moving owners")?.global,
-                    parent: local_fits.then(|| sim.epoch.magnetic.samples()),
+                    parent: local_fits.then_some(origin.samples.as_ref()),
                     owner_columns: work.owner_columns,
                     local_linear,
                     assembly,
@@ -682,10 +683,9 @@ impl Hierarchy {
             // tick. The MPI transport must remain on the caller's thread.
             let clipped = matches!(transport, Some((_, Delivery::Clipped)));
             let geometry_start = work.start();
-            let domain = sim.epoch.support.geometry().domain();
-            let sites = work.compute(|| {
-                generator_endpoints3(sim.epoch.support.geometry(), sim.velocity, elapsed)
-            });
+            let domain = origin.support.geometry().domain();
+            let sites = work
+                .compute(|| generator_endpoints3(origin.support.geometry(), sim.velocity, elapsed));
             let (support, clipping) = if clipped {
                 let layout = ranks.ok_or("missing clipping layout")?;
                 layout.agree_bytes(&[u8::from(sites.is_ok())])?;
@@ -825,7 +825,7 @@ impl Hierarchy {
                     .map_or(0, CellAverageFaceFits::len);
             });
         }
-        let epoch = Arc::clone(moving.as_deref().map_or(sim.epoch, |path| &path.epoch));
+        let epoch = sim.stage(moving.as_deref())?;
         let cell_stride = |i: usize| ticks >> self.schedule.bins[i];
         let due = |i| tick % cell_stride(i) == 0;
         let sample_due = |stride| tick % stride == self.schedule.sample_offset(stride, ticks);

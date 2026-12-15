@@ -176,8 +176,12 @@ impl MagneticStage {
     }
 
     pub(super) fn samples(&self) -> &SharedFaceCurl3 {
+        self.shared_samples()
+    }
+
+    pub(super) fn shared_samples(&self) -> &Arc<SharedFaceCurl3> {
         match &self.curl {
-            Curl::Quadratic(op) | Curl::Synchronized(op) => op.field(),
+            Curl::Quadratic(op) | Curl::Synchronized(op) => op.shared_field(),
             Curl::Cubic { samples, .. } => samples,
         }
     }
