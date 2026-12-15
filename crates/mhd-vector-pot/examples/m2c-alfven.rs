@@ -722,17 +722,36 @@ fn record_predictor(
 
 fn record_gauge_rates(
     out: &mut impl Write,
+    screen: Option<&mut io::BufWriter<fs::File>>,
     index: usize,
     clock: [u32; 2],
     dt: f64,
     sim: &PeriodicMhd3,
     predictor: Option<&PredictorState3>,
 ) -> Result<()> {
-    let rates = sim.gauge_rates(dt, predictor)?;
     let stage = if predictor.is_some() { "STAR" } else { "OLD" };
     let origin = predictor.map_or_else(|| sim.origin(), |p| p.origin);
     let [x, y, z] = origin.winding.0;
     let [first, last] = clock;
+    let rates = if let Some(output) = screen {
+        let (rates, sources) = sim.gauge_and_screen_rates(dt, predictor)?;
+        write!(
+            output,
+            "SCREEN {index} {stage} {first} {last} {}",
+            sources.len()
+        )?;
+        words(output, [dt])?;
+        for (cell, row) in sim.geometry().cells().iter().zip(sources) {
+            write!(output, "S {}", cell.generator.id.entity())?;
+            words(
+                output,
+                row.target.into_iter().chain(row.geometry).chain(row.defect),
+            )?;
+        }
+        rates
+    } else {
+        sim.gauge_rates(dt, predictor)?
+    };
     write!(
         out,
         "GAUGE {index} {stage} {first} {last} {} {x} {y} {z}",
@@ -839,6 +858,14 @@ fn metric_event(
         .map(fs::File::create_new)
         .transpose()?
         .map(io::BufWriter::new);
+    let screen_path = std::env::var_os("OPENMHD_B01_SCREEN_RATES");
+    if screen_path.is_some() && gauge.is_none() {
+        return Err("screen rate output requires OPENMHD_B01_GAUGE_RATES".into());
+    }
+    let mut screen = screen_path
+        .map(fs::File::create_new)
+        .transpose()?
+        .map(io::BufWriter::new);
     let mut predictors = std::env::var_os("OPENMHD_B01_PREDICTORS")
         .map(fs::File::create_new)
         .transpose()?
@@ -853,6 +880,7 @@ fn metric_event(
             let interval = clock.interval(ticks[0], ticks[1])?;
             record_gauge_rates(
                 writer,
+                screen.as_mut(),
                 index,
                 ticks,
                 interval.step_arg,
@@ -869,6 +897,7 @@ fn metric_event(
         if let Some(writer) = &mut gauge {
             record_gauge_rates(
                 writer,
+                screen.as_mut(),
                 index,
                 [step.interval.begin.tick, last_tick],
                 step.interval.step_arg,
@@ -879,6 +908,10 @@ fn metric_event(
         if let Some(writer) = &mut predictors {
             record_predictor(writer, index, &step, branch.state())?;
         }
+    }
+    if let Some(mut writer) = screen {
+        writeln!(writer, "SCREEN_END {steps} {last_tick}")?;
+        writer.flush()?;
     }
     if let Some(mut writer) = gauge {
         writeln!(writer, "GAUGE_END {steps} {last_tick}")?;

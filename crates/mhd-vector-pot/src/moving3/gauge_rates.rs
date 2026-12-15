@@ -18,6 +18,17 @@ pub struct GaugeRate3 {
     pub correction: Vec3,
 }
 
+/// One magnetic rate per cell. All three are per unit physical time.
+#[derive(Clone, Copy, Debug)]
+pub struct ScreenRate3 {
+    /// Conservative induction rate in the stage frame.
+    pub target: Vec3,
+    /// Rate due to the moving curl with the potential held fixed.
+    pub geometry: Vec3,
+    /// Target minus the geometric rate and the curl of the raw rate.
+    pub defect: Vec3,
+}
+
 impl PeriodicMhd3 {
     /// Replay the opening (outgoing) stage on this state. With a predictor,
     /// call on its accepted endpoint to replay the incoming stage instead.
@@ -28,6 +39,27 @@ impl PeriodicMhd3 {
         &self,
         dt: f64,
         predictor: Option<&PredictorState3>,
+    ) -> Result<Vec<GaugeRate3>> {
+        self.replay_gauge(dt, predictor, None)
+    }
+
+    /// As in [Self::gauge_rates], additionally report the source of the
+    /// screened normal equation. Both vectors are in cell order.
+    pub fn gauge_and_screen_rates(
+        &self,
+        dt: f64,
+        predictor: Option<&PredictorState3>,
+    ) -> Result<(Vec<GaugeRate3>, Vec<ScreenRate3>)> {
+        let mut screen = Vec::with_capacity(self.state.len());
+        let gauge = self.replay_gauge(dt, predictor, Some(&mut screen))?;
+        Ok((gauge, screen))
+    }
+
+    fn replay_gauge(
+        &self,
+        dt: f64,
+        predictor: Option<&PredictorState3>,
+        screen: Option<&mut Vec<ScreenRate3>>,
     ) -> Result<Vec<GaugeRate3>> {
         if self.dual.is_some() || self.induction_correction() != InductionCorrection3::Screened {
             return Err("gauge replay requires single-energy screened induction".into());
@@ -56,7 +88,7 @@ impl PeriodicMhd3 {
             &self.velocity,
             self.methods.induction,
             None,
-            |terms_i, _| terms.push(terms_i),
+            |terms_i, target| terms.push((terms_i, target)),
         )?;
         let words = |v: &Vec3| v.map(f64::to_bits);
         if predictor.is_none()
@@ -75,16 +107,40 @@ impl PeriodicMhd3 {
         }
         let (correction, _) = self.epoch.screen.correction(&rates.defect, scale)?;
         let owners = self.epoch.magnetic.samples().mesh().cells();
-        if [terms.len(), rates.raw.len(), correction.len(), owners.len()]
-            .into_iter()
-            .any(|n| n != cells.len())
+        if [
+            terms.len(),
+            rates.raw.len(),
+            rates.defect.len(),
+            correction.len(),
+            owners.len(),
+        ]
+        .into_iter()
+        .any(|n| n != cells.len())
         {
             return Err("incomplete gauge rate catalogue".into());
+        }
+        if let Some(output) = screen {
+            let magnetic = self.epoch.stage_geometry(side).magnetic;
+            let a: Vec<_> = cells.iter().map(|state| state.potential).collect();
+            let geometry = magnetic.rate(&self.epoch.support, &a)?;
+            if geometry.len() != cells.len() {
+                return Err("incomplete moving curl diagnostic".into());
+            }
+            output.extend(
+                geometry
+                    .into_iter()
+                    .enumerate()
+                    .map(|(i, geometry)| ScreenRate3 {
+                        target: terms[i].1,
+                        geometry,
+                        defect: rates.defect[i],
+                    }),
+            );
         }
         terms
             .into_iter()
             .enumerate()
-            .map(|(i, row)| {
+            .map(|(i, (row, _))| {
                 Ok(GaugeRate3 {
                     auxiliary: closure.auxiliary.sample(owners[i].centroid)?,
                     guide_cleaning: row.guide_cleaning,
