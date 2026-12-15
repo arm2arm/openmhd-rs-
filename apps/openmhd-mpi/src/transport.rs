@@ -1,6 +1,7 @@
 mod direct;
 mod domains;
 mod halo;
+mod reduction;
 use domains::Domains;
 use mhd_io::{Decoder, Encoder, digest};
 use mhd_parallel::halo::{HaloPlan, HaloRows, PeerPlan, RepeatedRows};

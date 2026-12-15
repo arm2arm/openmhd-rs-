@@ -54,7 +54,28 @@ impl GroundedGraph {
         })
     }
 
-    fn apply(&self, x: &[f64], out: &mut [f64]) {
+    pub(super) fn solve(&self, rhs: &[f64]) -> Result<Vec<f64>, SweepError3> {
+        pcg(self, &self.diagonal, self.norm_inf, rhs.len(), rhs)
+    }
+}
+
+/// Identical iteration, convergence tests and refinement for serial and
+/// partitioned graphs. The latter exchanges only the endpoint halo of x.
+pub(super) trait Matrix {
+    fn apply(&self, x: &[f64], out: &mut [f64]) -> Result<(), SweepError3>;
+    fn reduce(&self, products: impl Iterator<Item = f64>) -> Result<f64, SweepError3>;
+    fn maxima<const N: usize>(&self, local: [f64; N]) -> [f64; N];
+}
+
+impl Matrix for GroundedGraph {
+    fn reduce(&self, products: impl Iterator<Item = f64>) -> Result<f64, SweepError3> {
+        Ok(sum(products))
+    }
+    fn maxima<const N: usize>(&self, local: [f64; N]) -> [f64; N] {
+        local
+    }
+
+    fn apply(&self, x: &[f64], out: &mut [f64]) -> Result<(), SweepError3> {
         out.fill(0.);
         for &(i, j, w) in &self.edges {
             let flux = w * (x.get(i).copied().unwrap_or(0.) - x.get(j).copied().unwrap_or(0.));
@@ -65,69 +86,86 @@ impl GroundedGraph {
                 *a -= flux;
             }
         }
+        Ok(())
     }
+}
 
-    pub(super) fn solve(&self, rhs: &[f64]) -> Result<Vec<f64>, SweepError3> {
-        let mut r = rhs.to_vec();
-        let mut x = vec![0.; rhs.len()];
-        let inf = |v: &[f64]| v.iter().fold(0.0_f64, |a, b| a.max(b.abs()));
-        let dot = |a: &[f64], b: &[f64]| sum(a.iter().zip(b).map(|(s, t)| s * t));
-        let scale = inf(rhs);
-        if !rhs.iter().all(|v| v.is_finite()) {
+pub(super) fn pcg(
+    matrix: &impl Matrix,
+    diagonal: &[f64],
+    norm_inf: f64,
+    unknowns: usize,
+    rhs: &[f64],
+) -> Result<Vec<f64>, SweepError3> {
+    let mut r = rhs.to_vec();
+    let mut x = vec![0.; rhs.len()];
+    let inf = |v: &[f64]| {
+        v.iter().fold(0.0_f64, |a, b| {
+            if b.is_finite() {
+                a.max(b.abs())
+            } else {
+                f64::INFINITY
+            }
+        })
+    };
+    let dot = |a: &[f64], b: &[f64]| matrix.reduce(a.iter().zip(b).map(|(s, t)| s * t));
+    let [scale] = matrix.maxima([inf(rhs)]);
+    if !scale.is_finite() {
+        return Err(SweepError3::NonFinite);
+    }
+    if scale == 0. {
+        return Ok(x);
+    }
+    let mut p: Vec<_> = r.iter().zip(diagonal).map(|(a, d)| a / d).collect();
+    let mut rz = dot(&r, &p)?;
+    let mut product = vec![0.; rhs.len()];
+    for iteration in 0..(2 * unknowns).clamp(64, 4096) {
+        matrix.apply(&p, &mut product)?;
+        let curvature = dot(&p, &product)?;
+        if !curvature.is_finite() || curvature <= 0. || !rz.is_finite() || rz <= 0. {
+            return Err(SweepError3::SingularGraph);
+        }
+        let alpha = rz / curvature;
+        for (((x, r), p), q) in x.iter_mut().zip(&mut r).zip(&p).zip(&product) {
+            *x += alpha * p;
+            *r -= alpha * q;
+        }
+        // In particular the condition-number witness solves Lx=1. Its
+        // attainable residual includes cancellation of O(||L|| ||x||).
+        // The swept-volume exchange also has a separate per-cell GCL gate.
+        let [peak, residual] = matrix.maxima([inf(&x), inf(&r)]);
+        let tolerance = 1e-13 * scale + 32. * f64::EPSILON * norm_inf * peak;
+        if !tolerance.is_finite() || !residual.is_finite() {
             return Err(SweepError3::NonFinite);
         }
-        if scale == 0. {
-            return Ok(x);
-        }
-        let mut p: Vec<_> = r.iter().zip(&self.diagonal).map(|(a, d)| a / d).collect();
-        let mut rz = dot(&r, &p);
-        let mut product = vec![0.; rhs.len()];
-        for iteration in 0..(2 * rhs.len()).clamp(64, 4096) {
-            self.apply(&p, &mut product);
-            let curvature = dot(&p, &product);
-            if !curvature.is_finite() || curvature <= 0. || !rz.is_finite() || rz <= 0. {
-                return Err(SweepError3::SingularGraph);
+        let candidate = residual <= tolerance;
+        if candidate || iteration % 64 == 63 {
+            matrix.apply(&x, &mut product)?;
+            for (q, b) in product.iter_mut().zip(rhs) {
+                *q = b - *q;
             }
-            let alpha = rz / curvature;
-            for (((x, r), p), q) in x.iter_mut().zip(&mut r).zip(&p).zip(&product) {
-                *x += alpha * p;
-                *r -= alpha * q;
-            }
-            // In particular the condition-number witness solves Lx=1. Its
-            // attainable residual includes cancellation of O(||L|| ||x||).
-            // The swept-volume exchange also has a separate per-cell GCL gate.
-            let tolerance = 1e-13 * scale + 32. * f64::EPSILON * self.norm_inf * inf(&x);
-            if !tolerance.is_finite() {
+            let [check] = matrix.maxima([inf(&product)]);
+            if !check.is_finite() {
                 return Err(SweepError3::NonFinite);
             }
-            let candidate = inf(&r) <= tolerance;
-            if candidate || iteration % 64 == 63 {
-                self.apply(&x, &mut product);
-                for (q, b) in product.iter_mut().zip(rhs) {
-                    *q = b - *q;
-                }
-                if !product.iter().all(|v| v.is_finite()) {
-                    return Err(SweepError3::NonFinite);
-                }
-                if inf(&product) <= tolerance {
-                    return Ok(x);
-                }
-                if candidate {
-                    r.copy_from_slice(&product);
-                    for ((p, r), d) in p.iter_mut().zip(&r).zip(&self.diagonal) {
-                        *p = r / d;
-                    }
-                    rz = dot(&r, &p);
-                    continue;
-                }
+            if check <= tolerance {
+                return Ok(x);
             }
-            let next_rz = sum(r.iter().zip(&self.diagonal).map(|(v, d)| v * (v / d)));
-            let beta = next_rz / rz;
-            for ((p, r), d) in p.iter_mut().zip(&r).zip(&self.diagonal) {
-                *p = r / d + beta * *p;
+            if candidate {
+                r.copy_from_slice(&product);
+                for ((p, r), d) in p.iter_mut().zip(&r).zip(diagonal) {
+                    *p = r / d;
+                }
+                rz = dot(&r, &p)?;
+                continue;
             }
-            rz = next_rz;
         }
-        Err(SweepError3::GraphSolveDidNotConverge)
+        let next_rz = matrix.reduce(r.iter().zip(diagonal).map(|(v, d)| v * (v / d)))?;
+        let beta = next_rz / rz;
+        for ((p, r), d) in p.iter_mut().zip(&r).zip(diagonal) {
+            *p = r / d + beta * *p;
+        }
+        rz = next_rz;
     }
+    Err(SweepError3::GraphSolveDidNotConverge)
 }
