@@ -180,7 +180,7 @@ pub fn predict_owner_lloyd_velocities3<L: Reductions>(
     }
     // Bind each result to the agreed iteration and global ordinal. The
     // replicated path and checkpoint format still need all final velocities.
-    let rows = layout.packets(owners, &|i| {
+    let rows = layout.packets(owners, |i| {
         let j = local
             .binary_search(&i)
             .map_err(|_| "foreign Lloyd velocity")?;
