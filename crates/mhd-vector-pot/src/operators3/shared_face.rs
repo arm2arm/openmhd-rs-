@@ -205,19 +205,18 @@ impl SharedFaceCurl3 {
         })
     }
 
-    pub(super) fn sides(&self, face: usize) -> [(usize, [f64; 10]); 2] {
+    pub(super) fn sides(&self, face: usize) -> Result<[(usize, [f64; 10]); 2], FitError3> {
+        Ok(self.sides_with(face, self.covariance(face)?))
+    }
+
+    fn sides_with(&self, face: usize, covariance: &Tensor3) -> [(usize, [f64; 10]); 2] {
         let f = &self.mesh.faces()[face];
         let right = f.right.expect("validated periodic face");
         [
             (f.left, self.mesh.cells()[f.left].centroid),
             (right, self.mesh.lifted(right, f.right_image)),
         ]
-        .map(|(i, center)| {
-            (
-                i,
-                face_basis(sub(f.centroid, center), &self.covariances[face]),
-            )
-        })
+        .map(|(i, center)| (i, face_basis(sub(f.centroid, center), covariance)))
     }
 
     /// The real-owner interpolation row H, including both restored intercepts.
@@ -239,7 +238,7 @@ impl SharedFaceCurl3 {
             return Err(FitError3::InvalidSample);
         }
         let mut weights = BTreeMap::<usize, f64>::new();
-        for (owner, basis) in self.sides(face) {
+        for (owner, basis) in self.sides(face)? {
             if columns.is_some_and(|c| !self.owners(owner).iter().any(|&j| c[j])) {
                 continue;
             }
@@ -283,7 +282,9 @@ impl SharedFaceCurl3 {
         let jets = parallel::map(self.fits.len(), |i| self.jet(i, |j| a[j]))
             .into_iter()
             .collect::<Result<Vec<_>, _>>()?;
-        let values = parallel::map(self.mesh.faces().len(), |j| self.face_value(j, |i| jets[i]));
+        let values = parallel::map(self.mesh.faces().len(), |j| {
+            self.face_value(j, &self.covariances[j], |i| jets[i])
+        });
         if finite(&values) {
             Ok(values)
         } else {
@@ -300,8 +301,13 @@ impl SharedFaceCurl3 {
         };
         Ok([sample(0)?, sample(1)?, sample(2)?])
     }
-    fn face_value(&self, j: usize, jet: impl Fn(usize) -> [[f64; 10]; 3]) -> Vec3 {
-        let [(l, bl), (r, br)] = self.sides(j);
+    fn face_value(
+        &self,
+        j: usize,
+        covariance: &Tensor3,
+        jet: impl Fn(usize) -> [[f64; 10]; 3],
+    ) -> Vec3 {
+        let [(l, bl), (r, br)] = self.sides_with(j, covariance);
         let (left, right) = (jet(l), jet(r));
         std::array::from_fn(|k| 0.5 * evaluate(&left[k], &bl) + 0.5 * evaluate(&right[k], &br))
     }
@@ -338,7 +344,7 @@ impl SharedFaceCurl3 {
                 }
                 let flux = cross(
                     f.normal.map(|n| n * f.area),
-                    self.face_value(j, |p| jets[&p]),
+                    self.face_value(j, self.covariance(j)?, |p| jets[&p]),
                 );
                 for (v, x) in value.iter_mut().zip(flux) {
                     if forward {
@@ -398,7 +404,7 @@ impl SharedFaceCurl3 {
         })?;
         let fluxes = layout.halo_rows("curl-faces", &routes.to_cells, |j| {
             let f = &self.mesh.faces()[j];
-            let value = self.face_value(j, |i| {
+            let value = self.face_value(j, &self.covariances[j], |i| {
                 std::array::from_fn(|c| std::array::from_fn(|k| jets[&i][10 * c + k]))
             });
             Ok(cross(f.normal.map(|n| n * f.area), value))

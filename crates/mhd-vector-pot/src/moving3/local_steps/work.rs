@@ -89,6 +89,9 @@ pub struct MovingProfile3 {
     pub incident_supports: bool,
     /// Exact support and derivative inventory at this endpoint.
     pub support_faces: usize,
+    /// Surface covariance tensors copied into the quadratic curl operator.
+    /// Includes off-rank faces needed only for transpose columns.
+    pub moment_faces: usize,
     pub support_vertices: usize,
     pub support_planes: usize,
     pub polygon_rates: usize,

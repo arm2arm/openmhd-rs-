@@ -425,6 +425,7 @@ fn incident_supports_match_serial_through_close_and_restart() -> Result<()> {
         assert_eq!(step, expected);
         assert_eq!(p.incident_supports, !step.event.synchronized);
         assert_eq!((p.support_faces, p.polygon_rates), (192, 192));
+        assert_eq!(p.moment_faces, 192);
         assert_eq!(p.support_vertices, 4 * 192);
         assert_eq!(p.support_planes, 7 * 4 * 192);
         let b = serial.checkpoint_bytes(b"supports")?;

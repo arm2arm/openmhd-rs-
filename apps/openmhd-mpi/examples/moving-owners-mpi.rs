@@ -360,11 +360,19 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                     if (p.incident_supports && report.event.synchronized)
                         || p.support_faces != expected
                         || p.polygon_rates != expected
+                        || !(expected..=p.sweep_global).contains(&p.moment_faces)
                         || p.support_vertices < 3 * expected
                         || p.support_planes < 3 * p.support_vertices
                     {
                         return Err("invalid support census".into());
                     }
+                    eprintln!(
+                        "MOMENTS {rank} {step} {} {} {} {}",
+                        p.support_faces,
+                        p.moment_faces - p.support_faces,
+                        p.moment_faces,
+                        p.sweep_global
+                    );
                     eprintln!(
                         "SUPPORTS {rank} {step} {} {} {} {} {} {} {}",
                         u8::from(p.incident_supports),

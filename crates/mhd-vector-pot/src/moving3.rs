@@ -646,10 +646,11 @@ impl Epoch {
             let traces = cut.endpoints(&mesh)?;
             let field = SharedFaceCurl3::for_cells(
                 mesh,
-                g.faces().iter().map(|f| f.covariance).collect(),
+                g,
                 parent,
                 ids,
                 &traces,
+                support.support_ordinals(),
             )?;
             endpoints = Some(traces);
             (MagneticStage::local(&support, velocity, ids, field)?, None)

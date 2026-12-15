@@ -536,7 +536,8 @@ impl MovingSteps3 {
     }
 
     /// Keep exact vertex supports and differentiated polygons only on
-    /// incident ranks for mixed topological stages. Common endpoints and
+    /// incident ranks for mixed topological stages. The quadratic curl also
+    /// keeps surface moments for remote transpose columns. Common endpoints and
     /// full-stencil methods keep the complete catalogue.
     pub fn distribute_incident_supports<L: parallel::reduction::Reductions>(
         self,

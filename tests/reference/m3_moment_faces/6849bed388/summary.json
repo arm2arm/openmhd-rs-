@@ -1,0 +1,473 @@
+{
+  "gas": {
+    "serial": {
+      "advance": 133.536615281,
+      "received_bytes": 0,
+      "max_rows": 64,
+      "halo_bytes": 0
+    }
+  },
+  "s8": {
+    "serial": {
+      "advance": 5.460241939,
+      "received_bytes": 0,
+      "max_rows": 512,
+      "halo_bytes": 0
+    }
+  },
+  "prefix": {
+    "prefix": {
+      "advance": 14.019468853,
+      "received_bytes": 835616,
+      "max_rows": 64,
+      "halo_bytes": 6144,
+      "prediction_bytes": 139792,
+      "motion_s": 2.048801395,
+      "wall_s": 18.37613654899178,
+      "global_faces": [
+        1074
+      ],
+      "resident_cells": [
+        64,
+        64
+      ],
+      "incident_faces": [
+        700,
+        674
+      ],
+      "imported": [
+        64,
+        64
+      ],
+      "peer_bytes": [
+        53824,
+        56112
+      ],
+      "path_rows_per_rank": 1,
+      "transport_rows": [
+        8362,
+        13422
+      ],
+      "path_bytes": 116,
+      "path_checks": 64,
+      "swept": 1074,
+      "retained": [
+        584,
+        834
+      ],
+      "sweep_ns": 3780210,
+      "mixed_ticks": 2,
+      "support_faces": [
+        584,
+        834
+      ],
+      "vertices": [
+        3014,
+        4322
+      ],
+      "planes": [
+        9042,
+        12966
+      ],
+      "polygon_rates": [
+        584,
+        834
+      ],
+      "moment_faces": [
+        1074,
+        1074
+      ],
+      "transpose_only": [
+        490,
+        240
+      ]
+    }
+  },
+  "restart": {
+    "restart": {
+      "advance": 15.448338268,
+      "received_bytes": 11886792,
+      "max_rows": 64,
+      "halo_bytes": 92160,
+      "prediction_bytes": 1185432,
+      "motion_s": 1.689326785,
+      "wall_s": 48.9453273290128,
+      "global_faces": [
+        1074,
+        1074,
+        1074
+      ],
+      "resident_cells": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "incident_faces": [
+        1236,
+        1224,
+        1146,
+        1194
+      ],
+      "imported": [
+        264,
+        264,
+        264,
+        264
+      ],
+      "peer_bytes": [
+        227064,
+        228648,
+        231552,
+        229176
+      ],
+      "path_rows_per_rank": 3,
+      "transport_rows": [
+        22408,
+        21511,
+        28687,
+        41006
+      ],
+      "path_bytes": 2088,
+      "path_checks": 192,
+      "swept": 7518,
+      "retained": [
+        2310,
+        2324,
+        2744,
+        3948
+      ],
+      "sweep_ns": 26037649,
+      "mixed_ticks": 10,
+      "support_faces": [
+        3798,
+        3808,
+        4108,
+        4968
+      ],
+      "vertices": [
+        19902,
+        19922,
+        21462,
+        25882
+      ],
+      "planes": [
+        59706,
+        59766,
+        64386,
+        77646
+      ],
+      "polygon_rates": [
+        3798,
+        3808,
+        4108,
+        4968
+      ],
+      "pending": 32,
+      "moment_faces": [
+        7518,
+        7518,
+        7518,
+        7518
+      ],
+      "transpose_only": [
+        3720,
+        3710,
+        3410,
+        2550
+      ]
+    }
+  },
+  "irregular": {
+    "shared": {
+      "advance": 19.427669078,
+      "received_bytes": 13689316,
+      "max_rows": 64,
+      "halo_bytes": 110592,
+      "prediction_bytes": 1580576,
+      "motion_s": 2.336572567,
+      "wall_s": 24.0465617539885,
+      "global_faces": [
+        1074,
+        1074,
+        1074,
+        1074
+      ],
+      "resident_cells": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "incident_faces": [
+        1648,
+        1632,
+        1528,
+        1592
+      ],
+      "imported": [
+        352,
+        352,
+        352,
+        352
+      ],
+      "peer_bytes": [
+        302752,
+        304864,
+        308736,
+        305568
+      ],
+      "path_rows_per_rank": 4,
+      "transport_rows": [
+        26400,
+        25500,
+        33792,
+        48512
+      ],
+      "path_bytes": 2784,
+      "path_checks": 256,
+      "swept": 8592,
+      "retained": [
+        2640,
+        2656,
+        3136,
+        4512
+      ],
+      "sweep_ns": 28429717
+    },
+    "incident": {
+      "advance": 19.779101469,
+      "received_bytes": 13689316,
+      "max_rows": 64,
+      "halo_bytes": 110592,
+      "prediction_bytes": 1580576,
+      "motion_s": 2.6374767669999994,
+      "wall_s": 24.401430316996993,
+      "global_faces": [
+        1074,
+        1074,
+        1074,
+        1074
+      ],
+      "resident_cells": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "incident_faces": [
+        1648,
+        1632,
+        1528,
+        1592
+      ],
+      "imported": [
+        352,
+        352,
+        352,
+        352
+      ],
+      "peer_bytes": [
+        302752,
+        304864,
+        308736,
+        305568
+      ],
+      "path_rows_per_rank": 4,
+      "transport_rows": [
+        26400,
+        25500,
+        33792,
+        48512
+      ],
+      "path_bytes": 2784,
+      "path_checks": 256,
+      "swept": 8592,
+      "retained": [
+        2640,
+        2656,
+        3136,
+        4512
+      ],
+      "sweep_ns": 27688695,
+      "mixed_ticks": 12,
+      "support_faces": [
+        4128,
+        4140,
+        4500,
+        5532
+      ],
+      "vertices": [
+        21612,
+        21636,
+        23484,
+        28788
+      ],
+      "planes": [
+        64836,
+        64908,
+        70452,
+        86364
+      ],
+      "polygon_rates": [
+        4128,
+        4140,
+        4500,
+        5532
+      ],
+      "moment_faces": [
+        8592,
+        8592,
+        8592,
+        8592
+      ],
+      "transpose_only": [
+        4464,
+        4452,
+        4092,
+        3060
+      ]
+    }
+  },
+  "small": {
+    "incident": {
+      "advance": 2.802348018,
+      "received_bytes": 146174196,
+      "max_rows": 512,
+      "halo_bytes": 876384,
+      "prediction_bytes": 0,
+      "motion_s": 0.000544651,
+      "wall_s": 5.941917089017807,
+      "global_faces": [],
+      "resident_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "incident_faces": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "imported": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "peer_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "path_rows_per_rank": 0,
+      "transport_rows": [
+        1453175,
+        1118288,
+        1098379,
+        1391748
+      ],
+      "path_bytes": 0,
+      "path_checks": 0,
+      "swept": 24576,
+      "retained": [
+        8064,
+        6400,
+        6400,
+        8064
+      ],
+      "sweep_ns": 105885569,
+      "mixed_ticks": 12,
+      "support_faces": [
+        12192,
+        10944,
+        10944,
+        12192
+      ],
+      "vertices": [
+        48768,
+        43776,
+        43776,
+        48768
+      ],
+      "planes": [
+        341376,
+        306432,
+        306432,
+        341376
+      ],
+      "polygon_rates": [
+        12192,
+        10944,
+        10944,
+        12192
+      ],
+      "moment_faces": [
+        22020,
+        21336,
+        21336,
+        22020
+      ],
+      "transpose_only": [
+        9828,
+        10392,
+        10392,
+        9828
+      ]
+    },
+    "shared": {
+      "advance": 2.851914196,
+      "received_bytes": 146174196,
+      "max_rows": 512,
+      "halo_bytes": 876384,
+      "prediction_bytes": 0,
+      "motion_s": 0.000599157,
+      "wall_s": 5.977832372998819,
+      "global_faces": [],
+      "resident_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "incident_faces": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "imported": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "peer_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "path_rows_per_rank": 0,
+      "transport_rows": [
+        1453175,
+        1118288,
+        1098379,
+        1391748
+      ],
+      "path_bytes": 0,
+      "path_checks": 0,
+      "swept": 24576,
+      "retained": [
+        8064,
+        6400,
+        6400,
+        8064
+      ],
+      "sweep_ns": 101411085
+    }
+  }
+}

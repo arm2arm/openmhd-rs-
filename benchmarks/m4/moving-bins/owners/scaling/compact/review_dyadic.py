@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import sys
 
-from dyadic import CASES, ORDER, SOURCE, SUPPORT_SOURCE, capture, require, sha, summarize
+from dyadic import CASES, ORDER, REVISIONS, SOURCE, capture, require, sha, summarize
 
 
 def collect(base, revision=SOURCE):
@@ -41,7 +41,7 @@ def main():
     runner = sha(Path(__file__).with_name("dyadic.py"))
     require(runner == sha(source/"dyadic.py"), "different runner")
     revision = (source/"revision").read_text().strip()
-    require(revision in (SOURCE, SUPPORT_SOURCE), "unexpected solver")
+    require(revision in REVISIONS, "unexpected solver")
     runs = collect(source, revision)
     summary = summarize(runs, runner, revision)
     out.mkdir()
