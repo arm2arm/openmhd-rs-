@@ -38,6 +38,21 @@ class StrictWaves(unittest.TestCase):
         self.assertEqual(result["origins"]["endpoints"], 6)
         self.assertFalse(result["joins_w36"] or result["full_period"])
 
+    def test_signed_window_sum_is_per_owner_and_keeps_cancellation(self):
+        from initial_integral import totals
+
+        rows = [dict(full=[1.e16, 1., -1.e16], omit_divergence=[1.], omit_damping=[1.]),
+                dict(full=[1., -1.], omit_divergence=[2.e-12], omit_damping=[1.e-14]*256)]
+        result = totals([1., 0.], rows)
+        self.assertEqual(result["maxima"]["full"], 0.)
+        self.assertTrue(all(result["distinguishes"].values()))
+        rows[1]["omit_damping"] = [1.e-12, -1.e-12]
+        self.assertFalse(totals([1., 0.], rows)["distinguishes"]["omit_damping"])
+        with self.assertRaises(ValueError):
+            totals([1.], rows)
+        with self.assertRaises(ValueError):
+            totals([float("nan"), 0.], rows)
+
     def test_registered_mode(self):
         for n in range(1, 10):
             case = dict(window=n, parent=None if n == 1 else "a"*64)

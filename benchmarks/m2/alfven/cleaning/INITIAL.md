@@ -40,3 +40,29 @@ python3.12 -B "$d/initial.py" "$driver" "$cases" "$label" "$inputs" "$terminal" 
 All six original frames must pass each stage before granting coverage.
 If a comparison fails, stop its chain and retain the evidence. These
 shorter histories alone cannot establish full-period performance.
+
+## Additional signed integral for the W1 control
+
+Registered after the local W1 standing unboosted sensitivity failure,
+before measuring the integral. The original per-interval requirement
+stays in effect. In job 3541 the largest local residual from omitting
+the predicted-state damping was only 1.871 × 10⁻¹⁴. Both quadratic
+fits agreed on the failed control. Preserve this failure and stop its
+chain. The following diagnostic only reuses existing W1 data.
+
+For each of 512 persistent IDs, measure the signed change in the
+cleaning scalar from the initial state through all 256 accepted
+intervals. Sum the old-state and predictor half-step contributions
+using compensated summation in time, retaining the actual gas,
+geometry, scalar and step duration in each term. Separately omit the
+predicted divergence and the predicted damping for the entire window.
+These are the same two omissions used locally. Keep the old rate in
+both controls. Do not feed any altered state into a later interval.
+Require the full-integral maximum absolute error to be at most
+2 × 10⁻¹³ and both omissions to exceed that same absolute threshold
+for each independent fit. Require the registered scalar packets to
+reproduce every recorded interval and the native and predictor
+hashes to match before evaluating the diagnostic. Report the two
+local outcomes alongside the cumulative outcomes. The cumulative
+result cannot change the local verdict or authorize a subsequent
+window.
