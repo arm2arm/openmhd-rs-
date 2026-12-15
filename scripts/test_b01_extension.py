@@ -33,6 +33,15 @@ class ExtensionTests(unittest.TestCase):
             self.assertEqual(record["frames"][label]["stages"], stages)
             self.assertEqual(frame["windows"][-1]["window"], 40)
 
+    def test_through_44(self):
+        frames, record = verified_prefix(44)
+        self.assertEqual(record["after"], 40)
+        self.assertFalse(record["full_period"])
+        self.assertEqual(sum(r["stages"] for r in record["frames"].values()), 135752)
+        self.assertEqual(sum(r["added_stages"] for r in record["frames"].values()), 12324)
+        self.assertEqual(len({r["job"] for f in frames.values() for r in f["windows"]}), 264)
+        self.assertLessEqual(record["maximum_new_L1"], 1e-8)
+
     def test_reject_broken_join(self):
         earlier, record = verified_prefix(THROUGH)
         frames, checks, pins = packets(SERIES[40], 40, after=THROUGH)

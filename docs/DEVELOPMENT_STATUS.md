@@ -1,6 +1,6 @@
 # OpenMHD-RS development review
 
-**14 December 2026 UTC · M0–M5 first**
+**15 December 2026 UTC · M0–M5 first**
 
 The immediate target is a conservative 3D vector-potential MHD step that
 gives the same physical answer with different clocks and rank layouts.
@@ -15,7 +15,7 @@ A production cosmological or galaxy-merger run is premature.
 
 ## Roadmap at a glance
 
-On 14 December 2026 the [roadmap](ROADMAP.md) has **95 of 141 items
+On 15 December 2026 the [roadmap](ROADMAP.md) has **95 of 141 items
 checked**. M0–M5 have 79 of 92 checked (85.9%) and 13 open (14.1%).
 The [owner-local moving MHD checks](../benchmarks/m4/moving-bins/owners/README.md)
 and [sparse face and checkpoint comparisons](../benchmarks/m4/moving-bins/owners/halo/README.md)
@@ -28,10 +28,12 @@ The [disc programme](galaxy/M6_DISC_METHODS.md) and cosmology account
 for the other 49 tasks. A completed measurement can record a failure.
 These counts give no estimate of the remaining computing time.
 
-The [extended replay](../tests/reference/m2c_oblique_wave/b01-gauge-w40-20261214/README.md)
-covers both waves through 40 of 128 windows in all three frames.
-The constant gauge matched at 240 checkpoints across 123,428 Heun
-stages. Each frame reached 31.25% of a period.
+The [extended replay](../tests/reference/m2c_oblique_wave/b01-gauge-w44-20261215/README.md)
+covers both waves through 44 of 128 windows in all three frames.
+The constant gauge matched at 264 checkpoints across 135,752 Heun
+stages. Each frame reached 34.375% of a period. The [69-cell contact
+census](../benchmarks/m2/events/COUPLED.md#independent-p28-census-and-exposure)
+verified 246 components. All five broad M2 gates remain open.
 
 | Milestone | Checked | Open | What still determines readiness |
 | --- | ---: | ---: | --- |

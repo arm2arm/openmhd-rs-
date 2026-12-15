@@ -1,0 +1,118 @@
+{
+  "after": 40,
+  "files": {
+    "standing-0.json.gz": {
+      "bytes": 19234,
+      "sha256": "492349540c42be2b3301a54012252f74c4ad8a9d317843eb35d60eb0865386d2"
+    },
+    "standing-1.json.gz": {
+      "bytes": 19501,
+      "sha256": "de55c0f313887b8ac1869c76c13dfc5d2f69ac777640c8f4f52d9de1358e074b"
+    },
+    "standing-2.json.gz": {
+      "bytes": 19513,
+      "sha256": "4d2dc441d3584657e5bfb4528fed286094ab24ed19b3221f0d7a25f5ff23af46"
+    },
+    "standing-41.json": {
+      "bytes": 14114,
+      "sha256": "aafea40b455bca2ec8c56fb6296fadb2fef73f804acd0dc1519df3b4732fc844"
+    },
+    "standing-42.json": {
+      "bytes": 14124,
+      "sha256": "ee36838a8e2873a869a30659ef4ecfa76c78efc12e2f5cadddd4b994e23c7917"
+    },
+    "standing-43.json": {
+      "bytes": 14123,
+      "sha256": "0aabed2e74332a1fc2ab15ad9447d21ab068fc11c6ede0d8aff4726dffd6156b"
+    },
+    "standing-44.json": {
+      "bytes": 14121,
+      "sha256": "b840b4c9ca3d6317b0c3d5eda3fd702d9d031c49f1123ec8295976e9bd790413"
+    },
+    "travelling-0.json.gz": {
+      "bytes": 19237,
+      "sha256": "3052cdca9118d7b20564c031dbeb2b28537c94eb71cbccd6165b22d9876c1b09"
+    },
+    "travelling-1.json.gz": {
+      "bytes": 19413,
+      "sha256": "9d30080ee2447f4e831ad0694dfa6c62d86bf0111fb2ac0e0afd6aed88c91ef0"
+    },
+    "travelling-2.json.gz": {
+      "bytes": 19467,
+      "sha256": "35930244165436ebb5505a402b3880e1b688b315a7b2ebbfd6a33bbda1320295"
+    },
+    "travelling-41.json": {
+      "bytes": 14134,
+      "sha256": "65bd682bd1f15c699e169b4ef58876ea5360d76212039a538e0dd64da49f5969"
+    },
+    "travelling-42.json": {
+      "bytes": 14138,
+      "sha256": "61b62893c1d376c0c2588d280f27948f50ec621ab9a682ac401aa4d2f29a0e74"
+    },
+    "travelling-43.json": {
+      "bytes": 14127,
+      "sha256": "78ce11b7c5f4c751dfa6d10b8376284b6c67a49566132fd6446242f9264bf4d2"
+    },
+    "travelling-44.json": {
+      "bytes": 14120,
+      "sha256": "5f9343dcaa2adb8dc8ca25d031339681a2fcc9209de2d977028e5ddb67cb8133"
+    }
+  },
+  "frames": {
+    "standing-0": {
+      "added_stages": 2056,
+      "end": 0.09187105190739585,
+      "max_new_drift": 4.254221699149329e-15,
+      "max_new_roundoff": 0.0,
+      "native_bytes": 5695772504,
+      "stages": 22620
+    },
+    "standing-1": {
+      "added_stages": 2050,
+      "end": 0.09187105190739585,
+      "max_new_drift": 3.952728045579176e-15,
+      "max_new_roundoff": 2.909924815664814e-14,
+      "native_bytes": 5722062305,
+      "stages": 22598
+    },
+    "standing-2": {
+      "added_stages": 2056,
+      "end": 0.09187105190739585,
+      "max_new_drift": 3.670574807963178e-15,
+      "max_new_roundoff": 1.6838576086129112e-13,
+      "native_bytes": 5740923676,
+      "stages": 22658
+    },
+    "travelling-0": {
+      "added_stages": 2056,
+      "end": 0.09187105190739585,
+      "max_new_drift": 4.05747187149607e-15,
+      "max_new_roundoff": 0.0,
+      "native_bytes": 5695772512,
+      "stages": 22620
+    },
+    "travelling-1": {
+      "added_stages": 2050,
+      "end": 0.09187105190739585,
+      "max_new_drift": 3.822052234743873e-15,
+      "max_new_roundoff": 2.91047001447155e-14,
+      "native_bytes": 5722062313,
+      "stages": 22598
+    },
+    "travelling-2": {
+      "added_stages": 2056,
+      "end": 0.09187105190739585,
+      "max_new_drift": 3.606850529913337e-15,
+      "max_new_roundoff": 1.6842937676582996e-13,
+      "native_bytes": 5740923684,
+      "stages": 22658
+    }
+  },
+  "full_period": false,
+  "maximum_new_L1": 2.6823431707008478e-12,
+  "prefix": {
+    "bytes": 3620,
+    "sha256": "6d106c0612ee605229d8a8d358e77a5aacbe80af5ee014d2b2cfd1c49f75a017"
+  },
+  "through": 44
+}

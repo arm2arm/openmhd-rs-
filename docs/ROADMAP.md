@@ -6,7 +6,9 @@ the [paper-to-code review](SOLVER_REVIEW.md).
 
 <a id="current-progress-13-december-2026"></a>
 
-## Current progress, 14 December 2026
+<a id="current-progress-14-december-2026"></a>
+
+## Current progress, 15 December 2026
 
 **Core solver and release first.** Preserve M0 and M1 as regression
 references. Finish the moving-wave, field-transport and contact checks
@@ -17,9 +19,9 @@ each change. Defer new application work in C1–C3 and M6.
 
 The [development order](DEVELOPMENT_STATUS.md#implementation-order-and-decisions)
 and [method limits](CORE_SOLVER_LIMITS.md) describe the remaining work.
-The [deforming wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w40-20261214/README.md)
-checked 123,428 stages and 240 checkpoint offsets through window 40
-of 128. Each wave in each frame reached 31.25% of a period. Full-period
+The [deforming wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w44-20261215/README.md)
+checked 135,752 stages and 264 checkpoint offsets through window 44
+of 128. Each wave in each frame reached 34.375% of a period. Full-period
 moving MHD remains open.
 
 [Validation plots of the 64³ blast and vortex](../benchmarks/m2/c03/RECOVERY.md#rigid-blast-and-vortex-midplanes) · [Measured turnaround and solver performance](C03_PERFORMANCE.md)
@@ -484,6 +486,7 @@ with its results. [Scoped acceptance](../tests/reference/m2b_static_operators/ac
   [The extended check](../tests/reference/m2c_oblique_wave/b01-gauge-20261214/README.md) verified 52,456 more stages on the original 8³ trajectories. All three standing frames and all three travelling frames reach window 32 of 128. The largest new mean drift was below 6.03e-15. The public checker replays every accepted interval from time zero.
   [Windows 33–36](../tests/reference/m2c_oblique_wave/b01-gauge-w36-20261214/README.md) added 12,328 stages and 24 checkpoints. Every constant-gauge word matched. The largest new normalized mean drift was below 5.48e-15. The nonconstant scalar and full-period checks remain open.
   [Windows 37–40](../tests/reference/m2c_oblique_wave/b01-gauge-w40-20261214/README.md) added 12,332 stages. Every checkpoint offset matched from time zero through 31.25% of a period. Both boost pairs passed for each wave and window. The peak normalized mean drift over the new stages was 5.2599e-15.
+  [Windows 41–44](../tests/reference/m2c_oblique_wave/b01-gauge-w44-20261215/README.md) added 12,324 stages. Both boost pairs passed in each wave and window. The maximum new normalized magnetic-mean drift was below 4.255e-15. The physical calculation has 84 windows per frame left.
 - [x] Qualify prescribed periodic motion (M02). Six smooth shear trajectories and 54 localized transient-face paths passed their geometric and flux comparisons. [Registered scope and workflow evidence](../tests/reference/m2_prescribed_motion/20261129-m02.json)
 - [ ] Qualify one-box vector-potential transport (F01). On the fixed jittered mesh with seed 2026112701 the magnetic error fell from 0.8051 at 8³ to 0.0400 at 32³. Its dimensional divergence RMS increased on the first refinement. Endpoint replays on the 16³ deforming mesh identify transport of the centroid potential as the largest contribution to the magnetic error. F02 and full coupled crossings depend on F01. [Physical measurements and diagnostic replays](../benchmarks/m2/advection/EVOLUTION.md#why-the-divergence-comparison-fails)
   The compact-slope and quadratic-face variants lowered fixed-mesh field errors at 8³ and 16³. Both variants missed the divergence requirement on this pair. [Compact slope](../benchmarks/m2/advection/COMPACT_DONOR.md#fixed-mesh-comparison) · [Quadratic face](../benchmarks/m2/advection/QUADRATIC_FACE_TRANSPORT.md#measured-fixed-mesh-result)
@@ -516,6 +519,7 @@ with its results. [Scoped acceptance](../tests/reference/m2b_static_operators/ac
 - [x] Resolve prescribed mass, momentum, energy and induction flux through the transient face on all 54 registered periodic paths. At all three event widths the measured surface-flux error decreased on both refinements for every shift and axis permutation. The uniform-clock control missed the short contact, and the single-interior-sample control failed the exposure limit. [Shortest events and controls](../benchmarks/m2/events/EXCHANGE.md#measured-response-to-a-missed-or-undersampled-contact) · [Wider events and original measurements](../tests/reference/m2_event_bin_comparison/d55c15ed72/wide-paths/index.json)
 - [x] Validate coupled moving-face MHD fluxes and magnetic evolution on [registered 27-cell paths](../benchmarks/m4/topology-clocks/RESULTS.md) and the [69-cell transient](../benchmarks/m2/events/COUPLED.md#complete-nonlinear-trajectory). On the 69-cell nonlinear trajectory, both refinement pairs (319 to 635 and 635 to 1,147 steps) passed for all eight conserved flux channels and the final gas and magnetic states. On the finer pair the largest scaled flux difference was $1.70\times10^{-8}$ against the $10^{-4}$ limit. The finest run bounded the transient face's whole-trajectory integrated-area error by $1.97\times10^{-7}$.
 - [ ] Establish convergence over repeated nonlinear changes on larger irregular meshes and full-period coupled waves. Include field transport and independently checked contact exposure before broad qualification.
+  The [independent P28 census](../benchmarks/m2/events/COUPLED.md#independent-p28-census-and-exposure) matched 246 face components on the 69-cell guarded trajectory. The transient-face area error bound was below 1.975e−7 on both finer levels. Repeated changes on larger irregular meshes remain open.
 - [x] Reconstruct the accepted gas update and induction targets from per-face physical fluxes and the geometric conservation correction on two smooth deforming steps. The maximum error across eight components was $1.39\times10^{-17}$. [Measured face exchanges](galaxy/M2C_PHYSICAL_FACE_LEDGER.md#measured-fluxes-on-a-deforming-mesh).
 - [x] Implement the opt-in periodic midpoint-frozen motion law and its private trial boundary. A 27-cell moving slab committed the reviewed state and preserved its uniform MHD primitives within $6.44\times10^{-15}$. Sharing endpoint geometry reduced the matched test from 188.57 to 112.85 native seconds. The finer temporal cases reached the event-cloud limit at the second macro step. State-dependent convergence remains open. [Measured midpoint controls](../benchmarks/m2/c03/README.md#state-dependent-mesh-motion) · [Temporal replay](galaxy/MIDPOINT_FROZEN_MESH_MOTION_SPEC.md#6-uniform-slab-temporal-control).
 - [x] Pass the uniform midpoint slab temporal order gate for the rounded-endpoint profile. All five independently reviewed refinements passed. The minimum measured lower order was 1.99958 against the registered 1.8 bound, and the finest endpoint error was bounded by $4.33783\times10^{-12}$. [Clock audit and comparator](galaxy/MIDPOINT_FROZEN_MESH_MOTION_SPEC.md#rounded-endpoint-motion-comparator) · [Complete REANA evidence](../tests/reference/m2c_oblique_wave/c02-midpoint-rounded-ladder-20261203/verification.json).
