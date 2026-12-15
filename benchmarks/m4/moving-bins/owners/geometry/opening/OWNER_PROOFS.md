@@ -43,3 +43,22 @@ path on failure.
 This comparison covers the trajectory proof stage. Site ownership
 metadata, mesh reconstruction, synchronization, rollback and restart
 still need separate scale measurements.
+
+## Transport accounting correction before repetition
+
+The original 4155 pairing failed the check for identical transport work
+despite identical serial histories and native images. The [MPI layout](../../../../../../apps/openmhd-mpi/src/transport.rs)
+increments `work` by the number of local packet rows. It cannot
+directly measure the number of predicates inside one packet. The old
+path contributes 16 rows per rank and opening on the 64-cell fixture.
+The reduced route contributes one. The earlier failed comparison and its
+blocked aggregate are excluded from the new campaign.
+
+Retain the same solver binary and repeat the complete seven-job campaign
+in a separate folder. Keep the original scientific and ownership checks.
+Require exactly 16 cell checks per rank in each of four irregular
+openings. Deduct only the independently predicted number of path rows
+from each rank's transport counter. Require identical remaining counts,
+an exact 60-row difference on each rank and exactly 36,000 fewer total
+remote receive bytes. Require zero changes in both counters for the
+switching wave. Reject an unexplained difference of even one row or byte.

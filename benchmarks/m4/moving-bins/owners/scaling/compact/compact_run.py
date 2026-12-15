@@ -71,6 +71,14 @@ def measure(case, tag, part, *, owner_proofs=False):
     wires = sum((size+17*clips+16*ranks)*(ranks-1) for clips, size, _, _ in inventories[0] if clips)
     item.update(prediction_bytes=wires, motion_s=max(motion), wall_s=part["seconds"])
     if owner_proofs:
+        # MpiLayout::packets charges emitted rows, regardless of how many
+        # exact cell predicates a single summary contains. Coverage above
+        # establishes the same nonempty, evenly split owners at each opening.
+        path_rows = sum(messages//ranks for _, _, paths, _ in inventories[0] if paths)
+        item["path_rows_per_rank"] = path_rows
+        item["transport_rows"] = [row[-1] for row in work]
+        require(all(count >= path_rows for count in item["transport_rows"]), "path row count")
+        work = [(*row[:-1], row[-1]-path_rows) for row in work]
         item["path_bytes"] = sum((verdicts + 17*messages + 8*ranks)*(ranks-1)
                                  for _, _, paths, verdicts in inventories[0] if paths)
         item["path_checks"] = sum(paths for _, _, paths, _ in inventories[0])
@@ -90,6 +98,9 @@ def compare(case, results, *, owner_proofs=False):
         if owner_proofs:
             require(a["prediction_bytes"] == b["prediction_bytes"]
                     and a["path_checks"] == b["path_checks"], "changed prediction or path coverage")
+            expected = 60 if case == "irregular" else 0
+            require(all(x-y == expected for x, y in zip(a["transport_rows"], b["transport_rows"],
+                                                        strict=True)), "transport row delta")
             saved = a["path_bytes"] - b["path_bytes"]
         else:
             saved = a["prediction_bytes"] - b["prediction_bytes"]
