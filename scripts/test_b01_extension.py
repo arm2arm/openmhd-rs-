@@ -3,7 +3,7 @@ from copy import deepcopy
 import unittest
 
 from check_b01_extension import (DEFAULT, SERIES, THROUGH, checked, comparison, packets,
-                                 prefix, verified_prefix, verify)
+                                 prefix, verified_prefix, verified_prefixes, verify)
 
 
 class ExtensionTests(unittest.TestCase):
@@ -11,6 +11,16 @@ class ExtensionTests(unittest.TestCase):
     def setUpClass(cls):
         cls.earlier, cls.record = prefix.load()
         cls.frames, cls.receipts, cls.pins = packets(DEFAULT, THROUGH)
+        # Each read-only regression uses its own fully checked endpoint.
+        # Corruption tests below still exercise independent inputs.
+        cls.archives = {end: (frames, record)
+                        for end, frames, record in verified_prefixes(max(SERIES))}
+
+    def test_prefix_order_and_bounds(self):
+        self.assertEqual(list(self.archives), sorted(SERIES))
+        for end in (None, float(THROUGH), THROUGH - 1, max(SERIES) + 1):
+            with self.subTest(end=end), self.assertRaises(ValueError):
+                verified_prefix(end)
 
     def test_from_zero_through_last_window(self):
         results = checked()
@@ -23,7 +33,7 @@ class ExtensionTests(unittest.TestCase):
             self.assertLessEqual(frame["max_new_drift"], 1e-9)
 
     def test_joined_archive(self):
-        histories, record = verified_prefix(40)
+        histories, record = self.archives[40]
         self.assertEqual(record["after"], THROUGH)
         self.assertEqual(len(record["files"]), 14)
         jobs = {row["job"] for frame in histories.values() for row in frame["windows"]}
@@ -34,7 +44,7 @@ class ExtensionTests(unittest.TestCase):
             self.assertEqual(frame["windows"][-1]["window"], 40)
 
     def test_through_44(self):
-        frames, record = verified_prefix(44)
+        frames, record = self.archives[44]
         self.assertEqual(record["after"], 40)
         self.assertFalse(record["full_period"])
         self.assertEqual(sum(r["stages"] for r in record["frames"].values()), 135752)
@@ -43,7 +53,7 @@ class ExtensionTests(unittest.TestCase):
         self.assertLessEqual(record["maximum_new_L1"], 1e-8)
 
     def check_increment(self, end, stages, added):
-        frames, record = verified_prefix(end)
+        frames, record = self.archives[end]
         self.assertEqual(record["after"], end-4)
         self.assertFalse(record["full_period"])
         self.assertEqual(len({r["job"] for f in frames.values() for r in f["windows"]}), 6*end)
