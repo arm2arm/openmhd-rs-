@@ -14,7 +14,8 @@ SOURCE = "5eab34d728b72641e19dcdc281216a27bcf7d9e6"
 SUPPORT_SOURCE = "b67b59d9ca78d0e652088079f446a4f02f618a81"
 MOMENT_SOURCE = "6849bed3884c55826eec441c683dd15043e58b6a"
 COLUMN_SOURCE = "086abcb011bb057d9429e8edc63f80186d03a087"
-REVISIONS = (SOURCE, SUPPORT_SOURCE, MOMENT_SOURCE, COLUMN_SOURCE)
+LLOYD_SOURCE = "9a033e0c8d5b0440c229c282891ec1686e75a701"
+REVISIONS = (SOURCE, SUPPORT_SOURCE, MOMENT_SOURCE, COLUMN_SOURCE, LLOYD_SOURCE)
 ORDER = {"gas": ["serial"], "s8": ["serial"], "prefix": ["prefix"], "restart": ["restart"],
          "irregular": ["shared", "incident"], "small": ["incident", "shared"]}
 
@@ -22,7 +23,7 @@ ORDER = {"gas": ["serial"], "s8": ["serial"], "prefix": ["prefix"], "restart": [
 def capture(folder, tag, rank, nodes):
     report = basic(folder, tag, rank, nodes)
     lines = (folder/f"{tag}-{rank}.log").read_text().splitlines()
-    report["diagnostics"].extend(v for v in lines if v.startswith(("SWEEPS ", "SUPPORTS ", "MOMENTS ", "COLUMNS ")))
+    report["diagnostics"].extend(v for v in lines if v.startswith(("SWEEPS ", "SUPPORTS ", "MOMENTS ", "COLUMNS ", "PREDICTED ")))
     return report
 
 
@@ -109,7 +110,13 @@ def compare(case, results, *, order=None):
         for field in ("global_faces", "path_checks", "path_bytes", "prediction_bytes",
                       "halo_bytes", "resident_cells", "incident_faces", "peer_bytes"):
             require(old[field] == new[field], "changed " + field)
-        if "column_bytes" in new:
+        if "owner_rebuilds" in new:
+            for field in ("support_faces", "moment_faces", "sent_entries", "received_entries",
+                          "column_bytes", "imported"):
+                require(old[field] == new[field], "changed " + field)
+            require(new["received_bytes"]-old["received_bytes"] ==
+                    new["site_bytes"]+new["velocity_bytes"], "unexplained prediction traffic")
+        elif "column_bytes" in new:
             require(old["support_faces"] == new["support_faces"], "different incident faces")
             require(max(old["transpose_only"]) > 0, "missing transpose control")
             ranks = len(new["column_bytes"])
@@ -178,12 +185,43 @@ def check_columns(tag, part, item, source):
             item[field] = [sum(r[j] for r in rank) for rank in history]
 
 
+def check_owner_lloyd(case, tag, part, item):
+    """Cover both local rebuilds, their votes and one final velocity publication."""
+    enabled = tag not in ("serial", "shared")
+    ranks = part["ranks"]
+    side = CASES[case][0]
+    ticks = {"prefix": 2, "restart": 14}.get(case, 16)
+    offset = 2 if tag == "restart" else 0
+    opens = sum((i+offset) % 4 == 0 for i in range(ticks)) if side == 4 else 0
+    for rank, record in enumerate(part["reports"]):
+        rows = [s.split() for s in record["diagnostics"] if s.startswith("PREDICTED ")]
+        require(len(rows) == (ticks if enabled else 0), "prediction clock")
+        for i, row in enumerate(rows):
+            active = side == 4 and (i+offset) % 4 == 0
+            require(row[:3] == ["PREDICTED", str(rank), str(i+1)]
+                    and list(map(int, row[3:])) == ([2, 64, 0] if active else [0, 0, 0]),
+                    "owner Lloyd census")
+    if enabled:
+        # The 4^3 gas cloud needs all sites in the restricted halo. The
+        # plane wave follows the unchanged analytic path. Totals below count
+        # framed application receipts in addition to the prior clip ledgers.
+        directory = 2*opens*(ranks-1)*(ranks*(193+120+26)+60*64)
+        velocities = opens*(ranks-1)*(8*ranks+73*64)
+        item.update(owner_rebuilds=2*opens, trial_sites=64 if opens else 0,
+                    site_bytes=directory, velocity_bytes=velocities)
+
+
 def check_run(case, tag, part, source):
     # For the column study both paths retain only incident polygon data.
-    mode = "incident" if source == COLUMN_SOURCE and tag == "shared" else tag
+    mode = "incident" if source in (COLUMN_SOURCE, LLOYD_SOURCE) and tag == "shared" else tag
     result = check(case, mode, part, source != SOURCE)
-    check_moments(mode, part, result[2], source)
-    check_columns(tag, part, result[2], source)
+    if source == LLOYD_SOURCE:
+        check_moments(mode, part, result[2], COLUMN_SOURCE)
+        check_columns(mode, part, result[2], COLUMN_SOURCE)
+        check_owner_lloyd(case, tag, part, result[2])
+    else:
+        check_moments(mode, part, result[2], source)
+        check_columns(tag, part, result[2], source)
     return result
 
 
@@ -274,10 +312,12 @@ def main():
             args.extend(["--peers", "--sync-rows", "--compact-lloyd", "--owner-proofs", "--local-lloyd"])
             if supports or tag != "shared":
                 args.append("--local-sweeps")
-            if supports and (tag != "shared" or source == COLUMN_SOURCE):
+            if supports and (tag != "shared" or source in (COLUMN_SOURCE, LLOYD_SOURCE)):
                 args.append("--incident-supports")
-            if source == COLUMN_SOURCE and tag != "shared":
+            if source == LLOYD_SOURCE or (source == COLUMN_SOURCE and tag != "shared"):
                 args.append("--owner-columns")
+            if source == LLOYD_SOURCE and tag != "shared":
+                args.append("--owner-lloyd")
         args += ["wave" if side != 4 else "irregular", "switch" if side != 4 else "mixed", seed,
                  "pending" if tag == "prefix" else "end", tag, "forced" if serial else "assembly"]
         start = time.monotonic()

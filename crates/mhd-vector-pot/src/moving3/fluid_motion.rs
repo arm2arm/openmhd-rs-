@@ -75,6 +75,25 @@ impl PeriodicMhd3 {
         rebuild: impl FnMut(Domain3, &[Generator3]) -> std::result::Result<LloydCentroids3, LloydError3>,
         restage: impl FnOnce(BTreeMap<CellId, Vec3>) -> Result<Self>,
     ) -> Result<Self> {
+        self.motion_trial_using(
+            motion,
+            duration,
+            |g, gas, config| predict_lloyd_velocities3(g, gas, duration, config, rebuild),
+            restage,
+        )
+    }
+
+    pub(super) fn motion_trial_using(
+        &self,
+        motion: MeshMotion3,
+        duration: f64,
+        predict: impl FnOnce(
+            &ValidatedGeometry3,
+            &BTreeMap<CellId, GasMotion3>,
+            LloydConfig3,
+        ) -> std::result::Result<BTreeMap<CellId, Vec3>, LloydError3>,
+        restage: impl FnOnce(BTreeMap<CellId, Vec3>) -> Result<Self>,
+    ) -> Result<Self> {
         motion.check()?;
         if !duration.is_finite()
             || duration <= 0.
@@ -168,7 +187,7 @@ impl PeriodicMhd3 {
             smooth_path(g, &w, duration)?;
             w
         } else {
-            predict_lloyd_velocities3(g, &gas, duration, config, rebuild)?
+            predict(g, &gas, config)?
         };
         restage(velocity)
     }

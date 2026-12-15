@@ -13,6 +13,15 @@ pub(super) struct OwnerSweep {
 }
 
 pub(super) trait SweepTransport {
+    fn lloyd(
+        &self,
+        start: &ValidatedGeometry3,
+        flow: &BTreeMap<CellId, GasMotion3>,
+        dt: f64,
+        config: LloydConfig3,
+        owners: &[usize],
+        team: Option<&parallel::RankTeam>,
+    ) -> std::result::Result<OwnerLloyd3, LloydError3>;
     fn supports(
         &self,
         domain: Domain3,
@@ -31,6 +40,18 @@ pub(super) trait SweepTransport {
 }
 
 impl<L: parallel::reduction::Reductions> SweepTransport for L {
+    fn lloyd(
+        &self,
+        start: &ValidatedGeometry3,
+        flow: &BTreeMap<CellId, GasMotion3>,
+        dt: f64,
+        config: LloydConfig3,
+        owners: &[usize],
+        team: Option<&parallel::RankTeam>,
+    ) -> std::result::Result<OwnerLloyd3, LloydError3> {
+        predict_owner_lloyd_velocities3(start, flow, dt, config, owners, self, team)
+    }
+
     fn supports(
         &self,
         domain: Domain3,

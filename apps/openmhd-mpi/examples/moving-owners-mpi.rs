@@ -89,6 +89,11 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         return Err("--owner-columns requires --incident-supports".into());
     }
     let args = if owner_columns { &args[1..] } else { args };
+    let owner_lloyd = args.first().is_some_and(|s| s == "--owner-lloyd");
+    if owner_lloyd && !owner_columns {
+        return Err("--owner-lloyd requires --owner-columns".into());
+    }
+    let args = if owner_lloyd { &args[1..] } else { args };
     if clip && (layout.is_none() || args.get(5).map(String::as_str) != Some("assembly")) {
         return Err(
             "--clip, --window, --fits, --linear, --potential and --peers require the MPI assembly comparison".into(),
@@ -215,6 +220,9 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             run.distribute_assembly_work(l, policy.ok_or("missing work policy")?)?,
         )),
         Some(l) if assembly => Driver::Parallel(Box::new(run.distribute_assembly(l, policy)?)),
+        Some(l) if owner_lloyd => {
+            Driver::Parallel(Box::new(run.distribute_owner_lloyd(l, policy)?))
+        }
         Some(l) if owner_columns => {
             Driver::Parallel(Box::new(run.distribute_owner_columns(l, policy)?))
         }
@@ -358,6 +366,12 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                 p.restaging.as_secs_f64(),
                 p.path_proof.as_secs_f64()
             );
+            if owner_lloyd {
+                eprintln!(
+                    "PREDICTED {rank} {step} {} {} {}",
+                    p.owner_rebuilds, p.peak_prediction_sites, p.prediction_retries
+                );
+            }
             if local_sweeps && p.cells > 0 {
                 if incident_supports {
                     let expected = if p.incident_supports {

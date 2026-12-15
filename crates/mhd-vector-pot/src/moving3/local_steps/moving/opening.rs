@@ -268,6 +268,17 @@ fn restage(parent: &PeriodicMhd3, velocity: BTreeMap<CellId, Vec3>) -> Result<Pe
     )
 }
 
+fn count_prediction(p: &mut MovingProfile3, cost: LloydCensus3) {
+    p.local_predictions += cost.local_cells;
+    p.prediction_clips += cost.global_cells;
+    p.prediction_bytes += cost.moment_bytes;
+    p.lloyd_cells += cost.local_cells;
+    p.lloyd_faces += cost.incident_faces;
+    p.lloyd_global_faces += cost.global_faces;
+    p.lloyd_imports += cost.imported;
+    p.lloyd_received += cost.received;
+}
+
 pub(super) fn trial(
     parent: &PeriodicMhd3,
     motion: MeshMotion3,
@@ -281,62 +292,74 @@ pub(super) fn trial(
     let next = if let Some(plan) = plan {
         let local = plan.owners.iter().filter(|&&r| r == plan.rank).count();
         let profile = &mut work.profile;
-        parent.motion_trial_with(
+        let owner_lloyd =
+            work.owner_lloyd && plan.local_lloyd && !parent.epoch.support.is_cartesian_product();
+        parent.motion_trial_using(
             motion,
             dt,
-            |domain, sites| {
-                if plan.local_lloyd {
-                    let (centroids, cost) = HalfSpaceOracle3::predict_local_periodic(
-                        domain,
-                        sites,
-                        &plan.owners,
-                        plan.rank,
-                        plan.layout,
-                        team,
-                    )
+            |g, gas, config| {
+                if owner_lloyd {
+                    let result = work
+                        .sweeps
+                        .ok_or_else(|| LloydError3::Layout("missing Lloyd transport".into()))?
+                        .lloyd(g, gas, dt, config, &plan.owners, team)?;
+                    if let Some(p) = profile.as_mut() {
+                        p.owner_rebuilds += result.rebuilds.len();
+                        p.peak_prediction_sites = p.peak_prediction_sites.max(result.peak_sites);
+                        p.prediction_retries += result.retries;
+                        for cost in result.rebuilds {
+                            count_prediction(p, cost);
+                        }
+                    }
+                    return Ok(result.velocities);
+                }
+                predict_lloyd_velocities3(g, gas, dt, config, |domain, sites| {
+                    if plan.local_lloyd {
+                        let (centroids, cost) = HalfSpaceOracle3::predict_local_periodic(
+                            domain,
+                            sites,
+                            &plan.owners,
+                            plan.rank,
+                            plan.layout,
+                            team,
+                        )
+                        .map_err(LloydError3::Layout)?;
+                        if let Some(p) = profile.as_mut() {
+                            count_prediction(p, cost);
+                        }
+                        return Ok(centroids);
+                    }
+                    let (geometry, cost) = if plan.compact {
+                        HalfSpaceOracle3::predict_owned_periodic(
+                            domain,
+                            sites,
+                            &plan.owners,
+                            plan.layout,
+                            team,
+                        )
+                    } else {
+                        HalfSpaceOracle3::build_supported_owned_periodic(
+                            domain,
+                            sites,
+                            &plan.owners,
+                            plan.layout,
+                            team,
+                        )
+                        .map(|(support, cost)| (support.geometry().clone(), cost))
+                    }
                     .map_err(LloydError3::Layout)?;
                     if let Some(p) = profile.as_mut() {
-                        p.local_predictions += cost.local_cells;
-                        p.prediction_clips += cost.global_cells;
-                        p.prediction_bytes += cost.moment_bytes;
-                        p.lloyd_cells += cost.local_cells;
-                        p.lloyd_faces += cost.incident_faces;
-                        p.lloyd_global_faces += cost.global_faces;
-                        p.lloyd_imports += cost.imported;
-                        p.lloyd_received += cost.received;
+                        if cost.owners > 0 {
+                            p.local_predictions += local;
+                            p.prediction_clips += cost.owners;
+                            p.prediction_bytes += cost.bytes;
+                            p.lloyd_cells += geometry.cells().len();
+                            p.lloyd_faces += geometry.faces().len();
+                            p.lloyd_global_faces += geometry.faces().len();
+                        }
                     }
-                    return Ok(centroids);
-                }
-                let (geometry, cost) = if plan.compact {
-                    HalfSpaceOracle3::predict_owned_periodic(
-                        domain,
-                        sites,
-                        &plan.owners,
-                        plan.layout,
-                        team,
-                    )
-                } else {
-                    HalfSpaceOracle3::build_supported_owned_periodic(
-                        domain,
-                        sites,
-                        &plan.owners,
-                        plan.layout,
-                        team,
-                    )
-                    .map(|(support, cost)| (support.geometry().clone(), cost))
-                }
-                .map_err(LloydError3::Layout)?;
-                if let Some(p) = profile.as_mut() {
-                    if cost.owners > 0 {
-                        p.local_predictions += local;
-                        p.prediction_clips += cost.owners;
-                        p.prediction_bytes += cost.bytes;
-                        p.lloyd_cells += geometry.cells().len();
-                        p.lloyd_faces += geometry.faces().len();
-                        p.lloyd_global_faces += geometry.faces().len();
-                    }
-                }
-                Ok(LloydCentroids3::from(&geometry))
+                    Ok(LloydCentroids3::from(&geometry))
+                })
             },
             |velocity| {
                 let stamp = start.map(|_| Instant::now());

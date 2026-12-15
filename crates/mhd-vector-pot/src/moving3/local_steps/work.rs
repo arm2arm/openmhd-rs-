@@ -27,6 +27,10 @@ pub struct MovingProfile3 {
     pub lloyd_global_faces: usize,
     pub lloyd_imports: usize,
     pub lloyd_received: usize,
+    /// Restricted-coordinate Lloyd iterations only. Includes the initial rebuild.
+    pub owner_rebuilds: usize,
+    pub peak_prediction_sites: usize,
+    pub prediction_retries: usize,
     pub path_checks: usize,
     pub path_bytes: usize,
     /// Rebuild the moving geometry, operators and swept measures.
@@ -104,6 +108,7 @@ pub struct MovingProfile3 {
 #[derive(Default)]
 pub(super) struct Work<'a> {
     pub sweeps: Option<&'a dyn metric::SweepTransport>,
+    pub owner_lloyd: bool,
     pub owner_columns: bool,
     pub incident_supports: bool,
     pub team: Option<&'a parallel::RankTeam>,
