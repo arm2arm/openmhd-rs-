@@ -56,3 +56,25 @@ command. The locator contains a JSON array named `records` with
 each frame and window. The verifier derives the job IDs and scientific
 hashes independently from the published evidence. A successful input
 check alone establishes no new scalar or displacement measurements.
+
+## Verify the earlier rounded segment
+
+The first segment begins at W10. Use a single folder for the two-fit
+packets with one numbered subdirectory per window. Collect the matching
+original checkpoints and S9 histories with `origin_archive.collect`,
+using `after=9`. Check the compact records as follows, replacing 35
+with the last contiguous window under review.
+
+```sh
+python3 -B "$d/prefix.py" records origins 35 decision.json --record
+python3 -B "$d/prefix.py" records origins 35 decision.json
+```
+
+For each original checkpoint, verify the registered source, executable,
+complete seal and digest. Independently hash the same stream with the
+two recorder identities and the corresponding SHA-256 trailer. Compare
+this digest to both ends of each replay. No replacement checkpoint is
+written. Test the calculation against the twelve independently recorded
+W36 incoming and outgoing digests. Require all six chains to join their
+W36 incoming recorder states before claiming coverage through W35.
+A partial segment reports its actual endpoint and leaves the join open.

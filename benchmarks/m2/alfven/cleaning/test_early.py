@@ -5,6 +5,8 @@ import json
 import unittest
 
 from early import CHANGE, DEFAULT, case_for, check_parent, manifest, sha
+from chain import summary
+from prefix import measure, recorder_digest
 
 
 class EarlyInputs(unittest.TestCase):
@@ -45,6 +47,29 @@ class EarlyInputs(unittest.TestCase):
             check_parent(data, data[:-1], example)
         with self.assertRaises(ValueError):
             check_parent(data, data, self.cases[10][label])
+
+    def test_independent_recorder_hash(self):
+        for label in self.frames:
+            original = gzip.decompress((DEFAULT/(label+".bin.gz")).read_bytes())
+            proof = json.loads(gzip.decompress((DEFAULT/"current"/(label+".json.gz")).read_bytes()))
+            output = gzip.decompress((DEFAULT.parent/"b01-origins-w40-20261215"/(label+".bin.gz")).read_bytes())
+            for key, body in (("parent", original), ("checkpoint", output[:82500])):
+                with self.subTest(label=label, key=key):
+                    digest = recorder_digest(body, self.cases[36][label][key])
+                    self.assertEqual(digest, proof["record"]["hashes"][key])
+                    with self.assertRaises(ValueError):
+                        recorder_digest(body, digest)
+                    changed = body[:256] + bytes([body[256] ^ 1]) + body[257:]
+                    with self.assertRaises(ValueError):
+                        recorder_digest(changed, sha(changed))
+
+    def test_segment_excludes_change_and_anchor(self):
+        for n in (1, 9, 36, 37, 10.0, False):
+            with self.subTest(n=n), self.assertRaises(ValueError):
+                measure(DEFAULT, DEFAULT, n)
+        for data in ({"11": self.cases[10]}, {"10": {"standing-1": {}}}):
+            with self.assertRaises(ValueError):
+                summary(data, 10, 10)
 
     def test_reject_broken_native_parent(self):
         label = "standing-0"
