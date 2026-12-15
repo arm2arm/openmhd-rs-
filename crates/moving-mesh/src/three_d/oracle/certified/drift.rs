@@ -138,7 +138,11 @@ impl HalfSpaceOracle3 {
             let n = work.generators.len();
             let length = work.length;
             drop(cloud);
-            return paired.publish(&motion, owners, layout, team, length, (n, wide));
+            let cut = SupportCut {
+                owners,
+                rank: layout.rank(),
+            };
+            return paired.publish(&motion, cut, layout, team, length, (n, wide));
         }
         Err("insufficient sites for drift pairing".into())
     }

@@ -211,6 +211,7 @@ impl Inventory {
                 incident_faces: c.incident_faces,
                 imported_clips: c.imported,
                 certificate_bytes: c.received,
+                local_clip_bytes: pair.charges.iter().map(|charge| charge.bytes).sum(),
                 moment_bytes: c.moment_bytes,
                 ..Default::default()
             },
@@ -345,16 +346,13 @@ impl patch::Paired {
     pub(super) fn publish(
         self,
         motion: &Drift<'_>,
-        owners: &[usize],
+        cut: SupportCut<'_>,
         layout: &dyn Exchange,
         team: Option<&RankTeam>,
         length: f64,
         index: (usize, bool),
     ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
-        let cut = SupportCut {
-            owners,
-            rank: layout.local_rank(),
-        };
+        let owners = cut.owners;
         agree(
             layout,
             if self.charges.len() == self.patch.cells.len()
@@ -452,6 +450,7 @@ mod tests {
             );
             assert_eq!(cost, observed);
             assert_eq!(audit.owned_cells, n);
+            assert_eq!(audit.local_clip_bytes, observed.bytes);
             assert_eq!(audit.published_faces, full.geometry().faces().len());
             assert_eq!((audit.imported_bytes, audit.imported_clips), (0, 0));
             assert!(audit.published_bytes > 0 && !audit.wide_retry);

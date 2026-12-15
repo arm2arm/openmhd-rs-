@@ -166,14 +166,15 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
             return Err("wrong local pairing totals".into());
         }
         println!(
-            "PAIRED {rank} {} {} {} {} {} {} {}",
+            "PAIRED {rank} {} {} {} {} {} {} {} {}",
             r.imported_clips,
             r.certificate_bytes,
             r.moment_bytes,
             r.published_faces,
             r.published_bytes,
             r.imported_bytes,
-            u8::from(r.wide_retry)
+            u8::from(r.wide_retry),
+            r.local_clip_bytes
         );
     }
     println!(

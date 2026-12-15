@@ -463,7 +463,7 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         return Err("invalid paired endpoint counts".into());
                     }
                     eprintln!(
-                        "PAIRING {rank} {step} {} {} {} {} {} {} {} {} {} {}",
+                        "PAIRING {rank} {step} {} {} {} {} {} {} {} {} {} {} {}",
                         a.owned_cells,
                         a.incident_faces,
                         a.imported_clips,
@@ -473,7 +473,8 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         a.published_bytes,
                         a.imported_bytes,
                         u8::from(a.wide_retry),
-                        p.clipping.bytes
+                        p.clipping.bytes,
+                        a.local_clip_bytes
                     );
                 }
                 let [checked, extra] = p.mean_rows;
