@@ -51,6 +51,17 @@ closes the independent exposure check for this one 69-cell path. Keep
 the three refinement histories and the original decision. Larger
 irregular meshes with repeated changes need new independent witnesses.
 
+## Mixed-clock volume sweeps, 15 December 2026 UTC
+
+The opt-in [distributed volume solve](../benchmarks/m4/moving-bins/owners/scaling/compact/DYADIC.md)
+at `5eab34d728` matched serial for 16 ticks on each of two fixtures
+and a pending restart from two ranks to four. It uses the original
+incidence guard at every drift and retains the native checkpoint format.
+Keep the defaults. Measure the accepted epoch and synchronized state
+separately before replacing the remaining replicated stages. Require
+the same every-tick comparison, pending restart and three independent
+wave divergence diagnostics. M3 remains open.
+
 ## Row and transpose exchanges, 14 December 2026 UTC
 
 The opt-in [projection exchange](../benchmarks/m4/moving-bins/owners/scaling/peers/README.md)
