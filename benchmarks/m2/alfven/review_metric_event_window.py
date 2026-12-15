@@ -151,8 +151,9 @@ def measure_snapshot_group(requests, workers):
 
 def measure_snapshot(body, origin, velocity, step, physical_time, parallel, workers, baseline=None, scales=None,
                      *, n=8, anchor=None, boost=(0., 0., 0.), once_rounded=False, round_primary=False,
-                     vertex_supports=None):
-    if boost == (0., 0., 0.) and not once_rounded and not round_primary and vertex_supports is None:
+                     vertex_supports=None, projected_initial=False):
+    if (boost == (0., 0., 0.) and not once_rounded and not round_primary
+            and vertex_supports is None and not projected_initial):
         request = SnapshotRequest(body, origin, velocity, step, physical_time, parallel, baseline, scales, n, anchor)
         return measure_snapshot_group([request], workers)[0]
     # Boosted and rounded-chart B01 windows keep their reviewed single-snapshot path.
@@ -180,7 +181,8 @@ def measure_snapshot(body, origin, velocity, step, physical_time, parallel, work
         areas[key] = weight
 
     report = snapshot(stream, geometry, workers, step, physical_time, parallel, baseline, scales,
-                      observe_face=exact_face, boost=boost, next_supports=next_supports)
+                      observe_face=exact_face, boost=boost, next_supports=next_supports,
+                      projected_initial=projected_initial)
     require(not stream.line() and len(areas) == report["faces"] and report["gas_budget"] <= BUDGET_LIMIT
             and report["scaled_mean_drift"] <= MEAN_LIMIT
             and min(report["minimum_pressure"], report["minimum_density"]) > 0, "independent window endpoint gates")
