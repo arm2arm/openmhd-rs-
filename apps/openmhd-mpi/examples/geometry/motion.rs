@@ -7,7 +7,7 @@ use std::collections::BTreeMap;
 
 const BOOST: [f64; 3] = [0.5, -0.25, 0.125];
 
-fn field(id: CellId, mode: u8) -> [f64; 3] {
+pub(super) fn field(id: CellId, mode: u8) -> [f64; 3] {
     let i = id.entity().counter();
     std::array::from_fn(|k| {
         let v = (((i + 1) * [17, 23, 29][k]) % 61) as f64 / 256. - 30. / 256.;

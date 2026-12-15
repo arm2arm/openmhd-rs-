@@ -31,13 +31,78 @@ fn compare(n: usize, shear: bool) {
         .collect();
     let owners = vec![0; sites.len()];
     let dt = 1. / 16.;
-    let build = |s: &[Generator3]| HalfSpaceOracle3::build_supported_periodic(domain, s).unwrap();
+    let build = |s: &[Generator3]| {
+        HalfSpaceOracle3::build_supported_owned_periodic(domain, s, &owners, &layout, None)
+            .unwrap()
+            .0
+    };
     let a = build(&sites);
     let next = generator_endpoints3(a.geometry(), &velocity, dt).unwrap();
     let b = build(&next);
     let (a, b) = (a.geometry(), b.geometry());
     let r0 = prescribed_motion_rates3(a, &velocity, [0.; 3]).unwrap();
     let r1 = prescribed_motion_rates3(b, &velocity, [0.; 3]).unwrap();
+    // The full and local product paths must agree exactly. Independent
+    // all-pairs clipping rounds a rectangle via a different arithmetic path.
+    // Keep the 6³ all-pairs check on the large campaign, and 3³ in normal CI.
+    if n == 3 || (n == 6 && cfg!(feature = "large-geometry-budget")) {
+        let independent =
+            |s: &[Generator3]| HalfSpaceOracle3::build_supported_periodic(domain, s).unwrap();
+        let start = independent(&sites);
+        let end = independent(&next);
+        let (g, h) = (start.geometry(), end.geometry());
+        let w0 = prescribed_motion_rates3(g, &velocity, [0.; 3]).unwrap();
+        let w1 = prescribed_motion_rates3(h, &velocity, [0.; 3]).unwrap();
+        let mut max_area = 0_f64;
+        let mut max_flux = 0_f64;
+        for (u, w, v, z) in [(a, &r0, g, &w0), (b, &r1, h, &w1)] {
+            assert_eq!(u.faces().len(), v.faces().len());
+            for (j, (f, k)) in u.faces().iter().zip(v.faces()).enumerate() {
+                let left = w.face(u.face_ref(j).unwrap()).unwrap();
+                let right = z.face(v.face_ref(j).unwrap()).unwrap();
+                assert_eq!(f.key, k.key);
+                assert_eq!(left.normal_speed, right.normal_speed);
+                assert_eq!(
+                    left.volume_flux.to_bits(),
+                    (f.area * right.normal_speed).to_bits()
+                );
+                assert_eq!(
+                    right.volume_flux.to_bits(),
+                    (k.area * left.normal_speed).to_bits()
+                );
+                max_area = max_area.max((f.area - k.area).abs() / f.area);
+                max_flux = max_flux
+                    .max((left.volume_flux - right.volume_flux).abs() * dt * sites.len() as f64);
+            }
+        }
+        let mut max_sweep = 0_f64;
+        let mut raw_bits = 0;
+        for (lhs, rhs) in [
+            (
+                SharedSweeps3::euler(a, &r0, b, dt),
+                SharedSweeps3::euler(g, &w0, h, dt),
+            ),
+            (
+                SharedSweeps3::heun(a, &r0, b, &r1, dt),
+                SharedSweeps3::heun(g, &w0, h, &w1, dt),
+            ),
+        ] {
+            let (lhs, rhs) = (lhs.unwrap(), rhs.unwrap());
+            assert!(rhs.max_corrected_relative_defect <= 1e-12);
+            for (key, f) in lhs.faces() {
+                let k = rhs.faces()[key];
+                raw_bits += usize::from(f.raw.to_bits() != k.raw.to_bits());
+                max_sweep = max_sweep.max(
+                    ((f.raw + f.correction) - (k.raw + k.correction)).abs() * sites.len() as f64,
+                );
+            }
+        }
+        eprintln!(
+            "independent {n} area {max_area:e} flux {max_flux:e} swept {max_sweep:e} unequal_raw {raw_bits}"
+        );
+        assert!(max_area <= 8. * f64::EPSILON && max_flux <= 8. * f64::EPSILON);
+        assert!(max_sweep <= 1e-12);
+    }
     let local = |s: &[Generator3]| {
         HalfSpaceOracle3::build_local_supported_periodic(domain, s, &owners, &layout, None)
             .unwrap()
@@ -139,4 +204,9 @@ fn changing_product_faces_reproduce_dense_reference() {
 #[test]
 fn moving_cartesian_planes_use_distributed_iterative_path() {
     compare(6, false);
+}
+
+#[test]
+fn non_dyadic_face_areas_are_checked_against_independent_clips() {
+    compare(3, false);
 }

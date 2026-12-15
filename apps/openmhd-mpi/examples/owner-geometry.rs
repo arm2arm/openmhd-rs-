@@ -15,6 +15,8 @@ use std::{collections::BTreeMap, num::NonZeroUsize, time::Instant};
 mod fixture;
 #[path = "geometry/motion.rs"]
 mod motion;
+#[path = "geometry/sweep.rs"]
+mod sweep;
 
 fn compare(
     patch: &LocalSupportedGeometry3,
@@ -77,9 +79,10 @@ fn compare(
 
 fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let rates = args.last().is_some_and(|s| s == "rates");
+    let sweeps = args.last().is_some_and(|s| s == "sweeps");
+    let rates = sweeps || args.last().is_some_and(|s| s == "rates");
     let [kind, side, threads] = &args[..args.len() - usize::from(rates)] else {
-        return Err("expected irregular|product side workers [rates]".into());
+        return Err("expected irregular|product side workers [rates|sweeps]".into());
     };
     let workers = threads.parse::<NonZeroUsize>().map_err(|e| e.to_string())?;
     let layout =
@@ -160,6 +163,9 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     }
     if rates {
         motion::check(&patch, full.geometry(), &owners, &layout)?;
+    }
+    if sweeps {
+        sweep::check(&patch, full.geometry(), &owners, &layout, n)?;
     }
     layout.agree(b"checked local supported geometry")?;
     println!(
