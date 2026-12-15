@@ -61,7 +61,7 @@ def render(folder, output):
         values = [100.*max(frame[i][ERROR] for frame in group) for i in range(len(x))]
         a.plot(x, values, color=color, lw=2.4, label=wave.capitalize())
         a.plot(x[-1], values[-1], "o", ms=5, color=color)
-        a.annotate(f"{values[-1]:.2f}%", (x[-1], values[-1]), xytext=(-3, 11),
+        a.annotate(f"{values[-1]:.2f}%", (x[-1], values[-1]), xytext=(-3, 11 if wave == 'standing' else 24),
                    textcoords="offset points", color=color, ha="right", weight="bold")
         for op, style, text in zip(OPERATORS, styles, ("Cell LS", "Face mean", "Limited face")):
             peaks = [1000.*max(frame[i]["divergence_rms"][op] for frame in group) for i in range(len(x))]
