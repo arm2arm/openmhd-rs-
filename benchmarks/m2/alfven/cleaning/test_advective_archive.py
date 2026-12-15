@@ -1,8 +1,9 @@
 """Mutation tests for the portable rate reduction. Uses Python 3.10+."""
 from copy import deepcopy
 import unittest
+import json
 
-from advective_archive import BOUNDS, CONTROLS, LIMIT, check_rows
+from advective_archive import ARCHIVE, BOUNDS, CONTROLS, LIMIT, check_rows, review
 
 
 class RateTests(unittest.TestCase):
@@ -20,6 +21,14 @@ class RateTests(unittest.TestCase):
         self.assertEqual(summary["stages"], 2)
         self.assertEqual(summary["sensitive_stages"]["omit_gradient"], 1)
         self.assertEqual(summary["sensitive_stages"]["omit_reference"], 0)
+
+    def test_six_original_trajectories(self):
+        result = review(ARCHIVE)
+        self.assertEqual(result, json.loads((ARCHIVE/"verification.json").read_bytes()))
+        self.assertEqual((result["intervals"], result["cell_stages"]), (1540, 1576960))
+        self.assertEqual(result["sensitive_stages"],
+                         dict(omit_gradient=3080, reverse_distortion=3080, transpose=3080, omit_reference=2052))
+        self.assertFalse(result["full_period"])
 
     def test_refuse_mutated_ledger(self):
         for key, value in (("last", 4), ("first", False), ("predictor", -1.),
