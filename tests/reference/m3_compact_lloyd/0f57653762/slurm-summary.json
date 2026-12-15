@@ -1,0 +1,81 @@
+{
+  "gas": {
+    "serial": {
+      "advance": 130.031192857,
+      "received_bytes": 0,
+      "max_rows": 64,
+      "halo_bytes": 0
+    }
+  },
+  "s8": {
+    "serial": {
+      "advance": 5.469539372,
+      "received_bytes": 0,
+      "max_rows": 512,
+      "halo_bytes": 0
+    }
+  },
+  "prefix": {
+    "prefix": {
+      "advance": 13.925937696,
+      "received_bytes": 801468,
+      "max_rows": 64,
+      "halo_bytes": 6144,
+      "prediction_bytes": 110032,
+      "motion_s": 2.039278327,
+      "wall_s": 18.204084308992606
+    }
+  },
+  "restart": {
+    "restart": {
+      "advance": 21.528455606,
+      "received_bytes": 11581448,
+      "max_rows": 64,
+      "halo_bytes": 92160,
+      "prediction_bytes": 990576,
+      "motion_s": 2.637691207,
+      "wall_s": 55.86779768600536,
+      "pending": 32
+    }
+  },
+  "irregular": {
+    "sync": {
+      "advance": 29.193031982,
+      "received_bytes": 14397732,
+      "max_rows": 64,
+      "halo_bytes": 110592,
+      "prediction_bytes": 2410560,
+      "motion_s": 3.8161292169999994,
+      "wall_s": 34.2746081790101
+    },
+    "compact": {
+      "advance": 27.108540658,
+      "received_bytes": 13307940,
+      "max_rows": 64,
+      "halo_bytes": 110592,
+      "prediction_bytes": 1320768,
+      "motion_s": 4.236078613,
+      "wall_s": 32.01332271499268
+    }
+  },
+  "small": {
+    "compact": {
+      "advance": 5.530737665,
+      "received_bytes": 140145396,
+      "max_rows": 512,
+      "halo_bytes": 876384,
+      "prediction_bytes": 0,
+      "motion_s": 0.000560897,
+      "wall_s": 9.553329422997194
+    },
+    "sync": {
+      "advance": 5.298101967,
+      "received_bytes": 140145396,
+      "max_rows": 512,
+      "halo_bytes": 876384,
+      "prediction_bytes": 0,
+      "motion_s": 0.00057279,
+      "wall_s": 9.349257538997335
+    }
+  }
+}

@@ -91,7 +91,27 @@ def summarize(jobs):
 
 
 def archived():
-    return json.loads(gzip.decompress((REFERENCE/"slurm.json.gz").read_bytes()))
+    checks = REFERENCE/"checks.json"
+    require(sha(checks) == "29978217b34f4ad388f766fbc1799d166e560c13229655741678c5be4a38d668",
+            "build receipt")
+    proof = json.loads(checks.read_bytes())
+    for name, digest in {**proof["pins"], "release.json": proof["release"]}.items():
+        require(sha(REFERENCE/name) == digest, "changed " + name)
+    jobs = json.loads(gzip.decompress((REFERENCE/"slurm.json.gz").read_bytes()))
+    native = json.loads((REFERENCE/"verified.json").read_bytes())
+    motion = json.loads((REFERENCE/"release.json").read_bytes())
+    require(proof["source"] == native["revision"] == motion["source"] == SOURCE
+            and native["driver"] == jobs["gas"]["binary"]
+            and native["faults"] == jobs["direct"]["binary"]
+            and native["tests"] == {"library": 198, "mesh": 5, "mpi-tests": 28}
+            and native["strict_library"] is False and native["new_warnings"] == 0,
+            "changed native scope")
+    require((proof["passed"], proof["failed"], proof["ignored"]) == (961, 0, 10)
+            and all(c["status"] == 0 for c in proof["commands"])
+            and motion["passed"] is True and len(motion["cases"]) == 10
+            and len({c["workflow"] for c in motion["cases"].values()}) == 10
+            and motion["orders"] == dict(periodic=[2.]*3, bounded=[2.]*3), "release scope")
+    return jobs
 
 
 if __name__ == "__main__":
