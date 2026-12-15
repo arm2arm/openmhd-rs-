@@ -59,3 +59,26 @@ cargo build --locked --release -p mhd-vector-pot --example m2c-alfven \
     --features rounded-unit-periodic-chart,portable-norm
 ./m2c-alfven metric-event-split-resolved-limiters-step "$wave" catalog.txt 4 128 8 "$boost"
 ```
+
+## First result and follow-up
+
+The norm-only trial `ec1d9217c16924d22144b6d2594388970e9c04b3`
+used the same executable on both systems. Three complete streams
+matched. In the unboosted travelling case the only differences were
+four analytic reference values across three final cells. Three were
+reference momentum components with maximum absolute difference below
+2.712 × 10⁻²⁰. One was a reference potential component differing by
+one binary64 step. All evolved state and face ledger words matched.
+The complete-output criterion failed, so this build did not advance
+to the checkpoint comparison.
+
+Repeat all four cases with `rounded-unit-periodic-chart,portable-wave`.
+The additional opt-in feature selects the same pinned library for
+the sine and cosine of a periodic phase, both at the cell centroid
+and in the Fourier integral. It includes `portable-norm`. Retain
+the same phases, coefficients, tetrahedron quadrature and initial
+conditions. Check constant phases, negative turns, periodic offsets
+and the existing independent oblique-wave tests. Keep the identical
+complete-output criterion and every original result. A new successful
+run qualifies only this arithmetic configuration for the subsequent
+checkpoint test.

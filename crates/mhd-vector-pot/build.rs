@@ -58,6 +58,7 @@ fn main() {
         "CARGO_CFG_TARGET_FEATURE",
         "CARGO_CFG_TARGET_ENDIAN",
         "CARGO_FEATURE_PORTABLE_NORM",
+        "CARGO_FEATURE_PORTABLE_WAVE",
         "CARGO_CFG_TARGET_POINTER_WIDTH",
     ] {
         println!("cargo:rerun-if-env-changed={key}");

@@ -498,6 +498,7 @@ name = "mhd-vector-pot"
 version = "0.1.0"
 dependencies = [
  "faer",
+ "libm",
  "mhd-core",
  "mhd-io",
  "moving-mesh",
