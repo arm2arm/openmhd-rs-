@@ -37,6 +37,15 @@ of four on every halving and reached 5.961e−8 or less. The rigid
 and integer turns and reported zero total-volume error. These are
 prescribed mesh-motion tests. Coupled field accuracy is a separate gate.
 
+The [integer-bound comparison](../alfven/INTEGER_BOUNDS.md) on
+`31370414` repeated all ten release cases in independent REANA workflows
+with one CPU and 3 GiB each. The [measured values and workflow
+identities](../../../tests/reference/m2_prescribed_motion/release-31370414/verification.json)
+are accompanied by compressed output from each exact selection.
+Every test line through the pass counts agreed with `508ca553`.
+The two derivative series again gave order 2.00 on every refinement,
+and both translations had zero volume closure error.
+
 ## M02 periodic shear
 
 Six trajectories cover $4^3$ and $8^3$ cells with 10, 20 and 40 intervals through $t=0.1$. Each initially regular generator keeps its original velocity $0.05(\sin 2\pi y_0,\sin 2\pi z_0,\sin 2\pi x_0)$. The native uses the symmetrically rounded sine values of the cell-center planes. Endpoints are formed from the same original positions at $t_j=j/(10\,n_{\rm steps})$. Equal times on different ladders therefore select the same original trajectory. Every endpoint rebuilds the native periodic tessellation.
