@@ -41,6 +41,13 @@ pub struct LloydStep3 {
 pub struct LloydCentroids3 {
     pub(super) rows: Vec<(Generator3, Vec3)>,
 }
+impl LloydCentroids3 {
+    /// Generators and checked centroid offsets in persistent-ID order.
+    pub fn rows(&self) -> &[(Generator3, Vec3)] {
+        &self.rows
+    }
+}
+
 impl From<&ValidatedGeometry3> for LloydCentroids3 {
     fn from(g: &ValidatedGeometry3) -> Self {
         Self {
