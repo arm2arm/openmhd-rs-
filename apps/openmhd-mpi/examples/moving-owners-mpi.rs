@@ -79,6 +79,11 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         return Err("--local-sweeps requires --peers and --local-lloyd".into());
     }
     let args = if local_sweeps { &args[1..] } else { args };
+    let incident_supports = args.first().is_some_and(|s| s == "--incident-supports");
+    if incident_supports && !local_sweeps {
+        return Err("--incident-supports requires --local-sweeps".into());
+    }
+    let args = if incident_supports { &args[1..] } else { args };
     if clip && (layout.is_none() || args.get(5).map(String::as_str) != Some("assembly")) {
         return Err(
             "--clip, --window, --fits, --linear, --potential and --peers require the MPI assembly comparison".into(),
@@ -205,6 +210,9 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             run.distribute_assembly_work(l, policy.ok_or("missing work policy")?)?,
         )),
         Some(l) if assembly => Driver::Parallel(Box::new(run.distribute_assembly(l, policy)?)),
+        Some(l) if incident_supports => {
+            Driver::Parallel(Box::new(run.distribute_incident_supports(l, policy)?))
+        }
         Some(l) if local_sweeps => {
             Driver::Parallel(Box::new(run.distribute_local_sweeps(l, policy)?))
         }
@@ -343,6 +351,31 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
                 p.path_proof.as_secs_f64()
             );
             if local_sweeps && p.cells > 0 {
+                if incident_supports {
+                    let expected = if p.incident_supports {
+                        p.sweep_faces
+                    } else {
+                        p.sweep_global
+                    };
+                    if (p.incident_supports && report.event.synchronized)
+                        || p.support_faces != expected
+                        || p.polygon_rates != expected
+                        || p.support_vertices < 3 * expected
+                        || p.support_planes < 3 * p.support_vertices
+                    {
+                        return Err("invalid support census".into());
+                    }
+                    eprintln!(
+                        "SUPPORTS {rank} {step} {} {} {} {} {} {} {}",
+                        u8::from(p.incident_supports),
+                        p.support_faces,
+                        p.support_vertices,
+                        p.support_planes,
+                        p.polygon_rates,
+                        p.sweep_faces,
+                        p.sweep_global
+                    );
+                }
                 if p.sweep_producers > p.sweep_faces
                     || p.sweep_faces > p.sweep_global
                     || p.sweep_global == 0

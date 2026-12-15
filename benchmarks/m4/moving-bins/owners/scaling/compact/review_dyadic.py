@@ -4,10 +4,10 @@ import json
 from pathlib import Path
 import sys
 
-from dyadic import CASES, ORDER, SOURCE, capture, require, sha, summarize
+from dyadic import CASES, ORDER, SOURCE, SUPPORT_SOURCE, capture, require, sha, summarize
 
 
-def collect(base):
+def collect(base, revision=SOURCE):
     jobs = {}
     build = int((base/"build.job").read_text())
     for line in (base/"dyadic.jobs").read_text().splitlines():
@@ -18,7 +18,7 @@ def collect(base):
         folder = base/f"dyadic-{job}"
         run = json.loads((folder/"run.json").read_bytes())
         require(run["job"] == int(job) and run["case"] == case and run["binary"] == sha(base/"driver")
-                and run["affinity"] == sha(base/"affinity.py") and run["source"] == SOURCE
+                and run["affinity"] == sha(base/"affinity.py") and run["source"] == revision
                 and run["toolchain"] == (base/"toolchain").read_text().splitlines(), "job identity")
         expected = [build] if CASES[case][1] == 1 else [run["serial"]]
         if case == "restart":
@@ -40,8 +40,10 @@ def main():
     source, out = map(Path, sys.argv[1:])
     runner = sha(Path(__file__).with_name("dyadic.py"))
     require(runner == sha(source/"dyadic.py"), "different runner")
-    runs = collect(source)
-    summary = summarize(runs, runner)
+    revision = (source/"revision").read_text().strip()
+    require(revision in (SOURCE, SUPPORT_SOURCE), "unexpected solver")
+    runs = collect(source, revision)
+    summary = summarize(runs, runner, revision)
     out.mkdir()
     raw = json.dumps(runs, allow_nan=False, separators=(",", ":")).encode()
     (out/"runs.json.gz").write_bytes(gzip.compress(raw, mtime=0))

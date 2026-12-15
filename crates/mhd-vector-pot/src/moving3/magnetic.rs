@@ -26,7 +26,11 @@ impl MagneticStage {
         ids: &[usize],
         field: SharedFaceCurl3,
     ) -> Result<Self> {
-        let rates = PrescribedPolygonRates3::build(support, velocity)?;
+        let rates = if support.support_ordinals().is_some() {
+            PrescribedPolygonRates3::build_incident(support, velocity)?
+        } else {
+            PrescribedPolygonRates3::build(support, velocity)?
+        };
         let op = MovingSharedFaceCurl3::assemble_local(support, &rates, ids, field)?;
         Ok(Self {
             curl: Curl::Quadratic(op),

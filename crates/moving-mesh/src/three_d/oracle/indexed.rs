@@ -518,6 +518,7 @@ impl HalfSpaceOracle3 {
         Ok(SupportedGeometry3 {
             geometry,
             support,
+            support_ordinals: None,
             cartesian_product: false,
         })
     }

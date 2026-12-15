@@ -409,6 +409,49 @@ fn incident_sweeps_survive_pending_restart_with_and_without_profiling() -> Resul
 }
 
 #[test]
+fn incident_supports_match_serial_through_close_and_restart() -> Result<()> {
+    use parallel::layout::LocalLayout;
+    let layout = LocalLayout(NonZeroUsize::MIN);
+    let mut serial = mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT)?;
+    let start = serial.checkpoint_bytes(b"supports")?;
+    let mut owned = MovingSteps3::from_checkpoint(&start)?
+        .0
+        .distribute_incident_supports(&layout, None)?;
+    let mut resumed = false;
+    let mut closed = false;
+    while !serial.is_finished() {
+        let expected = serial.advance()?;
+        let (step, p) = owned.advance_profiled(None)?;
+        assert_eq!(step, expected);
+        assert_eq!(p.incident_supports, !step.event.synchronized);
+        assert_eq!((p.support_faces, p.polygon_rates), (192, 192));
+        assert_eq!(p.support_vertices, 4 * 192);
+        assert_eq!(p.support_planes, 7 * 4 * 192);
+        let b = serial.checkpoint_bytes(b"supports")?;
+        assert_eq!(owned.checkpoint_bytes(b"supports")?, b);
+        if !resumed && serial.pending_cells() > 0 {
+            owned = MovingSteps3::from_checkpoint(&b)?
+                .0
+                .distribute_incident_supports(&layout, None)?;
+            resumed = true;
+        }
+        closed |= step.event.synchronized;
+    }
+    assert!(resumed && closed && owned.is_finished());
+    let mut direct = MovingSteps3::from_checkpoint(&start)?
+        .0
+        .distribute_incident_supports(&layout, None)?;
+    while !direct.is_finished() {
+        direct.advance()?;
+    }
+    assert_eq!(
+        direct.checkpoint_bytes(b"supports")?,
+        serial.checkpoint_bytes(b"supports")?
+    );
+    Ok(())
+}
+
+#[test]
 fn retained_cuts_follow_complete_windows_and_restart_without_rank_state() -> Result<()> {
     use parallel::layout::LocalLayout;
     let layout = LocalLayout(NonZeroUsize::new(2).unwrap());

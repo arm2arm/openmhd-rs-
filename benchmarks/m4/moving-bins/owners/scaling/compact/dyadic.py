@@ -11,6 +11,7 @@ from compact_run import CASES, capture as basic, measure, require, sha
 from review_compact import resumed
 
 SOURCE = "5eab34d728b72641e19dcdc281216a27bcf7d9e6"
+SUPPORT_SOURCE = "b67b59d9ca78d0e652088079f446a4f02f618a81"
 ORDER = {"gas": ["serial"], "s8": ["serial"], "prefix": ["prefix"], "restart": ["restart"],
          "irregular": ["shared", "incident"], "small": ["incident", "shared"]}
 
@@ -18,16 +19,43 @@ ORDER = {"gas": ["serial"], "s8": ["serial"], "prefix": ["prefix"], "restart": [
 def capture(folder, tag, rank, nodes):
     report = basic(folder, tag, rank, nodes)
     lines = (folder/f"{tag}-{rank}.log").read_text().splitlines()
-    report["diagnostics"].extend(v for v in lines if v.startswith("SWEEPS "))
+    report["diagnostics"].extend(v for v in lines if v.startswith(("SWEEPS ", "SUPPORTS ")))
     return report
 
 
-def check(case, tag, part):
+def check_supports(tag, part, inventory, ticks, item):
+    """Cross-check retained polygon counts with independently routed sweep faces."""
+    enabled = tag not in ("serial", "shared")
+    totals = []
+    for rank, record in enumerate(part["reports"]):
+        rows = [s.split() for s in record["diagnostics"] if s.startswith("SUPPORTS ")]
+        require(len(rows) == (len(ticks) if enabled else 0), "support clock")
+        count = [0]*5
+        for t, row in enumerate(rows, 1):
+            require(len(row) == 10 and row[:3] == ["SUPPORTS", str(rank), str(t)], "support step")
+            cut, faces, vertices, planes, rates, here, full = map(int, row[3:])
+            require((here, full) == inventory[rank][t-1][:3:2], "support routing")
+            require(cut == int(ticks[t-1][1] != ticks[t-1][2]), "support close")
+            require(faces == rates == (here if cut else full), "support coverage")
+            require(vertices >= 3*faces and planes >= 3*vertices, "support inventory")
+            if full == 1536:
+                require(vertices == 4*faces and planes == 7*vertices, "product vertex contacts")
+            for j, value in enumerate((cut, faces, vertices, planes, rates)):
+                count[j] += value
+        totals.append(count)
+    if enabled:
+        item["mixed_ticks"] = totals[0][0]
+        for j, field in enumerate(("support_faces", "vertices", "planes", "polygon_rates"), 1):
+            item[field] = [row[j] for row in totals]
+        require(max(item["polygon_rates"]) < item["swept"], "no reduction in derivative storage")
+
+
+def check(case, tag, part, supports=False):
     require(tag in ORDER[case], "wrong variant")
     # Both MPI variants use the exact same cuts, prediction and owner proofs.
     name = "local" if tag in ("shared", "incident") else tag
     trace, cuts, item = measure(case, name, part, local=True)
-    enabled = tag not in ("serial", "shared")
+    enabled = tag != "serial" and (supports or tag != "shared")
     ticks = len(trace[0])
     inventory = []
     for rank, record in enumerate(part["reports"]):
@@ -56,6 +84,8 @@ def check(case, tag, part):
         item["retained"] = [sum(x[0] for x in rank) for rank in inventory]
         item["sweep_ns"] = max(sum(x[3] for x in rank) for rank in inventory)
         require(max(item["retained"]) < item["swept"], "no reduction in sweep storage")
+    if supports:
+        check_supports(tag, part, inventory, trace[0], item)
     if case == "restart":
         item["pending"] = resumed(part)
         require(item["pending"] == 32, "wrong pending count")
@@ -67,6 +97,9 @@ def compare(case, results):
     if len(results) == 2:
         (x, a, old), (y, b, new) = [results[t] for t in ("shared", "incident")]
         require(x == y, "different sweep trajectory")
+        if "swept" in old:
+            require(old["retained"] == new["retained"] and old["swept"] == new["swept"],
+                    "different sweep ownership")
         # Extra communications change the row count, not the cut or fits.
         require(a[1:] == b[1:] and [row[:-1] for row in a[0]] == [row[:-1] for row in b[0]],
                 "different placement, drift or predictor")
@@ -76,7 +109,8 @@ def compare(case, results):
     return {tag: r[2] for tag, r in results.items()}
 
 
-def summarize(jobs, runner):
+def summarize(jobs, runner, source=SOURCE):
+    require(source in (SOURCE, SUPPORT_SOURCE), "unknown study")
     require(set(jobs) == set(ORDER) and len({j["job"] for j in jobs.values()}) == len(ORDER),
             "job coverage")
     common = jobs["gas"]
@@ -86,7 +120,7 @@ def summarize(jobs, runner):
     for case in ORDER:
         report = jobs[case]
         side, ranks, _ = CASES[case]
-        require(report["source"] == SOURCE and report["case"] == case and report["side"] == side
+        require(report["source"] == source and report["case"] == case and report["side"] == side
                 and report["runner"] == runner and all(report[k] == common[k] for k in
                 ("toolchain", "binary", "affinity")), "source, runner or executable")
         if ranks > 1:
@@ -95,7 +129,7 @@ def summarize(jobs, runner):
             require(report["prefix"] == jobs["prefix"]["job"], "restart parent")
         results = {}
         for tag, part in report["runs"].items():
-            results[tag] = check(case, tag, part)
+            results[tag] = check(case, tag, part, source == SUPPORT_SOURCE)
             trace = results[tag][0]
             if ranks == 1:
                 serial[side] = trace
@@ -124,7 +158,8 @@ def main():
     report = dict(job=job, case=case, side=side, source=(base/"revision").read_text().strip(),
                   binary=sha(base/"driver"), toolchain=(base/"toolchain").read_text().splitlines(),
                   runner=sha(Path(__file__)), affinity=sha(base/"affinity.py"), runs={})
-    require(report["source"] == SOURCE, "unexpected solver")
+    require(report["source"] in (SOURCE, SUPPORT_SOURCE), "unexpected solver")
+    supports = report["source"] == SUPPORT_SOURCE
 
     def reference(key, tag):
         path = Path(parents.pop(0)).resolve()
@@ -133,7 +168,7 @@ def main():
                 "affinity", "toolchain")) and proof["case"] == key and
                 proof["runs"][tag]["checkpoint"] == sha(path/tag), "reference mismatch")
         report[tag] = proof["job"]
-        return path/tag, check(key, tag, proof["runs"][tag])[0]
+        return path/tag, check(key, tag, proof["runs"][tag], supports)[0]
 
     seed = "new"
     if not serial:
@@ -158,8 +193,10 @@ def main():
             args.append("--scaling")
         if not serial:
             args.extend(["--peers", "--sync-rows", "--compact-lloyd", "--owner-proofs", "--local-lloyd"])
-            if tag != "shared":
+            if supports or tag != "shared":
                 args.append("--local-sweeps")
+            if supports and tag != "shared":
+                args.append("--incident-supports")
         args += ["wave" if side != 4 else "irregular", "switch" if side != 4 else "mixed", seed,
                  "pending" if tag == "prefix" else "end", tag, "forced" if serial else "assembly"]
         start = time.monotonic()
@@ -168,7 +205,7 @@ def main():
         part = dict(ranks=ranks, threads=workers, policy="forced" if serial else "assembly",
                     checkpoint=sha(out/tag), seconds=seconds,
                     reports=[capture(out, tag, i, hosts) for i in range(ranks)])
-        results[tag] = check(case, tag, part)
+        results[tag] = check(case, tag, part, supports)
         trace = results[tag][0]
         if not serial:
             require(trace == expected, "different serial trace")

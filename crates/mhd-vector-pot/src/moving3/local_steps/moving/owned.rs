@@ -17,7 +17,7 @@ use parallel::{
 };
 use stage::routing::{Delivery, Incident, Transport};
 
-type SweepAdapter<L> = fn(&L) -> &dyn metric::SweepTransport;
+type SweepAdapter<L> = (fn(&L) -> &dyn metric::SweepTransport, bool);
 
 /// A collective session. All ranks call the same methods in the same order.
 /// The layout is borrowed so a pending ledger cannot be accidentally used
@@ -531,7 +531,25 @@ impl MovingSteps3 {
             true,
             Delivery::LocalLloyd,
             Charge::Closes,
-            Some(|l| l),
+            Some((|l| l, false)),
+        )
+    }
+
+    /// Keep exact vertex supports and differentiated polygons only on
+    /// incident ranks for mixed topological stages. Common endpoints and
+    /// full-stencil methods keep the complete catalogue.
+    pub fn distribute_incident_supports<L: parallel::reduction::Reductions>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter_with_charge(
+            layout,
+            policy,
+            true,
+            Delivery::LocalLloyd,
+            Charge::Closes,
+            Some((|l| l, true)),
         )
     }
 
@@ -557,6 +575,7 @@ impl MovingSteps3 {
         let mut setup = Encoder::new();
         setup.boolean(routed);
         setup.boolean(sweep_transport.is_some());
+        setup.boolean(sweep_transport.is_some_and(|(_, cut)| cut));
         if sweep_transport.is_some() {
             setup.boolean(layout.peer_halos());
         }
@@ -632,7 +651,8 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
 
     pub fn advance(&mut self) -> Result<MovingEvent3> {
         let mut work = Work {
-            sweeps: self.sweep_transport.map(|adapt| adapt(self.layout)),
+            sweeps: self.sweep_transport.map(|(adapt, _)| adapt(self.layout)),
+            incident_supports: self.sweep_transport.is_some_and(|(_, cut)| cut),
             ..Work::default()
         };
         self.advance_using(&mut work)
@@ -646,7 +666,8 @@ impl<L: Layout> DistributedMovingSteps3<'_, L> {
     ) -> Result<(MovingEvent3, MovingProfile3)> {
         let mut work = Work {
             team,
-            sweeps: self.sweep_transport.map(|adapt| adapt(self.layout)),
+            sweeps: self.sweep_transport.map(|(adapt, _)| adapt(self.layout)),
+            incident_supports: self.sweep_transport.is_some_and(|(_, cut)| cut),
             profile: Some(MovingProfile3::default()),
         };
         let event = self.advance_using(&mut work)?;

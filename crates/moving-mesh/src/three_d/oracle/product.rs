@@ -169,6 +169,7 @@ impl Product {
         i: usize,
         axis: usize,
         sites: &[Generator3],
+        cut: Option<SupportCut<'_>>,
     ) -> Result<(SharedFace3, FaceVertexSupports3)> {
         let mut step = [0; 3];
         step[axis] = 1;
@@ -187,14 +188,17 @@ impl Product {
         let mut center = bounds.map(Interval::center);
         center[axis] = bounds[axis].end(side);
         let mut polygon = Vec::with_capacity(4);
-        let mut support = Vec::with_capacity(4);
+        let keep = cut.is_none_or(|c| c.incident(left, right));
+        let mut support = Vec::with_capacity(if keep { 4 } else { 0 });
         for (sb, sc) in [(-1, -1), (1, -1), (1, 1), (-1, 1)] {
             let mut corner = [0; 3];
             corner[axis] = side;
             corner[b] = sb;
             corner[c] = sc * side;
             polygon.push(array::from_fn(|k| bounds[k].end(corner[k])));
-            support.push(self.vertex_support(left, corner));
+            if keep {
+                support.push(self.vertex_support(left, corner));
+            }
         }
         let mut covariance = [[0.; 3]; 3];
         for k in [b, c] {
@@ -240,6 +244,14 @@ impl HalfSpaceOracle3 {
         domain: Domain3,
         sites: &[Generator3],
     ) -> Result<Option<SupportedGeometry3>> {
+        Self::product_with_support(domain, sites, None)
+    }
+
+    pub(super) fn product_with_support(
+        domain: Domain3,
+        sites: &[Generator3],
+        cut: Option<SupportCut<'_>>,
+    ) -> Result<Option<SupportedGeometry3>> {
         if domain.boundary != Boundary3::Periodic {
             return Err(GeometryError3::InvalidDomain);
         }
@@ -255,7 +267,7 @@ impl HalfSpaceOracle3 {
         let mut rows = Vec::with_capacity(3 * sites.len());
         for i in 0..sites.len() {
             for axis in 0..3 {
-                rows.push(grid.positive_face(i, axis, &sites)?);
+                rows.push(grid.positive_face(i, axis, &sites, cut)?);
             }
         }
         rows.sort_unstable_by_key(|(f, _)| f.key);
@@ -291,6 +303,7 @@ impl HalfSpaceOracle3 {
         Ok(Some(SupportedGeometry3 {
             geometry,
             support,
+            support_ordinals: None,
             cartesian_product: true,
         }))
     }

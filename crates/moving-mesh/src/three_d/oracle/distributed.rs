@@ -219,6 +219,7 @@ impl HalfSpaceOracle3 {
             SupportedGeometry3 {
                 geometry,
                 support,
+                support_ordinals: None,
                 cartesian_product: false,
             },
             weights,

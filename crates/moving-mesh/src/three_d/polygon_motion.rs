@@ -22,6 +22,7 @@ pub struct PolygonMotion3 {
 pub struct PrescribedPolygonRates3 {
     rates: MotionRates3,
     faces: Vec<PolygonMotion3>,
+    ordinals: Option<std::sync::Arc<[usize]>>,
     departure_side: Option<DepartureSide3>,
 }
 impl PrescribedPolygonRates3 {
@@ -36,9 +37,44 @@ impl PrescribedPolygonRates3 {
     }
     pub fn face(&self, handle: FaceRef3) -> Result<&PolygonMotion3, GeometryError3> {
         self.rates.face(handle)?;
-        Ok(&self.faces[handle.index() as usize])
+        let j = handle.index() as usize;
+        let slot = match &self.ordinals {
+            Some(indices) => indices
+                .binary_search(&j)
+                .map_err(|_| GeometryError3::InvalidLocalIndex)?,
+            None => j,
+        };
+        Ok(&self.faces[slot])
+    }
+
+    /// Number of polygons whose shape derivatives were evaluated here.
+    pub fn stored_polygon_rates(&self) -> usize {
+        self.faces.len()
     }
     pub fn build(
+        s: &SupportedGeometry3,
+        w: &BTreeMap<CellId, Vec3>,
+    ) -> Result<Self, GeometryError3> {
+        if s.support_ordinals().is_some() {
+            return Err(GeometryError3::InvalidLocalIndex);
+        }
+        Self::build_stored(s, w)
+    }
+
+    /// Differentiate the exact polygon moments only on the owned cells'
+    /// incident faces. Cell centroid rates and scalar normal velocities
+    /// are still required by nonlocal stencil samples.
+    pub fn build_incident(
+        s: &SupportedGeometry3,
+        w: &BTreeMap<CellId, Vec3>,
+    ) -> Result<Self, GeometryError3> {
+        if s.support_ordinals().is_none() {
+            return Err(GeometryError3::InvalidLocalIndex);
+        }
+        Self::build_stored(s, w)
+    }
+
+    fn build_stored(
         s: &SupportedGeometry3,
         w: &BTreeMap<CellId, Vec3>,
     ) -> Result<Self, GeometryError3> {
@@ -46,6 +82,7 @@ impl PrescribedPolygonRates3 {
         Ok(Self {
             rates,
             faces,
+            ordinals: s.support_ordinals.clone(),
             departure_side: None,
         })
     }
@@ -100,8 +137,11 @@ impl PrescribedPolygonRates3 {
                     *speeds.entry(plane).or_insert(v[k]) == v[k]
                 })
             });
-        let faces =
-            crate::parallel::map_indexed(g.faces().len(), std::num::NonZeroUsize::MIN, |i| {
+        let faces = crate::parallel::map_indexed(
+            s.stored_supports(),
+            std::num::NonZeroUsize::MIN,
+            |slot| {
+                let i = s.support_ordinals().map_or(slot, |ids| ids[slot]);
                 let f = &g.faces()[i];
                 let left = f.left as usize;
                 if rigid {
@@ -126,7 +166,7 @@ impl PrescribedPolygonRates3 {
                 let mut velocities = Vec::with_capacity(f.polygon.len());
                 let mut det_min = 1.0_f64;
                 let mut exact_vertex_velocity_count = 0;
-                let support = &s.support[i];
+                let support = &s.support[slot];
                 for (vertex, active) in f.polygon.iter().zip(&support.planes) {
                     // With one axial speed per plane, all eight Cartesian
                     // images remain a product along the linear trajectory.
@@ -262,9 +302,10 @@ impl PrescribedPolygonRates3 {
                         area_rate: area_rate.get(),
                     }),
                 )
-            })
-            .into_iter()
-            .collect::<Result<Vec<_>, GeometryError3>>()?;
+            },
+        )
+        .into_iter()
+        .collect::<Result<Vec<_>, GeometryError3>>()?;
         Ok((rates, faces))
     }
 
@@ -275,6 +316,9 @@ impl PrescribedPolygonRates3 {
         w: &BTreeMap<CellId, Vec3>,
         departure: &CartesianDeparture3<N>,
     ) -> Result<Self, GeometryError3> {
+        if support.support_ordinals().is_some() {
+            return Err(GeometryError3::InvalidLocalIndex);
+        }
         let g = support.geometry();
         let rates = prescribed_motion_rates3(g, w, [0.; 3])
             .map_err(|_| GeometryError3::InvalidTopology("Cartesian polygon velocities"))?;
@@ -336,6 +380,7 @@ impl PrescribedPolygonRates3 {
         Ok(Self {
             rates,
             faces,
+            ordinals: None,
             departure_side: Some(departure.side()),
         })
     }
@@ -358,6 +403,9 @@ impl PrescribedCubicPolygonRates3 {
         geometry: &SupportedGeometry3,
         velocities: &BTreeMap<CellId, Vec3>,
     ) -> Result<Self, GeometryError3> {
+        if geometry.support_ordinals().is_some() {
+            return Err(GeometryError3::InvalidLocalIndex);
+        }
         let (rates, values) = PrescribedPolygonRates3::smooth_face_rates(
             geometry,
             velocities,
@@ -371,6 +419,7 @@ impl PrescribedCubicPolygonRates3 {
             polygon: PrescribedPolygonRates3 {
                 rates,
                 faces,
+                ordinals: None,
                 departure_side: None,
             },
             cubic,
