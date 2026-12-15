@@ -69,6 +69,8 @@ def evaluate(inputs):
     with gzip.GzipFile(fileobj=io.BytesIO(inputs["native"])) as stream:
         clock = census.inspect(stream, selected["literal"], inputs["pins"])
     plan = inputs["plan"]
+    # The native clock reader uses integer level keys. JSON uses strings.
+    clock["schedules"] = {str(k): v for k, v in clock["schedules"].items()}
     require(clock["schedules"] == plan["schedules"]
             and clock["rounded_witnesses"] == plan["declared_components"], "schedule or census")
     with TemporaryDirectory() as tmp:
