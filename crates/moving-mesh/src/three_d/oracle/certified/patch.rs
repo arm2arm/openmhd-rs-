@@ -71,7 +71,10 @@ impl HalfSpaceOracle3 {
             layout,
             LOCAL_SUPPORT,
             |epoch| Self::try_local_product(domain, sites, owners, rank, epoch),
-            |work, epoch| work.local_supported(epoch, owners, rank, layout, team),
+            |work, epoch| {
+                work.local_supported(epoch, owners, rank, layout, team)?
+                    .ok_or("unexpected full-catalogue retry".into())
+            },
         )?;
         match result {
             Prepared::Irregular(local) => Ok(local),
@@ -99,9 +102,44 @@ impl HalfSpaceOracle3 {
         let (cloud, generation) = Self::distributed_index(domain, epoch, directory, local, layout)?;
         let owners: Vec<_> = directory.iter().map(|&(_, r)| r).collect();
         let work = cloud.clipping(true);
-        let (geometry, cost) =
-            work.local_supported(&generation, &owners, layout.rank(), layout, team)?;
+        let (geometry, cost) = work
+            .local_supported(&generation, &owners, layout.rank(), layout, team)?
+            .ok_or("unexpected wide halo retry")?;
         Ok((geometry, cost, work.generators.len()))
+    }
+
+    /// Try the owner search radius first. Inspect the active ordinal list
+    /// of each incoming clip before decoding it. If any rank lacks an
+    /// active site, discard the entire trial and collectively rebuild with
+    /// the conservative two-neighbour halo. All other errors are fatal.
+    ///
+    /// The count describes real sites in the accepted build. The final
+    /// flag reports a wider retry. The census describes the accepted
+    /// certificates only. Count transport over the complete call when
+    /// measuring the search and any discarded trial.
+    pub fn build_narrow_supported_periodic<L: Layout>(
+        domain: Domain3,
+        epoch: [u8; 32],
+        directory: &[(CellId, usize)],
+        local: &[Generator3],
+        layout: &L,
+        team: Option<&RankTeam>,
+    ) -> Wire<(LocalSupportedGeometry3, LloydCensus3, usize, bool)> {
+        {
+            let (cloud, generation) = Self::narrow_index(domain, epoch, directory, local, layout)?;
+            let owners: Vec<_> = directory.iter().map(|&(_, r)| r).collect();
+            let work = cloud.clipping(true);
+            if let Some((geometry, cost)) =
+                work.local_supported(&generation, &owners, layout.rank(), layout, team)?
+            {
+                return Ok((geometry, cost, work.generators.len(), false));
+            }
+        }
+        let retry = digest(&[b"wide-periodic-retry-v1", &epoch]);
+        let (geometry, cost, stored) = Self::build_distributed_supported_periodic(
+            domain, retry, directory, local, layout, team,
+        )?;
+        Ok((geometry, cost, stored, true))
     }
 }
 
@@ -113,10 +151,13 @@ impl OwnerClipping<'_> {
         rank: usize,
         layout: &dyn Exchange,
         team: Option<&RankTeam>,
-    ) -> Wire<(LocalSupportedGeometry3, LloydCensus3)> {
+    ) -> Wire<Option<(LocalSupportedGeometry3, LloydCensus3)>> {
         let domain = self.domain;
-        let (ledger, mut indices, state) =
-            self.local_exchange(epoch, owners, rank, layout, team, LloydSchedule3::InOrder)?;
+        let Some((ledger, mut indices, state)) =
+            self.local_exchange(epoch, owners, rank, layout, team, LloydSchedule3::InOrder)?
+        else {
+            return Ok(None);
+        };
         let mut support = LocalSupport3::default();
         let (cells, mut faces) = agree(
             layout,
@@ -143,7 +184,7 @@ impl OwnerClipping<'_> {
         }
         cost.local_cells = cells.len();
         cost.incident_faces = faces.len();
-        Ok((
+        Ok(Some((
             LocalSupportedGeometry3 {
                 domain,
                 product: false,
@@ -155,7 +196,7 @@ impl OwnerClipping<'_> {
                 support,
             },
             cost,
-        ))
+        )))
     }
 }
 
@@ -224,6 +265,17 @@ mod tests {
             Some(&team),
         )?;
         compare(&local, &full, &[0; 8], 0);
+        let (trial, _, resident, retried) = HalfSpaceOracle3::build_narrow_supported_periodic(
+            domain,
+            [40; 32],
+            &directory,
+            &sites,
+            &layout,
+            Some(&team),
+        )?;
+        assert!(!retried);
+        assert_eq!(resident, stored);
+        compare(&trial, &full, &[0; 8], 0);
         assert_eq!((stored, cost.global_cells, cost.local_cells), (8, 8, 8));
         assert_eq!(cost.global_faces, full.geometry().faces().len());
         assert_eq!(cost.imported, 0);

@@ -98,6 +98,17 @@ Keep M3 open for the coupled updates, rollback, migration and scaling.
 Repeat checks within each build. The two platforms produced different
 floating-point fingerprints on identical inventories.
 
+## Restricted clipping halo, 15 December 2026 UTC
+
+The [2R trial](../benchmarks/m4/moving-bins/owners/scaling/compact/NARROW_SITES.md)
+uses the same 2R clip bound as the 4R import control. The owner sends
+a checked active-plane list. Require a collective retry with 4R on
+missing remote supports and fail on invalid identity or checksum.
+Repeat on a different cut and after each movement. The irregular 16³
+endpoint still needs every site on one rank. Keep the two unbalanced
+retry cases and both within-build sweep comparisons. The coupled
+physical solver, shared parent and scaling checks remain separate.
+
 ## Periodic site discovery, 15 December 2026 UTC
 
 The [candidate search](../benchmarks/m4/moving-bins/owners/scaling/compact/SITE_COVER.md)

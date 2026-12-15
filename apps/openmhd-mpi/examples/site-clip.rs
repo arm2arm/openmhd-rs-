@@ -14,19 +14,51 @@ mod fixture;
 
 fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let [kind, side, threads] = args.as_slice() else {
-        return Err("expected irregular side threads".into());
+    let narrow = args.last().is_some_and(|s| s == "narrow");
+    let [kind, side, threads] = &args[..args.len() - usize::from(narrow)] else {
+        return Err("expected irregular side threads [narrow] or retry 8 threads narrow".into());
     };
     let workers = threads.parse::<NonZeroUsize>().map_err(|e| e.to_string())?;
     let layout =
         MpiLayout::new(world, RankTeam::new(workers)?, true).with_curve(Curve::PeanoHilbert);
     layout.agree(args.join(" ").as_bytes())?;
     let n = side.parse::<usize>().map_err(|e| e.to_string())?;
-    if kind != "irregular" || !matches!(n, 2 | 4 | 8 | 16 | 32) {
+    let retry = kind == "retry";
+    if !(kind == "irregular" && matches!(n, 2 | 4 | 8 | 16 | 32)
+        || retry && narrow && n == 8 && layout.ranks().get() >= 2)
+    {
         return Err("invalid clipping comparison".into());
     }
     let mut sites = fixture::sites(n);
     for (i, g) in sites.iter_mut().enumerate() {
+        // In units of one bin, sites 0, 2 and 4 share the y,z
+        // coordinates 27/32. The two gaps along x are 27/16.
+        // Leave both midpoint balls empty. Site 4 supports the clip
+        // of site 2, outside the 2R halo of site 0 (bin gap 3).
+        if retry {
+            let [x, y, z] = [i % n, (i / n) % n, i / n / n];
+            let mut q = [x, y, z].map(|j| j as f64 + 0.5);
+            if matches!(x, 1 | 3) {
+                if y == 0 {
+                    q[1] = 3. / 16.;
+                }
+                if z == 0 {
+                    q[2] = 3. / 16.;
+                }
+            }
+            if matches!(i, 0 | 2 | 4) {
+                q = [
+                    match i {
+                        0 => 13. / 16.,
+                        2 => 2.5,
+                        _ => 4. + 3. / 16.,
+                    },
+                    27. / 32.,
+                    27. / 32.,
+                ];
+            }
+            g.position = q.map(|v| v / n as f64);
+        }
         g.winding = Image3([i as i64 % 3 - 1, -1, (i as i64 / 3) % 2]);
     }
     let domain = Domain3 {
@@ -49,10 +81,13 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
         layout.ranks(),
         layout.partition_curve(),
     )?;
-    let owners = load
-        .iter()
-        .map(|s| map.owner(s.id))
-        .collect::<Result<Vec<_>, _>>()?;
+    let owners = if retry {
+        (0..sites.len()).map(|i| usize::from(i != 0)).collect()
+    } else {
+        load.iter()
+            .map(|s| map.owner(s.id))
+            .collect::<Result<Vec<_>, _>>()?
+    };
     let rank = layout.rank();
     let dir: Vec<_> = sites.iter().zip(&owners).map(|(g, &r)| (g.id, r)).collect();
     let local: Vec<_> = sites
@@ -64,14 +99,26 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     world.barrier();
     let before = layout.bytes_received.get();
     let start = Instant::now();
-    let (candidate, cost, stored) = HalfSpaceOracle3::build_distributed_supported_periodic(
-        domain,
-        epoch,
-        &dir,
-        &local,
-        &layout,
-        Some(&layout.team),
-    )?;
+    let (candidate, cost, stored, retried) = if narrow {
+        HalfSpaceOracle3::build_narrow_supported_periodic(
+            domain,
+            epoch,
+            &dir,
+            &local,
+            &layout,
+            Some(&layout.team),
+        )?
+    } else {
+        let (geometry, cost, stored) = HalfSpaceOracle3::build_distributed_supported_periodic(
+            domain,
+            epoch,
+            &dir,
+            &local,
+            &layout,
+            Some(&layout.team),
+        )?;
+        (geometry, cost, stored, false)
+    };
     let ns = start.elapsed().as_nanos();
     let bytes = layout.bytes_received.get() - before;
     world.barrier();
@@ -118,7 +165,13 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
         }
         contacts += planes.iter().map(Vec::len).sum::<usize>();
     }
+    if retry && !retried {
+        return Err("expected the remote active site to trigger a collective retry".into());
+    }
     layout.agree(b"paired clips matched")?;
+    if narrow {
+        println!("NARROW start {rank} {stored} {} {bytes}", u8::from(retried));
+    }
     println!(
         "CLIPS {kind} {n} {workers} {rank} {} {stored} {} {} {} {contacts} {bytes} {ns} {reference_bytes} {reference_ns}",
         local.len(),

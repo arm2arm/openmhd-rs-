@@ -22,6 +22,7 @@ enum CoverPhase {
 pub(super) struct SiteOrder {
     pub(super) global: Vec<usize>,
     pub(super) total: usize,
+    pub(super) probe: bool,
 }
 
 pub(super) struct PeriodicBins {

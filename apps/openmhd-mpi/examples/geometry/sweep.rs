@@ -218,6 +218,7 @@ pub(super) fn check(
     layout: &MpiLayout<'_>,
     n: usize,
     local_sites: bool,
+    narrow: bool,
 ) -> Result<(), String> {
     let dt = 1. / n as f64;
     let all = full
@@ -241,7 +242,7 @@ pub(super) fn check(
     let sites = generator_endpoints3(full, &all, dt).map_err(|e| e.to_string())?;
     let team = Some(&layout.team);
     let (end, _) = if local_sites {
-        super::distributed(patch.domain(), &sites, owners, layout, "end")?
+        super::distributed(patch.domain(), &sites, owners, layout, "end", narrow)?
     } else {
         HalfSpaceOracle3::build_local_supported_periodic(
             patch.domain(),
