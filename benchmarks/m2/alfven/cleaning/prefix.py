@@ -32,7 +32,20 @@ def recorder_signature(original):
     return digest.hexdigest()
 
 
-def measure(scalar, origins, through):
+def scalar_folders(sources, through):
+    """Reuse the original packets of each earlier segment, exactly once."""
+    folders = {}
+    for root in sources:
+        first = FIRST + len(folders)
+        numbers = [n for n in range(FIRST, through+1) if (root/str(n)).is_dir()]
+        require(numbers and numbers == list(range(first, first+len(numbers))),
+                "missing, overlapping or reordered scalar segment")
+        folders.update((n, root/str(n)) for n in numbers)
+    require(through in folders, "incomplete scalar history")
+    return folders
+
+
+def measure(scalar, origins, through, previous=()):
     require(type(through) is int and FIRST <= through < END, "early rounded segment only")
     cases, frames = manifest()
     anchor = check(DEFAULT)
@@ -40,7 +53,7 @@ def measure(scalar, origins, through):
     jobs = {row["job"] for rows in cases.values() for row in rows.values()}
     jobs.update(run["job"] for frame in anchor["frames"].values() for run in frame["runs"].values())
     paths = [(n, cases[n], frames) for n in range(FIRST, through+1)]
-    folders = {n: scalar/str(n) for n, _, _ in paths}
+    folders = scalar_folders([*previous, scalar], through)
     checkpoints = {}
     for label in LABELS:
         raw = gzip.decompress((origins/(label+".bin.gz")).read_bytes())
@@ -69,9 +82,11 @@ if __name__ == "__main__":
     cli.add_argument("origins", type=Path)
     cli.add_argument("through", type=int)
     cli.add_argument("decision", type=Path)
+    cli.add_argument("--previous", action="append", type=Path, default=[],
+                     help="earlier scalar directory, repeat oldest first")
     cli.add_argument("--record", action="store_true")
     args = cli.parse_args()
-    result = measure(args.scalar, args.origins, args.through)
+    result = measure(args.scalar, args.origins, args.through, args.previous)
     raw = (json.dumps(result, indent=2, sort_keys=True, allow_nan=False)+"\n").encode()
     if args.record:
         with args.decision.open("xb") as file:
