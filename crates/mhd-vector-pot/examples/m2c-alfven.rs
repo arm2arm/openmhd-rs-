@@ -720,6 +720,44 @@ fn record_predictor(
     Ok(())
 }
 
+fn record_gauge_rates(
+    out: &mut impl Write,
+    index: usize,
+    clock: [u32; 2],
+    dt: f64,
+    sim: &PeriodicMhd3,
+    predictor: Option<&PredictorState3>,
+) -> Result<()> {
+    let rates = sim.gauge_rates(dt, predictor)?;
+    let stage = if predictor.is_some() { "STAR" } else { "OLD" };
+    let origin = predictor.map_or_else(|| sim.origin(), |p| p.origin);
+    let [x, y, z] = origin.winding.0;
+    let [first, last] = clock;
+    write!(
+        out,
+        "GAUGE {index} {stage} {first} {last} {} {x} {y} {z}",
+        rates.len()
+    )?;
+    words(out, [dt].into_iter().chain(origin.position))?;
+    for (cell, row) in sim.geometry().cells().iter().zip(rates) {
+        write!(out, "G {}", cell.generator.id.entity())?;
+        words(
+            out,
+            row.auxiliary
+                .value
+                .into_iter()
+                .chain(row.auxiliary.jacobian.into_iter().flatten())
+                .chain(row.guide_cleaning)
+                .chain(row.distortion)
+                .chain(row.electromotive)
+                .chain(row.transport)
+                .chain(row.raw)
+                .chain(row.correction),
+        )?;
+    }
+    Ok(())
+}
+
 fn metric_event(
     out: &mut impl Write,
     sim: &PeriodicMhd3,
@@ -797,6 +835,10 @@ fn metric_event(
         words(out, [sim.time(), cfl, cap, duration])?;
         record_event_plan(out, &plan)?;
     }
+    let mut gauge = std::env::var_os("OPENMHD_B01_GAUGE_RATES")
+        .map(fs::File::create_new)
+        .transpose()?
+        .map(io::BufWriter::new);
     let mut predictors = std::env::var_os("OPENMHD_B01_PREDICTORS")
         .map(fs::File::create_new)
         .transpose()?
@@ -806,15 +848,41 @@ fn metric_event(
     let steps = if full_window { intervals } else { 1 };
     let mut last_tick = 0;
     for index in 1..=steps {
+        if let Some(writer) = &mut gauge {
+            let ticks = [branch.knots()[index - 1], branch.knots()[index]];
+            let interval = clock.interval(ticks[0], ticks[1])?;
+            record_gauge_rates(
+                writer,
+                index,
+                ticks,
+                interval.step_arg,
+                branch.state(),
+                None,
+            )?;
+        }
         let step = branch
             .advance()?
             .ok_or("certified branch ended before its declared interval count")?;
         record_metric_event_step(out, &plan, clock, intervals, [cap, cfl], &step)?;
         last_tick = step.interval.end.tick;
         snapshot(out, branch.state(), wave, index, boost)?;
+        if let Some(writer) = &mut gauge {
+            record_gauge_rates(
+                writer,
+                index,
+                [step.interval.begin.tick, last_tick],
+                step.interval.step_arg,
+                branch.state(),
+                Some(&step.predictor),
+            )?;
+        }
         if let Some(writer) = &mut predictors {
             record_predictor(writer, index, &step, branch.state())?;
         }
+    }
+    if let Some(mut writer) = gauge {
+        writeln!(writer, "GAUGE_END {steps} {last_tick}")?;
+        writer.flush()?;
     }
     if let Some(mut writer) = predictors {
         writeln!(writer, "PREDICTORS_END {steps} {last_tick}")?;
