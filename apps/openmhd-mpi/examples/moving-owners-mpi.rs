@@ -59,6 +59,11 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
         return Err("--sync-rows requires --potential".into());
     }
     let args = if sync_rows { &args[1..] } else { args };
+    let compact_lloyd = args.first().is_some_and(|s| s == "--compact-lloyd");
+    if compact_lloyd && !sync_rows {
+        return Err("--compact-lloyd requires --potential --sync-rows".into());
+    }
+    let args = if compact_lloyd { &args[1..] } else { args };
     if clip && (layout.is_none() || args.get(5).map(String::as_str) != Some("assembly")) {
         return Err(
             "--clip, --window, --fits, --linear, --potential and --peers require the MPI assembly comparison".into(),
@@ -185,6 +190,9 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
             run.distribute_assembly_work(l, policy.ok_or("missing work policy")?)?,
         )),
         Some(l) if assembly => Driver::Parallel(Box::new(run.distribute_assembly(l, policy)?)),
+        Some(l) if compact_lloyd => {
+            Driver::Parallel(Box::new(run.distribute_compact_lloyd(l, policy)?))
+        }
         Some(l) if sync_rows => {
             Driver::Parallel(Box::new(run.distribute_synchronized_rows(l, policy)?))
         }

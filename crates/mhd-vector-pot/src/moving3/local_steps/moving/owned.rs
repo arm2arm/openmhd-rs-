@@ -482,6 +482,17 @@ impl MovingSteps3 {
         self.enter(layout, policy, true, Delivery::Synchronized)
     }
 
+    /// Keep synchronized owner rows and omit derivative support only
+    /// on the temporary Lloyd prediction. Accepted drift epochs and
+    /// restart state retain the complete geometry.
+    pub fn distribute_compact_lloyd<L: Layout>(
+        self,
+        layout: &L,
+        policy: Option<BalancePolicy3>,
+    ) -> Result<DistributedMovingSteps3<'_, L>> {
+        self.enter(layout, policy, true, Delivery::CompactLloyd)
+    }
+
     fn enter<L: Layout>(
         self,
         layout: &L,
@@ -509,6 +520,7 @@ impl MovingSteps3 {
         setup.boolean(delivery == Delivery::Linear);
         setup.boolean(delivery == Delivery::Potential);
         setup.boolean(delivery == Delivery::Synchronized);
+        setup.boolean(delivery == Delivery::CompactLloyd);
         setup.boolean(delivery == Delivery::Projection);
         setup.boolean(delivery == Delivery::Metric);
         setup.boolean(delivery == Delivery::Assembly);

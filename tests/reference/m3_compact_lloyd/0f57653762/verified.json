@@ -1,0 +1,25 @@
+{
+  "build": 3848,
+  "by_code": {
+    "clippy::needless_range_loop": 23
+  },
+  "common_warnings": 23,
+  "compiler": [
+    "rustc 1.97.1 (8bab26f4f 2026-07-14) (Red Hat 1.97.1-4.el9_9)",
+    "cargo 1.97.1 (c980f4866 2026-06-30) (Red Hat 1.97.1-4.el9_9)",
+    "mpirun (Open MPI) 5.0.10"
+  ],
+  "driver": "978f84c761e441a569c2900c62805bc0eded724f01ca6ae1edc27c002d1fa05d",
+  "faults": "abfc05cbc19e14997756bf981078939eb5003c019b111ba4abb5800f6a5337dd",
+  "new_warnings": 0,
+  "prior": "de2327a8470d89f20125e2ef476098c6f848de00",
+  "revision": "0f57653762d9fdbea5b13a9491b7b3251f740e9c",
+  "strict_library": false,
+  "strict_loop_warnings": 5,
+  "tests": {
+    "library": 198,
+    "mesh": 5,
+    "mpi-tests": 28
+  },
+  "warning_digest": "33ae07c54c55389182298fe8af5890af82e18ec5611914937745b88409be2676"
+}

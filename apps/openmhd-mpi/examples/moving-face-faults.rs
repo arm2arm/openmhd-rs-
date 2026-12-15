@@ -25,6 +25,8 @@ enum Fault {
     Rate,
     SyncChecksum,
     SyncGeneration,
+    Prediction,
+    StalePrediction,
     Clip,
     Path,
     History,
@@ -157,6 +159,18 @@ impl Layout for Check<'_> {
                             let mut body = mhd_io::unseal(first, SYNC)?.to_vec();
                             body[8] ^= 1;
                             *first = mhd_io::seal(SYNC, &body);
+                        }
+                        _ => (),
+                    }
+                }
+                const PREDICTION: u64 = 0x564f_524f_434c_0002;
+                if first[16..24] == PREDICTION.to_le_bytes() {
+                    match self.fault.get() {
+                        Fault::Prediction => *first.last_mut().unwrap() ^= 1,
+                        Fault::StalePrediction => {
+                            let mut body = mhd_io::unseal(first, PREDICTION)?.to_vec();
+                            body[8] ^= 1;
+                            *first = mhd_io::seal(PREDICTION, &body);
                         }
                         _ => (),
                     }
@@ -377,6 +391,50 @@ fn check_fits(layout: &Check<'_>, linear: bool, potential: bool) -> Result<()> {
         "FITS"
     };
     println!("{mode} {} modes field row column retry", layout.rank());
+    Ok(())
+}
+
+fn check_compact(layout: &Check<'_>) -> Result<()> {
+    let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
+    let parent = serial.checkpoint_bytes(&[])?;
+    let restore = || MovingSteps3::from_checkpoint(&parent).map(|p| p.0);
+    let initial = restore()?;
+    let mismatch = if layout.rank() == 0 {
+        initial.distribute_compact_lloyd(layout, None)
+    } else {
+        initial.distribute_synchronized_rows(layout, None)
+    };
+    if mismatch.is_ok() {
+        return Err("accepted inconsistent prediction modes".into());
+    }
+    let mut run = restore()?.distribute_compact_lloyd(layout, None)?;
+    for fault in [
+        Fault::Prediction,
+        Fault::StalePrediction,
+        Fault::Path,
+        Fault::Clip,
+    ] {
+        layout.fault.set(fault);
+        let rejected = run.advance_profiled(Some(&layout.real.team)).is_err();
+        layout.fault.set(Fault::None);
+        layout.agree(&[u8::from(rejected)])?;
+        if !rejected || run.checkpoint_bytes(&[])? != parent {
+            return Err("changed parent or accepted a damaged geometry packet".into());
+        }
+    }
+    let (event, p) = run.advance_profiled(Some(&layout.real.team))?;
+    if p.prediction_clips != 128
+        || p.path_checks != 64
+        || p.clipping.owners != 64
+        || event != serial.advance()?
+        || run.checkpoint_bytes(&[])? != serial.checkpoint_bytes(&[])?
+    {
+        return Err("compact prediction retry changed the pending checkpoint".into());
+    }
+    println!(
+        "COMPACT {} mismatch checksum generation path drift rollback retry",
+        layout.rank()
+    );
     Ok(())
 }
 
@@ -645,6 +703,7 @@ fn main() {
     let run = || -> Result<()> {
         layout.agree(case.as_bytes())?;
         match case.as_str() {
+            "compact-lloyd" => check_compact(&layout),
             "sync-rows" => check_synchronized(&layout),
             "clip" => check_clipping(&layout),
             "window" => check_opening(&layout),
@@ -653,7 +712,7 @@ fn main() {
             "potential" => check_fits(&layout, true, true),
             "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear, potential or direct peers".into()),
+            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd or direct peers".into()),
         }
     };
     if let Err(e) = run() {
