@@ -25,7 +25,7 @@ def capture(folder, tag, rank, nodes):
 
 def check_supports(tag, part, inventory, ticks, item):
     """Cross-check retained polygon counts with independently routed sweep faces."""
-    enabled = tag != "serial" and (supports or tag != "shared")
+    enabled = tag not in ("serial", "shared")
     totals = []
     for rank, record in enumerate(part["reports"]):
         rows = [s.split() for s in record["diagnostics"] if s.startswith("SUPPORTS ")]
@@ -55,7 +55,7 @@ def check(case, tag, part, supports=False):
     # Both MPI variants use the exact same cuts, prediction and owner proofs.
     name = "local" if tag in ("shared", "incident") else tag
     trace, cuts, item = measure(case, name, part, local=True)
-    enabled = tag not in ("serial", "shared")
+    enabled = tag != "serial" and (supports or tag != "shared")
     ticks = len(trace[0])
     inventory = []
     for rank, record in enumerate(part["reports"]):
