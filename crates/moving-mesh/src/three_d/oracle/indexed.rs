@@ -3,6 +3,8 @@
 //! A bisector at distance greater than the radius cannot support even a vertex.
 use super::*;
 use std::num::NonZeroUsize;
+mod discovery;
+pub use discovery::PeriodicSitePatch3;
 mod motion;
 pub use motion::{KineticPeriodicIndex3, PeriodicFaceTopology3, PeriodicFaceWitness3};
 

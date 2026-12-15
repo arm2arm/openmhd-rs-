@@ -43,6 +43,16 @@ from 6.582 to 3.330 s at 16³ with eight ranks. The other seven
 layouts showed no gain. This option is confined to the geometry
 example. The solver's exchange order and defaults are unchanged.
 
+The [periodic site search](../benchmarks/m4/moving-bins/owners/scaling/compact/SITE_COVER.md)
+starts with only the local generator coordinates and a global directory
+of permanent IDs and owners. On eight ranks the irregular 16³ fixture
+retained at most 42.19% of the coordinates per rank and the regular
+64³ fixture retained at most 17.80%. On 8³ every site was needed by
+the conservative search. The reference builder confirmed coverage of
+all required vertex contacts. The solver still builds its existing
+catalogue. The next comparison needs to clip the local cells directly
+from these candidates.
+
 The [owner-local geometry builder](../benchmarks/m4/moving-bins/owners/scaling/compact/SUPPORTED.md)
 retains all vertex supports on each incident rank. Every owned cell and
 incident face matched the complete supported geometry on 12 layouts,
