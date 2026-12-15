@@ -41,8 +41,9 @@ Dropping normal completion changed the electromotive source by up to
 0.02409, omitting the auxiliary velocity by 8.8253, and using pure
 HLL by 0.000414. Holding cell volume fixed changed the induction rate
 by up to 0.000343. These checks cover smooth W40 inputs only.
-Degenerate or one-sided fans, shocks, the moving curl derivative
-and full-period convergence require separate tests.
+The [moving curl derivative](../b01-moving-w40-20261215/README.md)
+passed a separate check on the same streams. Degenerate or one-sided
+fans, shocks and full-period convergence require separate tests.
 
 ## Recheck
 

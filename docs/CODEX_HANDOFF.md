@@ -7,13 +7,15 @@
 The independent [screen](../tests/reference/m2c_oblique_wave/b01-screen-w40-20261215/README.md) and
 [flux](../tests/reference/m2c_oblique_wave/b01-flux-w40-20261215/README.md) reports cover the same six
 trajectories as the earlier potential replay. Run
-`python3 -B benchmarks/m2/alfven/cleaning/flux_archive.py` for the
+`python3 -B benchmarks/m2/alfven/cleaning/moving_archive.py` for the
 joint portable check. It includes the donor and screened histories.
 For raw streams keep the native, predictor, gauge and screen records
 together. The per-cell check verifies the same registered inputs.
 The smooth solver check stops on a non-straddling or degenerate fan.
-No acceptance rule changed. The moving curl term is still a recorded
-input. An independent derivative check is the next step.
+The [geometric derivative](../tests/reference/m2c_oblique_wave/b01-moving-w40-20261215/README.md) passed for
+all six W40 streams. Keep the distinction between an instantaneous
+derivative and a finite change of topology. The latter still needs
+the coupled controls and the full wave needs the remaining windows.
 
 ## Independent moving-wave and contact checks, 15 December 2026 UTC
 

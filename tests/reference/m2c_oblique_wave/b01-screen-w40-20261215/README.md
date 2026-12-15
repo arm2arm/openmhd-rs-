@@ -37,7 +37,8 @@ reconstructed quadratic face traces by SVD, and assembled both signs
 of every shared face into the curl. A dense skew-block solve on
 nonuniform volumes tested the transpose and diagonal separately.
 
-The comparison uses the supplied physical and geometric rates. The
+Separate readers checked the supplied [physical](../b01-flux-w40-20261215/README.md)
+and [geometric](../b01-moving-w40-20261215/README.md) rates. The
 full-period and coupled-convergence requirements remain open. No
 archived checkpoint was overwritten.
 
