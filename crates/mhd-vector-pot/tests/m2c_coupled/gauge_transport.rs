@@ -146,14 +146,37 @@ fn check(magnetic: MagneticReconstruction3, dt: f64, amplitude: f64) {
     }
 
     assert!(evolved.gauge_rates(f64::NAN, None).is_err());
-    let first = evolved.gauge_rates(dt, None).unwrap();
+    let baseline = evolved.gauge_rates(dt, None).unwrap();
+    let direct = evolved.induction_rate_diagnostics().unwrap();
+    let (first, opening) = evolved.gauge_and_screen_rates(dt, None).unwrap();
     let (report, mut predicted) = evolved.step_with_predictor(dt).unwrap();
-    let second = evolved.gauge_rates(dt, Some(&predicted)).unwrap();
+    let (second, incoming) = evolved
+        .gauge_and_screen_rates(dt, Some(&predicted))
+        .unwrap();
+    assert_eq!(opening.len(), before.len());
+    assert_eq!(incoming.len(), before.len());
     assert_eq!(first.len(), before.len());
     assert_eq!(second.len(), before.len());
     for (i, start) in before.iter().enumerate() {
         for k in 0..3 {
             let a = first[i];
+            assert_eq!(
+                a.correction[k].to_bits(),
+                baseline[i].correction[k].to_bits()
+            );
+            let check = opening[i];
+            assert_eq!(check.geometry[k].to_bits(), direct.geometry[i][k].to_bits());
+            assert!((check.target[k] - direct.target[i][k]).abs() <= TOLERANCE);
+            assert!(
+                (check.defect[k] - (check.target[k] - check.geometry[k] - direct.raw[i][k])).abs()
+                    <= TOLERANCE
+            );
+            let star = incoming[i];
+            assert!(
+                [star.target[k], star.geometry[k], star.defect[k]]
+                    .into_iter()
+                    .all(f64::is_finite)
+            );
             let b = second[i];
             let euler = start.potential[k] + dt * a.raw[k] + a.correction[k];
             let heun = start.potential[k]
@@ -168,6 +191,11 @@ fn check(magnetic: MagneticReconstruction3, dt: f64, amplitude: f64) {
     let field = predicted.field[0];
     predicted.field[0][0] += 1.;
     assert!(evolved.gauge_rates(dt, Some(&predicted)).is_err());
+    assert!(
+        evolved
+            .gauge_and_screen_rates(dt, Some(&predicted))
+            .is_err()
+    );
     predicted.field[0] = field;
     let finish = OperatorMesh3::from_validated(evolved.geometry()).unwrap();
     let endpoint_fits = MetricSupport3::new(&finish).unwrap();
