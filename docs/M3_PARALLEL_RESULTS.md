@@ -104,7 +104,17 @@ omits agreement digests. Including them gives an estimated increase
 of 242,816 received bytes across all ranks. The 12 two-node MPI runs
 matched the serial checkpoint. Paired advance times changed by less
 than 0.81% in either direction and peak process memory by less than
-0.33%. A separate gas fold and the synchronized state remain global.
+0.33%. This configuration gathers mixed-tick gas totals on one rank.
+
+The [ordered gas reduction](../benchmarks/m4/moving-bins/owners/scaling/compact/GAS_FOLD.md)
+split those totals and the auxiliary grid deposition into two ordered
+passes. The 16³ eight-rank wave needed at most 512 reduction rows per
+rank. All 17 REANA cases and all 12 MPI comparisons on two nodes matched
+their own serial histories. The restart retained 32 pending cells.
+On eight ranks the estimated total payload fell by 102,996 bytes
+at 16³ and rose by 316,332 bytes at 8³. The timing pairs show no
+repeatable speedup. Both median peak memory changes were below 0.02%.
+The accepted geometry and synchronized state remain replicated.
 
 ## Parallel work to complete M3
 

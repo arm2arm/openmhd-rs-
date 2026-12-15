@@ -123,7 +123,8 @@ The [two-node runner](mean_scaling.py) at revision
 against one serial image on the same cores. It checks affinity,
 native image bytes and all mixed field subscriptions.
 
-The gas budget and velocity fold still use a rotating rank. The
+This control uses a rotating rank for the gas budget and velocity.
+The [next comparison](GAS_FOLD.md) distributes both reductions. The
 accepted geometry, synchronous fields and rollback parent remain
 global. The four common closes keep their existing full calculation.
 M3 still requires distributed state through acceptance and recovery,
