@@ -2,6 +2,19 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## W40 induction audit, 15 December 2026 UTC
+
+The independent [screen](../tests/reference/m2c_oblique_wave/b01-screen-w40-20261215/README.md) and
+[flux](../tests/reference/m2c_oblique_wave/b01-flux-w40-20261215/README.md) reports cover the same six
+trajectories as the earlier potential replay. Run
+`python3 -B benchmarks/m2/alfven/cleaning/flux_archive.py` for the
+joint portable check. It includes the donor and screened histories.
+For raw streams keep the native, predictor, gauge and screen records
+together. The per-cell check verifies the same registered inputs.
+The smooth solver check stops on a non-straddling or degenerate fan.
+No acceptance rule changed. The moving curl term is still a recorded
+input. An independent derivative check is the next step.
+
 ## Independent moving-wave and contact checks, 15 December 2026 UTC
 
 The [six-frame wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w44-20261215/README.md)

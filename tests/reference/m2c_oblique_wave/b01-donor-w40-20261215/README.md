@@ -80,6 +80,7 @@ The per-cell check used revision `1aba4ee30fabbcc2c4e5ee3b9d1767b7b44955ea`
 and jobs 3246–3252 for controls and initial pairs. Jobs 3259 and
 3260 checked the archive and repeated its reduction.
 
-This validates the donor term in one window. Independent electromotive
-flux and screened correction checks, the remaining period and coupled
-convergence remain open.
+This validates the donor term in one window. The [flux](../b01-flux-w40-20261215/README.md)
+and [screen](../b01-screen-w40-20261215/README.md) checks now cover
+that same window. The remaining period and coupled convergence
+remain open.

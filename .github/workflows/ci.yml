@@ -57,12 +57,14 @@ jobs:
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_origin.py -v
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_advective_archive.py -v
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_archive.py -v
-      - name: Verify the W40 potential and moving-cell transport archives
+      - name: Verify the W40 potential, donor, screen and flux archives
         run: |
           d=benchmarks/m2/alfven/cleaning
           python3 -B "$d/test_advective_archive.py" -v
           python3 -B "$d/test_donor_archive.py" -v
-          python3 -B "$d/donor_archive.py"
+          python3 -B "$d/test_screen_archive.py" -v
+          python3 -B "$d/test_flux_archive.py" -v
+          python3 -B "$d/flux_archive.py"
       - run: python3 -B benchmarks/m4/adaptation/volume/work/force/live/test_live.py -v
       - run: python3 -B benchmarks/m4/adaptation/volume/work/force/live/budget/test_budget.py -v
       - run: python3 -B benchmarks/m4/adaptation/volume/work/force/live/transfer/test_transfer.py -v
