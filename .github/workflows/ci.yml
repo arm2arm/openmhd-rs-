@@ -155,11 +155,14 @@ jobs:
           planes_pid=$!
           python3 -B "$d/fluid/cadence/check_cadence.py" &
           cadence_pid=$!
+          python3 -B "$d/fluid/cadence/motion/check_paths.py" &
+          motion_pid=$!
           python3 -B "$d/particles/catalogue.py"
           wait "$grid_pid"
           wait "$forces_pid"
           wait "$planes_pid"
           wait "$cadence_pid"
+          wait "$motion_pid"
       - run: python3 benchmarks/m2/c03/check_freeze.py
       - name: Replay archived F01 and F02 transport decisions
         run: |

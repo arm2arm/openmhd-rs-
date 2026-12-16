@@ -43,8 +43,9 @@ replay error was 1.73e−13, and the three magnetic divergence measures
 were at most 9.72e−17 on this longitudinal-field control. All 40
 intervals increased the mass-weighted mean log entropy proxy.
 These short planar trajectories cannot qualify general moving-mesh
-collapse. A useful next test would vary only the correction frequency
-at fixed gas and gravity steps, then break the plane symmetry.
+collapse. The [next comparison](motion/README.md) separated the path update
+frequency from the gas steps at fixed gravity timing. Breaking the
+plane symmetry remains open.
 
 ## Reproduction
 

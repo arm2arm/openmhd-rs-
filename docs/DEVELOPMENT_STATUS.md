@@ -232,6 +232,10 @@ compared two and four gravity intervals on the same four gas windows.
 The change in total energy balance was 0.81–1.94e−9 for gas-driven
 motion. Doubling gas and mesh updates at fixed gravity shifted it by
 46.99–51.29e−9. Gas self-gravity accounts for most of that shift.
+The [fixed gravity comparison](../benchmarks/m4/adaptation/volume/work/flux/refine/fluid/cadence/motion/README.md)
+held the path through the midpoint while halving gas steps. The
+energy change shifted by 0.93e−9. Updating the Lloyd-corrected paths
+twice as often added 46.06–50.36e−9. All 18 cases repeated exactly.
 The sign of gas work from particles still depends on particle sampling.
 Full self-gravitating collapse remains open.
 
