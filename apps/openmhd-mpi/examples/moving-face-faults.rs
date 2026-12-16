@@ -58,6 +58,7 @@ enum Fault {
     ClosedField,
     ClosedVector,
     ClosedScalar,
+    CloseFinite,
     CloseChecksum,
     CloseMissing,
     CloseOwner,
@@ -174,7 +175,11 @@ impl Layout for Check<'_> {
             }
         }
         if self.rank() == 0 {
-            if let Some(i) = input.iter().position(|b| !b.is_empty()) {
+            if let Some(i) = input.iter().position(|b| {
+                // A sealed empty Lloyd block has 64 envelope and 56 header
+                // bytes. Target the first peer with a complete 72-byte row.
+                !b.is_empty() && (self.fault.get() != Fault::CloseFinite || b.len() >= 64 + 56 + 72)
+            }) {
                 match self.fault.get() {
                     Fault::PeerDamage => *input[i].last_mut().unwrap() ^= 1,
                     Fault::PeerMissing => input[i].clear(),
@@ -235,7 +240,8 @@ impl Layout for Check<'_> {
                             self.fault.set(Fault::None);
                         }
                     }
-                    fault @ (Fault::CloseChecksum
+                    fault @ (Fault::CloseFinite
+                    | Fault::CloseChecksum
                     | Fault::CloseMissing
                     | Fault::CloseOwner
                     | Fault::CloseGeneration) => {
@@ -243,6 +249,12 @@ impl Layout for Check<'_> {
                         if let Ok(payload) = mhd_io::unseal(&input[i], BLOCK) {
                             let mut body = payload.to_vec();
                             match fault {
+                                Fault::CloseFinite => {
+                                    // Keep the rank, generation, indices and seal valid.
+                                    let last = body.len() - 8;
+                                    body[last] ^= 1;
+                                    input[i] = mhd_io::seal(BLOCK, &body);
+                                }
                                 Fault::CloseChecksum => *input[i].last_mut().unwrap() ^= 1,
                                 Fault::CloseMissing => input[i].clear(),
                                 Fault::CloseOwner | Fault::CloseGeneration => {
@@ -1018,6 +1030,7 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
     let extra = if writer { &rate_faults[..] } else { &[] };
     let gas_faults = [Fault::OpeningGas, Fault::GasEcho, Fault::GasDigest];
     for fault in [
+        Fault::CloseFinite,
         Fault::CloseChecksum,
         Fault::CloseMissing,
         Fault::CloseOwner,
@@ -1076,7 +1089,7 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
             return Err("tensor common-clock transition differs from serial".into());
         }
         println!(
-            "TENSORFAULTS {} finite missing rollback retry common",
+            "TENSORFAULTS {} finite missing rollback retry common flux",
             layout.rank()
         );
     }
