@@ -172,6 +172,17 @@ layouts reproduced their native serial files. The old mesh can be
 released between mixed ticks. The accepted geometry, synchronized
 state, global schedule and site discovery still require work.
 
+## Periodic face reconstruction, 16 December 2026 UTC
+
+[Replay planes](../benchmarks/m4/moving-bins/owners/scaling/compact/PLANE_REPLAY.md) recovers the normal and periodic chart translation
+from the drifted positions and runs distributed summary checks at the
+common clock. Job 5411 passed 386 unit tests. Job 5414 changed 20 owners
+and verified eight fault recoveries. Jobs 5413 and 5458 measured 6.75%
+less traffic than incident closure with all physical histories and files
+preserved. Job 5460 passed 373 offline tests. The 17 REANA cases matched.
+Next distribute the synchronized cell state and face measurements.
+Keep the full-state path as a cross-check and verify scaling again.
+
 ## Incident polygons across Lloyd windows, 16 December 2026 UTC
 
 [The incident close](../benchmarks/m4/moving-bins/owners/scaling/compact/INCIDENT_CLOSE.md) keeps the old cut until its owners publish

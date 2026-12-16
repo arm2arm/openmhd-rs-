@@ -70,6 +70,11 @@ by a further 17.1% on the 16³ geometry sample and 4.5% on the
 memory were similar. Distributing the remaining surface and cell
 measurements and the synchronized state is still necessary.
 
+[Recovering periodic face planes](../benchmarks/m4/moving-bins/owners/scaling/compact/PLANE_REPLAY.md) lowered application traffic on
+the 4³ gas trajectory from 19,733,480 to 18,401,812 bytes. All 17 MPICH
+cases and both Open MPI placements matched the prior checkpoint data.
+The two-node medians were 12.239 and 12.256 seconds. Keep M3 open.
+
 [Retaining incident polygons at synchronization](../benchmarks/m4/moving-bins/owners/scaling/compact/INCIDENT_CLOSE.md) reduced
 polygon copies across four ranks from 2,148 to 809. Received bytes
 rose 8.61%. Four paired two-node runs gave nearly identical median

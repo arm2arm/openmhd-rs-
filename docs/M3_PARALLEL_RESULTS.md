@@ -231,6 +231,17 @@ payload matched. Gas traffic fell another 4.5%. The single timing
 pair and peak resident memory showed little change. Surface and cell
 records are still replicated, including at the synchronization point.
 
+## Deriving periodic face planes at the receiver
+
+[Plane replay](../benchmarks/m4/moving-bins/owners/scaling/compact/PLANE_REPLAY.md) saves six binary64 words per remote face. The 4³
+trajectory saved 1,237,248 bytes on planes and 94,420 bytes on
+synchronized reviews. All 17 histories and all four native checkpoint
+payloads matched. Four paired times per placement gave medians of
+12.493 and 12.437 seconds on one node and 12.239 and 12.256 on two
+nodes. The 6.75% communication reduction gives no clear runtime gain.
+The synchronized cells, global face measurements and projection
+remain replicated.
+
 ## Exact polygon ownership at the common clock
 
 [Keeping incident polygons through the close](../benchmarks/m4/moving-bins/owners/scaling/compact/INCIDENT_CLOSE.md) lowered the number
