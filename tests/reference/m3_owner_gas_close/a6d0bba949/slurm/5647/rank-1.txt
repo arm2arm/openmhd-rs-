@@ -1,0 +1,5 @@
+COLUMNFAULTS 1 order clock value missing retry
+STENCILFAULTS 1 gas potential limit rank flow retry 166 204 20 537
+GASFAULTS 1 value echo digest rollback retry
+WRITERFAULTS 1 order tick value missing clock rollback retry
+LLOYDFAULTS 1 checksum missing owner generation receipt witness rollback retry
