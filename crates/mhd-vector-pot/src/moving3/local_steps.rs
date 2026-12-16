@@ -1020,7 +1020,38 @@ impl Hierarchy {
         });
         let cells: Vec<_> = cells.into_iter().collect::<Result<_>>()?;
         let mut prediction = None;
-        let (mut shadow, conserved) = if planned {
+        let owner_gas = if let Some(r) = route.filter(|r| r.lloyd_close && work.owner_gas_close) {
+            let ready = work.writer_rates
+                && work.partitioned_gas
+                && work.stencil_open
+                && work.owner_parent
+                && sim.dual.is_none()
+                && epoch.support.support_ordinals().is_some()
+                && epoch.magnetic.synchronized_rows().is_some();
+            r.transport.agree_bytes(&[u8::from(ready)])?;
+            ready
+        } else {
+            false
+        };
+        let mut common_field = None;
+        let (mut shadow, conserved) = if owner_gas {
+            let map = local.ok_or("no closing gas cut")?;
+            let layout = route.as_ref().ok_or("no closing gas transport")?.transport;
+            let p = map.predict_close(
+                layout,
+                self,
+                tick,
+                &cells,
+                &epoch,
+                &sim.params.model,
+                dt,
+                time,
+                work,
+            )?;
+            common_field = p.full_field;
+            prediction = Some((p.stencil, p.closure, p.minima));
+            (p.shadow, p.posted)
+        } else if planned {
             let map = local.ok_or("no gas owners")?;
             if sim.dual.is_some() {
                 return Err("mixed gas stencils require total energy".into());
@@ -1088,7 +1119,7 @@ impl Hierarchy {
                 }
             }
         }
-        let field = if planned {
+        let field = if planned || owner_gas {
             None
         } else {
             Some(work.compute(|| {
@@ -1446,14 +1477,25 @@ impl Hierarchy {
                 .params
                 .model
                 .advanced_gauge(sim.params.gauge, self.width)?;
-            let state = if local.is_some() {
-                shadow
+            let (state, closure) = if owner_gas {
+                // Only the private Lloyd close consumes this owner-sized
+                // state. Keep the full field for the public diagnostic view.
+                let (s, mut closure, _) = prediction.ok_or("missing closing gas prediction")?;
+                closure.b = common_field.ok_or("missing synchronized diagnostic field")?;
+                let ids = &local.ok_or("missing closing cut")?.global;
+                closure.gas = ids.iter().map(|&i| closure.gas[s.slot(i)]).collect();
+                (std::mem::take(&mut self.cells), closure)
             } else {
-                std::mem::take(&mut self.cells)
+                let state = if local.is_some() {
+                    shadow
+                } else {
+                    std::mem::take(&mut self.cells)
+                };
+                (state, dense.ok_or("cannot synchronize partial closure")?)
             };
             Some(window::Close {
                 state,
-                closure: dense.ok_or("cannot synchronize partial closure")?,
+                closure,
                 epoch,
                 staged: rates.expect("synchronized rates"),
                 time,

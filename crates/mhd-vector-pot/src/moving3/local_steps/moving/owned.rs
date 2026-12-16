@@ -59,6 +59,7 @@ pub struct DistributedMovingSteps3<'a, L, const LOCAL: bool = false> {
     stencil_open: bool,
     compact_columns: bool,
     writer_rates: bool,
+    owner_gas_close: bool,
     sweep_transport: Option<SweepAdapter<L>>,
 }
 
@@ -86,6 +87,33 @@ pub(in super::super) struct CellMap {
 // The ordinal addresses the agreed permanent-ID catalogue. Never transport
 // a 64-bit entity ID by casting it to a double.
 type Row = [f64; 22];
+
+/// Bind the ordered set of per-owner digests to the exact bytes each
+/// producer supplied. An empty rank has a contribution of its own.
+fn owner_digests(
+    layout: &(impl Exchange + ?Sized),
+    rank: usize,
+    hash: [u8; 32],
+) -> Result<Vec<[u8; 32]>> {
+    let ranks: Vec<_> = (0..layout.rank_count().get()).collect();
+    let packets = layout.exchange(&ranks, &|_| Ok(hash.to_vec()))?;
+    let checked = (|| -> Result<Vec<[u8; 32]>> {
+        if packets.len() != ranks.len()
+            || packets.get(rank).map(Vec::as_slice) != Some(hash.as_slice())
+        {
+            return Err("unmatched closing owner digest".into());
+        }
+        packets
+            .iter()
+            .map(|p| Ok(p.as_slice().try_into()?))
+            .collect()
+    })();
+    let key = checked
+        .as_ref()
+        .map(|v| mhd_io::digest(&[v.as_flattened()]));
+    layout.agree_bytes(key.as_ref().map_or(&[][..], |v| &v[..]))?;
+    checked
+}
 
 fn pack(h: &Hierarchy, i: usize, s: usize) -> Row {
     let c = h.cells[s];
@@ -817,6 +845,7 @@ impl MovingSteps3 {
             stencil_open: false,
             compact_columns: false,
             writer_rates: false,
+            owner_gas_close: false,
             placement,
         })
     }
@@ -895,6 +924,8 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             stencil_open: self.stencil_open,
             compact_columns: self.compact_columns,
             writer_rates: self.writer_rates,
+            owner_gas_close: self.owner_gas_close,
+            gas_halo: None,
             ..Work::default()
         }
     }

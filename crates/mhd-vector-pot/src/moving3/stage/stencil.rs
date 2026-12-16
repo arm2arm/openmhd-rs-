@@ -6,6 +6,8 @@ use std::ops::Index;
 
 pub(in super::super) struct Stencil {
     pub producers: Vec<usize>,
+    /// At a mixed close only the owner can commit its ordered gas rows.
+    pub closing_key: Option<[u8; 32]>,
     /// Gas state, in increasing global ordinal, including all ghost rows.
     pub gas: Vec<usize>,
     slots: Vec<usize>,
@@ -93,6 +95,7 @@ impl Stencil {
         Ok((
             Self {
                 producers,
+                closing_key: None,
                 slots: index(n, &gas),
                 gas,
                 trace_slots: index(n, &traces),

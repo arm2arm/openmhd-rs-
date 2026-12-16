@@ -93,6 +93,15 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(self.writer_rates)
     }
 
+    /// Keep gas on the closing owners and their stencils at irregular
+    /// mixed Lloyd synchronization. Common Heun transitions and explicit
+    /// output still reconstruct the native state. Includes writer rates.
+    pub fn enable_owner_gas_close(&mut self) -> Result<bool> {
+        self.layout.agree(b"lloyd-owner-gas-close-v1")?;
+        self.owner_gas_close = self.enable_writer_rates()?;
+        Ok(self.owner_gas_close)
+    }
+
     /// The common clock, geometry and field for independent divergence
     /// diagnostics. No reusable velocity-dependent fluxes leave this view.
     pub fn closed_field(&self) -> Option<(f64, &ValidatedGeometry3, &[Vec3])> {
@@ -200,7 +209,12 @@ impl Parent {
             let set = map.incident.as_ref().ok_or("missing Lloyd face cut")?;
             if sim.dual.is_some()
                 || rank >= size
-                || map.owner.len() != sim.state.len()
+                || map.owner.len() != sim.geometry().cells().len()
+                || if work.gas_halo.is_some() {
+                    sim.state.len() != map.global.len() || sim.staged.closing.is_none()
+                } else {
+                    sim.state.len() != map.owner.len()
+                }
                 || map.owner.iter().any(|&r| r >= size)
                 || sim.staged.face_rows.len() != set.ordinals.len()
                 || !sim.staged.face_flux.is_empty()
@@ -217,7 +231,7 @@ impl Parent {
                 cut.usize(owner);
             }
             let image = if let Some(rates) = &sim.staged.closing {
-                let n = if rank == WRITER { sim.state.len() } else { 0 };
+                let n = if rank == WRITER { map.owner.len() } else { 0 };
                 if !work.owner_parent
                     || sim.epoch.support.support_ordinals().is_none()
                     || sim.staged.raw.len() != n
@@ -244,8 +258,15 @@ impl Parent {
                     prefix.floats(b);
                 }
                 let key = digest(&[b"lloyd-rate-prefix-v1", &prefix.finish()]);
-                let (header, records) = sim.parent_sections_with_witness(key)?;
-                header.image(&[], &records)
+                if work.gas_halo.is_some() {
+                    // The rate commitment already binds the owner gas
+                    // digests, fields, path and cut. Native rows are
+                    // encoded at their producers only after the receipt.
+                    sim.parent_header(key)?.image(&[], &[])
+                } else {
+                    let (header, records) = sim.parent_sections_with_witness(key)?;
+                    header.image(&[], &records)
+                }
             } else {
                 sim.checkpoint_bytes(&[])?
             };

@@ -47,6 +47,8 @@ enum Fault {
     RateValue,
     RateMissing,
     RateClock,
+    GasEcho,
+    GasDigest,
     CloseChecksum,
     CloseMissing,
     CloseOwner,
@@ -151,6 +153,15 @@ impl Layout for Check<'_> {
                                 _ => unreachable!(),
                             }
                             input[i] = mhd_io::seal(COMPACT, &body);
+                            self.fault.set(Fault::None);
+                        }
+                    }
+                    Fault::GasEcho => {
+                        const ECHO: u64 = 0x4d33_4743_0000_0001;
+                        if let Ok(payload) = mhd_io::unseal(&input[i], ECHO) {
+                            let mut body = payload.to_vec();
+                            *body.last_mut().unwrap() ^= 1;
+                            input[i] = mhd_io::seal(ECHO, &body);
                             self.fault.set(Fault::None);
                         }
                     }
@@ -278,6 +289,13 @@ impl Layout for Check<'_> {
                 self.fault.set(Fault::None);
             }
             const LIMITS: u64 = 0x4d33_4f50_0000_0001;
+            if fault == Fault::GasDigest
+                && rows.len() == self.ranks().get()
+                && rows.iter().all(|p| p.len() == 32)
+            {
+                rows[0][0] ^= 1;
+                self.fault.set(Fault::None);
+            }
             if fault == Fault::OpeningFlow
                 && rows.len() == self.ranks().get()
                 && rows.iter().all(|r| r.len() == 32)
@@ -676,6 +694,7 @@ fn check_lloyd_close(
     stencil: bool,
     compact: bool,
     writer: bool,
+    owner_gas: bool,
 ) -> Result<()> {
     let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
     let tag = b"lloyd-close-faults";
@@ -684,7 +703,9 @@ fn check_lloyd_close(
             .0
             .distribute_partitioned_gas(layout, None)?
             .with_owner_rollback::<true>()?;
-        let enabled = if writer {
+        let enabled = if owner_gas {
+            run.enable_owner_gas_close()?
+        } else if writer {
             run.enable_writer_rates()?
         } else if compact {
             run.enable_compact_columns()?
@@ -718,7 +739,7 @@ fn check_lloyd_close(
             }
         }
         if step.event.synchronized && incident {
-            if p.close_rates.is_some() != writer {
+            if p.close_rates.is_some() != writer || p.close_gas.is_some() != owner_gas {
                 return Err("wrong Lloyd rate assembly path".into());
             }
             held = p.support_faces;
@@ -859,6 +880,7 @@ fn check_lloyd_close(
         Fault::RateClock,
     ];
     let extra = if writer { &rate_faults[..] } else { &[] };
+    let gas_faults = [Fault::OpeningGas, Fault::GasEcho, Fault::GasDigest];
     for fault in [
         Fault::CloseChecksum,
         Fault::CloseMissing,
@@ -869,6 +891,7 @@ fn check_lloyd_close(
     ]
     .into_iter()
     .chain(extra.iter().copied())
+    .chain(gas_faults.into_iter().filter(|_| owner_gas))
     {
         layout.fault.set(fault);
         let rejected = run.advance().is_err();
@@ -893,6 +916,12 @@ fn check_lloyd_close(
         || run.checkpoint_bytes(tag)? != serial.checkpoint_bytes(tag)?
     {
         return Err("Lloyd retry differs from serial".into());
+    }
+    if owner_gas {
+        println!(
+            "GASFAULTS {} value echo digest rollback retry",
+            layout.rank()
+        );
     }
     if writer {
         println!(
@@ -1158,6 +1187,7 @@ fn main() {
             | "stencil-open"
             | "compact-columns"
             | "writer-rates"
+            | "owner-gas-close"
     ) {
         direct.with_peer_halos()
     } else {
@@ -1184,11 +1214,12 @@ fn main() {
             "owner-proofs"=>check_compact(&layout,true,false),
             "local-lloyd"=>check_compact(&layout,true,true),
             "sync-rows" => check_synchronized(&layout),
-            "lloyd-close" if !relays => check_lloyd_close(&layout,false,false,false,false),
-            "incident-close" if !relays => check_lloyd_close(&layout,true,false,false,false),
-            "stencil-open" if !relays => check_lloyd_close(&layout,true,true,false,false),
-            "writer-rates" if !relays => check_lloyd_close(&layout,true,true,true,true),
-            "compact-columns" if !relays => check_lloyd_close(&layout,true,true,true,false),
+            "lloyd-close" if !relays => check_lloyd_close(&layout,false,false,false,false,false),
+            "incident-close" if !relays => check_lloyd_close(&layout,true,false,false,false,false),
+            "stencil-open" if !relays => check_lloyd_close(&layout,true,true,false,false,false),
+            "owner-gas-close" if !relays => check_lloyd_close(&layout,true,true,true,true,true),
+            "writer-rates" if !relays => check_lloyd_close(&layout,true,true,true,true,false),
+            "compact-columns" if !relays => check_lloyd_close(&layout,true,true,true,false,false),
             "clip" => check_clipping(&layout),
             "window" => check_opening(&layout),
             "fits" => check_fits(&layout, false, false),
@@ -1196,7 +1227,7 @@ fn main() {
             "potential" => check_fits(&layout, true, true),
             "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates or direct peers".into()),
+            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close or direct peers".into()),
         }
     };
     if let Err(e) = run() {
