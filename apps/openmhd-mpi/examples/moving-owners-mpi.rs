@@ -162,6 +162,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--writer-rates needs --compact-columns".into());
     }
     let args = if writer_rates { &args[1..] } else { args };
+    let owner_gas = args.first().is_some_and(|s| s == "--owner-gas-close");
+    if owner_gas && !writer_rates {
+        return Err("--owner-gas-close needs --writer-rates".into());
+    }
+    let args = if owner_gas { &args[1..] } else { args };
     let reject = args.first().is_some_and(|s| s == "--reject-window");
     if reject && !local_parent {
         return Err("--reject-window needs owner rollback".into());
@@ -342,7 +347,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         let Driver::Parallel(run) = &mut driver else {
             return Err("--lloyd-close needs MPI".into());
         };
-        let enabled = if writer_rates && problem == "irregular" {
+        let enabled = if owner_gas && problem == "irregular" {
+            run.enable_owner_gas_close()?
+        } else if writer_rates && problem == "irregular" {
             run.enable_writer_rates()?
         } else if compact_columns && problem == "irregular" {
             run.enable_compact_columns()?
@@ -541,6 +548,25 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         return Err("invalid Lloyd opening incidence".into());
                     }
                     eprintln!("REOPEN {rank} {step} {old} {new} {moved} {total}");
+                }
+                if p.close_gas.is_some() != (owner_gas && p.close_rates.is_some()) {
+                    return Err("unmatched closing gas and rate paths".into());
+                }
+                if let Some([total, own, gas, review, union, records]) = p.close_gas {
+                    if !report.event.synchronized
+                        || total != p.cells
+                        || records != own
+                        || own > gas
+                        || gas.max(review) > union
+                        || union > total
+                        || union > gas + review
+                        || p.close_rates.is_none_or(|v| v[0] != own)
+                    {
+                        return Err("invalid owner gas inventory".into());
+                    }
+                    eprintln!(
+                        "CLOSEGAS {rank} {step} {total} {own} {gas} {review} {union} {records}"
+                    );
                 }
                 if let Some([own, assembled, total, bytes, meta]) = p.close_rates {
                     let peers = layout.map_or(0, |l| l.ranks().get() - 1);

@@ -3,6 +3,7 @@
 mod gas;
 mod mean;
 mod potential;
+mod synchronized;
 use super::*;
 use crate::auxiliary3::{SmoothVelocity3, VelocitySample3};
 use mhd_io::{seal, unseal};
@@ -20,6 +21,7 @@ pub(in super::super::super) struct Prediction {
     pub minima: [f64; 2],
     pub potential_plan: std::time::Duration,
     pub mean_rows: [usize; 2],
+    pub full_field: Option<Vec<Vec3>>,
 }
 
 fn agreed<T>(layout: &dyn Transport, value: Result<T>) -> Result<T> {
@@ -569,6 +571,7 @@ impl CellMap {
             minima,
             potential_plan,
             mean_rows,
+            full_field: None,
         })
     }
 }

@@ -74,6 +74,8 @@ impl Parent {
 pub(in super::super) struct Snapshot {
     header: ParentHeader,
     parent: [u8; 32],
+    // Only the internal identity changes. All output still uses header.image.
+    fragmented: bool,
     count: usize,
     local: usize,
     block: Vec<u8>,
@@ -104,7 +106,76 @@ fn pack(rank: usize, parent: &[u8; 32], rows: &[u8], ordinals: &[usize]) -> Resu
     Ok(seal(BLOCK, &w.finish()))
 }
 
+fn fragment_key(header: &ParentHeader, hashes: &[[u8; 32]]) -> [u8; 32] {
+    digest(&[
+        b"lloyd-native-parts-v1",
+        &header.image(&[], &[]),
+        hashes.as_flattened(),
+    ])
+}
+
+// Blocks contain the ordinary rollback prefix, followed by the canonical
+// count and (global ordinal, native row) sequence. Commit that sequence
+// before adding the parent identifier to avoid a circular digest.
+fn piece(ids: &[usize], records: &[u8]) -> Result<Vec<u8>> {
+    if records.len() != ids.len() * RECORD_BYTES || ids.windows(2).any(|p| p[0] >= p[1]) {
+        return Err("invalid owner record sequence".into());
+    }
+    let mut w = Encoder::new();
+    w.usize(ids.len());
+    for (&i, row) in ids.iter().zip(records.chunks_exact(RECORD_BYTES)) {
+        w.usize(i);
+        w.bytes(row);
+    }
+    Ok(w.finish())
+}
+
+fn wrap_piece(rank: usize, parent: &[u8; 32], part: &[u8]) -> Vec<u8> {
+    let mut w = Encoder::new();
+    w.usize(rank);
+    w.bytes(parent);
+    let mut data = w.finish();
+    data.extend_from_slice(part);
+    seal(BLOCK, &data)
+}
+
 impl Snapshot {
+    fn capture_cut(
+        layout: &dyn Exchange,
+        rank: usize,
+        sim: &PeriodicMhd3,
+        witness: [u8; 32],
+        map: &CellMap,
+    ) -> Result<Self> {
+        let prepared = (|| -> Result<_> {
+            if sim.dual.is_some()
+                || !map.global.iter().copied().eq(map
+                    .owner
+                    .iter()
+                    .enumerate()
+                    .filter_map(|(i, &r)| (r == rank).then_some(i)))
+            {
+                return Err("incorrect closing native record owners".into());
+            }
+            let header = sim.parent_header(witness)?;
+            let records = sim.parent_records(map.global.iter().copied())?;
+            Ok((header, piece(&map.global, &records)?))
+        })();
+        let (header, part) = agree(layout, prepared)?;
+        let hashes = owner_digests(layout, rank, digest(&[&part]))?;
+        let parent = fragment_key(&header, &hashes);
+        layout.agree_bytes(&parent)?;
+        Ok(Self {
+            header,
+            parent,
+            fragmented: true,
+            count: map.owner.len(),
+            local: map.global.len(),
+            block: wrap_piece(rank, &parent, &part),
+            accepted: None,
+        })
+    }
+
     fn capture(layout: &dyn Exchange, rank: usize, source: &Parent, map: &CellMap) -> Result<Self> {
         let sim = source.current().ok_or("missing rollback source")?;
         let (header, rows) = agree(layout, source.sections())?;
@@ -127,6 +198,7 @@ impl Snapshot {
         Ok(Self {
             header,
             parent,
+            fragmented: false,
             count: map.owner.len(),
             local: map.global.len(),
             accepted: None,
@@ -137,10 +209,16 @@ impl Snapshot {
     fn join(&self, blocks: &[Vec<u8>], metadata: &[u8]) -> Result<Vec<u8>> {
         let mut rows = vec![0; self.count * RECORD_BYTES];
         let mut seen = vec![false; self.count];
+        let mut hashes = Vec::new();
         for (rank, block) in blocks.iter().enumerate() {
-            let mut r = Decoder::new(unseal(block, BLOCK)?);
+            let body = unseal(block, BLOCK)?;
+            let mut r = Decoder::new(body);
             if r.usize()? != rank || r.bytes()? != self.parent {
                 return Err("wrong rollback rank or generation".into());
+            }
+            if self.fragmented {
+                // rank (8), digest length (8), digest (32), all checked above
+                hashes.push(digest(&[&body[48..]]));
             }
             let n = r.count(16 + RECORD_BYTES)?;
             let mut last = None;
@@ -161,6 +239,12 @@ impl Snapshot {
         }
         if seen.contains(&false) {
             return Err("missing rollback row".into());
+        }
+        if self.fragmented {
+            if fragment_key(&self.header, &hashes) != self.parent {
+                return Err("changed owner rollback fragment".into());
+            }
+            return Ok(self.header.image(metadata, &rows));
         }
         let original = self.header.image(&[], &rows);
         if digest(&[&original]) != self.parent {
@@ -232,6 +316,7 @@ impl<'a, L: Layout> DistributedMovingSteps3<'a, L> {
             stencil_open: false,
             compact_columns: false,
             writer_rates: false,
+            owner_gas_close: false,
             sweep_transport: self.sweep_transport,
         };
         // A restart can enter in the middle of a mixed window.
@@ -331,6 +416,58 @@ mod tests {
     }
 
     #[test]
+    fn owner_close_reassembles_disjoint_native_rows_and_rejects_resealed_edits() -> Result<()> {
+        let run = session()?;
+        let sim = run.synchronized();
+        let (header, rows) = sim.parent_sections()?;
+        let mut pieces = Vec::new();
+        for rank in 0..3 {
+            let ids: Vec<_> = (0..sim.state.len())
+                .filter(|i| 2 * (i % 2) == rank)
+                .collect();
+            let local: Vec<u8> = ids
+                .iter()
+                .flat_map(|&i| {
+                    rows[i * RECORD_BYTES..(i + 1) * RECORD_BYTES]
+                        .iter()
+                        .copied()
+                })
+                .collect();
+            pieces.push(piece(&ids, &local)?);
+        }
+        let hashes: Vec<_> = pieces.iter().map(|p| digest(&[p])).collect();
+        let parent = fragment_key(&header, &hashes);
+        let mut blocks: Vec<_> = pieces
+            .iter()
+            .enumerate()
+            .map(|(r, p)| wrap_piece(r, &parent, p))
+            .collect();
+        let s = Snapshot {
+            header,
+            parent,
+            fragmented: true,
+            count: sim.state.len(),
+            local: 0,
+            block: blocks[1].clone(),
+            accepted: None,
+        };
+        let meta = b"metadata\\0";
+        assert_eq!(s.join(&blocks, meta)?, sim.checkpoint_bytes(meta)?);
+        assert!(
+            s.join(
+                &[blocks[0].clone(), wrap_piece(1, &parent, &pieces[2])],
+                meta
+            )
+            .is_err()
+        );
+        assert!(s.join(&blocks[..2], meta).is_err());
+        *pieces[2].last_mut().unwrap() ^= 1;
+        blocks[2] = wrap_piece(2, &parent, &pieces[2]);
+        assert!(s.join(&blocks, meta).is_err());
+        Ok(())
+    }
+
+    #[test]
     fn interleaved_backup_checks_empty_ranks_identity_and_resealed_rows() -> Result<()> {
         let run = session()?;
         let sim = run.synchronized();
@@ -341,6 +478,7 @@ mod tests {
         let s = Snapshot {
             header,
             parent,
+            fragmented: false,
             count: 64,
             local: 32,
             accepted: None,

@@ -24,6 +24,7 @@ impl Reuse {
         layout: &dyn Exchange,
         rank: usize,
         compact: bool,
+        halo: Option<[u8; 32]>,
     ) -> Result<Option<Self>> {
         if sim.methods.induction == InductionTransport3::LowDissipationPoint
             || !ScreenedCurl::can_restrict(
@@ -39,7 +40,10 @@ impl Reuse {
                 .then(|| projection::Retained::capture(&sim.epoch, &map.global))
                 .transpose()?,
             ids: map.ids,
-            halo: map.opening_hash(layout, rank, sim)?,
+            halo: match halo {
+                Some(h) => h,
+                None => map.opening_hash(layout, rank, sim)?,
+            },
             auxiliary: sim.closure.auxiliary.clone(),
             bulk: sim.closure.bulk,
         }))

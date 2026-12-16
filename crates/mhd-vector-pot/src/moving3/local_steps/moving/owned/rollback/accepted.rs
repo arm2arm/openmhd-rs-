@@ -107,22 +107,42 @@ impl Parent {
         layout: &dyn Exchange,
         rank: usize,
         map: &CellMap,
-        work: &Work<'_>,
+        work: &mut Work<'_>,
     ) -> Result<Self> {
-        let mut snapshot = Snapshot::capture(layout, rank, &self, map)?;
+        let mut snapshot = if work.gas_halo.is_some() {
+            let Self::Restage(sim, witness, Some(_)) = &self else {
+                return Err("missing owner-gas witness".into());
+            };
+            Snapshot::capture_cut(layout, rank, sim, *witness, map)?
+        } else {
+            Snapshot::capture(layout, rank, &self, map)?
+        };
         let Self::Restage(sim, _, Some(owners)) = self else {
             return Err("accepted rows require an incident Lloyd parent".into());
         };
-        let hashes = expected(
-            layout.rank_count().get(),
-            &snapshot.parent,
-            &owners,
-            &sim.state,
-        );
+        let hashes = if snapshot.fragmented {
+            if let Some(inventory) = work.profile.as_mut().and_then(|p| p.close_gas.as_mut()) {
+                inventory[5] = snapshot.local;
+            }
+            let mut w = prefix(rank, &snapshot.parent);
+            for s in &sim.state {
+                w.floats(&s.conserved);
+                w.floats(&s.potential);
+                w.float(s.phi);
+            }
+            owner_digests(layout, rank, digest(&[&w.finish()]))?
+        } else {
+            expected(
+                layout.rank_count().get(),
+                &snapshot.parent,
+                &owners,
+                &sim.state,
+            )
+        };
         let reuse = if work.stencil_open {
             let reuse = agree(
                 layout,
-                opening::Reuse::new(&sim, map, layout, rank, work.compact_columns),
+                opening::Reuse::new(&sim, map, layout, rank, work.compact_columns, work.gas_halo),
             )?;
             layout.agree_bytes(&[u8::from(reuse.is_some())])?;
             reuse

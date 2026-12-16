@@ -941,7 +941,13 @@ impl StageGeometry<'_> {
         let mesh = op.mesh();
         let n = mesh.cells().len();
         let subset = route.and_then(|r| r.stencil);
-        if subset.is_some() && (KEYED || dual_energy.is_some() || active_faces.is_some()) {
+        let owner_close = KEYED
+            && route.is_some_and(|r| r.lloyd_close && r.writer_cells.is_some())
+            && subset.is_some_and(|s| s.closing_key.is_some() && s.potential_slots.is_none())
+            && self.magnetic.synchronized_rows().is_some();
+        if subset.is_some()
+            && ((KEYED && !owner_close) || dual_energy.is_some() || active_faces.is_some())
+        {
             return Err("unsupported sparse prediction".into());
         }
         if self.epoch.fits.restricted()
@@ -1631,11 +1637,21 @@ impl StageGeometry<'_> {
                 }
                 w.floats(&g.domain().anchor);
                 w.floats(&g.domain().width);
-                for (cell, state) in g.cells().iter().zip(state) {
-                    w.floats(&cell.generator.position);
-                    w.floats(&state.potential);
-                    w.floats(&state.conserved);
-                    w.float(state.phi);
+                if let Some(key) = subset.and_then(|s| s.closing_key) {
+                    w.bytes(b"owner-gas-close-v1");
+                    w.bytes(&key);
+                    for (i, cell) in g.cells().iter().enumerate() {
+                        w.floats(&cell.generator.position);
+                        w.floats(&av[i]);
+                        w.float(scalar[i][0]);
+                    }
+                } else {
+                    for (cell, state) in g.cells().iter().zip(state) {
+                        w.floats(&cell.generator.position);
+                        w.floats(&state.potential);
+                        w.floats(&state.conserved);
+                        w.float(state.phi);
+                    }
                 }
                 mhd_io::digest(&[&w.finish()])
             });
