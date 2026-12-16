@@ -158,12 +158,12 @@ impl Tile<'_> {
         let mut count = 0;
         for (source, bytes) in incoming.iter().enumerate() {
             let mut last = None;
-            if !bytes.len().is_multiple_of(width + 16) || (source == self.rank && !bytes.is_empty())
-            {
+            let chunks = bytes.chunks_exact(width + 16);
+            if !chunks.remainder().is_empty() || (source == self.rank && !bytes.is_empty()) {
                 return Err("clip review packet length".into());
             }
-            let mut d = Decoder::new(bytes);
-            for _ in 0..bytes.len() / (width + 16) {
+            for chunk in chunks {
+                let mut d = Decoder::new(chunk);
                 let j = d
                     .usize()?
                     .checked_sub(self.start)
@@ -180,9 +180,9 @@ impl Tile<'_> {
                 }
                 rows[j] = row.to_vec();
                 last = Some(j);
+                d.finish()?;
                 count += 1;
             }
-            d.finish()?;
         }
         if full && rows.iter().any(|v| v.len() != BODY) {
             return Err("incomplete clip review".into());
@@ -433,6 +433,13 @@ mod tests {
         assert!(
             tile(0)
                 .unpack_review(0, &wrong, &mut packed[0].0.clone())
+                .is_err()
+        );
+        let mut truncated = input(0);
+        truncated[1].pop();
+        assert!(
+            tile(0)
+                .unpack_review(0, &truncated, &mut packed[0].0.clone())
                 .is_err()
         );
         let me = tile(0);
