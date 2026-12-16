@@ -242,6 +242,9 @@ pub struct DriftAssembly3 {
     /// Ordered tile reviews, reviewed cells, incoming complete summaries,
     /// incoming incident proofs, nonempty receipts and received bytes.
     pub clip_review: Option<[usize; 6]>,
+    /// Number of face planes decoded from the current, image-aware drift
+    /// instead of a normal and translation sent by the left owner.
+    pub replayed_planes: usize,
     pub published_faces: usize,
     pub published_bytes: usize,
     pub imported_bytes: usize,

@@ -556,7 +556,7 @@ fn check_lloyd_close(layout: &Check<'_>, incident: bool) -> Result<()> {
             .distribute_partitioned_gas(layout, None)?
             .with_owner_rollback::<true>()?;
         let enabled = if incident {
-            run.enable_incident_close()?
+            run.enable_plane_replay()?
         } else {
             run.enable_lloyd_close()?
         };

@@ -137,6 +137,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--incident-close needs --lloyd-close".into());
     }
     let args = if incident_close { &args[1..] } else { args };
+    let replay_planes = args.first().is_some_and(|s| s == "--replay-planes");
+    if replay_planes && !incident_close {
+        return Err("--replay-planes needs --incident-close".into());
+    }
+    let args = if replay_planes { &args[1..] } else { args };
     let reject = args.first().is_some_and(|s| s == "--reject-window");
     if reject && !local_parent {
         return Err("--reject-window needs owner rollback".into());
@@ -302,7 +307,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         let Driver::Parallel(run) = &mut driver else {
             return Err("--lloyd-close needs MPI".into());
         };
-        let enabled = if incident_close {
+        let enabled = if replay_planes {
+            run.enable_plane_replay()?
+        } else if incident_close {
             run.enable_incident_close()?
         } else {
             run.enable_lloyd_close()?
@@ -534,6 +541,19 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         "POLYGONS {rank} {step} {} {} {}",
                         a.resident_polygons, p.sweep_global, a.polygon_check_bytes
                     );
+                    if replay_planes {
+                        if a.replayed_planes != p.sweep_global || a.clip_review.is_none() {
+                            return Err("incomplete periodic plane replay".into());
+                        }
+                        eprintln!(
+                            "PLANES {rank} {step} {} {} {}",
+                            a.replayed_planes,
+                            a.published_faces,
+                            a.replayed_planes - a.published_faces
+                        );
+                    } else if a.replayed_planes != 0 {
+                        return Err("unexpected periodic plane replay".into());
+                    }
                     if let Some([tiles, checked, reviews, proofs, acks, traffic]) = a.clip_review {
                         eprintln!(
                             "REVIEWS {rank} {step} {tiles} {checked} {reviews} {proofs} {acks} {traffic}"

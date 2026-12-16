@@ -1,6 +1,14 @@
 //! Match the two independently clipped exact polygons before retaining a single shared face.
 use super::*;
 
+pub(super) fn chart_translation(displacement: [D; 3]) -> Result<Vec3> {
+    Point {
+        numerator: displacement.map(|v| v.neg()),
+        denominator: D::one(),
+    }
+    .scaled_f64(&D::one())
+}
+
 pub(super) struct ClosedFace {
     pub(super) face: SharedFace3,
     pub(super) right_translation: Vec3,
@@ -52,11 +60,7 @@ impl ClosedFace {
                 }
                 let displacement = separation(low, high, left.plane.wrapped_image, width)?;
                 paired(left, right, &displacement, length)?;
-                let translation = Point {
-                    numerator: displacement.map(|v| v.neg()),
-                    denominator: D::one(),
-                }
-                .scaled_f64(&D::one())?;
+                let translation = chart_translation(displacement)?;
                 (Some(right.owner as u32), translation)
             }
         };

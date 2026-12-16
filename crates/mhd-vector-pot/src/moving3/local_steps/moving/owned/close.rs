@@ -46,6 +46,15 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(self.incident_close)
     }
 
+    /// Reconstruct periodic face planes at their consumers, with the same
+    /// ownership rules as enable_incident_close. Agree before changing the
+    /// wire format, including on ranks with no cells.
+    pub fn enable_plane_replay(&mut self) -> Result<bool> {
+        self.layout.agree(b"lloyd-plane-replay-v1")?;
+        self.replay_planes = self.enable_incident_close()?;
+        Ok(self.replay_planes)
+    }
+
     /// The common clock, geometry and field for independent divergence
     /// diagnostics. No reusable velocity-dependent fluxes leave this view.
     pub fn closed_field(&self) -> Option<(f64, &ValidatedGeometry3, &[Vec3])> {

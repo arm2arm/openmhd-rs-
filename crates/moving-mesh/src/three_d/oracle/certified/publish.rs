@@ -11,12 +11,24 @@ mod incident;
 pub(super) const FULL: u8 = 0;
 pub(super) const VERTICES: u8 = 1;
 pub(super) const FLUX: u8 = 2;
+pub(super) const REPLAY: u8 = 3;
+pub(super) const REPLAY_FLUX: u8 = 4;
+
+fn replay(mode: u8) -> bool {
+    matches!(mode, REPLAY | REPLAY_FLUX)
+}
+
+fn flux_only(mode: u8) -> bool {
+    matches!(mode, FLUX | REPLAY_FLUX)
+}
 
 fn tag(mode: u8) -> u64 {
     match mode {
         FULL => METRICS,
         VERTICES => INCIDENT_METRICS,
         FLUX => 0x564f_524f_434c_0009,
+        REPLAY => 0x564f_524f_434c_000c,
+        REPLAY_FLUX => 0x564f_524f_434c_000d,
         _ => unreachable!("invalid internal face protocol"),
     }
 }
@@ -87,13 +99,17 @@ fn face_record<const MODE: u8>(face: &SharedFace3, translation: Vec3) -> Wire<Ve
             out.u64(image as u64);
         }
     }
-    out.floats(&translation);
+    if !replay(MODE) {
+        out.floats(&translation);
+    }
     out.float(face.area);
-    out.floats(&face.normal);
+    if !replay(MODE) {
+        out.floats(&face.normal);
+    }
     out.floats(&face.centroid_offset);
     out.float(face.plane_distance);
     if MODE != FULL {
-        if MODE != FLUX {
+        if !flux_only(MODE) {
             incident::write_tensor(&mut out, &mesh(face.covariance())?);
         }
         return Ok(out.finish());
@@ -140,18 +156,34 @@ fn read_face<const MODE: u8>(
     if image.0.iter().any(|k| !(-1..=1).contains(k)) {
         return Err("drift image range".into());
     }
-    let (key, sign) = mesh(key(site, motion.at(right)?, image))?;
+    let neighbour = motion.at(right)?;
+    let (key, sign) = mesh(key(site, neighbour, image))?;
     if sign != 1 {
         return Err("reversed drift producer".into());
     }
-    let translation = vector(&mut input)?;
-    let area = positive(&mut input)?;
-    let normal = vector(&mut input)?;
+    let (translation, area, normal) = if replay(MODE) {
+        // Use the lifted drift at this endpoint, including the transmitted
+        // wrapped image. A nearest-image rule would lose periodic self pairs.
+        let width = motion.path.domain().width.map(D::from_f64);
+        let delta = mesh(separation(site, neighbour, image, &width))?;
+        let (normal, _) = mesh(moments::normal_and_axis(&delta))?;
+        (
+            mesh(assembly::chart_translation(delta))?,
+            positive(&mut input)?,
+            normal,
+        )
+    } else {
+        (
+            vector(&mut input)?,
+            positive(&mut input)?,
+            vector(&mut input)?,
+        )
+    };
     let centroid_offset = vector(&mut input)?;
     let plane_distance = positive(&mut input)?;
     let covariance = match MODE {
-        FLUX => None,
-        VERTICES => Some(Box::new(incident::read_tensor(&mut input)?)),
+        FLUX | REPLAY_FLUX => None,
+        VERTICES | REPLAY => Some(Box::new(incident::read_tensor(&mut input)?)),
         _ => Some(Box::new(tensor(&mut input)?)),
     };
     let n = if MODE != FULL { 0 } else { input.count(24)? };
@@ -234,6 +266,7 @@ struct Inventory<const MODE: u8> {
     faces: Vec<SharedFace3>,
     incidence: Vec<Vec<FaceIncidence3>>,
     incident: Vec<usize>,
+    planes: Option<Encoder>,
     quality: GeometryQuality3,
     cost: ClipCensus3,
     report: DriftAssembly3,
@@ -247,6 +280,7 @@ impl<const MODE: u8> Inventory<MODE> {
             faces: Vec::with_capacity(c.global_faces),
             incidence: vec![Vec::new(); c.global_cells],
             incident: Vec::with_capacity(c.incident_faces),
+            planes: replay(MODE).then(Encoder::new),
             quality: GeometryQuality3::default(),
             cost: ClipCensus3::default(),
             report: DriftAssembly3 {
@@ -345,12 +379,23 @@ impl<const MODE: u8> Inventory<MODE> {
             if cut.incident(index, right) {
                 let s = self.incident.len();
                 let expected = patch.faces.get(s).ok_or("extra incident drift face")?;
+                // Independently check both omitted vectors on both incident
+                // owners, including signed zeros. Other ranks agree on the
+                // ordered reconstruction below before publishing any rows.
                 if face.key != expected.key
+                    || right_translation.map(f64::to_bits)
+                        != patch.support.translations[s].map(f64::to_bits)
+                    || face.normal.map(f64::to_bits) != expected.normal.map(f64::to_bits)
                     || raw != face_record::<MODE>(expected, patch.support.translations[s])?
                 {
                     return Err("paired drift face differs on its incident owner".into());
                 }
                 self.incident.push(self.faces.len());
+            }
+            if let Some(planes) = &mut self.planes {
+                planes.floats(&right_translation);
+                planes.floats(&face.normal);
+                self.report.replayed_planes += 1;
             }
             let closed = assembly::ClosedFace {
                 face,
@@ -383,7 +428,7 @@ impl<const MODE: u8> Inventory<MODE> {
             // been checked. Move the owned polygons, avoiding a second copy.
             for (&j, source) in self.incident.iter().zip(patch.faces) {
                 let target = &mut self.faces[j];
-                if MODE == FLUX {
+                if flux_only(MODE) {
                     if !target.same_surface(&source) || source.covariance.is_none() {
                         return Err("unmatched incident surface".into());
                     }
@@ -482,15 +527,26 @@ impl patch::Paired {
                 })(),
             )?;
             layout.agree_bytes(&stamp)?;
-            agree(
-                layout,
-                on_team(team, || {
-                    for packet in &packets {
-                        state.append(packet, motion, &self.patch, cut)?;
-                    }
-                    Ok(())
-                }),
-            )?;
+            let decoded = on_team(team, || -> Wire<()> {
+                for packet in &packets {
+                    state.append(packet, motion, &self.patch, cut)?;
+                }
+                Ok(())
+            });
+            if let Some(planes) = &mut state.planes {
+                // Bind the recovered vectors to this exact ordered set of
+                // owner packets in the existing tile acceptance collective.
+                let mut receipt = [0; 33];
+                if decoded.is_ok() {
+                    receipt[0] = 1;
+                    receipt[1..]
+                        .copy_from_slice(&digest(&[&stamp, &std::mem::take(planes).finish()]));
+                }
+                layout.agree_bytes(&receipt)?;
+                decoded?;
+            } else {
+                agree(layout, decoded)?;
+            }
         }
         agree(layout, on_team(team, || state.finish(self, length)))
     }
@@ -570,6 +626,63 @@ mod tests {
     }
 
     #[test]
+    fn replay_preserves_periodic_planes_and_removes_six_words_per_face() -> Wire<()> {
+        let (mut domain, mut sites) = fixture();
+        let layout = LocalLayout(NonZeroUsize::MIN);
+        domain.width = [1.25, 1.5, 1.];
+        // Nonuniform velocities and multiple image crossings, then all
+        // self pairs. A rounded, normalized chart displacement is not
+        // necessarily the exact normal of the original bisector.
+        for n in [8, 1] {
+            sites.truncate(n);
+            let start = mesh(HalfSpaceOracle3::build_supported_periodic(domain, &sites))?;
+            let path = GeneratorPath3::new(start.geometry());
+            let v = sites
+                .iter()
+                .enumerate()
+                .map(|(i, g)| {
+                    let x = i as f64 * 0.0013;
+                    (g.id, [2.73 + x, -1.915 + x * x, 0.892 - x])
+                })
+                .collect();
+            let owners = vec![0; n];
+            let flux = |g: &ValidatedGeometry3| Ok(vec![0; g.faces().len()]);
+            for routed in [false, true] {
+                let (reference, checked, old) = if routed {
+                    HalfSpaceOracle3::build_flux_moment_drift_periodic(
+                        &path, &v, 1., &owners, &layout, None, flux,
+                    )?
+                } else {
+                    HalfSpaceOracle3::build_incident_polygon_drift_periodic(
+                        &path, &v, 1., &owners, &layout, None,
+                    )?
+                };
+                let (new, cost, report) = HalfSpaceOracle3::build_replayed_drift_periodic(
+                    &path,
+                    &v,
+                    1.,
+                    &owners,
+                    &layout,
+                    None,
+                    if routed { Some(&flux) } else { None },
+                )?;
+                same_cells_and_faces(reference.geometry(), new.geometry());
+                assert_eq!(reference.support_counts(), new.support_counts());
+                assert_eq!(checked, cost);
+                assert_eq!(report.published_faces, reference.geometry().faces().len());
+                assert_eq!(report.replayed_planes, report.published_faces);
+                assert_eq!(
+                    old.published_bytes,
+                    report.published_bytes + 48 * report.replayed_planes
+                );
+                assert_eq!(report.flux_moments, old.flux_moments);
+                assert_eq!(report.clip_review, Some([1, n, 0, 0, 0, 0]));
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
     fn publication_rejects_stale_incomplete_and_inconsistent_rows() -> Wire<()> {
         let (domain, sites) = fixture();
         let layout = LocalLayout(NonZeroUsize::MIN);
@@ -592,6 +705,37 @@ mod tests {
             .paired(&[41; 32], &owners, 0, &layout, None, false)?
             .unwrap();
         let local = pair.record::<VERTICES>(0)?;
+        let compact = pair.record::<REPLAY>(0)?;
+        assert!(
+            Inventory::<REPLAY>::new(&pair, (8, false))
+                .append(&local, &motion, &pair.patch, cut)
+                .is_err()
+        );
+        assert!(
+            Inventory::<REPLAY_FLUX>::new(&pair, (8, false))
+                .append(&compact, &motion, &pair.patch, cut)
+                .is_err()
+        );
+        // The payload still has a valid seal when a receiver's local
+        // plane differs. Reject even a one-bit change to an omitted word.
+        for normal in [true, false] {
+            let f = pair.patch.faces[0].normal[0];
+            let g = pair.patch.support.translations[0][0];
+            if normal {
+                pair.patch.faces[0].normal[0] = f64::from_bits(f.to_bits() ^ 1);
+            } else {
+                pair.patch.support.translations[0][0] = f64::from_bits(g.to_bits() ^ 1);
+            }
+            assert_eq!(pair.record::<REPLAY>(0)?, compact);
+            assert!(
+                Inventory::<REPLAY>::new(&pair, (8, false))
+                    .append(&compact, &motion, &pair.patch, cut)
+                    .is_err()
+            );
+            pair.patch.faces[0].normal[0] = f;
+            pair.patch.support.translations[0][0] = g;
+        }
+        Inventory::<REPLAY>::new(&pair, (8, false)).append(&compact, &motion, &pair.patch, cut)?;
         let mut wrong_mode = Inventory::<FULL>::new(&pair, (8, false));
         assert!(
             wrong_mode

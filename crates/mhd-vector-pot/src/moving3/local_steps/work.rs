@@ -128,6 +128,7 @@ pub(super) struct Work<'a> {
     pub partitioned_gas: bool,
     pub lloyd_close: bool,
     pub incident_close: bool,
+    pub replay_planes: bool,
     pub owner_columns: bool,
     pub incident_supports: bool,
     pub team: Option<&'a parallel::RankTeam>,

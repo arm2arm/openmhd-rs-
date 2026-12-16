@@ -740,7 +740,9 @@ impl Hierarchy {
                                 sim.velocity,
                                 elapsed,
                                 owners,
-                                if cut {
+                                if cut && work.replay_planes {
+                                    metric::DriftCut::Replay(flux)
+                                } else if cut {
                                     flux.map_or(metric::DriftCut::Vertices, metric::DriftCut::Flux)
                                 } else {
                                     metric::DriftCut::Full

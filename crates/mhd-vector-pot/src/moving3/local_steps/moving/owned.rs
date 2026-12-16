@@ -54,6 +54,7 @@ pub struct DistributedMovingSteps3<'a, L, const LOCAL: bool = false> {
     placement: Placement,
     lloyd_close: bool,
     incident_close: bool,
+    replay_planes: bool,
     sweep_transport: Option<SweepAdapter<L>>,
 }
 
@@ -751,6 +752,7 @@ impl MovingSteps3 {
             sweep_transport,
             lloyd_close: false,
             incident_close: false,
+            replay_planes: false,
             placement,
         })
     }
@@ -824,6 +826,7 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             partitioned_gas: mode == Some(Sweeps::PartitionedGas),
             lloyd_close: self.lloyd_close,
             incident_close: self.incident_close,
+            replay_planes: self.replay_planes,
             ..Work::default()
         }
     }
