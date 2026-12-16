@@ -53,6 +53,7 @@ pub struct DistributedMovingSteps3<'a, L, const LOCAL: bool = false> {
     layout: &'a L,
     placement: Placement,
     lloyd_close: bool,
+    incident_close: bool,
     sweep_transport: Option<SweepAdapter<L>>,
 }
 
@@ -339,7 +340,13 @@ fn encode_witness(
 }
 
 impl Trial {
-    pub(super) fn distribute(&mut self, state: &Placement, layout: &dyn Exchange) -> Result<()> {
+    pub(super) fn distribute(
+        &mut self,
+        state: &Placement,
+        layout: &dyn Exchange,
+        previous: Option<&[usize]>,
+        work: &mut Work<'_>,
+    ) -> Result<()> {
         let map = CellMap::new(
             self,
             state.rank,
@@ -350,7 +357,23 @@ impl Trial {
         )?;
         let rows: Vec<_> = map.global.iter().map(|&i| pack(&self.h, i, i)).collect();
         install(&mut self.h, &rows);
-        if let Some(set) = &map.incident {
+        if let Some(old) = previous {
+            let before = self.h.face_sample.len();
+            work.sweeps.ok_or("no Lloyd opening transport")?.reopen(
+                &mut self.h,
+                &mut self.metric,
+                old,
+                &map,
+            )?;
+            if let Some(profile) = &mut work.profile {
+                profile.reopened_faces = Some([
+                    before,
+                    self.h.face_sample.len(),
+                    old.iter().zip(&map.owner).filter(|(a, b)| a != b).count(),
+                    self.h.schedule.faces.len(),
+                ]);
+            }
+        } else if let Some(set) = &map.incident {
             self.metric.retain(&set.ordinals);
             self.h.face_sample = set
                 .ordinals
@@ -720,13 +743,14 @@ impl MovingSteps3 {
         placement.delivery = delivery;
         placement.charge = charge;
         if let Some(t) = &mut self.active {
-            t.distribute(&placement, layout)?;
+            t.distribute(&placement, layout, None, &mut Work::default())?;
         }
         Ok(DistributedMovingSteps3 {
             run: self,
             layout,
             sweep_transport,
             lloyd_close: false,
+            incident_close: false,
             placement,
         })
     }
@@ -799,6 +823,7 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             partitioned_mean: mode.is_some_and(Sweeps::split_mean),
             partitioned_gas: mode == Some(Sweeps::PartitionedGas),
             lloyd_close: self.lloyd_close,
+            incident_close: self.incident_close,
             ..Work::default()
         }
     }

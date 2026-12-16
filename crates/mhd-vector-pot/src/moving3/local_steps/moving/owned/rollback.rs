@@ -11,7 +11,7 @@ pub(in super::super) enum Parent {
     Resident(Box<PeriodicMhd3>),
     // Immutable between windows. The native witness replaces the obsolete
     // face rates. Only a fresh velocity-dependent stage can advance it.
-    Restage(Box<PeriodicMhd3>, [u8; 32]),
+    Restage(Box<PeriodicMhd3>, [u8; 32], Option<Box<[usize]>>),
     Local(Box<Snapshot>),
 }
 
@@ -31,15 +31,22 @@ impl Parent {
 
     pub(in super::super) fn current(&self) -> Option<&PeriodicMhd3> {
         match self {
-            Self::Resident(state) | Self::Restage(state, _) => Some(state),
+            Self::Resident(state) | Self::Restage(state, ..) => Some(state),
             Self::Local(_) => None,
+        }
+    }
+
+    pub(in super::super) fn incident_owners(&self) -> Option<&[usize]> {
+        match self {
+            Self::Restage(_, _, owners) => owners.as_deref(),
+            _ => None,
         }
     }
 
     fn sections(&self) -> Result<(ParentHeader, Vec<u8>)> {
         match self {
             Self::Resident(state) => state.parent_sections(),
-            Self::Restage(state, witness) => state.parent_sections_with_witness(*witness),
+            Self::Restage(state, witness, _) => state.parent_sections_with_witness(*witness),
             Self::Local(_) => Err("rollback snapshot already stored".into()),
         }
     }
@@ -214,6 +221,7 @@ impl<'a, L: Layout> DistributedMovingSteps3<'a, L> {
             layout: self.layout,
             placement: self.placement,
             lloyd_close: false,
+            incident_close: false,
             sweep_transport: self.sweep_transport,
         };
         // A restart can enter in the middle of a mixed window.

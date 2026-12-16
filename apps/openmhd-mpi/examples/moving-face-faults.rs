@@ -543,7 +543,7 @@ fn check_compact(layout: &Check<'_>, owner_proofs: bool, local: bool) -> Result<
     Ok(())
 }
 
-fn check_lloyd_close(layout: &Check<'_>) -> Result<()> {
+fn check_lloyd_close(layout: &Check<'_>, incident: bool) -> Result<()> {
     let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
     let tag = b"lloyd-close-faults";
     let enter = |image: &[u8]| -> Result<_> {
@@ -551,15 +551,30 @@ fn check_lloyd_close(layout: &Check<'_>) -> Result<()> {
             .0
             .distribute_partitioned_gas(layout, None)?
             .with_owner_rollback::<true>()?;
-        if !run.enable_lloyd_close()? {
+        let enabled = if incident {
+            run.enable_incident_close()?
+        } else {
+            run.enable_lloyd_close()?
+        };
+        if !enabled {
             return Err("missing Lloyd close route".into());
         }
         Ok(run)
     };
     let mut run = enter(&serial.checkpoint_bytes(tag)?)?;
     for _ in 0..4 {
-        if run.advance()? != serial.advance()? {
+        let (step, p) = run.advance_profiled(None)?;
+        if step != serial.advance()? {
             return Err("initial Lloyd trajectory".into());
+        }
+        if step.event.synchronized && incident {
+            let ok = p.incident_supports
+                && p.support_faces == p.sweep_faces
+                && p.support_faces < p.sweep_global;
+            layout.agree(&[u8::from(ok)])?;
+            if !ok {
+                return Err("global Lloyd polygon retention".into());
+            }
         }
     }
     let parent = serial.checkpoint_bytes(tag)?;
@@ -570,8 +585,12 @@ fn check_lloyd_close(layout: &Check<'_>) -> Result<()> {
         return Err("wrong accepted Lloyd parent".into());
     }
     for i in 0..3 {
-        if run.advance()? != serial.advance()? {
+        let (step, p) = run.advance_profiled(None)?;
+        if step != serial.advance()? {
             return Err("pending Lloyd trajectory".into());
+        }
+        if p.reopened_faces.is_some() != (incident && i == 0) {
+            return Err("wrong Lloyd opening clock".into());
         }
         if i == 1 {
             let moved = run.rebalance()?;
@@ -866,7 +885,7 @@ fn main() {
     direct
         .agree(case.as_bytes())
         .unwrap_or_else(|_| world.abort(2));
-    let direct = if matches!(case.as_str(), "peers" | "lloyd-close") {
+    let direct = if matches!(case.as_str(), "peers" | "lloyd-close" | "incident-close") {
         direct.with_peer_halos()
     } else {
         direct
@@ -892,7 +911,8 @@ fn main() {
             "owner-proofs"=>check_compact(&layout,true,false),
             "local-lloyd"=>check_compact(&layout,true,true),
             "sync-rows" => check_synchronized(&layout),
-            "lloyd-close" if !relays => check_lloyd_close(&layout),
+            "lloyd-close" if !relays => check_lloyd_close(&layout,false),
+            "incident-close" if !relays => check_lloyd_close(&layout,true),
             "clip" => check_clipping(&layout),
             "window" => check_opening(&layout),
             "fits" => check_fits(&layout, false, false),
@@ -900,7 +920,7 @@ fn main() {
             "potential" => check_fits(&layout, true, true),
             "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close or direct peers".into()),
+            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close or direct peers".into()),
         }
     };
     if let Err(e) = run() {

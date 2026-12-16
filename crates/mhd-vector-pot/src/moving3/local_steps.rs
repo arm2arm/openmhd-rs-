@@ -515,6 +515,14 @@ impl Hierarchy {
     fn new(sim: &PeriodicMhd3, width: f64, schedule: Schedule) -> Result<(Self, f64)> {
         let clock = DyadicClock3::new(sim.time, width, 1.)?;
         let size = sim.state.len();
+        let samples = sim
+            .epoch
+            .support
+            .support_ordinals()
+            .map_or(schedule.faces.len(), <[usize]>::len);
+        if sim.staged.face_rows.len() != samples {
+            return Err("wrong number of initial moving flux samples".into());
+        }
         let (projected, solve) = sim.epoch.screen.correction(&sim.staged.defect, 1.)?;
         Ok((
             Self {
@@ -522,7 +530,7 @@ impl Hierarchy {
                 clock,
                 tick: 0,
                 face_cursor: vec![0; schedule.faces.len()],
-                face_sample: (0..schedule.faces.len())
+                face_sample: (0..samples)
                     .map(|j| FaceSample::at(&sim.staged, j, 0))
                     .collect(),
                 schedule,
@@ -693,8 +701,10 @@ impl Hierarchy {
                 let owners = &local.ok_or("missing clipping owners")?.owner;
                 let topological =
                     sim.params.methods.magnetic == MagneticReconstruction3::Topological;
+                let keep_close =
+                    work.incident_close && sync_rows && work.owner_lloyd && !origin.cartesian;
                 let incident_cut = work.incident_supports
-                    && owned_metric
+                    && (owned_metric || keep_close)
                     && local_fits
                     && topological
                     && sim.params.methods.induction != InductionTransport3::LowDissipationPoint;
@@ -786,7 +796,7 @@ impl Hierarchy {
                     p.local_clips = local.map_or(0, |m| m.global.len());
                 }
             });
-            let ready = if work.owner_columns && work.owner_lloyd {
+            let ready = if work.owner_columns && work.owner_lloyd && !sync_rows {
                 let route = route.as_ref().ok_or("missing motion route")?;
                 let routed = support.support_ordinals().is_some()
                     && (route.transport.peer_vectors() || route.transport.rank_count().get() == 1);
@@ -825,7 +835,7 @@ impl Hierarchy {
                 // failure must stop every rank before the first graph halo.
                 agree(prepared.is_ok())?;
                 let end = prepared.as_mut().map_err(|e| e.to_string())?;
-                if work.owner_columns && !exchanged {
+                if work.owner_columns && !exchanged && !sync_rows {
                     let routed = end.support.support_ordinals().is_some();
                     let route = route.as_ref().ok_or("missing column transport")?;
                     route.transport.agree_bytes(&[u8::from(routed)])?;

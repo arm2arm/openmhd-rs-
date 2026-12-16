@@ -953,6 +953,67 @@ fn distributed_kdk_agrees_with_serial_and_discards_a_failed_closing_force() -> R
 }
 
 #[test]
+fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Result<()> {
+    use parallel::layout::LocalLayout;
+    let layout = LocalLayout(NonZeroUsize::MIN);
+    let dt = 2_f64.powi(-20);
+    let mut serial = MovingSteps3::new(
+        cloud(true, true)?,
+        MeshMotion3::Fluid(LLOYD),
+        dt * 3.,
+        dt,
+        LIMIT,
+    )?
+    .with_cell_step_caps(
+        (0..64)
+            .map(|i| if i % 3 == 0 { dt / 2. } else { dt })
+            .collect(),
+    )?;
+    let tag = b"incident-close";
+    let mut run = MovingSteps3::from_checkpoint(&serial.checkpoint_bytes(tag)?)?
+        .0
+        .distribute_partitioned_gas(&layout, None)?
+        .with_owner_rollback::<true>()?;
+    assert!(run.enable_incident_close()?);
+    let mut windows = 0;
+    let mut refreshed = 0;
+    while windows < 2 {
+        let expected = serial.advance()?;
+        let (step, p) = run.advance_profiled(None)?;
+        assert_eq!(step, expected);
+        assert!(p.incident_supports);
+        assert_eq!(p.support_faces, p.sweep_faces);
+        assert_eq!(run.checkpoint_bytes(tag)?, serial.checkpoint_bytes(tag)?);
+        if let Some([old, new, moved, total]) = p.reopened_faces {
+            assert_eq!(windows, 1);
+            assert_eq!([old, new, moved], [total, total, 0]);
+            assert!(!step.event.synchronized);
+            refreshed += 1;
+        }
+        if step.event.synchronized {
+            windows += 1;
+            assert!(run.resident_parent().is_none());
+            assert!(p.close_fluxes.is_some());
+            assert_eq!(p.moment_faces, p.sweep_global);
+            let image = run.checkpoint_on_rank(tag, 0)?.unwrap();
+            let (replay, metadata) = MovingSteps3::from_checkpoint(&image)?;
+            assert_eq!(metadata, tag);
+            assert_eq!(replay.checkpoint_bytes(tag)?, image);
+        }
+    }
+    assert_eq!(refreshed, 1);
+    serial.set_cell_step_caps(vec![dt; 64])?;
+    run.set_cell_step_caps(vec![dt; 64])?;
+    let last = serial.advance()?;
+    let got = run.advance()?;
+    assert_eq!(got.event.time, last.event.time);
+    assert!(got.event.synchronized && run.is_finished() && serial.is_finished());
+    assert!(run.resident_parent().is_some());
+    assert_eq!(run.checkpoint_bytes(tag)?, serial.checkpoint_bytes(tag)?);
+    Ok(())
+}
+
+#[test]
 fn owner_lloyd_bounds_motion_and_matches_every_serial_checkpoint() -> Result<()> {
     use parallel::layout::LocalLayout;
     let layout = LocalLayout(NonZeroUsize::MIN);

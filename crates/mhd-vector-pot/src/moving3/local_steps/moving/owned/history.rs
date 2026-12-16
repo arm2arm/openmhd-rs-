@@ -108,17 +108,67 @@ impl CellMap {
         let Some(old) = &self.incident else {
             return Ok(None);
         };
+        Ok(Some(Self::transfer_faces(
+            layout,
+            h,
+            metric,
+            old,
+            &self.owner,
+            next,
+        )?))
+    }
+
+    pub(in super::super::super) fn install_opening<L: Layout>(
+        &self,
+        layout: &L,
+        h: &mut Hierarchy,
+        metric: &mut MovingMetric,
+        old: &[usize],
+    ) -> Result<()> {
+        let rank = layout.rank();
+        let same = old == self.owner;
+        let checked = (|| -> Result<_> {
+            if h.tick != 0 || old.len() != self.owner.len() {
+                return Err("invalid moving opening cut".into());
+            }
+            let incident = Incident::new(&h.schedule.faces, old, rank);
+            if h.face_sample.len() != incident.ordinals.len() {
+                return Err("incomplete opening sample set".into());
+            }
+            metric.retire(old, rank)?;
+            Ok(incident)
+        })();
+        layout.agree(&[u8::from(checked.is_ok()), u8::from(same)])?;
+        let incident = checked?;
+        if !same {
+            let (samples, measures) =
+                Self::transfer_faces(layout, h, metric, &incident, old, self)?;
+            metric.migrate_supports(layout, h, old, &self.owner)?;
+            h.face_sample = samples;
+            metric.replace(measures);
+        }
+        Ok(())
+    }
+
+    fn transfer_faces<L: Layout>(
+        layout: &L,
+        h: &Hierarchy,
+        metric: &MovingMetric,
+        old: &Incident,
+        owners: &[usize],
+        next: &Self,
+    ) -> Result<Records> {
         let new = next
             .incident
             .as_ref()
             .ok_or("missing migration subscribers")?;
         let faces = &h.schedule.faces;
         // A continuing right-hand subscriber already has the exact row.
-        let sources = faces.iter().map(|&[l, _]| self.owner[l]).collect();
+        let sources = faces.iter().map(|&[l, _]| owners[l]).collect();
         let needs = faces.iter().enumerate().flat_map(|(j, &[l, r])| {
             [next.owner[l], next.owner[r]]
                 .into_iter()
-                .filter(move |&rank| rank != self.owner[r] || rank == self.owner[l])
+                .filter(move |&rank| rank != owners[r] || rank == owners[l])
                 .map(move |rank| (j, rank))
         });
         let plan = HaloPlan::new(sources, needs)?;
@@ -146,6 +196,6 @@ impl CellMap {
             Ok(out.into_iter().unzip())
         })();
         layout.agree(&[u8::from(checked.is_ok())])?;
-        Ok(Some(checked?))
+        checked
     }
 }

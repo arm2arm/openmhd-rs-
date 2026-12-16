@@ -37,6 +37,15 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(enabled)
     }
 
+    /// Enable single-writer close and keep incident vertices across irregular
+    /// fluid windows. Full metrics remain available for the synchronized field.
+    /// Prescribed motion keeps its previous path, as in enable_lloyd_close.
+    pub fn enable_incident_close(&mut self) -> Result<bool> {
+        self.layout.agree(b"incident-lloyd-close-v1")?;
+        self.incident_close = self.enable_lloyd_close()?;
+        Ok(self.incident_close)
+    }
+
     /// The common clock, geometry and field for independent divergence
     /// diagnostics. No reusable velocity-dependent fluxes leave this view.
     pub fn closed_field(&self) -> Option<(f64, &ValidatedGeometry3, &[Vec3])> {
@@ -224,7 +233,12 @@ impl Parent {
                 received,
             ]);
         }
-        Ok(Self::Restage(Box::new(sim), witness))
+        let owners = sim
+            .epoch
+            .support
+            .support_ordinals()
+            .map(|_| map.owner.clone().into_boxed_slice());
+        Ok(Self::Restage(Box::new(sim), witness, owners))
     }
 }
 
