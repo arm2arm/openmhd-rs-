@@ -965,6 +965,7 @@ enum ClosingCut {
     Inputs,
     Curl,
     Tensors,
+    RankMetrics,
 }
 #[test]
 fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Result<()> {
@@ -1019,6 +1020,11 @@ fn closing_curl_matches_every_tick_and_resumes_a_common_clock() -> Result<()> {
 #[test]
 fn closing_tensors_reopen_and_rebuild_a_common_clock() -> Result<()> {
     check_closing_cut(ClosingCut::Tensors)
+}
+
+#[test]
+fn rank_drift_blocks_preserve_mixed_and_common_clocks() -> Result<()> {
+    check_closing_cut(ClosingCut::RankMetrics)
 }
 
 // Each cut starts from its own restored parent. Only the serial expectations
@@ -1090,7 +1096,7 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
     let close_field = cut >= ClosingCut::Field;
     let inputs = cut >= ClosingCut::Inputs;
     let curl = cut >= ClosingCut::Curl;
-    let tensors = cut == ClosingCut::Tensors;
+    let tensors = cut >= ClosingCut::Tensors;
     use parallel::layout::LocalLayout;
     static REFERENCE: std::sync::LazyLock<ClosingReference> =
         std::sync::LazyLock::new(|| closing_reference().expect("serial closing reference"));
@@ -1113,6 +1119,7 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
         ClosingCut::Inputs => run.enable_owner_close_inputs(),
         ClosingCut::Curl => run.enable_owner_close_curl(),
         ClosingCut::Tensors => run.enable_owner_close_tensors(),
+        ClosingCut::RankMetrics => run.enable_rank_drift_metrics(),
     };
     assert!(enable(&mut run)?);
     let mut windows = 0;
@@ -1120,6 +1127,10 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
     for expected in &REFERENCE.mixed {
         let (step, p) = run.advance_profiled(None)?;
         assert_eq!(step, expected.step);
+        assert_eq!(
+            p.drift_assembly.as_ref().and_then(|a| a.metric_blocks),
+            (cut == ClosingCut::RankMetrics).then_some([1, 0, 0, 0])
+        );
         assert!(p.incident_supports);
         assert_eq!(p.support_faces, p.sweep_faces);
         assert_eq!(run.checkpoint_bytes(tag)?, expected.image);

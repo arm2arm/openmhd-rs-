@@ -155,6 +155,18 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(enabled)
     }
 
+    /// Group drift metrics by producing rank during distributed mixed
+    /// steps, including the synchronized close. The full common-clock
+    /// fallback and the reference cellwise publication remain available.
+    pub fn enable_rank_drift_metrics(&mut self) -> Result<bool> {
+        self.layout.agree(b"lloyd-rank-drift-metrics-v1")?;
+        let enabled = self.enable_owner_close_tensors()?;
+        if enabled {
+            self.closing_samples = ClosingSamples::RankMetrics;
+        }
+        Ok(enabled)
+    }
+
     /// Number of global and resident magnetic rows for the distributed close.
     pub fn closed_field_storage(&self) -> Option<[usize; 2]> {
         if self.run.active.is_some() {

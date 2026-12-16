@@ -35,6 +35,7 @@ pub(super) enum DriftCut {
     Vertices,
     Flux(FacePartition),
     Replay(Option<FacePartition>),
+    Grouped(FacePartition),
 }
 
 pub(super) enum LloydFlow<'a> {
@@ -147,7 +148,20 @@ impl<L: parallel::reduction::Reductions> SweepTransport for L {
         team: Option<&parallel::RankTeam>,
     ) -> Result<DriftSupport> {
         if !matches!(cut, DriftCut::Full) {
-            let (support, clipping, stats) = if let DriftCut::Replay(part) = cut {
+            let (support, clipping, stats) = if let DriftCut::Grouped(part) = cut {
+                HalfSpaceOracle3::build_grouped_drift_periodic(
+                    path,
+                    velocity,
+                    elapsed,
+                    owners,
+                    self,
+                    team,
+                    &|g| {
+                        stage::distributed::moment_owners(g, part.size, part.curve)
+                            .map_err(|e| e.to_string())
+                    },
+                )?
+            } else if let DriftCut::Replay(part) = cut {
                 let assign = |g: &ValidatedGeometry3| {
                     let part = part.ok_or("missing replay producer partition")?;
                     stage::distributed::moment_owners(g, part.size, part.curve)

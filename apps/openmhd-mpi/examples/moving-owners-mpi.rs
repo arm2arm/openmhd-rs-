@@ -192,6 +192,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--owner-close-tensors needs --owner-close-curl".into());
     }
     let args = if close_tensors { &args[1..] } else { args };
+    let rank_metrics = args.first().is_some_and(|s| s == "--rank-drift-metrics");
+    if rank_metrics && !close_tensors {
+        return Err("--rank-drift-metrics needs --owner-close-tensors".into());
+    }
+    let args = if rank_metrics { &args[1..] } else { args };
     let reject = args.first().is_some_and(|s| s == "--reject-window");
     if reject && !local_parent {
         return Err("--reject-window needs owner rollback".into());
@@ -372,7 +377,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         let Driver::Parallel(run) = &mut driver else {
             return Err("--lloyd-close needs MPI".into());
         };
-        let enabled = if close_tensors && problem == "irregular" {
+        let enabled = if rank_metrics && problem == "irregular" {
+            run.enable_rank_drift_metrics()?
+        } else if close_tensors && problem == "irregular" {
             run.enable_owner_close_tensors()?
         } else if close_curl && problem == "irregular" {
             run.enable_owner_close_curl()?
@@ -815,6 +822,12 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         && a.flux_moments.is_some() != close_tensors
                     {
                         return Err("wrong synchronized tensor route".into());
+                    }
+                    if a.metric_blocks.is_some() != (rank_metrics && a.flux_moments.is_some()) {
+                        return Err("wrong drift metric route".into());
+                    }
+                    if let Some([made, got, local, remote]) = a.metric_blocks {
+                        eprintln!("BLOCKS {rank} {step} {made} {got} {local} {remote}");
                     }
                     if let Some([kept, sent, received, bytes]) = a.flux_moments {
                         if kept != a.incident_faces + received || kept > p.sweep_global {

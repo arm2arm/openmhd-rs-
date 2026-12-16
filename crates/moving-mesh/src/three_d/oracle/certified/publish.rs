@@ -5,6 +5,7 @@
 use super::*;
 use std::sync::OnceLock;
 
+mod blocks;
 pub(super) mod flux;
 mod incident;
 
@@ -13,13 +14,14 @@ pub(super) const VERTICES: u8 = 1;
 pub(super) const FLUX: u8 = 2;
 pub(super) const REPLAY: u8 = 3;
 pub(super) const REPLAY_FLUX: u8 = 4;
+pub(super) const BLOCKS: u8 = 5;
 
 fn replay(mode: u8) -> bool {
-    matches!(mode, REPLAY | REPLAY_FLUX)
+    matches!(mode, REPLAY | REPLAY_FLUX | BLOCKS)
 }
 
 fn flux_only(mode: u8) -> bool {
-    matches!(mode, FLUX | REPLAY_FLUX)
+    matches!(mode, FLUX | REPLAY_FLUX | BLOCKS)
 }
 
 fn tag(mode: u8) -> u64 {
@@ -29,6 +31,7 @@ fn tag(mode: u8) -> u64 {
         FLUX => 0x564f_524f_434c_0009,
         REPLAY => 0x564f_524f_434c_000c,
         REPLAY_FLUX => 0x564f_524f_434c_000d,
+        BLOCKS => 0x564f_524f_434c_000e,
         _ => unreachable!("invalid internal face protocol"),
     }
 }
@@ -36,6 +39,7 @@ fn tag(mode: u8) -> u64 {
 const METRICS: u64 = 0x564f_524f_434c_0007;
 const INCIDENT_METRICS: u64 = 0x564f_524f_434c_0008;
 
+#[derive(Default)]
 pub(super) struct Charge {
     kept: usize,
     bytes: usize,
@@ -90,9 +94,18 @@ fn positive(input: &mut Decoder<'_>) -> Wire<f64> {
 
 fn face_record<const MODE: u8>(face: &SharedFace3, translation: Vec3) -> Wire<Vec<u8>> {
     let mut out = Encoder::new();
+    write_face::<MODE>(&mut out, face, translation)?;
+    Ok(out.finish())
+}
+
+fn write_face<const MODE: u8>(
+    out: &mut Encoder,
+    face: &SharedFace3,
+    translation: Vec3,
+) -> Wire<()> {
     let right = face.right.ok_or("nonperiodic drift face")?;
     if MODE != FULL {
-        incident::write_pair(&mut out, right, face.right_wrapped_image)?;
+        incident::write_pair(out, right, face.right_wrapped_image)?;
     } else {
         out.usize(right as usize);
         for image in face.right_wrapped_image.0 {
@@ -107,12 +120,23 @@ fn face_record<const MODE: u8>(face: &SharedFace3, translation: Vec3) -> Wire<Ve
         out.floats(&face.normal);
     }
     out.floats(&face.centroid_offset);
-    out.float(face.plane_distance);
+    if MODE == BLOCKS {
+        // A non-unit domain may round after rescaling the integral. The
+        // physical centroid and normal alone need not reproduce that bit.
+        let d = moments::dot(face.centroid_offset, face.normal);
+        let explicit = d.to_bits() != face.plane_distance.to_bits();
+        out.boolean(explicit);
+        if explicit {
+            out.float(face.plane_distance);
+        }
+    } else {
+        out.float(face.plane_distance);
+    }
     if MODE != FULL {
         if !flux_only(MODE) {
-            incident::write_tensor(&mut out, &mesh(face.covariance())?);
+            incident::write_tensor(out, &mesh(face.covariance())?);
         }
-        return Ok(out.finish());
+        return Ok(());
     }
     for row in &mesh(face.covariance())? {
         out.floats(row);
@@ -131,18 +155,17 @@ fn face_record<const MODE: u8>(face: &SharedFace3, translation: Vec3) -> Wire<Ve
             out.float(a);
         }
     }
-    Ok(out.finish())
+    Ok(())
 }
 
 fn read_face<const MODE: u8>(
-    bytes: &[u8],
+    input: &mut Decoder<'_>,
     motion: &Drift<'_>,
     left: usize,
     site: Generator3,
-) -> Wire<(SharedFace3, Vec3)> {
-    let mut input = Decoder::new(bytes);
+) -> Wire<(SharedFace3, Vec3, bool)> {
     let (right, image) = if MODE != FULL {
-        incident::read_pair(&mut input)?
+        incident::read_pair(input)?
     } else {
         (
             input.usize()?,
@@ -169,40 +192,42 @@ fn read_face<const MODE: u8>(
         let (normal, _) = mesh(moments::normal_and_axis(&delta))?;
         (
             mesh(assembly::chart_translation(delta))?,
-            positive(&mut input)?,
+            positive(input)?,
             normal,
         )
     } else {
-        (
-            vector(&mut input)?,
-            positive(&mut input)?,
-            vector(&mut input)?,
-        )
+        (vector(input)?, positive(input)?, vector(input)?)
     };
-    let centroid_offset = vector(&mut input)?;
-    let plane_distance = positive(&mut input)?;
+    let centroid_offset = vector(input)?;
+    let explicit = MODE != BLOCKS || input.boolean()?;
+    let plane_distance = if explicit {
+        positive(input)?
+    } else {
+        let d = moments::dot(centroid_offset, normal);
+        if !d.is_finite() || d <= 0. {
+            return Err("invalid replayed plane distance".into());
+        }
+        d
+    };
     let covariance = match MODE {
-        FLUX | REPLAY_FLUX => None,
-        VERTICES | REPLAY => Some(Box::new(incident::read_tensor(&mut input)?)),
-        _ => Some(Box::new(tensor(&mut input)?)),
+        FLUX | REPLAY_FLUX | BLOCKS => None,
+        VERTICES | REPLAY => Some(Box::new(incident::read_tensor(input)?)),
+        _ => Some(Box::new(tensor(input)?)),
     };
     let n = if MODE != FULL { 0 } else { input.count(24)? };
     if MODE == FULL && !(3..=256).contains(&n) {
         return Err("drift polygon size".into());
     }
-    let polygon = (0..n)
-        .map(|_| vector(&mut input))
-        .collect::<Wire<Vec<_>>>()?;
+    let polygon = (0..n).map(|_| vector(input)).collect::<Wire<Vec<_>>>()?;
     let local_fan = if MODE == FULL && input.boolean()? {
         Some(moments::LocalFaceFan {
-            offsets: (0..n).map(|_| vector(&mut input)).collect::<Wire<_>>()?,
-            centroid: vector(&mut input)?,
-            triangle_areas: (2..n).map(|_| positive(&mut input)).collect::<Wire<_>>()?,
+            offsets: (0..n).map(|_| vector(input)).collect::<Wire<_>>()?,
+            centroid: vector(input)?,
+            triangle_areas: (2..n).map(|_| positive(input)).collect::<Wire<_>>()?,
         })
     } else {
         None
     };
-    input.finish()?;
     Ok((
         SharedFace3 {
             key,
@@ -218,6 +243,7 @@ fn read_face<const MODE: u8>(
             local_fan,
         },
         translation,
+        explicit,
     ))
 }
 
@@ -228,15 +254,21 @@ impl patch::Paired {
             .indices
             .binary_search(&index)
             .map_err(|_| "not a local drift owner")?;
-        let cell = &p.cells[s];
         let mut out = Encoder::new();
         out.bytes(&p.generation);
         out.usize(index);
         self.charges[s].write(&mut out);
+        self.write_cell::<MODE>(&mut out, index, s)?;
+        Ok(seal(tag(MODE), &out.finish()))
+    }
+
+    fn write_cell<const MODE: u8>(&self, out: &mut Encoder, index: usize, s: usize) -> Wire<()> {
+        let p = &self.patch;
+        let cell = &p.cells[s];
         out.float(cell.volume);
         out.floats(&cell.centroid_offset);
         if MODE != FULL {
-            incident::write_tensor(&mut out, &cell.central_second_moment);
+            incident::write_tensor(out, &cell.central_second_moment);
             out.float(cell.bounding_radius);
         } else {
             for row in &cell.central_second_moment {
@@ -246,18 +278,31 @@ impl patch::Paired {
         // FaceKey3 orders interior faces by low ID, high ID and lifted
         // image. A periodic self-pair appears twice but has one positive side.
         let positive = cell.incidences.iter().filter(|r| r.sign == 1);
-        out.usize(positive.clone().count());
+        let count = positive.clone().count();
+        if MODE == BLOCKS {
+            // The compact row stores the global ordinal in the high word
+            // of the face count. Detect even a swap of equal-sized rows.
+            let left = u32::try_from(index).map_err(|_| "drift index overflow")?;
+            let n = u32::try_from(count).map_err(|_| "drift face count overflow")?;
+            out.u64((u64::from(left) << 32) | u64::from(n));
+        } else {
+            out.usize(count);
+        }
         for inc in positive {
             let j = inc.face as usize;
             if p.faces[j].left as usize != index {
                 return Err("drift left owner".into());
             }
-            out.bytes(&face_record::<MODE>(
-                &p.faces[j],
-                p.support.translations[j],
-            )?);
+            if MODE == BLOCKS {
+                write_face::<MODE>(out, &p.faces[j], p.support.translations[j])?;
+            } else {
+                out.bytes(&face_record::<MODE>(
+                    &p.faces[j],
+                    p.support.translations[j],
+                )?);
+            }
         }
-        Ok(seal(tag(MODE), &out.finish()))
+        Ok(())
     }
 }
 
@@ -293,12 +338,24 @@ impl<const MODE: u8> Inventory<MODE> {
                 local_clip_bytes: pair.charges.iter().map(|charge| charge.bytes).sum(),
                 moment_bytes: c.moment_bytes,
                 clip_review: pair.review,
+                metric_blocks: (MODE == BLOCKS).then_some([0; 4]),
                 ..Default::default()
             },
         }
     }
 
-    fn charge(&mut self, input: &mut Decoder<'_>) -> Wire<()> {
+    fn measure_packet(&mut self, local: bool, bytes: usize) {
+        if local {
+            self.report.published_bytes += bytes;
+        } else {
+            self.report.imported_bytes += bytes;
+        }
+        if let Some(count) = &mut self.report.metric_blocks {
+            count[usize::from(!local)] += 1;
+        }
+    }
+
+    fn charge(&mut self, input: &mut Decoder<'_>, cells: usize) -> Wire<()> {
         let quality = &mut self.quality;
         for total in [
             &mut self.cost.retained_planes,
@@ -315,7 +372,7 @@ impl<const MODE: u8> Inventory<MODE> {
         quality.maximum_normal_closure = quality.maximum_normal_closure.max(normal);
         quality.maximum_affine_closure = quality.maximum_affine_closure.max(affine);
         quality.maximum_centroid_closure = quality.maximum_centroid_closure.max(centroid);
-        self.cost.owners += 1;
+        self.cost.owners += cells;
         self.cost.candidate_planes = quality
             .clipping_planes
             .checked_add(6 * self.cost.owners)
@@ -336,42 +393,74 @@ impl<const MODE: u8> Inventory<MODE> {
         if input.bytes()? != patch.generation || input.usize()? != index {
             return Err("wrong drift publication generation or owner".into());
         }
+        self.charge(&mut input, 1)?;
+        self.measure_packet(
+            *cut.owners.get(index).ok_or("drift owner index")? == cut.rank,
+            packet.len(),
+        );
+        self.append_cell(&mut input, motion, patch, cut)?;
+        input.finish()
+    }
+
+    fn append_cell(
+        &mut self,
+        input: &mut Decoder<'_>,
+        motion: &Drift<'_>,
+        patch: &LocalSupportedGeometry3,
+        cut: SupportCut<'_>,
+    ) -> Wire<()> {
+        let index = self.cells.len();
         let generator = motion.at(index)?;
-        let local = cut.owners[index] == cut.rank;
-        self.charge(&mut input)?;
+        let local = *cut.owners.get(index).ok_or("drift owner index")? == cut.rank;
         self.cells.push(CellGeometry3 {
             generator,
-            volume: positive(&mut input)?,
-            centroid_offset: vector(&mut input)?,
+            volume: positive(input)?,
+            centroid_offset: vector(input)?,
             central_second_moment: if MODE != FULL {
-                incident::read_tensor(&mut input)?
+                incident::read_tensor(input)?
             } else {
-                tensor(&mut input)?
+                tensor(input)?
             },
             // Surface and distance use every measured face. The full
             // polygon radius is computed on the owner before publication.
             surface_area: 0.,
-            bounding_radius: if MODE != FULL {
-                positive(&mut input)?
-            } else {
-                0.
-            },
+            bounding_radius: if MODE != FULL { positive(input)? } else { 0. },
             minimum_generator_face_distance: 0.,
             incidences: Vec::new(),
         });
-        let count = input.count(8)?;
+        let count = if MODE == BLOCKS {
+            let code = input.u64()?;
+            if (code >> 32) as usize != index {
+                return Err("out-of-order drift cell".into());
+            }
+            code as u32 as usize
+        } else {
+            input.count(8)?
+        };
         if count > clip::MAX_FACES {
             return Err("excess drift faces".into());
         }
         if local {
             self.report.published_faces += count;
-            self.report.published_bytes += packet.len();
-        } else {
-            self.report.imported_bytes += packet.len();
         }
         for _ in 0..count {
-            let raw = input.bytes()?;
-            let (face, right_translation) = read_face::<MODE>(raw, motion, index, generator)?;
+            let raw = if MODE == BLOCKS {
+                None
+            } else {
+                Some(input.bytes()?)
+            };
+            let (face, right_translation, explicit) = match raw {
+                None => read_face::<MODE>(input, motion, index, generator)?,
+                Some(bytes) => {
+                    let mut row = Decoder::new(bytes);
+                    let face = read_face::<MODE>(&mut row, motion, index, generator)?;
+                    row.finish()?;
+                    face
+                }
+            };
+            if let Some(count) = &mut self.report.metric_blocks {
+                count[2 + usize::from(!local)] += usize::from(explicit);
+            }
             if self.faces.last().is_some_and(|f| f.key >= face.key) {
                 return Err("duplicate or unordered paired face".into());
             }
@@ -382,11 +471,15 @@ impl<const MODE: u8> Inventory<MODE> {
                 // Independently check both omitted vectors on both incident
                 // owners, including signed zeros. Other ranks agree on the
                 // ordered reconstruction below before publishing any rows.
-                if face.key != expected.key
+                if !face.same_surface(expected)
                     || right_translation.map(f64::to_bits)
                         != patch.support.translations[s].map(f64::to_bits)
-                    || face.normal.map(f64::to_bits) != expected.normal.map(f64::to_bits)
-                    || raw != face_record::<MODE>(expected, patch.support.translations[s])?
+                    || match raw {
+                        Some(bytes) => {
+                            bytes != face_record::<MODE>(expected, patch.support.translations[s])?
+                        }
+                        None => false,
+                    }
                 {
                     return Err("paired drift face differs on its incident owner".into());
                 }
@@ -395,6 +488,9 @@ impl<const MODE: u8> Inventory<MODE> {
             if let Some(planes) = &mut self.planes {
                 planes.floats(&right_translation);
                 planes.floats(&face.normal);
+                if MODE == BLOCKS {
+                    planes.float(face.plane_distance);
+                }
                 self.report.replayed_planes += 1;
             }
             let closed = assembly::ClosedFace {
@@ -404,7 +500,7 @@ impl<const MODE: u8> Inventory<MODE> {
             };
             mesh(closed.publish_to(|i, row| self.incidence[i].push(row), &mut self.faces, None))?;
         }
-        input.finish()
+        Ok(())
     }
 
     fn finish(
@@ -495,13 +591,21 @@ impl patch::Paired {
         }
         for (tile, placement) in owners.chunks(TILE).enumerate() {
             let start = tile * TILE;
+            let grouped = (MODE == BLOCKS).then(|| blocks::Tile::new(start, placement));
+            let placement = grouped
+                .as_ref()
+                .map_or(placement, |tile| tile.ranks.as_slice());
             let pins: Vec<OnceLock<[u8; 32]>> =
                 (0..placement.len()).map(|_| OnceLock::new()).collect();
             let packets = agree(
                 layout,
                 layout.exchange(placement, &|slot| {
                     let pin = pins.get(slot).ok_or("bad paired publication slot")?;
-                    let packet = self.record::<MODE>(start + slot)?;
+                    let packet = if let Some(group) = &grouped {
+                        group.record(&self, cut.rank, slot)?
+                    } else {
+                        self.record::<MODE>(start + slot)?
+                    };
                     pin.set(digest(&[&packet]))
                         .map_err(|_| "duplicate drift producer")?;
                     Ok(packet)
@@ -528,6 +632,9 @@ impl patch::Paired {
             )?;
             layout.agree_bytes(&stamp)?;
             let decoded = on_team(team, || -> Wire<()> {
+                if let Some(group) = &grouped {
+                    return group.decode(&mut state, &packets, motion, &self.patch, cut);
+                }
                 for packet in &packets {
                     state.append(packet, motion, &self.patch, cut)?;
                 }
@@ -677,6 +784,27 @@ mod tests {
                 );
                 assert_eq!(report.flux_moments, old.flux_moments);
                 assert_eq!(report.clip_review, Some([1, n, 0, 0, 0, 0]));
+                assert_eq!(report.metric_blocks, None);
+                if routed {
+                    let (grouped, total, block) = HalfSpaceOracle3::build_grouped_drift_periodic(
+                        &path, &v, 1., &owners, &layout, None, &flux,
+                    )?;
+                    same_cells_and_faces(new.geometry(), grouped.geometry());
+                    assert_eq!(new.support_counts(), grouped.support_counts());
+                    assert_eq!(
+                        format!("{:?}", new.geometry().quality()),
+                        format!("{:?}", grouped.geometry().quality())
+                    );
+                    assert_eq!(total, cost);
+                    assert_eq!(block.flux_moments, report.flux_moments);
+                    assert_eq!(block.clip_review, report.clip_review);
+                    let [made, got, explicit, remote] = block.metric_blocks.unwrap();
+                    assert_eq!([made, got, remote], [1, 0, 0]);
+                    assert_eq!(
+                        block.published_bytes + 176 * n + 15 * report.published_faces,
+                        report.published_bytes + 192 + 8 * explicit
+                    );
+                }
             }
         }
         Ok(())
