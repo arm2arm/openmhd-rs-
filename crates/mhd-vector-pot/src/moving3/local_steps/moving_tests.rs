@@ -954,32 +954,37 @@ fn distributed_kdk_agrees_with_serial_and_discards_a_failed_closing_force() -> R
 
 #[test]
 fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Result<()> {
-    check_closing_cut(false, false, false, false, false)
+    check_closing_cut(false, false, false, false, false, false)
 }
 
 #[test]
 fn owner_parent_matches_every_tick_and_resumes_a_common_clock() -> Result<()> {
-    check_closing_cut(true, false, false, false, false)
+    check_closing_cut(true, false, false, false, false, false)
 }
 
 #[test]
 fn stencil_open_matches_every_tick_and_resumes_a_common_clock() -> Result<()> {
-    check_closing_cut(true, true, false, false, false)
+    check_closing_cut(true, true, false, false, false, false)
 }
 
 #[test]
 fn compact_columns_resume_a_common_clock_after_exact_mixed_reopen() -> Result<()> {
-    check_closing_cut(true, true, true, false, false)
+    check_closing_cut(true, true, true, false, false, false)
 }
 
 #[test]
 fn writer_rates_match_serial_clocks_reopen_and_resume_common() -> Result<()> {
-    check_closing_cut(true, true, true, true, false)
+    check_closing_cut(true, true, true, true, false, false)
 }
 
 #[test]
 fn owner_gas_close_matches_serial_clocks_and_common_transition() -> Result<()> {
-    check_closing_cut(true, true, true, true, true)
+    check_closing_cut(true, true, true, true, true, false)
+}
+
+#[test]
+fn closing_matrix_matches_serial_clocks_and_common_transition() -> Result<()> {
+    check_closing_cut(true, true, true, true, true, true)
 }
 
 fn check_closing_cut(
@@ -988,6 +993,7 @@ fn check_closing_cut(
     compact: bool,
     writer: bool,
     owner_gas: bool,
+    close_matrix: bool,
 ) -> Result<()> {
     use parallel::layout::LocalLayout;
     let layout = LocalLayout(NonZeroUsize::MIN);
@@ -1009,7 +1015,9 @@ fn check_closing_cut(
         .0
         .distribute_partitioned_gas(&layout, None)?
         .with_owner_rollback::<true>()?;
-    if owner_gas {
+    if close_matrix {
+        assert!(run.enable_owner_close_matrix()?);
+    } else if owner_gas {
         assert!(run.enable_owner_gas_close()?);
     } else if writer {
         assert!(run.enable_writer_rates()?);
@@ -1031,6 +1039,16 @@ fn check_closing_cut(
         assert!(p.incident_supports);
         assert_eq!(p.support_faces, p.sweep_faces);
         assert_eq!(run.checkpoint_bytes(tag)?, serial.checkpoint_bytes(tag)?);
+        assert_eq!(
+            p.close_matrix_key.is_some(),
+            owner_gas && step.event.synchronized
+        );
+        if step.event.synchronized {
+            assert_eq!(p.local_matrix, close_matrix);
+            assert_eq!(p.local_linear, close_matrix);
+            assert!(p.matrix_rows > 0);
+            assert_eq!(p.matrix_rows, p.matrix_columns);
+        }
         assert_eq!(
             p.close_gas,
             (owner_gas && step.event.synchronized).then_some([64; 6])
@@ -1080,7 +1098,9 @@ fn check_closing_cut(
                 assert_eq!(b, serial.synchronized().field());
                 assert_eq!(run.accepted_storage().unwrap()[..2], [64, 64]);
                 run.rollback_window()?;
-                if owner_gas {
+                if close_matrix {
+                    assert!(run.enable_owner_close_matrix()?);
+                } else if owner_gas {
                     assert!(run.enable_owner_gas_close()?);
                 } else if writer {
                     assert!(run.enable_writer_rates()?);

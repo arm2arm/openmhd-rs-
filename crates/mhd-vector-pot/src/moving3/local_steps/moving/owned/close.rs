@@ -102,6 +102,15 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(self.owner_gas_close)
     }
 
+    /// Build the synchronized projection on its row and column owners.
+    /// The next velocity refresh reuses those coefficients on the same cut.
+    /// Only mixed irregular Lloyd endpoints with a local gas close qualify.
+    pub fn enable_owner_close_matrix(&mut self) -> Result<bool> {
+        self.layout.agree(b"lloyd-owner-close-matrix-v1")?;
+        self.owner_close_matrix = self.enable_owner_gas_close()?;
+        Ok(self.owner_close_matrix)
+    }
+
     /// The common clock, geometry and field for independent divergence
     /// diagnostics. No reusable velocity-dependent fluxes leave this view.
     pub fn closed_field(&self) -> Option<(f64, &ValidatedGeometry3, &[Vec3])> {

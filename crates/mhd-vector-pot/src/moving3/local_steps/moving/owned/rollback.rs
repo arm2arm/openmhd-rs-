@@ -317,6 +317,7 @@ impl<'a, L: Layout> DistributedMovingSteps3<'a, L> {
             compact_columns: false,
             writer_rates: false,
             owner_gas_close: false,
+            owner_close_matrix: false,
             sweep_transport: self.sweep_transport,
         };
         // A restart can enter in the middle of a mixed window.

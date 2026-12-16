@@ -60,6 +60,7 @@ pub struct DistributedMovingSteps3<'a, L, const LOCAL: bool = false> {
     compact_columns: bool,
     writer_rates: bool,
     owner_gas_close: bool,
+    owner_close_matrix: bool,
     sweep_transport: Option<SweepAdapter<L>>,
 }
 
@@ -846,6 +847,7 @@ impl MovingSteps3 {
             compact_columns: false,
             writer_rates: false,
             owner_gas_close: false,
+            owner_close_matrix: false,
             placement,
         })
     }
@@ -925,6 +927,7 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             compact_columns: self.compact_columns,
             writer_rates: self.writer_rates,
             owner_gas_close: self.owner_gas_close,
+            owner_close_matrix: self.owner_close_matrix,
             gas_halo: None,
             ..Work::default()
         }
