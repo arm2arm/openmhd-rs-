@@ -181,6 +181,17 @@ timing pairs matched. The first offline comparison missed the extra
 writer check after migration. Job 5537 verified the corrected accounting
 across 384 tests. All 17 REANA cases matched.
 
+## Owner-held magnetic rows, 16 December 2026 UTC
+
+[The synchronized field option](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_FIELD.md) requires the
+owner projection. All 15 REANA cases passed on `8667ab07f4`. The
+writer temporarily collects the field to check the mean and build the
+native witness. Use collective `collect_closed_field()` when diagnostics
+need the whole field after the close. Preserve the two damaged-value
+checks, pending restart and agreement on the producer hashes. Next
+measure the global vector potential, cleaning scalar, curl operator and
+geometry separately. Repeat the comparisons on two nodes.
+
 ## Synchronized projection on MPI owners, 16 December 2026 UTC
 
 [The restricted projection](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_MATRIX.md) uses the same full curl and stores
