@@ -3,6 +3,7 @@ import gzip
 import hashlib
 import json
 import math
+import struct
 import unittest
 
 import compare_checkpoints as images
@@ -16,6 +17,7 @@ SOURCE = "524fee08407d6afa74efe5290f5227f9acd85c56"
 BINARY = "290dda7fe4043cbb6614aa3d5bc990ee3a175f7dcb727dab2d8b9b3673a79db3"
 RUNNER = "24d9d5e98ba1ac95927a7d57fccf8403ce374c7a1f48e7d3957cfbc4592eb156"
 DATA = previous.DATA.parents[1] / "m3_stencil_open" / SOURCE[:10]
+OLD_SLURM = "83d60d93742b007082ba38df83dd899704ae6542e8b2c76d3d8c677b0c8136f9"
 SLURM_BINARY = "4db62c27f0545f244eb82edcf6dc29882212574f8f21f97d726b73693fb3be8a"
 
 
@@ -152,18 +154,56 @@ class SlurmOpening(unittest.TestCase):
         images.histories(dict(plane_rows.without_timing(left), case=side),
                          dict(plane_rows.without_timing(right), case=side))
         if side == 4:
-            mpich = json.loads(gzip.decompress((DATA / "reana.json.gz").read_bytes()))
-            digest_mpich = mpich["trial-n4-r4-t2"]["checkpoint"]
-            second = gzip.decompress((DATA / (digest_mpich+".bin.gz")).read_bytes())
-            self.assertEqual(images.compare(native, second, SLURM_BINARY, BINARY), 11214)
+            base = gzip.decompress((previous.DATA / "slurm/checkpoint.bin.gz").read_bytes())
+            self.assertEqual(digest(base), "a2252530243aa79e45dfacb10649ec20b8cdd27edd53cdf51261be32e18013a3")
+            self.assertEqual(images.compare(base, native, OLD_SLURM, SLURM_BINARY), 11214)
         return key, reference, halo
+
+    def test_platform_difference_is_unchanged(self):
+        # The earlier build already differed across installations. Preserve
+        # the complete ordered (offset, MPICH byte, Slurm byte) sequence,
+        # in addition to requiring byte equality within each installation.
+        def differences(root, folder, binary, driver):
+            archive = json.loads(gzip.decompress((root / "reana.json.gz").read_bytes()))
+            key = archive["trial-n4-r4-t2"]["checkpoint"]
+            remote = gzip.decompress((root / (key+".bin.gz")).read_bytes())
+            local = gzip.decompress((root / "slurm" / folder / "checkpoint.bin.gz").read_bytes())
+            self.assertEqual(digest(remote), key)
+            a = b"".join(images.survey(remote, binary))
+            b = b"".join(images.survey(local, driver))
+            self.assertEqual((len(a), len(b)), (11214, 11214))
+            # The 4^3 gas parent ends with 64 records, a length-prefixed
+            # 32-byte witness and a 32-byte seal. Check all 20 fields in
+            # each record, including the conserved state and windings.
+            def rows(raw):
+                end = 40 + images.word(raw, 32) - 72
+                self.assertEqual(images.word(raw, end), 32)
+                self.assertEqual(images.word(raw, end-64*160-8), 64)
+                return struct.iter_unpack("<QQ3d3q12d", raw[end-64*160:end])
+
+            values = list(zip(rows(remote), rows(local), strict=True))
+            self.assertEqual(len(values), 64)
+            for x, y in values:
+                self.assertEqual(x[:8], y[:8])
+                self.assertEqual(x[11:16], y[11:16])
+            for columns, maximum in [(range(8, 11), 4.163336342344337e-17),
+                                     (range(16, 19), 1.7205356741102976e-22),
+                                     ([19], 1.0097419586828951e-28)]:
+                self.assertEqual(max(abs(x[i]-y[i]) for x, y in values for i in columns), maximum)
+            return [(i, u, v) for i, (u, v) in enumerate(zip(a, b, strict=True)) if u != v]
+
+        original = differences(previous.DATA, "", previous.BINARY, OLD_SLURM)
+        self.assertEqual(len(original), 310)
+        for job in ("5553", "5555"):
+            self.assertEqual(differences(DATA, job, BINARY, SLURM_BINARY), original)
 
     def test_placements_and_subscriptions(self):
         observations = {}
         for job, nodes, side, manifest_hash in [
                 (5553, 1, 4, "16a81944b5810319a0078eccf7268fbb66ee9ec2dc15220f0c48c38820bfa08a"),
                 (5555, 2, 4, "0bc0a19a35f62f65f141dbf0997753cd107dc96f567a6119f453a7c0f79b1609"),
-                (5554, 1, 8, "cd2028c3d4b379f5b90be8e27c6061744aeee5eecd41763d8e0cdb91d07cdfa6")]:
+                (5554, 1, 8, "cd2028c3d4b379f5b90be8e27c6061744aeee5eecd41763d8e0cdb91d07cdfa6"),
+                (5556, 2, 8, "9b2c41a2a478c1e36fd8613efed5ac39713fcc251c42311b2d57e38897426ff4")]:
             with self.subTest(job=job):
                 record = self.check_run(job, nodes, side, manifest_hash)
                 self.assertEqual(record, observations.setdefault(side, record))

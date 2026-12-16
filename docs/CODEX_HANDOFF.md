@@ -180,9 +180,17 @@ and retry after 20 cells migrated. Across jobs 5484 and 5485 all eight
 timing pairs matched. The first offline comparison missed the extra
 writer check after migration. Job 5537 verified the corrected accounting
 across 384 tests. All 17 REANA cases matched.
-Next remove the transient all-rank gas exchange during the Lloyd
-opening and close. Preserve the native checkpoint and the distinct
-closing and opening cuts. Retest both placements before scaling up.
+
+## Owner-local Lloyd reopening, 16 December 2026 UTC
+
+[The optional opening path](../benchmarks/m4/moving-bins/owners/scaling/compact/STENCIL_OPEN.md) replaces the explicit
+all-rank gas exchange on eligible mixed reopenings. Preserve the two
+cuts, native rollback and collective retry checks. The 8³
+gas case still receives every magnetic input on all ranks. Reduce the
+required rows and avoid global closure assembly before scaling up.
+Retest the 17 MPICH cases and both Slurm placements. Track the existing
+cross-platform difference separately. The 310 differing payload
+bytes in job 5557 also occur in the prior builds.
 
 ## Periodic face reconstruction, 16 December 2026 UTC
 
