@@ -140,7 +140,14 @@ impl Local<'_> {
         let parent = self.seed;
         let g = parent.support.geometry();
         let (gas, config) = agree(layout, self.flow(previous, run.motion, width))?;
-        let velocity = run_prediction(previous.cells, g, &gas, width, config, work, true)?;
+        let velocity = run_prediction(
+            previous.cells,
+            g,
+            metric::LloydFlow::Local(&gas),
+            width,
+            config,
+            work,
+        )?;
         drop(gas);
         work.finish(start, |p, t| p.motion += t);
         let stage = work.start();

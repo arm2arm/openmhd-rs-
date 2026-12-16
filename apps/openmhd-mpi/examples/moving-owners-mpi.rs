@@ -164,6 +164,19 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
     }
     // The original five arguments still select the two-window forced
     // migration test. A sixth selects the sustained comparison.
+    // A larger irregular gas control keeps the displacement relative to
+    // cell width, with a shorter interval for the fixed-incidence test.
+    let (args, wide_gas) = match args {
+        [leading @ .., side]
+            if leading.len() == 6
+                && side == "8"
+                && leading[0] == "irregular"
+                && leading[1] == "mixed" =>
+        {
+            (leading, true)
+        }
+        _ => (args, false),
+    };
     // The optional seventh argument extends the switching wave to 16³.
     let (args, large) = match args {
         [leading @ .., side]
@@ -252,7 +265,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         }
         scaling::cpu(layout.map_or(0, Layout::rank))?;
     }
-    let (n, end) = if problem == "irregular" {
+    let (n, end) = if wide_gas {
+        (8, 2_f64.powi(-23))
+    } else if problem == "irregular" {
         (4, 2_f64.powi(-19))
     } else {
         (if large { 16 } else { 8 }, 1. / 512.)

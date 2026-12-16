@@ -30,6 +30,11 @@ pub(super) enum DriftCut {
     Replay(Option<FacePartition>),
 }
 
+pub(super) enum LloydFlow<'a> {
+    Replicated(&'a BTreeMap<CellId, GasMotion3>),
+    Local(&'a BTreeMap<CellId, GasMotion3>),
+}
+
 pub(super) trait SweepTransport {
     fn reopen(
         &self,
@@ -47,12 +52,11 @@ pub(super) trait SweepTransport {
     fn lloyd(
         &self,
         start: &ValidatedGeometry3,
-        flow: &BTreeMap<CellId, GasMotion3>,
+        flow: LloydFlow<'_>,
         dt: f64,
         config: LloydConfig3,
         owners: &[usize],
         team: Option<&parallel::RankTeam>,
-        local: bool,
     ) -> std::result::Result<OwnerLloyd3, LloydError3>;
     fn drift_supports(
         &self,
@@ -104,17 +108,19 @@ impl<L: parallel::reduction::Reductions> SweepTransport for L {
     fn lloyd(
         &self,
         start: &ValidatedGeometry3,
-        flow: &BTreeMap<CellId, GasMotion3>,
+        flow: LloydFlow<'_>,
         dt: f64,
         config: LloydConfig3,
         owners: &[usize],
         team: Option<&parallel::RankTeam>,
-        local: bool,
     ) -> std::result::Result<OwnerLloyd3, LloydError3> {
-        if local {
-            predict_local_flow_lloyd_velocities3(start, flow, dt, config, owners, self, team)
-        } else {
-            predict_owner_lloyd_velocities3(start, flow, dt, config, owners, self, team)
+        match flow {
+            LloydFlow::Local(rows) => {
+                predict_local_flow_lloyd_velocities3(start, rows, dt, config, owners, self, team)
+            }
+            LloydFlow::Replicated(rows) => {
+                predict_owner_lloyd_velocities3(start, rows, dt, config, owners, self, team)
+            }
         }
     }
 

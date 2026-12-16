@@ -459,22 +459,28 @@ fn predict_owned(
     config: LloydConfig3,
     work: &mut Work<'_>,
 ) -> std::result::Result<BTreeMap<CellId, Vec3>, LloydError3> {
-    run_prediction(&plan.owners, g, gas, dt, config, work, false)
+    run_prediction(
+        &plan.owners,
+        g,
+        metric::LloydFlow::Replicated(gas),
+        dt,
+        config,
+        work,
+    )
 }
 
 fn run_prediction(
     owners: &[usize],
     g: &ValidatedGeometry3,
-    gas: &BTreeMap<CellId, GasMotion3>,
+    gas: metric::LloydFlow<'_>,
     dt: f64,
     config: LloydConfig3,
     work: &mut Work<'_>,
-    local: bool,
 ) -> std::result::Result<BTreeMap<CellId, Vec3>, LloydError3> {
     let result = work
         .sweeps
         .ok_or_else(|| LloydError3::Layout("missing Lloyd transport".into()))?
-        .lloyd(g, gas, dt, config, owners, work.team, local)?;
+        .lloyd(g, gas, dt, config, owners, work.team)?;
     if let Some(p) = work.profile.as_mut() {
         p.owner_rebuilds += result.rebuilds.len();
         p.peak_prediction_sites = p.peak_prediction_sites.max(result.peak_sites);
