@@ -2,6 +2,15 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## W88 physical wave history, 16 December 2026 UTC
+
+The [six 8³ trajectories](../tests/reference/m2c_oblique_wave/b01-errors-w88-20261216/README.md)
+now have 528 physical endpoint reviews. All 504 earlier measurements
+matched. At W88 the standing and travelling magnetic errors were
+68.84% and 68.64% of the perturbation amplitude. Preserve the
+initial spatial error when interpreting transport and keep the
+full-period and convergence checks open.
+
 ## W84 physical wave history, 16 December 2026 UTC
 
 The [six 8³ histories](../tests/reference/m2c_oblique_wave/b01-errors-w84-20261216/README.md)

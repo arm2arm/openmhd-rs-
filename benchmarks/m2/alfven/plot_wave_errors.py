@@ -22,7 +22,7 @@ WAVES = ("standing", "travelling")
 def render(folder, output):
     record = json.loads((folder/"verification.json").read_bytes())
     through = record["through"]
-    require(through in (52, 84) and record == review(folder, through), "unverified wave history")
+    require(through in (52, 84, 88) and record == review(folder, through), "unverified wave history")
     data = {}
     for wave in WAVES:
         readings = []
@@ -63,7 +63,7 @@ def render(folder, output):
         values = [100.*max(frame[i][ERROR] for frame in group) for i in range(len(x))]
         a.plot(x, values, color=color, lw=2.4, label=wave.capitalize())
         a.plot(x[-1], values[-1], "o", ms=5, color=color)
-        shift = 15 if through == 84 else (11 if wave == "standing" else 24)
+        shift = 15 if through >= 84 else (11 if wave == "standing" else 24)
         a.annotate(f"{values[-1]:.2f}%", (x[-1], values[-1]), xytext=(-3, shift),
                    textcoords="offset points", color=color, ha="right", weight="bold")
         for op, style, text in zip(OPERATORS, styles, ("Cell LS", "Face mean", "Limited face")):
