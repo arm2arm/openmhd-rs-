@@ -157,6 +157,7 @@ pub(super) enum ClosingSamples {
     LocalCurl,
     LocalTensors,
     RankMetrics,
+    OwnerIncidences,
 }
 
 impl ClosingSamples {
@@ -165,7 +166,10 @@ impl ClosingSamples {
     }
 
     pub fn local_tensors(self) -> bool {
-        matches!(self, Self::LocalTensors | Self::RankMetrics)
+        matches!(
+            self,
+            Self::LocalTensors | Self::RankMetrics | Self::OwnerIncidences
+        )
     }
 }
 

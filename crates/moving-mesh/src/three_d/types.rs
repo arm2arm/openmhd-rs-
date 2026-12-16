@@ -132,7 +132,20 @@ pub struct CellGeometry3 {
     pub surface_area: f64,
     pub bounding_radius: f64,
     pub minimum_generator_face_distance: f64,
+    /// In an owner-incidence drift, an empty vector denotes an off-rank
+    /// cell. Use checked_incidences for operations requiring a closed fan.
     pub incidences: Vec<FaceIncidence3>,
+}
+
+impl CellGeometry3 {
+    /// Complete ordered sides, including both sides of any periodic self-face.
+    /// No closed three-dimensional cell can have fewer than four sides.
+    pub fn checked_incidences(&self) -> Result<&[FaceIncidence3], GeometryError3> {
+        if self.incidences.len() < 4 {
+            return Err(GeometryError3::InvalidLocalIndex);
+        }
+        Ok(&self.incidences)
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -223,6 +236,8 @@ pub(crate) struct FaceSupport3 {
 pub(super) struct LocalSupport3 {
     pub(super) planes: Vec<FaceSupport3>,
     pub(super) translations: Vec<Vec3>,
+    /// Maximum residuals after checking the shared polygons on this rank.
+    pub(super) shared_closure: Vec3,
 }
 
 /// Counts for a distributed irregular endpoint on a mixed clock.
@@ -258,6 +273,9 @@ pub struct DriftAssembly3 {
     /// Grouped drift publication counts. Local and imported blocks, then
     /// local and imported faces carrying an explicit plane distance.
     pub metric_blocks: Option<[usize; 4]>,
+    /// Nonempty cell lists, live sides, allocated slots and bytes per slot
+    /// in the published geometry. Excludes the separate operator adjacency.
+    pub incidence_storage: [usize; 4],
     pub wide_retry: bool,
 }
 

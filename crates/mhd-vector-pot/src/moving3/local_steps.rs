@@ -774,6 +774,12 @@ impl Hierarchy {
                                     match flux {
                                         Some(part)
                                             if work.closing_samples
+                                                == ClosingSamples::OwnerIncidences =>
+                                        {
+                                            metric::DriftCut::Owned(part)
+                                        }
+                                        Some(part)
+                                            if work.closing_samples
                                                 == ClosingSamples::RankMetrics =>
                                         {
                                             metric::DriftCut::Grouped(part)

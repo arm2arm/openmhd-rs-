@@ -197,6 +197,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--rank-drift-metrics needs --owner-close-tensors".into());
     }
     let args = if rank_metrics { &args[1..] } else { args };
+    let owner_incidences = args.first().is_some_and(|s| s == "--owner-incidences");
+    if owner_incidences && !rank_metrics {
+        return Err("--owner-incidences needs --rank-drift-metrics".into());
+    }
+    let args = if owner_incidences { &args[1..] } else { args };
     let reject = args.first().is_some_and(|s| s == "--reject-window");
     if reject && !local_parent {
         return Err("--reject-window needs owner rollback".into());
@@ -377,7 +382,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         let Driver::Parallel(run) = &mut driver else {
             return Err("--lloyd-close needs MPI".into());
         };
-        let enabled = if rank_metrics && problem == "irregular" {
+        let enabled = if owner_incidences && problem == "irregular" {
+            run.enable_owner_incidences()?
+        } else if rank_metrics && problem == "irregular" {
             run.enable_rank_drift_metrics()?
         } else if close_tensors && problem == "irregular" {
             run.enable_owner_close_tensors()?
@@ -828,6 +835,22 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     }
                     if let Some([made, got, local, remote]) = a.metric_blocks {
                         eprintln!("BLOCKS {rank} {step} {made} {got} {local} {remote}");
+                        let [count, sides, slots, width] = a.incidence_storage;
+                        let cells = if owner_incidences {
+                            a.owned_cells
+                        } else {
+                            p.cells
+                        };
+                        if count != cells
+                            || sides < 4 * count
+                            || sides > slots
+                            || (owner_incidences
+                                && !(a.incident_faces..=2 * a.incident_faces).contains(&sides))
+                            || (!owner_incidences && sides != 2 * p.sweep_global)
+                        {
+                            return Err("invalid cell incidence coverage".into());
+                        }
+                        eprintln!("INCIDENCES {rank} {step} {count} {sides} {slots} {width}");
                     }
                     if let Some([kept, sent, received, bytes]) = a.flux_moments {
                         if kept != a.incident_faces + received || kept > p.sweep_global {

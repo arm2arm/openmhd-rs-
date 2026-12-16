@@ -59,6 +59,17 @@ pub(super) fn separation(
     Ok(d)
 }
 
+/// Recover the right chart shift for a face whose right cell is remote.
+/// Use the exact same wrapped separation and rounding as the clip assembly.
+pub(super) fn right_shift(
+    left: Generator3,
+    right: Generator3,
+    image: Image3,
+    width: Vec3,
+) -> Result<Vec3> {
+    assembly::chart_translation(separation(left, right, image, &width.map(D::from_f64))?)
+}
+
 fn key(left: Generator3, right: Generator3, wrapped: Image3) -> Result<(FaceKey3, i8)> {
     lifted_face_key(
         left.id,
@@ -847,6 +858,18 @@ fn publish_metrics(
     owner_radii: bool,
 ) -> Result<ValidatedGeometry3> {
     validate_shared_metrics(&mut cells, &faces, length, &mut quality, owner_radii)?;
+    publish_checked_cells(domain, cells, faces, quality)
+}
+
+/// Complete domain-wide checks after the shared cell closures have passed.
+/// The distributed route verifies each fan in finish_local before its
+/// producer seals the cell measures. All ranks retain the same volume order.
+fn publish_checked_cells(
+    domain: Domain3,
+    cells: Vec<CellGeometry3>,
+    faces: Vec<SharedFace3>,
+    mut quality: GeometryQuality3,
+) -> Result<ValidatedGeometry3> {
     let mut total = Sum::default();
     for cell in &cells {
         total.add(cell.volume);

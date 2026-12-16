@@ -272,6 +272,13 @@ impl PeriodicAssembly {
             )?;
         }
         validate_shared(&mut self.cells, &faces, length, &mut self.quality)?;
+        if let Some(output) = support {
+            output.shared_closure = [
+                self.quality.maximum_normal_closure,
+                self.quality.maximum_affine_closure,
+                self.quality.maximum_centroid_closure,
+            ];
+        }
         Ok((self.cells, faces))
     }
 

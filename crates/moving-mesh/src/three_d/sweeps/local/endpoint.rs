@@ -93,7 +93,7 @@ impl<'a> Endpoint<'a> {
                 input.float(cell.volume);
                 if owners[i] == rank {
                     cells.push((i, cell.generator.id, cell.volume));
-                    faces.extend(cell.incidences.iter().map(|r| r.face as usize));
+                    faces.extend(cell.checked_incidences()?.iter().map(|r| r.face as usize));
                 }
             }
             generation = digest(&[&generation, &input.finish()]);

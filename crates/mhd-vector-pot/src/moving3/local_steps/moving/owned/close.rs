@@ -167,6 +167,18 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(enabled)
     }
 
+    /// Retain the checked cell incidence lists on their owners, including
+    /// through a mixed-window close and the following sparse refresh.
+    /// Full steps rebuild the geometry with all incidences.
+    pub fn enable_owner_incidences(&mut self) -> Result<bool> {
+        self.layout.agree(b"lloyd-owner-incidences-v1")?;
+        let enabled = self.enable_rank_drift_metrics()?;
+        if enabled {
+            self.closing_samples = ClosingSamples::OwnerIncidences;
+        }
+        Ok(enabled)
+    }
+
     /// Number of global and resident magnetic rows for the distributed close.
     pub fn closed_field_storage(&self) -> Option<[usize; 2]> {
         if self.run.active.is_some() {

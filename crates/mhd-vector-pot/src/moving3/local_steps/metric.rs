@@ -36,6 +36,7 @@ pub(super) enum DriftCut {
     Flux(FacePartition),
     Replay(Option<FacePartition>),
     Grouped(FacePartition),
+    Owned(FacePartition),
 }
 
 pub(super) enum LloydFlow<'a> {
@@ -148,52 +149,54 @@ impl<L: parallel::reduction::Reductions> SweepTransport for L {
         team: Option<&parallel::RankTeam>,
     ) -> Result<DriftSupport> {
         if !matches!(cut, DriftCut::Full) {
-            let (support, clipping, stats) = if let DriftCut::Grouped(part) = cut {
-                HalfSpaceOracle3::build_grouped_drift_periodic(
-                    path,
-                    velocity,
-                    elapsed,
-                    owners,
-                    self,
-                    team,
-                    &|g| {
+            let (support, clipping, stats) =
+                if let DriftCut::Grouped(part) | DriftCut::Owned(part) = cut {
+                    let assign = |g: &ValidatedGeometry3| {
                         stage::distributed::moment_owners(g, part.size, part.curve)
                             .map_err(|e| e.to_string())
-                    },
-                )?
-            } else if let DriftCut::Replay(part) = cut {
-                let assign = |g: &ValidatedGeometry3| {
-                    let part = part.ok_or("missing replay producer partition")?;
-                    stage::distributed::moment_owners(g, part.size, part.curve)
-                        .map_err(|e| e.to_string())
+                    };
+                    if matches!(cut, DriftCut::Owned(_)) {
+                        HalfSpaceOracle3::build_owner_incidence_drift_periodic(
+                            path, velocity, elapsed, owners, self, team, &assign,
+                        )?
+                    } else {
+                        HalfSpaceOracle3::build_grouped_drift_periodic(
+                            path, velocity, elapsed, owners, self, team, &assign,
+                        )?
+                    }
+                } else if let DriftCut::Replay(part) = cut {
+                    let assign = |g: &ValidatedGeometry3| {
+                        let part = part.ok_or("missing replay producer partition")?;
+                        stage::distributed::moment_owners(g, part.size, part.curve)
+                            .map_err(|e| e.to_string())
+                    };
+                    HalfSpaceOracle3::build_replayed_drift_periodic(
+                        path,
+                        velocity,
+                        elapsed,
+                        owners,
+                        self,
+                        team,
+                        if part.is_some() { Some(&assign) } else { None },
+                    )?
+                } else if let DriftCut::Flux(part) = cut {
+                    HalfSpaceOracle3::build_flux_moment_drift_periodic(
+                        path,
+                        velocity,
+                        elapsed,
+                        owners,
+                        self,
+                        team,
+                        |g| {
+                            stage::distributed::moment_owners(g, part.size, part.curve)
+                                .map_err(|e| e.to_string())
+                        },
+                    )?
+                } else {
+                    HalfSpaceOracle3::build_incident_polygon_drift_periodic(
+                        path, velocity, elapsed, owners, self, team,
+                    )?
                 };
-                HalfSpaceOracle3::build_replayed_drift_periodic(
-                    path,
-                    velocity,
-                    elapsed,
-                    owners,
-                    self,
-                    team,
-                    if part.is_some() { Some(&assign) } else { None },
-                )?
-            } else if let DriftCut::Flux(part) = cut {
-                HalfSpaceOracle3::build_flux_moment_drift_periodic(
-                    path,
-                    velocity,
-                    elapsed,
-                    owners,
-                    self,
-                    team,
-                    |g| {
-                        stage::distributed::moment_owners(g, part.size, part.curve)
-                            .map_err(|e| e.to_string())
-                    },
-                )?
-            } else {
-                HalfSpaceOracle3::build_incident_polygon_drift_periodic(
-                    path, velocity, elapsed, owners, self, team,
-                )?
-            };
             return Ok(DriftSupport {
                 support,
                 clipping,
