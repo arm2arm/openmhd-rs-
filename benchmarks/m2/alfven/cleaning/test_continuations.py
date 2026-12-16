@@ -10,14 +10,14 @@ import check_continuations as review
 
 class Continuations(unittest.TestCase):
     def test_inventory(self):
-        for tags in (review.BATCHES[:-1], review.BATCHES[::-1],
-                     review.BATCHES[:2] + review.BATCHES[3:],
-                     review.BATCHES[:2] + review.BATCHES[1:]):
+        recorded = review.BATCHES[:13]
+        for tags in (recorded[:-1], recorded[::-1], recorded[:2] + recorded[3:],
+                     recorded[:2] + recorded[1:]):
             with self.assertRaisesRegex(ValueError, "incomplete"):
                 review.plan(Path("."), 88, tags)
         for end in (48, 86, 92):
             with self.assertRaisesRegex(ValueError, "incomplete"):
-                review.plan(Path("."), end, review.BATCHES[:13])
+                review.plan(Path("."), end, recorded)
 
     def test_saved_scalar_decision(self):
         with TemporaryDirectory() as work:

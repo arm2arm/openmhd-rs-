@@ -24,7 +24,7 @@ def plan(root, through, batches=BATCHES):
             ends == list(range(40, through+1, 4)), "incomplete continuation list")
     scalars = [root / ("b01-cleaning-w"+tag) for tag in batches]
     origins = {n: root / ("b01-origins-w"+tag)
-               for n, tag in zip(ends, batches, strict=True) if n >= 52}
+               for n, tag in zip(ends, batches) if n >= 52}
     return scalars, origins
 
 
