@@ -1,0 +1,883 @@
+{
+  "accumulated_turn_changes": 1,
+  "after": 68,
+  "endpoints": 24,
+  "files": {
+    "standing-0.bin.gz": "8ffbe5a5ef0666a5fa5d048c7884d591cc6f183ccac2f1a0104ef2c834f239a5",
+    "standing-0.json.gz": "a86ed4831fff51a8615b0b082b19ce0edc067afa08c99427a539a4a26c1fd8b1",
+    "standing-1.bin.gz": "5aa7d21b05d0d42e2ae2a732472c5e3c0ad1fd40057f1f369f9d5e24434686be",
+    "standing-1.json.gz": "004c56496e22bb35ba1b43dc31fee6e8ede51fa409cdac98538ff207809e6d8b",
+    "standing-2.bin.gz": "c644d47faba30f98cedde40437b79afb0b80b1d6b2f789ad5b26fc500115bdb2",
+    "standing-2.json.gz": "4827c53312e49fa3f3211ee3d25f36f0f6599a17f162e711e376f31cfcb81c6d",
+    "travelling-0.bin.gz": "8e57d5d95a2642b27d6bef1e1660fffde6f48b5f0169cdcef73ba6067f8ce6ae",
+    "travelling-0.json.gz": "fb9f37dd0090223be55f24ea06f28f7a15ac5de937ab6c5542a2f794ab1e5c4b",
+    "travelling-1.bin.gz": "105700ec137d346b8781d8e5ea38ed6adc7ef2925980e98abc41a1676d4da001",
+    "travelling-1.json.gz": "76b7a50d31bef40b9d1232c92b175a2e6192102b8e244bdc4053e43d01b3d44d",
+    "travelling-2.bin.gz": "352ff4a023ec8d6e9f72ba19d3a8429689398d445327d16247123fb09e917d93",
+    "travelling-2.json.gz": "a047b76464920ff02d5422be9298a514a870bc56e3411fe50e3ab5c6a505d7ab"
+  },
+  "frames": {
+    "standing-0": [
+      {
+        "axes": [
+          {
+            "budget": 2.2839270036718266e-13,
+            "error": 1.8570886452037792e-17,
+            "initial_only": 2.804846881253873e-12,
+            "mass_weighted": 5.157670882505477e-09,
+            "ratio": 8.131120838004772e-05
+          },
+          {
+            "budget": 2.2852354963339107e-13,
+            "error": 3.699280346601907e-17,
+            "initial_only": 2.5857008327040725e-13,
+            "mass_weighted": 1.463779913577214e-09,
+            "ratio": 0.00016187742368506346
+          },
+          {
+            "budget": 2.2865440507659837e-13,
+            "error": 2.936391602697012e-17,
+            "initial_only": 2.0873206954349296e-12,
+            "mass_weighted": 3.4428725045845246e-08,
+            "ratio": 0.00012842051311949716
+          }
+        ],
+        "checkpoint": "492fe8288288b688b0487410b90d1ed01d03f72ae55fed1440343462c72022ce",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 257,
+        "native_job": "4723",
+        "recorder_job": "4919",
+        "window": 69
+      },
+      {
+        "axes": [
+          {
+            "budget": 2.2839270069164693e-13,
+            "error": 4.355124267821774e-17,
+            "initial_only": 2.6028935154697533e-12,
+            "mass_weighted": 3.773904801618616e-09,
+            "ratio": 0.00019068579051051326
+          },
+          {
+            "budget": 2.2852354966411e-13,
+            "error": 2.6928675003713235e-17,
+            "initial_only": 2.529740992540707e-13,
+            "mass_weighted": 1.5947891862671324e-09,
+            "ratio": 0.00011783763661685511
+          },
+          {
+            "budget": 2.2865440482869677e-13,
+            "error": 7.514272135320744e-17,
+            "initial_only": 2.04274619360989e-12,
+            "mass_weighted": 3.3371481072876405e-08,
+            "ratio": 0.00032863010624922286
+          }
+        ],
+        "checkpoint": "1121bf7fb75f02433e61c068c87920c43d94714f977fb6bf4fd79c9a228dfcb6",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 257,
+        "native_job": "4795",
+        "recorder_job": "4923",
+        "window": 70
+      },
+      {
+        "axes": [
+          {
+            "budget": 2.283927009924547e-13,
+            "error": 3.309719378626117e-17,
+            "initial_only": 2.4105249956820725e-12,
+            "mass_weighted": 2.491028010709623e-09,
+            "ratio": 0.00014491353551335508
+          },
+          {
+            "budget": 2.2852354969408837e-13,
+            "error": 5.2119746495351906e-17,
+            "initial_only": 2.463492185611817e-13,
+            "mass_weighted": 1.72264012434704e-09,
+            "ratio": 0.00022807166510900814
+          },
+          {
+            "budget": 2.2865440458611773e-13,
+            "error": 3.2809358817932906e-17,
+            "initial_only": 1.998647994443299e-12,
+            "mass_weighted": 3.233693671991394e-08,
+            "ratio": 0.00014348885549491337
+          }
+        ],
+        "checkpoint": "61ef95b73eb05132ebc870507b22adaff7c1d4f63aaf1a27127b938b312374d5",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 257,
+        "native_job": "4821",
+        "recorder_job": "4927",
+        "window": 71
+      },
+      {
+        "axes": [
+          {
+            "budget": 2.283927012707064e-13,
+            "error": 1.1530347250291552e-17,
+            "initial_only": 2.2270253314884784e-12,
+            "mass_weighted": 1.304348096653768e-09,
+            "ratio": 5.048474485454336e-05
+          },
+          {
+            "budget": 2.2852354972320974e-13,
+            "error": 2.5801012761844195e-17,
+            "initial_only": 2.3870183191284534e-13,
+            "mass_weighted": 1.8468359446179822e-09,
+            "ratio": 0.00011290308063696134
+          },
+          {
+            "budget": 2.2865440434880595e-13,
+            "error": 4.866971740148282e-17,
+            "initial_only": 1.9549379117185007e-12,
+            "mass_weighted": 3.13248558702312e-08,
+            "ratio": 0.00021285274403566056
+          }
+        ],
+        "checkpoint": "2273d2c9804dd2bbccf1abe1d943d9a3eb3724e15652cf598ae22e49ce93ef40",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 257,
+        "native_job": "4841",
+        "recorder_job": "4931",
+        "window": 72
+      }
+    ],
+    "standing-1": [
+      {
+        "axes": [
+          {
+            "budget": 2.284836965758742e-13,
+            "error": 2.243248176190399e-16,
+            "initial_only": 2.805058011497337e-12,
+            "mass_weighted": 5.157670676632305e-09,
+            "ratio": 0.000981797918104615
+          },
+          {
+            "budget": 2.27601566986969e-13,
+            "error": 2.1442639059742613e-17,
+            "initial_only": 2.5862902390790866e-13,
+            "mass_weighted": 1.463779971755066e-09,
+            "ratio": 9.421129803104687e-05
+          },
+          {
+            "budget": 2.2801102031399617e-13,
+            "error": 2.0239682868052056e-16,
+            "initial_only": 2.087556429125224e-12,
+            "mass_weighted": 3.442872481410502e-08,
+            "ratio": 0.0008876624840404553
+          }
+        ],
+        "checkpoint": "675988d250c5102e60ffea078caa6142150c2582fae920b6bd9f61dd9b17da58",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 256,
+        "native_job": "4724",
+        "recorder_job": "4903",
+        "window": 69
+      },
+      {
+        "axes": [
+          {
+            "budget": 2.2848369690033843e-13,
+            "error": 2.940593461005919e-16,
+            "initial_only": 2.6032361182882265e-12,
+            "mass_weighted": 3.773904463974222e-09,
+            "ratio": 0.0012870036247218844
+          },
+          {
+            "budget": 2.2760156695625006e-13,
+            "error": 8.722270952374322e-16,
+            "initial_only": 2.520754296215979e-13,
+            "mass_weighted": 1.5947882871207241e-09,
+            "ratio": 0.00383225435088983
+          },
+          {
+            "budget": 2.280110200660946e-13,
+            "error": 1.5092263647587673e-16,
+            "initial_only": 2.0425240173521392e-12,
+            "mass_weighted": 3.3371481299163314e-08,
+            "ratio": 0.0006619093955727583
+          }
+        ],
+        "checkpoint": "7f4f1a5e9184e8719d743916a177f35961bd0b64b05e4b5abbd38bf7d26eb517",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 256,
+        "native_job": "4796",
+        "recorder_job": "4907",
+        "window": 70
+      },
+      {
+        "axes": [
+          {
+            "budget": 2.284836972011462e-13,
+            "error": 5.133358473539962e-17,
+            "initial_only": 2.4105478423357314e-12,
+            "mass_weighted": 2.491027992915034e-09,
+            "ratio": 0.00022467066737898574
+          },
+          {
+            "budget": 2.276015669262717e-13,
+            "error": 2.7716315638523677e-16,
+            "initial_only": 2.465747277819103e-13,
+            "mass_weighted": 1.7226403495204026e-09,
+            "ratio": 0.0012177559237763062
+          },
+          {
+            "budget": 2.2801101982351553e-13,
+            "error": 4.2654885157832056e-17,
+            "initial_only": 1.9986616528466783e-12,
+            "mass_weighted": 3.2336936709785485e-08,
+            "ratio": 0.00018707378788467187
+          }
+        ],
+        "checkpoint": "0ed4caf6be9a4c90c3df789c8437db983f3f970b967380e56deb04f534b2d8af",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 256,
+        "native_job": "4822",
+        "recorder_job": "4911",
+        "window": 71
+      },
+      {
+        "axes": [
+          {
+            "budget": 2.284836974793979e-13,
+            "error": 1.531435568635775e-16,
+            "initial_only": 2.2268879042207715e-12,
+            "mass_weighted": 1.304348238558771e-09,
+            "ratio": 0.0006702603229597433
+          },
+          {
+            "budget": 2.2760156689715037e-13,
+            "error": 6.988220867590583e-16,
+            "initial_only": 2.394269089663981e-13,
+            "mass_weighted": 1.8468366694289754e-09,
+            "ratio": 0.003070374673979486
+          },
+          {
+            "budget": 2.280110195862037e-13,
+            "error": 4.4630165990829085e-17,
+            "initial_only": 1.954937595268977e-12,
+            "mass_weighted": 3.1324855873914465e-08,
+            "ratio": 0.00019573688180432805
+          }
+        ],
+        "checkpoint": "d9eaa353cc2b8a9ee518823d403b0b0e083fb87f07a295c6ceff9fc0063de23e",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 256,
+        "native_job": "4842",
+        "recorder_job": "4915",
+        "window": 72
+      }
+    ],
+    "standing-2": [
+      {
+        "axes": [
+          {
+            "budget": 2.3328857350914093e-13,
+            "error": 2.1510795433494532e-17,
+            "initial_only": 2.8048496720873306e-12,
+            "mass_weighted": 5.157670879840889e-09,
+            "ratio": 9.22068111177836e-05
+          },
+          {
+            "budget": 2.3195066083276185e-13,
+            "error": 1.874474316978661e-17,
+            "initial_only": 2.5858835589403857e-13,
+            "mass_weighted": 1.463779931641346e-09,
+            "ratio": 8.081349327692457e-05
+          },
+          {
+            "budget": 2.293380645918535e-13,
+            "error": 2.7139607300685176e-17,
+            "initial_only": 2.087377208275206e-12,
+            "mass_weighted": 3.442872498956631e-08,
+            "ratio": 0.00011833886951555457
+          }
+        ],
+        "checkpoint": "4d13915b4f7dcdc4cb137b589077eb036cf863b7d86fa5cb57700d40679e65af",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 257,
+        "native_job": "4725",
+        "recorder_job": "4887",
+        "window": 69
+      },
+      {
+        "axes": [
+          {
+            "budget": 2.3328857383360515e-13,
+            "error": 1.3046934182469449e-16,
+            "initial_only": 2.6028065622215313e-12,
+            "mass_weighted": 3.7739048876824195e-09,
+            "ratio": 0.0005592616032611727
+          },
+          {
+            "budget": 2.319506608634808e-13,
+            "error": 6.540087631282752e-17,
+            "initial_only": 2.5288174428887063e-13,
+            "mass_weighted": 1.594789095309657e-09,
+            "ratio": 0.00028196029306129256
+          },
+          {
+            "budget": 2.293380648397551e-13,
+            "error": 6.730849310997322e-16,
+            "initial_only": 2.0433441375132886e-12,
+            "mass_weighted": 3.337148047495124e-08,
+            "ratio": 0.0029349028107045184
+          }
+        ],
+        "checkpoint": "2768c2f788be07284bf3847bfb821ebad575e45207839584f9351bde75a6a083",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 257,
+        "native_job": "4797",
+        "recorder_job": "4891",
+        "window": 70
+      },
+      {
+        "axes": [
+          {
+            "budget": 2.3328857413441294e-13,
+            "error": 9.83352831672464e-16,
+            "initial_only": 2.4095086875359767e-12,
+            "mass_weighted": 2.491029025934688e-09,
+            "ratio": 0.004215177855671104
+          },
+          {
+            "budget": 2.319506608934591e-13,
+            "error": 8.158567415777482e-17,
+            "initial_only": 2.462154699408143e-13,
+            "mass_weighted": 1.7226399924558508e-09,
+            "ratio": 0.00035173719205417234
+          },
+          {
+            "budget": 2.293380650823341e-13,
+            "error": 6.175716473968552e-17,
+            "initial_only": 1.998676925308148e-12,
+            "mass_weighted": 3.2336936690856106e-08,
+            "ratio": 0.0002692844064831289
+          }
+        ],
+        "checkpoint": "e3e60f3b77db9a0b4795bc934e4c64a2f73a1b6f398b25fca787a148b0a25df2",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 257,
+        "native_job": "4823",
+        "recorder_job": "4895",
+        "window": 71
+      },
+      {
+        "axes": [
+          {
+            "budget": 2.332885744126646e-13,
+            "error": 7.432253438729742e-16,
+            "initial_only": 2.226293702984976e-12,
+            "mass_weighted": 1.3043488296745635e-09,
+            "ratio": 0.0031858625984754895
+          },
+          {
+            "budget": 2.3195066092258047e-13,
+            "error": 3.529843709815296e-17,
+            "initial_only": 2.3876287461211826e-13,
+            "mass_weighted": 1.8468360070395392e-09,
+            "ratio": 0.0001521807998207633
+          },
+          {
+            "budget": 2.293380653196459e-13,
+            "error": 3.140235528438093e-16,
+            "initial_only": 1.9552032435310864e-12,
+            "mass_weighted": 3.132485560459029e-08,
+            "ratio": 0.001369260495008235
+          }
+        ],
+        "checkpoint": "c4bce2a673f8abd8cc52e3592ff3997825ef365ce4252526640dac69f6078cb1",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 257,
+        "native_job": "4843",
+        "recorder_job": "4899",
+        "window": 72
+      }
+    ],
+    "travelling-0": [
+      {
+        "axes": [
+          {
+            "budget": 2.282639601437015e-13,
+            "error": 1.8553975288442917e-16,
+            "initial_only": 1.6423062818551533e-12,
+            "mass_weighted": 2.054736791824666e-08,
+            "ratio": 0.0008128298167070452
+          },
+          {
+            "budget": 2.28262918264057e-13,
+            "error": 9.458806376016563e-22,
+            "initial_only": 6.914320781422103e-13,
+            "mass_weighted": 1.0673910124061001e-08,
+            "ratio": 4.1438208395612095e-09
+          },
+          {
+            "budget": 2.282636368681333e-13,
+            "error": 2.45721872669698e-16,
+            "initial_only": 4.49249065556365e-14,
+            "mass_weighted": 1.3308143475135476e-10,
+            "ratio": 0.001076482772469144
+          }
+        ],
+        "checkpoint": "77f2ba7e11cbbe27ff7b5acf5f4acd592a79d8e762c53f123cff965f3f5624b1",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 257,
+        "native_job": "4727",
+        "recorder_job": "4921",
+        "window": 69
+      },
+      {
+        "axes": [
+          {
+            "budget": 2.2826389930157997e-13,
+            "error": 2.8684389867871935e-16,
+            "initial_only": 1.4861529583454005e-12,
+            "mass_weighted": 2.1347946410634598e-08,
+            "ratio": 0.0012566327814270098
+          },
+          {
+            "budget": 2.282628735447856e-13,
+            "error": 4.829642094515424e-22,
+            "initial_only": 6.091118133399833e-13,
+            "mass_weighted": 1.1006660751854996e-08,
+            "ratio": 2.115824627769719e-09
+          },
+          {
+            "budget": 2.2826359942901333e-13,
+            "error": 2.844994471943516e-16,
+            "initial_only": 4.8671937727760764e-14,
+            "mass_weighted": 1.570316099274453e-10,
+            "ratio": 0.0012463636248004877
+          }
+        ],
+        "checkpoint": "457fa0850344623b189f08ed7b1274e85dc33d7fec046b129d62944b476b0599",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 257,
+        "native_job": "4799",
+        "recorder_job": "4925",
+        "window": 70
+      },
+      {
+        "axes": [
+          {
+            "budget": 2.282638411758259e-13,
+            "error": 3.8851745240918033e-16,
+            "initial_only": 1.338217865661848e-12,
+            "mass_weighted": 2.207083649176296e-08,
+            "ratio": 0.0017020543000059092
+          },
+          {
+            "budget": 2.2826283130901427e-13,
+            "error": 3.836115757074138e-21,
+            "initial_only": 5.312548067682256e-13,
+            "mass_weighted": 1.1298418591048168e-08,
+            "ratio": 1.680569602626605e-08
+          },
+          {
+            "budget": 2.282635629951782e-13,
+            "error": 1.7298009236161842e-16,
+            "initial_only": 5.140799382038791e-14,
+            "mass_weighted": 1.8261980815432365e-10,
+            "ratio": 0.0007578086055078025
+          }
+        ],
+        "checkpoint": "002d4dde8a99dfa7a21d3036f3c73202b97c1d4eba7f587eee9f310f118d1eda",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 257,
+        "native_job": "4825",
+        "recorder_job": "4929",
+        "window": 71
+      },
+      {
+        "axes": [
+          {
+            "budget": 2.2826378564128255e-13,
+            "error": 3.8602288812098083e-16,
+            "initial_only": 1.198047212116978e-12,
+            "mass_weighted": 2.272000942939064e-08,
+            "ratio": 0.0016911262863554596
+          },
+          {
+            "budget": 2.282627919983387e-13,
+            "error": 2.355311816570314e-21,
+            "initial_only": 4.577572300246519e-13,
+            "mass_weighted": 1.1551432852782505e-08,
+            "ratio": 1.0318422008031235e-08
+          },
+          {
+            "budget": 2.2826352753822713e-13,
+            "error": 2.2919994251020684e-17,
+            "initial_only": 5.4615566539568346e-14,
+            "mass_weighted": 2.098068385585701e-10,
+            "ratio": 0.0001004102341631529
+          }
+        ],
+        "checkpoint": "13f075e11e37de91ada6bc153c09e8d1e0b4b2fabde35ad011e79a9f8873cec0",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 257,
+        "native_job": "4845",
+        "recorder_job": "4933",
+        "window": 72
+      }
+    ],
+    "travelling-1": [
+      {
+        "axes": [
+          {
+            "budget": 2.2835285488955206e-13,
+            "error": 6.799980500557523e-16,
+            "initial_only": 1.6414438405232875e-12,
+            "mass_weighted": 2.0547367052582574e-08,
+            "ratio": 0.0029778390569482854
+          },
+          {
+            "budget": 2.2786326526023674e-13,
+            "error": 2.747893465505566e-16,
+            "initial_only": 6.911586137670154e-13,
+            "mass_weighted": 1.0673909849084323e-08,
+            "ratio": 0.0012059396508547649
+          },
+          {
+            "budget": 2.276184690691251e-13,
+            "error": 1.2569121904306563e-17,
+            "initial_only": 4.518328612868267e-14,
+            "mass_weighted": 1.3308169312901415e-10,
+            "ratio": 5.5220131985377105e-05
+          }
+        ],
+        "checkpoint": "88fa5457fb50977d1db44b243b230d63182013e98a995608dc923cf7f38a49f1",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 256,
+        "native_job": "4728",
+        "recorder_job": "4905",
+        "window": 69
+      },
+      {
+        "axes": [
+          {
+            "budget": 2.283528550772711e-13,
+            "error": 9.768322760915493e-17,
+            "initial_only": 1.486344914877237e-12,
+            "mass_weighted": 2.1347946599675798e-08,
+            "ratio": 0.00042777318276182894
+          },
+          {
+            "budget": 2.278632653382598e-13,
+            "error": 1.4635712889017605e-16,
+            "initial_only": 6.092593419923737e-13,
+            "mass_weighted": 1.1006660897841793e-08,
+            "ratio": 0.0006423024293666246
+          },
+          {
+            "budget": 2.276184690635094e-13,
+            "error": 9.871321967301616e-17,
+            "initial_only": 4.848624282562282e-14,
+            "mass_weighted": 1.5703142430601352e-10,
+            "ratio": 0.00043367842723462615
+          }
+        ],
+        "checkpoint": "b0131c451162463603810d3ab354e816a43605df58ce06f5aabb39e59e973b26",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 256,
+        "native_job": "4800",
+        "recorder_job": "4909",
+        "window": 70
+      },
+      {
+        "axes": [
+          {
+            "budget": 2.283528552467737e-13,
+            "error": 1.4374487928084378e-16,
+            "initial_only": 1.338465122291627e-12,
+            "mass_weighted": 2.2070836736359464e-08,
+            "ratio": 0.0006294857978697189
+          },
+          {
+            "budget": 2.2786326540667094e-13,
+            "error": 4.0787177509136324e-16,
+            "initial_only": 5.308479638532109e-13,
+            "mass_weighted": 1.129841818281616e-08,
+            "ratio": 0.0017899847716279693
+          },
+          {
+            "budget": 2.276184690575094e-13,
+            "error": 3.955559160382857e-17,
+            "initial_only": 5.1541526241752865e-14,
+            "mass_weighted": 1.8261994173394725e-10,
+            "ratio": 0.00017378023746321997
+          }
+        ],
+        "checkpoint": "c9619f0a51570d2bc92f264193e0ee734652dbcb0eda05104b77bf85f26a435d",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 256,
+        "native_job": "4826",
+        "recorder_job": "4913",
+        "window": 71
+      },
+      {
+        "axes": [
+          {
+            "budget": 2.283528553989912e-13,
+            "error": 3.006966962752766e-17,
+            "initial_only": 1.198405419090007e-12,
+            "mass_weighted": 2.2720009785006274e-08,
+            "ratio": 0.0001316807253186662
+          },
+          {
+            "budget": 2.278632654659975e-13,
+            "error": 6.03324627670293e-17,
+            "initial_only": 4.576977851762512e-13,
+            "mass_weighted": 1.1551432792078324e-08,
+            "ratio": 0.0002647748536546463
+          },
+          {
+            "budget": 2.2761846905113466e-13,
+            "error": 4.5349296963047986e-17,
+            "initial_only": 5.4638090655600297e-14,
+            "mass_weighted": 2.098068611172102e-10,
+            "ratio": 0.0001992338194351893
+          }
+        ],
+        "checkpoint": "310938463f75bdf5aad0bf5722eadb2c94d2662b1865740c43c7ddd91cce73e2",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 256,
+        "native_job": "4846",
+        "recorder_job": "4917",
+        "window": 72
+      }
+    ],
+    "travelling-2": [
+      {
+        "axes": [
+          {
+            "budget": 2.331577318228188e-13,
+            "error": 1.6885578642457326e-17,
+            "initial_only": 1.6421373397888316e-12,
+            "mass_weighted": 2.0547367751688682e-08,
+            "ratio": 7.242126825667104e-05
+          },
+          {
+            "budget": 2.3168896255949405e-13,
+            "error": 3.612742741645013e-16,
+            "initial_only": 6.910707449463843e-13,
+            "mass_weighted": 1.06739097616143e-08,
+            "ratio": 0.0015593072288531303
+          },
+          {
+            "budget": 2.2973061583672454e-13,
+            "error": 2.610970233894245e-16,
+            "initial_only": 4.543177507740556e-14,
+            "mass_weighted": 1.3308194129903347e-10,
+            "ratio": 0.0011365356003528622
+          }
+        ],
+        "checkpoint": "8b0c5cec6f632ba1a374d12de650eff20e8d6da2fd21054807b68998b10e2dc2",
+        "crossings": 1,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 257,
+        "native_job": "4729",
+        "recorder_job": "4889",
+        "window": 69
+      },
+      {
+        "axes": [
+          {
+            "budget": 2.331577320105378e-13,
+            "error": 4.4374319027366433e-17,
+            "initial_only": 1.4864844011759528e-12,
+            "mass_weighted": 2.134794674367717e-08,
+            "ratio": 0.00019031888260673634
+          },
+          {
+            "budget": 2.31688962481471e-13,
+            "error": 3.0364675321188574e-18,
+            "initial_only": 6.091088728063834e-13,
+            "mass_weighted": 1.1006660747925113e-08,
+            "ratio": 1.31057927818279e-05
+          },
+          {
+            "budget": 2.297306158423402e-13,
+            "error": 5.695257962308048e-16,
+            "initial_only": 4.8956953768980285e-14,
+            "mass_weighted": 1.5703189443085227e-10,
+            "ratio": 0.002479102727089974
+          }
+        ],
+        "checkpoint": "5335042502f93b392f6efe71d209414c673a30ef478aa256dcda837a38918f90",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 257,
+        "native_job": "4801",
+        "recorder_job": "4893",
+        "window": 70
+      },
+      {
+        "axes": [
+          {
+            "budget": 2.3315773218004044e-13,
+            "error": 2.208801695418506e-16,
+            "initial_only": 1.338827121849333e-12,
+            "mass_weighted": 2.2070837102361394e-08,
+            "ratio": 0.000947342245425902
+          },
+          {
+            "budget": 2.316889624130599e-13,
+            "error": 2.3751923843559978e-17,
+            "initial_only": 5.312310504483401e-13,
+            "mass_weighted": 1.129841856704862e-08,
+            "ratio": 0.00010251642372680038
+          },
+          {
+            "budget": 2.297306158483402e-13,
+            "error": 2.2330968585488317e-16,
+            "initial_only": 5.1804302593159824e-14,
+            "mass_weighted": 1.826202036801104e-10,
+            "ratio": 0.0009720501772489223
+          }
+        ],
+        "checkpoint": "7c903059ad106b234867ce710820c02a1020dfd6147fdeac4a4f21479aacd896",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 257,
+        "native_job": "4827",
+        "recorder_job": "4897",
+        "window": 71
+      },
+      {
+        "axes": [
+          {
+            "budget": 2.3315773233225793e-13,
+            "error": 1.6738557876487866e-16,
+            "initial_only": 1.1986005435816613e-12,
+            "mass_weighted": 2.272000998447814e-08,
+            "ratio": 0.0007179070455460956
+          },
+          {
+            "budget": 2.3168896235373333e-13,
+            "error": 3.707839908183029e-17,
+            "initial_only": 4.577200652595806e-13,
+            "mass_weighted": 1.1551432815489995e-08,
+            "ratio": 0.00016003524166688826
+          },
+          {
+            "budget": 2.2973061585471496e-13,
+            "error": 8.627330503475161e-17,
+            "initial_only": 5.4678868140207015e-14,
+            "mass_weighted": 2.098069015464716e-10,
+            "ratio": 0.0003755411733598108
+          }
+        ],
+        "checkpoint": "b39b49b53c59a54461f55727a601bf69a3cec8f2ec7ba264ea19919fda43d31a",
+        "crossings": 0,
+        "distinguishes": {
+          "initial_only": true,
+          "mass_weighted": true
+        },
+        "intervals": 257,
+        "native_job": "4847",
+        "recorder_job": "4901",
+        "window": 72
+      }
+    ]
+  },
+  "full_period": false,
+  "intervals": 6160,
+  "maximum_budget_fraction": 0.004215177855671104,
+  "maximum_error": 9.83352831672464e-16,
+  "schema": "m2c-b01-lifted-origins-v1",
+  "sensitive_windows": {
+    "initial_only": 24,
+    "mass_weighted": 24
+  },
+  "through": 72
+}

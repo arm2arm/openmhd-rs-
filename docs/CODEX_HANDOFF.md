@@ -25,23 +25,23 @@ accumulated phase, divergence and amplitude errors.
 
 ## Independent moving-wave and contact checks, 15 December 2026 UTC
 
-The [six-frame wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w68-20261215/README.md)
-checked all 209,724 stages and all 408 constant-gauge checkpoint offsets.
-Use `--after 68` for the next increment. Preserve the immediate parent,
+The [six-frame wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w80-20261215/README.md)
+checked all 246,696 stages and all 480 constant-gauge checkpoint offsets.
+Use `--after 80` for the next increment. Preserve the immediate parent,
 review and boost links for both waves. The last clock is capped at
 T = 1/√14. Only a complete joined replay can establish gauge coverage.
 Review the nonconstant scalar, field transport and accuracy separately.
 
-The [scalar replay through window 64](../tests/reference/m2c_oblique_wave/b01-cleaning-w64-20261215/README.md)
-links the six window 36 endpoints to 168 later runs over 43,154 intervals.
-Pass W37–40, W41–44, W45–48, W49–52, W53–56 and W57–60 in order using `--previous`.
-Continue from the exact recorder and physical parents at W64. Preserve
+The [scalar replay through window 76](../tests/reference/m2c_oblique_wave/b01-cleaning-w76-20261215/README.md)
+links the six window 36 endpoints to 240 later runs over 61,638 intervals.
+Pass W37–40, W41–44, W45–48, W49–52, W53–56, W57–60, W61–64, W65–68 and W69–72 in order using `--previous`.
+Continue from the exact recorder and physical parents at W76. Preserve
 both fit decisions.
 The [early replay](../tests/reference/m2c_oblique_wave/b01-early-w35-20261215/README.md)
 matched the parents of W36. It leaves the opening sensitivity issue unresolved.
 
-The [auxiliary frame](../tests/reference/m2c_oblique_wave/b01-origins-w64-20261215/README.md)
-matched the original 168 endpoints over W37–64. Preserve both
+The [auxiliary frame](../tests/reference/m2c_oblique_wave/b01-origins-w76-20261215/README.md)
+matched the original 240 endpoints over W37–76. Preserve both
 wrapped positions and signed windings. Continue once the next scalar
 histories pass review. The observed window boundaries alone cannot
 certify intermediate origins.

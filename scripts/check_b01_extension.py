@@ -15,7 +15,8 @@ SERIES = {QUARTER: PACKET, THROUGH: DEFAULT, 40: ROOT / "b01-gauge-w40-20261214"
           44: ROOT / "b01-gauge-w44-20261215", 48: ROOT / "b01-gauge-w48-20261215",
           52: ROOT / "b01-gauge-w52-20261215", 56: ROOT / "b01-gauge-w56-20261215",
           60: ROOT / "b01-gauge-w60-20261215", 64: ROOT / "b01-gauge-w64-20261215",
-          68: ROOT / "b01-gauge-w68-20261215"}
+          68: ROOT / "b01-gauge-w68-20261215", 72: ROOT / "b01-gauge-w72-20261215",
+          76: ROOT / "b01-gauge-w76-20261215", 80: ROOT / "b01-gauge-w80-20261215"}
 
 
 def packets(folder, through, after=QUARTER):
@@ -122,19 +123,32 @@ def extend(folder, through, earlier, record, after):
     return joined, summary
 
 
-def verified_prefix(through):
-    """Check all ancestors and replay each joined trajectory from time zero."""
+def verified_prefixes(through):
+    """Yield every checked endpoint in order, replaying each from time zero.
+
+    Later histories reuse the earlier records. Treat the results as read-only.
+    A new traversal always rereads and verifies the archives on disk.
+    """
     require(type(through) is int and through in SERIES, "unregistered prefix")
     earlier, record = prefix.load()
     prefix.check(earlier, record)
     after = QUARTER
+    yield after, earlier, record
     for end, folder in sorted(SERIES.items()):
         if QUARTER < end <= through:
             earlier, record = extend(folder, end, earlier, record, after)
             require(record == json.loads((folder/"verification.json").read_bytes()),
                     "different extension evidence")
             after = end
-    return earlier, record
+            yield end, earlier, record
+
+
+def verified_prefix(through):
+    """Check the complete chain and return the requested history."""
+    for end, frames, record in verified_prefixes(through):
+        if end == through:
+            return frames, record
+    raise ValueError("incomplete prefix")
 
 
 def analyze(folder, through, after=QUARTER):

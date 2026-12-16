@@ -40,3 +40,14 @@ Replay the checks from the repository root with Python 3.12.
 ```bash
 python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_synchronized_polygons.py -v
 ```
+
+## Two-node timings
+
+The archive `slurm.json.gz` preserves the two serial controls in job
+5111 and six matched MPI pairs in jobs 5113 and 5114. Each pair used
+the same physical placement. Job 5115 checked the CPU bindings, timing
+records, native files and scientific traces against their original logs.
+It also checked the dense and incident polygon inventories at each
+synchronization. Node numbers in the records are relative to the run.
+See the [comparison](../../../../benchmarks/m4/moving-bins/owners/scaling/compact/SYNCHRONIZED_POLYGONS.md#two-node-timings)
+for the costs and limitations.
