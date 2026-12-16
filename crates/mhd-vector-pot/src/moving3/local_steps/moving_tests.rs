@@ -1021,20 +1021,26 @@ fn closing_tensors_reopen_and_rebuild_a_common_clock() -> Result<()> {
     check_closing_cut(ClosingCut::Tensors)
 }
 
-fn check_closing_cut(cut: ClosingCut) -> Result<()> {
-    let owner_parent = cut >= ClosingCut::Parent;
-    let stencil_open = cut >= ClosingCut::Stencil;
-    let compact = cut >= ClosingCut::Columns;
-    let writer = cut >= ClosingCut::Writer;
-    let owner_gas = cut >= ClosingCut::Gas;
-    let close_matrix = cut >= ClosingCut::Matrix;
-    let close_field = cut >= ClosingCut::Field;
-    let inputs = cut >= ClosingCut::Inputs;
-    let curl = cut >= ClosingCut::Curl;
-    let tensors = cut == ClosingCut::Tensors;
-    use parallel::layout::LocalLayout;
-    let layout = LocalLayout(NonZeroUsize::MIN);
-    let dt = 2_f64.powi(-20);
+// Each cut starts from its own restored parent. Only the serial expectations
+// are shared, generated from the current solver once per test process.
+struct ClosingTick {
+    step: MovingEvent3,
+    image: Vec<u8>,
+    field: Option<Vec<Vec3>>,
+}
+
+struct ClosingReference {
+    initial: Vec<u8>,
+    mixed: Vec<ClosingTick>,
+    end_time: f64,
+    final_image: Vec<u8>,
+}
+
+const CLOSE_DT: f64 = 1. / 1_048_576.;
+const CLOSE_TAG: &[u8] = b"incident-close";
+
+fn closing_reference() -> Result<ClosingReference> {
+    let dt = CLOSE_DT;
     let mut serial = MovingSteps3::new(
         cloud(true, true)?,
         MeshMotion3::Fluid(LLOYD),
@@ -1047,43 +1053,76 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
             .map(|i| if i % 3 == 0 { dt / 2. } else { dt })
             .collect(),
     )?;
-    let tag = b"incident-close";
-    let mut run = MovingSteps3::from_checkpoint(&serial.checkpoint_bytes(tag)?)?
-        .0
+    let initial = serial.checkpoint_bytes(CLOSE_TAG)?;
+    let mut mixed = Vec::new();
+    let mut windows = 0;
+    while windows < 2 {
+        let step = serial.advance()?;
+        let field = step.event.synchronized.then(|| {
+            windows += 1;
+            assert_eq!(serial.synchronized().time(), step.event.time);
+            serial.synchronized().field().to_vec()
+        });
+        mixed.push(ClosingTick {
+            step,
+            image: serial.checkpoint_bytes(CLOSE_TAG)?,
+            field,
+        });
+    }
+    serial = serial.with_cell_step_caps(vec![dt; 64])?;
+    let last = serial.advance()?;
+    assert!(last.event.synchronized && serial.is_finished());
+    Ok(ClosingReference {
+        initial,
+        mixed,
+        end_time: last.event.time,
+        final_image: serial.checkpoint_bytes(CLOSE_TAG)?,
+    })
+}
+
+fn check_closing_cut(cut: ClosingCut) -> Result<()> {
+    let owner_parent = cut >= ClosingCut::Parent;
+    let stencil_open = cut >= ClosingCut::Stencil;
+    let compact = cut >= ClosingCut::Columns;
+    let writer = cut >= ClosingCut::Writer;
+    let owner_gas = cut >= ClosingCut::Gas;
+    let close_matrix = cut >= ClosingCut::Matrix;
+    let close_field = cut >= ClosingCut::Field;
+    let inputs = cut >= ClosingCut::Inputs;
+    let curl = cut >= ClosingCut::Curl;
+    let tensors = cut == ClosingCut::Tensors;
+    use parallel::layout::LocalLayout;
+    static REFERENCE: std::sync::LazyLock<ClosingReference> =
+        std::sync::LazyLock::new(|| closing_reference().expect("serial closing reference"));
+    let layout = LocalLayout(NonZeroUsize::MIN);
+    let tag = CLOSE_TAG;
+    let (parent, metadata) = MovingSteps3::from_checkpoint(&REFERENCE.initial)?;
+    assert_eq!(metadata, tag);
+    let mut run = parent
         .distribute_partitioned_gas(&layout, None)?
         .with_owner_rollback::<true>()?;
-    if tensors {
-        assert!(run.enable_owner_close_tensors()?);
-    } else if curl {
-        assert!(run.enable_owner_close_curl()?);
-    } else if inputs {
-        assert!(run.enable_owner_close_inputs()?);
-    } else if close_field {
-        assert!(run.enable_owner_close_field()?);
-    } else if close_matrix {
-        assert!(run.enable_owner_close_matrix()?);
-    } else if owner_gas {
-        assert!(run.enable_owner_gas_close()?);
-    } else if writer {
-        assert!(run.enable_writer_rates()?);
-    } else if compact {
-        assert!(run.enable_compact_columns()?);
-    } else if stencil_open {
-        assert!(run.enable_stencil_open()?);
-    } else if owner_parent {
-        assert!(run.enable_owner_parent()?);
-    } else {
-        assert!(run.enable_incident_close()?);
-    }
+    let enable = |run: &mut DistributedMovingSteps3<'_, LocalLayout, true>| match cut {
+        ClosingCut::Incident => run.enable_incident_close(),
+        ClosingCut::Parent => run.enable_owner_parent(),
+        ClosingCut::Stencil => run.enable_stencil_open(),
+        ClosingCut::Columns => run.enable_compact_columns(),
+        ClosingCut::Writer => run.enable_writer_rates(),
+        ClosingCut::Gas => run.enable_owner_gas_close(),
+        ClosingCut::Matrix => run.enable_owner_close_matrix(),
+        ClosingCut::Field => run.enable_owner_close_field(),
+        ClosingCut::Inputs => run.enable_owner_close_inputs(),
+        ClosingCut::Curl => run.enable_owner_close_curl(),
+        ClosingCut::Tensors => run.enable_owner_close_tensors(),
+    };
+    assert!(enable(&mut run)?);
     let mut windows = 0;
     let mut refreshed = 0;
-    while windows < 2 {
-        let expected = serial.advance()?;
+    for expected in &REFERENCE.mixed {
         let (step, p) = run.advance_profiled(None)?;
-        assert_eq!(step, expected);
+        assert_eq!(step, expected.step);
         assert!(p.incident_supports);
         assert_eq!(p.support_faces, p.sweep_faces);
-        assert_eq!(run.checkpoint_bytes(tag)?, serial.checkpoint_bytes(tag)?);
+        assert_eq!(run.checkpoint_bytes(tag)?, expected.image);
         assert_eq!(
             p.close_matrix_key.is_some(),
             owner_gas && step.event.synchronized
@@ -1156,32 +1195,12 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
             if owner_parent {
                 assert_eq!(run.closed_field().is_some(), !close_field);
                 let (time, g, b) = run.collect_closed_field()?.unwrap();
-                assert_eq!(time, serial.synchronized().time());
+                assert_eq!(time, expected.step.event.time);
                 assert_eq!(g.cells().len(), 64);
-                assert_eq!(b, serial.synchronized().field());
+                assert_eq!(Some(&b), expected.field.as_ref());
                 assert_eq!(run.accepted_storage().unwrap()[..2], [64, 64]);
                 run.rollback_window()?;
-                if tensors {
-                    assert!(run.enable_owner_close_tensors()?);
-                } else if curl {
-                    assert!(run.enable_owner_close_curl()?);
-                } else if inputs {
-                    assert!(run.enable_owner_close_inputs()?);
-                } else if close_field {
-                    assert!(run.enable_owner_close_field()?);
-                } else if close_matrix {
-                    assert!(run.enable_owner_close_matrix()?);
-                } else if owner_gas {
-                    assert!(run.enable_owner_gas_close()?);
-                } else if writer {
-                    assert!(run.enable_writer_rates()?);
-                } else if compact {
-                    assert!(run.enable_compact_columns()?);
-                } else if stencil_open {
-                    assert!(run.enable_stencil_open()?);
-                } else {
-                    assert!(run.enable_owner_parent()?);
-                }
+                assert!(enable(&mut run)?);
             }
             let image = run.checkpoint_on_rank(tag, 0)?.unwrap();
             let (replay, metadata) = MovingSteps3::from_checkpoint(&image)?;
@@ -1189,15 +1208,13 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
             assert_eq!(replay.checkpoint_bytes(tag)?, image);
         }
     }
-    assert_eq!(refreshed, 1);
-    serial = serial.with_cell_step_caps(vec![dt; 64])?;
-    run.set_cell_step_caps(vec![dt; 64])?;
-    let last = serial.advance()?;
+    assert_eq!((windows, refreshed), (2, 1));
+    run.set_cell_step_caps(vec![CLOSE_DT; 64])?;
     let got = run.advance()?;
-    assert_eq!(got.event.time, last.event.time);
-    assert!(got.event.synchronized && run.is_finished() && serial.is_finished());
+    assert_eq!(got.event.time, REFERENCE.end_time);
+    assert!(got.event.synchronized && run.is_finished());
     assert!(run.resident_parent().is_some());
-    assert_eq!(run.checkpoint_bytes(tag)?, serial.checkpoint_bytes(tag)?);
+    assert_eq!(run.checkpoint_bytes(tag)?, REFERENCE.final_image);
     Ok(())
 }
 
