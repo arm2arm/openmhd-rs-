@@ -197,6 +197,18 @@ cases matched their previous histories and checkpoint payloads.
 The accepted geometry, scalar rates and synchronized state still
 span the domain.
 
+## Pairing irregular endpoints on mixed ticks
+
+[Paired moving endpoints](../benchmarks/m4/moving-bins/owners/scaling/compact/PAIRED_ENDPOINTS.md) restrict
+exact clipping and polygon matching to owners and incident peers.
+At 16³ the busiest rank reconstructed 977 cells. Ordered publication
+still materializes 4,096 measured cell records and 32,746 faces
+per rank. On the smaller 4³ gas run this path matched all 16 ticks
+and the native physical payload. Compared with the previous solver,
+received bytes increased by 53.2% and elapsed time by 1.4% in one
+pair on a single node. Both the synchronized parent and the shared
+metric catalogue still limit scaling.
+
 ## Parallel work to complete M3
 
 M3 has one open roadmap item covering several code paths. The current
