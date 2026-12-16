@@ -824,6 +824,31 @@ impl Hierarchy {
             } else {
                 None
             };
+            // The keyed witness still evaluates a complete physical curl.
+            // Select the gas fit and static matrix cut only after building
+            // that geometry. In particular, its remote face covariances must
+            // not be suppressed by the intermediate flux-only protocol.
+            let mut targets = targets;
+            let local_close = work.owner_close_matrix
+                && sync_rows
+                && work.owner_gas_close
+                && work.compact_columns
+                && work.lloyd_close
+                && sim.dual.is_none()
+                && support.support_ordinals().is_some();
+            if local_close {
+                let t = route
+                    .as_ref()
+                    .ok_or("missing closing matrix route")?
+                    .transport;
+                let cut = targets.as_mut().ok_or("missing closing matrix owners")?;
+                cut.assembly = Some(FacePartition {
+                    rank: t.local_rank(),
+                    size: t.rank_count(),
+                    curve: t.rank_curve(),
+                });
+                cut.local_linear = true;
+            }
             let exchanged = ready.is_some();
             let (workers, mut prepared) = work.compute(|| {
                 (
@@ -842,6 +867,10 @@ impl Hierarchy {
                 // failure must stop every rank before the first graph halo.
                 agree(prepared.is_ok())?;
                 let end = prepared.as_mut().map_err(|e| e.to_string())?;
+                if local_close {
+                    let r = route.as_ref().ok_or("missing closing matrix route")?;
+                    end.screen.check_closing_cut(r.transport, r.cells)?;
+                }
                 if work.owner_columns && !exchanged && !sync_rows {
                     let routed = end.support.support_ordinals().is_some();
                     let route = route.as_ref().ok_or("missing column transport")?;

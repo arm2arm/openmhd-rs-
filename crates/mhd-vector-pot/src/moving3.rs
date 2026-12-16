@@ -745,16 +745,23 @@ impl Epoch {
         } else if let Some(owners) = owners.filter(|m| m.synchronized) {
             if methods.magnetic != MagneticReconstruction3::Topological
                 || translation.is_some()
-                || assembly.is_some()
                 || owners.parent.is_some()
-                || owners.local_linear
+                || owners.local_linear != assembly.is_some()
+                || (assembly.is_some()
+                    && (support.support_ordinals().is_none()
+                        || methods.induction == InductionTransport3::LowDissipationPoint
+                        || !ScreenedCurl::can_restrict(
+                            methods.correction,
+                            g.cells().iter().map(|c| c.volume),
+                        )))
             {
                 return Err("unsupported synchronized derivative cut".into());
             }
-            (
-                MagneticStage::synchronized(&support, velocity, owners.ids)?,
-                None,
-            )
+            let stage = MagneticStage::synchronized(&support, velocity, owners.ids)?;
+            endpoints = assembly
+                .map(|cut| cut.endpoints(stage.samples().mesh()))
+                .transpose()?;
+            (stage, None)
         } else if let Some((parent, cut, ids)) = scoped {
             let (field, traces, _) = restricted_field(
                 &support,
@@ -786,9 +793,14 @@ impl Epoch {
         let mesh = sampler.mesh();
         // The fit cut is valid only on a stage with local magnetic rows
         // and known Riemann producers. Preserve the dense fallback.
-        let local = owners
-            .filter(|m| m.local_linear)
-            .and_then(|_| sampler.targets().zip(endpoints.as_deref()));
+        let local = owners.filter(|m| m.local_linear).and_then(|owner| {
+            let ids = if owner.synchronized {
+                Some(owner.ids)
+            } else {
+                sampler.targets()
+            };
+            ids.zip(endpoints.as_deref())
+        });
         let fits = LinearFits::build(mesh, local)?;
         let uses_cell_averages =
             methods.face != FaceReconstruction3::LimitedLinear && !use_resolved_faces;

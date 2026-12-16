@@ -951,6 +951,7 @@ impl StageGeometry<'_> {
             return Err("unsupported sparse prediction".into());
         }
         if self.epoch.fits.restricted()
+            && !owner_close
             && (subset.is_none() || route.is_none_or(|r| r.screen.is_none()))
         {
             return Err("local linear fits require a partitioned stage".into());

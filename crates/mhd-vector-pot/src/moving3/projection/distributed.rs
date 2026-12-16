@@ -102,7 +102,7 @@ pub(super) fn peer_plan<'a>(
 
 /// Keep the same conditioning cutoff across ranks, including idle ranks.
 /// A local maximum alone can miss a column small relative to another rank.
-fn check_scale(layout: &dyn Transport, diagonal: &[Vec3]) -> Result<()> {
+pub(super) fn check_scale(layout: &dyn Transport, diagonal: &[Vec3]) -> Result<()> {
     let local = diagonal.iter().flatten().copied().fold(0., f64::max);
     let ranks = layout.rank_count().get();
     let values = layout.exchange(&(0..ranks).collect::<Vec<_>>(), &|_| {

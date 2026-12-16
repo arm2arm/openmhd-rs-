@@ -29,6 +29,9 @@ pub struct MovingProfile3 {
     /// Global, owned, gas stencil, ordered review, union and native rows
     /// serialized here at a synchronized owner-gas close.
     pub close_gas: Option<[usize; 6]>,
+    /// Fingerprint of the actual ordered coefficients saved for this
+    /// rank's next opening, including exact zeros and the preconditioner.
+    pub close_matrix_key: Option<[u8; 32]>,
     /// Velocity selection, including Lloyd tessellations, excluding restaging.
     pub motion: Duration,
     /// Velocity-dependent operators and fluid rates at the unchanged sites.
@@ -150,6 +153,7 @@ pub(super) struct Work<'a> {
     pub compact_columns: bool,
     pub writer_rates: bool,
     pub owner_gas_close: bool,
+    pub owner_close_matrix: bool,
     /// Expected digest of this rank's subscriptions at the next opening.
     pub gas_halo: Option<[u8; 32]>,
     pub owner_columns: bool,

@@ -49,6 +49,7 @@ enum Fault {
     RateClock,
     GasEcho,
     GasDigest,
+    MatrixPeak,
     CloseChecksum,
     CloseMissing,
     CloseOwner,
@@ -289,6 +290,15 @@ impl Layout for Check<'_> {
                 self.fault.set(Fault::None);
             }
             const LIMITS: u64 = 0x4d33_4f50_0000_0001;
+            if fault == Fault::MatrixPeak
+                && rows.len() == self.ranks().get()
+                && rows.iter().all(|p| p.len() == 8)
+            {
+                // A finite mutation on one receiver must also fail the
+                // collective agreement on the ordered diagonal peaks.
+                rows[0][0] ^= 1;
+                self.fault.set(Fault::None);
+            }
             if fault == Fault::GasDigest
                 && rows.len() == self.ranks().get()
                 && rows.iter().all(|p| p.len() == 32)
@@ -695,6 +705,7 @@ fn check_lloyd_close(
     compact: bool,
     writer: bool,
     owner_gas: bool,
+    close_matrix: bool,
 ) -> Result<()> {
     let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
     let tag = b"lloyd-close-faults";
@@ -703,7 +714,9 @@ fn check_lloyd_close(
             .0
             .distribute_partitioned_gas(layout, None)?
             .with_owner_rollback::<true>()?;
-        let enabled = if owner_gas {
+        let enabled = if close_matrix {
+            run.enable_owner_close_matrix()?
+        } else if owner_gas {
             run.enable_owner_gas_close()?
         } else if writer {
             run.enable_writer_rates()?
@@ -892,6 +905,7 @@ fn check_lloyd_close(
     .into_iter()
     .chain(extra.iter().copied())
     .chain(gas_faults.into_iter().filter(|_| owner_gas))
+    .chain(close_matrix.then_some(Fault::MatrixPeak))
     {
         layout.fault.set(fault);
         let rejected = run.advance().is_err();
@@ -916,6 +930,9 @@ fn check_lloyd_close(
         || run.checkpoint_bytes(tag)? != serial.checkpoint_bytes(tag)?
     {
         return Err("Lloyd retry differs from serial".into());
+    }
+    if close_matrix {
+        println!("MATRIXFAULTS {} peak rollback retry", layout.rank());
     }
     if owner_gas {
         println!(
@@ -1188,6 +1205,7 @@ fn main() {
             | "compact-columns"
             | "writer-rates"
             | "owner-gas-close"
+            | "owner-close-matrix"
     ) {
         direct.with_peer_halos()
     } else {
@@ -1214,12 +1232,13 @@ fn main() {
             "owner-proofs"=>check_compact(&layout,true,false),
             "local-lloyd"=>check_compact(&layout,true,true),
             "sync-rows" => check_synchronized(&layout),
-            "lloyd-close" if !relays => check_lloyd_close(&layout,false,false,false,false,false),
-            "incident-close" if !relays => check_lloyd_close(&layout,true,false,false,false,false),
-            "stencil-open" if !relays => check_lloyd_close(&layout,true,true,false,false,false),
-            "owner-gas-close" if !relays => check_lloyd_close(&layout,true,true,true,true,true),
-            "writer-rates" if !relays => check_lloyd_close(&layout,true,true,true,true,false),
-            "compact-columns" if !relays => check_lloyd_close(&layout,true,true,true,false,false),
+            "lloyd-close" if !relays => check_lloyd_close(&layout,false,false,false,false,false,false),
+            "incident-close" if !relays => check_lloyd_close(&layout,true,false,false,false,false,false),
+            "stencil-open" if !relays => check_lloyd_close(&layout,true,true,false,false,false,false),
+            "owner-close-matrix" if !relays => check_lloyd_close(&layout,true,true,true,true,true,true),
+            "owner-gas-close" if !relays => check_lloyd_close(&layout,true,true,true,true,true,false),
+            "writer-rates" if !relays => check_lloyd_close(&layout,true,true,true,true,false,false),
+            "compact-columns" if !relays => check_lloyd_close(&layout,true,true,true,false,false,false),
             "clip" => check_clipping(&layout),
             "window" => check_opening(&layout),
             "fits" => check_fits(&layout, false, false),
@@ -1227,7 +1246,7 @@ fn main() {
             "potential" => check_fits(&layout, true, true),
             "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close or direct peers".into()),
+            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix or direct peers".into()),
         }
     };
     if let Err(e) = run() {

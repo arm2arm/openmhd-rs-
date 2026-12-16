@@ -167,6 +167,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--owner-gas-close needs --writer-rates".into());
     }
     let args = if owner_gas { &args[1..] } else { args };
+    let close_matrix = args.first().is_some_and(|s| s == "--owner-close-matrix");
+    if close_matrix && !owner_gas {
+        return Err("--owner-close-matrix needs --owner-gas-close".into());
+    }
+    let args = if close_matrix { &args[1..] } else { args };
     let reject = args.first().is_some_and(|s| s == "--reject-window");
     if reject && !local_parent {
         return Err("--reject-window needs owner rollback".into());
@@ -347,7 +352,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         let Driver::Parallel(run) = &mut driver else {
             return Err("--lloyd-close needs MPI".into());
         };
-        let enabled = if owner_gas && problem == "irregular" {
+        let enabled = if close_matrix && problem == "irregular" {
+            run.enable_owner_close_matrix()?
+        } else if owner_gas && problem == "irregular" {
             run.enable_owner_gas_close()?
         } else if writer_rates && problem == "irregular" {
             run.enable_writer_rates()?
@@ -548,6 +555,35 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         return Err("invalid Lloyd opening incidence".into());
                     }
                     eprintln!("REOPEN {rank} {step} {old} {new} {moved} {total}");
+                }
+                if p.close_matrix_key.is_some() != p.close_gas.is_some() {
+                    return Err("unmatched closing projection and gas inventories".into());
+                }
+                if let Some(key) = p.close_matrix_key {
+                    let own = p.close_gas.ok_or("missing closing gas")?[1];
+                    if p.local_matrix != close_matrix
+                        || p.local_linear != close_matrix
+                        || !(own..=p.cells).contains(&p.linear_fits)
+                        || p.gas_fits > p.cells
+                        || (!close_matrix
+                            && (p.linear_fits != p.cells || p.matrix_rows != p.matrix_columns))
+                    {
+                        return Err("wrong closing fit or projection inventory".into());
+                    }
+                    let mut hash = String::with_capacity(64);
+                    for byte in key {
+                        write!(&mut hash, "{byte:02x}")?;
+                    }
+                    eprintln!(
+                        "CLOSEMATRIX {rank} {step} {} {} {} {} {} {} {} {hash}",
+                        u8::from(close_matrix),
+                        p.cells,
+                        own,
+                        p.linear_fits,
+                        p.gas_fits,
+                        p.matrix_rows,
+                        p.matrix_columns
+                    );
                 }
                 if p.close_gas.is_some() != (owner_gas && p.close_rates.is_some()) {
                     return Err("unmatched closing gas and rate paths".into());

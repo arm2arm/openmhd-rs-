@@ -231,6 +231,17 @@ payload matched. Gas traffic fell another 4.5%. The single timing
 pair and peak resident memory showed little change. Surface and cell
 records are still replicated, including at the synchronization point.
 
+## Distributing the synchronized projection
+
+[Five paired runs](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_MATRIX.md) matched all 16 ticks and the serial checkpoint
+with 3, 4 and 8 ranks at 4³ and 4 and 8 ranks at 8³. The four-rank runs
+retained one quarter of the forward and transpose entries across the
+team. The eight-rank runs retained one eighth. The diagonal check added
+33 measured receive bytes per remote peer per close. The prediction
+report initially rejected the narrower site lists at 8³. Two reruns
+verified the original solver results. Whole-process memory, elapsed time
+and scaling across nodes still need matched measurements.
+
 ## Closing gas on the cell owners
 
 [Four-rank gas comparisons](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_GAS_CLOSE.md) matched all 12 pairs across one

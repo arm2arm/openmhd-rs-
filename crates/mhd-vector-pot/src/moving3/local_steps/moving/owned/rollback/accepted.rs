@@ -149,6 +149,11 @@ impl Parent {
         } else {
             None
         };
+        if snapshot.fragmented {
+            if let Some(profile) = &mut work.profile {
+                profile.close_matrix_key = reuse.as_ref().and_then(|r| r.matrix_key());
+            }
+        }
         snapshot.accepted = Some(Box::new(Accepted {
             reuse,
             seed: opening::Seed::from(&*sim),

@@ -18,6 +18,10 @@ pub(in super::super) struct Reuse {
 }
 
 impl Reuse {
+    pub(in super::super) fn matrix_key(&self) -> Option<[u8; 32]> {
+        self.matrix.as_ref().map(projection::Retained::fingerprint)
+    }
+
     pub(in super::super) fn new(
         sim: &PeriodicMhd3,
         map: &CellMap,

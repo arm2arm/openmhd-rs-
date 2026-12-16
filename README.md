@@ -22,7 +22,8 @@ reduced that traffic by 4.72% at 4³ and 12.11% at 8³.
 The timing pairs showed no consistent speedup.
 [Sending magnetic rates to one writer](benchmarks/m4/moving-bins/owners/scaling/compact/WRITER_RATES.md) reduced total
 receives by a further 0.75% at 4³ and 0.74% at 8³. The [owner gas option](benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_GAS_CLOSE.md) reduced temporary gas rows by 4.44% at 8³.
-Total receives rose by 0.093% and the geometry and magnetic field remain replicated. [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
+Total receives rose by 0.093%. [Distributing the projection](benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_MATRIX.md) saved 75% of the synchronized coefficient entries on four ranks and 87.5% on eight.
+The full geometry and magnetic field remain replicated. [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
 
 **Current scientific status.** The periodic fixed/rigid 2.5D reference and
 selected 3D geometry, operator and wave tests passed within their registered
