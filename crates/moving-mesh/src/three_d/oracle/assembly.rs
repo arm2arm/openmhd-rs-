@@ -2,9 +2,9 @@
 use super::*;
 
 pub(super) struct ClosedFace {
-    face: SharedFace3,
-    right_translation: Vec3,
-    support: FaceSupport3,
+    pub(super) face: SharedFace3,
+    pub(super) right_translation: Vec3,
+    pub(super) support: FaceSupport3,
 }
 
 impl ClosedFace {
@@ -96,7 +96,7 @@ impl ClosedFace {
         )
     }
 
-    fn publish_to(
+    pub(super) fn publish_to(
         self,
         mut insert: impl FnMut(usize, FaceIncidence3),
         faces: &mut Vec<SharedFace3>,

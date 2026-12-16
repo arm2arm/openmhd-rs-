@@ -172,6 +172,19 @@ layouts reproduced their native serial files. The old mesh can be
 released between mixed ticks. The accepted geometry, synchronized
 state, global schedule and site discovery still require work.
 
+## Paired endpoint geometry, 16 December 2026 UTC
+
+[Paired moving endpoints](../benchmarks/m4/moving-bins/owners/scaling/compact/PAIRED_ENDPOINTS.md) reproduce
+the 17 REANA histories and all four distinct native payloads from
+the previous solver. Job 5226 passed 376 Rust tests, jobs 5227–5229
+compared sheared periodic cells and job 5230 replayed 16 gas ticks.
+Job 5231 passed 266 offline checks. The new route restricts exact
+clipping to owners and incident peers. On the 16³ sample, globally
+published metrics accounted for 88.9% of measured receive traffic.
+Move the stencil and sweep consumers to local metric rows before
+repeating the inter-node scaling series. Preserve the synchronized
+fallback and the complete geometry reference.
+
 ## Mixed-clock motion, 15 December 2026 UTC
 
 The [owner motion test](../benchmarks/m4/moving-bins/owners/scaling/compact/MIXED_MOTION.md)

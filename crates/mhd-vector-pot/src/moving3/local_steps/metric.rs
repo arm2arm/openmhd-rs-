@@ -15,6 +15,13 @@ pub(super) struct OwnerSweep {
     max_gcl: f64,
 }
 
+pub(super) struct DriftSupport {
+    pub support: SupportedGeometry3,
+    pub clipping: ClipCensus3,
+    pub sites: usize,
+    pub assembly: Option<moving_mesh::three_d::DriftAssembly3>,
+}
+
 pub(super) trait SweepTransport {
     fn motion_cells(
         &self,
@@ -38,7 +45,7 @@ pub(super) trait SweepTransport {
         owners: &[usize],
         incident: bool,
         team: Option<&parallel::RankTeam>,
-    ) -> Result<(SupportedGeometry3, ClipCensus3, usize)>;
+    ) -> Result<DriftSupport>;
     fn supports(
         &self,
         domain: Domain3,
@@ -84,11 +91,27 @@ impl<L: parallel::reduction::Reductions> SweepTransport for L {
         owners: &[usize],
         incident: bool,
         team: Option<&parallel::RankTeam>,
-    ) -> Result<(SupportedGeometry3, ClipCensus3, usize)> {
-        HalfSpaceOracle3::build_drift_supported_periodic(
-            path, velocity, elapsed, owners, incident, self, team,
-        )
-        .map_err(Into::into)
+    ) -> Result<DriftSupport> {
+        if incident {
+            let (support, clipping, stats) = HalfSpaceOracle3::build_paired_drift_periodic(
+                path, velocity, elapsed, owners, self, team,
+            )?;
+            return Ok(DriftSupport {
+                support,
+                clipping,
+                sites: stats.indexed_sites,
+                assembly: Some(stats),
+            });
+        }
+        let (support, clipping, sites) = HalfSpaceOracle3::build_drift_supported_periodic(
+            path, velocity, elapsed, owners, false, self, team,
+        )?;
+        Ok(DriftSupport {
+            support,
+            clipping,
+            sites,
+            assembly: None,
+        })
     }
 
     fn supports(

@@ -1,0 +1,518 @@
+//! Materialize the legacy global metric view from paired owner patches.
+//! Receivers decode measured binary64 quantities, never exact clipping
+//! certificates for cells outside the incident halo. Publication is tiled
+//! in permanent ID order and does not change the local incidence order.
+use super::*;
+use std::sync::OnceLock;
+
+const METRICS: u64 = 0x564f_524f_434c_0007;
+
+pub(super) struct Charge {
+    kept: usize,
+    bytes: usize,
+    work: Budget,
+    closure: Vec3,
+}
+
+impl Charge {
+    pub(super) fn new(piece: &OwnerAssembly, kept: usize, bytes: usize) -> Self {
+        let q = &piece.quality;
+        Self {
+            kept,
+            bytes,
+            work: piece.budget.clone(),
+            closure: [
+                q.maximum_normal_closure,
+                q.maximum_affine_closure,
+                q.maximum_centroid_closure,
+            ],
+        }
+    }
+
+    fn write(&self, out: &mut Encoder) {
+        out.usize(self.kept);
+        out.usize(self.bytes);
+        out.usize(self.work.predicates);
+        out.usize(self.work.contacts);
+        out.usize(self.work.planes);
+        out.floats(&self.closure);
+    }
+}
+
+fn vector(input: &mut Decoder<'_>) -> Wire<Vec3> {
+    let v: Vec3 = input.floats()?;
+    if v.iter().any(|x| !x.is_finite()) {
+        return Err("nonfinite endpoint vector".into());
+    }
+    Ok(v)
+}
+
+fn tensor(input: &mut Decoder<'_>) -> Wire<Tensor3> {
+    Ok([vector(input)?, vector(input)?, vector(input)?])
+}
+
+fn positive(input: &mut Decoder<'_>) -> Wire<f64> {
+    let v = input.float()?;
+    if !v.is_finite() || v <= 0. {
+        return Err("invalid positive endpoint measure".into());
+    }
+    Ok(v)
+}
+
+fn face_record(face: &SharedFace3, translation: Vec3) -> Wire<Vec<u8>> {
+    let mut out = Encoder::new();
+    let right = face.right.ok_or("nonperiodic drift face")?;
+    out.usize(right as usize);
+    for image in face.right_wrapped_image.0 {
+        out.u64(image as u64);
+    }
+    out.floats(&translation);
+    out.float(face.area);
+    out.floats(&face.normal);
+    out.floats(&face.centroid_offset);
+    out.float(face.plane_distance);
+    for row in &face.covariance {
+        out.floats(row);
+    }
+    out.usize(face.polygon.len());
+    for x in &face.polygon {
+        out.floats(x);
+    }
+    out.boolean(face.local_fan.is_some());
+    if let Some(fan) = &face.local_fan {
+        for p in &fan.offsets {
+            out.floats(p);
+        }
+        out.floats(&fan.centroid);
+        for &a in &fan.triangle_areas {
+            out.float(a);
+        }
+    }
+    Ok(out.finish())
+}
+
+fn read_face(
+    bytes: &[u8],
+    motion: &Drift<'_>,
+    left: usize,
+    site: Generator3,
+) -> Wire<(SharedFace3, Vec3)> {
+    let mut input = Decoder::new(bytes);
+    let right = input.usize()?;
+    let image = Image3([
+        input.u64()? as i64,
+        input.u64()? as i64,
+        input.u64()? as i64,
+    ]);
+    if image.0.iter().any(|k| !(-1..=1).contains(k)) {
+        return Err("drift image range".into());
+    }
+    let (key, sign) = mesh(key(site, motion.at(right)?, image))?;
+    if sign != 1 {
+        return Err("reversed drift producer".into());
+    }
+    let translation = vector(&mut input)?;
+    let area = positive(&mut input)?;
+    let normal = vector(&mut input)?;
+    let centroid_offset = vector(&mut input)?;
+    let plane_distance = positive(&mut input)?;
+    let covariance = tensor(&mut input)?;
+    let n = input.count(24)?;
+    if !(3..=256).contains(&n) {
+        return Err("drift polygon size".into());
+    }
+    let polygon = (0..n)
+        .map(|_| vector(&mut input))
+        .collect::<Wire<Vec<_>>>()?;
+    let local_fan = if input.boolean()? {
+        Some(moments::LocalFaceFan {
+            offsets: (0..n).map(|_| vector(&mut input)).collect::<Wire<_>>()?,
+            centroid: vector(&mut input)?,
+            triangle_areas: (2..n).map(|_| positive(&mut input)).collect::<Wire<_>>()?,
+        })
+    } else {
+        None
+    };
+    input.finish()?;
+    Ok((
+        SharedFace3 {
+            key,
+            left: left as u32,
+            right: Some(right as u32),
+            right_wrapped_image: image,
+            area,
+            normal,
+            centroid_offset,
+            plane_distance,
+            covariance,
+            polygon,
+            local_fan,
+        },
+        translation,
+    ))
+}
+
+impl patch::Paired {
+    fn record(&self, index: usize) -> Wire<Vec<u8>> {
+        let p = &self.patch;
+        let s = p
+            .indices
+            .binary_search(&index)
+            .map_err(|_| "not a local drift owner")?;
+        let cell = &p.cells[s];
+        let mut out = Encoder::new();
+        out.bytes(&p.generation);
+        out.usize(index);
+        self.charges[s].write(&mut out);
+        out.float(cell.volume);
+        out.floats(&cell.centroid_offset);
+        for row in &cell.central_second_moment {
+            out.floats(row);
+        }
+        // FaceKey3 orders interior faces by low ID, high ID and lifted
+        // image. A periodic self-pair appears twice but has one positive side.
+        let positive = cell.incidences.iter().filter(|r| r.sign == 1);
+        out.usize(positive.clone().count());
+        for inc in positive {
+            let j = inc.face as usize;
+            if p.faces[j].left as usize != index {
+                return Err("drift left owner".into());
+            }
+            out.bytes(&face_record(&p.faces[j], p.support.translations[j])?);
+        }
+        Ok(seal(METRICS, &out.finish()))
+    }
+}
+
+struct Inventory {
+    cells: Vec<CellGeometry3>,
+    faces: Vec<SharedFace3>,
+    incidence: Vec<Vec<FaceIncidence3>>,
+    incident: Vec<usize>,
+    quality: GeometryQuality3,
+    cost: ClipCensus3,
+    report: DriftAssembly3,
+}
+
+impl Inventory {
+    fn new(pair: &patch::Paired, index: (usize, bool)) -> Self {
+        let c = pair.cost;
+        Self {
+            cells: Vec::with_capacity(c.global_cells),
+            faces: Vec::with_capacity(c.global_faces),
+            incidence: vec![Vec::new(); c.global_cells],
+            incident: Vec::with_capacity(c.incident_faces),
+            quality: GeometryQuality3::default(),
+            cost: ClipCensus3::default(),
+            report: DriftAssembly3 {
+                indexed_sites: index.0,
+                wide_retry: index.1,
+                owned_cells: c.local_cells,
+                incident_faces: c.incident_faces,
+                imported_clips: c.imported,
+                certificate_bytes: c.received,
+                local_clip_bytes: pair.charges.iter().map(|charge| charge.bytes).sum(),
+                moment_bytes: c.moment_bytes,
+                ..Default::default()
+            },
+        }
+    }
+
+    fn charge(&mut self, input: &mut Decoder<'_>) -> Wire<()> {
+        let quality = &mut self.quality;
+        for total in [
+            &mut self.cost.retained_planes,
+            &mut self.cost.bytes,
+            &mut quality.predicate_operations,
+            &mut quality.certified_contact_planes,
+            &mut quality.clipping_planes,
+        ] {
+            *total = total
+                .checked_add(input.usize()?)
+                .ok_or("drift cost overflow")?;
+        }
+        let [normal, affine, centroid] = vector(input)?;
+        quality.maximum_normal_closure = quality.maximum_normal_closure.max(normal);
+        quality.maximum_affine_closure = quality.maximum_affine_closure.max(affine);
+        quality.maximum_centroid_closure = quality.maximum_centroid_closure.max(centroid);
+        self.cost.owners += 1;
+        self.cost.candidate_planes = quality
+            .clipping_planes
+            .checked_add(6 * self.cost.owners)
+            .ok_or("drift plane count")?;
+        Ok(())
+    }
+
+    fn append(
+        &mut self,
+        packet: &[u8],
+        motion: &Drift<'_>,
+        patch: &LocalSupportedGeometry3,
+        cut: SupportCut<'_>,
+    ) -> Wire<()> {
+        let index = self.cells.len();
+        let mut input = Decoder::new(unseal(packet, METRICS)?);
+        if input.bytes()? != patch.generation || input.usize()? != index {
+            return Err("wrong drift publication generation or owner".into());
+        }
+        let generator = motion.at(index)?;
+        let local = cut.owners[index] == cut.rank;
+        self.charge(&mut input)?;
+        self.cells.push(CellGeometry3 {
+            generator,
+            volume: positive(&mut input)?,
+            centroid_offset: vector(&mut input)?,
+            central_second_moment: tensor(&mut input)?,
+            // Recomputed by validate_shared in the original face order.
+            surface_area: 0.,
+            bounding_radius: 0.,
+            minimum_generator_face_distance: 0.,
+            incidences: Vec::new(),
+        });
+        let count = input.count(8)?;
+        if count > clip::MAX_FACES {
+            return Err("excess drift faces".into());
+        }
+        if local {
+            self.report.published_faces += count;
+            self.report.published_bytes += packet.len();
+        } else {
+            self.report.imported_bytes += packet.len();
+        }
+        for _ in 0..count {
+            let raw = input.bytes()?;
+            let (face, right_translation) = read_face(raw, motion, index, generator)?;
+            if self.faces.last().is_some_and(|f| f.key >= face.key) {
+                return Err("duplicate or unordered paired face".into());
+            }
+            let right = face.right.ok_or("drift face without right owner")? as usize;
+            if cut.incident(index, right) {
+                let s = self.incident.len();
+                let expected = patch.faces.get(s).ok_or("extra incident drift face")?;
+                if face.key != expected.key
+                    || raw != face_record(expected, patch.support.translations[s])?
+                {
+                    return Err("paired drift face differs on its incident owner".into());
+                }
+                self.incident.push(self.faces.len());
+            }
+            let closed = assembly::ClosedFace {
+                face,
+                right_translation,
+                support: FaceSupport3 { planes: Vec::new() },
+            };
+            mesh(closed.publish_to(|i, row| self.incidence[i].push(row), &mut self.faces, None))?;
+        }
+        input.finish()
+    }
+
+    fn finish(
+        mut self,
+        pair: patch::Paired,
+        length: f64,
+    ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
+        let patch = pair.patch;
+        if self.cells.len() != pair.cost.global_cells
+            || self.faces.len() != pair.cost.global_faces
+            || self.incident.len() != patch.faces.len()
+            || self.incident.len() != patch.support.planes.len()
+        {
+            return Err("incomplete drift metric inventory".into());
+        }
+        for (c, rows) in self.cells.iter_mut().zip(self.incidence) {
+            c.incidences = rows;
+        }
+        let geometry = mesh(publish_geometry(
+            patch.domain,
+            self.cells,
+            self.faces,
+            length,
+            self.quality,
+        ))?;
+        Ok((
+            SupportedGeometry3 {
+                geometry,
+                support: patch.support.planes,
+                support_ordinals: Some(self.incident.into()),
+                cartesian_product: false,
+            },
+            self.cost,
+            self.report,
+        ))
+    }
+}
+
+impl patch::Paired {
+    pub(super) fn publish(
+        self,
+        motion: &Drift<'_>,
+        cut: SupportCut<'_>,
+        layout: &dyn Exchange,
+        team: Option<&RankTeam>,
+        length: f64,
+        index: (usize, bool),
+    ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
+        let owners = cut.owners;
+        agree(
+            layout,
+            if self.charges.len() == self.patch.cells.len()
+                && self.patch.site_count == owners.len()
+                && self.cost.global_cells == owners.len()
+                && self.patch.support.translations.len() == self.patch.faces.len()
+            {
+                Ok(())
+            } else {
+                Err("invalid owner patch".into())
+            },
+        )?;
+        let mut state = Inventory::new(&self, index);
+        for (tile, placement) in owners.chunks(TILE).enumerate() {
+            let start = tile * TILE;
+            let pins: Vec<OnceLock<[u8; 32]>> =
+                (0..placement.len()).map(|_| OnceLock::new()).collect();
+            let packets = agree(
+                layout,
+                layout.exchange(placement, &|slot| {
+                    let pin = pins.get(slot).ok_or("bad paired publication slot")?;
+                    let packet = self.record(start + slot)?;
+                    pin.set(digest(&[&packet]))
+                        .map_err(|_| "duplicate drift producer")?;
+                    Ok(packet)
+                }),
+            )?;
+            // Require every original producer to recognize its own bytes.
+            // Every receiver agrees on the same ordered tile before decoding.
+            let stamp = agree(
+                layout,
+                (|| -> Wire<_> {
+                    if packets.len() != placement.len() {
+                        return Err("missing paired metric block".into());
+                    }
+                    let mut hashes = Encoder::new();
+                    for ((packet, pin), &owner) in packets.iter().zip(pins).zip(placement) {
+                        let hash = digest(&[packet]);
+                        if pin.into_inner() != (owner == cut.rank).then_some(hash) {
+                            return Err("drift producer mismatch".into());
+                        }
+                        hashes.bytes(&hash);
+                    }
+                    Ok(digest(&[&hashes.finish()]))
+                })(),
+            )?;
+            layout.agree_bytes(&stamp)?;
+            agree(
+                layout,
+                on_team(team, || {
+                    for packet in &packets {
+                        state.append(packet, motion, &self.patch, cut)?;
+                    }
+                    Ok(())
+                }),
+            )?;
+        }
+        agree(layout, on_team(team, || state.finish(self, length)))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::tests::{fixture, same_cells_and_faces};
+    use super::*;
+    use mhd_parallel::layout::LocalLayout;
+
+    #[test]
+    fn published_drift_matches_complete_clip_and_periodic_self_pairs() -> Wire<()> {
+        let (domain, mut sites) = fixture();
+        let layout = LocalLayout(NonZeroUsize::MIN);
+        for n in [8, 1] {
+            sites.truncate(n);
+            let start = mesh(HalfSpaceOracle3::build_supported_periodic(domain, &sites))?;
+            let path = GeneratorPath3::new(start.geometry());
+            let v = sites.iter().map(|g| (g.id, [2.25, -1.5, 0.875])).collect();
+            let owners = vec![0; n];
+            let (full, cost, _) = HalfSpaceOracle3::build_drift_supported_periodic(
+                &path, &v, 1., &owners, true, &layout, None,
+            )?;
+            let (got, observed, audit) = HalfSpaceOracle3::build_paired_drift_periodic(
+                &path, &v, 1., &owners, &layout, None,
+            )?;
+            same_cells_and_faces(full.geometry(), got.geometry());
+            assert_eq!(
+                format!("{:?}", full.geometry().quality()),
+                format!("{:?}", got.geometry().quality())
+            );
+            assert_eq!(full.support_ordinals(), got.support_ordinals());
+            assert!(
+                full.support
+                    .iter()
+                    .map(|v| &v.planes)
+                    .eq(got.support.iter().map(|v| &v.planes))
+            );
+            assert_eq!(cost, observed);
+            assert_eq!(audit.owned_cells, n);
+            assert_eq!(audit.local_clip_bytes, observed.bytes);
+            assert_eq!(audit.published_faces, full.geometry().faces().len());
+            assert_eq!((audit.imported_bytes, audit.imported_clips), (0, 0));
+            assert!(audit.published_bytes > 0 && !audit.wide_retry);
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn publication_rejects_stale_incomplete_and_inconsistent_rows() -> Wire<()> {
+        let (domain, sites) = fixture();
+        let layout = LocalLayout(NonZeroUsize::MIN);
+        let owners = [0; 8];
+        let cut = SupportCut {
+            owners: &owners,
+            rank: 0,
+        };
+        let start = mesh(HalfSpaceOracle3::build_supported_periodic(domain, &sites))?;
+        let path = GeneratorPath3::new(start.geometry());
+        let v = sites.iter().map(|g| (g.id, [0.; 3])).collect();
+        let motion = Drift {
+            path: &path,
+            velocities: &v,
+            dt: 0.25,
+        };
+        let cloud = mesh(IndexedPeriodicFaces3::new(domain, &sites))?;
+        let work = cloud.clipping(true);
+        let mut pair = work.paired(&[41; 32], &owners, 0, &layout, None)?.unwrap();
+        let first = pair.record(0)?;
+        let second = pair.record(1)?;
+        assert!(pair.record(8).is_err());
+        let mut missing = Inventory::new(&pair, (8, false));
+        missing.append(&first, &motion, &pair.patch, cut)?;
+        assert!(missing.append(&first, &motion, &pair.patch, cut).is_err());
+        assert!(
+            Inventory::new(&pair, (8, false))
+                .append(&second, &motion, &pair.patch, cut)
+                .is_err()
+        );
+        let mut broken = first.clone();
+        broken[47] ^= 1;
+        assert!(
+            Inventory::new(&pair, (8, false))
+                .append(&broken, &motion, &pair.patch, cut)
+                .is_err()
+        );
+        pair.patch.generation[0] ^= 1;
+        assert!(
+            Inventory::new(&pair, (8, false))
+                .append(&first, &motion, &pair.patch, cut)
+                .is_err()
+        );
+        pair.patch.generation[0] ^= 1;
+        let previous = pair.patch.support.translations[0][0];
+        pair.patch.support.translations[0][0] += 1.;
+        let altered = pair.record(0)?;
+        pair.patch.support.translations[0][0] = previous;
+        assert!(
+            Inventory::new(&pair, (8, false))
+                .append(&altered, &motion, &pair.patch, cut)
+                .is_err()
+        );
+        assert!(missing.finish(pair, work.length).is_err());
+        Ok(())
+    }
+}

@@ -686,6 +686,7 @@ impl Hierarchy {
             let domain = origin.path.domain();
             let endpoints = || work.compute(|| origin.path.endpoints(sim.velocity, elapsed));
             let mut drift_sites = None;
+            let mut drift_assembly = None;
             let (support, clipping) = if clipped {
                 let layout = ranks.ok_or("missing clipping layout")?;
                 let owners = &local.ok_or("missing clipping owners")?.owner;
@@ -709,7 +710,7 @@ impl Hierarchy {
                 let sites = sites?;
                 let mut build = |cut: bool| -> Result<(SupportedGeometry3, ClipCensus3)> {
                     let Some(sites) = sites.as_ref() else {
-                        let (geometry, counts, stored) = work
+                        let result = work
                             .sweeps
                             .ok_or("missing drift transport")?
                             .drift_supports(
@@ -720,8 +721,9 @@ impl Hierarchy {
                                 cut,
                                 work.team,
                             )?;
-                        drift_sites = Some(stored);
-                        return Ok((geometry, counts));
+                        drift_sites = Some(result.sites);
+                        drift_assembly = result.assembly;
+                        return Ok((result.support, result.clipping));
                     };
                     if cut {
                         work.sweeps
@@ -763,6 +765,7 @@ impl Hierarchy {
                 p.tessellation = t;
                 p.clipping = clipping;
                 p.drift_sites = drift_sites;
+                p.drift_assembly = drift_assembly;
                 if clipping.owners > 0 {
                     p.local_clips = local.map_or(0, |m| m.global.len());
                 }

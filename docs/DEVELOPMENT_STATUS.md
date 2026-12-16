@@ -1,6 +1,6 @@
 # OpenMHD-RS development review
 
-**15 December 2026 UTC · M0–M5 first**
+**16 December 2026 UTC · M0–M5 first**
 
 The immediate target is a conservative 3D vector-potential MHD step that
 gives the same physical answer with different clocks and rank layouts.
@@ -15,7 +15,7 @@ A production cosmological or galaxy-merger run is premature.
 
 ## Roadmap at a glance
 
-On 15 December 2026 the [roadmap](ROADMAP.md) has **96 of 141 items
+On 16 December 2026 the [roadmap](ROADMAP.md) has **96 of 141 items
 checked**. M0–M5 have 80 of 92 checked (87.0%) and 12 open (13.0%).
 The [Slurm schedule](M5_GEOMETRY_RELEASE.md) ran all ten release-scale
 geometry cases twice. Ordinary CI verifies the archived outputs.
@@ -109,6 +109,13 @@ solver as equal amounts of work.
 | M6 · discs | [Gressel papers and Rust code reviewed](galaxy/M6_DISC_METHODS.md). Unscheduled. | Shear boundaries and gauge, sheet and vertical vacuum gravity, cooling, non-ideal transport, dust drag and diffusion. These are independent of the first gas and dark-matter box. |
 
 ### Latest build and physical checks
+
+[Paired moving endpoints](../benchmarks/m4/moving-bins/owners/scaling/compact/PAIRED_ENDPOINTS.md) passed all
+17 coupled comparisons. On the separate irregular 16³ mesh the
+busiest rank reconstructed 977 cells, including imports. All ranks
+still receive the measured geometry. One mixed 4³ gas run used
+53.2% more receive bytes and took 1.4% longer. Keep M3 open until
+the global transfers are removed and scaling is measured across nodes.
 
 The [gravity work build](../tests/reference/m4_face_work/8d3cca55dc/checks.json)
 at `8d3cca55dc` passed 895 workspace tests on nnewl2, ten separate

@@ -7,9 +7,9 @@ use crate::three_d::advance::{check_velocities, drift};
 use mhd_parallel::layout::Layout;
 
 pub(super) struct Drift<'a> {
-    path: &'a GeneratorPath3,
-    velocities: &'a BTreeMap<CellId, Vec3>,
-    dt: f64,
+    pub(super) path: &'a GeneratorPath3,
+    pub(super) velocities: &'a BTreeMap<CellId, Vec3>,
+    pub(super) dt: f64,
 }
 
 impl Drift<'_> {
@@ -54,6 +54,48 @@ impl Drift<'_> {
         Ok(key)
     }
 
+    fn index(
+        &self,
+        key: [u8; 32],
+        owners: &[usize],
+        layout: &impl Layout,
+        team: Option<&RankTeam>,
+        wide: bool,
+    ) -> Wire<(IndexedPeriodicFaces3, [u8; 32])> {
+        let rank = layout.rank();
+        let directory: Vec<_> = self
+            .path
+            .sites()
+            .iter()
+            .zip(owners)
+            .map(|(g, &r)| (g.id, r))
+            .collect();
+        let indices: Vec<_> = owners
+            .iter()
+            .enumerate()
+            .filter_map(|(i, &r)| (r == rank).then_some(i))
+            .collect();
+        let local = agree(
+            layout,
+            on_team(team, || {
+                crate::parallel::map(indices.len(), |j| self.at(indices[j]))
+                    .into_iter()
+                    .collect::<Wire<Vec<_>>>()
+            }),
+        )?;
+        let domain = self.path.domain();
+        let cloud = if wide {
+            HalfSpaceOracle3::distributed_index(domain, key, &directory, &local, layout)?
+        } else {
+            HalfSpaceOracle3::narrow_index(domain, key, &directory, &local, layout)?
+        };
+        agree(
+            layout,
+            on_team(team, || self.verify(&cloud.0.clipping(true))),
+        )?;
+        Ok(cloud)
+    }
+
     fn verify(&self, work: &OwnerClipping<'_>) -> Wire<()> {
         for (i, g) in work.generators.iter().enumerate() {
             let h = self.at(work.global(i))?;
@@ -69,6 +111,42 @@ impl Drift<'_> {
 }
 
 impl HalfSpaceOracle3 {
+    /// Clip and pair polygons only on incident ranks. Publish the checked
+    /// binary64 metrics for the current global stencil and face schedulers.
+    /// No remote exact polygons are reconstructed outside the incident halo.
+    pub fn build_paired_drift_periodic(
+        path: &GeneratorPath3,
+        velocities: &BTreeMap<CellId, Vec3>,
+        dt: f64,
+        owners: &[usize],
+        layout: &impl Layout,
+        team: Option<&RankTeam>,
+    ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
+        let motion = Drift {
+            path,
+            velocities,
+            dt,
+        };
+        let stamp = agree(layout, motion.generation(owners, true))?;
+        for wide in [false, true] {
+            let key = digest(&[b"paired-drift-v1", &stamp, &[u8::from(wide)]]);
+            let (cloud, epoch) = motion.index(key, owners, layout, team, wide)?;
+            let work = cloud.clipping(true);
+            let Some(paired) = work.paired(&epoch, owners, layout.rank(), layout, team)? else {
+                continue;
+            };
+            let n = work.generators.len();
+            let length = work.length;
+            drop(cloud);
+            let cut = SupportCut {
+                owners,
+                rank: layout.rank(),
+            };
+            return paired.publish(&motion, cut, layout, team, length, (n, wide));
+        }
+        Err("insufficient sites for drift pairing".into())
+    }
+
     /// An irregular periodic endpoint with a rank-local clipping index.
     /// The last count is the number of resident sites in that index.
     /// Only owners clip. Ordered certificate replay reconstructs complete
@@ -89,30 +167,8 @@ impl HalfSpaceOracle3 {
         };
         let key = agree(layout, motion.generation(owners, incident))?;
         let rank = layout.rank();
-        let (cloud, epoch) = {
-            let directory: Vec<_> = path
-                .sites()
-                .iter()
-                .zip(owners)
-                .map(|(g, &r)| (g.id, r))
-                .collect();
-            let indices: Vec<_> = owners
-                .iter()
-                .enumerate()
-                .filter_map(|(i, &r)| (r == rank).then_some(i))
-                .collect();
-            let local = agree(
-                layout,
-                on_team(team, || {
-                    crate::parallel::map(indices.len(), |j| motion.at(indices[j]))
-                        .into_iter()
-                        .collect::<Wire<Vec<_>>>()
-                }),
-            )?;
-            Self::narrow_index(path.domain(), key, &directory, &local, layout)?
-        };
+        let (cloud, epoch) = motion.index(key, owners, layout, team, false)?;
         let work = cloud.clipping(true);
-        agree(layout, on_team(team, || motion.verify(&work)))?;
         let mut catalog = Vec::new();
         let cut = incident.then_some(SupportCut { owners, rank });
         let (geometry, counts) = work.assemble_cut(

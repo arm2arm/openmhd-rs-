@@ -44,6 +44,8 @@ pub struct MovingProfile3 {
     pub local_clips: usize,
     /// Sites in this rank's clipping index for a distributed irregular drift.
     pub drift_sites: Option<usize>,
+    /// Exact geometry paired by incident ranks on an irregular mixed tick.
+    pub drift_assembly: Option<moving_mesh::three_d::DriftAssembly3>,
     /// Mixed tick cell rates integrated here, sent and imported, then
     /// the number of scalar face rates computed for incidences or fluxes.
     pub motion_rows: Option<[usize; 4]>,

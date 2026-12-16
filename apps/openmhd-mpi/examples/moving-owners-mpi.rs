@@ -453,6 +453,30 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         p.local_clips, p.clipping.owners
                     );
                 }
+                if let Some(a) = p.drift_assembly {
+                    if !p.incident_supports
+                        || a.owned_cells != p.local_clips
+                        || a.incident_faces != p.sweep_faces
+                        || a.published_faces > a.incident_faces
+                        || Some(a.indexed_sites) != p.drift_sites
+                    {
+                        return Err("invalid paired endpoint counts".into());
+                    }
+                    eprintln!(
+                        "PAIRING {rank} {step} {} {} {} {} {} {} {} {} {} {} {}",
+                        a.owned_cells,
+                        a.incident_faces,
+                        a.imported_clips,
+                        a.certificate_bytes,
+                        a.moment_bytes,
+                        a.published_faces,
+                        a.published_bytes,
+                        a.imported_bytes,
+                        u8::from(a.wide_retry),
+                        p.clipping.bytes,
+                        a.local_clip_bytes
+                    );
+                }
                 let [checked, extra] = p.mean_rows;
                 eprintln!("MEAN {rank} {step} {checked} {extra}");
                 eprintln!(

@@ -21,6 +21,7 @@ pub struct LloydCensus3 {
 }
 
 struct Clip {
+    kept: usize,
     packet: Vec<u8>,
     piece: OwnerAssembly,
 }
@@ -78,6 +79,7 @@ impl Clip {
 
 #[derive(Default)]
 pub(super) struct Ledger {
+    pub(super) charges: Vec<publish::Charge>,
     volume: Sum,
     vertices: usize,
     pending: i64,
@@ -303,8 +305,9 @@ impl Tile<'_> {
         body: &[u8],
         summary: &[u8],
     ) -> Wire<OwnerAssembly> {
-        let (piece, _) = work.decode_certificate(owner, self.epoch, body)?;
+        let (piece, kept) = work.decode_certificate(owner, self.epoch, body)?;
         let mut c = Clip {
+            kept,
             piece,
             packet: body.to_vec(),
         };
@@ -426,8 +429,12 @@ impl OwnerClipping<'_> {
                 layout.exchange(placement, &|i| {
                     let owner = start + i;
                     let packet = prepared.packet(owner, |i| self.certificate(i, epoch))?;
-                    let (piece, _) = self.decode_certificate(owner, epoch, &packet)?;
-                    let clip = Clip { piece, packet };
+                    let (piece, kept) = self.decode_certificate(owner, epoch, &packet)?;
+                    let clip = Clip {
+                        piece,
+                        packet,
+                        kept,
+                    };
                     let summary = clip.summary(epoch, owner);
                     slots[i].set(clip).map_err(|_| "duplicate Lloyd work")?;
                     Ok(summary)
@@ -489,6 +496,13 @@ impl OwnerClipping<'_> {
                     |i, part| -> Wire<()> {
                         let piece = if let Some(c) = local.next().unwrap().into_inner() {
                             indices.push(self.slot(start + i)?);
+                            if self.supported {
+                                ledger.charges.push(publish::Charge::new(
+                                    &c.piece,
+                                    c.kept,
+                                    c.packet.len(),
+                                ));
+                            }
                             c.piece
                         } else if let Some(ghost) = part? {
                             ledger.cost.imported += 1;
@@ -733,7 +747,7 @@ mod tests {
         let work = cloud.clipping(true);
         let epoch = [47; 32];
         let packet = work.certificate(0, &epoch)?;
-        let (piece, _) = work.decode_certificate(0, &epoch, &packet)?;
+        let (piece, kept) = work.decode_certificate(0, &epoch, &packet)?;
         let peer = piece
             .raw
             .values()
@@ -741,7 +755,11 @@ mod tests {
             .filter_map(|s| s.plane.neighbour)
             .find(|&j| j != 0)
             .unwrap();
-        let clip = Clip { packet, piece };
+        let clip = Clip {
+            packet,
+            piece,
+            kept,
+        };
         let row = clip.summary(&epoch, 0);
         let mut order = indexed::SiteOrder {
             global: (0..sites.len()).collect(),
@@ -751,8 +769,9 @@ mod tests {
         assert!(!needs_sites(FORMAT, &order, &epoch, 0, &clip.packet, &row)?);
         let compact = cloud.clipping(false);
         let packed = compact.certificate(0, &epoch)?;
-        let (piece, _) = compact.decode_certificate(0, &epoch, &packed)?;
+        let (piece, kept) = compact.decode_certificate(0, &epoch, &packed)?;
         let packed = Clip {
+            kept,
             packet: packed,
             piece,
         };
@@ -805,8 +824,12 @@ mod tests {
         let mut rows = Vec::new();
         for (i, &r) in owners.iter().enumerate() {
             let packet = work.certificate(i, &epoch)?;
-            let (piece, _) = work.decode_certificate(i, &epoch, &packet)?;
-            let c = Clip { packet, piece };
+            let (piece, kept) = work.decode_certificate(i, &epoch, &packet)?;
+            let c = Clip {
+                packet,
+                piece,
+                kept,
+            };
             rows.push(c.summary(&epoch, i));
             assert!(slots[r][i].set(c).is_ok());
         }
