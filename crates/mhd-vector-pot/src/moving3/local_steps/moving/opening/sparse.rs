@@ -13,6 +13,7 @@ pub(in super::super) struct Reuse {
     matrix: Option<projection::Retained>,
     ids: [u8; 32],
     pub halo: [u8; 32],
+    pub owner_field: bool,
     pub auxiliary: SmoothVelocity3,
     pub bulk: Vec3,
 }
@@ -29,6 +30,7 @@ impl Reuse {
         rank: usize,
         compact: bool,
         halo: Option<[u8; 32]>,
+        owner_field: bool,
     ) -> Result<Option<Self>> {
         if sim.methods.induction == InductionTransport3::LowDissipationPoint
             || !ScreenedCurl::can_restrict(
@@ -44,6 +46,7 @@ impl Reuse {
                 .then(|| projection::Retained::capture(&sim.epoch, &map.global))
                 .transpose()?,
             ids: map.ids,
+            owner_field,
             halo: match halo {
                 Some(h) => h,
                 None => map.opening_hash(layout, rank, sim)?,
@@ -122,14 +125,24 @@ impl Local<'_> {
         let MeshMotion3::Fluid(config) = motion else {
             return Err("missing fluid motion".into());
         };
-        if self.field.len() != g.cells().len() || previous.ids.len() != self.cells.len() {
+        let n = if self.reuse.owner_field {
+            self.cells.len()
+        } else {
+            g.cells().len()
+        };
+        if self.field.len() != n || previous.ids.len() != self.cells.len() {
             return Err("wrong opening state size".into());
         }
         let eos = self.seed.params.model.eos;
         let mut gas = BTreeMap::new();
-        for (&i, s) in previous.ids.iter().zip(&self.cells) {
+        for (k, (&i, s)) in previous.ids.iter().zip(&self.cells).enumerate() {
             let c = &g.cells()[i];
-            let q = eos.recover(s.conserved.map(|x| x / c.volume), self.field[i])?;
+            let field = if self.reuse.owner_field {
+                self.field[k]
+            } else {
+                self.field[i]
+            };
+            let q = eos.recover(s.conserved.map(|x| x / c.volume), field)?;
             gas.insert(c.generator.id, fluid_motion::gas_motion(eos, &q));
         }
         Ok((gas, config))

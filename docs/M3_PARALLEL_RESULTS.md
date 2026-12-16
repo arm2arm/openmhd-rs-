@@ -231,6 +231,16 @@ payload matched. Gas traffic fell another 4.5%. The single timing
 pair and peak resident memory showed little change. Surface and cell
 records are still replicated, including at the synchronization point.
 
+## Computing synchronized magnetic fields on the cell owners
+
+[Five MPICH comparisons](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_FIELD.md) reproduced the serial
+history and restart files with three to eight MPI ranks. At 8³ with
+eight ranks, the ranks together computed and kept 512 field rows
+instead of 4,096. Temporary delivery still needed 3,495 rows across the
+ranks at each close. The next opening needed 3,379. Total application
+receives rose by 0.163%. Check timing and memory across nodes before
+selecting this option for larger runs.
+
 ## Distributing the synchronized projection
 
 [Five paired runs](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_MATRIX.md) matched all 16 ticks and the serial checkpoint

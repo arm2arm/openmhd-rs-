@@ -6,7 +6,7 @@ use mhd_io::digest;
 
 const BLOCK: u64 = 0x4d33_4c43_0000_0001;
 const RECEIPT: u64 = 0x4d33_4c43_0000_0002;
-const WRITER: usize = 0;
+pub(super) const WRITER: usize = 0;
 
 impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
     /// Collectively opt into single-writer flux verification for topological
@@ -111,6 +111,38 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(self.owner_close_matrix)
     }
 
+    /// Evaluate synchronized physical curl rows on their closing owners.
+    /// The writer assembles the field for the native witness and immediately
+    /// releases the extra rows. Requires the owner projection and gas routes.
+    pub fn enable_owner_close_field(&mut self) -> Result<bool> {
+        self.layout.agree(b"lloyd-owner-close-field-v1")?;
+        self.owner_close_field = self.enable_owner_close_matrix()?;
+        Ok(self.owner_close_field)
+    }
+
+    /// Number of global and resident magnetic rows for the distributed close.
+    pub fn closed_field_storage(&self) -> Option<[usize; 2]> {
+        if self.run.active.is_some() {
+            return None;
+        }
+        self.run.parent.distributed_field_storage()
+    }
+
+    /// Collective. Return a complete diagnostic view at a common clock, after
+    /// verifying each rank's contribution. Does not change resident storage.
+    #[allow(clippy::type_complexity)]
+    pub fn collect_closed_field(&self) -> Result<Option<(f64, &ValidatedGeometry3, Vec<Vec3>)>> {
+        if let Some((time, g, b)) = self.closed_field() {
+            return Ok(Some((time, g, b.to_vec())));
+        }
+        if self.run.active.is_some() {
+            return Ok(None);
+        }
+        self.run.parent.collect_field(self.layout)
+    }
+
+    /// Borrow the dense view only when it is already resident. With
+    /// owner-only field storage use `collect_closed_field` collectively.
     /// The common clock, geometry and field for independent divergence
     /// diagnostics. No reusable velocity-dependent fluxes leave this view.
     pub fn closed_field(&self) -> Option<(f64, &ValidatedGeometry3, &[Vec3])> {
@@ -263,8 +295,21 @@ impl Parent {
                 prefix.usize(sim.closure.auxiliary.intervals());
                 prefix.floats(&sim.closure.bulk);
                 prefix.float(sim.staged.timestep_limit);
-                for b in &sim.closure.b {
-                    prefix.floats(b);
+                if let Some(key) = work.field_key {
+                    let expected = if rank == WRITER {
+                        map.owner.len()
+                    } else {
+                        map.global.len()
+                    };
+                    if work.gas_halo.is_none() || sim.closure.b.len() != expected {
+                        return Err("wrong synchronized field storage".into());
+                    }
+                    prefix.bytes(b"owner-close-field-v1");
+                    prefix.bytes(&key);
+                } else {
+                    for b in &sim.closure.b {
+                        prefix.floats(b);
+                    }
                 }
                 let key = digest(&[b"lloyd-rate-prefix-v1", &prefix.finish()]);
                 if work.gas_halo.is_some() {

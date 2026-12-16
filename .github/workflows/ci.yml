@@ -199,6 +199,7 @@ jobs:
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_writer_rates.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_owner_gas_close.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_close_matrix.py -v
+      - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_close_field.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_dyadic.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_incident_support.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_incident_scale.py -v

@@ -70,6 +70,12 @@ by a further 17.1% on the 16³ geometry sample and 4.5% on the
 memory were similar. Distributing the remaining surface and cell
 measurements and the synchronized state is still necessary.
 
+[Owner-held magnetic fields](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_FIELD.md) reproduced five
+MPICH comparisons and a two-to-four rank restart. On eight ranks the
+field evaluation and retained row count fell by 87.5%. Temporary
+delivery and global magnetic inputs still limit scaling. This result
+covers irregular mixed Lloyd steps on 4³ and 8³ cells.
+
 [Owner-held synchronized rows](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_PARENT.md) kept 12, 12, 16 and 24
 gas records on four ranks across each mixed Lloyd close. The 17 MPICH
 cases and eight Open MPI pairs reproduced the prior checkpoints.

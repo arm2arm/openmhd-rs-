@@ -516,7 +516,7 @@ impl From<&PeriodicMhd3> for Seed {
 /// released before the first tick. It never replaces the rollback rows.
 pub(super) enum Source<'a> {
     Dense(&'a PeriodicMhd3),
-    Rows(&'a Seed, &'a [Vec3], f64, Vec<CellState3>),
+    Rows(&'a Seed, std::borrow::Cow<'a, [Vec3]>, f64, Vec<CellState3>),
     Local(Local<'a>),
 }
 
@@ -552,7 +552,7 @@ impl Source<'_> {
     ) -> Result<PeriodicMhd3> {
         let (seed, field, state) = match self {
             Self::Dense(sim) => return trial(sim, motion, dt, plan, work),
-            Self::Rows(seed, field, _, state) => (*seed, *field, state),
+            Self::Rows(seed, field, _, state) => (*seed, field.as_ref(), state),
             Self::Local(_) => return Err("distributed opening requires its original cut".into()),
         };
         let start = work.start();
