@@ -815,7 +815,7 @@ impl Hierarchy {
                         sim.params.methods.correction,
                         targets.ok_or("missing motion owners")?,
                         route,
-                        time,
+                        metric::Assembly::Drift(time),
                     )?)
                 } else {
                     None
@@ -851,6 +851,7 @@ impl Hierarchy {
                             route,
                             time,
                             end.magnetic.rates.cells_and_faces().trajectory_digest(),
+                            work.compact_columns,
                         )?;
                         if let Some(p) = &mut work.profile {
                             p.column_exchange = stats;

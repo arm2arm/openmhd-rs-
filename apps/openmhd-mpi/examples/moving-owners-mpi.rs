@@ -152,6 +152,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--stencil-open needs --owner-parent".into());
     }
     let args = if stencil_open { &args[1..] } else { args };
+    let compact_columns = args.first().is_some_and(|s| s == "--compact-columns");
+    if compact_columns && !stencil_open {
+        return Err("--compact-columns needs --stencil-open".into());
+    }
+    let args = if compact_columns { &args[1..] } else { args };
     let reject = args.first().is_some_and(|s| s == "--reject-window");
     if reject && !local_parent {
         return Err("--reject-window needs owner rollback".into());
@@ -332,7 +337,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         let Driver::Parallel(run) = &mut driver else {
             return Err("--lloyd-close needs MPI".into());
         };
-        let enabled = if stencil_open && problem == "irregular" {
+        let enabled = if compact_columns && problem == "irregular" {
+            run.enable_compact_columns()?
+        } else if stencil_open && problem == "irregular" {
             run.enable_stencil_open()?
         } else if owner_parent && problem == "irregular" {
             run.enable_owner_parent()?
@@ -494,6 +501,20 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         return Err("invalid opening stencil sizes".into());
                     }
                     eprintln!("OPENROWS {rank} {step} {n} {own} {gas} {a} {bytes}");
+                }
+                if let Some([saved, rows, cols, remote, sources, sent, received, bytes]) =
+                    p.opening_matrix
+                {
+                    if saved != usize::from(compact_columns)
+                        || (saved == 1 && [sent, received, bytes] != [0; 3])
+                        || (saved == 0
+                            && (remote != received || bytes != 136 * sources + 40 * remote))
+                    {
+                        return Err("unmatched opening projection columns".into());
+                    }
+                    eprintln!(
+                        "OPENMATRIX {rank} {step} {saved} {rows} {cols} {remote} {sources} {sent} {received} {bytes}"
+                    );
                 }
                 if let Some([global, local, bytes]) = p.parent_exchange {
                     if !owner_parent || problem != "irregular" {

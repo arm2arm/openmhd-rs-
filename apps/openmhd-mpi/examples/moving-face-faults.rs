@@ -38,6 +38,10 @@ enum Fault {
     OpeningLimit,
     OpeningRank,
     OpeningFlow,
+    CompactOrder,
+    CompactClock,
+    CompactValue,
+    CompactMissing,
     CloseChecksum,
     CloseMissing,
     CloseOwner,
@@ -122,6 +126,29 @@ impl Layout for Check<'_> {
                     Fault::PeerDamage => *input[i].last_mut().unwrap() ^= 1,
                     Fault::PeerMissing => input[i].clear(),
                     Fault::PeerSource => input.swap(0, i),
+                    fault @ (Fault::CompactOrder
+                    | Fault::CompactClock
+                    | Fault::CompactValue
+                    | Fault::CompactMissing) => {
+                        const COMPACT: u64 = 0x4d33434f4c000002;
+                        if let Ok(payload) = mhd_io::unseal(&input[i], COMPACT) {
+                            let mut body = payload.to_vec();
+                            let last = body.len() - 1;
+                            match fault {
+                                Fault::CompactOrder => body[last] ^= 1,
+                                Fault::CompactClock => body[16] ^= 1,
+                                Fault::CompactValue => {
+                                    body[72..80].copy_from_slice(&f64::NAN.to_le_bytes())
+                                }
+                                Fault::CompactMissing => {
+                                    body.drain(72..96);
+                                }
+                                _ => unreachable!(),
+                            }
+                            input[i] = mhd_io::seal(COMPACT, &body);
+                            self.fault.set(Fault::None);
+                        }
+                    }
                     fault @ (Fault::CloseChecksum
                     | Fault::CloseMissing
                     | Fault::CloseOwner
@@ -606,7 +633,12 @@ fn check_compact(layout: &Check<'_>, owner_proofs: bool, local: bool) -> Result<
     Ok(())
 }
 
-fn check_lloyd_close(layout: &Check<'_>, incident: bool, stencil: bool) -> Result<()> {
+fn check_lloyd_close(
+    layout: &Check<'_>,
+    incident: bool,
+    stencil: bool,
+    compact: bool,
+) -> Result<()> {
     let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
     let tag = b"lloyd-close-faults";
     let enter = |image: &[u8]| -> Result<_> {
@@ -614,7 +646,9 @@ fn check_lloyd_close(layout: &Check<'_>, incident: bool, stencil: bool) -> Resul
             .0
             .distribute_partitioned_gas(layout, None)?
             .with_owner_rollback::<true>()?;
-        let enabled = if stencil {
+        let enabled = if compact {
+            run.enable_compact_columns()?
+        } else if stencil {
             run.enable_stencil_open()?
         } else if incident {
             run.enable_owner_parent()?
@@ -687,7 +721,14 @@ fn check_lloyd_close(layout: &Check<'_>, incident: bool, stencil: bool) -> Resul
                 Fault::SyncGeneration,
             ]
         };
-        for &fault in failures {
+        let columns = [
+            Fault::CompactOrder,
+            Fault::CompactClock,
+            Fault::CompactValue,
+            Fault::CompactMissing,
+        ];
+        let extra = if compact { &columns[..] } else { &[] };
+        for &fault in failures.iter().chain(extra) {
             layout.fault.set(fault);
             let rejected = run.advance().is_err();
             let changed = layout.fault.replace(Fault::None) == Fault::None;
@@ -714,6 +755,12 @@ fn check_lloyd_close(layout: &Check<'_>, incident: bool, stencil: bool) -> Resul
         }
         let valid = (p.parent_exchange.is_some() == (incident && !stencil && i == 0))
             && (p.opening_rows.is_some() == (stencil && i == 0))
+            && (!compact
+                || i != 0
+                || p.opening_matrix
+                    .is_some_and(|[reuse, _, _, remote, _, sent, recv, bytes]| {
+                        reuse == 1 && remote > 0 && [sent, recv, bytes] == [0; 3]
+                    }))
             && match p.reopened_faces {
                 Some([old, new, moved, total]) => {
                     incident
@@ -732,6 +779,12 @@ fn check_lloyd_close(layout: &Check<'_>, incident: bool, stencil: bool) -> Resul
             return Err("wrong Lloyd opening incidence or migration".into());
         }
         if let Some([old, new, moved, total]) = p.reopened_faces {
+            if compact {
+                println!(
+                    "COLUMNFAULTS {} order clock value missing retry",
+                    layout.rank()
+                );
+            }
             if stencil {
                 println!(
                     "STENCILFAULTS {} gas potential limit rank flow retry {old} {new} {moved} {total}",
@@ -1039,7 +1092,7 @@ fn main() {
         .unwrap_or_else(|_| world.abort(2));
     let direct = if matches!(
         case.as_str(),
-        "peers" | "lloyd-close" | "incident-close" | "stencil-open"
+        "peers" | "lloyd-close" | "incident-close" | "stencil-open" | "compact-columns"
     ) {
         direct.with_peer_halos()
     } else {
@@ -1066,9 +1119,10 @@ fn main() {
             "owner-proofs"=>check_compact(&layout,true,false),
             "local-lloyd"=>check_compact(&layout,true,true),
             "sync-rows" => check_synchronized(&layout),
-            "lloyd-close" if !relays => check_lloyd_close(&layout,false,false),
-            "incident-close" if !relays => check_lloyd_close(&layout,true,false),
-            "stencil-open" if !relays => check_lloyd_close(&layout,true,true),
+            "lloyd-close" if !relays => check_lloyd_close(&layout,false,false,false),
+            "incident-close" if !relays => check_lloyd_close(&layout,true,false,false),
+            "stencil-open" if !relays => check_lloyd_close(&layout,true,true,false),
+            "compact-columns" if !relays => check_lloyd_close(&layout,true,true,true),
             "clip" => check_clipping(&layout),
             "window" => check_opening(&layout),
             "fits" => check_fits(&layout, false, false),
@@ -1076,7 +1130,7 @@ fn main() {
             "potential" => check_fits(&layout, true, true),
             "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open or direct peers".into()),
+            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns or direct peers".into()),
         }
     };
     if let Err(e) = run() {

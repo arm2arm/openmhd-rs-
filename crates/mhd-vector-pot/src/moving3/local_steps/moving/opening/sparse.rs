@@ -10,6 +10,7 @@ const LIMITS: u64 = 0x4d33_4f50_0000_0001;
 // volume-weighted bulk, magnetic field and quadratic sample identities.
 pub(in super::super) struct Reuse {
     keys: Arc<StencilKeys3>,
+    matrix: Option<projection::Retained>,
     ids: [u8; 32],
     pub halo: [u8; 32],
     pub auxiliary: SmoothVelocity3,
@@ -22,6 +23,7 @@ impl Reuse {
         map: &CellMap,
         layout: &dyn Exchange,
         rank: usize,
+        compact: bool,
     ) -> Result<Option<Self>> {
         if sim.methods.induction == InductionTransport3::LowDissipationPoint
             || !ScreenedCurl::can_restrict(
@@ -33,6 +35,9 @@ impl Reuse {
         }
         Ok(Some(Self {
             keys: sim.epoch.magnetic.samples().stencil_keys()?,
+            matrix: compact
+                .then(|| projection::Retained::capture(&sim.epoch, &map.global))
+                .transpose()?,
             ids: map.ids,
             halo: map.opening_hash(layout, rank, sim)?,
             auxiliary: sim.closure.auxiliary.clone(),
@@ -182,7 +187,7 @@ impl Local<'_> {
             params.methods.correction,
             targets,
             &route,
-            parent.time,
+            metric::Assembly::Reopen(parent.time, self.reuse.matrix.as_ref()),
         )?;
         let epoch = Arc::new(agree(
             layout,

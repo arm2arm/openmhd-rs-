@@ -7,6 +7,13 @@ mod owned;
 mod support;
 use support::Endpoint;
 
+/// A velocity refresh at identical geometry can keep the closing cut's
+/// projection. Every drift rebuilds its coefficients.
+pub(super) enum Assembly<'a> {
+    Drift(f64),
+    Reopen(f64, Option<&'a projection::Retained>),
+}
+
 /// Only numbers survive the communicator call. The mesh epochs and transport
 /// are borrowed for one tick, including after a change of ownership.
 pub(super) struct OwnerSweep {

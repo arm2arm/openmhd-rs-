@@ -75,6 +75,15 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(self.stencil_open)
     }
 
+    /// Reuse local static projection rows at an eligible Lloyd reopening
+    /// and send keyed column digests in place of per-entry indices on drift.
+    /// This option includes the stencil opening and uses its dense fallback.
+    pub fn enable_compact_columns(&mut self) -> Result<bool> {
+        self.layout.agree(b"compact-lloyd-columns-v1")?;
+        self.compact_columns = self.enable_stencil_open()?;
+        Ok(self.compact_columns)
+    }
+
     /// The common clock, geometry and field for independent divergence
     /// diagnostics. No reusable velocity-dependent fluxes leave this view.
     pub fn closed_field(&self) -> Option<(f64, &ValidatedGeometry3, &[Vec3])> {
@@ -273,7 +282,7 @@ impl Parent {
         let keep_rows = work.owner_parent && owners.is_some();
         let parent = Self::Restage(Box::new(sim), witness, owners);
         if keep_rows {
-            return parent.retain_rows(layout, rank, map, work.stencil_open);
+            return parent.retain_rows(layout, rank, map, work);
         }
         Ok(parent)
     }

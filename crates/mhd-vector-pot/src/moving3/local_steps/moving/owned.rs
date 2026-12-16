@@ -57,6 +57,7 @@ pub struct DistributedMovingSteps3<'a, L, const LOCAL: bool = false> {
     replay_planes: bool,
     owner_parent: bool,
     stencil_open: bool,
+    compact_columns: bool,
     sweep_transport: Option<SweepAdapter<L>>,
 }
 
@@ -813,6 +814,7 @@ impl MovingSteps3 {
             replay_planes: false,
             owner_parent: false,
             stencil_open: false,
+            compact_columns: false,
             placement,
         })
     }
@@ -889,6 +891,7 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             replay_planes: self.replay_planes,
             owner_parent: self.owner_parent,
             stencil_open: self.stencil_open,
+            compact_columns: self.compact_columns,
             ..Work::default()
         }
     }

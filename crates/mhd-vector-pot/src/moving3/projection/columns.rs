@@ -2,10 +2,11 @@
 //! coefficient to the owner of each remote projection column. The receiver
 //! divides by volume and builds the diagonal in the original cell order.
 use super::*;
-use mhd_io::{Decoder, Encoder, seal, unseal};
+use mhd_io::{Decoder, Encoder, digest, seal, unseal};
 use stage::routing::Route;
 
 const COLUMN: u64 = 0x4d33434f4c000001;
+const COMPACT: u64 = 0x4d33434f4c000002;
 type Rows = Vec<BTreeMap<usize, Vec3>>;
 
 struct Exchange<'a> {
@@ -15,6 +16,7 @@ struct Exchange<'a> {
     tick: u32,
     time: f64,
     trajectory: [u8; 32],
+    compact: bool,
 }
 
 impl Exchange<'_> {
@@ -27,6 +29,12 @@ impl Exchange<'_> {
             return Err("invalid column partition".into());
         }
         let mut blocks: Vec<_> = (0..self.size).map(|_| Encoder::new()).collect();
+        // In compact mode the receiver already has the full ordered key
+        // list. Bind that list to the packet without repeating two u64
+        // ordinals for every three-component coefficient.
+        let mut order = self
+            .compact
+            .then(|| (0..self.size).map(|_| Encoder::new()).collect::<Vec<_>>());
         let mut counts = vec![0; self.size];
         for (i, row) in rows.iter().enumerate() {
             if self.cells[i] != self.rank && !row.is_empty() {
@@ -49,10 +57,21 @@ impl Exchange<'_> {
                         block.float(self.time);
                         block.bytes(&self.trajectory);
                     }
-                    block.usize(i);
-                    block.usize(j);
+                    let keys = match &mut order {
+                        Some(per_rank) => &mut per_rank[dest],
+                        None => &mut *block,
+                    };
+                    keys.usize(i);
+                    keys.usize(j);
                     block.floats(v);
                     counts[dest] += 1;
+                }
+            }
+        }
+        if let Some(keys) = order {
+            for ((block, ids), &count) in blocks.iter_mut().zip(keys).zip(&counts) {
+                if count != 0 {
+                    block.bytes(&digest(&[&ids.finish()]));
                 }
             }
         }
@@ -63,7 +82,7 @@ impl Exchange<'_> {
                 if counts[r] == 0 {
                     Vec::new()
                 } else {
-                    seal(COLUMN, &b.finish())
+                    seal(if self.compact { COMPACT } else { COLUMN }, &b.finish())
                 }
             })
             .collect();
@@ -123,7 +142,7 @@ impl Exchange<'_> {
                 }
                 return Err("unexpected projection block".into());
             }
-            let mut r = Decoder::new(unseal(block, COLUMN)?);
+            let mut r = Decoder::new(unseal(block, if self.compact { COMPACT } else { COLUMN })?);
             if r.usize()? != src
                 || r.usize()? != self.rank
                 || r.u64()? != u64::from(self.tick)
@@ -132,8 +151,12 @@ impl Exchange<'_> {
             {
                 return Err("wrong projection owner, tick or trajectory".into());
             }
+            let mut order = self.compact.then(Encoder::new);
             for (i, j) in keys {
-                if r.usize()? != i || r.usize()? != j {
+                if let Some(stamp) = &mut order {
+                    stamp.usize(i);
+                    stamp.usize(j);
+                } else if r.usize()? != i || r.usize()? != j {
                     return Err("wrong projection column order".into());
                 }
                 let v: Vec3 = r.floats()?;
@@ -141,6 +164,11 @@ impl Exchange<'_> {
                     return Err("nonfinite or duplicate projection column".into());
                 }
                 count += 1;
+            }
+            if let Some(stamp) = order {
+                if r.bytes()? != digest(&[&stamp.finish()]) {
+                    return Err("wrong implicit projection column order".into());
+                }
             }
             r.finish()?;
         }
@@ -170,6 +198,7 @@ impl ScreenedCurl {
         route: &Route<'_>,
         time: f64,
         trajectory: [u8; 32],
+        compact: bool,
     ) -> Result<[usize; 3]> {
         let layout = route.transport;
         let x = Exchange {
@@ -179,6 +208,7 @@ impl ScreenedCurl {
             tick: route.tick,
             time,
             trajectory,
+            compact,
         };
         let staged = (|| -> Result<_> {
             if !field.owner_columns()
@@ -217,6 +247,15 @@ mod tests {
 
     #[test]
     fn owner_rows_reproduce_dense_columns_and_reject_wrong_peers() -> Result<()> {
+        check_exchange(false)
+    }
+
+    #[test]
+    fn compact_columns_bind_the_order_on_uneven_and_idle_ranks() -> Result<()> {
+        check_exchange(true)
+    }
+
+    fn check_exchange(compact: bool) -> Result<()> {
         let support = shuffled_geometry(5);
         let g = support.geometry();
         let full = SharedFaceCurl3::from_validated(g)?;
@@ -231,6 +270,7 @@ mod tests {
             tick: 7,
             time: 0.25,
             trajectory: [3; 32],
+            compact,
         };
         let mut pending = Vec::new();
         let mut sent = Vec::new();
@@ -260,6 +300,16 @@ mod tests {
             assert!(screen.complete().is_err());
             let rows = screen.pending.take().unwrap();
             let (out, count) = exchange(rank).outgoing(&rows)?;
+            let payload: usize = out.iter().map(Vec::len).sum();
+            let peers = out.iter().filter(|v| !v.is_empty()).count();
+            assert_eq!(
+                payload,
+                if compact {
+                    176 * peers + 24 * count
+                } else {
+                    136 * peers + 40 * count
+                }
+            );
             assert!(out[rank].is_empty());
             assert_eq!(out.iter().all(Vec::is_empty), rank == 3);
             total += count;
@@ -287,20 +337,50 @@ mod tests {
                 replay = exchange(rank);
                 replay.trajectory[0] ^= 1;
                 assert!(replay.import(&field, &packets, &mut rows.clone()).is_err());
-                let mut substituted = packets.clone();
-                let mut raw = unseal(&packets[1], COLUMN)?.to_vec();
-                // Header is four scalar words, length and a 32-byte digest.
-                raw[72..80].copy_from_slice(&u64::MAX.to_le_bytes());
-                substituted[1] = seal(COLUMN, &raw);
-                assert!(bad(&substituted));
-                let mut nonfinite = unseal(&packets[1], COLUMN)?.to_vec();
-                nonfinite[88..96].copy_from_slice(&f64::NAN.to_le_bytes());
-                substituted[1] = seal(COLUMN, &nonfinite);
-                assert!(bad(&substituted));
-                let mut extra = unseal(&packets[1], COLUMN)?.to_vec();
-                extra.extend_from_within(72..112);
-                substituted[1] = seal(COLUMN, &extra);
-                assert!(bad(&substituted));
+                let opposite = Exchange {
+                    compact: !compact,
+                    ..exchange(rank)
+                };
+                assert!(
+                    opposite
+                        .import(&field, &packets, &mut rows.clone())
+                        .is_err()
+                );
+                if compact {
+                    // Reseal each bad payload. In particular a different
+                    // ordinal list with an equal count must still fail.
+                    let original = unseal(&packets[1], COMPACT)?;
+                    for damage in 0..4 {
+                        let mut changed = original.to_vec();
+                        let last = changed.len() - 1;
+                        match damage {
+                            0 => changed[last] ^= 1,
+                            1 => changed[72..80].copy_from_slice(&f64::NAN.to_le_bytes()),
+                            2 => {
+                                changed.drain(72..96);
+                            }
+                            _ => changed.extend_from_within(72..96),
+                        }
+                        let mut substituted = packets.clone();
+                        substituted[1] = seal(COMPACT, &changed);
+                        assert!(bad(&substituted));
+                    }
+                } else {
+                    let mut substituted = packets.clone();
+                    let mut raw = unseal(&packets[1], COLUMN)?.to_vec();
+                    // Header is four scalar words, length and a 32-byte digest.
+                    raw[72..80].copy_from_slice(&u64::MAX.to_le_bytes());
+                    substituted[1] = seal(COLUMN, &raw);
+                    assert!(bad(&substituted));
+                    let mut nonfinite = unseal(&packets[1], COLUMN)?.to_vec();
+                    nonfinite[88..96].copy_from_slice(&f64::NAN.to_le_bytes());
+                    substituted[1] = seal(COLUMN, &nonfinite);
+                    assert!(bad(&substituted));
+                    let mut extra = unseal(&packets[1], COLUMN)?.to_vec();
+                    extra.extend_from_within(72..112);
+                    substituted[1] = seal(COLUMN, &extra);
+                    assert!(bad(&substituted));
+                }
             }
             count += x.import(&field, &packets, &mut rows)?;
             let cut = screen.complete_columns(rows, &owners, rank)?;

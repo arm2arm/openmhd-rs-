@@ -107,7 +107,7 @@ impl Parent {
         layout: &dyn Exchange,
         rank: usize,
         map: &CellMap,
-        stencil_open: bool,
+        work: &Work<'_>,
     ) -> Result<Self> {
         let mut snapshot = Snapshot::capture(layout, rank, &self, map)?;
         let Self::Restage(sim, _, Some(owners)) = self else {
@@ -119,8 +119,11 @@ impl Parent {
             &owners,
             &sim.state,
         );
-        let reuse = if stencil_open {
-            let reuse = agree(layout, opening::Reuse::new(&sim, map, layout, rank))?;
+        let reuse = if work.stencil_open {
+            let reuse = agree(
+                layout,
+                opening::Reuse::new(&sim, map, layout, rank, work.compact_columns),
+            )?;
             layout.agree_bytes(&[u8::from(reuse.is_some())])?;
             reuse
         } else {
