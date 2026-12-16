@@ -44,6 +44,7 @@ enum Fault {
     CompactMissing,
     CompactFinite,
     MotionFinite,
+    RawFinite,
     RateOrder,
     RateTick,
     RateValue,
@@ -86,8 +87,8 @@ struct Check<'a> {
     fault: Cell<Fault>,
 }
 
-struct ChangedMotion<'a, const N: usize>(Box<dyn RepeatedRows<N> + 'a>, usize);
-impl<const N: usize> RepeatedRows<N> for ChangedMotion<'_, N> {
+struct ChangedPeerValue<'a, const N: usize>(Box<dyn RepeatedRows<N> + 'a>, usize);
+impl<const N: usize> RepeatedRows<N> for ChangedPeerValue<'_, N> {
     fn apply(&self, local: &[[f64; N]]) -> StdResult<Vec<[f64; N]>, String> {
         let mut rows = self.0.apply(local)?;
         let value = &mut rows[self.1][0];
@@ -247,7 +248,12 @@ impl Layout for Check<'_> {
                 sent.pop();
             }
         }
-        if self.rank() == 0 && fault == Fault::MotionFinite && stage == "motion-cells" {
+        if self.rank() == 0
+            && matches!(
+                (fault, stage),
+                (Fault::MotionFinite, "motion-cells") | (Fault::RawFinite, "closing-raw")
+            )
+        {
             if let Some(index) = plan
                 .wanted
                 .iter()
@@ -255,7 +261,7 @@ impl Layout for Check<'_> {
             {
                 let halo = self.real.repeat_peer_halo(stage, plan)?;
                 self.fault.set(Fault::None);
-                return Ok(Box::new(ChangedMotion(halo, index)));
+                return Ok(Box::new(ChangedPeerValue(halo, index)));
             }
         }
         let halo = self.real.repeat_peer_halo(stage, plan)?;
@@ -977,6 +983,7 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
     .chain(close_matrix.then_some(Fault::MatrixPeak))
     .chain(curl.then_some(Fault::CompactFinite))
     .chain(curl.then_some(Fault::MotionFinite))
+    .chain(curl.then_some(Fault::RawFinite))
     .chain(inputs.then_some(Fault::ClosedScalar))
     .chain(inputs.then_some(Fault::ClosedVector))
     .chain(close_field.then_some(Fault::ClosedField))
@@ -1006,7 +1013,10 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
         return Err("Lloyd retry differs from serial".into());
     }
     if curl {
-        println!("CURLFAULTS {} column motion rollback retry", layout.rank());
+        println!(
+            "CURLFAULTS {} column motion raw rollback retry",
+            layout.rank()
+        );
     }
     if inputs {
         println!(
