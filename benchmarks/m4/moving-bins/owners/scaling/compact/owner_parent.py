@@ -24,6 +24,20 @@ def undo_parent(doc):
         packets.append(events(record, rank, "RESUPPLY", starts))
     if not closes:
         return old
+    # After the first mixed commit the forced migration driver checks
+    # a second native image with the same writer. ROUTE ends before that
+    # check, while COST includes both deliveries. Verify the triggering
+    # exchanges independently of the reported byte counts.
+    forced = mode == "trial" and size in (3, 8)
+    moves = set()
+    traces = [[s.split() for s in r["trace"] if s.startswith("TICK ")] for r in old["ranks"]]
+    for t, group in enumerate(zip(*traces, strict=True), 1):
+        sent, received = (sum(int(v[i]) for v in group) for i in (5, 6))
+        require(sent == received and (sent > 0) == (forced and t % 4 == 2),
+                "migration coverage")
+        if sent:
+            require(all(int(v[11]) > 0 for v in group), "uncommitted migration")
+            moves.add(t)
     for t in closes:
         rows = [b[t] for b in blocks]
         require(all(len(r) == 3 and r[0] == 64 and 0 <= r[1] < 64 and r[2] == 120 + 176*r[1]
@@ -78,7 +92,8 @@ def undo_parent(doc):
                 s[-1] = str(int(s[-1]) - output.get(t, 0))
             if s[0] == "COST":
                 s[4] = str(int(s[4]) - len(advances))
-                s[5] = str(int(s[5]) - sum(advances.values()) - sum(output.values()))
+                repeated = sum(output.get(t, 0) for t in moves)
+                s[5] = str(int(s[5]) - sum(advances.values()) - sum(output.values()) - repeated)
             lines.append(" ".join(s))
         record["diagnostics"] = lines
     return old

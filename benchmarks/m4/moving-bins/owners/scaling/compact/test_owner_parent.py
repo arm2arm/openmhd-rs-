@@ -78,6 +78,30 @@ class OwnerParent(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "wrong closing share"):
             undo_parent(doc)
 
+    def test_separate_check_after_migration(self):
+        for size, workers, charge in [(3, 2, 2640), (8, 1, 1056)]:
+            name = f"trial-n4-r{size}-t{workers}"
+            rows = self.new[name]["ranks"][0]["diagnostics"]
+            j = next(i for i, s in enumerate(rows) if s.startswith("COST "))
+            before = rows[j]
+            words = before.split()
+            # Remove exactly the writer's three extra backup deltas.
+            words[-1] = str(int(words[-1]) - charge)
+            rows[j] = " ".join(words)
+            with self.assertRaisesRegex(ValueError, "work or exchanges changed"):
+                replay(self.old, self.new)
+            rows[j] = before
+
+    def test_missing_transfer(self):
+        doc = self.new["trial-n4-r3-t2"]
+        rows = doc["ranks"][0]["trace"]
+        j = next(i for i, s in enumerate(rows) if s.startswith("TICK 0 6 "))
+        parts = rows[j].split()
+        parts[5] = "0"
+        rows[j] = " ".join(parts)
+        with self.assertRaisesRegex(ValueError, "migration coverage"):
+            undo_parent(doc)
+
     def test_records_and_traffic(self):
         for token, field, reason in [
                 ("ACCEPTED 1 4", 5, "accepted coverage"),
