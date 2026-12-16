@@ -209,6 +209,18 @@ timing pairs matched. The first offline comparison missed the extra
 writer check after migration. Job 5537 verified the corrected accounting
 across 384 tests. All 17 REANA cases matched.
 
+## Operator transport adjacency, 16 December 2026 UTC
+
+[Solver `2d8394505b`](../benchmarks/m4/moving-bins/owners/scaling/compact/TRANSPORT_ADJACENCY.md) adds `--transport-adjacency` after
+`--owner-incidences`. The restricted step keeps one ring for local
+magnetic donors and the endpoints of assigned Riemann solves. Check
+`ADJACENCY` and `OPENADJ` for unexpected recovery of the dropped
+rows. All five paired MPI histories matched the earlier solver and
+serial on REANA. Traffic was unchanged. Each rank still builds the
+complete adjacency during fit and transpose setup. Reduce this
+temporary storage and the ordered metric catalogue before the
+multi-node scaling campaign. M3 remains at 15 of 16.
+
 ## Owner cell incidences, 16 December 2026 UTC
 
 [Solver `a60865c21d`](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_INCIDENCES.md) keeps the cell-to-face lists of

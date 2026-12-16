@@ -70,6 +70,13 @@ by a further 17.1% on the 16³ geometry sample and 4.5% on the
 memory were similar. Distributing the remaining surface and cell
 measurements and the synchronized state is still necessary.
 
+[Transport adjacency](../benchmarks/m4/moving-bins/owners/scaling/compact/TRANSPORT_ADJACENCY.md) kept 31,924 of
+64,976 directed operator entries at the first 8³
+synchronization on eight ranks. Allocation for those lists fell
+65.4%. All 16 ticks, restart and rollback matched the controls
+without additional application traffic. Initial fit and projection
+assembly still use the full adjacency.
+
 [Owner cell-to-face lists](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_INCIDENCES.md)
 reduced the storage allocated for those lists by 87.5% on eight
 ranks at 8³. The solver received 0.31% more application bytes.
