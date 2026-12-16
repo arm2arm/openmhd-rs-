@@ -124,8 +124,23 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
     /// reopening. Requires the owner-held field and restricted projection.
     pub fn enable_owner_close_inputs(&mut self) -> Result<bool> {
         self.layout.agree(b"lloyd-owner-close-inputs-v1")?;
-        self.owner_close_inputs = self.enable_owner_close_field()?;
-        Ok(self.owner_close_inputs)
+        let enabled = self.enable_owner_close_field()?;
+        if enabled {
+            self.closing_samples = ClosingSamples::Split;
+        }
+        Ok(enabled)
+    }
+
+    /// Build the physical curl and its geometric derivative on the closing
+    /// cut. Transfer the off-rank transpose entries before saving the matrix.
+    /// The common-clock and Fourier fallbacks retain their full operators.
+    pub fn enable_owner_close_curl(&mut self) -> Result<bool> {
+        self.layout.agree(b"lloyd-owner-close-curl-v1")?;
+        let enabled = self.enable_owner_close_inputs()?;
+        if enabled {
+            self.closing_samples = ClosingSamples::LocalCurl;
+        }
+        Ok(enabled)
     }
 
     /// Number of global and resident magnetic rows for the distributed close.

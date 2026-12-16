@@ -5,8 +5,8 @@ use moving_mesh::three_d::operator_mesh::MetricRadius3;
 
 enum Curl {
     Quadratic(MovingSharedFaceCurl3),
-    // A synchronized topological stage has the complete field stencil
-    // and only the geometric derivatives needed by the local producers.
+    // Keyed derivatives are always local. With owner-held input stencils,
+    // a synchronized Lloyd close can also omit unrelated static fits.
     Synchronized(MovingSharedFaceCurl3),
     Cubic {
         op: MovingCubicFaceCurl3,
@@ -43,6 +43,22 @@ impl MagneticStage {
         let op = MovingSharedFaceCurl3::assemble_local(support, &rates, ids, field)?;
         Ok(Self {
             curl: Curl::Quadratic(op),
+            rates,
+        })
+    }
+
+    pub(super) fn close_on_owners(
+        support: &SupportedGeometry3,
+        ids: &[usize],
+        field: SharedFaceCurl3,
+        rates: PrescribedPolygonRates3,
+    ) -> Result<Self> {
+        if !field.owner_columns() || support.support_ordinals().is_none() {
+            return Err("synchronized curl requires incident supports and owner columns".into());
+        }
+        let op = MovingSharedFaceCurl3::assemble_local(support, &rates, ids, field)?;
+        Ok(Self {
+            curl: Curl::Synchronized(op),
             rates,
         })
     }

@@ -42,6 +42,8 @@ enum Fault {
     CompactClock,
     CompactValue,
     CompactMissing,
+    CompactFinite,
+    MotionFinite,
     RateOrder,
     RateTick,
     RateValue,
@@ -82,6 +84,16 @@ enum Fault {
 struct Check<'a> {
     real: MpiLayout<'a>,
     fault: Cell<Fault>,
+}
+
+struct ChangedMotion<'a, const N: usize>(Box<dyn RepeatedRows<N> + 'a>, usize);
+impl<const N: usize> RepeatedRows<N> for ChangedMotion<'_, N> {
+    fn apply(&self, local: &[[f64; N]]) -> StdResult<Vec<[f64; N]>, String> {
+        let mut rows = self.0.apply(local)?;
+        let value = &mut rows[self.1][0];
+        *value = f64::from_bits(value.to_bits() ^ 1);
+        Ok(rows)
+    }
 }
 
 struct Damaged<'a, const N: usize>(Box<dyn RepeatedRows<N> + 'a>, Fault);
@@ -139,6 +151,7 @@ impl Layout for Check<'_> {
                     Fault::PeerSource => input.swap(0, i),
                     fault @ (Fault::CompactOrder
                     | Fault::CompactClock
+                    | Fault::CompactFinite
                     | Fault::CompactValue
                     | Fault::CompactMissing) => {
                         const COMPACT: u64 = 0x4d33434f4c000002;
@@ -147,6 +160,8 @@ impl Layout for Check<'_> {
                             let last = body.len() - 1;
                             match fault {
                                 Fault::CompactOrder => body[last] ^= 1,
+                                // Recompute the seal after a finite one-bit change.
+                                Fault::CompactFinite => body[72] ^= 1,
                                 Fault::CompactClock => body[16] ^= 1,
                                 Fault::CompactValue => {
                                     body[72..80].copy_from_slice(&f64::NAN.to_le_bytes())
@@ -230,6 +245,17 @@ impl Layout for Check<'_> {
             // Damage a remote subscription without changing the owner map.
             if let Some(sent) = plan.send.iter_mut().skip(1).find(|v| !v.is_empty()) {
                 sent.pop();
+            }
+        }
+        if self.rank() == 0 && fault == Fault::MotionFinite && stage == "motion-cells" {
+            if let Some(index) = plan
+                .wanted
+                .iter()
+                .position(|&i| plan.owners[i] != self.rank())
+            {
+                let halo = self.real.repeat_peer_halo(stage, plan)?;
+                self.fault.set(Fault::None);
+                return Ok(Box::new(ChangedMotion(halo, index)));
             }
         }
         let halo = self.real.repeat_peer_halo(stage, plan)?;
@@ -716,6 +742,7 @@ enum ClosingRoute {
     Matrix,
     Field,
     Inputs,
+    Curl,
 }
 
 fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
@@ -726,7 +753,8 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
     let owner_gas = route >= ClosingRoute::Gas;
     let close_matrix = route >= ClosingRoute::Matrix;
     let close_field = route >= ClosingRoute::Field;
-    let inputs = route == ClosingRoute::Inputs;
+    let inputs = route >= ClosingRoute::Inputs;
+    let curl = route == ClosingRoute::Curl;
     let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
     let tag = b"lloyd-close-faults";
     let enter = |image: &[u8]| -> Result<_> {
@@ -734,7 +762,9 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
             .0
             .distribute_partitioned_gas(layout, None)?
             .with_owner_rollback::<true>()?;
-        let enabled = if inputs {
+        let enabled = if curl {
+            run.enable_owner_close_curl()?
+        } else if inputs {
             run.enable_owner_close_inputs()?
         } else if close_field {
             run.enable_owner_close_field()?
@@ -781,6 +811,8 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
             }
             held = p.support_faces;
             let ok = p.incident_supports
+                && p.close_curl.is_some() == curl
+                && (!curl || (p.moment_faces == p.support_faces && p.local_fits))
                 && p.support_faces == p.sweep_faces
                 && p.support_faces < p.sweep_global;
             layout.agree(&[u8::from(ok)])?;
@@ -943,6 +975,8 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
     .chain(extra.iter().copied())
     .chain(gas_faults.into_iter().filter(|_| owner_gas))
     .chain(close_matrix.then_some(Fault::MatrixPeak))
+    .chain(curl.then_some(Fault::CompactFinite))
+    .chain(curl.then_some(Fault::MotionFinite))
     .chain(inputs.then_some(Fault::ClosedScalar))
     .chain(inputs.then_some(Fault::ClosedVector))
     .chain(close_field.then_some(Fault::ClosedField))
@@ -970,6 +1004,9 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
         || run.checkpoint_bytes(tag)? != serial.checkpoint_bytes(tag)?
     {
         return Err("Lloyd retry differs from serial".into());
+    }
+    if curl {
+        println!("CURLFAULTS {} column motion rollback retry", layout.rank());
     }
     if inputs {
         println!(
@@ -1268,6 +1305,7 @@ fn main() {
             | "owner-close-matrix"
             | "owner-close-field"
             | "owner-close-inputs"
+            | "owner-close-curl"
     ) {
         direct.with_peer_halos()
     } else {
@@ -1295,6 +1333,7 @@ fn main() {
             "local-lloyd"=>check_compact(&layout,true,true),
             "sync-rows" => check_synchronized(&layout),
             "owner-close-inputs" if !relays => check_lloyd_close(&layout,ClosingRoute::Inputs),
+            "owner-close-curl" if !relays => check_lloyd_close(&layout,ClosingRoute::Curl),
             "lloyd-close" if !relays => check_lloyd_close(&layout,ClosingRoute::Lloyd),
             "incident-close" if !relays => check_lloyd_close(&layout,ClosingRoute::Incident),
             "stencil-open" if !relays => check_lloyd_close(&layout,ClosingRoute::Stencil),
@@ -1310,7 +1349,7 @@ fn main() {
             "potential" => check_fits(&layout, true, true),
             "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix, direct owner-close-field, direct owner-close-inputs or direct peers".into()),
+            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix, direct owner-close-field, direct owner-close-inputs, direct owner-close-curl or direct peers".into()),
         }
     };
     if let Err(e) = run() {

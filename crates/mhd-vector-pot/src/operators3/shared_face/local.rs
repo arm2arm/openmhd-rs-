@@ -253,6 +253,20 @@ impl SharedFaceCurl3 {
         })
     }
 
+    /// Only a synchronized operator on the accepted cut can carry its
+    /// original periodic sample identities into a new Lloyd window. Every
+    /// rank rebuilt and validated all its owned fits in for_stencils.
+    pub(crate) fn closing_keys(&self, ids: &[usize]) -> Result<Arc<StencilKeys3>, FitError3> {
+        let cut = self.cut.as_ref().ok_or(FitError3::InvalidSample)?;
+        if !cut.owner_columns
+            || cut.targets != ids
+            || ids.iter().any(|&i| self.local_fit(i).is_none())
+        {
+            return Err(FitError3::InvalidSample);
+        }
+        Ok(Arc::clone(&cut.parent))
+    }
+
     pub(crate) fn owner_columns(&self) -> bool {
         self.cut.as_ref().is_some_and(|cut| cut.owner_columns)
     }

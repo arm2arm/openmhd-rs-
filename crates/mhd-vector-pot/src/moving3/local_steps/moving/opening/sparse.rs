@@ -40,14 +40,24 @@ impl Reuse {
             return Ok(None);
         }
         Ok(Some(Self {
-            keys: sim.epoch.magnetic.samples().stencil_keys()?,
+            keys: if sim.epoch.magnetic.samples().targets().is_some() {
+                if work.closing_samples != ClosingSamples::LocalCurl
+                    || sim.epoch.magnetic.synchronized_rows().is_none()
+                {
+                    return Err("unqualified local curl at synchronization".into());
+                }
+                sim.epoch.magnetic.samples().closing_keys(&map.global)?
+            } else {
+                sim.epoch.magnetic.samples().stencil_keys()?
+            },
             matrix: work
                 .compact_columns
                 .then(|| projection::Retained::capture(&sim.epoch, &map.global))
                 .transpose()?,
             ids: map.ids,
             owner_field: work.field_key.is_some(),
-            owner_inputs: work.field_key.is_some() && work.owner_close_inputs,
+            owner_inputs: work.field_key.is_some()
+                && work.closing_samples != ClosingSamples::Gathered,
             halo: match work.gas_halo {
                 Some(h) => h,
                 None => map.opening_hash(layout, rank, sim)?,

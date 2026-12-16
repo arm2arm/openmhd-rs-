@@ -390,7 +390,10 @@ impl MovingSharedFaceCurl3 {
         i: usize,
     ) -> Result<Vec3, FitError3> {
         self.check(g, m)?;
-        if self.field.targets().is_some()
+        // A restricted static fit is only valid on the owner-column route
+        // with an explicit ordinal-to-sample map. assemble_local has already
+        // matched the derivative and physical targets.
+        if (self.field.targets().is_some() && (!self.field.owner_columns() || slots.is_none()))
             || slots.map_or(input.len(), <[usize]>::len) != self.field.mesh().cells().len()
         {
             return Err(FitError3::InvalidSample);

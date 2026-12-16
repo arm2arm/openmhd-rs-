@@ -168,7 +168,7 @@ impl CellMap {
     ) -> Result<Prediction> {
         let rank = layout.local_rank();
         let (mut stencil, gas_plan) = agreed(layout, Stencil::build(epoch, &self.owner, layout))?;
-        let requests = if work.owner_close_inputs {
+        let requests = if work.closing_samples != ClosingSamples::Gathered {
             Some(self.receive_inputs(
                 layout,
                 epoch.magnetic.samples(),

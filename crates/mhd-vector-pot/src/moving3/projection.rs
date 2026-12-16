@@ -3,6 +3,7 @@ use super::*;
 use mhd_core::cross;
 
 mod columns;
+pub(super) use columns::ColumnExchange;
 mod distributed;
 mod retained;
 pub(super) use retained::Retained;

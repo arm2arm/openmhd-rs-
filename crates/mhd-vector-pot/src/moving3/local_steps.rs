@@ -10,7 +10,7 @@ pub use moving::{
     MovingAdvance3, MovingEvent3, MovingKdk3, MovingKick3, MovingSteps3,
 };
 pub use work::MovingProfile3;
-use work::Work;
+use work::{ClosingSamples, Work};
 #[cfg(test)]
 mod moving_tests;
 use metric::MovingMetric;
@@ -803,31 +803,9 @@ impl Hierarchy {
                     p.local_clips = local.map_or(0, |m| m.global.len());
                 }
             });
-            let ready = if work.owner_columns && work.owner_lloyd && !sync_rows {
-                let route = route.as_ref().ok_or("missing motion route")?;
-                let routed = support.support_ordinals().is_some()
-                    && (route.transport.peer_vectors() || route.transport.rank_count().get() == 1);
-                route.transport.agree_bytes(&[u8::from(routed)])?;
-                if routed {
-                    Some(RoutedGeometry::prepare(
-                        work,
-                        &support,
-                        sim.velocity,
-                        sim.params.methods.correction,
-                        targets.ok_or("missing motion owners")?,
-                        route,
-                        metric::Assembly::Drift(time),
-                    )?)
-                } else {
-                    None
-                }
-            } else {
-                None
-            };
-            // The keyed witness still evaluates a complete physical curl.
-            // Select the gas fit and static matrix cut only after building
-            // that geometry. In particular, its remote face covariances must
-            // not be suppressed by the intermediate flux-only protocol.
+            // The diagnostic geometry and the common-clock fallback still
+            // need the complete face metrics. Restrict the curl operator
+            // only after the actual closing owners and supports are known.
             let mut targets = targets;
             let local_close = work.owner_close_matrix
                 && sync_rows
@@ -849,6 +827,33 @@ impl Hierarchy {
                 });
                 cut.local_linear = true;
             }
+            let local_curl = local_close && work.closing_samples == ClosingSamples::LocalCurl;
+            let ready = if work.owner_columns && work.owner_lloyd && (!sync_rows || local_curl) {
+                let route = route.as_ref().ok_or("missing motion route")?;
+                let routed = support.support_ordinals().is_some()
+                    && (route.transport.peer_vectors() || route.transport.rank_count().get() == 1);
+                route.transport.agree_bytes(&[u8::from(routed)])?;
+                if routed {
+                    if local_curl {
+                        let cut = targets.as_mut().ok_or("missing closing curl owners")?;
+                        cut.parent = Some(&origin.keys);
+                        cut.owner_columns = true;
+                    }
+                    Some(RoutedGeometry::prepare(
+                        work,
+                        &support,
+                        sim.velocity,
+                        sim.params.methods.correction,
+                        targets.ok_or("missing motion owners")?,
+                        route,
+                        metric::Assembly::Drift(time),
+                    )?)
+                } else {
+                    None
+                }
+            } else {
+                None
+            };
             let exchanged = ready.is_some();
             let (workers, mut prepared) = work.compute(|| {
                 (
@@ -876,7 +881,7 @@ impl Hierarchy {
                     let route = route.as_ref().ok_or("missing column transport")?;
                     route.transport.agree_bytes(&[u8::from(routed)])?;
                     if routed {
-                        let stats = end.screen.exchange_columns(
+                        let columns = end.screen.exchange_columns(
                             end.magnetic.samples(),
                             route,
                             time,
@@ -884,7 +889,7 @@ impl Hierarchy {
                             work.compact_columns,
                         )?;
                         if let Some(p) = &mut work.profile {
-                            p.column_exchange = stats;
+                            p.column_exchange = columns.stats;
                         }
                     }
                 }
@@ -929,7 +934,7 @@ impl Hierarchy {
                 p.derivative_rows = current.magnetic.restricted_rows().unwrap_or(p.cells);
                 p.synchronized_rows = current.magnetic.synchronized_rows().is_some();
                 p.field_rows = targets
-                    .filter(|m| !m.synchronized)
+                    .filter(|m| !m.synchronized || exchanged)
                     .map_or(p.cells, |m| m.ids.len());
                 let field = current.magnetic.samples();
                 p.quadratic_fits = field.fit_count();
