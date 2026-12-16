@@ -111,3 +111,12 @@ The researcher reports using the Hermes agent with a locally hosted DeepSeek V4.
 ## Figure: researcher–agent–simulation–validation loop
 
 The [figure source and captions](FIGURE_AGENT_WORKFLOW.md) provide a Mermaid architecture diagram and links to the published isolated-encounter movie, reproducibility protocol, and a separate 3D collisionless-merger still. The architecture is conceptual pending Hermes/DeepSeek session-to-run evidence. The encounter uses two MPI ranks and up to 96 Rayon workers in total; no strong-scaling efficiency is inferred. The figure panel should be rendered and a reproducible still extracted from the published movie before journal submission.
+
+
+### Hybrid MPI/Rayon scaling evidence and figure
+
+![Measured strong scaling, MPI rank layouts and weak scaling for moving MHD](https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/benchmarks/m4/moving-bins/owners/scaling/scaling.png)
+
+**Figure caption (draft).** Measured hybrid MPI/Rayon parallel performance for the moving-MHD wave benchmark, showing strong-scaling, rank-layout and weak-scaling results from the 14 December Slurm campaign. All 36 MPI trials reproduced their serial wave reference, including divergence diagnostics and final checkpoint. At 16³ cells, four MPI ranks with eight workers each required 12.36 s to advance, compared with 50.51 s for the serial configuration (4.09× measured speedup for that comparison). At fixed cells per core, weak efficiency ranged from 14.5% to 36.2%. The replicated geometry and rollback state limit scaling. These measurements establish reproducibility across tested layouts and scoped acceleration; they do not establish ideal strong scaling, fully distributed state, or validated full-period MHD accuracy.
+
+**Source:** [Hybrid parallel validation](https://github.com/arm2arm/openmhd-rs-/blob/main/docs/M3_PARALLEL_RESULTS.md) and [figure](https://github.com/arm2arm/openmhd-rs-/blob/main/benchmarks/m4/moving-bins/owners/scaling/scaling.png). The scaling campaign is separate from the exploratory 96-core isolated-galaxy encounter; do not combine their timings into one scaling curve.
