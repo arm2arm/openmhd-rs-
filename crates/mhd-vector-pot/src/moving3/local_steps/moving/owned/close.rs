@@ -288,6 +288,18 @@ mod tests {
     }
 
     struct Fault(Cell<bool>);
+    impl parallel::reduction::Reductions for Fault {
+        fn sum_words<const N: usize>(&self, local: [i64; N]) -> [i64; N] {
+            LocalLayout(self.ranks()).sum_words(local)
+        }
+        fn maxima<const N: usize>(&self, local: [f64; N]) -> [f64; N] {
+            LocalLayout(self.ranks()).maxima(local)
+        }
+        fn broadcast_row(&self, owner: usize, row: &mut [f64]) {
+            LocalLayout(self.ranks()).broadcast_row(owner, row)
+        }
+    }
+
     impl Layout for Fault {
         fn rank(&self) -> usize {
             0
