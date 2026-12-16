@@ -93,9 +93,10 @@ impl<L: parallel::reduction::Reductions> SweepTransport for L {
         team: Option<&parallel::RankTeam>,
     ) -> Result<DriftSupport> {
         if incident {
-            let (support, clipping, stats) = HalfSpaceOracle3::build_paired_drift_periodic(
-                path, velocity, elapsed, owners, self, team,
-            )?;
+            let (support, clipping, stats) =
+                HalfSpaceOracle3::build_incident_polygon_drift_periodic(
+                    path, velocity, elapsed, owners, self, team,
+                )?;
             return Ok(DriftSupport {
                 support,
                 clipping,

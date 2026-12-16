@@ -476,6 +476,15 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         p.clipping.bytes,
                         a.local_clip_bytes
                     );
+                    if a.resident_polygons != p.support_faces
+                        || a.resident_polygons != a.incident_faces
+                    {
+                        return Err("unrelated resident drift polygon".into());
+                    }
+                    eprintln!(
+                        "POLYGONS {rank} {step} {} {} {}",
+                        a.resident_polygons, p.sweep_global, a.polygon_check_bytes
+                    );
                 }
                 let [checked, extra] = p.mean_rows;
                 eprintln!("MEAN {rank} {step} {checked} {extra}");

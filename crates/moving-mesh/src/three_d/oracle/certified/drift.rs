@@ -122,12 +122,40 @@ impl HalfSpaceOracle3 {
         layout: &impl Layout,
         team: Option<&RankTeam>,
     ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
+        Self::paired_drift::<false>(path, velocities, dt, owners, layout, team)
+    }
+
+    /// Keep vertex and triangle arrays only on faces touching an owned
+    /// cell. The complete scalar metric and incidence catalogue remains
+    /// available. Use checked_polygon or oriented_faces to request vertices.
+    /// All ranks must select the same protocol, including empty ranks.
+    pub fn build_incident_polygon_drift_periodic(
+        path: &GeneratorPath3,
+        velocities: &BTreeMap<CellId, Vec3>,
+        dt: f64,
+        owners: &[usize],
+        layout: &impl Layout,
+        team: Option<&RankTeam>,
+    ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
+        Self::paired_drift::<true>(path, velocities, dt, owners, layout, team)
+    }
+
+    fn paired_drift<const LOCAL: bool>(
+        path: &GeneratorPath3,
+        velocities: &BTreeMap<CellId, Vec3>,
+        dt: f64,
+        owners: &[usize],
+        layout: &impl Layout,
+        team: Option<&RankTeam>,
+    ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
         let motion = Drift {
             path,
             velocities,
             dt,
         };
         let stamp = agree(layout, motion.generation(owners, true))?;
+        // A different choice changes the collective sequence.
+        layout.agree(&[u8::from(LOCAL)])?;
         for wide in [false, true] {
             let key = digest(&[b"paired-drift-v1", &stamp, &[u8::from(wide)]]);
             let (cloud, epoch) = motion.index(key, owners, layout, team, wide)?;
@@ -142,7 +170,7 @@ impl HalfSpaceOracle3 {
                 owners,
                 rank: layout.rank(),
             };
-            return paired.publish(&motion, cut, layout, team, length, (n, wide));
+            return paired.publish::<LOCAL>(&motion, cut, layout, team, length, (n, wide));
         }
         Err("insufficient sites for drift pairing".into())
     }

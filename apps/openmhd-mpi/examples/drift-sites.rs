@@ -82,8 +82,9 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     let before = layout.bytes_received.get();
     let start = Instant::now();
     let (trial, cost, stored, paired) = if incident {
-        let (g, c, a) =
-            HalfSpaceOracle3::build_paired_drift_periodic(&path, &w, 1., &owners, &layout, team)?;
+        let (g, c, a) = HalfSpaceOracle3::build_incident_polygon_drift_periodic(
+            &path, &w, 1., &owners, &layout, team,
+        )?;
         (g, c, a.indexed_sites, Some(a))
     } else {
         let (g, c, n) = HalfSpaceOracle3::build_drift_supported_periodic(
@@ -128,13 +129,23 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
         }
     }
     for (i, (x, y)) in a.faces().iter().zip(b.faces()).enumerate() {
-        if format!("{x:?}") != format!("{y:?}") {
-            return Err(format!("different face at {i}"));
-        }
-        if trial
-            .support_ordinals()
-            .is_none_or(|rows| rows.binary_search(&i).is_ok())
+        let resident = !incident
+            || owners[y.left as usize] == rank
+            || owners[y.right.ok_or("periodic face missing neighbour")? as usize] == rank;
+        if !x.same_metrics(y)
+            || x.checked_polygon().is_ok() != resident
+            || trial
+                .support_ordinals()
+                .is_none_or(|rows| rows.binary_search(&i).is_ok())
+                != resident
+            || (!resident && !x.polygon.is_empty())
         {
+            return Err(format!("different face metrics or polygon coverage at {i}"));
+        }
+        if resident {
+            if format!("{x:?}") != format!("{y:?}") {
+                return Err(format!("different local polygon at {i}"));
+            }
             let left = a
                 .face_ref(i)
                 .and_then(|f| trial.vertex_supports(f))
@@ -165,6 +176,30 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
         {
             return Err("wrong local pairing totals".into());
         }
+        let resident = a
+            .faces()
+            .iter()
+            .filter(|x| x.checked_polygon().is_ok())
+            .count();
+        if resident != rows || resident != r.resident_polygons {
+            return Err("nonincident polygon retained".into());
+        }
+        for (i, c) in a.cells().iter().enumerate() {
+            let complete = c
+                .incidences
+                .iter()
+                .all(|v| !a.faces()[v.face as usize].polygon.is_empty());
+            if a.oriented_faces(a.cell_ref(i).map_err(|e| e.to_string())?)
+                .is_ok()
+                != complete
+            {
+                return Err("partial surface exposed".into());
+            }
+        }
+        println!(
+            "POLYGONS {rank} {resident} {faces} {}",
+            r.polygon_check_bytes
+        );
         println!(
             "PAIRED {rank} {} {} {} {} {} {} {} {}",
             r.imported_clips,
