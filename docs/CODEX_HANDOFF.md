@@ -209,6 +209,20 @@ timing pairs matched. The first offline comparison missed the extra
 writer check after migration. Job 5537 verified the corrected accounting
 across 384 tests. All 17 REANA cases matched.
 
+## Owner cell incidences, 16 December 2026 UTC
+
+[Solver `a60865c21d`](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_INCIDENCES.md) keeps the cell-to-face lists of
+irregular Lloyd drifts on the current cell owners. Add
+`--owner-incidences` after `--rank-drift-metrics`.
+Use `checked_incidences()` before integrating a cell.
+The four geometry checks compare the complete scalar motion on
+required faces, including those assigned to a third rank.
+All five paired MPI histories and the pending restart matched
+serial. On eight ranks, 8³ saved 87.5% of the incidence allocation
+and received 0.31% more bytes. The separate operator adjacency,
+ordered surface metrics and generator velocities remain replicated.
+Keep the full common-step fallback and the inter-node gate open.
+
 ## Grouped geometry publication, 16 December 2026 UTC
 
 [Source `1e9ebbd6a5`](../benchmarks/m4/moving-bins/owners/scaling/compact/RANK_DRIFT_METRICS.md) passed 15 MPI and serial workflows and four independent geometry controls on REANA.

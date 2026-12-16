@@ -70,6 +70,14 @@ by a further 17.1% on the 16³ geometry sample and 4.5% on the
 memory were similar. Distributing the remaining surface and cell
 measurements and the synchronized state is still necessary.
 
+[Owner cell-to-face lists](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_INCIDENCES.md)
+reduced the storage allocated for those lists by 87.5% on eight
+ranks at 8³. The solver received 0.31% more application bytes.
+All five paired trajectories matched serial. The 16³ geometry
+comparison verified motion on 27,847 faces assigned to a rank
+that owned neither endpoint. The solver still builds a separate
+global adjacency for the field operators.
+
 [Grouping geometry measurements by rank](../benchmarks/m4/moving-bins/owners/scaling/compact/RANK_DRIFT_METRICS.md)
 reduced application receives by 5.64% across 16 ticks at 8³ on eight
 ranks. All five paired runs matched serial. Four geometry checks covered

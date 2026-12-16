@@ -1,0 +1,40 @@
+"""Run one independent MPI geometry control on the current REANA worker."""
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+
+def run():
+    from mpi_runtime import environment
+    case = json.loads(Path("case.json").read_bytes())
+    binary = gzip.decompress(b"".join(Path(f"binary-{i}").read_bytes()
+                                      for i in range(case["parts"])))
+    if hashlib.sha256(binary).hexdigest() != case["binary"]:
+        raise ValueError("wrong drift executable")
+    exe = Path("/tmp/drift")
+    exe.write_bytes(binary)
+    exe.chmod(0o700)
+    env = environment("/tmp/mpienv", dict(os.environ, RAYON_NUM_THREADS="1",
+                                         OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1"))
+    ranks = case["ranks"]
+    args = ["mpiexec", "-n", str(ranks), sys.executable, "-B", __file__,
+            str(exe), str(case["side"]), str(case["workers"]), case["mode"]]
+    subprocess.run(args, env=env, check=True, timeout=2200)
+    logs = [Path(f"rank-{i}.txt").read_text().splitlines() for i in range(ranks)]
+    if not all([s.split()[0] for s in log] ==
+               ["BLOCKS", "INCIDENCES", "POLYGONS", "TENSORS", "REVIEWS", "PAIRED", "DRIFT"] for log in logs):
+        raise ValueError("incomplete drift control")
+    Path("receipt.json").write_text(json.dumps(dict(case=case, ranks=logs), indent=2)+"\n")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        with open("rank-" + os.environ["PMI_RANK"] + ".txt", "xb") as stream:
+            os.dup2(stream.fileno(), 1)
+        os.execv(sys.argv[1], sys.argv[1:])
+    else:
+        run()
