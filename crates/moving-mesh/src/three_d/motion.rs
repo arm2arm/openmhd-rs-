@@ -5,6 +5,7 @@ use super::{
     Vec3,
 };
 mod local;
+mod owned;
 use galaxy_types::CellId;
 pub use local::{LocalMotionPlan3, LocalMotionRates3};
 use std::collections::BTreeMap;
@@ -36,6 +37,7 @@ pub struct MotionRates3 {
     trajectory_digest: [u8; 32],
     faces: Vec<FaceMotionRate3>,
     cells: Vec<CellMotionRate3>,
+    cut: Option<owned::Cut>,
 }
 
 impl MotionRates3 {
@@ -52,8 +54,13 @@ impl MotionRates3 {
         if face.epoch() != self.epoch {
             return Err(GeometryError3::EpochMismatch);
         }
+        let i = face.index() as usize;
+        let slot = match &self.cut {
+            Some(cut) => *cut.faces.get(i).ok_or(GeometryError3::InvalidLocalIndex)? as usize,
+            None => i,
+        };
         self.faces
-            .get(face.index() as usize)
+            .get(slot)
             .ok_or(GeometryError3::InvalidLocalIndex)
     }
 
@@ -61,8 +68,13 @@ impl MotionRates3 {
         if cell.epoch() != self.epoch {
             return Err(GeometryError3::EpochMismatch);
         }
+        let i = cell.index() as usize;
+        let slot = match &self.cut {
+            Some(cut) => *cut.cells.get(i).ok_or(GeometryError3::InvalidLocalIndex)? as usize,
+            None => i,
+        };
         self.cells
-            .get(cell.index() as usize)
+            .get(slot)
             .ok_or(GeometryError3::InvalidLocalIndex)
     }
 
@@ -73,6 +85,9 @@ impl MotionRates3 {
     ) -> Result<Self, GeometryError3> {
         if self.epoch != geometry.epoch() {
             return Err(GeometryError3::EpochMismatch);
+        }
+        if self.cut.is_some() {
+            return Err(GeometryError3::InvalidLocalIndex);
         }
         if geometry.domain().boundary != Boundary3::Periodic {
             return Err(GeometryError3::InvalidDomain);
@@ -170,14 +185,11 @@ fn face_rate(
     })
 }
 
-/// Evaluate S3–S4 at this geometry. Velocities must cover every real generator.
-/// The wall argument is the shared velocity of a translating cuboid; use zero
-/// for stationary walls. A periodic domain has no physical wall contributions.
-pub fn prescribed_motion_rates3(
+fn trajectory(
     geometry: &ValidatedGeometry3,
     velocities: &BTreeMap<CellId, Vec3>,
     wall_velocity: Vec3,
-) -> Result<MotionRates3, MotionRateError3> {
+) -> Result<[u8; 32], MotionRateError3> {
     if !geometry
         .cells()
         .iter()
@@ -201,6 +213,18 @@ pub fn prescribed_motion_rates3(
         trajectory.u64(id.entity().counter());
         trajectory.floats(velocity);
     }
+    Ok(mhd_io::digest(&[&trajectory.finish()]))
+}
+
+/// Evaluate S3–S4 at this geometry. Velocities must cover every real generator.
+/// The wall argument is the shared velocity of a translating cuboid; use zero
+/// for stationary walls. A periodic domain has no physical wall contributions.
+pub fn prescribed_motion_rates3(
+    geometry: &ValidatedGeometry3,
+    velocities: &BTreeMap<CellId, Vec3>,
+    wall_velocity: Vec3,
+) -> Result<MotionRates3, MotionRateError3> {
+    let trajectory_digest = trajectory(geometry, velocities, wall_velocity)?;
     let velocities: Vec<_> = velocities.values().copied().collect();
     // The oracle already retained this lifted difference from the exact image
     // geometry, including the full box span on a periodic self-face.
@@ -234,7 +258,8 @@ pub fn prescribed_motion_rates3(
     .collect::<Result<Vec<_>, MotionRateError3>>()?;
     Ok(MotionRates3 {
         epoch: geometry.epoch(),
-        trajectory_digest: mhd_io::digest(&[&trajectory.finish()]),
+        trajectory_digest,
+        cut: None,
         faces,
         cells,
     })
@@ -245,11 +270,19 @@ fn cell_rate(
     geometry: &[SharedFace3],
     faces: &[FaceMotionRate3],
 ) -> Result<CellMotionRate3, MotionRateError3> {
+    cell_rate_with(cell, geometry, |i| Ok(faces[i]))
+}
+
+fn cell_rate_with(
+    cell: &super::CellGeometry3,
+    geometry: &[SharedFace3],
+    lookup: impl Fn(usize) -> Result<FaceMotionRate3, MotionRateError3>,
+) -> Result<CellMotionRate3, MotionRateError3> {
     let mut volume = Sum::default();
     let mut moment = [Sum::default(); 3];
     for inc in &cell.incidences {
         let i = inc.face as usize;
-        let rate = &faces[i];
+        let rate = lookup(i)?;
         let local_face = add(geometry[i].centroid_offset, inc.chart_translation);
         let arm = sub(local_face, cell.centroid_offset);
         let sign = f64::from(inc.sign);

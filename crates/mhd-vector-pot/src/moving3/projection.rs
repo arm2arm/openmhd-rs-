@@ -36,6 +36,20 @@ fn inner(a: &[Vec3], b: &[Vec3]) -> f64 {
 }
 
 impl ScreenedCurl {
+    /// Cell motion follows the same structural dependencies as the forward
+    /// action, including zero weights with nonzero time derivative.
+    pub(super) fn motion_plan<'a>(
+        &self,
+        cells: &'a [usize],
+        size: usize,
+    ) -> Result<parallel::halo::PeerPlan<'a>> {
+        if self.pending.is_some() || cells.len() != self.rows.len() {
+            return Err("incomplete motion column map".into());
+        }
+        let ids = self.restricted.as_deref().ok_or("missing motion rows")?;
+        distributed::peer_plan(cells, size, ids, &self.rows, &self.transpose)
+    }
+
     pub(super) fn can_restrict(
         method: InductionCorrection3,
         mut volumes: impl Iterator<Item = f64>,

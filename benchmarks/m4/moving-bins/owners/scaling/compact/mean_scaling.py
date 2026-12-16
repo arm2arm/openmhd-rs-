@@ -12,7 +12,8 @@ from run import require, science, sha
 def main():
     path = Path.cwd()
     side = int(sys.argv[1])
-    window = sys.argv[2:3] == ["--window-inputs"]
+    motion = sys.argv[2:3] == ["--mixed-motion"]
+    window = motion or sys.argv[2:3] == ["--window-inputs"]
     backup = window or sys.argv[2:3] == ["--owner-rollback"]
     gas = backup or sys.argv[2:3] == ["--split-gas"]
     args_in = sys.argv[3:] if gas else sys.argv[2:]
@@ -39,6 +40,9 @@ def main():
         report["backup_witness"] = sha(path/"rollback_rows.py")
     if window:
         import compare_checkpoints
+        if motion:
+            import motion_rows
+            report["motion_witness"] = sha(path/"motion_rows.py")
         report["before"] = sha(path/"before")
         report["before_source"] = (path/"before_revision").read_text().strip()
         report["comparator"] = sha(path/"compare_checkpoints.py")
@@ -58,6 +62,7 @@ def main():
             require(all(proof[k] == report[k] for k in ("before", "before_source", "comparator")),
                     "window reference changed")
         references = {}
+        require(proof.get("motion_witness") == report.get("motion_witness"), "different motion route")
         for tag in baselines:
             history = science(ref, tag, 0, side)
             require(proof["runs"][tag]["checkpoint"] == history[0][-1][-1] == sha(ref/tag),
@@ -118,6 +123,8 @@ def main():
             require(len(mask) == workers and not pins & mask, "overlapping rank affinity")
             pins.update(mask)
             keep = ("DIVB ", "COST ", "MEAN ", "FIELD ", "GAS ", "PREDICTED ", "PHASE ")
+            if motion:
+                keep += ("SCALAR ", "SWEEPS ", "SUPPORTS ", "SYNCROWS ")
             if gas:
                 keep += ("FOLD ",)
             if backup:
@@ -142,7 +149,11 @@ def main():
         report["runs"][tag] = doc
         if window and len(report["runs"]) % 2 == 0:
             control, trial = ["control"+tag[-1], "trial"+tag[-1]]
-            compare_checkpoints.histories(report["runs"][control], report["runs"][trial])
+            left, right = report["runs"][control], report["runs"][trial]
+            if motion:
+                left = motion_rows.equivalent(left, False)
+                right = motion_rows.equivalent(right, True)
+            compare_checkpoints.histories(left, right)
             count = compare_checkpoints.compare(
                 (out/control).read_bytes(), (out/trial).read_bytes(), report["before"], report["binary"])
             report.setdefault("matched_bytes", []).append(count)

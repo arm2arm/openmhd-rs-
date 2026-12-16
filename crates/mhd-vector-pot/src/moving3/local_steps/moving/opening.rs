@@ -246,6 +246,7 @@ fn restage(parent: &PeriodicMhd3, velocity: BTreeMap<CellId, Vec3>) -> Result<Pe
         parent.methods,
         None,
         None,
+        None,
     )?);
     let field = epoch.magnetic_field(
         parent.model.mean_field,
