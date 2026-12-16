@@ -142,6 +142,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--replay-planes needs --incident-close".into());
     }
     let args = if replay_planes { &args[1..] } else { args };
+    let owner_parent = args.first().is_some_and(|s| s == "--owner-parent");
+    if owner_parent && !replay_planes {
+        return Err("--owner-parent needs --replay-planes".into());
+    }
+    let args = if owner_parent { &args[1..] } else { args };
     let reject = args.first().is_some_and(|s| s == "--reject-window");
     if reject && !local_parent {
         return Err("--reject-window needs owner rollback".into());
@@ -307,7 +312,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         let Driver::Parallel(run) = &mut driver else {
             return Err("--lloyd-close needs MPI".into());
         };
-        let enabled = if replay_planes {
+        let enabled = if owner_parent && problem == "irregular" {
+            run.enable_owner_parent()?
+        } else if replay_planes {
             run.enable_plane_replay()?
         } else if incident_close {
             run.enable_incident_close()?
@@ -460,6 +467,12 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 p.path_proof.as_secs_f64()
             );
             if owner_lloyd {
+                if let Some([global, local, bytes]) = p.parent_exchange {
+                    if !owner_parent || problem != "irregular" {
+                        return Err("unexpected accepted-state exchange".into());
+                    }
+                    eprintln!("RESUPPLY {rank} {step} {global} {local} {bytes}");
+                }
                 if let Some([old, new, moved, total]) = p.reopened_faces {
                     if !incident_close
                         || report.event.synchronized
@@ -737,6 +750,16 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 return Err("no parallel session".into());
             };
             let census = run.rollback_storage();
+            if let Some([global, local, bytes]) = run.accepted_storage() {
+                if !owner_parent
+                    || !report.event.synchronized
+                    || census.is_some()
+                    || run.resident_parent().is_some()
+                {
+                    return Err("wrong accepted storage clock".into());
+                }
+                eprintln!("ACCEPTED {rank} {step} {global} {local} {bytes}");
+            }
             if census.is_none() != report.event.synchronized
                 || run.closed_field().is_some() != report.event.synchronized
                 || ((!lloyd_close || problem == "wave")

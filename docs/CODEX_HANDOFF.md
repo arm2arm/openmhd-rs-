@@ -200,6 +200,18 @@ layouts reproduced their native serial files. The old mesh can be
 released between mixed ticks. The accepted geometry, synchronized
 state, global schedule and site discovery still require work.
 
+## Synchronized owner records, 16 December 2026 UTC
+
+[Closing owners](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_PARENT.md) retain the native gas rows through
+synchronization. Job 5478 passed 388 tests. Job 5479 checked rollback
+and retry after 20 cells migrated. Across jobs 5484 and 5485 all eight
+timing pairs matched. The first offline comparison missed the extra
+writer check after migration. Job 5537 verified the corrected accounting
+across 384 tests. All 17 REANA cases matched.
+Next remove the transient all-rank gas exchange during the Lloyd
+opening and close. Preserve the native checkpoint and the distinct
+closing and opening cuts. Retest both placements before scaling up.
+
 ## Periodic face reconstruction, 16 December 2026 UTC
 
 [Replay planes](../benchmarks/m4/moving-bins/owners/scaling/compact/PLANE_REPLAY.md) recovers the normal and periodic chart translation

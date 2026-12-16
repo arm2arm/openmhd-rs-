@@ -13,7 +13,26 @@ pub enum MeshMotion3 {
     Planes(LloydConfig3),
 }
 
+pub(super) fn gas_motion(eos: IdealGas, q: &mhd_core::Primitive) -> GasMotion3 {
+    GasMotion3 {
+        velocity: q.velocity,
+        sound_speed: (eos.gamma() * q.pressure / q.density).sqrt(),
+    }
+}
+
 impl MeshMotion3 {
+    pub(super) fn check_interval(self, time: f64, duration: f64) -> Result<()> {
+        self.check()?;
+        if !duration.is_finite()
+            || duration <= 0.
+            || time + duration <= time
+            || !(time + duration).is_finite()
+        {
+            return Err("invalid moving interval".into());
+        }
+        Ok(())
+    }
+
     pub(super) fn check(self) -> Result<()> {
         if let Self::Fluid(config) | Self::Planes(config) = self {
             if config
@@ -94,14 +113,7 @@ impl PeriodicMhd3 {
         ) -> std::result::Result<BTreeMap<CellId, Vec3>, LloydError3>,
         restage: impl FnOnce(BTreeMap<CellId, Vec3>) -> Result<Self>,
     ) -> Result<Self> {
-        motion.check()?;
-        if !duration.is_finite()
-            || duration <= 0.
-            || self.time + duration <= self.time
-            || !(self.time + duration).is_finite()
-        {
-            return Err("invalid moving interval".into());
-        }
+        motion.check_interval(self.time, duration)?;
         if self.dual.is_some() || self.epoch.translation.is_some() {
             return Err("moving intervals require total energy and an unsplit chart".into());
         }
@@ -134,15 +146,7 @@ impl PeriodicMhd3 {
             .cells()
             .iter()
             .zip(&self.closure.gas)
-            .map(|(c, q)| {
-                (
-                    c.generator.id,
-                    GasMotion3 {
-                        velocity: q.velocity,
-                        sound_speed: (self.model.eos.gamma() * q.pressure / q.density).sqrt(),
-                    },
-                )
-            })
+            .map(|(c, q)| (c.generator.id, gas_motion(self.model.eos, q)))
             .collect();
         let planes = matches!(motion, MeshMotion3::Planes(_));
         if planes {

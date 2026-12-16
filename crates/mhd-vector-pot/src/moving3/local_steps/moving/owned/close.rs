@@ -22,10 +22,10 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
             && self.run.motion != MeshMotion3::Prescribed
             && self.run.active.as_ref().map_or_else(
                 || {
-                    self.run
-                        .parent
-                        .current()
-                        .is_some_and(|s| s.methods.magnetic == MagneticReconstruction3::Topological)
+                    self.run.parent.has_accepted_rows()
+                        || self.run.parent.current().is_some_and(|s| {
+                            s.methods.magnetic == MagneticReconstruction3::Topological
+                        })
                 },
                 |t| t.start.input().params.methods.magnetic == MagneticReconstruction3::Topological,
             );
@@ -55,11 +55,26 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(self.replay_planes)
     }
 
+    /// Keep native rows on their closing owners across synchronized
+    /// irregular fluid windows. Reopening exchanges the nine gas and
+    /// induction words once. Geometry and the diagnostic field remain common.
+    pub fn enable_owner_parent(&mut self) -> Result<bool> {
+        self.layout.agree(b"owner-lloyd-parent-v1")?;
+        let enabled =
+            self.enable_plane_replay()? && matches!(self.run.motion, MeshMotion3::Fluid(_));
+        self.layout.agree(&[u8::from(enabled)])?;
+        self.owner_parent = enabled;
+        Ok(enabled)
+    }
+
     /// The common clock, geometry and field for independent divergence
     /// diagnostics. No reusable velocity-dependent fluxes leave this view.
     pub fn closed_field(&self) -> Option<(f64, &ValidatedGeometry3, &[Vec3])> {
         if self.run.active.is_some() {
             return None;
+        }
+        if let Some(view) = self.run.parent.accepted_field() {
+            return Some(view);
         }
         let s = self.run.parent.current()?;
         Some((s.time(), s.geometry(), s.field()))
@@ -247,7 +262,12 @@ impl Parent {
             .support
             .support_ordinals()
             .map(|_| map.owner.clone().into_boxed_slice());
-        Ok(Self::Restage(Box::new(sim), witness, owners))
+        let keep_rows = work.owner_parent && owners.is_some();
+        let parent = Self::Restage(Box::new(sim), witness, owners);
+        if keep_rows {
+            return parent.retain_rows(layout, rank, map);
+        }
+        Ok(parent)
     }
 }
 

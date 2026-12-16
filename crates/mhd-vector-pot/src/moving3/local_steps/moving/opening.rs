@@ -1,5 +1,5 @@
 //! Geometry work before the new velocity-dependent timestep bins exist.
-//! Only the invoking thread enters MPI. All ranks retain the same parent.
+//! Only the invoking thread enters MPI. The parent can reside on its closing cut.
 mod reduced;
 use super::*;
 use mhd_io::digest;
@@ -27,7 +27,7 @@ struct Previous<'a> {
 
 impl<'a> Previous<'a> {
     fn new(
-        parent: &PeriodicMhd3,
+        parent: &SupportedGeometry3,
         cells: &'a [usize],
         transport: &'a dyn stage::routing::Transport,
     ) -> Result<Self> {
@@ -49,7 +49,7 @@ impl<'a> Previous<'a> {
             })
             .collect::<Result<Vec<_>>>()?;
         let faces = stage::routing::Incident::new(&ends, cells, rank);
-        if parent.epoch.support.support_ordinals() != Some(&faces.ordinals[..]) {
+        if parent.support_ordinals() != Some(&faces.ordinals[..]) {
             return Err("Lloyd opening lost an incident face".into());
         }
         let ids = cells
@@ -68,7 +68,7 @@ impl<'a> Previous<'a> {
 
 impl<'a> Plan<'a> {
     pub(super) fn new(
-        parent: &PeriodicMhd3,
+        parent: &SupportedGeometry3,
         motion: MeshMotion3,
         ranks: Option<&'a dyn Exchange>,
         placement: Option<&owned::Placement>,
@@ -332,7 +332,8 @@ fn restage(parent: &PeriodicMhd3, velocity: BTreeMap<CellId, Vec3>) -> Result<Pe
 // previous cell owners differentiate their incident polygons at the new
 // velocities. Only common cell rates are published for scheduling.
 fn refresh_incident(
-    parent: &PeriodicMhd3,
+    parent: &Seed,
+    state: &[CellState3],
     velocity: BTreeMap<CellId, Vec3>,
     previous: &Previous<'_>,
     layout: &dyn Exchange,
@@ -341,9 +342,9 @@ fn refresh_incident(
     let ids = &previous.ids;
     let prepared = super::super::work::on_team(team, || -> Result<_> {
         let epoch = Arc::new(Epoch::from_shared_support(
-            Arc::clone(&parent.epoch.support),
+            Arc::clone(&parent.support),
             &velocity,
-            parent.methods,
+            parent.params.methods,
             None,
             Some(MetricOwners {
                 ids,
@@ -356,11 +357,11 @@ fn refresh_incident(
             None,
         )?);
         let field = epoch.magnetic_field(
-            parent.model.mean_field,
-            parent.state.iter().map(|q| q.potential),
+            parent.params.model.mean_field,
+            state.iter().map(|q| q.potential),
         )?;
         let closure =
-            epoch.close_with_field(&parent.model, &parent.state, parent.origin.position, field)?;
+            epoch.close_with_field(&parent.params.model, state, parent.origin.position, field)?;
         Ok((epoch, closure))
     });
     layout.agree_bytes(&[u8::from(prepared.is_ok())])?;
@@ -377,11 +378,11 @@ fn refresh_incident(
     let staged = epoch
         .stage_geometry(DepartureSide3::Future)
         .rates_scheduled::<true>(
-            &parent.state,
+            state,
             &closure,
-            &parent.model,
+            &parent.params.model,
             &velocity,
-            parent.methods.induction,
+            parent.params.methods.induction,
             None,
             Some(layout),
             None,
@@ -400,18 +401,18 @@ fn refresh_incident(
     // Position, conserved state, budget and clock were accepted at the close.
     // motion_trial_using already checked the total-energy, unsplit chart.
     Ok(PeriodicMhd3 {
-        model: parent.model,
-        methods: parent.methods,
+        model: parent.params.model,
+        methods: parent.params.methods,
         epoch,
         velocity,
-        state: parent.state.clone(),
+        state: state.to_vec(),
         closure,
         staged,
-        initial_totals: parent.initial_totals,
-        budget_scales: parent.budget_scales,
+        initial_totals: parent.params.initial_totals,
+        budget_scales: parent.params.scales,
         time: parent.time,
         origin: parent.origin,
-        gauge_offset: parent.gauge_offset,
+        gauge_offset: parent.params.gauge,
         dual: None,
         stationary_sweeps: None,
     })
@@ -428,7 +429,124 @@ fn count_prediction(p: &mut MovingProfile3, cost: LloydCensus3) {
     p.lloyd_received += cost.received;
 }
 
-pub(super) fn trial(
+fn predict_owned(
+    plan: &Plan<'_>,
+    g: &ValidatedGeometry3,
+    gas: &BTreeMap<CellId, GasMotion3>,
+    dt: f64,
+    config: LloydConfig3,
+    work: &mut Work<'_>,
+) -> std::result::Result<BTreeMap<CellId, Vec3>, LloydError3> {
+    let result = work
+        .sweeps
+        .ok_or_else(|| LloydError3::Layout("missing Lloyd transport".into()))?
+        .lloyd(g, gas, dt, config, &plan.owners, work.team)?;
+    if let Some(p) = work.profile.as_mut() {
+        p.owner_rebuilds += result.rebuilds.len();
+        p.peak_prediction_sites = p.peak_prediction_sites.max(result.peak_sites);
+        p.prediction_retries += result.retries;
+        for cost in result.rebuilds {
+            count_prediction(p, cost);
+        }
+    }
+    Ok(result.velocities)
+}
+
+/// Position, geometry and physical constants that survive a change of path.
+pub(super) struct Seed {
+    params: window::Parameters,
+    pub support: Arc<SupportedGeometry3>,
+    pub time: f64,
+    origin: AuxiliaryOrigin3,
+}
+
+impl From<&PeriodicMhd3> for Seed {
+    fn from(s: &PeriodicMhd3) -> Self {
+        Self {
+            params: s.into(),
+            support: Arc::clone(&s.epoch.support),
+            time: s.time,
+            origin: s.origin,
+        }
+    }
+}
+
+/// The transient replicated state is reused for every CFL retry and
+/// released before the first tick. It never replaces the rollback rows.
+pub(super) enum Source<'a> {
+    Dense(&'a PeriodicMhd3),
+    Rows(&'a Seed, &'a [Vec3], f64, Vec<CellState3>),
+}
+
+impl Source<'_> {
+    pub(super) fn support(&self) -> &SupportedGeometry3 {
+        match self {
+            Self::Dense(sim) => &sim.epoch.support,
+            Self::Rows(seed, ..) => &seed.support,
+        }
+    }
+    pub(super) fn time(&self) -> f64 {
+        match self {
+            Self::Dense(sim) => sim.time,
+            Self::Rows(seed, ..) => seed.time,
+        }
+    }
+    pub(super) fn cfl(&self) -> f64 {
+        match self {
+            Self::Dense(sim) => macro_cfl_limit(sim.staged.cell_timestep_limits.iter().copied()),
+            Self::Rows(_, _, limit, _) => *limit,
+        }
+    }
+
+    pub(super) fn trial(
+        &self,
+        motion: MeshMotion3,
+        dt: f64,
+        plan: Option<&Plan<'_>>,
+        work: &mut Work<'_>,
+    ) -> Result<PeriodicMhd3> {
+        let (seed, field, state) = match self {
+            Self::Dense(sim) => return trial(sim, motion, dt, plan, work),
+            Self::Rows(seed, field, _, state) => (*seed, *field, state),
+        };
+        let start = work.start();
+        let plan = plan.ok_or("owner parent requires distributed opening")?;
+        let previous = plan.previous.as_ref().ok_or("missing closing cut")?;
+        let g = seed.support.geometry();
+        let inputs = (|| -> Result<_> {
+            motion.check_interval(seed.time, dt)?;
+            let MeshMotion3::Fluid(config) = motion else {
+                return Err("owner parent requires fluid motion".into());
+            };
+            if !work.owner_lloyd
+                || !plan.local_lloyd
+                || seed.support.is_cartesian_product()
+                || state.len() != g.cells().len()
+                || field.len() != state.len()
+            {
+                return Err("incompatible distributed Lloyd input".into());
+            }
+            let eos = seed.params.model.eos;
+            let mut gas = BTreeMap::new();
+            for ((c, s), &b) in g.cells().iter().zip(state).zip(field) {
+                let q = eos.recover(s.conserved.map(|x| x / c.volume), b)?;
+                gas.insert(c.generator.id, fluid_motion::gas_motion(eos, &q));
+            }
+            Ok((gas, config))
+        })();
+        plan.layout.agree_bytes(&[u8::from(inputs.is_ok())])?;
+        let (gas, config) = inputs?;
+        let velocity = predict_owned(plan, g, &gas, dt, config, work)?;
+        drop(gas);
+        work.finish(start, |p, t| p.motion += t);
+        let stage = work.start();
+        let result = refresh_incident(seed, state, velocity, previous, plan.layout, work.team);
+        work.finish(stage, |p, t| p.restaging += t);
+        result
+    }
+}
+
+fn trial(
     parent: &PeriodicMhd3,
     motion: MeshMotion3,
     dt: f64,
@@ -440,7 +558,6 @@ pub(super) fn trial(
     let team = work.team;
     let next = if let Some(plan) = plan {
         let local = plan.owners.iter().filter(|&&r| r == plan.rank).count();
-        let profile = &mut work.profile;
         let owner_lloyd =
             work.owner_lloyd && plan.local_lloyd && !parent.epoch.support.is_cartesian_product();
         parent.motion_trial_using(
@@ -448,20 +565,9 @@ pub(super) fn trial(
             dt,
             |g, gas, config| {
                 if owner_lloyd {
-                    let result = work
-                        .sweeps
-                        .ok_or_else(|| LloydError3::Layout("missing Lloyd transport".into()))?
-                        .lloyd(g, gas, dt, config, &plan.owners, team)?;
-                    if let Some(p) = profile.as_mut() {
-                        p.owner_rebuilds += result.rebuilds.len();
-                        p.peak_prediction_sites = p.peak_prediction_sites.max(result.peak_sites);
-                        p.prediction_retries += result.retries;
-                        for cost in result.rebuilds {
-                            count_prediction(p, cost);
-                        }
-                    }
-                    return Ok(result.velocities);
+                    return predict_owned(plan, g, gas, dt, config, work);
                 }
+                let profile = &mut work.profile;
                 predict_lloyd_velocities3(g, gas, dt, config, |domain, sites| {
                     if plan.local_lloyd {
                         let (centroids, cost) = HalfSpaceOracle3::predict_local_periodic(
@@ -513,7 +619,14 @@ pub(super) fn trial(
             |velocity| {
                 let stamp = start.map(|_| Instant::now());
                 let state = match &plan.previous {
-                    Some(cut) => refresh_incident(parent, velocity, cut, plan.layout, team),
+                    Some(cut) => refresh_incident(
+                        &Seed::from(parent),
+                        &parent.state,
+                        velocity,
+                        cut,
+                        plan.layout,
+                        team,
+                    ),
                     None => super::super::work::on_team(team, || restage(parent, velocity)),
                 };
                 if let Some(stamp) = stamp {

@@ -1,6 +1,7 @@
 //! Exact native rows of the accepted state, held by the opening owners.
 //! These owners do not move with the trial ledger. A failed trial must
 //! recover the state from before the window, including the old velocities.
+mod accepted;
 use super::*;
 use crate::moving3::checkpoint::{ParentHeader, RECORD_BYTES};
 use mhd_io::digest;
@@ -39,6 +40,7 @@ impl Parent {
     pub(in super::super) fn incident_owners(&self) -> Option<&[usize]> {
         match self {
             Self::Restage(_, _, owners) => owners.as_deref(),
+            Self::Local(p) => p.accepted.as_ref().map(|a| a.owners.as_ref()),
             _ => None,
         }
     }
@@ -75,6 +77,9 @@ pub(in super::super) struct Snapshot {
     count: usize,
     local: usize,
     block: Vec<u8>,
+    // At a common clock the same native rows support output, the next
+    // opening and eventual rollback. Discard these extras on entering a trial.
+    accepted: Option<Box<accepted::Accepted>>,
 }
 
 fn agree<T>(layout: &dyn Exchange, value: Result<T>) -> Result<T> {
@@ -100,12 +105,11 @@ fn pack(rank: usize, parent: &[u8; 32], rows: &[u8], ordinals: &[usize]) -> Resu
 }
 
 impl Snapshot {
-    fn capture<L: Layout>(layout: &L, source: &Parent, map: &CellMap) -> Result<Self> {
+    fn capture(layout: &dyn Exchange, rank: usize, source: &Parent, map: &CellMap) -> Result<Self> {
         let sim = source.current().ok_or("missing rollback source")?;
         let (header, rows) = agree(layout, source.sections())?;
         let parent = digest(&[&header.image(&[], &rows)]);
-        layout.agree(&parent)?;
-        let rank = layout.rank();
+        layout.agree_bytes(&parent)?;
         let checked = (|| {
             if sim.dual.is_some()
                 || rows.len() / RECORD_BYTES != map.owner.len()
@@ -125,6 +129,7 @@ impl Snapshot {
             parent,
             count: map.owner.len(),
             local: map.global.len(),
+            accepted: None,
             block,
         })
     }
@@ -223,6 +228,7 @@ impl<'a, L: Layout> DistributedMovingSteps3<'a, L> {
             lloyd_close: false,
             incident_close: false,
             replay_planes: false,
+            owner_parent: false,
             sweep_transport: self.sweep_transport,
         };
         // A restart can enter in the middle of a mixed window.
@@ -234,9 +240,15 @@ impl<'a, L: Layout> DistributedMovingSteps3<'a, L> {
 impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
     pub(super) fn store_parent(&mut self) -> Result<()> {
         if LOCAL {
-            if let (Some(_), Some(t)) = (self.run.parent.current(), &self.run.active) {
+            if let Some(t) = &self.run.active {
+                if let Parent::Local(p) = &mut self.run.parent {
+                    // A change in the active partition must never shift the backup.
+                    p.accepted = None;
+                    return Ok(());
+                }
                 let map = t.map.as_ref().ok_or("missing rollback partition")?;
-                let snapshot = Snapshot::capture(self.layout, &self.run.parent, map)?;
+                let snapshot =
+                    Snapshot::capture(self.layout, self.layout.rank(), &self.run.parent, map)?;
                 self.run.parent = Parent::Local(Box::new(snapshot));
             }
         }
@@ -253,8 +265,18 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
     /// outside the mixed portion of a window.
     pub fn rollback_storage(&self) -> Option<[usize; 3]> {
         match &self.run.parent {
-            Parent::Resident(_) | Parent::Restage(..) => None,
-            Parent::Local(p) => Some([p.count, p.local, p.block.len()]),
+            Parent::Local(p) if p.accepted.is_none() => Some([p.count, p.local, p.block.len()]),
+            _ => None,
+        }
+    }
+
+    /// Native records retained after an irregular Lloyd close. Returns the
+    /// global count, local count and local sealed bytes, excluding shared
+    /// geometry, the diagnostic field, cut, hashes and scalar parameters.
+    pub fn accepted_storage(&self) -> Option<[usize; 3]> {
+        match &self.run.parent {
+            Parent::Local(p) if p.accepted.is_some() => Some([p.count, p.local, p.block.len()]),
+            _ => None,
         }
     }
 
@@ -263,6 +285,12 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
     /// fails the backup remains intact and recovery can be tried again.
     pub fn rollback_window(&mut self) -> Result<()> {
         if let Parent::Local(p) = &self.run.parent {
+            if p.accepted.is_some() {
+                // A failed opening has not consumed the accepted rows.
+                self.placement.committed = 0;
+                self.run.active = None;
+                return Ok(());
+            }
             let bytes = p.gather(self.layout, &[])?;
             let rebuilt = (|| -> Result<PeriodicMhd3> {
                 let (sim, meta) = PeriodicMhd3::from_checkpoint(&bytes)?;
@@ -312,6 +340,7 @@ mod tests {
             parent,
             count: 64,
             local: 32,
+            accepted: None,
             block: pack(0, &parent, &rows, &even)?,
         };
         let middle = pack(1, &parent, &rows, &[])?;
