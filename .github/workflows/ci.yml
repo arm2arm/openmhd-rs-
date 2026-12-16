@@ -96,36 +96,8 @@ jobs:
           b=tests/reference/m2c_oblique_wave/b01-early-w35-20261215
           python3 -B "$d/prefix.py" "$b/scalar" "$b/origins" 35 "$b/decision.json" --previous "$p/scalar" --previous "$a/scalar"
           w=tests/reference/m2c_oblique_wave
-          earlier=(--previous "$w/b01-cleaning-w40-20261215" --previous "$w/b01-cleaning-w44-20261215" --previous "$w/b01-cleaning-w48-20261215")
-          python3 -B "$d/chain.py" "$w/b01-cleaning-w52-20261215" 52 --check "${earlier[@]}"
-          python3 -B "$d/origin_archive.py" "$w/b01-origins-w52-20261215" --scalar "$w/b01-cleaning-w52-20261215" --after 48 --through 52 --check "${earlier[@]}"
-          earlier+=(--previous "$w/b01-cleaning-w52-20261215")
-          python3 -B "$d/chain.py" "$w/b01-cleaning-w56-20261215" 56 --check "${earlier[@]}"
-          python3 -B "$d/origin_archive.py" "$w/b01-origins-w56-20261215" --scalar "$w/b01-cleaning-w56-20261215" --after 52 --through 56 --check "${earlier[@]}"
-          earlier+=(--previous "$w/b01-cleaning-w56-20261215")
-          python3 -B "$d/chain.py" "$w/b01-cleaning-w60-20261215" 60 --check "${earlier[@]}"
-          python3 -B "$d/origin_archive.py" "$w/b01-origins-w60-20261215" --scalar "$w/b01-cleaning-w60-20261215" --after 56 --through 60 --check "${earlier[@]}"
-          earlier+=(--previous "$w/b01-cleaning-w60-20261215")
-          python3 -B "$d/chain.py" "$w/b01-cleaning-w64-20261215" 64 --check "${earlier[@]}"
-          python3 -B "$d/origin_archive.py" "$w/b01-origins-w64-20261215" --scalar "$w/b01-cleaning-w64-20261215" --after 60 --through 64 --check "${earlier[@]}"
-          earlier+=(--previous "$w/b01-cleaning-w64-20261215")
-          python3 -B "$d/chain.py" "$w/b01-cleaning-w68-20261215" 68 --check "${earlier[@]}"
-          python3 -B "$d/origin_archive.py" "$w/b01-origins-w68-20261215" --scalar "$w/b01-cleaning-w68-20261215" --after 64 --through 68 --check "${earlier[@]}"
-          earlier+=(--previous "$w/b01-cleaning-w68-20261215")
-          python3 -B "$d/chain.py" "$w/b01-cleaning-w72-20261215" 72 --check "${earlier[@]}"
-          python3 -B "$d/origin_archive.py" "$w/b01-origins-w72-20261215" --scalar "$w/b01-cleaning-w72-20261215" --after 68 --through 72 --check "${earlier[@]}"
-          earlier+=(--previous "$w/b01-cleaning-w72-20261215")
-          python3 -B "$d/chain.py" "$w/b01-cleaning-w76-20261215" 76 --check "${earlier[@]}"
-          python3 -B "$d/origin_archive.py" "$w/b01-origins-w76-20261215" --scalar "$w/b01-cleaning-w76-20261215" --after 72 --through 76 --check "${earlier[@]}"
-          earlier+=(--previous "$w/b01-cleaning-w76-20261215")
-          python3 -B "$d/chain.py" "$w/b01-cleaning-w80-20261216" 80 --check "${earlier[@]}"
-          python3 -B "$d/origin_archive.py" "$w/b01-origins-w80-20261216" --scalar "$w/b01-cleaning-w80-20261216" --after 76 --through 80 --check "${earlier[@]}"
-          earlier+=(--previous "$w/b01-cleaning-w80-20261216")
-          python3 -B "$d/chain.py" "$w/b01-cleaning-w84-20261216" 84 --check "${earlier[@]}"
-          python3 -B "$d/origin_archive.py" "$w/b01-origins-w84-20261216" --scalar "$w/b01-cleaning-w84-20261216" --after 80 --through 84 --check "${earlier[@]}"
-          earlier+=(--previous "$w/b01-cleaning-w84-20261216")
-          python3 -B "$d/chain.py" "$w/b01-cleaning-w88-20261216" 88 --check "${earlier[@]}"
-          python3 -B "$d/origin_archive.py" "$w/b01-origins-w88-20261216" --scalar "$w/b01-cleaning-w88-20261216" --after 84 --through 88 --check "${earlier[@]}"
+          python3 -B "$d/test_continuations.py" -v
+          python3 -B "$d/check_continuations.py" "$w" 88 --parallel
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_origin.py -v
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_advective_archive.py -v
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_archive.py -v
