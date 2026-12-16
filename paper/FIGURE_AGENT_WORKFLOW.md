@@ -19,7 +19,7 @@ flowchart LR
 
 ## Figure panel B: measured encounter, not a general MHD merger
 
-![Published encounter evolution: dark matter and moving planar gas Voronoi cells](https://raw.githubusercontent.com/arm2arm/openmhd-rs-/main/docs/images/isolated_merger_20261213/merger.mp4)
+[Published encounter movie: dark matter and moving planar gas Voronoi cells](https://github.com/arm2arm/openmhd-rs-/blob/main/docs/images/isolated_merger_20261213/merger.mp4)
 
 The above is a video link rather than a static embedded image. For the manuscript, extract one frame from the versioned movie or use a repository-native still after checking the media manifest and licensing. Do not label a rendered visualization as a full 3D MHD simulation.
 
