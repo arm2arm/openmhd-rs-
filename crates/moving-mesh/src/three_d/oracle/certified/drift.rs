@@ -5,7 +5,7 @@
 use super::*;
 use crate::three_d::advance::{check_velocities, drift};
 use mhd_parallel::layout::Layout;
-use publish::{FLUX, FULL, REPLAY, REPLAY_FLUX, VERTICES};
+use publish::{BLOCKS, FLUX, FULL, REPLAY, REPLAY_FLUX, VERTICES};
 
 pub(super) struct Drift<'a> {
     pub(super) path: &'a GeneratorPath3,
@@ -178,6 +178,21 @@ impl HalfSpaceOracle3 {
         }
     }
 
+    /// Replay periodic planes with one sealed metric block per contributing
+    /// rank per tile. Keep the same global incidence order and restrict face
+    /// covariances to incident ranks and flux producers.
+    pub fn build_grouped_drift_periodic(
+        path: &GeneratorPath3,
+        velocities: &BTreeMap<CellId, Vec3>,
+        dt: f64,
+        owners: &[usize],
+        layout: &impl Layout,
+        team: Option<&RankTeam>,
+        producers: &publish::flux::Producers<'_>,
+    ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
+        Self::paired_drift::<BLOCKS>(path, velocities, dt, owners, layout, team, Some(producers))
+    }
+
     fn paired_drift<const MODE: u8>(
         path: &GeneratorPath3,
         velocities: &BTreeMap<CellId, Vec3>,
@@ -194,7 +209,7 @@ impl HalfSpaceOracle3 {
         };
         let stamp = agree(layout, motion.generation(owners, true))?;
         // A different choice changes the collective sequence.
-        let review = matches!(MODE, FLUX | REPLAY | REPLAY_FLUX);
+        let review = matches!(MODE, FLUX | REPLAY | REPLAY_FLUX | BLOCKS);
         layout.agree(&[MODE, u8::from(review)])?;
         for wide in [false, true] {
             let key = digest(&[b"paired-drift-v1", &stamp, &[u8::from(wide)]]);

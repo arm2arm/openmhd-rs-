@@ -209,6 +209,17 @@ timing pairs matched. The first offline comparison missed the extra
 writer check after migration. Job 5537 verified the corrected accounting
 across 384 tests. All 17 REANA cases matched.
 
+## Grouped geometry publication, 16 December 2026 UTC
+
+[Source `1e9ebbd6a5`](../benchmarks/m4/moving-bins/owners/scaling/compact/RANK_DRIFT_METRICS.md) passed 15 MPI and serial workflows and four independent geometry controls on REANA.
+Add `--rank-drift-metrics` after `--owner-close-tensors` for irregular
+mixed Lloyd steps. The new grouping preserves the cell order, clipping
+statistics and periodic face measurements. A stretched box exercised
+the explicit distance fallback. Keep the two-to-four rank pending restart,
+missing block, finite corruption, idle rank and eight-tile controls.
+The next step is to remove remote surface dependencies in the accepted
+mesh and measure peak memory and time across nodes. Keep M3 open.
+
 ## Synchronized face covariances, 16 December 2026 UTC
 
 [The restricted geometry](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_TENSORS.md) on source `ddccbb3f8a` passed all five paired REANA comparisons and a two-to-four rank restart.

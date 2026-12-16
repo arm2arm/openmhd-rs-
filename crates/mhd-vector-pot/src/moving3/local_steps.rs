@@ -741,9 +741,9 @@ impl Hierarchy {
                 let distributed = work.owner_lloyd && !origin.cartesian && topological;
                 // Only routed columns and motion avoid the remote tensors.
                 // Keep the original metric path when a full motion table is needed.
-                let producer = targets.and_then(|m| m.assembly).or_else(|| {
-                    closing_cut.filter(|_| work.closing_samples == ClosingSamples::LocalTensors)
-                });
+                let producer = targets
+                    .and_then(|m| m.assembly)
+                    .or_else(|| closing_cut.filter(|_| work.closing_samples.local_tensors()));
                 let flux = producer.filter(|_| {
                     incident_cut
                         && distributed
@@ -771,7 +771,15 @@ impl Hierarchy {
                                 elapsed,
                                 owners,
                                 if cut && work.replay_planes {
-                                    metric::DriftCut::Replay(flux)
+                                    match flux {
+                                        Some(part)
+                                            if work.closing_samples
+                                                == ClosingSamples::RankMetrics =>
+                                        {
+                                            metric::DriftCut::Grouped(part)
+                                        }
+                                        _ => metric::DriftCut::Replay(flux),
+                                    }
                                 } else if cut {
                                     flux.map_or(metric::DriftCut::Vertices, metric::DriftCut::Flux)
                                 } else {

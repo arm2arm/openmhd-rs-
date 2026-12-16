@@ -156,11 +156,16 @@ pub(super) enum ClosingSamples {
     Split,
     LocalCurl,
     LocalTensors,
+    RankMetrics,
 }
 
 impl ClosingSamples {
     pub fn local_curl(self) -> bool {
-        matches!(self, Self::LocalCurl | Self::LocalTensors)
+        self == Self::LocalCurl || self.local_tensors()
+    }
+
+    pub fn local_tensors(self) -> bool {
+        matches!(self, Self::LocalTensors | Self::RankMetrics)
     }
 }
 

@@ -255,6 +255,9 @@ pub struct DriftAssembly3 {
     /// For routed covariances only. Counts of resident, sent and received
     /// tensors plus incoming bytes including the all-to-all size words.
     pub flux_moments: Option<[usize; 4]>,
+    /// Grouped drift publication counts. Local and imported blocks, then
+    /// local and imported faces carrying an explicit plane distance.
+    pub metric_blocks: Option<[usize; 4]>,
     pub wide_retry: bool,
 }
 

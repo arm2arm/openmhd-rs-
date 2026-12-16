@@ -59,7 +59,7 @@ impl Reuse {
             owner_field: work.field_key.is_some(),
             owner_inputs: work.field_key.is_some()
                 && work.closing_samples != ClosingSamples::Gathered,
-            local_tensors: work.closing_samples == ClosingSamples::LocalTensors,
+            local_tensors: work.closing_samples.local_tensors(),
             halo: match work.gas_halo {
                 Some(h) => h,
                 None => map.opening_hash(layout, rank, sim)?,

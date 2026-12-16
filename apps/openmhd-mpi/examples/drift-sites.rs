@@ -15,11 +15,16 @@ mod fixture;
 fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let [side, threads, mode] = args.as_slice() else {
-        return Err("expected side threads full|incident|idle".into());
+        return Err(
+            "expected side threads full|incident|idle|blocks|blocks-idle|blocks-scaled".into(),
+        );
     };
+    let idle = matches!(mode.as_str(), "idle" | "blocks-idle");
+    let grouped = matches!(mode.as_str(), "blocks" | "blocks-idle" | "blocks-scaled");
     let incident = match mode.as_str() {
         "full" => false,
         "incident" | "idle" => true,
+        _ if grouped => true,
         _ => return Err("unknown support cut".into()),
     };
     let workers = threads.parse::<NonZeroUsize>().map_err(|e| e.to_string())?;
@@ -30,13 +35,21 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     if !matches!(n, 2 | 4 | 8 | 16) {
         return Err("invalid size".into());
     }
+    let width = if mode == "blocks-scaled" {
+        [1.25, 1.5, 1.]
+    } else {
+        [1.; 3]
+    };
     let mut sites = fixture::sites(n);
     for (i, g) in sites.iter_mut().enumerate() {
+        for (x, length) in g.position.iter_mut().zip(width) {
+            *x *= length;
+        }
         g.winding = Image3([i as i64 % 3 - 1, -1, (i as i64 / 3) % 2]);
     }
     let domain = Domain3 {
         anchor: [0.; 3],
-        width: [1.; 3],
+        width,
         boundary: Boundary3::Periodic,
     };
     let load: Vec<_> = sites
@@ -47,8 +60,8 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
             weight: 1,
         })
         .collect();
-    let active = NonZeroUsize::new(layout.ranks().get() - usize::from(mode == "idle"))
-        .ok_or("no owner ranks")?;
+    let active =
+        NonZeroUsize::new(layout.ranks().get() - usize::from(idle)).ok_or("no owner ranks")?;
     let map = Partition::with_curve(
         &load,
         domain.anchor,
@@ -75,7 +88,7 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
         .enumerate()
         .map(|(i, g)| {
             let d = 1. / (128. * n as f64);
-            (g.id, [1. + if i % 2 == 0 { d } else { -d }, -d, 0.])
+            (g.id, [width[0] + if i % 2 == 0 { d } else { -d }, -d, 0.])
         })
         .collect();
     world.barrier();
@@ -84,15 +97,18 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     let (trial, cost, stored, paired) = if incident {
         // Stripe the independent flux jobs across active ranks so that
         // some third parties need moments without any polygon coordinates.
-        let (g, c, a) = HalfSpaceOracle3::build_flux_moment_drift_periodic(
-            &path,
-            &w,
-            1.,
-            &owners,
-            &layout,
-            team,
-            |g| Ok((0..g.faces().len()).map(|j| j % active.get()).collect()),
-        )?;
+        let flux = |g: &moving_mesh::three_d::ValidatedGeometry3| {
+            Ok((0..g.faces().len()).map(|j| j % active.get()).collect())
+        };
+        let (g, c, a) = if grouped {
+            HalfSpaceOracle3::build_grouped_drift_periodic(
+                &path, &w, 1., &owners, &layout, team, &flux,
+            )?
+        } else {
+            HalfSpaceOracle3::build_flux_moment_drift_periodic(
+                &path, &w, 1., &owners, &layout, team, flux,
+            )?
+        };
         (g, c, a.indexed_sites, Some(a))
     } else {
         let (g, c, n) = HalfSpaceOracle3::build_drift_supported_periodic(
@@ -186,6 +202,30 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
             || (owned == 0 && (r.imported_clips > 0 || r.published_bytes > 0))
         {
             return Err("wrong local pairing totals".into());
+        }
+        if r.metric_blocks.is_some() != grouped {
+            return Err("wrong periodic publication route".into());
+        }
+        if let Some([made, got, local, remote]) = r.metric_blocks {
+            // Derive the number of records independently from the Hilbert cut.
+            let mut here = 0;
+            let mut all = 0;
+            for tile in owners.chunks(HalfSpaceOracle3::MAX_GENERATORS) {
+                here += usize::from(tile.contains(&rank));
+                all += tile.iter().collect::<std::collections::BTreeSet<_>>().len();
+            }
+            if made != here
+                || made + got != all
+                || r.replayed_planes != faces
+                || local > produced
+                || remote > faces - produced
+                || r.published_bytes != 192 * made + 97 * owned + 41 * produced + 8 * local
+                || r.imported_bytes
+                    != 192 * got + 97 * (sites.len() - owned) + 41 * (faces - produced) + 8 * remote
+            {
+                return Err("unmatched drift block inventory".into());
+            }
+            println!("BLOCKS {rank} {made} {got} {local} {remote}");
         }
         let resident = a
             .faces()
