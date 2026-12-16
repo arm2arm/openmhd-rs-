@@ -33,6 +33,11 @@ enum Fault {
     PeerSource,
     ParentRow,
     ParentRank,
+    OpeningGas,
+    OpeningPotential,
+    OpeningLimit,
+    OpeningRank,
+    OpeningFlow,
     CloseChecksum,
     CloseMissing,
     CloseOwner,
@@ -208,6 +213,28 @@ impl Layout for Check<'_> {
         // Simulate one bad recipient, after the collective completed.
         if self.rank() == 1 {
             let fault = self.fault.get();
+            const LIMITS: u64 = 0x4d33_4f50_0000_0001;
+            if fault == Fault::OpeningFlow
+                && rows.len() == self.ranks().get()
+                && rows.iter().all(|r| r.len() == 32)
+            {
+                rows.swap(0, 1);
+                self.fault.set(Fault::None);
+            }
+            if matches!(fault, Fault::OpeningLimit | Fault::OpeningRank)
+                && rows.len() == self.ranks().get()
+                && rows.iter().all(|r| mhd_io::unseal(r, LIMITS).is_ok())
+            {
+                if fault == Fault::OpeningLimit {
+                    // A valid envelope with an obsolete trial clock.
+                    let mut b = mhd_io::unseal(&rows[0], LIMITS)?.to_vec();
+                    b[8] ^= 1;
+                    rows[0] = mhd_io::seal(LIMITS, &b);
+                } else {
+                    rows.swap(0, 1);
+                }
+                self.fault.set(Fault::None);
+            }
             if matches!(fault, Fault::ParentRow | Fault::ParentRank)
                 && rows.len() == self.ranks().get()
                 && rows
@@ -304,6 +331,18 @@ impl Layout for Check<'_> {
         let mut rows = self.real.halo_rows(stage, plan, compute)?;
         if self.rank() == 0 {
             match (self.fault.get(), stage) {
+                (Fault::OpeningGas, "moving-gas")
+                | (Fault::OpeningPotential, "moving-potential") => {
+                    // Keep the ordinal, clock and physical admissibility. Only
+                    // the receiver's recorded values can detect this one bit.
+                    if let Some((_, row)) = rows
+                        .iter_mut()
+                        .find(|(i, _)| plan.owners()[**i] != self.rank())
+                    {
+                        row[2] = f64::from_bits(row[2].to_bits() ^ 1);
+                        self.fault.set(Fault::None);
+                    }
+                }
                 (Fault::Mean, "moving-field") => {
                     rows.first_entry().expect("mean reviewer").get_mut()[2] += 1.;
                 }
@@ -567,7 +606,7 @@ fn check_compact(layout: &Check<'_>, owner_proofs: bool, local: bool) -> Result<
     Ok(())
 }
 
-fn check_lloyd_close(layout: &Check<'_>, incident: bool) -> Result<()> {
+fn check_lloyd_close(layout: &Check<'_>, incident: bool, stencil: bool) -> Result<()> {
     let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
     let tag = b"lloyd-close-faults";
     let enter = |image: &[u8]| -> Result<_> {
@@ -575,7 +614,9 @@ fn check_lloyd_close(layout: &Check<'_>, incident: bool) -> Result<()> {
             .0
             .distribute_partitioned_gas(layout, None)?
             .with_owner_rollback::<true>()?;
-        let enabled = if incident {
+        let enabled = if stencil {
+            run.enable_stencil_open()?
+        } else if incident {
             run.enable_owner_parent()?
         } else {
             run.enable_lloyd_close()?
@@ -630,12 +671,23 @@ fn check_lloyd_close(layout: &Check<'_>, incident: bool) -> Result<()> {
         }
         // A bad tick-zero publication must leave the compact parent and
         // old cut reusable for an immediate retry, without reading a file.
-        for fault in [
-            Fault::ParentRow,
-            Fault::ParentRank,
-            Fault::SyncChecksum,
-            Fault::SyncGeneration,
-        ] {
+        let failures: &[Fault] = if stencil {
+            &[
+                Fault::OpeningGas,
+                Fault::OpeningPotential,
+                Fault::OpeningLimit,
+                Fault::OpeningRank,
+                Fault::OpeningFlow,
+            ]
+        } else {
+            &[
+                Fault::ParentRow,
+                Fault::ParentRank,
+                Fault::SyncChecksum,
+                Fault::SyncGeneration,
+            ]
+        };
+        for &fault in failures {
             layout.fault.set(fault);
             let rejected = run.advance().is_err();
             let changed = layout.fault.replace(Fault::None) == Fault::None;
@@ -660,7 +712,8 @@ fn check_lloyd_close(layout: &Check<'_>, incident: bool) -> Result<()> {
         if step != serial.advance()? {
             return Err("pending Lloyd trajectory".into());
         }
-        let valid = (p.parent_exchange.is_some() == (incident && i == 0))
+        let valid = (p.parent_exchange.is_some() == (incident && !stencil && i == 0))
+            && (p.opening_rows.is_some() == (stencil && i == 0))
             && match p.reopened_faces {
                 Some([old, new, moved, total]) => {
                     incident
@@ -679,10 +732,17 @@ fn check_lloyd_close(layout: &Check<'_>, incident: bool) -> Result<()> {
             return Err("wrong Lloyd opening incidence or migration".into());
         }
         if let Some([old, new, moved, total]) = p.reopened_faces {
-            println!(
-                "REOPENFAULTS {} checksum generation retry {old} {new} {moved} {total}",
-                layout.rank()
-            );
+            if stencil {
+                println!(
+                    "STENCILFAULTS {} gas potential limit rank flow retry {old} {new} {moved} {total}",
+                    layout.rank()
+                );
+            } else {
+                println!(
+                    "REOPENFAULTS {} checksum generation retry {old} {new} {moved} {total}",
+                    layout.rank()
+                );
+            }
         }
         if i == 1 {
             let moved = run.rebalance()?;
@@ -977,7 +1037,10 @@ fn main() {
     direct
         .agree(case.as_bytes())
         .unwrap_or_else(|_| world.abort(2));
-    let direct = if matches!(case.as_str(), "peers" | "lloyd-close" | "incident-close") {
+    let direct = if matches!(
+        case.as_str(),
+        "peers" | "lloyd-close" | "incident-close" | "stencil-open"
+    ) {
         direct.with_peer_halos()
     } else {
         direct
@@ -1003,8 +1066,9 @@ fn main() {
             "owner-proofs"=>check_compact(&layout,true,false),
             "local-lloyd"=>check_compact(&layout,true,true),
             "sync-rows" => check_synchronized(&layout),
-            "lloyd-close" if !relays => check_lloyd_close(&layout,false),
-            "incident-close" if !relays => check_lloyd_close(&layout,true),
+            "lloyd-close" if !relays => check_lloyd_close(&layout,false,false),
+            "incident-close" if !relays => check_lloyd_close(&layout,true,false),
+            "stencil-open" if !relays => check_lloyd_close(&layout,true,true),
             "clip" => check_clipping(&layout),
             "window" => check_opening(&layout),
             "fits" => check_fits(&layout, false, false),
@@ -1012,7 +1076,7 @@ fn main() {
             "potential" => check_fits(&layout, true, true),
             "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close or direct peers".into()),
+            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open or direct peers".into()),
         }
     };
     if let Err(e) = run() {

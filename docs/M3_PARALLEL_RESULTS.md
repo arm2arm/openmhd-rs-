@@ -231,6 +231,16 @@ payload matched. Gas traffic fell another 4.5%. The single timing
 pair and peak resident memory showed little change. Surface and cell
 records are still replicated, including at the synchronization point.
 
+## Reopening on the closing ranks
+
+[The mixed opening comparison](../benchmarks/m4/moving-bins/owners/scaling/compact/STENCIL_OPEN.md) uses local accepted
+rows, gas and potential subscriptions, owner rates and one shared clock
+bound per cell. All 17 REANA cases matched the earlier MPICH run. The
+irregular Slurm checkpoints matched across one and two nodes at each
+size. Total measured receives rose 6.39% at 4³ and 12.06% at 8³.
+The 4³ comparison between installations retained the same 310 byte
+differences as the earlier build. Keep the path optional.
+
 ## Accepted gas between Lloyd windows
 
 [The owner storage comparison](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_PARENT.md) keeps each accepted cell

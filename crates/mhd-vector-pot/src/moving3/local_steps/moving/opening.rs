@@ -1,12 +1,14 @@
 //! Geometry work before the new velocity-dependent timestep bins exist.
 //! Only the invoking thread enters MPI. The parent can reside on its closing cut.
 mod reduced;
+mod sparse;
 use super::*;
 use mhd_io::digest;
 use parallel::{
     layout::Exchange,
     partition::{Partition, Site},
 };
+pub(super) use sparse::{Attempt, Local, Reuse};
 
 pub(super) struct Plan<'a> {
     layout: &'a dyn Exchange,
@@ -139,8 +141,13 @@ impl<'a> Plan<'a> {
         }))
     }
 
-    fn generation(&self, sim: &PeriodicMhd3, dt: f64, budget: usize) -> [u8; 32] {
-        let g = sim.geometry();
+    fn generation(
+        &self,
+        g: &ValidatedGeometry3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        dt: f64,
+        budget: usize,
+    ) -> [u8; 32] {
         let mut e = Encoder::new();
         e.floats(&g.domain().anchor);
         e.floats(&g.domain().width);
@@ -155,7 +162,7 @@ impl<'a> Plan<'a> {
             for n in site.winding.0 {
                 e.u64(n as u64);
             }
-            e.floats(&sim.velocity[&site.id]);
+            e.floats(&velocity[&site.id]);
         }
         digest(&[b"fixed-support-v1", &e.finish()])
     }
@@ -167,13 +174,28 @@ impl<'a> Plan<'a> {
         budget: usize,
         work: &mut Work<'_>,
     ) -> Result<bool> {
-        let cells = sim.geometry().cells();
+        if sim.epoch.translation.is_some() {
+            return Err("unsupported translated path".into());
+        }
+        self.check_path(sim.geometry(), &sim.velocity, dt, budget, work)
+    }
+    fn check_path(
+        &self,
+        g: &ValidatedGeometry3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        dt: f64,
+        budget: usize,
+        work: &mut Work<'_>,
+    ) -> Result<bool> {
+        let cells = g.cells();
         if self.owners.len() != cells.len() {
             return Err("path owner count changed".into());
         }
-        let epoch = self.generation(sim, dt, budget);
+        let epoch = self.generation(g, velocity, dt, budget);
         self.layout.agree_bytes(&epoch)?;
-        let Some((index, max_planes)) = work.compute(|| sim.path_index(dt, Some(budget)))? else {
+        let Some((index, max_planes)) =
+            work.compute(|| PeriodicMhd3::path_for_velocity(g, velocity, dt, Some(budget)))?
+        else {
             return Ok(false);
         };
         const TILE: usize = 4096;
@@ -437,10 +459,28 @@ fn predict_owned(
     config: LloydConfig3,
     work: &mut Work<'_>,
 ) -> std::result::Result<BTreeMap<CellId, Vec3>, LloydError3> {
+    run_prediction(
+        &plan.owners,
+        g,
+        metric::LloydFlow::Replicated(gas),
+        dt,
+        config,
+        work,
+    )
+}
+
+fn run_prediction(
+    owners: &[usize],
+    g: &ValidatedGeometry3,
+    gas: metric::LloydFlow<'_>,
+    dt: f64,
+    config: LloydConfig3,
+    work: &mut Work<'_>,
+) -> std::result::Result<BTreeMap<CellId, Vec3>, LloydError3> {
     let result = work
         .sweeps
         .ok_or_else(|| LloydError3::Layout("missing Lloyd transport".into()))?
-        .lloyd(g, gas, dt, config, &plan.owners, work.team)?;
+        .lloyd(g, gas, dt, config, owners, work.team)?;
     if let Some(p) = work.profile.as_mut() {
         p.owner_rebuilds += result.rebuilds.len();
         p.peak_prediction_sites = p.peak_prediction_sites.max(result.peak_sites);
@@ -476,6 +516,7 @@ impl From<&PeriodicMhd3> for Seed {
 pub(super) enum Source<'a> {
     Dense(&'a PeriodicMhd3),
     Rows(&'a Seed, &'a [Vec3], f64, Vec<CellState3>),
+    Local(Local<'a>),
 }
 
 impl Source<'_> {
@@ -483,18 +524,21 @@ impl Source<'_> {
         match self {
             Self::Dense(sim) => &sim.epoch.support,
             Self::Rows(seed, ..) => &seed.support,
+            Self::Local(input) => &input.seed.support,
         }
     }
     pub(super) fn time(&self) -> f64 {
         match self {
             Self::Dense(sim) => sim.time,
             Self::Rows(seed, ..) => seed.time,
+            Self::Local(input) => input.seed.time,
         }
     }
     pub(super) fn cfl(&self) -> f64 {
         match self {
             Self::Dense(sim) => macro_cfl_limit(sim.staged.cell_timestep_limits.iter().copied()),
             Self::Rows(_, _, limit, _) => *limit,
+            Self::Local(input) => input.limit,
         }
     }
 
@@ -508,6 +552,7 @@ impl Source<'_> {
         let (seed, field, state) = match self {
             Self::Dense(sim) => return trial(sim, motion, dt, plan, work),
             Self::Rows(seed, field, _, state) => (*seed, *field, state),
+            Self::Local(_) => return Err("distributed opening requires its original cut".into()),
         };
         let start = work.start();
         let plan = plan.ok_or("owner parent requires distributed opening")?;

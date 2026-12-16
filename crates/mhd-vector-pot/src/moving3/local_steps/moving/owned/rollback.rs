@@ -229,6 +229,7 @@ impl<'a, L: Layout> DistributedMovingSteps3<'a, L> {
             incident_close: false,
             replay_planes: false,
             owner_parent: false,
+            stencil_open: false,
             sweep_transport: self.sweep_transport,
         };
         // A restart can enter in the middle of a mixed window.

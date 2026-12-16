@@ -3,7 +3,7 @@
 //! Never depend on a rank having the current fit for a remote cell.
 use super::*;
 
-fn subscriptions(op: &SharedFaceCurl3, gas: &HaloPlan) -> Result<HaloPlan> {
+pub(super) fn subscriptions(op: &SharedFaceCurl3, gas: &HaloPlan) -> Result<HaloPlan> {
     let owners = gas.owners();
     let mesh = op.mesh();
     if mesh.cells().len() != owners.len() {

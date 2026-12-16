@@ -13,6 +13,9 @@ pub struct MovingProfile3 {
     /// Global cells, local cells and remote payload bytes (including headers)
     /// on the one transient state exchange at a distributed reopening.
     pub parent_exchange: Option<[usize; 3]>,
+    /// Global, owned, gas (with ghosts), potential (with ghosts) and
+    /// received clock bytes at the last distributed opening attempt.
+    pub opening_rows: Option<[usize; 5]>,
     /// Canonical fluxes contributed, received from other ranks, global
     /// face count, and incoming sealed block bytes at a Lloyd close.
     pub close_fluxes: Option<[usize; 4]>,
@@ -133,6 +136,7 @@ pub(super) struct Work<'a> {
     pub incident_close: bool,
     pub replay_planes: bool,
     pub owner_parent: bool,
+    pub stencil_open: bool,
     pub owner_columns: bool,
     pub incident_supports: bool,
     pub team: Option<&'a parallel::RankTeam>,

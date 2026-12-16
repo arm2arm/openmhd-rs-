@@ -67,6 +67,14 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(enabled)
     }
 
+    /// On eligible irregular Lloyd windows exchange only the opening
+    /// stencils. The global Heun transition still assembles the full state.
+    pub fn enable_stencil_open(&mut self) -> Result<bool> {
+        self.layout.agree(b"stencil-open-v1")?;
+        self.stencil_open = self.enable_owner_parent()?;
+        Ok(self.stencil_open)
+    }
+
     /// The common clock, geometry and field for independent divergence
     /// diagnostics. No reusable velocity-dependent fluxes leave this view.
     pub fn closed_field(&self) -> Option<(f64, &ValidatedGeometry3, &[Vec3])> {
@@ -265,7 +273,7 @@ impl Parent {
         let keep_rows = work.owner_parent && owners.is_some();
         let parent = Self::Restage(Box::new(sim), witness, owners);
         if keep_rows {
-            return parent.retain_rows(layout, rank, map);
+            return parent.retain_rows(layout, rank, map, work.stencil_open);
         }
         Ok(parent)
     }

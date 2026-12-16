@@ -16,7 +16,8 @@ keeps only the exact polygons touching each rank's cells at a mixed-window
 close. [Reconstructing periodic face planes](benchmarks/m4/moving-bins/owners/scaling/compact/PLANE_REPLAY.md) reduced received data
 by 6.75% on four ranks. Runtime was similar on one and two nodes.
 [Owner storage](benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_PARENT.md) keeps the accepted gas on its closing ranks.
-Temporary global gas assembly and shared face measurements remain. [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
+[Owner-local Lloyd reopening](benchmarks/m4/moving-bins/owners/scaling/compact/STENCIL_OPEN.md) reproduced the 4³ and 8³ trajectories
+while increasing received bytes. Global assembly at closure and shared face measurements remain. [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
 
 **Current scientific status.** The periodic fixed/rigid 2.5D reference and
 selected 3D geometry, operator and wave tests passed within their registered

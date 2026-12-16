@@ -954,15 +954,20 @@ fn distributed_kdk_agrees_with_serial_and_discards_a_failed_closing_force() -> R
 
 #[test]
 fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Result<()> {
-    check_closing_cut(false)
+    check_closing_cut(false, false)
 }
 
 #[test]
 fn owner_parent_matches_every_tick_and_resumes_a_common_clock() -> Result<()> {
-    check_closing_cut(true)
+    check_closing_cut(true, false)
 }
 
-fn check_closing_cut(owner_parent: bool) -> Result<()> {
+#[test]
+fn stencil_open_matches_every_tick_and_resumes_a_common_clock() -> Result<()> {
+    check_closing_cut(true, true)
+}
+
+fn check_closing_cut(owner_parent: bool, stencil_open: bool) -> Result<()> {
     use parallel::layout::LocalLayout;
     let layout = LocalLayout(NonZeroUsize::MIN);
     let dt = 2_f64.powi(-20);
@@ -983,7 +988,9 @@ fn check_closing_cut(owner_parent: bool) -> Result<()> {
         .0
         .distribute_partitioned_gas(&layout, None)?
         .with_owner_rollback::<true>()?;
-    if owner_parent {
+    if stencil_open {
+        assert!(run.enable_stencil_open()?);
+    } else if owner_parent {
         assert!(run.enable_owner_parent()?);
     } else {
         assert!(run.enable_incident_close()?);
@@ -999,7 +1006,11 @@ fn check_closing_cut(owner_parent: bool) -> Result<()> {
         assert_eq!(run.checkpoint_bytes(tag)?, serial.checkpoint_bytes(tag)?);
         assert_eq!(
             p.parent_exchange,
-            (owner_parent && p.reopened_faces.is_some()).then_some([64, 64, 0])
+            (owner_parent && !stencil_open && p.reopened_faces.is_some()).then_some([64, 64, 0])
+        );
+        assert_eq!(
+            p.opening_rows,
+            (stencil_open && p.reopened_faces.is_some()).then_some([64, 64, 64, 64, 0])
         );
         assert_eq!(
             run.accepted_storage().is_some(),
@@ -1024,7 +1035,11 @@ fn check_closing_cut(owner_parent: bool) -> Result<()> {
                 assert_eq!(b, serial.synchronized().field());
                 assert_eq!(run.accepted_storage().unwrap()[..2], [64, 64]);
                 run.rollback_window()?;
-                assert!(run.enable_owner_parent()?);
+                if stencil_open {
+                    assert!(run.enable_stencil_open()?);
+                } else {
+                    assert!(run.enable_owner_parent()?);
+                }
             }
             let image = run.checkpoint_on_rank(tag, 0)?.unwrap();
             let (replay, metadata) = MovingSteps3::from_checkpoint(&image)?;

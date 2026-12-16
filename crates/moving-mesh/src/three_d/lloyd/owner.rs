@@ -29,12 +29,22 @@ fn generation(
     config: LloydConfig3,
     owners: &[usize],
     layout: &impl Reductions,
+    local: bool,
 ) -> Result<[u8; 32], LloydError3> {
-    check_inputs(start, flow, dt, config)?;
+    if local {
+        let ids = start
+            .cells()
+            .iter()
+            .zip(owners)
+            .filter_map(|(c, &r)| (r == layout.rank()).then_some(&c.generator.id));
+        check_flow(ids, flow, dt, config)?;
+    } else {
+        check_inputs(start, flow, dt, config)?;
+    }
     let domain = start.domain();
     if domain.boundary != Boundary3::Periodic
         || layout.rank() >= layout.ranks().get()
-        || owners.len() != flow.len()
+        || owners.len() != start.cells().len()
         || owners.iter().any(|&r| r >= layout.ranks().get())
     {
         return Err(LloydError3::Layout("invalid periodic Lloyd cut".into()));
@@ -50,12 +60,16 @@ fn generation(
     }
     // Hash the immutable parent in batches. No predicted coordinates enter
     // this agreement or the globally shared directory.
-    let mut key = digest(&[b"owner-lloyd-v1", &stamp.finish()]);
+    let tag: &[u8] = if local {
+        b"local-flow-lloyd-v1"
+    } else {
+        b"owner-lloyd-v1"
+    };
+    let mut key = digest(&[tag, &stamp.finish()]);
     for (tile, cut) in start.cells().chunks(512).zip(owners.chunks(512)) {
         let mut batch = Encoder::new();
         for (c, &r) in tile.iter().zip(cut) {
             let g = c.generator;
-            let q = flow[&g.id];
             batch.usize(r);
             batch.u64(g.id.entity().namespace());
             batch.u64(g.id.entity().counter());
@@ -63,8 +77,11 @@ fn generation(
             for w in g.winding.0 {
                 batch.u64(w as u64);
             }
-            batch.floats(&q.velocity);
-            batch.float(q.sound_speed);
+            if !local {
+                let q = flow[&g.id];
+                batch.floats(&q.velocity);
+                batch.float(q.sound_speed);
+            }
         }
         key = digest(&[&key, &batch.finish()]);
     }
@@ -91,8 +108,77 @@ pub fn predict_owner_lloyd_velocities3<L: Reductions>(
     layout: &L,
     team: Option<&RankTeam>,
 ) -> Result<OwnerLloyd3, LloydError3> {
-    let epoch = agree(layout, generation(start, flow, dt, config, owners, layout))?;
+    let epoch = agree(
+        layout,
+        generation(start, flow, dt, config, owners, layout, false),
+    )?;
     layout.agree(&epoch).map_err(LloydError3::Layout)?;
+    predict(start, flow, dt, config, owners, layout, team, epoch)
+}
+
+/// Like `predict_owner_lloyd_velocities3`, with exactly this rank's gas rows.
+/// All ranks agree on the same ownership, sites and final velocity map.
+pub fn predict_local_flow_lloyd_velocities3<L: Reductions>(
+    start: &ValidatedGeometry3,
+    flow: &BTreeMap<CellId, GasMotion3>,
+    dt: f64,
+    config: LloydConfig3,
+    owners: &[usize],
+    layout: &L,
+    team: Option<&RankTeam>,
+) -> Result<OwnerLloyd3, LloydError3> {
+    let epoch = agree(
+        layout,
+        generation(start, flow, dt, config, owners, layout, true),
+    )?;
+    layout.agree(&epoch).map_err(LloydError3::Layout)?;
+    // Rank commitments bind the velocities to the predicted geometry even
+    // when an owner has no gas. Only these digests are common.
+    let mut stamp = Encoder::new();
+    stamp.usize(layout.rank());
+    for q in flow.values() {
+        stamp.floats(&q.velocity);
+        stamp.float(q.sound_speed);
+    }
+    let mine = digest(&[&epoch, &stamp.finish()]);
+    let ranks: Vec<_> = (0..layout.ranks().get()).collect();
+    let rank = layout.rank();
+    let stamps = layout
+        .packets(&ranks, |i| {
+            if i != rank {
+                return Err("wrong local Lloyd producer".into());
+            }
+            Ok(mine.to_vec())
+        })
+        .map_err(LloydError3::Layout);
+    let stamps = agree(
+        layout,
+        stamps.and_then(|rows| {
+            if rows.len() != ranks.len()
+                || rows.iter().any(|r| r.len() != 32)
+                || rows[layout.rank()] != mine
+            {
+                return Err(LloydError3::Layout("invalid Lloyd flow commitments".into()));
+            }
+            Ok(rows)
+        }),
+    )?;
+    let key = digest(&stamps.iter().map(Vec::as_slice).collect::<Vec<_>>());
+    layout.agree(&key).map_err(LloydError3::Layout)?;
+    predict(start, flow, dt, config, owners, layout, team, key)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn predict<L: Reductions>(
+    start: &ValidatedGeometry3,
+    flow: &BTreeMap<CellId, GasMotion3>,
+    dt: f64,
+    config: LloydConfig3,
+    owners: &[usize],
+    layout: &L,
+    team: Option<&RankTeam>,
+    epoch: [u8; 32],
+) -> Result<OwnerLloyd3, LloydError3> {
     let directory: Vec<_> = start
         .cells()
         .iter()

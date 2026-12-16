@@ -179,7 +179,9 @@ impl MovingSteps3 {
         let mut trial = if let Some(t) = self.active.take() {
             t
         } else {
-            let parent = self.parent.open(ranks, work)?;
+            let mut parent = self
+                .parent
+                .open(ranks, work, placement.as_ref().map(|p| p.rank))?;
             if self.motion == MeshMotion3::Prescribed && self.parent.resident().is_none() {
                 return Err("prescribed motion requires reusable face fluxes".into());
             }
@@ -194,6 +196,34 @@ impl MovingSteps3 {
             let mut width = parent.cfl().min(self.cap).min(self.end - parent.time());
             let mut reduced = 0;
             loop {
+                if let opening::Source::Local(input) = &parent {
+                    let (result, solves) = input.attempt(
+                        plan.as_ref().ok_or("missing stencil opening plan")?,
+                        self,
+                        width,
+                        placement.as_deref().ok_or("missing stencil placement")?,
+                        work,
+                    )?;
+                    restaging_solves += solves;
+                    match result {
+                        opening::Attempt::Mixed(t, residual) => {
+                            startup = residual;
+                            break *t;
+                        }
+                        opening::Attempt::Retry(smaller) => {
+                            width = smaller;
+                            reduced += 1;
+                            if reduced > MAX_RETRIES {
+                                return Err("moving bin depth exhausted".into());
+                            }
+                            continue;
+                        }
+                        opening::Attempt::Common => {
+                            // The common Heun path still requires a full parent.
+                            parent = self.parent.open(ranks, work, None)?;
+                        }
+                    }
+                }
                 let mut sim = parent.trial(self.motion, width, plan.as_ref(), work)?;
                 if self.motion != MeshMotion3::Prescribed {
                     restaging_solves += sim.staged.riemann_solves;

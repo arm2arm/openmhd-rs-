@@ -5,7 +5,9 @@ use super::{
 };
 mod owner;
 use galaxy_types::CellId;
-pub use owner::{OwnerLloyd3, predict_owner_lloyd_velocities3};
+pub use owner::{
+    OwnerLloyd3, predict_local_flow_lloyd_velocities3, predict_owner_lloyd_velocities3,
+};
 use std::collections::BTreeMap;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -204,6 +206,20 @@ fn check_inputs(
     dt: f64,
     config: LloydConfig3,
 ) -> Result<(), LloydError3> {
+    check_flow(
+        start.cells().iter().map(|c| &c.generator.id),
+        flow,
+        dt,
+        config,
+    )
+}
+
+fn check_flow<'a>(
+    ids: impl Iterator<Item = &'a CellId>,
+    flow: &BTreeMap<CellId, GasMotion3>,
+    dt: f64,
+    config: LloydConfig3,
+) -> Result<(), LloydError3> {
     if !dt.is_finite() || dt <= 0.0 {
         return Err(LloydError3::InvalidTimestep);
     }
@@ -213,12 +229,7 @@ fn check_inputs(
     {
         return Err(LloydError3::InvalidSoundSpeedFraction);
     }
-    if !start
-        .cells()
-        .iter()
-        .map(|c| &c.generator.id)
-        .eq(flow.keys())
-    {
+    if !ids.eq(flow.keys()) {
         return Err(LloydError3::FlowCatalogMismatch);
     }
     for (&id, gas) in flow {

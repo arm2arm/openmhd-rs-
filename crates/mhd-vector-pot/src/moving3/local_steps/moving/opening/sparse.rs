@@ -1,0 +1,368 @@
+//! Open the mixed hierarchy on the preceding closing cut. The schedule can
+//! choose new owners after computing the one-sided rates. Only then move
+//! the cell records, incident samples and geometry to the new partition.
+use super::*;
+use crate::auxiliary3::SmoothVelocity3;
+
+const LIMITS: u64 = 0x4d33_4f50_0000_0001;
+
+// Identical sites, states and origin imply the same velocity deposit,
+// volume-weighted bulk, magnetic field and quadratic sample identities.
+pub(in super::super) struct Reuse {
+    keys: Arc<StencilKeys3>,
+    ids: [u8; 32],
+    pub halo: [u8; 32],
+    pub auxiliary: SmoothVelocity3,
+    pub bulk: Vec3,
+}
+
+impl Reuse {
+    pub(in super::super) fn new(
+        sim: &PeriodicMhd3,
+        map: &CellMap,
+        layout: &dyn Exchange,
+        rank: usize,
+    ) -> Result<Option<Self>> {
+        if sim.methods.induction == InductionTransport3::LowDissipationPoint
+            || !ScreenedCurl::can_restrict(
+                sim.methods.correction,
+                sim.geometry().cells().iter().map(|c| c.volume),
+            )
+        {
+            return Ok(None);
+        }
+        Ok(Some(Self {
+            keys: sim.epoch.magnetic.samples().stencil_keys()?,
+            ids: map.ids,
+            halo: map.opening_hash(layout, rank, sim)?,
+            auxiliary: sim.closure.auxiliary.clone(),
+            bulk: sim.closure.bulk,
+        }))
+    }
+}
+
+pub(in super::super) struct Local<'a> {
+    pub seed: &'a Seed,
+    pub field: &'a [Vec3],
+    pub limit: f64,
+    pub parent: &'a [u8; 32],
+    pub reuse: &'a Reuse,
+    pub cells: Vec<CellState3>,
+}
+
+pub(in super::super) enum Attempt {
+    Mixed(Box<Trial>, f64),
+    Retry(f64),
+    Common,
+}
+
+fn agree<T>(layout: &dyn Exchange, x: Result<T>) -> Result<T> {
+    layout.agree_bytes(&[u8::from(x.is_ok())])?;
+    x
+}
+
+fn publish(key: &[u8; 32], rank: usize, limits: &[f64]) -> Vec<u8> {
+    let mut w = Encoder::new();
+    w.bytes(key);
+    w.usize(rank);
+    for &u in limits {
+        w.float(u);
+    }
+    seal(LIMITS, &w.finish())
+}
+
+fn unpack(key: &[u8; 32], owners: &[usize], packets: &[Vec<u8>]) -> Result<Vec<f64>> {
+    let mut readers = Vec::with_capacity(packets.len());
+    for (r, wire) in packets.iter().enumerate() {
+        let mut reader = Decoder::new(unseal(wire, LIMITS)?);
+        if reader.bytes()? != key || reader.usize()? != r {
+            return Err("wrong Lloyd opening clock".into());
+        }
+        readers.push(reader);
+    }
+    let mut limits = Vec::with_capacity(owners.len());
+    for &owner in owners {
+        let v = readers
+            .get_mut(owner)
+            .ok_or("missing Lloyd clock producer")?
+            .float()?;
+        if !v.is_finite() || v <= 0. {
+            return Err("invalid Lloyd opening limit".into());
+        }
+        limits.push(v);
+    }
+    for r in readers {
+        r.finish()?;
+    }
+    Ok(limits)
+}
+
+impl Local<'_> {
+    fn flow(
+        &self,
+        previous: &Previous<'_>,
+        motion: MeshMotion3,
+        dt: f64,
+    ) -> Result<(BTreeMap<CellId, GasMotion3>, LloydConfig3)> {
+        let g = self.seed.support.geometry();
+        motion.check_interval(self.seed.time, dt)?;
+        let MeshMotion3::Fluid(config) = motion else {
+            return Err("missing fluid motion".into());
+        };
+        if self.field.len() != g.cells().len() || previous.ids.len() != self.cells.len() {
+            return Err("wrong opening state size".into());
+        }
+        let eos = self.seed.params.model.eos;
+        let mut gas = BTreeMap::new();
+        for (&i, s) in previous.ids.iter().zip(&self.cells) {
+            let c = &g.cells()[i];
+            let q = eos.recover(s.conserved.map(|x| x / c.volume), self.field[i])?;
+            gas.insert(c.generator.id, fluid_motion::gas_motion(eos, &q));
+        }
+        Ok((gas, config))
+    }
+
+    pub(in super::super) fn attempt(
+        &self,
+        plan: &Plan<'_>,
+        run: &MovingSteps3,
+        width: f64,
+        placement: &owned::Placement,
+        work: &mut Work<'_>,
+    ) -> Result<(Attempt, usize)> {
+        let start = work.start();
+        let layout = plan.layout;
+        let previous = plan
+            .previous
+            .as_ref()
+            .ok_or("missing previous stencil owners")?;
+        let peers = previous.transport;
+        let parent = self.seed;
+        let g = parent.support.geometry();
+        let (gas, config) = agree(layout, self.flow(previous, run.motion, width))?;
+        let velocity = run_prediction(
+            previous.cells,
+            g,
+            metric::LloydFlow::Local(&gas),
+            width,
+            config,
+            work,
+        )?;
+        drop(gas);
+        work.finish(start, |p, t| p.motion += t);
+        let stage = work.start();
+        let params = parent.params;
+        let ids = &previous.ids;
+        let map = CellMap::previous(self.reuse.ids, previous.cells, ids);
+        let targets = MetricOwners {
+            ids,
+            parent: Some(&self.reuse.keys),
+            assembly: Some(FacePartition {
+                rank: plan.rank,
+                size: layout.rank_count(),
+                curve: layout.rank_curve(),
+            }),
+            owner_columns: true,
+            local_linear: true,
+            synchronized: false,
+        };
+        let route = stage::routing::Route {
+            transport: peers,
+            cells: previous.cells,
+            incident: &previous.faces,
+            tick: 0,
+            lloyd_close: false,
+            stencil: None,
+            screen: None,
+        };
+        let ready = RoutedGeometry::prepare(
+            work,
+            &parent.support,
+            &velocity,
+            params.methods.correction,
+            targets,
+            &route,
+            parent.time,
+        )?;
+        let epoch = Arc::new(agree(
+            layout,
+            work.compute(|| {
+                Epoch::from_shared_support(
+                    Arc::clone(&parent.support),
+                    &velocity,
+                    params.methods,
+                    None,
+                    Some(targets),
+                    Some(ready),
+                )
+            }),
+        )?);
+        let (stencil, shadow, closure) = map.opening_halos(
+            peers,
+            &epoch,
+            &self.cells,
+            &params.model,
+            self.field,
+            self.reuse,
+        )?;
+        let system = projection::Partitioned::new(
+            &epoch.screen,
+            Some(epoch.magnetic.samples()),
+            peers,
+            previous.cells,
+            ids,
+            0,
+        )?;
+        let route = stage::routing::Route {
+            stencil: Some(&stencil),
+            screen: Some(&system),
+            ..route
+        };
+        let staged = agree(
+            layout,
+            epoch
+                .stage_geometry(DepartureSide3::Future)
+                .rates_scheduled::<false>(
+                    &shadow,
+                    &closure,
+                    &params.model,
+                    &velocity,
+                    params.methods.induction,
+                    None,
+                    Some(layout),
+                    None,
+                    Some(route),
+                    None,
+                    |_, _| {},
+                ),
+        )?;
+        drop(shadow);
+        let solves = staged.riemann_solves;
+        // The dyadic limiter uses the complete graph. Publish one bound
+        // per cell in the closing order, never the rates or physical state.
+        let key = digest(&[
+            b"opening-cfl-v1",
+            self.parent,
+            &width.to_bits().to_le_bytes(),
+        ]);
+        let ranks: Vec<_> = (0..layout.rank_count().get()).collect();
+        let own = publish(&key, plan.rank, &staged.cell_timestep_limits);
+        let wires = unanimous(layout, layout.exchange(&ranks, &|_| Ok(own.clone())))?;
+        let valid = wires.len() == ranks.len() && wires[plan.rank] == own;
+        layout.agree_bytes(&[u8::from(valid)])?;
+        if !valid {
+            return Err("changed Lloyd clock block".into());
+        }
+        let limits = unpack(&key, previous.cells, &wires)?;
+        if let Some(p) = &mut work.profile {
+            let bytes = wires.iter().map(Vec::len).sum::<usize>() - own.len();
+            p.opening_rows = Some([
+                limits.len(),
+                ids.len(),
+                stencil.gas.len(),
+                stencil.a.len(),
+                bytes,
+            ]);
+        }
+        work.finish(stage, |p, t| p.restaging += t);
+        let Some(schedule) = Schedule::from_limits(&epoch, &limits, &run.cell_caps, width) else {
+            return Ok((Attempt::Retry(width * 0.5), solves));
+        };
+        if !schedule.mixed() {
+            return Ok((
+                if schedule.finest == 0 {
+                    Attempt::Common
+                } else {
+                    Attempt::Retry(width / f64::from(1u32 << schedule.finest))
+                },
+                solves,
+            ));
+        }
+        let proof = work.start();
+        let indexed = plan.check_path(g, &velocity, width, run.budget, work)?;
+        work.finish(proof, |p, t| p.path_proof += t);
+        let metric = agree(
+            layout,
+            work.compute(|| {
+                MovingMetric::opening(&epoch, &staged, &closure, Some(&stencil), indexed, false)
+            }),
+        )?;
+        let (projected, solve) = system.correction(&staged.defect, 1.)?;
+        let valid = projected.len() == ids.len()
+            && staged.raw.len() == ids.len()
+            && staged.chi.len() == ids.len()
+            && staged.face_rows.len() == previous.faces.ordinals.len();
+        layout.agree_bytes(&[u8::from(valid)])?;
+        if !valid {
+            return Err("incomplete distributed opening rates".into());
+        }
+        let h = Hierarchy {
+            width,
+            clock: DyadicClock3::new(parent.time, width, 1.)?,
+            tick: 0,
+            face_cursor: vec![0; schedule.faces.len()],
+            face_sample: (0..staged.face_rows.len())
+                .map(|j| FaceSample::at(&staged, j, 0))
+                .collect(),
+            schedule,
+            cells: self.cells.clone(),
+            pending: vec![[0.; 6]; ids.len()],
+            entropy: Vec::new(),
+            shocked: vec![false; ids.len()],
+            injected: 0.,
+            source_entropy: 0.,
+            potential_rate: staged
+                .raw
+                .iter()
+                .zip(projected)
+                .map(|(&a, p)| add(a, p))
+                .collect(),
+            cleaning_rate: staged.chi,
+            origin: parent.origin,
+            bulk: closure.bulk,
+        };
+        let origin = PathStart {
+            path: GeneratorPath3::new(g),
+            cartesian: false,
+            keys: Arc::clone(&self.reuse.keys),
+            smooth_cutoff: epoch.magnetic.has_smooth_sample_cutoff(),
+        };
+        let mut trial = Trial {
+            start: window::Start::owned(params, origin, velocity),
+            h,
+            metric,
+            map: Some(map),
+        };
+        trial.distribute(placement, layout, Some(previous.cells), work)?;
+        Ok((Attempt::Mixed(Box::new(trial), solve.true_residual), solves))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn opening_clock_checks_generation_order_width_count_and_empty_ranks() -> Result<()> {
+        let key = digest(&[b"trial"]);
+        let owners = [0, 2, 2, 0];
+        let mut rows = vec![
+            publish(&key, 0, &[1., 4.]),
+            publish(&key, 1, &[]),
+            publish(&key, 2, &[2., 3.]),
+        ];
+        assert_eq!(unpack(&key, &owners, &rows)?, [1., 2., 3., 4.]);
+        assert!(unpack(&[0; 32], &owners, &rows).is_err());
+        assert!(unpack(&key, &owners, &rows[..2]).is_err());
+        rows.swap(0, 2);
+        assert!(unpack(&key, &owners, &rows).is_err());
+        rows.swap(0, 2);
+        for values in [&[0.][..], &[2., f64::NAN], &[2., 3., 4.], &[2., -1.]] {
+            rows[2] = publish(&key, 2, values);
+            assert!(unpack(&key, &owners, &rows).is_err());
+        }
+        rows[2] = publish(&key, 2, &[2., 3.]);
+        rows[2][37] ^= 1;
+        assert!(unpack(&key, &owners, &rows).is_err());
+        Ok(())
+    }
+}

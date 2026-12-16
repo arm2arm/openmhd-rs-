@@ -30,6 +30,11 @@ pub(super) enum DriftCut {
     Replay(Option<FacePartition>),
 }
 
+pub(super) enum LloydFlow<'a> {
+    Replicated(&'a BTreeMap<CellId, GasMotion3>),
+    Local(&'a BTreeMap<CellId, GasMotion3>),
+}
+
 pub(super) trait SweepTransport {
     fn reopen(
         &self,
@@ -37,6 +42,7 @@ pub(super) trait SweepTransport {
         metric: &mut MovingMetric,
         old: &[usize],
         next: &CellMap,
+        closing: Option<&CellMap>,
     ) -> Result<()>;
     fn motion_cells(
         &self,
@@ -46,7 +52,7 @@ pub(super) trait SweepTransport {
     fn lloyd(
         &self,
         start: &ValidatedGeometry3,
-        flow: &BTreeMap<CellId, GasMotion3>,
+        flow: LloydFlow<'_>,
         dt: f64,
         config: LloydConfig3,
         owners: &[usize],
@@ -85,7 +91,11 @@ impl<L: parallel::reduction::Reductions> SweepTransport for L {
         metric: &mut MovingMetric,
         old: &[usize],
         next: &CellMap,
+        closing: Option<&CellMap>,
     ) -> Result<()> {
+        if let Some(map) = closing {
+            map.open_cells(self, h, next)?;
+        }
         next.install_opening(self, h, metric, old)
     }
     fn motion_cells(
@@ -98,13 +108,20 @@ impl<L: parallel::reduction::Reductions> SweepTransport for L {
     fn lloyd(
         &self,
         start: &ValidatedGeometry3,
-        flow: &BTreeMap<CellId, GasMotion3>,
+        flow: LloydFlow<'_>,
         dt: f64,
         config: LloydConfig3,
         owners: &[usize],
         team: Option<&parallel::RankTeam>,
     ) -> std::result::Result<OwnerLloyd3, LloydError3> {
-        predict_owner_lloyd_velocities3(start, flow, dt, config, owners, self, team)
+        match flow {
+            LloydFlow::Local(rows) => {
+                predict_local_flow_lloyd_velocities3(start, rows, dt, config, owners, self, team)
+            }
+            LloydFlow::Replicated(rows) => {
+                predict_owner_lloyd_velocities3(start, rows, dt, config, owners, self, team)
+            }
+        }
     }
 
     fn drift_supports(
@@ -319,21 +336,39 @@ pub(super) struct MovingMetric {
 
 impl MovingMetric {
     pub(super) fn new(sim: &PeriodicMhd3, indexed: bool, synchronous_planes: bool) -> Result<Self> {
-        let incident = sim.epoch.support.support_ordinals();
-        let n = incident.map_or(sim.geometry().faces().len(), <[usize]>::len);
+        Self::opening(
+            &sim.epoch,
+            &sim.staged,
+            &sim.closure,
+            None,
+            indexed,
+            synchronous_planes,
+        )
+    }
+
+    pub(super) fn opening(
+        epoch: &Arc<Epoch>,
+        staged: &Rates,
+        closure: &Closure,
+        stencil: Option<&stage::stencil::Stencil>,
+        indexed: bool,
+        synchronous_planes: bool,
+    ) -> Result<Self> {
+        let incident = epoch.support.support_ordinals();
+        let n = incident.map_or(epoch.support.geometry().faces().len(), <[usize]>::len);
         let samples = (0..n)
             .map(|s| {
                 Sample::new(
-                    &sim.epoch,
-                    &sim.staged,
-                    &sim.closure,
+                    epoch,
+                    staged,
+                    closure,
                     incident.map_or(s, |ids| ids[s]),
-                    None,
+                    stencil,
                 )
             })
             .collect::<Result<_>>()?;
         Ok(Self {
-            epoch: Endpoint::Live(Arc::clone(&sim.epoch)),
+            epoch: Endpoint::Live(Arc::clone(epoch)),
             indexed,
             synchronous_planes,
             integrals: vec![Measure::default(); n],

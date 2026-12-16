@@ -147,6 +147,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--owner-parent needs --replay-planes".into());
     }
     let args = if owner_parent { &args[1..] } else { args };
+    let stencil_open = args.first().is_some_and(|s| s == "--stencil-open");
+    if stencil_open && !owner_parent {
+        return Err("--stencil-open needs --owner-parent".into());
+    }
+    let args = if stencil_open { &args[1..] } else { args };
     let reject = args.first().is_some_and(|s| s == "--reject-window");
     if reject && !local_parent {
         return Err("--reject-window needs owner rollback".into());
@@ -159,6 +164,19 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
     }
     // The original five arguments still select the two-window forced
     // migration test. A sixth selects the sustained comparison.
+    // A larger irregular gas control keeps the displacement relative to
+    // cell width, with a shorter interval for the fixed-incidence test.
+    let (args, wide_gas) = match args {
+        [leading @ .., side]
+            if leading.len() == 6
+                && side == "8"
+                && leading[0] == "irregular"
+                && leading[1] == "mixed" =>
+        {
+            (leading, true)
+        }
+        _ => (args, false),
+    };
     // The optional seventh argument extends the switching wave to 16³.
     let (args, large) = match args {
         [leading @ .., side]
@@ -247,7 +265,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         }
         scaling::cpu(layout.map_or(0, Layout::rank))?;
     }
-    let (n, end) = if problem == "irregular" {
+    let (n, end) = if wide_gas {
+        (8, 2_f64.powi(-23))
+    } else if problem == "irregular" {
         (4, 2_f64.powi(-19))
     } else {
         (if large { 16 } else { 8 }, 1. / 512.)
@@ -312,7 +332,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         let Driver::Parallel(run) = &mut driver else {
             return Err("--lloyd-close needs MPI".into());
         };
-        let enabled = if owner_parent && problem == "irregular" {
+        let enabled = if stencil_open && problem == "irregular" {
+            run.enable_stencil_open()?
+        } else if owner_parent && problem == "irregular" {
             run.enable_owner_parent()?
         } else if replay_planes {
             run.enable_plane_replay()?
@@ -467,6 +489,12 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 p.path_proof.as_secs_f64()
             );
             if owner_lloyd {
+                if let Some([n, own, gas, a, bytes]) = p.opening_rows {
+                    if !stencil_open || own > gas || gas > a || a > n {
+                        return Err("invalid opening stencil sizes".into());
+                    }
+                    eprintln!("OPENROWS {rank} {step} {n} {own} {gas} {a} {bytes}");
+                }
                 if let Some([global, local, bytes]) = p.parent_exchange {
                     if !owner_parent || problem != "irregular" {
                         return Err("unexpected accepted-state exchange".into());

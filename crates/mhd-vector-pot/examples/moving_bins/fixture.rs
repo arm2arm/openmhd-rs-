@@ -16,8 +16,8 @@ fn initial(problem: &str, n: usize, boost: Vec3) -> Result<(PeriodicMhd3, MeshMo
         boundary: Boundary3::Periodic,
     };
     let irregular = problem == "irregular";
-    if irregular && n != 4 {
-        return Err("the irregular control requires 4 cells per axis".into());
+    if irregular && !matches!(n, 4 | 8) {
+        return Err("the irregular control requires 4 or 8 cells per axis".into());
     }
     let sites = (0..n.pow(3))
         .map(|i| {
@@ -25,7 +25,8 @@ fn initial(problem: &str, n: usize, boost: Vec3) -> Result<(PeriodicMhd3, MeshMo
                 [i % n, (i / n) % n, i / (n * n)].map(|j| (j as f64 + 0.5) / n as f64);
             if irregular {
                 for (k, x) in position.iter_mut().enumerate() {
-                    *x += 0.027 * (123.456 * (i as f64 + 1.) + 34.567 * k as f64).sin();
+                    *x +=
+                        (0.108 / n as f64) * (123.456 * (i as f64 + 1.) + 34.567 * k as f64).sin();
                 }
             }
             Generator3 {
