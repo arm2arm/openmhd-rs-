@@ -30,6 +30,13 @@ pub(super) enum DriftCut {
 }
 
 pub(super) trait SweepTransport {
+    fn reopen(
+        &self,
+        h: &mut Hierarchy,
+        metric: &mut MovingMetric,
+        old: &[usize],
+        next: &CellMap,
+    ) -> Result<()>;
     fn motion_cells(
         &self,
         rates: &mut PrescribedPolygonRates3,
@@ -71,6 +78,15 @@ pub(super) trait SweepTransport {
 }
 
 impl<L: parallel::reduction::Reductions> SweepTransport for L {
+    fn reopen(
+        &self,
+        h: &mut Hierarchy,
+        metric: &mut MovingMetric,
+        old: &[usize],
+        next: &CellMap,
+    ) -> Result<()> {
+        next.install_opening(self, h, metric, old)
+    }
     fn motion_cells(
         &self,
         rates: &mut PrescribedPolygonRates3,
@@ -287,9 +303,18 @@ pub(super) struct MovingMetric {
 
 impl MovingMetric {
     pub(super) fn new(sim: &PeriodicMhd3, indexed: bool, synchronous_planes: bool) -> Result<Self> {
-        let n = sim.geometry().faces().len();
+        let incident = sim.epoch.support.support_ordinals();
+        let n = incident.map_or(sim.geometry().faces().len(), <[usize]>::len);
         let samples = (0..n)
-            .map(|j| Sample::new(&sim.epoch, &sim.staged, &sim.closure, j, None))
+            .map(|s| {
+                Sample::new(
+                    &sim.epoch,
+                    &sim.staged,
+                    &sim.closure,
+                    incident.map_or(s, |ids| ids[s]),
+                    None,
+                )
+            })
             .collect::<Result<_>>()?;
         Ok(Self {
             epoch: Endpoint::Live(Arc::clone(&sim.epoch)),

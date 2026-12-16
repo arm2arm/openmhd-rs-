@@ -52,7 +52,10 @@ impl MagneticStage {
         velocity: &BTreeMap<CellId, Vec3>,
         ids: &[usize],
     ) -> Result<Self> {
-        let rates = PrescribedPolygonRates3::build_for_cells(support, velocity, ids)?;
+        let rates = match support.support_ordinals() {
+            Some(_) => PrescribedPolygonRates3::build_incident(support, velocity)?,
+            None => PrescribedPolygonRates3::build_for_cells(support, velocity, ids)?,
+        };
         let op = MovingSharedFaceCurl3::assemble_for(support, &rates, None, None, Some(ids))?;
         Ok(Self {
             curl: Curl::Synchronized(op),

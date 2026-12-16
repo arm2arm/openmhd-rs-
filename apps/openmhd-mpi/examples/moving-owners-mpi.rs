@@ -132,6 +132,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--lloyd-close needs owner rollback".into());
     }
     let args = if lloyd_close { &args[1..] } else { args };
+    let incident_close = args.first().is_some_and(|s| s == "--incident-close");
+    if incident_close && !lloyd_close {
+        return Err("--incident-close needs --lloyd-close".into());
+    }
+    let args = if incident_close { &args[1..] } else { args };
     let reject = args.first().is_some_and(|s| s == "--reject-window");
     if reject && !local_parent {
         return Err("--reject-window needs owner rollback".into());
@@ -297,7 +302,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         let Driver::Parallel(run) = &mut driver else {
             return Err("--lloyd-close needs MPI".into());
         };
-        let enabled = run.enable_lloyd_close()?;
+        let enabled = if incident_close {
+            run.enable_incident_close()?
+        } else {
+            run.enable_lloyd_close()?
+        };
         if enabled != (problem != "wave") {
             return Err("wrong Lloyd closure selection".into());
         }
@@ -444,6 +453,19 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 p.path_proof.as_secs_f64()
             );
             if owner_lloyd {
+                if let Some([old, new, moved, total]) = p.reopened_faces {
+                    if !incident_close
+                        || report.event.synchronized
+                        || p.sweep_faces != new
+                        || total != p.sweep_global
+                        || old > total
+                        || new > total
+                        || moved > p.cells
+                    {
+                        return Err("invalid Lloyd opening incidence".into());
+                    }
+                    eprintln!("REOPEN {rank} {step} {old} {new} {moved} {total}");
+                }
                 if let Some([own, imported, total, bytes]) = p.close_fluxes {
                     if !lloyd_close
                         || !report.event.synchronized
@@ -542,7 +564,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     } else {
                         expected
                     };
-                    if (p.incident_supports && report.event.synchronized)
+                    if (p.incident_supports
+                        && report.event.synchronized
+                        && (!incident_close || p.close_fluxes.is_none()))
                         || (p.synchronized_rows && !report.event.synchronized)
                         || p.support_faces != expected
                         || p.polygon_rates != polygons
@@ -554,7 +578,12 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     }
                     if owner_columns {
                         let [sent, received, bytes] = p.column_exchange;
-                        if p.moment_faces != p.support_faces
+                        if p.moment_faces
+                            != (if p.synchronized_rows {
+                                p.sweep_global
+                            } else {
+                                p.support_faces
+                            })
                             || (!p.incident_supports && p.column_exchange != [0; 3])
                         {
                             return Err("invalid owner-column census".into());

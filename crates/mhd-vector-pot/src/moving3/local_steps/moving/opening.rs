@@ -15,6 +15,55 @@ pub(super) struct Plan<'a> {
     compact: bool,
     owner_proofs: bool,
     local_lloyd: bool,
+    previous: Option<Previous<'a>>,
+}
+
+struct Previous<'a> {
+    transport: &'a dyn stage::routing::Transport,
+    cells: &'a [usize],
+    ids: Vec<usize>,
+    faces: stage::routing::Incident,
+}
+
+impl<'a> Previous<'a> {
+    fn new(
+        parent: &PeriodicMhd3,
+        cells: &'a [usize],
+        transport: &'a dyn stage::routing::Transport,
+    ) -> Result<Self> {
+        let rank = transport.local_rank();
+        let geometry = parent.geometry();
+        if cells.len() != geometry.cells().len()
+            || cells.iter().any(|&r| r >= transport.rank_count().get())
+        {
+            return Err("invalid previous Lloyd ownership".into());
+        }
+        let ends = geometry
+            .faces()
+            .iter()
+            .map(|f| {
+                Ok([
+                    f.left as usize,
+                    f.right.ok_or("incomplete Lloyd face")? as usize,
+                ])
+            })
+            .collect::<Result<Vec<_>>>()?;
+        let faces = stage::routing::Incident::new(&ends, cells, rank);
+        if parent.epoch.support.support_ordinals() != Some(&faces.ordinals[..]) {
+            return Err("Lloyd opening lost an incident face".into());
+        }
+        let ids = cells
+            .iter()
+            .enumerate()
+            .filter_map(|(i, &r)| (r == rank).then_some(i))
+            .collect();
+        Ok(Self {
+            transport,
+            cells,
+            ids,
+            faces,
+        })
+    }
 }
 
 impl<'a> Plan<'a> {
@@ -23,6 +72,8 @@ impl<'a> Plan<'a> {
         motion: MeshMotion3,
         ranks: Option<&'a dyn Exchange>,
         placement: Option<&owned::Placement>,
+        previous: Option<&'a [usize]>,
+        transport: Option<&'a dyn stage::routing::Transport>,
     ) -> Result<Option<Self>> {
         let Some(state) = placement.filter(|p| {
             matches!(
@@ -67,8 +118,16 @@ impl<'a> Plan<'a> {
             .iter()
             .map(|s| cut.owner(s.id))
             .collect::<std::result::Result<Vec<_>, _>>()?;
+        let previous = if let Some(cells) = previous {
+            let input = Previous::new(parent, cells, transport.ok_or("no previous Lloyd route")?);
+            layout.agree_bytes(&[u8::from(input.is_ok())])?;
+            Some(input?)
+        } else {
+            None
+        };
         Ok(Some(Self {
             layout,
+            previous,
             owners,
             rank: state.rank,
             compact: matches!(
@@ -269,6 +328,95 @@ fn restage(parent: &PeriodicMhd3, velocity: BTreeMap<CellId, Vec3>) -> Result<Pe
     )
 }
 
+// No geometry or flux gather is required for a change of window. The
+// previous cell owners differentiate their incident polygons at the new
+// velocities. Only common cell rates are published for scheduling.
+fn refresh_incident(
+    parent: &PeriodicMhd3,
+    velocity: BTreeMap<CellId, Vec3>,
+    previous: &Previous<'_>,
+    layout: &dyn Exchange,
+    team: Option<&parallel::RankTeam>,
+) -> Result<PeriodicMhd3> {
+    let ids = &previous.ids;
+    let prepared = super::super::work::on_team(team, || -> Result<_> {
+        let epoch = Arc::new(Epoch::from_shared_support(
+            Arc::clone(&parent.epoch.support),
+            &velocity,
+            parent.methods,
+            None,
+            Some(MetricOwners {
+                ids,
+                parent: None,
+                assembly: None,
+                local_linear: false,
+                owner_columns: false,
+                synchronized: true,
+            }),
+            None,
+        )?);
+        let field = epoch.magnetic_field(
+            parent.model.mean_field,
+            parent.state.iter().map(|q| q.potential),
+        )?;
+        let closure =
+            epoch.close_with_field(&parent.model, &parent.state, parent.origin.position, field)?;
+        Ok((epoch, closure))
+    });
+    layout.agree_bytes(&[u8::from(prepared.is_ok())])?;
+    let (epoch, closure) = prepared?;
+    let route = stage::routing::Route {
+        transport: previous.transport,
+        cells: previous.cells,
+        incident: &previous.faces,
+        tick: 0,
+        lloyd_close: true,
+        stencil: None,
+        screen: None,
+    };
+    let staged = epoch
+        .stage_geometry(DepartureSide3::Future)
+        .rates_scheduled::<true>(
+            &parent.state,
+            &closure,
+            &parent.model,
+            &velocity,
+            parent.methods.induction,
+            None,
+            Some(layout),
+            None,
+            Some(route),
+            None,
+            |_, _| {},
+        );
+    layout.agree_bytes(&[u8::from(staged.is_ok())])?;
+    let staged = staged?;
+    let valid =
+        staged.face_rows.len() == previous.faces.ordinals.len() && staged.face_flux.is_empty();
+    layout.agree_bytes(&[u8::from(valid)])?;
+    if !valid {
+        return Err("unexpected Lloyd opening flux map".into());
+    }
+    // Position, conserved state, budget and clock were accepted at the close.
+    // motion_trial_using already checked the total-energy, unsplit chart.
+    Ok(PeriodicMhd3 {
+        model: parent.model,
+        methods: parent.methods,
+        epoch,
+        velocity,
+        state: parent.state.clone(),
+        closure,
+        staged,
+        initial_totals: parent.initial_totals,
+        budget_scales: parent.budget_scales,
+        time: parent.time,
+        origin: parent.origin,
+        gauge_offset: parent.gauge_offset,
+        dual: None,
+        stationary_sweeps: None,
+    })
+}
+
 fn count_prediction(p: &mut MovingProfile3, cost: LloydCensus3) {
     p.local_predictions += cost.local_cells;
     p.prediction_clips += cost.global_cells;
@@ -364,7 +512,10 @@ pub(super) fn trial(
             },
             |velocity| {
                 let stamp = start.map(|_| Instant::now());
-                let state = super::super::work::on_team(team, || restage(parent, velocity));
+                let state = match &plan.previous {
+                    Some(cut) => refresh_incident(parent, velocity, cut, plan.layout, team),
+                    None => super::super::work::on_team(team, || restage(parent, velocity)),
+                };
                 if let Some(stamp) = stamp {
                     refresh = stamp.elapsed();
                 }
@@ -449,6 +600,7 @@ mod tests {
                 rank: 0,
                 compact: false,
                 local_lloyd: false,
+                previous: None,
                 owner_proofs,
             };
             for budget in [0, 100_000] {

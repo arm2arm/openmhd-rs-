@@ -231,6 +231,18 @@ payload matched. Gas traffic fell another 4.5%. The single timing
 pair and peak resident memory showed little change. Surface and cell
 records are still replicated, including at the synchronization point.
 
+## Exact polygon ownership at the common clock
+
+[Keeping incident polygons through the close](../benchmarks/m4/moving-bins/owners/scaling/compact/INCIDENT_CLOSE.md) lowered the number
+of exact copies on four ranks from 2,148 to 809. Peak memory changed little. All 537 face measurements and
+the synchronized cells are still replicated. The 4³ gas run received
+19,733,480 application bytes, up from 18,168,340 with the same flux
+collector. Of the extra 1,565,140 bytes, 1,276,156 arrived on closes
+and 288,984 arrived on subsequent openings. The medians of four
+paired runs were 12.159 and 12.210 seconds on one node and 12.198
+and 12.196 seconds on two nodes. All native checkpoints matched.
+These measurements give no evidence of a speedup.
+
 ## Flux ownership when a Lloyd window closes
 
 [One writer verifies the final fluxes](../benchmarks/m4/moving-bins/owners/scaling/compact/LLOYD_CLOSE.md)

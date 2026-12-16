@@ -70,6 +70,12 @@ by a further 17.1% on the 16³ geometry sample and 4.5% on the
 memory were similar. Distributing the remaining surface and cell
 measurements and the synchronized state is still necessary.
 
+[Retaining incident polygons at synchronization](../benchmarks/m4/moving-bins/owners/scaling/compact/INCIDENT_CLOSE.md) reduced
+polygon copies across four ranks from 2,148 to 809. Received bytes
+rose 8.61%. Four paired two-node runs gave nearly identical median
+times. All 17 REANA cases matched. Keep the route opt-in while the
+synchronized cells and face measurements remain replicated.
+
 [Lloyd window closure](../benchmarks/m4/moving-bins/owners/scaling/compact/LLOYD_CLOSE.md)
 saved 346,068 received bytes per irregular 4³ gas run. The two-node
 median changed from 12.314 to 12.399 seconds. All four ranks rolled back

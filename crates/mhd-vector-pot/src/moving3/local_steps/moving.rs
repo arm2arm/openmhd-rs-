@@ -186,7 +186,14 @@ impl MovingSteps3 {
             if self.motion == MeshMotion3::Prescribed && self.parent.resident().is_none() {
                 return Err("prescribed motion requires reusable face fluxes".into());
             }
-            let plan = opening::Plan::new(parent, self.motion, ranks, placement.as_deref())?;
+            let plan = opening::Plan::new(
+                parent,
+                self.motion,
+                ranks,
+                placement.as_deref(),
+                self.parent.incident_owners(),
+                transport,
+            )?;
             let mut width = macro_cfl_limit(parent.staged.cell_timestep_limits.iter().copied())
                 .min(self.cap)
                 .min(self.end - parent.time);
@@ -219,6 +226,18 @@ impl MovingSteps3 {
                         };
                     }
                     if schedule.finest == 0 {
+                        // A common Heun step has no incident ledger. Rebuild only
+                        // on this transition, using the already selected velocity.
+                        if self.parent.incident_owners().is_some() {
+                            let velocity = std::mem::take(&mut sim.velocity);
+                            drop(sim);
+                            let full = work.compute(|| parent.restage_motion(velocity));
+                            ranks
+                                .ok_or("missing Lloyd transition layout")?
+                                .agree_bytes(&[u8::from(full.is_ok())])?;
+                            sim = full?;
+                            restaging_solves += sim.staged.riemann_solves;
+                        }
                         let (mut event, max_gcl) = synchronized_step(
                             &mut sim,
                             width,
@@ -251,7 +270,12 @@ impl MovingSteps3 {
         };
         if let Some(state) = placement.as_deref() {
             if trial.map.is_none() {
-                trial.distribute(state, ranks.ok_or("missing distributed layout")?)?;
+                trial.distribute(
+                    state,
+                    ranks.ok_or("missing distributed layout")?,
+                    self.parent.incident_owners(),
+                    work,
+                )?;
             }
         }
         work.finish(opening, |p, t| p.opening = t);
