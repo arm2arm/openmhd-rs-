@@ -954,6 +954,15 @@ fn distributed_kdk_agrees_with_serial_and_discards_a_failed_closing_force() -> R
 
 #[test]
 fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Result<()> {
+    check_closing_cut(false)
+}
+
+#[test]
+fn owner_parent_matches_every_tick_and_resumes_a_common_clock() -> Result<()> {
+    check_closing_cut(true)
+}
+
+fn check_closing_cut(owner_parent: bool) -> Result<()> {
     use parallel::layout::LocalLayout;
     let layout = LocalLayout(NonZeroUsize::MIN);
     let dt = 2_f64.powi(-20);
@@ -974,7 +983,11 @@ fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Resul
         .0
         .distribute_partitioned_gas(&layout, None)?
         .with_owner_rollback::<true>()?;
-    assert!(run.enable_incident_close()?);
+    if owner_parent {
+        assert!(run.enable_owner_parent()?);
+    } else {
+        assert!(run.enable_incident_close()?);
+    }
     let mut windows = 0;
     let mut refreshed = 0;
     while windows < 2 {
@@ -984,6 +997,15 @@ fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Resul
         assert!(p.incident_supports);
         assert_eq!(p.support_faces, p.sweep_faces);
         assert_eq!(run.checkpoint_bytes(tag)?, serial.checkpoint_bytes(tag)?);
+        assert_eq!(
+            p.parent_exchange,
+            (owner_parent && p.reopened_faces.is_some()).then_some([64, 64, 0])
+        );
+        assert_eq!(
+            run.accepted_storage().is_some(),
+            owner_parent && step.event.synchronized
+        );
+        assert_eq!(run.rollback_storage().is_some(), !step.event.synchronized);
         if let Some([old, new, moved, total]) = p.reopened_faces {
             assert_eq!(windows, 1);
             assert_eq!([old, new, moved], [total, total, 0]);
@@ -995,6 +1017,15 @@ fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Resul
             assert!(run.resident_parent().is_none());
             assert!(p.close_fluxes.is_some());
             assert_eq!(p.moment_faces, p.sweep_global);
+            if owner_parent {
+                let (time, g, b) = run.closed_field().unwrap();
+                assert_eq!(time, serial.synchronized().time());
+                assert_eq!(g.cells().len(), 64);
+                assert_eq!(b, serial.synchronized().field());
+                assert_eq!(run.accepted_storage().unwrap()[..2], [64, 64]);
+                run.rollback_window()?;
+                assert!(run.enable_owner_parent()?);
+            }
             let image = run.checkpoint_on_rank(tag, 0)?.unwrap();
             let (replay, metadata) = MovingSteps3::from_checkpoint(&image)?;
             assert_eq!(metadata, tag);

@@ -10,6 +10,9 @@ pub struct MovingProfile3 {
     /// Previous and next incident face counts, migrated cell count and global
     /// face count when opening directly from a distributed Lloyd endpoint.
     pub reopened_faces: Option<[usize; 4]>,
+    /// Global cells, local cells and remote payload bytes (including headers)
+    /// on the one transient state exchange at a distributed reopening.
+    pub parent_exchange: Option<[usize; 3]>,
     /// Canonical fluxes contributed, received from other ranks, global
     /// face count, and incoming sealed block bytes at a Lloyd close.
     pub close_fluxes: Option<[usize; 4]>,
@@ -129,6 +132,7 @@ pub(super) struct Work<'a> {
     pub lloyd_close: bool,
     pub incident_close: bool,
     pub replay_planes: bool,
+    pub owner_parent: bool,
     pub owner_columns: bool,
     pub incident_supports: bool,
     pub team: Option<&'a parallel::RankTeam>,

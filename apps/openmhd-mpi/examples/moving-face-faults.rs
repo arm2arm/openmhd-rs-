@@ -31,6 +31,8 @@ enum Fault {
     PeerDamage,
     PeerMissing,
     PeerSource,
+    ParentRow,
+    ParentRank,
     CloseChecksum,
     CloseMissing,
     CloseOwner,
@@ -205,6 +207,24 @@ impl Layout for Check<'_> {
         })?;
         // Simulate one bad recipient, after the collective completed.
         if self.rank() == 1 {
+            let fault = self.fault.get();
+            if matches!(fault, Fault::ParentRow | Fault::ParentRank)
+                && rows.len() == self.ranks().get()
+                && rows
+                    .iter()
+                    .all(|p| p.len() >= 48 && (p.len() - 48) % 72 == 0)
+            {
+                if fault == Fault::ParentRow {
+                    let packet = rows
+                        .iter_mut()
+                        .find(|p| p.len() > 48)
+                        .ok_or("missing gas payload")?;
+                    packet[48] ^= 1;
+                } else {
+                    rows.swap(0, 1);
+                }
+                self.fault.set(Fault::None);
+            }
             if self.fault.get() == Fault::Path && rows.first().is_some_and(|p| p.len() == 33) {
                 rows[0][0] ^= 1;
             }
@@ -556,7 +576,7 @@ fn check_lloyd_close(layout: &Check<'_>, incident: bool) -> Result<()> {
             .distribute_partitioned_gas(layout, None)?
             .with_owner_rollback::<true>()?;
         let enabled = if incident {
-            run.enable_plane_replay()?
+            run.enable_owner_parent()?
         } else {
             run.enable_lloyd_close()?
         };
@@ -601,9 +621,21 @@ fn check_lloyd_close(layout: &Check<'_>, incident: bool) -> Result<()> {
         return Err("wrong accepted Lloyd parent".into());
     }
     if incident {
+        let storage = run.accepted_storage().ok_or("no accepted owner rows")?;
+        let n = layout.sum_words([storage[1] as i64])[0];
+        let valid = n == 64 && storage[0] == 64 && storage[1] < 64;
+        layout.agree(&[u8::from(valid)])?;
+        if !valid {
+            return Err("wrong accepted owner storage".into());
+        }
         // A bad tick-zero publication must leave the compact parent and
         // old cut reusable for an immediate retry, without reading a file.
-        for fault in [Fault::SyncChecksum, Fault::SyncGeneration] {
+        for fault in [
+            Fault::ParentRow,
+            Fault::ParentRank,
+            Fault::SyncChecksum,
+            Fault::SyncGeneration,
+        ] {
             layout.fault.set(fault);
             let rejected = run.advance().is_err();
             let changed = layout.fault.replace(Fault::None) == Fault::None;
@@ -613,6 +645,7 @@ fn check_lloyd_close(layout: &Check<'_>, incident: bool) -> Result<()> {
             }
             let image = run.checkpoint_bytes(tag)?;
             let ok = image == parent
+                && run.accepted_storage() == Some(storage)
                 && run.closed_field().is_some()
                 && run.resident_parent().is_none()
                 && run.local_pending_cells() == 0;
@@ -627,19 +660,20 @@ fn check_lloyd_close(layout: &Check<'_>, incident: bool) -> Result<()> {
         if step != serial.advance()? {
             return Err("pending Lloyd trajectory".into());
         }
-        let valid = match p.reopened_faces {
-            Some([old, new, moved, total]) => {
-                incident
-                    && i == 0
-                    && old == held
-                    && new == p.support_faces
-                    && old < total
-                    && new < total
-                    && total == p.sweep_global
-                    && moved as i64 == moved_before_close
-            }
-            None => !incident || i != 0,
-        };
+        let valid = (p.parent_exchange.is_some() == (incident && i == 0))
+            && match p.reopened_faces {
+                Some([old, new, moved, total]) => {
+                    incident
+                        && i == 0
+                        && old == held
+                        && new == p.support_faces
+                        && old < total
+                        && new < total
+                        && total == p.sweep_global
+                        && moved as i64 == moved_before_close
+                }
+                None => !incident || i != 0,
+            };
         layout.agree(&[u8::from(valid)])?;
         if !valid {
             return Err("wrong Lloyd opening incidence or migration".into());

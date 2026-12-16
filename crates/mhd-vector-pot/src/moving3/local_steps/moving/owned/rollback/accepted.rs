@@ -1,0 +1,237 @@
+//! Carry a synchronized Lloyd parent on its closing cut. Keep the native
+//! rollback block as the sole copy of the owner's fluid integrals. Only the
+//! last nine words per row are needed to select the next path and rates.
+use super::*;
+
+const WORDS: usize = 9 * 8;
+
+pub(super) struct Accepted {
+    seed: opening::Seed,
+    field: Vec<Vec3>,
+    cfl: f64,
+    pub(super) owners: Box<[usize]>,
+    expected: Vec<[u8; 32]>,
+}
+
+fn prefix(rank: usize, generation: &[u8; 32]) -> Encoder {
+    let mut w = Encoder::new();
+    w.usize(rank);
+    w.bytes(generation);
+    w
+}
+
+// Derive the witness independently from accepted state, before dropping
+// the dense arrays. Empty producers are bound to their rank too.
+fn expected(
+    size: usize,
+    generation: &[u8; 32],
+    owners: &[usize],
+    state: &[CellState3],
+) -> Vec<[u8; 32]> {
+    let mut messages: Vec<_> = (0..size).map(|r| prefix(r, generation)).collect();
+    for (&rank, s) in owners.iter().zip(state) {
+        let w = &mut messages[rank];
+        w.floats(&s.conserved);
+        w.floats(&s.potential);
+        w.float(s.phi);
+    }
+    messages
+        .into_iter()
+        .map(|w| digest(&[&w.finish()]))
+        .collect()
+}
+
+fn payload(rank: usize, generation: &[u8; 32], owners: &[usize], block: &[u8]) -> Result<Vec<u8>> {
+    let mut r = Decoder::new(unseal(block, BLOCK)?);
+    let ordinals = owners
+        .iter()
+        .enumerate()
+        .filter_map(|(i, &source)| (source == rank).then_some(i));
+    if r.usize()? != rank
+        || r.bytes()? != generation
+        || r.count(16 + RECORD_BYTES)? != ordinals.clone().count()
+    {
+        return Err("wrong accepted rank, generation or row count".into());
+    }
+    let mut packet = prefix(rank, generation).finish();
+    for i in ordinals {
+        if i != r.usize()? {
+            return Err("misplaced accepted row".into());
+        }
+        let record = r.bytes()?;
+        if record.len() != RECORD_BYTES {
+            return Err("wrong accepted row size".into());
+        }
+        packet.extend_from_slice(&record[RECORD_BYTES - WORDS..]);
+    }
+    r.finish()?;
+    Ok(packet)
+}
+
+fn restore(
+    generation: &[u8; 32],
+    owners: &[usize],
+    expected: &[[u8; 32]],
+    packets: &[Vec<u8>],
+) -> Result<Vec<CellState3>> {
+    if packets.len() != expected.len() {
+        return Err("missing accepted producer".into());
+    }
+    let mut readers = Vec::with_capacity(packets.len());
+    for (rank, (packet, hash)) in packets.iter().zip(expected).enumerate() {
+        let mut r = Decoder::new(packet);
+        if r.usize()? != rank || r.bytes()? != generation || digest(&[packet]) != *hash {
+            return Err("wrong accepted state or producer".into());
+        }
+        readers.push(r);
+    }
+    let mut state = Vec::with_capacity(owners.len());
+    for &rank in owners {
+        let r = readers.get_mut(rank).ok_or("invalid accepted cut")?;
+        state.push(CellState3 {
+            conserved: r.floats()?,
+            potential: r.floats()?,
+            phi: r.float()?,
+        });
+    }
+    for r in readers {
+        r.finish()?;
+    }
+    Ok(state)
+}
+
+impl Parent {
+    pub(in super::super) fn retain_rows(
+        self,
+        layout: &dyn Exchange,
+        rank: usize,
+        map: &CellMap,
+    ) -> Result<Self> {
+        let mut snapshot = Snapshot::capture(layout, rank, &self, map)?;
+        let Self::Restage(sim, _, Some(owners)) = self else {
+            return Err("accepted rows require an incident Lloyd parent".into());
+        };
+        let hashes = expected(
+            layout.rank_count().get(),
+            &snapshot.parent,
+            &owners,
+            &sim.state,
+        );
+        snapshot.accepted = Some(Box::new(Accepted {
+            seed: opening::Seed::from(&*sim),
+            cfl: macro_cfl_limit(sim.staged.cell_timestep_limits.iter().copied()),
+            field: sim.closure.b,
+            owners,
+            expected: hashes,
+        }));
+        Ok(Self::Local(Box::new(snapshot)))
+    }
+
+    fn accepted(&self) -> Option<&Accepted> {
+        if let Self::Local(p) = self {
+            p.accepted.as_deref()
+        } else {
+            None
+        }
+    }
+
+    pub(in super::super) fn has_accepted_rows(&self) -> bool {
+        self.accepted().is_some()
+    }
+
+    pub(in super::super::super) fn time(&self) -> Option<f64> {
+        self.current()
+            .map(|s| s.time)
+            .or_else(|| self.accepted().map(|a| a.seed.time))
+    }
+
+    pub(in super::super) fn accepted_field(&self) -> Option<(f64, &ValidatedGeometry3, &[Vec3])> {
+        let a = self.accepted()?;
+        Some((a.seed.time, a.seed.support.geometry(), &a.field))
+    }
+
+    pub(in super::super::super) fn open(
+        &self,
+        layout: Option<&dyn Exchange>,
+        work: &mut Work<'_>,
+    ) -> Result<opening::Source<'_>> {
+        if let Some(sim) = self.current() {
+            return Ok(opening::Source::Dense(sim));
+        }
+        let Self::Local(p) = self else {
+            return Err("missing accepted state".into());
+        };
+        let a = p
+            .accepted
+            .as_ref()
+            .ok_or("retry rollback before opening a window")?;
+        let layout = layout.ok_or("owner parent needs a layout")?;
+        let ranks: Vec<_> = (0..layout.rank_count().get()).collect();
+        let packets = layout.exchange(&ranks, &|rank| {
+            payload(rank, &p.parent, &a.owners, &p.block).map_err(|e| e.to_string())
+        })?;
+        let state = agree(layout, restore(&p.parent, &a.owners, &a.expected, &packets))?;
+        if let Some(profile) = &mut work.profile {
+            profile.parent_exchange = Some([
+                p.count,
+                p.local,
+                (p.count - p.local) * WORDS + (ranks.len() - 1) * 48,
+            ]);
+        }
+        Ok(opening::Source::Rows(&a.seed, &a.field, a.cfl, state))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::moving3::local_steps::moving_tests::cloud;
+
+    #[test]
+    fn accepted_packets_check_rows_rank_generation_and_idle_producers() -> Result<()> {
+        let s = cloud(true, true)?;
+        let (_, mut rows) = s.parent_sections()?;
+        let generation = digest(&[&s.checkpoint_bytes(&[])?]);
+        let owners: Vec<_> = (0..64).map(|i| (i % 2) * 2).collect();
+        let hashes = expected(3, &generation, &owners, &s.state);
+        let mut packets = vec![];
+        for rank in 0..3 {
+            let ids: Vec<_> = (0..64).filter(|&i| owners[i] == rank).collect();
+            let block = pack(rank, &generation, &rows, &ids)?;
+            let packet = payload(rank, &generation, &owners, &block)?;
+            assert_eq!(packet.len(), 48 + ids.len() * 72);
+            packets.push(packet);
+            assert!(payload(rank, &[0; 32], &owners, &block).is_err());
+        }
+        let restored = restore(&generation, &owners, &hashes, &packets)?;
+        assert_eq!(restored.len(), s.state.len());
+        for (got, want) in restored.iter().zip(&s.state) {
+            assert_eq!(
+                got.conserved.map(f64::to_bits),
+                want.conserved.map(f64::to_bits)
+            );
+            assert_eq!(
+                got.potential.map(f64::to_bits),
+                want.potential.map(f64::to_bits)
+            );
+            assert_eq!(got.phi.to_bits(), want.phi.to_bits());
+        }
+        assert!(restore(&generation, &owners, &hashes, &packets[..2]).is_err());
+        assert!(restore(&[0; 32], &owners, &hashes, &packets).is_err());
+        packets.swap(0, 2);
+        assert!(restore(&generation, &owners, &hashes, &packets).is_err());
+        packets.swap(0, 2);
+        let even = (0..64).step_by(2).collect::<Vec<_>>();
+        let odd = (1..64).step_by(2).collect::<Vec<_>>();
+        assert!(payload(0, &generation, &owners, &pack(0, &generation, &rows, &odd)?).is_err());
+        rows[RECORD_BYTES - 1] ^= 1;
+        packets[0] = payload(
+            0,
+            &generation,
+            &owners,
+            &pack(0, &generation, &rows, &even)?,
+        )?;
+        assert!(restore(&generation, &owners, &hashes, &packets).is_err());
+        Ok(())
+    }
+}

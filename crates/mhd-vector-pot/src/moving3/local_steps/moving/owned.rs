@@ -55,6 +55,7 @@ pub struct DistributedMovingSteps3<'a, L, const LOCAL: bool = false> {
     lloyd_close: bool,
     incident_close: bool,
     replay_planes: bool,
+    owner_parent: bool,
     sweep_transport: Option<SweepAdapter<L>>,
 }
 
@@ -753,6 +754,7 @@ impl MovingSteps3 {
             lloyd_close: false,
             incident_close: false,
             replay_planes: false,
+            owner_parent: false,
             placement,
         })
     }
@@ -827,6 +829,7 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             lloyd_close: self.lloyd_close,
             incident_close: self.incident_close,
             replay_planes: self.replay_planes,
+            owner_parent: self.owner_parent,
             ..Work::default()
         }
     }

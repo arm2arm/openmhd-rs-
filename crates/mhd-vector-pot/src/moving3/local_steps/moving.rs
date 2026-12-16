@@ -84,7 +84,7 @@ impl MovingSteps3 {
 
     fn set_cell_step_caps(&mut self, caps: Vec<f64>) -> Result<()> {
         if self.active.is_some()
-            || self.parent.current().is_none()
+            || self.parent.time().is_none()
             || caps.len() != self.cell_caps.len()
             || caps.iter().any(|&v| v.is_nan() || v <= 0.)
         {
@@ -113,7 +113,7 @@ impl MovingSteps3 {
     }
 
     pub fn is_finished(&self) -> bool {
-        self.active.is_none() && self.parent.current().is_some_and(|p| p.time == self.end)
+        self.active.is_none() && self.parent.time() == Some(self.end)
     }
 
     pub fn pending_cells(&self) -> usize {
@@ -179,27 +179,22 @@ impl MovingSteps3 {
         let mut trial = if let Some(t) = self.active.take() {
             t
         } else {
-            let parent = self
-                .parent
-                .current()
-                .ok_or("retry rollback before opening a window")?;
+            let parent = self.parent.open(ranks, work)?;
             if self.motion == MeshMotion3::Prescribed && self.parent.resident().is_none() {
                 return Err("prescribed motion requires reusable face fluxes".into());
             }
             let plan = opening::Plan::new(
-                parent,
+                parent.support(),
                 self.motion,
                 ranks,
                 placement.as_deref(),
                 self.parent.incident_owners(),
                 transport,
             )?;
-            let mut width = macro_cfl_limit(parent.staged.cell_timestep_limits.iter().copied())
-                .min(self.cap)
-                .min(self.end - parent.time);
+            let mut width = parent.cfl().min(self.cap).min(self.end - parent.time());
             let mut reduced = 0;
             loop {
-                let mut sim = opening::trial(parent, self.motion, width, plan.as_ref(), work)?;
+                let mut sim = parent.trial(self.motion, width, plan.as_ref(), work)?;
                 if self.motion != MeshMotion3::Prescribed {
                     restaging_solves += sim.staged.riemann_solves;
                 }
@@ -230,8 +225,8 @@ impl MovingSteps3 {
                         // on this transition, using the already selected velocity.
                         if self.parent.incident_owners().is_some() {
                             let velocity = std::mem::take(&mut sim.velocity);
+                            let full = work.compute(|| sim.restage_motion(velocity));
                             drop(sim);
-                            let full = work.compute(|| parent.restage_motion(velocity));
                             ranks
                                 .ok_or("missing Lloyd transition layout")?
                                 .agree_bytes(&[u8::from(full.is_ok())])?;
