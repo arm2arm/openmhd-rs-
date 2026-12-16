@@ -70,6 +70,12 @@ by a further 17.1% on the 16³ geometry sample and 4.5% on the
 memory were similar. Distributing the remaining surface and cell
 measurements and the synchronized state is still necessary.
 
+[Grouping geometry measurements by rank](../benchmarks/m4/moving-bins/owners/scaling/compact/RANK_DRIFT_METRICS.md)
+reduced application receives by 5.64% across 16 ticks at 8³ on eight
+ranks. All five paired runs matched serial. Four geometry checks covered
+multiple tiles, idle ranks and a stretched box. The accepted catalogue
+still occupies memory on every rank.
+
 [Routing face covariances at synchronization](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_TENSORS.md)
 reduced received bytes by 11.75% on the four closing ticks and 1.60%
 over all 16 ticks at 8³ on eight ranks. All five comparisons matched

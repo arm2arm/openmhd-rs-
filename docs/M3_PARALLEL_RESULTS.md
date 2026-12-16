@@ -231,6 +231,16 @@ payload matched. Gas traffic fell another 4.5%. The single timing
 pair and peak resident memory showed little change. Surface and cell
 records are still replicated, including at the synchronization point.
 
+## Publishing the geometry of each drift
+
+[Grouping measurements by MPI owner](../benchmarks/m4/moving-bins/owners/scaling/compact/RANK_DRIFT_METRICS.md) cut the received metric payload
+by 40.71% on 8³ with eight ranks. Including message framing, the
+16-tick trajectory received 17,702,608 fewer application bytes (5.64%).
+All five pairs and a restart with 32 pending cells matched serial.
+Separate 16³ geometry controls covered eight tiles. The next comparison
+needs to measure geometry retained on each rank and the cost of the
+synchronized state across multiple nodes.
+
 ## Computing the synchronized curl on its owners
 
 [Synchronized face covariance routing](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_TENSORS.md)
