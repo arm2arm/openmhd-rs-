@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator
 
 from wave_errors import DEFAULT, ERROR, OPERATORS, review, require
+from check_b01_extension import SERIES
 from check_b01_gauge import PERIOD
 
 
@@ -22,7 +23,9 @@ WAVES = ("standing", "travelling")
 def render(folder, output):
     record = json.loads((folder/"verification.json").read_bytes())
     through = record["through"]
-    require(through in (52, 84, 88) and record == review(folder, through), "unverified wave history")
+    require(type(through) is int and through in SERIES and 52 <= through <= 128,
+            "unregistered wave window")
+    require(record == review(folder, through), "unverified wave history")
     data = {}
     for wave in WAVES:
         readings = []
@@ -61,13 +64,21 @@ def render(folder, output):
     for color, wave in zip(COLORS, WAVES):
         group = data[wave]
         values = [100.*max(frame[i][ERROR] for frame in group) for i in range(len(x))]
+        require(all(a.get_ylim()[0] <= v <= a.get_ylim()[1] for v in values),
+                "field error outside plotted range")
         a.plot(x, values, color=color, lw=2.4, label=wave.capitalize())
         a.plot(x[-1], values[-1], "o", ms=5, color=color)
         shift = 15 if through >= 84 else (11 if wave == "standing" else 24)
+        if through > 88 and wave == "travelling":
+            # Keep the text below the entire rising limb where the two
+            # endpoints approach one another near three quarters of a period.
+            shift = -60 if values[-1] > 68.64 else 12
         a.annotate(f"{values[-1]:.2f}%", (x[-1], values[-1]), xytext=(-3, shift),
                    textcoords="offset points", color=color, ha="right", weight="bold")
         for op, style, text in zip(OPERATORS, styles, ("Cell LS", "Face mean", "Limited face")):
             peaks = [1000.*max(frame[i]["divergence_rms"][op] for frame in group) for i in range(len(x))]
+            require(all(0. <= v <= b.get_ylim()[1] for v in peaks),
+                    "divergence outside plotted range")
             b.plot(x, peaks, color=color, ls=style, lw=2.6 if op == "face_mean" else 1.6,
                    label=text if wave == "standing" else None)
     a.legend(loc="upper center", bbox_to_anchor=(.5, -.242), ncol=2, frameon=False, handlelength=2.2)
