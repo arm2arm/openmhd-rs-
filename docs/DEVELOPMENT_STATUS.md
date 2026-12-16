@@ -70,6 +70,12 @@ by a further 17.1% on the 16³ geometry sample and 4.5% on the
 memory were similar. Distributing the remaining surface and cell
 measurements and the synchronized state is still necessary.
 
+[Ordered cell checks](../benchmarks/m4/moving-bins/owners/scaling/compact/CLIP_REVIEW.md)
+reduced traffic another 12.2% in the 16³ drift, taking it below
+complete-coordinate clipping for that case. The 4³ gas comparison
+matched the reference payload while receiving 1.5% fewer bytes.
+Four pairs on each placement showed no timing improvement.
+
 The [G1–G5 galaxy plan](GALAXY_MERGER_PLAN.md#dependency-order-and-acceptance)
 has separate gates. The isolated pair is an experiment outside these
 141 items. Its isolated disk control needs to be stable before a
