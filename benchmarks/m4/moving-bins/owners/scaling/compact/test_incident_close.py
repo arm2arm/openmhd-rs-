@@ -133,7 +133,8 @@ class SlurmIncident(unittest.TestCase):
         # Four paired repeats. Alternate which route goes first, keeping
         # the same cores, global cut and thread count within each job.
         for nodes, job, archive_hash, manifest in (
-                (1, 5396, "709501083f92be94ffba6cfc57eef6ad8ffa5e80ee090629fe26fcf9a356c40c", "dffa048eda771195efdfe976acde30a5337e4e0a2c773776663ad5cffac7fb34"),):
+                (1, 5396, "709501083f92be94ffba6cfc57eef6ad8ffa5e80ee090629fe26fcf9a356c40c", "dffa048eda771195efdfe976acde30a5337e4e0a2c773776663ad5cffac7fb34"),
+                (2, 5398, "856e65735bb7ad3b6f1c28be6ee01500c58492ad9cc05861bb740cdb22a43a50", "5771fbabc90b26cca72bfb7abb6a9d13550fd9ec76874b6d30717350dc0b3a82")):
             path = DATA / "slurm"/f"timing-{job}.txt.gz"
             self.assertEqual(sha(path), archive_hash)
             lines = gzip.decompress(path.read_bytes()).splitlines(keepends=True)
