@@ -218,6 +218,9 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
             return Err("unreported face covariance".into());
         }
         println!("TENSORS {rank} {kept} {sent} {received} {charge}");
+        let [tiles, checked, reviews, proofs, acks, traffic] =
+            r.clip_review.ok_or("missing clip reviews")?;
+        println!("REVIEWS {rank} {tiles} {checked} {reviews} {proofs} {acks} {traffic}");
         println!(
             "PAIRED {rank} {} {} {} {} {} {} {} {}",
             r.imported_clips,

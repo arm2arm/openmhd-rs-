@@ -200,6 +200,18 @@ layouts reproduced their native serial files. The old mesh can be
 released between mixed ticks. The accepted geometry, synchronized
 state, global schedule and site discovery still require work.
 
+## Ordered cell checks, 16 December 2026 UTC
+
+[Distributed clipping checks](../benchmarks/m4/moving-bins/owners/scaling/compact/CLIP_REVIEW.md)
+route summaries to the largest owner of each group of up to 512 cells.
+Carry both volume accumulator words in the original order. Check direct
+receipts before accepting a retry. Job 5273 passed 382 Rust tests,
+the 17 REANA cases matched their reference and job 5282 passed 330
+offline tests. The 16³ drift saved 12.2% in measured traffic. Four
+pairs per placement showed no speedup on 4³ gas. Next, separate
+incident surface data from the global catalogue and measure the
+synchronized parent assembly. Preserve the complete oracle for comparison.
+
 ## Face tensor routing, 16 December 2026 UTC
 
 [Moving moments](../benchmarks/m4/moving-bins/owners/scaling/compact/FLUX_MOMENTS.md) sends the surface tensor to

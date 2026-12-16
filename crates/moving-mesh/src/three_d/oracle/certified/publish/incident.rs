@@ -163,7 +163,7 @@ mod tests {
         let layout = LocalLayout(NonZeroUsize::MIN);
         let pair = cloud
             .clipping(true)
-            .paired(&[77; 32], &[0; 8], 0, &layout, None)?
+            .paired(&[77; 32], &[0; 8], 0, &layout, None, false)?
             .unwrap();
         let mut patch = pair.patch;
         let mut owners = [0; 8];

@@ -231,6 +231,16 @@ payload matched. Gas traffic fell another 4.5%. The single timing
 pair and peak resident memory showed little change. Surface and cell
 records are still replicated, including at the synchronization point.
 
+## Ordered cell checks on two nodes
+
+[Checking cell summaries on one rank per group](../benchmarks/m4/moving-bins/owners/scaling/compact/CLIP_REVIEW.md)
+reduced aggregate received bytes from 46.61 to 40.91 MB for one 16³
+irregular drift. Complete-coordinate clipping used 42.90 MB and still
+transferred fewer bytes at 4³ and 8³. In the 4³ gas experiment the new
+exchange reduced traffic by 1.5%. The median of four two-node timings
+rose from 12.008 to 12.044 seconds. The 17 MPICH comparisons and
+the two-node gas check reproduced their reference payloads.
+
 ## Parallel work to complete M3
 
 M3 has one open roadmap item covering several code paths. The current

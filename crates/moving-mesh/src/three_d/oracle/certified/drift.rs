@@ -173,12 +173,18 @@ impl HalfSpaceOracle3 {
         };
         let stamp = agree(layout, motion.generation(owners, true))?;
         // A different choice changes the collective sequence.
-        layout.agree(&[MODE])?;
+        layout.agree(if MODE == FLUX {
+            &[FLUX, 1][..]
+        } else {
+            std::slice::from_ref(&MODE)
+        })?;
         for wide in [false, true] {
             let key = digest(&[b"paired-drift-v1", &stamp, &[u8::from(wide)]]);
             let (cloud, epoch) = motion.index(key, owners, layout, team, wide)?;
             let work = cloud.clipping(true);
-            let Some(paired) = work.paired(&epoch, owners, layout.rank(), layout, team)? else {
+            let Some(paired) =
+                work.paired(&epoch, owners, layout.rank(), layout, team, MODE == FLUX)?
+            else {
                 continue;
             };
             let n = work.generators.len();

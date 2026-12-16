@@ -485,6 +485,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         "POLYGONS {rank} {step} {} {} {}",
                         a.resident_polygons, p.sweep_global, a.polygon_check_bytes
                     );
+                    if let Some([tiles, checked, reviews, proofs, acks, traffic]) = a.clip_review {
+                        eprintln!(
+                            "REVIEWS {rank} {step} {tiles} {checked} {reviews} {proofs} {acks} {traffic}"
+                        );
+                    }
                     if let Some([kept, sent, received, bytes]) = a.flux_moments {
                         eprintln!("TENSORS {rank} {step} {kept} {sent} {received} {bytes}");
                     }
