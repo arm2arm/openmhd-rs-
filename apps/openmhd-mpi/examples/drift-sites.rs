@@ -16,11 +16,13 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let [side, threads, mode] = args.as_slice() else {
         return Err(
-            "expected side threads full|incident|idle|blocks|blocks-idle|blocks-scaled".into(),
+            "expected side threads full|incident|idle|blocks[-idle|-scaled]|owned[-idle|-scaled]"
+                .into(),
         );
     };
-    let idle = matches!(mode.as_str(), "idle" | "blocks-idle");
-    let grouped = matches!(mode.as_str(), "blocks" | "blocks-idle" | "blocks-scaled");
+    let idle = matches!(mode.as_str(), "idle" | "blocks-idle" | "owned-idle");
+    let local = matches!(mode.as_str(), "owned" | "owned-idle" | "owned-scaled");
+    let grouped = local || matches!(mode.as_str(), "blocks" | "blocks-idle" | "blocks-scaled");
     let incident = match mode.as_str() {
         "full" => false,
         "incident" | "idle" => true,
@@ -35,7 +37,7 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     if !matches!(n, 2 | 4 | 8 | 16) {
         return Err("invalid size".into());
     }
-    let width = if mode == "blocks-scaled" {
+    let width = if matches!(mode.as_str(), "blocks-scaled" | "owned-scaled") {
         [1.25, 1.5, 1.]
     } else {
         [1.; 3]
@@ -100,7 +102,11 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
         let flux = |g: &moving_mesh::three_d::ValidatedGeometry3| {
             Ok((0..g.faces().len()).map(|j| j % active.get()).collect())
         };
-        let (g, c, a) = if grouped {
+        let (g, c, a) = if local {
+            HalfSpaceOracle3::build_owner_incidence_drift_periodic(
+                &path, &w, 1., &owners, &layout, team, &flux,
+            )?
+        } else if grouped {
             HalfSpaceOracle3::build_grouped_drift_periodic(
                 &path, &w, 1., &owners, &layout, team, &flux,
             )?
@@ -147,8 +153,28 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     {
         return Err("wrong periodic drift inventory".into());
     }
+    if local {
+        let residuals = |q: &moving_mesh::three_d::GeometryQuality3| {
+            [
+                q.relative_volume_closure,
+                q.maximum_normal_closure,
+                q.maximum_affine_closure,
+                q.maximum_centroid_closure,
+            ]
+            .map(f64::to_bits)
+        };
+        if residuals(a.quality()) != residuals(b.quality()) {
+            return Err("different shared closure residuals".into());
+        }
+    }
     for (i, (x, y)) in a.cells().iter().zip(b.cells()).enumerate() {
-        if format!("{x:?}") != format!("{y:?}") {
+        let mut expected = y.clone();
+        if local && owners[i] != rank {
+            expected.incidences.clear();
+        }
+        if x.checked_incidences().is_ok() != (!local || owners[i] == rank)
+            || format!("{x:?}") != format!("{expected:?}")
+        {
             return Err(format!("different cell or incidences at {i}"));
         }
     }
@@ -206,7 +232,7 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
         if r.metric_blocks.is_some() != grouped {
             return Err("wrong periodic publication route".into());
         }
-        if let Some([made, got, local, remote]) = r.metric_blocks {
+        if let Some([made, got, local_distances, remote]) = r.metric_blocks {
             // Derive the number of records independently from the Hilbert cut.
             let mut here = 0;
             let mut all = 0;
@@ -214,18 +240,86 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
                 here += usize::from(tile.contains(&rank));
                 all += tile.iter().collect::<std::collections::BTreeSet<_>>().len();
             }
+            let per_cell = if local { 113 } else { 97 };
             if made != here
                 || made + got != all
                 || r.replayed_planes != faces
-                || local > produced
+                || local_distances > produced
                 || remote > faces - produced
-                || r.published_bytes != 192 * made + 97 * owned + 41 * produced + 8 * local
+                || r.published_bytes
+                    != 192 * made + per_cell * owned + 41 * produced + 8 * local_distances
                 || r.imported_bytes
-                    != 192 * got + 97 * (sites.len() - owned) + 41 * (faces - produced) + 8 * remote
+                    != 192 * got
+                        + per_cell * (sites.len() - owned)
+                        + 41 * (faces - produced)
+                        + 8 * remote
             {
                 return Err("unmatched drift block inventory".into());
             }
-            println!("BLOCKS {rank} {made} {got} {local} {remote}");
+            println!("BLOCKS {rank} {made} {got} {local_distances} {remote}");
+        }
+        if local {
+            // Differentiate only the owner fans and the independently
+            // assigned faces. Compare against rates using all right shifts.
+            use moving_mesh::three_d::{PrescribedPolygonRates3, prescribed_motion_rates3};
+            let ids = (0..sites.len())
+                .filter(|&i| owners[i] == rank)
+                .collect::<Vec<_>>();
+            let jobs = (0..faces)
+                .filter(|j| j % active.get() == rank)
+                .collect::<Vec<_>>();
+            let rates = layout
+                .team
+                .install(|| PrescribedPolygonRates3::build_owned(&trial, &w, &ids, &jobs))
+                .map_err(|e| e.to_string())?;
+            let reference = layout
+                .team
+                .install(|| prescribed_motion_rates3(b, &w, [0.; 3]))
+                .map_err(|e| e.to_string())?;
+            let candidate = rates.cells_and_faces();
+            let mut third = 0;
+            let mut measured = 0;
+            for (j, f) in a.faces().iter().enumerate() {
+                let mine = owners[f.left as usize] == rank
+                    || owners[f.right.ok_or("missing right")? as usize] == rank;
+                let found = a.face_ref(j).and_then(|face| candidate.face(face));
+                let wanted = mine || j % active.get() == rank;
+                if found.is_ok() != wanted {
+                    return Err("wrong local motion inventory".into());
+                }
+                if let Ok(value) = found {
+                    third += usize::from(!mine);
+                    measured += 1;
+                    let expect = b
+                        .face_ref(j)
+                        .and_then(|face| reference.face(face))
+                        .map_err(|e| e.to_string())?;
+                    if format!("{value:?}") != format!("{expect:?}") {
+                        return Err("wrong assigned face motion".into());
+                    }
+                }
+            }
+            for i in ids {
+                let value = a
+                    .cell_ref(i)
+                    .and_then(|cell| candidate.cell(cell))
+                    .map_err(|e| e.to_string())?;
+                let expect = b
+                    .cell_ref(i)
+                    .and_then(|cell| reference.cell(cell))
+                    .map_err(|e| e.to_string())?;
+                if format!("{value:?}") != format!("{expect:?}") {
+                    return Err("wrong owner cell derivative".into());
+                }
+            }
+            let [lists, sides, slots, width] = r.incidence_storage;
+            if lists != owned
+                || sides > slots
+                || sides != a.cells().iter().map(|c| c.incidences.len()).sum::<usize>()
+            {
+                return Err("wrong resident incidence count".into());
+            }
+            println!("INCIDENCES {rank} {lists} {sides} {slots} {width} {measured} {third}");
         }
         let resident = a
             .faces()
@@ -236,10 +330,10 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
             return Err("nonincident polygon retained".into());
         }
         for (i, c) in a.cells().iter().enumerate() {
-            let complete = c
-                .incidences
-                .iter()
-                .all(|v| !a.faces()[v.face as usize].polygon.is_empty());
+            let complete = !c.incidences.is_empty()
+                && c.incidences
+                    .iter()
+                    .all(|v| !a.faces()[v.face as usize].polygon.is_empty());
             if a.oriented_faces(a.cell_ref(i).map_err(|e| e.to_string())?)
                 .is_ok()
                 != complete

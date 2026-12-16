@@ -8,6 +8,7 @@ use std::sync::OnceLock;
 mod blocks;
 pub(super) mod flux;
 mod incident;
+mod owned;
 
 pub(super) const FULL: u8 = 0;
 pub(super) const VERTICES: u8 = 1;
@@ -15,13 +16,18 @@ pub(super) const FLUX: u8 = 2;
 pub(super) const REPLAY: u8 = 3;
 pub(super) const REPLAY_FLUX: u8 = 4;
 pub(super) const BLOCKS: u8 = 5;
+pub(super) const OWNED: u8 = 6;
+
+fn grouped(mode: u8) -> bool {
+    matches!(mode, BLOCKS | OWNED)
+}
 
 fn replay(mode: u8) -> bool {
-    matches!(mode, REPLAY | REPLAY_FLUX | BLOCKS)
+    matches!(mode, REPLAY | REPLAY_FLUX | BLOCKS | OWNED)
 }
 
 fn flux_only(mode: u8) -> bool {
-    matches!(mode, FLUX | REPLAY_FLUX | BLOCKS)
+    matches!(mode, FLUX | REPLAY_FLUX | BLOCKS | OWNED)
 }
 
 fn tag(mode: u8) -> u64 {
@@ -32,6 +38,7 @@ fn tag(mode: u8) -> u64 {
         REPLAY => 0x564f_524f_434c_000c,
         REPLAY_FLUX => 0x564f_524f_434c_000d,
         BLOCKS => 0x564f_524f_434c_000e,
+        OWNED => 0x564f_524f_434c_000f,
         _ => unreachable!("invalid internal face protocol"),
     }
 }
@@ -120,7 +127,7 @@ fn write_face<const MODE: u8>(
         out.floats(&face.normal);
     }
     out.floats(&face.centroid_offset);
-    if MODE == BLOCKS {
+    if grouped(MODE) {
         // A non-unit domain may round after rescaling the integral. The
         // physical centroid and normal alone need not reproduce that bit.
         let d = moments::dot(face.centroid_offset, face.normal);
@@ -199,7 +206,7 @@ fn read_face<const MODE: u8>(
         (vector(input)?, positive(input)?, vector(input)?)
     };
     let centroid_offset = vector(input)?;
-    let explicit = MODE != BLOCKS || input.boolean()?;
+    let explicit = !grouped(MODE) || input.boolean()?;
     let plane_distance = if explicit {
         positive(input)?
     } else {
@@ -210,7 +217,7 @@ fn read_face<const MODE: u8>(
         d
     };
     let covariance = match MODE {
-        FLUX | REPLAY_FLUX | BLOCKS => None,
+        FLUX | REPLAY_FLUX | BLOCKS | OWNED => None,
         VERTICES | REPLAY => Some(Box::new(incident::read_tensor(input)?)),
         _ => Some(Box::new(tensor(input)?)),
     };
@@ -270,6 +277,10 @@ impl patch::Paired {
         if MODE != FULL {
             incident::write_tensor(out, &cell.central_second_moment);
             out.float(cell.bounding_radius);
+            if MODE == OWNED {
+                out.float(cell.surface_area);
+                out.float(cell.minimum_generator_face_distance);
+            }
         } else {
             for row in &cell.central_second_moment {
                 out.floats(row);
@@ -279,7 +290,7 @@ impl patch::Paired {
         // image. A periodic self-pair appears twice but has one positive side.
         let positive = cell.incidences.iter().filter(|r| r.sign == 1);
         let count = positive.clone().count();
-        if MODE == BLOCKS {
+        if grouped(MODE) {
             // The compact row stores the global ordinal in the high word
             // of the face count. Detect even a swap of equal-sized rows.
             let left = u32::try_from(index).map_err(|_| "drift index overflow")?;
@@ -293,7 +304,7 @@ impl patch::Paired {
             if p.faces[j].left as usize != index {
                 return Err("drift left owner".into());
             }
-            if MODE == BLOCKS {
+            if grouped(MODE) {
                 write_face::<MODE>(out, &p.faces[j], p.support.translations[j])?;
             } else {
                 out.bytes(&face_record::<MODE>(
@@ -323,7 +334,11 @@ impl<const MODE: u8> Inventory<MODE> {
         Self {
             cells: Vec::with_capacity(c.global_cells),
             faces: Vec::with_capacity(c.global_faces),
-            incidence: vec![Vec::new(); c.global_cells],
+            incidence: if MODE == OWNED {
+                Vec::new()
+            } else {
+                vec![Vec::new(); c.global_cells]
+            },
             incident: Vec::with_capacity(c.incident_faces),
             planes: replay(MODE).then(Encoder::new),
             quality: GeometryQuality3::default(),
@@ -338,7 +353,7 @@ impl<const MODE: u8> Inventory<MODE> {
                 local_clip_bytes: pair.charges.iter().map(|charge| charge.bytes).sum(),
                 moment_bytes: c.moment_bytes,
                 clip_review: pair.review,
-                metric_blocks: (MODE == BLOCKS).then_some([0; 4]),
+                metric_blocks: grouped(MODE).then_some([0; 4]),
                 ..Default::default()
             },
         }
@@ -421,14 +436,13 @@ impl<const MODE: u8> Inventory<MODE> {
             } else {
                 tensor(input)?
             },
-            // Surface and distance use every measured face. The full
-            // polygon radius is computed on the owner before publication.
-            surface_area: 0.,
+            // The producer has already checked these against the complete fan.
             bounding_radius: if MODE != FULL { positive(input)? } else { 0. },
-            minimum_generator_face_distance: 0.,
+            surface_area: if MODE == OWNED { positive(input)? } else { 0. },
+            minimum_generator_face_distance: if MODE == OWNED { positive(input)? } else { 0. },
             incidences: Vec::new(),
         });
-        let count = if MODE == BLOCKS {
+        let count = if grouped(MODE) {
             let code = input.u64()?;
             if (code >> 32) as usize != index {
                 return Err("out-of-order drift cell".into());
@@ -444,7 +458,7 @@ impl<const MODE: u8> Inventory<MODE> {
             self.report.published_faces += count;
         }
         for _ in 0..count {
-            let raw = if MODE == BLOCKS {
+            let raw = if grouped(MODE) {
                 None
             } else {
                 Some(input.bytes()?)
@@ -488,10 +502,17 @@ impl<const MODE: u8> Inventory<MODE> {
             if let Some(planes) = &mut self.planes {
                 planes.floats(&right_translation);
                 planes.floats(&face.normal);
-                if MODE == BLOCKS {
+                if grouped(MODE) {
                     planes.float(face.plane_distance);
                 }
                 self.report.replayed_planes += 1;
+            }
+            if MODE == OWNED {
+                // Both incident owners verified this face above. Reuse their
+                // existing sides after the final global face index is known.
+                u32::try_from(self.faces.len()).map_err(|_| "drift face overflow")?;
+                self.faces.push(face);
+                continue;
             }
             let closed = assembly::ClosedFace {
                 face,
@@ -508,7 +529,7 @@ impl<const MODE: u8> Inventory<MODE> {
         pair: patch::Paired,
         length: f64,
     ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
-        let patch = pair.patch;
+        let mut patch = pair.patch;
         if self.cells.len() != pair.cost.global_cells
             || self.faces.len() != pair.cost.global_faces
             || self.incident.len() != patch.faces.len()
@@ -516,9 +537,20 @@ impl<const MODE: u8> Inventory<MODE> {
         {
             return Err("incomplete drift metric inventory".into());
         }
-        for (c, rows) in self.cells.iter_mut().zip(self.incidence) {
-            c.incidences = rows;
+        if MODE == OWNED {
+            owned::adopt(&mut self.cells, &mut patch, &self.incident, &self.faces)?;
+        } else {
+            for (c, rows) in self.cells.iter_mut().zip(self.incidence) {
+                c.incidences = rows;
+            }
         }
+        let mut storage = [0, 0, 0, std::mem::size_of::<FaceIncidence3>()];
+        for cell in &self.cells {
+            storage[0] += usize::from(!cell.incidences.is_empty());
+            storage[1] += cell.incidences.len();
+            storage[2] += cell.incidences.capacity();
+        }
+        self.report.incidence_storage = storage;
         if MODE != FULL {
             // Ordered metric equality and mutual fan digests have already
             // been checked. Move the owned polygons, avoiding a second copy.
@@ -541,14 +573,23 @@ impl<const MODE: u8> Inventory<MODE> {
         } else {
             self.faces.len()
         };
-        let geometry = mesh(publish_metrics(
-            patch.domain,
-            self.cells,
-            self.faces,
-            length,
-            self.quality,
-            MODE != FULL,
-        ))?;
+        let geometry = if MODE == OWNED {
+            mesh(publish_checked_cells(
+                patch.domain,
+                self.cells,
+                self.faces,
+                self.quality,
+            ))?
+        } else {
+            mesh(publish_metrics(
+                patch.domain,
+                self.cells,
+                self.faces,
+                length,
+                self.quality,
+                MODE != FULL,
+            ))?
+        };
         Ok((
             SupportedGeometry3 {
                 geometry,
@@ -591,7 +632,7 @@ impl patch::Paired {
         }
         for (tile, placement) in owners.chunks(TILE).enumerate() {
             let start = tile * TILE;
-            let grouped = (MODE == BLOCKS).then(|| blocks::Tile::new(start, placement));
+            let grouped = grouped(MODE).then(|| blocks::Tile::new(start, placement));
             let placement = grouped
                 .as_ref()
                 .map_or(placement, |tile| tile.ranks.as_slice());
@@ -602,7 +643,7 @@ impl patch::Paired {
                 layout.exchange(placement, &|slot| {
                     let pin = pins.get(slot).ok_or("bad paired publication slot")?;
                     let packet = if let Some(group) = &grouped {
-                        group.record(&self, cut.rank, slot)?
+                        group.record::<MODE>(&self, cut.rank, slot)?
                     } else {
                         self.record::<MODE>(start + slot)?
                     };

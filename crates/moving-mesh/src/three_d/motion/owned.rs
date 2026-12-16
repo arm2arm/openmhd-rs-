@@ -57,7 +57,7 @@ impl MotionRates3 {
         let mut ordinals = Vec::with_capacity(incident.len() + assigned.len());
         for (slot, &i) in ids.iter().enumerate() {
             cut.cells[i] = slot as u32;
-            for inc in &g.cells()[i].incidences {
+            for inc in g.cells()[i].checked_incidences()? {
                 let j = inc.face as usize;
                 if cut.faces[j] == MISSING {
                     cut.faces[j] = ordinals.len() as u32;
@@ -81,14 +81,23 @@ impl MotionRates3 {
             let r = &g.cells()[f.right.ok_or(GeometryError3::InvalidDomain)? as usize];
             // Use precisely the same lifted negative incidence as the dense
             // kernel, including when both incidences belong to the same cell.
-            let inc = r
-                .incidences
-                .iter()
-                .find(|inc| inc.sign < 0 && inc.face as usize == j)
-                .ok_or(GeometryError3::InvalidLocalIndex)?;
+            let shift = if r.incidences.is_empty() {
+                crate::three_d::oracle::right_shift(
+                    l.generator,
+                    r.generator,
+                    f.right_wrapped_image,
+                    g.domain().width,
+                )?
+            } else {
+                r.checked_incidences()?
+                    .iter()
+                    .find(|inc| inc.sign < 0 && inc.face as usize == j)
+                    .ok_or(GeometryError3::InvalidLocalIndex)?
+                    .chart_translation
+            };
             face_rate(
                 f,
-                scale(inc.chart_translation, -1.),
+                scale(shift, -1.),
                 Some((w[&l.generator.id], w[&r.generator.id])),
                 [0.; 3],
             )

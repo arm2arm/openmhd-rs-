@@ -73,7 +73,7 @@ impl ValidatedGeometry3 {
             ));
         }
         let adjacent = cell
-            .incidences
+            .checked_incidences()?
             .iter()
             .filter_map(|inc| inc.neighbour.map(|v| v.0))
             .collect::<BTreeSet<_>>();

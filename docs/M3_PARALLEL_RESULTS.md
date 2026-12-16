@@ -231,6 +231,17 @@ payload matched. Gas traffic fell another 4.5%. The single timing
 pair and peak resident memory showed little change. Surface and cell
 records are still replicated, including at the synchronization point.
 
+## Retaining cell incidences on their owners
+
+[Owner incidence storage](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_INCIDENCES.md)
+reduced the allocated list entries at the first 8³ close on eight
+ranks from 92,160 to 11,520. Each rank still stores
+all scalar surface metrics and a second adjacency for operator
+stencils. Application receives rose by 917,504 bytes
+(0.31%) over 16 ticks. The five paired histories, pending restart,
+rollback and independent periodic motion checks passed on REANA.
+Use matched nodes for any wall-time or process-memory claim.
+
 ## Publishing the geometry of each drift
 
 [Grouping measurements by MPI owner](../benchmarks/m4/moving-bins/owners/scaling/compact/RANK_DRIFT_METRICS.md) cut the received metric payload
@@ -395,16 +406,17 @@ the two-node gas check reproduced their reference payloads.
 M3 has one open roadmap item covering several code paths. The current
 solver distributes cell clipping, shared-face work and many field
 operations. On the [irregular Lloyd fixture](../benchmarks/m4/moving-bins/owners/geometry/README.md)
-all ranks still reconstruct the full accepted periodic geometry. Peak
-storage for that geometry grows with the global cell count even
-when the number of cells advanced by a rank stays constant.
+the owner-incidence path keeps each full cell fan on its owner.
+All ranks still reconstruct the ordered surface metrics and the
+operator adjacency. Their storage grows with the global cell count
+even at constant cells per rank.
 
 | Work that can proceed alongside M2 | Remaining dependency | Evidence needed |
 | --- | --- | --- |
 | Measure the separate costs of site discovery, geometry reconstruction, ordered sums, synchronized state and rollback | Existing irregular and switching-wave fixtures | Record resident cells, support records, halo sizes, peak bytes, bytes received and time per phase for each rank. Separate setup, advance and output. |
 | Use [distributed site discovery](../benchmarks/m4/moving-bins/owners/scaling/compact/PAIRED_SITES.md) in the accepted moving step. Build the next operator rows from owned cells, incident faces and stencil neighbours | Bound the search before dropping any site. Include periodic images, touching bisectors, zero-area contacts and vertex supports. | Compare every owned cell, orientation, paired face, moment and stencil with the complete [geometry oracle](../crates/moving-mesh/src/three_d/oracle/certified.rs). Test incomplete, stale and misrouted records. |
 | Keep the synchronized parent and operators on their owners through window closure | [Local rollback](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_ROLLBACK.md) already stores the backup on the opening owners. Rebuild subscriptions for the next accepted cut. Preserve stable IDs, winding, pending registers, timestep bins and magnetic rows. | Reject a corrupt packet collectively before commit, recover the original parent and compare the retry with serial. Exercise an idle rank and migration. |
-| Reduce remaining global gathers | The [synchronized predictor](../crates/mhd-vector-pot/src/moving3/local_steps/moving/owned/predict.rs) still assembles the full parent. The [single-writer route](../crates/mhd-vector-pot/src/moving3/local_steps/moving/owned/output.rs) already isolates native output. | Reproduce ordered totals, face exchanges, gauge and divergence, including restart on a different partition. Keep checkpoint output separate from the timed evolution. |
+| Reduce remaining global gathers | The [owner predictor](../crates/mhd-vector-pot/src/moving3/local_steps/moving/owned/predict/synchronized.rs) restricts the gas during irregular closes. Common steps, generator velocities and native state recovery still require global data. The [single-writer route](../crates/mhd-vector-pot/src/moving3/local_steps/moving/owned/output.rs) already isolates native output. | Reproduce ordered totals, face exchanges, gauge and divergence, including restart on a different partition. Keep checkpoint output separate from the timed evolution. |
 | Repeat matched strong and weak scaling across nodes | One integrated executable with the preceding changes | Compare serial, MPI and hybrid layouts on the same fixtures, then increase problem size at fixed cells per worker. Report max-rank memory and repeated timings alongside scientific agreement. |
 
 M2 can continue its physical convergence runs on fixed source revisions

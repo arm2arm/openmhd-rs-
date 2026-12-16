@@ -49,6 +49,7 @@ enum Fault {
     TensorMissing,
     BlockFinite,
     BlockMissing,
+    BlockSurface,
     RateOrder,
     RateTick,
     RateValue,
@@ -357,20 +358,37 @@ impl Layout for Check<'_> {
         if self.rank() == 1 {
             let fault = self.fault.get();
             const BLOCKS: u64 = 0x564f_524f_434c_000e;
-            if matches!(fault, Fault::BlockFinite | Fault::BlockMissing) {
+            const OWNED: u64 = 0x564f_524f_434c_000f;
+            if matches!(
+                fault,
+                Fault::BlockFinite | Fault::BlockMissing | Fault::BlockSurface
+            ) {
                 for (row, &producer) in rows.iter_mut().zip(owners) {
                     if producer == self.rank() {
                         continue;
                     }
-                    if let Ok(payload) = mhd_io::unseal(row, BLOCKS) {
+                    let tag = if mhd_io::unseal(row, OWNED).is_ok() {
+                        OWNED
+                    } else {
+                        BLOCKS
+                    };
+                    if let Ok(payload) = mhd_io::unseal(row, tag) {
                         if fault == Fault::BlockMissing {
                             row.clear();
                         } else {
                             // Change a low bit in the first volume after the
                             // generation, origin, owner, count and cost fields.
                             let mut body = payload.to_vec();
-                            body[128] ^= 1;
-                            *row = mhd_io::seal(BLOCKS, &body);
+                            let offset = if fault == Fault::BlockSurface {
+                                // Skip volume, centroid, the optional lower half
+                                // of the second moment and the measured radius.
+                                let lower = if body[128 + 32] == 0 { 24 } else { 0 };
+                                128 + 89 + lower
+                            } else {
+                                128
+                            };
+                            body[offset] ^= 1;
+                            *row = mhd_io::seal(tag, &body);
                         }
                         self.fault.set(Fault::None);
                         break;
@@ -815,6 +833,7 @@ enum ClosingRoute {
     Curl,
     Tensors,
     Blocks,
+    Incidences,
 }
 
 fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
@@ -828,7 +847,8 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
     let inputs = route >= ClosingRoute::Inputs;
     let curl = route >= ClosingRoute::Curl;
     let tensors = route >= ClosingRoute::Tensors;
-    let blocks = route == ClosingRoute::Blocks;
+    let blocks = route >= ClosingRoute::Blocks;
+    let incidences = route == ClosingRoute::Incidences;
     let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
     let tag = b"lloyd-close-faults";
     let enter = |image: &[u8]| -> Result<_> {
@@ -836,7 +856,9 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
             .0
             .distribute_partitioned_gas(layout, None)?
             .with_owner_rollback::<true>()?;
-        let enabled = if blocks {
+        let enabled = if incidences {
+            run.enable_owner_incidences()?
+        } else if blocks {
             run.enable_rank_drift_metrics()?
         } else if tensors {
             run.enable_owner_close_tensors()?
@@ -1076,6 +1098,7 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
     .chain(tensors.then_some(Fault::TensorMissing))
     .chain(blocks.then_some(Fault::BlockFinite))
     .chain(blocks.then_some(Fault::BlockMissing))
+    .chain(incidences.then_some(Fault::BlockSurface))
     .chain(inputs.then_some(Fault::ClosedScalar))
     .chain(inputs.then_some(Fault::ClosedVector))
     .chain(close_field.then_some(Fault::ClosedField))
@@ -1121,6 +1144,9 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
             "TENSORFAULTS {} finite missing rollback retry common flux",
             layout.rank()
         );
+    }
+    if incidences {
+        println!("SIDEFAULTS {} surface rollback retry", layout.rank());
     }
     if blocks {
         println!(
@@ -1434,6 +1460,7 @@ fn main() {
             | "owner-close-curl"
             | "owner-close-tensors"
             | "rank-drift-metrics"
+            | "owner-incidences"
     ) {
         direct.with_peer_halos()
     } else {
@@ -1452,7 +1479,10 @@ fn main() {
             direct
         },
         fault: Cell::new(Fault::None),
-        test_tensors: matches!(case.as_str(), "owner-close-tensors" | "rank-drift-metrics"),
+        test_tensors: matches!(
+            case.as_str(),
+            "owner-close-tensors" | "rank-drift-metrics" | "owner-incidences"
+        ),
     };
     let run = || -> Result<()> {
         layout.agree(case.as_bytes())?;
@@ -1463,6 +1493,7 @@ fn main() {
             "sync-rows" => check_synchronized(&layout),
             "owner-close-inputs" if !relays => check_lloyd_close(&layout,ClosingRoute::Inputs),
             "owner-close-curl" if !relays => check_lloyd_close(&layout,ClosingRoute::Curl),
+            "owner-incidences" if !relays => check_lloyd_close(&layout,ClosingRoute::Incidences),
             "rank-drift-metrics" if !relays => check_lloyd_close(&layout,ClosingRoute::Blocks),
             "owner-close-tensors" if !relays => check_lloyd_close(&layout,ClosingRoute::Tensors),
             "lloyd-close" if !relays => check_lloyd_close(&layout,ClosingRoute::Lloyd),
@@ -1480,7 +1511,7 @@ fn main() {
             "potential" => check_fits(&layout, true, true),
             "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix, direct owner-close-field, direct owner-close-inputs, direct owner-close-curl, direct owner-close-tensors, direct rank-drift-metrics or direct peers".into()),
+            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix, direct owner-close-field, direct owner-close-inputs, direct owner-close-curl, direct owner-close-tensors, direct rank-drift-metrics, direct owner-incidences or direct peers".into()),
         }
     };
     if let Err(e) = run() {

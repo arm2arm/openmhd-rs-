@@ -966,6 +966,7 @@ enum ClosingCut {
     Curl,
     Tensors,
     RankMetrics,
+    OwnerIncidences,
 }
 #[test]
 fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Result<()> {
@@ -1025,6 +1026,11 @@ fn closing_tensors_reopen_and_rebuild_a_common_clock() -> Result<()> {
 #[test]
 fn rank_drift_blocks_preserve_mixed_and_common_clocks() -> Result<()> {
     check_closing_cut(ClosingCut::RankMetrics)
+}
+
+#[test]
+fn owner_incidences_preserve_mixed_and_common_clocks() -> Result<()> {
+    check_closing_cut(ClosingCut::OwnerIncidences)
 }
 
 // Each cut starts from its own restored parent. Only the serial expectations
@@ -1120,6 +1126,7 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
         ClosingCut::Curl => run.enable_owner_close_curl(),
         ClosingCut::Tensors => run.enable_owner_close_tensors(),
         ClosingCut::RankMetrics => run.enable_rank_drift_metrics(),
+        ClosingCut::OwnerIncidences => run.enable_owner_incidences(),
     };
     assert!(enable(&mut run)?);
     let mut windows = 0;
@@ -1129,7 +1136,7 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
         assert_eq!(step, expected.step);
         assert_eq!(
             p.drift_assembly.as_ref().and_then(|a| a.metric_blocks),
-            (cut == ClosingCut::RankMetrics).then_some([1, 0, 0, 0])
+            (cut >= ClosingCut::RankMetrics).then_some([1, 0, 0, 0])
         );
         assert!(p.incident_supports);
         assert_eq!(p.support_faces, p.sweep_faces);

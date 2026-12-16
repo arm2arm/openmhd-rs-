@@ -60,12 +60,12 @@ impl ValidatedGeometry3 {
         &self,
         owner: CellRef3,
     ) -> Result<impl ExactSizeIterator<Item = OrientedFace3<'_>>, GeometryError3> {
-        let cell = self.cell(owner)?;
+        let incidences = self.cell(owner)?.checked_incidences()?;
         // Never expose a partial volume fan as a valid surface integral.
-        for incidence in &cell.incidences {
+        for incidence in incidences {
             self.faces()[incidence.face as usize].checked_polygon()?;
         }
-        Ok(cell.incidences.iter().map(move |incidence| OrientedFace3 {
+        Ok(incidences.iter().map(move |incidence| OrientedFace3 {
             handle: FaceRef3 {
                 epoch: self.epoch(),
                 index: incidence.face,

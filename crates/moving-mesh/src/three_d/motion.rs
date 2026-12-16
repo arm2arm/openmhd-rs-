@@ -233,7 +233,10 @@ pub fn prescribed_motion_rates3(
     // geometry, including the full box span on a periodic self-face.
     let mut separations = vec![[0.0; 3]; geometry.faces().len()];
     for cell in geometry.cells() {
-        for inc in &cell.incidences {
+        for inc in cell
+            .checked_incidences()
+            .map_err(|_| MotionRateError3::Unrepresentable("missing cell incidences"))?
+        {
             if inc.sign < 0 {
                 separations[inc.face as usize] = scale(inc.chart_translation, -1.0);
             }

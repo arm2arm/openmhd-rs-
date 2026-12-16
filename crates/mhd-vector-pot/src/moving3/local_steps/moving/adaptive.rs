@@ -263,7 +263,7 @@ impl AdaptiveSteps3 {
                 let c = g.cell(g.cell_by_id(id).ok_or("lost adaptation candidate")?)?;
                 blocked.insert(id);
                 blocked.extend(
-                    c.incidences
+                    c.checked_incidences()?
                         .iter()
                         .filter_map(|inc| inc.neighbour.map(|n| n.0)),
                 );

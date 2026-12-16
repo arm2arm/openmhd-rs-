@@ -59,6 +59,7 @@ impl HalfSpaceOracle3 {
         let mut support = LocalSupport3 {
             planes: Vec::with_capacity(rows.len()),
             translations: Vec::with_capacity(rows.len()),
+            ..Default::default()
         };
         for (face, planes) in rows {
             if faces.last().is_some_and(|last| last.key == face.key) {

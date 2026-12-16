@@ -34,7 +34,12 @@ impl Tile {
         }
     }
 
-    pub(super) fn record(&self, pair: &patch::Paired, rank: usize, slot: usize) -> Wire<Vec<u8>> {
+    pub(super) fn record<const MODE: u8>(
+        &self,
+        pair: &patch::Paired,
+        rank: usize,
+        slot: usize,
+    ) -> Wire<Vec<u8>> {
         if self.ranks.get(slot) != Some(&rank) {
             return Err("wrong drift block producer".into());
         }
@@ -53,16 +58,30 @@ impl Tile {
         out.usize(self.start);
         out.usize(rank);
         out.usize(ids.len());
-        summary(
+        let mut charge = summary(
             pair.charges
                 .get(range.clone())
                 .ok_or("missing drift charges")?,
-        )?
-        .write(&mut out);
-        for (s, &index) in range.zip(ids) {
-            pair.write_cell::<BLOCKS>(&mut out, index, s)?;
+        )?;
+        if MODE == OWNED {
+            // Maxima are idempotent. Include the rank-wide shared closure
+            // in each tile it contributes to, even on disjoint owner cuts.
+            for (peak, x) in charge
+                .closure
+                .iter_mut()
+                .zip(pair.patch.support.shared_closure)
+            {
+                if !(0.0..=1e-10).contains(&x) {
+                    return Err("invalid owner closure".into());
+                }
+                *peak = peak.max(x);
+            }
         }
-        Ok(seal(tag(BLOCKS), &out.finish()))
+        charge.write(&mut out);
+        for (s, &index) in range.zip(ids) {
+            pair.write_cell::<MODE>(&mut out, index, s)?;
+        }
+        Ok(seal(tag(MODE), &out.finish()))
     }
 
     pub(super) fn decode<const MODE: u8>(
@@ -73,12 +92,12 @@ impl Tile {
         patch: &LocalSupportedGeometry3,
         cut: SupportCut<'_>,
     ) -> Wire<()> {
-        if MODE != BLOCKS || self.start != state.cells.len() || packets.len() != self.ranks.len() {
+        if !grouped(MODE) || self.start != state.cells.len() || packets.len() != self.ranks.len() {
             return Err("incomplete or misplaced drift blocks".into());
         }
         let mut readers = Vec::with_capacity(packets.len());
         for (slot, (packet, &rank)) in packets.iter().zip(&self.ranks).enumerate() {
-            let mut input = Decoder::new(unseal(packet, tag(BLOCKS))?);
+            let mut input = Decoder::new(unseal(packet, tag(MODE))?);
             let n = self.groups[slot].len();
             if input.bytes()? != patch.generation
                 || input.usize()? != self.start
@@ -171,8 +190,8 @@ mod tests {
             .paired(&[41; 32], &owners, 0, &layout, None, false)?
             .unwrap();
         let tile = Tile::new(0, &owners);
-        let packet = tile.record(&pair, 0, 0)?;
-        assert!(tile.record(&pair, 1, 0).is_err());
+        let packet = tile.record::<BLOCKS>(&pair, 0, 0)?;
+        assert!(tile.record::<BLOCKS>(&pair, 1, 0).is_err());
         let decode = |rows: &[Vec<u8>]| {
             tile.decode(
                 &mut Inventory::<BLOCKS>::new(&pair, (8, false)),

@@ -115,6 +115,9 @@ class OwnerComparison:
         for n, r, w in PAIRS:
             yield f"trial-n{n}-r{r}-t{w}", f"prior-n{n}-r{r}-t{w}"
 
+    def history_record(self, label):
+        return without_timing(self.cases[label])
+
     def test_earlier_mpich_states(self):
         for label, size in [("serial-n4-r1-t1", 11214), ("prefix-n4-r2-t1", 180598),
                             ("serial-n8-r1-t1", 86478)]:
@@ -126,6 +129,6 @@ class OwnerComparison:
         # peaks, deliveries and charged bytes after checking both build identities.
         for old_label, new_label in self.history_pairs():
             old = without_timing(self.earlier[old_label])
-            new = without_timing(self.cases[new_label])
+            new = self.history_record(new_label)
             old["case"] = new["case"]
             images.histories(old, new)
