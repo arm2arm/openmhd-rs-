@@ -70,6 +70,11 @@ by a further 17.1% on the 16³ geometry sample and 4.5% on the
 memory were similar. Distributing the remaining surface and cell
 measurements and the synchronized state is still necessary.
 
+[Lloyd window closure](../benchmarks/m4/moving-bins/owners/scaling/compact/LLOYD_CLOSE.md)
+saved 346,068 received bytes per irregular 4³ gas run. The two-node
+median changed from 12.314 to 12.399 seconds. All four ranks rolled back
+after six injected faults. The synchronized state remains replicated.
+
 [Ordered cell checks](../benchmarks/m4/moving-bins/owners/scaling/compact/CLIP_REVIEW.md)
 reduced traffic another 12.2% in the 16³ drift, taking it below
 complete-coordinate clipping for that case. The 4³ gas comparison

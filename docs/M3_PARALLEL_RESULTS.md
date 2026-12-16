@@ -231,6 +231,18 @@ payload matched. Gas traffic fell another 4.5%. The single timing
 pair and peak resident memory showed little change. Surface and cell
 records are still replicated, including at the synchronization point.
 
+## Flux ownership when a Lloyd window closes
+
+[One writer verifies the final fluxes](../benchmarks/m4/moving-bins/owners/scaling/compact/LLOYD_CLOSE.md)
+on the optional irregular 4³ gas path. Over four synchronized
+windows, measured application bytes fell from 18,514,408 to
+18,168,340. The four-pair medians were 12.004 and 12.066 seconds
+on one node, and 12.314 and 12.399 seconds on two nodes.
+All eight pairs produced identical native files. Damage to one
+recipient caused all four ranks to reject and restore the accepted
+state in six tests. Rank zero still assembles the full ordered
+witness, and every rank still stores the synchronized cells.
+
 ## Ordered cell checks on two nodes
 
 [Checking cell summaries on one rank per group](../benchmarks/m4/moving-bins/owners/scaling/compact/CLIP_REVIEW.md)
