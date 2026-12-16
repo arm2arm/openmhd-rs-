@@ -139,12 +139,15 @@ class SlurmRates(unittest.TestCase):
         observations = {}
         for case in [
                 (5606, 1, 4, 5574, "26262707aa8cf16564a413db21cf3cf983540271a572dc3d176d788b0c47b28c"),
-                (5607, 2, 4, 5575, "8abb8694cfbc5acdb106207191ac4e45e46204dffa17c5b83a7b23a013b45db8")]:
+                (5607, 2, 4, 5575, "8abb8694cfbc5acdb106207191ac4e45e46204dffa17c5b83a7b23a013b45db8"),
+                (5613, 1, 8, 5576, "096db1f1c2892b5156c41ca044fd4db6cedc0a3deea138d2e5a5c21ae1fceb2b"),
+                (5614, 2, 8, 5578, "af67ace26ed7f5580122237615b15a47329b72994b03b48e20b42888b0b78cf0")]:
             with self.subTest(job=case[0]):
                 result = self.check_run(*case)
                 self.assertEqual(result, observations.setdefault(case[2], result))
-        self.assertEqual(set(observations), {4})
+        self.assertEqual(set(observations), {4, 8})
         self.assertEqual(observations[4][2], [166656, 10800, 14848])
+        self.assertEqual(observations[8][2], [1333248, 10800, 108032])
 
 
 if __name__ == "__main__":
