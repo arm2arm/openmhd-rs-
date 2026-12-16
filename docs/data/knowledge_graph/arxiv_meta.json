@@ -514,5 +514,62 @@
   "published": "2002-06-22",
   "journal_ref": "Mon.Not.Roy.Astron.Soc.339:289,2003",
   "doi": "10.1046/j.1365-8711.2003.06206.x"
+ },
+ "1501.05431": {
+  "title": "Global simulations of protoplanetary disks with ohmic resistivity and ambipolar diffusion",
+  "authors": [
+   "Oliver Gressel",
+   "Neal J. Turner",
+   "Richard P. Nelson",
+   "Colin P. McNally"
+  ],
+  "published": "2015-01-22",
+  "journal_ref": null,
+  "doi": "10.1088/0004-637X/801/2/84"
+ },
+ "2005.03431": {
+  "title": "Global Hydromagnetic Simulations of Protoplanetary Disks with Stellar Irradiation and Simplified Thermochemistry",
+  "authors": [
+   "Oliver Gressel",
+   "Jon P. Ramsey",
+   "Christian Brinch",
+   "Richard P. Nelson",
+   "Neal J. Turner",
+   "Simon Bruderer"
+  ],
+  "published": "2020-05-07",
+  "journal_ref": null,
+  "doi": "10.3847/1538-4357/ab91b7"
+ },
+ "2506.10812": {
+  "title": "Self-gravity in thin protoplanetary discs: 1. The smoothing-length approximation versus the exact self-gravity kernel",
+  "authors": [
+   "S. Rendon Restrepo",
+   "T. Rometsch",
+   "U. Ziegler",
+   "O. Gressel"
+  ],
+  "published": "2025-06-12",
+  "journal_ref": null,
+  "doi": "10.1051/0004-6361/202555989"
+ },
+ "2603.23317": {
+  "title": "Formation of spirals in early stage protoplanetary discs",
+  "authors": [
+   "Marc Van den Bossche",
+   "Oliver Gressel"
+  ],
+  "published": "2026-03-24",
+  "journal_ref": null,
+  "doi": "10.1051/0004-6361/202557851"
+ },
+ "2605.13461": {
+  "title": "Self-gravity in thin protoplanetary discs: 2. Numerical convergence solved and revealing the overestimation in mass of formed planets with softening",
+  "authors": [
+   "S. Rendon Restrepo"
+  ],
+  "published": "2026-05-13",
+  "journal_ref": null,
+  "doi": "10.1051/0004-6361/202660974"
  }
 }

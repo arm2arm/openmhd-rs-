@@ -39,13 +39,13 @@ ACCEPT_AT = {e["key"]: e["time"] for e in events() if e.get("key")}
 ROW_COLOR = {"M0": INK, "M1": AREA_LIGHT["fv"], "Infra": AREA_LIGHT["std"], "M2": AREA_LIGHT["geom"],
              "M3": AREA_LIGHT["std"], "M4": AREA_LIGHT["fv"], "M6": INK2, "G": AREA_LIGHT["grav"], "C": INK2}
 GROUP_TITLE = {"M0": "M0 · specification", "M1": "M1 · 2.5D reference", "Infra": "Reproducibility",
-               "M2": "M2 · 3D moving mesh", "M3": "M3 · parallel", "M4": "M4 · individual steps", "M6": "M6 · disc physics", "G": "G · gravity & galaxies", "C": "C · cosmology"}
+               "M2": "M2 · 3D moving mesh", "M3": "M3 · parallel", "M4": "M4 · clocks & adaptation", "M6": "M6 · disc physics", "G": "G · gravity & galaxies", "C": "C · cosmology"}
 works = {w["id"]: w for w in data["works"]}
 
-W, H = 18.0, 30.7
+W, H = 18.0, 34.1
 fig = plt.figure(figsize=(W, H), dpi=140, facecolor=SURF)
 L, R = 0.205, 0.672
-heights = [("E", 3.9), ("A", 2.7), ("B", 1.1), ("C", 13.25), ("D", 3.0)]
+heights = [("E", 5.5), ("A", 2.7), ("B", 1.1), ("C", 15.05), ("D", 3.0)]
 TITLE_IN, GAP_IN, TOP_IN = 0.62, 0.30, 1.25
 y = H - TOP_IN
 axes = {}

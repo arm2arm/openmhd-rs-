@@ -144,6 +144,13 @@ td .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; ma
 figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 figure img, figure video { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
 figcaption { font-size: 13px; color: var(--ink-2); }
+.milestones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 12px 26px; margin: 15px 0 22px; }
+.milestone { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; align-items: baseline; font-size: 14px; }
+.milestone b { font: 500 13px var(--mono); color: var(--ink-2); }
+.milestone progress { grid-column: 1 / -1; width: 100%; height: 7px; border: 0; border-radius: 4px; background: var(--grid); accent-color: var(--a-movmesh); }
+.milestone progress::-webkit-progress-bar { background: var(--grid); border-radius: 4px; }
+.milestone progress::-webkit-progress-value { background: var(--a-movmesh); border-radius: 4px; }
+.milestone progress::-moz-progress-bar { background: var(--a-movmesh); border-radius: 4px; }
 .method { columns: 2 320px; column-gap: 32px; font-size: 14px; color: var(--ink-2); }
 .method p { margin-bottom: 10px; break-inside: avoid; }
 .method b { color: var(--ink); font-weight: 600; }
@@ -157,7 +164,7 @@ figcaption { font-size: 13px; color: var(--ink-2); }
     <h1>What OpenMHD-RS is built on</h1>
     <p class="lede">Explore the sources behind the Rust code from 3 November to __SNAP_DATE__. Drag the time slider or press Play to watch the literature arrive with the code.</p>
     <div class="facts" id="facts"></div>
-    <nav aria-label="Record sections"><a href="#results">Recent results</a> · <a href="#map-h">Implementation map</a> · <a href="#table-h">Bibliography</a> · <a href="#media-h">Figures and movie</a></nav>
+    <nav aria-label="Record sections"><a href="#results">Roadmap and results</a> · <a href="#map-h">Implementation map</a> · <a href="#table-h">Bibliography</a> · <a href="#media-h">Figures and movie</a></nav>
   </header>
 
   <section class="panel" id="explorer" aria-labelledby="explorer-h">
@@ -189,17 +196,19 @@ figcaption { font-size: 13px; color: var(--ink-2); }
 
   <section class="panel" id="results" aria-labelledby="results-h">
     <div class="panel-head">
-      <h2 id="results-h">Results from 12–13 December</h2>
-      <p class="sub">The source snapshot closes on 12 December. The measurements also include later runs, with their own source revisions in the report.</p>
+      <h2 id="results-h">Roadmap · __SNAP_DATE__</h2>
+      <p class="sub">The solver and release milestones M0–M5 have <b>__CORE__</b> checks complete. The <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/docs/ROADMAP.md">full roadmap</a> has <b>__ALL__</b>. Each check counts once. Their scientific scope and remaining effort vary.</p>
     </div>
+    <div class="milestones">__MILESTONES__</div>
     <div class="method">
-      <p><b>3D magnetohydrodynamics.</b> One 28-case REANA campaign recovered all six failed checks with an opt-in method for regular fixed and rigidly translating grids. Deforming grids remain open.</p>
-      <p><b>Time integration.</b> Prescribed two-level clocks showed magnetic orders of 2.01–2.02. Both initial fluid-selected schedules retried steps. After reserving ⅛ of each starting CFL limit, both 16³ repeats passed without retries to t = 1/64.</p>
-      <p><b>Parallel execution.</b> Four small synchronized 3D restarts matched serial bytes after a switch from 96 MPI ranks to 8 ranks with 12 threads each. The cell state remains replicated.</p>
+      <p><b>Moving 3D MHD.</b> Both deforming waves preserved the constant gauge and magnetic mean through 92 of 128 windows in three frames. The magnetic errors on the 8³ mesh were still about 69% of the perturbation amplitude. <a href="https://github.com/arm2arm/openmhd-rs-/tree/__SRC__/tests/reference/m2c_oblique_wave/b01-errors-w92-20261216">Wave measurements</a></p>
+      <p><b>Individual timesteps.</b> The registered 27-cell paths carry pending gas transfers through neighbour changes. Longer nonlinear sequences with gravity and refinement remain open. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/m4/topology-clocks/RESULTS.md">Topology and clocks</a></p>
+      <p><b>Parallel execution.</b> Five comparisons matched the serial trajectory. On 8³ with eight ranks, routing face covariances saved 1.60% of received application bytes. Each rank still holds a global geometry catalogue. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/docs/M3_PARALLEL_RESULTS.md">MPI results</a></p>
+      <p><b>Protoplanetary discs.</b> The literature now includes global disc models and thin-disc gravity studies. The local shearing sheet and vertically stratified gas and dust tests are planned. <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/docs/galaxy/M6_DISC_METHODS.md">M6 source review</a></p>
       <p><b><a href="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html#encounter">Galaxy merger movie and results</a>.</b> Two 10,000-cell disks in live halos met the sampled coalescence criterion at 7.70 Gyr. By 10 Gyr the strongest off-center gas concentration held 1.15% of the gas in a 2 kpc aperture. The isolated disk also contracted substantially. This experiment uses planar isothermal gas and no stars.</p>
-      <p><b>Self-gravity.</b> The planar 50 Mpc/h box reached redshift zero with 4,918 moving gas cells and 4,096 dark matter particles. A separate 64³ particle test compared TreePM forces across ranks. A 3D gas and dark matter evolution remains a target.</p>
+      <p><b>Self-gravity.</b> A 50 Mpc/h planar test reached redshift zero with 4,918 moving gas cells and 4,096 dark matter particles. The <a href="https://github.com/arm2arm/openmhd-rs-/blob/__SRC__/benchmarks/cosmology/coupled-box/RESULTS.md">3D controls</a> used fixed comoving gas sites and one clock. A fully adaptive 64³ gas and 64³ particle run remains open.</p>
     </div>
-    <a href="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html#december-2026">Read the progress report and see the simulations →</a>
+    <a href="https://arm2arm.github.io/blog/openmhd-rs-development-progress-report.html#december-16">Read the progress report and see the simulations →</a>
   </section>
 
   <section class="panel" aria-labelledby="growth-h">
@@ -288,7 +297,7 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   const nNamed = D.works.length - nCited;
   const nAccepted = D.events.filter(e => e[1] === "accept").length;
   const facts = document.getElementById("facts");
-  [[nCited, "cited works"], [nNamed, "named classic methods"], [fmt(locNow), "lines of Rust"], [fmt(D.nCommits), "commits"], [nAccepted, "accepted milestones"]]
+  [[nCited, "cited works"], [nNamed, "named classic methods"], [fmt(locNow), "lines of Rust"], [fmt(D.nCommits), "commits"], [D.components.length, "components"], [nAccepted, "scoped acceptances"]]
     .forEach(([v, l]) => { const s = document.createElement("span"); const b = document.createElement("b"); b.textContent = v; s.append(b, " " + l); facts.append(s); });
   const snap = document.createElement("span");
   snap.className = "mono";
@@ -651,7 +660,7 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   locLegend.append(el("span", null, "Accepted milestones: " + acc.join(" · ")));
 
   // ------------------------------------------------------------------ implementation map
-  const GROUP_TITLE = { M0: "M0 · specification", M1: "M1 · 2.5D reference", Infra: "Reproducibility", M2: "M2 · 3D moving mesh", M3: "M3 · parallel", M4: "M4 · individual steps", M6: "M6 · disc physics", G: "G · gravity & galaxies", C: "C · cosmology" };
+  const GROUP_TITLE = { M0: "M0 · specification", M1: "M1 · 2.5D reference", Infra: "Reproducibility", M2: "M2 · 3D moving mesh", M3: "M3 · parallel", M4: "M4 · clocks & adaptation", M6: "M6 · disc physics", G: "G · gravity & galaxies", C: "C · cosmology" };
   const GROUP_COL = { M0: "var(--ink)", M1: "var(--a-fv)", Infra: "var(--a-std)", M2: "var(--a-geom)", M3: "var(--a-std)", M4: "var(--a-fv)", M6: "var(--ink-3)", G: "var(--a-grav)", C: "var(--ink-3)" };
   const GW = 1160, gm = { l: 300, r: 130, t: 30, b: 34 }, ROW = 23, GAP = 30;
   let yy = gm.t;
@@ -763,7 +772,7 @@ figcaption { font-size: 13px; color: var(--ink-2); }
   // ------------------------------------------------------------------ method notes
   const method = document.getElementById("method");
   [
-    ["Snapshot. ", `The development snapshot is ${D.snapshot.slice(0, 7)} (${fmtDate(Date.parse(D.snapshotTime))}), ${D.nCommits} commits since 3 November 2026. File links point to identical copies at public revision ${D.public.slice(0, 8)}. Other paths are labelled as development copies. Frozen copies, third-party licences and the prompt log are excluded.`],
+    ["Snapshot. ", `The snapshot is ${D.snapshot.slice(0, 7)} (${fmtDate(Date.parse(D.snapshotTime))}), ${D.nCommits} commits since 3 November 2026. File links point to identical copies at public revision ${D.public.slice(0, 8)}. Frozen copies, third-party licences and the prompt log are excluded.`],
     ["Which works. ", "A work is included when the repository cites it: by arXiv identifier, DOI, ADS bibcode, a link to its text, an author–year citation, or a short source ID the specifications define (P26, TY13, SH03 and so on). Mentions that only say a method is not used (for example Dedner cleaning, Powell source terms) are not counted. Metadata for the arXiv papers was checked against the arXiv API."],
     ["Named methods. ", "Ten classic methods and benchmarks are named in the code and documents without a citation: Voronoi, Heun, HLL, Rusanov, Brio–Wu, Orszag–Tang, Lloyd, Plummer, Morton order and Neumaier summation. Their original papers are added for context and drawn hollow."],
     ["Strength. ", `The number of files that reference a work, weighted Rust source ×${D.weights.rust}, primary-source records ×${D.weights.source} (inventories of PDFs that were downloaded, hashed and read page by page) and docs, scripts and configs ×1. A method name that exists only because of one paper counts toward it (HLLD for Miyoshi & Kusano, Athena++ for Stone et al., GalIC for Yurin & Springel). The paper-* profile names count toward Springel, Mayer & Pakmor.`],
