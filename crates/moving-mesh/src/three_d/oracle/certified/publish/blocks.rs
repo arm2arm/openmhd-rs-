@@ -71,7 +71,7 @@ impl Tile {
                 .iter_mut()
                 .zip(pair.patch.support.shared_closure)
             {
-                if !x.is_finite() || x < 0. || x > 1e-10 {
+                if !(0.0..=1e-10).contains(&x) {
                     return Err("invalid owner closure".into());
                 }
                 *peak = peak.max(x);
