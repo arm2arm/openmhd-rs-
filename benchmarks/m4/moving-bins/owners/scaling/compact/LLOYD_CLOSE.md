@@ -27,6 +27,41 @@ After a compact close, `resident_parent()` returns `None`.
 Use `closed_field()` for the common time, geometry and magnetic field.
 An explicit restart reconstructs the full parent and checks its witness.
 
+## Verifying delivery against the original fluxes
+
+The writer now compares the received fluxes with the producer copies
+before constructing the restart witness. The packet checksum alone
+accepts a finite value changed before the checksum is recomputed.
+The unit control reproduces that case on a three-rank partition with
+one empty rank. The previous decoder accepts the altered block and the
+new collective check rejects it. This is a fault-injection control.
+No corruption was observed in the earlier unmodified trajectories.
+
+Each rank hashes its original sealed block, including its rank, clock
+and ownership generation. The writer subtracts the hashes of all the
+blocks it validated, including its own. The collective that decides
+whether decoding succeeded now sums 17 signed integers. One counts
+errors and sixteen carry the 16-bit words of the SHA-256 differences.
+The absolute column sums are bounded by twice the MPI rank count times
+65,535 and fit in a signed 64-bit integer. Any nonzero result rejects
+the step on all ranks. The check detects accidental disagreement and
+assumes trusted participants. It leaves the on-disk format unchanged.
+
+In the [four-rank fault run](../../../../../../tests/reference/m3_flux_delivery/f4fd13b942/)
+the writer changed a low mantissa bit in a received flux and recomputed
+the seal. Every rank rejected the step, recovered the previous parent
+and matched serial after a clean retry. The [archive replay](test_close_flux_delivery.py)
+checks all 14 unmodified trajectories against the [previous build](OWNER_CLOSE_TENSORS.md),
+including the two-to-four rank restart with 32 pending cells.
+The application byte counters are unchanged. They exclude the agreement
+and reduction collectives, whose implementations differ.
+
+Run `python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_close_flux_delivery.py -v`
+at the repository root. The [case script](../../../../../../tests/reference/m3_flux_delivery/f4fd13b942/tensor_case.py.txt)
+records the MPI layouts, thread settings and fault driver arguments.
+The writer still assembles the global face list. Distribution of
+that list remains part of M3.
+
 ## Measured communication
 
 The irregular 4³ gas fixture uses individual timesteps and four

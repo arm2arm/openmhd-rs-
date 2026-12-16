@@ -111,6 +111,10 @@ class OwnerComparison:
                         for value, bound in zip(a[16:19], (1e-12, 1e-10, 1e-9), strict=True):
                             self.assertTrue(0 <= float(value) <= bound)
 
+    def history_pairs(self):
+        for n, r, w in PAIRS:
+            yield f"trial-n{n}-r{r}-t{w}", f"prior-n{n}-r{r}-t{w}"
+
     def test_earlier_mpich_states(self):
         for label, size in [("serial-n4-r1-t1", 11214), ("prefix-n4-r2-t1", 180598),
                             ("serial-n8-r1-t1", 86478)]:
@@ -120,8 +124,8 @@ class OwnerComparison:
                                             self.current.binary), size)
         # Compare all diagnostics including projection fingerprints, prediction
         # peaks, deliveries and charged bytes after checking both build identities.
-        for n, r, w in PAIRS:
-            old = without_timing(self.earlier[f"trial-n{n}-r{r}-t{w}"])
-            new = without_timing(self.cases[f"prior-n{n}-r{r}-t{w}"])
+        for old_label, new_label in self.history_pairs():
+            old = without_timing(self.earlier[old_label])
+            new = without_timing(self.cases[new_label])
             old["case"] = new["case"]
             images.histories(old, new)
