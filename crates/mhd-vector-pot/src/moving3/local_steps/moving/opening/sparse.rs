@@ -15,6 +15,7 @@ pub(in super::super) struct Reuse {
     pub halo: [u8; 32],
     pub owner_field: bool,
     pub owner_inputs: bool,
+    local_tensors: bool,
     pub auxiliary: SmoothVelocity3,
     pub bulk: Vec3,
 }
@@ -41,7 +42,7 @@ impl Reuse {
         }
         Ok(Some(Self {
             keys: if sim.epoch.magnetic.samples().targets().is_some() {
-                if work.closing_samples != ClosingSamples::LocalCurl
+                if !work.closing_samples.local_curl()
                     || sim.epoch.magnetic.synchronized_rows().is_none()
                 {
                     return Err("unqualified local curl at synchronization".into());
@@ -58,6 +59,7 @@ impl Reuse {
             owner_field: work.field_key.is_some(),
             owner_inputs: work.field_key.is_some()
                 && work.closing_samples != ClosingSamples::Gathered,
+            local_tensors: work.closing_samples == ClosingSamples::LocalTensors,
             halo: match work.gas_halo {
                 Some(h) => h,
                 None => map.opening_hash(layout, rank, sim)?,
@@ -80,7 +82,7 @@ pub(in super::super) struct Local<'a> {
 pub(in super::super) enum Attempt {
     Mixed(Box<Trial>, f64),
     Retry(f64),
-    Common,
+    Common(Option<BTreeMap<CellId, Vec3>>),
 }
 
 fn agree<T>(layout: &dyn Exchange, x: Result<T>) -> Result<T> {
@@ -310,7 +312,9 @@ impl Local<'_> {
         if !schedule.mixed() {
             return Ok((
                 if schedule.finest == 0 {
-                    Attempt::Common
+                    // The common step needs all covariances. Keep the
+                    // already selected velocity for a single dense rebuild.
+                    Attempt::Common(self.reuse.local_tensors.then_some(velocity))
                 } else {
                     Attempt::Retry(width / f64::from(1u32 << schedule.finest))
                 },

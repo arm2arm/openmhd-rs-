@@ -233,6 +233,13 @@ records are still replicated, including at the synchronization point.
 
 ## Computing the synchronized curl on its owners
 
+[Synchronized face covariance routing](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_TENSORS.md)
+kept 7,663 of 32,488 geometry tensors at each 8³ close on eight ranks.
+Of those copies, 5,732 served the incident owners and 1,931 went to separate flux
+producers. This saved 5,122,720 received bytes over 16 ticks. The five
+paired MPICH runs, rollback checks and pending restart matched serial.
+Control for rank placement before interpreting timing or memory changes.
+
 [Five paired runs and a restart](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_CURL.md)
 verified every tick and native checkpoint on REANA. At 8³ on eight ranks,
 the synchronized curl stored 82.4% fewer face moments and built 13.3%

@@ -70,6 +70,11 @@ by a further 17.1% on the 16³ geometry sample and 4.5% on the
 memory were similar. Distributing the remaining surface and cell
 measurements and the synchronized state is still necessary.
 
+[Routing face covariances at synchronization](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_TENSORS.md)
+reduced received bytes by 11.75% on the four closing ticks and 1.60%
+over all 16 ticks at 8³ on eight ranks. All five comparisons matched
+serial. These single-workflow pairs do not establish a speedup.
+
 [The synchronized owner curl](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_CURL.md)
 passed all 15 REANA cases. At 8³ on eight ranks, the synchronized curl
 stored 82.4% fewer face moments and built 13.3% fewer quadratic fits.

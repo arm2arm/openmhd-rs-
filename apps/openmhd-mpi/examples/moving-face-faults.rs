@@ -45,6 +45,8 @@ enum Fault {
     CompactFinite,
     MotionFinite,
     RawFinite,
+    TensorFinite,
+    TensorMissing,
     RateOrder,
     RateTick,
     RateValue,
@@ -85,6 +87,7 @@ enum Fault {
 struct Check<'a> {
     real: MpiLayout<'a>,
     fault: Cell<Fault>,
+    test_tensors: bool,
 }
 
 struct ChangedPeerValue<'a, const N: usize>(Box<dyn RepeatedRows<N> + 'a>, usize);
@@ -144,6 +147,32 @@ impl Layout for Check<'_> {
     }
     fn peer_messages(&self, out: &[Vec<u8>]) -> StdResult<Vec<Vec<u8>>, String> {
         let mut input = self.real.peer_messages(out)?;
+        // The unweighted cut and a rebalanced pending cut can have
+        // different third-party producers. Select one actual recipient.
+        if self.test_tensors {
+            const TENSORS: u64 = 0x564f_524f_434c_000a;
+            let target = matches!(self.fault.get(), Fault::TensorFinite | Fault::TensorMissing)
+                .then(|| {
+                    input
+                        .iter()
+                        .position(|v| mhd_io::unseal(v, TENSORS).is_ok())
+                })
+                .flatten();
+            let candidate = target.map_or(0., |_| (self.rank() + 1) as f64);
+            let [winner] = self.real.maxima([candidate]);
+            if let Some(i) = target.filter(|_| winner == candidate) {
+                if self.fault.replace(Fault::None) == Fault::TensorMissing {
+                    input[i].clear();
+                } else {
+                    let mut body = mhd_io::unseal(&input[i], TENSORS)?.to_vec();
+                    // A finite change to the low bit of the last binary64
+                    // entry survives decoding. The receipt must reject it.
+                    let last = body.len() - 8;
+                    body[last] ^= 1;
+                    input[i] = mhd_io::seal(TENSORS, &body);
+                }
+            }
+        }
         if self.rank() == 0 {
             if let Some(i) = input.iter().position(|b| !b.is_empty()) {
                 match self.fault.get() {
@@ -749,6 +778,7 @@ enum ClosingRoute {
     Field,
     Inputs,
     Curl,
+    Tensors,
 }
 
 fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
@@ -760,7 +790,8 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
     let close_matrix = route >= ClosingRoute::Matrix;
     let close_field = route >= ClosingRoute::Field;
     let inputs = route >= ClosingRoute::Inputs;
-    let curl = route == ClosingRoute::Curl;
+    let curl = route >= ClosingRoute::Curl;
+    let tensors = route == ClosingRoute::Tensors;
     let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
     let tag = b"lloyd-close-faults";
     let enter = |image: &[u8]| -> Result<_> {
@@ -768,7 +799,9 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
             .0
             .distribute_partitioned_gas(layout, None)?
             .with_owner_rollback::<true>()?;
-        let enabled = if curl {
+        let enabled = if tensors {
+            run.enable_owner_close_tensors()?
+        } else if curl {
             run.enable_owner_close_curl()?
         } else if inputs {
             run.enable_owner_close_inputs()?
@@ -814,6 +847,21 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
         if step.event.synchronized && incident {
             if p.close_rates.is_some() != writer || p.close_gas.is_some() != owner_gas {
                 return Err("wrong Lloyd rate assembly path".into());
+            }
+            if tensors {
+                let [stored, _, imported, _] = p
+                    .drift_assembly
+                    .and_then(|a| a.flux_moments)
+                    .ok_or("missing closing tensor route")?;
+                let (_, g, _) = run.collect_closed_field()?.ok_or("no tensor geometry")?;
+                let actual = g.faces().iter().filter(|f| f.covariance().is_ok()).count();
+                let valid = stored == p.support_faces + imported
+                    && stored == actual
+                    && stored < p.sweep_global;
+                layout.agree(&[u8::from(valid)])?;
+                if !valid {
+                    return Err("unrelated face tensor retained".into());
+                }
             }
             held = p.support_faces;
             let ok = p.incident_supports
@@ -984,6 +1032,8 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
     .chain(curl.then_some(Fault::CompactFinite))
     .chain(curl.then_some(Fault::MotionFinite))
     .chain(curl.then_some(Fault::RawFinite))
+    .chain(tensors.then_some(Fault::TensorFinite))
+    .chain(tensors.then_some(Fault::TensorMissing))
     .chain(inputs.then_some(Fault::ClosedScalar))
     .chain(inputs.then_some(Fault::ClosedVector))
     .chain(close_field.then_some(Fault::ClosedField))
@@ -1011,6 +1061,24 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
         || run.checkpoint_bytes(tag)? != serial.checkpoint_bytes(tag)?
     {
         return Err("Lloyd retry differs from serial".into());
+    }
+    if tensors {
+        // Resume from the restricted close, without a file round trip.
+        let caps = vec![2_f64.powi(-21); 64];
+        serial = serial.with_cell_step_caps(caps.clone())?;
+        run.set_cell_step_caps(caps)?;
+        let next = run.advance()?;
+        if !next.event.synchronized
+            || next.event.time != serial.advance()?.event.time
+            || run.resident_parent().is_none()
+            || run.checkpoint_bytes(tag)? != serial.checkpoint_bytes(tag)?
+        {
+            return Err("tensor common-clock transition differs from serial".into());
+        }
+        println!(
+            "TENSORFAULTS {} finite missing rollback retry common",
+            layout.rank()
+        );
     }
     if curl {
         println!(
@@ -1316,6 +1384,7 @@ fn main() {
             | "owner-close-field"
             | "owner-close-inputs"
             | "owner-close-curl"
+            | "owner-close-tensors"
     ) {
         direct.with_peer_halos()
     } else {
@@ -1334,6 +1403,7 @@ fn main() {
             direct
         },
         fault: Cell::new(Fault::None),
+        test_tensors: case == "owner-close-tensors",
     };
     let run = || -> Result<()> {
         layout.agree(case.as_bytes())?;
@@ -1344,6 +1414,7 @@ fn main() {
             "sync-rows" => check_synchronized(&layout),
             "owner-close-inputs" if !relays => check_lloyd_close(&layout,ClosingRoute::Inputs),
             "owner-close-curl" if !relays => check_lloyd_close(&layout,ClosingRoute::Curl),
+            "owner-close-tensors" if !relays => check_lloyd_close(&layout,ClosingRoute::Tensors),
             "lloyd-close" if !relays => check_lloyd_close(&layout,ClosingRoute::Lloyd),
             "incident-close" if !relays => check_lloyd_close(&layout,ClosingRoute::Incident),
             "stencil-open" if !relays => check_lloyd_close(&layout,ClosingRoute::Stencil),
@@ -1359,7 +1430,7 @@ fn main() {
             "potential" => check_fits(&layout, true, true),
             "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix, direct owner-close-field, direct owner-close-inputs, direct owner-close-curl or direct peers".into()),
+            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix, direct owner-close-field, direct owner-close-inputs, direct owner-close-curl, direct owner-close-tensors or direct peers".into()),
         }
     };
     if let Err(e) = run() {

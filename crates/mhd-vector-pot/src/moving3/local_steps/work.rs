@@ -155,6 +155,13 @@ pub(super) enum ClosingSamples {
     Gathered,
     Split,
     LocalCurl,
+    LocalTensors,
+}
+
+impl ClosingSamples {
+    pub fn local_curl(self) -> bool {
+        matches!(self, Self::LocalCurl | Self::LocalTensors)
+    }
 }
 
 #[derive(Default)]

@@ -1,15 +1,9 @@
 """Replay the REANA synchronized owner curl tests and check their native files."""
 from copy import deepcopy
-import gzip
-import hashlib
-import json
-import math
-from pathlib import Path
 import unittest
 
+from close_archive import Archive, OwnerComparison, PAIRS, ROOT, rows
 from close_curl import audit
-from plane_rows import without_timing
-import compare_checkpoints as images
 
 
 SOURCE = "36a960b9a00ecc961e73df7335adcdf164e01051"
@@ -17,110 +11,19 @@ BINARY = "5ab7754cbfdbef0f4b9a423626bb08ac66f1e0e3dec9cdf2e1c853cc6d6adfe4"
 FAULT = "f00b9a56570365370fcb573ea3a8b004a219e19706ba502b185bcd6159904034"
 RUNNER = "4cc132bbdb9b202ef9b7a0d360dea454bc40da59b121116bfeae1b7d18516e20"
 ARCHIVE = "37f784f3bdc6ec3bf436467a762e657561564a01587736fe569bb390aae8ce32"
-ROOT = Path(__file__).resolve().parents[6] / "tests/reference"
 DATA = ROOT / "m3_owner_close_curl" / SOURCE[:10]
 EARLIER = ROOT / "m3_owner_close_inputs/6628df3b93"
 PREVIOUS = "b003e5248c83dd2650121a44dea7754264d484205a0a37a17745801dbdf22e9f"
 PRIOR_ARCHIVE = "42d8472c4f245684bda7b8a3b10cb8199443353fe9344f6fe892bd1f0e4c4582"
-PAIRS = [(4, 3, 2), (4, 4, 2), (4, 8, 1), (8, 4, 2), (8, 8, 1)]
 
 
-def sha(raw):
-    return hashlib.sha256(raw).hexdigest()
-
-
-def read_native(doc):
-    return gzip.decompress((DATA / (doc["checkpoint"]+".bin.gz")).read_bytes())
-
-
-def rows(record, field, kind):
-    return [s.split() for s in record[field] if s.startswith(kind+" ")]
-
-
-class CloseCurl(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        raw = gzip.decompress((DATA / "reana.json.gz").read_bytes())
-        if sha(raw) != ARCHIVE:
-            raise ValueError("unrecognized receipts")
-        archive = json.loads(raw)
-        cls.cases = archive["cases"]
-        cls.builds = archive["builds"]
-
-    def test_build_and_case_identity(self):
-        self.assertEqual(sha((DATA / "curl_case.py.txt").read_bytes()), RUNNER)
-        self.assertEqual(self.builds["mpi"]["moving-owners-mpi"], BINARY)
-        self.assertEqual(self.builds["mpi"]["moving-face-faults"], FAULT)
-        self.assertEqual(len(self.builds["mpi"]["logs"]), 8)
-        self.assertEqual(len(self.builds["workspace"]["logs"]), 3)
-        labels = {f"{tag}-n{n}-r{r}-t{w}" for n, r, w in PAIRS for tag in ("prior", "trial")}
-        labels.update(["serial-n4-r1-t1", "serial-n8-r1-t1", "prefix-n4-r2-t1",
-                       "restart-n4-r4-t2", "fault-n4-r4-t1"])
-        self.assertEqual(set(self.cases), labels)
-        self.assertEqual(len({d["workflow"] for d in self.cases.values()}), len(labels))
-        self.assertEqual(len({d["receipt"] for d in self.cases.values()}), len(labels))
-        for label, doc in self.cases.items():
-            c = doc["case"]
-            self.assertEqual(label, f"{c['mode']}-n{c['side']}-r{c['ranks']}-t{c['workers']}")
-            self.assertEqual((c["source"], c["runner"], c["wave"]), (SOURCE, RUNNER, False))
-            self.assertEqual(c["binary"], FAULT if c["mode"] == "fault" else BINARY)
-            self.assertRegex(doc["receipt"], "^[0-9a-f]{64}$")
-            self.assertRegex(doc["workflow"], "^[0-9a-f]{64}$")
-
-    def test_native_and_clock(self):
-        for label, doc in self.cases.items():
-            case = doc["case"]
-            mode, side = case["mode"], case["side"]
-            if mode == "fault":
-                continue
-            with self.subTest(case=label):
-                self.assertTrue(0 < doc["seconds"] < math.inf)
-                native = read_native(doc)
-                self.assertEqual(sha(native), doc["checkpoint"])
-                images.survey(native, BINARY)
-                reference = self.cases[f"serial-n{side}-r1-t1"]
-                offset = 2 if mode == "restart" else 0
-                end = 2 if mode == "prefix" else 16
-                if end == 16:
-                    self.assertEqual(native, read_native(reference))
-                ticks = rows(reference["ranks"][0], "trace", "TICK")[offset:end]
-                self.assertEqual(len(ticks), end-offset)
-                self.assertEqual(len(doc["ranks"]), case["ranks"])
-                for i, rank in enumerate(doc["ranks"]):
-                    actual = rows(rank, "trace", "TICK")
-                    self.assertEqual(actual[-1][-1], doc["checkpoint"])
-                    self.assertEqual(len(actual), len(ticks))
-                    for t, (a, b) in enumerate(zip(actual, ticks, strict=True), 1):
-                        self.assertEqual(a[:3], ["TICK", str(i), str(t)])
-                        self.assertEqual(len(a), 20)
-                        # Include the checkpoint digest for every pending tick.
-                        self.assertEqual(a[8:], b[8:])
-                        self.assertRegex(a[19], "^[0-9a-f]{64}$")
-                        self.assertEqual(float(a[8]), (t+offset)*2.**(-23 if side == 4 else -27))
-                        self.assertTrue(all(math.isfinite(float(z)) for z in a[8:-1]))
-                        self.assertGreater(min(map(float, a[14:16])), 0)
-                        for value, bound in zip(a[16:19], (1e-12, 1e-10, 1e-9), strict=True):
-                            self.assertTrue(0 <= float(value) <= bound)
-
-    def test_earlier_mpich_states(self):
-        raw = gzip.decompress((EARLIER / "reana.json.gz").read_bytes())
-        self.assertEqual(sha(raw), PRIOR_ARCHIVE)
-        earlier = json.loads(raw)["cases"]
-        for label, size in [("serial-n4-r1-t1", 11214), ("prefix-n4-r2-t1", 180598),
-                            ("serial-n8-r1-t1", 86478)]:
-            key = earlier[label]["checkpoint"]
-            old = gzip.decompress((EARLIER / (key+".bin.gz")).read_bytes())
-            self.assertEqual(sha(old), key)
-            new = read_native(self.cases[label])
-            self.assertEqual(images.compare(old, new, PREVIOUS, BINARY), size)
-        # Re-run the preceding build's separate input path as the control for
-        # the owner curl. Include projection fingerprints,
-        # prediction peaks, delivered row counts and charged bytes.
-        for n, r, w in PAIRS:
-            old = without_timing(earlier[f"trial-n{n}-r{r}-t{w}"])
-            new = without_timing(self.cases[f"prior-n{n}-r{r}-t{w}"])
-            old["case"] = new["case"]
-            images.histories(old, new)
+class CloseCurl(OwnerComparison, unittest.TestCase):
+    current = Archive(DATA, BINARY, ARCHIVE)
+    previous = Archive(EARLIER, PREVIOUS, PRIOR_ARCHIVE)
+    source = SOURCE
+    runner = RUNNER
+    runner_name = "curl_case.py.txt"
+    fault_binary = FAULT
 
     def test_curl_pairs(self):
         # Aggregate rows across all ranks at each close.

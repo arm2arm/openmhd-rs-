@@ -196,6 +196,7 @@ impl MovingSteps3 {
             let mut width = parent.cfl().min(self.cap).min(self.end - parent.time());
             let mut reduced = 0;
             loop {
+                let mut common = None;
                 if let opening::Source::Local(input) = &parent {
                     let (result, solves) = input.attempt(
                         plan.as_ref().ok_or("missing stencil opening plan")?,
@@ -218,17 +219,38 @@ impl MovingSteps3 {
                             }
                             continue;
                         }
-                        opening::Attempt::Common => {
+                        opening::Attempt::Common(velocity) => {
+                            common = velocity;
                             // The common Heun path still requires a full parent.
                             parent = self.parent.open(ranks, work, None)?;
                         }
                     }
                 }
-                let mut sim = parent.trial(self.motion, width, plan.as_ref(), work)?;
+                let rebuilt = common.is_some();
+                let mut sim = if let Some(velocity) = common {
+                    let start = work.start();
+                    let full = work.compute(|| parent.rebuild_common(velocity));
+                    ranks
+                        .ok_or("missing common transition layout")?
+                        .agree_bytes(&[u8::from(full.is_ok())])?;
+                    work.finish(start, |p, t| p.restaging += t);
+                    full?
+                } else {
+                    parent.trial(self.motion, width, plan.as_ref(), work)?
+                };
                 if self.motion != MeshMotion3::Prescribed {
                     restaging_solves += sim.staged.riemann_solves;
                 }
                 let schedule = Schedule::new(&sim, &self.cell_caps, width);
+                if rebuilt {
+                    let valid = schedule.as_ref().is_some_and(|s| s.finest == 0);
+                    ranks
+                        .ok_or("missing common transition layout")?
+                        .agree_bytes(&[u8::from(valid)])?;
+                    if !valid {
+                        return Err("dense rebuild disagrees with the common clock".into());
+                    }
+                }
                 if let Some(schedule) = schedule {
                     if schedule.mixed() {
                         let indexed =
@@ -253,7 +275,7 @@ impl MovingSteps3 {
                     if schedule.finest == 0 {
                         // A common Heun step has no incident ledger. Rebuild only
                         // on this transition, using the already selected velocity.
-                        if self.parent.incident_owners().is_some() {
+                        if !rebuilt && self.parent.incident_owners().is_some() {
                             let velocity = std::mem::take(&mut sim.velocity);
                             let full = work.compute(|| sim.restage_motion(velocity));
                             drop(sim);

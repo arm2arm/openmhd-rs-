@@ -143,6 +143,18 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(enabled)
     }
 
+    /// Keep a face covariance only on its incident ranks and the rank
+    /// computing its flux. Reuse this cut for the next velocity refresh.
+    /// The common Heun fallback reconstructs a complete geometry instead.
+    pub fn enable_owner_close_tensors(&mut self) -> Result<bool> {
+        self.layout.agree(b"lloyd-owner-close-tensors-v1")?;
+        let enabled = self.enable_owner_close_curl()?;
+        if enabled {
+            self.closing_samples = ClosingSamples::LocalTensors;
+        }
+        Ok(enabled)
+    }
+
     /// Number of global and resident magnetic rows for the distributed close.
     pub fn closed_field_storage(&self) -> Option<[usize; 2]> {
         if self.run.active.is_some() {
@@ -151,8 +163,10 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         self.run.parent.distributed_field_storage()
     }
 
-    /// Collective. Return a complete diagnostic view at a common clock, after
+    /// Collective. Return the complete field at a common clock after
     /// verifying each rank's contribution. Does not change resident storage.
+    /// With owner close tensors, geometry has all surfaces for divergence,
+    /// but covariance() is available only on incident ranks and flux producers.
     #[allow(clippy::type_complexity)]
     pub fn collect_closed_field(&self) -> Result<Option<(f64, &ValidatedGeometry3, Vec<Vec3>)>> {
         if let Some((time, g, b)) = self.closed_field() {

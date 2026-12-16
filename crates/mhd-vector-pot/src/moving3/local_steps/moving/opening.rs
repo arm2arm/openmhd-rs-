@@ -543,6 +543,55 @@ impl Source<'_> {
         }
     }
 
+    // On a transition from sparse face tensors to a common clock, the
+    // opening has already predicted a velocity and certified the CFL bin.
+    // Rebuild once from the accepted sites without applying a global curl
+    // to geometry that intentionally lacks unrelated face covariances.
+    pub(super) fn rebuild_common(&self, velocity: BTreeMap<CellId, Vec3>) -> Result<PeriodicMhd3> {
+        let Self::Rows(seed, field, _, state) = self else {
+            return Err("common transition needs the restored owner rows".into());
+        };
+        let g = seed.support.geometry();
+        let sites = g.cells().iter().map(|c| c.generator).collect::<Vec<_>>();
+        let saved = Continuation {
+            time: seed.time,
+            origin: seed.origin,
+            gauge_offset: seed.params.gauge,
+            initial_totals: seed.params.initial_totals,
+            injected_energy: 0.,
+        };
+        PeriodicMhd3::assemble_catalog(
+            g.domain(),
+            &sites,
+            (velocity, None),
+            seed.params.model,
+            seed.params.methods,
+            Some(saved),
+            |epoch| {
+                let cells = epoch.support.geometry().cells();
+                if cells.len() != state.len()
+                    || cells
+                        .iter()
+                        .map(|c| c.generator.id)
+                        .ne(sites.iter().map(|s| s.id))
+                {
+                    return Err("common transition changed the cell catalogue".into());
+                }
+                let b = epoch.magnetic_field(
+                    seed.params.model.mean_field,
+                    state.iter().map(|s| s.potential),
+                )?;
+                if b.iter()
+                    .map(|v| v.map(f64::to_bits))
+                    .ne(field.iter().map(|v| v.map(f64::to_bits)))
+                {
+                    return Err("common transition changed the magnetic field".into());
+                }
+                Ok((state.clone(), b))
+            },
+        )
+    }
+
     pub(super) fn trial(
         &self,
         motion: MeshMotion3,

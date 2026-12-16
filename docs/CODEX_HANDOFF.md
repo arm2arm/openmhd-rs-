@@ -209,6 +209,18 @@ timing pairs matched. The first offline comparison missed the extra
 writer check after migration. Job 5537 verified the corrected accounting
 across 384 tests. All 17 REANA cases matched.
 
+## Synchronized face covariances, 16 December 2026 UTC
+
+[The restricted geometry](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_TENSORS.md) on source `ddccbb3f8a` passed all five paired REANA comparisons and a two-to-four rank restart.
+Use `--owner-close-tensors` after `--owner-close-curl` on irregular
+mixed Lloyd steps. Keep the closing cut for the next velocity refresh.
+A transition to a common clock reconstructs the full geometry once
+using the selected velocity and verifies the magnetic field bits.
+The four-rank run rejected a missing packet and a resealed finite
+change, restored the previous parent and matched serial on retry.
+Face areas, centroids and synchronized output still need distribution.
+Keep M3 open until the inter-node time and memory checks pass.
+
 ## Synchronized owner curl, 16 December 2026 UTC
 
 [The owner curl](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_CURL.md)
