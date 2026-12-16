@@ -777,6 +777,7 @@ impl Hierarchy {
                                                 work.closing_samples,
                                                 ClosingSamples::OwnerIncidences
                                                     | ClosingSamples::TransportAdjacency
+                                                    | ClosingSamples::SparseSetup
                                             ) =>
                                         {
                                             metric::DriftCut::Owned(part)

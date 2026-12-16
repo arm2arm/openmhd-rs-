@@ -191,6 +191,17 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(enabled)
     }
 
+    /// For mixed Lloyd windows build only transport rows and resolve
+    /// wider quadratic rings from the accepted periodic sample identities.
+    pub fn enable_sparse_setup(&mut self) -> Result<bool> {
+        self.layout.agree(b"lloyd-sparse-setup-v1")?;
+        let enabled = self.enable_transport_adjacency()?;
+        if enabled {
+            self.closing_samples = ClosingSamples::SparseSetup;
+        }
+        Ok(enabled)
+    }
+
     /// Number of global and resident magnetic rows for the distributed close.
     pub fn closed_field_storage(&self) -> Option<[usize; 2]> {
         if self.run.active.is_some() {
