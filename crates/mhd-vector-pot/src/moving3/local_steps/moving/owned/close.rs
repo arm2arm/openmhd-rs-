@@ -215,6 +215,31 @@ fn block(
     seal(BLOCK, &w.finish())
 }
 
+// Bind each sender's original bytes, including rank, cut and clock. The
+// packet's own seal checks the received bytes but cannot compare them with
+// the producer's copy. Split SHA-256 into sixteen unsigned 16-bit integers
+// for an exact, order-independent integer reduction. For at most i32::MAX
+// ranks the sum of absolute contributions in any column is below 2^48.
+fn flux_words(packet: &[u8]) -> [i64; 16] {
+    let h = digest(&[packet]);
+    std::array::from_fn(|j| i64::from(u16::from_le_bytes([h[2 * j], h[2 * j + 1]])))
+}
+
+fn delivery_balance(sent: [i64; 16], accepted: bool, received: &[Vec<u8>]) -> [i64; 17] {
+    let mut local = [0; 17];
+    if !accepted {
+        local[0] = 1;
+        return local;
+    }
+    local[1..].copy_from_slice(&sent);
+    for packet in received {
+        for (sum, word) in local[1..].iter_mut().zip(flux_words(packet)) {
+            *sum -= word;
+        }
+    }
+    local
+}
+
 fn join(
     g: &ValidatedGeometry3,
     owners: &[usize],
@@ -284,8 +309,10 @@ impl Parent {
         let size = layout.rank_count().get();
         let total = sim.geometry().faces().len();
         let setup = (|| -> Result<_> {
+            let sweeps = work.sweeps.ok_or("missing Lloyd reduction transport")?;
             let set = map.incident.as_ref().ok_or("missing Lloyd face cut")?;
             if sim.dual.is_some()
+                || size > i32::MAX as usize
                 || rank >= size
                 || map.owner.len() != sim.geometry().cells().len()
                 || if work.gas_halo.is_some() {
@@ -372,9 +399,11 @@ impl Parent {
                 generation,
                 rows.clone().count(),
                 block(rank, &generation, rows),
+                sweeps,
             ))
         })();
-        let (generation, own, mut local) = agree(layout, setup)?;
+        let (generation, own, mut local, sweeps) = agree(layout, setup)?;
+        let sent = flux_words(&local);
         layout.agree_bytes(&generation)?;
         sim.staged.face_rows = Vec::new();
         let mut out = vec![Vec::new(); size];
@@ -392,16 +421,33 @@ impl Parent {
                 if incoming.iter().any(|p| !p.is_empty()) {
                     return Err("unexpected Lloyd flux delivery".into());
                 }
-                return Ok(None);
+                return Ok(());
             }
             incoming[WRITER] = local;
             sim.staged.face_flux = join(sim.geometry(), &map.owner, &generation, &incoming)?;
+            Ok(())
+        })();
+        // Reuse the collective decode decision for the delivery check.
+        // On any error all ranks still enter exactly one integer reduction.
+        let balance = delivery_balance(
+            sent,
+            prepared.is_ok(),
+            if rank == WRITER { &incoming } else { &[] },
+        );
+        drop(incoming);
+        let totals = sweeps.sum_lloyd_delivery(balance);
+        prepared?;
+        if totals[0] != 0 {
+            return Err("a rank rejected the Lloyd flux delivery".into());
+        }
+        if totals[1..].iter().any(|&v| v != 0) {
+            return Err("Lloyd flux bytes differ from their producers".into());
+        }
+        let expected = (rank == WRITER).then(|| {
             let witness = sim.derived_witness();
             sim.staged.face_flux.clear();
-            Ok(Some(witness))
-        })();
-        drop(incoming);
-        let expected = agree(layout, prepared)?;
+            witness
+        });
         let packets = layout.exchange(&[WRITER], &|_| {
             Ok(receipt(
                 &generation,
@@ -468,6 +514,32 @@ mod tests {
             .map(|(rank, p)| block(rank, &key, p.iter().copied()))
             .collect();
         assert_eq!(join(g, &owners, &key, &blocks)?, sim.staged.face_flux);
+        // The middle rank is empty and must still contribute its envelope.
+        let balance = |received: &[Vec<u8>]| {
+            let mut total = [0; 17];
+            for (rank, sent) in blocks.iter().enumerate() {
+                let b = delivery_balance(
+                    flux_words(sent),
+                    true,
+                    if rank == WRITER { received } else { &[] },
+                );
+                for (sum, v) in total.iter_mut().zip(b) {
+                    *sum += v;
+                }
+            }
+            total
+        };
+        assert_eq!(balance(&blocks), [0; 17]);
+        assert_eq!(delivery_balance([0; 16], false, &[])[0], 1);
+        let mut changed = blocks.clone();
+        let mut rows = parts[2].clone();
+        let first = &mut rows[0].1[0];
+        *first = f64::from_bits(first.to_bits() ^ 1);
+        changed[2] = block(2, &key, rows.into_iter());
+        // Valid seal, route, order, finite values and full coverage alone
+        // accept a different flux. The original producers disagree.
+        assert_ne!(join(g, &owners, &key, &changed)?, sim.staged.face_flux);
+        assert_ne!(balance(&changed), [0; 17]);
         assert!(join(g, &owners, &[4; 32], &blocks).is_err());
         let mut bad = blocks.clone();
         bad.swap(0, 2);
