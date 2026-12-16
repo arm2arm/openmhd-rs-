@@ -166,7 +166,7 @@ fn read_face<const MODE: u8>(
         // wrapped image. A nearest-image rule would lose periodic self pairs.
         let width = motion.path.domain().width.map(D::from_f64);
         let delta = mesh(separation(site, neighbour, image, &width))?;
-        let normal = mesh(moments::unit_normal(&delta))?;
+        let (normal, _) = mesh(moments::normal_and_axis(&delta))?;
         (
             mesh(assembly::chart_translation(delta))?,
             positive(&mut input)?,

@@ -204,7 +204,7 @@ fn local_surface_moments<'a>(
 
 /// Use the same dominant component, exact ratios and final scaling in
 /// the clip integrals and in the periodic face receiver.
-pub(super) fn unit_normal(n: &[D; 3]) -> Result<Vec3, GeometryError3> {
+pub(super) fn normal_and_axis(n: &[D; 3]) -> Result<(Vec3, usize), GeometryError3> {
     let mut dominant = 0;
     for a in 1..3 {
         let magnitude = |x: &D| if x.sign() < 0 { x.neg() } else { x.clone() };
@@ -222,7 +222,7 @@ pub(super) fn unit_normal(n: &[D; 3]) -> Result<Vec3, GeometryError3> {
         n[1].ratio(&nscale)?,
         n[2].ratio(&nscale)?,
     ];
-    Ok(scale(raw, 1.0 / norm(raw)))
+    Ok((scale(raw, 1.0 / norm(raw)), dominant))
 }
 
 pub(crate) fn integrate(
@@ -238,7 +238,7 @@ pub(crate) fn integrate(
     let mut radius = 0.0_f64;
     for polygon in polygons {
         let plane = &planes[polygon.plane];
-        let normal = unit_normal(&plane.n)?;
+        let (normal, dominant) = normal_and_axis(&plane.n)?;
         let vertices = polygon
             .vertices
             .iter()
