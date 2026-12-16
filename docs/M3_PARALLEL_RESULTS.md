@@ -209,6 +209,17 @@ received bytes increased by 53.2% and elapsed time by 1.4% in one
 pair on a single node. Both the synchronized parent and the shared
 metric catalogue still limit scaling.
 
+## Local polygons on irregular mixed ticks
+
+[Incident polygons](../benchmarks/m4/moving-bins/owners/scaling/compact/INCIDENT_VERTICES.md) retain the full vertex and triangle arrays
+only on ranks owning an incident cell. In two-node comparisons with
+paired endpoints the peak on the 16³ mesh was 4,955 complete polygons
+of 32,746 faces. Received traffic fell from 119.85 to 56.25 MB, still
+above the 42.90 MB complete-coordinate comparison. The irregular 4³
+gas evolution reproduced all 16 ticks and the native payload on
+identical cores. Its traffic dropped by 19.0% with little change in
+elapsed time. Every rank still receives the scalar and tensor metrics.
+
 ## Parallel work to complete M3
 
 M3 has one open roadmap item covering several code paths. The current
