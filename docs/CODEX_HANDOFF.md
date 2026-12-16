@@ -2,6 +2,16 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## W92 physical wave history, 16 December 2026 UTC
+
+The [six 8³ trajectories](../tests/reference/m2c_oblique_wave/b01-errors-w92-20261216/README.md)
+now have 552 physical endpoint reviews. All 528 earlier measurements
+matched. At W92 the standing and travelling magnetic errors were
+68.84% and 68.71% of the perturbation amplitude. The plotter checks
+the registered gauge windows and the complete physical archive before
+rendering. Recheck axis limits as the series grows. Continue the
+separate scalar and position histories from their own last endpoints.
+
 ## W88 physical wave history, 16 December 2026 UTC
 
 The [six 8³ trajectories](../tests/reference/m2c_oblique_wave/b01-errors-w88-20261216/README.md)
