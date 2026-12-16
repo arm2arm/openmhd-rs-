@@ -65,7 +65,7 @@ pub fn inspect(
                 .into_iter()
                 .chain(face.normal)
                 .chain(face.centroid_offset)
-                .chain(face.covariance.into_iter().flatten())
+                .chain(face.covariance()?.into_iter().flatten())
                 .chain(face.polygon.iter().flatten().copied()),
         )?;
     }

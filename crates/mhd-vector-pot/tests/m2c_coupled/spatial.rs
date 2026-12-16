@@ -80,7 +80,7 @@ fn compare(sites: &[Generator3]) {
             close(fa.centroid_velocity[k], fb.centroid_velocity[k]);
             close(fa.area_vector_rate[k], fb.area_vector_rate[k]);
             for j in 0..3 {
-                close(x.covariance[k][j], y.covariance[k][j]);
+                close(x.covariance().unwrap()[k][j], y.covariance().unwrap()[k][j]);
                 close(fa.covariance_rate[k][j], fb.covariance_rate[k][j]);
             }
         }

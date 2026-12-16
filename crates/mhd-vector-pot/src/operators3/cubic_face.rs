@@ -24,7 +24,7 @@ pub struct CubicFaceMoments3 {
 impl CubicFaceMoments3 {
     pub fn from_face(face: &SharedFace3) -> Result<Self, GeometryError3> {
         Ok(Self {
-            covariance: face.covariance,
+            covariance: face.covariance()?,
             third: face.central_third_moments()?,
         })
     }
@@ -206,7 +206,7 @@ mod tests {
             .faces()
             .iter()
             .map(|f| CubicFaceMoments3 {
-                covariance: f.covariance,
+                covariance: f.covariance().unwrap(),
                 third: [0.; 10],
             })
             .collect();

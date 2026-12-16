@@ -5,6 +5,7 @@
 use super::*;
 use crate::three_d::advance::{check_velocities, drift};
 use mhd_parallel::layout::Layout;
+use publish::{FLUX, FULL, VERTICES};
 
 pub(super) struct Drift<'a> {
     pub(super) path: &'a GeneratorPath3,
@@ -122,7 +123,7 @@ impl HalfSpaceOracle3 {
         layout: &impl Layout,
         team: Option<&RankTeam>,
     ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
-        Self::paired_drift::<false>(path, velocities, dt, owners, layout, team)
+        Self::paired_drift::<FULL>(path, velocities, dt, owners, layout, team, None)
     }
 
     /// Keep vertex and triangle arrays only on faces touching an owned
@@ -137,16 +138,33 @@ impl HalfSpaceOracle3 {
         layout: &impl Layout,
         team: Option<&RankTeam>,
     ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
-        Self::paired_drift::<true>(path, velocities, dt, owners, layout, team)
+        Self::paired_drift::<VERTICES>(path, velocities, dt, owners, layout, team, None)
     }
 
-    fn paired_drift<const LOCAL: bool>(
+    /// Keep a face's covariance on both incident owners and the single
+    /// designated flux producer. All ranks compute the same producer map
+    /// from the ordered first moments, even when a rank owns no cells.
+    /// The callback must not perform communication or depend on local data.
+    pub fn build_flux_moment_drift_periodic(
         path: &GeneratorPath3,
         velocities: &BTreeMap<CellId, Vec3>,
         dt: f64,
         owners: &[usize],
         layout: &impl Layout,
         team: Option<&RankTeam>,
+        producers: impl Fn(&ValidatedGeometry3) -> Wire<Vec<usize>> + Sync,
+    ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
+        Self::paired_drift::<FLUX>(path, velocities, dt, owners, layout, team, Some(&producers))
+    }
+
+    fn paired_drift<const MODE: u8>(
+        path: &GeneratorPath3,
+        velocities: &BTreeMap<CellId, Vec3>,
+        dt: f64,
+        owners: &[usize],
+        layout: &impl Layout,
+        team: Option<&RankTeam>,
+        producers: Option<&publish::flux::Producers<'_>>,
     ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
         let motion = Drift {
             path,
@@ -155,7 +173,7 @@ impl HalfSpaceOracle3 {
         };
         let stamp = agree(layout, motion.generation(owners, true))?;
         // A different choice changes the collective sequence.
-        layout.agree(&[u8::from(LOCAL)])?;
+        layout.agree(&[MODE])?;
         for wide in [false, true] {
             let key = digest(&[b"paired-drift-v1", &stamp, &[u8::from(wide)]]);
             let (cloud, epoch) = motion.index(key, owners, layout, team, wide)?;
@@ -170,7 +188,20 @@ impl HalfSpaceOracle3 {
                 owners,
                 rank: layout.rank(),
             };
-            return paired.publish::<LOCAL>(&motion, cut, layout, team, length, (n, wide));
+            let (mut result, cost, mut report) =
+                paired.publish::<MODE>(&motion, cut, layout, team, length, (n, wide))?;
+            if let Some(assign) = producers {
+                let jobs = agree(layout, on_team(team, || assign(&result.geometry)))?;
+                report.flux_moments = Some(publish::flux::complete(
+                    &mut result.geometry.faces,
+                    cut,
+                    &jobs,
+                    epoch,
+                    layout,
+                    team,
+                )?);
+            }
+            return Ok((result, cost, report));
         }
         Err("insufficient sites for drift pairing".into())
     }

@@ -22,6 +22,13 @@ pub(super) struct DriftSupport {
     pub assembly: Option<moving_mesh::three_d::DriftAssembly3>,
 }
 
+#[derive(Clone, Copy)]
+pub(super) enum DriftCut {
+    Full,
+    Vertices,
+    Flux(FacePartition),
+}
+
 pub(super) trait SweepTransport {
     fn motion_cells(
         &self,
@@ -43,7 +50,7 @@ pub(super) trait SweepTransport {
         velocity: &BTreeMap<CellId, Vec3>,
         elapsed: f64,
         owners: &[usize],
-        incident: bool,
+        cut: DriftCut,
         team: Option<&parallel::RankTeam>,
     ) -> Result<DriftSupport>;
     fn supports(
@@ -89,14 +96,28 @@ impl<L: parallel::reduction::Reductions> SweepTransport for L {
         velocity: &BTreeMap<CellId, Vec3>,
         elapsed: f64,
         owners: &[usize],
-        incident: bool,
+        cut: DriftCut,
         team: Option<&parallel::RankTeam>,
     ) -> Result<DriftSupport> {
-        if incident {
-            let (support, clipping, stats) =
+        if !matches!(cut, DriftCut::Full) {
+            let (support, clipping, stats) = if let DriftCut::Flux(part) = cut {
+                HalfSpaceOracle3::build_flux_moment_drift_periodic(
+                    path,
+                    velocity,
+                    elapsed,
+                    owners,
+                    self,
+                    team,
+                    |g| {
+                        stage::distributed::moment_owners(g, part.size, part.curve)
+                            .map_err(|e| e.to_string())
+                    },
+                )?
+            } else {
                 HalfSpaceOracle3::build_incident_polygon_drift_periodic(
                     path, velocity, elapsed, owners, self, team,
-                )?;
+                )?
+            };
             return Ok(DriftSupport {
                 support,
                 clipping,

@@ -222,7 +222,7 @@ impl Product {
                 centroid_offset: center,
                 plane_distance: center[axis].abs(),
                 polygon,
-                covariance,
+                covariance: Some(Box::new(covariance)),
                 local_fan: None,
             },
             support,

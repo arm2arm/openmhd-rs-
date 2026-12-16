@@ -207,7 +207,7 @@ fn positive_rate(f: &SharedFace3, face: &Plane, edge: [Sum; 10]) -> Result<Vecto
     let motion = scale(n, dot(v, sub(d, c)) * inverse);
     let mut value = basis::<10>(c);
     let mut rate = basis_rate::<10>(c, motion);
-    let cov = f.covariance;
+    let cov = f.covariance()?;
     let dc = cov.map(|row| -dot(row, v) * inverse);
     for (m, (i, j)) in [(0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2)]
         .into_iter()
@@ -492,7 +492,7 @@ mod tests {
                         .iter_mut()
                         .zip([(0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2)])
                 {
-                    *entry += f.covariance[i][j];
+                    *entry += f.covariance().unwrap()[i][j];
                 }
                 (f.key, m.map(|x| scale(f.normal, x * f.area)))
             })

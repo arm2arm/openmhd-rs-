@@ -152,7 +152,7 @@ pub struct SharedFace3 {
     /// this vector is empty and checked_polygon() reports an error.
     pub polygon: Vec<Vec3>,
     /// Surface-average central second moment, units length squared.
-    pub covariance: Tensor3,
+    pub(crate) covariance: Option<Box<Tensor3>>,
     /// Physical offsets and checked triangle areas when rounded vertices
     /// cannot certify the fan weights.
     pub(crate) local_fan: Option<LocalFaceFan>,
@@ -167,8 +167,18 @@ impl SharedFace3 {
         Ok(&self.polygon)
     }
 
-    /// Compare all scalar measurements without requiring a local polygon.
-    pub fn same_metrics(&self, other: &Self) -> bool {
+    /// Surface-average central second moment (length squared). Full builders
+    /// provide it for every face. The routed drift supplies incident faces and
+    /// the flux jobs requested by this rank. Other lookups fail explicitly.
+    pub fn covariance(&self) -> Result<Tensor3, GeometryError3> {
+        self.covariance
+            .as_deref()
+            .copied()
+            .ok_or(GeometryError3::InvalidLocalIndex)
+    }
+
+    /// Compare the geometry that all ranks require for closure and stencils.
+    pub fn same_surface(&self, other: &Self) -> bool {
         self.key == other.key
             && self.left == other.left
             && self.right == other.right
@@ -177,12 +187,18 @@ impl SharedFace3 {
             && self.normal.map(f64::to_bits) == other.normal.map(f64::to_bits)
             && self.centroid_offset.map(f64::to_bits) == other.centroid_offset.map(f64::to_bits)
             && self.plane_distance.to_bits() == other.plane_distance.to_bits()
+    }
+
+    /// Compare all measurements. Both covariances must be present.
+    pub fn same_metrics(&self, other: &Self) -> bool {
+        self.same_surface(other)
             && self
                 .covariance
-                .iter()
-                .flatten()
-                .map(|x| x.to_bits())
-                .eq(other.covariance.iter().flatten().map(|x| x.to_bits()))
+                .as_deref()
+                .zip(other.covariance.as_deref())
+                .is_some_and(|(x, y)| {
+                    x.map(|r| r.map(f64::to_bits)) == y.map(|r| r.map(f64::to_bits))
+                })
     }
 }
 
@@ -229,6 +245,9 @@ pub struct DriftAssembly3 {
     pub polygon_check_bytes: usize,
     /// Number of faces for which the rank retained polygon coordinates.
     pub resident_polygons: usize,
+    /// For routed covariances only. Counts of resident, sent and received
+    /// tensors plus incoming bytes including the all-to-all size words.
+    pub flux_moments: Option<[usize; 4]>,
     pub wide_retry: bool,
 }
 

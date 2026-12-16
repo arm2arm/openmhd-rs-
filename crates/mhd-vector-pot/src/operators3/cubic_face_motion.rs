@@ -188,7 +188,9 @@ impl MovingCubicFaceCurl3 {
                 .map_err(|_| FitError3::MotionMismatch)?;
             let cm = motion.face(handle).map_err(|_| FitError3::MotionMismatch)?;
             let moments = CubicFaceMoments3 {
-                covariance: g.faces()[j].covariance,
+                covariance: g.faces()[j]
+                    .covariance()
+                    .map_err(|_| FitError3::InvalidSample)?,
                 third: cm.third,
             };
             validate_face_covariance(&moments.covariance, f)?;

@@ -96,9 +96,9 @@ fn reference_face(g: &ValidatedGeometry3, j: usize) -> [Vec3; 5] {
     [
         f.normal.map(|v| v * f.area),
         std::array::from_fn(|k| p[k] + f.centroid_offset[k]),
-        f.covariance[0],
-        f.covariance[1],
-        f.covariance[2],
+        f.covariance().unwrap()[0],
+        f.covariance().unwrap()[1],
+        f.covariance().unwrap()[2],
     ]
 }
 fn normalized_difference(h: f64, minus: &[Vec3], plus: &[Vec3], rate: &[Vec3]) -> (f64, f64) {
@@ -342,7 +342,11 @@ fn metric_curl_from_imported_face_moments_matches_native_metric_geometry() {
     let source = geometry(&jitter(), 0.);
     let geometry = source.geometry();
     let mesh = OperatorMesh3::from_validated(geometry).unwrap();
-    let covariance: Vec<_> = geometry.faces().iter().map(|f| f.covariance).collect();
+    let covariance: Vec<_> = geometry
+        .faces()
+        .iter()
+        .map(|f| f.covariance().unwrap())
+        .collect();
     let imported =
         SharedFaceCurl3::from_metrics_with_metric_support(mesh.clone(), covariance.clone())
             .unwrap();
@@ -368,7 +372,11 @@ fn compact_metric_shared_curl_preserves_the_periodic_mean_and_constant_potential
     let source = geometry(&jitter(), 0.);
     let geometry = source.geometry();
     let mesh = OperatorMesh3::from_validated(geometry).unwrap();
-    let covariance = geometry.faces().iter().map(|f| f.covariance).collect();
+    let covariance = geometry
+        .faces()
+        .iter()
+        .map(|f| f.covariance().unwrap())
+        .collect();
     let compact = SharedFaceCurl3::from_metrics_with_metric_radius(
         mesh,
         covariance,
@@ -494,7 +502,7 @@ fn independent_cubic_field(geometry: &ValidatedGeometry3, a: &[Vec3]) -> Vec<Vec
         .faces()
         .iter()
         .map(|f| CubicFaceMoments3 {
-            covariance: f.covariance,
+            covariance: f.covariance().unwrap(),
             third: reference_third(f),
         })
         .collect::<Vec<_>>();
@@ -736,7 +744,7 @@ fn oriented_third(geometry: &ValidatedGeometry3) -> BTreeMap<FaceKey3, [Vec3; 10
         .map(|face| {
             let centered = face.central_third_moments().unwrap();
             let d = face.centroid_offset;
-            let c = &face.covariance;
+            let c = &face.covariance().unwrap();
             let moments = std::array::from_fn(|m| {
                 let [i, j, k] = CUBIC_TERMS3[m];
                 let average = d[i] * d[j] * d[k]

@@ -82,8 +82,16 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
     let before = layout.bytes_received.get();
     let start = Instant::now();
     let (trial, cost, stored, paired) = if incident {
-        let (g, c, a) = HalfSpaceOracle3::build_incident_polygon_drift_periodic(
-            &path, &w, 1., &owners, &layout, team,
+        // Stripe the independent flux jobs across active ranks so that
+        // some third parties need moments without any polygon coordinates.
+        let (g, c, a) = HalfSpaceOracle3::build_flux_moment_drift_periodic(
+            &path,
+            &w,
+            1.,
+            &owners,
+            &layout,
+            team,
+            |g| Ok((0..g.faces().len()).map(|j| j % active.get()).collect()),
         )?;
         (g, c, a.indexed_sites, Some(a))
     } else {
@@ -132,7 +140,10 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
         let resident = !incident
             || owners[y.left as usize] == rank
             || owners[y.right.ok_or("periodic face missing neighbour")? as usize] == rank;
-        if !x.same_metrics(y)
+        let tensor = resident || i % active.get() == rank;
+        if !x.same_surface(y)
+            || x.covariance().is_ok() != tensor
+            || (tensor && !x.same_metrics(y))
             || x.checked_polygon().is_ok() != resident
             || trial
                 .support_ordinals()
@@ -200,6 +211,13 @@ fn run(world: &mpi::topology::SimpleCommunicator) -> Result<(), String> {
             "POLYGONS {rank} {resident} {faces} {}",
             r.polygon_check_bytes
         );
+        let [kept, sent, received, charge] = r.flux_moments.ok_or("no tensor routing")?;
+        if kept != resident + received
+            || kept != a.faces().iter().filter(|x| x.covariance().is_ok()).count()
+        {
+            return Err("unreported face covariance".into());
+        }
+        println!("TENSORS {rank} {kept} {sent} {received} {charge}");
         println!(
             "PAIRED {rank} {} {} {} {} {} {} {} {}",
             r.imported_clips,

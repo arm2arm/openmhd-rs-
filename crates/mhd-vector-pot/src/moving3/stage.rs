@@ -1231,7 +1231,7 @@ impl StageGeometry<'_> {
                 let pair = traces.pair(
                     [l, r].map(|i| stencil::trace_slot(subset, i)),
                     [dl, dr],
-                    g.faces()[j].covariance,
+                    g.faces()[j].covariance()?,
                 )?;
                 let [left, right] = match &self.epoch.lines {
                     Some(lines) => {

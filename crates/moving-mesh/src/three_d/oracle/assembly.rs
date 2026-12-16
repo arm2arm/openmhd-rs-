@@ -73,7 +73,7 @@ impl ClosedFace {
                 centroid_offset: integral.centroid,
                 plane_distance: integral.distance,
                 polygon: integral.polygon,
-                covariance: integral.covariance,
+                covariance: Some(Box::new(integral.covariance)),
                 local_fan: integral.local_fan,
             },
             right_translation,

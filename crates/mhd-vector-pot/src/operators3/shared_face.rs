@@ -128,7 +128,10 @@ impl SharedFaceCurl3 {
     pub fn from_validated(g: &ValidatedGeometry3) -> Result<Self, FitError3> {
         Self::from_metrics(
             OperatorMesh3::from_validated(g)?,
-            g.faces().iter().map(|f| f.covariance).collect(),
+            g.faces()
+                .iter()
+                .map(|f| f.covariance().map_err(|_| FitError3::InvalidSample))
+                .collect::<Result<Vec<_>, _>>()?,
         )
     }
 
@@ -144,7 +147,10 @@ impl SharedFaceCurl3 {
     ) -> Result<Self, FitError3> {
         Self::from_metrics_with_metric_radius(
             OperatorMesh3::from_validated(g)?,
-            g.faces().iter().map(|f| f.covariance).collect(),
+            g.faces()
+                .iter()
+                .map(|f| f.covariance().map_err(|_| FitError3::InvalidSample))
+                .collect::<Result<Vec<_>, _>>()?,
             radius,
         )
     }

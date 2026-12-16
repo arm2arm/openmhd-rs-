@@ -245,7 +245,7 @@ fn render(raw: &str) -> Result<String> {
         put_vector(&mut out, face.normal);
         put_vector(&mut out, face.centroid_offset);
         put_scalar(&mut out, face.plane_distance);
-        put_tensor(&mut out, face.covariance);
+        put_tensor(&mut out, face.covariance().map_err(|e| e.to_string())?);
         writeln!(out, " {}", face.polygon.len()).expect("Writing to String cannot fail");
         for (ordinal, vertex) in face.polygon.iter().enumerate() {
             write!(out, "vertex {index} {ordinal}").expect("Writing to String cannot fail");
