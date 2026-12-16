@@ -5,7 +5,21 @@
 use super::*;
 use std::sync::OnceLock;
 
+pub(super) mod flux;
 mod incident;
+
+pub(super) const FULL: u8 = 0;
+pub(super) const VERTICES: u8 = 1;
+pub(super) const FLUX: u8 = 2;
+
+fn tag(mode: u8) -> u64 {
+    match mode {
+        FULL => METRICS,
+        VERTICES => INCIDENT_METRICS,
+        FLUX => 0x564f_524f_434c_0009,
+        _ => unreachable!("invalid internal face protocol"),
+    }
+}
 
 const METRICS: u64 = 0x564f_524f_434c_0007;
 const INCIDENT_METRICS: u64 = 0x564f_524f_434c_0008;
@@ -62,10 +76,10 @@ fn positive(input: &mut Decoder<'_>) -> Wire<f64> {
     Ok(v)
 }
 
-fn face_record<const LOCAL: bool>(face: &SharedFace3, translation: Vec3) -> Wire<Vec<u8>> {
+fn face_record<const MODE: u8>(face: &SharedFace3, translation: Vec3) -> Wire<Vec<u8>> {
     let mut out = Encoder::new();
     let right = face.right.ok_or("nonperiodic drift face")?;
-    if LOCAL {
+    if MODE != FULL {
         incident::write_pair(&mut out, right, face.right_wrapped_image)?;
     } else {
         out.usize(right as usize);
@@ -78,11 +92,13 @@ fn face_record<const LOCAL: bool>(face: &SharedFace3, translation: Vec3) -> Wire
     out.floats(&face.normal);
     out.floats(&face.centroid_offset);
     out.float(face.plane_distance);
-    if LOCAL {
-        incident::write_tensor(&mut out, &face.covariance);
+    if MODE != FULL {
+        if MODE != FLUX {
+            incident::write_tensor(&mut out, &mesh(face.covariance())?);
+        }
         return Ok(out.finish());
     }
-    for row in &face.covariance {
+    for row in &mesh(face.covariance())? {
         out.floats(row);
     }
     out.usize(face.polygon.len());
@@ -102,14 +118,14 @@ fn face_record<const LOCAL: bool>(face: &SharedFace3, translation: Vec3) -> Wire
     Ok(out.finish())
 }
 
-fn read_face<const LOCAL: bool>(
+fn read_face<const MODE: u8>(
     bytes: &[u8],
     motion: &Drift<'_>,
     left: usize,
     site: Generator3,
 ) -> Wire<(SharedFace3, Vec3)> {
     let mut input = Decoder::new(bytes);
-    let (right, image) = if LOCAL {
+    let (right, image) = if MODE != FULL {
         incident::read_pair(&mut input)?
     } else {
         (
@@ -133,19 +149,19 @@ fn read_face<const LOCAL: bool>(
     let normal = vector(&mut input)?;
     let centroid_offset = vector(&mut input)?;
     let plane_distance = positive(&mut input)?;
-    let covariance = if LOCAL {
-        incident::read_tensor(&mut input)?
-    } else {
-        tensor(&mut input)?
+    let covariance = match MODE {
+        FLUX => None,
+        VERTICES => Some(Box::new(incident::read_tensor(&mut input)?)),
+        _ => Some(Box::new(tensor(&mut input)?)),
     };
-    let n = if LOCAL { 0 } else { input.count(24)? };
-    if !LOCAL && !(3..=256).contains(&n) {
+    let n = if MODE != FULL { 0 } else { input.count(24)? };
+    if MODE == FULL && !(3..=256).contains(&n) {
         return Err("drift polygon size".into());
     }
     let polygon = (0..n)
         .map(|_| vector(&mut input))
         .collect::<Wire<Vec<_>>>()?;
-    let local_fan = if !LOCAL && input.boolean()? {
+    let local_fan = if MODE == FULL && input.boolean()? {
         Some(moments::LocalFaceFan {
             offsets: (0..n).map(|_| vector(&mut input)).collect::<Wire<_>>()?,
             centroid: vector(&mut input)?,
@@ -174,7 +190,7 @@ fn read_face<const LOCAL: bool>(
 }
 
 impl patch::Paired {
-    fn record<const LOCAL: bool>(&self, index: usize) -> Wire<Vec<u8>> {
+    fn record<const MODE: u8>(&self, index: usize) -> Wire<Vec<u8>> {
         let p = &self.patch;
         let s = p
             .indices
@@ -187,7 +203,7 @@ impl patch::Paired {
         self.charges[s].write(&mut out);
         out.float(cell.volume);
         out.floats(&cell.centroid_offset);
-        if LOCAL {
+        if MODE != FULL {
             incident::write_tensor(&mut out, &cell.central_second_moment);
             out.float(cell.bounding_radius);
         } else {
@@ -204,19 +220,16 @@ impl patch::Paired {
             if p.faces[j].left as usize != index {
                 return Err("drift left owner".into());
             }
-            out.bytes(&face_record::<LOCAL>(
+            out.bytes(&face_record::<MODE>(
                 &p.faces[j],
                 p.support.translations[j],
             )?);
         }
-        Ok(seal(
-            if LOCAL { INCIDENT_METRICS } else { METRICS },
-            &out.finish(),
-        ))
+        Ok(seal(tag(MODE), &out.finish()))
     }
 }
 
-struct Inventory<const LOCAL: bool> {
+struct Inventory<const MODE: u8> {
     cells: Vec<CellGeometry3>,
     faces: Vec<SharedFace3>,
     incidence: Vec<Vec<FaceIncidence3>>,
@@ -226,7 +239,7 @@ struct Inventory<const LOCAL: bool> {
     report: DriftAssembly3,
 }
 
-impl<const LOCAL: bool> Inventory<LOCAL> {
+impl<const MODE: u8> Inventory<MODE> {
     fn new(pair: &patch::Paired, index: (usize, bool)) -> Self {
         let c = pair.cost;
         Self {
@@ -283,7 +296,7 @@ impl<const LOCAL: bool> Inventory<LOCAL> {
         cut: SupportCut<'_>,
     ) -> Wire<()> {
         let index = self.cells.len();
-        let tag = if LOCAL { INCIDENT_METRICS } else { METRICS };
+        let tag = tag(MODE);
         let mut input = Decoder::new(unseal(packet, tag)?);
         if input.bytes()? != patch.generation || input.usize()? != index {
             return Err("wrong drift publication generation or owner".into());
@@ -295,7 +308,7 @@ impl<const LOCAL: bool> Inventory<LOCAL> {
             generator,
             volume: positive(&mut input)?,
             centroid_offset: vector(&mut input)?,
-            central_second_moment: if LOCAL {
+            central_second_moment: if MODE != FULL {
                 incident::read_tensor(&mut input)?
             } else {
                 tensor(&mut input)?
@@ -303,7 +316,11 @@ impl<const LOCAL: bool> Inventory<LOCAL> {
             // Surface and distance use every measured face. The full
             // polygon radius is computed on the owner before publication.
             surface_area: 0.,
-            bounding_radius: if LOCAL { positive(&mut input)? } else { 0. },
+            bounding_radius: if MODE != FULL {
+                positive(&mut input)?
+            } else {
+                0.
+            },
             minimum_generator_face_distance: 0.,
             incidences: Vec::new(),
         });
@@ -319,7 +336,7 @@ impl<const LOCAL: bool> Inventory<LOCAL> {
         }
         for _ in 0..count {
             let raw = input.bytes()?;
-            let (face, right_translation) = read_face::<LOCAL>(raw, motion, index, generator)?;
+            let (face, right_translation) = read_face::<MODE>(raw, motion, index, generator)?;
             if self.faces.last().is_some_and(|f| f.key >= face.key) {
                 return Err("duplicate or unordered paired face".into());
             }
@@ -328,7 +345,7 @@ impl<const LOCAL: bool> Inventory<LOCAL> {
                 let s = self.incident.len();
                 let expected = patch.faces.get(s).ok_or("extra incident drift face")?;
                 if face.key != expected.key
-                    || raw != face_record::<LOCAL>(expected, patch.support.translations[s])?
+                    || raw != face_record::<MODE>(expected, patch.support.translations[s])?
                 {
                     return Err("paired drift face differs on its incident owner".into());
                 }
@@ -360,19 +377,24 @@ impl<const LOCAL: bool> Inventory<LOCAL> {
         for (c, rows) in self.cells.iter_mut().zip(self.incidence) {
             c.incidences = rows;
         }
-        if LOCAL {
+        if MODE != FULL {
             // Ordered metric equality and mutual fan digests have already
             // been checked. Move the owned polygons, avoiding a second copy.
             for (&j, source) in self.incident.iter().zip(patch.faces) {
                 let target = &mut self.faces[j];
-                if !target.same_metrics(&source) {
+                if MODE == FLUX {
+                    if !target.same_surface(&source) || source.covariance.is_none() {
+                        return Err("unmatched incident surface".into());
+                    }
+                    target.covariance = source.covariance;
+                } else if !target.same_metrics(&source) {
                     return Err("unmatched incident face metrics".into());
                 }
                 target.polygon = source.polygon;
                 target.local_fan = source.local_fan;
             }
         }
-        self.report.resident_polygons = if LOCAL {
+        self.report.resident_polygons = if MODE != FULL {
             self.incident.len()
         } else {
             self.faces.len()
@@ -383,7 +405,7 @@ impl<const LOCAL: bool> Inventory<LOCAL> {
             self.faces,
             length,
             self.quality,
-            LOCAL,
+            MODE != FULL,
         ))?;
         Ok((
             SupportedGeometry3 {
@@ -399,7 +421,7 @@ impl<const LOCAL: bool> Inventory<LOCAL> {
 }
 
 impl patch::Paired {
-    pub(super) fn publish<const LOCAL: bool>(
+    pub(super) fn publish<const MODE: u8>(
         self,
         motion: &Drift<'_>,
         cut: SupportCut<'_>,
@@ -421,8 +443,8 @@ impl patch::Paired {
                 Err("invalid owner patch".into())
             },
         )?;
-        let mut state = Inventory::<LOCAL>::new(&self, index);
-        if LOCAL {
+        let mut state = Inventory::<MODE>::new(&self, index);
+        if MODE != FULL {
             state.report.polygon_check_bytes = incident::compare(&self.patch, cut, layout, team)?;
         }
         for (tile, placement) in owners.chunks(TILE).enumerate() {
@@ -433,7 +455,7 @@ impl patch::Paired {
                 layout,
                 layout.exchange(placement, &|slot| {
                     let pin = pins.get(slot).ok_or("bad paired publication slot")?;
-                    let packet = self.record::<LOCAL>(start + slot)?;
+                    let packet = self.record::<MODE>(start + slot)?;
                     pin.set(digest(&[&packet]))
                         .map_err(|_| "duplicate drift producer")?;
                     Ok(packet)
@@ -505,6 +527,22 @@ mod tests {
             assert_eq!(local_audit.resident_polygons, full.geometry().faces().len());
             assert_eq!(local_audit.polygon_check_bytes, 0);
             assert!(local_audit.published_bytes < audit.published_bytes);
+            let (flux, flux_cost, flux_audit) = HalfSpaceOracle3::build_flux_moment_drift_periodic(
+                &path,
+                &v,
+                1.,
+                &owners,
+                &layout,
+                None,
+                |g| Ok(vec![0; g.faces().len()]),
+            )?;
+            same_cells_and_faces(full.geometry(), flux.geometry());
+            assert_eq!(flux_cost, cost);
+            assert_eq!(
+                flux_audit.flux_moments,
+                Some([full.geometry().faces().len(), 0, 0, 0])
+            );
+            assert!(flux_audit.published_bytes < local_audit.published_bytes);
             same_cells_and_faces(full.geometry(), got.geometry());
             assert_eq!(
                 format!("{:?}", full.geometry().quality()),
@@ -547,44 +585,44 @@ mod tests {
         let cloud = mesh(IndexedPeriodicFaces3::new(domain, &sites))?;
         let work = cloud.clipping(true);
         let mut pair = work.paired(&[41; 32], &owners, 0, &layout, None)?.unwrap();
-        let local = pair.record::<true>(0)?;
-        let mut wrong_mode = Inventory::<false>::new(&pair, (8, false));
+        let local = pair.record::<VERTICES>(0)?;
+        let mut wrong_mode = Inventory::<FULL>::new(&pair, (8, false));
         assert!(
             wrong_mode
                 .append(&local, &motion, &pair.patch, cut)
                 .is_err()
         );
-        let first = pair.record::<false>(0)?;
-        let second = pair.record::<false>(1)?;
-        assert!(pair.record::<false>(8).is_err());
-        let mut missing = Inventory::<false>::new(&pair, (8, false));
+        let first = pair.record::<FULL>(0)?;
+        let second = pair.record::<FULL>(1)?;
+        assert!(pair.record::<FULL>(8).is_err());
+        let mut missing = Inventory::<FULL>::new(&pair, (8, false));
         missing.append(&first, &motion, &pair.patch, cut)?;
         assert!(missing.append(&first, &motion, &pair.patch, cut).is_err());
         assert!(
-            Inventory::<false>::new(&pair, (8, false))
+            Inventory::<FULL>::new(&pair, (8, false))
                 .append(&second, &motion, &pair.patch, cut)
                 .is_err()
         );
         let mut broken = first.clone();
         broken[47] ^= 1;
         assert!(
-            Inventory::<false>::new(&pair, (8, false))
+            Inventory::<FULL>::new(&pair, (8, false))
                 .append(&broken, &motion, &pair.patch, cut)
                 .is_err()
         );
         pair.patch.generation[0] ^= 1;
         assert!(
-            Inventory::<false>::new(&pair, (8, false))
+            Inventory::<FULL>::new(&pair, (8, false))
                 .append(&first, &motion, &pair.patch, cut)
                 .is_err()
         );
         pair.patch.generation[0] ^= 1;
         let previous = pair.patch.support.translations[0][0];
         pair.patch.support.translations[0][0] += 1.;
-        let altered = pair.record::<false>(0)?;
+        let altered = pair.record::<FULL>(0)?;
         pair.patch.support.translations[0][0] = previous;
         assert!(
-            Inventory::<false>::new(&pair, (8, false))
+            Inventory::<FULL>::new(&pair, (8, false))
                 .append(&altered, &motion, &pair.patch, cut)
                 .is_err()
         );
@@ -613,9 +651,9 @@ mod tests {
         let work = cloud.clipping(true);
         let mut pair = work.paired(&[41; 32], &owners, 0, &layout, None)?.unwrap();
         pair.patch.cells[0].bounding_radius *= 2.;
-        let mut inventory = Inventory::<true>::new(&pair, (8, false));
+        let mut inventory = Inventory::<VERTICES>::new(&pair, (8, false));
         for i in 0..owners.len() {
-            inventory.append(&pair.record::<true>(i)?, &motion, &pair.patch, cut)?;
+            inventory.append(&pair.record::<VERTICES>(i)?, &motion, &pair.patch, cut)?;
         }
         assert!(inventory.finish(pair, work.length).is_err());
         Ok(())

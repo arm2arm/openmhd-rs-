@@ -214,9 +214,11 @@ impl SharedFaceCurl3 {
         let mut covariances = Vec::with_capacity(count);
         for slot in 0..count {
             let j = moment_faces.as_ref().map_or(slot, |v| v[slot]);
-            let cov = &geometry.faces()[j].covariance;
-            validate_face_covariance(cov, &mesh.faces()[j])?;
-            covariances.push(*cov);
+            let cov = geometry.faces()[j]
+                .covariance()
+                .map_err(|_| FitError3::InvalidSample)?;
+            validate_face_covariance(&cov, &mesh.faces()[j])?;
+            covariances.push(cov);
         }
         let mut slots = vec![usize::MAX; n];
         let mut selected = Vec::new();

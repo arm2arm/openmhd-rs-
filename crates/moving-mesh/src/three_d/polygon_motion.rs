@@ -346,9 +346,10 @@ impl PrescribedPolygonRates3 {
                 let area_vector_rate = area_vector.map(Sum::get);
                 let relative_centroid_velocity = first.map(|x| x.get() / f.area);
                 let centroid_velocity = add(velocity[left], relative_centroid_velocity);
+                let covariance = f.covariance()?;
                 let covariance_rate: Tensor3 = std::array::from_fn(|i| {
                     std::array::from_fn(|j| {
-                        (second[i][j].get() - area_rate.get() * f.covariance[i][j]) / f.area
+                        (second[i][j].get() - area_rate.get() * covariance[i][j]) / f.area
                     })
                 });
                 if !area_vector_rate
@@ -421,11 +422,12 @@ impl PrescribedPolygonRates3 {
                     normal_rate(k + 1) / f.area - dilation * f.centroid_offset[k]
                 });
                 let index = [[4, 5, 6], [5, 7, 8], [6, 8, 9]];
+                let covariance = f.covariance()?;
                 let covariance_rate: Tensor3 = std::array::from_fn(|j| {
                     std::array::from_fn(|k| {
                         let [x, y] = [f.centroid_offset[j], f.centroid_offset[k]];
                         normal_rate(index[j][k]) / f.area
-                            - dilation * (f.covariance[j][k] + x * y)
+                            - dilation * (covariance[j][k] + x * y)
                             - frame_rate[j] * y
                             - x * frame_rate[k]
                     })
@@ -524,7 +526,7 @@ impl PrescribedCubicPolygonRates3 {
             let dilation = density(0);
             let [cx, cy, cz] = [density(1), density(2), density(3)];
             let dc = [cx, cy, cz];
-            let c = &face.covariance;
+            let c = face.covariance()?;
             let third_rate = std::array::from_fn(|m| {
                 let [i, j, k] = CUBIC_TERMS3[m];
                 density(10 + m)
@@ -884,8 +886,8 @@ mod tests {
                            (b.key, b.left, b.right, b.right_wrapped_image));
                 assert_eq!(a.polygon.len(), b.polygon.len());
                 compare(a.area,b.area,a.area,&mut measure_maximum);
-                for (x, y) in a.normal.into_iter().chain(a.centroid_offset).chain(a.covariance.into_iter().flatten())
-                    .zip(b.normal.into_iter().chain(b.centroid_offset).chain(b.covariance.into_iter().flatten())) {
+                for (x, y) in a.normal.into_iter().chain(a.centroid_offset).chain(a.covariance().unwrap().into_iter().flatten())
+                    .zip(b.normal.into_iter().chain(b.centroid_offset).chain(b.covariance().unwrap().into_iter().flatten())) {
                     compare(x, y, 1., &mut metric_maximum);
                 }
                 let (old_face,new_face) = (old.face_ref(i).unwrap(),new.face_ref(i).unwrap());

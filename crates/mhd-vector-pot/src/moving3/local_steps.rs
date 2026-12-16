@@ -701,11 +701,22 @@ impl Hierarchy {
                 // clip from the same directory as the prediction without
                 // staging the full vector of endpoints on every rank.
                 let distributed = work.owner_lloyd && !origin.cartesian && topological;
+                // Only routed columns and motion avoid the remote tensors.
+                // Keep the original metric path when a full motion table is needed.
+                let flux = targets.and_then(|m| m.assembly).filter(|_| {
+                    incident_cut
+                        && distributed
+                        && work.owner_columns
+                        && route.as_ref().is_some_and(|r| {
+                            r.transport.peer_vectors() || r.transport.rank_count().get() == 1
+                        })
+                });
                 let sites = (!distributed).then(endpoints).transpose();
                 layout.agree_bytes(&[
                     u8::from(sites.is_ok()),
                     u8::from(distributed),
                     u8::from(incident_cut),
+                    u8::from(flux.is_some()),
                 ])?;
                 let sites = sites?;
                 let mut build = |cut: bool| -> Result<(SupportedGeometry3, ClipCensus3)> {
@@ -718,7 +729,11 @@ impl Hierarchy {
                                 sim.velocity,
                                 elapsed,
                                 owners,
-                                cut,
+                                if cut {
+                                    flux.map_or(metric::DriftCut::Vertices, metric::DriftCut::Flux)
+                                } else {
+                                    metric::DriftCut::Full
+                                },
                                 work.team,
                             )?;
                         drift_sites = Some(result.sites);

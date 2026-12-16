@@ -86,10 +86,11 @@ fn compare(reference: &SupportedGeometry3, indexed: &SupportedGeometry3) {
             close(x, y);
         }
         for (x, y) in l
-            .covariance
+            .covariance()
+            .unwrap()
             .iter()
             .flatten()
-            .zip(r.covariance.iter().flatten())
+            .zip(r.covariance().unwrap().iter().flatten())
         {
             close(*x, *y);
         }

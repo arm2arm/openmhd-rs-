@@ -90,7 +90,7 @@ fn manifests(
         }
         let other = if a == cut.rank { b } else { a };
         let prefix = stamps[other].unwrap_or(patch.generation);
-        let row = face_record::<false>(f, patch.support.translations[j])?;
+        let row = face_record::<FULL>(f, patch.support.translations[j])?;
         stamps[other] = Some(digest(&[&prefix, &f.left.to_le_bytes(), &row]));
     }
     Ok(stamps

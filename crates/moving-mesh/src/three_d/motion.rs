@@ -168,7 +168,10 @@ fn face_rate(
         (dot(wall_velocity, normal), [0.0; 3])
     };
     let volume_flux = face.area * normal_speed;
-    let central_moment_flux = face.covariance.map(|row| face.area * dot(row, gradient));
+    let central_moment_flux = face
+        .covariance()
+        .map_err(|_| MotionRateError3::Unrepresentable("missing surface covariance"))?
+        .map(|row| face.area * dot(row, gradient));
     if ![normal_speed, volume_flux]
         .into_iter()
         .chain(gradient)

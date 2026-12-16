@@ -485,6 +485,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         "POLYGONS {rank} {step} {} {} {}",
                         a.resident_polygons, p.sweep_global, a.polygon_check_bytes
                     );
+                    if let Some([kept, sent, received, bytes]) = a.flux_moments {
+                        eprintln!("TENSORS {rank} {step} {kept} {sent} {received} {bytes}");
+                    }
                 }
                 let [checked, extra] = p.mean_rows;
                 eprintln!("MEAN {rank} {step} {checked} {extra}");

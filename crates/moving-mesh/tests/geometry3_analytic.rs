@@ -133,7 +133,7 @@ fn tensor(namespace: u64, name: &str, axes: [&[f64]; 3], intervals: [&[[f64; 2]]
                     } else {
                         0.0
                     };
-                    close(face.covariance[a][b], expected, 1.0);
+                    close(face.covariance().unwrap()[a][b], expected, 1.0);
                 }
             }
         }

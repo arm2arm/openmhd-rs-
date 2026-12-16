@@ -29,16 +29,52 @@ pub(in super::super) fn face_owners(
     ranks: NonZeroUsize,
     curve: moving_mesh::parallel::partition::Curve,
 ) -> Result<Vec<usize>> {
-    let domain = mesh.domain();
-    let sites: Vec<_> = mesh
-        .cells()
-        .iter()
-        .map(|c| Site {
-            id: c.id.entity(),
+    assign(
+        mesh.domain(),
+        mesh.cells().iter().map(|c| (c.id.entity(), c.centroid)),
+        mesh.faces().iter().map(|f| (f.left, f.right)),
+        ranks,
+        curve,
+    )
+}
+
+/// Plan the same ordered flux jobs before assembling the reconstruction mesh.
+/// Read first moments only. The senders still own the surface tensors.
+pub(in super::super) fn moment_owners(
+    g: &moving_mesh::three_d::ValidatedGeometry3,
+    ranks: NonZeroUsize,
+    curve: moving_mesh::parallel::partition::Curve,
+) -> Result<Vec<usize>> {
+    assign(
+        g.domain(),
+        g.cells().iter().map(|c| {
+            (
+                c.generator.id.entity(),
+                std::array::from_fn(|k| c.generator.position[k] + c.centroid_offset[k]),
+            )
+        }),
+        g.faces()
+            .iter()
+            .map(|f| (f.left as usize, f.right.map(|r| r as usize))),
+        ranks,
+        curve,
+    )
+}
+
+fn assign(
+    domain: moving_mesh::three_d::Domain3,
+    centers: impl Iterator<Item = (moving_mesh::parallel::partition::EntityId, Vec3)>,
+    faces: impl ExactSizeIterator<Item = (usize, Option<usize>)>,
+    ranks: NonZeroUsize,
+    curve: moving_mesh::parallel::partition::Curve,
+) -> Result<Vec<usize>> {
+    let sites: Vec<_> = centers
+        .map(|(id, centroid)| Site {
+            id,
             // The centroid is represented in its generator's chart and
             // can lie across a periodic seam after a drift.
             position: std::array::from_fn(|k| {
-                let x = c.centroid[k];
+                let x = centroid[k];
                 let lo = domain.anchor[k];
                 let w = domain.width[k];
                 if (lo..lo + w).contains(&x) {
@@ -52,12 +88,9 @@ pub(in super::super) fn face_owners(
         .collect();
     // Use the low ID also across the periodic seam. This fixes ordering,
     // not the rank on which the Riemann problem has to be solved.
-    let mut producers = Vec::with_capacity(mesh.faces().len());
-    for face in mesh.faces() {
-        let left = face.left;
-        let right = face
-            .right
-            .ok_or("distributed MHD requires a periodic mesh")?;
+    let mut producers = Vec::with_capacity(faces.len());
+    for (left, right) in faces {
+        let right = right.ok_or("distributed MHD requires a periodic mesh")?;
         let i = if sites[left].id <= sites[right].id {
             left
         } else {

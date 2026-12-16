@@ -200,6 +200,19 @@ layouts reproduced their native serial files. The old mesh can be
 released between mixed ticks. The accepted geometry, synchronized
 state, global schedule and site discovery still require work.
 
+## Face tensor routing, 16 December 2026 UTC
+
+[Moving moments](../benchmarks/m4/moving-bins/owners/scaling/compact/FLUX_MOMENTS.md) sends the surface tensor to
+a third rank only when it owns the flux job. Use `face.covariance()?`
+in place of direct field access. An unrequested tensor is unavailable
+on a nonincident rank. Keep the complete builders for dense consumers.
+Job 5252 passed 380 Rust tests. Two-node jobs 5253–5255 compared
+4³, 8³ and 16³ geometry. Job 5256 checked mixed gas ticks on 4³.
+All 17 REANA cases matched the earlier histories, including four
+distinct native payloads. Job 5257 passed 306 offline checks.
+Next distribute remaining surface and cell measurements, remove
+the parent gather and measure repeated scaling across nodes.
+
 ## Incident polygons, 16 December 2026 UTC
 
 [Incident polygons](../benchmarks/m4/moving-bins/owners/scaling/compact/INCIDENT_VERTICES.md) retain vertex coordinates and local fans
