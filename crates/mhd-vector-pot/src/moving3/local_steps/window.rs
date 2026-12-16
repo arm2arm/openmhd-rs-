@@ -103,6 +103,18 @@ impl Start {
         })
     }
 
+    pub(super) fn owned(
+        params: Parameters,
+        origin: PathStart,
+        velocity: BTreeMap<CellId, Vec3>,
+    ) -> Self {
+        Self {
+            params,
+            origin,
+            velocity,
+        }
+    }
+
     pub(super) fn input(&self) -> Input<'_> {
         Input {
             params: self.params,

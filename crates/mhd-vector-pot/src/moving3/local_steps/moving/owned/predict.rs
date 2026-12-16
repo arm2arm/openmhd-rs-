@@ -328,6 +328,126 @@ impl CellMap {
     }
 
     #[allow(clippy::too_many_arguments)]
+    fn gas_halo(
+        &self,
+        layout: &dyn Transport,
+        plan: &HaloPlan,
+        tick: u32,
+        cells: &[CellState3],
+        epoch: &Epoch,
+        model: &Model3,
+        stencil: &Stencil,
+        b: &[Vec3],
+    ) -> Result<(Vec<CellState3>, Vec<mhd_core::Primitive>)> {
+        let mesh = epoch.magnetic.samples().mesh();
+        let rows = layout.predict_gas(plan, &|i| {
+            let s = self.slot[i].ok_or("gas row requested from non-owner")?;
+            let mut r = [0.; 7];
+            r[0] = i as f64;
+            r[1] = f64::from(tick);
+            r[2..].copy_from_slice(&cells[s].conserved);
+            Ok(r)
+        })?;
+        let recovered = (|| -> Result<_> {
+            if rows.len() != stencil.gas.len() {
+                return Err("missing gas predictor".into());
+            }
+            let mut shadow = Vec::with_capacity(rows.len());
+            let mut gas = Vec::with_capacity(rows.len());
+            for ((key, row), &i) in rows.into_iter().zip(&stencil.gas) {
+                if key != i || row[0] != i as f64 || row[1] != f64::from(tick) {
+                    return Err("misrouted gas predictor".into());
+                }
+                let conserved: Conservative = row[2..].try_into().unwrap();
+                gas.push(model.eos.recover(
+                    conserved.map(|x| x / mesh.cells()[i].volume),
+                    b[shadow.len()],
+                )?);
+                shadow.push(CellState3 {
+                    conserved,
+                    potential: stencil.a[stencil.potential_slot(i)],
+                    phi: stencil.phi[stencil.potential_slot(i)][0],
+                });
+            }
+            Ok((shadow, gas))
+        })();
+        agreed(layout, recovered)
+    }
+
+    // Hash only this receiver's ordered subscriptions while the accepted
+    // state is still available. A stale but finite ghost must fail too.
+    pub(in super::super) fn opening_hash(
+        &self,
+        layout: &dyn Exchange,
+        rank: usize,
+        sim: &PeriodicMhd3,
+    ) -> Result<[u8; 32]> {
+        let (_, gas) = Stencil::for_rank(&sim.epoch, &self.owner, layout, rank)?;
+        let magnetic = potential::subscriptions(sim.epoch.magnetic.samples(), &gas)?;
+        let mut w = Encoder::new();
+        for (i, c) in sim.state.iter().enumerate() {
+            if magnetic.wanted(i, rank) {
+                w.usize(i);
+                w.floats(&c.potential);
+                w.float(c.phi);
+                if gas.wanted(i, rank) {
+                    w.floats(&c.conserved);
+                }
+            }
+        }
+        Ok(mhd_io::digest(&[&w.finish()]))
+    }
+
+    pub(in super::super) fn opening_halos(
+        &self,
+        layout: &dyn Transport,
+        epoch: &Epoch,
+        cells: &[CellState3],
+        model: &Model3,
+        field: &[Vec3],
+        reuse: &opening::Reuse,
+    ) -> Result<(Stencil, Vec<CellState3>, Closure)> {
+        let (mut stencil, plan) = agreed(layout, Stencil::build(epoch, &self.owner, layout))?;
+        self.predict_potential(
+            layout,
+            epoch.magnetic.samples(),
+            &plan,
+            0,
+            cells,
+            &mut stencil,
+        )?;
+        let b: Vec<_> = stencil.gas.iter().map(|&i| field[i]).collect();
+        let (state, gas) = self.gas_halo(layout, &plan, 0, cells, epoch, model, &stencil, &b)?;
+        let mut w = Encoder::new();
+        for i in 0..self.owner.len() {
+            let k = stencil.potential_slot(i);
+            if k != usize::MAX {
+                w.usize(i);
+                w.floats(&stencil.a[k]);
+                w.float(stencil.phi[k][0]);
+                if plan.wanted(i, layout.local_rank()) {
+                    w.floats(&state[stencil.slot(i)].conserved);
+                }
+            }
+        }
+        let valid = mhd_io::digest(&[&w.finish()]) == reuse.halo;
+        layout.agree_bytes(&[u8::from(valid)])?;
+        if !valid {
+            return Err("changed Lloyd opening halo".into());
+        }
+        Ok((
+            stencil,
+            state,
+            Closure {
+                gas,
+                b,
+                auxiliary: reuse.auxiliary.clone(),
+                bulk: reuse.bulk,
+            },
+        ))
+    }
+
+    #[allow(clippy::too_many_arguments)]
     pub(in super::super::super) fn predict_stencil(
         &self,
         layout: &dyn Transport,
@@ -343,7 +463,6 @@ impl CellMap {
         partitioned_gas: bool,
         team: Option<&parallel::RankTeam>,
     ) -> Result<Prediction> {
-        let mesh = epoch.magnetic.samples().mesh();
         let (mut stencil, plan) = Stencil::build(epoch, &self.owner, layout)?;
         let potential_plan = if local_potential
             && distributed_field
@@ -388,38 +507,8 @@ impl CellMap {
             epoch.check_mean(model, &full)?;
             (stencil.gas.iter().map(|&i| full[i]).collect(), [0; 2])
         };
-        let rows = layout.predict_gas(&plan, &|i| {
-            let s = self.slot[i].ok_or("gas row requested from non-owner")?;
-            let mut r = [0.; 7];
-            r[0] = i as f64;
-            r[1] = f64::from(tick);
-            r[2..].copy_from_slice(&cells[s].conserved);
-            Ok(r)
-        })?;
-        let recovered = (|| -> Result<_> {
-            if rows.len() != stencil.gas.len() {
-                return Err("missing gas predictor".into());
-            }
-            let mut shadow = Vec::with_capacity(rows.len());
-            let mut gas = Vec::with_capacity(rows.len());
-            for ((key, row), &i) in rows.into_iter().zip(&stencil.gas) {
-                if key != i || row[0] != i as f64 || row[1] != f64::from(tick) {
-                    return Err("misrouted gas predictor".into());
-                }
-                let conserved: Conservative = row[2..].try_into().unwrap();
-                gas.push(model.eos.recover(
-                    conserved.map(|x| x / mesh.cells()[i].volume),
-                    b[shadow.len()],
-                )?);
-                shadow.push(CellState3 {
-                    conserved,
-                    potential: stencil.a[stencil.potential_slot(i)],
-                    phi: stencil.phi[stencil.potential_slot(i)][0],
-                });
-            }
-            Ok((shadow, gas))
-        })();
-        let (shadow, gas) = agreed(layout, recovered)?;
+        let (shadow, gas) =
+            self.gas_halo(layout, &plan, tick, cells, epoch, model, &stencil, &b)?;
         // Exactly reproduce the serial order, including for non-contiguous
         // Hilbert cuts. Rotate the accumulator over the common tick grid.
         let review = partitioned_gas

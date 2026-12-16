@@ -32,12 +32,20 @@ impl Stencil {
         owners: &[usize],
         layout: &dyn routing::Transport,
     ) -> Result<(Self, HaloPlan)> {
+        Self::for_rank(epoch, owners, layout, layout.local_rank())
+    }
+
+    pub fn for_rank(
+        epoch: &Epoch,
+        owners: &[usize],
+        layout: &(impl parallel::layout::Exchange + ?Sized),
+        rank: usize,
+    ) -> Result<(Self, HaloPlan)> {
         let mesh = epoch.magnetic.samples().mesh();
         let n = mesh.cells().len();
         if n != owners.len() {
             return Err("predictor catalogue size mismatch".into());
         }
-        let rank = layout.local_rank();
         let producers = distributed::owners(mesh, layout)?;
         let mut endpoints = vec![Vec::<usize>::new(); n];
         let mut needs = Vec::new();

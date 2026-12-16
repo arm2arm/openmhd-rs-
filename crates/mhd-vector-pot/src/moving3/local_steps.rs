@@ -140,8 +140,11 @@ struct Schedule {
 
 impl Schedule {
     fn new(sim: &PeriodicMhd3, caps: &[f64], width: f64) -> Option<Self> {
-        let faces = sim
-            .epoch
+        Self::from_limits(&sim.epoch, &sim.staged.cell_timestep_limits, caps, width)
+    }
+
+    fn from_limits(epoch: &Epoch, limits: &[f64], caps: &[f64], width: f64) -> Option<Self> {
+        let faces = epoch
             .magnetic
             .samples()
             .mesh()
@@ -151,11 +154,12 @@ impl Schedule {
             .collect::<Vec<_>>();
         // Share the limiter and face catalogue with the MPI work forecast.
         // Clipping an unbounded ceiling to width leaves its bin at zero.
-        let cells = sim
+        let cells = epoch
+            .support
             .geometry()
             .cells()
             .iter()
-            .zip(&sim.staged.cell_timestep_limits)
+            .zip(limits)
             .zip(caps)
             .map(|((cell, &cfl), &cap)| {
                 (

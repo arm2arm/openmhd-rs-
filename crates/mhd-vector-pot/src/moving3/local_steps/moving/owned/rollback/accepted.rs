@@ -11,6 +11,7 @@ pub(super) struct Accepted {
     cfl: f64,
     pub(super) owners: Box<[usize]>,
     expected: Vec<[u8; 32]>,
+    reuse: Option<opening::Reuse>,
 }
 
 fn prefix(rank: usize, generation: &[u8; 32]) -> Encoder {
@@ -106,6 +107,7 @@ impl Parent {
         layout: &dyn Exchange,
         rank: usize,
         map: &CellMap,
+        stencil_open: bool,
     ) -> Result<Self> {
         let mut snapshot = Snapshot::capture(layout, rank, &self, map)?;
         let Self::Restage(sim, _, Some(owners)) = self else {
@@ -117,7 +119,15 @@ impl Parent {
             &owners,
             &sim.state,
         );
+        let reuse = if stencil_open {
+            let reuse = agree(layout, opening::Reuse::new(&sim, map, layout, rank))?;
+            layout.agree_bytes(&[u8::from(reuse.is_some())])?;
+            reuse
+        } else {
+            None
+        };
         snapshot.accepted = Some(Box::new(Accepted {
+            reuse,
             seed: opening::Seed::from(&*sim),
             cfl: macro_cfl_limit(sim.staged.cell_timestep_limits.iter().copied()),
             field: sim.closure.b,
@@ -154,6 +164,7 @@ impl Parent {
         &self,
         layout: Option<&dyn Exchange>,
         work: &mut Work<'_>,
+        rank: Option<usize>,
     ) -> Result<opening::Source<'_>> {
         if let Some(sim) = self.current() {
             return Ok(opening::Source::Dense(sim));
@@ -166,6 +177,34 @@ impl Parent {
             .as_ref()
             .ok_or("retry rollback before opening a window")?;
         let layout = layout.ok_or("owner parent needs a layout")?;
+        if let (Some(reuse), Some(rank)) = (&a.reuse, rank) {
+            let cells = (|| -> Result<Vec<CellState3>> {
+                let wire = payload(rank, &p.parent, &a.owners, &p.block)?;
+                if a.expected.get(rank) != Some(&digest(&[&wire])) {
+                    return Err("unmatched opening rows".into());
+                }
+                let mut r = Decoder::new(&wire[48..]);
+                let cells = (0..p.local)
+                    .map(|_| -> Result<_> {
+                        Ok(CellState3 {
+                            conserved: r.floats()?,
+                            potential: r.floats()?,
+                            phi: r.float()?,
+                        })
+                    })
+                    .collect::<Result<_>>()?;
+                r.finish()?;
+                Ok(cells)
+            })();
+            return Ok(opening::Source::Local(opening::Local {
+                seed: &a.seed,
+                field: &a.field,
+                limit: a.cfl,
+                reuse,
+                parent: &p.parent,
+                cells: agree(layout, cells)?,
+            }));
+        }
         let ranks: Vec<_> = (0..layout.rank_count().get()).collect();
         let packets = layout.exchange(&ranks, &|rank| {
             payload(rank, &p.parent, &a.owners, &p.block).map_err(|e| e.to_string())

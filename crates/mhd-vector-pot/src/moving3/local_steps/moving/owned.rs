@@ -56,6 +56,7 @@ pub struct DistributedMovingSteps3<'a, L, const LOCAL: bool = false> {
     incident_close: bool,
     replay_planes: bool,
     owner_parent: bool,
+    stencil_open: bool,
     sweep_transport: Option<SweepAdapter<L>>,
 }
 
@@ -72,7 +73,7 @@ pub struct Migration3 {
 pub(in super::super) struct CellMap {
     pub(in super::super) owner: Vec<usize>,
     pub(in super::super) incident: Option<Incident>,
-    ids: [u8; 32],
+    pub(super) ids: [u8; 32],
     decision: Option<BalanceReport3>,
     pub(in super::super) committed: usize,
     pub(in super::super) global: Vec<usize>,
@@ -129,6 +130,58 @@ fn install(h: &mut Hierarchy, rows: &[Row]) {
 }
 
 impl CellMap {
+    pub(super) fn previous(ids: [u8; 32], owners: &[usize], indices: &[usize]) -> Self {
+        let mut slot = vec![None; owners.len()];
+        for (k, &i) in indices.iter().enumerate() {
+            slot[i] = Some(k);
+        }
+        Self {
+            owner: owners.to_vec(),
+            incident: None,
+            ids,
+            decision: None,
+            committed: 0,
+            global: indices.to_vec(),
+            slot,
+        }
+    }
+
+    fn migrate_cells(&self, layout: &impl Layout, h: &Hierarchy, next: &Self) -> Result<Vec<Row>> {
+        let plan = HaloPlan::new(self.owner.clone(), next.owner.iter().copied().enumerate())?;
+        let incoming = layout.halo_rows("moving-ledger", &plan, |i| {
+            let s = self.slot[i].ok_or("migration requested from non-owner")?;
+            Ok(pack(h, i, s))
+        })?;
+        let checked = (|| -> Result<Vec<Row>> {
+            if incoming.len() != next.global.len() {
+                return Err("incomplete moving owner migration".into());
+            }
+            next.global
+                .iter()
+                .map(|&i| {
+                    let row = incoming.get(&i).ok_or("missing moving owner")?;
+                    check(h, i, row)?;
+                    Ok(*row)
+                })
+                .collect()
+        })();
+        layout.agree(&[u8::from(checked.is_ok())])?;
+        checked
+    }
+
+    pub(in super::super) fn open_cells(
+        &self,
+        layout: &impl Layout,
+        h: &mut Hierarchy,
+        next: &Self,
+    ) -> Result<()> {
+        if self.owner != next.owner {
+            let rows = self.migrate_cells(layout, h, next)?;
+            install(h, &rows);
+        }
+        Ok(())
+    }
+
     fn new(
         t: &Trial,
         rank: usize,
@@ -357,8 +410,11 @@ impl Trial {
             state.routed,
             Some(state),
         )?;
-        let rows: Vec<_> = map.global.iter().map(|&i| pack(&self.h, i, i)).collect();
-        install(&mut self.h, &rows);
+        let closing = self.map.take();
+        if closing.is_none() {
+            let rows: Vec<_> = map.global.iter().map(|&i| pack(&self.h, i, i)).collect();
+            install(&mut self.h, &rows);
+        }
         if let Some(old) = previous {
             let before = self.h.face_sample.len();
             work.sweeps.ok_or("no Lloyd opening transport")?.reopen(
@@ -366,6 +422,7 @@ impl Trial {
                 &mut self.metric,
                 old,
                 &map,
+                closing.as_ref(),
             )?;
             if let Some(profile) = &mut work.profile {
                 profile.reopened_faces = Some([
@@ -755,6 +812,7 @@ impl MovingSteps3 {
             incident_close: false,
             replay_planes: false,
             owner_parent: false,
+            stencil_open: false,
             placement,
         })
     }
@@ -830,6 +888,7 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             incident_close: self.incident_close,
             replay_planes: self.replay_planes,
             owner_parent: self.owner_parent,
+            stencil_open: self.stencil_open,
             ..Work::default()
         }
     }
@@ -903,26 +962,7 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             self.placement.routed,
             None,
         )?;
-        let plan = HaloPlan::new(old.owner.clone(), next.owner.iter().copied().enumerate())?;
-        let incoming = self.layout.halo_rows("moving-ledger", &plan, |i| {
-            let s = old.slot[i].ok_or("migration requested from non-owner")?;
-            Ok(pack(&t.h, i, s))
-        })?;
-        let checked = (|| -> Result<Vec<Row>> {
-            if incoming.len() != next.global.len() {
-                return Err("incomplete moving owner migration".into());
-            }
-            next.global
-                .iter()
-                .map(|&i| {
-                    let row = incoming.get(&i).ok_or("missing moving owner")?;
-                    check(&t.h, i, row)?;
-                    Ok(*row)
-                })
-                .collect()
-        })();
-        self.layout.agree(&[u8::from(checked.is_ok())])?;
-        let rows = checked?;
+        let rows = old.migrate_cells(self.layout, &t.h, &next)?;
         let mut report = Migration3::default();
         for (s, &i) in old.global.iter().enumerate() {
             if next.owner[i] != rank {

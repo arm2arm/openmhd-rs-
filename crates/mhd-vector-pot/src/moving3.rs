@@ -2098,14 +2098,22 @@ impl PeriodicMhd3 {
         if self.epoch.translation.is_some() {
             return Err("split translation requires the certified event trajectory".into());
         }
-        let g = self.geometry();
-        let max_planes = match (smooth_path(g, &self.velocity, dt), path_image_budget) {
+        Self::path_for_velocity(self.geometry(), &self.velocity, dt, path_image_budget)
+    }
+
+    fn path_for_velocity(
+        g: &ValidatedGeometry3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        dt: f64,
+        path_image_budget: Option<usize>,
+    ) -> Result<Option<(KineticPeriodicIndex3, usize)>> {
+        let max_planes = match (smooth_path(g, velocity, dt), path_image_budget) {
             (Ok(()), _) => return Ok(None),
             (Err(error), None) => return Err(error),
             (Err(_), Some(max_planes)) => max_planes,
         };
         let sites: Vec<_> = g.cells().iter().map(|c| c.generator).collect();
-        let index = KineticPeriodicIndex3::new(g.domain(), &sites, &self.velocity, dt)?;
+        let index = KineticPeriodicIndex3::new(g.domain(), &sites, velocity, dt)?;
         Ok(Some((index, max_planes)))
     }
 

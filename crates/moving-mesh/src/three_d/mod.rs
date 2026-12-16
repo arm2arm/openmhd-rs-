@@ -30,7 +30,7 @@ pub use advance::{
 pub use lloyd::{
     GasMotion3, LloydCentroids3, LloydConfig3, LloydError3, LloydStep3, OwnerLloyd3,
     predict_lloyd_step3, predict_lloyd_velocities3, predict_lloyd_with,
-    predict_owner_lloyd_velocities3,
+    predict_local_flow_lloyd_velocities3, predict_owner_lloyd_velocities3,
 };
 pub use motion::{
     CellMotionRate3, FaceMotionRate3, LocalMotionPlan3, LocalMotionRates3, MotionRateError3,
