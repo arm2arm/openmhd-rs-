@@ -84,7 +84,7 @@ impl MovingSteps3 {
 
     fn set_cell_step_caps(&mut self, caps: Vec<f64>) -> Result<()> {
         if self.active.is_some()
-            || self.parent.resident().is_none()
+            || self.parent.current().is_none()
             || caps.len() != self.cell_caps.len()
             || caps.iter().any(|&v| v.is_nan() || v <= 0.)
         {
@@ -106,12 +106,14 @@ impl MovingSteps3 {
         }
         match self.parent {
             Parent::Resident(p) => Ok(*p),
-            Parent::Local(_) => Err("recover the local parent before releasing it".into()),
+            Parent::Local(_) | Parent::Restage(..) => {
+                Err("recover the local parent before releasing it".into())
+            }
         }
     }
 
     pub fn is_finished(&self) -> bool {
-        self.active.is_none() && self.parent.resident().is_some_and(|p| p.time == self.end)
+        self.active.is_none() && self.parent.current().is_some_and(|p| p.time == self.end)
     }
 
     pub fn pending_cells(&self) -> usize {
@@ -179,8 +181,11 @@ impl MovingSteps3 {
         } else {
             let parent = self
                 .parent
-                .resident()
+                .current()
                 .ok_or("retry rollback before opening a window")?;
+            if self.motion == MeshMotion3::Prescribed && self.parent.resident().is_none() {
+                return Err("prescribed motion requires reusable face fluxes".into());
+            }
             let plan = opening::Plan::new(parent, self.motion, ranks, placement.as_deref())?;
             let mut width = macro_cfl_limit(parent.staged.cell_timestep_limits.iter().copied())
                 .min(self.cap)
@@ -277,15 +282,32 @@ impl MovingSteps3 {
             layout.agree_bytes(&[u8::from(saved.is_ok())])?;
             saved?;
         }
-        if let (Some(state), Some(map)) = (placement, trial.map.as_mut()) {
-            state.accept(map, event.synchronized);
-        }
+        let rank = placement.as_ref().map(|p| p.rank);
         event.projection_residual = event.projection_residual.max(startup);
         event.riemann_solves += restaging_solves;
         let max_gcl = trial.metric.max_gcl;
         if let Some(end) = closed {
-            self.parent = trial.start.finish(end).into();
+            let sim = trial.start.finish(end);
+            self.parent = if work.lloyd_close {
+                Parent::close_lloyd(
+                    sim,
+                    trial.map.as_ref().ok_or("missing Lloyd cut")?,
+                    ranks.ok_or("missing Lloyd layout")?,
+                    rank.ok_or("missing Lloyd rank")?,
+                    event.tick,
+                    work,
+                )?
+            } else {
+                sim.into()
+            };
+            // Only a verified close may replace the previous ownership cut.
+            if let (Some(state), Some(map)) = (placement, trial.map.as_mut()) {
+                state.accept(map, true);
+            }
         } else {
+            if let (Some(state), Some(map)) = (placement, trial.map.as_mut()) {
+                state.accept(map, false);
+            }
             self.active = Some(trial);
         }
         Ok(MovingEvent3 {

@@ -201,6 +201,7 @@ pub(in super::super) struct Route<'a> {
     pub transport: &'a dyn Transport,
     pub cells: &'a [usize],
     pub incident: &'a Incident,
+    pub lloyd_close: bool,
     pub tick: u32,
     pub stencil: Option<&'a super::stencil::Stencil>,
     pub screen: Option<&'a super::super::projection::Partitioned<'a>>,
@@ -406,7 +407,8 @@ impl Route<'_> {
     }
 
     /// The common magnetic projection needs one combined raw rate and one
-    /// target per cell. Only a synchronized parent needs the full flux map.
+    /// target per cell. A Lloyd close routes the fluxes separately to
+    /// one witness writer. All other keyed parents keep their full maps.
     pub(super) fn collect<const KEYED: bool>(
         self,
         mesh: &OperatorMesh3,
@@ -417,6 +419,7 @@ impl Route<'_> {
     ) -> Result<CellRates> {
         let incident = self.incident;
         let tick = self.tick;
+        let publish = KEYED && !self.lloyd_close;
         let packets = self.transport.exchange(self.cells, &|i| {
             let (rate, chi, target, bound) = evaluate(i).map_err(|e| e.to_string())?;
             let mut w = Encoder::new();
@@ -431,7 +434,7 @@ impl Route<'_> {
             w.float(bound);
             w.usize(counts[i].solves);
             w.usize(counts[i].fallback);
-            if KEYED {
+            if publish {
                 for &j in incident.left(i) {
                     w.usize(j);
                     w.floats(&faces[incident.slot(j).ok_or("missing outgoing face")?]);
@@ -458,7 +461,7 @@ impl Route<'_> {
             target: Vec::with_capacity(n),
             limits: Vec::with_capacity(n),
             counts: Counts::default(),
-            published: if KEYED {
+            published: if publish {
                 vec![[f64::NAN; 8]; mesh.faces().len()]
             } else {
                 Vec::new()
@@ -500,7 +503,7 @@ impl Route<'_> {
             out.limits.push(limit);
             out.counts.solves += solves;
             out.counts.fallback += fallback;
-            if KEYED {
+            if publish {
                 for _ in 0..left[i] {
                     let j = r.usize()?;
                     let row = out

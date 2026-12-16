@@ -127,6 +127,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--owner-rollback requires --split-gas".into());
     }
     let args = if local_parent { &args[1..] } else { args };
+    let lloyd_close = args.first().is_some_and(|s| s == "--lloyd-close");
+    if lloyd_close && !local_parent {
+        return Err("--lloyd-close needs owner rollback".into());
+    }
+    let args = if lloyd_close { &args[1..] } else { args };
     let reject = args.first().is_some_and(|s| s == "--reject-window");
     if reject && !local_parent {
         return Err("--reject-window needs owner rollback".into());
@@ -288,6 +293,15 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         })?,
         None => Driver::Serial(Box::new(run)),
     };
+    if lloyd_close {
+        let Driver::Parallel(run) = &mut driver else {
+            return Err("--lloyd-close needs MPI".into());
+        };
+        let enabled = run.enable_lloyd_close()?;
+        if enabled != (problem != "wave") {
+            return Err("wrong Lloyd closure selection".into());
+        }
+    }
     if mode == "switch" && variant == Some("retain") && source == "new" && stop == "end" {
         if let Driver::Parallel(run) = &mut driver {
             let before = run.checkpoint_bytes(key)?;
@@ -430,6 +444,19 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 p.path_proof.as_secs_f64()
             );
             if owner_lloyd {
+                if let Some([own, imported, total, bytes]) = p.close_fluxes {
+                    if !lloyd_close
+                        || !report.event.synchronized
+                        || problem == "wave"
+                        || own > total
+                        || total != report.event.committed_faces
+                        || (rank == 0 && own + imported != total)
+                        || (rank != 0 && (imported != 0 || bytes != 0))
+                    {
+                        return Err("invalid Lloyd close flux census".into());
+                    }
+                    eprintln!("CLOSE {rank} {step} {own} {imported} {total} {bytes}");
+                }
                 if let Some([owned, sent, received, faces]) = p.motion_rows {
                     // A Cartesian product has local derivative rows but
                     // bypasses the general clipping kernel altogether.
@@ -662,7 +689,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
             };
             let census = run.rollback_storage();
             if census.is_none() != report.event.synchronized
-                || run.resident_parent().is_some() != report.event.synchronized
+                || run.closed_field().is_some() != report.event.synchronized
+                || ((!lloyd_close || problem == "wave")
+                    && run.resident_parent().is_some() != report.event.synchronized)
             {
                 return Err("rollback storage clock mismatch".into());
             }
@@ -687,11 +716,14 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
             let prep = stamp.elapsed();
             let diagnostic = if report.event.synchronized {
                 let stamp = Instant::now();
-                let sim = match &driver {
-                    Driver::Serial(run) => run.synchronized(),
-                    Driver::Parallel(run) => run.resident_parent().ok_or("missing closed state")?,
+                let state = match &driver {
+                    Driver::Serial(run) => {
+                        let s = run.synchronized();
+                        (s.time(), s.geometry(), s.field())
+                    }
+                    Driver::Parallel(run) => run.closed_field().ok_or("missing closed state")?,
                 };
-                scaling::divergence(sim, rank, step, report.event.time)?;
+                scaling::divergence(state, rank, step, report.event.time)?;
                 stamp.elapsed()
             } else {
                 Duration::ZERO

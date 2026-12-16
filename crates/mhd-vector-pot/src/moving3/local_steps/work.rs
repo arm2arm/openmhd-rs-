@@ -7,6 +7,9 @@ pub struct MovingProfile3 {
     /// From the start of an advance to the first mixed tick, including
     /// mesh velocity selection, first slopes and ownership setup.
     pub opening: Duration,
+    /// Canonical fluxes contributed, received from other ranks, global
+    /// face count, and incoming sealed block bytes at a Lloyd close.
+    pub close_fluxes: Option<[usize; 4]>,
     /// Velocity selection, including Lloyd tessellations, excluding restaging.
     pub motion: Duration,
     /// Velocity-dependent operators and fluid rates at the unchanged sites.
@@ -120,6 +123,7 @@ pub(super) struct Work<'a> {
     pub owner_lloyd: bool,
     pub partitioned_mean: bool,
     pub partitioned_gas: bool,
+    pub lloyd_close: bool,
     pub owner_columns: bool,
     pub incident_supports: bool,
     pub team: Option<&'a parallel::RankTeam>,

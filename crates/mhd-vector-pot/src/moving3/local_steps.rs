@@ -630,6 +630,7 @@ impl Hierarchy {
                     transport: layout,
                     cells: &m.owner,
                     incident: set,
+                    lloyd_close: sync_rows && work.lloyd_close,
                     tick,
                     stencil: None,
                     screen: None,
@@ -1206,6 +1207,12 @@ impl Hierarchy {
         };
         if let Some(r) = &mut route {
             r.screen = system.as_ref();
+        }
+        if synchronized
+            && work.lloyd_close
+            && (!sync_rows || !sample_faces.is_empty() || projection_due)
+        {
+            return Err("invalid Lloyd synchronization schedule".into());
         }
         let rates = if projection_due || synchronized {
             let stage = epoch.stage_geometry(DepartureSide3::Future);

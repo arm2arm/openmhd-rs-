@@ -1613,6 +1613,9 @@ impl StageGeometry<'_> {
         } else {
             None
         };
+        // A synchronized Lloyd window still uses keyed cell derivatives,
+        // but the incident fluxes go only to the native witness writer.
+        let publish = KEYED && !route.is_some_and(|r| r.lloyd_close);
         let mut collected = None;
         if let Some(route) = route {
             let generation = sync.map(|_| {
@@ -1643,7 +1646,7 @@ impl StageGeometry<'_> {
                 route.transport.agree_bytes(&[u8::from(rows.is_ok())])?;
             }
             let mut rows = rows?;
-            if KEYED {
+            if publish {
                 face_rows = std::mem::take(&mut rows.published);
             }
             riemann_solves = rows.counts.solves;
@@ -1652,9 +1655,7 @@ impl StageGeometry<'_> {
         }
         let (maps, cells) = parallel::overlap(
             || {
-                if !KEYED {
-                    // A fixed-metric local sample uses its canonical rows
-                    // directly. Only the synchronized state needs keyed maps.
+                if !publish {
                     return (BTreeMap::new(), BTreeMap::new(), None, BTreeMap::new());
                 }
                 let keyed = |rows: &[[f64; 8]]| -> BTreeMap<_, _> {
