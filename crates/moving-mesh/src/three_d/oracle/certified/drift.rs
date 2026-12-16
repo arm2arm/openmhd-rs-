@@ -5,7 +5,7 @@
 use super::*;
 use crate::three_d::advance::{check_velocities, drift};
 use mhd_parallel::layout::Layout;
-use publish::{FLUX, FULL, VERTICES};
+use publish::{FLUX, FULL, REPLAY, REPLAY_FLUX, VERTICES};
 
 pub(super) struct Drift<'a> {
     pub(super) path: &'a GeneratorPath3,
@@ -157,6 +157,27 @@ impl HalfSpaceOracle3 {
         Self::paired_drift::<FLUX>(path, velocities, dt, owners, layout, team, Some(&producers))
     }
 
+    /// Reconstruct the translation and unit normal from the immutable
+    /// generator path. The sender retains all measured moments and both
+    /// incident owners check the reconstructed bits. With a producer map,
+    /// route surface covariances only to their consumers. Without a map,
+    /// retain all covariances for the synchronized magnetic solve.
+    pub fn build_replayed_drift_periodic(
+        path: &GeneratorPath3,
+        velocities: &BTreeMap<CellId, Vec3>,
+        dt: f64,
+        owners: &[usize],
+        layout: &impl Layout,
+        team: Option<&RankTeam>,
+        producers: Option<&publish::flux::Producers<'_>>,
+    ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
+        if producers.is_some() {
+            Self::paired_drift::<REPLAY_FLUX>(path, velocities, dt, owners, layout, team, producers)
+        } else {
+            Self::paired_drift::<REPLAY>(path, velocities, dt, owners, layout, team, None)
+        }
+    }
+
     fn paired_drift<const MODE: u8>(
         path: &GeneratorPath3,
         velocities: &BTreeMap<CellId, Vec3>,
@@ -173,17 +194,13 @@ impl HalfSpaceOracle3 {
         };
         let stamp = agree(layout, motion.generation(owners, true))?;
         // A different choice changes the collective sequence.
-        layout.agree(if MODE == FLUX {
-            &[FLUX, 1][..]
-        } else {
-            std::slice::from_ref(&MODE)
-        })?;
+        let review = matches!(MODE, FLUX | REPLAY | REPLAY_FLUX);
+        layout.agree(&[MODE, u8::from(review)])?;
         for wide in [false, true] {
             let key = digest(&[b"paired-drift-v1", &stamp, &[u8::from(wide)]]);
             let (cloud, epoch) = motion.index(key, owners, layout, team, wide)?;
             let work = cloud.clipping(true);
-            let Some(paired) =
-                work.paired(&epoch, owners, layout.rank(), layout, team, MODE == FLUX)?
+            let Some(paired) = work.paired(&epoch, owners, layout.rank(), layout, team, review)?
             else {
                 continue;
             };

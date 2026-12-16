@@ -202,6 +202,29 @@ fn local_surface_moments<'a>(
     Ok((moments, fan))
 }
 
+/// Use the same dominant component, exact ratios and final scaling in
+/// the clip integrals and in the periodic face receiver.
+pub(super) fn unit_normal(n: &[D; 3]) -> Result<Vec3, GeometryError3> {
+    let mut dominant = 0;
+    for a in 1..3 {
+        let magnitude = |x: &D| if x.sign() < 0 { x.neg() } else { x.clone() };
+        if magnitude(&n[a]).cmp(&magnitude(&n[dominant]))? == std::cmp::Ordering::Greater {
+            dominant = a;
+        }
+    }
+    let nscale = if n[dominant].sign() < 0 {
+        n[dominant].neg()
+    } else {
+        n[dominant].clone()
+    };
+    let raw = [
+        n[0].ratio(&nscale)?,
+        n[1].ratio(&nscale)?,
+        n[2].ratio(&nscale)?,
+    ];
+    Ok(scale(raw, 1.0 / norm(raw)))
+}
+
 pub(crate) fn integrate(
     polygons: &[Polygon],
     planes: &[Plane],
@@ -215,26 +238,7 @@ pub(crate) fn integrate(
     let mut radius = 0.0_f64;
     for polygon in polygons {
         let plane = &planes[polygon.plane];
-        let mut dominant = 0;
-        for a in 1..3 {
-            let magnitude = |x: &D| if x.sign() < 0 { x.neg() } else { x.clone() };
-            if magnitude(&plane.n[a]).cmp(&magnitude(&plane.n[dominant]))?
-                == std::cmp::Ordering::Greater
-            {
-                dominant = a;
-            }
-        }
-        let nscale = if plane.n[dominant].sign() < 0 {
-            plane.n[dominant].neg()
-        } else {
-            plane.n[dominant].clone()
-        };
-        let raw = [
-            plane.n[0].ratio(&nscale)?,
-            plane.n[1].ratio(&nscale)?,
-            plane.n[2].ratio(&nscale)?,
-        ];
-        let normal = scale(raw, 1.0 / norm(raw));
+        let normal = unit_normal(&plane.n)?;
         let vertices = polygon
             .vertices
             .iter()

@@ -27,6 +27,7 @@ pub(super) enum DriftCut {
     Full,
     Vertices,
     Flux(FacePartition),
+    Replay(Option<FacePartition>),
 }
 
 pub(super) trait SweepTransport {
@@ -116,7 +117,22 @@ impl<L: parallel::reduction::Reductions> SweepTransport for L {
         team: Option<&parallel::RankTeam>,
     ) -> Result<DriftSupport> {
         if !matches!(cut, DriftCut::Full) {
-            let (support, clipping, stats) = if let DriftCut::Flux(part) = cut {
+            let (support, clipping, stats) = if let DriftCut::Replay(part) = cut {
+                let assign = |g: &ValidatedGeometry3| {
+                    let part = part.ok_or("missing replay producer partition")?;
+                    stage::distributed::moment_owners(g, part.size, part.curve)
+                        .map_err(|e| e.to_string())
+                };
+                HalfSpaceOracle3::build_replayed_drift_periodic(
+                    path,
+                    velocity,
+                    elapsed,
+                    owners,
+                    self,
+                    team,
+                    if part.is_some() { Some(&assign) } else { None },
+                )?
+            } else if let DriftCut::Flux(part) = cut {
                 HalfSpaceOracle3::build_flux_moment_drift_periodic(
                     path,
                     velocity,
