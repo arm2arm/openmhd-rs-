@@ -455,7 +455,7 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     {
                         return Err("invalid Lloyd close flux census".into());
                     }
-                    eprintln!("CLOSE {rank} {step} {own} {imported} {total} {bytes}");
+                    eprintln!("LLOYDFLUX {rank} {step} {own} {imported} {total} {bytes}");
                 }
                 if let Some([owned, sent, received, faces]) = p.motion_rows {
                     // A Cartesian product has local derivative rows but
