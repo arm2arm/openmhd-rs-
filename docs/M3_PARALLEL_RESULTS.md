@@ -231,6 +231,15 @@ payload matched. Gas traffic fell another 4.5%. The single timing
 pair and peak resident memory showed little change. Surface and cell
 records are still replicated, including at the synchronization point.
 
+## Accepted gas between Lloyd windows
+
+[The owner storage comparison](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_PARENT.md) keeps each accepted cell
+on its closing rank, even when active ownership changes. The 4³
+trajectory kept 64 records across four ranks. Reopening and explicit
+checkpoints added 82,532 bytes relative to plane replay. Times on one
+and two nodes differed by less than 1% between the two paths.
+The path still needs transient global state and common face metrics.
+
 ## Deriving periodic face planes at the receiver
 
 [Plane replay](../benchmarks/m4/moving-bins/owners/scaling/compact/PLANE_REPLAY.md) saves six binary64 words per remote face. The 4³
