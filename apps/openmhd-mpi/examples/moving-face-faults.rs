@@ -1452,7 +1452,7 @@ fn main() {
             direct
         },
         fault: Cell::new(Fault::None),
-        test_tensors: matches!(case, "owner-close-tensors" | "rank-drift-metrics"),
+        test_tensors: matches!(case.as_str(), "owner-close-tensors" | "rank-drift-metrics"),
     };
     let run = || -> Result<()> {
         layout.agree(case.as_bytes())?;
