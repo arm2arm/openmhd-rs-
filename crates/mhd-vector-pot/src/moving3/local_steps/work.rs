@@ -139,6 +139,11 @@ pub struct MovingProfile3 {
     /// Surface covariance tensors copied into the quadratic curl operator.
     /// Includes off-rank faces needed only for transpose columns.
     pub moment_faces: usize,
+    /// Operator adjacency at the end of the prediction. Rows, sides,
+    /// allocated slots, bytes per slot and dense recovery flag.
+    pub operator_incidences: Option<[usize; 5]>,
+    /// Same measurement after reevaluating rates on the old Lloyd cut.
+    pub reopened_incidences: Option<[usize; 5]>,
     /// Off-rank projection entries sent and received, then received packet bytes.
     pub column_exchange: [usize; 3],
     pub support_vertices: usize,
@@ -158,6 +163,7 @@ pub(super) enum ClosingSamples {
     LocalTensors,
     RankMetrics,
     OwnerIncidences,
+    TransportAdjacency,
 }
 
 impl ClosingSamples {
@@ -168,7 +174,10 @@ impl ClosingSamples {
     pub fn local_tensors(self) -> bool {
         matches!(
             self,
-            Self::LocalTensors | Self::RankMetrics | Self::OwnerIncidences
+            Self::LocalTensors
+                | Self::RankMetrics
+                | Self::OwnerIncidences
+                | Self::TransportAdjacency
         )
     }
 }

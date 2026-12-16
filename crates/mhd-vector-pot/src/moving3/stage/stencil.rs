@@ -83,13 +83,6 @@ impl Stencil {
                 traces.push(i);
             }
             let mut rows = vec![i];
-            // The linear area fit uses exactly the first face ring, even
-            // across periodic images (OperatorMesh3::fit). Derive requests
-            // from incidence on all ranks, including those without a local
-            // fit. This also supplies shock ratios and limiter fallback.
-            for &(j, forward) in mesh.incidences(i) {
-                rows.push(side(mesh, i, j, forward).0);
-            }
             if epoch.face_fits.is_some() {
                 // A cell-average fit uses this same owner list, removing
                 // only the central sample. Cell i is already included.
@@ -101,7 +94,18 @@ impl Stencil {
                 needs.extend(rows.iter().map(|&k| (k, r)));
             }
         }
-        let plan = HaloPlan::new(owners.to_vec(), needs)?;
+        // Every endpoint producer needs the first ring for the linear
+        // gas fit, shock ratios and limiter fallback. Stream both sides
+        // from the already checked periodic faces so a remote cell needs
+        // no local adjacency. Only the transfer plan merges repeated images.
+        let first_ring = mesh.faces().iter().flat_map(|f| {
+            let (l, r) = (f.left, f.right.expect("checked periodic endpoint"));
+            endpoints[l]
+                .iter()
+                .map(move |&rank| (r, rank))
+                .chain(endpoints[r].iter().map(move |&rank| (l, rank)))
+        });
+        let plan = HaloPlan::new(owners.to_vec(), needs.into_iter().chain(first_ring))?;
         let gas: Vec<_> = (0..n).filter(|&i| plan.wanted(i, rank)).collect();
         Ok((
             Self {

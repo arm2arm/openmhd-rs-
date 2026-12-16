@@ -834,6 +834,7 @@ enum ClosingRoute {
     Tensors,
     Blocks,
     Incidences,
+    Adjacency,
 }
 
 fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
@@ -848,7 +849,7 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
     let curl = route >= ClosingRoute::Curl;
     let tensors = route >= ClosingRoute::Tensors;
     let blocks = route >= ClosingRoute::Blocks;
-    let incidences = route == ClosingRoute::Incidences;
+    let incidences = route >= ClosingRoute::Incidences;
     let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
     let tag = b"lloyd-close-faults";
     let enter = |image: &[u8]| -> Result<_> {
@@ -856,7 +857,9 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
             .0
             .distribute_partitioned_gas(layout, None)?
             .with_owner_rollback::<true>()?;
-        let enabled = if incidences {
+        let enabled = if route == ClosingRoute::Adjacency {
+            run.enable_transport_adjacency()?
+        } else if incidences {
             run.enable_owner_incidences()?
         } else if blocks {
             run.enable_rank_drift_metrics()?
@@ -1461,6 +1464,7 @@ fn main() {
             | "owner-close-tensors"
             | "rank-drift-metrics"
             | "owner-incidences"
+            | "transport-adjacency"
     ) {
         direct.with_peer_halos()
     } else {
@@ -1481,7 +1485,10 @@ fn main() {
         fault: Cell::new(Fault::None),
         test_tensors: matches!(
             case.as_str(),
-            "owner-close-tensors" | "rank-drift-metrics" | "owner-incidences"
+            "owner-close-tensors"
+                | "rank-drift-metrics"
+                | "owner-incidences"
+                | "transport-adjacency"
         ),
     };
     let run = || -> Result<()> {
@@ -1493,6 +1500,7 @@ fn main() {
             "sync-rows" => check_synchronized(&layout),
             "owner-close-inputs" if !relays => check_lloyd_close(&layout,ClosingRoute::Inputs),
             "owner-close-curl" if !relays => check_lloyd_close(&layout,ClosingRoute::Curl),
+            "transport-adjacency" if !relays => check_lloyd_close(&layout,ClosingRoute::Adjacency),
             "owner-incidences" if !relays => check_lloyd_close(&layout,ClosingRoute::Incidences),
             "rank-drift-metrics" if !relays => check_lloyd_close(&layout,ClosingRoute::Blocks),
             "owner-close-tensors" if !relays => check_lloyd_close(&layout,ClosingRoute::Tensors),
@@ -1511,7 +1519,7 @@ fn main() {
             "potential" => check_fits(&layout, true, true),
             "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix, direct owner-close-field, direct owner-close-inputs, direct owner-close-curl, direct owner-close-tensors, direct rank-drift-metrics, direct owner-incidences or direct peers".into()),
+            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix, direct owner-close-field, direct owner-close-inputs, direct owner-close-curl, direct owner-close-tensors, direct rank-drift-metrics, direct owner-incidences, direct transport-adjacency or direct peers".into()),
         }
     };
     if let Err(e) = run() {

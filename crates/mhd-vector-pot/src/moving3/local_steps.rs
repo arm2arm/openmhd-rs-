@@ -773,8 +773,11 @@ impl Hierarchy {
                                 if cut && work.replay_planes {
                                     match flux {
                                         Some(part)
-                                            if work.closing_samples
-                                                == ClosingSamples::OwnerIncidences =>
+                                            if matches!(
+                                                work.closing_samples,
+                                                ClosingSamples::OwnerIncidences
+                                                    | ClosingSamples::TransportAdjacency
+                                            ) =>
                                         {
                                             metric::DriftCut::Owned(part)
                                         }
@@ -1379,6 +1382,11 @@ impl Hierarchy {
             None
         };
         work.finish(rates_start, |p, t| p.rates = t);
+        if let Some(p) = &mut work.profile {
+            if p.local_fits && p.incident_supports {
+                p.operator_incidences = Some(epoch.magnetic.samples().mesh().incidence_storage());
+            }
+        }
         let mut projection_residual = 0.;
         if let Some(rates) = &rates {
             let mut cfl = true;

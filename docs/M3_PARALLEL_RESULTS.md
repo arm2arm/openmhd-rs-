@@ -231,6 +231,17 @@ payload matched. Gas traffic fell another 4.5%. The single timing
 pair and peak resident memory showed little change. Surface and cell
 records are still replicated, including at the synchronization point.
 
+## Operator storage after fitting
+
+[Transport adjacency](../benchmarks/m4/moving-bins/owners/scaling/compact/TRANSPORT_ADJACENCY.md)
+released the temporary rings after assembling the quadratic fits
+and the transpose on each rank. On the 8³ case with eight ranks
+the allocated operator list storage fell from 1,474,560 to
+510,784 bytes at the first synchronized step. The retained
+lists matched on reopening. The five 16-tick pairs received the
+same application bytes and matched the serial checkpoints. Each
+rank still builds full adjacency before releasing those rows.
+
 ## Retaining cell incidences on their owners
 
 [Owner incidence storage](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_INCIDENCES.md)
@@ -407,9 +418,9 @@ M3 has one open roadmap item covering several code paths. The current
 solver distributes cell clipping, shared-face work and many field
 operations. On the [irregular Lloyd fixture](../benchmarks/m4/moving-bins/owners/geometry/README.md)
 the owner-incidence path keeps each full cell fan on its owner.
-All ranks still reconstruct the ordered surface metrics and the
-operator adjacency. Their storage grows with the global cell count
-even at constant cells per rank.
+All ranks still reconstruct the ordered surface metrics and build
+full operator adjacency before restricting it for transport. Setup
+storage grows with the global count even at constant cells per rank.
 
 | Work that can proceed alongside M2 | Remaining dependency | Evidence needed |
 | --- | --- | --- |

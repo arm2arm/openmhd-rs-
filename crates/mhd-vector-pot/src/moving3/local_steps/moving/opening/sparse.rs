@@ -297,6 +297,7 @@ impl Local<'_> {
         if let Some(p) = &mut work.profile {
             let bytes = wires.iter().map(Vec::len).sum::<usize>() - own.len();
             p.magnetic_inputs = stencil.input_counts();
+            p.reopened_incidences = Some(epoch.magnetic.samples().mesh().incidence_storage());
             p.opening_rows = Some([
                 limits.len(),
                 ids.len(),

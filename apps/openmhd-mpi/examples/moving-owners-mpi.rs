@@ -202,6 +202,15 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--owner-incidences needs --rank-drift-metrics".into());
     }
     let args = if owner_incidences { &args[1..] } else { args };
+    let transport_adjacency = args.first().is_some_and(|s| s == "--transport-adjacency");
+    if transport_adjacency && !owner_incidences {
+        return Err("--transport-adjacency needs --owner-incidences".into());
+    }
+    let args = if transport_adjacency {
+        &args[1..]
+    } else {
+        args
+    };
     let reject = args.first().is_some_and(|s| s == "--reject-window");
     if reject && !local_parent {
         return Err("--reject-window needs owner rollback".into());
@@ -382,7 +391,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         let Driver::Parallel(run) = &mut driver else {
             return Err("--lloyd-close needs MPI".into());
         };
-        let enabled = if owner_incidences && problem == "irregular" {
+        let enabled = if transport_adjacency && problem == "irregular" {
+            run.enable_transport_adjacency()?
+        } else if owner_incidences && problem == "irregular" {
             run.enable_owner_incidences()?
         } else if rank_metrics && problem == "irregular" {
             run.enable_rank_drift_metrics()?
@@ -851,6 +862,40 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                             return Err("invalid cell incidence coverage".into());
                         }
                         eprintln!("INCIDENCES {rank} {step} {count} {sides} {slots} {width}");
+                        if owner_incidences {
+                            let [rows, edges, cap, bytes, restored] =
+                                p.operator_incidences.ok_or("missing operator adjacency")?;
+                            if restored != 0
+                                || !(p.linear_fits..=p.cells).contains(&rows)
+                                || edges < 4 * rows
+                                || edges > cap
+                                || edges > 2 * p.sweep_global
+                                || (transport_adjacency
+                                    && (cap != edges || rows > p.quadratic_fits))
+                                || (!transport_adjacency
+                                    && (rows != p.cells || edges != 2 * p.sweep_global))
+                            {
+                                return Err("invalid transport adjacency".into());
+                            }
+                            eprintln!(
+                                "ADJACENCY {rank} {step} {rows} {edges} {cap} {bytes} {restored}"
+                            );
+                            if let Some([n, links, slots, width, rebuilt]) = p.reopened_incidences {
+                                if rebuilt != 0
+                                    || n > p.cells
+                                    || links < 4 * n
+                                    || links > slots
+                                    || width != bytes
+                                    || (transport_adjacency && links != slots)
+                                    || (!transport_adjacency && n != p.cells)
+                                {
+                                    return Err("invalid reopened adjacency".into());
+                                }
+                                eprintln!(
+                                    "OPENADJ {rank} {step} {n} {links} {slots} {width} {rebuilt}"
+                                );
+                            }
+                        }
                     }
                     if let Some([kept, sent, received, bytes]) = a.flux_moments {
                         if kept != a.incident_faces + received || kept > p.sweep_global {

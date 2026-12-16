@@ -4,6 +4,9 @@ use super::fit::{FitError3, FitOrder3, PointFit3, SampleKey3, StencilSample3};
 use super::{Boundary3, Domain3, Image3, ValidatedGeometry3, Vec3};
 pub use galaxy_types::CellId;
 use std::collections::{BTreeMap, BTreeSet};
+use std::sync::OnceLock;
+
+type Adjacency = Vec<Vec<(usize, bool)>>;
 
 mod metric;
 pub use metric::{MetricRadius3, MetricSupport3};
@@ -29,7 +32,8 @@ pub struct OperatorMesh3 {
     domain: Domain3,
     cells: Vec<OperatorCell3>,
     faces: Vec<OperatorFace3>,
-    adjacent: Vec<Vec<(usize, bool)>>,
+    adjacent: Adjacency,
+    restored: OnceLock<Adjacency>,
 }
 #[derive(Debug, Clone)]
 pub struct MeshFit3 {
@@ -143,6 +147,7 @@ impl OperatorMesh3 {
             cells,
             faces,
             adjacent,
+            restored: OnceLock::new(),
         })
     }
     pub fn domain(&self) -> Domain3 {
@@ -154,8 +159,65 @@ impl OperatorMesh3 {
     pub fn faces(&self) -> &[OperatorFace3] {
         &self.faces
     }
+    /// Release the temporary rings used to build the quadratic fits once
+    /// the transport rows have been chosen. Keep the public mesh interface
+    /// complete. If an independent consumer requests a discarded row, one
+    /// ordered face pass recovers all missing rows, even under Rayon.
+    pub fn retain_incidences(&mut self, keep: &[bool]) -> Result<(), FitError3> {
+        if keep.len() != self.cells.len() || self.adjacent.iter().any(Vec::is_empty) {
+            return Err(FitError3::InvalidSample);
+        }
+        for (row, &retain) in self.adjacent.iter_mut().zip(keep) {
+            if retain {
+                row.shrink_to_fit();
+            } else {
+                *row = Vec::new();
+            }
+        }
+        Ok(())
+    }
+
+    /// Resident rows, live entries, allocated slots, bytes per slot and
+    /// whether a later query restored the omitted rows. Excludes headers.
+    pub fn incidence_storage(&self) -> [usize; 5] {
+        let mut totals = [
+            0,
+            0,
+            0,
+            std::mem::size_of::<(usize, bool)>(),
+            usize::from(self.restored.get().is_some()),
+        ];
+        for row in self
+            .adjacent
+            .iter()
+            .chain(self.restored.get().into_iter().flatten())
+        {
+            totals[0] += usize::from(!row.is_empty());
+            totals[1] += row.len();
+            totals[2] += row.capacity();
+        }
+        totals
+    }
+
     pub fn incidences(&self, i: usize) -> &[(usize, bool)] {
-        &self.adjacent[i]
+        let row = &self.adjacent[i];
+        if !row.is_empty() {
+            return row;
+        }
+        &self.restored.get_or_init(|| {
+            let mut rows = vec![Vec::new(); self.cells.len()];
+            for (j, f) in self.faces.iter().enumerate() {
+                if self.adjacent[f.left].is_empty() {
+                    rows[f.left].push((j, true));
+                }
+                if let Some(r) = f.right {
+                    if self.adjacent[r].is_empty() {
+                        rows[r].push((j, false));
+                    }
+                }
+            }
+            rows
+        })[i]
     }
     pub fn lifted(&self, cell: usize, image: Image3) -> Vec3 {
         std::array::from_fn(|k| {
@@ -171,7 +233,7 @@ impl OperatorMesh3 {
         for ring in 1..=3 {
             let mut next = BTreeSet::new();
             for (from, shift) in frontier {
-                for &(fi, forward) in &self.adjacent[from] {
+                for &(fi, forward) in self.incidences(from) {
                     let f = &self.faces[fi];
                     let right = f.right.ok_or(FitError3::UnsupportedBoundary)?;
                     let (index, step) = if forward {
@@ -244,5 +306,58 @@ impl OperatorMesh3 {
             frontier = next.into_iter().collect();
         }
         Err(FitError3::InsufficientSamples)
+    }
+}
+
+#[cfg(test)]
+mod incidence_tests {
+    use super::*;
+    use crate::three_d::{Generator3, HalfSpaceOracle3};
+
+    #[test]
+    fn retained_rows_and_full_recovery_preserve_periodic_orientation()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        for n in [1, 2, 4] {
+            let sites: Vec<_> = (0..n * n * n)
+                .map(|i| Generator3 {
+                    id: SampleKey3::from_words(77, i, Image3::ZERO).owner,
+                    position: [i % n, (i / n) % n, i / (n * n)]
+                        .map(|j| (j as f64 + 0.5) / n as f64),
+                    winding: Image3::ZERO,
+                })
+                .collect();
+            let support = HalfSpaceOracle3::build_supported_periodic(domain, &sites)?;
+            let mesh = OperatorMesh3::from_validated(support.geometry())?;
+            let mut sparse = mesh.clone();
+            let keep: Vec<_> = (0..sites.len()).map(|i| i % 3 == 1).collect();
+            assert!(sparse.retain_incidences(&keep[1..]).is_err());
+            sparse.retain_incidences(&keep)?;
+            assert!(sparse.retain_incidences(&keep).is_err());
+            for (i, &held) in keep.iter().enumerate() {
+                if held {
+                    assert_eq!(sparse.incidences(i), mesh.incidences(i));
+                }
+            }
+            assert_eq!(
+                sparse.incidence_storage()[0],
+                keep.iter().filter(|&&b| b).count()
+            );
+            assert_eq!(sparse.incidence_storage()[4], 0);
+            let fresh = sparse.fit(0, FitOrder3::Quadratic)?;
+            let dense = mesh.fit(0, FitOrder3::Quadratic)?;
+            assert_eq!(fresh.owners, dense.owners);
+            assert_eq!(fresh.fit.coefficients(), dense.fit.coefficients());
+            for i in 0..sites.len() {
+                assert_eq!(sparse.incidences(i), mesh.incidences(i));
+            }
+            assert_eq!(sparse.incidence_storage()[4], 1);
+            assert_eq!(sparse.incidence_storage()[1], 2 * mesh.faces().len());
+        }
+        Ok(())
     }
 }
