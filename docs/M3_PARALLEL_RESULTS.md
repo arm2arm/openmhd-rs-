@@ -231,6 +231,17 @@ payload matched. Gas traffic fell another 4.5%. The single timing
 pair and peak resident memory showed little change. Surface and cell
 records are still replicated, including at the synchronization point.
 
+## Reusing static projection columns
+
+[The compact comparison](../benchmarks/m4/moving-bins/owners/scaling/compact/COMPACT_COLUMNS.md) reuses the accepted
+matrix at mixed reopenings and omits repeated column keys on drift.
+On the four-rank 4³ trajectory, received bytes fell from 19,665,516
+to 18,737,580. This remains 1.37% above the owner-parent measurement.
+All eight pairs matched the earlier physical checkpoint. Median time
+on two nodes was 12.38 s with either route. The single-node median
+increased 2.63%. The accepted state and geometry still require global
+work.
+
 ## Reopening on the closing ranks
 
 [The mixed opening comparison](../benchmarks/m4/moving-bins/owners/scaling/compact/STENCIL_OPEN.md) uses local accepted
