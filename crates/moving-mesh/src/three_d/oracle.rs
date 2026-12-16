@@ -385,6 +385,7 @@ fn shared_cell_closure(
     cell: &mut CellGeometry3,
     faces: &[SharedFace3],
     length: f64,
+    owner_radii: bool,
 ) -> Result<[f64; 3]> {
     let mut surface = Sum::default();
     let mut normal = [Sum::default(); 3];
@@ -394,6 +395,7 @@ fn shared_cell_closure(
     let centroid = moments::scale(cell.centroid_offset, 1.0 / length);
     let volume = cell.volume / (length * length * length);
     let mut radius = 0.0_f64;
+    let mut complete = true;
     let mut minimum_distance = f64::INFINITY;
     for incidence in &cell.incidences {
         let face = &faces[incidence.face as usize];
@@ -411,6 +413,12 @@ fn shared_cell_closure(
             ));
         }
         minimum_distance = minimum_distance.min(distance);
+        if face.polygon.len() < 3 {
+            if !owner_radii || !face.polygon.is_empty() || face.local_fan.is_some() {
+                return Err(GeometryError3::InvalidTopology("missing shared polygon"));
+            }
+            complete = false;
+        }
         for p in &face.polygon {
             radius = radius.max(moments::norm(moments::scale(
                 moments::add(*p, incidence.chart_translation),
@@ -450,7 +458,24 @@ fn shared_cell_closure(
         }
     }
     cell.surface_area = surface.get() * length * length;
-    cell.bounding_radius = radius * length;
+    let measured = radius * length;
+    if owner_radii {
+        // The owner performed the full fan closure before publication.
+        // On this rank a subset can only lower the maximum. Recompute
+        // and check the exact maximum wherever all vertices are resident.
+        let certified = cell.bounding_radius;
+        if !certified.is_finite()
+            || certified <= 0.0
+            || measured > certified
+            || (complete && measured.to_bits() != certified.to_bits())
+        {
+            return Err(GeometryError3::InvalidTopology(
+                "invalid published cell radius",
+            ));
+        }
+    } else {
+        cell.bounding_radius = measured;
+    }
     cell.minimum_generator_face_distance = minimum_distance * length;
     Ok([normal_residual, affine_residual, centroid_residual])
 }
@@ -463,7 +488,17 @@ fn validate_shared(
     length: f64,
     quality: &mut GeometryQuality3,
 ) -> Result<()> {
-    let check = |cell: &mut CellGeometry3| shared_cell_closure(cell, faces, length);
+    validate_shared_metrics(cells, faces, length, quality, false)
+}
+
+fn validate_shared_metrics(
+    cells: &mut [CellGeometry3],
+    faces: &[SharedFace3],
+    length: f64,
+    quality: &mut GeometryQuality3,
+    owner_radii: bool,
+) -> Result<()> {
+    let check = |cell: &mut CellGeometry3| shared_cell_closure(cell, faces, length, owner_radii);
     let mut merge = |entry: Result<[f64; 3]>| {
         let [normal, affine, centroid] = entry?;
         quality.maximum_normal_closure = quality.maximum_normal_closure.max(normal);
@@ -795,12 +830,23 @@ impl HalfSpaceOracle3 {
 
 fn publish_geometry(
     domain: Domain3,
+    cells: Vec<CellGeometry3>,
+    faces: Vec<SharedFace3>,
+    length: f64,
+    quality: GeometryQuality3,
+) -> Result<ValidatedGeometry3> {
+    publish_metrics(domain, cells, faces, length, quality, false)
+}
+
+fn publish_metrics(
+    domain: Domain3,
     mut cells: Vec<CellGeometry3>,
     faces: Vec<SharedFace3>,
     length: f64,
     mut quality: GeometryQuality3,
+    owner_radii: bool,
 ) -> Result<ValidatedGeometry3> {
-    validate_shared(&mut cells, &faces, length, &mut quality)?;
+    validate_shared_metrics(&mut cells, &faces, length, &mut quality, owner_radii)?;
     let mut total = Sum::default();
     for cell in &cells {
         total.add(cell.volume);

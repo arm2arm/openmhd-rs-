@@ -200,6 +200,19 @@ layouts reproduced their native serial files. The old mesh can be
 released between mixed ticks. The accepted geometry, synchronized
 state, global schedule and site discovery still require work.
 
+## Incident polygons, 16 December 2026 UTC
+
+[Incident polygons](../benchmarks/m4/moving-bins/owners/scaling/compact/INCIDENT_VERTICES.md) retain vertex coordinates and local fans
+on the ranks that own either side of an irregular moving face.
+Keep the full paired builder for consumers that need every polygon.
+Job 5236 passed 379 Rust tests. Two-node jobs 5233–5235 and 5237–5239
+checked matched geometry, including an idle rank. Job 5250 compared
+the mixed gas path on the same cores. All 17 REANA histories and four
+native payloads agreed across builds. Job 5251 passed 287 offline
+tests. The global metric catalogue, synchronized parent and repeated
+scaling series still block M3. The 16³ geometry check covers one
+drift, while the coupled irregular case uses 4³ cells.
+
 ## Paired endpoint geometry, 16 December 2026 UTC
 
 [Paired moving endpoints](../benchmarks/m4/moving-bins/owners/scaling/compact/PAIRED_ENDPOINTS.md) reproduce

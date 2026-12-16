@@ -147,13 +147,43 @@ pub struct SharedFace3 {
     pub centroid_offset: Vec3,
     pub plane_distance: f64,
     /// Counterclockwise viewed from outside left, relative to left generator.
-    /// Fan triangles are (0,k,k+1), k=1..len-2.
+    /// Fan triangles are (0,k,k+1), k=1..len-2. Only the explicit
+    /// incident-polygon drift can omit nonlocal vertices. In that case
+    /// this vector is empty and checked_polygon() reports an error.
     pub polygon: Vec<Vec3>,
     /// Surface-average central second moment, units length squared.
     pub covariance: Tensor3,
     /// Physical offsets and checked triangle areas when rounded vertices
     /// cannot certify the fan weights.
     pub(crate) local_fan: Option<LocalFaceFan>,
+}
+
+impl SharedFace3 {
+    /// A remote face can provide valid surface metrics without a local fan.
+    pub fn checked_polygon(&self) -> Result<&[Vec3], GeometryError3> {
+        if self.polygon.len() < 3 {
+            return Err(GeometryError3::InvalidLocalIndex);
+        }
+        Ok(&self.polygon)
+    }
+
+    /// Compare all scalar measurements without requiring a local polygon.
+    pub fn same_metrics(&self, other: &Self) -> bool {
+        self.key == other.key
+            && self.left == other.left
+            && self.right == other.right
+            && self.right_wrapped_image == other.right_wrapped_image
+            && self.area.to_bits() == other.area.to_bits()
+            && self.normal.map(f64::to_bits) == other.normal.map(f64::to_bits)
+            && self.centroid_offset.map(f64::to_bits) == other.centroid_offset.map(f64::to_bits)
+            && self.plane_distance.to_bits() == other.plane_distance.to_bits()
+            && self
+                .covariance
+                .iter()
+                .flatten()
+                .map(|x| x.to_bits())
+                .eq(other.covariance.iter().flatten().map(|x| x.to_bits()))
+    }
 }
 
 /// All bisectors incident to one periodic vertex in the canonical left
@@ -195,6 +225,10 @@ pub struct DriftAssembly3 {
     pub published_faces: usize,
     pub published_bytes: usize,
     pub imported_bytes: usize,
+    /// Bytes received for cross-rank fan comparisons, including size words.
+    pub polygon_check_bytes: usize,
+    /// Number of faces for which the rank retained polygon coordinates.
+    pub resident_polygons: usize,
     pub wide_retry: bool,
 }
 

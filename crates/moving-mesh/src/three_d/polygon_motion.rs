@@ -208,6 +208,7 @@ impl PrescribedPolygonRates3 {
             |slot| {
                 let i = ordinals.map_or(slot, |ids| ids[slot]);
                 let f = &g.faces()[i];
+                f.checked_polygon()?;
                 let left = f.left as usize;
                 if rigid {
                     return extend(

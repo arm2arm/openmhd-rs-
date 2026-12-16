@@ -59,6 +59,11 @@ verified 246 components. All five broad M2 gates remain open.
 | C2 · gas plus dark matter | 12/17 | 5 | Gas work and shock heating, sampling, magnetic expansion and a matched 3D box. |
 | C3 · galaxy formation | 0/2 | 2 | Validated C2, galaxy physics and convergence across resolved halo masses. |
 
+The [incident polygons](../benchmarks/m4/moving-bins/owners/scaling/compact/INCIDENT_VERTICES.md) comparison on two nodes reduced
+received traffic by 53.1% on one irregular 16³ endpoint and 19.0%
+on the 4³ gas trajectory relative to the paired builder. Timings
+on the gas trajectory were similar. Global face metrics remain.
+
 The [G1–G5 galaxy plan](GALAXY_MERGER_PLAN.md#dependency-order-and-acceptance)
 has separate gates. The isolated pair is an experiment outside these
 141 items. Its isolated disk control needs to be stable before a
