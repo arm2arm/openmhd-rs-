@@ -220,6 +220,17 @@ gas evolution reproduced all 16 ticks and the native payload on
 identical cores. Its traffic dropped by 19.0% with little change in
 elapsed time. Every rank still receives the scalar and tensor metrics.
 
+## Face moments for flux owners
+
+[Routing face tensors](../benchmarks/m4/moving-bins/owners/scaling/compact/FLUX_MOMENTS.md) reduced the busiest rank's
+tensor count to 8,440 of 32,746 on one 16³ drift. In that two-node
+test, measured traffic fell from 56.25 to 46.61 MB against incident
+polygons, still above the 42.90 MB complete-coordinate comparison.
+All 16 ticks of the 4³ gas trajectory and the comparable native
+payload matched. Gas traffic fell another 4.5%. The single timing
+pair and peak resident memory showed little change. Surface and cell
+records are still replicated, including at the synchronization point.
+
 ## Parallel work to complete M3
 
 M3 has one open roadmap item covering several code paths. The current

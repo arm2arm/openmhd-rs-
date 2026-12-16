@@ -64,6 +64,12 @@ received traffic by 53.1% on one irregular 16³ endpoint and 19.0%
 on the 4³ gas trajectory relative to the paired builder. Timings
 on the gas trajectory were similar. Global face metrics remain.
 
+[Face tensor routing](../benchmarks/m4/moving-bins/owners/scaling/compact/FLUX_MOMENTS.md) reduced received bytes
+by a further 17.1% on the 16³ geometry sample and 4.5% on the
+4³ mixed gas run. Both used two nodes. The gas timing and peak
+memory were similar. Distributing the remaining surface and cell
+measurements and the synchronized state is still necessary.
+
 The [G1–G5 galaxy plan](GALAXY_MERGER_PLAN.md#dependency-order-and-acceptance)
 has separate gates. The isolated pair is an experiment outside these
 141 items. Its isolated disk control needs to be stable before a
