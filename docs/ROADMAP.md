@@ -21,8 +21,8 @@ each change. Defer new application work in C1–C3 and M6.
 
 The [development order](DEVELOPMENT_STATUS.md#implementation-order-and-decisions)
 and [method limits](CORE_SOLVER_LIMITS.md) describe the remaining work.
-The [deforming wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w88-20261216/README.md)
-checked 271,336 stages and 528 checkpoint offsets through window 88
+The [deforming wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w92-20261216/README.md)
+checked 283,660 stages and 552 checkpoint offsets through window 92
 of 128. Both waves passed the gauge and mean-field checks in three
 frames. The [8³ physical errors](../tests/reference/m2c_oblique_wave/b01-errors-w88-20261216/README.md)
 at W88 were 68.84% and 68.64% of the perturbation amplitude. The
@@ -503,7 +503,8 @@ with its results. [Scoped acceptance](../tests/reference/m2b_static_operators/ac
   [Windows 73–76](../tests/reference/m2c_oblique_wave/b01-gauge-w76-20261215/README.md) added 12,328 stages and 24 constant-gauge checkpoints. The largest new mean-field drift was below 3.573e−15. All 16 frame comparisons passed at both endpoints. At that point 52 more windows remained.
   [Windows 77–80](../tests/reference/m2c_oblique_wave/b01-gauge-w80-20261215/README.md) added 12,324 stages and 24 constant-gauge checkpoints. The largest new mean-field drift was below 3.958e−15. All 16 frame comparisons passed at both endpoints. Each trajectory needs 48 more windows.
   [Windows 81–84](../tests/reference/m2c_oblique_wave/b01-gauge-w84-20261216/README.md) added 12,328 stages and 24 constant-gauge checkpoints. The largest new mean-field drift was below 3.914e−15. All 16 new rest and boost comparisons passed at both ends of each window. At W84 each trajectory needed 44 more windows.
-  [Windows 85–88](../tests/reference/m2c_oblique_wave/b01-gauge-w88-20261216/README.md) added 12,312 stages and 24 constant-gauge checkpoints. The largest new mean-field drift was below 4.312e−15. All 16 new rest and boost comparisons passed at both ends of each window. Each trajectory needs 40 more windows.
+  [Windows 85–88](../tests/reference/m2c_oblique_wave/b01-gauge-w88-20261216/README.md) added 12,312 stages and 24 constant-gauge checkpoints. The largest new mean-field drift was below 4.312e−15. All 16 new rest and boost comparisons passed at both ends of each window. At W88 each trajectory needed 40 more windows.
+  [Windows 89–92](../tests/reference/m2c_oblique_wave/b01-gauge-w92-20261216/README.md) added 12,324 stages and 24 constant-gauge checkpoints. The largest new mean-field drift was below 3.666e−15. All 16 new rest and boost comparisons passed at both ends of each window. Each trajectory needs 36 more windows.
   [Cleaning through W64](../tests/reference/m2c_oblique_wave/b01-cleaning-w64-20261215/README.md) checked 43,154 intervals starting at W37. Endpoint face sets changed on 30,250 intervals. Both fits passed 44,189,696 cell-stage comparisons each. All 24 [auxiliary frame endpoints](../tests/reference/m2c_oblique_wave/b01-origins-w64-20261215/README.md) for W61–64 matched the sealed states.
   [Cleaning through W68](../tests/reference/m2c_oblique_wave/b01-cleaning-w68-20261215/README.md) checked 49,314 intervals starting at W37. Endpoint face sets changed on 34,382 intervals. Both fits passed 50,497,536 cell-stage comparisons each. All 24 [auxiliary frame endpoints](../tests/reference/m2c_oblique_wave/b01-origins-w68-20261215/README.md) for W65–68 matched the sealed states.
   [Cleaning through W72](../tests/reference/m2c_oblique_wave/b01-cleaning-w72-20261215/README.md) checked 55,474 intervals starting at W37. Endpoint face sets changed on 38,562 intervals. The ordered and SVD fits each passed 56,805,376 cell-stage checks. All 24 [auxiliary frame endpoints](../tests/reference/m2c_oblique_wave/b01-origins-w72-20261215/README.md) for W69–72 matched the sealed states, including one periodic crossing.
