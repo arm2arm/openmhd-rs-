@@ -21,7 +21,7 @@ pub(in super::super::super) struct Prediction {
     pub minima: [f64; 2],
     pub potential_plan: std::time::Duration,
     pub mean_rows: [usize; 2],
-    pub full_field: Option<Vec<Vec3>>,
+    pub close_field: Option<Vec<Vec3>>,
 }
 
 fn agreed<T>(layout: &dyn Transport, value: Result<T>) -> Result<T> {
@@ -418,7 +418,11 @@ impl CellMap {
             cells,
             &mut stencil,
         )?;
-        let b: Vec<_> = stencil.gas.iter().map(|&i| field[i]).collect();
+        let b: Vec<_> = if reuse.owner_field {
+            field::reopen(self, layout, &plan, field)?
+        } else {
+            stencil.gas.iter().map(|&i| field[i]).collect()
+        };
         let (state, gas) = self.gas_halo(layout, &plan, 0, cells, epoch, model, &stencil, &b)?;
         let mut w = Encoder::new();
         for i in 0..self.owner.len() {
@@ -429,6 +433,9 @@ impl CellMap {
                 w.float(stencil.phi[k][0]);
                 if plan.wanted(i, layout.local_rank()) {
                     w.floats(&state[stencil.slot(i)].conserved);
+                    if reuse.owner_field {
+                        w.floats(&b[stencil.slot(i)]);
+                    }
                 }
             }
         }
@@ -571,7 +578,7 @@ impl CellMap {
             minima,
             potential_plan,
             mean_rows,
-            full_field: None,
+            close_field: None,
         })
     }
 }

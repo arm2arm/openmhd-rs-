@@ -8,6 +8,7 @@ const WORDS: usize = 9 * 8;
 pub(super) struct Accepted {
     seed: opening::Seed,
     field: Vec<Vec3>,
+    field_key: Option<[u8; 32]>,
     cfl: f64,
     pub(super) owners: Box<[usize]>,
     expected: Vec<[u8; 32]>,
@@ -142,7 +143,15 @@ impl Parent {
         let reuse = if work.stencil_open {
             let reuse = agree(
                 layout,
-                opening::Reuse::new(&sim, map, layout, rank, work.compact_columns, work.gas_halo),
+                opening::Reuse::new(
+                    &sim,
+                    map,
+                    layout,
+                    rank,
+                    work.compact_columns,
+                    work.gas_halo,
+                    work.field_key.is_some(),
+                ),
             )?;
             layout.agree_bytes(&[u8::from(reuse.is_some())])?;
             reuse
@@ -154,6 +163,21 @@ impl Parent {
                 profile.close_matrix_key = reuse.as_ref().and_then(|r| r.matrix_key());
             }
         }
+        // Only the writer held a dense transient for the witness. Select
+        // its true rows in ordinal order and drop the dense allocation.
+        let subset = if work.field_key.is_some() && rank == close::WRITER {
+            Some(
+                map.global
+                    .iter()
+                    .map(|&i| sim.closure.b[i])
+                    .collect::<Vec<_>>(),
+            )
+        } else {
+            None
+        };
+        if let Some(census) = work.profile.as_mut().and_then(|p| p.close_field.as_mut()) {
+            census[4] = subset.as_ref().unwrap_or(&sim.closure.b).len();
+        }
         snapshot.accepted = Some(Box::new(Accepted {
             reuse,
             seed: opening::Seed::from(&*sim),
@@ -161,7 +185,8 @@ impl Parent {
                 || macro_cfl_limit(sim.staged.cell_timestep_limits.iter().copied()),
                 |rates| macro_cfl_limit(rates.bounds.into_iter()),
             ),
-            field: sim.closure.b,
+            field: subset.unwrap_or(sim.closure.b),
+            field_key: work.field_key,
             owners,
             expected: hashes,
         }));
@@ -188,7 +213,28 @@ impl Parent {
 
     pub(in super::super) fn accepted_field(&self) -> Option<(f64, &ValidatedGeometry3, &[Vec3])> {
         let a = self.accepted()?;
+        if a.field_key.is_some() {
+            return None;
+        }
         Some((a.seed.time, a.seed.support.geometry(), &a.field))
+    }
+
+    pub(in super::super) fn distributed_field_storage(&self) -> Option<[usize; 2]> {
+        let a = self.accepted()?;
+        a.field_key.map(|_| [a.owners.len(), a.field.len()])
+    }
+
+    #[allow(clippy::type_complexity)]
+    pub(in super::super) fn collect_field(
+        &self,
+        layout: &dyn Exchange,
+    ) -> Result<Option<(f64, &ValidatedGeometry3, Vec<Vec3>)>> {
+        let Some(a) = self.accepted() else {
+            return Ok(None);
+        };
+        let key = a.field_key.ok_or("no distributed closing field")?;
+        let values = field::gather(layout, &a.owners, &a.field, &key)?;
+        Ok(Some((a.seed.time, a.seed.support.geometry(), values)))
     }
 
     pub(in super::super::super) fn open(
@@ -248,7 +294,11 @@ impl Parent {
                 (p.count - p.local) * WORDS + (ranks.len() - 1) * 48,
             ]);
         }
-        Ok(opening::Source::Rows(&a.seed, &a.field, a.cfl, state))
+        let field = match &a.field_key {
+            Some(key) => std::borrow::Cow::Owned(field::gather(layout, &a.owners, &a.field, key)?),
+            None => std::borrow::Cow::Borrowed(a.field.as_slice()),
+        };
+        Ok(opening::Source::Rows(&a.seed, field, a.cfl, state))
     }
 }
 

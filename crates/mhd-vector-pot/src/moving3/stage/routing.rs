@@ -90,6 +90,11 @@ pub(in super::super) trait Transport: Exchange {
         plan: &HaloPlan,
         compute: &(dyn Fn(usize) -> PacketResult<[f64; 5]> + Send + Sync),
     ) -> PacketResult<HaloRows<5>>;
+    fn closed_magnetic(
+        &self,
+        plan: &HaloPlan,
+        compute: &(dyn Fn(usize) -> PacketResult<Vec3> + Send + Sync),
+    ) -> PacketResult<HaloRows<3>>;
     fn predict_gas(
         &self,
         plan: &HaloPlan,
@@ -167,6 +172,13 @@ impl<L: Layout> Transport for L {
             .into_iter()
             .collect::<Result<Vec<_>>>()
         })?
+    }
+    fn closed_magnetic(
+        &self,
+        plan: &HaloPlan,
+        compute: &(dyn Fn(usize) -> PacketResult<Vec3> + Send + Sync),
+    ) -> PacketResult<HaloRows<3>> {
+        self.halo_rows("moving-closed-field", plan, compute)
     }
     fn predict_gas(
         &self,

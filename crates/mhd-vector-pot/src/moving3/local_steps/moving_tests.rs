@@ -954,37 +954,42 @@ fn distributed_kdk_agrees_with_serial_and_discards_a_failed_closing_force() -> R
 
 #[test]
 fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Result<()> {
-    check_closing_cut(false, false, false, false, false, false)
+    check_closing_cut(false, false, false, false, false, false, false)
 }
 
 #[test]
 fn owner_parent_matches_every_tick_and_resumes_a_common_clock() -> Result<()> {
-    check_closing_cut(true, false, false, false, false, false)
+    check_closing_cut(true, false, false, false, false, false, false)
 }
 
 #[test]
 fn stencil_open_matches_every_tick_and_resumes_a_common_clock() -> Result<()> {
-    check_closing_cut(true, true, false, false, false, false)
+    check_closing_cut(true, true, false, false, false, false, false)
 }
 
 #[test]
 fn compact_columns_resume_a_common_clock_after_exact_mixed_reopen() -> Result<()> {
-    check_closing_cut(true, true, true, false, false, false)
+    check_closing_cut(true, true, true, false, false, false, false)
 }
 
 #[test]
 fn writer_rates_match_serial_clocks_reopen_and_resume_common() -> Result<()> {
-    check_closing_cut(true, true, true, true, false, false)
+    check_closing_cut(true, true, true, true, false, false, false)
 }
 
 #[test]
 fn owner_gas_close_matches_serial_clocks_and_common_transition() -> Result<()> {
-    check_closing_cut(true, true, true, true, true, false)
+    check_closing_cut(true, true, true, true, true, false, false)
 }
 
 #[test]
 fn closing_matrix_matches_serial_clocks_and_common_transition() -> Result<()> {
-    check_closing_cut(true, true, true, true, true, true)
+    check_closing_cut(true, true, true, true, true, true, false)
+}
+
+#[test]
+fn closing_field_matches_serial_and_collects_only_on_request() -> Result<()> {
+    check_closing_cut(true, true, true, true, true, true, true)
 }
 
 fn check_closing_cut(
@@ -994,6 +999,7 @@ fn check_closing_cut(
     writer: bool,
     owner_gas: bool,
     close_matrix: bool,
+    close_field: bool,
 ) -> Result<()> {
     use parallel::layout::LocalLayout;
     let layout = LocalLayout(NonZeroUsize::MIN);
@@ -1015,7 +1021,9 @@ fn check_closing_cut(
         .0
         .distribute_partitioned_gas(&layout, None)?
         .with_owner_rollback::<true>()?;
-    if close_matrix {
+    if close_field {
+        assert!(run.enable_owner_close_field()?);
+    } else if close_matrix {
         assert!(run.enable_owner_close_matrix()?);
     } else if owner_gas {
         assert!(run.enable_owner_gas_close()?);
@@ -1049,6 +1057,9 @@ fn check_closing_cut(
             assert!(p.matrix_rows > 0);
             assert_eq!(p.matrix_rows, p.matrix_columns);
         }
+        let partitioned = close_field && step.event.synchronized;
+        assert_eq!(p.close_field, partitioned.then_some([64; 5]));
+        assert_eq!(run.closed_field_storage(), partitioned.then_some([64, 64]));
         assert_eq!(
             p.close_gas,
             (owner_gas && step.event.synchronized).then_some([64; 6])
@@ -1092,13 +1103,16 @@ fn check_closing_cut(
             assert!(p.close_fluxes.is_some());
             assert_eq!(p.moment_faces, p.sweep_global);
             if owner_parent {
-                let (time, g, b) = run.closed_field().unwrap();
+                assert_eq!(run.closed_field().is_some(), !close_field);
+                let (time, g, b) = run.collect_closed_field()?.unwrap();
                 assert_eq!(time, serial.synchronized().time());
                 assert_eq!(g.cells().len(), 64);
                 assert_eq!(b, serial.synchronized().field());
                 assert_eq!(run.accepted_storage().unwrap()[..2], [64, 64]);
                 run.rollback_window()?;
-                if close_matrix {
+                if close_field {
+                    assert!(run.enable_owner_close_field()?);
+                } else if close_matrix {
                     assert!(run.enable_owner_close_matrix()?);
                 } else if owner_gas {
                     assert!(run.enable_owner_gas_close()?);

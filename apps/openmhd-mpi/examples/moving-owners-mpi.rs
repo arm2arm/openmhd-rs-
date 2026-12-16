@@ -172,6 +172,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--owner-close-matrix needs --owner-gas-close".into());
     }
     let args = if close_matrix { &args[1..] } else { args };
+    let close_field = args.first().is_some_and(|s| s == "--owner-close-field");
+    if close_field && !close_matrix {
+        return Err("--owner-close-field needs --owner-close-matrix".into());
+    }
+    let args = if close_field { &args[1..] } else { args };
     let reject = args.first().is_some_and(|s| s == "--reject-window");
     if reject && !local_parent {
         return Err("--reject-window needs owner rollback".into());
@@ -352,7 +357,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         let Driver::Parallel(run) = &mut driver else {
             return Err("--lloyd-close needs MPI".into());
         };
-        let enabled = if close_matrix && problem == "irregular" {
+        let enabled = if close_field && problem == "irregular" {
+            run.enable_owner_close_field()?
+        } else if close_matrix && problem == "irregular" {
             run.enable_owner_close_matrix()?
         } else if owner_gas && problem == "irregular" {
             run.enable_owner_gas_close()?
@@ -584,6 +591,27 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         p.matrix_rows,
                         p.matrix_columns
                     );
+                }
+                if p.close_field.is_some() != (close_field && p.close_gas.is_some()) {
+                    return Err("unmatched closing field and gas".into());
+                }
+                if let Some([n, own, temporary, witness, kept]) = p.close_field {
+                    let [total, cells, _, _, union, _] = p.close_gas.ok_or("missing field cut")?;
+                    if n != total
+                        || own != cells
+                        || kept != own
+                        || temporary != if rank == 0 { n } else { union }
+                        || witness != if rank == 0 { n } else { own }
+                    {
+                        return Err("wrong synchronized magnetic storage".into());
+                    }
+                    eprintln!("CLOSEFIELD {rank} {step} {n} {own} {temporary} {witness} {kept}");
+                }
+                if close_field && (p.close_field.is_some() || p.opening_rows.is_some()) {
+                    let [n, here, kept, remote, sent] = layout
+                        .and_then(|l| l.last_sparse_rows("moving-closed-field"))
+                        .ok_or("missing closed magnetic traffic")?;
+                    eprintln!("FIELDCUT {rank} {step} {n} {here} {kept} {remote} {sent}");
                 }
                 if p.close_gas.is_some() != (owner_gas && p.close_rates.is_some()) {
                     return Err("unmatched closing gas and rate paths".into());
@@ -895,7 +923,10 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 eprintln!("ACCEPTED {rank} {step} {global} {local} {bytes}");
             }
             if census.is_none() != report.event.synchronized
-                || run.closed_field().is_some() != report.event.synchronized
+                || (run.closed_field().is_some() || run.closed_field_storage().is_some())
+                    != report.event.synchronized
+                || (run.closed_field_storage().is_some()
+                    != (close_field && run.accepted_storage().is_some()))
                 || ((!lloyd_close || problem == "wave")
                     && run.resident_parent().is_some() != report.event.synchronized)
             {

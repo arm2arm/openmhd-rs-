@@ -50,6 +50,7 @@ enum Fault {
     GasEcho,
     GasDigest,
     MatrixPeak,
+    ClosedField,
     CloseChecksum,
     CloseMissing,
     CloseOwner,
@@ -423,7 +424,8 @@ impl Layout for Check<'_> {
         let mut rows = self.real.halo_rows(stage, plan, compute)?;
         if self.rank() == 0 {
             match (self.fault.get(), stage) {
-                (Fault::OpeningGas, "moving-gas")
+                (Fault::ClosedField, "moving-closed-field")
+                | (Fault::OpeningGas, "moving-gas")
                 | (Fault::OpeningPotential, "moving-potential") => {
                     // Keep the ordinal, clock and physical admissibility. Only
                     // the receiver's recorded values can detect this one bit.
@@ -698,6 +700,7 @@ fn check_compact(layout: &Check<'_>, owner_proofs: bool, local: bool) -> Result<
     Ok(())
 }
 
+#[allow(clippy::too_many_arguments)]
 fn check_lloyd_close(
     layout: &Check<'_>,
     incident: bool,
@@ -706,6 +709,7 @@ fn check_lloyd_close(
     writer: bool,
     owner_gas: bool,
     close_matrix: bool,
+    close_field: bool,
 ) -> Result<()> {
     let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
     let tag = b"lloyd-close-faults";
@@ -714,7 +718,9 @@ fn check_lloyd_close(
             .0
             .distribute_partitioned_gas(layout, None)?
             .with_owner_rollback::<true>()?;
-        let enabled = if close_matrix {
+        let enabled = if close_field {
+            run.enable_owner_close_field()?
+        } else if close_matrix {
             run.enable_owner_close_matrix()?
         } else if owner_gas {
             run.enable_owner_gas_close()?
@@ -766,7 +772,9 @@ fn check_lloyd_close(
         }
     }
     let parent = serial.checkpoint_bytes(tag)?;
-    if run.closed_field().is_none()
+    if run.closed_field().is_some() == close_field
+        || run.collect_closed_field()?.ok_or("no collected field")?.2
+            != serial.synchronized().field()
         || run.resident_parent().is_some()
         || run.checkpoint_bytes(tag)? != parent
     {
@@ -805,7 +813,12 @@ fn check_lloyd_close(
             Fault::CompactMissing,
         ];
         let extra = if compact { &columns[..] } else { &[] };
-        for &fault in failures.iter().chain(extra) {
+        for fault in failures
+            .iter()
+            .chain(extra)
+            .copied()
+            .chain(close_field.then_some(Fault::ClosedField))
+        {
             layout.fault.set(fault);
             let rejected = run.advance().is_err();
             let changed = layout.fault.replace(Fault::None) == Fault::None;
@@ -816,7 +829,8 @@ fn check_lloyd_close(
             let image = run.checkpoint_bytes(tag)?;
             let ok = image == parent
                 && run.accepted_storage() == Some(storage)
-                && run.closed_field().is_some()
+                && (run.closed_field().is_some() != close_field)
+                && run.closed_field_storage().is_some() == close_field
                 && run.resident_parent().is_none()
                 && run.local_pending_cells() == 0;
             layout.agree(&[u8::from(ok)])?;
@@ -906,6 +920,7 @@ fn check_lloyd_close(
     .chain(extra.iter().copied())
     .chain(gas_faults.into_iter().filter(|_| owner_gas))
     .chain(close_matrix.then_some(Fault::MatrixPeak))
+    .chain(close_field.then_some(Fault::ClosedField))
     {
         layout.fault.set(fault);
         let rejected = run.advance().is_err();
@@ -930,6 +945,20 @@ fn check_lloyd_close(
         || run.checkpoint_bytes(tag)? != serial.checkpoint_bytes(tag)?
     {
         return Err("Lloyd retry differs from serial".into());
+    }
+    if close_field {
+        if run
+            .collect_closed_field()?
+            .ok_or("missing retry diagnostic")?
+            .2
+            != serial.synchronized().field()
+        {
+            return Err("distributed field retry changed".into());
+        }
+        println!(
+            "FIELDFAULTS {} close opening gather rollback retry",
+            layout.rank()
+        );
     }
     if close_matrix {
         println!("MATRIXFAULTS {} peak rollback retry", layout.rank());
@@ -1206,6 +1235,7 @@ fn main() {
             | "writer-rates"
             | "owner-gas-close"
             | "owner-close-matrix"
+            | "owner-close-field"
     ) {
         direct.with_peer_halos()
     } else {
@@ -1232,13 +1262,14 @@ fn main() {
             "owner-proofs"=>check_compact(&layout,true,false),
             "local-lloyd"=>check_compact(&layout,true,true),
             "sync-rows" => check_synchronized(&layout),
-            "lloyd-close" if !relays => check_lloyd_close(&layout,false,false,false,false,false,false),
-            "incident-close" if !relays => check_lloyd_close(&layout,true,false,false,false,false,false),
-            "stencil-open" if !relays => check_lloyd_close(&layout,true,true,false,false,false,false),
-            "owner-close-matrix" if !relays => check_lloyd_close(&layout,true,true,true,true,true,true),
-            "owner-gas-close" if !relays => check_lloyd_close(&layout,true,true,true,true,true,false),
-            "writer-rates" if !relays => check_lloyd_close(&layout,true,true,true,true,false,false),
-            "compact-columns" if !relays => check_lloyd_close(&layout,true,true,true,false,false,false),
+            "lloyd-close" if !relays => check_lloyd_close(&layout,false,false,false,false,false,false,false),
+            "incident-close" if !relays => check_lloyd_close(&layout,true,false,false,false,false,false,false),
+            "stencil-open" if !relays => check_lloyd_close(&layout,true,true,false,false,false,false,false),
+            "owner-close-field" if !relays => check_lloyd_close(&layout,true,true,true,true,true,true,true),
+            "owner-close-matrix" if !relays => check_lloyd_close(&layout,true,true,true,true,true,true,false),
+            "owner-gas-close" if !relays => check_lloyd_close(&layout,true,true,true,true,true,false,false),
+            "writer-rates" if !relays => check_lloyd_close(&layout,true,true,true,true,false,false,false),
+            "compact-columns" if !relays => check_lloyd_close(&layout,true,true,true,false,false,false,false),
             "clip" => check_clipping(&layout),
             "window" => check_opening(&layout),
             "fits" => check_fits(&layout, false, false),
@@ -1246,7 +1277,7 @@ fn main() {
             "potential" => check_fits(&layout, true, true),
             "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix or direct peers".into()),
+            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix, direct owner-close-field or direct peers".into()),
         }
     };
     if let Err(e) = run() {

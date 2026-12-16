@@ -1077,7 +1077,7 @@ impl Hierarchy {
                 time,
                 work,
             )?;
-            common_field = p.full_field;
+            common_field = p.close_field;
             prediction = Some((p.stencil, p.closure, p.minima));
             (p.shadow, p.posted)
         } else if planned {
@@ -1508,9 +1508,10 @@ impl Hierarchy {
                 .advanced_gauge(sim.params.gauge, self.width)?;
             let (state, closure) = if owner_gas {
                 // Only the private Lloyd close consumes this owner-sized
-                // state. Keep the full field for the public diagnostic view.
+                // state. For a distributed field only the writer needs
+                // all rows until the checkpoint witness is complete.
                 let (s, mut closure, _) = prediction.ok_or("missing closing gas prediction")?;
-                closure.b = common_field.ok_or("missing synchronized diagnostic field")?;
+                closure.b = common_field.ok_or("missing synchronized magnetic rows")?;
                 let ids = &local.ok_or("missing closing cut")?.global;
                 closure.gas = ids.iter().map(|&i| closure.gas[s.slot(i)]).collect();
                 (std::mem::take(&mut self.cells), closure)

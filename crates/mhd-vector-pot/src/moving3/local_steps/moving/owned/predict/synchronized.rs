@@ -50,7 +50,9 @@ impl CellMap {
         stencil: &Stencil,
         tick: u32,
         time: f64,
+        proof_rows: field::Proof,
     ) -> Result<(HaloRows<7>, [u8; 32])> {
+        let field::Proof { mut send, mut recv } = proof_rows;
         let rank = layout.local_rank();
         let size = layout.rank_count().get();
         let checked = (|| -> Result<_> {
@@ -70,7 +72,6 @@ impl CellMap {
             proof.usize(rank);
             proof.u64(u64::from(tick));
             proof.float(time);
-            let mut send: Vec<_> = (0..size).map(|_| Encoder::new()).collect();
             for (s, (&i, c)) in self.global.iter().zip(cells).enumerate() {
                 let u: Conservative =
                     std::array::from_fn(|k| h.cells[s].conserved[k] + h.pending[s][k]);
@@ -111,7 +112,6 @@ impl CellMap {
             {
                 return Err("wrong synchronized gas coverage".into());
             }
-            let mut recv: Vec<_> = (0..size).map(|_| Encoder::new()).collect();
             for (&i, row) in &rows {
                 if row[0] != i as f64
                     || row[1] != f64::from(tick)
@@ -168,18 +168,15 @@ impl CellMap {
         };
         stencil.a = a;
         stencil.phi = phi;
-        let field = agreed(
-            layout,
-            work.compute(|| {
-                let field = epoch.magnetic_field(model.mean_field, stencil.a.iter().copied())?;
-                epoch.check_mean(model, &field)?;
-                Ok(field)
-            }),
-        )?;
         let size = layout.rank_count().get();
         let review = mean::Review::new(&gas_plan, size, (tick as usize - 1) % size);
         let all = agreed(layout, plan_union(&gas_plan, &review))?;
-        let (rows, key) = self.closing_rows(layout, &all, h, cells, &stencil, tick, time)?;
+        let (field, proof) = field::prepare(self, layout, epoch, model, &stencil.a, &all, work)?;
+        let (rows, key) = self.closing_rows(layout, &all, h, cells, &stencil, tick, time, proof)?;
+        if let Some(hash) = field.producer_key {
+            let hashes = owner_digests(layout, rank, hash)?;
+            work.field_key = Some(digest(&[hashes.as_flattened()]));
+        }
         stencil.closing_key = Some(key);
         let mut inputs = HaloRows::new();
         let mut gas = Vec::with_capacity(stencil.gas.len());
@@ -189,9 +186,10 @@ impl CellMap {
             let mesh = epoch.magnetic.samples().mesh();
             for (&i, row) in &rows {
                 let conserved: Conservative = row[2..].try_into()?;
+                let magnetic = field.get(i)?;
                 let q = model
                     .eos
-                    .recover(conserved.map(|x| x / mesh.cells()[i].volume), field[i])?;
+                    .recover(conserved.map(|x| x / mesh.cells()[i].volume), magnetic)?;
                 if review.receiver(i) == rank {
                     let mut r = [0.; 12];
                     r[..7].copy_from_slice(row);
@@ -205,7 +203,7 @@ impl CellMap {
                         return Err("wrong closing gas stencil".into());
                     }
                     gas.push(q);
-                    b.push(field[i]);
+                    b.push(magnetic);
                     shadow.push(CellState3 {
                         conserved,
                         potential: stencil.a[i],
@@ -227,6 +225,9 @@ impl CellMap {
                     w.float(stencil.phi[i][0]);
                     if gas_plan.wanted(i, rank) {
                         w.floats(&shadow[stencil.slot(i)].conserved);
+                        if work.field_key.is_some() {
+                            w.floats(&b[stencil.slot(i)]);
+                        }
                     }
                 }
             }
@@ -266,7 +267,7 @@ impl CellMap {
             minima,
             potential_plan: std::time::Duration::ZERO,
             mean_rows: [0; 2],
-            full_field: Some(field),
+            close_field: Some(field.saved),
         })
     }
 }

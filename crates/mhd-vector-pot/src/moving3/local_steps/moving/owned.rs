@@ -5,6 +5,7 @@
 use super::*;
 mod balance;
 mod close;
+mod field;
 mod history;
 mod output;
 mod predict;
@@ -61,6 +62,7 @@ pub struct DistributedMovingSteps3<'a, L, const LOCAL: bool = false> {
     writer_rates: bool,
     owner_gas_close: bool,
     owner_close_matrix: bool,
+    owner_close_field: bool,
     sweep_transport: Option<SweepAdapter<L>>,
 }
 
@@ -848,6 +850,7 @@ impl MovingSteps3 {
             writer_rates: false,
             owner_gas_close: false,
             owner_close_matrix: false,
+            owner_close_field: false,
             placement,
         })
     }
@@ -928,6 +931,7 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             writer_rates: self.writer_rates,
             owner_gas_close: self.owner_gas_close,
             owner_close_matrix: self.owner_close_matrix,
+            owner_close_field: self.owner_close_field,
             gas_halo: None,
             ..Work::default()
         }
