@@ -172,6 +172,18 @@ layouts reproduced their native serial files. The old mesh can be
 released between mixed ticks. The accepted geometry, synchronized
 state, global schedule and site discovery still require work.
 
+## Incident polygons across Lloyd windows, 16 December 2026 UTC
+
+[The incident close](../benchmarks/m4/moving-bins/owners/scaling/compact/INCIDENT_CLOSE.md) keeps the old cut until its owners publish
+the new opening rates, then transfers exact supports and swept-volume
+history. Job 5393 passed 385 unit tests. Job 5394 changed 20 owners
+and verified eight injected faults on four ranks. All 17 REANA cases
+and the native files matched. Jobs 5396 and 5398 measured 62.3% fewer
+exact polygon copies and 8.61% more received bytes on the 4³ gas run.
+Job 5399 passed 356 offline tests. Keep M3 open. Next, reduce the
+synchronized exchanges and partition the remaining cell state and
+face measurements. Retain the single-writer witness and serial oracle.
+
 ## Lloyd window closure, 16 December 2026 UTC
 
 [Optional single-writer flux collection](../benchmarks/m4/moving-bins/owners/scaling/compact/LLOYD_CLOSE.md)

@@ -11,8 +11,9 @@ operators, 2.5D evolution and direct gravity. Both the [synchronized 3D pilot](b
 and [moving cells with individual clocks](benchmarks/m4/moving-bins/RESULTS.md#mpi-and-work)
 distribute face solves. The [owner-based moving solver](benchmarks/m4/moving-bins/owners/README.md)
 also partitions active work and rollback data. Its [optional Lloyd update](benchmarks/m4/moving-bins/owners/scaling/compact/LLOYD_CLOSE.md)
-collects final fluxes on one rank. Each rank still holds the synchronized
-cells and geometry. [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
+collects final fluxes on one rank. A further [incident polygon option](benchmarks/m4/moving-bins/owners/scaling/compact/INCIDENT_CLOSE.md)
+keeps only the exact polygons touching each rank's cells at a mixed-window
+close. The synchronized cells and global face measurements are still replicated. [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
 
 **Current scientific status.** The periodic fixed/rigid 2.5D reference and
 selected 3D geometry, operator and wave tests passed within their registered
