@@ -5,6 +5,14 @@ use super::*;
 use std::collections::BTreeSet;
 use std::sync::OnceLock;
 
+mod review;
+use review::Proof;
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Schedule {
+    All(LloydSchedule3),
+    Review,
+}
 const MOMENT: u64 = 0x564f_524f_434c_0003;
 
 #[derive(Default, Debug, Clone, Copy)]
@@ -79,6 +87,7 @@ impl Clip {
 
 #[derive(Default)]
 pub(super) struct Ledger {
+    pub(super) review: Option<[usize; 6]>,
     pub(super) charges: Vec<publish::Charge>,
     volume: Sum,
     vertices: usize,
@@ -171,17 +180,11 @@ fn needs_sites(
     epoch: &[u8; 32],
     owner: usize,
     packet: &[u8],
-    summary: &[u8],
+    proof: Proof<'_>,
 ) -> Wire<bool> {
-    let mut m = Decoder::new(unseal(summary, MOMENT)?);
+    proof.check_packet(epoch, owner, packet)?;
     let mut d = Decoder::new(unseal(packet, format)?);
-    if m.bytes()? != epoch
-        || m.usize()? != owner
-        || m.bytes()? != digest(&[packet])
-        || d.bytes()? != epoch
-        || d.usize()? != owner
-        || order.global.binary_search(&owner).is_err()
-    {
+    if d.bytes()? != epoch || d.usize()? != owner || order.global.binary_search(&owner).is_err() {
         return Err("invalid narrow clip or producer".into());
     }
     let _predicates = d.usize()?;
@@ -303,7 +306,7 @@ impl Tile<'_> {
         work: &OwnerClipping<'_>,
         owner: usize,
         body: &[u8],
-        summary: &[u8],
+        proof: Proof<'_>,
     ) -> Wire<OwnerAssembly> {
         let (piece, kept) = work.decode_certificate(owner, self.epoch, body)?;
         let mut c = Clip {
@@ -311,7 +314,7 @@ impl Tile<'_> {
             piece,
             packet: body.to_vec(),
         };
-        if c.summary(self.epoch, owner) != summary {
+        if !proof.matches(&c.packet, &c.summary(self.epoch, owner)) {
             return Err("Lloyd peer differs from its producer".into());
         }
         c.piece.cells.clear();
@@ -373,7 +376,7 @@ impl OwnerClipping<'_> {
         schedule: LloydSchedule3,
     ) -> Wire<(LloydCentroids3, LloydCensus3)> {
         let (mut ledger, indices, state) = self
-            .local_exchange(epoch, owners, rank, layout, team, schedule)?
+            .local_exchange(epoch, owners, rank, layout, team, Schedule::All(schedule))?
             .ok_or("unexpected Lloyd halo retry")?;
         ledger.cost.local_cells = indices.len();
         ledger.cost.incident_faces = agree(
@@ -392,7 +395,7 @@ impl OwnerClipping<'_> {
         rank: usize,
         layout: &dyn Exchange,
         team: Option<&RankTeam>,
-        schedule: LloydSchedule3,
+        schedule: Schedule,
     ) -> Wire<Option<LocalPieces>> {
         let ranks = layout.rank_count().get();
         let mut ledger = Ledger::default();
@@ -407,7 +410,7 @@ impl OwnerClipping<'_> {
         let mut prepared = PreparedClips::default();
         for (k, placement) in owners.chunks(TILE).enumerate() {
             let start = k * TILE;
-            if schedule == LloydSchedule3::Prefetch && group > 1 && k % group == 0 {
+            if schedule == Schedule::All(LloydSchedule3::Prefetch) && group > 1 && k % group == 0 {
                 let end = (start + group * TILE).min(owners.len());
                 prepared = PreparedClips::default();
                 if end - start > TILE {
@@ -424,32 +427,53 @@ impl OwnerClipping<'_> {
                 placement,
             };
             let slots: Vec<_> = (0..placement.len()).map(|_| OnceLock::new()).collect();
-            let rows = agree(
-                layout,
-                layout.exchange(placement, &|i| {
-                    let owner = start + i;
-                    let packet = prepared.packet(owner, |i| self.certificate(i, epoch))?;
-                    let (piece, kept) = self.decode_certificate(owner, epoch, &packet)?;
-                    let clip = Clip {
+            let prepare = |i: usize| -> Wire<()> {
+                let owner = start + i;
+                let packet = prepared.packet(owner, |i| self.certificate(i, epoch))?;
+                let (piece, kept) = self.decode_certificate(owner, epoch, &packet)?;
+                slots[i]
+                    .set(Clip {
                         piece,
                         packet,
                         kept,
-                    };
-                    let summary = clip.summary(epoch, owner);
-                    slots[i].set(clip).map_err(|_| "duplicate Lloyd work")?;
-                    Ok(summary)
-                }),
-            )?;
-            let out = agree(
-                layout,
-                tile.send(ranks, &slots, &rows).and_then(|out| {
-                    ledger.tile(self, epoch, &rows)?;
-                    Ok(out)
-                }),
-            )?;
-            // Every producer verified its own bytes. Check that all consumers
-            // received that identical ordered vector before entering the route.
-            layout.agree_bytes(&digest(&rows.iter().map(Vec::as_slice).collect::<Vec<_>>()))?;
+                    })
+                    .map_err(|_| "duplicate Lloyd work".into())
+            };
+            let (rows, full) = if schedule == Schedule::Review {
+                let local: Vec<_> = placement
+                    .iter()
+                    .enumerate()
+                    .filter_map(|(i, &r)| (r == rank).then_some(i))
+                    .collect();
+                let ready = on_team(team, || {
+                    crate::parallel::map_indexed(local.len(), NonZeroUsize::MIN, |i| {
+                        prepare(local[i])
+                    })
+                });
+                agree(layout, ready.into_iter().collect::<Wire<()>>())?;
+                tile.review(self, &slots, layout, team, &mut ledger)?
+            } else {
+                let rows = agree(
+                    layout,
+                    layout.exchange(placement, &|i| {
+                        prepare(i)?;
+                        Ok(slots[i].get().unwrap().summary(epoch, start + i))
+                    }),
+                )?;
+                (rows, true)
+            };
+            let proof = |i: usize| {
+                if full {
+                    Proof::Full(&rows[i])
+                } else {
+                    Proof::Hashes(&rows[i])
+                }
+            };
+            let out = agree(layout, tile.send(ranks, &slots, &rows))?;
+            if schedule != Schedule::Review {
+                agree(layout, ledger.tile(self, epoch, &rows))?;
+                layout.agree_bytes(&digest(&rows.iter().map(Vec::as_slice).collect::<Vec<_>>()))?;
+            }
             let incoming = agree(layout, layout.direct_messages(&out))?;
             drop(out);
             if let Some(order) = self.order().filter(|o| o.probe && ranks > 1) {
@@ -466,7 +490,7 @@ impl OwnerClipping<'_> {
                                 epoch,
                                 start + i,
                                 packet,
-                                &rows[i],
+                                proof(i),
                             )?;
                         }
                     }
@@ -483,6 +507,14 @@ impl OwnerClipping<'_> {
                 ledger.cost.received +=
                     incoming.iter().map(Vec::len).sum::<usize>() + 8 * (ranks - 1);
                 let packets = tile.receive(&incoming)?;
+                if !full
+                    && packets
+                        .iter()
+                        .enumerate()
+                        .any(|(i, b)| placement[i] != rank && b.is_some() == rows[i].is_empty())
+                {
+                    return Err("unmatched clip proof and payload".into());
+                }
                 let mut local = slots.into_iter();
                 crate::parallel::visit_ordered(
                     placement.len(),
@@ -490,7 +522,7 @@ impl OwnerClipping<'_> {
                     NonZeroUsize::MIN,
                     |i| {
                         packets[i]
-                            .map(|b| tile.decode(self, start + i, b, &rows[i]))
+                            .map(|b| tile.decode(self, start + i, b, proof(i)))
                             .transpose()
                     },
                     |i, part| -> Wire<()> {
@@ -566,7 +598,7 @@ impl HalfSpaceOracle3 {
                 layout.rank(),
                 layout,
                 team,
-                LloydSchedule3::InOrder,
+                Schedule::All(LloydSchedule3::InOrder),
             )?
             else {
                 continue;
@@ -766,7 +798,14 @@ mod tests {
             total: sites.len(),
             probe: true,
         };
-        assert!(!needs_sites(FORMAT, &order, &epoch, 0, &clip.packet, &row)?);
+        assert!(!needs_sites(
+            FORMAT,
+            &order,
+            &epoch,
+            0,
+            &clip.packet,
+            Proof::Full(&row)
+        )?);
         let compact = cloud.clipping(false);
         let packed = compact.certificate(0, &epoch)?;
         let (piece, kept) = compact.decode_certificate(0, &epoch, &packed)?;
@@ -783,9 +822,19 @@ mod tests {
             &epoch,
             0,
             &packed.packet,
-            &stamp
+            Proof::Full(&stamp)
         )?);
-        assert!(needs_sites(FORMAT, &order, &epoch, 0, &packed.packet, &stamp).is_err());
+        assert!(
+            needs_sites(
+                FORMAT,
+                &order,
+                &epoch,
+                0,
+                &packed.packet,
+                Proof::Full(&stamp)
+            )
+            .is_err()
+        );
         order.global.remove(peer);
         assert!(needs_sites(
             PREDICTION,
@@ -793,18 +842,35 @@ mod tests {
             &epoch,
             0,
             &packed.packet,
-            &stamp
+            Proof::Full(&stamp)
         )?);
-        assert!(needs_sites(FORMAT, &order, &epoch, 0, &clip.packet, &row)?);
-        assert!(needs_sites(FORMAT, &order, &[46; 32], 0, &clip.packet, &row).is_err());
-        assert!(needs_sites(FORMAT, &order, &epoch, 1, &clip.packet, &row).is_err());
+        assert!(needs_sites(
+            FORMAT,
+            &order,
+            &epoch,
+            0,
+            &clip.packet,
+            Proof::Full(&row)
+        )?);
+        assert!(
+            needs_sites(
+                FORMAT,
+                &order,
+                &[46; 32],
+                0,
+                &clip.packet,
+                Proof::Full(&row)
+            )
+            .is_err()
+        );
+        assert!(needs_sites(FORMAT, &order, &epoch, 1, &clip.packet, Proof::Full(&row)).is_err());
         let mut damaged = clip.packet.clone();
         damaged[55] ^= 1;
-        assert!(needs_sites(FORMAT, &order, &epoch, 0, &damaged, &row).is_err());
+        assert!(needs_sites(FORMAT, &order, &epoch, 0, &damaged, Proof::Full(&row)).is_err());
         let other = work.certificate(1, &epoch)?;
-        assert!(needs_sites(FORMAT, &order, &epoch, 0, &other, &row).is_err());
+        assert!(needs_sites(FORMAT, &order, &epoch, 0, &other, Proof::Full(&row)).is_err());
         order.global.remove(0);
-        assert!(needs_sites(FORMAT, &order, &epoch, 0, &clip.packet, &row).is_err());
+        assert!(needs_sites(FORMAT, &order, &epoch, 0, &clip.packet, Proof::Full(&row)).is_err());
         let layout = LocalLayout(NonZeroUsize::MIN);
         assert!(retry_tile(&layout, 0, true)?);
         assert!(!retry_tile(&layout, 0, false)?);
@@ -868,8 +934,11 @@ mod tests {
                     );
                     c.piece
                 } else if let Some(record) = received[i] {
-                    assert!(t.decode(&work, i, record, &rows[(i + 1) % 8]).is_err());
-                    t.decode(&work, i, record, &rows[i])?
+                    assert!(
+                        t.decode(&work, i, record, Proof::Full(&rows[(i + 1) % 8]))
+                            .is_err()
+                    );
+                    t.decode(&work, i, record, Proof::Full(&rows[i]))?
                 } else {
                     continue;
                 };

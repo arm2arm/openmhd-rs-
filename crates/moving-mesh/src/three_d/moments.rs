@@ -36,6 +36,13 @@ pub(crate) struct Sum {
     correction: f64,
 }
 impl Sum {
+    /// Preserve the live Neumaier accumulator at an ordered MPI handoff.
+    pub(super) fn parts(&self) -> [f64; 2] {
+        [self.value, self.correction]
+    }
+    pub(super) fn from_parts([value, correction]: [f64; 2]) -> Self {
+        Self { value, correction }
+    }
     pub fn add(&mut self, x: f64) {
         let next = self.value + x;
         self.correction += if self.value.abs() >= x.abs() {

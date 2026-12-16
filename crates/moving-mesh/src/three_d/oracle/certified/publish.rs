@@ -258,6 +258,7 @@ impl<const MODE: u8> Inventory<MODE> {
                 certificate_bytes: c.received,
                 local_clip_bytes: pair.charges.iter().map(|charge| charge.bytes).sum(),
                 moment_bytes: c.moment_bytes,
+                clip_review: pair.review,
                 ..Default::default()
             },
         }
@@ -543,6 +544,9 @@ mod tests {
                 Some([full.geometry().faces().len(), 0, 0, 0])
             );
             assert!(flux_audit.published_bytes < local_audit.published_bytes);
+            assert_eq!(flux_audit.clip_review, Some([1, n, 0, 0, 0, 0]));
+            assert!(local_audit.clip_review.is_none());
+            assert!(audit.clip_review.is_none());
             same_cells_and_faces(full.geometry(), got.geometry());
             assert_eq!(
                 format!("{:?}", full.geometry().quality()),
@@ -584,7 +588,9 @@ mod tests {
         };
         let cloud = mesh(IndexedPeriodicFaces3::new(domain, &sites))?;
         let work = cloud.clipping(true);
-        let mut pair = work.paired(&[41; 32], &owners, 0, &layout, None)?.unwrap();
+        let mut pair = work
+            .paired(&[41; 32], &owners, 0, &layout, None, false)?
+            .unwrap();
         let local = pair.record::<VERTICES>(0)?;
         let mut wrong_mode = Inventory::<FULL>::new(&pair, (8, false));
         assert!(
@@ -649,7 +655,9 @@ mod tests {
         };
         let cloud = mesh(IndexedPeriodicFaces3::new(domain, &sites))?;
         let work = cloud.clipping(true);
-        let mut pair = work.paired(&[41; 32], &owners, 0, &layout, None)?.unwrap();
+        let mut pair = work
+            .paired(&[41; 32], &owners, 0, &layout, None, false)?
+            .unwrap();
         pair.patch.cells[0].bounding_radius *= 2.;
         let mut inventory = Inventory::<VERTICES>::new(&pair, (8, false));
         for i in 0..owners.len() {

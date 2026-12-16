@@ -144,6 +144,7 @@ impl HalfSpaceOracle3 {
 }
 
 pub(super) struct Paired {
+    pub(super) review: Option<[usize; 6]>,
     pub(super) patch: LocalSupportedGeometry3,
     pub(super) cost: LloydCensus3,
     pub(super) charges: Vec<publish::Charge>,
@@ -159,7 +160,7 @@ impl OwnerClipping<'_> {
         team: Option<&RankTeam>,
     ) -> Wire<Option<(LocalSupportedGeometry3, LloydCensus3)>> {
         Ok(self
-            .paired(epoch, owners, rank, layout, team)?
+            .paired(epoch, owners, rank, layout, team, false)?
             .map(|p| (p.patch, p.cost)))
     }
 
@@ -170,10 +171,16 @@ impl OwnerClipping<'_> {
         rank: usize,
         layout: &dyn Exchange,
         team: Option<&RankTeam>,
+        review: bool,
     ) -> Wire<Option<Paired>> {
         let domain = self.domain;
+        let mode = if review {
+            local::Schedule::Review
+        } else {
+            local::Schedule::All(LloydSchedule3::InOrder)
+        };
         let Some((mut ledger, mut indices, state)) =
-            self.local_exchange(epoch, owners, rank, layout, team, LloydSchedule3::InOrder)?
+            self.local_exchange(epoch, owners, rank, layout, team, mode)?
         else {
             return Ok(None);
         };
@@ -185,6 +192,7 @@ impl OwnerClipping<'_> {
             }),
         )?;
         let charges = std::mem::take(&mut ledger.charges);
+        let review = ledger.review;
         let (_, mut cost) = agree(layout, ledger.finish(domain))?;
         // Publish the same global endpoint and support ordinals as
         // the complete-catalogue API. Local face references do not move.
@@ -205,6 +213,7 @@ impl OwnerClipping<'_> {
         cost.local_cells = cells.len();
         cost.incident_faces = faces.len();
         Ok(Some(Paired {
+            review,
             charges,
             patch: LocalSupportedGeometry3 {
                 domain,
