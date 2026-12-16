@@ -1,0 +1,397 @@
+//! Lloyd velocities change at the next window, so the accepted fluxes are
+//! needed only for the native restart witness. Keep their existing ordering
+//! on one rank. Each canonical left owner contributes exactly once.
+use super::*;
+use mhd_io::digest;
+
+const BLOCK: u64 = 0x4d33_4c43_0000_0001;
+const RECEIPT: u64 = 0x4d33_4c43_0000_0002;
+const WRITER: usize = 0;
+
+impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
+    /// Collectively opt into single-writer flux verification for topological
+    /// moving Lloyd windows with owner rollback and partitioned gas.
+    /// Prescribed motion reuses its fluxes and returns false. After a compact
+    /// close use closed_field or a checkpoint instead of resident_parent.
+    pub fn enable_lloyd_close(&mut self) -> Result<bool> {
+        let ready = LOCAL
+            && self
+                .sweep_transport
+                .is_some_and(|(_, mode)| mode == Sweeps::PartitionedGas);
+        let enabled = ready
+            && self.run.motion != MeshMotion3::Prescribed
+            && self.run.active.as_ref().map_or_else(
+                || {
+                    self.run
+                        .parent
+                        .current()
+                        .is_some_and(|s| s.methods.magnetic == MagneticReconstruction3::Topological)
+                },
+                |t| t.start.input().params.methods.magnetic == MagneticReconstruction3::Topological,
+            );
+        self.layout.agree(&[u8::from(ready), u8::from(enabled)])?;
+        if !ready {
+            return Err("Lloyd close requires partitioned gas and local rollback".into());
+        }
+        self.lloyd_close = enabled;
+        Ok(enabled)
+    }
+
+    /// The common clock, geometry and field for independent divergence
+    /// diagnostics. No reusable velocity-dependent fluxes leave this view.
+    pub fn closed_field(&self) -> Option<(f64, &ValidatedGeometry3, &[Vec3])> {
+        if self.run.active.is_some() {
+            return None;
+        }
+        let s = self.run.parent.current()?;
+        Some((s.time(), s.geometry(), s.field()))
+    }
+}
+
+fn agree<T>(layout: &dyn Exchange, value: Result<T>) -> Result<T> {
+    layout.agree_bytes(&[u8::from(value.is_ok())])?;
+    value
+}
+
+fn block(
+    rank: usize,
+    generation: &[u8; 32],
+    rows: impl Iterator<Item = (usize, [f64; 8])> + Clone,
+) -> Vec<u8> {
+    let mut w = Encoder::new();
+    w.usize(rank);
+    w.bytes(generation);
+    w.usize(rows.clone().count());
+    for (j, flux) in rows {
+        w.usize(j);
+        w.floats(&flux);
+    }
+    seal(BLOCK, &w.finish())
+}
+
+fn join(
+    g: &ValidatedGeometry3,
+    owners: &[usize],
+    generation: &[u8; 32],
+    blocks: &[Vec<u8>],
+) -> Result<BTreeMap<FaceKey3, [f64; 8]>> {
+    if owners.len() != g.cells().len() || owners.iter().any(|&r| r >= blocks.len()) {
+        return Err("invalid Lloyd close cut".into());
+    }
+    let mut rows = BTreeMap::new();
+    for (rank, packet) in blocks.iter().enumerate() {
+        let mut r = Decoder::new(unseal(packet, BLOCK)?);
+        if r.usize()? != rank || r.bytes()? != generation {
+            return Err("wrong Lloyd close rank or generation".into());
+        }
+        let mut previous = None;
+        for _ in 0..r.count(72)? {
+            let j = r.usize()?;
+            let f = g.faces().get(j).ok_or("invalid Lloyd face index")?;
+            let flux: [f64; 8] = r.floats()?;
+            if owners[f.left as usize] != rank
+                || previous.is_some_and(|p| j <= p)
+                || !flux.iter().all(|v| v.is_finite())
+                || rows.insert(f.key, flux).is_some()
+            {
+                return Err("misrouted, duplicate or invalid Lloyd face".into());
+            }
+            previous = Some(j);
+        }
+        r.finish()?;
+    }
+    if rows.len() != g.faces().len() {
+        return Err("missing Lloyd face".into());
+    }
+    Ok(rows)
+}
+
+fn receipt(generation: &[u8; 32], witness: &[u8; 32]) -> Vec<u8> {
+    let mut w = Encoder::new();
+    w.bytes(generation);
+    w.bytes(witness);
+    seal(RECEIPT, &w.finish())
+}
+
+fn verify(generation: &[u8; 32], packets: &[Vec<u8>]) -> Result<[u8; 32]> {
+    let [packet] = packets else {
+        return Err("missing Lloyd receipt".into());
+    };
+    let mut r = Decoder::new(unseal(packet, RECEIPT)?);
+    if r.bytes()? != generation {
+        return Err("stale Lloyd receipt".into());
+    }
+    let witness = r.bytes()?.try_into()?;
+    r.finish()?;
+    Ok(witness)
+}
+
+impl Parent {
+    pub(in super::super) fn close_lloyd(
+        mut sim: PeriodicMhd3,
+        map: &CellMap,
+        layout: &dyn Exchange,
+        rank: usize,
+        tick: u32,
+        work: &mut Work<'_>,
+    ) -> Result<Self> {
+        let size = layout.rank_count().get();
+        let total = sim.geometry().faces().len();
+        let setup = (|| -> Result<_> {
+            let set = map.incident.as_ref().ok_or("missing Lloyd face cut")?;
+            if sim.dual.is_some()
+                || rank >= size
+                || map.owner.len() != sim.state.len()
+                || map.owner.iter().any(|&r| r >= size)
+                || sim.staged.face_rows.len() != set.ordinals.len()
+                || !sim.staged.face_flux.is_empty()
+                || set.ordinals.iter().any(|&j| j >= total)
+            {
+                return Err("invalid Lloyd close inputs".into());
+            }
+            // Include the complete native state and derived prefix (no flux
+            // rows yet), the clock and the actual post-migration owners.
+            let mut cut = Encoder::new();
+            cut.usize(size);
+            cut.u64(u64::from(tick));
+            for &owner in &map.owner {
+                cut.usize(owner);
+            }
+            let generation = digest(&[
+                b"lloyd-close-v1",
+                &sim.checkpoint_bytes(&[])?,
+                &cut.finish(),
+            ]);
+            let rows = set
+                .ordinals
+                .iter()
+                .copied()
+                .zip(sim.staged.face_rows.iter().copied())
+                .filter(|&(j, _)| map.owner[sim.geometry().faces()[j].left as usize] == rank);
+            Ok((
+                generation,
+                rows.clone().count(),
+                block(rank, &generation, rows),
+            ))
+        })();
+        let (generation, own, mut local) = agree(layout, setup)?;
+        layout.agree_bytes(&generation)?;
+        sim.staged.face_rows = Vec::new();
+        let mut out = vec![Vec::new(); size];
+        if rank != WRITER {
+            out[WRITER] = std::mem::take(&mut local);
+        }
+        let mut incoming = layout.direct_messages(&out)?;
+        drop(out);
+        let received = incoming.iter().map(Vec::len).sum();
+        let prepared = (|| -> Result<_> {
+            if incoming.len() != size || !incoming[rank].is_empty() {
+                return Err("invalid Lloyd flux routes".into());
+            }
+            if rank != WRITER {
+                if incoming.iter().any(|p| !p.is_empty()) {
+                    return Err("unexpected Lloyd flux delivery".into());
+                }
+                return Ok(None);
+            }
+            incoming[WRITER] = local;
+            sim.staged.face_flux = join(sim.geometry(), &map.owner, &generation, &incoming)?;
+            let witness = sim.derived_witness();
+            sim.staged.face_flux.clear();
+            Ok(Some(witness))
+        })();
+        drop(incoming);
+        let expected = agree(layout, prepared)?;
+        let packets = layout.exchange(&[WRITER], &|_| {
+            Ok(receipt(
+                &generation,
+                &expected.ok_or("wrong Lloyd receipt producer")?,
+            ))
+        })?;
+        let verified = verify(&generation, &packets).and_then(|value| {
+            if expected.is_some_and(|w| w != value) {
+                return Err("changed Lloyd receipt".into());
+            }
+            Ok(value)
+        });
+        let witness = agree(layout, verified)?;
+        layout.agree_bytes(&witness)?;
+        if let Some(p) = &mut work.profile {
+            p.close_fluxes = Some([
+                own,
+                if rank == WRITER { total - own } else { 0 },
+                total,
+                received,
+            ]);
+        }
+        Ok(Self::Restage(Box::new(sim), witness))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::moving3::local_steps::moving_tests::cloud;
+    use parallel::layout::LocalLayout;
+    use std::{cell::Cell, num::NonZeroUsize};
+
+    #[test]
+    fn lloyd_flux_blocks_require_the_exact_cut_clock_and_coverage() -> Result<()> {
+        let sim = cloud(false, true)?;
+        let g = sim.geometry();
+        let owners: Vec<_> = (0..g.cells().len()).map(|i| 2 * (i % 2)).collect();
+        let key = [13; 32];
+        let parts: Vec<Vec<_>> = (0..3)
+            .map(|rank| {
+                g.faces()
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, f)| owners[f.left as usize] == rank)
+                    .map(|(j, f)| (j, sim.staged.face_flux[&f.key]))
+                    .collect()
+            })
+            .collect();
+        assert!(parts[1].is_empty() && parts[0].len() > 1 && !parts[2].is_empty());
+        let blocks: Vec<_> = parts
+            .iter()
+            .enumerate()
+            .map(|(rank, p)| block(rank, &key, p.iter().copied()))
+            .collect();
+        assert_eq!(join(g, &owners, &key, &blocks)?, sim.staged.face_flux);
+        assert!(join(g, &owners, &[4; 32], &blocks).is_err());
+        let mut bad = blocks.clone();
+        bad.swap(0, 2);
+        assert!(join(g, &owners, &key, &bad).is_err());
+        bad = blocks.clone();
+        bad[0][31] ^= 4;
+        assert!(join(g, &owners, &key, &bad).is_err());
+        for change in 0..6 {
+            let mut rows = parts[0].clone();
+            match change {
+                0 => {
+                    rows.pop();
+                }
+                1 => rows[0] = rows[1],
+                2 => rows[0] = parts[2][0],
+                3 => rows[0].0 = g.faces().len(),
+                4 => rows[0].1[6] = f64::NAN,
+                _ => rows.swap(0, 1),
+            }
+            bad[0] = block(0, &key, rows.into_iter());
+            assert!(join(g, &owners, &key, &bad).is_err());
+        }
+        let receipt = receipt(&key, &[4; 32]);
+        assert_eq!(verify(&key, std::slice::from_ref(&receipt))?, [4; 32]);
+        assert!(verify(&[16; 32], &[receipt]).is_err());
+        assert!(verify(&key, &[]).is_err());
+        Ok(())
+    }
+
+    struct Fault(Cell<bool>);
+    impl parallel::reduction::Reductions for Fault {
+        fn sum_words<const N: usize>(&self, local: [i64; N]) -> [i64; N] {
+            LocalLayout(self.ranks()).sum_words(local)
+        }
+        fn maxima<const N: usize>(&self, local: [f64; N]) -> [f64; N] {
+            LocalLayout(self.ranks()).maxima(local)
+        }
+        fn broadcast_row(&self, owner: usize, row: &mut [f64]) {
+            LocalLayout(self.ranks()).broadcast_row(owner, row)
+        }
+    }
+
+    impl Layout for Fault {
+        fn rank(&self) -> usize {
+            0
+        }
+        fn ranks(&self) -> NonZeroUsize {
+            NonZeroUsize::MIN
+        }
+        fn packets<F>(
+            &self,
+            owners: &[usize],
+            compute: F,
+        ) -> std::result::Result<Vec<Vec<u8>>, String>
+        where
+            F: Fn(usize) -> std::result::Result<Vec<u8>, String> + Send + Sync,
+        {
+            let mut rows = LocalLayout(self.ranks()).packets(owners, compute)?;
+            if self.0.get() && rows.len() == 1 && unseal(&rows[0], RECEIPT).is_ok() {
+                self.0.set(false);
+                rows[0][23] ^= 1;
+            }
+            Ok(rows)
+        }
+    }
+
+    #[test]
+    fn lloyd_close_rollback_retry_and_restart_match_serial() -> Result<()> {
+        let layout = Fault(Cell::new(false));
+        let cap = 1. / 512.;
+        let motion = MeshMotion3::Planes(LloydConfig3 {
+            iterations: 1,
+            sound_speed_fraction: Some(0.1),
+        });
+        let start = || {
+            MovingSteps3::new(cloud(false, true)?, motion, cap * 2., cap, 100_000)?
+                .with_cell_step_caps(
+                    (0..64)
+                        .map(|i| if i % 4 < 2 { cap / 2. } else { cap })
+                        .collect(),
+                )
+        };
+        let mut serial = start()?;
+        let mut run = start()?
+            .distribute_partitioned_gas(&layout, None)?
+            .with_owner_rollback::<true>()?;
+        assert!(run.enable_lloyd_close()?);
+        let meta = b"close\0";
+        let mut windows = 0;
+        let mut retried = false;
+        while !serial.is_finished() {
+            let before = serial.checkpoint_bytes(meta)?;
+            if windows == 1 && !retried {
+                // Reject the whole second window after the first compact
+                // parent has been captured by the new opening owners.
+                layout.0.set(true);
+                let mut rejected = false;
+                for _ in 0..16 {
+                    match run.advance() {
+                        Ok(step) => assert!(!step.event.synchronized),
+                        Err(_) => {
+                            rejected = true;
+                            break;
+                        }
+                    }
+                }
+                assert!(rejected && !layout.0.get());
+                assert_eq!(run.checkpoint_bytes(meta)?, before);
+                assert!(run.resident_parent().is_some());
+                retried = true;
+            }
+            let expected = serial.advance()?;
+            let (got, profile) = run.advance_profiled(None)?;
+            assert_eq!(got, expected);
+            let image = serial.checkpoint_bytes(meta)?;
+            assert_eq!(run.checkpoint_bytes(meta)?, image);
+            assert_eq!(run.checkpoint_on_rank(meta, 0)?.as_ref(), Some(&image));
+            if got.event.synchronized {
+                windows += 1;
+                let n = got.event.committed_faces;
+                assert_eq!(profile.close_fluxes, Some([n, 0, n, 0]));
+                assert!(run.resident_parent().is_none());
+                let (time, g, b) = run.closed_field().unwrap();
+                assert_eq!(time, got.event.time);
+                assert_eq!(g.faces().len(), n);
+                assert_eq!(b, serial.synchronized().field());
+                let (replay, tag) = MovingSteps3::from_checkpoint(&image)?;
+                assert_eq!(tag, meta);
+                assert_eq!(replay.checkpoint_bytes(meta)?, image);
+            } else {
+                assert!(run.closed_field().is_none() && profile.close_fluxes.is_none());
+            }
+        }
+        assert!(run.is_finished() && windows == 2 && retried);
+        Ok(())
+    }
+}

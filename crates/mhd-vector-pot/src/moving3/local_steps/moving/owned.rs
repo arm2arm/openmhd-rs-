@@ -4,6 +4,7 @@
 //! passive cell is never overwritten by the instantaneous predictor.
 use super::*;
 mod balance;
+mod close;
 mod history;
 mod output;
 mod predict;
@@ -51,6 +52,7 @@ pub struct DistributedMovingSteps3<'a, L, const LOCAL: bool = false> {
     run: MovingSteps3,
     layout: &'a L,
     placement: Placement,
+    lloyd_close: bool,
     sweep_transport: Option<SweepAdapter<L>>,
 }
 
@@ -724,6 +726,7 @@ impl MovingSteps3 {
             run: self,
             layout,
             sweep_transport,
+            lloyd_close: false,
             placement,
         })
     }
@@ -795,6 +798,7 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             owner_lloyd: mode.is_some_and(Sweeps::owner_lloyd),
             partitioned_mean: mode.is_some_and(Sweeps::split_mean),
             partitioned_gas: mode == Some(Sweeps::PartitionedGas),
+            lloyd_close: self.lloyd_close,
             ..Work::default()
         }
     }

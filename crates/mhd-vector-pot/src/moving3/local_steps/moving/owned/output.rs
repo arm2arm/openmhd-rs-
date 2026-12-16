@@ -91,7 +91,7 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         }
         let parent = match &self.run.parent {
             Parent::Local(snapshot) => snapshot.on_writer(self.layout, writer, metadata)?,
-            Parent::Resident(_) => None,
+            Parent::Resident(_) | Parent::Restage(..) => None,
         };
         let output = match &self.run.active {
             Some(t) => Output::gather(self.layout, t, writer)?,
@@ -101,7 +101,7 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         // Another rank must never continue if the writer rejected the image.
         let result = if self.layout.rank() == writer {
             let bytes = match (&self.run.parent, parent) {
-                (Parent::Resident(sim), None) => sim.checkpoint_bytes(metadata),
+                (p @ (Parent::Resident(_) | Parent::Restage(..)), None) => p.image(metadata, None),
                 (Parent::Local(_), Some(b)) => Ok(b),
                 _ => Err("invalid moving writer parent".into()),
             };

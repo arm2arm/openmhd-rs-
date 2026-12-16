@@ -184,7 +184,7 @@ fn get_face_methods(
 impl PeriodicMhd3 {
     // The reader reconstructs these quantities at a new geometry epoch before
     // comparing them. Transient epoch numbers are intentionally absent.
-    fn derived_witness(&self) -> [u8; 32] {
+    pub(super) fn derived_witness(&self) -> [u8; 32] {
         let mut w = Encoder::new();
         match self.methods.face {
             FaceReconstruction3::LimitedLinearResolvedFaces => {
@@ -266,6 +266,15 @@ impl PeriodicMhd3 {
     }
 
     pub(super) fn parent_sections(&self) -> Result<(ParentHeader, Vec<u8>)> {
+        self.parent_sections_with_witness(self.derived_witness())
+    }
+
+    // Only the immutable accepted Lloyd parent can supply a prior witness.
+    // The restart reader always recomputes it from the rebuilt full stage.
+    pub(super) fn parent_sections_with_witness(
+        &self,
+        witness: [u8; 32],
+    ) -> Result<(ParentHeader, Vec<u8>)> {
         let mut w = Encoder::new();
         let metric = self.methods.magnetic == MagneticReconstruction3::PeriodicMetric;
         let low_dissipation = self.methods.induction == InductionTransport3::LowDissipationPoint;
@@ -363,7 +372,7 @@ impl PeriodicMhd3 {
                 format,
                 prefix,
                 globals,
-                witness: self.derived_witness(),
+                witness,
             },
             records,
         ))

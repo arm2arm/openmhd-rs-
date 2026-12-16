@@ -1,10 +1,7 @@
 //! Independent, common-time checks for the two-node scaling example.
 //! Diagnostics and checkpoint production are outside the advance timer.
 use mhd_io::{Encoder, digest};
-use mhd_vector_pot::{
-    moving3::{PeriodicMhd3, Result},
-    operators3::independent_divergence,
-};
+use mhd_vector_pot::{moving3::Result, operators3::independent_divergence};
 use moving_mesh::three_d::{fit::FitOrder3, operator_mesh::OperatorMesh3};
 use std::fmt::Write;
 
@@ -19,17 +16,21 @@ pub(super) fn cpu(rank: usize) -> Result<()> {
     Ok(())
 }
 
-pub(super) fn divergence(s: &PeriodicMhd3, rank: usize, step: usize, time: f64) -> Result<()> {
-    if time != s.time() {
+pub(super) fn divergence(
+    (clock, g, field): (f64, &moving_mesh::three_d::ValidatedGeometry3, &[[f64; 3]]),
+    rank: usize,
+    step: usize,
+    time: f64,
+) -> Result<()> {
+    if time != clock {
         return Err("diagnostic requested on a stale parent".into());
     }
-    let g = s.geometry();
     let mesh = OperatorMesh3::from_validated(g)?;
     let n = g.cells().len();
     let fits = (0..n)
         .map(|i| mesh.fit(i, FitOrder3::Linear))
         .collect::<std::result::Result<Vec<_>, _>>()?;
-    let d = independent_divergence(&mesh, s.field(), &fits)?;
+    let d = independent_divergence(&mesh, field, &fits)?;
     let mut line = format!("DIVB {rank} {step} {time:.17e} {n}");
     let mut bytes = Encoder::new();
     bytes.usize(n);

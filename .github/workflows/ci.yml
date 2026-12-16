@@ -190,6 +190,7 @@ jobs:
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_incident_vertices.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_flux_moments.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_clip_review.py -v
+      - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_lloyd_close.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_dyadic.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_incident_support.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_incident_scale.py -v

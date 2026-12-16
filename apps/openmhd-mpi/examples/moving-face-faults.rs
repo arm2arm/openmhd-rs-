@@ -9,6 +9,7 @@ use mhd_parallel::{
     halo::{HaloPlan, HaloRows, PeerPlan, RepeatedRows},
     layout::Layout,
     partition::Curve,
+    reduction::Reductions,
 };
 use mhd_vector_pot::moving3::{
     Result,
@@ -30,6 +31,12 @@ enum Fault {
     PeerDamage,
     PeerMissing,
     PeerSource,
+    CloseChecksum,
+    CloseMissing,
+    CloseOwner,
+    CloseGeneration,
+    CloseReceipt,
+    CloseWitness,
     Clip,
     Path,
     History,
@@ -67,7 +74,27 @@ impl<const N: usize> RepeatedRows<N> for Damaged<'_, N> {
     }
 }
 
+impl Reductions for Check<'_> {
+    fn sum_words<const N: usize>(&self, local: [i64; N]) -> [i64; N] {
+        self.real.sum_words(local)
+    }
+    fn maxima<const N: usize>(&self, local: [f64; N]) -> [f64; N] {
+        self.real.maxima(local)
+    }
+    fn broadcast_row(&self, owner: usize, row: &mut [f64]) {
+        self.real.broadcast_row(owner, row)
+    }
+}
+
 impl Layout for Check<'_> {
+    fn ordered_fold(
+        &self,
+        path: &[usize],
+        seed: &[u8],
+        step: &mhd_parallel::layout::FoldStep<'_>,
+    ) -> StdResult<Vec<u8>, String> {
+        self.real.ordered_fold(path, seed, step)
+    }
     fn rank(&self) -> usize {
         self.real.rank()
     }
@@ -88,6 +115,26 @@ impl Layout for Check<'_> {
                     Fault::PeerDamage => *input[i].last_mut().unwrap() ^= 1,
                     Fault::PeerMissing => input[i].clear(),
                     Fault::PeerSource => input.swap(0, i),
+                    fault @ (Fault::CloseChecksum
+                    | Fault::CloseMissing
+                    | Fault::CloseOwner
+                    | Fault::CloseGeneration) => {
+                        const BLOCK: u64 = 0x4d33_4c43_0000_0001;
+                        if let Ok(payload) = mhd_io::unseal(&input[i], BLOCK) {
+                            let mut body = payload.to_vec();
+                            match fault {
+                                Fault::CloseChecksum => *input[i].last_mut().unwrap() ^= 1,
+                                Fault::CloseMissing => input[i].clear(),
+                                Fault::CloseOwner | Fault::CloseGeneration => {
+                                    // Producer ordinal followed by a length-prefixed generation.
+                                    body[if fault == Fault::CloseOwner { 0 } else { 16 }] ^= 1;
+                                    input[i] = mhd_io::seal(BLOCK, &body);
+                                }
+                                _ => unreachable!(),
+                            }
+                            self.fault.set(Fault::None);
+                        }
+                    }
                     _ => (),
                 }
             }
@@ -179,6 +226,18 @@ impl Layout for Check<'_> {
                         }
                         _ => (),
                     }
+                }
+                const RECEIPT: u64 = 0x4d33_4c43_0000_0002;
+                let fault = self.fault.get();
+                if first[16..24] == RECEIPT.to_le_bytes()
+                    && matches!(fault, Fault::CloseReceipt | Fault::CloseWitness)
+                {
+                    let mut body = mhd_io::unseal(first, RECEIPT)?.to_vec();
+                    // Present one non-writer with a valid seal on a stale
+                    // generation or a different witness for the same generation.
+                    body[if fault == Fault::CloseReceipt { 8 } else { 48 }] ^= 1;
+                    *first = mhd_io::seal(RECEIPT, &body);
+                    self.fault.set(Fault::None);
                 }
                 const PREDICTION: u64 = 0x564f_524f_434c_0002;
                 const LOCAL: u64 = 0x564f_524f_434c_0003;
@@ -484,6 +543,86 @@ fn check_compact(layout: &Check<'_>, owner_proofs: bool, local: bool) -> Result<
     Ok(())
 }
 
+fn check_lloyd_close(layout: &Check<'_>) -> Result<()> {
+    let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
+    let tag = b"lloyd-close-faults";
+    let enter = |image: &[u8]| -> Result<_> {
+        let mut run = MovingSteps3::from_checkpoint(image)?
+            .0
+            .distribute_partitioned_gas(layout, None)?
+            .with_owner_rollback::<true>()?;
+        if !run.enable_lloyd_close()? {
+            return Err("missing Lloyd close route".into());
+        }
+        Ok(run)
+    };
+    let mut run = enter(&serial.checkpoint_bytes(tag)?)?;
+    for _ in 0..4 {
+        if run.advance()? != serial.advance()? {
+            return Err("initial Lloyd trajectory".into());
+        }
+    }
+    let parent = serial.checkpoint_bytes(tag)?;
+    if run.closed_field().is_none()
+        || run.resident_parent().is_some()
+        || run.checkpoint_bytes(tag)? != parent
+    {
+        return Err("wrong accepted Lloyd parent".into());
+    }
+    for i in 0..3 {
+        if run.advance()? != serial.advance()? {
+            return Err("pending Lloyd trajectory".into());
+        }
+        if i == 1 {
+            let moved = run.rebalance()?;
+            if layout.sum_words([moved.sent_pending as i64])[0] == 0 {
+                return Err("no pending migration".into());
+            }
+        }
+    }
+    let pending = serial.checkpoint_bytes(tag)?;
+    if run.checkpoint_bytes(tag)? != pending || serial.pending_cells() == 0 {
+        return Err("wrong pending Lloyd image".into());
+    }
+    for fault in [
+        Fault::CloseChecksum,
+        Fault::CloseMissing,
+        Fault::CloseOwner,
+        Fault::CloseGeneration,
+        Fault::CloseReceipt,
+        Fault::CloseWitness,
+    ] {
+        layout.fault.set(fault);
+        let rejected = run.advance().is_err();
+        let changed = layout.fault.replace(Fault::None) == Fault::None;
+        let counts = layout.sum_words([i64::from(changed), i64::from(rejected)]);
+        if counts != [1, layout.ranks().get() as i64] {
+            return Err("expected one damaged message and rejection on every rank".into());
+        }
+        let restored = run.checkpoint_bytes(tag)? == parent
+            && run.local_pending_cells() == 0
+            && run.resident_parent().is_some()
+            && run.rollback_storage().is_none();
+        layout.agree(&[u8::from(restored)])?;
+        if !restored {
+            return Err("Lloyd rollback changed the accepted parent".into());
+        }
+        run = enter(&pending)?;
+    }
+    let got = run.advance()?;
+    if !got.event.synchronized
+        || got != serial.advance()?
+        || run.checkpoint_bytes(tag)? != serial.checkpoint_bytes(tag)?
+    {
+        return Err("Lloyd retry differs from serial".into());
+    }
+    println!(
+        "LLOYDFAULTS {} checksum missing owner generation receipt witness rollback retry",
+        layout.rank()
+    );
+    Ok(())
+}
+
 fn check_synchronized(layout: &Check<'_>) -> Result<()> {
     let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
     let parent = serial.checkpoint_bytes(&[])?;
@@ -727,7 +866,7 @@ fn main() {
     direct
         .agree(case.as_bytes())
         .unwrap_or_else(|_| world.abort(2));
-    let direct = if case == "peers" {
+    let direct = if matches!(case.as_str(), "peers" | "lloyd-close") {
         direct.with_peer_halos()
     } else {
         direct
@@ -753,6 +892,7 @@ fn main() {
             "owner-proofs"=>check_compact(&layout,true,false),
             "local-lloyd"=>check_compact(&layout,true,true),
             "sync-rows" => check_synchronized(&layout),
+            "lloyd-close" if !relays => check_lloyd_close(&layout),
             "clip" => check_clipping(&layout),
             "window" => check_opening(&layout),
             "fits" => check_fits(&layout, false, false),
@@ -760,7 +900,7 @@ fn main() {
             "potential" => check_fits(&layout, true, true),
             "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd or direct peers".into()),
+            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close or direct peers".into()),
         }
     };
     if let Err(e) = run() {

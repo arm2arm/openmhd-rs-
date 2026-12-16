@@ -200,6 +200,19 @@ layouts reproduced their native serial files. The old mesh can be
 released between mixed ticks. The accepted geometry, synchronized
 state, global schedule and site discovery still require work.
 
+## Lloyd window closure, 16 December 2026 UTC
+
+[Optional single-writer flux collection](../benchmarks/m4/moving-bins/owners/scaling/compact/LLOYD_CLOSE.md)
+preserves the native checkpoint and uses the next window's fresh
+velocities. Use `closed_field()` for diagnostics after a compact
+close. Prescribed motion keeps its usual path. Slurm job 5376
+passed 384 tests, job 5377 passed six one-recipient faults on
+four ranks and job 5380 passed 342 offline tests. All 17 REANA
+cases matched. Four pairs on each placement measured 1.87%
+less application traffic for the 4³ gas test. Next, measure and
+partition the synchronized cell state while preserving the ordered
+witness and the independent geometry oracle. Keep M3 open.
+
 ## Ordered cell checks, 16 December 2026 UTC
 
 [Distributed clipping checks](../benchmarks/m4/moving-bins/owners/scaling/compact/CLIP_REVIEW.md)

@@ -9,6 +9,9 @@ const BLOCK: u64 = 0x4d33_5242_0000_0001;
 
 pub(in super::super) enum Parent {
     Resident(Box<PeriodicMhd3>),
+    // Immutable between windows. The native witness replaces the obsolete
+    // face rates. Only a fresh velocity-dependent stage can advance it.
+    Restage(Box<PeriodicMhd3>, [u8; 32]),
     Local(Box<Snapshot>),
 }
 
@@ -22,7 +25,22 @@ impl Parent {
     pub(in super::super) fn resident(&self) -> Option<&PeriodicMhd3> {
         match self {
             Self::Resident(state) => Some(state),
+            Self::Restage(..) | Self::Local(_) => None,
+        }
+    }
+
+    pub(in super::super) fn current(&self) -> Option<&PeriodicMhd3> {
+        match self {
+            Self::Resident(state) | Self::Restage(state, _) => Some(state),
             Self::Local(_) => None,
+        }
+    }
+
+    fn sections(&self) -> Result<(ParentHeader, Vec<u8>)> {
+        match self {
+            Self::Resident(state) => state.parent_sections(),
+            Self::Restage(state, witness) => state.parent_sections_with_witness(*witness),
+            Self::Local(_) => Err("rollback snapshot already stored".into()),
         }
     }
 
@@ -33,6 +51,10 @@ impl Parent {
     ) -> Result<Vec<u8>> {
         match self {
             Self::Resident(state) => state.checkpoint_bytes(metadata),
+            Self::Restage(..) => {
+                let (header, rows) = self.sections()?;
+                Ok(header.image(metadata, &rows))
+            }
             Self::Local(snapshot) => {
                 snapshot.gather(layout.ok_or("rollback needs its layout")?, metadata)
             }
@@ -71,8 +93,9 @@ fn pack(rank: usize, parent: &[u8; 32], rows: &[u8], ordinals: &[usize]) -> Resu
 }
 
 impl Snapshot {
-    fn capture<L: Layout>(layout: &L, sim: &PeriodicMhd3, map: &CellMap) -> Result<Self> {
-        let (header, rows) = agree(layout, sim.parent_sections())?;
+    fn capture<L: Layout>(layout: &L, source: &Parent, map: &CellMap) -> Result<Self> {
+        let sim = source.current().ok_or("missing rollback source")?;
+        let (header, rows) = agree(layout, source.sections())?;
         let parent = digest(&[&header.image(&[], &rows)]);
         layout.agree(&parent)?;
         let rank = layout.rank();
@@ -190,6 +213,7 @@ impl<'a, L: Layout> DistributedMovingSteps3<'a, L> {
             run: self.run,
             layout: self.layout,
             placement: self.placement,
+            lloyd_close: false,
             sweep_transport: self.sweep_transport,
         };
         // A restart can enter in the middle of a mixed window.
@@ -201,26 +225,26 @@ impl<'a, L: Layout> DistributedMovingSteps3<'a, L> {
 impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
     pub(super) fn store_parent(&mut self) -> Result<()> {
         if LOCAL {
-            if let (Parent::Resident(sim), Some(t)) = (&self.run.parent, &self.run.active) {
+            if let (Some(_), Some(t)) = (self.run.parent.current(), &self.run.active) {
                 let map = t.map.as_ref().ok_or("missing rollback partition")?;
-                let snapshot = Snapshot::capture(self.layout, sim, map)?;
+                let snapshot = Snapshot::capture(self.layout, &self.run.parent, map)?;
                 self.run.parent = Parent::Local(Box::new(snapshot));
             }
         }
         Ok(())
     }
 
-    /// The full state is available at common time. While using local
-    /// rollback it is absent throughout the mixed part of each window.
+    /// A complete reusable parent. Absent during local rollback and after
+    /// an opt-in Lloyd close. Use closed_field for common-time diagnostics.
     pub fn resident_parent(&self) -> Option<&PeriodicMhd3> {
         self.run.parent.resident()
     }
 
     /// (global records, local records, sealed local block bytes), or None
-    /// when a full parent is resident.
+    /// outside the mixed portion of a window.
     pub fn rollback_storage(&self) -> Option<[usize; 3]> {
         match &self.run.parent {
-            Parent::Resident(_) => None,
+            Parent::Resident(_) | Parent::Restage(..) => None,
             Parent::Local(p) => Some([p.count, p.local, p.block.len()]),
         }
     }
