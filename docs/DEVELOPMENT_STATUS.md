@@ -33,7 +33,7 @@ These counts give no estimate of the remaining computing time.
 The [extended replay](../tests/reference/m2c_oblique_wave/b01-gauge-w88-20261216/README.md)
 covers both waves through 88 of 128 windows in all three frames.
 The constant gauge matched at 528 checkpoints across 271,336 Heun
-stages. Each trajectory needs 40 more windows. The [8³ field error history](../tests/reference/m2c_oblique_wave/b01-errors-w84-20261216/README.md) shows a 69.26% initial error relative to the perturbation amplitude. At W84 the errors were 68.84% for the standing wave and 68.57% for the travelling wave. A [separate projected opening](../tests/reference/m2c_oblique_wave/split-projection-20261215/README.md) reduced the initial error to 68.81% with identical gas and geometry. The first accepted interval showed only a 0.648% relative reduction. The original wave series is unchanged.
+stages. Each trajectory needs 40 more windows. The [8³ field error history](../tests/reference/m2c_oblique_wave/b01-errors-w88-20261216/README.md) shows a 69.26% initial error relative to the perturbation amplitude. At W88 the errors were 68.84% for the standing wave and 68.64% for the travelling wave. A [separate projected opening](../tests/reference/m2c_oblique_wave/split-projection-20261215/README.md) reduced the initial error to 68.81% with identical gas and geometry. The first accepted interval showed only a 0.648% relative reduction. The original wave series is unchanged.
 
 A [separate compact quadratic projection](../tests/reference/m2c_oblique_wave/compact-split-20261215/README.md)
 reduced first-step magnetic error from 68.81% to 12.93% of the wave

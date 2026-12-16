@@ -24,8 +24,8 @@ and [method limits](CORE_SOLVER_LIMITS.md) describe the remaining work.
 The [deforming wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w88-20261216/README.md)
 checked 271,336 stages and 528 checkpoint offsets through window 88
 of 128. Both waves passed the gauge and mean-field checks in three
-frames. The [8³ physical errors](../tests/reference/m2c_oblique_wave/b01-errors-w84-20261216/README.md)
-at W84 were 68.84% and 68.57% of the perturbation amplitude. The
+frames. The [8³ physical errors](../tests/reference/m2c_oblique_wave/b01-errors-w88-20261216/README.md)
+at W88 were 68.84% and 68.64% of the perturbation amplitude. The
 full-period check and physical convergence remain open.
 The [compact first-step comparison](../tests/reference/m2c_oblique_wave/compact-split-20261215/README.md)
 reduced the magnetic L1 error by at least 81.2% on both waves in all
@@ -521,6 +521,7 @@ with its results. [Scoped acceptance](../tests/reference/m2b_static_operators/ac
   [Windows 49–52](../tests/reference/m2c_oblique_wave/b01-gauge-w52-20261215/README.md) added 12,340 stages and 24 checkpoints. All 16 new boost comparisons passed. The largest new normalized mean-field drift was below 3.959e−15. Each trajectory still needs 76 windows for a full period.
   [Windows 53–56](../tests/reference/m2c_oblique_wave/b01-gauge-w56-20261215/README.md) added 12,328 stages and 24 checkpoints. All 16 new comparisons between frames passed at both ends. The maximum new normalized state difference was below 2.852e−12. Each trajectory still needs 72 windows to reach a full period.
   The [W84 extension](../tests/reference/m2c_oblique_wave/b01-errors-w84-20261216/README.md) checks 504 physical reviews, including all 312 prior measurements. The standing error changed by 0.42 percentage points from the initial field. The travelling error rose between half a period and W84.
+  The [W88 review](../tests/reference/m2c_oblique_wave/b01-errors-w88-20261216/README.md) preserves all 504 measurements and adds 24 endpoints in three frames. The travelling error rose by another 0.066 percentage points. The standing error changed by less than 0.001 percentage points.
   The [coarse physical history](../tests/reference/m2c_oblique_wave/b01-errors-w52-20261215/README.md) starts at 69.26% magnetic error relative to the 0.1 wave amplitude. W52 ends at 68.87% for standing and 68.50% for travelling. Separate the initialization error from subsequent transport before extending the spatial ladder.
   The [advective potential replay in window 40](../tests/reference/m2c_oblique_wave/b01-advective-w40-20261215/README.md) checked both stages on all six paths. The independent velocity, Jacobian, guide and distortion terms gave a maximum corrected potential error below 1.735e−18 over 1,576,960 cell-stage evaluations. Every stage detected omission of the scalar gradient, reversal of the distortion sign and transposition of the Jacobian. The review reuses the physical electromotive source, donor and screened correction.
   A [separate W40 transport replay](../tests/reference/m2c_oblique_wave/b01-donor-w40-20261215/README.md) recovered 300 faces from exact bisectors and matched the linear donor at all 3,080 stages to within 7.425e−16. Reversal, omitted limiting and generator motion each failed the comparison at every stage.
