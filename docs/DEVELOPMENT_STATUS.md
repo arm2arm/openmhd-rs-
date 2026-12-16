@@ -70,6 +70,12 @@ by a further 17.1% on the 16³ geometry sample and 4.5% on the
 memory were similar. Distributing the remaining surface and cell
 measurements and the synchronized state is still necessary.
 
+[The synchronized owner curl](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_CURL.md)
+passed all 15 REANA cases. At 8³ on eight ranks, the synchronized curl
+stored 82.4% fewer face moments and built 13.3% fewer quadratic fits.
+Received bytes rose by 3.13% over 16 ticks. Inter-node speed and peak
+memory still need measurements.
+
 [Separate magnetic inputs](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_INPUTS.md) matched serial for five mesh and rank combinations.
 On eight ranks at 8³, 3,756 cleaning samples served 512 scalar
 gradients. The vector stencil still spanned the mesh. Total received

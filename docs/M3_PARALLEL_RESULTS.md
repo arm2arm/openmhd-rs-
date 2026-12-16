@@ -231,6 +231,17 @@ payload matched. Gas traffic fell another 4.5%. The single timing
 pair and peak resident memory showed little change. Surface and cell
 records are still replicated, including at the synchronization point.
 
+## Computing the synchronized curl on its owners
+
+[Five paired runs and a restart](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_CURL.md)
+verified every tick and native checkpoint on REANA. At 8³ on eight ranks,
+the synchronized curl stored 82.4% fewer face moments and built 13.3%
+fewer quadratic fits. Received bytes rose by 3.13% over 16 ticks. On that
+layout the new route took 171.449 s, up from 145.328 s in a single pair.
+Repeat both runs on matched placements before drawing conclusions about
+runtime. The geometry catalogue, cell motion and synchronized restart data
+still have global dependencies.
+
 ## Sending magnetic samples to the ranks that use them
 
 [Separate A and φ exchanges](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_INPUTS.md) matched the serial

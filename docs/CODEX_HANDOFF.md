@@ -181,6 +181,20 @@ timing pairs matched. The first offline comparison missed the extra
 writer check after migration. Job 5537 verified the corrected accounting
 across 384 tests. All 17 REANA cases matched.
 
+## Synchronized owner curl, 16 December 2026 UTC
+
+[The owner curl](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_CURL.md)
+uses `--owner-close-curl` after the separate magnetic inputs. On
+`36a960b9a0`, 1,050 workspace tests and three MPI library tests passed.
+Ten release-scale tests were skipped. The 15 REANA cases and seven replay
+checks passed, including rejection of altered transpose coefficients,
+motion values and raw rates. The first implementation incorrectly applied
+a full curl on the writer. Keep the final subtraction on the owners. At 8³
+on eight ranks, the synchronized curl stored 82.4% fewer face moments and
+built 13.3% fewer quadratic fits. Received bytes rose by 3.13% over 16
+ticks. Measure the geometry catalogue and temporary storage separately.
+Keep M3 open.
+
 ## Magnetic input exchange, 16 December 2026 UTC
 
 [The separate input exchanges](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_INPUTS.md) extend the owner-held
