@@ -31,7 +31,7 @@ for w in data["works"]:
         str=[s["strength"].get(w["id"], 0) for s in series],
     ))
 page = dict(
-    public=data["public"], unlinked=data["unlinked"], replay=data["recon_check"],
+    roadmap=data["roadmap"], public=data["public"], unlinked=data["unlinked"], replay=data["recon_check"],
     snapshot=data["snapshot"], snapshotTime=data["snapshot_time"], nCommits=data["n_commits_main"],
     nAuthored=data["n_nonmerge"], nMerges=data["n_merges"], t0=T0.isoformat(), smax=smax,
     areas=[dict(id=a, name=n, n=(sectors[a]["n"] if a in sectors else 1),
@@ -47,6 +47,34 @@ page = dict(
 )
 blob = json.dumps(page, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 out = tpl.replace("__KG_DATA__", blob).replace("__SNAP_DATE__", dt.datetime.fromisoformat(data["snapshot_time"]).strftime("%-d %B %Y"))
+labels = {
+    "M0": "Numerical specification", "M1": "Serial reference", "M2": "Moving 3D MHD",
+    "M3": "MPI and Rayon", "M4": "Adaptation, timesteps and gravity", "M5": "Release validation",
+    "M6a": "Thin discs", "M6b": "Stratified discs and dust", "C1": "Dark matter",
+    "C2": "Gas and dark matter", "C3": "Galaxy formation",
+}
+rows = []
+core = [0, 0]
+overall = [0, 0]
+for key, counts in data["roadmap"].items():
+    done, total = counts["done"], counts["total"]
+    if not total:
+        continue
+    for target in [overall, core] if key in {"M0", "M1", "M2", "M3", "M4", "M5"} else [overall]:
+        target[0] += done
+        target[1] += total
+    rows.append(f'<div class="milestone"><span>{key} · {labels[key]}</span>'
+                f'<b>{done}/{total}</b><progress aria-label="{key} checked items" '
+                f'max="{total}" value="{done}"></progress></div>')
+
+
+def score(values):
+    done, total = values
+    return f"{done} of {total} ({done/total:.1%})" if total else "unavailable"
+
+
+out = (out.replace("__MILESTONES__", "\n".join(rows)).replace("__CORE__", score(core))
+       .replace("__ALL__", score(overall)).replace("__SRC__", data["public"]))
 if "--standalone" in sys.argv[4:]:
     out = ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n"

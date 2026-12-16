@@ -53,6 +53,12 @@ EVENTS = [
     dict(t="2026-12-12T22:55:58+01:00", kind="event", level=2, label="64³ particle TreePM force on 96 ranks"),
     dict(t="2026-12-12T23:23:42+01:00", kind="event", level=3, label="Drift recovers all six regular-grid checks"),
     dict(t="2026-12-12T23:52:04+01:00", kind="event", level=4, label="MPI restarts match. CFL schedules retry."),
+    dict(t="2026-12-13T04:21:08+01:00", kind="event", level=5, label="32³ gas and matter cross on fixed sites"),
+    dict(t="2026-12-13T16:05:24+01:00", kind="event", level=0, label="Local clocks through 3D face changes"),
+    dict(t="2026-12-15T15:26:46+01:00", kind="event", level=0, label="Ten release geometry checks repeated"),
+    dict(t="2026-12-16T05:27:48+01:00", kind="event", level=1, label="Gas and particle gravity timing review"),
+    dict(t="2026-12-16T09:10:20+01:00", kind="event", level=2, label="Wave errors measured through W92"),
+    dict(t="2026-12-16T15:31:57+01:00", kind="event", level=3, label="MPI flux checks and restart verified"),
 ]
 
 

@@ -124,16 +124,21 @@ class BlobReader:
         self.p = subprocess.Popen(["git", "-C", REPO, "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         self.cache = {}
 
-    def info(self, sha):
-        if sha in self.cache:
-            return self.cache[sha]
+    def text(self, sha):
         self.p.stdin.write((sha + "\n").encode())
         self.p.stdin.flush()
         header = self.p.stdout.readline().decode().split()
+        if len(header) != 3 or header[:2] != [sha, "blob"]:
+            raise ValueError(f"unexpected blob response for {sha}")
         size = int(header[2])
         data = self.p.stdout.read(size)
         self.p.stdout.read(1)
-        text = data.decode("utf-8", errors="replace")
+        return data.decode("utf-8", errors="replace")
+
+    def info(self, sha):
+        if sha in self.cache:
+            return self.cache[sha]
+        text = self.text(sha)
         lines = text.count("\n") + (1 if text and not text.endswith("\n") else 0)
         res = (lines, scan_text(text))
         self.cache[sha] = res
@@ -293,9 +298,14 @@ COMPONENTS = [
     ("M2", "Bounded-domain MHD", r"BOUNDARY_MHD|WALL_RIEMANN|boundary_mhd|wall_riemann", "specification", None),
     ("M3", "MPI reference on 1, 2 and 4 ranks", r"^tests/reference/m3_parallel|^docs/M3_PARALLEL|^reana/m3/", "implemented", None),
     ("M3", "Weighted Peano–Hilbert ownership", r"mhd-parallel/src/(partition|layout|time_bins)|m3_peano_hilbert|M3_CURVE|mpi_matrix", "implemented", None),
-    ("M3", "Halo exchange & rank migration", r"mhd-parallel/src/halo|halo_contract|m3_sparse_halo|M3_SPARSE", "in progress", None),
+    ("M3", "Halo exchange & rank migration", r"mhd-parallel/src/halo|halo_contract|m3_sparse_halo|M3_SPARSE|openmhd-mpi/src/transport|owners/halo/", "in progress", None),
     ("M3", "MPI 3D face sweeps & restart", r"drift-mpi|^benchmarks/m4/drift-steps/slurm|^tests/reference/m4_drift/.*/face-", "implemented", None),
-    ("M4", "Dyadic MHD clocks & flux registers", r"moving3/local_steps|^benchmarks/m4/|mhd-parallel/src/time_bins|^tests/reference/m4_drift", "in progress", None),
+    ("M3", "Distributed moving geometry", r"three_d/oracle/certified|moving3/local_steps/metric|moving-bins/owners/geometry|^tests/reference/m3_(incident|paired|drift|site|clip|plane|flux_moments)", "in progress", None),
+    ("M3", "Owner-local fields and restart", r"moving3/local_steps/moving/(owned|opening)|moving-owners-mpi|moving-face-faults|^tests/reference/m3_(owner_|flux_delivery|stencil_open)", "in progress", None),
+    ("M4", "Dyadic MHD clocks & flux registers", r"moving3/local_steps|^benchmarks/m4/(drift-steps|moving-bins|mhd_local_steps)/|mhd-parallel/src/time_bins|^tests/reference/m4_drift", "in progress", None),
+    ("M4", "3D splitting and merging", r"moving3/.+adapt|three_d/.+refin|^benchmarks/m4/adaptation/|^tests/reference/m4_adapt", "in progress", None),
+    ("M4", "Local clocks across face events", r"topology[_-]clocks|moving3/local_steps/.+topology|m4_topology", "in progress", None),
+    ("M4", "Moving gas and particle gravity", r"^benchmarks/m4/adaptation/volume/work/|moving3/.*gravity|^benchmarks/gravity/gas-blob", "in progress", None),
     ("G", "Direct gravity & KDK integration", r"^crates/gravity/|^docs/galaxy/(G1_|GRAVITY_|STATIC_GRAVITY)", "implemented", None),
     ("G", "Persistent particle identities", r"^crates/galaxy-types/", "implemented", None),
     ("G", "Equilibrium galaxy models", r"^docs/galaxy/(SPHERICAL|EQUILIBRIUM|COMPOUND|AXISYMMETRIC|RANDOM_SAMPLING)|spherical_equilibrium|equilibrium_sampling|compound_disk|axisymmetric_jeans|random_sampling", "specification", None),
@@ -305,8 +315,8 @@ COMPONENTS = [
     ("C", "Periodic expansion & particle mesh", r"cosmology/src/(background|mesh)|cosmology-box|C1_PERIODIC|matched_box", "implemented", None),
     ("C", "Mutual TreePM & particle time bins", r"cosmology/src/(block|split)|treepm|C1_TREEPM", "implemented", None),
     ("C", "Planar gas, dark matter & refinement", r"planar[-_]gas|cosmology/planar/", "implemented", None),
-    ("C", "3D expanding gas and dark matter", r"coupled-box|cosmological-galaxy-formation", "planned", None),
-    ("M6", "Self-gravitating disc benchmarks", r"^docs/.*SHEARING|^benchmarks/m6/", "planned", None),
+    ("C", "3D expanding gas and dark matter", r"coupled[-_]box|cosmological-galaxy-formation|^tests/reference/c2_coupled_box|cosmology/src/coupled", "in progress", None),
+    ("M6", "Self-gravitating disc benchmarks", r"^docs/.*(SHEARING|M6_DISC_METHODS)|^benchmarks/m6/", "planned", None),
 ]
 comp_rx = [re.compile(c[2]) for c in COMPONENTS]
 
@@ -348,7 +358,7 @@ ID_RE = re.compile(r"(?:arXiv[: ]?|arxiv\.org/(?:abs|pdf|html)/)(\d{4}\.\d{4,5}|
 all_pats = [p for _, pats in PATS for p in pats]
 uncatalogued = collections.defaultdict(set)
 for path, sha in entries:
-    text_ = subprocess.run(["git", "-C", REPO, "cat-file", "blob", sha], capture_output=True).stdout.decode("utf-8", "replace")
+    text_ = reader.text(sha)
     for m in ID_RE.finditer(text_):
         ident = next(g for g in m.groups() if g)
         window = text_[max(0, m.start() - 240): m.end() + 240]
@@ -362,7 +372,21 @@ for ident, paths in sorted(uncatalogued.items()):
 public = git("rev-parse", "--verify", os.environ.get("KG_PUBLIC_REF", SNAP) + "^{commit}").decode().strip()
 public_blobs = dict(tree_entries(public))
 unlinked = sorted({path for f in final.values() for path, _ in f["files"] if public_blobs.get(path) != actual[path]})
+# Count only checklist entries from the same commit as the code and citations.
+roadmap = {}
+stage = None
+for line in git("show", SNAP + ":docs/ROADMAP.md").decode().splitlines():
+    heading = re.match(r"^#{2,3} (M[0-5]|M6[ab]|C[1-3]) — ", line)
+    if heading:
+        stage = heading[1]
+        roadmap[stage] = dict(done=0, total=0)
+    entry = re.match(r"^- \[([ xX])\] ", line)
+    if entry and stage:
+        roadmap[stage]["total"] += 1
+        roadmap[stage]["done"] += int(entry[1].lower() == "x")
+
 data = dict(
+    roadmap=roadmap,
     public=public, unlinked=unlinked,
     snapshot=SNAP, snapshot_time=dt.datetime.fromtimestamp(snap_ct, TZ).isoformat(), recon_check=recon_check,
     n_commits_main=len(git("rev-list", SNAP).split()), n_nonmerge=len(commits), n_merges=len(merges),

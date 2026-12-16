@@ -359,12 +359,28 @@ article("RLP17", "grav", "Riols et al. 2017", "A. Riols, H. Latter, S.-J. Paarde
 article("RRLL20", "grav", "Riols et al. 2020", "A. Riols, B. Roux, H. Latter, G. Lesur", 2020,
         "Dust dynamics and vertical settling in gravitoturbulent protoplanetary discs", "2003.01167",
         "Future tests of vertical dust settling.", "10.1093/mnras/staa567")
-article("RZVG25", "grav", "Rendon Restrepo et al. 2025", "S. Rendon Restrepo, U. Ziegler, M. Villenave, O. Gressel", 2025,
+article("RZVG25", "grav", "Rendon Restrepo et al. 2025a", "S. Rendon Restrepo, U. Ziegler, M. Villenave, O. Gressel", 2025,
         "Gravito-turbulent bi-fluid protoplanetary discs I. An analytical perspective to stratification",
         "2503.13136", "Target vertical stratification in the M6b design.", "10.1051/0004-6361/202453434")
 article("RG26", "grav", "Rendon Restrepo & Gressel 2026", "S. Rendon Restrepo, O. Gressel", 2026,
         "An efficient spectral Poisson solver for the nirvana-III code: the shearing-box case with vertical vacuum boundary conditions",
         "2510.10070", "Candidate boundary conditions for the future shearing-box Poisson solve.")
+# Related disc literature, separate from the M6 benchmark targets.
+article("GTNM15", "grav", "Gressel et al. 2015", "Oliver Gressel, Neal J. Turner, Richard P. Nelson, Colin P. McNally", 2015,
+        "Global simulations of protoplanetary disks with ohmic resistivity and ambipolar diffusion",
+        "1501.05431", "Background for global winds with non-ideal MHD. M6 targets local disc models.", "10.1088/0004-637X/801/2/84")
+article("GRB20", "grav", "Gressel et al. 2020", "Oliver Gressel, Jon P. Ramsey, Christian Brinch, Richard P. Nelson, Neal J. Turner, Simon Bruderer", 2020,
+        "Global Hydromagnetic Simulations of Protoplanetary Disks with Stellar Irradiation and Simplified Thermochemistry",
+        "2005.03431", "Background for irradiated global discs and thermochemistry. Outside the M6 targets.", "10.3847/1538-4357/ab91b7")
+article("RRRZ25", "grav", "Rendon Restrepo et al. 2025b", "S. Rendon Restrepo, T. Rometsch, U. Ziegler, O. Gressel", 2025,
+        "Self-gravity in thin protoplanetary discs: 1. The smoothing-length approximation versus the exact self-gravity kernel",
+        "2506.10812", "Background for the effect of vertical thickness on thin-disc forces.", "10.1051/0004-6361/202555989")
+article("VBG26", "grav", "Van den Bossche & Gressel 2026", "Marc Van den Bossche, Oliver Gressel", 2026,
+        "Formation of spirals in early stage protoplanetary discs",
+        "2603.23317", "Context for the formation of spiral structure in young discs.", "10.1051/0004-6361/202557851")
+article("RR26", "grav", "Rendon Restrepo 2026", "S. Rendon Restrepo", 2026,
+        "Self-gravity in thin protoplanetary discs: 2. Numerical convergence solved and revealing the overestimation in mass of formed planets with softening",
+        "2605.13461", "Thin-disc force convergence and planet masses. This series is separate from the M6b gas and dust work.", "10.1051/0004-6361/202660974")
 article("ZS22a", "movmesh", "Zier & Springel 2022a", "O. Zier, V. Springel", 2022,
         "Simulating cold shear flows on a moving mesh", "2205.07916",
         "Moving-mesh shear flow control for M6.", "10.1093/mnras/stac1783")
