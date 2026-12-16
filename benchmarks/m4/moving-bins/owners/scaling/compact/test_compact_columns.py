@@ -179,11 +179,15 @@ class SlurmColumns(unittest.TestCase):
         observations = {}
         for case in [
                 (5574, 1, 4, 5553, "cfaa3f9187cea0b08de86b6883cae84dbc1e684d2bbc7573faecf55b4a48255f"),
-                (5575, 2, 4, 5555, "aac00c63e5af94b3af85629fbda2a2eff1d424b14bbc60d4da87e710587e2a95")]:
+                (5575, 2, 4, 5555, "aac00c63e5af94b3af85629fbda2a2eff1d424b14bbc60d4da87e710587e2a95"),
+                (5576, 1, 8, 5554, "03a5c731efabd4e3712151a58fa2817e0296a975e3715e022568db62ae5dc7c1"),
+                (5578, 2, 8, 5556, "9c8992ab9f0642b8f24862b79b6f69ddb0233f6007849fb1a061cdd06120509a")]:
             with self.subTest(job=case[0]):
                 result = self.check_run(*case)
                 self.assertEqual(result, observations.setdefault(case[2], result))
-        self.assertEqual(set(observations), {4})
+        self.assertEqual(set(observations), {4, 8})
+        self.assertEqual(observations[4][2], [565632, 362304, 0])
+        self.assertEqual(observations[8][2], [13824768, 8649264, 0])
 
 
 if __name__ == "__main__":

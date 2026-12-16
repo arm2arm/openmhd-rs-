@@ -188,9 +188,10 @@ cut's static rows until the next successful mixed tick. Preserve the
 ordered column digest and the epoch identity check. Job 5573 stopped
 because the traffic comparison missed the size words in the direct
 exchange. Job 5574 rechecked the first pair and ran four fresh pairs.
-Job 5575 reproduced the result across two nodes. Keep the path optional.
-Test larger mixed windows and remove global closure assembly before
-claiming scaling.
+Job 5575 reproduced the result across two nodes. Jobs 5576 and 5578
+compared the same routes at 8³. The compact route saved 22,474,032
+bytes per trajectory on both placements. Keep the path optional.
+Distribute the synchronized state and geometry before claiming scaling.
 
 ## Owner-local Lloyd reopening, 16 December 2026 UTC
 

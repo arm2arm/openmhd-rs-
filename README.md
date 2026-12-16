@@ -18,8 +18,8 @@ by 6.75% on four ranks. Runtime was similar on one and two nodes.
 [Owner storage](benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_PARENT.md) keeps the accepted gas on its closing ranks.
 [Owner-local Lloyd reopening](benchmarks/m4/moving-bins/owners/scaling/compact/STENCIL_OPEN.md) reproduced the 4³ and 8³ trajectories
 while increasing received bytes. [Reusing projection columns](benchmarks/m4/moving-bins/owners/scaling/compact/COMPACT_COLUMNS.md)
-reduced that traffic by 4.72% on the 4³ case. The two-node median time
-was nearly unchanged. Global assembly at closure and shared face measurements remain. [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
+reduced that traffic by 4.72% at 4³ and 12.11% at 8³.
+The timing pairs showed no consistent speedup. Global assembly at closure and shared face measurements remain. [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
 
 **Current scientific status.** The periodic fixed/rigid 2.5D reference and
 selected 3D geometry, operator and wave tests passed within their registered

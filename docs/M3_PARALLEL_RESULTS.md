@@ -239,8 +239,10 @@ On the four-rank 4³ trajectory, received bytes fell from 19,665,516
 to 18,737,580. This remains 1.37% above the owner-parent measurement.
 All eight pairs matched the earlier physical checkpoint. Median time
 on two nodes was 12.38 s with either route. The single-node median
-increased 2.63%. The accepted state and geometry still require global
-work.
+increased 2.63%. At 8³ the compact path reduced measured receives by
+12.11% to 163,058,572 bytes. Each placement repeated both run orders
+and matched the earlier native state. The accepted state and geometry
+still require global work.
 
 ## Reopening on the closing ranks
 
