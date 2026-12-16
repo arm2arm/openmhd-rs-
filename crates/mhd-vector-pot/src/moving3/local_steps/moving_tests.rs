@@ -963,6 +963,7 @@ enum ClosingCut {
     Matrix,
     Field,
     Inputs,
+    Curl,
 }
 #[test]
 fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Result<()> {
@@ -1009,6 +1010,11 @@ fn split_inputs_match_serial_clocks_restart_and_common_transition() -> Result<()
     check_closing_cut(ClosingCut::Inputs)
 }
 
+#[test]
+fn closing_curl_matches_every_tick_and_resumes_a_common_clock() -> Result<()> {
+    check_closing_cut(ClosingCut::Curl)
+}
+
 fn check_closing_cut(cut: ClosingCut) -> Result<()> {
     let owner_parent = cut >= ClosingCut::Parent;
     let stencil_open = cut >= ClosingCut::Stencil;
@@ -1017,7 +1023,8 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
     let owner_gas = cut >= ClosingCut::Gas;
     let close_matrix = cut >= ClosingCut::Matrix;
     let close_field = cut >= ClosingCut::Field;
-    let inputs = cut == ClosingCut::Inputs;
+    let inputs = cut >= ClosingCut::Inputs;
+    let curl = cut == ClosingCut::Curl;
     use parallel::layout::LocalLayout;
     let layout = LocalLayout(NonZeroUsize::MIN);
     let dt = 2_f64.powi(-20);
@@ -1038,7 +1045,9 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
         .0
         .distribute_partitioned_gas(&layout, None)?
         .with_owner_rollback::<true>()?;
-    if inputs {
+    if curl {
+        assert!(run.enable_owner_close_curl()?);
+    } else if inputs {
         assert!(run.enable_owner_close_inputs()?);
     } else if close_field {
         assert!(run.enable_owner_close_field()?);
@@ -1080,6 +1089,14 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
             p.magnetic_inputs,
             (inputs && (step.event.synchronized || p.opening_rows.is_some())).then_some([64; 7])
         );
+        assert_eq!(p.close_curl.is_some(), curl && step.event.synchronized);
+        if let Some([global, stored, sent, received]) = p.close_curl {
+            assert!(p.local_fits && p.synchronized_rows);
+            assert!(p.motion_rows.is_some());
+            assert_eq!(global, stored);
+            assert!(global > 64);
+            assert_eq!([sent, received], [0, 0]);
+        }
         let partitioned = close_field && step.event.synchronized;
         assert_eq!(p.close_field, partitioned.then_some([64; 5]));
         assert_eq!(run.closed_field_storage(), partitioned.then_some([64, 64]));
@@ -1133,7 +1150,9 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
                 assert_eq!(b, serial.synchronized().field());
                 assert_eq!(run.accepted_storage().unwrap()[..2], [64, 64]);
                 run.rollback_window()?;
-                if inputs {
+                if curl {
+                    assert!(run.enable_owner_close_curl()?);
+                } else if inputs {
                     assert!(run.enable_owner_close_inputs()?);
                 } else if close_field {
                     assert!(run.enable_owner_close_field()?);

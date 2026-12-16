@@ -551,6 +551,54 @@ fn synchronized_owner_rows_have_an_independent_dense_action() -> Result<()> {
         );
         let reverse: Vec<_> = a.iter().rev().copied().collect();
         let slots: Vec<_> = (0..a.len()).rev().collect();
+        // Exercise the same physical coefficients on irregular cuts, including
+        // a rank with no cells and a non-identity input map.
+        let incident = sim
+            .geometry()
+            .faces()
+            .iter()
+            .enumerate()
+            .filter_map(|(j, f)| {
+                (ids.contains(&(f.left as usize)) || ids.contains(&(f.right? as usize)))
+                    .then_some(j)
+            })
+            .collect::<Vec<_>>();
+        let full = stage.samples();
+        let partial = SharedFaceCurl3::for_cells(
+            full.mesh().clone(),
+            sim.geometry(),
+            full,
+            ids,
+            &[],
+            Some(&incident),
+            true,
+        )?;
+        assert_eq!(partial.moment_count(), count);
+        assert!(partial.closing_keys(ids)?.matches(full, false));
+        assert!(partial.closing_keys(&[4]).is_err());
+        assert!(partial.stencil_keys().is_err());
+        let local = crate::operators3::MovingSharedFaceCurl3::assemble_local(
+            support,
+            &stage.rates,
+            ids,
+            partial,
+        )?;
+        for &i in ids {
+            assert_eq!(
+                words(local.apply_owned_row(support, &stage.rates, &reverse, Some(&slots), i)?),
+                words(expected[i])
+            );
+            assert!(
+                local
+                    .apply_owned_row(support, &stage.rates, &reverse, None, i)
+                    .is_err()
+            );
+        }
+        assert!(
+            local
+                .apply_owned_row(support, &stage.rates, &reverse, Some(&slots), 4)
+                .is_err()
+        );
         for &i in ids {
             assert_eq!(
                 words(op.apply_owned_row(support, &stage.rates, &reverse, Some(&slots), i)?),

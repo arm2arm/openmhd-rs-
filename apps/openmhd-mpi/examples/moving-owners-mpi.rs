@@ -182,6 +182,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--owner-close-inputs needs --owner-close-field".into());
     }
     let args = if close_inputs { &args[1..] } else { args };
+    let close_curl = args.first().is_some_and(|s| s == "--owner-close-curl");
+    if close_curl && !close_inputs {
+        return Err("--owner-close-curl needs --owner-close-inputs".into());
+    }
+    let args = if close_curl { &args[1..] } else { args };
     let reject = args.first().is_some_and(|s| s == "--reject-window");
     if reject && !local_parent {
         return Err("--reject-window needs owner rollback".into());
@@ -362,7 +367,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         let Driver::Parallel(run) = &mut driver else {
             return Err("--lloyd-close needs MPI".into());
         };
-        let enabled = if close_inputs && problem == "irregular" {
+        let enabled = if close_curl && problem == "irregular" {
+            run.enable_owner_close_curl()?
+        } else if close_inputs && problem == "irregular" {
             run.enable_owner_close_inputs()?
         } else if close_field && problem == "irregular" {
             run.enable_owner_close_field()?
@@ -569,6 +576,31 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         return Err("invalid Lloyd opening incidence".into());
                     }
                     eprintln!("REOPEN {rank} {step} {old} {new} {moved} {total}");
+                }
+                if p.close_curl.is_some() != (close_curl && p.close_field.is_some()) {
+                    return Err("unmatched closing curl census".into());
+                }
+                if let Some([samples, held, sent, received]) = p.close_curl {
+                    let [n, own, _, _, _, slopes, _] =
+                        p.magnetic_inputs.ok_or("missing closing stencils")?;
+                    let peers = layout.ok_or("missing curl layout")?.ranks().get() - 1;
+                    if !p.synchronized_rows
+                        || !p.local_fits
+                        || !p.local_matrix
+                        || !p.incident_supports
+                        || p.motion_rows.is_none()
+                        || own != p.derivative_rows
+                        || p.field_rows != own
+                        || !(slopes..=n).contains(&p.quadratic_fits)
+                        || !(p.quadratic_fits..=samples).contains(&held)
+                        || sent > peers
+                        || received > peers
+                    {
+                        return Err("invalid closing curl inventory".into());
+                    }
+                    eprintln!(
+                        "CLOSECURL {rank} {step} {n} {own} {samples} {held} {sent} {received}"
+                    );
                 }
                 if p.close_matrix_key.is_some() != p.close_gas.is_some() {
                     return Err("unmatched closing projection and gas inventories".into());
@@ -811,7 +843,7 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     if owner_columns {
                         let [sent, received, bytes] = p.column_exchange;
                         if p.moment_faces
-                            != (if p.synchronized_rows {
+                            != (if p.synchronized_rows && p.close_curl.is_none() {
                                 p.sweep_global
                             } else {
                                 p.support_faces

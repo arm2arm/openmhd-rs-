@@ -1,7 +1,7 @@
 //! A synchronized Lloyd parent is restaged before reuse. Only rank zero
 //! needs the rate vectors to reconstruct the ordered restart witness.
 use super::{CellRate, CellRates, Counts, Decoder, Encoder, Result, Route};
-use crate::moving3::ClosingRates;
+use crate::moving3::{ClosingRates, Epoch, Vec3, sub};
 use mhd_io::{digest, seal, unseal};
 
 const WRITER: usize = 0;
@@ -151,11 +151,108 @@ impl Cut<'_> {
 }
 
 impl Route<'_> {
+    // The restart witness includes target - (dC/dt) A - C(raw).
+    // Only the owner can apply the last operator on a restricted cut.
+    // Its forward subscriptions are exactly the cell-motion subscriptions.
+    fn finish_defect(
+        self,
+        epoch: &Epoch,
+        key: [u8; 32],
+        ids: &[usize],
+        rows: &mut CellRates,
+    ) -> Result<()> {
+        let rank = self.transport.local_rank();
+        let size = self.transport.rank_count().get();
+        let op = epoch.magnetic.samples();
+        let prepared = (|| -> Result<_> {
+            let plan = epoch.screen.motion_plan(self.cells, size)?;
+            if !plan.valid(rank, size)
+                || !op.owner_columns()
+                || op.targets() != Some(ids)
+                || rows.raw.len() != ids.len()
+                || rows.target.len() != ids.len()
+                || ids
+                    .iter()
+                    .copied()
+                    .ne((0..self.cells.len()).filter(|&i| self.cells[i] == rank))
+            {
+                return Err("unmatched closing raw rate cut".into());
+            }
+            Ok(plan)
+        })();
+        self.transport.agree_bytes(&[u8::from(prepared.is_ok())])?;
+        let plan = prepared?;
+        let mut slots = vec![usize::MAX; self.cells.len()];
+        let mut receive = vec![Vec::new(); size];
+        for (k, &i) in plan.wanted.iter().enumerate() {
+            slots[i] = k;
+            receive[self.cells[i]].push(i);
+        }
+        let sign =
+            |source: usize, dest: usize, indices: &[usize], table: &[Vec3], lookup: &[usize]| {
+                if source == dest || indices.is_empty() {
+                    return Vec::new();
+                }
+                let mut w = Encoder::new();
+                w.bytes(&key);
+                w.u64(self.tick.into());
+                w.usize(source);
+                w.usize(dest);
+                for &i in indices {
+                    w.usize(i);
+                    w.floats(&table[lookup[i]]);
+                }
+                digest(&[b"lloyd-close-raw-v1", &w.finish()]).to_vec()
+            };
+        let values = if size == 1 {
+            plan.wanted.iter().map(|&i| rows.raw[i]).collect::<Vec<_>>()
+        } else {
+            let mut own = vec![usize::MAX; self.cells.len()];
+            for (k, &i) in ids.iter().enumerate() {
+                own[i] = k;
+            }
+            let sent: Vec<_> = plan
+                .send
+                .iter()
+                .enumerate()
+                .map(|(r, v)| sign(rank, r, v, &rows.raw, &own))
+                .collect();
+            let count = plan.wanted.len();
+            let halo = self.transport.repeat_peers("closing-raw", plan)?;
+            let delivered = halo.apply(&rows.raw)?;
+            let packets = self.transport.direct_messages(&sent)?;
+            let valid = delivered.len() == count
+                && packets.len() == size
+                && receive.iter().enumerate().all(|(r, v)| {
+                    if r == rank {
+                        packets[r].is_empty()
+                            && v.iter().all(|&i| {
+                                delivered[slots[i]].map(f64::to_bits)
+                                    == rows.raw[own[i]].map(f64::to_bits)
+                            })
+                    } else {
+                        packets[r] == sign(r, rank, v, &delivered, &slots)
+                    }
+                });
+            self.transport.agree_bytes(&[u8::from(valid)])?;
+            if !valid {
+                return Err("closing raw rate mismatch".into());
+            }
+            delivered
+        };
+        let curl = op.partial_field(ids, &slots, &values)?;
+        for (target, value) in rows.target.iter_mut().zip(curl) {
+            *target = sub(*target, value);
+        }
+        Ok(())
+    }
+
     pub(in super::super) fn on_writer(
         self,
         key: [u8; 32],
         counts: &[Counts],
         evaluate: impl Fn(usize) -> Result<CellRate> + Send + Sync,
+        owner_defect: Option<&Epoch>,
     ) -> Result<(CellRates, ClosingRates)> {
         let ids = self.writer_cells.ok_or("no Lloyd writer cut")?;
         let size = self.transport.rank_count().get();
@@ -166,6 +263,11 @@ impl Route<'_> {
             owners: self.cells,
         };
         let mut rows = self.local(ids, counts, evaluate)?;
+        if let Some(epoch) = owner_defect {
+            let result = self.finish_defect(epoch, key, ids, &mut rows);
+            self.transport.agree_bytes(&[u8::from(result.is_ok())])?;
+            result?;
+        }
         let (mut block, summary) = cut.pack(rank, ids, &rows);
         rows.raw = Vec::new();
         rows.chi = Vec::new();
@@ -199,8 +301,8 @@ impl Route<'_> {
             incoming[WRITER] = block;
             cut.assemble(&mut rows, &incoming, &totals.hashes)?;
         }
-        // The caller agrees on the result on every rank before computing
-        // the witness curl. Local timestep limits never leave their owner.
+        // The caller agrees on the result before constructing the witness.
+        // Local timestep limits never leave their owner.
         let closing = ClosingRates {
             bounds: totals.bounds,
             commitment: totals.commitment,

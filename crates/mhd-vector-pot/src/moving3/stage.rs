@@ -1668,6 +1668,7 @@ impl StageGeometry<'_> {
         let publish = KEYED && !route.is_some_and(|r| r.lloyd_close);
         let mut collected = None;
         let mut closing = None;
+        let owner_defect = owner_close && op.targets().is_some();
         if let Some(route) = route {
             let generation = sync.map(|_| {
                 let mut w = mhd_io::Encoder::new();
@@ -1683,7 +1684,11 @@ impl StageGeometry<'_> {
                 if let Some(key) = subset.and_then(|s| s.closing_key) {
                     if inputs.is_some() {
                         // Producer hashes already bind every A and phi in cell order.
-                        w.bytes(b"owner-close-inputs-v1");
+                        if owner_defect {
+                            w.bytes(b"owner-close-defect-v1");
+                        } else {
+                            w.bytes(b"owner-close-inputs-v1");
+                        }
                         w.bytes(&key);
                         for cell in g.cells() {
                             w.floats(&cell.generator.position);
@@ -1720,7 +1725,12 @@ impl StageGeometry<'_> {
             let rows = if route.writer_cells.is_some() {
                 let key = generation.ok_or("writer rates require synchronized derivatives")?;
                 route
-                    .on_writer(key, &local_counts, evaluate)
+                    .on_writer(
+                        key,
+                        &local_counts,
+                        evaluate,
+                        owner_defect.then_some(self.epoch),
+                    )
                     .map(|(rows, summary)| {
                         closing = Some(summary);
                         rows
@@ -1812,6 +1822,10 @@ impl StageGeometry<'_> {
                         )?;
                         (raw, chi, target, timestep_limit, cell_timestep_limits)
                     };
+                if owner_defect {
+                    // The writer received complete defects in the target slots.
+                    return Ok((raw, chi, target, timestep_limit, cell_timestep_limits));
+                }
                 if closing.is_some() && raw.is_empty() {
                     return Ok((raw, chi, Vec::new(), timestep_limit, cell_timestep_limits));
                 }

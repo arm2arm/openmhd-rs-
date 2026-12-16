@@ -738,10 +738,12 @@ impl Epoch {
             let (_, _, ids) = scoped.ok_or("invalid routed motion scope")?;
             endpoints = Some(part.traces);
             precomputed = Some(part.screen);
-            (
-                MagneticStage::from_local_rates(&support, ids, part.field, part.rates)?,
-                None,
-            )
+            let stage = if owners.is_some_and(|m| m.synchronized) {
+                MagneticStage::close_on_owners(&support, ids, part.field, part.rates)?
+            } else {
+                MagneticStage::from_local_rates(&support, ids, part.field, part.rates)?
+            };
+            (stage, None)
         } else if let Some(owners) = owners.filter(|m| m.synchronized) {
             if methods.magnetic != MagneticReconstruction3::Topological
                 || translation.is_some()

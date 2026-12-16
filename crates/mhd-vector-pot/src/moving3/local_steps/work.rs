@@ -38,6 +38,9 @@ pub struct MovingProfile3 {
     /// Global, owner, gas, A, phi, A slope and limited donor row counts.
     /// Recorded both at a mixed close and on the next compact reopening.
     pub magnetic_inputs: Option<[usize; 7]>,
+    /// Global and stored quadratic sample counts, followed by outgoing
+    /// and incoming peer checks for the synchronized curl operator.
+    pub close_curl: Option<[usize; 4]>,
     /// Velocity selection, including Lloyd tessellations, excluding restaging.
     pub motion: Duration,
     /// Velocity-dependent operators and fluid rates at the unchanged sites.
@@ -145,6 +148,15 @@ pub struct MovingProfile3 {
     pub workers: usize,
 }
 
+/// Magnetic inputs at the synchronized end of an irregular Lloyd window.
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+pub(super) enum ClosingSamples {
+    #[default]
+    Gathered,
+    Split,
+    LocalCurl,
+}
+
 #[derive(Default)]
 pub(super) struct Work<'a> {
     pub sweeps: Option<&'a dyn metric::SweepTransport>,
@@ -161,7 +173,7 @@ pub(super) struct Work<'a> {
     pub owner_gas_close: bool,
     pub owner_close_matrix: bool,
     pub owner_close_field: bool,
-    pub owner_close_inputs: bool,
+    pub closing_samples: ClosingSamples,
     /// Ordered digest of all producer blocks for on-demand field collection.
     pub field_key: Option<[u8; 32]>,
     /// Expected digest of this rank's subscriptions at the next opening.

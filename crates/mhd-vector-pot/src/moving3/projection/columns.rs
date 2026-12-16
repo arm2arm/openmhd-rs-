@@ -9,6 +9,22 @@ const COLUMN: u64 = 0x4d33434f4c000001;
 const COMPACT: u64 = 0x4d33434f4c000002;
 type Rows = Vec<BTreeMap<usize, Vec3>>;
 
+/// Only a synchronized step retains the transpose beyond the drift.
+/// Keep the packet fingerprints until the motion exchange also finishes.
+#[derive(Default)]
+pub(in super::super) struct ColumnExchange {
+    pub stats: [usize; 3],
+    pub sent: Vec<Option<[u8; 32]>>,
+    pub received: Vec<Option<[u8; 32]>>,
+}
+
+fn fingerprints(packets: &[Vec<u8>]) -> Vec<Option<[u8; 32]>> {
+    packets
+        .iter()
+        .map(|p| (!p.is_empty()).then(|| digest(&[p])))
+        .collect()
+}
+
 struct Exchange<'a> {
     cells: &'a [usize],
     rank: usize,
@@ -199,7 +215,7 @@ impl ScreenedCurl {
         time: f64,
         trajectory: [u8; 32],
         compact: bool,
-    ) -> Result<[usize; 3]> {
+    ) -> Result<ColumnExchange> {
         let layout = route.transport;
         let x = Exchange {
             cells: route.cells,
@@ -227,6 +243,11 @@ impl ScreenedCurl {
         layout.agree_bytes(&[u8::from(staged.is_ok())])?;
         let (mut rows, out, sent) = staged?;
         let packets = layout.direct_messages(&out)?;
+        let mut exchange = ColumnExchange::default();
+        if route.lloyd_close {
+            exchange.sent = fingerprints(&out);
+            exchange.received = fingerprints(&packets);
+        }
         drop(out);
         let received_bytes = packets.iter().map(Vec::len).sum();
         let done = (|| -> Result<_> {
@@ -236,7 +257,8 @@ impl ScreenedCurl {
         layout.agree_bytes(&[u8::from(done.is_ok())])?;
         let (completed, received) = done?;
         *self = completed;
-        Ok([sent, received, received_bytes])
+        exchange.stats = [sent, received, received_bytes];
+        Ok(exchange)
     }
 }
 

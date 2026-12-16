@@ -2,6 +2,109 @@
 //! Only the static coefficients are needed to discover the subscriptions.
 use super::*;
 
+/// One digest per nonempty directed pair covers both the raw transpose
+/// coefficients and the velocity-dependent cell derivatives. Every receiver
+/// hashes the values in its actual motion table, including their ordinals.
+struct ClosingProof {
+    sent: Vec<Vec<u8>>,
+    receive_ids: Vec<Vec<usize>>,
+}
+
+impl ClosingProof {
+    fn signatures(
+        part: &RoutedGeometry,
+        rows: &[Vec<usize>],
+        columns: &[Option<[u8; 32]>],
+        support: &SupportedGeometry3,
+        route: &stage::routing::Route<'_>,
+        time: f64,
+        outgoing: bool,
+    ) -> Result<Vec<Vec<u8>>> {
+        let rank = route.transport.local_rank();
+        let size = route.transport.rank_count().get();
+        if rows.len() != size || columns.len() != size {
+            return Err("unmatched closing curl peers".into());
+        }
+        let motion = part.rates.cells_and_faces();
+        rows.iter()
+            .zip(columns)
+            .enumerate()
+            .map(|(r, (ids, column))| {
+                if r == rank || (ids.is_empty() && column.is_none()) {
+                    return Ok(Vec::new());
+                }
+                let (source, dest) = if outgoing { (rank, r) } else { (r, rank) };
+                let mut w = mhd_io::Encoder::new();
+                w.usize(source);
+                w.usize(dest);
+                w.u64(route.tick.into());
+                w.float(time);
+                w.bytes(&motion.trajectory_digest());
+                w.bytes(column.as_ref().map_or(&[][..], |v| v.as_slice()));
+                for &i in ids {
+                    if route.cells.get(i) != Some(&source) {
+                        return Err("wrong closing motion producer".into());
+                    }
+                    let row = motion.cell(support.geometry().cell_ref(i)?)?;
+                    w.usize(i);
+                    w.float(row.volume_rate);
+                    w.floats(&row.centroid_velocity);
+                }
+                Ok(mhd_io::digest(&[b"lloyd-close-curl-v1", &w.finish()]).to_vec())
+            })
+            .collect()
+    }
+
+    fn prepare(
+        part: &RoutedGeometry,
+        plan: &parallel::halo::PeerPlan<'_>,
+        columns: &projection::ColumnExchange,
+        support: &SupportedGeometry3,
+        route: &stage::routing::Route<'_>,
+        time: f64,
+    ) -> Result<Self> {
+        let layout = route.transport;
+        let size = layout.rank_count().get();
+        if !plan.valid(layout.local_rank(), size) {
+            return Err("invalid closing motion plan".into());
+        }
+        let sent = Self::signatures(part, &plan.send, &columns.sent, support, route, time, true)?;
+        let mut receive_ids = vec![Vec::new(); size];
+        for &i in &plan.wanted {
+            receive_ids[plan.owners[i]].push(i);
+        }
+        Ok(Self { sent, receive_ids })
+    }
+
+    fn verify(
+        self,
+        part: &RoutedGeometry,
+        columns: &projection::ColumnExchange,
+        support: &SupportedGeometry3,
+        route: &stage::routing::Route<'_>,
+        time: f64,
+    ) -> Result<[usize; 2]> {
+        let layout = route.transport;
+        let packets = layout.direct_messages(&self.sent)?;
+        let expected = Self::signatures(
+            part,
+            &self.receive_ids,
+            &columns.received,
+            support,
+            route,
+            time,
+            false,
+        );
+        let valid = expected.is_ok_and(|values| values == packets);
+        layout.agree_bytes(&[u8::from(valid)])?;
+        if !valid {
+            return Err("closing curl coefficient or motion sample mismatch".into());
+        }
+        let count = |blocks: &[Vec<u8>]| blocks.iter().filter(|b| !b.is_empty()).count();
+        Ok([count(&self.sent), count(&packets)])
+    }
+}
+
 impl RoutedGeometry {
     fn build(
         support: &SupportedGeometry3,
@@ -49,8 +152,8 @@ impl RoutedGeometry {
             u8::from(work.compact_columns),
         ])?;
         let mut part = built?;
-        let stats = if saved.is_some() {
-            [0; 3]
+        let columns = if saved.is_some() {
+            projection::ColumnExchange::default()
         } else {
             part.screen.exchange_columns(
                 &part.field,
@@ -60,14 +163,37 @@ impl RoutedGeometry {
                 work.compact_columns,
             )?
         };
+        let stats = columns.stats;
         let plan = part
             .screen
             .motion_plan(route.cells, layout.rank_count().get());
         layout.agree_bytes(&[u8::from(plan.is_ok())])?;
+        let plan = plan?;
+        let proof = if owners.synchronized {
+            let check = ClosingProof::prepare(&part, &plan, &columns, support, route, time);
+            layout.agree_bytes(&[u8::from(check.is_ok())])?;
+            Some(check?)
+        } else {
+            None
+        };
         let [sent, received] = work
             .sweeps
             .ok_or("missing motion transport")?
-            .motion_cells(&mut part.rates, plan?)?;
+            .motion_cells(&mut part.rates, plan)?;
+        if let Some(proof) = proof {
+            let [outgoing, incoming] = proof.verify(&part, &columns, support, route, time)?;
+            if let Some(p) = &mut work.profile {
+                let mut all = 0;
+                let mut held = 0;
+                for i in 0..route.cells.len() {
+                    all += part.field.owners(i).len();
+                    if let Some(fit) = part.field.local_fit(i) {
+                        held += fit.owners.len();
+                    }
+                }
+                p.close_curl = Some([all, held, outgoing, incoming]);
+            }
+        }
         if let Some(p) = &mut work.profile {
             if reopening {
                 let [rows, cols, remote, peers] = part
