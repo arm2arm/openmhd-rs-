@@ -1002,7 +1002,7 @@ fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Resul
         }
     }
     assert_eq!(refreshed, 1);
-    serial.set_cell_step_caps(vec![dt; 64])?;
+    serial = serial.with_cell_step_caps(vec![dt; 64])?;
     run.set_cell_step_caps(vec![dt; 64])?;
     let last = serial.advance()?;
     let got = run.advance()?;

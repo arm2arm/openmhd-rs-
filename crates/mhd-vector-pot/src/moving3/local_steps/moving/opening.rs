@@ -600,6 +600,7 @@ mod tests {
                 rank: 0,
                 compact: false,
                 local_lloyd: false,
+                previous: None,
                 owner_proofs,
             };
             for budget in [0, 100_000] {
