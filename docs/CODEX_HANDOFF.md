@@ -2,6 +2,14 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## W84 physical wave history, 16 December 2026 UTC
+
+The [six 8³ histories](../tests/reference/m2c_oblique_wave/b01-errors-w84-20261216/README.md)
+reproduce W52 and now include 504 physical endpoint reviews. Compare
+initial projection and transport separately. Keep the 0.1 wave
+amplitude in the error denominator. Neither the boost comparison
+nor the partial coarse run establishes the full-period C02 order.
+
 ## W40 induction audit, 15 December 2026 UTC
 
 The independent [screen](../tests/reference/m2c_oblique_wave/b01-screen-w40-20261215/README.md) and

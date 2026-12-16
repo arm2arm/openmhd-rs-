@@ -21,7 +21,8 @@ WAVES = ("standing", "travelling")
 
 def render(folder, output):
     record = json.loads((folder/"verification.json").read_bytes())
-    require(record == review(folder, 52), "unverified W52 history")
+    through = record["through"]
+    require(through in (52, 84) and record == review(folder, through), "unverified wave history")
     data = {}
     for wave in WAVES:
         readings = []
@@ -37,7 +38,8 @@ def render(folder, output):
                          "axes.labelcolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED})
     fig = plt.figure(figsize=(12, 6.7), facecolor="#f9fafb")
     fig.text(.067, .928, "Moving Alfvén waves  /  8³ cells", fontsize=20, weight="bold")
-    fig.text(.067, .876, "52 of 128 windows    •    312 physical reviews    •    80,210 accepted intervals across six runs",
+    fig.text(.067, .876, f"{through} of 128 windows    •    {record['reviews']} physical reviews    •    "
+             f"{record['intervals']:,} accepted intervals across six runs",
              fontsize=11, color=MUTED)
     a, b = [fig.add_axes([l, .29, .392, .432]) for l in (.073, .566)]
     for ax, title, caption in ((a, "Magnetic field error", "Volume-weighted L1 as % of wave amplitude"),
@@ -46,12 +48,12 @@ def render(folder, output):
         ax.text(0., 1.19, title, transform=ax.transAxes, fontsize=14, weight="bold")
         ax.text(0., 1.08, caption, transform=ax.transAxes, color=MUTED)
         ax.tick_params(length=0, pad=6)
-        ax.set_xlim(-.3, 41.3)
-        ax.xaxis.set_major_locator(FixedLocator([0, 10, 20, 30, 40]))
+        ax.set_xlim(-.3, x[-1] + .675)
+        ax.xaxis.set_major_locator(FixedLocator(range(0, int(x[-1])+1, 10)))
         ax.grid(axis="y", color="#d4e0e5", linewidth=.85)
         ax.spines[:].set_visible(False)
         ax.set_xlabel("Elapsed period (%)", labelpad=9)
-    a.set_ylim(68.40, 69.33)
+    a.set_ylim(68.40 if through == 52 else 68.30, 69.33)
     a.set_yticks([68.5, 68.7, 68.9, 69.1, 69.3])
     b.set_ylim(.0, 2.0)
     b.set_yticks([0., .5, 1., 1.5, 2.])
@@ -61,7 +63,8 @@ def render(folder, output):
         values = [100.*max(frame[i][ERROR] for frame in group) for i in range(len(x))]
         a.plot(x, values, color=color, lw=2.4, label=wave.capitalize())
         a.plot(x[-1], values[-1], "o", ms=5, color=color)
-        a.annotate(f"{values[-1]:.2f}%", (x[-1], values[-1]), xytext=(-3, 11 if wave == 'standing' else 24),
+        shift = 15 if through == 84 else (11 if wave == "standing" else 24)
+        a.annotate(f"{values[-1]:.2f}%", (x[-1], values[-1]), xytext=(-3, shift),
                    textcoords="offset points", color=color, ha="right", weight="bold")
         for op, style, text in zip(OPERATORS, styles, ("Cell LS", "Face mean", "Limited face")):
             peaks = [1000.*max(frame[i]["divergence_rms"][op] for frame in group) for i in range(len(x))]
