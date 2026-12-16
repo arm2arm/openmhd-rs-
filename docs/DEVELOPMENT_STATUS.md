@@ -22,18 +22,18 @@ geometry cases twice. Ordinary CI verifies the archived outputs.
 The [owner-local moving MHD checks](../benchmarks/m4/moving-bins/owners/README.md)
 and [sparse face and checkpoint comparisons](../benchmarks/m4/moving-bins/owners/halo/README.md)
 extend M3. See also the [M5 methods and limitations register](CORE_SOLVER_LIMITS.md).
-The [constant-gauge and magnetic-mean review](../tests/reference/m2c_oblique_wave/b01-gauge-w84-20261216/README.md)
-covers 504 frame windows through 65.6% of the period. The [moving-cell comparison](../benchmarks/m4/moving-bins/owners/scaling/evolved/README.md)
+The [constant-gauge and magnetic-mean review](../tests/reference/m2c_oblique_wave/b01-gauge-w88-20261216/README.md)
+covers 528 frame windows through 68.75% of the period. The [moving-cell comparison](../benchmarks/m4/moving-bins/owners/scaling/evolved/README.md)
 resolves the 32³ geometric stop and compares all ten short wave runs
 against analytic volume means. The M2 full-period requirement stays open.
 The [disc programme](galaxy/M6_DISC_METHODS.md) and cosmology account
 for the other 49 tasks. A completed measurement can record a failure.
 These counts give no estimate of the remaining computing time.
 
-The [extended replay](../tests/reference/m2c_oblique_wave/b01-gauge-w84-20261216/README.md)
-covers both waves through 84 of 128 windows in all three frames.
-The constant gauge matched at 504 checkpoints across 259,024 Heun
-stages. Each trajectory needs 44 more windows. The [8³ field error history](../tests/reference/m2c_oblique_wave/b01-errors-w84-20261216/README.md) shows a 69.26% initial error relative to the perturbation amplitude. At W84 the errors were 68.84% for the standing wave and 68.57% for the travelling wave. A [separate projected opening](../tests/reference/m2c_oblique_wave/split-projection-20261215/README.md) reduced the initial error to 68.81% with identical gas and geometry. The first accepted interval showed only a 0.648% relative reduction. The original wave series is unchanged.
+The [extended replay](../tests/reference/m2c_oblique_wave/b01-gauge-w88-20261216/README.md)
+covers both waves through 88 of 128 windows in all three frames.
+The constant gauge matched at 528 checkpoints across 271,336 Heun
+stages. Each trajectory needs 40 more windows. The [8³ field error history](../tests/reference/m2c_oblique_wave/b01-errors-w84-20261216/README.md) shows a 69.26% initial error relative to the perturbation amplitude. At W84 the errors were 68.84% for the standing wave and 68.57% for the travelling wave. A [separate projected opening](../tests/reference/m2c_oblique_wave/split-projection-20261215/README.md) reduced the initial error to 68.81% with identical gas and geometry. The first accepted interval showed only a 0.648% relative reduction. The original wave series is unchanged.
 
 A [separate compact quadratic projection](../tests/reference/m2c_oblique_wave/compact-split-20261215/README.md)
 reduced first-step magnetic error from 68.81% to 12.93% of the wave
