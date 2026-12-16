@@ -231,6 +231,17 @@ payload matched. Gas traffic fell another 4.5%. The single timing
 pair and peak resident memory showed little change. Surface and cell
 records are still replicated, including at the synchronization point.
 
+## Closing gas on the cell owners
+
+[Four-rank gas comparisons](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_GAS_CLOSE.md) matched all 12 pairs across one
+and two nodes. In each mixed close, each producer encoded its native
+records once. The temporary gas union covered every cell at 4³ and
+95.56% of the possible rank and cell combinations at 8³. Summed
+receive counters increased by 84,816 and 150,448 bytes respectively
+over 16 ticks. The geometry catalogue and magnetic field remain
+replicated and the writer assembles the full rate and flux vectors.
+The timings do not establish inter-node scaling.
+
 ## Magnetic rates on the restart writer
 
 [The synchronized rate comparison](../benchmarks/m4/moving-bins/owners/scaling/compact/WRITER_RATES.md) kept the full rate vectors

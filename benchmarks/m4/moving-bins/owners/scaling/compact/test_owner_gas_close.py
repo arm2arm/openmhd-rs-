@@ -92,6 +92,18 @@ class SlurmGas(unittest.TestCase):
                              [r["trace"] for r in trial["ranks"]])
             left, right, counts = audit(prior, trial, cells=side**3)
             self.assertTrue(all(n > 0 for n in counts))
+            # Compare every rank at every close with the recorded row counts.
+            small = [(12, 64, 64), (12, 64, 64), (16, 64, 64), (24, 64, 64)]
+            wide = [(96, 491, 494), (96, 474, 478), (128, 478, 484), (192, 497, 501)]
+            layout = small if side == 4 else wide
+            cells = side**3
+            for i, (own, gas, union) in enumerate(layout):
+                lines = trial["ranks"][i]["diagnostics"]
+                self.assertEqual([s for s in lines if s.startswith("CLOSEGAS ")], [
+                    f"CLOSEGAS {i} {t} {cells} {own} {gas} {cells//4} {union} {own}"
+                    for t in (4, 8, 12, 16)])
+                # Each union intersects every producer, requiring all peer receipts.
+                self.assertGreater(union, cells-min(w for w, _, _ in layout))
             if traffic is None:
                 traffic = counts
             self.assertEqual(traffic, counts)
@@ -141,12 +153,15 @@ class SlurmGas(unittest.TestCase):
         observations = {}
         for case in [
                 (5650, 1, 4, 5606, "55c796ed09738938a8e7709cd9e2140ac6d9621a480e6db3b5a8d85fab687fc6"),
-                (5651, 2, 4, 5607, "3eb3344db3b7233c77b07f66eb52d5503503dd453c9f36916ec17bd1752cc0e0")]:
+                (5651, 2, 4, 5607, "3eb3344db3b7233c77b07f66eb52d5503503dd453c9f36916ec17bd1752cc0e0"),
+                (5652, 1, 8, 5613, "ea6feaafbfd950f00d406633db68b722970aa7fc37c1ba14af6b33424c61a3fa"),
+                (5653, 2, 8, 5614, "8961cd9902f548685ce7d4514c9d2324f18c90cbb470026ec59be496be7e12d8")]:
             with self.subTest(job=case[0]):
                 result = self.check_run(*case)
                 self.assertEqual(result, observations.setdefault(case[2], result))
-        self.assertEqual(set(observations), {4})
+        self.assertEqual(set(observations), {4, 8})
         self.assertEqual(observations[4][2], [30720, 43008, 72528])
+        self.assertEqual(observations[8][2], [245760, 323680, 72528])
 
 
 if __name__ == "__main__":

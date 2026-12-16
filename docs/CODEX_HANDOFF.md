@@ -181,6 +181,19 @@ timing pairs matched. The first offline comparison missed the extra
 writer check after migration. Job 5537 verified the corrected accounting
 across 384 tests. All 17 REANA cases matched.
 
+## Owner gas at synchronization, 16 December 2026 UTC
+
+[The four-rank experiment](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_GAS_CLOSE.md) sends each gas row to its stencil
+and to the rank reviewing the corresponding interval. Retain the
+receipt check, exact producer order and disjoint native blocks.
+Job 5647 exercised 20 migrations and checked rejection and retry.
+Jobs 5650 to 5653 matched checkpoints and physical histories in
+both orders on one and two nodes. At 8³ the stencils alone consumed
+1,940 of 2,048 possible row copies. Changing the assignment of the
+review intervals alone would save at most 17 more. Measure which
+stencil extensions and global geometry inputs dominate the next
+larger case before optimizing the interval assignment. Keep M3 open.
+
 ## Magnetic rates at synchronization, 16 December 2026 UTC
 
 [The writer-only rate experiment](../benchmarks/m4/moving-bins/owners/scaling/compact/WRITER_RATES.md) keeps the cell CFL limits
