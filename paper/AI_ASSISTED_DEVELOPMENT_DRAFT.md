@@ -106,3 +106,8 @@ The researcher reports using the Hermes agent with a locally hosted DeepSeek V4.
 **Suggested figure:** a compact architecture diagram linking researcher → Hermes/local LLM → Git-tracked task and code → REANA/Slurm execution → numerical validation and review. Mark the Hermes/DeepSeek link as reported pending provenance. Pair with a measured merger snapshot and the actual two-rank/96-worker configuration, not an unverified scalability curve.
 
 **Evidence:** [agent instructions](https://github.com/arm2arm/openmhd-rs-/blob/main/AGENTS.md); [merger experiment](https://github.com/arm2arm/openmhd-rs-/blob/main/benchmarks/galaxy/isolated-merger/README.md); [collisionless merger](https://github.com/arm2arm/openmhd-rs-/blob/main/docs/galaxy/NBODY_MERGER_100.md); [scientific roadmap](https://github.com/arm2arm/openmhd-rs-/blob/main/docs/ROADMAP.md).
+
+
+## Figure: researcher–agent–simulation–validation loop
+
+The [figure source and captions](FIGURE_AGENT_WORKFLOW.md) provide a Mermaid architecture diagram and links to the published isolated-encounter movie, reproducibility protocol, and a separate 3D collisionless-merger still. The architecture is conceptual pending Hermes/DeepSeek session-to-run evidence. The encounter uses two MPI ranks and up to 96 Rayon workers in total; no strong-scaling efficiency is inferred. The figure panel should be rendered and a reproducible still extracted from the published movie before journal submission.
