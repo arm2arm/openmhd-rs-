@@ -181,6 +181,17 @@ timing pairs matched. The first offline comparison missed the extra
 writer check after migration. Job 5537 verified the corrected accounting
 across 384 tests. All 17 REANA cases matched.
 
+## Synchronized projection on MPI owners, 16 December 2026 UTC
+
+[The restricted projection](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_MATRIX.md) uses the same full curl and stores
+only the forward rows and adjoint entries of the closing owner. Keep
+the global diagonal check, exact coefficient fingerprints, rollback and
+the 2 → 4 rank restart test. Prediction peaks can be below the box size
+when the coordinate search excludes distant generators. Check the two
+rebuilds against the closing cut. The 15 REANA cases cover correctness
+and storage. Measure the complete geometry and magnetic inputs that
+remain on each rank and repeat across nodes before closing M3.
+
 ## Owner gas at synchronization, 16 December 2026 UTC
 
 [The four-rank experiment](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_GAS_CLOSE.md) sends each gas row to its stencil
