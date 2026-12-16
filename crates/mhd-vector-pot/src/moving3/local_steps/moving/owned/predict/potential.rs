@@ -3,38 +3,47 @@
 //! Never depend on a rank having the current fit for a remote cell.
 use super::*;
 
-pub(super) fn subscriptions(op: &SharedFaceCurl3, gas: &HaloPlan) -> Result<HaloPlan> {
-    let owners = gas.owners();
+/// Derive all receiver lists from the canonical graph, including on idle ranks.
+pub(super) fn expand(op: &SharedFaceCurl3, previous: &[Vec<usize>]) -> Result<Vec<Vec<usize>>> {
     let mesh = op.mesh();
-    if mesh.cells().len() != owners.len() {
+    if mesh.cells().len() != previous.len() {
         return Err("unmatched potential and gas catalogues".into());
     }
-    // A donor is an owner or a first neighbour. Its smooth limiter reads
-    // the slopes of its own neighbours. Propagate rank sets, not paths.
-    let mut slopes: Vec<_> = owners.iter().map(|&r| vec![r]).collect();
-    for _ in 0..2 {
-        let mut next = slopes.clone();
-        for f in mesh.faces() {
-            let r = f.right.ok_or("incomplete periodic potential face")?;
-            next[f.left].extend_from_slice(&slopes[r]);
-            next[r].extend_from_slice(&slopes[f.left]);
-        }
-        for ranks in &mut next {
-            ranks.sort_unstable();
-            ranks.dedup();
-        }
-        slopes = next;
+    let mut next = previous.to_vec();
+    for f in mesh.faces() {
+        let r = f.right.ok_or("incomplete periodic potential face")?;
+        next[f.left].extend_from_slice(&previous[r]);
+        next[r].extend_from_slice(&previous[f.left]);
     }
-    // A physical curl and its geometric derivative use endpoint fits.
-    // Include each centre explicitly, even when absent from its own fit.
-    // A gas shadow also needs its own potential and cleaning scalar.
-    let needs = slopes.iter().enumerate().flat_map(|(i, ranks)| {
+    for ranks in &mut next {
+        ranks.sort_unstable();
+        ranks.dedup();
+    }
+    Ok(next)
+}
+
+/// A physical curl and its geometric derivative use endpoint fits.
+/// Include the centre, even when absent from its own fit, and each
+/// gas shadow's own potential and cleaning scalar.
+pub(super) fn samples(
+    op: &SharedFaceCurl3,
+    gas: &HaloPlan,
+    targets: &[Vec<usize>],
+) -> Result<HaloPlan> {
+    let needs = targets.iter().enumerate().flat_map(|(i, ranks)| {
         let samples = std::iter::once(i).chain(op.owners(i).iter().copied());
         samples
             .flat_map(move |j| ranks.iter().map(move |&rank| (j, rank)))
             .chain(gas.receivers(i).iter().map(move |&rank| (i, rank)))
     });
-    Ok(HaloPlan::new(owners.to_vec(), needs)?)
+    Ok(HaloPlan::new(gas.owners().to_vec(), needs)?)
+}
+
+pub(super) fn subscriptions(op: &SharedFaceCurl3, gas: &HaloPlan) -> Result<HaloPlan> {
+    let cells: Vec<_> = gas.owners().iter().map(|&r| vec![r]).collect();
+    let donors = expand(op, &cells)?;
+    let slopes = expand(op, &donors)?;
+    samples(op, gas, &slopes)
 }
 
 impl CellMap {
@@ -150,6 +159,7 @@ mod tests {
         assert!(selected(3).is_empty());
         let local = selected(0);
         assert!(local.len() < n && local.contains(&9));
+        inputs::check_corner(&cut, &gas, &local)?;
         let input: Vec<_> = sites
             .iter()
             .map(|s| s.position.map(|x| (x * 3.1).cos()))

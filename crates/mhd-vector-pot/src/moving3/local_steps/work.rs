@@ -35,6 +35,9 @@ pub struct MovingProfile3 {
     /// Global cells, curl rows evaluated, temporary field rows, witness
     /// storage before release and accepted rows retained at this rank.
     pub close_field: Option<[usize; 5]>,
+    /// Global, owner, gas, A, phi, A slope and limited donor row counts.
+    /// Recorded both at a mixed close and on the next compact reopening.
+    pub magnetic_inputs: Option<[usize; 7]>,
     /// Velocity selection, including Lloyd tessellations, excluding restaging.
     pub motion: Duration,
     /// Velocity-dependent operators and fluid rates at the unchanged sites.
@@ -158,6 +161,7 @@ pub(super) struct Work<'a> {
     pub owner_gas_close: bool,
     pub owner_close_matrix: bool,
     pub owner_close_field: bool,
+    pub owner_close_inputs: bool,
     /// Ordered digest of all producer blocks for on-demand field collection.
     pub field_key: Option<[u8; 32]>,
     /// Expected digest of this rank's subscriptions at the next opening.

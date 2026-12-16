@@ -177,6 +177,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--owner-close-field needs --owner-close-matrix".into());
     }
     let args = if close_field { &args[1..] } else { args };
+    let close_inputs = args.first().is_some_and(|s| s == "--owner-close-inputs");
+    if close_inputs && !close_field {
+        return Err("--owner-close-inputs needs --owner-close-field".into());
+    }
+    let args = if close_inputs { &args[1..] } else { args };
     let reject = args.first().is_some_and(|s| s == "--reject-window");
     if reject && !local_parent {
         return Err("--reject-window needs owner rollback".into());
@@ -357,7 +362,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         let Driver::Parallel(run) = &mut driver else {
             return Err("--lloyd-close needs MPI".into());
         };
-        let enabled = if close_field && problem == "irregular" {
+        let enabled = if close_inputs && problem == "irregular" {
+            run.enable_owner_close_inputs()?
+        } else if close_field && problem == "irregular" {
             run.enable_owner_close_field()?
         } else if close_matrix && problem == "irregular" {
             run.enable_owner_close_matrix()?
@@ -606,6 +613,36 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         return Err("wrong synchronized magnetic storage".into());
                     }
                     eprintln!("CLOSEFIELD {rank} {step} {n} {own} {temporary} {witness} {kept}");
+                }
+                if p.magnetic_inputs.is_some()
+                    != (close_inputs && (p.close_field.is_some() || p.opening_rows.is_some()))
+                {
+                    return Err("unmatched synchronized input profile".into());
+                }
+                if let Some([n, own, gas, a, phi, slopes, donors]) = p.magnetic_inputs {
+                    if own > gas
+                        || gas > phi
+                        || phi > a
+                        || a > n
+                        || own > donors
+                        || donors > slopes
+                        || slopes > a
+                    {
+                        return Err("invalid synchronized input stencils".into());
+                    }
+                    eprintln!("INPUTS {rank} {step} {n} {own} {gas} {a} {phi} {slopes} {donors}");
+                    for (stage, count, label) in [
+                        ("moving-closed-a", a, "AVECTOR"),
+                        ("moving-closed-phi", phi, "CLEANING"),
+                    ] {
+                        let [total, here, kept, remote, sent] = layout
+                            .and_then(|l| l.last_sparse_rows(stage))
+                            .ok_or("missing magnetic input traffic")?;
+                        if total != n || here != own || kept != own || kept + remote != count {
+                            return Err("unmatched synchronized input delivery".into());
+                        }
+                        eprintln!("{label} {rank} {step} {total} {here} {kept} {remote} {sent}");
+                    }
                 }
                 if close_field && (p.close_field.is_some() || p.opening_rows.is_some()) {
                     let [n, here, kept, remote, sent] = layout

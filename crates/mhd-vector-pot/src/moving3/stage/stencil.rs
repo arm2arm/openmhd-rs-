@@ -4,6 +4,16 @@ use super::*;
 use parallel::halo::HaloPlan;
 use std::ops::Index;
 
+/// Exact target lists for the closing and reopening magnetic rates.
+/// Slopes extend through neighbours of donors. The cleaning gradient is
+/// used only on the owned cells. All three lists are in global order.
+pub(in super::super) struct Inputs {
+    pub owned: Vec<usize>,
+    pub donors: Vec<usize>,
+    pub slopes: Vec<usize>,
+    pub scalar_slots: Vec<usize>,
+}
+
 pub(in super::super) struct Stencil {
     pub producers: Vec<usize>,
     /// At a mixed close only the owner can commit its ordered gas rows.
@@ -16,11 +26,12 @@ pub(in super::super) struct Stencil {
     trace_slots: Vec<usize>,
     /// Compact on the potential halo path, otherwise indexed globally.
     pub potential_slots: Option<Vec<usize>>,
+    pub inputs: Option<Inputs>,
     pub a: Vec<Vec3>,
     pub phi: Vec<[f64; 1]>,
 }
 
-fn index(n: usize, ids: &[usize]) -> Vec<usize> {
+pub(super) fn index(n: usize, ids: &[usize]) -> Vec<usize> {
     let mut slot = vec![usize::MAX; n];
     for (s, &i) in ids.iter().enumerate() {
         slot[i] = s;
@@ -101,6 +112,7 @@ impl Stencil {
                 trace_slots: index(n, &traces),
                 traces,
                 potential_slots: None,
+                inputs: None,
                 a: Vec::new(),
                 phi: Vec::new(),
             },
@@ -110,6 +122,29 @@ impl Stencil {
 
     pub fn potential_slot(&self, i: usize) -> usize {
         self.potential_slots.as_ref().map_or(i, |s| s[i])
+    }
+
+    pub fn scalar_slot(&self, i: usize) -> usize {
+        self.inputs
+            .as_ref()
+            .map_or_else(|| self.potential_slot(i), |s| s.scalar_slots[i])
+    }
+
+    pub fn cell_count(&self) -> usize {
+        self.slots.len()
+    }
+    pub fn input_counts(&self) -> Option<[usize; 7]> {
+        self.inputs.as_ref().map(|s| {
+            [
+                self.slots.len(),
+                s.owned.len(),
+                self.gas.len(),
+                self.a.len(),
+                self.phi.len(),
+                s.slopes.len(),
+                s.donors.len(),
+            ]
+        })
     }
 
     pub fn slot(&self, i: usize) -> usize {

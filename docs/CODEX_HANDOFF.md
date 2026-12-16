@@ -209,6 +209,17 @@ timing pairs matched. The first offline comparison missed the extra
 writer check after migration. Job 5537 verified the corrected accounting
 across 384 tests. All 17 REANA cases matched.
 
+## Magnetic input exchange, 16 December 2026 UTC
+
+[The separate input exchanges](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_INPUTS.md) extend the owner-held
+field route on irregular mixed steps. All 15 REANA cases passed on
+`6628df3b93`. Keep the separate channel checks and the comparison
+with the preceding build. At 8³ on eight ranks the vector stencil still
+reached the entire mesh. Profile traffic during window starts
+and intermediate steps before changing the vector stencil. Track the
+geometry catalogue and physical curl fits separately and repeat
+matched timings on two nodes.
+
 ## Owner-held magnetic rows, 16 December 2026 UTC
 
 [The synchronized field option](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_FIELD.md) requires the

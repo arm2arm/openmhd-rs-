@@ -14,6 +14,7 @@ pub(in super::super) struct Reuse {
     ids: [u8; 32],
     pub halo: [u8; 32],
     pub owner_field: bool,
+    pub owner_inputs: bool,
     pub auxiliary: SmoothVelocity3,
     pub bulk: Vec3,
 }
@@ -28,9 +29,7 @@ impl Reuse {
         map: &CellMap,
         layout: &dyn Exchange,
         rank: usize,
-        compact: bool,
-        halo: Option<[u8; 32]>,
-        owner_field: bool,
+        work: &Work<'_>,
     ) -> Result<Option<Self>> {
         if sim.methods.induction == InductionTransport3::LowDissipationPoint
             || !ScreenedCurl::can_restrict(
@@ -42,12 +41,14 @@ impl Reuse {
         }
         Ok(Some(Self {
             keys: sim.epoch.magnetic.samples().stencil_keys()?,
-            matrix: compact
+            matrix: work
+                .compact_columns
                 .then(|| projection::Retained::capture(&sim.epoch, &map.global))
                 .transpose()?,
             ids: map.ids,
-            owner_field,
-            halo: match halo {
+            owner_field: work.field_key.is_some(),
+            owner_inputs: work.field_key.is_some() && work.owner_close_inputs,
+            halo: match work.gas_halo {
                 Some(h) => h,
                 None => map.opening_hash(layout, rank, sim)?,
             },
@@ -283,6 +284,7 @@ impl Local<'_> {
         let limits = unpack(&key, previous.cells, &wires)?;
         if let Some(p) = &mut work.profile {
             let bytes = wires.iter().map(Vec::len).sum::<usize>() - own.len();
+            p.magnetic_inputs = stencil.input_counts();
             p.opening_rows = Some([
                 limits.len(),
                 ids.len(),

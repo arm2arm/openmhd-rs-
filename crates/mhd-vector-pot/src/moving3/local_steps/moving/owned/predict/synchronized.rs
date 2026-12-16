@@ -78,12 +78,17 @@ impl CellMap {
                 if self.slot[i] != Some(s)
                     || !plan.wanted(i, rank)
                     || u != c.conserved
-                    || stencil.a[i].map(f64::to_bits) != c.potential.map(f64::to_bits)
-                    || stencil.phi[i][0].to_bits() != c.phi.to_bits()
+                    || stencil.a[stencil.potential_slot(i)].map(f64::to_bits)
+                        != c.potential.map(f64::to_bits)
+                    || stencil.phi[stencil.scalar_slot(i)][0].to_bits() != c.phi.to_bits()
                 {
                     return Err("unposted or inconsistent synchronized gas row".into());
                 }
                 encode_row(&mut proof, i, &c.conserved);
+                if stencil.inputs.is_some() {
+                    proof.floats(&c.potential);
+                    proof.float(c.phi);
+                }
                 for &dst in plan.receivers(i) {
                     encode_row(&mut send[dst], i, &c.conserved);
                 }
@@ -163,15 +168,29 @@ impl CellMap {
     ) -> Result<Prediction> {
         let rank = layout.local_rank();
         let (mut stencil, gas_plan) = agreed(layout, Stencil::build(epoch, &self.owner, layout))?;
-        let Common::Magnetic(a, phi) = common(layout, &self.owner, cells, tick, None)? else {
-            return Err("missing closing magnetic prediction".into());
+        let requests = if work.owner_close_inputs {
+            Some(self.receive_inputs(
+                layout,
+                epoch.magnetic.samples(),
+                &gas_plan,
+                cells,
+                &mut stencil,
+            )?)
+        } else {
+            let Common::Magnetic(a, phi) = common(layout, &self.owner, cells, tick, None)? else {
+                return Err("missing closing magnetic prediction".into());
+            };
+            stencil.a = a;
+            stencil.phi = phi;
+            None
         };
-        stencil.a = a;
-        stencil.phi = phi;
         let size = layout.rank_count().get();
         let review = mean::Review::new(&gas_plan, size, (tick as usize - 1) % size);
         let all = agreed(layout, plan_union(&gas_plan, &review))?;
-        let (field, proof) = field::prepare(self, layout, epoch, model, &stencil.a, &all, work)?;
+        let (field, mut proof) = field::prepare(self, layout, epoch, model, &stencil, &all, work)?;
+        if let Some(requests) = requests {
+            requests.bind(self, cells, &stencil, &mut proof);
+        }
         let (rows, key) = self.closing_rows(layout, &all, h, cells, &stencil, tick, time, proof)?;
         if let Some(hash) = field.producer_key {
             let hashes = owner_digests(layout, rank, hash)?;
@@ -206,8 +225,8 @@ impl CellMap {
                     b.push(magnetic);
                     shadow.push(CellState3 {
                         conserved,
-                        potential: stencil.a[i],
-                        phi: stencil.phi[i][0],
+                        potential: stencil.a[stencil.potential_slot(i)],
+                        phi: stencil.phi[stencil.scalar_slot(i)][0],
                     });
                 }
             }
@@ -216,25 +235,21 @@ impl CellMap {
             }
             // The new opening uses the same cut until the next schedule is
             // chosen. Bind each receiver to its exact gas and magnetic rows.
-            let magnetic = potential::subscriptions(epoch.magnetic.samples(), &gas_plan)?;
-            let mut w = Encoder::new();
-            for i in 0..self.owner.len() {
-                if magnetic.wanted(i, rank) {
-                    w.usize(i);
-                    w.floats(&stencil.a[i]);
-                    w.float(stencil.phi[i][0]);
-                    if gas_plan.wanted(i, rank) {
-                        w.floats(&shadow[stencil.slot(i)].conserved);
-                        if work.field_key.is_some() {
-                            w.floats(&b[stencil.slot(i)]);
-                        }
-                    }
-                }
-            }
-            Ok(digest(&[&w.finish()]))
+            let dense_plan = stencil
+                .inputs
+                .is_none()
+                .then(|| potential::subscriptions(epoch.magnetic.samples(), &gas_plan))
+                .transpose()?;
+            Ok(inputs::opening_digest(
+                &stencil,
+                &shadow,
+                work.field_key.map(|_| b.as_slice()),
+                dense_plan.as_ref().map(|p| (p, rank)),
+            ))
         })();
         work.gas_halo = Some(agreed(layout, recovered)?);
         if let Some(p) = &mut work.profile {
+            p.magnetic_inputs = stencil.input_counts();
             p.close_gas = Some([
                 self.owner.len(),
                 cells.len(),

@@ -63,6 +63,7 @@ pub struct DistributedMovingSteps3<'a, L, const LOCAL: bool = false> {
     owner_gas_close: bool,
     owner_close_matrix: bool,
     owner_close_field: bool,
+    owner_close_inputs: bool,
     sweep_transport: Option<SweepAdapter<L>>,
 }
 
@@ -851,6 +852,7 @@ impl MovingSteps3 {
             owner_gas_close: false,
             owner_close_matrix: false,
             owner_close_field: false,
+            owner_close_inputs: false,
             placement,
         })
     }
@@ -932,6 +934,7 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             owner_gas_close: self.owner_gas_close,
             owner_close_matrix: self.owner_close_matrix,
             owner_close_field: self.owner_close_field,
+            owner_close_inputs: self.owner_close_inputs,
             gas_halo: None,
             ..Work::default()
         }

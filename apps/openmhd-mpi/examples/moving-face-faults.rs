@@ -51,6 +51,8 @@ enum Fault {
     GasDigest,
     MatrixPeak,
     ClosedField,
+    ClosedVector,
+    ClosedScalar,
     CloseChecksum,
     CloseMissing,
     CloseOwner,
@@ -424,7 +426,9 @@ impl Layout for Check<'_> {
         let mut rows = self.real.halo_rows(stage, plan, compute)?;
         if self.rank() == 0 {
             match (self.fault.get(), stage) {
-                (Fault::ClosedField, "moving-closed-field")
+                (Fault::ClosedVector, "moving-closed-a")
+                | (Fault::ClosedScalar, "moving-closed-phi")
+                | (Fault::ClosedField, "moving-closed-field")
                 | (Fault::OpeningGas, "moving-gas")
                 | (Fault::OpeningPotential, "moving-potential") => {
                     // Keep the ordinal, clock and physical admissibility. Only
@@ -433,7 +437,8 @@ impl Layout for Check<'_> {
                         .iter_mut()
                         .find(|(i, _)| plan.owners()[**i] != self.rank())
                     {
-                        row[2] = f64::from_bits(row[2].to_bits() ^ 1);
+                        let k = 2.min(N - 1);
+                        row[k] = f64::from_bits(row[k].to_bits() ^ 1);
                         self.fault.set(Fault::None);
                     }
                 }
@@ -700,17 +705,28 @@ fn check_compact(layout: &Check<'_>, owner_proofs: bool, local: bool) -> Result<
     Ok(())
 }
 
-#[allow(clippy::too_many_arguments)]
-fn check_lloyd_close(
-    layout: &Check<'_>,
-    incident: bool,
-    stencil: bool,
-    compact: bool,
-    writer: bool,
-    owner_gas: bool,
-    close_matrix: bool,
-    close_field: bool,
-) -> Result<()> {
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+enum ClosingRoute {
+    Lloyd,
+    Incident,
+    Stencil,
+    Columns,
+    Writer,
+    Gas,
+    Matrix,
+    Field,
+    Inputs,
+}
+
+fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
+    let incident = route >= ClosingRoute::Incident;
+    let stencil = route >= ClosingRoute::Stencil;
+    let compact = route >= ClosingRoute::Columns;
+    let writer = route >= ClosingRoute::Writer;
+    let owner_gas = route >= ClosingRoute::Gas;
+    let close_matrix = route >= ClosingRoute::Matrix;
+    let close_field = route >= ClosingRoute::Field;
+    let inputs = route == ClosingRoute::Inputs;
     let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
     let tag = b"lloyd-close-faults";
     let enter = |image: &[u8]| -> Result<_> {
@@ -718,7 +734,9 @@ fn check_lloyd_close(
             .0
             .distribute_partitioned_gas(layout, None)?
             .with_owner_rollback::<true>()?;
-        let enabled = if close_field {
+        let enabled = if inputs {
+            run.enable_owner_close_inputs()?
+        } else if close_field {
             run.enable_owner_close_field()?
         } else if close_matrix {
             run.enable_owner_close_matrix()?
@@ -793,7 +811,11 @@ fn check_lloyd_close(
         let failures: &[Fault] = if stencil {
             &[
                 Fault::OpeningGas,
-                Fault::OpeningPotential,
+                if inputs {
+                    Fault::ClosedVector
+                } else {
+                    Fault::OpeningPotential
+                },
                 Fault::OpeningLimit,
                 Fault::OpeningRank,
                 Fault::OpeningFlow,
@@ -817,6 +839,7 @@ fn check_lloyd_close(
             .iter()
             .chain(extra)
             .copied()
+            .chain(inputs.then_some(Fault::ClosedScalar))
             .chain(close_field.then_some(Fault::ClosedField))
         {
             layout.fault.set(fault);
@@ -920,6 +943,8 @@ fn check_lloyd_close(
     .chain(extra.iter().copied())
     .chain(gas_faults.into_iter().filter(|_| owner_gas))
     .chain(close_matrix.then_some(Fault::MatrixPeak))
+    .chain(inputs.then_some(Fault::ClosedScalar))
+    .chain(inputs.then_some(Fault::ClosedVector))
     .chain(close_field.then_some(Fault::ClosedField))
     {
         layout.fault.set(fault);
@@ -945,6 +970,12 @@ fn check_lloyd_close(
         || run.checkpoint_bytes(tag)? != serial.checkpoint_bytes(tag)?
     {
         return Err("Lloyd retry differs from serial".into());
+    }
+    if inputs {
+        println!(
+            "INPUTFAULTS {} vector scalar close opening rollback retry",
+            layout.rank()
+        );
     }
     if close_field {
         if run
@@ -1236,6 +1267,7 @@ fn main() {
             | "owner-gas-close"
             | "owner-close-matrix"
             | "owner-close-field"
+            | "owner-close-inputs"
     ) {
         direct.with_peer_halos()
     } else {
@@ -1262,14 +1294,15 @@ fn main() {
             "owner-proofs"=>check_compact(&layout,true,false),
             "local-lloyd"=>check_compact(&layout,true,true),
             "sync-rows" => check_synchronized(&layout),
-            "lloyd-close" if !relays => check_lloyd_close(&layout,false,false,false,false,false,false,false),
-            "incident-close" if !relays => check_lloyd_close(&layout,true,false,false,false,false,false,false),
-            "stencil-open" if !relays => check_lloyd_close(&layout,true,true,false,false,false,false,false),
-            "owner-close-field" if !relays => check_lloyd_close(&layout,true,true,true,true,true,true,true),
-            "owner-close-matrix" if !relays => check_lloyd_close(&layout,true,true,true,true,true,true,false),
-            "owner-gas-close" if !relays => check_lloyd_close(&layout,true,true,true,true,true,false,false),
-            "writer-rates" if !relays => check_lloyd_close(&layout,true,true,true,true,false,false,false),
-            "compact-columns" if !relays => check_lloyd_close(&layout,true,true,true,false,false,false,false),
+            "owner-close-inputs" if !relays => check_lloyd_close(&layout,ClosingRoute::Inputs),
+            "lloyd-close" if !relays => check_lloyd_close(&layout,ClosingRoute::Lloyd),
+            "incident-close" if !relays => check_lloyd_close(&layout,ClosingRoute::Incident),
+            "stencil-open" if !relays => check_lloyd_close(&layout,ClosingRoute::Stencil),
+            "owner-close-field" if !relays => check_lloyd_close(&layout,ClosingRoute::Field),
+            "owner-close-matrix" if !relays => check_lloyd_close(&layout,ClosingRoute::Matrix),
+            "owner-gas-close" if !relays => check_lloyd_close(&layout,ClosingRoute::Gas),
+            "writer-rates" if !relays => check_lloyd_close(&layout,ClosingRoute::Writer),
+            "compact-columns" if !relays => check_lloyd_close(&layout,ClosingRoute::Columns),
             "clip" => check_clipping(&layout),
             "window" => check_opening(&layout),
             "fits" => check_fits(&layout, false, false),
@@ -1277,7 +1310,7 @@ fn main() {
             "potential" => check_fits(&layout, true, true),
             "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix, direct owner-close-field or direct peers".into()),
+            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix, direct owner-close-field, direct owner-close-inputs or direct peers".into()),
         }
     };
     if let Err(e) = run() {

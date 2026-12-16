@@ -231,6 +231,19 @@ payload matched. Gas traffic fell another 4.5%. The single timing
 pair and peak resident memory showed little change. Surface and cell
 records are still replicated, including at the synchronization point.
 
+## Sending magnetic samples to the ranks that use them
+
+[Separate A and φ exchanges](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_INPUTS.md) matched the serial
+checkpoint digest at every tick on three to eight MPI ranks. On 8³
+with eight ranks each closure still needed 4,096 vector samples across
+the ranks, alongside 3,756 scalar samples. The ranks computed 3,512
+vector gradients and 512 scalar gradients. Measured receives fell by
+216,384 bytes (0.070%) over 16 ticks. Window starts and intermediate
+advances accounted for 84.4% of received bytes. Separate the costs
+of geometry, projection and halo exchange in those phases. The geometry
+catalogue and physical curl fits remain replicated. Measure peak memory
+and elapsed time with matched placement across nodes.
+
 ## Computing synchronized magnetic fields on the cell owners
 
 [Five MPICH comparisons](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_CLOSE_FIELD.md) reproduced the serial

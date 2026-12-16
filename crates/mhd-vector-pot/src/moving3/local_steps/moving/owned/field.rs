@@ -114,7 +114,7 @@ fn deliver(
     field: &[Vec3],
 ) -> Result<HaloRows<3>> {
     let rank = layout.local_rank();
-    let rows = layout.closed_magnetic(plan, &|i| {
+    let rows = layout.closed_vector("moving-closed-field", plan, &|i| {
         let k = map.slot[i].ok_or("field requested from non-owner")?;
         field
             .get(k)
@@ -150,11 +150,12 @@ pub(super) fn prepare(
     layout: &dyn Transport,
     epoch: &Epoch,
     model: &Model3,
-    a: &[Vec3],
+    stencil: &stage::stencil::Stencil,
     plan: &HaloPlan,
     work: &mut Work<'_>,
 ) -> Result<(Values, Proof)> {
     let rank = layout.local_rank();
+    let a = &stencil.a;
     let n = map.owner.len();
     let size = layout.rank_count().get();
     let mut proof = Proof::new(size);
@@ -179,7 +180,7 @@ pub(super) fn prepare(
     let local = agree(
         layout,
         work.compute(|| -> Result<Vec<Vec3>> {
-            if a.len() != n
+            if stencil.potential_slots.as_ref().map_or(a.len(), Vec::len) != n
                 || !map
                     .global
                     .iter()
@@ -188,10 +189,17 @@ pub(super) fn prepare(
             {
                 return Err("unmatched physical curl cut".into());
             }
-            let slots: Vec<_> = (0..n).collect();
+            let dense;
+            let slots = match &stencil.potential_slots {
+                Some(s) => s.as_slice(),
+                None => {
+                    dense = (0..n).collect::<Vec<_>>();
+                    &dense
+                }
+            };
             let curl = epoch
                 .magnetic
-                .partial_field(&epoch.support, &map.global, &slots, a)?;
+                .partial_field(&epoch.support, &map.global, slots, a)?;
             Ok(curl.into_iter().map(|b| add(b, model.mean_field)).collect())
         }),
     )?;

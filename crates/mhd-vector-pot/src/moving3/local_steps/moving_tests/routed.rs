@@ -537,16 +537,34 @@ fn synchronized_owner_rows_have_an_independent_dense_action() -> Result<()> {
         assert!(count < sim.geometry().faces().len());
         for &i in ids {
             assert_eq!(
-                words(op.apply_owned_row(support, &stage.rates, &a, i)?),
+                words(op.apply_owned_row(support, &stage.rates, &a, None, i)?),
                 words(expected[i])
             );
         }
-        assert!(op.apply_owned_row(support, &stage.rates, &a, 4).is_err());
         assert!(
-            op.apply_owned_row(support, &stage.rates, &a[1..], 0)
+            op.apply_owned_row(support, &stage.rates, &a, None, 4)
+                .is_err()
+        );
+        assert!(
+            op.apply_owned_row(support, &stage.rates, &a[1..], None, 0)
                 .is_err()
         );
         let reverse: Vec<_> = a.iter().rev().copied().collect();
+        let slots: Vec<_> = (0..a.len()).rev().collect();
+        for &i in ids {
+            assert_eq!(
+                words(op.apply_owned_row(support, &stage.rates, &reverse, Some(&slots), i)?),
+                words(expected[i])
+            );
+            assert!(
+                op.apply_owned_row(support, &stage.rates, &reverse, Some(&slots[1..]), i)
+                    .is_err()
+            );
+            assert!(
+                op.apply_owned_row(support, &stage.rates, &[], Some(&slots), i)
+                    .is_err()
+            );
+        }
         assert_eq!(
             stage
                 .rate(support, &sim.velocity, &reverse)?
