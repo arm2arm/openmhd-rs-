@@ -331,7 +331,7 @@ fn restage(parent: &PeriodicMhd3, velocity: BTreeMap<CellId, Vec3>) -> Result<Pe
 // No geometry or flux gather is required for a change of window. The
 // previous cell owners differentiate their incident polygons at the new
 // velocities. Only common cell rates are published for scheduling.
-fn refresh(
+fn refresh_incident(
     parent: &PeriodicMhd3,
     velocity: BTreeMap<CellId, Vec3>,
     previous: &Previous<'_>,
@@ -513,7 +513,7 @@ pub(super) fn trial(
             |velocity| {
                 let stamp = start.map(|_| Instant::now());
                 let state = match &plan.previous {
-                    Some(cut) => refresh(parent, velocity, cut, plan.layout, team),
+                    Some(cut) => refresh_incident(parent, velocity, cut, plan.layout, team),
                     None => super::super::work::on_team(team, || restage(parent, velocity)),
                 };
                 if let Some(stamp) = stamp {
