@@ -1,5 +1,7 @@
 //! The producer of a Riemann problem need not own either adjacent cell.
 //! Deliver one result per distinct recipient, yet preserve both incidences.
+mod writer;
+
 use super::{FaceRateSample, OperatorMesh3, RawPotentialRate3, Result, Vec3, distributed};
 use mhd_io::{Decoder, Encoder};
 use moving_mesh::parallel::{
@@ -51,11 +53,17 @@ type Row = [f64; 19];
 const SUMMARY: u64 = 0x4d33414700000004;
 const SYNCHRONIZED: u64 = 0x4d33414700000005;
 type PacketResult<T> = std::result::Result<T, String>;
+type CellRate = (RawPotentialRate3, f64, Vec3, f64);
 
 /// Object-safe view, confined to this solver. No communicator enters
 /// a Rayon closure. Layout's local fallback follows the same routing.
 pub(in super::super) trait Transport: Exchange {
     fn local_rank(&self) -> usize;
+    fn writer_values(
+        &self,
+        ids: &[usize],
+        evaluate: &(dyn Fn(usize) -> Result<CellRate> + Send + Sync),
+    ) -> Result<Vec<CellRate>>;
     fn peer_vectors(&self) -> bool;
     fn repeat_peers(
         &self,
@@ -147,6 +155,19 @@ impl<L: Layout> Transport for L {
     fn local_rank(&self) -> usize {
         self.rank()
     }
+    fn writer_values(
+        &self,
+        ids: &[usize],
+        evaluate: &(dyn Fn(usize) -> Result<CellRate> + Send + Sync),
+    ) -> Result<Vec<CellRate>> {
+        self.with_local_team(|| {
+            moving_mesh::parallel::map_indexed(ids.len(), std::num::NonZeroUsize::MIN, |k| {
+                evaluate(ids[k])
+            })
+            .into_iter()
+            .collect::<Result<Vec<_>>>()
+        })?
+    }
     fn predict_gas(
         &self,
         plan: &HaloPlan,
@@ -202,6 +223,7 @@ pub(in super::super) struct Route<'a> {
     pub cells: &'a [usize],
     pub incident: &'a Incident,
     pub lloyd_close: bool,
+    pub writer_cells: Option<&'a [usize]>,
     pub tick: u32,
     pub stencil: Option<&'a super::stencil::Stencil>,
     pub screen: Option<&'a super::super::projection::Partitioned<'a>>,
@@ -313,15 +335,17 @@ impl Route<'_> {
         checked
     }
 
-    /// One clock and diagnostics record per rank. Neither the per-cell
-    /// target nor the cleaning rate is needed by a non-owner.
-    pub(super) fn partial(
+    fn local(
         self,
         ids: &[usize],
         counts: &[Counts],
         evaluate: impl Fn(usize) -> Result<(RawPotentialRate3, f64, Vec3, f64)> + Send + Sync,
-    ) -> Result<(CellRates, f64)> {
+    ) -> Result<CellRates> {
         let local = (|| -> Result<_> {
+            let values = self
+                .writer_cells
+                .map(|_| self.transport.writer_values(ids, &evaluate))
+                .transpose()?;
             let mut rows = CellRates {
                 raw: Vec::with_capacity(ids.len()),
                 chi: Vec::with_capacity(ids.len()),
@@ -330,8 +354,11 @@ impl Route<'_> {
                 counts: Counts::default(),
                 published: Vec::new(),
             };
-            for &i in ids {
-                let (rate, chi, target, bound) = evaluate(i)?;
+            for (k, &i) in ids.iter().enumerate() {
+                let (rate, chi, target, bound) = match &values {
+                    Some(v) => v[k],
+                    None => evaluate(i)?,
+                };
                 let a = rate.combine(rate.transport);
                 let left = self.incident.left(i).len();
                 if !a
@@ -355,7 +382,18 @@ impl Route<'_> {
             Ok(rows)
         })();
         self.transport.agree_bytes(&[u8::from(local.is_ok())])?;
-        let mut rows = local?;
+        local
+    }
+
+    /// One clock and diagnostics record per rank. Neither the per-cell
+    /// target nor the cleaning rate is needed by a non-owner.
+    pub(super) fn partial(
+        self,
+        ids: &[usize],
+        counts: &[Counts],
+        evaluate: impl Fn(usize) -> Result<CellRate> + Send + Sync,
+    ) -> Result<(CellRates, f64)> {
+        let mut rows = self.local(ids, counts, evaluate)?;
         let tick = self.tick;
         let ranks: Vec<_> = (0..self.transport.rank_count().get()).collect();
         let data = self.transport.exchange(&ranks, &|rank| {

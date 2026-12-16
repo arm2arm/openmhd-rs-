@@ -1590,6 +1590,7 @@ impl StageGeometry<'_> {
                 .map(|(k, rate)| sub(sub(rows.target[k], rate), raw_curl[k]))
                 .collect();
             return Ok(Rates {
+                closing: None,
                 timestep_limit,
                 cell_timestep_limits: rows.limits,
                 riemann_solves: rows.counts.solves,
@@ -1617,10 +1618,17 @@ impl StageGeometry<'_> {
         // but the incident fluxes go only to the native witness writer.
         let publish = KEYED && !route.is_some_and(|r| r.lloyd_close);
         let mut collected = None;
+        let mut closing = None;
         if let Some(route) = route {
             let generation = sync.map(|_| {
                 let mut w = mhd_io::Encoder::new();
                 w.bytes(&motion.trajectory_digest());
+                if route.writer_cells.is_some() {
+                    w.usize(route.transport.rank_count().get());
+                    for &owner in route.cells {
+                        w.usize(owner);
+                    }
+                }
                 w.floats(&g.domain().anchor);
                 w.floats(&g.domain().width);
                 for (cell, state) in g.cells().iter().zip(state) {
@@ -1631,7 +1639,7 @@ impl StageGeometry<'_> {
                 }
                 mhd_io::digest(&[&w.finish()])
             });
-            let rows = route.collect::<KEYED>(mesh, &face_rows, generation, &local_counts, |i| {
+            let evaluate = |i| -> Result<_> {
                 let (raw, chi, mut target, bound) = cell_rate(i)?;
                 if let Some(op) = sync {
                     target = sub(
@@ -1640,7 +1648,18 @@ impl StageGeometry<'_> {
                     );
                 }
                 Ok((raw, chi, target, bound))
-            });
+            };
+            let rows = if route.writer_cells.is_some() {
+                let key = generation.ok_or("writer rates require synchronized derivatives")?;
+                route
+                    .on_writer(key, &local_counts, evaluate)
+                    .map(|(rows, summary)| {
+                        closing = Some(summary);
+                        rows
+                    })
+            } else {
+                route.collect::<KEYED>(mesh, &face_rows, generation, &local_counts, evaluate)
+            };
             if sync.is_some() {
                 // A single bad recipient must reject before any peer commits.
                 route.transport.agree_bytes(&[u8::from(rows.is_ok())])?;
@@ -1696,7 +1715,10 @@ impl StageGeometry<'_> {
                 };
                 let (raw, chi, target, timestep_limit, cell_timestep_limits) =
                     if let Some(rows) = collected {
-                        let bound = rows.limits.iter().copied().fold(f64::INFINITY, f64::min);
+                        let bound = closing.as_ref().map_or_else(
+                            || rows.limits.iter().copied().fold(f64::INFINITY, f64::min),
+                            |summary| summary.bounds[0],
+                        );
                         (rows.raw, rows.chi, rows.target, bound, rows.limits)
                     } else {
                         let mut raw = Vec::with_capacity(n);
@@ -1722,6 +1744,9 @@ impl StageGeometry<'_> {
                         )?;
                         (raw, chi, target, timestep_limit, cell_timestep_limits)
                     };
+                if closing.is_some() && raw.is_empty() {
+                    return Ok((raw, chi, Vec::new(), timestep_limit, cell_timestep_limits));
+                }
                 let raw_curl = self.magnetic.field(&self.epoch.support, &raw)?;
                 let defect: Vec<_> = (0..n)
                     .map(|i| {
@@ -1747,6 +1772,7 @@ impl StageGeometry<'_> {
             return Err("invalid MHD timestep limit".into());
         }
         Ok(Rates {
+            closing,
             timestep_limit,
             cell_timestep_limits,
             riemann_solves,

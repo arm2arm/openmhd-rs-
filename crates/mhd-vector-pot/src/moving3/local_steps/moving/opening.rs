@@ -394,6 +394,7 @@ fn refresh_incident(
         incident: &previous.faces,
         tick: 0,
         lloyd_close: true,
+        writer_cells: None,
         stencil: None,
         screen: None,
     };

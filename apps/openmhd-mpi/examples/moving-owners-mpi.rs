@@ -157,6 +157,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--compact-columns needs --stencil-open".into());
     }
     let args = if compact_columns { &args[1..] } else { args };
+    let writer_rates = args.first().is_some_and(|s| s == "--writer-rates");
+    if writer_rates && !compact_columns {
+        return Err("--writer-rates needs --compact-columns".into());
+    }
+    let args = if writer_rates { &args[1..] } else { args };
     let reject = args.first().is_some_and(|s| s == "--reject-window");
     if reject && !local_parent {
         return Err("--reject-window needs owner rollback".into());
@@ -337,7 +342,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         let Driver::Parallel(run) = &mut driver else {
             return Err("--lloyd-close needs MPI".into());
         };
-        let enabled = if compact_columns && problem == "irregular" {
+        let enabled = if writer_rates && problem == "irregular" {
+            run.enable_writer_rates()?
+        } else if compact_columns && problem == "irregular" {
             run.enable_compact_columns()?
         } else if stencil_open && problem == "irregular" {
             run.enable_stencil_open()?
@@ -534,6 +541,22 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         return Err("invalid Lloyd opening incidence".into());
                     }
                     eprintln!("REOPEN {rank} {step} {old} {new} {moved} {total}");
+                }
+                if let Some([own, assembled, total, bytes, meta]) = p.close_rates {
+                    let peers = layout.map_or(0, |l| l.ranks().get() - 1);
+                    if !writer_rates
+                        || !report.event.synchronized
+                        || problem != "irregular"
+                        || own > total
+                        || total != p.cells
+                        || meta != 200 * peers
+                        || (rank == 0
+                            && (assembled != total || bytes != 128 * peers + 64 * (total - own)))
+                        || (rank != 0 && (assembled != 0 || bytes != 0))
+                    {
+                        return Err("invalid Lloyd rate census".into());
+                    }
+                    eprintln!("WRITERRATES {rank} {step} {own} {assembled} {total} {bytes} {meta}");
                 }
                 if let Some([own, imported, total, bytes]) = p.close_fluxes {
                     if !lloyd_close

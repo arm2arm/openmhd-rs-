@@ -42,6 +42,11 @@ enum Fault {
     CompactClock,
     CompactValue,
     CompactMissing,
+    RateOrder,
+    RateTick,
+    RateValue,
+    RateMissing,
+    RateClock,
     CloseChecksum,
     CloseMissing,
     CloseOwner,
@@ -149,6 +154,27 @@ impl Layout for Check<'_> {
                             self.fault.set(Fault::None);
                         }
                     }
+                    fault @ (Fault::RateOrder
+                    | Fault::RateTick
+                    | Fault::RateValue
+                    | Fault::RateMissing) => {
+                        const ROWS: u64 = 0x4d33_5752_0000_0001;
+                        if let Ok(payload) = mhd_io::unseal(&input[i], ROWS) {
+                            let mut body = payload.to_vec();
+                            match fault {
+                                Fault::RateOrder => body[64] ^= 1,
+                                Fault::RateTick => body[8] ^= 1,
+                                // One changed mantissa bit in an otherwise valid block.
+                                Fault::RateValue => body[72] ^= 1,
+                                Fault::RateMissing => {
+                                    body.drain(64..128);
+                                }
+                                _ => unreachable!(),
+                            }
+                            input[i] = mhd_io::seal(ROWS, &body);
+                            self.fault.set(Fault::None);
+                        }
+                    }
                     fault @ (Fault::CloseChecksum
                     | Fault::CloseMissing
                     | Fault::CloseOwner
@@ -240,6 +266,17 @@ impl Layout for Check<'_> {
         // Simulate one bad recipient, after the collective completed.
         if self.rank() == 1 {
             let fault = self.fault.get();
+            const RATE_CLOCK: u64 = 0x4d33_5752_0000_0002;
+            if fault == Fault::RateClock
+                && rows.len() == self.ranks().get()
+                && rows.iter().all(|p| mhd_io::unseal(p, RATE_CLOCK).is_ok())
+            {
+                // A plausible clock change visible to just one remote reader.
+                let mut body = mhd_io::unseal(&rows[0], RATE_CLOCK)?.to_vec();
+                body[80] ^= 1;
+                rows[0] = mhd_io::seal(RATE_CLOCK, &body);
+                self.fault.set(Fault::None);
+            }
             const LIMITS: u64 = 0x4d33_4f50_0000_0001;
             if fault == Fault::OpeningFlow
                 && rows.len() == self.ranks().get()
@@ -638,6 +675,7 @@ fn check_lloyd_close(
     incident: bool,
     stencil: bool,
     compact: bool,
+    writer: bool,
 ) -> Result<()> {
     let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
     let tag = b"lloyd-close-faults";
@@ -646,7 +684,9 @@ fn check_lloyd_close(
             .0
             .distribute_partitioned_gas(layout, None)?
             .with_owner_rollback::<true>()?;
-        let enabled = if compact {
+        let enabled = if writer {
+            run.enable_writer_rates()?
+        } else if compact {
             run.enable_compact_columns()?
         } else if stencil {
             run.enable_stencil_open()?
@@ -678,6 +718,9 @@ fn check_lloyd_close(
             }
         }
         if step.event.synchronized && incident {
+            if p.close_rates.is_some() != writer {
+                return Err("wrong Lloyd rate assembly path".into());
+            }
             held = p.support_faces;
             let ok = p.incident_supports
                 && p.support_faces == p.sweep_faces
@@ -808,6 +851,14 @@ fn check_lloyd_close(
     if run.checkpoint_bytes(tag)? != pending || serial.pending_cells() == 0 {
         return Err("wrong pending Lloyd image".into());
     }
+    let rate_faults = [
+        Fault::RateOrder,
+        Fault::RateTick,
+        Fault::RateValue,
+        Fault::RateMissing,
+        Fault::RateClock,
+    ];
+    let extra = if writer { &rate_faults[..] } else { &[] };
     for fault in [
         Fault::CloseChecksum,
         Fault::CloseMissing,
@@ -815,7 +866,10 @@ fn check_lloyd_close(
         Fault::CloseGeneration,
         Fault::CloseReceipt,
         Fault::CloseWitness,
-    ] {
+    ]
+    .into_iter()
+    .chain(extra.iter().copied())
+    {
         layout.fault.set(fault);
         let rejected = run.advance().is_err();
         let changed = layout.fault.replace(Fault::None) == Fault::None;
@@ -839,6 +893,12 @@ fn check_lloyd_close(
         || run.checkpoint_bytes(tag)? != serial.checkpoint_bytes(tag)?
     {
         return Err("Lloyd retry differs from serial".into());
+    }
+    if writer {
+        println!(
+            "WRITERFAULTS {} order tick value missing clock rollback retry",
+            layout.rank()
+        );
     }
     println!(
         "LLOYDFAULTS {} checksum missing owner generation receipt witness rollback retry",
@@ -1092,7 +1152,12 @@ fn main() {
         .unwrap_or_else(|_| world.abort(2));
     let direct = if matches!(
         case.as_str(),
-        "peers" | "lloyd-close" | "incident-close" | "stencil-open" | "compact-columns"
+        "peers"
+            | "lloyd-close"
+            | "incident-close"
+            | "stencil-open"
+            | "compact-columns"
+            | "writer-rates"
     ) {
         direct.with_peer_halos()
     } else {
@@ -1119,10 +1184,11 @@ fn main() {
             "owner-proofs"=>check_compact(&layout,true,false),
             "local-lloyd"=>check_compact(&layout,true,true),
             "sync-rows" => check_synchronized(&layout),
-            "lloyd-close" if !relays => check_lloyd_close(&layout,false,false,false),
-            "incident-close" if !relays => check_lloyd_close(&layout,true,false,false),
-            "stencil-open" if !relays => check_lloyd_close(&layout,true,true,false),
-            "compact-columns" if !relays => check_lloyd_close(&layout,true,true,true),
+            "lloyd-close" if !relays => check_lloyd_close(&layout,false,false,false,false),
+            "incident-close" if !relays => check_lloyd_close(&layout,true,false,false,false),
+            "stencil-open" if !relays => check_lloyd_close(&layout,true,true,false,false),
+            "writer-rates" if !relays => check_lloyd_close(&layout,true,true,true,true),
+            "compact-columns" if !relays => check_lloyd_close(&layout,true,true,true,false),
             "clip" => check_clipping(&layout),
             "window" => check_opening(&layout),
             "fits" => check_fits(&layout, false, false),
@@ -1130,7 +1196,7 @@ fn main() {
             "potential" => check_fits(&layout, true, true),
             "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns or direct peers".into()),
+            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates or direct peers".into()),
         }
     };
     if let Err(e) = run() {

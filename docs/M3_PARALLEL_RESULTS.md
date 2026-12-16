@@ -231,6 +231,15 @@ payload matched. Gas traffic fell another 4.5%. The single timing
 pair and peak resident memory showed little change. Surface and cell
 records are still replicated, including at the synchronization point.
 
+## Magnetic rates on the restart writer
+
+[The synchronized rate comparison](../benchmarks/m4/moving-bins/owners/scaling/compact/WRITER_RATES.md) kept the full rate vectors
+on one of four ranks. The other ranks used their local timestep bounds.
+The four-rank run received 141,008 fewer bytes at 4³ and 1,214,416
+fewer bytes at 8³ over 16 ticks. All 12 pairs across one and two nodes
+matched their native checkpoints. The shared geometry, synchronized
+gas state and single-writer assembly still limit scaling.
+
 ## Reusing static projection columns
 
 [The compact comparison](../benchmarks/m4/moving-bins/owners/scaling/compact/COMPACT_COLUMNS.md) reuses the accepted

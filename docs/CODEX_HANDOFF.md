@@ -209,6 +209,18 @@ timing pairs matched. The first offline comparison missed the extra
 writer check after migration. Job 5537 verified the corrected accounting
 across 384 tests. All 17 REANA cases matched.
 
+## Magnetic rates at synchronization, 16 December 2026 UTC
+
+[The writer-only rate experiment](../benchmarks/m4/moving-bins/owners/scaling/compact/WRITER_RATES.md) keeps the cell CFL limits
+on their owners and sends synchronized rate blocks to the restart
+writer on irregular mixed Lloyd closes. Keep the closing cut, ordered
+summary hashes, exact timestep extrema and collective rejection.
+Use the ordinary witness only after the writer has both rates and
+fluxes. Job 5602 checked rejection and rollback after migration.
+Jobs 5606, 5607, 5613 and 5614 compared the same executable with
+and without the option. The next scaling step is to remove the
+temporary dense gas or geometry inputs. Keep M3 open.
+
 ## Reusing projection columns, 16 December 2026 UTC
 
 [The compact column path](../benchmarks/m4/moving-bins/owners/scaling/compact/COMPACT_COLUMNS.md) keeps the closing

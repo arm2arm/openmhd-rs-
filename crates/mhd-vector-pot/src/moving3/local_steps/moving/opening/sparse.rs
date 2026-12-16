@@ -177,6 +177,7 @@ impl Local<'_> {
             incident: &previous.faces,
             tick: 0,
             lloyd_close: false,
+            writer_cells: None,
             stencil: None,
             screen: None,
         };

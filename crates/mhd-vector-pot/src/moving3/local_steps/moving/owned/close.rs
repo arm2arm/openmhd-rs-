@@ -84,6 +84,15 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(self.compact_columns)
     }
 
+    /// Send synchronized magnetic rates only to the restart writer on
+    /// irregular mixed Lloyd closes. Keep CFL tests on the cell owners.
+    /// This includes compact columns and preserves their fallback paths.
+    pub fn enable_writer_rates(&mut self) -> Result<bool> {
+        self.layout.agree(b"lloyd-writer-rates-v1")?;
+        self.writer_rates = self.enable_compact_columns()?;
+        Ok(self.writer_rates)
+    }
+
     /// The common clock, geometry and field for independent divergence
     /// diagnostics. No reusable velocity-dependent fluxes leave this view.
     pub fn closed_field(&self) -> Option<(f64, &ValidatedGeometry3, &[Vec3])> {
@@ -199,19 +208,48 @@ impl Parent {
             {
                 return Err("invalid Lloyd close inputs".into());
             }
-            // Include the complete native state and derived prefix (no flux
-            // rows yet), the clock and the actual post-migration owners.
+            // Bind the native state, rate commitment, clock and actual
+            // post-migration owners before collecting the flux blocks.
             let mut cut = Encoder::new();
             cut.usize(size);
             cut.u64(u64::from(tick));
             for &owner in &map.owner {
                 cut.usize(owner);
             }
-            let generation = digest(&[
-                b"lloyd-close-v1",
-                &sim.checkpoint_bytes(&[])?,
-                &cut.finish(),
-            ]);
+            let image = if let Some(rates) = &sim.staged.closing {
+                let n = if rank == WRITER { sim.state.len() } else { 0 };
+                if !work.owner_parent
+                    || sim.epoch.support.support_ordinals().is_none()
+                    || sim.staged.raw.len() != n
+                    || sim.staged.chi.len() != n
+                    || sim.staged.defect.len() != n
+                {
+                    return Err("invalid transient Lloyd rate storage".into());
+                }
+                // The native witness requires all rate and flux rows. Until
+                // the writer has both, agree on their inputs and sealed hashes.
+                let mut prefix = Encoder::new();
+                prefix.bytes(&rates.commitment);
+                prefix.bytes(
+                    &sim.epoch
+                        .magnetic
+                        .rates
+                        .cells_and_faces()
+                        .trajectory_digest(),
+                );
+                prefix.usize(sim.closure.auxiliary.intervals());
+                prefix.floats(&sim.closure.bulk);
+                prefix.float(sim.staged.timestep_limit);
+                for b in &sim.closure.b {
+                    prefix.floats(b);
+                }
+                let key = digest(&[b"lloyd-rate-prefix-v1", &prefix.finish()]);
+                let (header, records) = sim.parent_sections_with_witness(key)?;
+                header.image(&[], &records)
+            } else {
+                sim.checkpoint_bytes(&[])?
+            };
+            let generation = digest(&[b"lloyd-close-v1", &image, &cut.finish()]);
             let rows = set
                 .ordinals
                 .iter()
