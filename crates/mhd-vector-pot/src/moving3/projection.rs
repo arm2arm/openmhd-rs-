@@ -1057,7 +1057,7 @@ mod tests {
                 assert_eq!(team_size(), threads);
                 let threaded = ScreenedCurl::new(&op, InductionCorrection3::Screened).unwrap();
                 assert_eq!(threaded.rows.len(), cached.rows.len());
-                for (actual, expected) in threaded.rows.iter().zip(&cached.rows) {
+                for (actual, expected) in threaded.rows.iter().zip(cached.rows.iter()) {
                     assert!(
                         actual
                             .iter()
