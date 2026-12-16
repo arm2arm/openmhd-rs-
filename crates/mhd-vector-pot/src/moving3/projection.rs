@@ -4,6 +4,9 @@ use mhd_core::cross;
 
 mod columns;
 mod distributed;
+mod retained;
+pub(super) use retained::Retained;
+type Coefficients = Arc<[Vec<(usize, Vec3)>]>;
 mod spectral;
 pub(super) use distributed::Partitioned;
 use spectral::PeriodicScreen;
@@ -15,10 +18,10 @@ pub(super) struct ScreenedCurl {
     // Before the caller thread exchanges off-rank coefficients, an owned
     // assembly cannot be used for either a dense or partitioned solve.
     pending: Option<Vec<BTreeMap<usize, Vec3>>>,
-    rows: Vec<Vec<(usize, Vec3)>>,
+    rows: Coefficients,
     // Keep the copied coefficients next to their source row indices so each
     // transpose action can read a column sequentially in scatter order.
-    transpose: Vec<Vec<(usize, Vec3)>>,
+    transpose: Coefficients,
     volumes: Vec<f64>,
     diagonal: Vec<Vec3>,
     screen_scales: Option<Vec<f64>>,
@@ -153,8 +156,8 @@ impl ScreenedCurl {
                 ),
                 pending: Some(cell_rows),
                 volumes,
-                rows: Vec::new(),
-                transpose: Vec::new(),
+                rows: Arc::default(),
+                transpose: Arc::default(),
                 diagonal: Vec::new(),
                 screen_scales: None,
                 periodic: None,
@@ -261,8 +264,8 @@ impl ScreenedCurl {
         Ok(Self {
             restricted: None,
             pending: None,
-            rows,
-            transpose,
+            rows: rows.into(),
+            transpose: transpose.into(),
             volumes,
             diagonal,
             screen_scales,
@@ -913,7 +916,7 @@ mod tests {
         let (mut screen, defect) = shuffled_uniform_screen();
         // Keep the representative Fourier row but change another row of the
         // actual operator. This simulates a stencil that varies by owner.
-        screen.rows[1][0].1[0] += 1.;
+        Arc::make_mut(&mut screen.rows)[1][0].1[0] += 1.;
         let (fallback, fallback_report) = screen.solve(&defect, 1. / 32.).unwrap();
         assert!(fallback_report.iterations > 0);
 
@@ -1054,7 +1057,7 @@ mod tests {
                 assert_eq!(team_size(), threads);
                 let threaded = ScreenedCurl::new(&op, InductionCorrection3::Screened).unwrap();
                 assert_eq!(threaded.rows.len(), cached.rows.len());
-                for (actual, expected) in threaded.rows.iter().zip(&cached.rows) {
+                for (actual, expected) in threaded.rows.iter().zip(cached.rows.iter()) {
                     assert!(
                         actual
                             .iter()

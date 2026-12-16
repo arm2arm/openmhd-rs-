@@ -954,20 +954,25 @@ fn distributed_kdk_agrees_with_serial_and_discards_a_failed_closing_force() -> R
 
 #[test]
 fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Result<()> {
-    check_closing_cut(false, false)
+    check_closing_cut(false, false, false)
 }
 
 #[test]
 fn owner_parent_matches_every_tick_and_resumes_a_common_clock() -> Result<()> {
-    check_closing_cut(true, false)
+    check_closing_cut(true, false, false)
 }
 
 #[test]
 fn stencil_open_matches_every_tick_and_resumes_a_common_clock() -> Result<()> {
-    check_closing_cut(true, true)
+    check_closing_cut(true, true, false)
 }
 
-fn check_closing_cut(owner_parent: bool, stencil_open: bool) -> Result<()> {
+#[test]
+fn compact_columns_resume_a_common_clock_after_exact_mixed_reopen() -> Result<()> {
+    check_closing_cut(true, true, true)
+}
+
+fn check_closing_cut(owner_parent: bool, stencil_open: bool, compact: bool) -> Result<()> {
     use parallel::layout::LocalLayout;
     let layout = LocalLayout(NonZeroUsize::MIN);
     let dt = 2_f64.powi(-20);
@@ -988,7 +993,9 @@ fn check_closing_cut(owner_parent: bool, stencil_open: bool) -> Result<()> {
         .0
         .distribute_partitioned_gas(&layout, None)?
         .with_owner_rollback::<true>()?;
-    if stencil_open {
+    if compact {
+        assert!(run.enable_compact_columns()?);
+    } else if stencil_open {
         assert!(run.enable_stencil_open()?);
     } else if owner_parent {
         assert!(run.enable_owner_parent()?);
@@ -1008,6 +1015,16 @@ fn check_closing_cut(owner_parent: bool, stencil_open: bool) -> Result<()> {
             p.parent_exchange,
             (owner_parent && !stencil_open && p.reopened_faces.is_some()).then_some([64, 64, 0])
         );
+        assert_eq!(
+            p.opening_matrix.is_some(),
+            stencil_open && p.reopened_faces.is_some()
+        );
+        if let Some([cached, rows, cols, remote, peers, sent, received, bytes]) = p.opening_matrix {
+            assert_eq!(cached, usize::from(compact));
+            assert_eq!(rows, cols);
+            assert!(rows > 0);
+            assert_eq!([remote, peers, sent, received, bytes], [0; 5]);
+        }
         assert_eq!(
             p.opening_rows,
             (stencil_open && p.reopened_faces.is_some()).then_some([64, 64, 64, 64, 0])
@@ -1035,7 +1052,9 @@ fn check_closing_cut(owner_parent: bool, stencil_open: bool) -> Result<()> {
                 assert_eq!(b, serial.synchronized().field());
                 assert_eq!(run.accepted_storage().unwrap()[..2], [64, 64]);
                 run.rollback_window()?;
-                if stencil_open {
+                if compact {
+                    assert!(run.enable_compact_columns()?);
+                } else if stencil_open {
                     assert!(run.enable_stencil_open()?);
                 } else {
                     assert!(run.enable_owner_parent()?);

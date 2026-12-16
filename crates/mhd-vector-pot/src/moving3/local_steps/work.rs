@@ -16,6 +16,10 @@ pub struct MovingProfile3 {
     /// Global, owned, gas (with ghosts), potential (with ghosts) and
     /// received clock bytes at the last distributed opening attempt.
     pub opening_rows: Option<[usize; 5]>,
+    /// Reused operator flag, row and transpose entries, remote entries,
+    /// remote sources, sent and received coefficients and received bytes.
+    /// The subsequent drift has a separate column_exchange counter.
+    pub opening_matrix: Option<[usize; 8]>,
     /// Canonical fluxes contributed, received from other ranks, global
     /// face count, and incoming sealed block bytes at a Lloyd close.
     pub close_fluxes: Option<[usize; 4]>,
@@ -137,6 +141,7 @@ pub(super) struct Work<'a> {
     pub replay_planes: bool,
     pub owner_parent: bool,
     pub stencil_open: bool,
+    pub compact_columns: bool,
     pub owner_columns: bool,
     pub incident_supports: bool,
     pub team: Option<&'a parallel::RankTeam>,
