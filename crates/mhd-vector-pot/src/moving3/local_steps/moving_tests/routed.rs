@@ -602,8 +602,8 @@ fn synchronized_owner_rows_have_an_independent_dense_action() -> Result<()> {
                 assert_eq!(partial.mesh().incidences(i), mesh.incidences(i));
             }
         }
-        let [rows, links, slots, _, restored] = partial.mesh().incidence_storage();
-        assert_eq!((rows, links, restored), (donors.len(), slots, 0));
+        let [rows, links, capacity, _, restored] = partial.mesh().incidence_storage();
+        assert_eq!((rows, links, restored), (donors.len(), capacity, 0));
         assert_eq!(partial.moment_count(), count);
         assert!(partial.closing_keys(ids)?.matches(full, false));
         assert!(partial.closing_keys(&[4]).is_err());
