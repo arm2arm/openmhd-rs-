@@ -875,8 +875,18 @@ struct StageUpdate<'a> {
     origin: AuxiliaryOrigin3,
 }
 
+/// Only present between a mixed Lloyd synchronization and owner retention.
+/// Cell bounds remain in owner order. Only the writer has the full vectors.
+#[derive(Clone)]
+struct ClosingRates {
+    bounds: [f64; 2],
+    commitment: [u8; 32],
+    inventory: [usize; 5],
+}
+
 #[derive(Clone)]
 struct Rates {
+    closing: Option<ClosingRates>,
     raw: Vec<Vec3>,
     chi: Vec<f64>,
     defect: Vec<Vec3>,

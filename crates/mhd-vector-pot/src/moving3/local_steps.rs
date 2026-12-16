@@ -643,6 +643,7 @@ impl Hierarchy {
                     cells: &m.owner,
                     incident: set,
                     lloyd_close: sync_rows && work.lloyd_close,
+                    writer_cells: None,
                     tick,
                     stencil: None,
                     screen: None,
@@ -1077,6 +1078,15 @@ impl Hierarchy {
         let stencil = prediction.as_ref().map(|(s, _, _)| s);
         if let Some(r) = &mut route {
             r.stencil = stencil;
+            if r.lloyd_close && work.writer_rates {
+                let ready = work.owner_parent
+                    && epoch.support.support_ordinals().is_some()
+                    && epoch.magnetic.synchronized_rows().is_some();
+                r.transport.agree_bytes(&[u8::from(ready)])?;
+                if ready {
+                    r.writer_cells = Some(&local.ok_or("no Lloyd cell owners")?.global);
+                }
+            }
         }
         let field = if planned {
             None
@@ -1272,6 +1282,10 @@ impl Hierarchy {
                 p.flux = split - begin;
                 p.induction = split.elapsed();
             }
+            if let Some(r) = route.filter(|r| r.writer_cells.is_some()) {
+                // A failed curl on the writer must also stop its peers.
+                r.transport.agree_bytes(&[u8::from(rates.is_ok())])?;
+            }
             Some(rates?)
         } else {
             None
@@ -1280,9 +1294,22 @@ impl Hierarchy {
         let mut projection_residual = 0.;
         if let Some(rates) = &rates {
             let mut cfl = true;
-            for (k, &bound) in rates.cell_timestep_limits.iter().enumerate() {
-                let i = system.as_ref().map_or(k, |p| p.global(k));
-                cfl &= self.elapsed(cell_stride(i))? <= bound;
+            if let Some(closing) = &rates.closing {
+                let r = route.ok_or("missing Lloyd rate route")?;
+                let ids = r.writer_cells.ok_or("missing Lloyd rate owners")?;
+                cfl = ids.len() == rates.cell_timestep_limits.len();
+                for (&i, &bound) in ids.iter().zip(&rates.cell_timestep_limits) {
+                    cfl &= self.elapsed(cell_stride(i)).is_ok_and(|dt| dt <= bound);
+                }
+                r.transport.agree_bytes(&[u8::from(cfl)])?;
+                if let Some(p) = &mut work.profile {
+                    p.close_rates = Some(closing.inventory);
+                }
+            } else {
+                for (k, &bound) in rates.cell_timestep_limits.iter().enumerate() {
+                    let i = system.as_ref().map_or(k, |p| p.global(k));
+                    cfl &= self.elapsed(cell_stride(i))? <= bound;
+                }
             }
             if let Some(system) = &system {
                 system.check(cfl)?;

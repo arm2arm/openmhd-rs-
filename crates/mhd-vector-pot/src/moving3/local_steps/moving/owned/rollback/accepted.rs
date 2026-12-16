@@ -132,7 +132,10 @@ impl Parent {
         snapshot.accepted = Some(Box::new(Accepted {
             reuse,
             seed: opening::Seed::from(&*sim),
-            cfl: macro_cfl_limit(sim.staged.cell_timestep_limits.iter().copied()),
+            cfl: sim.staged.closing.as_ref().map_or_else(
+                || macro_cfl_limit(sim.staged.cell_timestep_limits.iter().copied()),
+                |rates| macro_cfl_limit(rates.bounds.into_iter()),
+            ),
             field: sim.closure.b,
             owners,
             expected: hashes,

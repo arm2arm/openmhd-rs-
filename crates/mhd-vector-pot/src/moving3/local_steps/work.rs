@@ -23,6 +23,9 @@ pub struct MovingProfile3 {
     /// Canonical fluxes contributed, received from other ranks, global
     /// face count, and incoming sealed block bytes at a Lloyd close.
     pub close_fluxes: Option<[usize; 4]>,
+    /// Owned rate rows, rows assembled here, global cells, incoming sealed
+    /// rate bytes and incoming summary bytes, excluding transport framing.
+    pub close_rates: Option<[usize; 5]>,
     /// Velocity selection, including Lloyd tessellations, excluding restaging.
     pub motion: Duration,
     /// Velocity-dependent operators and fluid rates at the unchanged sites.
@@ -142,6 +145,7 @@ pub(super) struct Work<'a> {
     pub owner_parent: bool,
     pub stencil_open: bool,
     pub compact_columns: bool,
+    pub writer_rates: bool,
     pub owner_columns: bool,
     pub incident_supports: bool,
     pub team: Option<&'a parallel::RankTeam>,
