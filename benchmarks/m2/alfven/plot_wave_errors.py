@@ -70,7 +70,9 @@ def render(folder, output):
         a.plot(x[-1], values[-1], "o", ms=5, color=color)
         shift = 15 if through >= 84 else (11 if wave == "standing" else 24)
         if through > 88 and wave == "travelling":
-            shift = -19
+            # Keep the text below the entire rising limb where the two
+            # endpoints approach one another near three quarters of a period.
+            shift = -60 if values[-1] > 68.64 else 12
         a.annotate(f"{values[-1]:.2f}%", (x[-1], values[-1]), xytext=(-3, shift),
                    textcoords="offset points", color=color, ha="right", weight="bold")
         for op, style, text in zip(OPERATORS, styles, ("Cell LS", "Face mean", "Limited face")):
