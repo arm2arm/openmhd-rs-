@@ -2913,3 +2913,13 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **23:17:35 · Codex (user, in this session, approximate UTC)**
 
 > show progress of all devs
+
+## 2026-12-16
+
+**11:39:44 · Codex (user decision, in this session, approximate UTC)**
+
+> nnewl2 is down we are repairing... use reana for CI
+
+**11:46:14 · Codex (user, in this session, approximate UTC)**
+
+> there are so many green pul requests why they are not merged? [https://github.com/arm2arm/openmhd-rs-/pulls](https://github.com/arm2arm/openmhd-rs-/pulls)
