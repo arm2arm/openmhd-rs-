@@ -952,55 +952,72 @@ fn distributed_kdk_agrees_with_serial_and_discards_a_failed_closing_force() -> R
     Ok(())
 }
 
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+enum ClosingCut {
+    Incident,
+    Parent,
+    Stencil,
+    Columns,
+    Writer,
+    Gas,
+    Matrix,
+    Field,
+    Inputs,
+}
 #[test]
 fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Result<()> {
-    check_closing_cut(false, false, false, false, false, false, false)
+    check_closing_cut(ClosingCut::Incident)
 }
 
 #[test]
 fn owner_parent_matches_every_tick_and_resumes_a_common_clock() -> Result<()> {
-    check_closing_cut(true, false, false, false, false, false, false)
+    check_closing_cut(ClosingCut::Parent)
 }
 
 #[test]
 fn stencil_open_matches_every_tick_and_resumes_a_common_clock() -> Result<()> {
-    check_closing_cut(true, true, false, false, false, false, false)
+    check_closing_cut(ClosingCut::Stencil)
 }
 
 #[test]
 fn compact_columns_resume_a_common_clock_after_exact_mixed_reopen() -> Result<()> {
-    check_closing_cut(true, true, true, false, false, false, false)
+    check_closing_cut(ClosingCut::Columns)
 }
 
 #[test]
 fn writer_rates_match_serial_clocks_reopen_and_resume_common() -> Result<()> {
-    check_closing_cut(true, true, true, true, false, false, false)
+    check_closing_cut(ClosingCut::Writer)
 }
 
 #[test]
 fn owner_gas_close_matches_serial_clocks_and_common_transition() -> Result<()> {
-    check_closing_cut(true, true, true, true, true, false, false)
+    check_closing_cut(ClosingCut::Gas)
 }
 
 #[test]
 fn closing_matrix_matches_serial_clocks_and_common_transition() -> Result<()> {
-    check_closing_cut(true, true, true, true, true, true, false)
+    check_closing_cut(ClosingCut::Matrix)
 }
 
 #[test]
 fn closing_field_matches_serial_and_collects_only_on_request() -> Result<()> {
-    check_closing_cut(true, true, true, true, true, true, true)
+    check_closing_cut(ClosingCut::Field)
 }
 
-fn check_closing_cut(
-    owner_parent: bool,
-    stencil_open: bool,
-    compact: bool,
-    writer: bool,
-    owner_gas: bool,
-    close_matrix: bool,
-    close_field: bool,
-) -> Result<()> {
+#[test]
+fn split_inputs_match_serial_clocks_restart_and_common_transition() -> Result<()> {
+    check_closing_cut(ClosingCut::Inputs)
+}
+
+fn check_closing_cut(cut: ClosingCut) -> Result<()> {
+    let owner_parent = cut >= ClosingCut::Parent;
+    let stencil_open = cut >= ClosingCut::Stencil;
+    let compact = cut >= ClosingCut::Columns;
+    let writer = cut >= ClosingCut::Writer;
+    let owner_gas = cut >= ClosingCut::Gas;
+    let close_matrix = cut >= ClosingCut::Matrix;
+    let close_field = cut >= ClosingCut::Field;
+    let inputs = cut == ClosingCut::Inputs;
     use parallel::layout::LocalLayout;
     let layout = LocalLayout(NonZeroUsize::MIN);
     let dt = 2_f64.powi(-20);
@@ -1021,7 +1038,9 @@ fn check_closing_cut(
         .0
         .distribute_partitioned_gas(&layout, None)?
         .with_owner_rollback::<true>()?;
-    if close_field {
+    if inputs {
+        assert!(run.enable_owner_close_inputs()?);
+    } else if close_field {
         assert!(run.enable_owner_close_field()?);
     } else if close_matrix {
         assert!(run.enable_owner_close_matrix()?);
@@ -1057,6 +1076,10 @@ fn check_closing_cut(
             assert!(p.matrix_rows > 0);
             assert_eq!(p.matrix_rows, p.matrix_columns);
         }
+        assert_eq!(
+            p.magnetic_inputs,
+            (inputs && (step.event.synchronized || p.opening_rows.is_some())).then_some([64; 7])
+        );
         let partitioned = close_field && step.event.synchronized;
         assert_eq!(p.close_field, partitioned.then_some([64; 5]));
         assert_eq!(run.closed_field_storage(), partitioned.then_some([64, 64]));
@@ -1110,7 +1133,9 @@ fn check_closing_cut(
                 assert_eq!(b, serial.synchronized().field());
                 assert_eq!(run.accepted_storage().unwrap()[..2], [64, 64]);
                 run.rollback_window()?;
-                if close_field {
+                if inputs {
+                    assert!(run.enable_owner_close_inputs()?);
+                } else if close_field {
                     assert!(run.enable_owner_close_field()?);
                 } else if close_matrix {
                     assert!(run.enable_owner_close_matrix()?);

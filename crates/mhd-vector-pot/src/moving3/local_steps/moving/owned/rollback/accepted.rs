@@ -141,18 +141,7 @@ impl Parent {
             )
         };
         let reuse = if work.stencil_open {
-            let reuse = agree(
-                layout,
-                opening::Reuse::new(
-                    &sim,
-                    map,
-                    layout,
-                    rank,
-                    work.compact_columns,
-                    work.gas_halo,
-                    work.field_key.is_some(),
-                ),
-            )?;
+            let reuse = agree(layout, opening::Reuse::new(&sim, map, layout, rank, work))?;
             layout.agree_bytes(&[u8::from(reuse.is_some())])?;
             reuse
         } else {

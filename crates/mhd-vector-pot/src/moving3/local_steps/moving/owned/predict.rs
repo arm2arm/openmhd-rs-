@@ -1,6 +1,7 @@
 //! Mixed-window gas and magnetic predictors. Only the synchronized parent
 //! requires every field on every rank in the potential halo mode.
 mod gas;
+mod inputs;
 mod mean;
 mod potential;
 mod synchronized;
@@ -368,7 +369,7 @@ impl CellMap {
                 shadow.push(CellState3 {
                     conserved,
                     potential: stencil.a[stencil.potential_slot(i)],
-                    phi: stencil.phi[stencil.potential_slot(i)][0],
+                    phi: stencil.phi[stencil.scalar_slot(i)][0],
                 });
             }
             Ok((shadow, gas))
@@ -410,36 +411,26 @@ impl CellMap {
         reuse: &opening::Reuse,
     ) -> Result<(Stencil, Vec<CellState3>, Closure)> {
         let (mut stencil, plan) = agreed(layout, Stencil::build(epoch, &self.owner, layout))?;
-        self.predict_potential(
-            layout,
-            epoch.magnetic.samples(),
-            &plan,
-            0,
-            cells,
-            &mut stencil,
-        )?;
+        if reuse.owner_inputs {
+            self.receive_inputs(layout, epoch.magnetic.samples(), &plan, cells, &mut stencil)?;
+        } else {
+            self.predict_potential(
+                layout,
+                epoch.magnetic.samples(),
+                &plan,
+                0,
+                cells,
+                &mut stencil,
+            )?;
+        }
         let b: Vec<_> = if reuse.owner_field {
             field::reopen(self, layout, &plan, field)?
         } else {
             stencil.gas.iter().map(|&i| field[i]).collect()
         };
         let (state, gas) = self.gas_halo(layout, &plan, 0, cells, epoch, model, &stencil, &b)?;
-        let mut w = Encoder::new();
-        for i in 0..self.owner.len() {
-            let k = stencil.potential_slot(i);
-            if k != usize::MAX {
-                w.usize(i);
-                w.floats(&stencil.a[k]);
-                w.float(stencil.phi[k][0]);
-                if plan.wanted(i, layout.local_rank()) {
-                    w.floats(&state[stencil.slot(i)].conserved);
-                    if reuse.owner_field {
-                        w.floats(&b[stencil.slot(i)]);
-                    }
-                }
-            }
-        }
-        let valid = mhd_io::digest(&[&w.finish()]) == reuse.halo;
+        let valid = inputs::opening_digest(&stencil, &state, reuse.owner_field.then_some(&b), None)
+            == reuse.halo;
         layout.agree_bytes(&[u8::from(valid)])?;
         if !valid {
             return Err("changed Lloyd opening halo".into());

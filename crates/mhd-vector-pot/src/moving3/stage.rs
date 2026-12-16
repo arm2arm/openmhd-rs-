@@ -320,7 +320,7 @@ impl CellFits {
         i: usize,
         relative: Vec3,
         a: &(impl std::ops::Index<usize, Output = Vec3> + ?Sized),
-        a_lim: &[[Vec3; 3]],
+        a_lim: &(impl std::ops::Index<usize, Output = [Vec3; 3]> + ?Sized),
     ) -> Result<Vec3> {
         self.fit_face_transport(mesh, i, relative, |donor, _| {
             std::array::from_fn(|k| {
@@ -335,7 +335,7 @@ impl CellFits {
         i: usize,
         relative: Vec3,
         a: &(impl std::ops::Index<usize, Output = Vec3> + ?Sized),
-        limited: &[[Vec3; 3]],
+        limited: &(impl std::ops::Index<usize, Output = [Vec3; 3]> + ?Sized),
     ) -> Result<Vec3> {
         let weights = self.directional_weights(relative);
         let mut transport = [0.; 3];
@@ -653,7 +653,7 @@ pub(super) fn limited_on_faces<const N: usize>(
     mesh: &OperatorMesh3,
     i: usize,
     values: &(impl std::ops::Index<usize, Output = [f64; N]> + ?Sized),
-    grad: &[[Vec3; N]],
+    grad: &(impl std::ops::Index<usize, Output = [Vec3; N]> + ?Sized),
     smooth: bool,
     resolved: Option<&[bool]>,
 ) -> [Vec3; N] {
@@ -941,9 +941,12 @@ impl StageGeometry<'_> {
         let mesh = op.mesh();
         let n = mesh.cells().len();
         let subset = route.and_then(|r| r.stencil);
+        let inputs = subset.and_then(|s| s.inputs.as_ref());
         let owner_close = KEYED
             && route.is_some_and(|r| r.lloyd_close && r.writer_cells.is_some())
-            && subset.is_some_and(|s| s.closing_key.is_some() && s.potential_slots.is_none())
+            && subset.is_some_and(|s| {
+                s.closing_key.is_some() && s.potential_slots.is_some() == inputs.is_some()
+            })
             && self.magnetic.synchronized_rows().is_some();
         if subset.is_some()
             && ((KEYED && !owner_close) || dual_energy.is_some() || active_faces.is_some())
@@ -998,7 +1001,8 @@ impl StageGeometry<'_> {
         };
         let slots = subset.and_then(|s| s.potential_slots.as_deref());
         let av = stencil::MagneticRows(a, slots);
-        let scalar = stencil::MagneticRows(phi, slots);
+        let scalar =
+            stencil::MagneticRows(phi, inputs.map(|s| s.scalar_slots.as_slice()).or(slots));
         let limiter_faces = self.epoch.gas_limiter_faces.as_deref();
         let q_lim = if subset.is_some() || (self.epoch.lines.is_some() && face_traces.is_some()) {
             None
@@ -1011,7 +1015,29 @@ impl StageGeometry<'_> {
                 limited_on_faces(mesh, i, &q, &q_grad, false, limiter_faces)
             }))
         };
-        let (a_grad, phi_grad) = if let Some(ids) = op.targets() {
+        let (a_grad, phi_grad) = if let Some(cut) = inputs {
+            let r = route.ok_or("missing magnetic input route")?;
+            let slopes = (|| -> Result<(Vec<_>, Vec<_>)> {
+                let targets = r.writer_cells.or_else(|| r.screen.map(|s| s.indices));
+                if targets != Some(cut.owned.as_slice())
+                    || slots.is_none()
+                    || induction_transport == InductionTransport3::LowDissipationPoint
+                {
+                    return Err("unmatched compact magnetic targets".into());
+                }
+                let a = parallel::map(cut.slopes.len(), |k| gradients(op.fit(cut.slopes[k])?, &av))
+                    .into_iter()
+                    .collect::<Result<Vec<_>>>()?;
+                let phi = parallel::map(cut.owned.len(), |k| {
+                    gradients(op.fit(cut.owned[k])?, &scalar).map(|v| v[0])
+                })
+                .into_iter()
+                .collect::<Result<Vec<_>>>()?;
+                Ok((a, phi))
+            })();
+            r.transport.agree_bytes(&[u8::from(slopes.is_ok())])?;
+            slopes?
+        } else if let Some(ids) = op.targets() {
             let r = route.ok_or("local fits require routed rates")?;
             let slopes = (|| -> Result<(Vec<_>, Vec<_>)> {
                 if r.screen.is_none_or(|s| ids != s.indices)
@@ -1046,6 +1072,11 @@ impl StageGeometry<'_> {
                 .collect::<Result<_>>()?;
             (a_grad, phi_grad)
         };
+        let slope_slots = inputs.map(|s| stencil::index(n, &s.slopes));
+        let phi_slots = inputs.map(|s| stencil::index(n, &s.owned));
+        let donor_slots = inputs.map(|s| stencil::index(n, &s.donors));
+        let a_grad = stencil::MagneticRows(&a_grad, slope_slots.as_deref());
+        let phi_grad = stencil::MagneticRows(&phi_grad, phi_slots.as_deref());
         // Dual energy: the entropy function A = (∫ρA dV)/m of each cell and its
         // gradient, limited like the gas primitives on the same faces.
         let entropy = dual_energy.map(|(s, _)| s);
@@ -1083,7 +1114,8 @@ impl StageGeometry<'_> {
         let donor = match induction_transport {
             InductionTransport3::LinearUpwind | InductionTransport3::DirectionalUpwind => {
                 let resolved = self.epoch.potential_limiter_faces();
-                Donor::Linear(parallel::map(n, |i| {
+                Donor::Linear(parallel::map(inputs.map_or(n, |s| s.donors.len()), |k| {
+                    let i = inputs.map_or(k, |s| s.donors[k]);
                     if op.donor(i) {
                         limited_on_faces(mesh, i, &av, &a_grad, true, resolved)
                     } else {
@@ -1507,11 +1539,21 @@ impl StageGeometry<'_> {
                 Donor::Linear(limited)
                     if induction_transport == InductionTransport3::DirectionalUpwind =>
                 {
-                    fit.directional_potential_transport(mesh, i, relative, &av, limited)?
+                    fit.directional_potential_transport(
+                        mesh,
+                        i,
+                        relative,
+                        &av,
+                        &stencil::MagneticRows(limited, donor_slots.as_deref()),
+                    )?
                 }
-                Donor::Linear(limited) => {
-                    fit.potential_transport(mesh, i, relative, &av, limited)?
-                }
+                Donor::Linear(limited) => fit.potential_transport(
+                    mesh,
+                    i,
+                    relative,
+                    &av,
+                    &stencil::MagneticRows(limited, donor_slots.as_deref()),
+                )?,
                 Donor::CompactPoint(jets) => fit.quadratic_potential_transport(
                     mesh,
                     i,
@@ -1639,12 +1681,21 @@ impl StageGeometry<'_> {
                 w.floats(&g.domain().anchor);
                 w.floats(&g.domain().width);
                 if let Some(key) = subset.and_then(|s| s.closing_key) {
-                    w.bytes(b"owner-gas-close-v1");
-                    w.bytes(&key);
-                    for (i, cell) in g.cells().iter().enumerate() {
-                        w.floats(&cell.generator.position);
-                        w.floats(&av[i]);
-                        w.float(scalar[i][0]);
+                    if inputs.is_some() {
+                        // Producer hashes already bind every A and phi in cell order.
+                        w.bytes(b"owner-close-inputs-v1");
+                        w.bytes(&key);
+                        for cell in g.cells() {
+                            w.floats(&cell.generator.position);
+                        }
+                    } else {
+                        w.bytes(b"owner-gas-close-v1");
+                        w.bytes(&key);
+                        for (i, cell) in g.cells().iter().enumerate() {
+                            w.floats(&cell.generator.position);
+                            w.floats(&av[i]);
+                            w.float(scalar[i][0]);
+                        }
                     }
                 } else {
                     for (cell, state) in g.cells().iter().zip(state) {
@@ -1661,7 +1712,7 @@ impl StageGeometry<'_> {
                 if let Some(op) = sync {
                     target = sub(
                         target,
-                        op.apply_owned_row(&self.epoch.support, &self.magnetic.rates, a, i)?,
+                        op.apply_owned_row(&self.epoch.support, &self.magnetic.rates, a, slots, i)?,
                     );
                 }
                 Ok((raw, chi, target, bound))

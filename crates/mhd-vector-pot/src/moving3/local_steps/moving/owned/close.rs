@@ -120,6 +120,14 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(self.owner_close_field)
     }
 
+    /// Route A and phi to their own stencils at a mixed close and
+    /// reopening. Requires the owner-held field and restricted projection.
+    pub fn enable_owner_close_inputs(&mut self) -> Result<bool> {
+        self.layout.agree(b"lloyd-owner-close-inputs-v1")?;
+        self.owner_close_inputs = self.enable_owner_close_field()?;
+        Ok(self.owner_close_inputs)
+    }
+
     /// Number of global and resident magnetic rows for the distributed close.
     pub fn closed_field_storage(&self) -> Option<[usize; 2]> {
         if self.run.active.is_some() {
