@@ -564,7 +564,7 @@ fn synchronized_owner_rows_have_an_independent_dense_action() -> Result<()> {
             })
             .collect::<Vec<_>>();
         let full = stage.samples();
-        let partial = SharedFaceCurl3::for_cells(
+        let mut partial = SharedFaceCurl3::for_cells(
             full.mesh().clone(),
             sim.geometry(),
             full,
@@ -573,6 +573,37 @@ fn synchronized_owner_rows_have_an_independent_dense_action() -> Result<()> {
             Some(&incident),
             true,
         )?;
+        // Derive the donor and slope sets from the dense reference.
+        // An idle rank retains no rows, even for a global slope query.
+        let mesh = full.mesh();
+        let expand = |cells: &[usize]| -> Vec<usize> {
+            (0..mesh.cells().len())
+                .filter(|&i| {
+                    cells.contains(&i)
+                        || mesh.incidences(i).iter().any(|&(j, forward)| {
+                            let face = &mesh.faces()[j];
+                            cells.contains(&if forward {
+                                face.right.unwrap()
+                            } else {
+                                face.left
+                            })
+                        })
+                })
+                .collect()
+        };
+        let donors = expand(ids);
+        let slopes = expand(&donors);
+        assert!(partial.retain_transport_incidences(&[usize::MAX]).is_err());
+        assert!(partial.retain_transport_incidences(&[0, 0]).is_err());
+        partial.retain_transport_incidences(&[])?;
+        for i in 0..mesh.cells().len() {
+            assert_eq!(partial.needs_slope(i), slopes.contains(&i));
+            if donors.contains(&i) {
+                assert_eq!(partial.mesh().incidences(i), mesh.incidences(i));
+            }
+        }
+        let [rows, links, slots, _, restored] = partial.mesh().incidence_storage();
+        assert_eq!((rows, links, restored), (donors.len(), slots, 0));
         assert_eq!(partial.moment_count(), count);
         assert!(partial.closing_keys(ids)?.matches(full, false));
         assert!(partial.closing_keys(&[4]).is_err());

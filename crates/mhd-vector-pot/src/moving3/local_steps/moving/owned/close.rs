@@ -179,6 +179,18 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(enabled)
     }
 
+    /// After assembling a restricted curl and exchanging its transpose,
+    /// retain operator adjacency only for donors and gas trace endpoints.
+    /// Full steps retain the original dense operator.
+    pub fn enable_transport_adjacency(&mut self) -> Result<bool> {
+        self.layout.agree(b"lloyd-transport-adjacency-v1")?;
+        let enabled = self.enable_owner_incidences()?;
+        if enabled {
+            self.closing_samples = ClosingSamples::TransportAdjacency;
+        }
+        Ok(enabled)
+    }
+
     /// Number of global and resident magnetic rows for the distributed close.
     pub fn closed_field_storage(&self) -> Option<[usize; 2]> {
         if self.run.active.is_some() {

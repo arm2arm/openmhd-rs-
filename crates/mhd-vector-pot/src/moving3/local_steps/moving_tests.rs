@@ -967,6 +967,7 @@ enum ClosingCut {
     Tensors,
     RankMetrics,
     OwnerIncidences,
+    TransportAdjacency,
 }
 #[test]
 fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Result<()> {
@@ -1031,6 +1032,11 @@ fn rank_drift_blocks_preserve_mixed_and_common_clocks() -> Result<()> {
 #[test]
 fn owner_incidences_preserve_mixed_and_common_clocks() -> Result<()> {
     check_closing_cut(ClosingCut::OwnerIncidences)
+}
+
+#[test]
+fn transport_adjacency_preserves_mixed_reopen_and_common_clocks() -> Result<()> {
+    check_closing_cut(ClosingCut::TransportAdjacency)
 }
 
 // Each cut starts from its own restored parent. Only the serial expectations
@@ -1127,6 +1133,7 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
         ClosingCut::Tensors => run.enable_owner_close_tensors(),
         ClosingCut::RankMetrics => run.enable_rank_drift_metrics(),
         ClosingCut::OwnerIncidences => run.enable_owner_incidences(),
+        ClosingCut::TransportAdjacency => run.enable_transport_adjacency(),
     };
     assert!(enable(&mut run)?);
     let mut windows = 0;
@@ -1138,6 +1145,17 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
             p.drift_assembly.as_ref().and_then(|a| a.metric_blocks),
             (cut >= ClosingCut::RankMetrics).then_some([1, 0, 0, 0])
         );
+        if cut == ClosingCut::TransportAdjacency {
+            let [cells, sides, slots, _, restored] = p.operator_incidences.unwrap();
+            assert_eq!(cells, p.cells);
+            assert_eq!(sides, 2 * p.sweep_global);
+            assert_eq!(slots, sides);
+            assert_eq!(restored, 0);
+            assert_eq!(p.opening_rows.is_some(), p.reopened_incidences.is_some());
+            if let Some([rows, _, _, _, fallback]) = p.reopened_incidences {
+                assert_eq!((rows, fallback), (cells, 0));
+            }
+        }
         assert!(p.incident_supports);
         assert_eq!(p.support_faces, p.sweep_faces);
         assert_eq!(run.checkpoint_bytes(tag)?, expected.image);

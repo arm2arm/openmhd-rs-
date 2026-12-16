@@ -167,7 +167,20 @@ impl RoutedGeometry {
         let plan = part
             .screen
             .motion_plan(route.cells, layout.rank_count().get());
-        layout.agree_bytes(&[u8::from(plan.is_ok())])?;
+        // The transpose keys above still visit remote rows. After that
+        // exchange the predictor only reads donors and trace endpoints.
+        let compact = work.closing_samples == ClosingSamples::TransportAdjacency;
+        let retained = if compact {
+            part.field.retain_transport_incidences(&part.traces)
+        } else {
+            Ok(())
+        };
+        layout.agree_bytes(&[
+            u8::from(plan.is_ok()),
+            u8::from(compact),
+            u8::from(retained.is_ok()),
+        ])?;
+        retained?;
         let plan = plan?;
         let proof = if owners.synchronized {
             let check = ClosingProof::prepare(&part, &plan, &columns, support, route, time);

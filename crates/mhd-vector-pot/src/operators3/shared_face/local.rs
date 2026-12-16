@@ -97,6 +97,7 @@ pub(super) struct Cut {
     parent: Arc<StencilKeys3>,
     slots: Vec<usize>,
     donors: Vec<bool>,
+    slopes: Vec<bool>,
     targets: Vec<usize>,
     // Canonical ordinals for the retained surface moments. The limiter
     // needs extra fits but never integrates those neighbours' faces.
@@ -171,7 +172,8 @@ impl SharedFaceCurl3 {
         // Raw transport uses both face donors. Their smooth limiter
         // also reads the slopes of each donor's own neighbours.
         let donors = expand(&owned)?;
-        let mut keep = expand(&donors)?;
+        let slopes = expand(&donors)?;
+        let mut keep = slopes.clone();
         for &i in traces {
             keep[i] = true;
         }
@@ -246,6 +248,7 @@ impl SharedFaceCurl3 {
                 parent: Arc::clone(parent),
                 slots,
                 donors,
+                slopes,
                 targets: ids.to_vec(),
                 moment_faces,
                 owner_columns,
@@ -307,15 +310,31 @@ impl SharedFaceCurl3 {
 
     /// A smooth-limited donor also reads its face neighbours' slopes.
     pub(crate) fn needs_slope(&self, i: usize) -> bool {
-        self.donor(i)
-            || self.mesh.incidences(i).iter().any(|&(j, forward)| {
-                let face = &self.mesh.faces()[j];
-                if forward {
-                    face.right.is_some_and(|r| self.donor(r))
-                } else {
-                    self.donor(face.left)
-                }
-            })
+        self.cut.as_ref().is_none_or(|cut| cut.slopes[i])
+    }
+
+    /// The quadratic and transpose searches are complete. Limiting needs
+    /// the first ring of each magnetic donor and each assigned gas trace.
+    /// The wider slope mask was frozen independently before the fit.
+    pub(crate) fn retain_transport_incidences(
+        &mut self,
+        traces: &[usize],
+    ) -> Result<(), FitError3> {
+        let cut = self
+            .cut
+            .as_ref()
+            .filter(|cut| cut.owner_columns)
+            .ok_or(FitError3::InvalidSample)?;
+        let mut keep = cut.donors.clone();
+        if traces.windows(2).any(|p| p[0] >= p[1])
+            || traces.iter().any(|&i| self.local_fit(i).is_none())
+        {
+            return Err(FitError3::InvalidSample);
+        }
+        for &i in traces {
+            keep[i] = true;
+        }
+        self.mesh.retain_incidences(&keep)
     }
 
     pub(crate) fn full_fits(&self) -> Result<&[MeshFit3], FitError3> {
