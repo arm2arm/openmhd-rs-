@@ -664,6 +664,28 @@ impl Hierarchy {
             let start = work.start();
             let elapsed = self.elapsed(tick)?;
             let origin = sim.origin()?;
+            // Decide the producer cut before clipping. At a synchronized
+            // endpoint it is usable only if the restricted geometry survives
+            // the volume/FFT check below. A dense retry always ignores it.
+            let closing_cut = if work.owner_close_matrix
+                && sync_rows
+                && work.owner_gas_close
+                && work.compact_columns
+                && work.lloyd_close
+                && sim.dual.is_none()
+            {
+                let t = route
+                    .as_ref()
+                    .ok_or("missing closing matrix route")?
+                    .transport;
+                Some(FacePartition {
+                    rank: t.local_rank(),
+                    size: t.rank_count(),
+                    curve: t.rank_curve(),
+                })
+            } else {
+                None
+            };
             let targets = if owned_metric {
                 let assembly = match transport {
                     Some((layout, Delivery::Assembly | Delivery::Clipped)) => Some(FacePartition {
@@ -719,7 +741,10 @@ impl Hierarchy {
                 let distributed = work.owner_lloyd && !origin.cartesian && topological;
                 // Only routed columns and motion avoid the remote tensors.
                 // Keep the original metric path when a full motion table is needed.
-                let flux = targets.and_then(|m| m.assembly).filter(|_| {
+                let producer = targets.and_then(|m| m.assembly).or_else(|| {
+                    closing_cut.filter(|_| work.closing_samples == ClosingSamples::LocalTensors)
+                });
+                let flux = producer.filter(|_| {
                     incident_cut
                         && distributed
                         && work.owner_columns
@@ -803,31 +828,15 @@ impl Hierarchy {
                     p.local_clips = local.map_or(0, |m| m.global.len());
                 }
             });
-            // The diagnostic geometry and the common-clock fallback still
-            // need the complete face metrics. Restrict the curl operator
-            // only after the actual closing owners and supports are known.
             let mut targets = targets;
-            let local_close = work.owner_close_matrix
-                && sync_rows
-                && work.owner_gas_close
-                && work.compact_columns
-                && work.lloyd_close
-                && sim.dual.is_none()
-                && support.support_ordinals().is_some();
-            if local_close {
-                let t = route
-                    .as_ref()
-                    .ok_or("missing closing matrix route")?
-                    .transport;
+            let closing_cut = closing_cut.filter(|_| support.support_ordinals().is_some());
+            if let Some(partition) = closing_cut {
                 let cut = targets.as_mut().ok_or("missing closing matrix owners")?;
-                cut.assembly = Some(FacePartition {
-                    rank: t.local_rank(),
-                    size: t.rank_count(),
-                    curve: t.rank_curve(),
-                });
+                cut.assembly = Some(partition);
                 cut.local_linear = true;
             }
-            let local_curl = local_close && work.closing_samples == ClosingSamples::LocalCurl;
+            let local_close = closing_cut.is_some();
+            let local_curl = local_close && work.closing_samples.local_curl();
             let ready = if work.owner_columns && work.owner_lloyd && (!sync_rows || local_curl) {
                 let route = route.as_ref().ok_or("missing motion route")?;
                 let routed = support.support_ordinals().is_some()

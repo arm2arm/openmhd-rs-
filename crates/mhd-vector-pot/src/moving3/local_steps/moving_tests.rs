@@ -964,6 +964,7 @@ enum ClosingCut {
     Field,
     Inputs,
     Curl,
+    Tensors,
 }
 #[test]
 fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Result<()> {
@@ -1015,6 +1016,11 @@ fn closing_curl_matches_every_tick_and_resumes_a_common_clock() -> Result<()> {
     check_closing_cut(ClosingCut::Curl)
 }
 
+#[test]
+fn closing_tensors_reopen_and_rebuild_a_common_clock() -> Result<()> {
+    check_closing_cut(ClosingCut::Tensors)
+}
+
 fn check_closing_cut(cut: ClosingCut) -> Result<()> {
     let owner_parent = cut >= ClosingCut::Parent;
     let stencil_open = cut >= ClosingCut::Stencil;
@@ -1024,7 +1030,8 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
     let close_matrix = cut >= ClosingCut::Matrix;
     let close_field = cut >= ClosingCut::Field;
     let inputs = cut >= ClosingCut::Inputs;
-    let curl = cut == ClosingCut::Curl;
+    let curl = cut >= ClosingCut::Curl;
+    let tensors = cut == ClosingCut::Tensors;
     use parallel::layout::LocalLayout;
     let layout = LocalLayout(NonZeroUsize::MIN);
     let dt = 2_f64.powi(-20);
@@ -1045,7 +1052,9 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
         .0
         .distribute_partitioned_gas(&layout, None)?
         .with_owner_rollback::<true>()?;
-    if curl {
+    if tensors {
+        assert!(run.enable_owner_close_tensors()?);
+    } else if curl {
         assert!(run.enable_owner_close_curl()?);
     } else if inputs {
         assert!(run.enable_owner_close_inputs()?);
@@ -1092,6 +1101,8 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
         assert_eq!(p.close_curl.is_some(), curl && step.event.synchronized);
         if let Some([global, stored, sent, received]) = p.close_curl {
             assert!(p.local_fits && p.synchronized_rows);
+            let stock = p.drift_assembly.as_ref().unwrap().flux_moments;
+            assert_eq!(stock, tensors.then_some([p.sweep_global, 0, 0, 0]));
             assert!(p.motion_rows.is_some());
             assert_eq!(global, stored);
             assert!(global > 64);
@@ -1150,7 +1161,9 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
                 assert_eq!(b, serial.synchronized().field());
                 assert_eq!(run.accepted_storage().unwrap()[..2], [64, 64]);
                 run.rollback_window()?;
-                if curl {
+                if tensors {
+                    assert!(run.enable_owner_close_tensors()?);
+                } else if curl {
                     assert!(run.enable_owner_close_curl()?);
                 } else if inputs {
                     assert!(run.enable_owner_close_inputs()?);

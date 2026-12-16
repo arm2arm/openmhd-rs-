@@ -187,6 +187,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--owner-close-curl needs --owner-close-inputs".into());
     }
     let args = if close_curl { &args[1..] } else { args };
+    let close_tensors = args.first().is_some_and(|s| s == "--owner-close-tensors");
+    if close_tensors && !close_curl {
+        return Err("--owner-close-tensors needs --owner-close-curl".into());
+    }
+    let args = if close_tensors { &args[1..] } else { args };
     let reject = args.first().is_some_and(|s| s == "--reject-window");
     if reject && !local_parent {
         return Err("--reject-window needs owner rollback".into());
@@ -367,7 +372,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         let Driver::Parallel(run) = &mut driver else {
             return Err("--lloyd-close needs MPI".into());
         };
-        let enabled = if close_curl && problem == "irregular" {
+        let enabled = if close_tensors && problem == "irregular" {
+            run.enable_owner_close_tensors()?
+        } else if close_curl && problem == "irregular" {
             run.enable_owner_close_curl()?
         } else if close_inputs && problem == "irregular" {
             run.enable_owner_close_inputs()?
@@ -803,7 +810,16 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                             "REVIEWS {rank} {step} {tiles} {checked} {reviews} {proofs} {acks} {traffic}"
                         );
                     }
+                    if report.event.synchronized
+                        && p.close_curl.is_some()
+                        && a.flux_moments.is_some() != close_tensors
+                    {
+                        return Err("wrong synchronized tensor route".into());
+                    }
                     if let Some([kept, sent, received, bytes]) = a.flux_moments {
+                        if kept != a.incident_faces + received || kept > p.sweep_global {
+                            return Err("invalid face tensor coverage".into());
+                        }
                         eprintln!("TENSORS {rank} {step} {kept} {sent} {received} {bytes}");
                     }
                 }
