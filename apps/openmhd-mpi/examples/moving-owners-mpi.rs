@@ -217,6 +217,17 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
     } else {
         args
     };
+    let reader = args
+        .first()
+        .and_then(|s| s.strip_prefix("--restart-reader="))
+        .map(str::parse::<usize>)
+        .transpose()?;
+    let time_serial = args.first().is_some_and(|s| s == "--time-serial-restart");
+    let args = if reader.is_some() || time_serial {
+        &args[1..]
+    } else {
+        args
+    };
     let reject = args.first().is_some_and(|s| s == "--reject-window");
     if reject && !local_parent {
         return Err("--reject-window needs owner rollback".into());
@@ -330,7 +341,7 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         }
         scaling::cpu(layout.map_or(0, Layout::rank))?;
     }
-    let (n, end) = if wide_gas {
+    let (n, end): (usize, f64) = if wide_gas {
         (8, 2_f64.powi(-23))
     } else if problem == "irregular" {
         (4, 2_f64.powi(-19))
@@ -340,16 +351,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
     let windows = if variant.is_some() { 4 } else { 2 };
     let key = format!("moving-owners-v1/{problem}/{mode}/{n}/{windows}");
     let key = key.as_bytes();
-    let run = if source == "new" {
-        let initial = if mode == "switch" { "mixed" } else { mode };
-        fixture::start(problem, initial, n, end, windows, [0.; 3])?
-    } else {
-        let (run, meta) = MovingSteps3::from_checkpoint(&fs::read(source)?)?;
-        if meta != key || run.pending_cells() == 0 {
-            return Err("wrong pending owner checkpoint".into());
-        }
-        run
-    };
+    if (reader.is_some() || time_serial) && (source == "new" || layout.is_none()) {
+        return Err("restart options require an MPI run with a pending checkpoint".into());
+    }
     let rank = layout.map_or(0, Layout::rank);
     let next_caps = || {
         (0..n.pow(3))
@@ -361,83 +365,138 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
     };
     // Only the assembly control uses replicated drift tessellation.
     let assembly = assembly && !clip;
-    let mut driver: Driver<'_, LOCAL> = match layout {
-        Some(l) if predictions => Driver::parallel(
-            run.distribute_assembly_work(l, policy.ok_or("missing work policy")?)?,
-        )?,
-        Some(l) if assembly => Driver::parallel(run.distribute_assembly(l, policy)?)?,
-        Some(l) if split_gas => Driver::parallel(run.distribute_partitioned_gas(l, policy)?)?,
-        Some(l) if split_mean => Driver::parallel(run.distribute_partitioned_mean(l, policy)?)?,
-        Some(l) if owner_lloyd => Driver::parallel(run.distribute_owner_lloyd(l, policy)?)?,
-        Some(l) if owner_columns => Driver::parallel(run.distribute_owner_columns(l, policy)?)?,
-        Some(l) if incident_supports => {
-            Driver::parallel(run.distribute_incident_supports(l, policy)?)?
+    let configure = |run: MovingSteps3| -> Result<Driver<'_, LOCAL>> {
+        let mut driver: Driver<'_, LOCAL> = match layout {
+            Some(l) if predictions => Driver::parallel(
+                run.distribute_assembly_work(l, policy.ok_or("missing work policy")?)?,
+            )?,
+            Some(l) if assembly => Driver::parallel(run.distribute_assembly(l, policy)?)?,
+            Some(l) if split_gas => Driver::parallel(run.distribute_partitioned_gas(l, policy)?)?,
+            Some(l) if split_mean => Driver::parallel(run.distribute_partitioned_mean(l, policy)?)?,
+            Some(l) if owner_lloyd => Driver::parallel(run.distribute_owner_lloyd(l, policy)?)?,
+            Some(l) if owner_columns => Driver::parallel(run.distribute_owner_columns(l, policy)?)?,
+            Some(l) if incident_supports => {
+                Driver::parallel(run.distribute_incident_supports(l, policy)?)?
+            }
+            Some(l) if local_sweeps => Driver::parallel(run.distribute_local_sweeps(l, policy)?)?,
+            Some(l) if local_lloyd => Driver::parallel(run.distribute_local_lloyd(l, policy)?)?,
+            Some(l) if owner_proofs => Driver::parallel(run.distribute_owner_proofs(l, policy)?)?,
+            Some(l) if compact_lloyd => Driver::parallel(run.distribute_compact_lloyd(l, policy)?)?,
+            Some(l) if sync_rows => Driver::parallel(run.distribute_synchronized_rows(l, policy)?)?,
+            Some(l) if potential => Driver::parallel(run.distribute_potential_halo(l, policy)?)?,
+            Some(l) if local_linear => Driver::parallel(run.distribute_linear_fits(l, policy)?)?,
+            Some(l) if local_fits => Driver::parallel(run.distribute_fits(l, policy)?)?,
+            Some(l) if window_owners => Driver::parallel(run.distribute_window(l, policy)?)?,
+            Some(l) if clip => Driver::parallel(run.distribute_clipped(l, policy)?)?,
+            Some(l) if metric => Driver::parallel(run.distribute_metric(l, policy)?)?,
+            Some(l) if projection => Driver::parallel(run.distribute_projection(l, policy)?)?,
+            Some(l) if stencils => Driver::parallel(run.distribute_stencils(l, policy)?)?,
+            Some(l) if routed => Driver::parallel(run.distribute_routed(l, policy)?)?,
+            Some(l) => Driver::parallel(match policy {
+                Some(p) => run.distribute_balanced(l, p)?,
+                None => run.distribute(l)?,
+            })?,
+            None => Driver::Serial(Box::new(run)),
+        };
+        if lloyd_close {
+            let Driver::Parallel(run) = &mut driver else {
+                return Err("--lloyd-close needs MPI".into());
+            };
+            let enabled = if first_ring && problem == "irregular" {
+                run.enable_first_ring_keys()?
+            } else if sparse_setup && problem == "irregular" {
+                run.enable_sparse_setup()?
+            } else if transport_adjacency && problem == "irregular" {
+                run.enable_transport_adjacency()?
+            } else if owner_incidences && problem == "irregular" {
+                run.enable_owner_incidences()?
+            } else if rank_metrics && problem == "irregular" {
+                run.enable_rank_drift_metrics()?
+            } else if close_tensors && problem == "irregular" {
+                run.enable_owner_close_tensors()?
+            } else if close_curl && problem == "irregular" {
+                run.enable_owner_close_curl()?
+            } else if close_inputs && problem == "irregular" {
+                run.enable_owner_close_inputs()?
+            } else if close_field && problem == "irregular" {
+                run.enable_owner_close_field()?
+            } else if close_matrix && problem == "irregular" {
+                run.enable_owner_close_matrix()?
+            } else if owner_gas && problem == "irregular" {
+                run.enable_owner_gas_close()?
+            } else if writer_rates && problem == "irregular" {
+                run.enable_writer_rates()?
+            } else if compact_columns && problem == "irregular" {
+                run.enable_compact_columns()?
+            } else if stencil_open && problem == "irregular" {
+                run.enable_stencil_open()?
+            } else if owner_parent && problem == "irregular" {
+                run.enable_owner_parent()?
+            } else if replay_planes {
+                run.enable_plane_replay()?
+            } else if incident_close {
+                run.enable_incident_close()?
+            } else {
+                run.enable_lloyd_close()?
+            };
+            if enabled != (problem != "wave") {
+                return Err("wrong Lloyd closure selection".into());
+            }
         }
-        Some(l) if local_sweeps => Driver::parallel(run.distribute_local_sweeps(l, policy)?)?,
-        Some(l) if local_lloyd => Driver::parallel(run.distribute_local_lloyd(l, policy)?)?,
-        Some(l) if owner_proofs => Driver::parallel(run.distribute_owner_proofs(l, policy)?)?,
-        Some(l) if compact_lloyd => Driver::parallel(run.distribute_compact_lloyd(l, policy)?)?,
-        Some(l) if sync_rows => Driver::parallel(run.distribute_synchronized_rows(l, policy)?)?,
-        Some(l) if potential => Driver::parallel(run.distribute_potential_halo(l, policy)?)?,
-        Some(l) if local_linear => Driver::parallel(run.distribute_linear_fits(l, policy)?)?,
-        Some(l) if local_fits => Driver::parallel(run.distribute_fits(l, policy)?)?,
-        Some(l) if window_owners => Driver::parallel(run.distribute_window(l, policy)?)?,
-        Some(l) if clip => Driver::parallel(run.distribute_clipped(l, policy)?)?,
-        Some(l) if metric => Driver::parallel(run.distribute_metric(l, policy)?)?,
-        Some(l) if projection => Driver::parallel(run.distribute_projection(l, policy)?)?,
-        Some(l) if stencils => Driver::parallel(run.distribute_stencils(l, policy)?)?,
-        Some(l) if routed => Driver::parallel(run.distribute_routed(l, policy)?)?,
-        Some(l) => Driver::parallel(match policy {
-            Some(p) => run.distribute_balanced(l, p)?,
-            None => run.distribute(l)?,
-        })?,
-        None => Driver::Serial(Box::new(run)),
+        Ok(driver)
     };
-    if lloyd_close {
-        let Driver::Parallel(run) = &mut driver else {
-            return Err("--lloyd-close needs MPI".into());
-        };
-        let enabled = if first_ring && problem == "irregular" {
-            run.enable_first_ring_keys()?
-        } else if sparse_setup && problem == "irregular" {
-            run.enable_sparse_setup()?
-        } else if transport_adjacency && problem == "irregular" {
-            run.enable_transport_adjacency()?
-        } else if owner_incidences && problem == "irregular" {
-            run.enable_owner_incidences()?
-        } else if rank_metrics && problem == "irregular" {
-            run.enable_rank_drift_metrics()?
-        } else if close_tensors && problem == "irregular" {
-            run.enable_owner_close_tensors()?
-        } else if close_curl && problem == "irregular" {
-            run.enable_owner_close_curl()?
-        } else if close_inputs && problem == "irregular" {
-            run.enable_owner_close_inputs()?
-        } else if close_field && problem == "irregular" {
-            run.enable_owner_close_field()?
-        } else if close_matrix && problem == "irregular" {
-            run.enable_owner_close_matrix()?
-        } else if owner_gas && problem == "irregular" {
-            run.enable_owner_gas_close()?
-        } else if writer_rates && problem == "irregular" {
-            run.enable_writer_rates()?
-        } else if compact_columns && problem == "irregular" {
-            run.enable_compact_columns()?
-        } else if stencil_open && problem == "irregular" {
-            run.enable_stencil_open()?
-        } else if owner_parent && problem == "irregular" {
-            run.enable_owner_parent()?
-        } else if replay_planes {
-            run.enable_plane_replay()?
-        } else if incident_close {
-            run.enable_incident_close()?
-        } else {
-            run.enable_lloyd_close()?
-        };
-        if enabled != (problem != "wave") {
-            return Err("wrong Lloyd closure selection".into());
+    let mut driver = if let (Some(reader), Some(l)) = (reader, layout) {
+        use mhd_parallel::reduction::Reductions;
+        let (run, meta, profile) = DistributedMovingSteps3::from_checkpoint_on_rank(
+            l,
+            reader,
+            || Ok(fs::read(source)?),
+            |parent| match configure(parent)? {
+                Driver::Parallel(session) => Ok(*session),
+                Driver::Serial(_) => Err("expected distributed restart".into()),
+            },
+            Some(&l.team),
+        )?;
+        let [pending] = l.sum_words([run.local_pending_cells() as i64]);
+        if meta != key || pending <= 0 {
+            return Err("wrong pending owner checkpoint".into());
         }
-    }
+        eprintln!(
+            "RESTART {rank} {reader} {} {} {} {} {} {} {} {}",
+            profile.ticks,
+            profile.parent_bytes,
+            profile.clock_bytes,
+            profile.read.as_nanos(),
+            profile.parent.as_nanos(),
+            profile.setup.as_nanos(),
+            profile.replay.as_nanos(),
+            profile.verify.as_nanos()
+        );
+        Driver::Parallel(Box::new(run))
+    } else {
+        let start = Instant::now();
+        let run = if source == "new" {
+            let initial = if mode == "switch" { "mixed" } else { mode };
+            fixture::start(problem, initial, n, end, windows, [0.; 3])?
+        } else {
+            let (run, meta) = MovingSteps3::from_checkpoint(&fs::read(source)?)?;
+            if meta != key || run.pending_cells() == 0 {
+                return Err("wrong pending owner checkpoint".into());
+            }
+            run
+        };
+        let restored = start.elapsed();
+        let setup = Instant::now();
+        let driver = configure(run)?;
+        if time_serial {
+            eprintln!(
+                "SERIAL_RESTART {rank} {} {}",
+                restored.as_nanos(),
+                setup.elapsed().as_nanos()
+            );
+        }
+        driver
+    };
     if mode == "switch" && variant == Some("retain") && source == "new" && stop == "end" {
         if let Driver::Parallel(run) = &mut driver {
             let before = run.checkpoint_bytes(key)?;

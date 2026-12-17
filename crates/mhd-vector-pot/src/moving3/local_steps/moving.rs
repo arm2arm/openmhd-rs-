@@ -11,7 +11,9 @@ pub use coupling::{MovingAdvance3, MovingKdk3, MovingKick3};
 use mhd_io::{Decoder, Encoder, seal, unseal};
 pub(super) use owned::CellMap;
 use owned::Parent;
-pub use owned::{BalancePolicy3, BalanceReport3, DistributedMovingSteps3, Migration3};
+pub use owned::{
+    BalancePolicy3, BalanceReport3, DistributedMovingSteps3, Migration3, MovingRestartProfile3,
+};
 
 pub(super) const FORMAT: u64 = 0x4d34_4d56_0000_0001;
 
@@ -455,55 +457,5 @@ impl MovingSteps3 {
             w.bytes(&witness.finish());
         }
         Ok(seal(FORMAT, &w.finish()))
-    }
-
-    /// At most 15 ticks are replayed. Compare every stored register and
-    /// measure before exposing an in-flight state, even for a resealed file.
-    pub fn from_checkpoint(bytes: &[u8]) -> Result<(Self, Vec<u8>)> {
-        let mut r = Decoder::new(unseal(bytes, FORMAT)?);
-        let (sim, metadata) = PeriodicMhd3::from_checkpoint(r.bytes()?)?;
-        let end = r.float()?;
-        let cap = r.float()?;
-        let budget = r.usize()?;
-        let motion = match r.u64()? {
-            0 => MeshMotion3::Prescribed,
-            tag @ (1 | 2) => {
-                let config = LloydConfig3 {
-                    iterations: r.usize()?,
-                    sound_speed_fraction: if r.boolean()? { Some(r.float()?) } else { None },
-                };
-                if tag == 1 {
-                    MeshMotion3::Fluid(config)
-                } else {
-                    MeshMotion3::Planes(config)
-                }
-            }
-            _ => return Err("unknown moving checkpoint rule".into()),
-        };
-        let mut local = Self::new(sim, motion, end, cap, budget)?;
-        let caps = (0..local.cell_caps.len())
-            .map(|_| r.float())
-            .collect::<std::result::Result<_, _>>()?;
-        local = local.with_cell_step_caps(caps)?;
-        let ticks = if r.boolean()? {
-            let count = r.u64()?;
-            if !(1..(1 << (MAX_BIN + 1))).contains(&count) {
-                return Err("invalid moving checkpoint tick".into());
-            }
-            r.bytes()?;
-            count
-        } else {
-            0
-        };
-        r.finish()?;
-        for _ in 0..ticks {
-            if local.advance()?.event.synchronized {
-                return Err("moving replay crossed synchronization".into());
-            }
-        }
-        if local.checkpoint_bytes(&metadata)? != bytes {
-            return Err("moving checkpoint disagrees with replay".into());
-        }
-        Ok((local, metadata))
     }
 }

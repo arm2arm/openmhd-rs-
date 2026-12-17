@@ -21,7 +21,12 @@ The [Slurm schedule](M5_GEOMETRY_RELEASE.md) ran all ten release-scale
 geometry cases twice. Ordinary CI verifies the archived outputs.
 The [owner-local moving MHD checks](../benchmarks/m4/moving-bins/owners/README.md)
 and [sparse face and checkpoint comparisons](../benchmarks/m4/moving-bins/owners/halo/README.md)
-extend M3. See also the [M5 methods and limitations register](CORE_SOLVER_LIMITS.md).
+extend M3. The [distributed restart](../benchmarks/m3/restart/README.md)
+also reproduced all 14 remaining updates after switching between
+eight and 96 ranks in either direction. On 96 ranks, the median
+elapsed time to resume and finish the 8³ gas test fell from 125.46
+to 26.09 s. The accepted geometry remains replicated.
+See also the [M5 methods and limitations register](CORE_SOLVER_LIMITS.md).
 The [constant-gauge and magnetic-mean review](../tests/reference/m2c_oblique_wave/b01-gauge-w92-20261216/README.md)
 covers 552 frame windows through 71.875% of the period. The [moving-cell comparison](../benchmarks/m4/moving-bins/owners/scaling/evolved/README.md)
 resolves the 32³ geometric stop and compares all ten short wave runs

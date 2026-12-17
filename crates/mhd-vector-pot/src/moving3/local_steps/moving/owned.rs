@@ -9,6 +9,7 @@ mod field;
 mod history;
 mod output;
 mod predict;
+mod restart;
 mod rollback;
 use balance::Charge;
 pub(super) use balance::Placement;
@@ -18,6 +19,7 @@ use parallel::{
     layout::{Exchange, Layout},
     partition::{Partition, Site},
 };
+pub use restart::MovingRestartProfile3;
 pub(super) use rollback::Parent;
 use stage::routing::{Delivery, Incident, Transport};
 

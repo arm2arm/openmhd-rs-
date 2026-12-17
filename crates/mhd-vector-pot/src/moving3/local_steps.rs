@@ -7,7 +7,7 @@ mod work;
 use moving::CellMap;
 pub use moving::{
     AdaptiveSteps3, BalancePolicy3, BalanceReport3, DistributedMovingSteps3, Migration3,
-    MovingAdvance3, MovingEvent3, MovingKdk3, MovingKick3, MovingSteps3,
+    MovingAdvance3, MovingEvent3, MovingKdk3, MovingKick3, MovingRestartProfile3, MovingSteps3,
 };
 pub use work::MovingProfile3;
 use work::{ClosingSamples, Work};

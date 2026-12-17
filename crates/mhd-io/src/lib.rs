@@ -76,6 +76,10 @@ impl<'a> Decoder<'a> {
         self.offset = end;
         Ok(bytes)
     }
+    /// The exact prefix already parsed, including any length fields.
+    pub fn consumed(&self) -> &'a [u8] {
+        &self.data[..self.offset]
+    }
     pub fn finish(self) -> Result<(), String> {
         if self.offset == self.data.len() {
             Ok(())
@@ -229,7 +233,9 @@ mod tests {
         for x in [0., -0., f64::INFINITY, 1e-300, f64::from_bits(1)] {
             assert_eq!(r.float().unwrap().to_bits(), x.to_bits());
         }
+        assert_eq!(r.consumed(), &unseal(&bytes, 1).unwrap()[..40]);
         assert_eq!(r.string().unwrap(), "restart");
+        assert_eq!(r.consumed(), unseal(&bytes, 1).unwrap());
         r.finish().unwrap();
         for n in 0..bytes.len() {
             assert!(unseal(&bytes[..n], 1).is_err());

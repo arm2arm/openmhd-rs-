@@ -1157,6 +1157,82 @@ fn closing_reference() -> Result<ClosingReference> {
     })
 }
 
+static REFERENCE: std::sync::LazyLock<ClosingReference> =
+    std::sync::LazyLock::new(|| closing_reference().expect("serial closing reference"));
+
+#[test]
+fn collective_restart_rebuilds_pending_rows_and_rolls_back() -> Result<()> {
+    use parallel::layout::LocalLayout;
+    let layout = LocalLayout(NonZeroUsize::MIN);
+    let team = parallel::RankTeam::new(NonZeroUsize::new(2).unwrap())?;
+    let restore = |image: &[u8]| {
+        DistributedMovingSteps3::from_checkpoint_on_rank(
+            &layout,
+            0,
+            || Ok(image.to_vec()),
+            |parent| {
+                let mut run = parent
+                    .distribute_partitioned_gas(&layout, None)?
+                    .with_owner_rollback::<true>()?;
+                assert!(run.enable_first_ring_keys()?);
+                Ok(run)
+            },
+            Some(&team),
+        )
+    };
+    let (fresh, tag, info) = restore(&REFERENCE.initial)?;
+    assert_eq!(tag, CLOSE_TAG);
+    assert_eq!(info.ticks, 0);
+    assert_eq!(fresh.checkpoint_bytes(&tag)?, REFERENCE.initial);
+    let pending = &REFERENCE.mixed[1].image;
+    let (mut resumed, meta, info) = restore(pending)?;
+    assert_eq!(info.ticks, 2);
+    assert!(info.parent_bytes + info.clock_bytes < pending.len());
+    assert_eq!(meta, CLOSE_TAG);
+    assert!(resumed.local_pending_cells() > 0);
+    assert_eq!(resumed.checkpoint_bytes(&meta)?, *pending);
+    assert_eq!(resumed.advance()?, REFERENCE.mixed[2].step);
+    assert_eq!(resumed.checkpoint_bytes(&meta)?, REFERENCE.mixed[2].image);
+    resumed.rollback_window()?;
+    assert_eq!(resumed.local_pending_cells(), 0);
+    assert_eq!(resumed.checkpoint_bytes(&meta)?, REFERENCE.initial);
+    Ok(())
+}
+
+#[test]
+fn collective_restart_rejects_bad_reader_and_resealed_witness() -> Result<()> {
+    use parallel::layout::LocalLayout;
+    let layout = LocalLayout(NonZeroUsize::MIN);
+    let restore = |reader: usize, bytes: Option<Vec<u8>>| {
+        DistributedMovingSteps3::from_checkpoint_on_rank(
+            &layout,
+            reader,
+            || {
+                assert_eq!(reader, 0);
+                bytes.ok_or_else(|| "read failed".into())
+            },
+            |parent| parent.distribute(&layout),
+            None,
+        )
+    };
+    assert!(restore(1, None).is_err());
+    assert!(restore(0, None).is_err());
+    let saved = &REFERENCE.mixed[1].image;
+    assert!(restore(0, Some(saved[1..].to_vec())).is_err());
+    let mut payload = mhd_io::unseal(saved, moving::FORMAT)?.to_vec();
+    *payload.last_mut().unwrap() ^= 1;
+    let rejected = restore(0, Some(mhd_io::seal(moving::FORMAT, &payload)));
+    assert!(
+        matches!(rejected, Err(e) if e.to_string().contains("disagrees with distributed replay"))
+    );
+    payload.push(0);
+    assert!(restore(0, Some(mhd_io::seal(moving::FORMAT, &payload))).is_err());
+    let (mut good, tag, _) = restore(0, Some(saved.clone()))?;
+    assert_eq!(good.advance()?, REFERENCE.mixed[2].step);
+    assert_eq!(good.checkpoint_bytes(&tag)?, REFERENCE.mixed[2].image);
+    Ok(())
+}
+
 fn check_closing_cut(cut: ClosingCut) -> Result<()> {
     let owner_parent = cut >= ClosingCut::Parent;
     let stencil_open = cut >= ClosingCut::Stencil;
@@ -1169,8 +1245,6 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
     let curl = cut >= ClosingCut::Curl;
     let tensors = cut >= ClosingCut::Tensors;
     use parallel::layout::LocalLayout;
-    static REFERENCE: std::sync::LazyLock<ClosingReference> =
-        std::sync::LazyLock::new(|| closing_reference().expect("serial closing reference"));
     let layout = LocalLayout(NonZeroUsize::MIN);
     let tag = CLOSE_TAG;
     let (parent, metadata) = MovingSteps3::from_checkpoint(&REFERENCE.initial)?;
