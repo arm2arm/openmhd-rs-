@@ -188,7 +188,8 @@ impl SharedFaceCurl3 {
         let rows = fits
             .iter()
             .zip(self.mesh.cells())
-            .map(|(fit, cell)| {
+            .enumerate()
+            .map(|(i, (fit, cell))| {
                 let mut row = Row {
                     extent: None,
                     center: cell.id,
@@ -208,7 +209,7 @@ impl SharedFaceCurl3 {
                     return Err(FitError3::InvalidSample);
                 }
                 if first_ring {
-                    row.restrict(fit)?;
+                    row.restrict(i)?;
                 }
                 Ok(row)
             })
@@ -613,6 +614,21 @@ mod tests {
                 assert_eq!(bits(&fresh), bits(expected));
             }
             assert!(graph.matches(&dense, false));
+            let converted = parent.first_ring()?;
+            assert!(converted.matches(&dense, false));
+            assert_eq!(converted.key_storage(), graph.key_storage());
+            assert!(Arc::ptr_eq(&converted, &converted.first_ring()?));
+            // An error in an indirect image must not disappear on conversion.
+            let mut corrupted = full.stencil_keys()?;
+            let row = &mut Arc::get_mut(&mut corrupted).unwrap().rows[0];
+            let j = (0..row.owners.len())
+                .find(|&k| !row.direct.contains(&(k as u8)))
+                .unwrap();
+            let Images::Short(images) = &mut row.images else {
+                panic!("short offsets expected")
+            };
+            images[j][0] += 1;
+            assert!(corrupted.first_ring().is_err());
             let bad = &mut Arc::get_mut(&mut graph).unwrap().rows[0];
             bad.rings = 3;
             assert!(!graph.matches(&dense, false));

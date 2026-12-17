@@ -208,6 +208,21 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         self.layout.agree(b"lloyd-first-ring-keys-v1")?;
         let enabled = self.enable_sparse_setup()?;
         if enabled {
+            // The serial reader verifies pending ticks before the new
+            // MPI layout is known. Convert that opening as a collective.
+            let restored = self
+                .run
+                .active
+                .as_ref()
+                .map(|t| t.start.origin.keys.first_ring())
+                .transpose();
+            self.layout.agree(&[
+                u8::from(self.run.active.is_some()),
+                u8::from(restored.is_ok()),
+            ])?;
+            if let (Some(t), Some(keys)) = (&mut self.run.active, restored?) {
+                t.start.origin.keys = keys;
+            }
             self.closing_samples = ClosingSamples::FirstRingKeys;
         }
         Ok(enabled)

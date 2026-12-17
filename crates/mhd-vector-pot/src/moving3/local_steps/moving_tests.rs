@@ -1152,6 +1152,7 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
     assert!(enable(&mut run)?);
     let mut windows = 0;
     let mut refreshed = 0;
+    let mut restarted = false;
     for expected in &REFERENCE.mixed {
         let (step, p) = run.advance_profiled(None)?;
         assert_eq!(step, expected.step);
@@ -1246,6 +1247,16 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
             owner_parent && step.event.synchronized
         );
         assert_eq!(run.rollback_storage().is_some(), !step.event.synchronized);
+        if cut == ClosingCut::FirstRingKeys && !restarted {
+            assert!(!step.event.synchronized);
+            let fresh = MovingSteps3::from_checkpoint(&expected.image)?.0;
+            run = fresh
+                .distribute_partitioned_gas(&layout, None)?
+                .with_owner_rollback::<true>()?;
+            assert!(enable(&mut run)?);
+            assert_eq!(run.checkpoint_bytes(tag)?, expected.image);
+            restarted = true;
+        }
         if let Some([old, new, moved, total]) = p.reopened_faces {
             assert_eq!(windows, 1);
             assert_eq!([old, new, moved], [total, total, 0]);

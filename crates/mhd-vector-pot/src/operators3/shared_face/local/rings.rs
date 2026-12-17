@@ -14,32 +14,73 @@ pub(super) struct Extent {
 impl Row {
     /// Discard indirect keys and the direct-slot map as soon as the
     /// validated row has been read. No second complete key table.
-    pub(super) fn restrict(&mut self, fit: &MeshFit3) -> Result<(), FitError3> {
-        if !(2..=3).contains(&self.rings) || self.direct.len() < 4 || self.owners.len() > 256 {
+    pub(super) fn restrict(&mut self, i: usize) -> Result<(), FitError3> {
+        if !(2..=3).contains(&self.rings)
+            || self.direct.len() < 4
+            || self.owners.len() > 256
+            || self.owners.len() != self.images.len()
+            || self.direct.windows(2).any(|p| p[0] >= p[1])
+            || self
+                .direct
+                .last()
+                .is_some_and(|&k| usize::from(k) >= self.owners.len())
+        {
             return Err(FitError3::InvalidSample);
         }
-        let samples = fit.fit.samples();
         self.extent = Some(Extent {
             samples: self.owners.len() as u16,
-            center_image: samples.iter().any(|s| s.key.owner == self.center),
+            center_image: self.owners.contains(&i),
         });
         self.owners = self
             .direct
             .iter()
             .map(|&k| self.owners[usize::from(k)])
             .collect();
-        let direct: Vec<_> = self
-            .direct
-            .iter()
-            .map(|&k| samples[usize::from(k)])
-            .collect();
-        self.images = Images::new(&direct);
+        self.images = match &self.images {
+            Images::Short(v) => {
+                Images::Short(self.direct.iter().map(|&k| v[usize::from(k)]).collect())
+            }
+            Images::Wide(v) => {
+                Images::Wide(self.direct.iter().map(|&k| v[usize::from(k)]).collect())
+            }
+        };
         self.direct = Box::default();
         Ok(())
     }
 }
 
 impl StencilKeys3 {
+    /// Native pending replay precedes MPI configuration. An accepted
+    /// window may also have been closed with explicit keys. Check every
+    /// old ordinal and image before replacing the immutable table.
+    pub(crate) fn first_ring(self: &Arc<Self>) -> Result<Arc<Self>, FitError3> {
+        if self.rows.first().is_some_and(|r| r.extent.is_some()) {
+            return Ok(Arc::clone(self));
+        }
+        let rows = self
+            .rows
+            .iter()
+            .cloned()
+            .enumerate()
+            .map(|(i, mut row)| {
+                row.restrict(i)?;
+                Ok(row)
+            })
+            .collect::<Result<_, FitError3>>()?;
+        let graph = Self { rows };
+        for (i, row) in self.rows.iter().enumerate() {
+            let keys = graph.expand(i, row.rings)?;
+            if keys.len() != row.owners.len()
+                || keys.iter().enumerate().any(|(k, &(owner, image))| {
+                    owner != row.owners[k] || Some(image) != row.images.get(k)
+                })
+            {
+                return Err(FitError3::InvalidSample);
+            }
+        }
+        Ok(Arc::new(graph))
+    }
+
     /// The winding at the intermediate site cancels in a sum of
     /// trajectory offsets. This walk is independent of the fit's walk
     /// over wrapped coordinates in the current surface metric.
