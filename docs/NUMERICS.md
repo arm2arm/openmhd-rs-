@@ -183,6 +183,30 @@ gas caps h/2 and h/4. The CFL check still applies. The trial is
 invalid if an intervening shorter window changes the requested
 clock pattern. Keep both kicks on the original gravity clock.
 
+### Pairwise gravity clocks at fixed scale factor
+
+The [reciprocal block experiment](../benchmarks/m4/gravity-clocks/README.md) uses a synchronized
+block of width H, maximum gravity bin D and finest interval
+$h = H/2^D$. Gas and particle bins stay fixed until the block closes.
+For target i and source j, use stride $s_{ij}=2^{D-\max(b_i,b_j)}$.
+A pair contributes at boundary index $t$ exactly when $t$ is divisible by
+$s_{ij}$. Multiply its acceleration by $s_{ij}$ before the h/2 kick. At an
+interior boundary the preceding closing and next opening half
+kicks share the same position-dependent field. Only an opening
+kick precedes a particle drift. The gas advances its own local
+finite-volume schedule between consecutive gravity boundaries.
+
+For each populated source bin, deposit just those masses on the
+periodic grid and gather with all target weights. All source bins
+below the slowest active level use identical target multipliers
+and can share a solve. This evaluates the linear PM sum without
+forming a pair table. The periodic spectral derivative is skew
+and deposition and gathering are transposes. Both ends of a
+pair receive the same stride, so their impulses cancel to roundoff.
+Changing particle positions or gas cell shapes can still change
+the discrete energy. Check that change independently of kinetic
+work. No tree correction, expansion or mid-block remap is included.
+
 ## Governing equations
 
 Use ideal MHD in units with magnetic permeability `μ0=1`. For density `ρ`, velocity `v`, pressure `p`, magnetic field `B` and adiabatic index `γ`, the conserved fluid state is:
