@@ -2,6 +2,16 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Periodic path proofs, 17 December 2026 UTC
+
+The [swept-cover study](../benchmarks/m3/swept-cover/README.md)
+uses solver `f01c45d557`. Across three 8³ reopenings the tighter search reduced candidate visits from 158,382 to 52,860. Median proof time fell 52.9% at four ranks and 44.2% at eight ranks on REANA.
+The tighter exclusion is opt-in. Repeat the test on the 96-rank
+layout with excess ranks and rotated readers. The next geometry
+step is to exchange only the spatial bins required by an owner,
+while proving that omitted bins cannot change the path or the first
+failing cell. Keep a complete index for independent comparison.
+
 ## Moving checkpoints on a new partition, 17 December 2026 UTC
 
 The [MPI restart](../benchmarks/m3/restart/README.md) experiment uses solver `2244a9b5d9`.

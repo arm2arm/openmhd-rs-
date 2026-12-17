@@ -9,6 +9,14 @@ const RECEIPT: u64 = 0x4d33_4c43_0000_0002;
 pub(super) const WRITER: usize = 0;
 
 impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
+    /// Use the exact swept radius during distributed fixed-support proofs.
+    /// The bin cover and the planar contact and collision tests are unchanged.
+    pub fn enable_tight_path(&mut self) -> Result<()> {
+        self.layout.agree(b"lloyd-tight-path-v1")?;
+        self.tight_path = true;
+        Ok(())
+    }
+
     /// Collectively opt into single-writer flux verification for topological
     /// moving Lloyd windows with owner rollback and partitioned gas.
     /// Prescribed motion reuses its fluxes and returns false. After a compact

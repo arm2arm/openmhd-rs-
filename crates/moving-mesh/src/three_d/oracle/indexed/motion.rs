@@ -23,6 +23,37 @@ pub struct KineticPeriodicIndex3 {
     bins: PeriodicBins,
     offsets: Vec<[i64; 3]>,
     separation_squared_limit: D,
+    motion_squared: D,
+}
+
+/// For cover radius R and maximum frame-relative displacement M, a
+/// competitor that ever touches the true cell starts at d <= 2R + 4M.
+/// With q = d² - 4R² - 16M², the residual test q² <= 256 R² M² is
+/// equivalent only on the positive branch. Equality must be retained.
+struct SweptBound {
+    base: D,
+    cross_squared: D,
+}
+
+impl SweptBound {
+    fn new(radius_squared: &D, motion_squared: &D) -> Result<Self> {
+        Ok(Self {
+            base: radius_squared
+                .mul(&D::dyadic(4, 0))?
+                .add(&motion_squared.mul(&D::dyadic(16, 0))?)?,
+            cross_squared: radius_squared
+                .mul(motion_squared)?
+                .mul(&D::dyadic(256, 0))?,
+        })
+    }
+
+    fn includes(&self, distance_squared: &D) -> Result<bool> {
+        if distance_squared.cmp(&self.base)? != Ordering::Greater {
+            return Ok(true);
+        }
+        let q = distance_squared.sub(&self.base)?;
+        Ok(q.mul(&q)?.cmp(&self.cross_squared)? != Ordering::Greater)
+    }
 }
 
 impl KineticPeriodicIndex3 {
@@ -92,11 +123,21 @@ impl KineticPeriodicIndex3 {
             bins,
             offsets,
             separation_squared_limit,
+            motion_squared,
         })
     }
 
     fn nearby_sites(&self, owner: usize) -> Result<BTreeSet<usize>> {
+        Ok(self.sites_for_path(owner, None)?.0)
+    }
+
+    fn sites_for_path(
+        &self,
+        owner: usize,
+        bound: Option<&SweptBound>,
+    ) -> Result<(BTreeSet<usize>, usize)> {
         let mut nearby = BTreeSet::from([owner]);
+        let mut excluded = BTreeSet::new();
         let mut examined = 0;
         for (image, occupants) in self.bins.candidate_bins(owner, &self.offsets) {
             examined += occupants.len();
@@ -110,14 +151,42 @@ impl KineticPeriodicIndex3 {
                     continue;
                 }
                 let relative = self.bins.displacement(owner, peer, image, &self.width)?;
-                if dot(&relative, &relative)?.cmp(&self.separation_squared_limit)?
-                    != Ordering::Greater
-                {
-                    nearby.insert(peer);
+                let distance = dot(&relative, &relative)?;
+                if distance.cmp(&self.separation_squared_limit)? == Ordering::Greater {
+                    continue;
                 }
+                // A later periodic image of the same peer may be closer.
+                // Only a retained image can end the search for that site.
+                if let Some(bound) = bound {
+                    if !bound.includes(&distance)? {
+                        excluded.insert(peer);
+                        continue;
+                    }
+                    excluded.remove(&peer);
+                }
+                nearby.insert(peer);
             }
         }
-        Ok(nearby)
+        Ok((nearby, excluded.len()))
+    }
+
+    /// Check the same fixed-support predicate with the sharper swept cover.
+    /// The two counts include the owner and count each real site once.
+    /// The broad bin search, image cap and exact contact checks still apply.
+    pub fn certify_tight_path(
+        &self,
+        owner: CellId,
+        max_planes: usize,
+    ) -> Result<(bool, [usize; 2])> {
+        let index = self
+            .sites
+            .binary_search_by_key(&owner, |site| site.id)
+            .map_err(|_| GeometryError3::InvalidTopology("unknown indexed path owner"))?;
+        let limit = SweptBound::new(&self.bins.radius_squared, &self.motion_squared)?;
+        let (nearby, omitted) = self.sites_for_path(index, Some(&limit))?;
+        let counts = [nearby.len() + omitted, nearby.len()];
+        let path = self.path_from_sites(index, nearby, max_planes)?;
+        Ok((path.certifies_fixed_vertex_supports()?, counts))
     }
 
     /// Prove fixed vertex supports for one owner using the complete local
@@ -138,8 +207,16 @@ impl KineticPeriodicIndex3 {
     }
 
     fn owner_path(&self, index: usize, max_planes: usize) -> Result<KineticCellPath3> {
-        let (sites, velocities): (Vec<_>, Vec<_>) = self
-            .nearby_sites(index)?
+        self.path_from_sites(index, self.nearby_sites(index)?, max_planes)
+    }
+
+    fn path_from_sites(
+        &self,
+        index: usize,
+        nearby: BTreeSet<usize>,
+        max_planes: usize,
+    ) -> Result<KineticCellPath3> {
+        let (sites, velocities): (Vec<_>, Vec<_>) = nearby
             .into_iter()
             .map(|peer| (self.sites[peer], self.velocities[peer]))
             .unzip();
@@ -180,6 +257,49 @@ mod tests {
     }
 
     #[test]
+    fn exact_swept_cover_includes_ties_and_rejects_the_next_dyadic() {
+        for (r, m) in [(0, 0), (1, 0), (0, 1), (3, 1), (1, 13), (7, 4)] {
+            let b = SweptBound::new(&D::dyadic(r * r, 0), &D::dyadic(m * m, 0)).unwrap();
+            let limit = D::dyadic((2 * r + 4 * m).pow(2), 0);
+            let eps = D::dyadic(1, 100);
+            assert!(b.includes(&D::zero()).unwrap());
+            assert!(b.includes(&limit).unwrap());
+            assert!(!b.includes(&limit.add(&eps).unwrap()).unwrap());
+            if r + m > 0 {
+                assert!(b.includes(&limit.sub(&eps).unwrap()).unwrap());
+            }
+        }
+    }
+
+    #[test]
+    fn exact_index_keeps_every_tied_corner_in_a_wrapped_grid() {
+        let (domain, sites) = grid();
+        let speeds = sites.iter().map(|g| (g.id, [4., -3., 2.])).collect();
+        let index = KineticPeriodicIndex3::new(domain, &sites, &speeds, 0.125).unwrap();
+        let bound = SweptBound::new(&index.bins.radius_squared, &index.motion_squared).unwrap();
+        for owner in [0, 21, 42, 63] {
+            let old = index.nearby_sites(owner).unwrap();
+            let (new, rejected) = index.sites_for_path(owner, Some(&bound)).unwrap();
+            assert!(new.is_subset(&old));
+            assert_eq!(new.len() + rejected, old.len());
+            assert!(rejected > 0);
+            let point = |i: usize| [i / 16, i / 4 % 4, i % 4];
+            for peer in 0..64 {
+                let corner = point(owner)
+                    .into_iter()
+                    .zip(point(peer))
+                    .all(|(i, j)| i.abs_diff(j) != 2);
+                if corner {
+                    assert!(new.contains(&peer));
+                }
+            }
+            let (verdict, counts) = index.certify_tight_path(sites[owner].id, 24_000).unwrap();
+            assert_eq!(counts, [old.len(), new.len()]);
+            assert!(verdict);
+        }
+    }
+
+    #[test]
     fn swept_index_matches_all_pairs_on_a_wrapping_product_path() {
         let (domain, mut sites) = grid();
         let owner = sites[49].id;
@@ -203,6 +323,8 @@ mod tests {
                 .certifies_fixed_vertex_supports(owner, 24_000)
                 .unwrap()
         );
+        let (fixed, counts) = index.certify_tight_path(owner, 24_000).unwrap();
+        assert!(fixed && counts[0] >= counts[1]);
         sites.reverse();
         let reordered = KineticPeriodicIndex3::new(domain, &sites, &velocities, 0.25).unwrap();
         assert_eq!(
@@ -223,6 +345,10 @@ mod tests {
         velocities.insert(peer, [-0.75; 3]);
         let moving = KineticPeriodicIndex3::new(domain, &sites, &velocities, 1.).unwrap();
         assert!(moving.nearby_sites(0).unwrap().contains(&42));
+        assert!(matches!(
+            moving.certify_tight_path(owner, 32_000),
+            Err(GeometryError3::CoincidentGenerators { first, second }) if first == owner && second == peer
+        ));
         assert!(matches!(
             moving.certifies_fixed_vertex_supports(owner, 32_000),
             Err(GeometryError3::CoincidentGenerators { first, second }) if first == owner && second == peer

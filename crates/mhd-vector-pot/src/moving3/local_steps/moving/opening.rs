@@ -191,7 +191,10 @@ impl<'a> Plan<'a> {
         if self.owners.len() != cells.len() {
             return Err("path owner count changed".into());
         }
-        let epoch = self.generation(g, velocity, dt, budget);
+        let mut epoch = self.generation(g, velocity, dt, budget);
+        if work.tight_path {
+            epoch = digest(&[b"fixed-support-tight-v1", &epoch]);
+        }
         self.layout.agree_bytes(&epoch)?;
         let Some((index, max_planes)) =
             work.compute(|| PeriodicMhd3::path_for_velocity(g, velocity, dt, Some(budget)))?
@@ -201,8 +204,23 @@ impl<'a> Plan<'a> {
         const TILE: usize = 4096;
         for (tile, owners) in self.owners.chunks(TILE).enumerate() {
             let start = tile * TILE;
-            let check =
-                |i: usize| index.certifies_fixed_vertex_supports(cells[i].generator.id, max_planes);
+            use std::sync::atomic::{AtomicUsize, Ordering};
+            let census = [AtomicUsize::new(0), AtomicUsize::new(0)];
+            let tight = work.tight_path;
+            let profile = work.profile.is_some();
+            let check = |i: usize| {
+                let owner = cells[i].generator.id;
+                if !tight {
+                    return index.certifies_fixed_vertex_supports(owner, max_planes);
+                }
+                let (fixed, counts) = index.certify_tight_path(owner, max_planes)?;
+                if profile {
+                    for (total, count) in census.iter().zip(counts) {
+                        total.fetch_add(count, Ordering::Relaxed);
+                    }
+                }
+                Ok(fixed)
+            };
             let (event, bytes) = if self.owner_proofs {
                 reduced::exchange(self.layout, &epoch, start, owners, check)?
             } else {
@@ -237,6 +255,9 @@ impl<'a> Plan<'a> {
                 p.local_proofs += owners.iter().filter(|&&r| r == self.rank).count();
                 p.path_checks += owners.len();
                 p.path_bytes += bytes;
+                for (sum, total) in p.path_sites.iter_mut().zip(census) {
+                    *sum += total.into_inner();
+                }
             }
         }
         Ok(true)
@@ -801,7 +822,9 @@ mod tests {
         sim.velocity.get_mut(&first).unwrap()[0] += 0.125;
         let dt = 2_f64.powi(-20);
         let layout = LocalLayout(NonZeroUsize::new(2).unwrap());
-        for owner_proofs in [false, true] {
+        for (owner_proofs, tight_path) in
+            [(false, false), (true, false), (false, true), (true, true)]
+        {
             let plan = Plan {
                 layout: &layout,
                 owners: vec![0; 64],
@@ -814,7 +837,15 @@ mod tests {
             for budget in [0, 100_000] {
                 let a = sim.check_smooth_interval(dt, Some(budget)).unwrap_err();
                 let b = plan
-                    .check(&sim, dt, budget, &mut Work::default())
+                    .check(
+                        &sim,
+                        dt,
+                        budget,
+                        &mut Work {
+                            tight_path,
+                            ..Work::default()
+                        },
+                    )
                     .unwrap_err();
                 assert_eq!(a.to_string(), b.to_string());
                 assert_eq!(b.is::<NeedsEvent>(), budget != 0);
