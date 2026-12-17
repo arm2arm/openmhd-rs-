@@ -94,6 +94,30 @@ impl AdaptiveSteps3 {
         self.inner.advance_with_distributed_faces(layout)
     }
 
+    /// Hold the adaptive inventory fixed through the complete gravity
+    /// block. Recompute the gravity clocks after any accepted cell edits.
+    pub fn advance_kdk_block(
+        &mut self,
+        width: f64,
+        depth: u8,
+        force: impl FnMut(&PeriodicMhd3, u32) -> Result<Vec<Vec3>>,
+    ) -> Result<Vec<MovingKdk3>> {
+        self.inner.advance_kdk_block(width, depth, force)
+    }
+
+    pub fn advance_kdk_block_resolving_events(
+        &mut self,
+        width: f64,
+        depth: u8,
+        limits: CertifiedEventLimits3,
+        force: impl FnMut(&PeriodicMhd3, u32) -> Result<Vec<Vec3>>,
+        record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
+        review: impl FnMut(&EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
+    ) -> Result<Vec<MovingKdk3<MovingAdvance3>>> {
+        self.inner
+            .advance_kdk_block_resolving_events(width, depth, limits, force, record, review)
+    }
+
     pub fn advance_kdk(
         &mut self,
         dt: f64,
