@@ -8,7 +8,7 @@ mod integrate;
 
 pub use adjoint::FaceMomentum;
 pub use balance::{CicAnchor, CicBalance, CicOrigin, RemapReport};
-pub use clocks::{VolumeKick, VolumeKickBins};
+pub use clocks::{HeldVolumeKicks, VolumeKick, VolumeKickBins};
 
 use super::{ComovingParticle, Error, ParticleMesh, Vec3, positive};
 use moving_mesh::three_d::{Boundary3, GeometryEpoch3, ValidatedGeometry3};
