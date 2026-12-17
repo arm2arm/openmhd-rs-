@@ -11,8 +11,9 @@ pub use background::FlatLambdaCdm;
 pub use block::BlockStepReport;
 pub use galaxy_types::{EntityId, ParticleId};
 pub use mesh::{
-    CicAnchor, CicBalance, CicOrigin, FaceMomentum, MeshEnergy, ParticleMesh, RemapReport,
-    VolumeCic, VolumeEnergy, VolumeForces, VolumeInteractions, VolumeKick, VolumeKickBins,
+    CicAnchor, CicBalance, CicOrigin, FaceMomentum, HeldVolumeKicks, MeshEnergy, ParticleMesh,
+    RemapReport, VolumeCic, VolumeEnergy, VolumeForces, VolumeInteractions, VolumeKick,
+    VolumeKickBins,
 };
 pub use mhd_core::Vec3;
 pub use periodic_reference::periodic_point_pair;

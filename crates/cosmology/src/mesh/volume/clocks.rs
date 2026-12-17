@@ -3,8 +3,9 @@
 //! intervals, even when only one member is in the fast bin.
 use super::{ComovingParticle, Error, ValidatedGeometry3, VolumeCic, VolumeForces};
 use crate::ParticleId;
+use crate::Vec3;
 use moving_mesh::three_d::operator_mesh::CellId;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// A fixed schedule for one block. Rebuild after edits, reordering or a
 /// change of bin. Positions, cell masses and volumes may evolve between kicks.
@@ -17,8 +18,8 @@ pub struct VolumeKickBins {
 }
 
 /// Equivalent acceleration to multiply by half a *finest* interval.
-/// Slower pairs contribute only on their own boundaries, weighted by
-/// their stride. These rows are not the instantaneous physical field.
+/// The weights depend on the clock integrator. These rows need not
+/// be the instantaneous physical field.
 #[derive(Debug, PartialEq)]
 pub struct VolumeKick {
     pub weighted: VolumeForces,
@@ -108,22 +109,36 @@ impl VolumeCic<'_> {
     ) -> Result<VolumeKick, Error> {
         self.validate(geometry, masses)?;
         bins.check(geometry, particles, tick)?;
-        let depth = bins.depth;
-        let active = depth.saturating_sub(tick.trailing_zeros() as u8);
-        let group = |level: u8| if level < active { 0 } else { level };
-        let sources: BTreeSet<_> = bins.levels.iter().map(|&level| group(level)).collect();
-        if sources.len() == 1 {
-            // The deepest level is always occupied and active. If it is
-            // the only level the ordinary field is already the right kick.
+        if bins.uniform() {
             return Ok(VolumeKick {
                 weighted: self.forces(geometry, masses, particles, gravity)?,
                 solves: 1,
             });
         }
-        let mut weighted = VolumeForces {
-            gas: vec![[0.; 3]; masses.len()],
-            particles: vec![[0.; 3]; particles.len()],
-        };
+        let mut rows = vec![[0.; 3]; bins.levels.len()];
+        let solves = self.visit_pairs(masses, particles, gravity, bins, tick, |i, level, a| {
+            let stride = f64::from(1u32 << (bins.depth - level));
+            for (value, g) in rows[i].iter_mut().zip(a) {
+                *value += stride * g;
+            }
+        })?;
+        finish(rows, masses.len(), solves)
+    }
+
+    // One callback per contributing source group and target, tagged with
+    // the clock of the interaction. Never materialize the matrix of pairs.
+    fn visit_pairs(
+        &self,
+        masses: &[f64],
+        particles: &[ComovingParticle],
+        gravity: f64,
+        bins: &VolumeKickBins,
+        tick: u32,
+        mut add: impl FnMut(usize, u8, Vec3),
+    ) -> Result<usize, Error> {
+        let active = bins.depth.saturating_sub(tick.trailing_zeros() as u8);
+        let group = |level: u8| if level < active { 0 } else { level };
+        let sources: BTreeSet<_> = bins.levels.iter().map(|&level| group(level)).collect();
         let mut mask = vec![0.; masses.len()];
         for &source in &sources {
             let include = |i: usize, mass: f64| {
@@ -141,24 +156,141 @@ impl VolumeCic<'_> {
                 .enumerate()
                 .map(|(i, p)| include(i + masses.len(), p.mass()));
             let field = self.gather(&mask, particles, point_masses, gravity)?;
-            let target = weighted.gas.iter_mut().chain(&mut weighted.particles);
-            let acceleration = field.gas.iter().chain(&field.particles);
-            for ((out, a), &bin) in target.zip(acceleration).zip(&bins.levels) {
-                let pair = bin.max(source);
+            for (i, &a) in field.gas.iter().chain(&field.particles).enumerate() {
+                let pair = bins.levels[i].max(source);
                 if pair >= active {
-                    let stride = f64::from(1u32 << (depth - pair));
+                    add(i, pair, a);
+                }
+            }
+        }
+        Ok(sources.len())
+    }
+}
+
+fn finish(mut gas: Vec<Vec3>, count: usize, solves: usize) -> Result<VolumeKick, Error> {
+    if gas.iter().flatten().any(|a| !a.is_finite()) {
+        return Err(Error::Nonrepresentable("weighted volume gravity kick"));
+    }
+    let particles = gas.split_off(count);
+    Ok(VolumeKick {
+        weighted: VolumeForces { gas, particles },
+        solves,
+    })
+}
+
+impl VolumeKickBins {
+    fn uniform(&self) -> bool {
+        self.levels.iter().all(|&x| x == self.depth)
+    }
+
+    /// Start a block of held pair forces. Keep the history private to
+    /// the trial and discard it if the gas or a particle update fails.
+    pub fn held_kicks(&self) -> HeldVolumeKicks<'_> {
+        HeldVolumeKicks {
+            bins: self,
+            next: 0,
+            law: None,
+            held: BTreeMap::new(),
+        }
+    }
+}
+
+/// Opt-in slow-force sampling for one block, in fixed physical units.
+/// Between two samples of a slow interaction use its opening force at
+/// every fine step, then correct its accumulated impulse at the close.
+/// Always store force, since the receiving gas mass can change.
+/// History costs one vector per target per populated slow level.
+pub struct HeldVolumeKicks<'a> {
+    bins: &'a VolumeKickBins,
+    next: u32,
+    law: Option<(usize, f64, Vec3, f64)>,
+    held: BTreeMap<u8, Vec<Vec3>>,
+}
+
+impl HeldVolumeKicks<'_> {
+    /// Call in order from zero through `bins.intervals()`, once per
+    /// distinct boundary. Use the same result for both half kicks at an
+    /// interior boundary. A failed evaluation leaves this history intact.
+    pub fn evaluate(
+        &mut self,
+        weights: &VolumeCic<'_>,
+        geometry: &ValidatedGeometry3,
+        masses: &[f64],
+        particles: &[ComovingParticle],
+        gravity: f64,
+        tick: u32,
+    ) -> Result<VolumeKick, Error> {
+        let bins = self.bins;
+        let law = (
+            weights.mesh.side,
+            weights.mesh.box_length,
+            weights.offset,
+            gravity,
+        );
+        if tick != self.next || self.law.is_some_and(|old| old != law) {
+            return Err(Error::Invalid("held gravity clock or force law"));
+        }
+        let kick = if bins.uniform() {
+            weights.block_kick(geometry, masses, particles, gravity, bins, tick)?
+        } else {
+            weights.validate(geometry, masses)?;
+            bins.check(geometry, particles, tick)?;
+            let n = bins.levels.len();
+            let mut rows = vec![[0.; 3]; n];
+            let mut fresh = BTreeMap::new();
+            let solves =
+                weights.visit_pairs(masses, particles, gravity, bins, tick, |i, level, a| {
+                    let out = if level == bins.depth {
+                        &mut rows[i]
+                    } else {
+                        &mut fresh.entry(level).or_insert_with(|| vec![[0.; 3]; n])[i]
+                    };
                     for (value, g) in out.iter_mut().zip(a) {
-                        *value += stride * g;
-                        if !value.is_finite() {
-                            return Err(Error::Nonrepresentable("weighted volume gravity kick"));
+                        *value += g;
+                    }
+                })?;
+            let mass = |i: usize| {
+                if i < masses.len() {
+                    masses[i]
+                } else {
+                    particles[i - masses.len()].mass()
+                }
+            };
+            for (level, forces) in &self.held {
+                if !fresh.contains_key(level) {
+                    for (i, force) in forces.iter().enumerate() {
+                        for (a, f) in rows[i].iter_mut().zip(force) {
+                            *a += f / mass(i);
                         }
                     }
                 }
             }
-        }
-        Ok(VolumeKick {
-            weighted,
-            solves: sources.len(),
-        })
+            for (&level, field) in &mut fresh {
+                let stride = 1u32 << (bins.depth - level);
+                // Across s intervals of width h, replace s*h*F0 with
+                // s*h*(F0+F1)/2. At the final boundary only one h/2
+                // impulse remains. Interior boundaries share two halves.
+                let correction =
+                    f64::from(stride - 1) * if tick == bins.intervals() { 1. } else { 0.5 };
+                let old = self.held.get(&level);
+                for (i, force) in field.iter_mut().enumerate() {
+                    let m = mass(i);
+                    for (k, f) in force.iter_mut().enumerate() {
+                        *f *= m;
+                        let applied = match old {
+                            Some(prev) => *f + correction * (*f - prev[i][k]),
+                            None => *f,
+                        };
+                        rows[i][k] += applied / m;
+                    }
+                }
+            }
+            let kick = finish(rows, masses.len(), solves)?;
+            self.held.append(&mut fresh);
+            kick
+        };
+        self.law = Some(law);
+        self.next += 1;
+        Ok(kick)
     }
 }

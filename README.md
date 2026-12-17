@@ -76,8 +76,10 @@ A [three-level gravity comparison](benchmarks/m4/gravity-clocks/README.md) now k
 and dark-matter interaction on the faster clock. The moving gas
 keeps separate hydro clocks. A 27-cell changing contact and a
 64-cell adaptive calculation both reproduced their joint restarts.
-The contact still shows energy drift and slower convergence of
-gas momentum with mixed gravity clocks.
+In a [follow-up comparison](benchmarks/m4/gravity-clocks/held/README.md), applying the last sampled slow
+force between gravity updates reduced the gas momentum difference
+from the fine control by a factor of 53 at the finest contact
+resolution. Total energy drift persists.
 
 [Development status and implementation order](docs/DEVELOPMENT_STATUS.md) ·
 [Current roadmap and case evidence](docs/ROADMAP.md#current-progress-14-december-2026) ·

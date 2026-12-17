@@ -8,9 +8,11 @@ The [three-level PM comparison](../benchmarks/m4/gravity-clocks/README.md)
 extends [#14](https://github.com/arm2arm/openmhd-rs-/issues/14)
 and [#15](https://github.com/arm2arm/openmhd-rs-/issues/15).
 Short gas and particle runs with different gravitational timesteps
-restarted exactly. Next, measure the gas momentum difference at a
-fixed time before the change of neighbours, varying one clock at a
-time. Track the potential change at edits separately.
+restarted exactly. The [fixed gas cadence comparison](../benchmarks/m4/gravity-clocks/held/README.md)
+reduced the gas momentum discrepancy before the change of neighbours.
+The improvement persisted through the contact. Next, compare work and
+potential energy under independent spatial refinement and test
+a changing ownership cut. Track the potential change at edits separately.
 
 ## Update on 14 December 2026
 

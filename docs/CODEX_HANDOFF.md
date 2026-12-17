@@ -768,6 +768,19 @@ were slower. The `work` option matched serial throughout, including
 a pending four-to-eight rank restart. Preserve the existing defaults
 while checking larger irregular fixtures and the geometry catalogue.
 
+## Holding slow forces, 17 December 2026 UTC
+
+[Driver `84f1df0108`](../benchmarks/m4/gravity-clocks/held/README.md) adds the opt-in `-held` variant to
+the three-level gravity comparison. A 128-stage comparison at fixed
+gas cadence isolated the timestep effect before contact. Through
+contact, successive gas momentum differences fell by a factor of
+4.10 on refinement, compared with 1.63 for the original schedule.
+Both use 13 PM solves per block. Total energy drift remains near
++4.66e−4. Keep both controls. Compare spatial force and work errors
+on the same histories before drawing conclusions about collapse.
+Test owner migration across complete blocks before allowing a change
+of ownership inside a block.
+
 ## Reciprocal gravity clocks, 17 December 2026 UTC
 
 [Driver `99af73827b`](../benchmarks/m4/gravity-clocks/README.md) assigns gravity bins by persistent ID for

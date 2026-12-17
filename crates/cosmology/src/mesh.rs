@@ -13,8 +13,8 @@ use rayon::prelude::*;
 use rustfft::{Fft, FftPlanner, num_complex::Complex64};
 use std::{f64::consts::PI, sync::Arc};
 pub use volume::{
-    CicAnchor, CicBalance, CicOrigin, FaceMomentum, RemapReport, VolumeCic, VolumeEnergy,
-    VolumeForces, VolumeInteractions, VolumeKick, VolumeKickBins,
+    CicAnchor, CicBalance, CicOrigin, FaceMomentum, HeldVolumeKicks, RemapReport, VolumeCic,
+    VolumeEnergy, VolumeForces, VolumeInteractions, VolumeKick, VolumeKickBins,
 };
 
 // Transpose eight neighbouring lines at a time for contiguous grid access.

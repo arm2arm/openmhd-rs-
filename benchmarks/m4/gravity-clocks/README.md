@@ -11,6 +11,10 @@ and 3.92 with uniform fine gravity. Dark matter gave ratios close
 to four in both runs. We retain the uniform control while we
 investigate the gas error. M4 remains open.
 
+The [held-force experiment](held/README.md) subsequently recovered
+a gas refinement ratio near four with the same number of solves.
+It retains the original measurements below as controls.
+
 The [algorithm](../../../docs/NUMERICS.md#pairwise-gravity-clocks-at-fixed-scale-factor)
 uses the faster clock of each source and target. The solver groups
 sources by bin and gathers from the same weights that deposited
