@@ -48,6 +48,14 @@ slopes, rolled back and retried. The experiment leaves distributed
 accepted geometry, the full static restart, common-clock work and
 inter-node scaling open.
 
+## Filtering possible contacts during a moving window
+
+The [exact swept-distance comparison](../benchmarks/m3/swept-cover/README.md)
+keeps the existing proof ownership and uses a tighter periodic radius
+before constructing the kinetic planes. Across three 8³ reopenings the tighter search reduced candidate visits from 158,382 to 52,860. Median proof time fell 52.9% at four ranks and 44.2% at eight ranks on REANA.
+All six mixed-clock continuations matched the accepted serial files.
+Median advance time fell 16.7% at four ranks and rose 86.0% at eight. On eight ranks the second run won every pair regardless of mode. The measurements do not establish an overall speedup.
+
 ## Moving MHD on two nodes
 
 In the [14 December Slurm campaign](../benchmarks/m4/moving-bins/owners/scaling/README.md),

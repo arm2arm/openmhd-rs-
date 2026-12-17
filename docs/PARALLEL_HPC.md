@@ -55,6 +55,12 @@ closing cut. `SAMPLES` and `OPENSAMPLES` give local face count, side
 uses, prepared fits, sample uses, prepared samples and peak live
 samples in the bounded motion calculation.
 
+To compare [exact swept distances](../benchmarks/m3/swept-cover/README.md),
+add `--tight-path` after the operator choice and before the restart
+reader on the distributed owner-proof path. Each `PATHSITES` row gives
+the rank, update, locally checked cells, broad candidates and retained
+real sites summed over those cells. Counts include the owner.
+
 ## Balancing replicated periodic MHD face work
 
 The [adaptive MPI driver](../apps/openmhd-mpi/examples/adaptive-mpi.rs)
