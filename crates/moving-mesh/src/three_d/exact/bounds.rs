@@ -17,7 +17,9 @@ const U: i64 = 1 << BITS;
 // products of up to three factors, even intermediate magnitudes fit
 // in [-3072, 4611). Including padding for a shift and one carry limb,
 // no intermediate can approach the original 1024-word limit.
-fn prefixes<const N: usize>(row: [&D; N]) -> Option<[i64; N]> {
+/// Scale all terms with one common positive factor. Each returned
+/// integer has magnitude below 2^30 and absolute error below one.
+pub(in super::super) fn prefixes<const N: usize>(row: [&D; N]) -> Option<[i64; N]> {
     let mut top = i32::MIN;
     for x in row {
         if x.sign != 0 {
