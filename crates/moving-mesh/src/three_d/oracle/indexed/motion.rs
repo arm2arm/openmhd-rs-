@@ -104,10 +104,25 @@ impl KineticPeriodicIndex3 {
         // at most 2(R+M) there, and at most 2R+4M at the start. Use
         // (2R+4M)^2 <= 8R^2+32M^2 to keep the exclusion entirely dyadic.
         let motion_squared = step_squared.mul(&speed_squared)?;
-        let separation_squared_limit = bins
-            .radius_squared
+        Self::from_bins(domain, sites, velocities, duration, bins, motion_squared)
+    }
+
+    pub(super) fn broad_limit(radius_squared: &D, motion_squared: &D) -> Result<D> {
+        radius_squared
             .mul(&D::dyadic(8, 0))?
-            .add(&motion_squared.mul(&D::dyadic(32, 0))?)?;
+            .add(&motion_squared.mul(&D::dyadic(32, 0))?)
+    }
+
+    pub(super) fn from_bins(
+        domain: Domain3,
+        sites: Vec<Generator3>,
+        velocities: Vec<Vec3>,
+        duration: f64,
+        bins: PeriodicBins,
+        motion_squared: D,
+    ) -> Result<Self> {
+        let width = domain.width.map(D::from_f64);
+        let separation_squared_limit = Self::broad_limit(&bins.radius_squared, &motion_squared)?;
         let offsets = candidate_offsets(
             bins.size,
             &width,

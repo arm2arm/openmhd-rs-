@@ -4,7 +4,7 @@
 use super::*;
 use std::num::NonZeroUsize;
 mod discovery;
-pub use discovery::PeriodicSitePatch3;
+pub use discovery::{OwnedKineticIndex3, PeriodicSitePatch3};
 mod motion;
 pub use motion::{KineticPeriodicIndex3, PeriodicFaceTopology3, PeriodicFaceWitness3};
 

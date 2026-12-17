@@ -2,7 +2,7 @@ use super::*;
 use galaxy_types::EntityId;
 use mhd_parallel::layout::LocalLayout;
 
-fn fixture(side: usize) -> (Domain3, Vec<Generator3>) {
+pub(super) fn fixture(side: usize) -> (Domain3, Vec<Generator3>) {
     let domain = Domain3 {
         anchor: [-1., 2., 0.],
         width: [1.; 3],

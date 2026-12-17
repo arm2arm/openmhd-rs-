@@ -1,0 +1,397 @@
+[
+  {
+    "case": {
+      "binary": "18cf13e353ef59c5f94c2d718cc427ca02d3372e129ecd13dce58a399df59f7d",
+      "kind": "idle",
+      "parts": 1,
+      "ranks": 4,
+      "runner": "a8d846fb8a37ba8a4319e62b3a4fd1efaf707b56e2c15bd252712705c2b1bafe",
+      "side": 8,
+      "source": "7ddb26ba785531965d4789feb758f50be80bec04",
+      "workers": 1
+    },
+    "ranks": [
+      {
+        "broad": 82,
+        "events": 1,
+        "local": 275,
+        "ns": 4404074,
+        "owned": 1,
+        "rank": 0,
+        "received": 25851,
+        "tight": 27
+      },
+      {
+        "broad": 41616,
+        "events": 66,
+        "local": 512,
+        "ns": 4399484,
+        "owned": 511,
+        "rank": 1,
+        "received": 1971,
+        "tight": 14249
+      },
+      {
+        "broad": 0,
+        "events": 0,
+        "local": 0,
+        "ns": 4403124,
+        "owned": 0,
+        "rank": 2,
+        "received": 3791,
+        "tight": 0
+      },
+      {
+        "broad": 0,
+        "events": 0,
+        "local": 0,
+        "ns": 4401214,
+        "owned": 0,
+        "rank": 3,
+        "received": 3791,
+        "tight": 0
+      }
+    ],
+    "workflow": "148bd64ff4787c9b3abbe2a416a10f35e016555bb4720fa7bf2a109925e02093"
+  },
+  {
+    "case": {
+      "binary": "18cf13e353ef59c5f94c2d718cc427ca02d3372e129ecd13dce58a399df59f7d",
+      "kind": "irregular",
+      "parts": 1,
+      "ranks": 4,
+      "runner": "a8d846fb8a37ba8a4319e62b3a4fd1efaf707b56e2c15bd252712705c2b1bafe",
+      "side": 16,
+      "source": "7ddb26ba785531965d4789feb758f50be80bec04",
+      "workers": 2
+    },
+    "ranks": [
+      {
+        "broad": 83460,
+        "events": 123,
+        "local": 3072,
+        "ns": 18307748,
+        "owned": 1024,
+        "rank": 0,
+        "received": 178495,
+        "tight": 28990
+      },
+      {
+        "broad": 83438,
+        "events": 129,
+        "local": 3072,
+        "ns": 18300018,
+        "owned": 1024,
+        "rank": 1,
+        "received": 178495,
+        "tight": 28989
+      },
+      {
+        "broad": 83482,
+        "events": 97,
+        "local": 3072,
+        "ns": 18328458,
+        "owned": 1024,
+        "rank": 2,
+        "received": 178495,
+        "tight": 29012
+      },
+      {
+        "broad": 83426,
+        "events": 96,
+        "local": 3072,
+        "ns": 18295348,
+        "owned": 1024,
+        "rank": 3,
+        "received": 178495,
+        "tight": 29011
+      }
+    ],
+    "workflow": "76480a14d79cc14e36e43182a7edbb950a3d8fb77cd8893669bbe91076003f15"
+  },
+  {
+    "case": {
+      "binary": "18cf13e353ef59c5f94c2d718cc427ca02d3372e129ecd13dce58a399df59f7d",
+      "kind": "irregular",
+      "parts": 1,
+      "ranks": 8,
+      "runner": "a8d846fb8a37ba8a4319e62b3a4fd1efaf707b56e2c15bd252712705c2b1bafe",
+      "side": 16,
+      "source": "7ddb26ba785531965d4789feb758f50be80bec04",
+      "workers": 1
+    },
+    "ranks": [
+      {
+        "broad": 41720,
+        "events": 55,
+        "local": 2592,
+        "ns": 19027912,
+        "owned": 512,
+        "rank": 0,
+        "received": 186259,
+        "tight": 14511
+      },
+      {
+        "broad": 41740,
+        "events": 68,
+        "local": 2592,
+        "ns": 19020312,
+        "owned": 512,
+        "rank": 1,
+        "received": 186259,
+        "tight": 14479
+      },
+      {
+        "broad": 41710,
+        "events": 81,
+        "local": 2592,
+        "ns": 19023812,
+        "owned": 512,
+        "rank": 2,
+        "received": 186259,
+        "tight": 14485
+      },
+      {
+        "broad": 41728,
+        "events": 48,
+        "local": 2592,
+        "ns": 19021472,
+        "owned": 512,
+        "rank": 3,
+        "received": 186259,
+        "tight": 14504
+      },
+      {
+        "broad": 41741,
+        "events": 47,
+        "local": 2592,
+        "ns": 19026512,
+        "owned": 512,
+        "rank": 4,
+        "received": 186259,
+        "tight": 14524
+      },
+      {
+        "broad": 41741,
+        "events": 50,
+        "local": 2592,
+        "ns": 19033962,
+        "owned": 512,
+        "rank": 5,
+        "received": 186259,
+        "tight": 14488
+      },
+      {
+        "broad": 41704,
+        "events": 48,
+        "local": 2592,
+        "ns": 19056002,
+        "owned": 512,
+        "rank": 6,
+        "received": 186259,
+        "tight": 14528
+      },
+      {
+        "broad": 41722,
+        "events": 48,
+        "local": 2592,
+        "ns": 19029252,
+        "owned": 512,
+        "rank": 7,
+        "received": 186259,
+        "tight": 14483
+      }
+    ],
+    "workflow": "f8eefea77611c2c19bd7e4be83f54d19b1c08967af7888e7b49b3307bcbcef47"
+  },
+  {
+    "case": {
+      "binary": "18cf13e353ef59c5f94c2d718cc427ca02d3372e129ecd13dce58a399df59f7d",
+      "kind": "irregular",
+      "parts": 1,
+      "ranks": 8,
+      "runner": "a8d846fb8a37ba8a4319e62b3a4fd1efaf707b56e2c15bd252712705c2b1bafe",
+      "side": 32,
+      "source": "7ddb26ba785531965d4789feb758f50be80bec04",
+      "workers": 1
+    },
+    "ranks": [
+      {
+        "broad": 334586,
+        "events": 466,
+        "local": 10400,
+        "ns": 66975418,
+        "owned": 4096,
+        "rank": 0,
+        "received": 624531,
+        "tight": 120470
+      },
+      {
+        "broad": 334754,
+        "events": 453,
+        "local": 10400,
+        "ns": 68115214,
+        "owned": 4096,
+        "rank": 1,
+        "received": 624531,
+        "tight": 120497
+      },
+      {
+        "broad": 334628,
+        "events": 390,
+        "local": 10400,
+        "ns": 66971388,
+        "owned": 4096,
+        "rank": 2,
+        "received": 624531,
+        "tight": 120329
+      },
+      {
+        "broad": 334635,
+        "events": 434,
+        "local": 10400,
+        "ns": 67959303,
+        "owned": 4096,
+        "rank": 3,
+        "received": 624531,
+        "tight": 120503
+      },
+      {
+        "broad": 334646,
+        "events": 513,
+        "local": 10400,
+        "ns": 67927813,
+        "owned": 4096,
+        "rank": 4,
+        "received": 624531,
+        "tight": 120485
+      },
+      {
+        "broad": 334690,
+        "events": 490,
+        "local": 10400,
+        "ns": 68120874,
+        "owned": 4096,
+        "rank": 5,
+        "received": 624531,
+        "tight": 120350
+      },
+      {
+        "broad": 334646,
+        "events": 448,
+        "local": 10400,
+        "ns": 67097349,
+        "owned": 4096,
+        "rank": 6,
+        "received": 624531,
+        "tight": 120540
+      },
+      {
+        "broad": 334593,
+        "events": 463,
+        "local": 10400,
+        "ns": 66672456,
+        "owned": 4096,
+        "rank": 7,
+        "received": 624531,
+        "tight": 120476
+      }
+    ],
+    "workflow": "4cd639b08de02893561f0e3e1179b0c984f62a969d95a478abc31c283bd2419f"
+  },
+  {
+    "case": {
+      "binary": "18cf13e353ef59c5f94c2d718cc427ca02d3372e129ecd13dce58a399df59f7d",
+      "kind": "irregular",
+      "parts": 1,
+      "ranks": 8,
+      "runner": "a8d846fb8a37ba8a4319e62b3a4fd1efaf707b56e2c15bd252712705c2b1bafe",
+      "side": 8,
+      "source": "7ddb26ba785531965d4789feb758f50be80bec04",
+      "workers": 1
+    },
+    "ranks": [
+      {
+        "broad": 5214,
+        "events": 8,
+        "local": 512,
+        "ns": 12012734,
+        "owned": 64,
+        "rank": 0,
+        "received": 43155,
+        "tight": 1793
+      },
+      {
+        "broad": 5206,
+        "events": 5,
+        "local": 512,
+        "ns": 12009444,
+        "owned": 64,
+        "rank": 1,
+        "received": 43155,
+        "tight": 1780
+      },
+      {
+        "broad": 5216,
+        "events": 14,
+        "local": 512,
+        "ns": 12008134,
+        "owned": 64,
+        "rank": 2,
+        "received": 43155,
+        "tight": 1784
+      },
+      {
+        "broad": 5214,
+        "events": 14,
+        "local": 512,
+        "ns": 12008164,
+        "owned": 64,
+        "rank": 3,
+        "received": 43155,
+        "tight": 1771
+      },
+      {
+        "broad": 5216,
+        "events": 13,
+        "local": 512,
+        "ns": 12013954,
+        "owned": 64,
+        "rank": 4,
+        "received": 43155,
+        "tight": 1782
+      },
+      {
+        "broad": 5217,
+        "events": 5,
+        "local": 512,
+        "ns": 12010294,
+        "owned": 64,
+        "rank": 5,
+        "received": 43155,
+        "tight": 1784
+      },
+      {
+        "broad": 5207,
+        "events": 3,
+        "local": 512,
+        "ns": 12009584,
+        "owned": 64,
+        "rank": 6,
+        "received": 43155,
+        "tight": 1788
+      },
+      {
+        "broad": 5208,
+        "events": 5,
+        "local": 512,
+        "ns": 12008874,
+        "owned": 64,
+        "rank": 7,
+        "received": 43155,
+        "tight": 1794
+      }
+    ],
+    "workflow": "4d703d7fb089d2983189eb1206ac31e214c1436b40a4da39de4c0a16d6d4db29"
+  }
+]

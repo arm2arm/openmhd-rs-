@@ -7,7 +7,7 @@ use super::{
     inventory::{PlaneDecision3, owner_plane_inventory3},
 };
 pub use crate::three_d::oracle::indexed::{
-    KineticPeriodicIndex3, PeriodicFaceTopology3, PeriodicFaceWitness3,
+    KineticPeriodicIndex3, OwnedKineticIndex3, PeriodicFaceTopology3, PeriodicFaceWitness3,
 };
 use crate::three_d::{
     Boundary3, BoundaryPatch3, Domain3, Generator3, GeometryError3, Image3, Vec3,

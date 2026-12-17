@@ -218,6 +218,7 @@ jobs:
       - run: python3 -B benchmarks/m3/operator-faces/test_views.py -v
       - run: python3 -B benchmarks/m3/owner-slopes/test_slopes.py -v
       - run: python3 -B benchmarks/m3/swept-cover/test_cover.py -v
+      - run: python3 -B benchmarks/m3/trajectory-halo/test_halo.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_dyadic.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_incident_support.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_incident_scale.py -v

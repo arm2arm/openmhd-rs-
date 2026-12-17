@@ -220,9 +220,10 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
     } else {
         args
     };
-    let tight_path = args.first().is_some_and(|s| s == "--tight-path");
+    let path_halo = args.first().is_some_and(|s| s == "--path-halo");
+    let tight_path = path_halo || args.first().is_some_and(|s| s == "--tight-path");
     if tight_path && !owner_proofs {
-        return Err("--tight-path needs distributed owner proofs".into());
+        return Err("--tight-path and --path-halo need distributed owner proofs".into());
     }
     let args = if tight_path { &args[1..] } else { args };
     let reader = args
@@ -416,9 +417,13 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         };
         if tight_path {
             let Driver::Parallel(run) = &mut driver else {
-                return Err("--tight-path needs MPI".into());
+                return Err("--tight-path and --path-halo need MPI".into());
             };
-            run.enable_tight_path()?;
+            if path_halo {
+                run.enable_path_halo()?;
+            } else {
+                run.enable_tight_path()?;
+            }
         }
         if lloyd_close {
             let Driver::Parallel(run) = &mut driver else {
@@ -1196,6 +1201,16 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     return Err("invalid swept site counts".into());
                 }
                 eprintln!("PATHSITES {rank} {step} {} {broad} {kept}", p.local_proofs);
+                if path_halo {
+                    let [total, local] = p.path_index;
+                    if local > total
+                        || local < p.local_proofs
+                        || (p.local_proofs == 0 && local != 0)
+                    {
+                        return Err("invalid trajectory patch counts".into());
+                    }
+                    eprintln!("PATHHALO {rank} {step} {total} {local}");
+                }
             }
             if owner_proofs && p.prediction_clips > 0 {
                 eprintln!(

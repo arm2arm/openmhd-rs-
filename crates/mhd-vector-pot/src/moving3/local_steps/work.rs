@@ -69,6 +69,8 @@ pub struct MovingProfile3 {
     pub path_bytes: usize,
     /// Real sites in the broad and exact covers, summed over local owner proofs.
     pub path_sites: [usize; 2],
+    /// Sum over search openings of full and locally retained trajectories.
+    pub path_index: [usize; 2],
     /// Rebuild the moving geometry, operators and swept measures.
     pub geometry: Duration,
     /// Portion of geometry spent materializing sites and constructing
@@ -239,6 +241,7 @@ pub(super) struct Work<'a> {
     pub owner_close_field: bool,
     pub closing_samples: ClosingSamples,
     pub tight_path: bool,
+    pub path_halo: bool,
     /// Ordered digest of all producer blocks for on-demand field collection.
     pub field_key: Option<[u8; 32]>,
     /// Expected digest of this rank's subscriptions at the next opening.

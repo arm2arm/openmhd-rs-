@@ -17,6 +17,15 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(())
     }
 
+    /// Build the exact swept search from local trajectories and their
+    /// periodic halo. Requires distributed owner proofs and direct messages.
+    pub fn enable_path_halo(&mut self) -> Result<()> {
+        self.layout.agree(b"lloyd-path-halo-v1")?;
+        self.tight_path = true;
+        self.path_halo = true;
+        Ok(())
+    }
+
     /// Collectively opt into single-writer flux verification for topological
     /// moving Lloyd windows with owner rollback and partitioned gas.
     /// Prescribed motion reuses its fluxes and returns false. After a compact

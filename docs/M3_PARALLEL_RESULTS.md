@@ -56,6 +56,17 @@ before constructing the kinetic planes. Across three 8³ reopenings the tighter 
 All six mixed-clock continuations matched the accepted serial files.
 Median advance time fell 16.7% at four ranks and rose 86.0% at eight. On eight ranks the second run won every pair regardless of mode. The measurements do not establish an overall speedup.
 
+## Building the path index from local trajectories
+
+The [MPI comparison](../benchmarks/m3/trajectory-halo/README.md) starts the search
+from owner-held positions and velocities. At 32³ on eight ranks the largest search index held 10,400 of 32,768 trajectories (31.74%).
+Five spatial checks matched the complete search on every owned cell.
+Both mixed-clock layouts at 8³ and the 4³ control reproduced the
+serial trajectory and checkpoint after the two-rank restart.
+The optional path adds setup traffic. The fluid solver still
+retains a complete parent mesh. These measurements cover the
+temporary search index only.
+
 ## Moving MHD on two nodes
 
 In the [14 December Slurm campaign](../benchmarks/m4/moving-bins/owners/scaling/README.md),
