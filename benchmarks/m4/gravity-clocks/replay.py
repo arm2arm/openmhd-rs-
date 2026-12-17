@@ -73,15 +73,19 @@ def replay(text, name, refinement):
         return parts[len(prefix):]
 
     fine = name.endswith("-fine")
-    path = name.removesuffix("-fine")
-    require(path in ("adaptive", "contact", "boost") and refinement in (1, 2, 4), "case")
+    path = name.removesuffix("-fine" if fine else "-held")
+    require(path in ("adaptive", "contact", "boost", "prefix") and refinement in (1, 2, 4), "case")
     contact = path == "contact"
-    count = (2 if contact else 4)*refinement
-    width = 2.**(-8 if contact else -20)/refinement
+    prefix = path == "prefix"
+    chain = prefix or contact
+    count = (2 if chain else 4)*refinement
+    width = 2.**(-11 if prefix else -8 if contact else -20)/refinement
     require(numbers(take("BLOCKS", 5, name, refinement, count)) == (width,), "duration")
-    states = [snapshot(take, 0, 0., 27 if contact else 64)]
+    states = [snapshot(take, 0, 0., 27 if chain else 64)]
     metrics = dict(reaction=0., gcl=0., gas_work=0., particle_work=0., kick_error=0.,
                    energy=0., remap=0., solves=0, mixed=0, changed=0, deferred=0)
+    if prefix:
+        metrics["hydro"] = []
     for i in range(count):
         if i == count//2:
             resume = pos
@@ -89,7 +93,7 @@ def replay(text, name, refinement):
         opening = before.total
         potential = before.potential
         size = len(before.cells)
-        edit = not contact and i % refinement == 0
+        edit = not chain and i % refinement == 0
         if edit:
             size = 65 if (i//refinement) % 2 == 0 else 64
             potential, *opening = numbers(take("EDIT", 9, i, size))
@@ -98,6 +102,17 @@ def replay(text, name, refinement):
         gas_bins = list(map(int, take("BINS", 6, i, "G")))
         dark_bins = list(map(int, take("BINS", 6, i, "D")))
         require(dark_bins == ([0, 0, 64] if fine else [22, 21, 21]), "particle bins")
+        if prefix:
+            for _ in range(64//refinement):
+                step = len(metrics["hydro"]) + 1
+                row = take("HYDRO", 9, i, step)
+                time, = numbers(row[:1])
+                tick, ticks, cells, faces, mixed = map(int, row[1:])
+                stage = (step-1) % 4
+                require(time == step*2.**-17 and ticks > 0 and tick*4 == (stage+1)*ticks
+                        and cells == (0, 9, 0, 27)[stage] and 0 <= mixed <= faces
+                        and (cells > 0) == (mixed > 0), "fixed gas cadence")
+                metrics["hydro"].append((time, tick, ticks, cells, faces, mixed))
         for tick in range(5):
             time, solves, *defect = numbers(take("FORCE", 8, i, tick))
             require(time == (i+tick/4)*width, "gravity epoch")
@@ -143,6 +158,9 @@ def replay(text, name, refinement):
         metrics["particle_work"] += dark
         metrics["gcl"] = max(metrics["gcl"], gcl)
         metrics["mixed"] += int(mixed)
+    if prefix:
+        require(len(metrics["hydro"]) == 128 and metrics["hydro"][-1][0] == 2.**-10,
+                "pre-contact duration")
     remainder = lines[resume:pos]
     take("RESUME", 1)
     require(lines[pos:pos+len(remainder)] == remainder, "restart changed trajectory")

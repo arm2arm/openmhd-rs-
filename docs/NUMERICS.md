@@ -207,6 +207,38 @@ Changing particle positions or gas cell shapes can still change
 the discrete energy. Check that change independently of kinetic
 work. No tree correction, expansion or mid-block remap is included.
 
+#### Holding a slow pair force until its next update
+
+The [held-force comparison](../benchmarks/m4/gravity-clocks/held/README.md) is an opt-in project method.
+The same source masks and target weights give a separate contribution
+for each interaction level. Store the force on each target, including
+its mass. Holding an acceleration instead would change the paired
+impulse whenever gas crossed a face.
+
+For an interaction sampled every $s$ fine intervals of duration $h$,
+write $F_0$ and $F_1$ for successive force samples. Apply $F_0$ on
+the first half kick and on all intervening fine boundaries. The last
+half kick must supply the remainder of the trapezoidal impulse,
+
+$$
+\frac{sh}{2}(F_0 + F_1) - \left(s-\frac{1}{2}\right)h F_0
+= \frac h2 \left[F_1+(s-1)(F_1-F_0)\right].
+$$
+
+At an interior sample, average this corrected closing force and the
+next opening force $F_1$. Both half kicks then use
+$F_1 + (s-1)(F_1-F_0)/2$. No mass, position or gas flux changes
+between the halves. At a block end there is only one half kick,
+so use the full correction. For $s=1$ the force is always fresh.
+
+Apply opposite impulses at the two ends of each interaction. Divide
+by the current mass when passing each force to the kick operator.
+The first force in a block is fresh, so a synchronized restart
+requires no force history. Discard history after a rejected trial.
+These identities constrain the impulse for given samples. They do
+not impose time reversibility or conservation of gravitational energy
+on the evolving trajectory.
+
 ## Governing equations
 
 Use ideal MHD in units with magnetic permeability `μ0=1`. For density `ρ`, velocity `v`, pressure `p`, magnetic field `B` and adiabatic index `γ`, the conserved fluid state is:
