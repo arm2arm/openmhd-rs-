@@ -1386,7 +1386,10 @@ impl Hierarchy {
         } else {
             None
         };
-        work.finish(rates_start, |p, t| p.rates = t);
+        work.finish(rates_start, |p, t| {
+            p.rates = t;
+            p.limited_slopes = rates.as_ref().and_then(|r| r.limited_slopes);
+        });
         if let Some(p) = &mut work.profile {
             if p.local_fits && p.incident_supports {
                 p.operator_incidences = Some(epoch.magnetic.samples().mesh().incidence_storage());

@@ -905,6 +905,7 @@ struct ClosingRates {
 
 #[derive(Clone)]
 struct Rates {
+    limited_slopes: Option<[usize; 4]>,
     closing: Option<ClosingRates>,
     raw: Vec<Vec3>,
     chi: Vec<f64>,

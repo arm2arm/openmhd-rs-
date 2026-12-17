@@ -42,6 +42,9 @@ pub(super) fn samples(
 pub(super) fn subscriptions(op: &SharedFaceCurl3, gas: &HaloPlan) -> Result<HaloPlan> {
     let cells: Vec<_> = gas.owners().iter().map(|&r| vec![r]).collect();
     let donors = expand(op, &cells)?;
+    if op.owner_slopes() {
+        return samples(op, gas, &donors);
+    }
     let slopes = expand(op, &donors)?;
     samples(op, gas, &slopes)
 }

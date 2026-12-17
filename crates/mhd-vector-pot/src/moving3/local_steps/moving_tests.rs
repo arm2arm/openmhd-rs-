@@ -1018,6 +1018,7 @@ enum ClosingCut {
     SparseSetup,
     FirstRingKeys,
     AuditFaces,
+    OwnerSlopes,
 }
 #[test]
 fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Result<()> {
@@ -1097,6 +1098,11 @@ fn sparse_setup_preserves_mixed_reopen_and_common_clocks() -> Result<()> {
 #[test]
 fn first_ring_keys_preserve_reopen_restart_and_common_clocks() -> Result<()> {
     check_closing_cut(ClosingCut::FirstRingKeys)
+}
+
+#[test]
+fn owner_slopes_survive_mixed_restart_rollback_and_reopening() -> Result<()> {
+    check_closing_cut(ClosingCut::OwnerSlopes)
 }
 
 #[test]
@@ -1388,6 +1394,7 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
         ClosingCut::SparseSetup => run.enable_sparse_setup(),
         ClosingCut::FirstRingKeys => run.enable_first_ring_keys(),
         ClosingCut::AuditFaces => run.enable_shared_operator_faces(true),
+        ClosingCut::OwnerSlopes => run.enable_owner_slopes(),
     };
     assert!(enable(&mut run)?);
     let mut windows = 0;
@@ -1401,6 +1408,11 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
             (cut >= ClosingCut::RankMetrics).then_some([1, 0, 0, 0])
         );
         if cut >= ClosingCut::SparseSetup {
+            if cut == ClosingCut::OwnerSlopes {
+                assert_eq!(p.limited_slopes, Some([64, 64, 0, 0]));
+                assert_eq!(p.reopening_slopes, p.opening_rows.map(|_| [64, 64, 0, 0]));
+                assert_eq!(p.operator_faces.unwrap()[1], 0);
+            }
             if cut == ClosingCut::AuditFaces {
                 assert_eq!(
                     p.opening_rows.is_some(),

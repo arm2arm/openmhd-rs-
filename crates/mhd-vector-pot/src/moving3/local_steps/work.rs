@@ -145,6 +145,9 @@ pub struct MovingProfile3 {
     /// Global faces, additional metric slots, slot width, shared flag and
     /// distinct metric reads after validation on the drift and reopening.
     pub operator_faces: Option<[usize; 5]>,
+    /// Owned limiters, distinct local donors, sent rows and remote rows.
+    pub limited_slopes: Option<[usize; 4]>,
+    pub reopening_slopes: Option<[usize; 4]>,
     pub reopened_operator_faces: Option<[usize; 5]>,
     /// Operator storage before transport trimming. Same five columns as
     /// operator_incidences followed by degree bytes, window samples, image
@@ -177,12 +180,13 @@ pub(super) enum ClosingSamples {
     FirstRingKeys,
     SharedFaces,
     AuditFaces,
+    OwnerSlopes,
 }
 
 impl ClosingSamples {
     pub fn face_view(self) -> Option<bool> {
         match self {
-            Self::SharedFaces => Some(false),
+            Self::SharedFaces | Self::OwnerSlopes => Some(false),
             Self::AuditFaces => Some(true),
             _ => None,
         }
@@ -211,6 +215,7 @@ impl ClosingSamples {
                 | Self::FirstRingKeys
                 | Self::SharedFaces
                 | Self::AuditFaces
+                | Self::OwnerSlopes
         )
     }
 }

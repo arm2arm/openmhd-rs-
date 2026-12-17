@@ -110,7 +110,7 @@ impl ClosingProof {
 /// direct access to an incidence list during transport.
 fn sparse_field(
     support: &Arc<SupportedGeometry3>,
-    view: Option<bool>,
+    samples: ClosingSamples,
     ids: &[usize],
     cut: FacePartition,
     parent: &Arc<StencilKeys3>,
@@ -147,11 +147,20 @@ fn sparse_field(
         .enumerate()
         .filter_map(|(i, t)| t.then_some(i))
         .collect();
-    let mesh = match view {
+    let mesh = match samples.face_view() {
         Some(audit) => operator_mesh::OperatorMesh3::from_supported_for(support, &keep, audit)?,
         None => operator_mesh::OperatorMesh3::from_validated_for(g, &keep)?,
     };
-    let field = SharedFaceCurl3::for_stencils(mesh, g, parent, ids, &traces, Some(incident), true)?;
+    let field = SharedFaceCurl3::for_limiter(
+        mesh,
+        g,
+        parent,
+        ids,
+        &traces,
+        Some(incident),
+        true,
+        samples == ClosingSamples::OwnerSlopes,
+    )?;
     Ok((field, traces, assigned))
 }
 
@@ -170,7 +179,7 @@ impl RoutedGeometry {
             if !owners.owner_columns || !owners.local_linear {
                 return Err("sparse setup requires owner columns and linear fits".into());
             }
-            sparse_field(support, samples.face_view(), owners.ids, cut, parent)?
+            sparse_field(support, samples, owners.ids, cut, parent)?
         } else {
             restricted_field(support, owners.ids, cut, parent, owners.owner_columns)?
         };
