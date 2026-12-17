@@ -61,6 +61,7 @@ pub struct MovingSharedFaceCurl3 {
     rows: Vec<BTreeMap<usize, Vec3>>,
     departure_side: Option<DepartureSide3>,
     targets: Option<Vec<usize>>,
+    sample_work: Option<[usize; 6]>,
 }
 impl MovingSharedFaceCurl3 {
     pub fn assemble(
@@ -105,8 +106,9 @@ impl MovingSharedFaceCurl3 {
         support: &SupportedGeometry3,
         motion: &PrescribedPolygonRates3,
         targets: &[usize],
-        field: SharedFaceCurl3,
+        field: impl Into<Arc<SharedFaceCurl3>>,
     ) -> Result<Self, FitError3> {
+        let field = field.into();
         if field.targets() != Some(targets) {
             return Err(FitError3::InvalidSample);
         }
@@ -211,11 +213,11 @@ impl MovingSharedFaceCurl3 {
         Ok(map)
     }
 
-    fn assemble_with(
+    fn assemble_with<F: Into<Arc<SharedFaceCurl3>>>(
         s: &SupportedGeometry3,
         motion: &PrescribedPolygonRates3,
         departure_side: Option<DepartureSide3>,
-        field_at: impl FnOnce(&ValidatedGeometry3) -> Result<SharedFaceCurl3, FitError3>,
+        field_at: impl FnOnce(&ValidatedGeometry3) -> Result<F, FitError3>,
         targets: Option<&[usize]>,
     ) -> Result<Self, FitError3> {
         let g = s.geometry();
@@ -229,7 +231,7 @@ impl MovingSharedFaceCurl3 {
         }) {
             return Err(FitError3::InvalidSample);
         }
-        let field = field_at(g)?;
+        let field: Arc<SharedFaceCurl3> = field_at(g)?.into();
         let mesh = field.mesh();
         let count = mesh.cells().len();
         let cell = |i: usize| {
@@ -239,92 +241,162 @@ impl MovingSharedFaceCurl3 {
         let mut rows = vec![BTreeMap::<usize, Vec3>::new(); targets.map_or(count, <[usize]>::len)];
         // Limiter neighbours and remote flux traces can have static fits
         // without contributing a time derivative on this rank.
-        let relative: Vec<Vec<Vec3>> = (0..count)
-            .map(|i| -> Result<_, FitError3> {
-                if rates.is_restricted() && !field.donor(i) {
-                    return Ok(Vec::new());
-                }
-                let Some(f) = field.local_fit(i) else {
-                    return Ok(Vec::new());
-                };
-                let velocity = cell(i)?.centroid_velocity;
-                f.owners
-                    .iter()
-                    .map(|&owner| Ok(sub(cell(owner)?.centroid_velocity, velocity)))
-                    .collect()
-            })
-            .collect::<Result<_, _>>()?;
+        let relative = |i: usize| -> Result<Vec<Vec3>, FitError3> {
+            let f = field.fit(i)?;
+            let velocity = cell(i)?.centroid_velocity;
+            f.owners
+                .iter()
+                .map(|&owner| Ok(sub(cell(owner)?.centroid_velocity, velocity)))
+                .collect()
+        };
+        let local = field.owner_slopes();
+        let velocities = if local {
+            Vec::new()
+        } else {
+            (0..count)
+                .map(|i| {
+                    if (rates.is_restricted() && !field.donor(i)) || field.local_fit(i).is_none() {
+                        Ok(Vec::new())
+                    } else {
+                        relative(i)
+                    }
+                })
+                .collect::<Result<Vec<_>, _>>()?
+        };
         let batch =
             std::num::NonZeroUsize::new(moving_mesh::parallel::team_size().saturating_mul(4))
                 .unwrap();
-        moving_mesh::parallel::visit_ordered(
-            mesh.face_count(),
-            batch,
-            std::num::NonZeroUsize::MIN,
-            |j| {
-                let ends = mesh.endpoints_at(j);
-                let l = ends.left;
-                let r = ends.right.ok_or(FitError3::UnsupportedBoundary)?;
-                if l == r || (slot(targets, l).is_none() && slot(targets, r).is_none()) {
-                    return Ok(None);
+        // A sample's displacement, velocity, polynomial and weight rates
+        // are independent of the evaluation face. Bound their lifetime to
+        // a contiguous group of local moments and preserve accumulation order.
+        let faces = if local {
+            field.moment_count()
+        } else {
+            mesh.face_count()
+        };
+        let mut work = [faces, 0, 0, 0, 0, 0];
+        let width = if local { 128 } else { faces.max(1) };
+        for start in (0..faces).step_by(width) {
+            let len = width.min(faces - start);
+            let ordinal = |k| {
+                if local {
+                    field.moment_face(start + k)
+                } else {
+                    start + k
                 }
-                let f = &mesh.face_at(j);
-                let h = g.face_ref(j).map_err(|_| FitError3::InvalidSample)?;
-                let rate = motion.face(h).map_err(|_| FitError3::MotionMismatch)?;
-                let weights = field.face_weights(j)?;
-                let mut wdot = BTreeMap::<usize, f64>::new();
-                for ((i, b), center) in field
-                    .sides(j)?
-                    .into_iter()
-                    .zip([mesh.cells()[l].centroid, mesh.lifted(r, f.right_image)])
-                {
-                    let fit = field.fit(i)?;
-                    let db = basis_rate(
-                        sub(f.centroid, center),
-                        sub(rate.centroid_velocity, cell(i)?.centroid_velocity),
-                        &rate.covariance_rate,
-                    );
-                    let dw = fit.fit.quadratic_evaluation_weight_rate(
-                        &relative[i],
+            };
+            let mut ids = Vec::new();
+            if local {
+                for k in 0..len {
+                    let ends = mesh.endpoints_at(ordinal(k));
+                    let right = ends.right.ok_or(FitError3::UnsupportedBoundary)?;
+                    if ends.left == right {
+                        continue;
+                    }
+                    for i in [ends.left, right] {
+                        ids.push(i);
+                        work[1] += 1;
+                        work[3] += field.fit(i)?.owners.len();
+                    }
+                }
+                ids.sort_unstable();
+                ids.dedup();
+            }
+            let prepared =
+                moving_mesh::parallel::map_indexed(ids.len(), std::num::NonZeroUsize::MIN, |k| {
+                    let i = ids[k];
+                    field.fit(i)?.fit.quadratic_sample_rates(
+                        &relative(i)?,
                         cell(i)?.volume_rate / mesh.cells()[i].volume,
-                        b,
-                        db,
-                    )?;
-                    let base = fit.owners[0];
-                    for (&owner, v) in fit.owners.iter().zip(dw) {
-                        if base != owner {
-                            *wdot.entry(owner).or_default() += 0.5 * v;
-                            *wdot.entry(base).or_default() -= 0.5 * v;
+                    )
+                })
+                .into_iter()
+                .collect::<Result<Vec<_>, _>>()?;
+            let mut live = 0;
+            for &i in &ids {
+                live += field.fit(i)?.owners.len();
+            }
+            work[2] += ids.len();
+            work[4] += live;
+            work[5] = work[5].max(live);
+            moving_mesh::parallel::visit_ordered(
+                len,
+                batch,
+                std::num::NonZeroUsize::MIN,
+                |k| {
+                    let j = ordinal(k);
+                    let ends = mesh.endpoints_at(j);
+                    let l = ends.left;
+                    let r = ends.right.ok_or(FitError3::UnsupportedBoundary)?;
+                    if l == r || (slot(targets, l).is_none() && slot(targets, r).is_none()) {
+                        return Ok(None);
+                    }
+                    let f = &mesh.face_at(j);
+                    let h = g.face_ref(j).map_err(|_| FitError3::InvalidSample)?;
+                    let rate = motion.face(h).map_err(|_| FitError3::MotionMismatch)?;
+                    let weights = field.face_weights(j)?;
+                    let mut wdot = BTreeMap::<usize, f64>::new();
+                    for ((i, b), center) in field
+                        .sides(j)?
+                        .into_iter()
+                        .zip([mesh.cells()[l].centroid, mesh.lifted(r, f.right_image)])
+                    {
+                        let fit = field.fit(i)?;
+                        let db = basis_rate(
+                            sub(f.centroid, center),
+                            sub(rate.centroid_velocity, cell(i)?.centroid_velocity),
+                            &rate.covariance_rate,
+                        );
+                        let dw = if local {
+                            let k = ids
+                                .binary_search(&i)
+                                .map_err(|_| FitError3::InvalidSample)?;
+                            prepared[k].evaluate(b, db)?
+                        } else {
+                            fit.fit.quadratic_evaluation_weight_rate(
+                                &velocities[i],
+                                cell(i)?.volume_rate / mesh.cells()[i].volume,
+                                b,
+                                db,
+                            )?
+                        };
+                        let base = fit.owners[0];
+                        for (&owner, v) in fit.owners.iter().zip(dw) {
+                            if base != owner {
+                                *wdot.entry(owner).or_default() += 0.5 * v;
+                                *wdot.entry(base).or_default() -= 0.5 * v;
+                            }
                         }
                     }
-                }
-                Ok::<_, FitError3>(Some((weights, wdot, rate.area_vector_rate)))
-            },
-            |j, computed| {
-                let Some((weights, wdot, area_vector_rate)) = computed? else {
-                    return Ok(());
-                };
-                let f = &mesh.face_at(j);
-                let l = f.left;
-                let r = f.right.expect("validated periodic face");
-                let ends = [(l, slot(targets, l), 1.), (r, slot(targets, r), -1.)];
-                for (&owner, w) in &weights {
-                    let dw = wdot.get(&owner).copied().unwrap_or(0.);
-                    for (target, local, sign) in ends {
-                        let Some(local) = local else { continue };
-                        let vol = mesh.cells()[target].volume;
-                        let dilation = cell(target)?.volume_rate / vol;
-                        let row = rows[local].entry(owner).or_default();
-                        for (k, b) in row.iter_mut().enumerate() {
-                            *b += sign / vol
-                                * (area_vector_rate[k] * w
-                                    + f.area * f.normal[k] * (dw - dilation * w));
+                    Ok::<_, FitError3>(Some((weights, wdot, rate.area_vector_rate)))
+                },
+                |k, computed| {
+                    let j = ordinal(k);
+                    let Some((weights, wdot, area_vector_rate)) = computed? else {
+                        return Ok(());
+                    };
+                    let f = &mesh.face_at(j);
+                    let l = f.left;
+                    let r = f.right.expect("validated periodic face");
+                    let ends = [(l, slot(targets, l), 1.), (r, slot(targets, r), -1.)];
+                    for (&owner, w) in &weights {
+                        let dw = wdot.get(&owner).copied().unwrap_or(0.);
+                        for (target, local, sign) in ends {
+                            let Some(local) = local else { continue };
+                            let vol = mesh.cells()[target].volume;
+                            let dilation = cell(target)?.volume_rate / vol;
+                            let row = rows[local].entry(owner).or_default();
+                            for (k, b) in row.iter_mut().enumerate() {
+                                *b += sign / vol
+                                    * (area_vector_rate[k] * w
+                                        + f.area * f.normal[k] * (dw - dilation * w));
+                            }
                         }
                     }
-                }
-                Ok::<(), FitError3>(())
-            },
-        )?;
+                    Ok::<(), FitError3>(())
+                },
+            )?;
+        }
         if rows
             .iter()
             .flat_map(|r| r.values().flatten())
@@ -335,10 +407,11 @@ impl MovingSharedFaceCurl3 {
         Ok(Self {
             epoch: g.epoch(),
             trajectory: rates.trajectory_digest(),
-            field: Arc::new(field),
+            field,
             rows,
             departure_side,
             targets: targets.map(<[usize]>::to_vec),
+            sample_work: local.then_some(work),
         })
     }
     fn check(&self, g: &SupportedGeometry3, m: &PrescribedPolygonRates3) -> Result<(), FitError3> {
@@ -351,6 +424,10 @@ impl MovingSharedFaceCurl3 {
         }
         Ok(())
     }
+    pub(crate) fn sample_work(&self) -> Option<[usize; 6]> {
+        self.sample_work
+    }
+
     pub(crate) fn shared_field(&self) -> &Arc<SharedFaceCurl3> {
         &self.field
     }

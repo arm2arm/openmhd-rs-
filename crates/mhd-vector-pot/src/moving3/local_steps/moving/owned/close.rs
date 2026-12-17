@@ -244,6 +244,17 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(enabled)
     }
 
+    /// Limit each magnetic donor on its own rank. Only direct neighbours
+    /// consume the resulting slopes, including after a mixed-clock restart.
+    pub fn enable_owner_slopes(&mut self) -> Result<bool> {
+        self.layout.agree(b"lloyd-owner-limited-slopes-v1")?;
+        let enabled = self.enable_shared_operator_faces(false)?;
+        if enabled {
+            self.closing_samples = ClosingSamples::OwnerSlopes;
+        }
+        Ok(enabled)
+    }
+
     /// Number of global and resident magnetic rows for the distributed close.
     pub fn closed_field_storage(&self) -> Option<[usize; 2]> {
         if self.run.active.is_some() {

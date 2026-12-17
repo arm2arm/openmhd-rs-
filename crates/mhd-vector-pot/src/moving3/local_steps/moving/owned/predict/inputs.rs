@@ -35,7 +35,11 @@ impl Requests {
     fn build(op: &SharedFaceCurl3, gas: &HaloPlan, rank: usize) -> Result<(Self, Inputs)> {
         let cells: Vec<_> = gas.owners().iter().map(|&r| vec![r]).collect();
         let donors = potential::expand(op, &cells)?;
-        let slopes = potential::expand(op, &donors)?;
+        let slopes = if op.owner_slopes() {
+            donors.clone()
+        } else {
+            potential::expand(op, &donors)?
+        };
         let selected = |sets: &[Vec<usize>]| {
             sets.iter()
                 .enumerate()

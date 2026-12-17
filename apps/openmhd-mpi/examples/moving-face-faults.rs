@@ -44,6 +44,8 @@ enum Fault {
     CompactMissing,
     CompactFinite,
     MotionFinite,
+    SlopeFinite,
+    SlopeMissing,
     RawFinite,
     TensorFinite,
     TensorMissing,
@@ -151,6 +153,20 @@ impl Layout for Check<'_> {
     }
     fn peer_messages(&self, out: &[Vec<u8>]) -> StdResult<Vec<Vec<u8>>, String> {
         let mut input = self.real.peer_messages(out)?;
+        if self.rank() == 0 && matches!(self.fault.get(), Fault::SlopeFinite | Fault::SlopeMissing)
+        {
+            if let Some(packet) = input
+                .iter_mut()
+                .find(|p| p.starts_with(b"OMHSLOP1") && p.len() >= 136)
+            {
+                if self.fault.replace(Fault::None) == Fault::SlopeMissing {
+                    packet.clear();
+                } else {
+                    // Skip the tag, source, destination and first cell ordinal.
+                    packet[32] ^= 1;
+                }
+            }
+        }
         // The unweighted cut and a rebalanced pending cut can have
         // different third-party producers. Select one actual recipient.
         if self.test_tensors {
@@ -837,9 +853,11 @@ enum ClosingRoute {
     Adjacency,
     SparseSetup,
     FirstRingKeys,
+    OwnerSlopes,
 }
 
 fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
+    let slopes = route == ClosingRoute::OwnerSlopes;
     let incident = route >= ClosingRoute::Incident;
     let stencil = route >= ClosingRoute::Stencil;
     let compact = route >= ClosingRoute::Columns;
@@ -859,7 +877,9 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
             .0
             .distribute_partitioned_gas(layout, None)?
             .with_owner_rollback::<true>()?;
-        let enabled = if route == ClosingRoute::FirstRingKeys {
+        let enabled = if slopes {
+            run.enable_owner_slopes()?
+        } else if route == ClosingRoute::FirstRingKeys {
             run.enable_first_ring_keys()?
         } else if route == ClosingRoute::SparseSetup {
             run.enable_sparse_setup()?
@@ -997,6 +1017,8 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
             .copied()
             .chain(inputs.then_some(Fault::ClosedScalar))
             .chain(close_field.then_some(Fault::ClosedField))
+            .chain(slopes.then_some(Fault::SlopeMissing))
+            .chain(slopes.then_some(Fault::SlopeFinite))
         {
             layout.fault.set(fault);
             let rejected = run.advance().is_err();
@@ -1108,6 +1130,8 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
     .chain(blocks.then_some(Fault::BlockFinite))
     .chain(blocks.then_some(Fault::BlockMissing))
     .chain(incidences.then_some(Fault::BlockSurface))
+    .chain(slopes.then_some(Fault::SlopeMissing))
+    .chain(slopes.then_some(Fault::SlopeFinite))
     .chain(inputs.then_some(Fault::ClosedScalar))
     .chain(inputs.then_some(Fault::ClosedVector))
     .chain(close_field.then_some(Fault::ClosedField))
@@ -1151,6 +1175,12 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
         }
         println!(
             "TENSORFAULTS {} finite missing rollback retry common flux",
+            layout.rank()
+        );
+    }
+    if slopes {
+        println!(
+            "SLOPEFAULTS {} finite missing close opening rollback retry",
             layout.rank()
         );
     }
@@ -1473,6 +1503,7 @@ fn main() {
             | "transport-adjacency"
             | "sparse-setup"
             | "first-ring-keys"
+            | "owner-slopes"
     ) {
         direct.with_peer_halos()
     } else {
@@ -1499,6 +1530,7 @@ fn main() {
                 | "transport-adjacency"
                 | "sparse-setup"
                 | "first-ring-keys"
+                | "owner-slopes"
         ),
     };
     let run = || -> Result<()> {
@@ -1510,6 +1542,7 @@ fn main() {
             "sync-rows" => check_synchronized(&layout),
             "owner-close-inputs" if !relays => check_lloyd_close(&layout,ClosingRoute::Inputs),
             "owner-close-curl" if !relays => check_lloyd_close(&layout,ClosingRoute::Curl),
+            "owner-slopes" if !relays => check_lloyd_close(&layout,ClosingRoute::OwnerSlopes),
             "first-ring-keys" if !relays => check_lloyd_close(&layout,ClosingRoute::FirstRingKeys),
             "sparse-setup" if !relays => check_lloyd_close(&layout,ClosingRoute::SparseSetup),
             "transport-adjacency" if !relays => check_lloyd_close(&layout,ClosingRoute::Adjacency),
@@ -1531,7 +1564,7 @@ fn main() {
             "potential" => check_fits(&layout, true, true),
             "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix, direct owner-close-field, direct owner-close-inputs, direct owner-close-curl, direct owner-close-tensors, direct rank-drift-metrics, direct owner-incidences, direct transport-adjacency, direct sparse-setup, direct first-ring-keys or direct peers".into()),
+            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix, direct owner-close-field, direct owner-close-inputs, direct owner-close-curl, direct owner-close-tensors, direct rank-drift-metrics, direct owner-incidences, direct transport-adjacency, direct sparse-setup, direct first-ring-keys, direct owner-slopes or direct peers".into()),
         }
     };
     if let Err(e) = run() {

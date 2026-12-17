@@ -12,7 +12,36 @@ struct SampleRate<const N: usize> {
     dw: f64,
 }
 
+/// Geometry-dependent part of the quadratic weight derivative at one
+/// prescribed velocity. Face bases and their derivatives remain independent.
+pub struct QuadraticSampleRates3<'a> {
+    fit: &'a PointFit3,
+    rows: Vec<SampleRate<10>>,
+    volume_rate: f64,
+}
+
+impl QuadraticSampleRates3<'_> {
+    /// Evaluate the derivative for one physical basis on this same fit.
+    pub fn evaluate(&self, basis: [f64; 10], rate: [f64; 10]) -> Result<Vec<f64>, FitError3> {
+        self.fit
+            .prepared_weight_rate(&self.rows, self.volume_rate, basis, rate)
+    }
+}
+
 impl PointFit3 {
+    /// Bind the sample velocities and Vdot/V once for multiple evaluations.
+    pub fn quadratic_sample_rates(
+        &self,
+        relative_velocities: &[Vec3],
+        relative_volume_rate: f64,
+    ) -> Result<QuadraticSampleRates3<'_>, FitError3> {
+        Ok(QuadraticSampleRates3 {
+            fit: self,
+            rows: self.sample_rates(relative_velocities, relative_volume_rate)?,
+            volume_rate: relative_volume_rate,
+        })
+    }
+
     // Solve XᵀWX z = rhs through the existing scaled, pivoted QR. The
     // returned vector and rhs both belong to the unnormalized polynomial basis.
     fn solve_dual<const N: usize>(&self, rhs: [f64; N]) -> [f64; N] {
@@ -179,6 +208,21 @@ impl PointFit3 {
         physical_basis_rate: [f64; N],
     ) -> Result<Vec<f64>, FitError3> {
         let rows = self.sample_rates(relative_velocities, relative_volume_rate)?;
+        self.prepared_weight_rate(
+            &rows,
+            relative_volume_rate,
+            physical_basis,
+            physical_basis_rate,
+        )
+    }
+
+    fn prepared_weight_rate<const N: usize>(
+        &self,
+        rows: &[SampleRate<N>],
+        relative_volume_rate: f64,
+        physical_basis: [f64; N],
+        physical_basis_rate: [f64; N],
+    ) -> Result<Vec<f64>, FitError3> {
         let h = self.quality.h;
         let mut select = physical_basis;
         let mut rate = physical_basis_rate;
@@ -195,7 +239,7 @@ impl PointFit3 {
                 - physical_basis[i] * f64::from(degree) * relative_volume_rate / 3.)
                 / scale;
         }
-        let out = self.dual_rate(&rows, select, rate);
+        let out = self.dual_rate(rows, select, rate);
         if out.iter().all(|v| v.is_finite()) {
             Ok(out)
         } else {
@@ -284,6 +328,34 @@ mod tests {
             PointFit3::metric_polynomial(FitOrder3::Cubic, width.powi(3), rows, &gaps, radius)
                 .unwrap();
         (fit, values, speeds)
+    }
+
+    #[test]
+    fn quadratic_rates_share_only_sample_motion() {
+        let (cubic, _, mut speeds) = rebuild(0.);
+        let fit = PointFit3::build(FitOrder3::Quadratic, 1., cubic.samples().to_vec()).unwrap();
+        assert!(cubic.quadratic_sample_rates(&speeds, 0.).is_err());
+        assert!(fit.quadratic_sample_rates(&speeds[1..], 0.).is_err());
+        assert!(fit.quadratic_sample_rates(&speeds, f64::NAN).is_err());
+        let volume_rate = 3. / 16.;
+        let first = fit.quadratic_sample_rates(&speeds, volume_rate).unwrap();
+        for t in [-0.5, 0., 0.125] {
+            let b = point_basis(t)[..10].try_into().unwrap();
+            let db = std::array::from_fn(|i| (i as f64 - 2.) / 8.);
+            let direct = fit
+                .quadratic_evaluation_weight_rate(&speeds, volume_rate, b, db)
+                .unwrap();
+            let bits = |v: Vec<f64>| v.into_iter().map(f64::to_bits).collect::<Vec<_>>();
+            assert_eq!(bits(first.evaluate(b, db).unwrap()), bits(direct));
+        }
+        let b = point_basis(0.)[..10].try_into().unwrap();
+        speeds[0][1] += 0.25;
+        let changed = fit.quadratic_sample_rates(&speeds, volume_rate).unwrap();
+        assert_ne!(
+            first.evaluate(b, [0.; 10]).unwrap(),
+            changed.evaluate(b, [0.; 10]).unwrap()
+        );
+        assert!(first.evaluate([f64::NAN; 10], [0.; 10]).is_err());
     }
 
     #[test]

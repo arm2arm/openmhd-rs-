@@ -1,6 +1,7 @@
 //! Spatial reconstruction and the two reevaluated right-hand sides (S1–S10).
 pub(super) mod distributed;
 pub(super) mod linear;
+mod owner_slopes;
 pub(super) mod routing;
 pub(super) mod stencil;
 use super::*;
@@ -1074,7 +1075,13 @@ impl StageGeometry<'_> {
         };
         let slope_slots = inputs.map(|s| stencil::index(n, &s.slopes));
         let phi_slots = inputs.map(|s| stencil::index(n, &s.owned));
-        let donor_slots = inputs.map(|s| stencil::index(n, &s.donors));
+        let owner_donors = op
+            .owner_slopes()
+            .then(|| (0..n).filter(|&i| op.donor(i)).collect::<Vec<_>>());
+        let donor_slots = owner_donors
+            .as_deref()
+            .or_else(|| inputs.map(|s| s.donors.as_slice()))
+            .map(|ids| stencil::index(n, ids));
         let a_grad = stencil::MagneticRows(&a_grad, slope_slots.as_deref());
         let phi_grad = stencil::MagneticRows(&phi_grad, phi_slots.as_deref());
         // Dual energy: the entropy function A = (∫ρA dV)/m of each cell and its
@@ -1111,17 +1118,28 @@ impl StageGeometry<'_> {
             Linear(Vec<[Vec3; 3]>),
             CompactPoint(Vec<PotentialJet>),
         }
+        let mut limited_slopes = None;
         let donor = match induction_transport {
             InductionTransport3::LinearUpwind | InductionTransport3::DirectionalUpwind => {
                 let resolved = self.epoch.potential_limiter_faces();
-                Donor::Linear(parallel::map(inputs.map_or(n, |s| s.donors.len()), |k| {
-                    let i = inputs.map_or(k, |s| s.donors[k]);
-                    if op.donor(i) {
-                        limited_on_faces(mesh, i, &av, &a_grad, true, resolved)
-                    } else {
-                        [[0.; 3]; 3]
-                    }
-                }))
+                let limit = |i| limited_on_faces(mesh, i, &av, &a_grad, true, resolved);
+                if let Some(ids) = owner_donors.as_deref() {
+                    let (rows, counts) = owner_slopes::exchange(
+                        op,
+                        route.ok_or("owner limiter requires routed rates")?,
+                        motion.trajectory_digest(),
+                        ids,
+                        donor_slots.as_deref().ok_or("missing donor slots")?,
+                        limit,
+                    )?;
+                    limited_slopes = Some(counts);
+                    Donor::Linear(rows)
+                } else {
+                    Donor::Linear(parallel::map(inputs.map_or(n, |s| s.donors.len()), |k| {
+                        let i = inputs.map_or(k, |s| s.donors[k]);
+                        if op.donor(i) { limit(i) } else { [[0.; 3]; 3] }
+                    }))
+                }
             }
             InductionTransport3::LowDissipationPoint => {
                 Donor::CompactPoint(PotentialJet::limited_face_jets(
@@ -1639,6 +1657,7 @@ impl StageGeometry<'_> {
                 .map(|(k, rate)| sub(sub(rows.target[k], rate), raw_curl[k]))
                 .collect();
             return Ok(Rates {
+                limited_slopes,
                 closing: None,
                 timestep_limit,
                 cell_timestep_limits: rows.limits,
@@ -1854,6 +1873,7 @@ impl StageGeometry<'_> {
             return Err("invalid MHD timestep limit".into());
         }
         Ok(Rates {
+            limited_slopes,
             closing,
             timestep_limit,
             cell_timestep_limits,

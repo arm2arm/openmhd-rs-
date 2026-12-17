@@ -11,6 +11,7 @@ const LIMITS: u64 = 0x4d33_4f50_0000_0001;
 pub(in super::super) struct Reuse {
     keys: Arc<StencilKeys3>,
     matrix: Option<projection::Retained>,
+    field: Option<Arc<SharedFaceCurl3>>,
     ids: [u8; 32],
     pub halo: [u8; 32],
     pub owner_field: bool,
@@ -54,6 +55,12 @@ impl Reuse {
                         && sim.methods.magnetic == MagneticReconstruction3::Topological,
                 )?
             },
+            field: sim
+                .epoch
+                .magnetic
+                .samples()
+                .owner_slopes()
+                .then(|| Arc::clone(sim.epoch.magnetic.shared_samples())),
             matrix: work
                 .compact_columns
                 .then(|| projection::Retained::capture(&sim.epoch, &map.global))
@@ -236,7 +243,11 @@ impl Local<'_> {
             params.methods.correction,
             targets,
             &route,
-            metric::Assembly::Reopen(parent.time, self.reuse.matrix.as_ref()),
+            metric::Assembly::Reopen(
+                parent.time,
+                self.reuse.matrix.as_ref(),
+                self.reuse.field.as_ref(),
+            ),
         )?;
         let epoch = Arc::new(agree(
             layout,
@@ -311,6 +322,14 @@ impl Local<'_> {
         if let Some(p) = &mut work.profile {
             let bytes = wires.iter().map(Vec::len).sum::<usize>() - own.len();
             p.magnetic_inputs = stencil.input_counts();
+            p.reopening_slopes = staged.limited_slopes;
+            p.reopening_sample_work = epoch.magnetic.sample_work();
+            p.reused_fits = self
+                .reuse
+                .field
+                .as_ref()
+                .filter(|field| Arc::ptr_eq(field, epoch.magnetic.shared_samples()))
+                .map(|field| field.fit_count());
             p.reopened_incidences = Some(epoch.magnetic.samples().mesh().incidence_storage());
             p.reopened_operator_faces = Some(epoch.magnetic.samples().mesh().face_storage());
             p.opening_rows = Some([

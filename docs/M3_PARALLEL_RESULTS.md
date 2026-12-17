@@ -32,6 +32,22 @@ face metrics read per rank was 90.4% on eight ranks and 38.6% on
 96 ranks. The first-ring fit and the gas reconstruction still
 use overlapping neighbourhoods.
 
+## Magnetic reconstruction in irregular Lloyd windows
+
+The [MPICH study](../benchmarks/m3/owner-slopes/README.md) compares
+two paths in one build on REANA. At 8³ on eight ranks, limiting
+the vector potential on the owner reduced the drift fits from
+49,714 to 27,902. Three velocity refreshes reused 5,979 static
+fits. Grouping the velocity-dependent work reduced sample
+preparations by 75.4%. Total received data increased from
+294.524 to 296.234 MiB across the eight ranks. Across four REANA pairs per layout, median advance time fell 25.0% on eight ranks and rose 3.4% on four ranks with two workers each. The order dependence prevents a general speedup claim.
+
+Both layouts and the 4³ control reproduced the serial tick
+histories and final bytes. Four ranks rejected damaged or missing
+slopes, rolled back and retried. The experiment leaves distributed
+accepted geometry, the full static restart, common-clock work and
+inter-node scaling open.
+
 ## Moving MHD on two nodes
 
 In the [14 December Slurm campaign](../benchmarks/m4/moving-bins/owners/scaling/README.md),

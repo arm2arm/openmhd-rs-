@@ -4,6 +4,7 @@ mod bounds;
 mod cubic;
 mod qr;
 mod rate;
+pub use rate::QuadraticSampleRates3;
 
 pub use cubic::{CUBIC_TERMS, cubic_basis, cubic_weights};
 

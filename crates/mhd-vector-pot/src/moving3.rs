@@ -492,7 +492,7 @@ struct MetricOwners<'a> {
 }
 
 struct RoutedGeometry {
-    field: SharedFaceCurl3,
+    field: Arc<SharedFaceCurl3>,
     traces: Vec<usize>,
     screen: ScreenedCurl,
     rates: PrescribedPolygonRates3,
@@ -905,6 +905,7 @@ struct ClosingRates {
 
 #[derive(Clone)]
 struct Rates {
+    limited_slopes: Option<[usize; 4]>,
     closing: Option<ClosingRates>,
     raw: Vec<Vec3>,
     chi: Vec<f64>,

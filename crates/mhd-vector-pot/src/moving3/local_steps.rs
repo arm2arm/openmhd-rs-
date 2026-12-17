@@ -772,17 +772,7 @@ impl Hierarchy {
                                 owners,
                                 if cut && work.replay_planes {
                                     match flux {
-                                        Some(part)
-                                            if matches!(
-                                                work.closing_samples,
-                                                ClosingSamples::OwnerIncidences
-                                                    | ClosingSamples::TransportAdjacency
-                                                    | ClosingSamples::SparseSetup
-                                                    | ClosingSamples::FirstRingKeys
-                                                    | ClosingSamples::SharedFaces
-                                                    | ClosingSamples::AuditFaces
-                                            ) =>
-                                        {
+                                        Some(part) if work.closing_samples.owner_incidences() => {
                                             metric::DriftCut::Owned(part)
                                         }
                                         Some(part)
@@ -970,6 +960,7 @@ impl Hierarchy {
                 let field = current.magnetic.samples();
                 p.quadratic_fits = field.fit_count();
                 p.moment_faces = field.moment_count();
+                p.sample_work = current.magnetic.sample_work();
                 p.linear_fits = current.fits.len();
                 p.local_linear = current.fits.restricted();
                 p.local_fits = field.targets().is_some();
@@ -1386,7 +1377,10 @@ impl Hierarchy {
         } else {
             None
         };
-        work.finish(rates_start, |p, t| p.rates = t);
+        work.finish(rates_start, |p, t| {
+            p.rates = t;
+            p.limited_slopes = rates.as_ref().and_then(|r| r.limited_slopes);
+        });
         if let Some(p) = &mut work.profile {
             if p.local_fits && p.incident_supports {
                 p.operator_incidences = Some(epoch.magnetic.samples().mesh().incidence_storage());

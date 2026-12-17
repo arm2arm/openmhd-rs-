@@ -31,13 +31,13 @@ impl MagneticStage {
         } else {
             PrescribedPolygonRates3::build(support, velocity)?
         };
-        Self::from_local_rates(support, ids, field, rates)
+        Self::from_local_rates(support, ids, Arc::new(field), rates)
     }
 
     pub(super) fn from_local_rates(
         support: &SupportedGeometry3,
         ids: &[usize],
-        field: SharedFaceCurl3,
+        field: Arc<SharedFaceCurl3>,
         rates: PrescribedPolygonRates3,
     ) -> Result<Self> {
         let op = MovingSharedFaceCurl3::assemble_local(support, &rates, ids, field)?;
@@ -50,7 +50,7 @@ impl MagneticStage {
     pub(super) fn close_on_owners(
         support: &SupportedGeometry3,
         ids: &[usize],
-        field: SharedFaceCurl3,
+        field: Arc<SharedFaceCurl3>,
         rates: PrescribedPolygonRates3,
     ) -> Result<Self> {
         if !field.owner_columns() || support.support_ordinals().is_none() {
@@ -200,6 +200,13 @@ impl MagneticStage {
                 ))
             }
             Err(error) => Err(error.into()),
+        }
+    }
+
+    pub(super) fn sample_work(&self) -> Option<[usize; 6]> {
+        match &self.curl {
+            Curl::Quadratic(op) | Curl::Synchronized(op) => op.sample_work(),
+            Curl::Cubic { .. } => None,
         }
     }
 

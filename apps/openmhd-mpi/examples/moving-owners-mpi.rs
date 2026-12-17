@@ -202,8 +202,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--owner-incidences needs --rank-drift-metrics".into());
     }
     let args = if owner_incidences { &args[1..] } else { args };
+    let owner_slopes = args.first().is_some_and(|s| s == "--owner-slopes");
     let face_view = match args.first().map(String::as_str) {
-        Some("--shared-operator-faces") => Some(false),
+        Some("--shared-operator-faces" | "--owner-slopes") => Some(false),
         Some("--audit-operator-faces") => Some(true),
         _ => None,
     };
@@ -416,7 +417,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 if problem != "irregular" {
                     return Err("shared operator faces require the irregular Lloyd problem".into());
                 }
-                run.enable_shared_operator_faces(audit)?
+                if owner_slopes {
+                    run.enable_owner_slopes()?
+                } else {
+                    run.enable_shared_operator_faces(audit)?
+                }
             } else if first_ring && problem == "irregular" {
                 run.enable_first_ring_keys()?
             } else if sparse_setup && problem == "irregular" {
@@ -1227,6 +1232,53 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 u8::from(p.local_fits),
                 p.quadratic_fits
             );
+            if owner_slopes {
+                if p.sample_work.map(|w| w[0]) != Some(p.moment_faces)
+                    || p.reopening_sample_work.is_some() != p.reused_fits.is_some()
+                {
+                    return Err("unmatched magnetic sample counts".into());
+                }
+                for (tag, work) in [
+                    ("SAMPLES", p.sample_work),
+                    ("OPENSAMPLES", p.reopening_sample_work),
+                ] {
+                    if let Some([faces, sides, prepared, uses, built, peak]) = work {
+                        if sides > 2 * faces || prepared > sides || peak > built || built > uses {
+                            return Err("invalid moving magnetic sample inventory".into());
+                        }
+                        eprintln!(
+                            "{tag} {rank} {step} {faces} {sides} {prepared} {uses} {built} {peak}"
+                        );
+                    }
+                }
+                if p.reused_fits != p.reopened_incidences.map(|values| values[0]) {
+                    return Err("incomplete static magnetic reuse".into());
+                }
+                if let Some(rows) = p.reused_fits {
+                    eprintln!("REUSEFITS {rank} {step} {rows}");
+                }
+                for (tag, counts, expected) in [
+                    ("LIMITED", p.limited_slopes, true),
+                    (
+                        "OPENLIMITED",
+                        p.reopening_slopes,
+                        p.reopened_operator_faces.is_some(),
+                    ),
+                ] {
+                    if counts.is_some() != expected {
+                        return Err("unmatched owner limiter inventory".into());
+                    }
+                    if let Some([owned, donors, sent, received]) = counts {
+                        if owned + received != donors
+                            || donors > p.cells
+                            || (tag == "LIMITED" && donors > p.quadratic_fits)
+                        {
+                            return Err("invalid owner limiter delivery".into());
+                        }
+                        eprintln!("{tag} {rank} {step} {owned} {donors} {sent} {received}");
+                    }
+                }
+            }
             if local_linear {
                 eprintln!(
                     "LINEAR {rank} {step} {} {}",

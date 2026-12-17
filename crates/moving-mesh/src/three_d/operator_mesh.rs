@@ -83,6 +83,11 @@ impl OperatorMesh3 {
         )
     }
 
+    /// True only for a view onto this exact immutable geometric support.
+    pub fn shares_support(&self, support: &Arc<SupportedGeometry3>) -> bool {
+        matches!(&self.faces, Surfaces::Shared { support: source, .. } if Arc::ptr_eq(source, support))
+    }
+
     fn validated(
         g: &ValidatedGeometry3,
         keep: Option<&[bool]>,

@@ -8,10 +8,14 @@ mod support;
 use support::Endpoint;
 
 /// A velocity refresh at identical geometry can keep the closing cut's
-/// projection. Every drift rebuilds its coefficients.
+/// projection and immutable quadratic map. Every drift rebuilds both.
 pub(super) enum Assembly<'a> {
     Drift(f64),
-    Reopen(f64, Option<&'a projection::Retained>),
+    Reopen(
+        f64,
+        Option<&'a projection::Retained>,
+        Option<&'a Arc<SharedFaceCurl3>>,
+    ),
 }
 
 /// Only numbers survive the communicator call. The mesh epochs and transport

@@ -232,6 +232,7 @@ pub(super) struct Cut {
     // needs extra fits but never integrates those neighbours' faces.
     moment_faces: Option<Box<[usize]>>,
     owner_columns: bool,
+    owner_slopes: bool,
 }
 
 impl SharedFaceCurl3 {
@@ -265,12 +266,36 @@ impl SharedFaceCurl3 {
         incident: Option<&[usize]>,
         owner_columns: bool,
     ) -> Result<Self, FitError3> {
+        Self::for_limiter(
+            mesh,
+            geometry,
+            parent,
+            ids,
+            traces,
+            incident,
+            owner_columns,
+            false,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn for_limiter(
+        mesh: OperatorMesh3,
+        geometry: &ValidatedGeometry3,
+        parent: &Arc<StencilKeys3>,
+        ids: &[usize],
+        traces: &[usize],
+        incident: Option<&[usize]>,
+        owner_columns: bool,
+        owner_slopes: bool,
+    ) -> Result<Self, FitError3> {
         let n = mesh.cells().len();
         let bad =
             |v: &[usize]| v.windows(2).any(|p| p[0] >= p[1]) || v.last().is_some_and(|&i| i >= n);
         if bad(ids)
             || bad(traces)
             || (owner_columns && incident.is_none())
+            || (owner_slopes && !owner_columns)
             || parent.rows.len() != n
             || parent
                 .rows
@@ -301,10 +326,14 @@ impl SharedFaceCurl3 {
             }
             Ok(plus)
         };
-        // Raw transport uses both face donors. Their smooth limiter
-        // also reads the slopes of each donor's own neighbours.
+        // Limiting only the owned cells needs raw gradients on the
+        // first ring. Recomputing a remote limiter needs a second ring.
         let donors = expand(&owned)?;
-        let slopes = expand(&donors)?;
+        let slopes = if owner_slopes {
+            donors.clone()
+        } else {
+            expand(&donors)?
+        };
         let mut keep = slopes.clone();
         for &i in traces {
             keep[i] = true;
@@ -388,6 +417,7 @@ impl SharedFaceCurl3 {
                 targets: ids.to_vec(),
                 moment_faces,
                 owner_columns,
+                owner_slopes,
             })),
         })
     }
@@ -444,7 +474,11 @@ impl SharedFaceCurl3 {
         self.cut.as_ref().is_none_or(|cut| cut.donors[i])
     }
 
-    /// A smooth-limited donor also reads its face neighbours' slopes.
+    pub(crate) fn owner_slopes(&self) -> bool {
+        self.cut.as_ref().is_some_and(|cut| cut.owner_slopes)
+    }
+
+    /// Raw gradients needed to limit either local cells or all donors.
     pub(crate) fn needs_slope(&self, i: usize) -> bool {
         self.cut.as_ref().is_none_or(|cut| cut.slopes[i])
     }

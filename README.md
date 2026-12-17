@@ -20,6 +20,8 @@ case in 26.09 s, down from 125.46 s (three-run medians). The [optional geometry 
 also splits 512 cell clips and 4,061 face solves among the ranks.
 The [shared operator view](benchmarks/m3/operator-faces/README.md)
 saves a second copy of the face metrics during motion and reopening.
+The [owner limiter](benchmarks/m3/owner-slopes/README.md) cut
+quadratic drift fits by 43.9% in the 8³ eight-rank restart.
 Each rank still stores the full accepted mesh.
 
 [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).

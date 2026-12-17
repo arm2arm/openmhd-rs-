@@ -1,0 +1,418 @@
+[
+  {
+    "job": {
+      "case": {
+        "binary": "dc139070295fea619c88f7ec0e9ae7ca6841211df2f9a183793ea434de76cbff",
+        "mode": "restart",
+        "parent": "5271bf3806c029da366a4ff6672cc8056c872884802d1d2bf22274414b75a221",
+        "parts": 5,
+        "ranks": 4,
+        "runner": "27cdcab016423a9cf4f8e7b88d1a4814d9242b22aaca2609311e808c7b59c109",
+        "side": 8,
+        "source": "5346de5f921d3c2eca535894ae8d3ccb924c44e6",
+        "wave": false,
+        "workers": 2
+      },
+      "driver": "43a33e5a134822e481f85a0adfe8aee6e08ce3f3f7c2ce4cf2ad8e030a66047f",
+      "pair": 1,
+      "science": {
+        "control": "fba3a5638218878668b41bb3a6b8d7cab478618644b7a37913981b2572cc2110",
+        "restart": "89b483b5fc469d15c48840e89783e53caedbcabfa81a9060f2fae9632aae52cb"
+      },
+      "serial": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a"
+    },
+    "results": [
+      {
+        "checkpoint": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a",
+        "cost": [
+          "COST 0 115.679393251 145352 556045 45172205",
+          "COST 1 115.693104906 147636 551911 38838422",
+          "COST 2 115.674699880 146788 731945 37721334",
+          "COST 3 115.680261070 154112 1084171 43812819"
+        ],
+        "mode": "control",
+        "stamp": "fba3a5638218878668b41bb3a6b8d7cab478618644b7a37913981b2572cc2110"
+      },
+      {
+        "checkpoint": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a",
+        "cost": [
+          "COST 0 104.386802631 143088 556045 45417533",
+          "COST 1 104.397786872 143548 551911 39111110",
+          "COST 2 104.405335585 147584 731945 37956022",
+          "COST 3 104.382227276 150348 1084171 44067267"
+        ],
+        "mode": "restart",
+        "stamp": "89b483b5fc469d15c48840e89783e53caedbcabfa81a9060f2fae9632aae52cb"
+      }
+    ],
+    "workflow": "bfd7e9f7663584d10f4107af1ac5b468c56b914ed77a0cd02359745465ce9db6"
+  },
+  {
+    "job": {
+      "case": {
+        "binary": "dc139070295fea619c88f7ec0e9ae7ca6841211df2f9a183793ea434de76cbff",
+        "mode": "restart",
+        "parent": "5271bf3806c029da366a4ff6672cc8056c872884802d1d2bf22274414b75a221",
+        "parts": 5,
+        "ranks": 4,
+        "runner": "27cdcab016423a9cf4f8e7b88d1a4814d9242b22aaca2609311e808c7b59c109",
+        "side": 8,
+        "source": "5346de5f921d3c2eca535894ae8d3ccb924c44e6",
+        "wave": false,
+        "workers": 2
+      },
+      "driver": "43a33e5a134822e481f85a0adfe8aee6e08ce3f3f7c2ce4cf2ad8e030a66047f",
+      "pair": 2,
+      "science": {
+        "control": "fba3a5638218878668b41bb3a6b8d7cab478618644b7a37913981b2572cc2110",
+        "restart": "89b483b5fc469d15c48840e89783e53caedbcabfa81a9060f2fae9632aae52cb"
+      },
+      "serial": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a"
+    },
+    "results": [
+      {
+        "checkpoint": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a",
+        "cost": [
+          "COST 0 106.226970370 143632 556045 45417533",
+          "COST 1 106.194475103 144544 551911 39111110",
+          "COST 2 106.229397381 145912 731945 37956022",
+          "COST 3 106.218496257 150808 1084171 44067267"
+        ],
+        "mode": "restart",
+        "stamp": "89b483b5fc469d15c48840e89783e53caedbcabfa81a9060f2fae9632aae52cb"
+      },
+      {
+        "checkpoint": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a",
+        "cost": [
+          "COST 0 66.397306780 146028 556045 45172205",
+          "COST 1 66.391090222 146436 551911 38838422",
+          "COST 2 66.436852605 147276 731945 37721334",
+          "COST 3 66.427028918 151084 1084171 43812819"
+        ],
+        "mode": "control",
+        "stamp": "fba3a5638218878668b41bb3a6b8d7cab478618644b7a37913981b2572cc2110"
+      }
+    ],
+    "workflow": "4aed80bf7f5b1f9d073cb2b8cae089eaa374f2d734ac75ebf89ebe69c06edd5b"
+  },
+  {
+    "job": {
+      "case": {
+        "binary": "dc139070295fea619c88f7ec0e9ae7ca6841211df2f9a183793ea434de76cbff",
+        "mode": "restart",
+        "parent": "5271bf3806c029da366a4ff6672cc8056c872884802d1d2bf22274414b75a221",
+        "parts": 5,
+        "ranks": 4,
+        "runner": "27cdcab016423a9cf4f8e7b88d1a4814d9242b22aaca2609311e808c7b59c109",
+        "side": 8,
+        "source": "5346de5f921d3c2eca535894ae8d3ccb924c44e6",
+        "wave": false,
+        "workers": 2
+      },
+      "driver": "43a33e5a134822e481f85a0adfe8aee6e08ce3f3f7c2ce4cf2ad8e030a66047f",
+      "pair": 3,
+      "science": {
+        "control": "fba3a5638218878668b41bb3a6b8d7cab478618644b7a37913981b2572cc2110",
+        "restart": "89b483b5fc469d15c48840e89783e53caedbcabfa81a9060f2fae9632aae52cb"
+      },
+      "serial": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a"
+    },
+    "results": [
+      {
+        "checkpoint": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a",
+        "cost": [
+          "COST 0 93.102333369 144868 556045 45417533",
+          "COST 1 93.066476600 145952 551911 39111110",
+          "COST 2 93.066024633 146152 731945 37956022",
+          "COST 3 93.131159051 152940 1084171 44067267"
+        ],
+        "mode": "restart",
+        "stamp": "89b483b5fc469d15c48840e89783e53caedbcabfa81a9060f2fae9632aae52cb"
+      },
+      {
+        "checkpoint": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a",
+        "cost": [
+          "COST 0 88.500970840 145768 556045 45172205",
+          "COST 1 88.522213628 147852 551911 38838422",
+          "COST 2 88.504778502 147208 731945 37721334",
+          "COST 3 88.498547011 151176 1084171 43812819"
+        ],
+        "mode": "control",
+        "stamp": "fba3a5638218878668b41bb3a6b8d7cab478618644b7a37913981b2572cc2110"
+      }
+    ],
+    "workflow": "6e044f4ad14ea6df1ad4cebe422ffe185040062d6c3e5fa2946c770df7f5e945"
+  },
+  {
+    "job": {
+      "case": {
+        "binary": "dc139070295fea619c88f7ec0e9ae7ca6841211df2f9a183793ea434de76cbff",
+        "mode": "restart",
+        "parent": "5271bf3806c029da366a4ff6672cc8056c872884802d1d2bf22274414b75a221",
+        "parts": 5,
+        "ranks": 4,
+        "runner": "27cdcab016423a9cf4f8e7b88d1a4814d9242b22aaca2609311e808c7b59c109",
+        "side": 8,
+        "source": "5346de5f921d3c2eca535894ae8d3ccb924c44e6",
+        "wave": false,
+        "workers": 2
+      },
+      "driver": "43a33e5a134822e481f85a0adfe8aee6e08ce3f3f7c2ce4cf2ad8e030a66047f",
+      "pair": 4,
+      "science": {
+        "control": "fba3a5638218878668b41bb3a6b8d7cab478618644b7a37913981b2572cc2110",
+        "restart": "89b483b5fc469d15c48840e89783e53caedbcabfa81a9060f2fae9632aae52cb"
+      },
+      "serial": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a"
+    },
+    "results": [
+      {
+        "checkpoint": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a",
+        "cost": [
+          "COST 0 107.756697128 145892 556045 45172205",
+          "COST 1 107.718970196 146960 551911 38838422",
+          "COST 2 107.737145353 150028 731945 37721334",
+          "COST 3 107.768029087 151504 1084171 43812819"
+        ],
+        "mode": "control",
+        "stamp": "fba3a5638218878668b41bb3a6b8d7cab478618644b7a37913981b2572cc2110"
+      },
+      {
+        "checkpoint": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a",
+        "cost": [
+          "COST 0 98.430817390 142828 556045 45417533",
+          "COST 1 98.435503379 143852 551911 39111110",
+          "COST 2 98.438080831 145632 731945 37956022",
+          "COST 3 98.460783881 150760 1084171 44067267"
+        ],
+        "mode": "restart",
+        "stamp": "89b483b5fc469d15c48840e89783e53caedbcabfa81a9060f2fae9632aae52cb"
+      }
+    ],
+    "workflow": "7db2316f22c389d30b49298b6d5b37e6c793f3f6a53d3ad3d6b370570c349acf"
+  },
+  {
+    "job": {
+      "case": {
+        "binary": "dc139070295fea619c88f7ec0e9ae7ca6841211df2f9a183793ea434de76cbff",
+        "mode": "restart",
+        "parent": "5271bf3806c029da366a4ff6672cc8056c872884802d1d2bf22274414b75a221",
+        "parts": 5,
+        "ranks": 8,
+        "runner": "27cdcab016423a9cf4f8e7b88d1a4814d9242b22aaca2609311e808c7b59c109",
+        "side": 8,
+        "source": "5346de5f921d3c2eca535894ae8d3ccb924c44e6",
+        "wave": false,
+        "workers": 1
+      },
+      "driver": "43a33e5a134822e481f85a0adfe8aee6e08ce3f3f7c2ce4cf2ad8e030a66047f",
+      "pair": 1,
+      "science": {
+        "control": "a353d3ec79e128ff2bd0fa217a8b8e20ac4f15e84158d5ee9bffe4b195ffa67a",
+        "restart": "16c8da772cdd431e66a96c4a6c1a95b1f3c04a9e905bb12e5dd97769693827a3"
+      },
+      "serial": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a"
+    },
+    "results": [
+      {
+        "checkpoint": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a",
+        "cost": [
+          "COST 0 124.915005902 112116 279101 44556441",
+          "COST 1 124.900514860 112272 277652 36718764",
+          "COST 2 124.909625056 111844 276514 35806946",
+          "COST 3 124.890284188 112036 275557 34692588",
+          "COST 4 124.888773505 112252 276818 34737204",
+          "COST 5 124.919347794 114780 454739 37029578",
+          "COST 6 124.897765560 116476 540320 39981140",
+          "COST 7 124.891375256 115928 544011 45308167"
+        ],
+        "mode": "control",
+        "stamp": "a353d3ec79e128ff2bd0fa217a8b8e20ac4f15e84158d5ee9bffe4b195ffa67a"
+      },
+      {
+        "checkpoint": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a",
+        "cost": [
+          "COST 0 31.733225563 108016 279101 44757993",
+          "COST 1 31.730003525 108628 277652 36946156",
+          "COST 2 31.733473782 108456 276514 36000962",
+          "COST 3 31.730961600 109216 275557 34886572",
+          "COST 4 31.734695064 109596 276818 34931156",
+          "COST 5 31.733896334 112340 454739 37269130",
+          "COST 6 31.738407193 113756 540320 40270852",
+          "COST 7 31.734876755 113360 544011 45561399"
+        ],
+        "mode": "restart",
+        "stamp": "16c8da772cdd431e66a96c4a6c1a95b1f3c04a9e905bb12e5dd97769693827a3"
+      }
+    ],
+    "workflow": "9cc1dfd063e3a2fcb698c9c7f0e8dd16fc0c100925f9c65553a96ea2cc66ab07"
+  },
+  {
+    "job": {
+      "case": {
+        "binary": "dc139070295fea619c88f7ec0e9ae7ca6841211df2f9a183793ea434de76cbff",
+        "mode": "restart",
+        "parent": "5271bf3806c029da366a4ff6672cc8056c872884802d1d2bf22274414b75a221",
+        "parts": 5,
+        "ranks": 8,
+        "runner": "27cdcab016423a9cf4f8e7b88d1a4814d9242b22aaca2609311e808c7b59c109",
+        "side": 8,
+        "source": "5346de5f921d3c2eca535894ae8d3ccb924c44e6",
+        "wave": false,
+        "workers": 1
+      },
+      "driver": "43a33e5a134822e481f85a0adfe8aee6e08ce3f3f7c2ce4cf2ad8e030a66047f",
+      "pair": 2,
+      "science": {
+        "control": "a353d3ec79e128ff2bd0fa217a8b8e20ac4f15e84158d5ee9bffe4b195ffa67a",
+        "restart": "16c8da772cdd431e66a96c4a6c1a95b1f3c04a9e905bb12e5dd97769693827a3"
+      },
+      "serial": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a"
+    },
+    "results": [
+      {
+        "checkpoint": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a",
+        "cost": [
+          "COST 0 117.232301571 107988 279101 44757993",
+          "COST 1 117.237046975 110628 277652 36946156",
+          "COST 2 117.229960808 108564 276514 36000962",
+          "COST 3 117.251629525 109348 275557 34886572",
+          "COST 4 117.245201078 109400 276818 34931156",
+          "COST 5 117.235346979 112224 454739 37269130",
+          "COST 6 117.240278213 113940 540320 40270852",
+          "COST 7 117.232165006 113176 544011 45561399"
+        ],
+        "mode": "restart",
+        "stamp": "16c8da772cdd431e66a96c4a6c1a95b1f3c04a9e905bb12e5dd97769693827a3"
+      },
+      {
+        "checkpoint": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a",
+        "cost": [
+          "COST 0 50.381179717 112144 279101 44556441",
+          "COST 1 50.383181788 112156 277652 36718764",
+          "COST 2 50.384543595 112072 276514 35806946",
+          "COST 3 50.384820617 111972 275557 34692588",
+          "COST 4 50.387721903 114308 276818 34737204",
+          "COST 5 50.387902545 114796 454739 37029578",
+          "COST 6 50.393439265 116120 540320 39981140",
+          "COST 7 50.393480362 115924 544011 45308167"
+        ],
+        "mode": "control",
+        "stamp": "a353d3ec79e128ff2bd0fa217a8b8e20ac4f15e84158d5ee9bffe4b195ffa67a"
+      }
+    ],
+    "workflow": "d5eb6b4b48b07421fe008f457c972429407a48c4f51a06ffff5fdc566d493ba9"
+  },
+  {
+    "job": {
+      "case": {
+        "binary": "dc139070295fea619c88f7ec0e9ae7ca6841211df2f9a183793ea434de76cbff",
+        "mode": "restart",
+        "parent": "5271bf3806c029da366a4ff6672cc8056c872884802d1d2bf22274414b75a221",
+        "parts": 5,
+        "ranks": 8,
+        "runner": "27cdcab016423a9cf4f8e7b88d1a4814d9242b22aaca2609311e808c7b59c109",
+        "side": 8,
+        "source": "5346de5f921d3c2eca535894ae8d3ccb924c44e6",
+        "wave": false,
+        "workers": 1
+      },
+      "driver": "43a33e5a134822e481f85a0adfe8aee6e08ce3f3f7c2ce4cf2ad8e030a66047f",
+      "pair": 3,
+      "science": {
+        "control": "a353d3ec79e128ff2bd0fa217a8b8e20ac4f15e84158d5ee9bffe4b195ffa67a",
+        "restart": "16c8da772cdd431e66a96c4a6c1a95b1f3c04a9e905bb12e5dd97769693827a3"
+      },
+      "serial": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a"
+    },
+    "results": [
+      {
+        "checkpoint": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a",
+        "cost": [
+          "COST 0 89.266361836 110272 279101 44757993",
+          "COST 1 89.230693510 108480 277652 36946156",
+          "COST 2 89.248732223 108436 276514 36000962",
+          "COST 3 89.223113860 111072 275557 34886572",
+          "COST 4 89.271314798 109396 276818 34931156",
+          "COST 5 89.234052668 112320 454739 37269130",
+          "COST 6 89.261481877 113740 540320 40270852",
+          "COST 7 89.215277004 114004 544011 45561399"
+        ],
+        "mode": "restart",
+        "stamp": "16c8da772cdd431e66a96c4a6c1a95b1f3c04a9e905bb12e5dd97769693827a3"
+      },
+      {
+        "checkpoint": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a",
+        "cost": [
+          "COST 0 95.116399381 112284 279101 44556441",
+          "COST 1 95.088620520 112200 277652 36718764",
+          "COST 2 95.084587635 111912 276514 35806946",
+          "COST 3 95.087276991 111796 275557 34692588",
+          "COST 4 95.096402148 112264 276818 34737204",
+          "COST 5 95.096306796 114828 454739 37029578",
+          "COST 6 95.096470307 118200 540320 39981140",
+          "COST 7 95.097012816 116172 544011 45308167"
+        ],
+        "mode": "control",
+        "stamp": "a353d3ec79e128ff2bd0fa217a8b8e20ac4f15e84158d5ee9bffe4b195ffa67a"
+      }
+    ],
+    "workflow": "31b74403ec94c1e5f6bf3c426e70e749f130776d6a9eb41cc0d9f4c7969c5971"
+  },
+  {
+    "job": {
+      "case": {
+        "binary": "dc139070295fea619c88f7ec0e9ae7ca6841211df2f9a183793ea434de76cbff",
+        "mode": "restart",
+        "parent": "5271bf3806c029da366a4ff6672cc8056c872884802d1d2bf22274414b75a221",
+        "parts": 5,
+        "ranks": 8,
+        "runner": "27cdcab016423a9cf4f8e7b88d1a4814d9242b22aaca2609311e808c7b59c109",
+        "side": 8,
+        "source": "5346de5f921d3c2eca535894ae8d3ccb924c44e6",
+        "wave": false,
+        "workers": 1
+      },
+      "driver": "43a33e5a134822e481f85a0adfe8aee6e08ce3f3f7c2ce4cf2ad8e030a66047f",
+      "pair": 4,
+      "science": {
+        "control": "a353d3ec79e128ff2bd0fa217a8b8e20ac4f15e84158d5ee9bffe4b195ffa67a",
+        "restart": "16c8da772cdd431e66a96c4a6c1a95b1f3c04a9e905bb12e5dd97769693827a3"
+      },
+      "serial": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a"
+    },
+    "results": [
+      {
+        "checkpoint": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a",
+        "cost": [
+          "COST 0 134.120042282 112072 279101 44556441",
+          "COST 1 134.111453529 112152 277652 36718764",
+          "COST 2 134.108290092 113956 276514 35806946",
+          "COST 3 134.130524220 111920 275557 34692588",
+          "COST 4 134.074241050 112144 276818 34737204",
+          "COST 5 134.119773010 114916 454739 37029578",
+          "COST 6 134.128172645 116108 540320 39981140",
+          "COST 7 134.120463172 116424 544011 45308167"
+        ],
+        "mode": "control",
+        "stamp": "a353d3ec79e128ff2bd0fa217a8b8e20ac4f15e84158d5ee9bffe4b195ffa67a"
+      },
+      {
+        "checkpoint": "ac881514ba554692a2b22ade6aef1741817bb5eba0f93298898c8a198d6dde2a",
+        "cost": [
+          "COST 0 75.710487898 108084 279101 44757993",
+          "COST 1 75.704167945 109128 277652 36946156",
+          "COST 2 75.725362727 108728 276514 36000962",
+          "COST 3 75.718933312 109244 275557 34886572",
+          "COST 4 75.709950126 109584 276818 34931156",
+          "COST 5 75.713400246 112268 454739 37269130",
+          "COST 6 75.729054758 113984 540320 40270852",
+          "COST 7 75.717035914 113112 544011 45561399"
+        ],
+        "mode": "restart",
+        "stamp": "16c8da772cdd431e66a96c4a6c1a95b1f3c04a9e905bb12e5dd97769693827a3"
+      }
+    ],
+    "workflow": "9ac65b3b62efaffda435cf3ad73843f75815756268cc9333efe3ea7a58212ea7"
+  }
+]
