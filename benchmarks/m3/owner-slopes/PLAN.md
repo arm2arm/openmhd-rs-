@@ -38,3 +38,17 @@ local face and stencil inventories. Record the peak temporary rows.
    in the [previous plan](../operator-faces/PLAN.md).
 4. Report costs and regressions. The accepted catalogue, static parent
    and common-clock work remain separate M3 requirements.
+
+## Matched timings on REANA
+
+Separate workflows can have very different elapsed times. Once the
+complete comparison and independent replay pass, run four new paired
+workflows per 8³ layout. Each has eight CPU slots and 8 GiB. Keep
+the pending input, reader, binary and worker placement within each
+allocation fixed. Run the control first on pairs 1 and 4 and the
+owner mode first on pairs 2 and 3. Report every pair, including
+regressions. Use the maximum rank advance time from the solver's
+`COST` record. Compare medians at four ranks with two workers each
+and at eight ranks with one worker each. Require exact agreement with
+the registered per-rank science, work counters and serial checkpoint
+for both halves. This comparison cannot establish inter-node scaling.

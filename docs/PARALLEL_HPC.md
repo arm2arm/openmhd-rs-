@@ -45,6 +45,16 @@ distinct metrics read on each rank. Connectivity and the initial
 closure check still visit the entire catalogue. The count excludes
 these passes.
 
+To run the [owner slope comparison](../benchmarks/m3/owner-slopes/README.md),
+use `--owner-slopes` in place of `--shared-operator-faces` on the same
+driver. Keep the owner-incidence, motion, projection and mixed-clock
+options in the [registered command](../benchmarks/m3/owner-slopes/case.py).
+The `LIMITED` lines report owned rows, required donors, outgoing
+and incoming slopes. `REUSEFITS` counts static rows shared from the
+closing cut. `SAMPLES` and `OPENSAMPLES` give local face count, side
+uses, prepared fits, sample uses, prepared samples and peak live
+samples in the bounded motion calculation.
+
 ## Balancing replicated periodic MHD face work
 
 The [adaptive MPI driver](../apps/openmhd-mpi/examples/adaptive-mpi.rs)

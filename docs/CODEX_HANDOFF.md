@@ -24,11 +24,20 @@ use solver `aaa5acdf40`. With the same owner-clipped restart,
 `--shared-operator-faces` reuses the accepted face data on drift
 and reopening. Use `--audit-operator-faces` to count the distinct
 metric reads after validation. On 96 ranks the median was 1,568
-of 4,061 faces at 8³. Next, separate first-ring fit reads from
-gas reconstruction at neighbouring endpoints. Measure the overlap
-before exchanging fitted rows between owners. Preserve the serial
-audit, collective failure, retry, rollback and same-build file
-comparisons.
+of 4,061 faces at 8³.
+
+The [owner-limiter comparison](../benchmarks/m3/owner-slopes/README.md)
+uses solver `5346de5f92` and `--owner-slopes` in place of
+`--shared-operator-faces`. On the 8³ restart with eight MPICH ranks,
+the 14 drifts needed 27,902 quadratic fits instead of 49,714. The
+three openings reused 5,979 fits. The sample motion terms are
+shared only within one group of at most 128 incident faces at a
+single velocity. Across four REANA pairs per layout, median advance time fell 25.0% on eight ranks and rose 3.4% on four ranks with two workers each. The order dependence prevents a general speedup claim. Keep the mode opt-in. Repeat on two
+Slurm nodes with rotated readers and 96 ranks, checking idle ranks,
+migration, rollback and payloads against the serial files.
+The remaining M3 work includes the replicated accepted geometry,
+static restart operators and common-clock stages. Keep the dense
+operator and the independent serial audit as controls.
 
 ## W92 physical wave history, 16 December 2026 UTC
 

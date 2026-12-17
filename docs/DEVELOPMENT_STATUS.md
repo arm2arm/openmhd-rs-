@@ -32,6 +32,10 @@ show that a second face array can be removed on drifts and
 reopenings. In the 8³ case this saves 422,344 bytes of array
 storage per rank per operator. Each rank still stores the full
 accepted geometry.
+The [magnetic reconstruction comparison](../benchmarks/m3/owner-slopes/README.md)
+reduced 8³ drift fits by 33.6% on four ranks and 43.9% on eight
+ranks during a mixed-clock restart. All six continuations matched
+the serial checkpoint. Across four REANA pairs per layout, median advance time fell 25.0% on eight ranks and rose 3.4% on four ranks with two workers each. The order dependence prevents a general speedup claim. M3 remains at 15 of 16.
 See also the [M5 methods and limitations register](CORE_SOLVER_LIMITS.md).
 The [constant-gauge and magnetic-mean review](../tests/reference/m2c_oblique_wave/b01-gauge-w92-20261216/README.md)
 covers 552 frame windows through 71.875% of the period. The [moving-cell comparison](../benchmarks/m4/moving-bins/owners/scaling/evolved/README.md)
