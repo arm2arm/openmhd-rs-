@@ -1,6 +1,6 @@
 # OpenMHD-RS development review
 
-**16 December 2026 UTC · M0–M5 first**
+**17 December 2026 UTC · M0–M5 first**
 
 The immediate target is a conservative 3D vector-potential MHD step that
 gives the same physical answer with different clocks and rank layouts.
@@ -15,7 +15,7 @@ A production cosmological or galaxy-merger run is premature.
 
 ## Roadmap at a glance
 
-On 16 December 2026 the [roadmap](ROADMAP.md) has **96 of 141 items
+On 17 December 2026 the [roadmap](ROADMAP.md) has **96 of 141 items
 checked**. M0–M5 have 80 of 92 checked (87.0%) and 12 open (13.0%).
 The [Slurm schedule](M5_GEOMETRY_RELEASE.md) ran all ten release-scale
 geometry cases twice. Ordinary CI verifies the archived outputs.
@@ -70,20 +70,27 @@ by a further 17.1% on the 16³ geometry sample and 4.5% on the
 memory were similar. Distributing the remaining surface and cell
 measurements and the synchronized state is still necessary.
 
+[Sparse operator setup](../benchmarks/m4/moving-bins/owners/scaling/compact/SPARSE_SETUP.md) reduced allocated space for the
+neighbour lists and their checks from 1,474,560 to 527,168
+bytes during fitting at the first synchronized step on 8³ with
+eight ranks. Five MPI comparisons matched serial. Application
+traffic was unchanged and no step rebuilt the missing rows.
+The ordered face metrics and sample identities remain global.
+
 [Transport adjacency](../benchmarks/m4/moving-bins/owners/scaling/compact/TRANSPORT_ADJACENCY.md) kept 31,924 of
 64,976 directed operator entries at the first 8³
 synchronization on eight ranks. Allocation for those lists fell
 65.4%. All 16 ticks, restart and rollback matched the controls
-without additional application traffic. Initial fit and projection
-assembly still use the full adjacency.
+without additional application traffic. This earlier option built
+all rows before releasing the temporary ones.
 
 [Owner cell-to-face lists](../benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_INCIDENCES.md)
 reduced the storage allocated for those lists by 87.5% on eight
 ranks at 8³. The solver received 0.31% more application bytes.
 All five paired trajectories matched serial. The 16³ geometry
 comparison verified motion on 27,847 faces assigned to a rank
-that owned neither endpoint. The solver still builds a separate
-global adjacency for the field operators.
+that owned neither endpoint. That run used a separate global
+neighbour list for the field operators.
 
 [Grouping geometry measurements by rank](../benchmarks/m4/moving-bins/owners/scaling/compact/RANK_DRIFT_METRICS.md)
 reduced application receives by 5.64% across 16 ticks at 8³ on eight

@@ -231,6 +231,18 @@ payload matched. Gas traffic fell another 4.5%. The single timing
 pair and peak resident memory showed little change. Surface and cell
 records are still replicated, including at the synchronization point.
 
+## Selecting operator rows before fitting
+
+[Sparse setup](../benchmarks/m4/moving-bins/owners/scaling/compact/SPARSE_SETUP.md)
+allocates rows for local cells, their neighbours and the endpoints
+of assigned fluxes. Wider fit rings use temporary rows checked
+against the current surface metrics. At the first synchronized
+step on 8³ with eight ranks, the setup lists and check counts
+occupied 527,168 bytes, down from 1,474,560. All five pairs
+matched the serial histories with unchanged application traffic.
+The reduction measures these arrays at assembly. The timings
+do not establish a speedup.
+
 ## Operator storage after fitting
 
 [Transport adjacency](../benchmarks/m4/moving-bins/owners/scaling/compact/TRANSPORT_ADJACENCY.md)
@@ -239,8 +251,8 @@ and the transpose on each rank. On the 8³ case with eight ranks
 the allocated operator list storage fell from 1,474,560 to
 510,784 bytes at the first synchronized step. The retained
 lists matched on reopening. The five 16-tick pairs received the
-same application bytes and matched the serial checkpoints. Each
-rank still builds full adjacency before releasing those rows.
+same application bytes and matched the serial checkpoints. This
+earlier option built all rows before releasing temporary ones.
 
 ## Retaining cell incidences on their owners
 
@@ -418,9 +430,10 @@ M3 has one open roadmap item covering several code paths. The current
 solver distributes cell clipping, shared-face work and many field
 operations. On the [irregular Lloyd fixture](../benchmarks/m4/moving-bins/owners/geometry/README.md)
 the owner-incidence path keeps each full cell fan on its owner.
-All ranks still reconstruct the ordered surface metrics and build
-full operator adjacency before restricting it for transport. Setup
-storage grows with the global count even at constant cells per rank.
+The sparse setup option builds only the required operator rows.
+All ranks still reconstruct the ordered surface metrics and store
+the periodic stencil identities. Setup storage grows with the
+global count even at constant cells per rank.
 
 | Work that can proceed alongside M2 | Remaining dependency | Evidence needed |
 | --- | --- | --- |
