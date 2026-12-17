@@ -209,6 +209,19 @@ timing pairs matched. The first offline comparison missed the extra
 writer check after migration. Job 5537 verified the corrected accounting
 across 384 tests. All 17 REANA cases matched.
 
+## Sparse operator setup, 17 December 2026 UTC
+
+[Solver `edd7953e54`](../benchmarks/m4/moving-bins/owners/scaling/compact/SPARSE_SETUP.md) accepts `--sparse-setup` in place of
+`--transport-adjacency`. It selects the transport rows before
+fitting and resolves other periodic neighbours from the accepted
+identities. Check `FITSETUP` and `OPENSETUP` against `ADJACENCY`
+and `OPENADJ`. The five paired histories, pending restart and fault
+recovery matched on REANA. Setup list storage, including the side
+counts, fell 64.2% at the first 8³ synchronization on eight ranks.
+Ordered metrics, the stencil catalogue and generator velocities
+still have global dependencies. Next reduce replicated data and
+measure multi-node scaling. M3 remains at 15 of 16.
+
 ## Operator transport adjacency, 16 December 2026 UTC
 
 [Solver `2d8394505b`](../benchmarks/m4/moving-bins/owners/scaling/compact/TRANSPORT_ADJACENCY.md) adds `--transport-adjacency` after

@@ -1,6 +1,43 @@
 use super::*;
 
-use moving_mesh::three_d::{Image3, operator_mesh::CellId};
+use moving_mesh::three_d::{FaceKey3, Image3, operator_mesh::CellId};
+
+/// Periodic trajectory offsets can have large winding differences.
+/// Use three signed bytes only if the entire row is representable.
+#[derive(Clone, PartialEq, Eq)]
+enum Images {
+    Short(Box<[[i8; 3]]>),
+    Wide(Box<[Image3]>),
+}
+impl Images {
+    fn new(samples: &[moving_mesh::three_d::fit::StencilSample3]) -> Self {
+        if samples
+            .iter()
+            .all(|s| s.key.image.0.iter().all(|&x| i8::try_from(x).is_ok()))
+        {
+            Self::Short(
+                samples
+                    .iter()
+                    .map(|s| s.key.image.0.map(|x| x as i8))
+                    .collect(),
+            )
+        } else {
+            Self::Wide(samples.iter().map(|s| s.key.image).collect())
+        }
+    }
+    fn len(&self) -> usize {
+        match self {
+            Self::Short(rows) => rows.len(),
+            Self::Wide(rows) => rows.len(),
+        }
+    }
+    fn get(&self, i: usize) -> Option<Image3> {
+        match self {
+            Self::Short(rows) => rows.get(i).map(|p| Image3(p.map(i64::from))),
+            Self::Wide(rows) => rows.get(i).copied(),
+        }
+    }
+}
 
 /// Discrete data needed after the first drift. Derivatives, quadrature,
 /// distances, areas and least-squares coefficients belong to one stage
@@ -10,28 +47,71 @@ struct Row {
     center: CellId,
     rings: u8,
     owners: Box<[usize]>,
-    images: Box<[Image3]>,
+    images: Images,
+    // At most 256 samples per fit. Store first-ring sample slots only.
+    direct: Box<[u8]>,
 }
 
 impl Row {
+    /// Resolve face keys in the *current* sorted geometry, including the
+    /// two orientations of a self-pair. No position, area, face ordinal or
+    /// coefficient from a prior epoch is used. The mesh checks completeness.
+    fn read_ring(
+        &self,
+        geometry: &ValidatedGeometry3,
+        out: &mut Vec<(usize, bool)>,
+    ) -> Result<(), FitError3> {
+        for &slot in &self.direct {
+            let k = usize::from(slot);
+            let owner = *self.owners.get(k).ok_or(FitError3::InvalidSample)?;
+            let other = geometry
+                .cells()
+                .get(owner)
+                .ok_or(FitError3::MissingNeighbour)?
+                .generator
+                .id;
+            let image = self.images.get(k).ok_or(FitError3::InvalidSample)?;
+            let forward = self.center < other || (self.center == other && image > Image3::ZERO);
+            let key = FaceKey3::Interior {
+                lo: self.center.min(other),
+                hi: self.center.max(other),
+                hi_image: if forward {
+                    image
+                } else {
+                    image.checked_neg().map_err(|_| FitError3::ImageOverflow)?
+                },
+            };
+            let j = geometry
+                .faces()
+                .binary_search_by_key(&key, |f| f.key)
+                .map_err(|_| FitError3::MissingNeighbour)?;
+            out.push((j, forward));
+        }
+        // Sample keys and canonical face keys order self-pairs differently.
+        out.sort_unstable_by_key(|&(j, forward)| (j, !forward));
+        Ok(())
+    }
+
     fn matches(&self, fit: &MeshFit3, mesh: &OperatorMesh3) -> bool {
         self.rings == fit.rings
             && self.owners.as_ref() == fit.owners.as_slice()
             && self.images.len() == self.owners.len()
             && self.images.len() == fit.fit.samples().len()
-            && fit
+            && self.direct.iter().map(|&k| usize::from(k)).eq(fit
                 .fit
                 .samples()
                 .iter()
-                .zip(&self.owners)
-                .zip(&self.images)
-                .all(|((sample, &owner), &image)| {
-                    sample.key.image == image
+                .enumerate()
+                .filter_map(|(k, s)| (fit.rings != 0 && s.face_area.is_some()).then_some(k)))
+            && fit.fit.samples().iter().zip(&self.owners).enumerate().all(
+                |(k, (sample, &owner))| {
+                    self.images.get(k) == Some(sample.key.image)
                         && mesh
                             .cells()
                             .get(owner)
                             .is_some_and(|c| c.id == sample.key.owner)
-                })
+                },
+            )
     }
 }
 
@@ -41,6 +121,20 @@ pub(crate) struct StencilKeys3 {
 }
 
 impl StencilKeys3 {
+    /// Samples, stored image bytes and one-byte first-ring indices. These
+    /// immutable identities are still available across all ranks.
+    pub(crate) fn key_storage(&self) -> [usize; 3] {
+        let mut totals = [0; 3];
+        for row in &self.rows {
+            totals[0] += row.images.len();
+            totals[1] += match &row.images {
+                Images::Short(v) => std::mem::size_of_val(v.as_ref()),
+                Images::Wide(v) => std::mem::size_of_val(v.as_ref()),
+            };
+            totals[2] += row.direct.len();
+        }
+        totals
+    }
     pub(crate) fn matches(&self, next: &SharedFaceCurl3, smooth: bool) -> bool {
         if self.rows.len() != next.mesh.cells().len() {
             return false;
@@ -81,7 +175,15 @@ impl SharedFaceCurl3 {
                     center: cell.id,
                     rings: fit.rings,
                     owners: fit.owners.as_slice().into(),
-                    images: fit.fit.samples().iter().map(|s| s.key.image).collect(),
+                    images: Images::new(fit.fit.samples()),
+                    direct: fit
+                        .fit
+                        .samples()
+                        .iter()
+                        .enumerate()
+                        .filter(|(_, s)| fit.rings != 0 && s.face_area.is_some())
+                        .map(|(k, _)| u8::try_from(k).map_err(|_| FitError3::SampleLimit))
+                        .collect::<Result<_, _>>()?,
                 };
                 if !row.matches(fit, &self.mesh) {
                     return Err(FitError3::InvalidSample);
@@ -232,7 +334,13 @@ impl SharedFaceCurl3 {
         }
         let fits = parallel::map_indexed(selected.len(), std::num::NonZeroUsize::MIN, |s| {
             let i = selected[s];
-            let fresh = mesh.fit(i, FitOrder3::Quadratic)?;
+            let fresh = if mesh.restricted_setup() {
+                mesh.fit_with_rings(i, FitOrder3::Quadratic, |from, scratch| {
+                    parent.rows[from].read_ring(geometry, scratch)
+                })?
+            } else {
+                mesh.fit(i, FitOrder3::Quadratic)?
+            };
             if !parent.rows[i].matches(&fresh, &mesh) {
                 return Err(FitError3::InvalidSample);
             }
@@ -393,6 +501,109 @@ mod tests {
     use moving_mesh::three_d::{Domain3, Generator3, HalfSpaceOracle3, Image3, fit::SampleKey3};
 
     #[test]
+    fn image_storage_preserves_wide_winding_differences() {
+        use moving_mesh::three_d::fit::StencilSample3;
+        let samples =
+            [[0, -128, 127], [128, 1, -129], [i64::MAX, i64::MIN, 0]].map(|image| StencilSample3 {
+                key: SampleKey3::from_words(79, 1, Image3(image)),
+                displacement: [0.; 3],
+                face_area: None,
+            });
+        for n in 1..=samples.len() {
+            let packed = Images::new(&samples[..n]);
+            assert_eq!(matches!(packed, Images::Short(_)), n == 1);
+            for (i, s) in samples[..n].iter().enumerate() {
+                assert_eq!(packed.get(i), Some(s.key.image));
+            }
+            assert_eq!(packed.get(n), None);
+        }
+    }
+
+    #[test]
+    fn sparse_quadratic_rings_match_dense_after_a_periodic_wrap() -> Result<(), FitError3> {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.25, 1.5, 1.],
+            boundary: Boundary3::Periodic,
+        };
+        for n in [1, 2, 4] {
+            let mut sites = (0..n * n * n)
+                .map(|i| {
+                    let p = [i % n, (i / n) % n, i / (n * n)];
+                    Generator3 {
+                        id: SampleKey3::from_words(91, i, Image3::ZERO).owner,
+                        position: std::array::from_fn(|k| {
+                            (p[k] as f64 + 0.5) * domain.width[k] / n as f64
+                        }),
+                        winding: Image3::ZERO,
+                    }
+                })
+                .collect::<Vec<_>>();
+            let prev = HalfSpaceOracle3::build_supported_periodic(domain, &sites).unwrap();
+            let full = SharedFaceCurl3::from_validated(prev.geometry())?;
+            let mut parent = full.stencil_keys()?;
+            for site in &mut sites {
+                for (k, &w) in domain.width.iter().enumerate() {
+                    site.position[k] += 0.5 * w;
+                    if site.position[k] >= w {
+                        site.position[k] -= w;
+                        site.winding.0[k] += 1;
+                    }
+                }
+            }
+            let next = HalfSpaceOracle3::build_supported_periodic(domain, &sites).unwrap();
+            let g = next.geometry();
+            let dense = SharedFaceCurl3::from_validated(g)?;
+            let mesh = OperatorMesh3::from_validated_for(g, &vec![false; sites.len()])?;
+            let read = |i: usize, keys: &StencilKeys3| {
+                mesh.fit_with_rings(i, FitOrder3::Quadratic, |from, out| {
+                    keys.rows[from].read_ring(g, out)
+                })
+            };
+            for (i, row) in parent.rows.iter().enumerate() {
+                let mut sides = Vec::new();
+                row.read_ring(g, &mut sides)?;
+                assert_eq!(sides, dense.mesh.incidences(i));
+                let fresh = read(i, &parent)?;
+                let expected = dense.fit(i)?;
+                assert!(row.matches(&fresh, &mesh));
+                assert_eq!(fresh.owners, expected.owners);
+                assert_eq!(fresh.fit.coefficients(), expected.fit.coefficients());
+                let bits = |f: &MeshFit3| {
+                    f.fit
+                        .samples()
+                        .iter()
+                        .map(|s| {
+                            (
+                                s.key,
+                                s.displacement.map(f64::to_bits),
+                                s.face_area.map(f64::to_bits),
+                            )
+                        })
+                        .collect::<Vec<_>>()
+                };
+                assert_eq!(bits(&fresh), bits(expected));
+            }
+            let row = &mut Arc::get_mut(&mut parent).unwrap().rows[0];
+            row.direct[1] = row.direct[0];
+            assert!(!row.matches(dense.fit(0)?, &mesh));
+            assert!(read(0, &parent).is_err());
+            let mut stale = full.stencil_keys()?;
+            let row = &mut Arc::get_mut(&mut stale).unwrap().rows[0];
+            let Images::Short(images) = &mut row.images else {
+                panic!("expected short fixture windings")
+            };
+            images[usize::from(row.direct[0])][1] += 8;
+            assert!(read(0, &stale).is_err());
+            assert_eq!(
+                mesh.incidence_storage(),
+                [0, 0, 0, std::mem::size_of::<(usize, bool)>(), 0]
+            );
+        }
+        Ok(())
+    }
+
+    #[test]
     fn only_a_matching_complete_parent_can_supply_stencil_keys() -> Result<(), FitError3> {
         let sites = (0..64)
             .map(|i| Generator3 {
@@ -426,7 +637,10 @@ mod tests {
         assert!(keys.matches(&part, false) && keys.matches(&op, false));
         // A sparse row cannot identify a periodic donor by ordinal alone.
         let row = &mut Arc::get_mut(&mut keys).unwrap().rows[0];
-        row.images[0].0[0] += 1;
+        let Images::Short(images) = &mut row.images else {
+            panic!("expected short fixture windings")
+        };
+        images[0][0] += 1;
         assert!(!keys.matches(&op, false));
         assert!(
             SharedFaceCurl3::for_stencils(

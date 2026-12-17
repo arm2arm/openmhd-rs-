@@ -142,6 +142,11 @@ pub struct MovingProfile3 {
     /// Operator adjacency at the end of the prediction. Rows, sides,
     /// allocated slots, bytes per slot and dense recovery flag.
     pub operator_incidences: Option<[usize; 5]>,
+    /// Operator storage before transport trimming. Same five columns as
+    /// operator_incidences followed by degree bytes, window samples, image
+    /// bytes and direct slots. A sparse reopening uses the previous owners.
+    pub fit_setup: Option<[usize; 9]>,
+    pub reopen_setup: Option<[usize; 9]>,
     /// Same measurement after reevaluating rates on the old Lloyd cut.
     pub reopened_incidences: Option<[usize; 5]>,
     /// Off-rank projection entries sent and received, then received packet bytes.
@@ -164,6 +169,7 @@ pub(super) enum ClosingSamples {
     RankMetrics,
     OwnerIncidences,
     TransportAdjacency,
+    SparseSetup,
 }
 
 impl ClosingSamples {
@@ -178,6 +184,7 @@ impl ClosingSamples {
                 | Self::RankMetrics
                 | Self::OwnerIncidences
                 | Self::TransportAdjacency
+                | Self::SparseSetup
         )
     }
 }

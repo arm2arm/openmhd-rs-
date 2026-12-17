@@ -114,21 +114,23 @@ impl Exchange<'_> {
             return Err("projection catalogue changed".into());
         }
         let mut expected = vec![Vec::new(); self.size];
-        for k in 0..self.cells.len() {
-            for &j in field.owners(k) {
+        // Each non-self face uses both endpoint fits. Stream its two
+        // outputs without asking for an off-rank adjacency. A repeated
+        // period image can contribute to the same (row,column) more than
+        // once, so retain the canonical sort and deduplication below.
+        for f in mesh.faces() {
+            let r = f.right.ok_or("incomplete projection face")?;
+            if f.left == r {
+                continue;
+            }
+            for &j in field.owners(f.left).iter().chain(field.owners(r)) {
                 if self.cells[j] != self.rank {
                     continue;
                 }
-                for &(face, _) in mesh.incidences(k) {
-                    let f = &mesh.faces()[face];
-                    let r = f.right.ok_or("incomplete projection face")?;
-                    if f.left != r {
-                        for i in [f.left, r] {
-                            let peer = self.cells[i];
-                            if peer != self.rank {
-                                expected[peer].push((i, j));
-                            }
-                        }
+                for i in [f.left, r] {
+                    let peer = self.cells[i];
+                    if peer != self.rank {
+                        expected[peer].push((i, j));
                     }
                 }
             }

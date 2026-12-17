@@ -968,6 +968,7 @@ enum ClosingCut {
     RankMetrics,
     OwnerIncidences,
     TransportAdjacency,
+    SparseSetup,
 }
 #[test]
 fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Result<()> {
@@ -1037,6 +1038,11 @@ fn owner_incidences_preserve_mixed_and_common_clocks() -> Result<()> {
 #[test]
 fn transport_adjacency_preserves_mixed_reopen_and_common_clocks() -> Result<()> {
     check_closing_cut(ClosingCut::TransportAdjacency)
+}
+
+#[test]
+fn sparse_setup_preserves_mixed_reopen_and_common_clocks() -> Result<()> {
+    check_closing_cut(ClosingCut::SparseSetup)
 }
 
 // Each cut starts from its own restored parent. Only the serial expectations
@@ -1134,6 +1140,7 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
         ClosingCut::RankMetrics => run.enable_rank_drift_metrics(),
         ClosingCut::OwnerIncidences => run.enable_owner_incidences(),
         ClosingCut::TransportAdjacency => run.enable_transport_adjacency(),
+        ClosingCut::SparseSetup => run.enable_sparse_setup(),
     };
     assert!(enable(&mut run)?);
     let mut windows = 0;
@@ -1145,7 +1152,15 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
             p.drift_assembly.as_ref().and_then(|a| a.metric_blocks),
             (cut >= ClosingCut::RankMetrics).then_some([1, 0, 0, 0])
         );
-        if cut == ClosingCut::TransportAdjacency {
+        if cut == ClosingCut::SparseSetup {
+            let setup = p.fit_setup.unwrap();
+            assert_eq!(setup[..5], p.operator_incidences.unwrap());
+            assert_eq!(setup[5], 4 * p.cells);
+            assert_eq!(setup[6] * 3, setup[7]);
+            assert_eq!(setup[8], 2 * p.sweep_global);
+            assert_eq!(p.opening_rows.is_some(), p.reopen_setup.is_some());
+        }
+        if cut >= ClosingCut::TransportAdjacency {
             let [cells, sides, slots, _, restored] = p.operator_incidences.unwrap();
             assert_eq!(cells, p.cells);
             assert_eq!(sides, 2 * p.sweep_global);

@@ -202,9 +202,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--owner-incidences needs --rank-drift-metrics".into());
     }
     let args = if owner_incidences { &args[1..] } else { args };
-    let transport_adjacency = args.first().is_some_and(|s| s == "--transport-adjacency");
+    let sparse_setup = args.first().is_some_and(|s| s == "--sparse-setup");
+    let transport_adjacency =
+        sparse_setup || args.first().is_some_and(|s| s == "--transport-adjacency");
     if transport_adjacency && !owner_incidences {
-        return Err("--transport-adjacency needs --owner-incidences".into());
+        return Err("--transport-adjacency or --sparse-setup needs --owner-incidences".into());
     }
     let args = if transport_adjacency {
         &args[1..]
@@ -391,7 +393,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         let Driver::Parallel(run) = &mut driver else {
             return Err("--lloyd-close needs MPI".into());
         };
-        let enabled = if transport_adjacency && problem == "irregular" {
+        let enabled = if sparse_setup && problem == "irregular" {
+            run.enable_sparse_setup()?
+        } else if transport_adjacency && problem == "irregular" {
             run.enable_transport_adjacency()?
         } else if owner_incidences && problem == "irregular" {
             run.enable_owner_incidences()?
@@ -880,6 +884,54 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                             eprintln!(
                                 "ADJACENCY {rank} {step} {rows} {edges} {cap} {bytes} {restored}"
                             );
+                            if transport_adjacency {
+                                let check = |tag: &str,
+                                             record: Option<[usize; 9]>,
+                                             retained: [usize; 5]|
+                                 -> Result<()> {
+                                    let v = record.ok_or("missing operator setup")?;
+                                    let [
+                                        n,
+                                        live,
+                                        slots,
+                                        width,
+                                        rebuilt,
+                                        degree,
+                                        samples,
+                                        images,
+                                        direct,
+                                    ] = v;
+                                    if width != bytes
+                                        || rebuilt != 0
+                                        || live > slots
+                                        || live < 4 * n
+                                        || direct != 2 * p.sweep_global
+                                        || direct > samples
+                                        || !(3 * samples..=24 * samples).contains(&images)
+                                        || (sparse_setup
+                                            && (v[..5] != retained || degree != 4 * p.cells))
+                                        || (!sparse_setup
+                                            && (degree != 0 || n != p.cells || live != direct))
+                                    {
+                                        return Err("wrong operator setup coverage".into());
+                                    }
+                                    eprintln!(
+                                        "{tag} {rank} {step} {n} {live} {slots} {width} {rebuilt} {degree} {samples} {images} {direct}"
+                                    );
+                                    Ok(())
+                                };
+                                check(
+                                    "FITSETUP",
+                                    p.fit_setup,
+                                    [rows, edges, cap, bytes, restored],
+                                )?;
+                                if p.reopen_setup.is_some() != p.reopened_incidences.is_some() {
+                                    return Err("unmatched reopened setup".into());
+                                }
+                                if let Some(reopened) = p.reopened_incidences {
+                                    check("OPENSETUP", p.reopen_setup, reopened)?;
+                                }
+                            }
                             if let Some([n, links, slots, width, rebuilt]) = p.reopened_incidences {
                                 if rebuilt != 0
                                     || n > p.cells

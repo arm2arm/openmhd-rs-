@@ -105,6 +105,52 @@ impl ClosingProof {
     }
 }
 
+/// Assign flux work before allocating the operator rows. The fit needs
+/// second neighbours, but only owner donors and assigned faces require
+/// direct access to an incidence list during transport.
+fn sparse_field(
+    support: &SupportedGeometry3,
+    ids: &[usize],
+    cut: FacePartition,
+    parent: &Arc<StencilKeys3>,
+) -> Result<(SharedFaceCurl3, Vec<usize>, Vec<usize>)> {
+    let g = support.geometry();
+    let incident = support
+        .support_ordinals()
+        .ok_or("missing incident geometry for sparse setup")?;
+    let producers = stage::distributed::moment_owners(g, cut.size, cut.curve)?;
+    let mut owned = vec![false; g.cells().len()];
+    for &i in ids {
+        *owned.get_mut(i).ok_or("invalid sparse owner")? = true;
+    }
+    let mut keep = owned.clone();
+    let mut endpoints = vec![false; owned.len()];
+    let mut assigned = Vec::new();
+    for (j, f) in g.faces().iter().enumerate() {
+        let l = f.left as usize;
+        let r = f.right.ok_or("incomplete periodic sparse face")? as usize;
+        if owned[l] || owned[r] {
+            keep[l] = true;
+            keep[r] = true;
+        }
+        if producers[j] == cut.rank {
+            assigned.push(j);
+            endpoints[l] = true;
+            endpoints[r] = true;
+            keep[l] = true;
+            keep[r] = true;
+        }
+    }
+    let traces: Vec<_> = endpoints
+        .into_iter()
+        .enumerate()
+        .filter_map(|(i, t)| t.then_some(i))
+        .collect();
+    let mesh = operator_mesh::OperatorMesh3::from_validated_for(g, &keep)?;
+    let field = SharedFaceCurl3::for_stencils(mesh, g, parent, ids, &traces, Some(incident), true)?;
+    Ok((field, traces, assigned))
+}
+
 impl RoutedGeometry {
     fn build(
         support: &SupportedGeometry3,
@@ -112,11 +158,18 @@ impl RoutedGeometry {
         correction: InductionCorrection3,
         owners: MetricOwners<'_>,
         saved: Option<&projection::Retained>,
+        sparse: bool,
     ) -> Result<Self> {
         let cut = owners.assembly.ok_or("missing motion producers")?;
         let parent = owners.parent.ok_or("missing motion stencils")?;
-        let (field, traces, assigned) =
-            restricted_field(support, owners.ids, cut, parent, owners.owner_columns)?;
+        let (field, traces, assigned) = if sparse {
+            if !owners.owner_columns || !owners.local_linear {
+                return Err("sparse setup requires owner columns and linear fits".into());
+            }
+            sparse_field(support, owners.ids, cut, parent)?
+        } else {
+            restricted_field(support, owners.ids, cut, parent, owners.owner_columns)?
+        };
         let screen = match saved {
             Some(matrix) => matrix.open(support, owners.ids, correction)?,
             None => ScreenedCurl::assemble(&field, correction, Some(owners.ids))?,
@@ -144,7 +197,9 @@ impl RoutedGeometry {
             Assembly::Drift(time) => (time, None, false),
             Assembly::Reopen(time, screen) => (time, screen, true),
         };
-        let built = work.compute(|| Self::build(support, velocity, correction, owners, saved));
+        let sparse = work.closing_samples == ClosingSamples::SparseSetup;
+        let built =
+            work.compute(|| Self::build(support, velocity, correction, owners, saved, sparse));
         // A failed fit or polygon must abort all ranks before communication.
         layout.agree_bytes(&[
             u8::from(built.is_ok()),
@@ -167,8 +222,32 @@ impl RoutedGeometry {
         let plan = part
             .screen
             .motion_plan(route.cells, layout.rank_count().get());
-        // The transpose keys above still visit remote rows. After that
-        // exchange the predictor only reads donors and trace endpoints.
+        // Measure the actual operator after quadratic fitting and transpose
+        // assembly, before the older transport-only path discards its rows.
+        if let Some(p) = &mut work.profile {
+            let mesh = part.field.mesh();
+            let [rows, entries, capacity, width, restored] = mesh.incidence_storage();
+            let [samples, images, direct] = owners
+                .parent
+                .ok_or("missing fit key inventory")?
+                .key_storage();
+            let inventory = [
+                rows,
+                entries,
+                capacity,
+                width,
+                restored,
+                mesh.degree_storage(),
+                samples,
+                images,
+                direct,
+            ];
+            if reopening {
+                p.reopen_setup = Some(inventory);
+            } else {
+                p.fit_setup = Some(inventory);
+            }
+        }
         let compact = work.closing_samples == ClosingSamples::TransportAdjacency;
         let retained = if compact {
             part.field.retain_transport_incidences(&part.traces)
@@ -177,7 +256,7 @@ impl RoutedGeometry {
         };
         layout.agree_bytes(&[
             u8::from(plan.is_ok()),
-            u8::from(compact),
+            u8::from(compact) + 2 * u8::from(sparse),
             u8::from(retained.is_ok()),
         ])?;
         retained?;

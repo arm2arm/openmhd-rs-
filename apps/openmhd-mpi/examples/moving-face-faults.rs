@@ -835,6 +835,7 @@ enum ClosingRoute {
     Blocks,
     Incidences,
     Adjacency,
+    SparseSetup,
 }
 
 fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
@@ -857,7 +858,9 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
             .0
             .distribute_partitioned_gas(layout, None)?
             .with_owner_rollback::<true>()?;
-        let enabled = if route == ClosingRoute::Adjacency {
+        let enabled = if route == ClosingRoute::SparseSetup {
+            run.enable_sparse_setup()?
+        } else if route == ClosingRoute::Adjacency {
             run.enable_transport_adjacency()?
         } else if incidences {
             run.enable_owner_incidences()?
@@ -1465,6 +1468,7 @@ fn main() {
             | "rank-drift-metrics"
             | "owner-incidences"
             | "transport-adjacency"
+            | "sparse-setup"
     ) {
         direct.with_peer_halos()
     } else {
@@ -1489,6 +1493,7 @@ fn main() {
                 | "rank-drift-metrics"
                 | "owner-incidences"
                 | "transport-adjacency"
+                | "sparse-setup"
         ),
     };
     let run = || -> Result<()> {
@@ -1500,6 +1505,7 @@ fn main() {
             "sync-rows" => check_synchronized(&layout),
             "owner-close-inputs" if !relays => check_lloyd_close(&layout,ClosingRoute::Inputs),
             "owner-close-curl" if !relays => check_lloyd_close(&layout,ClosingRoute::Curl),
+            "sparse-setup" if !relays => check_lloyd_close(&layout,ClosingRoute::SparseSetup),
             "transport-adjacency" if !relays => check_lloyd_close(&layout,ClosingRoute::Adjacency),
             "owner-incidences" if !relays => check_lloyd_close(&layout,ClosingRoute::Incidences),
             "rank-drift-metrics" if !relays => check_lloyd_close(&layout,ClosingRoute::Blocks),
@@ -1519,7 +1525,7 @@ fn main() {
             "potential" => check_fits(&layout, true, true),
             "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix, direct owner-close-field, direct owner-close-inputs, direct owner-close-curl, direct owner-close-tensors, direct rank-drift-metrics, direct owner-incidences, direct transport-adjacency or direct peers".into()),
+            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix, direct owner-close-field, direct owner-close-inputs, direct owner-close-curl, direct owner-close-tensors, direct rank-drift-metrics, direct owner-incidences, direct transport-adjacency, direct sparse-setup or direct peers".into()),
         }
     };
     if let Err(e) = run() {
