@@ -114,23 +114,47 @@ impl Exchange<'_> {
             return Err("projection catalogue changed".into());
         }
         let mut expected = vec![Vec::new(); self.size];
-        // Each non-self face uses both endpoint fits. Stream its two
-        // outputs without asking for an off-rank adjacency. A repeated
-        // period image can contribute to the same (row,column) more than
-        // once, so retain the canonical sort and deduplication below.
-        for f in mesh.faces() {
-            let r = f.right.ok_or("incomplete projection face")?;
-            if f.left == r {
-                continue;
-            }
-            for &j in field.owners(f.left).iter().chain(field.owners(r)) {
-                if self.cells[j] != self.rank {
+        if field.direct_owners(0).is_some() {
+            // Visit each implicit fit once. A source contributes to the
+            // centre and all real neighbours across non-self faces.
+            for center in 0..self.cells.len() {
+                let neighbours = field
+                    .direct_owners(center)
+                    .ok_or("incomplete stencil graph")?;
+                if neighbours.iter().all(|&i| i == center) {
                     continue;
                 }
-                for i in [f.left, r] {
-                    let peer = self.cells[i];
-                    if peer != self.rank {
-                        expected[peer].push((i, j));
+                for j in field
+                    .routing_owners(center)
+                    .filter(|&j| self.cells[j] == self.rank)
+                {
+                    for i in std::iter::once(center).chain(neighbours.iter().copied()) {
+                        let peer = self.cells[i];
+                        if peer != self.rank {
+                            expected[peer].push((i, j));
+                        }
+                    }
+                }
+            }
+        } else {
+            // Each non-self face uses both endpoint fits. Stream its two
+            // outputs without asking for an off-rank adjacency. A repeated
+            // period image can contribute to the same (row,column) more than
+            // once, so retain the canonical sort and deduplication below.
+            for f in mesh.faces() {
+                let r = f.right.ok_or("incomplete projection face")?;
+                if f.left == r {
+                    continue;
+                }
+                for j in field.routing_owners(f.left).chain(field.routing_owners(r)) {
+                    if self.cells[j] != self.rank {
+                        continue;
+                    }
+                    for i in [f.left, r] {
+                        let peer = self.cells[i];
+                        if peer != self.rank {
+                            expected[peer].push((i, j));
+                        }
                     }
                 }
             }
@@ -320,6 +344,27 @@ mod tests {
                 true,
             )?;
             assert_eq!(field.moment_count(), incident.len());
+            // Compare against the original face-by-face transpose, even
+            // on the idle rank where every stencil is remote.
+            let graph = SharedFaceCurl3::for_stencils(
+                full.mesh().clone(),
+                g,
+                &full.window_keys(true)?,
+                &ids,
+                &[],
+                Some(&incident),
+                true,
+            )?;
+            let ex = exchange(rank);
+            assert_eq!(ex.expected(&field)?, ex.expected(&graph)?);
+            for i in 0..n {
+                let set = |op: &SharedFaceCurl3| {
+                    op.routing_owners(i)
+                        .collect::<std::collections::BTreeSet<_>>()
+                };
+                assert_eq!(set(&graph), set(&full));
+                assert_eq!(graph.sample_count(i), full.sample_count(i));
+            }
             let mut screen = ScreenedCurl::assemble(&field, method, Some(&ids))?;
             assert!(screen.complete().is_err());
             let rows = screen.pending.take().unwrap();

@@ -1,0 +1,98 @@
+"""Run one 8³ Lloyd comparison under Open MPI within a Slurm allocation."""
+from pathlib import Path
+import gzip
+import hashlib
+import json
+import math
+import os
+import socket
+import subprocess
+import sys
+import time
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def child():
+    rank = int(os.environ.get("OMPI_COMM_WORLD_RANK", "0"))
+    for fd, extension in ((1, "txt"), (2, "log")):
+        with open(f"run-{rank}.{extension}", "xb") as stream:
+            os.dup2(stream.fileno(), fd)
+    with open(f"binding-{rank}.json", "x") as f:
+        json.dump([socket.gethostname().split(".")[0], sorted(os.sched_getaffinity(0))], f)
+    os.execv(sys.argv[2], sys.argv[2:])
+
+
+def run():
+    mode = sys.argv[1]
+    threads = int(os.environ["SLURM_CPUS_PER_TASK"])
+    ranks = int(os.environ["SLURM_NTASKS"])
+    nodes = int(os.environ["SLURM_JOB_NUM_NODES"])
+    assert mode in ("serial", "prior", "trial") and (mode == "serial") == (ranks == 1)
+    assert threads == 1 and ranks % nodes == 0
+    base = Path(__file__).resolve().parent
+    exe = base / "driver"
+    digest = sha(exe.read_bytes())
+    assert digest == (base / 'binary.sha256').read_text().split()[0]
+    run = [sys.executable, "-B", str(Path(__file__).resolve()), "child", str(exe)]
+    if mode == "serial":
+        cmd = run + ["serial", "irregular", "mixed", "new", "end", "checkpoint", "forced", "8"]
+    else:
+        flags = """--peers --sync-rows --compact-lloyd --owner-proofs --local-lloyd
+        --local-sweeps --incident-supports --owner-columns --owner-lloyd --split-mean
+        --split-gas --owner-rollback --lloyd-close --incident-close --replay-planes
+        --owner-parent --stencil-open --compact-columns --writer-rates --owner-gas-close
+        --owner-close-matrix --owner-close-field --owner-close-inputs --owner-close-curl
+        --owner-close-tensors --rank-drift-metrics --owner-incidences""".split()
+        flags += ["--first-ring-keys" if mode == "trial" else "--sparse-setup"]
+        cmd = (["mpirun", "-np", str(ranks), "--map-by", f"ppr:{ranks//nodes}:node",
+                "--rank-by", "slot", "--bind-to", "core"] + run + [str(threads)] + flags
+               + ["irregular", "mixed", "new", "end", "checkpoint", "assembly", "8"])
+    start = time.monotonic()
+    subprocess.run(cmd, check=True, timeout=800)
+    elapsed = time.monotonic() - start
+    native = Path("checkpoint").read_bytes()
+    assert native.startswith(b"OPENMHD-RESTART") and sha(native[:-32]) == native[-32:].hex()
+    doc = dict(binary=digest, source=(base / "revision").read_text().strip(),
+               runner=sha(Path(__file__).read_bytes()), mode=mode, nodes=nodes,
+               workers=threads, seconds=elapsed, checkpoint=sha(native), ranks=[])
+    bindings = {}
+    canonical = []
+    for rank in range(ranks):
+        node, cpus = json.loads(Path(f"binding-{rank}.json").read_bytes())
+        if node not in bindings:
+            bindings[node] = set()
+        assert len(cpus) == 1 and not bindings[node].intersection(cpus)
+        bindings[node].update(cpus)
+        log = Path(f"run-{rank}.log").read_text().splitlines()
+        trace = Path(f"run-{rank}.txt").read_text().splitlines()
+        trace = [s for s in trace if s.startswith(("TICK ", "DIV "))]
+        keys = ("COST ", "FITSETUP ", "OPENSETUP ", "ADJACENCY ", "PLANES ",
+                "OPENADJ ", "FITS ", "LINEAR ", "INCIDENCES ", "OPENROWS ",
+                "CLOSECURL ", "CLOSEMATRIX ", "COLUMNS ", "ROUTE ", "INPUTS ")
+        diagnostics = [s for s in log if s.startswith(keys)]
+        ticks = [s.split() for s in trace if s.startswith("TICK ")]
+        assert len(ticks) == 16 and ticks[-1][-1] == sha(native)
+        for t, row in enumerate(ticks, 1):
+            assert row[:3] == ["TICK", str(rank), str(t)] and len(row) == 20
+            assert float(row[8]) == t * 2.**-27 and all(math.isfinite(float(x)) for x in row[8:-1])
+            assert min(map(float, row[14:16])) > 0
+            assert all(0 <= float(x) <= bound for x, bound in zip(row[16:19], (1e-12, 1e-10, 1e-9)))
+        if rank == 0:
+            canonical = [x[8:] for x in ticks]
+        assert canonical == [x[8:] for x in ticks]
+        doc["ranks"].append(dict(node=list(bindings).index(node), core=cpus[0],
+                                 trace=trace, diagnostics=diagnostics))
+    assert len(bindings) == nodes and all(len(c) == ranks//nodes for c in bindings.values())
+    packed = json.dumps(doc, sort_keys=True, allow_nan=False).encode()
+    Path("records.gz").write_bytes(gzip.compress(packed, mtime=0))
+    print(mode, nodes, ranks, sha(native), elapsed, sha(packed))
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "child":
+        child()
+    else:
+        run()

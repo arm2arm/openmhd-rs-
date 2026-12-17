@@ -209,6 +209,20 @@ timing pairs matched. The first offline comparison missed the extra
 writer check after migration. Job 5537 verified the corrected accounting
 across 384 tests. All 17 REANA cases matched.
 
+## Recovering stencils from direct neighbours, 17 December 2026 UTC
+
+[Solver `ec8e522699`](../benchmarks/m4/moving-bins/owners/scaling/compact/FIRST_RING_KEYS.md) adds the opt-in
+`--first-ring-keys` option to the mixed-clock Lloyd comparison.
+The first attempt reused a full table after serial checkpoint
+replay. A pending two-to-four rank restart now verifies the
+complete table and converts it before the first distributed step.
+REANA passed all 15 cases, including fault recovery. Slurm reproduced
+all 16 serial ticks on one and two nodes with eight ranks and on
+two nodes with 96 ranks. The known cross-platform differences
+are unchanged. Continue M3 by distributing the remaining graph,
+site and surface data and the synchronized state. Keep the existing
+reference for the comparison.
+
 ## Fixed vertex support checks, 17 December 2026 UTC
 
 [Solver `3f86fcc1ed`](../benchmarks/m4/moving-bins/owners/scaling/compact/KINETIC_SLACK.md) uses a sufficient integer bound on the

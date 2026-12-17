@@ -202,6 +202,32 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(enabled)
     }
 
+    /// Keep only first-ring trajectory identities for the topological
+    /// fits. The full periodic key sequence is checked at each rebuild.
+    pub fn enable_first_ring_keys(&mut self) -> Result<bool> {
+        self.layout.agree(b"lloyd-first-ring-keys-v1")?;
+        let enabled = self.enable_sparse_setup()?;
+        if enabled {
+            // The serial reader verifies pending ticks before the new
+            // MPI layout is known. Convert that opening as a collective.
+            let restored = self
+                .run
+                .active
+                .as_ref()
+                .map(|t| t.start.origin.keys.first_ring())
+                .transpose();
+            self.layout.agree(&[
+                u8::from(self.run.active.is_some()),
+                u8::from(restored.is_ok()),
+            ])?;
+            if let (Some(t), Some(keys)) = (&mut self.run.active, restored?) {
+                t.start.origin.keys = keys;
+            }
+            self.closing_samples = ClosingSamples::FirstRingKeys;
+        }
+        Ok(enabled)
+    }
+
     /// Number of global and resident magnetic rows for the distributed close.
     pub fn closed_field_storage(&self) -> Option<[usize; 2]> {
         if self.run.active.is_some() {

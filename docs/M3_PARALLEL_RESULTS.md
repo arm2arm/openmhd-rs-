@@ -231,6 +231,21 @@ payload matched. Gas traffic fell another 4.5%. The single timing
 pair and peak resident memory showed little change. Surface and cell
 records are still replicated, including at the synchronization point.
 
+## First-ring storage on mixed clocks
+
+[Reconstructing periodic stencils](../benchmarks/m4/moving-bins/owners/scaling/compact/FIRST_RING_KEYS.md) reduced the combined
+sample ordinal, image and direct-index arrays from 3,712,576 to 714,736 bytes
+on eight ranks at the first synchronization of the irregular 8³
+gas shear. Both versions received 297,277,980 application bytes.
+On four ranks with two workers each, median REANA wall times were
+185.71 and 172.87 s. Each version was faster in three of six pairs.
+
+On Slurm all 16 serial checkpoints matched eight ranks on one
+and two nodes as well as 96 ranks on two nodes. The two builds
+on REANA and Slurm reproduced the previously recorded differences.
+The 512-cell test checks correctness. Scaling and peak memory
+require larger cases.
+
 ## Continuous checks for fixed vertex supports
 
 [Integer bounds on moving slack](../benchmarks/m4/moving-bins/owners/scaling/compact/KINETIC_SLACK.md) let the owner prove that

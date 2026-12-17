@@ -39,7 +39,7 @@ pub(super) fn subscriptions(
         peers.sort_unstable();
         peers.dedup();
         sources.clear();
-        for &j in field.owners(i) {
+        for j in field.routing_owners(i) {
             row[j].extend_from_slice(&peers);
             sources.push(cells[j]);
         }

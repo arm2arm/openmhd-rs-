@@ -70,6 +70,13 @@ by a further 17.1% on the 16³ geometry sample and 4.5% on the
 memory were similar. Distributing the remaining surface and cell
 measurements and the synchronized state is still necessary.
 
+[First-ring stencil storage](../benchmarks/m4/moving-bins/owners/scaling/compact/FIRST_RING_KEYS.md) reduced the index and image
+arrays from 3,712,576 to 714,736 bytes on eight ranks at the first
+synchronization of the 8³ Lloyd shear. Serial, eight and 96 ranks
+on the Slurm cluster agreed at all 16 ticks. Six paired REANA
+timings showed no consistent speedup. Global mesh data and
+synchronized restart still limit M3.
+
 [Checking continuous mesh motion](../benchmarks/m4/moving-bins/owners/scaling/compact/KINETIC_SLACK.md) with integer bounds
 changed median proof time from 134.44 to 39.67 s on the irregular 8³
 gas shear with four ranks and two workers. All 15 comparisons,

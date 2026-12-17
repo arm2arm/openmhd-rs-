@@ -197,7 +197,10 @@ impl RoutedGeometry {
             Assembly::Drift(time) => (time, None, false),
             Assembly::Reopen(time, screen) => (time, screen, true),
         };
-        let sparse = work.closing_samples == ClosingSamples::SparseSetup;
+        let sparse = matches!(
+            work.closing_samples,
+            ClosingSamples::SparseSetup | ClosingSamples::FirstRingKeys
+        );
         let built =
             work.compute(|| Self::build(support, velocity, correction, owners, saved, sparse));
         // A failed fit or polygon must abort all ranks before communication.
@@ -278,7 +281,7 @@ impl RoutedGeometry {
                 let mut all = 0;
                 let mut held = 0;
                 for i in 0..route.cells.len() {
-                    all += part.field.owners(i).len();
+                    all += part.field.sample_count(i);
                     if let Some(fit) = part.field.local_fit(i) {
                         held += fit.owners.len();
                     }

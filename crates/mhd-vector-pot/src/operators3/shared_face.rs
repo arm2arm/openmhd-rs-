@@ -246,7 +246,7 @@ impl SharedFaceCurl3 {
         }
         let mut weights = BTreeMap::<usize, f64>::new();
         for (owner, basis) in self.sides(face)? {
-            if columns.is_some_and(|c| !self.owners(owner).iter().any(|&j| c[j])) {
+            if columns.is_some_and(|c| !self.routing_owners(owner).any(|j| c[j])) {
                 continue;
             }
             let f = self.fit(owner)?;

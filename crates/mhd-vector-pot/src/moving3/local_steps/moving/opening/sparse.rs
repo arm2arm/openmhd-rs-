@@ -49,7 +49,10 @@ impl Reuse {
                 }
                 sim.epoch.magnetic.samples().closing_keys(&map.global)?
             } else {
-                sim.epoch.magnetic.samples().stencil_keys()?
+                sim.epoch.magnetic.samples().window_keys(
+                    work.closing_samples == ClosingSamples::FirstRingKeys
+                        && sim.methods.magnetic == MagneticReconstruction3::Topological,
+                )?
             },
             matrix: work
                 .compact_columns
@@ -178,7 +181,18 @@ impl Local<'_> {
         let peers = previous.transport;
         let parent = self.seed;
         let g = parent.support.geometry();
-        let (gas, config) = agree(layout, self.flow(previous, run.motion, width))?;
+        let (gas, config, keys) = agree(
+            layout,
+            (|| -> Result<_> {
+                let (gas, config) = self.flow(previous, run.motion, width)?;
+                let keys = if work.closing_samples == ClosingSamples::FirstRingKeys {
+                    self.reuse.keys.first_ring()?
+                } else {
+                    Arc::clone(&self.reuse.keys)
+                };
+                Ok((gas, config, keys))
+            })(),
+        )?;
         let velocity = run_prediction(
             previous.cells,
             g,
@@ -195,7 +209,7 @@ impl Local<'_> {
         let map = CellMap::previous(self.reuse.ids, previous.cells, ids);
         let targets = MetricOwners {
             ids,
-            parent: Some(&self.reuse.keys),
+            parent: Some(&keys),
             assembly: Some(FacePartition {
                 rank: plan.rank,
                 size: layout.rank_count(),
@@ -368,7 +382,7 @@ impl Local<'_> {
         let origin = PathStart {
             path: GeneratorPath3::new(g),
             cartesian: false,
-            keys: Arc::clone(&self.reuse.keys),
+            keys,
             smooth_cutoff: epoch.magnetic.has_smooth_sample_cutoff(),
         };
         let mut trial = Trial {
