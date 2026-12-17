@@ -341,7 +341,7 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         }
         scaling::cpu(layout.map_or(0, Layout::rank))?;
     }
-    let (n, end) = if wide_gas {
+    let (n, end): (usize, f64) = if wide_gas {
         (8, 2_f64.powi(-23))
     } else if problem == "irregular" {
         (4, 2_f64.powi(-19))
