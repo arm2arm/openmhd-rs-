@@ -14,7 +14,7 @@ use rustfft::{Fft, FftPlanner, num_complex::Complex64};
 use std::{f64::consts::PI, sync::Arc};
 pub use volume::{
     CicAnchor, CicBalance, CicOrigin, FaceMomentum, RemapReport, VolumeCic, VolumeEnergy,
-    VolumeForces, VolumeInteractions,
+    VolumeForces, VolumeInteractions, VolumeKick, VolumeKickBins,
 };
 
 // Transpose eight neighbouring lines at a time for contiguous grid access.

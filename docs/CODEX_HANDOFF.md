@@ -768,6 +768,21 @@ were slower. The `work` option matched serial throughout, including
 a pending four-to-eight rank restart. Preserve the existing defaults
 while checking larger irregular fixtures and the geometry catalogue.
 
+## Reciprocal gravity clocks, 17 December 2026 UTC
+
+[Driver `99af73827b`](../benchmarks/m4/gravity-clocks/README.md) assigns gravity bins by persistent ID for
+three matched tests. It uses unsplit 8³ volume-CIC gravity at a = 1.
+The five force boundaries per block need thirteen masked solves in
+the mixed runs and five ordinary solves in the fine controls.
+Slurm reproduced 18 runs on the opposite node and recovered the
+earlier 195 shared-clock endpoint and particle records. In the
+contact test the mixed gas momentum difference fell by only a
+factor of 1.63 on refinement. The particle velocity difference
+fell by a factor of 3.99. Retain the uniform fine comparison and
+isolate the response of the gas to the intermittent force before
+assessing a speedup or a larger collapse. The gravity block uses
+serial face ownership with Rayon workers.
+
 ## Reciprocal particle work, 14 December 2026 UTC
 
 The [pair decomposition](../benchmarks/m4/adaptation/volume/work/PAIR_RESULTS.md)

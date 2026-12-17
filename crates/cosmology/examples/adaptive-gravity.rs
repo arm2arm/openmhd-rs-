@@ -113,6 +113,12 @@ fn main() -> Result<()> {
     let [mode, n, frame, threads] = args.as_slice() else {
         return Err("expected live method refinement threads or mode 4 rest|retained threads or mode PM_SIDE volume threads".into());
     };
+    if mode == "blocks" {
+        let refinement = frame.parse()?;
+        return moving_mesh::parallel::with_threads(threads.parse()?, || {
+            contacts::run_blocks(n, refinement)
+        })?;
+    }
     if mode == "smooth" {
         let refinement = frame.parse()?;
         return moving_mesh::parallel::with_threads(threads.parse()?, || {

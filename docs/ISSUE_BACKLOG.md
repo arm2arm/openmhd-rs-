@@ -2,6 +2,16 @@
 
 Use the [GitHub Issues tab](https://github.com/arm2arm/openmhd-rs-/issues) to track tasks. This file is a version-controlled map of milestone dependencies and proposed acceptance criteria.
 
+## Update on 17 December 2026
+
+The [three-level PM comparison](../benchmarks/m4/gravity-clocks/README.md)
+extends [#14](https://github.com/arm2arm/openmhd-rs-/issues/14)
+and [#15](https://github.com/arm2arm/openmhd-rs-/issues/15).
+Short gas and particle runs with different gravitational timesteps
+restarted exactly. Next, measure the gas momentum difference at a
+fixed time before the change of neighbours, varying one clock at a
+time. Track the potential change at edits separately.
+
 ## Update on 14 December 2026
 
 The [two-node moving MHD campaign](../benchmarks/m4/moving-bins/owners/scaling/README.md)

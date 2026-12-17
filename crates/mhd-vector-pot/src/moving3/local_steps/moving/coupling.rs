@@ -213,16 +213,123 @@ impl MovingSteps3 {
         })
     }
 
+    /// One force evaluation per dyadic boundary. The callback returns
+    /// effective accelerations for a half finest interval, depending on
+    /// mass and position only. The two half kicks at an interior boundary
+    /// share that field. Stage external species privately until success.
+    pub fn advance_kdk_block(
+        &mut self,
+        width: f64,
+        depth: u8,
+        force: impl FnMut(&PeriodicMhd3, u32) -> Result<Vec<Vec3>>,
+    ) -> Result<Vec<MovingKdk3>> {
+        self.kdk_block(width, depth, force, Self::advance)
+    }
+
+    /// The same gravity schedule with the certified changing-face path.
+    /// No intermediate state is published if review or a later kick fails.
+    pub fn advance_kdk_block_resolving_events(
+        &mut self,
+        width: f64,
+        depth: u8,
+        limits: CertifiedEventLimits3,
+        force: impl FnMut(&PeriodicMhd3, u32) -> Result<Vec<Vec3>>,
+        mut record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
+        mut review: impl FnMut(&EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
+    ) -> Result<Vec<MovingKdk3<MovingAdvance3>>> {
+        self.kdk_block(width, depth, force, |inner| {
+            inner.advance_resolving_events(limits, &mut record, &mut review)
+        })
+    }
+
+    fn kdk_block<E>(
+        &mut self,
+        width: f64,
+        depth: u8,
+        mut force: impl FnMut(&PeriodicMhd3, u32) -> Result<Vec<Vec3>>,
+        mut advance: impl FnMut(&mut Self) -> Result<E>,
+    ) -> Result<Vec<MovingKdk3<E>>> {
+        self.check_window(width)?;
+        if depth > 16 {
+            return Err("gravity block depth above sixteen".into());
+        }
+        let n = 1u32 << depth;
+        let dt = width / f64::from(n);
+        let start = self.synchronized().time;
+        // A rounded-away substep or a drifting block endpoint would attach
+        // a pair impulse to the wrong gas epoch. Check before any callbacks.
+        let mut time = start;
+        for i in 1..=n {
+            let end = time + dt;
+            if 0.5 * dt <= 0. || !end.is_finite() || end <= time || end != start + f64::from(i) * dt
+            {
+                return Err("unrepresentable dyadic gravity boundary".into());
+            }
+            time = end;
+        }
+        let mut staged = None;
+        let mut cached = None;
+        let mut reports = Vec::with_capacity(n as usize);
+        for i in 0..n {
+            let from = staged.as_ref().unwrap_or_else(|| self.synchronized());
+            let (next, report) = self.kdk_candidate(
+                from,
+                dt,
+                |s, opening| {
+                    if opening {
+                        return if i == 0 {
+                            force(s, 0)
+                        } else {
+                            cached
+                                .take()
+                                .ok_or_else(|| "missing interior gravity field".into())
+                        };
+                    }
+                    let field = force(s, i + 1)?;
+                    if i + 1 < n {
+                        cached = Some(field.clone());
+                    }
+                    Ok(field)
+                },
+                None,
+                &mut advance,
+            )?;
+            staged = Some(next);
+            reports.push(report);
+        }
+        self.parent = staged.ok_or("empty gravity block")?.into();
+        Ok(reports)
+    }
+
     fn advance_kdk_on<E>(
         &mut self,
         dt: f64,
         mut force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
         layout: Option<&dyn parallel::layout::Exchange>,
-        mut advance: impl FnMut(&mut Self) -> Result<E>,
+        advance: impl FnMut(&mut Self) -> Result<E>,
     ) -> Result<MovingKdk3<E>> {
         self.check_window(dt)?;
-        let mut evaluate = |sim: &PeriodicMhd3| -> Result<Vec<Vec3>> {
-            let result = force(sim);
+        let (sim, report) = self.kdk_candidate(
+            self.synchronized(),
+            dt,
+            |sim, _| force(sim),
+            layout,
+            advance,
+        )?;
+        self.parent = sim.into();
+        Ok(report)
+    }
+
+    fn kdk_candidate<E>(
+        &self,
+        start: &PeriodicMhd3,
+        dt: f64,
+        mut force: impl FnMut(&PeriodicMhd3, bool) -> Result<Vec<Vec3>>,
+        layout: Option<&dyn parallel::layout::Exchange>,
+        mut advance: impl FnMut(&mut Self) -> Result<E>,
+    ) -> Result<(PeriodicMhd3, MovingKdk3<E>)> {
+        let mut evaluate = |sim: &PeriodicMhd3, opening: bool| -> Result<Vec<Vec3>> {
+            let result = force(sim, opening);
             if let Some(l) = layout {
                 // Reach the same collective even on a rank-local error.
                 let mut packet = Encoder::new();
@@ -236,11 +343,9 @@ impl MovingSteps3 {
             }
             result
         };
-        let mut sim = self
-            .synchronized()
-            .motion_trial(MeshMotion3::Prescribed, dt)?;
+        let mut sim = start.motion_trial(MeshMotion3::Prescribed, dt)?;
         let end = sim.time + dt;
-        let g = evaluate(&sim)?;
+        let g = evaluate(&sim, true)?;
         let opening = kick(&mut sim, &g, 0.5 * dt)?;
         let mut inner = Self::new(sim, self.motion, end, self.cap, self.budget)?
             .with_cell_step_caps(self.cell_caps.clone())?;
@@ -249,17 +354,19 @@ impl MovingSteps3 {
             events.push(advance(&mut inner)?);
         }
         let mut sim = inner.into_synchronized()?;
-        let g = evaluate(&sim)?;
+        let g = evaluate(&sim, false)?;
         let closing = kick(&mut sim, &g, 0.5 * dt)?;
         if let Some(l) = layout {
             l.agree_bytes(&mhd_io::digest(&[&sim.checkpoint_bytes(&[])?]))?;
         }
-        self.parent = sim.into();
-        Ok(MovingKdk3 {
-            opening,
-            events,
-            closing,
-        })
+        Ok((
+            sim,
+            MovingKdk3 {
+                opening,
+                events,
+                closing,
+            },
+        ))
     }
 
     /// Resolve a topology interval with the existing three-level certified

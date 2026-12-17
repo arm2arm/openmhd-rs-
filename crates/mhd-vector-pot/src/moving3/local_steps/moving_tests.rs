@@ -740,6 +740,53 @@ fn moving_kick_drift_kick_recomputes_acceleration_and_rolls_back_late_failure() 
     Ok(())
 }
 
+#[test]
+fn gravity_block_reuses_each_boundary_and_rejects_late_failure() -> Result<()> {
+    let path = || mixed(cloud(false, true)?, MeshMotion3::Planes(LLOYD), DT);
+    let mut run = path()?;
+    let original = run.checkpoint_bytes(b"block")?;
+    let acceleration = |s: &PeriodicMhd3| vec![[s.time(), 0.25, 0.]; s.cells().len()];
+    for (width, depth) in [(DT, 17), (2. * DT, 0), (f64::from_bits(1), 1)] {
+        assert!(
+            run.advance_kdk_block(width, depth, |_, _| panic!("invalid schedule"))
+                .is_err()
+        );
+    }
+    let mut times = vec![];
+    assert!(
+        run.advance_kdk_block(DT, 1, |s, i| {
+            times.push((s.time(), i));
+            let mut field = acceleration(s);
+            if i == 2 {
+                field[0][1] = f64::NAN;
+            }
+            Ok(field)
+        })
+        .is_err()
+    );
+    assert_eq!(times, [(0., 0), (DT / 2., 1), (DT, 2)]);
+    assert_eq!(run.checkpoint_bytes(b"block")?, original);
+    let mut shared = path()?;
+    let mut visits = vec![];
+    let reports = run.advance_kdk_block(DT, 1, |s, i| {
+        visits.push((s.time(), i));
+        Ok(acceleration(s))
+    })?;
+    assert_eq!(visits, times);
+    assert_eq!(reports.len(), 2);
+    for report in reports {
+        assert_eq!(
+            report,
+            shared.advance_kdk(DT / 2., |s| Ok(acceleration(s)))?
+        );
+    }
+    assert_eq!(
+        run.checkpoint_bytes(b"block")?,
+        shared.checkpoint_bytes(b"block")?
+    );
+    Ok(())
+}
+
 fn transfer_limits() -> crate::moving3::event::CertifiedEventLimits3 {
     use crate::moving3::event::CertifiedEventLimits3;
     use moving_mesh::three_d::kinetic::contact::topology::FaceTopologyLimits3;

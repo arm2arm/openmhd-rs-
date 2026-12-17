@@ -72,6 +72,13 @@ but leaves an energy jump when cell edits mix gas. Sustained nonlinear
 deformation, local mesh rebuilds and cosmological collapse with
 adaptive gas and dark matter are still open.
 
+A [three-level gravity comparison](benchmarks/m4/gravity-clocks/README.md) now kicks each gas
+and dark-matter interaction on the faster clock. The moving gas
+keeps separate hydro clocks. A 27-cell changing contact and a
+64-cell adaptive calculation both reproduced their joint restarts.
+The contact still shows energy drift and slower convergence of
+gas momentum with mixed gravity clocks.
+
 [Development status and implementation order](docs/DEVELOPMENT_STATUS.md) ·
 [Current roadmap and case evidence](docs/ROADMAP.md#current-progress-14-december-2026) ·
 [Paper-to-code review and next steps](docs/SOLVER_REVIEW.md) ·

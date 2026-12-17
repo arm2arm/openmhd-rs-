@@ -3,10 +3,12 @@
 //! project discretization leaves the particle-only and TreePM paths separate.
 mod adjoint;
 mod balance;
+mod clocks;
 mod integrate;
 
 pub use adjoint::FaceMomentum;
 pub use balance::{CicAnchor, CicBalance, CicOrigin, RemapReport};
+pub use clocks::{VolumeKick, VolumeKickBins};
 
 use super::{ComovingParticle, Error, ParticleMesh, Vec3, positive};
 use moving_mesh::three_d::{Boundary3, GeometryEpoch3, ValidatedGeometry3};

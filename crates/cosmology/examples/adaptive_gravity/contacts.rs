@@ -1,5 +1,8 @@
 //! Two periodic PM windows. The first includes a certified contact and
 //! the second restarts from the accepted gas and particle checkpoint.
+#[path = "contacts/blocks.rs"]
+mod blocks;
+pub(super) use blocks::run_blocks;
 #[path = "contacts/flow.rs"]
 mod flow;
 #[path = "contacts/live.rs"]
