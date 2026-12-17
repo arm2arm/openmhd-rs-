@@ -1,5 +1,5 @@
-//! Compute each smooth limiter once. Neighbouring cells need the limited
-//! gradient, but not the raw gradients on the donor's other faces.
+//! Compute each smooth limiter once. Neighbouring cells receive its
+//! limited gradient directly from the owner.
 use super::*;
 use mhd_io::{Decoder, Encoder, digest};
 
@@ -74,6 +74,7 @@ fn encode(
         return Vec::new();
     }
     let mut w = Encoder::new();
+    w.u64(u64::from_le_bytes(*b"OMHSLOP1"));
     w.usize(from);
     w.usize(to);
     for &i in ids {
@@ -99,12 +100,16 @@ fn decode(
     if ids.is_empty() && data.is_empty() {
         return Ok(());
     }
-    if ids.is_empty() || data.len() < 48 {
+    if ids.is_empty() || data.len() < 56 {
         return Err("wrong magnetic slope coverage".into());
     }
     let (body, seal) = data.split_at(data.len() - 32);
     let mut d = Decoder::new(body);
-    if digest(&[key, body]) != seal || d.usize()? != from || d.usize()? != to {
+    if digest(&[key, body]) != seal
+        || d.take(8)? != b"OMHSLOP1"
+        || d.usize()? != from
+        || d.usize()? != to
+    {
         return Err("changed or stale magnetic slope packet".into());
     }
     for &i in ids {
@@ -157,8 +162,9 @@ pub(super) fn exchange(
         .enumerate()
         .map(|(to, list)| encode(&key, rank, to, list, slots, &rows))
         .collect();
-    let received = layout.direct_messages(&send)?;
+    let received = layout.direct_messages(&send);
     let checked = (|| -> Result<()> {
+        let received = received?;
         if received.len() != plan.recv.len() {
             return Err("incomplete magnetic slope sources".into());
         }
@@ -200,7 +206,7 @@ mod tests {
         assert!(decode(&key, 0, 2, &[1, 3], &wire, &slots, &mut dst).is_err());
         assert!(decode(&key, 1, 3, &[1, 3], &wire, &slots, &mut dst).is_err());
         let mut damaged = wire;
-        damaged[29] ^= 1;
+        damaged[32] ^= 1;
         assert!(decode(&key, 0, 3, &[1, 3], &damaged, &slots, &mut dst).is_err());
         src[0][1][2] = f64::NAN;
         let bad = encode(&key, 0, 3, &[1, 3], &slots, &src);

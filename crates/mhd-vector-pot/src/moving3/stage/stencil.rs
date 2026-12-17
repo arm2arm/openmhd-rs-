@@ -5,8 +5,9 @@ use parallel::halo::HaloPlan;
 use std::ops::Index;
 
 /// Exact target lists for the closing and reopening magnetic rates.
-/// Slopes extend through neighbours of donors. The cleaning gradient is
-/// used only on the owned cells. All three lists are in global order.
+/// The owner limiter needs first-ring raw gradients. Limiting remote
+/// donors locally also needs their neighbours. Cleaning gradients are
+/// used only on owned cells. All three lists are in global order.
 pub(in super::super) struct Inputs {
     pub owned: Vec<usize>,
     pub donors: Vec<usize>,

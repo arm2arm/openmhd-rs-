@@ -204,19 +204,12 @@ impl ClosingSamples {
         self == Self::LocalCurl || self.local_tensors()
     }
 
+    pub fn owner_incidences(self) -> bool {
+        matches!(self, Self::OwnerIncidences | Self::TransportAdjacency) || self.sparse()
+    }
+
     pub fn local_tensors(self) -> bool {
-        matches!(
-            self,
-            Self::LocalTensors
-                | Self::RankMetrics
-                | Self::OwnerIncidences
-                | Self::TransportAdjacency
-                | Self::SparseSetup
-                | Self::FirstRingKeys
-                | Self::SharedFaces
-                | Self::AuditFaces
-                | Self::OwnerSlopes
-        )
+        matches!(self, Self::LocalTensors | Self::RankMetrics) || self.owner_incidences()
     }
 }
 

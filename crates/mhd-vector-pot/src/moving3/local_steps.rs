@@ -772,17 +772,7 @@ impl Hierarchy {
                                 owners,
                                 if cut && work.replay_planes {
                                     match flux {
-                                        Some(part)
-                                            if matches!(
-                                                work.closing_samples,
-                                                ClosingSamples::OwnerIncidences
-                                                    | ClosingSamples::TransportAdjacency
-                                                    | ClosingSamples::SparseSetup
-                                                    | ClosingSamples::FirstRingKeys
-                                                    | ClosingSamples::SharedFaces
-                                                    | ClosingSamples::AuditFaces
-                                            ) =>
-                                        {
+                                        Some(part) if work.closing_samples.owner_incidences() => {
                                             metric::DriftCut::Owned(part)
                                         }
                                         Some(part)
