@@ -1411,7 +1411,11 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
             if cut == ClosingCut::OwnerSlopes {
                 assert_eq!(p.limited_slopes, Some([64, 64, 0, 0]));
                 assert_eq!(p.reopening_slopes, p.opening_rows.map(|_| [64, 64, 0, 0]));
+                assert_eq!(p.reused_fits, p.opening_rows.map(|_| 64));
                 assert_eq!(p.operator_faces.unwrap()[1], 0);
+            }
+            if cut != ClosingCut::OwnerSlopes {
+                assert_eq!(p.reused_fits, None);
             }
             if cut == ClosingCut::AuditFaces {
                 assert_eq!(

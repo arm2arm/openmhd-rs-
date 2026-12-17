@@ -148,6 +148,8 @@ pub struct MovingProfile3 {
     /// Owned limiters, distinct local donors, sent rows and remote rows.
     pub limited_slopes: Option<[usize; 4]>,
     pub reopening_slopes: Option<[usize; 4]>,
+    /// Static fits carried over from the same synchronized cut, before repartition.
+    pub reused_fits: Option<usize>,
     pub reopened_operator_faces: Option<[usize; 5]>,
     /// Operator storage before transport trimming. Same five columns as
     /// operator_incidences followed by degree bytes, window samples, image

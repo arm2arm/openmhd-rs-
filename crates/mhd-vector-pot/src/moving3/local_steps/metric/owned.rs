@@ -114,7 +114,8 @@ fn sparse_field(
     ids: &[usize],
     cut: FacePartition,
     parent: &Arc<StencilKeys3>,
-) -> Result<(SharedFaceCurl3, Vec<usize>, Vec<usize>)> {
+    previous: Option<&Arc<SharedFaceCurl3>>,
+) -> Result<(Arc<SharedFaceCurl3>, Vec<usize>, Vec<usize>)> {
     let g = support.geometry();
     let incident = support
         .support_ordinals()
@@ -147,6 +148,23 @@ fn sparse_field(
         .enumerate()
         .filter_map(|(i, t)| t.then_some(i))
         .collect();
+    // A velocity change does not affect a static fit. Require the exact
+    // immutable support and stencil graph, the same targets, and all and
+    // only the rows selected by the current producer and donor cuts.
+    if let Some(field) = previous {
+        if samples != ClosingSamples::OwnerSlopes
+            || !field.owner_slopes()
+            || !field.mesh().shares_support(support)
+            || !Arc::ptr_eq(&field.closing_keys(ids)?, parent)
+            || keep
+                .iter()
+                .enumerate()
+                .any(|(i, &needed)| field.local_fit(i).is_some() != needed)
+        {
+            return Err("changed synchronized magnetic cut".into());
+        }
+        return Ok((Arc::clone(field), traces, assigned));
+    }
     let mesh = match samples.face_view() {
         Some(audit) => operator_mesh::OperatorMesh3::from_supported_for(support, &keep, audit)?,
         None => operator_mesh::OperatorMesh3::from_validated_for(g, &keep)?,
@@ -161,7 +179,7 @@ fn sparse_field(
         true,
         samples == ClosingSamples::OwnerSlopes,
     )?;
-    Ok((field, traces, assigned))
+    Ok((Arc::new(field), traces, assigned))
 }
 
 impl RoutedGeometry {
@@ -171,6 +189,7 @@ impl RoutedGeometry {
         correction: InductionCorrection3,
         owners: MetricOwners<'_>,
         saved: Option<&projection::Retained>,
+        previous: Option<&Arc<SharedFaceCurl3>>,
         samples: ClosingSamples,
     ) -> Result<Self> {
         let cut = owners.assembly.ok_or("missing motion producers")?;
@@ -179,9 +198,11 @@ impl RoutedGeometry {
             if !owners.owner_columns || !owners.local_linear {
                 return Err("sparse setup requires owner columns and linear fits".into());
             }
-            sparse_field(support, samples, owners.ids, cut, parent)?
+            sparse_field(support, samples, owners.ids, cut, parent, previous)?
         } else {
-            restricted_field(support, owners.ids, cut, parent, owners.owner_columns)?
+            let (field, traces, assigned) =
+                restricted_field(support, owners.ids, cut, parent, owners.owner_columns)?;
+            (Arc::new(field), traces, assigned)
         };
         let screen = match saved {
             Some(matrix) => matrix.open(support, owners.ids, correction)?,
@@ -206,18 +227,22 @@ impl RoutedGeometry {
         assembly: Assembly<'_>,
     ) -> Result<Self> {
         let layout = route.transport;
-        let (time, saved, reopening) = match assembly {
-            Assembly::Drift(time) => (time, None, false),
-            Assembly::Reopen(time, screen) => (time, screen, true),
+        let (time, saved, previous, reopening) = match assembly {
+            Assembly::Drift(time) => (time, None, None, false),
+            Assembly::Reopen(time, screen, field) => (time, screen, field, true),
         };
         let samples = work.closing_samples;
         let sparse = samples.sparse();
-        let built =
-            work.compute(|| Self::build(support, velocity, correction, owners, saved, samples));
+        let built = work.compute(|| {
+            Self::build(
+                support, velocity, correction, owners, saved, previous, samples,
+            )
+        });
         // A failed fit or polygon must abort all ranks before communication.
         layout.agree_bytes(&[
             u8::from(built.is_ok()),
             u8::from(saved.is_some()),
+            u8::from(previous.is_some()),
             u8::from(work.compact_columns),
         ])?;
         let mut part = built?;
@@ -264,7 +289,9 @@ impl RoutedGeometry {
         }
         let compact = work.closing_samples == ClosingSamples::TransportAdjacency;
         let retained = if compact {
-            part.field.retain_transport_incidences(&part.traces)
+            Arc::get_mut(&mut part.field)
+                .ok_or(moving_mesh::three_d::fit::FitError3::InvalidSample)
+                .and_then(|field| field.retain_transport_incidences(&part.traces))
         } else {
             Ok(())
         };

@@ -1233,6 +1233,12 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 p.quadratic_fits
             );
             if owner_slopes {
+                if p.reused_fits != p.reopened_incidences.map(|values| values[0]) {
+                    return Err("incomplete static magnetic reuse".into());
+                }
+                if let Some(rows) = p.reused_fits {
+                    eprintln!("REUSEFITS {rank} {step} {rows}");
+                }
                 for (tag, counts, expected) in [
                     ("LIMITED", p.limited_slopes, true),
                     (

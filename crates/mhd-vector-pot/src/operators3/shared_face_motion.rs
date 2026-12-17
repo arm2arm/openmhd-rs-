@@ -105,8 +105,9 @@ impl MovingSharedFaceCurl3 {
         support: &SupportedGeometry3,
         motion: &PrescribedPolygonRates3,
         targets: &[usize],
-        field: SharedFaceCurl3,
+        field: impl Into<Arc<SharedFaceCurl3>>,
     ) -> Result<Self, FitError3> {
+        let field = field.into();
         if field.targets() != Some(targets) {
             return Err(FitError3::InvalidSample);
         }
@@ -211,11 +212,11 @@ impl MovingSharedFaceCurl3 {
         Ok(map)
     }
 
-    fn assemble_with(
+    fn assemble_with<F: Into<Arc<SharedFaceCurl3>>>(
         s: &SupportedGeometry3,
         motion: &PrescribedPolygonRates3,
         departure_side: Option<DepartureSide3>,
-        field_at: impl FnOnce(&ValidatedGeometry3) -> Result<SharedFaceCurl3, FitError3>,
+        field_at: impl FnOnce(&ValidatedGeometry3) -> Result<F, FitError3>,
         targets: Option<&[usize]>,
     ) -> Result<Self, FitError3> {
         let g = s.geometry();
@@ -229,7 +230,7 @@ impl MovingSharedFaceCurl3 {
         }) {
             return Err(FitError3::InvalidSample);
         }
-        let field = field_at(g)?;
+        let field: Arc<SharedFaceCurl3> = field_at(g)?.into();
         let mesh = field.mesh();
         let count = mesh.cells().len();
         let cell = |i: usize| {
@@ -335,7 +336,7 @@ impl MovingSharedFaceCurl3 {
         Ok(Self {
             epoch: g.epoch(),
             trajectory: rates.trajectory_digest(),
-            field: Arc::new(field),
+            field,
             rows,
             departure_side,
             targets: targets.map(<[usize]>::to_vec),

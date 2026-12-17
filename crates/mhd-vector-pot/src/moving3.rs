@@ -492,7 +492,7 @@ struct MetricOwners<'a> {
 }
 
 struct RoutedGeometry {
-    field: SharedFaceCurl3,
+    field: Arc<SharedFaceCurl3>,
     traces: Vec<usize>,
     screen: ScreenedCurl,
     rates: PrescribedPolygonRates3,
