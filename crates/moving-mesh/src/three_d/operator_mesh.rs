@@ -421,7 +421,7 @@ impl OperatorMesh3 {
                             StencilSample3 {
                                 key,
                                 displacement: d,
-                                face_area: (ring == 1).then_some(f.area),
+                                face_area: (ring == 1).then(|| self.face_at(fi).area),
                             },
                         ),
                     );
