@@ -29,8 +29,8 @@ impl parallel::layout::Layout for Route<'_> {
 }
 
 pub(super) enum Search {
-    Full(KineticPeriodicIndex3),
-    Halo(OwnedKineticIndex3),
+    Full(Box<KineticPeriodicIndex3>),
+    Halo(Box<OwnedKineticIndex3>),
 }
 
 impl Search {
@@ -63,7 +63,7 @@ impl Plan<'_> {
         if !work.path_halo {
             return Ok(work
                 .compute(|| PeriodicMhd3::path_for_velocity(g, velocity, dt, Some(budget)))?
-                .map(|(index, _)| Search::Full(index)));
+                .map(|(index, _)| Search::Full(Box::new(index))));
         }
         if !work.tight_path || !self.owner_proofs {
             return Err("trajectory patches require tight owner proofs".into());
@@ -99,6 +99,6 @@ impl Plan<'_> {
             p.path_index[0] += directory.len();
             p.path_index[1] += index.retained();
         }
-        Ok(Some(Search::Halo(index)))
+        Ok(Some(Search::Halo(Box::new(index))))
     }
 }
