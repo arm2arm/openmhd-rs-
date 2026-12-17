@@ -10,7 +10,18 @@ Rayon thread teams and MPI spatial ownership for geometry, 3D field
 operators, 2.5D evolution and direct gravity. Both the [synchronized 3D pilot](benchmarks/m4/drift-steps/slurm/README.md)
 and [moving cells with individual clocks](benchmarks/m4/moving-bins/RESULTS.md#mpi-and-work)
 distribute face solves. The [owner-based moving solver](benchmarks/m4/moving-bins/owners/README.md)
-also partitions active work and rollback data. Its [optional Lloyd update](benchmarks/m4/moving-bins/owners/scaling/compact/LLOYD_CLOSE.md)
+also partitions active work and rollback data. In the 8³ Lloyd shear,
+the [first-ring option](benchmarks/m4/moving-bins/owners/scaling/compact/FIRST_RING_KEYS.md) reduced storage for periodic
+stencil indices and images by 80.7% on eight ranks. Serial, eight and
+96 ranks produced identical checkpoints on the cluster. Global
+mesh data and synchronized restart remain open.
+
+[Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
+
+<details>
+<summary>Earlier MPI experiments with moving cells</summary>
+
+The [optional Lloyd update](benchmarks/m4/moving-bins/owners/scaling/compact/LLOYD_CLOSE.md)
 collects final fluxes on one rank. A further [incident polygon option](benchmarks/m4/moving-bins/owners/scaling/compact/INCIDENT_CLOSE.md)
 keeps only the exact polygons touching each rank's cells at a mixed-window
 close. [Reconstructing periodic face planes](benchmarks/m4/moving-bins/owners/scaling/compact/PLANE_REPLAY.md) reduced received data
@@ -30,7 +41,9 @@ Total receives rose by 0.093%. [Distributing the projection](benchmarks/m4/movin
 [Storing each cell’s face list on its owner](benchmarks/m4/moving-bins/owners/scaling/compact/OWNER_INCIDENCES.md) cut the allocation for those lists by 87.5% on eight ranks. Received traffic rose by 0.31%.
 [Transport adjacency](benchmarks/m4/moving-bins/owners/scaling/compact/TRANSPORT_ADJACENCY.md) reduced the separate operator list allocation by 65.4% after fitting on the same mesh.
 [Sparse operator setup](benchmarks/m4/moving-bins/owners/scaling/compact/SPARSE_SETUP.md) reduced allocation for those lists and their checks by 64.2% during fitting. Ordered surface metrics, stencil identities, velocities and synchronized restart still have global dependencies.
-[Checking continuous neighbour motion](benchmarks/m4/moving-bins/owners/scaling/compact/KINETIC_SLACK.md) changed from 134.44 to 39.67 s (median proof time on the 8³ Lloyd shear with four ranks and two workers each). [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
+[Checking continuous neighbour motion](benchmarks/m4/moving-bins/owners/scaling/compact/KINETIC_SLACK.md) changed from 134.44 to 39.67 s (median proof time on the 8³ Lloyd shear with four ranks and two workers each).
+
+</details>
 
 **Current scientific status.** The periodic fixed/rigid 2.5D reference and
 selected 3D geometry, operator and wave tests passed within their registered

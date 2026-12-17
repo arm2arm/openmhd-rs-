@@ -2937,3 +2937,9 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > can you regenerate the current status of&#x20;
 >
 > ## Knowledge graph and update my blog page ? [https://arm2arm.github.io/openmhd-rs/knowledge-graph/](https://arm2arm.github.io/openmhd-rs/knowledge-graph/)
+
+## 2026-12-17
+
+**01:21:02 · Codex (user, in this session, approximate UTC)**
+
+> check if you can use nnewl2
