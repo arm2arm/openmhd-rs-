@@ -375,16 +375,30 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
     /// only after the native reader verifies the complete parent. If this
     /// fails the backup remains intact and recovery can be tried again.
     pub fn rollback_window(&mut self) -> Result<()> {
+        self.rollback_with_assembly(ParentAssembly3::Replicated, None)
+            .map(|_| ())
+    }
+
+    /// Rebuild a fragmented parent using the requested geometry and face
+    /// ownership. A resident or unopened parent requires no reconstruction.
+    pub fn rollback_with_assembly(
+        &mut self,
+        assembly: ParentAssembly3,
+        team: Option<&parallel::RankTeam>,
+    ) -> Result<Option<ParentWork3>> {
+        let mut work = None;
         if let Parent::Local(p) = &self.run.parent {
             if p.accepted.is_some() {
                 // A failed opening has not consumed the accepted rows.
                 self.placement.committed = 0;
                 self.run.active = None;
-                return Ok(());
+                return Ok(None);
             }
             let bytes = p.gather(self.layout, &[])?;
+            let (sim, meta, summary) =
+                PeriodicMhd3::restore_parent(&bytes, self.layout, team, assembly)?;
+            work = summary;
             let rebuilt = (|| -> Result<PeriodicMhd3> {
-                let (sim, meta) = PeriodicMhd3::from_checkpoint(&bytes)?;
                 if !meta.is_empty() || sim.checkpoint_bytes(&[])? != bytes {
                     return Err("rollback rebuild mismatch".into());
                 }
@@ -394,7 +408,7 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         }
         self.placement.committed = 0;
         self.run.active = None;
-        Ok(())
+        Ok(work)
     }
 }
 

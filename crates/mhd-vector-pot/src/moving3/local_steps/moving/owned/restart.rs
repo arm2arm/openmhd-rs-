@@ -101,11 +101,12 @@ impl MovingSteps3 {
 }
 
 /// Local elapsed times of collective native restart phases, including
-/// communication. The parent is still assembled in full on each rank.
+/// communication. The reconstructed metric catalogue remains common.
 #[derive(Clone, Copy, Debug)]
 pub struct MovingRestartProfile3 {
     pub read: Duration,
     pub parent: Duration,
+    pub work: Option<ParentWork3>,
     pub setup: Duration,
     pub replay: Duration,
     pub verify: Duration,
@@ -150,6 +151,26 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
         configure: impl FnOnce(MovingSteps3) -> Result<Self>,
         team: Option<&parallel::RankTeam>,
     ) -> Result<(Self, Vec<u8>, MovingRestartProfile3)> {
+        Self::from_checkpoint_with_assembly(
+            layout,
+            reader,
+            read,
+            configure,
+            team,
+            ParentAssembly3::Replicated,
+        )
+    }
+
+    /// As in `from_checkpoint_on_rank`, with explicit selection of how the
+    /// synchronized parent is reconstructed before redistributing the ledger.
+    pub fn from_checkpoint_with_assembly(
+        layout: &'a L,
+        reader: usize,
+        read: impl FnOnce() -> Result<Vec<u8>>,
+        configure: impl FnOnce(MovingSteps3) -> Result<Self>,
+        team: Option<&parallel::RankTeam>,
+        assembly: ParentAssembly3,
+    ) -> Result<(Self, Vec<u8>, MovingRestartProfile3)> {
         let start = Instant::now();
         layout.agree(&reader.to_le_bytes())?;
         if reader >= layout.ranks().get() {
@@ -162,7 +183,7 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
         let start = Instant::now();
         let image = share(layout, reader, sections.map(|s| s.0))?;
         let parent_bytes = image.len();
-        let (sim, metadata) = checked(layout, PeriodicMhd3::from_checkpoint(&image))?;
+        let (sim, metadata, work) = PeriodicMhd3::restore_parent(&image, layout, team, assembly)?;
         drop(image);
         let parent = start.elapsed();
 
@@ -215,6 +236,7 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             MovingRestartProfile3 {
                 read,
                 parent,
+                work,
                 setup,
                 replay,
                 verify,

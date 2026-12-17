@@ -1200,6 +1200,118 @@ fn collective_restart_rebuilds_pending_rows_and_rolls_back() -> Result<()> {
 }
 
 #[test]
+fn collective_restart_assigns_parent_clips_and_fluxes_and_restores_rollback() -> Result<()> {
+    use parallel::layout::LocalLayout;
+    let layout = LocalLayout(NonZeroUsize::MIN);
+    let team = parallel::RankTeam::new(NonZeroUsize::new(2).unwrap())?;
+    let image = &REFERENCE.mixed[1].image;
+    let (mut run, meta, summary) = DistributedMovingSteps3::from_checkpoint_with_assembly(
+        &layout,
+        0,
+        || Ok(image.clone()),
+        |parent| {
+            let mut session = parent
+                .distribute_partitioned_gas(&layout, None)?
+                .with_owner_rollback::<true>()?;
+            assert!(session.enable_first_ring_keys()?);
+            Ok(session)
+        },
+        Some(&team),
+        ParentAssembly3::Audit,
+    )?;
+    let work = summary.work.unwrap();
+    assert_eq!(work.local_clips, 64);
+    assert_eq!(work.clips.owners, 64);
+    assert_eq!(work.local_solves, work.faces);
+    assert!(work.faces > 64 && work.clips.bytes > 0);
+    assert_eq!(run.checkpoint_bytes(&meta)?, *image);
+    assert_eq!(run.advance()?, REFERENCE.mixed[2].step);
+    let restored = run
+        .rollback_with_assembly(ParentAssembly3::Distributed, Some(&team))?
+        .unwrap();
+    assert_eq!(restored.clips, work.clips);
+    assert_eq!(restored.local_solves, work.faces);
+    assert_eq!(run.checkpoint_bytes(&meta)?, REFERENCE.initial);
+    assert!(
+        run.rollback_with_assembly(ParentAssembly3::Distributed, None)?
+            .is_none()
+    );
+    Ok(())
+}
+
+#[test]
+fn collective_restart_product_has_no_irregular_clips() -> Result<()> {
+    use parallel::layout::LocalLayout;
+    let layout = LocalLayout(NonZeroUsize::MIN);
+    let sim = cloud(false, false)?;
+    let image = sim.checkpoint_bytes(CLOSE_TAG)?;
+    let (restored, tag, profile) =
+        PeriodicMhd3::restore_parent(&image, &layout, None, ParentAssembly3::Audit)?;
+    let work = profile.unwrap();
+    assert_eq!(work.clips, ClipCensus3::default());
+    assert_eq!(work.local_clips, 0);
+    assert_eq!(work.local_solves, sim.geometry().faces().len());
+    assert_eq!(restored.checkpoint_bytes(&tag)?, image);
+    Ok(())
+}
+
+#[test]
+fn collective_restart_rejects_misrouted_clips_and_missing_faces_before_retry() -> Result<()> {
+    use parallel::layout::{Layout, LocalLayout};
+    use std::cell::Cell;
+    struct Fault(Cell<usize>);
+    impl Layout for Fault {
+        fn rank(&self) -> usize {
+            0
+        }
+        fn ranks(&self) -> NonZeroUsize {
+            NonZeroUsize::MIN
+        }
+        fn packets<F>(
+            &self,
+            owners: &[usize],
+            compute: F,
+        ) -> std::result::Result<Vec<Vec<u8>>, String>
+        where
+            F: Fn(usize) -> std::result::Result<Vec<u8>, String> + Send + Sync,
+        {
+            let mut rows = LocalLayout(NonZeroUsize::MIN).packets(owners, compute)?;
+            if self.0.get() == owners.len() {
+                self.0.set(0);
+                if owners.len() == 64 {
+                    rows.swap(0, 1);
+                } else {
+                    rows.pop();
+                }
+            }
+            Ok(rows)
+        }
+    }
+    let layout = Fault(Cell::new(0));
+    let image = &REFERENCE.initial;
+    let restore = || {
+        DistributedMovingSteps3::from_checkpoint_with_assembly(
+            &layout,
+            0,
+            || Ok(image.clone()),
+            |parent| parent.distribute(&layout),
+            None,
+            ParentAssembly3::Distributed,
+        )
+    };
+    let (run, tag, report) = restore()?;
+    assert_eq!(run.checkpoint_bytes(&tag)?, *image);
+    for jobs in [64, report.work.unwrap().faces] {
+        layout.0.set(jobs);
+        assert!(restore().is_err());
+        assert_eq!(layout.0.get(), 0);
+    }
+    let (run, tag, _) = restore()?;
+    assert_eq!(run.checkpoint_bytes(&tag)?, *image);
+    Ok(())
+}
+
+#[test]
 fn collective_restart_rejects_bad_reader_and_resealed_witness() -> Result<()> {
     use parallel::layout::LocalLayout;
     let layout = LocalLayout(NonZeroUsize::MIN);

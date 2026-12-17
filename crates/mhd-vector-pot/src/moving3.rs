@@ -4,6 +4,7 @@
 mod cartesian;
 pub mod characteristic;
 mod checkpoint;
+pub use checkpoint::{ParentAssembly3, ParentWork3};
 pub mod event;
 mod fluid_motion;
 mod gauge_rates;
@@ -1442,17 +1443,7 @@ impl PeriodicMhd3 {
         saved: Option<Continuation>,
         initial: impl FnOnce(&Epoch) -> Result<(Vec<CellState3>, Vec<Vec3>)>,
     ) -> Result<Self> {
-        if !model.field_scale.is_finite()
-            || model.field_scale <= 0.
-            || domain.boundary != Boundary3::Periodic
-            || !model
-                .mean_field
-                .iter()
-                .chain(&model.reference_velocity)
-                .all(|x| x.is_finite())
-        {
-            return Err("periodic geometry and finite frame/mean are required".into());
-        }
+        Self::validate_initial_model(domain, &model)?;
         let (velocity, translation) = motion;
         let epoch = Arc::new(Epoch::new_with_translation(
             domain,
@@ -1465,6 +1456,21 @@ impl PeriodicMhd3 {
         Self::finish_assembly(epoch, velocity, model, methods, saved, state, field)
     }
 
+    fn validate_initial_model(domain: Domain3, model: &Model3) -> Result<()> {
+        if !model.field_scale.is_finite()
+            || model.field_scale <= 0.
+            || domain.boundary != Boundary3::Periodic
+            || !model
+                .mean_field
+                .iter()
+                .chain(&model.reference_velocity)
+                .all(|x| x.is_finite())
+        {
+            return Err("periodic geometry and finite frame/mean are required".into());
+        }
+        Ok(())
+    }
+
     fn finish_assembly(
         epoch: Arc<Epoch>,
         velocity: BTreeMap<CellId, Vec3>,
@@ -1473,6 +1479,18 @@ impl PeriodicMhd3 {
         saved: Option<Continuation>,
         state: Vec<CellState3>,
         field: Vec<Vec3>,
+    ) -> Result<Self> {
+        Self::finish_assembly_on(epoch, velocity, model, methods, saved, (state, field), None)
+    }
+
+    fn finish_assembly_on(
+        epoch: Arc<Epoch>,
+        velocity: BTreeMap<CellId, Vec3>,
+        model: Model3,
+        methods: CoupledMethods3,
+        saved: Option<Continuation>,
+        (state, field): (Vec<CellState3>, Vec<Vec3>),
+        ranks: Option<&dyn parallel::layout::Exchange>,
     ) -> Result<Self> {
         let domain = epoch.support.geometry().domain();
         let current = totals(&state);
@@ -1506,14 +1524,21 @@ impl PeriodicMhd3 {
             return Err("invalid accepted time, gauge, initial totals or auxiliary origin".into());
         }
         let closure = epoch.close_with_field(&model, &state, origin.position, field)?;
-        let staged = epoch.stage_geometry(DepartureSide3::Future).rates(
-            &state,
-            &closure,
-            &model,
-            &velocity,
-            methods.induction,
-            None,
-        )?;
+        let staged = epoch
+            .stage_geometry(DepartureSide3::Future)
+            .rates_scheduled::<true>(
+                &state,
+                &closure,
+                &model,
+                &velocity,
+                methods.induction,
+                None,
+                ranks,
+                None,
+                None,
+                None,
+                |_, _| {},
+            )?;
         let budget_scales = conservation_scales(initial_totals)?;
         let mut expected = initial_totals;
         expected[4] += injected_energy;
