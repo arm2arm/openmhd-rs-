@@ -231,6 +231,18 @@ payload matched. Gas traffic fell another 4.5%. The single timing
 pair and peak resident memory showed little change. Surface and cell
 records are still replicated, including at the synchronization point.
 
+## Continuous checks for fixed vertex supports
+
+[Integer bounds on moving slack](../benchmarks/m4/moving-bins/owners/scaling/compact/KINETIC_SLACK.md) let the owner prove that
+a plane stays clear of a vertex throughout a timestep. A plane
+that could touch the vertex still takes the full polynomial path.
+On the 8³ test with four MPI ranks and two Rayon workers each,
+median proof time changed from 134.44 to 39.67 s and median wall time
+from 198.79 to 64.41 s. Of six paired trials, 6 had a shorter proof
+and 5 had a shorter wall time. This comparison covers a single
+REANA allocation per pair. It leaves the global site catalogue,
+motion inputs and scaling across nodes open.
+
 ## Selecting operator rows before fitting
 
 [Sparse setup](../benchmarks/m4/moving-bins/owners/scaling/compact/SPARSE_SETUP.md)

@@ -1,0 +1,40 @@
+"""Paired MPICH timings in one REANA job, using the unmodified sparse setup runner."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def pair():
+    spec = json.loads(Path("pair.json").read_bytes())
+    runner = Path("setup_case.py").resolve()
+    if sha(runner.read_bytes()) != spec["runner"] or sha(Path(__file__).read_bytes()) != spec["pair"]:
+        raise ValueError("unrecognized measurement runner")
+    results = {}
+    for version in spec["order"]:
+        case = spec["cases"][version]
+        with tempfile.TemporaryDirectory(prefix="measure-") as work:
+            scratch = Path(work)
+            for i in range(case["parts"]):
+                shutil.copyfile(f"{version}-{i}", scratch / f"binary-{i}")
+            (scratch / "case.json").write_text(json.dumps(case))
+            subprocess.run([sys.executable, "-B", runner], cwd=scratch, check=True, timeout=1600)
+            report = json.loads((scratch / "receipt.json").read_bytes())
+            native = gzip.decompress((scratch / "native.gz").read_bytes())
+            if sha(native) != report["checkpoint"] or sha(native[:-32]) != native[-32:].hex():
+                raise ValueError("changed native file")
+            results[version] = report
+    payload = json.dumps(dict(spec=spec, results=results), allow_nan=False).encode()
+    Path("timing.json.gz").write_bytes(gzip.compress(payload, mtime=0))
+
+
+if __name__ == "__main__":
+    pair()

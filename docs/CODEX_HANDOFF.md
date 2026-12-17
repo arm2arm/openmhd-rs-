@@ -209,6 +209,18 @@ timing pairs matched. The first offline comparison missed the extra
 writer check after migration. Job 5537 verified the corrected accounting
 across 384 tests. All 17 REANA cases matched.
 
+## Fixed vertex support checks, 17 December 2026 UTC
+
+[Solver `3f86fcc1ed`](../benchmarks/m4/moving-bins/owners/scaling/compact/KINETIC_SLACK.md) uses a sufficient integer bound on the
+oriented slack for the entire moving interval. Inconclusive cases
+still expand the exact polynomial. Every accelerated decision in
+the mesh unit tests is checked with that polynomial. All 15 MPI
+and serial cases reproduced the previous histories on REANA.
+In six balanced 8³ pairs with four ranks and two workers, median
+proof time changed from 134.44 to 39.67 s and wall time from
+198.79 to 64.41 s. The proof still uses the global generator and velocity
+catalogue. M3 remains at 15 of 16.
+
 ## Sparse operator setup, 17 December 2026 UTC
 
 [Solver `edd7953e54`](../benchmarks/m4/moving-bins/owners/scaling/compact/SPARSE_SETUP.md) accepts `--sparse-setup` in place of

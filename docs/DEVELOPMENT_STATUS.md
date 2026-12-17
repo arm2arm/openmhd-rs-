@@ -70,6 +70,12 @@ by a further 17.1% on the 16³ geometry sample and 4.5% on the
 memory were similar. Distributing the remaining surface and cell
 measurements and the synchronized state is still necessary.
 
+[Checking continuous mesh motion](../benchmarks/m4/moving-bins/owners/scaling/compact/KINETIC_SLACK.md) with integer bounds
+changed median proof time from 134.44 to 39.67 s on the irregular 8³
+gas shear with four ranks and two workers. All 15 comparisons,
+including restart and rejected steps, reproduced the earlier
+solver histories. Multi-node scaling is still open.
+
 [Sparse operator setup](../benchmarks/m4/moving-bins/owners/scaling/compact/SPARSE_SETUP.md) reduced allocated space for the
 neighbour lists and their checks from 1,474,560 to 527,168
 bytes during fitting at the first synchronized step on 8³ with

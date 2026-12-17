@@ -1,5 +1,6 @@
 //! Exact CL2 and CL4 polynomials in normalized time on one owner path.
 pub mod clock;
+mod separated;
 mod triangle;
 use super::{KineticCellPath3, MovingPlane, OwnerConstraint3};
 use crate::three_d::{
@@ -103,14 +104,33 @@ impl KineticCellPath3 {
         let halfspaces = self.predicate_rows(1.0)?;
         let mut keys: Vec<_> = self.indices.iter().map(|(&key, &row)| (row, key)).collect();
         keys.sort_unstable_by_key(|&(row, _)| row);
+        // One enclosure per competitor for this entire owner path.
+        let mut guards = Vec::with_capacity(keys.len());
+        for &(_, key) in &keys {
+            let row = halfspaces.row(key)?;
+            guards.push(separated::Bounds::of([&row[0], &row[1], &row[2], &row[3]]));
+        }
         for vertex in &initial.vertices {
             let basis = halfspaces.vertex_basis(vertex.defining.map(|row| keys[row].1))?;
             let orientation = basis.determinant.strict_sign(0, 1, 0)?;
             if orientation == 0 {
                 return Ok(false);
             }
-            for &(row, key) in &keys {
+            let [x, y, z] = &basis.numerators;
+            let position = separated::Bounds::of([&x.0, &y.0, &z.0, &basis.determinant.0]);
+            for (&(row, key), guard) in keys.iter().zip(&guards) {
                 if vertex.defining.contains(&row) {
+                    continue;
+                }
+                if guard
+                    .as_ref()
+                    .zip(position.as_ref())
+                    .is_some_and(|(plane, point)| plane.strictly_inside(point, orientation))
+                {
+                    // Every shortcut in the mesh regression suite also runs
+                    // the original polynomial check as an independent witness.
+                    #[cfg(test)]
+                    assert_eq!(basis.slack(key)?.strict_sign(0, 1, 0)?, orientation);
                     continue;
                 }
                 let slack = basis.slack(key)?;
