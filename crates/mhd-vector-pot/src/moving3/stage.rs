@@ -240,7 +240,7 @@ struct FaceDonor {
 }
 
 fn side(mesh: &OperatorMesh3, i: usize, j: usize, forward: bool) -> (usize, Vec3, Vec3) {
-    let f = &mesh.faces()[j];
+    let f = &mesh.face_at(j);
     let right = f.right.expect("periodic operator");
     let (dl, dr) = (
         sub(f.centroid, mesh.cells()[f.left].centroid),
@@ -285,7 +285,7 @@ impl CellFits {
     pub(super) fn build(mesh: &OperatorMesh3, i: usize) -> Result<Self> {
         let mut samples = Vec::new();
         for &(j, forward) in mesh.incidences(i) {
-            let f = &mesh.faces()[j];
+            let f = &mesh.face_at(j);
             let (peer, displacement, _) = side(mesh, i, j, forward);
             let image = if forward {
                 f.right_image
@@ -749,9 +749,9 @@ fn is_resolved_face(area: f64, smaller_cell_volume: f64) -> bool {
 }
 
 pub(super) fn resolved_gas_faces(mesh: &OperatorMesh3) -> Vec<bool> {
-    mesh.faces()
-        .iter()
-        .map(|face| {
+    (0..mesh.face_count())
+        .map(|j| {
+            let face = mesh.face_at(j);
             let left = mesh.cells()[face.left].volume;
             let right = mesh.cells()[face.right.expect("periodic operator")].volume;
             is_resolved_face(face.area, left.min(right))
@@ -1140,7 +1140,7 @@ impl StageGeometry<'_> {
             fits.reconstruction == FaceReconstruction3::CompactCellAveragesHlld
         });
         if !full_hlld {
-            for (face, f) in mesh.faces().iter().enumerate() {
+            for (face, f) in mesh.face_endpoints().enumerate() {
                 if limiter_faces.is_some_and(|faces| !faces[face]) {
                     continue;
                 }
@@ -1217,7 +1217,7 @@ impl StageGeometry<'_> {
                 {
                     return Err("invalid sparse hydro midpoint".into());
                 }
-                let mut mask = vec![false; mesh.faces().len()];
+                let mut mask = vec![false; mesh.face_count()];
                 for &j in indices {
                     let use_face = mask
                         .get_mut(j)
@@ -1231,7 +1231,7 @@ impl StageGeometry<'_> {
             })
             .transpose()?;
         let solve_face = |j: usize| -> Result<_> {
-            let f = &mesh.faces()[j];
+            let f = &mesh.face_at(j);
             let l = f.left;
             let (r, dl, dr) = side(mesh, l, j, true);
             let linear = |i: usize, d: Vec3| -> Result<Primitive> {
@@ -1443,9 +1443,9 @@ impl StageGeometry<'_> {
         };
         // Face rows in face order; the maps are built once after the commit.
         let incident = route.map(|r| r.incident);
-        let capacity = incident.map_or(mesh.faces().len(), |x| x.ordinals.len());
+        let capacity = incident.map_or(mesh.face_count(), |x| x.ordinals.len());
         let mut face_rows = Vec::with_capacity(capacity);
-        let mut entropy_rows = Vec::with_capacity(entropy.map_or(0, |_| mesh.faces().len()));
+        let mut entropy_rows = Vec::with_capacity(entropy.map_or(0, |_| mesh.face_count()));
         let mut solutions = Vec::with_capacity(capacity);
         let mut db = vec![[0.; 3]; n];
         let mut face_reconstruction_fallbacks = 0;
@@ -1458,7 +1458,7 @@ impl StageGeometry<'_> {
             shocked: vec![false; n],
             pre_shock: vec![false; n],
             shock_faces: 0,
-            face_shock_sides: Vec::with_capacity(mesh.faces().len()),
+            face_shock_sides: Vec::with_capacity(mesh.face_count()),
         });
         // One shared flux per canonical face. Scatter the two incidences in
         // their original order to preserve each cell's floating-point sum.
@@ -1467,7 +1467,7 @@ impl StageGeometry<'_> {
             if active.as_ref().is_none_or(|mask| mask[j]) {
                 riemann_solves += 1 + usize::from(donor);
             }
-            let f = &mesh.faces()[j];
+            let f = mesh.endpoints_at(j);
             let l = f.left;
             let r = f.right.expect("periodic operator");
             if l != r {
@@ -1499,7 +1499,7 @@ impl StageGeometry<'_> {
             distributed::visit(mesh, layout, solve_face, scatter)?;
         } else {
             parallel::visit_ordered(
-                mesh.faces().len(),
+                mesh.face_count(),
                 STAGE_BATCH,
                 STAGE_GRAIN,
                 solve_face,
@@ -1566,7 +1566,7 @@ impl StageGeometry<'_> {
             let mut emf = [0.; 3];
             let mut area = 0.;
             for &(j, _) in &fit.samples {
-                let f = &mesh.faces()[j];
+                let f = &mesh.face_at(j);
                 let sol = solution(j)?;
                 emf = axpy(
                     emf,
@@ -1592,7 +1592,7 @@ impl StageGeometry<'_> {
                 .samples
                 .iter()
                 .try_fold(0., |sum, &(j, _)| -> Result<_> {
-                    Ok(sum + mesh.faces()[j].area * solution(j)?.max_speed)
+                    Ok(sum + mesh.face_at(j).area * solution(j)?.max_speed)
                 })?;
             let mut bound = cleaning
                 .hyperbolic
@@ -1971,7 +1971,7 @@ mod compact_donor_tests {
             .iter()
             .map(|fit| gradients(fit, &values).unwrap())
             .collect();
-        let mask: Vec<_> = (0..mesh.faces().len()).map(|j| j % 4 != 0).collect();
+        let mask: Vec<_> = (0..mesh.face_count()).map(|j| j % 4 != 0).collect();
         for resolved in [None, Some(mask.as_slice())] {
             for (i, fit) in fits.iter().enumerate() {
                 let full = limited_on_faces(&mesh, i, &values, &slopes, false, resolved);
@@ -2002,7 +2002,7 @@ mod compact_donor_tests {
         let gradient = [[1., 0.4, -0.23]];
         let grads = vec![gradient; sites.len()];
         let resolved = resolved_gas_faces(&mesh);
-        assert_eq!(resolved.len(), mesh.faces().len());
+        assert_eq!(resolved.len(), mesh.face_count());
         assert!(resolved.iter().all(|face| *face));
         let ordinary = limited(&mesh, 0, &values, &grads, false);
         assert_eq!(ordinary, [[0.; 3]]);
@@ -2010,7 +2010,7 @@ mod compact_donor_tests {
             limited_on_faces(&mesh, 0, &values, &grads, false, Some(&resolved)),
             ordinary
         );
-        let muted = vec![false; mesh.faces().len()];
+        let muted = vec![false; mesh.face_count()];
         assert_eq!(
             limited_on_faces(&mesh, 0, &values, &grads, false, Some(&muted)),
             gradient

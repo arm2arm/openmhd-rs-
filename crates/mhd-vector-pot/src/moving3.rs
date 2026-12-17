@@ -463,7 +463,7 @@ impl FacePartition {
         let mut assigned = Vec::new();
         let producers = stage::distributed::face_owners(mesh, self.size, self.curve)?;
         let mut selected = vec![false; mesh.cells().len()];
-        for (j, (face, owner)) in mesh.faces().iter().zip(producers).enumerate() {
+        for (j, (face, owner)) in mesh.face_endpoints().zip(producers).enumerate() {
             if owner == self.rank {
                 assigned.push(j);
                 selected[face.left] = true;

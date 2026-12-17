@@ -32,7 +32,7 @@ pub(in super::super) fn face_owners(
     assign(
         mesh.domain(),
         mesh.cells().iter().map(|c| (c.id.entity(), c.centroid)),
-        mesh.faces().iter().map(|f| (f.left, f.right)),
+        mesh.face_endpoints().map(|f| (f.left, f.right)),
         ranks,
         curve,
     )

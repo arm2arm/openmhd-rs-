@@ -1017,6 +1017,7 @@ enum ClosingCut {
     TransportAdjacency,
     SparseSetup,
     FirstRingKeys,
+    AuditFaces,
 }
 #[test]
 fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Result<()> {
@@ -1096,6 +1097,11 @@ fn sparse_setup_preserves_mixed_reopen_and_common_clocks() -> Result<()> {
 #[test]
 fn first_ring_keys_preserve_reopen_restart_and_common_clocks() -> Result<()> {
     check_closing_cut(ClosingCut::FirstRingKeys)
+}
+
+#[test]
+fn shared_operator_faces_survive_accepted_rows_and_pending_restart() -> Result<()> {
+    check_closing_cut(ClosingCut::AuditFaces)
 }
 
 // Each cut starts from its own restored parent. Only the serial expectations
@@ -1381,6 +1387,7 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
         ClosingCut::TransportAdjacency => run.enable_transport_adjacency(),
         ClosingCut::SparseSetup => run.enable_sparse_setup(),
         ClosingCut::FirstRingKeys => run.enable_first_ring_keys(),
+        ClosingCut::AuditFaces => run.enable_shared_operator_faces(true),
     };
     assert!(enable(&mut run)?);
     let mut windows = 0;
@@ -1394,11 +1401,26 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
             (cut >= ClosingCut::RankMetrics).then_some([1, 0, 0, 0])
         );
         if cut >= ClosingCut::SparseSetup {
+            if cut == ClosingCut::AuditFaces {
+                assert_eq!(
+                    p.opening_rows.is_some(),
+                    p.reopened_operator_faces.is_some()
+                );
+                for [faces, slots, width, shared, used] in
+                    std::iter::once(p.operator_faces.unwrap()).chain(p.reopened_operator_faces)
+                {
+                    assert_eq!(
+                        (faces, slots, shared, used),
+                        (p.sweep_global, 0, 1, p.sweep_global)
+                    );
+                    assert!(width > 0);
+                }
+            }
             let setup = p.fit_setup.unwrap();
             assert_eq!(setup[..5], p.operator_incidences.unwrap());
             assert_eq!(setup[5], 4 * p.cells);
             assert_eq!(setup[6] * 3, setup[7]);
-            if cut == ClosingCut::FirstRingKeys {
+            if cut >= ClosingCut::FirstRingKeys {
                 assert_eq!((setup[6], setup[8]), (2 * p.sweep_global, 0));
                 if let Some(reopen) = p.reopen_setup {
                     assert_eq!(&reopen[6..], &setup[6..]);
@@ -1480,7 +1502,7 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
             owner_parent && step.event.synchronized
         );
         assert_eq!(run.rollback_storage().is_some(), !step.event.synchronized);
-        if cut == ClosingCut::FirstRingKeys && !restarted {
+        if cut >= ClosingCut::FirstRingKeys && !restarted {
             assert!(!step.event.synchronized);
             let fresh = MovingSteps3::from_checkpoint(&expected.image)?.0;
             run = fresh

@@ -277,7 +277,7 @@ impl SharedFaceCurl3 {
                 .iter()
                 .any(|f| f.rings == 0 || (!owner_columns && f.extent.is_some()))
             || mesh.domain().boundary != Boundary3::Periodic
-            || geometry.faces().len() != mesh.faces().len()
+            || geometry.faces().len() != mesh.face_count()
             || !mesh
                 .cells()
                 .iter()
@@ -292,7 +292,7 @@ impl SharedFaceCurl3 {
         }
         let expand = |selected: &[bool]| -> Result<_, FitError3> {
             let mut plus = selected.to_vec();
-            for f in mesh.faces() {
+            for f in mesh.face_endpoints() {
                 let r = f.right.ok_or(FitError3::UnsupportedBoundary)?;
                 if selected[f.left] || selected[r] {
                     plus[f.left] = true;
@@ -325,7 +325,7 @@ impl SharedFaceCurl3 {
             // covariance as a direct row but no vertex supports or rates.
             let mut expected = incident.iter().copied();
             let mut selected = Vec::new();
-            for (j, f) in mesh.faces().iter().enumerate() {
+            for (j, f) in mesh.face_endpoints().enumerate() {
                 let r = f.right.ok_or(FitError3::UnsupportedBoundary)?;
                 let direct = owned[f.left] || owned[r];
                 if direct && expected.next() != Some(j) {
@@ -338,20 +338,18 @@ impl SharedFaceCurl3 {
             if expected.next().is_some() {
                 return Err(FitError3::InvalidSample);
             }
-            if selected.len() < mesh.faces().len() {
+            if selected.len() < mesh.face_count() {
                 moment_faces = Some(selected.into_boxed_slice());
             }
         }
-        let count = moment_faces
-            .as_ref()
-            .map_or(mesh.faces().len(), |v| v.len());
+        let count = moment_faces.as_ref().map_or(mesh.face_count(), |v| v.len());
         let mut covariances = Vec::with_capacity(count);
         for slot in 0..count {
             let j = moment_faces.as_ref().map_or(slot, |v| v[slot]);
             let cov = geometry.faces()[j]
                 .covariance()
                 .map_err(|_| FitError3::InvalidSample)?;
-            validate_face_covariance(&cov, &mesh.faces()[j])?;
+            validate_face_covariance(&cov, &mesh.face_at(j))?;
             covariances.push(cov);
         }
         let mut slots = vec![usize::MAX; n];

@@ -50,7 +50,7 @@ impl Reuse {
                 sim.epoch.magnetic.samples().closing_keys(&map.global)?
             } else {
                 sim.epoch.magnetic.samples().window_keys(
-                    work.closing_samples == ClosingSamples::FirstRingKeys
+                    work.closing_samples.first_ring()
                         && sim.methods.magnetic == MagneticReconstruction3::Topological,
                 )?
             },
@@ -185,7 +185,7 @@ impl Local<'_> {
             layout,
             (|| -> Result<_> {
                 let (gas, config) = self.flow(previous, run.motion, width)?;
-                let keys = if work.closing_samples == ClosingSamples::FirstRingKeys {
+                let keys = if work.closing_samples.first_ring() {
                     self.reuse.keys.first_ring()?
                 } else {
                     Arc::clone(&self.reuse.keys)
@@ -312,6 +312,7 @@ impl Local<'_> {
             let bytes = wires.iter().map(Vec::len).sum::<usize>() - own.len();
             p.magnetic_inputs = stencil.input_counts();
             p.reopened_incidences = Some(epoch.magnetic.samples().mesh().incidence_storage());
+            p.reopened_operator_faces = Some(epoch.magnetic.samples().mesh().face_storage());
             p.opening_rows = Some([
                 limits.len(),
                 ids.len(),

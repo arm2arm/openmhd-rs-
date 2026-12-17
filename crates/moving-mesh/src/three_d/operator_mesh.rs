@@ -1,10 +1,13 @@
 //! Geometry needed by the static centroid operators. Face coordinates live
 //! in the left owner's chart; winding labels and wrapped images are distinct.
 use super::fit::{FitError3, FitOrder3, PointFit3, SampleKey3, StencilSample3};
-use super::{Boundary3, Domain3, Image3, ValidatedGeometry3, Vec3};
+use super::{Boundary3, Domain3, Image3, SupportedGeometry3, ValidatedGeometry3, Vec3};
 pub use galaxy_types::CellId;
 use std::collections::{BTreeMap, BTreeSet};
-use std::sync::OnceLock;
+use std::sync::{Arc, OnceLock};
+mod surfaces;
+pub use surfaces::FaceEndpoints3;
+use surfaces::Surfaces;
 
 type Adjacency = Vec<Vec<(usize, bool)>>;
 type RingReader<'a> = dyn Fn(usize, &mut Vec<(usize, bool)>) -> Result<(), FitError3> + 'a;
@@ -32,7 +35,7 @@ pub struct OperatorFace3 {
 pub struct OperatorMesh3 {
     domain: Domain3,
     cells: Vec<OperatorCell3>,
-    faces: Vec<OperatorFace3>,
+    faces: Surfaces,
     adjacent: Adjacency,
     restored: OnceLock<Adjacency>,
     // Independent side counts from metric closure on a restricted build.
@@ -55,22 +58,43 @@ fn image_sum(a: Image3, b: Image3) -> Result<Image3, FitError3> {
 }
 impl OperatorMesh3 {
     pub fn from_validated(g: &ValidatedGeometry3) -> Result<Self, FitError3> {
-        Self::validated(g, None)
+        Self::validated(g, None, None)
     }
 
     /// Check every surface and closure, but allocate cell-to-face rows
     /// only for this rank's transport stencil. Off-cut queries through
     /// incidences() still recover a complete view on demand.
     pub fn from_validated_for(g: &ValidatedGeometry3, keep: &[bool]) -> Result<Self, FitError3> {
-        if keep.len() != g.cells().len()
-            || g.domain().boundary != Boundary3::Periodic
-            || g.faces().windows(2).any(|p| p[0].key >= p[1].key)
-        {
+        Self::validated(g, Some(keep), None)
+    }
+
+    /// Retain the moving geometry's immutable catalogue instead of allocating
+    /// another array of face metrics. The audit counts distinct metric reads
+    /// after validation, including parallel reads from any clone.
+    pub fn from_supported_for(
+        support: &Arc<SupportedGeometry3>,
+        keep: &[bool],
+        audit: bool,
+    ) -> Result<Self, FitError3> {
+        Self::validated(
+            support.geometry(),
+            Some(keep),
+            Some(Surfaces::shared(Arc::clone(support), audit)),
+        )
+    }
+
+    fn validated(
+        g: &ValidatedGeometry3,
+        keep: Option<&[bool]>,
+        view: Option<Surfaces>,
+    ) -> Result<Self, FitError3> {
+        if keep.is_some_and(|keep| {
+            keep.len() != g.cells().len()
+                || g.domain().boundary != Boundary3::Periodic
+                || g.faces().windows(2).any(|p| p[0].key >= p[1].key)
+        }) {
             return Err(FitError3::InvalidSample);
         }
-        Self::validated(g, Some(keep))
-    }
-    fn validated(g: &ValidatedGeometry3, keep: Option<&[bool]>) -> Result<Self, FitError3> {
         let cells = g
             .cells()
             .iter()
@@ -81,20 +105,13 @@ impl OperatorMesh3 {
                 centroid: std::array::from_fn(|a| c.generator.position[a] + c.centroid_offset[a]),
             })
             .collect();
-        let faces = g
-            .faces()
-            .iter()
-            .map(|f| OperatorFace3 {
-                left: f.left as usize,
-                right: f.right.map(|i| i as usize),
-                right_image: f.right_wrapped_image,
-                area: f.area,
-                normal: f.normal,
-                centroid: std::array::from_fn(|a| {
-                    g.cells()[f.left as usize].generator.position[a] + f.centroid_offset[a]
-                }),
-            })
-            .collect();
+        let faces = view.unwrap_or_else(|| {
+            Surfaces::Stored(
+                (0..g.faces().len())
+                    .map(|j| surfaces::project(g, j))
+                    .collect(),
+            )
+        });
         Self::assemble(g.domain(), cells, faces, keep)
     }
     /// A shared-face metric view, including checked incidence and closure.
@@ -104,12 +121,12 @@ impl OperatorMesh3 {
         cells: Vec<OperatorCell3>,
         faces: Vec<OperatorFace3>,
     ) -> Result<Self, FitError3> {
-        Self::assemble(domain, cells, faces, None)
+        Self::assemble(domain, cells, Surfaces::Stored(faces), None)
     }
     fn assemble(
         domain: Domain3,
         cells: Vec<OperatorCell3>,
-        faces: Vec<OperatorFace3>,
+        faces: Surfaces,
         keep: Option<&[bool]>,
     ) -> Result<Self, FitError3> {
         let good = |v: Vec3| v.into_iter().all(f64::is_finite);
@@ -128,7 +145,8 @@ impl OperatorMesh3 {
         let mut adjacent = vec![Vec::new(); n];
         if let Some(keep) = keep {
             degrees = vec![0u32; n];
-            for f in &faces {
+            for j in 0..faces.len() {
+                let f = faces.endpoints(j);
                 for i in [f.left, f.right.ok_or(FitError3::UnsupportedBoundary)?] {
                     let count = degrees.get_mut(i).ok_or(FitError3::InvalidSample)?;
                     *count = count.checked_add(1).ok_or(FitError3::SampleLimit)?;
@@ -145,7 +163,8 @@ impl OperatorMesh3 {
         }
         let mut closure = vec![[0.; 3]; n];
         let mut areas = vec![0.; n];
-        for (k, f) in faces.iter().enumerate() {
+        for k in 0..faces.len() {
+            let f = faces.metric(k);
             let n2: f64 = f.normal.iter().map(|x| x * x).sum();
             if f.left >= n
                 || f.right.is_some_and(|r| r >= n)
@@ -204,8 +223,29 @@ impl OperatorMesh3 {
     pub fn cells(&self) -> &[OperatorCell3] {
         &self.cells
     }
+    /// A complete slice. Explicit requests materialize all projected rows.
     pub fn faces(&self) -> &[OperatorFace3] {
-        &self.faces
+        self.faces.slice()
+    }
+    pub fn face_count(&self) -> usize {
+        self.faces.len()
+    }
+    /// One metric in the canonical left generator chart.
+    pub fn face_at(&self, j: usize) -> OperatorFace3 {
+        self.faces.read(j)
+    }
+    /// Endpoints for one canonical face, without a metric read.
+    pub fn endpoints_at(&self, j: usize) -> FaceEndpoints3 {
+        self.faces.endpoints(j)
+    }
+    /// Cell indices and wrapped images in the same order as faces().
+    pub fn face_endpoints(&self) -> impl ExactSizeIterator<Item = FaceEndpoints3> + '_ {
+        (0..self.face_count()).map(|j| self.faces.endpoints(j))
+    }
+    /// Face count, additional allocated metric slots, bytes per slot, shared
+    /// catalogue flag, and distinct audited reads (zero when not auditing).
+    pub fn face_storage(&self) -> [usize; 5] {
+        self.faces.storage()
     }
     /// Release the temporary rings used to build the quadratic fits once
     /// the transport rows have been chosen. Keep the public mesh interface
@@ -254,7 +294,7 @@ impl OperatorMesh3 {
         }
         &self.restored.get_or_init(|| {
             let mut rows = vec![Vec::new(); self.cells.len()];
-            for (j, f) in self.faces.iter().enumerate() {
+            for (j, f) in self.face_endpoints().enumerate() {
                 if self.adjacent[f.left].is_empty() {
                     rows[f.left].push((j, true));
                 }
@@ -273,7 +313,10 @@ impl OperatorMesh3 {
             return Err(FitError3::MissingNeighbour);
         }
         for &(j, forward) in rows {
-            let f = self.faces.get(j).ok_or(FitError3::InvalidSample)?;
+            if j >= self.face_count() {
+                return Err(FitError3::InvalidSample);
+            }
+            let f = self.faces.endpoints(j);
             let key = (j, !forward);
             let incident = if forward { Some(f.left) } else { f.right };
             if last.is_some_and(|p| p >= key) || incident != Some(i) {
@@ -342,7 +385,7 @@ impl OperatorMesh3 {
                     self.incidences(from)
                 };
                 for &(fi, forward) in sides {
-                    let f = &self.faces[fi];
+                    let f = self.faces.endpoints(fi);
                     let right = f.right.ok_or(FitError3::UnsupportedBoundary)?;
                     let (index, step) = if forward {
                         (right, f.right_image)
@@ -439,13 +482,42 @@ mod incidence_tests {
                     winding: Image3::ZERO,
                 })
                 .collect();
-            let support = HalfSpaceOracle3::build_supported_periodic(domain, &sites)?;
+            let support = Arc::new(HalfSpaceOracle3::build_supported_periodic(domain, &sites)?);
             let mesh = OperatorMesh3::from_validated(support.geometry())?;
             let mut sparse = mesh.clone();
             let keep: Vec<_> = (0..sites.len()).map(|i| i % 3 == 1).collect();
             let g = support.geometry();
             assert!(OperatorMesh3::from_validated_for(g, &keep[1..]).is_err());
             let direct = OperatorMesh3::from_validated_for(g, &keep)?;
+            assert!(OperatorMesh3::from_supported_for(&support, &keep[1..], true).is_err());
+            let view = OperatorMesh3::from_supported_for(&support, &keep, true)?;
+            assert!(view.face_endpoints().eq(direct.face_endpoints()));
+            assert_eq!(view.face_storage()[4], 0);
+            let projected = view.clone();
+            for j in (0..mesh.face_count()).rev() {
+                let v = projected.face_at(j);
+                let d = &mesh.faces()[j];
+                assert_eq!(
+                    (v.left, v.right, v.right_image),
+                    (d.left, d.right, d.right_image)
+                );
+                assert_eq!(v.area.to_bits(), d.area.to_bits());
+                assert_eq!(v.normal.map(f64::to_bits), d.normal.map(f64::to_bits));
+                assert_eq!(v.centroid.map(f64::to_bits), d.centroid.map(f64::to_bits));
+            }
+            assert_eq!(
+                view.face_storage(),
+                [
+                    g.faces().len(),
+                    0,
+                    std::mem::size_of::<OperatorFace3>(),
+                    1,
+                    g.faces().len()
+                ]
+            );
+            assert_eq!(projected.faces().len(), g.faces().len());
+            assert!(projected.face_storage()[1] >= g.faces().len());
+            assert_eq!(view.face_storage()[1], 0);
             for i in 0..sites.len() {
                 let full = mesh.fit(i, FitOrder3::Quadratic)?;
                 let checked = direct.fit_with_rings(i, FitOrder3::Quadratic, |from, row| {
@@ -453,6 +525,12 @@ mod incidence_tests {
                     row.extend_from_slice(mesh.incidences(from));
                     Ok(())
                 })?;
+                let shared = view.fit_with_rings(i, FitOrder3::Quadratic, |from, row| {
+                    row.extend_from_slice(mesh.incidences(from));
+                    Ok(())
+                })?;
+                assert_eq!(shared.fit.coefficients(), full.fit.coefficients());
+                assert_eq!(shared.owners, full.owners);
                 assert_eq!(checked.owners, full.owners);
                 assert_eq!(checked.rings, full.rings);
                 assert_eq!(checked.rejected_supports, full.rejected_supports);

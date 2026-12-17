@@ -110,7 +110,7 @@ impl ScreenedCurl {
             NonZeroUsize::MIN,
             |slot| -> Result<_> {
                 let j = op.moment_face(slot);
-                let f = &mesh.faces()[j];
+                let f = mesh.endpoints_at(j);
                 let right = f.right.ok_or("periodic face without neighbour")?;
                 if f.left == right {
                     return Ok(None);
@@ -130,7 +130,7 @@ impl ScreenedCurl {
                 let Some((right, weights)) = computed? else {
                     return Ok(());
                 };
-                let f = &mesh.faces()[j];
+                let f = &mesh.face_at(j);
                 for (i, oriented_area) in [(f.left, f.area), (right, -f.area)] {
                     for (&source, &weight) in &weights {
                         if mask

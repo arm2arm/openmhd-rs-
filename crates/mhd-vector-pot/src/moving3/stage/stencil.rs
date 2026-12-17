@@ -62,7 +62,7 @@ impl Stencil {
         let producers = distributed::owners(mesh, layout)?;
         let mut endpoints = vec![Vec::<usize>::new(); n];
         let mut needs = Vec::new();
-        for (j, f) in mesh.faces().iter().enumerate() {
+        for (j, f) in mesh.face_endpoints().enumerate() {
             let l = f.left;
             let r = f.right.ok_or("incomplete periodic prediction face")?;
             let producer = producers[j];
@@ -98,7 +98,7 @@ impl Stencil {
         // gas fit, shock ratios and limiter fallback. Stream both sides
         // from the already checked periodic faces so a remote cell needs
         // no local adjacency. Only the transfer plan merges repeated images.
-        let first_ring = mesh.faces().iter().flat_map(|f| {
+        let first_ring = mesh.face_endpoints().flat_map(|f| {
             let (l, r) = (f.left, f.right.expect("checked periodic endpoint"));
             endpoints[l]
                 .iter()
