@@ -1,5 +1,17 @@
 # Hybrid parallel validation
 
+## Restart with individual clocks
+
+In the [17 December comparison](../benchmarks/m3/restart/README.md),
+the 8³ Lloyd shear resumed with 128 pending cells. On 96 ranks,
+the median time spent restoring the state fell from 104.81 to
+6.28 s. Including the remaining 14 updates, launch and output,
+the median fell from 125.46 to 26.09 s. Moving back to eight ranks
+with two workers per rank also improved both medians. All 12 timed
+runs reproduced the serial diagnostics and final bytes. Distributed
+replay increased received bytes. This is a restart comparison on a
+small mesh. Scaling of the replicated accepted state remains open.
+
 ## Moving MHD on two nodes
 
 In the [14 December Slurm campaign](../benchmarks/m4/moving-bins/owners/scaling/README.md),

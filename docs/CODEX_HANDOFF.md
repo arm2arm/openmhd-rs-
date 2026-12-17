@@ -2,6 +2,21 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Moving checkpoints on a new partition, 17 December 2026 UTC
+
+The [MPI restart](../benchmarks/m3/restart/README.md) experiment uses solver `2244a9b5d9`.
+One rank reads and checks the file. The new owners replay the pending
+ticks and return their rows for an exact comparison. At 96 ranks on
+two nodes, median restart time fell from 104.81 to 6.28 s. The
+full resumed run fell from 125.46 to 26.09 s. Application traffic
+increased. The old reader is still the default.
+
+M3 remains at 15 of 16. The next step is to distribute the accepted
+geometry rebuild in [parent restoration](../crates/mhd-vector-pot/src/moving3/checkpoint.rs).
+Compare the synchronized geometry and stencil rows directly with the
+serial oracle before measuring another pending restart. Preserve
+collective rejection, rollback and the same-build file comparisons.
+
 ## W92 physical wave history, 16 December 2026 UTC
 
 The [six 8³ trajectories](../tests/reference/m2c_oblique_wave/b01-errors-w92-20261216/README.md)

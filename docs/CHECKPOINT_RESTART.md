@@ -12,6 +12,28 @@ executable with the checkpoint. Each build has its own identity.
 The [two-node test](../benchmarks/cosmology/coupled-box/RESULTS.md#two-node-first-crossing)
 resumed a shared-clock sheet on a different MPI layout within one build.
 
+## Moving 3D MHD with individual gas clocks
+
+The [moving owner example](../apps/openmhd-mpi/examples/moving-owners-mpi.rs)
+can restart from a file saved between synchronization points. Keep
+the original binary and fixture settings. With MPI, add
+`--restart-reader=N` before the problem name to have rank N read
+the file and all ranks replay the pending ticks on the new
+Peano–Hilbert partition. N is zero based and must be present in
+the **new** layout. Omit the option for the original per-rank reader.
+
+The [collective reader](../crates/mhd-vector-pot/src/moving3/local_steps/moving/owned/restart.rs)
+shares the sealed parent and clock data. The reader keeps the stored
+pending registers for comparison. The new owners reconstruct those
+registers from the accepted state. The reader compares the complete
+native image byte for byte before the ranks can continue. A failed
+read, an invalid reader, a premature synchronization or a mismatch
+rejects the restart. Each rank still rebuilds the parent geometry.
+
+The [reproduction commands](../benchmarks/m3/restart/README.md#repeat-the-experiment)
+cover the 8³ Lloyd shear with 128 pending cells. The library accepts
+a synchronized parent as well. This example requires pending work.
+
 ## Other drivers
 
 The smooth periodic 3D MHD driver has an accepted-step checkpoint format that rebuilds its geometry and magnetic operators. Four independent split runs reproduced the uninterrupted cell and stage outputs across changes in thread count. [3D commands, format and measured replay](galaxy/M2C_SMOOTH_RESTART.md).

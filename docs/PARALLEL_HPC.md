@@ -19,6 +19,14 @@ the pending ledger and participates in the same ordered face exchange.
 This measurement covers a 512-cell correctness test. Use a larger
 problem and measure peak memory before drawing scaling conclusions.
 
+The [moving owner example](../benchmarks/m3/restart/README.md)
+can also distribute the replay of pending ticks. One rank reads a
+checkpoint, all ranks replay on the new partition and the reader
+checks the reconstructed bytes. In the 8³ irregular shear, both
+8 × 2 → 96 × 1 and 96 × 1 → 8 × 2 reproduced the serial result
+on two nodes. The first number counts MPI ranks and the second
+counts Rayon workers per rank. The accepted mesh remains replicated.
+
 ## Balancing replicated periodic MHD face work
 
 The [adaptive MPI driver](../apps/openmhd-mpi/examples/adaptive-mpi.rs)
