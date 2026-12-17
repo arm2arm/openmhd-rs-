@@ -11,11 +11,16 @@ two nodes, median restart time fell from 104.81 to 6.28 s. The
 full resumed run fell from 125.46 to 26.09 s. Application traffic
 increased. The old reader is still the default.
 
-M3 remains at 15 of 16. The next step is to distribute the accepted
-geometry rebuild in [parent restoration](../crates/mhd-vector-pot/src/moving3/checkpoint.rs).
-Compare the synchronized geometry and stencil rows directly with the
-serial oracle before measuring another pending restart. Preserve
-collective rejection, rollback and the same-build file comparisons.
+The [next comparison](../benchmarks/m3/restart/geometry/README.md)
+uses solver `d689bffc34` and distributes both parent clipping and
+accepted face solves. Run `--audit-restart` with the collective
+reader before benchmarking `--owner-restart` on a new layout.
+The audits matched the serial geometry and magnetic rows at 4³
+and 8³. The complete catalogue and static fits remain on every
+rank. M3 stays at 15 of 16. Next, measure which synchronized
+rows each rank actually uses before moving storage to the owners
+and their neighbours. Preserve the serial audit, collective
+failure, retry, rollback and same-build file comparisons.
 
 ## W92 physical wave history, 16 December 2026 UTC
 

@@ -16,8 +16,9 @@ stencil indices and images by 80.7% on eight ranks. Serial, eight and
 96 ranks produced identical checkpoints on the cluster. With
 [distributed restart](benchmarks/m3/restart/README.md), 96 ranks
 resumed a checkpoint written on eight ranks and finished the same
-case in 26.09 s, down from 125.46 s (three-run medians). Each rank
-still reconstructs the full accepted mesh.
+case in 26.09 s, down from 125.46 s (three-run medians). The [optional geometry step](benchmarks/m3/restart/geometry/README.md)
+also splits 512 cell clips and 4,061 face solves among the ranks.
+Each rank still stores the full accepted mesh.
 
 [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
 

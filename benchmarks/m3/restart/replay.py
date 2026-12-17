@@ -63,7 +63,7 @@ def schedule(table, cases):
         if name != "serial8":
             ready = ends[name]
         case = cases[name]
-        wall = case["seconds"] if name == "serial8" else case["elapsed_ns"]/1e9
+        wall = case["seconds"] if name == "serial8" and "seconds" in case else case["elapsed_ns"]/1e9
         require(0 < wall <= ends[name] - start + 1, "wall time outside allocation")
 
 
@@ -238,7 +238,7 @@ def openmpi(doc, native):
     return measured
 
 
-def mpich(doc, native):
+def mpich(doc, native, *, source=SOURCE, runner=DATA / "mpich_case.py.txt"):
     cases = doc["cases"]
     require(len(cases) == 7 and len(set(doc["workflows"].values())) == 7, "independent MPI workflows")
     require(set(doc["workflows"]) == set(cases), "workflow coverage")
@@ -248,8 +248,8 @@ def mpich(doc, native):
             item = cases[name]
             spec = item["case"]
             require((spec["side"], spec["mode"], spec["ranks"]) == (side,mode,runs), "MPICH case")
-            require(spec["source"] == SOURCE and not spec["wave"], "MPICH source and fixture")
-            require(spec["runner"] == sha((DATA / "mpich_case.py.txt").read_bytes()), "MPICH runner")
+            require(spec["source"] == source and not spec["wave"], "MPICH source and fixture")
+            require(spec["runner"] == sha(runner.read_bytes()), "MPICH runner")
             require(spec["workers"] == (2 if mode == "restart" else 1), "worker count")
             if mode == "fault":
                 require(spec["binary"] == doc["fault"] and len(item["faults"]) == 4, "MPICH fault runner")

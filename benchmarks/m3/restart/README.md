@@ -26,6 +26,10 @@ The reader compares the reconstructed checkpoint against every
 original byte, including the pending registers, before any rank
 can use the result. The native format and default reader are unchanged.
 
+The [follow-up comparison](geometry/README.md) uses this collective
+reader as the control and divides cell clips and face solves across
+ranks during parent reconstruction.
+
 ## Measurements on two nodes
 
 The 96 × 1 restarts read the 8 × 2 checkpoint. The 8 × 2 restarts

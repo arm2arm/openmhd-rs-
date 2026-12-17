@@ -25,7 +25,15 @@ checkpoint, all ranks replay on the new partition and the reader
 checks the reconstructed bytes. In the 8³ irregular shear, both
 8 × 2 → 96 × 1 and 96 × 1 → 8 × 2 reproduced the serial result
 on two nodes. The first number counts MPI ranks and the second
-counts Rayon workers per rank. The accepted mesh remains replicated.
+counts Rayon workers per rank.
+
+With [`--restart-reader=N --owner-restart`](../benchmarks/m3/restart/geometry/README.md)
+the ranks also divide the clipping of irregular cells and the face
+solves for the last synchronized state. The Peano–Hilbert cuts use
+generator positions for cells and face centroids for the solves.
+The accepted geometry catalogue remains replicated. Use
+`--audit-restart` in place of `--owner-restart` to compare against
+a serial reconstruction before timing a new layout.
 
 ## Balancing replicated periodic MHD face work
 
