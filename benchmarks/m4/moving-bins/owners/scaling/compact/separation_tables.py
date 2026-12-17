@@ -45,6 +45,8 @@ def measurements(pairs, control, filtered, runner, pair_driver):
 
 
 def table(series):
+    yield "| Pair | First | Proof reference | Wall reference | Proof filtered | Wall filtered |"
+    yield "| --- | --- | ---: | ---: | ---: | ---: |"
     for i, sample in enumerate(series):
         first = "filtered" if i % 2 else "reference"
         yield f"| {i+1} | {first} | " + " | ".join(f"{t:.3f}" for t in sample) + " |"

@@ -62,7 +62,7 @@ Wall time includes MPI startup, diagnostics and output. Both measures
 include synchronization delays. The medians describe these six pairs.
 They do not measure scaling across nodes.
 
-| Pair | First | Proof reference | Proof filtered | Wall reference | Wall filtered |
+| Pair | First | Proof reference | Wall reference | Proof filtered | Wall filtered |
 | --- | --- | ---: | ---: | ---: | ---: |
 | 1 | reference | 200.573 | 292.132 | 33.036 | 50.071 |
 | 2 | filtered | 83.695 | 103.689 | 81.757 | 195.627 |

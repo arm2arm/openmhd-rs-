@@ -66,9 +66,20 @@ class Separation(OwnerComparison, unittest.TestCase):
                 self.assertRegex(record[field], "^[0-9a-f]{64}$")
         results = list(table(self.timings()))
         report = Path(__file__).with_name("KINETIC_SLACK.md").read_text(encoding="utf-8")
-        self.assertEqual([s for s in report.splitlines()
-                          if s.startswith("| ") and (s[2:3].isdigit() or s.startswith("| Median"))],
-                         results)
+        self.assertEqual([s for s in report.splitlines() if s.startswith("| ")], results)
+
+    def test_timing_column_order(self):
+        heading, _, first, *_ = table(self.timings())
+
+        def cells(row):
+            return [s.strip() for s in row.strip("|").split("|")]
+
+        values = dict(zip(cells(heading)[2:], cells(first)[2:], strict=True))
+        for tag, record in self.pairs[0]["results"].items():
+            self.assertEqual(values["Wall " + tag], f"{record['seconds']:.3f}")
+            totals = [sum(float(line.split()[-1]) for line in rank["diagnostics"]
+                          if line.startswith("WINDOW ")) for rank in record["ranks"]]
+            self.assertEqual(values["Proof " + tag], f"{max(totals):.3f}")
 
     def test_sweep_timings_in_second_pair(self):
         for version, value in (("reference", "0.51"), ("filtered", "29.60")):
