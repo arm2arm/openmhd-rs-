@@ -258,16 +258,17 @@ impl MovingSharedFaceCurl3 {
             std::num::NonZeroUsize::new(moving_mesh::parallel::team_size().saturating_mul(4))
                 .unwrap();
         moving_mesh::parallel::visit_ordered(
-            mesh.faces().len(),
+            mesh.face_count(),
             batch,
             std::num::NonZeroUsize::MIN,
             |j| {
-                let f = &mesh.faces()[j];
-                let l = f.left;
-                let r = f.right.ok_or(FitError3::UnsupportedBoundary)?;
+                let ends = mesh.endpoints_at(j);
+                let l = ends.left;
+                let r = ends.right.ok_or(FitError3::UnsupportedBoundary)?;
                 if l == r || (slot(targets, l).is_none() && slot(targets, r).is_none()) {
                     return Ok(None);
                 }
+                let f = &mesh.face_at(j);
                 let h = g.face_ref(j).map_err(|_| FitError3::InvalidSample)?;
                 let rate = motion.face(h).map_err(|_| FitError3::MotionMismatch)?;
                 let weights = field.face_weights(j)?;
@@ -303,7 +304,7 @@ impl MovingSharedFaceCurl3 {
                 let Some((weights, wdot, area_vector_rate)) = computed? else {
                     return Ok(());
                 };
-                let f = &mesh.faces()[j];
+                let f = &mesh.face_at(j);
                 let l = f.left;
                 let r = f.right.expect("validated periodic face");
                 let ends = [(l, slot(targets, l), 1.), (r, slot(targets, r), -1.)];

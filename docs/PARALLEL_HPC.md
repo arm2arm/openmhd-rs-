@@ -30,10 +30,20 @@ counts Rayon workers per rank.
 With [`--restart-reader=N --owner-restart`](../benchmarks/m3/restart/geometry/README.md)
 the ranks also divide the clipping of irregular cells and the face
 solves for the last synchronized state. The Peano–Hilbert cuts use
-generator positions for cells and face centroids for the solves.
+generator positions for cell clipping. For the solves, sort the cells
+by their centroids and use the lower-ID cell of each pair to place
+the face in that order. The detailed assignment is below.
 The accepted geometry catalogue remains replicated. Use
 `--audit-restart` in place of `--owner-restart` to compare against
 a serial reconstruction before timing a new layout.
+
+For the irregular mixed-clock example, replace `--first-ring-keys`
+with [`--shared-operator-faces`](../benchmarks/m3/operator-faces/README.md)
+to read face metrics from the same immutable mesh during a drift
+and when reopening a window. Use `--audit-operator-faces` to count
+distinct metrics read on each rank. Connectivity and the initial
+closure check still visit the entire catalogue. The count excludes
+these passes.
 
 ## Balancing replicated periodic MHD face work
 

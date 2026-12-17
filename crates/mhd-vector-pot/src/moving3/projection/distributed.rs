@@ -24,7 +24,7 @@ pub(super) fn subscriptions(
     for i in 0..cells.len() {
         outputs.clear();
         for &(j, _) in mesh.incidences(i) {
-            let f = &mesh.faces()[j];
+            let f = &mesh.endpoints_at(j);
             let right = f.right.ok_or("incomplete assembly face")?;
             if f.left != right {
                 outputs.push(if i == right { f.left } else { right });

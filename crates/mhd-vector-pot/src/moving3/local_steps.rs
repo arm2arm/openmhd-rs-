@@ -779,6 +779,8 @@ impl Hierarchy {
                                                     | ClosingSamples::TransportAdjacency
                                                     | ClosingSamples::SparseSetup
                                                     | ClosingSamples::FirstRingKeys
+                                                    | ClosingSamples::SharedFaces
+                                                    | ClosingSamples::AuditFaces
                                             ) =>
                                         {
                                             metric::DriftCut::Owned(part)
@@ -847,6 +849,7 @@ impl Hierarchy {
                     p.local_clips = local.map_or(0, |m| m.global.len());
                 }
             });
+            let support = Arc::new(support);
             let mut targets = targets;
             let closing_cut = closing_cut.filter(|_| support.support_ordinals().is_some());
             if let Some(partition) = closing_cut {
@@ -1387,6 +1390,7 @@ impl Hierarchy {
         if let Some(p) = &mut work.profile {
             if p.local_fits && p.incident_supports {
                 p.operator_incidences = Some(epoch.magnetic.samples().mesh().incidence_storage());
+                p.operator_faces = Some(epoch.magnetic.samples().mesh().face_storage());
             }
         }
         let mut projection_residual = 0.;

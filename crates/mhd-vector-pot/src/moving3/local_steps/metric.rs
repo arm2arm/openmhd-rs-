@@ -414,12 +414,12 @@ impl MovingMetric {
     pub(super) fn prepare(
         &self,
         sim: &window::Input<'_>,
-        support: SupportedGeometry3,
+        support: Arc<SupportedGeometry3>,
         targets: Option<MetricOwners<'_>>,
         incident: Option<&stage::routing::Incident>,
         ready: Option<RoutedGeometry>,
     ) -> Result<Epoch> {
-        let end = Epoch::from_support_for(
+        let end = Epoch::from_shared_support(
             support,
             sim.velocity,
             sim.params.methods,

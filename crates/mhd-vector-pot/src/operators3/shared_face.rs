@@ -187,7 +187,7 @@ impl SharedFaceCurl3 {
         if mesh.domain().boundary != Boundary3::Periodic {
             return Err(FitError3::UnsupportedBoundary);
         }
-        if covariances.len() != mesh.faces().len() {
+        if covariances.len() != mesh.face_count() {
             return Err(FitError3::InvalidSample);
         }
         for (cov, face) in covariances.iter().zip(mesh.faces()) {
@@ -217,7 +217,7 @@ impl SharedFaceCurl3 {
     }
 
     fn sides_with(&self, face: usize, covariance: &Tensor3) -> [(usize, [f64; 10]); 2] {
-        let f = &self.mesh.faces()[face];
+        let f = &self.mesh.face_at(face);
         let right = f.right.expect("validated periodic face");
         [
             (f.left, self.mesh.cells()[f.left].centroid),
@@ -239,7 +239,7 @@ impl SharedFaceCurl3 {
         face: usize,
         columns: Option<&[bool]>,
     ) -> Result<BTreeMap<usize, f64>, FitError3> {
-        if face >= self.mesh.faces().len()
+        if face >= self.mesh.face_count()
             || columns.is_some_and(|c| c.len() != self.mesh.cells().len())
         {
             return Err(FitError3::InvalidSample);
@@ -289,7 +289,7 @@ impl SharedFaceCurl3 {
         let jets = parallel::map(self.fits.len(), |i| self.jet(i, |j| a[j]))
             .into_iter()
             .collect::<Result<Vec<_>, _>>()?;
-        let values = parallel::map(self.mesh.faces().len(), |j| {
+        let values = parallel::map(self.mesh.face_count(), |j| {
             self.face_value(j, &self.covariances[j], |i| jets[i])
         });
         if finite(&values) {
@@ -331,7 +331,7 @@ impl SharedFaceCurl3 {
         for &i in ids {
             let mut value = [0.; 3];
             for &(j, forward) in self.mesh.incidences(i) {
-                let f = &self.mesh.faces()[j];
+                let f = &self.mesh.face_at(j);
                 let r = f.right.ok_or(FitError3::UnsupportedBoundary)?;
                 if f.left == r {
                     continue;
@@ -399,8 +399,7 @@ impl SharedFaceCurl3 {
         })?;
         let endpoints = self
             .mesh
-            .faces()
-            .iter()
+            .face_endpoints()
             .map(|f| (f.left, f.right))
             .collect::<Vec<_>>();
         let routes = FaceHalo::new(owners, self.face_owners(partition)?, &endpoints)?;
@@ -410,7 +409,7 @@ impl SharedFaceCurl3 {
             Ok(std::array::from_fn(|k| jet[k / 10][k % 10]))
         })?;
         let fluxes = layout.halo_rows("curl-faces", &routes.to_cells, |j| {
-            let f = &self.mesh.faces()[j];
+            let f = &self.mesh.face_at(j);
             let value = self.face_value(j, &self.covariances[j], |i| {
                 std::array::from_fn(|c| std::array::from_fn(|k| jets[&i][10 * c + k]))
             });
@@ -445,7 +444,7 @@ impl SharedFaceCurl3 {
         if self.cut.is_some() || b.len() != self.fits.len() || !finite(b) {
             return Err(FitError3::InvalidSample);
         }
-        super::scatter::local(b.len(), self.mesh.faces().len(), |j| {
+        super::scatter::local(b.len(), self.mesh.face_count(), |j| {
             self.transpose_face(b, j)
         })
     }
@@ -454,7 +453,7 @@ impl SharedFaceCurl3 {
         b: &[Vec3],
         j: usize,
     ) -> Result<super::scatter::Contributions, FitError3> {
-        let face = &self.mesh.faces()[j];
+        let face = &self.mesh.face_at(j);
         let l = face.left;
         let r = face.right.ok_or(FitError3::UnsupportedBoundary)?;
         if l == r {
@@ -490,7 +489,7 @@ impl SharedFaceCurl3 {
     fn gram_cell(&self, i: usize) -> Result<super::scatter::Contributions, FitError3> {
         let mut blocks = BTreeMap::<usize, Vec3>::new();
         for &(j, forward) in self.mesh.incidences(i) {
-            let f = &self.mesh.faces()[j];
+            let f = &self.mesh.face_at(j);
             if f.right == Some(f.left) {
                 continue;
             }
@@ -546,8 +545,7 @@ impl SharedFaceCurl3 {
     ) -> Result<Vec<usize>, String> {
         let cells = self.mesh.cells();
         self.mesh
-            .faces()
-            .iter()
+            .face_endpoints()
             .map(|f| {
                 partition.face_owner(
                     cells[f.left].id.entity(),

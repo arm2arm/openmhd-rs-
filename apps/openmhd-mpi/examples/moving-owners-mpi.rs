@@ -202,15 +202,17 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--owner-incidences needs --rank-drift-metrics".into());
     }
     let args = if owner_incidences { &args[1..] } else { args };
-    let first_ring = args.first().is_some_and(|s| s == "--first-ring-keys");
+    let face_view = match args.first().map(String::as_str) {
+        Some("--shared-operator-faces") => Some(false),
+        Some("--audit-operator-faces") => Some(true),
+        _ => None,
+    };
+    let first_ring = face_view.is_some() || args.first().is_some_and(|s| s == "--first-ring-keys");
     let sparse_setup = first_ring || args.first().is_some_and(|s| s == "--sparse-setup");
     let transport_adjacency =
         sparse_setup || args.first().is_some_and(|s| s == "--transport-adjacency");
     if transport_adjacency && !owner_incidences {
-        return Err(
-            "--transport-adjacency, --sparse-setup or --first-ring-keys needs --owner-incidences"
-                .into(),
-        );
+        return Err("sparse operator choices need --owner-incidences".into());
     }
     let args = if transport_adjacency {
         &args[1..]
@@ -410,7 +412,12 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
             let Driver::Parallel(run) = &mut driver else {
                 return Err("--lloyd-close needs MPI".into());
             };
-            let enabled = if first_ring && problem == "irregular" {
+            let enabled = if let Some(audit) = face_view {
+                if problem != "irregular" {
+                    return Err("shared operator faces require the irregular Lloyd problem".into());
+                }
+                run.enable_shared_operator_faces(audit)?
+            } else if first_ring && problem == "irregular" {
                 run.enable_first_ring_keys()?
             } else if sparse_setup && problem == "irregular" {
                 run.enable_sparse_setup()?
@@ -975,6 +982,45 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                             eprintln!(
                                 "ADJACENCY {rank} {step} {rows} {edges} {cap} {bytes} {restored}"
                             );
+                            if first_ring {
+                                if p.reopened_operator_faces.is_some()
+                                    != p.reopened_incidences.is_some()
+                                {
+                                    return Err("missing reopening operator face count".into());
+                                }
+                                let check_faces = |tag: &str,
+                                                   [total, slots, width, shared, used]: [usize;
+                                                       5]|
+                                 -> Result<()> {
+                                    if total != p.sweep_global
+                                        || width == 0
+                                        || used > total
+                                        || shared != usize::from(face_view.is_some())
+                                        || (shared == 1 && slots != 0)
+                                        || (shared == 0 && slots < total)
+                                        || (face_view != Some(true) && used != 0)
+                                        || (face_view == Some(true)
+                                            && used < p.sweep_faces
+                                            && tag == "OPFACES")
+                                    {
+                                        return Err(
+                                            "unexpected operator face storage or dense recovery"
+                                                .into(),
+                                        );
+                                    }
+                                    eprintln!(
+                                        "{tag} {rank} {step} {total} {slots} {width} {shared} {used}"
+                                    );
+                                    Ok(())
+                                };
+                                check_faces(
+                                    "OPFACES",
+                                    p.operator_faces.ok_or("missing operator face count")?,
+                                )?;
+                                if let Some(inventory) = p.reopened_operator_faces {
+                                    check_faces("OPENFACES", inventory)?;
+                                }
+                            }
                             if transport_adjacency {
                                 let check = |tag: &str,
                                              record: Option<[usize; 9]>,

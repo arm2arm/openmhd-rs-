@@ -228,6 +228,22 @@ impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
         Ok(enabled)
     }
 
+    /// Read operator face metrics from the moving geometry in sparse Lloyd
+    /// stages. Audit mode counts distinct metric reads after validation.
+    pub fn enable_shared_operator_faces(&mut self, audit: bool) -> Result<bool> {
+        self.layout.agree(b"lloyd-shared-operator-faces-v1")?;
+        self.layout.agree(&[u8::from(audit)])?;
+        let enabled = self.enable_first_ring_keys()?;
+        if enabled {
+            self.closing_samples = if audit {
+                ClosingSamples::AuditFaces
+            } else {
+                ClosingSamples::SharedFaces
+            };
+        }
+        Ok(enabled)
+    }
+
     /// Number of global and resident magnetic rows for the distributed close.
     pub fn closed_field_storage(&self) -> Option<[usize; 2]> {
         if self.run.active.is_some() {

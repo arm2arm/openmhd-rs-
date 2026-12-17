@@ -319,7 +319,7 @@ impl Route<'_> {
         solve: impl Fn(usize) -> Result<distributed::Solution> + Send + Sync,
         mut scatter: impl FnMut(usize, Result<distributed::Solution>) -> Result<()>,
     ) -> Result<Vec<Counts>> {
-        if self.cells.len() != mesh.cells().len() || mesh.faces().len() as u64 > 1 << 53 {
+        if self.cells.len() != mesh.cells().len() || mesh.face_count() as u64 > 1 << 53 {
             return Err("incompatible moving face catalogue".into());
         }
         let producers = match self.stencil {
@@ -328,7 +328,7 @@ impl Route<'_> {
         };
         let plan = HaloPlan::new(
             producers,
-            mesh.faces().iter().enumerate().flat_map(|(j, f)| {
+            mesh.face_endpoints().enumerate().flat_map(|(j, f)| {
                 [
                     (j, self.cells[f.left]),
                     (j, self.cells[f.right.expect("periodic operator")]),
@@ -349,7 +349,7 @@ impl Route<'_> {
                     return Err("misrouted moving face halo".into());
                 }
                 let solution = unpack(j, tick, row)?;
-                let c = &mut counts[mesh.faces()[j].left];
+                let c = &mut counts[mesh.endpoints_at(j).left];
                 c.solves += 1 + usize::from(solution.5);
                 c.fallback += solution.3;
                 scatter(j, Ok(solution))?;
@@ -516,7 +516,7 @@ impl Route<'_> {
             return Err("missing moving rate packet".into());
         }
         let mut left = vec![0usize; n];
-        for f in mesh.faces() {
+        for f in mesh.face_endpoints() {
             left[f.left] += 1;
         }
         let mut out = CellRates {
@@ -526,7 +526,7 @@ impl Route<'_> {
             limits: Vec::with_capacity(n),
             counts: Counts::default(),
             published: if publish {
-                vec![[f64::NAN; 8]; mesh.faces().len()]
+                vec![[f64::NAN; 8]; mesh.face_count()]
             } else {
                 Vec::new()
             },
@@ -574,7 +574,7 @@ impl Route<'_> {
                         .published
                         .get_mut(j)
                         .ok_or("unexpected moving face index")?;
-                    if mesh.faces()[j].left != i || !row[0].is_nan() {
+                    if mesh.endpoints_at(j).left != i || !row[0].is_nan() {
                         return Err("duplicate or misowned moving flux".into());
                     }
                     *row = r.floats()?;

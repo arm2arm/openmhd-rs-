@@ -141,7 +141,7 @@ impl Exchange<'_> {
             // outputs without asking for an off-rank adjacency. A repeated
             // period image can contribute to the same (row,column) more than
             // once, so retain the canonical sort and deduplication below.
-            for f in mesh.faces() {
+            for f in mesh.face_endpoints() {
                 let r = f.right.ok_or("incomplete projection face")?;
                 if f.left == r {
                     continue;

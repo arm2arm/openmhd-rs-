@@ -10,7 +10,7 @@ pub(super) fn expand(op: &SharedFaceCurl3, previous: &[Vec<usize>]) -> Result<Ve
         return Err("unmatched potential and gas catalogues".into());
     }
     let mut next = previous.to_vec();
-    for f in mesh.faces() {
+    for f in mesh.face_endpoints() {
         let r = f.right.ok_or("incomplete periodic potential face")?;
         next[f.left].extend_from_slice(&previous[r]);
         next[r].extend_from_slice(&previous[f.left]);

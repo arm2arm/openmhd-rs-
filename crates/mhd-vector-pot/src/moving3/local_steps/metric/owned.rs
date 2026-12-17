@@ -109,7 +109,8 @@ impl ClosingProof {
 /// second neighbours, but only owner donors and assigned faces require
 /// direct access to an incidence list during transport.
 fn sparse_field(
-    support: &SupportedGeometry3,
+    support: &Arc<SupportedGeometry3>,
+    view: Option<bool>,
     ids: &[usize],
     cut: FacePartition,
     parent: &Arc<StencilKeys3>,
@@ -146,27 +147,30 @@ fn sparse_field(
         .enumerate()
         .filter_map(|(i, t)| t.then_some(i))
         .collect();
-    let mesh = operator_mesh::OperatorMesh3::from_validated_for(g, &keep)?;
+    let mesh = match view {
+        Some(audit) => operator_mesh::OperatorMesh3::from_supported_for(support, &keep, audit)?,
+        None => operator_mesh::OperatorMesh3::from_validated_for(g, &keep)?,
+    };
     let field = SharedFaceCurl3::for_stencils(mesh, g, parent, ids, &traces, Some(incident), true)?;
     Ok((field, traces, assigned))
 }
 
 impl RoutedGeometry {
     fn build(
-        support: &SupportedGeometry3,
+        support: &Arc<SupportedGeometry3>,
         velocity: &BTreeMap<CellId, Vec3>,
         correction: InductionCorrection3,
         owners: MetricOwners<'_>,
         saved: Option<&projection::Retained>,
-        sparse: bool,
+        samples: ClosingSamples,
     ) -> Result<Self> {
         let cut = owners.assembly.ok_or("missing motion producers")?;
         let parent = owners.parent.ok_or("missing motion stencils")?;
-        let (field, traces, assigned) = if sparse {
+        let (field, traces, assigned) = if samples.sparse() {
             if !owners.owner_columns || !owners.local_linear {
                 return Err("sparse setup requires owner columns and linear fits".into());
             }
-            sparse_field(support, owners.ids, cut, parent)?
+            sparse_field(support, samples.face_view(), owners.ids, cut, parent)?
         } else {
             restricted_field(support, owners.ids, cut, parent, owners.owner_columns)?
         };
@@ -185,7 +189,7 @@ impl RoutedGeometry {
 
     pub(in super::super) fn prepare(
         work: &mut Work<'_>,
-        support: &SupportedGeometry3,
+        support: &Arc<SupportedGeometry3>,
         velocity: &BTreeMap<CellId, Vec3>,
         correction: InductionCorrection3,
         owners: MetricOwners<'_>,
@@ -197,12 +201,10 @@ impl RoutedGeometry {
             Assembly::Drift(time) => (time, None, false),
             Assembly::Reopen(time, screen) => (time, screen, true),
         };
-        let sparse = matches!(
-            work.closing_samples,
-            ClosingSamples::SparseSetup | ClosingSamples::FirstRingKeys
-        );
+        let samples = work.closing_samples;
+        let sparse = samples.sparse();
         let built =
-            work.compute(|| Self::build(support, velocity, correction, owners, saved, sparse));
+            work.compute(|| Self::build(support, velocity, correction, owners, saved, samples));
         // A failed fit or polygon must abort all ranks before communication.
         layout.agree_bytes(&[
             u8::from(built.is_ok()),

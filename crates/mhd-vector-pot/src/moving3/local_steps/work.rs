@@ -142,6 +142,10 @@ pub struct MovingProfile3 {
     /// Operator adjacency at the end of the prediction. Rows, sides,
     /// allocated slots, bytes per slot and dense recovery flag.
     pub operator_incidences: Option<[usize; 5]>,
+    /// Global faces, additional metric slots, slot width, shared flag and
+    /// distinct metric reads after validation on the drift and reopening.
+    pub operator_faces: Option<[usize; 5]>,
+    pub reopened_operator_faces: Option<[usize; 5]>,
     /// Operator storage before transport trimming. Same five columns as
     /// operator_incidences followed by degree bytes, window samples, image
     /// bytes and direct slots. A sparse reopening uses the previous owners.
@@ -171,9 +175,27 @@ pub(super) enum ClosingSamples {
     TransportAdjacency,
     SparseSetup,
     FirstRingKeys,
+    SharedFaces,
+    AuditFaces,
 }
 
 impl ClosingSamples {
+    pub fn face_view(self) -> Option<bool> {
+        match self {
+            Self::SharedFaces => Some(false),
+            Self::AuditFaces => Some(true),
+            _ => None,
+        }
+    }
+
+    pub fn first_ring(self) -> bool {
+        self == Self::FirstRingKeys || self.face_view().is_some()
+    }
+
+    pub fn sparse(self) -> bool {
+        self == Self::SparseSetup || self.first_ring()
+    }
+
     pub fn local_curl(self) -> bool {
         self == Self::LocalCurl || self.local_tensors()
     }
@@ -187,6 +209,8 @@ impl ClosingSamples {
                 | Self::TransportAdjacency
                 | Self::SparseSetup
                 | Self::FirstRingKeys
+                | Self::SharedFaces
+                | Self::AuditFaces
         )
     }
 }

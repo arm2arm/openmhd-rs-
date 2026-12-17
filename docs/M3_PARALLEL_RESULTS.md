@@ -21,6 +21,17 @@ on eight. All six pairs reproduced the serial results. The 96-rank
 run received 5.7% more data and used 0.6 MiB more peak memory per
 rank. The geometry catalogue and static fits remain replicated.
 
+The [face metric comparison](../benchmarks/m3/operator-faces/README.md)
+keeps the distributed parent and changes how the operators read
+the accepted mesh. On the 8³ trial each drift and reopening saved
+422,344 bytes of duplicate face data per rank. Median time fell
+from 36.357 to 36.258 s on eight ranks and rose from 24.455 to
+24.503 s on 96 ranks. Both layouts reproduced the serial checkpoints,
+with identical median traffic between modes. The median share of
+face metrics read per rank was 90.4% on eight ranks and 38.6% on
+96 ranks. The first-ring fit and the gas reconstruction still
+use overlapping neighbourhoods.
+
 ## Moving MHD on two nodes
 
 In the [14 December Slurm campaign](../benchmarks/m4/moving-bins/owners/scaling/README.md),
