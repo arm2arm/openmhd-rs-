@@ -18,6 +18,12 @@ struct Case {
 impl Case {
     fn new(name: &str, refinement: usize) -> Result<Self> {
         let name = match name {
+            "prefix" => "prefix",
+            "prefix-fine" => "prefix-fine",
+            "prefix-held" => "prefix-held",
+            "contact-held" => "contact-held",
+            "adaptive-held" => "adaptive-held",
+            "boost-held" => "boost-held",
             "contact" => "contact",
             "contact-fine" => "contact-fine",
             "adaptive" => "adaptive",
@@ -42,21 +48,41 @@ impl Case {
         })
     }
 
+    fn prefix(self) -> bool {
+        self.name.starts_with("prefix")
+    }
+
     fn width(self) -> f64 {
-        (if self.contact { H } else { fixture::DT }) / self.refinement as f64
+        // At fixed gas cadence stop the chain before any contact.
+        let interval = if self.prefix() {
+            H / 8.
+        } else if self.contact {
+            H
+        } else {
+            fixture::DT
+        };
+        interval / self.refinement as f64
     }
 
     fn count(self) -> usize {
-        (if self.contact { 2 } else { 4 }) * self.refinement
+        (if self.contact || self.prefix() { 2 } else { 4 }) * self.refinement
     }
 
     fn initial(self) -> Result<(AdaptiveSteps3, Vec<Particle>)> {
-        let dt = self.width() / 4.;
-        let gas = if self.contact {
+        let dt = if self.prefix() {
+            H / 128.
+        } else {
+            self.width() / 4.
+        };
+        let gas = if self.contact || self.prefix() {
             let caps = (0..27)
                 .map(|i| if i % 3 == 1 { dt / 2. } else { dt })
                 .collect();
-            let solver = trajectory::start("chain", "wave", [0.; 3])?.with_cell_step_caps(caps)?;
+            let mut solver =
+                trajectory::start("chain", "wave", [0.; 3])?.with_cell_step_caps(caps)?;
+            if self.prefix() {
+                solver.set_step_cap(dt)?;
+            }
             AdaptiveSteps3::new(solver, 8, 17)?
         } else {
             fixture::setup_with_cap(4, "mixed", self.boost, dt)?
@@ -146,6 +172,7 @@ impl Block {
         let dt = width / f64::from(bins.intervals());
         let start = totals(gas.synchronized(), dm);
         let mut trial = dm.clone();
+        let mut history = bins.held_kicks();
         let mut dark_work = 0.;
         let mut records = Vec::new();
         let contact = c.contact && index == (0.37548828125 * c.refinement as f64) as usize;
@@ -165,7 +192,11 @@ impl Block {
                 let e = v.energy(g, &mass, &trial, 1.)?;
                 energy[usize::from(tick > 0)] = e.deposited - e.particle_diagonal;
             }
-            let k = v.block_kick(g, &mass, &trial, 1., &bins, tick)?;
+            let k = if c.name.ends_with("-held") {
+                history.evaluate(&v, g, &mass, &trial, 1., tick)?
+            } else {
+                v.block_kick(g, &mass, &trial, 1., &bins, tick)?
+            };
             let field = k.weighted;
             let mut defect = [0.; 3];
             for (m, a) in mass
@@ -249,12 +280,38 @@ impl Block {
         let mut gcl = 0f64;
         let mut mixed = 0;
         let mut changes = 0;
+        let mut hydro_ticks = 0;
         for r in &reports {
             work += r.opening.work + r.closing.work;
             residual += r.opening.work_residual + r.closing.work_residual;
             for step in &r.events {
                 match step {
                     MovingAdvance3::Tick(t) => {
+                        if c.prefix() {
+                            let e = &t.event;
+                            hydro_ticks += 1;
+                            let step = index * (64 / c.refinement) + hydro_ticks;
+                            let stage = (step - 1) % 4;
+                            if e.time != step as f64 * (H / 512.)
+                                || e.ticks == 0
+                                || u64::from(e.tick) * 4 != u64::from(e.ticks) * (stage as u64 + 1)
+                                || e.synchronized != (stage == 3)
+                                || e.cells_per_bin[..2] != [18, 9]
+                                || e.committed_cells != [0, 9, 0, 27][stage]
+                                || e.rejected_trials != 0
+                            {
+                                return Err("changed pre-contact hydro schedule".into());
+                            }
+                            println!(
+                                "HYDRO {index} {step} {:.17e} {} {} {} {} {}",
+                                e.time,
+                                e.tick,
+                                e.ticks,
+                                e.committed_cells,
+                                e.committed_faces,
+                                e.committed_mixed_faces
+                            );
+                        }
                         mixed += t.event.committed_mixed_faces;
                         gcl = gcl.max(t.max_gcl);
                     }
@@ -268,7 +325,8 @@ impl Block {
             }
         }
         let finish = totals(gas.synchronized(), dm);
-        if records.len() != 5
+        if c.prefix() && hydro_ticks != 64 / c.refinement
+            || records.len() != 5
             || reports.len() != 4
             || changes != usize::from(contact)
             || reviews != changes
@@ -344,7 +402,7 @@ pub(crate) fn run_blocks(name: &str, refinement: usize) -> Result<()> {
         case.width()
     );
     let advance = |gas: &mut AdaptiveSteps3, dm: &mut Vec<Particle>, index: usize| -> Result<()> {
-        if !case.contact && index % case.refinement == 0 {
+        if !case.contact && !case.prefix() && index % case.refinement == 0 {
             let edits = fixture::edit(gas, index / case.refinement)?;
             if edits.len() != 1 {
                 return Err("block comparison requires a single edit".into());
@@ -381,9 +439,16 @@ pub(crate) fn run_blocks(name: &str, refinement: usize) -> Result<()> {
         advance(&mut restart, &mut copy, index)?;
     }
     let bytes = case.save(&gas, &dm, case.count())?;
-    if !gas.is_finished()
-        || !restart.is_finished()
-        || case.save(&restart, &copy, case.count())? != bytes
+    let complete = |s: &AdaptiveSteps3| {
+        s.is_synchronized()
+            && s.synchronized().time() == case.count() as f64 * case.width()
+            && if case.prefix() {
+                !s.is_finished()
+            } else {
+                s.is_finished()
+            }
+    };
+    if !complete(&gas) || !complete(&restart) || case.save(&restart, &copy, case.count())? != bytes
     {
         return Err("gravity block restart mismatch".into());
     }
@@ -403,11 +468,21 @@ mod tests {
     use super::*;
     #[test]
     fn block_restart_binds_clock_and_keeps_both_species_on_rejection() -> Result<()> {
-        let case = Case::new("adaptive", 1)?;
+        check_rejection(Case::new("adaptive", 1)?)
+    }
+
+    #[test]
+    fn held_block_discards_history_and_both_species_on_final_rejection() -> Result<()> {
+        check_rejection(Case::new("prefix-held", 4)?)
+    }
+
+    fn check_rejection(case: Case) -> Result<()> {
         let (mut gas, mut dm) = case.initial()?;
         let mesh = ParticleMesh::new(8, 1.)?;
         let parent = case.save(&gas, &dm, 0)?;
         for other in [
+            Case::new("prefix", 4)?,
+            Case::new("prefix-fine", 4)?,
             Case::new("adaptive-fine", 1)?,
             Case::new("adaptive", 2)?,
             Case::new("contact", 1)?,
