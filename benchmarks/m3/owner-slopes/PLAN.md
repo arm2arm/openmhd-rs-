@@ -11,6 +11,14 @@ Retain the first-ring fits needed by the moving curl and the gas
 trace endpoints. Compare against `--shared-operator-faces` in the
 same binary. Both modes use the same restart reader and owner clipping.
 
+For the owner mode, carry a static fit across a velocity refresh only
+on the same immutable accepted geometry, stencil graph and owner cut.
+Rebuild all motion derivatives. Within each assembly share the sample
+motion terms on at most 128 consecutive incident faces. Keep the
+face-specific basis, covariance rates and sums in canonical order.
+Check independent counts for drifts and reopenings against the actual
+local face and stencil inventories. Record the peak temporary rows.
+
 ## Verification before timing
 
 1. Check sorted donor identities, periodic duplicates, self-images,

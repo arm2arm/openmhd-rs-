@@ -203,6 +203,13 @@ impl MagneticStage {
         }
     }
 
+    pub(super) fn sample_work(&self) -> Option<[usize; 6]> {
+        match &self.curl {
+            Curl::Quadratic(op) | Curl::Synchronized(op) => op.sample_work(),
+            Curl::Cubic { .. } => None,
+        }
+    }
+
     pub(super) fn samples(&self) -> &SharedFaceCurl3 {
         self.shared_samples()
     }

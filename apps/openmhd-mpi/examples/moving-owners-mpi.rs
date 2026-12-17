@@ -1233,6 +1233,24 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 p.quadratic_fits
             );
             if owner_slopes {
+                if p.sample_work.map(|w| w[0]) != Some(p.moment_faces)
+                    || p.reopening_sample_work.is_some() != p.reused_fits.is_some()
+                {
+                    return Err("unmatched magnetic sample counts".into());
+                }
+                for (tag, work) in [
+                    ("SAMPLES", p.sample_work),
+                    ("OPENSAMPLES", p.reopening_sample_work),
+                ] {
+                    if let Some([faces, sides, prepared, uses, built, peak]) = work {
+                        if sides > 2 * faces || prepared > sides || peak > built || built > uses {
+                            return Err("invalid moving magnetic sample inventory".into());
+                        }
+                        eprintln!(
+                            "{tag} {rank} {step} {faces} {sides} {prepared} {uses} {built} {peak}"
+                        );
+                    }
+                }
                 if p.reused_fits != p.reopened_incidences.map(|values| values[0]) {
                     return Err("incomplete static magnetic reuse".into());
                 }

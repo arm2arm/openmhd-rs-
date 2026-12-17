@@ -960,6 +960,7 @@ impl Hierarchy {
                 let field = current.magnetic.samples();
                 p.quadratic_fits = field.fit_count();
                 p.moment_faces = field.moment_count();
+                p.sample_work = current.magnetic.sample_work();
                 p.linear_fits = current.fits.len();
                 p.local_linear = current.fits.restricted();
                 p.local_fits = field.targets().is_some();

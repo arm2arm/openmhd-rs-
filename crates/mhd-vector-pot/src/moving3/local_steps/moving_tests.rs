@@ -1412,10 +1412,20 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
                 assert_eq!(p.limited_slopes, Some([64, 64, 0, 0]));
                 assert_eq!(p.reopening_slopes, p.opening_rows.map(|_| [64, 64, 0, 0]));
                 assert_eq!(p.reused_fits, p.opening_rows.map(|_| 64));
+                assert_eq!(p.reopening_sample_work.is_some(), p.opening_rows.is_some());
+                for [faces, uses, prepared, samples, built, peak] in
+                    std::iter::once(p.sample_work.unwrap()).chain(p.reopening_sample_work)
+                {
+                    assert_eq!(faces, p.sweep_global);
+                    assert_eq!(uses, 2 * faces);
+                    assert!(prepared < uses && peak <= built && built < samples);
+                }
                 assert_eq!(p.operator_faces.unwrap()[1], 0);
             }
             if cut != ClosingCut::OwnerSlopes {
                 assert_eq!(p.reused_fits, None);
+                assert_eq!(p.sample_work, None);
+                assert_eq!(p.reopening_sample_work, None);
             }
             if cut == ClosingCut::AuditFaces {
                 assert_eq!(

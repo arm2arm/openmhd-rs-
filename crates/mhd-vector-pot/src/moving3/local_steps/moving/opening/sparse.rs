@@ -323,6 +323,7 @@ impl Local<'_> {
             let bytes = wires.iter().map(Vec::len).sum::<usize>() - own.len();
             p.magnetic_inputs = stencil.input_counts();
             p.reopening_slopes = staged.limited_slopes;
+            p.reopening_sample_work = epoch.magnetic.sample_work();
             p.reused_fits = self
                 .reuse
                 .field

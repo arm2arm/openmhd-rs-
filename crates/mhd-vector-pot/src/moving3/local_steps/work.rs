@@ -150,6 +150,10 @@ pub struct MovingProfile3 {
     pub reopening_slopes: Option<[usize; 4]>,
     /// Static fits carried over from the same synchronized cut, before repartition.
     pub reused_fits: Option<usize>,
+    /// Faces visited, endpoint uses, prepared fits, sample uses, prepared
+    /// samples and peak live samples, separately on drifts and reopenings.
+    pub sample_work: Option<[usize; 6]>,
+    pub reopening_sample_work: Option<[usize; 6]>,
     pub reopened_operator_faces: Option<[usize; 5]>,
     /// Operator storage before transport trimming. Same five columns as
     /// operator_incidences followed by degree bytes, window samples, image
