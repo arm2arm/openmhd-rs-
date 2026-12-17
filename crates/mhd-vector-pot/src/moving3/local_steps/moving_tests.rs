@@ -969,6 +969,7 @@ enum ClosingCut {
     OwnerIncidences,
     TransportAdjacency,
     SparseSetup,
+    FirstRingKeys,
 }
 #[test]
 fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Result<()> {
@@ -1043,6 +1044,11 @@ fn transport_adjacency_preserves_mixed_reopen_and_common_clocks() -> Result<()> 
 #[test]
 fn sparse_setup_preserves_mixed_reopen_and_common_clocks() -> Result<()> {
     check_closing_cut(ClosingCut::SparseSetup)
+}
+
+#[test]
+fn first_ring_keys_preserve_reopen_restart_and_common_clocks() -> Result<()> {
+    check_closing_cut(ClosingCut::FirstRingKeys)
 }
 
 // Each cut starts from its own restored parent. Only the serial expectations
@@ -1141,6 +1147,7 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
         ClosingCut::OwnerIncidences => run.enable_owner_incidences(),
         ClosingCut::TransportAdjacency => run.enable_transport_adjacency(),
         ClosingCut::SparseSetup => run.enable_sparse_setup(),
+        ClosingCut::FirstRingKeys => run.enable_first_ring_keys(),
     };
     assert!(enable(&mut run)?);
     let mut windows = 0;
@@ -1152,12 +1159,19 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
             p.drift_assembly.as_ref().and_then(|a| a.metric_blocks),
             (cut >= ClosingCut::RankMetrics).then_some([1, 0, 0, 0])
         );
-        if cut == ClosingCut::SparseSetup {
+        if cut >= ClosingCut::SparseSetup {
             let setup = p.fit_setup.unwrap();
             assert_eq!(setup[..5], p.operator_incidences.unwrap());
             assert_eq!(setup[5], 4 * p.cells);
             assert_eq!(setup[6] * 3, setup[7]);
-            assert_eq!(setup[8], 2 * p.sweep_global);
+            if cut == ClosingCut::FirstRingKeys {
+                assert_eq!((setup[6], setup[8]), (2 * p.sweep_global, 0));
+                if let Some(reopen) = p.reopen_setup {
+                    assert_eq!(&reopen[6..], &setup[6..]);
+                }
+            } else {
+                assert_eq!(setup[8], 2 * p.sweep_global);
+            }
             assert_eq!(p.opening_rows.is_some(), p.reopen_setup.is_some());
         }
         if cut >= ClosingCut::TransportAdjacency {
@@ -1438,7 +1452,7 @@ fn moving_window_replaces_opening_rows_with_the_new_epoch() -> Result<()> {
     let previous = Arc::downgrade(&old.epoch);
     let stencils = Arc::downgrade(old.epoch.magnetic.shared_samples());
     let support = Arc::downgrade(&old.epoch.support);
-    let opening = window::Start::take(old)?;
+    let opening = window::Start::take(old, false)?;
     assert!(previous.upgrade().is_none());
     assert!(stencils.upgrade().is_none());
     let keys = Arc::downgrade(&opening.origin.keys);

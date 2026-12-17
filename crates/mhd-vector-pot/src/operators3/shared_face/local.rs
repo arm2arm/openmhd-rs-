@@ -1,4 +1,5 @@
 use super::*;
+mod rings;
 
 use moving_mesh::three_d::{FaceKey3, Image3, operator_mesh::CellId};
 
@@ -50,6 +51,8 @@ struct Row {
     images: Images,
     // At most 256 samples per fit. Store first-ring sample slots only.
     direct: Box<[u8]>,
+    // When present, owners/images contain only the immediate neighbours.
+    extent: Option<rings::Extent>,
 }
 
 impl Row {
@@ -61,8 +64,18 @@ impl Row {
         geometry: &ValidatedGeometry3,
         out: &mut Vec<(usize, bool)>,
     ) -> Result<(), FitError3> {
-        for &slot in &self.direct {
-            let k = usize::from(slot);
+        let compact = self.extent.is_some();
+        let n = if compact {
+            self.owners.len()
+        } else {
+            self.direct.len()
+        };
+        for slot in 0..n {
+            let k = if compact {
+                slot
+            } else {
+                usize::from(self.direct[slot])
+            };
             let owner = *self.owners.get(k).ok_or(FitError3::InvalidSample)?;
             let other = geometry
                 .cells()
@@ -121,8 +134,8 @@ pub(crate) struct StencilKeys3 {
 }
 
 impl StencilKeys3 {
-    /// Samples, stored image bytes and one-byte first-ring indices. These
-    /// immutable identities are still available across all ranks.
+    /// Stored sample ordinals, image bytes and direct-slot bytes. With
+    /// first-ring keys all stored neighbours are direct and need no slots.
     pub(crate) fn key_storage(&self) -> [usize; 3] {
         let mut totals = [0; 3];
         for row in &self.rows {
@@ -150,12 +163,13 @@ impl StencilKeys3 {
                 .iter()
                 .zip(next.fits.iter())
                 .zip(next.mesh.cells())
-                .all(|((row, fit), cell)| {
+                .enumerate()
+                .all(|(i, ((row, fit), cell))| {
                     row.center == cell.id
                         && if smooth {
                             row.rings == 0 && fit.rings == 0
                         } else {
-                            row.matches(fit, &next.mesh)
+                            self.matches_fit(i, fit, &next.mesh)
                         }
                 })
     }
@@ -163,6 +177,10 @@ impl StencilKeys3 {
 
 impl SharedFaceCurl3 {
     pub(crate) fn stencil_keys(&self) -> Result<Arc<StencilKeys3>, FitError3> {
+        self.window_keys(false)
+    }
+
+    pub(crate) fn window_keys(&self, first_ring: bool) -> Result<Arc<StencilKeys3>, FitError3> {
         let fits = self.full_fits()?;
         if fits.len() != self.mesh.cells().len() {
             return Err(FitError3::InvalidSample);
@@ -171,7 +189,8 @@ impl SharedFaceCurl3 {
             .iter()
             .zip(self.mesh.cells())
             .map(|(fit, cell)| {
-                let row = Row {
+                let mut row = Row {
+                    extent: None,
                     center: cell.id,
                     rings: fit.rings,
                     owners: fit.owners.as_slice().into(),
@@ -188,10 +207,17 @@ impl SharedFaceCurl3 {
                 if !row.matches(fit, &self.mesh) {
                     return Err(FitError3::InvalidSample);
                 }
+                if first_ring {
+                    row.restrict(fit)?;
+                }
                 Ok(row)
             })
             .collect::<Result<_, _>>()?;
-        Ok(Arc::new(StencilKeys3 { rows }))
+        let keys = StencilKeys3 { rows };
+        if first_ring && !keys.matches(self, false) {
+            return Err(FitError3::InvalidSample);
+        }
+        Ok(Arc::new(keys))
     }
 }
 
@@ -245,7 +271,10 @@ impl SharedFaceCurl3 {
             || bad(traces)
             || (owner_columns && incident.is_none())
             || parent.rows.len() != n
-            || parent.rows.iter().any(|f| f.rings == 0)
+            || parent
+                .rows
+                .iter()
+                .any(|f| f.rings == 0 || (!owner_columns && f.extent.is_some()))
             || mesh.domain().boundary != Boundary3::Periodic
             || geometry.faces().len() != mesh.faces().len()
             || !mesh
@@ -341,7 +370,7 @@ impl SharedFaceCurl3 {
             } else {
                 mesh.fit(i, FitOrder3::Quadratic)?
             };
-            if !parent.rows[i].matches(&fresh, &mesh) {
+            if !parent.matches_fit(i, &fresh, &mesh) {
                 return Err(FitError3::InvalidSample);
             }
             Ok(fresh)
@@ -452,13 +481,6 @@ impl SharedFaceCurl3 {
         Ok(&self.fits)
     }
 
-    pub(crate) fn owners(&self, i: usize) -> &[usize] {
-        match &self.cut {
-            Some(cut) => &cut.parent.rows[i].owners,
-            None => &self.fits[i].owners,
-        }
-    }
-
     pub(crate) fn same_stencils(&self, next: &Self, smooth_cutoff: bool) -> bool {
         if let Some(cut) = &self.cut {
             return cut.parent.matches(next, smooth_cutoff);
@@ -542,6 +564,8 @@ mod tests {
             let prev = HalfSpaceOracle3::build_supported_periodic(domain, &sites).unwrap();
             let full = SharedFaceCurl3::from_validated(prev.geometry())?;
             let mut parent = full.stencil_keys()?;
+            let mut graph = full.window_keys(true)?;
+            assert_eq!(graph.key_storage(), [6 * sites.len(), 18 * sites.len(), 0]);
             for site in &mut sites {
                 for (k, &w) in domain.width.iter().enumerate() {
                     site.position[k] += 0.5 * w;
@@ -567,6 +591,10 @@ mod tests {
                 let fresh = read(i, &parent)?;
                 let expected = dense.fit(i)?;
                 assert!(row.matches(&fresh, &mesh));
+                let recovered = read(i, &graph)?;
+                assert!(graph.matches_fit(i, &recovered, &mesh));
+                assert_eq!(recovered.owners, expected.owners);
+                assert_eq!(recovered.fit.coefficients(), expected.fit.coefficients());
                 assert_eq!(fresh.owners, expected.owners);
                 assert_eq!(fresh.fit.coefficients(), expected.fit.coefficients());
                 let bits = |f: &MeshFit3| {
@@ -584,6 +612,10 @@ mod tests {
                 };
                 assert_eq!(bits(&fresh), bits(expected));
             }
+            assert!(graph.matches(&dense, false));
+            let bad = &mut Arc::get_mut(&mut graph).unwrap().rows[0];
+            bad.rings = 3;
+            assert!(!graph.matches(&dense, false));
             let row = &mut Arc::get_mut(&mut parent).unwrap().rows[0];
             row.direct[1] = row.direct[0];
             assert!(!row.matches(dense.fit(0)?, &mesh));
@@ -658,7 +690,7 @@ mod tests {
         let fits = Arc::downgrade(&op.fits);
         assert!(keys.matches(&op, false));
         assert!(cut(&part).is_err());
-        assert_eq!(part.owners(0), op.owners(0));
+        assert!(part.routing_owners(0).eq(op.routing_owners(0)));
         assert!(op.same_stencils(&part, false));
         // Change just the parent ring choice, then just the real-owner
         // mapping. Neither defect may be masked by a successful new fit.
@@ -669,7 +701,7 @@ mod tests {
         target.rings = original;
         target.owners[0] = (target.owners[0] + 1) % sites.len();
         assert!(cut(&op).is_err());
-        assert_ne!(op.owners(0), part.owners(0));
+        assert!(op.routing_owners(0).ne(part.routing_owners(0)));
         drop(op);
         assert!(fits.upgrade().is_none());
         assert!(keys.matches(&part, false));

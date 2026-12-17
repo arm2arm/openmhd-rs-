@@ -224,7 +224,7 @@ pub(super) fn check_corner(op: &SharedFaceCurl3, gas: &HaloPlan, wide: &[usize])
     assert!(cut.slopes.len() > cut.donors.len() && cut.donors.len() > 1);
     assert!(scalar.len() < wide.len());
     assert!(scalar.contains(&9) && scalar.contains(&0));
-    assert!(op.owners(0).iter().all(|i| scalar.contains(i)));
+    assert!(op.routing_owners(0).all(|i| scalar.contains(&i)));
     for p in [&plan.a, &plan.phi] {
         assert_eq!(ids(p, 2), [27]);
         assert!(ids(p, 3).is_empty());

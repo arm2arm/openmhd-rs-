@@ -49,7 +49,10 @@ impl Reuse {
                 }
                 sim.epoch.magnetic.samples().closing_keys(&map.global)?
             } else {
-                sim.epoch.magnetic.samples().stencil_keys()?
+                sim.epoch.magnetic.samples().window_keys(
+                    work.closing_samples == ClosingSamples::FirstRingKeys
+                        && sim.methods.magnetic == MagneticReconstruction3::Topological,
+                )?
             },
             matrix: work
                 .compact_columns

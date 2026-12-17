@@ -266,7 +266,10 @@ impl MovingSteps3 {
                             work.compute(|| Hierarchy::new(&sim, width, schedule))?;
                         startup = residual;
                         break Trial {
-                            start: window::Start::take(sim)?,
+                            start: window::Start::take(
+                                sim,
+                                work.closing_samples == ClosingSamples::FirstRingKeys,
+                            )?,
                             h,
                             metric,
                             map: None,

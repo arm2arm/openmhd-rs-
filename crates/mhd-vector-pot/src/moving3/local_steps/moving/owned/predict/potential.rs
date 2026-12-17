@@ -31,7 +31,7 @@ pub(super) fn samples(
     targets: &[Vec<usize>],
 ) -> Result<HaloPlan> {
     let needs = targets.iter().enumerate().flat_map(|(i, ranks)| {
-        let samples = std::iter::once(i).chain(op.owners(i).iter().copied());
+        let samples = std::iter::once(i).chain(op.routing_owners(i));
         samples
             .flat_map(move |j| ranks.iter().map(move |&rank| (j, rank)))
             .chain(gas.receivers(i).iter().map(move |&rank| (i, rank)))
@@ -179,7 +179,7 @@ mod tests {
             cut.partial_field(&[0], &slots, &rows)?,
             [full.apply(&input)?[0]]
         );
-        slots[cut.owners(0)[0]] = usize::MAX;
+        slots[cut.routing_owners(0).next().unwrap()] = usize::MAX;
         assert!(cut.partial_field(&[0], &slots, &rows).is_err());
         Ok(())
     }

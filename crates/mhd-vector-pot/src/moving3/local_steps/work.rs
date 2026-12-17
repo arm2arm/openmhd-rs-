@@ -170,6 +170,7 @@ pub(super) enum ClosingSamples {
     OwnerIncidences,
     TransportAdjacency,
     SparseSetup,
+    FirstRingKeys,
 }
 
 impl ClosingSamples {
@@ -185,6 +186,7 @@ impl ClosingSamples {
                 | Self::OwnerIncidences
                 | Self::TransportAdjacency
                 | Self::SparseSetup
+                | Self::FirstRingKeys
         )
     }
 }

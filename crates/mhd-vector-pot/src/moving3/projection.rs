@@ -98,7 +98,7 @@ impl ScreenedCurl {
             .filter(|_| !op.owner_columns())
             .map(|selected| {
                 (0..volumes.len())
-                    .map(|k| op.owners(k).iter().any(|&i| selected[i]))
+                    .map(|k| op.routing_owners(k).any(|i| selected[i]))
                     .collect::<Vec<_>>()
             });
         let mut cell_rows = vec![BTreeMap::<usize, Vec3>::new(); volumes.len()];

@@ -202,11 +202,15 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--owner-incidences needs --rank-drift-metrics".into());
     }
     let args = if owner_incidences { &args[1..] } else { args };
-    let sparse_setup = args.first().is_some_and(|s| s == "--sparse-setup");
+    let first_ring = args.first().is_some_and(|s| s == "--first-ring-keys");
+    let sparse_setup = first_ring || args.first().is_some_and(|s| s == "--sparse-setup");
     let transport_adjacency =
         sparse_setup || args.first().is_some_and(|s| s == "--transport-adjacency");
     if transport_adjacency && !owner_incidences {
-        return Err("--transport-adjacency or --sparse-setup needs --owner-incidences".into());
+        return Err(
+            "--transport-adjacency, --sparse-setup or --first-ring-keys needs --owner-incidences"
+                .into(),
+        );
     }
     let args = if transport_adjacency {
         &args[1..]
@@ -393,7 +397,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         let Driver::Parallel(run) = &mut driver else {
             return Err("--lloyd-close needs MPI".into());
         };
-        let enabled = if sparse_setup && problem == "irregular" {
+        let enabled = if first_ring && problem == "irregular" {
+            run.enable_first_ring_keys()?
+        } else if sparse_setup && problem == "irregular" {
             run.enable_sparse_setup()?
         } else if transport_adjacency && problem == "irregular" {
             run.enable_transport_adjacency()?
@@ -905,7 +911,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                                         || rebuilt != 0
                                         || live > slots
                                         || live < 4 * n
-                                        || direct != 2 * p.sweep_global
+                                        || (first_ring
+                                            && (samples != 2 * p.sweep_global || direct != 0))
+                                        || (!first_ring && direct != 2 * p.sweep_global)
                                         || direct > samples
                                         || !(3 * samples..=24 * samples).contains(&images)
                                         || (sparse_setup

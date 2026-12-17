@@ -89,7 +89,7 @@ pub(super) struct Close {
 }
 
 impl Start {
-    pub(super) fn take(sim: PeriodicMhd3) -> Result<Self> {
+    pub(super) fn take(sim: PeriodicMhd3, first_ring: bool) -> Result<Self> {
         if sim.dual.is_some() {
             return Err("moving windows require total energy".into());
         }
@@ -98,7 +98,10 @@ impl Start {
         drop(sim.staged);
         Ok(Self {
             params,
-            origin: PathStart::for_window(&sim.epoch)?,
+            origin: PathStart::for_window(
+                &sim.epoch,
+                first_ring && sim.methods.magnetic == MagneticReconstruction3::Topological,
+            )?,
             velocity: sim.velocity,
         })
     }

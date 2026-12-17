@@ -549,11 +549,15 @@ struct PathStart {
 }
 
 impl PathStart {
-    fn for_window(start: &Epoch) -> Result<Self> {
+    fn for_window(start: &Epoch, first_ring: bool) -> Result<Self> {
         Ok(Self {
             path: GeneratorPath3::new(start.support.geometry()),
             cartesian: start.support.is_cartesian_product(),
-            keys: start.magnetic.samples().stencil_keys()?,
+            keys: if first_ring {
+                start.magnetic.samples().window_keys(true)?
+            } else {
+                start.magnetic.samples().stencil_keys()?
+            },
             smooth_cutoff: start.magnetic.has_smooth_sample_cutoff(),
         })
     }
