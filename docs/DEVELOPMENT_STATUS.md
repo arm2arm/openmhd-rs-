@@ -27,8 +27,11 @@ eight and 96 ranks in either direction. On 96 ranks, the median
 elapsed time to resume and finish the 8³ gas test fell from 125.46
 to 26.09 s. The [reconstruction tests](../benchmarks/m3/restart/geometry/README.md)
 also verified one clip per irregular cell and one solve per face,
-including a 64-cell case with 96 ranks. Each rank still stores the
-full accepted geometry.
+including a 64-cell case with 96 ranks. The [operator measurements](../benchmarks/m3/operator-faces/README.md)
+show that a second face array can be removed on drifts and
+reopenings. In the 8³ case this saves 422,344 bytes of array
+storage per rank per operator. Each rank still stores the full
+accepted geometry.
 See also the [M5 methods and limitations register](CORE_SOLVER_LIMITS.md).
 The [constant-gauge and magnetic-mean review](../tests/reference/m2c_oblique_wave/b01-gauge-w92-20261216/README.md)
 covers 552 frame windows through 71.875% of the period. The [moving-cell comparison](../benchmarks/m4/moving-bins/owners/scaling/evolved/README.md)

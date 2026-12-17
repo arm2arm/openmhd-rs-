@@ -7,7 +7,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import replay
 from allocation import require, sha
-from run import work
+from geometry.run import work
 
 SOURCE = "d689bffc34b3bf3f6af7ae3ab67f0f7bef8d73f6"
 BINARY = "e8c4b76590ca64c0bc5abe7270a5ab1c16d92d6d431ae731844b5c36e1520b44"
@@ -43,33 +43,36 @@ def check_order(table, cases):
     require(replay.seconds(table["serial8"][2]) <= replay.seconds(table["idle"][1]), "serial gate")
 
 
-def compare_baseline(native, refs):
-    previous, images = replay.load(replay.DATA / "openmpi.zip", "slurm.json")
+def compare_baseline(native, refs, binary, previous_data, previous_binary):
+    previous, images = replay.load(previous_data / "openmpi.zip", "slurm.json")
     for n in (4, 8):
         old = replay.serial_rows(previous["cases"][f"serial{n}"], n)
         require([v[:-1] for v in refs[n]] == [v[:-1] for v in old], "same serial diagnostics")
     for key in ("serial4", "serial8", "p8", "small2"):
-        replay.compare(images[key], native[key], replay.BINARY, BINARY)
+        replay.compare(images[key], native[key], previous_binary, binary)
 
 
-def check_slurm(doc, native):
+def check_slurm(doc, native, *, source=SOURCE, binary=BINARY, scripts=HERE,
+                previous_data=replay.DATA, previous_binary=replay.BINARY,
+                owner_control=False):
     cases = doc["cases"]
     expected = list(plan())
     require(set(cases) == {x[0] for x in expected}, "control and pair inventory")
     check_order(doc["schedule"], {x[0]: cases[x[0]] for x in expected})
     for name in ("job.sh", "submit.sh", "case.py", "run.py"):
-        require(sha((HERE/name).read_bytes()) == doc["inputs"][name], "submitted script")
+        base = scripts if name in ("run.py", "case.py") else HERE
+        require(sha((base/name).read_bytes()) == doc["inputs"][name], "submitted script")
     require(doc["inputs"]["rank.py"] == sha((replay.PRIOR/"slurm_case.py.txt").read_bytes()),
             "binding script")
     require(doc["inputs"]["allocation.py"] == sha((HERE.parent/"allocation.py").read_bytes()),
             "allocation script")
-    refs = {n: replay.check_files(native, cases, BINARY, n, p) for n,p in ((4,"small2"),(8,"p8"))}
-    compare_baseline(native, refs)
+    refs = {n: replay.check_files(native, cases, binary, n, p) for n,p in ((4,"small2"),(8,"p8"))}
+    compare_baseline(native, refs, binary, previous_data, previous_binary)
     inventory, timings = {}, {}
     for key, n, stage, workers, ranks, reader, mode in expected:
         data = cases[key]
         nodes = 2 if ranks >= 8 else 1
-        require(data["binary"] == BINARY and data["source"] == SOURCE, "Slurm identity")
+        require(data["binary"] == binary and data["source"] == source, "Slurm identity")
         require(data["runner"] == doc["inputs"]["allocation.py"], "allocation identity")
         require(data["side"] == n and data["name"] == key and data["stage"] == stage, "case")
         require(data["nodes"] == nodes and data["workers"] == workers, "requested layout")
@@ -89,7 +92,7 @@ def check_slurm(doc, native):
         replay.history(records, refs[n][offset:stop], offset)
         target = pending if stop == 2 else native[f"serial{n}"]
         require(data["size"] == len(target) and data["checkpoint"] == sha(target), "output")
-        entries = work(records, n, mode)
+        entries = work(records, n, "distributed" if owner_control and mode == "control" else mode)
         if entries:
             if key == "idle":
                 require(entries[reader][0] == 0 and sum(x[0] == 0 for x in entries) == 32,
@@ -113,8 +116,8 @@ def check_slurm(doc, native):
     return timings, inventory
 
 
-def check_reana(doc, native):
-    replay.mpich(doc, native, source=SOURCE, runner=DATA/"mpich_case.py.txt")
+def check_reana(doc, native, *, source=SOURCE, data=DATA):
+    replay.mpich(doc, native, source=source, runner=data/"mpich_case.py.txt")
     for n in (4, 8):
         rows = doc["cases"][f"restart{n}"]["ranks"]
         ranks = [dict(parent=[s for s in r["diagnostics"] if s.startswith("PARENT ")]) for r in rows]

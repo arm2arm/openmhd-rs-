@@ -20,8 +20,10 @@ state, called the parent.
   and solves all 4,061 face Riemann problems.
 * Adding `--owner-restart` assigns each irregular clip and face
   solve to one rank. The [reconstruction code](../../../../crates/mhd-vector-pot/src/moving3/checkpoint/owned.rs)
-  partitions generator positions and face centroids along the
-  Peano–Hilbert curve. Ranks exchange the defining planes of the
+  orders generators along the Peano–Hilbert curve for clipping.
+  [Face assignment](../../../../crates/mhd-vector-pot/src/moving3/stage/distributed.rs)
+  uses the centroid of the cell with the lower persistent ID in
+  each pair. Ranks exchange the defining planes of the
   clipped vertices and the face results. They assemble the rows in
   the original order, check the derived state and compare the
   reconstructed checkpoint with the entire input on the reader.

@@ -18,6 +18,8 @@ stencil indices and images by 80.7% on eight ranks. Serial, eight and
 resumed a checkpoint written on eight ranks and finished the same
 case in 26.09 s, down from 125.46 s (three-run medians). The [optional geometry step](benchmarks/m3/restart/geometry/README.md)
 also splits 512 cell clips and 4,061 face solves among the ranks.
+The [shared operator view](benchmarks/m3/operator-faces/README.md)
+saves a second copy of the face metrics during motion and reopening.
 Each rank still stores the full accepted mesh.
 
 [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).

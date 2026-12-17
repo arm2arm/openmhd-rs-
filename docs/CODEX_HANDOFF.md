@@ -17,10 +17,18 @@ accepted face solves. Run `--audit-restart` with the collective
 reader before benchmarking `--owner-restart` on a new layout.
 The audits matched the serial geometry and magnetic rows at 4³
 and 8³. The complete catalogue and static fits remain on every
-rank. M3 stays at 15 of 16. Next, measure which synchronized
-rows each rank actually uses before moving storage to the owners
-and their neighbours. Preserve the serial audit, collective
-failure, retry, rollback and same-build file comparisons.
+rank. M3 stays at 15 of 16.
+
+The [operator measurements](../benchmarks/m3/operator-faces/README.md)
+use solver `aaa5acdf40`. With the same owner-clipped restart,
+`--shared-operator-faces` reuses the accepted face data on drift
+and reopening. Use `--audit-operator-faces` to count the distinct
+metric reads after validation. On 96 ranks the median was 1,568
+of 4,061 faces at 8³. Next, separate first-ring fit reads from
+gas reconstruction at neighbouring endpoints. Measure the overlap
+before exchanging fitted rows between owners. Preserve the serial
+audit, collective failure, retry, rollback and same-build file
+comparisons.
 
 ## W92 physical wave history, 16 December 2026 UTC
 
