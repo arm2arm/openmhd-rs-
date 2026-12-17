@@ -220,6 +220,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
     } else {
         args
     };
+    let tight_path = args.first().is_some_and(|s| s == "--tight-path");
+    if tight_path && !owner_proofs {
+        return Err("--tight-path needs distributed owner proofs".into());
+    }
+    let args = if tight_path { &args[1..] } else { args };
     let reader = args
         .first()
         .and_then(|s| s.strip_prefix("--restart-reader="))
@@ -409,6 +414,12 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
             })?,
             None => Driver::Serial(Box::new(run)),
         };
+        if tight_path {
+            let Driver::Parallel(run) = &mut driver else {
+                return Err("--tight-path needs MPI".into());
+            };
+            run.enable_tight_path()?;
+        }
         if lloyd_close {
             let Driver::Parallel(run) = &mut driver else {
                 return Err("--lloyd-close needs MPI".into());
@@ -1178,6 +1189,13 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     p.sweep_global,
                     p.sweep_time.as_nanos()
                 );
+            }
+            if tight_path {
+                let [broad, kept] = p.path_sites;
+                if kept > broad || kept < p.local_proofs || (p.local_proofs == 0 && broad != 0) {
+                    return Err("invalid swept site counts".into());
+                }
+                eprintln!("PATHSITES {rank} {step} {} {broad} {kept}", p.local_proofs);
             }
             if owner_proofs && p.prediction_clips > 0 {
                 eprintln!(

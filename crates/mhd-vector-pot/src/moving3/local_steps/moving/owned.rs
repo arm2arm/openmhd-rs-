@@ -66,6 +66,7 @@ pub struct DistributedMovingSteps3<'a, L, const LOCAL: bool = false> {
     owner_close_matrix: bool,
     owner_close_field: bool,
     closing_samples: ClosingSamples,
+    tight_path: bool,
     sweep_transport: Option<SweepAdapter<L>>,
 }
 
@@ -855,6 +856,7 @@ impl MovingSteps3 {
             owner_close_matrix: false,
             owner_close_field: false,
             closing_samples: ClosingSamples::Gathered,
+            tight_path: false,
             placement,
         })
     }
@@ -937,6 +939,7 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             owner_close_matrix: self.owner_close_matrix,
             owner_close_field: self.owner_close_field,
             closing_samples: self.closing_samples,
+            tight_path: self.tight_path,
             gas_halo: None,
             ..Work::default()
         }

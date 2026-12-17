@@ -320,6 +320,7 @@ impl<'a, L: Layout> DistributedMovingSteps3<'a, L> {
             owner_close_matrix: false,
             owner_close_field: false,
             closing_samples: ClosingSamples::Gathered,
+            tight_path: false,
             sweep_transport: self.sweep_transport,
         };
         // A restart can enter in the middle of a mixed window.
