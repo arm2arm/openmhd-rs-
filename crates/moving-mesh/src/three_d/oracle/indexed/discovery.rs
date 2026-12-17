@@ -1,10 +1,12 @@
 //! Periodic site discovery from rank-local coordinates. Only permanent
 //! IDs, ownership and a four-byte spatial tag per site are global here.
 //! The ordered, complete geometry builder remains the comparison oracle.
+mod trajectory;
 use super::*;
 use mhd_io::{Decoder, Encoder, digest, seal, unseal};
 use mhd_parallel::layout::Layout;
 use std::collections::BTreeSet;
+pub use trajectory::OwnedKineticIndex3;
 
 const DIRECTORY: u64 = 0x4d33534954450001;
 const HALO: u64 = 0x4d33534954450002;
@@ -427,6 +429,50 @@ impl HalfSpaceOracle3 {
         layout: &impl Layout,
         paired: bool,
     ) -> Wire<PeriodicSitePatch3> {
+        let (grid, mut cover, rounds) =
+            Self::occupied_cover(domain, epoch, directory, local, layout, paired)?;
+        let rank = layout.rank();
+        let n = layout.ranks().get();
+        let size = grid.size;
+        let cut = Cut {
+            domain,
+            dir: directory,
+            rank,
+            local,
+        };
+        if paired {
+            // Both owner clips are replayed on an incident rank. The
+            // opposite generator lies within 2R of an owned site, and
+            // its active bisectors within a further 2R. Route out to
+            // 4R, including ties. The clip itself still uses only 2R.
+            let offsets = || {
+                let limit = cover.radius_squared.mul(&D::dyadic(16, 0))?;
+                candidate_offsets(size, &grid.width, &limit, MAX_CANDIDATE_IMAGES)
+            };
+            cover.offsets = agree(layout, mesh(offsets()))?;
+        }
+        let routes = cover.routes(directory, rank, n, size);
+        let send = agree(layout, cover.outgoing(rank, directory, local, &routes))?;
+        let received = layout.peer_messages(&send)?;
+        drop(send);
+        let sites = agree(layout, cut.collect(&grid, &cover, &routes, &received))?;
+        Ok(PeriodicSitePatch3 {
+            sites,
+            size: size as usize,
+            rounds,
+            radius_squared: cover.radius_squared,
+            generation: cover.key,
+        })
+    }
+
+    fn occupied_cover(
+        domain: Domain3,
+        epoch: [u8; 32],
+        directory: &Directory,
+        local: &[Generator3],
+        layout: &impl Layout,
+        paired: bool,
+    ) -> Wire<(Grid, Cover, usize)> {
         let rank = layout.rank();
         let n = layout.ranks().get();
         agree(layout, valid_local(domain, directory, local, rank, n))?;
@@ -441,12 +487,6 @@ impl HalfSpaceOracle3 {
         }
         let mut rounds = 0;
         let ranks: Vec<_> = (0..n).collect();
-        let cut = Cut {
-            domain,
-            dir: directory,
-            rank,
-            local,
-        };
         loop {
             rounds += 1;
             let grid = agree(layout, mesh(Grid::new(domain, size)))?;
@@ -466,7 +506,7 @@ impl HalfSpaceOracle3 {
                 },
             )?;
             layout.agree(&[u8::from(value.is_some())])?;
-            let Some(mut cover) = value else {
+            let Some(cover) = value else {
                 if size == 1 {
                     return Err("no occupied periodic cover".into());
                 }
@@ -474,29 +514,7 @@ impl HalfSpaceOracle3 {
                 continue;
             };
             layout.agree(&cover.key)?;
-            if paired {
-                // Both owner clips are replayed on an incident rank. The
-                // opposite generator lies within 2R of an owned site, and
-                // its active bisectors within a further 2R. Route out to
-                // 4R, including ties. The clip itself still uses only 2R.
-                let offsets = || {
-                    let limit = cover.radius_squared.mul(&D::dyadic(16, 0))?;
-                    candidate_offsets(size, &grid.width, &limit, MAX_CANDIDATE_IMAGES)
-                };
-                cover.offsets = agree(layout, mesh(offsets()))?;
-            }
-            let routes = cover.routes(directory, rank, n, size);
-            let send = agree(layout, cover.outgoing(rank, directory, local, &routes))?;
-            let received = layout.peer_messages(&send)?;
-            drop(send);
-            let sites = agree(layout, cut.collect(&grid, &cover, &routes, &received))?;
-            return Ok(PeriodicSitePatch3 {
-                sites,
-                size: size as usize,
-                rounds,
-                radius_squared: cover.radius_squared,
-                generation: cover.key,
-            });
+            return Ok((grid, cover, rounds));
         }
     }
 }
