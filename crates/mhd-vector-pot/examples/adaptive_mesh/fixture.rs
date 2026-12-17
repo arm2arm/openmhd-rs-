@@ -8,6 +8,10 @@ pub const DT: f64 = 1. / 1_048_576.;
 const FIELD: Vec3 = [0.125, -0.0625, 0.25];
 
 pub fn setup(n: usize, mode: &str, boost: Vec3) -> Result<AdaptiveSteps3> {
+    setup_with_cap(n, mode, boost, DT)
+}
+
+pub fn setup_with_cap(n: usize, mode: &str, boost: Vec3, cap: f64) -> Result<AdaptiveSteps3> {
     let patch = matches!(mode, "patch" | "field" | "uniform");
     let domain = Domain3 {
         anchor: [0.; 3],
@@ -89,13 +93,13 @@ pub fn setup(n: usize, mode: &str, boost: Vec3) -> Result<AdaptiveSteps3> {
         .iter()
         .map(|c| {
             if mode != "equal" && c.generator.position[0] < 0.5 {
-                DT / 2.
+                cap / 2.
             } else {
-                DT
+                cap
             }
         })
         .collect();
-    let run = MovingSteps3::new(sim, motion, if patch { 0. } else { 4. * DT }, DT, 100_000)?
+    let run = MovingSteps3::new(sim, motion, if patch { 0. } else { 4. * DT }, cap, 100_000)?
         .with_cell_step_caps(caps)?;
     AdaptiveSteps3::new(run, 77, 1326)
 }

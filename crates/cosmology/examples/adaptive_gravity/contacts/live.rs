@@ -201,7 +201,7 @@ impl Gravity {
     }
 }
 
-fn endpoint(gas: &AdaptiveSteps3, dm: &[Particle], index: usize) -> Result<()> {
+pub(super) fn endpoint(gas: &AdaptiveSteps3, dm: &[Particle], index: usize) -> Result<()> {
     let s = gas.synchronized();
     let geometry = OperatorMesh3::from_validated(s.geometry())?;
     let fits = (0..s.cells().len())
