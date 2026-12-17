@@ -9,7 +9,7 @@ mod scaling;
 
 use mhd_parallel::{RankTeam, layout::Layout, partition::Curve};
 use mhd_vector_pot::moving3::{
-    Result,
+    ParentAssembly3, Result,
     local_steps::{BalancePolicy3, DistributedMovingSteps3, Migration3, MovingSteps3},
 };
 use mpi::{Threading, traits::*};
@@ -228,6 +228,14 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
     } else {
         args
     };
+    let (parent_assembly, args) = match args.first().map(String::as_str) {
+        Some("--owner-restart") => (ParentAssembly3::Distributed, &args[1..]),
+        Some("--audit-restart") => (ParentAssembly3::Audit, &args[1..]),
+        _ => (ParentAssembly3::Replicated, args),
+    };
+    if parent_assembly != ParentAssembly3::Replicated && reader.is_none() {
+        return Err("parent assembly requires --restart-reader=N".into());
+    }
     let reject = args.first().is_some_and(|s| s == "--reject-window");
     if reject && !local_parent {
         return Err("--reject-window needs owner rollback".into());
@@ -447,7 +455,7 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
     };
     let mut driver = if let (Some(reader), Some(l)) = (reader, layout) {
         use mhd_parallel::reduction::Reductions;
-        let (run, meta, profile) = DistributedMovingSteps3::from_checkpoint_on_rank(
+        let (run, meta, profile) = DistributedMovingSteps3::from_checkpoint_with_assembly(
             l,
             reader,
             || Ok(fs::read(source)?),
@@ -456,7 +464,25 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 Driver::Serial(_) => Err("expected distributed restart".into()),
             },
             Some(&l.team),
+            parent_assembly,
         )?;
+        if let Some(w) = profile.work {
+            eprintln!(
+                "PARENT {rank} {} {} {} {} {} {} {} {} {} {} {} {}",
+                u8::from(parent_assembly == ParentAssembly3::Audit),
+                w.cells,
+                w.faces,
+                w.local_clips,
+                w.local_solves,
+                w.clips.owners,
+                w.clips.candidate_planes,
+                w.clips.retained_planes,
+                w.clips.bytes,
+                w.clipping.as_nanos(),
+                w.assembly.as_nanos(),
+                w.audit.as_nanos()
+            );
+        }
         let [pending] = l.sum_words([run.local_pending_cells() as i64]);
         if meta != key || pending <= 0 {
             return Err("wrong pending owner checkpoint".into());

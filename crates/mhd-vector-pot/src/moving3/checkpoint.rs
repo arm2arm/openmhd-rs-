@@ -1,8 +1,10 @@
 //! Exact-bit restart of an accepted single-process, smooth periodic MHD state.
 use super::*;
+mod owned;
 use crate::general::{Simulation, checkpoint::executable_fingerprint};
 use mhd_io::{Decoder, Encoder};
 use moving_mesh::parallel::partition::EntityId;
+pub use owned::{ParentAssembly3, ParentWork3};
 use std::path::Path;
 
 // A separate public format discriminator from all 2.5D restart versions.
@@ -179,6 +181,20 @@ fn get_face_methods(
         face,
         correction,
     })
+}
+
+/// Fully parsed before any communicator enters geometry construction.
+struct DecodedParent {
+    domain: Domain3,
+    sites: Vec<Generator3>,
+    velocity: BTreeMap<CellId, Vec3>,
+    translation: Option<Vec3>,
+    model: Model3,
+    methods: CoupledMethods3,
+    saved: Continuation,
+    states: BTreeMap<CellId, CellState3>,
+    metadata: Vec<u8>,
+    expected: [u8; 32],
 }
 
 impl PeriodicMhd3 {
@@ -415,6 +431,37 @@ impl PeriodicMhd3 {
         bytes: &[u8],
         dual: Option<DualState3>,
     ) -> Result<(Self, Vec<u8>)> {
+        let DecodedParent {
+            domain,
+            sites,
+            velocity,
+            translation,
+            model,
+            methods,
+            saved,
+            states,
+            metadata,
+            expected,
+        } = Self::decode_parent(bytes, dual.as_ref().map_or(0., |d| d.injected))?;
+        let mut restored = Self::assemble_integrals(
+            domain,
+            &sites,
+            (velocity, translation),
+            model,
+            methods,
+            Some(saved),
+            |geometry, owner| Ok(states[&geometry.cell(owner)?.generator.id]),
+        )?;
+        if restored.derived_witness() != expected {
+            return Err("3D restart derived-state mismatch".into());
+        }
+        if let Some(dual) = dual {
+            restored.install_dual_energy(dual)?;
+        }
+        Ok((restored, metadata))
+    }
+
+    fn decode_parent(bytes: &[u8], injected_energy: f64) -> Result<DecodedParent> {
         let cell_average = CELL_AVERAGE_FORMATS.into_iter().find_map(|(format, face)| {
             mhd_io::unseal(bytes, format)
                 .ok()
@@ -558,7 +605,7 @@ impl PeriodicMhd3 {
             },
             gauge_offset: r.floats()?,
             initial_totals: r.floats()?,
-            injected_energy: dual.as_ref().map_or(0., |d| d.injected),
+            injected_energy,
         };
         let count = r.count(RECORD_BYTES)?;
         if count == 0 || count > HalfSpaceOracle3::MAX_PRODUCT_GENERATORS {
@@ -599,22 +646,18 @@ impl PeriodicMhd3 {
             .try_into()
             .map_err(|_| "invalid 3D restart witness length")?;
         r.finish()?;
-        let mut restored = Self::assemble_integrals(
+        Ok(DecodedParent {
             domain,
-            &sites,
-            (velocity, translation),
+            sites,
+            velocity,
+            translation,
             model,
             methods,
-            Some(saved),
-            |geometry, owner| Ok(states[&geometry.cell(owner)?.generator.id]),
-        )?;
-        if restored.derived_witness() != expected {
-            return Err("3D restart derived-state mismatch".into());
-        }
-        if let Some(dual) = dual {
-            restored.install_dual_energy(dual)?;
-        }
-        Ok((restored, metadata))
+            saved,
+            states,
+            metadata,
+            expected,
+        })
     }
 
     /// Rebind one reviewed resolved-limiter checkpoint to the opt-in unit

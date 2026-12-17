@@ -12,6 +12,15 @@ runs reproduced the serial diagnostics and final bytes. Distributed
 replay increased received bytes. This is a restart comparison on a
 small mesh. Scaling of the replicated accepted state remains open.
 
+The [parent reconstruction comparison](../benchmarks/m3/restart/geometry/README.md)
+keeps the collective reader for both runs. Sharing cell clips and
+face solves reduced the 96-rank median time to rebuild the parent
+from 2.328 to 1.187 s. The median time to resume and finish fell
+from 25.813 to 24.628 s on 96 ranks and from 37.609 to 36.309 s
+on eight. All six pairs reproduced the serial results. The 96-rank
+run received 5.7% more data and used 0.6 MiB more peak memory per
+rank. The geometry catalogue and static fits remain replicated.
+
 ## Moving MHD on two nodes
 
 In the [14 December Slurm campaign](../benchmarks/m4/moving-bins/owners/scaling/README.md),

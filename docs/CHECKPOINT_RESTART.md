@@ -28,7 +28,17 @@ pending registers for comparison. The new owners reconstruct those
 registers from the accepted state. The reader compares the complete
 native image byte for byte before the ranks can continue. A failed
 read, an invalid reader, a premature synchronization or a mismatch
-rejects the restart. Each rank still rebuilds the parent geometry.
+rejects the restart.
+
+For [distributed reconstruction](../benchmarks/m3/restart/geometry/README.md),
+place `--owner-restart` immediately after `--restart-reader=N`.
+Each irregular cell has one rank that clips it and each face has one
+rank that solves its Riemann problem. Ranks still assemble a complete
+mesh and fit the magnetic stencils. Substitute `--audit-restart` for
+`--owner-restart` to compare this geometry, the vertex supports and
+the magnetic weights to a serial rebuild on each rank. Without either
+option the collective reader rebuilds the parent independently on
+every rank. These options leave the file format unchanged.
 
 The [reproduction commands](../benchmarks/m3/restart/README.md#repeat-the-experiment)
 cover the 8³ Lloyd shear with 128 pending cells. The library accepts

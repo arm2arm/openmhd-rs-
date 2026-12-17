@@ -214,6 +214,7 @@ jobs:
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_close_separation.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_close_first_ring.py -v
       - run: python3 -B benchmarks/m3/restart/test_restart.py -v
+      - run: python3 -B benchmarks/m3/restart/geometry/test_geometry.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_dyadic.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_incident_support.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_incident_scale.py -v
