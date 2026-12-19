@@ -1382,6 +1382,11 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
     let mut run = parent
         .distribute_partitioned_gas(&layout, None)?
         .with_owner_rollback::<true>()?;
+    // A window rollback preserves the configured execution options.
+    // Probe the missing prerequisite only on the unconfigured runner.
+    if cut == ClosingCut::CapClock {
+        assert!(run.enable_cap_clock().is_err());
+    }
     let enable = |run: &mut DistributedMovingSteps3<'_, LocalLayout, true>| match cut {
         ClosingCut::Incident => run.enable_incident_close(),
         ClosingCut::Parent => run.enable_owner_parent(),
@@ -1402,7 +1407,6 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
         ClosingCut::AuditFaces => run.enable_shared_operator_faces(true),
         ClosingCut::OwnerSlopes => run.enable_owner_slopes(),
         ClosingCut::CapClock => {
-            assert!(run.enable_cap_clock().is_err());
             let enabled = run.enable_owner_slopes()?;
             run.enable_cap_clock()?;
             Ok(enabled)
