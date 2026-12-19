@@ -725,6 +725,7 @@ impl Hierarchy {
             let endpoints = || work.compute(|| origin.path.endpoints(sim.velocity, elapsed));
             let mut drift_sites = None;
             let mut drift_assembly = None;
+            let mut flux_jobs = None;
             let (support, clipping) = if clipped {
                 let layout = ranks.ok_or("missing clipping layout")?;
                 let owners = &local.ok_or("missing clipping owners")?.owner;
@@ -775,7 +776,10 @@ impl Hierarchy {
                                 if cut && work.replay_planes {
                                     match flux {
                                         Some(part) if work.closing_samples.owner_incidences() => {
-                                            metric::DriftCut::Owned(part)
+                                            metric::DriftCut::Owned(
+                                                part,
+                                                work.closing_samples == ClosingSamples::OwnerSlopes,
+                                            )
                                         }
                                         Some(part)
                                             if work.closing_samples
@@ -794,6 +798,8 @@ impl Hierarchy {
                             )?;
                         drift_sites = Some(result.sites);
                         drift_assembly = result.assembly;
+                        // Also clear the first attempt's jobs on a dense retry.
+                        flux_jobs = result.jobs;
                         return Ok((result.support, result.clipping));
                     };
                     if cut {
@@ -869,7 +875,7 @@ impl Hierarchy {
                         sim.params.methods.correction,
                         targets.ok_or("missing motion owners")?,
                         route,
-                        metric::Assembly::Drift(time),
+                        metric::Assembly::Drift(time, flux_jobs),
                     )?)
                 } else {
                     None

@@ -1421,6 +1421,7 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
         );
         if cut >= ClosingCut::SparseSetup {
             if cut >= ClosingCut::OwnerSlopes {
+                assert_eq!(p.reused_flux_jobs, Some(p.sweep_global));
                 assert_eq!(p.limited_slopes, Some([64, 64, 0, 0]));
                 assert_eq!(p.reopening_slopes, p.opening_rows.map(|_| [64, 64, 0, 0]));
                 assert_eq!(p.reused_fits, p.opening_rows.map(|_| 64));
@@ -1435,6 +1436,7 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
                 assert_eq!(p.operator_faces.unwrap()[1], 0);
             }
             if cut < ClosingCut::OwnerSlopes {
+                assert_eq!(p.reused_flux_jobs, None);
                 assert_eq!(p.reused_fits, None);
                 assert_eq!(p.sample_work, None);
                 assert_eq!(p.reopening_sample_work, None);

@@ -115,33 +115,51 @@ fn sparse_field(
     cut: FacePartition,
     parent: &Arc<StencilKeys3>,
     previous: Option<&Arc<SharedFaceCurl3>>,
+    jobs: Option<FluxJobs>,
 ) -> Result<(Arc<SharedFaceCurl3>, Vec<usize>, Vec<usize>)> {
     let g = support.geometry();
     let incident = support
         .support_ordinals()
         .ok_or("missing incident geometry for sparse setup")?;
-    let producers = stage::distributed::moment_owners(g, cut.size, cut.curve)?;
-    let mut owned = vec![false; g.cells().len()];
+    let mut keep = vec![false; g.cells().len()];
     for &i in ids {
-        *owned.get_mut(i).ok_or("invalid sparse owner")? = true;
+        *keep.get_mut(i).ok_or("invalid sparse owner")? = true;
     }
-    let mut keep = owned.clone();
-    let mut endpoints = vec![false; owned.len()];
-    let mut assigned = Vec::new();
-    for (j, f) in g.faces().iter().enumerate() {
+    let mut endpoints = vec![false; keep.len()];
+    let assigned = if let Some(jobs) = jobs {
+        // The incident list is certified on the same cell cut. Only
+        // endpoints of incident or assigned faces can require a fit.
+        for &j in incident {
+            let f = &g.faces()[j];
+            keep[f.left as usize] = true;
+            keep[f.right.ok_or("incomplete periodic sparse face")? as usize] = true;
+        }
+        jobs.take(g, cut)?
+    } else {
+        let producers = stage::distributed::moment_owners(g, cut.size, cut.curve)?;
+        let owned = keep.clone();
+        let mut local = Vec::new();
+        for (j, f) in g.faces().iter().enumerate() {
+            let l = f.left as usize;
+            let r = f.right.ok_or("incomplete periodic sparse face")? as usize;
+            if owned[l] || owned[r] {
+                keep[l] = true;
+                keep[r] = true;
+            }
+            if producers[j] == cut.rank {
+                local.push(j);
+            }
+        }
+        local
+    };
+    for &j in &assigned {
+        let f = &g.faces()[j];
         let l = f.left as usize;
         let r = f.right.ok_or("incomplete periodic sparse face")? as usize;
-        if owned[l] || owned[r] {
-            keep[l] = true;
-            keep[r] = true;
-        }
-        if producers[j] == cut.rank {
-            assigned.push(j);
-            endpoints[l] = true;
-            endpoints[r] = true;
-            keep[l] = true;
-            keep[r] = true;
-        }
+        endpoints[l] = true;
+        endpoints[r] = true;
+        keep[l] = true;
+        keep[r] = true;
     }
     let traces: Vec<_> = endpoints
         .into_iter()
@@ -188,17 +206,20 @@ impl RoutedGeometry {
         velocity: &BTreeMap<CellId, Vec3>,
         correction: InductionCorrection3,
         owners: MetricOwners<'_>,
-        saved: Option<&projection::Retained>,
-        previous: Option<&Arc<SharedFaceCurl3>>,
+        assembly: Assembly<'_>,
         samples: ClosingSamples,
     ) -> Result<Self> {
+        let (saved, previous, jobs) = match assembly {
+            Assembly::Drift(_, jobs) => (None, None, jobs),
+            Assembly::Reopen(_, screen, field) => (screen, field, None),
+        };
         let cut = owners.assembly.ok_or("missing motion producers")?;
         let parent = owners.parent.ok_or("missing motion stencils")?;
         let (field, traces, assigned) = if samples.sparse() {
             if !owners.owner_columns || !owners.local_linear {
                 return Err("sparse setup requires owner columns and linear fits".into());
             }
-            sparse_field(support, samples, owners.ids, cut, parent, previous)?
+            sparse_field(support, samples, owners.ids, cut, parent, previous, jobs)?
         } else {
             let (field, traces, assigned) =
                 restricted_field(support, owners.ids, cut, parent, owners.owner_columns)?;
@@ -227,17 +248,19 @@ impl RoutedGeometry {
         assembly: Assembly<'_>,
     ) -> Result<Self> {
         let layout = route.transport;
-        let (time, saved, previous, reopening) = match assembly {
-            Assembly::Drift(time) => (time, None, None, false),
-            Assembly::Reopen(time, screen, field) => (time, screen, field, true),
+        let (time, saved, previous, reopening) = match &assembly {
+            Assembly::Drift(time, jobs) => {
+                if let Some(p) = &mut work.profile {
+                    p.reused_flux_jobs = jobs.as_ref().map(|j| j.indices.len());
+                }
+                (*time, None, None, false)
+            }
+            Assembly::Reopen(time, screen, field) => (*time, *screen, *field, true),
         };
         let samples = work.closing_samples;
         let sparse = samples.sparse();
-        let built = work.compute(|| {
-            Self::build(
-                support, velocity, correction, owners, saved, previous, samples,
-            )
-        });
+        let built =
+            work.compute(|| Self::build(support, velocity, correction, owners, assembly, samples));
         // A failed fit or polygon must abort all ranks before communication.
         layout.agree_bytes(&[
             u8::from(built.is_ok()),

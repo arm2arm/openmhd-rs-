@@ -19,6 +19,8 @@ pub struct MovingProfile3 {
     /// On a voting reopening, true if all owners certified the caps.
     /// Clock packet bytes above exclude the fixed-size reduction and agreement.
     pub clock_caps_certified: Option<bool>,
+    /// Flux producers used directly from this drift's checked tensor cut.
+    pub reused_flux_jobs: Option<usize>,
     /// Reused operator flag, row and transpose entries, remote entries,
     /// remote sources, sent and received coefficients and received bytes.
     /// The subsequent drift has a separate column_exchange counter.

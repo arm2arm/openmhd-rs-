@@ -1183,6 +1183,12 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         }
                         eprintln!("COLUMNS {rank} {step} {sent} {received} {bytes}");
                     }
+                    if let Some(count) = p.reused_flux_jobs {
+                        if !owner_slopes || count > p.sweep_global {
+                            return Err("invalid reused producer count".into());
+                        }
+                        eprintln!("FLUXJOBS {rank} {step} {count} {}", p.sweep_global);
+                    }
                     eprintln!(
                         "MOMENTS {rank} {step} {} {} {} {}",
                         p.support_faces,
