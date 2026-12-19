@@ -1,6 +1,7 @@
 //! Geometry work before the new velocity-dependent timestep bins exist.
 //! Only the invoking thread enters MPI. The parent can reside on its closing cut.
 mod reduced;
+mod search;
 mod sparse;
 use super::*;
 use mhd_io::digest;
@@ -195,10 +196,11 @@ impl<'a> Plan<'a> {
         if work.tight_path {
             epoch = digest(&[b"fixed-support-tight-v1", &epoch]);
         }
+        if work.path_halo {
+            epoch = digest(&[b"fixed-support-trajectory-patch-v1", &epoch]);
+        }
         self.layout.agree_bytes(&epoch)?;
-        let Some((index, max_planes)) =
-            work.compute(|| PeriodicMhd3::path_for_velocity(g, velocity, dt, Some(budget)))?
-        else {
+        let Some(index) = self.search(g, velocity, dt, budget, epoch, work)? else {
             return Ok(false);
         };
         const TILE: usize = 4096;
@@ -210,11 +212,8 @@ impl<'a> Plan<'a> {
             let profile = work.profile.is_some();
             let check = |i: usize| {
                 let owner = cells[i].generator.id;
-                if !tight {
-                    return index.certifies_fixed_vertex_supports(owner, max_planes);
-                }
-                let (fixed, counts) = index.certify_tight_path(owner, max_planes)?;
-                if profile {
+                let (fixed, counts) = index.check(owner, budget, tight)?;
+                if profile && tight {
                     for (total, count) in census.iter().zip(counts) {
                         total.fetch_add(count, Ordering::Relaxed);
                     }
@@ -822,9 +821,13 @@ mod tests {
         sim.velocity.get_mut(&first).unwrap()[0] += 0.125;
         let dt = 2_f64.powi(-20);
         let layout = LocalLayout(NonZeroUsize::new(2).unwrap());
-        for (owner_proofs, tight_path) in
-            [(false, false), (true, false), (false, true), (true, true)]
-        {
+        for (owner_proofs, tight_path, path_halo) in [
+            (false, false, false),
+            (true, false, false),
+            (false, true, false),
+            (true, true, false),
+            (true, true, true),
+        ] {
             let plan = Plan {
                 layout: &layout,
                 owners: vec![0; 64],
@@ -843,6 +846,7 @@ mod tests {
                         budget,
                         &mut Work {
                             tight_path,
+                            path_halo,
                             ..Work::default()
                         },
                     )

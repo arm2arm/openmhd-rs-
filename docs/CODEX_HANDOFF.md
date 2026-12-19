@@ -2,15 +2,25 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## Distributed trajectory index, 17 December 2026 UTC
+
+The [trajectory halo](../benchmarks/m3/trajectory-halo/README.md) at
+`7ddb26ba78` uses only owner trajectories and a shared ID directory
+as its initial site data. At 32³ on eight ranks the largest search index held 10,400 of 32,768 trajectories (31.74%).
+The five spatial and six coupled comparisons passed on REANA.
+Use `--path-halo` in place of `--tight-path` to exercise this route.
+It adds exchanges and leaves the full geometry and velocity map
+upstream. The next step is to remove this upstream dependency.
+Keep the full index as an oracle and repeat the coupled comparison
+on two nodes with 96 ranks, empty ranks and rotated readers.
+M3 remains at 15 of 16.
+
 ## Periodic path proofs, 17 December 2026 UTC
 
 The [swept-cover study](../benchmarks/m3/swept-cover/README.md)
 uses solver `f01c45d557`. Across three 8³ reopenings the tighter search reduced candidate visits from 158,382 to 52,860. Median proof time fell 52.9% at four ranks and 44.2% at eight ranks on REANA.
-The tighter exclusion is opt-in. Repeat the test on the 96-rank
-layout with excess ranks and rotated readers. The next geometry
-step is to exchange only the spatial bins required by an owner,
-while proving that omitted bins cannot change the path or the first
-failing cell. Keep a complete index for independent comparison.
+The tighter exclusion remains opt-in. The distributed comparison
+above measures the same proof with rank-local input trajectories.
 
 ## Moving checkpoints on a new partition, 17 December 2026 UTC
 

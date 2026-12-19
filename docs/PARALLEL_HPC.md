@@ -61,6 +61,16 @@ reader on the distributed owner-proof path. Each `PATHSITES` row gives
 the rank, update, locally checked cells, broad candidates and retained
 real sites summed over those cells. Counts include the owner.
 
+For [distributed path searches](../benchmarks/m3/trajectory-halo/README.md),
+use `--path-halo` instead of `--tight-path` in the same position.
+The example requires owner proofs and direct peer communication.
+It emits `PATHSITES` for the same per-cell checks and `PATHHALO`
+for the rank, update, full and locally retained trajectory counts
+summed over the search openings. The latter counts each stored site
+once per opening. The option preserves existing checkpoint
+encoding. Rebuild the experimental index after every change of cut,
+winding or motion.
+
 ## Balancing replicated periodic MHD face work
 
 The [adaptive MPI driver](../apps/openmhd-mpi/examples/adaptive-mpi.rs)

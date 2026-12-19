@@ -22,7 +22,9 @@ The [shared operator view](benchmarks/m3/operator-faces/README.md)
 saves a second copy of the face metrics during motion and reopening.
 The [owner limiter](benchmarks/m3/owner-slopes/README.md) cut
 quadratic drift fits by 43.9% in the 8³ eight-rank restart.
-Each rank still stores the full accepted mesh.
+The [trajectory comparison](benchmarks/m3/trajectory-halo/README.md)
+checks local periodic searches through 32³. Each rank still stores
+the full accepted mesh.
 
 [Parallel execution](docs/PARALLEL_HPC.md) · [Measured scaling](docs/M3_PARALLEL_RESULTS.md).
 
