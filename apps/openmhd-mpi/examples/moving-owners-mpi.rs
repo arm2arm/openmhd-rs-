@@ -917,6 +917,15 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     {
                         return Err("invalid owner motion census".into());
                     }
+                    let [cell_bytes, face_bytes] =
+                        p.motion_index_bytes.ok_or("missing motion index sizes")?;
+                    if cell_bytes > 4 * (owned + received) || face_bytes > 4 * faces {
+                        return Err("oversized motion index".into());
+                    }
+                    eprintln!(
+                        "ORDINALS {rank} {step} {} {} {cell_bytes} {face_bytes}",
+                        p.cells, p.sweep_global
+                    );
                     eprintln!("SCALAR {rank} {step} {owned} {sent} {received} {faces}");
                 }
                 if let Some(resident) = p.drift_sites {

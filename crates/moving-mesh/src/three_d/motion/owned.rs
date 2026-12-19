@@ -5,13 +5,30 @@ use super::*;
 use crate::three_d::SupportedGeometry3;
 use mhd_parallel::{halo::PeerPlan, layout::Layout};
 
-const MISSING: u32 = u32::MAX;
+mod slots;
+use slots::Slots;
 
 #[derive(Clone, Debug)]
 pub(super) struct Cut {
-    pub(super) cells: Box<[u32]>,
-    pub(super) faces: Box<[u32]>,
-    exchanged: bool,
+    global_cells: usize,
+    cells: Slots,
+    faces: Slots,
+    // At exchange, remote rows are appended in increasing global order.
+    // The local prefix stays in the exact order used for the peer payload.
+    halo: Option<(usize, Slots)>,
+}
+
+impl Cut {
+    pub(super) fn cell(&self, i: usize) -> Option<usize> {
+        self.cells.get(i).or_else(|| {
+            let (offset, remote) = self.halo.as_ref()?;
+            Some(offset + remote.get(i)?)
+        })
+    }
+
+    pub(super) fn face(&self, j: usize) -> Option<usize> {
+        self.faces.get(j)
+    }
 }
 
 fn matches_order(ids: &[usize], n: usize) -> bool {
@@ -22,6 +39,14 @@ impl MotionRates3 {
     /// Actual cell and face rate counts, including any imported cells.
     pub fn stored_rows(&self) -> [usize; 2] {
         [self.cells.len(), self.faces.len()]
+    }
+    /// Heap bytes dedicated to cell and face ordinal lookups. Excludes
+    /// the rate arrays, fixed-size headers, geometry and temporary buffers.
+    pub fn ordinal_bytes(&self) -> [usize; 2] {
+        self.cut.as_ref().map_or([0; 2], |cut| {
+            let remote = cut.halo.as_ref().map_or(0, |(_, rows)| rows.bytes());
+            [cut.cells.bytes() + remote, cut.faces.bytes()]
+        })
     }
     pub fn is_restricted(&self) -> bool {
         self.cut.is_some()
@@ -40,39 +65,41 @@ impl MotionRates3 {
         let n = g.cells().len();
         let m = g.faces().len();
         if g.domain().boundary != Boundary3::Periodic
-            || n > MISSING as usize
-            || m > MISSING as usize
+            || n > u32::MAX as usize
+            || m > u32::MAX as usize
             || !matches_order(ids, n)
+            || !matches_order(incident, m)
             || !matches_order(assigned, m)
         {
             return Err(GeometryError3::InvalidLocalIndex);
         }
         let trajectory_digest = trajectory(g, w, [0.; 3])
             .map_err(|_| GeometryError3::InvalidTopology("prescribed polygon velocities"))?;
-        let mut cut = Cut {
-            cells: vec![MISSING; n].into_boxed_slice(),
-            faces: vec![MISSING; m].into_boxed_slice(),
-            exchanged: false,
+        let ordinals = slots::union(incident, assigned);
+        let cut = Cut {
+            global_cells: n,
+            cells: Slots::new(ids, n),
+            faces: Slots::new(&ordinals, m),
+            halo: None,
         };
-        let mut ordinals = Vec::with_capacity(incident.len() + assigned.len());
-        for (slot, &i) in ids.iter().enumerate() {
-            cut.cells[i] = slot as u32;
+        // Require exact incidence coverage even if an extra assignment
+        // happens to supply the missing incident face.
+        let mut seen = vec![false; ordinals.len()];
+        for &i in ids {
             for inc in g.cells()[i].checked_incidences()? {
-                let j = inc.face as usize;
-                if cut.faces[j] == MISSING {
-                    cut.faces[j] = ordinals.len() as u32;
-                    ordinals.push(j);
-                }
+                let row = cut
+                    .face(inc.face as usize)
+                    .ok_or(GeometryError3::InvalidLocalIndex)?;
+                seen[row] = true;
             }
         }
-        if ordinals.len() != incident.len() || incident.iter().any(|&j| cut.faces[j] == MISSING) {
+        if !ordinals
+            .iter()
+            .zip(seen)
+            .filter_map(|(j, used)| used.then_some(j))
+            .eq(incident)
+        {
             return Err(GeometryError3::InvalidLocalIndex);
-        }
-        for &j in assigned {
-            if cut.faces[j] == MISSING {
-                cut.faces[j] = ordinals.len() as u32;
-                ordinals.push(j);
-            }
         }
         let faces = crate::parallel::map(ordinals.len(), |k| {
             let j = ordinals[k];
@@ -107,8 +134,8 @@ impl MotionRates3 {
         .collect::<Result<Vec<_>, _>>()?;
         let cells = crate::parallel::map(ids.len(), |k| {
             cell_rate_with(&g.cells()[ids[k]], g.faces(), |j| {
-                faces
-                    .get(cut.faces[j] as usize)
+                cut.face(j)
+                    .and_then(|row| faces.get(row))
                     .copied()
                     .ok_or(MotionRateError3::Unrepresentable("missing incident face"))
             })
@@ -135,14 +162,12 @@ impl MotionRates3 {
         let valid = plan.valid(rank, size)
             && (size == 1 || layout.peer_halos())
             && self.cut.as_ref().is_some_and(|cut| {
-                !cut.exchanged
-                    && cut.cells.len() == plan.owners.len()
-                    && cut
-                        .cells
-                        .iter()
-                        .enumerate()
-                        .filter_map(|(i, &slot)| (slot != MISSING).then_some(i))
-                        .eq((0..plan.owners.len()).filter(|&i| plan.owners[i] == rank))
+                cut.halo.is_none()
+                    && cut.global_cells == plan.owners.len()
+                    && (0..plan.owners.len())
+                        .filter(|&i| plan.owners[i] == rank)
+                        .map(|i| cut.cells.get(i))
+                        .eq((0..self.cells.len()).map(Some))
             });
         // The geometry and the ordered owner catalogue are checked by the
         // column exchange. Require the same velocity words even on idle ranks.
@@ -152,7 +177,7 @@ impl MotionRates3 {
         }
         let cut = self.cut.as_mut().ok_or("missing motion cut")?;
         if size == 1 {
-            cut.exchanged = true;
+            cut.halo = Some((self.cells.len(), Slots::new(&[], cut.global_cells)));
             return Ok([0; 2]);
         }
         let sent = plan
@@ -175,26 +200,28 @@ impl MotionRates3 {
         let incoming = network.apply(&payload)?;
         let valid = incoming.len() == wanted.len()
             && wanted.iter().zip(&incoming).all(|(&i, row)| {
-                let slot = cut.cells[i];
                 row.iter().all(|v| v.is_finite())
-                    && (slot == MISSING
-                        || payload[slot as usize].map(f64::to_bits) == row.map(f64::to_bits))
+                    && cut
+                        .cells
+                        .get(i)
+                        .is_none_or(|slot| payload[slot].map(f64::to_bits) == row.map(f64::to_bits))
             });
         layout.agree(&[u8::from(valid)])?;
         if !valid {
             return Err("invalid cell motion halo".into());
         }
         let local = self.cells.len();
+        let mut remote = Vec::new();
         for (i, [volume_rate, x, y, z]) in wanted.into_iter().zip(incoming) {
-            if cut.cells[i] == MISSING {
-                cut.cells[i] = self.cells.len() as u32;
+            if cut.cells.get(i).is_none() {
+                remote.push(i);
                 self.cells.push(CellMotionRate3 {
                     volume_rate,
                     centroid_velocity: [x, y, z],
                 });
             }
         }
-        cut.exchanged = true;
+        cut.halo = Some((local, Slots::new(&remote, cut.global_cells)));
         Ok([sent, self.cells.len() - local])
     }
 }
@@ -291,6 +318,8 @@ mod tests {
             let partial = PrescribedPolygonRates3::build_owned(&s, &w, &ids, &[extra])?;
             let rates = partial.cells_and_faces();
             assert_eq!(rates.stored_rows(), [ids.len(), incident.len() + 1]);
+            let [cells, faces] = rates.ordinal_bytes();
+            assert!(cells <= 4 * ids.len() && faces <= 4 * (incident.len() + 1));
             assert_eq!(rates.trajectory_digest(), dense.trajectory_digest());
             assert!(rates.cell(stale).is_err());
             for i in 0..8 {
@@ -347,7 +376,10 @@ mod tests {
         }
         let layout = Replay(0, vec![row(0), row(4)]);
         assert_eq!(rates.exchange_cells(plan(), &layout)?, [1, 1]);
-        assert_eq!(rates.cell(g.cell_ref(4)?)?, dense.cell(g.cell_ref(4)?)?);
+        for i in 0..=4 {
+            assert_eq!(rates.cell(g.cell_ref(i)?)?, dense.cell(g.cell_ref(i)?)?);
+        }
+        assert!(rates.ordinal_bytes()[0] <= 4 * 5);
         assert!(rates.cell(g.cell_ref(5)?).is_err());
         assert!(rates.exchange_cells(plan(), &layout).is_err());
         Ok(())

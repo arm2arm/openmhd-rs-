@@ -56,7 +56,7 @@ impl MotionRates3 {
         }
         let i = face.index() as usize;
         let slot = match &self.cut {
-            Some(cut) => *cut.faces.get(i).ok_or(GeometryError3::InvalidLocalIndex)? as usize,
+            Some(cut) => cut.face(i).ok_or(GeometryError3::InvalidLocalIndex)?,
             None => i,
         };
         self.faces
@@ -70,7 +70,7 @@ impl MotionRates3 {
         }
         let i = cell.index() as usize;
         let slot = match &self.cut {
-            Some(cut) => *cut.cells.get(i).ok_or(GeometryError3::InvalidLocalIndex)? as usize,
+            Some(cut) => cut.cell(i).ok_or(GeometryError3::InvalidLocalIndex)?,
             None => i,
         };
         self.cells

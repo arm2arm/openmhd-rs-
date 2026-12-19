@@ -92,6 +92,8 @@ pub struct MovingProfile3 {
     /// Mixed tick cell rates integrated here, sent and imported, then
     /// the number of scalar face rates computed for incidences or fluxes.
     pub motion_rows: Option<[usize; 4]>,
+    /// Cell and face ordinal index payload bytes for the mixed drift.
+    pub motion_index_bytes: Option<[usize; 2]>,
     /// Predictor, exchange, magnetic field and gas closure.
     pub prediction: Duration,
     /// Portion of prediction building potential and cleaning subscriptions.
