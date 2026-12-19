@@ -226,6 +226,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--tight-path and --path-halo need distributed owner proofs".into());
     }
     let args = if tight_path { &args[1..] } else { args };
+    let cap_clock = args.first().is_some_and(|s| s == "--cap-clock");
+    if cap_clock && !stencil_open {
+        return Err("--cap-clock needs --stencil-open".into());
+    }
+    let args = if cap_clock { &args[1..] } else { args };
     let reader = args
         .first()
         .and_then(|s| s.strip_prefix("--restart-reader="))
@@ -478,6 +483,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
             if enabled != (problem != "wave") {
                 return Err("wrong Lloyd closure selection".into());
             }
+            if cap_clock {
+                run.enable_cap_clock()?;
+            }
         }
         Ok(driver)
     };
@@ -696,6 +704,18 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 if let Some([n, own, gas, a, bytes]) = p.opening_rows {
                     if !stencil_open || own > gas || gas > a || a > n {
                         return Err("invalid opening stencil sizes".into());
+                    }
+                    if p.clock_caps_certified.is_some() != cap_clock {
+                        return Err("missing or unexpected opening clock vote".into());
+                    }
+                    if let Some(certified) = p.clock_caps_certified {
+                        if certified && bytes != 0 {
+                            return Err("certified clock received limit blocks".into());
+                        }
+                        eprintln!(
+                            "CAPCLOCK {rank} {step} {} {n} {own} {bytes}",
+                            u8::from(certified)
+                        );
                     }
                     eprintln!("OPENROWS {rank} {step} {n} {own} {gas} {a} {bytes}");
                 }

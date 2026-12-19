@@ -16,6 +16,9 @@ pub struct MovingProfile3 {
     /// Global, owned, gas (with ghosts), potential (with ghosts) and
     /// received clock bytes at the last distributed opening attempt.
     pub opening_rows: Option<[usize; 5]>,
+    /// On a voting reopening, true if all owners certified the caps.
+    /// Clock packet bytes above exclude the fixed-size reduction and agreement.
+    pub clock_caps_certified: Option<bool>,
     /// Reused operator flag, row and transpose entries, remote entries,
     /// remote sources, sent and received coefficients and received bytes.
     /// The subsequent drift has a separate column_exchange counter.
@@ -242,6 +245,7 @@ pub(super) struct Work<'a> {
     pub closing_samples: ClosingSamples,
     pub tight_path: bool,
     pub path_halo: bool,
+    pub cap_clock: bool,
     /// Ordered digest of all producer blocks for on-demand field collection.
     pub field_key: Option<[u8; 32]>,
     /// Expected digest of this rank's subscriptions at the next opening.

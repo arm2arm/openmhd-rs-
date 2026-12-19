@@ -144,6 +144,14 @@ impl Schedule {
     }
 
     fn from_limits(epoch: &Epoch, limits: &[f64], caps: &[f64], width: f64) -> Option<Self> {
+        let bounds = limits
+            .iter()
+            .zip(caps)
+            .map(|(&cfl, &cap)| (CFL_RESERVE_FACTOR * cfl).min(cap));
+        Self::from_bounds(epoch, bounds, width)
+    }
+
+    fn from_bounds(epoch: &Epoch, bounds: impl Iterator<Item = f64>, width: f64) -> Option<Self> {
         let faces = epoch
             .magnetic
             .samples()
@@ -159,14 +167,8 @@ impl Schedule {
             .geometry()
             .cells()
             .iter()
-            .zip(limits)
-            .zip(caps)
-            .map(|((cell, &cfl), &cap)| {
-                (
-                    cell.generator.id.entity(),
-                    (CFL_RESERVE_FACTOR * cfl).min(cap).min(width),
-                )
-            })
+            .zip(bounds)
+            .map(|(cell, bound)| (cell.generator.id.entity(), bound.min(width)))
             .collect::<Vec<_>>();
         let work = parallel::time_bins::dyadic_work(width, MAX_BIN, &cells, &faces).ok()?;
         let bins = work.iter().map(|plan| plan.bin()).collect::<Vec<_>>();

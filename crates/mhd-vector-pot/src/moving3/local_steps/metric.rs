@@ -49,6 +49,8 @@ pub(super) enum LloydFlow<'a> {
 }
 
 pub(super) trait SweepTransport {
+    /// Count ranks reporting malformed inputs or a tighter local CFL bound.
+    fn clock_votes(&self, votes: [i64; 2]) -> [i64; 2];
     // The writer subtracts the delivered packet digests from the producers'
     // contributions. Column zero also counts failed decodes.
     fn sum_lloyd_delivery(&self, local: [i64; 17]) -> [i64; 17];
@@ -101,6 +103,9 @@ pub(super) trait SweepTransport {
 }
 
 impl<L: parallel::reduction::Reductions> SweepTransport for L {
+    fn clock_votes(&self, votes: [i64; 2]) -> [i64; 2] {
+        self.sum_words(votes)
+    }
     fn sum_lloyd_delivery(&self, local: [i64; 17]) -> [i64; 17] {
         self.sum_words(local)
     }
