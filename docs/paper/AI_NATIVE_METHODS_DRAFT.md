@@ -1,85 +1,165 @@
-# OpenMHD-RS: Toward AI-Native Development and Validation of Astrophysical Simulation Software
+# OpenMHD-RS and the limits of evidence in AI-assisted astrophysical software development
 
-**Working manuscript — 17 December 2026**  
-**Lead author:** A. Khalatyan (AIP); coauthors to be confirmed.  
-**Status:** Evidence-led draft, not a claim of completed production readiness.
+**Working manuscript · 19 December 2026 · RAS Techniques and Instruments**
 
-## Abstract (draft)
-Can contemporary AI coding agents contribute to the development, verification, and operation of an astrophysical magnetohydrodynamics solver, and can the resulting workflow provide a reproducible baseline for evaluating future open-weight, self-hosted models? We examine OpenMHD-RS, an independent Rust implementation of vector-potential magnetohydrodynamics on Voronoi meshes. We describe its numerical methods, automated verification and reproducible execution, and the role of agent-accessible documentation and a developing knowledge graph. Repository evidence includes selected periodic 2.5D reference tests, three-dimensional geometry and wave tests, moving-mesh individual-timestep experiments, distributed restart and MPI/Rayon performance studies. In a documented restart benchmark, 96 MPI ranks completed a restarted case in a median 26.09 s, compared with 125.46 s for eight ranks; this is a case-specific result, not a general strong-scaling claim. We propose an auditable evidence model linking agent activity, code revisions, tests, scientific plots and computational resources. The broader goal is to assess where AI-assisted scientific software engineering is reliable, where human validation remains indispensable, and what further experiments are needed for autonomous scientific operation.
+A. Khalatyan, Leibniz Institute for Astrophysics Potsdam (AIP). The author list and contributions await confirmation. This draft has not been submitted.
 
-## 1. Introduction, research question and contributions
-The rapid development of large language models and autonomous coding agents offers new ways to implement, test and maintain scientific software. Yet scientific simulation codes require more than syntactically correct programs: they demand physical fidelity, numerical convergence, conservation, reproducible execution and scalable performance. Astrophysical magnetohydrodynamics is a demanding test of whether AI-assisted development can satisfy these requirements.
+## Abstract
 
-We present OpenMHD-RS, an independent Rust moving-mesh MHD research implementation, as a case study in auditable AI-assisted scientific software engineering. **The initial development described here used frontier hosted models and coding agents, not locally hosted open-weight models.** The reported development setup included OpenAI Astra and Anthropic Claude Opus models; exact version numbers, agent identifiers, relative contributions and run provenance will be added after verification against execution records. The local-model experiments are a **future evaluation objective**, not evidence of how the present code was created.
+What can a public software repository establish about scientific work performed with coding agents? We examine OpenMHD-RS, an independent Rust implementation of vector-potential magnetohydrodynamics on moving Voronoi meshes. We connect a development history to three different tests of reliability. First, a specialized geometric construction allowed a previously stalled magnetic-helix experiment to reach 32³ cells. The final relative magnetic error fell from 7.66% to 0.216% over three resolutions on a separably deforming mesh. Independent oblique waves retained substantial errors despite passing gauge and mean-field checks. Second, distributed replay reduced the median time to resume and finish a small moving-mesh case from 125.46 to 26.09 seconds at a fixed 96 MPI ranks, with identical final checkpoints. Third, the direction of changes in commit counts around two researcher interventions depended on the observation window. These records support specific numerical and computational claims. Estimating the effect of expert guidance or model choice requires additional evidence. We describe a controlled replication study that crosses model deployment with access to a frozen literature and code graph.
 
-Our broader aim is to establish a reusable research platform and benchmark for astrophysical software development. Its versioned tasks, source history, numerical reference tests, scientific outputs, computational resource records and evolving knowledge graph can provide a fixed comparison framework in which open-weight, self-hosted models are subsequently asked to reproduce selected implementations, repairs and simulation workflows. Such comparisons must hold task definitions, tools, budgets and acceptance criteria constant and report both successful and unsuccessful attempts.
+## 1. What can be reconstructed?
 
-The primary contribution is methodological: (i) explicit scientific verification and validation boundaries; (ii) an agent-accessible code, documentation and knowledge architecture; (iii) reproducible HPC execution and restart tests; (iv) traceable provenance linking requirements, code changes, tests and results; and (v) a prospective protocol for evaluating how model capability and resource scale affect reproducibility. Neither the volume of commits nor the presence of passing tests alone proves autonomous authorship or general scientific correctness.
+A successful build can coexist with a poor magnetic solution. A simulation movie can survive after the record of who launched it has been lost. The first problem requires a physical reference, the second a trace linking a request to an execution. We ask three questions about the [OpenMHD-RS record](../../HISTORY.md).
 
-The central research question is therefore two-stage: how reliably can current hosted AI coding systems contribute to a complex astrophysical code under independent scientific validation, and to what extent can future self-hosted open-weight models reproduce comparable results using the same platform and acceptance criteria?
+1. Which scientific claims can a reader check independently of the development conversation?
+2. Which changes in computational work survive comparison at fixed numerical output and resource layout?
+3. How much of the path from an expert decision to a result can the public history identify?
 
-## 2. Numerical framework and scientific testbed
+We use the [16 December graph](../KNOWLEDGE_GRAPH.md) as a fixed sampling frame for development activity. We follow the numerical and performance evidence through the [19 December integration](https://github.com/arm2arm/openmhd-rs-/commit/0acf02198d9d9192ae975f766b146f8eb431e4cf). Each experiment retains its own source revision. The archived results span several executables and cannot be pooled as repeated runs of one solver.
 
-OpenMHD-RS is an independent Rust research implementation of ideal magnetohydrodynamics on Voronoi meshes. Its numerical framework provides a deliberately challenging testbed for AI-assisted scientific software engineering: correctness depends on the interplay of geometric reconstruction, conservative flux exchange, magnetic-field representation, mesh motion and time integration, rather than on the compilation of isolated algorithms. The implementation is not a port of AREPO and should be evaluated against independently specified numerical and physical reference problems.
+## 2. Numerical framework
 
-### 2.1 Conservation laws and magnetic representation
+### 2.1 Moving control volumes and magnetic field
 
-The continuum target is the ideal-MHD system for mass, momentum, total energy and magnetic field. In conventional notation, with gas density ρ, velocity **v**, thermal pressure p, magnetic field **B**, total energy density E and total pressure pₜ = p + |**B**|²/2 (in normalized magnetic units), the fluxes must be consistent with mass transport, momentum flux ρ**v****v** + pₜ I − **B****B**, and energy flux (E+pₜ)**v** − (**v**·**B**)**B**. The solenoidal constraint ∇·**B** = 0 is a separate numerical requirement; small diagnostic divergence is not equivalent to a mathematical guarantee of zero divergence in every discrete configuration.
+The project follows the moving Voronoi approach of [Springel (2010)](https://arxiv.org/abs/0901.4107) and studies the vector-potential formulation of [Springel, Mayer & Pakmor (2026)](https://arxiv.org/abs/2609.35989). The [equation and stencil map](../PAPER_IMPLEMENTATION_SPEC.md) records the source PDF digest, derivations and engineering decisions. The following description applies to the named OpenMHD-RS experiments. The independent implementation makes no claim of equivalence to AREPO.
 
-The code explores a cell-centred vector-potential representation, reconstructing magnetic quantities from a discrete curl while retaining the required mean-field contribution and tracking gauge/cleaning diagnostics. The exact discrete operators, reconstruction and boundary terms must be specified from the implemented reference profile; the continuum identity ∇·(∇×**A**) = 0 must not be presented as proof that the complete evolving discrete scheme preserves divergence to machine precision.
+For a cell $i$ of volume $V_i$, let $U=(\rho,\rho\mathbf v,E)$ contain density, momentum density and total energy density. With permeability one, $E=p/(\gamma-1)+\rho|\mathbf v|^2/2+|\mathbf B|^2/2$ and $p_t=p+|\mathbf B|^2/2$. For a face with outward normal $\mathbf n$, area $S_f$ and normal speed $w_n$, the ideal gas and magnetic stresses enter the moving control-volume balance through
 
-### 2.2 Voronoi geometry, motion and temporal integration
+$$
+\frac{d(V_i U_i)}{dt}=-\sum_f S_f\left[F_n(U,\mathbf B)-w_n U\right]_f,
+\qquad
+F_n=\begin{pmatrix}
+\rho v_n\\
+\rho v_n\mathbf v+p_t\mathbf n-B_n\mathbf B\\
+(E+p_t)v_n-(\mathbf v\cdot\mathbf B) B_n
+\end{pmatrix}.
+$$
 
-Voronoi cells and their shared faces provide the geometric control volumes for conservative exchange. In moving-mesh operation, the face flux depends on the motion of the interface as well as the fluid state. Mesh-generating sites may be regularized using Lloyd-type centroidal corrections, which aim to improve cell quality without replacing the physical conservation and mesh-motion tests. The development also includes individual/dyadic time-bin experiments, where asynchronous cell updates require carefully accounted pending exchanges across changing neighbours. Mesh adaptation, gravity and cosmological coupling are separate integration layers whose correctness must be demonstrated with targeted tests and full coupled problems.
+Here $v_n$ and $B_n$ denote normal components. The numerical face solve supplies one oriented exchange shared with opposite signs by the two cells. Swept volumes must reproduce the change in cell volume. An incorrect face orientation can violate this condition even when the primitive states are uniform.
 
-### 2.3 Verification scope and current limitations
+In the [smooth 3D experiment](../galaxy/M2C_SMOOTH_STEP.md), the magnetic cell average is the prescribed harmonic mean plus the shared-face curl of a cell-centred vector potential. The two-stage scheme transports the potential separately, reconstructs the cleaning scalar and auxiliary velocity, and corrects induction using a screened solve that includes the changing curl operator. The correction leaves extensive total energy fixed. Pressure recovery therefore tests consistency after the field changes. The implementation uses binary64 arithmetic in code units. The periodic cube examples below have $\gamma=5/3$.
 
-The strongest explicitly accepted numerical result in the archived development record is the named fixed/rigid periodic 2.5D M1 reference configuration accepted on 22 November 2026: 214 fresh cases, 58 checks, 238 input identities, 99 boost pairs and eight spatial gates. This acceptance does not establish fully deforming 3D moving-MHD or galaxy-merger correctness. The 16 December knowledge-graph snapshot also records selected 3D geometry and wave checks, including unresolved full-period wave accuracy and substantial magnetic error in specified 8³ tests. Similarly, coupled gas–dark-matter and adaptive cosmological calculations have targeted controls but do not yet constitute a validated production cosmology suite.
+### 2.2 Individual clocks and moving neighbours
 
-For this methods paper, we therefore treat numerical capability as a hierarchy: implemented features; tests that execute and reproduce across layouts; reference cases meeting quantitative acceptance thresholds; and scientifically validated coupled applications. Every figure should identify its level, exact configuration, resolution, diagnostics and provenance. This distinction is essential for assessing whether AI-assisted development produces scientifically trustworthy software rather than merely feature-rich source code.
+The [moving midpoint experiment](../../benchmarks/m4/moving-bins/METHOD.md) uses a separate integration scheme. At synchronization the fluid option predicts cell positions and applies Lloyd centroid corrections, with an optional cap on the change in mesh velocity. Neighbouring timesteps differ by at most a factor of two. At a common evaluation time the solver reconstructs both sides using committed quantities, pending integrals and partial intervals. A face generally follows its faster neighbour. A slow cell accumulates its share and consumes it when due. In a separate plane-constrained control all faces follow the finest clock.
 
-**Primary evidence:** [development history](../../HISTORY.md), [knowledge graph and scientific status](../KNOWLEDGE_GRAPH.md), and their linked acceptance and benchmark records.
+We require the registers to empty at synchronization. The ordinary smooth path checks vertex supports over the interval. A successful construction at the endpoint cannot exclude an intervening change of neighbours. Unsupported events invalidate the trial window. A separate path handles reviewed events. Consequently a restart partway through a window tests more information than the cell averages at synchronization.
 
-## 3. AI-native development methodology
-Describe the human-agent-model loop: research objective → task specification → source and knowledge retrieval → code modification → compilation and unit tests → reference benchmarks → scientific review → commit/provenance record. The initial code-development phase relied on hosted frontier AI systems (reported OpenAI Astra and Anthropic Claude Opus), not on a locally hosted DeepSeek model. Hermes with locally hosted DeepSeek belongs to a distinct prospective operation/replication evaluation unless execution records establish otherwise. Verify exact agent and model names, versions, prompts, tool permissions, execution logs and human interventions before quantitative attribution. The knowledge graph should record requirements, papers, algorithms, commits, tests, configurations, figures and outcomes, with typed edges and immutable identifiers. An agent-vs-agent-plus-graph controlled experiment is proposed, not yet demonstrated.
+## 3. Evidence and expert guidance
 
-## 4. Verification and validation
-Group evidence by numerical claim: fixed/rigid periodic 2.5D reference tests; selected 3D geometry, operators and waves; moving Voronoi meshes with individual clocks; conservation and restart; adaptive gas and gravity. Report test definitions, reference solutions, tolerances, resolutions and failure cases. The README reports a 28-case REANA recovery campaign in which six previously failing checks passed for a specific opt-in method; do not generalise beyond that scope. Comparisons to Athena++ require matched initial conditions, reconstruction, solver settings and error metrics; mark plots as pending audit until located.
+The researcher reports using hosted OpenAI Astra and Anthropic Claude Opus systems during development. Public prompts identify interfaces and requests. They do not establish which model version generated a patch, who proposed an algorithm, or how much scientific review occurred. We therefore assign outcomes to a source revision, configuration and execution. Attribution to an agent additionally requires a session record that joins these objects.
 
-## 5. HPC parallelism and reproducibility
-Explain Rust 2024, Rayon worker teams, MPI spatial ownership and current global mesh-storage constraints. Include strong/weak scaling only with full hardware, problem-size, rank/thread and timing metadata. A repository-described restart experiment reports an eight-rank checkpoint resumed at 96 ranks and a case-specific median reduction from 125.46 s to 26.09 s. This is approximately 4.81× faster for that restart workload, not 12× efficiency or evidence of universal scalability. The README also reports matching checkpoints for serial, eight and 96 ranks in an 8³ Lloyd shear. Reuse repository plots only after tracing their provenance.
+[Figure 1](../../paper/FIGURE_AGENT_WORKFLOW.md) distinguishes this chain from a reported local Hermes and DeepSeek operation trial. We found no verified session-to-run link for that trial in the cited archives. We exclude it from counts of development work.
 
-## 6. Autonomous scientific execution case study
-Proposed Milky Way–Andromeda merger case: reconstruct the exact input physics, initial conditions, code revision, agent transcript, scheduler commands, resources, checkpoints, outputs and independent validation. Until logs and outputs are linked, present this as a reported demonstration requiring archival verification rather than a peer-reviewed production result.
+The [companion analysis](../../paper/AI_ASSISTED_DEVELOPMENT_DRAFT.md) reconstructs 2,657 reachable commits, including 292 merges and 465 commits on the first-parent chain. It uses three timestamped interventions chosen retrospectively. Around the 9 November request to check established numerical formulations, activity changed from 19 to 8 commits in adjacent 12-hour windows and from 19 to 46 commits in adjacent 24-hour windows. Only one first-parent commit precedes the request in either comparison and none follows it. A branch can accumulate work well before integration. This sensitivity rules out interpreting the apparent acceleration as a measured effect of expert steering.
 
-## 7. Development history and knowledge graph
-Construct a milestone graph from HISTORY.md, docs/KNOWLEDGE_GRAPH.md and commit metadata. Each node should link to a commit SHA, agent/human actor when documented, test run, figure and scientific status. Avoid attributing commits to AI solely from author names or commit messages. Quantify development progression only where event logs and definitions are available.
+## 4. Which numerical improvements survived validation?
 
-## 8. Discussion and limitations
-Separate code generation from scientific correctness; benchmark selection bias; incomplete provenance of agent activity; incomplete 3D/cosmological validation; performance limits due to replicated mesh state; costs of test execution; dependence on human scientific judgment. Acknowledge the solver is an independent implementation and is not derived from AREPO source.
+### 4.1 Geometry and the reference configuration
 
-## Figure and evidence register
-| Figure | Claim | Candidate source | Status |
-|---|---|---|---|
-| 1 | Agent–knowledge–code–validation loop | New schematic and execution traces | Schematic ready to design; logs needed |
-| 2 | Development milestones and knowledge graph | HISTORY.md; docs/KNOWLEDGE_GRAPH.md; git log | Audit needed |
-| 3 | Moving mesh, waves and MHD verification | docs/images/moving-clocks-profiles.png; benchmark result pages | Existing examples; scientific scope to audit |
-| 4 | Comparison with Athena++ | Matched reference runs and plotting scripts | Not yet verified |
-| 5 | MPI/Rayon scaling and restart | docs/M3_PARALLEL_RESULTS.md; benchmarks/m3/restart/README.md | Existing documented results; full metadata needed |
-| 6 | Adaptive gas/gravity and cosmological status | benchmarks/m4/adaptation/RESULTS.md; benchmarks/cosmology/coupled-box/RESULTS.md | Partial validation; limitations required |
-| 7 | Agent-run galaxy merger | Agent log, scheduler record, snapshot metadata | Evidence not yet verified |
+The [22 November reference decision](../../tests/reference/m1_final_acceptance/acceptance.json) applies to one process, fixed or rigidly translated periodic cells and two spatial derivatives with three vector components. The accepted configuration uses `bulk-frame-heun-quadratic-v1`, iterative projection, screening 1, `hlld-pressure` and `smooth-extrema`. The campaign recorded 214 fresh cases, 58 checks, 238 input identities, 99 boost pairs and eight spatial ladders. The binary default remained `paper-global-v2`.
 
-## Immediate evidence checklist
-- Extract dated milestones and commit SHAs from repository history.
-- Verify exact benchmark configurations and plot provenance before reproduction.
-- Obtain hosted-model development-agent transcripts, model/version identifiers and human intervention records; separately archive any Hermes/DeepSeek operational trials.
-- Confirm whether the merger run is physically and numerically validated.
-- Define controlled hosted-versus-self-hosted replication tasks, including a separate with/without-knowledge-graph study.
-- Replace placeholders with citations and reproducible experiment identifiers.
+In the [static 3D geometry decision](../../tests/reference/m2a_static_geometry/acceptance.json), the serial half-space oracle covered bounded cuboids and periodic boxes up to 512 cells and 4,063 shared faces. Eleven metrics and 252 independent comparisons were recorded. Of 240 registered pairs, 231 passed the strict comparison. The other nine had certified zero-area contacts. Retaining those exceptions matters when a later implementation uses face identity to transfer pending work.
 
-## Repository sources reviewed for this initial draft
-- [README.md](../../README.md), current main-branch content accessed 17 December 2026.
-- [Parallel results](../M3_PARALLEL_RESULTS.md)
-- [Development history](../../HISTORY.md)
-- [Knowledge graph](../KNOWLEDGE_GRAPH.md)
-- [Restart benchmark](../../benchmarks/m3/restart/README.md)
+### 4.2 A geometric bottleneck and a measurable solution
+
+The [original 512-cell run](../galaxy/M2C_SPATIAL_REFINEMENT.md) exhausted its geometry predicate budget after 207.93 seconds and took no accepted step. For a periodic Cartesian product of generator planes, nearest-site distance separates by axis. Revision [04013e0](https://github.com/arm2arm/openmhd-rs-/commit/04013e0b2e6baed912fa4bee774a0800461540dc) constructs the rectangular cells directly and adds a sparse solve for large swept-volume corrections. On overlapping 27- and 64-cell controls the largest absolute difference in the compared output columns was $6.21\times10^{-17}$ in code units. Agreement with the expensive calculation still left large errors on those small meshes.
+
+The force-free helix of amplitude 0.05 translates at $(1,1/2,-1/4)$ through a periodic unit cube. Its phase is $2\pi(x+y+z-5t/4)$. Each generator plane moves axially, keeping the neighbour sequence fixed. At $t=1/32$ we compare with the analytical field averaged over each actual moving cell, using
+
+$$
+e_1=\frac{\sum_i V_i\left|\mathbf B_i-\langle\mathbf B_{\rm exact}\rangle_i\right|}
+{\sum_i V_i\left|\langle\mathbf B_{\rm exact}\rangle_i\right|}.
+$$
+
+The primary runs double the step count when doubling linear resolution. A further doubling at each resolution tests sensitivity to the timestep. The registered thresholds were a fitted order of at least 1.8 and finest relative error at most 0.1.
+
+<!-- helix -->
+| Planes per axis | Steps | Relative L1 (%) | Half-step L1 (%) | Adjacent order |
+| ---: | ---: | ---: | ---: | ---: |
+| 8 | 16 | 7.65559 | 7.65533 | — |
+| 16 | 32 | 1.03379 | 1.03387 | 2.889 |
+| 32 | 64 | 0.21588 | 0.21591 | 2.260 |
+
+Fitted order over the three primary resolutions was 2.574.
+<!-- helix -->
+
+![Spatial convergence of the translating helix and differences on halving the timestep](../galaxy/results/m2c_spatial/04013e0b2e/convergence.png)
+
+**Figure 2.** The left-hand diagnostic measures error against analytical cell averages. The paired timestep comparison measures the difference between two numerical solutions. [Case records and plotting instructions](../galaxy/M2C_SPATIAL_REFINEMENT.md#reproduce-the-measured-ladder-and-figures).
+
+At 32³ with 64 steps the RMS divergence in code units was 0.00393 for the cell least-squares estimator, 0.01054 for arithmetic face averaging and 0.00765 for limited face reconstruction. The discrete curl does not force any of these independent estimates to vanish.
+
+### 4.3 A control that still fails to establish accuracy
+
+In [deforming 8³ oblique waves](../../tests/reference/m2c_oblique_wave/b01-errors-w92-20261216/README.md), the largest volume-weighted error over three velocity frames was 68.84% of perturbation amplitude for the standing wave and 68.71% for the travelling wave after 92 of 128 windows. Both began at 69.26%. A large error was already present at initialization. The [gauge and mean-field replay](../../tests/reference/m2c_oblique_wave/b01-gauge-w92-20261216/README.md) passed through that point. These tests use a different normalization from the helix. The remaining period and refinement checks are essential to any claim of wave accuracy.
+
+The [28-case blast and vortex campaign](../../benchmarks/m2/c03/RECOVERY.md#drift-28-case-review) recovered six earlier failures with `--projected-initial-v1 --cartesian-drift-hlld-v1` on regular fixed or rigid-rest coordinates. For example, the fixed and rigid 64³ vortex spectrum errors were 0.00142332 and 0.00305937 against a limit of 0.00333395. The [Athena++ CT128 comparison](../../benchmarks/m2/c03/RECOVERY.md#drift-28-case-review) measures differences on a common comparison grid. It supplies a finite-resolution reference with its own discretization error. The original failures remain part of the record. None of these experiments establishes accuracy for arbitrary moving topology, self-gravity or gas and dark matter in an expanding universe.
+
+## 5. What did parallelism change?
+
+### 5.1 Fixed-layout restart comparison
+
+A [two-node restart experiment](../../benchmarks/m3/restart/README.md) begins with an 8³ Lloyd-regularized shear. After two ticks, 128 of 512 cells have pending exchanges. A conventional reader reconstructs the parent and replays the pending work in serial on every rank. The distributed reader verifies the stored state, exchanges the parent and clock data, and replays the pending work on the new Peano–Hilbert partition. The designated reader checks the reconstructed bytes before any rank proceeds. Both versions in this comparison rebuild the entire accepted mesh on each rank.
+
+Each row below gives the MPI ranks × Rayon workers per rank used to write the prefix and to resume. The two prefixes were byte-identical. Each matched pair used consecutive, separate Slurm allocations. The order reversed in the second pair. The designated reader rotated among the last, first and middle ranks. Wall time includes launch, restart, the remaining 14 updates, output and exit. Restore time is the largest sum of restart phase times on one rank. Received traffic sums application counters over all ranks and excludes protocol overhead. Each summary column reports the median of three trials within one row.
+
+<!-- restart -->
+| Prefix | Resume | Replay | Three wall times (s) | Median wall (s) | Restore (s) | Received (MiB) |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| 96 × 1 | 8 × 2 | Serial per rank | 119.802, 122.313, 119.353 | 119.802 | 91.322 | 247.38 |
+| 96 × 1 | 8 × 2 | Distributed | 37.708, 37.658, 37.558 | 37.658 | 9.364 | 285.40 |
+| 8 × 2 | 96 × 1 | Serial per rank | 125.457, 125.836, 118.629 | 125.457 | 104.810 | 1885.77 |
+| 8 × 2 | 96 × 1 | Distributed | 25.803, 26.753, 26.087 | 26.087 | 6.276 | 2193.39 |
+<!-- restart -->
+
+The ratios of median wall times were 3.18 at eight ranks and 4.81 at 96 ranks. Each ratio compares readers at the same resume layout. Distributed replay increased received traffic in both layouts. The three pairs describe these particular allocations and provide little information about performance variability on other machines.
+
+A [follow-up test](../../benchmarks/m3/restart/geometry/README.md) split the clipping and face solves across ranks while still assembling a full parent. In that separate series the median at 96 ranks changed from 25.81 to 24.63 s. Its control allocations differ from those in the table.
+
+All twelve continuations in the table matched their serial trajectory diagnostics and final checkpoint within the same executable. A [separate MPICH series](../../benchmarks/m3/restart/README.md#checks-and-reproducibility) tested continuations on REANA. Compiler and MPI builds can change seals and rounding. Equality across builds was assessed on selected physical quantities, with residual differences retained.
+
+### 5.2 Scaling the advance
+
+The [moving-wave study](../../benchmarks/m4/moving-bins/owners/scaling/README.md) holds a 16³ problem fixed and varies the execution layout. Two nodes with Intel Xeon Gold 6252 processors at 2.10 GHz ran 16 fine ticks across four windows. The fast half of the grid changes at tick 9. The code checks predicted work on each window boundary, changing ownership only at tick 9 for this experiment. Gravity is disabled and the duration is 1/512 in code units.
+
+![Two-node moving-wave advance times and weak efficiency](../../benchmarks/m4/moving-bins/owners/scaling/scaling.png)
+
+**Figure 3.** A serial advance took 50.51 s. Four MPI ranks with eight workers each took 12.36 s (range 12.35–12.39 s), a factor of 4.09. Each MPI point uses the median of three maximum-rank advance times, against a single serial control per size. The corresponding whole-job times were 55.15 and 19.14 s. The [36 MPI trials](../../benchmarks/m4/moving-bins/owners/scaling/README.md#timings-and-memory) matched their respective serial trajectories and checkpoints.
+
+Increasing the cell and core counts together by a factor of eight yielded efficiencies of 14.5% to 36.2%. Geometry, replication and communication limit extrapolation. For example, on the separate irregular 8³ shear with eight ranks, [limiting magnetic gradients on their owners](../../benchmarks/m3/owner-slopes/README.md) reduced drift fits from 49,714 to 27,902. The owner shares limited gradients and reuses a quadratic operator only with matching support and ownership. Elapsed time remained sensitive to execution order. [Tighter trajectory bounds](../../benchmarks/m3/swept-cover/README.md) reduced candidate sites from 158,382 to 52,860 over three reopenings.
+
+In the [trajectory halo experiment](../../benchmarks/m3/trajectory-halo/README.md) at 32³ and eight ranks, the largest search index contained 10,400 of 32,768 sites. That experiment exercised geometry alone. The coupled 8³ run retained all 512 sites on its busiest rank. The application still has global storage for accepted geometry, fluid velocities and synchronized data. A smaller search index alone cannot establish scalable memory use for the full solver.
+
+## 6. Can a simulation be attributed to an agent?
+
+The [isolated encounter](../../benchmarks/galaxy/isolated-merger/README.md) illustrates the difference between reproducing an output and attributing an action. Each progenitor starts with 10,000 isothermal moving Voronoi gas cells constrained to a plane and 10,000 collisionless halo particles moving in three dimensions. The initial separation is 780 kpc. Both gas pressure substeps of 1 Myr run on all cells within each shared 2 Myr gravity step. Two MPI ranks with 48 workers each ran to 7.70 Gyr. Two ranks with 24 workers each continued to 10 Gyr. The two published frame digest lists agree at the shared restart, giving 501 distinct outputs.
+
+![First passage of the two model galaxies at 4.06 Gyr](../images/isolated_merger_20261213/snapshot-203.png)
+
+**Figure 4.** First passage in the [isolated model](../../paper/FIGURE_AGENT_WORKFLOW.md#encounter-evidence). Gas and halo centre separations were 31.75 and 31.34 kpc. The combined proximity and secondary-aperture criteria held from 8.14 Gyr. The aperture test was added after the original stop. Both final separations were below the 1.1 kpc softening scale, so the endpoint cannot resolve the core separation.
+
+The encounter omits magnetic evolution, stars, radiative cooling and vertical gas motion. It provides an idealized example of operational reproducibility. The digest lists alone cannot identify the operator or attest that the published image was generated by a particular agent. The [3D adaptive-cell tests](../../benchmarks/m4/adaptation/RESULTS.md) and [gas and dark matter expansion tests](../../benchmarks/cosmology/coupled-box/RESULTS.md) are distinct. The latter use fixed comoving gas sites, zero magnetic field and one clock. Combining these ingredients into a production cosmological run remains an open problem.
+
+## 7. Prospective replication study
+
+A controlled study could separate the utility of graph access from the choice of model system. We propose crossing two systems (one hosted and one self-hosted) with two retrieval conditions (a dated repository alone or the same repository plus a graph reconstructed at that date). A system contrast combines model weights, serving and tool integration. It cannot isolate the effect of hosting location.
+
+For each task we would freeze the last pre-solution tree, prompt, available literature, tool permissions, hardware allocation, inference and wall-time budgets, and an independent acceptance test. Examples include identifying a mislabeled timing comparison, repairing a periodic seam and resuming a checkpoint after repartitioning. The exposed tasks in this paper can serve as pilots. Scored tasks must be held out, with later history, fixed patches, solutions in documentation and graph edges to future commits removed from both arms. Public training contamination may remain possible.
+
+Before opening the held-out results we would register the task set, replication counts, seeds where supported, allowed interventions and stopping rules. Randomize run order within task and use isolated sessions. Count an attempt as successful only if it meets every frozen scientific check within budget without an unplanned human rescue. Keep timeouts, failed builds and invalid physical states in the denominator. Blind the outcome reviewer to the system and retrieval condition. Report paired differences by task with uncertainty across tasks, as well as time to first valid result, resource cost, retries and expert interventions. This design has yet to be run.
+
+## 8. Discussion
+
+The geometric specialization changed whether a convergence study could be performed. The field errors and coarse controls then determined its scientific scope. The restart experiment used exact same-build replay to separate a change in algorithm from a change in output. The history experiment exposed how branch structure can reverse the apparent direction of progress. Each conclusion depends on a different observable.
+
+The case study selected well-documented results from one project. Missing agent traces, incomplete physical validation and retrospective selection preclude an estimate of autonomous development success. A useful next experiment would compare successful and failed tasks under the same validation budget, with separate records of researcher intervention, queue delay and computation.
+
+## Data and software availability
+
+The [reproduction guide](README.md) links the Git revisions, acceptance decisions, benchmark scripts, archived reductions and checks for the three manuscript tables. The [evidence register](EVIDENCE_AUDIT_2026-12-17.md) distinguishes checks on published records from new simulations. The encounter archive includes frame digests and selected media. Reproducing the raw frame sequence requires the documented rerun. Private session logs and model-serving records are outside the public dataset.
+
+## AI use and author review
+
+The project used coding assistants to implement and test software. Codex also helped prepare this draft, reconcile source records and write the table checks. The figures come from the cited repository experiments. Exact historical model versions and individual contributions remain unverified. The authors must review the numerical interpretations, attribution and disclosure before submission.

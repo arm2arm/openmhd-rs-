@@ -1,37 +1,37 @@
-# Figure proposal: Human–AI simulation and validation workflow
-
-**Status:** manuscript figure source, conceptual workflow. Solid arrows represent intended task/data flow, not proof that the specific Hermes session executed the published merger. The dashed agent-to-run attribution remains unverified.
+# Figure 1. Researcher decisions, computational work and validation
 
 ```mermaid
-flowchart LR
-  R["Researcher\nscientific objective, literature, priorities"] --> H["Hermes agent\nworkflow orchestration"]
-  L["Local AIP LLM\nreported DeepSeek V4.1 Flash"] <--> H
-  H --> G["OpenMHD-RS Git\ncode, prompts, frozen configurations"]
-  G --> E["Execution\nREANA / Newton MPI + Rayon"]
-  E --> V["Validation\nconservation, convergence, restarts, reference tests"]
-  V --> D{"Scientific criteria satisfied?"}
-  D -->|No| R
-  D -->|Yes, within scope| P["Versioned evidence\nresults, hashes, figures"]
-  P --> R
+flowchart TD
+  R["Researcher defines a physical question and acceptance criteria"] --> T["Task and frozen inputs"]
+  T --> A["Coding assistant and researcher"]
+  G["Literature, source map and dated knowledge graph"] --> A
+  A --> S["Reviewed code and run configuration"]
+  S --> J["REANA workflow or Slurm allocation"]
+  J --> O["Measurements, checkpoint and execution record"]
+  O --> V{"Independent checks pass?"}
+  V -->|No| F["Preserve failure and diagnostic"]
+  F --> R
+  V -->|Within tested scope| D["Versioned result and limitations"]
+  D --> R
+  H["Reported Hermes session with a local model"] -.->|Unverified attribution| M["Isolated encounter run"]
+  M --> P["Archived frame digests and selected media"]
 ```
 
-**Caption (draft):** Proposed researcher-in-the-loop architecture for AI-assisted OpenMHD-RS development and execution. A scientist defines the physical task and acceptance criteria; an agent assisted by a locally served language model can prepare source and run configurations; execution and independent numerical checks produce versioned evidence returned for scientific review. The user reports using Hermes and locally hosted DeepSeek V4.1 Flash, but the specific model ID and the agent-to-run linkage require separate log verification. REANA and Newton are supported execution environments, not necessarily both used for every reported run.
+**Caption.** Solid arrows in the upper loop show the proposed workflow. They describe the evidence a reproducible task should generate. The separate dashed arrow marks an unverified relationship. The researcher reported Hermes with a locally served DeepSeek V4.1 Flash model. The archives do not establish its exact version, quantization or role in the encounter. The reported hosted development systems are discussed separately in the [main article](../docs/paper/AI_NATIVE_METHODS_DRAFT.md).
 
-## Figure panel B: measured encounter, not a general MHD merger
+## Encounter evidence
 
-[Published encounter movie: dark matter and moving planar gas Voronoi cells](https://github.com/arm2arm/openmhd-rs-/blob/main/docs/images/isolated_merger_20261213/merger.mp4)
+![Encounter at 4.06 Gyr, with planar gas and three-dimensional collisionless halos](../docs/images/isolated_merger_20261213/snapshot-203.png)
 
-The above is a video link rather than a static embedded image. For the manuscript, extract one frame from the versioned movie or use a repository-native still after checking the media manifest and licensing. Do not label a rendered visualization as a full 3D MHD simulation.
+**Figure 4 source.** The [first-passage still](../docs/images/isolated_merger_20261213/snapshot-203.png) is an existing repository figure at output index 203. It belongs to the [isolated encounter](../benchmarks/galaxy/isolated-merger/README.md), separate from the [collisionless experiment](../docs/images/nbody_merger_100/particles-density-voronoi.png). Each model galaxy has 10,000 isothermal gas cells and 10,000 halo particles. The 780 kpc starting separation and imposed approach velocity describe an idealized bound pair. The gas is planar and uses two fixed 1 Myr pressure substeps per shared 2 Myr gravity step. There are no stars, magnetic fields or cooling network.
 
-- [Published encounter movie](https://github.com/arm2arm/openmhd-rs-/blob/main/docs/images/isolated_merger_20261213/merger.mp4)
-- [Reproduction instructions, parameters, 501 unique snapshots and checks](https://github.com/arm2arm/openmhd-rs-/blob/main/benchmarks/galaxy/isolated-merger/README.md)
-- [3D collisionless merger figure (distinct experiment)](https://github.com/arm2arm/openmhd-rs-/blob/main/docs/images/nbody_merger_100/particles-density-voronoi.png)
+| Segment | Layout | Time interval | Frame records |
+| --- | --- | --- | ---: |
+| [Original run](../tests/reference/isolated_merger/40499f827a/review.json) | 2 MPI ranks × 48 workers | 0–7.70 Gyr | 386 |
+| [Continuation](../tests/reference/isolated_merger/40499f827a/continuation.json) | 2 MPI ranks × 24 workers | 7.70–10 Gyr | 116 |
 
-**Proposed caption (encounter panel):** Exploratory Local Group-scale encounter with two planar moving-Voronoi gas disks and live 3D collisionless halos. Each progenitor contains 10,000 gas cells and 10,000 halo particles. The documented run used two MPI ranks, initially with 48 Rayon workers per rank (96 CPU cores total). This experiment omits magnetic fields, stars, cooling and full 3D gas dynamics. It demonstrates a reproducible exploratory calculation rather than validated Milky Way–Andromeda merger predictions or a measured 96-rank scaling result.
+The two lists share the frame at step 3,850. The [reproduction utility](../benchmarks/galaxy/isolated-merger/reproduce.py) compares a rerun with the 501 unique snapshot digests. The [renderer](../benchmarks/galaxy/isolated-merger/render.py) and [versioned movie](../docs/images/isolated_merger_20261213/merger.mp4) are available separately. The raw snapshot checksums do not authenticate the rendered pixels.
 
-## Evidence needed before publication
+## Evidence needed to remove the dashed edge
 
-1. Hermes session or workflow identifier and timestamp tied to the exact run configuration and source revision.
-2. Local model-serving record establishing the precise DeepSeek model ID and version.
-3. REANA/Slurm receipts, elapsed times, core layout, output hashes, restart comparisons and science verdict.
-4. If claiming scalability, a matched-problem strong/weak-scaling series across core counts and nodes, with efficiency and error bars.
+A redacted session record would need to bind the model identifier and serving configuration, the reviewed source and input digests, the scheduler submission and the resulting output hashes. Preserve any manual launch, intervention or restart. Until those records can be joined, the calculation remains unattributed to an agent.

@@ -100,7 +100,8 @@ developed without AREPO source.
 
 [Illustrated overview](docs/OVERVIEW.md) · [Results](#results-at-a-glance) · [The formalism](#the-formalism) ·
 [Code and execution](#code-and-execution) · [Roadmap](docs/ROADMAP.md) ·
-[Development history](HISTORY.md) · [Knowledge graph](docs/KNOWLEDGE_GRAPH.md)
+[Development history](HISTORY.md) · [Knowledge graph](docs/KNOWLEDGE_GRAPH.md) ·
+[Methods paper and reproducibility checks](docs/paper/README.md)
 
 ![Animated cutaway of a three-dimensional Voronoi mesh with prescribed generator motion](docs/images/mesh_motion_3d_preview/moving_mesh_3d.gif)
 

@@ -1,10 +1,32 @@
-# Evidence audit for AI-native OpenMHD-RS manuscript (17 December 2026)
+# Evidence audit for the OpenMHD-RS methods paper
 
-This register separates documented repository observations from interpretation and future experiments. Sources are paths in this repository; measurements should be reproduced from archived configurations before journal submission.
+**Opened 17 December 2026 · Revised 19 December 2026 UTC**
 
-## Figure 2: Development and knowledge graph
+The [initial register](https://github.com/arm2arm/openmhd-rs-/blob/944b31b11e4a490d3d348a0f1e87644987de730a/docs/paper/EVIDENCE_AUDIT_2026-12-17.md) proposed seven figures. The current [manuscript](AI_NATIVE_METHODS_DRAFT.md) uses four figures and a [supplement](../../paper/AI_ASSISTED_DEVELOPMENT_DRAFT.md). This register distinguishes the archived measurements from the additional analyses performed for the draft.
 
-Source: `docs/KNOWLEDGE_GRAPH.md`, snapshot of main at `06e7300112cfc8618f83dab0951f4be5394245b8` (16 December 2026, 16:47 CET).
+## Correction to the restart comparison
+
+The first draft assigned the serial-replay baseline to the layout that **wrote** the checkpoint. That reverses the interpretation. At a fixed **96 ranks × 1 worker**, the median wall time went from **125.457 s to 26.087 s**. At a fixed **8 ranks × 2 workers**, it went from **119.802 s to 37.658 s**. Each comparison contrasts the two replay algorithms on separate allocations. The prefix was produced on the other layout. The [registered protocol](../../benchmarks/m3/restart/PLAN.md) and [12 continuations](../../benchmarks/m3/restart/README.md#measurements-on-two-nodes) include the allocation order and individual observations.
+
+The paper verifier uses the [restart reader](../../benchmarks/m3/restart/replay.py) to check the Open MPI archive and the separate REANA MPICH controls. It reconstructs the table by resume rank and replay mode and checks the abstract against the labelled 96-rank rows. Restore time excludes the subsequent advance. The follow-up study of [distributed parent reconstruction](../../benchmarks/m3/restart/geometry/README.md) has its own controls and timings.
+
+## Claim and figure register
+
+| Item | Source record | Evidence boundary |
+| --- | --- | --- |
+| Figure 1, proposed agent workflow | [Diagram and attribution rules](../../paper/FIGURE_AGENT_WORKFLOW.md) | No verified link from an individual model session to the encounter |
+| Figure S1, development history | [Graph and generator](../KNOWLEDGE_GRAPH.md) at [06e7300](https://github.com/arm2arm/openmhd-rs-/tree/06e7300112cfc8618f83dab0951f4be5394245b8) | New event counts use Git committer times. Citation edges cannot establish who read a paper |
+| Periodic 2.5D reference | [Decision at 2bdcea0](../../tests/reference/m1_final_acceptance/acceptance.json) | Named iterative profile on fixed or rigidly translating cells only |
+| Static geometry | [Decision at ea6b219](../../tests/reference/m2a_static_geometry/acceptance.json) | Preserve the nine exceptional strict comparisons with certified zero-area contacts |
+| Figure 2, smooth helix | [04013e0 experiments and plotter](../galaxy/M2C_SPATIAL_REFINEMENT.md), [results](../galaxy/results/m2c_spatial/04013e0b2e/results.json) | The paper reducer matches six per-case reductions to the joint receipt and recomputes orders. It does not reintegrate the flow |
+| Oblique wave accuracy | [Error definitions and plots](../../tests/reference/m2c_oblique_wave/b01-errors-w92-20261216/README.md) | Window 92 of 128, errors normalized by perturbation amplitude. Gauge and mean tests cannot certify the field |
+| Athena++ comparison proposed in the original draft | [C03 recovery at bdeda42e1f](../../benchmarks/m2/c03/RECOVERY.md#drift-28-case-review), [frozen limits](../../benchmarks/m2/c03/recovery/selection-drift.json) | Quantitative comparison in section 4.3. No new matched code-to-code figure or general equivalence claim |
+| Figure 3, strong and weak scaling | [92d54e5 two-node measurements](../../benchmarks/m4/moving-bins/owners/scaling/README.md), [replay](../../benchmarks/m4/moving-bins/owners/scaling/replay_scaling.py), [plotter](../../benchmarks/m4/moving-bins/owners/scaling/plot_scaling.py) | 36 MPI trials and two single-run serial controls. Weak efficiency of 14.5–36.2% limits extrapolation |
+| Geometry and magnetic reconstruction | [Lloyd geometry](../../benchmarks/m4/moving-bins/owners/scaling/compact/SCALING.md), [owner gradients](../../benchmarks/m3/owner-slopes/README.md), [reduced search](../../benchmarks/m3/swept-cover/README.md), [trajectory halos](../../benchmarks/m3/trajectory-halo/README.md) | The 16³ Lloyd rebuild fell from 5.612 to 3.816 s and 208.0 to 175.6 MiB on eight ranks. It isolates one rebuild. The 32³ trajectory test measures an index, not full solver memory |
+| Figure 4, isolated encounter | [Experiment and renderer](../../benchmarks/galaxy/isolated-merger/README.md), [original run](../../tests/reference/isolated_merger/40499f827a/review.json), [continuation](../../tests/reference/isolated_merger/40499f827a/continuation.json) | The paper checks 501 unique frame digests including the restart overlap. No fresh evolution, raw-frame replay or simulation-to-image authentication |
+| Adaptive and expanding boxes | [Split and merge results](../../benchmarks/m4/adaptation/RESULTS.md), [two-fluid box](../../benchmarks/cosmology/coupled-box/RESULTS.md) | Separate controls with different physics. No integrated adaptive cosmology qualification |
+
+## Graph inventory
 
 | Metric | 30 Nov | 12 Dec | 16 Dec |
 |---|---:|---:|---:|
@@ -14,35 +36,10 @@ Source: `docs/KNOWLEDGE_GRAPH.md`, snapshot of main at `06e7300112cfc8618f83dab0
 | Works plus named methods | 56 | 74 | 79 |
 | Tracked components | 27 | 37 | 42 |
 
-The graph snapshot distinguishes 69 cited works from ten contextual named methods. The replay reproduced 2,921 selected text files byte for byte. Existing figure assets: `docs/images/knowledge_graph/development_timeline.png`, `knowledge_graph.png`, and `knowledge_graph_evolution.gif`. These are measures of code and literature evolution, **not** direct measures of AI contribution, scientific correctness, or agent autonomy. Do not infer AI authorship from commit frequency.
+The [graph inventory](../KNOWLEDGE_GRAPH.md) distinguishes 69 works cited in repository material from ten contextual named methods. The graph replay matched 2,921 selected text files. These counts describe the source archive.
 
-## Figure 3: Numerical acceptance boundaries
+## Open authorship and reproducibility questions
 
-Source: `HISTORY.md` and its linked M1 acceptance archive. The named fixed/rigid 2.5D M1 reference was accepted on 22 November 2026 after 214 fresh cases, 58 checks, 238 input identities, 99 boost pairs, and eight spatial gates. The default remained `paper-global-v2`. Deforming/full-3D MHD, gravity and galaxy-merger validation were explicitly outside this acceptance boundary. The 16 December knowledge-graph snapshot describes 3D moving-MHD tests with remaining full-period wave-accuracy problems; it reports magnetic errors reaching 68.84% and 68.71% of perturbation amplitude in 8³ tests. The manuscript must retain both the positive acceptance result and these limitations.
+The original drafts report hosted development and local operation as distinct activities. Confirm historical product identifiers, versions and operator roles before attributing any individual change. Obtain permission and redact any session excerpt before release. Missing session evidence can remain missing if the claims are limited to the public software record.
 
-## Figure 5: HPC measurements
-
-Source: `docs/M3_PARALLEL_RESULTS.md` and linked benchmark records.
-
-* Two-node moving-MHD campaign (14 December): 36 MPI trials reproduced serial reference diagnostics and final checkpoint. On a 16³ case, four MPI ranks with eight workers each advanced in 12.36 s versus 50.51 s serial: 4.09× case-specific speedup. Weak efficiency at fixed cells per core was 14.5–36.2%. Figure asset: `benchmarks/m4/moving-bins/owners/scaling/scaling.png`.
-* Restart study (17 December): 8³ Lloyd shear with 128 pending cells. Median full resume time was 125.46 s on eight ranks and 26.09 s on 96 ranks, a 4.81× reduction for the measured configuration. State restoration alone fell from 104.81 s to 6.28 s. All 12 timed runs reproduced serial diagnostics and final bytes. Do not conflate rank-count change with ideal strong scaling: this is a small restart workload with replicated state and different execution layouts.
-* Geometry-only experiment: at 16³ on eight ranks, median maximum-rank Lloyd rebuild time fell from 5.612 to 3.816 s, and maximum process memory from 208.0 to 175.6 MiB. This is **not** full-solver scaling.
-
-## Figure 1 and Figure 7: Agent provenance — evidence required
-
-Collect immutable run identifiers, exact DeepSeek model version and quantization, Hermes version, prompt/tool traces, allowed shell and scheduler operations, human interventions, Git commit IDs, Slurm job IDs, environment, initial conditions, checkpoint hashes, diagnostics and plots. Until available, describe Milky Way–Andromeda execution as a reported case study, not independently established scientific validation.
-
-## Suggested manuscript paragraph: Development as an auditable process
-
-The OpenMHD-RS repository provides an unusually detailed public record of scientific-software evolution. At the frozen 16 December 2026 snapshot, its knowledge-graph pipeline reconstructed 2,657 reachable commits and reproduced 2,921 selected text files byte for byte. Between 30 November and 16 December, tracked Rust source grew from 58,389 to 138,694 lines, while the component inventory expanded from 27 to 42 and the literature-and-method catalogue from 56 to 79 entries. The accompanying timeline, citation network and animated graph make this evolution inspectable. These counts establish the scale and traceability of repository development, but do not by themselves establish how many changes were authored autonomously by an AI agent. Attribution requires linked execution traces, task records and human-review events.
-
-## Suggested manuscript paragraph: Performance with scope
-
-Hybrid MPI/Rayon execution has been tested for both numerical reproducibility and case-specific performance. In a two-node 16³ moving-MHD test, four MPI ranks with eight workers each completed the measured advance in 12.36 s, compared with 50.51 s in serial, while the 36-run campaign reproduced the serial reference outputs. A separate 8³ checkpoint-resume experiment reduced median end-to-end time from 125.46 s on eight ranks to 26.09 s on 96 ranks, with matching final bytes across the timed runs. Neither result establishes general strong scaling for large production problems: global mesh and accepted-state replication remain identified bottlenecks.
-
-## Next audit
-
-1. Link each manuscript figure to source commit, generator script, raw data, machine details and reproducibility command.
-2. Retrieve Hermes run traces before quantifying agent autonomy or validating the merger claim.
-3. Run matched Athena++ comparisons with explicit solver choices, initial conditions, norms and resolution ladders.
-4. Design controlled tasks comparing agent-only and agent-plus-knowledge-graph conditions, with success, time, tool calls, test regressions and human corrections measured.
+The proposed two-by-two evaluation of agent systems and graph access has no outcome data. Freeze the held-out tasks and register the study before scoring them. Author roles, metadata and figure reuse rights need human confirmation before submission.
