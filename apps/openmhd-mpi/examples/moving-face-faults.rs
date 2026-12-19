@@ -36,6 +36,8 @@ enum Fault {
     OpeningGas,
     OpeningPotential,
     OpeningLimit,
+    InvalidClockVote,
+    TighterClockVote,
     OpeningRank,
     OpeningFlow,
     CompactOrder,
@@ -120,7 +122,24 @@ impl<const N: usize> RepeatedRows<N> for Damaged<'_, N> {
 
 impl Reductions for Check<'_> {
     fn sum_words<const N: usize>(&self, local: [i64; N]) -> [i64; N] {
-        self.real.sum_words(local)
+        // In the clock control the first two-word reduction on a fresh
+        // reopening is the CFL decision. Modify a single contribution
+        // before MPI, leaving the other ranks and the actual limits intact.
+        // Require the specific rejection or gather below to confirm that
+        // the intended collective was reached.
+        let mut words = local;
+        if N == 2
+            && self.rank() + 1 == self.ranks().get()
+            && local == [0; N]
+            && matches!(
+                self.fault.get(),
+                Fault::InvalidClockVote | Fault::TighterClockVote
+            )
+        {
+            let fault = self.fault.replace(Fault::None);
+            words[usize::from(fault == Fault::TighterClockVote)] = 1;
+        }
+        self.real.sum_words(words)
     }
     fn maxima<const N: usize>(&self, local: [f64; N]) -> [f64; N] {
         self.real.maxima(local)
@@ -1472,6 +1491,79 @@ fn check(layout: &Check<'_>) -> Result<()> {
     Ok(())
 }
 
+/// One rejecting owner must stop every rank at the same accepted parent.
+/// One conservative veto must restore the original CFL exchange exactly
+/// once. The next windows have to certify their ceilings independently.
+fn check_clock_votes(layout: &Check<'_>) -> Result<()> {
+    let tag = b"clock-vote-faults";
+    let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
+    let mut run = MovingSteps3::from_checkpoint(&serial.checkpoint_bytes(tag)?)?
+        .0
+        .distribute_partitioned_gas(layout, None)?
+        .with_owner_rollback::<true>()?;
+    if !run.enable_owner_slopes()? {
+        return Err("missing owner clock route".into());
+    }
+    run.enable_cap_clock()?;
+    let mut traffic = 0;
+    for tick in 1..=16 {
+        if tick == 5 {
+            let parent = run.checkpoint_bytes(tag)?;
+            let stored = run.accepted_storage().ok_or("missing clock parent")?;
+            layout.fault.set(Fault::InvalidClockVote);
+            let rejected = run.advance().is_err_and(|e| {
+                e.to_string()
+                    .contains("invalid Lloyd opening limit or ceiling")
+            });
+            let changed = layout.fault.replace(Fault::None) == Fault::None;
+            let counts = layout
+                .real
+                .sum_words([i64::from(changed), i64::from(rejected)]);
+            if counts != [1, layout.ranks().get() as i64] {
+                return Err("expected one invalid vote and unanimous rejection".into());
+            }
+            let intact = run.checkpoint_bytes(tag)? == parent
+                && run.accepted_storage() == Some(stored)
+                && run.local_pending_cells() == 0;
+            layout.agree(&[u8::from(intact)])?;
+            if !intact {
+                return Err("invalid vote changed accepted clock".into());
+            }
+            layout.fault.set(Fault::TighterClockVote);
+        }
+        let (step, profile) = run.advance_profiled(None)?;
+        if tick == 5 {
+            let changed = layout.fault.replace(Fault::None) == Fault::None;
+            if layout.real.sum_words([i64::from(changed)]) != [1] {
+                return Err("expected exactly one clock veto".into());
+            }
+        }
+        let expected = matches!(tick, 5 | 9 | 13).then_some(tick != 5);
+        let same_step = step == serial.advance()?;
+        let same_bytes = run.checkpoint_bytes(tag)? == serial.checkpoint_bytes(tag)?;
+        let valid = same_step
+            && same_bytes
+            && profile.clock_caps_certified == expected
+            && match (profile.opening_rows, expected) {
+                (Some([64, own, _, _, bytes]), Some(false)) if own <= 64 => {
+                    traffic = bytes;
+                    bytes == (64 - own) * 8 + (layout.ranks().get() - 1) * 112
+                }
+                (Some([64, _, _, _, 0]), Some(true)) | (None, None) => true,
+                _ => false,
+            };
+        layout.agree(&[u8::from(valid)])?;
+        if !valid {
+            return Err("clock vote, limit traffic or checkpoint changed".into());
+        }
+    }
+    println!(
+        "CLOCKFAULTS {} invalid rollback veto {traffic} recertified 2 checkpoints 16",
+        layout.rank()
+    );
+    Ok(())
+}
+
 fn main() {
     let (u, support) = mpi::initialize_with_threading(Threading::Funneled).expect("MPI");
     let world = u.world();
@@ -1504,6 +1596,7 @@ fn main() {
             | "sparse-setup"
             | "first-ring-keys"
             | "owner-slopes"
+            | "cap-clock"
     ) {
         direct.with_peer_halos()
     } else {
@@ -1542,6 +1635,7 @@ fn main() {
             "sync-rows" => check_synchronized(&layout),
             "owner-close-inputs" if !relays => check_lloyd_close(&layout,ClosingRoute::Inputs),
             "owner-close-curl" if !relays => check_lloyd_close(&layout,ClosingRoute::Curl),
+            "cap-clock" if !relays => check_clock_votes(&layout),
             "owner-slopes" if !relays => check_lloyd_close(&layout,ClosingRoute::OwnerSlopes),
             "first-ring-keys" if !relays => check_lloyd_close(&layout,ClosingRoute::FirstRingKeys),
             "sparse-setup" if !relays => check_lloyd_close(&layout,ClosingRoute::SparseSetup),
@@ -1564,7 +1658,7 @@ fn main() {
             "potential" => check_fits(&layout, true, true),
             "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix, direct owner-close-field, direct owner-close-inputs, direct owner-close-curl, direct owner-close-tensors, direct rank-drift-metrics, direct owner-incidences, direct transport-adjacency, direct sparse-setup, direct first-ring-keys, direct owner-slopes or direct peers".into()),
+            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix, direct owner-close-field, direct owner-close-inputs, direct owner-close-curl, direct owner-close-tensors, direct rank-drift-metrics, direct owner-incidences, direct transport-adjacency, direct sparse-setup, direct first-ring-keys, direct owner-slopes, direct cap-clock or direct peers".into()),
         }
     };
     if let Err(e) = run() {
