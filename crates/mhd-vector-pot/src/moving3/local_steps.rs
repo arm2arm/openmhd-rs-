@@ -156,8 +156,9 @@ impl Schedule {
             .magnetic
             .samples()
             .mesh()
-            .faces()
-            .iter()
+            // Connectivity alone suffices. Requesting the projected face
+            // slice here would materialize every metric on every rank.
+            .face_endpoints()
             .map(|face| [face.left, face.right.expect("periodic MHD face")])
             .collect::<Vec<_>>();
         // Share the limiter and face catalogue with the MPI work forecast.
