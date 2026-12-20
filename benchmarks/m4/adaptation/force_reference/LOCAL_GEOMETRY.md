@@ -62,3 +62,53 @@ but selected a dense transport. The local Lloyd path also needs
 sparse delivery for its restricted projection. The new selector now
 requests both settings, preserving the original routes. No validity
 check or physical threshold changed.
+
+## Matched comparison
+
+The retest on 20 December used the same release executable at
+`6f7f9daa9b` for all modes. Build 7265 checked the identical library
+at `ffc5de085e`, with 1,152 release workspace passes and 10 release
+cases ignored. Build 7282 passed 38 MPI tests including the new
+communication selector. Both passed formatting and strict Clippy.
+The MPI failure was reproduced at 19:26:55 UTC. Independent check
+7290 accepted all seven opening controls at 19:34:13 UTC, 438 s later.
+
+| Job | Mixed blocks | Ranks | Geometry | Elapsed s | Peak rank KiB | Pending transfers |
+| --- | --- | ---: | --- | ---: | ---: | ---: |
+| 7283 | 1 | 1 | serial | 69.17 | 31,788 | 0 |
+| 7286 | 1 | 2 | routed | 72.25 | 180,312 | 8 |
+| 7285 | 1 | 2 | local | 38.11 | 178,472 | 8 |
+| 7288 | 1 | 4 | routed | 72.94 | 182,752 | 20 |
+| 7287 | 1 | 4 | local | 24.38 | 179,596 | 20 |
+| 7292 | 1–4 | 1 | serial | 259.81 | 31,788 | 0 |
+| 7293 | 1–4 | 4 | routed | 268.30 | 183,772 | 88 |
+| 7294 | 1–4 | 4 | local | 83.85 | 180,316 | 88 |
+| 7295 | 2–4 | 2 → 4 | local | 64.08 | 180,024 | 68 |
+
+The four-block ratio is 3.20 against the previous four-rank
+implementation and 3.10 against serial. These are single runs with
+one thread per rank. They compare two implementations of the same
+two-level gas clock and three-level gravity clock. They cannot
+establish a benefit from using individual timesteps. The fine-gravity
+controls 7284 and 7289 took 69.20 s serial and 38.03 s on two ranks.
+Neither gas clocks nor the physical solution changed between routes.
+
+Review 7296 verified exact recovery at 62 cells after three merges
+and a split. The full four-rank runs each received 6,970,504 bytes
+for gravity solves plus 222,720 for kick assembly. These counters
+exclude mesh communication. The last joint defect was 4.34e−18.
+The same three independent divergence errors remain above 1e−10.
+Review 7318 checked the timing and solver archives and rejected a
+truncated checkpoint, a lost owner update and a lost force sample.
+
+## Extended comparison specified after the four blocks
+
+Use the identical mixed-clock executable to repeat the sixteen-block
+interlaced trajectory in serial and with local geometry on two, four
+and eight ranks across two nodes. Resume the two-rank block-one
+checkpoint on eight ranks. Require all scientific trace entries to
+match the previously verified 16-block run, every owner ledger and
+kick to pass, and the final native files to be identical. Measure
+time, memory, gravity traffic and pending migration for each layout.
+Preserve the previous failures and stop on any disagreement. This
+comparison does not test collapse.
