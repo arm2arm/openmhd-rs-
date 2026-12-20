@@ -20,7 +20,7 @@ def stage(raw):
 
 
 def segment(lines, ranks, begin, end):
-    rows = {}
+    owners = []
     rollbacks = {}
     final = {}
     for line in lines:
@@ -42,23 +42,34 @@ def segment(lines, ranks, begin, end):
                     and 0 <= budget <= 1e-10, "gravity summary")
             final[rank] = (pressure, gcl, budget, faces)
         else:
-            require(tag == "OWNER" and len(items) == 10, "owner format")
-            window, tick, due, local, pending, migrated, sent, posted, received = map(int, items[1:])
-            tick = stage(tick)
-            key = window, tick, rank
-            require(begin <= window < end and 1 <= tick <= 4 and key not in rows, "tick identity")
-            require(0 <= local <= due and pending >= 0 and (tick != 4 or pending == 0),
-                    "gas ledger")
-            require(migrated == int(tick == 2) and 0 <= posted <= min(sent, pending)
-                    and received >= 0 and (migrated or sent == received == 0), "migration timing")
-            rows[key] = (due, local, pending, sent, posted, received)
+            owners.append(line)
     require(len(rollbacks) == len(final) == ranks and len(set(final.values())) == 1,
             "collective endpoints")
-    require(len(rows) == (end-begin)*4*ranks, "rank coverage")
+    pressure, gcl, budget, faces = final[0]
+    sizes = {i: 65 - i % 2 for i in range(begin, end)}
+    return dict(**ledger(owners, ranks, sizes), pressure=pressure, gcl=gcl,
+                budget=budget, faces=faces, late_rejections=len(rollbacks))
+
+
+def ledger(lines, ranks, sizes):
+    """Audit the four native events per window against an independent cell census."""
+    rows = {}
+    for line in lines:
+        tag, *items = line.split()
+        require(tag == "OWNER" and len(items) == 10, "owner format")
+        rank, window, tick, due, local, pending, migrated, sent, posted, received = map(int, items)
+        tick = stage(tick)
+        key = window, tick, rank
+        require(0 <= rank < ranks and window in sizes and key not in rows, "tick identity")
+        require(0 <= local <= due and 0 <= pending <= sizes[window]
+                and (tick != 4 or pending == 0), "gas ledger")
+        require(migrated == int(tick == 2) and 0 <= posted <= min(sent, pending)
+                and received >= 0 and (migrated or sent == received == 0), "migration timing")
+        rows[key] = (due, local, pending, sent, posted, received)
+    require(len(rows) == len(sizes)*4*ranks, "rank coverage")
     commits = [0]*ranks
     windows = []
-    for window in range(begin, end):
-        cells = 65 - window % 2
+    for window, cells in sorted(sizes.items()):
         counts = []
         sent = pending = posted = 0
         for tick in range(1, 5):
@@ -67,6 +78,7 @@ def segment(lines, ranks, begin, end):
             require(all(r[0] == due for r in records) and sum(r[1] for r in records) == due,
                     "exactly one commit per due cell")
             require(sum(r[3] for r in records) == sum(r[5] for r in records), "send/receive")
+            require(sum(r[2] for r in records) <= cells, "pending population")
             for rank, record in enumerate(records):
                 commits[rank] += record[1]
             counts.append(due)
@@ -77,9 +89,7 @@ def segment(lines, ranks, begin, end):
                 "two populated clock bins")
         windows.append(dict(window=window, due=counts, pending=pending, sent=sent,
                             sent_pending=posted))
-    pressure, gcl, budget, faces = final[0]
-    return dict(commits=commits, windows=windows, pressure=pressure, gcl=gcl,
-                budget=budget, faces=faces, late_rejections=len(rollbacks))
+    return dict(commits=commits, windows=windows)
 
 
 def inspect(path):
