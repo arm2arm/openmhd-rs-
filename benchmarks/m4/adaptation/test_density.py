@@ -1,6 +1,6 @@
 import unittest
 
-from verify_density import entity, history
+from verify_density import entity, history, pending_coverage
 from verify_owners import ledger
 
 
@@ -22,6 +22,11 @@ def sample():
 
 
 class Density(unittest.TestCase):
+    def test_coverage_is_per_segment(self):
+        segments = {"prefix": {"windows": [{"sent_pending": 0}]},
+                    "restart": {"windows": [{"sent_pending": 1}]}}
+        self.assertEqual(pending_coverage(segments), {"prefix": False, "restart": True})
+
     def test_age_and_divergence(self):
         report = history(sample())
         self.assertEqual(report["counts"], dict(Split=2, Merge=2, Keep=12))

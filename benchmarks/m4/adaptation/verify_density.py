@@ -79,6 +79,12 @@ def history(lines):
                 sum_evolution=math.fsum(b["evolution_energy"] for b in blocks))
 
 
+def pending_coverage(segments):
+    """Keep segment-level misses visible even if both full trajectories moved pending gas."""
+    return {name: sum(w["sent_pending"] for w in item["windows"]) > 0
+            for name, item in segments.items()}
+
+
 def inspect(path):
     reports, digests, records, owners = {}, {}, {}, {}
     jobs = set()
@@ -108,16 +114,19 @@ def inspect(path):
         if ranks:
             sizes = {i: reports[reference]["blocks"][i//4]["cells"]
                      for i in range(begin*4, end*4)}
-            item = ledger(owners[name], ranks, sizes)
-            require(sum(w["sent_pending"] for w in item["windows"]) > 0, "no pending transfers")
-            segments[name] = item
+            segments[name] = ledger(owners[name], ranks, sizes)
     require(segments["direct"]["windows"][:4] == segments["pilot-mpi"]["windows"]
             and segments["direct"]["windows"][32:] == segments["restart"]["windows"],
             "changed rank work")
     for a, b in zip(segments["prefix"]["windows"], segments["direct"]["windows"]):
         require(a["due"] == b["due"] and a["pending"] == b["pending"], "prefix work")
-    return dict(checkpoints=digests, segments=segments, histories=reports)
+    return dict(checkpoints=digests, segments=segments, histories=reports,
+                pending_coverage=pending_coverage(segments))
 
 
 if __name__ == "__main__":
-    print(json.dumps(inspect(Path(sys.argv[1])), indent=2, allow_nan=False))
+    result = inspect(Path(sys.argv[1]))
+    print(json.dumps(result, indent=2, allow_nan=False))
+    missing = [k for k, covered in result["pending_coverage"].items() if not covered]
+    if missing:
+        raise SystemExit("no pending transfers: " + ", ".join(missing))
