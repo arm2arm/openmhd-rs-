@@ -128,14 +128,14 @@ per panel. Each refinement bisects each panel again in both directions.
 A planning pass charges 256 radial sample slots, each cell edge with
 its incidences, 27 image tests per unordered pair including the
 diagonal, every candidate edge pair and all tensor quadrature nodes.
-This is a deterministic work count, not elapsed time. The integration
-pass repeats this search without storing pairs. Reject arithmetic
+The count is deterministic. The integration pass repeats this search
+without storing pairs. Reject arithmetic
 overflow, unrepresentable subdivision and exhausted budgets without
 publishing partial arrays.
 
 ## Initial failure and panel correction
 
-The [protocol](https://github.com/arm2arm/openmhd-rs-/blob/5636ac16/benchmarks/m4/adaptation/force_reference/SHORT_GAS.md)
+The [protocol](https://github.com/arm2arm/openmhd-rs-/blob/5636ac16cb79a3b5833a4653c21e26f59dd43380/benchmarks/m4/adaptation/force_reference/SHORT_GAS.md)
 preceded implementation. Job 7662 at `38c1ed82` passed six checks.
 The three-cell uniform partition failed. Its maximum acceleration
 was 1.7542248569e−5 against 2e−6 and the absolute binding difference
@@ -150,3 +150,111 @@ on that plane. Also bisect the varying edge whenever the change in
 its signed plane distance exceeds 1.25 times the sum of the minimum
 absolute distance and twice the first knot. Keep the same shape,
 budgets, levels, order and acceptance limits.
+
+## Measurements on nnewl2, 20 December 2026 UTC
+
+The [records](short_gas.json) include the initial failure, Git
+revisions, log digests, work and floating-point outputs. One staging
+transfer stopped before submission. A new copy passed compile
+preflight 7655. The corrected calculation at `10e01e18` used the same
+split and controls. The following absolute differences use the
+normalized shell rule for each periodic cube pair.
+
+| Masses | Refinement | Work | Energy | Energy error | Max potential error | Max acceleration |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Uniform | 0 | 6,354,316 | −0.572401054122909 | 4.66e−15 | 1.22e−15 | 6.03e−17 |
+| Uniform | 1 | 25,219,468 | −0.572401054122911 | 7.11e−15 | 1.78e−15 | 3.55e−17 |
+| Unequal | 0 | 6,354,316 | −0.106988823533020 | 1.14e−14 | 3.27e−14 | 3.87e−17 |
+| Unequal | 1 | 25,219,468 | −0.106988823533033 | 1.61e−15 | 2.00e−15 | 1.32e−17 |
+
+The uniform continuum target is about −0.572401054122907. The old
+depth-2 sampling error was 0.2565162639612013. Small differences
+between levels near floating-point precision do not establish an
+asymptotic convergence rate. On a single volume-eight cell with mass
+eight the energy was −0.5724010541229061. The call took 2,227,699
+work units, rejected one fewer, rejected overflowing binding and
+repeated exactly at its original budget.
+
+The refined unit-mass force from the single +x image was
+0.06182787594246673. Its centered energy derivative with respect to
+the neighbor separation differed by 2.22e−13. This independent
+nonzero check fixes the sign that the periodic reflection hides.
+
+The non-cubic partition uses the first three sites of the jittered
+eight-site fixture, amplitude 0.043. At unit density the additional
+plane splits reduced the maximum acceleration to 1.18e−13 and the
+absolute energy error to 4.95e−13. Work rose from 44,986,202 to
+83,417,306. With masses 0.31, 0.61, 0.39 the maximum acceleration
+was 5.881e−4.
+A common shift by (2.25, −0.5, −1.25) changed any acceleration
+component, potential or energy by at most 6.60e−17. The refined
+calculation took 332,576,090 units and changed those quantities
+by at most 5.76e−14. Differencing in the second mass with ±1e−5
+gave a potential discrepancy of 3.22e−14. The mass-weighted
+force and half-potential energy checks closed within 2e−11.
+Job 7664 ran all seven checks, including three selected separately
+from the ordinary suite, in 182.81 s after compilation.
+
+The [independent audit](test_short_gas.py) integrates the two spline
+polynomials directly. Its order-k radial moment at spline radius s is
+384 (1−2^(−k−4)) s^k / [(k+3)(k+4)(k+5)(k+6)]. For the Gaussian
+use the recurrence for ∫₀⁴ t^n exp(−t²) dt. This also supplies the
+nonzero force on each differing axis for single edge and corner
+images, −(B₁−B₂)/4 and −B₂/8, respectively.
+The four closed moments B₀…B₃ are −0.1431002635307268,
+−0.010123937438391812, −0.0008033632309662425 and
+−0.00006798740470649986. Over all four images the maximum absolute
+potential and force-component differences were 4.47e−14 and 1.12e−12
+at base, then 2.78e−16 and 1.21e−14 refined. Slurm job 7715 passed
+the gas and cross archive checks, two tests each, including rejection
+of missing and changed records.
+
+Job 7692 passed formatting, strict release Clippy for cosmology and
+the full workspace, 72 active cosmology tests and 1,172 active
+workspace tests. The workspace skipped 14 tests by default, including
+the three large gas tests selected in 7664. The separately selected
+direct ladder in 7692 reproduced the earlier errors at all three
+depths. Both jobs used a private copy of the previous cross-force
+build cache and checked their source trees against the staged archive.
+
+## Scope
+
+These measurements resolve the fixed-volume discrepancy on the
+registered geometries. The analytic shell comparisons are binary64
+cross-checks without certified rounding bounds. The plane and edge
+panels depend on geometry, so a change of subdivision under motion
+can also change the quadrature error. The rigid derivative excludes
+deformation, density changes and transport. No particle term, long
+force, remapping rule, timestep or default changed.
+
+The serial reference enumerates all unordered cell pairs. Even three
+irregular cells required hundreds of millions of integration nodes
+at the finer level. That cost rules out treating this implementation
+as a production short-force solver. It can supply static comparisons
+for faster methods at the measured scales.
+
+## Reproduction
+
+Use Rust 1.85.1 with the locked workspace. Reserve five cores and
+18 GiB for one Rust job at a time. Source archives cover the workspace
+manifests, locked inputs and test fixtures used in the verification.
+The two Python checks need one core and 1 GiB. Keep their pinned
+JSON inputs beside the scripts.
+
+```sh
+export RUST_TEST_THREADS=5 CARGO_BUILD_JOBS=5 RAYON_NUM_THREADS=1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+cargo fmt --all -- --check
+cargo check --release --locked -p cosmology --lib
+cargo test --release --locked -p cosmology --lib -- \
+    mesh::volume::tests::short::gas mesh::volume::short_gas \
+    --nocapture --include-ignored
+cargo clippy --release --locked -p cosmology --lib --tests --no-deps -- -D warnings
+cargo test --release --locked -p cosmology --lib --no-fail-fast
+cargo test --release --locked -p cosmology --lib \
+    mesh::volume::tests::short::octant_sampling_ladder -- --ignored --nocapture
+cargo test --release --locked --workspace --no-fail-fast
+cargo clippy --release --locked --workspace --all-targets --all-features --no-deps -- -D warnings
+python3 -B benchmarks/m4/adaptation/force_reference/test_short_cross.py -v
+python3 -B benchmarks/m4/adaptation/force_reference/test_short_gas.py -v
+```
