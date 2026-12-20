@@ -100,6 +100,17 @@ median paired change of −1.0% and +0.9%. Each comparison used
 one allocation per layout. See [the six rounds](paper/paired-times.svg)
 for their spread.
 
+## Indexing the motion rates a rank needs
+
+In [six mixed-clock restarts](../benchmarks/m3/motion-indices/README.md)
+the ranks retained the same motion rows and used the same flux producers
+as the preceding build. The largest heap payload for lookup arrays at
+8³ and eight ranks fell from 18,292 to 1,272 bytes over the 14 updates.
+Each index can use at most four bytes per stored row. A complete
+range has implicit indices. Both timestep settings produced the same
+size maxima and the same final bytes as serial. The measurement
+excludes geometry, rates, temporary arrays and allocation overhead.
+
 ## Moving MHD on two nodes
 
 In the [14 December Slurm campaign](../benchmarks/m4/moving-bins/owners/scaling/README.md),

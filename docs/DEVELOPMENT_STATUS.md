@@ -50,6 +50,10 @@ of earlier revisions, owner slopes alone changed paired median advance
 time by −1.9% on four ranks and +2.1% on eight. The tighter search
 shortened all twelve comparisons with owner slopes. The distributed
 catalogue and inter-node qualification remain open.
+The [motion index comparison](../benchmarks/m3/motion-indices/README.md)
+measured 93.05% less heap payload for cell and face lookups at 8³
+on eight ranks. The measurement excludes the geometry itself and
+cannot predict the reduction in peak process memory.
 See also the [M5 methods and limitations register](CORE_SOLVER_LIMITS.md).
 The [constant-gauge and magnetic-mean review](../tests/reference/m2c_oblique_wave/b01-gauge-w92-20261216/README.md)
 covers 552 frame windows through 71.875% of the period. The [moving-cell comparison](../benchmarks/m4/moving-bins/owners/scaling/evolved/README.md)
