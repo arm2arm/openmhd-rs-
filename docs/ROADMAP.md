@@ -841,6 +841,12 @@ The existing collisionless merger starts from two assembled galaxies in isolated
   Peano–Hilbert ownership distributes reciprocal octree jobs over
   96 ranks. A separate FFT on rank zero supplies the long force.
 - [ ] Distribute storage and FFT work beyond the small synchronized 3D pilot.
+  The [four-rank slab solve](../benchmarks/cosmology/treepm/SLABS.md)
+  reproduced the rank-zero PM path byte for byte with 64³ particles
+  and a 128³ force mesh. Each rank owned a quarter of the grid per
+  phase. The median full step took 15.0% longer. The tree catalogue,
+  reduced short field and parts of the adaptive gas state remain
+  replicated. Distributed evolving storage and scaling remain open.
 - [ ] Verify on the matched 3D cosmological initial conditions.
   Require convergence in opening angle, local and coarse time limits,
   PM resolution and softening separately.
