@@ -141,3 +141,40 @@ To reproduce the rejected restart, use the same prefix with
 `serial` and `owner-density-live8-single3-mixed-four`. Require the
 wrong-assignment error and an absent destination. Independently built
 executables carry their own fingerprints in native checkpoint bytes.
+
+## Full sixteen-block check
+
+The mixed schedule continued to block 16 on the same executable.
+A two-rank checkpoint at block 1 seeded an eight-rank continuation
+on two nodes. Independent review 7291 matched all density and fit rows
+to the earlier interlaced schedule and compared the native files
+byte for byte. All three endpoints have 72 cells after 3 merges, 11
+splits and 2 unchanged blocks. The last mass edit occurred at index
+13. The final joint defect is 5.20e−18.
+
+| Slurm job | Blocks run | Seconds | Peak rank KiB | Peak held rows | Pending transfers |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 7246 serial | 1–16 | 1159.73 | 34,192 | 0 | 0 |
+| 7247 four ranks | 1–16 | 1182.04 | 188,004 | 68 | 516 |
+| 7248 two → eight ranks | 2–16 | 1114.38 | 192,140 | 34 | 928 |
+
+Gravity exchanges received 30,934,592 and 49,516,808 bytes, respectively,
+plus 917,880 and 2,372,160 bytes for kick assembly. The restart
+time excludes block 1. Cell least-squares, arithmetic-face and
+limited-face divergence peaks rose to 0.01433, 0.02185 and 0.02124.
+The 1e−10 tests still fail. This comparison checks the distributed
+schedule and restart at fixed scale factor. It does not qualify collapse.
+
+[Recorded ranks and native states](../../../../tests/reference/m4_adaptation/adc73aac3a/mixed16.zip)
+can be verified with the same environment and earlier two-rank prefix.
+Run each evolution on its own allocation after the four-block checks.
+
+```sh
+"$exe" serial new owner-density-live8-pair3-mixed-end "$out/serial16"
+mpiexec -n 4 "$exe" 1 new owner-density-slabs-live8-pair3-mixed-end "$out/direct16"
+mpiexec -n 8 "$exe" 1 "$out/prefix" owner-density-slabs-live8-pair3-mixed-end "$out/resumed16"
+cmp "$out/serial16" "$out/direct16"
+cmp "$out/serial16" "$out/resumed16"
+python3 -B "$d/test_held_trajectory.py" -v
+python3 -B "$d/test_held_trajectory.py" --report
+```

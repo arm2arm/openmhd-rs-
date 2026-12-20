@@ -20,6 +20,10 @@ fn potentials(p: Vec3) -> [f64; 4] {
 }
 
 fn fixture(n: u64, affine: bool, reverse: bool) -> Result<MovingSteps3> {
+    sample(n, affine, reverse, false, DT)
+}
+
+fn sample(n: u64, affine: bool, reverse: bool, jitter: bool, width: f64) -> Result<MovingSteps3> {
     let d = Domain3 {
         anchor: [0.; 3],
         width: [n as f64 / 4.; 3],
@@ -32,6 +36,14 @@ fn fixture(n: u64, affine: bool, reverse: bool) -> Result<MovingSteps3> {
             winding: Image3::ZERO,
         })
         .collect::<Vec<_>>();
+    if jitter {
+        // Use the same irregular 4³ sites as the live adaptive benchmark.
+        for (i, site) in sites.iter_mut().enumerate() {
+            for (k, x) in site.position.iter_mut().enumerate() {
+                *x += 0.027 * (123.456 * (i as f64 + 1.) + 34.567 * k as f64).sin();
+            }
+        }
+    }
     if reverse {
         sites.reverse();
     }
@@ -75,9 +87,16 @@ fn fixture(n: u64, affine: bool, reverse: bool) -> Result<MovingSteps3> {
         .geometry()
         .cells()
         .iter()
-        .map(|c| if c.generator.id == id(0) { DT / 2. } else { DT })
+        .map(|c| {
+            if c.generator.id == id(0) {
+                width / 2.
+            } else {
+                width
+            }
+        })
         .collect();
-    MovingSteps3::new(sim, MeshMotion3::Prescribed, DT, DT, 100_000)?.with_cell_step_caps(caps)
+    MovingSteps3::new(sim, MeshMotion3::Prescribed, width, width, 100_000)?
+        .with_cell_step_caps(caps)
 }
 
 fn split(target: u64) -> impl Fn(&CellGeometry3, &CellState3, &Primitive) -> CellAction3 {
@@ -152,6 +171,81 @@ fn owner_kdk_block_reuses_fields_and_restores_the_post_split_parent() -> Result<
         assert!(a.events.iter().map(|e| &e.tick).eq(b.events.iter()));
     }
     assert_eq!(gas.checkpoint_bytes(&[])?, reference.checkpoint_bytes(&[])?);
+    Ok(())
+}
+
+#[test]
+fn local_lloyd_gravity_preserves_the_parent_at_a_non_simple_vertex() -> Result<()> {
+    let layout = parallel::layout::LocalLayout(std::num::NonZeroUsize::new(2).unwrap());
+    let mut solver = fixture(4, false, false)?;
+    solver.motion = MeshMotion3::Fluid(LloydConfig3 {
+        iterations: 1,
+        sound_speed_fraction: Some(0.1),
+    });
+    let mut gas = AdaptiveSteps3::new(solver, 12, 7)?;
+    assert_eq!(gas.adapt_with(1, split(0))?.len(), 1);
+    let start = gas.checkpoint_bytes(b"edited")?;
+    let error = gas
+        .advance_kdk_block_with_local_geometry(DT, 0, &layout, true, |s, i| {
+            assert_eq!(i, 0);
+            Ok(vec![[0.25, s.time(), -0.5]; s.cells().len()])
+        })
+        .unwrap_err();
+    assert!(
+        matches!(
+            error.downcast_ref::<GeometryError3>(),
+            Some(GeometryError3::InvalidTopology(
+                "non-simple moving periodic vertex"
+            ))
+        ),
+        "{error}"
+    );
+    assert_eq!(gas.checkpoint_bytes(b"edited")?, start);
+    Ok(())
+}
+
+#[test]
+fn local_lloyd_gravity_retries_after_the_last_force_and_matches_serial() -> Result<()> {
+    let layout = parallel::layout::LocalLayout(std::num::NonZeroUsize::new(2).unwrap());
+    const WIDTH: f64 = 1. / 1_048_576.;
+    let mut solver = sample(4, false, false, true, WIDTH)?;
+    solver.motion = MeshMotion3::Fluid(LloydConfig3 {
+        iterations: 1,
+        sound_speed_fraction: Some(0.1),
+    });
+    let mut gas = AdaptiveSteps3::new(solver, 12, 7)?;
+    assert_eq!(gas.adapt_with(1, split(0))?.len(), 1);
+    let start = gas.checkpoint_bytes(b"edited")?;
+    let (mut reference, _) = AdaptiveSteps3::from_checkpoint(&start)?;
+    let force = |s: &PeriodicMhd3, tick: u32| -> Result<Vec<Vec3>> {
+        assert_eq!(s.time(), f64::from(tick) * WIDTH);
+        Ok(vec![[0.25, s.time(), -0.5]; s.cells().len()])
+    };
+    let rejected = gas.advance_kdk_block_with_local_geometry(WIDTH, 0, &layout, true, |s, i| {
+        if i == 1 {
+            return Err("unavailable closing force".into());
+        }
+        force(s, i)
+    });
+    let error = rejected.unwrap_err();
+    assert!(error.to_string().contains("closing force"), "{error}");
+    assert_eq!(gas.checkpoint_bytes(b"edited")?, start);
+    let expected = reference.advance_kdk_block(WIDTH, 0, force)?;
+    let reports = gas.advance_kdk_block_with_local_geometry(WIDTH, 0, &layout, true, force)?;
+    assert_eq!(reports.len(), 1);
+    assert_eq!(reports[0].opening, expected[0].opening);
+    assert_eq!(reports[0].closing, expected[0].closing);
+    assert!(
+        reports[0]
+            .events
+            .iter()
+            .map(|e| &e.tick)
+            .eq(expected[0].events.iter())
+    );
+    assert_eq!(
+        gas.checkpoint_bytes(b"edited")?,
+        reference.checkpoint_bytes(b"edited")?
+    );
     Ok(())
 }
 

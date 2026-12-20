@@ -106,6 +106,24 @@ fn boxes_match_separable_integrals_including_wraps_and_self_images() {
 }
 
 #[test]
+fn unpaired_binding_rejects_an_overflowing_zero_mode_and_recovers() {
+    let g = geometry(2, 0., [0.; 3]);
+    let pm = ParticleMesh::new(4, 2.).unwrap();
+    let map = pm.volume_cic(&g, 100_000).unwrap();
+    let l = mhd_parallel::layout::LocalLayout(std::num::NonZeroUsize::MIN);
+    // Each mass and the uniform density are finite. The zero-mode
+    // norm overflows before multiplication by the zero Green function.
+    let huge = [2.0e153; 8];
+    assert!(map.energy(&g, &huge, &[], 1.).is_err());
+    assert!(map.distributed_binding(&l, &g, &huge, &[], 1.).is_err());
+    let m = [0.25; 8];
+    let e = map.energy(&g, &m, &[], 1.).unwrap();
+    let (a, _) = map.distributed_binding(&l, &g, &m, &[], 1.).unwrap();
+    assert_eq!(a.deposited.to_bits(), e.deposited.to_bits());
+    assert_eq!(a.particle_diagonal.to_bits(), e.particle_diagonal.to_bits());
+}
+
+#[test]
 fn uniform_irregular_gas_creates_no_field_or_artificial_binding() {
     let g = geometry(2, 0.08, [0.461, 0.24, 0.59]);
     let mesh = ParticleMesh::new(7, 2.).unwrap();
@@ -364,4 +382,45 @@ fn separate_sources_sum_to_the_joint_field_at_a_shifted_origin() {
     assert!(rows.interactions(&g, &invalid, &dm, f64::NAN).is_err());
     invalid[3] = 0.;
     assert!(rows.interactions(&g, &invalid, &dm, 0.7).is_err());
+}
+
+#[test]
+fn binding_on_small_periodic_grids() {
+    let g = geometry(2, 0.038, [0.25, 0.38, 0.51]);
+    let particles = dm();
+    let m = [0.31, 0.61, 0.39, 0.41, 0.73, 0.35, 0.1, 0.33];
+    let l = mhd_parallel::layout::LocalLayout(std::num::NonZeroUsize::MIN);
+    for n in [3, 4, 5, 8, 11] {
+        let pm = ParticleMesh::new(n, 2.).unwrap();
+        let assignment = || pm.volume_cic_at(&g, [0.076, -0.83, 0.22], 100_000).unwrap();
+        for map in [
+            assignment(),
+            assignment().with_interlaced_band((n - 1) / 2).unwrap(),
+        ] {
+            for p in [&particles[..], &particles[..1], &particles[..0]] {
+                let reference = map.energy(&g, &m, p, 1.3).unwrap();
+                let (binding, work) = map.distributed_binding(&l, &g, &m, p, 1.3).unwrap();
+                assert_eq!(binding.deposited.to_bits(), reference.deposited.to_bits());
+                assert_eq!(
+                    binding.particle_diagonal.to_bits(),
+                    reference.particle_diagonal.to_bits()
+                );
+                assert_eq!(
+                    binding.binding(),
+                    reference.deposited - reference.particle_diagonal
+                );
+                assert_eq!(work.sources, m.len() + p.len());
+                assert_eq!(work.sampled_nodes, n.min(5).pow(3));
+                assert_eq!(work.fft_lines, 6 * n * n);
+            }
+            assert!(
+                map.distributed_binding(&l, &g, &m[1..], &particles, 1.3)
+                    .is_err()
+            );
+            assert!(
+                map.distributed_binding(&l, &g, &m, &particles, f64::NAN)
+                    .is_err()
+            );
+        }
+    }
 }

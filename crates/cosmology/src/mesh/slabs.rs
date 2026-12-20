@@ -1,6 +1,7 @@
 //! Distributed 3-D PM long force. Only the small plane directory is shared.
 //! The caller owns disjoint source rows in rank-major order. MPI is called
 //! only from the calling thread, never inside a rank's Rayon team.
+mod binding;
 mod exchange;
 mod grid;
 mod rows;
@@ -13,6 +14,8 @@ use mhd_parallel::{layout::Layout, reduction::Reductions};
 use std::ops::Range;
 
 type Result<T> = std::result::Result<T, String>;
+pub use binding::SlabBinding;
+
 type Entry = (usize, f64);
 
 /// Logical counts for this rank. Staging buffers and the process high-water
@@ -149,6 +152,30 @@ impl ParticleMesh {
         gravity: f64,
         sources: Sources<'_>,
     ) -> Result<(Vec<Vec3>, SlabWork)> {
+        let (exchange, scale) = self.slab_plan(l, gravity, &sources, b"pm-slabs-v1")?;
+        let z = Cut::new(self.side, l, false);
+        let y = Cut::new(self.side, l, sources.transfer.pair.is_some());
+        // The inverse x cut has the same directory as the forward z cut.
+        let input = sources.deposit(&exchange, &z)?;
+        let field = self.slab_grid(&exchange, &z, &y, input, &sources.transfer, scale)?;
+        let (values, sampled_nodes) = sources.sample(&exchange, &z, &field)?;
+        let work = SlabWork {
+            sources: values.len(),
+            deposited_nodes: z.len(),
+            spectral_nodes: y.len(),
+            inverse_nodes: z.len(),
+            sampled_nodes,
+            fft_lines: (2 * z.len() + y.len() + 3 * (y.len() + 2 * z.len())) / self.side,
+        };
+        Ok((values, work))
+    }
+    fn slab_plan<'l, L: Reductions>(
+        &self,
+        l: &'l L,
+        gravity: f64,
+        sources: &Sources<'_>,
+        label: &[u8],
+    ) -> Result<(exchange::Route<'l, L>, f64)> {
         let mut key = Encoder::new();
         key.usize(self.side);
         key.float(self.box_length);
@@ -165,7 +192,7 @@ impl ParticleMesh {
                 key.float(w);
             }
         }
-        let generation = digest(&[b"pm-slabs-v1", &key.finish()]);
+        let generation = digest(&[label, &key.finish()]);
         l.agree(&generation)?;
         if self.planar {
             return Err("PM slabs require a three-dimensional mesh".into());
@@ -176,21 +203,7 @@ impl ParticleMesh {
         )
         .map_err(|e| e.to_string())?;
         let exchange = exchange::Route::new(l, generation);
-        let z = Cut::new(self.side, l, false);
-        let y = Cut::new(self.side, l, sources.transfer.pair.is_some());
-        // The inverse x cut has the same directory as the forward z cut.
-        let input = sources.deposit(&exchange, &z)?;
-        let field = self.slab_grid(&exchange, &z, &y, input, &sources.transfer, scale)?;
-        let (values, sampled_nodes) = sources.sample(&exchange, &z, &field)?;
-        let work = SlabWork {
-            sources: values.len(),
-            deposited_nodes: z.len(),
-            spectral_nodes: y.len(),
-            inverse_nodes: z.len(),
-            sampled_nodes,
-            fft_lines: (2 * z.len() + y.len() + 3 * (y.len() + 2 * z.len())) / self.side,
-        };
-        Ok((values, work))
+        Ok((exchange, scale))
     }
 }
 

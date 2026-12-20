@@ -77,9 +77,23 @@ pub(super) fn transpose<L: Reductions>(
     field: Vec<Complex64>,
     inverse: Option<usize>,
 ) -> Result<Vec<Complex64>> {
+    let phase = inverse.map_or(3, |i| 4 + i as u8);
+    transpose_block(route, from, to, field, inverse.is_some(), phase)
+}
+
+/// A second forward-order transpose restores ZYX ordering for energy.
+/// Keep a distinct phase from the initial FFT transpose, even on equal cuts.
+pub(super) fn transpose_block<L: Reductions>(
+    route: &Route<'_, L>,
+    from: &Cut,
+    to: &Cut,
+    field: Vec<Complex64>,
+    inverse: bool,
+    phase: u8,
+) -> Result<Vec<Complex64>> {
     let n = from.n;
     let at = |local, other, k| {
-        if inverse.is_some() {
+        if inverse {
             (local * n + k) * n + other
         } else {
             (local * n + other) * n + k
@@ -97,7 +111,7 @@ pub(super) fn transpose<L: Reductions>(
         }
     }
     drop(field);
-    let incoming = route.send(inverse.map_or(3, |i| 4 + i as u8), out)?;
+    let incoming = route.send(phase, out)?;
     joined(
         route.layout,
         (|| {
