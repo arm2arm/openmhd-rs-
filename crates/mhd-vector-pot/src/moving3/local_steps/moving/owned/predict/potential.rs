@@ -151,9 +151,46 @@ pub(super) struct PeerGraph<'a> {
     op: &'a SharedFaceCurl3,
     owners: &'a [usize],
     gas: &'a RowRoutes,
-    rings: Option<Vec<(u8, &'a [usize])>>,
-    targets: Vec<u64>,
-    next: Vec<u64>,
+    depth: Option<u8>,
+}
+
+fn union<const C: usize>(row: &mut [u64; C], bits: [u64; C]) {
+    for (entry, add) in row.iter_mut().zip(bits) {
+        *entry |= add;
+    }
+}
+
+fn propagate<'a, const C: usize>(
+    depth: u8,
+    rows: &mut [[u64; C]],
+    scratch: &mut [[u64; C]],
+    ring: impl Fn(usize) -> Option<(u8, &'a [usize])>,
+    seed: impl Fn(usize) -> [u64; C],
+) -> std::result::Result<(), String> {
+    // A centre joins at its own radius. Each round reads only
+    // the preceding round. End in rows at either depth (2 or 3).
+    for remaining in (1..=depth).rev() {
+        let (from, to) = if remaining % 2 == 1 {
+            (&*scratch, &mut *rows)
+        } else {
+            (&*rows, &mut *scratch)
+        };
+        to.fill([0; C]);
+        for (i, &prior) in from.iter().enumerate() {
+            let (radius, neighbours) = ring(i).ok_or("lost magnetic ring")?;
+            let mut bits = if remaining == depth { [0; C] } else { prior };
+            if radius == remaining {
+                union(&mut bits, seed(i));
+            }
+            if bits != [0; C] {
+                union(&mut to[i], bits);
+                for &j in neighbours {
+                    union(&mut to[j], bits);
+                }
+            }
+        }
+    }
+    Ok(())
 }
 
 impl<'a> PeerGraph<'a> {
@@ -170,84 +207,78 @@ impl<'a> PeerGraph<'a> {
             op,
             owners,
             gas,
-            rings: (0..n).map(|i| op.routing_ring(i)).collect(),
-            targets: vec![0; n],
-            next: vec![0; n],
+            // The checked graph is immutable and already present in the
+            // operator. Avoid allocating a second table of borrowed rows.
+            depth: (0..n).try_fold(0u8, |d, i| Some(d.max(op.routing_ring(i)?.0))),
         })
     }
 
-    /// The scalar fit starts on owners only. Potential donors need one
-    /// face ring and their slopes need at most one more. Both channels
-    /// use the same checked fit graph and the same two scratch vectors.
-    pub(super) fn vector(&mut self, inspect: impl FnMut(usize, &[u64])) -> Result<RowRoutes> {
-        self.samples(if self.op.owner_slopes() { 1 } else { 2 }, inspect)
+    pub(super) fn vector(&self, inspect: impl FnMut(usize, &[u64])) -> Result<RowRoutes> {
+        let [a] = self.samples::<1>(inspect)?;
+        Ok(a)
     }
 
-    pub(super) fn scalar(&mut self) -> Result<RowRoutes> {
-        self.samples(0, |_, _| {})
+    pub(super) fn pair(&self, inspect: impl FnMut(usize, &[u64])) -> Result<[RowRoutes; 2]> {
+        self.samples(inspect)
     }
 
-    fn samples(
-        &mut self,
-        rounds: usize,
+    /// The vector needs donor slopes, while the scalar starts at owned cells.
+    /// Both propagate through the same fit graph, with separate masks.
+    fn samples<const C: usize>(
+        &self,
         mut inspect: impl FnMut(usize, &[u64]),
-    ) -> Result<RowRoutes> {
+    ) -> Result<[RowRoutes; C]> {
         let rank = self.gas.rank();
         let size = self.gas.send().len();
         let op = self.op;
         let owners = self.owners;
-        let mut routes = RowRoutes::cell_masks(rank, size, owners, |word, rows| {
-            let targets = &mut self.targets;
-            let next = &mut self.next;
+        let rounds = if op.owner_slopes() { 1 } else { 2 };
+        let mut targets = vec![0u64; owners.len()];
+        let mut scratch = vec![[0u64; C]; owners.len()];
+        let mut routes = RowRoutes::cell_mask_channels(rank, size, owners, |word, rows| {
             let bit = |r: usize| if r / 64 == word { 1u64 << (r % 64) } else { 0 };
             for (t, &owner) in targets.iter_mut().zip(owners) {
                 *t = bit(owner);
             }
             for round in 1..=rounds {
-                next.copy_from_slice(targets);
+                for (temp, &t) in scratch.iter_mut().zip(&targets) {
+                    temp[0] = t;
+                }
                 for f in op.mesh().face_endpoints() {
                     let r = f.right.ok_or("incomplete periodic potential face")?;
-                    next[f.left] |= targets[r];
-                    next[r] |= targets[f.left];
+                    scratch[f.left][0] |= targets[r];
+                    scratch[r][0] |= targets[f.left];
                 }
-                std::mem::swap(targets, next);
+                for (t, temp) in targets.iter_mut().zip(&scratch) {
+                    *t = temp[0];
+                }
                 if word == rank / 64 {
-                    inspect(round, targets);
+                    inspect(round, &targets);
                 }
             }
-            if let Some(graph) = &self.rings {
-                // Centre values stay live as each radius advances. Never
-                // propagate a bit received during the same round.
-                let depth = graph.iter().map(|g| g.0).max().unwrap_or(0);
-                for remaining in (1..=depth).rev() {
-                    for (i, &(radius, _)) in graph.iter().enumerate() {
-                        if radius == remaining {
-                            rows[i] |= targets[i];
-                        }
-                    }
-                    next.copy_from_slice(rows);
-                    for (i, &(_, neighbours)) in graph.iter().enumerate() {
-                        if rows[i] != 0 {
-                            for &j in neighbours {
-                                next[j] |= rows[i];
-                            }
-                        }
-                    }
-                    rows.copy_from_slice(next);
-                }
+            let seed = |i: usize| {
+                let mut bits = [bit(owners[i]); C];
+                bits[0] = targets[i];
+                bits
+            };
+            if let Some(depth) = self.depth {
+                propagate(depth, rows, &mut scratch, |i| op.routing_ring(i), seed)?;
             } else {
-                for (i, &bits) in targets.iter().enumerate() {
-                    if bits != 0 {
-                        rows[i] |= bits;
+                for i in 0..owners.len() {
+                    let bits = seed(i);
+                    if bits != [0; C] {
+                        union(&mut rows[i], bits);
                         for j in op.routing_owners(i) {
-                            rows[j] |= bits;
+                            union(&mut rows[j], bits);
                         }
                     }
                 }
             }
             Ok(())
         })?;
-        routes.include(self.gas)?;
+        for route in &mut routes {
+            route.include(self.gas)?;
+        }
         Ok(routes)
     }
 }
@@ -357,6 +388,47 @@ impl CellMap {
 mod tests {
     use super::*;
     use moving_mesh::three_d::{Boundary3, Domain3, Generator3, Image3, fit::SampleKey3};
+
+    #[test]
+    fn paired_fit_walk_matches_explicit_paths_and_discards_old_masks() -> Result<()> {
+        // The last vertex is disconnected. The first is a repeated
+        // periodic neighbour. Exercise both parities of the last pass.
+        let graph: [&[usize]; 7] = [&[1, 1], &[2, 3], &[4], &[5], &[0], &[2], &[6]];
+        let mut rows = vec![[u64::MAX; 2]; graph.len()];
+        let mut scratch = rows.clone();
+        let seed = |i: usize| [1u64 << i, 1u64 << (63 - i)];
+        for depth in [3u8, 2, 3] {
+            let radius = |i: usize| if i & 1 == 0 { depth } else { 2 };
+            let mut reference = vec![[0u64; 2]; graph.len()];
+            for source in 0..graph.len() {
+                let mut seen = std::collections::BTreeSet::from([source]);
+                for _ in 0..radius(source) {
+                    for j in seen.clone() {
+                        seen.extend(graph[j].iter().copied());
+                    }
+                }
+                for j in seen {
+                    reference[j][0] |= seed(source)[0];
+                    reference[j][1] |= seed(source)[1];
+                }
+            }
+            let visits = std::cell::Cell::new(0usize);
+            propagate(
+                depth,
+                &mut rows,
+                &mut scratch,
+                |i| {
+                    visits.set(visits.get() + 1);
+                    Some((radius(i), graph[i]))
+                },
+                seed,
+            )?;
+            assert_eq!(visits.get(), usize::from(depth) * graph.len());
+            assert_eq!(rows, reference);
+        }
+        assert!(propagate(3, &mut rows, &mut scratch, |_| None, seed).is_err());
+        Ok(())
+    }
 
     #[test]
     fn receiver_groups_match_independent_walks_across_words_and_depths() {
@@ -502,7 +574,23 @@ mod tests {
                     }
                     Ok(())
                 })?;
-                let plan = PeerGraph::new(op, wide.owners(), &local)?.vector(|_, _| {})?;
+                let graph = PeerGraph::new(op, wide.owners(), &local)?;
+                let plan = graph.vector(|_, _| {})?;
+                let [joint, scalar] = graph.pair(|_, _| {})?;
+                assert_eq!(joint.signature(), plan.signature());
+                assert_eq!(joint.send(), plan.send());
+                assert_eq!(joint.recv(), plan.recv());
+                assert_eq!(joint.kept(), plan.kept());
+                let scalar_owners = wide.owners().iter().map(|&r| vec![r]).collect::<Vec<_>>();
+                let phi = samples(op, &wide, &scalar_owners)?;
+                for (i, &owner) in wide.owners().iter().enumerate() {
+                    let keys = if owner == rank {
+                        scalar.kept()
+                    } else {
+                        &scalar.recv()[owner]
+                    };
+                    assert_eq!(keys.binary_search(&i).is_ok(), phi.wanted(i, rank));
+                }
                 super::super::inputs::check_peer(op, &wide, &local)?;
                 let mut want = plan.kept().to_vec();
                 for (other, received) in plan.recv().iter().enumerate() {

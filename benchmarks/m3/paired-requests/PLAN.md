@@ -1,0 +1,13 @@
+# Sharing the traversal for magnetic sample requests
+
+20 December 2026 UTC · [M3](../../../docs/ROADMAP.md) · [preceding index comparison](../owner-indices/PLAN.md)
+
+The vector potential and cleaning scalar use the same verified first-ring keys at a synchronized close or reopening. They need different samples. For each block of 64 possible receiver ranks, seed the vector at the slope centres and the scalar at the owned cells. Carry the two receiver masks together through the graph. A centre joins at its verified fit depth, either two or three. Each round reads only the preceding round. Include the centre, retain gas shadows in each list and keep the original message order. The explicit-fit fallback also traverses each active list once. Coefficients, numerical samples, sample images, the divergence diagnostics and the timestep schedule are unchanged.
+
+For $N$ cells and maximum fit depth $d$, the graph propagation visits $Nd$ rows per receiver word for the pair, previously $2Nd$. This count excludes the depth check and physical donor expansion. Each channel still checks every receiver mask independently. The paired pass uses five 64-bit words per global cell for the target, scratch and output masks. A vector-only pass uses three. Neither pass builds the additional per-cell table of radii and neighbour slices. These are storage and traversal counts. The actual message volume and wall time require measurement.
+
+## Checks specified before execution
+
+1. Compare both channel lists and signatures against separate passes at 96 logical ranks. Check partial words, receivers outside the communicator, idle ranks, a repeated periodic neighbour, a disconnected site, changing radii and stale scratch data. Compare the paired traversal with explicit walks and count row visits. Keep the existing dense, explicit-cut and first-ring magnetic tests.
+2. Run formatting, strict Clippy and the workspace and MPI preflights on REANA. After both pass, repeat the twelve [incident-clock workflows](../incident-clocks/PLAN.md) on the same unit-periodic 4³ and 8³ Lloyd shear inputs with binary64 ideal MHD, γ = 5/3 and permeability one. Keep the two-rank prefixes, four- and eight-rank continuations, clock controls, migration and rollback checks.
+3. Require the exact within-build histories and serial checkpoint bytes. Compare physical fields, every vector and scalar receipt and the synchronized gas and field delivery counts with e33494a4eb. Verify each rank and tick and the global sender balance. Retain any discrepancy and stop qualification there. A reduction in graph visits alone cannot establish inter-node scaling.
