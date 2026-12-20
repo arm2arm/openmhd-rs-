@@ -197,7 +197,10 @@ fn render(raw: &str) -> Result<String> {
         write!(out, "cell {}", cell.generator.id.entity()).expect("Writing to String cannot fail");
         put_scalar(&mut out, cell.volume);
         put_vector(&mut out, cell.centroid_offset);
-        put_tensor(&mut out, cell.central_second_moment);
+        put_tensor(
+            &mut out,
+            cell.central_second_moment().map_err(|e| e.to_string())?,
+        );
         put_scalar(&mut out, cell.surface_area);
         put_scalar(&mut out, cell.bounding_radius);
         put_scalar(&mut out, cell.minimum_generator_face_distance);

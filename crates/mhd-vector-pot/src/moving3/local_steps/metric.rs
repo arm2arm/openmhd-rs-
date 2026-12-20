@@ -42,7 +42,8 @@ pub(super) enum DriftCut {
     Flux(FacePartition),
     Replay(Option<FacePartition>),
     Grouped(FacePartition),
-    Owned(FacePartition, bool),
+    Owned(FacePartition),
+    Streamed(FacePartition, FaceReconstruction3),
 }
 
 /// The checked tensor exchange and the magnetic stencil need precisely
@@ -196,7 +197,7 @@ impl<L: parallel::reduction::Reductions> SweepTransport for L {
             // The assignment callback can run on a Rayon worker. It is
             // invoked once, after the successful narrow or wide clip.
             let local = std::sync::OnceLock::new();
-            let (support, clipping, stats) = if let DriftCut::Owned(part, true) = cut {
+            let (support, clipping, stats) = if let DriftCut::Streamed(part, reconstruction) = cut {
                 let assign = |g: &ValidatedGeometry3, emit: &mut dyn FnMut(usize)| {
                     let jobs = stage::distributed::moment_assignments(g, part.size, part.curve)
                         .map_err(|e| e.to_string())?;
@@ -204,10 +205,16 @@ impl<L: parallel::reduction::Reductions> SweepTransport for L {
                         .set(FluxJobs::new(g, part, jobs.inspect(|&r| emit(r))))
                         .map_err(|_| "duplicate flux assignment".to_owned())
                 };
-                HalfSpaceOracle3::build_streamed_owner_drift_periodic(
-                    path, velocity, elapsed, owners, self, team, &assign,
-                )?
-            } else if let DriftCut::Grouped(part) | DriftCut::Owned(part, false) = cut {
+                if reconstruction == FaceReconstruction3::LimitedLinear {
+                    HalfSpaceOracle3::build_local_moment_drift_periodic(
+                        path, velocity, elapsed, owners, self, team, &assign,
+                    )?
+                } else {
+                    HalfSpaceOracle3::build_streamed_owner_drift_periodic(
+                        path, velocity, elapsed, owners, self, team, &assign,
+                    )?
+                }
+            } else if let DriftCut::Grouped(part) | DriftCut::Owned(part) = cut {
                 let assign = |g: &ValidatedGeometry3| {
                     stage::distributed::moment_owners(g, part.size, part.curve)
                         .map_err(|e| e.to_string())

@@ -17,17 +17,22 @@ pub(super) const REPLAY: u8 = 3;
 pub(super) const REPLAY_FLUX: u8 = 4;
 pub(super) const BLOCKS: u8 = 5;
 pub(super) const OWNED: u8 = 6;
+pub(super) const LOCAL_MOMENTS: u8 = 7;
+
+fn owner_fans(mode: u8) -> bool {
+    matches!(mode, OWNED | LOCAL_MOMENTS)
+}
 
 fn grouped(mode: u8) -> bool {
-    matches!(mode, BLOCKS | OWNED)
+    matches!(mode, BLOCKS | OWNED | LOCAL_MOMENTS)
 }
 
 fn replay(mode: u8) -> bool {
-    matches!(mode, REPLAY | REPLAY_FLUX | BLOCKS | OWNED)
+    matches!(mode, REPLAY | REPLAY_FLUX | BLOCKS | OWNED | LOCAL_MOMENTS)
 }
 
 fn flux_only(mode: u8) -> bool {
-    matches!(mode, FLUX | REPLAY_FLUX | BLOCKS | OWNED)
+    matches!(mode, FLUX | REPLAY_FLUX | BLOCKS | OWNED | LOCAL_MOMENTS)
 }
 
 fn tag(mode: u8) -> u64 {
@@ -39,6 +44,7 @@ fn tag(mode: u8) -> u64 {
         REPLAY_FLUX => 0x564f_524f_434c_000d,
         BLOCKS => 0x564f_524f_434c_000e,
         OWNED => 0x564f_524f_434c_000f,
+        LOCAL_MOMENTS => 0x564f_524f_434c_0010,
         _ => unreachable!("invalid internal face protocol"),
     }
 }
@@ -217,7 +223,7 @@ fn read_face<const MODE: u8>(
         d
     };
     let covariance = match MODE {
-        FLUX | REPLAY_FLUX | BLOCKS | OWNED => None,
+        FLUX | REPLAY_FLUX | BLOCKS | OWNED | LOCAL_MOMENTS => None,
         VERTICES | REPLAY => Some(Box::new(incident::read_tensor(input)?)),
         _ => Some(Box::new(tensor(input)?)),
     };
@@ -275,14 +281,16 @@ impl patch::Paired {
         out.float(cell.volume);
         out.floats(&cell.centroid_offset);
         if MODE != FULL {
-            incident::write_tensor(out, &cell.central_second_moment);
+            if MODE != LOCAL_MOMENTS {
+                incident::write_tensor(out, &mesh(cell.central_second_moment())?);
+            }
             out.float(cell.bounding_radius);
-            if MODE == OWNED {
+            if owner_fans(MODE) {
                 out.float(cell.surface_area);
                 out.float(cell.minimum_generator_face_distance);
             }
         } else {
-            for row in &cell.central_second_moment {
+            for row in &mesh(cell.central_second_moment())? {
                 out.floats(row);
             }
         }
@@ -334,7 +342,7 @@ impl<const MODE: u8> Inventory<MODE> {
         Self {
             cells: Vec::with_capacity(c.global_cells),
             faces: Vec::with_capacity(c.global_faces),
-            incidence: if MODE == OWNED {
+            incidence: if owner_fans(MODE) {
                 Vec::new()
             } else {
                 vec![Vec::new(); c.global_cells]
@@ -431,15 +439,23 @@ impl<const MODE: u8> Inventory<MODE> {
             generator,
             volume: positive(input)?,
             centroid_offset: vector(input)?,
-            central_second_moment: if MODE != FULL {
-                incident::read_tensor(input)?
-            } else {
-                tensor(input)?
+            central_second_moment: match MODE {
+                LOCAL_MOMENTS => None,
+                FULL => Some(Box::new(tensor(input)?)),
+                _ => Some(Box::new(incident::read_tensor(input)?)),
             },
             // The producer has already checked these against the complete fan.
             bounding_radius: if MODE != FULL { positive(input)? } else { 0. },
-            surface_area: if MODE == OWNED { positive(input)? } else { 0. },
-            minimum_generator_face_distance: if MODE == OWNED { positive(input)? } else { 0. },
+            surface_area: if owner_fans(MODE) {
+                positive(input)?
+            } else {
+                0.
+            },
+            minimum_generator_face_distance: if owner_fans(MODE) {
+                positive(input)?
+            } else {
+                0.
+            },
             incidences: Vec::new(),
         });
         let count = if grouped(MODE) {
@@ -507,7 +523,7 @@ impl<const MODE: u8> Inventory<MODE> {
                 }
                 self.report.replayed_planes += 1;
             }
-            if MODE == OWNED {
+            if owner_fans(MODE) {
                 // Both incident owners verified this face above. Reuse their
                 // existing sides after the final global face index is known.
                 u32::try_from(self.faces.len()).map_err(|_| "drift face overflow")?;
@@ -537,8 +553,16 @@ impl<const MODE: u8> Inventory<MODE> {
         {
             return Err("incomplete drift metric inventory".into());
         }
-        if MODE == OWNED {
-            owned::adopt(&mut self.cells, &mut patch, &self.incident, &self.faces)?;
+        if owner_fans(MODE) {
+            self.report.owner_cell_moments =
+                owned::adopt::<MODE>(&mut self.cells, &mut patch, &self.incident, &self.faces)?;
+            if self
+                .report
+                .owner_cell_moments
+                .is_some_and(|[n, _]| n != self.report.owned_cells)
+            {
+                return Err("wrong number of local cell moments".into());
+            }
         } else {
             for (c, rows) in self.cells.iter_mut().zip(self.incidence) {
                 c.incidences = rows;
@@ -573,7 +597,7 @@ impl<const MODE: u8> Inventory<MODE> {
         } else {
             self.faces.len()
         };
-        let geometry = if MODE == OWNED {
+        let geometry = if owner_fans(MODE) {
             mesh(publish_checked_cells(
                 patch.domain,
                 self.cells,
@@ -618,6 +642,7 @@ impl patch::Paired {
             layout,
             if self.charges.len() == self.patch.cells.len()
                 && self.patch.site_count == owners.len()
+                && (MODE != LOCAL_MOMENTS || owned::same_owners(&self.patch.indices, cut))
                 && self.cost.global_cells == owners.len()
                 && self.patch.support.translations.len() == self.patch.faces.len()
             {

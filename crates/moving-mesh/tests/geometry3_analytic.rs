@@ -91,7 +91,7 @@ fn tensor(namespace: u64, name: &str, axes: [&[f64]; 3], intervals: [&[[f64; 2]]
             );
             for b in 0..3 {
                 close(
-                    cell.central_second_moment[a][b],
+                    cell.central_second_moment().unwrap()[a][b],
                     if a == b {
                         volume * h[a] * h[a] / 12.0
                     } else {
@@ -248,7 +248,7 @@ fn bounded_one_cell_2x3x4() {
         );
         for b in 0..3 {
             close(
-                cell.central_second_moment[a][b],
+                cell.central_second_moment().unwrap()[a][b],
                 if a == b { [8.0, 18.0, 32.0][a] } else { 0.0 },
                 384.0,
             );
@@ -307,7 +307,7 @@ fn bounded_oblique_bisector() {
             );
             for b in 0..3 {
                 close(
-                    cell.central_second_moment[a][b],
+                    cell.central_second_moment().unwrap()[a][b],
                     if a == b {
                         599.0 / 18432.0
                     } else {

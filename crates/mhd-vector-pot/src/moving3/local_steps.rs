@@ -844,10 +844,14 @@ impl Hierarchy {
                                 if cut && work.replay_planes {
                                     match flux {
                                         Some(part) if work.closing_samples.owner_incidences() => {
-                                            metric::DriftCut::Owned(
-                                                part,
-                                                work.closing_samples == ClosingSamples::OwnerSlopes,
-                                            )
+                                            if work.closing_samples == ClosingSamples::OwnerSlopes {
+                                                metric::DriftCut::Streamed(
+                                                    part,
+                                                    sim.params.methods.face,
+                                                )
+                                            } else {
+                                                metric::DriftCut::Owned(part)
+                                            }
                                         }
                                         Some(part)
                                             if work.closing_samples

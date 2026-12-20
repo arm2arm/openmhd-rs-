@@ -6,7 +6,7 @@ use super::*;
 use crate::three_d::advance::{check_velocities, drift};
 use mhd_parallel::layout::Layout;
 use publish::flux::Assignment;
-use publish::{BLOCKS, FLUX, FULL, OWNED, REPLAY, REPLAY_FLUX, VERTICES};
+use publish::{BLOCKS, FLUX, FULL, LOCAL_MOMENTS, OWNED, REPLAY, REPLAY_FLUX, VERTICES};
 
 pub(super) struct Drift<'a> {
     pub(super) path: &'a GeneratorPath3,
@@ -265,6 +265,30 @@ impl HalfSpaceOracle3 {
         )
     }
 
+    /// The limited-linear stage needs every cell volume and centroid,
+    /// but only the owner retains the cell's central second moment.
+    /// This route preserves the incident fans and the independent face
+    /// covariance exchange. Use the complete cell route for average fits.
+    pub fn build_local_moment_drift_periodic(
+        path: &GeneratorPath3,
+        velocities: &BTreeMap<CellId, Vec3>,
+        dt: f64,
+        owners: &[usize],
+        layout: &impl Layout,
+        team: Option<&RankTeam>,
+        producers: &publish::flux::Stream<'_>,
+    ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
+        Self::paired_drift::<LOCAL_MOMENTS>(
+            path,
+            velocities,
+            dt,
+            owners,
+            layout,
+            team,
+            Some(Assignment::Stream(producers)),
+        )
+    }
+
     fn paired_drift<const MODE: u8>(
         path: &GeneratorPath3,
         velocities: &BTreeMap<CellId, Vec3>,
@@ -281,7 +305,10 @@ impl HalfSpaceOracle3 {
         };
         let stamp = agree(layout, motion.generation(owners, true))?;
         // A different choice changes the collective sequence.
-        let review = matches!(MODE, FLUX | REPLAY | REPLAY_FLUX | BLOCKS | OWNED);
+        let review = matches!(
+            MODE,
+            FLUX | REPLAY | REPLAY_FLUX | BLOCKS | OWNED | LOCAL_MOMENTS
+        );
         layout.agree(&[MODE, u8::from(review)])?;
         for wide in [false, true] {
             let key = digest(&[b"paired-drift-v1", &stamp, &[u8::from(wide)]]);

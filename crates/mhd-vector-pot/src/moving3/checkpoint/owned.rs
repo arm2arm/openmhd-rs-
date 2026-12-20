@@ -284,13 +284,16 @@ impl PeriodicMhd3 {
 }
 
 fn same_cell(a: &CellGeometry3, b: &CellGeometry3) -> bool {
+    // A restart comparison always requires two complete geometries.
+    let (Ok(ma), Ok(mb)) = (a.central_second_moment(), b.central_second_moment()) else {
+        return false;
+    };
     a.generator.id == b.generator.id
         && a.generator.winding == b.generator.winding
         && a.generator.position.map(f64::to_bits) == b.generator.position.map(f64::to_bits)
         && a.volume.to_bits() == b.volume.to_bits()
         && a.centroid_offset.map(f64::to_bits) == b.centroid_offset.map(f64::to_bits)
-        && a.central_second_moment.map(|row| row.map(f64::to_bits))
-            == b.central_second_moment.map(|row| row.map(f64::to_bits))
+        && ma.map(|row| row.map(f64::to_bits)) == mb.map(|row| row.map(f64::to_bits))
         && a.surface_area.to_bits() == b.surface_area.to_bits()
         && a.bounding_radius.to_bits() == b.bounding_radius.to_bits()
         && a.minimum_generator_face_distance.to_bits()

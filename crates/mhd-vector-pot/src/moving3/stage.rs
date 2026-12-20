@@ -96,10 +96,10 @@ impl CellAverageFaceFits {
             .cells()
             .iter()
             .map(|cell| {
-                cell.central_second_moment
-                    .map(|row| row.map(|v| v / cell.volume))
+                cell.central_second_moment()
+                    .map(|moment| moment.map(|row| row.map(|v| v / cell.volume)))
             })
-            .collect();
+            .collect::<std::result::Result<_, _>>()?;
         if trace_ids.as_ref().is_some_and(|ids| {
             ids.windows(2).any(|p| p[0] >= p[1])
                 || ids.last().is_some_and(|&i| i >= g.cells().len())
