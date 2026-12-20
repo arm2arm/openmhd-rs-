@@ -162,17 +162,95 @@ matched the control and each rank also recorded the late-field
 rollback and retry in its diagnostic log. Jobs 7770 and 7772 finished
 the 4³ serial and pending prefix controls.
 
-## Pending comparison
+## Verification after the Slurm upgrade
 
-One node started draining before the other single-node controls
-launched. Jobs 7771, 7773 and 7775 moved to the remaining host with
-the same allocations and prerequisites. A Slurm node image upgrade
-then drained both hosts and automatically requeued all three jobs.
-Their interrupted outputs were preserved separately. No partial
-attempt contributes evidence. The two-node continuations 7774 and
-7776 and replay 7777 remain dependency-gated. Native restart,
-complete publication capacity, traffic, RSS and timing comparisons
-are pending.
+Jobs 7771, 7773 and 7775 requested the available host when the original
+single-node placement started draining. A Slurm image upgrade then
+drained both hosts. Each of those three jobs was automatically requeued
+once. Their interrupted directories and scheduler logs were preserved
+separately. Only the complete attempts contributed to the results.
+The source, executable identities, rank and worker counts, thresholds
+and dependencies were unchanged.
+
+The 8³ serial reference and two-rank prefix ran as 7771 and 7773.
+The last rank read each pending image in the two-node continuations
+7774 and 7776. Both independent parent audits passed. At 4³ and 8³
+the prefixes held 32 and 128 pending cells respectively. The
+continuations matched the serial diagnostics at each tick of the
+16-tick trajectory and reproduced the final checkpoint byte for byte. Job 7775 also matched the 4³ serial image
+on one rank. The [cross-build check](../../m4/moving-bins/owners/scaling/compact/compare_checkpoints.py)
+verified both executable fingerprints and seals. It matched 180,598
+and 1,371,094 pending bytes and 11,214 and 86,478 final bytes after
+excluding only those build identities and dependent seals.
+
+## Publication measurements
+
+The [replay](verify.py) takes the maximum of the live capacities during
+decoding, assignment, closure, sealing and packing. It includes the
+incident polygon, tensor and exact chart heaps, the decoded tile
+bodies, plane replay, closure sums, endpoint mask, seal buffer,
+directory and added report space. A separate estimate permits the old
+and new storage to coexist when a vector grows or shrinks. It excludes
+allocator metadata, the rest of the solver, common cell and support
+tables, transport copies and MPI internals.
+
+| Quantity per rank unless indicated | 4³, four ranks | 8³, eight ranks |
+|---|---:|---:|
+| Synchronized observations across ranks | 16 | 32 |
+| Incident patch capacity | 165–282 | 532–1,042 |
+| Imported tensor rows | 0–44 | 0–461 |
+| Initial transport capacity | 255–372 | 3,019–3,529 |
+| Transport slots released | 2–45 | 1,467–2,231 |
+| Decoded tile bodies (bytes) | 26,881 | 200,805 |
+| Largest face allocation at publication (bytes) | 246,888 → 164,512 | 1,327,504 → 774,120 |
+| Largest face allocation after assignment (bytes) | 190,496 → 164,504 | 1,140,872 → 844,672 |
+| Largest live total with scratch (bytes) | 306,537 → 224,273 | 1,790,453 → 1,237,181 |
+| Largest estimate with reallocation overlap (bytes) | 322,921 → 240,657 | 1,921,525 → 1,368,253 |
+| Largest accepted surface total on both builds (bytes) | 164,376 | 750,784 |
+
+The arrows run from control to compact publication. Every observation
+showed zero additional dense capacity. The original and compact runs
+matched all accepted and reopened surface counts, chart payloads,
+assignments and owner packet lengths. The live total decreased by
+74,776–82,264 bytes per rank at 4³ and 521,144–553,784 at 8³. Charging
+only the new build for possible reallocation overlap still left at
+least 58,392 and 390,072 bytes of savings respectively within this
+accounting.
+
+On the fully incident 4³ run all 537 faces came from the patch, with
+zero transport slots. The directory temporarily increased the
+post-assignment footprint from 269,912 to 278,600 bytes. The live
+total with scratch fell from 436,377 to 337,793 bytes, and acceptance
+released the directory to return to 269,912 bytes. The advance took
+12.256 s and peak RSS was 170,384 KiB.
+
+| Two-node measurement | 4³ | 8³ |
+|---|---:|---:|
+| Ordinary bytes received across ranks on each build | 18,814,720 | 309,256,532 |
+| Slowest advance (s) | 4.578 → 4.587 | 18.553 → 18.560 |
+| Peak rank RSS before collection (KiB) | 176,572 → 176,864 | 245,784 → 245,772 |
+| Explicit collection receipts across ranks on each build (bytes) | 83,304 | 1,456,896 |
+| Slowest compact collection (ms) | 1.438 | 10.075 |
+| Peak compact rank RSS after collection (KiB) | 176,880 | 245,784 |
+
+The cost counters retain the [existing transport scope](../surface-export/README.md#explicit-collection-costs).
+Allocation estimates describe the selected objects only. Whole-process
+RSS moved in opposite directions between sizes. These single comparisons
+straddle a cluster upgrade and a host change for the single-node controls.
+They cannot establish a speed or RSS improvement. The fixtures do not
+report a separate magnetic-divergence measurement.
+
+Run `python3 -B benchmarks/m3/owner-publication/verify.py` from the
+repository root. Slurm job 7777 replayed the archives in 0.970 s,
+then separately tested 214 missing or changed records. It rejected
+every damaged inventory.
+
+The [archive](../../../tests/reference/m3_owner_publication/86dea2a61b/openmpi.tar.xz)
+contains the seven native checkpoints, sanitized numeric rank logs,
+anonymous placement, source and binary identities, and paired scratch
+measurements. The [packer](pack.py) also recovers the additional
+`PAIRING` records from the original jobs after checking every archived
+rank log, executable and checkpoint against those jobs.
 
 ## Remaining global work
 
