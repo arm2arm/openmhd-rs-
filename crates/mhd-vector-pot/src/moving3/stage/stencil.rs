@@ -1,7 +1,7 @@
 //! Cell ordinals for an intermediate moving-mesh gas reconstruction.
 //! Transfers are deduplicated. Numerical incidences and fits are not.
 use super::*;
-use parallel::halo::{FaceRoutes, HaloPlan};
+use parallel::halo::{FaceRoutes, HaloPlan, RowRoutes};
 use std::ops::Index;
 
 /// Exact target lists for the closing and reopening magnetic rates.
@@ -138,21 +138,99 @@ impl Stencil {
         });
         let plan = HaloPlan::new(owners.to_vec(), needs.into_iter().chain(first_ring))?;
         let gas: Vec<_> = (0..n).filter(|&i| plan.wanted(i, rank)).collect();
-        Ok((
-            Self {
-                delivery,
-                closing_key: None,
-                slots: index(n, &gas),
-                gas,
-                trace_slots: index(n, &traces),
-                traces,
-                potential_slots: None,
-                inputs: None,
-                a: Vec::new(),
-                phi: Vec::new(),
-            },
-            plan,
-        ))
+        Ok((Self::with_rows(n, delivery, gas, traces), plan))
+    }
+
+    fn with_rows(n: usize, delivery: FaceDelivery, gas: Vec<usize>, traces: Vec<usize>) -> Self {
+        Self {
+            delivery,
+            closing_key: None,
+            slots: index(n, &gas),
+            gas,
+            trace_slots: index(n, &traces),
+            traces,
+            potential_slots: None,
+            inputs: None,
+            a: Vec::new(),
+            phi: Vec::new(),
+        }
+    }
+
+    /// Build the direct mixed-tick gas requests in receiver words. The
+    /// ordered mean-field review only needs per-block hit counts. Give
+    /// it the word before discarding every nonlocal delivery.
+    pub fn mixed(
+        epoch: &Epoch,
+        owners: &[usize],
+        layout: &dyn routing::Transport,
+        mut census: impl FnMut(usize, &[u64]),
+    ) -> Result<(Self, RowRoutes)> {
+        let mesh = epoch.magnetic.samples().mesh();
+        let n = mesh.cells().len();
+        let rank = layout.local_rank();
+        let size = layout.rank_count().get();
+        if n != owners.len() {
+            return Err("predictor catalogue size mismatch".into());
+        }
+        let mut delivery = None;
+        let mut traces = Vec::new();
+        let mut gas = Vec::new();
+        let mut endpoints = vec![0u64; n];
+        let plan =
+            RowRoutes::cell_masks(rank, size, owners, |word, masks| {
+                endpoints.fill(0);
+                let bit = |r: usize| if r / 64 == word { 1u64 << (r % 64) } else { 0 };
+                let producers =
+                    distributed::face_owners(mesh, layout.rank_count(), layout.rank_curve())
+                        .map_err(|e| e.to_string())?;
+                let pairs = mesh.face_endpoints().zip(producers).enumerate().map(
+                    |(j, (face, producer))| {
+                        let l = face.left;
+                        let r = face.right.expect("validated periodic face");
+                        let jobs = bit(producer);
+                        endpoints[l] |= jobs;
+                        endpoints[r] |= jobs;
+                        masks[l] |= bit(owners[r]);
+                        masks[r] |= bit(owners[l]);
+                        if let Some(lines) = &epoch.lines {
+                            for &i in lines.stencil(j) {
+                                masks[i] |= jobs;
+                            }
+                        }
+                        (producer, [owners[l], owners[r]])
+                    },
+                );
+                if word == 0 {
+                    delivery = Some(FaceDelivery::Local(FaceRoutes::new(rank, size, pairs)?));
+                } else {
+                    // Consume each remaining receiver word with the same
+                    // deterministic cut, without retaining new face lists.
+                    pairs.for_each(drop);
+                }
+                for (i, &jobs) in endpoints.iter().enumerate() {
+                    masks[i] |= jobs | bit(owners[i]);
+                    if jobs & bit(rank) != 0 {
+                        traces.push(i);
+                    }
+                    if jobs != 0 && epoch.face_fits.is_some() {
+                        for k in epoch.magnetic.samples().routing_owners(i) {
+                            masks[k] |= jobs;
+                        }
+                    }
+                }
+                for f in mesh.face_endpoints() {
+                    let r = f.right.expect("checked periodic endpoint");
+                    masks[r] |= endpoints[f.left];
+                    masks[f.left] |= endpoints[r];
+                }
+                if rank / 64 == word {
+                    gas.extend((0..n).filter(|&i| masks[i] & bit(rank) != 0));
+                }
+                census(word, masks);
+                Ok(())
+            })?;
+        let delivery = delivery.ok_or("missing first gas receiver word")?;
+        Ok((Self::with_rows(n, delivery, gas, traces), plan))
     }
 
     pub fn potential_slot(&self, i: usize) -> usize {
@@ -165,6 +243,10 @@ impl Stencil {
             .map_or_else(|| self.potential_slot(i), |s| s.scalar_slots[i])
     }
 
+    #[cfg(test)]
+    pub fn trace_ids(&self) -> &[usize] {
+        &self.traces
+    }
     pub fn cell_count(&self) -> usize {
         self.slots.len()
     }

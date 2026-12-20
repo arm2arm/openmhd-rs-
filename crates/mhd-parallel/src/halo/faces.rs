@@ -126,6 +126,39 @@ impl RowRoutes {
         Ok(routes)
     }
 
+    /// Union of two cell deliveries with the same owner assignment. Every
+    /// producer checks its own rows. The caller must agree on success before
+    /// using the combined plan. The pair of signatures commits to both inputs.
+    pub fn include(&mut self, extra: &Self) -> Result<(), String> {
+        if self.rank != extra.rank
+            || self.count != extra.count
+            || self.send.len() != extra.send.len()
+            || self.local != extra.local
+        {
+            return Err("unmatched cell owners in row union".into());
+        }
+        let merge = |dst: &mut Vec<usize>, src: &[usize]| {
+            dst.extend_from_slice(src);
+            dst.sort_unstable();
+            dst.dedup();
+        };
+        merge(&mut self.keep, &extra.keep);
+        for (dst, src) in self
+            .send
+            .iter_mut()
+            .zip(&extra.send)
+            .chain(self.recv.iter_mut().zip(&extra.recv))
+        {
+            merge(dst, src);
+        }
+        let mut sum = Sha256::new();
+        sum.update(b"moving-receiver-union-v1");
+        sum.update(self.stamp);
+        sum.update(extra.stamp);
+        self.stamp = sum.finalize().into();
+        Ok(())
+    }
+
     pub fn rank(&self) -> usize {
         self.rank
     }
@@ -168,6 +201,39 @@ impl RowRoutes {
 mod tests {
     use super::*;
     use crate::halo::{FaceRoutes, HaloPlan};
+
+    #[test]
+    fn overlapping_sample_plans_transfer_each_row_once() {
+        let delivery = |r, owners: &[usize], bits: [u64; 4]| {
+            RowRoutes::cell_masks(r, 3, owners, |_, out| {
+                out.copy_from_slice(&bits);
+                Ok(())
+            })
+            .unwrap()
+        };
+        let owners = [0, 1, 1, 0];
+        let mut signature = None;
+        for r in 0..3 {
+            let mut left = delivery(r, &owners, [3, 1, 0, 2]);
+            let right = delivery(r, &owners, [2, 3, 1, 3]);
+            let expected = delivery(r, &owners, [3, 3, 1, 3]);
+            left.include(&right).unwrap();
+            assert_eq!(left.local(), expected.local());
+            assert_eq!(left.kept(), expected.kept());
+            assert_eq!(left.recv(), expected.recv());
+            assert_eq!(left.send(), expected.send());
+            assert_eq!(
+                *signature.get_or_insert(*left.signature()),
+                *left.signature()
+            );
+        }
+        let mut local = delivery(0, &owners, [3, 1, 0, 2]);
+        assert!(
+            local
+                .include(&delivery(0, &[1, 1, 1, 0], [3, 1, 0, 2]))
+                .is_err()
+        );
+    }
 
     #[test]
     fn sample_words_match_dense_routes_including_idle_ranks_and_a_partial_word() {

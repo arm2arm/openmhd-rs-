@@ -3,6 +3,67 @@ use super::*;
 use mhd_core::Primitive;
 use moving_mesh::three_d::fit::SampleKey3;
 
+#[test]
+fn streamed_gas_samples_match_full_receivers_on_empty_and_second_word_ranks() -> Result<()> {
+    use parallel::{layout::Layout, partition::Curve};
+    use stage::stencil::Stencil;
+    use std::{num::NonZeroUsize, result::Result as StdResult};
+
+    struct Mock(usize, NonZeroUsize, Curve);
+    impl Layout for Mock {
+        fn rank(&self) -> usize {
+            self.0
+        }
+        fn ranks(&self) -> NonZeroUsize {
+            self.1
+        }
+        fn partition_curve(&self) -> Curve {
+            self.2
+        }
+        fn packets<F>(&self, _: &[usize], _: F) -> StdResult<Vec<Vec<u8>>, String>
+        where
+            F: Fn(usize) -> StdResult<Vec<u8>, String> + Send + Sync,
+        {
+            panic!("planning must not use a communicator")
+        }
+    }
+
+    for irregular in [false, true] {
+        let sim = cloud(irregular, false)?;
+        for (size, curve) in [
+            (1, Curve::Morton),
+            (4, Curve::PeanoHilbert),
+            (67, Curve::PeanoHilbert),
+        ] {
+            let owners: Vec<usize> = (0..64).map(|i| (i * 7 + 1) % size).collect();
+            for rank in [0, 1, 3, 63, 64, 65, 66].into_iter().filter(|&r| r < size) {
+                let layout = Mock(rank, NonZeroUsize::new(size).unwrap(), curve);
+                let (full, global) = Stencil::for_rank(&sim.epoch, &owners, &layout, rank)?;
+                let mut words = 0;
+                let (direct, cut) = Stencil::mixed(&sim.epoch, &owners, &layout, |word, bits| {
+                    assert_eq!(word, words);
+                    words += 1;
+                    for (i, &mask) in bits.iter().enumerate() {
+                        for r in word * 64..((word + 1) * 64).min(size) {
+                            assert_eq!(mask & (1u64 << (r % 64)) != 0, global.wanted(i, r));
+                        }
+                    }
+                })?;
+                assert_eq!(words, size.div_ceil(64));
+                assert_eq!(full.gas, direct.gas);
+                assert_eq!(full.trace_ids(), direct.trace_ids());
+                for (other, sent) in cut.send().iter().enumerate() {
+                    let expected = (0..64)
+                        .filter(|&i| other != rank && owners[i] == rank && global.wanted(i, other))
+                        .collect::<Vec<_>>();
+                    assert_eq!(*sent, expected);
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
 const DT: f64 = 1. / 512.;
 const LIMIT: usize = 100_000;
 const LLOYD: LloydConfig3 = LloydConfig3 {

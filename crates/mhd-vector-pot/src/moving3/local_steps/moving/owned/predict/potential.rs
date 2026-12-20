@@ -149,23 +149,26 @@ pub(super) fn subscriptions(op: &SharedFaceCurl3, gas: &HaloPlan) -> Result<Halo
 /// expansion uses only the independently checked magnetic stencil graph.
 fn local_samples(
     op: &SharedFaceCurl3,
-    gas: &HaloPlan,
+    owners: &[usize],
+    gas: GasPlan<'_>,
     rank: usize,
     size: usize,
 ) -> Result<RowRoutes> {
-    let n = gas.owners().len();
+    let n = owners.len();
     if n != op.mesh().cells().len() {
         return Err("unmatched potential and gas catalogues".into());
     }
-    gas.validate(size)?;
+    if let GasPlan::Global(plan) = gas {
+        plan.validate(size)?;
+    }
     let rings = (0..n)
         .map(|i| op.routing_ring(i))
         .collect::<Option<Vec<_>>>();
     let mut targets = vec![0u64; n];
     let mut next = vec![0u64; n];
-    let routes = RowRoutes::cell_masks(rank, size, gas.owners(), |word, rows| {
+    let mut routes = RowRoutes::cell_masks(rank, size, owners, |word, rows| {
         let bit = |r: usize| if r / 64 == word { 1u64 << (r % 64) } else { 0 };
-        for (t, &owner) in targets.iter_mut().zip(gas.owners()) {
+        for (t, &owner) in targets.iter_mut().zip(owners) {
             *t = bit(owner);
         }
         let rounds = if op.owner_slopes() { 1 } else { 2 };
@@ -208,13 +211,18 @@ fn local_samples(
                 }
             }
         }
-        for (i, mask) in rows.iter_mut().enumerate() {
-            for &r in gas.receivers(i) {
-                *mask |= bit(r);
+        if let GasPlan::Global(p) = gas {
+            for (i, mask) in rows.iter_mut().enumerate() {
+                for &r in p.receivers(i) {
+                    *mask |= bit(r);
+                }
             }
         }
         Ok(())
     })?;
+    if let GasPlan::Local(p, _) = gas {
+        routes.include(p)?;
+    }
     Ok(routes)
 }
 
@@ -223,7 +231,7 @@ impl CellMap {
         &self,
         layout: &dyn Transport,
         op: &SharedFaceCurl3,
-        gas: &HaloPlan,
+        gas: GasPlan<'_>,
         tick: u32,
         cells: &[CellState3],
         stencil: &mut Stencil,
@@ -243,7 +251,7 @@ impl CellMap {
         let (elapsed, rows) = if layout.local_face_routes() {
             let plan = agreed(
                 layout,
-                local_samples(op, gas, rank, layout.rank_count().get()),
+                local_samples(op, &self.owner, gas, rank, layout.rank_count().get()),
             )?;
             for &i in plan.kept().iter().chain(plan.recv().iter().flatten()) {
                 slots[i] = 0;
@@ -253,6 +261,9 @@ impl CellMap {
                 layout.predict_local_potential(&plan, &compute)?,
             )
         } else {
+            let GasPlan::Global(gas) = gas else {
+                return Err("unavailable direct magnetic delivery".into());
+            };
             let plan = subscriptions(op, gas)?;
             for (i, slot) in slots.iter_mut().enumerate() {
                 if plan.wanted(i, rank) {
@@ -445,7 +456,7 @@ mod tests {
         for op in [&full, &cut, &compressed] {
             let reference = subscriptions(op, &wide)?;
             for rank in [0, 1, 63, 64, 65, 66] {
-                let plan = local_samples(op, &wide, rank, 67)?;
+                let plan = local_samples(op, wide.owners(), GasPlan::Global(&wide), rank, 67)?;
                 let mut want = plan.kept().to_vec();
                 for (other, received) in plan.recv().iter().enumerate() {
                     let keys: Vec<_> = (0..n)

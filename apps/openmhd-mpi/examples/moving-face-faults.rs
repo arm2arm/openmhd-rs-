@@ -332,7 +332,13 @@ impl Layout for Check<'_> {
         let mut rows = self.real.face_rows(stage, plan, compute)?;
         if self.rank() == 0 {
             match (self.fault.get(), stage) {
-                (Fault::Face, "moving-face") | (Fault::Potential, "moving-potential") => {
+                (Fault::Mean, "moving-field") => {
+                    rows.first_entry().expect("mean reviewer").get_mut()[2] += 1.;
+                }
+                (Fault::Gas, "moving-gas")
+                | (Fault::Magnetic, "moving-field")
+                | (Fault::Face, "moving-face")
+                | (Fault::Potential, "moving-potential") => {
                     rows.pop_first();
                 }
                 (Fault::OpeningPotential, "moving-potential") => {

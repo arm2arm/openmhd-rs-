@@ -18,6 +18,54 @@ pub(super) struct Review {
     width: usize,
 }
 
+/// Count subscriptions in each contiguous review block, retaining only
+/// the nonempty (rank, count) pairs. No list of remote gas rows survives.
+pub(super) struct Hits {
+    n: usize,
+    ranks: usize,
+    width: usize,
+    rows: Vec<Vec<(usize, usize)>>,
+}
+
+impl Hits {
+    pub(super) fn new(n: usize, ranks: usize) -> Self {
+        let width = n.div_ceil(ranks).max(1);
+        Self {
+            n,
+            ranks,
+            width,
+            rows: vec![Vec::new(); n.div_ceil(width)],
+        }
+    }
+
+    pub(super) fn record(&mut self, word: usize, bits: &[u64]) {
+        for (row, masks) in self.rows.iter_mut().zip(bits.chunks(self.width)) {
+            let mut hits = [0usize; 64];
+            for &mask in masks {
+                let mut live = mask;
+                while live != 0 {
+                    hits[live.trailing_zeros() as usize] += 1;
+                    live &= live - 1;
+                }
+            }
+            row.extend(
+                hits.iter()
+                    .enumerate()
+                    .filter(|&(_, &h)| h != 0)
+                    .map(|(i, &h)| (64 * word + i, h)),
+            );
+        }
+    }
+
+    pub(super) fn review(&self, root: usize) -> Review {
+        Review::place(self.n, self.ranks, root, |cells, hits| {
+            for &(r, count) in &self.rows[cells.start / self.width] {
+                hits[r] = count;
+            }
+        })
+    }
+}
+
 impl Review {
     pub(super) fn new(plan: &HaloPlan, ranks: usize, root: usize) -> Self {
         Self::assign(plan.owners().len(), ranks, root, |i| plan.receivers(i))
@@ -48,6 +96,21 @@ impl Review {
         root: usize,
         residents: impl Fn(usize) -> &'a [usize],
     ) -> Self {
+        Self::place(n, ranks, root, |cells, hits| {
+            for i in cells {
+                for &rank in residents(i) {
+                    hits[rank] += 1;
+                }
+            }
+        })
+    }
+
+    fn place(
+        n: usize,
+        ranks: usize,
+        root: usize,
+        fill: impl Fn(Range<usize>, &mut [usize]),
+    ) -> Self {
         let width = n.div_ceil(ranks).max(1);
         let mut used = vec![false; ranks];
         let mut hits = vec![0usize; ranks];
@@ -57,11 +120,7 @@ impl Review {
         for start in (0..n).step_by(width) {
             let cells = start..(start + width).min(n);
             hits.fill(0);
-            for i in cells.clone() {
-                for &rank in residents(i) {
-                    hits[rank] += 1;
-                }
-            }
+            fill(cells.clone(), &mut hits);
             let rank = (0..ranks)
                 .map(|r| (r + root) % ranks)
                 .filter(|&r| !used[r])
@@ -202,6 +261,38 @@ impl Handoff {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn word_counts_choose_the_same_reviewers_for_every_rotation() -> Result<()> {
+        for (n, ranks) in [(0, 1), (3, 7), (27, 4), (257, 67), (384, 96)] {
+            let owners: Vec<usize> = (0..n).map(|i| (i * 7) % ranks).collect();
+            let requests =
+                (0..n).flat_map(|i| [(i, i % ranks), (i, (3 * i) % ranks), (i, (7 * i) % ranks)]);
+            let global = HaloPlan::new(owners, requests)?;
+            let mut hits = Hits::new(n, ranks);
+            for word in 0..ranks.div_ceil(64) {
+                let masks: Vec<_> = (0..n)
+                    .map(|i| {
+                        global
+                            .receivers(i)
+                            .iter()
+                            .filter(|&&r| r / 64 == word)
+                            .fold(0u64, |bits, &r| bits | 1u64 << (r % 64))
+                    })
+                    .collect();
+                hits.record(word, &masks);
+            }
+            for root in 0..ranks {
+                let reference = Review::new(&global, ranks, root);
+                let actual = hits.review(root);
+                assert_eq!(actual.path(), reference.path());
+                for i in 0..n {
+                    assert_eq!(actual.receiver(i), reference.receiver(i));
+                }
+            }
+        }
+        Ok(())
+    }
+
     #[test]
     fn assigns_disjoint_blocks_to_existing_subscribers() -> Result<()> {
         let gas = HaloPlan::new(
