@@ -1,0 +1,2206 @@
+{
+  "files": {
+    "standing-0.bin.gz": {
+      "bytes": 76560,
+      "sha256": "e1fadb9a5dc902ba6acf37c7bfd16ee58ed4be80463a7ef304a18daa73526d0d"
+    },
+    "standing-1.bin.gz": {
+      "bytes": 76542,
+      "sha256": "79a6f81704a45c796fe9e0b0159cc86380a2a310dadd0c1011bc272b8ca9f548"
+    },
+    "standing-2.bin.gz": {
+      "bytes": 76547,
+      "sha256": "1e3df372f76314a5ee9a510a821ffd565da531a0b6e8cbec690ef349be136468"
+    },
+    "travelling-0.bin.gz": {
+      "bytes": 77038,
+      "sha256": "19f2ca9d1166eb9d787c3c0f9d934d268c67ec54af7af59b2c4926cf3fe28e5e"
+    },
+    "travelling-1.bin.gz": {
+      "bytes": 77058,
+      "sha256": "e1568d8a47dfb88868c24ce54985c3592a9fda4a5728581937fda1d3c4600587"
+    },
+    "travelling-2.bin.gz": {
+      "bytes": 77062,
+      "sha256": "0982b4b6d0978398a792622949458775e8aa776a85a521cf552bd201c35e870d"
+    }
+  },
+  "frames": {
+    "standing-0": {
+      "after": {
+        "budget": {
+          "absolute": {
+            "potential": 0.43702253822366033,
+            "replay": 2.8188542295407765e-17,
+            "spatial": 0.25788501888142523
+          },
+          "l1": 0.6896360725525368,
+          "parts_squared": {
+            "potential": 0.19117737545873886,
+            "replay": 2.407341783422065e-32,
+            "spatial": 0.06653911520483655,
+            "spatial_potential": 0.21813989139874845,
+            "with_replay": 5.2005156789236014e-18
+          },
+          "rms_squared": 0.4758563820623239,
+          "signed": {
+            "potential": 0.4350663473241165,
+            "replay": 3.7905444806306335e-18,
+            "spatial": 0.25456972522842025
+          }
+        },
+        "control": {
+          "field_replay": 0.0,
+          "flux_closure": 3.5364721329909585e-17,
+          "l1": 0.6884906095171567,
+          "limited_components": 681,
+          "magnetic": {
+            "amplitude_ratio": 0.00014762756054862588,
+            "in_phase": -1.1886037154424361e-05,
+            "parts_squared": {
+              "axial": 5.970403762071699e-07,
+              "gain": 0.9997047666727994,
+              "phase": 0.0003190271954061004,
+              "transverse": 6.804261290097717e-06
+            },
+            "phase_radians": 1.6513972423208483,
+            "quadrature": 0.00014714828831590888,
+            "relative_error_squared": 1.000031195169872,
+            "relative_residual_rms": 0.0027205333422520087,
+            "target_rms": 0.06885569746590707
+          },
+          "mean": [
+            0.26726124191242445,
+            0.5345224838248491,
+            0.8017837257372732
+          ],
+          "mean_error": 3.359854026586975e-16,
+          "minimum_pressure": 0.10570791885787402,
+          "rms": {
+            "cell_ls": 7.490435131798513e-05,
+            "face_limited": 0.00025848658911608213,
+            "face_mean": 7.30848711285794e-05
+          },
+          "signed_replay": {
+            "cell_ls": 1.1546753136970622e-17,
+            "face_limited": 5.128059435421939e-15,
+            "face_mean": 4.552287095459934e-15
+          },
+          "signed_snapshot": {
+            "cell_ls": 1.734723475976807e-18,
+            "face_limited": 7.60410614683571e-15,
+            "face_mean": 7.992636771609468e-15
+          }
+        },
+        "exact": {
+          "field_replay": 1.1102230246251565e-16,
+          "flux_closure": 1.833189798219488e-17,
+          "l1": 0.2578850188814252,
+          "limited_components": 1187,
+          "magnetic": {
+            "amplitude_ratio": 0.6301051099919817,
+            "in_phase": 0.6301051099919817,
+            "parts_squared": {
+              "axial": 0.0034668277164602614,
+              "gain": 0.13682222965404398,
+              "phase": 9.006332201371967e-34,
+              "transverse": 5.604383279732112e-05
+            },
+            "phase_radians": -3.780658761830161e-17,
+            "quadrature": -2.3822124049651426e-17,
+            "relative_error_squared": 0.14034510120330165,
+            "relative_residual_rms": 0.05935378293973841,
+            "target_rms": 0.06885569746590707
+          },
+          "mean": [
+            0.26726124191242434,
+            0.5345224838248489,
+            0.8017837257372735
+          ],
+          "mean_error": 3.536807929738573e-16,
+          "minimum_pressure": 0.10072553233540897,
+          "rms": {
+            "cell_ls": 0.09205471711883652,
+            "face_limited": 0.09418816267717552,
+            "face_mean": 0.09692645126113561
+          },
+          "signed_replay": {
+            "cell_ls": 2.7478019859472624e-15,
+            "face_limited": 4.7878367936959876e-15,
+            "face_mean": 4.3576253716537394e-15
+          }
+        },
+        "fit": {
+          "condition": 5.311187866434101,
+          "constant": 9.769370063983218e-15,
+          "exchange": 2.783011451498729e-17,
+          "gap": 0.00035599584550838337,
+          "linear": 3.469446951953614e-17,
+          "polynomial": 7.322897398825638e-15,
+          "samples": [
+            72,
+            78
+          ]
+        },
+        "geometry": {
+          "area": 6.938893903907228e-18,
+          "centroid": 1.1102230246251565e-16,
+          "certified": 390,
+          "closure": 6.218463437563106e-15,
+          "minimum_area": 5.933099981139002e-55,
+          "normal_leak": 4.597017211338539e-17,
+          "slivers": 63
+        },
+        "snapshot": {
+          "bytes": 2412878,
+          "sha256": "9a8142a697c5a88f288db5bb3b104229d3f648c9504200f38f9cef4b2e324919"
+        },
+        "stored": {
+          "field_replay": 1.1102230246251565e-16,
+          "flux_closure": 3.947707574573326e-17,
+          "l1": 0.6896360725525367,
+          "limited_components": 802,
+          "magnetic": {
+            "amplitude_ratio": 0.01934087814284018,
+            "in_phase": -0.0014729044575063624,
+            "parts_squared": {
+              "axial": 1.1493443957960177e-05,
+              "gain": 0.9616923132816559,
+              "phase": 0.04162756520069309,
+              "transverse": 0.000350626146301531
+            },
+            "phase_radians": -1.6470251247015433,
+            "quadrature": -0.019284712074471085,
+            "relative_error_squared": 1.0036819980726084,
+            "relative_residual_rms": 0.019029440093168565,
+            "target_rms": 0.06885569746590707
+          },
+          "mean": [
+            0.26726124191242434,
+            0.5345224838248489,
+            0.8017837257372734
+          ],
+          "mean_error": 2.53121592765551e-16,
+          "minimum_pressure": 0.10565576436962618,
+          "rms": {
+            "cell_ls": 0.003994364351603478,
+            "face_limited": 0.0037185065780886185,
+            "face_mean": 0.004212189884502653
+          },
+          "signed_replay": {
+            "cell_ls": 1.205632815803881e-16,
+            "face_limited": 5.762534546760456e-15,
+            "face_mean": 4.6455894686658894e-15
+          }
+        }
+      },
+      "before": {
+        "budget": {
+          "absolute": {
+            "potential": 0.0,
+            "replay": 7.13026425520821e-16,
+            "spatial": 0.2538379366735083
+          },
+          "l1": 0.2538379366735082,
+          "parts_squared": {
+            "potential": 0.0,
+            "replay": 8.140063280574177e-31,
+            "spatial": 0.06443960574705981,
+            "spatial_potential": 0.0,
+            "with_replay": -4.3478864447193414e-17
+          },
+          "rms_squared": 0.06443960574705976,
+          "signed": {
+            "potential": 0.0,
+            "replay": -8.471724302517804e-17,
+            "spatial": 0.2538379366735083
+          }
+        },
+        "control": {
+          "field_replay": 0.0,
+          "flux_closure": 6.938893903907228e-18,
+          "l1": 0.6925674753606359,
+          "limited_components": 896,
+          "magnetic": {
+            "amplitude_ratio": 0.006590836711994081,
+            "in_phase": -0.006590836711994081,
+            "parts_squared": {
+              "axial": 8.59646898119063e-08,
+              "gain": 0.986861765704576,
+              "phase": 0.026363346847976324,
+              "transverse": 7.542356307910504e-31
+            },
+            "phase_radians": 3.1415926535897927,
+            "quadrature": 4.409582302005473e-18,
+            "relative_error_squared": 1.013225198517242,
+            "relative_residual_rms": 0.0002931973564203919,
+            "target_rms": 0.06880327345749226
+          },
+          "mean": [
+            0.26726124191242423,
+            0.5345224838248475,
+            0.8017837257372733
+          ],
+          "mean_error": 1.340532028116623e-15,
+          "minimum_pressure": 0.10507059028882021,
+          "rms": {
+            "cell_ls": 0.001692397255944623,
+            "face_limited": 0.0018949185219189583,
+            "face_mean": 0.001692397255944628
+          },
+          "signed_replay": {
+            "cell_ls": 2.6020852139652106e-18,
+            "face_limited": 4.440892098500626e-15,
+            "face_mean": 3.552713678800501e-15
+          },
+          "signed_snapshot": {
+            "cell_ls": 0.0,
+            "face_limited": 0.0,
+            "face_mean": 0.0
+          }
+        },
+        "exact": {
+          "field_replay": 2.220446049250313e-16,
+          "flux_closure": 6.635317295611287e-17,
+          "l1": 0.25383793667350824,
+          "limited_components": 896,
+          "magnetic": {
+            "amplitude_ratio": 0.6360800967849588,
+            "in_phase": 0.6360800967849588,
+            "parts_squared": {
+              "axial": 0.0036862946277652978,
+              "gain": 0.13243769595604496,
+              "phase": 6.577020500545078e-32,
+              "transverse": 5.9180768040649345e-31
+            },
+            "phase_radians": -3.215575377613133e-16,
+            "quadrature": -2.0453634974114923e-16,
+            "relative_error_squared": 0.13612399058381022,
+            "relative_residual_rms": 0.06071486331834486,
+            "target_rms": 0.06880327345749226
+          },
+          "mean": [
+            0.2672612419124235,
+            0.534522483824847,
+            0.8017837257372749
+          ],
+          "mean_error": 2.5789789302735168e-15,
+          "minimum_pressure": 0.10073931426612252,
+          "rms": {
+            "cell_ls": 0.11283759382215354,
+            "face_limited": 0.10349964216947626,
+            "face_mean": 0.11283759382215378
+          },
+          "signed_replay": {
+            "cell_ls": 3.0531133177191805e-16,
+            "face_limited": 3.3306690738754696e-15,
+            "face_mean": 1.9984014443252818e-15
+          }
+        },
+        "fit": {
+          "condition": 5.273598986750178,
+          "constant": 0.0,
+          "exchange": 7.792703114739563e-20,
+          "gap": 0.040000000000000036,
+          "linear": 0.0,
+          "polynomial": 2.1746493494845254e-14,
+          "samples": [
+            81,
+            81
+          ]
+        },
+        "geometry": {
+          "area": 0.0,
+          "centroid": 0.0,
+          "certified": 0,
+          "closure": 0.0,
+          "minimum_area": 0.015625,
+          "normal_leak": 0.0,
+          "slivers": 0
+        },
+        "snapshot": {
+          "bytes": 1226824,
+          "sha256": "58bcf88e8ede40d61350b4a9785a4afe87bbbd4439858111b5597dc1a5fa97cf"
+        },
+        "stored": {
+          "field_replay": 2.220446049250313e-16,
+          "flux_closure": 6.635317295611287e-17,
+          "l1": 0.25383793667350824,
+          "limited_components": 896,
+          "magnetic": {
+            "amplitude_ratio": 0.6360800967849588,
+            "in_phase": 0.6360800967849588,
+            "parts_squared": {
+              "axial": 0.0036862946277652978,
+              "gain": 0.13243769595604496,
+              "phase": 6.577020500545078e-32,
+              "transverse": 5.9180768040649345e-31
+            },
+            "phase_radians": -3.215575377613133e-16,
+            "quadrature": -2.0453634974114923e-16,
+            "relative_error_squared": 0.13612399058381022,
+            "relative_residual_rms": 0.06071486331834486,
+            "target_rms": 0.06880327345749226
+          },
+          "mean": [
+            0.2672612419124235,
+            0.534522483824847,
+            0.8017837257372749
+          ],
+          "mean_error": 2.5789789302735168e-15,
+          "minimum_pressure": 0.10073931426612252,
+          "rms": {
+            "cell_ls": 0.11283759382215354,
+            "face_limited": 0.10349964216947626,
+            "face_mean": 0.11283759382215378
+          },
+          "signed_replay": {
+            "cell_ls": 3.0531133177191805e-16,
+            "face_limited": 3.3306690738754696e-15,
+            "face_mean": 1.9984014443252818e-15
+          }
+        }
+      },
+      "inputs": [
+        {
+          "bytes": 268336,
+          "sha256": "953e6dbcfc92c9753628a5aa9bfbc33c84e23efa5cc68d797d925ef45e332386"
+        },
+        {
+          "bytes": 391224,
+          "sha256": "eeb926d1abef65a93f2c1652b3f70b3b34ab2fadcdc77fd2b8a8ff4cedf6ec3d"
+        },
+        {
+          "bytes": 391224,
+          "sha256": "eeb926d1abef65a93f2c1652b3f70b3b34ab2fadcdc77fd2b8a8ff4cedf6ec3d"
+        },
+        {
+          "bytes": 512164,
+          "sha256": "927b511119ffb0ab0d00c44643b84fa48972ec33839d4015642c8e0538f884da"
+        },
+        {
+          "bytes": 760092,
+          "sha256": "ca0ecec66b09715f5cb47bf4f423c7031b585ccf6a83ff436d760943fcf67a15"
+        },
+        {
+          "bytes": 760092,
+          "sha256": "942802464f85f0c40a9d3161136290c50f9b44145a24fa7ad7df116e568c7ff5"
+        }
+      ]
+    },
+    "standing-1": {
+      "after": {
+        "budget": {
+          "absolute": {
+            "potential": 0.4370225382236708,
+            "replay": 2.9272748928218917e-17,
+            "spatial": 0.25788501888142495
+          },
+          "l1": 0.6896360725525468,
+          "parts_squared": {
+            "potential": 0.19117737545874855,
+            "replay": 2.828638733208251e-32,
+            "spatial": 0.06653911520483641,
+            "spatial_potential": 0.2181398913987534,
+            "with_replay": 1.3321611516141544e-18
+          },
+          "rms_squared": 0.4758563820623384,
+          "signed": {
+            "potential": 0.43506634732412697,
+            "replay": 9.675449633460156e-19,
+            "spatial": 0.2545697252284198
+          }
+        },
+        "control": {
+          "field_replay": 0.0,
+          "flux_closure": 1.4864572057973032e-17,
+          "l1": 0.6884906095171567,
+          "limited_components": 678,
+          "magnetic": {
+            "amplitude_ratio": 0.00014762756054869964,
+            "in_phase": -1.1886037154321641e-05,
+            "parts_squared": {
+              "axial": 5.970403761922175e-07,
+              "gain": 0.9997047666727994,
+              "phase": 0.00031902719540604247,
+              "transverse": 6.804261290135594e-06
+            },
+            "phase_radians": 1.65139724232011,
+            "quadrature": 0.00014714828831599117,
+            "relative_error_squared": 1.0000311951698715,
+            "relative_residual_rms": 0.002720533342256222,
+            "target_rms": 0.06885569746590707
+          },
+          "mean": [
+            0.26726124191242434,
+            0.5345224838248486,
+            0.8017837257372743
+          ],
+          "mean_error": 1.1279440944010576e-15,
+          "minimum_pressure": 0.1057079188578462,
+          "rms": {
+            "cell_ls": 7.490435131821318e-05,
+            "face_limited": 0.0002582138647769021,
+            "face_mean": 7.308487112885391e-05
+          },
+          "signed_replay": {
+            "cell_ls": 2.42861286636753e-17,
+            "face_limited": 5.633433173071745e-15,
+            "face_mean": 4.662801178154097e-15
+          },
+          "signed_snapshot": {
+            "cell_ls": 1.8973538018496328e-18,
+            "face_limited": 6.60441753369545e-15,
+            "face_mean": 6.994215319758301e-15
+          }
+        },
+        "exact": {
+          "field_replay": 1.1102230246251565e-16,
+          "flux_closure": 2.5970080119738923e-17,
+          "l1": 0.25788501888142495,
+          "limited_components": 1194,
+          "magnetic": {
+            "amplitude_ratio": 0.6301051099919819,
+            "in_phase": 0.6301051099919819,
+            "parts_squared": {
+              "axial": 0.003466827716460239,
+              "gain": 0.1368222296540438,
+              "phase": 1.1330522278818627e-32,
+              "transverse": 5.604383279731661e-05
+            },
+            "phase_radians": 1.3409681527166388e-16,
+            "quadrature": 8.449508853632624e-17,
+            "relative_error_squared": 0.14034510120330135,
+            "relative_residual_rms": 0.059353782939738184,
+            "target_rms": 0.06885569746590707
+          },
+          "mean": [
+            0.2672612419124245,
+            0.5345224838248488,
+            0.8017837257372723
+          ],
+          "mean_error": 8.906482547716647e-16,
+          "minimum_pressure": 0.10072553233537522,
+          "rms": {
+            "cell_ls": 0.09205471711883287,
+            "face_limited": 0.09395685749395215,
+            "face_mean": 0.09692645126113268
+          },
+          "signed_replay": {
+            "cell_ls": 3.747002708109903e-15,
+            "face_limited": 4.884981308350689e-15,
+            "face_mean": 6.661338147750939e-15
+          }
+        },
+        "fit": {
+          "condition": 5.311187866434137,
+          "constant": 8.938035276509874e-15,
+          "exchange": 1.2658060363768264e-17,
+          "gap": 0.0003559958455121581,
+          "linear": 3.469446951953614e-17,
+          "polynomial": 8.104050817511785e-15,
+          "samples": [
+            72,
+            78
+          ]
+        },
+        "geometry": {
+          "area": 6.938893903907228e-18,
+          "centroid": 1.1102230246251565e-16,
+          "certified": 499,
+          "closure": 6.412411694513791e-15,
+          "minimum_area": 1.1969896526863083e-32,
+          "normal_leak": 4.347650711666873e-17,
+          "slivers": 83
+        },
+        "snapshot": {
+          "bytes": 2435357,
+          "sha256": "9d38d0e0f3ad33649a67d35991ab89f68586145510ce8b280811b0c7c8769de5"
+        },
+        "stored": {
+          "field_replay": 1.1102230246251565e-16,
+          "flux_closure": 5.794013235363503e-17,
+          "l1": 0.6896360725525466,
+          "limited_components": 807,
+          "magnetic": {
+            "amplitude_ratio": 0.019340878142846126,
+            "in_phase": -0.0014729044575209117,
+            "parts_squared": {
+              "axial": 1.1493443958037213e-05,
+              "gain": 0.9616923132816442,
+              "phase": 0.041627565200734074,
+              "transverse": 0.0003506261463027165
+            },
+            "phase_radians": -1.6470251247022742,
+            "quadrature": -0.01928471207447594,
+            "relative_error_squared": 1.0036819980726388,
+            "relative_residual_rms": 0.019029440093201736,
+            "target_rms": 0.06885569746590707
+          },
+          "mean": [
+            0.26726124191242423,
+            0.534522483824849,
+            0.8017837257372733
+          ],
+          "mean_error": 2.97453132042593e-16,
+          "minimum_pressure": 0.10565576436959569,
+          "rms": {
+            "cell_ls": 0.003994364351605624,
+            "face_limited": 0.0037245999523248074,
+            "face_mean": 0.004212189884505032
+          },
+          "signed_replay": {
+            "cell_ls": 1.3357370765021415e-16,
+            "face_limited": 5.793976409762536e-15,
+            "face_mean": 5.2241197479041546e-15
+          }
+        }
+      },
+      "before": {
+        "budget": {
+          "absolute": {
+            "potential": 0.0,
+            "replay": 7.13026425520821e-16,
+            "spatial": 0.2538379366735083
+          },
+          "l1": 0.2538379366735082,
+          "parts_squared": {
+            "potential": 0.0,
+            "replay": 8.140063280574177e-31,
+            "spatial": 0.06443960574705981,
+            "spatial_potential": 0.0,
+            "with_replay": -4.3478864447193414e-17
+          },
+          "rms_squared": 0.06443960574705976,
+          "signed": {
+            "potential": 0.0,
+            "replay": -8.471724302517804e-17,
+            "spatial": 0.2538379366735083
+          }
+        },
+        "control": {
+          "field_replay": 0.0,
+          "flux_closure": 6.938893903907228e-18,
+          "l1": 0.6925674753606359,
+          "limited_components": 896,
+          "magnetic": {
+            "amplitude_ratio": 0.006590836711994081,
+            "in_phase": -0.006590836711994081,
+            "parts_squared": {
+              "axial": 8.59646898119063e-08,
+              "gain": 0.986861765704576,
+              "phase": 0.026363346847976324,
+              "transverse": 7.542356307910504e-31
+            },
+            "phase_radians": 3.1415926535897927,
+            "quadrature": 4.409582302005473e-18,
+            "relative_error_squared": 1.013225198517242,
+            "relative_residual_rms": 0.0002931973564203919,
+            "target_rms": 0.06880327345749226
+          },
+          "mean": [
+            0.26726124191242423,
+            0.5345224838248475,
+            0.8017837257372733
+          ],
+          "mean_error": 1.340532028116623e-15,
+          "minimum_pressure": 0.10507059028881946,
+          "rms": {
+            "cell_ls": 0.001692397255944623,
+            "face_limited": 0.0018949185219189583,
+            "face_mean": 0.001692397255944628
+          },
+          "signed_replay": {
+            "cell_ls": 2.6020852139652106e-18,
+            "face_limited": 4.440892098500626e-15,
+            "face_mean": 3.552713678800501e-15
+          },
+          "signed_snapshot": {
+            "cell_ls": 0.0,
+            "face_limited": 0.0,
+            "face_mean": 0.0
+          }
+        },
+        "exact": {
+          "field_replay": 2.220446049250313e-16,
+          "flux_closure": 6.635317295611287e-17,
+          "l1": 0.25383793667350824,
+          "limited_components": 896,
+          "magnetic": {
+            "amplitude_ratio": 0.6360800967849588,
+            "in_phase": 0.6360800967849588,
+            "parts_squared": {
+              "axial": 0.0036862946277652978,
+              "gain": 0.13243769595604496,
+              "phase": 6.577020500545078e-32,
+              "transverse": 5.9180768040649345e-31
+            },
+            "phase_radians": -3.215575377613133e-16,
+            "quadrature": -2.0453634974114923e-16,
+            "relative_error_squared": 0.13612399058381022,
+            "relative_residual_rms": 0.06071486331834486,
+            "target_rms": 0.06880327345749226
+          },
+          "mean": [
+            0.2672612419124235,
+            0.534522483824847,
+            0.8017837257372749
+          ],
+          "mean_error": 2.5789789302735168e-15,
+          "minimum_pressure": 0.10073931426612208,
+          "rms": {
+            "cell_ls": 0.11283759382215354,
+            "face_limited": 0.10349964216947626,
+            "face_mean": 0.11283759382215378
+          },
+          "signed_replay": {
+            "cell_ls": 3.0531133177191805e-16,
+            "face_limited": 3.3306690738754696e-15,
+            "face_mean": 1.9984014443252818e-15
+          }
+        },
+        "fit": {
+          "condition": 5.273598986750178,
+          "constant": 0.0,
+          "exchange": 7.792703114739563e-20,
+          "gap": 0.040000000000000036,
+          "linear": 0.0,
+          "polynomial": 2.1746493494845254e-14,
+          "samples": [
+            81,
+            81
+          ]
+        },
+        "geometry": {
+          "area": 0.0,
+          "centroid": 0.0,
+          "certified": 0,
+          "closure": 0.0,
+          "minimum_area": 0.015625,
+          "normal_leak": 0.0,
+          "slivers": 0
+        },
+        "snapshot": {
+          "bytes": 1226824,
+          "sha256": "456b625232fe1f12660ed04eb54f2a5864ffa5af6aa1f2458869df549fa76cf6"
+        },
+        "stored": {
+          "field_replay": 2.220446049250313e-16,
+          "flux_closure": 6.635317295611287e-17,
+          "l1": 0.25383793667350824,
+          "limited_components": 896,
+          "magnetic": {
+            "amplitude_ratio": 0.6360800967849588,
+            "in_phase": 0.6360800967849588,
+            "parts_squared": {
+              "axial": 0.0036862946277652978,
+              "gain": 0.13243769595604496,
+              "phase": 6.577020500545078e-32,
+              "transverse": 5.9180768040649345e-31
+            },
+            "phase_radians": -3.215575377613133e-16,
+            "quadrature": -2.0453634974114923e-16,
+            "relative_error_squared": 0.13612399058381022,
+            "relative_residual_rms": 0.06071486331834486,
+            "target_rms": 0.06880327345749226
+          },
+          "mean": [
+            0.2672612419124235,
+            0.534522483824847,
+            0.8017837257372749
+          ],
+          "mean_error": 2.5789789302735168e-15,
+          "minimum_pressure": 0.10073931426612208,
+          "rms": {
+            "cell_ls": 0.11283759382215354,
+            "face_limited": 0.10349964216947626,
+            "face_mean": 0.11283759382215378
+          },
+          "signed_replay": {
+            "cell_ls": 3.0531133177191805e-16,
+            "face_limited": 3.3306690738754696e-15,
+            "face_mean": 1.9984014443252818e-15
+          }
+        }
+      },
+      "inputs": [
+        {
+          "bytes": 268336,
+          "sha256": "953e6dbcfc92c9753628a5aa9bfbc33c84e23efa5cc68d797d925ef45e332386"
+        },
+        {
+          "bytes": 391224,
+          "sha256": "eeb926d1abef65a93f2c1652b3f70b3b34ab2fadcdc77fd2b8a8ff4cedf6ec3d"
+        },
+        {
+          "bytes": 391224,
+          "sha256": "eeb926d1abef65a93f2c1652b3f70b3b34ab2fadcdc77fd2b8a8ff4cedf6ec3d"
+        },
+        {
+          "bytes": 515284,
+          "sha256": "c3749b6e53cd42aabba06364f0ca080d9106f2aeefb057223c429f49002f8fe6"
+        },
+        {
+          "bytes": 764812,
+          "sha256": "09802607a3f00b1acd3798e1047d3ed19a63680633dbbca2ec5045c12be3fb26"
+        },
+        {
+          "bytes": 764812,
+          "sha256": "a69be5531739775f7112e612452b84f3aa58deaace66ce225b6377ca5126e595"
+        }
+      ]
+    },
+    "standing-2": {
+      "after": {
+        "budget": {
+          "absolute": {
+            "potential": 0.4370225382236608,
+            "replay": 3.1441098517428926e-17,
+            "spatial": 0.25788501888142557
+          },
+          "l1": 0.6896360725525364,
+          "parts_squared": {
+            "potential": 0.19117737545874114,
+            "replay": 2.94901993680835e-32,
+            "spatial": 0.06653911520483675,
+            "spatial_potential": 0.21813989139874876,
+            "with_replay": -3.3950240925288466e-18
+          },
+          "rms_squared": 0.47585638206232667,
+          "signed": {
+            "potential": 0.4350663473241165,
+            "replay": -2.4463865607472825e-18,
+            "spatial": 0.25456972522841986
+          }
+        },
+        "control": {
+          "field_replay": 5.551115123125783e-17,
+          "flux_closure": 2.3297147816517194e-17,
+          "l1": 0.6884906095171567,
+          "limited_components": 682,
+          "magnetic": {
+            "amplitude_ratio": 0.00014762756054749669,
+            "in_phase": -1.1886037154483213e-05,
+            "parts_squared": {
+              "axial": 5.970403760902095e-07,
+              "gain": 0.9997047666728016,
+              "phase": 0.0003190271954039597,
+              "transverse": 6.804261290146847e-06
+            },
+            "phase_radians": 1.6513972423218661,
+            "quadrature": 0.00014714828831477125,
+            "relative_error_squared": 1.000031195169872,
+            "relative_residual_rms": 0.0027205333422395425,
+            "target_rms": 0.06885569746590708
+          },
+          "mean": [
+            0.26726124191242434,
+            0.534522483824849,
+            0.8017837257372734
+          ],
+          "mean_error": 3.1730470888538307e-16,
+          "minimum_pressure": 0.10570791885780297,
+          "rms": {
+            "cell_ls": 7.490435131549616e-05,
+            "face_limited": 0.00025887271370876217,
+            "face_mean": 7.308487112511473e-05
+          },
+          "signed_replay": {
+            "cell_ls": 1.9786689647860456e-17,
+            "face_limited": 4.163681931786817e-15,
+            "face_mean": 4.815090925806842e-15
+          },
+          "signed_snapshot": {
+            "cell_ls": 2.0420947918764476e-16,
+            "face_limited": 6.217248937900877e-15,
+            "face_mean": 6.549977032109522e-15
+          }
+        },
+        "exact": {
+          "field_replay": 1.1102230246251565e-16,
+          "flux_closure": 1.5445537126941554e-17,
+          "l1": 0.2578850188814255,
+          "limited_components": 1184,
+          "magnetic": {
+            "amplitude_ratio": 0.6301051099919811,
+            "in_phase": 0.6301051099919811,
+            "parts_squared": {
+              "axial": 0.0034668277164602167,
+              "gain": 0.1368222296540444,
+              "phase": 3.540271546270059e-34,
+              "transverse": 5.604383279730434e-05
+            },
+            "phase_radians": -2.370346227956883e-17,
+            "quadrature": -1.4935672706858492e-17,
+            "relative_error_squared": 0.14034510120330196,
+            "relative_residual_rms": 0.05935378293973789,
+            "target_rms": 0.06885569746590708
+          },
+          "mean": [
+            0.2672612419124242,
+            0.5345224838248497,
+            0.8017837257372732
+          ],
+          "mean_error": 9.109698410400205e-16,
+          "minimum_pressure": 0.1007255323348962,
+          "rms": {
+            "cell_ls": 0.09205471711883596,
+            "face_limited": 0.0943323749172991,
+            "face_mean": 0.09692645126113543
+          },
+          "signed_replay": {
+            "cell_ls": 4.1772141301521515e-15,
+            "face_limited": 4.926614671774132e-15,
+            "face_mean": 4.884981308350689e-15
+          }
+        },
+        "fit": {
+          "condition": 5.3111878664340475,
+          "constant": 7.77186444567439e-15,
+          "exchange": 4.7935288551015365e-17,
+          "gap": 0.0003559958454757428,
+          "linear": 3.469446951953614e-17,
+          "polynomial": 7.311259116827959e-15,
+          "samples": [
+            72,
+            78
+          ]
+        },
+        "geometry": {
+          "area": 6.938893903907228e-18,
+          "centroid": 1.1102230246251565e-16,
+          "certified": 517,
+          "closure": 5.662595811804433e-15,
+          "minimum_area": 4.082378976225957e-30,
+          "normal_leak": 4.83554168928535e-17,
+          "slivers": 84
+        },
+        "snapshot": {
+          "bytes": 2436544,
+          "sha256": "ba9de6bca112c815277e72ec992022cf0c18e8835128c7c5d3b82c8400b2d718"
+        },
+        "stored": {
+          "field_replay": 1.1102230246251565e-16,
+          "flux_closure": 4.412708401972574e-17,
+          "l1": 0.6896360725525364,
+          "limited_components": 800,
+          "magnetic": {
+            "amplitude_ratio": 0.01934087814286872,
+            "in_phase": -0.0014729044575064493,
+            "parts_squared": {
+              "axial": 1.1493443956201064e-05,
+              "gain": 0.9616923132816,
+              "phase": 0.04162756520075034,
+              "transverse": 0.0003506261463072694
+            },
+            "phase_radians": -1.6470251247014351,
+            "quadrature": -0.0192847120744997,
+            "relative_error_squared": 1.0036819980726137,
+            "relative_residual_rms": 0.01902944009327312,
+            "target_rms": 0.06885569746590708
+          },
+          "mean": [
+            0.26726124191242456,
+            0.5345224838248487,
+            0.8017837257372731
+          ],
+          "mean_error": 2.2774246026000513e-16,
+          "minimum_pressure": 0.10565576436970522,
+          "rms": {
+            "cell_ls": 0.003994364351605058,
+            "face_limited": 0.0037037105578274104,
+            "face_mean": 0.004212189884505336
+          },
+          "signed_replay": {
+            "cell_ls": 1.7433970933566911e-16,
+            "face_limited": 4.44132577936962e-15,
+            "face_mean": 5.76600399371241e-15
+          }
+        }
+      },
+      "before": {
+        "budget": {
+          "absolute": {
+            "potential": 0.0,
+            "replay": 7.13026425520821e-16,
+            "spatial": 0.2538379366735083
+          },
+          "l1": 0.2538379366735082,
+          "parts_squared": {
+            "potential": 0.0,
+            "replay": 8.140063280574177e-31,
+            "spatial": 0.06443960574705981,
+            "spatial_potential": 0.0,
+            "with_replay": -4.3478864447193414e-17
+          },
+          "rms_squared": 0.06443960574705976,
+          "signed": {
+            "potential": 0.0,
+            "replay": -8.471724302517804e-17,
+            "spatial": 0.2538379366735083
+          }
+        },
+        "control": {
+          "field_replay": 0.0,
+          "flux_closure": 6.938893903907228e-18,
+          "l1": 0.6925674753606359,
+          "limited_components": 896,
+          "magnetic": {
+            "amplitude_ratio": 0.006590836711994081,
+            "in_phase": -0.006590836711994081,
+            "parts_squared": {
+              "axial": 8.59646898119063e-08,
+              "gain": 0.986861765704576,
+              "phase": 0.026363346847976324,
+              "transverse": 7.542356307910504e-31
+            },
+            "phase_radians": 3.1415926535897927,
+            "quadrature": 4.409582302005473e-18,
+            "relative_error_squared": 1.013225198517242,
+            "relative_residual_rms": 0.0002931973564203919,
+            "target_rms": 0.06880327345749226
+          },
+          "mean": [
+            0.26726124191242423,
+            0.5345224838248475,
+            0.8017837257372733
+          ],
+          "mean_error": 1.340532028116623e-15,
+          "minimum_pressure": 0.10507059028881828,
+          "rms": {
+            "cell_ls": 0.001692397255944623,
+            "face_limited": 0.0018949185219189583,
+            "face_mean": 0.001692397255944628
+          },
+          "signed_replay": {
+            "cell_ls": 2.6020852139652106e-18,
+            "face_limited": 4.440892098500626e-15,
+            "face_mean": 3.552713678800501e-15
+          },
+          "signed_snapshot": {
+            "cell_ls": 0.0,
+            "face_limited": 0.0,
+            "face_mean": 0.0
+          }
+        },
+        "exact": {
+          "field_replay": 2.220446049250313e-16,
+          "flux_closure": 6.635317295611287e-17,
+          "l1": 0.25383793667350824,
+          "limited_components": 896,
+          "magnetic": {
+            "amplitude_ratio": 0.6360800967849588,
+            "in_phase": 0.6360800967849588,
+            "parts_squared": {
+              "axial": 0.0036862946277652978,
+              "gain": 0.13243769595604496,
+              "phase": 6.577020500545078e-32,
+              "transverse": 5.9180768040649345e-31
+            },
+            "phase_radians": -3.215575377613133e-16,
+            "quadrature": -2.0453634974114923e-16,
+            "relative_error_squared": 0.13612399058381022,
+            "relative_residual_rms": 0.06071486331834486,
+            "target_rms": 0.06880327345749226
+          },
+          "mean": [
+            0.2672612419124235,
+            0.534522483824847,
+            0.8017837257372749
+          ],
+          "mean_error": 2.5789789302735168e-15,
+          "minimum_pressure": 0.1007393142661215,
+          "rms": {
+            "cell_ls": 0.11283759382215354,
+            "face_limited": 0.10349964216947626,
+            "face_mean": 0.11283759382215378
+          },
+          "signed_replay": {
+            "cell_ls": 3.0531133177191805e-16,
+            "face_limited": 3.3306690738754696e-15,
+            "face_mean": 1.9984014443252818e-15
+          }
+        },
+        "fit": {
+          "condition": 5.273598986750178,
+          "constant": 0.0,
+          "exchange": 7.792703114739563e-20,
+          "gap": 0.040000000000000036,
+          "linear": 0.0,
+          "polynomial": 2.1746493494845254e-14,
+          "samples": [
+            81,
+            81
+          ]
+        },
+        "geometry": {
+          "area": 0.0,
+          "centroid": 0.0,
+          "certified": 0,
+          "closure": 0.0,
+          "minimum_area": 0.015625,
+          "normal_leak": 0.0,
+          "slivers": 0
+        },
+        "snapshot": {
+          "bytes": 1226824,
+          "sha256": "8dd881dd19632c0f70d6cd5717c42c6fbdc10ea6fb8f41f3dfb55afb74c5ae06"
+        },
+        "stored": {
+          "field_replay": 2.220446049250313e-16,
+          "flux_closure": 6.635317295611287e-17,
+          "l1": 0.25383793667350824,
+          "limited_components": 896,
+          "magnetic": {
+            "amplitude_ratio": 0.6360800967849588,
+            "in_phase": 0.6360800967849588,
+            "parts_squared": {
+              "axial": 0.0036862946277652978,
+              "gain": 0.13243769595604496,
+              "phase": 6.577020500545078e-32,
+              "transverse": 5.9180768040649345e-31
+            },
+            "phase_radians": -3.215575377613133e-16,
+            "quadrature": -2.0453634974114923e-16,
+            "relative_error_squared": 0.13612399058381022,
+            "relative_residual_rms": 0.06071486331834486,
+            "target_rms": 0.06880327345749226
+          },
+          "mean": [
+            0.2672612419124235,
+            0.534522483824847,
+            0.8017837257372749
+          ],
+          "mean_error": 2.5789789302735168e-15,
+          "minimum_pressure": 0.1007393142661215,
+          "rms": {
+            "cell_ls": 0.11283759382215354,
+            "face_limited": 0.10349964216947626,
+            "face_mean": 0.11283759382215378
+          },
+          "signed_replay": {
+            "cell_ls": 3.0531133177191805e-16,
+            "face_limited": 3.3306690738754696e-15,
+            "face_mean": 1.9984014443252818e-15
+          }
+        }
+      },
+      "inputs": [
+        {
+          "bytes": 268336,
+          "sha256": "953e6dbcfc92c9753628a5aa9bfbc33c84e23efa5cc68d797d925ef45e332386"
+        },
+        {
+          "bytes": 391224,
+          "sha256": "eeb926d1abef65a93f2c1652b3f70b3b34ab2fadcdc77fd2b8a8ff4cedf6ec3d"
+        },
+        {
+          "bytes": 391224,
+          "sha256": "eeb926d1abef65a93f2c1652b3f70b3b34ab2fadcdc77fd2b8a8ff4cedf6ec3d"
+        },
+        {
+          "bytes": 515440,
+          "sha256": "bde5b8dd80fc0be1fe13fbf4078b11651c47f519eede2ca2c2162ab49b59ea24"
+        },
+        {
+          "bytes": 765048,
+          "sha256": "acad088aea74d95a1ecae135711ead6036f2b5f94f12ca0c742480da896ece64"
+        },
+        {
+          "bytes": 765048,
+          "sha256": "d20ed828c4fcde2ffcb6740b76579eae456a33c2658af514c887c471ef5564b5"
+        }
+      ]
+    },
+    "travelling-0": {
+      "after": {
+        "budget": {
+          "absolute": {
+            "potential": 0.43621546421683843,
+            "replay": 4.749764568756797e-16,
+            "spatial": 0.2578854580627706
+          },
+          "l1": 0.6303154284113524,
+          "parts_squared": {
+            "potential": 0.19174403775390747,
+            "replay": 4.813324418718466e-31,
+            "spatial": 0.06653933649311572,
+            "spatial_potential": 0.14091183671546897,
+            "with_replay": -8.96466329584796e-18
+          },
+          "rms_squared": 0.3991952109624922,
+          "signed": {
+            "potential": 0.4132395039246808,
+            "replay": -7.181804385253625e-18,
+            "spatial": 0.21707592448667154
+          }
+        },
+        "control": {
+          "field_replay": 1.1102230246251565e-16,
+          "flux_closure": 6.740560291191183e-17,
+          "l1": 0.6901361270615081,
+          "limited_components": 768,
+          "magnetic": {
+            "amplitude_ratio": 0.005436037041059336,
+            "in_phase": -0.002404449687816584,
+            "parts_squared": {
+              "axial": 1.2257705471160632e-06,
+              "gain": 0.9891574764165931,
+              "phase": 0.015680973457751837,
+              "transverse": 2.133960119400705e-05
+            },
+            "phase_radians": -2.0289764293102044,
+            "quadrature": -0.004875358490462816,
+            "relative_error_squared": 1.004861015246086,
+            "relative_residual_rms": 0.004750302278921112,
+            "target_rms": 0.06885569746590707
+          },
+          "mean": [
+            0.26726124191242445,
+            0.5345224838248489,
+            0.8017837257372731
+          ],
+          "mean_error": 1.657069798394177e-16,
+          "minimum_pressure": 0.10455324309283877,
+          "rms": {
+            "cell_ls": 0.0012350838841996253,
+            "face_limited": 0.0015195898880980185,
+            "face_mean": 0.0012713581656355435
+          },
+          "signed_replay": {
+            "cell_ls": 5.572799166575493e-17,
+            "face_limited": 4.857659413604054e-15,
+            "face_mean": 4.601137179593984e-15
+          },
+          "signed_snapshot": {
+            "cell_ls": 4.0917789989602937e-16,
+            "face_limited": 7.1045599958630135e-15,
+            "face_mean": 7.548649205713076e-15
+          }
+        },
+        "exact": {
+          "field_replay": 1.1102230246251565e-16,
+          "flux_closure": 1.2973718993905682e-17,
+          "l1": 0.2578854580627705,
+          "limited_components": 1186,
+          "magnetic": {
+            "amplitude_ratio": 0.6301051099919817,
+            "in_phase": 0.6301051099919817,
+            "parts_squared": {
+              "axial": 0.0034672944603572997,
+              "gain": 0.13682222965404398,
+              "phase": 1.2871784752125025e-33,
+              "transverse": 5.6043832797319006e-05
+            },
+            "phase_radians": -4.51973407800689e-17,
+            "quadrature": -2.847907538357039e-17,
+            "relative_error_squared": 0.14034556794719868,
+            "relative_residual_rms": 0.059357714689453965,
+            "target_rms": 0.06885569746590707
+          },
+          "mean": [
+            0.26726124191242456,
+            0.5345224838248487,
+            0.8017837257372732
+          ],
+          "mean_error": 1.9915500417109935e-16,
+          "minimum_pressure": 0.10037256450342533,
+          "rms": {
+            "cell_ls": 0.09204459526977342,
+            "face_limited": 0.09443959064823562,
+            "face_mean": 0.09692533399857765
+          },
+          "signed_replay": {
+            "cell_ls": 2.7478019859472624e-15,
+            "face_limited": 5.6066262743570405e-15,
+            "face_mean": 5.245803791353865e-15
+          }
+        },
+        "fit": {
+          "condition": 5.311187866434101,
+          "constant": 9.769370063983218e-15,
+          "exchange": 2.783011451498729e-17,
+          "gap": 0.00035599584550838337,
+          "linear": 4.163336342344337e-17,
+          "polynomial": 7.322897398825638e-15,
+          "samples": [
+            72,
+            78
+          ]
+        },
+        "geometry": {
+          "area": 6.938893903907228e-18,
+          "centroid": 1.1102230246251565e-16,
+          "certified": 390,
+          "closure": 6.218463437563106e-15,
+          "minimum_area": 5.933099981139002e-55,
+          "normal_leak": 4.597017211338539e-17,
+          "slivers": 63
+        },
+        "snapshot": {
+          "bytes": 2412878,
+          "sha256": "bbbf654c94d6fd72d1e67e39c66c34db3dd9166419a786557e37eeda0df0c72b"
+        },
+        "stored": {
+          "field_replay": 1.1102230246251565e-16,
+          "flux_closure": 4.257762370804717e-17,
+          "l1": 0.6303154284113522,
+          "limited_components": 1160,
+          "magnetic": {
+            "amplitude_ratio": 0.5283512227345122,
+            "in_phase": 0.2224747521786625,
+            "parts_squared": {
+              "axial": 0.002775872129823557,
+              "gain": 0.22245256909602973,
+              "phase": 0.6117529411116993,
+              "transverse": 0.005005952629775045
+            },
+            "phase_radians": 1.136167681970235,
+            "quadrature": 0.47922854590278413,
+            "relative_error_squared": 0.8419873349673278,
+            "relative_residual_rms": 0.08821465161524249,
+            "target_rms": 0.06885569746590707
+          },
+          "mean": [
+            0.26726124191242434,
+            0.5345224838248486,
+            0.8017837257372732
+          ],
+          "mean_error": 2.2774246026000513e-16,
+          "minimum_pressure": 0.10185128868694945,
+          "rms": {
+            "cell_ls": 0.07984480299539172,
+            "face_limited": 0.08365016352930563,
+            "face_mean": 0.08391970471745297
+          },
+          "signed_replay": {
+            "cell_ls": 2.192690473634684e-15,
+            "face_limited": 5.440092820663267e-15,
+            "face_mean": 4.7878367936959876e-15
+          }
+        }
+      },
+      "before": {
+        "budget": {
+          "absolute": {
+            "potential": 0.0,
+            "replay": 7.13026425520821e-16,
+            "spatial": 0.2538379366735083
+          },
+          "l1": 0.2538379366735082,
+          "parts_squared": {
+            "potential": 0.0,
+            "replay": 8.140063280574177e-31,
+            "spatial": 0.06443960574705981,
+            "spatial_potential": 0.0,
+            "with_replay": -4.3478864447193414e-17
+          },
+          "rms_squared": 0.06443960574705976,
+          "signed": {
+            "potential": 0.0,
+            "replay": -8.471724302517804e-17,
+            "spatial": 0.2538379366735083
+          }
+        },
+        "control": {
+          "field_replay": 0.0,
+          "flux_closure": 6.938893903907228e-18,
+          "l1": 0.6925674753606359,
+          "limited_components": 896,
+          "magnetic": {
+            "amplitude_ratio": 0.006590836711994081,
+            "in_phase": -0.006590836711994081,
+            "parts_squared": {
+              "axial": 8.59646898119063e-08,
+              "gain": 0.986861765704576,
+              "phase": 0.026363346847976324,
+              "transverse": 7.542356307910504e-31
+            },
+            "phase_radians": 3.1415926535897927,
+            "quadrature": 4.409582302005473e-18,
+            "relative_error_squared": 1.013225198517242,
+            "relative_residual_rms": 0.0002931973564203919,
+            "target_rms": 0.06880327345749226
+          },
+          "mean": [
+            0.26726124191242423,
+            0.5345224838248475,
+            0.8017837257372733
+          ],
+          "mean_error": 1.340532028116623e-15,
+          "minimum_pressure": 0.10507059028882028,
+          "rms": {
+            "cell_ls": 0.001692397255944623,
+            "face_limited": 0.0018949185219189583,
+            "face_mean": 0.001692397255944628
+          },
+          "signed_replay": {
+            "cell_ls": 2.6020852139652106e-18,
+            "face_limited": 4.440892098500626e-15,
+            "face_mean": 3.552713678800501e-15
+          },
+          "signed_snapshot": {
+            "cell_ls": 0.0,
+            "face_limited": 0.0,
+            "face_mean": 0.0
+          }
+        },
+        "exact": {
+          "field_replay": 2.220446049250313e-16,
+          "flux_closure": 6.635317295611287e-17,
+          "l1": 0.25383793667350824,
+          "limited_components": 896,
+          "magnetic": {
+            "amplitude_ratio": 0.6360800967849588,
+            "in_phase": 0.6360800967849588,
+            "parts_squared": {
+              "axial": 0.0036862946277652978,
+              "gain": 0.13243769595604496,
+              "phase": 6.577020500545078e-32,
+              "transverse": 5.9180768040649345e-31
+            },
+            "phase_radians": -3.215575377613133e-16,
+            "quadrature": -2.0453634974114923e-16,
+            "relative_error_squared": 0.13612399058381022,
+            "relative_residual_rms": 0.06071486331834486,
+            "target_rms": 0.06880327345749226
+          },
+          "mean": [
+            0.2672612419124235,
+            0.534522483824847,
+            0.8017837257372749
+          ],
+          "mean_error": 2.5789789302735168e-15,
+          "minimum_pressure": 0.1007393142661226,
+          "rms": {
+            "cell_ls": 0.11283759382215354,
+            "face_limited": 0.10349964216947626,
+            "face_mean": 0.11283759382215378
+          },
+          "signed_replay": {
+            "cell_ls": 3.0531133177191805e-16,
+            "face_limited": 3.3306690738754696e-15,
+            "face_mean": 1.9984014443252818e-15
+          }
+        },
+        "fit": {
+          "condition": 5.273598986750178,
+          "constant": 0.0,
+          "exchange": 7.792703114739563e-20,
+          "gap": 0.040000000000000036,
+          "linear": 0.0,
+          "polynomial": 2.1746493494845254e-14,
+          "samples": [
+            81,
+            81
+          ]
+        },
+        "geometry": {
+          "area": 0.0,
+          "centroid": 0.0,
+          "certified": 0,
+          "closure": 0.0,
+          "minimum_area": 0.015625,
+          "normal_leak": 0.0,
+          "slivers": 0
+        },
+        "snapshot": {
+          "bytes": 1226824,
+          "sha256": "2e42007787c3f8615ebf6cdfc450fe02436510aa94fbc9f1669d73673bf71b92"
+        },
+        "stored": {
+          "field_replay": 2.220446049250313e-16,
+          "flux_closure": 6.635317295611287e-17,
+          "l1": 0.25383793667350824,
+          "limited_components": 896,
+          "magnetic": {
+            "amplitude_ratio": 0.6360800967849588,
+            "in_phase": 0.6360800967849588,
+            "parts_squared": {
+              "axial": 0.0036862946277652978,
+              "gain": 0.13243769595604496,
+              "phase": 6.577020500545078e-32,
+              "transverse": 5.9180768040649345e-31
+            },
+            "phase_radians": -3.215575377613133e-16,
+            "quadrature": -2.0453634974114923e-16,
+            "relative_error_squared": 0.13612399058381022,
+            "relative_residual_rms": 0.06071486331834486,
+            "target_rms": 0.06880327345749226
+          },
+          "mean": [
+            0.2672612419124235,
+            0.534522483824847,
+            0.8017837257372749
+          ],
+          "mean_error": 2.5789789302735168e-15,
+          "minimum_pressure": 0.1007393142661226,
+          "rms": {
+            "cell_ls": 0.11283759382215354,
+            "face_limited": 0.10349964216947626,
+            "face_mean": 0.11283759382215378
+          },
+          "signed_replay": {
+            "cell_ls": 3.0531133177191805e-16,
+            "face_limited": 3.3306690738754696e-15,
+            "face_mean": 1.9984014443252818e-15
+          }
+        }
+      },
+      "inputs": [
+        {
+          "bytes": 268336,
+          "sha256": "953e6dbcfc92c9753628a5aa9bfbc33c84e23efa5cc68d797d925ef45e332386"
+        },
+        {
+          "bytes": 391224,
+          "sha256": "eeb926d1abef65a93f2c1652b3f70b3b34ab2fadcdc77fd2b8a8ff4cedf6ec3d"
+        },
+        {
+          "bytes": 391224,
+          "sha256": "eeb926d1abef65a93f2c1652b3f70b3b34ab2fadcdc77fd2b8a8ff4cedf6ec3d"
+        },
+        {
+          "bytes": 512164,
+          "sha256": "259550ef681d4630bf10f4994d73baead1c9df346a417f6de5113beb0ac7bd1c"
+        },
+        {
+          "bytes": 760092,
+          "sha256": "8202b815f175ad08a4af5591a5d1bef47b78a89e731cdc59267bbc0cc36efe7c"
+        },
+        {
+          "bytes": 760092,
+          "sha256": "1b48def8fd547fde314d62e06798c42608c307a2e61c450cbde83e1dd2844042"
+        }
+      ]
+    },
+    "travelling-1": {
+      "after": {
+        "budget": {
+          "absolute": {
+            "potential": 0.436215464216834,
+            "replay": 4.846065421306878e-16,
+            "spatial": 0.25788545806277025
+          },
+          "l1": 0.6303154284113466,
+          "parts_squared": {
+            "potential": 0.19174403775390308,
+            "replay": 4.9036089764842505e-31,
+            "spatial": 0.06653933649311558,
+            "spatial_potential": 0.1409118367154659,
+            "with_replay": -3.299268324795096e-18
+          },
+          "rms_squared": 0.39919521096248467,
+          "signed": {
+            "potential": 0.4132395039246758,
+            "replay": -3.15780744796647e-18,
+            "spatial": 0.21707592448667085
+          }
+        },
+        "control": {
+          "field_replay": 1.1102230246251565e-16,
+          "flux_closure": 4.717209146560001e-17,
+          "l1": 0.6901361270615078,
+          "limited_components": 772,
+          "magnetic": {
+            "amplitude_ratio": 0.005436037041059418,
+            "in_phase": -0.002404449687816543,
+            "parts_squared": {
+              "axial": 1.2257705471108084e-06,
+              "gain": 0.9891574764165929,
+              "phase": 0.015680973457751924,
+              "transverse": 2.133960119393717e-05
+            },
+            "phase_radians": -2.0289764293101884,
+            "quadrature": -0.004875358490462929,
+            "relative_error_squared": 1.004861015246086,
+            "relative_residual_rms": 0.004750302278913203,
+            "target_rms": 0.06885569746590707
+          },
+          "mean": [
+            0.2672612419124245,
+            0.5345224838248478,
+            0.8017837257372727
+          ],
+          "mean_error": 1.0936102719210179e-15,
+          "minimum_pressure": 0.10455324309284672,
+          "rms": {
+            "cell_ls": 0.0012350838841995297,
+            "face_limited": 0.0015196790533497512,
+            "face_mean": 0.001271358165635508
+          },
+          "signed_replay": {
+            "cell_ls": 3.447762908503904e-17,
+            "face_limited": 5.717540156602308e-15,
+            "face_mean": 5.3295041990697456e-15
+          },
+          "signed_snapshot": {
+            "cell_ls": 4.100452616340178e-16,
+            "face_limited": 6.660687626447448e-15,
+            "face_mean": 8.826056205335497e-15
+          }
+        },
+        "exact": {
+          "field_replay": 1.1102230246251565e-16,
+          "flux_closure": 3.397580409749843e-17,
+          "l1": 0.25788545806277025,
+          "limited_components": 1190,
+          "magnetic": {
+            "amplitude_ratio": 0.6301051099919819,
+            "in_phase": 0.6301051099919819,
+            "parts_squared": {
+              "axial": 0.0034672944603572854,
+              "gain": 0.1368222296540438,
+              "phase": 1.1826778998372437e-32,
+              "transverse": 5.604383279731614e-05
+            },
+            "phase_radians": 1.3700194722780288e-16,
+            "quadrature": 8.632562702709044e-17,
+            "relative_error_squared": 0.1403455679471984,
+            "relative_residual_rms": 0.05935771468945382,
+            "target_rms": 0.06885569746590707
+          },
+          "mean": [
+            0.26726124191242434,
+            0.5345224838248489,
+            0.8017837257372731
+          ],
+          "mean_error": 1.657069798394177e-16,
+          "minimum_pressure": 0.10037256450341274,
+          "rms": {
+            "cell_ls": 0.09204459526976971,
+            "face_limited": 0.09448828999288433,
+            "face_mean": 0.09692533399857464
+          },
+          "signed_replay": {
+            "cell_ls": 2.831068712794149e-15,
+            "face_limited": 4.9682480351975755e-15,
+            "face_mean": 5.800915303666443e-15
+          }
+        },
+        "fit": {
+          "condition": 5.311187866434137,
+          "constant": 8.938035276509874e-15,
+          "exchange": 1.2658060363768264e-17,
+          "gap": 0.0003559958455121581,
+          "linear": 4.163336342344337e-17,
+          "polynomial": 8.104050817511785e-15,
+          "samples": [
+            72,
+            78
+          ]
+        },
+        "geometry": {
+          "area": 6.938893903907228e-18,
+          "centroid": 1.1102230246251565e-16,
+          "certified": 499,
+          "closure": 6.412411694513791e-15,
+          "minimum_area": 1.1969896526863083e-32,
+          "normal_leak": 4.347650711666873e-17,
+          "slivers": 83
+        },
+        "snapshot": {
+          "bytes": 2435357,
+          "sha256": "b875e0a963a8a0e6e7ea9f60df59e52252617ec248761b1f19f375906184354e"
+        },
+        "stored": {
+          "field_replay": 1.1102230246251565e-16,
+          "flux_closure": 3.161774805852522e-17,
+          "l1": 0.6303154284113466,
+          "limited_components": 1162,
+          "magnetic": {
+            "amplitude_ratio": 0.5283512227345157,
+            "in_phase": 0.22247475217867138,
+            "parts_squared": {
+              "axial": 0.0027758721298234983,
+              "gain": 0.2224525690960264,
+              "phase": 0.6117529411116888,
+              "transverse": 0.005005952629773189
+            },
+            "phase_radians": 1.1361676819702198,
+            "quadrature": 0.47922854590278385,
+            "relative_error_squared": 0.8419873349673119,
+            "relative_residual_rms": 0.08821465161523162,
+            "target_rms": 0.06885569746590707
+          },
+          "mean": [
+            0.26726124191242456,
+            0.5345224838248489,
+            0.8017837257372734
+          ],
+          "mean_error": 2.97453132042593e-16,
+          "minimum_pressure": 0.10185128868693413,
+          "rms": {
+            "cell_ls": 0.07984480299538964,
+            "face_limited": 0.08367801483435977,
+            "face_mean": 0.08391970471745144
+          },
+          "signed_replay": {
+            "cell_ls": 3.094746681142624e-15,
+            "face_limited": 5.218048215738236e-15,
+            "face_mean": 4.163336342344337e-15
+          }
+        }
+      },
+      "before": {
+        "budget": {
+          "absolute": {
+            "potential": 0.0,
+            "replay": 7.13026425520821e-16,
+            "spatial": 0.2538379366735083
+          },
+          "l1": 0.2538379366735082,
+          "parts_squared": {
+            "potential": 0.0,
+            "replay": 8.140063280574177e-31,
+            "spatial": 0.06443960574705981,
+            "spatial_potential": 0.0,
+            "with_replay": -4.3478864447193414e-17
+          },
+          "rms_squared": 0.06443960574705976,
+          "signed": {
+            "potential": 0.0,
+            "replay": -8.471724302517804e-17,
+            "spatial": 0.2538379366735083
+          }
+        },
+        "control": {
+          "field_replay": 0.0,
+          "flux_closure": 6.938893903907228e-18,
+          "l1": 0.6925674753606359,
+          "limited_components": 896,
+          "magnetic": {
+            "amplitude_ratio": 0.006590836711994081,
+            "in_phase": -0.006590836711994081,
+            "parts_squared": {
+              "axial": 8.59646898119063e-08,
+              "gain": 0.986861765704576,
+              "phase": 0.026363346847976324,
+              "transverse": 7.542356307910504e-31
+            },
+            "phase_radians": 3.1415926535897927,
+            "quadrature": 4.409582302005473e-18,
+            "relative_error_squared": 1.013225198517242,
+            "relative_residual_rms": 0.0002931973564203919,
+            "target_rms": 0.06880327345749226
+          },
+          "mean": [
+            0.26726124191242423,
+            0.5345224838248475,
+            0.8017837257372733
+          ],
+          "mean_error": 1.340532028116623e-15,
+          "minimum_pressure": 0.10507059028882035,
+          "rms": {
+            "cell_ls": 0.001692397255944623,
+            "face_limited": 0.0018949185219189583,
+            "face_mean": 0.001692397255944628
+          },
+          "signed_replay": {
+            "cell_ls": 2.6020852139652106e-18,
+            "face_limited": 4.440892098500626e-15,
+            "face_mean": 3.552713678800501e-15
+          },
+          "signed_snapshot": {
+            "cell_ls": 0.0,
+            "face_limited": 0.0,
+            "face_mean": 0.0
+          }
+        },
+        "exact": {
+          "field_replay": 2.220446049250313e-16,
+          "flux_closure": 6.635317295611287e-17,
+          "l1": 0.25383793667350824,
+          "limited_components": 896,
+          "magnetic": {
+            "amplitude_ratio": 0.6360800967849588,
+            "in_phase": 0.6360800967849588,
+            "parts_squared": {
+              "axial": 0.0036862946277652978,
+              "gain": 0.13243769595604496,
+              "phase": 6.577020500545078e-32,
+              "transverse": 5.9180768040649345e-31
+            },
+            "phase_radians": -3.215575377613133e-16,
+            "quadrature": -2.0453634974114923e-16,
+            "relative_error_squared": 0.13612399058381022,
+            "relative_residual_rms": 0.06071486331834486,
+            "target_rms": 0.06880327345749226
+          },
+          "mean": [
+            0.2672612419124235,
+            0.534522483824847,
+            0.8017837257372749
+          ],
+          "mean_error": 2.5789789302735168e-15,
+          "minimum_pressure": 0.10073931426612238,
+          "rms": {
+            "cell_ls": 0.11283759382215354,
+            "face_limited": 0.10349964216947626,
+            "face_mean": 0.11283759382215378
+          },
+          "signed_replay": {
+            "cell_ls": 3.0531133177191805e-16,
+            "face_limited": 3.3306690738754696e-15,
+            "face_mean": 1.9984014443252818e-15
+          }
+        },
+        "fit": {
+          "condition": 5.273598986750178,
+          "constant": 0.0,
+          "exchange": 7.792703114739563e-20,
+          "gap": 0.040000000000000036,
+          "linear": 0.0,
+          "polynomial": 2.1746493494845254e-14,
+          "samples": [
+            81,
+            81
+          ]
+        },
+        "geometry": {
+          "area": 0.0,
+          "centroid": 0.0,
+          "certified": 0,
+          "closure": 0.0,
+          "minimum_area": 0.015625,
+          "normal_leak": 0.0,
+          "slivers": 0
+        },
+        "snapshot": {
+          "bytes": 1226824,
+          "sha256": "6cc73178029f1325219a63c2622be6507aaf836f51e6b4e04a9a5c756b9d53bd"
+        },
+        "stored": {
+          "field_replay": 2.220446049250313e-16,
+          "flux_closure": 6.635317295611287e-17,
+          "l1": 0.25383793667350824,
+          "limited_components": 896,
+          "magnetic": {
+            "amplitude_ratio": 0.6360800967849588,
+            "in_phase": 0.6360800967849588,
+            "parts_squared": {
+              "axial": 0.0036862946277652978,
+              "gain": 0.13243769595604496,
+              "phase": 6.577020500545078e-32,
+              "transverse": 5.9180768040649345e-31
+            },
+            "phase_radians": -3.215575377613133e-16,
+            "quadrature": -2.0453634974114923e-16,
+            "relative_error_squared": 0.13612399058381022,
+            "relative_residual_rms": 0.06071486331834486,
+            "target_rms": 0.06880327345749226
+          },
+          "mean": [
+            0.2672612419124235,
+            0.534522483824847,
+            0.8017837257372749
+          ],
+          "mean_error": 2.5789789302735168e-15,
+          "minimum_pressure": 0.10073931426612238,
+          "rms": {
+            "cell_ls": 0.11283759382215354,
+            "face_limited": 0.10349964216947626,
+            "face_mean": 0.11283759382215378
+          },
+          "signed_replay": {
+            "cell_ls": 3.0531133177191805e-16,
+            "face_limited": 3.3306690738754696e-15,
+            "face_mean": 1.9984014443252818e-15
+          }
+        }
+      },
+      "inputs": [
+        {
+          "bytes": 268336,
+          "sha256": "953e6dbcfc92c9753628a5aa9bfbc33c84e23efa5cc68d797d925ef45e332386"
+        },
+        {
+          "bytes": 391224,
+          "sha256": "eeb926d1abef65a93f2c1652b3f70b3b34ab2fadcdc77fd2b8a8ff4cedf6ec3d"
+        },
+        {
+          "bytes": 391224,
+          "sha256": "eeb926d1abef65a93f2c1652b3f70b3b34ab2fadcdc77fd2b8a8ff4cedf6ec3d"
+        },
+        {
+          "bytes": 515284,
+          "sha256": "e4b80eecd6ee14e6d3e903a55716a30c29c4923b2bbcbb84b42181683daf9bc4"
+        },
+        {
+          "bytes": 764812,
+          "sha256": "af8733349eb559f398b24614ce2910c2236f3bbc45077b27ab8acc85619d3b5d"
+        },
+        {
+          "bytes": 764812,
+          "sha256": "bcfb0b30c16e77fde718ea750c157e387c900356bc2c3547cef3a7e2d7e65f9e"
+        }
+      ]
+    },
+    "travelling-2": {
+      "after": {
+        "budget": {
+          "absolute": {
+            "potential": 0.43621546421683305,
+            "replay": 5.152921600916379e-16,
+            "spatial": 0.25788545806277097
+          },
+          "l1": 0.6303154284113607,
+          "parts_squared": {
+            "potential": 0.1917440377538951,
+            "replay": 5.4151817184595535e-31,
+            "spatial": 0.06653933649311593,
+            "spatial_potential": 0.1409118367154821,
+            "with_replay": 1.2338906303209436e-17
+          },
+          "rms_squared": 0.3991952109624932,
+          "signed": {
+            "potential": 0.413239503924679,
+            "replay": 1.0745431392817697e-17,
+            "spatial": 0.21707592448668167
+          }
+        },
+        "control": {
+          "field_replay": 5.551115123125783e-17,
+          "flux_closure": 1.947765323820201e-17,
+          "l1": 0.6901361270615078,
+          "limited_components": 772,
+          "magnetic": {
+            "amplitude_ratio": 0.005436037041058991,
+            "in_phase": -0.002404449687815608,
+            "parts_squared": {
+              "axial": 1.2257705470599305e-06,
+              "gain": 0.9891574764165938,
+              "phase": 0.015680973457749197,
+              "transverse": 2.1339601193892016e-05
+            },
+            "phase_radians": -2.0289764293100356,
+            "quadrature": -0.004875358490462913,
+            "relative_error_squared": 1.0048610152460837,
+            "relative_residual_rms": 0.004750302278903096,
+            "target_rms": 0.06885569746590708
+          },
+          "mean": [
+            0.2672612419124242,
+            0.5345224838248489,
+            0.8017837257372735
+          ],
+          "mean_error": 4.1334583010410525e-16,
+          "minimum_pressure": 0.104553243092217,
+          "rms": {
+            "cell_ls": 0.0012350838841992007,
+            "face_limited": 0.0015197286283816776,
+            "face_mean": 0.0012713581656351408
+          },
+          "signed_replay": {
+            "cell_ls": 3.8163916471489756e-17,
+            "face_limited": 5.6859898733829795e-15,
+            "face_mean": 4.884981308350689e-15
+          },
+          "signed_snapshot": {
+            "cell_ls": 2.0209528495129803e-16,
+            "face_limited": 5.439930190337394e-15,
+            "face_mean": 6.661338147750939e-15
+          }
+        },
+        "exact": {
+          "field_replay": 2.220446049250313e-16,
+          "flux_closure": 4.741753714806076e-17,
+          "l1": 0.2578854580627709,
+          "limited_components": 1194,
+          "magnetic": {
+            "amplitude_ratio": 0.630105109991981,
+            "in_phase": 0.630105109991981,
+            "parts_squared": {
+              "axial": 0.0034672944603572516,
+              "gain": 0.13682222965404447,
+              "phase": 1.8297225869251373e-33,
+              "transverse": 5.604383279730514e-05
+            },
+            "phase_radians": -5.388726275028115e-17,
+            "quadrature": -3.3954639622432687e-17,
+            "relative_error_squared": 0.140345567947199,
+            "relative_residual_rms": 0.059357714689453445,
+            "target_rms": 0.06885569746590708
+          },
+          "mean": [
+            0.26726124191242423,
+            0.5345224838248483,
+            0.8017837257372739
+          ],
+          "mean_error": 8.136720802324182e-16,
+          "minimum_pressure": 0.10037256450326974,
+          "rms": {
+            "cell_ls": 0.09204459526977292,
+            "face_limited": 0.09442256537646611,
+            "face_mean": 0.0969253339985774
+          },
+          "signed_replay": {
+            "cell_ls": 2.9004576518332215e-15,
+            "face_limited": 5.773159728050814e-15,
+            "face_mean": 4.884981308350689e-15
+          }
+        },
+        "fit": {
+          "condition": 5.3111878664340475,
+          "constant": 7.77186444567439e-15,
+          "exchange": 4.7935288551015365e-17,
+          "gap": 0.0003559958454757428,
+          "linear": 4.5102810375396984e-17,
+          "polynomial": 7.311259116827959e-15,
+          "samples": [
+            72,
+            78
+          ]
+        },
+        "geometry": {
+          "area": 6.938893903907228e-18,
+          "centroid": 1.1102230246251565e-16,
+          "certified": 517,
+          "closure": 5.662595811804433e-15,
+          "minimum_area": 4.082378976225957e-30,
+          "normal_leak": 4.83554168928535e-17,
+          "slivers": 84
+        },
+        "snapshot": {
+          "bytes": 2436544,
+          "sha256": "961a1b0b3fa01641eaa7728142929aedc3fae2f6e0fd5bb4ee9274392e4c97f6"
+        },
+        "stored": {
+          "field_replay": 1.1102230246251565e-16,
+          "flux_closure": 2.909542645174483e-17,
+          "l1": 0.6303154284113607,
+          "limited_components": 1164,
+          "magnetic": {
+            "amplitude_ratio": 0.5283512227344879,
+            "in_phase": 0.22247475217862533,
+            "parts_squared": {
+              "axial": 0.002775872129806259,
+              "gain": 0.22245256909605268,
+              "phase": 0.6117529411117251,
+              "transverse": 0.005005952629745274
+            },
+            "phase_radians": 1.1361676819702913,
+            "quadrature": 0.4792285459027745,
+            "relative_error_squared": 0.8419873349673292,
+            "relative_residual_rms": 0.08821465161497569,
+            "target_rms": 0.06885569746590708
+          },
+          "mean": [
+            0.2672612419124246,
+            0.5345224838248491,
+            0.8017837257372739
+          ],
+          "mean_error": 7.73299239250616e-16,
+          "minimum_pressure": 0.10185128868773556,
+          "rms": {
+            "cell_ls": 0.07984480299539343,
+            "face_limited": 0.08362744880500503,
+            "face_mean": 0.0839197047174547
+          },
+          "signed_replay": {
+            "cell_ls": 3.497202527569243e-15,
+            "face_limited": 5.904998712225051e-15,
+            "face_mean": 4.440892098500626e-15
+          }
+        }
+      },
+      "before": {
+        "budget": {
+          "absolute": {
+            "potential": 0.0,
+            "replay": 7.13026425520821e-16,
+            "spatial": 0.2538379366735083
+          },
+          "l1": 0.2538379366735082,
+          "parts_squared": {
+            "potential": 0.0,
+            "replay": 8.140063280574177e-31,
+            "spatial": 0.06443960574705981,
+            "spatial_potential": 0.0,
+            "with_replay": -4.3478864447193414e-17
+          },
+          "rms_squared": 0.06443960574705976,
+          "signed": {
+            "potential": 0.0,
+            "replay": -8.471724302517804e-17,
+            "spatial": 0.2538379366735083
+          }
+        },
+        "control": {
+          "field_replay": 0.0,
+          "flux_closure": 6.938893903907228e-18,
+          "l1": 0.6925674753606359,
+          "limited_components": 896,
+          "magnetic": {
+            "amplitude_ratio": 0.006590836711994081,
+            "in_phase": -0.006590836711994081,
+            "parts_squared": {
+              "axial": 8.59646898119063e-08,
+              "gain": 0.986861765704576,
+              "phase": 0.026363346847976324,
+              "transverse": 7.542356307910504e-31
+            },
+            "phase_radians": 3.1415926535897927,
+            "quadrature": 4.409582302005473e-18,
+            "relative_error_squared": 1.013225198517242,
+            "relative_residual_rms": 0.0002931973564203919,
+            "target_rms": 0.06880327345749226
+          },
+          "mean": [
+            0.26726124191242423,
+            0.5345224838248475,
+            0.8017837257372733
+          ],
+          "mean_error": 1.340532028116623e-15,
+          "minimum_pressure": 0.10507059028881828,
+          "rms": {
+            "cell_ls": 0.001692397255944623,
+            "face_limited": 0.0018949185219189583,
+            "face_mean": 0.001692397255944628
+          },
+          "signed_replay": {
+            "cell_ls": 2.6020852139652106e-18,
+            "face_limited": 4.440892098500626e-15,
+            "face_mean": 3.552713678800501e-15
+          },
+          "signed_snapshot": {
+            "cell_ls": 0.0,
+            "face_limited": 0.0,
+            "face_mean": 0.0
+          }
+        },
+        "exact": {
+          "field_replay": 2.220446049250313e-16,
+          "flux_closure": 6.635317295611287e-17,
+          "l1": 0.25383793667350824,
+          "limited_components": 896,
+          "magnetic": {
+            "amplitude_ratio": 0.6360800967849588,
+            "in_phase": 0.6360800967849588,
+            "parts_squared": {
+              "axial": 0.0036862946277652978,
+              "gain": 0.13243769595604496,
+              "phase": 6.577020500545078e-32,
+              "transverse": 5.9180768040649345e-31
+            },
+            "phase_radians": -3.215575377613133e-16,
+            "quadrature": -2.0453634974114923e-16,
+            "relative_error_squared": 0.13612399058381022,
+            "relative_residual_rms": 0.06071486331834486,
+            "target_rms": 0.06880327345749226
+          },
+          "mean": [
+            0.2672612419124235,
+            0.534522483824847,
+            0.8017837257372749
+          ],
+          "mean_error": 2.5789789302735168e-15,
+          "minimum_pressure": 0.1007393142661215,
+          "rms": {
+            "cell_ls": 0.11283759382215354,
+            "face_limited": 0.10349964216947626,
+            "face_mean": 0.11283759382215378
+          },
+          "signed_replay": {
+            "cell_ls": 3.0531133177191805e-16,
+            "face_limited": 3.3306690738754696e-15,
+            "face_mean": 1.9984014443252818e-15
+          }
+        },
+        "fit": {
+          "condition": 5.273598986750178,
+          "constant": 0.0,
+          "exchange": 7.792703114739563e-20,
+          "gap": 0.040000000000000036,
+          "linear": 0.0,
+          "polynomial": 2.1746493494845254e-14,
+          "samples": [
+            81,
+            81
+          ]
+        },
+        "geometry": {
+          "area": 0.0,
+          "centroid": 0.0,
+          "certified": 0,
+          "closure": 0.0,
+          "minimum_area": 0.015625,
+          "normal_leak": 0.0,
+          "slivers": 0
+        },
+        "snapshot": {
+          "bytes": 1226824,
+          "sha256": "acd3fcfc31f2da06e11d9ddf17bc47d05a972c1eac9192f0ec6feceaffbe96d2"
+        },
+        "stored": {
+          "field_replay": 2.220446049250313e-16,
+          "flux_closure": 6.635317295611287e-17,
+          "l1": 0.25383793667350824,
+          "limited_components": 896,
+          "magnetic": {
+            "amplitude_ratio": 0.6360800967849588,
+            "in_phase": 0.6360800967849588,
+            "parts_squared": {
+              "axial": 0.0036862946277652978,
+              "gain": 0.13243769595604496,
+              "phase": 6.577020500545078e-32,
+              "transverse": 5.9180768040649345e-31
+            },
+            "phase_radians": -3.215575377613133e-16,
+            "quadrature": -2.0453634974114923e-16,
+            "relative_error_squared": 0.13612399058381022,
+            "relative_residual_rms": 0.06071486331834486,
+            "target_rms": 0.06880327345749226
+          },
+          "mean": [
+            0.2672612419124235,
+            0.534522483824847,
+            0.8017837257372749
+          ],
+          "mean_error": 2.5789789302735168e-15,
+          "minimum_pressure": 0.1007393142661215,
+          "rms": {
+            "cell_ls": 0.11283759382215354,
+            "face_limited": 0.10349964216947626,
+            "face_mean": 0.11283759382215378
+          },
+          "signed_replay": {
+            "cell_ls": 3.0531133177191805e-16,
+            "face_limited": 3.3306690738754696e-15,
+            "face_mean": 1.9984014443252818e-15
+          }
+        }
+      },
+      "inputs": [
+        {
+          "bytes": 268336,
+          "sha256": "953e6dbcfc92c9753628a5aa9bfbc33c84e23efa5cc68d797d925ef45e332386"
+        },
+        {
+          "bytes": 391224,
+          "sha256": "eeb926d1abef65a93f2c1652b3f70b3b34ab2fadcdc77fd2b8a8ff4cedf6ec3d"
+        },
+        {
+          "bytes": 391224,
+          "sha256": "eeb926d1abef65a93f2c1652b3f70b3b34ab2fadcdc77fd2b8a8ff4cedf6ec3d"
+        },
+        {
+          "bytes": 515440,
+          "sha256": "59995cbbfe500c45c5df7ba1b5e44ed96910fce325d0ca1304337875e173079e"
+        },
+        {
+          "bytes": 765048,
+          "sha256": "051ec9ef508e8917db6b6c6f44991dd715e99340fba14d6137fd5769635bc304"
+        },
+        {
+          "bytes": 765048,
+          "sha256": "3b6d29de036dc7982b59ab5e42f259d15d65e84d514fe18c31dd53418277e074"
+        }
+      ]
+    }
+  },
+  "prior": "79dd525458b042f1a565e3524a5130b4ab2c383067c5e61e2a7eb3e388142e90",
+  "schema": "b01-moving-cubic-v1",
+  "support": "cubic-compact-metric",
+  "through": 108
+}
