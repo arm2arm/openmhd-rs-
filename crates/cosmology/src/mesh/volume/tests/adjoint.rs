@@ -5,15 +5,20 @@ use std::f64::consts::TAU;
 
 #[test]
 fn irregular_work_and_pair_reaction_on_a_shifted_grid() {
-    check_reactions(None);
+    check_reactions(None, false);
 }
 
 #[test]
 fn compensated_band_preserves_shifted_face_work() {
-    check_reactions(Some(CicWindow::Compensated));
+    check_reactions(Some(CicWindow::Compensated), false);
 }
 
-fn check_reactions(window: Option<CicWindow>) {
+#[test]
+fn interlaced_band_preserves_shifted_face_work() {
+    check_reactions(None, true);
+}
+
+fn check_reactions(window: Option<CicWindow>, interlaced: bool) {
     // Reconstruct arbitrary momentum explicitly, without using the
     // adjoint's scatter or signed source transform.
     let g = geometry(2, 0.079, [0.53, 0.07, -0.36]);
@@ -21,6 +26,7 @@ fn check_reactions(window: Option<CicWindow>) {
     let pm = ParticleMesh::new(7, 2.).unwrap();
     let v = pm.volume_cic_at(&g, [0.23, -1.7, 0.14], 100_000).unwrap();
     let v = match window {
+        _ if interlaced => v.with_interlaced_band(2).unwrap(),
         Some(w) => v.with_band(2, w).unwrap(),
         None => v,
     };

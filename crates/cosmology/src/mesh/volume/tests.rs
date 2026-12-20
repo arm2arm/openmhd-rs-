@@ -1,6 +1,7 @@
 mod adjoint;
 mod band;
 mod clocks;
+mod interlaced;
 mod transport;
 
 use super::*;

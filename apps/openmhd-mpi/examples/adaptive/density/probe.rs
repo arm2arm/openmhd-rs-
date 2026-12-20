@@ -1,6 +1,6 @@
 //! Read-only measurements at a synchronized closing state. Do not feed the
 //! uncorrected reference force back into the held-pair integration.
-use super::{LIMIT, Particle, ParticleMesh, PeriodicMhd3, Result, Source, Vec3, masses};
+use super::{Particle, ParticleMesh, PeriodicMhd3, Result, Source, Vec3, masses};
 use cosmology::{CicWindow, VolumeCic};
 use std::io::Write;
 
@@ -69,6 +69,24 @@ pub(super) fn record(
             vector(out, v)?;
             writeln!(out)?;
         }
+        if let Some((limit, _)) = map.band() {
+            let e = map.energy(g, &m, particles, 1.)?;
+            writeln!(
+                out,
+                "POT {index} {name} {limit} {} {:.17e} {:.17e}",
+                map.interlaces_particles(),
+                e.deposited,
+                e.particle_diagonal
+            )?;
+            for (i, p) in e
+                .gas_potential
+                .iter()
+                .chain(&e.particle_potential)
+                .enumerate()
+            {
+                writeln!(out, "PHI {i} {p:.17e}")?;
+            }
+        }
         if bands {
             let interior = (side - 1) / 2;
             for k in [1, interior]
@@ -99,7 +117,7 @@ pub(super) fn record(
         }
         Ok(())
     };
-    sample("volume", mesh.volume_cic(g, LIMIT)?)?;
+    sample("volume", source.reference(state)?)?;
     sample("transport", source.weights(state, &m)?)?;
     writeln!(out, "END {index}")?;
     Ok(())

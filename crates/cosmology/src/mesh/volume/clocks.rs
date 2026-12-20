@@ -202,6 +202,7 @@ struct ForceLaw {
     offset: Vec3,
     gravity: f64,
     band: Option<(usize, super::CicWindow)>,
+    interlaced: bool,
 }
 
 /// Opt-in slow-force sampling for one block, in fixed physical units.
@@ -236,6 +237,7 @@ impl HeldVolumeKicks<'_> {
             offset: weights.offset,
             gravity,
             band: weights.band(),
+            interlaced: weights.interlaces_particles(),
         };
         if tick != self.next || self.law.is_some_and(|old| old != law) {
             return Err(Error::Invalid("held gravity clock or force law"));

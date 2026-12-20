@@ -1,7 +1,7 @@
 //! The persistent state is the last accepted fit, never an interpolation
 //! from an intermediate gas tick. All five force samples use the same origin.
 use super::{DT, LIMIT, LOWER, Particle, ParticleMesh, PeriodicMhd3, Result, UPPER, Vec3, masses};
-use cosmology::{CicAnchor, CicBalance, CicOrigin, RemapReport, VolumeCic};
+use cosmology::{CicAnchor, CicBalance, CicOrigin, CicWindow, RemapReport, VolumeCic};
 use mhd_core::dot;
 use mhd_io::{Decoder, Encoder, seal, unseal};
 use mhd_vector_pot::moving3::{CellEdit3, local_steps::AdaptiveSteps3};
@@ -12,12 +12,23 @@ pub(super) enum Law {
     Original,
     Quarter,
     Transport,
+    Band { limit: usize, paired: bool },
 }
 
 impl Law {
     pub(super) fn parse(mode: &str) -> (Self, usize, &str) {
         for (prefix, side) in [("live4-", 4), ("live8-", 8), ("live16-", 16)] {
             if let Some(schedule) = mode.strip_prefix(prefix) {
+                for (prefix, limit, paired) in [
+                    ("single1-", 1, false),
+                    ("pair1-", 1, true),
+                    ("single3-", 3, false),
+                    ("pair3-", 3, true),
+                ] {
+                    if let Some(s) = schedule.strip_prefix(prefix) {
+                        return (Self::Band { limit, paired }, side, s);
+                    }
+                }
                 return (Self::Transport, side, schedule);
             }
         }
@@ -26,6 +37,42 @@ impl Law {
         } else {
             (Self::Original, 8, mode)
         }
+    }
+
+    pub(super) fn fitted(self) -> bool {
+        matches!(self, Self::Transport | Self::Band { .. })
+    }
+
+    fn apply(self, rows: VolumeCic<'_>) -> Result<VolumeCic<'_>> {
+        Ok(match self {
+            Self::Band {
+                limit,
+                paired: true,
+            } => rows.with_interlaced_band(limit)?,
+            Self::Band {
+                limit,
+                paired: false,
+            } => rows.with_band(limit, CicWindow::Compensated)?,
+            _ => rows,
+        })
+    }
+
+    fn write_key(self, w: &mut Encoder) {
+        if let Self::Band { limit, paired } = self {
+            w.bytes(b"quarter-band-cic-v1");
+            w.usize(limit);
+            w.boolean(paired);
+        } else {
+            w.bytes(b"quarter-volume-cic-v1");
+        }
+    }
+
+    fn matches_key(self, r: &mut Decoder<'_>) -> Result<bool> {
+        Ok(if let Self::Band { limit, paired } = self {
+            r.bytes()? == b"quarter-band-cic-v1" && r.usize()? == limit && r.boolean()? == paired
+        } else {
+            r.bytes()? == b"quarter-volume-cic-v1"
+        })
     }
 
     pub(super) fn fixture(self) -> &'static str {
@@ -51,7 +98,7 @@ pub(super) struct Source<'a> {
 
 impl<'a> Source<'a> {
     pub(super) fn new(mesh: &'a ParticleMesh, law: Law, gas: &PeriodicMhd3) -> Result<Self> {
-        let fit = if law == Law::Transport {
+        let fit = if law.fitted() {
             Some(Fit {
                 index: 0,
                 factors: CicBalance::new(mesh, LIMIT)?,
@@ -70,7 +117,11 @@ impl<'a> Source<'a> {
         let (_, weights) = fit
             .factors
             .transported(&fit.origin, s.geometry(), m, LIMIT)?;
-        Ok(weights)
+        self.law.apply(weights)
+    }
+
+    pub(super) fn reference(&self, s: &PeriodicMhd3) -> Result<VolumeCic<'a>> {
+        self.law.apply(self.mesh.volume_cic(s.geometry(), LIMIT)?)
     }
 
     pub(super) fn edit(
@@ -132,7 +183,7 @@ impl<'a> Source<'a> {
     pub(super) fn comparison(&self, gas: &PeriodicMhd3, dm: &[Particle]) -> Result<[f64; 2]> {
         let m = masses(gas);
         let g = gas.geometry();
-        let raw = self.mesh.volume_cic(g, LIMIT)?.forces(g, &m, dm, 1.)?;
+        let raw = self.reference(gas)?.forces(g, &m, dm, 1.)?;
         let active = self.weights(gas, &m)?.forces(g, &m, dm, 1.)?;
         Ok([
             rms(&raw.gas, &active.gas)?,
@@ -152,7 +203,7 @@ impl<'a> Source<'a> {
             return Ok(inner);
         }
         let mut w = Encoder::new();
-        w.bytes(b"quarter-volume-cic-v1");
+        self.law.write_key(&mut w);
         w.usize(self.mesh.cells_per_axis());
         w.float(self.mesh.box_length());
         w.boolean(self.fit.is_some());
@@ -186,15 +237,15 @@ impl<'a> Source<'a> {
             return Ok((i, gas, dm, src));
         }
         let mut r = Decoder::new(unseal(saved, 1)?);
-        if r.bytes()? != b"quarter-volume-cic-v1"
+        if !law.matches_key(&mut r)?
             || r.usize()? != mesh.cells_per_axis()
             || r.float()? != mesh.box_length()
-            || r.boolean()? != (law == Law::Transport)
+            || r.boolean()? != law.fitted()
         {
             return Err("wrong gravity assignment or PM grid".into());
         }
         let (i, gas, dm) = super::restore(r.bytes()?, fine)?;
-        let fit = if law == Law::Transport {
+        let fit = if law.fitted() {
             let index = r.usize()?;
             if index >= i {
                 return Err("invalid gravity fit epoch".into());
@@ -293,6 +344,32 @@ mod tests {
             (&other_mesh, Law::Transport),
         ] {
             assert!(Source::resume(grid, law, &saved, false).is_err());
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn restart_keys_distinguish_resolution_and_sampling() -> Result<()> {
+        let variants = [
+            "live8-pair1-mixed-one",
+            "live8-pair3-mixed-one",
+            "live8-single1-mixed-one",
+            "live8-single3-mixed-one",
+            "live8-mixed-one",
+        ];
+        for variant in variants {
+            let (law, side, stage) = Law::parse(variant);
+            assert!(law.fitted() && side == 8 && stage == "mixed-one");
+            let mut w = Encoder::new();
+            law.write_key(&mut w);
+            let key = w.finish();
+            for other in variants {
+                let mut r = Decoder::new(&key);
+                assert_eq!(Law::parse(other).0.matches_key(&mut r)?, variant == other);
+                if variant == other {
+                    r.finish()?;
+                }
+            }
         }
         Ok(())
     }

@@ -233,7 +233,9 @@ pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str)
     let probe = bands.or_else(|| mode.strip_prefix("probe-"));
     let mode = probe.unwrap_or(mode);
     let (law, side, mode) = Law::parse(mode);
-    if probe.is_some() && (layout.is_some() || law != Law::Transport) {
+    if probe.is_some()
+        && (layout.is_some() || !law.fitted() || (bands.is_some() && law != Law::Transport))
+    {
         return Err("use a serial transported trajectory for the force probe".into());
     }
     let (schedule, limit) = mode.split_once('-').ok_or("expected schedule and stop")?;
@@ -244,6 +246,7 @@ pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str)
     };
     let end = match limit {
         "one" => 1,
+        "four" if matches!(law, Law::Band { .. }) => 4,
         "half" => 8,
         "end" => 16,
         _ => return Err("unknown density stop".into()),
@@ -310,7 +313,7 @@ pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str)
                     bands.is_some(),
                 )?;
             }
-            if law == Law::Transport {
+            if law.fitted() {
                 let [ag, ad] = pm.comparison(gas.synchronized(), &dm)?;
                 println!(
                     "FIT {index} {side} {} {:.17e} {defect:.17e} {ag:.17e} {ad:.17e}",
