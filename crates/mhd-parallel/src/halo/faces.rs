@@ -137,19 +137,15 @@ impl RowRoutes {
         {
             return Err("unmatched cell owners in row union".into());
         }
-        let merge = |dst: &mut Vec<usize>, src: &[usize]| {
-            dst.extend_from_slice(src);
-            dst.sort_unstable();
-            dst.dedup();
-        };
-        merge(&mut self.keep, &extra.keep);
+
+        include_ordered(&mut self.keep, &extra.keep);
         for (dst, src) in self
             .send
             .iter_mut()
             .zip(&extra.send)
             .chain(self.recv.iter_mut().zip(&extra.recv))
         {
-            merge(dst, src);
+            include_ordered(dst, src);
         }
         let mut sum = Sha256::new();
         sum.update(b"moving-receiver-union-v1");
@@ -197,10 +193,70 @@ impl RowRoutes {
     }
 }
 
+/// Both peer lists are strictly increasing. Count the new rows first so
+/// that adding gas shadows already covered by the potential footprint
+/// needs no writes or new capacity. Otherwise merge backwards in place.
+fn include_ordered(dst: &mut Vec<usize>, src: &[usize]) {
+    if src.is_empty() {
+        return;
+    }
+    let mut existing = dst.iter().copied().peekable();
+    let mut missing = 0;
+    for &v in src {
+        while existing.next_if(|&old| old < v).is_some() {}
+        if existing.next_if_eq(&v).is_none() {
+            missing += 1;
+        }
+    }
+    if missing == 0 {
+        return;
+    }
+    let mut left = dst.len();
+    let mut end = left + missing;
+    dst.reserve_exact(missing);
+    dst.resize(end, 0);
+    for &v in src.iter().rev() {
+        while left > 0 && dst[left - 1] > v {
+            left -= 1;
+            end -= 1;
+            dst[end] = dst[left];
+        }
+        if left > 0 && dst[left - 1] == v {
+            left -= 1;
+        }
+        end -= 1;
+        dst[end] = v;
+    }
+    debug_assert_eq!(left, end);
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::halo::{FaceRoutes, HaloPlan};
+
+    #[test]
+    fn union_handles_all_interleavings_and_never_reserves_for_duplicates() {
+        let keys = |bits: usize| {
+            (0..7)
+                .filter(|&i| bits & (1usize << i) != 0)
+                .collect::<Vec<usize>>()
+        };
+        for a in 0..128 {
+            for b in 0..128 {
+                let mut dst = keys(a);
+                let before = dst.capacity();
+                include_ordered(&mut dst, &keys(b));
+                assert_eq!(dst, keys(a | b));
+                assert!(dst.capacity() <= before.max(dst.len()));
+                let capacity = dst.capacity();
+                let address = dst.as_ptr();
+                include_ordered(&mut dst, &keys(b));
+                assert_eq!((dst.as_ptr(), dst.capacity()), (address, capacity));
+                assert_eq!(dst, keys(a | b));
+            }
+        }
+    }
 
     #[test]
     fn overlapping_sample_plans_transfer_each_row_once() {
