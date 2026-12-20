@@ -29,3 +29,28 @@ is not asserted to come from a shared trace or sampled potential.
 Stripping a component cannot count as a correction or acceptance.
 These checks do not change the original results, extend a failed
 refinement or establish necessity for other fields.
+
+## Two linear caps
+
+The [native decomposition](feasibility.json) shows that the added
+vertical structure helps both linear divergences by cancellation.
+With the two horizontal components held unchanged, restoring the
+physical constant z component reduced the magnetic error **and lost
+all four linear passes**. Each pair below gives the full trace
+witness followed by its planar part.
+
+| Field | RMS of z error | Peak z error | Relative L1 | Cell fit | Arithmetic face | Limited face |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| xy | 0.01445 | 0.13477 | 19.09% → 18.40% | 0.31341 → 0.37135 | 0.37864 → 0.46757 | 0.61606 → 0.61567 |
+| xyz | 0.00390 | 0.03005 | 20.42% → 19.54% | 0.07895 → 0.10104 | 0.10685 → 0.13514 | 0.15585 → 0.16157 |
+
+For example, the xy arithmetic-face mean square is
+$0.46757^2+0.15615^2-0.09963$ to the shown precision. Its coarse RMS
+limit is 0.38046. The signed cross term puts the full RMS below that
+limit. Neither full witness passed the separate limited-face cap.
+
+Protocol `fac51596` preceded `c89d6506`. Slurm job 7483 passed twelve
+controls. Each case in array 7484 ran on one core with a 4 GiB limit.
+The two inspections took 3.33 and 3.45 seconds and at most 109,028 KiB
+on nnewl2. Job 7485 checked both digests. The largest scaled difference
+in the signed additivity check was below 6.44e−15.
