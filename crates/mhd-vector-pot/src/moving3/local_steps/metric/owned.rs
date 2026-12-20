@@ -164,6 +164,11 @@ fn sparse_field(
         return Ok((Arc::clone(field), traces));
     }
     let mesh = match samples.face_view() {
+        Some(false) if samples == ClosingSamples::OwnerSlopes => {
+            operator_mesh::OperatorMesh3::from_supported_rings(support, &keep, |i, ring| {
+                parent.read_ring(g, i, ring)
+            })?
+        }
         Some(audit) => operator_mesh::OperatorMesh3::from_supported_for(support, &keep, audit)?,
         None => operator_mesh::OperatorMesh3::from_validated_for(g, &keep)?,
     };

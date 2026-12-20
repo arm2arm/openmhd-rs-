@@ -135,6 +135,21 @@ pub(crate) struct StencilKeys3 {
 }
 
 impl StencilKeys3 {
+    /// Resolve a checked first ring on the new epoch, never a face ordinal
+    /// from the prior one. Topological keys carry the trajectory image.
+    pub(crate) fn read_ring(
+        &self,
+        geometry: &ValidatedGeometry3,
+        i: usize,
+        out: &mut Vec<(usize, bool)>,
+    ) -> Result<(), FitError3> {
+        let row = self.rows.get(i).ok_or(FitError3::MissingNeighbour)?;
+        if geometry.cells().get(i).map(|c| c.generator.id) != Some(row.center) {
+            return Err(FitError3::InvalidSample);
+        }
+        row.read_ring(geometry, out)
+    }
+
     /// Stored sample ordinals, image bytes and direct-slot bytes. With
     /// first-ring keys all stored neighbours are direct and need no slots.
     pub(crate) fn key_storage(&self) -> [usize; 3] {
@@ -395,7 +410,7 @@ impl SharedFaceCurl3 {
             let i = selected[s];
             let fresh = if mesh.restricted_setup() {
                 mesh.fit_with_rings(i, FitOrder3::Quadratic, |from, scratch| {
-                    parent.rows[from].read_ring(geometry, scratch)
+                    parent.read_ring(geometry, from, scratch)
                 })?
             } else {
                 mesh.fit(i, FitOrder3::Quadratic)?
@@ -611,10 +626,16 @@ mod tests {
                     }
                 }
             }
-            let next = HalfSpaceOracle3::build_supported_periodic(domain, &sites).unwrap();
+            let next =
+                Arc::new(HalfSpaceOracle3::build_supported_periodic(domain, &sites).unwrap());
             let g = next.geometry();
             let dense = SharedFaceCurl3::from_validated(g)?;
-            let mesh = OperatorMesh3::from_validated_for(g, &vec![false; sites.len()])?;
+            let build = |keys: &StencilKeys3| {
+                OperatorMesh3::from_supported_rings(&next, &vec![false; sites.len()], |i, out| {
+                    keys.read_ring(g, i, out)
+                })
+            };
+            let mesh = build(&graph)?;
             let read = |i: usize, keys: &StencilKeys3| {
                 mesh.fit_with_rings(i, FitOrder3::Quadratic, |from, out| {
                     keys.rows[from].read_ring(g, out)
@@ -678,6 +699,11 @@ mod tests {
             };
             images[usize::from(row.direct[0])][1] += 8;
             assert!(read(0, &stale).is_err());
+            assert!(build(&stale).is_err());
+            let mut missing = full.window_keys(true)?;
+            let row = &mut Arc::get_mut(&mut missing).unwrap().rows[0];
+            row.owners = row.owners[1..].into();
+            assert!(build(&missing).is_err());
             assert_eq!(
                 mesh.incidence_storage(),
                 [0, 0, 0, std::mem::size_of::<(usize, bool)>(), 0]
