@@ -93,6 +93,18 @@ fn streamed_gas_samples_match_full_receivers_on_empty_and_wide_ranks() -> Result
                 assert_eq!(rows.recv(), cut.recv());
                 assert_eq!(rows.send(), cut.send());
                 assert_eq!(full.gas, direct.gas);
+                assert_eq!(full.index_storage(), direct.index_storage());
+                for i in 0..owners.len() {
+                    let k = full.gas.binary_search(&i).unwrap_or(usize::MAX);
+                    assert_eq!(direct.slot(i), k);
+                }
+                let [gas, traces, g, t] = direct.index_storage();
+                for (n, bytes) in [(gas, g), (traces, t)] {
+                    assert!(bytes <= (4 * n).min(8 * owners.len().div_ceil(32)));
+                    if n == owners.len() {
+                        assert_eq!(bytes, 0);
+                    }
+                }
                 assert_eq!(full.trace_ids(), direct.trace_ids());
                 for (other, sent) in cut.send().iter().enumerate() {
                     let expected = (0..64)

@@ -1051,7 +1051,7 @@ impl Hierarchy {
         let shared = self.schedule.shared_stages;
         // The schedule and the face quadratures use global ordinals. Only
         // the incident local endpoints have an address in the cell ledger.
-        let slot = |i| local.map_or(Some(i), |m| m.slot[i]);
+        let slot = |i| local.map_or(Some(i), |m| m.slot.get(i));
         let global = |s| local.map_or(s, |m| m.global[s]);
         let planes = moving.as_ref().is_some_and(|p| p.synchronous_planes);
         let [committed_faces, committed_mixed_faces, sampled_faces] =
@@ -1217,6 +1217,20 @@ impl Hierarchy {
         );
         enforce_budget(&preclosure_budget)?;
         let stencil = prediction.as_ref().map(|(s, _, _)| s);
+        if let (Some(p), Some(map), Some(set), Some(s)) =
+            (&mut work.profile, local, incident, stencil)
+        {
+            let [gas, traces, gas_bytes, trace_bytes] = s.index_storage();
+            p.inverse_indices = Some([
+                map.global.len(),
+                gas,
+                traces,
+                map.slot.bytes(),
+                set.index_bytes(),
+                gas_bytes,
+                trace_bytes,
+            ]);
+        }
         if let Some(r) = &mut route {
             r.stencil = stencil;
             if r.lloyd_close && work.writer_rates {

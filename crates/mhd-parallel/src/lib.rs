@@ -2,6 +2,7 @@
 //! Only independent outputs are parallelized; no floating-point reduction changes.
 pub mod halo;
 pub mod layout;
+pub mod ordinals;
 pub mod partition;
 pub mod reduction;
 pub mod time_bins;

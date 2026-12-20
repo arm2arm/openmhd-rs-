@@ -104,7 +104,7 @@ fn deliver(
 ) -> Result<HaloRows<3>> {
     let rank = layout.local_rank();
     let rows = layout.closed_vector("moving-closed-field", plan, &|i| {
-        let k = map.slot[i].ok_or("field requested from non-owner")?;
+        let k = map.slot.get(i).ok_or("field requested from non-owner")?;
         field
             .get(k)
             .copied()
@@ -196,7 +196,7 @@ pub(super) fn prepare(
         w.floats(b);
     };
     wanted.outgoing(&map.global, |i, peer| {
-        let s = map.slot[i].expect("checked magnetic producer");
+        let s = map.slot.get(i).expect("checked magnetic producer");
         append(&mut proof.send[peer], i, &local[s]);
     });
     for (&i, b) in &rows {

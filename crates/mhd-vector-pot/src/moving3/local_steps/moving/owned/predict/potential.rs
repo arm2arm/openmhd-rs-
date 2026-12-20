@@ -278,7 +278,10 @@ impl CellMap {
         let rank = layout.local_rank();
         let n = self.owner.len();
         let compute = |i: usize| -> std::result::Result<[f64; 6], String> {
-            let s = self.slot[i].ok_or("potential requested from non-owner")?;
+            let s = self
+                .slot
+                .get(i)
+                .ok_or("potential requested from non-owner")?;
             let c = cells[s];
             let [x, y, z] = c.potential;
             Ok([i as f64, f64::from(tick), x, y, z, c.phi])

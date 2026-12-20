@@ -10,6 +10,9 @@ pub struct MovingProfile3 {
     /// Global and resident face cursors on the mixed tick before any
     /// synchronized retirement. Each of the two posting passes uses the latter.
     pub face_clocks: Option<[usize; 2]>,
+    /// Owned cells, gas and trace rows, then heap bytes for the ledger,
+    /// incident faces, gas and trace inverse lookups before posting.
+    pub inverse_indices: Option<[usize; 7]>,
     /// Previous and next incident face counts, migrated cell count and global
     /// face count when opening directly from a distributed Lloyd endpoint.
     pub reopened_faces: Option<[usize; 4]>,

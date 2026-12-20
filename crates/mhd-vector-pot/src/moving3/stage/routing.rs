@@ -16,36 +16,56 @@ use std::collections::BTreeMap;
 #[derive(Debug)]
 pub(in super::super) struct Incident {
     pub ordinals: Vec<usize>,
-    slots: Vec<usize>,
+    slots: moving_mesh::parallel::ordinals::OrdinalIndex,
     left: BTreeMap<usize, Vec<usize>>,
 }
 
 impl Incident {
-    pub fn new(ends: &[[usize; 2]], owner: &[usize], rank: usize) -> Self {
+    pub fn new(ends: &[[usize; 2]], owner: &[usize], rank: usize) -> Result<Self> {
+        Self::from_faces(ends.iter().copied().map(Ok), owner, rank)
+    }
+
+    /// The opening geometry already streams the two cell ordinals in
+    /// face order. Keep no second catalogue of remote endpoints.
+    pub fn from_faces(
+        ends: impl IntoIterator<Item = Result<[usize; 2]>>,
+        owner: &[usize],
+        rank: usize,
+    ) -> Result<Self> {
         let mut ordinals = Vec::new();
-        let mut slots = vec![usize::MAX; ends.len()];
         let mut left = BTreeMap::<usize, Vec<usize>>::new();
-        for (j, &[l, r]) in ends.iter().enumerate() {
+        let mut count = 0;
+        for (j, pair) in ends.into_iter().enumerate() {
+            let [l, r] = pair?;
+            if l >= owner.len() || r >= owner.len() {
+                return Err("unknown incident face endpoint".into());
+            }
             if owner[l] == rank {
                 left.entry(l).or_default().push(j);
             }
             if owner[l] == rank || owner[r] == rank {
-                slots[j] = ordinals.len();
                 ordinals.push(j);
             }
+            count += 1;
         }
-        Self {
+        let slots = moving_mesh::parallel::ordinals::OrdinalIndex::new(&ordinals, count)
+            .ok_or("unordered incident face ordinals")?;
+        Ok(Self {
             ordinals,
             slots,
             left,
-        }
+        })
+    }
+
+    pub fn index_bytes(&self) -> usize {
+        self.slots.bytes()
     }
 
     pub fn left(&self, i: usize) -> &[usize] {
         self.left.get(&i).map_or(&[], Vec::as_slice)
     }
     pub fn slot(&self, j: usize) -> Option<usize> {
-        self.slots.get(j).copied().filter(|&s| s != usize::MAX)
+        self.slots.get(j)
     }
 }
 
@@ -691,18 +711,46 @@ impl Route<'_> {
 mod tests {
     use super::*;
     #[test]
-    fn incident_slots_deduplicate_endpoints_preserve_images_and_allow_idle_ranks() {
+    fn incident_slots_deduplicate_endpoints_preserve_images_and_allow_idle_ranks() -> Result<()> {
         let ends = [[1, 1], [0, 2], [0, 2], [1, 2], [3, 0]];
         let cells = [1, 0, 1, 3];
-        let first = Incident::new(&ends, &cells, 0);
+        let first = Incident::new(&ends, &cells, 0)?;
         assert_eq!(first.ordinals, [0, 3]);
         assert_eq!(first.left(1), [0, 3]);
-        let second = Incident::new(&ends, &cells, 1);
+        let second = Incident::new(&ends, &cells, 1)?;
         assert_eq!(second.ordinals, [1, 2, 3, 4]);
         assert_eq!(second.left(0), [1, 2]);
         assert_eq!(second.slot(0), None);
         assert_eq!(second.slot(3), Some(2));
-        assert!(Incident::new(&ends, &cells, 2).ordinals.is_empty());
+        let idle = Incident::new(&ends, &cells, 2)?;
+        assert!(idle.ordinals.is_empty());
+        assert_eq!(idle.index_bytes(), 0);
+        assert!(Incident::new(&[[0, cells.len()]], &cells, 1).is_err());
+        assert!(
+            Incident::from_faces([Ok([0, 2]), Err("missing endpoint".into())], &cells, 1).is_err()
+        );
+        for width in [1, 4, 65, 96] {
+            let owners = (0..83).map(|i| (i * 7 + 1) % width).collect::<Vec<_>>();
+            let all = (0..519)
+                .map(|i| [i % 83, (13 * i + 2) % 83])
+                .collect::<Vec<_>>();
+            for rank in 0..width {
+                let set = Incident::new(&all, &owners, rank)?;
+                let expected = all
+                    .iter()
+                    .enumerate()
+                    .filter_map(|(j, &[l, r])| {
+                        (owners[l] == rank || owners[r] == rank).then_some(j)
+                    })
+                    .collect::<Vec<_>>();
+                assert_eq!(set.ordinals, expected);
+                assert!(set.index_bytes() <= (4 * expected.len()).min(8 * all.len().div_ceil(32)));
+                for j in 0..=all.len() {
+                    assert_eq!(set.slot(j), expected.binary_search(&j).ok());
+                }
+            }
+        }
+        Ok(())
     }
     #[test]
     fn moving_face_payload_rejects_bad_ordinal_clock_flags_and_signal() {

@@ -64,7 +64,7 @@ impl CellMap {
             for (s, (&i, c)) in self.global.iter().zip(cells).enumerate() {
                 let u: Conservative =
                     std::array::from_fn(|k| h.cells[s].conserved[k] + h.pending[s][k]);
-                if self.slot[i] != Some(s)
+                if self.slot.get(i) != Some(s)
                     || !plan.sends(i, rank)
                     || u != c.conserved
                     || stencil.a[stencil.potential_slot(i)].map(f64::to_bits)
@@ -80,7 +80,7 @@ impl CellMap {
                 }
             }
             plan.outgoing(&self.global, |i, dst| {
-                let s = self.slot[i].expect("checked gas producer");
+                let s = self.slot.get(i).expect("checked gas producer");
                 encode_row(&mut send[dst], i, &cells[s].conserved);
             });
             let expected: Vec<Vec<u8>> = send
@@ -92,7 +92,10 @@ impl CellMap {
         })();
         let (mut expected, hash) = agreed(layout, checked)?;
         let compute = |i: usize| -> std::result::Result<[f64; 7], String> {
-            let s = self.slot[i].ok_or("gas close requested from non-owner")?;
+            let s = self
+                .slot
+                .get(i)
+                .ok_or("gas close requested from non-owner")?;
             let mut row = [0.; 7];
             row[0] = i as f64;
             row[1] = f64::from(tick);

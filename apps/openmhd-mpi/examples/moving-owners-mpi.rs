@@ -1231,6 +1231,46 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         return Err("unmatched swept faces and timing records".into());
                     }
                     eprintln!("FACECLOCK {rank} {step} {total} {stored}");
+                    if let Some(
+                        [
+                            owned,
+                            gas,
+                            traces,
+                            ledger_bytes,
+                            face_bytes,
+                            gas_bytes,
+                            trace_bytes,
+                        ],
+                    ) = p.inverse_indices
+                    {
+                        let cells = p.cells;
+                        let payload = |n: usize, local: usize| {
+                            if local == n {
+                                0
+                            } else if n > u32::MAX as usize {
+                                local * size_of::<usize>()
+                            } else {
+                                (4 * local).min(8 * n.div_ceil(32))
+                            }
+                        };
+                        if owned > gas
+                            || gas > cells
+                            || traces > gas
+                            || stored > total
+                            || ledger_bytes != payload(cells, owned)
+                            || face_bytes != payload(total, stored)
+                            || gas_bytes != payload(cells, gas)
+                            || trace_bytes != payload(cells, traces)
+                        {
+                            return Err("unmatched inverse index inventory".into());
+                        }
+                        let previous = cells
+                            * (size_of::<Option<usize>>() + 2 * size_of::<usize>())
+                            + total * size_of::<usize>();
+                        eprintln!(
+                            "INVERSE {rank} {step} {cells} {total} {owned} {stored} {gas} {traces} {ledger_bytes} {face_bytes} {gas_bytes} {trace_bytes} {previous}"
+                        );
+                    }
                     if let Some(count) = p.reused_flux_jobs {
                         if !owner_slopes || count > p.sweep_global {
                             return Err("invalid reused producer count".into());

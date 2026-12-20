@@ -90,7 +90,7 @@ pub(in super::super) struct CellMap {
     decision: Option<BalanceReport3>,
     pub(in super::super) committed: usize,
     pub(in super::super) global: Vec<usize>,
-    pub(in super::super) slot: Vec<Option<usize>>,
+    pub(in super::super) slot: parallel::ordinals::OrdinalIndex,
 }
 
 // [global ordinal, tick, bin, state(9), pending(6), dA/dt(3), dphi/dt].
@@ -170,12 +170,10 @@ fn install(h: &mut Hierarchy, rows: &[Row]) {
 }
 
 impl CellMap {
-    pub(super) fn previous(ids: [u8; 32], owners: &[usize], indices: &[usize]) -> Self {
-        let mut slot = vec![None; owners.len()];
-        for (k, &i) in indices.iter().enumerate() {
-            slot[i] = Some(k);
-        }
-        Self {
+    pub(super) fn previous(ids: [u8; 32], owners: &[usize], indices: &[usize]) -> Result<Self> {
+        let slot = parallel::ordinals::OrdinalIndex::new(indices, owners.len())
+            .ok_or("invalid previous cell ordinals")?;
+        Ok(Self {
             owner: owners.to_vec(),
             incident: None,
             ids,
@@ -183,13 +181,16 @@ impl CellMap {
             committed: 0,
             global: indices.to_vec(),
             slot,
-        }
+        })
     }
 
     fn migrate_cells(&self, layout: &impl Layout, h: &Hierarchy, next: &Self) -> Result<Vec<Row>> {
         let plan = HaloPlan::new(self.owner.clone(), next.owner.iter().copied().enumerate())?;
         let incoming = layout.halo_rows("moving-ledger", &plan, |i| {
-            let s = self.slot[i].ok_or("migration requested from non-owner")?;
+            let s = self
+                .slot
+                .get(i)
+                .ok_or("migration requested from non-owner")?;
             Ok(pack(h, i, s))
         })?;
         let checked = (|| -> Result<Vec<Row>> {
@@ -291,19 +292,21 @@ impl CellMap {
                 (propose()?, None)
             };
         let mut global = Vec::new();
-        let mut slot = vec![None; owner.len()];
         let mut catalogue = Encoder::new();
         catalogue.bytes(&ids);
         for (i, &r) in owner.iter().enumerate() {
             catalogue.usize(r);
             catalogue.u64(u64::from(bins[i]));
             if r == rank {
-                slot[i] = Some(global.len());
                 global.push(i);
             }
         }
         layout.agree_bytes(&mhd_io::digest(&[&catalogue.finish()]))?;
-        let incident = routed.then(|| Incident::new(&t.h.schedule.faces, &owner, rank));
+        let slot = parallel::ordinals::OrdinalIndex::new(&global, owner.len())
+            .ok_or("invalid cell ordinals")?;
+        let incident = routed
+            .then(|| Incident::new(&t.h.schedule.faces, &owner, rank))
+            .transpose()?;
         Ok(Self {
             owner,
             incident,
@@ -326,7 +329,10 @@ impl CellMap {
         cells: &[CellState3],
     ) -> Result<(Vec<CellState3>, Conservative)> {
         let packets = layout.exchange(&self.owner, &|i| {
-            let s = self.slot[i].ok_or("predictor requested from non-owner")?;
+            let s = self
+                .slot
+                .get(i)
+                .ok_or("predictor requested from non-owner")?;
             let c = cells[s];
             let posted: Conservative =
                 std::array::from_fn(|k| h.cells[s].conserved[k] + h.pending[s][k]);
@@ -383,7 +389,10 @@ impl CellMap {
         witness: &mut Encoder,
     ) -> Result<()> {
         let packets = layout.exchange(&self.owner, &|i| {
-            let s = self.slot[i].ok_or("checkpoint requested from non-owner")?;
+            let s = self
+                .slot
+                .get(i)
+                .ok_or("checkpoint requested from non-owner")?;
             let mut w = Encoder::new();
             w.floats(&pack(h, i, s));
             self.write_left(h, metric, i, &mut w)?;

@@ -53,12 +53,12 @@ impl CellPlan {
             }
         };
         if !valid
-            || map.slot.len() != map.owner.len()
+            || map.slot.global_count() != map.owner.len()
             || !map
                 .global
                 .iter()
                 .enumerate()
-                .all(|(s, &i)| map.slot.get(i) == Some(&Some(s)))
+                .all(|(s, &i)| map.slot.get(i) == Some(s))
         {
             return Err("wrong synchronized cell subscriptions".into());
         }
