@@ -101,6 +101,25 @@ impl MovingSharedFaceCurl3 {
         )
     }
 
+    /// Only the spatial map is independent of the prescribed velocities.
+    /// A parent with local rows, a one-sided departure or a different
+    /// geometry must take the original assembly path.
+    pub(crate) fn redifferentiate(
+        &self,
+        support: &SupportedGeometry3,
+        motion: &PrescribedPolygonRates3,
+    ) -> Result<Self, FitError3> {
+        if self.epoch != support.geometry().epoch()
+            || self.targets.is_some()
+            || self.field.targets().is_some()
+            || self.departure_side.is_some()
+            || support.support_ordinals().is_some()
+        {
+            return Err(FitError3::MotionMismatch);
+        }
+        Self::assemble_with(support, motion, None, |_| Ok(Arc::clone(&self.field)), None)
+    }
+
     /// The selected quadratic map is built from this support before entry.
     pub(crate) fn assemble_local(
         support: &SupportedGeometry3,

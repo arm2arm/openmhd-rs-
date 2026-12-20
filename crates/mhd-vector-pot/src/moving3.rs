@@ -521,14 +521,15 @@ fn restricted_field(
 }
 
 struct Epoch {
-    // At a velocity refresh the sites are unchanged. Only the immutable
-    // geometry and exact vertex supports can be shared across the stages.
+    // A velocity refresh on an unchanged full topological mesh may share
+    // its static fits and projection coefficients. Motion rates, time
+    // derivatives, closures and fluxes always belong to their own stage.
     support: Arc<SupportedGeometry3>,
     translation: Option<Vec3>,
     magnetic: MagneticStage,
     incoming: Option<MagneticStage>,
     screen: ScreenedCurl,
-    fits: LinearFits,
+    fits: Arc<LinearFits>,
     face_fits: Option<CellAverageFaceFits>,
     lines: Option<cartesian::Lines>,
     gas_limiter_faces: Option<Vec<bool>>,
@@ -851,7 +852,7 @@ impl Epoch {
             magnetic,
             incoming,
             screen,
-            fits,
+            fits: Arc::new(fits),
             face_fits,
             lines,
             gas_limiter_faces,
