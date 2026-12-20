@@ -478,6 +478,9 @@ impl Local<'_> {
             map: Some(map),
         };
         trial.distribute(placement, layout, Some(previous.cells), work)?;
+        if let Some(profile) = &mut work.profile {
+            profile.reopened_routing = Some(g.surface_routing());
+        }
         Ok((Attempt::Mixed(Box::new(trial), solve.true_residual), solves))
     }
 }

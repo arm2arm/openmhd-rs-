@@ -70,16 +70,14 @@ pub(in super::super) fn moment_assignments(
                 std::array::from_fn(|k| c.generator.position[k] + c.centroid_offset[k]),
             )
         }),
-        g.faces()
-            .iter()
-            .map(|f| (f.left as usize, f.right.map(|r| r as usize))),
+        g.face_endpoints().map(|f| (f.left, f.right)),
         ranks,
         curve,
     )?;
-    Ok(g.faces().iter().map(move |f| {
+    Ok(g.face_endpoints().map(move |f| {
         cut.take(producer(
-            f.left as usize,
-            f.right.expect("validated periodic face") as usize,
+            f.left,
+            f.right.expect("validated periodic face"),
             |i| g.cells()[i].generator.id.entity(),
         ))
     }))

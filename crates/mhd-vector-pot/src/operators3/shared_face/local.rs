@@ -96,9 +96,8 @@ impl Row {
                 },
             };
             let j = geometry
-                .faces()
-                .binary_search_by_key(&key, |f| f.key)
-                .map_err(|_| FitError3::MissingNeighbour)?;
+                .face_ordinal(key)
+                .ok_or(FitError3::MissingNeighbour)?;
             out.push((j, forward));
         }
         // Sample keys and canonical face keys order self-pairs differently.
@@ -318,7 +317,7 @@ impl SharedFaceCurl3 {
                 .iter()
                 .any(|f| f.rings == 0 || (!owner_columns && f.extent.is_some()))
             || mesh.domain().boundary != Boundary3::Periodic
-            || geometry.faces().len() != mesh.face_count()
+            || geometry.face_count() != mesh.face_count()
             || !mesh
                 .cell_metrics()
                 .zip(parent.rows.iter())
@@ -390,7 +389,9 @@ impl SharedFaceCurl3 {
         let mut covariances = Vec::with_capacity(count);
         for slot in 0..count {
             let j = moment_faces.as_ref().map_or(slot, |v| v[slot]);
-            let cov = geometry.faces()[j]
+            let cov = geometry
+                .local_face(j)
+                .map_err(|_| FitError3::InvalidSample)?
                 .covariance()
                 .map_err(|_| FitError3::InvalidSample)?;
             validate_face_covariance(&cov, &mesh.face_at(j))?;

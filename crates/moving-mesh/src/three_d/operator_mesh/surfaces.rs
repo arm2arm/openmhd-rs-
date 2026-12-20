@@ -34,7 +34,11 @@ impl std::fmt::Debug for Surfaces {
 }
 
 pub(super) fn project(g: &ValidatedGeometry3, j: usize) -> OperatorFace3 {
-    let f = &g.faces()[j];
+    let f = g.metric_row(j, true).expect("validated operator face");
+    from_row(g, &f)
+}
+
+fn from_row(g: &ValidatedGeometry3, f: &super::super::SharedFace3) -> OperatorFace3 {
     OperatorFace3 {
         left: f.left as usize,
         right: f.right.map(|i| i as usize),
@@ -50,7 +54,7 @@ pub(super) fn project(g: &ValidatedGeometry3, j: usize) -> OperatorFace3 {
 impl Surfaces {
     pub(super) fn shared(support: Arc<SupportedGeometry3>, audit: bool) -> Self {
         let accessed = audit.then(|| {
-            (0..support.geometry().faces().len().div_ceil(64))
+            (0..support.geometry().face_count().div_ceil(64))
                 .map(|_| AtomicU64::new(0))
                 .collect()
         });
@@ -64,7 +68,7 @@ impl Surfaces {
     pub(super) fn len(&self) -> usize {
         match self {
             Self::Stored(rows) => rows.len(),
-            Self::Shared { support, .. } => support.geometry().faces().len(),
+            Self::Shared { support, .. } => support.geometry().face_count(),
         }
     }
 
@@ -78,14 +82,7 @@ impl Surfaces {
                     right_image: f.right_image,
                 }
             }
-            Self::Shared { support, .. } => {
-                let f = &support.geometry().faces()[j];
-                FaceEndpoints3 {
-                    left: f.left as usize,
-                    right: f.right.map(|i| i as usize),
-                    right_image: f.right_wrapped_image,
-                }
-            }
+            Self::Shared { support, .. } => support.geometry().face_endpoints_at(j),
         }
     }
 
@@ -96,8 +93,20 @@ impl Surfaces {
         }
     }
 
+    pub(super) fn local(&self, j: usize) -> Option<OperatorFace3> {
+        match self {
+            Self::Stored(rows) => rows.get(j).copied(),
+            Self::Shared { support, .. } => {
+                let g = support.geometry();
+                Some(from_row(g, &g.metric_row(j, false).ok()?))
+            }
+        }
+    }
+
     pub(super) fn read(&self, j: usize) -> OperatorFace3 {
-        let row = self.metric(j);
+        // A direct public request outside the operator cut keeps its
+        // original value. The packed constructor checks all retained fans.
+        let row = self.local(j).unwrap_or_else(|| self.metric(j));
         if let Self::Shared {
             accessed: Some(bits),
             ..

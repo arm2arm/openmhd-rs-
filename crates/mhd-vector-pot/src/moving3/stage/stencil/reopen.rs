@@ -30,7 +30,7 @@ impl ReopenRoutes {
             || plan.rank() != faces.rank()
             || plan.count() != stencil.cell_count()
             || plan.send().len() != faces.send().len()
-            || faces.count() != epoch.support.geometry().faces().len()
+            || faces.count() != epoch.support.geometry().face_count()
         {
             return Err("inconsistent closing routes".into());
         }

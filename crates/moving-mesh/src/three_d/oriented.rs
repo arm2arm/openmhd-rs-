@@ -63,14 +63,17 @@ impl ValidatedGeometry3 {
         let incidences = self.cell(owner)?.checked_incidences()?;
         // Never expose a partial volume fan as a valid surface integral.
         for incidence in incidences {
-            self.faces()[incidence.face as usize].checked_polygon()?;
+            self.local_face(incidence.face as usize)?
+                .checked_polygon()?;
         }
         Ok(incidences.iter().map(move |incidence| OrientedFace3 {
             handle: FaceRef3 {
                 epoch: self.epoch(),
                 index: incidence.face,
             },
-            shared: &self.faces()[incidence.face as usize],
+            shared: self
+                .local_face(incidence.face as usize)
+                .expect("checked incidence"),
             incidence,
         }))
     }

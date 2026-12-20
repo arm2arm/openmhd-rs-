@@ -459,12 +459,17 @@ fn append_interval(
         r.finish()?;
     }
     for j in range {
-        let f = g.faces().get(j).ok_or("invalid Lloyd face index")?;
-        let rank = *owners.get(f.left as usize).ok_or("missing Lloyd cell")?;
+        if j >= g.face_count() {
+            return Err("invalid Lloyd face index".into());
+        }
+        let key = g.face_key_at(j);
+        let rank = *owners
+            .get(g.face_endpoints_at(j).left)
+            .ok_or("missing Lloyd cell")?;
         let r = streams.get_mut(rank).ok_or("invalid Lloyd owner")?;
         if r.usize()? != j
-            || !matches!(f.key, FaceKey3::Interior { .. })
-            || (j > 0 && g.faces()[j - 1].key >= f.key)
+            || !matches!(key, FaceKey3::Interior { .. })
+            || (j > 0 && g.face_key_at(j - 1) >= key)
         {
             return Err("misrouted, duplicate or unordered Lloyd face".into());
         }
@@ -472,7 +477,7 @@ fn append_interval(
         if !flux.iter().all(|v| v.is_finite()) {
             return Err("nonfinite Lloyd flux".into());
         }
-        witness.append(|w| PeriodicMhd3::write_witness_flux(w, f.key, &flux));
+        witness.append(|w| PeriodicMhd3::write_witness_flux(w, key, &flux));
     }
     for r in streams {
         r.finish()?;
@@ -510,7 +515,7 @@ impl Parent {
         work: &mut Work<'_>,
     ) -> Result<Self> {
         let size = layout.rank_count().get();
-        let total = sim.geometry().faces().len();
+        let total = sim.geometry().face_count();
         let setup = (|| -> Result<_> {
             let sweeps = work.sweeps.ok_or("missing Lloyd reduction transport")?;
             let set = map.incident.as_ref().ok_or("missing Lloyd face cut")?;
@@ -654,7 +659,7 @@ impl Parent {
                 .iter()
                 .copied()
                 .zip(sim.staged.face_rows[offset..end].iter().copied())
-                .filter(|&(j, _)| map.owner[sim.geometry().faces()[j].left as usize] == rank);
+                .filter(|&(j, _)| map.owner[sim.geometry().face_endpoints_at(j).left] == rank);
             offset = end;
             let count = rows.clone().count();
             own += count;

@@ -49,6 +49,10 @@ pub struct MovingProfile3 {
     /// Primary face catalogue on this rank at acceptance, as reported by
     /// ValidatedGeometry3::surface_storage. Only sampled on profiled runs.
     pub accepted_surfaces: Option<[usize; 9]>,
+    /// Full records, metric rows and export cache at acceptance and after
+    /// the next mixed opening. See ValidatedGeometry3::surface_routing.
+    pub accepted_routing: Option<[usize; 9]>,
+    pub reopened_routing: Option<[usize; 9]>,
     /// Owned rate rows, rows assembled here, global cells, incoming sealed
     /// rate bytes and incoming summary bytes, excluding transport framing.
     pub close_rates: Option<[usize; 5]>,

@@ -56,6 +56,14 @@ pub(super) struct FluxJobs {
 }
 
 impl FluxJobs {
+    pub(super) fn route(&self, support: &mut SupportedGeometry3) -> Result<()> {
+        if self.epoch != support.geometry().epoch() {
+            return Err("stale surface assignment".into());
+        }
+        support.route_owner_faces(&self.indices)?;
+        Ok(())
+    }
+
     fn new(g: &ValidatedGeometry3, part: FacePartition, jobs: impl Iterator<Item = usize>) -> Self {
         Self {
             epoch: g.epoch(),
@@ -326,7 +334,7 @@ impl<L: parallel::reduction::Reductions> SweepTransport for L {
         }
         let mut volumes = Vec::with_capacity(faces.len());
         for (&j, (key, face)) in incident.ordinals.iter().zip(faces) {
-            if mesh.faces()[j].key != *key || ledger.endpoint_faces(key) != Some([Some(j); 2]) {
+            if mesh.face_key_at(j) != *key || ledger.endpoint_faces(key) != Some([Some(j); 2]) {
                 return Err("wrong local sweep incidence".into());
             }
             volumes.push(face.raw + face.correction);
@@ -374,7 +382,7 @@ impl Sample {
         stencil: Option<&stage::stencil::Stencil>,
     ) -> Result<Self> {
         let g = epoch.support.geometry();
-        let f = &g.faces()[j];
+        let f = g.local_face(j)?;
         let volume = epoch
             .magnetic
             .rates
@@ -451,7 +459,7 @@ impl MovingMetric {
         synchronous_planes: bool,
     ) -> Result<Self> {
         let incident = epoch.support.support_ordinals();
-        let n = incident.map_or(epoch.support.geometry().faces().len(), <[usize]>::len);
+        let n = incident.map_or(epoch.support.geometry().face_count(), <[usize]>::len);
         let samples = (0..n)
             .map(|s| {
                 Sample::new(
@@ -509,10 +517,9 @@ impl MovingMetric {
             Endpoint::Live(previous) => {
                 previous.check_smooth_successor(&end, Some(origin))?;
                 let a = previous.support.geometry();
-                if a.faces().len() != b.faces().len()
-                    || a.faces()
-                        .iter()
-                        .zip(b.faces())
+                if a.face_count() != b.face_count()
+                    || a.face_endpoints()
+                        .zip(b.face_endpoints())
                         .any(|(x, y)| x.left != y.left || x.right != y.right)
                 {
                     return Err("moving face incidence changed inside a bin".into());
@@ -596,10 +603,10 @@ impl MovingMetric {
         }
         self.max_gcl = self.max_gcl.max(defect);
         let mut apply = |s: usize, j: usize| -> Result<()> {
-            let y = &b.faces()[j];
+            let y = b.local_face(j)?;
             let (area, normal) = match previous {
                 Endpoint::Live(old) => {
-                    let x = &old.support.geometry().faces()[j];
+                    let x = old.support.geometry().local_face(j)?;
                     (x.area, x.normal)
                 }
                 Endpoint::Retained(old) => old.measure(s, j)?,
@@ -626,7 +633,7 @@ impl MovingMetric {
                 apply(s, j)?;
             }
         } else {
-            for j in 0..b.faces().len() {
+            for j in 0..b.face_count() {
                 apply(j, j)?;
             }
         }

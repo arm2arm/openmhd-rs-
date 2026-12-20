@@ -378,7 +378,7 @@ impl SupportedGeometry3 {
         if self.support_ordinals.is_some() || next.support_ordinals.is_some() {
             return Err(GeometryError3::InvalidLocalIndex);
         }
-        self.matches_supports(next, 0..self.geometry.faces.len())
+        self.matches_supports(next, 0..self.geometry.face_count())
     }
 
     /// Check every local face against a complete parent in its continuous
@@ -410,17 +410,13 @@ impl SupportedGeometry3 {
             .iter()
             .map(|c| c.generator.id)
             .ne(new.cells.iter().map(|c| c.generator.id))
-            || old
-                .faces
-                .iter()
-                .map(|f| f.key)
-                .ne(new.faces.iter().map(|f| f.key))
+            || old.face_keys().ne(new.face_keys())
         {
             return Ok(false);
         }
         for i in faces {
-            if self.lifted_vertex_supports(i, &old.faces[i])?
-                != next.lifted_vertex_supports(i, &new.faces[i])?
+            if self.lifted_vertex_supports(i, old.local_face(i)?)?
+                != next.lifted_vertex_supports(i, new.local_face(i)?)?
             {
                 return Ok(false);
             }
@@ -485,6 +481,7 @@ pub struct ValidatedGeometry3 {
     pub(crate) domain: Domain3,
     pub(crate) cells: Vec<CellGeometry3>,
     pub(crate) faces: Vec<SharedFace3>,
+    pub(super) routing: Option<Box<super::routed_faces::Directory>>,
     pub(crate) quality: GeometryQuality3,
 }
 
@@ -498,11 +495,7 @@ impl ValidatedGeometry3 {
     pub fn cells(&self) -> &[CellGeometry3] {
         &self.cells
     }
-    pub fn faces(&self) -> &[SharedFace3] {
-        &self.faces
-    }
-
-    /// Face count, allocation capacity, bytes per slot, tensor and exact
+    /// Face count, full-record capacity, bytes per slot, tensor and exact
     /// fan counts, heap bytes per tensor and fan descriptor, allocated
     /// polygon bytes and exact-chart array bytes. Excludes allocator overhead.
     pub fn surface_storage(&self) -> [usize; 9] {
@@ -520,7 +513,7 @@ impl ValidatedGeometry3 {
             }
         }
         [
-            self.faces.len(),
+            self.face_count(),
             self.faces.capacity(),
             size_of::<SharedFace3>(),
             tensors,
@@ -556,7 +549,7 @@ impl ValidatedGeometry3 {
     }
 
     pub fn face_ref(&self, index: usize) -> Result<FaceRef3, GeometryError3> {
-        if index >= self.faces.len() {
+        if index >= self.face_count() {
             return Err(GeometryError3::InvalidLocalIndex);
         }
         Ok(FaceRef3 {
@@ -578,9 +571,9 @@ impl ValidatedGeometry3 {
         if reference.epoch != self.epoch {
             return Err(GeometryError3::EpochMismatch);
         }
-        self.faces
-            .get(reference.index as usize)
-            .ok_or(GeometryError3::InvalidLocalIndex)
+        let j = reference.index as usize;
+        self.local_face(j)
+            .or_else(|_| self.faces().get(j).ok_or(GeometryError3::InvalidLocalIndex))
     }
 }
 
