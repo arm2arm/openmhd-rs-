@@ -50,6 +50,29 @@ impl Row {
 }
 
 impl StencilKeys3 {
+    /// Topological fits retain direct neighbours in (permanent ID,
+    /// trajectory image) order. Preserve *all* periodic incidences. Both
+    /// signs of a self image are in one row, only the positive one owns
+    /// a face. Callers must certify the sequence against the opening mesh
+    /// before using it as a clock catalogue.
+    pub(crate) fn canonical_pairs(&self) -> impl Iterator<Item = [usize; 2]> + '_ {
+        self.rows.iter().enumerate().flat_map(|(i, row)| {
+            row.owners.iter().enumerate().filter_map(move |(k, &j)| {
+                (i < j || (i == j && row.images.get(k).is_some_and(|im| im > Image3::ZERO)))
+                    .then_some([i, j])
+            })
+        })
+    }
+
+    pub(crate) fn has_direct_rows(&self, n: usize) -> bool {
+        self.rows.len() == n
+            && self.rows.iter().all(|row| {
+                row.extent.is_some()
+                    && row.direct.is_empty()
+                    && row.owners.len() == row.images.len()
+            })
+    }
+
     /// Native pending replay precedes MPI configuration. An accepted
     /// window may also have been closed with explicit keys. Check every
     /// old ordinal and image before replacing the immutable table.
@@ -228,6 +251,43 @@ impl SharedFaceCurl3 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn clock_sequence_keeps_every_periodic_image_and_one_side_of_each_self_pair() {
+        use moving_mesh::three_d::fit::SampleKey3;
+        let make = |i, owners: [usize; 6], images| Row {
+            center: SampleKey3::from_words(19, i, Image3::ZERO).owner,
+            rings: 2,
+            owners: Box::new(owners),
+            images,
+            direct: Box::default(),
+            extent: Some(Extent {
+                samples: 6,
+                center_image: true,
+            }),
+        };
+        let keys = StencilKeys3 {
+            rows: Box::new([
+                make(
+                    0,
+                    [0, 0, 0, 0, 1, 1],
+                    Images::Wide(Box::new(
+                        [-300, -1, 1, 300, -1, 0].map(|x| Image3([x, 0, 0])),
+                    )),
+                ),
+                make(
+                    1,
+                    [0, 0, 1, 1, 1, 1],
+                    Images::Short(Box::new([0, 1, -3, -2, 2, 3].map(|x| [x, 0, 0]))),
+                ),
+            ]),
+        };
+        assert!(keys.has_direct_rows(2));
+        assert!(
+            keys.canonical_pairs()
+                .eq([[0, 0], [0, 0], [0, 1], [0, 1], [1, 1], [1, 1]])
+        );
+    }
 
     #[test]
     fn three_hops_keep_nonzero_images_and_cancel_intermediate_windings() -> Result<(), FitError3> {

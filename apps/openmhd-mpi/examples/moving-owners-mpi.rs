@@ -1231,6 +1231,16 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         return Err("unmatched swept faces and timing records".into());
                     }
                     eprintln!("FACECLOCK {rank} {step} {total} {stored}");
+                    let [count, pairs, bytes] = p.clock_pairs.ok_or("missing clock pair census")?;
+                    let share = first_ring && problem == "irregular";
+                    if count != total
+                        || pairs != if share { 0 } else { count }
+                        || bytes < pairs * size_of::<[usize; 2]>()
+                        || (share && bytes != 0)
+                    {
+                        return Err("unmatched clock pair storage".into());
+                    }
+                    eprintln!("TIMEPAIRS {rank} {step} {count} {pairs} {bytes}");
                     if let Some(
                         [
                             owned,

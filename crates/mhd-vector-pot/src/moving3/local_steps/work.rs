@@ -10,6 +10,9 @@ pub struct MovingProfile3 {
     /// Global and resident face cursors on the mixed tick before any
     /// synchronized retirement. Each of the two posting passes uses the latter.
     pub face_clocks: Option<[usize; 2]>,
+    /// Global faces, additional pairs retained by the schedule, and
+    /// their allocated payload bytes. Excludes the shared stencil keys.
+    pub clock_pairs: Option<[usize; 3]>,
     /// Owned cells, gas and trace rows, then heap bytes for the ledger,
     /// incident faces, gas and trace inverse lookups before posting.
     pub inverse_indices: Option<[usize; 7]>,

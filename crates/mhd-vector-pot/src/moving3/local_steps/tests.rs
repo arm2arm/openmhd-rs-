@@ -15,7 +15,7 @@ fn face_bin_census_matches_a_full_scan_including_periodic_images() {
         }
         let mut schedule = Schedule {
             face_bins: FaceBins::new(&bins, &faces),
-            faces,
+            faces: ClockFaces::Dense(faces),
             counts,
             bins: bins.to_vec(),
             finest,
@@ -26,7 +26,7 @@ fn face_bin_census_matches_a_full_scan_including_periodic_images() {
             for planes in [false, true] {
                 for tick in 1..=ticks {
                     let mut expected = [0; 3];
-                    for &[l, r] in &schedule.faces {
+                    for [l, r] in schedule.faces.pairs() {
                         let stride = if planes {
                             ticks >> finest
                         } else {
@@ -297,8 +297,8 @@ fn shared_stages_preserve_all_three_pending_restarts_and_fast_face_counts() {
     let j = state
         .schedule
         .faces
-        .iter()
-        .position(|&[l, r]| state.schedule.bins[l] == 0 && state.schedule.bins[r] == 0)
+        .pairs()
+        .position(|[l, r]| state.schedule.bins[l] == 0 && state.schedule.bins[r] == 0)
         .unwrap();
     state.face_sample[j].midpoint_tick = state.clock.ticks() / 2;
     assert!(LocalSteps3::from_checkpoint(&invalid.checkpoint_bytes(&[]).unwrap()).is_err());
@@ -446,7 +446,9 @@ fn periodic_four_bin_forecast_matches_all_exchanges() {
         .zip(&caps)
         .map(|(c, &cap)| (c.generator.id.entity(), cap))
         .collect::<Vec<_>>();
-    let work = parallel::time_bins::dyadic_work(width, MAX_BIN, &cells, &schedule.faces).unwrap();
+    let work =
+        parallel::time_bins::dyadic_work(width, MAX_BIN, &cells, &schedule.faces.migration())
+            .unwrap();
     let mut local = LocalSteps3::new(sim, width, width)
         .unwrap()
         .with_cell_step_caps(caps)

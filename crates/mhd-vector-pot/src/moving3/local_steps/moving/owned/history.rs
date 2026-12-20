@@ -60,6 +60,7 @@ pub(super) fn decode(
     h: &Hierarchy,
     metric: &MovingMetric,
     j: usize,
+    pair: [usize; 2],
     r: &History,
 ) -> Result<(FaceSample, u32, metric::MetricRow)> {
     // A new subscriber has no previous cursor. Reconstruct the expected
@@ -67,7 +68,7 @@ pub(super) fn decode(
     let ticks = h.clock.ticks();
     let stride = h
         .schedule
-        .face_stride(h.schedule.faces[j], ticks, metric.synchronous_planes);
+        .face_stride(pair, ticks, metric.synchronous_planes);
     let cursor = h.tick - h.tick % stride;
     let offset = h.schedule.sample_offset(stride, ticks);
     let midpoint = if h.tick >= offset {
@@ -118,8 +119,8 @@ impl CellMap {
         readers: &mut [Decoder<'_>],
     ) -> Result<Records> {
         let mut records = Records::with_capacity(h.schedule.faces.len());
-        for (j, &[left, _]) in h.schedule.faces.iter().enumerate() {
-            records.push(decode(h, metric, j, &readers[left].floats()?)?);
+        for (j, pair) in h.schedule.faces.pairs().enumerate() {
+            records.push(decode(h, metric, j, pair, &readers[pair[0]].floats()?)?);
         }
         Ok(records)
     }
@@ -130,6 +131,7 @@ impl CellMap {
         h: &Hierarchy,
         metric: &MovingMetric,
         next: &Self,
+        faces: &[[usize; 2]],
     ) -> Result<Option<Records>> {
         let Some(old) = &self.incident else {
             return Ok(None);
@@ -141,6 +143,7 @@ impl CellMap {
             old,
             &self.owner,
             next,
+            faces,
         )?))
     }
 
@@ -157,7 +160,7 @@ impl CellMap {
             if h.tick != 0 || old.len() != self.owner.len() {
                 return Err("invalid moving opening cut".into());
             }
-            let incident = Incident::new(&h.schedule.faces, old, rank)?;
+            let incident = h.schedule.faces.incident(old, rank)?;
             if h.face_sample.len() != incident.ordinals.len()
                 || h.face_cursor.len() != incident.ordinals.len()
             {
@@ -169,8 +172,9 @@ impl CellMap {
         layout.agree(&[u8::from(checked.is_ok()), u8::from(same)])?;
         let incident = checked?;
         if !same {
-            let records = Self::transfer_faces(layout, h, metric, &incident, old, self)?;
-            metric.migrate_supports(layout, h, old, &self.owner)?;
+            let faces = h.schedule.faces.migration();
+            let records = Self::transfer_faces(layout, h, metric, &incident, old, self, &faces)?;
+            metric.migrate_supports(layout, h.tick, &faces, old, &self.owner)?;
             metric.replace(records.install(h));
         }
         Ok(())
@@ -183,12 +187,12 @@ impl CellMap {
         old: &Incident,
         owners: &[usize],
         next: &Self,
+        faces: &[[usize; 2]],
     ) -> Result<Records> {
         let new = next
             .incident
             .as_ref()
             .ok_or("missing migration subscribers")?;
-        let faces = &h.schedule.faces;
         // A continuing right-hand subscriber already has the exact row.
         let sources = faces.iter().map(|&[l, _]| owners[l]).collect();
         let needs = faces.iter().enumerate().flat_map(|(j, &[l, r])| {
@@ -204,7 +208,7 @@ impl CellMap {
             for &j in &new.ordinals {
                 if plan.wanted(j, layout.rank()) {
                     let row = rows.remove(&j).ok_or("missing moving flux history")?;
-                    let sample = decode(h, metric, j, &row)?;
+                    let sample = decode(h, metric, j, faces[j], &row)?;
                     if old.slot(j).is_some()
                         && row.map(f64::to_bits) != encode(h, metric, old, j)?.map(f64::to_bits)
                     {

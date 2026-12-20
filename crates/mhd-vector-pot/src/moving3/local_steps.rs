@@ -1,4 +1,6 @@
 //! Conservative dyadic midpoint subcycling on stationary or certified moving metrics.
+mod catalogue;
+use catalogue::ClockFaces;
 mod metric;
 mod moving;
 mod restart;
@@ -152,7 +154,7 @@ impl FaceBins {
 #[derive(Clone, Debug)]
 struct Schedule {
     bins: Vec<u8>,
-    faces: Vec<[usize; 2]>,
+    faces: ClockFaces,
     face_bins: FaceBins,
     counts: [usize; MAX_BIN as usize + 1],
     finest: u8,
@@ -202,7 +204,7 @@ impl Schedule {
         Some(Self {
             face_bins: FaceBins::new(&bins, &faces),
             bins,
-            faces,
+            faces: ClockFaces::Dense(faces),
             counts,
             finest,
             shared_stages: false,
@@ -719,6 +721,7 @@ impl Hierarchy {
         }
         if let Some(p) = &mut work.profile {
             p.face_clocks = Some([self.schedule.faces.len(), self.face_cursor.len()]);
+            p.clock_pairs = Some(self.schedule.faces.storage());
         }
         let time = self.clock.stage(tick)?.time_arg;
         let dt = self.clock.interval(self.tick, tick)?.step_arg;
@@ -1045,6 +1048,9 @@ impl Hierarchy {
             });
         }
         let epoch = sim.stage(moving.as_deref())?;
+        // Drift and the Heun ledger checked face keys, incidence and
+        // coverage before exposing this stage. Read only the active faces.
+        let pair = |j| self.schedule.faces.at(epoch.support.geometry(), j);
         let cell_stride = |i: usize| ticks >> self.schedule.bins[i];
         let due = |i| tick % cell_stride(i) == 0;
         let sample_due = |stride| tick % stride == self.schedule.sample_offset(stride, ticks);
@@ -1062,7 +1068,7 @@ impl Hierarchy {
         // order for every owned cell. The two sides use the same common flux.
         for s in 0..resident {
             let j = global_face(s);
-            let owners = self.schedule.faces[j];
+            let owners = pair(j);
             let stride = self.schedule.face_stride(owners, ticks, planes);
             if tick % stride == 0 {
                 let width = self.elapsed(stride)?;
@@ -1098,7 +1104,7 @@ impl Hierarchy {
         for (s, &cursor) in self.face_cursor.iter().enumerate() {
             let elapsed = tick - cursor;
             if elapsed != 0 {
-                let owners = self.schedule.faces[global_face(s)];
+                let owners = pair(global_face(s));
                 self.face_sample[s].scatter(
                     owners.map(slot),
                     self.elapsed(elapsed)?,
@@ -1481,7 +1487,7 @@ impl Hierarchy {
             }
             for &s in &sample_faces {
                 let j = global_face(s);
-                let [l, r] = self.schedule.faces[j];
+                let [l, r] = pair(j);
                 if let Some(path) = moving.as_deref_mut() {
                     path.sample(rates, closed, j, s, stencil)?;
                 }
