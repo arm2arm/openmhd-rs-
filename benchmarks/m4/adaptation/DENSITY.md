@@ -52,3 +52,73 @@ and restart checks. Keep the 1e−10 magnetic diagnostic from the
 [crossed-wave controls](volume/work/flux/refine/fluid/cadence/motion/crossed/PLAN.md).
 A successful transport check alone cannot qualify the field or the total
 energy error.
+
+## Measured opening transient
+
+The [build](../../../tests/reference/m4_adaptation/6968b3bd5f/checks.json)
+at `6968b3bd5f` passed formatting, strict Clippy and 1,138 release
+workspace tests, 32 MPI tests and ten separately launched geometry
+tests on nnewl2. Jobs 6226–6228 were the single-block controls.
+The [recorded trajectories](../../../tests/reference/m4_adaptation/6968b3bd5f/density-results.json)
+ended at 2⁻¹⁶ in code units. The mixed and all-fine gravity schedules
+selected the same IDs in all 16 blocks. Three merges, eleven splits
+and two unchanged blocks took the gas from 64 cells to 72. No newly
+created cell was retired. This exercises an initial adjustment to
+the density profile. It does not show continuing adaptation through
+collapse or convergence of the force discretization.
+
+| Job | Segment | Gas commits | Gas transfers | With pending flux |
+| --- | --- | ---: | ---: | ---: |
+| 6228 | Four-rank pilot | 380 | 76 | 32 |
+| 6230 | Two-rank prefix | 3,108 | 228 | **0** |
+| 6233 | Four-rank direct | 6,668 | 1,228 | 500 |
+| 6234 | Four-rank continuation | 3,560 | 628 | 236 |
+
+Both four-rank endpoints matched the mixed serial run (6231) byte
+for byte. The two-rank prefix and four-rank continuation reproduced
+every corresponding serial block record. All force evaluations,
+edits, exchanges, counts and gas budgets passed their runtime checks.
+**The two-rank prefix failed the pending-transfer coverage check.**
+Job 6259 stopped at this check. Job 6261 emitted the full measurements
+before reporting the same failure. The four-rank results cannot
+establish that a two-rank cut transfers a nonempty pending register.
+
+The all-fine serial comparison (6232) differed at the endpoint by
+2.23e−16 or less in mechanical energy and 5.56e−17 or less in
+deposited potential energy. Across both schedules, minimum pressure
+exceeded 0.99752, GCL residuals stayed below 2.67e−15, and the
+largest difference between mechanical energy change and kick work
+was below 1.75e−15 per block.
+
+**The combined energy and magnetic diagnostics remain unqualified.**
+Summing the changes in mechanical plus deposited potential energy in
+the mixed run gave +0.00261637 during edits and −6.62e−8 during
+evolution. The largest single edit changed potential energy by
+0.000635 while mechanical energy at the same edit changed by less
+than 4.45e−16. Redeposition dominates this budget. Refining only
+the gravity clock leaves that effect in both schedules.
+
+All three maximum absolute divergence diagnostics exceeded 1e−10
+at all 48 samples per schedule, including the initial state. The
+peaks were 0.01433 for cell least squares, 0.02185 for the arithmetic
+face sum and 0.02124 for the limited face sum, in field per box length.
+Sampling counts include the shared end and start of adjacent blocks.
+See the [independent operator controls](volume/work/flux/refine/fluid/cadence/motion/crossed/INDUCTION.md).
+
+## Offline replay
+
+From the repository root, use Python 3.12 with the standard library.
+The archive tests require the original failures to be reproducible.
+To inspect the physical decision separately, the last command emits
+the JSON report and exits unsuccessfully with `no pending transfers: prefix`.
+
+```sh
+d=benchmarks/m4/adaptation
+r=tests/reference/m4_adaptation/6968b3bd5f
+python3 -B "$d/test_owners.py" -v
+python3 -B "$d/test_density.py" -v
+python3 -B "$d/test_migration_archive.py" -v
+out=$(mktemp -d)
+unzip -q "$r/density-traces.zip" -d "$out"
+python3 -B "$d/verify_density.py" "$out"
+```

@@ -38,3 +38,24 @@ Retain the pressure, density, projection, GCL, kick-work and PM
 continuity checks of the original comparison. This short test cannot
 establish sustained collapse, rank-local remeshing or accuracy at a
 given wall time.
+
+## Measured migration and rollback
+
+On 20 December 2026, the `9b14efe1` solver build reproduced both serial
+checkpoints byte for byte, including resumption from two to four ranks.
+The four-rank run used both Slurm nodes. The earlier one-node placements
+and the first attempt with an invalid restart path are excluded. The
+first reader treated the native 20-bit tick values as ordinal numbers.
+Job 6225 replayed the same records with exact quarter-grid decoding.
+
+| Job | Segment | Commits per rank | Cells sent | Sent with pending flux | Face evaluations |
+| --- | --- | --- | ---: | ---: | ---: |
+| 6211 | Two-rank prefix | 56, 42 | 8 | 0 | 2,180 |
+| 6218 | Four-rank direct | 112, 112, 66, 98 | 82 | 34 | 8,656 |
+| 6221 | Four-rank continuation | 84, 84, 49, 73 | 61 | 25 | 6,476 |
+
+The direct run kept pressure above 0.99786. The largest normalized
+budget and GCL residuals were below 7.18e−16 and 1.95e−15. Each
+rank confirmed rollback after the injected closing-force failure.
+The [next comparison](DENSITY.md) uses fixed mass thresholds and
+three force levels. Its replay instructions cover both datasets.

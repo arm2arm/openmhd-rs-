@@ -1,0 +1,150 @@
+{
+  "checkpoints": {
+    "sp": "e1a05d04e4c426dac5b88c819be7725a66dbf8af0d0425fecc1ba78c338d4de9",
+    "serial": "03f637b044d4a3d5f01f0fbe2f61d2fbc89d381835b1e74117a3d3429d60519a",
+    "prefix": "e1a05d04e4c426dac5b88c819be7725a66dbf8af0d0425fecc1ba78c338d4de9",
+    "direct": "03f637b044d4a3d5f01f0fbe2f61d2fbc89d381835b1e74117a3d3429d60519a",
+    "restart": "03f637b044d4a3d5f01f0fbe2f61d2fbc89d381835b1e74117a3d3429d60519a"
+  },
+  "segments": {
+    "prefix": {
+      "commits": [
+        56,
+        42
+      ],
+      "windows": [
+        {
+          "window": 0,
+          "due": [
+            0,
+            33,
+            0,
+            65
+          ],
+          "pending": 32,
+          "sent": 8,
+          "sent_pending": 0
+        }
+      ],
+      "pressure": 0.9978633406046356,
+      "gcl": 3.0733069529273724e-16,
+      "budget": 4.3059353648038236e-16,
+      "faces": 2180,
+      "late_rejections": 2
+    },
+    "direct": {
+      "commits": [
+        112,
+        112,
+        66,
+        98
+      ],
+      "windows": [
+        {
+          "window": 0,
+          "due": [
+            0,
+            33,
+            0,
+            65
+          ],
+          "pending": 32,
+          "sent": 21,
+          "sent_pending": 9
+        },
+        {
+          "window": 1,
+          "due": [
+            0,
+            32,
+            0,
+            64
+          ],
+          "pending": 32,
+          "sent": 20,
+          "sent_pending": 8
+        },
+        {
+          "window": 2,
+          "due": [
+            0,
+            33,
+            0,
+            65
+          ],
+          "pending": 32,
+          "sent": 21,
+          "sent_pending": 9
+        },
+        {
+          "window": 3,
+          "due": [
+            0,
+            32,
+            0,
+            64
+          ],
+          "pending": 32,
+          "sent": 20,
+          "sent_pending": 8
+        }
+      ],
+      "pressure": 0.9978604976255678,
+      "gcl": 1.9464266444692893e-15,
+      "budget": 7.17655992128845e-16,
+      "faces": 8656,
+      "late_rejections": 4
+    },
+    "restart": {
+      "commits": [
+        84,
+        84,
+        49,
+        73
+      ],
+      "windows": [
+        {
+          "window": 1,
+          "due": [
+            0,
+            32,
+            0,
+            64
+          ],
+          "pending": 32,
+          "sent": 20,
+          "sent_pending": 8
+        },
+        {
+          "window": 2,
+          "due": [
+            0,
+            33,
+            0,
+            65
+          ],
+          "pending": 32,
+          "sent": 21,
+          "sent_pending": 9
+        },
+        {
+          "window": 3,
+          "due": [
+            0,
+            32,
+            0,
+            64
+          ],
+          "pending": 32,
+          "sent": 20,
+          "sent_pending": 8
+        }
+      ],
+      "pressure": 0.9978604976255678,
+      "gcl": 1.9464266444692893e-15,
+      "budget": 7.17655992128845e-16,
+      "faces": 6476,
+      "late_rejections": 4
+    }
+  }
+}

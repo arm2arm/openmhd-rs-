@@ -1,0 +1,127 @@
+{
+  "build": {
+    "job": 6224,
+    "source": "6968b3bd5f84496d8354e8c2b1ddacce85498fc2",
+    "tree": "701b15e567407724fd2b2d0d80d6a0a4c4695a71",
+    "tools": [
+      "Sun Dec 20 11:31:03 UTC 2026",
+      "rustc 1.85.1 (4eb161250 2025-03-15)",
+      "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+      "clippy 0.1.85 (4eb161250e 2025-03-15)",
+      "mpirun (Open MPI) 5.0.10"
+    ],
+    "tests": {
+      "workspace.log": [
+        1138,
+        0,
+        10
+      ],
+      "mpi-tests.log": [
+        32,
+        0,
+        0
+      ]
+    },
+    "sha256": {
+      "workspace.log": "502e04592e5467cea60eefed61fa692d4f73c8f2ae0041d0e9fdf1520fb36ec9",
+      "mpi-tests.log": "15c8d7d5a1a93b55d08c2c5b6b3a2bed96e641ac919aaf083ee9004a1b48440f",
+      "mpi-lint.log": "137f8c27d17e3f9c5dd9bfa9107d73216e9953b00b9b85ed8d702ad947e090ae",
+      "workspace-lint.log": "21d92fa5f53c1fbe4ccca8dcbeeaba3287f4a6e5465813fe077ad827147b84a8",
+      "driver": "cac54f285fd5ee9b47a1946428407c59fb258a703ec6bb9d6d6585bc8eadeb1b",
+      "source.tar.gz": "4052a0066da3431fb18f64cc560e63e5dfc40b1354950e06673e99f58714241e"
+    }
+  },
+  "density": {
+    "job": 6223,
+    "source": "6968b3bd5f84496d8354e8c2b1ddacce85498fc2",
+    "tree": "701b15e567407724fd2b2d0d80d6a0a4c4695a71",
+    "tools": [
+      "Sun Dec 20 11:31:00 UTC 2026",
+      "rustc 1.85.1 (4eb161250 2025-03-15)",
+      "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+      "clippy 0.1.85 (4eb161250e 2025-03-15)",
+      "mpirun (Open MPI) 5.0.10"
+    ],
+    "tests": {
+      "density-test.log": [
+        4,
+        0,
+        0
+      ]
+    },
+    "sha256": {
+      "density-test.log": "f5aebead861254e37d00a8d3dbc1c45e6a9d96478bda5f0427b6e1926488bba6",
+      "density-build.log": "bf7a93b13195b9aa31303d25b6564d654691967dc23d17fb45536ca0351c3cd0",
+      "density-lint.log": "8b62a8bd85f638d7057462c25510b121c440888fd8bdc86ffcfeaff87dc83cd4",
+      "driver": "ee8299622d9071d8ea4508d7434425dabe43a8a6d28a6905987a84ca145d4aef",
+      "source.tar.gz": "4052a0066da3431fb18f64cc560e63e5dfc40b1354950e06673e99f58714241e"
+    }
+  },
+  "owner": {
+    "job": 6184,
+    "source": "9b14efe100844b83d0644fe12d564e8b71cbed52",
+    "tree": "f8d473d257f8e83a6a2e364e6398d0b8fcd1ce94",
+    "tools": [
+      "Sun Dec 20 11:18:36 UTC 2026",
+      "rustc 1.85.1 (4eb161250 2025-03-15)",
+      "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+      "clippy 0.1.85 (4eb161250e 2025-03-15)",
+      "mpirun (Open MPI) 5.0.10"
+    ],
+    "tests": {
+      "owner-tests.log": [
+        1,
+        0,
+        0
+      ],
+      "owner-example.log": [
+        3,
+        0,
+        0
+      ],
+      "example.log": [
+        25,
+        0,
+        0
+      ],
+      "workspace.log": [
+        1137,
+        0,
+        10
+      ],
+      "mpi-tests.log": [
+        31,
+        0,
+        0
+      ]
+    },
+    "sha256": {
+      "owner-tests.log": "96f154aa54b82f109d55ac81a3b188dabdf397798ec19b08f3589b894650fd3d",
+      "owner-example.log": "cd45e914eeb92d2d02a462625972cfcabe3e16ff1ceef941e58020eae402deba",
+      "example.log": "48d587446ffcc10060f069931ab16eb675ce138b5212592fd2468b049238fd90",
+      "workspace.log": "f64d8498d7d478867c6eb39714947262ec59b3359498a7afdea6af3927a741cc",
+      "mpi-tests.log": "df67e2a4677e3b5fac71659747e8c72a5212503e5277a4df510c36b54d613e68",
+      "mpi-lint.log": "cb58f00abb6d2212a2faae40d7bf15f7fabb84bbf4885abc2ceb5c568e914bed",
+      "workspace-lint.log": "b790a097f7603107b41e8c21fbef47bfb996215c69df05f8fd73d97d3d6db86e",
+      "driver": "899e6f84507ba04de7bb4bf224b6864835f164b84e376c0e3e180fee5c8a74dc",
+      "source.tar.gz": "9fa08f7e026a465e9790a2f3edf62d92963cf99fbb45ab4b52e35fa777ca34d9"
+    }
+  },
+  "geometry": {
+    "array": 6235,
+    "passed": 10,
+    "failed": 0,
+    "tests": [
+      "bounded_h1024",
+      "bounded_h128",
+      "bounded_h256",
+      "bounded_h512",
+      "periodic_h1024",
+      "periodic_h128",
+      "periodic_h256",
+      "periodic_h512",
+      "rigid_4_cubed_multiple_wraps",
+      "rigid_8_cubed_multiple_wraps"
+    ]
+  }
+}
