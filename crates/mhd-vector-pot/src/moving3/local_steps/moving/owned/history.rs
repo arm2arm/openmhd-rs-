@@ -131,7 +131,6 @@ impl CellMap {
         h: &Hierarchy,
         metric: &MovingMetric,
         next: &Self,
-        faces: &[[usize; 2]],
     ) -> Result<Option<Records>> {
         let Some(old) = &self.incident else {
             return Ok(None);
@@ -143,7 +142,6 @@ impl CellMap {
             old,
             &self.owner,
             next,
-            faces,
         )?))
     }
 
@@ -172,9 +170,8 @@ impl CellMap {
         layout.agree(&[u8::from(checked.is_ok()), u8::from(same)])?;
         let incident = checked?;
         if !same {
-            let faces = h.schedule.faces.migration();
-            let records = Self::transfer_faces(layout, h, metric, &incident, old, self, &faces)?;
-            metric.migrate_supports(layout, h.tick, &faces, old, &self.owner)?;
+            let records = Self::transfer_faces(layout, h, metric, &incident, old, self)?;
+            metric.migrate_supports(layout, h.tick, &h.schedule.faces, old, &self.owner)?;
             metric.replace(records.install(h));
         }
         Ok(())
@@ -187,28 +184,50 @@ impl CellMap {
         old: &Incident,
         owners: &[usize],
         next: &Self,
-        faces: &[[usize; 2]],
     ) -> Result<Records> {
         let new = next
             .incident
             .as_ref()
             .ok_or("missing migration subscribers")?;
         // A continuing right-hand subscriber already has the exact row.
-        let sources = faces.iter().map(|&[l, _]| owners[l]).collect();
-        let needs = faces.iter().enumerate().flat_map(|(j, &[l, r])| {
-            [next.owner[l], next.owner[r]]
-                .into_iter()
-                .filter(move |&rank| rank != owners[r] || rank == owners[l])
-                .map(move |rank| (j, rank))
-        });
-        let plan = HaloPlan::new(sources, needs)?;
-        let mut rows = layout.halo_rows("moving-history", &plan, |j| encode(h, metric, old, j))?;
+        let faces = &h.schedule.faces;
+        let rank = layout.rank();
+        let produce = |j| encode(h, metric, old, j);
+        let mut rows = if layout.local_face_routes() {
+            let jobs = faces
+                .pairs()
+                .map(|[l, r]| ([owners[l], owners[r]], [next.owner[l], next.owner[r]]));
+            let plan = RowRoutes::handoff(rank, layout.ranks().get(), jobs);
+            layout.agree(&[u8::from(plan.is_ok())])?;
+            layout.face_rows("moving-history", &plan?, produce)?
+        } else {
+            let sources = faces.pairs().map(|[l, _]| owners[l]).collect();
+            let needs = faces.pairs().enumerate().flat_map(|(j, [l, r])| {
+                [next.owner[l], next.owner[r]]
+                    .into_iter()
+                    .filter(move |&dst| dst != owners[r] || dst == owners[l])
+                    .map(move |dst| (j, dst))
+            });
+            let plan = HaloPlan::new(sources, needs)?;
+            layout.halo_rows("moving-history", &plan, produce)?
+        };
         let checked = (|| -> Result<_> {
             let mut out = Records::with_capacity(new.ordinals.len());
-            for &j in &new.ordinals {
-                if plan.wanted(j, layout.rank()) {
+            // A second traversal of the immutable catalogue verifies every
+            // receiver independently of the transport, with no global array.
+            let mut subscribed = new.ordinals.iter().copied();
+            let mut count = 0;
+            for (j, pair @ [l, r]) in faces.pairs().enumerate() {
+                count += 1;
+                if next.owner[l] != rank && next.owner[r] != rank {
+                    continue;
+                }
+                if subscribed.next() != Some(j) {
+                    return Err("wrong migrating face subscription".into());
+                }
+                if owners[r] != rank || owners[l] == rank {
                     let row = rows.remove(&j).ok_or("missing moving flux history")?;
-                    let sample = decode(h, metric, j, faces[j], &row)?;
+                    let sample = decode(h, metric, j, pair, &row)?;
                     if old.slot(j).is_some()
                         && row.map(f64::to_bits) != encode(h, metric, old, j)?.map(f64::to_bits)
                     {
@@ -220,7 +239,7 @@ impl CellMap {
                     out.push((h.face_sample[k], h.face_cursor[k], metric.row(k)));
                 }
             }
-            if !rows.is_empty() {
+            if count != faces.len() || subscribed.next().is_some() || !rows.is_empty() {
                 return Err("unexpected moving flux history".into());
             }
             Ok(out)

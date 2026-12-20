@@ -77,6 +77,8 @@ enum Fault {
     History,
     Cursor,
     Writer,
+    WriterCell,
+    Ledger,
     Field,
     Gas,
     Fold,
@@ -395,7 +397,20 @@ impl Layout for Check<'_> {
                         self.fault.set(Fault::None);
                     }
                 }
-                (Fault::Gas, "moving-gas")
+                (Fault::Cursor, "moving-history") => {
+                    if let Some(row) = rows.values_mut().next() {
+                        row[2] += 1.;
+                    }
+                }
+                (Fault::History, "moving-history") => {
+                    if let Some(row) = rows.values_mut().next() {
+                        row[N - 1] = f64::NAN;
+                    }
+                }
+                (Fault::Ledger, "moving-ledger")
+                | (Fault::WriterCell, "output-cells")
+                | (Fault::Writer, "output-faces")
+                | (Fault::Gas, "moving-gas")
                 | (Fault::Magnetic, "moving-field")
                 | (Fault::Face, "moving-face")
                 | (Fault::Potential, "moving-potential") => {
@@ -1664,6 +1679,89 @@ fn check(layout: &Check<'_>) -> Result<()> {
     Ok(())
 }
 
+/// Exercise actual mixed-clock migration on the direct transport. Reject
+/// faults before changing the cut, retry, rotate the writer, then close.
+fn check_handoff(layout: &Check<'_>) -> Result<()> {
+    let tag = b"streamed-handoff";
+    let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
+    let mut run = MovingSteps3::from_checkpoint(&serial.checkpoint_bytes(tag)?)?
+        .0
+        .distribute_partitioned_gas(layout, None)?
+        .with_owner_rollback::<true>()?;
+    if !run.enable_owner_slopes()? || !layout.local_face_routes() {
+        return Err("direct mixed-clock transport required".into());
+    }
+    for _ in 0..2 {
+        if run.advance()? != serial.advance()?
+            || run.checkpoint_bytes(tag)? != serial.checkpoint_bytes(tag)?
+        {
+            return Err("changed handoff prefix".into());
+        }
+    }
+    let pending = serial.checkpoint_bytes(tag)?;
+    if serial.pending_cells() == 0 {
+        return Err("no unresolved flux to migrate".into());
+    }
+    for fault in [
+        Fault::WriterCell,
+        Fault::Writer,
+        Fault::Ledger,
+        Fault::History,
+        Fault::Cursor,
+    ] {
+        layout.fault.set(fault);
+        let rejected = if matches!(fault, Fault::WriterCell | Fault::Writer) {
+            run.checkpoint_on_rank(tag, 0).is_err()
+        } else {
+            run.rebalance().is_err()
+        };
+        layout.fault.set(Fault::None);
+        layout.agree(&[u8::from(rejected)])?;
+        if !rejected || run.checkpoint_bytes(tag)? != pending {
+            return Err("damaged row accepted or pending window changed".into());
+        }
+    }
+    let migration = run.rebalance()?;
+    let rank = layout.rank();
+    let last = layout.ranks().get() - 1;
+    for writer in [0, last] {
+        let image = run.checkpoint_on_rank(tag, writer)?;
+        let valid = image.as_deref() == (rank == writer).then_some(pending.as_slice());
+        layout.agree(&[u8::from(valid)])?;
+        if !valid {
+            return Err("rotated writer changed the pending image".into());
+        }
+    }
+    for stage in [
+        "moving-ledger",
+        "moving-history",
+        "output-cells",
+        "output-faces",
+    ] {
+        let [count, made, kept, got, sent] = layout
+            .real
+            .last_sparse_rows(stage)
+            .ok_or("missing migration traffic")?;
+        let [bytes, dense] = layout
+            .real
+            .last_cell_storage(stage)
+            .ok_or("missing direct migration route")?;
+        println!("HANDOFF {rank} {stage} {count} {made} {kept} {got} {sent} {bytes} {dense}");
+    }
+    for _ in 0..2 {
+        if run.advance()? != serial.advance()?
+            || run.checkpoint_bytes(tag)? != serial.checkpoint_bytes(tag)?
+        {
+            return Err("serial comparison failed after handoff".into());
+        }
+    }
+    println!(
+        "RETRY {rank} {} {} {} faults 5 writers 2 closes 2",
+        migration.sent, migration.sent_pending, migration.received
+    );
+    Ok(())
+}
+
 /// One rejecting owner must stop every rank at the same accepted parent.
 /// One conservative veto must restore the original CFL exchange exactly
 /// once. The next windows have to certify their ceilings independently.
@@ -1770,6 +1868,7 @@ fn main() {
             | "first-ring-keys"
             | "owner-slopes"
             | "cap-clock"
+            | "handoff"
     ) {
         direct.with_peer_halos()
     } else {
@@ -1812,6 +1911,7 @@ fn main() {
             "owner-close-inputs" if !relays => check_lloyd_close(&layout,ClosingRoute::Inputs),
             "owner-close-curl" if !relays => check_lloyd_close(&layout,ClosingRoute::Curl),
             "cap-clock" if !relays => check_clock_votes(&layout),
+            "handoff" if !relays => check_handoff(&layout),
             "owner-slopes" if !relays => check_lloyd_close(&layout,ClosingRoute::OwnerSlopes),
             "first-ring-keys" if !relays => check_lloyd_close(&layout,ClosingRoute::FirstRingKeys),
             "sparse-setup" if !relays => check_lloyd_close(&layout,ClosingRoute::SparseSetup),

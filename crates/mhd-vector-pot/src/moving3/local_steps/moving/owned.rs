@@ -16,7 +16,7 @@ use balance::Charge;
 pub(super) use balance::Placement;
 pub use balance::{BalancePolicy3, BalanceReport3};
 use parallel::{
-    halo::HaloPlan,
+    halo::{HaloPlan, HaloRows, RowRoutes},
     layout::{Exchange, Layout},
     partition::{Partition, Site},
 };
@@ -97,6 +97,29 @@ pub(in super::super) struct CellMap {
 // The ordinal addresses the agreed permanent-ID catalogue. Never transport
 // a 64-bit entity ID by casting it to a double.
 type Row = [f64; 22];
+
+/// A ledger row moves to one successor or one checkpoint writer. Stream
+/// the source ordinals, retaining peer lists only on direct transports.
+/// Other layouts keep the independent dense plan.
+fn to_one<const N: usize>(
+    layout: &impl Layout,
+    stage: &str,
+    sources: impl Iterator<Item = usize>,
+    receiver: impl Fn(usize) -> usize,
+    compute: impl Fn(usize) -> std::result::Result<[f64; N], String> + Sync + Send,
+) -> Result<HaloRows<N>> {
+    if layout.local_face_routes() {
+        let jobs = sources.enumerate().map(|(i, r)| (r, [receiver(i); 2]));
+        let plan = RowRoutes::new(layout.rank(), layout.ranks().get(), jobs);
+        layout.agree(&[u8::from(plan.is_ok())])?;
+        Ok(layout.face_rows(stage, &plan?, compute)?)
+    } else {
+        let owners: Vec<_> = sources.collect();
+        let count = owners.len();
+        let plan = HaloPlan::new(owners, (0..count).map(|i| (i, receiver(i))))?;
+        Ok(layout.halo_rows(stage, &plan, compute)?)
+    }
+}
 
 /// Bind the ordered set of per-owner digests to the exact bytes each
 /// producer supplied. An empty rank has a contribution of its own.
@@ -185,14 +208,19 @@ impl CellMap {
     }
 
     fn migrate_cells(&self, layout: &impl Layout, h: &Hierarchy, next: &Self) -> Result<Vec<Row>> {
-        let plan = HaloPlan::new(self.owner.clone(), next.owner.iter().copied().enumerate())?;
-        let incoming = layout.halo_rows("moving-ledger", &plan, |i| {
-            let s = self
-                .slot
-                .get(i)
-                .ok_or("migration requested from non-owner")?;
-            Ok(pack(h, i, s))
-        })?;
+        let incoming = to_one(
+            layout,
+            "moving-ledger",
+            self.owner.iter().copied(),
+            |i| next.owner[i],
+            |i| {
+                let s = self
+                    .slot
+                    .get(i)
+                    .ok_or("migration requested from non-owner")?;
+                Ok(pack(h, i, s))
+            },
+        )?;
         let checked = (|| -> Result<Vec<Row>> {
             if incoming.len() != next.global.len() {
                 return Err("incomplete moving owner migration".into());
@@ -1057,10 +1085,14 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             .filter(|&&i| old.owner[i] != rank)
             .count();
         // Stage every transfer before installing any part of the new cut.
-        let faces = t.h.schedule.faces.migration();
-        let history = old.migrate_faces(self.layout, &t.h, &t.metric, &next, &faces)?;
-        t.metric
-            .migrate_supports(self.layout, t.h.tick, &faces, &old.owner, &next.owner)?;
+        let history = old.migrate_faces(self.layout, &t.h, &t.metric, &next)?;
+        t.metric.migrate_supports(
+            self.layout,
+            t.h.tick,
+            &t.h.schedule.faces,
+            &old.owner,
+            &next.owner,
+        )?;
         if let Some(records) = history {
             t.metric.replace(records.install(&mut t.h));
         }

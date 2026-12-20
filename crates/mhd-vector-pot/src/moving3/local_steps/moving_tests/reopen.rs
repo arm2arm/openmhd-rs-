@@ -16,6 +16,7 @@ struct Direct {
     rank: usize,
     size: NonZeroUsize,
     damage: Cell<bool>,
+    drop_row: Cell<Option<&'static str>>,
 }
 
 impl Layout for Direct {
@@ -53,6 +54,10 @@ impl Layout for Direct {
         for &i in plan.kept() {
             rows.insert(i, compute(i)?);
         }
+        if self.drop_row.get() == Some(stage) {
+            assert!(rows.pop_first().is_some());
+            self.drop_row.set(None);
+        }
         if stage == "moving-closed-a" && self.damage.replace(false) {
             rows.first_entry().unwrap().get_mut()[0] += 0.125;
         }
@@ -88,6 +93,7 @@ fn reopened_routes_match_all_curve_jobs_and_reject_stale_cuts() -> Result<()> {
                 rank,
                 size,
                 damage: Cell::new(false),
+                drop_row: Cell::new(None),
             };
             let (mut original, plan) = Stencil::mixed(&sim.epoch, &owners, &layout, |_, _| {})?;
             let (reference, _) = Stencil::for_rank(&sim.epoch, &owners, &layout, rank)?;
@@ -164,6 +170,7 @@ fn reopened_routes_retry_finite_damage_and_preserve_every_native_image() -> Resu
         rank: 0,
         size: NonZeroUsize::MIN,
         damage: Cell::new(false),
+        drop_row: Cell::new(None),
     };
     let (parent, tag) = MovingSteps3::from_checkpoint(&REFERENCE.initial)?;
     let mut run = parent
@@ -253,6 +260,7 @@ fn pending_clock_catalogue_survives_migration_and_both_checkpoint_writers() -> R
         rank: 0,
         size: NonZeroUsize::MIN,
         damage: Cell::new(false),
+        drop_row: Cell::new(None),
     };
     let pending = &REFERENCE.mixed[1].image;
     let (parent, tag) = MovingSteps3::from_checkpoint(pending)?;
@@ -272,5 +280,43 @@ fn pending_clock_catalogue_survives_migration_and_both_checkpoint_writers() -> R
         assert!(p.sweep_global > 0);
         assert_eq!(run.checkpoint_bytes(&tag)?, expected.image);
     }
+    Ok(())
+}
+
+#[test]
+fn streamed_ledger_keeps_pending_image_after_each_dropped_route() -> Result<()> {
+    let layout = Direct {
+        rank: 0,
+        size: NonZeroUsize::MIN,
+        damage: Cell::new(false),
+        drop_row: Cell::new(None),
+    };
+    let pending = &REFERENCE.mixed[1].image;
+    let (parent, tag) = MovingSteps3::from_checkpoint(pending)?;
+    let mut run = parent
+        .distribute_partitioned_gas(&layout, None)?
+        .with_owner_rollback::<true>()?;
+    assert!(run.enable_owner_slopes()?);
+    assert!(run.local_pending_cells() > 0);
+    for stage in [
+        "moving-ledger",
+        "moving-history",
+        "output-cells",
+        "output-faces",
+    ] {
+        layout.drop_row.set(Some(stage));
+        if stage.starts_with("output-") {
+            assert!(run.checkpoint_on_rank(&tag, 0).is_err());
+        } else {
+            assert!(run.rebalance().is_err());
+        }
+        assert!(layout.drop_row.get().is_none(), "unused fault {stage}");
+        assert_eq!(&run.checkpoint_bytes(&tag)?, pending);
+        assert_eq!(run.checkpoint_on_rank(&tag, 0)?.as_ref(), Some(pending));
+    }
+    run.rebalance()?;
+    let (step, _) = run.advance_profiled(None)?;
+    assert_eq!(step, REFERENCE.mixed[2].step);
+    assert_eq!(run.checkpoint_bytes(&tag)?, REFERENCE.mixed[2].image);
     Ok(())
 }
