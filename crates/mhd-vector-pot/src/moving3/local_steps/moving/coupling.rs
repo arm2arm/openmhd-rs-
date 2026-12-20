@@ -282,41 +282,48 @@ impl MovingSteps3 {
         migrate: bool,
         mut force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
     ) -> Result<MovingKdk3<OwnerTick3>> {
-        let start = self.checkpoint_bytes(&dt.to_le_bytes())?;
-        layout.agree(&mhd_io::digest(&[&start, &[u8::from(migrate)]]))?;
-        self.check_window(dt)?;
-        let (sim, report) = self.kdk_evolve(
-            self.synchronized(),
-            dt,
-            |sim, _| force(sim),
-            Some(layout),
-            |inner| {
-                let mut distributed = inner.distribute_routed(layout, None)?;
-                let mut events = Vec::new();
-                while !distributed.is_finished() {
-                    let tick = distributed.advance()?;
-                    let local_commits = distributed.local_commits();
-                    let local_pending = distributed.local_pending_cells();
-                    let migration = if migrate
-                        && tick.event.tick * 2 == tick.event.ticks
-                        && !tick.event.synchronized
-                    {
-                        Some(distributed.rebalance()?)
-                    } else {
-                        None
-                    };
-                    events.push(OwnerTick3 {
-                        tick,
-                        local_commits,
-                        local_pending,
-                        migration,
-                    });
-                }
-                Ok((distributed.into_synchronized()?, events))
-            },
-        )?;
-        self.parent = sim.into();
-        Ok(report)
+        self.advance_kdk_block_with_owners(dt, 0, layout, migrate, |s, _| force(s))?
+            .pop()
+            .ok_or_else(|| "empty owner gravity window".into())
+    }
+
+    /// Keep a full dyadic force block private across successive changes of
+    /// gas ownership. Each interior boundary is evaluated only once, on
+    /// the actual synchronized gas. A failure discards every subinterval.
+    pub fn advance_kdk_block_with_owners<L: parallel::layout::Layout>(
+        &mut self,
+        width: f64,
+        depth: u8,
+        layout: &L,
+        migrate: bool,
+        force: impl FnMut(&PeriodicMhd3, u32) -> Result<Vec<Vec3>>,
+    ) -> Result<Vec<MovingKdk3<OwnerTick3>>> {
+        let start = self.checkpoint_bytes(&width.to_le_bytes())?;
+        layout.agree(&mhd_io::digest(&[&start, &[depth, u8::from(migrate)]]))?;
+        self.kdk_block_evolve(width, depth, force, Some(layout), |inner| {
+            let mut distributed = inner.distribute_routed(layout, None)?;
+            let mut events = Vec::new();
+            while !distributed.is_finished() {
+                let tick = distributed.advance()?;
+                let local_commits = distributed.local_commits();
+                let local_pending = distributed.local_pending_cells();
+                let migration = if migrate
+                    && tick.event.tick * 2 == tick.event.ticks
+                    && !tick.event.synchronized
+                {
+                    Some(distributed.rebalance()?)
+                } else {
+                    None
+                };
+                events.push(OwnerTick3 {
+                    tick,
+                    local_commits,
+                    local_pending,
+                    migration,
+                });
+            }
+            Ok((distributed.into_synchronized()?, events))
+        })
     }
 
     /// One force evaluation per dyadic boundary. The callback returns
@@ -371,8 +378,21 @@ impl MovingSteps3 {
         &mut self,
         width: f64,
         depth: u8,
-        mut force: impl FnMut(&PeriodicMhd3, u32) -> Result<Vec<Vec3>>,
+        force: impl FnMut(&PeriodicMhd3, u32) -> Result<Vec<Vec3>>,
         mut advance: impl FnMut(&mut Self) -> Result<E>,
+    ) -> Result<Vec<MovingKdk3<E>>> {
+        self.kdk_block_evolve(width, depth, force, None, |inner| {
+            inner.integrate_ticks(&mut advance)
+        })
+    }
+
+    fn kdk_block_evolve<E>(
+        &mut self,
+        width: f64,
+        depth: u8,
+        mut force: impl FnMut(&PeriodicMhd3, u32) -> Result<Vec<Vec3>>,
+        layout: Option<&dyn parallel::layout::Exchange>,
+        mut evolve: impl FnMut(Self) -> Result<(PeriodicMhd3, Vec<E>)>,
     ) -> Result<Vec<MovingKdk3<E>>> {
         self.check_window(width)?;
         if depth > 16 {
@@ -385,7 +405,7 @@ impl MovingSteps3 {
         let mut reports = Vec::with_capacity(n as usize);
         for i in 0..n {
             let from = staged.as_ref().unwrap_or_else(|| self.synchronized());
-            let (next, report) = self.kdk_candidate(
+            let (next, report) = self.kdk_evolve(
                 from,
                 dt,
                 |s, opening| {
@@ -404,8 +424,8 @@ impl MovingSteps3 {
                     }
                     Ok(field)
                 },
-                None,
-                &mut advance,
+                layout,
+                &mut evolve,
             )?;
             staged = Some(next);
             reports.push(report);
@@ -422,32 +442,26 @@ impl MovingSteps3 {
         advance: impl FnMut(&mut Self) -> Result<E>,
     ) -> Result<MovingKdk3<E>> {
         self.check_window(dt)?;
-        let (sim, report) = self.kdk_candidate(
+        let (sim, report) = self.kdk_evolve(
             self.synchronized(),
             dt,
             |sim, _| force(sim),
             layout,
-            advance,
+            |inner| inner.integrate_ticks(advance),
         )?;
         self.parent = sim.into();
         Ok(report)
     }
 
-    fn kdk_candidate<E>(
-        &self,
-        start: &PeriodicMhd3,
-        dt: f64,
-        force: impl FnMut(&PeriodicMhd3, bool) -> Result<Vec<Vec3>>,
-        layout: Option<&dyn parallel::layout::Exchange>,
+    fn integrate_ticks<E>(
+        mut self,
         mut advance: impl FnMut(&mut Self) -> Result<E>,
-    ) -> Result<(PeriodicMhd3, MovingKdk3<E>)> {
-        self.kdk_evolve(start, dt, force, layout, |mut inner| {
-            let mut events = Vec::new();
-            while !inner.is_finished() {
-                events.push(advance(&mut inner)?);
-            }
-            Ok((inner.into_synchronized()?, events))
-        })
+    ) -> Result<(PeriodicMhd3, Vec<E>)> {
+        let mut events = Vec::new();
+        while !self.is_finished() {
+            events.push(advance(&mut self)?);
+        }
+        Ok((self.into_synchronized()?, events))
     }
 
     fn kdk_evolve<E>(
