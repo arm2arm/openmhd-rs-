@@ -1,6 +1,6 @@
 # Projected opening on the deforming B01 mesh
 
-The [registered one-step comparison](../../../benchmarks/m2/alfven/PROJECTED_SPLIT.md)
+The [registered one-step comparison](../../../../benchmarks/m2/alfven/PROJECTED_SPLIT.md)
 passed for both waves and all three reference frames. It reduced the
 magnetic error by only **0.648% relative**. This leaves 68.81% of the
 perturbation amplitude in error on this coarse mesh. The screened
@@ -26,8 +26,13 @@ These diagnostics differ from the magnetic field error.
 | Independent operator | Original opening | Projected opening | Original end | Projected end |
 | --- | ---: | ---: | ---: | ---: |
 | Cell least squares | 1.69240e−3 | 2.04558e−5 | 1.69237e−3 | 2.04554e−5 |
-| Mean face | 1.89492e−3 | 2.18186e−5 | 1.82175e−3 | 2.10337e−5 |
-| Limited face | 1.69240e−3 | 2.04558e−5 | 1.69238e−3 | 2.04555e−5 |
+| Limited face | 1.89492e−3 | 2.18186e−5 | 1.82175e−3 | 2.10337e−5 |
+| Mean face | 1.69240e−3 | 2.04558e−5 | 1.69238e−3 | 2.04555e−5 |
+
+**Correction, 20 December 2026.** The original table interchanged the
+two face labels. The [signed opening replay](../opening-divergence-20261220/README.md)
+confirmed the native order of cell least squares, mean face and limited
+face. All values and the [original JSON](summary.json) are unchanged.
 
 All 12 traces had positive pressure and density. The largest normalized
 gas drift was below 1.233e−19. The measured mean-field drift rounded to

@@ -2,6 +2,11 @@
 
 The [C02 specification](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies) prescribes a circularly polarized travelling wave and a standing wave in a periodic unit cube. This reference supplies point values at the moving cell centroid and volume averages over the cell's actual polyhedron. Both quantities matter on an irregular mesh.
 
+The [B01 opening diagnosis](../../../tests/reference/m2c_oblique_wave/opening-divergence-20261220/README.md)
+explains why the compact curl improves magnetic accuracy while increasing
+the raw divergence on the 8³ grid. It bounds the accuracy attainable at
+the earlier arithmetic-face divergence for any field on those cubes.
+
 ## Fields and conserved quantities
 
 Use code units with $\mu_0=1$, $\rho=1$, $p=0.1$ and $\gamma=5/3$. Let $\boldsymbol k=(1,2,3)$, $\boldsymbol n=\boldsymbol k/\sqrt{14}$, $\boldsymbol e_1=(2,-1,0)/\sqrt5$ and $\boldsymbol e_2=\boldsymbol n\times\boldsymbol e_1$. The transverse amplitude is $a=0.1$, and the parallel velocity $u$ is zero for the travelling wave and one for the standing wave. The common endpoint is $T=1/\sqrt{14}$.
