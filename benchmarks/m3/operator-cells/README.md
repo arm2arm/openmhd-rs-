@@ -39,3 +39,81 @@ materializes the array once for that instance.
   separately. The original supported geometry, face catalogue,
   selection masks, winding keys and degree counts are still global.
   This comparison covers one duplicated array per operator.
+
+## Solver and build checks
+
+The control combines `4122d133` with the compact incidence work at
+`6bef8907`. Slurm job 7299 built this control. Job 7319 formatted
+the draft and jobs 7331 and 7332 checked the revised solver
+`c4748575` on separate nodes using Rust 1.85.1 and Open MPI 5.0.10.
+Both workspaces passed formatting and strict release Clippy. The
+five focused tests passed, including compatibility slice reuse,
+periodic ring orientation and restart with a pending ledger. The
+full release workspace passed 1,155 tests with 10 ignored. The
+MPI suite passed 37 tests. The four-rank fault run in 7338 checked
+rejection, rollback and a clean retry for damaged or missing slopes.
+
+To reproduce the runs, follow the
+[owner-slope commands](../accepted-rings/README.md#reproduction)
+at each source. The new
+[cell view](../../../crates/moving-mesh/src/three_d/operator_mesh/cells.rs)
+shares immutable support and introduces no communication.
+
+The control serial and prefix jobs were 7303–7306. The original
+control continuations 7307 and 7308 matched serial. Revised serial
+and prefix jobs were 7339–7342. In 7343 Open MPI could not bind
+a rank to the cores assigned on the second node. The solver could
+not start on that rank and the two dependent jobs were canceled.
+For a paired comparison, repeat both builds' continuations with
+Slurm binding each rank to a core. Preserve the original executable
+and prefix, the last-rank reader and all driver arguments. Replace
+the continuation launcher with the following. In Bash, set
+`ranks=4` and `side_args=()` for 4³, or `ranks=8` and
+`side_args=(8)` for 8³.
+
+```bash
+srun --exact --mpi=pmix_v4 --distribution=block:block --cpu-bind=cores \
+  --kill-on-bad-exit=1 --ntasks="$ranks" --nodes=2 \
+  --ntasks-per-node="$((ranks/2))" --cpus-per-task=1 \
+  "$driver" 1 "$@" --restart-reader="$((ranks-1))" --audit-restart \
+  irregular mixed prefix end resumed assembly "${side_args[@]}"
+```
+
+## Paired continuations
+
+| Quantity, control → shared | 4³, four ranks | 8³, eight ranks |
+|---|---:|---:|
+| Slurm jobs | 7379 → 7380 | 7381 → 7382 |
+| Extra projected rows per operator | 64 → 0 | 512 → 0 |
+| Derived projected payload (bytes) | 4,608 → 0 | 36,864 → 0 |
+| Peak rank RSS (KiB) | 176,576 → 176,660 | 246,432 → 245,800 |
+| Slowest rank advance time (s) | 4.597 → 4.570 | 18.626 → 18.531 |
+| Total bytes received in each continuation | 18,804,928 | 309,122,356 |
+| Matching pending payload (bytes) | 180,598 | 1,371,094 |
+| Matching final payload (bytes) | 11,214 | 86,478 |
+
+Every shared view reported a 72-byte Rust row and zero allocated
+projected slots. The 212 observations cover two ticks on each prefix
+rank plus 14 ticks and three reopenings on each continuation rank.
+The control always collected all global rows, so its payload is the
+global count times the measured row width. This calculation excludes
+fixed struct fields, allocator overhead and shared source geometry.
+Process RSS moved in opposite directions. A single pair of runs at
+each size cannot establish a memory high-water or timing improvement.
+
+All resumed files matched their respective serial checkpoint byte
+for byte. The cross-build [checkpoint comparison](../../m4/moving-bins/owners/scaling/compact/compare_checkpoints.py)
+verified the seals and executable digests and compared the payloads
+apart from build fingerprints and dependent seals. The 32 and 128
+pending cells, all tick histories and owner traffic agreed. Positivity
+and the geometric conservation, budget and projection limits of
+10⁻¹², 10⁻¹⁰ and 10⁻⁹ passed. This fixture has no independent
+magnetic divergence measurement.
+
+Run `python3 -B benchmarks/m3/operator-cells/verify.py` from the
+repository root. The [archive](../../../tests/reference/m3_operator_cells/c474857581/openmpi.tar.xz)
+retains twelve native checkpoints, rank logs and portable job metadata.
+The [packer](pack.py) extends the previous numeric record selection.
+Its manifest calls the revised build `packed`. Job 7383 replayed the
+archive in 0.206 s and separately rejected twelve altered inventories
+with missing, reordered or materialized rows.
