@@ -10,12 +10,15 @@ import check_continuations as review
 
 class Continuations(unittest.TestCase):
     def test_inventory(self):
-        recorded = review.BATCHES[:13]
+        recorded = review.BATCHES[:14]
+        scalars, origins = review.plan(Path("."), 92, recorded)
+        self.assertEqual(scalars[-1].name, "b01-cleaning-w92-20261220")
+        self.assertEqual(origins[92].name, "b01-origins-w92-20261220")
         for tags in (recorded[:-1], recorded[::-1], recorded[:2] + recorded[3:],
                      recorded[:2] + recorded[1:]):
             with self.assertRaisesRegex(ValueError, "incomplete"):
-                review.plan(Path("."), 88, tags)
-        for end in (48, 86, 92):
+                review.plan(Path("."), 92, tags)
+        for end in (48, 86, 88, 96):
             with self.assertRaisesRegex(ValueError, "incomplete"):
                 review.plan(Path("."), end, recorded)
 

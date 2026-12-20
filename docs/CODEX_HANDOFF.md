@@ -107,26 +107,27 @@ Run `python3 -B benchmarks/m2/alfven/cleaning/direct_archive.py` for the
 combined archive review. Keep the per-interval reset separate from
 accumulated phase, divergence and amplitude errors.
 
-## Independent moving-wave and contact checks, 16 December 2026 UTC
+## Independent moving-wave and contact checks, updated 20 December 2026 UTC
 
-The [six-frame wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w92-20261216/README.md)
-checked all 283,660 stages and all 552 constant-gauge checkpoint offsets.
-Use `--after 92` for the next gauge increment. Preserve the immediate parent,
+The [six-frame wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w96-20261220/README.md)
+checked all 295,972 stages and all 576 constant-gauge checkpoint offsets.
+Use `--after 96` for the next gauge increment. Preserve the immediate parent,
 review and boost links for both waves. The last clock is capped at
 T = 1/√14. Only a complete joined replay can establish gauge coverage.
 Review the nonconstant scalar, field transport and accuracy separately.
 
-The [scalar replay through window 88](../tests/reference/m2c_oblique_wave/b01-cleaning-w88-20261216/README.md)
-links the six window 36 endpoints to 312 later runs over 80,120 intervals.
-Pass W37–40, W41–44, W45–48, W49–52, W53–56, W57–60, W61–64, W65–68, W69–72, W73–76, W77–80 and W81–84 in order using `--previous`.
-Continue from the exact recorder and physical parents at W88. Preserve
+The [scalar replay through window 92](../tests/reference/m2c_oblique_wave/b01-cleaning-w92-20261220/README.md)
+links the six window 36 endpoints to 336 later runs over 86,282 intervals.
+Use the [continuation checker](../benchmarks/m2/alfven/cleaning/CONTINUATION.md#batch-verification-in-ci)
+to verify the four-window batches in order. Continue from the exact
+recorder and physical parents at W92. Verify the W94 restart links. Preserve
 both fit decisions.
 The [early replay](../tests/reference/m2c_oblique_wave/b01-early-w35-20261215/README.md)
 matched the parents of W36. It leaves the opening sensitivity issue unresolved.
 
-The [auxiliary frame](../tests/reference/m2c_oblique_wave/b01-origins-w88-20261216/README.md)
-matched the original 312 endpoints over W37–88. Only 15 of 24 new endpoints
-distinguished the initial-velocity control. Preserve both
+The [auxiliary frame](../tests/reference/m2c_oblique_wave/b01-origins-w92-20261220/README.md)
+matched the original 336 endpoints over W37–92. All 24 new endpoints
+distinguished both velocity controls. Preserve both
 wrapped positions and signed windings. Continue once the next scalar
 histories pass review. The observed window boundaries alone cannot
 certify intermediate origins.

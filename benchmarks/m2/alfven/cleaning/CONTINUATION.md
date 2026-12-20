@@ -73,7 +73,7 @@ This comparison cannot establish scalar coverage before window 36.
 ## Batch verification in CI
 
 Use the [continuation checker](check_continuations.py) to review the
-registered W37–88 cleaning records and W49–88 auxiliary positions.
+registered W37–92 cleaning records and W49–92 auxiliary positions.
 The earlier position checks and winding controls remain in the
 [chain tests](test_chain.py). The scalar reader recomputes every saved
 prefix decision in order as it checks both fits. A second reader
@@ -83,7 +83,7 @@ and winding results for each four-window batch. Both readers must pass.
 ```sh
 d=benchmarks/m2/alfven/cleaning
 python3 -B "$d/test_continuations.py" -v
-python3 -B "$d/check_continuations.py" tests/reference/m2c_oblique_wave 88 --parallel
+python3 -B "$d/check_continuations.py" tests/reference/m2c_oblique_wave 92 --parallel
 ```
 
 Omit `--parallel` for one CPU. To extend coverage, append the explicit
