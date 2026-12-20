@@ -220,6 +220,7 @@ jobs:
       - run: python3 -B benchmarks/m3/swept-cover/test_cover.py -v
       - run: python3 -B benchmarks/m3/trajectory-halo/test_halo.py -v
       - run: python3 -B benchmarks/m3/clock-caps/test_clock.py -v
+      - run: python3 -B benchmarks/m3/motion-indices/test_indices.py -v
       - run: python3 -B docs/paper/test_evidence.py -v
       - run: python3 -B docs/paper/test_rounds.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_dyadic.py -v

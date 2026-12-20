@@ -368,6 +368,7 @@ impl RoutedGeometry {
             } else {
                 p.column_exchange = stats;
             }
+            p.motion_index_bytes = Some(part.rates.cells_and_faces().ordinal_bytes());
             p.motion_rows = Some([
                 owners.ids.len(),
                 sent,
