@@ -76,3 +76,16 @@ python3 -B benchmarks/cosmology/pm-evolution/check_mpi.py \
     --serial "$bin/cosmology-box" --mpi "$bin/cosmology-box-mpi" \
     --launcher 'srun --mpi=pmix_v4 --cpu-bind=cores --exact' --out pm-comparison
 ```
+
+## Full-resolution restart control
+
+After a passing one-step comparison, read its MPI snapshot 1 on 16 ranks
+across two nodes with one worker each. The single-process reference with
+16 workers reads the byte-identical single-process snapshot. Require the
+saved file SHA-256 from the first comparison for each input and both
+republished initial snapshots. Advance from a = 0.0156875 to 0.016 with
+the same cap, four additional shared steps. Apply the same complete
+snapshot, index, motion, rank and work checks as above. Count the steps
+from restart. A failed check stops the experiment. These two intervals
+have different lengths and include I/O, so their times cannot measure
+strong scaling.
