@@ -122,6 +122,9 @@ consistent with partial cancellation. Across the 16 closes at 8³,
 averaging reduced both errors at every close for both gas assignments.
 The shifted grids and exact phases are exploratory NumPy controls.
 Neither supplies forces to the Rust integrator.
+The [64-offset sweep](SAMPLING.md#measurements-on-20-december-2026)
+found a counterexample to improvement at every grid placement and
+compared the two-grid and eight-grid rules.
 
 ## Reproduction
 
