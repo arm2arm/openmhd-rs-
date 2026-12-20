@@ -540,9 +540,31 @@ impl MovingMetric {
         Ok(end)
     }
 
+    /// A dense mixed-clock tick can keep the live geometry on a stationary
+    /// path. Still integrate this tick's oriented areas and swept volumes.
+    pub(super) fn drift_if_stationary(
+        &mut self,
+        sim: &window::Input<'_>,
+        elapsed: f64,
+        dt: f64,
+    ) -> Result<bool> {
+        if self.indexed || sim.velocity.values().any(|&v| v != [0.; 3]) {
+            return Ok(false);
+        }
+        let origin = sim.origin()?;
+        let previous = self.epoch.live()?;
+        let sites = origin.path.endpoints(sim.velocity, elapsed)?;
+        if !previous.same_generators(&sites) {
+            return Ok(false);
+        }
+        origin.check(previous)?;
+        self.drift(Arc::clone(previous), dt, None, None)?;
+        Ok(true)
+    }
+
     pub(super) fn drift(
         &mut self,
-        end: Epoch,
+        end: Arc<Epoch>,
         dt: f64,
         incident: Option<&stage::routing::Incident>,
         owned: Option<&OwnerSweep>,
@@ -608,7 +630,7 @@ impl MovingMetric {
                 apply(j, j)?;
             }
         }
-        self.epoch = Endpoint::Live(Arc::new(end));
+        self.epoch = Endpoint::Live(end);
         Ok(())
     }
 

@@ -588,6 +588,19 @@ impl PathStart {
 }
 
 impl Epoch {
+    /// An unchanged velocity alone is insufficient. Preserve even signed-zero
+    /// coordinates and the lifted image used by the face and restart ledgers.
+    fn same_generators(&self, sites: &[Generator3]) -> bool {
+        let cells = self.support.geometry().cells();
+        cells.len() == sites.len()
+            && cells.iter().zip(sites).all(|(cell, next)| {
+                let current = cell.generator;
+                current.id == next.id
+                    && current.winding == next.winding
+                    && current.position.map(f64::to_bits) == next.position.map(f64::to_bits)
+            })
+    }
+
     /// Face keys include the trajectory image. Equality is transitive over
     /// accepted drifts. Compare the stencil with the original samples even
     /// when the previous rank stored only selected derivatives.
@@ -2234,13 +2247,8 @@ impl PeriodicMhd3 {
         let sites = generator_endpoints3(g, &self.velocity, dt)?;
         // A stationary layout keeps the original metric and all of its
         // epoch-bound operators when every represented endpoint is identical.
-        let stationary = self.velocity.values().all(|w| *w == [0.; 3])
-            && g.cells().iter().zip(&sites).all(|(cell, next)| {
-                let current = cell.generator;
-                current.id == next.id
-                    && current.winding == next.winding
-                    && current.position.map(f64::to_bits) == next.position.map(f64::to_bits)
-            });
+        let stationary =
+            self.velocity.values().all(|w| *w == [0.; 3]) && self.epoch.same_generators(&sites);
         observe(StepPhase::PathPreparation);
         let support = if stationary {
             None
