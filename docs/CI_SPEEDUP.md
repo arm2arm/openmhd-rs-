@@ -176,3 +176,52 @@ Formatting and strict all-target, all-feature Clippy passed.
 The measured 16.8% saving applies to one pair of standalone cold builds.
 Hosted CI runs Clippy first and can reuse its artifacts. Compare future
 hosted build and job times separately before extrapolating the saving.
+
+## Incremental test compilation, 20 December 2026 UTC
+
+The serial workflow builds the test profile once on a fresh runner.
+Trial `CARGO_PROFILE_TEST_INCREMENTAL=false` on that step alone to avoid
+writing data for a later recompile. Both Slurm jobs ran on the same
+four cores with 16 GiB, Rust 1.85.1 (`4eb161250`, Linux x86-64) and
+[source d84bb669](https://github.com/arm2arm/openmhd-rs-/commit/d84bb66949b434b4d277a69a3d3cfc8bef38d274).
+Preflight 7206 verified the compiler's incremental flag was present
+only for the default build. Both profiles passed 33 core tests.
+
+| Test profile and job | Compile (s) | Execute (s) | Test (s) | Four Rust gates (s) | Test max RSS (KiB) | Target (KiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default, 7207 | 611.69 | 671.78 | 1283.47 | 1449.95 | 3,667,536 | 6,185,745 |
+| Incremental off, 7208 | 562.74 | 664.68 | 1227.42 | 1390.92 | 3,058,808 | 3,753,343 |
+
+To repeat on the measured source with the locked dependencies available
+offline, run each profile in a separate clean checkout with an empty
+target directory. Add `CARGO_PROFILE_TEST_INCREMENTAL=false` to the final
+command only on the second run.
+
+```bash
+set -e
+unset CARGO_INCREMENTAL CARGO_PROFILE_TEST_INCREMENTAL
+export CARGO_BUILD_JOBS=4 RUST_TEST_THREADS=4 CARGO_NET_OFFLINE=true
+export RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+cargo fmt --check
+cargo clippy --all-targets --all-features -- -D warnings
+CARGO_PROFILE_DEV_DEBUG=line-tables-only cargo build --workspace --locked
+CARGO_PROFILE_TEST_OPT_LEVEL=1 CARGO_PROFILE_TEST_DEBUG=line-tables-only \
+CARGO_PROFILE_TEST_DEBUG_ASSERTIONS=true CARGO_PROFILE_TEST_OVERFLOW_CHECKS=true \
+  /usr/bin/time -v cargo test --workspace --locked --timings
+```
+
+Split wall time at Cargo's test-profile completion message. RSS is GNU
+time's maximum process RSS. Target size is `du -sk` after testing.
+Both runs and the [hosted control](https://github.com/arm2arm/openmhd-rs-/actions/runs/50655227511/job/156305546295)
+matched the [exact test inventory and ignore reasons](ci/serial-tests-d84bb669.txt.gz).
+It includes all 71 suites in Cargo order, 1,148 passes and ten ignored
+release cases. Each header gives the zero-based index, target, passed
+and ignored counts. Sort result lines by name within each target.
+The uncompressed SHA-256 is
+`c0be05cc139a8d5ddd8b085b7590a1d57f596fa5fe9702b07991ee65caacc4e1`.
+
+The test step saved 56.05 seconds (4.37%) in this one sequential pair.
+Load varied and [Cargo's default code generation units](https://doc.rust-lang.org/cargo/reference/profiles.html#codegen-units)
+also change with incrementality. The later workflow base `4122d133`
+has new tests. Run its full inventory and measure hosted latency
+separately. The historical inventory never selects or skips tests.

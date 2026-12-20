@@ -98,6 +98,7 @@ jobs:
           CARGO_PROFILE_TEST_DEBUG: 'line-tables-only'
           CARGO_PROFILE_TEST_DEBUG_ASSERTIONS: 'true'
           CARGO_PROFILE_TEST_OVERFLOW_CHECKS: 'true'
+          CARGO_PROFILE_TEST_INCREMENTAL: 'false'
         run: cargo test --workspace --locked
       - run: python3 scripts/check_m0_spec.py
       - run: python3 scripts/check_reference_packet.py
