@@ -176,14 +176,33 @@ pub struct SharedFace3 {
     /// incident-polygon drift can omit nonlocal vertices. In that case
     /// this vector is empty and checked_polygon() reports an error.
     pub polygon: Vec<Vec3>,
-    /// Surface-average central second moment, units length squared.
-    pub(crate) covariance: Option<Box<Tensor3>>,
-    /// Physical offsets and checked triangle areas when rounded vertices
-    /// cannot certify the fan weights.
-    pub(crate) local_fan: Option<LocalFaceFan>,
+    /// Only incident and assigned flux faces retain this on a routed drift.
+    pub(super) detail: Option<Box<FaceDetails3>>,
+}
+
+#[derive(Clone, Debug)]
+pub(super) struct FaceDetails3 {
+    covariance: Tensor3,
+    /// Only incident polygons can require a second chart. Keep its header
+    /// with the exact offsets and weights, out of the global surface table.
+    local_fan: Option<Box<LocalFaceFan>>,
 }
 
 impl SharedFace3 {
+    pub(super) fn details(
+        covariance: Tensor3,
+        local_fan: Option<LocalFaceFan>,
+    ) -> Box<FaceDetails3> {
+        Box::new(FaceDetails3 {
+            covariance,
+            local_fan: local_fan.map(Box::new),
+        })
+    }
+
+    pub(super) fn local_fan(&self) -> Option<&LocalFaceFan> {
+        self.detail.as_ref()?.local_fan.as_deref()
+    }
+
     /// A remote face can provide valid surface metrics without a local fan.
     pub fn checked_polygon(&self) -> Result<&[Vec3], GeometryError3> {
         if self.polygon.len() < 3 {
@@ -196,9 +215,9 @@ impl SharedFace3 {
     /// provide it for every face. The routed drift supplies incident faces and
     /// the flux jobs requested by this rank. Other lookups fail explicitly.
     pub fn covariance(&self) -> Result<Tensor3, GeometryError3> {
-        self.covariance
-            .as_deref()
-            .copied()
+        self.detail
+            .as_ref()
+            .map(|detail| detail.covariance)
             .ok_or(GeometryError3::InvalidLocalIndex)
     }
 
@@ -218,11 +237,12 @@ impl SharedFace3 {
     pub fn same_metrics(&self, other: &Self) -> bool {
         self.same_surface(other)
             && self
-                .covariance
-                .as_deref()
-                .zip(other.covariance.as_deref())
+                .detail
+                .as_ref()
+                .zip(other.detail.as_ref())
                 .is_some_and(|(x, y)| {
-                    x.map(|r| r.map(f64::to_bits)) == y.map(|r| r.map(f64::to_bits))
+                    x.covariance.map(|r| r.map(f64::to_bits))
+                        == y.covariance.map(|r| r.map(f64::to_bits))
                 })
     }
 }
@@ -491,9 +511,9 @@ impl ValidatedGeometry3 {
         let mut polygons = 0;
         let mut chart_arrays = 0;
         for face in &self.faces {
-            tensors += usize::from(face.covariance.is_some());
+            tensors += usize::from(face.detail.is_some());
             polygons += face.polygon.capacity() * size_of::<Vec3>();
-            if let Some(fan) = &face.local_fan {
+            if let Some(fan) = face.local_fan() {
                 fans += 1;
                 chart_arrays += std::mem::size_of_val(&*fan.offsets)
                     + std::mem::size_of_val(&*fan.triangle_areas);
@@ -505,8 +525,8 @@ impl ValidatedGeometry3 {
             size_of::<SharedFace3>(),
             tensors,
             fans,
-            size_of::<Tensor3>(),
-            0,
+            size_of::<FaceDetails3>(),
+            size_of::<LocalFaceFan>(),
             polygons,
             chart_arrays,
         ]

@@ -14,7 +14,7 @@ pub(super) fn triangle_edges_and_area(
     k: usize,
     p: [Vec3; 3],
 ) -> (Vec3, Vec3, f64) {
-    match &face.local_fan {
+    match face.local_fan() {
         Some(fan) => (
             fan.offsets[k],
             fan.offsets[k + 1],
@@ -45,15 +45,14 @@ pub(super) fn third_moments(
     if size < 3
         || !(face.area.is_finite() && face.area > 0.)
         || face
-            .local_fan
-            .as_ref()
+            .local_fan()
             .is_some_and(|fan| fan.offsets.len() != size || fan.triangle_areas.len() != size - 2)
         || motion.as_ref().is_some_and(|m| m.velocities.len() != size)
     {
         return Err(GeometryError3::Unrepresentable("cubic face fan"));
     }
     let dilation = motion.as_ref().map_or(0., |m| m.area_rate / face.area);
-    let point = |k| match &face.local_fan {
+    let point = |k| match face.local_fan() {
         Some(fan) => sub(fan.offsets[k], fan.centroid),
         None => sub(face.polygon[k], face.centroid_offset),
     };

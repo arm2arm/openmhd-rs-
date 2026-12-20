@@ -158,8 +158,8 @@ fn write_face<const MODE: u8>(
     for x in &face.polygon {
         out.floats(x);
     }
-    out.boolean(face.local_fan.is_some());
-    if let Some(fan) = &face.local_fan {
+    out.boolean(face.local_fan().is_some());
+    if let Some(fan) = face.local_fan() {
         for p in &fan.offsets {
             out.floats(p);
         }
@@ -224,8 +224,8 @@ fn read_face<const MODE: u8>(
     };
     let covariance = match MODE {
         FLUX | REPLAY_FLUX | BLOCKS | OWNED | LOCAL_MOMENTS => None,
-        VERTICES | REPLAY => Some(Box::new(incident::read_tensor(input)?)),
-        _ => Some(Box::new(tensor(input)?)),
+        VERTICES | REPLAY => Some(incident::read_tensor(input)?),
+        _ => Some(tensor(input)?),
     };
     let n = if MODE != FULL { 0 } else { input.count(24)? };
     if MODE == FULL && !(3..=256).contains(&n) {
@@ -251,9 +251,8 @@ fn read_face<const MODE: u8>(
             normal,
             centroid_offset,
             plane_distance,
-            covariance,
             polygon,
-            local_fan,
+            detail: covariance.map(|tensor| SharedFace3::details(tensor, local_fan)),
         },
         translation,
         explicit,
@@ -581,15 +580,14 @@ impl<const MODE: u8> Inventory<MODE> {
             for (&j, source) in self.incident.iter().zip(patch.faces) {
                 let target = &mut self.faces[j];
                 if flux_only(MODE) {
-                    if !target.same_surface(&source) || source.covariance.is_none() {
+                    if !target.same_surface(&source) || source.detail.is_none() {
                         return Err("unmatched incident surface".into());
                     }
-                    target.covariance = source.covariance;
                 } else if !target.same_metrics(&source) {
                     return Err("unmatched incident face metrics".into());
                 }
                 target.polygon = source.polygon;
-                target.local_fan = source.local_fan;
+                target.detail = source.detail;
             }
         }
         self.report.resident_polygons = if MODE != FULL {
@@ -732,6 +730,53 @@ mod tests {
     use mhd_parallel::layout::LocalLayout;
 
     #[test]
+    fn accepted_surface_storage_tracks_full_and_remote_charts() -> Wire<()> {
+        let (domain, mut sites) = fixture();
+        // Split a repeated layer to produce both narrow and ordinary faces.
+        sites[0].position[2] += 1. / 1_048_576.;
+        let supported = mesh(HalfSpaceOracle3::build_supported_periodic(domain, &sites))?;
+        let geometry = supported.geometry();
+        let path = GeneratorPath3::new(geometry);
+        let velocities = sites.iter().map(|g| (g.id, [0.; 3])).collect();
+        let motion = Drift {
+            path: &path,
+            velocities: &velocities,
+            dt: 0.25,
+        };
+        let [n, cap, _, tensors, fans, detail, header, polygons, arrays] =
+            geometry.surface_storage();
+        assert_eq!(n, tensors);
+        assert!(cap >= n && fans > 0 && fans < n);
+        assert!(detail >= size_of::<Tensor3>() && header == size_of::<moments::LocalFaceFan>());
+        assert!(polygons >= 72 * n && arrays >= 80 * fans);
+        for face in geometry.faces() {
+            let left = face.left as usize;
+            let site = geometry.cells()[left].generator;
+            // Full records preserve all chart words, even when the rounded
+            // vertices alone would give different integration weights.
+            let bytes = face_record::<FULL>(face, [0.; 3])?;
+            let (full, _, _) = read_face::<FULL>(&mut Decoder::new(&bytes), &motion, left, site)?;
+            assert_eq!(bytes, face_record::<FULL>(&full, [0.; 3])?);
+            assert!(face.same_metrics(&full));
+            assert_eq!(
+                mesh(face.central_third_moments())?.map(f64::to_bits),
+                mesh(full.central_third_moments())?.map(f64::to_bits),
+            );
+            let bytes = face_record::<FLUX>(face, [0.; 3])?;
+            let (mut remote, _, _) =
+                read_face::<FLUX>(&mut Decoder::new(&bytes), &motion, left, site)?;
+            assert!(face.same_surface(&remote));
+            assert!(!face.same_metrics(&remote));
+            assert!(remote.covariance().is_err() && remote.local_fan().is_none());
+            assert!(remote.checked_polygon().is_err());
+            remote.detail = Some(SharedFace3::details(mesh(face.covariance())?, None));
+            assert!(face.same_metrics(&remote));
+            assert!(remote.local_fan().is_none() && remote.central_third_moments().is_err());
+        }
+        Ok(())
+    }
+
+    #[test]
     fn published_drift_matches_complete_clip_and_periodic_self_pairs() -> Wire<()> {
         let (domain, mut sites) = fixture();
         let layout = LocalLayout(NonZeroUsize::MIN);
@@ -767,6 +812,16 @@ mod tests {
                 |g| Ok(vec![0; g.faces().len()]),
             )?;
             same_cells_and_faces(full.geometry(), flux.geometry());
+            for geometry in [
+                full.geometry(),
+                got.geometry(),
+                local.geometry(),
+                flux.geometry(),
+            ] {
+                let [n, _, _, tensors, fans, _, _, _, _] = geometry.surface_storage();
+                assert_eq!(tensors, n);
+                assert_eq!(fans, full.geometry().surface_storage()[4]);
+            }
             assert_eq!(flux_cost, cost);
             assert_eq!(
                 flux_audit.flux_moments,

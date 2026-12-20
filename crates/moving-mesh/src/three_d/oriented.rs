@@ -43,7 +43,7 @@ impl OrientedFace3<'_> {
     /// reversed order on the other side. The two generators have the same
     /// perpendicular distance to their bisector.
     pub fn retained_tetrahedron_volume(&self, triangle: usize) -> Option<f64> {
-        let areas = &self.shared.local_fan.as_ref()?.triangle_areas;
+        let areas = &self.shared.local_fan()?.triangle_areas;
         let area = if self.incidence.sign < 0 {
             areas.iter().rev().nth(triangle)
         } else {
