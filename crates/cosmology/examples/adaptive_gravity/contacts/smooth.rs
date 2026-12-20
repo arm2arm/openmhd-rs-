@@ -122,6 +122,7 @@ impl Smooth {
         side: usize,
         motion: &str,
         fast: bool,
+        subcycle: bool,
     ) -> Result<(AdaptiveSteps3, Vec<Particle>)> {
         if !matches!(side, 8 | 16 | 32) {
             return Err("unregistered induction resolution".into());
@@ -139,6 +140,9 @@ impl Smooth {
         // Change only the gas resolution. Preserve the 8³ particle sample,
         // 16³ force grid, physical interval and plane update cadence.
         case.gas_side = side;
+        if subcycle {
+            case.windows = Some(4);
+        }
         case.initialize(H / 2., fast)
     }
 

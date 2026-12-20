@@ -100,10 +100,16 @@ fn snapshot_field(s: &PeriodicMhd3, step: usize, side: usize) -> Result<()> {
 }
 
 pub(crate) fn run(motion: &str, clocks: &str, gravity: &str) -> Result<()> {
-    run_grid(8, motion, clocks, gravity)
+    run_grid(8, motion, clocks, gravity, false)
 }
 
-pub(crate) fn run_grid(side: usize, motion: &str, clocks: &str, gravity: &str) -> Result<()> {
+pub(crate) fn run_grid(
+    side: usize,
+    motion: &str,
+    clocks: &str,
+    gravity: &str,
+    subcycle: bool,
+) -> Result<()> {
     let fast = match clocks {
         "mixed" => false,
         "fast" => true,
@@ -114,22 +120,24 @@ pub(crate) fn run_grid(side: usize, motion: &str, clocks: &str, gravity: &str) -
         "off" => false,
         _ => return Err("expected live or off".into()),
     };
-    let (mut gas, mut dm) = smooth::Smooth::induction(side, motion, fast)?;
+    let subdivisions = if subcycle { 4 } else { 1 };
+    let dt = DT / subdivisions as f64;
+    let (mut gas, mut dm) = smooth::Smooth::induction(side, motion, fast, subcycle)?;
     if dm.len() != 512 {
         return Err("unexpected particle count".into());
     }
     let mesh = ParticleMesh::new(16, 1.)?;
-    if side != 8 {
+    if side != 8 || subcycle {
         println!("GRID {side} 16 8");
     }
-    println!("INDUCTION {motion} {clocks} {gravity} {DT:.17e}");
+    println!("INDUCTION {motion} {clocks} {gravity} {dt:.17e}");
     snapshot_field(gas.synchronized(), 0, side)?;
-    for step in 1..=4 {
+    for step in 1..=4 * subdivisions {
         let start = totals(gas.synchronized(), &dm);
         let mut calls = 0;
         let mut work = 0.;
         let force = |s: &PeriodicMhd3| -> Result<Vec<Vec3>> {
-            if calls >= 2 || s.time() != (step - 1 + calls) as f64 * DT {
+            if calls >= 2 || s.time() != (step - 1 + calls) as f64 * dt {
                 return Err("unexpected induction kick".into());
             }
             let opening = calls == 0;
@@ -145,19 +153,19 @@ pub(crate) fn run_grid(side: usize, motion: &str, clocks: &str, gravity: &str) -
                 return Err("missing particle acceleration".into());
             }
             for (p, acc) in dm.iter_mut().zip(forces.particles) {
-                let (next, w) = joint::kick(*p, acc, opening, DT)?;
+                let (next, w) = joint::kick(*p, acc, opening, dt)?;
                 *p = next;
                 work += w;
             }
             Ok(forces.gas)
         };
         let report = if fast && motion != "fixed" {
-            gas.advance_kdk_on_plane_path(DT, 1, force)?
+            gas.advance_kdk_on_plane_path(dt, 1, force)?
         } else {
-            gas.advance_kdk(DT, force)?
+            gas.advance_kdk(dt, force)?
         };
         let state = gas.synchronized();
-        if calls != 2 || !gas.is_synchronized() || state.time() != step as f64 * DT {
+        if calls != 2 || !gas.is_synchronized() || state.time() != step as f64 * dt {
             return Err("incomplete induction interval".into());
         }
         let end = totals(state, &dm);
@@ -195,7 +203,12 @@ pub(crate) fn run_grid(side: usize, motion: &str, clocks: &str, gravity: &str) -
             "CLOSE {step} {} {mixed} {cells} {opened} {work:.17e}",
             report.events.len()
         );
-        snapshot_field(state, step, side)?;
+        if step % subdivisions == 0 {
+            snapshot_field(state, step / subdivisions, side)?;
+        }
+    }
+    if !gas.is_finished() {
+        return Err("incomplete induction trajectory".into());
     }
     Ok(())
 }
@@ -206,7 +219,7 @@ mod tests {
     #[test]
     fn rejects_unknown_controls() {
         for side in [0, 4, 9, 64, usize::MAX] {
-            assert!(run_grid(side, "fixed", "mixed", "live").is_err());
+            assert!(run_grid(side, "fixed", "mixed", "live", false).is_err());
         }
         assert!(run("prescribed", "fast", "live").is_err());
         assert!(run("fluid", "synchronized", "live").is_err());
@@ -214,7 +227,7 @@ mod tests {
     }
     #[test]
     fn initial_cube_checks_the_centered_symbol() -> Result<()> {
-        let (gas, _) = smooth::Smooth::induction(8, "fixed", true)?;
+        let (gas, _) = smooth::Smooth::induction(8, "fixed", true, false)?;
         assert!(snapshot_field(gas.synchronized(), 0, 16).is_err());
         snapshot_field(gas.synchronized(), 0, 8)
     }

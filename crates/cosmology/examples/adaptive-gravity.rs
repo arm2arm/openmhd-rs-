@@ -106,9 +106,15 @@ fn execute(mode: &str, retain: bool) -> Result<()> {
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     if let [mode, side, motion, clocks, force, threads] = args.as_slice() {
-        if mode == "induction-grid" {
+        if matches!(mode.as_str(), "induction-grid" | "induction-grid-sub4") {
             return moving_mesh::parallel::with_threads(threads.parse()?, || {
-                contacts::induction::run_grid(side.parse()?, motion, clocks, force)
+                contacts::induction::run_grid(
+                    side.parse()?,
+                    motion,
+                    clocks,
+                    force,
+                    mode == "induction-grid-sub4",
+                )
             })?;
         }
     }
