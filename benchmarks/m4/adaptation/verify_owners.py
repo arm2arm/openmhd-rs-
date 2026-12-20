@@ -11,6 +11,14 @@ def require(ok, label):
         raise ValueError(label)
 
 
+def stage(raw):
+    # DyadicClock3 uses the full 20-bit grid for widths 2^-20 and 2^-22.
+    # For both, even the smallest quantum exceeds 2^-45 in code units.
+    tick, remainder = divmod(raw, 1 << 18)
+    require(not remainder and 1 <= tick <= 4, "off-grid owner clock")
+    return tick
+
+
 def segment(lines, ranks, begin, end):
     rows = {}
     rollbacks = {}
@@ -36,6 +44,7 @@ def segment(lines, ranks, begin, end):
         else:
             require(tag == "OWNER" and len(items) == 10, "owner format")
             window, tick, due, local, pending, migrated, sent, posted, received = map(int, items[1:])
+            tick = stage(tick)
             key = window, tick, rank
             require(begin <= window < end and 1 <= tick <= 4 and key not in rows, "tick identity")
             require(0 <= local <= due and pending >= 0 and (tick != 4 or pending == 0),
