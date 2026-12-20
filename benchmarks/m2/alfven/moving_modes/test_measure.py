@@ -1,15 +1,31 @@
 """Check sign, normalization, cancellation and native packet identity before collection."""
 import io
 import math
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
 from measure import compare, digest, payload, read_native
-from modes import E1, E2, GUIDE, harmonic, split
+from modes import E1, E2, GUIDE, face_observer, harmonic, split
 
 
 class Modes(unittest.TestCase):
+    def test_positive_sliver_uses_certified_weights(self):
+        xyz = np.eye(3)
+        area = np.array([1.e-20, 1.])
+        center = np.array([[0., 0., 0.], [1., 1., 1.]])
+        fan = SimpleNamespace(area=area, centroid=center, v0=xyz, v1=xyz, v2=xyz)
+        with patch("modes.certified_fans", return_value=[(slice(0, 3), 1.e-20*np.array([1., 2., 1.]))]):
+            actual, faces, count, shift = face_observer(xyz, np.ones(3), np.array([0, 1]),
+                                                        None, None, None, None, None, fan)
+        self.assertEqual(count, 1)
+        np.testing.assert_array_equal(actual, [4.e-20, 1.])
+        np.testing.assert_allclose(faces, [[1.25, .5, .25], [1., 2., 1.]])
+        self.assertGreater(shift, 0.)
+        self.assertEqual(area[0], 1.e-20)
+
     def test_quadrature_and_off_mode(self):
         target = np.tile(E2, (2, 1))
         field = .5*np.array(E1) + np.array([[.3], [-.1]])*target + .2*np.array(GUIDE)

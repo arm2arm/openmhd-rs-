@@ -55,3 +55,26 @@ of a nearly absent mode with a measured propagation speed.
 
 No fitted target enters a solver. Keep the two decompositions separate.
 There is no new evolution, parameter search, adoption or resolution ladder.
+
+## Observer correction after the first stop
+
+Job 7600 at `21336149` stopped on the limited-face replay check before
+reporting a decomposition. Observer-only job 7611 isolated the error
+to the W108 standing rest snapshot. Of 512 cells, 38 exceeded the
+unchanged 2e−11 bound. The maximum difference was 5.06561e−10.
+Both linear diagnostics and all three opening checks were within
+5.72e−15. The thinnest positive face had area 1.08e−34. A tiny area
+can have negligible direct flux but its face centroid can still set
+the component limiter for an entire cell.
+
+For the divergence observer, rebuild fan weights from the
+[certified dyadic geometry](../cleaning/certified_fans.py) for every
+face with area at most $\sqrt{\epsilon}\,V_{left}^{2/3}$, where
+$\epsilon$ is binary64 machine epsilon. At this scale an absolute area
+error of order $\epsilon V_{left}^{2/3}$ costs half the relative digits.
+Job 7614 tested this rule on the failed observer alone. It recovered
+63 sliver fans, moved one centroid by 2.26922e−6 and reduced the
+maximum signed difference to 8.682e−15. Keep the uncorrected observer
+as a sensitivity control. Recheck all six paths from the original
+hash-bound snapshots, including the same magnetic reconstruction and
+all original thresholds. Do not remove any face or alter the solver.

@@ -12,6 +12,7 @@ sys.path[:0] = list(map(str, (WAVE, WAVE/"cleaning", WAVE.parent/"advection",
                               ROOT/"scripts", ROOT/"reana")))
 
 from check_b01_gauge import BOOSTS, require
+from certified_fans import certified_fans
 from diagnose_harmonic import fit, transverse
 from divergence_attribution import evaluate
 from donor import surface
@@ -85,15 +86,33 @@ def split(w, error, spatial, potential, residual):
                 rms_squared=power, parts_squared=powers)
 
 
+def face_observer(position, volume, left, right, image, counts, vertices, turns, fan):
+    """Keep slivers in the limiter, including ones whose rounded fan has positive area."""
+    # Subtracting O(h) coordinates can perturb area by O(eps*h²). Below
+    # sqrt(eps)*h² even half the relative digits need not survive. Rebuild
+    # the fan weights from exact dyadic sites, retaining each oriented face.
+    cutoff = np.sqrt(np.finfo(float).eps)*np.cbrt(volume[left])**2
+    slivers = np.flatnonzero(fan.area <= cutoff)
+    area, center = fan.area.copy(), fan.centroid.copy()
+    exact = certified_fans(position, turns, left, right, image, counts, vertices, slivers)
+    for i, (span, weights) in zip(slivers, exact, strict=True):
+        area[i] = weights.sum()
+        triangles = (fan.v0[span]+fan.v1[span]+fan.v2[span])/3.
+        center[i] = weights @ triangles / area[i]
+    return area, position[left]+center, len(slivers), float(np.max(norm(center-fan.centroid)))
+
+
 def operators(position, offset, volume, generator, boost, left, right, image, counts, vertices, *, turns):
     """The SVD curl and the three observers use the same paired polygon inventory."""
     op = screen.assemble(position, offset, volume, generator, boost, left, right, image, counts,
                          vertices, turns=turns)
     fan = surface(position, left, right, image, counts, vertices, turns)
     d = position[right]-position[left]+image
-    mesh = dict(vol=volume, cell=position+offset, area=fan.area, face=position[left]+fan.centroid,
-                normal=d/norm(d)[:, None], image=image, left=left, right=right)
-    return op, mesh
+    rounded = dict(vol=volume, cell=position+offset, area=fan.area, face=position[left]+fan.centroid,
+                   normal=d/norm(d)[:, None], image=image, left=left, right=right)
+    area, face, count, shift = face_observer(position, volume, left, right, image, counts,
+                                             vertices, turns, fan)
+    return op, dict(rounded, face=face, area=area), rounded, count, shift
 
 
 def measure(snapshot, label, expected):
@@ -109,8 +128,8 @@ def measure(snapshot, label, expected):
     lookup = {owner: i for i, owner in enumerate(owners)}
     stream = io.BytesIO(snapshot)
     # Both geometry observers are instantaneous. Neither uses generator velocities.
-    points, volume, _, (op, mesh) = geometry(stream, step, owners, lookup, None, boost,
-                                            assemble=operators)
+    points, volume, _, rebuilt = geometry(stream, step, owners, lookup, None, boost, assemble=operators)
+    op, mesh, rounded, count, shift = rebuilt
     require(not stream.read(), "trailing snapshot data")
     z = np.array([values(row[5:]) for row in rows])
     require(np.isfinite(z).all() and np.min(z[:, 19:21]) > 0, "finite, positive snapshot")
@@ -138,6 +157,9 @@ def measure(snapshot, label, expected):
     limit(budget["l1"]-expected[ERROR], "magnetic L1")
     div, limited = evaluate(mesh, [b, frozen, target])
     signed = [limit(div[0, :, j]-z[:, 32+j], key) for j, key in enumerate(OPERATORS)]
+    raw = abs(evaluate(rounded, [b])[0][0, :, 2]-z[:, 34])
+    slivers = dict(certified=count, max_centroid_shift=shift, rounded_limited_max=float(raw.max()),
+                   rounded_limited_misses=int(np.count_nonzero(raw > LOCAL_LIMIT)))
     diagnostics = {}
     for key, d, n in zip(("native", "frozen", "target"), div, limited):
         limit(w @ d[:, 1:], "paired divergence closure")
@@ -151,6 +173,6 @@ def measure(snapshot, label, expected):
                  centered_potential=harmonic(w, a-w @ a, ref-w @ ref))
     result = dict(time=time, step=step, faces=len(mesh["left"]), modes=modes, budget=budget,
                   divergence=diagnostics, signed_peak_error=dict(zip(OPERATORS, signed)),
-                  replay_max=replay, constant_max=constant)
+                  replay_max=replay, constant_max=constant, slivers=slivers)
     cells = {key.decode(): delta.tolist() for key, delta in zip(owners, residual)}
     return result, cells
