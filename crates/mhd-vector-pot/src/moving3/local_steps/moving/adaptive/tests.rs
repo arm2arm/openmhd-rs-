@@ -91,6 +91,29 @@ fn split(target: u64) -> impl Fn(&CellGeometry3, &CellState3, &Primitive) -> Cel
 }
 
 #[test]
+fn rejected_companion_preserves_caps_allocator_and_next_selection() -> Result<()> {
+    let mut gas = AdaptiveSteps3::new(fixture(4, false, false)?, 42, 0)?;
+    let before = gas.checkpoint_bytes(&[])?;
+    let (mut reference, _) = AdaptiveSteps3::from_checkpoint(&before)?;
+    let failure = gas.adapt_mass_coupled(0., 0.01, 2, |old, new| -> Result<()> {
+        assert_eq!((old.cells().len(), new.cells().len()), (64, 66));
+        assert_eq!(old.time(), new.time());
+        Err("rejected gravity fit".into())
+    });
+    assert_eq!(failure.unwrap_err().to_string(), "rejected gravity fit");
+    assert_eq!(gas.checkpoint_bytes(&[])?, before);
+    let (edits, count) = gas.adapt_mass_coupled(0., 0.01, 2, |_, new| Ok(new.cells().len()))?;
+    assert_eq!(count, Some(66));
+    assert_eq!(edits, reference.adapt_mass(0., 0.01, 2)?);
+    assert_eq!(gas.checkpoint_bytes(&[])?, reference.checkpoint_bytes(&[])?);
+    let (edits, untouched) = gas.adapt_mass_coupled::<()>(0., f64::INFINITY, 1, |_, _| {
+        panic!("no edit should not reset the gravity origin")
+    })?;
+    assert!(edits.is_empty() && untouched.is_none());
+    Ok(())
+}
+
+#[test]
 fn owner_kdk_block_reuses_fields_and_restores_the_post_split_parent() -> Result<()> {
     let layout = parallel::layout::LocalLayout(std::num::NonZeroUsize::new(2).unwrap());
     let mut solver = fixture(4, false, false)?;

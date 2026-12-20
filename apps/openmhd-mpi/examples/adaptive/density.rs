@@ -1,9 +1,12 @@
 //! Fixed mass hysteresis with live volume-CIC gravity and three force bins.
+#[path = "density/deposition.rs"]
+mod deposition;
 use crate::{
     fixture::{self, DT},
     gravity, joint,
 };
 use cosmology::{ComovingParticle as Particle, ParticleMesh, Vec3, VolumeKickBins};
+use deposition::{Law, Source};
 use mhd_core::dot;
 use mhd_io::{Decoder, Encoder, digest, seal, unseal};
 use mhd_parallel::layout::Layout;
@@ -42,9 +45,10 @@ fn totals(s: &PeriodicMhd3, dm: &[Particle]) -> [f64; 5] {
     total
 }
 
-fn diagnostics(s: &PeriodicMhd3, dm: &[Particle], mesh: &ParticleMesh) -> Result<[f64; 4]> {
+fn diagnostics(s: &PeriodicMhd3, dm: &[Particle], source: &Source<'_>) -> Result<[f64; 4]> {
     let g = s.geometry();
-    let e = mesh.volume_cic(g, LIMIT)?.energy(g, &masses(s), dm, 1.)?;
+    let m = masses(s);
+    let e = source.weights(s, &m)?.energy(g, &m, dm, 1.)?;
     let op = OperatorMesh3::from_validated(g)?;
     let fits = (0..s.cells().len())
         .map(|i| op.fit(i, FitOrder3::Linear))
@@ -96,12 +100,12 @@ fn restore(saved: &[u8], fine: bool) -> Result<(usize, AdaptiveSteps3, Vec<Parti
 
 fn block(
     layout: Option<&MpiLayout<'_>>,
-    mesh: &ParticleMesh,
+    source: &Source<'_>,
     index: usize,
     fine: bool,
     gas: &mut AdaptiveSteps3,
     dm: &mut Vec<Particle>,
-) -> Result<[f64; 5]> {
+) -> Result<([f64; 5], f64)> {
     let level = |id: u64| if fine { 2 } else { (id % 3) as u8 };
     let g = gas.synchronized().geometry();
     let fluid = g
@@ -124,13 +128,14 @@ fn block(
     let mut trial = dm.clone();
     let mut calls = 0;
     let mut dark_work = 0.;
+    let mut max_force_defect = 0_f64;
     let force = |s: &PeriodicMhd3, i: u32| -> Result<Vec<Vec3>> {
         if i != calls || s.time() != index as f64 * DT + f64::from(i) * SUB {
             return Err("missed gravity sample".into());
         }
         let g = s.geometry();
         let m = masses(s);
-        let weights = mesh.volume_cic(g, LIMIT)?;
+        let weights = source.weights(s, &m)?;
         let field = history.evaluate(&weights, g, &m, &trial, 1., i)?.weighted;
         if field.gas.len() != m.len() || field.particles.len() != trial.len() {
             return Err("incomplete PM field".into());
@@ -148,6 +153,10 @@ fn block(
         if defect.iter().any(|x| !x.is_finite() || x.abs() > 1e-10) {
             return Err("nonreciprocal volume force".into());
         }
+        max_force_defect = defect
+            .into_iter()
+            .map(f64::abs)
+            .fold(max_force_defect, f64::max);
         for (p, a) in trial.iter_mut().zip(field.particles) {
             for drift in [false, true] {
                 if (!drift && i == 0) || (drift && i == 4) {
@@ -211,10 +220,14 @@ fn block(
         return Err("joint mechanical budget".into());
     }
     *dm = trial;
-    Ok([gas_work, dark_work, residual, pressure, gcl])
+    Ok((
+        [gas_work, dark_work, residual, pressure, gcl],
+        max_force_defect,
+    ))
 }
 
 pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str) -> Result<()> {
+    let (law, side, mode) = Law::parse(mode);
     let (schedule, limit) = mode.split_once('-').ok_or("expected schedule and stop")?;
     let fine = match schedule {
         "fine" => true,
@@ -227,25 +240,23 @@ pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str)
         "end" => 16,
         _ => return Err("unknown density stop".into()),
     };
-    let (begin, mut gas, mut dm) = if source == "new" {
-        (
-            0,
-            fixture::setup_with_cap(4, "nonlinear", [0.; 3], SUB)?,
-            joint::initial()?,
-        )
+    let mesh = ParticleMesh::new(side, 1.)?;
+    let (begin, mut gas, mut dm, mut pm) = if source == "new" {
+        let gas = fixture::setup_with_cap(4, law.fixture(), [0.; 3], SUB)?;
+        let pm = Source::new(&mesh, law, gas.synchronized())?;
+        (0, gas, joint::initial()?, pm)
     } else {
-        restore(&fs::read(source)?, fine)?
+        Source::resume(&mesh, law, &fs::read(source)?, fine)?
     };
     if begin >= end {
         return Err("empty density segment".into());
     }
-    let mesh = ParticleMesh::new(8, 1.)?;
     let root = layout.is_none_or(|l| l.rank() == 0);
-    let mut bytes = save(&gas, &dm, begin, fine)?;
+    let mut bytes = pm.checkpoint(&gas, &dm, begin, fine)?;
     if let Some(l) = layout {
         l.agree(&digest(&[&bytes]))?;
     }
-    let mut previous = diagnostics(gas.synchronized(), &dm, &mesh)?;
+    let mut previous = diagnostics(gas.synchronized(), &dm, &pm)?;
     for index in begin..end {
         let start = totals(gas.synchronized(), &dm);
         let before = masses(gas.synchronized());
@@ -258,7 +269,7 @@ pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str)
         } else {
             CellAction3::Keep
         };
-        let edits = gas.adapt_mass(LOWER, UPPER, 1)?;
+        let (edits, fit) = pm.edit(&mut gas, index)?;
         let action = edits.first().map_or(CellAction3::Keep, |e| e.action);
         if action != expected || edits.len() > 1 {
             return Err("wrong mass decision".into());
@@ -270,15 +281,22 @@ pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str)
         let after = if edits.is_empty() {
             previous
         } else {
-            diagnostics(gas.synchronized(), &dm, &mesh)?
+            diagnostics(gas.synchronized(), &dm, &pm)?
         };
-        let work = block(layout, &mesh, index, fine, &mut gas, &mut dm)?;
-        let next = diagnostics(gas.synchronized(), &dm, &mesh)?;
-        bytes = save(&gas, &dm, index + 1, fine)?;
+        let (work, defect) = block(layout, &pm, index, fine, &mut gas, &mut dm)?;
+        let next = diagnostics(gas.synchronized(), &dm, &pm)?;
+        bytes = pm.checkpoint(&gas, &dm, index + 1, fine)?;
         if let Some(l) = layout {
             l.agree(&digest(&[&bytes]))?;
         }
         if root {
+            if law == Law::Transport {
+                let [ag, ad] = pm.comparison(gas.synchronized(), &dm)?;
+                println!(
+                    "FIT {index} {side} {} {:.17e} {defect:.17e} {ag:.17e} {ad:.17e}",
+                    fit.iterations, fit.residual
+                );
+            }
             let target = edits
                 .first()
                 .map_or("-".to_owned(), |e| e.target.entity().to_string());
