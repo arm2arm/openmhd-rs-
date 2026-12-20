@@ -186,6 +186,20 @@ impl AdaptiveSteps3 {
             .advance_kdk_with_distributed_faces(dt, layout, force)
     }
 
+    /// Bind the adaptive allocator to the same rank agreement as the gas.
+    /// Rebuild the owner map from the current sites after each mesh edit.
+    pub fn advance_kdk_with_owners<L: parallel::layout::Layout>(
+        &mut self,
+        dt: f64,
+        layout: &L,
+        migrate: bool,
+        force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
+    ) -> Result<MovingKdk3<OwnerTick3>> {
+        layout.agree(&mhd_io::digest(&[&self.allocator_bytes()]))?;
+        self.inner
+            .advance_kdk_with_owners(dt, layout, migrate, force)
+    }
+
     pub fn advance_reviewed_event(
         &mut self,
         dt: f64,

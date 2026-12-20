@@ -196,6 +196,68 @@ fn check_fitted_recovery(linear: bool, potential: bool) -> Result<()> {
 }
 
 #[test]
+fn owner_kdk_rejects_lost_history_and_late_force_without_publication() -> Result<()> {
+    let layout = Fault(Cell::new("lost"));
+    let mut run = mixed(cloud(false, false)?, MeshMotion3::Prescribed, DT)?;
+    let before = run.checkpoint_bytes(b"kdk")?;
+    let force = |s: &PeriodicMhd3| -> Result<Vec<Vec3>> {
+        Ok(s.geometry()
+            .cells()
+            .iter()
+            .map(|c| [c.volume, -s.time(), 0.25])
+            .collect())
+    };
+    let mut visits = Vec::new();
+    assert!(
+        run.advance_kdk_with_owners(DT, &layout, true, |s| {
+            visits.push(s.time());
+            force(s)
+        })
+        .is_err()
+    );
+    assert_eq!(visits, [0.]);
+    assert_eq!(before, run.checkpoint_bytes(b"kdk")?);
+    layout.0.set("");
+    let failed = run.advance_kdk_with_owners(DT, &layout, true, |s| {
+        if s.time() > 0. {
+            return Err("unavailable closing force".into());
+        }
+        force(s)
+    });
+    assert!(failed.unwrap_err().to_string().contains("closing force"));
+    assert_eq!(before, run.checkpoint_bytes(b"kdk")?);
+    let (mut serial, _) = MovingSteps3::from_checkpoint(&before)?;
+    let expected = serial.advance_kdk(DT, force)?;
+    for migrate in [false, true] {
+        let (mut candidate, _) = MovingSteps3::from_checkpoint(&before)?;
+        let report = candidate.advance_kdk_with_owners(DT, &layout, migrate, force)?;
+        assert_eq!(expected.opening, report.opening);
+        assert_eq!(expected.closing, report.closing);
+        assert_eq!(expected.events.len(), report.events.len());
+        assert_eq!(
+            report
+                .events
+                .iter()
+                .filter(|e| e.migration.is_some())
+                .count(),
+            usize::from(migrate)
+        );
+        for (row, tick) in report.events.iter().zip(&expected.events) {
+            assert_eq!(row.tick, *tick);
+            assert_eq!(row.local_commits, tick.event.committed_cells);
+            if row.migration.is_some() {
+                assert!(row.local_pending > 0);
+            }
+        }
+        assert_eq!(
+            serial.checkpoint_bytes(b"kdk")?,
+            candidate.checkpoint_bytes(b"kdk")?
+        );
+    }
+    Ok(())
+}
+
+#[test]
 fn bad_routed_advance_and_history_preserve_the_right_checkpoint() -> Result<()> {
     let layout = Fault(Cell::new(""));
     let make = mixed(cloud(false, false)?, MeshMotion3::Prescribed, DT)?;
