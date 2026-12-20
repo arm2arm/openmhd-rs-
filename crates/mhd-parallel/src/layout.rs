@@ -1,6 +1,6 @@
 //! Rank-owned independent kernels, plus a serial/explicit-Rayon implementation.
 //! MPI implementations perform communication on the calling thread, outside the compute team.
-use crate::halo::{HaloPlan, HaloRows, PeerPlan, RepeatedRows};
+use crate::halo::{FaceRoutes, HaloPlan, HaloRows, PeerPlan, RepeatedRows};
 use crate::partition::Curve;
 use std::num::NonZeroUsize;
 
@@ -66,6 +66,24 @@ pub trait Layout {
     /// and supports sparse repeated exchange without a global receiver list.
     fn peer_halos(&self) -> bool {
         false
+    }
+
+    /// One solve per producer and one delivery per distinct cell rank.
+    /// The transport must agree on the entire ordered route signature first.
+    fn local_face_routes(&self) -> bool {
+        false
+    }
+
+    fn face_rows<const N: usize, F>(
+        &self,
+        _stage: &str,
+        _routes: &FaceRoutes,
+        _compute: F,
+    ) -> Result<HaloRows<N>, String>
+    where
+        F: Fn(usize) -> Result<[f64; N], String> + Send + Sync,
+    {
+        Err("local face delivery is unavailable".into())
     }
 
     fn repeat_peer_halo<const N: usize>(

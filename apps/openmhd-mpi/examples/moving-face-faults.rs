@@ -6,7 +6,7 @@ mod fixture;
 
 use mhd_parallel::{
     RankTeam,
-    halo::{HaloPlan, HaloRows, PeerPlan, RepeatedRows},
+    halo::{FaceRoutes, HaloPlan, HaloRows, PeerPlan, RepeatedRows},
     layout::Layout,
     partition::Curve,
     reduction::Reductions,
@@ -313,6 +313,26 @@ impl Layout for Check<'_> {
     }
     fn peer_halos(&self) -> bool {
         self.real.peer_halos()
+    }
+
+    fn local_face_routes(&self) -> bool {
+        self.real.local_face_routes()
+    }
+
+    fn face_rows<const N: usize, F>(
+        &self,
+        stage: &str,
+        plan: &FaceRoutes,
+        compute: F,
+    ) -> StdResult<HaloRows<N>, String>
+    where
+        F: Fn(usize) -> StdResult<[f64; N], String> + Send + Sync,
+    {
+        let mut rows = self.real.face_rows(stage, plan, compute)?;
+        if self.rank() == 0 && self.fault.get() == Fault::Face && stage == "moving-face" {
+            rows.pop_first();
+        }
+        Ok(rows)
     }
 
     fn repeat_peer_halo<const N: usize>(
@@ -671,6 +691,53 @@ fn check_opening(layout: &Check<'_>) -> Result<()> {
         return Err("window retry changed the pending checkpoint".into());
     }
     println!("WINDOW {} modes prediction proof retry", layout.rank());
+    Ok(())
+}
+
+fn check_face_routes(layout: &Check<'_>) -> Result<()> {
+    // All counts and subscriptions agree. Only the order of the two
+    // endpoints on a face differs. Idle ranks must also see the veto.
+    let rank = layout.rank();
+    let size = layout.ranks().get();
+    let route = |ends| FaceRoutes::new(rank, size, [(0, ends), (1, [0, 0])]);
+    let inconsistent = route(if rank == 0 { [1, 0] } else { [0, 1] })?;
+    let before = layout.real.work.get();
+    let rejected = layout
+        .real
+        .face_rows("test-faces", &inconsistent, |_| Ok([0.]))
+        .is_err()
+        && layout.real.work.get() == before;
+    layout.agree(&[u8::from(rejected)])?;
+    if !rejected {
+        return Err("failed to veto conflicting face signatures before work".into());
+    }
+    let valid = route([0, 1])?;
+    let failure = layout.real.face_rows("test-faces", &valid, |j| {
+        if j == 1 {
+            Err("injected failure".to_owned())
+        } else {
+            Ok([1.])
+        }
+    });
+    let failed = failure
+        .err()
+        .is_some_and(|s| s.contains("row 1: injected failure"));
+    layout.agree(&[u8::from(failed)])?;
+    if !failed {
+        return Err("lost remote producer error".into());
+    }
+    let rows = layout
+        .real
+        .face_rows("test-faces", &valid, |j| Ok([j as f64]))?;
+    let expected = match rank {
+        0 => HaloRows::from([(0, [0.]), (1, [1.])]),
+        1 => HaloRows::from([(0, [0.])]),
+        _ => HaloRows::new(),
+    };
+    layout.agree(&[u8::from(rows == expected)])?;
+    if rows != expected {
+        return Err("wrong remote face result on retry".into());
+    }
     Ok(())
 }
 
@@ -1628,6 +1695,9 @@ fn main() {
     };
     let run = || -> Result<()> {
         layout.agree(case.as_bytes())?;
+        if !relays && matches!(case.as_str(), "peers" | "owner-slopes") {
+            check_face_routes(&layout)?;
+        }
         match case.as_str() {
             "compact-lloyd" => check_compact(&layout,false,false),
             "owner-proofs"=>check_compact(&layout,true,false),

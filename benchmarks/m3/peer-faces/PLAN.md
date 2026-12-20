@@ -1,0 +1,13 @@
+# Rank-local delivery of moving face fluxes
+
+20 December 2026 UTC · [Pre-change controls](../motion-indices/PLAN.md)
+
+The direct sparse peer mode streams the lower-ID face assignments in canonical order, with the original unit-work curve cut. Retain the local jobs, the locally consumed subset and the remote sends and receives. Count a pair of colocated endpoints only once for delivery. Both ordered incidences still participate in the scatter. Before solving, agree on the ordered producer and both endpoint ranks, including rows the local rank never sees. Dense and node relay modes retain the previous transport.
+
+## Required checks
+
+Run formatting, strict Clippy, workspace and MPI unit tests on REANA first. Compare all producer and endpoint triples for one through five ranks to the global halo. Check empty ranks, invalid ranks and an ordered signature change invisible to an idle rank. In the four-rank fault run, change endpoint order on just one process with identical counts. Require rejection before any solve. Inject an error on the second producer and require the same first failing ordinal everywhere. Retry on the original plan, including idle ranks, then exercise the existing slope and rollback controls.
+
+Repeat all eleven [clock comparisons](../clock-caps/PLAN.md) using the same resource requests, arguments and stops. Use binary64 periodic ideal MHD in the unit cube in code units with γ = 5/3, permeability one, the same irregular mesh, Lloyd correction, mixed steps, vector potential, shared-face curl and screening. Compare the 4³ and 8³ trajectories to serial and the pinned pre-change data for the corresponding clock mode. Include the two-rank prefixes, 32 or 128 pending cells, each of the 14 continuation ticks at 4 × 2 and the 8³ case at 8 × 1. Require unchanged ownership, complete rank inventories, diagnostics and native final bytes against serial within the build.
+
+For each reported moving face exchange match every local count against the existing ROUTE record and check it against the pre-change counts. Require one producer per global face, a total of one or two recipients per job, and equal aggregate remote sends and receives. Measure allocated heap capacity of both per-peer header arrays and all four sets of ordinal lists. On these 64-bit fixtures require at least 48P + 8(produced + kept + sent + received) bytes for P ranks, and less than 32F bytes for F faces. The latter counts only the previous owner array and per-face vector headers, excluding receiver elements, clones and temporaries. Compare simultaneous per-rank storage. Do not infer overall memory, elapsed speedup or multi-node scaling. Geometry, gas stencils and partition construction still require global data.

@@ -10,6 +10,7 @@ description = "Explicit thread teams and ordered numerical kernels for OpenMHD"
 [dependencies]
 galaxy-types = { path = "../galaxy-types" }
 rayon = "=1.10.0"
+sha2 = "=0.10.9"
 
 [lints]
 workspace = true
