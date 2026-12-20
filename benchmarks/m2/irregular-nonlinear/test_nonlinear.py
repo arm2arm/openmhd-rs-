@@ -9,6 +9,8 @@ from feasibility import Problem
 from joint import Operators, TOL
 from m2b_periodic_geometry import generators, irregular
 from nonlinear import Limited, Nonlinear, selections
+from run_nonlinear import component
+from verify_nonlinear import verify_component
 
 
 class ActiveLimiter(unittest.TestCase):
@@ -37,6 +39,18 @@ class ActiveLimiter(unittest.TestCase):
         self.assertTrue(np.all(model.alpha[:, 2] == 1.))
         self.assertTrue(np.isfinite(model.adjoint(model.value)).all())
         np.testing.assert_array_equal(model.alpha, self.ops.limiter(b))
+
+    def test_vertical_words_and_weights(self):
+        v = np.array([.25, .75])
+        b = np.array([[0., 0., 1.4], [0., 0., .4]])
+        result = component(v, b)
+        self.assertAlmostEqual(result["rms"], .5)
+        self.assertAlmostEqual(result["maximum"], 1.)
+        verify_component(v, b, result)
+        with self.assertRaisesRegex(ValueError, "vertical"):
+            verify_component(v[::-1], b, result)
+        with self.assertRaisesRegex(ValueError, "vertical"):
+            verify_component(v, b, dict(result, z_sha256="0"*64))
 
     def test_piecewise_transpose(self):
         ops, b, d = self.ops, self.field, self.direction
