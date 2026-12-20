@@ -7,6 +7,7 @@ mod clocks;
 mod integrate;
 mod short;
 mod short_cross;
+mod short_gas;
 use super::interlace::{Pair, Shift, Transfer};
 
 pub use adjoint::FaceMomentum;
@@ -15,6 +16,7 @@ pub use clocks::{HeldVolumeKicks, SlabKicks, VolumeKick, VolumeKickBins};
 
 pub use short::VolumeShort;
 pub use short_cross::ShortCross;
+pub use short_gas::ShortGas;
 
 use super::{ComovingParticle, Error, ParticleMesh, Vec3, allocate, positive};
 use moving_mesh::three_d::{Boundary3, GeometryEpoch3, ValidatedGeometry3};

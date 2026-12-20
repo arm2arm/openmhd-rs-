@@ -61,6 +61,8 @@ jobs:
           python3 -B "$d/test_live_archive.py" -v
           python3 -B "$d/force_reference/test_probe_archive.py" -v
           python3 -B "$d/force_reference/test_band_archive.py" -v
+          python3 -B "$d/force_reference/test_short_cross.py" -v
+          python3 -B "$d/force_reference/test_short_gas.py" -v
           python3 -B "$d/force_reference/test_sampling_archive.py" -v
           python3 -B "$d/force_reference/test_interlaced_archive.py" -v
           python3 -B "$d/force_reference/test_held_archive.py" -v

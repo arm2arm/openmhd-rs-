@@ -12,7 +12,7 @@ pub use block::BlockStepReport;
 pub use galaxy_types::{EntityId, ParticleId};
 pub use mesh::{
     CicAnchor, CicBalance, CicOrigin, CicWindow, FaceMomentum, HeldVolumeKicks, MeshEnergy,
-    ParticleMesh, RemapReport, ShortCross, SlabBinding, SlabKicks, SlabWork, VolumeCic,
+    ParticleMesh, RemapReport, ShortCross, ShortGas, SlabBinding, SlabKicks, SlabWork, VolumeCic,
     VolumeEnergy, VolumeForces, VolumeInteractions, VolumeKick, VolumeKickBins, VolumeShort,
     slab_range,
 };
