@@ -136,7 +136,9 @@ impl ParticleMesh {
         let lags = Lags::collect(l, &z, &grid);
         drop(grid);
         let self_terms = joined(l, lags.diagonal(&sources))?;
-        let mut totals = [0.; 2];
+        // Match the serial f64 sum identity, including the sign of
+        // the diagonal for a gas-only box with no particle terms.
+        let mut totals = [std::iter::empty::<f64>().sum::<f64>(); 2];
         for owner in 0..l.ranks().get() {
             if owner == l.rank() {
                 for v in &terms {
