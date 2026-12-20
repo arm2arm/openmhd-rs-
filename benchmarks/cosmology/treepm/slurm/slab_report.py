@@ -38,10 +38,13 @@ def ownership(row):
 
 def check_small(row):
     peak = ownership(row)
-    p = row["ranks"]
     require(row["exe"]=="pm-slabs" and not row["fields"] and row["args"]==[str(row["threads"])], "small command")
-    lines = row["stdout"]
-    require(lines[-1]==f"PASS {p} {row['threads']}", "solver verdict")
+    check_matches(row["stdout"], row["ranks"], row["threads"])
+    return peak
+
+
+def check_matches(lines, p, threads):
+    require(lines[-1]==f"PASS {p} {threads}", "solver verdict")
     require([s for s in lines if s.startswith("REJECT ")]==(["REJECT 2 8 8"] if p>1 else []), "fault coverage")
     expected = {(law,n):29 for law,n in (("cic",5),("cic",8),("gaussian",31),("tsc",32))}
     expected.update({(law,n):k for n in (5,8) for law,k in
@@ -66,7 +69,6 @@ def check_small(row):
         largest=math.ceil(count/p) if count==29 else math.ceil(8/p)+math.ceil((count-8)/p)
         require(0<samples<=n**3 and sources==largest,"source coverage")
     require(not expected, "missing comparison")
-    return peak
 
 
 def trees(row, side, ranks):

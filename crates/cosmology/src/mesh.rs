@@ -17,7 +17,8 @@ pub use slabs::{SlabWork, slab_range};
 use std::{f64::consts::PI, sync::Arc};
 pub use volume::{
     CicAnchor, CicBalance, CicOrigin, CicWindow, FaceMomentum, HeldVolumeKicks, RemapReport,
-    VolumeCic, VolumeEnergy, VolumeForces, VolumeInteractions, VolumeKick, VolumeKickBins,
+    SlabKicks, VolumeCic, VolumeEnergy, VolumeForces, VolumeInteractions, VolumeKick,
+    VolumeKickBins,
 };
 
 // Transpose eight neighbouring lines at a time for contiguous grid access.

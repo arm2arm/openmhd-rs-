@@ -59,6 +59,7 @@ jobs:
           python3 -B "$d/force_reference/test_band_archive.py" -v
           python3 -B "$d/force_reference/test_sampling_archive.py" -v
           python3 -B "$d/force_reference/test_interlaced_archive.py" -v
+          python3 -B "$d/force_reference/test_held_archive.py" -v
           python3 -B "$d/test_migration_archive.py" -v
       - run: python3 -B benchmarks/galaxy/isolated-merger/test_reproduce.py -v
       - run: python3 -B scripts/test_b01_gauge.py -v

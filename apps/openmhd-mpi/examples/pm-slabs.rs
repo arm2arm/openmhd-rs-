@@ -159,7 +159,105 @@ fn rejected(l: &MpiLayout<'_>, failed: bool) -> Check<()> {
     Ok(())
 }
 
-fn gas(l: &MpiLayout<'_>) -> Check<()> {
+// Interrupt the second masked solve of an interior close after both
+// levels have stored forces. The retry must not consume another tick.
+fn held(
+    l: &MpiLayout<'_>,
+    geometry: &moving_mesh::three_d::ValidatedGeometry3,
+    weights: &cosmology::VolumeCic<'_>,
+    particles: &[ComovingParticle],
+    masses: [f64; 8],
+) -> Check<()> {
+    use cosmology::VolumeKickBins;
+    let levels = [0, 1, 2, 1, 0, 1, 0, 2];
+    let bins = VolumeKickBins::new(geometry, &levels, particles, &[2, 0, 1])?;
+    let cut = slab_range(masses.len(), l);
+    let dark = slab_range(particles.len(), l);
+    let count = cut.len() + dark.len();
+    let inject = l.ranks().get() > 1;
+    if inject {
+        let mut bad = levels;
+        if l.rank() == 1 {
+            bad[0] = 1;
+        }
+        let wrong = VolumeKickBins::new(geometry, &bad, particles, &[2, 0, 1])?;
+        rejected(
+            l,
+            wrong
+                .slab_kicks(l)
+                .evaluate(weights, geometry, &masses, particles, 1.3, 0)
+                .is_err(),
+        )?;
+    }
+    // Each masked solve has eight peer exchanges. Five solves precede
+    // tick two. Corrupt the final response of the second solve there.
+    let target = if inject { 7 * 8 - 1 } else { usize::MAX };
+    let route = Damaged {
+        layout: l,
+        target,
+        call: Cell::new(0),
+    };
+    let mut trial = bins.slab_kicks(&route);
+    let mut serial = bins.held_kicks();
+    let mut total = 0;
+    for tick in 0..=bins.intervals() {
+        let mut m = masses;
+        m[0] += 0.01 * f64::from(tick);
+        m[2] -= 0.01 * f64::from(tick);
+        if inject && tick == 2 {
+            let previous = trial.retained_rows();
+            let bad = trial.evaluate(weights, geometry, &m, particles, 1.3, tick);
+            rejected(
+                l,
+                bad.is_err() && trial.retained_rows() == previous && route.call.get() == target + 1,
+            )?;
+            let mut changed = particles.to_vec();
+            if l.rank() == 1 {
+                let p = &particles[0];
+                changed[0] = ComovingParticle::from_canonical_momentum(
+                    p.id(),
+                    p.mass() * 2.,
+                    p.position(),
+                    p.canonical_momentum(),
+                )?;
+            }
+            rejected(
+                l,
+                trial
+                    .evaluate(weights, geometry, &m, &changed, 1.3, tick)
+                    .is_err(),
+            )?;
+        }
+        let expected = serial.evaluate(weights, geometry, &m, particles, 1.3, tick)?;
+        let got = trial.evaluate(weights, geometry, &m, particles, 1.3, tick)?;
+        total += got.solves;
+        let ok = trial.retained_rows() <= 2 * count
+            && got.solves == expected.solves
+            && bits(&got.weighted.gas, &expected.weighted.gas[cut.clone()])
+            && bits(
+                &got.weighted.particles,
+                &expected.weighted.particles[dark.clone()],
+            );
+        if l.sum_words([i64::from(!ok)]) != [0] {
+            return Err("held slab forces differ".into());
+        }
+    }
+    if total != 13 || l.sum_words([count as i64]) != [11] {
+        return Err("held source or target census".into());
+    }
+    let peak = l.maxima([trial.retained_rows() as f64]);
+    if l.rank() == 0 {
+        println!(
+            "HELD {} {total} {} {}",
+            l.ranks(),
+            peak[0],
+            usize::from(inject) * 3
+        );
+    }
+    Ok(())
+}
+
+fn gas(l: &MpiLayout<'_>, check_clocks: bool) -> Check<()> {
     let p = points(3)?;
     let local = slab_range(p.len(), l);
     let box3 = Domain3 {
@@ -202,6 +300,9 @@ fn gas(l: &MpiLayout<'_>) -> Check<()> {
             } else {
                 (&p[..], &p[local.clone()], local.clone())
             };
+            if name == "interlaced" && check_clocks {
+                held(l, &geometry, &map, all, m)?;
+            }
             let expected = map.forces(&geometry, &m, all, 1.3)?;
             let matches = |a: &cosmology::VolumeForces| {
                 bits(&a.gas, &expected.gas[own.clone()])
@@ -257,7 +358,12 @@ fn run(l: &MpiLayout<'_>, threads: usize) -> Check<()> {
         return Err("inactive PM team".into());
     }
     dark(l)?;
-    gas(l)?;
+    let clocks = std::env::args().nth(2);
+    l.agree(clocks.as_deref().unwrap_or("").as_bytes())?;
+    if clocks.as_deref().is_some_and(|s| s != "--held") {
+        return Err("expected --held".into());
+    }
+    gas(l, clocks.is_some())?;
     if l.rank() == 0 {
         println!("PASS {} {threads}", l.ranks());
     }

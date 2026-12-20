@@ -9,7 +9,7 @@ use super::interlace::{Pair, Shift, Transfer};
 
 pub use adjoint::FaceMomentum;
 pub use balance::{CicAnchor, CicBalance, CicOrigin, RemapReport};
-pub use clocks::{HeldVolumeKicks, VolumeKick, VolumeKickBins};
+pub use clocks::{HeldVolumeKicks, SlabKicks, VolumeKick, VolumeKickBins};
 
 use super::{ComovingParticle, Error, ParticleMesh, Vec3, allocate, positive};
 use moving_mesh::three_d::{Boundary3, GeometryEpoch3, ValidatedGeometry3};
@@ -283,13 +283,39 @@ impl VolumeCic<'_> {
         local: &[ComovingParticle],
         gravity: f64,
     ) -> Result<(VolumeForces, super::SlabWork), String> {
-        use super::slabs::{Sources, joined, slab_range};
+        use super::slabs::joined;
         layout.agree(b"pm-slab-volume-v1")?;
         joined(
             layout,
             self.validate(geometry, masses).map_err(|e| e.to_string()),
         )?;
+        self.slab_gather(
+            layout,
+            masses,
+            local,
+            local.iter().map(ComovingParticle::mass),
+            gravity,
+            &[],
+        )
+    }
+
+    // Only the clock code can zero inactive sources. Public inputs still
+    // require positive masses, and zeroed sources remain live targets.
+    fn slab_gather(
+        &self,
+        layout: &impl mhd_parallel::reduction::Reductions,
+        masses: &[f64],
+        local: &[ComovingParticle],
+        point_masses: impl ExactSizeIterator<Item = f64>,
+        gravity: f64,
+        clock: &[u8],
+    ) -> Result<(VolumeForces, super::SlabWork), String> {
+        use super::slabs::{Sources, joined, slab_range};
+        debug_assert_eq!(point_masses.len(), local.len());
         let mut header = mhd_io::Encoder::new();
+        if !clock.is_empty() {
+            header.bytes(clock);
+        }
         header.floats(&self.offset);
         header.boolean(self.interlaces_particles());
         header.usize(self.rows.len());
@@ -323,8 +349,8 @@ impl VolumeCic<'_> {
             gas: &gas,
             points: stencils
                 .iter()
-                .zip(local)
-                .map(|(r, p)| (r.as_slice(), p.mass()))
+                .zip(point_masses)
+                .map(|(r, m)| (r.as_slice(), m))
                 .collect(),
             transfer,
             volume: Some(volume),
