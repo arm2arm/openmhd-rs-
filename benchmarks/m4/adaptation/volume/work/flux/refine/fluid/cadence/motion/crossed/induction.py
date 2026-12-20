@@ -125,18 +125,19 @@ def compare_baseline(path, fields, maxima):
     near(endpoints, maxima[::2], "baseline diagnostics")
 
 
-def measure(case, raw, original=None, *, side=N, norms=False):
+def measure(case, raw, original=None, *, side=N, norms=False, subdivisions=1):
     motion, clock, force = case
     require(case in CASES, "registered control")
     require(side in (8, 16, 32) and (side == N or original is None), "induction resolution")
+    require(subdivisions in (1, 4) and (subdivisions == 1 or original is None), "induction clock")
     count_cells = side**3
     sites = coordinate(side)+.5/side
     rows = iter(raw.decode("ascii").splitlines())
-    if side != N:
+    if side != N or subdivisions != 1:
         require(next(rows).split() == ["GRID", str(side), "16", "8"], "wrong resolution")
     header = next(rows).split()
     require(header[:4] == ["INDUCTION", *case] and len(header) == 5
-            and float(header[-1]) == DT, "wrong case")
+            and float(header[-1]) == DT/subdivisions, "wrong case")
 
     def block(tag, prefix, count):
         q = []
@@ -152,15 +153,17 @@ def measure(case, raw, original=None, *, side=N, norms=False):
     exact_error = near(block("EXACT", [], 3), analytic, "manufactured field")
     counters, frames, fields = [], [], []
     for step in range(5):
-        if step:
+        for tick in range(subdivisions if step else 0):
+            number = (step-1)*subdivisions+tick+1
             close = next(rows).split()
-            require(close[:2] == ["CLOSE", str(step)] and len(close) == 7, "closing order")
+            require(close[:2] == ["CLOSE", str(number)] and len(close) == 7, "closing order")
             ticks, mixed, cells, opened = map(int, close[2:6])
             work = float(close[6])
             require((mixed, cells, opened) == (0 if clock == "fast" else 2*count_cells,
                     2*count_cells if clock == "fast" else 3*count_cells//2,
                     int(motion != "fixed")), "clock coverage")
-            require(ticks > 0 and np.isfinite(work) and (work == 0) == (force == "off"),
+            require(ticks == (2 if clock == "fast" else 4)
+                    and np.isfinite(work) and (work == 0) == (force == "off"),
                     "body force work")
             counters.append([ticks, mixed, cells, opened, work])
         q = block("CELL", [str(step)], 22)
@@ -214,7 +217,8 @@ if __name__ == "__main__":
     parser.add_argument("--original", type=Path)
     parser.add_argument("--side", type=int, choices=(8, 16, 32), default=N)
     parser.add_argument("--norms", action="store_true")
+    parser.add_argument("--subdivisions", type=int, choices=(1, 4), default=1)
     args = parser.parse_args()
     print(json.dumps(measure(tuple(args.case), args.trace.read_bytes(), args.original,
-                             side=args.side, norms=args.norms),
+                             side=args.side, norms=args.norms, subdivisions=args.subdivisions),
                      indent=2, allow_nan=False, sort_keys=True))

@@ -33,3 +33,23 @@ N MOTION CLOCK FORCE THREADS` and supply the resulting trace to
 the historical `induction` command and replay without the extra
 options retain their previous formats. Store CPU and memory
 allocation, exact revision and checksums with the Slurm results.
+
+## Separate common clock after the first rejection
+
+The original 8³ traces at `dac89646` matched all archived bytes in
+array 6361. At 16³ in array 6362, the six mixed cases and both
+fixed fast cases changed schedule at the first close in both
+repeats. Only the four moving fast cases retained their assigned
+work. Preserve those eight pairs of failures and stop their
+original 32³ chains. The remaining four pairs proceed separately.
+
+For a second experiment use `induction-grid-sub4` at **every**
+resolution, holding the particle and PM grids fixed. Use sixteen
+gravity intervals of width 1/2048, including two kicks per interval.
+The gas caps are 1/2048 and 1/4096, or 1/4096 everywhere for the
+fast controls. Retain the same end time 1/128. Require all sixteen
+closing reports, two gas ticks for fast or four for mixed, one plane
+selection per moving interval and the original positivity and
+conservation checks. Sample the full fields at multiples of 1/512
+as before. Pass `--subdivisions 4` to the reader. Compare resolutions
+only within one clock. Retain the independent 1e−10 magnetic limit.

@@ -22,6 +22,14 @@ class Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "gas site count"):
             geometry(SITES, 16)
 
+    def test_refinement_cannot_mix_physical_clocks(self):
+        case = ("fixed", "mixed", "off")
+        with self.assertRaisesRegex(ValueError, "wrong case"):
+            measure(case, b"GRID 8 16 8\nINDUCTION fixed mixed off 0.001953125\n",
+                    subdivisions=4)
+        with self.assertRaisesRegex(ValueError, "induction clock"):
+            measure(case, b"", subdivisions=2)
+
     def test_exact_field_has_independent_divergence(self):
         diagnostic, flux = exact()
         self.assertLess(flux, 1e-14)
