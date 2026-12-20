@@ -1,5 +1,6 @@
 """Synthetic tests for the trace map, objective and decision boundaries."""
 
+from hashlib import sha256
 import unittest
 
 import numpy as np
@@ -9,6 +10,7 @@ from joint import Operators, TOL
 from m2b_periodic_geometry import generators, irregular
 from m2c_reduce_localized_refinement import DIVERGENCES
 from run_witness import compare
+from verify_witness import load_trace
 
 
 class FullTrace(unittest.TestCase):
@@ -59,6 +61,15 @@ class FullTrace(unittest.TestCase):
         self.assertFalse(compare(row, initial, caps, .06)["witnessed"])
         row["rms"]["cell_ls"] = 1.
         self.assertFalse(compare(row, initial, caps, .01)["witnessed"])
+
+    def test_trace_integrity(self):
+        raw = bytes(24)
+        digest = sha256(raw).hexdigest()
+        self.assertEqual(load_trace(raw, digest, 1).shape, (1, 3))
+        with self.assertRaisesRegex(ValueError, "trace bytes"):
+            load_trace(raw[:-1] + b"x", digest, 1)
+        with self.assertRaisesRegex(ValueError, "trace bytes"):
+            load_trace(raw, digest, 2)
 
 
 if __name__ == "__main__":
