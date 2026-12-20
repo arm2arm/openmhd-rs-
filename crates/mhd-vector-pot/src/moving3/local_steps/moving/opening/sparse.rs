@@ -428,7 +428,7 @@ impl Local<'_> {
             width,
             clock: DyadicClock3::new(parent.time, width, 1.)?,
             tick: 0,
-            face_cursor: vec![0; schedule.faces.len()],
+            face_cursor: vec![0; staged.face_rows.len()],
             face_sample: (0..staged.face_rows.len())
                 .map(|j| FaceSample::at(&staged, j, 0))
                 .collect(),

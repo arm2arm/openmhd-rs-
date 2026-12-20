@@ -1192,6 +1192,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         }
                         eprintln!("COLUMNS {rank} {step} {sent} {received} {bytes}");
                     }
+                    let [total, stored] = p.face_clocks.ok_or("missing face clock census")?;
+                    if total != p.sweep_global || stored != p.sweep_faces {
+                        return Err("unmatched swept faces and timing records".into());
+                    }
+                    eprintln!("FACECLOCK {rank} {step} {total} {stored}");
                     if let Some(count) = p.reused_flux_jobs {
                         if !owner_slopes || count > p.sweep_global {
                             return Err("invalid reused producer count".into());
@@ -1370,6 +1375,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     let [n, here, kept, remote, sent] = layout
                         .and_then(|l| l.last_sparse_rows("moving-potential"))
                         .ok_or("missing potential delivery")?;
+                    if let Some([bytes, dense]) = layout.and_then(|l| l.last_potential_storage()) {
+                        eprintln!(
+                            "POTROUTE {rank} {step} {n} {here} {kept} {remote} {sent} {bytes} {dense}"
+                        );
+                    }
                     eprintln!("POTENTIAL {rank} {step} {n} {here} {kept} {remote} {sent}");
                 }
             }

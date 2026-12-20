@@ -4,6 +4,54 @@ use crate::dual_energy::DualEnergy;
 use moving_mesh::three_d::fit::SampleKey3;
 
 #[test]
+fn face_bin_census_matches_a_full_scan_including_periodic_images() {
+    let ticks = 16u32;
+    for bins in [[0u8, 1, 1, 0], [3, 2, 1, 0], [0, 0, 0, 0]] {
+        let finest = *bins.iter().max().unwrap();
+        let faces = vec![[0, 1], [1, 0], [1, 2], [2, 3], [3, 3], [0, 3], [2, 2]];
+        let mut counts = [0; MAX_BIN as usize + 1];
+        for &bin in &bins {
+            counts[usize::from(bin)] += 1;
+        }
+        let mut schedule = Schedule {
+            face_bins: FaceBins::new(&bins, &faces),
+            faces,
+            counts,
+            bins: bins.to_vec(),
+            finest,
+            shared_stages: false,
+        };
+        for shared in [false, true] {
+            schedule.shared_stages = shared && finest == 1;
+            for planes in [false, true] {
+                for tick in 1..=ticks {
+                    let mut expected = [0; 3];
+                    for &[l, r] in &schedule.faces {
+                        let stride = if planes {
+                            ticks >> finest
+                        } else {
+                            (ticks >> bins[l]).min(ticks >> bins[r])
+                        };
+                        assert_eq!(schedule.face_stride([l, r], ticks, planes), stride);
+                        let sample = if schedule.shared_stages && stride == ticks {
+                            3 * (ticks / 4)
+                        } else {
+                            stride / 2
+                        };
+                        if tick % stride == 0 {
+                            expected[0] += 1;
+                            expected[1] += usize::from(bins[l] != bins[r]);
+                        }
+                        expected[2] += usize::from(tick % stride == sample);
+                    }
+                    assert_eq!(schedule.face_counts(tick, ticks, planes), expected);
+                }
+            }
+        }
+    }
+}
+
+#[test]
 fn macro_cfl_limit_brackets_distinct_limits_within_the_bin_depth() {
     assert_eq!(macro_cfl_limit([0.26, 0.48].into_iter()), 0.37 * 0.875);
     assert_eq!(macro_cfl_limit([0.26, 0.26].into_iter()), 0.26 * 0.875);

@@ -75,6 +75,7 @@ enum Fault {
     Clip,
     Path,
     History,
+    Cursor,
     Writer,
     Field,
     Gas,
@@ -329,8 +330,20 @@ impl Layout for Check<'_> {
         F: Fn(usize) -> StdResult<[f64; N], String> + Send + Sync,
     {
         let mut rows = self.real.face_rows(stage, plan, compute)?;
-        if self.rank() == 0 && self.fault.get() == Fault::Face && stage == "moving-face" {
-            rows.pop_first();
+        if self.rank() == 0 {
+            match (self.fault.get(), stage) {
+                (Fault::Face, "moving-face") | (Fault::Potential, "moving-potential") => {
+                    rows.pop_first();
+                }
+                (Fault::OpeningPotential, "moving-potential") => {
+                    if let Some(i) = plan.recv().iter().flatten().min() {
+                        let row = rows.get_mut(i).ok_or("missing imported potential")?;
+                        row[2] = f64::from_bits(row[2].to_bits() ^ 1);
+                        self.fault.set(Fault::None);
+                    }
+                }
+                _ => (),
+            }
         }
         Ok(rows)
     }
@@ -622,6 +635,11 @@ impl Layout for Check<'_> {
                 | (Fault::Writer, "output-faces") => {
                     rows.pop_first();
                 }
+                (Fault::Cursor, "moving-history") => {
+                    if let Some(row) = rows.values_mut().next() {
+                        row[2] += 1.;
+                    }
+                }
                 (Fault::History, "moving-history") => {
                     if let Some(row) = rows.values_mut().next() {
                         row[N - 1] = f64::NAN;
@@ -710,6 +728,38 @@ fn check_face_routes(layout: &Check<'_>) -> Result<()> {
     layout.agree(&[u8::from(rejected)])?;
     if !rejected {
         return Err("failed to veto conflicting face signatures before work".into());
+    }
+    // Change the ordinals between a pair of senders and receivers on
+    // just one rank. Both local counts and aggregate counts still agree.
+    let requests = |conflict: bool| {
+        FaceRoutes::cell_masks(rank, size, &[0, 0], |word, masks| {
+            if word == 0 {
+                masks.copy_from_slice(if conflict { &[1, 2] } else { &[2, 1] });
+            }
+            Ok(())
+        })
+    };
+    let bad = requests(rank == 0)?;
+    let rejected = layout
+        .real
+        .face_rows("test-samples", &bad, |_| Ok([0.]))
+        .is_err()
+        && layout.real.work.get() == before;
+    layout.agree(&[u8::from(rejected)])?;
+    if !rejected {
+        return Err("failed to veto conflicting cell sample requests before work".into());
+    }
+    let retry = layout
+        .real
+        .face_rows("test-samples", &requests(false)?, |j| Ok([j as f64]))?;
+    let expected = match rank {
+        0 => HaloRows::from([(1, [1.])]),
+        1 => HaloRows::from([(0, [0.])]),
+        _ => HaloRows::new(),
+    };
+    layout.agree(&[u8::from(retry == expected)])?;
+    if retry != expected {
+        return Err("wrong remote sample result on retry".into());
     }
     let valid = route([0, 1])?;
     let failure = layout.real.face_rows("test-faces", &valid, |j| {
@@ -1536,11 +1586,13 @@ fn check(layout: &Check<'_>) -> Result<()> {
             return Err("different writer checkpoint after failure".into());
         }
     }
-    layout.fault.set(Fault::History);
-    let rejected = run.rebalance().is_err();
-    layout.agree(&[u8::from(rejected)])?;
-    if !rejected || run.checkpoint_bytes(&[])? != pending {
-        return Err("failed migration damaged the pending window".into());
+    for fault in [Fault::History, Fault::Cursor] {
+        layout.fault.set(fault);
+        let rejected = run.rebalance().is_err();
+        layout.agree(&[u8::from(rejected)])?;
+        if !rejected || run.checkpoint_bytes(&[])? != pending {
+            return Err("failed migration damaged the pending window".into());
+        }
     }
     layout.fault.set(Fault::None);
     run.rebalance()?;

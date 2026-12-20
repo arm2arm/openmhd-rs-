@@ -4,9 +4,9 @@
 use sha2::{Digest, Sha256};
 
 #[derive(Debug)]
-pub struct FaceRoutes {
+pub struct RowRoutes {
     rank: usize,
-    faces: usize,
+    count: usize,
     stamp: [u8; 32],
     local: Vec<usize>,
     keep: Vec<usize>,
@@ -14,7 +14,7 @@ pub struct FaceRoutes {
     recv: Vec<Vec<usize>>,
 }
 
-impl FaceRoutes {
+impl RowRoutes {
     /// Each row gives the flux rank and the two cell ranks. Two endpoints
     /// on the same rank subscribe once, including a periodic self-image.
     pub fn new(
@@ -27,7 +27,7 @@ impl FaceRoutes {
         }
         let mut routes = Self {
             rank,
-            faces: 0,
+            count: 0,
             stamp: [0; 32],
             local: Vec::new(),
             keep: Vec::new(),
@@ -41,7 +41,7 @@ impl FaceRoutes {
             if owner >= size || left >= size || right >= size {
                 return Err("face producer or cell rank outside communicator".into());
             }
-            routes.faces += 1;
+            routes.count += 1;
             for r in [owner, left, right] {
                 sum.update((r as u64).to_le_bytes());
             }
@@ -64,11 +64,73 @@ impl FaceRoutes {
         Ok(routes)
     }
 
+    /// One bit per receiver. Fill a single word of every row at a time,
+    /// visiting the rows in canonical order. A receiver can independently
+    /// derive the same incoming order as its sender. Agreement covers all
+    /// owners and all words, including those unrelated to the local rank.
+    pub fn cell_masks(
+        rank: usize,
+        size: usize,
+        owners: &[usize],
+        mut fill: impl FnMut(usize, &mut [u64]) -> Result<(), String>,
+    ) -> Result<Self, String> {
+        if rank >= size || owners.iter().any(|&r| r >= size) {
+            return Err("invalid cell sample rank".into());
+        }
+        let mut routes = Self {
+            rank,
+            count: owners.len(),
+            stamp: [0; 32],
+            local: Vec::new(),
+            keep: Vec::new(),
+            send: vec![Vec::new(); size],
+            recv: vec![Vec::new(); size],
+        };
+        let mut sum = Sha256::new();
+        sum.update(b"moving-cell-receivers-v1");
+        sum.update((size as u64).to_le_bytes());
+        sum.update((owners.len() as u64).to_le_bytes());
+        for (i, &owner) in owners.iter().enumerate() {
+            sum.update((owner as u64).to_le_bytes());
+            if owner == rank {
+                routes.local.push(i);
+            }
+        }
+        let mut masks = vec![0; owners.len()];
+        for word in 0..size.div_ceil(64) {
+            masks.fill(0);
+            fill(word, &mut masks)?;
+            let width = (size - word * 64).min(64);
+            for (i, (&owner, &mask)) in owners.iter().zip(&masks).enumerate() {
+                if width < 64 && mask >> width != 0 {
+                    return Err("cell sample subscriber outside communicator".into());
+                }
+                sum.update(mask.to_le_bytes());
+                if owner == rank {
+                    let mut bits = mask;
+                    while bits != 0 {
+                        let dst = word * 64 + bits.trailing_zeros() as usize;
+                        bits &= bits - 1;
+                        if dst == rank {
+                            routes.keep.push(i);
+                        } else {
+                            routes.send[dst].push(i);
+                        }
+                    }
+                } else if word == rank / 64 && mask & (1u64 << (rank % 64)) != 0 {
+                    routes.recv[owner].push(i);
+                }
+            }
+        }
+        routes.stamp = sum.finalize().into();
+        Ok(routes)
+    }
+
     pub fn rank(&self) -> usize {
         self.rank
     }
     pub fn count(&self) -> usize {
-        self.faces
+        self.count
     }
     pub fn signature(&self) -> &[u8; 32] {
         &self.stamp
@@ -105,7 +167,69 @@ impl FaceRoutes {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::halo::HaloPlan;
+    use crate::halo::{FaceRoutes, HaloPlan};
+
+    #[test]
+    fn sample_words_match_dense_routes_including_idle_ranks_and_a_partial_word() {
+        let owners = [64, 0, 1, 1, 64, 63];
+        let needs = [
+            (0, 0),
+            (0, 63),
+            (0, 64),
+            (0, 65),
+            (0, 65),
+            (2, 0),
+            (2, 1),
+            (3, 0),
+            (4, 63),
+            (5, 64),
+        ];
+        let dense = HaloPlan::new(owners.to_vec(), needs).unwrap();
+        let routes = |rank, extra| {
+            RowRoutes::cell_masks(rank, 67, &owners, |word, rows| {
+                assert!(rows.iter().all(|&bits| bits == 0));
+                for (i, r) in needs {
+                    if r / 64 == word {
+                        rows[i] |= 1u64 << (r % 64);
+                    }
+                }
+                if extra && word == 1 {
+                    rows[5] |= 2;
+                }
+                Ok(())
+            })
+            .unwrap()
+        };
+        let plans: Vec<_> = (0..67).map(|r| routes(r, false)).collect();
+        for (rank, p) in plans.iter().enumerate() {
+            assert_eq!(p.signature(), plans[0].signature());
+            let actual: Vec<_> = (0..owners.len()).filter(|&i| owners[i] == rank).collect();
+            assert_eq!(p.local(), actual);
+            let mut here = p.kept().to_vec();
+            for (r, other) in plans.iter().enumerate() {
+                assert_eq!(other.send()[rank], p.recv()[r]);
+                here.extend_from_slice(&p.recv()[r]);
+            }
+            here.sort_unstable();
+            let wanted: Vec<_> = (0..owners.len())
+                .filter(|&i| dense.wanted(i, rank))
+                .collect();
+            assert_eq!(here, wanted);
+        }
+        assert!(plans[66].local().is_empty() && plans[66].kept().is_empty());
+        assert_ne!(routes(66, true).signature(), plans[66].signature());
+        assert!(
+            RowRoutes::cell_masks(0, 65, &owners, |word, bits| {
+                if word == 1 {
+                    bits[1] = 2;
+                }
+                Ok(())
+            })
+            .is_err()
+        );
+        assert!(RowRoutes::cell_masks(0, 64, &owners, |_, _| Ok(())).is_err());
+        assert!(RowRoutes::cell_masks(0, 0, &[], |_, _| Ok(())).is_err());
+    }
 
     #[test]
     fn matches_global_routes_for_all_producers_and_both_endpoints() {

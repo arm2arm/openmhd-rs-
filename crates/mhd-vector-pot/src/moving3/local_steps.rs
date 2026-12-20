@@ -129,10 +129,31 @@ impl FaceSample {
     }
 }
 
+/// Immutable while the schedule is active. The common event reports
+/// global counts even on a rank that subscribes to no physical faces.
+#[derive(Clone, Debug, Default)]
+struct FaceBins {
+    // All faces, then the subset with different endpoint clocks.
+    counts: [[usize; 2]; MAX_BIN as usize + 1],
+}
+
+impl FaceBins {
+    fn new(bins: &[u8], faces: &[[usize; 2]]) -> Self {
+        let mut result = Self::default();
+        for &[l, r] in faces {
+            let bin = usize::from(bins[l].max(bins[r]));
+            result.counts[bin][0] += 1;
+            result.counts[bin][1] += usize::from(bins[l] != bins[r]);
+        }
+        result
+    }
+}
+
 #[derive(Clone, Debug)]
 struct Schedule {
     bins: Vec<u8>,
     faces: Vec<[usize; 2]>,
+    face_bins: FaceBins,
     counts: [usize; MAX_BIN as usize + 1],
     finest: u8,
     shared_stages: bool,
@@ -179,6 +200,7 @@ impl Schedule {
         }
         let finest = *bins.iter().max()?;
         Some(Self {
+            face_bins: FaceBins::new(&bins, &faces),
             bins,
             faces,
             counts,
@@ -199,6 +221,40 @@ impl Schedule {
         } else {
             stride / 2
         }
+    }
+
+    fn face_stride(&self, [l, r]: [usize; 2], ticks: u32, planes: bool) -> u32 {
+        // A plane shares its axial displacement. Opposing pressure forces
+        // use the fine quadrature even when both endpoint cells are slow.
+        ticks
+            >> if planes {
+                self.finest
+            } else {
+                self.bins[l].max(self.bins[r])
+            }
+    }
+
+    fn face_counts(&self, tick: u32, ticks: u32, planes: bool) -> [usize; 3] {
+        let mut result = [0; 3];
+        for (bin, &[all, mixed]) in self.face_bins.counts.iter().enumerate() {
+            if all == 0 {
+                continue;
+            }
+            let stride = ticks
+                >> if planes {
+                    usize::from(self.finest)
+                } else {
+                    bin
+                };
+            if tick % stride == 0 {
+                result[0] += all;
+                result[1] += mixed;
+            }
+            if tick % stride == self.sample_offset(stride, ticks) {
+                result[2] += all;
+            }
+        }
+        result
     }
 
     fn mixed(&self) -> bool {
@@ -233,6 +289,7 @@ struct Hierarchy {
     shocked: Vec<bool>,
     injected: f64,
     source_entropy: f64,
+    /// Parallel to face_sample, in the same canonical subscriber order.
     face_cursor: Vec<u32>,
     face_sample: Vec<FaceSample>,
     potential_rate: Vec<Vec3>,
@@ -536,7 +593,7 @@ impl Hierarchy {
                 width,
                 clock,
                 tick: 0,
-                face_cursor: vec![0; schedule.faces.len()],
+                face_cursor: vec![0; samples],
                 face_sample: (0..samples)
                     .map(|j| FaceSample::at(&sim.staged, j, 0))
                     .collect(),
@@ -655,7 +712,14 @@ impl Hierarchy {
             (None, None, _) => None,
             _ => return Err("inconsistent moving face routing".into()),
         };
-        let face_slot = |j| incident.map_or(Some(j), |set| set.slot(j));
+        let resident = incident.map_or(self.schedule.faces.len(), |set| set.ordinals.len());
+        let global_face = |s: usize| incident.map_or(s, |set| set.ordinals[s]);
+        if self.face_cursor.len() != resident || self.face_sample.len() != resident {
+            return Err("unmatched cursor and face sample coverage".into());
+        }
+        if let Some(p) = &mut work.profile {
+            p.face_clocks = Some([self.schedule.faces.len(), self.face_cursor.len()]);
+        }
         let time = self.clock.stage(tick)?.time_arg;
         let dt = self.clock.interval(self.tick, tick)?.step_arg;
         let owned_metric = planned
@@ -989,37 +1053,26 @@ impl Hierarchy {
         // the incident local endpoints have an address in the cell ledger.
         let slot = |i| local.map_or(Some(i), |m| m.slot[i]);
         let global = |s| local.map_or(s, |m| m.global[s]);
-        let mut committed_faces = 0;
-        let mut committed_mixed_faces = 0;
+        let planes = moving.as_ref().is_some_and(|p| p.synchronous_planes);
+        let [committed_faces, committed_mixed_faces, sampled_faces] =
+            self.schedule.face_counts(tick, ticks, planes);
         let mut sample_faces = Vec::new();
         let mut shadow_shocks = self.shocked.clone();
-        for (j, &owners) in self.schedule.faces.iter().enumerate() {
-            // Plane-constrained motion shares each axial displacement across
-            // an entire sheet. Opposing pressure forces on a uniform transverse
-            // line must have the same temporal quadrature even where its cell
-            // bins differ. Use the already computed fine midpoint fluxes in
-            // that chart only. Cells still consume their registers on their
-            // own clocks. Independent trajectories use the faster neighbour.
-            let stride = if moving.as_ref().is_some_and(|p| p.synchronous_planes) {
-                ticks >> self.schedule.finest
-            } else {
-                cell_stride(owners[0]).min(cell_stride(owners[1]))
-            };
+        // The global order restricted to this rank is the original posting
+        // order for every owned cell. The two sides use the same common flux.
+        for s in 0..resident {
+            let j = global_face(s);
+            let owners = self.schedule.faces[j];
+            let stride = self.schedule.face_stride(owners, ticks, planes);
             if tick % stride == 0 {
                 let width = self.elapsed(stride)?;
-                if let Some(s) = face_slot(j) {
-                    self.face_sample[s].post(
-                        owners.map(slot),
-                        (tick, stride, width),
-                        &mut self.face_cursor[j],
-                        &mut self.pending,
-                    )?;
-                } else {
-                    // Keep the global timing witness. Both the flux and
-                    // its integrated metric live on the subscribers.
-                    self.face_cursor[j] = tick;
-                }
-                if let (Some(path), Some(s)) = (moving.as_deref_mut(), face_slot(j)) {
+                self.face_sample[s].post(
+                    owners.map(slot),
+                    (tick, stride, width),
+                    &mut self.face_cursor[s],
+                    &mut self.pending,
+                )?;
+                if let Some(path) = moving.as_deref_mut() {
                     let (correction, volume) =
                         path.scatter(s, owners.map(slot), width, &mut self.pending, true);
                     if let Some(book) = transfers.as_deref_mut() {
@@ -1030,30 +1083,22 @@ impl Hierarchy {
                         book.entry(key).or_default().post(flux, volume)?;
                     }
                 }
-                if let Some(right) = face_slot(j).and_then(|s| self.face_sample[s].post_shock_right)
-                {
+                if let Some(right) = self.face_sample[s].post_shock_right {
                     self.shocked[owners[usize::from(right)]] = true;
                     shadow_shocks[owners[usize::from(right)]] = true;
                 }
-                committed_faces += 1;
-                committed_mixed_faces +=
-                    usize::from(self.schedule.bins[owners[0]] != self.schedule.bins[owners[1]]);
-            } else if let Some(right) =
-                face_slot(j).and_then(|s| self.face_sample[s].post_shock_right)
-            {
+            } else if let Some(right) = self.face_sample[s].post_shock_right {
                 shadow_shocks[owners[usize::from(right)]] = true;
             }
             if sample_due(stride) {
-                sample_faces.push(j);
+                sample_faces.push(s);
             }
         }
         let mut shadow_pending = self.pending.clone();
-        for (j, &owners) in self.schedule.faces.iter().enumerate() {
-            let elapsed = tick - self.face_cursor[j];
+        for (s, &cursor) in self.face_cursor.iter().enumerate() {
+            let elapsed = tick - cursor;
             if elapsed != 0 {
-                let Some(s) = face_slot(j) else {
-                    continue;
-                };
+                let owners = self.schedule.faces[global_face(s)];
                 self.face_sample[s].scatter(
                     owners.map(slot),
                     self.elapsed(elapsed)?,
@@ -1331,9 +1376,7 @@ impl Hierarchy {
         if let Some(r) = &mut route {
             r.screen = system.as_ref();
         }
-        if synchronized
-            && work.lloyd_close
-            && (!sync_rows || !sample_faces.is_empty() || projection_due)
+        if synchronized && work.lloyd_close && (!sync_rows || sampled_faces != 0 || projection_due)
         {
             return Err("invalid Lloyd synchronization schedule".into());
         }
@@ -1422,11 +1465,9 @@ impl Hierarchy {
             if !cfl {
                 return Err("MHD local common-time CFL exceeded".into());
             }
-            for &j in &sample_faces {
+            for &s in &sample_faces {
+                let j = global_face(s);
                 let [l, r] = self.schedule.faces[j];
-                let Some(s) = face_slot(j) else {
-                    continue;
-                };
                 if let Some(path) = moving.as_deref_mut() {
                     path.sample(rates, closed, j, s, stencil)?;
                 }
@@ -1524,7 +1565,7 @@ impl Hierarchy {
             sampled_faces: if shared && self.tick == 0 {
                 self.schedule.faces.len()
             } else {
-                sample_faces.len()
+                sampled_faces
             },
             riemann_solves: rates.as_ref().map_or(0, |r| r.riemann_solves),
             projections: usize::from(projection_due && !sparse_hydro) + usize::from(self.tick == 0),

@@ -53,17 +53,14 @@ impl Output {
             return Err("writer face coverage".into());
         }
         let records = if routed {
-            let mut fluxes = Vec::with_capacity(self.faces.len());
-            let mut measures = Vec::with_capacity(self.faces.len());
+            let mut records = history::Records::with_capacity(self.faces.len());
             for (j, (key, row)) in self.faces.into_iter().enumerate() {
                 if j != key {
                     return Err("misrouted writer face".into());
                 }
-                let (sample, measure) = history::decode(h, &t.metric, j, &row)?;
-                fluxes.push(sample);
-                measures.push(measure);
+                records.push(history::decode(h, &t.metric, j, &row)?);
             }
-            Some((fluxes, measures))
+            Some(records)
         } else {
             None
         };

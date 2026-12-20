@@ -16,6 +16,7 @@ python3 -B docs/paper/test_evidence.py -v
 python3 -B docs/paper/rounds.py
 python3 -B docs/paper/test_rounds.py -v
 python3 -B benchmarks/m3/peer-faces/test_faces.py -v
+python3 -B benchmarks/m3/incident-clocks/test_incident.py -v
 python3 -B benchmarks/m3/restart/test_restart.py -v
 python3 -B benchmarks/m4/moving-bins/owners/scaling/test_scaling.py -v
 ```
@@ -31,6 +32,7 @@ python3 -B docs/paper/evidence.py --from-git
 * The [restart analysis](../../benchmarks/m3/restart/replay.py) validates rank placement, trajectories, checkpoint bytes and the registered run matrix. Paper medians use the **resume** rank count within each replay mode. The [scaling analysis](../../benchmarks/m4/moving-bins/owners/scaling/README.md#reproduce-the-figure-and-verify-the-evidence) uses a separate moving-wave workload.
 * [rounds.py](rounds.py) checks the stored timing and work counters against the [six permutations](../../tests/reference/m3_swept_cover/f01c45d557/orders.py.txt) and [six pairs](../../tests/reference/m3_trajectory_halo/7ddb26ba78/orders.py.txt) used on REANA. It verifies all four allocation identities and the hashes of the order and case runners. Each trial retained the hashes of its final checkpoint and per-rank trace. The native reference files are shared with the existing M3 archives. The table compares modes in the same round before taking medians.
 * Run `python3 -B docs/paper/plot_rounds.py` to regenerate [Figure S2](paired-times.svg) from those same observations. The tests recompute each percentage from the maximum rank times and compare the entire SVG with the checked-in figure. Three contrasts share the same 36 runs. The fourth uses a separate 24 runs.
+* The [incident-clock replay](../../benchmarks/m3/incident-clocks/verify_incident.py) compares the face counts and magnetic delivery lists in Section 5.4 with the rank records, the original clock modes and serial checkpoints.
 * The paper check compares the rendered Markdown tables and the restart comparison in the abstract. A mismatch fails review. Archived plots retain their original generators and are linked from the [figure register](EVIDENCE_AUDIT_2026-12-17.md).
 
 ## Before journal submission
