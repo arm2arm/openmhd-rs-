@@ -57,3 +57,6 @@ controls supports further accuracy study. Preserve every increase in
 raw divergence as a limitation. Stop before any evolution. This test
 does not qualify a moving stencil, gauge invariance for sampled continuum
 gradients, a full period or a change to any acceptance criterion.
+
+The [eight measured openings](../../../tests/reference/m2c_oblique_wave/curl-control-20261220/README.md)
+include both the field improvements and the higher 8³ raw divergences.
