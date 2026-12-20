@@ -241,18 +241,38 @@ impl AdaptiveSteps3 {
     /// Merge cells strictly below lower and split cells strictly above upper.
     /// Use zero and positive infinity to disable the respective directions.
     pub fn adapt_mass(&mut self, lower: f64, upper: f64, limit: usize) -> Result<Vec<CellEdit3>> {
+        self.adapt_mass_coupled(lower, upper, limit, |_, _| Ok(()))
+            .map(|(edits, _)| edits)
+    }
+
+    /// Prepare a companion state (e.g. gravity weights) for the complete
+    /// batch before publishing any edits. The callback sees the untouched
+    /// parent and the final candidate and runs only for a nonempty batch.
+    /// An error preserves the gas, time ceilings, selection epoch and IDs.
+    /// The caller should only publish the returned companion on success.
+    pub fn adapt_mass_coupled<T>(
+        &mut self,
+        lower: f64,
+        upper: f64,
+        limit: usize,
+        prepare: impl FnOnce(&PeriodicMhd3, &PeriodicMhd3) -> Result<T>,
+    ) -> Result<(Vec<CellEdit3>, Option<T>)> {
         if !(lower >= 0. && lower < upper) {
             return Err("invalid mass hysteresis".into());
         }
-        self.adapt_with(limit, |_, s, _| {
-            if s.conserved[0] < lower {
-                CellAction3::Merge
-            } else if s.conserved[0] > upper {
-                CellAction3::Split
-            } else {
-                CellAction3::Keep
-            }
-        })
+        self.adapt_batch(
+            limit,
+            |_, s, _| {
+                if s.conserved[0] < lower {
+                    CellAction3::Merge
+                } else if s.conserved[0] > upper {
+                    CellAction3::Split
+                } else {
+                    CellAction3::Keep
+                }
+            },
+            prepare,
+        )
     }
 
     fn priority(&self, id: CellId) -> [u8; 32] {
@@ -272,6 +292,16 @@ impl AdaptiveSteps3 {
         limit: usize,
         select: impl Fn(&CellGeometry3, &CellState3, &mhd_core::Primitive) -> CellAction3,
     ) -> Result<Vec<CellEdit3>> {
+        self.adapt_batch(limit, select, |_, _| Ok(()))
+            .map(|(edits, _)| edits)
+    }
+
+    fn adapt_batch<T>(
+        &mut self,
+        limit: usize,
+        select: impl Fn(&CellGeometry3, &CellState3, &mhd_core::Primitive) -> CellAction3,
+        prepare: impl FnOnce(&PeriodicMhd3, &PeriodicMhd3) -> Result<T>,
+    ) -> Result<(Vec<CellEdit3>, Option<T>)> {
         if !self.is_synchronized() {
             return Err("cannot edit the mesh while a timestep is open".into());
         }
@@ -279,7 +309,7 @@ impl AdaptiveSteps3 {
             return Err("single-site adaptation cannot preserve a product of planes".into());
         }
         if limit == 0 {
-            return Ok(Vec::new());
+            return Ok((Vec::new(), None));
         }
         let round = self
             .round
@@ -355,7 +385,8 @@ impl AdaptiveSteps3 {
                 trial = Some(state);
             }
         }
-        if let Some(state) = trial {
+        let companion = if let Some(state) = trial {
+            let prepared = prepare(self.synchronized(), &state)?;
             self.inner.cell_caps = state
                 .geometry()
                 .cells()
@@ -363,10 +394,13 @@ impl AdaptiveSteps3 {
                 .map(|c| caps[&c.generator.id])
                 .collect();
             self.inner.parent = state.into();
-        }
+            Some(prepared)
+        } else {
+            None
+        };
         self.next = next;
         self.round = round;
-        Ok(edits)
+        Ok((edits, companion))
     }
 
     fn allocator_bytes(&self) -> Vec<u8> {
