@@ -54,3 +54,52 @@ solves across all five boundaries of the three-level held clock.
 Check rejection of differing softenings, bins and particle histories
 and one corrupted interior response. Require collective failure and
 an unchanged, recoverable clock. Stop if any prerequisite fails.
+
+## Results
+
+The new opt-in `ParticleMesh::treepm_volume_long` reuses the existing
+CIC split and checks the geometry before forming rows. The particle
+tree, unsplit gas assignment and finite-band defaults are unchanged.
+The held clock binds the softening as well as mesh size, origin and
+gravity. The PM filter alone cannot detect different softenings.
+
+At `845c2c86`, Slurm 7414 passed all three
+[Gaussian controls](../../../../crates/cosmology/src/mesh/volume/tests/treepm.rs),
+including the 32,767 nonzero signed modes, and all 56 cosmology tests.
+The release workspace passed 1,156 tests with 10 ignored. Build
+7426 at `e0cd508f` also passed 37 MPI tests. Both builds passed
+formatting and strict release Clippy.
+
+| Job | Ranks × workers | Max nodes per grid per rank | Retained force rows per rank, max | Wall seconds | Peak KiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 7433 | 1 × 1 | 32,768 | 22 | 2.993 | 157,628 |
+| 7434 | 3 × 2 | 11,264 | 8 | 3.165 | 164,096 |
+| 7435 | 4 × 1 | 8,192 | 6 | 2.836 | 164,560 |
+| 7436 | 9 × 1 | 4,096 | 4 | 3.649 | 169,604 |
+
+All multi-rank jobs used two nodes. Job 7437 checked the
+[receipts](treepm_long.json). The force and all 13 masked solves
+matched the serial outputs bit for bit. Each multi-rank run rejected
+a softening mismatch before entering the held-clock check. The last
+field on the `HELD` line counts the other three rejection checks.
+The interrupted tick retried successfully, including on ranks
+without targets. The first launch script had a shell quoting error
+before submission. After correcting that script, all four cases ran
+once. Time and RSS include startup, reference solves on each rank
+and rejection tests. These measurements do not establish scaling.
+
+## Reproduction
+
+Use Rust 1.85.1, the committed lockfiles and Open MPI 5.0.10.
+Run the serial controls first. Allocate a separate core per worker.
+Repeat the final command on separate allocations with the rank and
+worker counts from the table. The example uses its first argument
+for the Rayon team size.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+cargo test --release --locked -p cosmology --lib mesh::volume::tests::treepm
+cargo build --manifest-path apps/openmhd-mpi/Cargo.toml --release --locked --example pm-slabs
+exe=apps/openmhd-mpi/target/release/examples/pm-slabs
+RAYON_NUM_THREADS=2 mpiexec -n 3 "$exe" 2 --treepm-long
+```
