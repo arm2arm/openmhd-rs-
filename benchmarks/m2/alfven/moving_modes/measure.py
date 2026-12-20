@@ -84,9 +84,10 @@ def collect(directory, label, roots, history):
         with raw.open("rb") if raw.is_file() else gzip.open(path/"stdout.gz") as stream:
             snapshot = read_native(stream, signed, row[key]["step"])
         data = payload(snapshot, record)
-        if "boost_endpoints" in json.loads(review):
+        reviewed = json.loads(review)
+        if "boost_endpoints" in reviewed:
             cells = [line.decode() for line in data.splitlines() if line.startswith(b"CELL ")]
-            require(cells == json.loads(review)["boost_endpoints"][int(key == "after")],
+            require(cells == reviewed["boost_endpoints"][int(key == "after")],
                     "changed reviewed endpoint cells")
         snapshots.append(snapshot)
     with (directory/f"{label}.xz").open("xb") as writer:
@@ -103,7 +104,14 @@ def compare(actual, archived, path="root"):
         for a, b in zip(actual, archived):
             compare(a, b, path)
     elif isinstance(actual, float):
-        require(type(archived) is float and math.isclose(actual, archived, rel_tol=0., abs_tol=2e-12), path)
+        require(type(archived) is float and math.isfinite(archived), path)
+        delta = actual-archived
+        if path.endswith(".phase_radians"):
+            # The opening response lies on the negative real axis. The sign
+            # of its last quadrature bit can change the branch of atan2.
+            require(abs(archived) <= math.pi, path)
+            delta = math.remainder(delta, math.tau)
+        require(abs(delta) <= 2e-12, path)
     else:
         require(actual == archived and type(actual) == type(archived), path)
 

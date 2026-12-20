@@ -80,6 +80,12 @@ class Modes(unittest.TestCase):
             with self.assertRaises(ValueError):
                 compare({"x": [0.]}, other)
 
+    def test_phase_branch_cut(self):
+        compare({"phase_radians": math.pi}, {"phase_radians": -math.pi})
+        for value in (0., -math.pi+1.e-6, 3.*math.pi):
+            with self.assertRaises(ValueError):
+                compare({"phase_radians": math.pi}, {"phase_radians": value})
+
 
 if __name__ == "__main__":
     unittest.main()
