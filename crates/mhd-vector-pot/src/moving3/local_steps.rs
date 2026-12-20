@@ -740,7 +740,27 @@ impl Hierarchy {
                 transport,
                 Some((_, Delivery::Metric | Delivery::Assembly | Delivery::Clipped))
             );
-        if let Some(path) = moving.as_deref_mut() {
+        // Distributed cuts can retire rows or replace the derivative scope
+        // even at fixed sites. Keep their complete collective protocol.
+        let mut rebuild = moving.as_deref_mut();
+        if let Some(path) = rebuild
+            .as_deref_mut()
+            .filter(|_| ranks.is_none() && local.is_none())
+        {
+            let start = work.start();
+            let elapsed = self.elapsed(tick)?;
+            if work.compute(|| path.drift_if_stationary(sim, elapsed, dt))? {
+                let current = path.live()?;
+                work.finish(start, |p, t| {
+                    p.geometry = t;
+                    p.cells = current.support.geometry().cells().len();
+                    p.field_rows = p.cells;
+                    p.workers = parallel::team_size();
+                });
+                rebuild = None;
+            }
+        }
+        if let Some(path) = rebuild {
             let start = work.start();
             let elapsed = self.elapsed(tick)?;
             let origin = sim.origin()?;
@@ -1024,7 +1044,9 @@ impl Hierarchy {
             } else {
                 None
             };
-            let result = work.compute(|| path.drift(prepared?, dt, incident, distributed.as_ref()));
+            let result = work.compute(|| {
+                path.drift(Arc::new(prepared?), dt, incident, distributed.as_ref())
+            });
             if owned_metric || clipped {
                 // All owners must reach the same predictor or roll back.
                 agree(result.is_ok())?;
