@@ -201,6 +201,27 @@ impl PeriodicMhd3 {
     // The reader reconstructs these quantities at a new geometry epoch before
     // comparing them. Transient epoch numbers are intentionally absent.
     pub(super) fn derived_witness(&self) -> [u8; 32] {
+        let mut w = self.witness_header();
+        for i in 0..self.closure.b.len() {
+            self.write_witness_cell(&mut w, i);
+        }
+        for (&key, flux) in &self.staged.face_flux {
+            Self::write_witness_flux(&mut w, key, flux);
+        }
+        mhd_io::digest(&[&w.finish()])
+    }
+
+    // At a Lloyd close the writer has the ordered cells but receives the
+    // faces in intervals. Keep the dense reader above as a separate check.
+    pub(super) fn start_flux_witness(&self) -> mhd_io::RowDigest {
+        let mut rows = mhd_io::RowDigest::new(&[&self.witness_header().finish()]);
+        for i in 0..self.closure.b.len() {
+            rows.append(|w| self.write_witness_cell(w, i));
+        }
+        rows
+    }
+
+    fn witness_header(&self) -> Encoder {
         let mut w = Encoder::new();
         match self.methods.face {
             FaceReconstruction3::LimitedLinearResolvedFaces => {
@@ -245,24 +266,26 @@ impl PeriodicMhd3 {
         w.usize(self.closure.auxiliary.intervals());
         w.floats(&self.closure.bulk);
         w.float(self.staged.timestep_limit);
-        for (i, b) in self.closure.b.iter().enumerate() {
-            w.floats(b);
-            w.floats(&self.staged.raw[i]);
-            w.float(self.staged.chi[i]);
-            w.floats(&self.staged.defect[i]);
+        w
+    }
+
+    fn write_witness_cell(&self, w: &mut Encoder, i: usize) {
+        w.floats(&self.closure.b[i]);
+        w.floats(&self.staged.raw[i]);
+        w.float(self.staged.chi[i]);
+        w.floats(&self.staged.defect[i]);
+    }
+
+    pub(super) fn write_witness_flux(w: &mut Encoder, key: FaceKey3, flux: &[f64; 8]) {
+        let FaceKey3::Interior { lo, hi, hi_image } = key else {
+            unreachable!("periodic face")
+        };
+        for id in [lo, hi] {
+            w.u64(id.entity().namespace());
+            w.u64(id.entity().counter());
         }
-        for (key, v) in &self.staged.face_flux {
-            let FaceKey3::Interior { lo, hi, hi_image } = key else {
-                unreachable!("periodic face")
-            };
-            for id in [lo, hi] {
-                w.u64(id.entity().namespace());
-                w.u64(id.entity().counter());
-            }
-            put_image(&mut w, *hi_image);
-            w.floats(v);
-        }
-        mhd_io::digest(&[&w.finish()])
+        put_image(w, hi_image);
+        w.floats(flux);
     }
 
     /// Save the last accepted state and opaque caller metadata. The SHA-256

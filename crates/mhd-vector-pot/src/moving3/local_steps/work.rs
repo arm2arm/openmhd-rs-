@@ -40,6 +40,9 @@ pub struct MovingProfile3 {
     /// Canonical fluxes contributed, received from other ranks, global
     /// face count, and incoming sealed block bytes at a Lloyd close.
     pub close_fluxes: Option<[usize; 4]>,
+    /// Lloyd witness rounds, largest number of flux rows and peak sealed
+    /// packet bytes in one round. The writer includes its own local packet.
+    pub close_flux_blocks: Option<[usize; 3]>,
     /// Owned rate rows, rows assembled here, global cells, incoming sealed
     /// rate bytes and incoming summary bytes, excluding transport framing.
     pub close_rates: Option<[usize; 5]>,
