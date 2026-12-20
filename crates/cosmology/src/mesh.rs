@@ -1,4 +1,5 @@
 mod energy;
+mod interlace;
 mod volume;
 use crate::{
     ComovingParticle, Error, Multipole, ShortForces, Vec3, finite_vector, positive,
@@ -280,7 +281,7 @@ impl ParticleMesh {
             &stencils,
             particles.iter().map(ComovingParticle::mass),
             gravitational_constant,
-            self.split.as_ref().map(|s| s.filter.as_slice()),
+            interlace::Transfer::single(self.split.as_ref().map(|s| s.filter.as_slice())),
         )
     }
 
@@ -291,7 +292,7 @@ impl ParticleMesh {
         stencils: &[S],
         masses: impl Iterator<Item = f64>,
         gravitational_constant: f64,
-        filter: Option<&[f64]>,
+        transfer: interlace::Transfer<'_>,
     ) -> Result<Vec<Vec3>, Error> {
         let volume = self.box_length.powi(3);
         let coefficient = positive(
@@ -300,12 +301,15 @@ impl ParticleMesh {
         )?;
         let zero = Complex64::new(0.0, 0.0);
         let mut mass = allocate(self.cells, zero)?;
-        for (m, stencil) in masses.zip(stencils) {
-            for &(index, weight) in stencil.as_ref() {
-                mass[index].re += m * weight;
-            }
+        let extra = |i: usize| {
+            let pair = transfer.pair.as_ref()?;
+            let j = i.checked_sub(stencils.len() - pair.points.len())?;
+            pair.points.get(j)
+        };
+        for (i, (m, stencil)) in masses.zip(stencils).enumerate() {
+            interlace::deposit(&mut mass, m, stencil.as_ref(), extra(i));
         }
-        if mass.iter().any(|m| !m.re.is_finite()) {
+        if mass.iter().any(|m| !m.re.is_finite() || !m.im.is_finite()) {
             return Err(Error::Nonrepresentable("deposited mesh mass"));
         }
 
@@ -328,7 +332,10 @@ impl ParticleMesh {
             return Err(Error::Nonrepresentable("mesh mass spectrum"));
         }
         mass[0] = zero;
-        if let Some(weights) = filter {
+        if let Some(pair) = &transfer.pair {
+            pair.shift.combine(&mut mass);
+        }
+        if let Some(weights) = transfer.filter {
             apply_filter(self.side, weights, &mut mass);
         }
 
@@ -337,6 +344,9 @@ impl ParticleMesh {
         let dimensions = if self.planar { 2 } else { 3 };
         for axis in 0..dimensions {
             self.spectral_force(&mass, &mut work, axis, coefficient);
+            if let Some(pair) = &transfer.pair {
+                pair.shift.pack(&mut work);
+            }
             transform(
                 self.side,
                 self.inverse.as_ref(),
@@ -347,15 +357,21 @@ impl ParticleMesh {
             );
             // Gather while this inverse transform is still in the work buffer.
             // Every particle component sees its stencil in the same order.
-            let gather = |(force, stencil): (&mut Vec3, &S)| {
-                for &(index, weight) in stencil.as_ref() {
-                    force[axis] += weight * work[index].re;
-                }
+            let gather = |(i, (force, stencil)): (usize, (&mut Vec3, &S))| {
+                force[axis] = interlace::gather(&work, stencil.as_ref(), extra(i));
             };
             if mhd_parallel::team_size() > 1 {
-                long_range.par_iter_mut().zip(stencils).for_each(gather);
+                long_range
+                    .par_iter_mut()
+                    .zip(stencils)
+                    .enumerate()
+                    .for_each(gather);
             } else {
-                long_range.iter_mut().zip(stencils).for_each(gather);
+                long_range
+                    .iter_mut()
+                    .zip(stencils)
+                    .enumerate()
+                    .for_each(gather);
             }
         }
 

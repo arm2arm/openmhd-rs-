@@ -53,7 +53,9 @@ total unfiltered force accuracy, collapse or expansion.
 ## Measurements on 20 December 2026
 
 At solver revision `76b497b565` each of four trajectories produced
-the same trace and checkpoint on one and four workers. Independent
+the same trace and checkpoint with one and four CPUs allocated.
+Both used the serial driver. The worker-count target above remained
+untested because the example did not enter a Rayon team. Independent
 analysis checked 19 pairs of force evaluations. The single-block 8³
 comparison duplicates the first close of the sixteen-block series.
 The archived FIT and DENSITY rows agree byte for byte with the

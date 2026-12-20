@@ -3,6 +3,7 @@
 //! It need not equal the position derivative of this assignment energy.
 use super::{
     Assignment, ComovingParticle, Complex64, Error, PI, ParticleMesh, Vec3, allocate, apply_filter,
+    interlace::{self, Transfer},
     positive, transform,
 };
 
@@ -35,7 +36,7 @@ impl ParticleMesh {
         if self.planar {
             return Err(Error::Invalid("3D potential energy requires a 3D mesh"));
         }
-        let filter = self.split.as_ref().map(|s| s.filter.as_slice());
+        let filter = Transfer::single(self.split.as_ref().map(|s| s.filter.as_slice()));
         let (energy, _) = match self.assignment {
             Assignment::Cic => {
                 self.energy_with(points, gravity, |x| self.stencil(x), &[], &[], filter)
@@ -54,7 +55,7 @@ impl ParticleMesh {
         stencil: impl Fn(Vec3) -> [(usize, f64); N] + Sync + Send,
         gas: &[Vec<(usize, f64)>],
         masses: &[f64],
-        filter: Option<&[f64]>,
+        transfer: Transfer<'_>,
     ) -> Result<(MeshEnergy, Vec<f64>), Error> {
         let n = self.side;
         let scale = positive(
@@ -70,10 +71,9 @@ impl ParticleMesh {
                 spectrum[j].re += m * w;
             }
         }
-        for p in points {
-            for (j, w) in stencil(p.position()) {
-                spectrum[j].re += p.mass() * w;
-            }
+        let extra = |i: usize| transfer.pair.as_ref().map(|pair| &pair.points[i]);
+        for (i, p) in points.iter().enumerate() {
+            interlace::deposit(&mut spectrum, p.mass(), &stencil(p.position()), extra(i));
         }
         for (i, k) in kernel.iter_mut().enumerate().skip(1) {
             let square = coords(i)
@@ -82,7 +82,7 @@ impl ParticleMesh {
                 .sum::<f64>();
             k.re = -scale / square;
         }
-        if let Some(weights) = filter {
+        if let Some(weights) = transfer.filter {
             apply_filter(n, weights, &mut kernel);
         }
         let mut scratch = allocate(
@@ -102,6 +102,9 @@ impl ParticleMesh {
             &mut scratch,
             &mut tile,
         );
+        if let Some(pair) = &transfer.pair {
+            pair.shift.combine(&mut spectrum);
+        }
         let deposited = 0.5
             * spectrum
                 .iter()
@@ -110,6 +113,10 @@ impl ParticleMesh {
                 .sum::<f64>();
         for (m, k) in spectrum.iter_mut().zip(&kernel) {
             *m *= k.re;
+        }
+        if let Some(pair) = &transfer.pair {
+            pair.shift.pack(&mut spectrum);
+            pair.shift.pack(&mut kernel);
         }
         transform(
             n,
@@ -132,17 +139,27 @@ impl ParticleMesh {
         let terms = mhd_parallel::map(points.len(), |i| {
             let p = &points[i];
             let weights = stencil(p.position());
-            let full = weights
-                .iter()
-                .map(|&(j, w)| w * spectrum[j].re)
-                .sum::<f64>();
+            let full = interlace::gather(&spectrum, &weights, extra(i));
             let nodes = weights.map(|(j, w)| (coords(j), w));
-            let mut u = 0.;
-            for &(a, x) in &nodes {
-                for &(b, y) in &nodes {
-                    let [j, k, l] = std::array::from_fn(|q| (a[q] + n - b[q]) % n);
-                    u += x * y * kernel[j + n * (k + n * l)].re;
-                }
+            let product =
+                |target: &[([usize; 3], f64)], source: &[([usize; 3], f64)], shifted: bool| {
+                    let mut u = 0.;
+                    for &(a, x) in target {
+                        for &(b, y) in source {
+                            let [j, k, l] = std::array::from_fn(|q| (a[q] + n - b[q]) % n);
+                            let z = kernel[j + n * (k + n * l)];
+                            u += x * y * if shifted { z.im } else { z.re };
+                        }
+                    }
+                    u
+                };
+            let mut u = product(&nodes, &nodes, false);
+            if let Some(row) = extra(i) {
+                // Both same-grid products use the real kernel. The cross
+                // terms are transposes, evaluated once at lag a - b + d.
+                let other = row.map(|(j, w)| (coords(j), w));
+                u = 0.25
+                    * (u + product(&other, &other, false) + 2. * product(&other, &nodes, true));
             }
             let own = p.mass() * u;
             (0.5 * p.mass() * own, full - own)

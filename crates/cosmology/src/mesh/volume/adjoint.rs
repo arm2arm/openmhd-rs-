@@ -2,7 +2,11 @@
 //! The momentum on the right of that identity is an arbitrary test field.
 //! Neither interpolant assumes it is the full moving-face Riemann flux.
 use super::{ComovingParticle, Error, ValidatedGeometry3, Vec3, VolumeCic, VolumeForces, positive};
-use crate::mesh::{Complex64, allocate, transform};
+use crate::mesh::{
+    Complex64, allocate,
+    interlace::{self, Transfer},
+    transform,
+};
 use moving_mesh::three_d::{
     fit::FitOrder3,
     operator_mesh::{MeshFit3, OperatorMesh3},
@@ -112,13 +116,28 @@ impl VolumeCic<'_> {
         let points = mhd_parallel::map(particles.len(), |i| {
             self.point_stencil(particles[i].position())
         });
-        let phi = self.convolve(&points, |i| particles[i].mass(), &self.rows, gravity)?;
+        let transfer = self.transfer(particles);
+        let phi = self.convolve(
+            &points,
+            |i| particles[i].mass(),
+            &self.rows,
+            gravity,
+            &transfer,
+            true,
+        )?;
         let (gas, charge) = face_pair(&mesh, masses, &phi, rule)?;
         // Reuse a single transform at a time to keep memory independent
         // of the number of workers. FFT lines and target gathers use Rayon.
         let mut particles = allocate(points.len(), [0.; 3])?;
         for k in 0..3 {
-            let field = self.convolve(&self.rows, |i| charge[i][k], &points, gravity)?;
+            let field = self.convolve(
+                &self.rows,
+                |i| charge[i][k],
+                &points,
+                gravity,
+                &transfer,
+                false,
+            )?;
             for (p, x) in particles.iter_mut().zip(field) {
                 p[k] = x;
             }
@@ -134,6 +153,8 @@ impl VolumeCic<'_> {
         weight: impl Fn(usize) -> f64,
         target: &[T],
         gravity: f64,
+        transfer: &Transfer<'_>,
+        from_particles: bool,
     ) -> Result<Vec<f64>, Error> {
         let pm = self.mesh;
         let n = pm.side;
@@ -143,11 +164,10 @@ impl VolumeCic<'_> {
         )?;
         let zero = Complex64::new(0., 0.);
         let mut grid = allocate(pm.cells, zero)?;
+        let extra = |i: usize| transfer.pair.as_ref().map(|p| &p.points[i]);
         for (i, row) in source.iter().enumerate() {
-            let q = weight(i);
-            for &(j, w) in row.as_ref() {
-                grid[j].re += q * w;
-            }
+            let shifted = if from_particles { extra(i) } else { None };
+            interlace::deposit(&mut grid, weight(i), row.as_ref(), shifted);
         }
         let mut scratch = allocate(
             pm.forward
@@ -166,7 +186,12 @@ impl VolumeCic<'_> {
             &mut tile,
         );
         grid[0] = zero;
-        if let Some(filter) = self.filter() {
+        if from_particles {
+            if let Some(pair) = &transfer.pair {
+                pair.shift.combine(&mut grid);
+            }
+        }
+        if let Some(filter) = transfer.filter {
             crate::mesh::apply_filter(n, filter, &mut grid);
         }
         for (i, z) in grid.iter_mut().enumerate().skip(1) {
@@ -175,6 +200,11 @@ impl VolumeCic<'_> {
                 .map(|k| pm.wave_numbers[k].powi(2))
                 .sum::<f64>();
             *z *= -scale / k2;
+        }
+        if !from_particles {
+            if let Some(pair) = &transfer.pair {
+                pair.shift.pack(&mut grid);
+            }
         }
         transform(
             n,
@@ -185,11 +215,8 @@ impl VolumeCic<'_> {
             &mut tile,
         );
         let values = mhd_parallel::map(target.len(), |i| {
-            target[i]
-                .as_ref()
-                .iter()
-                .map(|&(j, w)| w * grid[j].re)
-                .sum::<f64>()
+            let shifted = if from_particles { None } else { extra(i) };
+            interlace::gather(&grid, target[i].as_ref(), shifted)
         });
         if values.iter().any(|v| !v.is_finite()) {
             return Err(Error::Nonrepresentable("cross potential"));

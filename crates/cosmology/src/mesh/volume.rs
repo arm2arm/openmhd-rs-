@@ -5,6 +5,7 @@ mod adjoint;
 mod balance;
 mod clocks;
 mod integrate;
+use super::interlace::{Pair, Shift, Transfer};
 
 pub use adjoint::FaceMomentum;
 pub use balance::{CicAnchor, CicBalance, CicOrigin, RemapReport};
@@ -27,6 +28,7 @@ struct Band {
     limit: usize,
     window: CicWindow,
     filter: Vec<f64>,
+    shift: Option<Shift>,
 }
 
 /// Sparse assignment in geometry order. Remake after every motion or edit.
@@ -150,7 +152,16 @@ impl VolumeCic<'_> {
     /// Optional compensation inverts the two CIC hats in the principal
     /// band. Aliases and distortions from transported weights remain.
     /// No short-range contribution is supplied by this diagnostic.
-    pub fn with_band(mut self, limit: usize, window: CicWindow) -> Result<Self, Error> {
+    pub fn with_band(self, limit: usize, window: CicWindow) -> Result<Self, Error> {
+        self.configure_band(limit, window, false)
+    }
+
+    fn configure_band(
+        mut self,
+        limit: usize,
+        window: CicWindow,
+        interlaced: bool,
+    ) -> Result<Self, Error> {
         let n = self.mesh.side;
         if limit == 0 || limit > (n - 1) / 2 {
             return Err(Error::Invalid("volume CIC mode bound"));
@@ -170,6 +181,11 @@ impl VolumeCic<'_> {
             limit,
             window,
             filter,
+            shift: if interlaced {
+                Some(Shift::new(n, limit)?)
+            } else {
+                None
+            },
         });
         Ok(self)
     }
@@ -179,8 +195,39 @@ impl VolumeCic<'_> {
         self.band.as_ref().map(|b| (b.limit, b.window))
     }
 
-    fn filter(&self) -> Option<&[f64]> {
-        self.band.as_ref().map(|b| b.filter.as_slice())
+    /// Compensate a finite band and average particle CIC rows at the base
+    /// origin and at the body-diagonal half-cell shift. Gas rows stay fixed.
+    /// Calling `with_band` again returns to the single lattice.
+    pub fn with_interlaced_band(self, limit: usize) -> Result<Self, Error> {
+        self.configure_band(limit, CicWindow::Compensated, true)
+    }
+
+    pub fn interlaces_particles(&self) -> bool {
+        self.band.as_ref().is_some_and(|b| b.shift.is_some())
+    }
+
+    fn transfer(&self, particles: &[ComovingParticle]) -> Transfer<'_> {
+        let Some(band) = &self.band else {
+            return Transfer::single(None);
+        };
+        let pair = band
+            .shift
+            .as_ref()
+            .filter(|_| !particles.is_empty())
+            .map(|shift| {
+                let points = mhd_parallel::map(particles.len(), |i| {
+                    let x = particles[i].position();
+                    self.mesh.stencil(std::array::from_fn(|k| {
+                        crate::wrap(x[k] - self.offset[k], self.mesh.box_length)
+                            - 0.5 * self.mesh.cell_width
+                    }))
+                });
+                Pair { shift, points }
+            });
+        Transfer {
+            filter: Some(&band.filter),
+            pair,
+        }
     }
 
     fn point_stencil(&self, x: Vec3) -> [(usize, f64); 8] {
@@ -207,7 +254,7 @@ impl VolumeCic<'_> {
     }
 
     /// The gas receives the transpose gather of the same weights that
-    /// deposited its mass. Dark matter still uses its ordinary eight nodes.
+    /// deposited its mass. Dark matter uses eight nodes on each chosen grid.
     pub fn forces(
         &self,
         geometry: &ValidatedGeometry3,
@@ -243,7 +290,7 @@ impl VolumeCic<'_> {
         let m = masses.iter().copied().chain(point_masses);
         let mut gas = self
             .mesh
-            .assigned_forces(&rows, m, gravity, self.filter())?;
+            .assigned_forces(&rows, m, gravity, self.transfer(particles))?;
         if gas.iter().flatten().any(|g| !g.is_finite()) {
             return Err(Error::Nonrepresentable("volume CIC acceleration"));
         }
@@ -278,7 +325,7 @@ impl VolumeCic<'_> {
             |x| self.point_stencil(x),
             &self.rows,
             &zero,
-            self.filter(),
+            self.transfer(particles),
         )?;
         let gas_particle: f64 = masses.iter().zip(on_gas).map(|(m, phi)| m * phi).sum();
         if !gas_particle.is_finite() {
@@ -309,7 +356,7 @@ impl VolumeCic<'_> {
             |x| self.point_stencil(x),
             &self.rows,
             masses,
-            self.filter(),
+            self.transfer(particles),
         )?;
         Ok(VolumeEnergy {
             deposited: e.deposited,

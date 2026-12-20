@@ -92,6 +92,7 @@ fn held_kicks_reject_band_changes_without_consuming_the_tick() {
     for wrong in [
         original(),
         band(1, CicWindow::Raw),
+        original().with_interlaced_band(1).unwrap(),
         band(2, CicWindow::Compensated),
     ] {
         assert!(history.evaluate(&wrong, &g, &m, &points, 1., 1).is_err());

@@ -35,6 +35,13 @@ def configuration(group, name):
     return law, clock, stop, max(1, ranks), nodes, threads, dependencies
 
 
+def driver_mode(tasks, threads):
+    """Only numeric modes enter MPI. A standalone Rayon team must be explicit."""
+    if tasks > 1:
+        return str(threads)
+    return "serial" if threads == 1 else f"rayon-{threads}"
+
+
 def run(root, group, name):
     law, clock, stop, tasks, nodes, threads, _ = configuration(group, name)
     folder = root/group
@@ -64,7 +71,7 @@ def run(root, group, name):
                 f"--cpus-per-task={threads}"]
     if tasks > 1:
         launcher.append("--mpi="+os.environ.get("OPENMHD_SLURM_MPI", "pmix_v4"))
-    mode = str(threads) if tasks > 1 else "serial"
+    mode = driver_mode(tasks, threads)
     command = [*launcher, driver, mode, source, f"owner-density-{law}-{clock}-{stop}", "result"]
     with (out/"log").open("xb") as log, (out/"err").open("xb") as err:
         subprocess.run(command, cwd=out, env=env, stdout=log, stderr=err, check=True)

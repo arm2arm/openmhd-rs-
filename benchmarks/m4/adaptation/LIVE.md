@@ -31,7 +31,12 @@ forces** over their own dyadic intervals.
 
 Build the release example with Rust 1.85.1. Use the same executable
 throughout each serial, MPI and changed-rank checkpoint comparison.
-Run `adaptive-mpi serial|THREADS new|STATE owner-density-LAW-CLOCK-STOP OUTPUT`.
+Run `adaptive-mpi serial|rayon-N|THREADS new|STATE owner-density-LAW-CLOCK-STOP OUTPUT`.
+For one process use `serial` or `rayon-N` with the desired team size N.
+The numeric THREADS argument initializes MPI. The earlier serial runs in
+this archive remained serial regardless of their CPU allocation. Setting
+`RAYON_NUM_THREADS` does not put the driver inside a team. Keep their
+repeatability and MPI evidence separate from worker-count validation.
 The original law omits `LAW-`. Use `quarter` for uncorrected and
 `live8` for transported 8³. Clocks are `mixed` and `fine`. Stops
 are `one`, `half` and `end` for 1, 8 and 16 complete blocks.
