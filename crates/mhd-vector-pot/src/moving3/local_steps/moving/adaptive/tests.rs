@@ -156,6 +156,49 @@ fn owner_kdk_block_reuses_fields_and_restores_the_post_split_parent() -> Result<
 }
 
 #[test]
+fn local_lloyd_gravity_retries_after_the_last_force_and_matches_serial() -> Result<()> {
+    let layout = parallel::layout::LocalLayout(std::num::NonZeroUsize::new(2).unwrap());
+    let mut solver = fixture(4, false, false)?;
+    solver.motion = MeshMotion3::Fluid(LloydConfig3 {
+        iterations: 1,
+        sound_speed_fraction: Some(0.1),
+    });
+    let mut gas = AdaptiveSteps3::new(solver, 12, 7)?;
+    assert_eq!(gas.adapt_with(1, split(0))?.len(), 1);
+    let start = gas.checkpoint_bytes(b"edited")?;
+    let (mut reference, _) = AdaptiveSteps3::from_checkpoint(&start)?;
+    let force = |s: &PeriodicMhd3, tick: u32| -> Result<Vec<Vec3>> {
+        assert_eq!(s.time(), f64::from(tick) * DT);
+        Ok(vec![[0.25, s.time(), -0.5]; s.cells().len()])
+    };
+    let rejected = gas.advance_kdk_block_with_local_geometry(DT, 0, &layout, true, |s, i| {
+        if i == 1 {
+            return Err("unavailable closing force".into());
+        }
+        force(s, i)
+    });
+    assert!(rejected.unwrap_err().to_string().contains("closing force"));
+    assert_eq!(gas.checkpoint_bytes(b"edited")?, start);
+    let expected = reference.advance_kdk_block(DT, 0, force)?;
+    let reports = gas.advance_kdk_block_with_local_geometry(DT, 0, &layout, true, force)?;
+    assert_eq!(reports.len(), 1);
+    assert_eq!(reports[0].opening, expected[0].opening);
+    assert_eq!(reports[0].closing, expected[0].closing);
+    assert!(
+        reports[0]
+            .events
+            .iter()
+            .map(|e| &e.tick)
+            .eq(expected[0].events.iter())
+    );
+    assert_eq!(
+        gas.checkpoint_bytes(b"edited")?,
+        reference.checkpoint_bytes(b"edited")?
+    );
+    Ok(())
+}
+
+#[test]
 fn plane_path_matches_post_kick_reference_and_restart() -> Result<()> {
     let motion = MeshMotion3::Planes(LloydConfig3 {
         iterations: 1,

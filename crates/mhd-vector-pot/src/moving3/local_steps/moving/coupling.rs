@@ -298,10 +298,41 @@ impl MovingSteps3 {
         migrate: bool,
         force: impl FnMut(&PeriodicMhd3, u32) -> Result<Vec<Vec3>>,
     ) -> Result<Vec<MovingKdk3<OwnerTick3>>> {
+        self.owner_gravity_block(width, depth, layout, migrate, false, force)
+    }
+
+    /// Use the same block and migration schedule with owner-local Lloyd
+    /// iterations, path proofs and drift clipping. The synchronized gas and
+    /// accepted geometry are still shared. Select the same path on every rank.
+    pub fn advance_kdk_block_with_local_geometry<L: parallel::layout::Layout>(
+        &mut self,
+        width: f64,
+        depth: u8,
+        layout: &L,
+        migrate: bool,
+        force: impl FnMut(&PeriodicMhd3, u32) -> Result<Vec<Vec3>>,
+    ) -> Result<Vec<MovingKdk3<OwnerTick3>>> {
+        self.owner_gravity_block(width, depth, layout, migrate, true, force)
+    }
+
+    fn owner_gravity_block<L: parallel::layout::Layout>(
+        &mut self,
+        width: f64,
+        depth: u8,
+        layout: &L,
+        migrate: bool,
+        local_geometry: bool,
+        force: impl FnMut(&PeriodicMhd3, u32) -> Result<Vec<Vec3>>,
+    ) -> Result<Vec<MovingKdk3<OwnerTick3>>> {
         let start = self.checkpoint_bytes(&width.to_le_bytes())?;
-        layout.agree(&mhd_io::digest(&[&start, &[depth, u8::from(migrate)]]))?;
+        let plan = [depth, u8::from(migrate), u8::from(local_geometry)];
+        layout.agree(&mhd_io::digest(&[&start, &plan]))?;
         self.kdk_block_evolve(width, depth, force, Some(layout), |inner| {
-            let mut distributed = inner.distribute_routed(layout, None)?;
+            let mut distributed = if local_geometry {
+                inner.distribute_local_lloyd(layout, None)?
+            } else {
+                inner.distribute_routed(layout, None)?
+            };
             let mut events = Vec::new();
             while !distributed.is_finished() {
                 let tick = distributed.advance()?;
