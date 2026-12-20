@@ -160,6 +160,10 @@ Each experiment used one eight-core, 8 GiB allocation per layout, with MPICH 4.3
 
 In the [trajectory halo experiment](../../benchmarks/m3/trajectory-halo/README.md) at 32³ and eight ranks, the largest search index contained 10,400 of 32,768 sites. That experiment exercised geometry alone. The coupled 8³ run retained all 512 sites on its busiest rank. The application still has global storage for accepted geometry, fluid velocities and synchronized data. A smaller search index alone cannot establish scalable memory use for the full solver.
 
+### 5.4 Storage and setup costs
+
+In a [separate comparison](../../benchmarks/m3/peer-faces/README.md), the 8³ Lloyd restart on eight MPI ranks used at most 19,488 bytes per rank for the moving face delivery lists. The previous owner array and per-face headers alone required at least 129,952 bytes. Both versions assigned one solve per face and reproduced the serial final checkpoint within each build. A single-process test on an 8³ periodic grid grouped magnetic sample requests by receiver. With 96 synthetic receiver labels the median time per plan changed from 2983.51 to 458.59 µs (-84.62% median paired change over eight rounds). This measurement excludes MPI communication, numerical fits and the advance. The label count describes the request graph. Inter-node performance still requires a distributed run.
+
 ## 6. Can a simulation be attributed to an agent?
 
 The [isolated encounter](../../benchmarks/galaxy/isolated-merger/README.md) illustrates the difference between reproducing an output and attributing an action. Each progenitor starts with 10,000 isothermal moving Voronoi gas cells constrained to a plane and 10,000 collisionless halo particles moving in three dimensions. The initial separation is 780 kpc. Both gas pressure substeps of 1 Myr run on all cells within each shared 2 Myr gravity step. Two MPI ranks with 48 workers each ran to 7.70 Gyr. Two ranks with 24 workers each continued to 10 Gyr. The two published frame digest lists agree at the shared restart, giving 501 distinct outputs.

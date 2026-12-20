@@ -54,6 +54,7 @@ The [motion index comparison](../benchmarks/m3/motion-indices/README.md)
 measured 93.05% less heap payload for cell and face lookups at 8³
 on eight ranks. The measurement excludes the geometry itself and
 cannot predict the reduction in peak process memory.
+At 8³ on eight ranks, [local face delivery lists](../benchmarks/m3/peer-faces/README.md) used at least 85% less peak storage per rank. The grouped magnetic request planner preserved the same face routes, serial tick histories and final checkpoints. The MPI milestone remains at 15 of 16.
 See also the [M5 methods and limitations register](CORE_SOLVER_LIMITS.md).
 The [constant-gauge and magnetic-mean review](../tests/reference/m2c_oblique_wave/b01-gauge-w92-20261216/README.md)
 covers 552 frame windows through 71.875% of the period. The [moving-cell comparison](../benchmarks/m4/moving-bins/owners/scaling/evolved/README.md)
