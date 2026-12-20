@@ -41,3 +41,16 @@ binary64, fixed scale factor and interlaced cutoff 3.
    Report elapsed time and rank memory. Retain all failed attempts.
    This test does not qualify long-term gravity or distributed storage
    of the complete synchronized mesh.
+
+## Initial topology stop
+
+The original 4³ unit test in job 7259 split one site on a regular
+grid before enabling Lloyd motion. A non-simple vertex stopped the
+step before the injected closing force. Slurm 7263 reproduced the same
+geometry error on the new route, the original owner route and the
+serial path. Each left the post-split parent unchanged. Keep this
+failure as a rejection control. Job 7264 used the existing live
+benchmark's irregular sites and interval of 2⁻²⁰ with the same
+single-site split. The closing callback was reached, the failure
+restored the parent and the retry matched four serial events and the
+native endpoint. This does not resolve a non-simple moving vertex.
