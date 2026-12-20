@@ -5,7 +5,35 @@ use stage::routing::Incident;
 
 // One left-cell writer per face for native output or changing subscribers.
 pub(super) type History = [f64; 38];
-pub(super) type Records = (Vec<FaceSample>, Vec<metric::MetricRow>);
+/// Build all three parallel arrays in one subscriber order. Publish
+/// them only after the collective validation of a transfer succeeds.
+pub(super) struct Records {
+    samples: Vec<FaceSample>,
+    cursors: Vec<u32>,
+    measures: Vec<metric::MetricRow>,
+}
+
+impl Records {
+    pub(super) fn with_capacity(len: usize) -> Self {
+        Self {
+            samples: Vec::with_capacity(len),
+            cursors: Vec::with_capacity(len),
+            measures: Vec::with_capacity(len),
+        }
+    }
+
+    pub(super) fn push(&mut self, (sample, cursor, measure): (FaceSample, u32, metric::MetricRow)) {
+        self.samples.push(sample);
+        self.cursors.push(cursor);
+        self.measures.push(measure);
+    }
+
+    pub(super) fn install(self, h: &mut Hierarchy) -> Vec<metric::MetricRow> {
+        h.face_cursor = self.cursors;
+        h.face_sample = self.samples;
+        self.measures
+    }
+}
 
 pub(super) fn encode(
     h: &Hierarchy,
@@ -21,7 +49,7 @@ pub(super) fn encode(
     let mut row = [0.; 38];
     row[0] = j as f64;
     row[1] = f64::from(h.tick);
-    row[2] = f64::from(h.face_cursor[j]);
+    row[2] = f64::from(h.face_cursor[k]);
     row[3] = f64::from(s.midpoint_tick);
     row[4..10].copy_from_slice(&s.flux);
     row[10..].copy_from_slice(&metric.row(k));
@@ -33,23 +61,23 @@ pub(super) fn decode(
     metric: &MovingMetric,
     j: usize,
     r: &History,
-) -> Result<(FaceSample, metric::MetricRow)> {
-    let [l, right] = h.schedule.faces[j];
-    let bin = if metric.synchronous_planes {
-        h.schedule.finest
+) -> Result<(FaceSample, u32, metric::MetricRow)> {
+    // A new subscriber has no previous cursor. Reconstruct the expected
+    // phase independently of the sender, including the opening tick.
+    let ticks = h.clock.ticks();
+    let stride = h
+        .schedule
+        .face_stride(h.schedule.faces[j], ticks, metric.synchronous_planes);
+    let cursor = h.tick - h.tick % stride;
+    let offset = h.schedule.sample_offset(stride, ticks);
+    let midpoint = if h.tick >= offset {
+        (h.tick - offset) / stride * stride + stride / 2
     } else {
-        h.schedule.bins[l].max(h.schedule.bins[right])
-    };
-    let stride = h.clock.ticks() >> bin;
-    let cursor = h.face_cursor[j];
-    let midpoint = if h.tick - cursor >= stride / 2 {
-        cursor + stride / 2
-    } else {
-        cursor.saturating_sub(stride / 2)
+        0
     };
     if r[0] != j as f64
         || r[1] != f64::from(h.tick)
-        || r[2] != f64::from(h.face_cursor[j])
+        || r[2] != f64::from(cursor)
         || r[3] != f64::from(midpoint)
         || r[9] != 0.
         || !r.iter().all(|v| v.is_finite())
@@ -62,6 +90,7 @@ pub(super) fn decode(
             flux: r[4..10].try_into().unwrap(),
             post_shock_right: None,
         },
+        cursor,
         r[10..].try_into().unwrap(),
     ))
 }
@@ -88,14 +117,11 @@ impl CellMap {
         metric: &MovingMetric,
         readers: &mut [Decoder<'_>],
     ) -> Result<Records> {
-        let mut samples = Vec::with_capacity(h.schedule.faces.len());
-        let mut measures = Vec::with_capacity(h.schedule.faces.len());
+        let mut records = Records::with_capacity(h.schedule.faces.len());
         for (j, &[left, _]) in h.schedule.faces.iter().enumerate() {
-            let (sample, measure) = decode(h, metric, j, &readers[left].floats()?)?;
-            samples.push(sample);
-            measures.push(measure);
+            records.push(decode(h, metric, j, &readers[left].floats()?)?);
         }
-        Ok((samples, measures))
+        Ok(records)
     }
 
     pub(super) fn migrate_faces<L: Layout>(
@@ -132,7 +158,9 @@ impl CellMap {
                 return Err("invalid moving opening cut".into());
             }
             let incident = Incident::new(&h.schedule.faces, old, rank);
-            if h.face_sample.len() != incident.ordinals.len() {
+            if h.face_sample.len() != incident.ordinals.len()
+                || h.face_cursor.len() != incident.ordinals.len()
+            {
                 return Err("incomplete opening sample set".into());
             }
             metric.retire(old, rank)?;
@@ -141,11 +169,9 @@ impl CellMap {
         layout.agree(&[u8::from(checked.is_ok()), u8::from(same)])?;
         let incident = checked?;
         if !same {
-            let (samples, measures) =
-                Self::transfer_faces(layout, h, metric, &incident, old, self)?;
+            let records = Self::transfer_faces(layout, h, metric, &incident, old, self)?;
             metric.migrate_supports(layout, h, old, &self.owner)?;
-            h.face_sample = samples;
-            metric.replace(measures);
+            metric.replace(records.install(h));
         }
         Ok(())
     }
@@ -174,7 +200,7 @@ impl CellMap {
         let plan = HaloPlan::new(sources, needs)?;
         let mut rows = layout.halo_rows("moving-history", &plan, |j| encode(h, metric, old, j))?;
         let checked = (|| -> Result<_> {
-            let mut out = Vec::with_capacity(new.ordinals.len());
+            let mut out = Records::with_capacity(new.ordinals.len());
             for &j in &new.ordinals {
                 if plan.wanted(j, layout.rank()) {
                     let row = rows.remove(&j).ok_or("missing moving flux history")?;
@@ -187,13 +213,13 @@ impl CellMap {
                     out.push(sample);
                 } else {
                     let k = old.slot(j).ok_or("lost moving flux subscription")?;
-                    out.push((h.face_sample[k], metric.row(k)));
+                    out.push((h.face_sample[k], h.face_cursor[k], metric.row(k)));
                 }
             }
             if !rows.is_empty() {
                 return Err("unexpected moving flux history".into());
             }
-            Ok(out.into_iter().unzip())
+            Ok(out)
         })();
         layout.agree(&[u8::from(checked.is_ok())])?;
         checked

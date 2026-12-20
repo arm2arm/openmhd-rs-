@@ -75,6 +75,7 @@ enum Fault {
     Clip,
     Path,
     History,
+    Cursor,
     Writer,
     Field,
     Gas,
@@ -621,6 +622,11 @@ impl Layout for Check<'_> {
                 | (Fault::Face, "moving-face")
                 | (Fault::Writer, "output-faces") => {
                     rows.pop_first();
+                }
+                (Fault::Cursor, "moving-history") => {
+                    if let Some(row) = rows.values_mut().next() {
+                        row[2] += 1.;
+                    }
                 }
                 (Fault::History, "moving-history") => {
                     if let Some(row) = rows.values_mut().next() {
@@ -1536,11 +1542,13 @@ fn check(layout: &Check<'_>) -> Result<()> {
             return Err("different writer checkpoint after failure".into());
         }
     }
-    layout.fault.set(Fault::History);
-    let rejected = run.rebalance().is_err();
-    layout.agree(&[u8::from(rejected)])?;
-    if !rejected || run.checkpoint_bytes(&[])? != pending {
-        return Err("failed migration damaged the pending window".into());
+    for fault in [Fault::History, Fault::Cursor] {
+        layout.fault.set(fault);
+        let rejected = run.rebalance().is_err();
+        layout.agree(&[u8::from(rejected)])?;
+        if !rejected || run.checkpoint_bytes(&[])? != pending {
+            return Err("failed migration damaged the pending window".into());
+        }
     }
     layout.fault.set(Fault::None);
     run.rebalance()?;

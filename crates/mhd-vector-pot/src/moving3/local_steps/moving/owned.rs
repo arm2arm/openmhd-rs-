@@ -420,8 +420,8 @@ fn encode_witness(
 ) {
     let mut full = h.clone();
     install(&mut full, rows);
-    if let Some((samples, rows)) = records {
-        full.face_sample = samples;
+    if let Some(records) = records {
+        let rows = records.install(&mut full);
         full.encode(witness);
         witness.float(metric.max_gcl);
         for r in rows {
@@ -473,6 +473,11 @@ impl Trial {
             }
         } else if let Some(set) = &map.incident {
             self.metric.retain(&set.ordinals);
+            self.h.face_cursor = set
+                .ordinals
+                .iter()
+                .map(|&j| self.h.face_cursor[j])
+                .collect();
             self.h.face_sample = set
                 .ordinals
                 .iter()
@@ -1037,9 +1042,8 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
         let history = old.migrate_faces(self.layout, &t.h, &t.metric, &next)?;
         t.metric
             .migrate_supports(self.layout, &t.h, &old.owner, &next.owner)?;
-        if let Some((samples, measures)) = history {
-            t.h.face_sample = samples;
-            t.metric.replace(measures);
+        if let Some(records) = history {
+            t.metric.replace(records.install(&mut t.h));
         }
         install(&mut t.h, &rows);
         t.map = Some(next);

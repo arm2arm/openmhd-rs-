@@ -7,6 +7,9 @@ pub struct MovingProfile3 {
     /// From the start of an advance to the first mixed tick, including
     /// mesh velocity selection, first slopes and ownership setup.
     pub opening: Duration,
+    /// Global and resident face cursors on the mixed tick before any
+    /// synchronized retirement. Each of the two posting passes uses the latter.
+    pub face_clocks: Option<[usize; 2]>,
     /// Previous and next incident face counts, migrated cell count and global
     /// face count when opening directly from a distributed Lloyd endpoint.
     pub reopened_faces: Option<[usize; 4]>,
