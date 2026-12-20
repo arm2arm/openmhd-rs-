@@ -37,6 +37,9 @@ jobs:
           python3 -B "$d/test_compact_split_archive.py" -v
           python3 -B "$d/test_compact_divergence.py" -v
           python3 -B "$d/test_opening_divergence.py" -v
+          export PYTHONPATH="$PWD/$d:$PYTHONPATH"
+          python3 -B "$d/opening_factors/test_factor.py" -v
+          python3 -B "$d/centroid_fit/test_centroid.py" -v
       - run: python3 -B benchmarks/m2/alfven/test_translated_cover.py -v
       - name: Verify the two fresh B01 cross-runtime restarts
         run: |
