@@ -221,6 +221,7 @@ jobs:
       - run: python3 -B benchmarks/m3/trajectory-halo/test_halo.py -v
       - run: python3 -B docs/paper/test_evidence.py -v
       - run: python3 -B docs/paper/test_rounds.py -v
+      - run: python3 -B docs/paper/test_locality.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_dyadic.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_incident_support.py -v
       - run: python3 -B benchmarks/m4/moving-bins/owners/scaling/compact/test_incident_scale.py -v
