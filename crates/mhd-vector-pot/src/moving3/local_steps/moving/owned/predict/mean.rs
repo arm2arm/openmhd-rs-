@@ -276,7 +276,7 @@ mod tests {
                             .receivers(i)
                             .iter()
                             .filter(|&&r| r / 64 == word)
-                            .fold(0u64, |bits, &r| bits | 1u64 << (r % 64))
+                            .fold(0u64, |bits, &r| bits | (1u64 << (r % 64)))
                     })
                     .collect();
                 hits.record(word, &masks);
