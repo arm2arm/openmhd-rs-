@@ -6,6 +6,8 @@ Read the [main manuscript](AI_NATIVE_METHODS_DRAFT.md) for the numerical and com
 
 This review combines the [16 December expert-guidance draft](https://github.com/arm2arm/openmhd-rs-/commit/d6f30f57605aea0e7d2bd3589aab891a7f4138cd) and the [17 December methods draft](https://github.com/arm2arm/openmhd-rs-/commit/944b31b11e4a490d3d348a0f1e87644987de730a). They address one research question from different angles. The revisions preserve both histories. No solver configuration or scientific acceptance decision changes with the manuscript.
 
+The [interval opening profile](OPENING_COSTS.md) separates path certification, motion and restaging in five archived MPI runs. Run `python3 -B docs/paper/opening_costs.py` to print its table. The timing tests below also verify this reduction.
+
 ## Reproduce the tables
 
 Run from the repository root with Python 3.11 or newer. The archive checks use only the standard library. No MPI installation, simulation allocation or external service is needed to read the archived results.
