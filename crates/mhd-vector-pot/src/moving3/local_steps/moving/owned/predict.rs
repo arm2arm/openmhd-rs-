@@ -322,7 +322,9 @@ impl CellMap {
         })();
         let fields = agreed(layout, fields)?;
         if let Some((review, time)) = split {
-            review.check(layout, epoch, model, (tick, time), &rows)?;
+            review.check(layout, epoch, model, (tick, time), &rows, |r| {
+                [r[2], r[3], r[4]]
+            })?;
         }
         Ok(fields)
     }

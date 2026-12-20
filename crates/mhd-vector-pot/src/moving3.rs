@@ -909,9 +909,11 @@ struct StageUpdate<'a> {
 }
 
 /// Only present between a mixed Lloyd synchronization and owner retention.
-/// Cell bounds remain in owner order. Only the writer has the full vectors.
+/// Cell bounds remain in owner order. With owner slopes the same applies
+/// to the rate vectors until the ordered witness is complete.
 #[derive(Clone)]
 struct ClosingRates {
+    owner_witness: bool,
     bounds: [f64; 2],
     commitment: [u8; 32],
     inventory: [usize; 5],

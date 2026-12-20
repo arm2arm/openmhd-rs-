@@ -43,6 +43,9 @@ pub struct MovingProfile3 {
     /// Lloyd witness rounds, largest number of flux rows and peak sealed
     /// packet bytes in one round. The writer includes its own local packet.
     pub close_flux_blocks: Option<[usize; 3]>,
+    /// Ordered cell witness intervals, peak packed rows, peak sealed
+    /// packet bytes including the local block and remote bytes received.
+    pub close_cell_blocks: Option<[usize; 4]>,
     /// Owned rate rows, rows assembled here, global cells, incoming sealed
     /// rate bytes and incoming summary bytes, excluding transport framing.
     pub close_rates: Option<[usize; 5]>,

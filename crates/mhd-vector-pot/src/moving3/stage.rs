@@ -1837,7 +1837,7 @@ impl StageGeometry<'_> {
                         (raw, chi, target, timestep_limit, cell_timestep_limits)
                     };
                 if owner_defect {
-                    // The writer received complete defects in the target slots.
+                    // The owners computed complete defects in the target slots.
                     return Ok((raw, chi, target, timestep_limit, cell_timestep_limits));
                 }
                 if closing.is_some() && raw.is_empty() {

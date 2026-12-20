@@ -211,10 +211,14 @@ impl PeriodicMhd3 {
         mhd_io::digest(&[&w.finish()])
     }
 
-    // At a Lloyd close the writer has the ordered cells but receives the
-    // faces in intervals. Keep the dense reader above as a separate check.
+    // At a Lloyd close the writer receives ordered cell and face intervals.
+    // Keep the dense reader above as an independent byte-for-byte check.
+    pub(super) fn start_cell_witness(&self) -> mhd_io::RowDigest {
+        mhd_io::RowDigest::new(&[&self.witness_header().finish()])
+    }
+
     pub(super) fn start_flux_witness(&self) -> mhd_io::RowDigest {
-        let mut rows = mhd_io::RowDigest::new(&[&self.witness_header().finish()]);
+        let mut rows = self.start_cell_witness();
         for i in 0..self.closure.b.len() {
             rows.append(|w| self.write_witness_cell(w, i));
         }

@@ -157,7 +157,10 @@ impl Parent {
         }
         // Only the writer held a dense transient for the witness. Select
         // its true rows in ordinal order and drop the dense allocation.
-        let subset = if work.field_key.is_some() && rank == close::WRITER {
+        let subset = if work.field_key.is_some()
+            && rank == close::WRITER
+            && !sim.staged.closing.as_ref().is_some_and(|c| c.owner_witness)
+        {
             Some(
                 map.global
                     .iter()
