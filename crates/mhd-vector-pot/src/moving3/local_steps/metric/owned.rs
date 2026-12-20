@@ -112,11 +112,10 @@ fn sparse_field(
     support: &Arc<SupportedGeometry3>,
     samples: ClosingSamples,
     ids: &[usize],
-    cut: FacePartition,
     parent: &Arc<StencilKeys3>,
     previous: Option<&Arc<SharedFaceCurl3>>,
-    jobs: Option<FluxJobs>,
-) -> Result<(Arc<SharedFaceCurl3>, Vec<usize>, Vec<usize>)> {
+    assigned: &[usize],
+) -> Result<(Arc<SharedFaceCurl3>, Vec<usize>)> {
     let g = support.geometry();
     let incident = support
         .support_ordinals()
@@ -126,33 +125,14 @@ fn sparse_field(
         *keep.get_mut(i).ok_or("invalid sparse owner")? = true;
     }
     let mut endpoints = vec![false; keep.len()];
-    let assigned = if let Some(jobs) = jobs {
-        // The incident list is certified on the same cell cut. Only
-        // endpoints of incident or assigned faces can require a fit.
-        for &j in incident {
-            let f = &g.faces()[j];
-            keep[f.left as usize] = true;
-            keep[f.right.ok_or("incomplete periodic sparse face")? as usize] = true;
-        }
-        jobs.take(g, cut)?
-    } else {
-        let producers = stage::distributed::moment_owners(g, cut.size, cut.curve)?;
-        let owned = keep.clone();
-        let mut local = Vec::new();
-        for (j, f) in g.faces().iter().enumerate() {
-            let l = f.left as usize;
-            let r = f.right.ok_or("incomplete periodic sparse face")? as usize;
-            if owned[l] || owned[r] {
-                keep[l] = true;
-                keep[r] = true;
-            }
-            if producers[j] == cut.rank {
-                local.push(j);
-            }
-        }
-        local
-    };
-    for &j in &assigned {
+    // The drift and reopening have the same closed incident inventory.
+    // Other rows are required only for this rank's own Riemann solves.
+    for &j in incident {
+        let f = &g.faces()[j];
+        keep[f.left as usize] = true;
+        keep[f.right.ok_or("incomplete periodic sparse face")? as usize] = true;
+    }
+    for &j in assigned {
         let f = &g.faces()[j];
         let l = f.left as usize;
         let r = f.right.ok_or("incomplete periodic sparse face")? as usize;
@@ -181,7 +161,7 @@ fn sparse_field(
         {
             return Err("changed synchronized magnetic cut".into());
         }
-        return Ok((Arc::clone(field), traces, assigned));
+        return Ok((Arc::clone(field), traces));
     }
     let mesh = match samples.face_view() {
         Some(audit) => operator_mesh::OperatorMesh3::from_supported_for(support, &keep, audit)?,
@@ -197,7 +177,7 @@ fn sparse_field(
         true,
         samples == ClosingSamples::OwnerSlopes,
     )?;
-    Ok((Arc::new(field), traces, assigned))
+    Ok((Arc::new(field), traces))
 }
 
 impl RoutedGeometry {
@@ -209,21 +189,43 @@ impl RoutedGeometry {
         assembly: Assembly<'_>,
         samples: ClosingSamples,
     ) -> Result<Self> {
-        let (saved, previous, jobs) = match assembly {
-            Assembly::Drift(_, jobs) => (None, None, jobs),
-            Assembly::Reopen(_, screen, field) => (screen, field, None),
-        };
+        use std::borrow::Cow;
         let cut = owners.assembly.ok_or("missing motion producers")?;
         let parent = owners.parent.ok_or("missing motion stencils")?;
+        let g = support.geometry();
+        let (saved, previous, jobs) = match assembly {
+            Assembly::Drift(_, jobs) => (
+                None,
+                None,
+                jobs.map(|j| j.take(g, cut).map(Cow::Owned)).transpose()?,
+            ),
+            Assembly::Reopen(_, screen, field, routes) => {
+                let jobs = routes
+                    .map(|r| r.jobs(support, cut, owners.ids).map(Cow::Borrowed))
+                    .transpose()?;
+                (screen, field, jobs)
+            }
+        };
         let (field, traces, assigned) = if samples.sparse() {
             if !owners.owner_columns || !owners.local_linear {
                 return Err("sparse setup requires owner columns and linear fits".into());
             }
-            sparse_field(support, samples, owners.ids, cut, parent, previous, jobs)?
+            let assigned = match jobs {
+                Some(local) => local,
+                None => Cow::Owned(
+                    stage::distributed::moment_assignments(g, cut.size, cut.curve)?
+                        .enumerate()
+                        .filter_map(|(j, r)| (r == cut.rank).then_some(j))
+                        .collect(),
+                ),
+            };
+            let (field, traces) =
+                sparse_field(support, samples, owners.ids, parent, previous, &assigned)?;
+            (field, traces, assigned)
         } else {
             let (field, traces, assigned) =
                 restricted_field(support, owners.ids, cut, parent, owners.owner_columns)?;
-            (Arc::new(field), traces, assigned)
+            (Arc::new(field), traces, Cow::Owned(assigned))
         };
         let screen = match saved {
             Some(matrix) => matrix.open(support, owners.ids, correction)?,
@@ -255,7 +257,7 @@ impl RoutedGeometry {
                 }
                 (*time, None, None, false)
             }
-            Assembly::Reopen(time, screen, field) => (*time, *screen, *field, true),
+            Assembly::Reopen(time, screen, field, _) => (*time, *screen, *field, true),
         };
         let samples = work.closing_samples;
         let sparse = samples.sparse();

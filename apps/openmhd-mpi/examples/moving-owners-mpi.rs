@@ -1271,6 +1271,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                             "INVERSE {rank} {step} {cells} {total} {owned} {stored} {gas} {traces} {ledger_bytes} {face_bytes} {gas_bytes} {trace_bytes} {previous}"
                         );
                     }
+                    if let Some([total, local, bytes]) = p.reopened_routes {
+                        eprintln!("OPENROUTE {rank} {step} {total} {local} {bytes}");
+                    }
                     if let Some(count) = p.reused_flux_jobs {
                         if !owner_slopes || count > p.sweep_global {
                             return Err("invalid reused producer count".into());

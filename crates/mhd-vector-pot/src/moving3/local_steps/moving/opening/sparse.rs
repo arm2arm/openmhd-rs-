@@ -14,6 +14,7 @@ pub(in super::super) struct Reuse {
     field: Option<Arc<SharedFaceCurl3>>,
     ids: [u8; 32],
     pub halo: [u8; 32],
+    pub routes: Option<Box<stage::stencil::ReopenRoutes>>,
     pub owner_field: bool,
     pub owner_inputs: bool,
     local_tensors: bool,
@@ -31,7 +32,7 @@ impl Reuse {
         map: &CellMap,
         layout: &dyn Exchange,
         rank: usize,
-        work: &Work<'_>,
+        work: &mut Work<'_>,
     ) -> Result<Option<Self>> {
         if sim.methods.induction == InductionTransport3::LowDissipationPoint
             || !ScreenedCurl::can_restrict(
@@ -66,6 +67,7 @@ impl Reuse {
                 .then(|| projection::Retained::capture(&sim.epoch, &map.global))
                 .transpose()?,
             ids: map.ids,
+            routes: work.closing_routes.take(),
             owner_field: work.field_key.is_some(),
             owner_inputs: work.field_key.is_some()
                 && work.closing_samples != ClosingSamples::Gathered,
@@ -268,6 +270,7 @@ impl Local<'_> {
                 parent.time,
                 self.reuse.matrix.as_ref(),
                 self.reuse.field.as_ref(),
+                self.reuse.routes.as_deref(),
             ),
         )?;
         let epoch = Arc::new(agree(
@@ -373,6 +376,7 @@ impl Local<'_> {
             p.clock_caps_certified = work.cap_clock.then_some(certified);
             p.magnetic_inputs = stencil.input_counts();
             p.reopening_slopes = staged.limited_slopes;
+            p.reopened_routes = self.reuse.routes.as_ref().map(|r| r.inventory());
             p.reopening_sample_work = epoch.magnetic.sample_work();
             p.reused_fits = self
                 .reuse

@@ -27,6 +27,9 @@ pub struct MovingProfile3 {
     pub clock_caps_certified: Option<bool>,
     /// Flux producers used directly from this drift's checked tensor cut.
     pub reused_flux_jobs: Option<usize>,
+    /// Global faces, local flux jobs and bytes of saved peer indices
+    /// reused at the last accepted Lloyd reopening before any new drift.
+    pub reopened_routes: Option<[usize; 3]>,
     /// Reused operator flag, row and transpose entries, remote entries,
     /// remote sources, sent and received coefficients and received bytes.
     /// The subsequent drift has a separate column_exchange counter.
@@ -260,6 +263,7 @@ pub(super) struct Work<'a> {
     pub field_key: Option<[u8; 32]>,
     /// Expected digest of this rank's subscriptions at the next opening.
     pub gas_halo: Option<[u8; 32]>,
+    pub closing_routes: Option<Box<stage::stencil::ReopenRoutes>>,
     pub owner_columns: bool,
     pub incident_supports: bool,
     pub team: Option<&'a parallel::RankTeam>,

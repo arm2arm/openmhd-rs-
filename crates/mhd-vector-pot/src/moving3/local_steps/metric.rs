@@ -15,6 +15,7 @@ pub(super) enum Assembly<'a> {
         f64,
         Option<&'a projection::Retained>,
         Option<&'a Arc<SharedFaceCurl3>>,
+        Option<&'a stage::stencil::ReopenRoutes>,
     ),
 }
 
@@ -54,14 +55,13 @@ pub(super) struct FluxJobs {
 }
 
 impl FluxJobs {
-    fn new(g: &ValidatedGeometry3, part: FacePartition, jobs: &[usize]) -> Self {
+    fn new(g: &ValidatedGeometry3, part: FacePartition, jobs: impl Iterator<Item = usize>) -> Self {
         Self {
             epoch: g.epoch(),
             part,
             indices: jobs
-                .iter()
                 .enumerate()
-                .filter_map(|(i, &r)| (r == part.rank).then_some(i))
+                .filter_map(|(i, r)| (r == part.rank).then_some(i))
                 .collect(),
         }
     }
@@ -196,60 +196,64 @@ impl<L: parallel::reduction::Reductions> SweepTransport for L {
             // The assignment callback can run on a Rayon worker. It is
             // invoked once, after the successful narrow or wide clip.
             let local = std::sync::OnceLock::new();
-            let (support, clipping, stats) =
-                if let DriftCut::Grouped(part) | DriftCut::Owned(part, _) = cut {
-                    let assign = |g: &ValidatedGeometry3| {
-                        let jobs = stage::distributed::moment_owners(g, part.size, part.curve)
-                            .map_err(|e| e.to_string())?;
-                        if matches!(cut, DriftCut::Owned(_, true)) {
-                            local
-                                .set(FluxJobs::new(g, part, &jobs))
-                                .map_err(|_| "duplicate flux assignment".to_owned())?;
-                        }
-                        Ok(jobs)
-                    };
-                    if matches!(cut, DriftCut::Owned(..)) {
-                        HalfSpaceOracle3::build_owner_incidence_drift_periodic(
-                            path, velocity, elapsed, owners, self, team, &assign,
-                        )?
-                    } else {
-                        HalfSpaceOracle3::build_grouped_drift_periodic(
-                            path, velocity, elapsed, owners, self, team, &assign,
-                        )?
-                    }
-                } else if let DriftCut::Replay(part) = cut {
-                    let assign = |g: &ValidatedGeometry3| {
-                        let part = part.ok_or("missing replay producer partition")?;
-                        stage::distributed::moment_owners(g, part.size, part.curve)
-                            .map_err(|e| e.to_string())
-                    };
-                    HalfSpaceOracle3::build_replayed_drift_periodic(
-                        path,
-                        velocity,
-                        elapsed,
-                        owners,
-                        self,
-                        team,
-                        if part.is_some() { Some(&assign) } else { None },
-                    )?
-                } else if let DriftCut::Flux(part) = cut {
-                    HalfSpaceOracle3::build_flux_moment_drift_periodic(
-                        path,
-                        velocity,
-                        elapsed,
-                        owners,
-                        self,
-                        team,
-                        |g| {
-                            stage::distributed::moment_owners(g, part.size, part.curve)
-                                .map_err(|e| e.to_string())
-                        },
+            let (support, clipping, stats) = if let DriftCut::Owned(part, true) = cut {
+                let assign = |g: &ValidatedGeometry3, emit: &mut dyn FnMut(usize)| {
+                    let jobs = stage::distributed::moment_assignments(g, part.size, part.curve)
+                        .map_err(|e| e.to_string())?;
+                    local
+                        .set(FluxJobs::new(g, part, jobs.inspect(|&r| emit(r))))
+                        .map_err(|_| "duplicate flux assignment".to_owned())
+                };
+                HalfSpaceOracle3::build_streamed_owner_drift_periodic(
+                    path, velocity, elapsed, owners, self, team, &assign,
+                )?
+            } else if let DriftCut::Grouped(part) | DriftCut::Owned(part, false) = cut {
+                let assign = |g: &ValidatedGeometry3| {
+                    stage::distributed::moment_owners(g, part.size, part.curve)
+                        .map_err(|e| e.to_string())
+                };
+                if matches!(cut, DriftCut::Owned(..)) {
+                    HalfSpaceOracle3::build_owner_incidence_drift_periodic(
+                        path, velocity, elapsed, owners, self, team, &assign,
                     )?
                 } else {
-                    HalfSpaceOracle3::build_incident_polygon_drift_periodic(
-                        path, velocity, elapsed, owners, self, team,
+                    HalfSpaceOracle3::build_grouped_drift_periodic(
+                        path, velocity, elapsed, owners, self, team, &assign,
                     )?
+                }
+            } else if let DriftCut::Replay(part) = cut {
+                let assign = |g: &ValidatedGeometry3| {
+                    let part = part.ok_or("missing replay producer partition")?;
+                    stage::distributed::moment_owners(g, part.size, part.curve)
+                        .map_err(|e| e.to_string())
                 };
+                HalfSpaceOracle3::build_replayed_drift_periodic(
+                    path,
+                    velocity,
+                    elapsed,
+                    owners,
+                    self,
+                    team,
+                    if part.is_some() { Some(&assign) } else { None },
+                )?
+            } else if let DriftCut::Flux(part) = cut {
+                HalfSpaceOracle3::build_flux_moment_drift_periodic(
+                    path,
+                    velocity,
+                    elapsed,
+                    owners,
+                    self,
+                    team,
+                    |g| {
+                        stage::distributed::moment_owners(g, part.size, part.curve)
+                            .map_err(|e| e.to_string())
+                    },
+                )?
+            } else {
+                HalfSpaceOracle3::build_incident_polygon_drift_periodic(
+                    path, velocity, elapsed, owners, self, team,
+                )?
+            };
             return Ok(DriftSupport {
                 support,
                 clipping,
@@ -710,14 +714,14 @@ mod producer_tests {
         let mut joined = vec![None; g.faces().len()];
         for rank in 0..4 {
             let part = FacePartition { rank, ..base };
-            let local = FluxJobs::new(g, part, &all).take(g, part)?;
+            let local = FluxJobs::new(g, part, all.iter().copied()).take(g, part)?;
             assert!(local.windows(2).all(|p| p[0] < p[1]));
             for j in local {
                 assert!(joined[j].replace(rank).is_none());
             }
         }
         assert!(joined.into_iter().eq(all.iter().copied().map(Some)));
-        let get = || FluxJobs::new(g, base, &all);
+        let get = || FluxJobs::new(g, base, all.iter().copied());
         assert!(get().take(other.geometry(), base).is_err());
         assert!(get().take(g, FacePartition { rank: 1, ..base }).is_err());
         assert!(
@@ -743,7 +747,11 @@ mod producer_tests {
                 .is_err()
         );
         let empty = vec![1; g.faces().len()];
-        assert!(FluxJobs::new(g, base, &empty).take(g, base)?.is_empty());
+        assert!(
+            FluxJobs::new(g, base, empty.into_iter())
+                .take(g, base)?
+                .is_empty()
+        );
         Ok(())
     }
 }
