@@ -98,20 +98,26 @@ def paired(orders, data):
     for a, b in contrasts:
         changes = [100 * (t[b] / t[a] - 1) for t in rounds]
         yield (n, a, b, median(t[a] for t in rounds), median(t[b] for t in rounds),
-               median(changes), sum(d < 0 for d in changes))
+               tuple(changes))
 
 
-def table():
-    yield "| MPI × workers | Modes | First mode (s) | Second mode (s) | Paired change | Shorter rounds |"
-    yield "| --- | --- | ---: | ---: | ---: | ---: |"
+def observations():
+    """Keep the six chronological changes for both the figure and the table."""
     used = set()
     for series in SERIES:
         for allocation in load(series):
             require(allocation["workflow"] not in used, "repeated allocation")
             used.add(allocation["workflow"])
-            for n, a, b, t0, t1, change, count in paired(series[1], allocation):
-                yield (f"| {n} × {8//n} | {a} → {b} | {t0:.3f} | {t1:.3f} | "
-                       f"{change:+.1f}% | {count}/6 |")
+            yield from paired(series[1], allocation)
+
+
+def table():
+    yield "| MPI × workers | Modes | First mode (s) | Second mode (s) | Paired change | Shorter rounds |"
+    yield "| --- | --- | ---: | ---: | ---: | ---: |"
+    for n, a, b, t0, t1, changes in observations():
+        count = sum(d < 0 for d in changes)
+        yield (f"| {n} × {8//n} | {a} → {b} | {t0:.3f} | {t1:.3f} | "
+               f"{median(changes):+.1f}% | {count}/{len(changes)} |")
 
 
 if __name__ == "__main__":
