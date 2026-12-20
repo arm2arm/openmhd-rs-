@@ -285,3 +285,5 @@ fn octant_sampling_ladder() {
         assert!(b < a, "error grew from {a} to {b}");
     }
 }
+
+mod cross;

@@ -69,7 +69,40 @@ fn minimum_image(a: Vec3, b: Vec3, length: f64) -> Vec3 {
     sub(b, a).map(|d| d - length * (d / length).round())
 }
 
+/// Same shifted short law as an exact tree pair. Split the radial panels
+/// at the spline joins, Gaussian length scales and support boundary.
+pub(crate) struct ShortPotential {
+    pub knots: [f64; 8],
+    pub cutoff: f64,
+    kernel: ShortRangeKernel,
+    shift: f64,
+}
+
+impl ShortPotential {
+    pub fn value(&self, r: f64) -> f64 {
+        if r >= self.cutoff {
+            0.
+        } else {
+            self.kernel.potential(r, self.shift)
+        }
+    }
+}
+
 impl GaussianSplit {
+    pub(crate) fn short_potential(&self) -> ShortPotential {
+        let k = self.kernel;
+        let s = k.spline_radius;
+        let d = k.inv_diameter.recip();
+        let mut knots = [0.5 * s, s, 0.5 * d, d, 2. * d, 3. * d, 4. * d, k.cutoff];
+        knots.sort_unstable_by(f64::total_cmp);
+        ShortPotential {
+            knots,
+            cutoff: k.cutoff,
+            kernel: k,
+            shift: k.shift(),
+        }
+    }
+
     // Pair of unit masses, G = 1. Both sites must already be wrapped.
     pub(crate) fn direct_pair(&self, length: f64) -> impl Fn(Vec3, Vec3) -> Option<(Vec3, f64)> {
         let k = self.kernel;
