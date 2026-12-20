@@ -50,7 +50,7 @@ def clip(faces, normal, bound):
     return kept
 
 
-def cell(site, generators):
+def polyhedron(site, generators):
     # Self images bound the cell by the side-one cube. The registered
     # jitter keeps its vertices well within radius 1/2. Test that bound
     # after clipping, so a farther periodic image cannot cut the result.
@@ -77,6 +77,11 @@ def cell(site, generators):
         faces = clip(faces, n, distance2/2)
         radius2 = max(dot(x, x) for face in faces for x in face)
     require(radius2 < .25, "periodic image coverage")
+    return faces
+
+
+def cell(site, generators):
+    faces = polyhedron(site, generators)
     parts = []
     for face in faces:
         a = face[0]

@@ -1,0 +1,105 @@
+//! Read-only measurements at a synchronized closing state. Do not feed the
+//! uncorrected reference force back into the held-pair integration.
+use super::{LIMIT, Particle, ParticleMesh, PeriodicMhd3, Result, Source, Vec3, masses};
+use cosmology::VolumeCic;
+use std::io::Write;
+
+fn vector(out: &mut impl Write, [x, y, z]: Vec3) -> Result<()> {
+    write!(out, " {x:.17e} {y:.17e} {z:.17e}")?;
+    Ok(())
+}
+
+pub(super) fn record(
+    out: &mut impl Write,
+    mesh: &ParticleMesh,
+    source: &Source<'_>,
+    state: &PeriodicMhd3,
+    particles: &[Particle],
+    index: usize,
+) -> Result<()> {
+    let g = state.geometry();
+    let m = masses(state);
+    let side = mesh.cells_per_axis();
+    let n = particles.len();
+    let count = m.len();
+    writeln!(
+        out,
+        "FRAME {index} {side} {count} {n} {:.17e}",
+        state.time()
+    )?;
+    for (i, (c, mass)) in g.cells().iter().zip(&m).enumerate() {
+        let id = c.generator.id.entity();
+        write!(
+            out,
+            "GAS {i} {} {} {mass:.17e}",
+            id.namespace(),
+            id.counter()
+        )?;
+        vector(out, c.generator.position)?;
+        writeln!(out, " {:.17e}", c.volume)?;
+    }
+    for (i, p) in particles.iter().enumerate() {
+        let id = p.id().entity();
+        let mass = p.mass();
+        write!(
+            out,
+            "DM {i} {} {} {mass:.17e}",
+            id.namespace(),
+            id.counter()
+        )?;
+        vector(out, p.position())?;
+        writeln!(out)?;
+    }
+    let mut sample = |name: &str, map: VolumeCic<'_>| -> Result<()> {
+        let field = map.forces(g, &m, particles, 1.)?;
+        if map.rows().len() != count || field.gas.len() != count || field.particles.len() != n {
+            return Err("missing gravity sample".into());
+        }
+        writeln!(out, "LAW {name}")?;
+        for (i, row) in map.rows().iter().enumerate() {
+            write!(out, "WEIGHT {i} {}", row.len())?;
+            for (node, weight) in row {
+                write!(out, " {node} {weight:.17e}")?;
+            }
+            writeln!(out)?;
+        }
+        for (i, &v) in field.gas.iter().chain(&field.particles).enumerate() {
+            write!(out, "ACC {i}")?;
+            vector(out, v)?;
+            writeln!(out)?;
+        }
+        Ok(())
+    };
+    sample("volume", mesh.volume_cic(g, LIMIT)?)?;
+    sample("transport", source.weights(state, &m)?)?;
+    writeln!(out, "END {index}")?;
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{density::deposition::Law, fixture, joint};
+
+    #[test]
+    fn measuring_keeps_checkpoint_bytes_and_both_laws() -> Result<()> {
+        let mesh = ParticleMesh::new(4, 1.)?;
+        let law = Law::Transport;
+        let mut gas = fixture::setup_with_cap(4, law.fixture(), [0.; 3], super::super::SUB)?;
+        let mut source = Source::new(&mesh, law, gas.synchronized())?;
+        let dm = joint::initial()?;
+        source.edit(&mut gas, 0)?;
+        let before = source.checkpoint(&gas, &dm, 0, false)?;
+        let mut bytes = vec![];
+        record(&mut bytes, &mesh, &source, gas.synchronized(), &dm, 0)?;
+        assert_eq!(before, source.checkpoint(&gas, &dm, 0, false)?);
+        let text = std::str::from_utf8(&bytes)?;
+        assert!(text.starts_with("FRAME 0 4 63 64 "));
+        assert_eq!(text.matches("LAW volume\n").count(), 1);
+        assert_eq!(text.matches("LAW transport\n").count(), 1);
+        assert_eq!(text.matches("WEIGHT ").count(), 126);
+        assert_eq!(text.matches("ACC ").count(), 254);
+        assert!(text.ends_with("END 0\n"));
+        Ok(())
+    }
+}
