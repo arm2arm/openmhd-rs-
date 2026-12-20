@@ -1,0 +1,96 @@
+{
+  "binary": "93348c2961886c3b2a5a87f275d366414f3e19652612e159da00c71b271fe640",
+  "build": 7460,
+  "gate": 7468,
+  "gate_sha256": "cf483f9aae1e1a330f0774e34e7b3817eb0f022b011f56d5abf580eab6e53fcc",
+  "results": [
+    {
+      "job": 7462,
+      "mode": "treepm-long",
+      "nodes": 1,
+      "peak_kib": 156856,
+      "peak_seconds": 2.7851193890019204,
+      "ranks": 1,
+      "record": "e33c34e7df68a3fc69ad8322b7b4814e0d6eae975685bfb36db957b83d97323b",
+      "stdout": [
+        "MATCH treepm-long 32 11 1 11 32768 32768 32768 32768 12288",
+        "BIND treepm-long 32 11 1 bfd34c9c9d26a3c8 bfaf9dd904cee119 32768 32768 125 6144 0 0.011136702",
+        "HELD 1 13 22 0",
+        "PASS 1 1"
+      ],
+      "threads": 1
+    },
+    {
+      "job": 7463,
+      "mode": "treepm-long",
+      "nodes": 2,
+      "peak_kib": 164868,
+      "peak_seconds": 2.9586342410038924,
+      "ranks": 3,
+      "record": "523d4df0667b1c67fbfdbb26da141a8d04297f4db51f88871a75ad7f79e410f8",
+      "stdout": [
+        "MATCH treepm-long 32 11 3 4 11264 11264 11264 17211 12288",
+        "BIND treepm-long 32 11 3 bfd34c9c9d26a3c8 bfaf9dd904cee119 11264 11264 125 6144 1455664 0.015403768",
+        "HELD 3 13 8 3",
+        "PASS 3 2"
+      ],
+      "threads": 2
+    },
+    {
+      "job": 7464,
+      "mode": "treepm-long",
+      "nodes": 2,
+      "peak_kib": 165696,
+      "peak_seconds": 3.0045628230000148,
+      "ranks": 4,
+      "record": "7819c2dc31be87aeaa4743778bec215102bc7b960448ae6bd633b33d7e75d9d6",
+      "stdout": [
+        "MATCH treepm-long 32 11 4 3 8192 8192 8192 11422 12288",
+        "BIND treepm-long 32 11 4 bfd34c9c9d26a3c8 bfaf9dd904cee119 8192 8192 125 6144 1649392 0.013752141",
+        "HELD 4 13 6 3",
+        "PASS 4 1"
+      ],
+      "threads": 1
+    },
+    {
+      "job": 7465,
+      "mode": "treepm-long",
+      "nodes": 2,
+      "peak_kib": 169984,
+      "peak_seconds": 3.078564595001808,
+      "ranks": 9,
+      "record": "cc34c07e461cc9db83659f6386e1254d90675158770590d7bfbc0fa3b49c10f8",
+      "stdout": [
+        "MATCH treepm-long 32 11 9 2 4096 4096 4096 6904 12288",
+        "BIND treepm-long 32 11 9 bfd34c9c9d26a3c8 bfaf9dd904cee119 4096 4096 125 6144 2072208 0.014308639",
+        "HELD 9 13 4 3",
+        "PASS 9 1"
+      ],
+      "threads": 1
+    },
+    {
+      "job": 7466,
+      "mode": "held",
+      "nodes": 2,
+      "peak_kib": 160704,
+      "peak_seconds": 2.749444131004566,
+      "ranks": 4,
+      "record": "4ffda53543e9e05590dc92493c19a30e2c8c5640d875d5e825fb481dd210a897",
+      "last_line": "PASS 4 1",
+      "threads": 1
+    },
+    {
+      "job": 7467,
+      "mode": "binding",
+      "nodes": 2,
+      "peak_kib": 160316,
+      "peak_seconds": 2.6933965799980797,
+      "ranks": 4,
+      "record": "278b568a6dff85069c2d4b118725b00488bc7cc5adb9dd4626d704393b1e3625",
+      "last_line": "PASS 4 1",
+      "threads": 1
+    }
+  ],
+  "source": "3949a7a845c7d80aa7bb88c9f8c19089cacacc83",
+  "workspace": 7461
+}
