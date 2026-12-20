@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from live_initial import cell, initial
-from run_live import configuration, submit
+from run_live import configuration, driver_mode, submit
 from verify_density import history
 from verify_live import THREADS, fit_records
 from test_density import sample
@@ -48,6 +48,15 @@ class Tests(unittest.TestCase):
         blocks[0]["edit_energy"] = 1.1e-12
         with self.assertRaisesRegex(ValueError, "energy jump"):
             fit_records(lines, 8, blocks)
+
+    def test_standalone_workers_enter_the_requested_team(self):
+        for label, expected in (("pilot", "serial"), ("pilot-fine", "rayon-3"),
+                                ("coarse-4", "rayon-4"), ("serial", "rayon-4"),
+                                ("pilot-mpi", "2"), ("duo", "2")):
+            tasks, _, threads = configuration("live", label)[3:6]
+            with self.subTest(case=label):
+                self.assertEqual(driver_mode(tasks, threads), expected)
+        self.assertEqual(driver_mode(2, 1), "1")
 
     def test_launcher_respects_pilot_and_resume_dependencies(self):
         calls = []

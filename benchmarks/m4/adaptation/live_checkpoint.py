@@ -94,10 +94,10 @@ def gas_state(data, stop, executable):
     joint = [math.fsum(masses), *map(math.fsum, momentum)]
     defect = max(abs(x-y) for x, y in zip(joint, initial()[:4]))
     require(defect < 1e-10, "joint conservation")
-    return sites, next_id, math.fsum(energy), caps.count(2**-23), defect
+    return sites, next_id, math.fsum(energy), caps.count(2**-23), defect, joint
 
 
-def inspect_state(data, grid, wrapped, fine, blocks, executable, *, band=None):
+def inspect_state(data, grid, wrapped, fine, blocks, executable, *, band=None, include_joint=False):
     """Read each native envelope. A zero grid denotes uncorrected volume CIC."""
     stop = len(blocks)
     if band is not None:
@@ -116,7 +116,7 @@ def inspect_state(data, grid, wrapped, fine, blocks, executable, *, band=None):
     state = Reader(data, 1)
     require(state.section() == b"adaptive-volume-density-v1"
             and state.take("BQ") == (int(fine), stop), "gravity clock")
-    sites, next_id, mechanical, fast, defect = gas_state(state.section(), stop, executable)
+    sites, next_id, mechanical, fast, defect, joint = gas_state(state.section(), stop, executable)
     state.finish()
     require(abs(mechanical-blocks[-1]["mechanical"][2]) <= 1e-12, "native mechanical energy")
     active = {entity(40, i) for i in range(64)}
@@ -133,6 +133,8 @@ def inspect_state(data, grid, wrapped, fine, blocks, executable, *, band=None):
     require(set(sites) == active and next_id == splits, "native gas census")
     require(abs(blocks[0]["mechanical"][0]-initial()[4]) <= 1e-12, "initial gas energy")
     result = dict(fast=fast, cells=len(sites), mechanical=mechanical, joint_defect=defect)
+    if include_joint:
+        result["joint"] = joint
     if grid:
         require(wrapped and outer.take("Q") == (last_edit,), "fit epoch")
         b = outer.take(f"{grid**3}d")
