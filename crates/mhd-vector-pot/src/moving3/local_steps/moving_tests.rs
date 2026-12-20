@@ -1707,6 +1707,10 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
             assert_eq!([sent, received], [0, 0]);
         }
         let partitioned = close_field && step.event.synchronized;
+        assert_eq!(
+            p.close_cell_blocks,
+            (cut >= ClosingCut::OwnerSlopes && partitioned).then_some([2, 32, 128 + 32 * 88, 0])
+        );
         assert_eq!(p.close_field, partitioned.then_some([64; 5]));
         assert_eq!(run.closed_field_storage(), partitioned.then_some([64, 64]));
         assert_eq!(

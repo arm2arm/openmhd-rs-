@@ -1,5 +1,5 @@
-//! A synchronized Lloyd parent is restaged before reuse. Only rank zero
-//! needs the rate vectors to reconstruct the ordered restart witness.
+//! A synchronized Lloyd parent is restaged before reuse. With owner slopes
+//! the complete cell witness is routed later in bounded ordinal intervals.
 use super::{CellRate, CellRates, Counts, Decoder, Encoder, Result, Route};
 use crate::moving3::{ClosingRates, Epoch, Vec3, sub};
 use mhd_io::{digest, seal, unseal};
@@ -269,9 +269,16 @@ impl Route<'_> {
             result?;
         }
         let (mut block, summary) = cut.pack(rank, ids, &rows);
-        rows.raw = Vec::new();
-        rows.chi = Vec::new();
-        rows.target = Vec::new();
+        let owner_witness = owner_defect.is_some_and(|e| e.magnetic.samples().owner_slopes());
+        self.transport.agree_bytes(&[u8::from(owner_witness)])?;
+        if owner_witness {
+            // The producer's unchanged summary commits to all its rate rows.
+            drop(std::mem::take(&mut block));
+        } else {
+            rows.raw = Vec::new();
+            rows.chi = Vec::new();
+            rows.target = Vec::new();
+        }
         let ranks: Vec<_> = (0..size).collect();
         let packets = self.transport.exchange(&ranks, &|_| Ok(summary.clone()))?;
         // Each producer checks its own echoed contribution. All peers must
@@ -287,6 +294,15 @@ impl Route<'_> {
             .filter(|(r, _)| *r != rank)
             .map(|(_, p)| p.len())
             .sum();
+        if owner_witness {
+            let closing = ClosingRates {
+                owner_witness,
+                bounds: totals.bounds,
+                commitment: totals.commitment,
+                inventory: [ids.len(), rows.raw.len(), self.cells.len(), 0, metadata],
+            };
+            return Ok((rows, closing));
+        }
         let mut out = vec![Vec::new(); size];
         if rank != WRITER {
             out[WRITER] = std::mem::take(&mut block);
@@ -304,6 +320,7 @@ impl Route<'_> {
         // The caller agrees on the result before constructing the witness.
         // Local timestep limits never leave their owner.
         let closing = ClosingRates {
+            owner_witness,
             bounds: totals.bounds,
             commitment: totals.commitment,
             inventory: [

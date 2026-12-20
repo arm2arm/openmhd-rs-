@@ -189,6 +189,18 @@ impl CellMap {
             requests.bind(self, cells, &stencil, &mut proof);
         }
         let (rows, key) = self.closing_rows(layout, &all, h, cells, &stencil, tick, time, proof)?;
+        if epoch.magnetic.samples().owner_slopes() {
+            // The same reviewed gas intervals cover all cells in ID order.
+            // Use the physical field already checked by the gas receipts.
+            let delivered = agreed(
+                layout,
+                field
+                    .delivered
+                    .as_ref()
+                    .ok_or_else(|| "missing closing field review".into()),
+            )?;
+            review.check(layout, epoch, model, (tick, time), delivered, |b| *b)?;
+        }
         if let Some(hash) = field.producer_key {
             let hashes = owner_digests(layout, rank, hash)?;
             work.field_key = Some(digest(&[hashes.as_flattened()]));

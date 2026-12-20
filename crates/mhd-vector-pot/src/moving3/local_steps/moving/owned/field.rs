@@ -1,5 +1,5 @@
-//! Evaluate the synchronized physical curl on the closing cut. Only
-//! the restart writer assembles the dense witness. A common-clock
+//! Evaluate the synchronized physical curl on the closing cut. Owner
+//! slopes need only the gas stencil and ordered review rows. A common-clock
 //! fallback or an explicit diagnostic can collect the accepted field.
 use super::*;
 use mhd_io::digest;
@@ -187,8 +187,13 @@ pub(super) fn prepare(
             Ok(curl.into_iter().map(|b| add(b, model.mean_field)).collect())
         }),
     )?;
-    let wanted = agree(layout, plan.with_receiver(&map.owner, |_| close::WRITER))?;
-    let rows = deliver(map, layout, &wanted, &local)?;
+    let owner_witness = epoch.magnetic.samples().owner_slopes();
+    layout.agree_bytes(&[u8::from(owner_witness)])?;
+    let dense = (!owner_witness)
+        .then(|| agree(layout, plan.with_receiver(&map.owner, |_| close::WRITER)))
+        .transpose()?;
+    let wanted = dense.as_ref().unwrap_or(plan);
+    let rows = deliver(map, layout, wanted, &local)?;
     // Bind the field to the existing, clocked return receipt for gas.
     // A writer may receive B without needing the gas at that index.
     let append = |w: &mut Encoder, i: usize, b: &Vec3| {
@@ -203,14 +208,14 @@ pub(super) fn prepare(
         append(&mut proof.recv[map.owner[i]], i, b);
     }
     let producer_key = Some(digest(&[&block(rank, &local)]));
-    let saved = if rank == close::WRITER {
+    let saved = if !owner_witness && rank == close::WRITER {
         rows.values().copied().collect()
     } else {
         local
     };
     agree(
         layout,
-        if rank == close::WRITER {
+        if !owner_witness && rank == close::WRITER {
             if saved.len() != n {
                 Err("incomplete magnetic witness".into())
             } else {
