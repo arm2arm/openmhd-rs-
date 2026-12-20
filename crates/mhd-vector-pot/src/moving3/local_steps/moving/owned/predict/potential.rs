@@ -30,6 +30,27 @@ pub(super) fn samples(
     gas: &HaloPlan,
     targets: &[Vec<usize>],
 ) -> Result<HaloPlan> {
+    if targets.len() != op.mesh().cells().len() || targets.len() != gas.owners().len() {
+        return Err("unmatched potential target and gas catalogues".into());
+    }
+    let rings = (0..targets.len())
+        .map(|i| op.routing_ring(i))
+        .collect::<Option<Vec<_>>>();
+    if let Some(graph) = rings {
+        // Gas shadows need their own A and phi even outside a local fit.
+        let shadows =
+            (0..targets.len()).flat_map(|i| gas.receivers(i).iter().map(move |&r| (i, r)));
+        let needs = grouped(&graph, targets).chain(shadows);
+        return Ok(HaloPlan::new(gas.owners().to_vec(), needs)?);
+    }
+    explicit_samples(op, gas, targets)
+}
+
+fn explicit_samples(
+    op: &SharedFaceCurl3,
+    gas: &HaloPlan,
+    targets: &[Vec<usize>],
+) -> Result<HaloPlan> {
     let needs = targets.iter().enumerate().flat_map(|(i, ranks)| {
         let samples = std::iter::once(i).chain(op.routing_owners(i));
         samples
@@ -37,6 +58,79 @@ pub(super) fn samples(
             .chain(gas.receivers(i).iter().map(move |&rank| (i, rank)))
     });
     Ok(HaloPlan::new(gas.owners().to_vec(), needs)?)
+}
+
+/// Compute the union of receiver sets, never coefficients. Each ordinal
+/// of a periodic neighbour denotes the same transferable state in every
+/// image. Each request includes its centre. Starting a depth-two request
+/// one round later than a depth-three request gives precisely its radius,
+/// even if both requests reach the same cell along different paths.
+fn grouped<'a>(
+    graph: &'a [(u8, &'a [usize])],
+    targets: &[Vec<usize>],
+) -> impl Iterator<Item = (usize, usize)> + 'a {
+    use std::collections::BTreeMap;
+    let mut groups = BTreeMap::<usize, Vec<(usize, u64)>>::new();
+    for (i, ranks) in targets.iter().enumerate() {
+        for &rank in ranks {
+            let group = groups.entry(rank / 64).or_default();
+            if group.last().is_none_or(|&(j, _)| j != i) {
+                group.push((i, 0));
+            }
+            group.last_mut().expect("group seeded").1 |= 1u64 << (rank % 64);
+        }
+    }
+
+    // Only the active rows of each word are visited. Do not allocate an
+    // Ncells by Nranks bitmap or scan every cell for each group of 64.
+    let mut current = vec![0u64; graph.len()];
+    let mut next = vec![0u64; graph.len()];
+    let mut active = Vec::new();
+    let mut touched = Vec::new();
+    groups.into_iter().flat_map(move |(word, seeds)| {
+        let depth = seeds.iter().map(|&(i, _)| graph[i].0).max().unwrap_or(0);
+        for remaining in (1..=depth).rev() {
+            for &(i, mask) in &seeds {
+                if graph[i].0 == remaining {
+                    if current[i] == 0 {
+                        active.push(i);
+                    }
+                    current[i] |= mask;
+                }
+            }
+            for &i in &active {
+                let bits = current[i];
+                for &j in graph[i].1 {
+                    if next[j] == 0 {
+                        touched.push(j);
+                    }
+                    next[j] |= bits;
+                }
+            }
+            // Merge only after the whole round. In-place propagation
+            // would make the radius depend on the input order.
+            for j in touched.drain(..) {
+                if current[j] == 0 {
+                    active.push(j);
+                }
+                current[j] |= std::mem::take(&mut next[j]);
+            }
+        }
+        let rows: Vec<_> = active
+            .drain(..)
+            .map(|i| (i, std::mem::take(&mut current[i])))
+            .collect();
+        rows.into_iter().flat_map(move |(i, mut bits)| {
+            std::iter::from_fn(move || {
+                if bits == 0 {
+                    return None;
+                }
+                let rank = word * 64 + bits.trailing_zeros() as usize;
+                bits &= bits - 1;
+                Some((i, rank))
+            })
+        })
+    })
 }
 
 pub(super) fn subscriptions(op: &SharedFaceCurl3, gas: &HaloPlan) -> Result<HaloPlan> {
@@ -122,6 +216,79 @@ mod tests {
     use moving_mesh::three_d::{Boundary3, Domain3, Generator3, Image3, fit::SampleKey3};
 
     #[test]
+    fn receiver_groups_match_independent_walks_across_words_and_depths() {
+        use std::collections::BTreeSet;
+        // Directed edges, periodic repeats, a disconnected vertex and
+        // overlap between shallow and deep paths for the same rank.
+        let graph: [(u8, &[usize]); 9] = [
+            (2, &[1, 1]),
+            (3, &[2, 3]),
+            (2, &[3]),
+            (3, &[4]),
+            (2, &[5, 5]),
+            (3, &[6]),
+            (2, &[7]),
+            (3, &[0]),
+            (2, &[8]),
+        ];
+        for start in 0..graph.len() {
+            let mut requests = vec![vec![]; graph.len()];
+            requests[start] = vec![0, 63, 64, 65, 127, 128, 64, 4097];
+            requests[(start + 3) % graph.len()].extend([63, 128, 192]);
+            let mut reference = BTreeSet::new();
+            for (i, ranks) in requests.iter().enumerate() {
+                let mut seen = BTreeSet::from([i]);
+                for _ in 0..graph[i].0 {
+                    for j in seen.clone() {
+                        seen.extend(graph[j].1.iter().copied());
+                    }
+                }
+                for j in seen {
+                    reference.extend(ranks.iter().map(|&r| (j, r)));
+                }
+            }
+            let actual: Vec<_> = grouped(&graph, &requests).collect();
+            assert_eq!(actual.len(), reference.len());
+            assert_eq!(actual.into_iter().collect::<BTreeSet<_>>(), reference);
+        }
+        assert_eq!(grouped(&graph, &vec![vec![]; graph.len()]).count(), 0);
+    }
+
+    // Optional single-process timing on the same validated fit keys.
+    // The rank labels below exercise one and two words. No MPI calls
+    // or physical updates are included. Timing is never a pass condition.
+    fn measure_planning(op: &SharedFaceCurl3, gas: &HaloPlan) -> Result<()> {
+        use std::{hint::black_box, time::Instant};
+        for labels in [4, 8, 96] {
+            let origins: Vec<_> = (0..gas.owners().len()).map(|i| vec![i % labels]).collect();
+            let targets = expand(op, &origins)?;
+            let build = |fast| {
+                if fast {
+                    samples(op, gas, &targets)
+                } else {
+                    explicit_samples(op, gas, &targets)
+                }
+            };
+            let baseline = build(false)?;
+            let candidate = build(true)?;
+            for i in 0..gas.owners().len() {
+                assert_eq!(candidate.receivers(i), baseline.receivers(i));
+            }
+            for round in 0..8 {
+                for fast in [round % 2 != 0, round % 2 == 0] {
+                    let start = Instant::now();
+                    for _ in 0..32 {
+                        black_box(build(fast)?);
+                    }
+                    let ns = start.elapsed().as_nanos();
+                    println!("MAGPLAN {labels} {round} {} 32 {ns}", u8::from(fast));
+                }
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
     fn corner_halo_matches_dense_curl_and_omits_distant_samples() -> Result<()> {
         // Permute the IDs so that no geometric neighbourhood is an ID range.
         let sites = (0..512)
@@ -155,6 +322,36 @@ mod tests {
         let mut owners = vec![1; n];
         owners[0] = 0;
         let gas = HaloPlan::new(owners, [(27, 2), (27, 2), (9, 0)])?;
+        let incident: Vec<_> = full
+            .mesh()
+            .face_endpoints()
+            .enumerate()
+            .filter_map(|(j, f)| (f.left == 0 || f.right == Some(0)).then_some(j))
+            .collect();
+        let compressed = SharedFaceCurl3::for_limiter(
+            full.mesh().clone(),
+            geometry,
+            &full.window_keys(true)?,
+            &[0],
+            &[9],
+            Some(&incident),
+            true,
+            true,
+        )?;
+        assert!((0..n).all(|i| compressed.routing_ring(i).is_some()));
+        if std::env::var_os("OPENMHD_MEASURE_MAGNETIC_PLAN").is_some() {
+            measure_planning(&compressed, &gas)?;
+        }
+        let mut targets: Vec<_> = (0..n).map(|i| vec![i % 96]).collect();
+        for _ in 0..3 {
+            let grouped = samples(&compressed, &gas, &targets)?;
+            let explicit = explicit_samples(&full, &gas, &targets)?;
+            for i in 0..n {
+                assert_eq!(grouped.receivers(i), explicit.receivers(i));
+            }
+            targets = expand(&compressed, &targets)?;
+        }
+        assert!(samples(&compressed, &gas, &targets[1..]).is_err());
         let plan = subscriptions(&cut, &gas)?;
         plan.validate(4)?;
         let selected = |rank| (0..n).filter(|&i| plan.wanted(i, rank)).collect::<Vec<_>>();
