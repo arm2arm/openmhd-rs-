@@ -1416,7 +1416,8 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
         );
     }
     if slopes {
-        println!("CELLFAULTS {} late-field rollback retry", layout.rank());
+        // Existing owner-slope runners consume exactly thirteen stdout records.
+        eprintln!("CELLFAULTS {} late-field rollback retry", layout.rank());
         println!(
             "SLOPEFAULTS {} finite missing close opening rollback retry",
             layout.rank()
