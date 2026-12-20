@@ -32,15 +32,17 @@ def near(x, y, tag, tol=1e-12):
     return delta
 
 
-def geometry(site):
-    xyz = np.indices(GRID)[::-1].reshape(3, -1).T
-    lines = site[np.arange(N)*(N*N+N+1)]
+def geometry(site, side=N):
+    grid = (side,)*3
+    require(site.shape == (side**3, 3), "gas site count")
+    xyz = np.indices(grid)[::-1].reshape(3, -1).T
+    lines = site[np.arange(side)*(side*side+side+1)]
     for k in range(3):
         near(site[:, k], lines[xyz[:, k], k], "common plane")
     product = Product(lines, 16)
-    width = product.width[xyz, np.arange(3)].reshape(GRID+(3,))
+    width = product.width[xyz, np.arange(3)].reshape(grid+(3,))
     mid = product.front-.5*product.width
-    centroid = mid[xyz, np.arange(3)].reshape(GRID+(3,))
+    centroid = mid[xyz, np.arange(3)].reshape(grid+(3,))
     return width, centroid
 
 
@@ -56,8 +58,9 @@ def compatible(a, width):
 
 def divergences(b, width, center):
     """Refit the six adjacent cell values with one intercept and three slopes."""
-    design = np.zeros(GRID+(6, 4))
-    target = np.empty(GRID+(6, 3))
+    require(width.shape == center.shape == b.shape, "divergence grid")
+    design = np.zeros(b.shape[:-1]+(6, 4))
+    target = np.empty(b.shape[:-1]+(6, 3))
     volume = width.prod(axis=-1)
     for k in range(3):
         weight = np.sqrt(volume/width[..., k])
@@ -87,22 +90,25 @@ def divergences(b, width, center):
     return np.stack([diagonal.sum(axis=-1), means, limited], axis=-1)
 
 
-def exact():
-    x, y, _ = (2*np.pi*SITES).T
-    sx, sy = np.sinc(1/N), np.sinc(2/N)
+def exact(side=N):
+    require(side in (8, 16, 32), "induction resolution")
+    sites = coordinate(side)+.5/side
+    grid = (side,)*3
+    x, y, _ = (2*np.pi*sites).T
+    sx, sy = np.sinc(1/side), np.sinc(2/side)
     amp = 1e-3*sx*sy
     mode = amp*np.cos(x+2*y)
     b = MEAN+np.column_stack([2*mode, -mode, np.zeros_like(mode)])
-    shape = GRID+(3,)
-    width, center = geometry(SITES)
+    shape = grid+(3,)
+    width, center = geometry(sites, side)
     div = divergences(b.reshape(shape), width, center)
     # Exact area averages on positive x and y faces retain the transverse sinc.
-    fx = .25+.002*sy*np.cos(x+2*y+np.pi/N)
-    fy = -.001*sx*np.cos(x+2*y+2*np.pi/N)
-    net = N*sum(f-plane(f, k, -1) for k, f in enumerate(
-        [fx.reshape(GRID), fy.reshape(GRID)]))
+    fx = .25+.002*sy*np.cos(x+2*y+np.pi/side)
+    fy = -.001*sx*np.cos(x+2*y+2*np.pi/side)
+    net = side*sum(f-plane(f, k, -1) for k, f in enumerate(
+        [fx.reshape(grid), fy.reshape(grid)]))
     near(net, 0., "exact normal flux", 1e-14)
-    symbol = N*amp*np.sin(x+2*y)*(np.sin(4*np.pi/N)-2*np.sin(2*np.pi/N))
+    symbol = side*amp*np.sin(x+2*y)*(np.sin(4*np.pi/side)-2*np.sin(2*np.pi/side))
     for k in (0, 1):
         near(div[..., k].ravel(), symbol, "centered divergence symbol")
     return div.reshape(-1, 3), maximum(net)
@@ -119,17 +125,23 @@ def compare_baseline(path, fields, maxima):
     near(endpoints, maxima[::2], "baseline diagnostics")
 
 
-def measure(case, raw, original=None):
+def measure(case, raw, original=None, *, side=N, norms=False, subdivisions=1):
     motion, clock, force = case
     require(case in CASES, "registered control")
+    require(side in (8, 16, 32) and (side == N or original is None), "induction resolution")
+    require(subdivisions in (1, 4) and (subdivisions == 1 or original is None), "induction clock")
+    count_cells = side**3
+    sites = coordinate(side)+.5/side
     rows = iter(raw.decode("ascii").splitlines())
+    if side != N or subdivisions != 1:
+        require(next(rows).split() == ["GRID", str(side), "16", "8"], "wrong resolution")
     header = next(rows).split()
     require(header[:4] == ["INDUCTION", *case] and len(header) == 5
-            and float(header[-1]) == DT, "wrong case")
+            and float(header[-1]) == DT/subdivisions, "wrong case")
 
     def block(tag, prefix, count):
         q = []
-        for i in range(N**3):
+        for i in range(count_cells):
             values = next(rows).split()
             lead = [tag, *prefix, str(i)]
             require(values[:len(lead)] == lead and len(values) == len(lead)+count, "row order")
@@ -137,27 +149,30 @@ def measure(case, raw, original=None):
         require(np.isfinite(q).all(), "nonfinite row")
         return np.array(q)
 
-    analytic, exact_flux = exact()
+    analytic, exact_flux = exact(side)
     exact_error = near(block("EXACT", [], 3), analytic, "manufactured field")
     counters, frames, fields = [], [], []
     for step in range(5):
-        if step:
+        for tick in range(subdivisions if step else 0):
+            number = (step-1)*subdivisions+tick+1
             close = next(rows).split()
-            require(close[:2] == ["CLOSE", str(step)] and len(close) == 7, "closing order")
+            require(close[:2] == ["CLOSE", str(number)] and len(close) == 7, "closing order")
             ticks, mixed, cells, opened = map(int, close[2:6])
             work = float(close[6])
-            require((mixed, cells, opened) == (0 if clock == "fast" else 1024,
-                    1024 if clock == "fast" else 768, int(motion != "fixed")), "clock coverage")
-            require(ticks > 0 and np.isfinite(work) and (work == 0) == (force == "off"),
+            require((mixed, cells, opened) == (0 if clock == "fast" else 2*count_cells,
+                    2*count_cells if clock == "fast" else 3*count_cells//2,
+                    int(motion != "fixed")), "clock coverage")
+            require(ticks == (2 if clock == "fast" else 4)
+                    and np.isfinite(work) and (work == 0) == (force == "off"),
                     "body force work")
             counters.append([ticks, mixed, cells, opened, work])
         q = block("CELL", [str(step)], 22)
         site, center, vol = q[:, :3], q[:, 3:6], q[:, 6]
-        width, expected = geometry(site)
+        width, expected = geometry(site, side)
         near(center, expected.reshape(-1, 3), "cell centroids")
         near(vol, width.prod(axis=-1).ravel(), "cell volumes")
         if step == 0 or motion == "fixed":
-            near(site, SITES, "stationary lattice")
+            near(site, sites, "stationary lattice")
         else:
             require(np.ptp(width.reshape(-1, 3), axis=0).min() > 1e-8, "missing deformation")
         a, b, reported, gas, pressure = q[:, 7:10], q[:, 10:13], q[:, 13:16], q[:, 16:21], q[:, 21]
@@ -168,7 +183,7 @@ def measure(case, raw, original=None):
         near(gas[:, 0].sum(), 1., "gas mass")
         internal = gas[:, 4]-.5*(gas[:, 1:4]**2).sum(axis=1)/gas[:, 0]
         near(pressure, (2/3)*(internal/vol-.5*(b*b).sum(axis=1)), "pressure")
-        shape = GRID+(3,)
+        shape = (side,)*3+(3,)
         recovered = divergences(b.reshape(shape), width, expected).reshape(-1, 3)
         worst = near(recovered, reported, "independent operators")
         near(vol@reported[:, 1:], 0., "face cancellation")
@@ -182,6 +197,9 @@ def measure(case, raw, original=None):
                            compatible_div=maximum(centered),
                            compatible_difference=maximum(b-MEAN-test_b.reshape(-1, 3)),
                            passes=bool(maxima.max() <= 1e-10)))
+        if norms:
+            frames[-1].update(l1=(vol@np.abs(reported)).tolist(),
+                              l2=np.sqrt(vol@(reported**2)).tolist())
         fields.append(b)
     require(next(rows, None) is None, "trailing rows")
     if original is not None and clock == "mixed" and motion != "fixed" and force == "live":
@@ -197,6 +215,10 @@ if __name__ == "__main__":
     parser.add_argument("case", nargs=3)
     parser.add_argument("trace", type=Path)
     parser.add_argument("--original", type=Path)
+    parser.add_argument("--side", type=int, choices=(8, 16, 32), default=N)
+    parser.add_argument("--norms", action="store_true")
+    parser.add_argument("--subdivisions", type=int, choices=(1, 4), default=1)
     args = parser.parse_args()
-    print(json.dumps(measure(tuple(args.case), args.trace.read_bytes(), args.original),
+    print(json.dumps(measure(tuple(args.case), args.trace.read_bytes(), args.original,
+                             side=args.side, norms=args.norms, subdivisions=args.subdivisions),
                      indent=2, allow_nan=False, sort_keys=True))
