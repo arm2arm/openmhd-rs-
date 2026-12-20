@@ -19,7 +19,7 @@ use mpi::{Threading, traits::*};
 use openmhd_mpi::transport::MpiLayout;
 use std::{cell::Cell, num::NonZeroUsize, result::Result as StdResult};
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Fault {
     None,
     Face,
@@ -110,6 +110,54 @@ impl<const N: usize> RepeatedRows<N> for ChangedPeerValue<'_, N> {
         *value = f64::from_bits(value.to_bits() ^ 1);
         Ok(rows)
     }
+}
+
+// Mirror the three grouped drift publications in certified/publish.rs.
+// A surface is available only on the two owner-incidence paths. The
+// most recent layout keeps the second moment entirely on the cell owner.
+const BLOCKS: u64 = 0x564f_524f_434c_000e;
+const OWNED: u64 = 0x564f_524f_434c_000f;
+const LOCAL_MOMENTS: u64 = 0x564f_524f_434c_0010;
+
+fn damage_block(row: &mut Vec<u8>, fault: Fault) -> bool {
+    let Some((tag, payload)) = [BLOCKS, OWNED, LOCAL_MOMENTS]
+        .into_iter()
+        .find_map(|tag| mhd_io::unseal(row, tag).ok().map(|body| (tag, body)))
+    else {
+        return false;
+    };
+    // A generation, tile origin, producer, count and measurement budget.
+    const VOLUME: usize = 128;
+    let offset = match fault {
+        Fault::BlockMissing => {
+            row.clear();
+            return true;
+        }
+        Fault::BlockFinite => VOLUME,
+        Fault::BlockSurface if tag != BLOCKS => {
+            let after_centroid = VOLUME + 4 * size_of::<f64>();
+            let tensor = if tag == LOCAL_MOMENTS {
+                0
+            } else {
+                match payload.get(after_centroid) {
+                    Some(1) => 49,
+                    Some(0) => 73,
+                    _ => return false,
+                }
+            };
+            after_centroid + tensor + size_of::<f64>() // bounding radius
+        }
+        _ => return false,
+    };
+    if payload.len() < offset + size_of::<f64>() {
+        return false;
+    }
+    // A finite low-bit change with a valid seal exercises the independent
+    // producer receipt, even when the changed value is still admissible.
+    let mut body = payload.to_vec();
+    body[offset] ^= 1;
+    *row = mhd_io::seal(tag, &body);
+    true
 }
 
 struct Damaged<'a, const N: usize>(Box<dyn RepeatedRows<N> + 'a>, Fault);
@@ -465,39 +513,12 @@ impl Layout for Check<'_> {
         // Simulate one bad recipient, after the collective completed.
         if self.rank() == 1 {
             let fault = self.fault.get();
-            const BLOCKS: u64 = 0x564f_524f_434c_000e;
-            const OWNED: u64 = 0x564f_524f_434c_000f;
             if matches!(
                 fault,
                 Fault::BlockFinite | Fault::BlockMissing | Fault::BlockSurface
             ) {
                 for (row, &producer) in rows.iter_mut().zip(owners) {
-                    if producer == self.rank() {
-                        continue;
-                    }
-                    let tag = if mhd_io::unseal(row, OWNED).is_ok() {
-                        OWNED
-                    } else {
-                        BLOCKS
-                    };
-                    if let Ok(payload) = mhd_io::unseal(row, tag) {
-                        if fault == Fault::BlockMissing {
-                            row.clear();
-                        } else {
-                            // Change a low bit in the first volume after the
-                            // generation, origin, owner, count and cost fields.
-                            let mut body = payload.to_vec();
-                            let offset = if fault == Fault::BlockSurface {
-                                // Skip volume, centroid, the optional lower half
-                                // of the second moment and the measured radius.
-                                let lower = if body[128 + 32] == 0 { 24 } else { 0 };
-                                128 + 89 + lower
-                            } else {
-                                128
-                            };
-                            body[offset] ^= 1;
-                            *row = mhd_io::seal(tag, &body);
-                        }
+                    if producer != self.rank() && damage_block(row, fault) {
                         self.fault.set(Fault::None);
                         break;
                     }
@@ -1319,7 +1340,13 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
         let changed = layout.fault.replace(Fault::None) == Fault::None;
         let counts = layout.sum_words([i64::from(changed), i64::from(rejected)]);
         if counts != [1, layout.ranks().get() as i64] {
-            return Err("expected one damaged message and rejection on every rank".into());
+            return Err(format!(
+                "{fault:?} changed {} messages and was rejected on {} of {} ranks",
+                counts[0],
+                counts[1],
+                layout.ranks()
+            )
+            .into());
         }
         let restored = run.checkpoint_bytes(tag)? == parent
             && run.local_pending_cells() == 0
@@ -1913,5 +1940,76 @@ fn main() {
     if let Err(e) = run() {
         eprintln!("rank {}: {e}", world.rank());
         world.abort(1);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn packet(tag: u64, symmetric: bool) -> (Vec<u8>, usize) {
+        let mut w = mhd_io::Encoder::new();
+        w.bytes(&[0; 32]);
+        for v in [0, 0, 1, 0, 0, 0, 0, 0] {
+            w.usize(v);
+        }
+        w.floats(&[0.; 3]);
+        w.float(1.);
+        w.floats(&[0.; 3]);
+        if tag != LOCAL_MOMENTS {
+            w.boolean(symmetric);
+            w.floats(&[0.; 6]);
+            if !symmetric {
+                w.floats(&[1.; 3]);
+            }
+        }
+        w.float(0.75);
+        let mut data = w.finish();
+        let surface = data.len();
+        if tag != BLOCKS {
+            data.extend_from_slice(&6_f64.to_le_bytes());
+            data.extend_from_slice(&0.5_f64.to_le_bytes());
+        }
+        (mhd_io::seal(tag, &data), surface)
+    }
+
+    #[test]
+    fn drift_faults_change_only_the_intended_metric_and_keep_the_seal() {
+        for (tag, symmetric) in [
+            (BLOCKS, true),
+            (OWNED, true),
+            (OWNED, false),
+            (LOCAL_MOMENTS, true),
+        ] {
+            let (original, surface) = packet(tag, symmetric);
+            for (fault, offset) in [(Fault::BlockFinite, 128), (Fault::BlockSurface, surface)] {
+                let mut row = original.clone();
+                let changed = damage_block(&mut row, fault);
+                let mut expected = mhd_io::unseal(&original, tag).unwrap().to_vec();
+                if tag == BLOCKS && fault == Fault::BlockSurface {
+                    assert!(!changed);
+                } else {
+                    assert!(changed);
+                    expected[offset] ^= 1;
+                }
+                assert_eq!(mhd_io::unseal(&row, tag).unwrap(), expected);
+            }
+            let mut row = original;
+            assert!(damage_block(&mut row, Fault::BlockMissing));
+            assert!(row.is_empty());
+        }
+    }
+
+    #[test]
+    fn drift_faults_skip_unrelated_or_truncated_payloads() {
+        for mut row in [
+            mhd_io::seal(BLOCKS - 1, &[0; 256]),
+            mhd_io::seal(LOCAL_MOMENTS, &[0; 175]),
+            mhd_io::seal(OWNED, &[0; 128]),
+        ] {
+            let original = row.clone();
+            assert!(!damage_block(&mut row, Fault::BlockSurface));
+            assert_eq!(row, original);
+        }
     }
 }
