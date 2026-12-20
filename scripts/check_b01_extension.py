@@ -18,7 +18,8 @@ SERIES = {QUARTER: PACKET, THROUGH: DEFAULT, 40: ROOT / "b01-gauge-w40-20261214"
           68: ROOT / "b01-gauge-w68-20261215", 72: ROOT / "b01-gauge-w72-20261215",
           76: ROOT / "b01-gauge-w76-20261215", 80: ROOT / "b01-gauge-w80-20261215",
           84: ROOT / "b01-gauge-w84-20261216", 88: ROOT / "b01-gauge-w88-20261216",
-          92: ROOT / "b01-gauge-w92-20261216", 96: ROOT / "b01-gauge-w96-20261220"}
+          92: ROOT / "b01-gauge-w92-20261216", 96: ROOT / "b01-gauge-w96-20261220",
+          100: ROOT / "b01-gauge-w100-20261220", 104: ROOT / "b01-gauge-w104-20261220"}
 
 
 def packets(folder, through, after=QUARTER):
