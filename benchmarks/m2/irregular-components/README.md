@@ -54,3 +54,47 @@ controls. Each case in array 7484 ran on one core with a 4 GiB limit.
 The two inspections took 3.33 and 3.45 seconds and at most 109,028 KiB
 on nnewl2. Job 7485 checked both digests. The largest scaled difference
 in the signed additivity check was below 6.44e−15.
+
+## All three caps
+
+With active limiting in the search, all six raw RMS values of the
+two full-vector witnesses fell below the coarse bounds. Restoring
+the correct constant $B_z$ while holding $B_x$ and $B_y$ fixed
+improved L1 again but left **only one** RMS below its bound, the
+limited-face comparison for xyz. The [signed data](nonlinear.json)
+show negative interaction terms for every pair. These specific
+solutions used the vertical component to cancel horizontal
+divergence. The result cannot establish that any other solution
+would have to do so.
+
+| Field | RMS of z error | Peak z error | Relative L1 | Cell fit | Arithmetic face | Limited face |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| xy | 0.01424 | 0.12066 | 19.09% → 18.41% | 0.29930 → 0.36581 | 0.36216 → 0.45968 | 0.41031 → 0.43955 |
+| xyz | 0.00374 | 0.02657 | 20.42% → 19.63% | 0.08346 → 0.10460 | 0.10682 → 0.13600 | 0.13141 → 0.14355 |
+
+At `d2d1cabc`, Slurm 7492 passed twelve controls. Array 7493 used
+3.19 and 3.37 seconds and at most 108,544 KiB with the same limits.
+Job 7494 checked both digests. The largest scaled additivity discrepancy
+was below 8.59e−15. See the [separate constrained search](AXIAL.md)
+for a direct test of the z-only potential constraint.
+
+## Replay
+
+Use the [same Rust observer and Python environment](../irregular-feasibility/README.md)
+as the original submissions. Run the tests first. Then run each study
+and family in a separate clean working directory on a compute node.
+Set `root` to the checkout and `program` to the absolute observer path
+from commit `08919c5b`. Each command prints one JSON record that can be
+compared with the corresponding key of the study's JSON here.
+
+```sh
+set -eu
+d="$root/benchmarks/m2"
+export PYTHONPATH="$root/reana:$d/irregular-joint-trace:$d/irregular-feasibility"
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1
+python3 -B "$d/irregular-joint-trace/test_joint.py" -v
+python3 -B "$d/irregular-feasibility/test_feasibility.py" -v
+python3 -B "$d/irregular-components/test_audit.py" -v
+# study is feasibility or nonlinear. family is xy or xyz.
+python3 -B "$d/irregular-components/audit.py" "$d/irregular-$study" "$family" "$program"
+```
