@@ -1,0 +1,77 @@
+"""Run all six orders of the shared, magnetic and tight-search solvers."""
+import gzip
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+from hashlib import sha256
+
+# Each position is used twice by each mode. Each adjacent order occurs twice.
+ORDERS = ("SMT", "TMS", "MTS", "STM", "TSM", "MST")
+
+
+def sha(data):
+    return sha256(data).hexdigest()
+
+
+def trace(rows):
+    return sha(json.dumps([r["trace"] for r in rows], separators=(",",":")).encode())
+
+
+def main():
+    job = json.loads(Path("orders.json").read_bytes())
+    if sha(Path(__file__).read_bytes()) != job["driver"]:
+        raise ValueError("unmatched order runner")
+    result = []
+    for round_id, order in enumerate(ORDERS,1):
+        for slot, code in enumerate(order,1):
+            folder = Path(f"{round_id}-{slot}-{code}")
+            folder.mkdir()
+            spec = dict(job["case"], mode="restart" if code=="T" else "control")
+            case = Path("shared.py" if code=="S" else "cover.py")
+            spec["runner"] = sha(case.read_bytes())
+            if spec["runner"] != job["program"][code]:
+                raise ValueError("unmatched case")
+            shutil.copyfile(case, folder/"case.py")
+            for file in ("mpi_runtime.py", "pending.gz",
+                         *(f"binary-{i}" for i in range(spec["parts"]))):
+                shutil.copyfile(file, folder/file)
+            (folder/"case.json").write_text(json.dumps(spec))
+            start = time.monotonic()
+            subprocess.run([sys.executable,"-B","case.py"], cwd=folder, check=True, timeout=1000)
+            report = json.loads((folder/"receipt.json").read_bytes())
+            checkpoint = gzip.decompress((folder/"native.gz").read_bytes())
+            ranks = report["ranks"]
+            if (report["case"] != spec or sha(checkpoint) != job["final"] or
+                    report["checkpoint"] != job["final"] or trace(ranks) != job["history"] or
+                    len(ranks)!=spec["ranks"]):
+                raise ValueError("unmatched serial checkpoint or per-rank history")
+            work = []
+            for rank, record in enumerate(ranks):
+                def lines(tag):
+                    values = [l.split() for l in record["diagnostics"] if l.startswith(tag+" ")]
+                    if not all(int(l[1])==rank for l in values):
+                        raise ValueError("unmatched rank")
+                    return values
+                cost, windows, fits = (lines(tag) for tag in ("COST","WINDOW","FITS"))
+                path = lines("PATHSITES")
+                limits = lines("LIMITED")
+                prep = lines("SAMPLES")+lines("OPENSAMPLES")
+                stats = [len(t) for t in (cost,windows,fits,path,limits,prep)]
+                if stats != [1,14,14,14 if code=="T" else 0,14 if code!="S" else 0,17 if code!="S" else 0]:
+                    raise ValueError("unmatched mode")
+                work.append(dict(rank=rank, advance=float(cost[0][2]), peak=int(cost[0][3]),
+                    received=int(cost[0][5]), fits=sum(int(l[4]) for l in fits),
+                    proofs=sum(int(l[4]) for l in windows), path=sum(float(l[-1]) for l in windows),
+                    broad=sum(int(l[4]) for l in path), retained=sum(int(l[5]) for l in path),
+                    samples=sum(int(l[7]) for l in prep), supplied=sum(int(l[6]) for l in prep)))
+            result.append(dict(order=order, trial=round_id, position=slot, mode=code,
+                elapsed=time.monotonic()-start, final=sha(checkpoint), history=trace(ranks), ranks=work))
+            print(round_id, slot, code, max(r["advance"] for r in work),flush=True)
+            Path("rounds.json").write_text(json.dumps(dict(job=job,rows=result), allow_nan=False))
+
+
+if __name__=="__main__":
+    main()

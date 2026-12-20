@@ -1,0 +1,54 @@
+"""Audit one invalid owner and one conservative veto in the MPI test driver."""
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def child(rank, cmd):
+    for fd, extension in ((1, "txt"), (2, "log")):
+        with open(f"run-{rank}.{extension}", "xb") as stream:
+            os.dup2(stream.fileno(), fd)
+    os.execv(cmd[0], cmd)
+
+
+def run():
+    from mpi_runtime import environment
+    case = json.loads(Path("case.json").read_bytes())
+    unpacked = gzip.decompress(b"".join(Path(f"binary-{i}").read_bytes() for i in range(case["parts"])))
+    if sha(unpacked) != case["binary"]:
+        raise ValueError("changed driver")
+    exe = Path("/tmp/driver")
+    exe.write_bytes(unpacked)
+    exe.chmod(0o700)
+    env = environment("/tmp/mpienv", dict(os.environ, RAYON_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1"))
+    ranks = case['ranks']
+    cmd=["mpiexec", "-n", str(ranks), sys.executable, "-B", __file__, str(exe), "direct", "cap-clock"]
+    subprocess.run(cmd, env=env, timeout=600, check=True)
+    records = []
+    total = 0
+    for rank in range(ranks):
+        words = Path(f"run-{rank}.txt").read_text().split()
+        if words[:5] != ["CLOCKFAULTS", str(rank), "invalid", "rollback", "veto"]:
+            raise ValueError("invalid or duplicate clock record")
+        if words[6:] != ["recertified", "2", "checkpoints", "16"]:
+            raise ValueError("incomplete clock recovery")
+        size = int(words[5])
+        if size <= 0:
+            raise ValueError("missing fallback traffic")
+        records.append(words)
+        total += size
+    if total != (ranks-1)*(64*8+112*ranks):
+        raise ValueError("wrong aggregate fallback traffic")
+    Path("receipt.json").write_text(json.dumps(dict(case=case, rows=records), indent=2)+"\n")
+
+
+if __name__=="__main__":
+    if len(sys.argv)>1:child(int(os.environ.get("PMI_RANK","0")),sys.argv[1:])
+    else:run()
