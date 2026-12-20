@@ -104,6 +104,9 @@ class ExtensionTests(unittest.TestCase):
     def test_through_92(self):
         self.check_increment(92, 141830, 6162)
 
+    def test_through_96(self):
+        self.check_increment(96, 147986, 6156)
+
     def test_reject_broken_join(self):
         earlier, record = verified_prefix(THROUGH)
         frames, checks, pins = packets(SERIES[40], 40, after=THROUGH)
