@@ -1580,6 +1580,11 @@ impl Hierarchy {
             }
         }
         drop(system);
+        if let Some(p) = &mut work.profile {
+            if p.local_fits && p.incident_supports {
+                p.operator_cells = Some(epoch.magnetic.samples().mesh().cell_storage());
+            }
+        }
         // Total-energy moving steps have no thermal switch. For a due
         // owner every incident face has closed, so its predictor must be
         // the posted sum (checked in predict). Passive owners retain it.

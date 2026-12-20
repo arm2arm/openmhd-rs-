@@ -13,7 +13,7 @@ pub(super) fn subscriptions(
     cells: &[usize],
 ) -> Result<(HaloPlan, HaloPlan)> {
     let mesh = field.mesh();
-    if mesh.cells().len() != cells.len() {
+    if mesh.cell_count() != cells.len() {
         return Err("unmatched assembly support".into());
     }
     let mut row = vec![Vec::new(); cells.len()];
@@ -221,7 +221,7 @@ impl<'a> Partitioned<'a> {
             && operator.rows.len() == cells.len()
             && operator.transpose.len() == cells.len()
             && operator.restricted.as_ref().is_none_or(|ids| {
-                ids == indices && field.is_some_and(|op| op.mesh().cells().len() == cells.len())
+                ids == indices && field.is_some_and(|op| op.mesh().cell_count() == cells.len())
             })
             && root < size
             && indices

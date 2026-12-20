@@ -13,7 +13,7 @@ impl LinearFits {
         mesh: &OperatorMesh3,
         local: Option<(&[usize], &[usize])>,
     ) -> Result<Self> {
-        let n = mesh.cells().len();
+        let n = mesh.cell_count();
         let Some((owned, endpoints)) = local else {
             let rows = parallel::map(n, |i| CellFits::build(mesh, i))
                 .into_iter()

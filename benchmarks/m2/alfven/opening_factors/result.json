@@ -1,0 +1,207 @@
+{
+  "factors": {
+    "amplitude": 0.1,
+    "axes": {
+      "x": {
+        "derivative_terms": {
+          "gradient": -0.0035366581122670848,
+          "intercept": -0.02056355384020175,
+          "normal": -0.00013389065800987666,
+          "transverse": -8.052447724714972e-05
+        },
+        "exact_face_mean": 0.7060400325574222,
+        "owner_gradient_over_exact": -0.0038435619839451555,
+        "shared_face_mean": -0.0039710739072003195
+      },
+      "y": {
+        "derivative_terms": {
+          "gradient": -0.02488896015928934,
+          "intercept": -0.02908125673140266,
+          "normal": 0.0011662337507293155,
+          "transverse": -0.0005657400528799032
+        },
+        "exact_face_mean": 0.7642122243343418,
+        "owner_gradient_over_exact": -0.0039612010377681455,
+        "shared_face_mean": -0.004717261647463495
+      },
+      "z": {
+        "derivative_terms": {
+          "gradient": -0.06788046652406744,
+          "intercept": -0.020563553840201754,
+          "normal": -0.0010662252253307702,
+          "transverse": 0.00023025371185981473
+        },
+        "exact_face_mean": 0.8773540711908776,
+        "owner_gradient_over_exact": -0.00421903378892332,
+        "shared_face_mean": -0.006039747928164639
+      }
+    },
+    "cells": 512,
+    "derivative": [
+      -0.02431462708772586,
+      -0.0533697231928426,
+      -0.08927999187774015
+    ],
+    "diagonal_from_symbol": 3.4970389989235744,
+    "fitted_intercept": -0.0036351570914253326,
+    "magnetic_error": {
+      "original": 0.6925674753606357,
+      "owner": 0.6921512892993101,
+      "point": 0.31196726542507747,
+      "projected": 0.6880787380570694,
+      "shared_taylor": 0.17354421078030013
+    },
+    "original_L1": 0.004539195108387732,
+    "original_error_to_point_L1": 1.004534731661608,
+    "owner_path": {
+      "residual": -1.1102230246251565e-16,
+      "terms": {
+        "owner_minus_point": {
+          "L1": 1.0041185525960417,
+          "share": 1.4498493925512137,
+          "signed": 1.0041185334523453
+        },
+        "point_minus_target": {
+          "L1": 0.31196726542507747,
+          "share": -0.45045033630631826,
+          "signed": -0.3119672521910161
+        },
+        "shared_minus_owner": {
+          "L1": 0.00042925534300897205,
+          "share": 0.0006009437551045072,
+          "signed": 0.0004161940993064687
+        }
+      }
+    },
+    "projection_change": -0.004488737303566248,
+    "samples": 251,
+    "shared_fit_minus_taylor_L1": 0.8594069707086687,
+    "shared_path": {
+      "residual": -1.1102230246251565e-16,
+      "terms": {
+        "fit_minus_taylor_gradient": {
+          "L1": 0.7219852849175743,
+          "share": 1.0179470735339593,
+          "signed": 0.7049970347681616
+        },
+        "fit_minus_taylor_intercept": {
+          "L1": 0.4620967218888834,
+          "share": 0.6362992542419126,
+          "signed": 0.44068016808417665
+        },
+        "fit_minus_taylor_normal": {
+          "L1": 0.19650867695920923,
+          "share": -0.2814657737958801,
+          "signed": -0.19493404035824044
+        },
+        "fit_minus_taylor_transverse": {
+          "L1": 0.1083973780080964,
+          "share": -0.1342938933103605,
+          "signed": -0.09300758264630694
+        },
+        "taylor_minus_target": {
+          "L1": 0.17354421078030013,
+          "share": -0.23848666066963142,
+          "signed": -0.16516810448715524
+        }
+      }
+    },
+    "target_L1": 0.6880327345749225
+  },
+  "frames": {
+    "standing-0": {
+      "W1": 0.6925674753606357,
+      "W1_A_L1": 4.037827387914785e-18,
+      "minus_W1": 0.0,
+      "minus_native": {
+        "original": 1.1102230246251565e-16,
+        "projected": 0.0
+      },
+      "native": {
+        "original": 0.6925674753606356,
+        "projected": 0.6880787380570694
+      }
+    },
+    "standing-1": {
+      "W1": 0.6925674753606357,
+      "W1_A_L1": 4.037827387914785e-18,
+      "minus_W1": 0.0,
+      "minus_native": {
+        "original": 1.1102230246251565e-16,
+        "projected": 0.0
+      },
+      "native": {
+        "original": 0.6925674753606356,
+        "projected": 0.6880787380570694
+      }
+    },
+    "standing-2": {
+      "W1": 0.6925674753606357,
+      "W1_A_L1": 4.037827387914785e-18,
+      "minus_W1": 0.0,
+      "minus_native": {
+        "original": 1.1102230246251565e-16,
+        "projected": 0.0
+      },
+      "native": {
+        "original": 0.6925674753606356,
+        "projected": 0.6880787380570694
+      }
+    },
+    "travelling-0": {
+      "W1": 0.6925674753606357,
+      "W1_A_L1": 4.037827387914785e-18,
+      "minus_W1": 0.0,
+      "minus_native": {
+        "original": 1.1102230246251565e-16,
+        "projected": 0.0
+      },
+      "native": {
+        "original": 0.6925674753606356,
+        "projected": 0.6880787380570694
+      }
+    },
+    "travelling-1": {
+      "W1": 0.6925674753606357,
+      "W1_A_L1": 4.037827387914785e-18,
+      "minus_W1": 0.0,
+      "minus_native": {
+        "original": 1.1102230246251565e-16,
+        "projected": 0.0
+      },
+      "native": {
+        "original": 0.6925674753606356,
+        "projected": 0.6880787380570694
+      }
+    },
+    "travelling-2": {
+      "W1": 0.6925674753606357,
+      "W1_A_L1": 4.037827387914785e-18,
+      "minus_W1": 0.0,
+      "minus_native": {
+        "original": 1.1102230246251565e-16,
+        "projected": 0.0
+      },
+      "native": {
+        "original": 0.6925674753606356,
+        "projected": 0.6880787380570694
+      }
+    }
+  },
+  "inputs": {
+    "b01-errors-w52-20261215/verification.json": "7793c1adab5299c9f62dfa1d915d564740c8f968fbe6b9e901dda285ee692af9",
+    "split-projection-20261215/summary.json": "2729996b37bbefe2a7f5d6611545e9b2000c45debd3d645b6fb1b3d2570f3768",
+    "split-symbol-20261215/response.json": "c171fc267b8a7cc81f6e83e2bbd4c3822eb56e38bf062f90970e5dda3779d77e"
+  },
+  "minus_symbol": {
+    "derivative": [
+      -3.400058012914542e-16,
+      -4.440892098500626e-16,
+      -1.6653345369377348e-16
+    ],
+    "magnetic_error": {
+      "original": 1.1102230246251565e-16,
+      "projected": 0.0
+    }
+  }
+}

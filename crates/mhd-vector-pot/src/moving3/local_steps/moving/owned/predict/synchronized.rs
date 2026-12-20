@@ -189,6 +189,18 @@ impl CellMap {
             requests.bind(self, cells, &stencil, &mut proof);
         }
         let (rows, key) = self.closing_rows(layout, &all, h, cells, &stencil, tick, time, proof)?;
+        if epoch.magnetic.samples().owner_slopes() {
+            // The same reviewed gas intervals cover all cells in ID order.
+            // Use the physical field already checked by the gas receipts.
+            let delivered = agreed(
+                layout,
+                field
+                    .delivered
+                    .as_ref()
+                    .ok_or_else(|| "missing closing field review".into()),
+            )?;
+            review.check(layout, epoch, model, (tick, time), delivered, |b| *b)?;
+        }
         if let Some(hash) = field.producer_key {
             let hashes = owner_digests(layout, rank, hash)?;
             work.field_key = Some(digest(&[hashes.as_flattened()]));
@@ -205,7 +217,7 @@ impl CellMap {
                 let magnetic = field.get(i)?;
                 let q = model
                     .eos
-                    .recover(conserved.map(|x| x / mesh.cells()[i].volume), magnetic)?;
+                    .recover(conserved.map(|x| x / mesh.cell_at(i).volume), magnetic)?;
                 if review.receiver(i) == rank {
                     let mut r = [0.; 12];
                     r[..7].copy_from_slice(row);

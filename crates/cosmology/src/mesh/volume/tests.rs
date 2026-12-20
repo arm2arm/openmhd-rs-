@@ -3,6 +3,7 @@ mod band;
 mod clocks;
 mod interlaced;
 mod transport;
+mod treepm;
 
 use super::*;
 use crate::{EntityId, ParticleId};

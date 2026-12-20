@@ -31,7 +31,7 @@ pub(in super::super) fn face_owners(
 ) -> Result<impl ExactSizeIterator<Item = usize> + Clone + '_> {
     let mut cut = assign(
         mesh.domain(),
-        mesh.cells().iter().map(|c| (c.id.entity(), c.centroid)),
+        mesh.cell_metrics().map(|c| (c.id.entity(), c.centroid)),
         mesh.face_endpoints().map(|f| (f.left, f.right)),
         ranks,
         curve,
@@ -41,7 +41,7 @@ pub(in super::super) fn face_owners(
     Ok((0..mesh.face_count()).map(move |j| {
         let f = mesh.endpoints_at(j);
         let right = f.right.expect("validated periodic face");
-        cut.take(producer(f.left, right, |i| mesh.cells()[i].id.entity()))
+        cut.take(producer(f.left, right, |i| mesh.cell_at(i).id.entity()))
     }))
 }
 

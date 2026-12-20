@@ -809,13 +809,17 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 if p.close_field.is_some() != (close_field && p.close_gas.is_some()) {
                     return Err("unmatched closing field and gas".into());
                 }
+                if p.close_cell_blocks.is_some() != (owner_slopes && p.close_field.is_some()) {
+                    return Err("missing or unexpected owner cell intervals".into());
+                }
                 if let Some([n, own, temporary, witness, kept]) = p.close_field {
                     let [total, cells, _, _, union, _] = p.close_gas.ok_or("missing field cut")?;
+                    let dense = rank == 0 && !owner_slopes;
                     if n != total
                         || own != cells
                         || kept != own
-                        || temporary != if rank == 0 { n } else { union }
-                        || witness != if rank == 0 { n } else { own }
+                        || temporary != if dense { n } else { union }
+                        || witness != if dense { n } else { own }
                     {
                         return Err("wrong synchronized magnetic storage".into());
                     }
@@ -912,19 +916,42 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 }
                 if let Some([own, assembled, total, bytes, meta]) = p.close_rates {
                     let peers = layout.map_or(0, |l| l.ranks().get() - 1);
+                    let intervals = p.close_cell_blocks;
                     if !writer_rates
                         || !report.event.synchronized
                         || problem != "irregular"
                         || own > total
                         || total != p.cells
                         || meta != 200 * peers
-                        || (rank == 0
-                            && (assembled != total || bytes != 128 * peers + 64 * (total - own)))
-                        || (rank != 0 && (assembled != 0 || bytes != 0))
+                        || if intervals.is_some() {
+                            assembled != own || bytes != 0
+                        } else if rank == 0 {
+                            assembled != total || bytes != 128 * peers + 64 * (total - own)
+                        } else {
+                            assembled != 0 || bytes != 0
+                        }
                     {
                         return Err("invalid Lloyd rate census".into());
                     }
                     eprintln!("WRITERRATES {rank} {step} {own} {assembled} {total} {bytes} {meta}");
+                    if let Some([rounds, rows, peak, remote]) = intervals {
+                        let writer = rank == 0;
+                        if rounds != total.div_ceil(32)
+                            || rows > 32
+                            || (writer && rows != total.min(32))
+                            || (!writer && rows > own)
+                            || peak != 88 * rows + 128 * if writer { peers + 1 } else { 1 }
+                            || remote
+                                != if writer {
+                                    128 * peers * rounds + 88 * (total - own)
+                                } else {
+                                    0
+                                }
+                        {
+                            return Err("wrong synchronized cell intervals".into());
+                        }
+                        eprintln!("CELLBLOCKS {rank} {step} {rounds} {rows} {peak} {remote}");
+                    }
                 }
                 if let Some([own, imported, total, bytes]) = p.close_fluxes {
                     let [rounds, rows, peak] = p
@@ -1124,6 +1151,37 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                                 )?;
                                 if let Some(inventory) = p.reopened_operator_faces {
                                     check_faces("OPENFACES", inventory)?;
+                                }
+                                if p.reopened_operator_cells.is_some()
+                                    != p.reopened_incidences.is_some()
+                                {
+                                    return Err("missing reopening operator cell count".into());
+                                }
+                                let check_cells = |tag: &str,
+                                                   [total, slots, width, shared]: [usize; 4]|
+                                 -> Result<()> {
+                                    if total != p.cells
+                                        || width == 0
+                                        || shared != usize::from(face_view.is_some())
+                                        || (shared == 1 && slots != 0)
+                                        || (shared == 0 && slots < total)
+                                    {
+                                        return Err(
+                                            "unexpected operator cell storage or dense recovery"
+                                                .into(),
+                                        );
+                                    }
+                                    eprintln!(
+                                        "{tag} {rank} {step} {total} {slots} {width} {shared}"
+                                    );
+                                    Ok(())
+                                };
+                                check_cells(
+                                    "OPCELLS",
+                                    p.operator_cells.ok_or("missing operator cell count")?,
+                                )?;
+                                if let Some(inventory) = p.reopened_operator_cells {
+                                    check_cells("OPENCELLS", inventory)?;
                                 }
                             }
                             if transport_adjacency {

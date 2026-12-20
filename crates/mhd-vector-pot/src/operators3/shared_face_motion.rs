@@ -252,7 +252,7 @@ impl MovingSharedFaceCurl3 {
         }
         let field: Arc<SharedFaceCurl3> = field_at(g)?.into();
         let mesh = field.mesh();
-        let count = mesh.cells().len();
+        let count = mesh.cell_count();
         let cell = |i: usize| {
             let h = g.cell_ref(i).map_err(|_| FitError3::InvalidSample)?;
             rates.cell(h).map_err(|_| FitError3::MotionMismatch)
@@ -326,7 +326,7 @@ impl MovingSharedFaceCurl3 {
                     let i = ids[k];
                     field.fit(i)?.fit.quadratic_sample_rates(
                         &relative(i)?,
-                        cell(i)?.volume_rate / mesh.cells()[i].volume,
+                        cell(i)?.volume_rate / mesh.cell_at(i).volume,
                     )
                 })
                 .into_iter()
@@ -358,7 +358,7 @@ impl MovingSharedFaceCurl3 {
                     for ((i, b), center) in field
                         .sides(j)?
                         .into_iter()
-                        .zip([mesh.cells()[l].centroid, mesh.lifted(r, f.right_image)])
+                        .zip([mesh.cell_at(l).centroid, mesh.lifted(r, f.right_image)])
                     {
                         let fit = field.fit(i)?;
                         let db = basis_rate(
@@ -374,7 +374,7 @@ impl MovingSharedFaceCurl3 {
                         } else {
                             fit.fit.quadratic_evaluation_weight_rate(
                                 &velocities[i],
-                                cell(i)?.volume_rate / mesh.cells()[i].volume,
+                                cell(i)?.volume_rate / mesh.cell_at(i).volume,
                                 b,
                                 db,
                             )?
@@ -402,7 +402,7 @@ impl MovingSharedFaceCurl3 {
                         let dw = wdot.get(&owner).copied().unwrap_or(0.);
                         for (target, local, sign) in ends {
                             let Some(local) = local else { continue };
-                            let vol = mesh.cells()[target].volume;
+                            let vol = mesh.cell_at(target).volume;
                             let dilation = cell(target)?.volume_rate / vol;
                             let row = rows[local].entry(owner).or_default();
                             for (k, b) in row.iter_mut().enumerate() {
@@ -491,7 +491,7 @@ impl MovingSharedFaceCurl3 {
         // with an explicit ordinal-to-sample map. assemble_local has already
         // matched the derivative and physical targets.
         if (self.field.targets().is_some() && (!self.field.owner_columns() || slots.is_none()))
-            || slots.map_or(input.len(), <[usize]>::len) != self.field.mesh().cells().len()
+            || slots.map_or(input.len(), <[usize]>::len) != self.field.mesh().cell_count()
         {
             return Err(FitError3::InvalidSample);
         }
@@ -511,7 +511,7 @@ impl MovingSharedFaceCurl3 {
     ) -> Result<Vec<Vec3>, FitError3> {
         self.check(g, m)?;
         if self.targets.as_deref() != Some(ids)
-            || slots.map_or(input.len(), <[usize]>::len) != self.field.mesh().cells().len()
+            || slots.map_or(input.len(), <[usize]>::len) != self.field.mesh().cell_count()
             || input.iter().flatten().any(|x| !x.is_finite())
         {
             return Err(FitError3::InvalidSample);

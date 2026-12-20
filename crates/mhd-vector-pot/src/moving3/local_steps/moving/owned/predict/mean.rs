@@ -156,13 +156,14 @@ impl Review {
         self.cells(rank).len()
     }
 
-    pub(super) fn check(
+    pub(super) fn check<const N: usize>(
         &self,
         layout: &dyn Transport,
         epoch: &Epoch,
         model: &Model3,
         stamp: (u32, f64),
-        rows: &HaloRows<5>,
+        rows: &HaloRows<N>,
+        field: impl Fn(&[f64; N]) -> Vec3,
     ) -> Result<()> {
         let rank = layout.local_rank();
         let ranks = layout.rank_count().get();
@@ -172,7 +173,7 @@ impl Review {
             if rank == block.rank {
                 // Coverage was agreed before entering the handoffs.
                 for (i, row) in rows.range(block.cells.clone()) {
-                    sum.add(mesh.cells()[*i].volume, [row[2], row[3], row[4]]);
+                    sum.add(mesh.cell_at(*i).volume, field(row));
                 }
             }
             let Some(next) = self.blocks.get(index + 1) else {

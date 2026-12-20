@@ -58,6 +58,8 @@ enum Fault {
     RateTick,
     RateValue,
     RateMissing,
+    CellLateField,
+    CellField,
     RateClock,
     GasEcho,
     GasDigest,
@@ -313,22 +315,42 @@ impl Layout for Check<'_> {
                     fault @ (Fault::RateOrder
                     | Fault::RateTick
                     | Fault::RateValue
-                    | Fault::RateMissing) => {
+                    | Fault::RateMissing
+                    | Fault::CellLateField
+                    | Fault::CellField) => {
                         const ROWS: u64 = 0x4d33_5752_0000_0001;
-                        if let Ok(payload) = mhd_io::unseal(&input[i], ROWS) {
+                        const CELLS: u64 = 0x4d33_4c43_0000_0003;
+                        for (tag, width) in [(ROWS, 64), (CELLS, 88)] {
+                            let Some((index, payload)) =
+                                input.iter().enumerate().find_map(|(j, p)| {
+                                    mhd_io::unseal(p, tag)
+                                        .ok()
+                                        .filter(|b| b.len() >= 64 + width)
+                                        .map(|b| (j, b))
+                                })
+                            else {
+                                continue;
+                            };
                             let mut body = payload.to_vec();
                             match fault {
                                 Fault::RateOrder => body[64] ^= 1,
                                 Fault::RateTick => body[8] ^= 1,
                                 // One changed mantissa bit in an otherwise valid block.
-                                Fault::RateValue => body[72] ^= 1,
+                                Fault::RateValue => body[if tag == CELLS { 96 } else { 72 }] ^= 1,
                                 Fault::RateMissing => {
-                                    body.drain(64..128);
+                                    body.drain(64..64 + width);
                                 }
+                                Fault::CellLateField if tag == CELLS => {
+                                    self.fault.set(Fault::CellField);
+                                    return Ok(input);
+                                }
+                                Fault::CellField if tag == CELLS => body[72] ^= 1,
+                                Fault::CellLateField | Fault::CellField => continue,
                                 _ => unreachable!(),
                             }
-                            input[i] = mhd_io::seal(ROWS, &body);
+                            input[index] = mhd_io::seal(tag, &body);
                             self.fault.set(Fault::None);
+                            break;
                         }
                     }
                     fault @ (Fault::CloseFinite
@@ -1328,6 +1350,7 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
     ]
     .into_iter()
     .chain(extra.iter().copied())
+    .chain(slopes.then_some(Fault::CellLateField))
     .chain(gas_faults.into_iter().filter(|_| owner_gas))
     .chain(close_matrix.then_some(Fault::MatrixPeak))
     .chain(curl.then_some(Fault::CompactFinite))
@@ -1393,6 +1416,8 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
         );
     }
     if slopes {
+        // Existing owner-slope runners consume exactly thirteen stdout records.
+        eprintln!("CELLFAULTS {} late-field rollback retry", layout.rank());
         println!(
             "SLOPEFAULTS {} finite missing close opening rollback retry",
             layout.rank()

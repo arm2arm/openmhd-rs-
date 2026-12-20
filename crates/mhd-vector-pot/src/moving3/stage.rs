@@ -244,7 +244,7 @@ fn side(mesh: &OperatorMesh3, i: usize, j: usize, forward: bool) -> (usize, Vec3
     let f = &mesh.face_at(j);
     let right = f.right.expect("periodic operator");
     let (dl, dr) = (
-        sub(f.centroid, mesh.cells()[f.left].centroid),
+        sub(f.centroid, mesh.cell_at(f.left).centroid),
         sub(f.centroid, mesh.lifted(right, f.right_image)),
     );
     if forward {
@@ -296,7 +296,7 @@ impl CellFits {
             samples.push((
                 StencilSample3 {
                     key: SampleKey3 {
-                        owner: mesh.cells()[peer].id,
+                        owner: mesh.cell_at(peer).id,
                         image,
                     },
                     displacement,
@@ -309,7 +309,7 @@ impl CellFits {
         let (rows, samples) = samples.into_iter().unzip();
         Ok(Self {
             linear: mesh.fit(i, FitOrder3::Linear)?,
-            faces: PointFit3::build(FitOrder3::Linear, mesh.cells()[i].volume, rows)?,
+            faces: PointFit3::build(FitOrder3::Linear, mesh.cell_at(i).volume, rows)?,
             samples,
         })
     }
@@ -369,7 +369,7 @@ impl CellFits {
             .map(|(&(j, forward), w)| {
                 let (other, d, d_other) = side(mesh, i, j, forward);
                 PotentialDonorObservation3 {
-                    owner: mesh.cells()[i].id,
+                    owner: mesh.cell_at(i).id,
                     face: geometry.faces()[j].key,
                     forward,
                     centroid_contraction: dot(relative, d),
@@ -753,8 +753,8 @@ pub(super) fn resolved_gas_faces(mesh: &OperatorMesh3) -> Vec<bool> {
     (0..mesh.face_count())
         .map(|j| {
             let face = mesh.face_at(j);
-            let left = mesh.cells()[face.left].volume;
-            let right = mesh.cells()[face.right.expect("periodic operator")].volume;
+            let left = mesh.cell_at(face.left).volume;
+            let right = mesh.cell_at(face.right.expect("periodic operator")).volume;
             is_resolved_face(face.area, left.min(right))
         })
         .collect()
@@ -793,10 +793,9 @@ impl Epoch {
 
     pub(super) fn check_mean(&self, model: &Model3, b: &[Vec3]) -> Result<()> {
         let mesh = self.magnetic.samples().mesh();
-        let total: f64 = mesh.cells().iter().fold(0., |sum, c| sum + c.volume);
+        let total: f64 = mesh.cell_metrics().fold(0., |sum, c| sum + c.volume);
         let weighted = mesh
-            .cells()
-            .iter()
+            .cell_metrics()
             .zip(b)
             .fold([0.; 3], |sum, (c, &field)| axpy(sum, c.volume, field));
         Self::check_mean_sum(model, total, weighted)
@@ -826,7 +825,7 @@ impl Epoch {
         let mut samples = Vec::with_capacity(b.len());
         let mut bulk = [0.; 3];
         let mut total = 0.;
-        for ((s, c), &field) in state.iter().zip(mesh.cells()).zip(&b) {
+        for ((s, c), &field) in state.iter().zip(mesh.cell_metrics()).zip(&b) {
             let q = model
                 .eos
                 .recover(s.conserved.map(|x| x / c.volume), field)?;
@@ -940,7 +939,7 @@ impl StageGeometry<'_> {
         let motion = self.magnetic.rates.cells_and_faces();
         let op = self.magnetic.samples();
         let mesh = op.mesh();
-        let n = mesh.cells().len();
+        let n = mesh.cell_count();
         let subset = route.and_then(|r| r.stencil);
         let inputs = subset.and_then(|s| s.inputs.as_ref());
         let owner_close = KEYED
@@ -967,7 +966,7 @@ impl StageGeometry<'_> {
             .enumerate()
             .map(|(k, cell)| {
                 let i = stencil::global(subset, k);
-                let c = &mesh.cells()[i];
+                let c = mesh.cell_at(i);
                 std::array::from_fn(|m| {
                     if m < 5 {
                         cell.conserved[m] / c.volume
@@ -1093,8 +1092,7 @@ impl StageGeometry<'_> {
                     return Err("one entropy per cell is required".into());
                 }
                 let values: Vec<[f64; 1]> = mesh
-                    .cells()
-                    .iter()
+                    .cell_metrics()
                     .zip(s)
                     .zip(&closed.gas)
                     .map(|((c, &s), g)| [s / (c.volume * g.density)])
@@ -1218,7 +1216,7 @@ impl StageGeometry<'_> {
             .as_ref()
             .is_some_and(|fits| fits.reconstruction == FaceReconstruction3::CartesianDriftHlld);
         let common_velocity =
-            uniform_generator_mean(mesh.cells().iter().map(|cell| cell.id), velocity);
+            uniform_generator_mean(mesh.cell_metrics().map(|cell| cell.id), velocity);
         // A non-keyed midpoint is never published. In strictly
         // unmagnetized total-energy gas, induction and its projection
         // vanish identically. Passive faces then supply only their CFL
@@ -1338,7 +1336,7 @@ impl StageGeometry<'_> {
                 axpy(
                     [0.; 3],
                     0.5,
-                    add(velocity[&mesh.cells()[l].id], velocity[&mesh.cells()[r].id]),
+                    add(velocity[&mesh.cell_at(l).id], velocity[&mesh.cell_at(r).id]),
                 )
             });
             let w = match self.epoch.translation {
@@ -1532,8 +1530,7 @@ impl StageGeometry<'_> {
         }
         // The keyed face and cell maps are built while the cell rates are evaluated.
         let entropy_average_rows: Vec<[f64; 1]> = entropy.map_or_else(Vec::new, |s| {
-            mesh.cells()
-                .iter()
+            mesh.cell_metrics()
                 .zip(s)
                 .map(|(c, &s)| [s / c.volume])
                 .collect()
@@ -1548,7 +1545,7 @@ impl StageGeometry<'_> {
             Ok(&solutions[slot])
         };
         let cell_rate = |i: usize| -> Result<_> {
-            let c = &mesh.cells()[i];
+            let c = mesh.cell_at(i);
             let kinematics = motion.cell(g.cell_ref(i)?)?;
             let u = closed.auxiliary.sample(c.centroid)?;
             let relative = sub(kinematics.centroid_velocity, u.value);
@@ -1624,7 +1621,7 @@ impl StageGeometry<'_> {
             if common_velocity.is_none() {
                 for &(j, forward) in &fit.samples {
                     let (peer, _, _) = side(mesh, i, j, forward);
-                    let dw = sub(velocity[&c.id], velocity[&mesh.cells()[peer].id]);
+                    let dw = sub(velocity[&c.id], velocity[&mesh.cell_at(peer).id]);
                     bound = bound.min(radius / dot(dw, dw).sqrt());
                 }
             }
@@ -1789,16 +1786,14 @@ impl StageGeometry<'_> {
                     .zip(entropy_rows.iter().copied())
                     .collect();
                 let cells = |rows: &[[f64; 1]]| -> BTreeMap<_, _> {
-                    mesh.cells()
-                        .iter()
+                    mesh.cell_metrics()
                         .map(|c| c.id)
                         .zip(rows.iter().copied())
                         .collect()
                 };
                 let entropy_averages = entropy.map(|_| cells(&entropy_average_rows));
                 let averages: BTreeMap<_, _> = mesh
-                    .cells()
-                    .iter()
+                    .cell_metrics()
                     .map(|cell| cell.id)
                     .zip(average_data.iter().copied())
                     .collect();
@@ -1842,7 +1837,7 @@ impl StageGeometry<'_> {
                         (raw, chi, target, timestep_limit, cell_timestep_limits)
                     };
                 if owner_defect {
-                    // The writer received complete defects in the target slots.
+                    // The owners computed complete defects in the target slots.
                     return Ok((raw, chi, target, timestep_limit, cell_timestep_limits));
                 }
                 if closing.is_some() && raw.is_empty() {
@@ -2155,10 +2150,9 @@ mod compact_donor_tests {
             .unwrap();
         let mesh = OperatorMesh3::from_validated(oracle.geometry()).unwrap();
         let owner = 62;
-        let center = mesh.cells()[owner].centroid;
+        let center = mesh.cell_at(owner).centroid;
         let values: Vec<_> = mesh
-            .cells()
-            .iter()
+            .cell_metrics()
             .map(|c| {
                 let [x, y, z] = sub(c.centroid, center);
                 [
