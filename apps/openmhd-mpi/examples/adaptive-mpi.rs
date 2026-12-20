@@ -19,7 +19,10 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     let [source, stop, destination] = args else {
         return Err("expected new|PATH pending|end PATH".into());
     };
-    if matches!(stop.as_str(), "split" | "joint") {
+    if matches!(
+        stop.as_str(),
+        "split" | "joint" | "owner-split" | "owner-joint"
+    ) {
         return gravity::run(layout, source, stop, destination);
     }
     if !matches!(stop.as_str(), "pending" | "end") {
@@ -123,6 +126,11 @@ fn main() -> Result<()> {
         .unwrap_or_else(|_| world.abort(2));
     let team = RankTeam::new(threads).unwrap_or_else(|_| world.abort(2));
     let layout = MpiLayout::new(&world, team, false).with_curve(Curve::PeanoHilbert);
+    let layout = if args.get(1).is_some_and(|s| s.starts_with("owner-")) {
+        layout.with_peer_halos()
+    } else {
+        layout
+    };
     if let Err(e) = segment(Some(&layout), &args) {
         eprintln!("rank {}: {e}", world.rank());
         world.abort(1);

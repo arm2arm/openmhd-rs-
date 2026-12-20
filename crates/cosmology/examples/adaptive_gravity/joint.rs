@@ -214,6 +214,31 @@ pub fn advance_using(
     transfers: Option<&mut MovingTransfers3>,
     evaluate: impl Fn(&PeriodicMhd3, &[Particle]) -> Result<Vec<Vec3>>,
 ) -> Result<(MovingKdk3, f64)> {
+    advance_through(gas, dm, sources, evaluate, |gas, force| {
+        match (layout, transfers) {
+            (Some(_), Some(_)) => Err("diagnostic requires serial face ownership".into()),
+            (Some(l), None) => gas.advance_kdk_with_distributed_faces(DT, l, force),
+            (None, None) => gas.advance_kdk(DT, force),
+            (None, Some(out)) => {
+                let (report, book) = gas.advance_kdk_with_transfers(DT, force)?;
+                *out = book;
+                Ok(report)
+            }
+        }
+    })
+}
+
+type Force<'a> = dyn FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>> + 'a;
+
+/// One private trial for DM and source weights across all gas ownership
+/// modes. The gas integrator must execute both kicks atomically.
+pub fn advance_through<R>(
+    gas: &mut AdaptiveSteps3,
+    dm: &mut Vec<Particle>,
+    sources: &mut Option<Sources>,
+    evaluate: impl Fn(&PeriodicMhd3, &[Particle]) -> Result<Vec<Vec3>>,
+    integrate: impl FnOnce(&mut AdaptiveSteps3, &mut Force<'_>) -> Result<R>,
+) -> Result<(R, f64)> {
     if dm.len() != N {
         return Err("wrong number of dark matter particles".into());
     }
@@ -222,7 +247,7 @@ pub fn advance_using(
     let mut trial = dm.clone();
     let mut calls = 0;
     let mut work = 0.;
-    let force = |sim: &PeriodicMhd3| -> Result<Vec<Vec3>> {
+    let mut force = |sim: &PeriodicMhd3| -> Result<Vec<Vec3>> {
         if calls == 1 {
             if let Some(s) = &mut next {
                 s.drift(&initial, sim)?;
@@ -247,16 +272,7 @@ pub fn advance_using(
             None => Ok(field),
         }
     };
-    let report = match (layout, transfers) {
-        (Some(_), Some(_)) => return Err("diagnostic requires serial face ownership".into()),
-        (Some(l), None) => gas.advance_kdk_with_distributed_faces(DT, l, force)?,
-        (None, None) => gas.advance_kdk(DT, force)?,
-        (None, Some(out)) => {
-            let (report, book) = gas.advance_kdk_with_transfers(DT, force)?;
-            *out = book;
-            report
-        }
-    };
+    let report = integrate(gas, &mut force)?;
     if calls != 2 {
         return Err("invalid gravity stages".into());
     }
