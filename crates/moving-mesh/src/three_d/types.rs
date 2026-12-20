@@ -481,6 +481,36 @@ impl ValidatedGeometry3 {
     pub fn faces(&self) -> &[SharedFace3] {
         &self.faces
     }
+
+    /// Face count, allocation capacity, bytes per slot, tensor and exact
+    /// fan counts, heap bytes per tensor and fan descriptor, allocated
+    /// polygon bytes and exact-chart array bytes. Excludes allocator overhead.
+    pub fn surface_storage(&self) -> [usize; 9] {
+        let mut tensors = 0;
+        let mut fans = 0;
+        let mut polygons = 0;
+        let mut chart_arrays = 0;
+        for face in &self.faces {
+            tensors += usize::from(face.covariance.is_some());
+            polygons += face.polygon.capacity() * size_of::<Vec3>();
+            if let Some(fan) = &face.local_fan {
+                fans += 1;
+                chart_arrays += std::mem::size_of_val(&*fan.offsets)
+                    + std::mem::size_of_val(&*fan.triangle_areas);
+            }
+        }
+        [
+            self.faces.len(),
+            self.faces.capacity(),
+            size_of::<SharedFace3>(),
+            tensors,
+            fans,
+            size_of::<Tensor3>(),
+            0,
+            polygons,
+            chart_arrays,
+        ]
+    }
     pub fn quality(&self) -> &GeometryQuality3 {
         &self.quality
     }
