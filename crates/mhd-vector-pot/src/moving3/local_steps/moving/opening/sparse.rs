@@ -307,7 +307,7 @@ impl Local<'_> {
             screen: Some(&system),
             ..route
         };
-        let staged = agree(
+        let (staged, shared) = agree(
             layout,
             epoch
                 .stage_geometry(DepartureSide3::Future)
@@ -323,7 +323,17 @@ impl Local<'_> {
                     Some(route),
                     None,
                     |_, _| {},
-                ),
+                )
+                .and_then(|staged| {
+                    // Reuse the stage vote. A mismatched ring must fail on
+                    // every rank before anyone enters the clock reduction.
+                    let faces = work
+                        .closing_samples
+                        .first_ring()
+                        .then(|| ClockFaces::opening(&epoch, &keys))
+                        .transpose()?;
+                    Ok((staged, faces))
+                }),
         )?;
         drop(shadow);
         let solves = staged.riemann_solves;
@@ -351,9 +361,10 @@ impl Local<'_> {
         } else {
             false
         };
+        let faces = shared.unwrap_or_else(|| ClockFaces::dense(&epoch));
         let (schedule, bytes) = if certified {
             (
-                Schedule::from_bounds(&epoch, run.cell_caps.iter().copied(), width),
+                Schedule::from_bounds(&epoch, run.cell_caps.iter().copied(), width, faces),
                 0,
             )
         } else {
@@ -368,7 +379,7 @@ impl Local<'_> {
             let limits = unpack(&key, previous.cells, &wires)?;
             let bytes = wires.iter().map(Vec::len).sum::<usize>() - own.len();
             (
-                Schedule::from_limits(&epoch, &limits, &run.cell_caps, width),
+                Schedule::from_limits(&epoch, &limits, &run.cell_caps, width, faces),
                 bytes,
             )
         };

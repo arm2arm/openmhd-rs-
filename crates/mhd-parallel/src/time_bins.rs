@@ -34,6 +34,17 @@ pub fn dyadic_work(
     cells: &[(EntityId, f64)],
     faces: &[[usize; 2]],
 ) -> Result<Vec<BinWork>, String> {
+    dyadic_work_streamed(width, max_bin, cells, faces.iter().copied())
+}
+
+/// Schedule directly from repeatable connectivity, without an endpoint array.
+/// Each clone must replay the same faces, including every periodic image.
+pub fn dyadic_work_streamed(
+    width: f64,
+    max_bin: u8,
+    cells: &[(EntityId, f64)],
+    faces: impl Iterator<Item = [usize; 2]> + Clone,
+) -> Result<Vec<BinWork>, String> {
     if !width.is_finite() || width <= 0. || max_bin > 31 || cells.is_empty() {
         return Err("invalid time-bin interval, depth or empty cell list".into());
     }
@@ -51,14 +62,18 @@ pub fn dyadic_work(
             owned_face_updates: 0,
         });
     }
-    if faces.iter().flatten().any(|&i| i >= cells.len()) {
-        return Err("unknown time-bin face endpoint".into());
-    }
+    // Validate even when there are no refinement passes (depth zero or one).
+    let checked = faces.map(|[l, r]| {
+        (l < cells.len() && r < cells.len())
+            .then_some([l, r])
+            .ok_or("unknown time-bin face endpoint")
+    });
     // A refinement propagates at least one edge per pass and loses one
     // level per edge. No path of length max_bin can refine another cell.
     for _ in 1..max_bin {
         let mut changed = false;
-        for &[l, r] in faces {
+        for pair in checked.clone() {
+            let [l, r] = pair?;
             let (a, b) = (work[l].bin, work[r].bin);
             work[l].bin = a.max(b.saturating_sub(1));
             work[r].bin = b.max(a.saturating_sub(1));
@@ -68,7 +83,8 @@ pub fn dyadic_work(
             break;
         }
     }
-    for &[l, r] in faces {
+    for pair in checked {
+        let [l, r] = pair?;
         let owner = if cells[l].0 <= cells[r].0 { l } else { r };
         let count = work[l].cell_updates().max(work[r].cell_updates());
         work[owner].owned_face_updates = work[owner]
@@ -100,6 +116,32 @@ mod tests {
             jobs,
             dyadic_work(1., 3, &cells, &faces.map(|[a, b]| [b, a])).unwrap()
         );
+    }
+
+    #[test]
+    fn streamed_chain_restarts_each_pass_and_validates_even_at_depth_zero() {
+        let cells = (0..7)
+            .map(|i| (EntityId::new(0, i), if i == 6 { 1. / 64. } else { 1. }))
+            .collect::<Vec<_>>();
+        let chain = (0..6).map(|i| [i, i + 1]).chain([[6, 5], [6, 6]]);
+        let work = dyadic_work_streamed(1., 6, &cells, chain).unwrap();
+        assert_eq!(
+            work.iter().map(|w| w.bin()).collect::<Vec<_>>(),
+            [0, 1, 2, 3, 4, 5, 6]
+        );
+        assert_eq!(
+            work.iter().map(|w| w.weight()).collect::<Vec<_>>(),
+            [3, 6, 12, 24, 48, 160, 128]
+        );
+        for depth in [0, 1, 3] {
+            for bad in [[0, 2], [usize::MAX, 1]] {
+                let faces = [[0, 1], bad].into_iter();
+                assert_eq!(
+                    dyadic_work_streamed(1., depth, &cells[..2], faces).unwrap_err(),
+                    "unknown time-bin face endpoint"
+                );
+            }
+        }
     }
 
     #[test]
