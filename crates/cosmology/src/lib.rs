@@ -3,12 +3,14 @@
 
 mod background;
 mod block;
+mod distributed;
 mod mesh;
 mod periodic_reference;
 mod split;
 
 pub use background::FlatLambdaCdm;
 pub use block::BlockStepReport;
+pub use distributed::DistributedPm;
 pub use galaxy_types::{EntityId, ParticleId};
 pub use mesh::{
     CicAnchor, CicBalance, CicOrigin, CicWindow, FaceMomentum, HeldVolumeKicks, MeshEnergy,
@@ -231,8 +233,18 @@ impl ComovingSystem {
     pub fn step_to(&mut self, scale_end: f64) -> Result<(), Error> {
         let (first_kick, drift, last_kick) =
             self.background.step_factors(self.scale_factor, scale_end)?;
+        let mut next = self.kick_drift(first_kick, drift)?;
+        let force = self
+            .mesh
+            .forces(&next, self.background.gravitational_constant())?;
+        Self::finish_kick(&mut next, &force, last_kick)?;
+        self.commit_step(scale_end, next, force);
+        Ok(())
+    }
+
+    fn kick_drift(&self, first_kick: f64, drift: f64) -> Result<Vec<ComovingParticle>, Error> {
         let box_length = self.mesh.box_length();
-        let mut next = mhd_parallel::map(self.particles.len(), |i| {
+        mhd_parallel::map(self.particles.len(), |i| {
             let mut particle = self.particles[i];
             for axis in 0..3 {
                 particle.canonical_momentum[axis] += first_kick * self.force[i][axis];
@@ -246,11 +258,18 @@ impl ComovingSystem {
             Ok(particle)
         })
         .into_iter()
-        .collect::<Result<Vec<_>, Error>>()?;
-        let force = self
-            .mesh
-            .forces(&next, self.background.gravitational_constant())?;
-        for (particle, acceleration) in next.iter_mut().zip(&force) {
+        .collect()
+    }
+
+    fn finish_kick(
+        next: &mut [ComovingParticle],
+        force: &[Vec3],
+        last_kick: f64,
+    ) -> Result<(), Error> {
+        if next.len() != force.len() {
+            return Err(Error::Invalid("endpoint acceleration count"));
+        }
+        for (particle, acceleration) in next.iter_mut().zip(force) {
             for (momentum, g) in particle.canonical_momentum.iter_mut().zip(acceleration) {
                 *momentum += last_kick * g;
             }
@@ -259,11 +278,14 @@ impl ComovingSystem {
                 "endpoint canonical momentum per mass",
             )?;
         }
+        Ok(())
+    }
+
+    fn commit_step(&mut self, scale_end: f64, next: Vec<ComovingParticle>, force: Vec<Vec3>) {
         self.scale_factor = scale_end;
         self.particles = next;
         self.force = force;
         self.block_mesh_force = None;
         self.block_short_range = None;
-        Ok(())
     }
 }

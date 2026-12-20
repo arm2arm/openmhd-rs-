@@ -11,6 +11,14 @@ pub struct FlatLambdaCdm {
 }
 
 impl FlatLambdaCdm {
+    pub(crate) fn parameters(self) -> [f64; 3] {
+        [
+            self.hubble_today,
+            self.omega_matter,
+            self.gravitational_constant,
+        ]
+    }
+
     /// Flat matter + Lambda background. Omega_m = 1 is the EdS limit.
     pub fn new(
         hubble_today: f64,
