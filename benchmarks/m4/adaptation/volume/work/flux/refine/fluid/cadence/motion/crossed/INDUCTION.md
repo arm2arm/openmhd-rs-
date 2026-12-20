@@ -2,6 +2,8 @@
 
 Use the [B timing arm](PLAN.md) and its original absolute 1e−10 threshold. This experiment diagnoses failures. It does not replace the original gate or qualify collapse.
 
+The first array (6156) stopped all eight moving, equal-clock runs at the schedule check. Ordinary synchronized stepping reselects motion at each gas step. For those arms, select plane velocities immediately after the opening kick using the full force interval and hold them over both equal steps. Reject a shorter CFL interval or any change in the number of motion selections. This is a separate reference path. Keep the usual mixed-clock solver and the fixed controls unchanged.
+
 The three-factor comparison uses fixed generators, plane advection or one capped Lloyd correction. In each geometry use either the original mixed caps (H/2 and H/4) or H/4 on every gas cell. Keep a single motion selection per H/2 for both moving schedules. Compare the live periodic spectral forces with two zero kicks over the same interval. Both have 512 gas cells and 512 particles. Retain all other physical initial conditions. Check the original two live mixed baselines against the earlier magnetic outputs and sample all four closing times, including the first at 1/512.
 
 Run the 12 cases separately with four workers, one BLAS thread, 8 GiB and independent repeats. Require a release build, format, driver tests, strict lint and independent analysis controls before production of the cases. A failed clock, positivity, budget or geometric check stops interpretation of that arm. Keep failed magnetic measurements even when their diagnostics are exactly reproducible.

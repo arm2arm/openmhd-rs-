@@ -91,6 +91,94 @@ fn split(target: u64) -> impl Fn(&CellGeometry3, &CellState3, &Primitive) -> Cel
 }
 
 #[test]
+fn plane_path_matches_post_kick_reference_and_restart() -> Result<()> {
+    let motion = MeshMotion3::Planes(LloydConfig3 {
+        iterations: 1,
+        sound_speed_fraction: Some(0.1),
+    });
+    let mut solver = fixture(4, false, false)?;
+    solver.motion = motion;
+    solver.cell_caps.fill(DT / 2.);
+    let mut run = AdaptiveSteps3::new(solver, 12, 7)?;
+    let g: Vec<Vec3> = run
+        .synchronized()
+        .geometry()
+        .cells()
+        .iter()
+        .map(|c| [c.generator.position[0] - 0.5, 0.125, -0.5])
+        .collect();
+    let start = run.checkpoint_bytes(&[])?;
+    let (mut restart, _) = AdaptiveSteps3::from_checkpoint(&start)?;
+    let mut sim = run
+        .synchronized()
+        .motion_trial(MeshMotion3::Prescribed, DT)?;
+    sim.kick_instantaneous(&g, DT / 2., None)?;
+    let selected = sim.motion_trial(motion, DT)?;
+    assert_ne!(
+        selected.generator_velocities(),
+        run.synchronized().generator_velocities()
+    );
+    let solves = selected.staged.riemann_solves;
+    assert!(solves > 0);
+    let mut reference = MovingSteps3::new(selected, MeshMotion3::Prescribed, DT, DT / 2., 100_000)?;
+    let first = reference.advance()?;
+    let second = reference.advance()?;
+    let mut expected = reference.into_synchronized()?;
+    expected.kick_instantaneous(&g, DT / 2., None)?;
+    let report = run.advance_kdk_on_plane_path(DT, 1, |_| Ok(g.clone()))?;
+    assert_eq!(report.events.len(), 2);
+    assert_eq!(report.events[0].restaging_solves, solves);
+    assert_eq!(
+        report.events[0].event.riemann_solves,
+        first.event.riemann_solves + solves
+    );
+    assert_eq!(report.events[1], second);
+    assert_eq!(
+        expected.checkpoint_bytes(&[])?,
+        run.synchronized().checkpoint_bytes(&[])?
+    );
+    assert_eq!(run.inner.motion, motion);
+    assert_eq!(
+        report,
+        restart.advance_kdk_on_plane_path(DT, 1, |_| Ok(g.clone()))?
+    );
+    assert_eq!(run.checkpoint_bytes(&[])?, restart.checkpoint_bytes(&[])?);
+    Ok(())
+}
+
+#[test]
+fn plane_path_rejects_bad_clock_and_rolls_back_closing_failure() -> Result<()> {
+    let mut run = AdaptiveSteps3::new(fixture(4, false, false)?, 12, 7)?;
+    assert!(
+        run.advance_kdk_on_plane_path(DT, 1, |_| unreachable!())
+            .is_err()
+    );
+    run.inner.motion = MeshMotion3::Planes(LloydConfig3 {
+        iterations: 0,
+        sound_speed_fraction: None,
+    });
+    let start = run.checkpoint_bytes(&[])?;
+    for depth in [0, MAX_BIN + 1] {
+        assert!(
+            run.advance_kdk_on_plane_path(DT, depth, |_| unreachable!())
+                .is_err()
+        );
+    }
+    let mut visits = Vec::new();
+    let failed = run.advance_kdk_on_plane_path(DT, 2, |s| {
+        visits.push(s.time());
+        if s.time() == DT {
+            return Err("declined closing kick".into());
+        }
+        Ok(vec![[0.; 3]; s.cells().len()])
+    });
+    assert!(failed.is_err());
+    assert_eq!(visits, [0., DT]);
+    assert_eq!(start, run.checkpoint_bytes(&[])?);
+    Ok(())
+}
+
+#[test]
 fn planes_checkpoint_without_allowing_single_site_edits() -> Result<()> {
     let motion = MeshMotion3::Planes(LloydConfig3 {
         iterations: 1,

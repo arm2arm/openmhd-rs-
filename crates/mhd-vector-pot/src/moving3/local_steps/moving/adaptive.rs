@@ -126,6 +126,16 @@ impl AdaptiveSteps3 {
         self.inner.advance_kdk(dt, force)
     }
 
+    /// Equal gas steps on one plane path, with the allocator held fixed.
+    pub fn advance_kdk_on_plane_path(
+        &mut self,
+        width: f64,
+        depth: u8,
+        force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
+    ) -> Result<MovingKdk3> {
+        self.inner.advance_kdk_on_plane_path(width, depth, force)
+    }
+
     /// As in MovingSteps3. Edit only before or after this complete window.
     pub fn advance_kdk_with_transfers(
         &mut self,

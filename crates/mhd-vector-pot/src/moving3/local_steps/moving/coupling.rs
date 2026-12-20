@@ -142,6 +142,53 @@ impl MovingSteps3 {
         self.advance_kdk_on(dt, force, None, Self::advance)
     }
 
+    /// Equal-clock reference for plane subcycling. Select the plane velocities
+    /// once, after the opening kick, over the whole force interval. Require
+    /// exactly 2^depth synchronized gas steps on that path. The usual CFL,
+    /// per-owner and geometry checks still apply. Stage callback side effects
+    /// privately until both kicks and all gas steps have succeeded.
+    pub fn advance_kdk_on_plane_path(
+        &mut self,
+        width: f64,
+        depth: u8,
+        force: impl FnMut(&PeriodicMhd3) -> Result<Vec<Vec3>>,
+    ) -> Result<MovingKdk3> {
+        self.check_window(width)?;
+        if !matches!(self.motion, MeshMotion3::Planes(_)) || depth > MAX_BIN {
+            return Err("expected plane motion and a supported gas depth".into());
+        }
+        let n = 1u32 << depth;
+        let start = self.synchronized().time;
+        let dt = Self::dyadic_duration(start, width, n)?;
+        if dt > self.cap || self.cell_caps.iter().any(|&cap| dt > cap) {
+            return Err("plane reference exceeds a gas ceiling".into());
+        }
+        let mut i = 0;
+        self.advance_kdk_on(width, force, None, |inner| {
+            let mut opening = 0;
+            if i == 0 {
+                let trial = inner.synchronized().motion_trial(inner.motion, width)?;
+                opening = trial.staged.riemann_solves;
+                inner.parent = trial.into();
+                inner.motion = MeshMotion3::Prescribed;
+                inner.cap = dt;
+            }
+            let mut tick = inner.advance()?;
+            i += 1;
+            if !tick.event.synchronized
+                || tick.event.rejected_trials != 0
+                || tick.event.committed_cells != inner.cell_caps.len()
+                || tick.event.time != start + f64::from(i) * dt
+                || (i == n) != inner.is_finished()
+            {
+                return Err("plane reference left the requested gas clock".into());
+            }
+            tick.restaging_solves += opening;
+            tick.event.riemann_solves += opening;
+            Ok(tick)
+        })
+    }
+
     /// Capture the actual corrected transfers, keyed by periodic image.
     /// Only accepted posts count, including those deferred to a slower cell.
     /// A rejected hydro step or closing force discards the entire record.
@@ -242,6 +289,25 @@ impl MovingSteps3 {
         })
     }
 
+    fn dyadic_duration(start: f64, width: f64, n: u32) -> Result<f64> {
+        let dt = width / f64::from(n);
+        // A rounded-away substep or a drifting block endpoint would attach
+        // a pair impulse to the wrong gas epoch. Check before any callbacks.
+        let mut time = start;
+        for i in 1..=n {
+            let end = time + dt;
+            if 0.5 * dt <= 0. || !end.is_finite() || end <= time || end != start + f64::from(i) * dt
+            {
+                return Err("unrepresentable dyadic gravity boundary".into());
+            }
+            time = end;
+        }
+        if time != start + width {
+            return Err("unrepresentable dyadic endpoint".into());
+        }
+        Ok(dt)
+    }
+
     fn kdk_block<E>(
         &mut self,
         width: f64,
@@ -254,19 +320,7 @@ impl MovingSteps3 {
             return Err("gravity block depth above sixteen".into());
         }
         let n = 1u32 << depth;
-        let dt = width / f64::from(n);
-        let start = self.synchronized().time;
-        // A rounded-away substep or a drifting block endpoint would attach
-        // a pair impulse to the wrong gas epoch. Check before any callbacks.
-        let mut time = start;
-        for i in 1..=n {
-            let end = time + dt;
-            if 0.5 * dt <= 0. || !end.is_finite() || end <= time || end != start + f64::from(i) * dt
-            {
-                return Err("unrepresentable dyadic gravity boundary".into());
-            }
-            time = end;
-        }
+        let dt = Self::dyadic_duration(self.synchronized().time, width, n)?;
         let mut staged = None;
         let mut cached = None;
         let mut reports = Vec::with_capacity(n as usize);

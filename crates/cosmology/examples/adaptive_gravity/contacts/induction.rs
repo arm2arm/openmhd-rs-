@@ -116,7 +116,7 @@ pub(crate) fn run(motion: &str, clocks: &str, gravity: &str) -> Result<()> {
         let start = totals(gas.synchronized(), &dm);
         let mut calls = 0;
         let mut work = 0.;
-        let report = gas.advance_kdk(DT, |s| {
+        let force = |s: &PeriodicMhd3| -> Result<Vec<Vec3>> {
             if calls >= 2 || s.time() != (step - 1 + calls) as f64 * DT {
                 return Err("unexpected induction kick".into());
             }
@@ -138,7 +138,12 @@ pub(crate) fn run(motion: &str, clocks: &str, gravity: &str) -> Result<()> {
                 work += w;
             }
             Ok(forces.gas)
-        })?;
+        };
+        let report = if fast && motion != "fixed" {
+            gas.advance_kdk_on_plane_path(DT, 1, force)?
+        } else {
+            gas.advance_kdk(DT, force)?
+        };
         let state = gas.synchronized();
         if calls != 2 || !gas.is_synchronized() || state.time() != step as f64 * DT {
             return Err("incomplete induction interval".into());
@@ -162,11 +167,12 @@ pub(crate) fn run(motion: &str, clocks: &str, gravity: &str) -> Result<()> {
             cells += t.event.committed_cells;
             opened += usize::from(t.restaging_solves > 0);
         }
-        if mixed != if fast { 0 } else { 2 * N.pow(3) }
+        if (fast && report.events.len() != 2)
+            || mixed != if fast { 0 } else { 2 * N.pow(3) }
             || cells != if fast { 2 * N.pow(3) } else { 3 * N.pow(3) / 2 }
             || opened != usize::from(motion != "fixed")
         {
-            return Err("induction schedules".into());
+            return Err(format!("induction schedule at {step}: {} ticks, {mixed} mixed faces, {cells} cell updates, {opened} motion selections",report.events.len()).into());
         }
         println!(
             "CLOSE {step} {} {mixed} {cells} {opened} {work:.17e}",
