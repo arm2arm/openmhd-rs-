@@ -114,12 +114,24 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     Ok(())
 }
 
+fn threaded<T: Send>(workers: usize, work: impl FnOnce() -> Result<T> + Send) -> Result<T> {
+    mhd_parallel::with_threads(workers, || {
+        if mhd_parallel::team_size() != workers {
+            return Err("wrong local Rayon team size".into());
+        }
+        work()
+    })?
+}
+
 fn main() -> Result<()> {
     let mut args = std::env::args().skip(1);
     let kind = args.next().ok_or("expected serial or thread count")?;
     let args = args.collect::<Vec<_>>();
     if kind == "serial" {
         return segment(None, &args);
+    }
+    if let Some(size) = kind.strip_prefix("rayon-") {
+        return threaded(size.parse()?, || segment(None, &args));
     }
     let (universe, support) = mpi::initialize_with_threading(Threading::Funneled).expect("MPI");
     let world = universe.world();
@@ -141,4 +153,23 @@ fn main() -> Result<()> {
         world.abort(1);
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn requested_rayon_team_is_active_inside_the_driver() -> Result<()> {
+        for n in [1, 4] {
+            let sizes = threaded(n, || {
+                Ok(mhd_parallel::map(256, |_| mhd_parallel::team_size()))
+            })?;
+            assert_eq!(sizes, vec![n; 256]);
+        }
+        for n in [0, mhd_parallel::MAX_CLI_THREADS + 1] {
+            assert!(threaded(n, || Ok(())).is_err());
+        }
+        Ok(())
+    }
 }

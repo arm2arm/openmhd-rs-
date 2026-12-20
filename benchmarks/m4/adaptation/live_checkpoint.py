@@ -97,13 +97,21 @@ def gas_state(data, stop, executable):
     return sites, next_id, math.fsum(energy), caps.count(2**-23), defect
 
 
-def inspect_state(data, grid, wrapped, fine, blocks, executable):
+def inspect_state(data, grid, wrapped, fine, blocks, executable, *, band=None):
     """Read each native envelope. A zero grid denotes uncorrected volume CIC."""
     stop = len(blocks)
+    if band is not None:
+        limit, paired = band
+        require(wrapped and 0 < 2*limit < grid and type(paired) is bool,
+                "finite band required")
     if wrapped:
         outer = Reader(data, 1)
-        require(outer.section() == b"quarter-volume-cic-v1"
-                and outer.take("QdB") == (grid or 8, 1., int(bool(grid))), "assignment")
+        if band is None:
+            require(outer.section() == b"quarter-volume-cic-v1", "assignment")
+        else:
+            require(outer.section() == b"quarter-band-cic-v1"
+                    and outer.take("QB") == (limit, int(paired)), "particle sampling")
+        require(outer.take("QdB") == (grid or 8, 1., int(bool(grid))), "assignment")
         data = outer.section()
     state = Reader(data, 1)
     require(state.section() == b"adaptive-volume-density-v1"

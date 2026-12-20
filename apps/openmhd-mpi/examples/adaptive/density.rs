@@ -3,6 +3,8 @@
 mod deposition;
 #[path = "density/probe.rs"]
 mod probe;
+#[path = "density/timing.rs"]
+mod timing;
 use crate::{
     fixture::{self, DT},
     gravity, joint,
@@ -229,6 +231,9 @@ fn block(
 }
 
 pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str) -> Result<()> {
+    if mode == "timing" && layout.is_none() {
+        return timing::run(source, dest);
+    }
     let bands = mode.strip_prefix("bands-");
     let probe = bands.or_else(|| mode.strip_prefix("probe-"));
     let mode = probe.unwrap_or(mode);

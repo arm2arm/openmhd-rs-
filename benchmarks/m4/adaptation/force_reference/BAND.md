@@ -81,12 +81,15 @@ kernel with the same modes, assignment and closing state.
 | 3 | Volume | 19.7–35.0% | 14.9–15.4% |
 | 3 | Transported | 14.4–32.7% | 14.7–15.6% |
 
-Each pair reproduced the same trace and checkpoint on one and four
-workers. Stripping the additional measurements reproduced the earlier
+Each pair reproduced the same trace and checkpoint with one and four
+CPUs allocated. Both launches used the serial entry point. The
+environment variable alone did not enable the project’s Rayon team.
+The [explicit worker test](INTERLACE.md) addresses that gap.
+Stripping the additional measurements reproduced the earlier
 trajectories exactly. The 8³ series started with 64 gas cells and 64
 particles. It reached 61 gas cells and finished with 72. The new checkpoint payloads match the previous
 ones after separately verifying the two executable digests and each
-envelope. All 148 joint solves per worker configuration passed the direct checks.
+envelope. All 148 joint solves per allocation passed the direct checks.
 The largest absolute discrepancy from the direct mode calculation
 was below 1.43 × 10⁻¹⁴ in code units.
 The much larger errors above are measured relative to a different

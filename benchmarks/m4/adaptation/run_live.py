@@ -64,7 +64,7 @@ def run(root, group, name):
                 f"--cpus-per-task={threads}"]
     if tasks > 1:
         launcher.append("--mpi="+os.environ.get("OPENMHD_SLURM_MPI", "pmix_v4"))
-    mode = str(threads) if tasks > 1 else "serial"
+    mode = str(threads) if tasks > 1 else ("serial" if threads == 1 else f"rayon-{threads}")
     command = [*launcher, driver, mode, source, f"owner-density-{law}-{clock}-{stop}", "result"]
     with (out/"log").open("xb") as log, (out/"err").open("xb") as err:
         subprocess.run(command, cwd=out, env=env, stdout=log, stderr=err, check=True)
