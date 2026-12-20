@@ -1,7 +1,8 @@
 //! Predicted A and phi for a mixed tick on an unchanged incidence graph.
-//! Build the same subscriptions on every rank from the parent stencil keys.
+//! Derive subscriptions from the checked parent stencil keys.
 //! Never depend on a rank having the current fit for a remote cell.
 use super::*;
+use parallel::halo::RowRoutes;
 
 /// Derive all receiver lists from the canonical graph, including on idle ranks.
 pub(super) fn expand(op: &SharedFaceCurl3, previous: &[Vec<usize>]) -> Result<Vec<Vec<usize>>> {
@@ -143,6 +144,80 @@ pub(super) fn subscriptions(op: &SharedFaceCurl3, gas: &HaloPlan) -> Result<Halo
     samples(op, gas, &slopes)
 }
 
+/// Build one receiver word at a time for the local delivery lists. The
+/// target centres come from the physical face graph. The subsequent
+/// expansion uses only the independently checked magnetic stencil graph.
+fn local_samples(
+    op: &SharedFaceCurl3,
+    gas: &HaloPlan,
+    rank: usize,
+    size: usize,
+) -> Result<RowRoutes> {
+    let n = gas.owners().len();
+    if n != op.mesh().cells().len() {
+        return Err("unmatched potential and gas catalogues".into());
+    }
+    gas.validate(size)?;
+    let rings = (0..n)
+        .map(|i| op.routing_ring(i))
+        .collect::<Option<Vec<_>>>();
+    let mut targets = vec![0u64; n];
+    let mut next = vec![0u64; n];
+    let routes = RowRoutes::cell_masks(rank, size, gas.owners(), |word, rows| {
+        let bit = |r: usize| if r / 64 == word { 1u64 << (r % 64) } else { 0 };
+        for (t, &owner) in targets.iter_mut().zip(gas.owners()) {
+            *t = bit(owner);
+        }
+        let rounds = if op.owner_slopes() { 1 } else { 2 };
+        for _ in 0..rounds {
+            next.copy_from_slice(&targets);
+            for f in op.mesh().face_endpoints() {
+                let r = f.right.ok_or("incomplete periodic potential face")?;
+                next[f.left] |= targets[r];
+                next[r] |= targets[f.left];
+            }
+            std::mem::swap(&mut targets, &mut next);
+        }
+        if let Some(graph) = &rings {
+            // Centre values stay live as each radius advances. Never
+            // propagate a bit received during the same round.
+            let depth = graph.iter().map(|g| g.0).max().unwrap_or(0);
+            for remaining in (1..=depth).rev() {
+                for (i, &(radius, _)) in graph.iter().enumerate() {
+                    if radius == remaining {
+                        rows[i] |= targets[i];
+                    }
+                }
+                next.copy_from_slice(rows);
+                for (i, &(_, neighbours)) in graph.iter().enumerate() {
+                    if rows[i] != 0 {
+                        for &j in neighbours {
+                            next[j] |= rows[i];
+                        }
+                    }
+                }
+                rows.copy_from_slice(&next);
+            }
+        } else {
+            for (i, &bits) in targets.iter().enumerate() {
+                if bits != 0 {
+                    rows[i] |= bits;
+                    for j in op.routing_owners(i) {
+                        rows[j] |= bits;
+                    }
+                }
+            }
+        }
+        for (i, mask) in rows.iter_mut().enumerate() {
+            for &r in gas.receivers(i) {
+                *mask |= bit(r);
+            }
+        }
+        Ok(())
+    })?;
+    Ok(routes)
+}
+
 impl CellMap {
     pub(super) fn predict_potential(
         &self,
@@ -154,23 +229,44 @@ impl CellMap {
         stencil: &mut Stencil,
     ) -> Result<std::time::Duration> {
         let start = std::time::Instant::now();
-        let plan = subscriptions(op, gas)?;
-        let elapsed = start.elapsed();
-        let rows = layout.predict_potential(&plan, &|i| {
+        let rank = layout.local_rank();
+        let n = self.owner.len();
+        let compute = |i: usize| -> std::result::Result<[f64; 6], String> {
             let s = self.slot[i].ok_or("potential requested from non-owner")?;
             let c = cells[s];
             let [x, y, z] = c.potential;
             Ok([i as f64, f64::from(tick), x, y, z, c.phi])
-        })?;
+        };
+        // Mark exactly the expected ordinals before unpacking. A missing
+        // or additional row is a collective error even on an empty rank.
+        let mut slots = vec![usize::MAX; n];
+        let (elapsed, rows) = if layout.local_face_routes() {
+            let plan = agreed(
+                layout,
+                local_samples(op, gas, rank, layout.rank_count().get()),
+            )?;
+            for &i in plan.kept().iter().chain(plan.recv().iter().flatten()) {
+                slots[i] = 0;
+            }
+            (
+                start.elapsed(),
+                layout.predict_local_potential(&plan, &compute)?,
+            )
+        } else {
+            let plan = subscriptions(op, gas)?;
+            for (i, slot) in slots.iter_mut().enumerate() {
+                if plan.wanted(i, rank) {
+                    *slot = 0;
+                }
+            }
+            (start.elapsed(), layout.predict_potential(&plan, &compute)?)
+        };
         let unpack = (|| -> Result<()> {
-            let n = self.owner.len();
-            let rank = layout.local_rank();
-            let mut slots = vec![usize::MAX; n];
             let mut a = Vec::with_capacity(rows.len());
             let mut phi = Vec::with_capacity(rows.len());
             let mut packet = rows.into_iter();
             for (i, slot) in slots.iter_mut().enumerate() {
-                if !plan.wanted(i, rank) {
+                if *slot == usize::MAX {
                     continue;
                 }
                 let (key, row) = packet.next().ok_or("missing potential prediction")?;
@@ -339,6 +435,42 @@ mod tests {
             true,
         )?;
         assert!((0..n).all(|i| compressed.routing_ring(i).is_some()));
+        // The same permutations exercise a full fit, an explicit cut and
+        // a checked first-ring graph. Include a second word, an idle rank,
+        // a duplicate receiver and a gas-only shadow.
+        let wide = HaloPlan::new(
+            (0..n).map(|i| (i * 37) % 65).collect(),
+            [(27, 65), (27, 65), (9, 63), (0, 64), (9, 0)],
+        )?;
+        for op in [&full, &cut, &compressed] {
+            let reference = subscriptions(op, &wide)?;
+            for rank in [0, 1, 63, 64, 65, 66] {
+                let plan = local_samples(op, &wide, rank, 67)?;
+                let mut want = plan.kept().to_vec();
+                for (other, received) in plan.recv().iter().enumerate() {
+                    let keys: Vec<_> = (0..n)
+                        .filter(|&i| {
+                            other != rank && wide.owners()[i] == other && reference.wanted(i, rank)
+                        })
+                        .collect();
+                    assert_eq!(*received, keys);
+                    want.extend_from_slice(received);
+                    let send: Vec<_> = (0..n)
+                        .filter(|&i| {
+                            other != rank && wide.owners()[i] == rank && reference.wanted(i, other)
+                        })
+                        .collect();
+                    assert_eq!(plan.send()[other], send);
+                }
+                want.sort_unstable();
+                assert_eq!(
+                    want,
+                    (0..n)
+                        .filter(|&i| reference.wanted(i, rank))
+                        .collect::<Vec<_>>()
+                );
+            }
+        }
         if std::env::var_os("OPENMHD_MEASURE_MAGNETIC_PLAN").is_some() {
             measure_planning(&compressed, &gas)?;
         }

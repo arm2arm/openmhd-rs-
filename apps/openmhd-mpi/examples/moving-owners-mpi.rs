@@ -1375,6 +1375,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     let [n, here, kept, remote, sent] = layout
                         .and_then(|l| l.last_sparse_rows("moving-potential"))
                         .ok_or("missing potential delivery")?;
+                    if let Some([bytes, dense]) = layout.and_then(|l| l.last_potential_storage()) {
+                        eprintln!(
+                            "POTROUTE {rank} {step} {n} {here} {kept} {remote} {sent} {bytes} {dense}"
+                        );
+                    }
                     eprintln!("POTENTIAL {rank} {step} {n} {here} {kept} {remote} {sent}");
                 }
             }

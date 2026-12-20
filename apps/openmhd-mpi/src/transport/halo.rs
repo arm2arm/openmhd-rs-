@@ -89,6 +89,12 @@ impl MpiLayout<'_> {
         self.traffic.borrow().get("moving-face")?.face_storage
     }
 
+    /// Last mixed potential delivery, with the same conservative header
+    /// bound as the face plan. The former recipient elements are extra.
+    pub fn last_potential_storage(&self) -> Option<[usize; 2]> {
+        self.traffic.borrow().get("moving-potential")?.face_storage
+    }
+
     /// Cumulative successful exchanges for one stage, including idle calls.
     pub fn halo_calls(&self, stage: &str) -> u64 {
         self.traffic.borrow().get(stage).map_or(0, |t| t.calls)

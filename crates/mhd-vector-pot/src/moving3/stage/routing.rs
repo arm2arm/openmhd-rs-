@@ -87,6 +87,11 @@ pub(in super::super) trait Transport: Exchange {
         stage: &'static str,
         plan: HaloPlan,
     ) -> PacketResult<Box<dyn RepeatedRows<1> + '_>>;
+    fn predict_local_potential(
+        &self,
+        plan: &FaceRoutes,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 6]> + Send + Sync),
+    ) -> PacketResult<HaloRows<6>>;
     fn predict_potential(
         &self,
         plan: &HaloPlan,
@@ -165,6 +170,13 @@ impl<L: Layout> Transport for L {
         plan: HaloPlan,
     ) -> PacketResult<Box<dyn RepeatedRows<1> + '_>> {
         self.repeat_halo(stage, plan)
+    }
+    fn predict_local_potential(
+        &self,
+        plan: &FaceRoutes,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 6]> + Send + Sync),
+    ) -> PacketResult<HaloRows<6>> {
+        self.face_rows("moving-potential", plan, compute)
     }
     fn predict_potential(
         &self,
