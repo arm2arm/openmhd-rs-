@@ -5,7 +5,7 @@ mod ordered;
 mod reduction;
 use domains::Domains;
 use mhd_io::{Decoder, Encoder, digest};
-use mhd_parallel::halo::{HaloPlan, HaloRows, PeerPlan, RepeatedRows};
+use mhd_parallel::halo::{FaceRoutes, HaloPlan, HaloRows, PeerPlan, RepeatedRows};
 use mhd_parallel::{RankTeam, layout::Layout, map_indexed, partition::Curve};
 use mpi::{Count, datatype::PartitionMut, topology::SimpleCommunicator, traits::*};
 use std::{cell::Cell, num::NonZeroUsize, time::Instant};
@@ -125,6 +125,20 @@ impl Layout for MpiLayout<'_> {
     }
     fn peer_halos(&self) -> bool {
         self.peers
+    }
+    fn local_face_routes(&self) -> bool {
+        self.peers && self.sparse && self.domains.is_none()
+    }
+    fn face_rows<const N: usize, F>(
+        &self,
+        stage: &str,
+        plan: &FaceRoutes,
+        compute: F,
+    ) -> Result<HaloRows<N>, String>
+    where
+        F: Fn(usize) -> Result<[f64; N], String> + Send + Sync,
+    {
+        self.routed_faces(stage, plan, compute)
     }
     fn repeat_peer_halo<const N: usize>(
         &self,

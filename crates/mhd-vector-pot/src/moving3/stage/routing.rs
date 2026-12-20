@@ -2,10 +2,11 @@
 //! Deliver one result per distinct recipient, yet preserve both incidences.
 mod writer;
 
+use super::stencil::FaceDelivery;
 use super::{FaceRateSample, OperatorMesh3, RawPotentialRate3, Result, Vec3, distributed};
 use mhd_io::{Decoder, Encoder};
 use moving_mesh::parallel::{
-    halo::{HaloPlan, HaloRows, PeerPlan, RepeatedRows},
+    halo::{FaceRoutes, HaloPlan, HaloRows, PeerPlan, RepeatedRows},
     layout::{Exchange, Layout},
 };
 use std::collections::BTreeMap;
@@ -59,6 +60,12 @@ type CellRate = (RawPotentialRate3, f64, Vec3, f64);
 /// a Rayon closure. Layout's local fallback follows the same routing.
 pub(in super::super) trait Transport: Exchange {
     fn local_rank(&self) -> usize;
+    fn local_face_routes(&self) -> bool;
+    fn deliver_local(
+        &self,
+        plan: &FaceRoutes,
+        solve: &(dyn Fn(usize) -> PacketResult<Row> + Send + Sync),
+    ) -> PacketResult<HaloRows<19>>;
     fn writer_values(
         &self,
         ids: &[usize],
@@ -125,6 +132,16 @@ pub(in super::super) trait Transport: Exchange {
 }
 
 impl<L: Layout> Transport for L {
+    fn local_face_routes(&self) -> bool {
+        Layout::local_face_routes(self)
+    }
+    fn deliver_local(
+        &self,
+        plan: &FaceRoutes,
+        solve: &(dyn Fn(usize) -> PacketResult<Row> + Send + Sync),
+    ) -> PacketResult<HaloRows<19>> {
+        self.face_rows("moving-face", plan, solve)
+    }
     fn peer_vectors(&self) -> bool {
         self.peer_halos()
     }
@@ -322,23 +339,43 @@ impl Route<'_> {
         if self.cells.len() != mesh.cells().len() || mesh.face_count() as u64 > 1 << 53 {
             return Err("incompatible moving face catalogue".into());
         }
-        let producers = match self.stencil {
-            Some(s) => s.producers.clone(),
-            None => distributed::owners(mesh, self.transport)?,
-        };
-        let plan = HaloPlan::new(
-            producers,
-            mesh.face_endpoints().enumerate().flat_map(|(j, f)| {
-                [
-                    (j, self.cells[f.left]),
-                    (j, self.cells[f.right.expect("periodic operator")]),
-                ]
-            }),
-        )?;
         let tick = self.tick;
-        let rows = self.transport.deliver(&plan, &|j| {
-            pack(j, tick, solve(j).map_err(|e| e.to_string())?)
-        })?;
+        let compute = |j| pack(j, tick, solve(j).map_err(|e| e.to_string())?);
+        let rows = match self.stencil.map(|s| &s.delivery) {
+            Some(FaceDelivery::Local(plan)) => self.transport.deliver_local(plan, &compute)?,
+            None if self.transport.local_face_routes() => {
+                let ranks = self.transport.rank_count();
+                let jobs = distributed::face_owners(mesh, ranks, self.transport.rank_curve())?;
+                let rows = mesh.face_endpoints().zip(jobs).map(|(f, job)| {
+                    (
+                        job,
+                        [
+                            self.cells[f.left],
+                            self.cells[f.right.expect("periodic operator")],
+                        ],
+                    )
+                });
+                let plan = FaceRoutes::new(self.transport.local_rank(), ranks.get(), rows)?;
+                self.transport.deliver_local(&plan, &compute)?
+            }
+            delivery => {
+                let producers = if let Some(FaceDelivery::Global(jobs)) = delivery {
+                    jobs.clone()
+                } else {
+                    distributed::owners(mesh, self.transport)?
+                };
+                let plan = HaloPlan::new(
+                    producers,
+                    mesh.face_endpoints().enumerate().flat_map(|(j, f)| {
+                        [
+                            (j, self.cells[f.left]),
+                            (j, self.cells[f.right.expect("periodic operator")]),
+                        ]
+                    }),
+                )?;
+                self.transport.deliver(&plan, &compute)?
+            }
+        };
         let checked = (|| -> Result<_> {
             if rows.len() != self.incident.ordinals.len() {
                 return Err("incomplete moving face halo".into());

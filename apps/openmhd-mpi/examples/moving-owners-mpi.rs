@@ -1556,6 +1556,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     } else {
                         [0; 5]
                     };
+                    if let Some([bytes, dense_min]) = layout.and_then(|l| l.last_face_storage()) {
+                        eprintln!(
+                            "FACEROUTE {rank} {step} {faces} {produced} {kept} {remote} {sent} {bytes} {dense_min}"
+                        );
+                    }
                     let retained = run.local_face_samples();
                     eprintln!(
                         "ROUTE {rank} {step} {retained} {faces} {produced} {kept} {remote} {sent} {} {}",

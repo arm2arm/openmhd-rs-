@@ -111,6 +111,10 @@ range has implicit indices. Both timestep settings produced the same
 size maxima and the same final bytes as serial. The measurement
 excludes geometry, rates, temporary arrays and allocation overhead.
 
+## Moving face delivery and magnetic sample requests
+
+[Moving face routes](../benchmarks/m3/peer-faces/README.md) assign each flux to a single producer and keep only local jobs and deliveries. The 8³ eight-rank case used at most 19,488 bytes per rank for the lists, including spare capacity. The old owner array and per-face headers alone required 129,952 bytes. On one worker, grouping magnetic requests with 96 synthetic receiver labels reduced median paired planning time by 84.62%. These measurements do not establish an end-to-end speedup. Global face scans, gas receiver lists and the full accepted mesh still consume resources on each rank.
+
 ## Moving MHD on two nodes
 
 In the [14 December Slurm campaign](../benchmarks/m4/moving-bins/owners/scaling/README.md),

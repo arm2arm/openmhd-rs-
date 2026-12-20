@@ -21,21 +21,24 @@ pub(super) fn owners(
     mesh: &OperatorMesh3,
     layout: &(impl Exchange + ?Sized),
 ) -> Result<Vec<usize>> {
-    face_owners(mesh, layout.rank_count(), layout.rank_curve())
+    Ok(face_owners(mesh, layout.rank_count(), layout.rank_curve())?.collect())
 }
 
 pub(in super::super) fn face_owners(
     mesh: &OperatorMesh3,
     ranks: NonZeroUsize,
     curve: moving_mesh::parallel::partition::Curve,
-) -> Result<Vec<usize>> {
-    assign(
+) -> Result<impl ExactSizeIterator<Item = usize> + '_> {
+    let mut cut = assign(
         mesh.domain(),
         mesh.cells().iter().map(|c| (c.id.entity(), c.centroid)),
         mesh.face_endpoints().map(|f| (f.left, f.right)),
         ranks,
         curve,
-    )
+    )?;
+    Ok(mesh
+        .face_endpoints()
+        .map(move |f| cut.next(f.left, f.right.expect("validated periodic face"))))
 }
 
 /// Plan the same ordered flux jobs before assembling the reconstruction mesh.
@@ -45,7 +48,7 @@ pub(in super::super) fn moment_owners(
     ranks: NonZeroUsize,
     curve: moving_mesh::parallel::partition::Curve,
 ) -> Result<Vec<usize>> {
-    assign(
+    let mut cut = assign(
         g.domain(),
         g.cells().iter().map(|c| {
             (
@@ -58,7 +61,33 @@ pub(in super::super) fn moment_owners(
             .map(|f| (f.left as usize, f.right.map(|r| r as usize))),
         ranks,
         curve,
-    )
+    )?;
+    Ok(g.faces()
+        .iter()
+        .map(|f| {
+            cut.next(
+                f.left as usize,
+                f.right.expect("validated periodic face") as usize,
+            )
+        })
+        .collect())
+}
+
+// Count first, then stream jobs in the exact same immutable face order.
+// Only cell-sized arrays survive the first pass, even for an idle rank.
+struct FaceCut {
+    sites: Vec<Site>,
+    slots: FaceSlots,
+}
+
+fn producer(sites: &[Site], l: usize, r: usize) -> usize {
+    if sites[l].id <= sites[r].id { l } else { r }
+}
+
+impl FaceCut {
+    fn next(&mut self, l: usize, r: usize) -> usize {
+        self.slots.take(producer(&self.sites, l, r))
+    }
 }
 
 fn assign(
@@ -67,7 +96,7 @@ fn assign(
     faces: impl ExactSizeIterator<Item = (usize, Option<usize>)>,
     ranks: NonZeroUsize,
     curve: moving_mesh::parallel::partition::Curve,
-) -> Result<Vec<usize>> {
+) -> Result<FaceCut> {
     let sites: Vec<_> = centers
         .map(|(id, centroid)| Site {
             id,
@@ -88,15 +117,13 @@ fn assign(
         .collect();
     // Use the low ID also across the periodic seam. This fixes ordering,
     // not the rank on which the Riemann problem has to be solved.
-    let mut producers = Vec::with_capacity(faces.len());
+    let mut counts = vec![0; sites.len()];
     for (left, right) in faces {
         let right = right.ok_or("distributed MHD requires a periodic mesh")?;
-        let i = if sites[left].id <= sites[right].id {
-            left
-        } else {
-            right
-        };
-        producers.push(i);
+        if left >= sites.len() || right >= sites.len() {
+            return Err("invalid moving face endpoints".into());
+        }
+        counts[producer(&sites, left, right)] += 1;
     }
     // A unit-weight partition with one slot per site gives the exact
     // curve ordinal (with ID tie-break) independently of the MPI size.
@@ -106,33 +133,46 @@ fn assign(
         .iter()
         .map(|s| order.owner(s.id))
         .collect::<std::result::Result<Vec<_>, _>>()?;
-    Ok(face_ranks(&positions, &producers, ranks))
+    Ok(FaceCut {
+        sites,
+        slots: FaceSlots::new(&positions, &counts, ranks),
+    })
 }
 
-/// Expand the curve-ordered cells into unit face jobs. A rank boundary
-/// may bisect a large cell's face list. The jobs still return in the
-/// original global face order so scatter never depends on partitioning.
-fn face_ranks(positions: &[usize], producers: &[usize], ranks: NonZeroUsize) -> Vec<usize> {
-    let mut offsets = vec![0usize; positions.len()];
-    for &i in producers {
-        offsets[positions[i]] += 1;
+/// Expand curve-ordered cells into unit face jobs. A rank boundary can
+/// bisect a large cell's face list. The local cursor is indexed by cell.
+struct FaceSlots {
+    next: Vec<usize>,
+    ranks: NonZeroUsize,
+    faces: usize,
+}
+
+impl FaceSlots {
+    fn new(positions: &[usize], counts: &[usize], ranks: NonZeroUsize) -> Self {
+        let mut offsets = vec![0; positions.len()];
+        for (&p, &n) in positions.iter().zip(counts) {
+            offsets[p] = n;
+        }
+        let mut faces = 0;
+        for offset in &mut offsets {
+            let n = *offset;
+            *offset = faces;
+            faces += n;
+        }
+        Self {
+            next: positions.iter().map(|&p| offsets[p]).collect(),
+            ranks,
+            faces,
+        }
     }
-    let mut prefix = 0;
-    for offset in &mut offsets {
-        let n = *offset;
-        *offset = prefix;
-        prefix += n;
+
+    fn take(&mut self, cell: usize) -> usize {
+        let slot = &mut self.next[cell];
+        // Both factors fit usize on all supported (<=64-bit) platforms.
+        let rank = (*slot as u128 * self.ranks.get() as u128 / self.faces as u128) as usize;
+        *slot += 1;
+        rank
     }
-    producers
-        .iter()
-        .map(|&i| {
-            let slot = &mut offsets[positions[i]];
-            // Both factors fit usize on all supported (<=64-bit) platforms.
-            let rank = (*slot as u128 * ranks.get() as u128 / producers.len() as u128) as usize;
-            *slot += 1;
-            rank
-        })
-        .collect()
 }
 
 fn encode(j: usize, row: Solution) -> std::result::Result<Vec<u8>, String> {
@@ -203,6 +243,14 @@ pub(super) fn visit(
 #[cfg(test)]
 mod tests {
     use super::*;
+    fn face_ranks(positions: &[usize], jobs: &[usize], ranks: NonZeroUsize) -> Vec<usize> {
+        let mut counts = vec![0; positions.len()];
+        for &i in jobs {
+            counts[i] += 1;
+        }
+        let mut slots = FaceSlots::new(positions, &counts, ranks);
+        jobs.iter().map(|&i| slots.take(i)).collect()
+    }
     #[test]
     fn split_heavy_producers_and_skip_empty_cells_in_curve_order() {
         let positions = [2, 0, 3, 1];

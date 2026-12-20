@@ -1,7 +1,7 @@
 //! Cell ordinals for an intermediate moving-mesh gas reconstruction.
 //! Transfers are deduplicated. Numerical incidences and fits are not.
 use super::*;
-use parallel::halo::HaloPlan;
+use parallel::halo::{FaceRoutes, HaloPlan};
 use std::ops::Index;
 
 /// Exact target lists for the closing and reopening magnetic rates.
@@ -15,8 +15,13 @@ pub(in super::super) struct Inputs {
     pub scalar_slots: Vec<usize>,
 }
 
+pub(super) enum FaceDelivery {
+    Global(Vec<usize>),
+    Local(FaceRoutes),
+}
+
 pub(in super::super) struct Stencil {
-    pub producers: Vec<usize>,
+    pub(super) delivery: FaceDelivery,
     /// At a mixed close only the owner can commit its ordered gas rows.
     pub closing_key: Option<[u8; 32]>,
     /// Gas state, in increasing global ordinal, including all ghost rows.
@@ -46,7 +51,13 @@ impl Stencil {
         owners: &[usize],
         layout: &dyn routing::Transport,
     ) -> Result<(Self, HaloPlan)> {
-        Self::for_rank(epoch, owners, layout, layout.local_rank())
+        Self::plan(
+            epoch,
+            owners,
+            layout,
+            layout.local_rank(),
+            layout.local_face_routes(),
+        )
     }
 
     pub fn for_rank(
@@ -55,26 +66,45 @@ impl Stencil {
         layout: &(impl parallel::layout::Exchange + ?Sized),
         rank: usize,
     ) -> Result<(Self, HaloPlan)> {
+        Self::plan(epoch, owners, layout, rank, false)
+    }
+
+    fn plan(
+        epoch: &Epoch,
+        owners: &[usize],
+        layout: &(impl parallel::layout::Exchange + ?Sized),
+        rank: usize,
+        local_faces: bool,
+    ) -> Result<(Self, HaloPlan)> {
         let mesh = epoch.magnetic.samples().mesh();
         let n = mesh.cells().len();
         if n != owners.len() {
             return Err("predictor catalogue size mismatch".into());
         }
-        let producers = distributed::owners(mesh, layout)?;
+        let producers = distributed::face_owners(mesh, layout.rank_count(), layout.rank_curve())?;
         let mut endpoints = vec![Vec::<usize>::new(); n];
         let mut needs = Vec::new();
-        for (j, f) in mesh.face_endpoints().enumerate() {
-            let l = f.left;
-            let r = f.right.ok_or("incomplete periodic prediction face")?;
-            let producer = producers[j];
-            endpoints[l].push(producer);
-            endpoints[r].push(producer);
-            // The moving area and volume corrections use both adjacent states.
-            needs.extend([(l, owners[r]), (r, owners[l])]);
-            if let Some(lines) = &epoch.lines {
-                needs.extend(lines.stencil(j).iter().map(|&i| (i, producer)));
-            }
-        }
+        let rows = mesh
+            .face_endpoints()
+            .zip(producers)
+            .enumerate()
+            .map(|(j, (f, producer))| {
+                let l = f.left;
+                let r = f.right.expect("validated periodic face");
+                endpoints[l].push(producer);
+                endpoints[r].push(producer);
+                // The moving area and volume corrections use both adjacent states.
+                needs.extend([(l, owners[r]), (r, owners[l])]);
+                if let Some(lines) = &epoch.lines {
+                    needs.extend(lines.stencil(j).iter().map(|&i| (i, producer)));
+                }
+                (producer, [owners[l], owners[r]])
+            });
+        let delivery = if local_faces {
+            FaceDelivery::Local(FaceRoutes::new(rank, layout.rank_count().get(), rows)?)
+        } else {
+            FaceDelivery::Global(rows.map(|(owner, _)| owner).collect())
+        };
         let mut traces = Vec::new();
         for (i, peers) in endpoints.iter_mut().enumerate() {
             needs.push((i, owners[i]));
@@ -110,7 +140,7 @@ impl Stencil {
         let gas: Vec<_> = (0..n).filter(|&i| plan.wanted(i, rank)).collect();
         Ok((
             Self {
-                producers,
+                delivery,
                 closing_key: None,
                 slots: index(n, &gas),
                 gas,

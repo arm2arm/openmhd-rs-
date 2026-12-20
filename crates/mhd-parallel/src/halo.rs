@@ -1,5 +1,7 @@
 //! A fixed-width row has one producer and zero or more consumer ranks.
 //! Repeated periodic images share the transferred row, not the numerical incidence.
+mod faces;
+pub use faces::FaceRoutes;
 use std::collections::BTreeMap;
 
 #[derive(Debug)]

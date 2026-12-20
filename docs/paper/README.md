@@ -15,6 +15,7 @@ python3 -B docs/paper/evidence.py
 python3 -B docs/paper/test_evidence.py -v
 python3 -B docs/paper/rounds.py
 python3 -B docs/paper/test_rounds.py -v
+python3 -B benchmarks/m3/peer-faces/test_faces.py -v
 python3 -B benchmarks/m3/restart/test_restart.py -v
 python3 -B benchmarks/m4/moving-bins/owners/scaling/test_scaling.py -v
 ```

@@ -202,9 +202,15 @@ impl SharedFaceCurl3 {
         borrowed.iter().copied().chain(remote)
     }
 
-    pub(crate) fn direct_owners(&self, i: usize) -> Option<&[usize]> {
+    /// Only a checked first-ring key table can replace the explicit
+    /// sample inventory by graph reachability at the original fit depth.
+    pub(crate) fn routing_ring(&self, i: usize) -> Option<(u8, &[usize])> {
         let row = &self.cut.as_ref()?.parent.rows[i];
-        row.extent.map(|_| row.owners.as_ref())
+        row.extent.map(|_| (row.rings, row.owners.as_ref()))
+    }
+
+    pub(crate) fn direct_owners(&self, i: usize) -> Option<&[usize]> {
+        self.routing_ring(i).map(|(_, owners)| owners)
     }
 
     pub(crate) fn sample_count(&self, i: usize) -> usize {
