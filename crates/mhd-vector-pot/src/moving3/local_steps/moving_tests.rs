@@ -1624,6 +1624,14 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
                     assert!(prepared < uses && peak <= built && built < samples);
                 }
                 assert_eq!(p.operator_faces.unwrap()[1], 0);
+                let resident = [
+                    64,
+                    0,
+                    size_of::<moving_mesh::three_d::operator_mesh::OperatorCell3>(),
+                    1,
+                ];
+                assert_eq!(p.operator_cells, Some(resident));
+                assert_eq!(p.reopened_operator_cells, p.opening_rows.map(|_| resident));
             }
             if cut < ClosingCut::OwnerSlopes {
                 assert_eq!(p.reused_flux_jobs, None);

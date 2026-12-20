@@ -11,6 +11,8 @@ use surfaces::Surfaces;
 
 mod adjacency;
 use adjacency::{Adjacency, add_side, check_surface};
+mod cells;
+use cells::Cells;
 type Rows = Vec<Vec<(usize, bool)>>;
 type RingReader<'a> = dyn Fn(usize, &mut Vec<(usize, bool)>) -> Result<(), FitError3> + 'a;
 
@@ -36,7 +38,7 @@ pub struct OperatorFace3 {
 #[derive(Debug, Clone)]
 pub struct OperatorMesh3 {
     domain: Domain3,
-    cells: Vec<OperatorCell3>,
+    cells: Cells,
     faces: Surfaces,
     adjacent: Adjacency,
     restored: OnceLock<Rows>,
@@ -71,7 +73,7 @@ impl OperatorMesh3 {
     }
 
     /// Retain the moving geometry's immutable catalogue instead of allocating
-    /// another array of face metrics. The audit counts distinct metric reads
+    /// extra cell and face arrays. The audit counts distinct face reads
     /// after validation, including parallel reads from any clone.
     pub fn from_supported_for(
         support: &Arc<SupportedGeometry3>,
@@ -120,16 +122,10 @@ impl OperatorMesh3 {
         }) {
             return Err(FitError3::InvalidSample);
         }
-        let cells = g
-            .cells()
-            .iter()
-            .map(|c| OperatorCell3 {
-                id: c.generator.id,
-                volume: c.volume,
-                winding: c.generator.winding,
-                centroid: std::array::from_fn(|a| c.generator.position[a] + c.centroid_offset[a]),
-            })
-            .collect();
+        let cells = match &view {
+            Some(Surfaces::Shared { support, .. }) => Cells::shared(support),
+            _ => Cells::dense(g),
+        };
         let faces = view.unwrap_or_else(|| {
             Surfaces::Stored(
                 (0..g.faces().len())
@@ -146,11 +142,17 @@ impl OperatorMesh3 {
         cells: Vec<OperatorCell3>,
         faces: Vec<OperatorFace3>,
     ) -> Result<Self, FitError3> {
-        Self::assemble(domain, cells, Surfaces::Stored(faces), None, None)
+        Self::assemble(
+            domain,
+            Cells::Stored(cells),
+            Surfaces::Stored(faces),
+            None,
+            None,
+        )
     }
     fn assemble(
         domain: Domain3,
-        cells: Vec<OperatorCell3>,
+        cells: Cells,
         faces: Surfaces,
         keep: Option<&[bool]>,
         read: Option<&RingReader<'_>>,
@@ -158,13 +160,20 @@ impl OperatorMesh3 {
         let good = |v: Vec3| v.into_iter().all(f64::is_finite);
         if !good(domain.anchor)
             || !domain.width.into_iter().all(|x| x.is_finite() && x > 0.)
-            || cells.is_empty()
-            || cells.windows(2).any(|w| w[0].id >= w[1].id)
-            || cells
-                .iter()
-                .any(|c| !good(c.centroid) || !c.volume.is_finite() || c.volume <= 0.)
+            || cells.len() == 0
         {
             return Err(FitError3::InvalidSample);
+        }
+        let mut previous = None;
+        for c in cells.iter() {
+            if previous.is_some_and(|id| id >= c.id)
+                || !good(c.centroid)
+                || !c.volume.is_finite()
+                || c.volume <= 0.
+            {
+                return Err(FitError3::InvalidSample);
+            }
+            previous = Some(c.id);
         }
         let n = cells.len();
         let mut degrees = Vec::new();
@@ -243,8 +252,29 @@ impl OperatorMesh3 {
     pub fn domain(&self) -> Domain3 {
         self.domain
     }
+    /// Explicit contiguous view. Shared geometries populate it once on demand.
     pub fn cells(&self) -> &[OperatorCell3] {
-        &self.cells
+        self.cells.slice()
+    }
+    pub fn cell_count(&self) -> usize {
+        self.cells.len()
+    }
+    /// Project one canonical cell without requesting the contiguous view.
+    #[inline]
+    pub fn cell_at(&self, i: usize) -> OperatorCell3 {
+        self.cells.at(i)
+    }
+    /// Bounds-checked projection when a source supplies the cell index.
+    pub fn get_cell(&self, i: usize) -> Option<OperatorCell3> {
+        self.cells.get(i)
+    }
+    /// Ordered cell metrics without a second resident catalogue.
+    pub fn cell_metrics(&self) -> impl ExactSizeIterator<Item = OperatorCell3> + '_ {
+        self.cells.iter()
+    }
+    /// Global count, allocated projected slots, slot width and shared flag.
+    pub fn cell_storage(&self) -> [usize; 4] {
+        self.cells.storage()
     }
     /// A complete slice. Explicit requests materialize all projected rows.
     pub fn faces(&self) -> &[OperatorFace3] {
@@ -331,9 +361,8 @@ impl OperatorMesh3 {
         })[i]
     }
     pub fn lifted(&self, cell: usize, image: Image3) -> Vec3 {
-        std::array::from_fn(|k| {
-            self.cells[cell].centroid[k] + image.0[k] as f64 * self.domain.width[k]
-        })
+        let centroid = self.cell_at(cell).centroid;
+        std::array::from_fn(|k| centroid[k] + image.0[k] as f64 * self.domain.width[k])
     }
     pub fn fit(&self, owner: usize, order: FitOrder3) -> Result<MeshFit3, FitError3> {
         self.fit_inner(owner, order, None)
@@ -406,7 +435,7 @@ impl OperatorMesh3 {
                         continue;
                     }
                     next.insert((index, wrapped));
-                    let c = self.cells[index];
+                    let c = self.cell_at(index);
                     let traj = wrapped
                         .trajectory(center.winding, c.winding)
                         .map_err(|_| FitError3::ImageOverflow)?;
@@ -470,6 +499,60 @@ mod incidence_tests {
     use crate::three_d::{Generator3, HalfSpaceOracle3};
 
     #[test]
+    fn shared_cell_metrics_match_dense_until_explicit_slice_request()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let domain = Domain3 {
+            anchor: [-1., 0., 0.],
+            width: [2., 1., 1.],
+            boundary: Boundary3::Periodic,
+        };
+        let sites: Vec<_> = (0..8)
+            .map(|i| Generator3 {
+                id: SampleKey3::from_words(97, i, Image3::ZERO).owner,
+                position: [
+                    (i % 2) as f64 - 0.5 + 0.01 * i as f64,
+                    0.25 + 0.5 * ((i / 2) % 2) as f64,
+                    0.25 + 0.5 * (i / 4) as f64,
+                ],
+                winding: Image3([i as i64 - 3, 0, -1]),
+            })
+            .collect();
+        let support = Arc::new(HalfSpaceOracle3::build_supported_periodic(domain, &sites)?);
+        let full = OperatorMesh3::from_validated(support.geometry())?;
+        let view = OperatorMesh3::from_supported_for(&support, &[true; 8], false)?;
+        let width = size_of::<OperatorCell3>();
+        assert_eq!(view.cell_count(), 8);
+        assert_eq!(full.cell_storage(), [8, 8, width, 0]);
+        assert!(view.get_cell(8).is_none());
+        let check = |a: OperatorCell3, b: OperatorCell3| {
+            assert_eq!((a.id, a.winding), (b.id, b.winding));
+            assert_eq!(a.centroid.map(f64::to_bits), b.centroid.map(f64::to_bits));
+            assert_eq!(a.volume.to_bits(), b.volume.to_bits());
+        };
+        for (i, c) in view.cell_metrics().enumerate() {
+            check(c, full.cells()[i]);
+            check(view.get_cell(i).unwrap(), full.cells()[i]);
+            assert_eq!(view.lifted(i, c.winding), full.lifted(i, c.winding));
+        }
+        assert_eq!(view.cell_storage(), [8, 0, width, 1]);
+        let unrequested = view.clone();
+        let slice = std::thread::scope(|scope| {
+            let other = scope.spawn(|| view.cells());
+            let here = view.cells();
+            assert!(std::ptr::eq(here, other.join().unwrap()));
+            here
+        });
+        assert_eq!(slice.len(), 8);
+        for (i, &c) in slice.iter().enumerate() {
+            check(c, full.cells()[i]);
+        }
+        assert_eq!(view.cell_storage(), [8, 8, width, 1]);
+        assert_eq!(unrequested.cell_storage(), [8, 0, width, 1]);
+        assert_eq!(view.face_storage()[1], 0);
+        Ok(())
+    }
+
+    #[test]
     fn packed_rings_keep_only_the_selected_fans_and_reject_bad_neighbours()
     -> Result<(), Box<dyn std::error::Error>> {
         let domain = Domain3 {
@@ -517,6 +600,10 @@ mod incidence_tests {
                     assert_eq!(fit.fit.coefficients(), dense.fit.coefficients());
                 }
                 assert_eq!(packed.incidence_storage()[4], 0);
+                assert_eq!(
+                    packed.cell_storage(),
+                    [sites.len(), 0, size_of::<OperatorCell3>(), 1]
+                );
                 for i in 0..sites.len() {
                     assert_eq!(packed.incidences(i), full.incidences(i));
                 }

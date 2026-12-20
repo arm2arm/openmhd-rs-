@@ -1125,6 +1125,37 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                                 if let Some(inventory) = p.reopened_operator_faces {
                                     check_faces("OPENFACES", inventory)?;
                                 }
+                                if p.reopened_operator_cells.is_some()
+                                    != p.reopened_incidences.is_some()
+                                {
+                                    return Err("missing reopening operator cell count".into());
+                                }
+                                let check_cells = |tag: &str,
+                                                   [total, slots, width, shared]: [usize; 4]|
+                                 -> Result<()> {
+                                    if total != p.cells
+                                        || width == 0
+                                        || shared != usize::from(face_view.is_some())
+                                        || (shared == 1 && slots != 0)
+                                        || (shared == 0 && slots < total)
+                                    {
+                                        return Err(
+                                            "unexpected operator cell storage or dense recovery"
+                                                .into(),
+                                        );
+                                    }
+                                    eprintln!(
+                                        "{tag} {rank} {step} {total} {slots} {width} {shared}"
+                                    );
+                                    Ok(())
+                                };
+                                check_cells(
+                                    "OPCELLS",
+                                    p.operator_cells.ok_or("missing operator cell count")?,
+                                )?;
+                                if let Some(inventory) = p.reopened_operator_cells {
+                                    check_cells("OPENCELLS", inventory)?;
+                                }
                             }
                             if transport_adjacency {
                                 let check = |tag: &str,

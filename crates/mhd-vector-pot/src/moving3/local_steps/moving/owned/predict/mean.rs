@@ -172,7 +172,7 @@ impl Review {
             if rank == block.rank {
                 // Coverage was agreed before entering the handoffs.
                 for (i, row) in rows.range(block.cells.clone()) {
-                    sum.add(mesh.cells()[*i].volume, [row[2], row[3], row[4]]);
+                    sum.add(mesh.cell_at(*i).volume, [row[2], row[3], row[4]]);
                 }
             }
             let Some(next) = self.blocks.get(index + 1) else {

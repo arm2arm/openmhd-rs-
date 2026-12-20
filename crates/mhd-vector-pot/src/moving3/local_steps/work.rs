@@ -171,6 +171,8 @@ pub struct MovingProfile3 {
     /// Global faces, additional metric slots, slot width, shared flag and
     /// distinct metric reads after validation on the drift and reopening.
     pub operator_faces: Option<[usize; 5]>,
+    /// Global cells, extra projected slots, slot width and shared flag.
+    pub operator_cells: Option<[usize; 4]>,
     /// Owned limiters, distinct local donors, sent rows and remote rows.
     pub limited_slopes: Option<[usize; 4]>,
     pub reopening_slopes: Option<[usize; 4]>,
@@ -181,6 +183,7 @@ pub struct MovingProfile3 {
     pub sample_work: Option<[usize; 6]>,
     pub reopening_sample_work: Option<[usize; 6]>,
     pub reopened_operator_faces: Option<[usize; 5]>,
+    pub reopened_operator_cells: Option<[usize; 4]>,
     /// Operator storage before transport trimming. Same five columns as
     /// operator_incidences followed by degree bytes, window samples, image
     /// bytes and direct slots. A sparse reopening uses the previous owners.

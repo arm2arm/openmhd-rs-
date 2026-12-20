@@ -174,7 +174,7 @@ impl StencilKeys3 {
                 |((owner, image), (s, &index))| {
                     owner == index
                         && image == s.key.image
-                        && mesh.cells().get(owner).is_some_and(|c| c.id == s.key.owner)
+                        && mesh.get_cell(owner).is_some_and(|c| c.id == s.key.owner)
                 },
             )
     }

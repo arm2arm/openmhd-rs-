@@ -205,7 +205,7 @@ impl CellMap {
                 let magnetic = field.get(i)?;
                 let q = model
                     .eos
-                    .recover(conserved.map(|x| x / mesh.cells()[i].volume), magnetic)?;
+                    .recover(conserved.map(|x| x / mesh.cell_at(i).volume), magnetic)?;
                 if review.receiver(i) == rank {
                     let mut r = [0.; 12];
                     r[..7].copy_from_slice(row);

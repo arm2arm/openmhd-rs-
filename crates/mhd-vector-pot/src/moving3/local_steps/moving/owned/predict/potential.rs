@@ -7,7 +7,7 @@ use parallel::halo::RowRoutes;
 /// Derive all receiver lists from the canonical graph, including on idle ranks.
 pub(super) fn expand(op: &SharedFaceCurl3, previous: &[Vec<usize>]) -> Result<Vec<Vec<usize>>> {
     let mesh = op.mesh();
-    if mesh.cells().len() != previous.len() {
+    if mesh.cell_count() != previous.len() {
         return Err("unmatched potential and gas catalogues".into());
     }
     let mut next = previous.to_vec();
@@ -31,7 +31,7 @@ pub(super) fn samples(
     gas: &HaloPlan,
     targets: &[Vec<usize>],
 ) -> Result<HaloPlan> {
-    if targets.len() != op.mesh().cells().len() || targets.len() != gas.owners().len() {
+    if targets.len() != op.mesh().cell_count() || targets.len() != gas.owners().len() {
         return Err("unmatched potential target and gas catalogues".into());
     }
     let rings = (0..targets.len())
@@ -200,7 +200,7 @@ impl<'a> PeerGraph<'a> {
         gas: &'a RowRoutes,
     ) -> Result<Self> {
         let n = owners.len();
-        if n != op.mesh().cells().len() || n != gas.count() {
+        if n != op.mesh().cell_count() || n != gas.count() {
             return Err("unmatched potential and gas catalogues".into());
         }
         Ok(Self {

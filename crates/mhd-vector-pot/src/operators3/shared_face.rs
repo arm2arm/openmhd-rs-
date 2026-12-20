@@ -95,7 +95,7 @@ pub(super) fn accumulate_face_potential(
     mesh: &OperatorMesh3,
     values: Vec<Vec3>,
 ) -> Result<Vec<Vec3>, FitError3> {
-    let mut out = vec![[0.; 3]; mesh.cells().len()];
+    let mut out = vec![[0.; 3]; mesh.cell_count()];
     for (f, value) in mesh.faces().iter().zip(values) {
         let r = f.right.ok_or(FitError3::UnsupportedBoundary)?;
         if r == f.left {
@@ -107,7 +107,7 @@ pub(super) fn accumulate_face_potential(
             out[r][k] -= term;
         }
     }
-    for (v, c) in out.iter_mut().zip(mesh.cells()) {
+    for (v, c) in out.iter_mut().zip(mesh.cell_metrics()) {
         *v = v.map(|x| x / c.volume);
     }
     if finite(&out) {
@@ -196,14 +196,17 @@ impl SharedFaceCurl3 {
         let support = metric_radius
             .map(|radius| MetricSupport3::with_radius(&mesh, radius))
             .transpose()?;
-        let fits = parallel::map_indexed(mesh.cells().len(), std::num::NonZeroUsize::MIN, |i| {
-            match &support {
-                Some(metric) => metric.fit(i),
-                None => mesh.fit(i, FitOrder3::Quadratic),
-            }
-        })
-        .into_iter()
-        .collect::<Result<_, _>>()?;
+        let fits =
+            parallel::map_indexed(
+                mesh.cell_count(),
+                std::num::NonZeroUsize::MIN,
+                |i| match &support {
+                    Some(metric) => metric.fit(i),
+                    None => mesh.fit(i, FitOrder3::Quadratic),
+                },
+            )
+            .into_iter()
+            .collect::<Result<_, _>>()?;
         Ok(Self {
             mesh,
             covariances,
@@ -220,7 +223,7 @@ impl SharedFaceCurl3 {
     fn sides_with(&self, f: &OperatorFace3, covariance: &Tensor3) -> [(usize, [f64; 10]); 2] {
         let right = f.right.expect("validated periodic face");
         [
-            (f.left, self.mesh.cells()[f.left].centroid),
+            (f.left, self.mesh.cell_at(f.left).centroid),
             (right, self.mesh.lifted(right, f.right_image)),
         ]
         .map(|(i, center)| (i, face_basis(sub(f.centroid, center), covariance)))
@@ -240,7 +243,7 @@ impl SharedFaceCurl3 {
         columns: Option<&[bool]>,
     ) -> Result<BTreeMap<usize, f64>, FitError3> {
         if face >= self.mesh.face_count()
-            || columns.is_some_and(|c| c.len() != self.mesh.cells().len())
+            || columns.is_some_and(|c| c.len() != self.mesh.cell_count())
         {
             return Err(FitError3::InvalidSample);
         }
@@ -375,7 +378,7 @@ impl SharedFaceCurl3 {
                     }
                 }
             }
-            out.push(value.map(|x| x / self.mesh.cells()[i].volume));
+            out.push(value.map(|x| x / self.mesh.cell_at(i).volume));
         }
         if finite(&out) {
             Ok(out)
@@ -440,7 +443,7 @@ impl SharedFaceCurl3 {
                     }
                 }
             }
-            out = out.map(|x| x / self.mesh.cells()[i].volume);
+            out = out.map(|x| x / self.mesh.cell_at(i).volume);
             if !out.iter().all(|v| v.is_finite()) {
                 return Err("nonfinite distributed curl".into());
             }
@@ -474,7 +477,7 @@ impl SharedFaceCurl3 {
             return Ok(Vec::new());
         }
         let delta = std::array::from_fn(|k| {
-            b[l][k] / self.mesh.cells()[l].volume - b[r][k] / self.mesh.cells()[r].volume
+            b[l][k] / self.mesh.cell_at(l).volume - b[r][k] / self.mesh.cell_at(r).volume
         });
         let dual = cross(delta, face.normal.map(|n| n * face.area));
         Ok(self
@@ -515,7 +518,7 @@ impl SharedFaceCurl3 {
                 }
             }
         }
-        let volume = self.mesh.cells()[i].volume;
+        let volume = self.mesh.cell_at(i).volume;
         Ok(blocks
             .into_iter()
             .map(|(owner, g)| {
@@ -548,8 +551,7 @@ impl SharedFaceCurl3 {
         partition: &parallel::partition::Partition,
     ) -> Result<Vec<usize>, String> {
         self.mesh
-            .cells()
-            .iter()
+            .cell_metrics()
             .map(|c| partition.owner(c.id.entity()))
             .collect()
     }
@@ -557,13 +559,12 @@ impl SharedFaceCurl3 {
         &self,
         partition: &parallel::partition::Partition,
     ) -> Result<Vec<usize>, String> {
-        let cells = self.mesh.cells();
         self.mesh
             .face_endpoints()
             .map(|f| {
                 partition.face_owner(
-                    cells[f.left].id.entity(),
-                    f.right.map(|r| cells[r].id.entity()),
+                    self.mesh.cell_at(f.left).id.entity(),
+                    f.right.map(|r| self.mesh.cell_at(r).id.entity()),
                 )
             })
             .collect()

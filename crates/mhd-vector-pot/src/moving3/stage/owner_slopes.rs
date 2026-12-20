@@ -19,7 +19,7 @@ impl Plan {
         let ids = op.targets().ok_or("missing limiter owners")?;
         let mesh = op.mesh();
         if rank >= size
-            || r.cells.len() != mesh.cells().len()
+            || r.cells.len() != mesh.cell_count()
             || !ids
                 .iter()
                 .copied()
