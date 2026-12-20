@@ -48,6 +48,14 @@ fn packed_force_potential_and_diagonal_match_signed_sum() {
         assert_eq!(work.sources, m.len() + dm.len());
         assert_eq!(slab, force);
         let energy = map.energy(&g, &m, &dm, 1.3).unwrap();
+        let (binding, cost) = map.distributed_binding(&layout, &g, &m, &dm, 1.3).unwrap();
+        assert_eq!(binding.deposited.to_bits(), energy.deposited.to_bits());
+        assert_eq!(
+            binding.particle_diagonal.to_bits(),
+            energy.particle_diagonal.to_bits()
+        );
+        assert_eq!(cost.fft_lines, 6 * n * n);
+        assert_eq!(cost.sampled_nodes, n.min(5).pow(3));
         let mut truth = vec![[0.; 4]; mass.len()];
         let (mut full, mut diagonal) = (0., 0.);
         let l = limit as i32;

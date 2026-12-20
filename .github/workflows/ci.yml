@@ -48,6 +48,7 @@ jobs:
       - run: python3 -B scripts/test_geometry3_exact_polygon.py -v
       - run: python3 -B scripts/test_review_mhd_issues.py -v
       - run: python3 -B benchmarks/cosmology/treepm/slurm/test_slab_archive.py -v
+      - run: python3 -B benchmarks/m4/adaptation/force_reference/test_binding.py -v
       - name: Replay adaptive MPI checkpoints and preserve the two-rank coverage miss
         run: |
           d=benchmarks/m4/adaptation
