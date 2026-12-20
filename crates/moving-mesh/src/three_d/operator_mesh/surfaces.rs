@@ -98,7 +98,7 @@ impl Surfaces {
             Self::Stored(rows) => rows.get(j).copied(),
             Self::Shared { support, .. } => {
                 let g = support.geometry();
-                Some(from_row(g, &g.metric_row(j, false).ok()?))
+                Some(from_row(g, g.metric_row(j, false).ok()?.as_ref()))
             }
         }
     }
