@@ -40,6 +40,37 @@ fn inner(a: &[Vec3], b: &[Vec3]) -> f64 {
 }
 
 impl ScreenedCurl {
+    /// Share the immutable forward and transpose coefficients only for a
+    /// complete ordinary solve. The per-cell preconditioner is copied. A
+    /// partial column exchange and a Fourier plan keep their own setup.
+    pub(super) fn share_complete(&self, method: InductionCorrection3) -> Option<Self> {
+        if self.restricted.is_some()
+            || self.pending.is_some()
+            || self.periodic.is_some()
+            || self.method != method
+            || self.require_true_residual
+        {
+            return None;
+        }
+        Some(Self {
+            restricted: None,
+            pending: None,
+            rows: Arc::clone(&self.rows),
+            transpose: Arc::clone(&self.transpose),
+            volumes: self.volumes.clone(),
+            diagonal: self.diagonal.clone(),
+            screen_scales: self.screen_scales.clone(),
+            periodic: None,
+            method,
+            require_true_residual: false,
+        })
+    }
+
+    #[cfg(test)]
+    pub(super) fn shares_coefficients(&self, other: &Self) -> bool {
+        Arc::ptr_eq(&self.rows, &other.rows) && Arc::ptr_eq(&self.transpose, &other.transpose)
+    }
+
     /// Cell motion follows the same structural dependencies as the forward
     /// action, including zero weights with nonzero time derivative.
     pub(super) fn motion_plan<'a>(
