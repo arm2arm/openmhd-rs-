@@ -139,6 +139,11 @@ pub(in super::super) trait Transport: Exchange {
         plan: &HaloPlan,
         compute: &(dyn Fn(usize) -> PacketResult<[f64; 12]> + Send + Sync),
     ) -> PacketResult<HaloRows<12>>;
+    fn local_fold_input(
+        &self,
+        plan: &FaceRoutes,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 12]> + Send + Sync),
+    ) -> PacketResult<HaloRows<12>>;
     fn deliver(
         &self,
         plan: &HaloPlan,
@@ -268,6 +273,13 @@ impl<L: Layout> Transport for L {
         compute: &(dyn Fn(usize) -> PacketResult<[f64; 12]> + Send + Sync),
     ) -> PacketResult<HaloRows<12>> {
         self.halo_rows("moving-fold", plan, compute)
+    }
+    fn local_fold_input(
+        &self,
+        plan: &FaceRoutes,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 12]> + Send + Sync),
+    ) -> PacketResult<HaloRows<12>> {
+        self.face_rows("moving-fold", plan, compute)
     }
     fn deliver(
         &self,

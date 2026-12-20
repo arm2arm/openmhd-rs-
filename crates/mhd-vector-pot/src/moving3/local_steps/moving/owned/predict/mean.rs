@@ -2,7 +2,7 @@
 //! interval of the reference order in addition to its gas stencil. Hand
 //! off the running sum, never a sum rounded independently for each piece.
 use super::*;
-use parallel::halo::HaloRows;
+use parallel::halo::{HaloRows, RowRoutes};
 use std::ops::Range;
 
 const MEAN: u64 = 0x4d33414700000006;
@@ -64,6 +64,22 @@ impl Hits {
             }
         })
     }
+}
+
+/// One recipient per gas contribution. Coincident endpoints subscribe
+/// exactly once in the checked two-endpoint transport. Stream them in cell
+/// order, so even a rank with no local rows agrees on the whole assignment.
+pub(super) fn fold_routes(
+    rank: usize,
+    size: usize,
+    owners: &[usize],
+    receiver: impl Fn(usize) -> usize,
+) -> Result<RowRoutes> {
+    let rows = owners
+        .iter()
+        .enumerate()
+        .map(|(i, &owner)| (owner, [receiver(i); 2]));
+    Ok(RowRoutes::new(rank, size, rows)?)
 }
 
 impl Review {
@@ -261,6 +277,50 @@ impl Handoff {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn ordered_budget_routes_match_global_review_and_single_root() -> Result<()> {
+        for (n, size) in [(0, 1), (3, 7), (27, 4), (257, 67), (384, 96)] {
+            let owners: Vec<usize> = (0..n).map(|i| (i * 13 + 1) % size).collect();
+            for root in [0, size / 2, size - 1] {
+                for review in [None, Some(Review::gas(&owners, size, root))] {
+                    let receiver = |i| review.as_ref().map_or(root, |r| r.receiver(i));
+                    let global = HaloPlan::new(owners.clone(), (0..n).map(|i| (i, receiver(i))))?;
+                    let first = fold_routes(0, size, &owners, receiver)?;
+                    for rank in 0..size {
+                        let p = fold_routes(rank, size, &owners, receiver)?;
+                        assert_eq!(p.count(), n);
+                        assert_eq!(p.signature(), first.signature());
+                        let mut local = vec![];
+                        let mut kept = vec![];
+                        let mut send = vec![vec![]; size];
+                        let mut recv = vec![vec![]; size];
+                        for (i, &owner) in global.owners().iter().enumerate() {
+                            if owner == rank {
+                                local.push(i);
+                                if global.wanted(i, rank) {
+                                    kept.push(i);
+                                } else {
+                                    send[global.receivers(i)[0]].push(i);
+                                }
+                            } else if global.wanted(i, rank) {
+                                recv[owner].push(i);
+                            }
+                        }
+                        assert_eq!(p.local(), local);
+                        assert_eq!(p.kept(), kept);
+                        assert_eq!(p.send(), send);
+                        assert_eq!(p.recv(), recv);
+                    }
+                }
+            }
+        }
+        let idle = |dst| fold_routes(2, 3, &[0], |_| dst);
+        assert_ne!(idle(0)?.signature(), idle(1)?.signature());
+        assert!(idle(3).is_err());
+        assert!(fold_routes(0, 3, &[3], |_| 0).is_err());
+        Ok(())
+    }
+
     #[test]
     fn word_counts_choose_the_same_reviewers_for_every_rotation() -> Result<()> {
         for (n, ranks) in [(0, 1), (3, 7), (27, 4), (257, 67), (384, 96)] {

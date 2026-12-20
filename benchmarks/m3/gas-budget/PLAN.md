@@ -1,0 +1,9 @@
+# Ordered gas budget on mixed ticks
+
+20 December 2026 UTC · [Mixed gas delivery](../mixed-gas/PLAN.md)
+
+The conservation and auxiliary velocity fold accepts exactly one contribution per cell. Either the rotating root receives all rows or a selected rank receives one consecutive interval in the serial ordering. On direct peer layouts stream one receiver per owner through the existing route transport. Preserve the ordinal, tick, pending conservative update, velocity, density, pressure, order of operations and the two control layouts. Measure the capacity of the route lists separately from the numerical payload.
+
+Before accepting the change, compare local, retained, sent and imported ordinals for empty, uneven and noncontiguous cuts in both reviewer modes through 96 logical ranks. A changed assignment on a remote rank must alter the collective signature. Invalid producers and receivers must fail. Exercise a missing contribution and a changed clock on one of four MPI ranks at a mixed tick after reopening. Require collective failure, unchanged accepted parent bytes and successful retry.
+
+After clean workspace and MPI preflights, repeat the [twelve workflows](../incident-clocks/PLAN.md) using the same physical setup, resources, coverage and stopping conditions as the [gas comparison](../mixed-gas/PLAN.md). Compare to ffe0cff4b8. Match every gas, field and budget inventory, all serial histories, the checkpoint bytes within each build and physical data across builds. Check one recipient per row, agreement between sent and received totals and the capacity lower bound for all observed ranks and intermediate ticks. For both mesh sizes and each restart layout report the largest list capacity including peer headers, compared with just the global owner and receiver headers. Keep increases. These are isolated list measurements. Shared geometry, synchronized storage and multi-node qualification remain separate work.

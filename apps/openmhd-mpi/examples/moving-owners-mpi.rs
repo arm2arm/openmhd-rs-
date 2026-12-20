@@ -1372,8 +1372,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     .ok_or("missing field delivery")?;
                 eprintln!("FIELD {rank} {step} {n} {here} {kept} {remote} {sent}");
                 if let Some(l) = layout {
-                    for (name, tag) in [("moving-gas", "GASROUTE"), ("moving-field", "FIELDROUTE")]
-                    {
+                    for (name, tag) in [
+                        ("moving-gas", "GASROUTE"),
+                        ("moving-field", "FIELDROUTE"),
+                        ("moving-fold", "FOLDROUTE"),
+                    ] {
                         if let Some([bytes, dense]) = l.last_cell_storage(name) {
                             let [n, here, kept, remote, sent] =
                                 l.last_sparse_rows(name).ok_or("missing cell row census")?;

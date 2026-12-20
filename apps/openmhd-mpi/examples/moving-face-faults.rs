@@ -80,6 +80,7 @@ enum Fault {
     Field,
     Gas,
     Fold,
+    FoldClock,
     Potential,
     Magnetic,
     Mean,
@@ -334,6 +335,17 @@ impl Layout for Check<'_> {
             match (self.fault.get(), stage) {
                 (Fault::Mean, "moving-field") => {
                     rows.first_entry().expect("mean reviewer").get_mut()[2] += 1.;
+                }
+                (Fault::Fold, "moving-fold") => {
+                    if rows.pop_first().is_some() {
+                        self.fault.set(Fault::None);
+                    }
+                }
+                (Fault::FoldClock, "moving-fold") => {
+                    if let Some(row) = rows.values_mut().next() {
+                        row[1] += 1.;
+                        self.fault.set(Fault::None);
+                    }
                 }
                 (Fault::Gas, "moving-gas")
                 | (Fault::Magnetic, "moving-field")
@@ -1161,6 +1173,8 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
             .chain(close_field.then_some(Fault::ClosedField))
             .chain(slopes.then_some(Fault::SlopeMissing))
             .chain(slopes.then_some(Fault::SlopeFinite))
+            .chain(slopes.then_some(Fault::Fold))
+            .chain(slopes.then_some(Fault::FoldClock))
         {
             layout.fault.set(fault);
             let rejected = run.advance().is_err();

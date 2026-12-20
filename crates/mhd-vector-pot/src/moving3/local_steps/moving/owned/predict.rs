@@ -583,11 +583,8 @@ impl CellMap {
         // Hilbert cuts. Rotate the accumulator over the common tick grid.
         let review = partitioned_gas
             .then(|| mean::Review::gas(&self.owner, layout.rank_count().get(), root));
-        let plan = HaloPlan::new(
-            self.owner.clone(),
-            (0..self.owner.len()).map(|i| (i, review.as_ref().map_or(root, |r| r.receiver(i)))),
-        )?;
-        let inputs = layout.fold_input(&plan, &|i| {
+        let receiver = |i| review.as_ref().map_or(root, |r| r.receiver(i));
+        let compute = |i: usize| -> std::result::Result<[f64; 12], String> {
             let s = self.slot[i].ok_or("budget requested from non-owner")?;
             let posted: Conservative =
                 std::array::from_fn(|k| h.cells[s].conserved[k] + h.pending[s][k]);
@@ -603,7 +600,25 @@ impl CellMap {
             row[10] = q.density;
             row[11] = q.pressure;
             Ok(row)
-        })?;
+        };
+        let inputs = if layout.local_face_routes() {
+            let routes = agreed(
+                layout,
+                mean::fold_routes(
+                    layout.local_rank(),
+                    layout.rank_count().get(),
+                    &self.owner,
+                    receiver,
+                ),
+            )?;
+            layout.local_fold_input(&routes, &compute)?
+        } else {
+            let plan = HaloPlan::new(
+                self.owner.clone(),
+                (0..self.owner.len()).map(|i| (i, receiver(i))),
+            )?;
+            layout.fold_input(&plan, &compute)?
+        };
         let fold = Fold {
             epoch,
             origin: h.origin,
