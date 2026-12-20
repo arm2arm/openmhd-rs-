@@ -113,3 +113,22 @@ On the same four layouts require both energy terms to match serial
 bitwise and require rejection of inconsistent softenings for both
 force and binding. Preserve the earlier records. Rerun the original
 `--binding` and `--held` checks as separate invocations.
+
+At `3949a7a8`, Slurm jobs 7460 and 7461 passed formatting, strict
+release Clippy, 38 MPI tests and 1,158 workspace tests including
+58 cosmology tests. The ten ignored workspace tests remain ignored.
+The MPI example test `one_diagnostic_at_a_time` checks the mode parser.
+
+Jobs 7462–7465 repeated the four layouts above with the combined
+`--treepm-long` check. All matched serial forces and both energy terms
+bit for bit. The deposited energy had binary64 word `bfd34c9c9d26a3c8`
+and the particle diagonal had `bfaf9dd904cee119`. The binding calculation
+received 0, 1,455,664, 1,649,392 and 2,072,208 bytes summed over ranks,
+respectively. All 13 held solves matched in each layout, including the
+clean retry on multiple ranks. Jobs 7466 and 7467 separately repeated
+`--held` and `--binding` with four ranks and one worker per rank across
+two nodes. Job 7468 checked [all six records](treepm_combined.json)
+and compared the energy words across layouts. The receipts preserve
+rank-zero output for the combined checks and the final pass lines
+for the two earlier modes. This small, fixed-geometry comparison
+leaves extended gas short forces and collapse untested.
