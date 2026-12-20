@@ -27,12 +27,13 @@ each change. Defer new application work in C1–C3 and M6.
 
 The [development order](DEVELOPMENT_STATUS.md#implementation-order-and-decisions)
 and [method limits](CORE_SOLVER_LIMITS.md) describe the remaining work.
-The [deforming wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w96-20261220/README.md)
-checked 295,972 stages and 576 checkpoint offsets through window 96
-of 128. Both waves passed the gauge and mean-field checks in three
-frames. The [8³ physical errors](../tests/reference/m2c_oblique_wave/b01-errors-w96-20261220/README.md)
-at W96 were 68.84% and 68.79% of the perturbation amplitude. The
-full-period check and physical convergence remain open.
+The [deforming wave replay](../tests/reference/m2c_oblique_wave/b01-gauge-w104-20261220/README.md)
+checked 320,592 stages and 624 checkpoint offsets through window 104
+of 128. Both waves passed the constant gauge and mean-field checks
+in three frames. The [8³ magnetic errors](../tests/reference/m2c_oblique_wave/b01-errors-w104-20261220/README.md)
+at W104 were 68.85% and 68.94% of the perturbation amplitude. Both
+rose since W96 while all three divergence estimates fell.
+The full-period check and physical convergence remain open.
 The [cleaning and position replay](../tests/reference/m2c_oblique_wave/b01-cleaning-w96-20261220/README.md)
 now covers W37–96. At W93–96 all 24 position checks rejected both
 velocity substitutions. The first-window sensitivity question remains open.
