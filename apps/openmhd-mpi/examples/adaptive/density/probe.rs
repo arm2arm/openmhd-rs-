@@ -1,7 +1,7 @@
 //! Read-only measurements at a synchronized closing state. Do not feed the
 //! uncorrected reference force back into the held-pair integration.
 use super::{LIMIT, Particle, ParticleMesh, PeriodicMhd3, Result, Source, Vec3, masses};
-use cosmology::VolumeCic;
+use cosmology::{CicWindow, VolumeCic};
 use std::io::Write;
 
 fn vector(out: &mut impl Write, [x, y, z]: Vec3) -> Result<()> {
@@ -16,6 +16,7 @@ pub(super) fn record(
     state: &PeriodicMhd3,
     particles: &[Particle],
     index: usize,
+    bands: bool,
 ) -> Result<()> {
     let g = state.geometry();
     let m = masses(state);
@@ -50,7 +51,7 @@ pub(super) fn record(
         vector(out, p.position())?;
         writeln!(out)?;
     }
-    let mut sample = |name: &str, map: VolumeCic<'_>| -> Result<()> {
+    let mut sample = |name: &str, mut map: VolumeCic<'_>| -> Result<()> {
         let field = map.forces(g, &m, particles, 1.)?;
         if map.rows().len() != count || field.gas.len() != count || field.particles.len() != n {
             return Err("missing gravity sample".into());
@@ -67,6 +68,34 @@ pub(super) fn record(
             write!(out, "ACC {i}")?;
             vector(out, v)?;
             writeln!(out)?;
+        }
+        if bands {
+            let interior = (side - 1) / 2;
+            for k in [1, interior]
+                .into_iter()
+                .take(if interior == 1 { 1 } else { 2 })
+            {
+                for window in [CicWindow::Raw, CicWindow::Compensated] {
+                    map = map.with_band(k, window)?;
+                    let a = map.forces(g, &m, particles, 1.)?;
+                    let energy = map.energy(g, &m, particles, 1.)?;
+                    writeln!(
+                        out,
+                        "BAND {index} {name} {k} {window:?} {:.17e} {:.17e}",
+                        energy.deposited, energy.particle_diagonal
+                    )?;
+                    let forces = a.gas.iter().chain(&a.particles);
+                    let phi = energy
+                        .gas_potential
+                        .iter()
+                        .chain(&energy.particle_potential);
+                    for (i, (&f, p)) in forces.zip(phi).enumerate() {
+                        write!(out, "MODE {i}")?;
+                        vector(out, f)?;
+                        writeln!(out, " {p:.17e}")?;
+                    }
+                }
+            }
         }
         Ok(())
     };
@@ -91,7 +120,24 @@ mod tests {
         source.edit(&mut gas, 0)?;
         let before = source.checkpoint(&gas, &dm, 0, false)?;
         let mut bytes = vec![];
-        record(&mut bytes, &mesh, &source, gas.synchronized(), &dm, 0)?;
+        record(
+            &mut bytes,
+            &mesh,
+            &source,
+            gas.synchronized(),
+            &dm,
+            0,
+            false,
+        )?;
+        let mut bands = vec![];
+        record(&mut bands, &mesh, &source, gas.synchronized(), &dm, 0, true)?;
+        let lines = std::str::from_utf8(&bands)?;
+        assert_eq!(lines.matches("BAND ").count(), 4);
+        assert_eq!(lines.matches("MODE ").count(), 4 * (63 + 64));
+        let ordinary = lines
+            .lines()
+            .filter(|l| !l.starts_with("BAND ") && !l.starts_with("MODE "));
+        assert!(ordinary.eq(std::str::from_utf8(&bytes)?.lines()));
         assert_eq!(before, source.checkpoint(&gas, &dm, 0, false)?);
         let text = std::str::from_utf8(&bytes)?;
         assert!(text.starts_with("FRAME 0 4 63 64 "));

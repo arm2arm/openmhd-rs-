@@ -13,8 +13,8 @@ use rayon::prelude::*;
 use rustfft::{Fft, FftPlanner, num_complex::Complex64};
 use std::{f64::consts::PI, sync::Arc};
 pub use volume::{
-    CicAnchor, CicBalance, CicOrigin, FaceMomentum, HeldVolumeKicks, RemapReport, VolumeCic,
-    VolumeEnergy, VolumeForces, VolumeInteractions, VolumeKick, VolumeKickBins,
+    CicAnchor, CicBalance, CicOrigin, CicWindow, FaceMomentum, HeldVolumeKicks, RemapReport,
+    VolumeCic, VolumeEnergy, VolumeForces, VolumeInteractions, VolumeKick, VolumeKickBins,
 };
 
 // Transpose eight neighbouring lines at a time for contiguous grid access.
@@ -280,6 +280,7 @@ impl ParticleMesh {
             &stencils,
             particles.iter().map(ComovingParticle::mass),
             gravitational_constant,
+            self.split.as_ref().map(|s| s.filter.as_slice()),
         )
     }
 
@@ -290,6 +291,7 @@ impl ParticleMesh {
         stencils: &[S],
         masses: impl Iterator<Item = f64>,
         gravitational_constant: f64,
+        filter: Option<&[f64]>,
     ) -> Result<Vec<Vec3>, Error> {
         let volume = self.box_length.powi(3);
         let coefficient = positive(
@@ -326,8 +328,8 @@ impl ParticleMesh {
             return Err(Error::Nonrepresentable("mesh mass spectrum"));
         }
         mass[0] = zero;
-        if let Some(split) = &self.split {
-            apply_filter(self.side, &split.filter, &mut mass);
+        if let Some(weights) = filter {
+            apply_filter(self.side, weights, &mut mass);
         }
 
         let mut work = allocate(self.cells, zero)?;

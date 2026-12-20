@@ -35,9 +35,14 @@ impl ParticleMesh {
         if self.planar {
             return Err(Error::Invalid("3D potential energy requires a 3D mesh"));
         }
+        let filter = self.split.as_ref().map(|s| s.filter.as_slice());
         let (energy, _) = match self.assignment {
-            Assignment::Cic => self.energy_with(points, gravity, |x| self.stencil(x), &[], &[]),
-            Assignment::Tsc => self.energy_with(points, gravity, |x| self.tsc_stencil(x), &[], &[]),
+            Assignment::Cic => {
+                self.energy_with(points, gravity, |x| self.stencil(x), &[], &[], filter)
+            }
+            Assignment::Tsc => {
+                self.energy_with(points, gravity, |x| self.tsc_stencil(x), &[], &[], filter)
+            }
         }?;
         Ok(energy)
     }
@@ -49,6 +54,7 @@ impl ParticleMesh {
         stencil: impl Fn(Vec3) -> [(usize, f64); N] + Sync + Send,
         gas: &[Vec<(usize, f64)>],
         masses: &[f64],
+        filter: Option<&[f64]>,
     ) -> Result<(MeshEnergy, Vec<f64>), Error> {
         let n = self.side;
         let scale = positive(
@@ -76,8 +82,8 @@ impl ParticleMesh {
                 .sum::<f64>();
             k.re = -scale / square;
         }
-        if let Some(split) = &self.split {
-            apply_filter(n, &split.filter, &mut kernel);
+        if let Some(weights) = filter {
+            apply_filter(n, weights, &mut kernel);
         }
         let mut scratch = allocate(
             self.forward
