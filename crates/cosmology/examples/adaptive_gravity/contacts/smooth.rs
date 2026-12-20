@@ -115,6 +115,24 @@ impl Smooth {
     }
 
     pub(super) fn initial(self, h: f64) -> Result<(AdaptiveSteps3, Vec<Particle>)> {
+        self.initialize(h, false)
+    }
+
+    pub(super) fn induction(motion: &str, fast: bool) -> Result<(AdaptiveSteps3, Vec<Particle>)> {
+        let mut case = Self::parse("crossb-fluid-spectral-g8p16-sub1")?;
+        match motion {
+            "fixed" => {
+                case.speed = 0.;
+                case.motion = MeshMotion3::Prescribed;
+            }
+            "advect" => case = Self::parse("crossb-advect-spectral-g8p16-sub1")?,
+            "fluid" => {}
+            _ => return Err("expected fixed, advect or fluid".into()),
+        }
+        case.initialize(H / 2., fast)
+    }
+
+    fn initialize(self, h: f64, fast: bool) -> Result<(AdaptiveSteps3, Vec<Particle>)> {
         // Compare H with two gas windows against H/2 with one. Both
         // keep the gas caps and plane velocity refresh at identical times.
         let uncorrected = matches!(
@@ -168,7 +186,7 @@ impl Smooth {
                 position: node(i, n).map(|x| x + half),
                 winding: Image3::ZERO,
             });
-            caps.push(if i % 2 == 0 { h } else { 0.5 * h });
+            caps.push(if !fast && i % 2 == 0 { h } else { 0.5 * h });
         }
         let speeds = sites.iter().map(|g| (g.id, [self.speed, 0., 0.])).collect();
         let state = PeriodicMhd3::new(
