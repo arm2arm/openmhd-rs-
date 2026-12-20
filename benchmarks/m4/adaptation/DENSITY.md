@@ -6,6 +6,10 @@ three gravity bins and cell-integrated particle-mesh forces. It covers the
 opening transient in a nonexpanding cube. It cannot qualify a collapse time,
 an expanding solution, a tree correction or rank-local tessellation.
 
+The [quarter-box follow-up](LIVE.md) tests pending transfers on two ranks
+and carries transported volume weights through the adaptive gravity block.
+It preserves the original half-box result below.
+
 ## Physical control
 
 Retain the irregular periodic unit cube, 64 gas generators, 64 live particles,

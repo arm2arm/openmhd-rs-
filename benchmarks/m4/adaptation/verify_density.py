@@ -21,7 +21,7 @@ def entity(namespace, counter):
     return f"{namespace:016x}{counter:016x}"
 
 
-def history(lines):
+def history(lines, *, pilot=False):
     live = {entity(40, i) for i in range(64)}
     created = {}
     lifetimes = []
@@ -64,8 +64,11 @@ def history(lines):
                            pressure=pressure, gcl=gcl, work=[gas, dark], residual=residual,
                            edit_energy=math.fsum([post-start, after[0]-before[0]]),
                            evolution_energy=math.fsum([end-post, final[0]-after[0]])))
-    require(len(blocks) == 16 and min(actions["Merge"], actions["Split"]) >= 2,
-            "repeated edit coverage")
+    if pilot:
+        require(len(blocks) == 1 and actions["Merge"] == 1, "initial merger")
+    else:
+        require(len(blocks) == 16 and min(actions["Merge"], actions["Split"]) >= 2,
+                "repeated edit coverage")
     return dict(blocks=blocks, counts=dict(actions), retirement_age_blocks=lifetimes,
                 next_block_retirements=lifetimes.count(1),
                 min_pressure=min(b["pressure"] for b in blocks),
@@ -85,14 +88,16 @@ def pending_coverage(segments):
             for name, item in segments.items()}
 
 
-def inspect(path):
+def inspect(path, *, duo=False, fitted=False):
     reports, digests, records, owners = {}, {}, {}, {}
+    layout = LAYOUT | ({"duo": (2, 0, 16)} if duo else {})
+    fits = {}
     jobs = set()
-    for name, (ranks, begin, end) in LAYOUT.items():
+    for name, (ranks, begin, end) in layout.items():
         folder = path/name
         job, run, nodes, tasks = (folder/"job").read_text().split()
         require(job.isdigit() and job not in jobs and run == name and int(tasks) == max(1, ranks)
-                and int(nodes) == (2 if ranks == 4 else 1), "job layout")
+                and int(nodes) == (2 if ranks == 4 or name == "duo" else 1), "job layout")
         jobs.add(job)
         data = (folder/"result").read_bytes()
         require(data and not (folder/"err").read_bytes(), "missing or failed case")
@@ -100,17 +105,21 @@ def inspect(path):
         lines = (folder/"log").read_text().splitlines()
         records[name] = [row for row in lines if row.startswith("DENSITY ")]
         owners[name] = [row for row in lines if row.startswith("OWNER ")]
+        fits[name] = [row for row in lines if row.startswith("FIT ")]
         require(len(records[name]) == end-begin and len(owners[name]) == 16*ranks*(end-begin)
-                and len(lines) == len(records[name])+len(owners[name]), "record count")
-    for run in ("direct", "restart"):
+                and len(fits[name]) == (end-begin if fitted else 0)
+                and len(lines) == len(records[name])+len(owners[name])+len(fits[name]),
+                "record count")
+    for run in (("direct", "restart", "duo") if duo else ("direct", "restart")):
         require(digests[run] == digests["serial"], "mixed checkpoint mismatch")
     require(digests["pilot"] == digests["pilot-mpi"], "pilot checkpoint mismatch")
     for run in ("serial", "fine"):
         reports[run] = history(records[run])
     segments = {}
-    for name, (ranks, begin, end) in LAYOUT.items():
+    for name, (ranks, begin, end) in layout.items():
         reference = "fine" if "fine" in name else "serial"
         require(records[name] == records[reference][begin:end], "changed trajectory")
+        require(fits[name] == fits[reference][begin:end], "changed fit trajectory")
         if ranks:
             sizes = {i: reports[reference]["blocks"][i//4]["cells"]
                      for i in range(begin*4, end*4)}
@@ -120,8 +129,16 @@ def inspect(path):
             "changed rank work")
     for a, b in zip(segments["prefix"]["windows"], segments["direct"]["windows"]):
         require(a["due"] == b["due"] and a["pending"] == b["pending"], "prefix work")
-    return dict(checkpoints=digests, segments=segments, histories=reports,
-                pending_coverage=pending_coverage(segments))
+    if duo:
+        for short, whole, start, stop in (("prefix", "duo", 0, 32),
+                                          ("restart", "direct", 32, 64)):
+            matched = [row for row in owners[whole] if start <= int(row.split()[2]) < stop]
+            require(sorted(owners[short]) == sorted(matched), "rank-local work changed")
+    report = dict(checkpoints=digests, segments=segments, histories=reports,
+                  pending_coverage=pending_coverage(segments))
+    if fitted:
+        report["fits"] = {name: fits[name] for name in ("serial", "fine")}
+    return report
 
 
 if __name__ == "__main__":
