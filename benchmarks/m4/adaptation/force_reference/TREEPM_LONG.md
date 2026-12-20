@@ -1,0 +1,45 @@
+# Gaussian long force for Voronoi gas and particles
+
+20 December 2026 UTC · [Mutual gravity tree](../../../../docs/C1_TREEPM.md) · [Earlier finite-band comparison](BAND.md)
+
+## Scope and preflight
+
+The finite-band interlaced experiment and the Gaussian short tree
+have different complementary kernels. Adding that short force to
+the interlaced result would count some wavelengths twice. First
+test the **long** operator with the existing Gaussian split. Preserve
+the unsplit, interlaced, particle-only and static reference results.
+
+Use the same periodic CIC assignment and transpose gather, with
+constant density inside each Voronoi cell. In each Cartesian
+direction use the particle split's multiplier
+$\exp[-(1.5 h k)^2] / \mathrm{sinc}^4(hk/2)$, where $h=L/N$ and
+$\mathrm{sinc}(x)=\sin(x)/x$. Apply it once to the periodic Poisson
+kernel. Use the zero-mean potential, spectral acceleration and
+point self subtraction. Gas self binding stays in the reported energy.
+Use binary64 comoving code units at fixed scale factor one, box side
+two, $G=1.3$ and spline softening parameter 0.01. No gas evolution
+or equation of state enters the static comparison.
+
+Before using the result in any time integration, require the following
+controls on nnewl2.
+
+1. For eight equal-volume cells with unequal masses and three point
+   sources crossing the periodic chart, evaluate all nonzero signed
+   modes on a 32³ force mesh. Derive gas rows by separable integration
+   of linear hats and particle phases by linear interpolation. Compare
+   every force component, both energy terms and every mass derivative
+   to absolute tolerance 2e−11. Require the total force and the
+   decomposition into gas, cross and point energy to close to 2e−11.
+2. Recover the particle-only long force and pair energy and add the
+   existing short correction once on the particle-only component.
+   Check the complete point force against the existing direct split.
+   Check serial and one-rank slabs for exact agreement.
+3. Reject unsplit and TSC meshes, band replacement, invalid geometry
+   or allocation limits and changes of force law inside a block.
+   A failed clock request must permit exact retry. Retain all existing
+   geometry, clock and PM tests. Stop on any failure.
+
+A full gas plus particle TreePM model still needs a compatible short
+force and potential for the extended gas masses, followed by coupled
+tests of conservation, refinement, convergence and restart.
