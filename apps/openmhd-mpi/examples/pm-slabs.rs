@@ -275,6 +275,17 @@ fn binding(
         e.deposited.to_bits() == reference.deposited.to_bits()
             && e.particle_diagonal.to_bits() == reference.particle_diagonal.to_bits()
     };
+    if case == "gas-only" {
+        let huge = [2.0e153; 8];
+        let serial_failed = weights.energy(geometry, &huge, &[], 1.3).is_err();
+        let distributed_failed = weights
+            .distributed_binding(l, geometry, &huge, &[], 1.3)
+            .is_err();
+        rejected(l, serial_failed && distributed_failed)?;
+        if l.rank() == 0 {
+            println!("OVERFLOW {n} unpaired");
+        }
+    }
     if case == "interlaced" && l.ranks().get() > 1 {
         for mass in [f64::NAN, 0.5] {
             let mut bad = m;

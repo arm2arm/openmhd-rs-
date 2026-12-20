@@ -53,10 +53,12 @@ fn finite(grid: &[Complex64]) -> Result<()> {
 // Visit each nonzero conjugate pair in the serial orientation (z,y,x).
 fn combine(cut: &Cut, grid: &mut [Complex64], transfer: &interlace::Transfer<'_>) {
     let n = cut.n;
-    if cut.local().first() == Some(&0) {
-        grid[0] = Complex64::default();
-    }
+    // The serial paired transform drops DC during unpacking. For unpaired
+    // energy keep it until the squared norm is checked, even at zero weight.
     if let Some(pair) = &transfer.pair {
+        if cut.local().first() == Some(&0) {
+            grid[0] = Complex64::default();
+        }
         let neg = |j| if j == 0 { 0 } else { n - j };
         for (i, &y) in cut.local().iter().enumerate() {
             let (rank, j) = cut.address[neg(y)];
@@ -85,6 +87,9 @@ fn combine(cut: &Cut, grid: &mut [Complex64], transfer: &interlace::Transfer<'_>
 
 fn apply_weights(cut: &Cut, grid: &mut [Complex64], transfer: &interlace::Transfer<'_>) {
     let n = cut.n;
+    if cut.local().first() == Some(&0) {
+        grid[0] = Complex64::default();
+    }
     if let Some(filter) = transfer.filter {
         for (i, &y) in cut.local().iter().enumerate() {
             for z in 0..n {
