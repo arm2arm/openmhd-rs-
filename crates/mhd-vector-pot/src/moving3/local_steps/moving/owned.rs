@@ -11,6 +11,7 @@ mod output;
 mod predict;
 mod restart;
 mod rollback;
+mod subscriptions;
 use balance::Charge;
 pub(super) use balance::Placement;
 pub use balance::{BalancePolicy3, BalanceReport3};
@@ -21,7 +22,7 @@ use parallel::{
 };
 pub use restart::MovingRestartProfile3;
 pub(super) use rollback::Parent;
-use stage::routing::{Delivery, Incident, Transport};
+use stage::routing::{CellPlan, Delivery, Incident, Transport};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Sweeps {

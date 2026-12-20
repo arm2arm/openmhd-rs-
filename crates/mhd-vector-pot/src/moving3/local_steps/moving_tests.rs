@@ -84,6 +84,14 @@ fn streamed_gas_samples_match_full_receivers_on_empty_and_wide_ranks() -> Result
                     }
                 })?;
                 assert_eq!(words, size.div_ceil(64));
+                let signer = Mock((rank + 1) % size, layout.1, curve);
+                let (witness, rows) =
+                    Stencil::peer_for_rank(&sim.epoch, &owners, &signer, rank, |_, _| {})?;
+                assert_eq!(full.gas, witness.gas);
+                assert_eq!(full.trace_ids(), witness.trace_ids());
+                assert_eq!(rows.kept(), cut.kept());
+                assert_eq!(rows.recv(), cut.recv());
+                assert_eq!(rows.send(), cut.send());
                 assert_eq!(full.gas, direct.gas);
                 assert_eq!(full.trace_ids(), direct.trace_ids());
                 for (other, sent) in cut.send().iter().enumerate() {

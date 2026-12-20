@@ -1,0 +1,12 @@
+# Cell deliveries at moving-window boundaries
+
+20 December 2026 UTC · [Predecessor](../gas-budget/PLAN.md)
+
+The direct sparse path retains only the local and peer ordinals for gas, vector potential, cleaning scalar and physical magnetic field at the close of a Lloyd window and on reopening. Preserve each stencil separately. The ordered reviewer is an extra recipient for gas and field, and the checkpoint writer needs all field rows. An overlapping recipient gets one copy. Keep the order of the field, potential, scalar and gas records within each source and destination receipt. Preserve the signed-zero and stale-value checks, the physical fits, mean-field reduction and checkpoint representation. Keep the full receiver reference for dense and relay exchanges.
+
+## Registered comparisons
+
+- Run formatting, strict Clippy and the workspace and MPI suites on REANA. Compare the receiver words and peer orders with the full lists. Include a signer distinct from its receiver, repeated destinations, an idle rank, uneven assignments, a scalar sample that is also a gas shadow, rank 64 and a third word. Require rejection of a wrong key at fixed count, a missing sample and a nonfinite value.
+- After both checks pass, repeat the [twelve workflows](../incident-clocks/PLAN.md) with the same physical conditions, resources and failure stops. Exercise stale imported vector, scalar, field and gas samples in the direct four-rank fault fixture. Require collective failure, unchanged accepted parent bytes and a successful retry. Stop on any failed gate.
+- Compare each serial and MPI history, diagnostic, restart and ownership inventory to 71b1a71dd7. Require exact checkpoint agreement within each build and compare the physical payload across builds. Check every synchronized delivery against the original gas, field and magnetic input counts. The producer count must equal the cell count across all ranks and sent and received totals must match for each channel and phase.
+- Record the maximum list capacity over all ranks and measured steps of each 4³ and 8³ run. Include peer vector headers. Retain any increases over the lower bound for the old owner array and recipient headers. Sample gas at close only because the first mixed tick can replace its opening counter. Report field, vector and scalar counts at both boundaries. This excludes temporary masks, the geometry, global ordinals, checkpoint storage and MPI work buffers. No inference about total memory or multi-node scaling follows from these counts.

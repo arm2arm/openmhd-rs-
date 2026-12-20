@@ -96,21 +96,10 @@ pub(super) fn gather(
     agree(layout, restore(owners, key, &packets))
 }
 
-fn subscriptions(plan: &HaloPlan) -> Result<HaloPlan> {
-    let needs = (0..plan.owners().len()).flat_map(|i| {
-        plan.receivers(i)
-            .iter()
-            .copied()
-            .chain([close::WRITER])
-            .map(move |r| (i, r))
-    });
-    Ok(HaloPlan::new(plan.owners().to_vec(), needs)?)
-}
-
 fn deliver(
     map: &CellMap,
     layout: &dyn Transport,
-    plan: &HaloPlan,
+    plan: &CellPlan,
     field: &[Vec3],
 ) -> Result<HaloRows<3>> {
     let rank = layout.local_rank();
@@ -123,12 +112,7 @@ fn deliver(
     })?;
     agree(
         layout,
-        if rows
-            .keys()
-            .copied()
-            .eq((0..map.owner.len()).filter(|&i| plan.wanted(i, rank)))
-            && rows.values().flatten().all(|v| v.is_finite())
-        {
+        if plan.covers(rank, &rows) && rows.values().flatten().all(|v| v.is_finite()) {
             Ok(rows)
         } else {
             Err("invalid synchronized field coverage".into())
@@ -139,7 +123,7 @@ fn deliver(
 pub(super) fn reopen(
     map: &CellMap,
     layout: &dyn Transport,
-    plan: &HaloPlan,
+    plan: &CellPlan,
     field: &[Vec3],
 ) -> Result<Vec<Vec3>> {
     Ok(deliver(map, layout, plan, field)?.into_values().collect())
@@ -151,7 +135,7 @@ pub(super) fn prepare(
     epoch: &Epoch,
     model: &Model3,
     stencil: &stage::stencil::Stencil,
-    plan: &HaloPlan,
+    plan: &CellPlan,
     work: &mut Work<'_>,
 ) -> Result<(Values, Proof)> {
     let rank = layout.local_rank();
@@ -203,7 +187,7 @@ pub(super) fn prepare(
             Ok(curl.into_iter().map(|b| add(b, model.mean_field)).collect())
         }),
     )?;
-    let wanted = agree(layout, subscriptions(plan))?;
+    let wanted = agree(layout, plan.with_receiver(&map.owner, |_| close::WRITER))?;
     let rows = deliver(map, layout, &wanted, &local)?;
     // Bind the field to the existing, clocked return receipt for gas.
     // A writer may receive B without needing the gas at that index.
@@ -211,11 +195,10 @@ pub(super) fn prepare(
         w.usize(i);
         w.floats(b);
     };
-    for (&i, b) in map.global.iter().zip(&local) {
-        for &peer in wanted.receivers(i) {
-            append(&mut proof.send[peer], i, b);
-        }
-    }
+    wanted.outgoing(&map.global, |i, peer| {
+        let s = map.slot[i].expect("checked magnetic producer");
+        append(&mut proof.send[peer], i, &local[s]);
+    });
     for (&i, b) in &rows {
         append(&mut proof.recv[map.owner[i]], i, b);
     }

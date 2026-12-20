@@ -21,17 +21,6 @@ fn acknowledgement(src: usize, dst: usize, tick: u32, time: f64, data: Encoder) 
     seal(ECHO, &w.finish())
 }
 
-fn plan_union(plan: &HaloPlan, review: &mean::Review) -> Result<HaloPlan> {
-    let needs = (0..plan.owners().len()).flat_map(|i| {
-        plan.receivers(i)
-            .iter()
-            .copied()
-            .chain([review.receiver(i)])
-            .map(move |r| (i, r))
-    });
-    Ok(HaloPlan::new(plan.owners().to_vec(), needs)?)
-}
-
 fn encode_row(w: &mut Encoder, i: usize, u: &Conservative) {
     w.usize(i);
     w.floats(u);
@@ -44,7 +33,7 @@ impl CellMap {
     fn closing_rows(
         &self,
         layout: &dyn Transport,
-        plan: &HaloPlan,
+        plan: &CellPlan,
         h: &Hierarchy,
         cells: &[CellState3],
         stencil: &Stencil,
@@ -56,7 +45,7 @@ impl CellMap {
         let rank = layout.local_rank();
         let size = layout.rank_count().get();
         let checked = (|| -> Result<_> {
-            plan.validate(size)?;
+            plan.check(self, rank, size)?;
             if self.global.len() != cells.len()
                 || tick != h.clock.ticks()
                 || !self.global.iter().copied().eq(self
@@ -76,7 +65,7 @@ impl CellMap {
                 let u: Conservative =
                     std::array::from_fn(|k| h.cells[s].conserved[k] + h.pending[s][k]);
                 if self.slot[i] != Some(s)
-                    || !plan.wanted(i, rank)
+                    || !plan.sends(i, rank)
                     || u != c.conserved
                     || stencil.a[stencil.potential_slot(i)].map(f64::to_bits)
                         != c.potential.map(f64::to_bits)
@@ -89,10 +78,11 @@ impl CellMap {
                     proof.floats(&c.potential);
                     proof.float(c.phi);
                 }
-                for &dst in plan.receivers(i) {
-                    encode_row(&mut send[dst], i, &c.conserved);
-                }
             }
+            plan.outgoing(&self.global, |i, dst| {
+                let s = self.slot[i].expect("checked gas producer");
+                encode_row(&mut send[dst], i, &cells[s].conserved);
+            });
             let expected: Vec<Vec<u8>> = send
                 .into_iter()
                 .enumerate()
@@ -101,20 +91,20 @@ impl CellMap {
             Ok((expected, digest(&[&proof.finish()])))
         })();
         let (mut expected, hash) = agreed(layout, checked)?;
-        let rows = layout.predict_gas(plan, &|i| {
+        let compute = |i: usize| -> std::result::Result<[f64; 7], String> {
             let s = self.slot[i].ok_or("gas close requested from non-owner")?;
             let mut row = [0.; 7];
             row[0] = i as f64;
             row[1] = f64::from(tick);
             row[2..].copy_from_slice(&cells[s].conserved);
             Ok(row)
-        })?;
+        };
+        let rows = match plan {
+            CellPlan::Global(p) => layout.predict_gas(p, &compute)?,
+            CellPlan::Local(p) => layout.predict_local_gas(p, &compute)?,
+        };
         let verify = (|| -> Result<Vec<Vec<u8>>> {
-            if !rows
-                .keys()
-                .copied()
-                .eq((0..self.owner.len()).filter(|&i| plan.wanted(i, rank)))
-            {
+            if !plan.covers(rank, &rows) {
                 return Err("wrong synchronized gas coverage".into());
             }
             for (&i, row) in &rows {
@@ -167,7 +157,10 @@ impl CellMap {
         work: &mut Work<'_>,
     ) -> Result<Prediction> {
         let rank = layout.local_rank();
-        let (mut stencil, gas_plan) = agreed(layout, Stencil::build(epoch, &self.owner, layout))?;
+        let size = layout.rank_count().get();
+        let (mut stencil, gas_plan, review) =
+            self.plan_stencil(layout, epoch, Some((tick as usize - 1) % size))?;
+        let review = review.ok_or("missing closing gas review")?;
         let requests = if work.closing_samples != ClosingSamples::Gathered {
             Some(self.receive_inputs(
                 layout,
@@ -184,9 +177,10 @@ impl CellMap {
             stencil.phi = phi;
             None
         };
-        let size = layout.rank_count().get();
-        let review = mean::Review::new(&gas_plan, size, (tick as usize - 1) % size);
-        let all = agreed(layout, plan_union(&gas_plan, &review))?;
+        let all = agreed(
+            layout,
+            gas_plan.with_receiver(&self.owner, |i| review.receiver(i)),
+        )?;
         let (field, mut proof) = field::prepare(self, layout, epoch, model, &stencil, &all, work)?;
         if let Some(requests) = requests {
             requests.bind(self, cells, &stencil, &mut proof);
@@ -217,7 +211,7 @@ impl CellMap {
                     r[11] = q.pressure;
                     inputs.insert(i, r);
                 }
-                if gas_plan.wanted(i, rank) {
+                if stencil.slot(i) != usize::MAX {
                     if stencil.gas.get(gas.len()) != Some(&i) {
                         return Err("wrong closing gas stencil".into());
                     }
@@ -238,13 +232,15 @@ impl CellMap {
             let dense_plan = stencil
                 .inputs
                 .is_none()
-                .then(|| potential::subscriptions(epoch.magnetic.samples(), &gas_plan))
+                .then(|| potential::vector_plan(epoch.magnetic.samples(), &self.owner, &gas_plan))
                 .transpose()?;
             Ok(inputs::opening_digest(
                 &stencil,
                 &shadow,
                 work.field_key.map(|_| b.as_slice()),
-                dense_plan.as_ref().map(|p| (p, rank)),
+                dense_plan
+                    .as_ref()
+                    .map(|p| (p, rank, self.owner.as_slice())),
             ))
         })();
         work.gas_halo = Some(agreed(layout, recovered)?);
@@ -297,7 +293,12 @@ mod tests {
             [(0, 2), (1, 0), (2, 2), (3, 0), (4, 3), (5, 3), (3, 2)],
         )?;
         let review = mean::Review::new(&plan, 4, 0);
-        let union = plan_union(&plan, &review)?;
+        let owners = plan.owners().to_vec();
+        let gas = CellPlan::Global(plan);
+        let all = gas.with_receiver(&owners, |i| review.receiver(i))?;
+        let (CellPlan::Global(plan), CellPlan::Global(union)) = (gas, all) else {
+            unreachable!()
+        };
         for i in 0..6 {
             for rank in 0..4 {
                 assert_eq!(

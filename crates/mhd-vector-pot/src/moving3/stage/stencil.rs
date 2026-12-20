@@ -60,6 +60,7 @@ impl Stencil {
         )
     }
 
+    #[cfg(test)]
     pub fn for_rank(
         epoch: &Epoch,
         owners: &[usize],
@@ -163,11 +164,22 @@ impl Stencil {
         epoch: &Epoch,
         owners: &[usize],
         layout: &dyn routing::Transport,
+        census: impl FnMut(usize, &[u64]),
+    ) -> Result<(Self, RowRoutes)> {
+        Self::peer_for_rank(epoch, owners, layout, layout.local_rank(), census)
+    }
+
+    /// The accepted parent can sign the next receiver's opening rows
+    /// before the new transaction or its local transport exists.
+    pub fn peer_for_rank(
+        epoch: &Epoch,
+        owners: &[usize],
+        layout: &(impl parallel::layout::Exchange + ?Sized),
+        rank: usize,
         mut census: impl FnMut(usize, &[u64]),
     ) -> Result<(Self, RowRoutes)> {
         let mesh = epoch.magnetic.samples().mesh();
         let n = mesh.cells().len();
-        let rank = layout.local_rank();
         let size = layout.rank_count().get();
         if n != owners.len() {
             return Err("predictor catalogue size mismatch".into());

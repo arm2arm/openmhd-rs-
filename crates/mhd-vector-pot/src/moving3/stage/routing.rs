@@ -56,6 +56,13 @@ const SYNCHRONIZED: u64 = 0x4d33414700000005;
 type PacketResult<T> = std::result::Result<T, String>;
 type CellRate = (RawPotentialRate3, f64, Vec3, f64);
 
+/// The global list remains the dense and relay reference. A direct
+/// rank retains its own jobs, locally retained rows and peer ordinals.
+pub(in super::super) enum CellPlan {
+    Global(HaloPlan),
+    Local(FaceRoutes),
+}
+
 /// Object-safe view, confined to this solver. No communicator enters
 /// a Rayon closure. Layout's local fallback follows the same routing.
 pub(in super::super) trait Transport: Exchange {
@@ -110,12 +117,12 @@ pub(in super::super) trait Transport: Exchange {
     fn closed_vector(
         &self,
         stage: &'static str,
-        plan: &HaloPlan,
+        plan: &CellPlan,
         compute: &(dyn Fn(usize) -> PacketResult<Vec3> + Send + Sync),
     ) -> PacketResult<HaloRows<3>>;
     fn closed_scalar(
         &self,
-        plan: &HaloPlan,
+        plan: &CellPlan,
         compute: &(dyn Fn(usize) -> PacketResult<[f64; 1]> + Send + Sync),
     ) -> PacketResult<HaloRows<1>>;
     fn predict_local_gas(
@@ -233,17 +240,23 @@ impl<L: Layout> Transport for L {
     fn closed_vector(
         &self,
         stage: &'static str,
-        plan: &HaloPlan,
+        plan: &CellPlan,
         compute: &(dyn Fn(usize) -> PacketResult<Vec3> + Send + Sync),
     ) -> PacketResult<HaloRows<3>> {
-        self.halo_rows(stage, plan, compute)
+        match plan {
+            CellPlan::Global(p) => self.halo_rows(stage, p, compute),
+            CellPlan::Local(p) => self.face_rows(stage, p, compute),
+        }
     }
     fn closed_scalar(
         &self,
-        plan: &HaloPlan,
+        plan: &CellPlan,
         compute: &(dyn Fn(usize) -> PacketResult<[f64; 1]> + Send + Sync),
     ) -> PacketResult<HaloRows<1>> {
-        self.halo_rows("moving-closed-phi", plan, compute)
+        match plan {
+            CellPlan::Global(p) => self.halo_rows("moving-closed-phi", p, compute),
+            CellPlan::Local(p) => self.face_rows("moving-closed-phi", p, compute),
+        }
     }
     fn predict_local_gas(
         &self,

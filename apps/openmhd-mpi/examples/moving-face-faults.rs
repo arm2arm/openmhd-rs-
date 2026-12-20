@@ -353,10 +353,17 @@ impl Layout for Check<'_> {
                 | (Fault::Potential, "moving-potential") => {
                     rows.pop_first();
                 }
-                (Fault::OpeningPotential, "moving-potential") => {
+                (Fault::ClosedVector, "moving-closed-a")
+                | (Fault::ClosedScalar, "moving-closed-phi")
+                | (Fault::ClosedField, "moving-closed-field")
+                | (Fault::OpeningGas, "moving-gas")
+                | (Fault::OpeningPotential, "moving-potential") => {
                     if let Some(i) = plan.recv().iter().flatten().min() {
-                        let row = rows.get_mut(i).ok_or("missing imported potential")?;
-                        row[2] = f64::from_bits(row[2].to_bits() ^ 1);
+                        let row = rows
+                            .get_mut(i)
+                            .ok_or("missing imported synchronized sample")?;
+                        let k = 2.min(N - 1);
+                        row[k] = f64::from_bits(row[k].to_bits() ^ 1);
                         self.fault.set(Fault::None);
                     }
                 }
