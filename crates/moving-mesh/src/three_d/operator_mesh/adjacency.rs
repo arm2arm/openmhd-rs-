@@ -38,7 +38,11 @@ impl Adjacency {
             let mut closure = [0.; 3];
             let mut area = 0.;
             for &(j, forward) in &ring {
-                let f = faces.metric(j);
+                let f = if selected {
+                    faces.local(j).ok_or(FitError3::MissingNeighbour)?
+                } else {
+                    faces.metric(j)
+                };
                 if forward {
                     check_surface(&f, keep.len(), Boundary3::Periodic)?;
                 }

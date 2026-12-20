@@ -118,7 +118,7 @@ impl OperatorMesh3 {
         if keep.is_some_and(|keep| {
             keep.len() != g.cells().len()
                 || g.domain().boundary != Boundary3::Periodic
-                || g.faces().windows(2).any(|p| p[0].key >= p[1].key)
+                || !g.face_keys().is_sorted_by(|a, b| a < b)
         }) {
             return Err(FitError3::InvalidSample);
         }
@@ -128,7 +128,7 @@ impl OperatorMesh3 {
         };
         let faces = view.unwrap_or_else(|| {
             Surfaces::Stored(
-                (0..g.faces().len())
+                (0..g.face_count())
                     .map(|j| surfaces::project(g, j))
                     .collect(),
             )

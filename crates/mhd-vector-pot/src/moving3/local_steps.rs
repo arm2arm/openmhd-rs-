@@ -915,7 +915,7 @@ impl Hierarchy {
                         .map_err(Into::into)
                     }
                 };
-                let candidate = build(incident_cut)?;
+                let mut candidate = build(incident_cut)?;
                 if incident_cut {
                     // A uniform-volume FFT candidate still needs a complete
                     // derivative catalogue. All ranks take the same fallback.
@@ -923,10 +923,24 @@ impl Hierarchy {
                         sim.params.methods.correction,
                         candidate.0.geometry().cells().iter().map(|c| c.volume),
                     );
-                    layout.agree_bytes(&[u8::from(eligible)])?;
                     if eligible {
+                        let routed = match &flux_jobs {
+                            Some(jobs)
+                                if sync_rows
+                                    && closing_cut.is_some()
+                                    && work.closing_samples == ClosingSamples::OwnerSlopes =>
+                            {
+                                work.compute(|| jobs.route(&mut candidate.0))
+                            }
+                            _ => Ok(()),
+                        };
+                        // Keep the eligibility vote before operator assembly.
+                        // A bad assignment must reject on all ranks.
+                        layout.agree_bytes(&[1 + 2 * u8::from(routed.is_err())])?;
+                        routed?;
                         candidate
                     } else {
+                        layout.agree_bytes(&[0])?;
                         drop(candidate);
                         build(false)?
                     }
@@ -1037,7 +1051,7 @@ impl Hierarchy {
                 work.finish(started, |p, t| {
                     p.sweep_faces = ledger.volumes.len();
                     p.sweep_producers = ledger.producers;
-                    p.sweep_global = end.support.geometry().faces().len();
+                    p.sweep_global = end.support.geometry().face_count();
                     p.sweep_time = t;
                 });
                 Some(ledger)
@@ -1117,7 +1131,7 @@ impl Hierarchy {
                     let (correction, volume) =
                         path.scatter(s, owners.map(slot), width, &mut self.pending, true);
                     if let Some(book) = transfers.as_deref_mut() {
-                        let key = epoch.support.geometry().faces()[j].key;
+                        let key = epoch.support.geometry().face_key_at(j);
                         let flux = std::array::from_fn(|k| {
                             width * self.face_sample[s].flux[k] + correction[k]
                         });

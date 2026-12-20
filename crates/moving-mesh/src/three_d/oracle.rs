@@ -70,7 +70,7 @@ pub(super) fn right_shift(
     assembly::chart_translation(separation(left, right, image, &width.map(D::from_f64))?)
 }
 
-fn key(left: Generator3, right: Generator3, wrapped: Image3) -> Result<(FaceKey3, i8)> {
+pub(super) fn key(left: Generator3, right: Generator3, wrapped: Image3) -> Result<(FaceKey3, i8)> {
     lifted_face_key(
         left.id,
         right.id,
@@ -915,6 +915,7 @@ fn publish_checked_cells(
         domain,
         cells,
         faces,
+        routing: None,
         quality,
     })
 }

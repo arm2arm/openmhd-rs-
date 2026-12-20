@@ -370,7 +370,7 @@ impl CellFits {
                 let (other, d, d_other) = side(mesh, i, j, forward);
                 PotentialDonorObservation3 {
                     owner: mesh.cell_at(i).id,
-                    face: geometry.faces()[j].key,
+                    face: geometry.face_key_at(j),
                     forward,
                     centroid_contraction: dot(relative, d),
                     rate_weight: w,
@@ -1286,7 +1286,7 @@ impl StageGeometry<'_> {
                 let pair = traces.pair(
                     [l, r].map(|i| stencil::trace_slot(subset, i)),
                     [dl, dr],
-                    g.faces()[j].covariance()?,
+                    g.local_face(j)?.covariance()?,
                 )?;
                 let [left, right] = match &self.epoch.lines {
                     Some(lines) => {
@@ -1772,19 +1772,11 @@ impl StageGeometry<'_> {
                     return (BTreeMap::new(), BTreeMap::new(), None, BTreeMap::new());
                 }
                 let keyed = |rows: &[[f64; 8]]| -> BTreeMap<_, _> {
-                    g.faces()
-                        .iter()
-                        .map(|f| f.key)
-                        .zip(rows.iter().copied())
-                        .collect()
+                    g.face_keys().zip(rows.iter().copied()).collect()
                 };
                 let face_flux = keyed(&face_rows);
-                let entropy_flux: BTreeMap<_, _> = g
-                    .faces()
-                    .iter()
-                    .map(|f| f.key)
-                    .zip(entropy_rows.iter().copied())
-                    .collect();
+                let entropy_flux: BTreeMap<_, _> =
+                    g.face_keys().zip(entropy_rows.iter().copied()).collect();
                 let cells = |rows: &[[f64; 1]]| -> BTreeMap<_, _> {
                     mesh.cell_metrics()
                         .map(|c| c.id)

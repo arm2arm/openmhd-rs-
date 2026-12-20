@@ -618,12 +618,7 @@ impl Epoch {
         {
             return Err("cell owners changed on smooth path".into());
         }
-        if old
-            .faces()
-            .iter()
-            .map(|f| f.key)
-            .ne(new.faces().iter().map(|f| f.key))
-        {
+        if old.face_keys().ne(new.face_keys()) {
             return Err("face keys changed on smooth path".into());
         }
         if let Some(start) = window {

@@ -63,7 +63,7 @@ impl MotionRates3 {
             .support_ordinals()
             .ok_or(GeometryError3::InvalidLocalIndex)?;
         let n = g.cells().len();
-        let m = g.faces().len();
+        let m = g.face_count();
         if g.domain().boundary != Boundary3::Periodic
             || n > u32::MAX as usize
             || m > u32::MAX as usize
@@ -103,7 +103,7 @@ impl MotionRates3 {
         }
         let faces = crate::parallel::map(ordinals.len(), |k| {
             let j = ordinals[k];
-            let f = &g.faces()[j];
+            let f = g.local_face(j)?;
             let l = &g.cells()[f.left as usize];
             let r = &g.cells()[f.right.ok_or(GeometryError3::InvalidDomain)? as usize];
             // Use precisely the same lifted negative incidence as the dense
@@ -133,10 +133,14 @@ impl MotionRates3 {
         .into_iter()
         .collect::<Result<Vec<_>, _>>()?;
         let cells = crate::parallel::map(ids.len(), |k| {
-            cell_rate_with(&g.cells()[ids[k]], g.faces(), |j| {
+            cell_rate_with(&g.cells()[ids[k]], |j| {
+                let f = g
+                    .local_face(j)
+                    .map_err(|_| MotionRateError3::Unrepresentable("missing geometry"))?;
                 cut.face(j)
                     .and_then(|row| faces.get(row))
                     .copied()
+                    .map(|rate| (f.centroid_offset, rate))
                     .ok_or(MotionRateError3::Unrepresentable("missing incident face"))
             })
         })

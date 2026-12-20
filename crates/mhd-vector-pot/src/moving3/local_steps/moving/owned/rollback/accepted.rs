@@ -175,6 +175,7 @@ impl Parent {
         }
         if let Some(profile) = &mut work.profile {
             profile.accepted_surfaces = Some(sim.geometry().surface_storage());
+            profile.accepted_routing = Some(sim.geometry().surface_routing());
         }
         snapshot.accepted = Some(Box::new(Accepted {
             reuse,

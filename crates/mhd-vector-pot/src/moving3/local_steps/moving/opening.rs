@@ -41,12 +41,9 @@ impl<'a> Previous<'a> {
         {
             return Err("invalid previous Lloyd ownership".into());
         }
-        let ends = geometry.faces().iter().map(|f| {
-            Ok([
-                f.left as usize,
-                f.right.ok_or("incomplete Lloyd face")? as usize,
-            ])
-        });
+        let ends = geometry
+            .face_endpoints()
+            .map(|f| Ok([f.left, f.right.ok_or("incomplete Lloyd face")?]));
         let faces = stage::routing::Incident::from_faces(ends, cells, rank)?;
         if parent.support_ordinals() != Some(&faces.ordinals[..]) {
             return Err("Lloyd opening lost an incident face".into());

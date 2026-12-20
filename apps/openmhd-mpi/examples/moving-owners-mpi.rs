@@ -824,8 +824,16 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         polygons,
                         arrays,
                     ] = p.accepted_surfaces.ok_or("missing accepted surfaces")?;
+                    let [directory, _, full, transport, _, remote, _, _, _] =
+                        p.accepted_routing.ok_or("missing surface routing")?;
                     if n != p.sweep_global
-                        || cap < n
+                        || cap < full
+                        || full + transport + remote != n
+                        || if directory == 0 {
+                            full != n
+                        } else {
+                            directory != n || full != tensors
+                        }
                         || slot == 0
                         || detail == 0
                         || fans > p.support_faces
@@ -839,6 +847,34 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     eprintln!(
                         "SURFACES {rank} {step} {n} {cap} {slot} {tensors} {fans} {detail} {header} {polygons} {arrays}"
                     );
+                }
+                if owner_slopes {
+                    for (label, routing) in [
+                        ("FACECUT", p.accepted_routing),
+                        ("OPENFACECUT", p.reopened_routing),
+                    ] {
+                        if let Some(
+                            [
+                                n,
+                                width,
+                                full,
+                                traces,
+                                trace_width,
+                                remote,
+                                remote_width,
+                                headers,
+                                export,
+                            ],
+                        ) = routing
+                        {
+                            if export != 0 {
+                                return Err("unexpected dense surface export".into());
+                            }
+                            eprintln!(
+                                "{label} {rank} {step} {n} {width} {full} {traces} {trace_width} {remote} {remote_width} {headers} {export}"
+                            );
+                        }
+                    }
                 }
                 if let Some([n, own, temporary, witness, kept]) = p.close_field {
                     let [total, cells, _, _, union, _] = p.close_gas.ok_or("missing field cut")?;

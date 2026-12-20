@@ -112,7 +112,7 @@ impl RetainedSweep3 {
             rank,
             domain: start.domain,
             site_count: start.site_count,
-            face_count: g.faces().len(),
+            face_count: g.face_count(),
             generation: start.generation,
             trajectory: rates.trajectory_digest(),
             indexed,
@@ -145,7 +145,7 @@ impl RetainedSweep3 {
         if self.rank != rank
             || self.domain != end.domain
             || self.site_count != end.site_count
-            || self.face_count != support.geometry().faces().len()
+            || self.face_count != support.geometry().face_count()
             || self.cells.len() != end.cells.len()
             || self.faces.len() != end.faces.len()
             || self

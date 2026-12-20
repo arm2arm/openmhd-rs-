@@ -207,7 +207,7 @@ impl PrescribedPolygonRates3 {
             std::num::NonZeroUsize::MIN,
             |slot| {
                 let i = ordinals.map_or(slot, |ids| ids[slot]);
-                let f = &g.faces()[i];
+                let f = g.local_face(i)?;
                 f.checked_polygon()?;
                 let left = f.left as usize;
                 if rigid {
