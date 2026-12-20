@@ -3,6 +3,8 @@
 mod deposition;
 #[path = "density/probe.rs"]
 mod probe;
+#[path = "density/slab.rs"]
+mod slab;
 #[path = "density/timing.rs"]
 mod timing;
 use crate::{
@@ -105,6 +107,7 @@ fn restore(saved: &[u8], fine: bool) -> Result<(usize, AdaptiveSteps3, Vec<Parti
 fn block(
     layout: Option<&MpiLayout<'_>>,
     source: &Source<'_>,
+    use_slabs: bool,
     index: usize,
     fine: bool,
     gas: &mut AdaptiveSteps3,
@@ -128,19 +131,43 @@ fn block(
         return Err("missing gravity level".into());
     }
     let mut history = bins.held_kicks();
+    let mut slabs = layout
+        .filter(|_| use_slabs)
+        .map(|l| (l, bins.slab_kicks(l)));
     let start = totals(gas.synchronized(), dm);
     let mut trial = dm.clone();
     let mut calls = 0;
     let mut dark_work = 0.;
     let mut max_force_defect = 0_f64;
     let force = |s: &PeriodicMhd3, i: u32| -> Result<Vec<Vec3>> {
-        if i != calls || s.time() != index as f64 * DT + f64::from(i) * SUB {
-            return Err("missed gravity sample".into());
-        }
+        let on_time = i == calls && s.time() == index as f64 * DT + f64::from(i) * SUB;
         let g = s.geometry();
         let m = masses(s);
-        let weights = source.weights(s, &m)?;
-        let field = history.evaluate(&weights, g, &m, &trial, 1., i)?.weighted;
+        let weights = source.weights(s, &m);
+        if let Some((l, _)) = &slabs {
+            l.agree(&[u8::from(on_time), u8::from(weights.is_ok())])?;
+        }
+        if !on_time {
+            return Err("missed gravity sample".into());
+        }
+        let weights = weights?;
+        let field = if let Some((l, distributed)) = &mut slabs {
+            let before = l.bytes_received.get();
+            let kick = distributed.evaluate(&weights, g, &m, &trial, 1., i)?;
+            let solves = kick.solves;
+            let targets = kick.weighted.gas.len() + kick.weighted.particles.len();
+            let traffic = l.bytes_received.get() - before;
+            let all = slab::assemble(l, index, i, m.len(), trial.len(), kick)?;
+            eprintln!(
+                "KICK {} {index} {i} {solves} {targets} {} {traffic} {}",
+                l.rank(),
+                distributed.retained_rows(),
+                l.bytes_received.get() - before - traffic
+            );
+            all
+        } else {
+            history.evaluate(&weights, g, &m, &trial, 1., i)?.weighted
+        };
         if field.gas.len() != m.len() || field.particles.len() != trial.len() {
             return Err("incomplete PM field".into());
         }
@@ -234,6 +261,11 @@ pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str)
     if mode == "timing" && layout.is_none() {
         return timing::run(source, dest);
     }
+    let slabs = mode.strip_prefix("slabs-");
+    if slabs.is_some() && layout.is_none() {
+        return Err("slab kicks need an MPI layout".into());
+    }
+    let mode = slabs.unwrap_or(mode);
     let bands = mode.strip_prefix("bands-");
     let probe = bands.or_else(|| mode.strip_prefix("probe-"));
     let mode = probe.unwrap_or(mode);
@@ -299,7 +331,7 @@ pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str)
         } else {
             diagnostics(gas.synchronized(), &dm, &pm)?
         };
-        let (work, defect) = block(layout, &pm, index, fine, &mut gas, &mut dm)?;
+        let (work, defect) = block(layout, &pm, slabs.is_some(), index, fine, &mut gas, &mut dm)?;
         let next = diagnostics(gas.synchronized(), &dm, &pm)?;
         bytes = pm.checkpoint(&gas, &dm, index + 1, fine)?;
         if let Some(l) = layout {
