@@ -301,12 +301,34 @@ impl MovingSteps3 {
         let start = self.checkpoint_bytes(&width.to_le_bytes())?;
         layout.agree(&mhd_io::digest(&[&start, &[depth, u8::from(migrate)]]))?;
         self.kdk_block_evolve(width, depth, force, Some(layout), |inner| {
+            let cost_route = std::time::Instant::now();
             let mut distributed = inner.distribute_routed(layout, None)?;
+            eprintln!("CYCLE route {}", cost_route.elapsed().as_nanos());
             let mut events = Vec::new();
             while !distributed.is_finished() {
-                let tick = distributed.advance()?;
+                let cost_tick = std::time::Instant::now();
+                let (tick, cost) = distributed.advance_profiled(None)?;
+                eprintln!("CYCLE tick {}", cost_tick.elapsed().as_nanos());
+                eprintln!(
+                    "PHASE {} {} {} {} {} {} {} {} {} {} {} {} {} {}",
+                    cost.opening.as_nanos(),
+                    cost.motion.as_nanos(),
+                    cost.restaging.as_nanos(),
+                    cost.path_proof.as_nanos(),
+                    cost.geometry.as_nanos(),
+                    cost.tessellation.as_nanos(),
+                    cost.prediction.as_nanos(),
+                    cost.potential_plan.as_nanos(),
+                    cost.projection_setup.as_nanos(),
+                    cost.rates.as_nanos(),
+                    cost.flux.as_nanos(),
+                    cost.induction.as_nanos(),
+                    cost.correction.as_nanos(),
+                    cost.sweep_time.as_nanos()
+                );
                 let local_commits = distributed.local_commits();
                 let local_pending = distributed.local_pending_cells();
+                let cost_moveowners = std::time::Instant::now();
                 let migration = if migrate
                     && tick.event.tick * 2 == tick.event.ticks
                     && !tick.event.synchronized
@@ -315,6 +337,7 @@ impl MovingSteps3 {
                 } else {
                     None
                 };
+                eprintln!("CYCLE moveowners {}", cost_moveowners.elapsed().as_nanos());
                 events.push(OwnerTick3 {
                     tick,
                     local_commits,
@@ -487,18 +510,28 @@ impl MovingSteps3 {
             }
             result
         };
+        let cost_trial = std::time::Instant::now();
         let mut sim = start.motion_trial(MeshMotion3::Prescribed, dt)?;
+        eprintln!("CYCLE trial {}", cost_trial.elapsed().as_nanos());
         let end = sim.time + dt;
         let g = evaluate(&sim, true)?;
+        let cost_openkick = std::time::Instant::now();
         let opening = kick(&mut sim, &g, 0.5 * dt)?;
+        eprintln!("CYCLE openkick {}", cost_openkick.elapsed().as_nanos());
+        let cost_build = std::time::Instant::now();
         let inner = Self::new(sim, self.motion, end, self.cap, self.budget)?
             .with_cell_step_caps(self.cell_caps.clone())?;
+        eprintln!("CYCLE build {}", cost_build.elapsed().as_nanos());
+        let cost_advance = std::time::Instant::now();
         let (mut sim, events) = evolve(inner)?;
+        eprintln!("CYCLE advance {}", cost_advance.elapsed().as_nanos());
         if sim.time != end {
             return Err("gravity window missed the closing epoch".into());
         }
         let g = evaluate(&sim, false)?;
+        let cost_closekick = std::time::Instant::now();
         let closing = kick(&mut sim, &g, 0.5 * dt)?;
+        eprintln!("CYCLE closekick {}", cost_closekick.elapsed().as_nanos());
         if let Some(l) = layout {
             l.agree_bytes(&mhd_io::digest(&[&sim.checkpoint_bytes(&[])?]))?;
         }

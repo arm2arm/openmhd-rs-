@@ -143,7 +143,9 @@ fn block(
         let on_time = i == calls && s.time() == index as f64 * DT + f64::from(i) * SUB;
         let g = s.geometry();
         let m = masses(s);
+        let cost_weights = std::time::Instant::now();
         let weights = source.weights(s, &m);
+        eprintln!("CYCLE weights {}", cost_weights.elapsed().as_nanos());
         if let Some((l, _)) = &slabs {
             l.agree(&[u8::from(on_time), u8::from(weights.is_ok())])?;
         }
@@ -151,6 +153,7 @@ fn block(
             return Err("missed gravity sample".into());
         }
         let weights = weights?;
+        let cost_field = std::time::Instant::now();
         let field = if let Some((l, distributed)) = &mut slabs {
             let before = l.bytes_received.get();
             let kick = distributed.evaluate(&weights, g, &m, &trial, 1., i)?;
@@ -168,6 +171,7 @@ fn block(
         } else {
             history.evaluate(&weights, g, &m, &trial, 1., i)?.weighted
         };
+        eprintln!("CYCLE field {}", cost_field.elapsed().as_nanos());
         if field.gas.len() != m.len() || field.particles.len() != trial.len() {
             return Err("incomplete PM field".into());
         }
@@ -289,6 +293,7 @@ pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str)
         _ => return Err("unknown density stop".into()),
     };
     let mesh = ParticleMesh::new(side, 1.)?;
+    let cost_launch = std::time::Instant::now();
     let (begin, mut gas, mut dm, mut pm) = if source == "new" {
         let gas = fixture::setup_with_cap(4, law.fixture(), [0.; 3], SUB)?;
         let pm = Source::new(&mesh, law, gas.synchronized())?;
@@ -296,6 +301,7 @@ pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str)
     } else {
         Source::resume(&mesh, law, &fs::read(source)?, fine)?
     };
+    eprintln!("CYCLE launch {}", cost_launch.elapsed().as_nanos());
     if begin >= end {
         return Err("empty density segment".into());
     }
@@ -304,7 +310,9 @@ pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str)
     if let Some(l) = layout {
         l.agree(&digest(&[&bytes]))?;
     }
+    let cost_initial = std::time::Instant::now();
     let mut previous = diagnostics(gas.synchronized(), &dm, &pm)?;
+    eprintln!("CYCLE initial {}", cost_initial.elapsed().as_nanos());
     for index in begin..end {
         let start = totals(gas.synchronized(), &dm);
         let before = masses(gas.synchronized());
@@ -317,7 +325,9 @@ pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str)
         } else {
             CellAction3::Keep
         };
+        let cost_edit = std::time::Instant::now();
         let (edits, fit) = pm.edit(&mut gas, index)?;
+        eprintln!("CYCLE edit {}", cost_edit.elapsed().as_nanos());
         let action = edits.first().map_or(CellAction3::Keep, |e| e.action);
         if action != expected || edits.len() > 1 {
             return Err("wrong mass decision".into());
@@ -326,13 +336,19 @@ pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str)
         if (0..5).any(|k| !post[k].is_finite() || (post[k] - start[k]).abs() > 1e-10) {
             return Err("edit altered joint totals".into());
         }
+        let cost_after = std::time::Instant::now();
         let after = if edits.is_empty() {
             previous
         } else {
             diagnostics(gas.synchronized(), &dm, &pm)?
         };
+        eprintln!("CYCLE after {}", cost_after.elapsed().as_nanos());
+        let cost_block = std::time::Instant::now();
         let (work, defect) = block(layout, &pm, slabs.is_some(), index, fine, &mut gas, &mut dm)?;
+        eprintln!("CYCLE block {}", cost_block.elapsed().as_nanos());
+        let cost_finals = std::time::Instant::now();
         let next = diagnostics(gas.synchronized(), &dm, &pm)?;
+        eprintln!("CYCLE finals {}", cost_finals.elapsed().as_nanos());
         bytes = pm.checkpoint(&gas, &dm, index + 1, fine)?;
         if let Some(l) = layout {
             l.agree(&digest(&[&bytes]))?;
@@ -351,7 +367,9 @@ pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str)
                 )?;
             }
             if law.fitted() {
+                let cost_compare = std::time::Instant::now();
                 let [ag, ad] = pm.comparison(gas.synchronized(), &dm)?;
+                eprintln!("CYCLE compare {}", cost_compare.elapsed().as_nanos());
                 println!(
                     "FIT {index} {side} {} {:.17e} {defect:.17e} {ag:.17e} {ad:.17e}",
                     fit.iterations, fit.residual
