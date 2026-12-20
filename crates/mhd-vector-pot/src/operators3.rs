@@ -10,6 +10,8 @@ pub use edge_flux::periodic_cubic_face_fluxes;
 mod flux;
 pub use flux::conservative_rates_on;
 mod motion;
+mod quintic;
+pub use quintic::{QuinticCurl3, periodic_quintic_curl};
 mod scatter;
 mod shared_face;
 mod shared_face_motion;
