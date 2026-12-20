@@ -41,15 +41,20 @@ impl mhd_parallel::layout::Exchange for DamagedExport<'_> {
 
 #[test]
 fn routed_metrics_preserve_ordered_closure_and_exact_export() -> Wire<()> {
-    exercise_routes(false)
+    exercise_routes(false, false)
 }
 
 #[test]
 fn distributed_surfaces_reject_partial_publication_and_rebuild_exactly() -> Wire<()> {
-    exercise_routes(true)
+    exercise_routes(true, false)
 }
 
-fn exercise_routes(distributed: bool) -> Wire<()> {
+#[test]
+fn compact_publication_preserves_dense_flux_and_idle_routes() -> Wire<()> {
+    exercise_routes(true, true)
+}
+
+fn exercise_routes(distributed: bool, compact: bool) -> Wire<()> {
     use crate::three_d::operator_mesh::OperatorMesh3;
     use std::sync::Arc;
     let (mut domain, sites) = super::super::super::tests::fixture();
@@ -70,7 +75,7 @@ fn exercise_routes(distributed: bool) -> Wire<()> {
             }
             Ok(())
         };
-        let (mut cut, _, _) = HalfSpaceOracle3::build_local_moment_drift_periodic(
+        let (mut cut, cost, audit) = HalfSpaceOracle3::build_local_moment_drift_periodic(
             &path, &v, 1., &[0; 8], &layout, None, &flux,
         )?;
         let expected = cut.geometry().faces().to_vec();
@@ -103,7 +108,38 @@ fn exercise_routes(distributed: bool) -> Wire<()> {
                 assert!(cut.distribute_owner_faces(&assigned).is_err());
                 cut.geometry.faces[j].area = expected[j].area;
             }
+            if compact {
+                let (staged, actual, report) =
+                    HalfSpaceOracle3::build_compact_owner_drift_periodic(
+                        &path, &v, 1., &[0; 8], &layout, None, &flux, true,
+                    )?;
+                assert_eq!(cost, actual);
+                assert_eq!(audit.flux_moments, report.flux_moments);
+                assert_eq!(audit.publication_storage, None);
+                let [patch, extra, entries, projection, _, assigned_slots] =
+                    report.publication_storage.unwrap();
+                assert!(patch >= report.incident_faces);
+                assert_eq!(
+                    (extra, entries, projection),
+                    (0, n, n - report.incident_faces)
+                );
+                assert_eq!(assigned_slots, patch.max(report.flux_moments.unwrap()[0]));
+                cut = staged;
+                assert_eq!(cut.geometry.surface_routing()[8], 0);
+                assert!(cut.distribute_owner_faces(&[n]).is_err());
+                assert!(cut.distribute_owner_faces(&[0, 0]).is_err());
+                if layout.id == 1 {
+                    assert!(cut.distribute_owner_faces(&[]).is_err());
+                }
+                let inspection = cut.geometry.clone();
+                assert_eq!(format!("{expected:?}"), format!("{:?}", inspection.faces()));
+                assert_eq!(cut.geometry.surface_routing()[8], 0);
+            }
             mesh(cut.distribute_owner_faces(&assigned))?;
+            assert_eq!(
+                cut.geometry.surface_storage()[1],
+                cut.geometry.surface_routing()[2]
+            );
         } else {
             mesh(cut.route_owner_faces(&assigned))?;
         }
@@ -225,7 +261,7 @@ fn owner_cell_moments_follow_repartition_and_leave_idle_rank_empty() -> Wire<()>
             let owners: Vec<_> = (0..8).map(|i| (usize::from(i >= 3) + shift) % 3).collect();
             let local = owners.iter().filter(|&&r| r == layout.id).count();
             let flux = |g: &ValidatedGeometry3, emit: &mut dyn FnMut(usize)| {
-                for j in 0..g.faces().len() {
+                for j in 0..g.face_count() {
                     emit(j % 3);
                 }
                 Ok(())
@@ -236,6 +272,23 @@ fn owner_cell_moments_follow_repartition_and_leave_idle_rank_empty() -> Wire<()>
             let (cut, checked, new) = HalfSpaceOracle3::build_local_moment_drift_periodic(
                 &path, &v, 1., &owners, &layout, None, &flux,
             )?;
+            let (mut staged, actual, stats) = HalfSpaceOracle3::build_compact_owner_drift_periodic(
+                &path, &v, 1., &owners, &layout, None, &flux, false,
+            )?;
+            let assigned: Vec<_> = (0..full.geometry.face_count())
+                .filter(|j| j % 3 == layout.id)
+                .collect();
+            assert_eq!(actual, clip);
+            assert_eq!(stats.flux_moments, old.flux_moments);
+            assert_eq!(staged.geometry.surface_routing()[8], 0);
+            mesh(staged.distribute_owner_faces(&assigned))?;
+            staged
+                .geometry
+                .collect_owner_faces(&layout, layout.id, &owners, &[shift as u8; 32])?;
+            assert_eq!(
+                format!("{:?}", full.geometry.faces()),
+                format!("{:?}", staged.geometry.faces())
+            );
             let (a, b) = (full.geometry(), cut.geometry());
             assert_eq!(clip, checked);
             assert_eq!(old.flux_moments, new.flux_moments);

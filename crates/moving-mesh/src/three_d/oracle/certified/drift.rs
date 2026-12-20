@@ -286,6 +286,29 @@ impl HalfSpaceOracle3 {
         )
     }
 
+    /// Stage only incident rows and compact measurements until assignment.
+    /// The callback uses cell geometry and face endpoints. It must not
+    /// request a dense export. Finish with distribute_owner_faces after
+    /// checking that this drift admits a restricted operator.
+    #[allow(clippy::too_many_arguments)]
+    pub fn build_compact_owner_drift_periodic(
+        path: &GeneratorPath3,
+        velocities: &BTreeMap<CellId, Vec3>,
+        dt: f64,
+        owners: &[usize],
+        layout: &impl Layout,
+        team: Option<&RankTeam>,
+        producers: &publish::flux::Stream<'_>,
+        local_moments: bool,
+    ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
+        let jobs = Some(Assignment::Compact(producers));
+        if local_moments {
+            Self::paired_drift::<LOCAL_MOMENTS>(path, velocities, dt, owners, layout, team, jobs)
+        } else {
+            Self::paired_drift::<OWNED>(path, velocities, dt, owners, layout, team, jobs)
+        }
+    }
+
     fn paired_drift<const MODE: u8>(
         path: &GeneratorPath3,
         velocities: &BTreeMap<CellId, Vec3>,
@@ -306,7 +329,8 @@ impl HalfSpaceOracle3 {
             MODE,
             FLUX | REPLAY | REPLAY_FLUX | BLOCKS | OWNED | LOCAL_MOMENTS
         );
-        layout.agree(&[MODE, u8::from(review)])?;
+        let compact = matches!(producers, Some(Assignment::Compact(_)));
+        layout.agree(&[MODE, u8::from(review), u8::from(compact)])?;
         for wide in [false, true] {
             let key = digest(&[b"paired-drift-v1", &stamp, &[u8::from(wide)]]);
             let (cloud, epoch) = motion.index(key, owners, layout, team, wide)?;
@@ -323,7 +347,7 @@ impl HalfSpaceOracle3 {
                 rank: layout.rank(),
             };
             let (mut result, cost, mut report) =
-                paired.publish::<MODE>(&motion, cut, layout, team, length, (n, wide))?;
+                paired.publish::<MODE>(&motion, cut, layout, team, length, ((n, wide), compact))?;
             if let Some(assign) = producers {
                 report.flux_moments = Some(publish::flux::complete(
                     &mut result.geometry,
@@ -333,6 +357,9 @@ impl HalfSpaceOracle3 {
                     layout,
                     team,
                 )?);
+                if let Some(storage) = &mut report.publication_storage {
+                    storage[5] = result.geometry.faces.capacity();
+                }
             }
             return Ok((result, cost, report));
         }

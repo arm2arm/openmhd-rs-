@@ -5,27 +5,31 @@ use super::*;
 use mhd_io::{Decoder, Encoder, digest_rows};
 use mhd_parallel::layout::Exchange;
 
+pub(super) const HEADER: &[u8] = b"ordered-owner-surfaces-v1";
+
 pub(super) fn seal(faces: &[SharedFace3]) -> [u8; 32] {
-    digest_rows(&[b"ordered-owner-surfaces-v1"], faces, |w, f| {
-        w.u64(u64::from(f.left));
-        w.u64(u64::from(f.right.expect("validated periodic face")));
-        if let FaceKey3::Interior { lo, hi, hi_image } = f.key {
-            for id in [lo, hi] {
-                w.u64(id.entity().namespace());
-                w.u64(id.entity().counter());
-            }
-            for i in hi_image.0 {
-                w.u64(i as u64);
-            }
+    digest_rows(&[HEADER], faces, write_surface)
+}
+
+pub(super) fn write_surface(w: &mut Encoder, f: &SharedFace3) {
+    w.u64(u64::from(f.left));
+    w.u64(u64::from(f.right.expect("validated periodic face")));
+    if let FaceKey3::Interior { lo, hi, hi_image } = f.key {
+        for id in [lo, hi] {
+            w.u64(id.entity().namespace());
+            w.u64(id.entity().counter());
         }
-        for i in f.right_wrapped_image.0 {
+        for i in hi_image.0 {
             w.u64(i as u64);
         }
-        w.float(f.area);
-        w.floats(&f.centroid_offset);
-        w.float(f.plane_distance);
-        w.floats(&f.normal);
-    })
+    }
+    for i in f.right_wrapped_image.0 {
+        w.u64(i as u64);
+    }
+    w.float(f.area);
+    w.floats(&f.centroid_offset);
+    w.float(f.plane_distance);
+    w.floats(&f.normal);
 }
 
 impl Directory {
@@ -64,7 +68,7 @@ impl ValidatedGeometry3 {
         };
         if d.export.get().is_none() {
             let candidate = match &d.remote {
-                Remote::Stored(_) => (0..d.entries.len())
+                Remote::Stored(_) | Remote::Published => (0..d.entries.len())
                     .map(|j| d.row(self, j, true).map(Cow::into_owned))
                     .collect::<Result<_, _>>()?,
                 Remote::Distributed(key) => d.rebuild(self, key)?,
@@ -183,7 +187,9 @@ impl ValidatedGeometry3 {
             }
             let expected = match self.routing.as_deref().map(|d| &d.remote) {
                 Some(Remote::Distributed(key)) => *key,
-                Some(Remote::Stored(_)) => return Err("already stored owner surface route".into()),
+                Some(Remote::Stored(_) | Remote::Published) => {
+                    return Err("already stored owner surface route".into());
+                }
                 None => seal(&self.faces),
             };
             let key = digest_rows(

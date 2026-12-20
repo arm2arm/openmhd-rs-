@@ -878,6 +878,7 @@ impl Hierarchy {
                                                 metric::DriftCut::Streamed(
                                                     part,
                                                     sim.params.methods.face,
+                                                    sync_rows && closing_cut.is_some(),
                                                 )
                                             } else {
                                                 metric::DriftCut::Owned(part)

@@ -1320,6 +1320,13 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                             }
                         }
                     }
+                    if let Some([patch, dense, entries, staged, builder, assigned]) =
+                        a.publication_storage
+                    {
+                        eprintln!(
+                            "PUBLICATION {rank} {step} {patch} {dense} {entries} {staged} {builder} {assigned}"
+                        );
+                    }
                     if let Some([kept, sent, received, bytes]) = a.flux_moments {
                         if kept != a.incident_faces + received || kept > p.sweep_global {
                             return Err("invalid face tensor coverage".into());
