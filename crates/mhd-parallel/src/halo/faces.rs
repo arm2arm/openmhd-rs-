@@ -74,10 +74,28 @@ impl RowRoutes {
         owners: &[usize],
         mut fill: impl FnMut(usize, &mut [u64]) -> Result<(), String>,
     ) -> Result<Self, String> {
+        let [routes] = Self::cell_mask_channels::<1>(rank, size, owners, |word, rows| {
+            fill(word, rows.as_flattened_mut())
+        })?;
+        Ok(routes)
+    }
+
+    /// Build independent receiver lists in one traversal of each
+    /// communicator word. Channel c has exactly the same identity and
+    /// peer ordering as a call to cell_masks with column c alone.
+    pub fn cell_mask_channels<const C: usize>(
+        rank: usize,
+        size: usize,
+        owners: &[usize],
+        mut fill: impl FnMut(usize, &mut [[u64; C]]) -> Result<(), String>,
+    ) -> Result<[Self; C], String> {
+        if C == 0 {
+            return Err("no cell sample channels".into());
+        }
         if rank >= size || owners.iter().any(|&r| r >= size) {
             return Err("invalid cell sample rank".into());
         }
-        let mut routes = Self {
+        let mut routes: [Self; C] = std::array::from_fn(|_| Self {
             rank,
             count: owners.len(),
             stamp: [0; 32],
@@ -85,7 +103,7 @@ impl RowRoutes {
             keep: Vec::new(),
             send: vec![Vec::new(); size],
             recv: vec![Vec::new(); size],
-        };
+        });
         let mut sum = Sha256::new();
         sum.update(b"moving-cell-receivers-v1");
         sum.update((size as u64).to_le_bytes());
@@ -93,36 +111,43 @@ impl RowRoutes {
         for (i, &owner) in owners.iter().enumerate() {
             sum.update((owner as u64).to_le_bytes());
             if owner == rank {
-                routes.local.push(i);
+                for route in &mut routes {
+                    route.local.push(i);
+                }
             }
         }
-        let mut masks = vec![0; owners.len()];
+        let mut sums: [_; C] = std::array::from_fn(|_| sum.clone());
+        let mut masks = vec![[0u64; C]; owners.len()];
         for word in 0..size.div_ceil(64) {
-            masks.fill(0);
+            masks.fill([0; C]);
             fill(word, &mut masks)?;
             let width = (size - word * 64).min(64);
-            for (i, (&owner, &mask)) in owners.iter().zip(&masks).enumerate() {
-                if width < 64 && mask >> width != 0 {
-                    return Err("cell sample subscriber outside communicator".into());
-                }
-                sum.update(mask.to_le_bytes());
-                if owner == rank {
-                    let mut bits = mask;
-                    while bits != 0 {
-                        let dst = word * 64 + bits.trailing_zeros() as usize;
-                        bits &= bits - 1;
-                        if dst == rank {
-                            routes.keep.push(i);
-                        } else {
-                            routes.send[dst].push(i);
-                        }
+            for (i, (&owner, channels)) in owners.iter().zip(&masks).enumerate() {
+                for ((route, sum), &mask) in routes.iter_mut().zip(&mut sums).zip(channels) {
+                    if width < 64 && mask >> width != 0 {
+                        return Err("cell sample subscriber outside communicator".into());
                     }
-                } else if word == rank / 64 && mask & (1u64 << (rank % 64)) != 0 {
-                    routes.recv[owner].push(i);
+                    sum.update(mask.to_le_bytes());
+                    if owner == rank {
+                        let mut bits = mask;
+                        while bits != 0 {
+                            let dst = word * 64 + bits.trailing_zeros() as usize;
+                            bits &= bits - 1;
+                            if dst == rank {
+                                route.keep.push(i);
+                            } else {
+                                route.send[dst].push(i);
+                            }
+                        }
+                    } else if word == rank / 64 && mask & (1u64 << (rank % 64)) != 0 {
+                        route.recv[owner].push(i);
+                    }
                 }
             }
         }
-        routes.stamp = sum.finalize().into();
+        for (route, sum) in routes.iter_mut().zip(sums) {
+            route.stamp = sum.finalize().into();
+        }
         Ok(routes)
     }
 
@@ -289,6 +314,58 @@ mod tests {
                 .include(&delivery(0, &[1, 1, 1, 0], [3, 1, 0, 2]))
                 .is_err()
         );
+    }
+
+    #[test]
+    fn paired_masks_keep_independent_order_and_signatures_on_96_ranks() {
+        let owners = [64, 0, 1, 1, 95, 63];
+        let masks = |i: usize, word| {
+            let bits = |r: usize| if r / 64 == word { 1u64 << (r % 64) } else { 0 };
+            [
+                bits(owners[i]) | bits(0) | bits(63) | bits(91),
+                bits(owners[i]) | bits(64) | bits(95),
+            ]
+        };
+        for rank in 0..96 {
+            let mut visits = Vec::new();
+            let pair = RowRoutes::cell_mask_channels(rank, 96, &owners, |word, rows| {
+                visits.push(word);
+                for (i, dst) in rows.iter_mut().enumerate() {
+                    assert_eq!(*dst, [0; 2]);
+                    *dst = masks(i, word);
+                }
+                Ok(())
+            })
+            .unwrap();
+            assert_eq!(visits, [0, 1]);
+            assert_ne!(pair[0].signature(), pair[1].signature());
+            for (c, actual) in pair.iter().enumerate() {
+                let single = RowRoutes::cell_masks(rank, 96, &owners, |word, rows| {
+                    for (i, dst) in rows.iter_mut().enumerate() {
+                        *dst = masks(i, word)[c];
+                    }
+                    Ok(())
+                })
+                .unwrap();
+                assert_eq!(actual.local(), single.local());
+                assert_eq!(actual.kept(), single.kept());
+                assert_eq!(actual.send(), single.send());
+                assert_eq!(actual.recv(), single.recv());
+                assert_eq!(actual.signature(), single.signature());
+            }
+        }
+        for c in 0..2 {
+            assert!(
+                RowRoutes::cell_mask_channels::<2>(0, 96, &owners, |word, rows| {
+                    if word == 1 {
+                        rows[0][c] = 1u64 << 32;
+                    }
+                    Ok(())
+                })
+                .is_err()
+            );
+        }
+        assert!(RowRoutes::cell_mask_channels::<0>(0, 1, &[], |_, _| Ok(())).is_err());
     }
 
     #[test]

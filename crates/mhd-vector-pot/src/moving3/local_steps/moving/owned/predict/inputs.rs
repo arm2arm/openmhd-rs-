@@ -62,7 +62,7 @@ impl Requests {
         owners: &[usize],
         gas: &parallel::halo::RowRoutes,
     ) -> Result<(Self, Inputs)> {
-        let mut graph = potential::PeerGraph::new(op, owners, gas)?;
+        let graph = potential::PeerGraph::new(op, owners, gas)?;
         let bit = 1u64 << (gas.rank() % 64);
         let mut cut = Inputs {
             owned: gas.local().to_vec(),
@@ -70,7 +70,7 @@ impl Requests {
             slopes: Vec::new(),
             scalar_slots: Vec::new(),
         };
-        let a = graph.vector(|round, masks| {
+        let [a, phi] = graph.pair(|round, masks| {
             let selected = masks
                 .iter()
                 .enumerate()
@@ -84,7 +84,6 @@ impl Requests {
         if op.owner_slopes() {
             cut.slopes.clone_from(&cut.donors);
         }
-        let phi = graph.scalar()?;
         Ok((
             Self {
                 a: CellPlan::Local(a),
