@@ -2,10 +2,7 @@
 //! planes at a specified dyadic time. Coordinates are relative to the owner.
 pub mod predicates;
 pub mod topology;
-use super::{
-    D, Result, exact_image,
-    inventory::{PlaneDecision3, owner_plane_inventory3},
-};
+use super::{D, Result, inventory::path_planes};
 pub use crate::three_d::oracle::indexed::{
     KineticPeriodicIndex3, OwnedKineticIndex3, PeriodicFaceTopology3, PeriodicFaceWitness3,
 };
@@ -151,7 +148,7 @@ impl KineticCellPath3 {
         dt: f64,
         max_planes: usize,
     ) -> Result<Self> {
-        let inventory = owner_plane_inventory3(
+        let inventory = path_planes(
             domain,
             wall_velocity,
             sites,
@@ -204,37 +201,12 @@ impl KineticCellPath3 {
                 });
             }
         }
-        for group in inventory.neighbours {
-            let (other, velocity) = lookup[&group.neighbour];
-            let mut relative: [D; 3] = std::array::from_fn(|_| D::zero());
-            let mut drift: [D; 3] = std::array::from_fn(|_| D::zero());
-            for (k, value) in relative.iter_mut().enumerate() {
-                let winding =
-                    exact_image(other.winding.0[k]).sub(&exact_image(base.winding.0[k]))?;
-                *value = D::from_f64(other.position[k])
-                    .sub(&D::from_f64(base.position[k]))?
-                    .add(&winding.mul(&width[k])?)?;
-                drift[k] = D::from_f64(velocity[k])
-                    .sub(&D::from_f64(v0[k]))?
-                    .mul(&step)?;
-            }
-            for (image, decision) in group.images() {
-                if !matches!(
-                    decision,
-                    PlaneDecision3::Candidate { .. }
-                        | PlaneDecision3::Bounded
-                        | PlaneDecision3::SelfContact { .. }
-                ) {
-                    continue;
-                }
-                let mut start = relative.clone();
-                for (k, value) in start.iter_mut().enumerate() {
-                    *value = value.add(&exact_image(image.0[k]).mul(&width[k])?)?;
-                }
-                indices.insert(OwnerConstraint3::Neighbour(other.id, image), rows.len());
+        for group in inventory {
+            for (image, start) in group.images {
+                indices.insert(OwnerConstraint3::Neighbour(group.peer, image), rows.len());
                 rows.push(MovingPlane::Bisector {
-                    start: Box::new(start),
-                    drift: Box::new(drift.clone()),
+                    start,
+                    drift: Box::new(group.drift.clone()),
                 });
             }
         }
