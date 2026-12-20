@@ -105,7 +105,7 @@ jobs:
           python3 -B "$d/prefix.py" "$b/scalar" "$b/origins" 35 "$b/decision.json" --previous "$p/scalar" --previous "$a/scalar"
           w=tests/reference/m2c_oblique_wave
           python3 -B "$d/test_continuations.py" -v
-          python3 -B "$d/check_continuations.py" "$w" 88 --parallel
+          python3 -B "$d/check_continuations.py" "$w" 92 --parallel
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_origin.py -v
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_advective_archive.py -v
       - run: python3 -B benchmarks/m2/alfven/cleaning/test_archive.py -v
