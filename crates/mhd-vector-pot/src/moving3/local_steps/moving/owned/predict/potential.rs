@@ -166,7 +166,7 @@ fn propagate<'a, const C: usize>(
     scratch: &mut [[u64; C]],
     ring: impl Fn(usize) -> Option<(u8, &'a [usize])>,
     seed: impl Fn(usize) -> [u64; C],
-) -> Result<()> {
+) -> std::result::Result<(), String> {
     // A centre joins at its own radius. Each round reads only
     // the preceding round. End in rows at either depth (2 or 3).
     for remaining in (1..=depth).rev() {
