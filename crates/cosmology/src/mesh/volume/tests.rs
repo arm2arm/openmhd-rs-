@@ -365,3 +365,44 @@ fn separate_sources_sum_to_the_joint_field_at_a_shifted_origin() {
     invalid[3] = 0.;
     assert!(rows.interactions(&g, &invalid, &dm, 0.7).is_err());
 }
+
+#[test]
+fn binding_on_small_periodic_grids() {
+    let g = geometry(2, 0.038, [0.25, 0.38, 0.51]);
+    let particles = dm();
+    let m = [0.31, 0.61, 0.39, 0.41, 0.73, 0.35, 0.1, 0.33];
+    let l = mhd_parallel::layout::LocalLayout(std::num::NonZeroUsize::MIN);
+    for n in [3, 4, 5, 8, 11] {
+        let pm = ParticleMesh::new(n, 2.).unwrap();
+        let assignment = || pm.volume_cic_at(&g, [0.076, -0.83, 0.22], 100_000).unwrap();
+        for map in [
+            assignment(),
+            assignment().with_interlaced_band((n - 1) / 2).unwrap(),
+        ] {
+            for p in [&particles[..], &particles[..1], &particles[..0]] {
+                let reference = map.energy(&g, &m, p, 1.3).unwrap();
+                let (binding, work) = map.distributed_binding(&l, &g, &m, p, 1.3).unwrap();
+                assert_eq!(binding.deposited.to_bits(), reference.deposited.to_bits());
+                assert_eq!(
+                    binding.particle_diagonal.to_bits(),
+                    reference.particle_diagonal.to_bits()
+                );
+                assert_eq!(
+                    binding.binding(),
+                    reference.deposited - reference.particle_diagonal
+                );
+                assert_eq!(work.sources, m.len() + p.len());
+                assert_eq!(work.sampled_nodes, n.min(5).pow(3));
+                assert_eq!(work.fft_lines, 6 * n * n);
+            }
+            assert!(
+                map.distributed_binding(&l, &g, &m[1..], &particles, 1.3)
+                    .is_err()
+            );
+            assert!(
+                map.distributed_binding(&l, &g, &m, &particles, f64::NAN)
+                    .is_err()
+            );
+        }
+    }
+}
