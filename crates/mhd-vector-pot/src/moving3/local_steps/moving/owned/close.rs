@@ -2,11 +2,13 @@
 //! needed only for the native restart witness. Keep their existing ordering
 //! on one rank. Each canonical left owner contributes exactly once.
 use super::*;
-use mhd_io::digest;
+use mhd_io::{RowDigest, digest};
+use std::ops::Range;
 
 const BLOCK: u64 = 0x4d33_4c43_0000_0001;
 const RECEIPT: u64 = 0x4d33_4c43_0000_0002;
 pub(super) const WRITER: usize = 0;
+const FACES_PER_BLOCK: usize = 512;
 
 impl<L: Layout, const LOCAL: bool> DistributedMovingSteps3<'_, L, LOCAL> {
     /// Use the exact swept radius during distributed fixed-support proofs.
@@ -377,41 +379,57 @@ fn delivery_balance(sent: [i64; 16], accepted: bool, received: &[Vec<u8>]) -> [i
     local
 }
 
-fn join(
+// Bind even an idle producer's sealed packet to this particular interval.
+fn interval_key(generation: &[u8; 32], range: &Range<usize>) -> [u8; 32] {
+    digest(&[
+        b"lloyd-flux-interval-v1",
+        generation,
+        &(range.start as u64).to_le_bytes(),
+        &(range.end as u64).to_le_bytes(),
+    ])
+}
+
+// Each packet is in increasing ordinal order. Walk the canonical geometry
+// once, consuming the next row from the left owner's decoder. The writer
+// holds only the current sealed blocks and a decoder per rank.
+fn append_interval(
     g: &ValidatedGeometry3,
     owners: &[usize],
-    generation: &[u8; 32],
+    range: Range<usize>,
+    key: &[u8; 32],
     blocks: &[Vec<u8>],
-) -> Result<BTreeMap<FaceKey3, [f64; 8]>> {
-    if owners.len() != g.cells().len() || owners.iter().any(|&r| r >= blocks.len()) {
-        return Err("invalid Lloyd close cut".into());
-    }
-    let mut rows = BTreeMap::new();
+    witness: &mut RowDigest,
+) -> Result<()> {
+    let mut streams = Vec::with_capacity(blocks.len());
     for (rank, packet) in blocks.iter().enumerate() {
         let mut r = Decoder::new(unseal(packet, BLOCK)?);
-        if r.usize()? != rank || r.bytes()? != generation {
+        if r.usize()? != rank || r.bytes()? != key {
             return Err("wrong Lloyd close rank or generation".into());
         }
-        let mut previous = None;
-        for _ in 0..r.count(72)? {
-            let j = r.usize()?;
-            let f = g.faces().get(j).ok_or("invalid Lloyd face index")?;
-            let flux: [f64; 8] = r.floats()?;
-            if owners[f.left as usize] != rank
-                || previous.is_some_and(|p| j <= p)
-                || !flux.iter().all(|v| v.is_finite())
-                || rows.insert(f.key, flux).is_some()
-            {
-                return Err("misrouted, duplicate or invalid Lloyd face".into());
-            }
-            previous = Some(j);
-        }
+        let count = r.count(72)?;
+        streams.push(Decoder::new(r.take(72 * count)?));
         r.finish()?;
     }
-    if rows.len() != g.faces().len() {
-        return Err("missing Lloyd face".into());
+    for j in range {
+        let f = g.faces().get(j).ok_or("invalid Lloyd face index")?;
+        let rank = *owners.get(f.left as usize).ok_or("missing Lloyd cell")?;
+        let r = streams.get_mut(rank).ok_or("invalid Lloyd owner")?;
+        if r.usize()? != j
+            || !matches!(f.key, FaceKey3::Interior { .. })
+            || (j > 0 && g.faces()[j - 1].key >= f.key)
+        {
+            return Err("misrouted, duplicate or unordered Lloyd face".into());
+        }
+        let flux: [f64; 8] = r.floats()?;
+        if !flux.iter().all(|v| v.is_finite()) {
+            return Err("nonfinite Lloyd flux".into());
+        }
+        witness.append(|w| PeriodicMhd3::write_witness_flux(w, f.key, &flux));
     }
-    Ok(rows)
+    for r in streams {
+        r.finish()?;
+    }
+    Ok(())
 }
 
 fn receipt(generation: &[u8; 32], witness: &[u8; 32]) -> Vec<u8> {
@@ -460,7 +478,9 @@ impl Parent {
                 || map.owner.iter().any(|&r| r >= size)
                 || sim.staged.face_rows.len() != set.ordinals.len()
                 || !sim.staged.face_flux.is_empty()
-                || set.ordinals.iter().any(|&j| j >= total)
+                || total == 0
+                || set.ordinals.last().is_some_and(|&j| j >= total)
+                || set.ordinals.windows(2).any(|p| p[0] >= p[1])
             {
                 return Err("invalid Lloyd close inputs".into());
             }
@@ -469,9 +489,9 @@ impl Parent {
             let mut cut = Encoder::new();
             cut.usize(size);
             cut.u64(u64::from(tick));
-            for &owner in &map.owner {
-                cut.usize(owner);
-            }
+            // Agree the number of collective rounds before entering them.
+            cut.usize(total);
+            cut.usize(FACES_PER_BLOCK);
             let image = if let Some(rates) = &sim.staged.closing {
                 let n = if rank == WRITER { map.owner.len() } else { 0 };
                 if !work.owner_parent
@@ -525,66 +545,76 @@ impl Parent {
             } else {
                 sim.checkpoint_bytes(&[])?
             };
-            let generation = digest(&[b"lloyd-close-v1", &image, &cut.finish()]);
-            let rows = set
-                .ordinals
+            let generation = mhd_io::digest_rows(
+                &[b"lloyd-close-intervals-v1", &image, &cut.finish()],
+                &map.owner,
+                |w, &owner| w.usize(owner),
+            );
+            Ok((generation, set, sweeps))
+        })();
+        let (generation, set, sweeps) = agree(layout, setup)?;
+        layout.agree_bytes(&generation)?;
+        let mut witness = (rank == WRITER).then(|| sim.start_flux_witness());
+        let mut own = 0;
+        let mut received = 0;
+        let mut peak_rows = 0;
+        let mut peak_bytes = 0;
+        let mut offset = 0;
+        for start in (0..total).step_by(FACES_PER_BLOCK) {
+            let range = start..total.min(start + FACES_PER_BLOCK);
+            let key = interval_key(&generation, &range);
+            let end = offset + set.ordinals[offset..].partition_point(|&j| j < range.end);
+            let rows = set.ordinals[offset..end]
                 .iter()
                 .copied()
-                .zip(sim.staged.face_rows.iter().copied())
+                .zip(sim.staged.face_rows[offset..end].iter().copied())
                 .filter(|&(j, _)| map.owner[sim.geometry().faces()[j].left as usize] == rank);
-            Ok((
-                generation,
-                rows.clone().count(),
-                block(rank, &generation, rows),
-                sweeps,
-            ))
-        })();
-        let (generation, own, mut local, sweeps) = agree(layout, setup)?;
-        let sent = flux_words(&local);
-        layout.agree_bytes(&generation)?;
-        sim.staged.face_rows = Vec::new();
-        let mut out = vec![Vec::new(); size];
-        if rank != WRITER {
-            out[WRITER] = std::mem::take(&mut local);
-        }
-        let mut incoming = layout.direct_messages(&out)?;
-        drop(out);
-        let received = incoming.iter().map(Vec::len).sum();
-        let prepared = (|| -> Result<_> {
-            if incoming.len() != size || !incoming[rank].is_empty() {
-                return Err("invalid Lloyd flux routes".into());
-            }
+            offset = end;
+            let count = rows.clone().count();
+            own += count;
+            let mut local = block(rank, &key, rows);
+            let sent = flux_words(&local);
+            let mut out = vec![Vec::new(); size];
+            let local_bytes = local.len();
             if rank != WRITER {
-                if incoming.iter().any(|p| !p.is_empty()) {
+                out[WRITER] = std::mem::take(&mut local);
+            }
+            let mut incoming = layout.direct_messages(&out)?;
+            drop(out);
+            let bytes = incoming.iter().map(Vec::len).sum::<usize>();
+            received += bytes;
+            peak_bytes = peak_bytes.max(bytes + local_bytes);
+            peak_rows = peak_rows.max(if rank == WRITER { range.len() } else { count });
+            let prepared = (|| -> Result<_> {
+                if incoming.len() != size || !incoming[rank].is_empty() {
+                    return Err("invalid Lloyd flux routes".into());
+                }
+                if let Some(writer) = &mut witness {
+                    incoming[WRITER] = local;
+                    append_interval(sim.geometry(), &map.owner, range, &key, &incoming, writer)?;
+                } else if incoming.iter().any(|p| !p.is_empty()) {
                     return Err("unexpected Lloyd flux delivery".into());
                 }
-                return Ok(());
+                Ok(())
+            })();
+            // All ranks vote before returning an error or starting the next
+            // exchange. A failed trial drops the partial digest unpublished.
+            let balance = delivery_balance(
+                sent,
+                prepared.is_ok(),
+                if rank == WRITER { &incoming } else { &[] },
+            );
+            let totals = sweeps.sum_lloyd_delivery(balance);
+            prepared?;
+            if totals[0] != 0 {
+                return Err("a rank rejected the Lloyd flux delivery".into());
             }
-            incoming[WRITER] = local;
-            sim.staged.face_flux = join(sim.geometry(), &map.owner, &generation, &incoming)?;
-            Ok(())
-        })();
-        // Reuse the collective decode decision for the delivery check.
-        // On any error all ranks still enter exactly one integer reduction.
-        let balance = delivery_balance(
-            sent,
-            prepared.is_ok(),
-            if rank == WRITER { &incoming } else { &[] },
-        );
-        drop(incoming);
-        let totals = sweeps.sum_lloyd_delivery(balance);
-        prepared?;
-        if totals[0] != 0 {
-            return Err("a rank rejected the Lloyd flux delivery".into());
+            if totals[1..].iter().any(|&v| v != 0) {
+                return Err("Lloyd flux bytes differ from their producers".into());
+            }
         }
-        if totals[1..].iter().any(|&v| v != 0) {
-            return Err("Lloyd flux bytes differ from their producers".into());
-        }
-        let expected = (rank == WRITER).then(|| {
-            let witness = sim.derived_witness();
-            sim.staged.face_flux.clear();
-            witness
-        });
+        sim.staged.face_rows = Vec::new();
+        let expected = witness.map(RowDigest::finish);
         let packets = layout.exchange(&[WRITER], &|_| {
             Ok(receipt(
                 &generation,
@@ -600,6 +630,7 @@ impl Parent {
         let witness = agree(layout, verified)?;
         layout.agree_bytes(&witness)?;
         if let Some(p) = &mut work.profile {
+            p.close_flux_blocks = Some([total.div_ceil(FACES_PER_BLOCK), peak_rows, peak_bytes]);
             p.close_fluxes = Some([
                 own,
                 if rank == WRITER { total - own } else { 0 },
@@ -650,7 +681,12 @@ mod tests {
             .enumerate()
             .map(|(rank, p)| block(rank, &key, p.iter().copied()))
             .collect();
-        assert_eq!(join(g, &owners, &key, &blocks)?, sim.staged.face_flux);
+        let join = |key: &[u8; 32], blocks: &[Vec<u8>]| -> Result<_> {
+            let mut witness = sim.start_flux_witness();
+            append_interval(g, &owners, 0..g.faces().len(), key, blocks, &mut witness)?;
+            Ok(witness.finish())
+        };
+        assert_eq!(join(&key, &blocks)?, sim.derived_witness());
         // The middle rank is empty and must still contribute its envelope.
         let balance = |received: &[Vec<u8>]| {
             let mut total = [0; 17];
@@ -675,15 +711,15 @@ mod tests {
         changed[2] = block(2, &key, rows.into_iter());
         // Valid seal, route, order, finite values and full coverage alone
         // accept a different flux. The original producers disagree.
-        assert_ne!(join(g, &owners, &key, &changed)?, sim.staged.face_flux);
+        assert_ne!(join(&key, &changed)?, sim.derived_witness());
         assert_ne!(balance(&changed), [0; 17]);
-        assert!(join(g, &owners, &[4; 32], &blocks).is_err());
+        assert!(join(&[4; 32], &blocks).is_err());
         let mut bad = blocks.clone();
         bad.swap(0, 2);
-        assert!(join(g, &owners, &key, &bad).is_err());
+        assert!(join(&key, &bad).is_err());
         bad = blocks.clone();
         bad[0][31] ^= 4;
-        assert!(join(g, &owners, &key, &bad).is_err());
+        assert!(join(&key, &bad).is_err());
         for change in 0..6 {
             let mut rows = parts[0].clone();
             match change {
@@ -697,12 +733,55 @@ mod tests {
                 _ => rows.swap(0, 1),
             }
             bad[0] = block(0, &key, rows.into_iter());
-            assert!(join(g, &owners, &key, &bad).is_err());
+            assert!(join(&key, &bad).is_err());
         }
         let receipt = receipt(&key, &[4; 32]);
         assert_eq!(verify(&key, std::slice::from_ref(&receipt))?, [4; 32]);
         assert!(verify(&[16; 32], &[receipt]).is_err());
         assert!(verify(&key, &[]).is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn lloyd_intervals_match_dense_witness_and_reject_stale_empty_packets() -> Result<()> {
+        let mut sim = cloud(true, true)?;
+        let total = sim.geometry().faces().len();
+        assert!(total > FACES_PER_BLOCK);
+        for (i, flux) in sim.staged.face_flux.values_mut().enumerate() {
+            flux[7] = if i % 2 == 0 { -0. } else { 0. };
+        }
+        let g = sim.geometry();
+        let owners: Vec<_> = (0..g.cells().len()).map(|i| (i % 2) * 2).collect();
+        for width in [1, 37, FACES_PER_BLOCK, total] {
+            let mut witness = sim.start_flux_witness();
+            let mut prior = None;
+            for start in (0..total).step_by(width) {
+                let range = start..total.min(start + width);
+                let key = interval_key(&[37; 32], &range);
+                let mut blocks: Vec<_> = (0..3)
+                    .map(|rank| {
+                        let rows = range.clone().filter_map(|j| {
+                            let f = &g.faces()[j];
+                            (owners[f.left as usize] == rank)
+                                .then(|| (j, sim.staged.face_flux[&f.key]))
+                        });
+                        block(rank, &key, rows)
+                    })
+                    .collect();
+                append_interval(g, &owners, range.clone(), &key, &blocks, &mut witness)?;
+                let current = std::mem::take(&mut blocks[1]);
+                if let Some(stale) = prior.replace(current) {
+                    let mut trial = sim.start_flux_witness();
+                    assert!(
+                        append_interval(g, &owners, range.clone(), &key, &blocks, &mut trial)
+                            .is_err()
+                    );
+                    blocks[1] = stale;
+                    assert!(append_interval(g, &owners, range, &key, &blocks, &mut trial).is_err());
+                }
+            }
+            assert_eq!(witness.finish(), sim.derived_witness());
+        }
         Ok(())
     }
 

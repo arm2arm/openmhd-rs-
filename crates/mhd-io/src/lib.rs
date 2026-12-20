@@ -24,20 +24,44 @@ pub fn digest_rows<T>(
     rows: impl IntoIterator<Item = T>,
     mut encode: impl FnMut(&mut Encoder, T),
 ) -> [u8; 32] {
-    let mut hash = Sha256::new();
-    for piece in header {
-        hash.update(piece);
-    }
-    let mut block = Encoder::new();
+    let mut hash = RowDigest::new(header);
     for row in rows {
-        encode(&mut block, row);
-        if block.data.len() >= 16 * 1024 {
-            hash.update(&block.data);
-            block.data.clear();
+        hash.append(|w| encode(w, row));
+    }
+    hash.finish()
+}
+
+/// Incremental form of `digest_rows` for rows delivered in successive
+/// batches. Neither row boundaries nor flushes enter the hashed bytes.
+pub struct RowDigest {
+    hash: Sha256,
+    block: Encoder,
+}
+
+impl RowDigest {
+    pub fn new(header: &[&[u8]]) -> Self {
+        let mut hash = Sha256::new();
+        for piece in header {
+            hash.update(piece);
+        }
+        Self {
+            hash,
+            block: Encoder::new(),
         }
     }
-    hash.update(&block.data);
-    hash.finalize().into()
+
+    pub fn append(&mut self, encode: impl FnOnce(&mut Encoder)) {
+        encode(&mut self.block);
+        if self.block.data.len() >= 16 * 1024 {
+            self.hash.update(&self.block.data);
+            self.block.data.clear();
+        }
+    }
+
+    pub fn finish(mut self) -> [u8; 32] {
+        self.hash.update(&self.block.data);
+        self.hash.finalize().into()
+    }
 }
 
 #[derive(Default)]
