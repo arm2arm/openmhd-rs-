@@ -348,6 +348,55 @@ impl VolumeCic<'_> {
         gravity: f64,
         clock: &[u8],
     ) -> Result<(VolumeForces, super::SlabWork), String> {
+        self.with_slab_sources(layout, masses, local, point_masses, clock, |sources| {
+            let (mut forces, work) = self.mesh.slab_forces(layout, gravity, sources)?;
+            let particles = forces.split_off(super::slab_range(masses.len(), layout).len());
+            Ok((
+                VolumeForces {
+                    gas: forces,
+                    particles,
+                },
+                work,
+            ))
+        })
+    }
+
+    /// Collective binding energy in serial summation order. Gas self binding
+    /// stays in the quadratic form, and only the particle diagonal is removed.
+    /// Supply the common gas map and masses and a disjoint rank-major point
+    /// slice, as for distributed_forces. Empty ranks participate.
+    pub fn distributed_binding(
+        &self,
+        layout: &impl mhd_parallel::reduction::Reductions,
+        geometry: &ValidatedGeometry3,
+        masses: &[f64],
+        local: &[ComovingParticle],
+        gravity: f64,
+    ) -> Result<(super::SlabBinding, super::SlabWork), String> {
+        layout.agree(b"pm-slab-volume-binding-v1")?;
+        super::slabs::joined(
+            layout,
+            self.validate(geometry, masses).map_err(|e| e.to_string()),
+        )?;
+        self.with_slab_sources(
+            layout,
+            masses,
+            local,
+            local.iter().map(ComovingParticle::mass),
+            &[],
+            |sources| self.mesh.slab_binding(layout, gravity, sources),
+        )
+    }
+
+    fn with_slab_sources<T>(
+        &self,
+        layout: &impl mhd_parallel::reduction::Reductions,
+        masses: &[f64],
+        local: &[ComovingParticle],
+        point_masses: impl ExactSizeIterator<Item = f64>,
+        clock: &[u8],
+        apply: impl FnOnce(super::slabs::Sources<'_>) -> Result<T, String>,
+    ) -> Result<T, String> {
         use super::slabs::{Sources, joined, slab_range};
         debug_assert_eq!(point_masses.len(), local.len());
         let mut header = mhd_io::Encoder::new();
@@ -397,15 +446,7 @@ impl VolumeCic<'_> {
             transfer,
             volume: Some(volume),
         };
-        let (mut forces, work) = self.mesh.slab_forces(layout, gravity, sources)?;
-        let particles = forces.split_off(gas.len());
-        Ok((
-            VolumeForces {
-                gas: forces,
-                particles,
-            },
-            work,
-        ))
+        apply(sources)
     }
 
     fn gather(
