@@ -100,9 +100,17 @@ binds both replays to the same 41 input files. Each system used one
 core and 2 GiB. Both nnewl2 and REANA reproduced all 78 scores and
 rejected all 14 altered records.
 
-Use Python 3.10 or later with NumPy from the repository root.
+Use Python 3.10 or later with NumPy. The archive verifies the exact
+source of its geometry helper. Later revisions changed that helper.
+From the repository root, extract the reviewed tree into a fresh
+directory so that all input hashes can be checked together. The
+commands leave the current checkout untouched.
 
 ```sh
+set -eu
+snapshot=$(mktemp -d)
+git archive 133d538b2e7d57fec4410673f9a8e2d04cc0bf43 | tar -xf - -C "$snapshot"
+cd "$snapshot"
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 python3 -B benchmarks/m4/drift-steps/scale/review_vortex.py
 python3 -B benchmarks/m4/drift-steps/scale/test_vortex.py -v
