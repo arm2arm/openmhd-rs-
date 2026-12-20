@@ -430,8 +430,12 @@ labelled AI reviews; human peer review and author confirmation are not claimed.
 
 ## Citation
 
-Please [cite OpenMHD-RS](CITATION.cff) with the release tag or full commit
-used for your results.
+OpenMHD-RS code is available under the [MIT license](LICENSE).
+See [third-party notices](THIRD_PARTY.md) for dependencies and reference data.
+
+To cite the software, use [CITATION.cff](CITATION.cff) or
+[the BibTeX entry](CITATION.bib). Include the release tag or full
+commit hash and link the benchmark configuration used for your results.
 
 [Dr. Arman Khalatyan](https://www.aip.de/en/members/arman-khalatyan/),
 Leibniz Institute for Astrophysics Potsdam (AIP), and the OpenMHD-RS contributors.
