@@ -33,3 +33,63 @@ global sign predicted correctly before considering a proxy-driven
 correction. Zero is inconclusive. Reject the model on any miss.
 Do not change its sign or tune a coefficient after inspection.
 Keep the original accuracy, order and divergence requirements.
+
+## Result
+
+**Rejected.** All four volume cosines were positive. The predictor
+gave the correct sign in just three of six comparisons. It assigned
+a positive slope to every direction, including both successful
+reference-assisted controls. It would have rejected the two
+directions that demonstrate feasibility.
+
+| Potential | Mesh | Volume cosine | Direction | Predicted L1 slope | Measured L1 slope |
+| --- | --- | ---: | --- | ---: | ---: |
+| xy | 8³ | 0.1970 | Screened | +0.004484 | −0.000747 |
+| xy | 16³ | 0.5061 | Screened | +0.008175 | +0.003026 |
+| xy | 16³ | 0.5061 | With reference | +0.003547 | −0.004883 |
+| xyz | 8³ | 0.4814 | Screened | +0.002260 | +0.000031 |
+| xyz | 16³ | 0.5883 | Screened | +0.002203 | +0.000667 |
+| xyz | 16³ | 0.5883 | With reference | +0.000845 | −0.001414 |
+
+The cosine weights the largest magnetic errors heavily. The vector
+L1 derivative weights each nonzero error by its direction and the
+cell volume. The regional data explain why the aggregate alignment
+is insufficient. At 8³ the error estimate in cells adjacent to
+nonzero samples has cosines −0.619 and −0.449. At 16³ the two cosines
+are positive but the predictor misses the beneficial sign of the
+reference-assisted direction in **every** region. These are local
+derivatives at the cubic field. The initial slope for xy at 8³ is
+negative even though the full screened correction is harmful.
+
+## Evidence and replay
+
+[Raw signed responses](predictions.tar.gz) · [Verification](verification.json)
+
+Protocol `4004b25f` preceded the computations at `adfd8f43`. On nnewl2
+job 7559 passed all 27 controls, including centre exclusion, periodic
+image equivalence, rank rejection and a zero-error derivative.
+Array 7560 ran one CPU per case, two concurrent, 4 GiB each. Time
+was 1.65–1.66 seconds at 8³ and 8.63–8.66 seconds at 16³. All
+44–84 neighbour fits reproduced the cubic moments to 1.12e−14.
+The largest scaled native operator discrepancy was below 2.49e−15.
+Job 7561 checked the input words and all recorded signs after all
+four jobs closed. The new calculation reads no target during the
+prediction. No corrected field was promoted or advanced.
+
+Use the [screen environment](README.md#evidence-and-replay) and run
+
+```sh
+python3 -B "$s/test_prediction.py" -v
+python3 -B "$s/score_prediction.py" "$s/predictions.tar.gz" > scored.json
+cmp scored.json "$s/verification.json"
+```
+
+For each of the four independent cases in a fresh directory, use
+
+```sh
+python3 -B "$s/predict.py" "$program" "$family" "$N" "$family-n$N"
+```
+
+Use the same native binary as the screen. Retain the four
+`result.json` and `prediction.bin` pairs with their directory names
+and pass that archive to `score_prediction.py`.

@@ -76,8 +76,9 @@ Its minima are +0.016759 and +0.025089 for xy and +0.001602 and
 +0.002015 for xyz, in cell and arithmetic order. No common damping
 factor on these directions reverses any of those four increases.
 The limited response is nonlinear. A different direction would need
-a new test. A useful next diagnostic is whether the error near the
-sample boundary can be predicted from held-out potential samples.
+a new test. The [held-out potential test](PREDICTION.md#result) predicted the
+correct direction in only three of six comparisons. It rules out
+using that estimate alone to guide the next correction.
 
 ## Evidence and replay
 
