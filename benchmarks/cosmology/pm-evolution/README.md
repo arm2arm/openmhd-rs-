@@ -89,3 +89,14 @@ snapshot, index, motion, rank and work checks as above. Count the steps
 from restart. A failed check stops the experiment. These two intervals
 have different lengths and include I/O, so their times cannot measure
 strong scaling.
+
+## Matched rank-count measurements
+
+If the two-node restart passes, repeat exactly its input, four-step
+interval, two outputs and comparison on a single 48-core node at 16,
+32 and 48 ranks with one worker each. Keep the two-node reference and
+reuse its verified single-process files. Require the same output digests,
+count and byte checks, work totals, requested rank layout and memory
+measurements for each launch. Stop on any failure. A single elapsed time
+per layout includes MPI launch, reads and writes. The measurements can
+guide pilot selection but cannot establish production scaling.

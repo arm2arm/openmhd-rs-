@@ -1,4 +1,4 @@
-"""One-step 128³ CIC comparison. Run under Slurm after check_mpi.py passes."""
+"""128³ CIC comparison and optional four-step restart. Run under Slurm after check_mpi.py passes."""
 import csv
 import hashlib
 import json
@@ -15,6 +15,11 @@ SIDE = 256
 START, END = 0.015625, 0.0156875
 IC = "47bf5ff4615bc96c91deba8f7d54ba794fc0b49187660829ed0c3f8a43969aca"
 INITIAL = "618a25421bb060f34b73902ea642f1feb3249a75b8ee2cdcbe295d006ffc88ff"
+
+STEPS = 1
+if os.environ.get("PM_RESUME") == "1":
+    START, END, STEPS = 0.0156875, 0.016, 4
+    IC = INITIAL = "76f7a61c2e8db3971ff05a56f0632b3bdfcbc9da17e8e8d355c2a6925678c735"
 
 
 def require(ok, message):
@@ -91,7 +96,7 @@ def metrics(label):
             r, n, steps, nodes, lines, a = work[0]
             rr, size, workers, received, elapsed = done[0]
             require(rank == int(r) == int(rr) and int(size) == ranks and
-                    int(workers) == row["workers"] and int(steps) == 1 and float(a) == END,
+                    int(workers) == row["workers"] and int(steps) == STEPS and float(a) == END,
                     "inconsistent timestep or layout")
             row.update(particles=int(n), nodes=int(nodes), fft_lines=int(lines),
                        received_bytes=int(received), solver_s=float(elapsed))
@@ -99,6 +104,9 @@ def metrics(label):
     require(len({t["node"] for t in tasks}) == job["nodes"], "node count")
     if label == "mpi":
         require(ranks >= 2, "MPI needs multiple ranks")
+        if STEPS == 4:
+            require(ranks == 16 and job["nodes"] == 2 and
+                    all(t["workers"] == 1 for t in tasks), "restart layout")
         for key, value in [("particles", N), ("nodes", SIDE**3), ("fft_lines", 12*SIDE**2)]:
             require(sum(t[key] for t in tasks) == value, key)
     job["tasks"] = tasks
@@ -115,7 +123,7 @@ def compare():
     state = []
     for i, a in enumerate((START, END)):
         idx, scale, z, step = rows[1+i]
-        require(int(idx) == int(step) == i and float(scale) == a and float(z) == 1/a - 1,
+        require(int(idx) == i and int(step) == i * STEPS and float(scale) == a and float(z) == 1/a - 1,
                 f"epoch {i}")
         name = f"particles-{i:04d}.csv"
         left, right = (d / name for d in dirs)
@@ -127,7 +135,7 @@ def compare():
                 require(buf == p.read(1 << 20), f"snapshot {i} bytes")
                 if not buf:
                     break
-        state.append(dict(a=a, step=i, particles=N, bytes=left.stat().st_size, sha256=digest))
+        state.append(dict(a=a, step=i * STEPS, particles=N, bytes=left.stat().st_size, sha256=digest))
     require(state[0]["sha256"] == INITIAL and state[1]["sha256"] != INITIAL,
             "initial state or motion")
     write(Path("result.json"), dict(
