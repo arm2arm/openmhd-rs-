@@ -137,6 +137,8 @@ Which part of an optimization reduced elapsed time? We used two fixed-layout exp
 * At [f01c45d](../../tests/reference/m3_swept_cover/f01c45d557/rounds.json), S shares face metrics. M adds [owner-limited magnetic slopes](../../benchmarks/m3/owner-slopes/README.md), reuses fits at an unchanged geometry and bounds the work to update moving samples. T adds a [tighter distance bound](../../benchmarks/m3/swept-cover/README.md) for the trajectory search. We ran each permutation of S, M and T once per layout. Each mode occupied each position twice.
 * At [7ddb26b](../../tests/reference/m3_trajectory_halo/7ddb26ba78/rounds.json), T retains the complete trajectory index. H exchanges trajectories near each rank’s cells. Each mode ran first in three of six pairs per layout.
 
+In the archived 8³ restart with eight ranks, the vector potential required [25,046 of 25,088 possible remote rows](MAGNETIC_LOCALITY.md) across four closes and three reopenings. The cleaning scalar required 90.51% of its full exchange and the physical field required 81.84%. At this resolution, reducing the storage for a delivery list can leave nearly all of the vector-potential traffic in place.
+
 Each row compares modes within one allocation. We report the median of six maximum-rank advance times per mode, including rebalancing and excluding startup, checkpoint loading and file output. The paired change is the median of the six within-round percentage changes. It can differ from the ratio of the two medians. The last column counts rounds in which the second mode finished sooner.
 
 | MPI × workers | Modes | First mode (s) | Second mode (s) | Paired change | Shorter rounds |
