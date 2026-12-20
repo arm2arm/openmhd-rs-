@@ -2,13 +2,15 @@
 
 import hashlib
 from itertools import product
+import json
 import math
+from pathlib import Path
 import struct
 import unittest
 
 from opening_divergence import (
     AMPLITUDE, K, LIMIT, OPERATORS, bounds, check_cells, divergence, dot,
-    fields, limited_offset, mean, rms,
+    fields, limited_offset, mean, report, rms,
 )
 
 
@@ -82,6 +84,50 @@ class OpeningControls(unittest.TestCase):
         signed["face_limited"].reverse()
         with self.assertRaisesRegex(ValueError, "signed divergence"):
             check_cells(raw, record, field, field, signed)
+
+
+class OpeningArchive(unittest.TestCase):
+    def compare(self, saved, fresh):
+        if isinstance(saved, dict):
+            self.assertEqual(set(saved), set(fresh))
+            for name in saved:
+                self.compare(saved[name], fresh[name])
+        elif isinstance(saved, list):
+            self.assertEqual(len(saved), len(fresh))
+            for a, b in zip(saved, fresh):
+                self.compare(a, b)
+        elif isinstance(saved, float):
+            self.assertAlmostEqual(saved, fresh, delta=LIMIT)
+        else:
+            self.assertEqual(saved, fresh)
+
+    def test_pilots_and_bounds(self):
+        root = Path(__file__).resolve().parents[3] / "tests/reference/m2c_oblique_wave"
+        raw = (root / "opening-divergence-20261220/diagnosis.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         "55ceb28faa0dc2eed94641368285dea6687c2584cbebec6c872e4398dd8d47d3")
+        saved = json.loads(raw)
+        # CI needs only the two original summaries. Signed native rows are
+        # independently replayed by the full command in the archive README.
+        signed = saved.pop("max_cell_errors")
+        self.assertEqual(set(signed), set(OPERATORS))
+        self.assertTrue(all(0 <= v <= LIMIT for v in signed.values()))
+        fresh = report()
+        self.assertIsNone(fresh.pop("max_cell_errors"))
+        self.compare(saved, fresh)
+        for row in fresh["grids"]:
+            compact = row["methods"]["compact"]
+            wide = row["methods"]["projected"]
+            for op in OPERATORS:
+                self.assertLess(compact["divergence_rms"][op]["difference"],
+                                wide["divergence_rms"][op]["difference"])
+            if row["n"] < 64:
+                self.assertGreater(row["bounds"]["min_L1_bound_over_amplitude"],
+                                   compact["L1_over_amplitude"])
+                self.assertGreater(row["bounds"]["min_face_mean_bound_at_compact_L1"],
+                                   wide["divergence_rms"]["face_mean"]["raw"])
+            else:
+                self.assertLess(row["bounds"]["min_rms_over_amplitude"], compact["L1_over_amplitude"])
 
 
 if __name__ == "__main__":
