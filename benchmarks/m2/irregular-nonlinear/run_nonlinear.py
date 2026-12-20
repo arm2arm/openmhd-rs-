@@ -36,9 +36,9 @@ def check_field(ops, problem, b, q):
                 active_ratios=int(np.sum((active.alpha > 0) & (active.alpha < 1))))
 
 
-def run(program, family):
+def run(program, family, *, model=Nonlinear):
     caps, case, mesh, cov, cubic, control, ref, target, ops, _ = setup(family)
-    problem = Nonlinear(ops, cubic["field"], target["average"] + BACKGROUND, [caps[k] for k in DIVERGENCES])
+    problem = model(ops, cubic["field"], target["average"] + BACKGROUND, [caps[k] for k in DIVERGENCES])
     v = ops.v / math.fsum(ops.v)
     Path("curl-profiles").symlink_to(program)
     checks = dict(maps=problem.audit(ops), volume_adjoints=ops.check_adjoint(ops.limiter(problem.initial)))
