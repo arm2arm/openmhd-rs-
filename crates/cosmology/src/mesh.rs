@@ -18,7 +18,7 @@ use std::{f64::consts::PI, sync::Arc};
 pub use volume::{
     CicAnchor, CicBalance, CicOrigin, CicWindow, FaceMomentum, HeldVolumeKicks, RemapReport,
     SlabKicks, VolumeCic, VolumeEnergy, VolumeForces, VolumeInteractions, VolumeKick,
-    VolumeKickBins,
+    VolumeKickBins, VolumeShort,
 };
 
 // Transpose eight neighbouring lines at a time for contiguous grid access.

@@ -16,7 +16,7 @@ pub(super) struct Bounds {
     pub count: usize,
 }
 
-fn faces(
+pub(super) fn faces(
     geometry: &ValidatedGeometry3,
     i: usize,
 ) -> Result<impl Iterator<Item = OrientedFace3<'_>>, Error> {
