@@ -48,3 +48,14 @@ W92, W96 and W104 decompressed JSON history byte for byte with the
 corresponding part of the new history. All 624 earlier reviews matched.
 The [interrupted W95 attempt](../b01-gauge-w96-20261220/README.md#restart-after-w94)
 remains excluded.
+
+## Elapsed time
+
+On the committed archive at `38578f12`, Slurm job 7556 passed all 36
+tests, checked the seven histories on both interpreters and reproduced
+the W108 plot byte for byte. Job 7555 measured elapsed time on one CPU
+with 2 GiB and Python 3.12.16. It ran one process per history in order
+W52, W84, W88, W96, W104, W92, W108, then one `--check-prefixes` process.
+The seven separate checks took 67.65 s in total. The combined check
+took 14.36 s, including the additional byte comparisons. This single
+measurement includes process startup and excludes tests and plotting.
