@@ -105,7 +105,7 @@ impl ScreenedCurl {
         indices: Option<&[usize]>,
     ) -> Result<Self> {
         let mesh = op.mesh();
-        let volumes: Vec<_> = mesh.cells().iter().map(|c| c.volume).collect();
+        let volumes: Vec<_> = mesh.cell_metrics().map(|c| c.volume).collect();
         if indices.is_some_and(|ids| {
             ids.windows(2).any(|p| p[0] >= p[1]) || ids.last().is_some_and(|&i| i >= volumes.len())
         }) {

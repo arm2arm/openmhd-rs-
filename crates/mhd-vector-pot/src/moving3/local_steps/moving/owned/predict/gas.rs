@@ -158,8 +158,8 @@ impl Fold<'_> {
         rows: &HaloRows<12>,
         range: Range<usize>,
     ) -> Result<Vec<VelocitySample3>> {
-        let cells = self.epoch.magnetic.samples().mesh().cells();
-        if range.end > cells.len() || rows.len() != range.len() {
+        let mesh = self.epoch.magnetic.samples().mesh();
+        if range.end > mesh.cell_count() || rows.len() != range.len() {
             return Err("incomplete moving reductions".into());
         }
         let mut samples = Vec::with_capacity(rows.len());
@@ -173,7 +173,7 @@ impl Fold<'_> {
             {
                 return Err("invalid moving reduction row".into());
             }
-            let c = &cells[i];
+            let c = mesh.cell_at(i);
             samples.push(VelocitySample3 {
                 id: c.id,
                 position: c.centroid,

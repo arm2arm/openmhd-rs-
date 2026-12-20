@@ -121,8 +121,7 @@ impl Row {
                 |(k, (sample, &owner))| {
                     self.images.get(k) == Some(sample.key.image)
                         && mesh
-                            .cells()
-                            .get(owner)
+                            .get_cell(owner)
                             .is_some_and(|c| c.id == sample.key.owner)
                 },
             )
@@ -165,7 +164,7 @@ impl StencilKeys3 {
         totals
     }
     pub(crate) fn matches(&self, next: &SharedFaceCurl3, smooth: bool) -> bool {
-        if self.rows.len() != next.mesh.cells().len() {
+        if self.rows.len() != next.mesh.cell_count() {
             return false;
         }
         if let Some(cut) = &next.cut {
@@ -178,7 +177,7 @@ impl StencilKeys3 {
                 .rows
                 .iter()
                 .zip(next.fits.iter())
-                .zip(next.mesh.cells())
+                .zip(next.mesh.cell_metrics())
                 .enumerate()
                 .all(|(i, ((row, fit), cell))| {
                     row.center == cell.id
@@ -198,12 +197,12 @@ impl SharedFaceCurl3 {
 
     pub(crate) fn window_keys(&self, first_ring: bool) -> Result<Arc<StencilKeys3>, FitError3> {
         let fits = self.full_fits()?;
-        if fits.len() != self.mesh.cells().len() {
+        if fits.len() != self.mesh.cell_count() {
             return Err(FitError3::InvalidSample);
         }
         let rows = fits
             .iter()
-            .zip(self.mesh.cells())
+            .zip(self.mesh.cell_metrics())
             .enumerate()
             .map(|(i, (fit, cell))| {
                 let mut row = Row {
@@ -306,7 +305,7 @@ impl SharedFaceCurl3 {
         owner_columns: bool,
         owner_slopes: bool,
     ) -> Result<Self, FitError3> {
-        let n = mesh.cells().len();
+        let n = mesh.cell_count();
         let bad =
             |v: &[usize]| v.windows(2).any(|p| p[0] >= p[1]) || v.last().is_some_and(|&i| i >= n);
         if bad(ids)
@@ -321,8 +320,7 @@ impl SharedFaceCurl3 {
             || mesh.domain().boundary != Boundary3::Periodic
             || geometry.faces().len() != mesh.face_count()
             || !mesh
-                .cells()
-                .iter()
+                .cell_metrics()
                 .zip(parent.rows.iter())
                 .all(|(a, b)| a.id == b.center)
         {

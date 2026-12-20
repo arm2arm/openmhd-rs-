@@ -136,7 +136,7 @@ impl SharedFaceCurl3 {
             },
         )?;
         for (v, &i) in field.iter_mut().zip(&cut.targets) {
-            *v = v.map(|x| x / self.mesh.cells()[i].volume);
+            *v = v.map(|x| x / self.mesh.cell_at(i).volume);
         }
         if !finite(&field) {
             return Err(FitError3::NonFinite);
