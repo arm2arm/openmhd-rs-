@@ -16,6 +16,20 @@ The figure shows the fraction **avoided**. The table gives rows **received**, wi
 
 For $N$ cells and $P$ ranks, a full exchange transfers $N(P-1)$ remote rows because each cell has one owner. We count a row once at each remote receiver. A vector-potential or magnetic-field row has three components and a cleaning-scalar row has one. The percentages describe rows within a channel. They exclude local copies, identifiers, packet headers, MPI overhead, the intermediate ticks and any additional messages in other stages.
 
+## Which requests added physical-field rows?
+
+| Cells | MPI × workers | Gas stencil | Extra review | Extra writer | Total received | Full exchange |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 4³ | 4 × 2 | 1,344 | 0 | 0 | 1,344 | 1,344 |
+| 8³ | 4 × 2 | 9,996 | 68 | 72 | 10,136 | 10,752 |
+| 8³ | 8 × 1 | 20,069 | 148 | 316 | 20,533 | 25,088 |
+
+At each receiver let $O$ count owned cells, $G$ count the gas stencil including those cells, $U$ count its union with the ordered review, and $F$ count the available field rows including local rows. The increments follow the [request order](https://github.com/arm2arm/openmhd-rs-/blob/7ddb26ba785531965d4789feb758f50be80bec04/crates/mhd-vector-pot/src/moving3/local_steps/moving/owned/predict/synchronized.rs#L185-L194). The gas stencil needs $G-O$ imports. The review adds $U-G$ and the writer adds $F-U$. A row requested by all three enters the first count only. At a reopening $U=F=G$. At a close only rank zero completes the field.
+
+For example, at the first close on eight ranks, rank zero owned 48 cells and needed a gas stencil of 432 cells. Of the 64 cells under review, 63 already belonged to that stencil. Completing the field of 512 cells therefore added 79 rows after the review. The same writer needed just the 384 gas imports at the next reopening.
+
+Removing the writer's incremental field requests alone would leave 20,217 imports in this run. This calculation holds the stencil and review fixed. It makes no prediction about synchronization delays or the cost of writing a checkpoint.
+
 ## Which records were counted?
 
 The [archived REANA campaign](../../tests/reference/m3_trajectory_halo/7ddb26ba78/mpich.zip) at [7ddb26ba78](https://github.com/arm2arm/openmhd-rs-/commit/7ddb26ba785531965d4789feb758f50be80bec04) resumed a two-rank checkpoint with pending updates. In the 14-tick continuation we counted closes at ticks 2, 6, 10 and 14 and reopenings at ticks 3, 7 and 11. The numerator sums each channel's receive counts across all ranks and all seven calls. The denominator is $7N(P-1)$. The two trajectory search modes agreed rank by rank, so the table reports one continuation per layout. These data come from the coupled reference cases, separate from the 60 timing trials.

@@ -1,10 +1,22 @@
 """Magnetic rows imported at the ends of the archived moving-mesh windows."""
 import argparse
+from typing import NamedTuple
+
 from rounds import HERE, halo, replay, require, sha
 
 TICKS = (2, 3, 6, 7, 10, 11, 14)
 LABELS = ("AVECTOR", "CLEANING", "FIELDCUT")
 FIGURE = HERE / "magnetic-rows.svg"
+
+
+class Delivery(NamedTuple):
+    owned: int
+    incoming: tuple[int, ...]
+    outgoing: tuple[int, ...]
+    # Incremental requests, in the order used to build the sample set.
+    gas: int
+    review: int
+    writer: int
 
 
 def deliveries(ranks, n, size):
@@ -25,7 +37,7 @@ def deliveries(ranks, n, size):
             cells, own, gas, vector, scalar, slopes, donors = history[t, "INPUTS"]
             require(cells == n**3 and 0 <= own <= gas <= scalar <= vector <= cells and
                     own <= donors <= slopes <= vector, "sample sets")
-            field = gas
+            union = field = gas
             if t in TICKS[::2]:
                 total, local, halo_size, review, union, saved = history[t, "CLOSEGAS"]
                 require((total,local,halo_size,saved) == (cells,own,gas,own) and
@@ -41,23 +53,52 @@ def deliveries(ranks, n, size):
                         0 <= sent <= (size-1)*own, "local or imported rows")
                 incoming.append(received)
                 outgoing.append(sent)
-            values.append((own,tuple(incoming),tuple(outgoing)))
+            increments = (gas - own, union - gas, field - union)
+            require(min(increments) >= 0 and sum(increments) == incoming[2], "field requests")
+            values.append(Delivery(own, tuple(incoming), tuple(outgoing), *increments))
         result.append(values)
     for tick in zip(*result, strict=True):
-        own, incoming, outgoing = zip(*tick, strict=True)
-        require(sum(own) == n**3, "global ownership")
-        require([sum(c) for c in zip(*incoming, strict=True)] ==
-                [sum(c) for c in zip(*outgoing, strict=True)], "peer totals")
+        require(sum(row.owned for row in tick) == n**3, "global ownership")
+        for i in range(len(LABELS)):
+            require(sum(row.incoming[i] for row in tick) ==
+                    sum(row.outgoing[i] for row in tick), "peer totals")
     return result
 
 
-def summarize(cases):
+def paired(cases):
     for n, size, suffix in ((4,4,"4"), (8,4,"8"), (8,8,"8r8")):
         control, run = [deliveries(cases[mode+suffix]["ranks"], n, size)
                         for mode in ("control", "restart")]
         require(control == run, "trajectory search changed the magnetic requests")
-        counts = tuple(sum(row[1][k] for rank in run for row in rank) for k in range(3))
-        yield n, size, len(TICKS)*n**3*(size-1), counts
+        yield n, size, len(TICKS)*n**3*(size-1), [row for rank in run for row in rank]
+
+
+def summarize(cases):
+    for n, size, total, rows in paired(cases):
+        yield n, size, total, tuple(sum(r.incoming[k] for r in rows) for k in range(len(LABELS)))
+
+
+def requests(cases):
+    """Incremental physical-field deliveries. Count overlapping requests once."""
+    for n, size, total, rows in paired(cases):
+        yield (n, size, sum(r.gas for r in rows), sum(r.review for r in rows),
+               sum(r.writer for r in rows), sum(r.incoming[2] for r in rows), total)
+
+
+def field_table(results):
+    yield "| Cells | MPI × workers | Gas stencil | Extra review | Extra writer | Total received | Full exchange |"
+    yield "| --- | --- | ---: | ---: | ---: | ---: | ---: |"
+    for n, size, *counts in results:
+        shown = " | ".join(f"{count:,}" for count in counts)
+        yield f"| {n}³ | {size} × {8//size} | {shown} |"
+
+
+def field_finding(row):
+    n, size, gas, review, writer, received, _ = row
+    return (f"On {size} ranks at {n}³, the gas stencil accounted for {gas:,} of "
+            f"{received:,} remote magnetic-field rows ({100*gas/received:.2f}%). "
+            f"The ordered review added {review:,} rows and the writer added "
+            f"{writer:,} ({100*writer/received:.2f}% of the total).")
 
 
 def archive():
@@ -120,3 +161,6 @@ if __name__ == "__main__":
     if args.write_figure:
         FIGURE.write_text(plot(data), encoding="utf-8")
     print(*table(data), sep="\n")
+    counts = list(requests(doc["cases"]))
+    print(*field_table(counts), sep="\n")
+    print(field_finding(counts[-1]))
