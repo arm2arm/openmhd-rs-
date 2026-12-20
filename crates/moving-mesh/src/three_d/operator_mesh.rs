@@ -9,7 +9,9 @@ mod surfaces;
 pub use surfaces::FaceEndpoints3;
 use surfaces::Surfaces;
 
-type Adjacency = Vec<Vec<(usize, bool)>>;
+mod adjacency;
+use adjacency::{Adjacency, add_side, check_surface};
+type Rows = Vec<Vec<(usize, bool)>>;
 type RingReader<'a> = dyn Fn(usize, &mut Vec<(usize, bool)>) -> Result<(), FitError3> + 'a;
 
 mod metric;
@@ -37,7 +39,7 @@ pub struct OperatorMesh3 {
     cells: Vec<OperatorCell3>,
     faces: Surfaces,
     adjacent: Adjacency,
-    restored: OnceLock<Adjacency>,
+    restored: OnceLock<Rows>,
     // Independent side counts from metric closure on a restricted build.
     degrees: Vec<u32>,
 }
@@ -58,14 +60,14 @@ fn image_sum(a: Image3, b: Image3) -> Result<Image3, FitError3> {
 }
 impl OperatorMesh3 {
     pub fn from_validated(g: &ValidatedGeometry3) -> Result<Self, FitError3> {
-        Self::validated(g, None, None)
+        Self::validated(g, None, None, None)
     }
 
     /// Check every surface and closure, but allocate cell-to-face rows
     /// only for this rank's transport stencil. Off-cut queries through
     /// incidences() still recover a complete view on demand.
     pub fn from_validated_for(g: &ValidatedGeometry3, keep: &[bool]) -> Result<Self, FitError3> {
-        Self::validated(g, Some(keep), None)
+        Self::validated(g, Some(keep), None, None)
     }
 
     /// Retain the moving geometry's immutable catalogue instead of allocating
@@ -80,6 +82,23 @@ impl OperatorMesh3 {
             support.geometry(),
             Some(keep),
             Some(Surfaces::shared(Arc::clone(support), audit)),
+            None,
+        )
+    }
+
+    /// Validate one complete ordered fan at a time and retain only the
+    /// transport cut. The reader resolves periodic neighbours against the
+    /// current geometry, even for cells outside this rank's cut.
+    pub fn from_supported_rings(
+        support: &Arc<SupportedGeometry3>,
+        keep: &[bool],
+        read: impl Fn(usize, &mut Vec<(usize, bool)>) -> Result<(), FitError3>,
+    ) -> Result<Self, FitError3> {
+        Self::validated(
+            support.geometry(),
+            Some(keep),
+            Some(Surfaces::shared(Arc::clone(support), false)),
+            Some(&read),
         )
     }
 
@@ -92,6 +111,7 @@ impl OperatorMesh3 {
         g: &ValidatedGeometry3,
         keep: Option<&[bool]>,
         view: Option<Surfaces>,
+        read: Option<&RingReader<'_>>,
     ) -> Result<Self, FitError3> {
         if keep.is_some_and(|keep| {
             keep.len() != g.cells().len()
@@ -117,7 +137,7 @@ impl OperatorMesh3 {
                     .collect(),
             )
         });
-        Self::assemble(g.domain(), cells, faces, keep)
+        Self::assemble(g.domain(), cells, faces, keep, read)
     }
     /// A shared-face metric view, including checked incidence and closure.
     /// Imported metrics need their own geometric provenance.
@@ -126,13 +146,14 @@ impl OperatorMesh3 {
         cells: Vec<OperatorCell3>,
         faces: Vec<OperatorFace3>,
     ) -> Result<Self, FitError3> {
-        Self::assemble(domain, cells, Surfaces::Stored(faces), None)
+        Self::assemble(domain, cells, Surfaces::Stored(faces), None, None)
     }
     fn assemble(
         domain: Domain3,
         cells: Vec<OperatorCell3>,
         faces: Surfaces,
         keep: Option<&[bool]>,
+        read: Option<&RingReader<'_>>,
     ) -> Result<Self, FitError3> {
         let good = |v: Vec3| v.into_iter().all(f64::is_finite);
         if !good(domain.anchor)
@@ -147,8 +168,7 @@ impl OperatorMesh3 {
         }
         let n = cells.len();
         let mut degrees = Vec::new();
-        let mut adjacent = vec![Vec::new(); n];
-        if let Some(keep) = keep {
+        if keep.is_some() {
             degrees = vec![0u32; n];
             for j in 0..faces.len() {
                 let f = faces.endpoints(j);
@@ -157,57 +177,15 @@ impl OperatorMesh3 {
                     *count = count.checked_add(1).ok_or(FitError3::SampleLimit)?;
                 }
             }
-            for ((row, &count), &selected) in adjacent.iter_mut().zip(&degrees).zip(keep) {
-                if count < 4 {
-                    return Err(FitError3::InvalidSample);
-                }
-                if selected {
-                    row.reserve_exact(count as usize);
-                }
-            }
-        }
-        let mut closure = vec![[0.; 3]; n];
-        let mut areas = vec![0.; n];
-        for k in 0..faces.len() {
-            let f = faces.metric(k);
-            let n2: f64 = f.normal.iter().map(|x| x * x).sum();
-            if f.left >= n
-                || f.right.is_some_and(|r| r >= n)
-                || !good(f.normal)
-                || !good(f.centroid)
-                || !f.area.is_finite()
-                || f.area <= 0.
-                || (n2 - 1.).abs() > 2e-10
-                || f.right == Some(f.left) && f.right_image == Image3::ZERO
-                || f.right.is_none() && domain.boundary == Boundary3::Periodic
-                || domain.boundary == Boundary3::Bounded && f.right_image != Image3::ZERO
-            {
+            if degrees.iter().any(|&count| count < 4) {
                 return Err(FitError3::InvalidSample);
             }
-            for (i, forward) in [(Some(f.left), true), (f.right, false)] {
-                if let Some(i) = i {
-                    if keep.is_none_or(|m| m[i]) {
-                        adjacent[i].push((k, forward));
-                    }
-                    areas[i] += f.area;
-                    for (v, &normal) in closure[i].iter_mut().zip(&f.normal) {
-                        *v += if forward {
-                            f.area * normal
-                        } else {
-                            -f.area * normal
-                        };
-                    }
-                }
-            }
         }
-        if (keep.is_none() && adjacent.iter().any(|r| r.len() < 4))
-            || closure
-                .iter()
-                .zip(areas)
-                .any(|(v, area)| v.iter().any(|x| x.abs() > 1e-9 * area))
-        {
-            return Err(FitError3::InvalidSample);
-        }
+        let adjacent = if let (Some(keep), Some(read)) = (keep, read) {
+            Adjacency::packed(&faces, keep, &degrees, read)?
+        } else {
+            Self::assemble_rows(domain, n, &faces, keep, &degrees)?
+        };
         let v: f64 = cells.iter().map(|c| c.volume).sum();
         let box_v: f64 = domain.width.iter().product();
         if !box_v.is_finite() || (v - box_v).abs() > 1e-9 * box_v {
@@ -221,6 +199,46 @@ impl OperatorMesh3 {
             restored: OnceLock::new(),
             degrees,
         })
+    }
+
+    fn assemble_rows(
+        domain: Domain3,
+        n: usize,
+        faces: &Surfaces,
+        keep: Option<&[bool]>,
+        degrees: &[u32],
+    ) -> Result<Adjacency, FitError3> {
+        let mut adjacent = vec![Vec::new(); n];
+        if let Some(keep) = keep {
+            for ((row, &count), &selected) in adjacent.iter_mut().zip(degrees).zip(keep) {
+                if selected {
+                    row.reserve_exact(count as usize);
+                }
+            }
+        }
+        let mut closure = vec![[0.; 3]; n];
+        let mut areas = vec![0.; n];
+        for k in 0..faces.len() {
+            let f = faces.metric(k);
+            check_surface(&f, n, domain.boundary)?;
+            for (i, forward) in [(Some(f.left), true), (f.right, false)] {
+                if let Some(i) = i {
+                    if keep.is_none_or(|m| m[i]) {
+                        adjacent[i].push((k, forward));
+                    }
+                    add_side(&f, forward, &mut closure[i], &mut areas[i]);
+                }
+            }
+        }
+        if (keep.is_none() && adjacent.iter().any(|r| r.len() < 4))
+            || closure
+                .iter()
+                .zip(areas)
+                .any(|(v, area)| v.iter().any(|x| x.abs() > 1e-9 * area))
+        {
+            return Err(FitError3::InvalidSample);
+        }
+        Ok(Adjacency::Dense(adjacent))
     }
     pub fn domain(&self) -> Domain3 {
         self.domain
@@ -257,10 +275,13 @@ impl OperatorMesh3 {
     /// complete. If an independent consumer requests a discarded row, one
     /// ordered face pass recovers all missing rows, even under Rayon.
     pub fn retain_incidences(&mut self, keep: &[bool]) -> Result<(), FitError3> {
-        if keep.len() != self.cells.len() || self.adjacent.iter().any(Vec::is_empty) {
+        let Adjacency::Dense(adjacent) = &mut self.adjacent else {
+            return Err(FitError3::InvalidSample);
+        };
+        if keep.len() != self.cells.len() || adjacent.iter().any(Vec::is_empty) {
             return Err(FitError3::InvalidSample);
         }
-        for (row, &retain) in self.adjacent.iter_mut().zip(keep) {
+        for (row, &retain) in adjacent.iter_mut().zip(keep) {
             if retain {
                 row.shrink_to_fit();
             } else {
@@ -273,18 +294,15 @@ impl OperatorMesh3 {
     /// Resident rows, live entries, allocated slots, bytes per slot and
     /// whether a later query restored the omitted rows. Excludes headers.
     pub fn incidence_storage(&self) -> [usize; 5] {
+        let [rows, entries, slots] = self.adjacent.storage();
         let mut totals = [
-            0,
-            0,
-            0,
+            rows,
+            entries,
+            slots,
             std::mem::size_of::<(usize, bool)>(),
             usize::from(self.restored.get().is_some()),
         ];
-        for row in self
-            .adjacent
-            .iter()
-            .chain(self.restored.get().into_iter().flatten())
-        {
+        for row in self.restored.get().into_iter().flatten() {
             totals[0] += usize::from(!row.is_empty());
             totals[1] += row.len();
             totals[2] += row.capacity();
@@ -293,18 +311,18 @@ impl OperatorMesh3 {
     }
 
     pub fn incidences(&self, i: usize) -> &[(usize, bool)] {
-        let row = &self.adjacent[i];
+        let row = self.adjacent.row(i);
         if !row.is_empty() {
             return row;
         }
         &self.restored.get_or_init(|| {
             let mut rows = vec![Vec::new(); self.cells.len()];
             for (j, f) in self.face_endpoints().enumerate() {
-                if self.adjacent[f.left].is_empty() {
+                if self.adjacent.row(f.left).is_empty() {
                     rows[f.left].push((j, true));
                 }
                 if let Some(r) = f.right {
-                    if self.adjacent[r].is_empty() {
+                    if self.adjacent.row(r).is_empty() {
                         rows[r].push((j, false));
                     }
                 }
@@ -312,26 +330,6 @@ impl OperatorMesh3 {
             rows
         })[i]
     }
-    fn check_ring(&self, i: usize, rows: &[(usize, bool)]) -> Result<(), FitError3> {
-        let mut last = None;
-        if rows.len() != self.degrees[i] as usize {
-            return Err(FitError3::MissingNeighbour);
-        }
-        for &(j, forward) in rows {
-            if j >= self.face_count() {
-                return Err(FitError3::InvalidSample);
-            }
-            let f = self.faces.endpoints(j);
-            let key = (j, !forward);
-            let incident = if forward { Some(f.left) } else { f.right };
-            if last.is_some_and(|p| p >= key) || incident != Some(i) {
-                return Err(FitError3::InvalidSample);
-            }
-            last = Some(key);
-        }
-        Ok(())
-    }
-
     pub fn lifted(&self, cell: usize, image: Image3) -> Vec3 {
         std::array::from_fn(|k| {
             self.cells[cell].centroid[k] + image.0[k] as f64 * self.domain.width[k]
@@ -381,10 +379,11 @@ impl OperatorMesh3 {
         for ring in 1..=3 {
             let mut next = BTreeSet::new();
             for (from, shift) in frontier {
-                let sides = if let Some(load) = read.filter(|_| self.adjacent[from].is_empty()) {
+                let sides = if let Some(load) = read.filter(|_| self.adjacent.row(from).is_empty())
+                {
                     scratch.clear();
                     load(from, &mut scratch)?;
-                    self.check_ring(from, &scratch)?;
+                    adjacency::check_ring(&self.faces, self.degrees[from], from, &scratch)?;
                     &scratch[..]
                 } else {
                     self.incidences(from)
@@ -469,6 +468,83 @@ impl OperatorMesh3 {
 mod incidence_tests {
     use super::*;
     use crate::three_d::{Generator3, HalfSpaceOracle3};
+
+    #[test]
+    fn packed_rings_keep_only_the_selected_fans_and_reject_bad_neighbours()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        for n in [1, 2, 4] {
+            let sites: Vec<_> = (0..n * n * n)
+                .map(|i| Generator3 {
+                    id: SampleKey3::from_words(81, i, Image3::ZERO).owner,
+                    position: [i % n, (i / n) % n, i / (n * n)]
+                        .map(|j| (j as f64 + 0.5) / n as f64),
+                    winding: Image3::ZERO,
+                })
+                .collect();
+            let support = Arc::new(HalfSpaceOracle3::build_supported_periodic(domain, &sites)?);
+            let full = OperatorMesh3::from_validated(support.geometry())?;
+            let read = |i, out: &mut Vec<_>| {
+                out.extend_from_slice(full.incidences(i));
+                Ok(())
+            };
+            for cut in 0..3 {
+                let keep: Vec<_> = (0..sites.len())
+                    .map(|i| cut == 2 || (cut == 1 && i % 3 == 1))
+                    .collect();
+                let packed = OperatorMesh3::from_supported_rings(&support, &keep, read)?;
+                let [rows, live, slots, _, restored] = packed.incidence_storage();
+                assert_eq!(rows, keep.iter().filter(|&&b| b).count());
+                assert_eq!((live, slots, restored), (6 * rows, 6 * rows, 0));
+                let Adjacency::Packed { index, .. } = &packed.adjacent else {
+                    panic!("expected a compact index")
+                };
+                assert_eq!(
+                    std::mem::size_of_val(&**index),
+                    rows * 2 * size_of::<usize>()
+                );
+                for (i, &local) in keep.iter().enumerate() {
+                    if local {
+                        assert_eq!(packed.incidences(i), full.incidences(i));
+                    }
+                    let fit = packed.fit_with_rings(i, FitOrder3::Quadratic, read)?;
+                    let dense = full.fit(i, FitOrder3::Quadratic)?;
+                    assert_eq!(fit.owners, dense.owners);
+                    assert_eq!(fit.fit.coefficients(), dense.fit.coefficients());
+                }
+                assert_eq!(packed.incidence_storage()[4], 0);
+                for i in 0..sites.len() {
+                    assert_eq!(packed.incidences(i), full.incidences(i));
+                }
+                assert_eq!(packed.incidence_storage()[1], 2 * full.face_count());
+                // Damage an omitted row as well as a retained row. Neither
+                // may pass merely because the incident cell is remote.
+                for fault in 0..5 {
+                    let trial = OperatorMesh3::from_supported_rings(&support, &keep, |i, row| {
+                        read(i, row)?;
+                        if i == 0 {
+                            match fault {
+                                0 => {
+                                    row.pop();
+                                }
+                                1 => row[1] = row[0],
+                                2 => row[0].1 = !row[0].1,
+                                3 => row[0].0 = full.face_count(),
+                                _ => row.swap(0, 1),
+                            }
+                        }
+                        Ok(())
+                    });
+                    assert!(trial.is_err());
+                }
+            }
+        }
+        Ok(())
+    }
 
     #[test]
     fn retained_rows_and_full_recovery_preserve_periodic_orientation()

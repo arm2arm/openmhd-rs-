@@ -1,0 +1,157 @@
+{
+  "n": 8,
+  "cells": 512,
+  "faces": 4067,
+  "periodic_faces": 843,
+  "numpy": "1.26.4",
+  "scipy": "1.11.3",
+  "pins": {
+    "metric_sha256": "ec94b1dcc453975deb20138db8cf94fbdc80c00a6cec9bc875069cda94f96b73",
+    "third_sha256": "b4aa73f54f3f8656bf339184b42dd008e69ed65ddf1245b82f4af023b4d50a72",
+    "support_sha256": "b4fa5d62f658720531c9a3a80ee1bbe549c23946320eabfb18060107fd8cba18"
+  },
+  "row_sha256": "279a9fd9f6484ef36332b2af80c45c6fb119c9ebc163d1b1bbba21717172ebfe",
+  "stats": {
+    "samples": {
+      "minimum": 72.0,
+      "maximum": 119.0,
+      "median": 99.0,
+      "minimum_face": 528,
+      "maximum_face": 3715
+    },
+    "pivot_ratio": {
+      "minimum": 0.08913346666720172,
+      "maximum": 0.15557174851408204,
+      "median": 0.11501727658227962,
+      "minimum_face": 2514,
+      "maximum_face": 1237
+    },
+    "condition": {
+      "minimum": 72.00530233946249,
+      "maximum": 191.6726226781025,
+      "median": 113.68894661826805,
+      "minimum_face": 3743,
+      "maximum_face": 1629
+    },
+    "singular_ratio": {
+      "minimum": 0.018304554098058198,
+      "maximum": 0.03614051013874251,
+      "median": 0.026955338229102833,
+      "minimum_face": 3845,
+      "maximum_face": 2792
+    },
+    "cubic_gain": {
+      "minimum": 1.4027102107754823,
+      "maximum": 2.3720617919652036,
+      "median": 1.8623085198727152,
+      "minimum_face": 554,
+      "maximum_face": 3121
+    },
+    "corrected_gain": {
+      "minimum": 1.5347352729500967,
+      "maximum": 2.6129904033423665,
+      "median": 2.100254544186003,
+      "minimum_face": 2490,
+      "maximum_face": 661
+    },
+    "gain_ratio": {
+      "minimum": 1.0276037049691602,
+      "maximum": 1.2096943894775007,
+      "median": 1.1209744650647784,
+      "minimum_face": 2745,
+      "maximum_face": 3061
+    },
+    "correction": {
+      "minimum": 0.015859602215502422,
+      "maximum": 0.06741745438401331,
+      "median": 0.04354280941883413,
+      "minimum_face": 2490,
+      "maximum_face": 1384
+    },
+    "cubic_moment_error": {
+      "minimum": 1.5785983631388945e-16,
+      "maximum": 1.8706141575509407e-14,
+      "median": 2.0783884596004e-15,
+      "minimum_face": 169,
+      "maximum_face": 2411
+    },
+    "original_quartic_defect": {
+      "minimum": 0.09660210271351798,
+      "maximum": 1.0539051660128111,
+      "median": 0.2649709285282878,
+      "minimum_face": 2452,
+      "maximum_face": 2524
+    },
+    "quartic_moment_error": {
+      "minimum": 1.4323242434775493e-16,
+      "maximum": 1.9061434627432906e-14,
+      "median": 2.0962506903920985e-15,
+      "minimum_face": 3856,
+      "maximum_face": 2411
+    },
+    "preservation": {
+      "minimum": 2.2551405187698492e-17,
+      "maximum": 8.152116134918508e-16,
+      "median": 9.71445146547012e-17,
+      "minimum_face": 1437,
+      "maximum_face": 94
+    },
+    "quadrature": {
+      "minimum": 4.622231866529366e-33,
+      "maximum": 1.3877787807814457e-17,
+      "median": 1.734723475976807e-18,
+      "minimum_face": 2947,
+      "maximum_face": 942
+    },
+    "constant": {
+      "minimum": 0.0,
+      "maximum": 6.661338147750939e-16,
+      "median": 1.1102230246251565e-16,
+      "minimum_face": 0,
+      "maximum_face": 37
+    },
+    "reversed_row": {
+      "minimum": 1.6750301650389344e-16,
+      "maximum": 3.2214754855890425e-15,
+      "median": 6.124619062045861e-16,
+      "minimum_face": 4052,
+      "maximum_face": 561
+    },
+    "paired_exchange": {
+      "minimum": 1.6967156107844826e-16,
+      "maximum": 3.2513700422023003e-15,
+      "median": 6.277911893351643e-16,
+      "minimum_face": 4052,
+      "maximum_face": 561
+    },
+    "application_roundoff": {
+      "minimum": 1.2675479231868178e-14,
+      "maximum": 3.2228446905186644e-14,
+      "median": 2.3177113148720527e-14,
+      "minimum_face": 528,
+      "maximum_face": 1718
+    }
+  },
+  "checks": {
+    "cubic_moment_error": true,
+    "quartic_moment_error": true,
+    "preservation": true,
+    "quadrature": true,
+    "constant": true,
+    "reversed_row": true,
+    "paired_exchange": true,
+    "application_roundoff": true,
+    "rank": true,
+    "condition": true
+  },
+  "passed": true,
+  "schema": "openmhd.irregular-quartic-audit.v1",
+  "sources": {
+    "PROTOCOL.md": "cfb3b0086bae8c44be99e51980888a780f51e04c198d0a85bf195716adda4352",
+    "moments.py": "fb02f9b4b06325b03631026e083d26bf16da9e7a29e0c0b2525ceb367183fc4f",
+    "support.rs": "3a2940a79385f711e3d947a0436f6100b61ced61e6f7bd00a14bbc91270a9a5a",
+    "audit.py": "494f6b688bd6938b82712f80af303f30c6d7b2924814f9399a9a6dc7595dfb5e"
+  },
+  "coarse_sha256": null,
+  "whole_cf_space": false
+}

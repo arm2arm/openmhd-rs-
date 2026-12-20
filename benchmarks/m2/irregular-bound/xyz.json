@@ -1,0 +1,237 @@
+{
+  "family": "xyz",
+  "levels": {
+    "8": {
+      "metric_sha256": "353f94c1e1adfd35513674f0a8bd07b381aa501040a33c4dd7c42a7483a7a46a",
+      "rows_sha256": "72e48e87f856c1c80c9763fd0dbf7663971b17fa22451ded2ab051209259e133",
+      "scaled_gaps": {
+        "analytic": 1.1718294249448563e-15,
+        "perturbed": 1.942890293094024e-15,
+        "cubic": 9.083012120214562e-16,
+        "constant": 3.269520071347287e-15,
+        "affine": 1.1102230246251565e-15
+      },
+      "target_l1": 0.04019224904484375,
+      "uncertainty_l1": 2.268266546714007e-10,
+      "actual_cubic_relative_l1": 0.5318328437057555,
+      "analytic_rms": [
+        0.18584061323841877,
+        0.20204239403770308
+      ],
+      "cubic_rms": [
+        0.09216320696926558,
+        0.10685942135374557
+      ],
+      "comparisons": {
+        "original_cubic": {
+          "caps": [
+            0.09216320696926558,
+            0.10685942135374557
+          ],
+          "cell_ls": {
+            "direct": {
+              "pairing": 0.18584061323841874,
+              "cap_penalty": 0.09216320696926558,
+              "maximum_adjoint_norm": 33.13532111944251,
+              "adjoint_defect": 2.7755575615628914e-17,
+              "physical_l1_lower": 0.0028271162947682113,
+              "relative_lower": 0.07033983216097973
+            },
+            "dual": {
+              "pairing": 0.40623282901756735,
+              "cap_penalty": 0.21805628035262384,
+              "maximum_adjoint_norm": 41.22157052448196,
+              "adjoint_defect": 0.0,
+              "physical_l1_lower": 0.004565001921825936,
+              "relative_lower": 0.11357915463111273
+            }
+          },
+          "face_mean": {
+            "direct": {
+              "pairing": 0.20204239403770308,
+              "cap_penalty": 0.10685942135374557,
+              "maximum_adjoint_norm": 39.57395634682415,
+              "adjoint_defect": 0.0,
+              "physical_l1_lower": 0.0024051922393045254,
+              "relative_lower": 0.05984218490039012
+            },
+            "dual": {
+              "pairing": 0.4932371917124584,
+              "cap_penalty": 0.2811568927439166,
+              "maximum_adjoint_norm": 51.76265436423487,
+              "adjoint_defect": 0.0,
+              "physical_l1_lower": 0.004097168152858049,
+              "relative_lower": 0.10193925446514614
+            }
+          },
+          "joint": {
+            "direct": {
+              "pairing": 0.3878830072761218,
+              "cap_penalty": 0.19902262832301115,
+              "maximum_adjoint_norm": 72.67101154895215,
+              "adjoint_defect": 1.1102230246251565e-16,
+              "physical_l1_lower": 0.0025988406508679436,
+              "relative_lower": 0.06466023850705681
+            },
+            "dual": {
+              "pairing": 0.9735868018305521,
+              "cap_penalty": 0.5245339205842953,
+              "maximum_adjoint_norm": 98.99987520915535,
+              "adjoint_defect": 0.0,
+              "physical_l1_lower": 0.004535893406911377,
+              "relative_lower": 0.11285492258533181
+            }
+          },
+          "both_required_relative_lower": 0.11357915463111273
+        }
+      }
+    },
+    "16": {
+      "metric_sha256": "d7708ba7a31ce97c31185f50d2af93e96ccb4ae8e34d0ff70e76871ec886b38e",
+      "rows_sha256": "2fa1ec3b90f92f76cbccc5a3e6e15004f632ea79c129273e2da9337967fa8c13",
+      "scaled_gaps": {
+        "analytic": 2.5646151868841114e-15,
+        "perturbed": 4.6629367034256575e-15,
+        "cubic": 3.0309088572266774e-15,
+        "constant": 1.492018314452892e-14,
+        "affine": 1.3322676295501878e-15
+      },
+      "target_l1": 0.047170460374402354,
+      "uncertainty_l1": 2.2448027604963977e-10,
+      "actual_cubic_relative_l1": 0.20426491409179937,
+      "analytic_rms": [
+        0.24733439092563736,
+        0.2911701136667557
+      ],
+      "cubic_rms": [
+        0.16157172716763268,
+        0.2020441530286457
+      ],
+      "comparisons": {
+        "original_cubic": {
+          "caps": [
+            0.09216320696926558,
+            0.10685942135374557
+          ],
+          "cell_ls": {
+            "direct": {
+              "pairing": 0.24733439092563722,
+              "cap_penalty": 0.09216320696926558,
+              "maximum_adjoint_norm": 96.5482843547143,
+              "adjoint_defect": 5.551115123125783e-17,
+              "physical_l1_lower": 0.0016071873777298749,
+              "relative_lower": 0.034071898659553686
+            },
+            "dual": {
+              "pairing": 0.7544075577074196,
+              "cap_penalty": 0.3334922542560199,
+              "maximum_adjoint_norm": 137.6213321457253,
+              "adjoint_defect": 1.1102230246251565e-16,
+              "physical_l1_lower": 0.003058503335846934,
+              "relative_lower": 0.06483937346668835
+            }
+          },
+          "face_mean": {
+            "direct": {
+              "pairing": 0.29117011366675594,
+              "cap_penalty": 0.10685942135374556,
+              "maximum_adjoint_norm": 106.4080303278053,
+              "adjoint_defect": 5.551115123125783e-17,
+              "physical_l1_lower": 0.001732112621060785,
+              "relative_lower": 0.03672027736404039
+            },
+            "dual": {
+              "pairing": 1.01009226321462,
+              "cap_penalty": 0.43901021894590353,
+              "maximum_adjoint_norm": 164.05430383698507,
+              "adjoint_defect": 0.0,
+              "physical_l1_lower": 0.0034810549367615524,
+              "relative_lower": 0.07379734410233288
+            }
+          },
+          "joint": {
+            "direct": {
+              "pairing": 0.5385045045923932,
+              "cap_penalty": 0.19902262832301115,
+              "maximum_adjoint_norm": 201.82369630503382,
+              "adjoint_defect": 1.1102230246251565e-16,
+              "physical_l1_lower": 0.0016820714439611355,
+              "relative_lower": 0.03565941901192087
+            },
+            "dual": {
+              "pairing": 1.983814569719675,
+              "cap_penalty": 0.886635233605184,
+              "maximum_adjoint_norm": 312.95716472384356,
+              "adjoint_defect": 1.1192810473027605e-16,
+              "physical_l1_lower": 0.003505845079733683,
+              "relative_lower": 0.07432288789939127
+            }
+          },
+          "both_required_relative_lower": 0.07432288789939127
+        },
+        "analytic": {
+          "caps": [
+            0.18584061323841877,
+            0.20204239403770308
+          ],
+          "cell_ls": {
+            "direct": {
+              "pairing": 0.24733439092563722,
+              "cap_penalty": 0.18584061323841877,
+              "maximum_adjoint_norm": 96.5482843547143,
+              "adjoint_defect": 5.551115123125783e-17,
+              "physical_l1_lower": 0.0006369225315417606,
+              "relative_lower": 0.013502567050968587
+            },
+            "dual": {
+              "pairing": 0.49106990972452186,
+              "cap_penalty": 0.3816269434447975,
+              "maximum_adjoint_norm": 115.57333084104484,
+              "adjoint_defect": 5.551115123125783e-17,
+              "physical_l1_lower": 0.000946956927548,
+              "relative_lower": 0.020075205775924847
+            }
+          },
+          "face_mean": {
+            "direct": {
+              "pairing": 0.29117011366675594,
+              "cap_penalty": 0.20204239403770305,
+              "maximum_adjoint_norm": 106.4080303278053,
+              "adjoint_defect": 5.551115123125783e-17,
+              "physical_l1_lower": 0.0008376033214267947,
+              "relative_lower": 0.017756941236362653
+            },
+            "dual": {
+              "pairing": 0.7140673637922846,
+              "cap_penalty": 0.5215809390402345,
+              "maximum_adjoint_norm": 141.15607330343778,
+              "adjoint_defect": 1.1102230246251565e-16,
+              "physical_l1_lower": 0.0013636425287792576,
+              "relative_lower": 0.02890881893002511
+            }
+          },
+          "joint": {
+            "direct": {
+              "pairing": 0.5385045045923932,
+              "cap_penalty": 0.3878830072761218,
+              "maximum_adjoint_norm": 201.82369630503382,
+              "adjoint_defect": 1.1102230246251565e-16,
+              "physical_l1_lower": 0.0007463023424594495,
+              "relative_lower": 0.015821387124569476
+            },
+            "dual": {
+              "pairing": 1.4895476591031753,
+              "cap_penalty": 1.0926726472400439,
+              "maximum_adjoint_norm": 291.22998084200253,
+              "adjoint_defect": 0.0,
+              "physical_l1_lower": 0.001362754654296541,
+              "relative_lower": 0.028889996250079993
+            }
+          },
+          "both_required_relative_lower": 0.02890881893002511
+        }
+      }
+    }
+  },
+  "whole_cf_space": false
+}
