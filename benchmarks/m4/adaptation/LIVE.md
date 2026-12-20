@@ -118,3 +118,60 @@ planes and integrate each cell with a tetrahedral fan. The particles
 start at rest. For the short trajectory compare each fitted centroid
 to its own generator in the unwrapped chart. Children can be born in
 a neighboring periodic image.
+
+## Measurements on 20 December 2026
+
+The [23-run archive](../../../tests/reference/m4_adaptation/7d8a28da67/live-traces.zip)
+contains the job records, logs, native states and independently
+reduced `review.json`. The uncorrected runs were 6318–6326. The
+transported-weight comparison and connecting controls were 6330–6343.
+Job 6493 checked all files on nnewl2. Both quarter-box schedules
+made the same three merges and eleven splits over 16 blocks. Two
+blocks had no edit. Gas grew from 64 to 72 cells. The table gives
+changes in mechanical plus deposited potential energy, in code units.
+
+| Mixed gravity | Sum at edits | Largest absolute edit | Sum during evolution |
+| --- | ---: | ---: | ---: |
+| Volume assignment | +2.616373e−3 | 6.34954e−4 | −6.622394e−8 |
+| Transported fit | −3.896883e−14 | 8.72636e−14 | −4.987235e−8 |
+
+For both gravity clocks the largest fitted edit magnitude was below
+8.75e−14. The maximum node residual was below 9.95e−13 and all fits
+took at most 81 iterations. The all-fine fitted run accumulated
+−4.02456e−14 at edits and −4.98723e−8 during integration.
+No secular error bound follows from this short interval.
+
+| Mixed segment | Gas transfers | With pending flux |
+| --- | ---: | ---: |
+| Two ranks, first eight blocks | 160 | 80 |
+| Two ranks, full | 364 | 212 |
+| Four ranks, full | 868 | 516 |
+| Four ranks, second eight blocks from two ranks | 492 | 312 |
+
+The counts apply to both laws. Within each law the serial, two-rank,
+four-rank and two-to-four endpoints were byte-identical. The fitted
+endpoint has SHA-256
+`807fea6f7180c1b492b5eeb6961739ffc818d3f874cc4f08a8866021d0dc3304`.
+This covers a second fast-cell selection. The original half-box
+[prefix miss](DENSITY.md#measured-opening-transient) remains recorded.
+
+### Limits
+
+At the end of the first block, the RMS acceleration difference
+between fitted and volume assignment on the same state **increased**
+under PM refinement. The gas values at 4³, 8³ and 16³ were 0.00891,
+0.02730 and 0.04571. Particle values were 0.00462, 0.01215 and
+0.02117. A reference force comparison is still required. Each of the
+cell least-squares, arithmetic-face and limited-face magnetic divergence
+maxima exceeded 1e−10 in all 48 samples per schedule. Peak values were
+0.01433, 0.02185 and 0.02124 in field per box length. Sustained
+adaptation through collapse, fully local geometry, force accuracy and
+magnetic convergence remain open.
+
+### Replay
+
+From the repository root, using the Python 3.12 standard library,
+run `python3 -B benchmarks/m4/adaptation/test_live_archive.py -v`.
+The [test](test_live_archive.py) pins the archive digest before
+extraction, reruns the independent reader and checks the physical
+limitations as well as the restart and migration counts.
