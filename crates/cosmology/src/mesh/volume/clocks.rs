@@ -258,6 +258,7 @@ struct ForceLaw {
     length: f64,
     offset: Vec3,
     gravity: f64,
+    split_softening: Option<f64>,
     band: Option<(usize, super::CicWindow)>,
     interlaced: bool,
 }
@@ -319,6 +320,7 @@ impl HeldVolumeKicks<'_> {
             length: weights.mesh.box_length,
             offset: weights.offset,
             gravity,
+            split_softening: weights.mesh.comoving_softening(),
             band: weights.band(),
             interlaced: weights.interlaces_particles(),
         };

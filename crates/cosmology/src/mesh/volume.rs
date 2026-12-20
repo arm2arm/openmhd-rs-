@@ -1,6 +1,6 @@
 //! Cell averages of cloud-in-cell shape functions on a periodic Voronoi mesh.
-//! Each gas density is constant on one validated polyhedron. This opt-in
-//! project discretization leaves the particle-only and TreePM paths separate.
+//! Each gas density is constant on one validated polyhedron. The optional
+//! Gaussian long force uses the particle split without adding a short force.
 mod adjoint;
 mod balance;
 mod clocks;
@@ -105,9 +105,37 @@ impl ParticleMesh {
         origin: Vec3,
         max_nodes: usize,
     ) -> Result<VolumeCic<'_>, Error> {
+        if self.split.is_some() {
+            return Err(Error::Invalid(
+                "volume CIC requires matching periodic 3D PM",
+            ));
+        }
+        self.volume_rows(geometry, origin, max_nodes)
+    }
+
+    /// Long part alone of the CIC Gaussian split, on the same origin as
+    /// the particle mesh. All forces, energies and kicks on these rows
+    /// exclude the short component. In particular, adding `tree_short`
+    /// for the points still leaves both short interactions with gas open.
+    pub fn treepm_volume_long(
+        &self,
+        geometry: &ValidatedGeometry3,
+        max_nodes: usize,
+    ) -> Result<VolumeCic<'_>, Error> {
+        if self.split.is_none() || !matches!(self.assignment, super::Assignment::Cic) {
+            return Err(Error::Invalid("expected a Gaussian CIC split"));
+        }
+        self.volume_rows(geometry, [0.; 3], max_nodes)
+    }
+
+    fn volume_rows(
+        &self,
+        geometry: &ValidatedGeometry3,
+        origin: Vec3,
+        max_nodes: usize,
+    ) -> Result<VolumeCic<'_>, Error> {
         let domain = geometry.domain();
         if self.planar
-            || self.split.is_some()
             || domain.boundary != Boundary3::Periodic
             || domain.width != [self.box_length; 3]
             || domain.anchor != [0.; 3]
@@ -162,6 +190,11 @@ impl VolumeCic<'_> {
         window: CicWindow,
         interlaced: bool,
     ) -> Result<Self, Error> {
+        if self.is_treepm_long() {
+            return Err(Error::Invalid(
+                "cannot replace the Gaussian split with a band",
+            ));
+        }
         let n = self.mesh.side;
         if limit == 0 || limit > (n - 1) / 2 {
             return Err(Error::Invalid("volume CIC mode bound"));
@@ -190,7 +223,12 @@ impl VolumeCic<'_> {
         Ok(self)
     }
 
-    /// None selects the original unfiltered volume-CIC solve.
+    /// Whether this map uses the compensated Gaussian long kernel.
+    pub fn is_treepm_long(&self) -> bool {
+        self.mesh.split.is_some()
+    }
+
+    /// The finite band, if any. Gaussian and unfiltered solves have no band.
     pub fn band(&self) -> Option<(usize, CicWindow)> {
         self.band.as_ref().map(|b| (b.limit, b.window))
     }
@@ -212,7 +250,7 @@ impl VolumeCic<'_> {
 
     fn transfer_for(&self, particles: &[ComovingParticle], have_points: bool) -> Transfer<'_> {
         let Some(band) = &self.band else {
-            return Transfer::single(None);
+            return Transfer::single(self.mesh.split.as_ref().map(|s| s.filter.as_slice()));
         };
         let pair = band.shift.as_ref().filter(|_| have_points).map(|shift| {
             let points = mhd_parallel::map(particles.len(), |i| {
@@ -318,6 +356,10 @@ impl VolumeCic<'_> {
         }
         header.floats(&self.offset);
         header.boolean(self.interlaces_particles());
+        // The long multiplier alone cannot distinguish two softenings.
+        if let Some(epsilon) = self.mesh.comoving_softening() {
+            header.float(epsilon);
+        }
         header.usize(self.rows.len());
         let volume = mhd_io::digest_rows(
             &[&header.finish()],
