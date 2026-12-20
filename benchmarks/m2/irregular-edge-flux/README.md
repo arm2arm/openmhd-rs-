@@ -8,6 +8,11 @@ still increased with refinement for both localized fields. This
 from the error of inferring derivatives from a finite set of cell
 averages. It gives no new spatial or moving-mesh acceptance.
 
+The [physical flux comparison](accuracy/README.md) tests a continuous
+cubic reconstruction against two independent integrals. It also
+measures the effect of recovering the cell averages with and without
+the first normal moment.
+
 ## What the cells retain
 
 A Voronoi polygon is shared by two cells. The shared cubic method
