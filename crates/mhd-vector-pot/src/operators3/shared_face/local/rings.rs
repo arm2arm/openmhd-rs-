@@ -55,7 +55,7 @@ impl StencilKeys3 {
     /// signs of a self image are in one row, only the positive one owns
     /// a face. Callers must certify the sequence against the opening mesh
     /// before using it as a clock catalogue.
-    pub(crate) fn canonical_pairs(&self) -> impl Iterator<Item = [usize; 2]> + '_ {
+    pub(crate) fn canonical_pairs(&self) -> impl Iterator<Item = [usize; 2]> + Clone + '_ {
         self.rows.iter().enumerate().flat_map(|(i, row)| {
             row.owners.iter().enumerate().filter_map(move |(k, &j)| {
                 (i < j || (i == j && row.images.get(k).is_some_and(|im| im > Image3::ZERO)))

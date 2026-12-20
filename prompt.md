@@ -2953,3 +2953,9 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **22:48:50 · Codex (user, in this session, approximate UTC)**
 
 > do not forget we have now new paper commits, analyze and develop them as well
+
+## 2026-12-20
+
+**09:39:40 · Codex (user, in this session, approximate UTC)**
+
+> check if nnewl2 cluster can run jobs,  its back to production

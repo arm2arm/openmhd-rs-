@@ -140,9 +140,9 @@ struct FaceBins {
 }
 
 impl FaceBins {
-    fn new(bins: &[u8], faces: &[[usize; 2]]) -> Self {
+    fn new(bins: &[u8], faces: impl Iterator<Item = [usize; 2]>) -> Self {
         let mut result = Self::default();
-        for &[l, r] in faces {
+        for [l, r] in faces {
             let bin = usize::from(bins[l].max(bins[r]));
             result.counts[bin][0] += 1;
             result.counts[bin][1] += usize::from(bins[l] != bins[r]);
@@ -163,27 +163,35 @@ struct Schedule {
 
 impl Schedule {
     fn new(sim: &PeriodicMhd3, caps: &[f64], width: f64) -> Option<Self> {
-        Self::from_limits(&sim.epoch, &sim.staged.cell_timestep_limits, caps, width)
+        Self::from_limits(
+            &sim.epoch,
+            &sim.staged.cell_timestep_limits,
+            caps,
+            width,
+            ClockFaces::dense(&sim.epoch),
+        )
     }
 
-    fn from_limits(epoch: &Epoch, limits: &[f64], caps: &[f64], width: f64) -> Option<Self> {
+    fn from_limits(
+        epoch: &Epoch,
+        limits: &[f64],
+        caps: &[f64],
+        width: f64,
+        faces: ClockFaces,
+    ) -> Option<Self> {
         let bounds = limits
             .iter()
             .zip(caps)
             .map(|(&cfl, &cap)| (CFL_RESERVE_FACTOR * cfl).min(cap));
-        Self::from_bounds(epoch, bounds, width)
+        Self::from_bounds(epoch, bounds, width, faces)
     }
 
-    fn from_bounds(epoch: &Epoch, bounds: impl Iterator<Item = f64>, width: f64) -> Option<Self> {
-        let faces = epoch
-            .magnetic
-            .samples()
-            .mesh()
-            // Connectivity alone suffices. Requesting the projected face
-            // slice here would materialize every metric on every rank.
-            .face_endpoints()
-            .map(|face| [face.left, face.right.expect("periodic MHD face")])
-            .collect::<Vec<_>>();
+    fn from_bounds(
+        epoch: &Epoch,
+        bounds: impl Iterator<Item = f64>,
+        width: f64,
+        faces: ClockFaces,
+    ) -> Option<Self> {
         // Share the limiter and face catalogue with the MPI work forecast.
         // Clipping an unbounded ceiling to width leaves its bin at zero.
         let cells = epoch
@@ -194,7 +202,8 @@ impl Schedule {
             .zip(bounds)
             .map(|(cell, bound)| (cell.generator.id.entity(), bound.min(width)))
             .collect::<Vec<_>>();
-        let work = parallel::time_bins::dyadic_work(width, MAX_BIN, &cells, &faces).ok()?;
+        let work = parallel::time_bins::dyadic_work_streamed(width, MAX_BIN, &cells, faces.pairs())
+            .ok()?;
         let bins = work.iter().map(|plan| plan.bin()).collect::<Vec<_>>();
         let mut counts = [0; MAX_BIN as usize + 1];
         for &bin in &bins {
@@ -202,9 +211,9 @@ impl Schedule {
         }
         let finest = *bins.iter().max()?;
         Some(Self {
-            face_bins: FaceBins::new(&bins, &faces),
+            face_bins: FaceBins::new(&bins, faces.pairs()),
             bins,
-            faces: ClockFaces::Dense(faces),
+            faces,
             counts,
             finest,
             shared_stages: false,

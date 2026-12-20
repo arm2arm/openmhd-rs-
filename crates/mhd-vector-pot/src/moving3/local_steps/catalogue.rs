@@ -22,6 +22,29 @@ impl std::fmt::Debug for ClockFaces {
 }
 
 impl ClockFaces {
+    // Avoid requesting face metrics here. Opening a clock needs only
+    // canonical endpoint ordinals, including repeated image pairs.
+    fn endpoints(epoch: &Epoch) -> impl ExactSizeIterator<Item = [usize; 2]> + '_ {
+        epoch
+            .magnetic
+            .samples()
+            .mesh()
+            .face_endpoints()
+            .map(|f| [f.left, f.right.expect("periodic MHD face")])
+    }
+
+    pub(super) fn dense(epoch: &Epoch) -> Self {
+        Self::Dense(Self::endpoints(epoch).collect())
+    }
+
+    /// Certify the retained first ring while the opening geometry is live.
+    /// The immutable keys then supply every pass of the 2:1 limiter.
+    pub(super) fn opening(epoch: &Epoch, keys: &Arc<StencilKeys3>) -> Result<Self> {
+        let pairs = Self::endpoints(epoch);
+        let count = pairs.len();
+        Self::checked(keys, epoch.support.geometry().cells().len(), count, pairs)
+    }
+
     pub(super) fn len(&self) -> usize {
         match self {
             Self::Dense(v) => v.len(),
@@ -39,12 +62,26 @@ impl ClockFaces {
     /// Equality includes both cardinality and order. The keys are immutable
     /// for the entire accepted window, independently of cell migrations.
     pub(super) fn share(&self, keys: &Arc<StencilKeys3>, cells: usize) -> Result<Self> {
-        if !keys.has_direct_rows(cells) || keys.canonical_pairs().ne(self.pairs()) {
+        if matches!(self, Self::Shared { keys: held, .. } if Arc::ptr_eq(held, keys))
+            && keys.has_direct_rows(cells)
+        {
+            return Ok(self.clone());
+        }
+        Self::checked(keys, cells, self.len(), self.pairs())
+    }
+
+    fn checked(
+        keys: &Arc<StencilKeys3>,
+        cells: usize,
+        count: usize,
+        pairs: impl Iterator<Item = [usize; 2]>,
+    ) -> Result<Self> {
+        if !keys.has_direct_rows(cells) || keys.canonical_pairs().ne(pairs) {
             return Err("first ring does not cover the clock faces in order".into());
         }
         Ok(Self::Shared {
             keys: Arc::clone(keys),
-            count: self.len(),
+            count,
         })
     }
 
@@ -61,7 +98,7 @@ impl ClockFaces {
         }
     }
 
-    pub(super) fn pairs(&self) -> impl Iterator<Item = [usize; 2]> + '_ {
+    pub(super) fn pairs(&self) -> impl Iterator<Item = [usize; 2]> + Clone + '_ {
         let (dense, keys) = match self {
             Self::Dense(v) => (v.as_slice(), None),
             Self::Shared { keys, .. } => (&[][..], Some(keys.as_ref())),

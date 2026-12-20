@@ -211,6 +211,58 @@ fn reopened_routes_retry_finite_damage_and_preserve_every_native_image() -> Resu
 }
 
 #[test]
+fn reopening_uses_the_magnetic_ring_for_caps_and_for_gathered_limits() -> Result<()> {
+    for irregular in [false, true] {
+        let sim = cloud(irregular, false)?;
+        let epoch = &sim.epoch;
+        let explicit = epoch.magnetic.samples().stencil_keys()?;
+        let keys = explicit.first_ring()?;
+        let n = sim.geometry().cells().len();
+        let count = sim.geometry().faces().len();
+        let open = || ClockFaces::opening(epoch, &keys);
+        assert!(ClockFaces::opening(epoch, &explicit).is_err());
+        assert!(open()?.share(&keys, n + 1).is_err());
+        let mut caps = vec![1.; n];
+        caps[n / 2] = 0.125;
+        let mut limits = vec![2.; n];
+        for veto in [false, true] {
+            if veto {
+                limits[0] = 0.25;
+            }
+            let dense =
+                Schedule::from_limits(epoch, &limits, &caps, 1., ClockFaces::dense(epoch)).unwrap();
+            let streamed = if veto {
+                Schedule::from_limits(epoch, &limits, &caps, 1., open()?)
+            } else {
+                Schedule::from_bounds(epoch, caps.iter().copied(), 1., open()?)
+            }
+            .unwrap();
+            assert!(streamed.mixed());
+            assert_eq!(streamed.finest, MAX_BIN);
+            assert_eq!(streamed.faces.storage(), [count, 0, 0]);
+            assert!(
+                matches!(&streamed.faces, ClockFaces::Shared {keys: held, ..} if Arc::ptr_eq(held, &keys))
+            );
+            assert_eq!(dense.faces.migration(), streamed.faces.migration());
+            assert_eq!(dense.bins, streamed.bins);
+            assert_eq!(dense.counts, streamed.counts);
+            assert_eq!(dense.face_bins.counts, streamed.face_bins.counts);
+            for tick in 1..=16 {
+                for planes in [false, true] {
+                    assert_eq!(
+                        dense.face_counts(tick, 16, planes),
+                        streamed.face_counts(tick, 16, planes)
+                    );
+                }
+            }
+        }
+        caps[0] = 0.124;
+        assert!(Schedule::from_bounds(epoch, caps.iter().copied(), 1., open()?).is_none());
+    }
+    Ok(())
+}
+
+#[test]
 fn shared_clock_catalogue_preserves_every_subscription_and_refuses_changed_order() -> Result<()> {
     for irregular in [false, true] {
         let sim = cloud(irregular, false)?;

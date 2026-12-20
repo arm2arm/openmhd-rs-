@@ -14,7 +14,7 @@ fn face_bin_census_matches_a_full_scan_including_periodic_images() {
             counts[usize::from(bin)] += 1;
         }
         let mut schedule = Schedule {
-            face_bins: FaceBins::new(&bins, &faces),
+            face_bins: FaceBins::new(&bins, faces.iter().copied()),
             faces: ClockFaces::Dense(faces),
             counts,
             bins: bins.to_vec(),
