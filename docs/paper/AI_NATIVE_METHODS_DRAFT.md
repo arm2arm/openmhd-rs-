@@ -128,7 +128,31 @@ The [moving-wave study](../../benchmarks/m4/moving-bins/owners/scaling/README.md
 
 **Figure 3.** A serial advance took 50.51 s. Four MPI ranks with eight workers each took 12.36 s (range 12.35–12.39 s), a factor of 4.09. Each MPI point uses the median of three maximum-rank advance times, against a single serial control per size. The corresponding whole-job times were 55.15 and 19.14 s. The [36 MPI trials](../../benchmarks/m4/moving-bins/owners/scaling/README.md#timings-and-memory) matched their respective serial trajectories and checkpoints.
 
-Increasing the cell and core counts together by a factor of eight yielded efficiencies of 14.5% to 36.2%. Geometry, replication and communication limit extrapolation. For example, on the separate irregular 8³ shear with eight ranks, [limiting magnetic gradients on their owners](../../benchmarks/m3/owner-slopes/README.md) reduced drift fits from 49,714 to 27,902. The owner shares limited gradients and reuses a quadratic operator only with matching support and ownership. Elapsed time remained sensitive to execution order. [Tighter trajectory bounds](../../benchmarks/m3/swept-cover/README.md) reduced candidate sites from 158,382 to 52,860 over three reopenings.
+Increasing the cell and core counts together by a factor of eight yielded efficiencies of 14.5% to 36.2%. Geometry, replication and communication limit extrapolation.
+
+### 5.3 Separating magnetic reconstruction from the neighbour search
+
+Which part of an optimization reduced elapsed time? We used two fixed-layout experiments on REANA. Each resumed a two-rank checkpoint of the 8³ Lloyd shear with 128 pending cells. The 14 remaining ticks include three window reopenings. Within each build every run reproduced the reference per-rank histories and the serial final checkpoint digest.
+
+* At [f01c45d](../../tests/reference/m3_swept_cover/f01c45d557/rounds.json), S shares face metrics. M adds [owner-limited magnetic slopes](../../benchmarks/m3/owner-slopes/README.md), reuses fits at an unchanged geometry and bounds the work to update moving samples. T adds a [tighter distance bound](../../benchmarks/m3/swept-cover/README.md) for the trajectory search. We ran each permutation of S, M and T once per layout. Each mode occupied each position twice.
+* At [7ddb26b](../../tests/reference/m3_trajectory_halo/7ddb26ba78/rounds.json), T retains the complete trajectory index. H exchanges trajectories near each rank’s cells. Each mode ran first in three of six pairs per layout.
+
+Each row compares modes within one allocation. We report the median of six maximum-rank advance times per mode, including rebalancing and excluding startup, checkpoint loading and file output. The paired change is the median of the six within-round percentage changes. It can differ from the ratio of the two medians. The last column counts rounds in which the second mode finished sooner.
+
+| MPI × workers | Modes | First mode (s) | Second mode (s) | Paired change | Shorter rounds |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 4 × 2 | S → M | 25.472 | 25.002 | -1.9% | 6/6 |
+| 4 × 2 | M → T | 25.002 | 13.716 | -45.1% | 6/6 |
+| 4 × 2 | S → T | 25.472 | 13.716 | -45.9% | 6/6 |
+| 8 × 1 | S → M | 23.933 | 23.828 | +2.1% | 2/6 |
+| 8 × 1 | M → T | 23.828 | 12.466 | -47.5% | 6/6 |
+| 8 × 1 | S → T | 23.933 | 12.466 | -47.0% | 6/6 |
+| 4 × 2 | T → H | 13.091 | 13.147 | -1.0% | 4/6 |
+| 8 × 1 | T → H | 13.472 | 13.654 | +0.9% | 3/6 |
+
+On eight ranks M reduced drift fits from 49,714 to 27,902. The median paired change was −1.9% on four ranks and +2.1% on eight. The more selective search in T reduced candidate visits from 158,382 to 52,860 and shortened all twelve comparisons with M. The distributed index in H still needed all 512 trajectories on every rank at this size. On eight ranks it increased recorded receives by 1.32 MiB per continuation.
+
+Each experiment used one eight-core, 8 GiB allocation per layout, with MPICH 4.3.2. The 60 continuations represent four allocations. Balancing run order controls for position in the sequence. Host load, inter-node behaviour and larger coupled meshes remain sources of uncertainty. The T measurements in the two experiments used different builds and allocations. We keep the comparisons separate. The [reduction script](rounds.py) checks all 60 histories against the archived references.
 
 In the [trajectory halo experiment](../../benchmarks/m3/trajectory-halo/README.md) at 32³ and eight ranks, the largest search index contained 10,400 of 32,768 sites. That experiment exercised geometry alone. The coupled 8³ run retained all 512 sites on its busiest rank. The application still has global storage for accepted geometry, fluid velocities and synchronized data. A smaller search index alone cannot establish scalable memory use for the full solver.
 
@@ -158,7 +182,7 @@ The case study selected well-documented results from one project. Missing agent 
 
 ## Data and software availability
 
-The [reproduction guide](README.md) links the Git revisions, acceptance decisions, benchmark scripts, archived reductions and checks for the three manuscript tables. The [evidence register](EVIDENCE_AUDIT_2026-12-17.md) distinguishes checks on published records from new simulations. The encounter archive includes frame digests and selected media. Reproducing the raw frame sequence requires the documented rerun. Private session logs and model-serving records are outside the public dataset.
+The [reproduction guide](README.md) links the Git revisions, acceptance decisions, benchmark scripts, archived reductions and checks for the four manuscript tables. The [evidence register](EVIDENCE_AUDIT_2026-12-17.md) distinguishes checks on published records from new simulations. The encounter archive includes frame digests and selected media. Reproducing the raw frame sequence requires the documented rerun. Private session logs and model-serving records are outside the public dataset.
 
 ## AI use and author review
 
