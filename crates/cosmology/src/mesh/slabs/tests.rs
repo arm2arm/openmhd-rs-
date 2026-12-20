@@ -1,0 +1,69 @@
+use super::*;
+use crate::{EntityId, ParticleId};
+use mhd_parallel::layout::LocalLayout;
+use std::num::NonZeroUsize;
+
+#[test]
+fn one_rank_repeats_the_serial_force_bits() {
+    let points: Vec<_> = (0..23)
+        .map(|i| {
+            ComovingParticle::from_canonical_momentum(
+                ParticleId::new(EntityId::new(1, i)),
+                0.1 + (i % 3) as f64,
+                [
+                    2. - i as f64 / 31.,
+                    (0.25 * i as f64).cos(),
+                    -0.02 * i as f64,
+                ],
+                [0.; 3],
+            )
+            .unwrap()
+        })
+        .collect();
+    for mesh in [
+        ParticleMesh::new(5, 2.),
+        ParticleMesh::new(8, 2.),
+        ParticleMesh::gaussian_split(31, 2., 0.01),
+        ParticleMesh::gaussian_split_tsc(32, 2., 0.01),
+    ] {
+        let mesh = mesh.unwrap();
+        let reference = mesh.mesh_forces(&points, 1.3).unwrap();
+        for n in [1, 3] {
+            let layout = LocalLayout(NonZeroUsize::new(n).unwrap());
+            let (field, stats) = mesh.distributed_mesh_forces(&layout, &points, 1.3).unwrap();
+            assert_eq!(field.len(), reference.len());
+            for (a, b) in field.iter().zip(&reference) {
+                assert_eq!(a.map(f64::to_bits), b.map(f64::to_bits));
+            }
+            assert_eq!(stats.fft_lines, 12 * mesh.side * mesh.side);
+            assert_eq!(stats.sources, points.len());
+        }
+    }
+}
+
+#[test]
+fn invalid_scales_and_column_meshes_do_not_return_a_field() {
+    let l = LocalLayout(NonZeroUsize::MIN);
+    assert!(
+        ParticleMesh::planar(5, 2.)
+            .unwrap()
+            .distributed_mesh_forces(&l, &[], 1.)
+            .is_err()
+    );
+    let m = ParticleMesh::new(5, 2.).unwrap();
+    for g in [0., -1., f64::NAN, f64::INFINITY] {
+        assert!(m.distributed_mesh_forces(&l, &[], g).is_err());
+    }
+    let (a, w) = m.distributed_mesh_forces(&l, &[], 1.).unwrap();
+    assert!(a.is_empty());
+    assert_eq!(w.sampled_nodes, 0);
+}
+
+#[test]
+fn unequal_and_empty_source_ranges_preserve_the_catalogue() {
+    for n in [0, 1, 7, 8, 512] {
+        for p in [1, 2, 3, 7, 16, 96] {
+            assert!((0..p).flat_map(|r| block(n, r, p)).eq(0..n));
+        }
+    }
+}

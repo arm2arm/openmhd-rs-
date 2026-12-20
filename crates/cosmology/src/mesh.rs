@@ -1,5 +1,6 @@
 mod energy;
 mod interlace;
+mod slabs;
 mod volume;
 use crate::{
     ComovingParticle, Error, Multipole, ShortForces, Vec3, finite_vector, positive,
@@ -12,6 +13,7 @@ use crate::{
 pub use energy::MeshEnergy;
 use rayon::prelude::*;
 use rustfft::{Fft, FftPlanner, num_complex::Complex64};
+pub use slabs::{SlabWork, slab_range};
 use std::{f64::consts::PI, sync::Arc};
 pub use volume::{
     CicAnchor, CicBalance, CicOrigin, CicWindow, FaceMomentum, HeldVolumeKicks, RemapReport,
@@ -489,23 +491,26 @@ impl ParticleMesh {
         allocate(cells, Complex64::new(0.0, 0.0))
     }
 
+    fn force_mode(&self, mass: Complex64, index: [usize; 3], axis: usize, scale: f64) -> Complex64 {
+        let k = index.map(|i| self.wave_numbers[i]);
+        // The even-mesh Nyquist mode contributes to Poisson's denominator
+        // and has zero gradient along its own axis.
+        if k[axis] == 0.0 || (self.side % 2 == 0 && index[axis] == self.side / 2) {
+            Complex64::new(0.0, 0.0)
+        } else {
+            let k2 = k.iter().map(|value| value * value).sum::<f64>();
+            // The inverse FFT is unnormalized. Input mass per node
+            // contributes the 1/L³ factor in scale.
+            Complex64::new(0.0, scale * (k[axis] / k2)) * mass
+        }
+    }
+
     fn spectral_force(&self, mass: &[Complex64], field: &mut [Complex64], axis: usize, scale: f64) {
         let n = self.side;
         let fill = |(row, (mass, field)): (usize, (&[Complex64], &mut [Complex64]))| {
             let (y, z) = (row % n, row / n);
             for (x, (mass, value)) in mass.iter().zip(field).enumerate() {
-                let index = [x, y, z];
-                let k = index.map(|i| self.wave_numbers[i]);
-                // The even-mesh Nyquist mode contributes to Poisson's
-                // denominator and has zero gradient along its own axis.
-                if k[axis] == 0.0 || (n % 2 == 0 && index[axis] == n / 2) {
-                    *value = Complex64::new(0.0, 0.0);
-                } else {
-                    let k2 = k.iter().map(|value| value * value).sum::<f64>();
-                    // The inverse FFT is unnormalized. Input mass per
-                    // node contributes the 1/L³ factor in scale.
-                    *value = Complex64::new(0.0, scale * (k[axis] / k2)) * *mass;
-                }
+                *value = self.force_mode(*mass, [x, y, z], axis, scale);
             }
         };
         if mhd_parallel::team_size() > 1 {

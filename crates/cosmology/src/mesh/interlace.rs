@@ -48,6 +48,10 @@ impl Shift {
         })
     }
 
+    pub(super) fn factor(&self, [x, y, z]: [usize; 3]) -> Complex64 {
+        self.phase[x] * (self.phase[z] * self.phase[y])
+    }
+
     /// Convert FFT(A + i B) into A_hat + exp(-i k.d) B_hat, using
     /// Hermitian symmetry of each real input. Iterate one of each pair.
     /// The caller masks every unused mode before the inverse transform.
