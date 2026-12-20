@@ -103,3 +103,13 @@ cargo build --manifest-path apps/openmhd-mpi/Cargo.toml --release --locked --exa
 exe=apps/openmhd-mpi/target/release/examples/pm-slabs
 RAYON_NUM_THREADS=2 mpiexec -n 3 "$exe" 2 --treepm-long
 ```
+
+## Additional control after integrating distributed binding
+
+The first command parser read only one mode and ignored extra
+arguments. Require rejection of extra or unknown modes on every
+rank. Include the two scalar comparisons directly in `--treepm-long`.
+On the same four layouts require both energy terms to match serial
+bitwise and require rejection of inconsistent softenings for both
+force and binding. Preserve the earlier records. Rerun the original
+`--binding` and `--held` checks as separate invocations.

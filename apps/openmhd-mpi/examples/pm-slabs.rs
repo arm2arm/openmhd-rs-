@@ -205,12 +205,19 @@ fn treepm_long(l: &MpiLayout<'_>) -> Check<()> {
                 .distributed_forces(l, &g, &masses, slice, 1.3)
                 .is_err(),
         )?;
+        rejected(
+            l,
+            wrong
+                .distributed_binding(l, &g, &masses, slice, 1.3)
+                .is_err(),
+        )?;
     }
     let want = map.forces(&g, &masses, &p, 1.3)?;
     let (got, work) = map.distributed_forces(l, &g, &masses, slice, 1.3)?;
     let equal = bits(&got.gas, &want.gas[slab_range(masses.len(), l)])
         && bits(&got.particles, &want.particles[local]);
     confirm(l, "treepm-long", side, masses.len() + p.len(), work, equal)?;
+    binding(l, &g, &map, &p, masses, "treepm-long", side)?;
     held(l, &g, &map, &p, masses)
 }
 
@@ -487,34 +494,41 @@ fn gas(l: &MpiLayout<'_>, check_clocks: bool, check_binding: bool) -> Check<()> 
     Ok(())
 }
 
+fn selected_mode(args: &[String]) -> Option<&str> {
+    match args {
+        [] => Some(""),
+        [s] if matches!(s.as_str(), "--treepm-long" | "--held" | "--binding") => Some(s),
+        _ => None,
+    }
+}
+
+#[test]
+fn one_diagnostic_at_a_time() {
+    assert_eq!(selected_mode(&[]), Some(""));
+    for mode in ["--treepm-long", "--binding", "--held"] {
+        assert_eq!(selected_mode(&[mode.into()]), Some(mode));
+        assert_eq!(selected_mode(&[mode.into(), "--binding".into()]), None);
+    }
+    assert_eq!(selected_mode(&["".into()]), None);
+    assert_eq!(selected_mode(&["--unknown".into()]), None);
+}
+
 fn run(l: &MpiLayout<'_>, threads: usize) -> Check<()> {
     l.agree(&threads.to_le_bytes())?;
     if l.with_local_team(mhd_parallel::team_size)? != threads {
         return Err("inactive PM team".into());
     }
-    let gaussian = std::env::args().nth(2).as_deref() == Some("--treepm-long");
-    l.agree(&[u8::from(gaussian)])?;
-    if gaussian {
-        treepm_long(l)?;
-        if l.rank() == 0 {
-            println!("PASS {} {threads}", l.ranks());
+    let args: Vec<_> = std::env::args().skip(2).collect();
+    let mode = selected_mode(&args);
+    l.agree(mode.unwrap_or("invalid").as_bytes())?;
+    match mode {
+        Some("--treepm-long") => treepm_long(l)?,
+        Some(choice) => {
+            dark(l)?;
+            gas(l, choice == "--held", choice == "--binding")?;
         }
-        return Ok(());
+        None => return Err("expected at most one of --held, --binding or --treepm-long".into()),
     }
-    dark(l)?;
-    let clocks = std::env::args().nth(2);
-    l.agree(clocks.as_deref().unwrap_or("").as_bytes())?;
-    if clocks
-        .as_deref()
-        .is_some_and(|s| !matches!(s, "--held" | "--binding"))
-    {
-        return Err("expected --held or --binding".into());
-    }
-    gas(
-        l,
-        clocks.as_deref() == Some("--held"),
-        clocks.as_deref() == Some("--binding"),
-    )?;
     if l.rank() == 0 {
         println!("PASS {} {threads}", l.ranks());
     }
