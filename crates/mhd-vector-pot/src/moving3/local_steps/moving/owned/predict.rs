@@ -454,25 +454,42 @@ impl CellMap {
         field: &[Vec3],
         reuse: &opening::Reuse,
     ) -> Result<(Stencil, Vec<CellState3>, Closure)> {
-        let (mut stencil, plan, _) = self.plan_stencil(layout, epoch, None)?;
+        let fresh;
+        let (mut stencil, plan) = if let Some(routes) = &reuse.routes {
+            agreed(
+                layout,
+                (|| -> Result<_> {
+                    if !layout.local_face_routes() {
+                        return Err("lost direct delivery at Lloyd reopen".into());
+                    }
+                    let (s, p) = routes.open(epoch)?;
+                    p.check(self, layout.local_rank(), layout.rank_count().get())?;
+                    Ok((s, p))
+                })(),
+            )?
+        } else {
+            let (s, p, _) = self.plan_stencil(layout, epoch, None)?;
+            fresh = p;
+            (s, &fresh)
+        };
         if reuse.owner_inputs {
-            self.receive_inputs(layout, epoch.magnetic.samples(), &plan, cells, &mut stencil)?;
+            self.receive_inputs(layout, epoch.magnetic.samples(), plan, cells, &mut stencil)?;
         } else {
             self.predict_potential(
                 layout,
                 epoch.magnetic.samples(),
-                &plan,
+                plan,
                 0,
                 cells,
                 &mut stencil,
             )?;
         }
         let b: Vec<_> = if reuse.owner_field {
-            field::reopen(self, layout, &plan, field)?
+            field::reopen(self, layout, plan, field)?
         } else {
             stencil.gas.iter().map(|&i| field[i]).collect()
         };
-        let (state, gas) = self.gas_halo(layout, &plan, 0, cells, epoch, model, &stencil, &b)?;
+        let (state, gas) = self.gas_halo(layout, plan, 0, cells, epoch, model, &stencil, &b)?;
         let valid = inputs::opening_digest(&stencil, &state, reuse.owner_field.then_some(&b), None)
             == reuse.halo;
         layout.agree_bytes(&[u8::from(valid)])?;

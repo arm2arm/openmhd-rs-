@@ -52,6 +52,16 @@ pub(in super::super) fn moment_owners(
     ranks: NonZeroUsize,
     curve: moving_mesh::parallel::partition::Curve,
 ) -> Result<Vec<usize>> {
+    Ok(moment_assignments(g, ranks, curve)?.collect())
+}
+
+/// Stream the verified periodic face order. Local consumers need only
+/// their own ordinals, even when a curve boundary splits a cell's faces.
+pub(in super::super) fn moment_assignments(
+    g: &moving_mesh::three_d::ValidatedGeometry3,
+    ranks: NonZeroUsize,
+    curve: moving_mesh::parallel::partition::Curve,
+) -> Result<impl ExactSizeIterator<Item = usize> + '_> {
     let mut cut = assign(
         g.domain(),
         g.cells().iter().map(|c| {
@@ -66,16 +76,13 @@ pub(in super::super) fn moment_owners(
         ranks,
         curve,
     )?;
-    Ok(g.faces()
-        .iter()
-        .map(|f| {
-            cut.take(producer(
-                f.left as usize,
-                f.right.expect("validated periodic face") as usize,
-                |i| g.cells()[i].generator.id.entity(),
-            ))
-        })
-        .collect())
+    Ok(g.faces().iter().map(move |f| {
+        cut.take(producer(
+            f.left as usize,
+            f.right.expect("validated periodic face") as usize,
+            |i| g.cells()[i].generator.id.entity(),
+        ))
+    }))
 }
 
 fn producer(l: usize, r: usize, id: impl Fn(usize) -> EntityId) -> usize {

@@ -4,6 +4,8 @@ use super::*;
 use parallel::halo::{FaceRoutes, HaloPlan, RowRoutes};
 use parallel::ordinals::OrdinalIndex;
 use std::ops::Index;
+mod reopen;
+pub(in super::super) use reopen::ReopenRoutes;
 
 /// Exact target lists for the closing and reopening magnetic rates.
 /// The owner limiter needs first-ring raw gradients. Limiting remote
@@ -18,7 +20,7 @@ pub(in super::super) struct Inputs {
 
 pub(super) enum FaceDelivery {
     Global(Vec<usize>),
-    Local(FaceRoutes),
+    Local(Arc<FaceRoutes>),
 }
 
 pub(in super::super) struct Stencil {
@@ -103,7 +105,11 @@ impl Stencil {
                 (producer, [owners[l], owners[r]])
             });
         let delivery = if local_faces {
-            FaceDelivery::Local(FaceRoutes::new(rank, layout.rank_count().get(), rows)?)
+            FaceDelivery::Local(Arc::new(FaceRoutes::new(
+                rank,
+                layout.rank_count().get(),
+                rows,
+            )?))
         } else {
             FaceDelivery::Global(rows.map(|(owner, _)| owner).collect())
         };
@@ -240,7 +246,9 @@ impl Stencil {
                     },
                 );
                 if word == 0 {
-                    delivery = Some(FaceDelivery::Local(FaceRoutes::new(rank, size, pairs)?));
+                    delivery = Some(FaceDelivery::Local(Arc::new(FaceRoutes::new(
+                        rank, size, pairs,
+                    )?)));
                 } else {
                     // Consume each remaining receiver word with the same
                     // deterministic cut, without retaining new face lists.

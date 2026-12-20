@@ -246,7 +246,26 @@ impl CellMap {
                     .map(|p| (p, rank, self.owner.as_slice())),
             ))
         })();
-        work.gas_halo = Some(agreed(layout, recovered)?);
+        let recovered = recovered.and_then(|key| -> Result<_> {
+            let routes = if work.stencil_open
+                && epoch.magnetic.samples().owner_slopes()
+                && layout.local_face_routes()
+                && epoch.lines.is_none()
+            {
+                Some(Box::new(stage::stencil::ReopenRoutes::capture(
+                    epoch,
+                    &stencil,
+                    gas_plan,
+                    layout.rank_curve(),
+                )?))
+            } else {
+                None
+            };
+            Ok((key, routes))
+        });
+        let (key, routes) = agreed(layout, recovered)?;
+        work.gas_halo = Some(key);
+        work.closing_routes = routes;
         if let Some(p) = &mut work.profile {
             p.magnetic_inputs = stencil.input_counts();
             p.close_gas = Some([
