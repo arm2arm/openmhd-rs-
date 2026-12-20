@@ -1,5 +1,8 @@
 # TreePM force and clock comparisons
 
+The [distributed FFT experiment](SLABS.md) compares the original
+rank-zero PM path with a four-rank slab solve on the static force cases.
+
 The static tests use the [force, potential and coverage protocol](../../../docs/C1_TREEPM.md).
 Only after the release checks and the three force catalogs pass,
 run six independent trajectories on the same initial conditions.

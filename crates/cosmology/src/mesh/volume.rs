@@ -207,23 +207,23 @@ impl VolumeCic<'_> {
     }
 
     fn transfer(&self, particles: &[ComovingParticle]) -> Transfer<'_> {
+        self.transfer_for(particles, !particles.is_empty())
+    }
+
+    fn transfer_for(&self, particles: &[ComovingParticle], have_points: bool) -> Transfer<'_> {
         let Some(band) = &self.band else {
             return Transfer::single(None);
         };
-        let pair = band
-            .shift
-            .as_ref()
-            .filter(|_| !particles.is_empty())
-            .map(|shift| {
-                let points = mhd_parallel::map(particles.len(), |i| {
-                    let x = particles[i].position();
-                    self.mesh.stencil(std::array::from_fn(|k| {
-                        crate::wrap(x[k] - self.offset[k], self.mesh.box_length)
-                            - 0.5 * self.mesh.cell_width
-                    }))
-                });
-                Pair { shift, points }
+        let pair = band.shift.as_ref().filter(|_| have_points).map(|shift| {
+            let points = mhd_parallel::map(particles.len(), |i| {
+                let x = particles[i].position();
+                self.mesh.stencil(std::array::from_fn(|k| {
+                    crate::wrap(x[k] - self.offset[k], self.mesh.box_length)
+                        - 0.5 * self.mesh.cell_width
+                }))
             });
+            Pair { shift, points }
+        });
         Transfer {
             filter: Some(&band.filter),
             pair,
@@ -269,6 +269,75 @@ impl VolumeCic<'_> {
             particles.iter().map(ComovingParticle::mass),
             gravity,
         )
+    }
+
+    /// Collective long force on slab-distributed grids. The upstream gas
+    /// map and mass slice are common, checked in full, then partitioned by
+    /// slab_range in geometry order. Supply only the local disjoint particle
+    /// slice. Both returned force arrays contain only this rank's rows.
+    pub fn distributed_forces(
+        &self,
+        layout: &impl mhd_parallel::reduction::Reductions,
+        geometry: &ValidatedGeometry3,
+        masses: &[f64],
+        local: &[ComovingParticle],
+        gravity: f64,
+    ) -> Result<(VolumeForces, super::SlabWork), String> {
+        use super::slabs::{Sources, joined, slab_range};
+        layout.agree(b"pm-slab-volume-v1")?;
+        joined(
+            layout,
+            self.validate(geometry, masses).map_err(|e| e.to_string()),
+        )?;
+        let mut header = mhd_io::Encoder::new();
+        header.floats(&self.offset);
+        header.boolean(self.interlaces_particles());
+        header.usize(self.rows.len());
+        let volume = mhd_io::digest_rows(
+            &[&header.finish()],
+            self.rows.iter().zip(masses),
+            |w, (row, &mass)| {
+                w.float(mass);
+                w.usize(row.len());
+                for &(j, v) in row {
+                    w.usize(j);
+                    w.float(v);
+                }
+            },
+        );
+        let gas: Vec<_> = slab_range(masses.len(), layout)
+            .map(|i| (self.rows[i].as_slice(), masses[i]))
+            .collect();
+        // A rank with no local particles may still own shifted grid planes.
+        let have_points = layout.sum_words([i64::from(!local.is_empty())])[0] > 0;
+        let (stencils, transfer) = joined(
+            layout,
+            layout.with_local_team(|| {
+                (
+                    mhd_parallel::map(local.len(), |i| self.point_stencil(local[i].position())),
+                    self.transfer_for(local, have_points),
+                )
+            }),
+        )?;
+        let sources = Sources {
+            gas: &gas,
+            points: stencils
+                .iter()
+                .zip(local)
+                .map(|(r, p)| (r.as_slice(), p.mass()))
+                .collect(),
+            transfer,
+            volume: Some(volume),
+        };
+        let (mut forces, work) = self.mesh.slab_forces(layout, gravity, sources)?;
+        let particles = forces.split_off(gas.len());
+        Ok((
+            VolumeForces {
+                gas: forces,
+                particles,
+            },
+            work,
+        ))
     }
 
     fn gather(

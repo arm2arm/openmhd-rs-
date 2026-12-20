@@ -1,0 +1,283 @@
+//! Cross-check PM rows against serial in small distributed fixtures. The
+//! reference catalogue is built separately and is excluded from work counts.
+use cosmology::{
+    CicWindow, ComovingParticle, EntityId, Multipole, ParticleId, ParticleMesh, SlabWork, Vec3,
+    slab_range,
+};
+use mhd_parallel::{RankTeam, layout::Layout, reduction::Reductions};
+use moving_mesh::three_d::{
+    Boundary3, Domain3, Generator3, HalfSpaceOracle3, Image3, fit::SampleKey3,
+};
+use mpi::{Threading, traits::*};
+use openmhd_mpi::transport::MpiLayout;
+use std::{cell::Cell, error::Error, num::NonZeroUsize};
+
+type Check<T> = Result<T, Box<dyn Error>>;
+
+fn points(n: usize) -> Check<Vec<ComovingParticle>> {
+    (0..n)
+        .map(|i| {
+            let k = i as f64;
+            Ok(ComovingParticle::from_canonical_momentum(
+                ParticleId::new(EntityId::new(73, i as u64)),
+                (1. + k) / 37.,
+                [1. - 0.03 * k, (1.3 * k).cos(), -0.09 * k],
+                [0.; 3],
+            )?)
+        })
+        .collect()
+}
+
+fn bits(a: &[Vec3], b: &[Vec3]) -> bool {
+    a.len() == b.len()
+        && a.iter()
+            .zip(b)
+            .all(|(x, y)| x.map(f64::to_bits) == y.map(f64::to_bits))
+}
+
+fn confirm(
+    l: &MpiLayout<'_>,
+    case: &str,
+    n: usize,
+    count: usize,
+    w: SlabWork,
+    same: bool,
+) -> Check<()> {
+    let v = [
+        w.sources,
+        w.deposited_nodes,
+        w.spectral_nodes,
+        w.inverse_nodes,
+        w.fft_lines,
+        usize::from(!same),
+    ];
+    let totals = l.sum_words(v.map(|x| x as i64));
+    let cube = n.pow(3) as i64;
+    if totals != [count as i64, cube, cube, cube, (12 * n * n) as i64, 0] {
+        return Err(format!("PM comparison failed for {case}, N={n}, totals={totals:?}").into());
+    }
+    let peak = l.maxima([
+        w.sources as f64,
+        w.deposited_nodes as f64,
+        w.spectral_nodes as f64,
+        w.inverse_nodes as f64,
+        w.sampled_nodes as f64,
+    ]);
+    if l.rank() == 0 {
+        println!(
+            "MATCH {case} {n} {count} {} {} {} {} {} {} {}",
+            l.ranks(),
+            peak[0],
+            peak[1],
+            peak[2],
+            peak[3],
+            peak[4],
+            totals[4]
+        );
+    }
+    Ok(())
+}
+
+fn dark(l: &MpiLayout<'_>) -> Check<()> {
+    let p = points(29)?;
+    let cut = slab_range(p.len(), l);
+    for (name, side, model) in [
+        ("cic", 5, ParticleMesh::new(5, 1.)?),
+        ("cic", 8, ParticleMesh::new(8, 1.)?),
+        (
+            "gaussian",
+            31,
+            ParticleMesh::gaussian_split(31, 1., 0.005)?.with_octree(0.3, Multipole::Quadrupole)?,
+        ),
+        (
+            "tsc",
+            32,
+            ParticleMesh::gaussian_split_tsc(32, 1., 0.005)?
+                .with_octree(0.3, Multipole::Quadrupole)?,
+        ),
+    ] {
+        let expected = if name == "cic" {
+            model.forces(&p, 1.3)?
+        } else {
+            model.tree_long(&p, 1.3)?
+        };
+        let (a, w) = model.distributed_mesh_forces(l, &p[cut.clone()], 1.3)?;
+        confirm(l, name, side, p.len(), w, bits(&a, &expected[cut.clone()]))?;
+    }
+    Ok(())
+}
+
+// Corrupt one received buffer on one rank. Every other rank receives
+// genuine MPI results. No error injection in the library or MPI transport.
+struct Damaged<'a> {
+    layout: &'a MpiLayout<'a>,
+    target: usize,
+    call: Cell<usize>,
+}
+impl Layout for Damaged<'_> {
+    fn rank(&self) -> usize {
+        self.layout.rank()
+    }
+    fn ranks(&self) -> NonZeroUsize {
+        self.layout.ranks()
+    }
+    fn agree(&self, key: &[u8]) -> Result<(), String> {
+        self.layout.agree(key)
+    }
+    fn packets<F>(&self, _: &[usize], _: F) -> Result<Vec<Vec<u8>>, String>
+    where
+        F: Fn(usize) -> Result<Vec<u8>, String> + Send + Sync,
+    {
+        Err("PM slabs must not all-gather source rows".into())
+    }
+    fn peer_messages(&self, out: &[Vec<u8>]) -> Result<Vec<Vec<u8>>, String> {
+        let mut received = self.layout.peer_messages(out)?;
+        let step = self.call.get();
+        self.call.set(step + 1);
+        if step == self.target && self.rank() == 1 {
+            received[0][0] ^= 1;
+        }
+        Ok(received)
+    }
+}
+impl Reductions for Damaged<'_> {
+    fn sum_words<const N: usize>(&self, local: [i64; N]) -> [i64; N] {
+        self.layout.sum_words(local)
+    }
+    fn maxima<const N: usize>(&self, local: [f64; N]) -> [f64; N] {
+        self.layout.maxima(local)
+    }
+    fn broadcast_row(&self, owner: usize, row: &mut [f64]) {
+        self.layout.broadcast_row(owner, row)
+    }
+}
+
+fn rejected(l: &MpiLayout<'_>, failed: bool) -> Check<()> {
+    if l.sum_words([i64::from(failed)]) != [l.ranks().get() as i64] {
+        return Err("uncoordinated PM failure".into());
+    }
+    Ok(())
+}
+
+fn gas(l: &MpiLayout<'_>) -> Check<()> {
+    let p = points(3)?;
+    let local = slab_range(p.len(), l);
+    let box3 = Domain3 {
+        anchor: [0.; 3],
+        width: [1.; 3],
+        boundary: Boundary3::Periodic,
+    };
+    let m = [0.31, 0.61, 0.39, 0.41, 0.73, 0.35, 0.1, 0.33];
+    let own = slab_range(m.len(), l);
+    for (step, side) in [5, 8].into_iter().enumerate() {
+        let sites: Vec<_> = (0..8)
+            .map(|i| {
+                let position = std::array::from_fn(|k| {
+                    let v = ((i >> k) & 1) as f64;
+                    (0.25
+                        + 0.5 * v
+                        + 0.031 * ((i * 23 + k * 101) as f64).cos()
+                        + 0.007 * (step * i) as f64)
+                        .rem_euclid(1.)
+                });
+                Generator3 {
+                    id: SampleKey3::from_words(40, i as u64, Image3::ZERO).owner,
+                    position,
+                    winding: Image3::ZERO,
+                }
+            })
+            .collect();
+        let geometry = HalfSpaceOracle3::build(box3, &sites)?;
+        let pm = ParticleMesh::new(side, 1.)?;
+        for name in ["volume", "compensated", "interlaced", "gas-only"] {
+            let map = pm.volume_cic_at(&geometry, [0.012, 0.34, -0.05], 100_000)?;
+            let k = (side - 1) / 2;
+            let map = match name {
+                "volume" => map,
+                "compensated" => map.with_band(k, CicWindow::Compensated)?,
+                _ => map.with_interlaced_band(k)?,
+            };
+            let (all, slice, range) = if name == "gas-only" {
+                (&p[..0], &p[..0], 0..0)
+            } else {
+                (&p[..], &p[local.clone()], local.clone())
+            };
+            let expected = map.forces(&geometry, &m, all, 1.3)?;
+            let matches = |a: &cosmology::VolumeForces| {
+                bits(&a.gas, &expected.gas[own.clone()])
+                    && bits(&a.particles, &expected.particles[range.clone()])
+            };
+            if name == "interlaced" && step == 0 && l.ranks().get() > 1 {
+                let mut bad = m;
+                if l.rank() == 1 {
+                    bad[2] = f64::NAN;
+                }
+                rejected(
+                    l,
+                    map.distributed_forces(l, &geometry, &bad, slice, 1.3)
+                        .is_err(),
+                )?;
+                if l.rank() == 1 {
+                    bad[2] = 1.;
+                }
+                rejected(
+                    l,
+                    map.distributed_forces(l, &geometry, &bad, slice, 1.3)
+                        .is_err(),
+                )?;
+                for target in 0..8 {
+                    let fault = Damaged {
+                        layout: l,
+                        target,
+                        call: Cell::new(0),
+                    };
+                    let failed = map
+                        .distributed_forces(&fault, &geometry, &m, slice, 1.3)
+                        .is_err();
+                    rejected(l, failed && fault.call.get() == target + 1)?;
+                    let (a, _) = map.distributed_forces(l, &geometry, &m, slice, 1.3)?;
+                    if l.sum_words([i64::from(!matches(&a))]) != [0] {
+                        return Err("PM retry changed field".into());
+                    }
+                }
+                if l.rank() == 0 {
+                    println!("REJECT 2 8 8");
+                }
+            }
+            let (actual, w) = map.distributed_forces(l, &geometry, &m, slice, 1.3)?;
+            confirm(l, name, side, m.len() + all.len(), w, matches(&actual))?;
+        }
+    }
+    Ok(())
+}
+
+fn run(l: &MpiLayout<'_>, threads: usize) -> Check<()> {
+    l.agree(&threads.to_le_bytes())?;
+    if l.with_local_team(mhd_parallel::team_size)? != threads {
+        return Err("inactive PM team".into());
+    }
+    dark(l)?;
+    gas(l)?;
+    if l.rank() == 0 {
+        println!("PASS {} {threads}", l.ranks());
+    }
+    Ok(())
+}
+
+fn main() {
+    let (u, t) = mpi::initialize_with_threading(Threading::Funneled).expect("MPI");
+    let world = u.world();
+    if t < Threading::Funneled {
+        world.abort(2);
+    }
+    let n = std::env::args()
+        .nth(1)
+        .and_then(|v| v.parse::<NonZeroUsize>().ok())
+        .unwrap_or_else(|| world.abort(2));
+    let pool = RankTeam::new(n).unwrap_or_else(|_| world.abort(2));
+    let layout = MpiLayout::new(&world, pool, false);
+    if let Err(e) = run(&layout, n.get()) {
+        eprintln!("rank {}: {e}", world.rank());
+        world.abort(1);
+    }
+}

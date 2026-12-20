@@ -43,6 +43,10 @@ fn packed_force_potential_and_diagonal_match_signed_sum() {
             .unwrap();
         assert!(map.interlaces_particles());
         let force = map.forces(&g, &m, &dm, 1.3).unwrap();
+        let layout = mhd_parallel::layout::LocalLayout(NonZeroUsize::MIN);
+        let (slab, work) = map.distributed_forces(&layout, &g, &m, &dm, 1.3).unwrap();
+        assert_eq!(work.sources, m.len() + dm.len());
+        assert_eq!(slab, force);
         let energy = map.energy(&g, &m, &dm, 1.3).unwrap();
         let mut truth = vec![[0.; 4]; mass.len()];
         let (mut full, mut diagonal) = (0., 0.);

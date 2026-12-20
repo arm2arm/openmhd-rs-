@@ -1,8 +1,13 @@
-//! Static 3D TreePM check. The mutual tree work is shared. Only rank zero
-//! performs the long-range FFT. Particle storage remains replicated.
+//! Static 3D TreePM check. The mutual tree work is shared. The slabs mode
+//! distributes the PM mesh too. The upstream tree catalogue stays common.
 use cosmology::{ComovingParticle, EntityId, Multipole, ParticleId, ParticleMesh, Vec3};
 use mhd_io::digest;
-use mpi::{collective::SystemOperation, topology::SimpleCommunicator, traits::*};
+use mhd_parallel::RankTeam;
+use mpi::{
+    Threading, collective::SystemOperation, datatype::PartitionMut, topology::SimpleCommunicator,
+    traits::*,
+};
+use openmhd_mpi::transport::MpiLayout;
 use std::{
     error::Error,
     f64::consts::TAU,
@@ -46,6 +51,56 @@ fn agree(world: &SimpleCommunicator, bytes: &[u8]) -> Result<[u8; 32]> {
     Ok(h)
 }
 
+/// Only the file writer needs all particle accelerations. No FFT plane
+/// crosses the communicator here. The static driver caps the count at 64³.
+fn slab_long(
+    world: &SimpleCommunicator,
+    layout: &MpiLayout<'_>,
+    mesh: &ParticleMesh,
+    catalog: &[ComovingParticle],
+    iteration: usize,
+) -> Result<Option<Vec<Vec3>>> {
+    let rank = world.rank();
+    let range = cosmology::slab_range(catalog.len(), layout);
+    let before = layout.bytes_received.get();
+    let (a, w) = mesh.distributed_mesh_forces(layout, &catalog[range], G)?;
+    let received = layout.bytes_received.get() - before;
+    let root = world.process_at_rank(0);
+    let mut counts = vec![0i32; world.size() as usize];
+    world.all_gather_into(&i32::try_from(3 * a.len())?, &mut counts[..]);
+    let mut end = 0;
+    let offsets: Vec<_> = counts
+        .iter()
+        .map(|n| {
+            let old = end;
+            end += *n;
+            old
+        })
+        .collect();
+    if end as usize != 3 * catalog.len() {
+        return Err("incomplete PM target slices".into());
+    }
+    let gathered = if rank == 0 {
+        let mut values = vec![[0.; 3]; catalog.len()];
+        let mut out = PartitionMut::new(values.as_flattened_mut(), &counts[..], &offsets[..]);
+        root.gather_varcount_into_root(a.as_flattened(), &mut out);
+        Some(values)
+    } else {
+        root.gather_varcount_into(a.as_flattened());
+        None
+    };
+    eprintln!(
+        "slab rank={rank} index={iteration} rows={} deposited={} spectral={} inverse={} samples={} lines={} received={received}",
+        w.sources,
+        w.deposited_nodes,
+        w.spectral_nodes,
+        w.inverse_nodes,
+        w.sampled_nodes,
+        w.fft_lines
+    );
+    Ok(gathered)
+}
+
 fn run(world: &SimpleCommunicator) -> Result<()> {
     let setup = Instant::now();
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -57,7 +112,7 @@ fn run(world: &SimpleCommunicator) -> Result<()> {
         }
         _ => {
             return Err(
-                "expected 16|64 reference|distributed|distributed-overlap|paired [--repeat N]"
+                "expected 16|64 reference|distributed|distributed-overlap|paired|slabs|slab-paired [--repeat N]"
                     .into(),
             );
         }
@@ -73,8 +128,8 @@ fn run(world: &SimpleCommunicator) -> Result<()> {
     let rank = world.rank() as usize;
     let reference = match mode.as_str() {
         "reference" if ranks.get() == 1 => true,
-        "distributed" | "distributed-overlap" => false,
-        "paired" if iterations == 8 && ranks.get() > 1 => false,
+        "distributed" | "distributed-overlap" | "slabs" => false,
+        "paired" | "slab-paired" if iterations == 8 && ranks.get() > 1 => false,
         _ => return Err("expected one rank for reference or distributed mode".into()),
     };
     let args_time = setup.elapsed().as_secs_f64();
@@ -83,6 +138,7 @@ fn run(world: &SimpleCommunicator) -> Result<()> {
     let pm = 2 * n;
     let mesh = ParticleMesh::gaussian_split_tsc(pm, LENGTH, EPS)?
         .with_octree(THETA, Multipole::Quadrupole)?;
+    let layout = MpiLayout::new(world, RankTeam::new(NonZeroUsize::MIN)?, false);
     let mut inputs = Vec::with_capacity(p.len() * 32);
     for v in &p {
         for x in v.position().into_iter().chain([v.mass()]) {
@@ -101,6 +157,8 @@ fn run(world: &SimpleCommunicator) -> Result<()> {
         // balanced positions in the sequence. No additional worker threads.
         let overlap = mode == "distributed-overlap"
             || (mode == "paired" && matches!(iteration, 1 | 2 | 4 | 7));
+        let slabs =
+            mode == "slabs" || (mode == "slab-paired" && matches!(iteration, 1 | 2 | 4 | 7));
         let start = Instant::now();
         let part = if reference {
             mesh.tree_short(&p, G)?
@@ -135,6 +193,14 @@ fn run(world: &SimpleCommunicator) -> Result<()> {
             counts[0], counts[1], counts[2]
         );
         let after_reduce = start.elapsed().as_secs_f64();
+        let early = if slabs {
+            let t = Instant::now();
+            let result = slab_long(world, &layout, &mesh, &p, iteration)?;
+            fft = t.elapsed().as_secs_f64();
+            result
+        } else {
+            early
+        };
         let mut output = 0.;
         if rank == 0 {
             let long = if let Some(field) = early {
@@ -205,8 +271,12 @@ fn run(world: &SimpleCommunicator) -> Result<()> {
 
 fn main() {
     let start = Instant::now();
-    let universe = mpi::initialize().expect("MPI initialization");
+    let (universe, level) =
+        mpi::initialize_with_threading(Threading::Funneled).expect("MPI initialization");
     let world = universe.world();
+    if level < Threading::Funneled {
+        world.abort(2);
+    }
     let rank = world.rank();
     let initialize = start.elapsed().as_secs_f64();
     if let Err(e) = run(&world) {
