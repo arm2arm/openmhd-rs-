@@ -147,83 +147,121 @@ pub(super) fn subscriptions(op: &SharedFaceCurl3, gas: &HaloPlan) -> Result<Halo
 /// Build one receiver word at a time for the local delivery lists. The
 /// target centres come from the physical face graph. The subsequent
 /// expansion uses only the independently checked magnetic stencil graph.
-fn local_samples(
-    op: &SharedFaceCurl3,
-    owners: &[usize],
-    gas: GasPlan<'_>,
-    rank: usize,
-    size: usize,
-) -> Result<RowRoutes> {
-    let n = owners.len();
-    if n != op.mesh().cells().len() {
-        return Err("unmatched potential and gas catalogues".into());
-    }
-    if let GasPlan::Global(plan) = gas {
-        plan.validate(size)?;
-    }
-    let rings = (0..n)
-        .map(|i| op.routing_ring(i))
-        .collect::<Option<Vec<_>>>();
-    let mut targets = vec![0u64; n];
-    let mut next = vec![0u64; n];
-    let mut routes = RowRoutes::cell_masks(rank, size, owners, |word, rows| {
-        let bit = |r: usize| if r / 64 == word { 1u64 << (r % 64) } else { 0 };
-        for (t, &owner) in targets.iter_mut().zip(owners) {
-            *t = bit(owner);
+pub(super) struct PeerGraph<'a> {
+    op: &'a SharedFaceCurl3,
+    owners: &'a [usize],
+    gas: &'a RowRoutes,
+    rings: Option<Vec<(u8, &'a [usize])>>,
+    targets: Vec<u64>,
+    next: Vec<u64>,
+}
+
+impl<'a> PeerGraph<'a> {
+    pub(super) fn new(
+        op: &'a SharedFaceCurl3,
+        owners: &'a [usize],
+        gas: &'a RowRoutes,
+    ) -> Result<Self> {
+        let n = owners.len();
+        if n != op.mesh().cells().len() || n != gas.count() {
+            return Err("unmatched potential and gas catalogues".into());
         }
-        let rounds = if op.owner_slopes() { 1 } else { 2 };
-        for _ in 0..rounds {
-            next.copy_from_slice(&targets);
-            for f in op.mesh().face_endpoints() {
-                let r = f.right.ok_or("incomplete periodic potential face")?;
-                next[f.left] |= targets[r];
-                next[r] |= targets[f.left];
+        Ok(Self {
+            op,
+            owners,
+            gas,
+            rings: (0..n).map(|i| op.routing_ring(i)).collect(),
+            targets: vec![0; n],
+            next: vec![0; n],
+        })
+    }
+
+    /// The scalar fit starts on owners only. Potential donors need one
+    /// face ring and their slopes need at most one more. Both channels
+    /// use the same checked fit graph and the same two scratch vectors.
+    pub(super) fn vector(&mut self, inspect: impl FnMut(usize, &[u64])) -> Result<RowRoutes> {
+        self.samples(if self.op.owner_slopes() { 1 } else { 2 }, inspect)
+    }
+
+    pub(super) fn scalar(&mut self) -> Result<RowRoutes> {
+        self.samples(0, |_, _| {})
+    }
+
+    fn samples(
+        &mut self,
+        rounds: usize,
+        mut inspect: impl FnMut(usize, &[u64]),
+    ) -> Result<RowRoutes> {
+        let rank = self.gas.rank();
+        let size = self.gas.send().len();
+        let op = self.op;
+        let owners = self.owners;
+        let mut routes = RowRoutes::cell_masks(rank, size, owners, |word, rows| {
+            let targets = &mut self.targets;
+            let next = &mut self.next;
+            let bit = |r: usize| if r / 64 == word { 1u64 << (r % 64) } else { 0 };
+            for (t, &owner) in targets.iter_mut().zip(owners) {
+                *t = bit(owner);
             }
-            std::mem::swap(&mut targets, &mut next);
-        }
-        if let Some(graph) = &rings {
-            // Centre values stay live as each radius advances. Never
-            // propagate a bit received during the same round.
-            let depth = graph.iter().map(|g| g.0).max().unwrap_or(0);
-            for remaining in (1..=depth).rev() {
-                for (i, &(radius, _)) in graph.iter().enumerate() {
-                    if radius == remaining {
-                        rows[i] |= targets[i];
-                    }
+            for round in 1..=rounds {
+                next.copy_from_slice(targets);
+                for f in op.mesh().face_endpoints() {
+                    let r = f.right.ok_or("incomplete periodic potential face")?;
+                    next[f.left] |= targets[r];
+                    next[r] |= targets[f.left];
                 }
-                next.copy_from_slice(rows);
-                for (i, &(_, neighbours)) in graph.iter().enumerate() {
-                    if rows[i] != 0 {
-                        for &j in neighbours {
-                            next[j] |= rows[i];
+                std::mem::swap(targets, next);
+                if word == rank / 64 {
+                    inspect(round, targets);
+                }
+            }
+            if let Some(graph) = &self.rings {
+                // Centre values stay live as each radius advances. Never
+                // propagate a bit received during the same round.
+                let depth = graph.iter().map(|g| g.0).max().unwrap_or(0);
+                for remaining in (1..=depth).rev() {
+                    for (i, &(radius, _)) in graph.iter().enumerate() {
+                        if radius == remaining {
+                            rows[i] |= targets[i];
+                        }
+                    }
+                    next.copy_from_slice(rows);
+                    for (i, &(_, neighbours)) in graph.iter().enumerate() {
+                        if rows[i] != 0 {
+                            for &j in neighbours {
+                                next[j] |= rows[i];
+                            }
+                        }
+                    }
+                    rows.copy_from_slice(next);
+                }
+            } else {
+                for (i, &bits) in targets.iter().enumerate() {
+                    if bits != 0 {
+                        rows[i] |= bits;
+                        for j in op.routing_owners(i) {
+                            rows[j] |= bits;
                         }
                     }
                 }
-                rows.copy_from_slice(&next);
             }
-        } else {
-            for (i, &bits) in targets.iter().enumerate() {
-                if bits != 0 {
-                    rows[i] |= bits;
-                    for j in op.routing_owners(i) {
-                        rows[j] |= bits;
-                    }
-                }
-            }
-        }
-        if let GasPlan::Global(p) = gas {
-            for (i, mask) in rows.iter_mut().enumerate() {
-                for &r in p.receivers(i) {
-                    *mask |= bit(r);
-                }
-            }
-        }
-        Ok(())
-    })?;
-    if let GasPlan::Local(p, _) = gas {
-        routes.include(p)?;
+            Ok(())
+        })?;
+        routes.include(self.gas)?;
+        Ok(routes)
     }
-    Ok(routes)
+}
+
+/// Compact selection for a dense closing state or an opening witness.
+pub(super) fn vector_plan(
+    op: &SharedFaceCurl3,
+    owners: &[usize],
+    gas: &CellPlan,
+) -> Result<CellPlan> {
+    Ok(match gas {
+        CellPlan::Global(p) => CellPlan::Global(subscriptions(op, p)?),
+        CellPlan::Local(p) => CellPlan::Local(PeerGraph::new(op, owners, p)?.vector(|_, _| {})?),
+    })
 }
 
 impl CellMap {
@@ -231,7 +269,7 @@ impl CellMap {
         &self,
         layout: &dyn Transport,
         op: &SharedFaceCurl3,
-        gas: GasPlan<'_>,
+        gas: &CellPlan,
         tick: u32,
         cells: &[CellState3],
         stencil: &mut Stencil,
@@ -248,29 +286,24 @@ impl CellMap {
         // Mark exactly the expected ordinals before unpacking. A missing
         // or additional row is a collective error even on an empty rank.
         let mut slots = vec![usize::MAX; n];
-        let (elapsed, rows) = if layout.local_face_routes() {
-            let plan = agreed(
-                layout,
-                local_samples(op, &self.owner, gas, rank, layout.rank_count().get()),
-            )?;
-            for &i in plan.kept().iter().chain(plan.recv().iter().flatten()) {
-                slots[i] = 0;
-            }
-            (
-                start.elapsed(),
-                layout.predict_local_potential(&plan, &compute)?,
-            )
-        } else {
-            let GasPlan::Global(gas) = gas else {
-                return Err("unavailable direct magnetic delivery".into());
-            };
-            let plan = subscriptions(op, gas)?;
-            for (i, slot) in slots.iter_mut().enumerate() {
-                if plan.wanted(i, rank) {
-                    *slot = 0;
+        let (elapsed, rows) = match agreed(layout, vector_plan(op, &self.owner, gas))? {
+            CellPlan::Local(plan) => {
+                for &i in plan.kept().iter().chain(plan.recv().iter().flatten()) {
+                    slots[i] = 0;
                 }
+                (
+                    start.elapsed(),
+                    layout.predict_local_potential(&plan, &compute)?,
+                )
             }
-            (start.elapsed(), layout.predict_potential(&plan, &compute)?)
+            CellPlan::Global(plan) => {
+                for (i, slot) in slots.iter_mut().enumerate() {
+                    if plan.wanted(i, rank) {
+                        *slot = 0;
+                    }
+                }
+                (start.elapsed(), layout.predict_potential(&plan, &compute)?)
+            }
         };
         let unpack = (|| -> Result<()> {
             let mut a = Vec::with_capacity(rows.len());
@@ -456,7 +489,18 @@ mod tests {
         for op in [&full, &cut, &compressed] {
             let reference = subscriptions(op, &wide)?;
             for rank in [0, 1, 63, 64, 65, 66] {
-                let plan = local_samples(op, wide.owners(), GasPlan::Global(&wide), rank, 67)?;
+                let local = RowRoutes::cell_masks(rank, 67, wide.owners(), |word, masks| {
+                    for (i, bits) in masks.iter_mut().enumerate() {
+                        for &r in wide.receivers(i) {
+                            if r / 64 == word {
+                                *bits |= 1u64 << (r % 64);
+                            }
+                        }
+                    }
+                    Ok(())
+                })?;
+                let plan = PeerGraph::new(op, wide.owners(), &local)?.vector(|_, _| {})?;
+                super::super::inputs::check_peer(op, &wide, &local)?;
                 let mut want = plan.kept().to_vec();
                 for (other, received) in plan.recv().iter().enumerate() {
                     let keys: Vec<_> = (0..n)

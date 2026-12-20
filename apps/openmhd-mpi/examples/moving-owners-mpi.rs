@@ -857,6 +857,40 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         .ok_or("missing closed magnetic traffic")?;
                     eprintln!("FIELDCUT {rank} {step} {n} {here} {kept} {remote} {sent}");
                 }
+                if let Some(l) =
+                    layout.filter(|_| p.close_gas.is_some() || p.opening_rows.is_some())
+                {
+                    // After reopening, the first mixed tick can already
+                    // have overwritten moving-gas. Only sample it at close.
+                    let closing = p.close_gas.is_some();
+                    let phase = if closing { "close" } else { "open" };
+                    for (name, kind, expected) in [
+                        ("moving-gas", "gas", p.close_gas.map(|v| v[4])),
+                        (
+                            "moving-closed-field",
+                            "field",
+                            p.close_field
+                                .map(|v| v[2])
+                                .or(p.magnetic_inputs.map(|v| v[2])),
+                        ),
+                        ("moving-closed-a", "a", p.magnetic_inputs.map(|v| v[3])),
+                        ("moving-closed-phi", "phi", p.magnetic_inputs.map(|v| v[4])),
+                    ] {
+                        if let (Some(count), Some([bytes, dense])) =
+                            (expected, l.last_cell_storage(name))
+                        {
+                            let [n, here, kept, remote, sent] = l
+                                .last_sparse_rows(name)
+                                .ok_or("missing synchronized cell census")?;
+                            if n != p.cells || here != kept || kept + remote != count {
+                                return Err("unmatched synchronized peer list".into());
+                            }
+                            eprintln!(
+                                "SYNCROUTE {rank} {step} {phase} {kind} {n} {here} {kept} {remote} {sent} {bytes} {dense}"
+                            );
+                        }
+                    }
+                }
                 if p.close_gas.is_some() != (owner_gas && p.close_rates.is_some()) {
                     return Err("unmatched closing gas and rate paths".into());
                 }
