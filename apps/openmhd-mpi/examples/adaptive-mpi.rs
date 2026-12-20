@@ -1,5 +1,7 @@
 //! Compare complete moving checkpoints, including a restart with pending
 //! fluxes, across MPI layouts. Use the same executable for the serial run.
+#[path = "adaptive/density.rs"]
+mod density;
 #[path = "../../../crates/mhd-vector-pot/examples/adaptive_mesh/fixture.rs"]
 mod fixture;
 #[path = "adaptive/gravity.rs"]
@@ -19,6 +21,9 @@ fn segment(layout: Option<&MpiLayout<'_>>, args: &[String]) -> Result<()> {
     let [source, stop, destination] = args else {
         return Err("expected new|PATH pending|end PATH".into());
     };
+    if let Some(mode) = stop.strip_prefix("owner-density-") {
+        return density::run(layout, source, mode, destination);
+    }
     if matches!(
         stop.as_str(),
         "split" | "joint" | "owner-split" | "owner-joint"

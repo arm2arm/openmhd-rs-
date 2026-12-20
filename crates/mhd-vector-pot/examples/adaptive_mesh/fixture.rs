@@ -58,6 +58,8 @@ pub fn setup_with_cap(n: usize, mode: &str, boost: Vec3, cap: f64) -> Result<Ada
                 std::array::from_fn(|k| TAU * (c.generator.position[k] + c.centroid_offset[k]));
             let density = if matches!(mode, "field" | "uniform") {
                 1.
+            } else if mode == "nonlinear" {
+                1. + 0.68 * p[0].sin() + 0.16 * p[1].cos() + 0.08 * p[2].sin()
             } else if patch {
                 1. + 0.25 * p[0].sin() * (PI * h).sin() / (PI * h)
             } else {
@@ -99,8 +101,14 @@ pub fn setup_with_cap(n: usize, mode: &str, boost: Vec3, cap: f64) -> Result<Ada
             }
         })
         .collect();
-    let run = MovingSteps3::new(sim, motion, if patch { 0. } else { 4. * DT }, cap, 100_000)?
-        .with_cell_step_caps(caps)?;
+    let end = if patch {
+        0.
+    } else if mode == "nonlinear" {
+        16. * DT
+    } else {
+        4. * DT
+    };
+    let run = MovingSteps3::new(sim, motion, end, cap, 100_000)?.with_cell_step_caps(caps)?;
     AdaptiveSteps3::new(run, 77, 1326)
 }
 

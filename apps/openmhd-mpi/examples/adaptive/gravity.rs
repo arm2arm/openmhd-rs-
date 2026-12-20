@@ -8,6 +8,35 @@ use mhd_vector_pot::moving3::{Result, local_steps::MovingKdk3};
 use openmhd_mpi::transport::MpiLayout;
 use std::{fs, io::Write};
 
+pub(super) fn unpack(
+    rank: usize,
+    window: usize,
+    r: MovingKdk3<mhd_vector_pot::moving3::local_steps::OwnerTick3>,
+) -> Result<MovingKdk3> {
+    if r.events.iter().filter(|e| e.migration.is_some()).count() != 1 {
+        return Err("expected one adaptive owner exchange".into());
+    }
+    for row in &r.events {
+        let m = row.migration.unwrap_or_default();
+        println!(
+            "OWNER {rank} {window} {} {} {} {} {} {} {} {}",
+            row.tick.event.tick,
+            row.tick.event.committed_cells,
+            row.local_commits,
+            row.local_pending,
+            usize::from(row.migration.is_some()),
+            m.sent,
+            m.sent_pending,
+            m.received
+        );
+    }
+    Ok(MovingKdk3 {
+        opening: r.opening,
+        closing: r.closing,
+        events: r.events.into_iter().map(|r| r.tick).collect(),
+    })
+}
+
 pub fn run(
     layout: Option<&MpiLayout<'_>>,
     source: &str,
@@ -107,31 +136,7 @@ pub fn run(
                 |_, all| Ok(mesh.forces(all, 1.)?),
                 |gas, force| gas.advance_kdk_with_owners(fixture::DT, l, true, force),
             )?;
-            if r.events.iter().filter(|e| e.migration.is_some()).count() != 1 {
-                return Err("expected one adaptive owner exchange".into());
-            }
-            for row in &r.events {
-                let m = row.migration.unwrap_or_default();
-                println!(
-                    "OWNER {rank} {window} {} {} {} {} {} {} {} {}",
-                    row.tick.event.tick,
-                    row.tick.event.committed_cells,
-                    row.local_commits,
-                    row.local_pending,
-                    usize::from(row.migration.is_some()),
-                    m.sent,
-                    m.sent_pending,
-                    m.received
-                );
-            }
-            (
-                MovingKdk3 {
-                    opening: r.opening,
-                    closing: r.closing,
-                    events: r.events.into_iter().map(|r| r.tick).collect(),
-                },
-                work,
-            )
+            (unpack(rank, window, r)?, work)
         } else {
             joint::advance(
                 &mut gas,
