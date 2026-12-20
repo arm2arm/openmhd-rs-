@@ -16,6 +16,28 @@ use cells::Cells;
 type Rows = Vec<Vec<(usize, bool)>>;
 type RingReader<'a> = dyn Fn(usize, &mut Vec<(usize, bool)>) -> Result<(), FitError3> + 'a;
 
+/// Traverse the canonical faces once before their remote payloads are
+/// discarded. Each cell sees ascending ordinals and a self-image sees the
+/// positive side first, exactly as in the checked packed fan.
+pub(super) fn check_streamed_closure(g: &ValidatedGeometry3) -> Result<(), super::GeometryError3> {
+    let mut sums = vec![([0.; 3], 0.); g.cells().len()];
+    for j in 0..g.face_count() {
+        let face = surfaces::project(g, j);
+        check_surface(&face, sums.len(), Boundary3::Periodic)
+            .map_err(|_| super::GeometryError3::InvalidTopology("invalid closure surface"))?;
+        let right = face.right.ok_or(super::GeometryError3::InvalidLocalIndex)?;
+        for (i, forward) in [(face.left, true), (right, false)] {
+            let (closure, area) = &mut sums[i];
+            add_side(&face, forward, closure, area);
+        }
+    }
+    for (closure, area) in sums {
+        adjacency::check_closure(closure, area)
+            .map_err(|_| super::GeometryError3::InvalidTopology("signed area closure"))?;
+    }
+    Ok(())
+}
+
 mod metric;
 pub use metric::{MetricRadius3, MetricSupport3};
 

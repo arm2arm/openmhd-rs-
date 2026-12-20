@@ -231,6 +231,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--cap-clock needs --stencil-open".into());
     }
     let args = if cap_clock { &args[1..] } else { args };
+    let export = args.first().is_some_and(|s| s == "--audit-surface-export");
+    if export && !owner_slopes {
+        return Err("--audit-surface-export requires --owner-slopes".into());
+    }
+    let args = if export { &args[1..] } else { args };
     let reader = args
         .first()
         .and_then(|s| s.strip_prefix("--restart-reader="))
@@ -1938,6 +1943,30 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     peak_kib().unwrap_or(0),
                     layout.map_or(0, |l| l.work.get()),
                     layout.map_or(0, |l| l.bytes_received.get())
+                );
+            }
+            if export && finished {
+                let Driver::Parallel(run) = &driver else {
+                    return Err("surface audit needs parallel owners".into());
+                };
+                let l = layout.ok_or("missing collective layout")?;
+                let [cells, own] = run.closed_field_storage().ok_or("no owner field")?;
+                let before = l.bytes_received.get();
+                let started = Instant::now();
+                let (_, g, field) = run
+                    .collect_closed_field()?
+                    .ok_or("missing diagnostic field")?;
+                let elapsed = started.elapsed();
+                let bytes = l.bytes_received.get() - before;
+                let [n, _, _, _, _, _, _, _, cached] = g.surface_routing();
+                if field.len() != cells || cached != n || g.try_faces()?.len() != g.face_count() {
+                    return Err("unverified surface export".into());
+                }
+                eprintln!(
+                    "EXPORT {rank} {cells} {own} {} {cached} {bytes} {:.9} {}",
+                    g.face_count(),
+                    elapsed.as_secs_f64(),
+                    peak_kib().unwrap_or(0)
                 );
             }
             return Ok(());

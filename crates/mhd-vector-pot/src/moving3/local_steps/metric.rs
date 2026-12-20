@@ -60,7 +60,7 @@ impl FluxJobs {
         if self.epoch != support.geometry().epoch() {
             return Err("stale surface assignment".into());
         }
-        support.route_owner_faces(&self.indices)?;
+        support.distribute_owner_faces(&self.indices)?;
         Ok(())
     }
 
