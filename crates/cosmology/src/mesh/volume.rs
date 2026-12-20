@@ -6,6 +6,7 @@ mod balance;
 mod clocks;
 mod integrate;
 mod short;
+mod short_cross;
 use super::interlace::{Pair, Shift, Transfer};
 
 pub use adjoint::FaceMomentum;
@@ -13,6 +14,7 @@ pub use balance::{CicAnchor, CicBalance, CicOrigin, RemapReport};
 pub use clocks::{HeldVolumeKicks, SlabKicks, VolumeKick, VolumeKickBins};
 
 pub use short::VolumeShort;
+pub use short_cross::ShortCross;
 
 use super::{ComovingParticle, Error, ParticleMesh, Vec3, allocate, positive};
 use moving_mesh::three_d::{Boundary3, GeometryEpoch3, ValidatedGeometry3};
