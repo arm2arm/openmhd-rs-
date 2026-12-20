@@ -112,3 +112,45 @@ kick to pass, and the final native files to be identical. Measure
 time, memory, gravity traffic and pending migration for each layout.
 Preserve the previous failures and stop on any disagreement. This
 comparison does not test collapse.
+
+## Reproduction
+
+The [geometry archive](../../../../tests/reference/m4_adaptation/6f7f9daa9b/geometry.zip)
+stores the six timing cases and eleven solver cases through block four.
+Run `python3 -B benchmarks/m4/adaptation/force_reference/test_local_gravity.py -v`
+with Python 3.12. Replace `-v` with `--report` for the individual
+measurements. All times are elapsed seconds on the slowest rank. RSS
+is the largest reported process high-water mark, in KiB.
+
+For the profiling build apply the
+[timer patch](../../../../tests/reference/m4_adaptation/6f7f9daa9b/profile.patch.gz)
+to a clean checkout of `83a7fc9e` with `gzip -dc profile.patch.gz | git apply -`.
+Build the same locked `adaptive-mpi` example as in [the earlier run](HELD_SLABS.md#reproduction).
+Use serial mixed and fine, two-rank mixed with shared gravity, two-
+and four-rank mixed slabs, and two-rank fine slabs at block one.
+
+For the new route build the uninstrumented example at `6f7f9daa9b`.
+Use the same settings, a fresh output directory and one worker per
+rank. Run the seven first-block cases on separate allocations.
+Repeat the serial and two-rank local commands with `fine` and new
+destinations. Compare those two files to each other. Check the two
+routed openings by removing `local-` and compare against serial.
+
+```sh
+"$exe" serial new owner-density-live8-pair3-mixed-one "$out/serial1"
+mpiexec -n 2 "$exe" 1 new owner-density-local-slabs-live8-pair3-mixed-one "$out/start"
+mpiexec -n 4 "$exe" 1 new owner-density-local-slabs-live8-pair3-mixed-one "$out/test"
+cmp "$out/serial1" "$out/start"
+cmp "$out/serial1" "$out/test"
+```
+
+After the opening checks, run the four-block serial and routed
+controls from [the earlier comparison](HELD_SLABS.md#reproduction).
+Use the same uninstrumented executable throughout.
+
+```sh
+mpiexec -n 4 "$exe" 1 new owner-density-local-slabs-live8-pair3-mixed-four "$out/local"
+mpiexec -n 4 "$exe" 1 "$out/start" owner-density-local-slabs-live8-pair3-mixed-four "$out/retry"
+cmp "$out/serial" "$out/local"
+cmp "$out/local" "$out/retry"
+```
