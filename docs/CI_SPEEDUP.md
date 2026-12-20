@@ -121,3 +121,58 @@ failures above for comparison.
 Six pushes superseded previous checks on #119. Four pushes updated only
 the request log. Batch new owner entries on a separate local branch during
 a pending review. Push the batch with the next change that needs CI.
+
+## Cold development build, 20 December 2026 UTC
+
+The ten first-parent merges ending at `4004c906` all passed the full
+serial job on main. Times below are seconds from the Actions job and
+step timestamps, excluding queueing. The test column includes the
+compile time reported by Cargo. The [PR scorecard](paper/VALIDATION_LATENCY.md)
+measures a different interval across all final workflows on a PR head.
+
+| Main run | Revision | Job | Build | Test | Test compile | Passed |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| [50655227511](https://github.com/arm2arm/openmhd-rs-/actions/runs/50655227511/job/156305546295) | `4004c906` | 1611 | 119 | 1236 | 614 | 1148 |
+| [50655199171](https://github.com/arm2arm/openmhd-rs-/actions/runs/50655199171/job/156305446839) | `d3c428e3` | 1966 | 151 | 1560 | 964 | 1148 |
+| [50655176960](https://github.com/arm2arm/openmhd-rs-/actions/runs/50655176960/job/156305369244) | `9ff45812` | 1646 | 114 | 1223 | 607 | 1148 |
+| [50655152860](https://github.com/arm2arm/openmhd-rs-/actions/runs/50655152860/job/156305293624) | `598d9958` | 1480 | 117 | 1138 | 705 | 1146 |
+| [50655121023](https://github.com/arm2arm/openmhd-rs-/actions/runs/50655121023/job/156305191962) | `cfb41ded` | 1553 | 112 | 1198 | 599 | 1146 |
+| [50655096664](https://github.com/arm2arm/openmhd-rs-/actions/runs/50655096664/job/156305114711) | `227db79c` | 1591 | 118 | 1222 | 618 | 1146 |
+| [50655060335](https://github.com/arm2arm/openmhd-rs-/actions/runs/50655060335/job/156304999132) | `bc738c89` | 1561 | 115 | 1202 | 601 | 1143 |
+| [50655018808](https://github.com/arm2arm/openmhd-rs-/actions/runs/50655018808/job/156304867528) | `7b6e2227` | 1574 | 114 | 1199 | 614 | 1143 |
+| [50654982160](https://github.com/arm2arm/openmhd-rs-/actions/runs/50654982160/job/156304750587) | `0e6dd57c` | 1311 | 100 | 979 | 496 | 1139 |
+| [50654914564](https://github.com/arm2arm/openmhd-rs-/actions/runs/50654914564/job/156304537921) | `dd4728d7` | 1089 | 73 | 745 | 403 | 1139 |
+| Median | | 1567.5 | 114.5 | 1200.5 | 610.5 | 1146 |
+
+Each run reported 71 Rust suite summaries, zero failures and ten
+ignored release tests. The test step dominates, with about half of its
+time in compilation. It already emits only source line tables. The
+largest separate compiler step still emitting full debug information
+was the unoptimized workspace build. Use `CARGO_PROFILE_DEV_DEBUG=line-tables-only`
+for that step alone. This retains source locations for backtraces and
+omits local variable and type information from the CI build. The test
+optimizer, debug assertions, overflow checks and all five Rust gate
+commands stay unchanged. Local developer builds keep their defaults.
+
+On `4004c906`, Slurm job 7133 ran `cargo build --workspace --locked` twice
+with Rust 1.85.1, two CPUs, a 12 GiB allocation, offline dependencies
+and a fresh target directory each time. The line-table build ran first.
+
+| Dev debug information | Wall seconds | Max RSS (KiB, GNU time) | Target (KiB, `du -sk`) |
+| --- | ---: | ---: | ---: |
+| Full (default) | 191.99 | 2,669,988 | 684,828 |
+| Line tables | 159.71 | 2,125,284 | 270,068 |
+
+Both produced the same seven executable names and identical generated
+restart settings. Job 7147 checked all 134 workflow steps against the
+base revision. Only the build environment changed. All 23 CI tests
+passed. The workflow tests also rejected five deliberate regressions in
+checkout depth, permissions, test optimization and failure handling.
+Job 7149 confirmed line tables in all seven binaries from each build.
+Both `cargo test -p mhd-core --locked` runs used the CI test profile.
+The unit test executable hash and all 33 passing test names matched.
+Formatting and strict all-target, all-feature Clippy passed.
+
+The measured 16.8% saving applies to one pair of standalone cold builds.
+Hosted CI runs Clippy first and can reuse its artifacts. Compare future
+hosted build and job times separately before extrapolating the saving.

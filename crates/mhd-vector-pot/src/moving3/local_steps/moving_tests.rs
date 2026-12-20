@@ -240,6 +240,68 @@ fn free_stream(sim: &PeriodicMhd3) {
 }
 
 #[test]
+fn stationary_mixed_drift_matches_rebuilt_epochs_and_pending_restart() -> Result<()> {
+    use parallel::layout::LocalLayout;
+
+    let layout = LocalLayout(NonZeroUsize::new(2).unwrap());
+    for irregular in [false, true] {
+        let start = cloud(irregular, true)?;
+        let still = start.restage_motion(start.velocity.keys().map(|&k| (k, [0.; 3])).collect())?;
+        let epoch = Arc::clone(&still.epoch);
+        let mut serial = mixed(still, MeshMotion3::Prescribed, DT)?;
+        let (mut reference, _) = MovingSteps3::from_checkpoint(&serial.checkpoint_bytes(b"")?)?;
+        let original = Arc::clone(&reference.synchronized().epoch);
+        let mut resumed = None::<MovingSteps3>;
+        while !serial.is_finished() {
+            let accepted = serial.advance()?;
+            assert_eq!(accepted, reference.advance_with_distributed_faces(&layout)?);
+            let native = serial.checkpoint_bytes(b"stationary")?;
+            assert_eq!(native, reference.checkpoint_bytes(b"stationary")?);
+            if let Some(other) = &mut resumed {
+                assert_eq!(accepted, other.advance()?);
+                assert_eq!(native, other.checkpoint_bytes(b"stationary")?);
+            } else if serial.pending_cells() > 0 {
+                let (restart, meta) = MovingSteps3::from_checkpoint(&native)?;
+                assert_eq!(meta, b"stationary");
+                resumed = Some(restart);
+            }
+        }
+        assert!(resumed.is_some_and(|r| r.is_finished()));
+        assert!(Arc::ptr_eq(&epoch, &serial.synchronized().epoch));
+        assert!(!Arc::ptr_eq(&original, &reference.synchronized().epoch));
+    }
+    Ok(())
+}
+
+#[test]
+fn stationary_epoch_requires_exact_lifted_sites_and_zero_velocity() -> Result<()> {
+    let sim = cloud(false, false)?;
+    let epoch = Arc::clone(&sim.epoch);
+    let mut sites = GeneratorPath3::new(sim.geometry()).sites().to_vec();
+    assert!(epoch.same_generators(&sites));
+    assert!(!epoch.same_generators(&sites[1..]));
+    sites.swap(0, 1);
+    assert!(!epoch.same_generators(&sites));
+    sites.swap(0, 1);
+    sites[0].winding = Image3([1, 0, 0]);
+    assert!(!epoch.same_generators(&sites));
+    sites[0].winding = Image3::ZERO;
+    let x = sites[0].position[0];
+    sites[0].position[0] = f64::from_bits(x.to_bits() + 1);
+    assert!(!epoch.same_generators(&sites));
+
+    // A real velocity can round to no measured displacement over a tick.
+    let tiny = sim.restage_motion(sim.velocity.keys().map(|&k| (k, [1e-30; 3])).collect())?;
+    let epoch = Arc::clone(&tiny.epoch);
+    let mut steps = mixed(tiny, MeshMotion3::Prescribed, DT)?;
+    while !steps.is_finished() {
+        steps.advance()?;
+    }
+    assert!(!Arc::ptr_eq(&epoch, &steps.synchronized().epoch));
+    Ok(())
+}
+
+#[test]
 fn deformation_preserves_uniform_mhd_and_restarts_pending_exchanges() -> Result<()> {
     let mut run = mixed(cloud(false, false)?, MeshMotion3::Prescribed, DT)?;
     let parent = run.synchronized().checkpoint_bytes(b"pending")?;

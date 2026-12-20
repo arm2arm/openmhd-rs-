@@ -2,7 +2,7 @@
 from copy import deepcopy
 import unittest
 
-from wave_errors import GUIDE, check, extract
+from wave_errors import GUIDE, campaign, check, extract
 
 
 def sample(time, step):
@@ -14,6 +14,14 @@ def sample(time, step):
 
 
 class Histories(unittest.TestCase):
+    def test_recovery_begins_at_first_unfinished_window(self):
+        self.assertEqual(campaign(94), "wave-45-128-b2ac54f764")
+        self.assertEqual(campaign(95), "wave-95-128-from94-20261220a")
+        self.assertEqual(campaign(96), campaign(95))
+        for invalid in (36, 129):
+            with self.assertRaises(ValueError):
+                campaign(invalid)
+
     def setUp(self):
         self.trajectory, self.records = [], []
         for n in (1, 2):

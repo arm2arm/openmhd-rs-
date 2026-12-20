@@ -61,6 +61,7 @@ def render(folder, output):
     b.set_ylim(.0, 2.0)
     b.set_yticks([0., .5, 1., 1.5, 2.])
     styles = ("-", (0, (1., 2.)), (0, (5., 2.)))
+    upper = max(WAVES, key=lambda w: max(frame[-1][ERROR] for frame in data[w]))
     for color, wave in zip(COLORS, WAVES):
         group = data[wave]
         values = [100.*max(frame[i][ERROR] for frame in group) for i in range(len(x))]
@@ -73,8 +74,15 @@ def render(folder, output):
             # Keep the text below the entire rising limb where the two
             # endpoints approach one another near three quarters of a period.
             shift = -60 if values[-1] > 68.64 else 12
-        a.annotate(f"{values[-1]:.2f}%", (x[-1], values[-1]), xytext=(-3, shift),
-                   textcoords="offset points", color=color, ha="right", weight="bold")
+        # The W96 endpoints are close enough for their labels to fit in
+        # the gutter. Keep the older plot placements reproducible.
+        if through >= 96:
+            offset = (7, 3 if wave == upper else -8)
+            align = "left"
+        else:
+            offset, align = (-3, shift), "right"
+        a.annotate(f"{values[-1]:.2f}%", (x[-1], values[-1]), xytext=offset,
+                   textcoords="offset points", color=color, ha=align, weight="bold")
         for op, style, text in zip(OPERATORS, styles, ("Cell LS", "Face mean", "Limited face")):
             peaks = [1000.*max(frame[i]["divergence_rms"][op] for frame in group) for i in range(len(x))]
             require(all(0. <= v <= b.get_ylim()[1] for v in peaks),

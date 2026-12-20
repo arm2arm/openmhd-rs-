@@ -927,6 +927,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     eprintln!("WRITERRATES {rank} {step} {own} {assembled} {total} {bytes} {meta}");
                 }
                 if let Some([own, imported, total, bytes]) = p.close_fluxes {
+                    let [rounds, rows, peak] = p
+                        .close_flux_blocks
+                        .ok_or("missing Lloyd flux block census")?;
+                    let ranks = layout.ok_or("missing Lloyd layout")?.ranks().get();
+                    let packets = if rank == 0 { ranks } else { 1 };
                     if !lloyd_close
                         || !report.event.synchronized
                         || problem == "wave"
@@ -934,10 +939,17 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         || total != report.event.committed_faces
                         || (rank == 0 && own + imported != total)
                         || (rank != 0 && (imported != 0 || bytes != 0))
+                        || rounds != total.div_ceil(512)
+                        || rows > 512
+                        || peak != 120 * packets + 72 * rows
+                        || (rank == 0
+                            && (rows != total.min(512)
+                                || bytes != 120 * (ranks - 1) * rounds + 72 * imported))
                     {
                         return Err("invalid Lloyd close flux census".into());
                     }
                     eprintln!("LLOYDFLUX {rank} {step} {own} {imported} {total} {bytes}");
+                    eprintln!("FLUXBLOCKS {rank} {step} {rounds} {rows} {peak}");
                 }
                 if let Some([owned, sent, received, faces]) = p.motion_rows {
                     // A Cartesian product has local derivative rows but

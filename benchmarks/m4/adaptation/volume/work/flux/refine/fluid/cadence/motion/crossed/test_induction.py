@@ -3,10 +3,40 @@ import unittest
 
 import numpy as np
 
-from induction import GRID, N, SITES, compatible, divergences, exact, geometry, near
+from induction import GRID, N, SITES, compatible, divergences, exact, geometry, measure, near
 
 
 class Tests(unittest.TestCase):
+    def test_refined_cubes_and_grid_mismatch(self):
+        previous = None
+        for side in (8, 16, 32):
+            exact_div, flux = exact(side)
+            self.assertEqual(exact_div.shape, (side**3, 3))
+            self.assertLess(flux, 1e-14)
+            peak = np.max(np.abs(exact_div[:, 0]))
+            if previous is not None:
+                self.assertGreater(previous/peak, 2.)
+            previous = peak
+        with self.assertRaisesRegex(ValueError, "wrong resolution"):
+            measure(("fixed", "mixed", "live"), b"GRID 16 32 8\n", side=16)
+        with self.assertRaisesRegex(ValueError, "gas site count"):
+            geometry(SITES, 16)
+
+    def test_refinement_cannot_mix_physical_clocks(self):
+        case = ("fixed", "mixed", "off")
+        with self.assertRaisesRegex(ValueError, "wrong case"):
+            measure(case, b"GRID 8 16 8\nINDUCTION fixed mixed off 0.001953125\n",
+                    subdivisions=4)
+        with self.assertRaisesRegex(ValueError, "induction clock"):
+            measure(case, b"", subdivisions=2)
+        for sub in (8, 16):
+            for other in (("fixed", "fast", "live"), ("advect", "mixed", "off")):
+                with self.assertRaisesRegex(ValueError, "time refinement control"):
+                    measure(other, b"", subdivisions=sub)
+            with self.assertRaisesRegex(ValueError, "wrong case"):
+                measure(case, b"GRID 8 16 8\nINDUCTION fixed mixed off 0.00048828125\n",
+                        subdivisions=sub)
+
     def test_exact_field_has_independent_divergence(self):
         diagnostic, flux = exact()
         self.assertLess(flux, 1e-14)

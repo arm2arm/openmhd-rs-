@@ -68,6 +68,7 @@ enum Fault {
     CloseFinite,
     CloseChecksum,
     CloseMissing,
+    CloseLateMissing,
     CloseOwner,
     CloseGeneration,
     CloseReceipt,
@@ -333,10 +334,17 @@ impl Layout for Check<'_> {
                     fault @ (Fault::CloseFinite
                     | Fault::CloseChecksum
                     | Fault::CloseMissing
+                    | Fault::CloseLateMissing
                     | Fault::CloseOwner
                     | Fault::CloseGeneration) => {
                         const BLOCK: u64 = 0x4d33_4c43_0000_0001;
                         if let Ok(payload) = mhd_io::unseal(&input[i], BLOCK) {
+                            // The 537-face fixture must reach another exchange
+                            // after the writer has hashed the first 512 rows.
+                            if fault == Fault::CloseLateMissing {
+                                self.fault.set(Fault::CloseMissing);
+                                return Ok(input);
+                            }
                             let mut body = payload.to_vec();
                             match fault {
                                 Fault::CloseFinite => {
@@ -1312,6 +1320,7 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
         Fault::CloseFinite,
         Fault::CloseChecksum,
         Fault::CloseMissing,
+        Fault::CloseLateMissing,
         Fault::CloseOwner,
         Fault::CloseGeneration,
         Fault::CloseReceipt,

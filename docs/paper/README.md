@@ -8,6 +8,8 @@ This review combines the [16 December expert-guidance draft](https://github.com/
 
 The [interval opening profile](OPENING_COSTS.md) separates path certification, motion and restaging in five archived MPI runs. Run `python3 -B docs/paper/opening_costs.py` to print its table. The timing tests below also verify this reduction.
 
+The [validation timing supplement](VALIDATION_LATENCY.md) documents the interruption and restart in Section 5.5. It distinguishes cluster events from CI execution, integration and assistant activity. The paper reports elapsed times without assigning the full interruption to a hardware fault.
+
 ## Reproduce the tables
 
 Run from the repository root with Python 3.11 or newer. The archive checks use only the standard library. No MPI installation, simulation allocation or external service is needed to read the archived results.
@@ -19,6 +21,8 @@ python3 -B docs/paper/locality.py
 python3 -B docs/paper/test_locality.py -v
 python3 -B docs/paper/rounds.py
 python3 -B docs/paper/test_rounds.py -v
+python3 -B docs/paper/latency.py
+python3 -B docs/paper/test_latency.py -v
 python3 -B benchmarks/m3/peer-faces/test_faces.py -v
 python3 -B benchmarks/m3/incident-clocks/test_incident.py -v
 python3 -B benchmarks/m3/restart/test_restart.py -v
@@ -38,7 +42,8 @@ python3 -B docs/paper/evidence.py --from-git
 * [rounds.py](rounds.py) checks the stored timing and work counters against the [six permutations](../../tests/reference/m3_swept_cover/f01c45d557/orders.py.txt) and [six pairs](../../tests/reference/m3_trajectory_halo/7ddb26ba78/orders.py.txt) used on REANA. It verifies all four allocation identities and the hashes of the order and case runners. Each trial retained the hashes of its final checkpoint and per-rank trace. The native reference files are shared with the existing M3 archives. The table compares modes in the same round before taking medians.
 * Run `python3 -B docs/paper/plot_rounds.py` to regenerate [Figure S2](paired-times.svg) from those same observations. The tests recompute each percentage from the maximum rank times and compare the entire SVG with the checked-in figure. Three contrasts share the same 36 runs. The fourth uses a separate 24 runs.
 * The [incident-clock replay](../../benchmarks/m3/incident-clocks/verify_incident.py) compares the face counts and magnetic delivery lists in Section 5.4 with the rank records, the original clock modes and serial checkpoints.
-* The paper check compares the rendered Markdown tables and the restart comparison in the abstract. A mismatch fails review. Archived plots retain their original generators and are linked from the [figure register](EVIDENCE_AUDIT_2026-12-17.md).
+* [latency.py](latency.py) reconstructs Table 4 and Tables S2–S3 from five anonymized files. Run `python3 -B docs/paper/plot_latency.py` to regenerate [Figure S3](validation-latency.svg) from the release and review timestamps.
+* The paper checks compare the rendered Markdown tables and the restart comparison in the abstract. A mismatch fails review. Archived plots retain their original generators and are linked from the [figure register](EVIDENCE_AUDIT_2026-12-17.md).
 
 ## Before journal submission
 

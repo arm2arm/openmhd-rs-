@@ -101,6 +101,18 @@ def check(records, trajectory):
                 last=series[-1][ERROR], intervals=sum(x["step"] for x in series))
 
 
+def campaign(window):
+    """The interrupted first attempt at W95 has no accepted successor."""
+    for last, group in ((37, "wave-37-047ffd1ad4"),
+                        (40, "wave-38-cover-cb0e8bf2d2"),
+                        (44, "wave-41-48-f1f9473e62"),
+                        (94, "wave-45-128-b2ac54f764"),
+                        (128, "wave-95-128-from94-20261220a")):
+        if 37 <= window <= last:
+            return group
+    raise ValueError("outside the extended wave campaign")
+
+
 def collect(roots, label, trajectory):
     directory, inventory = roots
     locations = [(entry["window"], Path(entry["root"])) for entry in json.loads(inventory.read_bytes())["records"]
@@ -119,9 +131,7 @@ def collect(roots, label, trajectory):
         elif n in early:
             case = early[n]
         else:
-            group = ("wave-37-047ffd1ad4" if n == 37 else "wave-38-cover-cb0e8bf2d2" if n <= 40 else
-                     "wave-41-48-f1f9473e62" if n <= 44 else "wave-45-128-b2ac54f764")
-            case = Path(group)/wave/f"window{n}"/"cases"/label
+            case = Path(campaign(n))/wave/f"window{n}"/"cases"/label
         require(not case.is_absolute() and ".." not in case.parts, "relative case")
         source = directory/case/"runs"/r["job"]/"review.json"
         records.append(extract(source.read_bytes(), label, r))

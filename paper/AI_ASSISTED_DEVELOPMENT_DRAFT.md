@@ -1,6 +1,6 @@
 # Expert guidance during the development of OpenMHD-RS
 
-**Companion analysis to the [methods manuscript](../docs/paper/AI_NATIVE_METHODS_DRAFT.md) · 19 December 2026 UTC**
+**Companion analysis to the [methods manuscript](../docs/paper/AI_NATIVE_METHODS_DRAFT.md) · 20 December 2026 UTC**
 
 A. Khalatyan, Leibniz Institute for Astrophysics Potsdam (AIP). Working draft for author review. The [original manuscript](https://github.com/arm2arm/openmhd-rs-/tree/d6f30f57605aea0e7d2bd3589aab891a7f4138cd/paper) proposed studying expert steering, local optimization and the move to concurrent validation. Here we test how sensitive the descriptive part of that analysis is to the definition of activity.
 
@@ -43,6 +43,42 @@ For each event at UTC time $t$ we count commits in $[t-h,t)$ and $[t,t+h)$. Use 
 The first remote testing request has no nearby commits at the 12-hour scale. The positive 24-hour difference includes one first-parent merge. The change around the numerical guidance switches from −11 commits at 12 hours to +27 at 24 hours. Around the concurrent campaign request it switches from +5 at 24 hours to −37 at 48 hours. No first-parent commits appear within 48 hours on either side of the latter request. Changes on development branches can therefore dominate a short-term comparison.
 
 The first two requests are less than 24 hours apart. Some windows include other interventions and even the same commits. Rewrites can move committer timestamps, and a long interval between commits can contain expensive validation. These overlapping observations support neither independent significance tests nor a causal estimate. In particular we cannot infer a reduction in test latency from commits per hour.
+
+### Where development time went
+
+To examine delays directly we used a second, later selection, the [60 merged pull requests numbered 251–310](../docs/paper/latency/reviews.csv) on 16–20 December. We measured the last successful continuous integration (CI) workflows on the head commit that reached the main branch. Some requests were drafts, depended on earlier branches or awaited authorization. Time after CI includes these effects. It cannot be assigned to an individual reviewer or used to estimate agent idle time.
+
+**Table S2.** Median elapsed minutes per pull request, except counts. Final CI spans the first creation to the last successful update of the observed workflows on the merged head. Open-to-merge time also includes any earlier revisions. Medians need not add. The 20 requests in the middle group merged within 12 min 11 s. We report that batch separately because averaging across the integration event obscures the long waits.
+
+<!-- ci-latency -->
+| Merged PRs | Count | Open to merge | Final CI | After CI | Over 1 h after CI |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| #251–289 | 39 | 29.3 | 24.9 | 1.8 | 10 |
+| #290–309 | 20 | 280.5 | 26.4 | 254.5 | 16 |
+| #310 | 1 | 26.4 | 21.5 | 4.8 | 0 |
+| #251–310 | 60 | 63.6 | 25.7 | 31.7 | 26 |
+<!-- ci-latency -->
+
+The [HPC interruption in Section 5.5](../docs/paper/AI_NATIVE_METHODS_DRAFT.md#55-where-validation-lost-time) affected a different part of development. Where the scientific test required six consistent checkpoints, a single unavailable output prevented the experiment from advancing. In contrast, development on other branches continued during integration delays. Neither elapsed time can be inferred from commit frequency.
+
+**Table S3.** Selected measurements from the [timing supplement](../docs/paper/VALIDATION_LATENCY.md). The first three rows concern serial CI on requests 290–309. The next three compare two gas clocks on the same fixed 32³ mesh with eight workers. The last two summarize a single development thread. Measurements span different workloads and overlap in wall time.
+
+<!-- cost-samples -->
+| Sample | Measurement |
+| --- | ---: |
+| Serial CI runner queue, median | 8 s |
+| Workspace test step, median | 20.7 min |
+| Workspace test step, share of serial execution | 78.5% |
+| Equal gas clocks, two runs | 197, 177 s |
+| Mixed gas clocks, two runs | 886, 958 s |
+| Ratio of mean elapsed times, mixed to equal | 4.93 |
+| Context summaries and preceding intervals | 148 events, 4.64 h |
+| Tool calls matching status patterns | 4,179 of 36,820 |
+<!-- cost-samples -->
+
+The workspace step includes compilation and testing. The gas measurements include launch, output and verification. The local-clock experiment used a 2:1 gas schedule with the same fastest step and physical endpoint as the equal-clock control. It measured higher elapsed time under these conditions. It does not establish a general performance penalty for individual timesteps. The assistant counts describe operational activity. The intervals preceding context summaries can include service latency, and some queries also performed useful checks. We cannot convert either measure into recoverable hours.
+
+The case motivates recording distinct timestamps for input readiness, allocation, execution, archival, review and integration in prospective studies. For high-performance computing, record when a failed dependency becomes visible and when a verified restart becomes possible. This would separate the effects of adding compute capacity, improving storage availability and shortening the response to failure.
 
 ## 4. A separate scientific outcome
 
