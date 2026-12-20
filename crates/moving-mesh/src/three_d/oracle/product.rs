@@ -153,9 +153,9 @@ impl Product {
             generator,
             volume,
             centroid_offset: bounds.map(Interval::center),
-            central_second_moment: array::from_fn(|a| {
+            central_second_moment: Some(Box::new(array::from_fn(|a| {
                 array::from_fn(|b| if a == b { diagonal[a] } else { 0. })
-            }),
+            }))),
             // The shared-face validator computes these from the exported polygons.
             surface_area: 0.,
             bounding_radius: 0.,

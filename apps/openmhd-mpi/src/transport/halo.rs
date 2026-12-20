@@ -14,7 +14,21 @@ pub(super) struct Traffic {
     full: u64,
     seconds: f64,
     last: [usize; 5],
+    face_storage: Option<[usize; 2]>,
     domains: Option<[u64; 4]>,
+}
+
+enum Recipients<'a> {
+    Global(&'a HaloPlan),
+    Local(&'a FaceRoutes),
+}
+
+struct FixedDelivery<'a> {
+    count: usize,
+    local: &'a [usize],
+    send: &'a [Vec<usize>],
+    recv: &'a [Vec<usize>],
+    recipients: Recipients<'a>,
 }
 
 /// MPI counts and displacements are in doubles. Check the entire displacement span.
@@ -69,6 +83,23 @@ impl MpiLayout<'_> {
         }
         self.traffic.borrow().get(stage).map(|t| t.last)
     }
+    /// Heap capacity of the last local face route and a conservative
+    /// lower bound for the old owner array and per-face vector headers.
+    pub fn last_face_storage(&self) -> Option<[usize; 2]> {
+        self.traffic.borrow().get("moving-face")?.face_storage
+    }
+
+    /// Last mixed potential delivery, with the same conservative header
+    /// bound as the face plan. The former recipient elements are extra.
+    pub fn last_potential_storage(&self) -> Option<[usize; 2]> {
+        self.traffic.borrow().get("moving-potential")?.face_storage
+    }
+
+    /// Current producer and peer list sizes for a direct cell exchange.
+    pub fn last_cell_storage(&self, stage: &str) -> Option<[usize; 2]> {
+        self.traffic.borrow().get(stage)?.face_storage
+    }
+
     /// Cumulative successful exchanges for one stage, including idle calls.
     pub fn halo_calls(&self, stage: &str) -> u64 {
         self.traffic.borrow().get(stage).map_or(0, |t| t.calls)
@@ -136,6 +167,82 @@ impl MpiLayout<'_> {
             .enumerate()
             .filter_map(|(i, &o)| (o == rank).then_some(i))
             .collect();
+        let mut send = vec![Vec::new(); ranks];
+        let mut recv = vec![Vec::new(); ranks];
+        for (i, &owner) in plan.owners().iter().enumerate() {
+            if !self.sparse {
+                recv[owner].push(i);
+            } else if owner == rank {
+                for &peer in plan.receivers(i) {
+                    if peer != rank {
+                        send[peer].push(i);
+                    }
+                }
+            } else if plan.wanted(i, rank) {
+                recv[owner].push(i);
+            }
+        }
+        let plan = FixedDelivery {
+            count: plan.owners().len(),
+            local: &local,
+            send: &send,
+            recv: &recv,
+            recipients: Recipients::Global(plan),
+        };
+        self.transfer(stage, plan, compute)
+    }
+
+    pub(super) fn routed_faces<const N: usize, F>(
+        &self,
+        stage: &str,
+        plan: &FaceRoutes,
+        compute: F,
+    ) -> Result<HaloRows<N>, String>
+    where
+        F: Fn(usize) -> Result<[f64; N], String> + Sync + Send,
+    {
+        let valid = self.local_face_routes()
+            && N > 0
+            && plan.rank() == self.rank()
+            && plan.send().len() == self.ranks().get();
+        let mut identity = Encoder::new();
+        identity.string("local-moving-faces-v1");
+        identity.string(stage);
+        identity.boolean(valid);
+        identity.usize(N);
+        identity.usize(plan.count());
+        identity.bytes(plan.signature());
+        self.agree_bytes(&identity.finish())?;
+        if !valid {
+            return Err("invalid moving-face delivery layout".into());
+        }
+        let plan = FixedDelivery {
+            count: plan.count(),
+            local: plan.local(),
+            send: plan.send(),
+            recv: plan.recv(),
+            recipients: Recipients::Local(plan),
+        };
+        self.transfer(stage, plan, compute)
+    }
+
+    fn transfer<const N: usize, F>(
+        &self,
+        stage: &str,
+        plan: FixedDelivery<'_>,
+        compute: F,
+    ) -> Result<HaloRows<N>, String>
+    where
+        F: Fn(usize) -> Result<[f64; N], String> + Sync + Send,
+    {
+        let FixedDelivery {
+            local,
+            send,
+            recv,
+            count,
+            ..
+        } = plan;
+        let rank = self.rank();
         let values = self
             .team
             .install(|| map_indexed(local.len(), NonZeroUsize::MIN, |j| compute(local[j])));
@@ -153,34 +260,26 @@ impl MpiLayout<'_> {
             SystemOperation::min(),
         );
         if first != u64::MAX {
-            let messages = self.exchange(error.map_or(&[], |(_, e)| e.as_bytes()))?;
-            return Err(format!(
-                "{stage} row {first}: {}",
-                String::from_utf8_lossy(&messages[plan.owners()[first as usize]])
-            ));
+            // A local face plan deliberately has no global owner array.
+            // Only the producer of the first failing row reports a message.
+            let message = error
+                .filter(|(i, _)| *i as u64 == first)
+                .map(|(_, e)| format!("{stage} row {first}: {e}"))
+                .unwrap_or_default();
+            let messages = self.exchange(message.as_bytes())?;
+            return Err(messages
+                .iter()
+                .find(|m| !m.is_empty())
+                .map(|m| String::from_utf8_lossy(m).into_owned())
+                .unwrap_or_else(|| format!("{stage} row {first} failed")));
         }
         let owned: HaloRows<N> = local
             .iter()
             .copied()
             .zip(values.into_iter().collect::<Result<Vec<_>, _>>()?)
             .collect();
-        let mut send = vec![Vec::new(); ranks];
-        let mut recv = vec![Vec::new(); ranks];
-        for (i, &owner) in plan.owners().iter().enumerate() {
-            if !self.sparse {
-                recv[owner].push(i);
-            } else if owner == rank {
-                for &peer in plan.receivers(i) {
-                    if peer != rank {
-                        send[peer].push(i);
-                    }
-                }
-            } else if plan.wanted(i, rank) {
-                recv[owner].push(i);
-            }
-        }
-        let outgoing = Counts::new::<N, _>(&send);
-        let incoming = Counts::new::<N, _>(&recv);
+        let outgoing = Counts::new::<N, _>(send);
+        let incoming = Counts::new::<N, _>(recv);
         let valid = i32::from(outgoing.is_some() && incoming.is_some());
         let mut all_valid = 0;
         self.world
@@ -210,7 +309,7 @@ impl MpiLayout<'_> {
                 .all_gather_varcount_into(&packed[..], &mut target);
             start.elapsed().as_secs_f64()
         };
-        let full = (plan.owners().len() - local.len()) as u64 * (N as u64) * 8;
+        let full = (count - local.len()) as u64 * (N as u64) * 8;
         let received = if self.sparse {
             incoming.total as u64 * 8
         } else {
@@ -226,22 +325,40 @@ impl MpiLayout<'_> {
         t.full += full;
         t.received += received;
         t.seconds += elapsed;
-        let mut result: HaloRows<N> = owned
-            .into_iter()
-            .filter(|(i, _)| plan.wanted(*i, rank))
-            .collect();
+        t.face_storage = match plan.recipients {
+            Recipients::Local(p) => Some([
+                p.storage(),
+                count * (size_of::<usize>() + size_of::<Vec<usize>>()),
+            ]),
+            Recipients::Global(_) => None,
+        };
+        let mut result: HaloRows<N> = match plan.recipients {
+            Recipients::Global(p) => owned
+                .into_iter()
+                .filter(|(i, _)| p.wanted(*i, rank))
+                .collect(),
+            Recipients::Local(p) => {
+                let mut keep = p.kept().iter().copied().peekable();
+                owned
+                    .into_iter()
+                    .filter(|(i, _)| keep.next_if_eq(i).is_some())
+                    .collect()
+            }
+        };
         for (&i, words) in recv
             .iter()
             .flatten()
             .zip(buffer[..incoming.total].chunks_exact(N))
         {
-            if plan.owners()[i] != rank && plan.wanted(i, rank) {
+            if self.sparse
+                || matches!(plan.recipients, Recipients::Global(p) if p.owners()[i] != rank && p.wanted(i,rank))
+            {
                 result.insert(i, words.try_into().expect("fixed width"));
             }
         }
         if self.sparse {
             t.last = [
-                plan.owners().len(),
+                count,
                 local.len(),
                 result.len() - incoming.total / N,
                 incoming.total / N,

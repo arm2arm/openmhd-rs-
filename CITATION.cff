@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite OpenMHD-RS and record the tag or full commit used for your results."
+message: "Please cite OpenMHD-RS using this record or CITATION.bib and include the release tag or full commit used for your results."
 type: software
 title: OpenMHD-RS
 authors:

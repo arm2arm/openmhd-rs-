@@ -142,7 +142,10 @@ impl Parent {
         };
         let reuse = if work.stencil_open {
             let reuse = agree(layout, opening::Reuse::new(&sim, map, layout, rank, work))?;
-            layout.agree_bytes(&[u8::from(reuse.is_some())])?;
+            layout.agree_bytes(&[
+                u8::from(reuse.is_some()),
+                u8::from(reuse.as_ref().is_some_and(|r| r.routes.is_some())),
+            ])?;
             reuse
         } else {
             None

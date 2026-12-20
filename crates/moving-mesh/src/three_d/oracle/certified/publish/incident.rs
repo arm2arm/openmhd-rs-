@@ -24,10 +24,22 @@ pub(super) fn read_pair(input: &mut Decoder<'_>) -> Wire<(usize, Image3)> {
 
 // Symmetry is tested on bits, not numerical equality. Preserve a
 // nonsymmetric rounding difference and signed zero without conversion.
-pub(super) fn write_tensor(out: &mut Encoder, value: &Tensor3) {
+fn halves(value: &Tensor3) -> (Vec3, Vec3, bool) {
     let upper = [value[0][1], value[0][2], value[1][2]];
     let lower = [value[1][0], value[2][0], value[2][1]];
-    let same = lower.map(f64::to_bits) == upper.map(f64::to_bits);
+    (
+        upper,
+        lower,
+        lower.map(f64::to_bits) == upper.map(f64::to_bits),
+    )
+}
+
+pub(super) fn tensor_bytes(value: &Tensor3) -> usize {
+    if halves(value).2 { 49 } else { 73 }
+}
+
+pub(super) fn write_tensor(out: &mut Encoder, value: &Tensor3) {
+    let (upper, lower, same) = halves(value);
     out.boolean(same);
     out.floats(&[value[0][0], value[1][1], value[2][2]]);
     out.floats(&upper);

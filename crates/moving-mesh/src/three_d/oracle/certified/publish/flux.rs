@@ -7,6 +7,17 @@ use super::*;
 pub(in super::super) type Producers<'a> =
     dyn Fn(&ValidatedGeometry3) -> Wire<Vec<usize>> + Sync + 'a;
 
+/// Emit one producer per face in the same canonical order as the dense map.
+/// The callback runs on the rank team and does no communication.
+pub(in super::super) type Stream<'a> =
+    dyn Fn(&ValidatedGeometry3, &mut dyn FnMut(usize)) -> Wire<()> + Sync + 'a;
+
+#[derive(Clone, Copy)]
+pub(in super::super) enum Assignment<'a> {
+    Rows(&'a Producers<'a>),
+    Stream(&'a Stream<'a>),
+}
+
 const TENSORS: u64 = 0x564f_524f_434c_000a;
 
 struct Plan {
@@ -17,47 +28,64 @@ struct Plan {
 }
 
 impl Plan {
-    fn build(
+    fn stream(
         faces: &[SharedFace3],
         cut: SupportCut<'_>,
-        jobs: &[usize],
         epoch: [u8; 32],
         size: usize,
+        assign: impl FnOnce(&mut dyn FnMut(usize)) -> Wire<()>,
     ) -> Wire<Self> {
-        if jobs.len() != faces.len() || cut.rank >= size || cut.owners.iter().any(|&r| r >= size) {
+        if cut.rank >= size || cut.owners.iter().any(|&r| r >= size) {
             return Err("invalid flux moment inventory".into());
         }
         let mut send = vec![vec![]; size];
         let mut receive = vec![vec![]; size];
         let mut generation = digest(&[b"face-moment-jobs-v1", &epoch]);
-        for (tile, chunk) in jobs.chunks(TILE).enumerate() {
-            let mut labels = Encoder::new();
-            for (slot, &dest) in chunk.iter().enumerate() {
-                let j = tile * TILE + slot;
-                let f = &faces[j];
-                let a = *cut.owners.get(f.left as usize).ok_or("moment left owner")?;
-                let b = *cut
-                    .owners
-                    .get(f.right.ok_or("moment boundary")? as usize)
-                    .ok_or("moment right owner")?;
-                let incident = a == cut.rank || b == cut.rank;
-                if dest >= size
-                    || incident != f.covariance.is_some()
-                    || incident != f.checked_polygon().is_ok()
-                {
-                    return Err("inconsistent flux moment ownership".into());
+        let mut labels = Encoder::new();
+        let mut count = 0;
+        // An emitter has no control over validation. Even an ignored extra
+        // or invalid producer must poison this attempt before agreement.
+        let mut push = |dest: usize| -> Wire<()> {
+            let j = count;
+            let f = faces.get(j).ok_or("too many flux producers")?;
+            let a = *cut.owners.get(f.left as usize).ok_or("moment left owner")?;
+            let b = *cut
+                .owners
+                .get(f.right.ok_or("moment boundary")? as usize)
+                .ok_or("moment right owner")?;
+            let incident = a == cut.rank || b == cut.rank;
+            if dest >= size
+                || incident != f.covariance.is_some()
+                || incident != f.checked_polygon().is_ok()
+            {
+                return Err("inconsistent flux moment ownership".into());
+            }
+            labels.usize(dest);
+            if dest != a && dest != b {
+                if cut.rank == a {
+                    send[dest].push(j);
                 }
-                labels.usize(dest);
-                if dest != a && dest != b {
-                    if cut.rank == a {
-                        send[dest].push(j);
-                    }
-                    if cut.rank == dest {
-                        receive[a].push(j);
-                    }
+                if cut.rank == dest {
+                    receive[a].push(j);
                 }
             }
-            generation = digest(&[&generation, &labels.finish()]);
+
+            count += 1;
+            if count % TILE == 0 || count == faces.len() {
+                let tile = std::mem::take(&mut labels);
+                generation = digest(&[&generation, &tile.finish()]);
+            }
+            Ok(())
+        };
+        let mut checked = Ok(());
+        assign(&mut |dest| {
+            if checked.is_ok() {
+                checked = push(dest);
+            }
+        })?;
+        checked?;
+        if count != faces.len() {
+            return Err("missing flux producers".into());
         }
         Ok(Self {
             rank: cut.rank,
@@ -135,9 +163,9 @@ fn receipts(packets: &[Vec<u8>]) -> Vec<Vec<u8>> {
 }
 
 pub(in super::super) fn complete(
-    faces: &mut [SharedFace3],
+    geometry: &mut ValidatedGeometry3,
     cut: SupportCut<'_>,
-    jobs: &[usize],
+    jobs: Assignment<'_>,
     generation: [u8; 32],
     layout: &dyn Exchange,
     team: Option<&RankTeam>,
@@ -145,8 +173,17 @@ pub(in super::super) fn complete(
     let size = layout.rank_count().get();
     let plan = agree(
         layout,
-        on_team(team, || Plan::build(faces, cut, jobs, generation, size)),
+        on_team(team, || {
+            Plan::stream(&geometry.faces, cut, generation, size, |emit| match jobs {
+                Assignment::Rows(assign) => {
+                    assign(geometry)?.into_iter().for_each(emit);
+                    Ok(())
+                }
+                Assignment::Stream(assign) => assign(geometry, emit),
+            })
+        }),
     )?;
+    let faces = &mut geometry.faces;
     layout.agree_bytes(&plan.generation)?;
     let sent = agree(layout, on_team(team, || plan.pack(faces)))?;
     let received = agree(layout, layout.direct_messages(&sent))?;
@@ -178,6 +215,109 @@ pub(in super::super) fn complete(
 mod tests {
     use super::super::super::tests::fixture;
     use super::*;
+
+    impl Plan {
+        fn build(
+            faces: &[SharedFace3],
+            cut: SupportCut<'_>,
+            jobs: &[usize],
+            epoch: [u8; 32],
+            size: usize,
+        ) -> Wire<Self> {
+            Self::stream(faces, cut, epoch, size, |emit| {
+                jobs.iter().copied().for_each(emit);
+                Ok(())
+            })
+        }
+    }
+
+    #[test]
+    fn streamed_tensor_jobs_preserve_tiled_signatures_and_reject_bad_streams() -> Wire<()> {
+        let (domain, sites) = fixture();
+        let g = mesh(HalfSpaceOracle3::build_supported_periodic(domain, &sites))?;
+        let faces = g.geometry().faces();
+        let owners = vec![0; sites.len()];
+        let cut = SupportCut {
+            rank: 0,
+            owners: &owners,
+        };
+        for n in [TILE - 1, TILE, TILE + 1, 2 * TILE + 17] {
+            let repeated: Vec<_> = faces.iter().cycle().take(n).cloned().collect();
+            let labels: Vec<_> = (0..n).map(|j| (j * 7 + 1) % 96).collect();
+            // All sites belong to rank zero. Compare with the original
+            // complete 512-label tiles including a final partial tile.
+            let mut generation = digest(&[b"face-moment-jobs-v1", &[42; 32]]);
+            for tile in labels.chunks(TILE) {
+                let mut packet = Encoder::new();
+                for &r in tile {
+                    packet.usize(r);
+                }
+                generation = digest(&[&generation, &packet.finish()]);
+            }
+            let mut send = vec![vec![]; 96];
+            for (j, &r) in labels.iter().enumerate() {
+                if r != 0 {
+                    send[r].push(j);
+                }
+            }
+            let old = Plan {
+                rank: 0,
+                generation,
+                send,
+                receive: vec![vec![]; 96],
+            };
+            let build = |rows: &[usize]| {
+                Plan::stream(&repeated, cut, [42; 32], 96, |emit| {
+                    rows.iter().copied().for_each(emit);
+                    Ok(())
+                })
+            };
+            let streamed = build(&labels)?;
+            assert_eq!(streamed.generation, old.generation);
+            assert_eq!(streamed.send, old.send);
+            assert_eq!(streamed.receive, old.receive);
+            assert_eq!(streamed.pack(&repeated)?, old.pack(&repeated)?);
+            assert!(build(&labels[1..]).is_err());
+            let mut invalid = labels.clone();
+            invalid.push(0);
+            assert!(build(&invalid).is_err());
+            invalid.pop();
+            invalid[n / 2] = 96;
+            assert!(build(&invalid).is_err());
+            assert!(
+                Plan::stream(&repeated, cut, [42; 32], 96, |emit| {
+                    labels.iter().copied().for_each(emit);
+                    Err("failed after emission".into())
+                })
+                .is_err()
+            );
+            let remote: Vec<_> = repeated
+                .iter()
+                .cloned()
+                .map(|mut f| {
+                    f.covariance = None;
+                    f.polygon.clear();
+                    f.local_fan = None;
+                    f
+                })
+                .collect();
+            let receiver = SupportCut { rank: 65, ..cut };
+            let peer = Plan::stream(&remote, receiver, [42; 32], 96, |emit| {
+                labels.iter().copied().for_each(emit);
+                Ok(())
+            })?;
+            assert_eq!(peer.receive[0], streamed.send[65]);
+            assert_eq!(peer.generation, streamed.generation);
+            assert!(
+                Plan::stream(&remote, cut, [42; 32], 96, |emit| {
+                    labels.iter().copied().for_each(emit);
+                    Ok(())
+                })
+                .is_err()
+            );
+        }
+        Ok(())
+    }
 
     #[test]
     fn flux_receiver_checks_every_ordinal_and_owner_generation() -> Wire<()> {

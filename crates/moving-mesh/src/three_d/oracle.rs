@@ -657,7 +657,7 @@ impl OwnerClipping<'_> {
             generator,
             volume: integrals.volume,
             centroid_offset: integrals.centroid,
-            central_second_moment: integrals.moment,
+            central_second_moment: Some(Box::new(integrals.moment)),
             surface_area: integrals.surface,
             bounding_radius: integrals.radius,
             minimum_generator_face_distance: integrals.minimum_distance,

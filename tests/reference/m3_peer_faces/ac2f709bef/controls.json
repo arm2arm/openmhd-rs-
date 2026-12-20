@@ -1,0 +1,175 @@
+{
+  "binary": "1e031f921b1ff780895bfd54cd655c2c3aa0c6bdd4bd59abe586459b1245fbd1",
+  "build": "a85b9a45-9854-4258-8c11-63f32edef068",
+  "runs": {
+    "halo-full-mismatch": {
+      "receipt": {
+        "case": {
+          "binary": "1e031f921b1ff780895bfd54cd655c2c3aa0c6bdd4bd59abe586459b1245fbd1",
+          "mode": "full",
+          "parts": 1,
+          "ranks": 4,
+          "runner": "17c937cf6362b2e0337418a58e0359f045983e7eb4b177e63059eff0232dec89",
+          "selector": "mismatch",
+          "source": "ac2f709bef49e94a3f7ceacfa247522416360cdb",
+          "workers": 1
+        },
+        "rows": [
+          "verified mismatch full rank=0",
+          "verified mismatch full rank=1",
+          "verified mismatch full rank=2",
+          "verified mismatch full rank=3"
+        ]
+      },
+      "workflow": "9e5edc8e-95a9-41e1-b398-6e3013d555a1"
+    },
+    "halo-full-producer-error": {
+      "receipt": {
+        "case": {
+          "binary": "1e031f921b1ff780895bfd54cd655c2c3aa0c6bdd4bd59abe586459b1245fbd1",
+          "mode": "full",
+          "parts": 1,
+          "ranks": 4,
+          "runner": "17c937cf6362b2e0337418a58e0359f045983e7eb4b177e63059eff0232dec89",
+          "selector": "producer-error",
+          "source": "ac2f709bef49e94a3f7ceacfa247522416360cdb",
+          "workers": 1
+        },
+        "rows": [
+          "verified producer-error full rank=0",
+          "verified producer-error full rank=1",
+          "verified producer-error full rank=2",
+          "verified producer-error full rank=3"
+        ]
+      },
+      "workflow": "5646f64d-5b4e-4e70-995e-44f2619c2839"
+    },
+    "halo-full-range": {
+      "receipt": {
+        "case": {
+          "binary": "1e031f921b1ff780895bfd54cd655c2c3aa0c6bdd4bd59abe586459b1245fbd1",
+          "mode": "full",
+          "parts": 1,
+          "ranks": 4,
+          "runner": "17c937cf6362b2e0337418a58e0359f045983e7eb4b177e63059eff0232dec89",
+          "selector": "range",
+          "source": "ac2f709bef49e94a3f7ceacfa247522416360cdb",
+          "workers": 1
+        },
+        "rows": [
+          "verified range full rank=0",
+          "verified range full rank=1",
+          "verified range full rank=2",
+          "verified range full rank=3"
+        ]
+      },
+      "workflow": "0cd12e84-6069-443d-bccb-2983a243efb9"
+    },
+    "halo-full-routing": {
+      "receipt": {
+        "case": {
+          "binary": "1e031f921b1ff780895bfd54cd655c2c3aa0c6bdd4bd59abe586459b1245fbd1",
+          "mode": "full",
+          "parts": 1,
+          "ranks": 4,
+          "runner": "17c937cf6362b2e0337418a58e0359f045983e7eb4b177e63059eff0232dec89",
+          "selector": "routing",
+          "source": "ac2f709bef49e94a3f7ceacfa247522416360cdb",
+          "workers": 1
+        },
+        "rows": [
+          "verified routing full rank=0",
+          "verified routing full rank=1",
+          "verified routing full rank=2",
+          "verified routing full rank=3"
+        ]
+      },
+      "workflow": "2a24a69e-b6d8-4df1-a539-1d479fd1300b"
+    },
+    "halo-sparse-mismatch": {
+      "receipt": {
+        "case": {
+          "binary": "1e031f921b1ff780895bfd54cd655c2c3aa0c6bdd4bd59abe586459b1245fbd1",
+          "mode": "sparse",
+          "parts": 1,
+          "ranks": 4,
+          "runner": "17c937cf6362b2e0337418a58e0359f045983e7eb4b177e63059eff0232dec89",
+          "selector": "mismatch",
+          "source": "ac2f709bef49e94a3f7ceacfa247522416360cdb",
+          "workers": 1
+        },
+        "rows": [
+          "verified mismatch sparse rank=0",
+          "verified mismatch sparse rank=1",
+          "verified mismatch sparse rank=2",
+          "verified mismatch sparse rank=3"
+        ]
+      },
+      "workflow": "0e39a388-b0d0-41f6-b36c-ed94e6db7dbe"
+    },
+    "halo-sparse-producer-error": {
+      "receipt": {
+        "case": {
+          "binary": "1e031f921b1ff780895bfd54cd655c2c3aa0c6bdd4bd59abe586459b1245fbd1",
+          "mode": "sparse",
+          "parts": 1,
+          "ranks": 4,
+          "runner": "17c937cf6362b2e0337418a58e0359f045983e7eb4b177e63059eff0232dec89",
+          "selector": "producer-error",
+          "source": "ac2f709bef49e94a3f7ceacfa247522416360cdb",
+          "workers": 1
+        },
+        "rows": [
+          "verified producer-error sparse rank=0",
+          "verified producer-error sparse rank=1",
+          "verified producer-error sparse rank=2",
+          "verified producer-error sparse rank=3"
+        ]
+      },
+      "workflow": "02227d9c-5298-42f1-96e2-9855efe09cc0"
+    },
+    "halo-sparse-range": {
+      "receipt": {
+        "case": {
+          "binary": "1e031f921b1ff780895bfd54cd655c2c3aa0c6bdd4bd59abe586459b1245fbd1",
+          "mode": "sparse",
+          "parts": 1,
+          "ranks": 4,
+          "runner": "17c937cf6362b2e0337418a58e0359f045983e7eb4b177e63059eff0232dec89",
+          "selector": "range",
+          "source": "ac2f709bef49e94a3f7ceacfa247522416360cdb",
+          "workers": 1
+        },
+        "rows": [
+          "verified range sparse rank=0",
+          "verified range sparse rank=1",
+          "verified range sparse rank=2",
+          "verified range sparse rank=3"
+        ]
+      },
+      "workflow": "64c6fe21-591b-4161-b3c3-f1ded042d934"
+    },
+    "halo-sparse-routing": {
+      "receipt": {
+        "case": {
+          "binary": "1e031f921b1ff780895bfd54cd655c2c3aa0c6bdd4bd59abe586459b1245fbd1",
+          "mode": "sparse",
+          "parts": 1,
+          "ranks": 4,
+          "runner": "17c937cf6362b2e0337418a58e0359f045983e7eb4b177e63059eff0232dec89",
+          "selector": "routing",
+          "source": "ac2f709bef49e94a3f7ceacfa247522416360cdb",
+          "workers": 1
+        },
+        "rows": [
+          "verified routing sparse rank=0",
+          "verified routing sparse rank=1",
+          "verified routing sparse rank=2",
+          "verified routing sparse rank=3"
+        ]
+      },
+      "workflow": "686a0c20-5388-4436-87f5-ebec4e4a3f1b"
+    }
+  },
+  "source": "ac2f709bef49e94a3f7ceacfa247522416360cdb"
+}

@@ -1,7 +1,123 @@
+mod reopen;
 mod routed;
 use super::*;
 use mhd_core::Primitive;
 use moving_mesh::three_d::fit::SampleKey3;
+
+#[test]
+fn streamed_face_cursors_follow_the_immutable_curve_order() -> Result<()> {
+    use parallel::partition::Curve;
+    use std::num::NonZeroUsize;
+
+    for irregular in [false, true] {
+        let sim = cloud(irregular, false)?;
+        let mesh = sim.epoch.magnetic.samples().mesh();
+        for curve in [Curve::Morton, Curve::PeanoHilbert] {
+            for size in [1, 64, 65, 96, 129] {
+                let ranks = NonZeroUsize::new(size).unwrap();
+                let expected = stage::distributed::moment_owners(sim.geometry(), ranks, curve)?;
+                let initial = stage::distributed::face_owners(mesh, ranks, curve)?;
+                let mut partial = initial.clone();
+                let split = expected.len() / 3;
+                assert!(
+                    partial
+                        .by_ref()
+                        .take(split)
+                        .eq(expected[..split].iter().copied())
+                );
+                assert!(initial.eq(expected.iter().copied()));
+                assert!(partial.eq(expected[split..].iter().copied()));
+            }
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn streamed_gas_samples_match_full_receivers_on_empty_and_wide_ranks() -> Result<()> {
+    use parallel::{layout::Layout, partition::Curve};
+    use stage::stencil::Stencil;
+    use std::{num::NonZeroUsize, result::Result as StdResult};
+
+    struct Mock(usize, NonZeroUsize, Curve);
+    impl Layout for Mock {
+        fn rank(&self) -> usize {
+            self.0
+        }
+        fn ranks(&self) -> NonZeroUsize {
+            self.1
+        }
+        fn partition_curve(&self) -> Curve {
+            self.2
+        }
+        fn packets<F>(&self, _: &[usize], _: F) -> StdResult<Vec<Vec<u8>>, String>
+        where
+            F: Fn(usize) -> StdResult<Vec<u8>, String> + Send + Sync,
+        {
+            panic!("planning must not use a communicator")
+        }
+    }
+
+    for irregular in [false, true] {
+        let sim = cloud(irregular, false)?;
+        for (size, curve) in [
+            (1, Curve::Morton),
+            (4, Curve::PeanoHilbert),
+            (67, Curve::PeanoHilbert),
+            (96, Curve::PeanoHilbert),
+            (129, Curve::Morton),
+        ] {
+            let owners: Vec<usize> = (0..64).map(|i| (i * 7 + 1) % size).collect();
+            for rank in [0, 1, 3, 63, 64, 65, 66, 95, 127, 128]
+                .into_iter()
+                .filter(|&r| r < size)
+            {
+                let layout = Mock(rank, NonZeroUsize::new(size).unwrap(), curve);
+                let (full, global) = Stencil::for_rank(&sim.epoch, &owners, &layout, rank)?;
+                let mut words = 0;
+                let (direct, cut) = Stencil::mixed(&sim.epoch, &owners, &layout, |word, bits| {
+                    assert_eq!(word, words);
+                    words += 1;
+                    for (i, &mask) in bits.iter().enumerate() {
+                        for r in word * 64..((word + 1) * 64).min(size) {
+                            assert_eq!(mask & (1u64 << (r % 64)) != 0, global.wanted(i, r));
+                        }
+                    }
+                })?;
+                assert_eq!(words, size.div_ceil(64));
+                let signer = Mock((rank + 1) % size, layout.1, curve);
+                let (witness, rows) =
+                    Stencil::peer_for_rank(&sim.epoch, &owners, &signer, rank, |_, _| {})?;
+                assert_eq!(full.gas, witness.gas);
+                assert_eq!(full.trace_ids(), witness.trace_ids());
+                assert_eq!(rows.kept(), cut.kept());
+                assert_eq!(rows.recv(), cut.recv());
+                assert_eq!(rows.send(), cut.send());
+                assert_eq!(full.gas, direct.gas);
+                assert_eq!(full.index_storage(), direct.index_storage());
+                for i in 0..owners.len() {
+                    let k = full.gas.binary_search(&i).unwrap_or(usize::MAX);
+                    assert_eq!(direct.slot(i), k);
+                }
+                let [gas, traces, g, t] = direct.index_storage();
+                for (n, bytes) in [(gas, g), (traces, t)] {
+                    assert!(bytes <= (4 * n).min(8 * owners.len().div_ceil(32)));
+                    if n == owners.len() {
+                        assert_eq!(bytes, 0);
+                    }
+                }
+                assert_eq!(full.trace_ids(), direct.trace_ids());
+                for (other, sent) in cut.send().iter().enumerate() {
+                    let expected = (0..64)
+                        .filter(|&i| other != rank && owners[i] == rank && global.wanted(i, other))
+                        .collect::<Vec<_>>();
+                    assert_eq!(*sent, expected);
+                }
+            }
+        }
+    }
+    Ok(())
+}
 
 const DT: f64 = 1. / 512.;
 const LIMIT: usize = 100_000;
@@ -1019,6 +1135,7 @@ enum ClosingCut {
     FirstRingKeys,
     AuditFaces,
     OwnerSlopes,
+    CapClock,
 }
 #[test]
 fn incident_close_refreshes_on_the_old_cut_and_resumes_a_common_clock() -> Result<()> {
@@ -1103,6 +1220,11 @@ fn first_ring_keys_preserve_reopen_restart_and_common_clocks() -> Result<()> {
 #[test]
 fn owner_slopes_survive_mixed_restart_rollback_and_reopening() -> Result<()> {
     check_closing_cut(ClosingCut::OwnerSlopes)
+}
+
+#[test]
+fn voted_clock_reopens_a_mixed_lloyd_window_and_preserves_every_checkpoint() -> Result<()> {
+    check_closing_cut(ClosingCut::CapClock)
 }
 
 #[test]
@@ -1376,6 +1498,11 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
     let mut run = parent
         .distribute_partitioned_gas(&layout, None)?
         .with_owner_rollback::<true>()?;
+    // A window rollback preserves the configured execution options.
+    // Probe the missing prerequisite only on the unconfigured runner.
+    if cut == ClosingCut::CapClock {
+        assert!(run.enable_cap_clock().is_err());
+    }
     let enable = |run: &mut DistributedMovingSteps3<'_, LocalLayout, true>| match cut {
         ClosingCut::Incident => run.enable_incident_close(),
         ClosingCut::Parent => run.enable_owner_parent(),
@@ -1395,6 +1522,11 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
         ClosingCut::FirstRingKeys => run.enable_first_ring_keys(),
         ClosingCut::AuditFaces => run.enable_shared_operator_faces(true),
         ClosingCut::OwnerSlopes => run.enable_owner_slopes(),
+        ClosingCut::CapClock => {
+            let enabled = run.enable_owner_slopes()?;
+            run.enable_cap_clock()?;
+            Ok(enabled)
+        }
     };
     assert!(enable(&mut run)?);
     let mut windows = 0;
@@ -1408,7 +1540,16 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
             (cut >= ClosingCut::RankMetrics).then_some([1, 0, 0, 0])
         );
         if cut >= ClosingCut::SparseSetup {
-            if cut == ClosingCut::OwnerSlopes {
+            if cut >= ClosingCut::OwnerSlopes {
+                let [stored, bytes] = p
+                    .drift_assembly
+                    .as_ref()
+                    .unwrap()
+                    .owner_cell_moments
+                    .ok_or("missing local second moment inventory")?;
+                assert_eq!(stored, 64);
+                assert!((49 * stored..=73 * stored).contains(&bytes));
+                assert_eq!(p.reused_flux_jobs, Some(p.sweep_global));
                 assert_eq!(p.limited_slopes, Some([64, 64, 0, 0]));
                 assert_eq!(p.reopening_slopes, p.opening_rows.map(|_| [64, 64, 0, 0]));
                 assert_eq!(p.reused_fits, p.opening_rows.map(|_| 64));
@@ -1422,7 +1563,8 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
                 }
                 assert_eq!(p.operator_faces.unwrap()[1], 0);
             }
-            if cut != ClosingCut::OwnerSlopes {
+            if cut < ClosingCut::OwnerSlopes {
+                assert_eq!(p.reused_flux_jobs, None);
                 assert_eq!(p.reused_fits, None);
                 assert_eq!(p.sample_work, None);
                 assert_eq!(p.reopening_sample_work, None);
@@ -1519,6 +1661,10 @@ fn check_closing_cut(cut: ClosingCut) -> Result<()> {
             assert!(rows > 0);
             assert_eq!([remote, peers, sent, received, bytes], [0; 5]);
         }
+        assert_eq!(
+            p.clock_caps_certified,
+            (cut == ClosingCut::CapClock && p.opening_rows.is_some()).then_some(true)
+        );
         assert_eq!(
             p.opening_rows,
             (stencil_open && p.reopened_faces.is_some()).then_some([64, 64, 64, 64, 0])

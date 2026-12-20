@@ -2,10 +2,11 @@
 //! Deliver one result per distinct recipient, yet preserve both incidences.
 mod writer;
 
+use super::stencil::FaceDelivery;
 use super::{FaceRateSample, OperatorMesh3, RawPotentialRate3, Result, Vec3, distributed};
 use mhd_io::{Decoder, Encoder};
 use moving_mesh::parallel::{
-    halo::{HaloPlan, HaloRows, PeerPlan, RepeatedRows},
+    halo::{FaceRoutes, HaloPlan, HaloRows, PeerPlan, RepeatedRows},
     layout::{Exchange, Layout},
 };
 use std::collections::BTreeMap;
@@ -15,36 +16,56 @@ use std::collections::BTreeMap;
 #[derive(Debug)]
 pub(in super::super) struct Incident {
     pub ordinals: Vec<usize>,
-    slots: Vec<usize>,
+    slots: moving_mesh::parallel::ordinals::OrdinalIndex,
     left: BTreeMap<usize, Vec<usize>>,
 }
 
 impl Incident {
-    pub fn new(ends: &[[usize; 2]], owner: &[usize], rank: usize) -> Self {
+    pub fn new(ends: &[[usize; 2]], owner: &[usize], rank: usize) -> Result<Self> {
+        Self::from_faces(ends.iter().copied().map(Ok), owner, rank)
+    }
+
+    /// The opening geometry already streams the two cell ordinals in
+    /// face order. Keep no second catalogue of remote endpoints.
+    pub fn from_faces(
+        ends: impl IntoIterator<Item = Result<[usize; 2]>>,
+        owner: &[usize],
+        rank: usize,
+    ) -> Result<Self> {
         let mut ordinals = Vec::new();
-        let mut slots = vec![usize::MAX; ends.len()];
         let mut left = BTreeMap::<usize, Vec<usize>>::new();
-        for (j, &[l, r]) in ends.iter().enumerate() {
+        let mut count = 0;
+        for (j, pair) in ends.into_iter().enumerate() {
+            let [l, r] = pair?;
+            if l >= owner.len() || r >= owner.len() {
+                return Err("unknown incident face endpoint".into());
+            }
             if owner[l] == rank {
                 left.entry(l).or_default().push(j);
             }
             if owner[l] == rank || owner[r] == rank {
-                slots[j] = ordinals.len();
                 ordinals.push(j);
             }
+            count += 1;
         }
-        Self {
+        let slots = moving_mesh::parallel::ordinals::OrdinalIndex::new(&ordinals, count)
+            .ok_or("unordered incident face ordinals")?;
+        Ok(Self {
             ordinals,
             slots,
             left,
-        }
+        })
+    }
+
+    pub fn index_bytes(&self) -> usize {
+        self.slots.bytes()
     }
 
     pub fn left(&self, i: usize) -> &[usize] {
         self.left.get(&i).map_or(&[], Vec::as_slice)
     }
     pub fn slot(&self, j: usize) -> Option<usize> {
-        self.slots.get(j).copied().filter(|&s| s != usize::MAX)
+        self.slots.get(j)
     }
 }
 
@@ -55,10 +76,23 @@ const SYNCHRONIZED: u64 = 0x4d33414700000005;
 type PacketResult<T> = std::result::Result<T, String>;
 type CellRate = (RawPotentialRate3, f64, Vec3, f64);
 
+/// The global list remains the dense and relay reference. A direct
+/// rank retains its own jobs, locally retained rows and peer ordinals.
+pub(in super::super) enum CellPlan {
+    Global(HaloPlan),
+    Local(FaceRoutes),
+}
+
 /// Object-safe view, confined to this solver. No communicator enters
 /// a Rayon closure. Layout's local fallback follows the same routing.
 pub(in super::super) trait Transport: Exchange {
     fn local_rank(&self) -> usize;
+    fn local_face_routes(&self) -> bool;
+    fn deliver_local(
+        &self,
+        plan: &FaceRoutes,
+        solve: &(dyn Fn(usize) -> PacketResult<Row> + Send + Sync),
+    ) -> PacketResult<HaloRows<19>>;
     fn writer_values(
         &self,
         ids: &[usize],
@@ -80,11 +114,21 @@ pub(in super::super) trait Transport: Exchange {
         stage: &'static str,
         plan: HaloPlan,
     ) -> PacketResult<Box<dyn RepeatedRows<1> + '_>>;
+    fn predict_local_potential(
+        &self,
+        plan: &FaceRoutes,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 6]> + Send + Sync),
+    ) -> PacketResult<HaloRows<6>>;
     fn predict_potential(
         &self,
         plan: &HaloPlan,
         compute: &(dyn Fn(usize) -> PacketResult<[f64; 6]> + Send + Sync),
     ) -> PacketResult<HaloRows<6>>;
+    fn predict_local_field(
+        &self,
+        plan: &FaceRoutes,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 5]> + Send + Sync),
+    ) -> PacketResult<HaloRows<5>>;
     fn predict_field(
         &self,
         plan: &HaloPlan,
@@ -93,14 +137,19 @@ pub(in super::super) trait Transport: Exchange {
     fn closed_vector(
         &self,
         stage: &'static str,
-        plan: &HaloPlan,
+        plan: &CellPlan,
         compute: &(dyn Fn(usize) -> PacketResult<Vec3> + Send + Sync),
     ) -> PacketResult<HaloRows<3>>;
     fn closed_scalar(
         &self,
-        plan: &HaloPlan,
+        plan: &CellPlan,
         compute: &(dyn Fn(usize) -> PacketResult<[f64; 1]> + Send + Sync),
     ) -> PacketResult<HaloRows<1>>;
+    fn predict_local_gas(
+        &self,
+        plan: &FaceRoutes,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 7]> + Send + Sync),
+    ) -> PacketResult<HaloRows<7>>;
     fn predict_gas(
         &self,
         plan: &HaloPlan,
@@ -117,6 +166,11 @@ pub(in super::super) trait Transport: Exchange {
         plan: &HaloPlan,
         compute: &(dyn Fn(usize) -> PacketResult<[f64; 12]> + Send + Sync),
     ) -> PacketResult<HaloRows<12>>;
+    fn local_fold_input(
+        &self,
+        plan: &FaceRoutes,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 12]> + Send + Sync),
+    ) -> PacketResult<HaloRows<12>>;
     fn deliver(
         &self,
         plan: &HaloPlan,
@@ -125,6 +179,16 @@ pub(in super::super) trait Transport: Exchange {
 }
 
 impl<L: Layout> Transport for L {
+    fn local_face_routes(&self) -> bool {
+        Layout::local_face_routes(self)
+    }
+    fn deliver_local(
+        &self,
+        plan: &FaceRoutes,
+        solve: &(dyn Fn(usize) -> PacketResult<Row> + Send + Sync),
+    ) -> PacketResult<HaloRows<19>> {
+        self.face_rows("moving-face", plan, solve)
+    }
     fn peer_vectors(&self) -> bool {
         self.peer_halos()
     }
@@ -149,12 +213,26 @@ impl<L: Layout> Transport for L {
     ) -> PacketResult<Box<dyn RepeatedRows<1> + '_>> {
         self.repeat_halo(stage, plan)
     }
+    fn predict_local_potential(
+        &self,
+        plan: &FaceRoutes,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 6]> + Send + Sync),
+    ) -> PacketResult<HaloRows<6>> {
+        self.face_rows("moving-potential", plan, compute)
+    }
     fn predict_potential(
         &self,
         plan: &HaloPlan,
         compute: &(dyn Fn(usize) -> PacketResult<[f64; 6]> + Send + Sync),
     ) -> PacketResult<HaloRows<6>> {
         self.halo_rows("moving-potential", plan, compute)
+    }
+    fn predict_local_field(
+        &self,
+        plan: &FaceRoutes,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 5]> + Send + Sync),
+    ) -> PacketResult<HaloRows<5>> {
+        self.face_rows("moving-field", plan, compute)
     }
     fn predict_field(
         &self,
@@ -182,17 +260,30 @@ impl<L: Layout> Transport for L {
     fn closed_vector(
         &self,
         stage: &'static str,
-        plan: &HaloPlan,
+        plan: &CellPlan,
         compute: &(dyn Fn(usize) -> PacketResult<Vec3> + Send + Sync),
     ) -> PacketResult<HaloRows<3>> {
-        self.halo_rows(stage, plan, compute)
+        match plan {
+            CellPlan::Global(p) => self.halo_rows(stage, p, compute),
+            CellPlan::Local(p) => self.face_rows(stage, p, compute),
+        }
     }
     fn closed_scalar(
         &self,
-        plan: &HaloPlan,
+        plan: &CellPlan,
         compute: &(dyn Fn(usize) -> PacketResult<[f64; 1]> + Send + Sync),
     ) -> PacketResult<HaloRows<1>> {
-        self.halo_rows("moving-closed-phi", plan, compute)
+        match plan {
+            CellPlan::Global(p) => self.halo_rows("moving-closed-phi", p, compute),
+            CellPlan::Local(p) => self.face_rows("moving-closed-phi", p, compute),
+        }
+    }
+    fn predict_local_gas(
+        &self,
+        plan: &FaceRoutes,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 7]> + Send + Sync),
+    ) -> PacketResult<HaloRows<7>> {
+        self.face_rows("moving-gas", plan, compute)
     }
     fn predict_gas(
         &self,
@@ -215,6 +306,13 @@ impl<L: Layout> Transport for L {
         compute: &(dyn Fn(usize) -> PacketResult<[f64; 12]> + Send + Sync),
     ) -> PacketResult<HaloRows<12>> {
         self.halo_rows("moving-fold", plan, compute)
+    }
+    fn local_fold_input(
+        &self,
+        plan: &FaceRoutes,
+        compute: &(dyn Fn(usize) -> PacketResult<[f64; 12]> + Send + Sync),
+    ) -> PacketResult<HaloRows<12>> {
+        self.face_rows("moving-fold", plan, compute)
     }
     fn deliver(
         &self,
@@ -322,23 +420,43 @@ impl Route<'_> {
         if self.cells.len() != mesh.cells().len() || mesh.face_count() as u64 > 1 << 53 {
             return Err("incompatible moving face catalogue".into());
         }
-        let producers = match self.stencil {
-            Some(s) => s.producers.clone(),
-            None => distributed::owners(mesh, self.transport)?,
-        };
-        let plan = HaloPlan::new(
-            producers,
-            mesh.face_endpoints().enumerate().flat_map(|(j, f)| {
-                [
-                    (j, self.cells[f.left]),
-                    (j, self.cells[f.right.expect("periodic operator")]),
-                ]
-            }),
-        )?;
         let tick = self.tick;
-        let rows = self.transport.deliver(&plan, &|j| {
-            pack(j, tick, solve(j).map_err(|e| e.to_string())?)
-        })?;
+        let compute = |j| pack(j, tick, solve(j).map_err(|e| e.to_string())?);
+        let rows = match self.stencil.map(|s| &s.delivery) {
+            Some(FaceDelivery::Local(plan)) => self.transport.deliver_local(plan, &compute)?,
+            None if self.transport.local_face_routes() => {
+                let ranks = self.transport.rank_count();
+                let jobs = distributed::face_owners(mesh, ranks, self.transport.rank_curve())?;
+                let rows = mesh.face_endpoints().zip(jobs).map(|(f, job)| {
+                    (
+                        job,
+                        [
+                            self.cells[f.left],
+                            self.cells[f.right.expect("periodic operator")],
+                        ],
+                    )
+                });
+                let plan = FaceRoutes::new(self.transport.local_rank(), ranks.get(), rows)?;
+                self.transport.deliver_local(&plan, &compute)?
+            }
+            delivery => {
+                let producers = if let Some(FaceDelivery::Global(jobs)) = delivery {
+                    jobs.clone()
+                } else {
+                    distributed::owners(mesh, self.transport)?
+                };
+                let plan = HaloPlan::new(
+                    producers,
+                    mesh.face_endpoints().enumerate().flat_map(|(j, f)| {
+                        [
+                            (j, self.cells[f.left]),
+                            (j, self.cells[f.right.expect("periodic operator")]),
+                        ]
+                    }),
+                )?;
+                self.transport.deliver(&plan, &compute)?
+            }
+        };
         let checked = (|| -> Result<_> {
             if rows.len() != self.incident.ordinals.len() {
                 return Err("incomplete moving face halo".into());
@@ -593,18 +711,46 @@ impl Route<'_> {
 mod tests {
     use super::*;
     #[test]
-    fn incident_slots_deduplicate_endpoints_preserve_images_and_allow_idle_ranks() {
+    fn incident_slots_deduplicate_endpoints_preserve_images_and_allow_idle_ranks() -> Result<()> {
         let ends = [[1, 1], [0, 2], [0, 2], [1, 2], [3, 0]];
         let cells = [1, 0, 1, 3];
-        let first = Incident::new(&ends, &cells, 0);
+        let first = Incident::new(&ends, &cells, 0)?;
         assert_eq!(first.ordinals, [0, 3]);
         assert_eq!(first.left(1), [0, 3]);
-        let second = Incident::new(&ends, &cells, 1);
+        let second = Incident::new(&ends, &cells, 1)?;
         assert_eq!(second.ordinals, [1, 2, 3, 4]);
         assert_eq!(second.left(0), [1, 2]);
         assert_eq!(second.slot(0), None);
         assert_eq!(second.slot(3), Some(2));
-        assert!(Incident::new(&ends, &cells, 2).ordinals.is_empty());
+        let idle = Incident::new(&ends, &cells, 2)?;
+        assert!(idle.ordinals.is_empty());
+        assert_eq!(idle.index_bytes(), 0);
+        assert!(Incident::new(&[[0, cells.len()]], &cells, 1).is_err());
+        assert!(
+            Incident::from_faces([Ok([0, 2]), Err("missing endpoint".into())], &cells, 1).is_err()
+        );
+        for width in [1, 4, 65, 96] {
+            let owners = (0..83).map(|i| (i * 7 + 1) % width).collect::<Vec<_>>();
+            let all = (0..519)
+                .map(|i| [i % 83, (13 * i + 2) % 83])
+                .collect::<Vec<_>>();
+            for rank in 0..width {
+                let set = Incident::new(&all, &owners, rank)?;
+                let expected = all
+                    .iter()
+                    .enumerate()
+                    .filter_map(|(j, &[l, r])| {
+                        (owners[l] == rank || owners[r] == rank).then_some(j)
+                    })
+                    .collect::<Vec<_>>();
+                assert_eq!(set.ordinals, expected);
+                assert!(set.index_bytes() <= (4 * expected.len()).min(8 * all.len().div_ceil(32)));
+                for j in 0..=all.len() {
+                    assert_eq!(set.slot(j), expected.binary_search(&j).ok());
+                }
+            }
+        }
+        Ok(())
     }
     #[test]
     fn moving_face_payload_rejects_bad_ordinal_clock_flags_and_signal() {

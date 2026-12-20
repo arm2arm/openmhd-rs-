@@ -2,7 +2,7 @@
 //! interval of the reference order in addition to its gas stencil. Hand
 //! off the running sum, never a sum rounded independently for each piece.
 use super::*;
-use parallel::halo::HaloRows;
+use parallel::halo::{HaloRows, RowRoutes};
 use std::ops::Range;
 
 const MEAN: u64 = 0x4d33414700000006;
@@ -16,6 +16,70 @@ struct Block {
 pub(super) struct Review {
     blocks: Vec<Block>,
     width: usize,
+}
+
+/// Count subscriptions in each contiguous review block, retaining only
+/// the nonempty (rank, count) pairs. No list of remote gas rows survives.
+pub(super) struct Hits {
+    n: usize,
+    ranks: usize,
+    width: usize,
+    rows: Vec<Vec<(usize, usize)>>,
+}
+
+impl Hits {
+    pub(super) fn new(n: usize, ranks: usize) -> Self {
+        let width = n.div_ceil(ranks).max(1);
+        Self {
+            n,
+            ranks,
+            width,
+            rows: vec![Vec::new(); n.div_ceil(width)],
+        }
+    }
+
+    pub(super) fn record(&mut self, word: usize, bits: &[u64]) {
+        for (row, masks) in self.rows.iter_mut().zip(bits.chunks(self.width)) {
+            let mut hits = [0usize; 64];
+            for &mask in masks {
+                let mut live = mask;
+                while live != 0 {
+                    hits[live.trailing_zeros() as usize] += 1;
+                    live &= live - 1;
+                }
+            }
+            row.extend(
+                hits.iter()
+                    .enumerate()
+                    .filter(|&(_, &h)| h != 0)
+                    .map(|(i, &h)| (64 * word + i, h)),
+            );
+        }
+    }
+
+    pub(super) fn review(&self, root: usize) -> Review {
+        Review::place(self.n, self.ranks, root, |cells, hits| {
+            for &(r, count) in &self.rows[cells.start / self.width] {
+                hits[r] = count;
+            }
+        })
+    }
+}
+
+/// One recipient per gas contribution. Coincident endpoints subscribe
+/// exactly once in the checked two-endpoint transport. Stream them in cell
+/// order, so even a rank with no local rows agrees on the whole assignment.
+pub(super) fn fold_routes(
+    rank: usize,
+    size: usize,
+    owners: &[usize],
+    receiver: impl Fn(usize) -> usize,
+) -> Result<RowRoutes> {
+    let rows = owners
+        .iter()
+        .enumerate()
+        .map(|(i, &owner)| (owner, [receiver(i); 2]));
+    Ok(RowRoutes::new(rank, size, rows)?)
 }
 
 impl Review {
@@ -48,6 +112,21 @@ impl Review {
         root: usize,
         residents: impl Fn(usize) -> &'a [usize],
     ) -> Self {
+        Self::place(n, ranks, root, |cells, hits| {
+            for i in cells {
+                for &rank in residents(i) {
+                    hits[rank] += 1;
+                }
+            }
+        })
+    }
+
+    fn place(
+        n: usize,
+        ranks: usize,
+        root: usize,
+        fill: impl Fn(Range<usize>, &mut [usize]),
+    ) -> Self {
         let width = n.div_ceil(ranks).max(1);
         let mut used = vec![false; ranks];
         let mut hits = vec![0usize; ranks];
@@ -57,11 +136,7 @@ impl Review {
         for start in (0..n).step_by(width) {
             let cells = start..(start + width).min(n);
             hits.fill(0);
-            for i in cells.clone() {
-                for &rank in residents(i) {
-                    hits[rank] += 1;
-                }
-            }
+            fill(cells.clone(), &mut hits);
             let rank = (0..ranks)
                 .map(|r| (r + root) % ranks)
                 .filter(|&r| !used[r])
@@ -202,6 +277,82 @@ impl Handoff {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn ordered_budget_routes_match_global_review_and_single_root() -> Result<()> {
+        for (n, size) in [(0, 1), (3, 7), (27, 4), (257, 67), (384, 96)] {
+            let owners: Vec<usize> = (0..n).map(|i| (i * 13 + 1) % size).collect();
+            for root in [0, size / 2, size - 1] {
+                for review in [None, Some(Review::gas(&owners, size, root))] {
+                    let receiver = |i| review.as_ref().map_or(root, |r| r.receiver(i));
+                    let global = HaloPlan::new(owners.clone(), (0..n).map(|i| (i, receiver(i))))?;
+                    let first = fold_routes(0, size, &owners, receiver)?;
+                    for rank in 0..size {
+                        let p = fold_routes(rank, size, &owners, receiver)?;
+                        assert_eq!(p.count(), n);
+                        assert_eq!(p.signature(), first.signature());
+                        let mut local = vec![];
+                        let mut kept = vec![];
+                        let mut send = vec![vec![]; size];
+                        let mut recv = vec![vec![]; size];
+                        for (i, &owner) in global.owners().iter().enumerate() {
+                            if owner == rank {
+                                local.push(i);
+                                if global.wanted(i, rank) {
+                                    kept.push(i);
+                                } else {
+                                    send[global.receivers(i)[0]].push(i);
+                                }
+                            } else if global.wanted(i, rank) {
+                                recv[owner].push(i);
+                            }
+                        }
+                        assert_eq!(p.local(), local);
+                        assert_eq!(p.kept(), kept);
+                        assert_eq!(p.send(), send);
+                        assert_eq!(p.recv(), recv);
+                    }
+                }
+            }
+        }
+        let idle = |dst| fold_routes(2, 3, &[0], |_| dst);
+        assert_ne!(idle(0)?.signature(), idle(1)?.signature());
+        assert!(idle(3).is_err());
+        assert!(fold_routes(0, 3, &[3], |_| 0).is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn word_counts_choose_the_same_reviewers_for_every_rotation() -> Result<()> {
+        for (n, ranks) in [(0, 1), (3, 7), (27, 4), (257, 67), (384, 96)] {
+            let owners: Vec<usize> = (0..n).map(|i| (i * 7) % ranks).collect();
+            let requests =
+                (0..n).flat_map(|i| [(i, i % ranks), (i, (3 * i) % ranks), (i, (7 * i) % ranks)]);
+            let global = HaloPlan::new(owners, requests)?;
+            let mut hits = Hits::new(n, ranks);
+            for word in 0..ranks.div_ceil(64) {
+                let masks: Vec<_> = (0..n)
+                    .map(|i| {
+                        global
+                            .receivers(i)
+                            .iter()
+                            .filter(|&&r| r / 64 == word)
+                            .fold(0u64, |bits, &r| bits | (1u64 << (r % 64)))
+                    })
+                    .collect();
+                hits.record(word, &masks);
+            }
+            for root in 0..ranks {
+                let reference = Review::new(&global, ranks, root);
+                let actual = hits.review(root);
+                assert_eq!(actual.path(), reference.path());
+                for i in 0..n {
+                    assert_eq!(actual.receiver(i), reference.receiver(i));
+                }
+            }
+        }
+        Ok(())
+    }
+
     #[test]
     fn assigns_disjoint_blocks_to_existing_subscribers() -> Result<()> {
         let gas = HaloPlan::new(

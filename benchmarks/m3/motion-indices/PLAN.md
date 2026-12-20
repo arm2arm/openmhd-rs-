@@ -1,0 +1,9 @@
+# Compact indices for distributed motion rates
+
+[Source](https://github.com/arm2arm/openmhd-rs-/commit/053a5e750efe4b161743dc5cdbae6540afe41d8d) · [Mixed clocks and magnetic face assignments](../clock-caps/PLAN.md)
+
+The previous restricted motion calculation kept a 32-bit lookup slot for each global cell and each global face. The new implementation has one index for owned cells, another for imported cells and a third for the union of incident and assigned faces. All are ordered by global ordinal. The geometry epoch still protects each public lookup. The full geometry remains replicated.
+
+For k stored rows in a global range of N, require zero index payload if k is zero or N. Otherwise require precisely min(4k, 8 ceil(N/32)) bytes. Count the two cell indices separately. Measure these heap payloads after the cell exchange. Exclude constant headers, allocator overhead, rate values, geometry, temporaries and transient buffers. The old payload is 4(Ncells + Nfaces) on every rank. Compare peak per-rank index storage, without inferring the total memory or advance time.
+
+Require formatting, strict Clippy and complete workspace and MPI library tests for this revision before the coupled comparisons. Include sparse, dense, full and empty sets, the final partial word, an ordinal near the 32-bit boundary, overlapping face sets and unsuccessful cell imports. Retain the previous independent science, rollback and restart stops. Use the same eleven REANA workflows, inputs and resource requests as the [clock experiment](../clock-caps/PLAN.md). Compare to the pre-index revision with the same clock option, including per-rank motion populations, flux producers, endpoint and prefix science, geometric conservation, budget and solver residuals. Fail on any unaccounted rank or tick. No benchmark thresholds change.

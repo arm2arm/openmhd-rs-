@@ -1,6 +1,6 @@
 # OpenMHD-RS and the limits of evidence in AI-assisted astrophysical software development
 
-**Working manuscript · 19 December 2026 · RAS Techniques and Instruments**
+**Working manuscript · 20 December 2026 · RAS Techniques and Instruments**
 
 A. Khalatyan, Leibniz Institute for Astrophysics Potsdam (AIP). The author list and contributions await confirmation. This draft has not been submitted.
 
@@ -16,7 +16,7 @@ A successful build can coexist with a poor magnetic solution. A simulation movie
 2. Which changes in computational work survive comparison at fixed numerical output and resource layout?
 3. How much of the path from an expert decision to a result can the public history identify?
 
-We use the [16 December graph](../KNOWLEDGE_GRAPH.md) as a fixed sampling frame for development activity. We follow the numerical and performance evidence through the [19 December integration](https://github.com/arm2arm/openmhd-rs-/commit/0acf02198d9d9192ae975f766b146f8eb431e4cf). Each experiment retains its own source revision. The archived results span several executables and cannot be pooled as repeated runs of one solver.
+We use the [16 December graph](../KNOWLEDGE_GRAPH.md) as a fixed sampling frame for development activity. We use the [19 December integration](https://github.com/arm2arm/openmhd-rs-/commit/0acf02198d9d9192ae975f766b146f8eb431e4cf) as a reference and include separately identified experiments through 20 December 2026. Each experiment retains its own source revision. The archived results span several executables and cannot be pooled as repeated runs of one solver.
 
 ## 2. Numerical framework
 
@@ -137,6 +137,8 @@ Which part of an optimization reduced elapsed time? We used two fixed-layout exp
 * At [f01c45d](../../tests/reference/m3_swept_cover/f01c45d557/rounds.json), S shares face metrics. M adds [owner-limited magnetic slopes](../../benchmarks/m3/owner-slopes/README.md), reuses fits at an unchanged geometry and bounds the work to update moving samples. T adds a [tighter distance bound](../../benchmarks/m3/swept-cover/README.md) for the trajectory search. We ran each permutation of S, M and T once per layout. Each mode occupied each position twice.
 * At [7ddb26b](../../tests/reference/m3_trajectory_halo/7ddb26ba78/rounds.json), T retains the complete trajectory index. H exchanges trajectories near each rank’s cells. Each mode ran first in three of six pairs per layout.
 
+A separate [analysis of the archived restart](MAGNETIC_LOCALITY.md) counted imports across four closes and three reopenings. On 8 ranks at 8³, the gas stencil accounted for 20,069 of 20,533 remote magnetic-field rows (97.74%). The ordered review added 148 rows and the writer added 316 (1.54% of the total). The field imports amounted to 81.84% of a full exchange. The cleaning scalar required 90.51% and the vector potential required 25,046 of 25,088 possible remote rows (99.83%). These counts exclude the time spent waiting for the writer.
+
 Each row compares modes within one allocation. We report the median of six maximum-rank advance times per mode, including rebalancing and excluding startup, checkpoint loading and file output. The paired change is the median of the six within-round percentage changes. It can differ from the ratio of the two medians. The last column counts rounds in which the second mode finished sooner.
 
 | MPI × workers | Modes | First mode (s) | Second mode (s) | Paired change | Shorter rounds |
@@ -159,6 +161,14 @@ On eight ranks M reduced drift fits from 49,714 to 27,902. The median paired cha
 Each experiment used one eight-core, 8 GiB allocation per layout, with MPICH 4.3.2. The 60 continuations represent four allocations. Balancing run order controls for position in the sequence. Host load, inter-node behaviour and larger coupled meshes remain sources of uncertainty. The T measurements in the two experiments used different builds and allocations. We keep the comparisons separate. The [reduction script](rounds.py) checks all 60 histories against the archived references.
 
 In the [trajectory halo experiment](../../benchmarks/m3/trajectory-halo/README.md) at 32³ and eight ranks, the largest search index contained 10,400 of 32,768 sites. That experiment exercised geometry alone. The coupled 8³ run retained all 512 sites on its busiest rank. The application still has global storage for accepted geometry, fluid velocities and synchronized data. A smaller search index alone cannot establish scalable memory use for the full solver.
+
+### 5.4 Storage and setup costs
+
+In a [separate comparison](../../benchmarks/m3/peer-faces/README.md), the 8³ Lloyd restart on eight MPI ranks used at most 19,488 bytes per rank for the moving face delivery lists. The previous owner array and per-face headers alone required at least 129,952 bytes. Both versions assigned one solve per face and reproduced the serial final checkpoint within each build. A single-process test on an 8³ periodic grid grouped magnetic sample requests by receiver. With 96 synthetic receiver labels the median time per plan changed from 2983.51 to 458.59 µs (-84.62% median paired change over eight rounds). This measurement excludes MPI communication, numerical fits and the advance. The label count describes the request graph. Inter-node performance still requires a distributed run.
+
+The [individual timestep comparison](../../benchmarks/m3/incident-clocks/README.md) counted visits in two loops that apply committed and predicted fluxes. For the 8³ restart on eight MPI ranks, each loop visited at most 1,042 of 4,061 faces per rank and tick. The rank histories and the numerical contents of the checkpoints were unchanged. The global list of endpoints is still needed to construct the schedule.
+
+On the same eight-rank layout, the peak allocation per rank for the [magnetic sample delivery lists](../../benchmarks/m3/incident-clocks/README.md#magnetic-samples) was 14,208 bytes. The earlier global owner array and recipient headers alone required 16,384 bytes. This counts the lists used to transfer the vector potential and cleaning scalar between synchronizations. It excludes planning buffers and the underlying gas and mesh data.
 
 ## 6. Can a simulation be attributed to an agent?
 

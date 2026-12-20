@@ -5,7 +5,8 @@
 use super::*;
 use crate::three_d::advance::{check_velocities, drift};
 use mhd_parallel::layout::Layout;
-use publish::{BLOCKS, FLUX, FULL, OWNED, REPLAY, REPLAY_FLUX, VERTICES};
+use publish::flux::Assignment;
+use publish::{BLOCKS, FLUX, FULL, LOCAL_MOMENTS, OWNED, REPLAY, REPLAY_FLUX, VERTICES};
 
 pub(super) struct Drift<'a> {
     pub(super) path: &'a GeneratorPath3,
@@ -64,13 +65,6 @@ impl Drift<'_> {
         wide: bool,
     ) -> Wire<(IndexedPeriodicFaces3, [u8; 32])> {
         let rank = layout.rank();
-        let directory: Vec<_> = self
-            .path
-            .sites()
-            .iter()
-            .zip(owners)
-            .map(|(g, &r)| (g.id, r))
-            .collect();
         let indices: Vec<_> = owners
             .iter()
             .enumerate()
@@ -85,11 +79,15 @@ impl Drift<'_> {
             }),
         )?;
         let domain = self.path.domain();
-        let cloud = if wide {
-            HalfSpaceOracle3::distributed_index(domain, key, &directory, &local, layout)?
-        } else {
-            HalfSpaceOracle3::narrow_index(domain, key, &directory, &local, layout)?
-        };
+        let cloud = HalfSpaceOracle3::drift_index(
+            domain,
+            key,
+            self.path.sites(),
+            owners,
+            &local,
+            layout,
+            wide,
+        )?;
         agree(
             layout,
             on_team(team, || self.verify(&cloud.0.clipping(true))),
@@ -154,7 +152,15 @@ impl HalfSpaceOracle3 {
         team: Option<&RankTeam>,
         producers: impl Fn(&ValidatedGeometry3) -> Wire<Vec<usize>> + Sync,
     ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
-        Self::paired_drift::<FLUX>(path, velocities, dt, owners, layout, team, Some(&producers))
+        Self::paired_drift::<FLUX>(
+            path,
+            velocities,
+            dt,
+            owners,
+            layout,
+            team,
+            Some(Assignment::Rows(&producers)),
+        )
     }
 
     /// Reconstruct the translation and unit normal from the immutable
@@ -171,8 +177,16 @@ impl HalfSpaceOracle3 {
         team: Option<&RankTeam>,
         producers: Option<&publish::flux::Producers<'_>>,
     ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
-        if producers.is_some() {
-            Self::paired_drift::<REPLAY_FLUX>(path, velocities, dt, owners, layout, team, producers)
+        if let Some(producers) = producers {
+            Self::paired_drift::<REPLAY_FLUX>(
+                path,
+                velocities,
+                dt,
+                owners,
+                layout,
+                team,
+                Some(Assignment::Rows(producers)),
+            )
         } else {
             Self::paired_drift::<REPLAY>(path, velocities, dt, owners, layout, team, None)
         }
@@ -190,7 +204,15 @@ impl HalfSpaceOracle3 {
         team: Option<&RankTeam>,
         producers: &publish::flux::Producers<'_>,
     ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
-        Self::paired_drift::<BLOCKS>(path, velocities, dt, owners, layout, team, Some(producers))
+        Self::paired_drift::<BLOCKS>(
+            path,
+            velocities,
+            dt,
+            owners,
+            layout,
+            team,
+            Some(Assignment::Rows(producers)),
+        )
     }
 
     /// Keep a complete ordered incidence fan only on the cell's owner.
@@ -206,7 +228,62 @@ impl HalfSpaceOracle3 {
         team: Option<&RankTeam>,
         producers: &publish::flux::Producers<'_>,
     ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
-        Self::paired_drift::<OWNED>(path, velocities, dt, owners, layout, team, Some(producers))
+        Self::paired_drift::<OWNED>(
+            path,
+            velocities,
+            dt,
+            owners,
+            layout,
+            team,
+            Some(Assignment::Rows(producers)),
+        )
+    }
+
+    /// Same owner fans and moment exchange, with one emitted rank for each
+    /// face in the validated catalogue. The callback must use the global
+    /// face order even on empty ranks. The full rank array is unnecessary.
+    pub fn build_streamed_owner_drift_periodic(
+        path: &GeneratorPath3,
+        velocities: &BTreeMap<CellId, Vec3>,
+        dt: f64,
+        owners: &[usize],
+        layout: &impl Layout,
+        team: Option<&RankTeam>,
+        producers: &publish::flux::Stream<'_>,
+    ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
+        Self::paired_drift::<OWNED>(
+            path,
+            velocities,
+            dt,
+            owners,
+            layout,
+            team,
+            Some(Assignment::Stream(producers)),
+        )
+    }
+
+    /// The limited-linear stage needs every cell volume and centroid,
+    /// but only the owner retains the cell's central second moment.
+    /// This route preserves the incident fans and the independent face
+    /// covariance exchange. Use the complete cell route for average fits.
+    pub fn build_local_moment_drift_periodic(
+        path: &GeneratorPath3,
+        velocities: &BTreeMap<CellId, Vec3>,
+        dt: f64,
+        owners: &[usize],
+        layout: &impl Layout,
+        team: Option<&RankTeam>,
+        producers: &publish::flux::Stream<'_>,
+    ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
+        Self::paired_drift::<LOCAL_MOMENTS>(
+            path,
+            velocities,
+            dt,
+            owners,
+            layout,
+            team,
+            Some(Assignment::Stream(producers)),
+        )
     }
 
     fn paired_drift<const MODE: u8>(
@@ -216,7 +293,7 @@ impl HalfSpaceOracle3 {
         owners: &[usize],
         layout: &impl Layout,
         team: Option<&RankTeam>,
-        producers: Option<&publish::flux::Producers<'_>>,
+        producers: Option<Assignment<'_>>,
     ) -> Wire<(SupportedGeometry3, ClipCensus3, DriftAssembly3)> {
         let motion = Drift {
             path,
@@ -225,7 +302,10 @@ impl HalfSpaceOracle3 {
         };
         let stamp = agree(layout, motion.generation(owners, true))?;
         // A different choice changes the collective sequence.
-        let review = matches!(MODE, FLUX | REPLAY | REPLAY_FLUX | BLOCKS | OWNED);
+        let review = matches!(
+            MODE,
+            FLUX | REPLAY | REPLAY_FLUX | BLOCKS | OWNED | LOCAL_MOMENTS
+        );
         layout.agree(&[MODE, u8::from(review)])?;
         for wide in [false, true] {
             let key = digest(&[b"paired-drift-v1", &stamp, &[u8::from(wide)]]);
@@ -245,11 +325,10 @@ impl HalfSpaceOracle3 {
             let (mut result, cost, mut report) =
                 paired.publish::<MODE>(&motion, cut, layout, team, length, (n, wide))?;
             if let Some(assign) = producers {
-                let jobs = agree(layout, on_team(team, || assign(&result.geometry)))?;
                 report.flux_moments = Some(publish::flux::complete(
-                    &mut result.geometry.faces,
+                    &mut result.geometry,
                     cut,
-                    &jobs,
+                    assign,
                     epoch,
                     layout,
                     team,

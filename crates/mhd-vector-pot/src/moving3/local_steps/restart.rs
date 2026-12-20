@@ -198,7 +198,7 @@ impl Hierarchy {
                 h.entropy.push(entropy);
             }
         }
-        for &[left, right] in &h.schedule.faces {
+        for [left, right] in h.schedule.faces.pairs() {
             let stride = ticks >> h.schedule.bins[left].max(h.schedule.bins[right]);
             let cursor = u32::try_from(r.u64()?)?;
             let midpoint_tick = u32::try_from(r.u64()?)?;

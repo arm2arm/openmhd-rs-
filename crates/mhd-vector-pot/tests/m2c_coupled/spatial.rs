@@ -43,7 +43,10 @@ fn compare(sites: &[Generator3]) {
             close(x.centroid_offset[k], y.centroid_offset[k]);
             close(ca.centroid_velocity[k], cb.centroid_velocity[k]);
             for j in 0..3 {
-                close(x.central_second_moment[k][j], y.central_second_moment[k][j]);
+                close(
+                    x.central_second_moment().unwrap()[k][j],
+                    y.central_second_moment().unwrap()[k][j],
+                );
             }
         }
     }

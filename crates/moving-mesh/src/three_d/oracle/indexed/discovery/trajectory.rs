@@ -35,7 +35,7 @@ fn extreme(
 // Empty ranks take part without contributing an artificial extremum.
 fn maximum(
     layout: &impl Layout,
-    dir: &Directory,
+    dir: Directory<'_>,
     key: &[u8; 32],
     binding: &[u8; 32],
     local: Option<Vec3>,
@@ -63,7 +63,7 @@ fn maximum(
             return Err("incomplete motion witnesses".into());
         }
         let mut active = vec![false; ranks.len()];
-        for &(_, r) in dir {
+        for (_, r) in dir.rows() {
             active[r] = true;
         }
         let mut values = Vec::new();
@@ -113,7 +113,7 @@ fn route(
             let mut w = Encoder::new();
             w.bytes(p);
             for &i in ids {
-                w.floats(speeds.get(&cut.dir[i].0).ok_or("missing trajectory")?);
+                w.floats(speeds.get(&cut.dir.id(i)).ok_or("missing trajectory")?);
             }
             *p = seal(TRAJECTORIES, &w.finish());
         }
@@ -131,7 +131,7 @@ fn route(
         let coordinates = r.bytes()?;
         for &i in ids {
             let v = r.floats::<3>()?;
-            if !v.iter().all(|x| x.is_finite()) || speeds.insert(cut.dir[i].0, v).is_some() {
+            if !v.iter().all(|x| x.is_finite()) || speeds.insert(cut.dir.id(i), v).is_some() {
                 return Err("invalid incoming trajectory".into());
             }
         }
@@ -155,6 +155,49 @@ impl OwnedKineticIndex3 {
         domain: Domain3,
         epoch: [u8; 32],
         directory: &[(CellId, usize)],
+        local: &[(Generator3, Vec3)],
+        frame: Vec3,
+        duration: f64,
+        layout: &impl Layout,
+    ) -> Wire<Self> {
+        Self::from_order(
+            domain,
+            epoch,
+            Directory::Pairs(directory),
+            local,
+            frame,
+            duration,
+            layout,
+        )
+    }
+
+    /// Use the accepted cells for stable IDs. Only the local sites and
+    /// velocities are supplied to the trajectory exchange. The discovery
+    /// and witness packets retain the explicit directory's wire format.
+    pub fn discover_on_mesh(
+        mesh: &ValidatedGeometry3,
+        epoch: [u8; 32],
+        owners: &[usize],
+        local: &[(Generator3, Vec3)],
+        frame: Vec3,
+        duration: f64,
+        layout: &impl Layout,
+    ) -> Wire<Self> {
+        Self::from_order(
+            mesh.domain(),
+            epoch,
+            Directory::Accepted(mesh.cells(), owners),
+            local,
+            frame,
+            duration,
+            layout,
+        )
+    }
+
+    fn from_order(
+        domain: Domain3,
+        epoch: [u8; 32],
+        directory: Directory<'_>,
         local: &[(Generator3, Vec3)],
         frame: Vec3,
         duration: f64,
@@ -184,7 +227,7 @@ impl OwnedKineticIndex3 {
             if duration.is_finite()
                 && duration > 0.
                 && finite
-                && (directory[0].1 != rank || speeds.get(&directory[0].0) == Some(&frame))
+                && (directory.owner(0) != rank || speeds.get(&directory.id(0)) == Some(&frame))
             {
                 Ok(())
             } else {
@@ -238,7 +281,7 @@ impl OwnedKineticIndex3 {
             // this halo. Recompute its minimum corner radius exactly.
             let bins: BTreeSet<_> = rows
                 .iter()
-                .filter(|(i, _, _)| directory[*i].1 == rank)
+                .filter(|(i, _, _)| directory.owner(*i) == rank)
                 .map(|(i, _, _)| cover.tags[*i] as usize / 256)
                 .collect();
             let mut best = Vec::with_capacity(bins.len());

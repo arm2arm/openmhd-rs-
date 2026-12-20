@@ -4,7 +4,7 @@ use super::{FaceRateSample, OperatorMesh3, Result, Vec3};
 use mhd_io::{Decoder, Encoder};
 use moving_mesh::parallel::{
     layout::Exchange,
-    partition::{Partition, Site},
+    partition::{EntityId, Partition, Site},
 };
 use std::num::NonZeroUsize;
 
@@ -21,21 +21,28 @@ pub(super) fn owners(
     mesh: &OperatorMesh3,
     layout: &(impl Exchange + ?Sized),
 ) -> Result<Vec<usize>> {
-    face_owners(mesh, layout.rank_count(), layout.rank_curve())
+    Ok(face_owners(mesh, layout.rank_count(), layout.rank_curve())?.collect())
 }
 
 pub(in super::super) fn face_owners(
     mesh: &OperatorMesh3,
     ranks: NonZeroUsize,
     curve: moving_mesh::parallel::partition::Curve,
-) -> Result<Vec<usize>> {
-    assign(
+) -> Result<impl ExactSizeIterator<Item = usize> + Clone + '_> {
+    let mut cut = assign(
         mesh.domain(),
         mesh.cells().iter().map(|c| (c.id.entity(), c.centroid)),
         mesh.face_endpoints().map(|f| (f.left, f.right)),
         ranks,
         curve,
-    )
+    )?;
+    // A replay of this iterator copies only the per-cell ordinal cursors.
+    // The operator owns the immutable IDs, seam charts and face order.
+    Ok((0..mesh.face_count()).map(move |j| {
+        let f = mesh.endpoints_at(j);
+        let right = f.right.expect("validated periodic face");
+        cut.take(producer(f.left, right, |i| mesh.cells()[i].id.entity()))
+    }))
 }
 
 /// Plan the same ordered flux jobs before assembling the reconstruction mesh.
@@ -45,7 +52,17 @@ pub(in super::super) fn moment_owners(
     ranks: NonZeroUsize,
     curve: moving_mesh::parallel::partition::Curve,
 ) -> Result<Vec<usize>> {
-    assign(
+    Ok(moment_assignments(g, ranks, curve)?.collect())
+}
+
+/// Stream the verified periodic face order. Local consumers need only
+/// their own ordinals, even when a curve boundary splits a cell's faces.
+pub(in super::super) fn moment_assignments(
+    g: &moving_mesh::three_d::ValidatedGeometry3,
+    ranks: NonZeroUsize,
+    curve: moving_mesh::parallel::partition::Curve,
+) -> Result<impl ExactSizeIterator<Item = usize> + '_> {
+    let mut cut = assign(
         g.domain(),
         g.cells().iter().map(|c| {
             (
@@ -58,16 +75,28 @@ pub(in super::super) fn moment_owners(
             .map(|f| (f.left as usize, f.right.map(|r| r as usize))),
         ranks,
         curve,
-    )
+    )?;
+    Ok(g.faces().iter().map(move |f| {
+        cut.take(producer(
+            f.left as usize,
+            f.right.expect("validated periodic face") as usize,
+            |i| g.cells()[i].generator.id.entity(),
+        ))
+    }))
 }
 
+fn producer(l: usize, r: usize, id: impl Fn(usize) -> EntityId) -> usize {
+    if id(l) <= id(r) { l } else { r }
+}
+
+// Discard the temporary site catalogue once the cell offsets are known.
 fn assign(
     domain: moving_mesh::three_d::Domain3,
-    centers: impl Iterator<Item = (moving_mesh::parallel::partition::EntityId, Vec3)>,
+    centers: impl Iterator<Item = (EntityId, Vec3)>,
     faces: impl ExactSizeIterator<Item = (usize, Option<usize>)>,
     ranks: NonZeroUsize,
     curve: moving_mesh::parallel::partition::Curve,
-) -> Result<Vec<usize>> {
+) -> Result<FaceSlots> {
     let sites: Vec<_> = centers
         .map(|(id, centroid)| Site {
             id,
@@ -88,15 +117,13 @@ fn assign(
         .collect();
     // Use the low ID also across the periodic seam. This fixes ordering,
     // not the rank on which the Riemann problem has to be solved.
-    let mut producers = Vec::with_capacity(faces.len());
+    let mut counts = vec![0; sites.len()];
     for (left, right) in faces {
         let right = right.ok_or("distributed MHD requires a periodic mesh")?;
-        let i = if sites[left].id <= sites[right].id {
-            left
-        } else {
-            right
-        };
-        producers.push(i);
+        if left >= sites.len() || right >= sites.len() {
+            return Err("invalid moving face endpoints".into());
+        }
+        counts[producer(left, right, |i| sites[i].id)] += 1;
     }
     // A unit-weight partition with one slot per site gives the exact
     // curve ordinal (with ID tie-break) independently of the MPI size.
@@ -106,33 +133,44 @@ fn assign(
         .iter()
         .map(|s| order.owner(s.id))
         .collect::<std::result::Result<Vec<_>, _>>()?;
-    Ok(face_ranks(&positions, &producers, ranks))
+    Ok(FaceSlots::new(&positions, &counts, ranks))
 }
 
-/// Expand the curve-ordered cells into unit face jobs. A rank boundary
-/// may bisect a large cell's face list. The jobs still return in the
-/// original global face order so scatter never depends on partitioning.
-fn face_ranks(positions: &[usize], producers: &[usize], ranks: NonZeroUsize) -> Vec<usize> {
-    let mut offsets = vec![0usize; positions.len()];
-    for &i in producers {
-        offsets[positions[i]] += 1;
+/// Expand curve-ordered cells into unit face jobs. A rank boundary can
+/// bisect a large cell's face list. The local cursor is indexed by cell.
+#[derive(Clone)]
+struct FaceSlots {
+    next: Vec<usize>,
+    ranks: NonZeroUsize,
+    faces: usize,
+}
+
+impl FaceSlots {
+    fn new(positions: &[usize], counts: &[usize], ranks: NonZeroUsize) -> Self {
+        let mut offsets = vec![0; positions.len()];
+        for (&p, &n) in positions.iter().zip(counts) {
+            offsets[p] = n;
+        }
+        let mut faces = 0;
+        for offset in &mut offsets {
+            let n = *offset;
+            *offset = faces;
+            faces += n;
+        }
+        Self {
+            next: positions.iter().map(|&p| offsets[p]).collect(),
+            ranks,
+            faces,
+        }
     }
-    let mut prefix = 0;
-    for offset in &mut offsets {
-        let n = *offset;
-        *offset = prefix;
-        prefix += n;
+
+    fn take(&mut self, cell: usize) -> usize {
+        let slot = &mut self.next[cell];
+        // Both factors fit usize on all supported (<=64-bit) platforms.
+        let rank = (*slot as u128 * self.ranks.get() as u128 / self.faces as u128) as usize;
+        *slot += 1;
+        rank
     }
-    producers
-        .iter()
-        .map(|&i| {
-            let slot = &mut offsets[positions[i]];
-            // Both factors fit usize on all supported (<=64-bit) platforms.
-            let rank = (*slot as u128 * ranks.get() as u128 / producers.len() as u128) as usize;
-            *slot += 1;
-            rank
-        })
-        .collect()
 }
 
 fn encode(j: usize, row: Solution) -> std::result::Result<Vec<u8>, String> {
@@ -203,6 +241,14 @@ pub(super) fn visit(
 #[cfg(test)]
 mod tests {
     use super::*;
+    fn face_ranks(positions: &[usize], jobs: &[usize], ranks: NonZeroUsize) -> Vec<usize> {
+        let mut counts = vec![0; positions.len()];
+        for &i in jobs {
+            counts[i] += 1;
+        }
+        let mut slots = FaceSlots::new(positions, &counts, ranks);
+        jobs.iter().map(|&i| slots.take(i)).collect()
+    }
     #[test]
     fn split_heavy_producers_and_skip_empty_cells_in_curve_order() {
         let positions = [2, 0, 3, 1];

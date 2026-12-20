@@ -121,15 +121,15 @@ fn new_subscribers_check_exact_lifted_vertices_and_reject_bad_routes() -> TestRe
         let tag = snapshots[0].cut_tag(2, old, next);
         for (rank, snap) in snapshots.iter().enumerate() {
             assert_eq!(snap.cut_tag(2, old, next), tag);
-            let plan = Routes::new(rank, 3, &faces, old, next);
+            let plan = Routes::new(snap, 3, faces.iter().copied(), old, next)?;
             packets.push(plan.send(rank, &tag, |j| snap.pack(j))?);
         }
         let mut moved = Vec::new();
         for (rank, snap) in snapshots.iter().enumerate() {
-            let plan = Routes::new(rank, 3, &faces, old, next);
+            let plan = Routes::new(snap, 3, faces.iter().copied(), old, next)?;
             let rows = packets.iter().map(|r| r[rank].clone()).collect::<Vec<_>>();
             let received = plan.receive(rank, &tag, &rows)?;
-            let changed = snap.transferred(&faces, next, tag, received.clone())?;
+            let changed = snap.transferred(&plan, next, tag, received.clone())?;
             let reference = RetainedSweep3::capture(&all, &rates, next, rank, true)?;
             assert_eq!(changed.cells, reference.cells);
             assert_eq!(changed.faces, reference.faces);
@@ -156,11 +156,11 @@ fn new_subscribers_check_exact_lifted_vertices_and_reject_bad_routes() -> TestRe
                 assert!(plan.receive(rank, &tag, &bad).is_err());
                 let mut partial = received.clone();
                 partial.remove(&(faces.len() + reference.cells[0].0));
-                assert!(snap.transferred(&faces, next, tag, partial).is_err());
+                assert!(snap.transferred(&plan, next, tag, partial).is_err());
                 let mut wrong = received;
                 let id = reference.faces[0].ordinal;
                 *wrong.get_mut(&id).unwrap().last_mut().unwrap() ^= 1;
-                let changed = snap.transferred(&faces, next, tag, wrong)?;
+                let changed = snap.transferred(&plan, next, tag, wrong)?;
                 assert!(changed.previous(&after, &sparse, rank).is_err());
             }
             moved.push(changed);
@@ -169,4 +169,83 @@ fn new_subscribers_check_exact_lifted_vertices_and_reject_bad_routes() -> TestRe
     }
     assert_eq!(snapshots[2].counts(), [0, 0]);
     Ok(())
+}
+
+#[test]
+fn streamed_sweep_cut_rejects_idle_disagreement_before_moving_a_volume() -> TestResult {
+    use crate::three_d::test_ranks::Rank;
+    let (domain, sites) = sites();
+    let w = velocities(&sites);
+    let all = HalfSpaceOracle3::build_supported_periodic(domain, &sites)?;
+    let g = all.geometry();
+    let rates = prescribed_motion_rates3(g, &w, [0.; 3])?;
+    let first: Vec<_> = sites
+        .iter()
+        .map(|s| usize::from(s.position[0] >= 0.5))
+        .collect();
+    let second: Vec<_> = sites
+        .iter()
+        .map(|s| if s.position[1] >= 0.5 { 2 } else { 1 })
+        .collect();
+    let pairs = || {
+        g.faces()
+            .iter()
+            .map(|f| [f.left as usize, f.right.unwrap() as usize])
+    };
+    let run = |layout: Rank| -> TestResult {
+        let rank = layout.rank();
+        let mut sample = RetainedSweep3::capture(&all, &rates, &first, rank, true)?;
+        let before = sample.generation;
+        let check = |s: &RetainedSweep3, cut: &[usize]| -> TestResult {
+            let expected = RetainedSweep3::capture(&all, &rates, cut, rank, true)?;
+            assert_eq!(s.cells, expected.cells);
+            assert_eq!(s.faces, expected.faces);
+            Ok(())
+        };
+        // Rank two starts empty. Neither its old incidence list nor its
+        // cell count can detect a forged off-rank endpoint by itself.
+        for change in 0..3 {
+            let damaged = pairs().enumerate().filter_map(|(j, mut pair)| {
+                if rank == 2 && j == 0 {
+                    match change {
+                        0 => return None,
+                        1 => pair[0] = first.len(),
+                        _ => pair[0] = (pair[0] + 1) % first.len(),
+                    }
+                }
+                Some(pair)
+            });
+            assert!(
+                sample
+                    .migrate_streamed(&layout, 2, damaged, &first, &second)
+                    .is_err()
+            );
+            assert_eq!(sample.generation, before);
+            check(&sample, &first)?;
+        }
+        let seen = std::cell::Cell::new(0);
+        sample.migrate_streamed(
+            &layout,
+            2,
+            pairs().inspect(|_| seen.set(seen.get() + 1)),
+            &first,
+            &second,
+        )?;
+        assert_eq!(seen.get(), g.faces().len());
+        check(&sample, &second)?;
+        sample.migrate_streamed(&layout, 2, pairs(), &second, &second)?;
+        check(&sample, &second)?;
+        sample.migrate_streamed(&layout, 2, pairs(), &second, &first)?;
+        check(&sample, &first)
+    };
+    std::thread::scope(|scope| {
+        let tasks: Vec<_> = Rank::network(3)
+            .into_iter()
+            .map(|rank| scope.spawn(move || run(rank)))
+            .collect();
+        for t in tasks {
+            t.join().unwrap()?;
+        }
+        Ok(())
+    })
 }

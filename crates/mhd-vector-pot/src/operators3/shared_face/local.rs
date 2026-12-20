@@ -1,4 +1,5 @@
 use super::*;
+mod physical;
 mod rings;
 
 use moving_mesh::three_d::{FaceKey3, Image3, operator_mesh::CellId};
@@ -231,6 +232,7 @@ pub(super) struct Cut {
     // Canonical ordinals for the retained surface moments. The limiter
     // needs extra fits but never integrates those neighbours' faces.
     moment_faces: Option<Box<[usize]>>,
+    physical: std::sync::OnceLock<Result<physical::Plan, FitError3>>,
     owner_columns: bool,
     owner_slopes: bool,
 }
@@ -416,6 +418,7 @@ impl SharedFaceCurl3 {
                 slopes,
                 targets: ids.to_vec(),
                 moment_faces,
+                physical: std::sync::OnceLock::new(),
                 owner_columns,
                 owner_slopes,
             })),

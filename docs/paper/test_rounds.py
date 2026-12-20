@@ -6,6 +6,7 @@ from xml.etree import ElementTree as xml
 import plot_rounds
 
 import rounds
+import opening_costs
 
 
 class MatchedTrials(unittest.TestCase):
@@ -87,6 +88,46 @@ class MatchedTrials(unittest.TestCase):
         job["rows"][1]["ranks"][0][key] = wrong
         with self.assertRaisesRegex(ValueError, message):
             list(rounds.paired(rounds.SERIES[series][1], job))
+
+
+class OpeningTimes(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cases = opening_costs.load()
+
+    def test_opening_table_and_changing_slowest_rank(self):
+        note = (rounds.HERE / "OPENING_COSTS.md").read_text()
+        self.assertIn("\n".join(opening_costs.table(self.cases)), note)
+        rows = opening_costs.select(self.cases["restart8r8"], opening_costs.LAYOUTS[-1])
+        self.assertEqual([row[0] for row in rows], [5, 4, 6])
+
+    def test_missing_and_inconsistent_opening_times(self):
+        for tag, slot, value, reason in [
+            ("PHASE", None, None, "coverage"),
+            ("WINDOW", 1, "7", "sender"),
+            ("WINDOW", 2, "2", "coverage"),
+            ("PHASE", 7, "0.001", "overlapping"),
+            ("WINDOW", 11, "nan", "nonfinite"),
+            ("WINDOW", 7, "0", "missing opening"),
+        ]:
+            item = deepcopy(self.cases["prefix8"])
+            log = item["ranks"][0]["diagnostics"]
+            j = next(i for i, line in enumerate(log) if line.startswith(tag + " "))
+            if slot is None:
+                del log[j]
+            else:
+                parts = log[j].split()
+                parts[slot] = value
+                log[j] = " ".join(parts)
+            with self.subTest(field=slot, tag=tag), self.assertRaisesRegex(ValueError, reason):
+                opening_costs.select(item, opening_costs.LAYOUTS[1])
+
+    def test_opening_keeps_phase_times_from_one_rank(self):
+        item = deepcopy(self.cases["prefix8"])
+        rows = opening_costs.select(item, opening_costs.LAYOUTS[1])
+        self.assertEqual(rows[0][0], 1)
+        self.assertEqual(rows[0][2], 8.744193975)
+        self.assertEqual(rows[0][4], 0.289187831)
 
 
 if __name__ == "__main__":

@@ -7,6 +7,15 @@ pub struct MovingProfile3 {
     /// From the start of an advance to the first mixed tick, including
     /// mesh velocity selection, first slopes and ownership setup.
     pub opening: Duration,
+    /// Global and resident face cursors on the mixed tick before any
+    /// synchronized retirement. Each of the two posting passes uses the latter.
+    pub face_clocks: Option<[usize; 2]>,
+    /// Global faces, additional pairs retained by the schedule, and
+    /// their allocated payload bytes. Excludes the shared stencil keys.
+    pub clock_pairs: Option<[usize; 3]>,
+    /// Owned cells, gas and trace rows, then heap bytes for the ledger,
+    /// incident faces, gas and trace inverse lookups before posting.
+    pub inverse_indices: Option<[usize; 7]>,
     /// Previous and next incident face counts, migrated cell count and global
     /// face count when opening directly from a distributed Lloyd endpoint.
     pub reopened_faces: Option<[usize; 4]>,
@@ -16,6 +25,14 @@ pub struct MovingProfile3 {
     /// Global, owned, gas (with ghosts), potential (with ghosts) and
     /// received clock bytes at the last distributed opening attempt.
     pub opening_rows: Option<[usize; 5]>,
+    /// On a voting reopening, true if all owners certified the caps.
+    /// Clock packet bytes above exclude the fixed-size reduction and agreement.
+    pub clock_caps_certified: Option<bool>,
+    /// Flux producers used directly from this drift's checked tensor cut.
+    pub reused_flux_jobs: Option<usize>,
+    /// Global faces, local flux jobs and bytes of saved peer indices
+    /// reused at the last accepted Lloyd reopening before any new drift.
+    pub reopened_routes: Option<[usize; 3]>,
     /// Reused operator flag, row and transpose entries, remote entries,
     /// remote sources, sent and received coefficients and received bytes.
     /// The subsequent drift has a separate column_exchange counter.
@@ -87,6 +104,8 @@ pub struct MovingProfile3 {
     /// Mixed tick cell rates integrated here, sent and imported, then
     /// the number of scalar face rates computed for incidences or fluxes.
     pub motion_rows: Option<[usize; 4]>,
+    /// Cell and face ordinal index payload bytes for the mixed drift.
+    pub motion_index_bytes: Option<[usize; 2]>,
     /// Predictor, exchange, magnetic field and gas closure.
     pub prediction: Duration,
     /// Portion of prediction building potential and cleaning subscriptions.
@@ -242,10 +261,12 @@ pub(super) struct Work<'a> {
     pub closing_samples: ClosingSamples,
     pub tight_path: bool,
     pub path_halo: bool,
+    pub cap_clock: bool,
     /// Ordered digest of all producer blocks for on-demand field collection.
     pub field_key: Option<[u8; 32]>,
     /// Expected digest of this rank's subscriptions at the next opening.
     pub gas_halo: Option<[u8; 32]>,
+    pub closing_routes: Option<Box<stage::stencil::ReopenRoutes>>,
     pub owner_columns: bool,
     pub incident_supports: bool,
     pub team: Option<&'a parallel::RankTeam>,

@@ -140,3 +140,30 @@ fn nonfinite_velocity_wrong_frame_and_invalid_duration_fail_before_proofs() {
     local[1].1[1] = f64::NAN;
     assert!(build(&local, [0.; 3], 0.01).is_err());
 }
+
+#[test]
+fn borrowed_directories_match_explicit_moving_proofs() -> Wire<()> {
+    let (domain, sites) = fixture(2);
+    let g = mesh(HalfSpaceOracle3::build(domain, &sites))?;
+    let layout = LocalLayout(NonZeroUsize::MIN);
+    let pairs: Vec<_> = sites.iter().map(|s| (s.id, 0)).collect();
+    let mut local: Vec<_> = sites.iter().map(|&s| (s, [0.; 3])).collect();
+    local[3].1[1] = -0.125;
+    let frame = local[0].1;
+    let dt = 1. / 128.;
+    let key = [12; 32];
+    let dense = OwnedKineticIndex3::discover(domain, key, &pairs, &local, frame, dt, &layout)?;
+    let sparse =
+        OwnedKineticIndex3::discover_on_mesh(&g, key, &[0; 8], &local, frame, dt, &layout)?;
+    assert_eq!(sparse.retained(), dense.retained());
+    for site in &sites {
+        assert_eq!(
+            mesh(sparse.certify_tight_path(site.id, 24000))?,
+            mesh(dense.certify_tight_path(site.id, 24000))?
+        );
+    }
+    assert!(
+        OwnedKineticIndex3::discover_on_mesh(&g, key, &[0; 7], &local, frame, dt, &layout).is_err()
+    );
+    Ok(())
+}

@@ -11,24 +11,25 @@ struct Output {
 impl Output {
     fn gather<L: Layout>(layout: &L, t: &Trial, writer: usize) -> Result<Self> {
         let map = t.map.as_ref().ok_or("missing output ownership")?;
-        let plan = |owners: Vec<usize>| {
-            let needs = (0..owners.len()).map(|i| (i, writer));
-            HaloPlan::new(owners, needs)
-        };
-        let cells = layout.halo_rows("output-cells", &plan(map.owner.clone())?, |i| {
-            let slot = map.slot[i].ok_or("non-owner checkpoint request")?;
-            Ok(pack(&t.h, i, slot))
-        })?;
+        let cells = to_one(
+            layout,
+            "output-cells",
+            map.owner.iter().copied(),
+            |_| writer,
+            |i| {
+                let slot = map.slot.get(i).ok_or("non-owner checkpoint request")?;
+                Ok(pack(&t.h, i, slot))
+            },
+        )?;
         let faces = if let Some(set) = &map.incident {
-            let sources =
-                t.h.schedule
-                    .faces
-                    .iter()
-                    .map(|&[left, _]| map.owner[left])
-                    .collect();
-            layout.halo_rows("output-faces", &plan(sources)?, |j| {
-                history::encode(&t.h, &t.metric, set, j)
-            })?
+            let sources = t.h.schedule.faces.pairs().map(|[left, _]| map.owner[left]);
+            to_one(
+                layout,
+                "output-faces",
+                sources,
+                |_| writer,
+                |j| history::encode(&t.h, &t.metric, set, j),
+            )?
         } else {
             HaloRows::new()
         };
@@ -53,17 +54,19 @@ impl Output {
             return Err("writer face coverage".into());
         }
         let records = if routed {
-            let mut fluxes = Vec::with_capacity(self.faces.len());
-            let mut measures = Vec::with_capacity(self.faces.len());
-            for (j, (key, row)) in self.faces.into_iter().enumerate() {
+            let mut records = history::Records::with_capacity(self.faces.len());
+            for (j, ((key, row), pair)) in self
+                .faces
+                .into_iter()
+                .zip(h.schedule.faces.pairs())
+                .enumerate()
+            {
                 if j != key {
                     return Err("misrouted writer face".into());
                 }
-                let (sample, measure) = history::decode(h, &t.metric, j, &row)?;
-                fluxes.push(sample);
-                measures.push(measure);
+                records.push(history::decode(h, &t.metric, j, pair, &row)?);
             }
-            Some((fluxes, measures))
+            Some(records)
         } else {
             None
         };

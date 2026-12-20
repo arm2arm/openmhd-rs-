@@ -1,0 +1,18 @@
+"""Run a single four-process transport regression with the pinned MPICH."""
+import gzip, hashlib, json, os, subprocess
+from pathlib import Path
+from mpi_runtime import environment
+
+case = json.loads(Path("case.json").read_bytes())
+data = gzip.decompress(b"".join(Path(f"binary-{i}").read_bytes() for i in range(case["parts"])))
+assert hashlib.sha256(data).hexdigest() == case["binary"]
+exe = Path("/tmp/halo-contract")
+exe.write_bytes(data)
+exe.chmod(0o700)
+env = environment("/tmp/mpienv",dict(os.environ,RAYON_NUM_THREADS="1",OMP_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1"))
+mode, selector = case["mode"], case["selector"]
+p = subprocess.run(["mpiexec","-n","4",str(exe),mode,selector], env=env, text=True, capture_output=True, timeout=100)
+assert p.returncode==0
+rows = sorted(p.stdout.splitlines())
+assert rows==[f"verified {selector} {mode} rank={i}" for i in range(4)]
+Path("receipt.json").write_text(json.dumps(dict(case=case, rows=rows)))

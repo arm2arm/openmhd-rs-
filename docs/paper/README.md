@@ -6,6 +6,8 @@ Read the [main manuscript](AI_NATIVE_METHODS_DRAFT.md) for the numerical and com
 
 This review combines the [16 December expert-guidance draft](https://github.com/arm2arm/openmhd-rs-/commit/d6f30f57605aea0e7d2bd3589aab891a7f4138cd) and the [17 December methods draft](https://github.com/arm2arm/openmhd-rs-/commit/944b31b11e4a490d3d348a0f1e87644987de730a). They address one research question from different angles. The revisions preserve both histories. No solver configuration or scientific acceptance decision changes with the manuscript.
 
+The [interval opening profile](OPENING_COSTS.md) separates path certification, motion and restaging in five archived MPI runs. Run `python3 -B docs/paper/opening_costs.py` to print its table. The timing tests below also verify this reduction.
+
 ## Reproduce the tables
 
 Run from the repository root with Python 3.11 or newer. The archive checks use only the standard library. No MPI installation, simulation allocation or external service is needed to read the archived results.
@@ -13,8 +15,12 @@ Run from the repository root with Python 3.11 or newer. The archive checks use o
 ```sh
 python3 -B docs/paper/evidence.py
 python3 -B docs/paper/test_evidence.py -v
+python3 -B docs/paper/locality.py
+python3 -B docs/paper/test_locality.py -v
 python3 -B docs/paper/rounds.py
 python3 -B docs/paper/test_rounds.py -v
+python3 -B benchmarks/m3/peer-faces/test_faces.py -v
+python3 -B benchmarks/m3/incident-clocks/test_incident.py -v
 python3 -B benchmarks/m3/restart/test_restart.py -v
 python3 -B benchmarks/m4/moving-bins/owners/scaling/test_scaling.py -v
 ```
@@ -28,8 +34,10 @@ python3 -B docs/paper/evidence.py --from-git
 * [history.py](history.py) matches the three timestamped selections in the frozen prompt log, then reads the commit IDs, committer times and parents reachable from the snapshot. It validates graph closure and the first-parent chain. The [saved aggregates](history.json) omit prompt bodies, authors, messages and account identifiers. The default shallow-clone check verifies the frozen aggregate digest. Only the full-history option recounts the graph.
 * [evidence.py](evidence.py) checks the selected M1 and M2a decision fields, joins six helix results to the joint reduction by run ID, verifies the summary against its receipt and recalculates the spatial orders. It checks the overlap and uniqueness of the encounter frame lists. These are checks on published records. The [full encounter rerun](../../benchmarks/galaxy/isolated-merger/README.md#reproduce-the-movie-from-a-clean-checkout) is separate.
 * The [restart analysis](../../benchmarks/m3/restart/replay.py) validates rank placement, trajectories, checkpoint bytes and the registered run matrix. Paper medians use the **resume** rank count within each replay mode. The [scaling analysis](../../benchmarks/m4/moving-bins/owners/scaling/README.md#reproduce-the-figure-and-verify-the-evidence) uses a separate moving-wave workload.
+* The [magnetic exchange supplement](MAGNETIC_LOCALITY.md) separates vector potential, cleaning scalar and physical field imports at the window boundaries. Use [locality.py](locality.py) with `--write-figure` to regenerate the SVG from the archived rank logs.
 * [rounds.py](rounds.py) checks the stored timing and work counters against the [six permutations](../../tests/reference/m3_swept_cover/f01c45d557/orders.py.txt) and [six pairs](../../tests/reference/m3_trajectory_halo/7ddb26ba78/orders.py.txt) used on REANA. It verifies all four allocation identities and the hashes of the order and case runners. Each trial retained the hashes of its final checkpoint and per-rank trace. The native reference files are shared with the existing M3 archives. The table compares modes in the same round before taking medians.
 * Run `python3 -B docs/paper/plot_rounds.py` to regenerate [Figure S2](paired-times.svg) from those same observations. The tests recompute each percentage from the maximum rank times and compare the entire SVG with the checked-in figure. Three contrasts share the same 36 runs. The fourth uses a separate 24 runs.
+* The [incident-clock replay](../../benchmarks/m3/incident-clocks/verify_incident.py) compares the face counts and magnetic delivery lists in Section 5.4 with the rank records, the original clock modes and serial checkpoints.
 * The paper check compares the rendered Markdown tables and the restart comparison in the abstract. A mismatch fails review. Archived plots retain their original generators and are linked from the [figure register](EVIDENCE_AUDIT_2026-12-17.md).
 
 ## Before journal submission

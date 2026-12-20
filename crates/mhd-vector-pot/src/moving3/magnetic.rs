@@ -20,6 +20,21 @@ pub(super) struct MagneticStage {
 }
 
 impl MagneticStage {
+    /// A full topological opening on the same supported mesh. Recompute
+    /// every polygon velocity and every coefficient of the curl derivative.
+    pub(super) fn refresh_full(
+        &self,
+        support: &SupportedGeometry3,
+        velocity: &BTreeMap<CellId, Vec3>,
+    ) -> Result<Self> {
+        let Curl::Quadratic(op) = &self.curl else {
+            return Err("unsupported fixed-support magnetic refresh".into());
+        };
+        let rates = PrescribedPolygonRates3::build(support, velocity)?;
+        let curl = Curl::Quadratic(op.redifferentiate(support, &rates)?);
+        Ok(Self { curl, rates })
+    }
+
     pub(super) fn local(
         support: &SupportedGeometry3,
         velocity: &BTreeMap<CellId, Vec3>,

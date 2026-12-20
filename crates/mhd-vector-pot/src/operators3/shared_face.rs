@@ -213,11 +213,11 @@ impl SharedFaceCurl3 {
     }
 
     pub(super) fn sides(&self, face: usize) -> Result<[(usize, [f64; 10]); 2], FitError3> {
-        Ok(self.sides_with(face, self.covariance(face)?))
+        let covariance = self.covariance(face)?;
+        Ok(self.sides_with(&self.mesh.face_at(face), covariance))
     }
 
-    fn sides_with(&self, face: usize, covariance: &Tensor3) -> [(usize, [f64; 10]); 2] {
-        let f = &self.mesh.face_at(face);
+    fn sides_with(&self, f: &OperatorFace3, covariance: &Tensor3) -> [(usize, [f64; 10]); 2] {
         let right = f.right.expect("validated periodic face");
         [
             (f.left, self.mesh.cells()[f.left].centroid),
@@ -290,7 +290,7 @@ impl SharedFaceCurl3 {
             .into_iter()
             .collect::<Result<Vec<_>, _>>()?;
         let values = parallel::map(self.mesh.face_count(), |j| {
-            self.face_value(j, &self.covariances[j], |i| jets[i])
+            self.face_value(&self.mesh.face_at(j), &self.covariances[j], |i| jets[i])
         });
         if finite(&values) {
             Ok(values)
@@ -310,17 +310,31 @@ impl SharedFaceCurl3 {
     }
     fn face_value(
         &self,
-        j: usize,
+        face: &OperatorFace3,
         covariance: &Tensor3,
         jet: impl Fn(usize) -> [[f64; 10]; 3],
     ) -> Vec3 {
-        let [(l, bl), (r, br)] = self.sides_with(j, covariance);
+        let [(l, bl), (r, br)] = self.sides_with(face, covariance);
         let (left, right) = (jet(l), jet(r));
         std::array::from_fn(|k| 0.5 * evaluate(&left[k], &bl) + 0.5 * evaluate(&right[k], &br))
     }
     /// Evaluate only the requested curl rows from a compact set of
     /// potential samples. Degrees of freedom are reused across images.
     pub(crate) fn partial_field(
+        &self,
+        ids: &[usize],
+        slots: &[usize],
+        rows: &[Vec3],
+    ) -> Result<Vec<Vec3>, FitError3> {
+        // The owner-column cut has exactly the incident moments of
+        // these targets, already checked in canonical face order.
+        if self.owner_columns() && self.targets() == Some(ids) {
+            return self.ordered_field(slots, rows).map(|(field, _)| field);
+        }
+        self.incident_field(ids, slots, rows)
+    }
+
+    fn incident_field(
         &self,
         ids: &[usize],
         slots: &[usize],
@@ -342,7 +356,7 @@ impl SharedFaceCurl3 {
                             .fit(end)?
                             .owners
                             .iter()
-                            .any(|&p| slots[p] >= rows.len())
+                            .any(|&p| slots.get(p).is_none_or(|&k| k >= rows.len()))
                         {
                             return Err(FitError3::InvalidSample);
                         }
@@ -351,7 +365,7 @@ impl SharedFaceCurl3 {
                 }
                 let flux = cross(
                     f.normal.map(|n| n * f.area),
-                    self.face_value(j, self.covariance(j)?, |p| jets[&p]),
+                    self.face_value(f, self.covariance(j)?, |p| jets[&p]),
                 );
                 for (v, x) in value.iter_mut().zip(flux) {
                     if forward {
@@ -410,7 +424,7 @@ impl SharedFaceCurl3 {
         })?;
         let fluxes = layout.halo_rows("curl-faces", &routes.to_cells, |j| {
             let f = &self.mesh.face_at(j);
-            let value = self.face_value(j, &self.covariances[j], |i| {
+            let value = self.face_value(f, &self.covariances[j], |i| {
                 std::array::from_fn(|c| std::array::from_fn(|k| jets[&i][10 * c + k]))
             });
             Ok(cross(f.normal.map(|n| n * f.area), value))

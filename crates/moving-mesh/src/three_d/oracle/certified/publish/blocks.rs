@@ -63,7 +63,7 @@ impl Tile {
                 .get(range.clone())
                 .ok_or("missing drift charges")?,
         )?;
-        if MODE == OWNED {
+        if owner_fans(MODE) {
             // Maxima are idempotent. Include the rank-wide shared closure
             // in each tile it contributes to, even on disjoint owner cuts.
             for (peak, x) in charge

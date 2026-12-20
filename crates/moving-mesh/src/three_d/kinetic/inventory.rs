@@ -7,6 +7,9 @@ use crate::three_d::{
 use galaxy_types::CellId;
 use std::cmp::Ordering;
 
+mod active;
+pub(super) use active::path_planes;
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum MinimumAt3 {
     Start,
@@ -260,6 +263,97 @@ pub fn owner_plane_inventory3(
     dt: f64,
     max_planes: usize,
 ) -> Result<OwnerPlanes3> {
+    let (neighbours, walls) = inventory(
+        domain,
+        anchor_velocity,
+        sites,
+        velocities,
+        owner,
+        dt,
+        max_planes,
+        |group| group.audit(),
+    )?;
+    Ok(OwnerPlanes3 {
+        owner,
+        neighbours,
+        walls,
+    })
+}
+
+// Both the public inventory and the kinetic cell use this validated
+// sequence of complete image boxes. Charge the original plane budget
+// before evaluating any sufficient condition for strict separation.
+struct Group<'a> {
+    owner: CellId,
+    peer: CellId,
+    periodic: bool,
+    width: &'a Point,
+    lower: Image3,
+    upper: Image3,
+    count: usize,
+    start: Point,
+    drift: Point,
+    speed_square: D,
+}
+
+impl Group<'_> {
+    fn shifted(&self, image: Image3) -> Result<Point> {
+        let mut shifted = self.start.clone();
+        for (k, coord) in shifted.iter_mut().enumerate() {
+            *coord = coord.add(&exact_image(image.0[k]).mul(&self.width[k])?)?;
+        }
+        Ok(shifted)
+    }
+
+    fn decide(&self, shifted: &Point) -> Result<PlaneDecision3> {
+        if collision(shifted, &self.drift)? {
+            return Err(GeometryError3::CoincidentGenerators {
+                first: self.owner,
+                second: self.peer,
+            });
+        }
+        if self.periodic {
+            classify(shifted, &self.drift, self.width, &self.speed_square)
+        } else {
+            Ok(PlaneDecision3::Bounded)
+        }
+    }
+
+    fn audit(&self) -> Result<NeighbourPlanes3> {
+        let mut decisions = Vec::new();
+        decisions
+            .try_reserve(self.count)
+            .map_err(|_| GeometryError3::ResourceLimit("continuous path image inventory"))?;
+        for image in image_box(self.lower, self.upper) {
+            if self.peer == self.owner {
+                if image != Image3::ZERO {
+                    decisions.push(self_decision(image));
+                }
+            } else {
+                decisions.push(self.decide(&self.shifted(image)?)?);
+            }
+        }
+        Ok(NeighbourPlanes3 {
+            neighbour: self.peer,
+            lower: self.lower,
+            upper: self.upper,
+            decisions,
+            skip_zero_image: self.peer == self.owner,
+        })
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn inventory<T>(
+    domain: Domain3,
+    anchor_velocity: Vec3,
+    sites: &[Generator3],
+    velocities: &[Vec3],
+    owner: CellId,
+    dt: f64,
+    max_planes: usize,
+    mut collect: impl FnMut(Group<'_>) -> Result<T>,
+) -> Result<(Vec<T>, Vec<BoundaryPatch3>)> {
     if !dt.is_finite()
         || dt <= 0.
         || !domain
@@ -369,45 +463,19 @@ pub fn owner_plane_inventory3(
             .ok_or(GeometryError3::ResourceLimit(
                 "continuous path image inventory",
             ))?;
-        let mut decisions = Vec::new();
-        decisions
-            .try_reserve(n)
-            .map_err(|_| GeometryError3::ResourceLimit("continuous path image inventory"))?;
         let speed_square = dot(&drift, &drift)?;
-        for image in image_box(lower, upper) {
-            if other.id == owner {
-                if image != Image3::ZERO {
-                    decisions.push(self_decision(image));
-                }
-                continue;
-            }
-            let mut shifted = start.clone();
-            for (k, coord) in shifted.iter_mut().enumerate() {
-                *coord = coord.add(&exact_image(image.0[k]).mul(&width[k])?)?;
-            }
-            if collision(&shifted, &drift)? {
-                return Err(GeometryError3::CoincidentGenerators {
-                    first: owner,
-                    second: other.id,
-                });
-            }
-            decisions.push(if periodic {
-                classify(&shifted, &drift, &width, &speed_square)?
-            } else {
-                PlaneDecision3::Bounded
-            });
-        }
-        neighbours.push(NeighbourPlanes3 {
-            neighbour: other.id,
+        neighbours.push(collect(Group {
+            owner,
+            peer: other.id,
+            periodic,
+            width: &width,
             lower,
             upper,
-            decisions,
-            skip_zero_image: other.id == owner,
-        });
+            count: n,
+            start,
+            drift,
+            speed_square,
+        })?);
     }
-    Ok(OwnerPlanes3 {
-        owner,
-        neighbours,
-        walls,
-    })
+    Ok((neighbours, walls))
 }

@@ -49,10 +49,11 @@ fn compare(reference: &SupportedGeometry3, indexed: &SupportedGeometry3) {
             close(x, y);
         }
         for (x, y) in l
-            .central_second_moment
+            .central_second_moment()
+            .unwrap()
             .iter()
             .flatten()
-            .zip(r.central_second_moment.iter().flatten())
+            .zip(r.central_second_moment().unwrap().iter().flatten())
         {
             close(*x, *y);
         }

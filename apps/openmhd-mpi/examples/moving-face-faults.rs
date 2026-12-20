@@ -6,7 +6,7 @@ mod fixture;
 
 use mhd_parallel::{
     RankTeam,
-    halo::{HaloPlan, HaloRows, PeerPlan, RepeatedRows},
+    halo::{FaceRoutes, HaloPlan, HaloRows, PeerPlan, RepeatedRows},
     layout::Layout,
     partition::Curve,
     reduction::Reductions,
@@ -19,7 +19,7 @@ use mpi::{Threading, traits::*};
 use openmhd_mpi::transport::MpiLayout;
 use std::{cell::Cell, num::NonZeroUsize, result::Result as StdResult};
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Fault {
     None,
     Face,
@@ -36,6 +36,8 @@ enum Fault {
     OpeningGas,
     OpeningPotential,
     OpeningLimit,
+    InvalidClockVote,
+    TighterClockVote,
     OpeningRank,
     OpeningFlow,
     CompactOrder,
@@ -73,10 +75,14 @@ enum Fault {
     Clip,
     Path,
     History,
+    Cursor,
     Writer,
+    WriterCell,
+    Ledger,
     Field,
     Gas,
     Fold,
+    FoldClock,
     Potential,
     Magnetic,
     Mean,
@@ -106,6 +112,54 @@ impl<const N: usize> RepeatedRows<N> for ChangedPeerValue<'_, N> {
     }
 }
 
+// Mirror the three grouped drift publications in certified/publish.rs.
+// A surface is available only on the two owner-incidence paths. The
+// most recent layout keeps the second moment entirely on the cell owner.
+const BLOCKS: u64 = 0x564f_524f_434c_000e;
+const OWNED: u64 = 0x564f_524f_434c_000f;
+const LOCAL_MOMENTS: u64 = 0x564f_524f_434c_0010;
+
+fn damage_block(row: &mut Vec<u8>, fault: Fault) -> bool {
+    let Some((tag, payload)) = [BLOCKS, OWNED, LOCAL_MOMENTS]
+        .into_iter()
+        .find_map(|tag| mhd_io::unseal(row, tag).ok().map(|body| (tag, body)))
+    else {
+        return false;
+    };
+    // A generation, tile origin, producer, count and measurement budget.
+    const VOLUME: usize = 128;
+    let offset = match fault {
+        Fault::BlockMissing => {
+            row.clear();
+            return true;
+        }
+        Fault::BlockFinite => VOLUME,
+        Fault::BlockSurface if tag != BLOCKS => {
+            let after_centroid = VOLUME + 4 * size_of::<f64>();
+            let tensor = if tag == LOCAL_MOMENTS {
+                0
+            } else {
+                match payload.get(after_centroid) {
+                    Some(1) => 49,
+                    Some(0) => 73,
+                    _ => return false,
+                }
+            };
+            after_centroid + tensor + size_of::<f64>() // bounding radius
+        }
+        _ => return false,
+    };
+    if payload.len() < offset + size_of::<f64>() {
+        return false;
+    }
+    // A finite low-bit change with a valid seal exercises the independent
+    // producer receipt, even when the changed value is still admissible.
+    let mut body = payload.to_vec();
+    body[offset] ^= 1;
+    *row = mhd_io::seal(tag, &body);
+    true
+}
+
 struct Damaged<'a, const N: usize>(Box<dyn RepeatedRows<N> + 'a>, Fault);
 impl<const N: usize> RepeatedRows<N> for Damaged<'_, N> {
     fn apply(&self, local: &[[f64; N]]) -> StdResult<Vec<[f64; N]>, String> {
@@ -120,7 +174,24 @@ impl<const N: usize> RepeatedRows<N> for Damaged<'_, N> {
 
 impl Reductions for Check<'_> {
     fn sum_words<const N: usize>(&self, local: [i64; N]) -> [i64; N] {
-        self.real.sum_words(local)
+        // In the clock control the first two-word reduction on a fresh
+        // reopening is the CFL decision. Modify a single contribution
+        // before MPI, leaving the other ranks and the actual limits intact.
+        // Require the specific rejection or gather below to confirm that
+        // the intended collective was reached.
+        let mut words = local;
+        if N == 2
+            && self.rank() + 1 == self.ranks().get()
+            && local == [0; N]
+            && matches!(
+                self.fault.get(),
+                Fault::InvalidClockVote | Fault::TighterClockVote
+            )
+        {
+            let fault = self.fault.replace(Fault::None);
+            words[usize::from(fault == Fault::TighterClockVote)] = 1;
+        }
+        self.real.sum_words(words)
     }
     fn maxima<const N: usize>(&self, local: [f64; N]) -> [f64; N] {
         self.real.maxima(local)
@@ -296,6 +367,75 @@ impl Layout for Check<'_> {
         self.real.peer_halos()
     }
 
+    fn local_face_routes(&self) -> bool {
+        self.real.local_face_routes()
+    }
+
+    fn face_rows<const N: usize, F>(
+        &self,
+        stage: &str,
+        plan: &FaceRoutes,
+        compute: F,
+    ) -> StdResult<HaloRows<N>, String>
+    where
+        F: Fn(usize) -> StdResult<[f64; N], String> + Send + Sync,
+    {
+        let mut rows = self.real.face_rows(stage, plan, compute)?;
+        if self.rank() == 0 {
+            match (self.fault.get(), stage) {
+                (Fault::Mean, "moving-field") => {
+                    rows.first_entry().expect("mean reviewer").get_mut()[2] += 1.;
+                }
+                (Fault::Fold, "moving-fold") => {
+                    if rows.pop_first().is_some() {
+                        self.fault.set(Fault::None);
+                    }
+                }
+                (Fault::FoldClock, "moving-fold") => {
+                    if let Some(row) = rows.values_mut().next() {
+                        row[1] += 1.;
+                        self.fault.set(Fault::None);
+                    }
+                }
+                (Fault::Cursor, "moving-history") => {
+                    if let Some(row) = rows.values_mut().next() {
+                        row[2] += 1.;
+                    }
+                }
+                (Fault::History, "moving-history") => {
+                    if let Some(row) = rows.values_mut().next() {
+                        row[N - 1] = f64::NAN;
+                    }
+                }
+                (Fault::Ledger, "moving-ledger")
+                | (Fault::WriterCell, "output-cells")
+                | (Fault::Writer, "output-faces")
+                | (Fault::Gas, "moving-gas")
+                | (Fault::Magnetic, "moving-field")
+                | (Fault::Face, "moving-face")
+                | (Fault::Potential, "moving-potential") => {
+                    rows.pop_first();
+                }
+                (Fault::ClosedVector, "moving-closed-a")
+                | (Fault::ClosedScalar, "moving-closed-phi")
+                | (Fault::ClosedField, "moving-closed-field")
+                | (Fault::OpeningGas, "moving-gas")
+                | (Fault::OpeningPotential, "moving-potential") => {
+                    if let Some(i) = plan.recv().iter().flatten().min() {
+                        let row = rows
+                            .get_mut(i)
+                            .ok_or("missing imported synchronized sample")?;
+                        let k = 2.min(N - 1);
+                        row[k] = f64::from_bits(row[k].to_bits() ^ 1);
+                        self.fault.set(Fault::None);
+                    }
+                }
+                _ => (),
+            }
+        }
+        Ok(rows)
+    }
+
     fn repeat_peer_halo<const N: usize>(
         &self,
         stage: &'static str,
@@ -373,39 +513,12 @@ impl Layout for Check<'_> {
         // Simulate one bad recipient, after the collective completed.
         if self.rank() == 1 {
             let fault = self.fault.get();
-            const BLOCKS: u64 = 0x564f_524f_434c_000e;
-            const OWNED: u64 = 0x564f_524f_434c_000f;
             if matches!(
                 fault,
                 Fault::BlockFinite | Fault::BlockMissing | Fault::BlockSurface
             ) {
                 for (row, &producer) in rows.iter_mut().zip(owners) {
-                    if producer == self.rank() {
-                        continue;
-                    }
-                    let tag = if mhd_io::unseal(row, OWNED).is_ok() {
-                        OWNED
-                    } else {
-                        BLOCKS
-                    };
-                    if let Ok(payload) = mhd_io::unseal(row, tag) {
-                        if fault == Fault::BlockMissing {
-                            row.clear();
-                        } else {
-                            // Change a low bit in the first volume after the
-                            // generation, origin, owner, count and cost fields.
-                            let mut body = payload.to_vec();
-                            let offset = if fault == Fault::BlockSurface {
-                                // Skip volume, centroid, the optional lower half
-                                // of the second moment and the measured radius.
-                                let lower = if body[128 + 32] == 0 { 24 } else { 0 };
-                                128 + 89 + lower
-                            } else {
-                                128
-                            };
-                            body[offset] ^= 1;
-                            *row = mhd_io::seal(tag, &body);
-                        }
+                    if producer != self.rank() && damage_block(row, fault) {
                         self.fault.set(Fault::None);
                         break;
                     }
@@ -583,6 +696,11 @@ impl Layout for Check<'_> {
                 | (Fault::Writer, "output-faces") => {
                     rows.pop_first();
                 }
+                (Fault::Cursor, "moving-history") => {
+                    if let Some(row) = rows.values_mut().next() {
+                        row[2] += 1.;
+                    }
+                }
                 (Fault::History, "moving-history") => {
                     if let Some(row) = rows.values_mut().next() {
                         row[N - 1] = f64::NAN;
@@ -652,6 +770,85 @@ fn check_opening(layout: &Check<'_>) -> Result<()> {
         return Err("window retry changed the pending checkpoint".into());
     }
     println!("WINDOW {} modes prediction proof retry", layout.rank());
+    Ok(())
+}
+
+fn check_face_routes(layout: &Check<'_>) -> Result<()> {
+    // All counts and subscriptions agree. Only the order of the two
+    // endpoints on a face differs. Idle ranks must also see the veto.
+    let rank = layout.rank();
+    let size = layout.ranks().get();
+    let route = |ends| FaceRoutes::new(rank, size, [(0, ends), (1, [0, 0])]);
+    let inconsistent = route(if rank == 0 { [1, 0] } else { [0, 1] })?;
+    let before = layout.real.work.get();
+    let rejected = layout
+        .real
+        .face_rows("test-faces", &inconsistent, |_| Ok([0.]))
+        .is_err()
+        && layout.real.work.get() == before;
+    layout.agree(&[u8::from(rejected)])?;
+    if !rejected {
+        return Err("failed to veto conflicting face signatures before work".into());
+    }
+    // Change the ordinals between a pair of senders and receivers on
+    // just one rank. Both local counts and aggregate counts still agree.
+    let requests = |conflict: bool| {
+        FaceRoutes::cell_masks(rank, size, &[0, 0], |word, masks| {
+            if word == 0 {
+                masks.copy_from_slice(if conflict { &[1, 2] } else { &[2, 1] });
+            }
+            Ok(())
+        })
+    };
+    let bad = requests(rank == 0)?;
+    let rejected = layout
+        .real
+        .face_rows("test-samples", &bad, |_| Ok([0.]))
+        .is_err()
+        && layout.real.work.get() == before;
+    layout.agree(&[u8::from(rejected)])?;
+    if !rejected {
+        return Err("failed to veto conflicting cell sample requests before work".into());
+    }
+    let retry = layout
+        .real
+        .face_rows("test-samples", &requests(false)?, |j| Ok([j as f64]))?;
+    let expected = match rank {
+        0 => HaloRows::from([(1, [1.])]),
+        1 => HaloRows::from([(0, [0.])]),
+        _ => HaloRows::new(),
+    };
+    layout.agree(&[u8::from(retry == expected)])?;
+    if retry != expected {
+        return Err("wrong remote sample result on retry".into());
+    }
+    let valid = route([0, 1])?;
+    let failure = layout.real.face_rows("test-faces", &valid, |j| {
+        if j == 1 {
+            Err("injected failure".to_owned())
+        } else {
+            Ok([1.])
+        }
+    });
+    let failed = failure
+        .err()
+        .is_some_and(|s| s.contains("row 1: injected failure"));
+    layout.agree(&[u8::from(failed)])?;
+    if !failed {
+        return Err("lost remote producer error".into());
+    }
+    let rows = layout
+        .real
+        .face_rows("test-faces", &valid, |j| Ok([j as f64]))?;
+    let expected = match rank {
+        0 => HaloRows::from([(0, [0.]), (1, [1.])]),
+        1 => HaloRows::from([(0, [0.])]),
+        _ => HaloRows::new(),
+    };
+    layout.agree(&[u8::from(rows == expected)])?;
+    if rows != expected {
+        return Err("wrong remote face result on retry".into());
+    }
     Ok(())
 }
 
@@ -1019,6 +1216,8 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
             .chain(close_field.then_some(Fault::ClosedField))
             .chain(slopes.then_some(Fault::SlopeMissing))
             .chain(slopes.then_some(Fault::SlopeFinite))
+            .chain(slopes.then_some(Fault::Fold))
+            .chain(slopes.then_some(Fault::FoldClock))
         {
             layout.fault.set(fault);
             let rejected = run.advance().is_err();
@@ -1141,7 +1340,13 @@ fn check_lloyd_close(layout: &Check<'_>, route: ClosingRoute) -> Result<()> {
         let changed = layout.fault.replace(Fault::None) == Fault::None;
         let counts = layout.sum_words([i64::from(changed), i64::from(rejected)]);
         if counts != [1, layout.ranks().get() as i64] {
-            return Err("expected one damaged message and rejection on every rank".into());
+            return Err(format!(
+                "{fault:?} changed {} messages and was rejected on {} of {} ranks",
+                counts[0],
+                counts[1],
+                layout.ranks()
+            )
+            .into());
         }
         let restored = run.checkpoint_bytes(tag)? == parent
             && run.local_pending_cells() == 0
@@ -1450,11 +1655,13 @@ fn check(layout: &Check<'_>) -> Result<()> {
             return Err("different writer checkpoint after failure".into());
         }
     }
-    layout.fault.set(Fault::History);
-    let rejected = run.rebalance().is_err();
-    layout.agree(&[u8::from(rejected)])?;
-    if !rejected || run.checkpoint_bytes(&[])? != pending {
-        return Err("failed migration damaged the pending window".into());
+    for fault in [Fault::History, Fault::Cursor] {
+        layout.fault.set(fault);
+        let rejected = run.rebalance().is_err();
+        layout.agree(&[u8::from(rejected)])?;
+        if !rejected || run.checkpoint_bytes(&[])? != pending {
+            return Err("failed migration damaged the pending window".into());
+        }
     }
     layout.fault.set(Fault::None);
     run.rebalance()?;
@@ -1467,6 +1674,162 @@ fn check(layout: &Check<'_>) -> Result<()> {
     }
     println!(
         "PASSED {} idle summary row column product sum gas fold field moment face rate history writer retry",
+        layout.rank()
+    );
+    Ok(())
+}
+
+/// Exercise actual mixed-clock migration on the direct transport. Reject
+/// faults before changing the cut, retry, rotate the writer, then close.
+fn check_handoff(layout: &Check<'_>) -> Result<()> {
+    let tag = b"streamed-handoff";
+    let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
+    let mut run = MovingSteps3::from_checkpoint(&serial.checkpoint_bytes(tag)?)?
+        .0
+        .distribute_partitioned_gas(layout, None)?
+        .with_owner_rollback::<true>()?;
+    if !run.enable_owner_slopes()? || !layout.local_face_routes() {
+        return Err("direct mixed-clock transport required".into());
+    }
+    for _ in 0..2 {
+        if run.advance()? != serial.advance()?
+            || run.checkpoint_bytes(tag)? != serial.checkpoint_bytes(tag)?
+        {
+            return Err("changed handoff prefix".into());
+        }
+    }
+    let pending = serial.checkpoint_bytes(tag)?;
+    if serial.pending_cells() == 0 {
+        return Err("no unresolved flux to migrate".into());
+    }
+    for fault in [
+        Fault::WriterCell,
+        Fault::Writer,
+        Fault::Ledger,
+        Fault::History,
+        Fault::Cursor,
+    ] {
+        layout.fault.set(fault);
+        let rejected = if matches!(fault, Fault::WriterCell | Fault::Writer) {
+            run.checkpoint_on_rank(tag, 0).is_err()
+        } else {
+            run.rebalance().is_err()
+        };
+        layout.fault.set(Fault::None);
+        layout.agree(&[u8::from(rejected)])?;
+        if !rejected || run.checkpoint_bytes(tag)? != pending {
+            return Err("damaged row accepted or pending window changed".into());
+        }
+    }
+    let migration = run.rebalance()?;
+    let rank = layout.rank();
+    let last = layout.ranks().get() - 1;
+    for writer in [0, last] {
+        let image = run.checkpoint_on_rank(tag, writer)?;
+        let valid = image.as_deref() == (rank == writer).then_some(pending.as_slice());
+        layout.agree(&[u8::from(valid)])?;
+        if !valid {
+            return Err("rotated writer changed the pending image".into());
+        }
+    }
+    for stage in [
+        "moving-ledger",
+        "moving-history",
+        "output-cells",
+        "output-faces",
+    ] {
+        let [count, made, kept, got, sent] = layout
+            .real
+            .last_sparse_rows(stage)
+            .ok_or("missing migration traffic")?;
+        let [bytes, dense] = layout
+            .real
+            .last_cell_storage(stage)
+            .ok_or("missing direct migration route")?;
+        println!("HANDOFF {rank} {stage} {count} {made} {kept} {got} {sent} {bytes} {dense}");
+    }
+    for _ in 0..2 {
+        if run.advance()? != serial.advance()?
+            || run.checkpoint_bytes(tag)? != serial.checkpoint_bytes(tag)?
+        {
+            return Err("serial comparison failed after handoff".into());
+        }
+    }
+    println!(
+        "RETRY {rank} {} {} {} faults 5 writers 2 closes 2",
+        migration.sent, migration.sent_pending, migration.received
+    );
+    Ok(())
+}
+
+/// One rejecting owner must stop every rank at the same accepted parent.
+/// One conservative veto must restore the original CFL exchange exactly
+/// once. The next windows have to certify their ceilings independently.
+fn check_clock_votes(layout: &Check<'_>) -> Result<()> {
+    let tag = b"clock-vote-faults";
+    let mut serial = fixture::start("irregular", "mixed", 4, 2_f64.powi(-19), 4, [0.; 3])?;
+    let mut run = MovingSteps3::from_checkpoint(&serial.checkpoint_bytes(tag)?)?
+        .0
+        .distribute_partitioned_gas(layout, None)?
+        .with_owner_rollback::<true>()?;
+    if !run.enable_owner_slopes()? {
+        return Err("missing owner clock route".into());
+    }
+    run.enable_cap_clock()?;
+    let mut traffic = 0;
+    for tick in 1..=16 {
+        if tick == 5 {
+            let parent = run.checkpoint_bytes(tag)?;
+            let stored = run.accepted_storage().ok_or("missing clock parent")?;
+            layout.fault.set(Fault::InvalidClockVote);
+            let rejected = run.advance().is_err_and(|e| {
+                e.to_string()
+                    .contains("invalid Lloyd opening limit or ceiling")
+            });
+            let changed = layout.fault.replace(Fault::None) == Fault::None;
+            let counts = layout
+                .real
+                .sum_words([i64::from(changed), i64::from(rejected)]);
+            if counts != [1, layout.ranks().get() as i64] {
+                return Err("expected one invalid vote and unanimous rejection".into());
+            }
+            let intact = run.checkpoint_bytes(tag)? == parent
+                && run.accepted_storage() == Some(stored)
+                && run.local_pending_cells() == 0;
+            layout.agree(&[u8::from(intact)])?;
+            if !intact {
+                return Err("invalid vote changed accepted clock".into());
+            }
+            layout.fault.set(Fault::TighterClockVote);
+        }
+        let (step, profile) = run.advance_profiled(None)?;
+        if tick == 5 {
+            let changed = layout.fault.replace(Fault::None) == Fault::None;
+            if layout.real.sum_words([i64::from(changed)]) != [1] {
+                return Err("expected exactly one clock veto".into());
+            }
+        }
+        let expected = matches!(tick, 5 | 9 | 13).then_some(tick != 5);
+        let same_step = step == serial.advance()?;
+        let same_bytes = run.checkpoint_bytes(tag)? == serial.checkpoint_bytes(tag)?;
+        let valid = same_step
+            && same_bytes
+            && profile.clock_caps_certified == expected
+            && match (profile.opening_rows, expected) {
+                (Some([64, own, _, _, bytes]), Some(false)) if own <= 64 => {
+                    traffic = bytes;
+                    bytes == (64 - own) * 8 + (layout.ranks().get() - 1) * 112
+                }
+                (Some([64, _, _, _, 0]), Some(true)) | (None, None) => true,
+                _ => false,
+            };
+        layout.agree(&[u8::from(valid)])?;
+        if !valid {
+            return Err("clock vote, limit traffic or checkpoint changed".into());
+        }
+    }
+    println!(
+        "CLOCKFAULTS {} invalid rollback veto {traffic} recertified 2 checkpoints 16",
         layout.rank()
     );
     Ok(())
@@ -1504,6 +1867,8 @@ fn main() {
             | "sparse-setup"
             | "first-ring-keys"
             | "owner-slopes"
+            | "cap-clock"
+            | "handoff"
     ) {
         direct.with_peer_halos()
     } else {
@@ -1535,6 +1900,9 @@ fn main() {
     };
     let run = || -> Result<()> {
         layout.agree(case.as_bytes())?;
+        if !relays && matches!(case.as_str(), "peers" | "owner-slopes") {
+            check_face_routes(&layout)?;
+        }
         match case.as_str() {
             "compact-lloyd" => check_compact(&layout,false,false),
             "owner-proofs"=>check_compact(&layout,true,false),
@@ -1542,6 +1910,8 @@ fn main() {
             "sync-rows" => check_synchronized(&layout),
             "owner-close-inputs" if !relays => check_lloyd_close(&layout,ClosingRoute::Inputs),
             "owner-close-curl" if !relays => check_lloyd_close(&layout,ClosingRoute::Curl),
+            "cap-clock" if !relays => check_clock_votes(&layout),
+            "handoff" if !relays => check_handoff(&layout),
             "owner-slopes" if !relays => check_lloyd_close(&layout,ClosingRoute::OwnerSlopes),
             "first-ring-keys" if !relays => check_lloyd_close(&layout,ClosingRoute::FirstRingKeys),
             "sparse-setup" if !relays => check_lloyd_close(&layout,ClosingRoute::SparseSetup),
@@ -1564,11 +1934,82 @@ fn main() {
             "potential" => check_fits(&layout, true, true),
             "peers" if !relays => check_peer_keys(&layout),
             "" => check(&layout),
-            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix, direct owner-close-field, direct owner-close-inputs, direct owner-close-curl, direct owner-close-tensors, direct rank-drift-metrics, direct owner-incidences, direct transport-adjacency, direct sparse-setup, direct first-ring-keys, direct owner-slopes or direct peers".into()),
+            _ => Err("expected clip, window, fits, linear, potential, sync-rows, compact-lloyd, owner-proofs, local-lloyd, direct lloyd-close, direct incident-close, direct stencil-open, direct compact-columns, direct writer-rates, direct owner-gas-close, direct owner-close-matrix, direct owner-close-field, direct owner-close-inputs, direct owner-close-curl, direct owner-close-tensors, direct rank-drift-metrics, direct owner-incidences, direct transport-adjacency, direct sparse-setup, direct first-ring-keys, direct owner-slopes, direct cap-clock or direct peers".into()),
         }
     };
     if let Err(e) = run() {
         eprintln!("rank {}: {e}", world.rank());
         world.abort(1);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn packet(tag: u64, symmetric: bool) -> (Vec<u8>, usize) {
+        let mut w = mhd_io::Encoder::new();
+        w.bytes(&[0; 32]);
+        for v in [0, 0, 1, 0, 0, 0, 0, 0] {
+            w.usize(v);
+        }
+        w.floats(&[0.; 3]);
+        w.float(1.);
+        w.floats(&[0.; 3]);
+        if tag != LOCAL_MOMENTS {
+            w.boolean(symmetric);
+            w.floats(&[0.; 6]);
+            if !symmetric {
+                w.floats(&[1.; 3]);
+            }
+        }
+        w.float(0.75);
+        let mut data = w.finish();
+        let surface = data.len();
+        if tag != BLOCKS {
+            data.extend_from_slice(&6_f64.to_le_bytes());
+            data.extend_from_slice(&0.5_f64.to_le_bytes());
+        }
+        (mhd_io::seal(tag, &data), surface)
+    }
+
+    #[test]
+    fn drift_faults_change_only_the_intended_metric_and_keep_the_seal() {
+        for (tag, symmetric) in [
+            (BLOCKS, true),
+            (OWNED, true),
+            (OWNED, false),
+            (LOCAL_MOMENTS, true),
+        ] {
+            let (original, surface) = packet(tag, symmetric);
+            for (fault, offset) in [(Fault::BlockFinite, 128), (Fault::BlockSurface, surface)] {
+                let mut row = original.clone();
+                let changed = damage_block(&mut row, fault);
+                let mut expected = mhd_io::unseal(&original, tag).unwrap().to_vec();
+                if tag == BLOCKS && fault == Fault::BlockSurface {
+                    assert!(!changed);
+                } else {
+                    assert!(changed);
+                    expected[offset] ^= 1;
+                }
+                assert_eq!(mhd_io::unseal(&row, tag).unwrap(), expected);
+            }
+            let mut row = original;
+            assert!(damage_block(&mut row, Fault::BlockMissing));
+            assert!(row.is_empty());
+        }
+    }
+
+    #[test]
+    fn drift_faults_skip_unrelated_or_truncated_payloads() {
+        for mut row in [
+            mhd_io::seal(BLOCKS - 1, &[0; 256]),
+            mhd_io::seal(LOCAL_MOMENTS, &[0; 175]),
+            mhd_io::seal(OWNED, &[0; 128]),
+        ] {
+            let original = row.clone();
+            assert!(!damage_block(&mut row, Fault::BlockSurface));
+            assert_eq!(row, original);
+        }
     }
 }

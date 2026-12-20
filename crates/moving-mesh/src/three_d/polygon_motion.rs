@@ -870,8 +870,8 @@ mod tests {
                                (right.face, right.sign, right.neighbour, right.chart_translation));
                 }
                 compare(a.volume, b.volume, a.volume, &mut measure_maximum);
-                for (x, y) in a.centroid_offset.into_iter().chain(a.central_second_moment.into_iter().flatten())
-                    .zip(b.centroid_offset.into_iter().chain(b.central_second_moment.into_iter().flatten())) {
+                for (x, y) in a.centroid_offset.into_iter().chain(a.central_second_moment().unwrap().into_iter().flatten())
+                    .zip(b.centroid_offset.into_iter().chain(b.central_second_moment().unwrap().into_iter().flatten())) {
                     compare(x, y, 1., &mut metric_maximum);
                 }
                 let x = old_rates.cells_and_faces().cell(old.cell_ref(i).unwrap()).unwrap();

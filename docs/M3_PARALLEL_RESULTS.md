@@ -67,6 +67,56 @@ The optional path adds setup traffic. The fluid solver still
 retains a complete parent mesh. These measurements cover the
 temporary search index only.
 
+## Certifying timestep ceilings and reusing face assignments
+
+The [two REANA comparisons](../benchmarks/m3/clock-caps/README.md)
+started with 4³ and 8³ Lloyd checkpoints at tick 2. At 8³ on eight
+ranks the timestep ceilings dominated all three reopenings. Agreement
+on the current window and a two-word reduction replaced 104,832
+bytes of incoming limit packets. Across the continuation, total recorded
+receives fell from 297.5513 to 297.4473 MiB (0.035%). The counters
+exclude protocol overhead and some collectives. One veto restored the exchange
+in separate two- and four-rank controls. An invalid vote rejected the
+step collectively and preserved the accepted checkpoint.
+
+On 14 drifts the magnetic reconstruction reused 56,854 assignments
+from the moment exchange at 8³ on eight ranks. The busiest rank kept
+at most 508 assigned faces per drift. Each drift still computes
+the global Peano–Hilbert cut once for the moment exchange. Reopenings
+recompute it. Neither the work counts nor the packet census establish
+a speedup. The [60-run timing comparison](paper/AI_NATIVE_METHODS_DRAFT.md#53-separating-magnetic-reconstruction-from-the-neighbour-search)
+covers earlier versions of the magnetic reconstruction and trajectory search.
+
+## What changed when we balanced the timing order?
+
+The original four REANA pairs per layout showed a large order effect.
+In a separate experiment every permutation of the three variants
+ran once at each layout. Each mode occupied each position twice.
+The median of the six paired changes for owner slopes alone was
+−1.9% at 4 × 2 and +2.1% at 8 × 1. Adding the tighter search to
+owner slopes reduced time by 45.1% and 47.5% respectively.
+The trajectory halo was a separate two-mode comparison with a
+median paired change of −1.0% and +0.9%. Each comparison used
+one allocation per layout. See [the six rounds](paper/paired-times.svg)
+for their spread.
+
+## Indexing the motion rates a rank needs
+
+In [six mixed-clock restarts](../benchmarks/m3/motion-indices/README.md)
+the ranks retained the same motion rows and used the same flux producers
+as the preceding build. The largest heap payload for lookup arrays at
+8³ and eight ranks fell from 18,292 to 1,272 bytes over the 14 updates.
+Each index can use at most four bytes per stored row. A complete
+range has implicit indices. Both timestep settings produced the same
+size maxima and the same final bytes as serial. The measurement
+excludes geometry, rates, temporary arrays and allocation overhead.
+
+## Moving face delivery and magnetic sample requests
+
+[Moving face routes](../benchmarks/m3/peer-faces/README.md) assign each flux to a single producer and keep only local jobs and deliveries. The 8³ eight-rank case used at most 19,488 bytes per rank for the lists, including spare capacity. The old owner array and per-face headers alone required 129,952 bytes. On one worker, grouping magnetic requests with 96 synthetic receiver labels reduced median paired planning time by 84.62%. These measurements do not establish an end-to-end speedup. Global face scans, gas receiver lists and the full accepted mesh still consume resources on each rank.
+
+The [8³ mixed-clock comparison](../benchmarks/m3/incident-clocks/README.md) reduced each of the two posting passes on eight ranks from 4,061 to at most 1,042 visits per rank and tick. The magnetic delivery lists peaked at 14,208 bytes per rank against a previous minimum of 16,384. The four-rank migration check rejected a one-tick error and preserved the pending checkpoint. The magnetic transfer rejected a change of row identity even with equal counts. The two comparisons retain the full schedule at setup and the gas receiver graph.
+
 ## Moving MHD on two nodes
 
 In the [14 December Slurm campaign](../benchmarks/m4/moving-bins/owners/scaling/README.md),

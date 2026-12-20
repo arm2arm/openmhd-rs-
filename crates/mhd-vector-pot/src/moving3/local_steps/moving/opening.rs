@@ -41,17 +41,13 @@ impl<'a> Previous<'a> {
         {
             return Err("invalid previous Lloyd ownership".into());
         }
-        let ends = geometry
-            .faces()
-            .iter()
-            .map(|f| {
-                Ok([
-                    f.left as usize,
-                    f.right.ok_or("incomplete Lloyd face")? as usize,
-                ])
-            })
-            .collect::<Result<Vec<_>>>()?;
-        let faces = stage::routing::Incident::new(&ends, cells, rank);
+        let ends = geometry.faces().iter().map(|f| {
+            Ok([
+                f.left as usize,
+                f.right.ok_or("incomplete Lloyd face")? as usize,
+            ])
+        });
+        let faces = stage::routing::Incident::from_faces(ends, cells, rank)?;
         if parent.support_ordinals() != Some(&faces.ordinals[..]) {
             return Err("Lloyd opening lost an incident face".into());
         }
@@ -154,18 +150,21 @@ impl<'a> Plan<'a> {
         e.floats(&g.domain().width);
         e.float(dt);
         e.usize(budget);
-        for (c, &rank) in g.cells().iter().zip(&self.owners) {
-            let site = c.generator;
-            e.usize(rank);
-            e.u64(site.id.entity().namespace());
-            e.u64(site.id.entity().counter());
-            e.floats(&site.position);
-            for n in site.winding.0 {
-                e.u64(n as u64);
-            }
-            e.floats(&velocity[&site.id]);
-        }
-        digest(&[b"fixed-support-v1", &e.finish()])
+        mhd_io::digest_rows(
+            &[b"fixed-support-v1", &e.finish()],
+            g.cells().iter().zip(&self.owners),
+            |e, (c, &rank)| {
+                let site = c.generator;
+                e.usize(rank);
+                e.u64(site.id.entity().namespace());
+                e.u64(site.id.entity().counter());
+                e.floats(&site.position);
+                for n in site.winding.0 {
+                    e.u64(n as u64);
+                }
+                e.floats(&velocity[&site.id]);
+            },
+        )
     }
 
     fn check(
@@ -337,18 +336,50 @@ fn decode(epoch: &[u8; 32], i: usize, row: &[u8]) -> Result<Verdict> {
     }
 }
 
+/// Bind the optional static reuse to the parent itself. A future drift,
+/// different partition or reconstructed checkpoint cannot supply an
+/// unrelated geometry or sample table here.
+fn full_opening(parent: &PeriodicMhd3, velocity: &BTreeMap<CellId, Vec3>) -> Result<Epoch> {
+    let source = &parent.epoch;
+    let methods = parent.methods;
+    let fixed = methods.magnetic == MagneticReconstruction3::Topological
+        && methods.face == FaceReconstruction3::LimitedLinear
+        && source.translation.is_none()
+        && source.incoming.is_none()
+        && source.support.support_ordinals().is_none()
+        && source.magnetic.restricted_rows().is_none()
+        && !source.fits.restricted();
+    if let Some(screen) = fixed
+        .then(|| source.screen.share_complete(methods.correction))
+        .flatten()
+    {
+        return Ok(Epoch {
+            support: Arc::clone(&source.support),
+            translation: None,
+            magnetic: source.magnetic.refresh_full(&source.support, velocity)?,
+            incoming: None,
+            screen,
+            fits: Arc::clone(&source.fits),
+            face_fits: None,
+            lines: None,
+            gas_limiter_faces: None,
+            limit_potential_on_resolved_faces: false,
+        });
+    }
+    Epoch::from_shared_support(
+        Arc::clone(&source.support),
+        velocity,
+        methods,
+        None,
+        None,
+        None,
+    )
+}
+
 fn restage(parent: &PeriodicMhd3, velocity: BTreeMap<CellId, Vec3>) -> Result<PeriodicMhd3> {
     // motion_trial_with already required unsplit periodic total energy.
-    // The parent sites and their ordering are immutable. Rebuild all
-    // velocity-dependent data, including the incoming and outgoing rates.
-    let epoch = Arc::new(Epoch::from_shared_support(
-        Arc::clone(&parent.epoch.support),
-        &velocity,
-        parent.methods,
-        None,
-        None,
-        None,
-    )?);
+    // Evaluate the current state even when the spatial coefficients survive.
+    let epoch = Arc::new(full_opening(parent, &velocity)?);
     let field = epoch.magnetic_field(
         parent.model.mean_field,
         parent.state.iter().map(|q| q.potential),
@@ -813,6 +844,46 @@ mod tests {
     }
 
     #[test]
+    fn streamed_directory_opening_matches_dense_path_identity() -> Result<()> {
+        let sim = cloud(true, true)?;
+        let g = sim.geometry();
+        let dt = 2_f64.powi(-20);
+        let budget = 100_000;
+        let layout = LocalLayout(NonZeroUsize::new(4).unwrap());
+        let plan = Plan {
+            layout: &layout,
+            owners: (0..64).map(|i| i % 4).collect(),
+            rank: 0,
+            compact: false,
+            local_lloyd: false,
+            previous: None,
+            owner_proofs: true,
+        };
+        let mut w = Encoder::new();
+        w.floats(&g.domain().anchor);
+        w.floats(&g.domain().width);
+        w.float(dt);
+        w.usize(budget);
+        for (i, c) in g.cells().iter().enumerate() {
+            let site = c.generator;
+            w.usize(i % 4);
+            w.u64(site.id.entity().namespace());
+            w.u64(site.id.entity().counter());
+            w.floats(&site.position);
+            for x in site.winding.0 {
+                w.u64(x as u64);
+            }
+            w.floats(&sim.velocity[&site.id]);
+        }
+        let old = digest(&[b"fixed-support-v1", &w.finish()]);
+        assert_eq!(plan.generation(g, &sim.velocity, dt, budget), old);
+        let mut changed = sim.velocity.clone();
+        changed.get_mut(&g.cells()[63].generator.id).unwrap()[2] += 0.125;
+        assert_ne!(plan.generation(g, &changed, dt, budget), old);
+        Ok(())
+    }
+
+    #[test]
     fn first_event_and_inadequate_image_budget_match_the_serial_proof() -> Result<()> {
         // Break a degenerate Cartesian support at t=0. Only the path
         // predicates consume this probe velocity, never a fluid stage.
@@ -861,8 +932,109 @@ mod tests {
         Ok(())
     }
 
+    fn check_static(parent: &PeriodicMhd3, trial: &PeriodicMhd3) {
+        let (a, b) = (&parent.epoch, &trial.epoch);
+        assert!(Arc::ptr_eq(&a.support, &b.support));
+        assert!(Arc::ptr_eq(
+            a.magnetic.shared_samples(),
+            b.magnetic.shared_samples()
+        ));
+        assert!(Arc::ptr_eq(&a.fits, &b.fits));
+        assert!(a.screen.shares_coefficients(&b.screen));
+        assert!(!Arc::ptr_eq(a, b));
+        assert_ne!(
+            a.magnetic.rates.cells_and_faces().trajectory_digest(),
+            b.magnetic.rates.cells_and_faces().trajectory_digest()
+        );
+    }
+
     #[test]
-    fn restaging_shares_only_the_fixed_parent_support() -> Result<()> {
+    fn fixed_support_refresh_matches_an_independent_nonuniform_motion() -> Result<()> {
+        let parent = cloud(true, true)?;
+        let before = parent.checkpoint_bytes(b"fixed")?;
+        let mut velocity = parent.velocity.clone();
+        let id = parent.geometry().cells()[5].generator.id;
+        let mut broken = velocity.clone();
+        broken.remove(&id);
+        assert!(restage(&parent, broken).is_err());
+        velocity.get_mut(&id).unwrap()[0] += 0.125;
+        let mut reference = parent.restage_motion(velocity.clone())?;
+        let mut trial = restage(&parent, velocity)?;
+        check_static(&parent, &trial);
+        assert!(!Arc::ptr_eq(
+            reference.epoch.magnetic.shared_samples(),
+            trial.epoch.magnetic.shared_samples()
+        ));
+        let potential: Vec<Vec3> = (0..64)
+            .map(|i| [1, 3, 7].map(|m| f64::from((i * m + 13) % 17) / 256.))
+            .collect();
+        let probe = |sim: &PeriodicMhd3| -> Result<_> {
+            let epoch = &sim.epoch;
+            let rate = epoch
+                .magnetic
+                .rate(&epoch.support, &sim.velocity, &potential)?;
+            let field = epoch.magnetic.field(&epoch.support, &potential)?;
+            let bits = |v: Vec<Vec3>| {
+                v.into_iter()
+                    .map(|u| u.map(f64::to_bits))
+                    .collect::<Vec<_>>()
+            };
+            Ok((bits(field), bits(rate)))
+        };
+        let observed = probe(&trial)?;
+        assert_eq!(observed, probe(&reference)?);
+        let old = probe(&parent)?;
+        assert_eq!(observed.0, old.0);
+        assert_ne!(observed.1, old.1);
+        assert_eq!(
+            trial.checkpoint_bytes(b"fresh")?,
+            reference.checkpoint_bytes(b"fresh")?
+        );
+        for sim in [&mut trial, &mut reference] {
+            // The product-grid guard must reject this irregular path without
+            // changing the accepted state. Advance with a vertex-support proof.
+            let dt = 2_f64.powi(-22);
+            let accepted = sim.checkpoint_bytes(b"before")?;
+            assert!(sim.step(dt).is_err());
+            assert_eq!(sim.checkpoint_bytes(b"before")?, accepted);
+            sim.step_with_certified_predictor(dt, 100_000)?;
+        }
+        assert_eq!(
+            trial.checkpoint_bytes(b"step")?,
+            reference.checkpoint_bytes(b"step")?
+        );
+        assert_eq!(parent.checkpoint_bytes(b"fixed")?, before);
+        Ok(())
+    }
+
+    #[test]
+    fn fixed_support_refresh_rejects_changed_geometry_and_partial_rows() -> Result<()> {
+        use crate::operators3::MovingSharedFaceCurl3;
+        let a = cloud(false, true)?;
+        let b = cloud(true, true)?;
+        let support = &a.epoch.support;
+        let rates = &a.epoch.magnetic.rates;
+        let full = MovingSharedFaceCurl3::assemble(support, rates)?;
+        assert!(
+            full.redifferentiate(&b.epoch.support, &b.epoch.magnetic.rates)
+                .is_err()
+        );
+        assert!(
+            full.redifferentiate(support, &b.epoch.magnetic.rates)
+                .is_err()
+        );
+        let subset = MovingSharedFaceCurl3::assemble_for(support, rates, None, None, Some(&[0]))?;
+        assert!(subset.redifferentiate(support, rates).is_err());
+        let other = InductionCorrection3::RefineResidual;
+        assert!(a.epoch.screen.share_complete(other).is_none());
+        let cut =
+            ScreenedCurl::assemble(a.epoch.magnetic.samples(), a.methods.correction, Some(&[0]))?;
+        assert!(cut.share_complete(a.methods.correction).is_none());
+        Ok(())
+    }
+
+    #[test]
+    fn fixed_support_refresh_preserves_the_cartesian_parent() -> Result<()> {
         let parent = cloud(false, true)?;
         let input = parent.checkpoint_bytes(&[])?;
         let mut velocity = parent.velocity.clone();
@@ -871,8 +1043,7 @@ mod tests {
         }
         let reference = parent.restage_motion(velocity.clone())?;
         let trial = restage(&parent, velocity)?;
-        assert!(Arc::ptr_eq(&parent.epoch.support, &trial.epoch.support));
-        assert!(!Arc::ptr_eq(&parent.epoch, &trial.epoch));
+        check_static(&parent, &trial);
         assert_eq!(
             trial.checkpoint_bytes(&[])?,
             reference.checkpoint_bytes(&[])?

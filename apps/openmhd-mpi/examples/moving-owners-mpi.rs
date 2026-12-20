@@ -226,6 +226,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
         return Err("--tight-path and --path-halo need distributed owner proofs".into());
     }
     let args = if tight_path { &args[1..] } else { args };
+    let cap_clock = args.first().is_some_and(|s| s == "--cap-clock");
+    if cap_clock && !stencil_open {
+        return Err("--cap-clock needs --stencil-open".into());
+    }
+    let args = if cap_clock { &args[1..] } else { args };
     let reader = args
         .first()
         .and_then(|s| s.strip_prefix("--restart-reader="))
@@ -478,6 +483,9 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
             if enabled != (problem != "wave") {
                 return Err("wrong Lloyd closure selection".into());
             }
+            if cap_clock {
+                run.enable_cap_clock()?;
+            }
         }
         Ok(driver)
     };
@@ -697,6 +705,18 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     if !stencil_open || own > gas || gas > a || a > n {
                         return Err("invalid opening stencil sizes".into());
                     }
+                    if p.clock_caps_certified.is_some() != cap_clock {
+                        return Err("missing or unexpected opening clock vote".into());
+                    }
+                    if let Some(certified) = p.clock_caps_certified {
+                        if certified && bytes != 0 {
+                            return Err("certified clock received limit blocks".into());
+                        }
+                        eprintln!(
+                            "CAPCLOCK {rank} {step} {} {n} {own} {bytes}",
+                            u8::from(certified)
+                        );
+                    }
                     eprintln!("OPENROWS {rank} {step} {n} {own} {gas} {a} {bytes}");
                 }
                 if let Some([saved, rows, cols, remote, sources, sent, received, bytes]) =
@@ -837,6 +857,40 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         .ok_or("missing closed magnetic traffic")?;
                     eprintln!("FIELDCUT {rank} {step} {n} {here} {kept} {remote} {sent}");
                 }
+                if let Some(l) =
+                    layout.filter(|_| p.close_gas.is_some() || p.opening_rows.is_some())
+                {
+                    // After reopening, the first mixed tick can already
+                    // have overwritten moving-gas. Only sample it at close.
+                    let closing = p.close_gas.is_some();
+                    let phase = if closing { "close" } else { "open" };
+                    for (name, kind, expected) in [
+                        ("moving-gas", "gas", p.close_gas.map(|v| v[4])),
+                        (
+                            "moving-closed-field",
+                            "field",
+                            p.close_field
+                                .map(|v| v[2])
+                                .or(p.magnetic_inputs.map(|v| v[2])),
+                        ),
+                        ("moving-closed-a", "a", p.magnetic_inputs.map(|v| v[3])),
+                        ("moving-closed-phi", "phi", p.magnetic_inputs.map(|v| v[4])),
+                    ] {
+                        if let (Some(count), Some([bytes, dense])) =
+                            (expected, l.last_cell_storage(name))
+                        {
+                            let [n, here, kept, remote, sent] = l
+                                .last_sparse_rows(name)
+                                .ok_or("missing synchronized cell census")?;
+                            if n != p.cells || here != kept || kept + remote != count {
+                                return Err("unmatched synchronized peer list".into());
+                            }
+                            eprintln!(
+                                "SYNCROUTE {rank} {step} {phase} {kind} {n} {here} {kept} {remote} {sent} {bytes} {dense}"
+                            );
+                        }
+                    }
+                }
                 if p.close_gas.is_some() != (owner_gas && p.close_rates.is_some()) {
                     return Err("unmatched closing gas and rate paths".into());
                 }
@@ -897,6 +951,15 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     {
                         return Err("invalid owner motion census".into());
                     }
+                    let [cell_bytes, face_bytes] =
+                        p.motion_index_bytes.ok_or("missing motion index sizes")?;
+                    if cell_bytes > 4 * (owned + received) || face_bytes > 4 * faces {
+                        return Err("oversized motion index".into());
+                    }
+                    eprintln!(
+                        "ORDINALS {rank} {step} {} {} {cell_bytes} {face_bytes}",
+                        p.cells, p.sweep_global
+                    );
                     eprintln!("SCALAR {rank} {step} {owned} {sent} {received} {faces}");
                 }
                 if let Some(resident) = p.drift_sites {
@@ -969,6 +1032,15 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     }
                     if let Some([made, got, local, remote]) = a.metric_blocks {
                         eprintln!("BLOCKS {rank} {step} {made} {got} {local} {remote}");
+                        if let Some([resident, omitted]) = a.owner_cell_moments {
+                            if !owner_slopes
+                                || resident != a.owned_cells
+                                || !(49 * resident..=73 * resident).contains(&omitted)
+                            {
+                                return Err("invalid owner second moment inventory".into());
+                            }
+                            eprintln!("CELLMOMENT {rank} {step} {} {resident} {omitted}", p.cells);
+                        }
                         let [count, sides, slots, width] = a.incidence_storage;
                         let cells = if owner_incidences {
                             a.owned_cells
@@ -1163,6 +1235,70 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                         }
                         eprintln!("COLUMNS {rank} {step} {sent} {received} {bytes}");
                     }
+                    let [total, stored] = p.face_clocks.ok_or("missing face clock census")?;
+                    if total != p.sweep_global || stored != p.sweep_faces {
+                        return Err("unmatched swept faces and timing records".into());
+                    }
+                    eprintln!("FACECLOCK {rank} {step} {total} {stored}");
+                    let [count, pairs, bytes] = p.clock_pairs.ok_or("missing clock pair census")?;
+                    let share = first_ring && problem == "irregular";
+                    if count != total
+                        || pairs != if share { 0 } else { count }
+                        || bytes < pairs * size_of::<[usize; 2]>()
+                        || (share && bytes != 0)
+                    {
+                        return Err("unmatched clock pair storage".into());
+                    }
+                    eprintln!("TIMEPAIRS {rank} {step} {count} {pairs} {bytes}");
+                    if let Some(
+                        [
+                            owned,
+                            gas,
+                            traces,
+                            ledger_bytes,
+                            face_bytes,
+                            gas_bytes,
+                            trace_bytes,
+                        ],
+                    ) = p.inverse_indices
+                    {
+                        let cells = p.cells;
+                        let payload = |n: usize, local: usize| {
+                            if local == n {
+                                0
+                            } else if n > u32::MAX as usize {
+                                local * size_of::<usize>()
+                            } else {
+                                (4 * local).min(8 * n.div_ceil(32))
+                            }
+                        };
+                        if owned > gas
+                            || gas > cells
+                            || traces > gas
+                            || stored > total
+                            || ledger_bytes != payload(cells, owned)
+                            || face_bytes != payload(total, stored)
+                            || gas_bytes != payload(cells, gas)
+                            || trace_bytes != payload(cells, traces)
+                        {
+                            return Err("unmatched inverse index inventory".into());
+                        }
+                        let previous = cells
+                            * (size_of::<Option<usize>>() + 2 * size_of::<usize>())
+                            + total * size_of::<usize>();
+                        eprintln!(
+                            "INVERSE {rank} {step} {cells} {total} {owned} {stored} {gas} {traces} {ledger_bytes} {face_bytes} {gas_bytes} {trace_bytes} {previous}"
+                        );
+                    }
+                    if let Some([total, local, bytes]) = p.reopened_routes {
+                        eprintln!("OPENROUTE {rank} {step} {total} {local} {bytes}");
+                    }
+                    if let Some(count) = p.reused_flux_jobs {
+                        if !owner_slopes || count > p.sweep_global {
+                            return Err("invalid reused producer count".into());
+                        }
+                        eprintln!("FLUXJOBS {rank} {step} {count} {}", p.sweep_global);
+                    }
                     eprintln!(
                         "MOMENTS {rank} {step} {} {} {} {}",
                         p.support_faces,
@@ -1331,10 +1467,30 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     .and_then(|l| l.last_sparse_rows("moving-field"))
                     .ok_or("missing field delivery")?;
                 eprintln!("FIELD {rank} {step} {n} {here} {kept} {remote} {sent}");
+                if let Some(l) = layout {
+                    for (name, tag) in [
+                        ("moving-gas", "GASROUTE"),
+                        ("moving-field", "FIELDROUTE"),
+                        ("moving-fold", "FOLDROUTE"),
+                    ] {
+                        if let Some([bytes, dense]) = l.last_cell_storage(name) {
+                            let [n, here, kept, remote, sent] =
+                                l.last_sparse_rows(name).ok_or("missing cell row census")?;
+                            eprintln!(
+                                "{tag} {rank} {step} {n} {here} {kept} {remote} {sent} {bytes} {dense}"
+                            );
+                        }
+                    }
+                }
                 if potential && p.local_fits {
                     let [n, here, kept, remote, sent] = layout
                         .and_then(|l| l.last_sparse_rows("moving-potential"))
                         .ok_or("missing potential delivery")?;
+                    if let Some([bytes, dense]) = layout.and_then(|l| l.last_potential_storage()) {
+                        eprintln!(
+                            "POTROUTE {rank} {step} {n} {here} {kept} {remote} {sent} {bytes} {dense}"
+                        );
+                    }
                     eprintln!("POTENTIAL {rank} {step} {n} {here} {kept} {remote} {sent}");
                 }
             }
@@ -1441,6 +1597,21 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 "WRITE {rank} {step} {writer} {cells} {local_cells} {remote_cells} {faces} {local_faces} {remote_faces} {}",
                 received() - saved
             );
+            if !report.event.synchronized && l.local_face_routes() {
+                for stage in ["output-cells", "output-faces"] {
+                    if stage == "output-faces" && !routed {
+                        continue;
+                    }
+                    let [count, made, kept, got, sent] =
+                        l.last_sparse_rows(stage).ok_or("missing writer traffic")?;
+                    let [bytes, dense] = l
+                        .last_cell_storage(stage)
+                        .ok_or("missing direct writer route")?;
+                    eprintln!(
+                        "WRITERROUTE {rank} {step} {stage} {count} {made} {kept} {got} {sent} {bytes} {dense}"
+                    );
+                }
+            }
             hash[0]
                 .as_slice()
                 .try_into()
@@ -1521,6 +1692,11 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                     } else {
                         [0; 5]
                     };
+                    if let Some([bytes, dense_min]) = layout.and_then(|l| l.last_face_storage()) {
+                        eprintln!(
+                            "FACEROUTE {rank} {step} {faces} {produced} {kept} {remote} {sent} {bytes} {dense_min}"
+                        );
+                    }
                     let retained = run.local_face_samples();
                     eprintln!(
                         "ROUTE {rank} {step} {retained} {faces} {produced} {kept} {remote} {sent} {} {}",

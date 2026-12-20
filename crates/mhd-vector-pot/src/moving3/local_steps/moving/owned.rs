@@ -11,17 +11,18 @@ mod output;
 mod predict;
 mod restart;
 mod rollback;
+mod subscriptions;
 use balance::Charge;
 pub(super) use balance::Placement;
 pub use balance::{BalancePolicy3, BalanceReport3};
 use parallel::{
-    halo::HaloPlan,
+    halo::{HaloPlan, HaloRows, RowRoutes},
     layout::{Exchange, Layout},
     partition::{Partition, Site},
 };
 pub use restart::MovingRestartProfile3;
 pub(super) use rollback::Parent;
-use stage::routing::{Delivery, Incident, Transport};
+use stage::routing::{CellPlan, Delivery, Incident, Transport};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Sweeps {
@@ -68,6 +69,7 @@ pub struct DistributedMovingSteps3<'a, L, const LOCAL: bool = false> {
     closing_samples: ClosingSamples,
     tight_path: bool,
     path_halo: bool,
+    cap_clock: bool,
     sweep_transport: Option<SweepAdapter<L>>,
 }
 
@@ -88,13 +90,36 @@ pub(in super::super) struct CellMap {
     decision: Option<BalanceReport3>,
     pub(in super::super) committed: usize,
     pub(in super::super) global: Vec<usize>,
-    pub(in super::super) slot: Vec<Option<usize>>,
+    pub(in super::super) slot: parallel::ordinals::OrdinalIndex,
 }
 
 // [global ordinal, tick, bin, state(9), pending(6), dA/dt(3), dphi/dt].
 // The ordinal addresses the agreed permanent-ID catalogue. Never transport
 // a 64-bit entity ID by casting it to a double.
 type Row = [f64; 22];
+
+/// A ledger row moves to one successor or one checkpoint writer. Stream
+/// the source ordinals, retaining peer lists only on direct transports.
+/// Other layouts keep the independent dense plan.
+fn to_one<const N: usize>(
+    layout: &impl Layout,
+    stage: &str,
+    sources: impl Iterator<Item = usize>,
+    receiver: impl Fn(usize) -> usize,
+    compute: impl Fn(usize) -> std::result::Result<[f64; N], String> + Sync + Send,
+) -> Result<HaloRows<N>> {
+    if layout.local_face_routes() {
+        let jobs = sources.enumerate().map(|(i, r)| (r, [receiver(i); 2]));
+        let plan = RowRoutes::new(layout.rank(), layout.ranks().get(), jobs);
+        layout.agree(&[u8::from(plan.is_ok())])?;
+        Ok(layout.face_rows(stage, &plan?, compute)?)
+    } else {
+        let owners: Vec<_> = sources.collect();
+        let count = owners.len();
+        let plan = HaloPlan::new(owners, (0..count).map(|i| (i, receiver(i))))?;
+        Ok(layout.halo_rows(stage, &plan, compute)?)
+    }
+}
 
 /// Bind the ordered set of per-owner digests to the exact bytes each
 /// producer supplied. An empty rank has a contribution of its own.
@@ -168,12 +193,10 @@ fn install(h: &mut Hierarchy, rows: &[Row]) {
 }
 
 impl CellMap {
-    pub(super) fn previous(ids: [u8; 32], owners: &[usize], indices: &[usize]) -> Self {
-        let mut slot = vec![None; owners.len()];
-        for (k, &i) in indices.iter().enumerate() {
-            slot[i] = Some(k);
-        }
-        Self {
+    pub(super) fn previous(ids: [u8; 32], owners: &[usize], indices: &[usize]) -> Result<Self> {
+        let slot = parallel::ordinals::OrdinalIndex::new(indices, owners.len())
+            .ok_or("invalid previous cell ordinals")?;
+        Ok(Self {
             owner: owners.to_vec(),
             incident: None,
             ids,
@@ -181,15 +204,23 @@ impl CellMap {
             committed: 0,
             global: indices.to_vec(),
             slot,
-        }
+        })
     }
 
     fn migrate_cells(&self, layout: &impl Layout, h: &Hierarchy, next: &Self) -> Result<Vec<Row>> {
-        let plan = HaloPlan::new(self.owner.clone(), next.owner.iter().copied().enumerate())?;
-        let incoming = layout.halo_rows("moving-ledger", &plan, |i| {
-            let s = self.slot[i].ok_or("migration requested from non-owner")?;
-            Ok(pack(h, i, s))
-        })?;
+        let incoming = to_one(
+            layout,
+            "moving-ledger",
+            self.owner.iter().copied(),
+            |i| next.owner[i],
+            |i| {
+                let s = self
+                    .slot
+                    .get(i)
+                    .ok_or("migration requested from non-owner")?;
+                Ok(pack(h, i, s))
+            },
+        )?;
         let checked = (|| -> Result<Vec<Row>> {
             if incoming.len() != next.global.len() {
                 return Err("incomplete moving owner migration".into());
@@ -289,19 +320,21 @@ impl CellMap {
                 (propose()?, None)
             };
         let mut global = Vec::new();
-        let mut slot = vec![None; owner.len()];
         let mut catalogue = Encoder::new();
         catalogue.bytes(&ids);
         for (i, &r) in owner.iter().enumerate() {
             catalogue.usize(r);
             catalogue.u64(u64::from(bins[i]));
             if r == rank {
-                slot[i] = Some(global.len());
                 global.push(i);
             }
         }
         layout.agree_bytes(&mhd_io::digest(&[&catalogue.finish()]))?;
-        let incident = routed.then(|| Incident::new(&t.h.schedule.faces, &owner, rank));
+        let slot = parallel::ordinals::OrdinalIndex::new(&global, owner.len())
+            .ok_or("invalid cell ordinals")?;
+        let incident = routed
+            .then(|| t.h.schedule.faces.incident(&owner, rank))
+            .transpose()?;
         Ok(Self {
             owner,
             incident,
@@ -324,7 +357,10 @@ impl CellMap {
         cells: &[CellState3],
     ) -> Result<(Vec<CellState3>, Conservative)> {
         let packets = layout.exchange(&self.owner, &|i| {
-            let s = self.slot[i].ok_or("predictor requested from non-owner")?;
+            let s = self
+                .slot
+                .get(i)
+                .ok_or("predictor requested from non-owner")?;
             let c = cells[s];
             let posted: Conservative =
                 std::array::from_fn(|k| h.cells[s].conserved[k] + h.pending[s][k]);
@@ -381,7 +417,10 @@ impl CellMap {
         witness: &mut Encoder,
     ) -> Result<()> {
         let packets = layout.exchange(&self.owner, &|i| {
-            let s = self.slot[i].ok_or("checkpoint requested from non-owner")?;
+            let s = self
+                .slot
+                .get(i)
+                .ok_or("checkpoint requested from non-owner")?;
             let mut w = Encoder::new();
             w.floats(&pack(h, i, s));
             self.write_left(h, metric, i, &mut w)?;
@@ -419,8 +458,8 @@ fn encode_witness(
 ) {
     let mut full = h.clone();
     install(&mut full, rows);
-    if let Some((samples, rows)) = records {
-        full.face_sample = samples;
+    if let Some(records) = records {
+        let rows = records.install(&mut full);
         full.encode(witness);
         witness.float(metric.max_gcl);
         for r in rows {
@@ -472,11 +511,24 @@ impl Trial {
             }
         } else if let Some(set) = &map.incident {
             self.metric.retain(&set.ordinals);
+            self.h.face_cursor = set
+                .ordinals
+                .iter()
+                .map(|&j| self.h.face_cursor[j])
+                .collect();
             self.h.face_sample = set
                 .ordinals
                 .iter()
                 .map(|&j| self.h.face_sample[j])
                 .collect();
+        }
+        if work.closing_samples.first_ring() {
+            let schedule = &mut self.h.schedule;
+            let shared = schedule
+                .faces
+                .share(&self.start.origin.keys, schedule.bins.len());
+            layout.agree_bytes(&[u8::from(shared.is_ok())])?;
+            schedule.faces = shared?;
         }
         self.map = Some(map);
         Ok(())
@@ -859,6 +911,7 @@ impl MovingSteps3 {
             closing_samples: ClosingSamples::Gathered,
             tight_path: false,
             path_halo: false,
+            cap_clock: false,
             placement,
         })
     }
@@ -943,6 +996,7 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             closing_samples: self.closing_samples,
             tight_path: self.tight_path,
             path_halo: self.path_halo,
+            cap_clock: self.cap_clock,
             gas_halo: None,
             ..Work::default()
         }
@@ -1032,11 +1086,15 @@ impl<'a, L: Layout, const LOCAL: bool> DistributedMovingSteps3<'a, L, LOCAL> {
             .count();
         // Stage every transfer before installing any part of the new cut.
         let history = old.migrate_faces(self.layout, &t.h, &t.metric, &next)?;
-        t.metric
-            .migrate_supports(self.layout, &t.h, &old.owner, &next.owner)?;
-        if let Some((samples, measures)) = history {
-            t.h.face_sample = samples;
-            t.metric.replace(measures);
+        t.metric.migrate_supports(
+            self.layout,
+            t.h.tick,
+            &t.h.schedule.faces,
+            &old.owner,
+            &next.owner,
+        )?;
+        if let Some(records) = history {
+            t.metric.replace(records.install(&mut t.h));
         }
         install(&mut t.h, &rows);
         t.map = Some(next);
