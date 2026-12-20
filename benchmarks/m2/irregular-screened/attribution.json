@@ -1,0 +1,245 @@
+{
+  "archive_sha256": "da12e2c1fcb7a3be3a280607d19253256f37e573715f7afd8ab857cf058e668c",
+  "families": {
+    "xy": {
+      "common_multiplier": {
+        "cell_ls": {
+          "difference_of_squares": [
+            0.2640871215333226,
+            -0.4489494330611169,
+            0.20373330403935913
+          ],
+          "minimum_on_positive_ray": 0.016759378045002354
+        },
+        "face_mean": {
+          "difference_of_squares": [
+            0.3975398112627612,
+            -0.5906476790367303,
+            0.23416799019082254
+          ],
+          "minimum_on_positive_ray": 0.025088520559890193
+        }
+      },
+      "n16": {
+        "axial_with_reference": {
+          "regions": {
+            "adjacent": {
+              "cells": 571,
+              "moved_l1": 0.0050185388736194375,
+              "physical_l1_change": -0.0011070555451174378,
+              "right_slope": -0.0023748496469564173,
+              "volume": 0.13939275119819167
+            },
+            "nonzero": {
+              "cells": 707,
+              "moved_l1": 0.009861982304300675,
+              "physical_l1_change": 0.0004477740630318467,
+              "right_slope": -0.0015250446309860984,
+              "volume": 0.1726206900900892
+            },
+            "other": {
+              "cells": 2818,
+              "moved_l1": 0.002033524679499552,
+              "physical_l1_change": 0.0006291646815264591,
+              "right_slope": -0.0009833895903130735,
+              "volume": 0.6879865587117191
+            }
+          },
+          "total": {
+            "cells": 4096,
+            "moved_l1": 0.016914045857419666,
+            "physical_l1_change": -3.0116800559131994e-05,
+            "right_slope": -0.004883283868255589,
+            "volume": 1.0
+          }
+        },
+        "screened": {
+          "regions": {
+            "adjacent": {
+              "cells": 571,
+              "moved_l1": 0.005984000495612349,
+              "physical_l1_change": 0.0014107216482974732,
+              "right_slope": -0.0007106270055676579,
+              "volume": 0.13939275119819167
+            },
+            "nonzero": {
+              "cells": 707,
+              "moved_l1": 0.01346138670377081,
+              "physical_l1_change": 0.006722591195682279,
+              "right_slope": 0.003237546286181115,
+              "volume": 0.1726206900900892
+            },
+            "other": {
+              "cells": 2818,
+              "moved_l1": 0.005390372732492261,
+              "physical_l1_change": 0.004518100112390165,
+              "right_slope": 0.0004995302461333328,
+              "volume": 0.6879865587117191
+            }
+          },
+          "total": {
+            "cells": 4096,
+            "moved_l1": 0.02483575993187542,
+            "physical_l1_change": 0.012651412956369916,
+            "right_slope": 0.00302644952674679,
+            "volume": 1.0
+          }
+        }
+      },
+      "n8": {
+        "screened": {
+          "regions": {
+            "adjacent": {
+              "cells": 175,
+              "moved_l1": 0.009433958628372595,
+              "physical_l1_change": -0.0005956240711692422,
+              "right_slope": -0.0029975746143657196,
+              "volume": 0.34368325142306233
+            },
+            "nonzero": {
+              "cells": 88,
+              "moved_l1": 0.009470179512949914,
+              "physical_l1_change": 0.0029135687202518305,
+              "right_slope": 0.0020045263217410942,
+              "volume": 0.17261984453200965
+            },
+            "other": {
+              "cells": 249,
+              "moved_l1": 0.004620790442853074,
+              "physical_l1_change": 0.0026815957606539527,
+              "right_slope": 0.0002465412778619698,
+              "volume": 0.483696904044928
+            }
+          },
+          "total": {
+            "cells": 512,
+            "moved_l1": 0.023524928584175583,
+            "physical_l1_change": 0.004999540409736541,
+            "right_slope": -0.0007465070147626557,
+            "volume": 1.0
+          }
+        }
+      }
+    },
+    "xyz": {
+      "common_multiplier": {
+        "cell_ls": {
+          "difference_of_squares": [
+            0.017611366301072302,
+            -0.02878482824939779,
+            0.012938974328514355
+          ],
+          "minimum_on_positive_ray": 0.0016022469475898138
+        },
+        "face_mean": {
+          "difference_of_squares": [
+            0.0294029038410055,
+            -0.040892563672629834,
+            0.015264036229728908
+          ],
+          "minimum_on_positive_ray": 0.002014968262353773
+        }
+      },
+      "n16": {
+        "axial_with_reference": {
+          "regions": {
+            "adjacent": {
+              "cells": 571,
+              "moved_l1": 0.0013702208079368987,
+              "physical_l1_change": -0.0002769549942732063,
+              "right_slope": -0.0006268260039759664,
+              "volume": 0.13939275119819167
+            },
+            "nonzero": {
+              "cells": 707,
+              "moved_l1": 0.002662264808951186,
+              "physical_l1_change": 7.432129174911373e-05,
+              "right_slope": -0.0005388502122305244,
+              "volume": 0.1726206900900892
+            },
+            "other": {
+              "cells": 2818,
+              "moved_l1": 0.0005797121615228374,
+              "physical_l1_change": 0.00020038022260532797,
+              "right_slope": -0.0002486587328804484,
+              "volume": 0.6879865587117191
+            }
+          },
+          "total": {
+            "cells": 4096,
+            "moved_l1": 0.004612197778410922,
+            "physical_l1_change": -2.2534799187645903e-06,
+            "right_slope": -0.0014143349490869392,
+            "volume": 1.0
+          }
+        },
+        "screened": {
+          "regions": {
+            "adjacent": {
+              "cells": 571,
+              "moved_l1": 0.0017270958782560463,
+              "physical_l1_change": 0.0004787457714092678,
+              "right_slope": -0.00016435875148319623,
+              "volume": 0.13939275119819167
+            },
+            "nonzero": {
+              "cells": 707,
+              "moved_l1": 0.003842012644999822,
+              "physical_l1_change": 0.0016986241840993023,
+              "right_slope": 0.000585559906780371,
+              "volume": 0.1726206900900892
+            },
+            "other": {
+              "cells": 2818,
+              "moved_l1": 0.001672334378203038,
+              "physical_l1_change": 0.0014551581061612977,
+              "right_slope": 0.0002453211266068351,
+              "volume": 0.6879865587117191
+            }
+          },
+          "total": {
+            "cells": 4096,
+            "moved_l1": 0.0072414429014589065,
+            "physical_l1_change": 0.003632528061669868,
+            "right_slope": 0.0006665222819040098,
+            "volume": 1.0
+          }
+        }
+      },
+      "n8": {
+        "screened": {
+          "regions": {
+            "adjacent": {
+              "cells": 175,
+              "moved_l1": 0.003339850615548668,
+              "physical_l1_change": 0.0004209040790052959,
+              "right_slope": -0.0006629022646201347,
+              "volume": 0.34368325142306233
+            },
+            "nonzero": {
+              "cells": 88,
+              "moved_l1": 0.003171819295477278,
+              "physical_l1_change": 0.0010638573589254433,
+              "right_slope": 0.0007306745869951183,
+              "volume": 0.17261984453200965
+            },
+            "other": {
+              "cells": 249,
+              "moved_l1": 0.0017063442188379491,
+              "physical_l1_change": 0.0010877732408852065,
+              "right_slope": -3.7053630964105866e-05,
+              "volume": 0.483696904044928
+            }
+          },
+          "total": {
+            "cells": 512,
+            "moved_l1": 0.008218014129863895,
+            "physical_l1_change": 0.0025725346788159457,
+            "right_slope": 3.0718691410877756e-05,
+            "volume": 1.0
+          }
+        }
+      }
+    }
+  }
+}
