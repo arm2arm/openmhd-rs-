@@ -1,6 +1,8 @@
 //! Fixed mass hysteresis with live volume-CIC gravity and three force bins.
 #[path = "density/deposition.rs"]
 mod deposition;
+#[path = "density/probe.rs"]
+mod probe;
 use crate::{
     fixture::{self, DT},
     gravity, joint,
@@ -227,7 +229,12 @@ fn block(
 }
 
 pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str) -> Result<()> {
+    let probe = mode.strip_prefix("probe-");
+    let mode = probe.unwrap_or(mode);
     let (law, side, mode) = Law::parse(mode);
+    if probe.is_some() && (layout.is_some() || law != Law::Transport) {
+        return Err("use a serial transported trajectory for the force probe".into());
+    }
     let (schedule, limit) = mode.split_once('-').ok_or("expected schedule and stop")?;
     let fine = match schedule {
         "fine" => true,
@@ -290,6 +297,10 @@ pub fn run(layout: Option<&MpiLayout<'_>>, source: &str, mode: &str, dest: &str)
             l.agree(&digest(&[&bytes]))?;
         }
         if root {
+            if probe.is_some() {
+                let mut out = std::io::stdout().lock();
+                probe::record(&mut out, &mesh, &pm, gas.synchronized(), &dm, index)?;
+            }
             if law == Law::Transport {
                 let [ag, ad] = pm.comparison(gas.synchronized(), &dm)?;
                 println!(
