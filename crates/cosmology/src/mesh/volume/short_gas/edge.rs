@@ -123,13 +123,23 @@ impl Pair<'_> {
         let gap = norm(from_fn(|k| {
             ((a.mid[k] - b.mid[k]).abs() - a.half[k].abs() - b.half[k].abs()).max(0.)
         }));
-        if 2. * a.radius.max(b.radius) > 1.25 * (gap + w.floor) {
+        // R also samples P(|h|). A long edge can cross the opposite
+        // plane where every point on the opposite edge is still far.
+        let plane = |half: Vec3, n: Vec3| {
+            let span = dot(half, n).abs();
+            let nearest = (dot(sub(a.mid, b.mid), n).abs() - span).max(0.);
+            2. * span > 1.25 * (nearest + w.floor)
+        };
+        let split_a = self.left != 0. && plane(a.half, self.b.normal);
+        let split_b = self.right != 0. && plane(b.half, self.a.normal);
+        let radial = 2. * a.radius.max(b.radius) > 1.25 * (gap + w.floor);
+        if radial || split_a || split_b {
             if depth >= 96 {
                 return Err(Error::Nonrepresentable("gas edge subdivision"));
             }
             let mut sum = [0.; 4];
             for sign in [-0.5, 0.5] {
-                let v = if a.radius >= b.radius {
+                let v = if split_a || (!split_b && a.radius >= b.radius) {
                     self.panels(w, a.side(sign), b, depth + 1)?
                 } else {
                     self.panels(w, a, b.side(sign), depth + 1)?

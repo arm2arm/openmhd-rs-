@@ -63,3 +63,90 @@ eight cubes all vanish by reflection, even at unequal masses.
    overflow, exact work limits, one less and unchanged retry. Record
    work and any failed attempts. Run large integration checks separately
    in release mode. Preserve the earlier sampling ladder.
+
+## Interface and boundary reduction
+
+On the matching Gaussian `treepm_volume_long` map use
+`VolumeCic::short_gas(geometry, masses, gravity, refinement, max_evaluations)`.
+The `ShortGas` result gives accelerations, mass derivatives, total
+gas binding energy and charged work. Replace only `from_gas.gas` and
+`gas_self` in the direct short reference. When combining species add
+the cross mass derivative from `short_cross` to this gas potential.
+The direct result already includes its own estimates of both terms.
+
+For each unordered cell pair consider the nearest generator image
+and the 26 adjacent images. Local coordinates in each Voronoi cell
+are bounded by ±L/2. Their difference lies in [−L,L], so every other
+image lies at least L/2 away in one direction. Discard boxes separated
+by at least c. This test includes images of the same cell. The pair
+integrals below need the common prefactor G/(V_A V_B) before applying
+the two masses.
+
+For a face pair choose any common unit tangent t, with local x and y
+measured from the midpoint of the two generators. Let d = x−y and
+r = |d|. Write P′(r) = r J(r) with P(0) = 0. Translation in t of both
+points leaves J unchanged, so
+
+```text
+J = t·(∇ₓ+∇ᵧ) [ (x+y)·t J / 2 ] .
+```
+
+Integrate each derivative by parts in its own face plane. On an edge
+of A write (x+y)·t/2 as x·t−d·t/2. Its residual times J is t·∇ᵧP/2,
+giving another in-plane boundary integral. The edge of B supplies the
+other half. With m_A and m_B the outward unit conormals and a = m_A·t,
+b = m_B·t, the resulting edge-pair integrand for ∫∫J is
+
+```text
+a (x·t) (−d·m_B) R_B + b (y·t) (d·m_A) R_A + ab P(r)
+R_i = [P(r) − P(|h_i|)] / (r² − h_i²)
+h_i = d·n_i .
+```
+
+Here R is the radial integral over the triangle from the normal
+projection to the edge. For a rigid translation of A the derivatives
+of x and y carry factors +1/2 and −1/2 with this moving origin.
+Differentiate the same integrand on the same panels. The two
+coefficients of d and h_i n_i in ∇R_i are (J(r)−2R_i)/(r²−h_i²)
+and (2R_i−J(|h_i|))/(r²−h_i²). At normal incidence R → J/2 and both
+coefficients tend to M/(4r³). Use these limits with the first
+correction to R for squared transverse distances below 1e−8 r².
+For r = 0 the gradient vanishes. The force on A multiplies the
+derivative by n_A·n_B and the energy uses −n_A·n_B.
+
+Use 16 Chebyshev extrema to interpolate sK(s) per radial interval,
+including the spline joins and Gaussian knots. Integrate the resulting
+polynomial for T = ∫ᵣᶜ sK(s) ds, M and N = ∫₀ʳ s³K(s) ds. K vanishes
+above c. Then J = −T−M/r and P = −r²T/2−rM+N/2, continuous at zero.
+Outside the cutoff M and N stay constant. The harmonic tail of J
+cancels only after all faces are summed.
+
+Bisect the longer edge until both panel lengths are bounded by 1.25
+times the sum of the distance between their bounding boxes and twice
+the first radial knot. Use eight Gauss–Legendre nodes per direction
+per panel. Each refinement bisects each panel again in both directions.
+A planning pass charges 256 radial sample slots, each cell edge with
+its incidences, 27 image tests per unordered pair including the
+diagonal, every candidate edge pair and all tensor quadrature nodes.
+This is a deterministic work count, not elapsed time. The integration
+pass repeats this search without storing pairs. Reject arithmetic
+overflow, unrepresentable subdivision and exhausted budgets without
+publishing partial arrays.
+
+## Initial failure and panel correction
+
+The [protocol](https://github.com/arm2arm/openmhd-rs-/blob/5636ac16/benchmarks/m4/adaptation/force_reference/SHORT_GAS.md)
+preceded implementation. Job 7662 at `38c1ed82` passed six checks.
+The three-cell uniform partition failed. Its maximum acceleration
+was 1.7542248569e−5 against 2e−6 and the absolute binding difference
+was 1.2010483e−6. The test stopped there, before the unequal-mass
+checks. Both periodic cube levels and the nonzero image passed.
+
+The original panel rule controlled r but overlooked the additional
+lengths |h_A| and |h_B| in R. A slanted edge can cross the opposite
+plane far from the opposing edge. In this case a long integration
+interval can skip the rapid spline-scale variation of the primitive
+on that plane. Also bisect the varying edge whenever the change in
+its signed plane distance exceeds 1.25 times the sum of the minimum
+absolute distance and twice the first knot. Keep the same shape,
+budgets, levels, order and acceptance limits.
