@@ -83,15 +83,16 @@ impl SharedFaceCurl3 {
             NonZeroUsize::MIN,
             |k| {
                 let i = plan.sources[k];
-                if self
-                    .fit(i)?
-                    .owners
-                    .iter()
-                    .any(|&p| slots.get(p).is_none_or(|&s| s >= rows.len()))
-                {
-                    return Err(FitError3::InvalidSample);
+                let fit = self.fit(i)?;
+                // Read the three components at each periodic sample together.
+                // Keep duplicate owners and the original image order.
+                let mut values = Vec::with_capacity(fit.owners.len());
+                for &p in &fit.owners {
+                    let &slot = slots.get(p).ok_or(FitError3::InvalidSample)?;
+                    values.push(*rows.get(slot).ok_or(FitError3::InvalidSample)?);
                 }
-                self.jet(i, |p| rows[slots[p]])
+                let recovered = fit.fit.apply_quadratic_vector(&values)?;
+                Ok::<_, FitError3>(recovered.map(|jet| coefficients(&jet)))
             },
             |_, jet| {
                 jets.push(jet?);
