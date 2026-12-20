@@ -11,7 +11,46 @@ pub use trajectory::OwnedKineticIndex3;
 const DIRECTORY: u64 = 0x4d33534954450001;
 const HALO: u64 = 0x4d33534954450002;
 type Wire<T> = std::result::Result<T, String>;
-type Directory = [(CellId, usize)];
+/// Lookup in global ordinal order. The public site interface accepts
+/// explicit pairs. A drift or a new window already owns the two columns.
+#[derive(Clone, Copy)]
+enum Directory<'a> {
+    Pairs(&'a [(CellId, usize)]),
+    Drift(&'a [Generator3], &'a [usize]),
+    Accepted(&'a [CellGeometry3], &'a [usize]),
+}
+
+impl Directory<'_> {
+    fn len(self) -> usize {
+        match self {
+            Self::Pairs(p) => p.len(),
+            Self::Drift(g, _) => g.len(),
+            Self::Accepted(c, _) => c.len(),
+        }
+    }
+    fn aligned(self) -> bool {
+        match self {
+            Self::Pairs(_) => true,
+            Self::Drift(_, ranks) | Self::Accepted(_, ranks) => ranks.len() == self.len(),
+        }
+    }
+    fn owner(self, i: usize) -> usize {
+        match self {
+            Self::Pairs(p) => p[i].1,
+            Self::Drift(_, ranks) | Self::Accepted(_, ranks) => ranks[i],
+        }
+    }
+    fn id(self, i: usize) -> CellId {
+        match self {
+            Self::Pairs(p) => p[i].0,
+            Self::Drift(g, _) => g[i].id,
+            Self::Accepted(c, _) => c[i].generator.id,
+        }
+    }
+    fn rows(self) -> impl Iterator<Item = (CellId, usize)> {
+        (0..self.len()).map(move |i| (self.id(i), self.owner(i)))
+    }
+}
 
 /// The periodic candidate set in the original stable-ID order.
 /// Includes every local site and a conservative set of remote sites.
@@ -46,35 +85,35 @@ fn mesh<T>(v: Result<T>) -> Wire<T> {
     v.map_err(|e| e.to_string())
 }
 
-fn generation(domain: Domain3, key: &[u8; 32], dir: &Directory) -> [u8; 32] {
+fn generation(domain: Domain3, key: &[u8; 32], dir: Directory<'_>) -> [u8; 32] {
     let mut b = Encoder::new();
     b.u64(DIRECTORY);
     b.bytes(key);
     b.floats(&domain.anchor);
     b.floats(&domain.width);
-    for &(id, r) in dir {
+    mhd_io::digest_rows(&[&b.finish()], dir.rows(), |b, (id, r)| {
         b.u64(id.entity().namespace());
         b.u64(id.entity().counter());
         b.usize(r);
-    }
-    digest(&[&b.finish()])
+    })
 }
 
 fn valid_local(
     domain: Domain3,
-    dir: &Directory,
+    dir: Directory<'_>,
     local: &[Generator3],
     rank: usize,
     n: usize,
 ) -> Wire<()> {
     if domain.boundary != Boundary3::Periodic
-        || dir.is_empty()
+        || !dir.aligned()
+        || dir.len() == 0
         || dir.len() > HalfSpaceOracle3::MAX_INDEXED_GENERATORS
         || rank >= n
-        || dir.windows(2).any(|p| p[0].0 >= p[1].0)
-        || dir.iter().any(|&(_, r)| r >= n)
+        || (1..dir.len()).any(|i| dir.id(i - 1) >= dir.id(i))
+        || (0..dir.len()).any(|i| dir.owner(i) >= n)
         || dir
-            .iter()
+            .rows()
             .filter(|(_, r)| *r == rank)
             .map(|p| p.0)
             .ne(local.iter().map(|g| g.id))
@@ -155,7 +194,7 @@ impl Grid {
     fn decode(
         &self,
         epoch: &[u8; 32],
-        dir: &Directory,
+        dir: Directory<'_>,
         packets: &[Vec<u8>],
     ) -> Wire<Option<Cover>> {
         let mut blocks = Vec::new();
@@ -170,7 +209,7 @@ impl Grid {
         let mut bins = vec![Vec::new(); count];
         let mut best = vec![257; count];
         let mut tags = Vec::with_capacity(dir.len());
-        for (i, &(_, rank)) in dir.iter().enumerate() {
+        for (i, (_, rank)) in dir.rows().enumerate() {
             let tag = blocks.get_mut(rank).ok_or("missing site owner")?.i32()?;
             if tag < 0 || tag as usize / 256 >= count {
                 return Err("invalid periodic bin".into());
@@ -233,12 +272,12 @@ struct Routes {
 }
 
 impl Cover {
-    fn routes(&self, dir: &Directory, rank: usize, n: usize, size: i64) -> Routes {
+    fn routes(&self, dir: Directory<'_>, rank: usize, n: usize, size: i64) -> Routes {
         let mut send = vec![Vec::new(); n];
         let mut receive = vec![Vec::new(); n];
         let mut needed = vec![false; self.bins.len()];
         for (bin, here) in self.bins.iter().enumerate() {
-            if !here.iter().any(|&i| dir[i].1 == rank) {
+            if !here.iter().any(|&i| dir.owner(i) == rank) {
                 continue;
             }
             let b = bin as i64;
@@ -249,7 +288,7 @@ impl Cover {
                 let j = flatten(target, size);
                 needed[j] = true;
                 for &i in &self.bins[j] {
-                    let other = dir[i].1;
+                    let other = dir.owner(i);
                     if other != rank {
                         peers.insert(other);
                     }
@@ -258,10 +297,10 @@ impl Cover {
             // Offsets are symmetric. A peer in a requested bin needs
             // this bin too. Send each real generator at most once.
             for peer in peers {
-                send[peer].extend(here.iter().copied().filter(|&i| dir[i].1 == rank));
+                send[peer].extend(here.iter().copied().filter(|&i| dir.owner(i) == rank));
             }
         }
-        for (i, &(_, r)) in dir.iter().enumerate() {
+        for (i, (_, r)) in dir.rows().enumerate() {
             if r != rank && needed[self.tags[i] as usize / 256] {
                 receive[r].push(i)
             }
@@ -275,7 +314,7 @@ impl Cover {
     fn outgoing(
         &self,
         rank: usize,
-        dir: &Directory,
+        dir: Directory<'_>,
         local: &[Generator3],
         routes: &Routes,
     ) -> Wire<Vec<Vec<u8>>> {
@@ -293,7 +332,7 @@ impl Cover {
                 w.usize(dest);
                 for &i in ordinals {
                     let row = local
-                        .binary_search_by_key(&dir[i].0, |g| g.id)
+                        .binary_search_by_key(&dir.id(i), |g| g.id)
                         .map_err(|_| "missing local site")?;
                     w.usize(i);
                     encode_site(&mut w, &local[row]);
@@ -306,7 +345,7 @@ impl Cover {
 
 struct Cut<'a> {
     domain: Domain3,
-    dir: &'a Directory,
+    dir: Directory<'a>,
     rank: usize,
     local: &'a [Generator3],
 }
@@ -324,9 +363,9 @@ impl Cut<'_> {
         }
         let mut records: Vec<_> = self
             .dir
-            .iter()
+            .rows()
             .enumerate()
-            .filter_map(|(i, &(_, r))| (r == self.rank).then_some(i))
+            .filter_map(|(i, (_, r))| (r == self.rank).then_some(i))
             .zip(self.local.iter().copied())
             .collect();
         for (src, (packet, expected)) in packets.iter().zip(&routes.receive).enumerate() {
@@ -347,7 +386,7 @@ impl Cut<'_> {
                 records.push((
                     i,
                     Generator3 {
-                        id: self.dir[i].0,
+                        id: self.dir.id(i),
                         position: r.floats()?,
                         winding: Image3([r.u64()? as i64, r.u64()? as i64, r.u64()? as i64]),
                     },
@@ -388,7 +427,14 @@ impl HalfSpaceOracle3 {
         local: &[Generator3],
         layout: &impl Layout,
     ) -> Wire<PeriodicSitePatch3> {
-        Self::discover(domain, epoch, directory, local, layout, false)
+        Self::discover(
+            domain,
+            epoch,
+            Directory::Pairs(directory),
+            local,
+            layout,
+            false,
+        )
     }
 
     /// Build the exact index in the original global bins. Empty bins in
@@ -396,35 +442,82 @@ impl HalfSpaceOracle3 {
     pub(in crate::three_d::oracle) fn distributed_index(
         domain: Domain3,
         epoch: [u8; 32],
-        directory: &Directory,
+        directory: &[(CellId, usize)],
         local: &[Generator3],
         layout: &impl Layout,
     ) -> Wire<(IndexedPeriodicFaces3, [u8; 32])> {
-        let patch = Self::discover(domain, epoch, directory, local, layout, true)?;
-        let key = patch.generation;
-        let cloud = agree(layout, mesh(patch.into_index(domain, directory.len())))?;
-        Ok((cloud, key))
+        Self::index_by_order(
+            domain,
+            epoch,
+            Directory::Pairs(directory),
+            local,
+            layout,
+            true,
+        )
     }
 
     pub(in crate::three_d::oracle) fn narrow_index(
         domain: Domain3,
         epoch: [u8; 32],
-        directory: &Directory,
+        directory: &[(CellId, usize)],
         local: &[Generator3],
         layout: &impl Layout,
     ) -> Wire<(IndexedPeriodicFaces3, [u8; 32])> {
-        let key = digest(&[b"narrow-periodic-replay-v1", &epoch]);
-        let patch = Self::discover(domain, key, directory, local, layout, false)?;
+        Self::index_by_order(
+            domain,
+            epoch,
+            Directory::Pairs(directory),
+            local,
+            layout,
+            false,
+        )
+    }
+
+    pub(in crate::three_d::oracle) fn drift_index(
+        domain: Domain3,
+        epoch: [u8; 32],
+        sites: &[Generator3],
+        owners: &[usize],
+        local: &[Generator3],
+        layout: &impl Layout,
+        paired: bool,
+    ) -> Wire<(IndexedPeriodicFaces3, [u8; 32])> {
+        Self::index_by_order(
+            domain,
+            epoch,
+            Directory::Drift(sites, owners),
+            local,
+            layout,
+            paired,
+        )
+    }
+
+    fn index_by_order(
+        domain: Domain3,
+        epoch: [u8; 32],
+        directory: Directory<'_>,
+        local: &[Generator3],
+        layout: &impl Layout,
+        paired: bool,
+    ) -> Wire<(IndexedPeriodicFaces3, [u8; 32])> {
+        let key = if paired {
+            epoch
+        } else {
+            digest(&[b"narrow-periodic-replay-v1", &epoch])
+        };
+        let patch = Self::discover(domain, key, directory, local, layout, paired)?;
         let generation = patch.generation;
         let mut cloud = agree(layout, mesh(patch.into_index(domain, directory.len())))?;
-        cloud.bins.order.as_mut().expect("distributed order").probe = true;
+        if !paired {
+            cloud.bins.order.as_mut().expect("distributed order").probe = true;
+        }
         Ok((cloud, generation))
     }
 
     fn discover(
         domain: Domain3,
         epoch: [u8; 32],
-        directory: &Directory,
+        directory: Directory<'_>,
         local: &[Generator3],
         layout: &impl Layout,
         paired: bool,
@@ -468,7 +561,7 @@ impl HalfSpaceOracle3 {
     fn occupied_cover(
         domain: Domain3,
         epoch: [u8; 32],
-        directory: &Directory,
+        directory: Directory<'_>,
         local: &[Generator3],
         layout: &impl Layout,
         paired: bool,

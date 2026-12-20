@@ -150,18 +150,21 @@ impl<'a> Plan<'a> {
         e.floats(&g.domain().width);
         e.float(dt);
         e.usize(budget);
-        for (c, &rank) in g.cells().iter().zip(&self.owners) {
-            let site = c.generator;
-            e.usize(rank);
-            e.u64(site.id.entity().namespace());
-            e.u64(site.id.entity().counter());
-            e.floats(&site.position);
-            for n in site.winding.0 {
-                e.u64(n as u64);
-            }
-            e.floats(&velocity[&site.id]);
-        }
-        digest(&[b"fixed-support-v1", &e.finish()])
+        mhd_io::digest_rows(
+            &[b"fixed-support-v1", &e.finish()],
+            g.cells().iter().zip(&self.owners),
+            |e, (c, &rank)| {
+                let site = c.generator;
+                e.usize(rank);
+                e.u64(site.id.entity().namespace());
+                e.u64(site.id.entity().counter());
+                e.floats(&site.position);
+                for n in site.winding.0 {
+                    e.u64(n as u64);
+                }
+                e.floats(&velocity[&site.id]);
+            },
+        )
     }
 
     fn check(
@@ -838,6 +841,46 @@ mod tests {
         assert!(!verify(&epoch, 0, &packet(&epoch, 0, Ok(false))).unwrap());
         let error = packet(&epoch, 0, Err(GeometryError3::ResourceLimit("test")));
         assert!(!verify(&epoch, 0, &error).unwrap_err().is::<NeedsEvent>());
+    }
+
+    #[test]
+    fn streamed_directory_opening_matches_dense_path_identity() -> Result<()> {
+        let sim = cloud(true, true)?;
+        let g = sim.geometry();
+        let dt = 2_f64.powi(-20);
+        let budget = 100_000;
+        let layout = LocalLayout(NonZeroUsize::new(4).unwrap());
+        let plan = Plan {
+            layout: &layout,
+            owners: (0..64).map(|i| i % 4).collect(),
+            rank: 0,
+            compact: false,
+            local_lloyd: false,
+            previous: None,
+            owner_proofs: true,
+        };
+        let mut w = Encoder::new();
+        w.floats(&g.domain().anchor);
+        w.floats(&g.domain().width);
+        w.float(dt);
+        w.usize(budget);
+        for (i, c) in g.cells().iter().enumerate() {
+            let site = c.generator;
+            w.usize(i % 4);
+            w.u64(site.id.entity().namespace());
+            w.u64(site.id.entity().counter());
+            w.floats(&site.position);
+            for x in site.winding.0 {
+                w.u64(x as u64);
+            }
+            w.floats(&sim.velocity[&site.id]);
+        }
+        let old = digest(&[b"fixed-support-v1", &w.finish()]);
+        assert_eq!(plan.generation(g, &sim.velocity, dt, budget), old);
+        let mut changed = sim.velocity.clone();
+        changed.get_mut(&g.cells()[63].generator.id).unwrap()[2] += 0.125;
+        assert_ne!(plan.generation(g, &changed, dt, budget), old);
+        Ok(())
     }
 
     #[test]
