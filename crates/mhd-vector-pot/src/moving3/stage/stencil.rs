@@ -2,6 +2,7 @@
 //! Transfers are deduplicated. Numerical incidences and fits are not.
 use super::*;
 use parallel::halo::{FaceRoutes, HaloPlan, RowRoutes};
+use parallel::ordinals::OrdinalIndex;
 use std::ops::Index;
 
 /// Exact target lists for the closing and reopening magnetic rates.
@@ -26,10 +27,10 @@ pub(in super::super) struct Stencil {
     pub closing_key: Option<[u8; 32]>,
     /// Gas state, in increasing global ordinal, including all ghost rows.
     pub gas: Vec<usize>,
-    slots: Vec<usize>,
+    slots: OrdinalIndex,
     /// Only endpoints of locally assigned solves need face reconstructions.
     traces: Vec<usize>,
-    trace_slots: Vec<usize>,
+    trace_slots: OrdinalIndex,
     /// Compact on the potential halo path, otherwise indexed globally.
     pub potential_slots: Option<Vec<usize>>,
     pub inputs: Option<Inputs>,
@@ -139,22 +140,36 @@ impl Stencil {
         });
         let plan = HaloPlan::new(owners.to_vec(), needs.into_iter().chain(first_ring))?;
         let gas: Vec<_> = (0..n).filter(|&i| plan.wanted(i, rank)).collect();
-        Ok((Self::with_rows(n, delivery, gas, traces), plan))
+        Ok((Self::with_rows(n, delivery, gas, traces)?, plan))
     }
 
-    fn with_rows(n: usize, delivery: FaceDelivery, gas: Vec<usize>, traces: Vec<usize>) -> Self {
-        Self {
+    fn with_rows(
+        n: usize,
+        delivery: FaceDelivery,
+        gas: Vec<usize>,
+        traces: Vec<usize>,
+    ) -> Result<Self> {
+        Ok(Self {
             delivery,
             closing_key: None,
-            slots: index(n, &gas),
+            slots: OrdinalIndex::new(&gas, n).ok_or("unordered gas halo")?,
             gas,
-            trace_slots: index(n, &traces),
+            trace_slots: OrdinalIndex::new(&traces, n).ok_or("unordered gas traces")?,
             traces,
             potential_slots: None,
             inputs: None,
             a: Vec::new(),
             phi: Vec::new(),
-        }
+        })
+    }
+
+    pub fn index_storage(&self) -> [usize; 4] {
+        [
+            self.gas.len(),
+            self.traces.len(),
+            self.slots.bytes(),
+            self.trace_slots.bytes(),
+        ]
     }
 
     /// Build the direct mixed-tick gas requests in receiver words. The
@@ -254,7 +269,7 @@ impl Stencil {
                 Ok(())
             })?;
         let delivery = delivery.ok_or("missing first gas receiver word")?;
-        Ok((Self::with_rows(n, delivery, gas, traces), plan))
+        Ok((Self::with_rows(n, delivery, gas, traces)?, plan))
     }
 
     pub fn potential_slot(&self, i: usize) -> usize {
@@ -272,12 +287,12 @@ impl Stencil {
         &self.traces
     }
     pub fn cell_count(&self) -> usize {
-        self.slots.len()
+        self.slots.global_count()
     }
     pub fn input_counts(&self) -> Option<[usize; 7]> {
         self.inputs.as_ref().map(|s| {
             [
-                self.slots.len(),
+                self.slots.global_count(),
                 s.owned.len(),
                 self.gas.len(),
                 self.a.len(),
@@ -289,7 +304,7 @@ impl Stencil {
     }
 
     pub fn slot(&self, i: usize) -> usize {
-        self.slots[i]
+        self.slots.get(i).unwrap_or(usize::MAX)
     }
 }
 
@@ -302,7 +317,7 @@ pub(super) fn global(stencil: Option<&Stencil>, k: usize) -> usize {
 }
 
 pub(super) fn trace_slot(stencil: Option<&Stencil>, i: usize) -> usize {
-    stencil.map_or(i, |s| s.trace_slots[i])
+    stencil.map_or(i, |s| s.trace_slots.get(i).unwrap_or(usize::MAX))
 }
 pub(super) fn trace_id(stencil: Option<&Stencil>, k: usize) -> usize {
     stencil.map_or(k, |s| s.traces[k])

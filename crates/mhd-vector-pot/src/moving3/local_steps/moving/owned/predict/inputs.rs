@@ -117,7 +117,7 @@ impl Requests {
         // Every scalar recipient also needs the vector. Preserve the
         // (ordinal, vector, optional scalar) order in each peer's receipt.
         self.a.outgoing(&map.global, |i, r| {
-            let c = &cells[map.slot[i].expect("checked magnetic producer")];
+            let c = &cells[map.slot.get(i).expect("checked magnetic producer")];
             vector(&mut proof.send[r], i, &c.potential);
             if self.phi.sends(i, r) {
                 scalar(&mut proof.send[r], i, c.phi);
@@ -170,11 +170,11 @@ impl CellMap {
             })(),
         )?;
         let vectors = layout.closed_vector("moving-closed-a", &plans.a, &|i| {
-            Ok(cells[self.slot[i].ok_or("non-owner vector potential")?].potential)
+            Ok(cells[self.slot.get(i).ok_or("non-owner vector potential")?].potential)
         })?;
         let (slots, a) = agreed(layout, unpack(&plans.a, rank, vectors))?;
         let scalars = layout.closed_scalar(&plans.phi, &|i| {
-            Ok([cells[self.slot[i].ok_or("non-owner cleaning scalar")?].phi])
+            Ok([cells[self.slot.get(i).ok_or("non-owner cleaning scalar")?].phi])
         })?;
         let (scalar_slots, phi) = agreed(layout, unpack(&plans.phi, rank, scalars))?;
         agreed(

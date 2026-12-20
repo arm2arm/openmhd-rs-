@@ -16,7 +16,7 @@ impl Output {
             HaloPlan::new(owners, needs)
         };
         let cells = layout.halo_rows("output-cells", &plan(map.owner.clone())?, |i| {
-            let slot = map.slot[i].ok_or("non-owner checkpoint request")?;
+            let slot = map.slot.get(i).ok_or("non-owner checkpoint request")?;
             Ok(pack(&t.h, i, slot))
         })?;
         let faces = if let Some(set) = &map.incident {

@@ -234,7 +234,7 @@ impl Local<'_> {
         let stage = work.start();
         let params = parent.params;
         let ids = &previous.ids;
-        let map = CellMap::previous(self.reuse.ids, previous.cells, ids);
+        let map = CellMap::previous(self.reuse.ids, previous.cells, ids)?;
         let targets = MetricOwners {
             ids,
             parent: Some(&keys),

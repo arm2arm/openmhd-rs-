@@ -6,7 +6,7 @@ use crate::three_d::SupportedGeometry3;
 use mhd_parallel::{halo::PeerPlan, layout::Layout};
 
 mod slots;
-use slots::Slots;
+use mhd_parallel::ordinals::OrdinalIndex as Slots;
 
 #[derive(Clone, Debug)]
 pub(super) struct Cut {
@@ -78,8 +78,8 @@ impl MotionRates3 {
         let ordinals = slots::union(incident, assigned);
         let cut = Cut {
             global_cells: n,
-            cells: Slots::new(ids, n),
-            faces: Slots::new(&ordinals, m),
+            cells: Slots::new(ids, n).ok_or(GeometryError3::InvalidLocalIndex)?,
+            faces: Slots::new(&ordinals, m).ok_or(GeometryError3::InvalidLocalIndex)?,
             halo: None,
         };
         // Require exact incidence coverage even if an extra assignment
@@ -177,7 +177,10 @@ impl MotionRates3 {
         }
         let cut = self.cut.as_mut().ok_or("missing motion cut")?;
         if size == 1 {
-            cut.halo = Some((self.cells.len(), Slots::new(&[], cut.global_cells)));
+            cut.halo = Some((
+                self.cells.len(),
+                Slots::new(&[], cut.global_cells).expect("empty motion cut"),
+            ));
             return Ok([0; 2]);
         }
         let sent = plan
@@ -221,7 +224,11 @@ impl MotionRates3 {
                 });
             }
         }
-        cut.halo = Some((local, Slots::new(&remote, cut.global_cells)));
+        cut.halo = Some((
+            local,
+            Slots::new(&remote, cut.global_cells)
+                .expect("ordered subset of validated motion requests"),
+        ));
         Ok([sent, self.cells.len() - local])
     }
 }

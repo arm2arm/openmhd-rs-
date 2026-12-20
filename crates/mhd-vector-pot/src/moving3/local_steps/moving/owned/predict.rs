@@ -259,7 +259,10 @@ impl CellMap {
                 .map_or(root, |(review, _)| review.receiver(i))
         };
         let compute = |i: usize| -> std::result::Result<[f64; 5], String> {
-            let k = self.slot[i].ok_or("magnetic prediction from non-owner")?;
+            let k = self
+                .slot
+                .get(i)
+                .ok_or("magnetic prediction from non-owner")?;
             let [x, y, z] = add(predicted[k], model.mean_field);
             Ok([i as f64, f64::from(tick), x, y, z])
         };
@@ -338,7 +341,7 @@ impl CellMap {
     ) -> Result<(Vec<CellState3>, Vec<mhd_core::Primitive>)> {
         let mesh = epoch.magnetic.samples().mesh();
         let compute = |i: usize| -> std::result::Result<[f64; 7], String> {
-            let s = self.slot[i].ok_or("gas row requested from non-owner")?;
+            let s = self.slot.get(i).ok_or("gas row requested from non-owner")?;
             let mut r = [0.; 7];
             r[0] = i as f64;
             r[1] = f64::from(tick);
@@ -557,7 +560,7 @@ impl CellMap {
             .then(|| mean::Review::gas(&self.owner, layout.rank_count().get(), root));
         let receiver = |i| review.as_ref().map_or(root, |r| r.receiver(i));
         let compute = |i: usize| -> std::result::Result<[f64; 12], String> {
-            let s = self.slot[i].ok_or("budget requested from non-owner")?;
+            let s = self.slot.get(i).ok_or("budget requested from non-owner")?;
             let posted: Conservative =
                 std::array::from_fn(|k| h.cells[s].conserved[k] + h.pending[s][k]);
             if tick % (h.clock.ticks() >> h.schedule.bins[i]) == 0 && posted != cells[s].conserved {

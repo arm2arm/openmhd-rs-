@@ -157,7 +157,7 @@ impl CellMap {
             if h.tick != 0 || old.len() != self.owner.len() {
                 return Err("invalid moving opening cut".into());
             }
-            let incident = Incident::new(&h.schedule.faces, old, rank);
+            let incident = Incident::new(&h.schedule.faces, old, rank)?;
             if h.face_sample.len() != incident.ordinals.len()
                 || h.face_cursor.len() != incident.ordinals.len()
             {
