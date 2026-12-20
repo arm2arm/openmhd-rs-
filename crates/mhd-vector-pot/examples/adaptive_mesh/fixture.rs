@@ -13,6 +13,12 @@ pub fn setup(n: usize, mode: &str, boost: Vec3) -> Result<AdaptiveSteps3> {
 
 pub fn setup_with_cap(n: usize, mode: &str, boost: Vec3, cap: f64) -> Result<AdaptiveSteps3> {
     let patch = matches!(mode, "patch" | "field" | "uniform");
+    let nonlinear = matches!(mode, "nonlinear" | "nonlinear-quarter");
+    let fast_edge = if mode == "nonlinear-quarter" {
+        0.25
+    } else {
+        0.5
+    };
     let domain = Domain3 {
         anchor: [0.; 3],
         width: [1.; 3],
@@ -58,7 +64,7 @@ pub fn setup_with_cap(n: usize, mode: &str, boost: Vec3, cap: f64) -> Result<Ada
                 std::array::from_fn(|k| TAU * (c.generator.position[k] + c.centroid_offset[k]));
             let density = if matches!(mode, "field" | "uniform") {
                 1.
-            } else if mode == "nonlinear" {
+            } else if nonlinear {
                 1. + 0.68 * p[0].sin() + 0.16 * p[1].cos() + 0.08 * p[2].sin()
             } else if patch {
                 1. + 0.25 * p[0].sin() * (PI * h).sin() / (PI * h)
@@ -94,7 +100,7 @@ pub fn setup_with_cap(n: usize, mode: &str, boost: Vec3, cap: f64) -> Result<Ada
         .cells()
         .iter()
         .map(|c| {
-            if mode != "equal" && c.generator.position[0] < 0.5 {
+            if mode != "equal" && c.generator.position[0] < fast_edge {
                 cap / 2.
             } else {
                 cap
@@ -103,7 +109,7 @@ pub fn setup_with_cap(n: usize, mode: &str, boost: Vec3, cap: f64) -> Result<Ada
         .collect();
     let end = if patch {
         0.
-    } else if mode == "nonlinear" {
+    } else if nonlinear {
         16. * DT
     } else {
         4. * DT
