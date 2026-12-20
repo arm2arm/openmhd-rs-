@@ -3,6 +3,7 @@
 //! available for the other stencils and for native serial verification.
 use super::*;
 use stage::routing::Incident;
+#[cfg(test)]
 use std::borrow::Cow;
 
 #[derive(Clone)]
@@ -80,7 +81,8 @@ impl ClockFaces {
         }
     }
 
-    /// Only the synchronous cut transfer needs random global access.
+    /// Dense reference for comparison with the streamed production order.
+    #[cfg(test)]
     pub(super) fn migration(&self) -> Cow<'_, [[usize; 2]]> {
         match self {
             Self::Dense(v) => Cow::Borrowed(v),

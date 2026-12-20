@@ -12,19 +12,60 @@ type Result<T> = std::result::Result<T, String>;
 pub(super) struct Routes {
     give: Vec<Vec<usize>>,
     need: Vec<Vec<usize>>,
+    // The global ordinal followed by its oriented endpoints. Only next
+    // subscribers retain this record, and only while a cut is changing.
+    resident: Vec<(usize, [usize; 2])>,
+    endpoints: [u8; 32],
 }
 
 impl Routes {
     pub(super) fn new(
-        rank: usize,
+        previous: &RetainedSweep3,
         ranks: usize,
-        faces: &[[usize; 2]],
+        faces: impl IntoIterator<Item = [usize; 2]>,
         old: &[usize],
         next: &[usize],
-    ) -> Self {
+    ) -> Result<Self> {
+        let rank = previous.rank;
+        if rank >= ranks
+            || old.len() != next.len()
+            || old.iter().chain(next).any(|&r| r >= ranks)
+            || previous.face_count.checked_add(old.len()).is_none()
+        {
+            return Err("wrong retained sweep partition".into());
+        }
+        previous.check_cells(old)?;
         let mut give = vec![vec![]; ranks];
         let mut need = vec![vec![]; ranks];
-        for (j, &[l, r]) in faces.iter().enumerate() {
+        let mut resident = Vec::new();
+        let mut prior = previous.faces.iter();
+        let changing = old != next;
+        let mut count = 0;
+        let mut endpoints = digest(&[b"ordered-sweep-pairs-v1"]);
+        let mut block = Encoder::new();
+        for (j, pair @ [l, r]) in faces.into_iter().enumerate() {
+            if j >= previous.face_count || l >= old.len() || r >= old.len() {
+                return Err("invalid sweep face ordinal or cell".into());
+            }
+            count += 1;
+            // Bind even unrelated off-rank endpoints before the peer sends.
+            // At most 4 KiB of endpoint bytes are buffered at a time.
+            block.usize(l);
+            block.usize(r);
+            if count % 256 == 0 {
+                endpoints = digest(&[&endpoints, &std::mem::take(&mut block).finish()]);
+            }
+            if (old[l] == rank || old[r] == rank)
+                && prior.next().map(|f| (f.ordinal, f.pair)) != Some((j, pair))
+            {
+                return Err("incomplete or reassigned incident sweep faces".into());
+            }
+            if !changing {
+                continue;
+            }
+            if next[l] == rank || next[r] == rank {
+                resident.push((j, pair));
+            }
             let source = old[l];
             for recipient in [Some(next[l]), (next[r] != next[l]).then_some(next[r])]
                 .into_iter()
@@ -41,6 +82,10 @@ impl Routes {
                 }
             }
         }
+        if count != previous.face_count || prior.next().is_some() {
+            return Err("incomplete retained face stream".into());
+        }
+        endpoints = digest(&[&endpoints, &block.finish()]);
         // Cell rows follow the face range. A cell can migrate even if
         // all of its faces already touch the receiving rank.
         for (i, (&a, &b)) in old.iter().zip(next).enumerate() {
@@ -48,13 +93,18 @@ impl Routes {
                 continue;
             }
             if a == rank {
-                give[b].push(faces.len() + i);
+                give[b].push(count + i);
             }
             if b == rank {
-                need[a].push(faces.len() + i);
+                need[a].push(count + i);
             }
         }
-        Self { give, need }
+        Ok(Self {
+            give,
+            need,
+            resident,
+            endpoints,
+        })
     }
 
     pub(super) fn send(
@@ -137,25 +187,15 @@ impl RetainedSweep3 {
         tag
     }
 
-    fn check_cut(&self, pairs: &[[usize; 2]], owners: &[usize]) -> Result<()> {
+    fn check_cells(&self, owners: &[usize]) -> Result<()> {
         if self.site_count != owners.len()
-            || self.face_count != pairs.len()
             || self
                 .cells
                 .iter()
                 .map(|r| r.0)
                 .ne((0..owners.len()).filter(|&i| owners[i] == self.rank))
-            || pairs.iter().flatten().any(|&i| i >= owners.len())
         {
-            return Err("wrong retained sweep cells or face count".into());
-        }
-        let allowed = pairs
-            .iter()
-            .enumerate()
-            .filter(|(_, pair)| pair.iter().any(|&i| owners[i] == self.rank))
-            .map(|(j, &pair)| (j, pair));
-        if self.faces.iter().map(|f| (f.ordinal, f.pair)).ne(allowed) {
-            return Err("incomplete or reassigned incident sweep faces".into());
+            return Err("wrong retained sweep cells".into());
         }
         Ok(())
     }
@@ -189,7 +229,7 @@ impl RetainedSweep3 {
 
     pub(super) fn transferred(
         &self,
-        pairs: &[[usize; 2]],
+        plan: &Routes,
         next: &[usize],
         generation: [u8; 32],
         mut rows: BTreeMap<usize, Vec<u8>>,
@@ -215,11 +255,8 @@ impl RetainedSweep3 {
             }
             cells.push((i, id, volume));
         }
-        let mut faces = Vec::new();
-        for (j, &pair) in pairs.iter().enumerate() {
-            if !pair.iter().any(|&i| next[i] == self.rank) {
-                continue;
-            }
+        let mut faces = Vec::with_capacity(plan.resident.len());
+        for &(j, pair) in &plan.resident {
             if let Ok(s) = self.faces.binary_search_by_key(&j, |r| r.ordinal) {
                 faces.push(self.faces[s].clone());
                 continue;
@@ -259,7 +296,15 @@ impl RetainedSweep3 {
             faces,
             ..*self
         };
-        result.check_cut(pairs, next)?;
+        result.check_cells(next)?;
+        if result
+            .faces
+            .iter()
+            .map(|f| (f.ordinal, f.pair))
+            .ne(plan.resident.iter().copied())
+        {
+            return Err("wrong transferred sweep incidences".into());
+        }
         Ok(result)
     }
 
@@ -273,31 +318,40 @@ impl RetainedSweep3 {
         old: &[usize],
         next: &[usize],
     ) -> Result<()> {
+        self.migrate_streamed(layout, tick, pairs.iter().copied(), old, next)
+    }
+
+    /// Consume the canonical face order once. Verify the old local cut,
+    /// the complete sequence across ranks and each new subscription before
+    /// committing. No global table of endpoints is needed.
+    pub fn migrate_streamed<L: Layout>(
+        &mut self,
+        layout: &L,
+        tick: u32,
+        pairs: impl IntoIterator<Item = [usize; 2]>,
+        old: &[usize],
+        next: &[usize],
+    ) -> Result<()> {
         let rank = layout.rank();
-        let size = layout.ranks().get();
         let send = (|| {
-            if self.rank != rank
-                || rank >= size
-                || next.len() != old.len()
-                || old.iter().chain(next).any(|&r| r >= size)
-            {
+            if self.rank != rank {
                 return Err("wrong retained sweep partition".to_owned());
             }
-            self.check_cut(pairs, old)?;
+            let plan = Routes::new(self, layout.ranks().get(), pairs, old, next)?;
             let tag = self.cut_tag(tick, old, next);
-            let plan = Routes::new(rank, size, pairs, old, next);
+            let key = digest(&[&tag, &plan.endpoints]);
             let out = plan.send(rank, &tag, |j| self.pack(j))?;
-            Ok((tag, plan, out))
+            Ok((key, tag, plan, out))
         })();
         layout.agree(send.as_ref().map_or(&[0u8][..], |v| &v.0[..]))?;
-        let (tag, plan, out) = send?;
+        let (_, tag, plan, out) = send?;
         if old == next {
             return Ok(());
         }
         let rows = layout.peer_messages(&out)?;
         let checked = plan
             .receive(rank, &tag, &rows)
-            .and_then(|incoming| self.transferred(pairs, next, tag, incoming));
+            .and_then(|incoming| self.transferred(&plan, next, tag, incoming));
         layout.agree(&[u8::from(checked.is_ok())])?;
         *self = checked?;
         Ok(())

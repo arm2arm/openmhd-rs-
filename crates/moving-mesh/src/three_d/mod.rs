@@ -21,6 +21,8 @@ mod persistent_vertex;
 mod polygon_motion;
 mod remap;
 pub mod sweeps;
+#[cfg(test)]
+mod test_ranks;
 mod types;
 
 pub use advance::{

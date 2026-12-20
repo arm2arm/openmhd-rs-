@@ -1597,6 +1597,21 @@ fn run_segment<const LOCAL: bool>(layout: Option<&MpiLayout<'_>>, args: &[String
                 "WRITE {rank} {step} {writer} {cells} {local_cells} {remote_cells} {faces} {local_faces} {remote_faces} {}",
                 received() - saved
             );
+            if !report.event.synchronized && l.local_face_routes() {
+                for stage in ["output-cells", "output-faces"] {
+                    if stage == "output-faces" && !routed {
+                        continue;
+                    }
+                    let [count, made, kept, got, sent] =
+                        l.last_sparse_rows(stage).ok_or("missing writer traffic")?;
+                    let [bytes, dense] = l
+                        .last_cell_storage(stage)
+                        .ok_or("missing direct writer route")?;
+                    eprintln!(
+                        "WRITERROUTE {rank} {step} {stage} {count} {made} {kept} {got} {sent} {bytes} {dense}"
+                    );
+                }
+            }
             hash[0]
                 .as_slice()
                 .try_into()

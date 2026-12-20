@@ -22,6 +22,32 @@ impl RowRoutes {
         size: usize,
         rows: impl IntoIterator<Item = (usize, [usize; 2])>,
     ) -> Result<Self, String> {
+        Self::route(
+            rank,
+            size,
+            false,
+            rows.into_iter().map(|(owner, dst)| ([owner; 2], dst)),
+        )
+    }
+
+    /// The left owner supplies a moving face's history. A distinct old
+    /// right owner that remains subscribed already holds the exact row.
+    /// Keep a producer entry even for a face with no new recipients, so
+    /// its ledger is still checked. All ranks sign both cuts in order.
+    pub fn handoff(
+        rank: usize,
+        size: usize,
+        rows: impl IntoIterator<Item = ([usize; 2], [usize; 2])>,
+    ) -> Result<Self, String> {
+        Self::route(rank, size, true, rows)
+    }
+
+    fn route(
+        rank: usize,
+        size: usize,
+        handoff: bool,
+        rows: impl IntoIterator<Item = ([usize; 2], [usize; 2])>,
+    ) -> Result<Self, String> {
         if rank >= size {
             return Err("invalid face routing rank".into());
         }
@@ -35,28 +61,35 @@ impl RowRoutes {
             recv: vec![Vec::new(); size],
         };
         let mut sum = Sha256::new();
-        sum.update(b"moving-face-routes-v1");
+        if handoff {
+            sum.update(b"moving-history-handoff-v1");
+        } else {
+            sum.update(b"moving-face-routes-v1");
+        }
         sum.update((size as u64).to_le_bytes());
-        for (j, (owner, [left, right])) in rows.into_iter().enumerate() {
-            if owner >= size || left >= size || right >= size {
+        for (j, ([owner, other], [left, right])) in rows.into_iter().enumerate() {
+            if owner >= size || other >= size || left >= size || right >= size {
                 return Err("face producer or cell rank outside communicator".into());
             }
             routes.count += 1;
-            for r in [owner, left, right] {
-                sum.update((r as u64).to_le_bytes());
+            sum.update((owner as u64).to_le_bytes());
+            if handoff {
+                sum.update((other as u64).to_le_bytes());
             }
+            sum.update((left as u64).to_le_bytes());
+            sum.update((right as u64).to_le_bytes());
             if rank == owner {
                 routes.local.push(j);
                 if rank == left || rank == right {
                     routes.keep.push(j);
                 }
-                if left != rank {
+                if left != rank && left != other {
                     routes.send[left].push(j);
                 }
-                if right != rank && right != left {
+                if right != rank && right != left && right != other {
                     routes.send[right].push(j);
                 }
-            } else if rank == left || rank == right {
+            } else if rank != other && (rank == left || rank == right) {
                 routes.recv[owner].push(j);
             }
         }
@@ -473,6 +506,62 @@ mod tests {
                 );
             }
         }
+    }
+
+    #[test]
+    fn handoff_matches_dense_history_for_every_change_of_endpoint_owners() {
+        let size = 5;
+        let mut cuts = Vec::new();
+        // One idle rank, all possible two-sided changes among the rest.
+        for a in 0..size - 1 {
+            for b in 0..size - 1 {
+                for c in 0..size - 1 {
+                    for d in 0..size - 1 {
+                        cuts.push(([a, b], [c, d]));
+                    }
+                }
+            }
+        }
+        let dense = HaloPlan::new(
+            cuts.iter().map(|row| row.0[0]).collect(),
+            cuts.iter()
+                .enumerate()
+                .flat_map(|(i, &([src, right], dst))| {
+                    dst.into_iter()
+                        .filter(move |&r| r != right || r == src)
+                        .map(move |r| (i, r))
+                }),
+        )
+        .unwrap();
+        let routes: Vec<_> = (0..size)
+            .map(|r| RowRoutes::handoff(r, size, cuts.iter().copied()).unwrap())
+            .collect();
+        for (r, p) in routes.iter().enumerate() {
+            assert_eq!(p.signature(), routes[0].signature());
+            assert_eq!(p.count(), cuts.len());
+            assert!(
+                p.local()
+                    .iter()
+                    .copied()
+                    .eq((0..cuts.len()).filter(|&j| dense.owners()[j] == r))
+            );
+            let mut rows = p.kept().to_vec();
+            for (s, q) in routes.iter().enumerate() {
+                assert_eq!(p.recv()[s], q.send()[r]);
+                rows.extend_from_slice(&p.recv()[s]);
+            }
+            rows.sort_unstable();
+            assert!(
+                rows.into_iter()
+                    .eq((0..cuts.len()).filter(|&j| dense.wanted(j, r)))
+            );
+        }
+        let idle = &routes[size - 1];
+        assert_eq!(idle.storage(), 2 * size * size_of::<Vec<usize>>());
+        cuts[0].0[1] = 1;
+        let altered = RowRoutes::handoff(size - 1, size, cuts).unwrap();
+        assert_ne!(idle.signature(), altered.signature());
+        assert!(RowRoutes::handoff(0, 3, [([0, 3], [1, 1])]).is_err());
     }
 
     #[test]

@@ -50,12 +50,12 @@ impl MovingMetric {
         &mut self,
         layout: &L,
         tick: u32,
-        faces: &[[usize; 2]],
+        faces: &ClockFaces,
         old: &[usize],
         next: &[usize],
     ) -> Result<()> {
         if let Endpoint::Retained(previous) = &mut self.epoch {
-            previous.migrate(layout, tick, faces, old, next)?;
+            previous.migrate_streamed(layout, tick, faces.pairs(), old, next)?;
         }
         // A newly distributed native replay can still have a dense epoch.
         // In that case all faces are already resident on every rank.
